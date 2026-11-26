@@ -65,7 +65,7 @@ api.action("tags.create", {
 flowchart LR
     P["插件 apply(ctx)"] -->|ctx.effect 包住| R["host.registerDomain(def)"]
     R --> S["def.setup(api)"]
-    S -->|api.action(name, def)| M["rec.actions.set(name, def)"]
+    S -->|注册 action 定义| M["rec.actions.set(name, def)"]
     M --> L["actions.list / actions.help / Action 权限页"]
     L --> D["invoke(action, args, origin)"]
 ```
@@ -93,6 +93,22 @@ flowchart LR
 所以「一个 action 长什么样」不会因为入口不同而漂移。`actionSchema` 的结果还会经过
 `decorateSchemaResult()`（[`actions.ts:470`](../../packages/shell/src/actions/actions.ts#L470)）
 补上来源权限字段，并补全插件漏列的 action——Action 权限页那一排开关就来自这里。
+
+四条入口都只读同一份注册表，差别只在「谁在用」与「是否过装饰」：
+
+```mermaid
+flowchart LR
+    BIZ["业务域 registerAction：schema + handler + origins"] --> ENT["actionEntry()（actions.ts:248）"]
+    META["元 action 表 + 内置 action 表"] --> ENT
+    ENT --> LIST["actions.list（actions.ts:263）"]
+    ENT --> HELP["actions.help（actions.ts:330）"]
+    ENT --> PS["各域 actionSchema → decorateSchemaResult（actions.ts:470）"]
+    ENT --> HTTP["GET /workbench/api/schema（network.ts:323）"]
+    LIST --> USER["agent 自举 / Action 权限页"]
+    HELP --> USER
+    PS --> USER
+    HTTP --> DEBUG["调试只读快照：不执行、不写库、不记审计"]
+```
 
 ## 4. 分发：一条 invoke 管所有来源
 

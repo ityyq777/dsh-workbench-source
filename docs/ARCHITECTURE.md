@@ -2,6 +2,34 @@
 
 工作台开发有两个入口。了解一个功能归谁负责、有哪些协作方式、调用失败后由谁处理，从这份指南开始。需要执行具体的开发、测试与交付步骤，请看[仓库约定](../AGENTS.md)。本文对应宿主 0.15.0、SDK 0.6.0。
 
+下图是四层代码与两个外部依赖的全景：谁依赖谁、从哪里进入、业务插件通过什么接口碰到宿主。
+
+```mermaid
+flowchart TD
+    subgraph HOST["桌面端 DSH 宿主进程"]
+        SHELL["dsh-workbench 宿主<br/>packages/shell"]
+        VAULT["workbench-vault 保险箱<br/>packages/addons/vault"]
+        ADDONS["业务插件<br/>packages/addons/*"]
+    end
+    BROWSER["浏览器视图<br/>client 源 + SSE 广播"]
+    CORE["@wb/core：开库、迁移、审计表<br/>packages/core"]
+    SDK["@wb/sdk：DomainDef、action、事件契约<br/>packages/sdk"]
+    CLOUD["共享云端 cloud<br/>Java + Postgres"]
+    CPRIV["私人云端 cloud-private<br/>Node + SQLite"]
+    SDK -->|声明与校验| SHELL
+    SDK -->|声明与校验| ADDONS
+    CORE -->|openDb / tx / 迁移| SHELL
+    ADDONS -->|ctx.workbench.registerDomain| SHELL
+    ADDONS -->|api.call · api.events.push| SHELL
+    ADDONS -->|vault.lease 取明文| VAULT
+    SHELL -->|HTTP /workbench/api| BROWSER
+    SHELL -->|SSE 通知页面刷新| BROWSER
+    SHELL -->|SyncEngine 推送/拉取业务表| CLOUD
+    SHELL -->|SyncEngine 推送/拉取业务表| CPRIV
+```
+
+源码入口：[宿主注册](../packages/shell/src/index.ts) · [SDK 契约](../packages/sdk/src/index.ts) · [云端子模块规范](AGENTS规范/06-仓库结构与cloud子模块.md)
+
 ## 从要解决的问题选机制
 
 ```mermaid
@@ -57,7 +85,7 @@ roles: [{
 | 修改一份跨插件契约时，哪些图、规范、能力清单与测试需要一起更新？ | [11 文档分工与演进](架构文档/11-文档分工与演进.md) |
 | 子插件怎样接入跨域搜索？各域搜哪些字段，如何排查空结果？ | [12 跨域搜索](架构文档/12-跨域搜索.md) |
 | 会话角色怎样声明、注入、限制动作？升级后旧会话为什么失效？ | [13 会话角色](架构文档/13-会话角色.md) |
-| 哪些定时/阈值逻辑该搬进内置规则、哪些必须留在代码里？ | [14 自动化逻辑盘点](docs/架构文档/14-自动化逻辑盘点.md) |
+| 哪些定时/阈值逻辑该搬进内置规则、哪些必须留在代码里？ | [14 自动化逻辑盘点](架构文档/14-自动化逻辑盘点.md) |
 
 ## 读图时区分四种身份
 
