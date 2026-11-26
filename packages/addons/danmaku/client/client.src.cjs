@@ -78,12 +78,6 @@ function definition(host) {
         title: { zh: "配置", en: "Settings" },
         component: require("./views/config.cjs"),
       },
-      {
-        id: "actions",
-        icon: tab("play"),
-        title: { zh: "Action", en: "Actions" },
-        component: require("./views/actions.cjs"),
-      },
     ],
   };
 }

@@ -39,7 +39,6 @@ export function apply(ctx) {
       { id: "groups", title: { zh: "分组", en: "Groups" } },
       { id: "importExport", title: { zh: "导入导出", en: "Import / Export" } },
       { id: "config", title: { zh: "设置", en: "Settings" } },
-      { id: "actions", title: { zh: "Action", en: "Actions" } },
     ],
     capability: {
       taskOwnership: { boundary: "联系人用 contacts.create；跟进联系人的工作项用 tasks.create。", query: "contacts" },

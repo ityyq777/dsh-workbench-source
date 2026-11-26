@@ -4895,1161 +4895,6 @@ var require_stats = __commonJS({
   }
 });
 
-// packages/addons/lib/highlight.cjs
-var require_highlight = __commonJS({
-  "packages/addons/lib/highlight.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function(React) {
-      var h = React.createElement;
-      function sourceOf(keyword) {
-        var pattern = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        return pattern.replace(/[a-zA-Z]/g, function(letter) {
-          return "[" + letter.toLowerCase() + letter.toUpperCase() + "]";
-        });
-      }
-      return function createHighlight(prefix) {
-        var className = String(prefix || "wb") + "-hit";
-        function hit(rawText, rawKeyword) {
-          var text = rawText == null ? "" : String(rawText);
-          var keyword = rawKeyword == null ? "" : String(rawKeyword);
-          if (!keyword) return text;
-          var matcher, match, end = 0, parts = [];
-          try {
-            matcher = new RegExp(sourceOf(keyword), "g");
-          } catch (error) {
-            return text;
-          }
-          while (match = matcher.exec(text)) {
-            if (match.index > end) parts.push(text.slice(end, match.index));
-            parts.push(h("mark", { className, key: match.index }, match[0]));
-            end = match.index + match[0].length;
-            if (!match[0]) matcher.lastIndex += 1;
-          }
-          if (!parts.length) return text;
-          if (end < text.length) parts.push(text.slice(end));
-          return parts;
-        }
-        function Highlight(props) {
-          return hit(props.text, props.keyword);
-        }
-        Highlight.hit = hit;
-        return Highlight;
-      };
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
-var toKebabCase;
-var init_toKebabCase = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs"() {
-    toKebabCase = (string) => string?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
-function toLucideIconData(iconName, iconNode, aliases = []) {
-  if (iconNode == null) {
-    throw new Error("[lucide]: iconNode is required when icon name is used");
-  }
-  return {
-    name: toKebabCase(iconName),
-    size: 24,
-    node: iconNode,
-    ...aliases.length > 0 ? { aliases } : {}
-  };
-}
-var init_toLucideIconData = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs"() {
-    init_toKebabCase();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
-var toCamelCase;
-var init_toCamelCase = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs"() {
-    toCamelCase = (string) => {
-      let out = "";
-      let upperNext = false;
-      for (const ch of string) {
-        if (ch === "-" || ch === "_" || ch <= " ") {
-          upperNext = out.length > 0;
-          continue;
-        }
-        if (out.length === 0) {
-          out += ch.toLowerCase();
-        } else {
-          out += upperNext ? ch.toUpperCase() : ch;
-        }
-        upperNext = false;
-      }
-      return out;
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
-var toPascalCase;
-var init_toPascalCase = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs"() {
-    init_toCamelCase();
-    toPascalCase = (string) => {
-      const camelCase = toCamelCase(string);
-      return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
-var mergeClasses;
-var init_mergeClasses = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs"() {
-    mergeClasses = (...classes) => classes.filter((className, index, array) => {
-      return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
-    }).join(" ").trim();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
-var defaultAttributes;
-var init_defaultAttributes = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs"() {
-    defaultAttributes = {
-      xmlns: "http://www.w3.org/2000/svg",
-      width: 24,
-      height: 24,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": 2,
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round"
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
-function isDefined(value) {
-  return value !== null && value !== void 0;
-}
-function buildLucideIconNode(icon, params = {}) {
-  const attributeNames = params.attributeNames ?? {};
-  const getAttributeName = (attributeName) => attributeNames[attributeName] ?? attributeName;
-  const viewBoxWidth = icon.size ?? icon.width ?? defaultAttributes["width"];
-  const viewBoxHeight = icon.size ?? icon.height ?? defaultAttributes["height"];
-  const aliasClassNames = icon.aliases?.filter((alias) => typeof alias === "string" && alias.trim() !== "").map((alias) => `lucide-${alias}`) ?? [];
-  const iconClassNames = [...icon.name ? [`lucide-${icon.name}`] : [], ...aliasClassNames];
-  const classNamesFromClassName = params.className?.split(" ").filter(Boolean) ?? [];
-  const className = params.includeDefaultClasses === false ? mergeClasses(...classNamesFromClassName) : mergeClasses("lucide", ...iconClassNames, ...classNamesFromClassName);
-  const calculatedStrokeWidth = params.absoluteStrokeWidth ? Number(params.strokeWidth ?? defaultAttributes["stroke-width"]) * Number(icon.size ?? icon.width ?? defaultAttributes["width"]) / Number(params.size ?? params.width ?? defaultAttributes["width"]) : params.strokeWidth ?? defaultAttributes["stroke-width"];
-  const attributes = {
-    ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {
-      attrs[getAttributeName(attrName)] = value;
-      return attrs;
-    }, {}),
-    ..."color" in params && params.color && {
-      [getAttributeName("stroke")]: params.color
-    },
-    ..."size" in params && isDefined(params.size) && {
-      [getAttributeName("width")]: params.size,
-      [getAttributeName("height")]: params.size
-    },
-    ..."width" in params && isDefined(params.width) && {
-      [getAttributeName("width")]: params.width
-    },
-    ..."height" in params && isDefined(params.height) && {
-      [getAttributeName("height")]: params.height
-    },
-    [getAttributeName("stroke-width")]: calculatedStrokeWidth,
-    ...className && {
-      [getAttributeName("class")]: className
-    },
-    [getAttributeName("viewBox")]: `0 0 ${viewBoxWidth} ${viewBoxHeight}`,
-    ...params.hasA11yProp === false ? {
-      [getAttributeName("aria-hidden")]: "true"
-    } : {},
-    ..."attributes" in params && params.attributes
-  };
-  return [
-    "svg",
-    attributes,
-    icon.node.map((child) => {
-      const [name, attrs, children] = child;
-      const nextAttrs = params.nonScalingStroke ? { [getAttributeName("vector-effect")]: "non-scaling-stroke", ...attrs } : attrs;
-      return children ? [name, nextAttrs, children] : [name, nextAttrs];
-    })
-  ];
-}
-var init_buildLucideIconNode = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs"() {
-    init_defaultAttributes();
-    init_mergeClasses();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
-function buildLucideIconForReact(icon, params = {}) {
-  return buildLucideIconNode(icon, {
-    ...params,
-    attributeNames: {
-      ...params.attributeNames,
-      class: "className",
-      "stroke-width": "strokeWidth",
-      "stroke-linecap": "strokeLinecap",
-      "stroke-linejoin": "strokeLinejoin",
-      "vector-effect": "vectorEffect"
-    }
-  });
-}
-var init_buildLucideIconForReact = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs"() {
-    init_buildLucideIconNode();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
-var hasA11yProp;
-var init_hasA11yProp = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs"() {
-    hasA11yProp = (props) => {
-      for (const prop in props) {
-        if (prop.startsWith("aria-") || prop === "role" || prop === "title") {
-          return true;
-        }
-      }
-      return false;
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/context.mjs
-var import_react, LucideContext, useLucideContext;
-var init_context = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/context.mjs"() {
-    "use strict";
-    "use client";
-    import_react = require("react");
-    LucideContext = (0, import_react.createContext)({});
-    useLucideContext = () => (0, import_react.useContext)(LucideContext);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/Icon.mjs
-var import_react2, Icon;
-var init_Icon = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/Icon.mjs"() {
-    "use strict";
-    "use client";
-    import_react2 = require("react");
-    init_mergeClasses();
-    init_buildLucideIconForReact();
-    init_hasA11yProp();
-    init_context();
-    Icon = (0, import_react2.forwardRef)(
-      ({
-        color,
-        size,
-        width,
-        height,
-        strokeWidth,
-        absoluteStrokeWidth,
-        nonScalingStroke,
-        className = "",
-        children,
-        iconNode = [],
-        icon = {
-          node: iconNode,
-          aliases: [],
-          size: 24
-        },
-        ...rest
-      }, ref) => {
-        const {
-          size: contextSize = 24,
-          strokeWidth: contextStrokeWidth = 2,
-          absoluteStrokeWidth: contextAbsoluteStrokeWidth = false,
-          nonScalingStroke: contextNonScalingStroke = false,
-          color: contextColor = "currentColor",
-          className: contextClass = ""
-        } = useLucideContext() ?? {};
-        const hasAccessibleProp = Boolean(children) || hasA11yProp(rest);
-        const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
-          color: color ?? contextColor,
-          width: width ?? size ?? contextSize,
-          height: height ?? size ?? contextSize,
-          strokeWidth: strokeWidth ?? contextStrokeWidth,
-          absoluteStrokeWidth: absoluteStrokeWidth ?? contextAbsoluteStrokeWidth,
-          nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
-          className: mergeClasses(contextClass, className),
-          hasA11yProp: hasAccessibleProp,
-          attributes: rest
-        });
-        return (0, import_react2.createElement)(
-          name,
-          {
-            ref,
-            ...svgAttributes
-          },
-          [
-            ...builtIconNode.map(([tag, attrs]) => (0, import_react2.createElement)(tag, attrs)),
-            ...Array.isArray(children) ? children : [children]
-          ]
-        );
-      }
-    );
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
-function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
-  const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
-  const Component = (0, import_react3.forwardRef)(
-    ({ className, ...props }, ref) => (0, import_react3.createElement)(Icon, {
-      ref,
-      icon: iconData,
-      className,
-      ...props
-    })
-  );
-  if (iconData.name) {
-    Component.displayName = toPascalCase(iconData.name);
-  }
-  return Component;
-}
-var import_react3;
-var init_createLucideIcon = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/createLucideIcon.mjs"() {
-    import_react3 = require("react");
-    init_toLucideIconData();
-    init_toPascalCase();
-    init_Icon();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-var chevron_right_exports = {};
-__export(chevron_right_exports, {
-  __iconData: () => __iconData,
-  default: () => ChevronRight
-});
-var __iconData, ChevronRight;
-var init_chevron_right = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
-    init_createLucideIcon();
-    __iconData = {
-      name: "chevron-right",
-      size: 24,
-      node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
-    };
-    __iconData.node;
-    ChevronRight = createLucideIcon(__iconData);
-  }
-});
-
-// packages/addons/lib/disclosure-styles.cjs
-var require_disclosure_styles = __commonJS({
-  "packages/addons/lib/disclosure-styles.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = [
-      ".wb-disc{min-width:0;border:0;padding:0;margin:0}",
-      // 原生 details/summary 保留键盘与无障碍语义，这里只接管观感：去掉默认三角并铺满整行。
-      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px;border-radius:7px}",
-      ".wb-disc>summary::-webkit-details-marker{display:none}",
-      '.wb-disc>summary::marker{content:""}',
-      ".wb-disc>summary:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
-      ".wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent,var(--dsw-alias-brand-primary,Highlight));outline-offset:2px}",
-      ".wb-disc-chev{flex:0 0 auto;width:14px;height:14px;transition:transform 160ms ease}",
-      ".wb-disc[open]>summary .wb-disc-chev{transform:rotate(90deg)}",
-      ".wb-disc-title{min-width:0;overflow-wrap:anywhere}",
-      ".wb-disc-meta{font-weight:400;font-size:12px;color:var(--wb-muted,var(--dsw-alias-label-tertiary,GrayText))}",
-      ".wb-disc-body{margin-top:8px;min-width:0;animation:wb-disc-in 160ms ease}",
-      "@keyframes wb-disc-in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}",
-      "@media(prefers-reduced-motion:reduce){.wb-disc-chev{transition:none}.wb-disc-body{animation:none}}"
-    ].join("\n");
-  }
-});
-
-// packages/addons/lib/disclosure.cjs
-var require_disclosure = __commonJS({
-  "packages/addons/lib/disclosure.cjs"(exports2, module2) {
-    "use strict";
-    var ChevronRight2 = (init_chevron_right(), __toCommonJS(chevron_right_exports)).default;
-    function createDisclosure(React) {
-      var h = React.createElement;
-      function Disclosure(props) {
-        var attrs = Object.assign({ className: ("wb-disc " + (props.className || "")).trim() }, props.attrs || {});
-        if (props.open !== void 0) attrs.open = !!props.open;
-        else if (props.defaultOpen !== void 0) attrs.open = !!props.defaultOpen;
-        if (props.onToggle) attrs.onToggle = props.onToggle;
-        return h(
-          "details",
-          attrs,
-          h(
-            "summary",
-            null,
-            h(ChevronRight2, { className: "wb-disc-chev", "aria-hidden": true, focusable: false }),
-            h("span", { className: "wb-disc-title" }, props.title),
-            props.meta != null && props.meta !== "" ? h("span", { className: "wb-disc-meta" }, props.meta) : null
-          ),
-          h("div", { className: "wb-disc-body" }, props.children)
-        );
-      }
-      return { Disclosure, css: require_disclosure_styles() };
-    }
-    module2.exports = { createDisclosure, css: require_disclosure_styles() };
-  }
-});
-
-// packages/addons/lib/action-schema-style.cjs
-var require_action_schema_style = __commonJS({
-  "packages/addons/lib/action-schema-style.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function(PREFIX, DOMAIN) {
-      var P = PREFIX + "-as";
-      var hairline = "1px solid color-mix(in oklab,currentColor 8%,transparent)";
-      var CSS = [
-        "." + P + "{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;font-size:13px;color:inherit}",
-        "." + P + "-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-        "." + P + "-title{font-size:15px;font-weight:660;margin:0}",
-        "." + P + "-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
-        "." + P + "-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
-        "." + P + "-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-        "." + P + "-search{position:relative;flex:1 1 220px;min-width:0;display:flex;align-items:center}",
-        "." + P + "-search input{width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 10px 6px 30px}",
-        "." + P + "-search input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
-        "." + P + "-search .wbi-svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + " select{border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 8px;max-width:100%}",
-        "." + P + " select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
-        "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
-        "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
-        "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
-        "." + P + "-cardmeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;min-height:24px}",
-        "." + P + "-cardhead code{font-weight:640;overflow-wrap:anywhere;min-width:0}",
-        "." + P + "-hintline{margin:0;color:var(--dsw-alias-label-tertiary,inherit);font-size:11.5px;line-height:1.5}",
-        "." + P + "-origins{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0}",
-        "." + P + "-origins-label{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
-        "." + P + "-origin{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--wb-muted);cursor:pointer;user-select:none}",
-        // 该 action 本身不支持的来源：整项置灰、不可点，示意「不是没开，是开不了」。
-        "." + P + "-origin-off{opacity:.55;cursor:not-allowed}",
-        "." + P + "-origin input[type=checkbox]{width:13px;height:13px;margin:0;accent-color:var(--wb-accent);cursor:inherit}",
-        "." + P + "-origin input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-        "." + P + "-locked{border-color:var(--wb-warn,#b7791f);color:var(--wb-warn,#b7791f)}",
-        "." + P + "-desc{margin:0;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55;font-size:12.5px;overflow-wrap:anywhere}",
-        // 搜索命中：用品牌色透明度叠加而不是写死浅色，深浅主题都可读；继承文字颜色、不覆盖 ::selection。
-        "." + P + " mark." + P + "-hit{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 22%,transparent);color:inherit;border-radius:2px;padding:0;font:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}",
-        "." + P + "-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}",
-        "." + P + "-table th{text-align:left;font-weight:620;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit);padding:4px 8px 4px 0;white-space:nowrap}",
-        "." + P + "-table td{padding:4px 8px 4px 0;vertical-align:top;border-top:" + hairline + ";line-height:1.5;overflow-wrap:anywhere}",
-        "." + P + "-req{color:var(--dsw-alias-state-error-primary,#d9534f);font-weight:620}",
-        "." + P + "-opt{color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + "-none{color:var(--dsw-alias-label-tertiary,inherit);font-size:12px}",
-        "." + P + "-example{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}",
-        "." + P + "-examplehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
-        "." + P + "-pre{margin:0;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);color:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;overflow:auto;max-height:280px;white-space:pre-wrap;word-break:break-word}",
-        "." + P + "-copy{border:1px solid var(--wb-border,#e3e5e9);border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:2px 8px;cursor:pointer}",
-        "." + P + "-copy:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
-        "." + P + "-copy:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px}",
-        // 折叠头观感已收口到共享控件 disclosure-styles.cjs（.wb-disc），这里不再重复定义 details>summary。
-        "." + P + "-params{min-width:0}",
-        "." + P + "-empty{padding:24px;text-align:center;border:1px dashed var(--wb-border,#e3e5e9);border-radius:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + "-error{padding:12px;border:1px solid var(--dsw-alias-state-error-primary,#d9534f);border-radius:10px;color:var(--dsw-alias-state-error-primary,#d9534f);display:flex;gap:10px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}",
-        "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
-        // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
-        // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
-        "@media(max-width:760px){." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}." + P + "-search{grid-column:1/-1}." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}." + P + "-toolbar select{width:100%;min-width:0}." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}." + P + "-origins{justify-content:flex-start}." + P + "-table{display:block}." + P + "-table thead{display:none}." + P + "-table tbody{display:block}." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}." + P + "-table tr:first-child{border-top:0;padding-top:2px}." + P + "-table tr:last-child{padding-bottom:2px}." + P + "-table td{display:block;border:0;padding:0;min-width:0}." + P + "-table td:empty{display:none}." + P + "-pname{grid-area:name;font-weight:640}." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}}",
-        // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
-        "@media(min-width:521px) and (max-width:760px){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
-        "@media(max-width:420px){." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}." + P + "-card{padding:10px}." + P + "-table tr{padding:8px 0}}"
-      ].join("\n") + "\n" + require_disclosure_styles();
-      return function injectCss() {
-        if (typeof document === "undefined") return;
-        var id = "wb-addon-" + DOMAIN + "-actions-css";
-        var old = document.getElementById(id);
-        if (old) {
-          old.textContent = CSS;
-          return;
-        }
-        var style = document.createElement("style");
-        style.id = id;
-        style.setAttribute("data-wb-addon", "wb-addon-" + DOMAIN);
-        style.textContent = CSS;
-        document.head.appendChild(style);
-      };
-    };
-  }
-});
-
-// packages/addons/lib/action-schema-view.cjs
-var require_action_schema_view = __commonJS({
-  "packages/addons/lib/action-schema-view.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var createHighlight = require_highlight()(React);
-    var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
-    var h = React.createElement;
-    var COPY = {
-      zh: {
-        title: "Action",
-        hint: "\u8FD0\u884C\u65F6\u6CE8\u518C \xB7 \u53EA\u8BFB",
-        switchHint: "\u5141\u8BB8\u6765\u6E90\u843D\u672C\u673A\u3001\u5373\u6539\u5373\u751F\u6548\uFF1A\u52FE\u4E0A\u7684\u6765\u6E90\u624D\u80FD\u8C03\u7528\u8BE5 action\uFF0C\u5176\u4F59\u4F1A\u88AB ACTION_ORIGIN_DENIED \u62E6\u4E0B\u3002",
-        hostHint: "\u5BBF\u4E3B action \u7684\u5141\u8BB8\u6765\u6E90\uFF1B\u6807\u300C\u6765\u6E90\u56FA\u5B9A\u300D\u7684\u4E0D\u53EF\u4FEE\u6539\u3002",
-        originsLabel: "\u5141\u8BB8\u6765\u6E90",
-        originUi: "\u754C\u9762",
-        originPlugin: "\u63D2\u4EF6",
-        originAgent: "agent",
-        originSync: "\u540C\u6B65",
-        originsSaving: "\u4FDD\u5B58\u4E2D\u2026",
-        originsToast: "\u5DF2\u66F4\u65B0\u5141\u8BB8\u6765\u6E90",
-        originsFail: "\u66F4\u65B0\u5141\u8BB8\u6765\u6E90\u5931\u8D25",
-        originsEmpty: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u6765\u6E90",
-        originsUnsupported: "\u8BE5 action \u672C\u8EAB\u4E0D\u652F\u6301\u8FD9\u4E2A\u6765\u6E90",
-        originsPinned: "\u6765\u6E90\u56FA\u5B9A",
-        originsPinnedHint: "\u8BE5 action \u7684\u5141\u8BB8\u6765\u6E90\u88AB\u56FA\u5B9A\uFF08\u5B89\u5168\u7EA6\u675F\uFF09\uFF0C\u4E0D\u80FD\u4FEE\u6539",
-        domain: "\u57DF",
-        versionLabel: "\u7248\u672C",
-        shell: "\u5BBF\u4E3B",
-        count: function(shown, total) {
-          return shown + " / " + total + " \u4E2A action";
-        },
-        search: "\u641C\u7D22\u540D\u79F0\u3001\u63CF\u8FF0\u3001\u53C2\u6570\uFF08\u547D\u4E2D\u5904\u9AD8\u4EAE\uFF09",
-        filterReq: "\u5FC5\u586B\u7B5B\u9009",
-        all: "\u5168\u90E8",
-        onlyRequired: "\u542B\u5FC5\u586B\u9879",
-        onlyOptional: "\u65E0\u5FC5\u586B\u9879",
-        filterType: "\u53C2\u6570\u7C7B\u578B",
-        allTypes: "\u5168\u90E8\u7C7B\u578B",
-        filterOrigin: "\u5141\u8BB8\u6765\u6E90",
-        allOrigins: "\u5168\u90E8\u6765\u6E90",
-        colName: "\u53C2\u6570",
-        colType: "\u7C7B\u578B",
-        colReq: "\u5FC5\u586B",
-        colExtra: "\u9ED8\u8BA4 / \u679A\u4E3E / \u7EA6\u675F",
-        colDesc: "\u8BF4\u660E",
-        required: "\u5FC5\u586B",
-        optional: "\u53EF\u9009",
-        noParams: "\u65E0\u53C2\u6570",
-        paramCount: function(n) {
-          return n + " \u4E2A\u53C2\u6570";
-        },
-        params: "\u53C2\u6570",
-        requiredCount: function(n) {
-          return "\u5FC5\u586B " + n;
-        },
-        examples: "\u793A\u4F8B",
-        noExamples: "\u65E0\u793A\u4F8B",
-        copy: "\u590D\u5236",
-        copied: "\u5DF2\u590D\u5236",
-        raw: "\u539F\u59CB JSON Schema",
-        loading: "\u8F7D\u5165\u4E2D\u2026",
-        loadFail: "\u8BFB\u53D6 action schema \u5931\u8D25",
-        retry: "\u91CD\u8BD5",
-        empty: "\u6CA1\u6709\u5339\u914D\u7684 action",
-        emptyRegistry: "\u8BE5\u57DF\u6CA1\u6709\u6CE8\u518C action",
-        envelope: "\u9ED8\u8BA4",
-        enumLabel: "\u679A\u4E3E",
-        range: "\u8303\u56F4",
-        length: "\u957F\u5EA6",
-        pattern: "\u6B63\u5219",
-        format: "\u683C\u5F0F",
-        items: "\u5143\u7D20\u6570"
-      },
-      en: {
-        title: "Actions",
-        hint: "runtime registry \xB7 read-only",
-        switchHint: "Allowed origins are stored locally and apply immediately: only checked origins may call the action; others get ACTION_ORIGIN_DENIED.",
-        hostHint: "Allowed origins for host actions; items marked pinned cannot be changed.",
-        originsLabel: "Origins",
-        originUi: "UI",
-        originPlugin: "Plugin",
-        originAgent: "Agent",
-        originSync: "Sync",
-        originsSaving: "Saving\u2026",
-        originsToast: "Allowed origins updated",
-        originsFail: "Failed to update allowed origins",
-        originsEmpty: "Keep at least one origin",
-        originsUnsupported: "This action does not support this origin",
-        originsPinned: "Pinned",
-        originsPinnedHint: "Allowed origins are pinned for this action (security constraint) and cannot be changed",
-        originsDefaultOn: "Allowed by default",
-        originsDefaultOff: "Off by default, can be enabled",
-        domain: "Domain",
-        versionLabel: "Version",
-        shell: "Host",
-        count: function(shown, total) {
-          return shown + " / " + total + " actions";
-        },
-        search: "Search name, description, params (matches highlighted)",
-        filterReq: "Required",
-        all: "All",
-        onlyRequired: "Has required",
-        onlyOptional: "No required",
-        filterType: "Param type",
-        allTypes: "All types",
-        filterOrigin: "Origins",
-        allOrigins: "All origins",
-        colName: "Param",
-        colType: "Type",
-        colReq: "Required",
-        colExtra: "Default / enum / constraints",
-        colDesc: "Description",
-        required: "required",
-        optional: "optional",
-        noParams: "No parameters",
-        paramCount: function(n) {
-          return n + " params";
-        },
-        params: "Parameters",
-        requiredCount: function(n) {
-          return n + " required";
-        },
-        examples: "Examples",
-        noExamples: "No examples",
-        copy: "Copy",
-        copied: "Copied",
-        raw: "Raw JSON Schema",
-        loading: "Loading\u2026",
-        loadFail: "Failed to read action schema",
-        retry: "Retry",
-        empty: "No matching action",
-        emptyRegistry: "This domain has no registered action",
-        envelope: "Default",
-        enumLabel: "Enum",
-        range: "Range",
-        length: "Length",
-        pattern: "Pattern",
-        format: "Format",
-        items: "Items"
-      }
-    };
-    function typeLabel(schema) {
-      if (!schema || typeof schema !== "object") return "";
-      if (Array.isArray(schema.type)) return schema.type.join(" | ");
-      if (typeof schema.type === "string") {
-        if (schema.type === "array" && schema.items) {
-          var inner = typeLabel(schema.items);
-          return inner ? inner + "[]" : "array";
-        }
-        return schema.type;
-      }
-      if (Array.isArray(schema.oneOf)) return schema.oneOf.map(typeLabel).filter(Boolean).join(" | ");
-      if (Array.isArray(schema.anyOf)) return schema.anyOf.map(typeLabel).filter(Boolean).join(" | ");
-      return "";
-    }
-    function typeNames(schema) {
-      var label = typeLabel(schema);
-      if (!label) return [];
-      return label.split("|").map(function(x) {
-        return x.trim().replace(/\[\]$/, "");
-      }).filter(Boolean);
-    }
-    function scalar(value) {
-      if (typeof value === "string") return JSON.stringify(value);
-      return String(value);
-    }
-    function extraText(schema, t) {
-      if (!schema || typeof schema !== "object") return "";
-      var parts = [];
-      if (Object.prototype.hasOwnProperty.call(schema, "default")) {
-        parts.push(t.envelope + " " + scalar(schema.default));
-      }
-      if (Array.isArray(schema.enum)) {
-        parts.push(t.enumLabel + " " + schema.enum.map(scalar).join(" / "));
-      }
-      if (typeof schema.minimum === "number" || typeof schema.maximum === "number") {
-        var lo = typeof schema.minimum === "number" ? schema.minimum : null;
-        var hi = typeof schema.maximum === "number" ? schema.maximum : null;
-        if (lo !== null && hi !== null) parts.push(t.range + " \u2265" + lo + " \u4E14 \u2264" + hi);
-        else if (lo !== null) parts.push(t.range + " \u2265" + lo);
-        else parts.push(t.range + " \u2264" + hi);
-      }
-      if (typeof schema.minLength === "number" || typeof schema.maxLength === "number") {
-        parts.push(t.length + " " + (schema.minLength ?? 0) + "\u2013" + (schema.maxLength ?? "\u221E"));
-      }
-      if (typeof schema.minItems === "number" || typeof schema.maxItems === "number") {
-        parts.push(t.items + " " + (schema.minItems ?? 0) + "\u2013" + (schema.maxItems ?? "\u221E"));
-      }
-      if (typeof schema.pattern === "string") parts.push(t.pattern + " " + schema.pattern);
-      if (typeof schema.format === "string") parts.push(t.format + " " + schema.format);
-      return parts.join(" \xB7 ");
-    }
-    function paramRows(action) {
-      var input = action && action.input && typeof action.input === "object" ? action.input : {};
-      var props = input.properties && typeof input.properties === "object" ? input.properties : {};
-      var required = Array.isArray(input.required) ? input.required : [];
-      return Object.keys(props).map(function(key) {
-        var schema = props[key] && typeof props[key] === "object" ? props[key] : {};
-        return {
-          name: key,
-          schema,
-          type: typeLabel(schema),
-          types: typeNames(schema),
-          required: required.indexOf(key) >= 0,
-          description: typeof schema.description === "string" ? schema.description : ""
-        };
-      });
-    }
-    module2.exports = function createActionSchemaView(options) {
-      var raw = String(options.domain || "");
-      var SOURCE = options.source === "actions.list" ? "actions.list" : "actionSchema";
-      var DOMAIN = SOURCE === "actions.list" ? raw : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
-      var LIST_DOMAIN = options.listDomain ? String(options.listDomain) : DOMAIN;
-      var prefix = options.prefix;
-      var P = prefix + "-as";
-      var Icon2 = options.Icon || null;
-      var injectCss = require_action_schema_style()(prefix, DOMAIN);
-      var Highlight = createHighlight(P);
-      function icon(name, size) {
-        return Icon2 ? h(Icon2, { name, size: size || 14 }) : null;
-      }
-      function plainCopy(text) {
-        if (typeof document === "undefined") return;
-        var area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "readonly");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        try {
-          document.execCommand("copy");
-        } catch (e) {
-        }
-        document.body.removeChild(area);
-      }
-      function ActionSchemaView(props) {
-        var lang = props.lang === "en" ? "en" : "zh";
-        var t = COPY[lang];
-        var api = props.api;
-        var snapState = React.useState(null);
-        var snap = snapState[0], setSnap = snapState[1];
-        var errState = React.useState("");
-        var err = errState[0], setErr = errState[1];
-        var loadingState = React.useState(true);
-        var loading = loadingState[0], setLoading = loadingState[1];
-        var reloadState = React.useState(0);
-        var reload = reloadState[0], setReload = reloadState[1];
-        var queryState = React.useState("");
-        var query = queryState[0], setQuery = queryState[1];
-        var reqState = React.useState("all");
-        var reqMode = reqState[0], setReqMode = reqState[1];
-        var typeState = React.useState("");
-        var typePick = typeState[0], setTypePick = typeState[1];
-        var originFilterState = React.useState("");
-        var originPick = originFilterState[0], setOriginPick = originFilterState[1];
-        var toastState = React.useState("");
-        var toast = toastState[0], setToast = toastState[1];
-        var savingState = React.useState("");
-        var saving = savingState[0], setSaving = savingState[1];
-        var foldsState = React.useState({});
-        var folds = foldsState[0], setFolds = foldsState[1];
-        React.useEffect(function() {
-          injectCss();
-        }, []);
-        React.useEffect(function() {
-          var alive = true;
-          setLoading(true);
-          setErr("");
-          var pending;
-          var actionName = SOURCE === "actions.list" ? "actions.list" : DOMAIN.replace(/^wb-addon-/, "") + ".actionSchema";
-          var callArgs = SOURCE === "actions.list" ? { detail: true, domain: LIST_DOMAIN } : void 0;
-          if (api && typeof api.call === "function") {
-            pending = Promise.resolve(api.call(actionName, callArgs)).then(function(r) {
-              if (r && r.ok === false) return r;
-              return r && r.result || r;
-            });
-          } else {
-            pending = Promise.reject(new Error("no call api"));
-          }
-          Promise.resolve(pending).then(function(r) {
-            if (!alive) return;
-            if (!r || r.ok === false) {
-              setSnap(null);
-              setErr(String(r && (r.error || r.text) || t.loadFail));
-            } else {
-              setSnap(r);
-            }
-            setLoading(false);
-          }, function(e) {
-            if (!alive) return;
-            setSnap(null);
-            setErr(String(e && e.message || e || t.loadFail));
-            setLoading(false);
-          });
-          return function() {
-            alive = false;
-          };
-        }, [reload]);
-        function copy(text) {
-          var done = function() {
-            setToast(t.copied);
-          };
-          if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            navigator.clipboard.writeText(text).then(done, function() {
-              plainCopy(text);
-              done();
-            });
-            return;
-          }
-          plainCopy(text);
-          done();
-        }
-        var ORIGINS = ["ui", "plugin", "agent", "sync"];
-        var originText = { ui: t.originUi, plugin: t.originPlugin, agent: t.originAgent, sync: t.originSync };
-        function setOrigins(action, origin) {
-          var name = action.name;
-          var current = Array.isArray(action.origins) ? action.origins.slice() : [];
-          var index = current.indexOf(origin);
-          var next = index >= 0 ? current.filter(function(o) {
-            return o !== origin;
-          }) : current.concat([origin]);
-          if (next.length === 0) {
-            setToast(t.originsEmpty);
-            return;
-          }
-          next = ORIGINS.filter(function(o) {
-            return next.indexOf(o) >= 0;
-          });
-          setSaving(name);
-          setToast("");
-          var fail = function(e) {
-            setSaving("");
-            setToast(t.originsFail + "\uFF1A" + String(e && e.message || e || ""));
-          };
-          var done = function(r) {
-            setSaving("");
-            var payload = r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
-            if (r && r.ok === false) {
-              setToast(t.originsFail + "\uFF1A" + String(r.error || r.text || ""));
-              return;
-            }
-            var value = payload && Array.isArray(payload.origins) ? payload.origins : next;
-            var source = payload && typeof payload.source === "string" ? payload.source : action.originsSource;
-            setSnap(function(prev) {
-              if (!prev || !Array.isArray(prev.actions)) return prev;
-              return Object.assign({}, prev, {
-                actions: prev.actions.map(function(a) {
-                  if (!a || a.name !== name) return a;
-                  return Object.assign({}, a, { origins: value, originsSource: source });
-                })
-              });
-            });
-            setToast(t.originsToast);
-          };
-          if (!api || typeof api.call !== "function") {
-            fail(new Error("no call api"));
-            return;
-          }
-          Promise.resolve(api.call("actions.setActionOrigins", { action: name, origins: next })).then(done, fail);
-        }
-        function paramsOpen(action) {
-          if (Object.prototype.hasOwnProperty.call(folds, action.name)) return folds[action.name] === true;
-          return Boolean(String(query || "").trim()) || reqMode !== "all" || Boolean(typePick);
-        }
-        function resetFolds() {
-          setFolds(function(prev) {
-            return Object.keys(prev).length ? {} : prev;
-          });
-        }
-        var all = snap && Array.isArray(snap.actions) ? snap.actions.filter(function(a) {
-          return a && a.domain === DOMAIN;
-        }) : [];
-        var info = snap && Array.isArray(snap.domains) ? snap.domains.filter(function(d) {
-          return d && d.id === DOMAIN;
-        })[0] || null : null;
-        var typeOptions = [];
-        all.forEach(function(a) {
-          paramRows(a).forEach(function(row) {
-            row.types.forEach(function(name) {
-              if (typeOptions.indexOf(name) < 0) typeOptions.push(name);
-            });
-          });
-        });
-        typeOptions.sort();
-        var kw = String(query || "").trim();
-        var q = kw.toLowerCase();
-        var visible = all.filter(function(a) {
-          var rows = paramRows(a);
-          if (q) {
-            var hay = [a.name || "", a.description || ""].concat(rows.map(function(row) {
-              return row.name + " " + row.type + " " + row.description;
-            })).join(" ").toLowerCase();
-            if (hay.indexOf(q) < 0) return false;
-          }
-          var hasRequired = rows.some(function(row) {
-            return row.required;
-          });
-          if (reqMode === "required" && !hasRequired) return false;
-          if (reqMode === "optional" && hasRequired) return false;
-          if (typePick && !rows.some(function(row) {
-            return row.types.indexOf(typePick) >= 0;
-          })) return false;
-          if (originPick && (!Array.isArray(a.origins) || a.origins.indexOf(originPick) < 0)) return false;
-          return true;
-        });
-        function paramRow(row) {
-          var extra = extraText(row.schema, t);
-          return h(
-            "tr",
-            { key: row.name },
-            h("td", { className: P + "-mono " + P + "-pname" }, Highlight.hit(row.name, kw)),
-            h("td", { className: P + "-mono " + P + "-ptype" }, Highlight.hit(row.type, kw)),
-            h(
-              "td",
-              { className: row.required ? P + "-req " + P + "-pneed" : P + "-opt " + P + "-pneed" },
-              row.required ? t.required : t.optional
-            ),
-            // extra（默认 / 枚举 / 约束）不在过滤 haystack 里，因此也不高亮，保持「显示即命中」口径。
-            h("td", { className: P + "-mono " + P + "-pextra" }, extra),
-            h("td", { className: P + "-pdesc" }, Highlight.hit(row.description, kw))
-          );
-        }
-        function originsChips(action) {
-          if (!Array.isArray(action.origins)) return null;
-          if (action.originsSource === "invalid") {
-            return h("span", { className: P + "-badge " + P + "-locked", title: t.originsPinnedHint, "data-origins-invalid": action.name }, t.originsPinned);
-          }
-          var busy = saving === action.name;
-          var pinned = action.name === "actions.setActionOrigins";
-          var supported = Array.isArray(action.originsDeclared) ? action.originsDeclared : action.origins;
-          return h(
-            "div",
-            { className: P + "-origins", "data-origins-row": action.name },
-            h("span", { className: P + "-origins-label" }, t.originsLabel),
-            ORIGINS.map(function(origin) {
-              var on = action.origins.indexOf(origin) >= 0;
-              var allowed = supported.indexOf(origin) >= 0;
-              var preset = Array.isArray(action.originsDefault) ? action.originsDefault : supported;
-              var byDefault = preset.indexOf(origin) >= 0;
-              return h(
-                "label",
-                {
-                  key: origin,
-                  className: P + "-origin" + (allowed ? "" : " " + P + "-origin-off"),
-                  title: pinned ? t.originsPinnedHint : !allowed ? t.originsUnsupported : originText[origin] + " \xB7 " + action.name + " \xB7 " + (byDefault ? t.originsDefaultOn : t.originsDefaultOff)
-                },
-                h("input", {
-                  type: "checkbox",
-                  checked: on,
-                  disabled: busy || pinned || !allowed,
-                  "data-origin": origin,
-                  "data-origin-row": action.name,
-                  "data-origin-supported": allowed ? "1" : "0",
-                  onChange: function() {
-                    setOrigins(action, origin);
-                  }
-                }),
-                h("span", null, originText[origin])
-              );
-            }),
-            busy ? h("span", { className: P + "-origins-label" }, t.originsSaving) : null
-          );
-        }
-        function card(action) {
-          var rows = paramRows(action);
-          var required = rows.filter(function(row) {
-            return row.required;
-          }).length;
-          var open = paramsOpen(action);
-          var examples = Array.isArray(action.examples) ? action.examples : [];
-          return h(
-            "div",
-            { className: P + "-card", key: action.name },
-            h(
-              "div",
-              { className: P + "-cardhead" },
-              h(
-                "div",
-                { className: P + "-cardmeta" },
-                h("code", { className: P + "-mono" }, Highlight.hit(action.name, kw)),
-                h("span", { className: P + "-badge" }, rows.length ? t.paramCount(rows.length) : t.noParams),
-                rows.some(function(row) {
-                  return row.required;
-                }) ? h("span", { className: P + "-badge " + P + "-req" }, t.required) : null
-              ),
-              originsChips(action)
-            ),
-            action.description ? h("p", { className: P + "-desc" }, Highlight.hit(action.description, kw)) : null,
-            rows.length ? h(
-              Disclosure,
-              {
-                className: P + "-params",
-                title: t.params,
-                meta: required ? t.requiredCount(required) : "",
-                attrs: { "data-params-fold": action.name },
-                open,
-                // 原生 details 自带键盘与无障碍语义，这里只记下用户的开合；
-                // 筛选变化引起的程序性开合也会触发 toggle，记下的值与当次默认一致，随后由 resetFolds 清掉。
-                onToggle: function(e) {
-                  var next = !!(e && e.currentTarget && e.currentTarget.open);
-                  setFolds(function(prev) {
-                    if (prev[action.name] === next) return prev;
-                    var out = Object.assign({}, prev);
-                    out[action.name] = next;
-                    return out;
-                  });
-                }
-              },
-              h(
-                "table",
-                { className: P + "-table" },
-                h("thead", null, h(
-                  "tr",
-                  null,
-                  h("th", null, t.colName),
-                  h("th", null, t.colType),
-                  h("th", null, t.colReq),
-                  h("th", null, t.colExtra),
-                  h("th", null, t.colDesc)
-                )),
-                h("tbody", null, rows.map(paramRow))
-              )
-            ) : h("div", { className: P + "-none" }, t.noParams),
-            h(
-              "div",
-              { className: P + "-example" },
-              h(
-                "div",
-                { className: P + "-examplehead" },
-                h("span", { className: P + "-none" }, t.examples),
-                examples.length ? h("button", {
-                  type: "button",
-                  className: P + "-copy",
-                  "data-copy-example": action.name,
-                  onClick: function() {
-                    copy(JSON.stringify(examples.length === 1 ? examples[0] : examples, null, 2));
-                  }
-                }, t.copy) : null
-              ),
-              examples.length ? examples.map(function(example, index) {
-                return h("pre", { className: P + "-pre", key: index }, JSON.stringify(example, null, 2));
-              }) : h("div", { className: P + "-none" }, t.noExamples)
-            ),
-            h(
-              Disclosure,
-              { title: t.raw },
-              h("pre", { className: P + "-pre" }, JSON.stringify(action.input || {}, null, 2))
-            )
-          );
-        }
-        var body;
-        if (loading) {
-          body = h("div", { className: P + "-empty", role: "status" }, t.loading);
-        } else if (err) {
-          body = h(
-            "div",
-            { className: P + "-error", role: "alert" },
-            h("span", null, t.loadFail + "\uFF1A" + err),
-            h("button", { type: "button", className: P + "-copy", onClick: function() {
-              setReload(reload + 1);
-            } }, t.retry)
-          );
-        } else if (!all.length) {
-          body = h("div", { className: P + "-empty" }, t.emptyRegistry);
-        } else if (!visible.length) {
-          body = h("div", { className: P + "-empty" }, t.empty);
-        } else {
-          body = h("div", { className: P + "-list" }, visible.map(card));
-        }
-        return h(
-          "div",
-          { className: P },
-          h(
-            "div",
-            { className: P + "-head" },
-            h("h3", { className: P + "-title" }, t.title),
-            h("span", { className: P + "-badge" }, t.domain + " " + DOMAIN),
-            info && info.version ? h("span", { className: P + "-badge" }, t.versionLabel + " v" + info.version) : null,
-            snap && snap.shellVersion ? h("span", { className: P + "-badge" }, t.shell + " v" + snap.shellVersion) : null,
-            h("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
-            h("span", { className: P + "-none" }, t.hint)
-          ),
-          h("p", { className: P + "-hintline" }, SOURCE === "actions.list" ? t.hostHint : t.switchHint),
-          snap ? h(
-            "div",
-            { className: P + "-toolbar" },
-            h(
-              "label",
-              { className: P + "-search" },
-              icon("search", 14),
-              h("input", {
-                type: "search",
-                value: query,
-                placeholder: t.search,
-                "aria-label": t.search,
-                onChange: function(e) {
-                  setQuery(e.target.value);
-                  resetFolds();
-                }
-              })
-            ),
-            h(
-              "label",
-              { className: P + "-none" },
-              t.filterReq + " ",
-              h(
-                "select",
-                { value: reqMode, "aria-label": t.filterReq, onChange: function(e) {
-                  setReqMode(e.target.value);
-                  resetFolds();
-                } },
-                h("option", { value: "all" }, t.all),
-                h("option", { value: "required" }, t.onlyRequired),
-                h("option", { value: "optional" }, t.onlyOptional)
-              )
-            ),
-            h(
-              "label",
-              { className: P + "-none" },
-              t.filterType + " ",
-              h(
-                "select",
-                { value: typePick, "aria-label": t.filterType, onChange: function(e) {
-                  setTypePick(e.target.value);
-                  resetFolds();
-                } },
-                h("option", { value: "" }, t.allTypes),
-                typeOptions.map(function(name) {
-                  return h("option", { value: name, key: name }, name);
-                })
-              )
-            ),
-            h(
-              "label",
-              { className: P + "-none" },
-              t.filterOrigin + " ",
-              h(
-                "select",
-                { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function(e) {
-                  setOriginPick(e.target.value);
-                } },
-                h("option", { value: "" }, t.allOrigins),
-                ORIGINS.map(function(origin) {
-                  return h("option", { value: origin, key: origin }, originText[origin]);
-                })
-              )
-            )
-          ) : null,
-          body,
-          toast ? h("div", { className: P + "-toast", role: "status" }, toast) : null
-        );
-      }
-      return { ActionSchemaView, DOMAIN, typeLabel, paramRows };
-    };
-  }
-});
-
-// packages/addons/tasks/client/views/actions.cjs
-var require_actions = __commonJS({
-  "packages/addons/tasks/client/views/actions.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = require_action_schema_view()({
-      domain: "tasks",
-      prefix: "wbt"
-    });
-  }
-});
-
 // packages/addons/lib/body-copy.cjs
 var require_body_copy = __commonJS({
   "packages/addons/lib/body-copy.cjs"(exports2, module2) {
@@ -6512,17 +5357,305 @@ var require_icons = __commonJS({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+var toKebabCase;
+var init_toKebabCase = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs"() {
+    toKebabCase = (string) => string?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
+function toLucideIconData(iconName, iconNode, aliases = []) {
+  if (iconNode == null) {
+    throw new Error("[lucide]: iconNode is required when icon name is used");
+  }
+  return {
+    name: toKebabCase(iconName),
+    size: 24,
+    node: iconNode,
+    ...aliases.length > 0 ? { aliases } : {}
+  };
+}
+var init_toLucideIconData = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs"() {
+    init_toKebabCase();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+var toCamelCase;
+var init_toCamelCase = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs"() {
+    toCamelCase = (string) => {
+      let out = "";
+      let upperNext = false;
+      for (const ch of string) {
+        if (ch === "-" || ch === "_" || ch <= " ") {
+          upperNext = out.length > 0;
+          continue;
+        }
+        if (out.length === 0) {
+          out += ch.toLowerCase();
+        } else {
+          out += upperNext ? ch.toUpperCase() : ch;
+        }
+        upperNext = false;
+      }
+      return out;
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+var toPascalCase;
+var init_toPascalCase = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs"() {
+    init_toCamelCase();
+    toPascalCase = (string) => {
+      const camelCase = toCamelCase(string);
+      return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+var mergeClasses;
+var init_mergeClasses = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs"() {
+    mergeClasses = (...classes) => classes.filter((className, index, array) => {
+      return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+    }).join(" ").trim();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
+var defaultAttributes;
+var init_defaultAttributes = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs"() {
+    defaultAttributes = {
+      xmlns: "http://www.w3.org/2000/svg",
+      width: 24,
+      height: 24,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": 2,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
+function isDefined(value) {
+  return value !== null && value !== void 0;
+}
+function buildLucideIconNode(icon, params = {}) {
+  const attributeNames = params.attributeNames ?? {};
+  const getAttributeName = (attributeName) => attributeNames[attributeName] ?? attributeName;
+  const viewBoxWidth = icon.size ?? icon.width ?? defaultAttributes["width"];
+  const viewBoxHeight = icon.size ?? icon.height ?? defaultAttributes["height"];
+  const aliasClassNames = icon.aliases?.filter((alias) => typeof alias === "string" && alias.trim() !== "").map((alias) => `lucide-${alias}`) ?? [];
+  const iconClassNames = [...icon.name ? [`lucide-${icon.name}`] : [], ...aliasClassNames];
+  const classNamesFromClassName = params.className?.split(" ").filter(Boolean) ?? [];
+  const className = params.includeDefaultClasses === false ? mergeClasses(...classNamesFromClassName) : mergeClasses("lucide", ...iconClassNames, ...classNamesFromClassName);
+  const calculatedStrokeWidth = params.absoluteStrokeWidth ? Number(params.strokeWidth ?? defaultAttributes["stroke-width"]) * Number(icon.size ?? icon.width ?? defaultAttributes["width"]) / Number(params.size ?? params.width ?? defaultAttributes["width"]) : params.strokeWidth ?? defaultAttributes["stroke-width"];
+  const attributes = {
+    ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {
+      attrs[getAttributeName(attrName)] = value;
+      return attrs;
+    }, {}),
+    ..."color" in params && params.color && {
+      [getAttributeName("stroke")]: params.color
+    },
+    ..."size" in params && isDefined(params.size) && {
+      [getAttributeName("width")]: params.size,
+      [getAttributeName("height")]: params.size
+    },
+    ..."width" in params && isDefined(params.width) && {
+      [getAttributeName("width")]: params.width
+    },
+    ..."height" in params && isDefined(params.height) && {
+      [getAttributeName("height")]: params.height
+    },
+    [getAttributeName("stroke-width")]: calculatedStrokeWidth,
+    ...className && {
+      [getAttributeName("class")]: className
+    },
+    [getAttributeName("viewBox")]: `0 0 ${viewBoxWidth} ${viewBoxHeight}`,
+    ...params.hasA11yProp === false ? {
+      [getAttributeName("aria-hidden")]: "true"
+    } : {},
+    ..."attributes" in params && params.attributes
+  };
+  return [
+    "svg",
+    attributes,
+    icon.node.map((child) => {
+      const [name, attrs, children] = child;
+      const nextAttrs = params.nonScalingStroke ? { [getAttributeName("vector-effect")]: "non-scaling-stroke", ...attrs } : attrs;
+      return children ? [name, nextAttrs, children] : [name, nextAttrs];
+    })
+  ];
+}
+var init_buildLucideIconNode = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs"() {
+    init_defaultAttributes();
+    init_mergeClasses();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
+function buildLucideIconForReact(icon, params = {}) {
+  return buildLucideIconNode(icon, {
+    ...params,
+    attributeNames: {
+      ...params.attributeNames,
+      class: "className",
+      "stroke-width": "strokeWidth",
+      "stroke-linecap": "strokeLinecap",
+      "stroke-linejoin": "strokeLinejoin",
+      "vector-effect": "vectorEffect"
+    }
+  });
+}
+var init_buildLucideIconForReact = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs"() {
+    init_buildLucideIconNode();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+var hasA11yProp;
+var init_hasA11yProp = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs"() {
+    hasA11yProp = (props) => {
+      for (const prop in props) {
+        if (prop.startsWith("aria-") || prop === "role" || prop === "title") {
+          return true;
+        }
+      }
+      return false;
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/context.mjs
+var import_react, LucideContext, useLucideContext;
+var init_context = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/context.mjs"() {
+    "use strict";
+    "use client";
+    import_react = require("react");
+    LucideContext = (0, import_react.createContext)({});
+    useLucideContext = () => (0, import_react.useContext)(LucideContext);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/Icon.mjs
+var import_react2, Icon;
+var init_Icon = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/Icon.mjs"() {
+    "use strict";
+    "use client";
+    import_react2 = require("react");
+    init_mergeClasses();
+    init_buildLucideIconForReact();
+    init_hasA11yProp();
+    init_context();
+    Icon = (0, import_react2.forwardRef)(
+      ({
+        color,
+        size,
+        width,
+        height,
+        strokeWidth,
+        absoluteStrokeWidth,
+        nonScalingStroke,
+        className = "",
+        children,
+        iconNode = [],
+        icon = {
+          node: iconNode,
+          aliases: [],
+          size: 24
+        },
+        ...rest
+      }, ref) => {
+        const {
+          size: contextSize = 24,
+          strokeWidth: contextStrokeWidth = 2,
+          absoluteStrokeWidth: contextAbsoluteStrokeWidth = false,
+          nonScalingStroke: contextNonScalingStroke = false,
+          color: contextColor = "currentColor",
+          className: contextClass = ""
+        } = useLucideContext() ?? {};
+        const hasAccessibleProp = Boolean(children) || hasA11yProp(rest);
+        const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
+          color: color ?? contextColor,
+          width: width ?? size ?? contextSize,
+          height: height ?? size ?? contextSize,
+          strokeWidth: strokeWidth ?? contextStrokeWidth,
+          absoluteStrokeWidth: absoluteStrokeWidth ?? contextAbsoluteStrokeWidth,
+          nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
+          className: mergeClasses(contextClass, className),
+          hasA11yProp: hasAccessibleProp,
+          attributes: rest
+        });
+        return (0, import_react2.createElement)(
+          name,
+          {
+            ref,
+            ...svgAttributes
+          },
+          [
+            ...builtIconNode.map(([tag, attrs]) => (0, import_react2.createElement)(tag, attrs)),
+            ...Array.isArray(children) ? children : [children]
+          ]
+        );
+      }
+    );
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
+  const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
+  const Component = (0, import_react3.forwardRef)(
+    ({ className, ...props }, ref) => (0, import_react3.createElement)(Icon, {
+      ref,
+      icon: iconData,
+      className,
+      ...props
+    })
+  );
+  if (iconData.name) {
+    Component.displayName = toPascalCase(iconData.name);
+  }
+  return Component;
+}
+var import_react3;
+var init_createLucideIcon = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/createLucideIcon.mjs"() {
+    import_react3 = require("react");
+    init_toLucideIconData();
+    init_toPascalCase();
+    init_Icon();
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 var sliders_horizontal_exports = {};
 __export(sliders_horizontal_exports, {
-  __iconData: () => __iconData2,
+  __iconData: () => __iconData,
   default: () => SlidersHorizontal
 });
-var __iconData2, SlidersHorizontal;
+var __iconData, SlidersHorizontal;
 var init_sliders_horizontal = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
     init_createLucideIcon();
-    __iconData2 = {
+    __iconData = {
       name: "sliders-horizontal",
       size: 24,
       node: [
@@ -6537,22 +5670,22 @@ var init_sliders_horizontal = __esm({
         ["path", { d: "M8 12H3", key: "a7s4jb" }]
       ]
     };
-    __iconData2.node;
-    SlidersHorizontal = createLucideIcon(__iconData2);
+    __iconData.node;
+    SlidersHorizontal = createLucideIcon(__iconData);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chart-column.mjs
 var chart_column_exports = {};
 __export(chart_column_exports, {
-  __iconData: () => __iconData3,
+  __iconData: () => __iconData2,
   default: () => ChartColumn
 });
-var __iconData3, ChartColumn;
+var __iconData2, ChartColumn;
 var init_chart_column = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chart-column.mjs"() {
     init_createLucideIcon();
-    __iconData3 = {
+    __iconData2 = {
       name: "chart-column",
       size: 24,
       node: [
@@ -6563,22 +5696,22 @@ var init_chart_column = __esm({
       ],
       aliases: ["bar-chart-3"]
     };
-    __iconData3.node;
-    ChartColumn = createLucideIcon(__iconData3);
+    __iconData2.node;
+    ChartColumn = createLucideIcon(__iconData2);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/settings.mjs
 var settings_exports = {};
 __export(settings_exports, {
-  __iconData: () => __iconData4,
+  __iconData: () => __iconData3,
   default: () => Settings
 });
-var __iconData4, Settings;
+var __iconData3, Settings;
 var init_settings = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/settings.mjs"() {
     init_createLucideIcon();
-    __iconData4 = {
+    __iconData3 = {
       name: "settings",
       size: 24,
       node: [
@@ -6592,22 +5725,22 @@ var init_settings = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData4.node;
-    Settings = createLucideIcon(__iconData4);
+    __iconData3.node;
+    Settings = createLucideIcon(__iconData3);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/database.mjs
 var database_exports = {};
 __export(database_exports, {
-  __iconData: () => __iconData5,
+  __iconData: () => __iconData4,
   default: () => Database
 });
-var __iconData5, Database;
+var __iconData4, Database;
 var init_database = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
     init_createLucideIcon();
-    __iconData5 = {
+    __iconData4 = {
       name: "database",
       size: 24,
       node: [
@@ -6616,22 +5749,22 @@ var init_database = __esm({
         ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
       ]
     };
-    __iconData5.node;
-    Database = createLucideIcon(__iconData5);
+    __iconData4.node;
+    Database = createLucideIcon(__iconData4);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/calendar-days.mjs
 var calendar_days_exports = {};
 __export(calendar_days_exports, {
-  __iconData: () => __iconData6,
+  __iconData: () => __iconData5,
   default: () => CalendarDays
 });
-var __iconData6, CalendarDays;
+var __iconData5, CalendarDays;
 var init_calendar_days = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/calendar-days.mjs"() {
     init_createLucideIcon();
-    __iconData6 = {
+    __iconData5 = {
       name: "calendar-days",
       size: 24,
       node: [
@@ -6647,22 +5780,22 @@ var init_calendar_days = __esm({
         ["path", { d: "M16 17h.01", key: "ql8jdd" }]
       ]
     };
-    __iconData6.node;
-    CalendarDays = createLucideIcon(__iconData6);
+    __iconData5.node;
+    CalendarDays = createLucideIcon(__iconData5);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
 var code_xml_exports = {};
 __export(code_xml_exports, {
-  __iconData: () => __iconData7,
+  __iconData: () => __iconData6,
   default: () => CodeXml
 });
-var __iconData7, CodeXml;
+var __iconData6, CodeXml;
 var init_code_xml = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
     init_createLucideIcon();
-    __iconData7 = {
+    __iconData6 = {
       name: "code-xml",
       size: 24,
       node: [
@@ -6672,22 +5805,22 @@ var init_code_xml = __esm({
       ],
       aliases: ["code-2"]
     };
-    __iconData7.node;
-    CodeXml = createLucideIcon(__iconData7);
+    __iconData6.node;
+    CodeXml = createLucideIcon(__iconData6);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/terminal.mjs
 var terminal_exports = {};
 __export(terminal_exports, {
-  __iconData: () => __iconData8,
+  __iconData: () => __iconData7,
   default: () => Terminal
 });
-var __iconData8, Terminal;
+var __iconData7, Terminal;
 var init_terminal = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/terminal.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
+    __iconData7 = {
       name: "terminal",
       size: 24,
       node: [
@@ -6695,22 +5828,22 @@ var init_terminal = __esm({
         ["path", { d: "m4 17 6-6-6-6", key: "1yngyt" }]
       ]
     };
-    __iconData8.node;
-    Terminal = createLucideIcon(__iconData8);
+    __iconData7.node;
+    Terminal = createLucideIcon(__iconData7);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
 var pilcrow_exports = {};
 __export(pilcrow_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData8,
   default: () => Pilcrow
 });
-var __iconData9, Pilcrow;
+var __iconData8, Pilcrow;
 var init_pilcrow = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData8 = {
       name: "pilcrow",
       size: 24,
       node: [
@@ -6719,22 +5852,22 @@ var init_pilcrow = __esm({
         ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
       ]
     };
-    __iconData9.node;
-    Pilcrow = createLucideIcon(__iconData9);
+    __iconData8.node;
+    Pilcrow = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData9,
   default: () => Plus
 });
-var __iconData10, Plus;
+var __iconData9, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData9 = {
       name: "plus",
       size: 24,
       node: [
@@ -6742,82 +5875,82 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData10.node;
-    Plus = createLucideIcon(__iconData10);
+    __iconData9.node;
+    Plus = createLucideIcon(__iconData9);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/minus.mjs
 var minus_exports = {};
 __export(minus_exports, {
-  __iconData: () => __iconData11,
+  __iconData: () => __iconData10,
   default: () => Minus
 });
-var __iconData11, Minus;
+var __iconData10, Minus;
 var init_minus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/minus.mjs"() {
     init_createLucideIcon();
-    __iconData11 = {
+    __iconData10 = {
       name: "minus",
       size: 24,
       node: [["path", { d: "M5 12h14", key: "1ays0h" }]]
     };
-    __iconData11.node;
-    Minus = createLucideIcon(__iconData11);
+    __iconData10.node;
+    Minus = createLucideIcon(__iconData10);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/check.mjs
 var check_exports = {};
 __export(check_exports, {
-  __iconData: () => __iconData12,
+  __iconData: () => __iconData11,
   default: () => Check
 });
-var __iconData12, Check;
+var __iconData11, Check;
 var init_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
     init_createLucideIcon();
-    __iconData12 = {
+    __iconData11 = {
       name: "check",
       size: 24,
       node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
     };
-    __iconData12.node;
-    Check = createLucideIcon(__iconData12);
+    __iconData11.node;
+    Check = createLucideIcon(__iconData11);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/square.mjs
 var square_exports = {};
 __export(square_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData12,
   default: () => Square
 });
-var __iconData13, Square;
+var __iconData12, Square;
 var init_square = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/square.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData12 = {
       name: "square",
       size: 24,
       node: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }]]
     };
-    __iconData13.node;
-    Square = createLucideIcon(__iconData13);
+    __iconData12.node;
+    Square = createLucideIcon(__iconData12);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
 var rotate_ccw_exports = {};
 __export(rotate_ccw_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData13,
   default: () => RotateCcw
 });
-var __iconData14, RotateCcw;
+var __iconData13, RotateCcw;
 var init_rotate_ccw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData13 = {
       name: "rotate-ccw",
       size: 24,
       node: [
@@ -6825,22 +5958,22 @@ var init_rotate_ccw = __esm({
         ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
       ]
     };
-    __iconData14.node;
-    RotateCcw = createLucideIcon(__iconData14);
+    __iconData13.node;
+    RotateCcw = createLucideIcon(__iconData13);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list-tree.mjs
 var list_tree_exports = {};
 __export(list_tree_exports, {
-  __iconData: () => __iconData15,
+  __iconData: () => __iconData14,
   default: () => ListTree
 });
-var __iconData15, ListTree;
+var __iconData14, ListTree;
 var init_list_tree = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list-tree.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData14 = {
       name: "list-tree",
       size: 24,
       node: [
@@ -6851,22 +5984,22 @@ var init_list_tree = __esm({
         ["path", { d: "M3 5v12a2 2 0 0 0 2 2h3", key: "x1gjn2" }]
       ]
     };
-    __iconData15.node;
-    ListTree = createLucideIcon(__iconData15);
+    __iconData14.node;
+    ListTree = createLucideIcon(__iconData14);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/folder-tree.mjs
 var folder_tree_exports = {};
 __export(folder_tree_exports, {
-  __iconData: () => __iconData16,
+  __iconData: () => __iconData15,
   default: () => FolderTree
 });
-var __iconData16, FolderTree;
+var __iconData15, FolderTree;
 var init_folder_tree = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/folder-tree.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData15 = {
       name: "folder-tree",
       size: 24,
       node: [
@@ -6888,22 +6021,22 @@ var init_folder_tree = __esm({
         ["path", { d: "M3 3v13a2 2 0 0 0 2 2h3", key: "k8epm1" }]
       ]
     };
-    __iconData16.node;
-    FolderTree = createLucideIcon(__iconData16);
+    __iconData15.node;
+    FolderTree = createLucideIcon(__iconData15);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/search.mjs
 var search_exports = {};
 __export(search_exports, {
-  __iconData: () => __iconData17,
+  __iconData: () => __iconData16,
   default: () => Search
 });
-var __iconData17, Search;
+var __iconData16, Search;
 var init_search = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/search.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData16 = {
       name: "search",
       size: 24,
       node: [
@@ -6911,22 +6044,22 @@ var init_search = __esm({
         ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
       ]
     };
-    __iconData17.node;
-    Search = createLucideIcon(__iconData17);
+    __iconData16.node;
+    Search = createLucideIcon(__iconData16);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
 var layout_grid_exports = {};
 __export(layout_grid_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData17,
   default: () => LayoutGrid
 });
-var __iconData18, LayoutGrid;
+var __iconData17, LayoutGrid;
 var init_layout_grid = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData17 = {
       name: "layout-grid",
       size: 24,
       node: [
@@ -6936,22 +6069,22 @@ var init_layout_grid = __esm({
         ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
       ]
     };
-    __iconData18.node;
-    LayoutGrid = createLucideIcon(__iconData18);
+    __iconData17.node;
+    LayoutGrid = createLucideIcon(__iconData17);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData19,
+  __iconData: () => __iconData18,
   default: () => List
 });
-var __iconData19, List;
+var __iconData18, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData18 = {
       name: "list",
       size: 24,
       node: [
@@ -6963,22 +6096,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData19.node;
-    List = createLucideIcon(__iconData19);
+    __iconData18.node;
+    List = createLucideIcon(__iconData18);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list-checks.mjs
 var list_checks_exports = {};
 __export(list_checks_exports, {
-  __iconData: () => __iconData20,
+  __iconData: () => __iconData19,
   default: () => ListChecks
 });
-var __iconData20, ListChecks;
+var __iconData19, ListChecks;
 var init_list_checks = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list-checks.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData19 = {
       name: "list-checks",
       size: 24,
       node: [
@@ -6989,22 +6122,22 @@ var init_list_checks = __esm({
         ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
       ]
     };
-    __iconData20.node;
-    ListChecks = createLucideIcon(__iconData20);
+    __iconData19.node;
+    ListChecks = createLucideIcon(__iconData19);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/square-check-big.mjs
 var square_check_big_exports = {};
 __export(square_check_big_exports, {
-  __iconData: () => __iconData21,
+  __iconData: () => __iconData20,
   default: () => SquareCheckBig
 });
-var __iconData21, SquareCheckBig;
+var __iconData20, SquareCheckBig;
 var init_square_check_big = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/square-check-big.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData20 = {
       name: "square-check-big",
       size: 24,
       node: [
@@ -7016,28 +6149,48 @@ var init_square_check_big = __esm({
       ],
       aliases: ["check-square"]
     };
-    __iconData21.node;
-    SquareCheckBig = createLucideIcon(__iconData21);
+    __iconData20.node;
+    SquareCheckBig = createLucideIcon(__iconData20);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 var chevron_left_exports = {};
 __export(chevron_left_exports, {
-  __iconData: () => __iconData22,
+  __iconData: () => __iconData21,
   default: () => ChevronLeft
 });
-var __iconData22, ChevronLeft;
+var __iconData21, ChevronLeft;
 var init_chevron_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
     init_createLucideIcon();
-    __iconData22 = {
+    __iconData21 = {
       name: "chevron-left",
       size: 24,
       node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
     };
+    __iconData21.node;
+    ChevronLeft = createLucideIcon(__iconData21);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
+var chevron_right_exports = {};
+__export(chevron_right_exports, {
+  __iconData: () => __iconData22,
+  default: () => ChevronRight
+});
+var __iconData22, ChevronRight;
+var init_chevron_right = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
+    init_createLucideIcon();
+    __iconData22 = {
+      name: "chevron-right",
+      size: 24,
+      node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
+    };
     __iconData22.node;
-    ChevronLeft = createLucideIcon(__iconData22);
+    ChevronRight = createLucideIcon(__iconData22);
   }
 });
 
@@ -8595,6 +7748,29 @@ var require_staged_dialog = __commonJS({
   }
 });
 
+// packages/addons/lib/disclosure-styles.cjs
+var require_disclosure_styles = __commonJS({
+  "packages/addons/lib/disclosure-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = [
+      ".wb-disc{min-width:0;border:0;padding:0;margin:0}",
+      // 原生 details/summary 保留键盘与无障碍语义，这里只接管观感：去掉默认三角并铺满整行。
+      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px;border-radius:7px}",
+      ".wb-disc>summary::-webkit-details-marker{display:none}",
+      '.wb-disc>summary::marker{content:""}',
+      ".wb-disc>summary:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
+      ".wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent,var(--dsw-alias-brand-primary,Highlight));outline-offset:2px}",
+      ".wb-disc-chev{flex:0 0 auto;width:14px;height:14px;transition:transform 160ms ease}",
+      ".wb-disc[open]>summary .wb-disc-chev{transform:rotate(90deg)}",
+      ".wb-disc-title{min-width:0;overflow-wrap:anywhere}",
+      ".wb-disc-meta{font-weight:400;font-size:12px;color:var(--wb-muted,var(--dsw-alias-label-tertiary,GrayText))}",
+      ".wb-disc-body{margin-top:8px;min-width:0;animation:wb-disc-in 160ms ease}",
+      "@keyframes wb-disc-in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}",
+      "@media(prefers-reduced-motion:reduce){.wb-disc-chev{transition:none}.wb-disc-body{animation:none}}"
+    ].join("\n");
+  }
+});
+
 // packages/addons/tasks/client/ui/styles.cjs
 var require_styles = __commonJS({
   "packages/addons/tasks/client/ui/styles.cjs"(exports2, module2) {
@@ -8946,6 +8122,50 @@ var require_inject_css = __commonJS({
       s.setAttribute("data-wb-addon", "wb-addon-tasks");
       s.textContent = CSS;
       document.head.appendChild(s);
+    };
+  }
+});
+
+// packages/addons/lib/highlight.cjs
+var require_highlight = __commonJS({
+  "packages/addons/lib/highlight.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function(React) {
+      var h = React.createElement;
+      function sourceOf(keyword) {
+        var pattern = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return pattern.replace(/[a-zA-Z]/g, function(letter) {
+          return "[" + letter.toLowerCase() + letter.toUpperCase() + "]";
+        });
+      }
+      return function createHighlight(prefix) {
+        var className = String(prefix || "wb") + "-hit";
+        function hit(rawText, rawKeyword) {
+          var text = rawText == null ? "" : String(rawText);
+          var keyword = rawKeyword == null ? "" : String(rawKeyword);
+          if (!keyword) return text;
+          var matcher, match, end = 0, parts = [];
+          try {
+            matcher = new RegExp(sourceOf(keyword), "g");
+          } catch (error) {
+            return text;
+          }
+          while (match = matcher.exec(text)) {
+            if (match.index > end) parts.push(text.slice(end, match.index));
+            parts.push(h("mark", { className, key: match.index }, match[0]));
+            end = match.index + match[0].length;
+            if (!match[0]) matcher.lastIndex += 1;
+          }
+          if (!parts.length) return text;
+          if (end < text.length) parts.push(text.slice(end));
+          return parts;
+        }
+        function Highlight(props) {
+          return hit(props.text, props.keyword);
+        }
+        Highlight.hit = hit;
+        return Highlight;
+      };
     };
   }
 });
@@ -9581,6 +8801,37 @@ var require_workspace_select = __commonJS({
       }
       return { WorkspaceSelect, WorkspaceChips, useWorkspaces, text };
     };
+  }
+});
+
+// packages/addons/lib/disclosure.cjs
+var require_disclosure = __commonJS({
+  "packages/addons/lib/disclosure.cjs"(exports2, module2) {
+    "use strict";
+    var ChevronRight2 = (init_chevron_right(), __toCommonJS(chevron_right_exports)).default;
+    function createDisclosure(React) {
+      var h = React.createElement;
+      function Disclosure(props) {
+        var attrs = Object.assign({ className: ("wb-disc " + (props.className || "")).trim() }, props.attrs || {});
+        if (props.open !== void 0) attrs.open = !!props.open;
+        else if (props.defaultOpen !== void 0) attrs.open = !!props.defaultOpen;
+        if (props.onToggle) attrs.onToggle = props.onToggle;
+        return h(
+          "details",
+          attrs,
+          h(
+            "summary",
+            null,
+            h(ChevronRight2, { className: "wb-disc-chev", "aria-hidden": true, focusable: false }),
+            h("span", { className: "wb-disc-title" }, props.title),
+            props.meta != null && props.meta !== "" ? h("span", { className: "wb-disc-meta" }, props.meta) : null
+          ),
+          h("div", { className: "wb-disc-body" }, props.children)
+        );
+      }
+      return { Disclosure, css: require_disclosure_styles() };
+    }
+    module2.exports = { createDisclosure, css: require_disclosure_styles() };
   }
 });
 
@@ -13483,7 +12734,6 @@ var require_timeline_view = __commonJS({
   var WorkspaceFilter = require_workspacefilter();
   var statsView = require_stats();
   var configView = require_config();
-  var actionSchemaView = require_actions();
   var COPY = require_copy();
   function hostHasAddon(id) {
     var list = host.addons;
@@ -13919,7 +13169,7 @@ var require_timeline_view = __commonJS({
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configView, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.5.4",
+    version: "5.5.5",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。
@@ -13929,8 +13179,7 @@ var require_timeline_view = __commonJS({
       { id: "tasks", icon: tabIcon("list"), title: { zh: "\u8BB0\u5F55", en: "Records" }, component: TasksView },
       { id: "timeline", icon: tabIcon("timeline"), title: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" }, component: TimelineView },
       { id: "workspace", icon: tabIcon("folder"), title: { zh: "\u5DE5\u4F5C\u533A", en: "Workspaces" }, component: workspaceView.WorkspaceView },
-      { id: "config", icon: tabIcon("settings"), title: { zh: "\u914D\u7F6E", en: "Config" }, component: configView.ConfigView },
-      { id: "actions", icon: tabIcon("code-2"), title: { zh: "Action", en: "Actions" }, component: actionSchemaView.ActionSchemaView }
+      { id: "config", icon: tabIcon("settings"), title: { zh: "\u914D\u7F6E", en: "Config" }, component: configView.ConfigView }
     ]
   });
   module.exports = { name: "dsh-workbench-tasks", inject: [], apply: function() {

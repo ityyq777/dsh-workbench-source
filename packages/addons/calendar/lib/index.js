@@ -38,7 +38,6 @@ export function apply(ctx) {
       { id: "events", title: { zh: "日程", en: "Agenda" } },
       { id: "calendars", title: { zh: "日历", en: "Calendars" } },
       { id: "config", title: { zh: "设置", en: "Settings" } },
-      { id: "actions", title: { zh: "Action", en: "Actions" } },
     ],
     capability: {
       taskOwnership: { boundary: "日程用 calendar.eventCreate；需要跟进的行动项用 tasks.create。", query: "calendar" },

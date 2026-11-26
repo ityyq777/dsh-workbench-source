@@ -20,7 +20,6 @@
   var configView = require("./views/config.cjs");
   var inboxFactory = require("./views/inbox.cjs");
   var statsFactory = require("./views/stats.cjs");
-  var ActionSchemaView = require("./views/actions.cjs").ActionSchemaView;
   var notifier = require("./notify/notifier.cjs");
   var floatMount = require("./float/mount.cjs");
 
@@ -62,7 +61,6 @@
       { id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: Stats },
       { id: "inbox", icon: tabIcon("inbox"), title: { zh: "收件箱", en: "Inbox" }, component: Inbox },
       { id: "config", icon: tabIcon("settings"), title: { zh: "配置", en: "Config" }, component: Config },
-      { id: "actions", icon: tabIcon("list"), title: { zh: "Action", en: "Actions" }, component: ActionSchemaView },
     ],
   });
 

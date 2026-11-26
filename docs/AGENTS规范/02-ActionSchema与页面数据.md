@@ -34,7 +34,7 @@
 `agent`（DSH agent 通过 Workbench tool）/ `sync`（云同步）。
 
 - **声明是上界**（`origins`）。省略时默认 `["ui", "plugin", "agent"]`；`sync` 必须显式声明才会出现。
-  用户在 Action 页只能在这个范围内增减，越界配置得到 `ACTION_ORIGIN_UNSUPPORTED`。
+  用户在宿主「Action 权限」页只能在这个范围内增减，越界配置得到 `ACTION_ORIGIN_UNSUPPORTED`。
 - **默认启用另算**（`originsDefault`，⊆ `origins`，省略=上界）。「支持 agent 但默认不给」
   写 `origins: ["ui", "agent"]` + `originsDefault: ["ui"]`。
 - **不给 agent 就写 `["ui", "plugin"]`**；**只给界面（安全约束）写 `["ui"]`**。

@@ -72,7 +72,7 @@ try {
     yield node;
     for (const child of [node.props?.children].flat(Infinity)) yield* nodes(child);
   }
-  for (const tab of ["tab_agent", "tab_backup", "tab_audit", "tab_account"]) {
+  for (const tab of ["tab_actions", "tab_backup", "tab_audit", "tab_account"]) {
     const entry = [...nodes(renderPage())].find(n => n.type === "button" && [...nodes(n)].some(c => c.props?.children === tab));
     if (!entry) throw new Error("missing home entry: " + tab);
     entry.props.onClick();

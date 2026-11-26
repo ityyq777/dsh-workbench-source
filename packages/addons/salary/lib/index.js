@@ -21,7 +21,6 @@ export function setup(api) {
 const VIEWS = [
   { id: "records", title: { zh: "工资记录", en: "Records" } },
   { id: "stats", title: { zh: "统计", en: "Stats" } },
-  { id: "actions", title: { zh: "Action", en: "Actions" } },
 ];
 
 export function apply(ctx) {

@@ -23,7 +23,7 @@ api.action("tags.create", {
   },
   examples: [{ name: "待整理" }],
   origins: ["ui", "agent"],          // 上界：只允许界面与 agent
-  originsDefault: ["ui"],            // 默认只给界面，agent 需要用户在 Action 页打开
+  originsDefault: ["ui"],            // 默认只给界面，agent 需要用户在「Action 权限」页打开
   execute: (args, ctx) => repo.create(args, ctx.origin),
 });
 ```
@@ -33,8 +33,8 @@ api.action("tags.create", {
 
 | 字段 | 作用 | 省略时 |
 | --- | --- | --- |
-| `description` | `actions.list` / Action 页 / agent 工具描述都读它 | 空串 |
-| `input` | JSON Schema，`actions.help` 与 Action 页按它渲染参数 | 空对象 |
+| `description` | `actions.list` / Action 权限页 / agent 工具描述都读它 | 空串 |
+| `input` | JSON Schema，`actions.help` 与 Action 权限页按它渲染参数 | 空对象 |
 | `execute(args, ctx)` | 唯一执行体；`ctx.origin` 是调用来源，`ctx.emit` 广播本域事件 | 必填 |
 | `render(result)` | 给 agent 的文本；界面拿结构化的 `result` 自己渲染 | `JSON.stringify` |
 | `examples` | `actions.help` 原样返回，帮 agent 自举 | 无 |
@@ -45,7 +45,7 @@ api.action("tags.create", {
 - **`result` 与 `text` 是两个通道**。界面 RPC 返回 `{ ok, result, text }`，视图用 `result`
   做渲染；agent 工具只把 `text` 贴回对话。所以业务结果要可序列化，而 `text` 是给人读的摘要。
 - **`input` 是契约，不是建议**。宿主不替你校验（校验在 `execute` 里），但 agent 的
-  `actions.help`、Action 页的参数表、`scripts/audit-actions.mjs` 都会读它；
+  `actions.help`、Action 权限页的参数表、`scripts/audit-actions.mjs` 都会读它；
   声明了却从不读的字段会被审计脚本当成缺陷抓出来（见[规范 02](../AGENTS规范/02-ActionSchema与页面数据.md)）。
 
 ## 2. 注册：三种 action 同表
@@ -66,7 +66,7 @@ flowchart LR
     P["插件 apply(ctx)"] -->|ctx.effect 包住| R["host.registerDomain(def)"]
     R --> S["def.setup(api)"]
     S -->|api.action(name, def)| M["rec.actions.set(name, def)"]
-    M --> L["actions.list / actions.help / Action 页"]
+    M --> L["actions.list / actions.help / Action 权限页"]
     L --> D["invoke(action, args, origin)"]
 ```
 
@@ -84,15 +84,15 @@ flowchart LR
 
 | 入口 | 实现 | 谁用 |
 | --- | --- | --- |
-| `actions.list` | [`actions.ts:263`](../../packages/shell/src/actions/actions.ts#L263) | agent 自举、宿主「Agent 权限」页 |
+| `actions.list` | [`actions.ts:263`](../../packages/shell/src/actions/actions.ts#L263) | agent 自举、宿主「Action 权限」页（一次取全部域） |
 | `actions.help` | [`actions.ts:330`](../../packages/shell/src/actions/actions.ts#L330) | agent 查真实字段与示例 |
-| 业务插件 `<域>.actionSchema` | 各插件自己注册，例如 [`message/lib/index.js:45`](../../packages/addons/message/lib/index.js#L45) | 插件自己的 Action 页（插件自证数据源） |
+| 业务插件 `<域>.actionSchema` | 各插件自己注册，例如 [`message/lib/index.js:45`](../../packages/addons/message/lib/index.js#L45) | 宿主「Action 权限」页按域取数（插件自证数据源），agent 也可查 |
 | `GET /workbench/api/schema` | [`network.ts:323`](../../packages/shell/src/infra/network.ts#L323) → [`actions.ts:584`](../../packages/shell/src/actions/actions.ts#L584) | 调试用只读快照，不执行、不写库、不记审计 |
 
 三者共享同一个 `actionEntry()`（[`actions.ts:248`](../../packages/shell/src/actions/actions.ts#L248)），
 所以「一个 action 长什么样」不会因为入口不同而漂移。`actionSchema` 的结果还会经过
 `decorateSchemaResult()`（[`actions.ts:470`](../../packages/shell/src/actions/actions.ts#L470)）
-补上来源权限字段，并补全插件漏列的 action——Action 页那一排开关就来自这里。
+补上来源权限字段，并补全插件漏列的 action——Action 权限页那一排开关就来自这里。
 
 ## 4. 分发：一条 invoke 管所有来源
 
@@ -153,12 +153,12 @@ sequenceDiagram
 | 权限类错误 | `code = ACTION_ORIGIN_DENIED / ACTION_UI_ONLY`，并带 `details`（action、origin、allowed），见 09 章 |
 
 分页类 action 一律返回 `{ items, total, page, pageSize, pageable: true }` 这类显式结构，
-不要只回数组——Action 页与数据页按字段名取值，数组会被当成空列表。
+不要只回数组——Action 权限页与数据页按字段名取值，数组会被当成空列表。
 
 ## 6. 来源声明：写在 action 上，不写在代码路径上
 
 `origins` 是 action **本身支持**的来源上界，`originsDefault` 是**默认启用**的子集；
-用户可以在 Action 页在上界内调整，落在本机 `meta`，不进备份与云同步。
+用户可以在「Action 权限」页在上界内调整，落在本机 `meta`，不进备份与云同步。
 四个来源与三层模型的完整规则、错误码与审计影响都在
 [09 权限、审计与安全](09-权限审计与安全.md)，这里只记设计动作时的三条纪律：
 
@@ -173,7 +173,7 @@ sequenceDiagram
 | 现象 | 原因 | 去哪儿看 |
 | --- | --- | --- |
 | 「没有该 action」 | 域名拼错 / 插件没注册 / 域 setup 报错没跑到 `api.action` | `actions.list` 看域与 actionCount；宿主日志看「业务域初始化失败」 |
-| 「不允许 agent 来源调用」 | 生效来源集合里没有 agent（声明没写或用户关了） | Action 页看三列（支持/默认/生效）；`audit.list` 看被拒记录 |
+| 「不允许 agent 来源调用」 | 生效来源集合里没有 agent（声明没写或用户关了） | Action 权限页看来源开关（支持/默认/生效）；`audit.list` 看被拒记录 |
 | agent 看不到但界面能用 | 同一原因，`actions.list` 对 agent 会隐藏不可调的 action | 09 章第 3 节 |
 | 参数“传了没生效” | 字段不在 schema 里，被当成旧版通用字段忽略 | Workbench 工具返回顶部的「已忽略」提示 |
 | 界面白屏或空列表 | 把 `{ ok, result }` 整包当数据，或把工厂当组件渲染 | 见[07 章第 6 节](07-视图与跨插件界面.md)与宿主页面实现 |
@@ -193,4 +193,4 @@ pnpm test:audit                       # 审计采集与脱敏
 
 ---
 
-[SDK 契约](../../packages/sdk/src/index.ts) · [分发实现](../../packages/shell/src/actions/actions.ts) · [共享 Action 页](../../packages/addons/lib/action-schema-view.cjs) · [回到架构入口](../ARCHITECTURE.md)
+[SDK 契约](../../packages/sdk/src/index.ts) · [分发实现](../../packages/shell/src/actions/actions.ts) · [共享 Action 视图](../../packages/addons/lib/action-schema-view.cjs) · [回到架构入口](../ARCHITECTURE.md)

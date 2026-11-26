@@ -166,7 +166,6 @@ export function apply(ctx) {
         views: [
           { id: "library", title: { zh: "弹幕库", en: "Library" } },
           { id: "config", title: { zh: "配置", en: "Config" } },
-          { id: "actions", title: { zh: "Action", en: "Actions" } },
         ],
         capability: {
           taskOwnership: {

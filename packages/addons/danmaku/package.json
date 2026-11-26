@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbench-danmaku",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "个人工作台弹幕插件：把自建弹幕轮播在整个 DSH 界面，并可叠加到整个桌面",
   "type": "module",
   "main": "lib/index.js",
@@ -14,16 +14,15 @@
     "addon": {
       "id": "wb-addon-danmaku",
       "title": "弹幕",
-      "description": "在整个 DSH 界面（含工作台业务页与宿主弹窗之外的所有区域）与桌面透明层轮播自建弹幕；含弹幕库、配置与 Action 三个视图",
-      "version": "0.3.2",
+      "description": "在整个 DSH 界面（含工作台业务页与宿主弹窗之外的所有区域）与桌面透明层轮播自建弹幕；含弹幕库、配置两个视图",
+      "version": "0.3.3",
       "minShell": "0.8.0",
       "tables": [
         "danmaku"
       ],
       "views": [
         "library",
-        "config",
-        "actions"
+        "config"
       ],
       "toolActions": [
         "danmaku.list",

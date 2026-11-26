@@ -18,6 +18,19 @@ module.exports = function (PREFIX, DOMAIN) {
     "." + P + "-search .wbi-svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary,inherit)}",
     "." + P + " select{border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 8px;max-width:100%}",
     "." + P + " select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
+    // 多域布局（宿主「Action 权限」页）：左侧域清单 + 右侧所选域的 action 清单。
+    "." + P + "-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:14px;align-items:start;width:100%;min-width:0}",
+    "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0}",
+    "." + P + "-domains{display:flex;flex-direction:column;gap:1px;border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));padding:6px;min-width:0;max-height:calc(100vh - 220px);overflow:auto;position:sticky;top:12px}",
+    "." + P + "-domains-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}",
+    "." + P + "-domains-title{font-size:11px;font-weight:620;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit)}",
+    "." + P + "-domain{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;font-size:12.5px;color:inherit;cursor:pointer;min-width:0}",
+    "." + P + "-domain:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
+    "." + P + "-domain input[type=checkbox]{width:13px;height:13px;margin:0;flex:none;accent-color:var(--wb-accent);cursor:inherit}",
+    "." + P + "-domain input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+    "." + P + "-domain-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}",
+    "." + P + "-domain-count{flex:none;color:var(--dsw-alias-label-tertiary,inherit);font-size:11px;font-variant-numeric:tabular-nums}",
+    "." + P + "-domain-all{font-weight:620;border-bottom:" + hairline + ";border-radius:7px 7px 0 0;margin-bottom:3px;padding-bottom:7px}",
     "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
     "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
     "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
@@ -55,6 +68,9 @@ module.exports = function (PREFIX, DOMAIN) {
     // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
     // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
     "@media(max-width:760px){"
+      // 窄屏单列：域清单折到清单上方并限高，别把 action 清单挤到屏幕外。
+      + "." + P + "-split{grid-template-columns:minmax(0,1fr)}"
+      + "." + P + "-domains{position:static;max-height:180px}"
       + "." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}"
       + "." + P + "-search{grid-column:1/-1}"
       + "." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}"

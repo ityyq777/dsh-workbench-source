@@ -26,7 +26,6 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
     { id: "messages", icon: tab("mail"), title: { zh: "邮件", en: "Messages" }, component: gated(require("./views/messages.cjs"), "邮件") },
     { id: "compose", icon: tab("send"), title: { zh: "写信", en: "Compose" }, component: gated(require("./views/compose.cjs"), "写信") },
     { id: "accounts", icon: tab("users"), title: { zh: "账户", en: "Accounts" }, component: gated(require("./views/accounts.cjs"), "账户") },
-    { id: "actions", icon: tab("list"), title: { zh: "Action", en: "Actions" }, component: withProps(require("./views/actions.cjs"), "Action") },
     // 配置页排在最后：它是策略入口，不该挡在每天要用的邮件前面。锁定时仍可进入（不涉及邮件内容）。
     { id: "config", icon: tab("sliders"), title: { zh: "配置", en: "Settings" }, component: withProps(require("./views/config.cjs"), "配置") },
   ] });

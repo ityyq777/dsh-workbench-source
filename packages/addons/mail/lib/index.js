@@ -105,7 +105,6 @@ export function apply(ctx) {
       { id: "messages", title: { zh: "邮件", en: "Messages" } },
       { id: "compose", title: { zh: "写信", en: "Compose" } },
       { id: "accounts", title: { zh: "账户", en: "Accounts" } },
-      { id: "actions", title: { zh: "Action", en: "Actions" } },
     ],
     capability: {
       requires: ["wb-addon-vault"],

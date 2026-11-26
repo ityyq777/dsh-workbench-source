@@ -21,7 +21,8 @@ function setup(lang) {
     : createElement(type, props, ...children);
   const jsx = (type, props, key) => React.createElement(type, { ...props, key },
     ...[].concat(props?.children ?? []));
-  const sandbox = createContext({ console, Map, Set, URLSearchParams,
+  // client.src.cjs 的版本号由构建注入；直接读源码的用例补一个占位值。
+  const sandbox = createContext({ console, Map, Set, URLSearchParams, __ADDON_VERSION__: "0.0.0-test",
     document: { documentElement: { lang }, getElementById: () => true },
   });
   sandbox.window = sandbox;
@@ -35,6 +36,8 @@ function setup(lang) {
   }
   function req(file) {
     return (name) => name === "react" ? React : name === "react/jsx-runtime" ? { jsx, jsxs: jsx }
+      : name.startsWith("lucide-react/") ? { default: function Icon() { return null; } }
+      : name === "react-dom" || name.startsWith("react-dom/") ? { createRoot: () => ({ render() {} }), default: {} }
       : name.startsWith("./") || name.startsWith("../") ? load(resolve(dirname(file), name))
       : (() => { throw new Error("Unexpected runtime dependency: " + name); })();
   }

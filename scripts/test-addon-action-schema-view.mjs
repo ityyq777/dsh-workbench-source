@@ -21,6 +21,8 @@ const STYLE_SRC = resolve(ROOT, "packages/addons/lib/action-schema-style.cjs");
 const HIGHLIGHT_SRC = resolve(ROOT, "packages/addons/lib/highlight.cjs");
 const DISCLOSURE_SRC = resolve(ROOT, "packages/addons/lib/disclosure.cjs");
 const DISCLOSURE_STYLE_SRC = resolve(ROOT, "packages/addons/lib/disclosure-styles.cjs");
+const PARAMS_SRC = resolve(ROOT, "packages/addons/lib/action-schema-params.cjs");
+const PICKER_SRC = resolve(ROOT, "packages/addons/lib/action-domain-picker.cjs");
 
 function loadFactory(React) {
   const sandbox = createContext({ console, Promise, Set, Map, JSON, Object, Array, String, Number, Error, RegExp, Date });
@@ -31,6 +33,8 @@ function loadFactory(React) {
     if (name === "./highlight.cjs") return loadOnce(HIGHLIGHT_SRC);
     if (name === "./disclosure.cjs") return loadOnce(DISCLOSURE_SRC);
     if (name === "./disclosure-styles.cjs") return loadOnce(DISCLOSURE_STYLE_SRC);
+    if (name === "./action-schema-params.cjs") return loadOnce(PARAMS_SRC);
+    if (name === "./action-domain-picker.cjs") return loadOnce(PICKER_SRC);
     // 共享折叠面板只用一个 chevron 图标，这里给个空组件顶替。
     if (name === "lucide-react/icons/chevron-right") return { default: function Chevron() { return null; } };
     throw new Error("Unexpected runtime dependency: " + name);

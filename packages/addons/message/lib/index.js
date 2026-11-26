@@ -155,7 +155,6 @@ export function apply(ctx) {
           { id: "stats", title: { zh: "统计", en: "Stats" } },
           { id: "inbox", title: { zh: "收件箱", en: "Inbox" } },
           { id: "config", title: { zh: "配置", en: "Config" } },
-          { id: "actions", title: { zh: "Action", en: "Actions" } },
         ],
         capability: {
           taskOwnership: { boundary: "发消息用 message.send；开发、修复消息插件的工作项用 tasks.create。", query: "message" },

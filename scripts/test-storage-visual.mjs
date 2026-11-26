@@ -3,12 +3,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildSync } from "esbuild";
 import { runInNewContext } from "node:vm";
+// 客户端入口用构建期注入的 __ADDON_VERSION__ 声明版本，这里按 package.json 补同一个 define。
+const STORAGE_VERSION = JSON.parse(readFileSync("packages/addons/storage/package.json", "utf8")).version;
 const bundle = entry => buildSync({ entryPoints: [entry], bundle: true, write: false,
-  format: "cjs", platform: "browser", external: ["react"], logLevel: "silent" }).outputFiles[0].text;
+  format: "cjs", platform: "browser", external: ["react"], logLevel: "silent",
+  define: { __ADDON_VERSION__: JSON.stringify(STORAGE_VERSION) } }).outputFiles[0].text;
 let active, dirty, effects, tree, root, props;
 const frames = new Map();
 const React = {
-  createElement(type, p, ...children) { return { type, props: { ...p, children }, children }; },
+  // 与真实 React 一致：单个字符串子节点直接作为 props.children，组件据此推断 aria-label。
+  createElement(type, p, ...children) { return { type, props: { ...p, children: children.length === 1 ? children[0] : children }, children }; },
   Fragment: "fragment", forwardRef: fn => p => fn(p, null),
   createContext: value => ({ value }), useContext: c => c.value,
   useMemo(fn,deps=[]) { const f=active,i=f.i++,old=f.slots[i]; if(!old||deps.some((v,j)=>v!==old.deps[j])) f.slots[i]={deps,value:fn()}; return f.slots[i].value; },
@@ -29,7 +33,8 @@ const window = Object.assign(new EventTarget(), {
 const context={module:{exports:{}},window,document,URL,Event,CustomEvent,
   require:n=>{assert.equal(n,'react');return React;},setTimeout:()=>1,clearTimeout(){},console};
 const production = buildSync({ entryPoints: ['packages/addons/storage/client/client.src.cjs'], bundle: true, write: false,
-  metafile: true, format: 'cjs', platform: 'browser', target: ['es2020'], external: ['react'], legalComments: 'none', logLevel: 'silent' });
+  metafile: true, format: 'cjs', platform: 'browser', target: ['es2020'], external: ['react'], legalComments: 'none', logLevel: 'silent',
+  define: { __ADDON_VERSION__: JSON.stringify(STORAGE_VERSION) } });
 const productionBytes = production.outputFiles[0].contents.length;
 assert.ok(productionBytes < 250_000, 'storage entry must stay below 250KB unminified; got ' + productionBytes);
 const iconInputs = Object.keys(production.metafile.inputs).filter(p => p.includes('/lucide-react/') && p.includes('/icons/'));
@@ -56,15 +61,13 @@ const api={async call(name,args){calls.push({name,args});const values={};
     name.endsWith('dataList')?{rows:[item],total:1,columns:[{name:'name',type:'TEXT'}]}:
     name.endsWith('list')?{records:[item],total:24,pages:2}:{};
   return {ok:true,result};}};
-assert.deepEqual(Array.from(addon.views,v=>v.id),['stats','storage','config','actions']);
+assert.deepEqual(Array.from(addon.views,v=>v.id),['stats','storage','config'],'Action 页签已收敛到宿主「Action 权限」页');
 for(const v of addon.views){
-  // 只读 Action 页是共享视图（见 test-addon-action-schema-view），没有卡片骨架与 Markdown 描述，跳过视觉断言。
-  if(v.id==='actions')continue;
   resetFrames();root=v.component;props={api,lang:'en'};render();
   assert.equal(cls('wbi-skeleton-card').length,3,v.id+' initial loading has three cards');
   await settle();
   const icons=all().filter(n=>n.type==='svg');assert.ok(icons.length>=3,v.id+' has at least three actual SVG icons');
-  for(const svg of icons){assert.ok([11,14,16,48].includes(Number(svg.props.width)));assert.equal(svg.props.strokeWidth,2);assert.equal(svg.props['aria-hidden'],true);}
+  for(const svg of icons){assert.ok([11,14,16,48].includes(Number(svg.props.width)));assert.equal(svg.props.strokeWidth,2);assert.equal(String(svg.props['aria-hidden']),'true',v.id+' icon aria-hidden');}
   for(const n of all().filter(n=>n.type==='button'&&(n.props.className||'').includes('wbi-icon'))){
     assert.ok(n.props['aria-label'],v.id+' labeled action');assert.ok(n.props.title,v.id+' titled action');
     if(n.props.className.includes('wbi-icon-only'))assert.equal(text(n),'');

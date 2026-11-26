@@ -157,7 +157,7 @@ test("整页 AutomationView 四个页签都能挂载渲染", () => {
     h(Page, { h, React, api, lang: "zh", t, head: (title, desc) => h("div", null, title, desc) }),
   );
   assert.equal(html.split('role="tab"').length - 1, Page.TABS.length, "四个页签按钮都在");
-  // 「Action」页签已删：宿主 action 页（route=agent）统一列全部宿主 action。
+  // 「Action」页签已删：宿主「Action 权限」页（route=actions）统一按域列出全部 action。
   assert.equal(Page.TABS.length, 4, "页签只剩 概览/规则/运行记录/设置");
   assert.ok(!Page.TABS.some((x) => x[0] === "actions"), "不应再有 actions 页签");
   for (const [, key] of Page.TABS) {

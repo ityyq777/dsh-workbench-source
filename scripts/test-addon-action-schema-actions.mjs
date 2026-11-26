@@ -56,14 +56,20 @@ for (const c of cases) {
   assert.equal(snap.actions.filter((a) => a.domain !== c.domain).length, 0);
 }
 
-// 客户端页面只调用本域 action，不再走宿主统一 schema 接口
+// 共享视图：插件固定域时读本域 actionSchema，多域模式（宿主「Action 权限」页）读 actions.list，
+// 都不走宿主统一 schema 路由。
 const view = readFileSync(new URL('../packages/addons/lib/action-schema-view.cjs', import.meta.url), 'utf8');
-assert.ok(view.includes('.actionSchema'), '共享视图应通过本域 actionSchema 取数');
+assert.ok(view.includes('.actionSchema'), '共享视图应能通过本域 actionSchema 取数');
+assert.ok(view.includes('"actions.list"'), '共享视图的多域模式应读宿主 actions.list');
 assert.ok(!view.includes('api.schema'), '共享视图不得再调用宿主统一 schema 接口');
+// 插件 Action 页签已下线：插件 bundle 不再挂 Action 页，取数入口只剩宿主「Action 权限」页。
 for (const m of ['tasks', 'tags', 'sites', 'storage']) {
   const bundle = readFileSync(new URL('../packages/addons/' + m + '/lib/client.js', import.meta.url), 'utf8');
-  assert.ok(bundle.includes('.actionSchema'), m + ' 客户端 bundle 应调用本域 actionSchema');
+  assert.ok(!bundle.includes('.actionSchema'), m + ' 客户端 bundle 不应再自带 Action 页');
   assert.ok(!bundle.includes('/workbench/api/schema'), m + ' 客户端 bundle 不得直连宿主 schema 路由');
 }
+const hostBundle = readFileSync(new URL('../packages/shell/client/client.js', import.meta.url), 'utf8');
+assert.ok(hostBundle.includes('actions.list'), '宿主 bundle 应通过 actions.list 取全部域');
+assert.ok(hostBundle.includes('actions.setActionOrigins'), '宿主 bundle 应能修改允许来源');
 
 console.log('ADDON ACTION SCHEMA ACTIONS PASS: tasks/tags/sites/storage self-served');

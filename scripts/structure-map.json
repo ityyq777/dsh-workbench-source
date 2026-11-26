@@ -82,7 +82,6 @@
         "stats/list-state.cjs": "stats/list-state.cjs",
         "stats/timeline-section.cjs": "stats/timeline-section.cjs",
         "ui/workspacefilter.cjs": "ui/workspacefilter.cjs",
-        "views/actions.cjs": "views/actions.cjs",
         "views/claim-batch.cjs": "views/claim-batch.cjs",
         "views/commands.cjs": "views/commands.cjs",
         "views/selection-bar.cjs": "views/selection-bar.cjs",
@@ -163,7 +162,6 @@
       "generated": [],
       "files": {
         "ui/icons.cjs": "ui/icons.cjs",
-        "views/actions.cjs": "views/actions.cjs",
         "client.src.cjs": "client.src.cjs",
         "config.cjs": "views/config.cjs",
         "stats.cjs": "views/stats.cjs",
@@ -199,7 +197,6 @@
       ],
       "generated": [],
       "files": {
-        "views/actions.cjs": "views/actions.cjs",
         "client.src.cjs": "client.src.cjs",
         "config.cjs": "views/config.cjs",
         "stats.cjs": "views/stats.cjs",
@@ -233,7 +230,6 @@
       ],
       "generated": [],
       "files": {
-        "views/actions.cjs": "views/actions.cjs",
         "client.src.cjs": "client.src.cjs",
         "config.cjs": "views/config.cjs",
         "stats.cjs": "views/stats.cjs",
@@ -295,7 +291,6 @@
       "generated": [],
       "files": {
         "client.src.cjs": "client.src.cjs",
-        "actions.cjs": "views/actions.cjs",
         "config.cjs": "views/config.cjs",
         "inbox.cjs": "views/inbox.cjs",
         "stats.cjs": "views/stats.cjs",

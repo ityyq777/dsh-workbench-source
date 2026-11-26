@@ -10,6 +10,11 @@ var React = require("react");
 var createHighlight = require("./highlight.cjs")(React);
 // 折叠面板走共享控件：观感统一由 disclosure-styles.cjs 负责，这里只传受控开合。
 var Disclosure = require("./disclosure.cjs").createDisclosure(React).Disclosure;
+// 参数解读（类型 / 默认 / 枚举 / 约束）与域选择器各自成文件：视图守 600 行，逻辑也只有一份。
+var schemaParams = require("./action-schema-params.cjs");
+var typeLabel = schemaParams.typeLabel;
+var paramRows = schemaParams.paramRows;
+var createDomainPicker = require("./action-domain-picker.cjs");
 var h = React.createElement;
 
 var COPY = {
@@ -34,6 +39,8 @@ var COPY = {
     versionLabel: "版本",
     shell: "宿主",
     count: function (shown, total) { return shown + " / " + total + " 个 action"; },
+    pickCount: function (n) { return "已选 " + n + " 个域"; },
+    pickDomain: "先在左侧勾选要查看的域",
     search: "搜索名称、描述、参数（命中处高亮）",
     filterReq: "必填筛选",
     all: "全部",
@@ -95,6 +102,8 @@ var COPY = {
     versionLabel: "Version",
     shell: "Host",
     count: function (shown, total) { return shown + " / " + total + " actions"; },
+    pickCount: function (n) { return n === 1 ? "1 domain selected" : n + " domains selected"; },
+    pickDomain: "Tick a domain on the left to see its actions",
     search: "Search name, description, params (matches highlighted)",
     filterReq: "Required",
     all: "All",
@@ -135,92 +144,24 @@ var COPY = {
   },
 };
 
-/** JSON Schema 的 type：支持数组联合、数组元素与 oneOf/anyOf；缺省返回空串，不臆造类型。 */
-function typeLabel(schema) {
-  if (!schema || typeof schema !== "object") return "";
-  if (Array.isArray(schema.type)) return schema.type.join(" | ");
-  if (typeof schema.type === "string") {
-    if (schema.type === "array" && schema.items) {
-      var inner = typeLabel(schema.items);
-      return inner ? inner + "[]" : "array";
-    }
-    return schema.type;
-  }
-  if (Array.isArray(schema.oneOf)) return schema.oneOf.map(typeLabel).filter(Boolean).join(" | ");
-  if (Array.isArray(schema.anyOf)) return schema.anyOf.map(typeLabel).filter(Boolean).join(" | ");
-  return "";
-}
-
-/** 单个参数的类型集合（供类型筛选），去掉数组后缀。 */
-function typeNames(schema) {
-  var label = typeLabel(schema);
-  if (!label) return [];
-  return label.split("|").map(function (x) {
-    return x.trim().replace(/\[\]$/, "");
-  }).filter(Boolean);
-}
-
-function scalar(value) {
-  if (typeof value === "string") return JSON.stringify(value);
-  return String(value);
-}
-
-/** 默认 / 枚举 / 数值长度约束，按出现顺序拼成短文本；没有就返回空串。 */
-function extraText(schema, t) {
-  if (!schema || typeof schema !== "object") return "";
-  var parts = [];
-  if (Object.prototype.hasOwnProperty.call(schema, "default")) {
-    parts.push(t.envelope + " " + scalar(schema.default));
-  }
-  if (Array.isArray(schema.enum)) {
-    parts.push(t.enumLabel + " " + schema.enum.map(scalar).join(" / "));
-  }
-  if (typeof schema.minimum === "number" || typeof schema.maximum === "number") {
-    var lo = typeof schema.minimum === "number" ? schema.minimum : null;
-    var hi = typeof schema.maximum === "number" ? schema.maximum : null;
-    if (lo !== null && hi !== null) parts.push(t.range + " ≥" + lo + " 且 ≤" + hi);
-    else if (lo !== null) parts.push(t.range + " ≥" + lo);
-    else parts.push(t.range + " ≤" + hi);
-  }
-  if (typeof schema.minLength === "number" || typeof schema.maxLength === "number") {
-    parts.push(t.length + " " + (schema.minLength ?? 0) + "–" + (schema.maxLength ?? "∞"));
-  }
-  if (typeof schema.minItems === "number" || typeof schema.maxItems === "number") {
-    parts.push(t.items + " " + (schema.minItems ?? 0) + "–" + (schema.maxItems ?? "∞"));
-  }
-  if (typeof schema.pattern === "string") parts.push(t.pattern + " " + schema.pattern);
-  if (typeof schema.format === "string") parts.push(t.format + " " + schema.format);
-  return parts.join(" · ");
-}
-
-function paramRows(action) {
-  var input = action && action.input && typeof action.input === "object" ? action.input : {};
-  var props = input.properties && typeof input.properties === "object" ? input.properties : {};
-  var required = Array.isArray(input.required) ? input.required : [];
-  return Object.keys(props).map(function (key) {
-    var schema = props[key] && typeof props[key] === "object" ? props[key] : {};
-    return {
-      name: key,
-      schema: schema,
-      type: typeLabel(schema),
-      types: typeNames(schema),
-      required: required.indexOf(key) >= 0,
-      description: typeof schema.description === "string" ? schema.description : "",
-    };
-  });
-}
-
 module.exports = function createActionSchemaView(options) {
   var raw = String(options.domain || "");
   // source=actions.list 给宿主自己的页面用：宿主 action 归在 wb-shell 下，没有业务插件注册 <域>.actionSchema；
   // 业务插件页面一律走默认的 actionSchema（插件自证数据源）。
-  var SOURCE = options.source === "actions.list" ? "actions.list" : "actionSchema";
-  var DOMAIN = SOURCE === "actions.list" ? raw : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
-  var LIST_DOMAIN = options.listDomain ? String(options.listDomain) : DOMAIN;
+  // multiDomain 是宿主「Action 权限」页：一次取全部域，左侧勾选哪些域就展示哪些域的 action。
+  var MULTI = options.multiDomain === true;
+  var SOURCE = MULTI || options.source === "actions.list" ? "actions.list" : "actionSchema";
+  // 多域模式下 DOMAIN 变成默认选中的域（宿主页传 wb-shell）；单域模式仍是页面所属域。
+  var DOMAIN = MULTI
+    ? raw || "wb-shell"
+    : SOURCE === "actions.list" ? raw : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
+  // 多域模式不带 domain 调 actions.list：宿主一次回全量域清单与全量 action，左侧才有的可勾。
+  var LIST_DOMAIN = MULTI ? "" : options.listDomain ? String(options.listDomain) : DOMAIN;
   var prefix = options.prefix;
   var P = prefix + "-as";
   var Icon = options.Icon || null;
   var injectCss = require("./action-schema-style.cjs")(prefix, DOMAIN);
+  var DomainPicker = MULTI ? createDomainPicker(P) : null;
   // 高亮类名跟本页样式同前缀（"wbt-as" → "wbt-as-hit"），避免与记录页的 wbt-hit 抢样式；
   // 这里直接取 Highlight.hit() 的片段，少一层元素包装，同步渲染的视图测试也能断到 mark。
   var Highlight = createHighlight(P);
@@ -270,6 +211,9 @@ module.exports = function createActionSchemaView(options) {
     // 默认收起让卡片列表更紧凑；一旦搜索/筛选生效就默认展开，否则命中的参数被折起来看不见。
     var foldsState = React.useState({});
     var folds = foldsState[0], setFolds = foldsState[1];
+    // 多域模式左侧勾选哪些域；插件页只有一个域，这里恒等于 [DOMAIN]。
+    var pickedState = React.useState([DOMAIN]);
+    var picked = pickedState[0], setPicked = pickedState[1];
 
     React.useEffect(function () { injectCss(); }, []);
 
@@ -281,7 +225,9 @@ module.exports = function createActionSchemaView(options) {
       // 业务插件页只读本插件自己注册的 <域>.actionSchema（页面归属插件，不经过宿主 schema 接口）；
       // 宿主页没有归属插件，才走宿主自己的 actions.list。
       var actionName = SOURCE === "actions.list" ? "actions.list" : DOMAIN.replace(/^wb-addon-/, "") + ".actionSchema";
-      var callArgs = SOURCE === "actions.list" ? { detail: true, domain: LIST_DOMAIN } : undefined;
+      var callArgs = SOURCE === "actions.list"
+        ? LIST_DOMAIN ? { detail: true, domain: LIST_DOMAIN } : { detail: true }
+        : undefined;
       if (api && typeof api.call === "function") {
         pending = Promise.resolve(api.call(actionName, callArgs)).then(function (r) {
           if (r && r.ok === false) return r;
@@ -375,11 +321,29 @@ module.exports = function createActionSchemaView(options) {
     }
 
     var all = snap && Array.isArray(snap.actions)
-      ? snap.actions.filter(function (a) { return a && a.domain === DOMAIN; })
+      ? snap.actions.filter(function (a) {
+        if (!a) return false;
+        return MULTI ? picked.indexOf(a.domain) >= 0 : a.domain === DOMAIN;
+      })
       : [];
-    var info = snap && Array.isArray(snap.domains)
-      ? snap.domains.filter(function (d) { return d && d.id === DOMAIN; })[0] || null
+    // 只选一个域时才显示该域版本；多选时版本号意义不明，留给左侧清单。
+    var infoDomain = MULTI && picked.length !== 1 ? "" : DOMAIN;
+    var info = snap && Array.isArray(snap.domains) && infoDomain
+      ? snap.domains.filter(function (d) { return d && d.id === infoDomain; })[0] || null
       : null;
+    // 左侧域清单：宿主元域排最前，其余按 id 排，勾选顺序不影响展示顺序。
+    var domainRows = snap && Array.isArray(snap.domains)
+      ? snap.domains
+        .filter(function (d) { return d && d.id; })
+        .map(function (d) {
+          return { id: d.id, title: d.title || d.id, actionCount: d.actionCount };
+        })
+        .sort(function (a, b) {
+          if (a.id === DOMAIN) return -1;
+          if (b.id === DOMAIN) return 1;
+          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+        })
+      : [];
 
     var typeOptions = [];
     all.forEach(function (a) {
@@ -413,7 +377,7 @@ module.exports = function createActionSchemaView(options) {
     });
 
     function paramRow(row) {
-      var extra = extraText(row.schema, t);
+      var extra = schemaParams.extraText(row.schema, t);
       // 每格带语义类名：宽屏靠表格列，窄屏由样式改成「参数卡片」网格，
       // 名称 / 类型 / 必填挤一行、约束与说明各占整行，避免五列压成一条竖排文本。
       return h("tr", { key: row.name },
@@ -535,6 +499,8 @@ module.exports = function createActionSchemaView(options) {
       body = h("div", { className: P + "-error", role: "alert" },
         h("span", null, t.loadFail + "：" + err),
         h("button", { type: "button", className: P + "-copy", onClick: function () { setReload(reload + 1); } }, t.retry));
+    } else if (MULTI && !picked.length) {
+      body = h("div", { className: P + "-empty" }, t.pickDomain);
     } else if (!all.length) {
       body = h("div", { className: P + "-empty" }, t.emptyRegistry);
     } else if (!visible.length) {
@@ -543,44 +509,59 @@ module.exports = function createActionSchemaView(options) {
       body = h("div", { className: P + "-list" }, visible.map(card));
     }
 
-    return h("div", { className: P },
-      h("div", { className: P + "-head" },
-        h("h3", { className: P + "-title" }, t.title),
-        h("span", { className: P + "-badge" }, t.domain + " " + DOMAIN),
-        info && info.version ? h("span", { className: P + "-badge" }, t.versionLabel + " v" + info.version) : null,
-        snap && snap.shellVersion ? h("span", { className: P + "-badge" }, t.shell + " v" + snap.shellVersion) : null,
-        h("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
-        h("span", { className: P + "-none" }, t.hint)),
-      h("p", { className: P + "-hintline" }, SOURCE === "actions.list" ? t.hostHint : t.switchHint),
+    var head = h("div", { className: P + "-head" },
+      h("h3", { className: P + "-title" }, t.title),
+      h("span", { className: P + "-badge", "data-domain-badge": "1" },
+        MULTI
+          ? picked.length === 1 ? t.domain + " " + picked[0] : t.pickCount(picked.length)
+          : t.domain + " " + DOMAIN),
+      info && info.version ? h("span", { className: P + "-badge" }, t.versionLabel + " v" + info.version) : null,
+      snap && snap.shellVersion ? h("span", { className: P + "-badge" }, t.shell + " v" + snap.shellVersion) : null,
+      h("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
+      h("span", { className: P + "-none" }, t.hint));
+    var hintline = h("p", { className: P + "-hintline" }, SOURCE === "actions.list" ? t.hostHint : t.switchHint);
+    var toolbar = h("div", { className: P + "-toolbar" },
+        h("label", { className: P + "-search" },
+          icon("search", 14),
+          h("input", {
+            type: "search",
+            value: query,
+            placeholder: t.search,
+            "aria-label": t.search,
+            onChange: function (e) { setQuery(e.target.value); resetFolds(); },
+          })),
+        h("label", { className: P + "-none" },
+          t.filterReq + " ",
+          h("select", { value: reqMode, "aria-label": t.filterReq, onChange: function (e) { setReqMode(e.target.value); resetFolds(); } },
+            h("option", { value: "all" }, t.all),
+            h("option", { value: "required" }, t.onlyRequired),
+            h("option", { value: "optional" }, t.onlyOptional))),
+        h("label", { className: P + "-none" },
+          t.filterType + " ",
+          h("select", { value: typePick, "aria-label": t.filterType, onChange: function (e) { setTypePick(e.target.value); resetFolds(); } },
+            h("option", { value: "" }, t.allTypes),
+            typeOptions.map(function (name) { return h("option", { value: name, key: name }, name); }))),
+        h("label", { className: P + "-none" },
+          t.filterOrigin + " ",
+          h("select", { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function (e) { setOriginPick(e.target.value); } },
+            h("option", { value: "" }, t.allOrigins),
+            ORIGINS.map(function (origin) { return h("option", { value: origin, key: origin }, originText[origin]); }))));
+    // 插件页固定单域：保持「页头 + 工具栏 + 清单」的单列结构，不塞一个只有一行的左栏。
+    if (!MULTI) {
+      return h("div", { className: P }, head, hintline, toolbar, body,
+        toast ? h("div", { className: P + "-toast", role: "status" }, toast) : null);
+    }
+    return h("div", { className: P }, head, hintline,
       snap
-        ? h("div", { className: P + "-toolbar" },
-          h("label", { className: P + "-search" },
-            icon("search", 14),
-            h("input", {
-              type: "search",
-              value: query,
-              placeholder: t.search,
-              "aria-label": t.search,
-              onChange: function (e) { setQuery(e.target.value); resetFolds(); },
-            })),
-          h("label", { className: P + "-none" },
-            t.filterReq + " ",
-            h("select", { value: reqMode, "aria-label": t.filterReq, onChange: function (e) { setReqMode(e.target.value); resetFolds(); } },
-              h("option", { value: "all" }, t.all),
-              h("option", { value: "required" }, t.onlyRequired),
-              h("option", { value: "optional" }, t.onlyOptional))),
-          h("label", { className: P + "-none" },
-            t.filterType + " ",
-            h("select", { value: typePick, "aria-label": t.filterType, onChange: function (e) { setTypePick(e.target.value); resetFolds(); } },
-              h("option", { value: "" }, t.allTypes),
-              typeOptions.map(function (name) { return h("option", { value: name, key: name }, name); }))),
-          h("label", { className: P + "-none" },
-            t.filterOrigin + " ",
-            h("select", { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function (e) { setOriginPick(e.target.value); } },
-              h("option", { value: "" }, t.allOrigins),
-              ORIGINS.map(function (origin) { return h("option", { value: origin, key: origin }, originText[origin]); }))))
-        : null,
-      body,
+        ? h("div", { className: P + "-split" },
+          h(DomainPicker, {
+            domains: domainRows,
+            picked: picked,
+            lang: lang,
+            onChange: function (next) { setPicked(next.length ? next : []); },
+          }),
+          h("div", { className: P + "-main" }, toolbar, body))
+        : body,
       toast ? h("div", { className: P + "-toast", role: "status" }, toast) : null);
   }
 

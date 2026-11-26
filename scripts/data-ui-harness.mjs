@@ -21,6 +21,8 @@ export function loadCjs(entryFile, deps = {}, globals = {}) {
     const stubRequire = (name) => {
       if (Object.prototype.hasOwnProperty.call(deps, name)) return deps[name];
       if (name.startsWith(".")) return load(resolve(dirname(file), name));
+      // lucide 图标：渲染断言只关心结构，图元给一个空组件即可（图标表按插件各自 require）。
+      if (name.startsWith("lucide-react/")) return { default: function Icon() { return null; } };
       throw new Error("Unexpected runtime dependency: " + name);
     };
     runInContext(

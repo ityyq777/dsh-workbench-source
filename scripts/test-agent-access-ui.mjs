@@ -176,15 +176,19 @@ const roster = {
   assert.equal(find(tree, (n) => n.props && n.props["data-origin"] === "agent").props.checked, false, "失败时来源保持原值");
 }
 
-// ── 宿主页数据源：actions.list + wb-shell，域名原样保留 ──────────────
+// ── 宿主「Action 权限」页的取数与域勾选：一次取全部域，默认只勾 wb-shell ──────
 {
   const hostRoster = {
     ok: true,
     shellVersion: "0.8.0",
-    domains: [{ id: "wb-shell", actionCount: 2 }],
+    domains: [
+      { id: "wb-addon-vault", title: "保险箱", version: "1.4.2", actionCount: 1 },
+      { id: "wb-shell", title: "宿主元 action", actionCount: 2 },
+    ],
     actions: [
       { name: "audit.list", domain: "wb-shell", description: "查审计", input: { type: "object", properties: { action: { type: "string" } } }, origins: ORIGINS.slice(), originsDeclared: ORIGINS.slice(), originsSource: "declared" },
       { name: "actions.setActionOrigins", domain: "wb-shell", description: "改允许来源", input: { type: "object", properties: {} }, origins: ["ui"], originsDeclared: ["ui"], originsSource: "declared" },
+      { name: "vault.status", domain: "wb-addon-vault", description: "保险箱状态", input: { type: "object", properties: {} }, origins: ORIGINS.slice(), originsDeclared: ORIGINS.slice(), originsSource: "declared" },
     ],
   };
   const calls = [];
@@ -195,29 +199,73 @@ const roster = {
     },
     schema() { throw new Error("宿主页也不得走 /workbench/api/schema"); },
   };
-  const m = mount({ api }, { domain: "wb-shell", source: "actions.list", prefix: "wb" });
+  const m = mount({ api }, { domain: "wb-shell", source: "actions.list", multiDomain: true, prefix: "wb" });
   await settle();
-  const tree = m.rerender();
-  assert.equal(JSON.stringify(calls), JSON.stringify([{ name: "actions.list", args: { detail: true, domain: "wb-shell" } }]), "宿主页走 actions.list，并按 wb-shell 过滤");
-  assert.equal(m.view.DOMAIN, "wb-shell", "actions.list 模式下域名原样保留，不补 wb-addon-");
-  const body = text(tree);
-  assert.match(body, /audit\.list/);
+  let tree = m.rerender();
+  assert.equal(
+    JSON.stringify(calls),
+    JSON.stringify([{ name: "actions.list", args: { detail: true } }]),
+    "多域页不带 domain 调 actions.list：一次拿到全部域与全量 schema",
+  );
+  assert.equal(m.view.DOMAIN, "wb-shell", "默认选中的仍是宿主元域");
+
+  // 左侧域清单：每个已注册域一个原生复选框，外加一键全选。
+  const picker = find(tree, (n) => n.props && n.props["data-domain-picker"] === "1");
+  assert.ok(picker, "应渲染左侧域清单");
+  let boxes = findAll(tree, (n) => n.props && n.props["data-domain"]);
+  assert.equal(JSON.stringify(boxes.map((n) => n.props["data-domain"])), JSON.stringify(["wb-shell", "wb-addon-vault"]), "宿主元域排最前，其余域也不漏");
+  assert.ok(boxes.every((n) => n.type === "input" && n.props.type === "checkbox"), "域清单必须是原生复选框");
+  assert.ok(boxes[0].props.checked && !boxes[1].props.checked, "默认只勾宿主元域");
+  const allBox = find(tree, (n) => n.props && n.props["data-domain-all"] === "1");
+  assert.ok(allBox, "应有全选复选框");
+  assert.equal(allBox.props.checked, false, "还有域没勾时全选不选中");
+
+  let body = text(tree);
   assert.match(body, /宿主 action 的允许来源/);
-  assert.equal(findAll(tree, (n) => n.props && n.props["data-origin-row"]).length, 8);
+  assert.match(body, /audit\.list/);
+  assert.match(body, /2 \/ 2 个 action/, "默认只统计 wb-shell 的 action");
+  assert.ok(!body.includes("vault.status"), "没勾的域不展示 action");
+  assert.equal(findAll(tree, (n) => n.props && n.props["data-origin-row"]).length, 8, "两张卡 × 四个来源");
   const pinned = findAll(tree, (n) => n.props && n.props["data-origin-row"] === "actions.setActionOrigins");
   assert.ok(pinned.length === 4 && pinned.every((n) => n.props.disabled === true), "权限设置自身的来源被钉死，界面改不动");
   assert.ok(pinned.filter((n) => n.props["data-origin-supported"] === "0").length === 3, "只有 ui 在声明范围内，其余三个连开关都不该给");
-  assert.ok(!body.includes("v1.4.2"), "宿主页没有插件版本 badge");
+  assert.ok(!body.includes("v1.4.2"), "只勾一个域时展示该域版本；宿主元域没有版本");
+  assert.match(body, /已选 1 \/ 2/, "左栏进度显示已选域数");
+
+  // 勾上第二个域：右侧换成两个域的 action，计数与已选数同步。
+  boxes[1].props.onChange({});
+  tree = m.rerender();
+  body = text(tree);
+  assert.ok(body.includes("vault.status"), "勾上的域应展示其 action");
+  assert.match(body, /3 \/ 3 个 action/);
+  assert.match(body, /已选 2 \/ 2/);
+  assert.ok(!body.includes("v1.4.2"), "多选时页头不再显示单个域版本，避免误读为整页所属域");
+  boxes = findAll(tree, (n) => n.props && n.props["data-domain"]);
+  assert.ok(boxes.every((n) => n.props.checked === true), "两个域都勾上");
+  const allBox2 = find(tree, (n) => n.props && n.props["data-domain-all"] === "1");
+  assert.equal(allBox2.props.checked, true, "全部勾上时全选应为选中");
+
+  // 全选一次清空：右侧给出「先勾域」的提示，而不是「该域没有注册 action」。
+  allBox2.props.onChange({});
+  tree = m.rerender();
+  body = text(tree);
+  assert.match(body, /先在左侧勾选要查看的域/);
+  assert.ok(!find(tree, (n) => n.props && n.props["data-origin-row"]), "没勾域时不渲染任何来源开关");
+
+  // 再点全选：一次勾回全部域。
+  find(tree, (n) => n.props && n.props["data-domain-all"] === "1").props.onChange({});
+  tree = m.rerender();
+  assert.equal(findAll(tree, (n) => n.props && n.props["data-domain"]).filter((n) => n.props.checked).length, 2, "全选应把域全部勾上");
 }
 
-// ── 宿主页模块：真实挂载 agentAccessPage，确认走 wb-shell 的 action 端点 ──
+// ── 宿主页模块：真实挂载 actionsPage，确认走 wb-shell 的 action 端点 ──────
 {
   const rt = createReact();
   const pages = loadCjs(resolve(ROOT, "packages/shell/client/system-pages.cjs"), { react: rt.React });
   const hostRoster = {
     ok: true,
     shellVersion: "0.8.0",
-    domains: [{ id: "wb-shell", actionCount: 1 }],
+    domains: [{ id: "wb-shell", title: "宿主元 action", actionCount: 1 }],
     actions: [{ name: "audit.list", domain: "wb-shell", description: "查审计", input: { type: "object", properties: {} }, origins: ORIGINS.slice(), originsDeclared: ORIGINS.slice(), originsSource: "declared" }],
   };
   const posts = [];
@@ -227,7 +275,7 @@ const roster = {
       return Promise.resolve({ ok: true, result: hostRoster });
     },
   };
-  const t = (key) => ({ tab_agent: "Agent 权限", agent_desc: "允许来源只存本机，立即生效" }[key] || key);
+  const t = (key) => ({ tab_actions: "Action 权限", actions_desc: "按域查看 action，逐个选择允许的来源" }[key] || key);
   const jsxJsx = (type, props) => {
     const p = Object.assign({}, props);
     const kidsIn = p.children;
@@ -235,43 +283,48 @@ const roster = {
     return rt.React.createElement(type, p, ...(Array.isArray(kidsIn) ? kidsIn : kidsIn === undefined ? [] : [kidsIn]));
   };
   const jsx = { jsx: jsxJsx, jsxs: jsxJsx };
-  const el = pages.agentAccessPage({ jsx, t, lang: "zh", api, head: (title, desc) => rt.React.createElement("div", { className: "head" }, title, desc) });
+  const el = pages.actionsPage({ jsx, t, lang: "zh", api, head: (title, desc) => rt.React.createElement("div", { className: "head" }, title, desc) });
   rt.mount(function HostPage() { return el; }, {});
   await settle();
   const tree = rt.rerender();
   assert.equal(posts.length, 1, "宿主页只发一次 actions.list 请求");
   assert.equal(posts[0].path, "/domains/wb-shell/actions/actions.list", "宿主页直接打 wb-shell 的 action 端点");
-  assert.equal(posts[0].body.domain, "wb-shell");
-  assert.equal(posts[0].body.detail, true);
-  const body = text(tree);
-  assert.match(body, /Agent 权限/);
-  assert.match(body, /audit\.list/);
+  assert.equal(JSON.stringify(posts[0].body), JSON.stringify({ detail: true }), "多域页向宿主要全量清单");
+  assert.match(text(tree), /Action 权限/);
+  assert.match(text(tree), /audit\.list/);
   const cards = pages.manageCards({ t, systemCard: (key, icon, title) => rt.React.createElement("b", { "data-card": key }, title) });
-  assert.equal(cards.length, 8, "首页管理区新增「Agent 权限清单」入口");
-  assert.equal(JSON.stringify(cards.map((c) => c.props["data-card"])), JSON.stringify(["agent", "agentList", "queue", "data", "config", "backup", "audit", "account"]));
+  assert.equal(cards.length, 10, "删掉 Agent 权限清单后首页管理区剩十张卡");
+  assert.equal(
+    JSON.stringify(cards.map((c) => c.props["data-card"])),
+    JSON.stringify(["roles", "actions", "queue", "automation", "addons", "data", "config", "backup", "audit", "account"]),
+  );
 }
 
 // ── 静态接线：宿主页面 / 文案 / 各插件声明 ───────────────────────────
 {
   const shellClient = readFileSync(resolve(ROOT, "packages/shell/client/client.src.cjs"), "utf8");
   const systemPages = readFileSync(resolve(ROOT, "packages/shell/client/system-pages.cjs"), "utf8");
-  assert.match(shellClient, /SystemPages\.agentAccessPage\(\{ jsx: jsx, t: t, lang: lang, api: api, head: pageHead \}\)/, "宿主路由应挂到独立的 Agent 权限页模块");
-  assert.match(shellClient, /SystemPages\.manageCards\(\{ t: t, systemCard: systemCard \}\)/, "首页管理区应有 Agent 权限等入口");
-  assert.match(systemPages, /createActionSchemaView\(\{ domain: "wb-shell", source: "actions\.list"/, "宿主页复用共享 Action 页的 actions.list 模式");
+  assert.match(shellClient, /SystemPages\.actionsPage\(\{ jsx: jsx, t: t, lang: lang, api: api, head: pageHead \}\)/, "宿主路由应挂到独立的 Action 权限页模块");
+  assert.match(shellClient, /SystemPages\.manageCards\(\{ t: t, systemCard: systemCard \}\)/, "首页管理区应有 Action 权限等入口");
+  assert.ok(!/agentListPage/.test(shellClient), "Agent 权限清单页的路由必须删掉");
+  assert.match(systemPages, /createActionSchemaView\(\{\s*domain: "wb-shell",\s*source: "actions\.list",\s*multiDomain: true/, "宿主页复用共享 Action 页的多域模式");
+  assert.ok(!/agentListPage|agent_list_/.test(systemPages), "宿主页模块不得残留 Agent 权限清单实现");
   assert.match(systemPages, /actions\/" \+ encodeURIComponent\(action\)/, "宿主页应直接打 wb-shell 的 action 端点");
   const locale = readFileSync(resolve(ROOT, "packages/shell/client/locale.cjs"), "utf8");
-  assert.equal((locale.match(/tab_agent:/g) || []).length, 2, "中英文都要有 Agent 权限文案");
+  assert.equal((locale.match(/tab_actions:/g) || []).length, 2, "中英文都要有「Action 权限」文案");
+  assert.ok(!/tab_agent_list|agent_list_desc|agent_list_col_/.test(locale), "Agent 权限清单的死键必须清掉");
 
   // 声明层：权限只剩 origins 一个字段，agentEnabled / agentLocked 必须绝迹。
   const pluginFile = (id) => resolve(ROOT, "packages/addons", id, "lib/domain/actions.js");
   // 口径：原 agentEnabled:false → origins: ["ui", "agent"] + originsDefault: ["ui"]
   // （本身支持 agent、默认只给界面，用户可在界面打开）；原 agentLocked → origins: ["ui"]（不可放开）。
+  // 数字跟随当前注册表（新增/下线 action 时要一起改），它挡的是「某个 action 的来源声明被误改」。
   const expected = {
-    calendar: { ui: 0, agentOff: 8 },
+    calendar: { ui: 0, agentOff: 7 },
     contacts: { ui: 0, agentOff: 6 },
-    mail: { ui: 2, agentOff: 12 },
-    salary: { ui: 0, agentOff: 1 },
-    vault: { ui: 12, agentOff: 0 },
+    mail: { ui: 2, agentOff: 11 },
+    salary: { ui: 0, agentOff: 0 },
+    vault: { ui: 10, agentOff: 0 },
   };
   for (const [id, want] of Object.entries(expected)) {
     const src = readFileSync(pluginFile(id), "utf8");
@@ -303,46 +356,8 @@ const roster = {
   assert.ok(!/setAgentAccess|agentEnabled|agentLocked/.test(viewSrc), "共享 Action 页不得残留 agent 开关协议");
   const actionsSrc = readFileSync(resolve(ROOT, "packages/shell/src/actions/actions.ts"), "utf8");
   assert.ok(!/setAgentAccess|createAgentAccess/.test(actionsSrc), "宿主不得再注册 agent 开关");
-  assert.match(actionsSrc, /actions\.setActionOrigins/, "宿主应提供来源设置 action");
+  assert.match(actionsSrc, /actions\.setActionOrigins/, "宿主应提供来源设置动作");
   assert.match(actionsSrc, /ACTION_ORIGIN_DENIED/, "越界来源应有独立错误码");
-}
-
-// 宿主两页：宿主 action 页（可配来源）与 Agent 权限清单（只读、跨域）。
-{
-  const PAGES = resolve(ROOT, "packages/shell/client/system-pages.cjs");
-  const locale = loadCjs(resolve(ROOT, "packages/shell/client/locale.cjs"), {});
-  const t = (key) => (locale.zh && locale.zh[key]) || key;
-  async function mountList(response) {
-    const rt = createReact();
-    const element = (type, props) => ({ type, props: props || {}, children: kidsOf(props) });
-    const jsx = { jsx: element, jsxs: element };
-    const pages = loadCjs(PAGES, { react: rt.React, "react/jsx-runtime": jsx });
-    const calls = [];
-    const api = { post(path, args) { calls.push([path, args]); return Promise.resolve().then(response); } };
-    const el = pages.agentListPage({ jsx, React: rt.React, t, lang: "zh", api, head: () => null });
-    rt.mount(() => el, {});
-    await settle();
-    assert.equal(JSON.stringify(calls), JSON.stringify([["/domains/wb-shell/actions/actions.list", { detail: true }]]));
-    return rt;
-  }
-  const on = { name: "tags.create", domain: "wb-addon-tags", origins: ["ui", "agent"] };
-  const off = { name: "vault.secretReveal", domain: "wb-addon-vault", origins: ["ui"], originsDeclared: ["ui", "agent"] };
-  const rt = await mountList(() => ({ ok: true, result: { actions: [on, off] }, text: "宿主返回摘要" }));
-  let tree = rt.rerender();
-  assert.deepEqual(findAll(tree, n => n.props?.["data-agent-row"]).map(n => n.props["data-agent-row"]), ["tags.create"]);
-  assert.match(text(tree), /1 个 action 对 agent 开放/);
-  assert.ok(!find(tree, n => n.props?.type === "checkbox"));
-  find(tree, n => n.props?.["data-agent-search"]).props.onChange({ target: {value: "无匹配"} });
-  assert.match(text(rt.rerender()), /没有符合当前筛选条件/);
-  find(rt.rerender(), n => n.props?.["data-agent-search"]).props.onChange({ target: {value: ""} });
-  assert.match(text(rt.rerender()), /tags.create/);
-  const empty = await mountList(() => ({ ok: true, result: { actions: [off] } }));
-  assert.match(text(empty.rerender()), /没有对 agent 开放的 action/);
-  for (const response of [() => ({ ok: false, error: "权限读取失败" }), () => ({ ok: true, result: {} }), () => ({ ok: true, result: { actions: [{name: "unknown"}] } }), () => { throw new Error("网络错误"); }]) {
-    const failed = (await mountList(response)).rerender();
-    assert.ok(find(failed, n => n.props?.role === "alert"));
-    assert.doesNotMatch(text(failed), /0 个 action 对 agent 开放|没有对 agent 开放的 action/);
-  }
 }
 
 console.log("AGENT ACCESS UI TEST PASS");

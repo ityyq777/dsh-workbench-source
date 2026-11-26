@@ -38,7 +38,6 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
       { id: "groups", icon: tabIcon("folder"), title: { zh: "分组", en: "Groups" }, component: withProps(require("./views/groups.cjs"), "分组") },
       { id: "importExport", icon: tabIcon("upload"), title: { zh: "导入导出", en: "Import / Export" }, component: withProps(require("./views/importExport.cjs"), "导入导出") },
       { id: "config", icon: tabIcon("sliders"), title: { zh: "设置", en: "Settings" }, component: withProps(require("./views/config.cjs"), "设置") },
-      { id: "actions", icon: tabIcon("list"), title: { zh: "Action", en: "Actions" }, component: withProps(require("./views/actions.cjs"), "Action") },
     ],
   });
   module.exports = { name: "dsh-workbench-contacts", inject: [], apply: function () {} };

@@ -33,7 +33,6 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
     views: [
       { id: "stats", icon: tabIcon("stats"), title: { zh: "统计", en: "Stats" }, component: withProps(require("./views/stats.cjs"), "统计") },
       { id: "records", icon: tabIcon("records"), title: { zh: "记录", en: "Records" }, component: withProps(require("./views/records.cjs"), "记录") },
-      { id: "actions", icon: tabIcon("actions"), title: { zh: "Action", en: "Actions" }, component: withProps(require("./views/actions.cjs"), "Action") },
     ],
   });
   module.exports = { name: "dsh-workbench-salary", inject: [], apply: function () {} };

@@ -8,8 +8,7 @@
 
 var ICONS = {
   roles: require("lucide-react/icons/user-cog").default,
-  agent: require("lucide-react/icons/shield-check").default,
-  agentList: require("lucide-react/icons/bot").default,
+  actions: require("lucide-react/icons/shield-check").default,
   queue: require("lucide-react/icons/inbox").default,
   automation: require("lucide-react/icons/zap").default,
   addons: require("lucide-react/icons/package").default,

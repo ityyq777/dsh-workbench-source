@@ -16,7 +16,6 @@
   var WorkspaceFilter = require("./ui/workspacefilter.cjs");
   var statsView = require("./views/stats.cjs");
   var configView = require("./views/config.cjs");
-  var actionSchemaView = require("./views/actions.cjs");
 
   var COPY = require("./ui/copy.cjs");
   // 标签是可选子插件：以宿主已安装/启用列表为准；旧宿主没有列表时返回 true，交给后端降级。
@@ -381,7 +380,6 @@
       { id: "timeline", icon: tabIcon("timeline"), title: { zh: "时间线", en: "Timeline" }, component: TimelineView },
       { id: "workspace", icon: tabIcon("folder"), title: { zh: "工作区", en: "Workspaces" }, component: workspaceView.WorkspaceView },
       { id: "config", icon: tabIcon("settings"), title: { zh: "配置", en: "Config" }, component: configView.ConfigView },
-      { id: "actions", icon: tabIcon("code-2"), title: { zh: "Action", en: "Actions" }, component: actionSchemaView.ActionSchemaView },
     ],
   });
 

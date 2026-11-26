@@ -74,9 +74,17 @@ const configView = (() => {
       // 布尔项改用共享开关控件、整数项改用共享数字输入控件后，config.cjs 会 require 它们。
       if (name === '../../../lib/switch.cjs') return SW;
       if (name === '../../../lib/number-field.cjs') return NF;
+      // 配置方案选择条同样来自共享控件；这里只验证配置项渲染，给个空组件即可。
+      if (name === '../../../lib/config-scheme-bar.cjs') return { SchemeBar: function SchemeBar() { return null; }, styles: [], COPY: {} };
       throw new Error('unexpected require: ' + name);
     },
-    document: { addEventListener() {}, removeEventListener() {} },
+    document: {
+      addEventListener() {}, removeEventListener() {},
+      // 共享样式模块会注入 <style>：给一个最小 DOM 桩。
+      getElementById: () => null,
+      createElement: () => ({ setAttribute() {}, textContent: '' }),
+      head: { appendChild() {} },
+    },
     window: { EventSource: function () {} },
     setTimeout: () => 0,
   });

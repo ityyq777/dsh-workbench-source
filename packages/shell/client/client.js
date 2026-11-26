@@ -870,25 +870,8 @@ var require_locale2 = __commonJS({
         search_none: "\u6CA1\u6709\u547D\u4E2D",
         search_partial: "\u90E8\u5206\u57DF\u641C\u7D22\u5931\u8D25",
         account_desc: "\u767B\u5F55\u4E91\u7AEF\u8D26\u53F7\uFF0C\u5907\u4EFD\u4E0E\u540C\u6B65\u6570\u636E",
-        tab_agent: "\u5BBF\u4E3B action \u6743\u9650",
-        tab_agent_list: "Agent \u6743\u9650\u6E05\u5355",
-        agent_list_desc: "\u53EA\u8BFB\uFF1A\u5F53\u524D\u6240\u6709\u5BF9 agent \u5F00\u653E\u7684 action\uFF0C\u6309\u57DF\u6C47\u603B\uFF0C\u4FBF\u4E8E\u4E00\u773C\u770B\u6E05 agent \u80FD\u505A\u4EC0\u4E48\u3002",
-        agent_list_count: "{n} \u4E2A action \u5BF9 agent \u5F00\u653E\uFF08\u5171 {all} \u4E2A\uFF0C\u8986\u76D6 {d} \u4E2A\u57DF\uFF09",
-        agent_list_readonly: "\u53EA\u8BFB\u9875\uFF1B\u8981\u6539\u6765\u6E90\u8BF7\u5230\u5BF9\u5E94\u63D2\u4EF6\u7684 Action \u9875\u6216\u300C\u5BBF\u4E3B action \u6743\u9650\u300D\u9875",
-        agent_list_search: "\u641C\u7D22",
-        agent_list_search_ph: "action \u540D\u79F0 / \u57DF / \u8BF4\u660E",
-        agent_list_domain: "\u57DF",
-        agent_list_all_domains: "\u5168\u90E8\u57DF",
-        agent_list_col_action: "action",
-        agent_list_col_domain: "\u57DF",
-        agent_list_col_desc: "\u8BF4\u660E",
-        agent_list_col_origins: "\u751F\u6548\u6765\u6E90",
-        agent_list_narrow: "\u58F0\u660E\u4E0A\u754C",
-        agent_list_invalid: "\u65E0\u6CD5\u8BFB\u53D6\u6743\u9650\u6E05\u5355\uFF1A\u5BBF\u4E3B\u672A\u8FD4\u56DE\u5B8C\u6574\u7684 action \u6765\u6E90\u4FE1\u606F",
-        agent_list_no_match: "\u6CA1\u6709\u7B26\u5408\u5F53\u524D\u7B5B\u9009\u6761\u4EF6\u7684 action",
-        agent_list_empty: "\u6CA1\u6709\u5BF9 agent \u5F00\u653E\u7684 action",
-        agent_list_loading: "\u8BFB\u53D6\u4E2D\u2026",
-        agent_desc: "\u9010\u4E2A action \u9009\u62E9\u5141\u8BB8\u7684\u8C03\u7528\u6765\u6E90\uFF08\u754C\u9762 / \u63D2\u4EF6 / agent / \u540C\u6B65\uFF09\uFF1B\u8BBE\u7F6E\u53EA\u5B58\u672C\u673A\u3001\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u8FDB\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
+        tab_actions: "Action \u6743\u9650",
+        actions_desc: "\u6309\u57DF\u67E5\u770B\u5DF2\u6CE8\u518C\u7684 action\uFF0C\u9010\u4E2A\u9009\u62E9\u5141\u8BB8\u7684\u8C03\u7528\u6765\u6E90\uFF08\u754C\u9762 / \u63D2\u4EF6 / agent / \u540C\u6B65\uFF09\uFF1B\u8BBE\u7F6E\u53EA\u5B58\u672C\u673A\u3001\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u8FDB\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
         tab_audit: "\u5BA1\u8BA1\u65E5\u5FD7",
         audit_desc: "\u672C\u673A\u884C\u4E3A\u8D26\u672C\uFF1A\u8C01\u5728\u4F55\u65F6\u8C03\u7528\u4E86\u54EA\u4E2A action\u3001\u6210\u529F\u4E0E\u5426\uFF1B\u5BC6\u7801\u4E0E token \u7B49\u53C2\u6570\u5DF2\u8131\u654F",
         audit_filters: "\u7B5B\u9009",
@@ -1283,25 +1266,8 @@ var require_locale2 = __commonJS({
         search_none: "No matches",
         search_partial: "Some domains failed",
         account_desc: "Sign in to back up and sync your data",
-        tab_agent: "Host action origins",
-        tab_agent_list: "Agent access list",
-        agent_list_desc: "Read-only: every action the agent can currently call, grouped by domain.",
-        agent_list_count: "{n} actions open to the agent ({all} total across {d} domains)",
-        agent_list_readonly: "Read-only; change origins on the plugin's Action page or the Host action origins page",
-        agent_list_search: "Search",
-        agent_list_search_ph: "action name / domain / description",
-        agent_list_domain: "Domain",
-        agent_list_all_domains: "All domains",
-        agent_list_col_action: "Action",
-        agent_list_col_domain: "Domain",
-        agent_list_col_desc: "Description",
-        agent_list_col_origins: "Effective origins",
-        agent_list_narrow: "declared upper bound",
-        agent_list_invalid: "Cannot read the permission list: the host returned incomplete action origins",
-        agent_list_no_match: "No actions match the current filters",
-        agent_list_empty: "No action is open to the agent",
-        agent_list_loading: "Loading\u2026",
-        agent_desc: "Pick which origins may call each action (UI / plugin / agent / sync); settings stay on this machine, apply immediately, and are never backed up or synced",
+        tab_actions: "Action permissions",
+        actions_desc: "Browse actions by domain and pick which origins may call each one (UI / plugin / agent / sync); settings stay on this machine, apply immediately, and are never backed up or synced",
         tab_audit: "Audit log",
         audit_desc: "A local ledger of who called which action and how it went; passwords and tokens are redacted",
         audit_filters: "Filters",
@@ -3520,44 +3486,17 @@ var init_shield_check = __esm({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/bot.mjs
-var bot_exports = {};
-__export(bot_exports, {
-  __iconData: () => __iconData3,
-  default: () => Bot
-});
-var __iconData3, Bot;
-var init_bot = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
-    init_createLucideIcon();
-    __iconData3 = {
-      name: "bot",
-      size: 24,
-      node: [
-        ["path", { d: "M12 8V4H8", key: "hb8ula" }],
-        ["rect", { width: "16", height: "12", x: "4", y: "8", rx: "2", key: "enze0r" }],
-        ["path", { d: "M2 14h2", key: "vft8re" }],
-        ["path", { d: "M20 14h2", key: "4cs60a" }],
-        ["path", { d: "M15 13v2", key: "1xurst" }],
-        ["path", { d: "M9 13v2", key: "rq6x2g" }]
-      ]
-    };
-    __iconData3.node;
-    Bot = createLucideIcon(__iconData3);
-  }
-});
-
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/inbox.mjs
 var inbox_exports = {};
 __export(inbox_exports, {
-  __iconData: () => __iconData4,
+  __iconData: () => __iconData3,
   default: () => Inbox
 });
-var __iconData4, Inbox;
+var __iconData3, Inbox;
 var init_inbox = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/inbox.mjs"() {
     init_createLucideIcon();
-    __iconData4 = {
+    __iconData3 = {
       name: "inbox",
       size: 24,
       node: [
@@ -3571,22 +3510,22 @@ var init_inbox = __esm({
         ]
       ]
     };
-    __iconData4.node;
-    Inbox = createLucideIcon(__iconData4);
+    __iconData3.node;
+    Inbox = createLucideIcon(__iconData3);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/zap.mjs
 var zap_exports = {};
 __export(zap_exports, {
-  __iconData: () => __iconData5,
+  __iconData: () => __iconData4,
   default: () => Zap
 });
-var __iconData5, Zap;
+var __iconData4, Zap;
 var init_zap = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/zap.mjs"() {
     init_createLucideIcon();
-    __iconData5 = {
+    __iconData4 = {
       name: "zap",
       size: 24,
       node: [
@@ -3599,22 +3538,22 @@ var init_zap = __esm({
         ]
       ]
     };
-    __iconData5.node;
-    Zap = createLucideIcon(__iconData5);
+    __iconData4.node;
+    Zap = createLucideIcon(__iconData4);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/package.mjs
 var package_exports = {};
 __export(package_exports, {
-  __iconData: () => __iconData6,
+  __iconData: () => __iconData5,
   default: () => Package
 });
-var __iconData6, Package;
+var __iconData5, Package;
 var init_package = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/package.mjs"() {
     init_createLucideIcon();
-    __iconData6 = {
+    __iconData5 = {
       name: "package",
       size: 24,
       node: [
@@ -3630,22 +3569,22 @@ var init_package = __esm({
         ["path", { d: "m7.5 4.27 9 5.15", key: "1c824w" }]
       ]
     };
-    __iconData6.node;
-    Package = createLucideIcon(__iconData6);
+    __iconData5.node;
+    Package = createLucideIcon(__iconData5);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/database.mjs
 var database_exports = {};
 __export(database_exports, {
-  __iconData: () => __iconData7,
+  __iconData: () => __iconData6,
   default: () => Database
 });
-var __iconData7, Database;
+var __iconData6, Database;
 var init_database = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
     init_createLucideIcon();
-    __iconData7 = {
+    __iconData6 = {
       name: "database",
       size: 24,
       node: [
@@ -3654,22 +3593,22 @@ var init_database = __esm({
         ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
       ]
     };
-    __iconData7.node;
-    Database = createLucideIcon(__iconData7);
+    __iconData6.node;
+    Database = createLucideIcon(__iconData6);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 var sliders_horizontal_exports = {};
 __export(sliders_horizontal_exports, {
-  __iconData: () => __iconData8,
+  __iconData: () => __iconData7,
   default: () => SlidersHorizontal
 });
-var __iconData8, SlidersHorizontal;
+var __iconData7, SlidersHorizontal;
 var init_sliders_horizontal = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
+    __iconData7 = {
       name: "sliders-horizontal",
       size: 24,
       node: [
@@ -3684,22 +3623,22 @@ var init_sliders_horizontal = __esm({
         ["path", { d: "M8 12H3", key: "a7s4jb" }]
       ]
     };
-    __iconData8.node;
-    SlidersHorizontal = createLucideIcon(__iconData8);
+    __iconData7.node;
+    SlidersHorizontal = createLucideIcon(__iconData7);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hard-drive-download.mjs
 var hard_drive_download_exports = {};
 __export(hard_drive_download_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData8,
   default: () => HardDriveDownload
 });
-var __iconData9, HardDriveDownload;
+var __iconData8, HardDriveDownload;
 var init_hard_drive_download = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hard-drive-download.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData8 = {
       name: "hard-drive-download",
       size: 24,
       node: [
@@ -3710,22 +3649,22 @@ var init_hard_drive_download = __esm({
         ["path", { d: "M10 18h.01", key: "h775k" }]
       ]
     };
-    __iconData9.node;
-    HardDriveDownload = createLucideIcon(__iconData9);
+    __iconData8.node;
+    HardDriveDownload = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs
 var scroll_text_exports = {};
 __export(scroll_text_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData9,
   default: () => ScrollText
 });
-var __iconData10, ScrollText;
+var __iconData9, ScrollText;
 var init_scroll_text = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData9 = {
       name: "scroll-text",
       size: 24,
       node: [
@@ -3741,22 +3680,22 @@ var init_scroll_text = __esm({
         ]
       ]
     };
-    __iconData10.node;
-    ScrollText = createLucideIcon(__iconData10);
+    __iconData9.node;
+    ScrollText = createLucideIcon(__iconData9);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData11,
+  __iconData: () => __iconData10,
   default: () => RefreshCw
 });
-var __iconData11, RefreshCw;
+var __iconData10, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData11 = {
+    __iconData10 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -3766,8 +3705,8 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData11.node;
-    RefreshCw = createLucideIcon(__iconData11);
+    __iconData10.node;
+    RefreshCw = createLucideIcon(__iconData10);
   }
 });
 
@@ -3777,8 +3716,7 @@ var require_host_icons = __commonJS({
     "use strict";
     var ICONS = {
       roles: (init_user_cog(), __toCommonJS(user_cog_exports)).default,
-      agent: (init_shield_check(), __toCommonJS(shield_check_exports)).default,
-      agentList: (init_bot(), __toCommonJS(bot_exports)).default,
+      actions: (init_shield_check(), __toCommonJS(shield_check_exports)).default,
       queue: (init_inbox(), __toCommonJS(inbox_exports)).default,
       automation: (init_zap(), __toCommonJS(zap_exports)).default,
       addons: (init_package(), __toCommonJS(package_exports)).default,
@@ -3864,127 +3802,6 @@ var require_addon_nav = __commonJS({
   }
 });
 
-// packages/addons/lib/client-common.cjs
-var require_client_common = __commonJS({
-  "packages/addons/lib/client-common.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createCommon(prefix) {
-      var p = String(prefix || "wb");
-      function unwrap(r) {
-        if (r && r.ok === false) {
-          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
-          if (r.code !== void 0) error.code = r.code;
-          error.payload = r;
-          throw error;
-        }
-        return r && r.result !== void 0 ? r.result : r;
-      }
-      function call(api, action, args) {
-        return Promise.resolve(api.call(action, args || {})).then(unwrap);
-      }
-      function errText(e) {
-        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
-      function fmtTime(ts, lang) {
-        if (!ts) return "\u2014";
-        try {
-          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
-        } catch (e) {
-          return String(ts);
-        }
-      }
-      function Btn(props) {
-        var h2 = props.h;
-        return h2("button", {
-          type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : ""),
-          disabled: props.disabled,
-          onClick: props.onClick,
-          title: props.title,
-          children: props.children
-        });
-      }
-      function Field(props) {
-        var h2 = props.h;
-        return h2("label", {
-          className: p + "-field",
-          children: [
-            h2("span", { key: "label", className: p + "-label", children: props.label }),
-            props.children,
-            props.hint ? h2("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
-          ]
-        });
-      }
-      function Notice(props) {
-        var h2 = props.h;
-        if (!props.text) return null;
-        return h2("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
-      }
-      function Empty(props) {
-        var h2 = props.h;
-        return h2("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
-      }
-      function Pill(props) {
-        var h2 = props.h;
-        return h2("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
-      }
-      function Json(props) {
-        var h2 = props.h;
-        var text;
-        try {
-          text = JSON.stringify(props.value, null, 2);
-        } catch (e) {
-          text = String(props.value);
-        }
-        return h2("pre", { className: p + "-json", children: text });
-      }
-      function useLoad(React, api, action, args, deps) {
-        var s = React.useState({ loading: true, data: null, error: "" });
-        var tick = React.useState(0);
-        var refresh = function() {
-          tick[1](tick[0] + 1);
-        };
-        React.useEffect(
-          function() {
-            var alive = true;
-            s[1]({ loading: true, data: null, error: "" });
-            call(api, action, args).then(function(data) {
-              if (alive) s[1]({ loading: false, data, error: "" });
-            }).catch(function(e) {
-              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
-            });
-            return function() {
-              alive = false;
-            };
-          },
-          (deps || []).concat([tick[0]])
-        );
-        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
-      }
-      return {
-        unwrap,
-        call,
-        errText,
-        fmtTime,
-        Switch: require_switch().Switch,
-        switchStyles: require_switch().styles,
-        NumberField: require_number_field().NumberField,
-        numberFieldStyles: require_number_field().styles,
-        validateNumber: require_number_field().validateNumber,
-        Btn,
-        Field,
-        Notice,
-        Empty,
-        Pill,
-        Json,
-        useLoad
-      };
-    };
-  }
-});
-
 // packages/addons/lib/highlight.cjs
 var require_highlight = __commonJS({
   "packages/addons/lib/highlight.cjs"(exports2, module2) {
@@ -4032,20 +3849,20 @@ var require_highlight = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 var chevron_right_exports = {};
 __export(chevron_right_exports, {
-  __iconData: () => __iconData12,
+  __iconData: () => __iconData11,
   default: () => ChevronRight
 });
-var __iconData12, ChevronRight;
+var __iconData11, ChevronRight;
 var init_chevron_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
     init_createLucideIcon();
-    __iconData12 = {
+    __iconData11 = {
       name: "chevron-right",
       size: 24,
       node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
     };
-    __iconData12.node;
-    ChevronRight = createLucideIcon(__iconData12);
+    __iconData11.node;
+    ChevronRight = createLucideIcon(__iconData11);
   }
 });
 
@@ -4103,227 +3920,10 @@ var require_disclosure = __commonJS({
   }
 });
 
-// packages/addons/lib/action-schema-style.cjs
-var require_action_schema_style = __commonJS({
-  "packages/addons/lib/action-schema-style.cjs"(exports2, module2) {
+// packages/addons/lib/action-schema-params.cjs
+var require_action_schema_params = __commonJS({
+  "packages/addons/lib/action-schema-params.cjs"(exports2, module2) {
     "use strict";
-    module2.exports = function(PREFIX, DOMAIN) {
-      var P = PREFIX + "-as";
-      var hairline = "1px solid color-mix(in oklab,currentColor 8%,transparent)";
-      var CSS2 = [
-        "." + P + "{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;font-size:13px;color:inherit}",
-        "." + P + "-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-        "." + P + "-title{font-size:15px;font-weight:660;margin:0}",
-        "." + P + "-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
-        "." + P + "-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
-        "." + P + "-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-        "." + P + "-search{position:relative;flex:1 1 220px;min-width:0;display:flex;align-items:center}",
-        "." + P + "-search input{width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 10px 6px 30px}",
-        "." + P + "-search input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
-        "." + P + "-search .wbi-svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + " select{border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 8px;max-width:100%}",
-        "." + P + " select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
-        "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
-        "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
-        "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
-        "." + P + "-cardmeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;min-height:24px}",
-        "." + P + "-cardhead code{font-weight:640;overflow-wrap:anywhere;min-width:0}",
-        "." + P + "-hintline{margin:0;color:var(--dsw-alias-label-tertiary,inherit);font-size:11.5px;line-height:1.5}",
-        "." + P + "-origins{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0}",
-        "." + P + "-origins-label{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
-        "." + P + "-origin{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--wb-muted);cursor:pointer;user-select:none}",
-        // 该 action 本身不支持的来源：整项置灰、不可点，示意「不是没开，是开不了」。
-        "." + P + "-origin-off{opacity:.55;cursor:not-allowed}",
-        "." + P + "-origin input[type=checkbox]{width:13px;height:13px;margin:0;accent-color:var(--wb-accent);cursor:inherit}",
-        "." + P + "-origin input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-        "." + P + "-locked{border-color:var(--wb-warn,#b7791f);color:var(--wb-warn,#b7791f)}",
-        "." + P + "-desc{margin:0;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55;font-size:12.5px;overflow-wrap:anywhere}",
-        // 搜索命中：用品牌色透明度叠加而不是写死浅色，深浅主题都可读；继承文字颜色、不覆盖 ::selection。
-        "." + P + " mark." + P + "-hit{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 22%,transparent);color:inherit;border-radius:2px;padding:0;font:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}",
-        "." + P + "-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}",
-        "." + P + "-table th{text-align:left;font-weight:620;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit);padding:4px 8px 4px 0;white-space:nowrap}",
-        "." + P + "-table td{padding:4px 8px 4px 0;vertical-align:top;border-top:" + hairline + ";line-height:1.5;overflow-wrap:anywhere}",
-        "." + P + "-req{color:var(--dsw-alias-state-error-primary,#d9534f);font-weight:620}",
-        "." + P + "-opt{color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + "-none{color:var(--dsw-alias-label-tertiary,inherit);font-size:12px}",
-        "." + P + "-example{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}",
-        "." + P + "-examplehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
-        "." + P + "-pre{margin:0;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);color:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;overflow:auto;max-height:280px;white-space:pre-wrap;word-break:break-word}",
-        "." + P + "-copy{border:1px solid var(--wb-border,#e3e5e9);border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:2px 8px;cursor:pointer}",
-        "." + P + "-copy:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
-        "." + P + "-copy:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px}",
-        // 折叠头观感已收口到共享控件 disclosure-styles.cjs（.wb-disc），这里不再重复定义 details>summary。
-        "." + P + "-params{min-width:0}",
-        "." + P + "-empty{padding:24px;text-align:center;border:1px dashed var(--wb-border,#e3e5e9);border-radius:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + "-error{padding:12px;border:1px solid var(--dsw-alias-state-error-primary,#d9534f);border-radius:10px;color:var(--dsw-alias-state-error-primary,#d9534f);display:flex;gap:10px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}",
-        "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
-        // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
-        // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
-        "@media(max-width:760px){." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}." + P + "-search{grid-column:1/-1}." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}." + P + "-toolbar select{width:100%;min-width:0}." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}." + P + "-origins{justify-content:flex-start}." + P + "-table{display:block}." + P + "-table thead{display:none}." + P + "-table tbody{display:block}." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}." + P + "-table tr:first-child{border-top:0;padding-top:2px}." + P + "-table tr:last-child{padding-bottom:2px}." + P + "-table td{display:block;border:0;padding:0;min-width:0}." + P + "-table td:empty{display:none}." + P + "-pname{grid-area:name;font-weight:640}." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}}",
-        // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
-        "@media(min-width:521px) and (max-width:760px){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
-        "@media(max-width:420px){." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}." + P + "-card{padding:10px}." + P + "-table tr{padding:8px 0}}"
-      ].join("\n") + "\n" + require_disclosure_styles();
-      return function injectCss() {
-        if (typeof document === "undefined") return;
-        var id = "wb-addon-" + DOMAIN + "-actions-css";
-        var old = document.getElementById(id);
-        if (old) {
-          old.textContent = CSS2;
-          return;
-        }
-        var style = document.createElement("style");
-        style.id = id;
-        style.setAttribute("data-wb-addon", "wb-addon-" + DOMAIN);
-        style.textContent = CSS2;
-        document.head.appendChild(style);
-      };
-    };
-  }
-});
-
-// packages/addons/lib/action-schema-view.cjs
-var require_action_schema_view = __commonJS({
-  "packages/addons/lib/action-schema-view.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var createHighlight = require_highlight()(React);
-    var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
-    var h2 = React.createElement;
-    var COPY = {
-      zh: {
-        title: "Action",
-        hint: "\u8FD0\u884C\u65F6\u6CE8\u518C \xB7 \u53EA\u8BFB",
-        switchHint: "\u5141\u8BB8\u6765\u6E90\u843D\u672C\u673A\u3001\u5373\u6539\u5373\u751F\u6548\uFF1A\u52FE\u4E0A\u7684\u6765\u6E90\u624D\u80FD\u8C03\u7528\u8BE5 action\uFF0C\u5176\u4F59\u4F1A\u88AB ACTION_ORIGIN_DENIED \u62E6\u4E0B\u3002",
-        hostHint: "\u5BBF\u4E3B action \u7684\u5141\u8BB8\u6765\u6E90\uFF1B\u6807\u300C\u6765\u6E90\u56FA\u5B9A\u300D\u7684\u4E0D\u53EF\u4FEE\u6539\u3002",
-        originsLabel: "\u5141\u8BB8\u6765\u6E90",
-        originUi: "\u754C\u9762",
-        originPlugin: "\u63D2\u4EF6",
-        originAgent: "agent",
-        originSync: "\u540C\u6B65",
-        originsSaving: "\u4FDD\u5B58\u4E2D\u2026",
-        originsToast: "\u5DF2\u66F4\u65B0\u5141\u8BB8\u6765\u6E90",
-        originsFail: "\u66F4\u65B0\u5141\u8BB8\u6765\u6E90\u5931\u8D25",
-        originsEmpty: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u6765\u6E90",
-        originsUnsupported: "\u8BE5 action \u672C\u8EAB\u4E0D\u652F\u6301\u8FD9\u4E2A\u6765\u6E90",
-        originsPinned: "\u6765\u6E90\u56FA\u5B9A",
-        originsPinnedHint: "\u8BE5 action \u7684\u5141\u8BB8\u6765\u6E90\u88AB\u56FA\u5B9A\uFF08\u5B89\u5168\u7EA6\u675F\uFF09\uFF0C\u4E0D\u80FD\u4FEE\u6539",
-        domain: "\u57DF",
-        versionLabel: "\u7248\u672C",
-        shell: "\u5BBF\u4E3B",
-        count: function(shown, total) {
-          return shown + " / " + total + " \u4E2A action";
-        },
-        search: "\u641C\u7D22\u540D\u79F0\u3001\u63CF\u8FF0\u3001\u53C2\u6570\uFF08\u547D\u4E2D\u5904\u9AD8\u4EAE\uFF09",
-        filterReq: "\u5FC5\u586B\u7B5B\u9009",
-        all: "\u5168\u90E8",
-        onlyRequired: "\u542B\u5FC5\u586B\u9879",
-        onlyOptional: "\u65E0\u5FC5\u586B\u9879",
-        filterType: "\u53C2\u6570\u7C7B\u578B",
-        allTypes: "\u5168\u90E8\u7C7B\u578B",
-        filterOrigin: "\u5141\u8BB8\u6765\u6E90",
-        allOrigins: "\u5168\u90E8\u6765\u6E90",
-        colName: "\u53C2\u6570",
-        colType: "\u7C7B\u578B",
-        colReq: "\u5FC5\u586B",
-        colExtra: "\u9ED8\u8BA4 / \u679A\u4E3E / \u7EA6\u675F",
-        colDesc: "\u8BF4\u660E",
-        required: "\u5FC5\u586B",
-        optional: "\u53EF\u9009",
-        noParams: "\u65E0\u53C2\u6570",
-        paramCount: function(n) {
-          return n + " \u4E2A\u53C2\u6570";
-        },
-        params: "\u53C2\u6570",
-        requiredCount: function(n) {
-          return "\u5FC5\u586B " + n;
-        },
-        examples: "\u793A\u4F8B",
-        noExamples: "\u65E0\u793A\u4F8B",
-        copy: "\u590D\u5236",
-        copied: "\u5DF2\u590D\u5236",
-        raw: "\u539F\u59CB JSON Schema",
-        loading: "\u8F7D\u5165\u4E2D\u2026",
-        loadFail: "\u8BFB\u53D6 action schema \u5931\u8D25",
-        retry: "\u91CD\u8BD5",
-        empty: "\u6CA1\u6709\u5339\u914D\u7684 action",
-        emptyRegistry: "\u8BE5\u57DF\u6CA1\u6709\u6CE8\u518C action",
-        envelope: "\u9ED8\u8BA4",
-        enumLabel: "\u679A\u4E3E",
-        range: "\u8303\u56F4",
-        length: "\u957F\u5EA6",
-        pattern: "\u6B63\u5219",
-        format: "\u683C\u5F0F",
-        items: "\u5143\u7D20\u6570"
-      },
-      en: {
-        title: "Actions",
-        hint: "runtime registry \xB7 read-only",
-        switchHint: "Allowed origins are stored locally and apply immediately: only checked origins may call the action; others get ACTION_ORIGIN_DENIED.",
-        hostHint: "Allowed origins for host actions; items marked pinned cannot be changed.",
-        originsLabel: "Origins",
-        originUi: "UI",
-        originPlugin: "Plugin",
-        originAgent: "Agent",
-        originSync: "Sync",
-        originsSaving: "Saving\u2026",
-        originsToast: "Allowed origins updated",
-        originsFail: "Failed to update allowed origins",
-        originsEmpty: "Keep at least one origin",
-        originsUnsupported: "This action does not support this origin",
-        originsPinned: "Pinned",
-        originsPinnedHint: "Allowed origins are pinned for this action (security constraint) and cannot be changed",
-        originsDefaultOn: "Allowed by default",
-        originsDefaultOff: "Off by default, can be enabled",
-        domain: "Domain",
-        versionLabel: "Version",
-        shell: "Host",
-        count: function(shown, total) {
-          return shown + " / " + total + " actions";
-        },
-        search: "Search name, description, params (matches highlighted)",
-        filterReq: "Required",
-        all: "All",
-        onlyRequired: "Has required",
-        onlyOptional: "No required",
-        filterType: "Param type",
-        allTypes: "All types",
-        filterOrigin: "Origins",
-        allOrigins: "All origins",
-        colName: "Param",
-        colType: "Type",
-        colReq: "Required",
-        colExtra: "Default / enum / constraints",
-        colDesc: "Description",
-        required: "required",
-        optional: "optional",
-        noParams: "No parameters",
-        paramCount: function(n) {
-          return n + " params";
-        },
-        params: "Parameters",
-        requiredCount: function(n) {
-          return n + " required";
-        },
-        examples: "Examples",
-        noExamples: "No examples",
-        copy: "Copy",
-        copied: "Copied",
-        raw: "Raw JSON Schema",
-        loading: "Loading\u2026",
-        loadFail: "Failed to read action schema",
-        retry: "Retry",
-        empty: "No matching action",
-        emptyRegistry: "This domain has no registered action",
-        envelope: "Default",
-        enumLabel: "Enum",
-        range: "Range",
-        length: "Length",
-        pattern: "Pattern",
-        format: "Format",
-        items: "Items"
-      }
-    };
     function typeLabel(schema) {
       if (!schema || typeof schema !== "object") return "";
       if (Array.isArray(schema.type)) return schema.type.join(" | ");
@@ -4391,15 +3991,351 @@ var require_action_schema_view = __commonJS({
         };
       });
     }
+    module2.exports = { typeLabel, typeNames, extraText, paramRows };
+  }
+});
+
+// packages/addons/lib/action-domain-picker.cjs
+var require_action_domain_picker = __commonJS({
+  "packages/addons/lib/action-domain-picker.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var COPY = {
+      zh: {
+        title: "\u57DF",
+        selectAll: "\u5168\u9009",
+        count: function(picked, total) {
+          return "\u5DF2\u9009 " + picked + " / " + total;
+        },
+        empty: "\u6CA1\u6709\u53EF\u9009\u7684\u57DF"
+      },
+      en: {
+        title: "Domains",
+        selectAll: "Select all",
+        count: function(picked, total) {
+          return picked + " / " + total + " selected";
+        },
+        empty: "No domain available"
+      }
+    };
+    module2.exports = function createDomainPicker(P) {
+      return function DomainPicker(props) {
+        var t = COPY[props.lang === "en" ? "en" : "zh"];
+        var domains = Array.isArray(props.domains) ? props.domains : [];
+        var picked = Array.isArray(props.picked) ? props.picked : [];
+        var allPicked = domains.length > 0 && domains.every(function(d) {
+          return picked.indexOf(d.id) >= 0;
+        });
+        function emit(next) {
+          if (typeof props.onChange === "function") props.onChange(next);
+        }
+        return h2(
+          "aside",
+          { className: P + "-domains", "data-domain-picker": "1" },
+          h2(
+            "div",
+            { className: P + "-domains-head" },
+            h2("strong", { className: P + "-domains-title" }, t.title),
+            h2("span", { className: P + "-none" }, t.count(picked.length, domains.length))
+          ),
+          domains.length ? h2(
+            "label",
+            { className: P + "-domain " + P + "-domain-all" },
+            h2("input", {
+              type: "checkbox",
+              checked: allPicked,
+              "data-domain-all": "1",
+              "aria-label": t.selectAll,
+              onChange: function() {
+                emit(allPicked ? [] : domains.map(function(d) {
+                  return d.id;
+                }));
+              }
+            }),
+            h2("span", { className: P + "-domain-name" }, t.selectAll)
+          ) : h2("div", { className: P + "-none" }, t.empty),
+          domains.map(function(d) {
+            return h2(
+              "label",
+              { className: P + "-domain", key: d.id, title: d.id },
+              h2("input", {
+                type: "checkbox",
+                checked: picked.indexOf(d.id) >= 0,
+                "data-domain": d.id,
+                onChange: function() {
+                  emit(picked.indexOf(d.id) >= 0 ? picked.filter(function(id) {
+                    return id !== d.id;
+                  }) : picked.concat([d.id]));
+                }
+              }),
+              h2("span", { className: P + "-domain-name" }, d.title || d.id),
+              typeof d.actionCount === "number" ? h2("span", { className: P + "-domain-count" }, String(d.actionCount)) : null
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/action-schema-style.cjs
+var require_action_schema_style = __commonJS({
+  "packages/addons/lib/action-schema-style.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function(PREFIX, DOMAIN) {
+      var P = PREFIX + "-as";
+      var hairline = "1px solid color-mix(in oklab,currentColor 8%,transparent)";
+      var CSS2 = [
+        "." + P + "{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;font-size:13px;color:inherit}",
+        "." + P + "-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+        "." + P + "-title{font-size:15px;font-weight:660;margin:0}",
+        "." + P + "-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
+        "." + P + "-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
+        "." + P + "-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+        "." + P + "-search{position:relative;flex:1 1 220px;min-width:0;display:flex;align-items:center}",
+        "." + P + "-search input{width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 10px 6px 30px}",
+        "." + P + "-search input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
+        "." + P + "-search .wbi-svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary,inherit)}",
+        "." + P + " select{border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 8px;max-width:100%}",
+        "." + P + " select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
+        // 多域布局（宿主「Action 权限」页）：左侧域清单 + 右侧所选域的 action 清单。
+        "." + P + "-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:14px;align-items:start;width:100%;min-width:0}",
+        "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0}",
+        "." + P + "-domains{display:flex;flex-direction:column;gap:1px;border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));padding:6px;min-width:0;max-height:calc(100vh - 220px);overflow:auto;position:sticky;top:12px}",
+        "." + P + "-domains-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}",
+        "." + P + "-domains-title{font-size:11px;font-weight:620;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit)}",
+        "." + P + "-domain{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;font-size:12.5px;color:inherit;cursor:pointer;min-width:0}",
+        "." + P + "-domain:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
+        "." + P + "-domain input[type=checkbox]{width:13px;height:13px;margin:0;flex:none;accent-color:var(--wb-accent);cursor:inherit}",
+        "." + P + "-domain input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+        "." + P + "-domain-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}",
+        "." + P + "-domain-count{flex:none;color:var(--dsw-alias-label-tertiary,inherit);font-size:11px;font-variant-numeric:tabular-nums}",
+        "." + P + "-domain-all{font-weight:620;border-bottom:" + hairline + ";border-radius:7px 7px 0 0;margin-bottom:3px;padding-bottom:7px}",
+        "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
+        "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
+        "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
+        "." + P + "-cardmeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;min-height:24px}",
+        "." + P + "-cardhead code{font-weight:640;overflow-wrap:anywhere;min-width:0}",
+        "." + P + "-hintline{margin:0;color:var(--dsw-alias-label-tertiary,inherit);font-size:11.5px;line-height:1.5}",
+        "." + P + "-origins{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0}",
+        "." + P + "-origins-label{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+        "." + P + "-origin{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--wb-muted);cursor:pointer;user-select:none}",
+        // 该 action 本身不支持的来源：整项置灰、不可点，示意「不是没开，是开不了」。
+        "." + P + "-origin-off{opacity:.55;cursor:not-allowed}",
+        "." + P + "-origin input[type=checkbox]{width:13px;height:13px;margin:0;accent-color:var(--wb-accent);cursor:inherit}",
+        "." + P + "-origin input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+        "." + P + "-locked{border-color:var(--wb-warn,#b7791f);color:var(--wb-warn,#b7791f)}",
+        "." + P + "-desc{margin:0;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55;font-size:12.5px;overflow-wrap:anywhere}",
+        // 搜索命中：用品牌色透明度叠加而不是写死浅色，深浅主题都可读；继承文字颜色、不覆盖 ::selection。
+        "." + P + " mark." + P + "-hit{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 22%,transparent);color:inherit;border-radius:2px;padding:0;font:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}",
+        "." + P + "-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}",
+        "." + P + "-table th{text-align:left;font-weight:620;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit);padding:4px 8px 4px 0;white-space:nowrap}",
+        "." + P + "-table td{padding:4px 8px 4px 0;vertical-align:top;border-top:" + hairline + ";line-height:1.5;overflow-wrap:anywhere}",
+        "." + P + "-req{color:var(--dsw-alias-state-error-primary,#d9534f);font-weight:620}",
+        "." + P + "-opt{color:var(--dsw-alias-label-tertiary,inherit)}",
+        "." + P + "-none{color:var(--dsw-alias-label-tertiary,inherit);font-size:12px}",
+        "." + P + "-example{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}",
+        "." + P + "-examplehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
+        "." + P + "-pre{margin:0;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);color:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;overflow:auto;max-height:280px;white-space:pre-wrap;word-break:break-word}",
+        "." + P + "-copy{border:1px solid var(--wb-border,#e3e5e9);border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:2px 8px;cursor:pointer}",
+        "." + P + "-copy:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
+        "." + P + "-copy:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px}",
+        // 折叠头观感已收口到共享控件 disclosure-styles.cjs（.wb-disc），这里不再重复定义 details>summary。
+        "." + P + "-params{min-width:0}",
+        "." + P + "-empty{padding:24px;text-align:center;border:1px dashed var(--wb-border,#e3e5e9);border-radius:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
+        "." + P + "-error{padding:12px;border:1px solid var(--dsw-alias-state-error-primary,#d9534f);border-radius:10px;color:var(--dsw-alias-state-error-primary,#d9534f);display:flex;gap:10px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}",
+        "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
+        // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
+        // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
+        "@media(max-width:760px){." + P + "-split{grid-template-columns:minmax(0,1fr)}." + P + "-domains{position:static;max-height:180px}." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}." + P + "-search{grid-column:1/-1}." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}." + P + "-toolbar select{width:100%;min-width:0}." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}." + P + "-origins{justify-content:flex-start}." + P + "-table{display:block}." + P + "-table thead{display:none}." + P + "-table tbody{display:block}." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}." + P + "-table tr:first-child{border-top:0;padding-top:2px}." + P + "-table tr:last-child{padding-bottom:2px}." + P + "-table td{display:block;border:0;padding:0;min-width:0}." + P + "-table td:empty{display:none}." + P + "-pname{grid-area:name;font-weight:640}." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}}",
+        // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
+        "@media(min-width:521px) and (max-width:760px){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
+        "@media(max-width:420px){." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}." + P + "-card{padding:10px}." + P + "-table tr{padding:8px 0}}"
+      ].join("\n") + "\n" + require_disclosure_styles();
+      return function injectCss() {
+        if (typeof document === "undefined") return;
+        var id = "wb-addon-" + DOMAIN + "-actions-css";
+        var old = document.getElementById(id);
+        if (old) {
+          old.textContent = CSS2;
+          return;
+        }
+        var style = document.createElement("style");
+        style.id = id;
+        style.setAttribute("data-wb-addon", "wb-addon-" + DOMAIN);
+        style.textContent = CSS2;
+        document.head.appendChild(style);
+      };
+    };
+  }
+});
+
+// packages/addons/lib/action-schema-view.cjs
+var require_action_schema_view = __commonJS({
+  "packages/addons/lib/action-schema-view.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var createHighlight = require_highlight()(React);
+    var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
+    var schemaParams = require_action_schema_params();
+    var typeLabel = schemaParams.typeLabel;
+    var paramRows = schemaParams.paramRows;
+    var createDomainPicker = require_action_domain_picker();
+    var h2 = React.createElement;
+    var COPY = {
+      zh: {
+        title: "Action",
+        hint: "\u8FD0\u884C\u65F6\u6CE8\u518C \xB7 \u53EA\u8BFB",
+        switchHint: "\u5141\u8BB8\u6765\u6E90\u843D\u672C\u673A\u3001\u5373\u6539\u5373\u751F\u6548\uFF1A\u52FE\u4E0A\u7684\u6765\u6E90\u624D\u80FD\u8C03\u7528\u8BE5 action\uFF0C\u5176\u4F59\u4F1A\u88AB ACTION_ORIGIN_DENIED \u62E6\u4E0B\u3002",
+        hostHint: "\u5BBF\u4E3B action \u7684\u5141\u8BB8\u6765\u6E90\uFF1B\u6807\u300C\u6765\u6E90\u56FA\u5B9A\u300D\u7684\u4E0D\u53EF\u4FEE\u6539\u3002",
+        originsLabel: "\u5141\u8BB8\u6765\u6E90",
+        originUi: "\u754C\u9762",
+        originPlugin: "\u63D2\u4EF6",
+        originAgent: "agent",
+        originSync: "\u540C\u6B65",
+        originsSaving: "\u4FDD\u5B58\u4E2D\u2026",
+        originsToast: "\u5DF2\u66F4\u65B0\u5141\u8BB8\u6765\u6E90",
+        originsFail: "\u66F4\u65B0\u5141\u8BB8\u6765\u6E90\u5931\u8D25",
+        originsEmpty: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u6765\u6E90",
+        originsUnsupported: "\u8BE5 action \u672C\u8EAB\u4E0D\u652F\u6301\u8FD9\u4E2A\u6765\u6E90",
+        originsPinned: "\u6765\u6E90\u56FA\u5B9A",
+        originsPinnedHint: "\u8BE5 action \u7684\u5141\u8BB8\u6765\u6E90\u88AB\u56FA\u5B9A\uFF08\u5B89\u5168\u7EA6\u675F\uFF09\uFF0C\u4E0D\u80FD\u4FEE\u6539",
+        domain: "\u57DF",
+        versionLabel: "\u7248\u672C",
+        shell: "\u5BBF\u4E3B",
+        count: function(shown, total) {
+          return shown + " / " + total + " \u4E2A action";
+        },
+        pickCount: function(n) {
+          return "\u5DF2\u9009 " + n + " \u4E2A\u57DF";
+        },
+        pickDomain: "\u5148\u5728\u5DE6\u4FA7\u52FE\u9009\u8981\u67E5\u770B\u7684\u57DF",
+        search: "\u641C\u7D22\u540D\u79F0\u3001\u63CF\u8FF0\u3001\u53C2\u6570\uFF08\u547D\u4E2D\u5904\u9AD8\u4EAE\uFF09",
+        filterReq: "\u5FC5\u586B\u7B5B\u9009",
+        all: "\u5168\u90E8",
+        onlyRequired: "\u542B\u5FC5\u586B\u9879",
+        onlyOptional: "\u65E0\u5FC5\u586B\u9879",
+        filterType: "\u53C2\u6570\u7C7B\u578B",
+        allTypes: "\u5168\u90E8\u7C7B\u578B",
+        filterOrigin: "\u5141\u8BB8\u6765\u6E90",
+        allOrigins: "\u5168\u90E8\u6765\u6E90",
+        colName: "\u53C2\u6570",
+        colType: "\u7C7B\u578B",
+        colReq: "\u5FC5\u586B",
+        colExtra: "\u9ED8\u8BA4 / \u679A\u4E3E / \u7EA6\u675F",
+        colDesc: "\u8BF4\u660E",
+        required: "\u5FC5\u586B",
+        optional: "\u53EF\u9009",
+        noParams: "\u65E0\u53C2\u6570",
+        paramCount: function(n) {
+          return n + " \u4E2A\u53C2\u6570";
+        },
+        params: "\u53C2\u6570",
+        requiredCount: function(n) {
+          return "\u5FC5\u586B " + n;
+        },
+        examples: "\u793A\u4F8B",
+        noExamples: "\u65E0\u793A\u4F8B",
+        copy: "\u590D\u5236",
+        copied: "\u5DF2\u590D\u5236",
+        raw: "\u539F\u59CB JSON Schema",
+        loading: "\u8F7D\u5165\u4E2D\u2026",
+        loadFail: "\u8BFB\u53D6 action schema \u5931\u8D25",
+        retry: "\u91CD\u8BD5",
+        empty: "\u6CA1\u6709\u5339\u914D\u7684 action",
+        emptyRegistry: "\u8BE5\u57DF\u6CA1\u6709\u6CE8\u518C action",
+        envelope: "\u9ED8\u8BA4",
+        enumLabel: "\u679A\u4E3E",
+        range: "\u8303\u56F4",
+        length: "\u957F\u5EA6",
+        pattern: "\u6B63\u5219",
+        format: "\u683C\u5F0F",
+        items: "\u5143\u7D20\u6570"
+      },
+      en: {
+        title: "Actions",
+        hint: "runtime registry \xB7 read-only",
+        switchHint: "Allowed origins are stored locally and apply immediately: only checked origins may call the action; others get ACTION_ORIGIN_DENIED.",
+        hostHint: "Allowed origins for host actions; items marked pinned cannot be changed.",
+        originsLabel: "Origins",
+        originUi: "UI",
+        originPlugin: "Plugin",
+        originAgent: "Agent",
+        originSync: "Sync",
+        originsSaving: "Saving\u2026",
+        originsToast: "Allowed origins updated",
+        originsFail: "Failed to update allowed origins",
+        originsEmpty: "Keep at least one origin",
+        originsUnsupported: "This action does not support this origin",
+        originsPinned: "Pinned",
+        originsPinnedHint: "Allowed origins are pinned for this action (security constraint) and cannot be changed",
+        originsDefaultOn: "Allowed by default",
+        originsDefaultOff: "Off by default, can be enabled",
+        domain: "Domain",
+        versionLabel: "Version",
+        shell: "Host",
+        count: function(shown, total) {
+          return shown + " / " + total + " actions";
+        },
+        pickCount: function(n) {
+          return n === 1 ? "1 domain selected" : n + " domains selected";
+        },
+        pickDomain: "Tick a domain on the left to see its actions",
+        search: "Search name, description, params (matches highlighted)",
+        filterReq: "Required",
+        all: "All",
+        onlyRequired: "Has required",
+        onlyOptional: "No required",
+        filterType: "Param type",
+        allTypes: "All types",
+        filterOrigin: "Origins",
+        allOrigins: "All origins",
+        colName: "Param",
+        colType: "Type",
+        colReq: "Required",
+        colExtra: "Default / enum / constraints",
+        colDesc: "Description",
+        required: "required",
+        optional: "optional",
+        noParams: "No parameters",
+        paramCount: function(n) {
+          return n + " params";
+        },
+        params: "Parameters",
+        requiredCount: function(n) {
+          return n + " required";
+        },
+        examples: "Examples",
+        noExamples: "No examples",
+        copy: "Copy",
+        copied: "Copied",
+        raw: "Raw JSON Schema",
+        loading: "Loading\u2026",
+        loadFail: "Failed to read action schema",
+        retry: "Retry",
+        empty: "No matching action",
+        emptyRegistry: "This domain has no registered action",
+        envelope: "Default",
+        enumLabel: "Enum",
+        range: "Range",
+        length: "Length",
+        pattern: "Pattern",
+        format: "Format",
+        items: "Items"
+      }
+    };
     module2.exports = function createActionSchemaView(options) {
       var raw = String(options.domain || "");
-      var SOURCE = options.source === "actions.list" ? "actions.list" : "actionSchema";
-      var DOMAIN = SOURCE === "actions.list" ? raw : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
-      var LIST_DOMAIN = options.listDomain ? String(options.listDomain) : DOMAIN;
+      var MULTI = options.multiDomain === true;
+      var SOURCE = MULTI || options.source === "actions.list" ? "actions.list" : "actionSchema";
+      var DOMAIN = MULTI ? raw || "wb-shell" : SOURCE === "actions.list" ? raw : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
+      var LIST_DOMAIN = MULTI ? "" : options.listDomain ? String(options.listDomain) : DOMAIN;
       var prefix = options.prefix;
       var P = prefix + "-as";
       var Icon2 = options.Icon || null;
       var injectCss = require_action_schema_style()(prefix, DOMAIN);
+      var DomainPicker = MULTI ? createDomainPicker(P) : null;
       var Highlight = createHighlight(P);
       function icon(name, size) {
         return Icon2 ? h2(Icon2, { name, size: size || 14 }) : null;
@@ -4445,6 +4381,8 @@ var require_action_schema_view = __commonJS({
         var saving = savingState[0], setSaving = savingState[1];
         var foldsState = React.useState({});
         var folds = foldsState[0], setFolds = foldsState[1];
+        var pickedState = React.useState([DOMAIN]);
+        var picked = pickedState[0], setPicked = pickedState[1];
         React.useEffect(function() {
           injectCss();
         }, []);
@@ -4454,7 +4392,7 @@ var require_action_schema_view = __commonJS({
           setErr("");
           var pending;
           var actionName = SOURCE === "actions.list" ? "actions.list" : DOMAIN.replace(/^wb-addon-/, "") + ".actionSchema";
-          var callArgs = SOURCE === "actions.list" ? { detail: true, domain: LIST_DOMAIN } : void 0;
+          var callArgs = SOURCE === "actions.list" ? LIST_DOMAIN ? { detail: true, domain: LIST_DOMAIN } : { detail: true } : void 0;
           if (api && typeof api.call === "function") {
             pending = Promise.resolve(api.call(actionName, callArgs)).then(function(r) {
               if (r && r.ok === false) return r;
@@ -4554,11 +4492,22 @@ var require_action_schema_view = __commonJS({
           });
         }
         var all = snap && Array.isArray(snap.actions) ? snap.actions.filter(function(a) {
-          return a && a.domain === DOMAIN;
+          if (!a) return false;
+          return MULTI ? picked.indexOf(a.domain) >= 0 : a.domain === DOMAIN;
         }) : [];
-        var info = snap && Array.isArray(snap.domains) ? snap.domains.filter(function(d) {
-          return d && d.id === DOMAIN;
+        var infoDomain = MULTI && picked.length !== 1 ? "" : DOMAIN;
+        var info = snap && Array.isArray(snap.domains) && infoDomain ? snap.domains.filter(function(d) {
+          return d && d.id === infoDomain;
         })[0] || null : null;
+        var domainRows = snap && Array.isArray(snap.domains) ? snap.domains.filter(function(d) {
+          return d && d.id;
+        }).map(function(d) {
+          return { id: d.id, title: d.title || d.id, actionCount: d.actionCount };
+        }).sort(function(a, b) {
+          if (a.id === DOMAIN) return -1;
+          if (b.id === DOMAIN) return 1;
+          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+        }) : [];
         var typeOptions = [];
         all.forEach(function(a) {
           paramRows(a).forEach(function(row) {
@@ -4590,7 +4539,7 @@ var require_action_schema_view = __commonJS({
           return true;
         });
         function paramRow(row) {
-          var extra = extraText(row.schema, t);
+          var extra = schemaParams.extraText(row.schema, t);
           return h2(
             "tr",
             { key: row.name },
@@ -4746,6 +4695,8 @@ var require_action_schema_view = __commonJS({
               setReload(reload + 1);
             } }, t.retry)
           );
+        } else if (MULTI && !picked.length) {
+          body = h2("div", { className: P + "-empty" }, t.pickDomain);
         } else if (!all.length) {
           body = h2("div", { className: P + "-empty" }, t.emptyRegistry);
         } else if (!visible.length) {
@@ -4753,86 +4704,115 @@ var require_action_schema_view = __commonJS({
         } else {
           body = h2("div", { className: P + "-list" }, visible.map(card));
         }
+        var head = h2(
+          "div",
+          { className: P + "-head" },
+          h2("h3", { className: P + "-title" }, t.title),
+          h2(
+            "span",
+            { className: P + "-badge", "data-domain-badge": "1" },
+            MULTI ? picked.length === 1 ? t.domain + " " + picked[0] : t.pickCount(picked.length) : t.domain + " " + DOMAIN
+          ),
+          info && info.version ? h2("span", { className: P + "-badge" }, t.versionLabel + " v" + info.version) : null,
+          snap && snap.shellVersion ? h2("span", { className: P + "-badge" }, t.shell + " v" + snap.shellVersion) : null,
+          h2("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
+          h2("span", { className: P + "-none" }, t.hint)
+        );
+        var hintline = h2("p", { className: P + "-hintline" }, SOURCE === "actions.list" ? t.hostHint : t.switchHint);
+        var toolbar = h2(
+          "div",
+          { className: P + "-toolbar" },
+          h2(
+            "label",
+            { className: P + "-search" },
+            icon("search", 14),
+            h2("input", {
+              type: "search",
+              value: query,
+              placeholder: t.search,
+              "aria-label": t.search,
+              onChange: function(e) {
+                setQuery(e.target.value);
+                resetFolds();
+              }
+            })
+          ),
+          h2(
+            "label",
+            { className: P + "-none" },
+            t.filterReq + " ",
+            h2(
+              "select",
+              { value: reqMode, "aria-label": t.filterReq, onChange: function(e) {
+                setReqMode(e.target.value);
+                resetFolds();
+              } },
+              h2("option", { value: "all" }, t.all),
+              h2("option", { value: "required" }, t.onlyRequired),
+              h2("option", { value: "optional" }, t.onlyOptional)
+            )
+          ),
+          h2(
+            "label",
+            { className: P + "-none" },
+            t.filterType + " ",
+            h2(
+              "select",
+              { value: typePick, "aria-label": t.filterType, onChange: function(e) {
+                setTypePick(e.target.value);
+                resetFolds();
+              } },
+              h2("option", { value: "" }, t.allTypes),
+              typeOptions.map(function(name) {
+                return h2("option", { value: name, key: name }, name);
+              })
+            )
+          ),
+          h2(
+            "label",
+            { className: P + "-none" },
+            t.filterOrigin + " ",
+            h2(
+              "select",
+              { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function(e) {
+                setOriginPick(e.target.value);
+              } },
+              h2("option", { value: "" }, t.allOrigins),
+              ORIGINS.map(function(origin) {
+                return h2("option", { value: origin, key: origin }, originText[origin]);
+              })
+            )
+          )
+        );
+        if (!MULTI) {
+          return h2(
+            "div",
+            { className: P },
+            head,
+            hintline,
+            toolbar,
+            body,
+            toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
+          );
+        }
         return h2(
           "div",
           { className: P },
-          h2(
-            "div",
-            { className: P + "-head" },
-            h2("h3", { className: P + "-title" }, t.title),
-            h2("span", { className: P + "-badge" }, t.domain + " " + DOMAIN),
-            info && info.version ? h2("span", { className: P + "-badge" }, t.versionLabel + " v" + info.version) : null,
-            snap && snap.shellVersion ? h2("span", { className: P + "-badge" }, t.shell + " v" + snap.shellVersion) : null,
-            h2("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
-            h2("span", { className: P + "-none" }, t.hint)
-          ),
-          h2("p", { className: P + "-hintline" }, SOURCE === "actions.list" ? t.hostHint : t.switchHint),
+          head,
+          hintline,
           snap ? h2(
             "div",
-            { className: P + "-toolbar" },
-            h2(
-              "label",
-              { className: P + "-search" },
-              icon("search", 14),
-              h2("input", {
-                type: "search",
-                value: query,
-                placeholder: t.search,
-                "aria-label": t.search,
-                onChange: function(e) {
-                  setQuery(e.target.value);
-                  resetFolds();
-                }
-              })
-            ),
-            h2(
-              "label",
-              { className: P + "-none" },
-              t.filterReq + " ",
-              h2(
-                "select",
-                { value: reqMode, "aria-label": t.filterReq, onChange: function(e) {
-                  setReqMode(e.target.value);
-                  resetFolds();
-                } },
-                h2("option", { value: "all" }, t.all),
-                h2("option", { value: "required" }, t.onlyRequired),
-                h2("option", { value: "optional" }, t.onlyOptional)
-              )
-            ),
-            h2(
-              "label",
-              { className: P + "-none" },
-              t.filterType + " ",
-              h2(
-                "select",
-                { value: typePick, "aria-label": t.filterType, onChange: function(e) {
-                  setTypePick(e.target.value);
-                  resetFolds();
-                } },
-                h2("option", { value: "" }, t.allTypes),
-                typeOptions.map(function(name) {
-                  return h2("option", { value: name, key: name }, name);
-                })
-              )
-            ),
-            h2(
-              "label",
-              { className: P + "-none" },
-              t.filterOrigin + " ",
-              h2(
-                "select",
-                { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function(e) {
-                  setOriginPick(e.target.value);
-                } },
-                h2("option", { value: "" }, t.allOrigins),
-                ORIGINS.map(function(origin) {
-                  return h2("option", { value: origin, key: origin }, originText[origin]);
-                })
-              )
-            )
-          ) : null,
-          body,
+            { className: P + "-split" },
+            h2(DomainPicker, {
+              domains: domainRows,
+              picked,
+              lang,
+              onChange: function(next) {
+                setPicked(next.length ? next : []);
+              }
+            }),
+            h2("div", { className: P + "-main" }, toolbar, body)
+          ) : body,
           toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
         );
       }
@@ -4845,14 +4825,18 @@ var require_action_schema_view = __commonJS({
 var require_system_pages = __commonJS({
   "packages/shell/client/system-pages.cjs"(exports2, module2) {
     "use strict";
-    var common = require_client_common()("wb");
     var createActionSchemaView = require_action_schema_view();
-    function agentAccessPage(deps) {
+    function actionsPage(deps) {
       var jsx2 = deps.jsx;
       var t = deps.t;
       var lang = deps.lang;
       var api = deps.api;
-      var View = createActionSchemaView({ domain: "wb-shell", source: "actions.list", prefix: "wb" }).ActionSchemaView;
+      var View = createActionSchemaView({
+        domain: "wb-shell",
+        source: "actions.list",
+        multiDomain: true,
+        prefix: "wb"
+      }).ActionSchemaView;
       var hostApi = {
         call: function(action, args) {
           return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
@@ -4860,117 +4844,8 @@ var require_system_pages = __commonJS({
       };
       return jsx2.jsxs("div", { className: "wb-root", children: [
         jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
-          deps.head(t("tab_agent"), t("agent_desc")),
+          deps.head(t("tab_actions"), t("actions_desc")),
           jsx2.jsx(View, { api: hostApi, lang })
-        ] })
-      ] });
-    }
-    function agentListPage(deps) {
-      var jsx2 = deps.jsx;
-      var React = deps.React;
-      var t = deps.t;
-      var lang = deps.lang;
-      var api = deps.api;
-      var hostApi = {
-        call: function(action, args) {
-          return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
-        }
-      };
-      function AgentListBody() {
-        var state = React.useState({ loading: true, error: "", actions: [] });
-        var snap = state[0], setSnap = state[1];
-        var qState = React.useState("");
-        var q = qState[0], setQ = qState[1];
-        var domainState = React.useState("");
-        var domainPick = domainState[0], setDomainPick = domainState[1];
-        React.useEffect(function() {
-          var alive = true;
-          common.call(hostApi, "actions.list", { detail: true }).then(function(result) {
-            if (!alive) return;
-            var list = result && result.actions;
-            if (!Array.isArray(list) || list.some(function(a) {
-              return !a || !a.name || !a.domain || !Array.isArray(a.origins);
-            })) throw new Error(t("agent_list_invalid"));
-            setSnap({ loading: false, error: "", actions: list });
-          }).catch(function(error) {
-            if (!alive) return;
-            setSnap({ loading: false, error: error && error.message || String(error), actions: [] });
-          });
-          return function() {
-            alive = false;
-          };
-        }, []);
-        var opened = snap.actions.filter(function(a) {
-          return Array.isArray(a.origins) && a.origins.indexOf("agent") >= 0;
-        });
-        var domains = [];
-        opened.forEach(function(a) {
-          if (a.domain && domains.indexOf(a.domain) < 0) domains.push(a.domain);
-        });
-        domains.sort();
-        if (domainPick && domains.indexOf(domainPick) < 0) domains.unshift(domainPick);
-        var rows = opened.filter(function(a) {
-          if (domainPick && a.domain !== domainPick) return false;
-          if (!q.trim()) return true;
-          var text = [a.name, a.domain, a.description].join(" ").toLowerCase();
-          return text.indexOf(q.trim().toLowerCase()) >= 0;
-        });
-        var head = !snap.loading && !snap.error && jsx2.jsx("div", { className: "wb-audit-summary", role: "status", "aria-live": "polite", children: [
-          jsx2.jsx("span", { children: t("agent_list_count").replace("{n}", String(rows.length)).replace("{all}", String(opened.length)).replace("{d}", String(domains.length)) }),
-          jsx2.jsx("span", { className: "wb-audit-dim", children: t("agent_list_readonly") })
-        ] });
-        var filters = jsx2.jsxs("div", { className: "wb-audit-filters", children: [
-          jsx2.jsxs("label", { className: "wb-audit-field", children: [
-            jsx2.jsx("span", { children: t("agent_list_search") }),
-            jsx2.jsx("input", { className: "wb-input", type: "search", "data-agent-search": "1", placeholder: t("agent_list_search_ph"), value: q, onChange: function(e) {
-              setQ(e.target.value);
-            } })
-          ] }),
-          jsx2.jsxs("label", { className: "wb-audit-field", children: [
-            jsx2.jsx("span", { children: t("agent_list_domain") }),
-            jsx2.jsxs("select", { className: "wb-select", "data-agent-domain": "1", value: domainPick, onChange: function(e) {
-              setDomainPick(e.target.value);
-            }, children: [
-              jsx2.jsx("option", { value: "", children: t("agent_list_all_domains") }),
-              domains.map(function(d) {
-                return jsx2.jsx("option", { value: d, children: d }, d);
-              })
-            ] })
-          ] })
-        ] });
-        var body;
-        if (snap.loading) body = jsx2.jsx("div", { className: "wb-msg", role: "status", children: t("agent_list_loading") });
-        else if (snap.error) body = jsx2.jsx("div", { className: "wb-err", role: "alert", children: snap.error });
-        else if (!rows.length) body = jsx2.jsx("div", { className: "wb-msg wb-empty-cta", children: t(opened.length ? "agent_list_no_match" : "agent_list_empty") });
-        else {
-          body = jsx2.jsx("div", { style: { overflowX: "auto" }, children: jsx2.jsxs("table", { className: "wb-audit-table", "data-agent-list": "1", children: [
-            jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [
-              jsx2.jsx("th", { children: t("agent_list_col_action") }),
-              jsx2.jsx("th", { children: t("agent_list_col_domain") }),
-              jsx2.jsx("th", { children: t("agent_list_col_desc") }),
-              jsx2.jsx("th", { children: t("agent_list_col_origins") })
-            ] }) }),
-            jsx2.jsx("tbody", { children: rows.map(function(a) {
-              var declared = Array.isArray(a.originsDeclared) ? a.originsDeclared : a.origins;
-              var narrow = Array.isArray(declared) && declared.length < 4;
-              return jsx2.jsxs("tr", { "data-agent-row": a.name, children: [
-                jsx2.jsx("td", { className: "wb-audit-mono", children: a.name }),
-                jsx2.jsx("td", { className: "wb-audit-dim", children: a.domain || "\u2014" }),
-                jsx2.jsx("td", { children: a.description || "\u2014" }),
-                jsx2.jsx("td", { children: jsx2.jsxs("span", { className: "wb-audit-mono", children: [
-                  (a.origins || []).join(" \xB7 "),
-                  narrow ? jsx2.jsx("span", { className: "wb-audit-dim", children: "  (" + t("agent_list_narrow") + " " + declared.join("/") + ")" }) : null
-                ] }) })
-              ] }, a.name);
-            }) })
-          ] }) });
-        }
-        return jsx2.jsxs("div", { children: [filters, head, body] });
-      }
-      return jsx2.jsxs("div", { className: "wb-root", children: [
-        jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
-          deps.head(t("tab_agent_list"), t("agent_list_desc")),
-          jsx2.jsx(AgentListBody, {})
         ] })
       ] });
     }
@@ -4979,8 +4854,7 @@ var require_system_pages = __commonJS({
       var card = deps.systemCard;
       return [
         card("roles", "\u89D2", t("tab_roles"), t("roles_desc")),
-        card("agent", "\u6743", t("tab_agent"), t("agent_desc")),
-        card("agentList", "\u5217", t("tab_agent_list"), t("agent_list_desc")),
+        card("actions", "\u6743", t("tab_actions"), t("actions_desc")),
         card("queue", "\u961F", t("tab_queue"), t("queue_desc")),
         card("automation", "\u81EA", t("tab_automation"), t("automation_desc")),
         card("addons", "\u4EF6", t("tab_addons"), t("addons_desc")),
@@ -4991,7 +4865,7 @@ var require_system_pages = __commonJS({
         card("account", "\u8D26", t("tab_account"), t("account_desc"))
       ];
     }
-    module2.exports = { agentAccessPage, agentListPage, manageCards };
+    module2.exports = { actionsPage, manageCards };
   }
 });
 
@@ -7181,6 +7055,127 @@ var require_event_queue_page = __commonJS({
   }
 });
 
+// packages/addons/lib/client-common.cjs
+var require_client_common = __commonJS({
+  "packages/addons/lib/client-common.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createCommon(prefix) {
+      var p = String(prefix || "wb");
+      function unwrap(r) {
+        if (r && r.ok === false) {
+          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
+          if (r.code !== void 0) error.code = r.code;
+          error.payload = r;
+          throw error;
+        }
+        return r && r.result !== void 0 ? r.result : r;
+      }
+      function call(api, action, args) {
+        return Promise.resolve(api.call(action, args || {})).then(unwrap);
+      }
+      function errText(e) {
+        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
+        if (typeof e === "string") return e;
+        return e.message || e.error || String(e);
+      }
+      function fmtTime(ts, lang) {
+        if (!ts) return "\u2014";
+        try {
+          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
+        } catch (e) {
+          return String(ts);
+        }
+      }
+      function Btn(props) {
+        var h2 = props.h;
+        return h2("button", {
+          type: props.type || "button",
+          className: p + "-btn" + (props.kind ? " " + props.kind : ""),
+          disabled: props.disabled,
+          onClick: props.onClick,
+          title: props.title,
+          children: props.children
+        });
+      }
+      function Field(props) {
+        var h2 = props.h;
+        return h2("label", {
+          className: p + "-field",
+          children: [
+            h2("span", { key: "label", className: p + "-label", children: props.label }),
+            props.children,
+            props.hint ? h2("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
+          ]
+        });
+      }
+      function Notice(props) {
+        var h2 = props.h;
+        if (!props.text) return null;
+        return h2("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
+      }
+      function Empty(props) {
+        var h2 = props.h;
+        return h2("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
+      }
+      function Pill(props) {
+        var h2 = props.h;
+        return h2("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
+      }
+      function Json(props) {
+        var h2 = props.h;
+        var text;
+        try {
+          text = JSON.stringify(props.value, null, 2);
+        } catch (e) {
+          text = String(props.value);
+        }
+        return h2("pre", { className: p + "-json", children: text });
+      }
+      function useLoad(React, api, action, args, deps) {
+        var s = React.useState({ loading: true, data: null, error: "" });
+        var tick = React.useState(0);
+        var refresh = function() {
+          tick[1](tick[0] + 1);
+        };
+        React.useEffect(
+          function() {
+            var alive = true;
+            s[1]({ loading: true, data: null, error: "" });
+            call(api, action, args).then(function(data) {
+              if (alive) s[1]({ loading: false, data, error: "" });
+            }).catch(function(e) {
+              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
+            });
+            return function() {
+              alive = false;
+            };
+          },
+          (deps || []).concat([tick[0]])
+        );
+        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
+      }
+      return {
+        unwrap,
+        call,
+        errText,
+        fmtTime,
+        Switch: require_switch().Switch,
+        switchStyles: require_switch().styles,
+        NumberField: require_number_field().NumberField,
+        numberFieldStyles: require_number_field().styles,
+        validateNumber: require_number_field().validateNumber,
+        Btn,
+        Field,
+        Notice,
+        Empty,
+        Pill,
+        Json,
+        useLoad
+      };
+    };
+  }
+});
+
 // packages/addons/lib/icon-label.cjs
 var require_icon_label = __commonJS({
   "packages/addons/lib/icon-label.cjs"(exports2, module2) {
@@ -7244,14 +7239,14 @@ var require_icons = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/activity.mjs
 var activity_exports = {};
 __export(activity_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData12,
   default: () => Activity
 });
-var __iconData13, Activity;
+var __iconData12, Activity;
 var init_activity = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData12 = {
       name: "activity",
       size: 24,
       node: [
@@ -7264,8 +7259,35 @@ var init_activity = __esm({
         ]
       ]
     };
+    __iconData12.node;
+    Activity = createLucideIcon(__iconData12);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/bot.mjs
+var bot_exports = {};
+__export(bot_exports, {
+  __iconData: () => __iconData13,
+  default: () => Bot
+});
+var __iconData13, Bot;
+var init_bot = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
+    init_createLucideIcon();
+    __iconData13 = {
+      name: "bot",
+      size: 24,
+      node: [
+        ["path", { d: "M12 8V4H8", key: "hb8ula" }],
+        ["rect", { width: "16", height: "12", x: "4", y: "8", rx: "2", key: "enze0r" }],
+        ["path", { d: "M2 14h2", key: "vft8re" }],
+        ["path", { d: "M20 14h2", key: "4cs60a" }],
+        ["path", { d: "M15 13v2", key: "1xurst" }],
+        ["path", { d: "M9 13v2", key: "rq6x2g" }]
+      ]
+    };
     __iconData13.node;
-    Activity = createLucideIcon(__iconData13);
+    Bot = createLucideIcon(__iconData13);
   }
 });
 
@@ -14519,8 +14541,7 @@ function WorkbenchPage(props) {
     ] }, key);
   }
   if (route === "roles") return h(require_catalog(), { api, lang, head: pageHead });
-  if (route === "agent") return SystemPages.agentAccessPage({ jsx, t, lang, api, head: pageHead });
-  if (route === "agentList") return SystemPages.agentListPage({ jsx, React: react, t, lang, api, head: pageHead });
+  if (route === "actions") return SystemPages.actionsPage({ jsx, t, lang, api, head: pageHead });
   if (route === "backup") {
     return jsx.jsxs("div", { className: "wb-root", children: [
       jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_backup"), t("backup_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: BackupTab, api, t, lang, addons }, "backup")] })

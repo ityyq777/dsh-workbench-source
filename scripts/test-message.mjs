@@ -50,17 +50,20 @@ try {
   const message = await import("../packages/addons/message/lib/index.js");
   message.apply({ workbench: host, effect: fakeCtx.effect });
 
-  // 1. 域注册契约：只有一张表，同步为空，不参与备份。
+  // 1. 域注册契约：只有一张表；只同步配置方案表（业务数据不出本机），不参与备份。
   const domains = host.listDomains();
   const domain = domains.find((d) => d.id === "wb-addon-message");
   assert(domain, "消息域应已注册");
   const pkg = JSON.parse(readFileSync(new URL("../packages/addons/message/package.json", import.meta.url), "utf8"));
   assert(domain.version === pkg.version, "域版本应与插件清单一致：" + pkg.version);
   assert(domain.tables.length === 1 && domain.tables[0] === "message", "只声明 message 一张表");
-  assert(Array.isArray(domain.sync?.tables) && domain.sync.tables.length === 0, "sync.tables 必须显式为空的");
-  assert(domain.backup?.export === false && domain.backup?.import === false, "消息不进备份");
+  assert(Array.isArray(domain.sync?.tables), "sync.tables 必须显式声明");
+  assert(domain.sync.tables.map((t) => t.name).join(",") === "message_config_scheme", "只同步配置方案表");
+  // 配置方案表自 56f1663 起参与同步与备份（插件提供 exportData/importData），
+  // 业务数据仍然只在 message 表、不参与同步。
+  assert(domain.backup.export === true && domain.backup.import === true, "配置方案随宿主备份");
   // 数据浏览已收敛到宿主统一「数据」页，插件不再自带 data 视图。
-  assert(domain.views.map((v) => v.id).join(",") === "stats,inbox,config,actions", "视图顺序固定");
+  assert(domain.views.map((v) => v.id).join(",") === "stats,inbox,config", "视图顺序固定；Action 页签已收敛到宿主「Action 权限」页");
 
   // 2. 发送：默认值、返回体与清单字段。
   const sent = (await call("message.send", { title: "备份完成", body: "导出 18 个域", level: "success", source: "host" })).result;
@@ -154,8 +157,8 @@ try {
   assert(ids.indexOf(firstId) >= 0, "未过期已读消息保留");
 
   // 10. 插件自带数据页已下线：数据浏览走宿主统一「数据」页（白名单来自 message 的表声明）。
-  await expectFail("message.dataTables", {}, "没有该 action");
-  await expectFail("message.dataQuery", { table: "message" }, "没有该 action");
+  await expectFail("message.dataTables", {}, "没有业务插件注册 action");
+  await expectFail("message.dataQuery", { table: "message" }, "没有业务插件注册 action");
 
   // 11. Action 清单自证：注册了 8 个 action，且能被 schema 快照读到。
   const schema = (await call("message.actionSchema", {})).result;

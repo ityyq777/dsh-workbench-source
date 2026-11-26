@@ -41,7 +41,6 @@ export function createDomain(host) {
       { id: "items", title: "内容", icon: "inbox" },
       { id: "runs", title: "运行记录", icon: "history" },
       { id: "config", title: "设置", icon: "sliders" },
-      { id: "actions", title: "Action 清单", icon: "list" },
     ],
     capability: {
       summary: "把 RSS/Atom 与 Webhook 内容接入工作台，按去重后投递到消息域。",

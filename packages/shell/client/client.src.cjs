@@ -11,7 +11,7 @@ var CSS = require("./styles.cjs");
 var HOST_ICONS = require("./host-icons.cjs");
 var createPanellistIcon = require("./panellist-icon.cjs");
 var addonNav = require("./addon-nav.cjs")();
-// 共享 Action 页：宿主自己的「Agent 权限」页复用它，数据源是 actions.list（宿主 action 不属于任何业务域）。
+// 共享 Action 视图：宿主「Action 权限」页用它的多域模式，数据源是 actions.list（宿主 action 不属于任何业务域）。
 var SystemPages = require("./system-pages.cjs");
 var HostPages = require("./host-pages.cjs");
 // 宿主「事件队列」页：队列三张表的运行视图 + 重投/清理。
@@ -483,8 +483,7 @@ function WorkbenchPage(props) {
   }
 
   if (route === "roles") return h(require("./conversation/catalog.cjs"), { api: api, lang: lang, head: pageHead });
-  if (route === "agent") return SystemPages.agentAccessPage({ jsx: jsx, t: t, lang: lang, api: api, head: pageHead });
-  if (route === "agentList") return SystemPages.agentListPage({ jsx: jsx, React: react, t: t, lang: lang, api: api, head: pageHead });
+  if (route === "actions") return SystemPages.actionsPage({ jsx: jsx, t: t, lang: lang, api: api, head: pageHead });
   if (route === "backup") {
     return jsx.jsxs("div", { className: "wb-root", children: [
       jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_backup"), t("backup_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: BackupTab, api: api, t: t, lang: lang, addons: addons }, "backup")] }),
