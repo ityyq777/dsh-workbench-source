@@ -276,7 +276,7 @@ var DICT = {
     "auto_editor_ex_task_title": "来自自动化的跟进",
     "auto_editor_ex_task_description": "规则 {{rule.name}} 触发",
     "auto_editor_ex_tag_name": "自动化",
-    "auto_page_title": "自动化（宿主内置）",
+    "auto_page_title": "自动化",
     "auto_page_desc": "用 action 或 AI 规则按计划、按事件执行任务，并查看运行记录。",
   },
   en: {

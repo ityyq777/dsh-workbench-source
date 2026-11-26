@@ -12,7 +12,7 @@ var LOCALE = {
     role_back: "上一步", role_next_step: "下一步", role_save: "保存", role_cancel: "取消",
     nav: "工作台", title: "工作台", tagline: "离线优先 · 业务插件由 DSH 安装",
     tab_account: "账号与同步", tab_addons: "插件", tab_backup: "数据备份", addons_desc: "按插件自己声明的 npm 更新来源检查新版本并升级；安装交给 DSH 的插件管理器，需要重启时会明确提示",
-    tab_automation: "自动化（宿主内置）", automation_desc: "用 action 或 AI 规则按计划、按事件执行任务：管理规则、运行记录与设置",
+    tab_automation: "自动化", automation_desc: "用 action 或 AI 规则按计划、按事件执行任务：管理规则、运行记录与设置",
     plugins_col_name: "插件", plugins_col_version: "自报版本", plugins_col_installed: "已装版本", plugins_col_source: "更新来源", plugins_col_actions: "操作", plugins_col_status: "状态",
     plugins_stat_total: "已注册插件", plugins_stat_updatable: "可自动升级", plugins_local: "本地安装，不能在这里自动升级",
     plugins_check_all: "检查全部更新", plugins_check: "检查更新", plugins_upgrade: "升级", plugins_latest: "已是最新版本", plugins_newer: "可升级到",

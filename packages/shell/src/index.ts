@@ -199,7 +199,7 @@ export function apply(ctx: any): void {
   // 先给 action 层一个可写持有者，「事件队列」页读授权清单与重投都从这里取。
   const queueRef: { value: any } = { value: null };
 
-  // ── 自动化（宿主内置）──
+  // ── 自动化──
   // 引擎与 19 个 automation.* action 都归宿主：action 挂 wb-shell 元 action 表，
   // 页面在宿主客户端（client/automation-page.cjs）。旧的 wb-addon-automation 插件
   // 若仍安装，下面 startAutomation 会做双跑防护，只让其中一份引擎运行。
@@ -463,7 +463,7 @@ export function apply(ctx: any): void {
   function automationBackupDomain(): DomainDef {
     return {
       id: "wb-shell",
-      title: "自动化（宿主内置）",
+      title: "自动化",
       description: "定时、域事件或手动触发白名单 action；规则随备份迁移，运行记录只在本机",
       version: SHELL_VERSION,
       category: "auto",
