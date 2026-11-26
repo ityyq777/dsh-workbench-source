@@ -147,6 +147,7 @@ async function exercise(domain, prefix, table) {
   nodes(n => n.props.role === "tab" && text(n) === "表索引")[0].props.onClick(); await settle();
   assert.equal(cls("idx").length, 1); assert(text(rt.tree).includes(table));
   assert.equal(cls("stab").length, 2, "directory contains real tables only");
+  assert.equal(cls("sidetable").length, 0, "flat directory keeps one line per table");
   assert(!text(cls("side")).includes("表索引"));
   assert.equal(cls("tr").length, 4, "one row per physical index");
   assert(text(cls("tr")[0]).includes("主键自动"));
@@ -268,5 +269,108 @@ async function exercise(domain, prefix, table) {
   for (const hook of rt.hooks) if (hook && hook.cleanup) hook.cleanup();
   console.log("DATA UI PASS", domain, "directory/tabs/fields/filter/deleted/system/paging/refresh/errors/index");
 }
+
+/**
+ * 分组目录（宿主数据页）：默认只展开首组并选中其首表、组标题与表项两级、折叠/搜索联动。
+ * 只跑目录相关断言，行数据等处由上面的 exercise 覆盖。
+ */
+async function exerciseGroupedCatalog(domain, prefix) {
+  const rt = createReact(), styles = [], listeners = new Map(), timers = new Map();
+  let timerId = 0;
+  const globals = {
+    setTimeout(fn, delay) { const id = ++timerId; timers.set(id, { fn, delay }); return id; },
+    clearTimeout(id) { timers.delete(id); },
+    navigator: { language: "zh-CN", clipboard: { writeText: async () => {} } },
+    document: {
+      documentElement: { lang: "zh" }, head: { appendChild: el => styles.push(el) },
+      body: { appendChild() {}, removeChild() {} },
+      getElementById: () => null, createElement: () => ({ setAttribute() {} }),
+      addEventListener: (name, fn) => listeners.set(name, fn),
+      removeEventListener: name => listeners.delete(name),
+    },
+  };
+  const createDataView = loadCjs(dataViewFile, { react: rt.React }, globals);
+  const groups = [
+    { id: "wb-shell", title: "宿主平台表", tables: [      { name: "meta", label: { zh: "键值（meta）" }, count: 3 },
+      { name: "platform", label: { zh: "宿主表" }, count: 8 },
+    ] },
+    { id: "tasks", title: "任务域", tables: [{ name: "task", label: { zh: "任务表" }, count: 4 }] },
+    { id: "mail", title: "邮件域", tables: [{ name: "mail", label: { zh: "邮件" }, count: 2 }] },
+  ];
+  const calls = [];
+  const api = {
+    subscribe() { return () => {}; },
+    async call(action, args = {}) {
+      calls.push({ action, args });
+      assert(action.startsWith(domain + "."), "must not fan out to other domains: " + action);
+      if (action.endsWith("configGet")) return { ok: true, result: { values: {} } };
+      if (action.endsWith("dataTables")) return { ok: true, result: { groups } };
+      if (action.endsWith("dataQuery")) return { ok: true, result: {
+        columns: [{ name: "id", kind: "id", type: "TEXT" }], rows: [{ id: "x" }], total: 1, page: 1, pages: 1, pageSize: 50, queryMs: 1,
+      } };
+      return { ok: true, result: {} };
+    },
+  };
+  async function settle() { for (let i = 0; i < 12; i++) { await Promise.resolve(); rt.rerender(); } }
+  const nodes = pred => walk(rt.tree).filter(pred);
+  const cls = suffix => nodes(n => (n.props.className || "").split(" ").includes(prefix + "-data-" + suffix));
+  const toggles = () => cls("sidetoggle");
+  const activeStab = () => cls("stab").filter(n => (n.props.className || "").includes(" on"))[0];
+  const search = () => nodes(n => n.type === "input" && n.props.type === "search")[0];
+  const DataView = createDataView({ domain, prefix, tables: groups.flatMap(g => g.tables.map(tb => tb.name)), useConfig: makeUseConfig(rt, domain) }).DataView;
+  rt.mount(DataView, { api, lang: "zh" });
+  await settle();
+  // ① 默认只展开首组（宿主平台表），并选中其首表；其余组折叠但表数徽标仍可见。
+  assert.equal(toggles().length, 3, "所有分组标题都要渲染");
+  assert.equal(toggles()[0].props["aria-expanded"], true, "默认展开首组");
+  assert.equal(toggles()[1].props["aria-expanded"], false, "其余组默认折叠");
+  assert.equal(toggles()[2].props["aria-expanded"], false);
+  assert.equal(cls("sideitems").length, 1, "默认只展开一个组的表项块");
+  assert(text(toggles()[0]).includes("宿主平台表") && text(toggles()[0]).includes("2"), "折叠/展开都显示组表数");
+  assert(text(toggles()[1]).includes("任务域") && text(toggles()[1]).includes("1"));
+  assert(activeStab() && text(activeStab()).includes("键值（meta）"), "默认选中首组首表");
+  // 每个表项固定一行：不再渲染真实表名副行，表名只留在 title 提示里。
+  assert.equal(cls("sidetable").length, 0, "表项压成一行，不渲染副行");
+  assert(activeStab().props.title.includes("meta"), "真实表名保留在 title 提示");
+  assert(calls.some(c => c.action === domain + ".dataQuery" && c.args.table === "meta"), "默认按首表取数");
+  // ② 两级差异：表项收在缩进块里，组标题与表项字号/字重不同；不带写死色值。
+  const css = styles.map(s => s.textContent).join("\n").split("\n").filter(l => l.includes(prefix + "-data-side"));
+  assert(css.some(l => l.includes(prefix + "-data-sideitems{") && l.includes("border-left") && l.includes("padding")), "表项缩进块带引导线");
+  assert(css.some(l => l.includes(prefix + "-data-sidetoggle{") && l.includes("font-size:10.5px") && l.includes("font-weight:680")), "组标题字号/字重与表项不同级");
+  assert(css.some(l => l.includes(prefix + "-data-sideitems ." + prefix + "-data-stabname{") && l.includes("font-size:12px")), "表项字号单列");
+  assert(css.some(l => l.includes(prefix + "-data-sidechev::before") && l.includes("rotate(90deg)")), "折叠/展开态用箭头方向区分");
+  assert(css.every(l => !/#[0-9a-fA-F]{3,8}\b|rgba?\(/i.test(l)), "侧栏样式只用主题 token，不写死色值");
+  // ③ 点组标题折叠/展开，各组互不影响。
+  toggles()[1].props.onClick(); await settle();
+  assert.equal(toggles()[1].props["aria-expanded"], true);
+  assert.equal(cls("sideitems").length, 2, "展开第二组后两个组块可见");
+  assert.equal(toggles()[0].props["aria-expanded"], true, "展开一组不影响另一组");
+  assert.equal(toggles()[2].props["aria-expanded"], false);
+  toggles()[1].props.onClick(); await settle();
+  assert.equal(toggles()[1].props["aria-expanded"], false);
+  assert.equal(cls("sideitems").length, 1);
+  // ④ 搜索命中组自动展开，清空后回到默认（只展开首组、选中不变）。
+  search().props.onChange({ target: { value: "邮件" } }); await settle();
+  assert.equal(toggles().length, 1, "搜索只留下命中组");
+  assert.equal(cls("sideitems").length, 1, "搜索命中组自动展开");
+  search().props.onChange({ target: { value: "" } }); await settle();
+  assert.equal(toggles().length, 3);
+  assert.equal(cls("sideitems").length, 1, "清空搜索回到只展开首组");
+  assert(activeStab() && text(activeStab()).includes("键值（meta）"), "清空搜索不改变选中");
+  // ⑤ 折叠组里的表被选中时自动展开该组：先折叠首组，再搜索选中另一组的表。
+  toggles()[0].props.onClick(); await settle();
+  assert.equal(cls("sideitems").length, 0, "首组折叠后没有表项块");
+  search().props.onChange({ target: { value: "邮件" } }); await settle();
+  cls("stab")[0].props.onClick(); await settle();
+  assert(text(activeStab()).includes("邮件"), "选中折叠组里的表");
+  search().props.onChange({ target: { value: "" } }); await settle();
+  assert.equal(cls("sideitems").length, 1, "选中项所在组清空搜索后保持展开");
+  assert(text(cls("sideitems")[0]).includes("邮件"), "展开的是选中项所在组");
+  assert(activeStab() === cls("stab").filter(n => text(n).includes("邮件"))[0], "选中态落在被选中的表项上");
+  for (const hook of rt.hooks) if (hook && hook.cleanup) hook.cleanup();
+  console.log("DATA UI PASS", domain, "grouped directory/default-open/search/toggle/selection");
+}
+
 await exercise("tasks", "wbt", "task");
-console.log("DATA UI PASS: 宿主统一数据页（共享 data-view.cjs）覆盖目录/三页签/字段/筛选/软删/系统列/分页/刷新/错误/表索引缓存");
+await exerciseGroupedCatalog("wb-shell", "wbs");
+console.log("DATA UI PASS: 宿主统一数据页（共享 data-view.cjs）覆盖目录/分组层级/三页签/字段/筛选/软删/系统列/分页/刷新/错误/表索引缓存");

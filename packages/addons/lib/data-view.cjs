@@ -105,6 +105,23 @@ function DataView(props) {
   var groupOpen = groupOpenS[0], setGroupOpen = groupOpenS[1];
   var tableQueryS = React.useState("");
   var tableQuery = tableQueryS[0], setTableQuery = tableQueryS[1];
+
+  /**
+   * 目录默认展开规则：groupOpen 只记用户手动覆盖过的组，没覆盖的组按下面推导，
+   * 这样刷新或表清单变化后仍能回到「只展开默认选中表所在组」，也不依赖具体组 id。
+   */
+  function defaultGroupId() {
+    return tables && tables.length ? (tables[0].group || "") : "";
+  }
+  function groupOfTable(name) {
+    for (var i = 0; i < (tables || []).length; i++) if (tables[i].name === name) return tables[i].group || "";
+    return "";
+  }
+  /** 搜索时可见组即命中组，全部展开；其余情况只展开默认组或用户手动展开的组。 */
+  function groupIsOpen(id) {
+    if (Object.prototype.hasOwnProperty.call(groupOpen, id)) return groupOpen[id] === true;
+    return !!tableQuery.trim() || id === defaultGroupId();
+  }
   var indexReqRef = React.useRef(0);
   var indexS = React.useState(null);
   var index = indexS[0], setIndex = indexS[1];
@@ -175,6 +192,14 @@ function DataView(props) {
     if (name === active) return;
     reqRef.current++;
     setActive(name);
+    // 选中的表若在折叠组里，先把该组展开，保证当前行始终可见。
+    var gid = groupOfTable(name);
+    if (gid) setGroupOpen(function (prev) {
+      if (prev[gid] === true) return prev;
+      var next = Object.assign({}, prev);
+      next[gid] = true;
+      return next;
+    });
     setData(null);
     setDrawer(null);
     setError("");
@@ -625,25 +650,27 @@ function DataView(props) {
   }
 
   /**
-   * 左列表的一项：有中文名时主行给中文、副行给真实表名；没有中文名时主行直接用表名，
-   * 不渲染空的副行（否则会出现「2meta」这种把计数和表名糊在一起的观感）。
+   * 左列表的一项：固定一行，主文本用中文名（没有中文名就用表名），右侧是行数徽标。
+   * 真实表名只在 title 提示里出现，避免每张表占两行把目录拉长。
    */
   function renderTableButton(tb) {
     var label = tableLabel(tb);
-    var sub = label && label !== tb.name ? tb.name : "";
     var count = tb.count === undefined || tb.count === null || tb.count === "" ? "" : String(tb.count);
     return h("button", {
       key: (tb.group || "") + "/" + tb.name, type: "button", className: P + "-stab" + (tb.name === active ? " on" : ""),
-      "aria-pressed": tb.name === active, title: sub ? label + " · " + tb.name : tb.name,
+      "aria-pressed": tb.name === active,
+      title: label && label !== tb.name ? label + " · " + tb.name : tb.name,
       onClick: function () { selectTable(tb.name); },
     },
       h("span", { className: P + "-stabname" },
         h("span", { className: P + "-stablabel" }, label || tb.name),
-        count ? h("span", { className: P + "-sidecount" }, count) : null),
-      sub ? h("span", { className: P + "-sidetable" }, sub) : null);
+        count ? h("span", { className: P + "-sidecount" }, count) : null));
   }
 
-  /** 左侧列表：分组时每组一个可折叠标题（域标题 + 表数），单表或不分组的场景原样平铺。 */
+  /**
+   * 左侧列表：分组时每组一个可折叠标题（箭头 + 域标题 + 表数），表项收进缩进块里
+   * 形成「组标题 / 表项」两级；不分组（业务插件表很少）时原样平铺。
+   */
   function renderSideList() {
     if (!isGrouped()) return tables.map(renderTableButton);
     var groups = sideGroups();
@@ -651,23 +678,29 @@ function DataView(props) {
     var nodes = [];
     for (var i = 0; i < groups.length; i++) {
       var g = groups[i];
-      var open = groupOpen[g.id] !== false;
-      nodes.push(h("button", {
-        key: "g:" + g.id, type: "button", className: P + "-sidetoggle", "aria-expanded": open,
-        "aria-label": (g.title || t.groupToggle) + " · " + t.groupToggle,
-        onClick: function (id) {
-          return function () {
-            setGroupOpen(function (prev) {
-              var next = Object.assign({}, prev);
-              next[id] = prev[id] === false;
-              return next;
-            });
-          };
-        }(g.id),
+      var open = groupIsOpen(g.id);
+      nodes.push(h("div", {
+        key: "g:" + g.id,
+        className: P + "-sidegroupblock " + (open ? "on" : "off"),
       },
-        h("span", { className: P + "-sidegroup" }, open ? "▾ " : "▸ ", g.title || g.id),
-        h("span", { className: P + "-sidecount" }, String(g.tables.length))));
-      if (open) for (var j = 0; j < g.tables.length; j++) nodes.push(renderTableButton(g.tables[j]));
+        h("button", {
+          type: "button", className: P + "-sidetoggle", "aria-expanded": open,
+          "aria-label": (g.title || t.groupToggle) + " · " + t.groupToggle,
+          onClick: function (id, fallback) {
+            return function () {
+              setGroupOpen(function (prev) {
+                var current = Object.prototype.hasOwnProperty.call(prev, id) ? prev[id] === true : (!tableQuery.trim() && id === fallback);
+                var next = Object.assign({}, prev);
+                next[id] = !current;
+                return next;
+              });
+            };
+          }(g.id, defaultGroupId()),
+        },
+          h("span", { className: P + "-sidechev", "aria-hidden": "true" }),
+          h("span", { className: P + "-sidegroup" }, g.title || g.id),
+          h("span", { className: P + "-sidecount" }, String(g.tables.length))),
+        open ? h("div", { className: P + "-sideitems" }, g.tables.map(renderTableButton)) : null));
     }
     return nodes;
   }

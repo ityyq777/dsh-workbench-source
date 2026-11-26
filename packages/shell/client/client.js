@@ -5053,25 +5053,31 @@ var require_data_style = __commonJS({
         "." + P + "-sidelist{display:flex;flex-direction:column;gap:2px;min-width:0}",
         "." + P + "-stablabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
         "." + P + "-stab ." + P + "-sidecount:empty{display:none}",
-        "." + P + "-stab.on ." + P + "-sidetable{color:var(--cfg-muted);opacity:.9}",
         "." + P + "-sidetitle{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 8px;font-size:11px;font-weight:660;letter-spacing:.6px;text-transform:uppercase;color:var(--cfg-faint)}",
-        "." + P + "-stab{display:flex;flex-direction:column;gap:3px;align-items:stretch;border:1px solid transparent;background:transparent;border-radius:9px;padding:8px 10px;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;transition:background .12s ease,border-color .12s ease}",
+        "." + P + "-stab{display:flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;border-radius:9px;padding:8px 10px;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;transition:background .12s ease,border-color .12s ease}",
         "." + P + "-stab:hover{background:var(--cfg-hover)}",
         "." + P + "-stab:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,currentColor);outline-offset:2px}",
         "." + P + "-stab.on{background:color-mix(in oklab,currentColor 6%,transparent);border-color:var(--cfg-line)}",
         "." + P + "-stab.on::before{content:'';position:absolute;left:-1px;top:9px;bottom:9px;width:2px;border-radius:2px;background:var(--dsw-alias-brand-primary,currentColor)}",
-        "." + P + "-stabname{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;line-height:1.4;min-width:0}",
+        "." + P + "-stabname{display:flex;flex:1;align-items:center;gap:6px;font-size:12.5px;font-weight:600;line-height:1.4;min-width:0}",
         "." + P + "-stabname span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-        "." + P + "-sidetable{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--cfg-muted);margin-top:3px;letter-spacing:.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
         "." + P + "-sidefind{position:relative;display:flex;align-items:center;padding:0 6px 6px}",
         "." + P + "-sidefind .wbi-svg{position:absolute;left:14px;color:var(--cfg-faint);pointer-events:none}",
         "." + P + "-sidefind input{width:100%;border:1px solid var(--cfg-line);background:var(--dsw-alias-bg-base,transparent);color:inherit;border-radius:8px;padding:6px 9px 6px 28px;font:inherit;font-size:12px;outline:none}",
         "." + P + "-sidefind input:focus{border-color:var(--dsw-alias-brand-primary,currentColor);box-shadow:0 0 0 3px color-mix(in oklab,var(--dsw-alias-brand-primary,currentColor) 14%,transparent)}",
-        "." + P + "-sidetoggle{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--cfg-muted);font:inherit;font-size:11px;font-weight:660;letter-spacing:.4px;padding:10px 10px 5px;cursor:pointer;text-align:left;text-transform:uppercase}",
-        "." + P + "-sidetoggle:not(:first-child){margin-top:6px;border-top:1px solid color-mix(in oklab,currentColor 8%,transparent)}",
-        "." + P + "-sidetoggle:hover{color:var(--dsw-alias-label-primary,inherit)}",
+        "." + P + "-sidegroupblock{display:flex;flex-direction:column;min-width:0}",
+        "." + P + "-sidegroupblock+." + P + "-sidegroupblock{margin-top:2px;border-top:1px solid color-mix(in oklab,currentColor 7%,transparent);padding-top:2px}",
+        "." + P + "-sidetoggle{display:flex;align-items:center;gap:6px;width:100%;border:0;background:transparent;color:var(--cfg-muted);font:inherit;font-size:10.5px;font-weight:680;letter-spacing:.6px;padding:9px 8px 6px;cursor:pointer;text-align:left;text-transform:uppercase;border-radius:8px;transition:background .12s ease,color .12s ease}",
+        "." + P + "-sidegroupblock.off>." + P + "-sidetoggle{color:var(--cfg-faint)}",
+        "." + P + "-sidetoggle:hover{background:var(--cfg-hover);color:var(--dsw-alias-label-primary,inherit)}",
         "." + P + "-sidetoggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,currentColor);outline-offset:2px;border-radius:6px}",
-        "." + P + "-sidegroup{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+        "." + P + "-sidechev{display:inline-flex;align-items:center;justify-content:center;width:10px;flex:none;color:inherit}",
+        "." + P + "-sidechev::before{content:'\u25B8';font-size:9.5px;line-height:1;transform-origin:50% 50%;transition:transform .15s ease}",
+        "." + P + "-sidegroupblock.on>." + P + "-sidetoggle ." + P + "-sidechev::before{transform:rotate(90deg)}",
+        "." + P + "-sidegroup{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+        "." + P + "-sideitems{display:flex;flex-direction:column;gap:1px;margin:0 0 6px 9px;padding:2px 0 2px 7px;border-left:1px solid color-mix(in oklab,currentColor 13%,transparent)}",
+        "." + P + "-sideitems ." + P + "-stab{padding:6px 8px;border-radius:8px}",
+        "." + P + "-sideitems ." + P + "-stabname{font-size:12px;font-weight:560}",
         "." + P + "-sideempty{padding:10px;font-size:11.5px;color:var(--cfg-faint)}",
         "." + P + "-sidecount{margin-left:auto;font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--cfg-muted);background:color-mix(in oklab,currentColor 8%,transparent);border-radius:999px;padding:1px 7px;flex:none}",
         "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0;border:1px solid var(--cfg-line);border-radius:var(--wb-radius-card);background:var(--cfg-surface);padding:14px 16px 12px;box-shadow:0 1px 2px color-mix(in oklab,currentColor 3%,transparent)}",
@@ -5129,7 +5135,7 @@ var require_data_style = __commonJS({
         "." + P + "-drawer pre{margin:0;flex:1;overflow:auto;border:1px solid var(--cfg-line);border-radius:10px;background:var(--dsw-alias-bg-base,transparent);padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word}",
         "." + P + "-drawerfoot{display:flex;gap:8px;justify-content:flex-end}",
         "." + P + "-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
-        "@media (max-width:900px){." + P + "{grid-template-columns:minmax(0,1fr)}." + P + "-side{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;padding:6px}." + P + "-sidetitle{display:none}." + P + "-stab{padding:6px 10px;flex:none}." + P + "-sidecount{display:none}." + P + "-tablewrap{max-height:calc(100vh - 260px)}}",
+        "@media (max-width:900px){." + P + "{grid-template-columns:minmax(0,1fr)}." + P + "-side{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;padding:6px}." + P + "-sidetitle{display:none}." + P + "-sidegroupblock,." + P + "-sideitems{display:contents}." + P + "-stab{padding:6px 10px;flex:none}." + P + "-sidecount{display:none}." + P + "-tablewrap{max-height:calc(100vh - 260px)}}",
         "@media (prefers-reduced-motion:reduce){." + P + " *,." + P + "-track,." + P + "-track::after,." + P + "-sk,." + P + "-drawer{transition:none;animation:none}}",
         "." + P + "-idxsub{font-size:11.5px;color:var(--cfg-muted);line-height:1.55}",
         "." + P + "-idxsum{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--cfg-muted)}",
@@ -5290,6 +5296,17 @@ var require_data_view = __commonJS({
         var groupOpen = groupOpenS[0], setGroupOpen = groupOpenS[1];
         var tableQueryS = React.useState("");
         var tableQuery = tableQueryS[0], setTableQuery = tableQueryS[1];
+        function defaultGroupId() {
+          return tables && tables.length ? tables[0].group || "" : "";
+        }
+        function groupOfTable(name) {
+          for (var i2 = 0; i2 < (tables || []).length; i2++) if (tables[i2].name === name) return tables[i2].group || "";
+          return "";
+        }
+        function groupIsOpen(id) {
+          if (Object.prototype.hasOwnProperty.call(groupOpen, id)) return groupOpen[id] === true;
+          return !!tableQuery.trim() || id === defaultGroupId();
+        }
         var indexReqRef = React.useRef(0);
         var indexS = React.useState(null);
         var index = indexS[0], setIndex = indexS[1];
@@ -5356,6 +5373,13 @@ var require_data_view = __commonJS({
           if (name === active) return;
           reqRef.current++;
           setActive(name);
+          var gid = groupOfTable(name);
+          if (gid) setGroupOpen(function(prev) {
+            if (prev[gid] === true) return prev;
+            var next = Object.assign({}, prev);
+            next[gid] = true;
+            return next;
+          });
           setData(null);
           setDrawer(null);
           setError("");
@@ -5908,7 +5932,6 @@ var require_data_view = __commonJS({
         }
         function renderTableButton(tb) {
           var label = tableLabel(tb);
-          var sub = label && label !== tb.name ? tb.name : "";
           var count = tb.count === void 0 || tb.count === null || tb.count === "" ? "" : String(tb.count);
           return h2(
             "button",
@@ -5917,7 +5940,7 @@ var require_data_view = __commonJS({
               type: "button",
               className: P + "-stab" + (tb.name === active ? " on" : ""),
               "aria-pressed": tb.name === active,
-              title: sub ? label + " \xB7 " + tb.name : tb.name,
+              title: label && label !== tb.name ? label + " \xB7 " + tb.name : tb.name,
               onClick: function() {
                 selectTable(tb.name);
               }
@@ -5927,8 +5950,7 @@ var require_data_view = __commonJS({
               { className: P + "-stabname" },
               h2("span", { className: P + "-stablabel" }, label || tb.name),
               count ? h2("span", { className: P + "-sidecount" }, count) : null
-            ),
-            sub ? h2("span", { className: P + "-sidetable" }, sub) : null
+            )
           );
         }
         function renderSideList() {
@@ -5938,29 +5960,37 @@ var require_data_view = __commonJS({
           var nodes = [];
           for (var i2 = 0; i2 < groups.length; i2++) {
             var g = groups[i2];
-            var open = groupOpen[g.id] !== false;
+            var open = groupIsOpen(g.id);
             nodes.push(h2(
-              "button",
+              "div",
               {
                 key: "g:" + g.id,
-                type: "button",
-                className: P + "-sidetoggle",
-                "aria-expanded": open,
-                "aria-label": (g.title || t.groupToggle) + " \xB7 " + t.groupToggle,
-                onClick: /* @__PURE__ */ (function(id) {
-                  return function() {
-                    setGroupOpen(function(prev) {
-                      var next = Object.assign({}, prev);
-                      next[id] = prev[id] === false;
-                      return next;
-                    });
-                  };
-                })(g.id)
+                className: P + "-sidegroupblock " + (open ? "on" : "off")
               },
-              h2("span", { className: P + "-sidegroup" }, open ? "\u25BE " : "\u25B8 ", g.title || g.id),
-              h2("span", { className: P + "-sidecount" }, String(g.tables.length))
+              h2(
+                "button",
+                {
+                  type: "button",
+                  className: P + "-sidetoggle",
+                  "aria-expanded": open,
+                  "aria-label": (g.title || t.groupToggle) + " \xB7 " + t.groupToggle,
+                  onClick: /* @__PURE__ */ (function(id, fallback) {
+                    return function() {
+                      setGroupOpen(function(prev) {
+                        var current2 = Object.prototype.hasOwnProperty.call(prev, id) ? prev[id] === true : !tableQuery.trim() && id === fallback;
+                        var next = Object.assign({}, prev);
+                        next[id] = !current2;
+                        return next;
+                      });
+                    };
+                  })(g.id, defaultGroupId())
+                },
+                h2("span", { className: P + "-sidechev", "aria-hidden": "true" }),
+                h2("span", { className: P + "-sidegroup" }, g.title || g.id),
+                h2("span", { className: P + "-sidecount" }, String(g.tables.length))
+              ),
+              open ? h2("div", { className: P + "-sideitems" }, g.tables.map(renderTableButton)) : null
             ));
-            if (open) for (var j = 0; j < g.tables.length; j++) nodes.push(renderTableButton(g.tables[j]));
           }
           return nodes;
         }
