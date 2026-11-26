@@ -67,6 +67,12 @@ const ITEMS = [
     hintEn: "On by default: the mail add-on checks the inbox in the background and fetches new messages. Nothing runs while the credential vault is locked; the background never caches your password.",
   },
   {
+    id: "autosync.onUnlock", group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
+    zh: "解锁保险箱后立即同步", en: "Sync right after the vault unlocks",
+    hintZh: "默认开启：保险箱解锁的那一刻立即同步一轮，不必等定时器。关掉后解锁不再触发同步，仍按「同步方式」收信。",
+    hintEn: "On by default: one sync round starts as soon as the vault unlocks. Turn it off to rely only on the sync method above.",
+  },
+  {
     id: "autosync.mode", group: "autosync", type: "multi", surface: "ui", apply: "background", default: "interval",
     values: ["interval", "idle"],
     valueLabels: {

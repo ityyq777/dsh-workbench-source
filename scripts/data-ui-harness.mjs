@@ -58,8 +58,25 @@ export function createReact() {
   }
 
   const React = {
-    createElement: (type, props, ...children) => ({ type, props: { ...props, children }, children }),
-    cloneElement: (node, props, ...children) => ({ type: node.type, props: { ...node.props, ...props, children }, children }),
+    // 与 react 一致：没有位置参数时沿用 props.children。共享按钮这类组件只把子节点放
+    // 在 props 里，若这里硬写成 []，测试里就只剩空壳按钮（文字和事件都在 children 里）。
+    createElement: (type, props, ...children) => {
+      const kids = children.length
+        ? children
+        : props && props.children !== undefined
+          ? Array.isArray(props.children) ? props.children : [props.children]
+          : [];
+      return { type, props: { ...props, children: kids }, children: kids };
+    },
+    cloneElement: (node, props, ...children) => {
+      const merged = { ...node.props, ...props };
+      const kids = children.length
+        ? children
+        : merged.children !== undefined
+          ? Array.isArray(merged.children) ? merged.children : [merged.children]
+          : [];
+      return { type: node.type, props: { ...merged, children: kids }, children: kids };
+    },
     Fragment: "Fragment",
     forwardRef: (fn) => fn,
     createContext: (v) => ({ Provider: (p) => p, Consumer: () => null, _currentValue: v }),

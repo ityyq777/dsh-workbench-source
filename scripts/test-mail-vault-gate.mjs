@@ -28,6 +28,14 @@ const Gate = loadCjs(resolve(root, 'packages/addons/mail/client/ui/lock-gate.cjs
 Gate.lock.POLL_MS = 10; // 把 4 秒轮询压到 10ms，验证锁定会自动传播到页面
 
 const text = (node) => (Array.isArray(node) ? node.map(text).join('') : node && typeof node === 'object' ? text(node.children) : String(node ?? ''));
+// 卡片里的错误提示是共享 Notice 组件元素，直接读它的 props.text（text() 不展开函数组件）。
+const hasNoticeText = (node, needle) =>
+  Array.isArray(node) ? node.some((x) => hasNoticeText(x, needle))
+    : node && typeof node === 'object'
+      ? (node.type === C.Notice && String((node.props && node.props.text) || '').includes(needle))
+        || hasNoticeText(node.children, needle)
+        || hasNoticeText(node.props && node.props.children, needle)
+      : false;
 const classes = (node) => {
   if (Array.isArray(node)) return node.flatMap(classes);
   if (!node || typeof node !== 'object') return [];
@@ -107,7 +115,7 @@ assert.equal(innerRenders, settled, '锁定态之后视图不再渲染');
 state.fail = true;
 tree = await settle(page);
 assert.match(text(tree), /保险箱已锁定/);
-assert.match(text(tree), /connection rejected/, '读不到状态时展示原因');
+assert.ok(hasNoticeText(tree, 'connection rejected'), '读不到状态时展示原因');
 
 // E. 锁定卡文案跟随语言。
 state.fail = false;

@@ -37,7 +37,7 @@ module.exports = function SetPicker(props) {
     var value = String(props.value || "");
 
     function call(query) {
-        return C.call(api, "vault.setList", { q: query || "" }).then(function (r) {
+        return C.call(api, "vault.setList", { type: "account", q: query || "" }).then(function (r) {
             var items = (r && Array.isArray(r.items) ? r.items : []).map(function (x) {
                 return { id: x.id, name: x.name, secretCount: x.secretCount || 0 };
             });

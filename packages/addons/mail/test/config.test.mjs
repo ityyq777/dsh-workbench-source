@@ -28,7 +28,7 @@ function register(database) {
   return actions;
 }
 
-test('未配置时十项都取默认值，且没有任何覆盖项', () => {
+test('未配置时十一项都取默认值，且没有任何覆盖项', () => {
   const d = db();
   const state = configState(d);
   assert.deepEqual(state.values, {
@@ -38,6 +38,7 @@ test('未配置时十项都取默认值，且没有任何覆盖项', () => {
     'read.autoSeen': true,
     'list.pageSize': 20,
     'autosync.enabled': true,
+    'autosync.onUnlock': true,
     'autosync.mode': 'interval',
     'autosync.intervalSec': 300,
     'autosync.notify': true,
@@ -47,7 +48,7 @@ test('未配置时十项都取默认值，且没有任何覆盖项', () => {
   assert.deepEqual(state.warnings, []);
   assert.equal(state.table, 'mail_config_scheme');
   assert.equal(state.scheme, null);
-  assert.equal(state.items.length, 10);
+  assert.equal(state.items.length, 11);
   const theme = state.items.find((item) => item.id === 'display.mailTheme');
   assert.equal(theme.type, 'multi');
   assert.deepEqual(theme.values, ['original', 'app']);
@@ -111,7 +112,7 @@ test('重置回默认值，可按单项重置', () => {
   assert.equal(one.values['images.remote'], true);
   assert.equal(one.values['list.pageSize'], 40);
   const all = resetConfig(d, []);
-  assert.equal(all.reset.length, 10);
+  assert.equal(all.reset.length, 11);
   assert.deepEqual(all.values, configValues(d));
   assert.deepEqual(configState(d).overrides, {});
   assert.throws(() => resetConfig(d, ['nope']), /未知配置项/);
@@ -123,7 +124,7 @@ test('配置 action 可注册并返回 agent 可读的结果', async () => {
   assert.deepEqual([...actions.keys()].sort(), ['mail.configGet', 'mail.configReset', 'mail.configSchemeActivate', 'mail.configSchemeCreate', 'mail.configSchemeDelete', 'mail.configSchemeRename', 'mail.configSet']);
   const got = await actions.get('mail.configGet').execute();
   assert.equal(got.values['images.remote'], true);
-  assert.match(actions.get('mail.configGet').render(got), /邮件配置 10 项/);
+  assert.match(actions.get('mail.configGet').render(got), /邮件配置 11 项/);
 
   const set = await actions.get('mail.configSet').execute({ values: { 'images.remote': false } });
   assert.deepEqual(set.changed, ['images.remote']);

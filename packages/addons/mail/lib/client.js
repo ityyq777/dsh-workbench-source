@@ -4630,7 +4630,7 @@ var require_set_picker = __commonJS({
       var rows = rowsS[0];
       var value = String(props.value || "");
       function call(query) {
-        return C.call(api, "vault.setList", { q: query || "" }).then(function(r) {
+        return C.call(api, "vault.setList", { type: "account", q: query || "" }).then(function(r) {
           var items = (r && Array.isArray(r.items) ? r.items : []).map(function(x) {
             return { id: x.id, name: x.name, secretCount: x.secretCount || 0 };
           });
@@ -6024,7 +6024,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.9.3",
+    version: "0.10.0",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

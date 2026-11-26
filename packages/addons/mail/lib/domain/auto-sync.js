@@ -16,7 +16,7 @@ const SCHED_TICK_MS = 5000; // 调度粒度：每 5 秒看一次谁到期，避�
 const START_DELAY_MS = 3000; // 应用启动后先让界面把首屏加载完
 const MAX_BACKOFF_MS = 5 * 60 * 1000;
 
-const defaults = { enabled: true, mode: "interval", intervalSec: 300, pageSize: 20, notify: true };
+const defaults = { enabled: true, mode: "interval", intervalSec: 300, pageSize: 20, notify: true, onUnlock: true };
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -41,6 +41,7 @@ export function createAutoSync({ db, engine, api, log }) {
         intervalSec: Math.min(Math.max(Number(v["autosync.intervalSec"]) || defaults.intervalSec, 60), 1800),
         pageSize: Math.min(Math.max(Number(v["list.pageSize"]) || defaults.pageSize, 10), 50),
         notify: v["autosync.notify"] !== false,
+        onUnlock: v["autosync.onUnlock"] !== false,
       };
     } catch {
       return { ...defaults };
@@ -248,6 +249,17 @@ export function createAutoSync({ db, engine, api, log }) {
     }
   }
 
+  /**
+   * 保险箱解锁触发的即时同步：先看 autosync.onUnlock 开关。
+   *
+   * 关掉时直接返回跳过结果、不进入 syncNow——不连服务器、不置 busy、也不写新信。
+   * 配置读不到时按默认 true 走，避免一次读库异常把即时同步永久关掉。
+   */
+  function syncOnUnlock(reason) {
+    if (!config().onUnlock) return Promise.resolve({ skipped: true, reason: "unlock-sync-off" });
+    return syncNow(reason);
+  }
+
   function start() {
     restart();
   }
@@ -312,19 +324,29 @@ export function createAutoSync({ db, engine, api, log }) {
       }),
     };
   }
-  return { start, stop, restart, statusReport, syncNew, syncNow };
+  return { start, stop, restart, statusReport, syncNew, syncNow, syncOnUnlock };
 }
 
 /**
  * 只读状态：界面上要能看到"自动同步开没开、上一次什么时候成功、有没有因为保险箱锁着被跳过"。
  * 刻意不给任何写操作——开关和间隔都走 mail.configSet，避免两套配置入口。
  */
+const SKIP_REASONS = {
+  busy: "已有一轮同步在跑",
+  disabled: "自动同步已关闭",
+  locked: "保险箱仍锁着",
+  "unlock-sync-off": "配置里关闭了「解锁保险箱后立即同步」",
+};
+function skipReason(reason) {
+  return SKIP_REASONS[reason] || String(reason || "");
+}
+
 export function registerAutoSyncActions(api, autoSync) {
   api.action("mail.onEvent", {
     // 只允许插件来源：由宿主事件队列投递，agent/界面调不到。
     origins: ["plugin"],
     description:
-      "内部事件入口（由宿主事件队列投递，不是给 agent/界面用的）：宿主把本插件订阅的所有事件都投到这里，按 args.type 分派。当前处理 vault.unlocked——保险箱解锁后立刻同步一轮收件箱，不必等定时器；正在同步或仍锁着时跳过。",
+      "内部事件入口（由宿主事件队列投递，不是给 agent/界面用的）：宿主把本插件订阅的所有事件都投到这里，按 args.type 分派。当前处理 vault.unlocked——保险箱解锁后立刻同步一轮收件箱，不必等定时器；「解锁保险箱后立即同步」关掉、自动同步关闭、正在同步或仍锁着时跳过并给出原因。",
     input: {
       type: "object",
       properties: {
@@ -336,12 +358,12 @@ export function registerAutoSyncActions(api, autoSync) {
       const type = String((args && args.type) || "");
       if (type !== "vault.unlocked") return { ok: true, handled: false, type, ignored: true };
       return autoSync
-        .syncNow("vault-unlocked:" + String((args && args.eventId) || ""))
+        .syncOnUnlock("vault-unlocked:" + String((args && args.eventId) || ""))
         .then((r) => Object.assign({ ok: true, handled: true, type }, r));
     },
     render: (r) => {
       if (!r || r.ignored) return "已忽略未处理的事件";
-      if (r.skipped) return "跳过即时同步（" + r.reason + "）";
+      if (r.skipped) return "跳过即时同步：" + skipReason(r.reason);
       return "已即时同步：" + (r.accounts || 0) + " 个账户，新信 " + (r.inserted || 0) + " 封";
     },
   });

@@ -36,7 +36,7 @@ export function registerMailActions(api, mail) {
   // 再用 plugin 租约取明文（不会把明文留在响应之外）。
   async function readAccountSet(accountSetId, secretId) {
     const id = String(accountSetId || "").trim();
-    if (!id) throw new Error("请先选择保险箱里的集合（里面要有一条类型为「账号」的凭据）");
+    if (!id) throw new Error("请先选择保险箱里的账号集合（里面要有一条类型为「账号」的凭据）");
     let raw;
     try {
       raw = await api.call("vault.setGet", { id }, "plugin");
@@ -58,7 +58,7 @@ export function registerMailActions(api, mail) {
     const account = String((payload && payload.secret) || "").trim();
     if (!account) throw new Error("集合里的账号凭据是空的，请先到保险箱填写");
     const sid = String(secretId || "").trim();
-    if (sid && !secrets.some((x) => x && x.id === sid)) throw new Error("所选凭据不在这个集合里，请重新选择");
+    if (sid && !secrets.some((x) => x && x.id === sid)) throw new Error("所选凭据不在这个账号集合里，请重新选择");
     return { id: set.id, account };
   }
   const action = (name, def) => {

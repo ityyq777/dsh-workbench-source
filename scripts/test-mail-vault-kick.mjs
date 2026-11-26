@@ -2,6 +2,7 @@
  * 保险箱解锁 → 邮件即时同步（不启动 DSH、不连 IMAP）：
  * 1. 邮件插件注册 plugin-only 的 mail.onEvent（统一事件入口）并订阅 vault.unlocked；
  * 2. 事件到达后消费 action 被执行、能读到返回体，且没有账户时不打服务器；
+ * 2a. autosync.onUnlock 关闭时消费入口直接跳过（不进入同步），恢复后继续正常消费；
  * 3. 保险箱侧在解锁成功后推事件（静态断言；真口令路径由保险箱自己的测试覆盖）。
  */
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -49,6 +50,21 @@ try {
   const mail = await import("../packages/addons/mail/lib/index.js");
   mail.apply({ workbench: host, effect: fakeCtx.effect });
 
+  // 宿主的发布按声明校验：解锁事件必须由一个声明过 vault.unlocked 的域发出，
+  // 这里注册最小替身域模拟保险箱插件（不改真实保险箱代码）。
+  let vaultApi = null;
+  host.registerDomain({
+    id: "wb-addon-vault",
+    title: "保险箱（测试替身）",
+    description: "只声明 vault.unlocked，用于模拟解锁广播。",
+    category: "other",
+    events: { publishes: [{ type: "vault.unlocked", description: "保险箱解锁成功" }] },
+    setup: (api) => {
+      vaultApi = api;
+    },
+  });
+  assert(vaultApi, "测试替身域应拿到 setup api");
+
   // 1. 消费 action 存在、只允许插件来源。
   const schema = (await host.invoke("mail.actionSchema", {})).result;
   const entry = schema.actions.find((a) => a.name === "mail.onEvent");
@@ -62,8 +78,23 @@ try {
   const stats = host.events.stats();
   assert(Number(stats.subscriptions) >= 1, "邮件应已订阅 vault.unlocked");
 
+  // 2a. 开关默认开启；关掉后消费入口直接返回可读的跳过结果，不进入同步。
+  const cfg0 = (await host.invoke("mail.configGet", {})).result;
+  assert(cfg0.values["autosync.onUnlock"] === true, "autosync.onUnlock 默认应为 true");
+  const off = await host.invoke("mail.configSet", { values: { "autosync.onUnlock": false } });
+  assert(off.result.values["autosync.onUnlock"] === false, "autosync.onUnlock 应能写库为 false");
+  const skipped = await host.invoke("mail.onEvent", { type: "vault.unlocked", eventId: "off-case" });
+  assert(
+    skipped.result && skipped.result.skipped === true && skipped.result.reason === "unlock-sync-off",
+    "关闭后应直接跳过并给出原因，实际：" + JSON.stringify(skipped.result),
+  );
+  const offStatus = (await host.invoke("mail.autoSyncStatus", {})).result;
+  assert(Array.isArray(offStatus.accounts) && offStatus.accounts.length === 0, "跳过时不应发起账户同步");
+  const on = await host.invoke("mail.configSet", { values: { "autosync.onUnlock": true } });
+  assert(on.result.values["autosync.onUnlock"] === true, "configReset/configSet 应能恢复 true");
+
   // 2. 推解锁事件：没有账户时应正常返回、不打服务器，投递最终 done。
-  host.events.push("vault.unlocked", { at: Date.now() });
+  vaultApi.events.push("vault.unlocked", { at: Date.now() });
   const done = await waitFor(() => {
     const s = host.events.stats();
     return s.deliveries && (s.deliveries.pending || 0) === 0 && (s.deliveries.done || 0) >= 1 ? s : null;

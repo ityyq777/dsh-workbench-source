@@ -317,7 +317,7 @@ var require_locale = __commonJS({
         "auto_editor_ex_task_title": "\u6765\u81EA\u81EA\u52A8\u5316\u7684\u8DDF\u8FDB",
         "auto_editor_ex_task_description": "\u89C4\u5219 {{rule.name}} \u89E6\u53D1",
         "auto_editor_ex_tag_name": "\u81EA\u52A8\u5316",
-        "auto_page_title": "\u81EA\u52A8\u5316\uFF08\u5BBF\u4E3B\u5185\u7F6E\uFF09",
+        "auto_page_title": "\u81EA\u52A8\u5316",
         "auto_page_desc": "\u7528 action \u6216 AI \u89C4\u5219\u6309\u8BA1\u5212\u3001\u6309\u4E8B\u4EF6\u6267\u884C\u4EFB\u52A1\uFF0C\u5E76\u67E5\u770B\u8FD0\u884C\u8BB0\u5F55\u3002"
       },
       en: {
@@ -648,7 +648,7 @@ var require_locale2 = __commonJS({
         tab_addons: "\u63D2\u4EF6",
         tab_backup: "\u6570\u636E\u5907\u4EFD",
         addons_desc: "\u6309\u63D2\u4EF6\u81EA\u5DF1\u58F0\u660E\u7684 npm \u66F4\u65B0\u6765\u6E90\u68C0\u67E5\u65B0\u7248\u672C\u5E76\u5347\u7EA7\uFF1B\u5B89\u88C5\u4EA4\u7ED9 DSH \u7684\u63D2\u4EF6\u7BA1\u7406\u5668\uFF0C\u9700\u8981\u91CD\u542F\u65F6\u4F1A\u660E\u786E\u63D0\u793A",
-        tab_automation: "\u81EA\u52A8\u5316\uFF08\u5BBF\u4E3B\u5185\u7F6E\uFF09",
+        tab_automation: "\u81EA\u52A8\u5316",
         automation_desc: "\u7528 action \u6216 AI \u89C4\u5219\u6309\u8BA1\u5212\u3001\u6309\u4E8B\u4EF6\u6267\u884C\u4EFB\u52A1\uFF1A\u7BA1\u7406\u89C4\u5219\u3001\u8FD0\u884C\u8BB0\u5F55\u4E0E\u8BBE\u7F6E",
         plugins_col_name: "\u63D2\u4EF6",
         plugins_col_version: "\u81EA\u62A5\u7248\u672C",

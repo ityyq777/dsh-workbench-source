@@ -13,7 +13,9 @@ const expandNode = n => {
   return expandNode(n.type(props));
 };
 const kidsOf = n => {
-  const c = n && (n.children || (n.props && n.props.children));
+  // 本地 h 总是把子节点放进 .children（可能是空数组）；空数组要退回到 props.children。
+  const own = n && n.children;
+  const c = n && (own && own.length ? own : n.props && n.props.children);
   return c == null ? [] : Array.isArray(c) ? c : [c];
 };
 const walk = n => {

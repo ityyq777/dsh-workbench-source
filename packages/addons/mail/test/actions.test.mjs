@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { registerMailActions } from '../lib/domain/actions.js';
 
 // 服务端 action 现在统一过保险箱门禁（api.call("vault.status")），execute 一律是异步的。
-function register(vaultStatus = { locked: false, initialized: true }, set = { id: 'set1', account: 'me@test', secrets: [{ id: 'sec1' }] }) {
+function register(vaultStatus = { locked: false, initialized: true }, set = { id: 'set1', account: 'me@test', secrets: [{ id: 'sec1', kinds: ['account'] }] }) {
   const actions = new Map();
   const handlers = new Proxy({}, { get: (_, method) => (...inputs) => ({ method, inputs }) });
   const call = async (name) => {
@@ -12,6 +12,8 @@ function register(vaultStatus = { locked: false, initialized: true }, set = { id
       return { result: vaultStatus };
     }
     if (name === 'vault.setGet') return { result: set };
+    // 账号明文走 plugin 租约，不再从集合字段上取。
+    if (name === 'vault.lease') return { result: { secret: set.account } };
     throw new Error('unexpected action ' + name);
   };
   registerMailActions({ action: (name, def) => actions.set(name, def), call }, handlers);
@@ -98,10 +100,10 @@ test('账户先选账号集合：集合必填，邮箱由集合账号带出，�
   assert.equal(ok.inputs[0].secretId, 'sec1');
 
   const emptySet = register({ locked: false, initialized: true }, { id: 'set2', account: '', secrets: [] });
-  await assert.rejects(() => emptySet.get('mail.accountCreate').execute({ name: 'A', email: 'x@test', accountSetId: 'set2' }, { origin: 'ui' }), /没有填写账号/);
+  await assert.rejects(() => emptySet.get('mail.accountCreate').execute({ name: 'A', email: 'x@test', accountSetId: 'set2' }, { origin: 'ui' }), /类型为「账号」/);
 
   const missing = register({ locked: false, initialized: true }, {});
-  await assert.rejects(() => missing.get('mail.accountCreate').execute({ name: 'A', email: 'x@test', accountSetId: 'set3' }, { origin: 'ui' }), /所选账号集合不存在/);
+  await assert.rejects(() => missing.get('mail.accountCreate').execute({ name: 'A', email: 'x@test', accountSetId: 'set3' }, { origin: 'ui' }), /所选集合不存在/);
   assert.equal(actions.get('mail.accountCreate').input.properties.accountSetId.type, 'string');
   assert.deepEqual(actions.get('mail.accountCreate').input.required, ['name', 'email', 'accountSetId']);
 });
