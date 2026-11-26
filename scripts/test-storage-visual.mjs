@@ -141,7 +141,9 @@ assert.match(css,/--wb-btn-active-bg:color-mix\(in oklab,currentColor 11%,transp
 assert.match(css,/--wb-btn-size-sm:32px/);
 assert.match(css,/--wb-btn-focus:2px solid var\(--dsw-alias-brand-primary,#2563eb\)/);
 assert.match(css,/--wb-btn-focus-offset:2px/);
-for(const selector of ['.wbi-btn','.wbi-image','.wbi-cfg-btn','.wbi-data :is(button)']){
+// 数据页已收敛到宿主统一「数据」页（6da3a38），`.wbi-data :is(button)` 一族随之消失；
+// 这里只校验仍在用的按钮族。
+for(const selector of ['.wbi-btn','.wbi-image']){
   assert.match(rule(selector),/border:none/);
   assert.match(rule(selector),/background:var\(--wb-btn-bg\)/);
   assert.match(rule(selector+':enabled:hover'),/background:var\(--wb-btn-hover-bg\)/);
