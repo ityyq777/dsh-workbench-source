@@ -34,6 +34,8 @@ import type { WbState, RegisteredDomain } from "./types/host-types.js";
 import { createActions } from "./actions/actions.js";
 import { createAutomation, registerAutomationActions } from "./infra/automation/index.js";
 import { createEventQueue } from "./infra/event-queue.js";
+import { HOST_EVENT_DECLS, HOST_READY_TYPE } from "./infra/host-events-decl.js";
+import { createHostReady } from "./infra/host-ready.js";
 import { createAgentRun } from "./actions/agent-run.js";
 import { installNetwork } from "./infra/network.js";
 import { clearDatabase, clearHostFiles } from "./infra/data-clear.js";
@@ -62,10 +64,16 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.17.7";
+export const SHELL_VERSION = "0.17.8";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
+
+/** 就绪时序的环境变量覆盖：测试用它把窗口压到毫秒级，正式运行走默认值。 */
+function envMs(name: string, fallback: number): number {
+  const n = Number(process.env[name]);
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
+}
 
 
 function loadCreds(): WbState["creds"] {
@@ -268,10 +276,25 @@ export function apply(ctx: any): void {
   });
   queueRef.value = eventQueue;
   const hostEvents = {
+    // 宿主也是发布方：类型必须先在 HOST_EVENT_DECLS 里声明，否则直接报错，
+    // 避免「宿主发了、页面的授权清单里却查不到」这种漂移。
     push: (type: string, payload?: unknown, options?: { targets?: string[] }) =>
-      eventQueue.push(type, payload, "host", undefined, options),
+      eventQueue.push(type, payload, "host", HOST_EVENT_DECLS, options),
     stats: () => eventQueue.stats(),
   };
+
+  // 「系统就绪」广播：静默窗口等这批插件注册完、异步 setup 落定，兜底窗口防止坏插件拖住。
+  // 时间窗可被环境变量压小，仅用于测试；正式运行用默认值。
+  const hostReady = createHostReady({
+    domainIds: () => [...domains.keys()],
+    version: SHELL_VERSION,
+    publish: (payload) => {
+      eventQueue.push(HOST_READY_TYPE, payload, "host", HOST_EVENT_DECLS);
+    },
+    quietMs: envMs("WB_HOST_READY_QUIET_MS", 1500),
+    fallbackMs: envMs("WB_HOST_READY_FALLBACK_MS", 8000),
+    log,
+  });
 
   function registerAction(rec: RegisteredDomain, action: string, def: DomainActionDef): void {
     if (!ACTION_RE.test(action)) {
@@ -299,6 +322,8 @@ export function apply(ctx: any): void {
     def = { ...def, roles: parseDomainRoles(def.id, def.roles) };
     const rec: RegisteredDomain = { def, category: category.id, actions: new Map(), hooks: new Map(), error: null, dispose: null };
     domains.set(def.id, rec);
+    // 有域注册就把就绪窗口往后推：连续注册的插件算一批，晚到的也能等上。
+    hostReady.touch();
     // 声明即登记：定向类型从这里能被认出（订阅拒绝、观测面回传 mode/targets 都要用）。
     eventQueue.declare(def.id, def.events?.publishes);
     // 声明即授权：内置自动化规则在这里落成可调度规则。校验失败的声明整条拒绝且不落库，
@@ -375,14 +400,18 @@ export function apply(ctx: any): void {
     try {
       const result = def.setup?.(setupApi);
       if (result && typeof (result as Promise<unknown>).then === "function") {
+        // 异步 setup 也是「还没装完」：就绪窗口要等它落定，兜底窗口照旧计时。
+        hostReady.setupStarted();
         void (result as Promise<void | (() => void)>)
           .then((dispose) => {
             if (typeof dispose === "function") rec.dispose = dispose;
+            hostReady.setupSettled();
             emit("domains-changed", listDomains());
           })
           .catch((e) => {
             rec.error = String((e && (e as Error).message) || e);
             log("业务域异步初始化失败", def.id, e);
+            hostReady.setupSettled();
             emit("domains-changed", listDomains());
           });
       } else if (typeof result === "function") {
@@ -479,6 +508,10 @@ export function apply(ctx: any): void {
   ctx.effect?.(
     () => () => eventQueue.stop(),
     "wb-event-queue",
+  );
+  ctx.effect?.(
+    () => () => hostReady.stop(),
+    "wb-host-ready",
   );
 
   // 自动化的域事件触发：监听宿主统一 domain-event（{domainId,event,data}），

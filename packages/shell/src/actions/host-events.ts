@@ -7,6 +7,8 @@
  * 只做读与两类运维动作：重投单条投递、清理已终结的历史事件。不做「凭空造事件」，
  * 否则队列会变成手工触发下游的旁路。
  */
+import { HOST_DOMAIN, HOST_EVENT_DECLS } from "../infra/host-events-decl.js";
+
 const PAGE_SIZES = [20, 50, 100, 200];
 const EVENT_STATUS = ["queued", "done", "dead"];
 const DELIVERY_STATUS = ["pending", "running", "done", "dead"];
@@ -234,7 +236,20 @@ function domainsPayload(domains: Map<string, any>, queueRef: { value: any }) {
       };
     })
     .sort((a, b) => String(a.title).localeCompare(String(b.title), "zh"));
-  return { domains: items };
+  // 宿主自己也是发布方：卡片置顶，和业务插件用同一套对账口径（发布/收件/监听三行都保留）。
+  const hostInfo = queue.describe(HOST_DOMAIN, { publishes: HOST_EVENT_DECLS });
+  const hostCard = {
+    domain: HOST_DOMAIN,
+    host: true,
+    title: "宿主",
+    description: "宿主平台自身；在所有业务域注册完毕、异步 setup 落定后广播 host.ready，不订阅业务事件。",
+    publishes: hostInfo.publishes,
+    receives: hostInfo.receives || [],
+    listens: hostInfo.listens || [],
+    subscriptions: hostInfo.subscriptions || [],
+    error: "",
+  };
+  return { domains: [hostCard, ...items] };
 }
 
 /** 把事件队列的读/运维 action 并进元 action 表。 */
@@ -315,7 +330,7 @@ export function createHostEventActions(
       "wb.eventDomains",
       {
         description:
-          "按插件列出事件授权清单与运行对账：声明发布的类型（含投递方式与定向白名单）及实发统计、定向收到的事件、声明监听的类型与是否已登记、真实订阅与投递计数。",
+          "按宿主与插件列出事件授权清单与运行对账：声明发布的类型（含投递方式与定向白名单）及实发统计、定向收到的事件、声明监听的类型与是否已登记、真实订阅与投递计数。宿主卡片固定置顶。",
         input: { type: "object", properties: {} },
         examples: [{}],
         execute: () => domainsPayload(domains, queueRef),

@@ -246,6 +246,167 @@ async function main() {
   const stats = queue.stats();
   assert(stats.subscriptions === 1 && stats.events.done >= 3, "统计应反映订阅与事件状态：" + JSON.stringify(stats));
 
+
+  // ── 宿主「系统就绪」：声明清单 + 调度收口 ──
+  // 宿主自己也是发布方，但没有 registerDomain 这条路：清单必须单独有一份，
+  // 且推送要按这份清单校验，否则页面上的「授权清单」会跟真实发布漂移。
+  const { createHostReady } = await import("../packages/shell/lib/infra/host-ready.js");
+  const { HOST_DOMAIN, HOST_READY_TYPE, HOST_EVENT_DECLS } = await import("../packages/shell/lib/infra/host-events-decl.js");
+
+  assert(HOST_DOMAIN === "host", "宿主来源标识应为 host");
+  assert(HOST_EVENT_DECLS.length === 1, "宿主当前只声明 host.ready 一条事件，实际：" + HOST_EVENT_DECLS.length);
+  const readyDecl = HOST_EVENT_DECLS[0];
+  assert(readyDecl.type === HOST_READY_TYPE, "宿主清单里的类型应是 host.ready");
+  assert((readyDecl.mode || "broadcast") === "broadcast", "host.ready 必须是广播");
+  assert(!readyDecl.targets, "广播事件不应声明 targets");
+
+  // 宿主推送同样受声明约束：清单外的类型推不出去。
+  mustThrow(
+    () => queue.push("host.undeclared", {}, HOST_DOMAIN, HOST_EVENT_DECLS),
+    "未声明",
+    "宿主推送未声明的类型",
+  );
+
+  const readyPush = queue.push(
+    HOST_READY_TYPE,
+    { domains: ["wb-addon-tasks"], version: "9.9.9", at: 1 },
+    HOST_DOMAIN,
+    HOST_EVENT_DECLS,
+  );
+  const readyRow = row("SELECT source, mode, status FROM host_event WHERE id = ?", readyPush.id);
+  assert(readyRow.source === "host" && readyRow.mode === "broadcast", "host.ready 应记 source=host / mode=broadcast");
+  // 本用例里已有通配订阅（*），所以 host.ready 会被它收走；无订阅时直接 done
+  // 的行为由脚本末尾的独立库验证（test-event-queue-page.mjs 的探针也不订阅它）。
+  assert(["queued", "done"].includes(readyRow.status), "host.ready 的状态应为 queued 或 done，实际 " + readyRow.status);
+  const readyDeliveryCount = row("SELECT COUNT(*) AS n FROM host_event_delivery WHERE event_id = ?", readyPush.id).n;
+  assert(readyDeliveryCount === readyPush.deliveries, "投递行数应与 push 返回值一致");
+  const hostDescribed = queue.describe(HOST_DOMAIN, { publishes: HOST_EVENT_DECLS });
+  assert(hostDescribed.publishes.length === 1 && hostDescribed.publishes[0].sent === 1, "宿主清单的实发次数应为 1");
+  assert(hostDescribed.publishes[0].mode === "broadcast", "宿主清单应回传广播语义");
+  for (const decl of HOST_EVENT_DECLS) {
+    const hit = hostDescribed.publishes.find((p) => p.type === decl.type);
+    assert(hit && hit.sent >= 1, "清单里的类型必须真的发过：" + decl.type);
+  }
+
+  // 假定时器：按到期时间执行，便于把「静默窗口 / 异步 setup / 兜底窗口」的时序完整断言出来。
+  function fakeClock() {
+    let seq = 0;
+    let nextId = 1;
+    const jobs = new Map();
+    return {
+      get now() {
+        return seq;
+      },
+      pending: () => jobs.size,
+      setTimer(fn, ms) {
+        const id = nextId++;
+        jobs.set(id, { at: seq + Math.max(0, ms), fn, id });
+        return id;
+      },
+      clearTimer(id) {
+        jobs.delete(id);
+      },
+      advance(ms) {
+        const target = seq + ms;
+        for (;;) {
+          let pick = null;
+          for (const job of jobs.values()) {
+            if (job.at <= target && (!pick || job.at < pick.at || (job.at === pick.at && job.id < pick.id))) pick = job;
+          }
+          if (!pick) break;
+          jobs.delete(pick.id);
+          seq = pick.at;
+          pick.fn();
+        }
+        seq = target;
+      },
+    };
+  }
+
+  function makeReady(clock, opts = {}) {
+    const published = [];
+    const ready = createHostReady({
+      domainIds: () => opts.domains || [],
+      version: "9.9.9",
+      publish: (payload) => published.push(payload),
+      quietMs: opts.quietMs,
+      fallbackMs: opts.fallbackMs,
+      now: () => clock.now,
+      setTimer: (fn, ms) => clock.setTimer(fn, ms),
+      clearTimer: (id) => clock.clearTimer(id),
+    });
+    return { ready, published };
+  }
+
+  // 1) 没有任何业务域：静默窗口到点就发，载荷是空集合。
+  {
+    const clock = fakeClock();
+    const { published } = makeReady(clock, { quietMs: 100, fallbackMs: 300 });
+    clock.advance(99);
+    assert(published.length === 0, "静默窗口内不应提前发");
+    clock.advance(2);
+    assert(published.length === 1, "静默窗口到点应发一次");
+    assert(published[0].domains.length === 0 && published[0].version === "9.9.9", "载荷应带域集合与版本");
+    assert(published[0].at === 100, "载荷时间应取发出时刻，实际：" + published[0].at);
+    clock.advance(1000);
+    assert(published.length === 1, "就绪事件一个进程只能发一次");
+  }
+
+  // 2) 连续注册：每次 touch 都把窗口往后推，最后一批注册完才算静默。
+  {
+    const clock = fakeClock();
+    const { ready, published } = makeReady(clock, { quietMs: 100, fallbackMs: 1000, domains: ["a"] });
+    clock.advance(80);
+    ready.touch();
+    clock.advance(80);
+    ready.touch();
+    clock.advance(80);
+    assert(published.length === 0, "注册静默期内不应发");
+    clock.advance(30);
+    assert(published.length === 1, "静默期结束应发");
+  }
+
+  // 3) 异步 setup：只要还没落定就继续等，落定后再走完静默窗口。
+  {
+    const clock = fakeClock();
+    const { ready, published } = makeReady(clock, { quietMs: 100, fallbackMs: 500, domains: ["a"] });
+    ready.setupStarted();
+    ready.touch();
+    clock.advance(200);
+    assert(published.length === 0, "setup 未落定不应发就绪");
+    ready.setupSettled();
+    clock.advance(99);
+    assert(published.length === 0, "setup 落定后仍要走完静默窗口");
+    clock.advance(2);
+    assert(published.length === 1, "setup 落定且静默后应发");
+  }
+
+  // 4) 兜底窗口：setup 永远不结束也不能把就绪无限期拖住。
+  {
+    const clock = fakeClock();
+    const { ready, published } = makeReady(clock, { quietMs: 100, fallbackMs: 300, domains: ["a"] });
+    ready.setupStarted();
+    clock.advance(299);
+    assert(published.length === 0, "兜底窗口前不应发");
+    clock.advance(2);
+    assert(published.length === 1, "兜底窗口到点必须发");
+    ready.setupSettled();
+    clock.advance(1000);
+    assert(published.length === 1, "兜底发出后不再重复");
+  }
+
+  // 5) 停止后不再发（宿主卸载 / 测试收尾）。
+  {
+    const clock = fakeClock();
+    const { ready, published } = makeReady(clock, { quietMs: 50, fallbackMs: 100 });
+    ready.stop();
+    clock.advance(1000);
+    assert(published.length === 0, "停止后不应再发");
+    ready.touch();
+    clock.advance(1000);
+    assert(published.length === 0, "停止后 touch 也不应重新计时");
+  }
+
   console.log("EVENT QUEUE TEST PASS", {
     calls: calls.length,
     stats,

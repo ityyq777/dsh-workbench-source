@@ -51,6 +51,22 @@ try {
   const message = await import("../packages/addons/message/lib/index.js");
   message.apply({ workbench: host, effect: fakeCtx.effect });
 
+  // 邮件域的最小替身：只声明「同步完成」这一条发布事件。
+  // 宿主推送现在也按声明校验（host.ready 同理），所以这里不能再拿 host.events.push
+  // 冒充插件发布，得走真实的域声明 + api.events.push。
+  let mailApi = null;
+  host.registerDomain({
+    id: "wb-addon-mail",
+    title: "邮件（事件探针）",
+    version: "0.0.0-test",
+    tables: [],
+    events: { publishes: [{ type: "mail.messages-synced", description: "邮件同步完成" }] },
+    setup(api) {
+      mailApi = api;
+    },
+  });
+  if (!mailApi) throw new Error("邮件替身域未完成 setup");
+
   // 1. 消费 action 存在且只允许插件来源。
   const domains = host.listDomains();
   const messageDomain = domains.find((d) => d.id === "wb-addon-message");
@@ -80,7 +96,7 @@ try {
       { subject: "上一封", fromName: "某人", fromAddr: "a@b.test", uid: 9000 },
     ],
   };
-  host.events.push("mail.messages-synced", payload);
+  mailApi.events.push("mail.messages-synced", payload);
   const created = await waitFor(async () => {
     const listed = await host.invoke("message.list", { source: "mail", text: "新邮件" }, "agent");
     return listed.result.records[0] || null;
@@ -91,12 +107,12 @@ try {
   assert(created.body.includes("我的网易邮箱"), "正文带发件人，实际：" + created.body);
 
   // 3. 同一批新信幂等；uid 变了才新增。
-  host.events.push("mail.messages-synced", payload);
+  mailApi.events.push("mail.messages-synced", payload);
   await sleep(150);
   const again = await host.invoke("message.list", { source: "mail" }, "agent");
   assert(again.result.records.length === 1, "同一 latestUid 不应重复提醒，实际 " + again.result.records.length + " 条");
 
-  host.events.push("mail.messages-synced", Object.assign({}, payload, { latestUid: 9002, messages: [{ subject: "新的一封", fromName: "某人", uid: 9002 }] }));
+  mailApi.events.push("mail.messages-synced", Object.assign({}, payload, { latestUid: 9002, messages: [{ subject: "新的一封", fromName: "某人", uid: 9002 }] }));
   const second = await waitFor(async () => {
     const listed = await host.invoke("message.list", { source: "mail" }, "agent");
     return listed.result.records.length >= 2 ? listed.result.records : null;

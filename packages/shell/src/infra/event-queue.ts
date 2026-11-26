@@ -215,10 +215,10 @@ export function createEventQueue(options: EventQueueOptions) {
   ): { id: string; deliveries: number } {
     const name = String(type ?? "").trim();
     if (!TYPE_RE.test(name)) throw new Error("非法事件类型（小写字母开头，允许数字/._-，最长 80）：" + name);
-    // 发布授权：宿主自己不受限，业务域必须先在 DomainDef.events.publishes 里声明。
+    // 发布授权：业务域必须先声明；宿主调用方显式传入清单（HOST_EVENT_DECLS）时同样按清单校验。
     const from = String(source || "host");
     const decl = (publishes || []).find((item) => item && item.type === name);
-    if (from !== "host" && !decl) {
+    if (!decl && (from !== "host" || Array.isArray(publishes))) {
       throw new Error(
         "事件未声明，不允许发布：" + name + "（先在 " + from + " 的 DomainDef.events.publishes 里声明）",
       );

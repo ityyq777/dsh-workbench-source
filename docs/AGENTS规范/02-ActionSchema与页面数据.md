@@ -75,7 +75,8 @@ pnpm test:native && pnpm test:tags && pnpm test:sites
 不是展示文案。
 
 - `events.publishes` 里列出的类型才允许 `api.events.push`，否则抛错「事件未声明，不允许发布」；
-  宿主自己的 `host.events.push` 不受限。
+  宿主自己的 `host.events.push` 会带上 `HOST_EVENT_DECLS`，因此也只能发清单内的类型
+  （不传清单的内部/测试调用才免校验）。宿主唯一自带的事件是 `host.ready`。
 - `events.subscriptions` 里列出的类型才允许 `api.events.subscribe`（连 `*` 也要显式声明），
   否则抛错「事件未声明，不允许订阅」。声明了却没订阅是允许的（条件分支），宿主页面会标
   「声明但未登记」。

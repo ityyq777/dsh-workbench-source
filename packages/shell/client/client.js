@@ -689,7 +689,7 @@ var require_locale2 = __commonJS({
         tab_config: "\u914D\u7F6E",
         config_desc: "\u6309\u65B9\u6848\u7BA1\u7406\u5907\u4EFD\u504F\u597D\u3002\u5BA1\u8BA1\u8BBE\u7F6E\u5BF9\u672C\u673A\u6240\u6709\u65B9\u6848\u751F\u6548\u3002",
         tab_queue: "\u4E8B\u4EF6\u961F\u5217",
-        queue_desc: "\u5BBF\u4E3B\u4E8B\u4EF6\u961F\u5217\u7684\u8FD0\u884C\u89C6\u56FE\uFF1A\u5404\u63D2\u4EF6\u58F0\u660E\u4F1A\u53D1\u5E03/\u76D1\u542C\u54EA\u4E9B\u4E8B\u4EF6\u3001\u4E8B\u4EF6\u4E0E\u6309\u8BA2\u9605\u62C6\u51FA\u7684\u6295\u9012\uFF1B\u5931\u8D25\u6295\u9012\u53EF\u91CD\u6295\uFF0C\u5386\u53F2\u4E8B\u4EF6\u53EF\u6E05\u7406",
+        queue_desc: "\u5BBF\u4E3B\u4E8B\u4EF6\u961F\u5217\u7684\u8FD0\u884C\u89C6\u56FE\uFF1A\u5BBF\u4E3B\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u4F1A\u53D1\u5E03/\u76D1\u542C\u54EA\u4E9B\u4E8B\u4EF6\u3001\u4E8B\u4EF6\u4E0E\u6309\u8BA2\u9605\u62C6\u51FA\u7684\u6295\u9012\uFF1B\u5931\u8D25\u6295\u9012\u53EF\u91CD\u6295\uFF0C\u5386\u53F2\u4E8B\u4EF6\u53EF\u6E05\u7406",
         queue_queued: "\u6392\u961F",
         queue_dead: "\u6B7B\u4FE1",
         queue_pending: "\u5F85\u6295\u9012",
@@ -709,6 +709,7 @@ var require_locale2 = __commonJS({
         queue_no_publish: "\u4E0D\u53D1\u5E03\u4E8B\u4EF6",
         queue_no_listen: "\u4E0D\u76D1\u542C\u4E8B\u4EF6",
         queue_domain_error: "\u521D\u59CB\u5316\u5931\u8D25",
+        queue_domain_host: "\u5BBF\u4E3B\u81EA\u5E26",
         queue_tab_events: "\u4E8B\u4EF6",
         queue_tab_deliveries: "\u6295\u9012",
         queue_tab_subscriptions: "\u8BA2\u9605",
@@ -745,7 +746,7 @@ var require_locale2 = __commonJS({
         queue_no_types: "\u8FD8\u6CA1\u6709\u4EFB\u4F55\u4E8B\u4EF6\u7C7B\u578B",
         queue_total_events: "\u5171 {n} \u6761",
         queue_empty_hint: "\u4E8B\u4EF6\u88AB\u63A8\u5165\u540E\u4F1A\u7ACB\u523B\u51FA\u73B0\u5728\u8FD9\u91CC",
-        queue_empty_domains: "\u6CA1\u6709\u5DF2\u6CE8\u518C\u7684\u63D2\u4EF6\u57DF",
+        queue_empty_domains: "\u8FD8\u6CA1\u6709\u4E1A\u52A1\u63D2\u4EF6\u6CE8\u518C",
         queue_empty_events: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u4E8B\u4EF6",
         queue_empty_deliveries: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u6295\u9012",
         queue_empty_subs: "\u8FD8\u6CA1\u6709\u63D2\u4EF6\u767B\u8BB0\u8BA2\u9605",
@@ -1086,7 +1087,7 @@ var require_locale2 = __commonJS({
         tab_config: "Settings",
         config_desc: "Manage backup preferences in schemes. Audit settings apply to every scheme on this device.",
         tab_queue: "Event queue",
-        queue_desc: "Runtime view of the host event queue: which events each plugin declares to publish or listen to, plus events and per-subscription deliveries; failed deliveries can be replayed and finished events cleaned up",
+        queue_desc: "Runtime view of the host event queue: which events the host and each plugin declare to publish or listen to, plus events and per-subscription deliveries; failed deliveries can be replayed and finished events cleaned up",
         queue_queued: "Queued",
         queue_dead: "Dead",
         queue_pending: "Pending",
@@ -1106,6 +1107,7 @@ var require_locale2 = __commonJS({
         queue_no_publish: "Publishes nothing",
         queue_no_listen: "Listens to nothing",
         queue_domain_error: "setup failed",
+        queue_domain_host: "Built-in",
         queue_tab_events: "Events",
         queue_tab_deliveries: "Deliveries",
         queue_tab_subscriptions: "Subscriptions",
@@ -1142,7 +1144,7 @@ var require_locale2 = __commonJS({
         queue_no_types: "No event types yet",
         queue_total_events: "{n} total",
         queue_empty_hint: "Events show up here the moment they are pushed",
-        queue_empty_domains: "No plugin domain registered",
+        queue_empty_domains: "No plugin domain registered yet",
         queue_empty_events: "No events for this filter",
         queue_empty_deliveries: "No deliveries for this filter",
         queue_empty_subs: "No plugin subscribed yet",
@@ -3072,6 +3074,8 @@ var require_styles3 = __commonJS({
       ".wbq-domain.has-error{border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
       ".wbq-domain-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
       ".wbq-domain-title{font-size:13px}",
+      ".wbq-domain.is-host{border-color:color-mix(in oklab,var(--wb-accent) 24%,var(--wb-line))}",
+      ".wbq-domain-host{align-self:flex-start;padding:1px 7px;border-radius:999px;border:1px solid color-mix(in oklab,var(--wb-accent) 32%,var(--wb-line));background:color-mix(in oklab,var(--wb-accent) 10%,transparent);font-size:10.5px;font-weight:600;color:color-mix(in oklab,var(--wb-accent) 82%,currentColor)}",
       ".wbq-domain-id{font-size:11px;color:var(--wb-muted)}",
       ".wbq-domain-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}",
       ".wbq-domain-label{flex:none;width:44px;font-size:11.5px;font-weight:600;color:var(--wb-muted);padding-top:3px}",
@@ -6731,8 +6735,8 @@ var require_event_queue_page = __commonJS({
         jsx2.jsx("tbody", { children: rows })
       ] }) });
     }
-    function emptyState(jsx2, t, hint) {
-      return jsx2.jsxs("div", { className: "wbq-empty", children: [
+    function emptyState(jsx2, t, hint, key) {
+      return jsx2.jsxs("div", { key, className: "wbq-empty", children: [
         jsx2.jsx("span", { className: "wbq-empty-mark", "aria-hidden": "true" }),
         jsx2.jsx("b", { children: t("queue_empty") }),
         jsx2.jsx("span", { className: "wbq-empty-hint", children: hint || t("queue_empty_hint") })
@@ -6954,15 +6958,20 @@ var require_event_queue_page = __commonJS({
       var showing = active.state.loading && !rows.length;
       if (tab === "domains") {
         var list = active.state.data && active.state.data.domains || [];
+        var bizCount = list.filter(function(d) {
+          return !d.host;
+        }).length;
         if (showing) body.push(loadingRows(jsx2, t, 2));
-        else body.push(list.length ? jsx2.jsx("div", { className: "wbq-domains", children: list.map(function(d) {
+        else if (!list.length) body.push(emptyState(jsx2, t, t("queue_empty_domains")));
+        else body.push(jsx2.jsx("div", { className: "wbq-domains", children: list.map(function(d) {
           var pub = d.publishes || [];
           var recv = d.receives || [];
           var lis = d.listens || [];
-          return jsx2.jsxs("article", { key: d.domain, className: "wbq-domain" + (d.error ? " has-error" : ""), children: [
+          return jsx2.jsxs("article", { key: d.domain, className: "wbq-domain" + (d.error ? " has-error" : "") + (d.host ? " is-host" : ""), children: [
             jsx2.jsxs("header", { className: "wbq-domain-head", children: [
               jsx2.jsx("b", { className: "wbq-domain-title", children: d.title }),
               jsx2.jsx("code", { className: "wbq-domain-id", children: d.domain }),
+              d.host ? jsx2.jsx("span", { className: "wbq-domain-host", children: t("queue_domain_host") }) : null,
               d.error ? jsx2.jsx("span", { className: "wbq-badge s-dead", children: t("queue_domain_error") }) : null
             ] }),
             jsx2.jsxs("div", { className: "wbq-domain-row", children: [
@@ -6995,7 +7004,7 @@ var require_event_queue_page = __commonJS({
               }) }) : jsx2.jsx("span", { className: "wbq-hint", children: t("queue_no_listen") })
             ] })
           ] }, d.domain);
-        }) }) : emptyState(jsx2, t, t("queue_empty_domains")));
+        }).concat(bizCount ? [] : [emptyState(jsx2, t, t("queue_empty_domains"), "domain-empty")]) }));
       } else if (tab === "subscriptions") {
         if (showing) body.push(loadingRows(jsx2, t, 4));
         else body.push(rows.length ? tableWrap(jsx2, [

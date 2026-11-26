@@ -471,6 +471,8 @@ var CSS = [
   ".wbq-domain.has-error{border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
   ".wbq-domain-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
   ".wbq-domain-title{font-size:13px}",
+  ".wbq-domain.is-host{border-color:color-mix(in oklab,var(--wb-accent) 24%,var(--wb-line))}",
+  ".wbq-domain-host{align-self:flex-start;padding:1px 7px;border-radius:999px;border:1px solid color-mix(in oklab,var(--wb-accent) 32%,var(--wb-line));background:color-mix(in oklab,var(--wb-accent) 10%,transparent);font-size:10.5px;font-weight:600;color:color-mix(in oklab,var(--wb-accent) 82%,currentColor)}",
   ".wbq-domain-id{font-size:11px;color:var(--wb-muted)}",
   ".wbq-domain-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}",
   ".wbq-domain-label{flex:none;width:44px;font-size:11.5px;font-weight:600;color:var(--wb-muted);padding-top:3px}",

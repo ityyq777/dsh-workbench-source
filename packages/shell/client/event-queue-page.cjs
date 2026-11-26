@@ -161,8 +161,8 @@ function tableWrap(jsx, head, rows) {
   ] }) });
 }
 
-function emptyState(jsx, t, hint) {
-  return jsx.jsxs("div", { className: "wbq-empty", children: [
+function emptyState(jsx, t, hint, key) {
+  return jsx.jsxs("div", { key: key, className: "wbq-empty", children: [
     jsx.jsx("span", { className: "wbq-empty-mark", "aria-hidden": "true" }),
     jsx.jsx("b", { children: t("queue_empty") }),
     jsx.jsx("span", { className: "wbq-empty-hint", children: hint || t("queue_empty_hint") }),
@@ -417,16 +417,19 @@ function queuePage(deps) {
 
   if (tab === "domains") {
     var list = (active.state.data && active.state.data.domains) || [];
+    // 宿主卡片由后端固定置顶；没有业务插件时只留下宿主卡片 + 一句空态说明。
+    var bizCount = list.filter(function (d) { return !d.host; }).length;
     if (showing) body.push(loadingRows(jsx, t, 2));
-    else body.push(list.length
-      ? jsx.jsx("div", { className: "wbq-domains", children: list.map(function (d) {
+    else if (!list.length) body.push(emptyState(jsx, t, t("queue_empty_domains")));
+    else body.push(jsx.jsx("div", { className: "wbq-domains", children: list.map(function (d) {
           var pub = d.publishes || [];
           var recv = d.receives || [];
           var lis = d.listens || [];
-          return jsx.jsxs("article", { key: d.domain, className: "wbq-domain" + (d.error ? " has-error" : ""), children: [
+          return jsx.jsxs("article", { key: d.domain, className: "wbq-domain" + (d.error ? " has-error" : "") + (d.host ? " is-host" : ""), children: [
             jsx.jsxs("header", { className: "wbq-domain-head", children: [
               jsx.jsx("b", { className: "wbq-domain-title", children: d.title }),
               jsx.jsx("code", { className: "wbq-domain-id", children: d.domain }),
+              d.host ? jsx.jsx("span", { className: "wbq-domain-host", children: t("queue_domain_host") }) : null,
               d.error ? jsx.jsx("span", { className: "wbq-badge s-dead", children: t("queue_domain_error") }) : null,
             ] }),
             jsx.jsxs("div", { className: "wbq-domain-row", children: [
@@ -467,8 +470,7 @@ function queuePage(deps) {
                 : jsx.jsx("span", { className: "wbq-hint", children: t("queue_no_listen") }),
             ] }),
           ] }, d.domain);
-        }) })
-      : emptyState(jsx, t, t("queue_empty_domains")));
+        }).concat(bizCount ? [] : [emptyState(jsx, t, t("queue_empty_domains"), "domain-empty")]) }));
   } else if (tab === "subscriptions") {
     if (showing) body.push(loadingRows(jsx, t, 4));
     else body.push(rows.length

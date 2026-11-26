@@ -12,6 +12,9 @@ import { DatabaseSync } from "node:sqlite";
 
 const home = mkdtempSync(join(tmpdir(), "wb-queue-page-"));
 process.env.WB_HOME = home;
+// 就绪窗口压到几百毫秒：既能真实跑一次「系统就绪」广播，又不会拖慢本测试。
+process.env.WB_HOST_READY_QUIET_MS = "300";
+process.env.WB_HOST_READY_FALLBACK_MS = "1200";
 const cleanups = [];
 let host = null;
 
@@ -35,7 +38,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitFor(fn, message, timeoutMs) {
   const deadline = Date.now() + (timeoutMs || 3000);
   for (;;) {
-    if (await fn()) return;
+    const hit = await fn();
+    if (hit) return hit;
     if (Date.now() > deadline) throw new Error("等待超时：" + message);
     await sleep(20);
   }
@@ -55,7 +59,12 @@ try {
     tables: [],
     views: [],
     events: {
-      publishes: [{ type: "probe.ping", description: "探针自己发的节拍" }],
+      // probe.tick 既是自己发的节拍，也订阅别人的同类事件：两种身份可以同时存在。
+      publishes: [
+        { type: "probe.ping", description: "探针自己发的节拍" },
+        { type: "probe.tick", description: "探针发出的节拍" },
+        { type: "probe.orphan", description: "没有订阅方的事件" },
+      ],
       subscriptions: [{ type: "probe.tick", description: "宿主推的节拍" }],
     },
     setup(api) {
@@ -80,22 +89,38 @@ try {
     assert(emptyOverview.deliveries[key] === 0, "空队列时投递 " + key + " 应为 0，实际 " + JSON.stringify(emptyOverview.deliveries));
   }
 
+  // 0.1 系统就绪：宿主在所有域注册完、静默窗口结束后广播一次 host.ready。
+  // 一个进程只能有一条；没人订阅，所以直接 done 且不产生投递。
+  const readyList = await waitFor(async () => {
+    const r = (await host.invoke("wb.eventList", { type: "host.ready" })).result;
+    return r.total >= 1 ? r : null;
+  }, "宿主应在静默窗口后广播 host.ready");
+  assert(readyList.total === 1, "host.ready 只能有一条，实际 " + readyList.total);
+  const readyRow = readyList.items[0];
+  assert(readyRow.source === "host", "host.ready 的推送方应为 host");
+  assert(readyRow.mode === "broadcast", "host.ready 的投递方式应为 broadcast");
+  assert(readyRow.status === "done", "无人订阅的 host.ready 应直接 done");
+  const readyPayload = JSON.parse(readyRow.payload);
+  assert(Array.isArray(readyPayload.domains) && readyPayload.domains.includes("wb-addon-queue-probe"), "载荷应列出已注册域");
+  assert(typeof readyPayload.version === "string" && readyPayload.version.length > 0, "载荷应带宿主版本");
+  assert(typeof readyPayload.at === "number", "载荷应带发出时间");
+
   // 1. 推两条：一条被消费，一条无订阅者直接 done。
-  host.events.push("probe.tick", { n: 1 });
-  host.events.push("probe.orphan", { n: 2 });
+  probeApi.events.push("probe.tick", { n: 1 });
+  probeApi.events.push("probe.orphan", { n: 2 });
   await waitFor(async () => {
     const r = (await host.invoke("wb.eventOverview", {})).result;
-    return (r.events.done || 0) >= 2 && (r.deliveries.done || 0) >= 1;
+    return (r.events.done || 0) >= 3 && (r.deliveries.done || 0) >= 1;
   }, "事件与投递应落库");
 
   const overview = (await host.invoke("wb.eventOverview", {})).result;
-  assert(overview.events.done === 2, "两条事件都应为 done，实际 " + JSON.stringify(overview.events));
+  assert(overview.events.done === 3, "host.ready + 两条探针事件都应为 done，实际 " + JSON.stringify(overview.events));
   assert(overview.deliveries.done === 1, "只有订阅者那条产生投递");
   assert(overview.subscriptions >= 1, "应至少有一个订阅");
   assert(overview.types.some((x) => x.type === "probe.tick"), "类型分布应包含 probe.tick");
 
   const list = (await host.invoke("wb.eventList", { pageSize: 20 })).result;
-  assert(list.total === 2 && list.items.length === 2, "事件列表应有 2 条");
+  assert(list.total === 3 && list.items.length === 3, "事件列表应有 3 条（含 host.ready）");
   assert(list.items[0].payload.includes("probe") || list.items[0].payload.startsWith("{"), "payload 应为预览串");
 
   const filtered = (await host.invoke("wb.eventList", { type: "probe.orphan" })).result;
@@ -111,6 +136,21 @@ try {
 
   // 插件授权清单：声明的发布与监听都要露出来，未声明的推送与订阅直接报错。
   const domains = (await host.invoke("wb.eventDomains", {})).result.domains;
+  // 宿主卡片固定置顶，和业务插件同一套三行对账口径。
+  const hostCard = domains[0];
+  assert(hostCard && hostCard.domain === "host" && hostCard.host === true, "插件页签第一条应是宿主卡片");
+  const { HOST_EVENT_DECLS } = await import("../packages/shell/lib/infra/host-events-decl.js");
+  assert(
+    JSON.stringify(hostCard.publishes.map((p) => p.type).sort()) === JSON.stringify(HOST_EVENT_DECLS.map((d) => d.type).sort()),
+    "宿主卡片的发布清单应与 HOST_EVENT_DECLS 完全一致",
+  );
+  for (const decl of HOST_EVENT_DECLS) {
+    const hit = hostCard.publishes.find((p) => p.type === decl.type);
+    assert(hit && hit.sent >= 1, "清单里的类型至少真发过一次：" + decl.type);
+    assert(hit.mode === "broadcast", "host.ready 应标记为广播");
+  }
+  assert(hostCard.receives.length === 0 && hostCard.listens.length === 0, "宿主不收定向事件、也不监听业务事件");
+  assert(hostCard.title === "宿主", "宿主卡片标题应为宿主");
   const probe = domains.find((d) => d.domain === "wb-addon-queue-probe");
   assert(probe, "插件清单应包含探针域");
   assert(probe.publishes.some((p) => p.type === "probe.ping"), "应列出声明的发布事件");
