@@ -81,6 +81,42 @@ try {
     page.find(n => n.props?.className === "wb-back").props.onClick();
     if (![...nodes(renderPage())].some(n => n.props?.className === "wb-hero")) throw new Error("return home failed: " + tab);
   }
+  // 插件页升级风险提示：版本操作区上方必须可见，且「打开数据备份」能直达备份页；
+  // 返回首页后插件页入口仍在（验收里「返回后仍可检查更新和切换版本」）。
+  function entryOf(label) {
+    return [...nodes(renderPage())].find(n => n.type === "button" && [...nodes(n)].some(c => c.props?.children === label));
+  }
+  const addonsEntry = entryOf("tab_addons");
+  if (!addonsEntry) throw new Error("missing home entry: tab_addons");
+  addonsEntry.props.onClick();
+  // 页面主体是函数组件（AddonsBody），浅渲染不会进到它内部，这里按真实 props 调一次。
+  const pageNodes = [...nodes(renderPage())];
+  if (!pageNodes.some(n => n.type === "h2" && n.props.children === "tab_addons")) throw new Error("missing heading: tab_addons");
+  // 页面主体是 .wb-inner 的最后一个子节点（前面是 pageHead），按真实 props 调一次。
+  const inner = pageNodes.find(n => n.props && n.props.className === "wb-inner wb-wide");
+  const bodyEl = inner && [inner.props.children].flat(Infinity).slice(-1)[0];
+  if (!bodyEl || typeof bodyEl.type !== "function") throw new Error("plugin page has no body component");
+  states.length = 0;
+  cursor = 0;
+  const bodyTree = bodyEl.type(bodyEl.props);
+  const risk = [...nodes(bodyTree)].find(n => n.props?.className === "wb-notice warn wb-addons-risk");
+  if (!risk) throw new Error("plugin page missing upgrade risk tip");
+  const backupLink = [...nodes(risk)].find(n => n.type === "button" && n.props?.["data-addons-backup-link"] === "1");
+  if (!backupLink) throw new Error("upgrade risk tip missing backup link");
+  backupLink.props.onClick();
+  const backupPage = [...nodes(renderPage())];
+  if (!backupPage.some(n => n.type === "h2" && n.props.children === "tab_backup")) throw new Error("backup link did not open backup page");
+  backupPage.find(n => n.props?.className === "wb-back").props.onClick();
+  if (!entryOf("tab_addons")) throw new Error("plugin page entry lost after returning from backup");
+  entryOf("tab_addons").props.onClick();
+  const againNodes = [...nodes(renderPage())];
+  const againInner = againNodes.find(n => n.props && n.props.className === "wb-inner wb-wide");
+  const againBody = againInner && [againInner.props.children].flat(Infinity).slice(-1)[0];
+  states.length = 0;
+  cursor = 0;
+  if (!againBody || typeof againBody.type !== "function" || ![...nodes(againBody.type(againBody.props))].some(n => n.props?.className === "wb-notice warn wb-addons-risk")) throw new Error("risk tip lost after re-entering plugin page");
+  againNodes.find(n => n.props?.className === "wb-back").props.onClick();
+
   const host = sandbox.__WB_HOST__;
   if (!host || typeof host.registerAddon !== "function") throw new Error("host bridge missing");
 

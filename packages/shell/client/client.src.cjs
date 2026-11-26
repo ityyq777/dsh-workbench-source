@@ -504,7 +504,11 @@ function WorkbenchPage(props) {
   if (route === "addons") {
     // 宿主页面只持有 POST 通道（api.post），复用 host-pages.cjs 的 hostApi 适配成 api.call。
     var addonsPageMod = require("./addons-page.cjs");
-    return addonsPageMod({ jsx: jsx, React: react, api: HostPages.hostApi(api), t: t, lang: lang, head: pageHead });
+    // openBackup：版本操作区旁的「先备份」入口直达宿主既有「数据备份」页，不另做弹窗或新流程。
+    return addonsPageMod({
+      jsx: jsx, React: react, api: HostPages.hostApi(api), t: t, lang: lang, head: pageHead,
+      openBackup: function () { go("backup"); },
+    });
   }
   if (route === "data") {
     return HostPages.dataPage({ jsx: jsx, api: api, lang: lang, t: t, head: pageHead });

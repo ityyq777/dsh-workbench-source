@@ -173,6 +173,19 @@ module.exports = function addonsPage(deps) {
     var supported = !!(snap.data && snap.data.supported);
     var updatable = list.filter(function (row) { return row.update && supported && !row.local; }).length;
 
+    // 升级风险提示：版本更新可能改变业务数据结构，旧数据在新流程里未必兼容。
+    // 放在版本操作区上方，给一句能照做的动作（先去数据备份导出模块）并直达既有备份页。
+    var risk = jsx.jsxs("div", { className: "wb-notice warn wb-addons-risk", "data-addons-risk": "1", children: [
+      jsx.jsx("span", { className: "wb-addons-risk-text", children: t("plugins_upgrade_risk") }),
+      deps.openBackup ? jsx.jsx("button", {
+        type: "button",
+        className: "wb-link",
+        "data-addons-backup-link": "1",
+        onClick: deps.openBackup,
+        children: t("plugins_backup_link"),
+      }) : null,
+    ] });
+
     var bar = jsx.jsxs("div", { className: "wb-addons-bar", children: [
       jsx.jsxs("div", { className: "wb-addons-stats", children: [
         jsx.jsxs("span", { className: "wb-addons-stat", children: [jsx.jsx("b", { children: String(list.length) }), t("plugins_stat_total")] }),
@@ -276,6 +289,7 @@ module.exports = function addonsPage(deps) {
 
     return jsx.jsxs("div", { className: "wb-addons", children: [
       supported ? null : jsx.jsx(Notice, { h: jsx.jsx, kind: "warn", text: (snap.data && snap.data.note) || t("plugins_manual") }),
+      risk,
       bar,
       notice.text ? jsx.jsxs("div", {
         className: "wb-notice " + (notice.kind === "ok" ? "ok" : notice.kind === "warn" ? "warn" : notice.kind === "error" ? "error" : "info"),

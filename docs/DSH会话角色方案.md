@@ -27,6 +27,14 @@
 
 输入区通过 `conversation.input.left` 接入。宿主从运行时确定会话及轮次，注入当前角色的规则文本；动作仍受 agent 来源开关与动作自身 `origins` 约束，角色不参与。原有 DSH 工具继续由 DSH 管理。[工作台架构指南](ARCHITECTURE.md)
 
+## 宿主自己声明的内置角色
+
+宿主也能声明角色，定义在 [`packages/shell/src/session/host-roles.ts`](../packages/shell/src/session/host-roles.ts)，id 用宿主域名段 `wb-shell`，例如 `wb-shell/data-migrator`。它在角色目录里与插件角色完全同形——同样只读（可复制为用户角色）、同样按会话选择、同样只注入 `instructions`，界面上不区分来源；区别只是由宿主启动时并入目录，不随任何插件装卸，改 `version` 才会让旧选择失效。
+
+| 角色 | 对话与业务产出 |
+| --- | --- |
+| 数据迁移员 | 自己解压读取用户提供的旧备份（manifest 与各模块 JSON），按模块自报的 `schemaVersion` 与当前模块的导入实现判断兼容性，先给出逐模块的迁移预览（来源版本 → 目标版本、涉及的表与行数、转换规则、跳过项、无法迁移的原因），用户确认后才走目标插件现有的导入流程；保留原始备份，回执给出 imported / skipped / failed 明细。版本未知或备份版本更高时明确标注，不假定兼容。 |
+
 ## 任务插件
 
 | 角色 | 对话与业务产出 |

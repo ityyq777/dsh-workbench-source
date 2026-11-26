@@ -38,6 +38,26 @@ try {
   const [builtin] = (await http("GET", "role-catalog")).roles;
   assert.equal(builtin.source,"plugin");
   for (const op of ["update", "delete"]) assert.equal((await catalog({op,id:builtin.id})).status,400);
+  // 宿主内置角色：由宿主随版本提供，不属于任何插件域，同样只读可复制。
+  const hostRoles = (await http("GET","role-catalog")).roles.filter(role => role.domain === "wb-shell");
+  const migrator = hostRoles.find(role => role.id === "wb-shell/data-migrator");
+  assert.ok(migrator, "角色目录应包含宿主内置的数据迁移员");
+  assert.equal(migrator.source,"plugin", "宿主内置角色与插件角色同形，不单列来源");
+  assert.match(migrator.name,/数据迁移员/);
+  assert.match(migrator.instructions,/迁移预览/);
+  for (const op of ["update","delete"]) {
+    const res = await catalog({op,id:migrator.id});
+    assert.equal(res.status,400);
+    assert.match(res.error,/内置角色只读/);
+  }
+  const hostCopy = (await catalog({op:"copy",id:migrator.id})).role;
+  assert.equal(hostCopy.source,"user");
+  assert.match(hostCopy.name,/数据迁移员/);
+  assert.equal((await http("POST","session-role",{sessionId:"host",roleId:migrator.id})).unavailable,false);
+  const hostAgent = {session:{id:"host"}};
+  assert.match(section.text({agent:hostAgent}),/数据迁移员/);
+  assert.match(section.text({agent:hostAgent}),/schemaVersion/);
+  await http("POST","session-role",{sessionId:"host",roleId:null});
   const clone = (await catalog({op:"copy",id:builtin.id})).role;
   assert.equal(clone.source,"user");
   assert.deepEqual(clone.actions,builtin.actions);
@@ -101,5 +121,5 @@ try {
   assert.equal((await http("GET","session-role?sessionId=main")).unavailable,true);
   // 插件卸掉后角色失效要用户重选，这条拦截仍然保留。
   assert.match(await invoke("Workbench","example.read"),/ACTION_ROLE_STALE/);
-  console.log("通过：旧入口退役、目录、轮次隔离、动作不再按角色名单拦截、计划模式只读、命令单次角色与卸载失效");
+  console.log("通过：旧入口退役、目录、宿主内置角色只读可复制、轮次隔离、动作不再按角色名单拦截、计划模式只读、命令单次角色与卸载失效");
 } finally { for (const dispose of cleanups.reverse()) dispose(); rmSync(dir,{recursive:true,force:true}); }

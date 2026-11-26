@@ -22,7 +22,12 @@ const userRole = {
   id: "user:1", source: "user", domain: "user", version: "v1",
   name: "归档员", description: "整理条目", instructions: "- 只做归档", actions: ["tasks.list"],
 };
-let roles = [pluginRole, userRole];
+// 宿主自己声明的内置角色：与插件角色同形，只是域名是宿主的 wb-shell。
+const hostRole = {
+  id: "wb-shell/data-migrator", source: "plugin", domain: "wb-shell", version: "1.0.0",
+  name: "数据迁移员", description: "读取旧备份并给出迁移预览", instructions: "- 先出预览再应用", actions: ["tasks.list"],
+};
+let roles = [pluginRole, hostRole, userRole];
 const ops = [];
 const api = {
   get: async (path) => { assert.equal(path, "/role-catalog"); return { ok: true, roles }; },
@@ -67,7 +72,7 @@ const bodyText = () => textOf(tree().find((node) => hasClass(node, "wbr-split"))
 await settle();
 tree();
 await settle();
-assert.equal(rows().length, 2);
+assert.equal(rows().length, 3);
 assert.equal(buttons("编辑").length, 0, "未选中角色时不出现编辑按钮");
 
 // 关键字与来源筛选
@@ -81,7 +86,23 @@ assert.equal(rows().length, 1);
 assert.ok(textOf(rows()[0]).includes("归档员"));
 setField("source", "");
 tree();
-assert.equal(rows().length, 2);
+assert.equal(rows().length, 3);
+
+// 宿主内置角色：与插件角色同形（来源标「插件」、域按 wb-shell 筛），详情只读
+setField("source", "plugin");
+tree();
+assert.equal(rows().length, 2, "宿主内置角色和插件角色一起出现在同一来源下");
+assert.ok(rows().some((node) => textOf(node).includes("数据迁移员")));
+setField("source", "");
+setField("domain", "wb-shell");
+tree();
+assert.equal(rows().length, 1, "宿主内置角色的域是 wb-shell");
+setField("domain", "");
+tree();
+await rows().find((node) => textOf(node).includes("数据迁移员")).props.onClick();
+tree();
+assert.equal(buttons("编辑").length, 0, "宿主角色只读");
+assert.ok(buttons("复制为新角色").length === 1, "宿主角色可复制为用户角色");
 
 // 选中插件角色：指令按 markdown 渲染，且详情里不再列动作
 await rows()[0].props.onClick();

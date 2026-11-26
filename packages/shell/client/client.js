@@ -682,6 +682,8 @@ var require_locale2 = __commonJS({
         plugins_copied: "\u5DF2\u590D\u5236",
         plugins_copy_failed: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u547D\u4EE4",
         plugins_failed: "\u64CD\u4F5C\u6CA1\u6709\u6210\u529F",
+        plugins_upgrade_risk: "\u5347\u7EA7\u6216\u5207\u6362\u7248\u672C\u53EF\u80FD\u6539\u53D8\u63D2\u4EF6\u7684\u6570\u636E\u7ED3\u6784\uFF0C\u65E7\u6570\u636E\u5728\u65B0\u7248\u91CC\u672A\u5FC5\u517C\u5BB9\u3002\u8BF7\u5148\u5728\u300C\u6570\u636E\u5907\u4EFD\u300D\u5BFC\u51FA\u6D89\u53CA\u7684\u6A21\u5757\uFF0C\u518D\u66F4\u65B0\u6216\u5207\u6362\u7248\u672C\u3002",
+        plugins_backup_link: "\u6253\u5F00\u6570\u636E\u5907\u4EFD",
         tab_data: "\u6570\u636E",
         data_desc: "\u53EA\u8BFB\u6D4F\u89C8\u58F0\u660E\u8FC7\u7684\u8868\uFF1A\u5BBF\u4E3B\u5E73\u53F0\u8868\uFF08meta\u3001\u540C\u6B65\u65E5\u5FD7/\u6B7B\u4FE1/\u6C34\u4F4D\u3001\u914D\u7F6E\u3001\u5BA1\u8BA1\u3001\u4E8B\u4EF6\u961F\u5217\u3001\u81EA\u52A8\u5316\uFF09\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u7684\u4E1A\u52A1\u8868\uFF0C\u6309\u57DF\u5206\u7EC4\u3001\u53EF\u641C\u8868\u540D\u3001\u53EF\u5206\u9875",
         tab_config: "\u914D\u7F6E",
@@ -1094,6 +1096,8 @@ var require_locale2 = __commonJS({
         plugins_copied: "Copied",
         plugins_copy_failed: "Copy failed; select the command manually",
         plugins_failed: "The operation did not succeed",
+        plugins_upgrade_risk: "Updating or switching versions can change a plugin's data shape, and older data may not work with the new version. Export the affected modules from Data backup before updating or switching.",
+        plugins_backup_link: "Open data backup",
         tab_data: "Data",
         data_desc: "Read-only browsing of declared tables: host platform tables (meta, sync log/dead letters/state, config, audit, event queue, automations) plus tables declared by plugins, grouped by domain, searchable and paged",
         tab_config: "Settings",
@@ -3157,7 +3161,10 @@ var require_styles3 = __commonJS({
       ".wb-addons-vsel:focus{border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 14%,transparent)}",
       ".wb-addons-cmd{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;border:1px solid var(--wb-line);background:var(--wb-card);font-family:var(--wb-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11.5px;white-space:pre-wrap;word-break:break-all;user-select:all}",
       ".wb-addons-col-actions .wb-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}",
-      ".wb-addons-error{display:flex;flex-direction:column;gap:8px;align-items:flex-start}"
+      ".wb-addons-error{display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
+      ".wb-addons-risk{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}",
+      ".wb-addons-risk-text{flex:1 1 260px;min-width:0}",
+      ".wb-addons-risk .wb-link{white-space:nowrap;font-size:12.5px;padding:0}"
     ].join("\n");
     var AUTO_CSS = require_styles2();
     module2.exports = CSS2 + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS;
@@ -13795,6 +13802,16 @@ var require_addons_page = __commonJS({
         var updatable = list.filter(function(row) {
           return row.update && supported && !row.local;
         }).length;
+        var risk = jsx2.jsxs("div", { className: "wb-notice warn wb-addons-risk", "data-addons-risk": "1", children: [
+          jsx2.jsx("span", { className: "wb-addons-risk-text", children: t("plugins_upgrade_risk") }),
+          deps.openBackup ? jsx2.jsx("button", {
+            type: "button",
+            className: "wb-link",
+            "data-addons-backup-link": "1",
+            onClick: deps.openBackup,
+            children: t("plugins_backup_link")
+          }) : null
+        ] });
         var bar = jsx2.jsxs("div", { className: "wb-addons-bar", children: [
           jsx2.jsxs("div", { className: "wb-addons-stats", children: [
             jsx2.jsxs("span", { className: "wb-addons-stat", children: [jsx2.jsx("b", { children: String(list.length) }), t("plugins_stat_total")] }),
@@ -13906,6 +13923,7 @@ var require_addons_page = __commonJS({
         }
         return jsx2.jsxs("div", { className: "wb-addons", children: [
           supported ? null : jsx2.jsx(Notice, { h: jsx2.jsx, kind: "warn", text: snap.data && snap.data.note || t("plugins_manual") }),
+          risk,
           bar,
           notice.text ? jsx2.jsxs("div", {
             className: "wb-notice " + (notice.kind === "ok" ? "ok" : notice.kind === "warn" ? "warn" : notice.kind === "error" ? "error" : "info"),
@@ -14521,7 +14539,17 @@ function WorkbenchPage(props) {
   }
   if (route === "addons") {
     var addonsPageMod = require_addons_page();
-    return addonsPageMod({ jsx, React: react, api: HostPages.hostApi(api), t, lang, head: pageHead });
+    return addonsPageMod({
+      jsx,
+      React: react,
+      api: HostPages.hostApi(api),
+      t,
+      lang,
+      head: pageHead,
+      openBackup: function() {
+        go("backup");
+      }
+    });
   }
   if (route === "data") {
     return HostPages.dataPage({ jsx, api, lang, t, head: pageHead });

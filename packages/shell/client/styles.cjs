@@ -527,6 +527,9 @@ var CSS = [
   ".wb-addons-cmd{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;border:1px solid var(--wb-line);background:var(--wb-card);font-family:var(--wb-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11.5px;white-space:pre-wrap;word-break:break-all;user-select:all}",
   ".wb-addons-col-actions .wb-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}",
   ".wb-addons-error{display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
+  ".wb-addons-risk{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}",
+  ".wb-addons-risk-text{flex:1 1 260px;min-width:0}",
+  ".wb-addons-risk .wb-link{white-space:nowrap;font-size:12.5px;padding:0}",
 ].join("\n");
 // 共享开关样式追加在宿主样式末尾：ensureCss() 是唯一注入点，重复追加无害。
 // 自动化页：共享 base 样式（wba-*）与版式层，页面卸载后样式仍留在文档里（幂等）。

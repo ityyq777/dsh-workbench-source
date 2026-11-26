@@ -229,3 +229,28 @@ test("底部是键盘提示行与右对小号关闭按钮", async () => {
   assert.equal(textOf(close), "关闭");
   assert.equal(all(foot).includes(close), true, "关闭按钮应与提示行同处底部");
 });
+
+test("宿主内置角色同样进入列表，可按名称检索并选中", async () => {
+  const migrator = {
+    id: "wb-shell/data-migrator", source: "plugin", domain: "wb-shell", version: "1.0.0",
+    name: "数据迁移员", description: "读取旧备份并给出迁移预览", instructions: "",
+    actions: ["tasks.list"],
+  };
+  roles = [publisher, migrator, archivist];
+  try {
+    const { paint } = await mount();
+    let tree = paint();
+    assert.ok(optionOf(tree, "数据迁移员"), "宿主角色的选项卡片应该渲染");
+    search(tree).props.onChange({ target: { value: "迁移" } });
+    tree = paint();
+    assert.equal(textOf(tree).includes("任务发布者"), false, "按名称检索应过滤掉其它角色");
+    const before = saved.length;
+    optionOf(tree, "数据迁移员").props.onClick();
+    await flush();
+    assert.equal(saved.length, before + 1);
+    assert.equal(saved.at(-1).roleId, "wb-shell/data-migrator", "选中宿主角色后按原 id 保存");
+  } finally {
+    roles = [publisher, archivist];
+    roleId = null;
+  }
+});
