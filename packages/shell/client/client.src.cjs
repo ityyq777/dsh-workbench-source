@@ -409,6 +409,10 @@ function WorkbenchPage(props) {
   var clientViews = mod && Array.isArray(mod.views) ? mod.views : [];
   var manifestViews = currentAddon && Array.isArray(currentAddon.views) ? currentAddon.views : [];
   var viewList = clientViews.length ? clientViews : manifestViews;
+  // 宿主统一配置中心接管后，插件自带的「配置」视图不再出现（宿主配置页统一渲染）。
+  if (currentAddon && currentAddon.hostConfig && currentAddon.hostConfig.declared) {
+    viewList = viewList.filter(function (v) { return v && v.id !== "config"; });
+  }
   var wantedView = route.indexOf("addon:") === 0 ? (route.split(":")[2] || "") : "";
   var activeView = null;
   viewList.forEach(function (v) { if (v.id === wantedView) activeView = v; });
@@ -431,6 +435,7 @@ function WorkbenchPage(props) {
   function openAddon(a, viewId, params) {
     var m = registry.get(a.id);
     var list = (m && m.views) || (a.views) || [];
+    if (a.hostConfig && a.hostConfig.declared) list = list.filter(function (v) { return v && v.id !== "config"; });
     var hit = viewId ? list.filter(function (v) { return v && v.id === viewId; })[0] : null;
     var v = hit || list[0] || null;
     go("addon:" + a.id + ":" + (v && v.id ? v.id : ""), params);

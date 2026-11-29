@@ -9,10 +9,13 @@ import { createRequire } from "node:module";
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { ensureStorageTagSource } from "./domain/tags.js";
 import { registerStorageActions } from "./domain/storage.js";
-import { registerConfigActions } from "./infra/config.js";
+// 配置声明与兼容 action：storage.configGet / configSet / configReset 等仍注册但已标 deprecated（保留一个版本），
+// 实现转调宿主 wb.configCenter*，见 infra/config.js。
+import { bindHostConfig, configDecl, registerConfigActions } from "./infra/config.js";
 import { exportStorageData, importStorageData } from "./infra/backup.js";
 export const inject = ["workbench"];
-export const storageSync = { tables: [{ name: "storage", mode: "row" }, { name: "storage_config_scheme", mode: "row" }] };
+// 配置方案归宿主配置中心（host_config_scheme），本域只同步物品行。
+export const storageSync = { tables: [{ name: "storage", mode: "row" }] };
 /**
  * 只读「Action」页的数据源完全由插件自己维护：注册时记录 action 定义，
  * 再由本插件注册的 <域>.actionSchema 返回，不经过宿主 schema 接口。
@@ -50,6 +53,8 @@ function registerActionSchemaAction(api, defs, domain) {
 
 export function setup(api) {
   bindClock(typeof api.now === "function" ? api.now : null);
+  // 先绑宿主配置中心：registerConfigActions 要用它的域 id，读值也走它的缓存。
+  bindHostConfig(api);
   ensureSchema(api.db);
   // 标签来源登记：标签域（tags ≥ 1.7.1）要求 item_type 先注册才能写 tag_mapping。
   ensureStorageTagSource(api.db, api.log);
@@ -68,7 +73,7 @@ export function apply(ctx) {
       host.registerDomain({
         id: "wb-addon-storage",
         title: "储物",
-        description: "储物：记录物品名称、品牌、单位、库存文本、存放位置、图片URL、备注与可选标签",
+        description: "储物：记录物品名称、品牌、单位、库存文本、存放位置、图片URL、备注与可选标签；配置已交给宿主统一配置中心",
         version: ADDON_VERSION,
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-storage" },
@@ -76,10 +81,11 @@ export function apply(ctx) {
         tables: ["storage"],
         sync: storageSync,
         backupAfter: ["wb-addon-tags"],
+        // 配置声明交给宿主：方案存 host_config_scheme，旧的 storage_config_scheme 由宿主注册时迁移。
+        config: configDecl(),
         views: [
           { id: "stats", title: { zh: "统计", en: "Statistics" } },
           { id: "storage", title: { zh: "记录", en: "Records" } },
-          { id: "config", title: { zh: "配置", en: "Config" } },
         ],
         capability: {
           taskOwnership: { boundary: "物品登记使用 storage.create；开发、修复 storage 功能的工作项使用 tasks.create，不把物品记成任务。", query: "storage" },

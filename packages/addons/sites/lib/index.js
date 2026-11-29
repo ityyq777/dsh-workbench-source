@@ -20,7 +20,7 @@ import { registerSiteTreeActions } from "./tree/tree.js";
 import { registerOverviewAction } from "./stats/overview.js";
 import { registerSiteActions } from "./domain/sites.js";
 import { registerVaultGroupActions } from "./domain/vault-groups.js";
-import { registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl, registerConfigActions } from "./infra/config.js";
 import { bindVault, registerSiteSubject } from "./infra/vault-link.js";
 
 export const inject = ["workbench"];
@@ -68,6 +68,9 @@ function registerActionSchemaAction(api, defs, domain) {
 
 export function setup(api) {
   domainApi = api;
+  // 配置所有权在宿主统一配置中心：先接住 api.config 的读取缓存与变更通知，
+  // 兼容 action 才会把旧调用转调到 wb.configCenter*。
+  bindHostConfig(api);
   if (typeof api.call === "function") bindVault(api.call);
   // 向保险箱登记 site 这个对象类型：只在装了保险箱时生效，失败不影响站点域启动。
   void registerSiteSubject();
@@ -105,20 +108,21 @@ export function apply(ctx) {
       host.registerDomain({
         id: "wb-addon-sites",
         title: "站点",
-        description: "站点收藏：目录树、链接与标签（标签需安装标签插件）；含统计/记录/配置三个视图",
+        description: "站点收藏：目录树、链接与标签（标签需安装标签插件）；含统计/记录两个视图，配置项声明给宿主统一配置中心",
         version: ADDON_VERSION,
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-sites" },
         category: "assets",
         // 只声明本域自建的表：tag_mapping 归标签域（tags）独占，站点仅读写 item_type='site' 的行。
         tables: ["site", "site_node", "site_node_mapping"],
+        // 配置项声明给宿主统一配置中心；旧 site_config_scheme 由其登记时自动迁移。
+        config: configDecl(),
         sync: siteSync,
         // 提供落点：站点记录行渲染「条目操作」插槽，凭据分组的入口与弹窗由保险箱贡献。
         slotHosts: ["item.actions"],
         views: [
           { id: "stats", title: { zh: "统计", en: "Stats" } },
           { id: "sites", title: { zh: "记录", en: "Records" } },
-          { id: "config", title: { zh: "配置", en: "Config" } },
         ],
         capability: {
           taskOwnership: { boundary: "站点收藏记录使用 sites.create；开发、修复站点插件的工作项使用 tasks.create。", query: "sites" },

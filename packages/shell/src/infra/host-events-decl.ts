@@ -34,3 +34,36 @@ export const HOST_EVENT_DECLS: DomainEventDecl[] = [
     mode: "broadcast",
   },
 ];
+
+/** 配置变更：宿主统一推送，只投给被改动的那一个域。 */
+export const CONFIG_CHANGED_TYPE = "host.config-changed";
+
+/** `host.config-changed` 的载荷：插件据此知道自己要刷新哪些项。 */
+export interface ConfigChangedPayload {
+  /** 被改动的域 id（与收件域相同，便于插件按事件体自证）。 */
+  domain: string;
+  /** 触发原因：改值 / 恢复默认 / 换方案。 */
+  reason: "set" | "reset" | "scheme";
+  /** 生效值真的变了的配置项 key（改名、切换参数相同的方案不会出现在这里）。 */
+  itemKeys: string[];
+  /** 变更后当前方案；null 表示回到声明默认值。 */
+  activeSchemeId: string | null;
+  activeSchemeName: string | null;
+  at: number;
+}
+
+/**
+ * 配置变更事件的定向声明：收件人白名单 = 当前所有声明了配置的域。
+ *
+ * 队列的 `validateTargets` 只做静态白名单子集校验（不支持通配），所以宿主每登记一份
+ * 新的配置声明就重新 declare 一次，白名单跟着已注册的域走，不在代码里硬编码插件 id。
+ */
+export function configChangedDecl(targets: string[]): DomainEventDecl {
+  return {
+    type: CONFIG_CHANGED_TYPE,
+    description:
+      "配置变更：宿主统一配置中心保存了某个域的配置、恢复了默认值或切换了方案后，只向该域推送一次；载荷带原因、真正变化了的项和当前方案。插件用它刷新内存缓存。",
+    mode: "targeted",
+    targets: [...new Set(targets.map(String))],
+  };
+}

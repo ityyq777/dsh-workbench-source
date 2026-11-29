@@ -2983,6 +2983,13 @@ var require_styles3 = __commonJS({
       ".wbh-config-text{min-width:200px;flex:1 1 240px}",
       ".wbh-config-label{font-size:13px;line-height:1.5}",
       ".wbh-config-ctl{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}",
+      // 宿主统一配置中心：业务域配置区块，每域一张卡片、组内逐项一行。
+      ".wbh-domains-config{display:flex;flex-direction:column;gap:12px}",
+      ".wbh-domain-card .wbh-config-group{margin-top:10px}",
+      ".wbh-config-group-title{font-size:12.5px;font-weight:640;opacity:.86;padding:8px 0 2px}",
+      ".wbh-config-checks{display:flex;flex-wrap:wrap;gap:8px 14px}",
+      ".wbh-config-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}",
+      ".wbh-config-textarea{min-height:64px;resize:vertical;font:inherit}",
       ".wb-link{border:0;background:transparent;color:var(--wb-accent,var(--dsw-alias-brand-primary,#11a89b));font:inherit;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}",
       ".wb-link:hover{text-decoration:underline}",
       ".wb-link:disabled{opacity:.5;cursor:not-allowed;text-decoration:none}",
@@ -6327,6 +6334,449 @@ var require_cloud_settings = __commonJS({
   }
 });
 
+// packages/addons/lib/client-common.cjs
+var require_client_common = __commonJS({
+  "packages/addons/lib/client-common.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createCommon(prefix) {
+      var p = String(prefix || "wb");
+      function unwrap(r) {
+        if (r && r.ok === false) {
+          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
+          if (r.code !== void 0) error.code = r.code;
+          error.payload = r;
+          throw error;
+        }
+        return r && r.result !== void 0 ? r.result : r;
+      }
+      function call(api, action, args) {
+        return Promise.resolve(api.call(action, args || {})).then(unwrap);
+      }
+      function errText(e) {
+        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
+        if (typeof e === "string") return e;
+        return e.message || e.error || String(e);
+      }
+      function fmtTime(ts, lang) {
+        if (!ts) return "\u2014";
+        try {
+          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
+        } catch (e) {
+          return String(ts);
+        }
+      }
+      function Btn(props) {
+        var h2 = props.h;
+        return h2("button", {
+          type: props.type || "button",
+          className: p + "-btn" + (props.kind ? " " + props.kind : ""),
+          disabled: props.disabled,
+          onClick: props.onClick,
+          title: props.title,
+          children: props.children
+        });
+      }
+      function Field(props) {
+        var h2 = props.h;
+        return h2("label", {
+          className: p + "-field",
+          children: [
+            h2("span", { key: "label", className: p + "-label", children: props.label }),
+            props.children,
+            props.hint ? h2("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
+          ]
+        });
+      }
+      function Notice(props) {
+        var h2 = props.h;
+        if (!props.text) return null;
+        return h2("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
+      }
+      function Empty(props) {
+        var h2 = props.h;
+        return h2("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
+      }
+      function Pill(props) {
+        var h2 = props.h;
+        return h2("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
+      }
+      function Json(props) {
+        var h2 = props.h;
+        var text;
+        try {
+          text = JSON.stringify(props.value, null, 2);
+        } catch (e) {
+          text = String(props.value);
+        }
+        return h2("pre", { className: p + "-json", children: text });
+      }
+      function useLoad(React, api, action, args, deps) {
+        var s = React.useState({ loading: true, data: null, error: "" });
+        var tick = React.useState(0);
+        var refresh = function() {
+          tick[1](tick[0] + 1);
+        };
+        React.useEffect(
+          function() {
+            var alive = true;
+            s[1]({ loading: true, data: null, error: "" });
+            call(api, action, args).then(function(data) {
+              if (alive) s[1]({ loading: false, data, error: "" });
+            }).catch(function(e) {
+              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
+            });
+            return function() {
+              alive = false;
+            };
+          },
+          (deps || []).concat([tick[0]])
+        );
+        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
+      }
+      return {
+        unwrap,
+        call,
+        errText,
+        fmtTime,
+        Switch: require_switch().Switch,
+        switchStyles: require_switch().styles,
+        NumberField: require_number_field().NumberField,
+        numberFieldStyles: require_number_field().styles,
+        validateNumber: require_number_field().validateNumber,
+        Btn,
+        Field,
+        Notice,
+        Empty,
+        Pill,
+        Json,
+        useLoad
+      };
+    };
+  }
+});
+
+// packages/shell/client/host-config-domains.cjs
+var require_host_config_domains = __commonJS({
+  "packages/shell/client/host-config-domains.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var createCommon = require_client_common();
+    var SW = require_switch();
+    var NF = require_number_field();
+    var schemes = require_config_scheme_bar();
+    var common = createCommon("wbh");
+    var COPY = {
+      zh: {
+        section: "\u63D2\u4EF6\u914D\u7F6E",
+        sectionDesc: "\u7531\u5BBF\u4E3B\u7EDF\u4E00\u6258\u7BA1\uFF1A\u65B9\u6848\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\uFF0C\u5F53\u524D\u542F\u7528\u54EA\u4E2A\u65B9\u6848\u53EA\u5B58\u672C\u673A\u3002",
+        empty: "\u5F53\u524D\u6CA1\u6709\u63D2\u4EF6\u628A\u914D\u7F6E\u4EA4\u7ED9\u5BBF\u4E3B\u6258\u7BA1\u3002",
+        loading: "\u8BFB\u53D6\u914D\u7F6E\u4E2D\u2026",
+        save: "\u4FDD\u5B58",
+        saved: "\u5DF2\u4FDD\u5B58",
+        localOnly: "\u8BE5\u57DF\u914D\u7F6E\u53EA\u5728\u672C\u673A\u751F\u6548\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u7AEF\u540C\u6B65\u3002",
+        groupDefault: "\u901A\u7528",
+        noItems: "\u8BE5\u57DF\u6CA1\u6709\u53EF\u914D\u7F6E\u9879\u3002"
+      },
+      en: {
+        section: "Add-on config",
+        sectionDesc: "Host-managed: schemes sync and travel with backups; which scheme this device uses stays local.",
+        empty: "No add-on has handed its config to the host yet.",
+        loading: "Loading config\u2026",
+        save: "Save",
+        saved: "Saved",
+        localOnly: "This domain's config stays on this device.",
+        groupDefault: "General",
+        noItems: "This domain has nothing to configure."
+      }
+    };
+    function copyOf(lang) {
+      return lang === "en" ? COPY.en : COPY.zh;
+    }
+    function shortName(domain) {
+      return String(domain || "").replace(/^wb-addon-/, "");
+    }
+    function itemControl(props) {
+      var item = props.item;
+      var value = props.values[item.key];
+      var save = props.onSave;
+      var busy = props.busy;
+      var t = props.t;
+      if (item.uiType === "switch") {
+        return h2(SW.Switch, { h: h2, checked: value === true, disabled: busy, label: item.name, onChange: function(next) {
+          save(item.key, !!next);
+        } });
+      }
+      if (item.uiType === "slider") {
+        return h2(NF.NumberField, {
+          h: h2,
+          lang: props.lang,
+          integer: true,
+          value,
+          min: item.min,
+          max: item.max,
+          step: item.step || 1,
+          disabled: busy,
+          label: item.name,
+          onCommit: function(next) {
+            save(item.key, next);
+          }
+        });
+      }
+      if (item.uiType === "select") {
+        return h2("select", {
+          className: "wb-input",
+          value: value === void 0 ? "" : String(value),
+          disabled: busy,
+          "aria-label": item.name,
+          onChange: function(e) {
+            save(item.key, e.target.value);
+          }
+        }, (item.options || []).map(function(option) {
+          return h2("option", { key: String(option.value), value: String(option.value) }, option.label || String(option.value));
+        }));
+      }
+      if (item.uiType === "multiselect") {
+        var picked = Array.isArray(value) ? value : [];
+        return h2(
+          "div",
+          { className: "wbh-config-checks", role: "group", "aria-label": item.name },
+          (item.options || []).map(function(option) {
+            var on = picked.indexOf(option.value) >= 0;
+            return h2(
+              "label",
+              { key: String(option.value), className: "wbh-config-check" },
+              h2("input", {
+                type: "checkbox",
+                checked: on,
+                disabled: busy,
+                onChange: function() {
+                  save(item.key, on ? picked.filter(function(v) {
+                    return v !== option.value;
+                  }) : picked.concat([option.value]));
+                }
+              }),
+              h2("span", null, option.label || String(option.value))
+            );
+          })
+        );
+      }
+      if (item.uiType === "textarea") {
+        return h2("textarea", {
+          className: "wb-input wbh-config-textarea",
+          value: value === void 0 ? "" : String(value),
+          disabled: busy,
+          "aria-label": item.name,
+          maxLength: item.maxLength || void 0,
+          onChange: function(e) {
+            save(item.key, e.target.value);
+          }
+        });
+      }
+      return h2("input", {
+        className: "wb-input",
+        type: "text",
+        value: value === void 0 ? "" : String(value),
+        disabled: busy,
+        "aria-label": item.name,
+        maxLength: item.maxLength || void 0,
+        onChange: function(e) {
+          save(item.key, e.target.value);
+        }
+      });
+    }
+    function domainCard(props) {
+      var t = props.t;
+      var data = props.data;
+      if (!data) return h2("div", { className: "wb-card" }, h2("div", { className: "wb-msg" }, t.loading));
+      if (data.error) return h2("div", { className: "wb-card" }, h2("div", { className: "wb-err" }, data.error));
+      var groups = (data.declared.groups || []).slice();
+      var loose = (data.declared.items || []).filter(function(item) {
+        return !groups.some(function(group) {
+          return group.key === item.group;
+        });
+      });
+      if (loose.length) groups.push({ key: "__loose", title: t.groupDefault, order: 999 });
+      var byGroup = function(key) {
+        return (data.declared.items || []).filter(function(item) {
+          return key === "__loose" ? !groups.some(function(g) {
+            return g.key === item.group;
+          }) : item.group === key;
+        });
+      };
+      return h2(
+        "div",
+        { className: "wb-card wbh-domain-card" },
+        h2(
+          "div",
+          { className: "wb-card-head" },
+          h2("h3", null, shortName(data.domain)),
+          h2("span", { className: "wb-hint" }, data.domain)
+        ),
+        h2(schemes.SchemeBar, {
+          prefix: "wbh",
+          lang: props.lang,
+          schemes: data.schemes,
+          activeId: data.activeSchemeId,
+          busy: props.busy,
+          copy: {
+            none: t.schemeNone || "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u58F0\u660E\u9ED8\u8BA4\u503C\uFF09",
+            defaultHint: t.schemeDefaultHint || "",
+            syncedHint: t.schemeSyncedHint || "",
+            confirmDelete: t.schemeConfirmDelete || "",
+            fromDefault: t.schemeFromDefault || ""
+          },
+          onCreate: function(name, from) {
+            props.onScheme("Create", { name, from });
+          },
+          onRename: function(id, name) {
+            props.onScheme("Rename", { id, name });
+          },
+          onDelete: function(id) {
+            props.onScheme("Delete", { id });
+          },
+          onActivate: function(id) {
+            props.onScheme("Activate", { id });
+          }
+        }),
+        data.declared.localOnly ? h2("div", { className: "wb-hint" }, t.localOnly) : null,
+        groups.length === 0 ? h2("div", { className: "wb-msg" }, t.noItems) : null,
+        groups.map(function(group) {
+          return h2(
+            "div",
+            { key: group.key, className: "wbh-config-group" },
+            h2("div", { className: "wbh-config-group-title" }, group.title || group.key),
+            byGroup(group.key).map(function(item) {
+              var overridden = data.overrides && data.overrides[item.key] !== void 0;
+              return h2(
+                "div",
+                { key: item.key, className: "wbh-config-row" },
+                h2(
+                  "div",
+                  { className: "wbh-config-text" },
+                  h2("div", { className: "wbh-config-label" }, item.name),
+                  item.description ? h2("div", { className: "wb-hint" }, item.description) : null
+                ),
+                h2(
+                  "div",
+                  { className: "wbh-config-ctl" },
+                  itemControl({ item, values: data.values, busy: props.busy, lang: props.lang, t, onSave: function(key, value) {
+                    props.onSave(key, value);
+                  } }),
+                  overridden ? h2("button", { type: "button", className: "wb-link", disabled: props.busy, onClick: function() {
+                    props.onReset(item.key);
+                  } }, t.resetDefault || "\u6062\u590D\u9ED8\u8BA4") : null
+                )
+              );
+            })
+          );
+        })
+      );
+    }
+    function DomainsConfig(props) {
+      var api = props.api;
+      var t = copyOf(props.lang);
+      var call = props.call;
+      var listS = React.useState(null);
+      var list = listS[0], setList = listS[1];
+      var dataS = React.useState({});
+      var data = dataS[0], setData = dataS[1];
+      var busyS = React.useState(false);
+      var busy = busyS[0], setBusy = busyS[1];
+      var toastS = React.useState("");
+      var toast = toastS[0], setToast = toastS[1];
+      function loadDomain(domain) {
+        return call("wb.configCenterGet", { domain }).then(function(snapshot) {
+          setData(function(prev) {
+            var next = Object.assign({}, prev);
+            next[domain] = snapshot;
+            return next;
+          });
+          return snapshot;
+        }).catch(function(error) {
+          setData(function(prev) {
+            var next = Object.assign({}, prev);
+            next[domain] = { domain, error: common.errText(error) };
+            return next;
+          });
+        });
+      }
+      React.useEffect(function() {
+        var active = true;
+        call("wb.configCenterDomains", {}).then(function(body) {
+          if (!active) return;
+          var domains = body && body.domains || [];
+          setList(domains);
+          domains.forEach(function(item) {
+            loadDomain(item.domain);
+          });
+        }).catch(function(error) {
+          if (active) setList([]);
+          setToast(common.errText(error));
+        });
+        return function() {
+          active = false;
+        };
+      }, []);
+      function mutate(domain, action, args, done) {
+        setBusy(true);
+        return call(action, Object.assign({ domain }, args)).then(function(snapshot) {
+          setData(function(prev) {
+            var next = Object.assign({}, prev);
+            next[domain] = snapshot;
+            return next;
+          });
+          if (done) done(snapshot);
+          setToast(t.saved);
+        }).catch(function(error) {
+          setToast(common.errText(error));
+        }).finally(function() {
+          setBusy(false);
+        });
+      }
+      if (list === null) return h2("div", { className: "wb-msg" }, t.loading);
+      if (!list.length) return h2("div", { className: "wb-msg" }, t.empty);
+      var schemeCopy = {
+        schemeNone: props.schemeCopy && props.schemeCopy.none,
+        schemeDefaultHint: props.schemeCopy && props.schemeCopy.defaultHint,
+        schemeSyncedHint: props.schemeCopy && props.schemeCopy.syncedHint,
+        schemeConfirmDelete: props.schemeCopy && props.schemeCopy.confirmDelete,
+        schemeFromDefault: props.schemeCopy && props.schemeCopy.fromDefault,
+        resetDefault: props.resetDefault
+      };
+      return h2(
+        "div",
+        { className: "wbh-domains-config" },
+        h2(
+          "div",
+          { className: "wb-card-head" },
+          h2("h3", null, t.section),
+          h2("span", { className: "wb-hint" }, t.sectionDesc)
+        ),
+        list.map(function(item) {
+          return h2(domainCard, Object.assign({ key: item.domain, t, lang: props.lang, busy, data: data[item.domain] }, schemeCopy, {
+            onSave: function(key, value) {
+              var values = {};
+              values[key] = value;
+              return mutate(item.domain, "wb.configCenterSet", { values });
+            },
+            onReset: function(key) {
+              return mutate(item.domain, "wb.configCenterReset", { keys: [key] });
+            },
+            onScheme: function(verb, args) {
+              return mutate(item.domain, "wb.configCenterScheme" + verb, args, function(snapshot) {
+                loadDomain(snapshot.domain || item.domain);
+              });
+            }
+          }));
+        }),
+        toast ? h2("div", { className: "wb-toast" }, toast) : null
+      );
+    }
+    module2.exports = { DomainsConfig, COPY, itemControl };
+  }
+});
+
 // packages/shell/client/host-pages.cjs
 var require_host_pages = __commonJS({
   "packages/shell/client/host-pages.cjs"(exports2, module2) {
@@ -6336,6 +6786,7 @@ var require_host_pages = __commonJS({
     var schemes = require_config_scheme_bar();
     var SW = require_switch();
     var NF = require_number_field();
+    var DomainsConfig = require_host_config_domains().DomainsConfig;
     function catalogLoader(api) {
       return api.call("wb.dataTables", {});
     }
@@ -6546,6 +6997,21 @@ var require_host_pages = __commonJS({
         }, "schemes") : null,
         body,
         jsx2.jsx(CloudSettings, { React: deps.React, jsx: jsx2, api: deps.api, t }, "cloud"),
+        // 业务域配置：插件只声明 schema，表单由宿主按声明渲染（不再有各自的配置页）。
+        jsx2.jsx(DomainsConfig, {
+          React: deps.React,
+          jsx: jsx2,
+          lang: deps.lang,
+          call: hostApi(deps.api).call,
+          resetDefault: t("reset_default"),
+          schemeCopy: {
+            none: t("config_scheme_none"),
+            defaultHint: t("config_scheme_default"),
+            syncedHint: t("config_scheme_local"),
+            confirmDelete: t("config_scheme_delete"),
+            fromDefault: t("config_scheme_from_default")
+          }
+        }, "domains"),
         view.toast ? jsx2.jsx("div", { className: "wb-toast", children: view.toast }) : null
       ]);
     }
@@ -7091,127 +7557,6 @@ var require_event_queue_page = __commonJS({
       return queuePage(props);
     }
     module2.exports = { queuePage, QueueView, readResult, agoText, clockText, statusText };
-  }
-});
-
-// packages/addons/lib/client-common.cjs
-var require_client_common = __commonJS({
-  "packages/addons/lib/client-common.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createCommon(prefix) {
-      var p = String(prefix || "wb");
-      function unwrap(r) {
-        if (r && r.ok === false) {
-          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
-          if (r.code !== void 0) error.code = r.code;
-          error.payload = r;
-          throw error;
-        }
-        return r && r.result !== void 0 ? r.result : r;
-      }
-      function call(api, action, args) {
-        return Promise.resolve(api.call(action, args || {})).then(unwrap);
-      }
-      function errText(e) {
-        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
-      function fmtTime(ts, lang) {
-        if (!ts) return "\u2014";
-        try {
-          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
-        } catch (e) {
-          return String(ts);
-        }
-      }
-      function Btn(props) {
-        var h2 = props.h;
-        return h2("button", {
-          type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : ""),
-          disabled: props.disabled,
-          onClick: props.onClick,
-          title: props.title,
-          children: props.children
-        });
-      }
-      function Field(props) {
-        var h2 = props.h;
-        return h2("label", {
-          className: p + "-field",
-          children: [
-            h2("span", { key: "label", className: p + "-label", children: props.label }),
-            props.children,
-            props.hint ? h2("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
-          ]
-        });
-      }
-      function Notice(props) {
-        var h2 = props.h;
-        if (!props.text) return null;
-        return h2("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
-      }
-      function Empty(props) {
-        var h2 = props.h;
-        return h2("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
-      }
-      function Pill(props) {
-        var h2 = props.h;
-        return h2("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
-      }
-      function Json(props) {
-        var h2 = props.h;
-        var text;
-        try {
-          text = JSON.stringify(props.value, null, 2);
-        } catch (e) {
-          text = String(props.value);
-        }
-        return h2("pre", { className: p + "-json", children: text });
-      }
-      function useLoad(React, api, action, args, deps) {
-        var s = React.useState({ loading: true, data: null, error: "" });
-        var tick = React.useState(0);
-        var refresh = function() {
-          tick[1](tick[0] + 1);
-        };
-        React.useEffect(
-          function() {
-            var alive = true;
-            s[1]({ loading: true, data: null, error: "" });
-            call(api, action, args).then(function(data) {
-              if (alive) s[1]({ loading: false, data, error: "" });
-            }).catch(function(e) {
-              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
-            });
-            return function() {
-              alive = false;
-            };
-          },
-          (deps || []).concat([tick[0]])
-        );
-        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
-      }
-      return {
-        unwrap,
-        call,
-        errText,
-        fmtTime,
-        Switch: require_switch().Switch,
-        switchStyles: require_switch().styles,
-        NumberField: require_number_field().NumberField,
-        numberFieldStyles: require_number_field().styles,
-        validateNumber: require_number_field().validateNumber,
-        Btn,
-        Field,
-        Notice,
-        Empty,
-        Pill,
-        Json,
-        useLoad
-      };
-    };
   }
 });
 
@@ -14490,6 +14835,11 @@ function WorkbenchPage(props) {
   var clientViews = mod && Array.isArray(mod.views) ? mod.views : [];
   var manifestViews = currentAddon && Array.isArray(currentAddon.views) ? currentAddon.views : [];
   var viewList = clientViews.length ? clientViews : manifestViews;
+  if (currentAddon && currentAddon.hostConfig && currentAddon.hostConfig.declared) {
+    viewList = viewList.filter(function(v) {
+      return v && v.id !== "config";
+    });
+  }
   var wantedView = route.indexOf("addon:") === 0 ? route.split(":")[2] || "" : "";
   var activeView = null;
   viewList.forEach(function(v) {
@@ -14517,6 +14867,9 @@ function WorkbenchPage(props) {
   function openAddon(a, viewId, params) {
     var m = registry.get(a.id);
     var list = m && m.views || a.views || [];
+    if (a.hostConfig && a.hostConfig.declared) list = list.filter(function(v2) {
+      return v2 && v2.id !== "config";
+    });
     var hit = viewId ? list.filter(function(v2) {
       return v2 && v2.id === viewId;
     })[0] : null;

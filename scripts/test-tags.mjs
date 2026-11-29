@@ -11,6 +11,28 @@ const db = new DatabaseSync(join(dir, "tags.db"));
 base(db);
 const events = [];
 const defs = {};
+
+// 宿主配置中心桩：values() 只回覆盖项，未覆盖项由插件按声明默认值补齐
+// （宿主真实实现返回的是合并值，两种形态在插件读取路径上等价）。
+const hostValues = Object.create(null);
+const hostListeners = [];
+const hostCalls = [];
+const hostConfigStub = {
+  domain: "wb-addon-tags",
+  values: function () { return Object.assign({}, hostValues); },
+  scheme: function () { return null; },
+  onChange: function (cb) {
+    hostListeners.push(cb);
+    return function () {
+      const i = hostListeners.indexOf(cb);
+      if (i >= 0) hostListeners.splice(i, 1);
+    };
+  },
+};
+function notifyHost(payload) {
+  for (const cb of hostListeners.slice()) cb(payload);
+}
+
 const api = {
   db,
   addon: { id: "wb-addon-tags", version: "1.0.0", dir: dir },
@@ -19,9 +41,18 @@ const api = {
   emit: function (event, data) { events.push({ event: event, data: data }); },
   action: function (name, def) { defs[name] = def; },
   tool: function () {},
+  config: hostConfigStub,
+  // 宿主 api.call 包一层 {result, text, domainId}，桩照此返回以便验证解包。
+  call: async function (action, args) {
+    hostCalls.push({ action: action, args: args || {} });
+    return { result: { echo: action, args: args || {} }, text: "ok" };
+  },
 };
 const mod = await import("../packages/addons/tags/lib/index.js");
 mod.setup(api);
+
+const configMod = await import("../packages/addons/tags/lib/infra/config.js");
+const { validateConfigDecl } = await import("../packages/shell/lib/config/config-center.js");
 
 function call(name, args) {
   return defs[name].execute(args, { origin: "ui", emit: api.emit });
@@ -235,6 +266,104 @@ assert(rep.totals.items === 2 && rep.totals.used === 2, "移除关联后对象/�
 counts = Object.fromEntries(rep.rankings.topTags.map((row) => [row.name, row.count]));
 assert(counts.X === 2 && counts.Y === 1, "移除关联后次数未更新：" + JSON.stringify(counts));
 sampleDb.close();
+
+/* ── 配置交给宿主统一配置中心 ── */
+assert(typeof configMod.configDecl === "function" && typeof configMod.bindHostConfig === "function", "config.js 暴露 configDecl/bindHostConfig");
+const decl = configMod.configDecl();
+// 直接用宿主校验器：分组存在、枚举带 options、switch/slider 类型与默认值都必须过关。
+validateConfigDecl("wb-addon-tags", decl);
+assert(decl.groups.length === 5 && decl.items.length === 13, "配置声明 5 组 13 项：" + decl.groups.length + "/" + decl.items.length);
+const byKey = Object.fromEntries(decl.items.map(function (item) { return [item.key, item]; }));
+assert(byKey["ui.confirmDelete"].uiType === "switch" && byKey["ui.confirmDelete"].valueType === "boolean", "bool → switch/boolean");
+assert(byKey["stats.staleDays"].uiType === "slider" && byKey["stats.staleDays"].valueType === "number", "int → slider/number");
+assert(byKey["list.pageSize"].uiType === "select" && byKey["list.pageSize"].valueType === "number", "数字枚举 → select/number");
+assert(byKey["stats.sections"].uiType === "multiselect" && byKey["stats.sections"].valueType === "string[]", "multi → multiselect/string[]");
+assert(byKey["stats.range"].options.some(function (o) { return o.value === "30d"; }), "字符串枚举保留 options");
+
+// 读取只认宿主 api.config：没有覆盖项时等于声明默认值。
+const defaults = configMod.configValues();
+assert(defaults["list.pageSize"] === 18 && defaults["form.maxNameLength"] === 64, "默认值来自声明");
+assert(Array.isArray(defaults["stats.sections"]) && defaults["stats.sections"].length === 6, "多选默认值完整");
+
+// 宿主覆盖项生效：通知前命中缓存，onChange 之后重新读值。
+hostValues["list.pageSize"] = 24;
+hostValues["ui.confirmDelete"] = false;
+assert(configMod.configValues()["list.pageSize"] === 18, "未收到变更通知前读缓存");
+notifyHost({ reason: "set", itemKeys: ["list.pageSize", "ui.confirmDelete"] });
+const liveValues = configMod.configValues();
+assert(liveValues["list.pageSize"] === 24 && liveValues["ui.confirmDelete"] === false, "宿主覆盖值生效");
+assert(configMod.configState().overrides["list.pageSize"] === 24, "configState 兼容结构仍给出覆盖项");
+
+// 宿主值非法时回退声明默认并给 warning，读取不抛错。
+hostValues["stats.staleDays"] = 5;
+notifyHost({ reason: "set" });
+const guarded = configMod.loadConfig();
+assert(guarded.values["stats.staleDays"] === 90, "越界值回退默认");
+assert(guarded.warnings.some(function (w) { return w.id === "stats.staleDays"; }), "越界值给出 warning");
+delete hostValues["stats.staleDays"];
+notifyHost({ reason: "reset" });
+
+// 插件不再自建旧配置表，也不再往 meta 写配置覆盖项。
+const tagTables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(function (x) { return x.name; });
+assert(tagTables.indexOf("tag_config_scheme") === -1, "不再创建 tag_config_scheme");
+assert(tagTables.indexOf("tag") >= 0 && tagTables.indexOf("tag_mapping") >= 0, "标签/映射表仍在");
+
+// 兼容 action：仍然 8 个、改成 async、转调宿主同名能力并解包 result。
+const compatActions = [
+  "tags.configGet", "tags.configSet", "tags.configReset", "tags.configOptions",
+  "tags.configSchemeCreate", "tags.configSchemeRename", "tags.configSchemeDelete", "tags.configSchemeActivate",
+];
+assert(compatActions.every(function (n) { return defs[n] && typeof defs[n].execute === "function"; }), "兼容 action 齐全");
+assert(defs["tags.configGet"].execute.constructor.name === "AsyncFunction", "配置 action 已改为 async");
+assert(/已由宿主配置中心接管/.test(defs["tags.configGet"].description), "兼容 action 标注已由宿主接管");
+hostCalls.length = 0;
+const got = await defs["tags.configGet"].execute({});
+assert(hostCalls[0].action === "wb.configCenterGet" && hostCalls[0].args.domain === "wb-addon-tags", "configGet 转调 wb.configCenterGet");
+assert(got && got.echo === "wb.configCenterGet" && got.result === undefined, "宿主 {result} 包装已解包");
+hostCalls.length = 0;
+await defs["tags.configSet"].execute({ values: { "list.pageSize": 24 } });
+assert(hostCalls[0].action === "wb.configCenterSet" && hostCalls[0].args.values["list.pageSize"] === 24, "configSet 转发 values");
+assert(defs["tags.configReset"].input.properties.ids, "旧入参 ids 保持不变");
+hostCalls.length = 0;
+await defs["tags.configReset"].execute({ ids: ["stats.top"] });
+assert(hostCalls[0].args.keys.length === 1 && hostCalls[0].args.keys[0] === "stats.top", "configReset 把 ids 转成 keys");
+hostCalls.length = 0;
+await defs["tags.configSchemeActivate"].execute({ id: "" });
+assert(hostCalls[0].args.id === null, "空 id 表示回到声明默认值");
+hostCalls.length = 0;
+await defs["tags.configSchemeCreate"].execute({ name: "夜间", from: "current" });
+assert(hostCalls[0].action === "wb.configCenterSchemeCreate" && hostCalls[0].args.name === "夜间", "新建方案转发 name/from");
+assert(defs["tags.configOptions"].render({ declared: { items: [] }, values: {} }).indexOf("可配置项") >= 0, "configOptions 渲染兼容");
+
+// 7) 宿主声明与备份/同步：都不再出现旧配置表。
+const seenDefs = [];
+mod.apply({
+  workbench: { registerDomain: function (def) { seenDefs.push(def); return function () {}; } },
+  effect: function (fn) { const dispose = fn(); return typeof dispose === "function" ? dispose : function () {}; },
+});
+assert(seenDefs.length === 1, "apply 注册了一个域");
+const def = seenDefs[0];
+assert(def.config && def.config.items.length === 13 && def.config.groups.length === 5, "registerDomain 带上 config 声明");
+assert(def.views.every(function (v) { return v.id !== "config"; }), "插件不再声明 config 视图");
+assert(def.sync.tables.every(function (t) { return t.name !== "tag_config_scheme"; }), "同步声明不含旧配置表");
+assert(def.tables.indexOf("tag_config_scheme") === -1, "域表清单不含旧配置表");
+const exported = backupMod.exportTagsData(api);
+assert(exported.configSchemes === undefined, "备份导出不再带配置方案");
+const legacyImp = backupMod.importTagsData(
+  api,
+  JSON.stringify({ schemaVersion: 1, tags: [], mappings: [], configSchemes: [{ id: "s1", name: "旧方案", data: "{}" }] }),
+  { policy: "newest" },
+);
+assert(legacyImp.ok && legacyImp.imported === 0, "旧备份里的 configSchemes 被忽略");
+const afterImport = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(function (x) { return x.name; });
+assert(afterImport.indexOf("tag_config_scheme") === -1, "备份导入不再创建旧配置表");
+
+// 没有宿主连接时给明确错误，而不是静默返回假数据。
+mod.setup({ ...api, call: undefined });
+let noHost = null;
+try { await defs["tags.configGet"].execute({}); } catch (e) { noHost = e; }
+assert(noHost && /宿主配置中心不可用/.test(noHost.message), "未注入 api.call 时报错");
+mod.setup(api);
 
 console.log("TAGS TEST PASS", { events: events.length, tables: tables.length });
 db.close();

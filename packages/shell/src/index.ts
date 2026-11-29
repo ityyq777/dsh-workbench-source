@@ -34,7 +34,10 @@ import type { WbState, RegisteredDomain } from "./types/host-types.js";
 import { createActions } from "./actions/actions.js";
 import { createAutomation, registerAutomationActions } from "./infra/automation/index.js";
 import { createEventQueue } from "./infra/event-queue.js";
-import { HOST_EVENT_DECLS, HOST_READY_TYPE } from "./infra/host-events-decl.js";
+import { CONFIG_CHANGED_TYPE, HOST_EVENT_DECLS, HOST_READY_TYPE, configChangedDecl, type ConfigChangedPayload } from "./infra/host-events-decl.js";
+import { createConfigCenter } from "./config/config-center.js";
+import { hostConfigBackupDomain, hostConfigSyncDomain, migrateLegacyForDomain } from "./config/config-host-domain.js";
+import { createHostConfigActions } from "./config/host-config-actions.js";
 import { createHostReady } from "./infra/host-ready.js";
 import { createAgentRun } from "./actions/agent-run.js";
 import { installNetwork } from "./infra/network.js";
@@ -64,7 +67,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.17.9";
+export const SHELL_VERSION = "0.18.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -187,6 +190,15 @@ export function apply(ctx: any): void {
         export: typeof rec.def.exportData === "function",
         import: typeof rec.def.importData === "function",
       },
+      // 配置已被宿主接管：客户端据此隐藏插件自带的配置视图（宿主配置页统一渲染）。
+      hostConfig: configCenter.has(rec.def.id)
+        ? {
+            declared: true,
+            groups: (configCenter.decl(rec.def.id)?.groups ?? []).length,
+            items: (configCenter.decl(rec.def.id)?.items ?? []).length,
+            localOnly: configCenter.decl(rec.def.id)?.localOnly === true,
+          }
+        : undefined,
     };
   }
 
@@ -240,6 +252,10 @@ export function apply(ctx: any): void {
     automation,
   );
 
+  // 统一配置中心：各业务域只声明 schema，方案与覆盖项由宿主集中存 host_config_scheme。
+  // 必须先于 createActions 建好，wb.configCenter* 这组元 action 要把它一起带进分发表。
+  const configCenter = createConfigCenter({ db: state.db, log });
+
   const { invoke, actionNames, installTool, schemaSnapshot } = createActions({
     domains,
     SHELL_VERSION,
@@ -250,7 +266,11 @@ export function apply(ctx: any): void {
     db: state.db,
     search,
     sessionRoles,
-    extraMetaActions: [["host.agentRun", agentRun], ...automationDefs.entries()],
+    extraMetaActions: [
+      ["host.agentRun", agentRun],
+      ...automationDefs.entries(),
+      ...createHostConfigActions(configCenter).entries(),
+    ],
     builtinAutomations: (domainId: string) => automation.builtinCount(domainId),
     // 插件更新要读 DSH 的 pluginManager 服务，只能从插件上下文里取；这里只传取值回调。
     pluginCtx: () => ctx,
@@ -275,11 +295,30 @@ export function apply(ctx: any): void {
     },
   });
   queueRef.value = eventQueue;
+  /** 宿主的事件声明：配置变更的收件人白名单跟着「已声明配置的域」走，不硬编码插件 id。 */
+  const hostEventDecls = () => [...HOST_EVENT_DECLS, configChangedDecl(configCenter.domains())];
+  // 配置变更只投给被改的那个域：持久化进事件队列，插件重启或迟投也能补上。
+  configCenter.setNotify((domain, change) => {
+    const payload: ConfigChangedPayload = {
+      domain,
+      reason: change.reason,
+      itemKeys: change.itemKeys,
+      activeSchemeId: configCenter.activeScheme(domain)?.id ?? null,
+      activeSchemeName: configCenter.activeScheme(domain)?.name ?? null,
+      at: clock.now(),
+    };
+    try {
+      eventQueue.push(CONFIG_CHANGED_TYPE, payload, "host", hostEventDecls(), { targets: [domain] });
+    } catch (error) {
+      // 该域没有 onEvent 入口时整条事件被拒，配置本身已经保存成功，不能因此回滚。
+      log("[config] 配置变更事件未能投递", domain, (error && (error as Error).message) || error);
+    }
+  });
   const hostEvents = {
     // 宿主也是发布方：类型必须先在 HOST_EVENT_DECLS 里声明，否则直接报错，
     // 避免「宿主发了、页面的授权清单里却查不到」这种漂移。
     push: (type: string, payload?: unknown, options?: { targets?: string[] }) =>
-      eventQueue.push(type, payload, "host", HOST_EVENT_DECLS, options),
+      eventQueue.push(type, payload, "host", hostEventDecls(), options),
     stats: () => eventQueue.stats(),
   };
 
@@ -326,6 +365,17 @@ export function apply(ctx: any): void {
     hostReady.touch();
     // 声明即登记：定向类型从这里能被认出（订阅拒绝、观测面回传 mode/targets 都要用）。
     eventQueue.declare(def.id, def.events?.publishes);
+    // 统一配置：声明即登记。旧 `<domain>_config_scheme` 表里的方案先幂等搬进 host_config_scheme，
+    // 插件在 setup 里读 api.config.values() 就能直接看到升级前的配置。
+    if (def.config) {
+      try {
+        configCenter.register(def.id, def.config);
+        migrateLegacyForDomain(configCenter, state.db, def.id);
+      } catch (e) {
+        // 声明写错只废掉这个域的配置能力，不影响插件其它功能（与内置规则的处置一致）。
+        log("业务域配置声明注册失败（该域配置页不可用）：", def.id, (e && (e as Error).message) || e);
+      }
+    }
     // 声明即授权：内置自动化规则在这里落成可调度规则。校验失败的声明整条拒绝且不落库，
     // 域本身继续注册——坏规则不该让整个插件不可用。
     if (Array.isArray(def.automations) && def.automations.length) {
@@ -347,6 +397,7 @@ export function apply(ctx: any): void {
       shellVersion: SHELL_VERSION,
       hasDomain: (id: string) => domains.has(id),
       hasAddon: (id: string) => domains.has(id),
+      config: configCenter.api(def.id),
       action: (name: string, actionDef: DomainActionDef) => registerAction(rec, name, actionDef),
       tool: (name: string, actionDef: DomainActionDef) => registerAction(rec, name, actionDef),
       call: (action: string, args?: Record<string, unknown>) =>
@@ -453,6 +504,12 @@ export function apply(ctx: any): void {
     // 模块在导入侧按别名映射到这里，规则不会丢。
     out.push({
       def: automationBackupDomain(),
+      enabled: true,
+      error: null,
+    });
+    // 统一配置方案同样跟着备份走：宿主平台表不属于任何业务域，只能由宿主自己补模块。
+    out.push({
+      def: hostConfigBackupDomain(state.db, configCenter),
       enabled: true,
       error: null,
     });
@@ -642,7 +699,7 @@ export function apply(ctx: any): void {
     return { ...result, files, cloud: publicCloudConfig(next) };
   }
 
-  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, publicCloudConfig, clearAllData });
+  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter)] });
   runSyncHolder = runSync;
   installTool(ctx);
 

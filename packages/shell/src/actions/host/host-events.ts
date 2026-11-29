@@ -7,7 +7,7 @@
  * 只做读与两类运维动作：重投单条投递、清理已终结的历史事件。不做「凭空造事件」，
  * 否则队列会变成手工触发下游的旁路。
  */
-import { HOST_DOMAIN, HOST_EVENT_DECLS } from "../infra/host-events-decl.js";
+import { HOST_DOMAIN, HOST_EVENT_DECLS } from "../../infra/host-events-decl.js";
 
 const PAGE_SIZES = [20, 50, 100, 200];
 const EVENT_STATUS = ["queued", "done", "dead"];

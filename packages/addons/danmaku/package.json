@@ -14,15 +14,14 @@
     "addon": {
       "id": "wb-addon-danmaku",
       "title": "弹幕",
-      "description": "在整个 DSH 界面（含工作台业务页与宿主弹窗之外的所有区域）与桌面透明层轮播自建弹幕；含弹幕库、配置两个视图",
+      "description": "在整个 DSH 界面（含工作台业务页与宿主弹窗之外的所有区域）与桌面透明层轮播自建弹幕；含弹幕库视图，配置项由宿主统一配置中心渲染",
       "version": "0.3.3",
       "minShell": "0.8.0",
       "tables": [
         "danmaku"
       ],
       "views": [
-        "library",
-        "config"
+        "library"
       ],
       "toolActions": [
         "danmaku.list",
@@ -31,9 +30,6 @@
         "danmaku.remove",
         "danmaku.reorder",
         "danmaku.preview",
-        "danmaku.configGet",
-        "danmaku.configSet",
-        "danmaku.configReset",
         "danmaku.theme",
         "danmaku.desktop",
         "danmaku.status"

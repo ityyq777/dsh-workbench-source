@@ -1,7 +1,8 @@
 /**
  * 消息插件回归测试（不启动 DSH）：
- * 域注册契约（sync 为空、不参与备份）、发送与校验、幂等去重、收件箱过滤与分页、
- * 标记已读、未读计数、统计口径、数据页只读查询、Action 清单自证、保留期清理。
+ * 域注册契约（sync 为空、不参与备份、配置声明交给宿主）、发送与校验、幂等去重、
+ * 收件箱过滤与分页、标记已读、未读计数、统计口径、数据页只读查询、
+ * 宿主统一配置中心的声明与兼容 action、Action 清单自证、保留期清理。
  */
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -50,7 +51,7 @@ try {
   const message = await import("../packages/addons/message/lib/index.js");
   message.apply({ workbench: host, effect: fakeCtx.effect });
 
-  // 1. 域注册契约：只有一张表；只同步配置方案表（业务数据不出本机），不参与备份。
+  // 1. 域注册契约：只有一张表、不参与同步与备份；配置声明交给宿主统一配置中心。
   const domains = host.listDomains();
   const domain = domains.find((d) => d.id === "wb-addon-message");
   assert(domain, "消息域应已注册");
@@ -58,12 +59,14 @@ try {
   assert(domain.version === pkg.version, "域版本应与插件清单一致：" + pkg.version);
   assert(domain.tables.length === 1 && domain.tables[0] === "message", "只声明 message 一张表");
   assert(Array.isArray(domain.sync?.tables), "sync.tables 必须显式声明");
-  assert(domain.sync.tables.map((t) => t.name).join(",") === "message_config_scheme", "只同步配置方案表");
-  // 配置方案表自 56f1663 起参与同步与备份（插件提供 exportData/importData），
-  // 业务数据仍然只在 message 表、不参与同步。
-  assert(domain.backup.export === true && domain.backup.import === true, "配置方案随宿主备份");
-  // 数据浏览已收敛到宿主统一「数据」页，插件不再自带 data 视图。
-  assert(domain.views.map((v) => v.id).join(",") === "stats,inbox,config", "视图顺序固定；Action 页签已收敛到宿主「Action 权限」页");
+  assert(domain.sync.tables.length === 0, "配置由宿主负责同步，插件不再同步任何表");
+  // 配置方案随宿主 wb-shell-config 伪域进备份，插件自身不再提供导入导出。
+  assert(domain.backup.export === false && domain.backup.import === false, "插件不再自带导入导出");
+  const hostConfig = domain.hostConfig;
+  assert(hostConfig && hostConfig.declared === true, "配置声明应已登记到宿主配置中心");
+  assert(hostConfig.groups === 5 && hostConfig.items === 14, "声明应含 5 组 14 项，实际 " + hostConfig.groups + "/" + hostConfig.items);
+  // 数据浏览已收敛到宿主统一「数据」页；配置页也已收敛到宿主设置里的「插件配置」。
+  assert(domain.views.map((v) => v.id).join(",") === "stats,inbox", "视图顺序固定，配置页由宿主渲染");
 
   // 2. 发送：默认值、返回体与清单字段。
   const sent = (await call("message.send", { title: "备份完成", body: "导出 18 个域", level: "success", source: "host" })).result;
@@ -125,8 +128,59 @@ try {
   assert(stats.bySource.find((x) => x.source === "sites").total === 1, "来源分布含 sites");
   assert(stats.oldestUnread === null, "全部已读后没有最早未读");
 
-  // 8. 配置：默认值、写入、恢复默认。
+  // 8. 配置：声明交给宿主，旧 action 仍是可用兼容层。
+  // 8.1 声明本身必须合法（宿主 register 在 setup 之前就校验过一遍，这里再自证一次）。
+  const { configDecl } = await import("../packages/addons/message/lib/infra/config.js");
+  const decl = configDecl();
+  assert(decl.groups.length === 5, "配置分组 5 个，实际 " + decl.groups.length);
+  assert(decl.items.length === 14, "配置项 14 条，实际 " + decl.items.length);
+  const groupKeys = decl.groups.map((g) => g.key);
+  const UI_TYPES = ["switch", "slider", "input", "textarea", "select", "multiselect", "modules"];
+  const VALUE_TYPES = ["boolean", "number", "string", "string[]"];
+  for (const item of decl.items) {
+    assert(item.key && item.name, "配置项必须有 key/name：" + item.key);
+    assert(groupKeys.indexOf(item.group) >= 0, "配置项分组必须已声明：" + item.key + " → " + item.group);
+    assert(UI_TYPES.indexOf(item.uiType) >= 0, "uiType 非法：" + item.key + " → " + item.uiType);
+    assert(VALUE_TYPES.indexOf(item.valueType) >= 0, "valueType 非法：" + item.key + " → " + item.valueType);
+    if (item.uiType === "switch") {
+      assert(item.valueType === "boolean" && typeof item.default === "boolean", "switch 必须是 boolean：" + item.key);
+    }
+    if (item.uiType === "slider") {
+      assert(item.valueType === "number" && Number.isInteger(item.default), "slider 必须是整数 number：" + item.key);
+    }
+    if (item.uiType === "select") {
+      assert(Array.isArray(item.options) && item.options.length > 0, "枚举项必须有 options：" + item.key);
+      const hasDefault = item.options.some((o) => JSON.stringify(o.value) === JSON.stringify(item.default));
+      assert(hasDefault, "默认值必须落在 options 里：" + item.key);
+    }
+    if (item.uiType === "multiselect") {
+      assert(Array.isArray(item.options) && item.options.length > 0, "多选项必须有 options：" + item.key);
+      for (const picked of item.default) {
+        const known = item.options.some((o) => JSON.stringify(o.value) === JSON.stringify(picked));
+        assert(known, "多选默认值必须落在 options 里：" + item.key + " → " + picked);
+      }
+    }
+    if (item.valueType === "number") {
+      assert(typeof item.default === "number" && Number.isFinite(item.default), "数值项默认值必须是数字：" + item.key);
+    }
+    if (item.valueType === "string[]") {
+      assert(Array.isArray(item.default), "字符串数组项默认值必须是数组：" + item.key);
+    }
+  }
+  // 宿主对 slider 一律取整，音量 0.4 只能声明成 input + step 0.1。
+  const volumeDecl = decl.items.find((i) => i.key === "sound.volume");
+  assert(volumeDecl.valueType === "number" && volumeDecl.uiType !== "slider", "音量不能被声明成 slider（会被取整）");
+  assert(volumeDecl.default === 0.4 && volumeDecl.step === 0.1, "音量应保留 0.4 与 0.1 步长");
+
+  // 8.2 不再建旧表：方案表由宿主 host_config_scheme 承载。
+  const legacyTable = host.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='message_config_scheme'").get();
+  assert(!legacyTable, "不应再创建 message_config_scheme");
+
+  // 8.3 兼容 action 转调宿主，返回值与 wb.configCenter* 一致。
   const cfg = (await call("message.configGet", {})).result;
+  assert(cfg.domain === "wb-addon-message", "兼容层应返回宿主的完整域 id，实际 " + cfg.domain);
+  assert(cfg.declared.items.length === 14, "宿主持有的声明应含 14 项");
+  assert(cfg.declared.groups.length === 5, "宿主持有的声明应含 5 组");
   assert(cfg.values["sound.enabled"] === true, "提示音默认开");
   assert(cfg.values["retention.readDays"] === 30, "已读保留默认 30 天");
   assert(cfg.values["float.enabled"] === true, "悬浮入口默认开");
@@ -134,15 +188,37 @@ try {
   assert(cfg.values["float.customPos"] === "", "自定义位置默认空（走默认角）");
   assert(cfg.values["float.idleSeconds"] === 3, "空闲收起默认 3 秒");
   assert(cfg.values["float.edgeSnap"] === true, "贴边收起默认开");
-  assert(cfg.items.length === 14, "配置项 14 条，实际 " + cfg.items.length);
-  const badPos = (await call("message.configGet", {})).result;
-  assert(badPos.values["float.customPos"] === "", "非法位置读取时回退空串");
+  assert(cfg.activeSchemeId === null && cfg.schemes.length === 0, "初始没有配置方案");
+  const hostCfg = (await call("wb.configCenterGet", { domain: "wb-addon-message" })).result;
+  assert(JSON.stringify(hostCfg.values) === JSON.stringify(cfg.values), "兼容 configGet 应等价 wb.configCenterGet");
+  assert((await call("message.configGet", {})).result.declared.items.length === 14, "兼容层的 declared 与宿主一致");
+
+  // 8.4 写入：没有方案时宿主自动建「本机配置」并激活。
   const set = (await call("message.configSet", { values: { "sound.enabled": false } })).result;
   assert(set.values["sound.enabled"] === false, "写入后回读为 false");
-  assert(set.state.overrides["sound.enabled"] === false, "overrides 记录覆盖项");
-  await expectFail("message.configSet", { values: { "quiet.from": "25:99" } }, "需要 HH:MM");
+  assert(set.overrides["sound.enabled"] === false, "overrides 记录覆盖项");
+  assert(Array.isArray(set.changed) && set.changed.some((c) => c.key === "sound.enabled"), "changed 报告改动项");
+  assert(set.activeSchemeId && set.schemes.length === 1, "首次写入自动建「本机配置」");
+  await expectFail("message.configSet", { values: { "quiet.from": "25:99" } }, "quiet.from");
+  await expectFail("message.configSet", { values: { "sound.volume": 2 } }, "sound.volume");
+  await expectFail("message.configSet", { values: { "nope.x": 1 } }, "未知配置项");
+  await expectFail("message.configSet", { values: {} }, "没有要保存的配置项");
+
+  // 8.5 方案管理仍是同一套语义（新建/改名/激活/删除都转调宿主）。
+  const created = (await call("message.configSchemeCreate", { name: "测试方案", from: "current" })).result;
+  assert(created.activeSchemeId && created.schemes.length === 2, "新建方案后共 2 个方案");
+  const createdId = created.activeSchemeId;
+  const renamed = (await call("message.configSchemeRename", { id: createdId, name: "改名方案" })).result;
+  assert(renamed.schemes.find((s) => s.id === createdId).name === "改名方案", "方案改名生效");
+  await call("message.configSet", { values: { "float.position": "bottom-left" } });
   const reset = (await call("message.configReset", {})).result;
-  assert(reset.values["sound.enabled"] === true, "恢复默认后回到 true");
+  assert(reset.values["float.position"] === "bottom-right", "恢复默认后回到右下角");
+  assert(!("float.position" in reset.overrides), "恢复默认后不再有覆盖项");
+  const backToDefault = (await call("message.configSchemeActivate", { id: "" })).result;
+  assert(backToDefault.activeSchemeId === null, "id 传空回到默认配置");
+  const deleted = (await call("message.configSchemeDelete", { id: createdId })).result;
+  assert(deleted.schemes.every((s) => s.id !== createdId), "删除后方案不再出现");
+  assert(deleted.schemes.length === 1, "只剩自动创建的「本机配置」");
 
   // 9. 保留期清理：已读且早于 readDays 的消息在下次发送时被物理删除。
   await call("message.configSet", { values: { "retention.readDays": 7 } });
@@ -160,10 +236,10 @@ try {
   await expectFail("message.dataTables", {}, "没有业务插件注册 action");
   await expectFail("message.dataQuery", { table: "message" }, "没有业务插件注册 action");
 
-  // 11. Action 清单自证：注册了 8 个 action，且能被 schema 快照读到。
+  // 11. Action 清单自证：兼容 action 仍在 schema 里（旧客户端还要用），且能被快照读到。
   const schema = (await call("message.actionSchema", {})).result;
   const names = (schema.actions || []).map((a) => a.name);
-  for (const name of ["message.send", "message.list", "message.unreadCount", "message.markRead", "message.stats", "message.configGet", "message.configSet", "message.configReset", "message.actionSchema"]) {
+  for (const name of ["message.send", "message.list", "message.unreadCount", "message.markRead", "message.stats", "message.configGet", "message.configSet", "message.configReset", "message.configSchemeCreate", "message.configSchemeRename", "message.configSchemeDelete", "message.configSchemeActivate", "message.actionSchema"]) {
     assert(names.indexOf(name) >= 0 || name === "message.actionSchema", "actionSchema 应包含 " + name);
   }
 

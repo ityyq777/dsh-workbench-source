@@ -10,7 +10,7 @@
  *   6. 掩码——声明 mask 的列在输出层替换成 ***（宿主直读与透传属主结果都掩）。
  */
 import { DatabaseSync } from "node:sqlite";
-import { createHostDataActions } from "../packages/shell/lib/actions/host-data.js";
+import { createHostDataActions } from "../packages/shell/lib/actions/host/host-data.js";
 import { PLATFORM_TABLES, declaredCatalog, findCatalogTable } from "../packages/shell/lib/actions/data-catalog.js";
 
 function ok(cond, message) {

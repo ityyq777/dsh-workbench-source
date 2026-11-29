@@ -13,7 +13,7 @@ import { exportTagsData, importTagsData } from "./infra/backup.js";
 import { tagSync } from "./infra/sync.js";
 import { registerTagActions } from "./domain/tags.js";
 import { ensureSourceSchema, registerSourceActions } from "./domain/sources.js";
-import { registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl, registerConfigActions } from "./infra/config.js";
 
 export const inject = ["workbench"];
 
@@ -60,6 +60,8 @@ function registerActionSchemaAction(api, defs, domain) {
 
 export function setup(api) {
   domainApi = api;
+  // 配置读取全部走宿主 api.config（声明值 + 当前方案覆盖项），先绑定再注册业务 action。
+  bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db, api.log);
   ensureSourceSchema(api.db, api.log);
@@ -91,17 +93,18 @@ export function apply(ctx) {
       host.registerDomain({
         id: "wb-addon-tags",
         title: "标签",
-        description: "创建与管理标签，为站点等业务提供标签归类；含统计/记录/配置三个视图",
+        description: "创建与管理标签，为站点等业务提供标签归类；含统计/记录两个视图，配置项声明给宿主统一配置中心",
         version: ADDON_VERSION,
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-tags" },
         category: "work",
         tables: ["tag", "tag_mapping"],
         sync: tagSync,
+        // 配置项交给宿主配置中心：宿主负责表、方案、迁移与客户端配置视图。
+        config: configDecl(),
         views: [
           { id: "stats", title: { zh: "统计", en: "Stats" } },
           { id: "tags", title: { zh: "记录", en: "Records" } },
-          { id: "config", title: { zh: "配置", en: "Config" } },
         ],
         capability: {
           taskOwnership: { boundary: "标签归类记录使用 tags.create；开发、修复标签插件的工作项使用 tasks.create。", query: "tags" },

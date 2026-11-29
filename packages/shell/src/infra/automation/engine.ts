@@ -31,10 +31,9 @@ import {
   normalizeTrigger,
   plainObject,
 } from "./rule.js";
-import { normalizeAllowedList } from "./whitelist.js";
-import { computeStats, type AutomationStats } from "./stats.js";
-export type { AutomationStats } from "./stats.js";
+import { checkAction, normalizeAllowedList } from "./whitelist.js";
 import {
+  builtinStateOf,
   builtinEditableArgs,
   builtinSchedulable,
   countBuiltinRules,
@@ -552,5 +551,84 @@ export function createAutomation({
     agentStatus: () => agentRules.agentStatus(),
     agentHistory: (scheduleId: any, limit?: any, before?: any) =>
       agentRules.agentHistory(scheduleId, limit, before),
+  };
+}
+
+export interface AutomationStats<TConfig extends { allowedActions: string[] } = { allowedActions: string[] }> {
+  total: number;
+  enabled: number;
+  today: Record<string, number>;
+  config: TConfig;
+  staleCount: number;
+  agentRules: number;
+  agentEnabled: number;
+  /** 用户自定义规则条数 */
+  userRules: number;
+  /** 插件内置规则条数 */
+  builtinRules: number;
+  builtinEnabled: number;
+  builtinDisabled: number;
+  /** 声明已消失 / 插件已卸载的内置规则条数 */
+  builtinStale: number;
+  builtinUninstalled: number;
+}
+
+export function computeStats<TConfig extends { allowedActions: string[] }>(input: {
+  db: any;
+  now: () => number;
+  config: () => TConfig;
+  hasDomain: (domainId: string) => boolean;
+}): AutomationStats<TConfig> {
+  const { db, now, config, hasDomain } = input;
+  const builtinAll = registry.listRules();
+  const total =
+    db.prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL").get().n + builtinAll.length;
+  const enabled =
+    db.prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND enabled=1").get().n +
+    builtinAll.filter((rule: AutomationRule) => rule.enabled).length;
+  const today = now() - 86400000;
+  const runs = db.prepare("SELECT status, COUNT(*) AS n FROM host_automation_run WHERE started_at>=? GROUP BY status").all(today);
+  const map: Record<string, number> = {};
+  for (const row of runs) map[row.status] = row.n;
+  const cfg = config();
+  // 用户规则里引用了白名单外的 action：页面要提示「有规则已失效」。
+  const stale = db
+    .prepare("SELECT action_name FROM host_automation_rule WHERE deleted_at IS NULL AND exec_mode='action'")
+    .all()
+    .filter((row: any) => checkAction(row.action_name, cfg.allowedActions)).length;
+  const agentRuleCount = db
+    .prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND exec_mode='agent'")
+    .get().n;
+  const agentEnabled = db
+    .prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND exec_mode='agent' AND enabled=1")
+    .get().n;
+  const userRules = db
+    .prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND origin='user'")
+    .get().n;
+  let builtinEnabled = 0;
+  let builtinDisabled = 0;
+  let builtinStale = 0;
+  let builtinUninstalled = 0;
+  for (const rule of builtinAll) {
+    const state = builtinStateOf(rule, hasDomain);
+    if (state === "stale") builtinStale += 1;
+    else if (state === "uninstalled") builtinUninstalled += 1;
+    else if (rule.enabled) builtinEnabled += 1;
+    else builtinDisabled += 1;
+  }
+  return {
+    total,
+    enabled,
+    today: map,
+    config: cfg,
+    staleCount: stale,
+    agentRules: agentRuleCount,
+    agentEnabled,
+    userRules,
+    builtinRules: builtinAll.length,
+    builtinEnabled,
+    builtinDisabled,
+    builtinStale,
+    builtinUninstalled,
   };
 }

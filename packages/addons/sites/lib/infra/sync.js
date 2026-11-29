@@ -116,7 +116,7 @@ export function reconcileSiteTree(remoteRows, localRows) {
 export const siteSync = {
   tables: [
     { name: "site", mode: "row" },
-    { name: "site_config_scheme", mode: "row" },
+    // 配置方案已移交宿主统一配置中心（host_config_scheme，按域隔离），插件同步不再声明这张表。
     {
       name: "site_node_mapping",
       mode: "row",

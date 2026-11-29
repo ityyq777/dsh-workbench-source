@@ -380,6 +380,13 @@ var CSS = [
   ".wbh-config-text{min-width:200px;flex:1 1 240px}",
   ".wbh-config-label{font-size:13px;line-height:1.5}",
   ".wbh-config-ctl{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}",
+  // 宿主统一配置中心：业务域配置区块，每域一张卡片、组内逐项一行。
+  ".wbh-domains-config{display:flex;flex-direction:column;gap:12px}",
+  ".wbh-domain-card .wbh-config-group{margin-top:10px}",
+  ".wbh-config-group-title{font-size:12.5px;font-weight:640;opacity:.86;padding:8px 0 2px}",
+  ".wbh-config-checks{display:flex;flex-wrap:wrap;gap:8px 14px}",
+  ".wbh-config-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}",
+  ".wbh-config-textarea{min-height:64px;resize:vertical;font:inherit}",
   ".wb-link{border:0;background:transparent;color:var(--wb-accent,var(--dsw-alias-brand-primary,#11a89b));font:inherit;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}",
   ".wb-link:hover{text-decoration:underline}",
   ".wb-link:disabled{opacity:.5;cursor:not-allowed;text-decoration:none}",

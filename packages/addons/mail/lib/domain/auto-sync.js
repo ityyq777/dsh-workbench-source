@@ -34,7 +34,8 @@ export function createAutoSync({ db, engine, api, log }) {
 
   function config() {
     try {
-      const v = configValues(db);
+      // 值来自宿主统一配置中心的缓存（bindHostConfig 已接好），这里不再碰数据库。
+      const v = configValues();
       return {
         enabled: v["autosync.enabled"] !== false,
         mode: v["autosync.mode"] === "idle" ? "idle" : "interval",

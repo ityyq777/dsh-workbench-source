@@ -29,8 +29,7 @@
         "stats",
         "tasks",
         "timeline",
-        "workspace",
-        "config"
+        "workspace"
       ],
       "toolActions": [
         "tasks.list",
@@ -79,11 +78,7 @@
         "taskNodes.delete",
         "tasks.history",
         "tasks.changelog",
-        "tasks.export",
-        "tasks.configGet",
-        "tasks.configSet",
-        "tasks.configReset",
-        "tasks.configOptions"
+        "tasks.export"
       ],
       "client": "lib/client.js"
     }

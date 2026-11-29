@@ -8,6 +8,9 @@
  * 界面层走 SSE domain-event，桌面层走 helper 的 stdin。这样两端看到同一条弹幕、
  * 同一时刻出现，不会各飘各的。
  *
+ * 配置由宿主统一配置中心维护（表 host_config_scheme）：本插件只声明 configDecl()，
+ * 通过 setup 的 api.config 读生效值并订阅变更，不再自建配置表、也不参与同步与备份。
+ *
  * 与其他插件弱耦合：不 import 任何业务插件；agent 通过 danmaku.* action 操作弹幕库。
  */
 
@@ -16,7 +19,7 @@ import { createRequire } from "node:module";
 
 // 版本号只认 package.json：首页插件卡读的就是这里注册的 version。
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
-import { DOMAIN, loadConfig } from "./config.js";
+import { DOMAIN, bindHostConfig, configDecl, loadConfig } from "./config.js";
 import { createPlayer } from "./player.js";
 import { createSupervisor } from "./desktop/supervisor.js";
 import { registerManageActions } from "./actions/manage.js";
@@ -49,7 +52,10 @@ export function setup(api) {
     }
   };
 
-  let config = loadConfig(api.db, log);
+  // 先绑定宿主统一配置中心（读生效值 + 订阅本域变更），再按生效值起播放器；
+  // 变更通知会走 changed()，重新读缓存并刷新两个显示端。
+  const unbindConfig = bindHostConfig(api, () => changed("config-center", ""));
+  let config = loadConfig();
   const player = createPlayer({ db: api.db, log, emit, config: config.values });
   const desktop = createSupervisor({
     log,
@@ -60,7 +66,7 @@ export function setup(api) {
 
   function changed(reason, id) {
     try {
-      config = loadConfig(api.db, log);
+      config = loadConfig();
       player.refresh(config.values);
       desktop.applyConfig(config.values);
     } catch (error) {
@@ -90,6 +96,11 @@ export function setup(api) {
   api.log("danmaku domain ready", api.addon.version);
   return function dispose() {
     try {
+      unbindConfig();
+    } catch (error) {
+      /* 已退订 */
+    }
+    try {
       player.stop();
     } catch (error) {
       /* 已停止 */
@@ -107,66 +118,20 @@ export function apply(ctx) {
   if (!host) throw new Error("dsh-workbench 未加载：缺少 workbench 服务");
   ctx.effect(
     () => {
-      const exportSchemes = () => {
-        let rows = [];
-        try {
-          rows = api.db.prepare("SELECT * FROM danmaku_config_scheme ORDER BY created_at ASC, id ASC").all();
-        } catch {
-          rows = [];
-        }
-        return { schemaVersion: 1, configSchemes: rows };
-      };
-      const importSchemes = (raw, options) => {
-        let data = raw;
-        if (typeof raw === "string") {
-          try { data = JSON.parse(raw); } catch { return { ok: false, imported: 0, skipped: 0, failed: 1, message: "配置方案不是有效 JSON" }; }
-        }
-        const rows = data && Array.isArray(data.configSchemes) ? data.configSchemes : [];
-        const policy = options && options.policy === "skip" ? "skip" : "newest";
-        let imported = 0;
-        let skipped = 0;
-        let failed = 0;
-        try {
-          api.db.exec("CREATE TABLE IF NOT EXISTS danmaku_config_scheme (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER, updated_at INTEGER, deleted_at INTEGER, rev INTEGER)");
-          api.db.exec("BEGIN IMMEDIATE");
-          for (const row of rows) {
-            try {
-              if (!row || typeof row !== "object" || !row.id || !row.name) throw new Error("方案行缺少 id/name");
-              const old = api.db.prepare("SELECT updated_at FROM danmaku_config_scheme WHERE id=?").get(String(row.id));
-              if (old && (policy === "skip" || old.updated_at >= Number(row.updated_at || 0))) { skipped += 1; continue; }
-              const values = [String(row.id), String(row.name), typeof row.data === "string" ? row.data : JSON.stringify(row.data || {}), Number(row.created_at) || Date.now(), Number(row.updated_at) || Date.now(), row.deleted_at == null ? null : Number(row.deleted_at), Math.max(1, Number(row.rev) || 1)];
-              api.db.prepare("INSERT INTO danmaku_config_scheme(id,name,data,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,data=excluded.data,created_at=excluded.created_at,updated_at=excluded.updated_at,deleted_at=excluded.deleted_at,rev=excluded.rev").run(...values);
-              api.db.prepare("INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)").run("danmaku_config_scheme", values[0], row.deleted_at == null ? "upsert" : "delete", JSON.stringify(row), "import", values[4]);
-              imported += 1;
-            } catch { failed += 1; }
-          }
-          api.db.exec("COMMIT");
-        } catch (error) {
-          try { api.db.exec("ROLLBACK"); } catch { /* ignore */ }
-          return { ok: false, imported: 0, skipped, failed: 1, message: String((error && error.message) || error) };
-        }
-        if (imported) api.emit("danmaku-changed", { source: "import" });
-        return { ok: failed === 0, imported, skipped, failed };
-      };
-
       return host.registerDomain({
         id: DOMAIN,
         title: "弹幕",
         description:
-          "把自建弹幕轮播在整个 DSH 界面，并可叠加到整个桌面；单一宿主调度、SSE 与 Electron helper 双投递，含弹幕库/配置/Action 三个视图",
+          "把自建弹幕轮播在整个 DSH 界面，并可叠加到整个桌面；单一宿主调度、SSE 与 Electron helper 双投递，含弹幕库与 Action 视图（配置页由宿主统一配置中心按声明渲染）",
         version: ADDON_VERSION,
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-danmaku" },
         category: "comm",
         tables: TABLES,
-        // 只同步配置方案表，业务数据仍只在本机。
-        sync: { tables: [{ name: "danmaku_config_scheme", mode: "row" }] },
-        exportData: () => exportSchemes(),
-        importData: (payload, options) => importSchemes(payload, options),
-        views: [
-          { id: "library", title: { zh: "弹幕库", en: "Library" } },
-          { id: "config", title: { zh: "配置", en: "Config" } },
-        ],
+        // 配置交给宿主统一配置中心：不再声明 sync/exportData/importData，
+        // 也就没有属于本插件的配置表需要同步或备份。
+        config: configDecl(),
+        views: [{ id: "library", title: { zh: "弹幕库", en: "Library" } }],
         capability: {
           taskOwnership: {
             boundary: "维护弹幕清单与显示效果用 danmaku.*；开发或修复弹幕插件本身的工作项用 tasks.create。",
@@ -195,7 +160,7 @@ export function apply(ctx) {
             { name: "enabled", type: "boolean", description: "是否参与轮播" },
           ],
           notFor: ["不要在弹幕里放长文或链接，弹幕只适合一句话"],
-          notes: ["轮播节奏与是否显示桌面层由配置决定；预览不会写库。"],
+          notes: ["轮播节奏与是否显示桌面层由配置决定；配置项在宿主统一配置中心里改；预览不会写库。"],
         },
         setup,
       });

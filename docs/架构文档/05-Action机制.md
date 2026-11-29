@@ -56,7 +56,7 @@ api.action("tags.create", {
 | 类别 | 注册方式 | 归属 domain | 例子 |
 | --- | --- | --- | --- |
 | 业务 action | 插件在 `setup(api)` 里 `api.action(name, def)` | 插件自己的 `wb-addon-*` | `tasks.create`、`mail.onEvent` |
-| 宿主元 action | 宿主内部 `META_ACTIONS.set(name, def)` | 固定 `wb-shell` | `audit.list`、`wb.eventReplay`、`wb.configSet` |
+| 宿主元 action | 宿主内部 `META_ACTIONS.set(name, def)` | 固定 `wb-shell` | `audit.list`、`wb.eventReplay`、`wb.configSet`、`wb.configCenterSet` |
 | 宿主内置 action | `BUILTIN_ACTIONS`，`invokeAction` 最前面特殊分发 | 固定 `wb-shell` | `capabilities.list`、`actions.help` |
 
 业务 action 的注册链只有三层：
@@ -159,6 +159,9 @@ sequenceDiagram
 `actions.help` 必须准确的原因。
 
 HTTP 入口、审计写入时机、来源校验与注册表覆盖语义的逐行取证见 [专题 15：Action 分发器](专题/15-Action分发器.md)。
+
+插件配置的读写也走这套分发：`wb.configCenter*` 是宿主元 action（`Domains`/`Get`/`Set`/`Reset` 与
+四个方案动作），插件旧有的 `configGet`/`configSet` 等只作为转调宿主的兼容层保留一个版本。
 
 准备动手改分发顺序、校验位置或审计写入时，先读
 [专题 15 Action 分发器](专题/15-Action分发器.md)：它把一条 `invoke` 从入口到回执的每一步、

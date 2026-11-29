@@ -28,7 +28,7 @@ import { taskSync } from "./infra/sync.js";
 import { registerTaskActions } from "./tasks.js";
 import { registerTreeActions } from "./tree/tree.js";
 import { registerOverviewAction } from "./stats/overview.js";
-import { registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl, registerConfigActions } from "./infra/config.js";
 import { TASK_ROLES } from "./publisher/roles.js";
 
 export const inject = ["workbench"];
@@ -78,6 +78,8 @@ function registerActionSchemaAction(api, defs, domain) {
 /** 旧 addon 形态的初始化函数，单测/兼容直接调用。 */
 export function setup(api) {
   domainApi = api;
+  // 配置读写全部委托宿主配置中心（api.config 缓存 + onChange 失效），插件不再持有配置表。
+  bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db, api.log);
   // 标签来源登记：标签域（tags ≥ 1.7.1）要求 item_type 先注册才能写 tag_mapping。
@@ -113,13 +115,15 @@ export function apply(ctx) {
       host.registerDomain({
         id: "wb-addon-tasks",
         title: "任务",
-        description: "任务树 + 统计/记录/时间线/工作区/配置/Action 六个视图：紧急/已关闭/已开启/已完成/总览，可按标签筛选（需安装标签插件），附统计报表（数据浏览走宿主统一「数据」页）",
+        description: "任务树 + 统计/记录/时间线/工作区/Action 五个视图：紧急/已关闭/已开启/已完成/总览，可按标签筛选（需安装标签插件），附统计报表（数据浏览走宿主统一「数据」页；配置已交给宿主统一配置中心）",
         version: ADDON_VERSION,
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-tasks" },
         category: "work",
         roles: TASK_ROLES,
         tables: ["task", "task_node", "task_timeline", "task_timeline_link", "task_workspace", "task_workspace_link"],
+        // 配置声明交给宿主：宿主据此建 host_config_scheme、渲染统一配置页并迁移旧 task_config_scheme。
+        config: configDecl(),
         sync: taskSync,
         // 贡献声明：任务往「条目操作」插槽里挂「从邮件建任务」。
         // 与 mail 的 slotHosts 配对；对方没装时 capabilities 会写明"暂无落点"。
@@ -129,7 +133,6 @@ export function apply(ctx) {
           { id: "stats", title: { zh: "统计", en: "Stats" } },
           { id: "tasks", title: { zh: "记录", en: "Records" } },
           { id: "timeline", title: { zh: "时间线", en: "Timeline" } },
-          { id: "config", title: { zh: "配置", en: "Config" } },
         ],
         capability: {
           summary: "记录可执行、可交付的工作项（任务），支持任务树、时间线、重启链与工作区关联。",

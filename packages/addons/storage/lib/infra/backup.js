@@ -19,9 +19,7 @@ export function exportStorageData(api) {
     storage: db.prepare("SELECT * FROM storage ORDER BY created_at,id").all(),
     tagMappings,
     tagReferences,
-    configSchemes: tableExists(db, "storage_config_scheme")
-      ? db.prepare("SELECT * FROM storage_config_scheme ORDER BY created_at,id").all()
-      : [],
+    // 配置方案已归宿主配置中心（host_config_scheme），不再随物品备份导出。
   };
 }
 function stamp(value, label, nullable = false) {
@@ -70,19 +68,8 @@ export function importStorageData(api, raw, options = {}) {
         references.set(id, name);
       }
     }
-    if (data.configSchemes !== undefined && !Array.isArray(data.configSchemes)) throw new Error("配置方案必须是数组");
-    const schemes = (data.configSchemes || []).map((row) => {
-      if (!row || typeof row !== "object") throw new Error("配置方案行无效");
-      const id = identity(row.id, "配置方案 id");
-      const name = identity(row.name, "配置方案名称");
-      const data = typeof row.data === "string" ? row.data : JSON.stringify(row.data || {});
-      return { ...system({ ...row, id }), name, data };
-    });
-    const schemeIds = new Set();
-    for (const row of schemes) {
-      if (schemeIds.has(row.id)) throw new Error("备份含重复配置方案 id");
-      schemeIds.add(row.id);
-    }
+    // 旧备份里的 configSchemes 字段来自已删除的 storage_config_scheme，直接忽略：
+    // 配置方案现在归宿主配置中心，不从物品备份恢复。
     const rows = data.storage.map((row) => {
       if (!row || typeof row !== "object") throw new Error("物品行无效");
       const fields = fieldsOf({ ...row, imgList: JSON.parse(row.img_list) });
@@ -155,10 +142,6 @@ export function importStorageData(api, raw, options = {}) {
         imported++;
       }
       for (const row of rows) apply("storage", row);
-      if (schemes.length) {
-        db.exec("CREATE TABLE IF NOT EXISTS storage_config_scheme (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER, updated_at INTEGER, deleted_at INTEGER, rev INTEGER)");
-        for (const row of schemes) apply("storage_config_scheme", row);
-      }
       for (const row of mappings) {
         const item = db.prepare("SELECT * FROM storage WHERE id=?").get(row.item_id);
         let tag = db.prepare("SELECT * FROM tag WHERE id=?").get(row.tag_id);

@@ -311,6 +311,89 @@ export interface DomainSyncDef {
   tables: DomainSyncTable[];
 }
 
+/**
+ * 配置项控件类型：宿主配置页按它渲染控件，复用 packages/addons/lib 里的共享组件。
+ * switch→switch.cjs、slider/number→number-field.cjs、input/textarea→原生输入框、
+ * select/multiselect→共享下拉与清单、modules→备份模块多选。
+ */
+export type DomainConfigUiType = "switch" | "slider" | "input" | "textarea" | "select" | "multiselect" | "modules";
+
+/** 配置值类型：宿主据此校验写入口，插件据此序列化。 */
+export type DomainConfigValueType = "boolean" | "number" | "string" | "string[]";
+
+/** 枚举/多选的候选值。 */
+export interface DomainConfigOption {
+  value: string;
+  label: string;
+  description?: string;
+}
+
+/**
+ * 一个配置项的声明。多态体现在 uiType 与可选约束字段上：
+ * number/slider 用 min/max/step，字符串用 minLength/maxLength/pattern，
+ * select/multiselect 用 options。
+ */
+export interface DomainConfigItemDecl {
+  /** 稳定键，全局在本域内唯一，如 list.pageSize */
+  key: string;
+  /** 中文名，配置页标题 */
+  name: string;
+  /** 一句话说明，配置页副标题 */
+  description?: string;
+  /** 所属分组 key，必须能在 config.groups 里找到 */
+  group: string;
+  uiType: DomainConfigUiType;
+  valueType: DomainConfigValueType;
+  /** 组内排序，小的在前 */
+  order?: number;
+  /** 未覆盖时使用的值；必须与 valueType 匹配 */
+  default: unknown;
+  /** number 类约束 */
+  min?: number;
+  max?: number;
+  step?: number;
+  /** string 类约束 */
+  minLength?: number;
+  maxLength?: number;
+  /** string 类约束：正则源码（宿主用 new RegExp 校验并捕获非法模式） */
+  pattern?: string;
+  /** select/multiselect 候选值 */
+  options?: DomainConfigOption[];
+}
+
+/** 配置分组：配置页里的折叠面板。 */
+export interface DomainConfigGroupDecl {
+  key: string;
+  title: string;
+  description?: string;
+  /** 分组排序，小的在前 */
+  order?: number;
+}
+
+/**
+ * 一个业务域的配置声明。宿主据此渲染唯一的配置页、校验写入并按域存储方案；
+ * 插件自己不再维护配置方案表，只在内存里缓存当前生效值。
+ */
+export interface DomainConfigDecl {
+  groups: DomainConfigGroupDecl[];
+  items: DomainConfigItemDecl[];
+  /** 本域默认方案：不入库，宿主只把它显示在「默认」位置 */
+  defaultScheme?: { name?: string; data?: Record<string, unknown> };
+  /** true 表示本域方案只存本机、不参与云端同步（默认参与） */
+  localOnly?: boolean;
+}
+
+/** 插件拿到的配置句柄：读当前生效值、读当前方案、订阅本域配置变更。 */
+export interface DomainConfigApi {
+  readonly domain: string;
+  /** 当前生效配置（当前方案覆盖项 + 声明默认值）；无方案时等于默认值 */
+  values(): Record<string, unknown>;
+  /** 当前方案；使用默认方案时返回 null（此时不该再向宿主发刷新请求） */
+  scheme(): { id: string; name: string } | null;
+  /** 订阅本域配置变更；返回退订函数。回调在主线程同步执行，必须自己 try/catch。 */
+  onChange(listener: (change: { reason: "set" | "reset" | "scheme"; itemKeys?: string[] }) => void): () => void;
+}
+
 /** 跨域搜索：一条命中。宿主只做聚合与排序，不跨域读表。 */
 export interface SearchHit {
   id: string;
@@ -373,6 +456,8 @@ export interface DomainSetupApi {
   tool(name: string, def: DomainActionDef): void;
   /** 向本业务域的 SSE 订阅者广播 */
   emit(event: string, data?: unknown): void;
+  /** 本域配置句柄：读当前生效值、读当前方案、订阅变更（声明了 DomainDef.config 才有） */
+  readonly config: DomainConfigApi;
   log(...args: unknown[]): void;
 }
 
@@ -541,6 +626,11 @@ export interface DomainDef {
   category?: string;
   /** 能力清单：声明本域记录什么、首选 action；缺省时宿主回退到 description + action 列表 */
   capability?: DomainCapability;
+  /**
+   * 配置声明：本域有哪些配置项、分组与默认值。声明之后宿主「配置」页负责渲染与写入，
+   * 插件只读内存缓存（见 DomainSetupApi.config），不再维护自己的配置方案表。
+   */
+  config?: DomainConfigDecl;
   /** 可选的会话角色清单，完整标识由域 id 和本地角色 id 组成。 */
   roles?: DomainRoleDef[];
   /** 业务插件自己的建表/注册逻辑；宿主调用并保存返回值作为清理函数 */
@@ -632,6 +722,11 @@ export interface DomainPublicInfo {
   slotHosts: string[];
   /** 同步参与方式（给 UI/诊断用） */
   sync: { tables: { name: string; mode: SyncMode }[] };
+  /**
+   * 宿主统一配置中心接管了本域的配置（即 DomainDef.config 声明成功）。
+   * 为真时客户端隐藏插件自带的「配置」视图，改由宿主配置页按声明渲染。
+   */
+  hostConfig?: { declared: boolean; groups: number; items: number; localOnly: boolean };
 }
 
 /** 宿主声明的界面插槽 id；插件只能往这些槽贡献组件。 */

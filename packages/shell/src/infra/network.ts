@@ -8,7 +8,7 @@ import type { Subscriber } from "../types/host-types.js";
 import { publicCategories } from "./categories.js";
 import { normalizeUrl } from "./cloud-config.js";
 import { CLEAR_CONFIRM } from "./data-clear.js";
-export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, publicCloudConfig, clearAllData }: any) {
+export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, publicCloudConfig, clearAllData, extraSyncDomains }: any) {
   /** 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。 */
   async function cloudFetch(path: string, init?: RequestInit & { json?: unknown }, retry = true): Promise<any> {
     const headers: Record<string, string> = {
@@ -99,11 +99,17 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
   };
 
   function syncDomains(): SyncDomain[] {
-    return [...domains.values()].map((rec) => ({
-      id: rec.def.id,
-      tables: rec.def.tables,
-      sync: rec.def.sync,
-    }));
+    // 业务域之后接上宿主自己的伪域（统一配置方案）：它们不是可注册插件，
+    // 但同样需要按「域 → 表」参与同步。
+    const extra = typeof extraSyncDomains === "function" ? (extraSyncDomains() as SyncDomain[]) : [];
+    return [
+      ...[...domains.values()].map((rec) => ({
+        id: rec.def.id,
+        tables: rec.def.tables,
+        sync: rec.def.sync,
+      })),
+      ...extra,
+    ];
   }
 
   function ensureSyncIdentity(): { userId: string; deviceId: string; epoch: string } {

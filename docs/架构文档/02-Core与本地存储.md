@@ -7,7 +7,7 @@
 ```mermaid
 flowchart LR
     S["宿主传入数据库路径"] --> O["openDb 创建父目录并打开连接"]
-    O --> B["执行 SCHEMA_SQL，启用 WAL、建立平台表"]
+    O --> B["执行 SCHEMA_SQL，启用 WAL、建立平台表<br/>含 host_event*、sync_* 与 host_config_scheme"]
     B --> M["开启事务，检查旧表实际列"]
     M -->|缺列| A["ALTER TABLE 补列"]
     A --> C["提交，返回同一连接"]

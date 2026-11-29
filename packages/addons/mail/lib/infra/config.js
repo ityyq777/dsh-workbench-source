@@ -1,23 +1,24 @@
 /**
- * 邮件插件的配置项：白名单 schema + 本地读写。
+ * 邮件插件的配置项：声明（唯一事实源）与读取。
  *
- * 与消息、自动化等插件同一套范式：配置只存覆盖项，默认值留在代码里；存放位置是宿主的
- * meta 表（键 `config.mail.<id>`），不建新表、不进同步、不进备份。账户与密码类信息
- * 一律不进这里——凭据仍由保险箱托管。
- * 读取永远宽松（表缺失/JSON 坏/取值越界都回退默认值并给 warnings），只有写入会抛错。
+ * 配置所有权已交给宿主的统一配置中心：
+ * - `configDecl()` 把下面的 GROUPS/ITEMS 映射成宿主声明，在 registerDomain 里登记；
+ * - `bindHostConfig(api)` 在 setup 里接住宿主的 `api.config`（values/scheme/onChange）与
+ *   `api.call`，之后读取一律走模块内缓存，宿主 onChange 时失效；
+ * - 旧的 `mail_config_scheme` 表、meta 覆盖项与方案增删改查已经删除，升级时由宿主按域 id
+ *   把旧表幂等搬进 `host_config_scheme`（方案指针沿用 `configScheme.<domain>.active`）。
+ * 账户与密码类信息一律不进配置——凭据仍由保险箱托管。
+ *
+ * ITEMS 上的 `type` 是插件内部口径（bool/int/multi），只给界面渲染与兼容读回用：
+ * 映射到宿主声明时 bool→switch/boolean、int→slider/number、multi→select/string。
+ * 本插件的 multi 是「单选枚举、值存单个字符串」，不能映射成 multiselect 的 string[]。
  *
  * `apply` 声明生效时机：`mount` 要等视图重新挂载才生效；`background` 写完就由后台重新排期
  * （自动同步用），界面不必刷新。
  */
 
-export const DOMAIN = "mail";
+export const DOMAIN = "wb-addon-mail";
 export const SCHEMA_VERSION = 1;
-export const SCHEME_TABLE = "mail_config_scheme";
-const ACTIVE_KEY = "configScheme.mail.active";
-const DEFAULT_SCHEME_NAME = "本机配置";
-function ensureMeta(db) {
-  if (!tableExists(db, "meta")) db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);");
-}
 
 const GROUPS = [
   { id: "images", zh: "图片", en: "Images" },
@@ -103,12 +104,100 @@ const ITEMS = [
   },
 ];
 
-const BY_ID = new Map(ITEMS.map((item) => [item.id, item]));
-
 /** 枚举项的中文/英文标签：界面与回执都从这里取，避免两处各写一份。 */
 export function valueLabels(item, id) {
   const labels = (item && item.valueLabels) || {};
   return labels[id] || { zh: id, en: id };
+}
+
+// ── 宿主配置中心的声明映射 ────────────────────────────────────────────────
+
+function declItem(item, order) {
+  const decl = {
+    key: item.id,
+    name: item.zh,
+    group: item.group,
+    order: order,
+    default: item.default,
+  };
+  if (item.hintZh) decl.description = item.hintZh;
+  if (item.type === "bool") {
+    decl.uiType = "switch";
+    decl.valueType = "boolean";
+  } else if (item.type === "int") {
+    decl.uiType = "slider";
+    decl.valueType = "number";
+    decl.step = 1;
+    decl.min = item.min;
+    decl.max = item.max;
+  } else if (item.type === "multi") {
+    // 本插件的 multi 是单选枚举（值存单个字符串），映射成 select + string。
+    decl.uiType = "select";
+    decl.valueType = "string";
+    decl.options = (item.values || []).map(function (value) {
+      return { value: value, label: valueLabels(item, value).zh };
+    });
+  } else {
+    throw new Error("配置项 " + item.id + " 的类型无法映射到宿主配置中心：" + item.type);
+  }
+  return decl;
+}
+
+/**
+ * 映射成宿主配置中心要求的 DomainConfigDecl（registerDomain 的 `config` 字段）。
+ * GROUPS/ITEMS 是唯一事实源，这里只做形状转换，不另存一份默认值或范围。
+ */
+export function configDecl() {
+  return {
+    groups: GROUPS.map(function (group, index) {
+      return { key: group.id, title: group.zh, order: index };
+    }),
+    items: ITEMS.map(declItem),
+  };
+}
+
+// ── 宿主配置句柄与读取缓存 ────────────────────────────────────────────────
+
+// setup 时由 bindHostConfig 注入；之后所有读取都走这里，不再直接碰数据库。
+let hostConfig = null;
+let hostCall = null;
+// 缓存的是「默认值 + 宿主覆盖值」合并后的完整值；宿主 onChange 时整份作废。
+let cachedValues = null;
+let unsubscribe = null;
+
+function itemDefaults() {
+  const out = {};
+  for (const item of ITEMS) out[item.id] = item.default;
+  return out;
+}
+
+function hostValues() {
+  if (cachedValues) return cachedValues;
+  const values = itemDefaults();
+  let raw = null;
+  try {
+    raw = hostConfig ? hostConfig.values() : null;
+  } catch {
+    // 宿主拿不到值（例如迁移还没跑完）时按默认值继续，不让界面起不来。
+    raw = null;
+  }
+  if (raw && typeof raw === "object") {
+    for (const item of ITEMS) {
+      if (Object.prototype.hasOwnProperty.call(raw, item.id)) values[item.id] = raw[item.id];
+    }
+  }
+  cachedValues = values;
+  return cachedValues;
+}
+
+function currentScheme() {
+  if (!hostConfig || typeof hostConfig.scheme !== "function") return null;
+  try {
+    const scheme = hostConfig.scheme();
+    return scheme && scheme.id ? { id: String(scheme.id), name: String(scheme.name || "") } : null;
+  } catch {
+    return null;
+  }
 }
 
 // 配置写入后要让后台重新排期（例如把间隔从 5 分钟改成 15 分钟），
@@ -134,243 +223,69 @@ function notifyChange(changed) {
   }
 }
 
-function label(item) {
-  return item.zh + "（" + item.id + "）";
-}
-
-function coerceValue(item, raw) {
-  if (item.type === "bool") {
-    if (typeof raw !== "boolean") throw new Error(label(item) + " 需要 true/false");
-    return raw;
-  }
-  if (item.type === "multi") {
-    const value = String(raw == null ? "" : raw);
-    if (!Array.isArray(item.values) || !item.values.includes(value)) {
-      throw new Error(label(item) + " 只能是 " + (item.values || []).join(" / "));
-    }
-    return value;
-  }
-  if (item.type === "int" || item.type === "number") {
-    const value = Number(raw);
-    if (!Number.isFinite(value)) throw new Error(label(item) + " 需要数字");
-    const min = item.min === undefined ? -Infinity : item.min;
-    const max = item.max === undefined ? Infinity : item.max;
-    if (value < min || value > max) throw new Error(label(item) + " 需要在 " + min + "–" + max + " 之间");
-    return item.type === "int" ? Math.round(value) : value;
-  }
-  throw new Error(label(item) + " 的类型不受支持：" + item.type);
-}
-
-function tableExists(db, name) {
-  try {
-    return !!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(String(name));
-  } catch {
-    return false;
-  }
-}
-
-function tx(db, fn) {
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const result = fn();
-    db.exec("COMMIT");
-    return result;
-  } catch (error) {
+/** 退订宿主变更通知并丢掉缓存；重复调用安全。 */
+export function unbindHostConfig() {
+  if (typeof unsubscribe === "function") {
     try {
-      db.exec("ROLLBACK");
+      unsubscribe();
     } catch {
-      /* ignore rollback failure */
+      // 退订失败不影响重新绑定。
     }
-    throw error;
   }
+  unsubscribe = null;
+  hostConfig = null;
+  hostCall = null;
+  cachedValues = null;
 }
-
-function metaRows(db) {
-  if (!tableExists(db, "meta")) return [];
-  try {
-    return db.prepare("SELECT k,v FROM meta WHERE k LIKE ?").all("config." + DOMAIN + ".%");
-  } catch {
-    return [];
-  }
-}
-
-function metaSet(db, key, value) {
-  db.prepare("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").run(String(key), String(value));
-}
-
-function metaDelete(db, key) {
-  db.prepare("DELETE FROM meta WHERE k=?").run(String(key));
-}
-
-function keyOf(id) {
-  return "config." + DOMAIN + "." + id;
-}
-
-
-/** 当前设备选中的方案 id（只存 meta，不同步）。 */
-function activeSchemeId(db) {
-  if (!tableExists(db, "meta")) return "";
-  const row = db.prepare("SELECT v FROM meta WHERE k=?").get("configScheme.mail.active");
-  return row ? String(row.v) : "";
-}
-
-function ensureSchemeTable(db) {
-  db.exec("CREATE TABLE IF NOT EXISTS mail_config_scheme (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER, rev INTEGER NOT NULL DEFAULT 1)");
-}
-
-function newSchemeId() {
-  return "cs_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-}
-
-function schemeRow(db, id) {
-  if (!id || !tableExists(db, "mail_config_scheme")) return null;
-  return db.prepare("SELECT * FROM mail_config_scheme WHERE id=? AND deleted_at IS NULL").get(String(id)) || null;
-}
-
-function listSchemes(db) {
-  if (!tableExists(db, "mail_config_scheme")) return [];
-  return db.prepare("SELECT id,name,created_at,updated_at,rev FROM mail_config_scheme WHERE deleted_at IS NULL ORDER BY created_at ASC, id ASC").all().map(function (r) {
-    return { id: String(r.id), name: String(r.name), createdAt: r.created_at, updatedAt: r.updated_at, rev: r.rev };
-  });
-}
-
-function normalizeSchemeName(name) {
-  const s = String(name === undefined || name === null ? "" : name).trim();
-  if (!s) throw new Error("方案名称不能为空");
-  if (s.length > 64) throw new Error("方案名称不能超过 64 个字符");
-  return s;
-}
-
-/** 方案 data 只存覆盖项；坏 JSON/未知项/越界都退化为 warning。 */
-function parseSchemeData(row) {
-  const data = {};
-  const warnings = [];
-  let raw;
-  try {
-    raw = JSON.parse(String((row && row.data) || "{}"));
-  } catch (e) {
-    warnings.push({ code: "config_bad_json", message: "配置方案内容不是合法 JSON，已回退默认" });
-    return { data: data, warnings: warnings };
-  }
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-    warnings.push({ code: "config_bad_json", message: "配置方案内容不是对象，已回退默认" });
-    return { data: data, warnings: warnings };
-  }
-  for (const id of Object.keys(raw)) {
-    const item = BY_ID.get(id);
-    if (!item) {
-      warnings.push({ code: "config_unknown_key", id: id, message: "未知配置项已忽略：" + id });
-      continue;
-    }
-    try { data[id] = coerceValue(item, raw[id]); }
-    catch (e) { warnings.push({ code: "config_invalid", id: id, message: String((e && e.message) || e) + "，已回退默认" }); }
-  }
-  return { data: data, warnings: warnings };
-}
-
-function logScheme(db, id, origin, ts) {
-  if (!tableExists(db, "sync_change_log")) return;
-  const row = db.prepare("SELECT * FROM mail_config_scheme WHERE id=?").get(String(id));
-  if (!row) return;
-  const op = row.deleted_at === null || row.deleted_at === undefined ? "upsert" : "delete";
-  db.prepare("INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)").run("mail_config_scheme", String(id), op, JSON.stringify(row), origin || "ui", Number(ts) || Date.now());
-}
-
-function insertScheme(db, id, name, data, ts) {
-  db.prepare("INSERT INTO mail_config_scheme (id,name,data,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,NULL,1)").run(String(id), String(name), JSON.stringify(data || {}), ts, ts);
-}
-
-function writeSchemeData(db, id, data, ts) {
-  db.prepare("UPDATE mail_config_scheme SET data=?, updated_at=?, rev=rev+1 WHERE id=? AND deleted_at IS NULL").run(JSON.stringify(data || {}), ts, String(id));
-}
-
-function createScheme(db, name, data, origin) {
-  const ts = Date.now();
-  const id = newSchemeId();
-  tx(db, function () {
-    insertScheme(db, id, name, data, ts);
-    metaSet(db, "configScheme.mail.active", id);
-    logScheme(db, id, origin, ts);
-  });
-  return id;
-}
-
-/** 旧版本直接写在 meta 里的覆盖项，首次加载时收进一个方案，避免升级丢设置。 */
-function ensureConfigSchemes(db) {
-  ensureMeta(db);
-  ensureSchemeTable(db);
-  const active = activeSchemeId(db);
-  if (active) {
-    if (schemeRow(db, active)) return active;
-    metaDelete(db, "configScheme.mail.active");
-  }
-  const overrides = Object.create(null);
-  const keys = [];
-  for (const row of metaRows(db)) {
-    const id = String(row.k).slice(("config." + DOMAIN + ".").length);
-    const item = BY_ID.get(id);
-    if (!item) continue;
-    try {
-      overrides[id] = coerceValue(item, JSON.parse(String(row.v)));
-      keys.push(row.k);
-    } catch (e) { /* 坏值留给读取阶段报 warning */ }
-  }
-  if (!keys.length) return "";
-  const ts = Date.now();
-  const id = newSchemeId();
-  tx(db, function () {
-    insertScheme(db, id, "本机原有配置", overrides, ts);
-    metaSet(db, "configScheme.mail.active", id);
-    for (const k of keys) metaDelete(db, k);
-    logScheme(db, id, "migration", ts);
-  });
-  return id;
-}
-
-function ensureActiveScheme(db, name) {
-  ensureSchemeTable(db);
-  const active = activeSchemeId(db);
-  if (active && schemeRow(db, active)) return active;
-  return createScheme(db, name || "本机配置", {}, "ui");
-}
-
 
 /**
- * 读取配置：默认值 ← 当前方案的覆盖项，再附 warnings。
- * 坏 JSON、非法值、未知/已废弃 id 都不会抛错。
+ * 接住宿主统一配置中心（setup 里调用一次）。
+ * 保存 `api.config` 与 `api.call`，订阅变更通知：宿主改值/重置/换方案后立刻作废缓存，
+ * 再把变更广播给后台排期（auto-sync）。
  */
-export function loadConfig(db) {
+export function bindHostConfig(api) {
+  if (!api || typeof api !== "object") throw new Error("bindHostConfig 需要 setup 注入的 api");
+  unbindHostConfig();
+  const handle = api.config || null;
+  hostConfig = handle && typeof handle.values === "function" ? handle : null;
+  hostCall = typeof api.call === "function" ? api.call : null;
+  if (hostConfig && typeof hostConfig.onChange === "function") {
+    unsubscribe = hostConfig.onChange(function (change) {
+      cachedValues = null;
+      notifyChange((change && change.itemKeys) || []);
+    });
+  }
+  return unbindHostConfig;
+}
+
+/**
+ * 生效中的配置值（含默认值）。
+ * 读取走宿主配置中心缓存，返回拷贝，调用方改它不会污染缓存。
+ */
+export function loadConfig() {
+  const values = Object.assign({}, hostValues());
   const overrides = {};
-  const values = {};
-  const warnings = [];
-  for (const item of ITEMS) values[item.id] = item.default;
-  const active = activeSchemeId(db);
-  if (!active) return { values: values, overrides: overrides, warnings: warnings, scheme: null };
-  const row = schemeRow(db, active);
-  if (!row) {
-    metaDelete(db, "configScheme.mail.active");
-    return { values: values, overrides: overrides, warnings: warnings, scheme: null };
+  for (const item of ITEMS) {
+    if (JSON.stringify(values[item.id]) !== JSON.stringify(item.default)) overrides[item.id] = values[item.id];
   }
-  const parsed = parseSchemeData(row);
-  for (const id of Object.keys(parsed.data)) {
-    overrides[id] = parsed.data[id];
-    values[id] = parsed.data[id];
-  }
-  for (const warning of parsed.warnings) warnings.push(warning);
   return {
     values: values,
     overrides: overrides,
-    warnings: warnings,
-    scheme: { id: String(row.id), name: String(row.name), updatedAt: row.updated_at },
+    warnings: [],
+    scheme: currentScheme(),
   };
 }
 
-export function configValues(db) {
-  return loadConfig(db).values;
+export function configValues() {
+  return loadConfig().values;
 }
 
-export function configState(db) {
-  const loaded = loadConfig(db);
+/**
+ * 兼容旧的读取形状（配置视图隐藏后只剩测试与内部排查用）。
+ * 旧字段 `table`/`schemes` 随 `mail_config_scheme` 一起退场，方案列表由宿主配置页负责。
+ */
+export function configState() {
+  const loaded = loadConfig();
   return {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
@@ -379,9 +294,7 @@ export function configState(db) {
     values: loaded.values,
     overrides: loaded.overrides,
     warnings: loaded.warnings,
-    table: "mail_config_scheme",
     scheme: loaded.scheme,
-    schemes: listSchemes(db),
   };
 }
 
@@ -404,105 +317,43 @@ function publicItem(item) {
   };
 }
 
-export function writeConfig(db, raw, origin) {
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("values 需要 { 配置项: 值 } 形式");
-  const ids = Object.keys(raw);
-  if (!ids.length) throw new Error("没有要保存的配置项");
-  const prepared = [];
-  for (const id of ids) {
-    const item = BY_ID.get(id);
-    if (!item) throw new Error("未知配置项：" + id + "（可用 mail.configGet 查看全部）");
-    prepared.push({ id: id, value: coerceValue(item, raw[id]) });
-  }
-  const ts = Date.now();
-  const schemeId = ensureActiveScheme(db, "本机配置");
-  const row = schemeRow(db, schemeId);
-  if (!row) throw new Error("配置方案不存在，请重新选择方案");
-  const data = parseSchemeData(row).data;
-  for (const item of prepared) data[item.id] = item.value;
-  writeSchemeData(db, schemeId, data, ts);
-  logScheme(db, schemeId, origin, ts);
-  notifyChange(prepared.map((row) => row.id));
-  return {
-    changed: prepared.map((row) => row.id),
-    values: loadConfig(db).values,
-    warnings: loadConfig(db).warnings,
-    state: configState(db),
-    schemeId: schemeId,
-  };
-}
+// ── 兼容 action：一律转调宿主 wb.configCenter* ───────────────────────────
 
-export function resetConfig(db, ids) {
-  const targets = Array.isArray(ids) && ids.length ? ids : ITEMS.map((item) => item.id);
-  for (const id of targets) {
-    if (!BY_ID.has(id)) throw new Error("未知配置项：" + id);
-  }
-  const active = activeSchemeId(db);
-  const row = active ? schemeRow(db, active) : null;
-  if (!row) return { reset: targets.slice(), values: loadConfig(db).values, warnings: loadConfig(db).warnings, state: configState(db) };
-  const data = parseSchemeData(row).data;
-  for (const id of targets) delete data[id];
-  const ts = Date.now();
-  writeSchemeData(db, active, data, ts);
-  logScheme(db, active, "ui", ts);
-  notifyChange(targets.slice());
-  return { reset: targets.slice(), values: loadConfig(db).values, warnings: loadConfig(db).warnings, state: configState(db) };
-}
+const DEPRECATED = "已由宿主配置中心接管，保留一个版本：内部转调 wb.configCenter*，原样返回宿主回执。";
 
-function schemeCreate(db, name, from, origin) {
-  const source = from === "default" ? {} : loadConfig(db).overrides;
-  const id = createScheme(db, name, source, origin);
-  return { id: id, state: configState(db) };
-}
-
-function schemeRename(db, id, name) {
-  if (!id) throw new Error("缺少方案 id");
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  const ts = Date.now();
-  db.prepare("UPDATE mail_config_scheme SET name=?, updated_at=?, rev=rev+1 WHERE id=?").run(normalizeSchemeName(name), ts, String(id));
-  logScheme(db, id, "ui", ts);
-  return { id: String(id), state: configState(db) };
-}
-
-function schemeDelete(db, id) {
-  if (!id) throw new Error("缺少方案 id");
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  const ts = Date.now();
-  tx(db, function () {
-    db.prepare("UPDATE mail_config_scheme SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, String(id));
-    if (activeSchemeId(db) === String(id)) metaDelete(db, "configScheme.mail.active");
-    logScheme(db, id, "ui", ts);
-  });
-  return { id: String(id), state: configState(db) };
-}
-
-function schemeActivate(db, id) {
-  if (id === undefined || id === null || id === "") {
-    metaDelete(db, "configScheme.mail.active");
-    return { id: null, state: configState(db) };
-  }
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  metaSet(db, "configScheme.mail.active", String(id));
-  return { id: String(id), state: configState(db) };
+function schemeName(snapshot) {
+  const list = snapshot && Array.isArray(snapshot.schemes) ? snapshot.schemes : [];
+  const hit = list.filter(function (scheme) {
+    return scheme.id === (snapshot && snapshot.activeSchemeId);
+  })[0];
+  return hit ? hit.name : "";
 }
 
 export function registerConfigActions(api) {
-  const db = api.db;
-  ensureConfigSchemes(db);
   const action = api.action;
+
+  // 宿主 invoke 的回执是 { result, text, domainId }，这里只取 result 原样返回，不二次整形。
+  function forward(name, args) {
+    if (!hostCall) throw new Error("宿主配置中心未就绪：需要 setup 先调用 bindHostConfig(api)");
+    return Promise.resolve(hostCall(name, args)).then(function (reply) {
+      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
+      return reply;
+    });
+  }
+
   action("mail.configGet", {
-    description: "只读：邮件插件的配置项定义、当前值、当前方案与全部方案（远程图片、HTML 排版、打开即已读、每次加载封数、自动同步）",
+    description: "只读：邮件插件的配置（远程图片、HTML 排版、打开即已读、每次加载封数、自动同步）。" + DEPRECATED,
     input: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => configState(api.db),
-    render: (r) =>
-      "邮件配置 " + Object.keys(r.values || {}).length + " 项；覆盖 " + Object.keys(r.overrides || {}).length + " 项" +
-      (r.warnings && r.warnings.length ? "；warnings " + r.warnings.length : "") + "。",
+    execute: () => forward("wb.configCenterGet", { domain: DOMAIN }),
+    render: (r) => {
+      const values = (r && r.values) || {};
+      const overrides = (r && r.overrides) || {};
+      return "邮件配置 " + Object.keys(values).length + " 项；覆盖 " + Object.keys(overrides).length + " 项。";
+    },
   });
+
   action("mail.configSet", {
-    description: "写入邮件插件的配置覆盖项（类型与范围校验，越界抛错）；配置写入当前方案，方案参与云端同步与备份，但从不含账户凭据",
+    description: "写入邮件配置（类型与范围由宿主配置中心按声明校验，越界抛错）。" + DEPRECATED,
     input: {
       type: "object",
       properties: {
@@ -511,47 +362,67 @@ export function registerConfigActions(api) {
       required: ["values"],
     },
     examples: [{ purpose: "关闭远程图片并改成每次 30 封", args: { values: { "images.remote": false, "list.pageSize": 30 } } }],
-    execute: (args, ctx) => writeConfig(api.db, args.values, ctx && ctx.origin),
-    render: (r) => "已更新邮件配置：" + (r.changed || []).join("、"),
+    execute: (args) => forward("wb.configCenterSet", { domain: DOMAIN, values: (args && args.values) || {} }),
+    render: (r) =>
+      "已更新邮件配置：" +
+      ((r && Array.isArray(r.changed) ? r.changed : []).map((change) => change.key).join("、") || "无变化"),
   });
+
   action("mail.configReset", {
-    description: "从当前方案里清除邮件配置覆盖项；不传 ids 表示全部重置",
+    description: "把邮件配置恢复成声明默认值；不传 ids 表示全部重置。" + DEPRECATED,
     input: {
       type: "object",
       properties: { ids: { type: "array", items: { type: "string" }, description: "要重置的配置项 id 列表" } },
     },
-    execute: (args) => resetConfig(api.db, args.ids),
-    render: (r) => "已重置 " + (r.reset || []).length + " 个邮件配置项。",
+    execute: (args) => {
+      const payload = { domain: DOMAIN };
+      const ids = args && Array.isArray(args.ids) ? args.ids : [];
+      if (ids.length) payload.keys = ids;
+      return forward("wb.configCenterReset", payload);
+    },
+    render: (r) => "已重置 " + ((r && Array.isArray(r.reset) ? r.reset : []).length) + " 个邮件配置项。",
   });
 
-
-  api.action("mail.configSchemeCreate", {
-    description: "新建配置方案并立即切换过去；from=current 复制当前值，from=default 从插件默认值开始",
-    input: { type: "object", properties: { name: { type: "string", description: "方案名称，1–64 个字符" }, from: { type: "string", enum: ["current", "default"] } }, required: ["name"] },
-    execute: function (args, ctx) { return schemeCreate(db, args && args.name, args && args.from, ctx && ctx.origin); },
-    render: function (r) { return "已新建并启用配置方案：" + r.state.scheme.name; },
+  action("mail.configSchemeCreate", {
+    description: "新建配置方案并立即切换过去；from=current 复制当前值，from=default 从插件默认值开始。" + DEPRECATED,
+    input: {
+      type: "object",
+      properties: {
+        name: { type: "string", description: "方案名称，1–64 个字符" },
+        from: { type: "string", enum: ["current", "default"] },
+      },
+      required: ["name"],
+    },
+    execute: (args) =>
+      forward("wb.configCenterSchemeCreate", {
+        domain: DOMAIN,
+        name: args && args.name,
+        from: (args && args.from) === "default" ? "default" : "current",
+      }),
+    render: (r) => "已新建并启用配置方案：" + (schemeName(r) || String(r && r.activeSchemeId)),
   });
 
-  api.action("mail.configSchemeRename", {
-    description: "重命名配置方案",
+  action("mail.configSchemeRename", {
+    description: "重命名配置方案。" + DEPRECATED,
     input: { type: "object", properties: { id: { type: "string" }, name: { type: "string" } }, required: ["id", "name"] },
-    execute: function (args) { return schemeRename(db, args && args.id, args && args.name); },
-    render: function (r) { return "配置方案已改名：" + r.state.scheme.name; },
+    execute: (args) => forward("wb.configCenterSchemeRename", { domain: DOMAIN, id: args && args.id, name: args && args.name }),
+    render: (r) => "配置方案已改名：" + (schemeName(r) || String(r && r.activeSchemeId)),
   });
 
-  api.action("mail.configSchemeDelete", {
-    description: "软删除配置方案；删除的是当前方案时回到「不使用方案」",
+  action("mail.configSchemeDelete", {
+    description: "删除配置方案；删除的是当前方案时回到不使用方案。" + DEPRECATED,
     input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
-    execute: function (args) { return schemeDelete(db, args && args.id); },
-    render: function () { return "配置方案已删除"; },
+    execute: (args) => forward("wb.configCenterSchemeDelete", { domain: DOMAIN, id: args && args.id }),
+    render: () => "配置方案已删除。",
   });
 
-  api.action("mail.configSchemeActivate", {
-    description: "切换当前设备的配置方案；id 传空表示不使用方案、回到插件默认配置",
+  action("mail.configSchemeActivate", {
+    description: "切换当前设备的配置方案；id 传空表示不使用方案、回到插件默认配置。" + DEPRECATED,
     input: { type: "object", properties: { id: { type: "string" } } },
-    execute: function (args) { return schemeActivate(db, args && args.id); },
-    render: function (r) { return r.id ? "已切换配置方案" : "已改为不使用方案（插件默认配置）"; },
+    execute: (args) => {
+      const id = args && args.id;
+      return forward("wb.configCenterSchemeActivate", { domain: DOMAIN, id: id === undefined || id === "" ? null : id });
+    },
+    render: (r) => (r && r.activeSchemeId ? "已切换配置方案" : "已改为不使用方案（插件默认配置）"),
   });
-
-
 }

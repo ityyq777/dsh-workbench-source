@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const ROOT = new URL("../", import.meta.url).pathname;
-const libPath = join(ROOT, "packages/shell/lib/actions/host-addons.js");
+const libPath = join(ROOT, "packages/shell/lib/actions/host/host-addons.js");
 
 function assert(cond, message) {
   if (!cond) throw new Error("断言失败：" + message);

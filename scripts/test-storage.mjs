@@ -3,8 +3,11 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { setup, apply, storageSync } from "../packages/addons/storage/lib/index.js";
 import { exportStorageData, importStorageData } from "../packages/addons/storage/lib/infra/backup.js";
+import { configDecl } from "../packages/addons/storage/lib/infra/config.js";
 import { ensureSchema as ensureTagsSchema } from "../packages/addons/tags/lib/db/db.js";
 import { exportTagsData, importTagsData } from "../packages/addons/tags/lib/infra/backup.js";
+import { createConfigCenter } from "../packages/shell/lib/config/config-center.js";
+import { createHostConfigActions } from "../packages/shell/lib/config/host-config-actions.js";
 const db = new DatabaseSync(":memory:"),
   defs = {},
   events = [];
@@ -12,12 +15,28 @@ let enabled = false;
 db.exec(
   "CREATE TABLE sync_change_log(seq INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)",
 );
+// 配置已交给宿主统一配置中心：测试里接真实配置中心（内存库），
+// 这样能同时验证声明合法、读值走 api.config.values()、兼容 action 转调 wb.configCenter*。
+const HOST_DOMAIN = "wb-addon-storage";
+db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+const hostCenter = createConfigCenter({ db, log: () => {} });
+hostCenter.register(HOST_DOMAIN, configDecl());
+const hostConfigActions = createHostConfigActions(hostCenter);
+const hostActionCalls = [];
 const api = {
   db,
   action: (name, def) => (defs[name] = def),
   emit: (...args) => events.push(args),
   log: () => {},
   hasAddon: (id) => id === "wb-addon-tags" && enabled,
+  addon: { id: HOST_DOMAIN, version: "" },
+  config: hostCenter.api(HOST_DOMAIN),
+  call: async (name, args) => {
+    hostActionCalls.push(name);
+    const def = hostConfigActions.get(name);
+    if (!def) throw new Error("测试替身未实现宿主 action：" + name);
+    return { result: await def.execute(args || {}) };
+  },
 };
 setup(api);
 const call = (name, args = {}) => defs[name].execute(args, { origin: "ui" });
@@ -91,10 +110,32 @@ assert.equal(events.length, ev);
 assert.equal(call("storage.get", { id: first.id }).name, "电池");
 assert.equal(call("storage.get", { id: first.id }).tags.length, 2);
 db.exec("DROP TRIGGER reject_log");
-const state = call("storage.configGet");
-assert.equal(state.items.length, 8);
+// ── 配置：声明交给宿主，读取走 api.config.values()，旧 action 变兼容层 ──
+// 声明形状自检（宿主 register 时已校验过一遍，这里守住事实源不被改坏）。
+const decl = configDecl();
+assert.equal(decl.groups.length, 3);
+assert.deepEqual(decl.groups.map((g) => g.key), ["ui", "list", "data"]);
+assert.equal(decl.items.length, 8);
+for (const item of decl.items) {
+  assert.ok(decl.groups.some((g) => g.key === item.group), item.key + " 必须落在已声明分组");
+  assert.ok(["switch", "slider", "input", "textarea", "select", "multiselect"].includes(item.uiType));
+  assert.ok(["boolean", "number", "string", "string[]"].includes(item.valueType));
+  if (item.uiType === "select") {
+    assert.ok(item.options.length > 0, item.key + " 枚举必须有 options");
+    assert.ok(item.options.some((o) => o.value === item.default), item.key + " 默认值必须在 options 内");
+  }
+  if (item.uiType === "switch") assert.equal(typeof item.default, "boolean");
+}
+// 插件不再自建旧配置表；宿主配置表由配置中心创建。
+assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE name='storage_config_scheme'").get(), undefined, "插件不再自建 storage_config_scheme");
+assert.ok(db.prepare("SELECT name FROM sqlite_master WHERE name='host_config_scheme'").get(), "方案存在宿主表");
+// 读值走宿主：api.config.values() 里没有覆盖项时等于声明默认值。
+const state = await call("storage.configGet");
+assert.equal(state.domain, HOST_DOMAIN);
+assert.equal(state.declared.items.length, 8);
 assert.equal(state.values["ui.bodyMode"], "markdown");
-call("storage.configSet", {
+assert.equal(state.overrides["ui.bodyMode"], undefined);
+await call("storage.configSet", {
   values: {
     "list.pageSize": 24,
     "list.sortColumn": "name",
@@ -106,14 +147,24 @@ call("storage.configSet", {
     "ui.bodyMode": "text",
   },
 });
+// 宿主写入后监听器已清缓存，业务读值立刻生效（不再读写插件自己的表）。
 assert.equal(call("storage.list").size, 24);
-assert.equal(call("storage.configGet").values["ui.bodyMode"], "text");
-assert.throws(() => call("storage.configSet", { values: { "ui.bodyMode": "html" } }), /非法/);
-assert.throws(() => call("storage.configSet", { values: { "list.pageSize": 16, unknown: true } }), /未知/);
-assert.equal(call("storage.configGet").values["list.pageSize"], 24);
-call("storage.configReset");
-assert.equal(call("storage.configGet").values["ui.bodyMode"], "markdown");
-assert.equal(call("storage.configOptions").domain, "storage");
+assert.equal((await call("storage.configGet")).values["ui.bodyMode"], "text");
+await assert.rejects(() => call("storage.configSet", { values: { "ui.bodyMode": "html" } }), /非法/);
+await assert.rejects(() => call("storage.configSet", { values: { "list.pageSize": 16, unknown: true } }), /未知/);
+assert.equal((await call("storage.configGet")).values["list.pageSize"], 24);
+await call("storage.configReset");
+assert.equal((await call("storage.configGet")).values["ui.bodyMode"], "markdown");
+const options = await call("storage.configOptions");
+assert.equal(options.domain, HOST_DOMAIN);
+// 兼容层确实转调了宿主 action，而不是自己算。
+for (const name of ["wb.configCenterGet", "wb.configCenterSet", "wb.configCenterReset"]) {
+  assert.ok(hostActionCalls.includes(name), "兼容 action 应转调 " + name);
+}
+// 兼容 action 仍注册着（旧客户端继续可用），但都标了 deprecated。
+for (const name of Object.keys(defs).filter((k) => k.startsWith("storage.config"))) {
+  assert.match(defs[name].description, /宿主配置中心/);
+}
 // 数据页 action 已下线：数据浏览走宿主统一「数据」页，逐列筛选由 storage.list 承担。
 assert.equal(defs["storage.dataTables"], undefined, "storage.dataTables 已下线");
 assert.equal(defs["storage.dataQuery"], undefined, "storage.dataQuery 已下线");
@@ -124,6 +175,8 @@ db.prepare("INSERT INTO tag_mapping VALUES('foreign','t1','site-1','site',1,1,NU
 const backup = exportStorageData(api);
 assert.equal(backup.storage.find((r) => r.id === first.id).location, "储物柜 A 层", "export keeps location");
 assert.equal(backup.tagMappings.length, 2);
+// 配置方案归宿主配置中心，物品备份不再携带旧配置表快照。
+assert.equal(Object.prototype.hasOwnProperty.call(backup, "configSchemes"), false, "备份不应再导出 configSchemes");
 const foreign = { ...backup.tagMappings[0], id: "foreign", updated_at: Date.now() + 1000 };
 let result = importStorageData(api, JSON.stringify({ ...backup, tagMappings: [foreign] }), { policy: "overwrite" });
 assert.equal(result.ok, false);
@@ -159,9 +212,10 @@ db2.exec(
 );
 result = importStorageData(api2, JSON.stringify(backup));
 assert.equal(result.ok, true);
-assert.equal(result.imported, 24);
-assert.equal(importStorageData(api2, JSON.stringify(backup), { policy: "skip" }).skipped, 24);
-assert.equal(importStorageData(api2, JSON.stringify(backup)).skipped, 24);
+// 23 = 21 条物品 + 2 条标签映射；旧配置方案行不再随备份走，所以比 1.6.x 少 1 行。
+assert.equal(result.imported, 23);
+assert.equal(importStorageData(api2, JSON.stringify(backup), { policy: "skip" }).skipped, 23);
+assert.equal(importStorageData(api2, JSON.stringify(backup)).skipped, 23);
 const incoming = {
   ...backup,
   storage: backup.storage.map((r) => ({ ...r, remark: "新备份", updated_at: r.updated_at + 10000 })),
@@ -273,6 +327,9 @@ assert.equal(domain.id, "wb-addon-storage");
 const pkg = JSON.parse(readFileSync(new URL("../packages/addons/storage/package.json", import.meta.url), "utf8"));
 assert.equal(domain.version, pkg.version);
 assert.equal(domain.views.find((v) => v.id === "stats").title.zh, "统计");
+// 配置视图已交给宿主统一配置页：插件不再注册 config 视图，只留声明。
+assert.equal(domain.views.some((v) => v.id === "config"), false, "插件不应再注册配置视图");
+assert.deepEqual(domain.config, configDecl(), "registerDomain 必须带 config 声明");
 assert.deepEqual(domain.tables, ["storage"]);
 assert.deepEqual(domain.capability.requires, []);
 for (const def of Object.values(defs)) for (const key of def.input.required || []) assert.ok(def.input.properties[key]);

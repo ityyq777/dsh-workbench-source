@@ -13,6 +13,7 @@ var CloudSettings = require("./cloud-settings.cjs");
 var schemes = require("../../addons/lib/config-scheme-bar.cjs");
 var SW = require("../../addons/lib/switch.cjs");
 var NF = require("../../addons/lib/number-field.cjs");
+var DomainsConfig = require("./host-config-domains.cjs").DomainsConfig;
 
 /**
  * 数据页的目录由宿主 action 下发（wb.dataTables）：宿主内置平台表 + 各业务域声明
@@ -191,6 +192,16 @@ function configBody(deps, view) {
     }, "schemes") : null,
     body,
     jsx.jsx(CloudSettings, { React: deps.React, jsx: jsx, api: deps.api, t: t }, "cloud"),
+    // 业务域配置：插件只声明 schema，表单由宿主按声明渲染（不再有各自的配置页）。
+    jsx.jsx(DomainsConfig, {
+      React: deps.React, jsx: jsx, lang: deps.lang, call: hostApi(deps.api).call,
+      resetDefault: t("reset_default"),
+      schemeCopy: {
+        none: t("config_scheme_none"), defaultHint: t("config_scheme_default"),
+        syncedHint: t("config_scheme_local"), confirmDelete: t("config_scheme_delete"),
+        fromDefault: t("config_scheme_from_default"),
+      },
+    }, "domains"),
     view.toast ? jsx.jsx("div", { className: "wb-toast", children: view.toast }) : null,
   ]);
 }

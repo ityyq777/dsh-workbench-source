@@ -72,12 +72,6 @@ function definition(host) {
         title: { zh: "弹幕库", en: "Library" },
         component: require("./views/library.cjs"),
       },
-      {
-        id: "config",
-        icon: tab("settings"),
-        title: { zh: "配置", en: "Settings" },
-        component: require("./views/config.cjs"),
-      },
     ],
   };
 }

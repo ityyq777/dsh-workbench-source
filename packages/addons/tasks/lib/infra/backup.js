@@ -97,18 +97,6 @@ function workspaceLinkValues(row) {
   return [expected, workspaceId, taskId, ...stamps(row)];
 }
 
-function schemeValues(row) {
-  const id = identity(row.id, "task_config_scheme.id");
-  const name = asText(row.name).trim();
-  if (!name) throw new Error("配置方案名称为空：" + id);
-  let data = row.data;
-  if (typeof data === "string") {
-    try { data = JSON.parse(data); } catch { throw new Error("配置方案 JSON 损坏：" + id); }
-  }
-  if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("配置方案内容不是对象：" + id);
-  return [id, name, JSON.stringify(data), ...stamps(row)];
-}
-
 const DEFINITIONS = [
   ["task_node", "taskNodes", "id,name,description,type,parent_id,path,sort,depth,created_at,updated_at,deleted_at,rev", nodeValues],
   ["task_timeline", "taskTimelines", "id,title,description,created_at,updated_at,deleted_at,rev", timelineValues],
@@ -116,7 +104,8 @@ const DEFINITIONS = [
   ["task_timeline_link", "taskTimelineLinks", "id,task_id,timeline_id,created_at,updated_at,deleted_at,rev", linkValues],
   ["task_workspace", "taskWorkspaces", "id,title,name,description,dir,created_at,updated_at,deleted_at,rev", workspaceValues],
   ["task_workspace_link", "taskWorkspaceLinks", "id,workspace_id,task_id,created_at,updated_at,deleted_at,rev", workspaceLinkValues],
-  ["task_config_scheme", "configSchemes", "id,name,data,created_at,updated_at,deleted_at,rev", schemeValues],
+  // 配置方案已移交宿主统一配置中心（host_config_scheme），不再随任务备份导入导出；
+  // 旧备份里的 configSchemes 键会被忽略，不影响恢复。
 ];
 
 function identity(value, field) {
@@ -157,8 +146,8 @@ function prepareBackup(data) {
   const prepared = [];
   for (const [table, key, columnText, convert] of DEFINITIONS) {
     if (legacy && (table === "task_timeline" || table === "task_timeline_link")) continue;
-    // 旧版备份没有后来新增的表（工作区两张、配置方案），缺键按空数组处理，不阻断恢复。
-    const optional = table === "task_workspace" || table === "task_workspace_link" || table === "task_config_scheme";
+    // 旧版备份没有后来新增的表（工作区两张），缺键按空数组处理，不阻断恢复。
+    const optional = table === "task_workspace" || table === "task_workspace_link";
     const rows = key === "taskDeps" ? [] : (data[key] === undefined && optional ? [] : data[key]);
     if (!Array.isArray(rows)) throw new Error("任务备份结构不完整：" + key);
     const columns = columnText.split(",");

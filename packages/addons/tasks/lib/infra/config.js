@@ -1,22 +1,21 @@
 /**
- * 任务插件的配置项：白名单 schema + 配置方案读写。
+ * 任务插件的配置项：白名单声明 + 宿主统一配置中心的读缓存。
  *
- * 每个设备可以「不使用方案」（等于插件默认值），也可以从配置方案表
- * `task_config_scheme` 里选一个方案。方案只存覆盖项（默认值留在代码里），
- * 参与云端同步与备份；本机当前选中哪个方案只写 meta
- * （`configScheme.tasks.active`），不同步、不进备份，所以每台设备可以各选各的。
- * 读取永远宽松：表缺失/JSON 坏/取值越界都回退默认值并给出 warnings；
- * 只有写入会抛错（带 id 与原因）。旧版本直接写在 meta 里的覆盖项会在首次
- * 加载时自动收进「本机原有配置」方案，避免升级后设置丢失。
+ * 配置的定义（ITEMS/GROUPS）仍是本文件里的唯一事实源，但「配置方案」的存储、
+ * 校验与写入全部交给宿主：registerDomain 时用 configDecl() 声明，宿主登记到
+ * host_config_scheme，并按 `configScheme.<业务域>.active` 决定本机当前方案。
+ * 因此本文件不再建表、不再读写 meta 覆盖项、也不再做方案 CRUD。
+ *
+ * 读取路径是 `api.config.values()` 的本地缓存：首次读取时整份取回并按声明校验
+ * 一次（越界/坏值回退默认并记 warning，与旧行为一致），宿主 onChange 时失效。
+ * 旧配置 action（tasks.configGet 等）保留为兼容层，转调 wb.configCenter*。
  */
-
-import { logChange, tableExists, tx } from "../db/db.js";
 
 export const DOMAIN = "tasks";
 export const SCHEMA_VERSION = 1;
-export const SCHEME_TABLE = "task_config_scheme";
-const ACTIVE_KEY = "configScheme.tasks.active";
-const DEFAULT_SCHEME_NAME = "本机配置";
+// 宿主配置中心按业务域 id（registerDomain 的 id）索引，不是这里的 DOMAIN 简名；
+// 旧配置表迁移也用同一个 id 推短名（wb-addon-tasks → task_config_scheme）。
+const DEFAULT_HOST_DOMAIN = "wb-addon-tasks";
 
 const GROUPS = [
   { id: "ui", zh: "界面", en: "Interface" },
@@ -210,206 +209,156 @@ const ITEMS = [
 const BY_ID = Object.create(null);
 for (const item of ITEMS) BY_ID[item.id] = item;
 
-function keyOf(id) {
-  return "config." + DOMAIN + "." + id;
-}
-
-function ensureMeta(db) {
-  if (!tableExists(db, "meta")) {
-    db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);");
-  }
-}
-
-function metaSet(db, key, value) {
-  db.prepare("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").run(String(key), String(value));
-}
-
-function metaDelete(db, key) {
-  db.prepare("DELETE FROM meta WHERE k=?").run(String(key));
-}
-
-function metaRows(db) {
-  try {
-    return db.prepare("SELECT k,v FROM meta WHERE k LIKE ?").all("config." + DOMAIN + ".%");
-  } catch (e) {
-    return [];
-  }
-}
-
-function metaGet(db, key) {
-  try {
-    const row = db.prepare("SELECT v FROM meta WHERE k=?").get(String(key));
-    return row ? String(row.v) : "";
-  } catch (e) {
-    return "";
-  }
-}
-
-function ensureSchemeTable(db) {
-  db.exec(
-    "CREATE TABLE IF NOT EXISTS " + SCHEME_TABLE + " (" +
-      "id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, " +
-      "created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, " +
-      "deleted_at INTEGER, rev INTEGER NOT NULL DEFAULT 1)"
-  );
-}
-
-function newSchemeId() {
-  return "cs_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-}
-
-function activeSchemeId(db) {
-  return metaGet(db, ACTIVE_KEY);
-}
-
-function schemeRow(db, id) {
-  if (!id || !tableExists(db, SCHEME_TABLE)) return null;
-  return db.prepare("SELECT * FROM " + SCHEME_TABLE + " WHERE id=? AND deleted_at IS NULL").get(String(id)) || null;
-}
-
-function listSchemes(db) {
-  if (!tableExists(db, SCHEME_TABLE)) return [];
-  return db
-    .prepare("SELECT id,name,created_at,updated_at,rev FROM " + SCHEME_TABLE + " WHERE deleted_at IS NULL ORDER BY created_at ASC, id ASC")
-    .all()
-    .map(function (row) {
-      return { id: String(row.id), name: String(row.name), createdAt: row.created_at, updatedAt: row.updated_at, rev: row.rev };
-    });
-}
-
-function normalizeSchemeName(name) {
-  const text = String(name === undefined || name === null ? "" : name).trim();
-  if (!text) throw new Error("方案名称不能为空");
-  if (text.length > 64) throw new Error("方案名称不能超过 64 个字符");
-  return text;
-}
-
-/** 解析方案 data 列：坏 JSON/未知项/越界值都只记 warning，不让整份配置不可用。 */
-function parseSchemeData(row) {
-  const data = Object.create(null);
-  const warnings = [];
-  let raw;
-  try {
-    raw = JSON.parse(String((row && row.data) || "{}"));
-  } catch (e) {
-    warnings.push({ code: "scheme_bad_json", message: "配置方案的 JSON 损坏，已回退默认值" });
-    return { data: data, warnings: warnings };
-  }
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-    warnings.push({ code: "scheme_bad_shape", message: "配置方案内容不是对象，已回退默认值" });
-    return { data: data, warnings: warnings };
-  }
-  for (const id of Object.keys(raw)) {
-    const item = BY_ID[id];
-    if (!item) {
-      warnings.push({ code: "config_unknown_key", id: id, message: "方案里的未知配置项已忽略：" + id });
-      continue;
-    }
-    try {
-      data[id] = coerceValue(item, raw[id]);
-    } catch (e) {
-      warnings.push({ code: "config_invalid", id: id, message: String((e && e.message) || e) + "，已回退默认" });
-    }
-  }
-  return { data: data, warnings: warnings };
-}
-
-function logScheme(db, id, origin, ts) {
-  if (!tableExists(db, "sync_change_log")) return;
-  const row = db.prepare("SELECT * FROM " + SCHEME_TABLE + " WHERE id=?").get(String(id));
-  if (!row) return;
-  logChange(db, SCHEME_TABLE, id, row.deleted_at === null || row.deleted_at === undefined ? "upsert" : "delete", row, String(origin || "ui"), Number(ts) || Date.now());
-}
-
-function insertScheme(db, id, name, data, ts) {
-  db.prepare(
-    "INSERT INTO " + SCHEME_TABLE + " (id,name,data,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,NULL,1)"
-  ).run(String(id), String(name), JSON.stringify(data || {}), ts, ts);
-}
-
-function writeSchemeData(db, id, data, ts) {
-  db.prepare("UPDATE " + SCHEME_TABLE + " SET data=?, updated_at=?, rev=rev+1 WHERE id=? AND deleted_at IS NULL").run(
-    JSON.stringify(data || {}),
-    ts,
-    String(id)
-  );
-}
-
-function createScheme(db, name, data) {
-  const ts = Date.now();
-  const id = newSchemeId();
-  tx(db, function () {
-    insertScheme(db, id, normalizeSchemeName(name), data, ts);
-    metaSet(db, ACTIVE_KEY, id);
-  });
-  return id;
-}
-
-function ensureActiveScheme(db, name) {
-  const active = activeSchemeId(db);
-  if (active && schemeRow(db, active)) return active;
-  return createScheme(db, name || DEFAULT_SCHEME_NAME, {});
-}
-
-/**
- * 建表 + 旧数据迁移：旧版本把覆盖项直接写在 meta 的 `config.tasks.<id>` 里，
- * 升级后没有选中方案时把这些值收进「本机原有配置」并设为当前方案，避免用户设置丢失。
- * 没改过配置的设备不会创建任何方案。
- */
-function ensureConfigSchemes(db) {
-  ensureMeta(db);
-  ensureSchemeTable(db);
-  const active = activeSchemeId(db);
-  if (active) {
-    if (schemeRow(db, active)) return active;
-    metaDelete(db, ACTIVE_KEY);
-  }
-  const overrides = Object.create(null);
-  const legacyKeys = [];
-  const prefix = "config." + DOMAIN + ".";
-  for (const row of metaRows(db)) {
-    const id = String(row.k).slice(prefix.length);
-    const item = BY_ID[id];
-    if (!item) continue;
-    try {
-      overrides[id] = coerceValue(item, JSON.parse(String(row.v)));
-      legacyKeys.push(String(row.k));
-    } catch (e) {
-      // 坏值继续留在 meta 里等人工处理，不阻塞迁移。
-    }
-  }
-  if (!legacyKeys.length) return "";
-  const id = newSchemeId();
-  const ts = Date.now();
-  tx(db, function () {
-    insertScheme(db, id, "本机原有配置", overrides, ts);
-    metaSet(db, ACTIVE_KEY, id);
-    for (const key of legacyKeys) metaDelete(db, key);
-  });
-  return id;
-}
+/* ── 声明：旧 ITEMS/GROUPS → 宿主 DomainConfigDecl ───────────────────── */
 
 function optionsOf(item) {
   return (item.values || []).map(function (o) {
-    return { value: o.value, zh: o.zh, en: o.en };
+    return { value: o.value, label: o.zh };
   });
 }
 
-function publicItem(item) {
+/** 旧 type 映射：bool→switch、int→slider、enum→select、multi→multiselect、string→input/textarea。 */
+function uiOf(item) {
+  if (item.type === "bool" || item.type === "boolean") return { uiType: "switch", valueType: "boolean" };
+  if (item.type === "int" || item.type === "number") return { uiType: "slider", valueType: "number" };
+  if (item.type === "multi") return { uiType: "multiselect", valueType: "string[]" };
+  if (item.type === "enum") {
+    const values = (item.values || []).map(function (o) { return o.value; });
+    const numeric = values.length > 0 && values.every(function (v) { return typeof v === "number"; });
+    return { uiType: "select", valueType: numeric ? "number" : "string" };
+  }
+  // 纯文本一律 input；旧 ITEMS 里暂时没有长文本项，保留 textarea 的映射入口。
+  return { uiType: item.multiline ? "textarea" : "input", valueType: "string" };
+}
+
+function declItem(item, index) {
+  const ui = uiOf(item);
   const out = {
-    id: item.id, group: item.group, surface: item.surface, apply: item.apply,
-    type: item.type, default: item.default, zh: item.zh, en: item.en,
-    hintZh: item.hintZh || "", hintEn: item.hintEn || "",
+    key: item.id,
+    name: item.zh,
+    description: item.hintZh || "",
+    group: item.group,
+    uiType: ui.uiType,
+    valueType: ui.valueType,
+    order: index,
+    default: item.default,
   };
-  if (item.values) out.options = optionsOf(item);
   if (item.min !== undefined) out.min = item.min;
   if (item.max !== undefined) out.max = item.max;
+  if (ui.uiType === "slider") out.step = 1;
+  if (item.values) out.options = optionsOf(item);
   return out;
 }
 
-function typeLabel(item) {
-  return item.id + "（" + item.type + "）";
+/** 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。 */
+export function configDecl() {
+  return {
+    groups: GROUPS.map(function (group, index) {
+      return { key: group.id, title: group.zh, order: index };
+    }),
+    items: ITEMS.map(declItem),
+  };
 }
+
+/* ── 读取：api.config 值缓存 ─────────────────────────────────────────── */
+
+let hostConfig = null;
+let hostCall = null;
+let hostDomain = DEFAULT_HOST_DOMAIN;
+let unsubscribe = null;
+let cachedValues = null;
+let cachedWarnings = [];
+
+/** setup 时把宿主配置句柄与 action 调用器接进来；重复绑定会先退订旧监听。 */
+export function bindHostConfig(api) {
+  if (!api) return;
+  hostConfig = api.config && typeof api.config.values === "function" ? api.config : null;
+  hostCall = typeof api.call === "function" ? api.call : null;
+  hostDomain = api.addon && api.addon.id ? String(api.addon.id) : DEFAULT_HOST_DOMAIN;
+  if (unsubscribe) {
+    try { unsubscribe(); } catch (e) { /* 旧监听已失效，忽略 */ }
+    unsubscribe = null;
+  }
+  cachedValues = null;
+  cachedWarnings = [];
+  if (hostConfig && typeof hostConfig.onChange === "function") {
+    unsubscribe = hostConfig.onChange(function () {
+      cachedValues = null;
+    });
+  }
+}
+
+/** 兼容 action 转调宿主时用的业务域 id。 */
+export function configDomainId() {
+  return hostDomain;
+}
+
+/** 未绑定宿主的兜底（单测直接 import）：只给声明默认值，不再读任何库。 */
+function defaultValues() {
+  const values = Object.create(null);
+  for (const item of ITEMS) values[item.id] = Array.isArray(item.default) ? item.default.slice() : item.default;
+  return values;
+}
+
+function rawValues() {
+  if (hostConfig) {
+    try {
+      const values = hostConfig.values();
+      if (values && typeof values === "object") return values;
+    }
+    catch (e) { /* 宿主读失败就退回声明默认值，不影响任务页 */ }
+  }
+  return defaultValues();
+}
+
+/**
+ * 首次读取时整份取回并按声明校验：宿主值越界（例如绕过配置页直接写库）也回退默认，
+ * 与旧版「读取永远宽松」的口径保持一致。
+ */
+function computeValues() {
+  const raw = rawValues();
+  const values = Object.create(null);
+  const warnings = [];
+  for (const item of ITEMS) {
+    const src = raw[item.id];
+    if (src === undefined) {
+      values[item.id] = Array.isArray(item.default) ? item.default.slice() : item.default;
+      continue;
+    }
+    try {
+      values[item.id] = coerceValue(item, src);
+    }
+    catch (e) {
+      values[item.id] = Array.isArray(item.default) ? item.default.slice() : item.default;
+      warnings.push({ code: "config_invalid", id: item.id, message: String((e && e.message) || e) + "，已回退默认" });
+    }
+  }
+  return { values: values, warnings: warnings };
+}
+
+function currentValues() {
+  if (!cachedValues) {
+    const computed = computeValues();
+    cachedValues = computed.values;
+    cachedWarnings = computed.warnings;
+  }
+  return cachedValues;
+}
+
+function copyValues() {
+  const src = currentValues();
+  const out = {};
+  for (const key of Object.keys(src)) out[key] = Array.isArray(src[key]) ? src[key].slice() : src[key];
+  return out;
+}
+
+function currentScheme() {
+  if (!hostConfig || typeof hostConfig.scheme !== "function") return null;
+  const scheme = hostConfig.scheme();
+  return scheme ? { id: String(scheme.id), name: String(scheme.name), updatedAt: null } : null;
+}
+
+/* ── 校验：兼容层与读缓存共用 ───────────────────────────────────────── */
 
 /** 校验并规整一个值；失败时抛错（消息里带 id 与原因）。 */
 export function coerceValue(item, raw) {
@@ -454,254 +403,165 @@ export function coerceValue(item, raw) {
   throw new Error(label + " 的类型不受支持：" + item.type);
 }
 
-/**
- * 读取配置：默认值 ← 当前方案的覆盖项，再附 warnings。
- * 坏 JSON、非法值、未知/已废弃 id 都不会抛错。
- */
-export function loadConfig(db) {
+/** 旧调用点的签名带 db，忽略即可：数据源已经换成宿主配置中心。 */
+export function loadConfig(_db) {
+  const values = copyValues();
   const overrides = Object.create(null);
-  const values = Object.create(null);
-  const warnings = [];
-  for (const item of ITEMS) values[item.id] = item.default;
-  const active = activeSchemeId(db);
-  if (!active) return { values: values, overrides: overrides, warnings: warnings, scheme: null };
-  const row = schemeRow(db, active);
-  if (!row) {
-    // 方案被其他设备删掉后，本机指针悬空：清掉指针，回到默认配置。
-    metaDelete(db, ACTIVE_KEY);
-    return { values: values, overrides: overrides, warnings: warnings, scheme: null };
+  for (const item of ITEMS) {
+    if (JSON.stringify(values[item.id]) !== JSON.stringify(item.default)) overrides[item.id] = values[item.id];
   }
-  const parsed = parseSchemeData(row);
-  for (const id of Object.keys(parsed.data)) {
-    overrides[id] = parsed.data[id];
-    values[id] = parsed.data[id];
-  }
-  for (const warning of parsed.warnings) warnings.push(warning);
-  return {
-    values: values,
-    overrides: overrides,
-    warnings: warnings,
-    scheme: { id: String(row.id), name: String(row.name), updatedAt: row.updated_at },
-  };
+  return { values: values, overrides: overrides, warnings: cachedWarnings.slice(), scheme: currentScheme() };
 }
 
 /** 服务端只关心值。 */
-export function configValues(db) {
-  return loadConfig(db).values;
+export function configValues(_db) {
+  return copyValues();
 }
 
-export function configState(db) {
-  const loaded = loadConfig(db);
+/** 旧配置页用的状态快照；新界面走宿主配置页，这里只为旧调用点保留。 */
+export function configState(_db) {
+  const loaded = loadConfig();
   return {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
     groups: GROUPS,
-    items: ITEMS.map(publicItem),
+    items: ITEMS.map(function (item) {
+      return { id: item.id, group: item.group, type: item.type, default: item.default, zh: item.zh, en: item.en };
+    }),
     values: loaded.values,
     overrides: loaded.overrides,
     warnings: loaded.warnings,
-    table: SCHEME_TABLE,
     scheme: loaded.scheme,
-    schemes: listSchemes(db),
+    schemes: [],
   };
 }
 
-function writeValues(db, raw, origin) {
+/* ── 兼容 action：原样转调宿主配置中心 ─────────────────────────────── */
+
+function unwrap(res) {
+  return res && typeof res === "object" && res.result !== undefined ? res.result : res;
+}
+
+async function forward(action, args) {
+  if (!hostCall) throw new Error("宿主配置中心不可用：setup 未调用 bindHostConfig(api)");
+  return unwrap(await hostCall(action, args));
+}
+
+function requireValues(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("values 需要 { 配置项: 值 } 形式");
   const ids = Object.keys(raw);
   if (!ids.length) throw new Error("没有要保存的配置项");
-  const prepared = [];
+  const values = Object.create(null);
   for (const id of ids) {
     const item = BY_ID[id];
     if (!item) throw new Error("未知配置项：" + id + "（可用 tasks.configOptions 查看全部）");
-    prepared.push({ id: id, value: coerceValue(item, raw[id]) });
+    values[id] = coerceValue(item, raw[id]);
   }
-  const ts = Date.now();
-  // 没有选中方案时，第一次写入会自动建一个「本机配置」方案并切过去，
-  // 既保留 agent 直接调用 configSet 的旧用法，也不会让默认值本身被偷偷改掉。
-  const schemeId = ensureActiveScheme(db, DEFAULT_SCHEME_NAME);
-  const row = schemeRow(db, schemeId);
-  if (!row) throw new Error("配置方案不存在，请重新选择方案");
-  const data = parseSchemeData(row).data;
-  for (const item of prepared) data[item.id] = item.value;
-  writeSchemeData(db, schemeId, data, ts);
-  logScheme(db, schemeId, origin, ts);
-  return {
-    changed: prepared.map(function (r) { return r.id; }),
-    values: (function () { const v = Object.create(null); for (const p of prepared) v[p.id] = p.value; return v; })(),
-    state: configState(db),
-    updatedAt: ts,
-    origin: String(origin || "ui"),
-    schemeId: schemeId,
-  };
+  return values;
 }
 
-function resetValues(db, ids) {
-  let targets = ids;
-  if (targets === undefined || targets === null || !Array.isArray(targets) || !targets.length) {
-    targets = ITEMS.map(function (i) { return i.id; });
-  }
-  for (const id of targets) {
-    if (!BY_ID[id]) throw new Error("未知配置项：" + id);
-  }
-  const active = activeSchemeId(db);
-  const row = active ? schemeRow(db, active) : null;
-  if (!row) return { reset: targets, state: configState(db) };
-  const data = parseSchemeData(row).data;
-  for (const id of targets) delete data[id];
-  const ts = Date.now();
-  writeSchemeData(db, active, data, ts);
-  logScheme(db, active, "ui", ts);
-  return { reset: targets, state: configState(db) };
-}
-
-function schemeCreate(db, name, from, origin) {
-  const source = from === "default" ? {} : loadConfig(db).overrides;
-  const id = createScheme(db, name, source, origin);
-  return { id: id, state: configState(db) };
-}
-
-function schemeRename(db, id, name) {
-  if (!id) throw new Error("缺少方案 id");
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  const ts = Date.now();
-  db.prepare("UPDATE " + SCHEME_TABLE + " SET name=?, updated_at=?, rev=rev+1 WHERE id=?").run(
-    normalizeSchemeName(name),
-    ts,
-    String(id)
-  );
-  logScheme(db, id, "ui", ts);
-  return { id: String(id), state: configState(db) };
-}
-
-function schemeDelete(db, id) {
-  if (!id) throw new Error("缺少方案 id");
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  const ts = Date.now();
-  tx(db, function () {
-    db.prepare("UPDATE " + SCHEME_TABLE + " SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(
-      ts,
-      ts,
-      String(id)
-    );
-    if (activeSchemeId(db) === String(id)) metaDelete(db, ACTIVE_KEY);
-    logScheme(db, id, "ui", ts);
-  });
-  return { id: String(id), state: configState(db) };
-}
-
-function schemeActivate(db, id) {
-  if (id === undefined || id === null || id === "") {
-    metaDelete(db, ACTIVE_KEY);
-    return { id: null, state: configState(db) };
-  }
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  metaSet(db, ACTIVE_KEY, String(id));
-  return { id: String(id), state: configState(db) };
-}
-
-function renderItems(items) {
-  return items.join(", ");
-}
-
-function configItemSchema() {
-  return {
-    type: "object",
-    description: "要保存的配置项，键为配置 id、值为新值",
-    additionalProperties: true,
-  };
+function renderList(keys) {
+  return (keys || []).join(", ");
 }
 
 export function registerConfigActions(api) {
-  const db = api.db;
-  ensureConfigSchemes(db);
-
   api.action("tasks.configGet", {
-    description: "读取任务插件的配置项、当前配置方案与全部方案；方案参与云端同步与备份，当前选中哪个方案只在本机",
+    description: "已由宿主配置中心接管，保留一个版本：读取本域配置声明、生效值与方案（转调 wb.configCenterGet）",
     input: { type: "object", properties: {} },
-    execute: function () { return configState(db); },
+    execute: function () { return forward("wb.configCenterGet", { domain: configDomainId() }); },
     render: function (s) {
-      const lines = ["任务配置（" + s.items.length + " 项）"];
-      for (const item of s.items) lines.push("- " + item.id + " = " + JSON.stringify(s.values[item.id]) + (s.overrides[item.id] === undefined ? "（默认）" : ""));
-      for (const w of s.warnings || []) lines.push("! " + w.message);
+      const declared = (s && s.declared) || { items: [] };
+      const values = (s && s.values) || {};
+      const overrides = (s && s.overrides) || {};
+      const lines = ["任务配置（" + declared.items.length + " 项）"];
+      for (const item of declared.items) {
+        lines.push("- " + item.key + " = " + JSON.stringify(values[item.key]) + (Object.hasOwn(overrides, item.key) ? "" : "（默认）"));
+      }
       return lines.join("\n");
     },
   });
 
   api.action("tasks.configSet", {
-    description: "保存一项或多项配置到当前方案（白名单校验，整批原子）；未选方案时自动新建「本机配置」方案",
-    input: { type: "object", properties: { values: configItemSchema() }, required: ["values"] },
+    description: "已由宿主配置中心接管，保留一个版本：保存一项或多项配置（转调 wb.configCenterSet）",
+    input: { type: "object", properties: { values: { type: "object", description: "要保存的配置项，键为配置 id、值为新值", additionalProperties: true } }, required: ["values"] },
     examples: [{ values: { "list.pageSize": 24, "stats.range": "90d" } }],
-    execute: function (args, ctx) {
-      const res = writeValues(db, args && args.values, ctx && ctx.origin);
-      return res;
+    execute: function (args) { return forward("wb.configCenterSet", { domain: configDomainId(), values: requireValues(args && args.values) }); },
+    render: function (r) {
+      const changed = (r && r.changed) || [];
+      return "已保存任务配置：" + renderList(changed.map(function (c) { return c.key; }));
     },
-    render: function (r) { return "已保存任务配置：" + renderItems(r.changed); },
   });
 
   api.action("tasks.configReset", {
-    description: "从当前方案里删除配置覆盖项（回到插件默认值）；未选方案时不做任何修改",
+    description: "已由宿主配置中心接管，保留一个版本：删除覆盖项回到默认值（转调 wb.configCenterReset）",
     input: {
       type: "object",
       properties: { ids: { type: "array", items: { type: "string" }, description: "要重置的配置 id" } },
     },
-    execute: function (args) { return resetValues(db, args && args.ids); },
-    render: function (r) { return "已恢复默认：" + renderItems(r.reset); },
+    execute: function (args) {
+      const ids = args && args.ids;
+      if (Array.isArray(ids)) {
+        for (const id of ids) if (!BY_ID[id]) throw new Error("未知配置项：" + id);
+      }
+      return forward("wb.configCenterReset", { domain: configDomainId(), keys: Array.isArray(ids) && ids.length ? ids : undefined });
+    },
+    render: function (r) { return "已恢复默认：" + renderList((r && r.reset) || []); },
   });
 
   api.action("tasks.configSchemeCreate", {
-    description: "新建配置方案并立即切换过去；from=current 复制当前值，from=default 从插件默认值开始",
+    description: "已由宿主配置中心接管，保留一个版本：新建并激活配置方案（转调 wb.configCenterSchemeCreate）",
     input: {
       type: "object",
       properties: {
-        name: { type: "string", description: "方案名称，1–64 个字符" },
+        name: { type: "string", description: "方案名称，1–100 个字符" },
         from: { type: "string", enum: ["current", "default"], description: "初始内容来源，默认 current" },
       },
       required: ["name"],
     },
-    execute: function (args, context) { return schemeCreate(db, args && args.name, args && args.from, context && context.origin); },
-    render: function (r) { return "已新建并启用配置方案：" + r.state.scheme.name; },
+    execute: function (args) {
+      const from = args && args.from === "default" ? "default" : "current";
+      return forward("wb.configCenterSchemeCreate", { domain: configDomainId(), name: args && args.name, from: from });
+    },
+    render: function () { return "已新建并启用配置方案"; },
   });
 
   api.action("tasks.configSchemeRename", {
-    description: "重命名配置方案",
-    input: {
-      type: "object",
-      properties: { id: { type: "string" }, name: { type: "string" } },
-      required: ["id", "name"],
-    },
-    execute: function (args) { return schemeRename(db, args && args.id, args && args.name); },
-    render: function (r) { return "配置方案已改名：" + r.state.scheme.name; },
+    description: "已由宿主配置中心接管，保留一个版本：重命名配置方案（转调 wb.configCenterSchemeRename）",
+    input: { type: "object", properties: { id: { type: "string" }, name: { type: "string" } }, required: ["id", "name"] },
+    execute: function (args) { return forward("wb.configCenterSchemeRename", { domain: configDomainId(), id: args && args.id, name: args && args.name }); },
+    render: function () { return "配置方案已改名"; },
   });
 
   api.action("tasks.configSchemeDelete", {
-    description: "软删除配置方案；删除的是当前方案时回到「不使用方案」",
+    description: "已由宿主配置中心接管，保留一个版本：软删除配置方案（转调 wb.configCenterSchemeDelete）",
     input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
-    execute: function (args) { return schemeDelete(db, args && args.id); },
+    execute: function (args) { return forward("wb.configCenterSchemeDelete", { domain: configDomainId(), id: args && args.id }); },
     render: function () { return "配置方案已删除"; },
   });
 
   api.action("tasks.configSchemeActivate", {
-    description: "切换当前设备的配置方案；id 传空表示不使用方案、回到插件默认配置",
+    description: "已由宿主配置中心接管，保留一个版本：切换当前方案，空 id 表示回到默认（转调 wb.configCenterSchemeActivate）",
     input: { type: "object", properties: { id: { type: "string", description: "方案 id；省略或空串表示不使用方案" } } },
-    execute: function (args) { return schemeActivate(db, args && args.id); },
-    render: function (r) { return r.id ? "已切换配置方案" : "已改为不使用方案（插件默认配置）"; },
+    execute: function (args) {
+      const id = args && args.id;
+      return forward("wb.configCenterSchemeActivate", { domain: configDomainId(), id: id ? String(id) : null });
+    },
+    render: function (r) { return r && r.activeSchemeId ? "已切换配置方案" : "已改为不使用方案（插件默认配置）"; },
   });
 
   api.action("tasks.configOptions", {
-    description: "列出可配置项、类型与默认值（给 agent 查 id 用）",
+    description: "已由宿主配置中心接管，保留一个版本：列出可配置项与默认值（转调 wb.configCenterGet 的声明部分）",
     input: { type: "object", properties: {} },
-    execute: function () {
-      const s = configState(db);
-      return { domain: DOMAIN, groups: s.groups, items: s.items };
+    execute: async function () {
+      const snapshot = await forward("wb.configCenterGet", { domain: configDomainId() });
+      const declared = (snapshot && snapshot.declared) || {};
+      return { domain: configDomainId(), groups: declared.groups || [], items: declared.items || [] };
     },
     render: function (r) {
-      const lines = ["可配置项 " + r.items.length + " 个"];
-      for (const item of r.items) {
-        lines.push("- " + item.id + "（" + item.type + "，" + item.surface + "）默认 " + JSON.stringify(item.default) + (item.options ? "，可选 " + item.options.map(function (o) { return o.value; }).join("/") : ""));
+      const items = (r && r.items) || [];
+      const lines = ["可配置项 " + items.length + " 个"];
+      for (const item of items) {
+        lines.push("- " + item.key + "（" + item.uiType + "）默认 " + JSON.stringify(item.default) + (item.options ? "，可选 " + item.options.map(function (o) { return o.value; }).join("/") : ""));
       }
       return lines.join("\n");
     },

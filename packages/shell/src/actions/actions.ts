@@ -6,9 +6,9 @@ import { createTaskTargets } from "./task-targets.js";
 import { createCapabilities } from "./capabilities.js";
 import { createOriginAccess } from "./origin-access.js";
 import { BUILTIN_ACTIONS } from "./builtin-actions.js";
-import { createHostDataActions } from "./host-data.js";
-import { createHostAddonActions } from "./host-addons.js";
-import { createHostEventActions } from "./host-events.js";
+import { createHostDataActions } from "./host/host-data.js";
+import { createHostAddonActions } from "./host/host-addons.js";
+import { createHostEventActions } from "./host/host-events.js";
 export function createActions({
   domains,
   SHELL_VERSION,

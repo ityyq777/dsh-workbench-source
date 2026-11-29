@@ -60,7 +60,6 @@
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: Stats },
       { id: "inbox", icon: tabIcon("inbox"), title: { zh: "收件箱", en: "Inbox" }, component: Inbox },
-      { id: "config", icon: tabIcon("settings"), title: { zh: "配置", en: "Config" }, component: Config },
     ],
   });
 

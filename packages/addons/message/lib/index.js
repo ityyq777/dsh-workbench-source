@@ -2,8 +2,10 @@
  * 消息业务插件（DSH 原生插件）。
  *
  * 定位：工作台内统一的「消息发送入口」——agent、子插件、界面都调用 message.send；
- * 消息只落本机 SQLite（业务表不同步）；配置方案表例外，随云端同步并进入备份，
- * 有新消息时由客户端 notifier 播放提示音。
+ * 消息只落本机 SQLite，不同步、不进备份，有新消息时由客户端 notifier 播放提示音。
+ *
+ * 配置（提示音、免打扰、保留期、悬浮入口、列表分页）已交给宿主统一配置中心：
+ * 本文件只交 configDecl() 声明并在 setup 里绑定只读句柄，方案表由宿主维护。
  *
  * 与其他插件保持弱耦合：本插件不 import 任何业务插件；其他插件调用本域只能走
  * 宿主的 host.invoke("message.send", args)，或用客户端 api.call 的前缀路由。
@@ -14,7 +16,7 @@ import { createRequire } from "node:module";
 
 // 版本号只认 package.json：首页插件卡读的就是这里注册的 version。
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
-import { configValues, registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl, configValues, registerConfigActions } from "./infra/config.js";
 import { pruneMessages, registerMessageActions } from "./domain/messages.js";
 import { registerEventConsumers } from "./domain/events.js";
 
@@ -62,6 +64,8 @@ export function setup(api) {
   domainApi = api;
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db, api.log);
+  // 先接宿主配置中心：下面注册 action、清理旧消息都要读当前生效值。
+  bindHostConfig(api);
   const actionDefs = trackActions(api);
   registerMessageActions(api);
   registerConfigActions(api);
@@ -78,54 +82,6 @@ export function setup(api) {
   api.log("message domain ready", api.addon.version);
 }
 
-const SCHEME_BACKUP_VERSION = 1;
-
-function schemeRows() {
-  const db = requireApi().db;
-  try {
-    return db.prepare("SELECT * FROM message_config_scheme ORDER BY created_at ASC, id ASC").all();
-  } catch {
-    return [];
-  }
-}
-
-function exportSchemes() {
-  return { schemaVersion: SCHEME_BACKUP_VERSION, configSchemes: schemeRows() };
-}
-
-function importSchemes(raw, options) {
-  const db = requireApi().db;
-  let data = raw;
-  if (typeof raw === "string") {
-    try { data = JSON.parse(raw); } catch { return { ok: false, imported: 0, skipped: 0, failed: 1, message: "配置方案不是有效 JSON" }; }
-  }
-  const rows = data && Array.isArray(data.configSchemes) ? data.configSchemes : [];
-  const policy = options && options.policy === "skip" ? "skip" : "newest";
-  let imported = 0;
-  let skipped = 0;
-  let failed = 0;
-  try {
-    db.exec("CREATE TABLE IF NOT EXISTS message_config_scheme (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER, updated_at INTEGER, deleted_at INTEGER, rev INTEGER)");
-    db.exec("BEGIN IMMEDIATE");
-    for (const row of rows) {
-      try {
-        if (!row || typeof row !== "object" || !row.id || !row.name) throw new Error("方案行缺少 id/name");
-        const old = db.prepare("SELECT updated_at FROM message_config_scheme WHERE id=?").get(String(row.id));
-        if (old && (policy === "skip" || old.updated_at >= Number(row.updated_at || 0))) { skipped += 1; continue; }
-        const values = [String(row.id), String(row.name), typeof row.data === "string" ? row.data : JSON.stringify(row.data || {}), Number(row.created_at) || Date.now(), Number(row.updated_at) || Date.now(), row.deleted_at == null ? null : Number(row.deleted_at), Math.max(1, Number(row.rev) || 1)];
-        db.prepare("INSERT INTO message_config_scheme(id,name,data,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,data=excluded.data,created_at=excluded.created_at,updated_at=excluded.updated_at,deleted_at=excluded.deleted_at,rev=excluded.rev").run(...values);
-        db.prepare("INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)").run("message_config_scheme", values[0], row.deleted_at == null ? "upsert" : "delete", JSON.stringify(row), "import", values[4]);
-        imported += 1;
-      } catch { failed += 1; }
-    }
-    db.exec("COMMIT");
-  } catch (error) {
-    try { db.exec("ROLLBACK"); } catch { /* ignore */ }
-    return { ok: false, imported: 0, skipped, failed: 1, message: String((error && error.message) || error) };
-  }
-  return { ok: failed === 0, imported, skipped, failed };
-}
-
 export function apply(ctx) {
   const host = ctx.workbench;
   if (!host) throw new Error("dsh-workbench 未加载：缺少 workbench 服务");
@@ -134,7 +90,7 @@ export function apply(ctx) {
       host.registerDomain({
         id: "wb-addon-message",
         title: "消息",
-        description: "统一消息入口：子插件与 agent 都能发消息，含未读计数、提示音与保留期清理；含统计、收件箱、配置与 Action 四个视图（数据浏览走宿主统一「数据」页）",
+        description: "统一消息入口：子插件与 agent 都能发消息，含未读计数、提示音与保留期清理；含统计、收件箱与 Action 三个视图（数据浏览走宿主统一「数据」页，配置走宿主设置里的「插件配置」）",
         version: ADDON_VERSION,
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-message" },
@@ -146,15 +102,14 @@ export function apply(ctx) {
             { type: "mail.messages-synced", description: "邮件自动同步拉到新信后生成一条站内消息" },
           ],
         },
+        // 宿主统一配置中心：声明即登记，配置页由宿主渲染；本域不再自建配置表。
+        config: configDecl(),
         // 只在本机保存：显式声明不同步任何表（不写 sync 时宿主默认按行同步）。
-        // 只同步配置方案表，业务数据仍只在本机。
-        sync: { tables: [{ name: "message_config_scheme", mode: "row" }] },
-        exportData: () => exportSchemes(),
-        importData: (payload, options) => importSchemes(payload, options),
+        // 配置方案由宿主的 wb-shell-config 伪域负责同步与备份，本插件不参与。
+        sync: { tables: [] },
         views: [
           { id: "stats", title: { zh: "统计", en: "Stats" } },
           { id: "inbox", title: { zh: "收件箱", en: "Inbox" } },
-          { id: "config", title: { zh: "配置", en: "Config" } },
         ],
         capability: {
           taskOwnership: { boundary: "发消息用 message.send；开发、修复消息插件的工作项用 tasks.create。", query: "message" },
@@ -198,7 +153,7 @@ export function apply(ctx) {
           notes: [
             "消息只在本机保存：不参与同步，也不进入备份包，换机后不会带过去。",
             "已读消息默认保留 30 天（可配置），未读不按时间清理；总量上限 5000 条，超出从最旧的已读开始删。",
-            "提示音由客户端播放，可在配置页关闭、调音量并设置免打扰时间段。",
+            "提示音由客户端播放，可在工作台设置页的「插件配置」里关闭、调音量并设置免打扰时间段。",
           ],
         },
         setup,

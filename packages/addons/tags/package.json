@@ -22,8 +22,7 @@
       ],
       "views": [
         "stats",
-        "tags",
-        "config"
+        "tags"
       ],
       "toolActions": [
         "tags.list",
@@ -35,11 +34,7 @@
         "tags.unlink",
         "tags.itemsOf",
         "tags.stats",
-        "tags.statsReport",
-        "tags.configGet",
-        "tags.configSet",
-        "tags.configReset",
-        "tags.configOptions"
+        "tags.statsReport"
       ],
       "client": "lib/client.js"
     }

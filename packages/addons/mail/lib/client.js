@@ -6030,9 +6030,7 @@ var GLYPHS = require_icons2().ICONS;
     views: [
       { id: "messages", icon: tab("mail"), title: { zh: "\u90AE\u4EF6", en: "Messages" }, component: gated(require_messages(), "\u90AE\u4EF6") },
       { id: "compose", icon: tab("send"), title: { zh: "\u5199\u4FE1", en: "Compose" }, component: gated(require_compose(), "\u5199\u4FE1") },
-      { id: "accounts", icon: tab("users"), title: { zh: "\u8D26\u6237", en: "Accounts" }, component: gated(require_accounts(), "\u8D26\u6237") },
-      // 配置页排在最后：它是策略入口，不该挡在每天要用的邮件前面。锁定时仍可进入（不涉及邮件内容）。
-      { id: "config", icon: tab("sliders"), title: { zh: "\u914D\u7F6E", en: "Settings" }, component: withProps(require_config(), "\u914D\u7F6E") }
+      { id: "accounts", icon: tab("users"), title: { zh: "\u8D26\u6237", en: "Accounts" }, component: gated(require_accounts(), "\u8D26\u6237") }
     ]
   });
   module.exports = { name: "dsh-workbench-mail", inject: [], apply: function() {

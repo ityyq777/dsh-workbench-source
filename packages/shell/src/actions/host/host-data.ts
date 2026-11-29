@@ -8,10 +8,10 @@
  *
  * 配置页仍然只读写宿主本机 meta，与业务插件无关。
  */
-import { setAuditMeta } from "../infra/audit.js";
-import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, safeIdent, PLATFORM_TABLES } from "./data-catalog.js";
+import { setAuditMeta } from "../../infra/audit.js";
+import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, safeIdent, PLATFORM_TABLES } from "../data-catalog.js";
 
-import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, writableScheme } from "./backup-schemes.js";
+import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, writableScheme } from "../backup-schemes.js";
 
 const DOMAIN = "wb";
 const PAGE_SIZES = [10, 25, 50, 100, 200];

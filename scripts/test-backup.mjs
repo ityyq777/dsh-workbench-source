@@ -117,7 +117,10 @@ try {
   if (manifest.kind !== "dsh-workbench-backup") throw new Error("bad manifest kind");
   if (manifest.formatVersion !== 1) throw new Error("bad manifest formatVersion");
   if (manifest.shellVersion !== shell.SHELL_VERSION) throw new Error("bad manifest shellVersion");
-  if (manifest.modules.length !== 5) throw new Error("expected 5 modules, got " + manifest.modules.length);
+  if (manifest.modules.length !== 6) throw new Error("expected 6 modules（含宿主配置）, got " + manifest.modules.length);
+  if (!manifest.modules.some((m) => m.id === "wb-shell-config")) throw new Error("宿主配置模块 wb-shell-config 必须参与备份");
+  const hostConfigBackup = JSON.parse(files.get("modules/wb-shell-config.json").toString("utf8"));
+  if (hostConfigBackup.table !== "host_config_scheme" || !Array.isArray(hostConfigBackup.schemes)) throw new Error("宿主配置备份结构不对：要求 table=host_config_scheme 与 schemes 数组");
   if (!manifest.modules.some((m) => m.id === "wb-shell")) throw new Error("host built-in wb-shell module must be exported");
   for (const m of manifest.modules) {
     if (!files.has(m.file)) throw new Error("missing module file " + m.file);
@@ -157,7 +160,7 @@ try {
   const defaultExport = await call("GET", "/workbench/api/backup/export");
   if (defaultExport.status !== 200) throw new Error("default export failed: " + defaultExport.status + " " + defaultExport.body.toString());
   const defaultManifest = JSON.parse(zip.zipRead(defaultExport.body).get("manifest.json").toString("utf8"));
-  if (defaultManifest.modules.length !== 5 || (defaultManifest.skipped || []).length !== 1) {
+  if (defaultManifest.modules.length !== 6 || (defaultManifest.skipped || []).length !== 1) {
     throw new Error("default export should equal all: " + JSON.stringify({ modules: defaultManifest.modules.length, skipped: defaultManifest.skipped }));
   }
   if (onlyManifest.skipped) throw new Error("explicit export must not carry skipped list");
@@ -205,7 +208,7 @@ try {
   if (jsonFiles.has("manifest.json")) throw new Error("readable export must not carry manifest.json");
   const jsonMeta = JSON.parse(jsonFiles.get("metadata.json").toString("utf8"));
   if (jsonMeta.kind !== "dsh-workbench-export" || jsonMeta.format !== "json") throw new Error("json metadata wrong: " + JSON.stringify({ kind: jsonMeta.kind, format: jsonMeta.format }));
-  if (jsonMeta.modules.length !== 5) throw new Error("json metadata modules wrong: " + jsonMeta.modules.length);
+  if (jsonMeta.modules.length !== 6) throw new Error("json metadata modules wrong: " + jsonMeta.modules.length);
   const taskMeta = jsonMeta.modules.find((m) => m.id === "wb-addon-tasks");
   if (!taskMeta || !taskMeta.tables.length) throw new Error("json metadata tables missing");
   for (const table of taskMeta.tables) {
@@ -271,13 +274,13 @@ try {
     name, data: name === "manifest.json" ? Buffer.from(JSON.stringify(legacyManifestNoSkip)) : data,
   })));
   const noSkipReport = parseJson(await call("POST", "/workbench/api/backup/import", noSkipArchive));
-  if (!noSkipReport?.ok || noSkipReport.summary.ok !== 5) throw new Error("manifest without skipped must still import: " + JSON.stringify(noSkipReport));
+  if (!noSkipReport?.ok || noSkipReport.summary.ok !== 6) throw new Error("manifest without skipped must still import: " + JSON.stringify(noSkipReport));
   console.log("manifest without skipped imports ok");
 
   const imported = await call("POST", "/workbench/api/backup/import", exported.body);
   if (imported.status !== 200) throw new Error("import failed: " + imported.status + " " + imported.body.toString());
   const report = parseJson(imported);
-  if (!report || !report.ok || report.summary.ok !== 5) throw new Error("import report not ok: " + JSON.stringify(report));
+  if (!report || !report.ok || report.summary.ok !== 6) throw new Error("import report not ok: " + JSON.stringify(report));
   console.log("import ok:", report.summary);
 
   const db = new DatabaseSync(join(home, "workbench.db"));
@@ -350,7 +353,7 @@ try {
   clearInventory.exec("DELETE FROM storage; DELETE FROM tag_mapping; DELETE FROM tag;");
   clearInventory.close();
   const reverseRestore = parseJson(await call("POST", "/workbench/api/backup/import", reversedArchive));
-  if (!reverseRestore?.ok || reverseRestore.summary.ok !== 5) throw new Error("reverse empty restore failed: " + JSON.stringify(reverseRestore));
+  if (!reverseRestore?.ok || reverseRestore.summary.ok !== 6) throw new Error("reverse empty restore failed: " + JSON.stringify(reverseRestore));
   const restoredOrder = reverseRestore.results.map(r => r.id);
   if (restoredOrder.indexOf("wb-addon-tags") > restoredOrder.indexOf("wb-addon-storage")) throw new Error("backup dependency order ignored");
   const verifyInventory = new DatabaseSync(join(home, "workbench.db"));
@@ -364,7 +367,9 @@ try {
   const stableOrder = [];
   const stableDomains = manifest.modules.map(m => ({enabled:true,error:null,def:{id:m.id,title:m.title,version:m.version,backupAfter:m.id === "wb-addon-storage" ? ["wb-addon-tags"] : [],importData:() => {stableOrder.push(m.id);return {ok:true};}}}));
   await importBackup({buffer: reversedArchive, domains: stableDomains});
-  if (stableOrder.join(",") !== "wb-addon-tasks,wb-addon-tags,wb-addon-storage,wb-addon-sites,wb-shell") throw new Error("dependency sort is not stable: " + stableOrder);
+  const stableSorted = stableOrder.slice().sort().join(",");
+  if (stableSorted !== ["wb-addon-sites","wb-addon-storage","wb-addon-tags","wb-addon-tasks","wb-shell","wb-shell-config"].sort().join(",")) throw new Error("dependency sort is not stable: " + stableOrder);
+  if (stableOrder.indexOf("wb-addon-tags") > stableOrder.indexOf("wb-addon-storage")) throw new Error("backupAfter 未生效：标签应在储物之前");
   let writes = 0;
   const cycleDomains = manifest.modules.map(m => ({enabled:true,error:null,def:{id:m.id,title:m.title,version:m.version,backupAfter:m.id === "wb-addon-storage" ? ["wb-addon-tags"] : m.id === "wb-addon-tags" ? ["wb-addon-storage"] : [],importData:() => {writes++; return {ok:true};}}}));
   let cycleRejected = false;

@@ -1,7 +1,7 @@
 "use strict";
-// 配置项定义与读写：配置不建表，沿用宿主 meta 表的 `config.<domain>.<id>` 键。
-
-import { tableExists } from "./db/db.js";
+// 配置项元数据与读取：ITEMS / GROUPS 仍是唯一事实源；「配置项的值」与「配置方案」
+// 由宿主统一配置中心维护（表 host_config_scheme），本插件只在内存里缓存当前生效值。
+// 插件不再建自己的 <域>_config_scheme 表，也不再读写 meta 里的覆盖项。
 
 export const DOMAIN = "wb-addon-danmaku";
 export const SCHEMA_VERSION = 1;
@@ -194,41 +194,121 @@ export const ITEMS = [
 
 const ITEM_BY_ID = new Map(ITEMS.map((item) => [item.id, item]));
 
-export const SCHEME_TABLE = "danmaku_config_scheme";
-const ACTIVE_KEY = "configScheme.danmaku.active";
-const DEFAULT_SCHEME_NAME = "本机配置";
+// ── 宿主统一配置中心 ───────────────────────────────────────────────────────
 
-function ensureMeta(db) {
-  if (!tableExists(db, "meta")) db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);");
+/** 兼容层转调宿主时使用的域 id；bindHostConfig 会按 api.addon.id 校正。 */
+let hostDomain = DOMAIN;
+/** 模块级宿主句柄：setup 里由 bindHostConfig 注入。 */
+let hostConfig = null;
+let hostCall = null;
+let unsubscribe = null;
+/** 生效值缓存：null 表示需要重新读一次（首次读取或宿主通知变更后）。 */
+let cache = null;
+
+/**
+ * 旧 ITEMS.type → 宿主 DomainConfigDecl 的 uiType / valueType。
+ * 注意：小数项不能声明成 slider——宿主对 slider 一律取整（0.92 会被抹成 1），
+ * 所以 number 走 input 控件 + step 0.01，由宿主按 valueType=number 校验范围。
+ */
+function declTypes(item) {
+  if (item.type === "bool") return { uiType: "switch", valueType: "boolean" };
+  if (item.type === "int") return { uiType: "slider", valueType: "number" };
+  if (item.type === "number") return { uiType: "input", valueType: "number" };
+  if (item.type === "enum") return { uiType: "select", valueType: "string" };
+  if (item.type === "multi") return { uiType: "multiselect", valueType: "string[]" };
+  if (item.type === "textarea") return { uiType: "textarea", valueType: "string" };
+  return { uiType: "input", valueType: "string" };
 }
 
-function tx(db, fn) {
-  db.exec("BEGIN IMMEDIATE");
-  try { const out = fn(); db.exec("COMMIT"); return out; }
-  catch (error) { try { db.exec("ROLLBACK"); } catch { /* ignore */ } throw error; }
+/**
+ * 声明给宿主统一配置中心：registerDomain({ config: configDecl() })。
+ * 完全由 ITEMS / GROUPS 映射，不另立一套事实源；宿主据此渲染配置页并校验写入。
+ */
+export function configDecl() {
+  const groups = GROUPS.map((group, index) => ({ key: group.id, title: group.zh, order: index + 1 }));
+  const items = ITEMS.map((item, index) => {
+    const types = declTypes(item);
+    const decl = {
+      key: item.id,
+      name: item.zh,
+      description: item.hintZh || "",
+      group: item.group,
+      uiType: types.uiType,
+      valueType: types.valueType,
+      order: index + 1,
+      default: item.default,
+    };
+    if (typeof item.min === "number") decl.min = item.min;
+    if (typeof item.max === "number") decl.max = item.max;
+    if (types.valueType === "number") decl.step = types.uiType === "slider" ? 1 : 0.01;
+    if (Array.isArray(item.values) && item.values.length) {
+      decl.options = item.values.map((option) => ({ value: option.value, label: option.zh }));
+    }
+    return decl;
+  });
+  return { groups, items };
 }
 
-function coerceValue(item, raw) {
-  const got = coerce(item, raw);
-  if (got.warning) throw new Error(got.warning);
-  return got.value;
+/**
+ * 绑定宿主配置句柄：保存 api.config（读生效值）与 api.call（兼容 action 转调用），
+ * 订阅本域变更并在通知时清缓存。onChange 可选，在缓存失效之后调用（此时读到的是新值）。
+ * 返回退订函数，setup 的 dispose 里调用。
+ */
+export function bindHostConfig(api, onChange) {
+  if (typeof unsubscribe === "function") {
+    try {
+      unsubscribe();
+    } catch (error) {
+      /* 旧订阅已失效，继续重绑 */
+    }
+  }
+  unsubscribe = null;
+  hostConfig = api && api.config && typeof api.config.values === "function" ? api.config : null;
+  hostCall = api && typeof api.call === "function" ? (action, args) => api.call(action, args) : null;
+  hostDomain = api && api.addon && api.addon.id ? String(api.addon.id) : DOMAIN;
+  cache = null;
+  if (hostConfig && typeof hostConfig.onChange === "function") {
+    unsubscribe = hostConfig.onChange((change) => {
+      cache = null;
+      if (typeof onChange !== "function") return;
+      try {
+        onChange(change || {});
+      } catch (error) {
+        /* 监听方异常不能影响配置中心自己的通知循环 */
+      }
+    });
+  }
+  // 退订句柄只认本次订阅：重绑过之后旧句柄不会误杀新订阅。
+  const own = unsubscribe;
+  let released = false;
+  return function unbind() {
+    if (released) return;
+    released = true;
+    if (typeof own === "function") {
+      try {
+        own();
+      } catch (error) {
+        /* 已退订 */
+      }
+    }
+    if (unsubscribe === own) unsubscribe = null;
+    cache = null;
+  };
 }
 
-function keyOf(id) {
-  return `config.${DOMAIN}.${id}`;
+/** 兼容层转调宿主时用的域 id（与 registerDomain 的 id 一致）。 */
+export function configDomainId() {
+  return hostDomain;
 }
 
-function metaRows(db) {
-  if (!tableExists(db, "meta")) return [];
-  return db.prepare(`SELECT k, v FROM meta WHERE k LIKE 'config.${DOMAIN}.%'`).all();
-}
-
-function metaSet(db, key, value) {
-  db.prepare("INSERT INTO meta(k, v) VALUES(?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").run(key, String(value));
-}
-
-function metaDelete(db, key) {
-  db.prepare("DELETE FROM meta WHERE k = ?").run(key);
+/** 兼容层专用：带上本域 id 转调宿主 wb.configCenter*，只回传 result（剥掉 api.call 的外壳）。 */
+export async function callConfigCenter(action, args) {
+  if (typeof hostCall !== "function") {
+    throw new Error("宿主配置中心不可用（setup 未注入 api.call）：" + action);
+  }
+  const payload = Object.assign({ domain: hostDomain }, args || {});
+  const response = await hostCall(action, payload);
+  return response && response.result !== undefined ? response.result : response;
 }
 
 function coerce(item, raw) {
@@ -272,265 +352,72 @@ export function publicItem(item) {
   };
 }
 
-
-/** 当前设备选中的方案 id（只存 meta，不同步）。 */
-function activeSchemeId(db) {
-  if (!tableExists(db, "meta")) return "";
-  const row = db.prepare("SELECT v FROM meta WHERE k=?").get("configScheme.danmaku.active");
-  return row ? String(row.v) : "";
-}
-
-function ensureSchemeTable(db) {
-  db.exec("CREATE TABLE IF NOT EXISTS danmaku_config_scheme (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER, rev INTEGER NOT NULL DEFAULT 1)");
-}
-
-function newSchemeId() {
-  return "cs_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-}
-
-function schemeRow(db, id) {
-  if (!id || !tableExists(db, "danmaku_config_scheme")) return null;
-  return db.prepare("SELECT * FROM danmaku_config_scheme WHERE id=? AND deleted_at IS NULL").get(String(id)) || null;
-}
-
-function listSchemes(db) {
-  if (!tableExists(db, "danmaku_config_scheme")) return [];
-  return db.prepare("SELECT id,name,created_at,updated_at,rev FROM danmaku_config_scheme WHERE deleted_at IS NULL ORDER BY created_at ASC, id ASC").all().map(function (r) {
-    return { id: String(r.id), name: String(r.name), createdAt: r.created_at, updatedAt: r.updated_at, rev: r.rev };
-  });
-}
-
-function normalizeSchemeName(name) {
-  const s = String(name === undefined || name === null ? "" : name).trim();
-  if (!s) throw new Error("方案名称不能为空");
-  if (s.length > 64) throw new Error("方案名称不能超过 64 个字符");
-  return s;
-}
-
-/** 方案 data 只存覆盖项；坏 JSON/未知项/越界都退化为 warning。 */
-function parseSchemeData(row) {
-  const data = Object.create(null);
-  const warnings = [];
-  let raw;
-  try {
-    raw = JSON.parse(String((row && row.data) || "{}"));
-  } catch (e) {
-    warnings.push({ code: "config_bad_json", message: "配置方案内容不是合法 JSON，已回退默认" });
-    return { data: data, warnings: warnings };
-  }
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-    warnings.push({ code: "config_bad_json", message: "配置方案内容不是对象，已回退默认" });
-    return { data: data, warnings: warnings };
-  }
-  for (const id of Object.keys(raw)) {
-    const item = ITEM_BY_ID.get(id);
-    if (!item) {
-      warnings.push({ code: "config_unknown_key", id: id, message: "未知配置项已忽略：" + id });
-      continue;
-    }
-    try { data[id] = coerceValue(item, raw[id]); }
-    catch (e) { warnings.push({ code: "config_invalid", id: id, message: String((e && e.message) || e) + "，已回退默认" }); }
-  }
-  return { data: data, warnings: warnings };
-}
-
-function logScheme(db, id, origin, ts) {
-  if (!tableExists(db, "sync_change_log")) return;
-  const row = db.prepare("SELECT * FROM danmaku_config_scheme WHERE id=?").get(String(id));
-  if (!row) return;
-  const op = row.deleted_at === null || row.deleted_at === undefined ? "upsert" : "delete";
-  db.prepare("INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)").run("danmaku_config_scheme", String(id), op, JSON.stringify(row), origin || "ui", Number(ts) || Date.now());
-}
-
-function insertScheme(db, id, name, data, ts) {
-  db.prepare("INSERT INTO danmaku_config_scheme (id,name,data,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,NULL,1)").run(String(id), String(name), JSON.stringify(data || {}), ts, ts);
-}
-
-function writeSchemeData(db, id, data, ts) {
-  db.prepare("UPDATE danmaku_config_scheme SET data=?, updated_at=?, rev=rev+1 WHERE id=? AND deleted_at IS NULL").run(JSON.stringify(data || {}), ts, String(id));
-}
-
-function createScheme(db, name, data, origin) {
-  const ts = Date.now();
-  const id = newSchemeId();
-  tx(db, function () {
-    insertScheme(db, id, name, data, ts);
-    metaSet(db, "configScheme.danmaku.active", id);
-    logScheme(db, id, origin, ts);
-  });
-  return id;
-}
-
-/** 旧版本直接写在 meta 里的覆盖项，首次加载时收进一个方案，避免升级丢设置。 */
-function ensureConfigSchemes(db) {
-  ensureMeta(db);
-  ensureSchemeTable(db);
-  const active = activeSchemeId(db);
-  if (active) {
-    if (schemeRow(db, active)) return active;
-    metaDelete(db, "configScheme.danmaku.active");
-  }
-  const overrides = Object.create(null);
-  const keys = [];
-  for (const row of metaRows(db)) {
-    const id = String(row.k).slice(("config." + DOMAIN + ".").length);
-    const item = ITEM_BY_ID.get(id);
-    if (!item) continue;
-    try {
-      overrides[id] = coerceValue(item, JSON.parse(String(row.v)));
-      keys.push(row.k);
-    } catch (e) { /* 坏值留给读取阶段报 warning */ }
-  }
-  if (!keys.length) return "";
-  const ts = Date.now();
-  const id = newSchemeId();
-  tx(db, function () {
-    insertScheme(db, id, "本机原有配置", overrides, ts);
-    metaSet(db, "configScheme.danmaku.active", id);
-    for (const k of keys) metaDelete(db, k);
-    logScheme(db, id, "migration", ts);
-  });
-  return id;
-}
-
-function ensureActiveScheme(db, name) {
-  ensureSchemeTable(db);
-  const active = activeSchemeId(db);
-  if (active && schemeRow(db, active)) return active;
-  return createScheme(db, name || "本机配置", {}, "ui");
-}
-
-
-/**
- * 读取配置：默认值 ← 当前方案的覆盖项，再附 warnings。
- * 坏 JSON、非法值、未知/已废弃 id 都不会抛错。
- */
-export function loadConfig(db) {
-  const overrides = Object.create(null);
+/** 从宿主的生效值重建缓存；坏值/未知项都退化为 warning，不抛错。 */
+function readState() {
   const values = Object.create(null);
+  const overrides = Object.create(null);
   const warnings = [];
   for (const item of ITEMS) values[item.id] = item.default;
-  const active = activeSchemeId(db);
-  if (!active) return { values: values, overrides: overrides, warnings: warnings, scheme: null };
-  const row = schemeRow(db, active);
-  if (!row) {
-    metaDelete(db, "configScheme.danmaku.active");
-    return { values: values, overrides: overrides, warnings: warnings, scheme: null };
+  if (hostConfig) {
+    let raw = null;
+    try {
+      raw = hostConfig.values();
+    } catch (error) {
+      warnings.push({ code: "config_read_failed", message: "读取宿主配置失败：" + String((error && error.message) || error) });
+    }
+    if (raw && typeof raw === "object") {
+      for (const id of Object.keys(raw)) {
+        const item = ITEM_BY_ID.get(id);
+        if (!item) {
+          warnings.push({ code: "config_unknown_key", id: id, message: "未知配置项已忽略：" + id });
+          continue;
+        }
+        const got = coerce(item, raw[id]);
+        if (got.warning) warnings.push({ code: "config_invalid", id: id, message: got.warning + "，已回退默认" });
+        values[id] = got.value;
+      }
+    }
   }
-  const parsed = parseSchemeData(row);
-  for (const id of Object.keys(parsed.data)) {
-    overrides[id] = parsed.data[id];
-    values[id] = parsed.data[id];
+  // 覆盖项按「生效值 ≠ 声明默认值」推断：宿主句柄不暴露覆盖项明细，这里只求兼容旧读法。
+  for (const item of ITEMS) {
+    if (JSON.stringify(values[item.id]) !== JSON.stringify(item.default)) overrides[item.id] = values[item.id];
   }
-  for (const warning of parsed.warnings) warnings.push(warning);
-  return {
-    values: values,
-    overrides: overrides,
-    warnings: warnings,
-    scheme: { id: String(row.id), name: String(row.name), updatedAt: row.updated_at },
-  };
+  let scheme = null;
+  if (hostConfig && typeof hostConfig.scheme === "function") {
+    try {
+      scheme = hostConfig.scheme() || null;
+    } catch (error) {
+      scheme = null;
+    }
+  }
+  return { values: values, overrides: overrides, warnings: warnings, scheme: scheme };
 }
 
-export function configValues(db) {
-  return loadConfig(db).values;
+/**
+ * 读取当前生效配置：声明默认值 ← 宿主当前方案的覆盖项，再附 warnings。
+ * 返回结构沿用旧版 { values, overrides, warnings, scheme }，调用点不用改。
+ */
+export function loadConfig() {
+  if (!cache) cache = readState();
+  return cache;
 }
 
-export function configState(db) {
-  const loaded = loadConfig(db);
+export function configValues() {
+  return loadConfig().values;
+}
+
+/** 配置页/诊断用的快照（兼容旧读法；宿主配置页读的是 wb.configCenterGet）。 */
+export function configState() {
+  const loaded = loadConfig();
   return {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
+    host: Boolean(hostConfig),
     groups: GROUPS,
     items: ITEMS.map(publicItem),
     values: loaded.values,
     overrides: loaded.overrides,
     warnings: loaded.warnings,
-    table: "danmaku_config_scheme",
     scheme: loaded.scheme,
-    schemes: listSchemes(db),
   };
-}
-
-export function schemeCreate(db, name, from, origin) {
-  const source = from === "default" ? {} : loadConfig(db).overrides;
-  const id = createScheme(db, name, source, origin);
-  return { id: id, state: configState(db) };
-}
-
-export function schemeRename(db, id, name) {
-  if (!id) throw new Error("缺少方案 id");
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  const ts = Date.now();
-  db.prepare("UPDATE danmaku_config_scheme SET name=?, updated_at=?, rev=rev+1 WHERE id=?").run(normalizeSchemeName(name), ts, String(id));
-  logScheme(db, id, "ui", ts);
-  return { id: String(id), state: configState(db) };
-}
-
-export function schemeDelete(db, id) {
-  if (!id) throw new Error("缺少方案 id");
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  const ts = Date.now();
-  tx(db, function () {
-    db.prepare("UPDATE danmaku_config_scheme SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, String(id));
-    if (activeSchemeId(db) === String(id)) metaDelete(db, "configScheme.danmaku.active");
-    logScheme(db, id, "ui", ts);
-  });
-  return { id: String(id), state: configState(db) };
-}
-
-export function schemeActivate(db, id) {
-  if (id === undefined || id === null || id === "") {
-    metaDelete(db, "configScheme.danmaku.active");
-    return { id: null, state: configState(db) };
-  }
-  const row = schemeRow(db, id);
-  if (!row) throw new Error("配置方案不存在：" + id);
-  metaSet(db, "configScheme.danmaku.active", String(id));
-  return { id: String(id), state: configState(db) };
-}
-
-export function itemById(id) {
-  return ITEM_BY_ID.get(id) || null;
-}
-
-export function writeConfig(db, patch, origin) {
-  if (!patch || typeof patch !== "object") throw new Error("values 必须是对象");
-  const prepared = [];
-  for (const [id, raw] of Object.entries(patch)) {
-    const item = ITEM_BY_ID.get(id);
-    if (!item) continue;
-    prepared.push({ id, value: coerceValue(item, raw) });
-  }
-  if (!prepared.length) return { changed: [], state: configState(db) };
-  const ts = Date.now();
-  const schemeId = ensureActiveScheme(db, "本机配置");
-  const row = schemeRow(db, schemeId);
-  if (!row) throw new Error("配置方案不存在，请重新选择方案");
-  const data = parseSchemeData(row).data;
-  const changed = [];
-  for (const entry of prepared) {
-    if (JSON.stringify(data[entry.id]) === JSON.stringify(entry.value)) continue;
-    data[entry.id] = entry.value;
-    changed.push(entry.id);
-  }
-  if (changed.length) {
-    writeSchemeData(db, schemeId, data, ts);
-    logScheme(db, schemeId, origin, ts);
-  }
-  return { changed, state: configState(db), schemeId };
-}
-
-export function resetConfig(db, ids) {
-  const targets = Array.isArray(ids) && ids.length ? ids : ITEMS.map((item) => item.id);
-  const active = activeSchemeId(db);
-  const row = active ? schemeRow(db, active) : null;
-  if (!row) return { reset: targets.slice(), state: configState(db) };
-  const data = parseSchemeData(row).data;
-  for (const id of targets) if (ITEM_BY_ID.has(id)) delete data[id];
-  const ts = Date.now();
-  writeSchemeData(db, active, data, ts);
-  logScheme(db, active, "ui", ts);
-  return { reset: targets.slice(), state: configState(db) };
 }

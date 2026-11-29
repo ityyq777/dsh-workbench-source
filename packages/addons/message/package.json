@@ -21,18 +21,14 @@
       ],
       "views": [
         "stats",
-        "inbox",
-        "config"
+        "inbox"
       ],
       "toolActions": [
         "message.send",
         "message.list",
         "message.unreadCount",
         "message.markRead",
-        "message.stats",
-        "message.configGet",
-        "message.configSet",
-        "message.configReset"
+        "message.stats"
       ],
       "client": "lib/client.js"
     }
