@@ -22,7 +22,7 @@ flowchart LR
 | 接入内置自动化 | `BuiltinAutomationDecl`、`DomainDef.automations` | 插件声明自己的定时/事件规则，宿主注册域时即建规则并调度：id 固定为 `auto:<domain>:<key>`，可重复注册（按 key 幂等）。规则只能调本域 action，`event` 触发的事件必须已在 `events.subscriptions` 里声明；声明消失时规则停用但不删运行记录。用户可启停、可按 `editableArgs` 改参数，不能改触发与 action。 |
 | 接入会话角色 | `DomainRoleDef`、`DomainDef.roles` | 插件声明会话角色（`id`/`name`/`description`/`version`/`instructions`/`actions`）。宿主拼出 `<域 id>/<角色 id>`，用户选中后每轮注入 `instructions` 并按 `actions` 收窄可调用动作；`version` 变更会让已绑定旧版本的会话失效并要求重选。运行时行为、存储与排障见 [13 会话角色](13-会话角色.md)。 |
 | 持久化、导入与同步 | `DomainSyncDef`、`DomainSyncTable`、`DomainDataContext`、`DomainImportReport` | 域说明哪些表参与同步及其合并策略，通过导入导出钩子约定业务数据格式与处理结果。 |
-| 注册网页能力 | `WbHostBridge`、`WbClientModule`、`WbSlotContribution`、`WbItemRef` | 视图与插槽贡献携带真正的组件，宿主将域与导航、语言和 API 绑定。条目引用使用带命名空间的 `kind`。 |
+| 注册网页能力 | `WbHostBridge`、`WbClientModule`、`WbSlotContribution`、`WbItemRef` | 视图与插槽贡献携带真正的组件，宿主将域与导航、语言和 API 绑定。条目引用使用带命名空间的 `kind`。端到端加载、导航与插槽归属见 [专题 16：WbHostBridge 与浏览器桥接](专题/16-WbHostBridge与浏览器桥接.md)。 |
 
 ## 从一个事件看类型与运行时的分工
 
@@ -31,6 +31,10 @@ flowchart LR
 内置自动化规则的来源模型和事件声明同构：`DomainDef.automations` 是**授权清单**，注册阶段就校验，跨域 action 直接报错且不落库。**内置规则的定义只存在宿主进程内存里**（`packages/shell/src/infra/automation/registry.ts`），`automation_rule` 只存用户自建规则；用户对内置规则的启停与参数覆盖是本机偏好，写在 `automation_meta` 的 `builtin-overrides:<domain>`，不参与云同步。页面与能力目录按来源展示（`origin='plugin'` 带 `owner_domain` + `rule_key`），备份与导出只带覆盖（启用状态、改过的参数）。[内置规则实现](../../packages/shell/src/infra/automation/builtin.ts) · [示例声明](../../packages/addons/mail/lib/index.js)
 
 编译能检查 TypeScript 调用者是否按 `subscribe(type)` 传参。仓库中还有直接执行的 JavaScript 插件，实际来源、域内注册的消费入口、允许监听的事件清单都由宿主在运行时检查。`origins` 声明的是动作支持的来源上界，`originsDefault` 指定默认开启的子集，当前机器上的有效集合由权限实现计算。[宿主组装 API](../../packages/shell/src/index.ts) · [来源权限](../../packages/shell/src/actions/origin-access.ts)
+
+视图贡献从 `WbClientModule` 交给宿主之后，注册、渲染与导航的完整路径见
+[专题 16 WbHostBridge 与浏览器桥接](专题/16-WbHostBridge与浏览器桥接.md)；本节的类型只回答
+「能交什么」，那一篇回答「交上去之后发生什么」。
 
 ## 修改 SDK 时沿着调用链验证
 
