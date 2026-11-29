@@ -6490,6 +6490,10 @@ var require_host_config_domains = __commonJS({
         noItems: "This domain has nothing to configure."
       }
     };
+    function unwrapReply(reply, action) {
+      if (reply && reply.ok === false) throw new Error(reply.error || action || "\u8BF7\u6C42\u5931\u8D25");
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
     function copyOf(lang) {
       return lang === "en" ? COPY.en : COPY.zh;
     }
@@ -6590,6 +6594,7 @@ var require_host_config_domains = __commonJS({
       var data = props.data;
       if (!data) return h2("div", { className: "wb-card" }, h2("div", { className: "wb-msg" }, t.loading));
       if (data.error) return h2("div", { className: "wb-card" }, h2("div", { className: "wb-err" }, data.error));
+      if (!data.declared) return h2("div", { className: "wb-card" }, h2("div", { className: "wb-err" }, t.noItems));
       var groups = (data.declared.groups || []).slice();
       var loose = (data.declared.items || []).filter(function(item) {
         return !groups.some(function(group) {
@@ -6674,9 +6679,12 @@ var require_host_config_domains = __commonJS({
       );
     }
     function DomainsConfig(props) {
-      var api = props.api;
       var t = copyOf(props.lang);
-      var call = props.call;
+      var call = function(action, args) {
+        return props.call(action, args).then(function(reply) {
+          return unwrapReply(reply, action);
+        });
+      };
       var listS = React.useState(null);
       var list = listS[0], setList = listS[1];
       var dataS = React.useState({});
@@ -6773,7 +6781,7 @@ var require_host_config_domains = __commonJS({
         toast ? h2("div", { className: "wb-toast" }, toast) : null
       );
     }
-    module2.exports = { DomainsConfig, COPY, itemControl };
+    module2.exports = { DomainsConfig, COPY, itemControl, unwrapReply };
   }
 });
 
