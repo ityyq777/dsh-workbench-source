@@ -43,6 +43,15 @@ var COPY = {
   },
 };
 
+/**
+ * 把宿主 action 的 { ok, result } 外壳解包成业务数据。
+ * 页面直接读 result 里的 domains/declared/values；漏解包会拿到外壳并在渲染期抛错。
+ */
+function unwrapReply(reply, action) {
+  if (reply && reply.ok === false) throw new Error(reply.error || action || "请求失败");
+  return reply && reply.result !== undefined ? reply.result : reply;
+}
+
 function copyOf(lang) {
   return lang === "en" ? COPY.en : COPY.zh;
 }
@@ -110,6 +119,8 @@ function domainCard(props) {
   var data = props.data;
   if (!data) return h("div", { className: "wb-card" }, h("div", { className: "wb-msg" }, t.loading));
   if (data.error) return h("div", { className: "wb-card" }, h("div", { className: "wb-err" }, data.error));
+  // 声明缺失说明宿主没把该域的 config 登记进来（或返回形状不对），给可读错误而不是整页抛异常。
+  if (!data.declared) return h("div", { className: "wb-card" }, h("div", { className: "wb-err" }, t.noItems));
   var groups = (data.declared.groups || []).slice();
   var loose = (data.declared.items || []).filter(function (item) {
     return !groups.some(function (group) { return group.key === item.group; });
@@ -158,9 +169,12 @@ function domainCard(props) {
 
 /** 配置页里的业务域区块：先列域，再按需读取每个域的声明与当前值。 */
 function DomainsConfig(props) {
-  var api = props.api;
   var t = copyOf(props.lang);
-  var call = props.call;
+  // api.post 返回的是 { ok, result } 外壳，与 host-pages.cjs 的 configAction 保持同一解包口径；
+  // 不解包会把外壳当数据，读到 undefined.declared 直接抛错，整块配置区不渲染。
+  var call = function (action, args) {
+    return props.call(action, args).then(function (reply) { return unwrapReply(reply, action); });
+  };
   var listS = React.useState(null);
   var list = listS[0], setList = listS[1];
   var dataS = React.useState({});
@@ -251,4 +265,4 @@ function DomainsConfig(props) {
     toast ? h("div", { className: "wb-toast" }, toast) : null);
 }
 
-module.exports = { DomainsConfig: DomainsConfig, COPY: COPY, itemControl: itemControl };
+module.exports = { DomainsConfig: DomainsConfig, COPY: COPY, itemControl: itemControl, unwrapReply: unwrapReply };

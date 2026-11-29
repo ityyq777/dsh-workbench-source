@@ -91,6 +91,20 @@ const readyState = {
 const noopView = { state: readyState, busy: false, toast: "", onSave: () => {}, onReset: () => {} };
 assertRenderable(HostPages.configBody(deps, noopView), "配置页就绪态", 8);
 
+// 业务域配置区块：宿主 action 回执是 { ok, result } 外壳，页面必须先解包，
+// 否则会把外壳当数据读 undefined.declared，整块配置区在渲染期抛错（曾经真的踩过）。
+const DomainsMod = require("../packages/shell/client/host-config-domains.cjs");
+assert.equal(
+  DomainsMod.unwrapReply({ ok: true, result: { domains: [{ domain: "wb-addon-tasks" }] } }, "wb.configCenterDomains").domains.length,
+  1,
+  "配置区块必须解开 result 外壳再读 domains",
+);
+assert.deepEqual(DomainsMod.unwrapReply({ domains: [] }, "x"), { domains: [] }, "直接返回业务数据时应原样透传");
+assert.throws(() => DomainsMod.unwrapReply({ ok: false, error: "域 wb-addon-x 没有声明配置" }, "x"), /没有声明配置/, "失败回执要抛出可读错误");
+let hasDomainsBlock = false;
+walk(HostPages.configBody(deps, noopView), (node) => { if (node.type === DomainsMod.DomainsConfig) hasDomainsBlock = true; });
+assert.ok(hasDomainsBlock, "配置页必须挂载业务域配置区块，否则插件配置下线后无处可配");
+
 // B. 真 React 渲染
 const realDeps = {
   jsx: jsxRuntime,
