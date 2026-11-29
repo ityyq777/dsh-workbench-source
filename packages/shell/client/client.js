@@ -2600,6 +2600,29 @@ var require_styles2 = __commonJS({
   }
 });
 
+// packages/addons/lib/disclosure-styles.cjs
+var require_disclosure_styles = __commonJS({
+  "packages/addons/lib/disclosure-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = [
+      ".wb-disc{min-width:0;border:0;padding:0;margin:0}",
+      // 原生 details/summary 保留键盘与无障碍语义，这里只接管观感：去掉默认三角并铺满整行。
+      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px;border-radius:7px}",
+      ".wb-disc>summary::-webkit-details-marker{display:none}",
+      '.wb-disc>summary::marker{content:""}',
+      ".wb-disc>summary:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
+      ".wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent,var(--dsw-alias-brand-primary,Highlight));outline-offset:2px}",
+      ".wb-disc-chev{flex:0 0 auto;width:14px;height:14px;transition:transform 160ms ease}",
+      ".wb-disc[open]>summary .wb-disc-chev{transform:rotate(90deg)}",
+      ".wb-disc-title{min-width:0;overflow-wrap:anywhere}",
+      ".wb-disc-meta{font-weight:400;font-size:12px;color:var(--wb-muted,var(--dsw-alias-label-tertiary,GrayText))}",
+      ".wb-disc-body{margin-top:8px;min-width:0;animation:wb-disc-in 160ms ease}",
+      "@keyframes wb-disc-in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}",
+      "@media(prefers-reduced-motion:reduce){.wb-disc-chev{transition:none}.wb-disc-body{animation:none}}"
+    ].join("\n");
+  }
+});
+
 // packages/shell/client/styles.cjs
 var require_styles3 = __commonJS({
   "packages/shell/client/styles.cjs"(exports2, module2) {
@@ -2983,9 +3006,21 @@ var require_styles3 = __commonJS({
       ".wbh-config-text{min-width:200px;flex:1 1 240px}",
       ".wbh-config-label{font-size:13px;line-height:1.5}",
       ".wbh-config-ctl{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}",
-      // 宿主统一配置中心：业务域配置区块，每域一张卡片、组内逐项一行。
+      // 宿主统一配置中心：主从布局——左侧域目录（sticky、可滚动），右侧只放当前域，页面高度不随域数增长。
       ".wbh-domains-config{display:flex;flex-direction:column;gap:12px}",
-      ".wbh-domain-card .wbh-config-group{margin-top:10px}",
+      ".wbh-domains-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:12px;align-items:start}",
+      ".wbh-domain-list{display:flex;flex-direction:column;gap:2px;position:sticky;top:8px;max-height:calc(100vh - 220px);overflow:auto;padding:5px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
+      ".wbh-domain-item{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;padding:7px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s ease,border-color .12s ease}",
+      ".wbh-domain-item:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
+      ".wbh-domain-item[aria-selected=true]{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 32%,var(--wb-line))}",
+      ".wbh-domain-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbh-domain-item-name{font-size:12.5px;font-weight:620;line-height:1.4;overflow-wrap:anywhere;min-width:0}",
+      ".wbh-domain-item-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;line-height:1.4;color:var(--wb-muted,currentColor);opacity:.8;min-width:0}",
+      ".wbh-domain-item-count{padding:0 5px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);color:var(--wb-accent);opacity:1}",
+      ".wbh-domain-pane{min-width:0}",
+      // 窄屏：目录退化为一行横向 chips（沿用数据页先例），右侧单域内容占满宽度。
+      "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}}",
+      ".wbh-domain-card .wb-disc{margin-top:8px}",
       ".wbh-config-group-title{font-size:12.5px;font-weight:640;opacity:.86;padding:8px 0 2px}",
       ".wbh-config-checks{display:flex;flex-wrap:wrap;gap:8px 14px}",
       ".wbh-config-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}",
@@ -3144,7 +3179,8 @@ var require_styles3 = __commonJS({
       ".wb-addons-risk .wb-link{white-space:nowrap;font-size:12.5px;padding:0}"
     ].join("\n");
     var AUTO_CSS = require_styles2();
-    module2.exports = CSS2 + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS;
+    var DISC_CSS = require_disclosure_styles();
+    module2.exports = CSS2 + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS;
   }
 });
 
@@ -3874,29 +3910,6 @@ var init_chevron_right = __esm({
     };
     __iconData11.node;
     ChevronRight = createLucideIcon(__iconData11);
-  }
-});
-
-// packages/addons/lib/disclosure-styles.cjs
-var require_disclosure_styles = __commonJS({
-  "packages/addons/lib/disclosure-styles.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = [
-      ".wb-disc{min-width:0;border:0;padding:0;margin:0}",
-      // 原生 details/summary 保留键盘与无障碍语义，这里只接管观感：去掉默认三角并铺满整行。
-      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px;border-radius:7px}",
-      ".wb-disc>summary::-webkit-details-marker{display:none}",
-      '.wb-disc>summary::marker{content:""}',
-      ".wb-disc>summary:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
-      ".wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent,var(--dsw-alias-brand-primary,Highlight));outline-offset:2px}",
-      ".wb-disc-chev{flex:0 0 auto;width:14px;height:14px;transition:transform 160ms ease}",
-      ".wb-disc[open]>summary .wb-disc-chev{transform:rotate(90deg)}",
-      ".wb-disc-title{min-width:0;overflow-wrap:anywhere}",
-      ".wb-disc-meta{font-weight:400;font-size:12px;color:var(--wb-muted,var(--dsw-alias-label-tertiary,GrayText))}",
-      ".wb-disc-body{margin-top:8px;min-width:0;animation:wb-disc-in 160ms ease}",
-      "@keyframes wb-disc-in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}",
-      "@media(prefers-reduced-motion:reduce){.wb-disc-chev{transition:none}.wb-disc-body{animation:none}}"
-    ].join("\n");
   }
 });
 
@@ -6466,6 +6479,21 @@ var require_host_config_domains = __commonJS({
     var NF = require_number_field();
     var schemes = require_config_scheme_bar();
     var common = createCommon("wbh");
+    var Disc = require_disclosure().createDisclosure(React).Disclosure;
+    var LAST_DOMAIN_KEY = "wb.configDomains.last";
+    function readLastDomain() {
+      try {
+        return window.localStorage.getItem(LAST_DOMAIN_KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+    function rememberDomain(domain) {
+      try {
+        window.localStorage.setItem(LAST_DOMAIN_KEY, domain);
+      } catch (e) {
+      }
+    }
     var COPY = {
       zh: {
         section: "\u63D2\u4EF6\u914D\u7F6E",
@@ -6474,6 +6502,11 @@ var require_host_config_domains = __commonJS({
         loading: "\u8BFB\u53D6\u914D\u7F6E\u4E2D\u2026",
         save: "\u4FDD\u5B58",
         saved: "\u5DF2\u4FDD\u5B58",
+        directory: "\u914D\u7F6E\u76EE\u5F55",
+        schemeDefault: "\u9ED8\u8BA4\u503C",
+        overrideBadge: "\u5DF2\u6539 {n} \u9879",
+        groupMeta: "{n} \u9879",
+        hintKey: "\u2191\u2193 \u5207\u57DF \xB7 Tab \u805A\u7126 \xB7 \u6539\u5B8C\u5373\u5B58",
         localOnly: "\u8BE5\u57DF\u914D\u7F6E\u53EA\u5728\u672C\u673A\u751F\u6548\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u7AEF\u540C\u6B65\u3002",
         groupDefault: "\u901A\u7528",
         noItems: "\u8BE5\u57DF\u6CA1\u6709\u53EF\u914D\u7F6E\u9879\u3002"
@@ -6485,6 +6518,11 @@ var require_host_config_domains = __commonJS({
         loading: "Loading config\u2026",
         save: "Save",
         saved: "Saved",
+        directory: "Domains",
+        schemeDefault: "defaults",
+        overrideBadge: "{n} changed",
+        groupMeta: "{n} items",
+        hintKey: "\u2191\u2193 switch \xB7 Tab focus \xB7 saves on change",
         localOnly: "This domain's config stays on this device.",
         groupDefault: "General",
         noItems: "This domain has nothing to configure."
@@ -6589,35 +6627,65 @@ var require_host_config_domains = __commonJS({
         }
       });
     }
-    function domainCard(props) {
+    function domainPane(props) {
       var t = props.t;
       var data = props.data;
-      if (!data) return h2("div", { className: "wb-card" }, h2("div", { className: "wb-msg" }, t.loading));
-      if (data.error) return h2("div", { className: "wb-card" }, h2("div", { className: "wb-err" }, data.error));
-      if (!data.declared) return h2("div", { className: "wb-card" }, h2("div", { className: "wb-err" }, t.noItems));
+      if (!data) return h2("div", { className: "wb-msg" }, t.loading);
+      if (data.error) return h2("div", { className: "wb-err" }, data.error);
+      if (!data.declared) return h2("div", { className: "wb-err" }, t.noItems);
       var groups = (data.declared.groups || []).slice();
-      var loose = (data.declared.items || []).filter(function(item) {
+      var declared = data.declared.items || [];
+      var loose = declared.filter(function(item) {
         return !groups.some(function(group) {
           return group.key === item.group;
         });
       });
       if (loose.length) groups.push({ key: "__loose", title: t.groupDefault, order: 999 });
-      var byGroup = function(key) {
-        return (data.declared.items || []).filter(function(item) {
+      if (groups.length) groups.sort(function(a, b) {
+        return (a.order || 0) - (b.order || 0);
+      });
+      var inGroup = function(key) {
+        return declared.filter(function(item) {
           return key === "__loose" ? !groups.some(function(g) {
             return g.key === item.group;
           }) : item.group === key;
         });
       };
+      var rows = groups.map(function(group) {
+        var items = inGroup(group.key);
+        return h2(Disc, {
+          key: group.key,
+          className: "wbh-config-group",
+          title: group.title || group.key,
+          meta: t.groupMeta.replace("{n}", String(items.length)),
+          defaultOpen: true
+        }, items.map(function(item) {
+          var overridden = data.overrides && data.overrides[item.key] !== void 0;
+          return h2(
+            "div",
+            { key: item.key, className: "wbh-config-row" },
+            h2(
+              "div",
+              { className: "wbh-config-text" },
+              h2("div", { className: "wbh-config-label" }, item.name),
+              item.description ? h2("div", { className: "wb-hint" }, item.description) : null
+            ),
+            h2(
+              "div",
+              { className: "wbh-config-ctl" },
+              itemControl({ item, values: data.values, busy: props.busy, lang: props.lang, t, onSave: function(key, value) {
+                props.onSave(key, value);
+              } }),
+              overridden ? h2("button", { type: "button", className: "wb-link", disabled: props.busy, onClick: function() {
+                props.onReset(item.key);
+              } }, t.resetDefault || "\u6062\u590D\u9ED8\u8BA4") : null
+            )
+          );
+        }));
+      });
       return h2(
         "div",
-        { className: "wb-card wbh-domain-card" },
-        h2(
-          "div",
-          { className: "wb-card-head" },
-          h2("h3", null, shortName(data.domain)),
-          h2("span", { className: "wb-hint" }, data.domain)
-        ),
+        { className: "wbh-domain-pane-body" },
         h2(schemes.SchemeBar, {
           prefix: "wbh",
           lang: props.lang,
@@ -6645,35 +6713,59 @@ var require_host_config_domains = __commonJS({
           }
         }),
         data.declared.localOnly ? h2("div", { className: "wb-hint" }, t.localOnly) : null,
-        groups.length === 0 ? h2("div", { className: "wb-msg" }, t.noItems) : null,
-        groups.map(function(group) {
+        rows.length ? rows : h2("div", { className: "wb-msg" }, t.noItems)
+      );
+    }
+    function domainDirectory(props) {
+      var t = props.t;
+      var list = props.list || [];
+      var selected = props.selected || "";
+      var indexOf = function(domain) {
+        for (var i = 0; i < list.length; i += 1) if (list[i].domain === domain) return i;
+        return -1;
+      };
+      return h2(
+        "div",
+        { className: "wbh-domain-list", role: "tablist", "aria-orientation": "vertical", "aria-label": t.directory },
+        list.map(function(item, index) {
+          var current = item.domain === selected;
           return h2(
-            "div",
-            { key: group.key, className: "wbh-config-group" },
-            h2("div", { className: "wbh-config-group-title" }, group.title || group.key),
-            byGroup(group.key).map(function(item) {
-              var overridden = data.overrides && data.overrides[item.key] !== void 0;
-              return h2(
-                "div",
-                { key: item.key, className: "wbh-config-row" },
-                h2(
-                  "div",
-                  { className: "wbh-config-text" },
-                  h2("div", { className: "wbh-config-label" }, item.name),
-                  item.description ? h2("div", { className: "wb-hint" }, item.description) : null
-                ),
-                h2(
-                  "div",
-                  { className: "wbh-config-ctl" },
-                  itemControl({ item, values: data.values, busy: props.busy, lang: props.lang, t, onSave: function(key, value) {
-                    props.onSave(key, value);
-                  } }),
-                  overridden ? h2("button", { type: "button", className: "wb-link", disabled: props.busy, onClick: function() {
-                    props.onReset(item.key);
-                  } }, t.resetDefault || "\u6062\u590D\u9ED8\u8BA4") : null
-                )
-              );
-            })
+            "button",
+            {
+              key: item.domain,
+              type: "button",
+              role: "tab",
+              id: "wbh-domain-tab-" + item.domain,
+              "aria-selected": current,
+              "aria-controls": "wbh-domain-pane",
+              tabIndex: current ? 0 : -1,
+              className: "wbh-domain-item",
+              onClick: function() {
+                props.onSelect(item.domain);
+              },
+              onKeyDown: function(event) {
+                var key = event.key;
+                var to = null;
+                if (key === "ArrowDown" || key === "ArrowRight") to = Math.min(list.length - 1, index + 1);
+                else if (key === "ArrowUp" || key === "ArrowLeft") to = Math.max(0, index - 1);
+                else if (key === "Home") to = 0;
+                else if (key === "End") to = list.length - 1;
+                if (to === null) return;
+                event.preventDefault();
+                var next = list[to];
+                if (!next || next.domain === item.domain) return;
+                props.onSelect(next.domain);
+                var el = typeof document !== "undefined" ? document.getElementById("wbh-domain-tab-" + next.domain) : null;
+                if (el && el.focus) el.focus();
+              }
+            },
+            h2("span", { key: "name", className: "wbh-domain-item-name" }, shortName(item.domain)),
+            h2(
+              "span",
+              { key: "meta", className: "wbh-domain-item-meta" },
+              h2("span", { key: "scheme" }, item.activeSchemeName || t.schemeDefault),
+              item.overrideCount > 0 ? h2("span", { key: "count", className: "wbh-domain-item-count" }, t.overrideBadge.replace("{n}", String(item.overrideCount))) : null
+            )
           );
         })
       );
@@ -6689,10 +6781,16 @@ var require_host_config_domains = __commonJS({
       var list = listS[0], setList = listS[1];
       var dataS = React.useState({});
       var data = dataS[0], setData = dataS[1];
+      var selS = React.useState("");
+      var selected = selS[0], setSelected = selS[1];
       var busyS = React.useState(false);
       var busy = busyS[0], setBusy = busyS[1];
       var toastS = React.useState("");
       var toast = toastS[0], setToast = toastS[1];
+      function select(domain) {
+        setSelected(domain);
+        rememberDomain(domain);
+      }
       function loadDomain(domain) {
         return call("wb.configCenterGet", { domain }).then(function(snapshot) {
           setData(function(prev) {
@@ -6715,9 +6813,11 @@ var require_host_config_domains = __commonJS({
           if (!active) return;
           var domains = body && body.domains || [];
           setList(domains);
-          domains.forEach(function(item) {
-            loadDomain(item.domain);
+          var remembered = readLastDomain();
+          var hit = domains.some(function(item) {
+            return item.domain === remembered;
           });
+          setSelected(hit ? remembered : domains[0] && domains[0].domain || "");
         }).catch(function(error) {
           if (active) setList([]);
           setToast(common.errText(error));
@@ -6726,6 +6826,11 @@ var require_host_config_domains = __commonJS({
           active = false;
         };
       }, []);
+      React.useEffect(function() {
+        if (!selected) return;
+        if (data[selected]) return;
+        loadDomain(selected);
+      }, [selected, list]);
       function mutate(domain, action, args, done) {
         setBusy(true);
         return call(action, Object.assign({ domain }, args)).then(function(snapshot) {
@@ -6744,6 +6849,9 @@ var require_host_config_domains = __commonJS({
       }
       if (list === null) return h2("div", { className: "wb-msg" }, t.loading);
       if (!list.length) return h2("div", { className: "wb-msg" }, t.empty);
+      var current = list.filter(function(item) {
+        return item.domain === selected;
+      })[0] || list[0];
       var schemeCopy = {
         schemeNone: props.schemeCopy && props.schemeCopy.none,
         schemeDefaultHint: props.schemeCopy && props.schemeCopy.defaultHint,
@@ -6759,29 +6867,55 @@ var require_host_config_domains = __commonJS({
           "div",
           { className: "wb-card-head" },
           h2("h3", null, t.section),
-          h2("span", { className: "wb-hint" }, t.sectionDesc)
+          h2("span", { className: "wb-hint" }, t.sectionDesc + " \xB7 " + t.hintKey)
         ),
-        list.map(function(item) {
-          return h2(domainCard, Object.assign({ key: item.domain, t, lang: props.lang, busy, data: data[item.domain] }, schemeCopy, {
-            onSave: function(key, value) {
-              var values = {};
-              values[key] = value;
-              return mutate(item.domain, "wb.configCenterSet", { values });
+        h2(
+          "div",
+          { className: "wbh-domains-split" },
+          h2(domainDirectory, { key: "dir", t, list, selected: current ? current.domain : "", onSelect: select }),
+          h2(
+            "div",
+            {
+              key: "pane",
+              className: "wb-card wbh-domain-card",
+              id: "wbh-domain-pane",
+              role: "tabpanel",
+              "aria-labelledby": current ? "wbh-domain-tab-" + current.domain : void 0
             },
-            onReset: function(key) {
-              return mutate(item.domain, "wb.configCenterReset", { keys: [key] });
-            },
-            onScheme: function(verb, args) {
-              return mutate(item.domain, "wb.configCenterScheme" + verb, args, function(snapshot) {
-                loadDomain(snapshot.domain || item.domain);
-              });
-            }
-          }));
-        }),
+            current ? h2(
+              "div",
+              { className: "wb-card-head" },
+              h2("h3", null, shortName(current.domain)),
+              h2("span", { className: "wb-hint" }, current.domain)
+            ) : null,
+            current ? domainPane(Object.assign({ t, lang: props.lang, busy, data: data[current.domain] }, schemeCopy, {
+              onSave: function(key, value) {
+                var values = {};
+                values[key] = value;
+                return mutate(current.domain, "wb.configCenterSet", { values });
+              },
+              onReset: function(key) {
+                return mutate(current.domain, "wb.configCenterReset", { keys: [key] });
+              },
+              onScheme: function(verb, args) {
+                return mutate(current.domain, "wb.configCenterScheme" + verb, args, function(snapshot) {
+                  loadDomain(snapshot.domain || current.domain);
+                });
+              }
+            })) : null
+          )
+        ),
         toast ? h2("div", { className: "wb-toast" }, toast) : null
       );
     }
-    module2.exports = { DomainsConfig, COPY, itemControl, unwrapReply };
+    module2.exports = {
+      DomainsConfig,
+      COPY,
+      itemControl,
+      unwrapReply,
+      domainPane,
+      domainDirectory
+    };
   }
 });
 

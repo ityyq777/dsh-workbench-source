@@ -18,6 +18,22 @@ var schemes = require("../../addons/lib/config-scheme-bar.cjs");
 
 var common = createCommon("wbh");
 
+// 分组折叠复用共享 <details> 外壳（AGENTS 红线：禁止手写 details）。
+var Disc = require("../../addons/lib/disclosure.cjs").createDisclosure(React).Disclosure;
+
+// 记住上次选中的域：只是页面偏好，不进配置方案、不参与同步与备份。
+var LAST_DOMAIN_KEY = "wb.configDomains.last";
+
+function readLastDomain() {
+  try { return (window.localStorage.getItem(LAST_DOMAIN_KEY) || ""); }
+  catch (e) { return ""; }
+}
+
+function rememberDomain(domain) {
+  try { window.localStorage.setItem(LAST_DOMAIN_KEY, domain); }
+  catch (e) { /* 隐私模式或禁用存储时忽略，退回默认第一个域 */ }
+}
+
 var COPY = {
   zh: {
     section: "插件配置",
@@ -26,6 +42,11 @@ var COPY = {
     loading: "读取配置中…",
     save: "保存",
     saved: "已保存",
+    directory: "配置目录",
+    schemeDefault: "默认值",
+    overrideBadge: "已改 {n} 项",
+    groupMeta: "{n} 项",
+    hintKey: "↑↓ 切域 · Tab 聚焦 · 改完即存",
     localOnly: "该域配置只在本机生效，不参与云端同步。",
     groupDefault: "通用",
     noItems: "该域没有可配置项。",
@@ -37,6 +58,11 @@ var COPY = {
     loading: "Loading config…",
     save: "Save",
     saved: "Saved",
+    directory: "Domains",
+    schemeDefault: "defaults",
+    overrideBadge: "{n} changed",
+    groupMeta: "{n} items",
+    hintKey: "↑↓ switch · Tab focus · saves on change",
     localOnly: "This domain's config stays on this device.",
     groupDefault: "General",
     noItems: "This domain has nothing to configure.",
@@ -114,27 +140,48 @@ function itemControl(props) {
   });
 }
 
-function domainCard(props) {
+/** 右侧单域内容：不套卡片外壳，由主从布局的右栏负责。 */
+function domainPane(props) {
   var t = props.t;
   var data = props.data;
-  if (!data) return h("div", { className: "wb-card" }, h("div", { className: "wb-msg" }, t.loading));
-  if (data.error) return h("div", { className: "wb-card" }, h("div", { className: "wb-err" }, data.error));
+  if (!data) return h("div", { className: "wb-msg" }, t.loading);
+  if (data.error) return h("div", { className: "wb-err" }, data.error);
   // 声明缺失说明宿主没把该域的 config 登记进来（或返回形状不对），给可读错误而不是整页抛异常。
-  if (!data.declared) return h("div", { className: "wb-card" }, h("div", { className: "wb-err" }, t.noItems));
+  if (!data.declared) return h("div", { className: "wb-err" }, t.noItems);
   var groups = (data.declared.groups || []).slice();
-  var loose = (data.declared.items || []).filter(function (item) {
+  var declared = data.declared.items || [];
+  var loose = declared.filter(function (item) {
     return !groups.some(function (group) { return group.key === item.group; });
   });
   if (loose.length) groups.push({ key: "__loose", title: t.groupDefault, order: 999 });
-  var byGroup = function (key) {
-    return (data.declared.items || []).filter(function (item) {
+  if (groups.length) groups.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  var inGroup = function (key) {
+    return declared.filter(function (item) {
       return key === "__loose" ? !groups.some(function (g) { return g.key === item.group; }) : item.group === key;
     });
   };
-  return h("div", { className: "wb-card wbh-domain-card" },
-    h("div", { className: "wb-card-head" },
-      h("h3", null, shortName(data.domain)),
-      h("span", { className: "wb-hint" }, data.domain)),
+  var rows = groups.map(function (group) {
+    var items = inGroup(group.key);
+    return h(Disc, {
+      key: group.key,
+      className: "wbh-config-group",
+      title: group.title || group.key,
+      meta: t.groupMeta.replace("{n}", String(items.length)),
+      defaultOpen: true,
+    }, items.map(function (item) {
+      var overridden = data.overrides && data.overrides[item.key] !== undefined;
+      return h("div", { key: item.key, className: "wbh-config-row" },
+        h("div", { className: "wbh-config-text" },
+          h("div", { className: "wbh-config-label" }, item.name),
+          item.description ? h("div", { className: "wb-hint" }, item.description) : null),
+        h("div", { className: "wbh-config-ctl" },
+          itemControl({ item: item, values: data.values, busy: props.busy, lang: props.lang, t: t, onSave: function (key, value) { props.onSave(key, value); } }),
+          overridden
+            ? h("button", { type: "button", className: "wb-link", disabled: props.busy, onClick: function () { props.onReset(item.key); } }, t.resetDefault || "恢复默认")
+            : null));
+    }));
+  });
+  return h("div", { className: "wbh-domain-pane-body" },
     h(schemes.SchemeBar, {
       prefix: "wbh", lang: props.lang, schemes: data.schemes, activeId: data.activeSchemeId, busy: props.busy,
       copy: {
@@ -148,26 +195,60 @@ function domainCard(props) {
       onActivate: function (id) { props.onScheme("Activate", { id: id }); },
     }),
     data.declared.localOnly ? h("div", { className: "wb-hint" }, t.localOnly) : null,
-    groups.length === 0 ? h("div", { className: "wb-msg" }, t.noItems) : null,
-    groups.map(function (group) {
-      return h("div", { key: group.key, className: "wbh-config-group" },
-        h("div", { className: "wbh-config-group-title" }, group.title || group.key),
-        byGroup(group.key).map(function (item) {
-          var overridden = data.overrides && data.overrides[item.key] !== undefined;
-          return h("div", { key: item.key, className: "wbh-config-row" },
-            h("div", { className: "wbh-config-text" },
-              h("div", { className: "wbh-config-label" }, item.name),
-              item.description ? h("div", { className: "wb-hint" }, item.description) : null),
-            h("div", { className: "wbh-config-ctl" },
-              itemControl({ item: item, values: data.values, busy: props.busy, lang: props.lang, t: t, onSave: function (key, value) { props.onSave(key, value); } }),
-              overridden
-                ? h("button", { type: "button", className: "wb-link", disabled: props.busy, onClick: function () { props.onReset(item.key); } }, t.resetDefault || "恢复默认")
-                : null));
-        }));
+    rows.length ? rows : h("div", { className: "wb-msg" }, t.noItems));
+}
+
+/**
+ * 左侧域目录：每域一行（域名 + 当前方案名 + 已改动项数）。
+ * 用 tablist/tab 语义表达主从关系，Tab 只进当前项，上下键在同级之间移动。
+ */
+function domainDirectory(props) {
+  var t = props.t;
+  var list = props.list || [];
+  var selected = props.selected || "";
+  var indexOf = function (domain) {
+    for (var i = 0; i < list.length; i += 1) if (list[i].domain === domain) return i;
+    return -1;
+  };
+  return h("div", { className: "wbh-domain-list", role: "tablist", "aria-orientation": "vertical", "aria-label": t.directory },
+    list.map(function (item, index) {
+      var current = item.domain === selected;
+      return h("button", {
+        key: item.domain,
+        type: "button",
+        role: "tab",
+        id: "wbh-domain-tab-" + item.domain,
+        "aria-selected": current,
+        "aria-controls": "wbh-domain-pane",
+        tabIndex: current ? 0 : -1,
+        className: "wbh-domain-item",
+        onClick: function () { props.onSelect(item.domain); },
+        onKeyDown: function (event) {
+          var key = event.key;
+          var to = null;
+          if (key === "ArrowDown" || key === "ArrowRight") to = Math.min(list.length - 1, index + 1);
+          else if (key === "ArrowUp" || key === "ArrowLeft") to = Math.max(0, index - 1);
+          else if (key === "Home") to = 0;
+          else if (key === "End") to = list.length - 1;
+          if (to === null) return;
+          event.preventDefault();
+          var next = list[to];
+          if (!next || next.domain === item.domain) return;
+          props.onSelect(next.domain);
+          var el = typeof document !== "undefined" ? document.getElementById("wbh-domain-tab-" + next.domain) : null;
+          if (el && el.focus) el.focus();
+        },
+      },
+      h("span", { key: "name", className: "wbh-domain-item-name" }, shortName(item.domain)),
+      h("span", { key: "meta", className: "wbh-domain-item-meta" },
+        h("span", { key: "scheme" }, item.activeSchemeName || t.schemeDefault),
+        item.overrideCount > 0
+          ? h("span", { key: "count", className: "wbh-domain-item-count" }, t.overrideBadge.replace("{n}", String(item.overrideCount)))
+          : null));
     }));
 }
 
-/** 配置页里的业务域区块：先列域，再按需读取每个域的声明与当前值。 */
+/** 配置页里的业务域区块：左侧域目录 + 右侧单域配置，切域按需拉取。 */
 function DomainsConfig(props) {
   var t = copyOf(props.lang);
   // api.post 返回的是 { ok, result } 外壳，与 host-pages.cjs 的 configAction 保持同一解包口径；
@@ -179,10 +260,17 @@ function DomainsConfig(props) {
   var list = listS[0], setList = listS[1];
   var dataS = React.useState({});
   var data = dataS[0], setData = dataS[1];
+  var selS = React.useState("");
+  var selected = selS[0], setSelected = selS[1];
   var busyS = React.useState(false);
   var busy = busyS[0], setBusy = busyS[1];
   var toastS = React.useState("");
   var toast = toastS[0], setToast = toastS[1];
+
+  function select(domain) {
+    setSelected(domain);
+    rememberDomain(domain);
+  }
 
   function loadDomain(domain) {
     return call("wb.configCenterGet", { domain: domain }).then(function (snapshot) {
@@ -207,13 +295,22 @@ function DomainsConfig(props) {
       if (!active) return;
       var domains = (body && body.domains) || [];
       setList(domains);
-      domains.forEach(function (item) { loadDomain(item.domain); });
+      var remembered = readLastDomain();
+      var hit = domains.some(function (item) { return item.domain === remembered; });
+      setSelected(hit ? remembered : (domains[0] && domains[0].domain) || "");
     }).catch(function (error) {
       if (active) setList([]);
       setToast(common.errText(error));
     });
     return function () { active = false; };
   }, []);
+
+  // 懒加载：只取当前选中的域；已取过的域直接命中内存缓存，切回不再发请求。
+  React.useEffect(function () {
+    if (!selected) return;
+    if (data[selected]) return;
+    loadDomain(selected);
+  }, [selected, list]);
 
   function mutate(domain, action, args, done) {
     setBusy(true);
@@ -233,6 +330,7 @@ function DomainsConfig(props) {
   if (list === null) return h("div", { className: "wb-msg" }, t.loading);
   if (!list.length) return h("div", { className: "wb-msg" }, t.empty);
 
+  var current = list.filter(function (item) { return item.domain === selected; })[0] || list[0];
   var schemeCopy = {
     schemeNone: props.schemeCopy && props.schemeCopy.none,
     schemeDefaultHint: props.schemeCopy && props.schemeCopy.defaultHint,
@@ -245,24 +343,45 @@ function DomainsConfig(props) {
   return h("div", { className: "wbh-domains-config" },
     h("div", { className: "wb-card-head" },
       h("h3", null, t.section),
-      h("span", { className: "wb-hint" }, t.sectionDesc)),
-    list.map(function (item) {
-      return h(domainCard, Object.assign({ key: item.domain, t: t, lang: props.lang, busy: busy, data: data[item.domain] }, schemeCopy, {
-        onSave: function (key, value) {
-          var values = {};
-          values[key] = value;
-          return mutate(item.domain, "wb.configCenterSet", { values: values });
-        },
-        onReset: function (key) { return mutate(item.domain, "wb.configCenterReset", { keys: [key] }); },
-        onScheme: function (verb, args) {
-          return mutate(item.domain, "wb.configCenterScheme" + verb, args, function (snapshot) {
-            // 方案动作会改「当前方案」，清掉缓存强制重读一次声明与值。
-            loadDomain(snapshot.domain || item.domain);
-          });
-        },
-      }));
-    }),
+      h("span", { className: "wb-hint" }, t.sectionDesc + " · " + t.hintKey)),
+    h("div", { className: "wbh-domains-split" },
+      h(domainDirectory, { key: "dir", t: t, list: list, selected: current ? current.domain : "", onSelect: select }),
+      h("div", {
+        key: "pane",
+        className: "wb-card wbh-domain-card",
+        id: "wbh-domain-pane",
+        role: "tabpanel",
+        "aria-labelledby": current ? "wbh-domain-tab-" + current.domain : undefined,
+      },
+      current
+        ? h("div", { className: "wb-card-head" },
+          h("h3", null, shortName(current.domain)),
+          h("span", { className: "wb-hint" }, current.domain))
+        : null,
+      current
+        ? domainPane(Object.assign({ t: t, lang: props.lang, busy: busy, data: data[current.domain] }, schemeCopy, {
+          onSave: function (key, value) {
+            var values = {};
+            values[key] = value;
+            return mutate(current.domain, "wb.configCenterSet", { values: values });
+          },
+          onReset: function (key) { return mutate(current.domain, "wb.configCenterReset", { keys: [key] }); },
+          onScheme: function (verb, args) {
+            return mutate(current.domain, "wb.configCenterScheme" + verb, args, function (snapshot) {
+              // 方案动作会改「当前方案」，清掉缓存强制重读一次声明与值。
+              loadDomain(snapshot.domain || current.domain);
+            });
+          },
+        }))
+        : null)),
     toast ? h("div", { className: "wb-toast" }, toast) : null);
 }
 
-module.exports = { DomainsConfig: DomainsConfig, COPY: COPY, itemControl: itemControl, unwrapReply: unwrapReply };
+module.exports = {
+  DomainsConfig: DomainsConfig,
+  COPY: COPY,
+  itemControl: itemControl,
+  unwrapReply: unwrapReply,
+  domainPane: domainPane,
+  domainDirectory: domainDirectory,
+};

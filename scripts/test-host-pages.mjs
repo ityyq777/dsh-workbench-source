@@ -259,4 +259,68 @@ assert.ok(noticeHtml2.includes("提示"), "共享 Notice 在 jsx 运行时下也
 const fieldHtml2 = renderToString(jsxRuntime.jsx(wbCommon.Field, { h: jsxRuntime.jsx, label: "名称", children: "内容" }));
 assert.ok(fieldHtml2.includes("名称") && fieldHtml2.includes("内容"), "共享 Field 在 jsx 运行时下也要渲染标签与内容：" + fieldHtml2);
 
+// 业务域配置区块：主从布局（左侧域目录 + 右侧单域），左侧徽标与键盘切换、右侧分组折叠。
+const domCopy = DomainsMod.COPY.zh;
+const domainList = [
+  { domain: "wb-addon-tasks", itemCount: 22, groupCount: 5, schemeCount: 2, activeSchemeId: "s1", activeSchemeName: "我的任务方案", overrideCount: 3, localOnly: false },
+  { domain: "wb-addon-mail", itemCount: 11, groupCount: 6, schemeCount: 0, activeSchemeId: null, activeSchemeName: null, overrideCount: 0, localOnly: false },
+];
+let picked = "";
+const dirTree = DomainsMod.domainDirectory({ t: domCopy, list: domainList, selected: "wb-addon-tasks", onSelect: (d) => { picked = d; } });
+const tabs = [];
+walk(dirTree, (node) => { if (node.props && node.props.role === "tab") tabs.push(node); });
+assert.equal(tabs.length, 2, "域目录应与域一一对应：" + tabs.length);
+assert.equal(tabs[0].props["aria-selected"], true, "选中的域必须 aria-selected=true");
+assert.equal(tabs[0].props.tabIndex, 0, "选中项应可 Tab 聚焦");
+assert.equal(tabs[1].props.tabIndex, -1, "未选中项不进 Tab 序列");
+const dirText = JSON.stringify(tabs.map((n) => n.props.children));
+assert.ok(dirText.includes("我的任务方案"), "目录项应显示当前方案名：" + dirText.slice(0, 160));
+assert.ok(dirText.includes("已改 3 项"), "目录项应显示已改动项数徽标：" + dirText.slice(0, 160));
+tabs[0].props.onKeyDown({ key: "ArrowDown", preventDefault() {} });
+assert.equal(picked, "wb-addon-mail", "上下键应切换选中的域");
+picked = "";
+tabs[1].props.onKeyDown({ key: "Home", preventDefault() {} });
+assert.equal(picked, "wb-addon-tasks", "Home 应回到第一个域");
+
+const snapshot = {
+  domain: "wb-addon-tasks",
+  declared: {
+    groups: [{ key: "list", title: "列表", order: 1 }],
+    items: [
+      { key: "list.pageSize", name: "每页条数", description: "列表分页大小", group: "list", uiType: "slider", valueType: "number", default: 12, min: 5, max: 100, step: 1 },
+      { key: "list.compact", name: "紧凑模式", group: "list", uiType: "switch", valueType: "boolean", default: false },
+    ],
+  },
+  values: { "list.pageSize": 20, "list.compact": true },
+  overrides: { "list.pageSize": 20 },
+  schemes: [],
+  activeSchemeId: null,
+  localOnly: false,
+};
+const paneHtml = renderToString(React.createElement(DomainsMod.domainPane, {
+  t: domCopy, lang: "zh", busy: false, data: snapshot,
+  schemeCopy: {}, onSave: () => {}, onReset: () => {}, onScheme: () => {},
+}));
+assert.ok(paneHtml.includes("列表"), "右栏应渲染分组标题：" + paneHtml.slice(0, 200));
+assert.ok(paneHtml.includes("每页条数") && paneHtml.includes("紧凑模式"), "右栏应渲染组内配置项");
+assert.ok(paneHtml.includes("wb-disc"), "分组应复用共享折叠面板（<details class=wb-disc>）");
+assert.ok(paneHtml.includes("恢复默认"), "被覆盖的配置项应给出恢复默认入口");
+
+// 懒加载口径：只对选中的域发 wb.configCenterGet，mount 时不能把每个域都拉一遍。
+const domainsSrc = require("node:fs").readFileSync(new URL("../packages/shell/client/host-config-domains.cjs", import.meta.url), "utf8");
+assert.ok(!/domains\.forEach\(function \(item\) \{ loadDomain/.test(domainsSrc), "不得在 mount 时并发读取所有域");
+assert.ok(domainsSrc.includes("if (data[selected]) return;"), "切回已加载的域应命中缓存，不再请求");
+assert.ok(domainsSrc.includes('wb.configDomains.last'), "刷新后应停在最后选中的域");
+
+// 主从布局样式：窄屏退化到 chips、只用主题 token。
+const hostCss = require("../packages/shell/client/styles.cjs");
+assert.ok(hostCss.includes(".wbh-domains-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr)"), "左栏应为 212px 级固定列");
+assert.ok(hostCss.includes("@media (max-width:900px)") && hostCss.includes(".wbh-domain-list{flex-direction:row"), "≤900px 应退化为横向 chips");
+assert.ok(hostCss.includes(".wb-disc>summary"), "折叠面板共享样式必须随宿主样式一起注入");
+// 只检查本次新增的主从布局样式：颜色必须全部走主题 token，不能写死色值。
+const splitCss = hostCss.split("\n").filter((line) => /\.wbh-domain(?:-split|-list|-item|-pane)/.test(line)).join("\n");
+assert.ok(splitCss.length > 200, "主从布局样式应已注入：" + splitCss.length);
+assert.ok(!/#[0-9a-f]{3,8}\b/i.test(splitCss), "主从布局样式不得出现固定色值：" + splitCss);
+assert.ok(/color-mix\(in oklab,var\(--wb-accent\)/.test(splitCss) || splitCss.includes("var(--wb-card)"), "选中态与背景应使用主题 token");
+
 console.log("HOST PAGES TEST PASS：页面渲染、插件页、方案条、备份勾选与实际导出参数、云端冲突查询和手工边界");

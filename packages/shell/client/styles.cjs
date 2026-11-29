@@ -380,9 +380,21 @@ var CSS = [
   ".wbh-config-text{min-width:200px;flex:1 1 240px}",
   ".wbh-config-label{font-size:13px;line-height:1.5}",
   ".wbh-config-ctl{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}",
-  // 宿主统一配置中心：业务域配置区块，每域一张卡片、组内逐项一行。
+  // 宿主统一配置中心：主从布局——左侧域目录（sticky、可滚动），右侧只放当前域，页面高度不随域数增长。
   ".wbh-domains-config{display:flex;flex-direction:column;gap:12px}",
-  ".wbh-domain-card .wbh-config-group{margin-top:10px}",
+  ".wbh-domains-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:12px;align-items:start}",
+  ".wbh-domain-list{display:flex;flex-direction:column;gap:2px;position:sticky;top:8px;max-height:calc(100vh - 220px);overflow:auto;padding:5px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
+  ".wbh-domain-item{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;padding:7px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s ease,border-color .12s ease}",
+  ".wbh-domain-item:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
+  ".wbh-domain-item[aria-selected=true]{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 32%,var(--wb-line))}",
+  ".wbh-domain-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+  ".wbh-domain-item-name{font-size:12.5px;font-weight:620;line-height:1.4;overflow-wrap:anywhere;min-width:0}",
+  ".wbh-domain-item-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;line-height:1.4;color:var(--wb-muted,currentColor);opacity:.8;min-width:0}",
+  ".wbh-domain-item-count{padding:0 5px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);color:var(--wb-accent);opacity:1}",
+  ".wbh-domain-pane{min-width:0}",
+  // 窄屏：目录退化为一行横向 chips（沿用数据页先例），右侧单域内容占满宽度。
+  "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}}",
+  ".wbh-domain-card .wb-disc{margin-top:8px}",
   ".wbh-config-group-title{font-size:12.5px;font-weight:640;opacity:.86;padding:8px 0 2px}",
   ".wbh-config-checks{display:flex;flex-wrap:wrap;gap:8px 14px}",
   ".wbh-config-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}",
@@ -543,4 +555,6 @@ var CSS = [
 // 共享开关样式追加在宿主样式末尾：ensureCss() 是唯一注入点，重复追加无害。
 // 自动化页：共享 base 样式（wba-*）与版式层，页面卸载后样式仍留在文档里（幂等）。
 var AUTO_CSS = require("./automation/styles.cjs");
-module.exports = CSS + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS;
+// 折叠面板样式（.wb-disc）来自共享层，宿主此前没有用到；配置页分组折叠要它，故一并注入。
+var DISC_CSS = require("../../addons/lib/disclosure-styles.cjs");
+module.exports = CSS + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS;
