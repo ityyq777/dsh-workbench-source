@@ -32,7 +32,13 @@ function load(path, dependencies) {
   vm.runInNewContext(readFileSync(new URL(path,import.meta.url),'utf8'), {module,require: name => {assert(name in dependencies,name);return dependencies[name];},Intl,Date,console});
   return module.exports;
 }
-const charts = load('../packages/addons/tasks/client/stats/charts.cjs', {react:React});
+const charts = load('../packages/addons/tasks/client/stats/charts.cjs', {
+  react: React,
+  '../../../lib/date-picker.cjs': load('../packages/addons/lib/date-picker.cjs', { react: React }),
+  '../../../lib/stats-charts.cjs': load('../packages/addons/lib/stats-charts.cjs', { react: React, './date-picker.cjs': load('../packages/addons/lib/date-picker.cjs', { react: React }) }),
+  '../../../lib/date-picker-styles.cjs': () => '',
+  './trend-interaction.cjs': { useTrendInteraction: () => ({}) },
+});
 const view = load('../packages/addons/tasks/client/views/stats.cjs', {
   react:React, '../stats/charts.cjs':charts, './config.cjs':{useConfig:()=>({ready:true,values:{}})},
   '../item/recent-columns.cjs':()=>[], '../item/ranking-name.cjs':()=>({key:'title'}), '../stats/heatmap.cjs':()=>null, '../stats/today.cjs':()=>null, '../stats/timeline-section.cjs':{TimelineSection:()=>null},

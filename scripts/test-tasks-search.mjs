@@ -85,7 +85,8 @@ try {
   const exactIds = await call('tasks.export', { ids: [ids[0]], titleKey: 'absent' }); assert.equal(exactIds.count, 1);
   // 插件数据页已下线：数据浏览走宿主统一「数据」页，检索只经 tasks.list / tasks.export。
   for (const gone of ['tasks.dataTables', 'tasks.dataQuery']) {
-    const missing = await host.invoke(gone, {}, 'agent');
+    let missing = null;
+    try { missing = await host.invoke(gone, {}, 'agent'); } catch (error) { missing = { isError: true, message: String(error.message || error) }; }
     assert.ok(missing && missing.isError, gone + ' 应已下线');
   }
   for (const keyword of ['%', '_', '\\', '.*+?^$' + '{}()|[]', '中文', '<script>alert(1)</script>']) {
