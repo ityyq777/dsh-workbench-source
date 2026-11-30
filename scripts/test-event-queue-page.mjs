@@ -6,10 +6,12 @@
  * 4. 页面组件能在 SSR 下渲染（不白屏、不把对象当组件）。
  */
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
+const require = createRequire(import.meta.url);
 const home = mkdtempSync(join(tmpdir(), "wb-queue-page-"));
 process.env.WB_HOME = home;
 // 就绪窗口压到几百毫秒：既能真实跑一次「系统就绪」广播，又不会拖慢本测试。
@@ -268,6 +270,54 @@ try {
   assert(!/return QueuePage\.queuePage\(/.test(clientSrc), "队列路由不得直接调用 queuePage()");
   assert(/jsx\.jsx\(HostPages\.ConfigView/.test(clientSrc), "配置路由必须用 jsx.jsx(HostPages.ConfigView, …) 渲染组件");
   assert(!/return HostPages\.configPage\(/.test(clientSrc), "配置路由不得直接调用 configPage()");
+
+  // 6. 载荷详情浮层：格式化口径、截断与「复用共享外壳」的约束。
+  const payloadMod = require("../packages/shell/client/event-payload-overlay.cjs");
+  const pretty = payloadMod.formatPayload('{"domains":["wb-addon-mail","wb-addon-tasks"],"n":2}');
+  assert(pretty.valid, "合法 JSON 应判为有效");
+  assert(pretty.text.includes("\n  \"domains\""), "JSON 必须按 2 空格缩进，实际：" + pretty.text);
+  assert(pretty.parsed && pretty.parsed.n === 2, "应保留解析后的对象供共享 Json 渲染");
+  const broken = payloadMod.formatPayload("{not json");
+  assert(!broken.valid, "非法 JSON 应标注无效");
+  assert(broken.text === "{not json", "非法 JSON 必须原样展示，不能清空");
+  assert(payloadMod.formatPayload("42").text === "42", "标量载荷不加引号");
+  assert(payloadMod.formatPayload(null).text === "null", "空载荷给 null");
+  const big = payloadMod.clip("x".repeat(120 * 1024));
+  assert(big.clipped && big.text.length === 100 * 1024, "超 100KB 应截断到 100KB");
+
+  const overlaySrc = readFileSync(new URL("../packages/shell/client/event-payload-overlay.cjs", import.meta.url), "utf8");
+  assert(/require\("\.\.\/\.\.\/addons\/lib\/overlay\.cjs"\)/.test(overlaySrc), "浮层外壳必须复用共享 overlay.cjs");
+  assert(/createCommon\("wbq"\)/.test(overlaySrc) && /\.Json/.test(overlaySrc), "JSON 正文必须复用共享 Json 渲染");
+  assert(/navigator\.clipboard/.test(overlaySrc) && /execCommand\("copy"\)/.test(overlaySrc), "复制要有剪贴板 API 与降级路径");
+  assert(/payloadState/.test(queuePageSrc) && /setPayload\(r\)/.test(queuePageSrc), "载荷格应可点开浮层");
+  assert(/wbq-payload-btn/.test(queuePageSrc), "载荷格必须渲染成按钮以便键盘触发");
+  assert(/PayloadOverlay/.test(queuePageSrc) && /setPayload\(null\)/.test(queuePageSrc), "浮层关闭后应清空选中项");
+
+  // 真实渲染一遍浮层：长 JSON 要出现在 <pre> 里，非法载荷要带「不是合法 JSON」的文案位。
+  const { PayloadOverlay } = payloadMod;
+  const overlayHtml = renderToString(
+    React.createElement(PayloadOverlay, {
+      React,
+      jsx: { jsx: jsxRuntime.jsx, jsxs: jsxRuntime.jsxs },
+      t: (k) => k,
+      entry: { type: "host.ready", source: "host", created_at: Date.now(), payload: '{"domains":["wb-addon-mail"]}' },
+      onClose: () => {},
+    }),
+  );
+  assert(overlayHtml.includes("wbq-pdialog") && overlayHtml.includes("role=\"dialog\""), "浮层应渲染出对话框外壳");
+  assert(overlayHtml.includes("host.ready"), "头部应显示事件类型");
+  assert(overlayHtml.includes("wb-addon-mail") && overlayHtml.includes("wbq-json"), "正文应显示格式化 JSON");
+  assert(overlayHtml.includes("queue_payload_copy") && overlayHtml.includes("queue_payload_close"), "底部应有复制与关闭");
+  const warnHtml = renderToString(
+    React.createElement(PayloadOverlay, {
+      React,
+      jsx: { jsx: jsxRuntime.jsx, jsxs: jsxRuntime.jsxs },
+      t: (k) => k,
+      entry: { type: "probe.raw", source: "wb-addon-probe", payload: "{oops" },
+      onClose: () => {},
+    }),
+  );
+  assert(warnHtml.includes("queue_payload_not_json"), "非法载荷应显示「不是合法 JSON」提示");
 
   console.log("EVENT QUEUE PAGE TEST PASS");
 } catch (error) {

@@ -10,6 +10,8 @@
  * 版式：顶部健康条 + 指标块（排队/待投递/已完成/死信/订阅），中间「类型分布 + 最近事件」
  * 两块速览，下面才是可切换的明细表。所有颜色走主题 token，浅色与深色都要能看。
  */
+var PayloadOverlay = require("./event-payload-overlay.cjs").PayloadOverlay;
+
 var PAGE_SIZE = 50;
 
 var STATUS_LABEL = {
@@ -206,6 +208,10 @@ function queuePage(deps) {
   var clockState = React.useState(0);
   var updatedAt = clockState[0];
   var setUpdatedAt = clockState[1];
+  // 载荷浮层只记当前点开的那一条，不预先格式化整页（宿主广播的域清单可达数十 KB）。
+  var payloadState = React.useState(null);
+  var payload = payloadState[0];
+  var setPayload = payloadState[1];
 
   var overview = useLoader(React, api, "wb.eventOverview", {}, []);
   var events = useLoader(React, api, "wb.eventList", { status: filter || undefined, mode: modeFilter || undefined, page: page, pageSize: PAGE_SIZE }, [filter, modeFilter, page]);
@@ -534,7 +540,14 @@ function queuePage(deps) {
             jsx.jsx("td", { children: modeBadge(jsx, lang, r.mode) }),
             jsx.jsx("td", { children: statusBadge(jsx, lang, r.status) }),
             jsx.jsx("td", { className: "wbq-cell-time", title: timeText(r.created_at), children: agoText(t, r.created_at, now) }),
-            jsx.jsx("td", { className: "wbq-payload", children: jsx.jsx("code", { title: r.payload || "", children: r.payload || "—" }) }),
+            jsx.jsx("td", { className: "wbq-payload", children: jsx.jsx("button", {
+              type: "button",
+              className: "wbq-payload-btn",
+              title: r.payload || "",
+              "aria-label": t("queue_payload_open") + ": " + (r.type || ""),
+              onClick: function () { setPayload(r); },
+              children: jsx.jsx("code", { children: r.payload || "—" }),
+            }) }),
           ] }, i);
         }))
       : emptyState(jsx, t, t("queue_empty_events")));
@@ -555,6 +568,9 @@ function queuePage(deps) {
       deps.head(t("tab_queue"), t("queue_desc")) || null,
       jsx.jsx("div", { className: "wbq", children: body }),
     ] }),
+    payload
+      ? jsx.jsx(PayloadOverlay, { React: React, jsx: jsx, t: t, lang: lang, entry: payload, onClose: function () { setPayload(null); } })
+      : null,
   ] });
 }
 
