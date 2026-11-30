@@ -111,7 +111,13 @@ function listEvents(db: any, args: any) {
     )
     .all(...filter.params, pageSize, (page - 1) * pageSize) as any[];
   return {
-    items: rows.map((row) => Object.assign({}, row, { payload: preview(row.payload) })),
+    items: rows.map((row) =>
+      Object.assign({}, row, {
+        payload: preview(row.payload),
+        // 列表只给预览；界面据此决定是否再取一次完整载荷（wb.eventGet）。
+        payloadTruncated: String(row.payload ?? "").length > MAX_PREVIEW,
+      }),
+    ),
     ...paging(total, page, pageSize),
   };
 }
@@ -293,6 +299,36 @@ export function createHostEventActions(
         examples: [{ status: "dead", pageSize: 20 }, { type: "mail.messages-synced" }],
         execute: (args: any) => listEvents(db, args || {}),
         render: (r: any) => "事件 第 " + r.page + "/" + r.pages + " 页，共 " + r.total + " 条",
+      },
+    ],
+    [
+      "wb.eventGet",
+      {
+        description: "按事件 id 读取单条事件的完整载荷；列表里的 payload 截到 200 字，详情用这个接口取原文。只读。",
+        input: {
+          type: "object",
+          properties: { id: { type: "string", description: "事件 id（来自 wb.eventList 的 items[].id）" } },
+          required: ["id"],
+        },
+        examples: [{ id: "6f1d0a3e-0c5b-4c0a-9c37-0f3c0b7d2a11" }],
+        execute: (args: any) => {
+          const id = String(args?.id ?? "").trim();
+          if (!id) throw new Error("wb.eventGet 需要事件 id");
+          const row = db
+            .prepare("SELECT " + EVENT_COLUMNS + " FROM host_event WHERE id = ?")
+            .get(id) as any;
+          if (!row) throw new Error("找不到事件：" + id);
+          return {
+            id: row.id,
+            type: row.type,
+            source: row.source,
+            mode: row.mode,
+            status: row.status,
+            createdAt: row.created_at,
+            payload: String(row.payload ?? ""),
+          };
+        },
+        render: (r: any) => "事件 " + r.type + "（" + r.source + "，" + String(r.payload || "").length + " 字）",
       },
     ],
     [

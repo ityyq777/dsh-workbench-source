@@ -100,12 +100,31 @@ function PayloadOverlay(props) {
   var notice = noticeState[0];
   var setNotice = noticeState[1];
   var Modal = React.useMemo(function () { return modalFor(React); }, [React]);
+  // 列表里的 payload 截到 200 字，截断的行要再取一次完整原文；直接解析预览会得到「不是合法 JSON」。
+  var remoteState = React.useState({ loading: !!entry.payloadTruncated, text: "", error: "" });
+  var remote = remoteState[0];
+  var setRemote = remoteState[1];
+  React.useEffect(function () {
+    if (!entry.payloadTruncated || typeof props.load !== "function") return undefined;
+    var alive = true;
+    props.load(entry).then(function (text) {
+      if (alive) setRemote({ loading: false, text: String(text == null ? "" : text), error: "" });
+    }, function (error) {
+      if (alive) setRemote({ loading: false, text: "", error: String((error && error.message) || error) });
+    });
+    return function () { alive = false; };
+  }, [entry.id]);
 
-  var formatted = formatPayload(entry.payload);
+  var raw = remote.text || entry.payload;
+  var formatted = formatPayload(raw);
   var shown = clip(formatted.text);
-  var body = formatted.parsed
-    ? jsx.jsx(COMMON.Json, { h: jsx.jsx, value: formatted.parsed })
-    : jsx.jsx("pre", { className: "wbq-json", children: shown.text || t("queue_payload_empty") });
+  var body = remote.loading
+    ? jsx.jsx("div", { className: "wbq-pview-loading", children: t("queue_payload_loading") })
+    : remote.error
+      ? jsx.jsx("div", { className: "wbq-pview-warn", children: remote.error })
+      : formatted.parsed
+        ? jsx.jsx(COMMON.Json, { h: jsx.jsx, value: formatted.parsed })
+        : jsx.jsx("pre", { className: "wbq-json", children: shown.text || t("queue_payload_empty") });
 
   function onCopy() {
     copyText(shown.text).then(function (ok) {
@@ -119,7 +138,7 @@ function PayloadOverlay(props) {
       jsx.jsx("span", { className: "wbq-muted", children: t("queue_payload_source") + " " + (entry.source || "—") }),
       jsx.jsx("span", { className: "wbq-muted", children: t("queue_payload_created") + " " + (entry.created_at ? new Date(Number(entry.created_at)).toLocaleString() : "—") }),
     ] }),
-    !formatted.valid
+    !remote.loading && !remote.error && !formatted.valid
       ? jsx.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_not_json") })
       : null,
     shown.clipped
@@ -128,7 +147,7 @@ function PayloadOverlay(props) {
     jsx.jsx("div", { className: "wbq-pview-body", children: body }),
     jsx.jsxs("div", { className: "wbq-pview-foot", children: [
       notice ? jsx.jsx("span", { className: "wbq-pview-note", role: "status", children: notice }) : null,
-      jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: onCopy, children: t("queue_payload_copy") }),
+      jsx.jsx("button", { type: "button", className: "wb-btn ghost", disabled: remote.loading, onClick: onCopy, children: t("queue_payload_copy") }),
       jsx.jsx("button", { type: "button", className: "wb-btn", onClick: props.onClose, children: t("queue_payload_close") }),
     ] }),
   ] }) });

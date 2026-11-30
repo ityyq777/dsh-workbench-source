@@ -507,6 +507,7 @@ var CSS = [
   ".wbq-pview-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}",
   ".wbq-pview-type{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:2px 8px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 14%,transparent)}",
   ".wbq-pview-warn{font-size:12px;color:var(--wb-warn,inherit)}",
+  ".wbq-pview-loading{padding:20px 12px;font-size:12px;color:var(--wb-muted)}",
   ".wbq-pview-body{min-height:120px;flex:1 1 auto;overflow:auto;border:1px solid var(--wb-line);border-radius:10px;background:color-mix(in oklab,currentColor 3%,transparent)}",
   ".wbq-json{margin:0;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent}",
   ".wbq-pview-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px}",

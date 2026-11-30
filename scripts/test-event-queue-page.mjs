@@ -215,6 +215,24 @@ try {
   const orphanDelivery = (await host.invoke("wb.eventOverview", {})).result;
   assert(orphanDelivery.events.done >= 2, "清理后最近事件仍在");
 
+  // 3b. 列表只给 200 字预览；完整载荷必须走 wb.eventGet（事件页载荷浮层依赖它）。
+  const bigPayload = JSON.stringify({ domains: Array.from({ length: 40 }, (_, i) => "wb-addon-probe-" + i), note: "x".repeat(120) });
+  const db3 = new DatabaseSync(join(home, "workbench.db"));
+  db3.prepare("INSERT INTO host_event (id, type, source, payload, status, created_at) VALUES (?,?,?,?,?,?)").run(
+    "big-event", "host.ready", "host", bigPayload, "done", now,
+  );
+  db3.close();
+  const listed = (await host.invoke("wb.eventList", { pageSize: 50 })).result;
+  const bigRow = listed.items.find((x) => x.id === "big-event");
+  assert(bigRow && bigRow.payloadTruncated === true, "长载荷应标记 payloadTruncated");
+  assert(bigRow.payload.endsWith("…") && bigRow.payload.length === 201, "列表载荷应截到 200 字加省略号");
+  const full = (await host.invoke("wb.eventGet", { id: "big-event" })).result;
+  assert(full.payload === bigPayload, "wb.eventGet 必须返回完整载荷");
+  assert(JSON.parse(full.payload).domains.length === 40, "完整载荷应仍是合法 JSON");
+  assert(full.type === "host.ready" && full.source === "host", "wb.eventGet 应带类型与来源");
+  const missingEvent = await host.invoke("wb.eventGet", { id: "nope" }).catch((e) => e);
+  assert(String((missingEvent && missingEvent.message) || missingEvent).includes("找不到事件"), "不存在的事件应报错");
+
   // 4. 页面能在 SSR 下渲染：全部请求挂着也应出骨架，不崩。
   globalThis.document = { head: { appendChild() {} }, getElementById: () => null, createElement: () => ({ setAttribute() {} }) };
   globalThis.window = globalThis;
@@ -290,6 +308,8 @@ try {
   assert(/createCommon\("wbq"\)/.test(overlaySrc) && /\.Json/.test(overlaySrc), "JSON 正文必须复用共享 Json 渲染");
   assert(/navigator\.clipboard/.test(overlaySrc) && /execCommand\("copy"\)/.test(overlaySrc), "复制要有剪贴板 API 与降级路径");
   assert(/payloadState/.test(queuePageSrc) && /setPayload\(r\)/.test(queuePageSrc), "载荷格应可点开浮层");
+  assert(/wb\.eventGet/.test(queuePageSrc), "截断的载荷必须再取一次完整原文");
+  assert(/payloadTruncated/.test(overlaySrc) && /queue_payload_loading/.test(overlaySrc), "浮层应处理截断预览与加载态");
   assert(/wbq-payload-btn/.test(queuePageSrc), "载荷格必须渲染成按钮以便键盘触发");
   assert(/PayloadOverlay/.test(queuePageSrc) && /setPayload\(null\)/.test(queuePageSrc), "浮层关闭后应清空选中项");
 
@@ -308,6 +328,17 @@ try {
   assert(overlayHtml.includes("host.ready"), "头部应显示事件类型");
   assert(overlayHtml.includes("wb-addon-mail") && overlayHtml.includes("wbq-json"), "正文应显示格式化 JSON");
   assert(overlayHtml.includes("queue_payload_copy") && overlayHtml.includes("queue_payload_close"), "底部应有复制与关闭");
+  const loadingHtml = renderToString(
+    React.createElement(PayloadOverlay, {
+      React,
+      jsx: { jsx: jsxRuntime.jsx, jsxs: jsxRuntime.jsxs },
+      t: (k) => k,
+      entry: { id: "big-event", type: "host.ready", source: "host", payload: '{"domains":["wb-', payloadTruncated: true },
+      load: () => Promise.resolve('{"domains":["wb-addon-mail"]}'),
+      onClose: () => {},
+    }),
+  );
+  assert(loadingHtml.includes("queue_payload_loading") && !loadingHtml.includes("queue_payload_not_json"), "截断预览不能报「不是合法 JSON」，应先显示读取中");
   const warnHtml = renderToString(
     React.createElement(PayloadOverlay, {
       React,

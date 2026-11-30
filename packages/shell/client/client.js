@@ -739,6 +739,7 @@ var require_locale2 = __commonJS({
         queue_payload_close: "\u5173\u95ED",
         queue_payload_source: "\u6765\u6E90",
         queue_payload_created: "\u521B\u5EFA\u65F6\u95F4",
+        queue_payload_loading: "\u8BFB\u53D6\u5B8C\u6574\u8F7D\u8377\u2026",
         queue_payload_empty: "\uFF08\u7A7A\u8F7D\u8377\uFF09",
         queue_payload_clipped: "\u8F7D\u8377\u8D85\u8FC7 {n}KB\uFF0C\u4E0B\u9762\u53EA\u663E\u793A\u524D {n}KB",
         queue_replay_confirm: "\u91CD\u6295\u8FD9\u6761\u6295\u9012\uFF1F\u5C1D\u8BD5\u6B21\u6570\u4F1A\u6E05\u96F6\uFF0C\u961F\u5217\u4F1A\u7ACB\u523B\u518D\u6D3E\u53D1\u4E00\u6B21\u3002",
@@ -1147,6 +1148,7 @@ var require_locale2 = __commonJS({
         queue_payload_close: "Close",
         queue_payload_source: "Source",
         queue_payload_created: "Created",
+        queue_payload_loading: "Loading full payload\u2026",
         queue_payload_empty: "(empty payload)",
         queue_payload_clipped: "Payload exceeds {n}KB; only the first {n}KB is shown",
         queue_replay_confirm: "Replay this delivery? Attempts reset to zero and the queue dispatches again right away.",
@@ -3153,6 +3155,7 @@ var require_styles3 = __commonJS({
       ".wbq-pview-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}",
       ".wbq-pview-type{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:2px 8px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 14%,transparent)}",
       ".wbq-pview-warn{font-size:12px;color:var(--wb-warn,inherit)}",
+      ".wbq-pview-loading{padding:20px 12px;font-size:12px;color:var(--wb-muted)}",
       ".wbq-pview-body{min-height:120px;flex:1 1 auto;overflow:auto;border:1px solid var(--wb-line);border-radius:10px;background:color-mix(in oklab,currentColor 3%,transparent)}",
       ".wbq-json{margin:0;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent}",
       ".wbq-pview-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px}",
@@ -7341,9 +7344,25 @@ var require_event_payload_overlay = __commonJS({
       var Modal = React.useMemo(function() {
         return modalFor(React);
       }, [React]);
-      var formatted = formatPayload(entry.payload);
+      var remoteState = React.useState({ loading: !!entry.payloadTruncated, text: "", error: "" });
+      var remote = remoteState[0];
+      var setRemote = remoteState[1];
+      React.useEffect(function() {
+        if (!entry.payloadTruncated || typeof props.load !== "function") return void 0;
+        var alive = true;
+        props.load(entry).then(function(text) {
+          if (alive) setRemote({ loading: false, text: String(text == null ? "" : text), error: "" });
+        }, function(error) {
+          if (alive) setRemote({ loading: false, text: "", error: String(error && error.message || error) });
+        });
+        return function() {
+          alive = false;
+        };
+      }, [entry.id]);
+      var raw = remote.text || entry.payload;
+      var formatted = formatPayload(raw);
       var shown = clip(formatted.text);
-      var body = formatted.parsed ? jsx2.jsx(COMMON.Json, { h: jsx2.jsx, value: formatted.parsed }) : jsx2.jsx("pre", { className: "wbq-json", children: shown.text || t("queue_payload_empty") });
+      var body = remote.loading ? jsx2.jsx("div", { className: "wbq-pview-loading", children: t("queue_payload_loading") }) : remote.error ? jsx2.jsx("div", { className: "wbq-pview-warn", children: remote.error }) : formatted.parsed ? jsx2.jsx(COMMON.Json, { h: jsx2.jsx, value: formatted.parsed }) : jsx2.jsx("pre", { className: "wbq-json", children: shown.text || t("queue_payload_empty") });
       function onCopy() {
         copyText(shown.text).then(function(ok) {
           setNotice(ok ? t("queue_payload_copied") : t("queue_payload_copy_failed"));
@@ -7355,12 +7374,12 @@ var require_event_payload_overlay = __commonJS({
           jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_source") + " " + (entry.source || "\u2014") }),
           jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_created") + " " + (entry.created_at ? new Date(Number(entry.created_at)).toLocaleString() : "\u2014") })
         ] }),
-        !formatted.valid ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_not_json") }) : null,
+        !remote.loading && !remote.error && !formatted.valid ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_not_json") }) : null,
         shown.clipped ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_clipped").replace("{n}", String(Math.round(MAX_TEXT / 1024))) }) : null,
         jsx2.jsx("div", { className: "wbq-pview-body", children: body }),
         jsx2.jsxs("div", { className: "wbq-pview-foot", children: [
           notice ? jsx2.jsx("span", { className: "wbq-pview-note", role: "status", children: notice }) : null,
-          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: onCopy, children: t("queue_payload_copy") }),
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: remote.loading, onClick: onCopy, children: t("queue_payload_copy") }),
           jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: props.onClose, children: t("queue_payload_close") })
         ] })
       ] }) });
@@ -7865,9 +7884,22 @@ var require_event_queue_page = __commonJS({
           deps.head(t("tab_queue"), t("queue_desc")) || null,
           jsx2.jsx("div", { className: "wbq", children: body })
         ] }),
-        payload ? jsx2.jsx(PayloadOverlay, { React, jsx: jsx2, t, lang, entry: payload, onClose: function() {
-          setPayload(null);
-        } }) : null
+        payload ? jsx2.jsx(PayloadOverlay, {
+          React,
+          jsx: jsx2,
+          t,
+          lang,
+          entry: payload,
+          // payload 在列表里只有 200 字预览，截断时再取一次完整原文。
+          load: function(entry) {
+            return api.post("/domains/wb-shell/actions/wb.eventGet", { id: entry.id }).then(readResult).then(function(r) {
+              return String(r && r.payload || "");
+            });
+          },
+          onClose: function() {
+            setPayload(null);
+          }
+        }) : null
       ] });
     }
     function QueueView(props) {

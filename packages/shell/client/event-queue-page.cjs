@@ -569,7 +569,16 @@ function queuePage(deps) {
       jsx.jsx("div", { className: "wbq", children: body }),
     ] }),
     payload
-      ? jsx.jsx(PayloadOverlay, { React: React, jsx: jsx, t: t, lang: lang, entry: payload, onClose: function () { setPayload(null); } })
+      ? jsx.jsx(PayloadOverlay, {
+          React: React, jsx: jsx, t: t, lang: lang, entry: payload,
+          // payload 在列表里只有 200 字预览，截断时再取一次完整原文。
+          load: function (entry) {
+            return api.post("/domains/wb-shell/actions/wb.eventGet", { id: entry.id }).then(readResult).then(function (r) {
+              return String((r && r.payload) || "");
+            });
+          },
+          onClose: function () { setPayload(null); },
+        })
       : null,
   ] });
 }
