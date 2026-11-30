@@ -3020,7 +3020,19 @@ var require_styles3 = __commonJS({
       ".wbh-domain-pane{min-width:0}",
       // 窄屏：目录退化为一行横向 chips（沿用数据页先例），右侧单域内容占满宽度。
       "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}}",
-      ".wbh-domain-card .wb-disc{margin-top:8px}",
+      // 分组头要和组内每条配置拉开层级：分组做成带强调色的标题条，配置项退回普通行。
+      ".wbh-domain-card .wb-disc{margin-top:14px;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden;background:color-mix(in oklab,currentColor 2%,transparent)}",
+      // 分组头：左侧强调色竖条 + 着色底 + 更重字重，和组内配置项（普通行、常规字重）形成两层层级。
+      ".wbh-domain-card .wb-disc>summary{padding:9px 12px 9px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);box-shadow:inset 3px 0 0 var(--wb-accent);border-bottom:1px solid color-mix(in oklab,var(--wb-accent) 26%,var(--wb-line))}",
+      ".wbh-domain-card .wb-disc:not([open])>summary{border-bottom-color:transparent}",
+      ".wbh-domain-card .wb-disc>summary:hover{background:color-mix(in oklab,var(--wb-accent) 19%,transparent)}",
+      ".wbh-domain-card .wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
+      ".wbh-domain-card .wb-disc-title{font-size:13px}",
+      ".wbh-domain-card .wb-disc-body{padding:0 12px 4px}",
+      ".wbh-domain-card .wb-disc-meta{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);color:color-mix(in oklab,currentColor 78%,var(--wb-accent));opacity:1}",
+      ".wbh-domain-card .wbh-config-label{font-size:13px;font-weight:520}",
+      ".wbh-domain-card .wbh-config-row{padding:11px 0;border-top:1px solid color-mix(in oklab,currentColor 8%,transparent)}",
+      ".wbh-domain-card .wbh-config-row:first-child{border-top:0}",
       ".wbh-config-group-title{font-size:12.5px;font-weight:640;opacity:.86;padding:8px 0 2px}",
       ".wbh-config-checks{display:flex;flex-wrap:wrap;gap:8px 14px}",
       ".wbh-config-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}",
