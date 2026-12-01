@@ -10,6 +10,29 @@ import { sendMessage } from "./messages.js";
 /** 邮件插件在新信落库后推的事件。 */
 export const MAIL_SYNCED_EVENT = "mail.messages-synced";
 
+/**
+ * 本域此刻订阅的事件集合。宿主的 drain 每轮调 message.eventSubscriptions 读它，
+ * 所以运行时改这里下一条事件就按新集合投递：不用重启、也不用重新登记。
+ * 默认订阅邮件新信；插件里需要临时退订/加订时调用 setEventSubscriptions。
+ */
+let eventSubscriptions = [MAIL_SYNCED_EVENT];
+
+/** 运行时替换订阅集合（会做去重与类型清洗）；传空数组即暂时退订全部事件。 */
+export function setEventSubscriptions(types) {
+  const out = [];
+  for (const raw of Array.isArray(types) ? types : []) {
+    const type = typeof raw === "string" ? raw.trim() : "";
+    if (type && !out.includes(type)) out.push(type);
+  }
+  eventSubscriptions = out;
+  return eventSubscriptions.slice();
+}
+
+/** 当前订阅集合的副本（状态页/测试用，避免外部直接改数组）。 */
+export function getEventSubscriptions() {
+  return eventSubscriptions.slice();
+}
+
 function readString(value, max) {
   return typeof value === "string" ? value.slice(0, max) : "";
 }
@@ -61,8 +84,22 @@ function handleEvent(api, args) {
   return { ok: true, handled: false, type: type, ignored: true };
 }
 
-/** 注册统一事件入口并订阅邮件事件；宿主不支持事件队列时安静跳过。 */
+/** 注册统一事件入口与订阅查询入口（订阅集合由运行时决定，不再写登记表）。 */
 export function registerEventConsumers(api) {
+  // 订阅查询入口：与 message.onEvent 同一权限边界，只允许宿主以 plugin 来源调用。
+  // 返回 { types } 而不是逐事件查询，保证每轮 drain 每域只问一次。
+  api.action("message.eventSubscriptions", {
+    origins: ["plugin"],
+    description:
+      "内部订阅查询入口（由宿主事件队列按轮调用，不是给 agent/界面用的）：返回消息域此刻订阅的事件类型集合，默认 mail.messages-synced。",
+    input: { type: "object", properties: {}, additionalProperties: false },
+    execute: () => ({ types: getEventSubscriptions() }),
+    render: (r) => {
+      const types = (r && r.types) || [];
+      return types.length ? "订阅事件：" + types.join("、") : "此刻不订阅事件";
+    },
+  });
+
   api.action("message.onEvent", {
     // 只允许插件来源：agent 与界面都调不到，事件只能由宿主队列投递。
     origins: ["plugin"],
@@ -88,14 +125,4 @@ export function registerEventConsumers(api) {
       return "已处理事件";
     },
   });
-
-  if (api.events && typeof api.events.subscribe === "function") {
-    try {
-      api.events.subscribe(MAIL_SYNCED_EVENT);
-    } catch (error) {
-      api.log("message addon: 订阅邮件事件失败：" + String((error && error.message) || error));
-    }
-  } else {
-    api.log("message addon: 宿主不支持事件队列，跳过邮件提醒订阅");
-  }
 }

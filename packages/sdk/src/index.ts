@@ -51,7 +51,10 @@ export interface DomainEvent {
   createdAt: number;
 }
 
-/** 事件投递方式：广播看订阅登记表，定向看发布方指定的收件人。 */
+/**
+ * 事件投递方式：广播的收件人由各域「此刻」的订阅集合决定（每轮 drain 运行时查询），
+ * 定向的收件人由发布方在 push 时点名。
+ */
 export type EventDeliveryMode = "broadcast" | "targeted";
 
 /** 消费 action 的实际入参：事件本身 + 本次投递 id + 投递方式。 */
@@ -72,7 +75,8 @@ export interface DomainEventPushOptions {
 
 /**
  * 事件总线：push 是「写库即返回」的主 push 模式，不等订阅方执行；
- * 订阅方必须提供一个 `origins: ["plugin"]` 的 action 来消费。
+ * 域要在 `DomainDef.events.subscriptionAction` 里提供订阅查询入口，
+ * 并由一个 `origins: ["plugin"]` 的 onEvent action 消费。
  */
 export interface DomainEventBus {
   /**
@@ -80,18 +84,12 @@ export interface DomainEventBus {
    *
    * 声明成 `mode: "targeted"` 的类型必须在 options.targets 里给出收件域，
    * 且每个都必须在发布方声明的白名单内；广播类型不接受 targets。
+   *
+   * 广播事件的投递行不再在 push 时生成，而是在后台 drain 时按各域运行时订阅集合
+   * 展开，因此 `deliveries` 对广播恒为 0；定向事件仍返回本次实际点名到的投递数。
    */
   push(type: string, payload?: unknown, options?: DomainEventPushOptions): { id: string; deliveries: number };
-  /**
-   * 订阅事件类型（"*" 表示全部），返回退订函数。
-   *
-   * 消费入口固定是本域的 `<domain>.onEvent`：插件不必为每种事件各开一个 action，
-   * 宿主投递时把 `type` 一起带进来，由插件自己分派。`onEvent` 必须已注册且
-   * `origins` 恰好是 ["plugin"]，类型也必须先在 `DomainDef.events.subscriptions`
-   * 里声明，否则订阅立即抛错。定向类型不能订阅：收件人由发布方指定。
-   */
-  subscribe(type: string): () => void;
-  /** 队列现状（事件/投递/订阅计数），给诊断与测试用。 */
+  /** 队列现状（事件/投递/查询型域计数），给诊断与测试用。 */
   stats(): EventQueueStats;
 }
 
@@ -102,9 +100,30 @@ export interface HostEventPublisher {
 }
 
 export interface EventQueueStats {
-  subscriptions: number;
+  /** 声明了运行时订阅查询 action 的域数量 */
+  queryDomains: number;
   events: Record<string, number>;
   deliveries: Record<string, number>;
+}
+
+/**
+ * 订阅查询 action 的返回值：该域「此刻」订阅的完整事件类型集合。
+ * 允许直接返回 string[]，也允许包一层 `{ types }`，方便以后扩字段。
+ */
+export type DomainEventSubscriptionQuery = string[] | { types: string[] };
+
+/** 查询型域的最近一次查询快照（对账用；查询失败时按「未订阅」降级）。 */
+export interface DomainEventSubscriptionSnapshot {
+  /** 查询入口的完整 action 名 */
+  action: string;
+  /** 最近一次查询返回的集合；失败时为空 */
+  types: string[];
+  queriedAt: number | null;
+  durationMs: number | null;
+  /** 最近一次查询错误；成功为 null */
+  error: string | null;
+  /** 最近一次查询是否失败（失败时该域本轮按未订阅处理） */
+  degraded: boolean;
 }
 
 /**
@@ -112,7 +131,8 @@ export interface EventQueueStats {
  * 这是授权清单而不是展示文案——没声明的类型推不出去、也订阅不上。
  *
  * 两种投递语义（一个类型只能选一种，避免同一事件既走订阅又走定向造成双投）：
- *  - broadcast（缺省）：收件人 = 订阅登记表；没订阅就收不到。
+ *  - broadcast（缺省）：收件人 = 各域「此刻」的订阅集合（每轮 drain 调用各域的
+ *    subscriptionAction 查询）；没订阅就收不到。
  *  - targeted：收件人 = push 时 options.targets 指定的域，逐个调用其 onEvent，
  *    即便对方从未订阅该类型；targets 是发布方声明的收件人白名单，push 只能取子集。
  */
@@ -131,7 +151,7 @@ export interface DomainEventDecl {
  * 内置自动化规则的触发声明（声明即授权，与 events.publishes 同构）：
  *  - interval：每 everyMinutes 分钟一次，或用 everySeconds 指定秒级间隔；
  *  - dailyAt：每天 time（HH:MM，按 tz）触发，weekdays 缺省周一到周日；
- *  - event：本域事件触发，事件类型必须已在 `events.subscriptions` 声明。
+ *  - event：本域事件触发。事件类型由本域的运行时订阅集合判定，注册期不做静态白名单拦截。
  */
 export interface BuiltinAutomationTrigger {
   kind: "interval" | "dailyAt" | "event";
@@ -145,7 +165,7 @@ export interface BuiltinAutomationTrigger {
   tz?: string;
   /** kind=dailyAt：1（周一）–7（周日） */
   weekdays?: number[];
-  /** kind=event：本域事件类型（必须在 events.subscriptions 里声明） */
+  /** kind=event：本域事件类型（由运行时订阅集合判定，注册期不硬校验） */
   event?: string;
 }
 
@@ -192,14 +212,14 @@ export interface DomainEventsInfo {
     delivered: number;
     lastAt?: number;
   }[];
-  /** 声明监听的类型；registered=false 表示声明了但这次没真正 subscribe（例如条件不满足） */
+  /** 最近一次查询结果里出现的类型；registered=false 表示声明过但此刻不订阅 */
   listens: {
     type: string;
     description?: string;
     registered: boolean;
     actions: string[];
   }[];
-  /** 队列登记表里的真实订阅（含调用量与最近错误） */
+  /** 队列里真实生效的订阅（含调用量与最近错误） */
   subscriptions: {
     type: string;
     action: string;
@@ -209,6 +229,8 @@ export interface DomainEventsInfo {
     pending: number;
     lastError?: string;
   }[];
+  /** 查询入口与最近一次查询结果 */
+  query?: DomainEventSubscriptionSnapshot;
 }
 
 export interface DomainActionDef<I = Record<string, unknown>, O = unknown> {
@@ -432,8 +454,8 @@ export interface DomainSetupApi {
   /** 本地写入时钟：已做服务端时钟校准并保证单调递增 */
   now(): number;
   /**
-   * 宿主事件队列：push 立即返回（不等任何订阅方），订阅方由宿主以 plugin 来源
-   * 调用登记过的消费 action。订阅与 action 的注册顺序：先注册 action，再 subscribe。
+   * 宿主事件队列：push 立即返回（不等任何订阅方）；订阅集合由本域的
+   * subscriptionAction 在每轮 drain 时回答，消费入口是唯一的 `<前缀>.onEvent`。
    */
   readonly events: DomainEventBus;
   /** 手动标记某张表为脏（可选；一般由 change log 自动判定） */
@@ -592,15 +614,22 @@ export interface DomainDef {
    */
   update?: DomainUpdateSource;
   /**
-   * 事件授权清单：`publishes` 里的类型才允许 api.events.push，
-   * `subscriptions` 里的类型才允许 api.events.subscribe（"*" 也要显式声明）。
-   * 宿主「事件队列」页按这份清单对账，未声明的推送与订阅直接报错。
+   * 事件授权清单：`publishes` 里的类型才允许 api.events.push。
+   *
+   * 订阅只有一个入口：`subscriptionAction` 指向本域一个无入参、`origins: ["plugin"]`
+   * 的 action，宿主每轮 drain 调用它，按返回的完整类型集合决定投递。
+   * 没有静态订阅数组，也不存在登记表回退；不声明 `subscriptionAction` 视为不订阅。
    */
-  events?: { publishes?: DomainEventDecl[]; subscriptions?: DomainEventDecl[] };
+  events?: {
+    publishes?: DomainEventDecl[];
+    /** 订阅查询 action 的完整名字（如 mail.eventSubscriptions），必须是本域已注册 action */
+    subscriptionAction?: string;
+  };
   /**
    * 内置自动化规则：注册即建规则（声明即授权），用户可以启停但删不掉。
-   * 只允许调用本域 action；event 触发的事件必须已在 events.subscriptions 声明；
-   * 声明被删除时规则停用并标记「插件已不再声明」，运行记录保留。
+   * 只允许调用本域 action；event 触发要求该域声明 subscriptionAction，
+   * 事件类型交给运行时订阅集合判定；声明被删除时规则停用并标记「插件已不再声明」，
+   * 运行记录保留。
    */
   automations?: BuiltinAutomationDecl[];
   /** 同步声明：mode=row 行级 LWW；mode=tree 必须实现 reconcile，整表覆盖 */

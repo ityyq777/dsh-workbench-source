@@ -76,7 +76,7 @@ try {
   );
 
   const stats = host.events.stats();
-  assert(Number(stats.subscriptions) >= 1, "邮件应已订阅 vault.unlocked");
+  assert(Number(stats.queryDomains) >= 1, "邮件应声明订阅查询入口");
 
   // 2a. 开关默认开启；关掉后消费入口直接返回可读的跳过结果，不进入同步。
   const cfg0 = (await host.invoke("mail.configGet", {})).result;

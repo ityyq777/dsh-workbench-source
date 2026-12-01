@@ -77,30 +77,34 @@ pnpm test:native && pnpm test:tags && pnpm test:sites
 - `events.publishes` 里列出的类型才允许 `api.events.push`，否则抛错「事件未声明，不允许发布」；
   宿主自己的 `host.events.push` 会带上 `HOST_EVENT_DECLS`，因此也只能发清单内的类型
   （不传清单的内部/测试调用才免校验）。宿主唯一自带的事件是 `host.ready`。
-- `events.subscriptions` 里列出的类型才允许 `api.events.subscribe`（连 `*` 也要显式声明），
-  否则抛错「事件未声明，不允许订阅」。声明了却没订阅是允许的（条件分支），宿主页面会标
-  「声明但未登记」。
+- 订阅没有静态数组：域在 `events.subscriptionAction` 里声明一个查询 action（完整 action 名，
+  无入参、`origins` 恰为 `["plugin"]`），宿主每轮 drain 每域调用一次，返回此刻订阅的完整类型
+  集合（`string[]` 或 `{ types: string[] }`，可含 `"*"`）。声明了静态 `subscriptions` 属于
+  非法写法，域注册时直接报错；查询失败/超时按未订阅降级，进「订阅查询快照」可查。
 - 声明项写 `{ type, description }`：`description` 用一句话说清**何时发、载荷大概长什么样**，
   宿主「事件队列」页的「插件」页签按这份清单对账。
 - 不要为「先写着」而声明用不到的类型：它等于给该插件开放了发布/接收该事件的权限。
 
 ### 事件队列的消费入口：一个域只开 `onEvent`
 
-宿主事件队列的订阅是 `api.events.subscribe(type)`——**不传 action**。规矩是：
+宿主事件队列的订阅由 `DomainDef.events.subscriptionAction` 指向的查询 action 回答——它只回答
+「此刻订阅什么」，投递仍只进消费入口。规矩是：
 
 - 每个域只注册**一个**消费入口，名字形如 `<插件 action 前缀>.onEvent`（`message.onEvent`、
   `mail.onEvent`；前缀不必等于 domain id）。宿主把所有订阅到的事件都投到这一个 action，
   插件拿 `args.type` 自己分派——不要为每种事件各开一个 action，否则每加一条订阅就要改
   action 清单、文档与数据页。
-- `onEvent` 的 `origins` 必须恰好是 `["plugin"]`，省略或包含 `ui`/`agent`/`sync` 时
-  `subscribe` 直接抛错；这样事件不会被界面或 agent 顺手消费/伪造。
+- `onEvent` 与订阅查询 action 的 `origins` 都必须恰好是 `["plugin"]`，省略或包含
+  `ui`/`agent`/`sync` 时宿主直接拒绝（查询失败按未订阅降级）；这样事件不会被界面或
+  agent 顺手消费/伪造。
 - 入参由宿主固定为 `{ eventId, deliveryId, type, source, payload, createdAt }`，
   schema 里按事件体声明（至少 `eventId`/`type`/`payload`），描述里写清是队列投递、
   以及当前处理哪些 `type`。
-- 归属校验：宿主在本域 action 表里找 `*.onEvent`；找不到或 `origins` 不符就抛错，
-  所以别的域的入口订阅不进来。一个域注册多个 `*.onEvent` 时取第一个，别这么写。
-- 注册顺序：同一个 `setup(api)` 里先 `api.action("xxx.onEvent", {...})`，再
-  `api.events.subscribe("xxx.created")`。
+- 归属校验：宿主在本域 action 表里找 `*.onEvent`；找不到或 `origins` 不符就抛出对账可见的
+  错误，所以别的域的入口不会被误投。一个域注册多个 `*.onEvent` 时取第一个，别这么写。
+- 注册顺序：同一个 `setup(api)` 里注册 `xxx.onEvent` 与 `xxx.eventSubscriptions` 两个
+  action，并在 `DomainDef.events.subscriptionAction` 里写明查询入口；查询 action 必须在
+  drain 第一次调用前注册好，否则该轮按「查询失败、未订阅」降级。
 - 分派时对未知 `type` 返回 `{ ok: true, handled: false }` 并记一行日志，别静默吞掉。
 - push 与消费必须解耦：`push` 里不要等下游返回值，也不要把下游异常重新抛给业务写路径；
   投递失败由队列自己重试/进死信（`host_event_delivery.last_error`），可在宿主数据页查看。

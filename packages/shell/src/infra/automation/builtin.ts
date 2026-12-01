@@ -8,7 +8,8 @@
  * 三条红线：
  * 1. 内置规则只允许调用**声明方本域**的 action；跨域声明在注册阶段直接报错、零写入。
  *    理由：内置规则可豁免用户白名单，跨域就等于任何插件都能点燃别的插件。
- * 2. trigger.kind=event 的事件类型必须已在 DomainDef.events.subscriptions 声明，不新开口子。
+ * 2. trigger.kind=event 只对声明了 events.subscriptionAction 的域开放：事件类型由
+ *    运行时订阅集合判定，注册期不做静态白名单校验（静态订阅数组已整体移除）。
  * 3. 内置规则的 trigger / action / condition 由代码决定，用户只能启停（editableArgs 时还能改参数）。
  */
 
@@ -40,9 +41,10 @@ type NormalizedDecl = registry.BuiltinDeclRuntime;
 
 /**
  * 校验并规范化一条声明；任何不合规都抛错（调用方决定是否整域跳过）。
- * subscriptions 为该域已声明监听的类型清单，event 触发必须落在里面。
+ * 事件触发要求该域声明了 subscriptionAction：没有查询入口就收不到事件，
+ * 规则注册了也永远不会触发，所以注册期直接拒绝而不是留一条死规则。
  */
-function normalizeDecl(raw: any, domainId: string, subs: string[]): NormalizedDecl {
+function normalizeDecl(raw: any, domainId: string, subscriptionAction?: string): NormalizedDecl {
   if (!plainObject(raw)) throw bad("内置自动化声明必须是对象");
   const key = String(raw.key || "").trim();
   if (!KEY_RE.test(key)) throw bad("内置规则 key 不合法（小写字母开头，允许数字/_/-，≤41 字）：" + key);
@@ -58,8 +60,15 @@ function normalizeDecl(raw: any, domainId: string, subs: string[]): NormalizedDe
   if (kind === "event") {
     const event = String(triggerInput.event || "").trim();
     if (!event) throw bad("内置规则事件触发需要 trigger.event：" + key);
-    if (subs.indexOf(event) < 0) {
-      throw bad("内置规则事件未在 DomainDef.events.subscriptions 声明：" + event + "（" + key + "）");
+    // 事件类型由 subscriptionAction 的返回值在运行期判定，注册期只要求声明了查询入口。
+    if (!subscriptionAction) {
+      throw bad(
+        "内置规则事件触发需要 DomainDef.events.subscriptionAction：" +
+          event +
+          "（" +
+          key +
+          "；没有订阅查询入口就收不到事件）",
+      );
     }
     triggerType = "event";
     triggerConfig = { kind: "event", domainId, event };
@@ -167,21 +176,19 @@ export function registerBuiltinRules(input: {
   domainId: string;
   domainVersion: string;
   decls: unknown;
-  subscriptions?: string[];
+  /** 声明了运行时订阅查询入口的域才允许事件触发；事件类型交给运行期集合判定。 */
+  subscriptionAction?: string;
   log?: (...args: unknown[]) => void;
   now?: () => number;
 }): BuiltinRegisterResult {
   const db = input.db;
   const now = input.now || dbNow;
   const domainId = String(input.domainId || "");
-  const subs = (Array.isArray(input.subscriptions) ? input.subscriptions : []).map((row: any) =>
-    typeof row === "string" ? row : String((row && row.type) || ""),
-  );
   const list = Array.isArray(input.decls) ? input.decls : [];
   const decls: NormalizedDecl[] = [];
   const seen = new Set<string>();
   for (const raw of list) {
-    const decl = normalizeDecl(raw, domainId, subs);
+    const decl = normalizeDecl(raw, domainId, input.subscriptionAction);
     if (seen.has(decl.key)) throw bad("内置规则 key 重复：" + decl.key);
     seen.add(decl.key);
     decls.push(decl);

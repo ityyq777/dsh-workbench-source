@@ -20,6 +20,7 @@ var STATUS_LABEL = {
   running: "执行中",
   done: "已完成",
   dead: "死信",
+  skipped: "已跳过",
 };
 
 var MODE_LABEL = { broadcast: "广播", targeted: "定向" };
@@ -32,6 +33,7 @@ var STATUS_LABEL_EN = {
   running: "running",
   done: "done",
   dead: "dead",
+  skipped: "skipped",
 };
 
 function statusText(lang, status) {
@@ -153,6 +155,14 @@ function panel(jsx, title, extra, body) {
       extra ? jsx.jsx("span", { className: "wbq-muted", children: extra }) : null,
     ] }),
     body,
+  ] });
+}
+
+/** 订阅页签里的小节标题：两种订阅模型与「被忽略的旧登记」各成一段。 */
+function subhead(jsx, title, hint) {
+  return jsx.jsxs("div", { className: "wbq-subhead", children: [
+    jsx.jsx("b", { children: title }),
+    hint ? jsx.jsx("span", { className: "wbq-hint", children: hint }) : null,
   ] });
 }
 
@@ -280,7 +290,7 @@ function queuePage(deps) {
       });
   }
 
-  var stats = overview.state.data || { events: {}, deliveries: {}, subscriptions: 0 };
+  var stats = overview.state.data || { events: {}, deliveries: {}, queryDomains: 0 };
   var tabs = [
     ["domains", t("queue_tab_domains")],
     ["events", t("queue_tab_events")],
@@ -301,7 +311,7 @@ function queuePage(deps) {
   var pending = countOf(deliveryCounts, "pending") + countOf(deliveryCounts, "running");
   var done = countOf(eventCounts, "done");
   var dead = countOf(eventCounts, "dead") + countOf(deliveryCounts, "dead");
-  var subscriptions = typeof stats.subscriptions === "number" ? stats.subscriptions : 0;
+  var queryDomains = typeof stats.queryDomains === "number" ? stats.queryDomains : 0;
 
   var types = Array.isArray(stats.types) ? stats.types : [];
   var typeTotal = types.reduce(function (sum, item) { return sum + (Number(item.count) || 0); }, 0);
@@ -344,7 +354,7 @@ function queuePage(deps) {
         metricTile(jsx, t("queue_pending"), pending, pending ? "warn" : ""),
         metricTile(jsx, t("queue_done"), done, "ok"),
         metricTile(jsx, t("queue_dead"), dead, dead ? "danger" : ""),
-        metricTile(jsx, t("queue_subscriptions"), subscriptions, ""),
+        metricTile(jsx, t("queue_query_domains"), queryDomains, queryDomains ? "ok" : ""),
       ] }),
     ] }),
   );
@@ -478,22 +488,35 @@ function queuePage(deps) {
           ] }, d.domain);
         }).concat(bizCount ? [] : [emptyState(jsx, t, t("queue_empty_domains"), "domain-empty")]) }));
   } else if (tab === "subscriptions") {
-    if (showing) body.push(loadingRows(jsx, t, 4));
-    else body.push(rows.length
-      ? tableWrap(jsx, [
-          jsx.jsx("th", { key: "d", children: t("queue_domain") }),
-          jsx.jsx("th", { key: "t", children: t("queue_event_type") }),
-          jsx.jsx("th", { key: "a", children: t("queue_action") }),
-          jsx.jsx("th", { key: "c", children: t("queue_created") }),
-        ], rows.map(function (r, i) {
-          return jsx.jsxs("tr", { children: [
-            jsx.jsx("td", { className: "wbq-cell-strong", children: r.domain }),
-            jsx.jsx("td", { children: jsx.jsx("code", { children: r.type }) }),
-            jsx.jsx("td", { children: jsx.jsx("code", { children: r.action }) }),
-            jsx.jsx("td", { className: "wbq-cell-time", title: timeText(r.created_at), children: timeText(r.created_at) }),
-          ] }, i);
-        }))
-      : emptyState(jsx, t, t("queue_empty_subs")));
+    // 订阅只有一个来源：DomainDef.events.subscriptionAction。这里只展示查询入口与
+    // 最近一次查询结果/时间/错误，没有登记表、没有静态数组的展示分支。
+    var subsData = active.state.data || {};
+    var queryRows = subsData.queries || subsData.items || [];
+    if (showing) body.push(loadingRows(jsx, t, 6));
+    else {
+      body.push(subhead(jsx, t("queue_query_runtime"), t("queue_query_runtime_hint")));
+      body.push(queryRows.length
+        ? tableWrap(jsx, [
+            jsx.jsx("th", { key: "d", children: t("queue_domain") }),
+            jsx.jsx("th", { key: "q", children: t("queue_query_action") }),
+            jsx.jsx("th", { key: "c", children: t("queue_query_consumer") }),
+            jsx.jsx("th", { key: "s", children: t("queue_query_types") }),
+            jsx.jsx("th", { key: "at", children: t("queue_query_queried_at") }),
+            jsx.jsx("th", { key: "e", children: t("queue_query_state") }),
+          ], queryRows.map(function (q, i) {
+            return jsx.jsxs("tr", { className: q.degraded ? "is-dead" : "", children: [
+              jsx.jsx("td", { className: "wbq-cell-strong", children: q.domain }),
+              jsx.jsx("td", { children: jsx.jsx("code", { children: q.action }) }),
+              jsx.jsx("td", { children: q.consumer ? jsx.jsx("code", { children: q.consumer }) : t("queue_query_never") }),
+              jsx.jsx("td", { children: q.types && q.types.length ? jsx.jsx("code", { children: q.types.join(", ") }) : t("queue_query_empty_set") }),
+              jsx.jsx("td", { className: "wbq-cell-time", title: q.queriedAt ? timeText(q.queriedAt) : "", children: q.queriedAt ? agoText(t, q.queriedAt, now) : t("queue_query_never") }),
+              jsx.jsx("td", { children: q.degraded
+                ? jsx.jsx("span", { className: "wbq-badge s-dead", title: q.error || "", children: t("queue_query_degraded") })
+                : jsx.jsx("span", { className: "wbq-badge " + (q.subscribed ? "s-done" : "s-queued"), children: q.subscribed ? t("queue_query_ok") : t("queue_query_empty_set") }) }),
+            ] }, i);
+          }))
+        : emptyState(jsx, t, t("queue_query_empty")));
+    }
   } else if (tab === "deliveries") {
     if (showing) body.push(loadingRows(jsx, t, 8));
     else body.push(rows.length

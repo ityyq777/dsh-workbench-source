@@ -80,13 +80,13 @@ CREATE TABLE IF NOT EXISTS session_message_role (
 );
 
 -- 宿主事件队列：push 方只写一行就返回，订阅方的消费 action 由后台 drain 异步分发。
--- 三张表都是平台表，业务插件不建、也不参与云同步。
+-- 队列表都是平台表，业务插件不建、也不参与云同步。
 CREATE TABLE IF NOT EXISTS host_event (
   id TEXT PRIMARY KEY,
   type TEXT NOT NULL,
   source TEXT NOT NULL,
   payload TEXT,
-  -- 投递方式：broadcast=按订阅登记表推送；targeted=按发布方点名的收件人直投
+  -- 投递方式：broadcast=按各域此刻的订阅集合展开；targeted=按发布方点名的收件人直投
   mode TEXT NOT NULL DEFAULT 'broadcast',
   status TEXT NOT NULL DEFAULT 'queued',
   created_at INTEGER NOT NULL
@@ -107,12 +107,17 @@ CREATE TABLE IF NOT EXISTS host_event_delivery (
 );
 CREATE INDEX IF NOT EXISTS idx_host_event_delivery_pending ON host_event_delivery(status, next_at);
 
-CREATE TABLE IF NOT EXISTS host_event_subscription (
+-- 运行时订阅查询的最近一次快照：订阅只有一个来源（subscriptionAction），
+-- 这张表保证进程重启后宿主页面仍能看到「最近一次查询时间 + 结果 + 错误」。
+-- 队列表不进备份与云同步。
+CREATE TABLE IF NOT EXISTS host_event_subscription_probe (
   domain TEXT NOT NULL,
-  type TEXT NOT NULL,
   action TEXT NOT NULL,
-  created_at INTEGER NOT NULL,
-  PRIMARY KEY (domain, type, action)
+  types TEXT NOT NULL,
+  queried_at INTEGER NOT NULL,
+  duration_ms INTEGER NOT NULL,
+  error TEXT,
+  PRIMARY KEY (domain, action)
 );
 
 -- 自动化规则：触发条件 + 已启用的 action（execMode=action）或提示词（execMode=agent）。

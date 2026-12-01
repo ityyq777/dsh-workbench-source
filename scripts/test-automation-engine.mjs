@@ -309,12 +309,12 @@ function makeBuiltin(options = {}) {
 }
 
 /** 注册 mail 域的内置规则（默认带 mail.messages-synced 订阅声明）。 */
-function registerMail(ctx, decls = [MAIL_DECL], version = "0.6.5") {
+function registerMail(ctx, decls = [MAIL_DECL], version = "0.6.5", subscriptionAction = "mail.eventSubscriptions") {
   return ctx.engine.registerBuiltin({
     domainId: "wb-addon-mail",
     domainVersion: version,
     decls,
-    subscriptions: [{ type: "mail.messages-synced" }],
+    subscriptionAction,
   });
 }
 
@@ -354,22 +354,26 @@ test("内置规则只能调用本域 action：跨域声明直接报错且不落�
   assert.equal(ctx.db.prepare("SELECT COUNT(*) AS n FROM host_automation_rule").get().n, 0);
 });
 
-test("事件触发的内置规则必须已在 DomainDef.events.subscriptions 声明", () => {
+test("事件触发的内置规则要求域声明 subscriptionAction（事件类型交给运行时集合判定）", () => {
   const ctx = make();
+  // 没有订阅查询入口：注册期直接拒绝，不做静态白名单校验。
   assert.throws(
     () =>
-      registerMail(ctx, [
-        { ...MAIL_DECL, key: "on-sync", trigger: { kind: "event", event: "mail.messages-deleted" } },
-      ]),
-    /未在 DomainDef\.events\.subscriptions 声明/,
+      registerMail(
+        ctx,
+        [{ ...MAIL_DECL, key: "on-sync", trigger: { kind: "event", event: "mail.messages-deleted" } }],
+        "0.6.5",
+        "",
+      ),
+    /需要 DomainDef\.events\.subscriptionAction/,
   );
-  // 声明过的类型可以用，且事件触发落成 domainId + event。
+  // 声明了查询入口后，任何事件类型都能注册：能不能收到由运行时集合决定。
   registerMail(ctx, [
-    { ...MAIL_DECL, key: "on-sync", trigger: { kind: "event", event: "mail.messages-synced" } },
+    { ...MAIL_DECL, key: "on-sync", trigger: { kind: "event", event: "mail.messages-deleted" } },
   ]);
   const rule = ctx.engine.listRules().find((r) => r.ruleKey === "on-sync");
   assert.equal(rule.triggerType, "event");
-  assert.deepEqual(rule.triggerConfig, { kind: "event", domainId: "wb-addon-mail", event: "mail.messages-synced" });
+  assert.deepEqual(rule.triggerConfig, { kind: "event", domainId: "wb-addon-mail", event: "mail.messages-deleted" });
 });
 
 test("内置规则可停用，重启后启用状态保持；定义字段不可改、不可删", async () => {

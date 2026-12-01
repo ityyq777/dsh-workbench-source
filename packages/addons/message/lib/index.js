@@ -96,11 +96,10 @@ export function apply(ctx) {
         update: { source: "npm", package: "dsh-workbench-message" },
         category: "comm",
         tables: ["message"],
-        // 事件授权清单：只订阅邮件同步事件，没有对外发布的事件。
+        // 订阅改成运行时查询：宿主每轮投递前问 message.eventSubscriptions 此刻订阅什么，
+        // 集合由本插件内存变量决定，可在运行中调整、立即生效。没有对外发布的事件。
         events: {
-          subscriptions: [
-            { type: "mail.messages-synced", description: "邮件自动同步拉到新信后生成一条站内消息" },
-          ],
+          subscriptionAction: "message.eventSubscriptions",
         },
         // 宿主统一配置中心：声明即登记，配置页由宿主渲染；本域不再自建配置表。
         config: configDecl(),

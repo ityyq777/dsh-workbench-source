@@ -293,6 +293,8 @@ export function apply(ctx: any): void {
       const hit = [...rec.actions.keys()].find((name) => name.endsWith(".onEvent"));
       return hit ? { domain: id, action: hit } : null;
     },
+    // 订阅查询 action 的授权边界与 onEvent 一致：必须是本域已注册、origins 恰好 ["plugin"]。
+    resolveAction: (id: string, action: string) => domains.get(id)?.actions.get(action) ?? null,
   });
   queueRef.value = eventQueue;
   /** 宿主的事件声明：配置变更的收件人白名单跟着「已声明配置的域」走，不硬编码插件 id。 */
@@ -363,8 +365,18 @@ export function apply(ctx: any): void {
     domains.set(def.id, rec);
     // 有域注册就把就绪窗口往后推：连续注册的插件算一批，晚到的也能等上。
     hostReady.touch();
-    // 声明即登记：定向类型从这里能被认出（订阅拒绝、观测面回传 mode/targets 都要用）。
+    // 静态订阅数组已整体移除（破坏性变更，无兼容期）：声明即报错，避免插件误以为还在生效。
+    if ((def.events as { subscriptions?: unknown } | undefined)?.subscriptions !== undefined) {
+      throw new Error(
+        "DomainDef.events.subscriptions 已移除（破坏性变更，无兼容期）：" +
+          def.id +
+          " 请改用 DomainDef.events.subscriptionAction 声明订阅查询 action",
+      );
+    }
+    // 声明即登记：定向类型从这里能被认出（定向投递白名单与观测面回传 mode/targets 都要用）。
     eventQueue.declare(def.id, def.events?.publishes);
+    // 订阅改成运行时查询：登记本域的订阅查询入口，drain 时每轮问一次。
+    eventQueue.declareSubscriptionQuery(def.id, def.events?.subscriptionAction);
     // 统一配置：声明即登记。旧 `<domain>_config_scheme` 表里的方案先幂等搬进 host_config_scheme，
     // 插件在 setup 里读 api.config.values() 就能直接看到升级前的配置。
     if (def.config) {
@@ -384,7 +396,7 @@ export function apply(ctx: any): void {
           domainId: def.id,
           domainVersion: def.version,
           decls: def.automations,
-          subscriptions: def.events?.subscriptions,
+          subscriptionAction: def.events?.subscriptionAction,
         });
       } catch (e) {
         log("内置自动化规则注册失败（该域声明的规则未生效）：", def.id, (e && (e as Error).message) || e);
@@ -423,22 +435,11 @@ export function apply(ctx: any): void {
       registerSearchProvider,
       emit: (event: string, data?: unknown) => emit("domain-event", { domainId: def.id, event, data: data ?? null }),
       events: {
-        // 发布与订阅都以 DomainDef.events 的声明为授权清单：没声明直接报错。
+        // 发布以 DomainDef.events.publishes 为授权清单：没声明直接报错。
+        // 订阅不走 setup：订阅集合由 DomainDef.events.subscriptionAction 在每轮 drain 时回答，
+        // 宿主统一投到本域唯一的 `<前缀>.onEvent`，插件按事件的 type 自己分派。
         push: (type: string, payload?: unknown, options?: { targets?: string[] }) =>
           eventQueue.push(type, payload, def.id, def.events?.publishes, options),
-        // 订阅不用指定 action：宿主统一投到本域唯一的 `<前缀>.onEvent`，插件按事件的
-        // type 自己分派。前缀不等同于 domain id（wb-addon-message → message.onEvent），
-        // 所以从本域 action 表里找出那个 onEvent。
-        subscribe: (type: string) => {
-          const hit = [...rec.actions.entries()].find(([name]) => name.endsWith(".onEvent"));
-          return eventQueue.subscribe(
-            def.id,
-            type,
-            def.events?.subscriptions,
-            hit ? hit[1] : null,
-            hit ? hit[0] : undefined,
-          );
-        },
         stats: () => eventQueue.stats(),
       },
       now: () => clock.now(),

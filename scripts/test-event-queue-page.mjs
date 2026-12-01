@@ -54,6 +54,8 @@ try {
   if (!host) throw new Error("workbench service not provided");
 
   let probeApi = null;
+  // 运行时订阅集合：测试中途改这个数组，验证下一条事件立即按新集合投递。
+  let probeSubs = ["probe.tick"];
   host.registerDomain({
     id: "wb-addon-queue-probe",
     title: "队列探针",
@@ -67,16 +69,20 @@ try {
         { type: "probe.tick", description: "探针发出的节拍" },
         { type: "probe.orphan", description: "没有订阅方的事件" },
       ],
-      subscriptions: [{ type: "probe.tick", description: "宿主推的节拍" }],
+      subscriptionAction: "probe.eventSubscriptions",
     },
     setup(api) {
       probeApi = api;
+      // 订阅查询入口：无入参，返回此刻订阅的完整事件类型集合。
+      api.action("probe.eventSubscriptions", {
+        origins: ["plugin"],
+        execute: () => ({ types: probeSubs }),
+      });
       // 消费入口统一叫 probe.onEvent：宿主把订阅到的类型都投到这里，插件按 type 分派。
       api.action("probe.onEvent", {
         origins: ["plugin"],
         execute: (args) => ({ ok: true, type: args.type }),
       });
-      api.events.subscribe("probe.tick");
     },
   });
 
@@ -95,7 +101,8 @@ try {
   // 一个进程只能有一条；没人订阅，所以直接 done 且不产生投递。
   const readyList = await waitFor(async () => {
     const r = (await host.invoke("wb.eventList", { type: "host.ready" })).result;
-    return r.total >= 1 ? r : null;
+    // 广播的收件人要等 drain 展开：等它从 queued 收尾成 done 再断言。
+    return r.total >= 1 && r.items[0].status !== "queued" ? r : null;
   }, "宿主应在静默窗口后广播 host.ready");
   assert(readyList.total === 1, "host.ready 只能有一条，实际 " + readyList.total);
   const readyRow = readyList.items[0];
@@ -118,7 +125,9 @@ try {
   const overview = (await host.invoke("wb.eventOverview", {})).result;
   assert(overview.events.done === 3, "host.ready + 两条探针事件都应为 done，实际 " + JSON.stringify(overview.events));
   assert(overview.deliveries.done === 1, "只有订阅者那条产生投递");
-  assert(overview.subscriptions >= 1, "应至少有一个订阅");
+  assert("subscriptions" in overview === false, "总览不应再有登记表口径的 subscriptions");
+  assert(overview.queryDomains === 1, "应统计到 1 个声明了订阅查询入口的域，实际 " + overview.queryDomains);
+  assert(overview.probes >= 1, "查询结果应落可对账快照");
   assert(overview.types.some((x) => x.type === "probe.tick"), "类型分布应包含 probe.tick");
 
   const list = (await host.invoke("wb.eventList", { pageSize: 20 })).result;
@@ -134,7 +143,14 @@ try {
   assert(deliveries.items[0].action === "probe.onEvent", "投递应带消费 action");
 
   const subs = (await host.invoke("wb.eventSubscriptionList", {})).result;
-  assert(subs.items.some((x) => x.action === "probe.onEvent"), "订阅清单应来自登记表");
+  const queryRow = subs.queries.find((x) => x.domain === "wb-addon-queue-probe");
+  assert(queryRow, "订阅对账应列出声明了查询入口的域");
+  assert(queryRow.action === "probe.eventSubscriptions", "应展示查询入口");
+  assert(queryRow.consumer === "probe.onEvent", "应展示消费入口");
+  assert(JSON.stringify(queryRow.types) === JSON.stringify(["probe.tick"]), "应展示最近一次查询结果");
+  assert(queryRow.subscribed === true && queryRow.degraded === false, "查询成功应标记为已订阅");
+  assert(typeof queryRow.queriedAt === "number" && queryRow.queriedAt > 0, "应展示最近查询时间");
+  assert(subs.total === 1 && subs.items.length === 1, "没有查询入口的域不应出现在订阅对账里");
 
   // 插件授权清单：声明的发布与监听都要露出来，未声明的推送与订阅直接报错。
   const domains = (await host.invoke("wb.eventDomains", {})).result.domains;
@@ -156,8 +172,10 @@ try {
   const probe = domains.find((d) => d.domain === "wb-addon-queue-probe");
   assert(probe, "插件清单应包含探针域");
   assert(probe.publishes.some((p) => p.type === "probe.ping"), "应列出声明的发布事件");
-  assert(probe.listens.some((l) => l.type === "probe.tick" && l.registered && l.actions.includes("probe.onEvent")), "应列出声明并已登记的监听");
-  assert(probe.subscriptions.some((x) => x.action === "probe.onEvent"), "应带真实订阅统计");
+  assert(probe.query && probe.query.action === "probe.eventSubscriptions", "对账应带查询入口与最近结果");
+  assert(JSON.stringify(probe.query.types) === JSON.stringify(["probe.tick"]), "对账应带最近一次查询集合");
+  assert(probe.listens.some((l) => l.type === "probe.tick" && l.registered && l.actions.includes("probe.eventSubscriptions")), "应列出运行时订阅与查询入口");
+  assert(probe.subscriptions.some((x) => x.action === "probe.eventSubscriptions"), "订阅应指向查询入口，而不是登记表 action");
   let deniedPush = null;
   try {
     probeApi.events.push("probe.undeclared", {});
@@ -165,13 +183,38 @@ try {
     deniedPush = e;
   }
   assert(deniedPush && String(deniedPush.message).includes("未声明"), "未声明的事件不许发布");
-  let deniedSub = null;
+  // api.events.subscribe 已整体移除：老调用点必须迁移到 subscriptionAction。
+  assert(typeof probeApi.events.subscribe === "undefined", "setup api 不应再暴露 events.subscribe");
+  // 声明静态 subscriptions 视为非法，注册阶段直接报错。
+  let legacyError = null;
   try {
-    probeApi.events.subscribe("probe.other");
+    host.registerDomain({
+      id: "wb-addon-legacy-probe",
+      title: "旧订阅探针",
+      version: "0.0.0-test",
+      tables: [],
+      views: [],
+      events: { subscriptions: [{ type: "probe.tick" }] },
+      setup() {},
+    });
   } catch (e) {
-    deniedSub = e;
+    legacyError = e;
   }
-  assert(deniedSub && String(deniedSub.message).includes("未声明"), "未声明的事件不许订阅");
+  assert(legacyError && String(legacyError.message).includes("subscriptions 已移除"), "静态订阅声明应被拒绝");
+
+  // 运行时改订阅：不需要重启或重新登记，下一条事件立即按新集合投递。
+  probeSubs = [];
+  probeApi.events.push("probe.tick", { n: 9 });
+  await sleep(120);
+  const afterChange = (await host.invoke("wb.eventList", { type: "probe.tick" })).result;
+  const changedEvent = afterChange.items.find((x) => x.payload.includes('\"n\":9'));
+  assert(changedEvent && changedEvent.status === "done", "改订阅后的事件应完成收尾（无收件人即 done）");
+  const changedDeliveries = (await host.invoke("wb.eventDeliveryList", { domain: "wb-addon-queue-probe" })).result;
+  assert(
+    changedDeliveries.items.every((x) => x.event_id !== changedEvent.id),
+    "退订后不应再为该域生成投递",
+  );
+  probeSubs = ["probe.tick"];
 
   // 2. 造一条死信投递，重投后应立刻派发成功。
   const db = new DatabaseSync(join(home, "workbench.db"));

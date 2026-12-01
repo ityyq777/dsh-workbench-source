@@ -121,6 +121,8 @@ function migrateLocalDb(db: DatabaseSync, version: string): void {
       db.exec("ALTER TABLE session_role DROP COLUMN enabled");
     }
     db.exec("DROP TABLE IF EXISTS session_mode");
+    // 订阅登记表已整体移除（破坏性变更，无兼容期）：老库残留的表直接删掉，不再声明也不再读取。
+    db.exec("DROP TABLE IF EXISTS host_event_subscription");
     db.exec("COMMIT");
   } catch (e) {
     try {

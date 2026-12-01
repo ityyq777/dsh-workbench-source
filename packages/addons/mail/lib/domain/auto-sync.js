@@ -343,6 +343,31 @@ function skipReason(reason) {
 }
 
 export function registerAutoSyncActions(api, autoSync) {
+  // 订阅查询入口：宿主每轮 drain 先问一次「此刻订阅哪些事件」，再决定是否投给 mail.onEvent。
+  // 读配置而不是缓存：用户一关「解锁保险箱后立即同步」，下一次投递就按新集合来。
+  api.action("mail.eventSubscriptions", {
+    // 与 mail.onEvent 同一权限边界：只允许宿主以 plugin 来源调用。
+    origins: ["plugin"],
+    description:
+      "内部订阅查询入口（由宿主事件队列按轮调用，不是给 agent/界面用的）：返回邮件域此刻需要接收的事件类型集合。自动同步或「解锁保险箱后立即同步」关闭时返回空集合。",
+    input: { type: "object", properties: {}, additionalProperties: false },
+    execute: () => {
+      try {
+        const v = configValues();
+        const on = v["autosync.enabled"] !== false && v["autosync.onUnlock"] !== false;
+        return { types: on ? ["vault.unlocked"] : [] };
+      } catch (error) {
+        // 配置还没就绪时按默认订阅处理：宁可多收一条事件，也不要漏掉解锁补齐。
+        api.log("mail: 读取订阅配置失败，按默认订阅处理", String((error && error.message) || error));
+        return { types: ["vault.unlocked"] };
+      }
+    },
+    render: (r) => {
+      const types = (r && r.types) || [];
+      return types.length ? "订阅事件：" + types.join("、") : "此刻不订阅事件";
+    },
+  });
+
   api.action("mail.onEvent", {
     // 只允许插件来源：由宿主事件队列投递，agent/界面调不到。
     origins: ["plugin"],

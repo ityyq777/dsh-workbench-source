@@ -71,8 +71,9 @@ try {
   const domains = host.listDomains();
   const messageDomain = domains.find((d) => d.id === "wb-addon-message");
   assert(messageDomain, "消息域应已注册");
-  const stats = host.events.stats ? host.events.stats() : { subscriptions: 1 };
-  assert(Number(stats.subscriptions) >= 1, "消息插件应已订阅至少一个事件");
+  const stats = host.events.stats();
+  assert(Number(stats.queryDomains) >= 1, "消息插件应声明订阅查询入口");
+  assert(!("subscriptions" in stats), "统计不应再有登记表口径的 subscriptions");
 
   const schema = (await host.invoke("message.actionSchema", {})).result;
   const entry = schema.actions.find((a) => a.name === "message.onEvent");

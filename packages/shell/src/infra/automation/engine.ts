@@ -124,7 +124,8 @@ export interface AutomationEngine {
     domainId: string;
     domainVersion: string;
     decls: unknown;
-    subscriptions?: any[];
+    /** 声明了运行时订阅查询入口的域才允许事件触发；事件类型交给运行期集合判定。 */
+    subscriptionAction?: string;
   }): BuiltinRegisterResult;
   /** 域注销：内置规则停止调度（定义留在内存，重装后同 key 接回）。 */
   unregisterBuiltin(domainId: string): void;
@@ -505,14 +506,14 @@ export function createAutomation({
     domainId: string;
     domainVersion: string;
     decls: unknown;
-    subscriptions?: any[];
+    subscriptionAction?: string;
   }): BuiltinRegisterResult {
     const out = registerBuiltinRules({
       db,
       domainId: input.domainId,
       domainVersion: input.domainVersion,
       decls: input.decls,
-      subscriptions: input.subscriptions,
+      subscriptionAction: input.subscriptionAction,
       log,
       now: nowFn,
     });

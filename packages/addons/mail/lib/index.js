@@ -24,15 +24,8 @@ export function setup(api) {
   registerConfigActions(api);
   autoSync = createAutoSync({ db: api.db, engine, api, log: api.log });
   registerAutoSyncActions(api, autoSync);
-  // 保险箱解锁后立刻同步一轮：订阅保险箱推的事件，别等自己的定时器。
-  if (api.events && typeof api.events.subscribe === "function") {
-    try {
-      // 消费入口固定是 mail.onEvent：宿主投递时带 type，插件自己分派。
-      api.events.subscribe("vault.unlocked");
-    } catch (error) {
-      api.log("mail: 订阅保险箱解锁事件失败", String((error && error.message) || error));
-    }
-  }
+  // 订阅不再在注册时登记：宿主每轮投递前调用 mail.eventSubscriptions 问「此刻订阅什么」，
+  // 关掉「解锁保险箱后立即同步」下一条事件就立即不再投过来，不用重启。
   // 改开关、方式或间隔后立刻重新排期：不必重启宿主，也不必等下一轮。
   onConfigChange(() => autoSync.restart());
   autoSync.start();
@@ -77,12 +70,9 @@ export function apply(ctx) {
           description: "自动同步拉到新邮件后推送：账户、邮箱、新增数量与该批邮件的主题/发件人摘要",
         },
       ],
-      subscriptions: [
-        {
-          type: "vault.unlocked",
-          description: "保险箱解锁成功后立刻补一轮收件（不等自己的定时器）",
-        },
-      ],
+      // 订阅改成运行时查询：订阅集合由 action 在每次投递展开前回答（随配置实时变化）。
+      // 静态订阅数组已整体移除（破坏性变更，无兼容期）。
+      subscriptionAction: "mail.eventSubscriptions",
     },
     // 内置自动化规则：注册即建规则（声明即授权），用户可启停、可手动运行，但删不掉也改不了触发与 action。
     automations: [

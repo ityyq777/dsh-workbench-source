@@ -71,7 +71,7 @@ try {
     "audit_log",
     "host_event",
     "host_event_delivery",
-    "host_event_subscription",
+    "host_event_subscription_probe",
     "host_automation_rule",
     "host_automation_run",
     "host_automation_meta",

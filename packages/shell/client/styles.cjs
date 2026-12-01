@@ -514,6 +514,12 @@ var CSS = [
   ".wbq-pview-note{color:var(--wb-ok,var(--wb-accent,inherit))}",
   "@media (max-width:900px){.wbq-pmask{padding:12px}.wbq-pdialog{padding:14px;max-height:88vh}}",
   ".wbq-err{max-width:320px;font-size:11.5px;color:var(--wb-muted)}",
+  // 订阅页签：运行时查询 / 兼容登记 / 已忽略三段各自成块，标题只在段首出现一次。
+  ".wbq-subhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:4px 2px 0}",
+  ".wbq-subhead>b{font-size:12.5px;font-weight:650}",
+  ".wbq-subhead .wbq-hint{font-size:11.5px;color:var(--wb-muted)}",
+  ".wbq-ignored{list-style:none;margin:0;padding:10px 14px;display:flex;flex-direction:column;gap:6px;border:1px dashed var(--wb-line);border-radius:12px;background:color-mix(in oklab,currentColor 2%,transparent);font-size:12px;color:var(--wb-muted)}",
+  ".wbq-ignored code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
   ".wbq-domains{display:flex;flex-direction:column;gap:10px}",
    ".wbq-domain{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);backdrop-filter:blur(14px) saturate(1.1)}",
   ".wbq-domain.has-error{border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",

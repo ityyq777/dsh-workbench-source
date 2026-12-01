@@ -11,7 +11,7 @@ import { HOST_DOMAIN, HOST_EVENT_DECLS } from "../../infra/host-events-decl.js";
 
 const PAGE_SIZES = [20, 50, 100, 200];
 const EVENT_STATUS = ["queued", "done", "dead"];
-const DELIVERY_STATUS = ["pending", "running", "done", "dead"];
+const DELIVERY_STATUS = ["pending", "running", "done", "dead", "skipped"];
 const MAX_PREVIEW = 200;
 
 const EVENT_COLUMNS = "id, type, source, mode, status, created_at, payload";
@@ -56,9 +56,46 @@ function whereOf(
 }
 
 const EVENT_STATUSES = ["queued", "done", "dead"];
-const DELIVERY_STATUSES = ["pending", "running", "done", "dead"];
+const DELIVERY_STATUSES = ["pending", "running", "done", "dead", "skipped"];
 
-function overview(db: any) {
+/** 声明了运行时订阅查询入口的域：domain -> 查询 action 名。 */
+function runtimeDomains(domains: Map<string, any>): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const rec of domains.values()) {
+    const id = rec && rec.def ? rec.def.id : "";
+    const action = rec && rec.def && rec.def.events ? rec.def.events.subscriptionAction : "";
+    if (id && typeof action === "string" && action) out.set(id, action);
+  }
+  return out;
+}
+
+/** 读某个域最近一次订阅查询快照；旧库没有该表时按「还没查过」处理。 */
+function probeOf(db: any, domain: string): any {
+  try {
+    const row = db
+      .prepare("SELECT action, types, queried_at, duration_ms, error FROM host_event_subscription_probe WHERE domain = ?")
+      .get(domain) as any;
+    if (!row) return null;
+    let types: string[] = [];
+    try {
+      const parsed = JSON.parse(row.types || "[]");
+      types = Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch {
+      types = [];
+    }
+    return {
+      action: row.action,
+      types,
+      queriedAt: row.queried_at,
+      durationMs: row.duration_ms,
+      error: row.error || null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function overview(db: any, domains: Map<string, any>) {
   // 每个状态先落 0 再累加：空队列时不能只返回空对象，
   // 否则页面读 stats.events.queued 会拿到 undefined 而整页崩掉。
   const events: Record<string, number> = {};
@@ -77,7 +114,13 @@ function overview(db: any) {
   for (const row of db.prepare("SELECT mode, COUNT(*) AS n FROM host_event GROUP BY mode").all() as any[]) {
     modes[row.mode] = row.n;
   }
-  const subs = db.prepare("SELECT COUNT(*) AS n FROM host_event_subscription").get() as any;
+  const runtime = runtimeDomains(domains);
+  let probes = 0;
+  try {
+    probes = (db.prepare("SELECT COUNT(*) AS n FROM host_event_subscription_probe").get() as any)?.n ?? 0;
+  } catch {
+    probes = 0;
+  }
   const types = db
     .prepare("SELECT type, COUNT(*) AS n FROM host_event GROUP BY type ORDER BY n DESC LIMIT 12")
     .all() as any[];
@@ -85,7 +128,9 @@ function overview(db: any) {
     events,
     deliveries,
     modes,
-    subscriptions: subs?.n ?? 0,
+    // 订阅只有一个来源：声明了 subscriptionAction 的域。probes 是已落库的查询快照数。
+    queryDomains: runtime.size,
+    probes,
     types: types.map((row) => ({ type: row.type, count: row.n })),
   };
 }
@@ -157,11 +202,28 @@ function listDeliveries(db: any, args: any) {
   return { items: rows, ...paging(total, page, pageSize) };
 }
 
-function listSubscriptions(db: any) {
-  const rows = db
-    .prepare("SELECT domain, type, action, created_at FROM host_event_subscription ORDER BY domain, type")
-    .all() as any[];
-  return { items: rows, total: rows.length };
+/** 订阅对账：只列查询入口 + 最近一次查询结果/时间/错误，不保留任何登记表口径。 */
+function listSubscriptions(db: any, domains: Map<string, any>) {
+  const runtime = runtimeDomains(domains);
+  const queries = [...runtime].map(([domain, action]) => {
+    const rec = domains.get(domain);
+    const actions = rec && rec.actions ? [...rec.actions.keys()] : [];
+    const consumer = actions.find((name: string) => name.endsWith(".onEvent")) || "";
+    const probe = probeOf(db, domain);
+    return {
+      domain,
+      title: (rec && rec.def && rec.def.title) || domain,
+      action,
+      consumer,
+      types: probe ? probe.types : [],
+      queriedAt: probe ? probe.queriedAt : null,
+      durationMs: probe ? probe.durationMs : null,
+      error: probe ? probe.error : null,
+      degraded: !!(probe && probe.error),
+      subscribed: !!(probe && probe.types.length),
+    };
+  });
+  return { queries, items: queries, total: queries.length };
 }
 
 /** 重投：把一条终态投递退回队列；事件本身若已 dead 也拉回 queued。 */
@@ -238,6 +300,7 @@ function domainsPayload(domains: Map<string, any>, queueRef: { value: any }) {
         receives: info.receives || [],
         listens: info.listens,
         subscriptions: info.subscriptions,
+        query: info.query,
         error: rec.error || "",
       };
     })
@@ -272,7 +335,7 @@ export function createHostEventActions(
           "事件队列总览：事件与投递按状态计数、订阅数、按类型的事件量。只读，供宿主「事件队列」页顶部统计。",
         input: { type: "object", properties: {} },
         examples: [{}],
-        execute: () => overview(db),
+        execute: () => overview(db, domains),
         render: (r: any) =>
           "事件 " +
           Object.entries(r.events).map(([k, v]) => k + "=" + v).join("、") +
@@ -354,12 +417,26 @@ export function createHostEventActions(
     [
       "wb.eventSubscriptionList",
       {
-        description: "列出当前所有事件订阅（域、事件类型、消费 action），即队列的实际登记表。",
+        description:
+          "列出当前所有事件订阅：每个域给出订阅查询入口、消费入口、最近一次查询结果/时间/错误。没有声明 subscriptionAction 的域不订阅，不出现在列表里。",
         input: { type: "object", properties: {} },
         examples: [{}],
-        execute: () => listSubscriptions(db),
+        execute: () => listSubscriptions(db, domains),
         render: (r: any) =>
-          r.items.length ? r.items.map((x: any) => x.domain + " ← " + x.type + " via " + x.action).join("\n") : "没有订阅",
+          r.queries.length
+            ? r.queries
+                .map(
+                  (x: any) =>
+                    x.domain +
+                    " 查询 " +
+                    x.action +
+                    " → [" +
+                    x.types.join(", ") +
+                    "]" +
+                    (x.degraded ? "（降级：" + x.error + "）" : ""),
+                )
+                .join("\n")
+            : "没有声明订阅查询入口的域", 
       },
     ],
     [
