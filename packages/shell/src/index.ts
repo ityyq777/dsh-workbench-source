@@ -47,6 +47,7 @@ import { FALLBACK_CATEGORY_ID, resolveCategory } from "./infra/categories.js";
 import {
   applyCloudConfigPatch,
   cloudConfigFingerprint,
+  cloudConfigStamp,
   cloudUrlForConfig,
   credsForConfig,
   loadCloudConfig,
@@ -67,7 +68,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.19.0";
+export const SHELL_VERSION = "0.19.1";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -111,6 +112,8 @@ export function apply(ctx: any): void {
     cloudUrl: cloudUrlForConfig(initialConfig),
     cloudConfig: initialConfig,
   };
+  // 云端配置可能被命令行或另一个进程改写，用文件时间戳判断内存副本是否过期。
+  let cloudConfigStampValue = cloudConfigStamp(WB_HOME);
   const subscribers = new Set<Subscriber>();
   const domains = new Map<string, RegisteredDomain>();
   const clock = new SyncClock();
@@ -659,11 +662,35 @@ export function apply(ctx: any): void {
 
   // 切换云端后要立刻首轮同步，但 runSync 由 installNetwork 返回，用占位函数打破循环引用。
   let runSyncHolder: (() => Promise<unknown>) | null = null;
+  /**
+   * 磁盘上的云端配置改过（命令行、真机调试、另一个进程）就重新载入，
+   * 避免界面继续按旧的内存副本显示「仅本机」。返回是否发生了变化。
+   */
+  function reloadCloudConfigFromDisk(): boolean {
+    const stamp = cloudConfigStamp(WB_HOME);
+    if (stamp === cloudConfigStampValue) return false;
+    cloudConfigStampValue = stamp;
+    const next = loadCloudConfig(WB_HOME, CLOUD_DEFAULT, loadCreds());
+    if (cloudConfigFingerprint(next) === cloudConfigFingerprint(state.cloudConfig)) return false;
+    state.cloudConfig = next;
+    state.cloudUrl = cloudUrlForConfig(next);
+    state.creds = credsForConfig(next, loadCreds());
+    try {
+      resetCloudSync(state.db);
+    } catch (e) {
+      log("重载云端配置后清空同步进度失败", e);
+    }
+    emit("account-changed", { logged_in: Boolean(state.creds), mode: next.mode });
+    log("已重新载入磁盘上的云端配置", next.mode);
+    return true;
+  }
+
   /** 应用界面提交的云端配置：保存、重建凭据、目标变化时清空同步进度。 */
   function applyCloudConfig(body: any): Record<string, unknown> {
     const next: CloudConfig = applyCloudConfigPatch(state.cloudConfig, body);
     const changed = cloudConfigFingerprint(next) !== cloudConfigFingerprint(state.cloudConfig);
     saveCloudConfig(WB_HOME, next);
+    cloudConfigStampValue = cloudConfigStamp(WB_HOME);
     state.cloudConfig = next;
     state.cloudUrl = cloudUrlForConfig(next);
     state.creds = credsForConfig(next, loadCreds());
@@ -700,7 +727,7 @@ export function apply(ctx: any): void {
     return { ...result, files, cloud: publicCloudConfig(next) };
   }
 
-  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter)] });
+  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter)] });
   runSyncHolder = runSync;
   installTool(ctx);
 

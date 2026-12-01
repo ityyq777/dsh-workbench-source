@@ -5,7 +5,7 @@
  * 共享云端的账号令牌仍单独保存在 cloud-creds.json，私人云端不落账号令牌，
  * 而是把访问密钥合成为同步凭据。
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
@@ -113,6 +113,20 @@ export function loadCloudConfig(home: string, sharedUrl: string, legacyCreds: Cl
     privateSettings = fallback.private;
   }
   return { mode, sharedUrl: configSharedUrl, private: privateSettings };
+}
+
+/**
+ * 云端配置文件的修改时间戳（不存在为 0）。
+ * 配置也可能被命令行或另一个进程改动，宿主据此判断内存里的副本是否过期。
+ */
+export function cloudConfigStamp(home: string): number {
+  const file = join(home, CLOUD_CONFIG_FILE);
+  try {
+    return statSync(file).mtimeMs;
+  }
+  catch {
+    return 0;
+  }
 }
 
 export function saveCloudConfig(home: string, config: CloudConfig): void {

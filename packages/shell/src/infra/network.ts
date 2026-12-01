@@ -8,7 +8,7 @@ import type { Subscriber } from "../types/host-types.js";
 import { publicCategories } from "./categories.js";
 import { normalizeUrl } from "./cloud-config.js";
 import { CLEAR_CONFIRM } from "./data-clear.js";
-export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, publicCloudConfig, clearAllData, extraSyncDomains }: any) {
+export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains }: any) {
   /** 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。 */
   async function cloudFetch(path: string, init?: RequestInit & { json?: unknown }, retry = true): Promise<any> {
     const headers: Record<string, string> = {
@@ -473,6 +473,8 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                 return send(ok ? 200 : 404, { ok });
               }
               if (p === "/cloud/config" && m === "GET") {
+                // 命令行或别的进程可能刚改过配置文件，先对齐再回显。
+                reloadCloudConfigFromDisk?.();
                 return send(200, {
                   ok: true,
                   ...publicCloudConfig(state.cloudConfig),
@@ -567,9 +569,25 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                 });
               }
               if (p === "/account" && m === "GET") {
-                if (!state.creds) return send(200, { ok: true, logged_in: false, mode: state.cloudConfig.mode });
-                const me = await cloudFetch("/v1/me");
-                return send(200, { ok: true, logged_in: true, mode: state.cloudConfig.mode, user: me.user, devices: me.devices });
+                reloadCloudConfigFromDisk?.();
+                // 云端连不上不等于「没配置云端」：类型照已保存的配置回显，另用 cloud_reachable
+                // 说明这一轮探测结果，界面才能区分「仅本机」与「私人云端但服务没起来」。
+                const cloudMode = state.cloudConfig.mode;
+                if (!state.creds)
+                  return send(200, { ok: true, logged_in: false, mode: cloudMode, cloud_reachable: null });
+                try {
+                  const me = await cloudFetch("/v1/me");
+                  return send(200, { ok: true, logged_in: true, mode: cloudMode, cloud_reachable: true, user: me.user, devices: me.devices });
+                }
+                catch (e) {
+                  return send(200, {
+                    ok: true,
+                    logged_in: false,
+                    mode: cloudMode,
+                    cloud_reachable: false,
+                    cloud_error: actionErrorText(e),
+                  });
+                }
               }
               if (p === "/account/login" && m === "POST") {
                 if (state.cloudConfig.mode !== "shared") {

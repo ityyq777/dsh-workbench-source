@@ -46,14 +46,31 @@ function AccountTab(props) {
     });
   }
   if (!me) return jsx.jsx("div", { className: "wb-card", children: jsx.jsx("span", { className: "wb-msg", children: "…" }) });
+  if (me.ok === false) {
+    // /account 整体失败才走这里；云端不可达时后端仍会带回已保存的类型。
+    return jsx.jsxs("div", { className: "wb-stack", children: [
+      jsx.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
+        t("cloud_read_failed") + " " + (me.error || ""),
+        jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") }),
+      ] }),
+    ] });
+  }
   var mode = me.mode || "none";
+  // cloud_reachable === false 表示「配置是这个类型，但这轮连不上」，与「仅本机」是两件事。
+  var offline = mode !== "none" && me.cloud_reachable === false;
   var settingsCard = jsx.jsxs("div", { className: "wb-card wb-sec", children: [
-    jsx.jsx("span", { children: t("cloud_settings") + " · " + t("cloud_mode_" + mode) }),
+    jsx.jsx("span", { children: t("cloud_settings") + " · " + t("cloud_mode_" + mode) + (offline ? " · " + t("cloud_offline") : "") }),
     jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.openConfig, children: t("cloud_open_config") }),
   ] });
-  if (mode === "none" || !me.logged_in) {
-    // 只有共享云端才需要账号登录；私人云端与仅本机模式不出现登录表单。
-    if (mode !== "shared") return jsx.jsx("div", { className: "wb-stack", children: settingsCard });
+  var offlineCard = offline ? jsx.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
+    jsx.jsx("div", { className: "wb-msg", children: t("cloud_offline_hint") }),
+    me.cloud_error ? jsx.jsx("div", { className: "wb-hint", children: me.cloud_error }) : null,
+    jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") }),
+  ] }) : null;
+  if (mode === "none") return jsx.jsx("div", { className: "wb-stack", children: settingsCard });
+  if (!me.logged_in) {
+    // 只有共享云端才需要账号登录；私人云端连不上时只给状态与重试。
+    if (mode !== "shared" || offline) return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard] });
     return jsx.jsxs("div", { className: "wb-stack", children: [
       settingsCard,
       jsx.jsxs("div", { className: "wb-card", children: [
@@ -71,6 +88,7 @@ function AccountTab(props) {
   var failed = syncStatus && Array.isArray(syncStatus.failed_tables) ? syncStatus.failed_tables : [];
   return jsx.jsxs("div", { className: "wb-stack", children: [
     settingsCard,
+    offlineCard,
     jsx.jsxs("div", { className: "wb-card", children: [
       jsx.jsxs("div", { children: [t("logged_in_as"), " ", mode === "private" ? t("cloud_mode_private") : (me.user ? me.user.email : ""), " (", t("device_name"), ")"] }),
       jsx.jsxs("div", { className: "wb-form", style: { marginTop: 10 }, children: [

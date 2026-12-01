@@ -70,6 +70,7 @@ const tests = [
   "scripts/test-storage-bulk.mjs",
   "scripts/test-storage-selection.mjs",
   "scripts/test-backup.mjs",
+  "scripts/test-host-account-offline.mjs",
 ];
 
 for (const test of tests) {

@@ -994,7 +994,9 @@ var require_locale2 = __commonJS({
         cloud_online: "\u4E91\u7AEF\u5DF2\u8FDE\u63A5",
         cloud_online_hint: "\u8D26\u53F7\u5DF2\u8FDE\u63A5\uFF0C\u6570\u636E\u4F1A\u81EA\u52A8\u540C\u6B65",
         cloud_offline: "\u4E91\u7AEF\u8FDE\u63A5\u5931\u8D25",
-        cloud_offline_hint: "\u65E0\u6CD5\u8FDE\u63A5\u5230\u4E91\u7AEF\uFF1B\u672C\u5730\u6570\u636E\u4ECD\u53EF\u6B63\u5E38\u4F7F\u7528",
+        cloud_offline_hint: "\u5DF2\u4FDD\u5B58\u7684\u4E91\u7AEF\u7C7B\u578B\u4E0D\u4F1A\u56E0\u4E3A\u8FDE\u4E0D\u4E0A\u800C\u6539\u53D8\uFF1B\u8BF7\u786E\u8BA4\u4E91\u7AEF\u670D\u52A1\u5DF2\u542F\u52A8\uFF0C\u6216\u524D\u5F80\u914D\u7F6E\u4FEE\u6539",
+        cloud_retry: "\u91CD\u8BD5",
+        cloud_read_failed: "\u8BFB\u53D6\u4E91\u7AEF\u72B6\u6001\u5931\u8D25\uFF1A",
         cloud_never: "\u7B49\u5F85\u9996\u6B21\u540C\u6B65",
         cloud_never_hint: "\u5DF2\u767B\u5F55\u4E91\u7AEF\uFF0C\u6B63\u5728\u7B49\u5F85\u9996\u8F6E\u540C\u6B65",
         cloud_sync_failed: "\u540C\u6B65\u5F02\u5E38",
@@ -1415,7 +1417,9 @@ var require_locale2 = __commonJS({
         cloud_online: "Cloud connected",
         cloud_online_hint: "Signed in; data syncs automatically",
         cloud_offline: "Cloud unreachable",
-        cloud_offline_hint: "Cannot reach the cloud; local data still works",
+        cloud_offline_hint: "The saved cloud type does not change when the cloud is unreachable; start the cloud service or open settings",
+        cloud_retry: "Retry",
+        cloud_read_failed: "Cannot read cloud status:",
         cloud_never: "Waiting for first sync",
         cloud_never_hint: "Signed in; waiting for the first sync",
         cloud_sync_failed: "Sync issue",
@@ -13225,13 +13229,28 @@ var require_system_tabs = __commonJS({
           });
         }
         if (!me) return jsx2.jsx("div", { className: "wb-card", children: jsx2.jsx("span", { className: "wb-msg", children: "\u2026" }) });
+        if (me.ok === false) {
+          return jsx2.jsxs("div", { className: "wb-stack", children: [
+            jsx2.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
+              t("cloud_read_failed") + " " + (me.error || ""),
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") })
+            ] })
+          ] });
+        }
         var mode = me.mode || "none";
+        var offline = mode !== "none" && me.cloud_reachable === false;
         var settingsCard = jsx2.jsxs("div", { className: "wb-card wb-sec", children: [
-          jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + t("cloud_mode_" + mode) }),
+          jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + t("cloud_mode_" + mode) + (offline ? " \xB7 " + t("cloud_offline") : "") }),
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.openConfig, children: t("cloud_open_config") })
         ] });
-        if (mode === "none" || !me.logged_in) {
-          if (mode !== "shared") return jsx2.jsx("div", { className: "wb-stack", children: settingsCard });
+        var offlineCard = offline ? jsx2.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
+          jsx2.jsx("div", { className: "wb-msg", children: t("cloud_offline_hint") }),
+          me.cloud_error ? jsx2.jsx("div", { className: "wb-hint", children: me.cloud_error }) : null,
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") })
+        ] }) : null;
+        if (mode === "none") return jsx2.jsx("div", { className: "wb-stack", children: settingsCard });
+        if (!me.logged_in) {
+          if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard] });
           return jsx2.jsxs("div", { className: "wb-stack", children: [
             settingsCard,
             jsx2.jsxs("div", { className: "wb-card", children: [
@@ -13257,6 +13276,7 @@ var require_system_tabs = __commonJS({
         var failed = syncStatus && Array.isArray(syncStatus.failed_tables) ? syncStatus.failed_tables : [];
         return jsx2.jsxs("div", { className: "wb-stack", children: [
           settingsCard,
+          offlineCard,
           jsx2.jsxs("div", { className: "wb-card", children: [
             jsx2.jsxs("div", { children: [t("logged_in_as"), " ", mode === "private" ? t("cloud_mode_private") : me.user ? me.user.email : "", " (", t("device_name"), ")"] }),
             jsx2.jsxs("div", { className: "wb-form", style: { marginTop: 10 }, children: [
