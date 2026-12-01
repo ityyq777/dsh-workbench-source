@@ -2643,498 +2643,238 @@ var require_mail_html = __commonJS({
   }
 });
 
-// packages/addons/lib/config-scheme-bar.cjs
-var require_config_scheme_bar = __commonJS({
-  "packages/addons/lib/config-scheme-bar.cjs"(exports2, module2) {
+// packages/addons/lib/config-client.cjs
+var require_config_client = __commonJS({
+  "packages/addons/lib/config-client.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
-    var h = React.createElement;
-    var COPY = {
-      zh: {
-        title: "\u914D\u7F6E\u65B9\u6848",
-        none: "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF09",
-        create: "\u65B0\u5EFA\u65B9\u6848",
-        rename: "\u91CD\u547D\u540D",
-        remove: "\u5220\u9664",
-        namePlaceholder: "\u65B9\u6848\u540D\u79F0",
-        ok: "\u786E\u5B9A",
-        cancel: "\u53D6\u6D88",
-        current: "\u5F53\u524D\u65B9\u6848",
-        defaultHint: "\u672A\u9009\u62E9\u65B9\u6848\u65F6\u4F7F\u7528\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF1B\u4FEE\u6539\u4EFB\u610F\u8BBE\u7F6E\u4F1A\u81EA\u52A8\u65B0\u5EFA\u300C\u672C\u673A\u914D\u7F6E\u300D\u65B9\u6848\u3002",
-        syncedHint: "\u65B9\u6848\u4F1A\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\u4E00\u8D77\u8D70\uFF1B\u5F53\u524D\u9009\u4E2D\u54EA\u4E2A\u65B9\u6848\u53EA\u4FDD\u5B58\u5728\u672C\u673A\u3002",
-        confirmDelete: "\u5220\u9664\u5F53\u524D\u65B9\u6848\u540E\u4F1A\u56DE\u5230\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF0C\u786E\u5B9A\u5220\u9664\uFF1F",
-        createTitle: "\u65B0\u5EFA\u914D\u7F6E\u65B9\u6848",
-        renameTitle: "\u91CD\u547D\u540D\u914D\u7F6E\u65B9\u6848",
-        fromCurrent: "\u4ECE\u5F53\u524D\u65B9\u6848\u590D\u5236",
-        fromDefault: "\u4ECE\u63D2\u4EF6\u9ED8\u8BA4\u5F00\u59CB"
-      },
-      en: {
-        title: "Config scheme",
-        none: "No scheme (plugin defaults)",
-        create: "New scheme",
-        rename: "Rename",
-        remove: "Delete",
-        namePlaceholder: "Scheme name",
-        ok: "OK",
-        cancel: "Cancel",
-        current: "Active scheme",
-        defaultHint: 'With no scheme selected the plugin defaults apply. Editing any setting creates a local "My config" scheme automatically.',
-        syncedHint: "Schemes sync to the cloud and travel with backups; which scheme this device uses stays local.",
-        confirmDelete: "Deleting the active scheme returns to plugin defaults. Delete it?",
-        createTitle: "New config scheme",
-        renameTitle: "Rename config scheme",
-        fromCurrent: "Copy active scheme",
-        fromDefault: "Start from plugin defaults"
+    var BASE = "/workbench/api";
+    var HOST_DOMAIN = "wb-shell";
+    var DEFAULT_TTL = 3e4;
+    var cache = /* @__PURE__ */ new Map();
+    var inflight = /* @__PURE__ */ new Map();
+    var listeners = /* @__PURE__ */ new Map();
+    var events = null;
+    var eventRefs = 0;
+    function mergeValues(fallback, values) {
+      var out = {};
+      var base = fallback && typeof fallback === "object" ? fallback : {};
+      var key;
+      for (key in base) {
+        if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
       }
-    };
-    var styles = [
-      ".__P__-cfg-schemes{display:flex;flex-direction:column;gap:10px;padding:13px 16px;border:1px solid var(--cfg-line);border-radius:12px;background:var(--cfg-surface)}",
-      ".__P__-cfg-schemes-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
-      ".__P__-cfg-schemes-label{font-size:12.5px;font-weight:660;white-space:nowrap}",
-      ".__P__-cfg-schemes-select{border:1px solid var(--cfg-line);background:var(--dsw-alias-bg-base,transparent);color:inherit;border-radius:9px;padding:7px 11px;font:inherit;font-size:13px;line-height:1.4;outline:none;min-width:190px;max-width:100%}",
-      ".__P__-cfg-schemes-select:focus{border-color:var(--dsw-alias-brand-primary,currentColor);box-shadow:0 0 0 3px color-mix(in oklab,var(--dsw-alias-brand-primary,currentColor) 14%,transparent)}",
-      ".__P__-cfg-schemes-actions{display:flex;gap:7px;flex-wrap:wrap}",
-      ".__P__-cfg-sbtn{appearance:none;border:1px solid var(--cfg-line);background:transparent;color:inherit;border-radius:8px;padding:5px 11px;font:inherit;font-size:12px;line-height:1.5;cursor:pointer;transition:background .12s ease,border-color .12s ease}",
-      ".__P__-cfg-sbtn:hover:not(:disabled){background:var(--cfg-hover);border-color:color-mix(in oklab,currentColor 28%,var(--cfg-line))}",
-      ".__P__-cfg-sbtn:disabled{opacity:.5;cursor:default}",
-      ".__P__-cfg-sbtn.danger{color:var(--dsw-alias-state-error-primary,inherit)}",
-      ".__P__-cfg-schemes-form{display:flex;align-items:center;gap:7px;flex-wrap:wrap}",
-      ".__P__-cfg-schemes-input{flex:1 1 180px;min-width:120px;border:1px solid var(--cfg-line);background:var(--dsw-alias-bg-base,transparent);color:inherit;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;outline:none}",
-      ".__P__-cfg-schemes-input:focus{border-color:var(--dsw-alias-brand-primary,currentColor)}",
-      ".__P__-cfg-schemes-hint{font-size:11.5px;color:var(--cfg-muted);line-height:1.6}"
-    ];
-    function SchemeBar(props) {
-      var lang = props.lang === "en" ? "en" : "zh";
-      var c = props.copy ? Object.assign({}, COPY[lang], props.copy) : COPY[lang];
-      var prefix = props.prefix || "wb";
-      var cls = function(suffix) {
-        return "." + prefix + "-cfg-" + suffix;
-      };
-      var schemes = Array.isArray(props.schemes) ? props.schemes : [];
-      var activeId = props.activeId || "";
-      var busy = Boolean(props.busy);
-      var [editing, setEditing] = React.useState(null);
-      var [name, setName] = React.useState("");
-      var [from, setFrom] = React.useState("current");
-      function begin(mode) {
-        var current = schemes.filter(function(s) {
-          return s.id === activeId;
-        })[0];
-        setName(mode === "rename" && current ? current.name : "");
-        setFrom(current ? "current" : "default");
-        setEditing(mode);
+      if (values && typeof values === "object") {
+        for (key in values) {
+          if (Object.prototype.hasOwnProperty.call(values, key)) out[key] = values[key];
+        }
       }
-      function submit(event) {
-        if (event && event.preventDefault) event.preventDefault();
-        var value = String(name || "").trim();
-        if (!value || busy) return;
-        if (editing === "rename") props.onRename(activeId, value);
-        else props.onCreate(value, from);
-        setEditing(null);
-        setName("");
-      }
-      function remove() {
-        if (typeof window !== "undefined" && window.confirm && !window.confirm(c.confirmDelete)) return;
-        props.onDelete(activeId);
-      }
-      return h(
-        "div",
-        { className: prefix + "-cfg-schemes" },
-        h(
-          "div",
-          { className: prefix + "-cfg-schemes-main" },
-          h("span", { className: prefix + "-cfg-schemes-label" }, c.title),
-          h(
-            "select",
-            {
-              className: prefix + "-cfg-schemes-select",
-              value: activeId,
-              disabled: busy,
-              onChange: function(event) {
-                props.onActivate(event.target.value || null);
-              },
-              "aria-label": c.title
-            },
-            h("option", { value: "" }, c.none),
-            schemes.map(function(s) {
-              return h("option", { key: s.id, value: s.id }, s.name);
-            })
-          ),
-          h("span", { className: prefix + "-cfg-schemes-hint" }, activeId ? c.current : "")
-        ),
-        editing ? h(
-          "form",
-          { className: prefix + "-cfg-schemes-form", onSubmit: submit },
-          h("span", { className: prefix + "-cfg-schemes-label" }, editing === "rename" ? c.renameTitle : c.createTitle),
-          h("input", {
-            className: prefix + "-cfg-schemes-input",
-            value: name,
-            placeholder: c.namePlaceholder,
-            maxLength: 64,
-            autoFocus: true,
-            disabled: busy,
-            onChange: function(event) {
-              setName(event.target.value);
-            }
-          }),
-          editing === "create" && activeId ? h(
-            "select",
-            { className: prefix + "-cfg-schemes-select", value: from, disabled: busy, onChange: function(event) {
-              setFrom(event.target.value);
-            }, "aria-label": c.createTitle },
-            h("option", { value: "current" }, c.fromCurrent),
-            h("option", { value: "default" }, c.fromDefault)
-          ) : null,
-          h("button", { className: prefix + "-cfg-sbtn", type: "submit", disabled: busy || !String(name || "").trim() }, c.ok),
-          h("button", { className: prefix + "-cfg-sbtn", type: "button", disabled: busy, onClick: function() {
-            setEditing(null);
-          } }, c.cancel)
-        ) : h(
-          "div",
-          { className: prefix + "-cfg-schemes-actions" },
-          h("button", { className: prefix + "-cfg-sbtn", type: "button", disabled: busy, onClick: function() {
-            begin("create");
-          } }, c.create),
-          activeId ? h("button", { className: prefix + "-cfg-sbtn", type: "button", disabled: busy, onClick: function() {
-            begin("rename");
-          } }, c.rename) : null,
-          activeId ? h("button", { className: prefix + "-cfg-sbtn danger", type: "button", disabled: busy, onClick: remove }, c.remove) : null
-        ),
-        h("div", { className: prefix + "-cfg-schemes-hint" }, activeId ? c.syncedHint : c.defaultHint)
-      );
+      return out;
     }
-    module2.exports = { SchemeBar, styles, COPY };
-  }
-});
-
-// packages/addons/mail/client/views/config.cjs
-var require_config = __commonJS({
-  "packages/addons/mail/client/views/config.cjs"(exports2, module2) {
-    "use strict";
-    var SB = require_config_scheme_bar();
-    var SCHEME_CSS = [
-      ".wbml-page{--cfg-line:var(--wb-border,var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent)));--cfg-surface:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));--cfg-muted:var(--wb-muted,var(--dsw-alias-label-secondary,color-mix(in oklab,currentColor 62%,transparent)));--cfg-hover:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}"
-    ].concat(SB.styles).join("\n").split("__P__").join("wbml");
-    module2.exports = function Config(props) {
-      var h = props.h;
-      var React = props.React;
-      var api = props.api;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var C = require_common();
-      var icons = require_icons2();
-      var SW = require_switch();
-      var NF = require_number_field();
-      var cfg = module2.exports.useConfig(React, api);
-      var toastS = React.useState("");
-      var toast = toastS[0];
-      var setToast = toastS[1];
-      var localS = React.useState({});
-      var local = localS[0];
-      var setLocal = localS[1];
-      var schemeBusyS = React.useState(false);
-      var schemeBusy = schemeBusyS[0];
-      var setSchemeBusy = schemeBusyS[1];
-      var schemeNote = lang === "en" ? "Schemes sync with the cloud and travel with backups; which scheme this device uses stays local." : "\u914D\u7F6E\u65B9\u6848\u4F1A\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\uFF1B\u5F53\u524D\u9009\u4E2D\u54EA\u4E2A\u65B9\u6848\u53EA\u4FDD\u5B58\u5728\u672C\u673A\u3002";
-      var seqRef = React.useRef(0);
-      var syncS = React.useState(null);
-      var sync = syncS[0];
-      var setSync = syncS[1];
-      function values() {
-        return Object.assign({}, cfg.values, local);
+    function unwrap(reply) {
+      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
+      return reply;
+    }
+    function fetchHost(action, args) {
+      return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(args || {})
+      }).then(function(res) {
+        return res.json().catch(function() {
+          return { ok: false, error: "HTTP " + res.status };
+        });
+      });
+    }
+    function callHost(api, action, args) {
+      if (api && typeof api.call === "function") {
+        return Promise.resolve(api.call(action, args)).catch(function(error) {
+          return { ok: false, error: String(error && error.message || error) };
+        });
       }
-      React.useEffect(
-        function() {
-          if (!api) return void 0;
-          var alive = true;
-          C.call(api, "mail.autoSyncStatus", {}).then(function(r) {
-            if (alive) setSync(r);
-          }).catch(function() {
-            if (alive) setSync(null);
-          });
-          return function() {
-            alive = false;
-          };
-        },
-        [api]
-      );
-      function syncSummary() {
-        if (!sync) return "";
-        var en = lang === "en";
-        if (!sync.enabled) return en ? "Auto-sync is off; nothing is fetched in the background." : "\u81EA\u52A8\u540C\u6B65\u5DF2\u5173\u95ED\uFF0C\u540E\u53F0\u4E0D\u4F1A\u6536\u53D6\u65B0\u90AE\u4EF6\u3002";
-        var mode = sync.mode === "idle" ? en ? "IMAP push" : "IMAP \u63A8\u9001" : en ? "Interval" : "\u5B9A\u65F6\u5FAA\u73AF";
-        var head = (en ? "Running: " : "\u6B63\u5728\u8FD0\u884C\uFF1A") + mode;
-        if (sync.mode !== "idle") head += "\uFF0C" + sync.intervalSec + "s";
-        if (sync.lastAt) {
-          var when = new Date(sync.lastAt);
-          head += (en ? " \xB7 last " : " \xB7 \u4E0A\u6B21 ") + when.toLocaleTimeString(en ? "en-US" : "zh-CN");
+      if (typeof fetch !== "function") return Promise.reject(new Error("\u5F53\u524D\u73AF\u5883\u6CA1\u6709 fetch\uFF0C\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3"));
+      return fetchHost(action, args);
+    }
+    function toSnapshot(body) {
+      var reply = unwrap(body);
+      if (!reply || typeof reply !== "object") throw new Error("\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3\u6CA1\u6709\u8FD4\u56DE\u5FEB\u7167");
+      if (reply.error) throw new Error(String(reply.error));
+      var declared = reply.declared && typeof reply.declared === "object" ? reply.declared : {};
+      return {
+        values: reply.values && typeof reply.values === "object" ? reply.values : {},
+        items: Array.isArray(declared.items) ? declared.items : [],
+        groups: Array.isArray(declared.groups) ? declared.groups : [],
+        overrides: reply.overrides && typeof reply.overrides === "object" ? reply.overrides : {},
+        schemes: Array.isArray(reply.schemes) ? reply.schemes : [],
+        activeSchemeId: reply.activeSchemeId || null
+      };
+    }
+    function notify(domain, payload) {
+      var set = listeners.get(domain);
+      if (!set) return;
+      set.forEach(function(fn) {
+        try {
+          fn(payload);
+        } catch (error) {
         }
-        if (sync.skippedLocked) {
-          head += en ? " \xB7 skipped " + sync.skippedLocked + " time(s) because the vault is locked" : " \xB7 \u56E0\u4FDD\u9669\u7BB1\u9501\u5B9A\u8DF3\u8FC7 " + sync.skippedLocked + " \u6B21";
-        }
-        var failed = (sync.accounts || []).filter(function(a) {
-          return a.lastError;
-        });
-        if (failed.length) head += (en ? " \xB7 " : " \xB7 ") + (en ? failed.length + " account(s) failing" : failed.length + " \u4E2A\u8D26\u6237\u540C\u6B65\u5931\u8D25");
-        return head;
-      }
-      function toastOnce(text) {
-        setToast(text);
-        setTimeout(function() {
-          setToast("");
-        }, 2e3);
-      }
-      function labelOf(item) {
-        return lang === "en" ? item.en || item.zh || item.id : item.zh || item.en || item.id;
-      }
-      function hintOf(item) {
-        return lang === "en" ? item.hintEn || "" : item.hintZh || "";
-      }
-      function dropLocal(id, value) {
-        setLocal(function(prev) {
-          if (!(id in prev) || JSON.stringify(prev[id]) !== JSON.stringify(value)) return prev;
-          var next = Object.assign({}, prev);
-          delete next[id];
-          return next;
-        });
-      }
-      function save(id, value) {
-        var seq = ++seqRef.current;
-        var patch = {};
-        patch[id] = value;
-        setLocal(function(prev) {
-          return Object.assign({}, prev, patch);
-        });
-        return C.call(api, "mail.configSet", { values: patch }).then(function(r) {
-          if (seq !== seqRef.current) return r;
-          if (r && r.values) cfg.setValues(r.values);
-          setLocal({});
-          toastOnce(lang === "en" ? "Saved" : "\u5DF2\u4FDD\u5B58");
-        }).catch(function(e) {
-          dropLocal(id, value);
-          toastOnce(C.errText(e));
-        });
-      }
-      function schemeCall(action, args) {
-        setSchemeBusy(true);
-        return C.call(api, "mail." + action, args || {}).then(function(body) {
-          var next = body && body.state || body;
-          if (next && typeof cfg.setBody === "function") {
-            cfg.setBody(next);
-            seqRef.current += 1;
-            setLocal({});
+      });
+    }
+    function storeSnapshot(domain, snapshot) {
+      cache.set(domain, { at: Date.now(), values: snapshot.values, snapshot });
+    }
+    function loadSnapshot(api, domain) {
+      return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
+    }
+    function readConfig(api, domain, fallback, ttlMs) {
+      var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
+      var hit = cache.get(domain);
+      if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
+      if (inflight.has(domain)) {
+        return inflight.get(domain).then(
+          function(values) {
+            return mergeValues(fallback, values);
+          },
+          function() {
+            return mergeValues(fallback, hit ? hit.values : null);
           }
-          toastOnce(lang === "en" ? "Saved" : "\u5DF2\u4FDD\u5B58");
-        }).catch(function(e) {
-          toastOnce(C.errText(e));
-        }).then(function() {
-          setSchemeBusy(false);
-        });
-      }
-      function resetAll() {
-        C.call(api, "mail.configReset", {}).then(function(r) {
-          if (r && r.values) cfg.setValues(r.values);
-          seqRef.current += 1;
-          setLocal({});
-          toastOnce(lang === "en" ? "Restored defaults" : "\u5DF2\u6062\u590D\u9ED8\u8BA4");
-        }).catch(function(e) {
-          toastOnce(C.errText(e));
-        });
-      }
-      function multiLabel(item, v) {
-        var table = item.valueLabels || {};
-        var hit = table[v];
-        if (hit) return lang === "en" ? hit.en || hit.zh : hit.zh;
-        if (v === "original") return lang === "en" ? "Original design" : "\u6309\u539F\u4FE1\u914D\u8272";
-        if (v === "app") return lang === "en" ? "Follow app theme" : "\u8DDF\u968F\u754C\u9762\u4E3B\u9898";
-        return v;
-      }
-      function control(item) {
-        var value = values()[item.id];
-        if (item.type === "bool") {
-          return h(SW.Switch, {
-            h,
-            checked: value === true,
-            showState: true,
-            onText: lang === "en" ? "On" : "\u5F00\u542F",
-            offText: lang === "en" ? "Off" : "\u5173\u95ED",
-            onChange: function(next) {
-              save(item.id, next);
-            }
-          });
-        }
-        if (item.type === "int" || item.type === "number") {
-          return h(NF.NumberField, {
-            h,
-            lang,
-            value: value === void 0 ? "" : value,
-            min: item.min,
-            max: item.max,
-            integer: item.type === "int",
-            ariaLabel: labelOf(item),
-            onCommit: function(next) {
-              save(item.id, next);
-            }
-          });
-        }
-        if (item.type === "multi" && Array.isArray(item.values)) {
-          return h(
-            "select",
-            {
-              className: "wbml-input wbml-select",
-              value: value === void 0 ? item.default : value,
-              "aria-label": labelOf(item),
-              onChange: function(e) {
-                save(item.id, e.target.value);
-              }
-            },
-            item.values.map(function(v) {
-              return h("option", { key: v, value: v }, multiLabel(item, v));
-            })
-          );
-        }
-        return h("span", { className: "wbml-muted" }, String(value === void 0 ? "" : value));
-      }
-      function schemeBar() {
-        return h(SB.SchemeBar, {
-          key: "schemes",
-          lang,
-          prefix: "wbml",
-          schemes: cfg.state && cfg.state.schemes || [],
-          activeId: cfg.state && cfg.state.scheme ? cfg.state.scheme.id : "",
-          busy: schemeBusy,
-          onActivate: function(id) {
-            schemeCall("configSchemeActivate", { id: id || "" });
-          },
-          onCreate: function(name, from) {
-            schemeCall("configSchemeCreate", { name, from: from || "current" });
-          },
-          onRename: function(id, name) {
-            schemeCall("configSchemeRename", { id, name });
-          },
-          onDelete: function(id) {
-            schemeCall("configSchemeDelete", { id });
-          }
-        });
-      }
-      if (cfg.error) return h("div", { className: "wbml-page" }, h(C.Notice, { h, kind: "warn", text: cfg.error }));
-      if (!cfg.ready) return h("div", { className: "wbml-page" }, h(C.Empty, { h, text: lang === "en" ? "Loading settings\u2026" : "\u6B63\u5728\u8BFB\u53D6\u914D\u7F6E\u2026" }));
-      if (!cfg.items.length) {
-        return h(
-          "div",
-          { className: "wbml-page" },
-          h("h2", null, lang === "en" ? "Mail settings" : "\u90AE\u4EF6\u8BBE\u7F6E"),
-          schemeBar(),
-          h(C.Empty, { h, text: lang === "en" ? "No settings available." : "\u6682\u65E0\u53EF\u914D\u7F6E\u9879\u3002" })
         );
       }
-      var groups = cfg.groups.length ? cfg.groups : [{ id: "", zh: "", en: "" }];
-      var overrides = cfg.overrides || {};
-      return h(
-        "div",
-        { className: "wbml-page wbml-config" },
-        h(
-          "div",
-          { className: "wbml-head" },
-          h(
-            "div",
-            null,
-            h("h2", null, lang === "en" ? "Mail settings" : "\u90AE\u4EF6\u8BBE\u7F6E"),
-            h("p", { className: "wbml-sub" }, schemeNote)
-          ),
-          h(C.Btn, { h, onClick: resetAll }, h(icons.Icon, { name: "refresh-cw", size: 13 }), h("span", null, lang === "en" ? "Restore defaults" : "\u5168\u90E8\u6062\u590D\u9ED8\u8BA4"))
-        ),
-        syncSummary() ? h("p", { className: "wbml-sync-status", role: "status" }, syncSummary()) : null,
-        schemeBar(),
-        groups.map(function(group) {
-          var items = cfg.items.filter(function(item) {
-            return item.group === group.id;
-          });
-          if (!items.length) return null;
-          return h(
-            "section",
-            { className: "wbml-cfg-group", key: group.id || "all" },
-            group.zh || group.en ? h("h3", null, lang === "en" ? group.en || group.zh : group.zh || group.en) : null,
-            items.map(function(item) {
-              var overridden = Object.prototype.hasOwnProperty.call(overrides, item.id);
-              return h(
-                "div",
-                { className: "wbml-cfg-row", key: item.id, "data-config": item.id },
-                h(
-                  "div",
-                  { className: "wbml-cfg-main" },
-                  h(
-                    "span",
-                    { className: "wbml-cfg-label" },
-                    labelOf(item),
-                    overridden ? h("span", { className: "wbml-cfg-badge", title: lang === "en" ? "Changed from default" : "\u5DF2\u6539\u52A8" }, lang === "en" ? "changed" : "\u5DF2\u6539") : null
-                  ),
-                  hintOf(item) ? h("span", { className: "wbml-cfg-hint" }, hintOf(item)) : null
-                ),
-                h("div", { className: "wbml-cfg-ctl" }, control(item))
-              );
-            })
-          );
-        }),
-        toast ? h("div", { className: "wbml-toast", role: "status" }, toast) : null
-      );
-    };
-    module2.exports.useConfig = function useConfig(React, api, fallback) {
-      var fb = fallback || {};
-      var s = React.useState({ ready: false, values: Object.assign({}, fb), items: [], groups: [], overrides: {}, error: "", seq: 0 });
-      var state = s[0];
-      React.useEffect(function() {
-        if (typeof document !== "undefined") {
-          var old = document.getElementById("wb-addon-mail-config-scheme-css");
-          if (old) {
-            old.textContent = SCHEME_CSS;
-          } else {
-            var el = document.createElement("style");
-            el.id = "wb-addon-mail-config-scheme-css";
-            el.textContent = SCHEME_CSS;
-            document.head.appendChild(el);
-          }
+      var pending = loadSnapshot(api, domain).then(function(snapshot) {
+        storeSnapshot(domain, snapshot);
+        notify(domain, { reason: "read", values: snapshot.values });
+        return snapshot.values;
+      });
+      inflight.set(domain, pending);
+      var clear = function() {
+        inflight.delete(domain);
+      };
+      pending.then(clear, clear);
+      return pending.then(
+        function(values) {
+          return mergeValues(fallback, values);
+        },
+        function() {
+          return mergeValues(fallback, hit ? hit.values : null);
         }
-        var alive = true;
-        require_common().call(api, "mail.configGet").then(function(body) {
-          if (!alive) return;
-          var values = Object.assign({}, fb, body && body.values || {});
-          s[1]({
-            ready: true,
-            values,
-            items: body && body.items || [],
-            groups: body && body.groups || [],
-            overrides: body && body.overrides || {},
-            error: "",
-            state: body,
-            seq: 0
-          });
-        }).catch(function(e) {
-          if (!alive) return;
-          s[1]({ ready: true, values: Object.assign({}, fb), items: [], groups: [], overrides: {}, error: require_common().errText(e), seq: 0 });
+      );
+    }
+    function writeConfig(api, domain, values) {
+      return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
+        var snapshot = toSnapshot(body);
+        storeSnapshot(domain, snapshot);
+        notify(domain, { reason: "set", values: snapshot.values });
+        return snapshot.values;
+      });
+    }
+    function invalidateConfig(domain) {
+      cache.delete(domain);
+    }
+    function subscribeConfigChange(api, domain, cb) {
+      if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
+      };
+      var set = listeners.get(domain);
+      if (!set) {
+        set = /* @__PURE__ */ new Set();
+        listeners.set(domain, set);
+      }
+      var handler = typeof cb === "function" ? cb : function() {
+      };
+      set.add(handler);
+      if (!events) {
+        events = new window.EventSource(BASE + "/events");
+        events.addEventListener("domain-event", function(event) {
+          var payload;
+          try {
+            payload = JSON.parse(event.data);
+          } catch (error) {
+            return;
+          }
+          if (!payload || payload.event !== "host.config-changed") return;
+          var data = payload.data || {};
+          var target = data.domain || payload.domainId;
+          if (!target) return;
+          invalidateConfig(target);
+          notify(target, data);
         });
+      }
+      eventRefs += 1;
+      var closed = false;
+      return function() {
+        if (closed) return;
+        closed = true;
+        set.delete(handler);
+        if (!set.size) listeners.delete(domain);
+        eventRefs -= 1;
+        if (eventRefs <= 0 && events) {
+          try {
+            events.close();
+          } catch (error) {
+          }
+          events = null;
+          eventRefs = 0;
+        }
+      };
+    }
+    function useConfig(api, domain, fallback) {
+      var initial = React.useMemo(function() {
+        return {
+          ready: false,
+          values: mergeValues(fallback, null),
+          items: [],
+          groups: [],
+          overrides: {},
+          schemes: [],
+          activeSchemeId: null,
+          error: ""
+        };
+      }, []);
+      var state = React.useState(initial);
+      var current = state[0];
+      var set = state[1];
+      React.useEffect(function() {
+        var alive = true;
+        loadSnapshot(api, domain).then(
+          function(snapshot) {
+            if (!alive) return;
+            storeSnapshot(domain, snapshot);
+            set({
+              ready: true,
+              values: mergeValues(fallback, snapshot.values),
+              items: snapshot.items,
+              groups: snapshot.groups,
+              overrides: snapshot.overrides,
+              schemes: snapshot.schemes,
+              activeSchemeId: snapshot.activeSchemeId,
+              error: ""
+            });
+          },
+          function(error) {
+            if (!alive) return;
+            set(function(prev) {
+              return {
+                ready: true,
+                values: prev.values,
+                items: prev.items,
+                groups: prev.groups,
+                overrides: prev.overrides,
+                schemes: prev.schemes,
+                activeSchemeId: prev.activeSchemeId,
+                error: String(error && error.message || error)
+              };
+            });
+          }
+        );
         return function() {
           alive = false;
         };
-      }, []);
-      function setValues(next) {
-        if (!next || typeof next !== "object") return;
-        s[1](function(prev) {
-          return Object.assign({}, prev, { values: Object.assign({}, prev.values, next) });
-        });
-      }
-      function setBody(body) {
-        if (!body) return;
-        s[1]({
-          ready: true,
-          values: Object.assign({}, fb, body.values || {}),
-          items: body.items || [],
-          groups: body.groups || [],
-          overrides: body.overrides || {},
-          error: "",
-          state: body
-        });
-      }
-      return Object.assign({}, state, { setValues, setBody });
+      }, [api, domain]);
+      return current;
+    }
+    module2.exports = {
+      useConfig,
+      readConfig,
+      writeConfig,
+      invalidateConfig,
+      subscribeConfigChange
     };
   }
 });
@@ -3143,7 +2883,7 @@ var require_config = __commonJS({
 var require_prefs = __commonJS({
   "packages/addons/mail/client/views/prefs.cjs"(exports2, module2) {
     "use strict";
-    var useConfig = require_config().useConfig;
+    var configClient = require_config_client();
     var PREFS = { "images.remote": true, "display.html": true, "read.autoSeen": true, "list.pageSize": 20, "display.mailTheme": "original" };
     function clampPageSize(value) {
       var n = Math.round(Number(value));
@@ -3151,7 +2891,7 @@ var require_prefs = __commonJS({
       return Math.min(Math.max(n, 10), 50);
     }
     function usePrefs(React, api) {
-      var cfg = useConfig(React, api, PREFS);
+      var cfg = configClient.useConfig(api, "wb-addon-mail", PREFS);
       var prefs = Object.assign({}, PREFS, cfg.values || {});
       prefs.pageSize = clampPageSize(prefs["list.pageSize"]);
       return prefs;
@@ -6024,7 +5764,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.10.1",
+    version: "0.11.0",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

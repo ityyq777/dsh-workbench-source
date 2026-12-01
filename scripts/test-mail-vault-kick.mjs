@@ -79,9 +79,9 @@ try {
   assert(Number(stats.queryDomains) >= 1, "邮件应声明订阅查询入口");
 
   // 2a. 开关默认开启；关掉后消费入口直接返回可读的跳过结果，不进入同步。
-  const cfg0 = (await host.invoke("mail.configGet", {})).result;
+  const cfg0 = (await host.invoke("wb.configCenterGet", { domain: "wb-addon-mail" })).result;
   assert(cfg0.values["autosync.onUnlock"] === true, "autosync.onUnlock 默认应为 true");
-  const off = await host.invoke("mail.configSet", { values: { "autosync.onUnlock": false } });
+  const off = await host.invoke("wb.configCenterSet", { domain: "wb-addon-mail", values: { "autosync.onUnlock": false } });
   assert(off.result.values["autosync.onUnlock"] === false, "autosync.onUnlock 应能写库为 false");
   const skipped = await host.invoke("mail.onEvent", { type: "vault.unlocked", eventId: "off-case" });
   assert(
@@ -90,7 +90,7 @@ try {
   );
   const offStatus = (await host.invoke("mail.autoSyncStatus", {})).result;
   assert(Array.isArray(offStatus.accounts) && offStatus.accounts.length === 0, "跳过时不应发起账户同步");
-  const on = await host.invoke("mail.configSet", { values: { "autosync.onUnlock": true } });
+  const on = await host.invoke("wb.configCenterSet", { domain: "wb-addon-mail", values: { "autosync.onUnlock": true } });
   assert(on.result.values["autosync.onUnlock"] === true, "configReset/configSet 应能恢复 true");
 
   // 2. 推解锁事件：没有账户时应正常返回、不打服务器，投递最终 done。

@@ -9,6 +9,7 @@
  *
  * 与其他插件保持弱耦合：本插件不 import 任何业务插件；其他插件调用本域只能走
  * 宿主的 host.invoke("message.send", args)，或用客户端 api.call 的前缀路由。
+ * 0.4.0：删除 message.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
  */
 
 import { bindClock, ensureSchema, now, rowMessage } from "./db/db.js";
@@ -16,7 +17,7 @@ import { createRequire } from "node:module";
 
 // 版本号只认 package.json：首页插件卡读的就是这里注册的 version。
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
-import { bindHostConfig, configDecl, configValues, registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl, configValues } from "./infra/config.js";
 import { pruneMessages, registerMessageActions } from "./domain/messages.js";
 import { registerEventConsumers } from "./domain/events.js";
 
@@ -68,7 +69,6 @@ export function setup(api) {
   bindHostConfig(api);
   const actionDefs = trackActions(api);
   registerMessageActions(api);
-  registerConfigActions(api);
   registerActionSchemaAction(api, actionDefs, "wb-addon-message");
   // 邮件新信提醒不再由邮件插件直调 message.send，改成订阅宿主事件队列。
   registerEventConsumers(api);

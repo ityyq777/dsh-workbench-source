@@ -54,7 +54,10 @@ function apiFor(id) {
       var targetId = id;
       var name = String(action || "");
       var dot = name.indexOf(".");
-      if (dot > 0) {
+      // 宿主元 action（wb.configCenter* / wb.dataTables 等）归属 wb-shell 域；
+      // 插件视图读配置中心必须显式改路由，否则会被当成当前插件域的 action 而 404。
+      if (name.indexOf("wb.") === 0) targetId = "wb-shell";
+      else if (dot > 0) {
         var hinted = "wb-addon-" + name.slice(0, dot);
         if (hinted !== id && registry.has(hinted)) targetId = hinted;
       }

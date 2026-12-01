@@ -45,7 +45,7 @@ function Records(props) {
   React.useEffect(
     function () {
       var active = true;
-      Promise.all([ui.call(api, "storage.configGet"), ui.call(api, "storage.capabilities")])
+      Promise.all([ui.call(api, "wb.configCenterGet", { domain: "wb-addon-storage" }), ui.call(api, "storage.capabilities")])
         .then(function (r) {
           if (!active) return;
           var v = r[0].values || {};

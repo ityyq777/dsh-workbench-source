@@ -52,7 +52,7 @@ module.exports = function (deps) {
     var timelineS = React.useState(null), timelineTask = timelineS[0], setTimelineTask = timelineS[1];
     var createS = React.useState(null), createState = createS[0], setCreateState = createS[1];
     var toastS = React.useState(""), toast = toastS[0], setToast = toastS[1];
-    var cfg = deps.configView.useConfig(api, deps.CFG_FALLBACK).values;
+    var cfg = deps.configClient.useConfig(api, "tasks", deps.CFG_FALLBACK).values;
     React.useEffect(function () { deps.injectCss(); }, []);
     React.useEffect(function () {
       var cancelled = false; setBusy(true); setError("");

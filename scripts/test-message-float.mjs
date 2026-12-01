@@ -88,6 +88,9 @@ function createDom() {
 const style = require("../packages/addons/message/client/float/style.cjs");
 const buttons = require("../packages/addons/message/client/float/button.cjs");
 const mountModule = require("../packages/addons/message/client/float/mount.cjs");
+const configClient = require("../packages/addons/lib/config-client.cjs");
+// 共享配置模块按域做了进程内 TTL 缓存；每个用例换了 fetch 替身，先作废缓存再挂载。
+const createMount = (options) => { configClient.invalidateConfig("wb-addon-message"); return mountModule.createMount(options); };
 const geo = require("../packages/addons/message/client/float/geometry.cjs");
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -171,7 +174,7 @@ async function main() {
     const action = url.split("/actions/")[1];
     calls.push({ action, body: JSON.parse(init.body) });
     const table = {
-      "message.configGet": { values: { "float.enabled": true, "float.position": "bottom-right" } },
+      "wb.configCenterGet": { values: { "float.enabled": true, "float.position": "bottom-right" } },
       "message.unreadCount": { unread: 2 },
     };
     return Promise.resolve({ json: () => Promise.resolve({ ok: true, result: table[action] || {} }) });
@@ -190,7 +193,7 @@ async function main() {
       };
     },
   };
-  const mount = mountModule.createMount({ doc, win: { addEventListener: () => {}, removeEventListener: () => {} }, fetchImpl: fakeFetch, host, notifier });
+  const mount = createMount({ doc, win: { addEventListener: () => {}, removeEventListener: () => {} }, fetchImpl: fakeFetch, host, notifier });
   mount.mount();
   // 挂载链是「配置 → 计数 → 渲染」三段微任务，等够 tick 才算落地。
   const flush = async () => {
@@ -203,7 +206,7 @@ async function main() {
   // 内联兜底：宿主浮层规则可能把直接子元素改成 pointer-events:auto。
   assert.equal(body.children[0].style.pointerEvents, "none", "浮层容器内联不吃页面点击");
   assert.equal(body.children[0].children[0].style.pointerEvents, "auto", "按钮内联收点击");
-  assert.equal(calls[0].action, "message.configGet");
+  assert.equal(calls[0].action, "wb.configCenterGet");
   assert.equal(calls[1].action, "message.unreadCount");
   assert.equal(mount.readState().count, 2, "初始未读数来自 message.unreadCount");
   assert.equal(body.children.length, 1, "无宿主浮层容器时挂到 body");
@@ -238,7 +241,7 @@ async function main() {
   const originalInfo = console.info;
   console.info = (msg) => infos.push(String(msg));
   try {
-    const legacy = mountModule.createMount({
+    const legacy = createMount({
       doc: doc2,
       win: { addEventListener: () => {}, removeEventListener: () => {} },
       fetchImpl: () => Promise.resolve({ json: () => Promise.resolve({ ok: true, result: {} }) }),
@@ -256,7 +259,7 @@ async function main() {
 
   // 6. 未读数拉取失败：不显示角标（未知不等于 0），按钮仍可用
   const { doc: doc3, body: body3 } = createDom();
-  const failing = mountModule.createMount({
+  const failing = createMount({
     doc: doc3,
     win: { addEventListener: () => {}, removeEventListener: () => {} },
     fetchImpl: () => Promise.reject(new Error("offline")),
@@ -274,7 +277,7 @@ async function main() {
     const composer = doc4.createElement("div");
     composer.getBoundingClientRect = () => ({ height: 96, top: 600, bottom: 696 });
     doc4.querySelector = (sel) => (String(sel).indexOf("composer") >= 0 || String(sel).indexOf("contenteditable") >= 0 ? composer : null);
-    const lifted = mountModule.createMount({
+    const lifted = createMount({
       doc: doc4,
       win: { addEventListener: () => {}, removeEventListener: () => {} },
       fetchImpl: () => Promise.resolve({ json: () => Promise.resolve({ ok: true, result: { values: {}, unread: 0 } }) }),
@@ -289,7 +292,7 @@ async function main() {
 
     // 找不到输入框时不抬（贴右下角）
     const { doc: doc5, body: body5 } = createDom();
-    const plain = mountModule.createMount({
+    const plain = createMount({
       doc: doc5,
       win: { addEventListener: () => {}, removeEventListener: () => {} },
       fetchImpl: () => Promise.resolve({ json: () => Promise.resolve({ ok: true, result: { values: {}, unread: 0 } }) }),
@@ -337,16 +340,16 @@ async function main() {
       "float.idleSeconds": 0,
       "float.edgeSnap": true,
     };
-    const mountCustom = mountModule.createMount({
+    const mountCustom = createMount({
       doc,
       win: { addEventListener: () => {}, removeEventListener: () => {} },
       fetchImpl: (url, init) => {
         const action = url.split("/actions/")[1];
-        if (action === "message.configSet") sets.push(JSON.parse(init.body).values);
+        if (action === "wb.configCenterSet") sets.push(JSON.parse(init.body).values);
         const table = {
-          "message.configGet": { values },
+          "wb.configCenterGet": { values },
           "message.unreadCount": { unread: 0 },
-          "message.configSet": { changed: ["float.customPos"], values },
+          "wb.configCenterSet": { changed: ["float.customPos"], values },
         };
         return Promise.resolve({ json: () => Promise.resolve({ ok: true, result: table[action] || {} }) });
       },
@@ -362,14 +365,14 @@ async function main() {
 
     // 位移小于 5px 仍算点击：不写配置、照常跳转
     const created = [];
-    const clickMount = mountModule.createMount({
+    const clickMount = createMount({
       doc,
       win: { addEventListener: () => {}, removeEventListener: () => {} },
       fetchImpl: (url, init) => {
         const action = url.split("/actions/")[1];
-        if (action === "message.configSet") sets.push(JSON.parse(init.body).values);
+        if (action === "wb.configCenterSet") sets.push(JSON.parse(init.body).values);
         return Promise.resolve({
-          json: () => Promise.resolve({ ok: true, result: action === "message.configGet" ? { values } : { unread: 0 } }),
+          json: () => Promise.resolve({ ok: true, result: action === "wb.configCenterGet" ? { values } : { unread: 0 } }),
         });
       },
       host: { navigateAddon: (id, view) => { created.push(view); return true; } },
@@ -389,14 +392,14 @@ async function main() {
 
     // 真拖拽：松手写归一化中心，且点击被吃掉
     const created2 = [];
-    const dragMount = mountModule.createMount({
+    const dragMount = createMount({
       doc,
       win: { addEventListener: () => {}, removeEventListener: () => {} },
       fetchImpl: (url, init) => {
         const action = url.split("/actions/")[1];
-        if (action === "message.configSet") sets.push(JSON.parse(init.body).values);
+        if (action === "wb.configCenterSet") sets.push(JSON.parse(init.body).values);
         return Promise.resolve({
-          json: () => Promise.resolve({ ok: true, result: action === "message.configGet" ? { values } : { unread: 0 } }),
+          json: () => Promise.resolve({ ok: true, result: action === "wb.configCenterGet" ? { values } : { unread: 0 } }),
         });
       },
       host: { navigateAddon: () => { created2.push(1); return true; } },
@@ -430,7 +433,7 @@ async function main() {
       "float.edgeSnap": true,
     };
     let handler = null;
-    const idleMount = mountModule.createMount({
+    const idleMount = createMount({
       doc,
       win: { addEventListener: () => {}, removeEventListener: () => {} },
       fetchImpl: () => Promise.resolve({ json: () => Promise.resolve({ ok: true, result: { values, unread: 0 } }) }),
@@ -474,7 +477,7 @@ async function main() {
       "float.idleSeconds": 1,
       "float.edgeSnap": true,
     };
-    const edgeMount = mountModule.createMount({
+    const edgeMount = createMount({
       doc,
       win: { addEventListener: () => {}, removeEventListener: () => {} },
       fetchImpl: () => Promise.resolve({ json: () => Promise.resolve({ ok: true, result: { values, unread: 0 } }) }),

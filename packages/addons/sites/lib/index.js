@@ -6,6 +6,7 @@
  *         只保留 sites.vaultGroups 查询关联的凭据分组；账号、登录名与凭据统一放在保险箱。
  * 1.12.2：账号弹窗的口令/确认口令改用共享明文切换控件（lib/secret-field.cjs），与保险箱同一套小眼睛。
  * 1.12.1：站点标签筛选列表体改用共享 filter-checklist。
+ * 1.15.0：删除 sites.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
  */
 
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -20,7 +21,7 @@ import { registerSiteTreeActions } from "./tree/tree.js";
 import { registerOverviewAction } from "./stats/overview.js";
 import { registerSiteActions } from "./domain/sites.js";
 import { registerVaultGroupActions } from "./domain/vault-groups.js";
-import { bindHostConfig, configDecl, registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl } from "./infra/config.js";
 import { bindVault, registerSiteSubject } from "./infra/vault-link.js";
 
 export const inject = ["workbench"];
@@ -83,7 +84,6 @@ export function setup(api) {
   registerOverviewAction(api);
   registerSiteActions(api);
   registerVaultGroupActions(api);
-  registerConfigActions(api);
   registerActionSchemaAction(api, actionDefs, "wb-addon-sites");
   if (typeof api.registerSearchProvider === "function") {
     api.registerSearchProvider({

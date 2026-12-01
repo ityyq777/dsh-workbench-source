@@ -317,7 +317,7 @@ async function mountStats(sections, count = 100, lang = "zh", itemTypes = []) {
     subscribe(fn) { statsSub = fn; return () => {}; },
     call(action, params) {
       calls.push({ action, params });
-      if (action === "tags.configGet") return Promise.resolve({ result: { values: { "stats.top": 5, "stats.sections": sections } } });
+      if (action === "wb.configCenterGet") return Promise.resolve({ result: { values: { "stats.top": 5, "stats.sections": sections } } });
       return Promise.resolve({ result: {
         totals: { tags: count, mappings: count }, rates: {}, breakdowns: { itemTypes },
         rankings: { topTags: Array.from({ length: count }, (_, i) => ({ id: "t" + i, name: "标签" + i, count: count - i })) },

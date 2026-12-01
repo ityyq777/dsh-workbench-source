@@ -12,6 +12,7 @@
  * 通过 setup 的 api.config 读生效值并订阅变更，不再自建配置表、也不参与同步与备份。
  *
  * 与其他插件弱耦合：不 import 任何业务插件；agent 通过 danmaku.* action 操作弹幕库。
+ * 0.4.0：删除 danmaku.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
  */
 
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -23,7 +24,7 @@ import { DOMAIN, bindHostConfig, configDecl, loadConfig } from "./config.js";
 import { createPlayer } from "./player.js";
 import { createSupervisor } from "./desktop/supervisor.js";
 import { registerManageActions } from "./actions/manage.js";
-import { registerConfigActions } from "./actions/config.js";
+import { registerOverlayActions } from "./actions/config.js";
 import { registerSchemaAction, trackActions } from "./actions/schema.js";
 
 export const inject = ["workbench"];
@@ -78,7 +79,7 @@ export function setup(api) {
   const deps = { db: api.db, player, desktop, log, changed };
   const actionDefs = trackActions(api);
   registerManageActions(api, deps);
-  registerConfigActions(api, deps);
+  registerOverlayActions(api, deps);
   registerSchemaAction(api, actionDefs, DOMAIN);
 
   // 按当前配置启动调度器；桌面层只在 surface 需要时起步，失败也不影响界面层。

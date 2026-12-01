@@ -43,7 +43,7 @@ const charts = {makeCharts: () => new Proxy({colors: [], pct: String}, {get: (o,
 const mod = {exports: {}};
 const stubs = {
   react: fakeReact,
-  './config.cjs': config,
+  '../../../lib/config-client.cjs': config,
   '../stats/charts.cjs': charts,
   '../stats/today.cjs': Today,
   '../stats/heatmap.cjs': 'Heatmap',

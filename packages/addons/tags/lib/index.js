@@ -2,6 +2,7 @@
  * 标签业务插件（DSH 原生插件）。
  * 所有业务逻辑都在本地 SQLite 完成；云端只负责备份。
  * 1.7.2：统计页自定义日期范围改用共享 DatePicker（lib/date-picker.cjs），删除插件内复制的区间控件。
+ * 1.9.0：删除 tags.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
  */
 
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -13,7 +14,7 @@ import { exportTagsData, importTagsData } from "./infra/backup.js";
 import { tagSync } from "./infra/sync.js";
 import { registerTagActions } from "./domain/tags.js";
 import { ensureSourceSchema, registerSourceActions } from "./domain/sources.js";
-import { bindHostConfig, configDecl, registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl } from "./infra/config.js";
 
 export const inject = ["workbench"];
 
@@ -68,7 +69,6 @@ export function setup(api) {
   const actionDefs = trackActions(api);
   registerTagActions(api);
   registerSourceActions(api);
-  registerConfigActions(api);
   registerActionSchemaAction(api, actionDefs, "wb-addon-tags");
   if (typeof api.registerSearchProvider === "function") {
     api.registerSearchProvider({

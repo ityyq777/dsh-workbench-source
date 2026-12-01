@@ -84,7 +84,7 @@ const FIXTURES = {
     ], total: 3 },
   },
   mail: {
-    "mail.configGet": { values: {} },
+    "wb.configCenterGet": { values: {} },
     "mail.accountList": { items: [{ id: "a1", name: "工作邮箱", address: "me@example.com", email: "me@example.com" }] },
     "mail.mailboxList": { items: [
       { name: "INBOX", label: "收件箱", total: 3, unread: 1 },
@@ -109,7 +109,7 @@ const FIXTURES = {
       { id: "i3", name: "Type-C 数据线", stock: "3", unit: "根", tags: [], createTime: "2026-11-10" },
     ] },
     "storage.capabilities": { kinds: ["item", "tag"] },
-    "storage.configGet": { values: {} },
+    "wb.configCenterGet": { values: {} },
   },
   calendar: {
     "calendar.list": { items: [{ id: "e1", title: "周会", startAt: 1795300000000, endAt: 1795303600000, allDay: false, location: "会议室 A" }, { id: "e2", title: "体检", startAt: 1795386400000, endAt: 1795386400000, allDay: true }] },

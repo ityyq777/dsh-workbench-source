@@ -196,11 +196,8 @@ const ITEM_BY_ID = new Map(ITEMS.map((item) => [item.id, item]));
 
 // ── 宿主统一配置中心 ───────────────────────────────────────────────────────
 
-/** 兼容层转调宿主时使用的域 id；bindHostConfig 会按 api.addon.id 校正。 */
-let hostDomain = DOMAIN;
 /** 模块级宿主句柄：setup 里由 bindHostConfig 注入。 */
 let hostConfig = null;
-let hostCall = null;
 let unsubscribe = null;
 /** 生效值缓存：null 表示需要重新读一次（首次读取或宿主通知变更后）。 */
 let cache = null;
@@ -264,8 +261,6 @@ export function bindHostConfig(api, onChange) {
   }
   unsubscribe = null;
   hostConfig = api && api.config && typeof api.config.values === "function" ? api.config : null;
-  hostCall = api && typeof api.call === "function" ? (action, args) => api.call(action, args) : null;
-  hostDomain = api && api.addon && api.addon.id ? String(api.addon.id) : DOMAIN;
   cache = null;
   if (hostConfig && typeof hostConfig.onChange === "function") {
     unsubscribe = hostConfig.onChange((change) => {
@@ -294,21 +289,6 @@ export function bindHostConfig(api, onChange) {
     if (unsubscribe === own) unsubscribe = null;
     cache = null;
   };
-}
-
-/** 兼容层转调宿主时用的域 id（与 registerDomain 的 id 一致）。 */
-export function configDomainId() {
-  return hostDomain;
-}
-
-/** 兼容层专用：带上本域 id 转调宿主 wb.configCenter*，只回传 result（剥掉 api.call 的外壳）。 */
-export async function callConfigCenter(action, args) {
-  if (typeof hostCall !== "function") {
-    throw new Error("宿主配置中心不可用（setup 未注入 api.call）：" + action);
-  }
-  const payload = Object.assign({ domain: hostDomain }, args || {});
-  const response = await hostCall(action, payload);
-  return response && response.result !== undefined ? response.result : response;
 }
 
 function coerce(item, raw) {

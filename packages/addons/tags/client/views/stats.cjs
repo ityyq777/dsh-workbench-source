@@ -2,7 +2,8 @@
 var React = require("react");
 var h = React.createElement;
 var charts = require("../stats/charts.cjs");
-var configView = require("./config.cjs");
+// 配置走宿主配置中心共享模块，插件不再保留自己的配置视图。
+var configClient = require("../../../lib/config-client.cjs");
 var TopTags = require("../stats/top-tags.cjs").TopTags;
 
 var COPY = {
@@ -56,7 +57,7 @@ var CFG_FALLBACK = { "stats.range": "30d", "stats.top": 10, "stats.showKpi": tru
 
 function TagsStatsView(props) {
   var lang = props.lang === "en" ? "en" : "zh";
-  var cfg = configView.useConfig(props.api, CFG_FALLBACK);
+  var cfg = configClient.useConfig(props.api, "tags", CFG_FALLBACK);
   if (!cfg.ready) {
     return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: .6 } }, lang === "en" ? "Loading…" : "载入中…");
   }

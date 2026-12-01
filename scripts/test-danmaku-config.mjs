@@ -127,55 +127,21 @@ assert(
 );
 configMod.bindHostConfig(api);
 
-// ── 5. 兼容 action：async、转调宿主 wb.configCenter* 并解包 result ──
-const compat = [
+// ── 5. 兼容 action 已彻底移除；界面层仍在用的 action 保留 ──
+const removed = [
   "danmaku.configGet",
   "danmaku.configSet",
   "danmaku.configReset",
+  "danmaku.configOptions",
   "danmaku.configSchemeCreate",
   "danmaku.configSchemeRename",
   "danmaku.configSchemeDelete",
   "danmaku.configSchemeActivate",
 ];
-assert(compat.every((name) => defs[name] && typeof defs[name].execute === "function"), "兼容 action 齐全");
-assert(compat.every((name) => defs[name].execute.constructor.name === "AsyncFunction"), "配置 action 已改为 async");
-assert(compat.every((name) => /已由宿主配置中心接管/.test(defs[name].description)), "兼容 action 标注已由宿主中心接管");
-
-const got = await defs["danmaku.configGet"].execute({});
-assert(got.domain === DOMAIN && got.values.intervalMs === 900, "configGet 读到宿主值");
-assert(got.declared && got.declared.items.length === 12, "configGet 带宿主声明");
-assert(Array.isArray(got.items) && got.items.length === 12 && Array.isArray(got.groups), "configGet 保留旧形状 items/groups");
-
-const saved = await defs["danmaku.configSet"].execute({ values: { lanes: 6 } });
-assert(saved.changed.join(",") === "lanes" && saved.values.lanes === 6, "configSet 落到宿主方案");
-
-const reset = await defs["danmaku.configReset"].execute({ ids: ["lanes"] });
-assert(reset.values.lanes === 7, "configReset 按 keys 回默认");
-
-const created = await defs["danmaku.configSchemeCreate"].execute({ name: "安静模式", from: "default" });
-assert(created.state.scheme && created.state.scheme.name === "安静模式", "建方案并启用");
-assert(created.state.values.intervalMs === 1400, "from=default 从声明默认值开始");
-const schemeId = created.state.scheme.id;
-
-const renamed = await defs["danmaku.configSchemeRename"].execute({ id: schemeId, name: "静音模式" });
-assert(renamed.state.scheme.name === "静音模式", "方案改名");
-const back = await defs["danmaku.configSchemeActivate"].execute({ id: "" });
-assert(back.id === null, "id 传空 → 回到默认");
-const removed = await defs["danmaku.configSchemeDelete"].execute({ id: schemeId });
-assert(removed.state.schemes.every((scheme) => scheme.id !== schemeId), "方案删除");
-assert(removed.state.schemes.length === 1 && removed.state.schemes[0].name === "本机配置", "设置过的域留下兜底的「本机配置」");
-assert(removed.state.activeSchemeId === null, "删掉当前方案后回到默认");
-
-// 没有宿主连接时给明确错误，而不是静默返回假数据。
-configMod.bindHostConfig({ addon: { id: DOMAIN } });
-let noHost = null;
-try {
-  await defs["danmaku.configGet"].execute({});
-} catch (error) {
-  noHost = error;
+assert(removed.every((name) => !defs[name]), "旧配置兼容 action 应全部下线");
+for (const name of ["danmaku.theme", "danmaku.desktop", "danmaku.status"]) {
+  assert(defs[name] && typeof defs[name].execute === "function", "界面层 action 应保留：" + name);
 }
-assert(noHost && /宿主配置中心不可用/.test(noHost.message), "未注入 api.call 时报错：" + (noHost && noHost.message));
-configMod.bindHostConfig(api);
 
 // ── 6. dispose 退订：之后宿主再改配置不再有事件 ──
 disposeFn();

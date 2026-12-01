@@ -1,11 +1,11 @@
 /**
- * 邮件配置：宿主配置中心声明、读取缓存与兼容 action。
+ * 邮件配置：宿主配置中心声明与读取缓存（插件侧兼容 action 已下线）。
  *
  * 配置所有权已交给宿主的统一配置中心（host_config_scheme）：
  * - configDecl() 必须是一份能通过宿主校验的声明（group 存在、uiType/valueType 匹配、
  *   select 有 options、slider 是数字且 default 在范围内）；
  * - 读取走 setup 注入的 api.config（bindHostConfig），首次读缓存、宿主 onChange 后失效；
- * - 7 个 mail.config* 只剩兼容层，内部转调 wb.configCenter* 并原样返回宿主回执。
+ * - 7 个 mail.config* 兼容 action 已删除，读写统一由宿主 wb.configCenter* 提供。
  * 旧方案表 mail_config_scheme 已删除，这些用例不再建表。
  */
 import test from 'node:test';
@@ -18,9 +18,9 @@ import {
   configValues,
   loadConfig,
   onConfigChange,
-  registerConfigActions,
   unbindHostConfig,
 } from '../lib/infra/config.js';
+import * as configModule from '../lib/infra/config.js';
 
 const DEFAULTS = {
   'images.remote': true,
@@ -194,77 +194,7 @@ test('当前方案从宿主句柄读，解绑后退订并回默认值', () => {
   assert.equal(configValues()['autosync.intervalSec'], 300, '解绑后回默认值');
 });
 
-test('兼容 action 转调宿主 wb.configCenter* 并原样返回回执', async () => {
-  const calls = [];
-  const snapshot = {
-    domain: DOMAIN,
-    declared: configDecl(),
-    values: Object.assign({}, DEFAULTS, { 'images.remote': false }),
-    defaults: DEFAULTS,
-    overrides: { 'images.remote': false },
-    activeSchemeId: null,
-    schemes: [],
-  };
-  const actions = new Map();
-  const api = {
-    action: (name, def) => actions.set(name, def),
-    config: { values: () => ({}), scheme: () => null, onChange: () => () => {} },
-    call: (name, args) => {
-      calls.push({ name: name, args: args });
-      // 宿主 invoke 的外壳是 { result, text, domainId }。
-      return Promise.resolve({ result: snapshot, text: 'ok', domainId: 'wb-addon-mail' });
-    },
-  };
-  bindHostConfig(api);
-  try {
-    registerConfigActions(api);
-    assert.deepEqual([...actions.keys()].sort(), [
-      'mail.configGet',
-      'mail.configReset',
-      'mail.configSchemeActivate',
-      'mail.configSchemeCreate',
-      'mail.configSchemeDelete',
-      'mail.configSchemeRename',
-      'mail.configSet',
-    ].sort());
-    for (const def of actions.values()) assert.match(def.description, /已由宿主配置中心接管，保留一个版本/);
-
-    const got = await actions.get('mail.configGet').execute();
-    assert.equal(got, snapshot, '必须原样返回宿主回执的 result');
-    assert.deepEqual(calls[0], { name: 'wb.configCenterGet', args: { domain: DOMAIN } });
-    assert.match(actions.get('mail.configGet').render(got), /邮件配置 11 项/);
-
-    await actions.get('mail.configSet').execute({ values: { 'images.remote': false } });
-    assert.deepEqual(calls[1], { name: 'wb.configCenterSet', args: { domain: DOMAIN, values: { 'images.remote': false } } });
-    await actions.get('mail.configSet').execute({});
-    assert.deepEqual(calls[2].args, { domain: DOMAIN, values: {} }, '缺 values 时按空对象转调');
-
-    await actions.get('mail.configReset').execute({});
-    assert.deepEqual(calls[3], { name: 'wb.configCenterReset', args: { domain: DOMAIN } });
-    await actions.get('mail.configReset').execute({ ids: ['images.remote'] });
-    assert.deepEqual(calls[4].args, { domain: DOMAIN, keys: ['images.remote'] });
-
-    await actions.get('mail.configSchemeCreate').execute({ name: '工作时间' });
-    assert.deepEqual(calls[5], { name: 'wb.configCenterSchemeCreate', args: { domain: DOMAIN, name: '工作时间', from: 'current' } });
-    await actions.get('mail.configSchemeCreate').execute({ name: '空方案', from: 'default' });
-    assert.equal(calls[6].args.from, 'default');
-
-    await actions.get('mail.configSchemeRename').execute({ id: 'cs_1', name: '夜间' });
-    assert.deepEqual(calls[7], { name: 'wb.configCenterSchemeRename', args: { domain: DOMAIN, id: 'cs_1', name: '夜间' } });
-    await actions.get('mail.configSchemeDelete').execute({ id: 'cs_1' });
-    assert.deepEqual(calls[8], { name: 'wb.configCenterSchemeDelete', args: { domain: DOMAIN, id: 'cs_1' } });
-    await actions.get('mail.configSchemeActivate').execute({ id: 'cs_1' });
-    assert.deepEqual(calls[9], { name: 'wb.configCenterSchemeActivate', args: { domain: DOMAIN, id: 'cs_1' } });
-    await actions.get('mail.configSchemeActivate').execute({ id: '' });
-    assert.deepEqual(calls[10].args, { domain: DOMAIN, id: null }, '空 id 表示回默认方案');
-  } finally {
-    unbindHostConfig();
-  }
-});
-
-test('没接宿主时兼容 action 明确报错，不静默返回空值', () => {
-  unbindHostConfig();
-  const actions = new Map();
-  registerConfigActions({ action: (name, def) => actions.set(name, def) });
-  assert.throws(() => actions.get('mail.configGet').execute(), /宿主配置中心未就绪/);
+test('兼容配置 action 已彻底下线', () => {
+  assert.equal(typeof configModule.registerConfigActions, 'undefined', '不应再导出 registerConfigActions');
+  assert.equal(typeof configModule.configDomainId, 'undefined', '不应再导出 configDomainId');
 });

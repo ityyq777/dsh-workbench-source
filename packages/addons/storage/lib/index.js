@@ -1,6 +1,7 @@
 /**
  * 储物业务插件：标签筛选列表体改用共享 filter-checklist（1.5.4）；
  * 搜索命中字段（名称/品牌/位置/备注）用共享 highlight 高亮（1.5.5）。
+ * 1.7.0：删除 storage.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
 import { createRequire } from "node:module";
@@ -9,9 +10,8 @@ import { createRequire } from "node:module";
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { ensureStorageTagSource } from "./domain/tags.js";
 import { registerStorageActions } from "./domain/storage.js";
-// 配置声明与兼容 action：storage.configGet / configSet / configReset 等仍注册但已标 deprecated（保留一个版本），
-// 实现转调宿主 wb.configCenter*，见 infra/config.js。
-import { bindHostConfig, configDecl, registerConfigActions } from "./infra/config.js";
+// 配置声明由宿主统一配置中心登记；插件不再注册 storage.config* 兼容 action，读写只走 wb.configCenter*。
+import { bindHostConfig, configDecl } from "./infra/config.js";
 import { exportStorageData, importStorageData } from "./infra/backup.js";
 export const inject = ["workbench"];
 // 配置方案归宿主配置中心（host_config_scheme），本域只同步物品行。
@@ -53,14 +53,13 @@ function registerActionSchemaAction(api, defs, domain) {
 
 export function setup(api) {
   bindClock(typeof api.now === "function" ? api.now : null);
-  // 先绑宿主配置中心：registerConfigActions 要用它的域 id，读值也走它的缓存。
+  // 先绑宿主配置中心：后面的业务 action 与读取都走它的缓存。
   bindHostConfig(api);
   ensureSchema(api.db);
   // 标签来源登记：标签域（tags ≥ 1.7.1）要求 item_type 先注册才能写 tag_mapping。
   ensureStorageTagSource(api.db, api.log);
   const actionDefs = trackActions(api);
   registerStorageActions(api);
-  registerConfigActions(api);
   registerActionSchemaAction(api, actionDefs, "wb-addon-storage");
   api.log("storage domain ready");
 }

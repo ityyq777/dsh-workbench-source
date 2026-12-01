@@ -295,13 +295,13 @@ try {
   assert(afterAdd.result.items.every((it) => it.tags.length === 2 && it.tags.some((x) => x.id === String(cTagA.result.id))), "addTagIds 未保留原有标签：" + JSON.stringify(afterAdd.result.items.map((it) => it.tags.map((x) => x.id))));
 
   // ── 4.4 标签写入校验：未知名字按开关自动创建或报错并列出可用标签 ──
-  await call("tasks.configReset", {}); // 回到默认：form.autoCreateTags=true
+  await call("wb.configCenterReset", { domain: "wb-addon-tasks" }); // 回到默认：form.autoCreateTags=true
   const autoTag = await call("tasks.create", { tableId: fixtureTableId, title: "标签校验-自动建", tags: ["自动建标签X"] });
   const allTags = await call("tags.list", {});
   const tagNamesNow = (allTags.result.records || []).map((x) => x.name);
   assert(tagNamesNow.includes("自动建标签X"), "默认配置下未知标签名未自动创建：" + JSON.stringify(tagNamesNow));
 
-  await call("tasks.configSet", { values: { "form.autoCreateTags": false } });
+  await call("wb.configCenterSet", { domain: "wb-addon-tasks", values: { "form.autoCreateTags": false } });
   let tvNameErr = null;
   try {
     await call("tasks.create", { tableId: fixtureTableId, title: "标签校验-应失败", tags: ["不存在标签Y"] });
@@ -345,7 +345,7 @@ try {
   assert(tvDryErr && /标签不存在/.test(tvDryErr.message), "bulkUpdate dryRun 跳过了标签校验");
 
   // 关掉开关后重新打开，未知名字恢复自动创建
-  await call("tasks.configReset", { ids: ["form.autoCreateTags"] });
+  await call("wb.configCenterReset", { domain: "wb-addon-tasks", keys: ["form.autoCreateTags"] });
   await call("tasks.create", { tableId: fixtureTableId, title: "标签校验-恢复自动", tags: ["恢复后标签R"] });
   const tagsAfterReset = (await call("tags.list", {})).result.records.map((x) => x.name);
   assert(tagsAfterReset.includes("恢复后标签R"), "重置开关后未知标签名未恢复自动创建");

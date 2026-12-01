@@ -345,23 +345,8 @@ assert(typeof configListener === "function", "已订阅宿主变更");
 configListener({});
 assert(configValues()["list.pageSize"] === 24, "宿主变更后缓存失效");
 
-// 旧配置 action 保留为兼容层：async 且转调 wb.configCenter*（domain 用注册域 id）
-const hostCalls = [];
+// 旧配置兼容 action 已彻底下线：注册表里不再有 sites.config* 旧名字。
 for (const name of [
-  "wb.configCenterGet",
-  "wb.configCenterSet",
-  "wb.configCenterReset",
-  "wb.configCenterSchemeCreate",
-  "wb.configCenterSchemeRename",
-  "wb.configCenterSchemeDelete",
-  "wb.configCenterSchemeActivate",
-]) {
-  defs[name] = {
-    input: { type: "object", properties: {} },
-    execute: function (args) { hostCalls.push({ name: name, args: args }); return { domain: "wb-addon-sites", scheme: { id: "s1", name: "方案一" } }; },
-  };
-}
-const legacyActions = [
   "sites.configGet",
   "sites.configSet",
   "sites.configReset",
@@ -370,29 +355,9 @@ const legacyActions = [
   "sites.configSchemeDelete",
   "sites.configSchemeActivate",
   "sites.configOptions",
-];
-for (const name of legacyActions) {
-  assert(defs[name], "兼容 action 存在：" + name);
-  assert(typeof defs[name].execute === "function", "兼容 action 可执行：" + name);
-  assert(defs[name].description.indexOf("已由宿主") >= 0 && defs[name].description.indexOf("保留一个版本") >= 0, "兼容 action 标废弃：" + name);
+]) {
+  assert(!defs[name], "旧配置兼容 action 应已删除：" + name);
 }
-assert(defs["sites.configGet"].execute.constructor.name === "AsyncFunction", "configGet 返回 async");
-let got = await defs["sites.configGet"].execute({});
-assert(got.domain === "wb-addon-sites" && hostCalls[0].name === "wb.configCenterGet" && hostCalls[0].args.domain === "wb-addon-sites", "configGet 转调宿主：" + JSON.stringify(hostCalls[0]));
-await defs["sites.configSet"].execute({ values: { "list.pageSize": 24 } });
-assert(hostCalls[1].name === "wb.configCenterSet" && hostCalls[1].args.domain === "wb-addon-sites" && hostCalls[1].args.values["list.pageSize"] === 24, "configSet 转调宿主：" + JSON.stringify(hostCalls[1]));
-await defs["sites.configReset"].execute({ ids: ["list.pageSize"] });
-assert(hostCalls[2].name === "wb.configCenterReset" && hostCalls[2].args.keys[0] === "list.pageSize" && hostCalls[2].args.domain === "wb-addon-sites", "configReset 把 ids 翻译成 keys：" + JSON.stringify(hostCalls[2]));
-await defs["sites.configSchemeCreate"].execute({ name: "方案二", from: "default" });
-assert(hostCalls[3].name === "wb.configCenterSchemeCreate" && hostCalls[3].args.from === "default" && hostCalls[3].args.name === "方案二", "configSchemeCreate 转调宿主：" + JSON.stringify(hostCalls[3]));
-await defs["sites.configSchemeRename"].execute({ id: "s2", name: "改名" });
-assert(hostCalls[4].name === "wb.configCenterSchemeRename" && hostCalls[4].args.id === "s2" && hostCalls[4].args.name === "改名", "configSchemeRename 转调宿主");
-await defs["sites.configSchemeDelete"].execute({ id: "s2" });
-assert(hostCalls[5].name === "wb.configCenterSchemeDelete" && hostCalls[5].args.id === "s2", "configSchemeDelete 转调宿主");
-await defs["sites.configSchemeActivate"].execute({});
-assert(hostCalls[6].name === "wb.configCenterSchemeActivate" && hostCalls[6].args.id === null, "configSchemeActivate 空 id 表示默认方案");
-await defs["sites.configOptions"].execute({});
-assert(hostCalls[7].name === "wb.configCenterGet" && hostCalls[7].args.domain === "wb-addon-sites", "configOptions 转调宿主");
 
 console.log("SITES TEST PASS", { events: events.length, logs: logs.length, tables: db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().length });
 db.close();

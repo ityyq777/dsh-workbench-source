@@ -15,7 +15,8 @@ var staged = require("../../lib/staged-dialog.cjs");
   var React = require("react");
   var h = React.createElement;
   var statsView = require("./views/stats.cjs");
-  var configView = require("./views/config.cjs");
+  // 配置统一从宿主配置中心读取，不再有插件自带的配置视图。
+  var configClient = require("../../lib/config-client.cjs");
 
   // 图标定义收在 ui/icons.cjs：标签页图标与客户端共用同一份映射。
   var icons = require("./ui/icons.cjs"), Icon = icons.Icon, tabIcon = icons.tabIcon;
@@ -474,7 +475,7 @@ var staged = require("../../lib/staged-dialog.cjs");
 
   function SitesView(props) {
     var lang = props.lang === "en" ? "en" : "zh";
-    var cfg = configView.useConfig(props.api, CFG_FALLBACK);
+    var cfg = configClient.useConfig(props.api, "sites", CFG_FALLBACK);
     if (!cfg.ready) {
       return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: .6 } }, lang === "en" ? "Loading…" : "载入中…");
     }

@@ -308,32 +308,14 @@ const tagTables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'"
 assert(tagTables.indexOf("tag_config_scheme") === -1, "不再创建 tag_config_scheme");
 assert(tagTables.indexOf("tag") >= 0 && tagTables.indexOf("tag_mapping") >= 0, "标签/映射表仍在");
 
-// 兼容 action：仍然 8 个、改成 async、转调宿主同名能力并解包 result。
-const compatActions = [
+// 兼容 action 已彻底下线：注册表里不再有 tags.config* 旧名字。
+const removedConfigActions = [
   "tags.configGet", "tags.configSet", "tags.configReset", "tags.configOptions",
   "tags.configSchemeCreate", "tags.configSchemeRename", "tags.configSchemeDelete", "tags.configSchemeActivate",
 ];
-assert(compatActions.every(function (n) { return defs[n] && typeof defs[n].execute === "function"; }), "兼容 action 齐全");
-assert(defs["tags.configGet"].execute.constructor.name === "AsyncFunction", "配置 action 已改为 async");
-assert(/已由宿主配置中心接管/.test(defs["tags.configGet"].description), "兼容 action 标注已由宿主接管");
-hostCalls.length = 0;
-const got = await defs["tags.configGet"].execute({});
-assert(hostCalls[0].action === "wb.configCenterGet" && hostCalls[0].args.domain === "wb-addon-tags", "configGet 转调 wb.configCenterGet");
-assert(got && got.echo === "wb.configCenterGet" && got.result === undefined, "宿主 {result} 包装已解包");
-hostCalls.length = 0;
-await defs["tags.configSet"].execute({ values: { "list.pageSize": 24 } });
-assert(hostCalls[0].action === "wb.configCenterSet" && hostCalls[0].args.values["list.pageSize"] === 24, "configSet 转发 values");
-assert(defs["tags.configReset"].input.properties.ids, "旧入参 ids 保持不变");
-hostCalls.length = 0;
-await defs["tags.configReset"].execute({ ids: ["stats.top"] });
-assert(hostCalls[0].args.keys.length === 1 && hostCalls[0].args.keys[0] === "stats.top", "configReset 把 ids 转成 keys");
-hostCalls.length = 0;
-await defs["tags.configSchemeActivate"].execute({ id: "" });
-assert(hostCalls[0].args.id === null, "空 id 表示回到声明默认值");
-hostCalls.length = 0;
-await defs["tags.configSchemeCreate"].execute({ name: "夜间", from: "current" });
-assert(hostCalls[0].action === "wb.configCenterSchemeCreate" && hostCalls[0].args.name === "夜间", "新建方案转发 name/from");
-assert(defs["tags.configOptions"].render({ declared: { items: [] }, values: {} }).indexOf("可配置项") >= 0, "configOptions 渲染兼容");
+for (const name of removedConfigActions) {
+  assert(!defs[name], "旧配置兼容 action 应已删除：" + name);
+}
 
 // 7) 宿主声明与备份/同步：都不再出现旧配置表。
 const seenDefs = [];
@@ -357,13 +339,6 @@ const legacyImp = backupMod.importTagsData(
 assert(legacyImp.ok && legacyImp.imported === 0, "旧备份里的 configSchemes 被忽略");
 const afterImport = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(function (x) { return x.name; });
 assert(afterImport.indexOf("tag_config_scheme") === -1, "备份导入不再创建旧配置表");
-
-// 没有宿主连接时给明确错误，而不是静默返回假数据。
-mod.setup({ ...api, call: undefined });
-let noHost = null;
-try { await defs["tags.configGet"].execute({}); } catch (e) { noHost = e; }
-assert(noHost && /宿主配置中心不可用/.test(noHost.message), "未注入 api.call 时报错");
-mod.setup(api);
 
 console.log("TAGS TEST PASS", { events: events.length, tables: tables.length });
 db.close();

@@ -41,7 +41,7 @@ const api = {
 setup(api);
 const call = (name, args = {}) => defs[name].execute(args, { origin: "ui" });
 const count = (table) => Number(db.prepare("SELECT COUNT(*) n FROM " + table).get().n);
-assert.equal(Object.keys(defs).length, 19);
+assert.equal(Object.keys(defs).length, 11, "删掉 8 个兼容 action 后剩 11 个业务 action");
 assert.equal(call("storage.capabilities").tags, false);
 assert.throws(() => call("storage.create", { name: " " }), /名称/);
 assert.throws(() => call("storage.create", { name: "x", stock: 1 }), /字符串/);
@@ -129,13 +129,14 @@ for (const item of decl.items) {
 // 插件不再自建旧配置表；宿主配置表由配置中心创建。
 assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE name='storage_config_scheme'").get(), undefined, "插件不再自建 storage_config_scheme");
 assert.ok(db.prepare("SELECT name FROM sqlite_master WHERE name='host_config_scheme'").get(), "方案存在宿主表");
-// 读值走宿主：api.config.values() 里没有覆盖项时等于声明默认值。
-const state = await call("storage.configGet");
+// 读值走宿主：直接调 wb.configCenter*，插件侧不再保留 storage.config* 兼容 action。
+const hostCall = async (name, args = {}) => (await api.call(name, Object.assign({ domain: HOST_DOMAIN }, args))).result;
+let state = await hostCall("wb.configCenterGet");
 assert.equal(state.domain, HOST_DOMAIN);
 assert.equal(state.declared.items.length, 8);
 assert.equal(state.values["ui.bodyMode"], "markdown");
 assert.equal(state.overrides["ui.bodyMode"], undefined);
-await call("storage.configSet", {
+await hostCall("wb.configCenterSet", {
   values: {
     "list.pageSize": 24,
     "list.sortColumn": "name",
@@ -147,23 +148,19 @@ await call("storage.configSet", {
     "ui.bodyMode": "text",
   },
 });
-// 宿主写入后监听器已清缓存，业务读值立刻生效（不再读写插件自己的表）。
 assert.equal(call("storage.list").size, 24);
-assert.equal((await call("storage.configGet")).values["ui.bodyMode"], "text");
-await assert.rejects(() => call("storage.configSet", { values: { "ui.bodyMode": "html" } }), /非法/);
-await assert.rejects(() => call("storage.configSet", { values: { "list.pageSize": 16, unknown: true } }), /未知/);
-assert.equal((await call("storage.configGet")).values["list.pageSize"], 24);
-await call("storage.configReset");
-assert.equal((await call("storage.configGet")).values["ui.bodyMode"], "markdown");
-const options = await call("storage.configOptions");
-assert.equal(options.domain, HOST_DOMAIN);
-// 兼容层确实转调了宿主 action，而不是自己算。
-for (const name of ["wb.configCenterGet", "wb.configCenterSet", "wb.configCenterReset"]) {
-  assert.ok(hostActionCalls.includes(name), "兼容 action 应转调 " + name);
-}
-// 兼容 action 仍注册着（旧客户端继续可用），但都标了 deprecated。
+state = await hostCall("wb.configCenterGet");
+assert.equal(state.values["ui.bodyMode"], "text");
+await assert.rejects(() => hostCall("wb.configCenterSet", { values: { "ui.bodyMode": "html" } }), /非法/);
+await assert.rejects(() => hostCall("wb.configCenterSet", { values: { "list.pageSize": 16, unknown: true } }), /未知/);
+state = await hostCall("wb.configCenterGet");
+assert.equal(state.values["list.pageSize"], 24);
+await hostCall("wb.configCenterReset");
+state = await hostCall("wb.configCenterGet");
+assert.equal(state.values["ui.bodyMode"], "markdown");
+// 兼容 action 已彻底下线（旧客户端改调宿主 wb.configCenter*）。
 for (const name of Object.keys(defs).filter((k) => k.startsWith("storage.config"))) {
-  assert.match(defs[name].description, /宿主配置中心/);
+  throw new Error("旧配置兼容 action 应已删除：" + name);
 }
 // 数据页 action 已下线：数据浏览走宿主统一「数据」页，逐列筛选由 storage.list 承担。
 assert.equal(defs["storage.dataTables"], undefined, "storage.dataTables 已下线");

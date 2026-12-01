@@ -7,7 +7,8 @@
  * 1. 每个域的 configDecl() 都能被宿主 validateConfigDecl 接受（分组、控件、默认值、选项都合法）；
  * 2. 声明项数量与旧配置项数量一致，key 不重复，select/multiselect 必须带 options；
  * 3. 插件源码里不再出现旧配置表（CREATE TABLE / SELECT / 同步 / 备份声明全部不得残留）；
- * 4. 每个插件仍保留 configGet/configSet 等兼容 action，且已标 deprecated、实现里转调宿主。
+ * 4. 各插件不再注册 <domain>.configGet/configSet 等兼容 action（0.19.x 起彻底移除），
+ *    配置与方案统一由宿主 wb.configCenter* 提供（读写用例见 test-host-config.mjs）。
  *
  * 单域更细的取值、缓存与 action 用例在 scripts/test-host-config.mjs 与各插件的
  * scripts/test-<plugin>-config.mjs / test-<plugin>.mjs 里，这里只守跨插件的统一契约。
@@ -30,6 +31,9 @@ const DOMAINS = [
   { domain: "wb-addon-message", mod: "packages/addons/message/lib/infra/config.js", table: "message_config_scheme", minItems: 3 },
   { domain: "wb-addon-danmaku", mod: "packages/addons/danmaku/lib/config.js", table: "danmaku_config_scheme", minItems: 3 },
 ];
+
+const LEGACY_ACTIONS = ["configGet", "configSet", "configReset", "configOptions",
+  "configSchemeCreate", "configSchemeRename", "configSchemeDelete", "configSchemeActivate"];
 
 const UI_TYPES = new Set(["switch", "slider", "input", "textarea", "select", "multiselect", "modules"]);
 
@@ -87,18 +91,17 @@ for (const entry of DOMAINS) {
       rel + " 仍把旧配置表写进同步/备份声明");
   }
 
-  // 3. 兼容 action 必须还在（保一个版本），且打上 deprecated。
+  // 3. 兼容 action 必须彻底移除：源码里不再出现 <short>.configGet/configSet 等旧名字。
   const short = entry.domain.replace("wb-addon-", "");
   const actionSources = [join(ROOT, files[0]), join(ROOT, files[1]),
     join(ROOT, entry.mod.replace(/lib\/(infra\/)?config\.js$/, "lib/actions/config.js"))].filter((p) => {
     try { readFileSync(p); return true; } catch { return false; }
   });
   const actionText = actionSources.map((p) => readFileSync(p, "utf8")).join("\n");
-  for (const verb of ["configGet", "configSet", "configReset"]) {
-    assert(actionText.includes(short + "." + verb), entry.domain + " 少了兼容 action " + short + "." + verb);
+  for (const verb of LEGACY_ACTIONS) {
+    assert(!actionText.includes(short + "." + verb),
+      entry.domain + " 仍在注册已下线的兼容 action " + short + "." + verb);
   }
-  assert(actionText.includes("deprecated") || actionText.includes("保留一个版本"),
-    entry.domain + " 的兼容 action 未标明只保留一个版本（deprecated / 保留一个版本）");
 
   report.push({
     domain: entry.domain,

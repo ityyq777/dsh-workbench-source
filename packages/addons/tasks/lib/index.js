@@ -14,6 +14,8 @@
  * 5.6.0：统计页新增「任务节点」全局范围——`tasks.statsReport` / `tasks.activityCalendar` 接收 nodeId，
  *        按 parent_id 子树过滤全部统计口径（totals/分布/趋势/账龄/清单/排行/今日/热力图），
  *        根节点与省略 nodeId 保持全库旧口径；非法或已删除节点回退根节点并在 scope.fallback 与 warnings 留痕。
+ * 5.7.0：删除 tasks.config*（旧配置兼容 action）/configSet/configReset/configOptions 与 configScheme* 兼容 action，
+ *        配置与方案统一由宿主配置中心（wb.configCenter*）提供；插件不再自带「设置」页。
  */
 
 import { registerActivityCalendarAction } from "./stats/activity-calendar.js";
@@ -31,7 +33,7 @@ import { taskSync } from "./infra/sync.js";
 import { registerTaskActions } from "./tasks.js";
 import { registerTreeActions } from "./tree/tree.js";
 import { registerOverviewAction } from "./stats/overview.js";
-import { bindHostConfig, configDecl, registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl } from "./infra/config.js";
 import { TASK_ROLES } from "./publisher/roles.js";
 
 export const inject = ["workbench"];
@@ -93,7 +95,6 @@ export function setup(api) {
   registerTimelineStatsAction(api);
   registerTreeActions(api);
   registerOverviewAction(api);
-  registerConfigActions(api);
   registerActionSchemaAction(api, actionDefs, "wb-addon-tasks");
   if (typeof api.registerSearchProvider === "function") {
     api.registerSearchProvider({

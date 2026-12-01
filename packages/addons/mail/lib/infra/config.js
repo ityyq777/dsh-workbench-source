@@ -160,7 +160,6 @@ export function configDecl() {
 
 // setup 时由 bindHostConfig 注入；之后所有读取都走这里，不再直接碰数据库。
 let hostConfig = null;
-let hostCall = null;
 // 缓存的是「默认值 + 宿主覆盖值」合并后的完整值；宿主 onChange 时整份作废。
 let cachedValues = null;
 let unsubscribe = null;
@@ -234,7 +233,6 @@ export function unbindHostConfig() {
   }
   unsubscribe = null;
   hostConfig = null;
-  hostCall = null;
   cachedValues = null;
 }
 
@@ -248,7 +246,6 @@ export function bindHostConfig(api) {
   unbindHostConfig();
   const handle = api.config || null;
   hostConfig = handle && typeof handle.values === "function" ? handle : null;
-  hostCall = typeof api.call === "function" ? api.call : null;
   if (hostConfig && typeof hostConfig.onChange === "function") {
     unsubscribe = hostConfig.onChange(function (change) {
       cachedValues = null;
@@ -315,114 +312,4 @@ function publicItem(item) {
     values: item.values,
     valueLabels: item.valueLabels,
   };
-}
-
-// ── 兼容 action：一律转调宿主 wb.configCenter* ───────────────────────────
-
-const DEPRECATED = "已由宿主配置中心接管，保留一个版本：内部转调 wb.configCenter*，原样返回宿主回执。";
-
-function schemeName(snapshot) {
-  const list = snapshot && Array.isArray(snapshot.schemes) ? snapshot.schemes : [];
-  const hit = list.filter(function (scheme) {
-    return scheme.id === (snapshot && snapshot.activeSchemeId);
-  })[0];
-  return hit ? hit.name : "";
-}
-
-export function registerConfigActions(api) {
-  const action = api.action;
-
-  // 宿主 invoke 的回执是 { result, text, domainId }，这里只取 result 原样返回，不二次整形。
-  function forward(name, args) {
-    if (!hostCall) throw new Error("宿主配置中心未就绪：需要 setup 先调用 bindHostConfig(api)");
-    return Promise.resolve(hostCall(name, args)).then(function (reply) {
-      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
-      return reply;
-    });
-  }
-
-  action("mail.configGet", {
-    description: "只读：邮件插件的配置（远程图片、HTML 排版、打开即已读、每次加载封数、自动同步）。" + DEPRECATED,
-    input: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => forward("wb.configCenterGet", { domain: DOMAIN }),
-    render: (r) => {
-      const values = (r && r.values) || {};
-      const overrides = (r && r.overrides) || {};
-      return "邮件配置 " + Object.keys(values).length + " 项；覆盖 " + Object.keys(overrides).length + " 项。";
-    },
-  });
-
-  action("mail.configSet", {
-    description: "写入邮件配置（类型与范围由宿主配置中心按声明校验，越界抛错）。" + DEPRECATED,
-    input: {
-      type: "object",
-      properties: {
-        values: { type: "object", description: "要写入的配置项，如 {\"images.remote\": false, \"list.pageSize\": 30}" },
-      },
-      required: ["values"],
-    },
-    examples: [{ purpose: "关闭远程图片并改成每次 30 封", args: { values: { "images.remote": false, "list.pageSize": 30 } } }],
-    execute: (args) => forward("wb.configCenterSet", { domain: DOMAIN, values: (args && args.values) || {} }),
-    render: (r) =>
-      "已更新邮件配置：" +
-      ((r && Array.isArray(r.changed) ? r.changed : []).map((change) => change.key).join("、") || "无变化"),
-  });
-
-  action("mail.configReset", {
-    description: "把邮件配置恢复成声明默认值；不传 ids 表示全部重置。" + DEPRECATED,
-    input: {
-      type: "object",
-      properties: { ids: { type: "array", items: { type: "string" }, description: "要重置的配置项 id 列表" } },
-    },
-    execute: (args) => {
-      const payload = { domain: DOMAIN };
-      const ids = args && Array.isArray(args.ids) ? args.ids : [];
-      if (ids.length) payload.keys = ids;
-      return forward("wb.configCenterReset", payload);
-    },
-    render: (r) => "已重置 " + ((r && Array.isArray(r.reset) ? r.reset : []).length) + " 个邮件配置项。",
-  });
-
-  action("mail.configSchemeCreate", {
-    description: "新建配置方案并立即切换过去；from=current 复制当前值，from=default 从插件默认值开始。" + DEPRECATED,
-    input: {
-      type: "object",
-      properties: {
-        name: { type: "string", description: "方案名称，1–64 个字符" },
-        from: { type: "string", enum: ["current", "default"] },
-      },
-      required: ["name"],
-    },
-    execute: (args) =>
-      forward("wb.configCenterSchemeCreate", {
-        domain: DOMAIN,
-        name: args && args.name,
-        from: (args && args.from) === "default" ? "default" : "current",
-      }),
-    render: (r) => "已新建并启用配置方案：" + (schemeName(r) || String(r && r.activeSchemeId)),
-  });
-
-  action("mail.configSchemeRename", {
-    description: "重命名配置方案。" + DEPRECATED,
-    input: { type: "object", properties: { id: { type: "string" }, name: { type: "string" } }, required: ["id", "name"] },
-    execute: (args) => forward("wb.configCenterSchemeRename", { domain: DOMAIN, id: args && args.id, name: args && args.name }),
-    render: (r) => "配置方案已改名：" + (schemeName(r) || String(r && r.activeSchemeId)),
-  });
-
-  action("mail.configSchemeDelete", {
-    description: "删除配置方案；删除的是当前方案时回到不使用方案。" + DEPRECATED,
-    input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
-    execute: (args) => forward("wb.configCenterSchemeDelete", { domain: DOMAIN, id: args && args.id }),
-    render: () => "配置方案已删除。",
-  });
-
-  action("mail.configSchemeActivate", {
-    description: "切换当前设备的配置方案；id 传空表示不使用方案、回到插件默认配置。" + DEPRECATED,
-    input: { type: "object", properties: { id: { type: "string" } } },
-    execute: (args) => {
-      const id = args && args.id;
-      return forward("wb.configCenterSchemeActivate", { domain: DOMAIN, id: id === undefined || id === "" ? null : id });
-    },
-    render: (r) => (r && r.activeSchemeId ? "已切换配置方案" : "已改为不使用方案（插件默认配置）"),
-  });
 }

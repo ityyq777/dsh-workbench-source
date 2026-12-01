@@ -65,7 +65,7 @@ const api = {
       result = { records: allTags.filter(t => args.ids.includes(t.id)) };
     } else if (name === "storage.capabilities") {
       result = { tags: true };
-    } else if (name === "storage.configGet") {
+    } else if (name === "wb.configCenterGet") {
       result = { values: { "list.pageSize": 12, "ui.confirmDelete": true } };
     } else if (name === "storage.list") {
       result = { records: [{ id: "r1", name: "物品一", tags: [{ id: "g0", name: "标签0" }] }], total: 1, pages: 1, current: 1 };

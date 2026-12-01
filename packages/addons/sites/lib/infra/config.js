@@ -7,14 +7,11 @@
  *
  * 方案表（建表、覆盖项、CRUD、同步与备份）已全部交给宿主 host_config_scheme：
  * 旧库里的 site_config_scheme 由宿主在登记声明时自动迁移，本插件不再读写它。
- * 旧的 sites.config* action 只保留一个版本，execute 转调 wb.configCenter*。
+ * 插件不再注册 sites.config* 兼容 action：读写只走宿主 wb.configCenter*。
  */
 
 export const DOMAIN = "sites";
 export const SCHEMA_VERSION = 1;
-/** 兼容层转调宿主时用的域 id（registerDomain 登记的是带前缀的 id）；bindHostConfig 按 api.addon.id 校正。 */
-const DEFAULT_HOST_DOMAIN = "wb-addon-sites";
-
 const GROUPS = [
   { id: "ui", zh: "界面", en: "Interface" },
   { id: "list", zh: "列表", en: "List" },
@@ -282,8 +279,6 @@ export function configDecl() {
 // ---- 宿主配置句柄与生效值缓存 ----
 
 let hostApi = null;
-let hostCall = null;
-let hostDomain = DEFAULT_HOST_DOMAIN;
 let hostUnsubscribe = null;
 let cachedValues = null;
 
@@ -298,9 +293,6 @@ export function bindHostConfig(api) {
   }
   hostUnsubscribe = null;
   hostApi = api && api.config && typeof api.config.values === "function" ? api.config : null;
-  if (api && typeof api.call === "function") hostCall = api.call;
-  const addonId = api && api.addon && api.addon.id ? String(api.addon.id) : "";
-  hostDomain = addonId || DEFAULT_HOST_DOMAIN;
   cachedValues = null;
   if (!hostApi || typeof hostApi.onChange !== "function") return null;
   hostUnsubscribe = hostApi.onChange(function () { cachedValues = null; });
@@ -359,113 +351,6 @@ export function configState() {
     scheme: loaded.scheme,
     schemes: [],
   };
-}
-
-/** 旧 action 的废弃说明：统一配置中心接管后只保留一个版本。 */
-const DEPRECATED = "（已废弃，保留一个版本）已由宿主统一配置中心接管，请改用 wb.configCenter* 系列 action";
-
-/**
- * 转调宿主统一配置中心：api.call 返回 { result, text, domainId }，这里只取 result；
- * 宿主抛错原样向上抛，由宿主 action 分发统一记账。
- */
-function callHost(name, args) {
-  if (!hostCall) return Promise.reject(new Error("宿主统一配置中心未就绪：请升级宿主后再调用 " + name));
-  return Promise.resolve(hostCall(name, args || {})).then(function (out) {
-    return out && out.result !== undefined ? out.result : out;
-  });
-}
-
-/**
- * 配置 action 兼容层：旧客户端与 agent 仍可调用这些名字，实现已改走宿主
- * wb.configCenter*（domain 固定为本域）。旧参数名（ids）在这里翻译成宿主的 keys。
- */
-export function registerConfigActions(api) {
-  if (typeof api.call === "function") hostCall = api.call;
-
-  api.action("sites.configGet", {
-    description: "读取站点插件配置与全部方案。" + DEPRECATED,
-    input: { type: "object", properties: {} },
-    execute: async function () {
-      return callHost("wb.configCenterGet", { domain: hostDomain });
-    },
-    render: function (s) {
-      const values = (s && s.values) || {};
-      return "站点配置（" + Object.keys(values).length + " 项，宿主配置中心）";
-    },
-  });
-
-  api.action("sites.configSet", {
-    description: "保存一项或多项配置。" + DEPRECATED,
-    input: { type: "object", properties: { values: { type: "object", description: "要保存的配置项，键为配置 id、值为新值", additionalProperties: true } }, required: ["values"] },
-    examples: [{ values: { "list.pageSize": 24, "stats.staleDays": 60 } }],
-    execute: async function (args) {
-      return callHost("wb.configCenterSet", { domain: hostDomain, values: (args && args.values) || {} });
-    },
-    render: function () { return "已保存站点配置（宿主配置中心）"; },
-  });
-
-  api.action("sites.configReset", {
-    description: "删除配置覆盖项、回到默认值。" + DEPRECATED,
-    input: { type: "object", properties: { ids: { type: "array", items: { type: "string" }, description: "要重置的配置 id" } } },
-    execute: async function (args) {
-      const ids = args && Array.isArray(args.ids) && args.ids.length ? args.ids : undefined;
-      return callHost("wb.configCenterReset", { domain: hostDomain, keys: ids });
-    },
-    render: function () { return "已恢复默认（宿主配置中心）"; },
-  });
-
-  api.action("sites.configSchemeCreate", {
-    description: "新建配置方案并立即切换过去。" + DEPRECATED,
-    input: { type: "object", properties: { name: { type: "string", description: "方案名称，1–64 个字符" }, from: { type: "string", enum: ["current", "default"] } }, required: ["name"] },
-    execute: async function (args) {
-      return callHost("wb.configCenterSchemeCreate", {
-        domain: hostDomain,
-        name: args && args.name,
-        from: args && args.from === "default" ? "default" : "current",
-      });
-    },
-    render: function () { return "已新建并启用配置方案（宿主配置中心）"; },
-  });
-
-  api.action("sites.configSchemeRename", {
-    description: "重命名配置方案。" + DEPRECATED,
-    input: { type: "object", properties: { id: { type: "string" }, name: { type: "string" } }, required: ["id", "name"] },
-    execute: async function (args) {
-      return callHost("wb.configCenterSchemeRename", { domain: hostDomain, id: args && args.id, name: args && args.name });
-    },
-    render: function () { return "配置方案已改名（宿主配置中心）"; },
-  });
-
-  api.action("sites.configSchemeDelete", {
-    description: "删除配置方案。" + DEPRECATED,
-    input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
-    execute: async function (args) {
-      return callHost("wb.configCenterSchemeDelete", { domain: hostDomain, id: args && args.id });
-    },
-    render: function () { return "配置方案已删除（宿主配置中心）"; },
-  });
-
-  api.action("sites.configSchemeActivate", {
-    description: "切换当前设备的配置方案。" + DEPRECATED,
-    input: { type: "object", properties: { id: { type: "string" } } },
-    execute: async function (args) {
-      const id = args && args.id ? String(args.id) : null;
-      return callHost("wb.configCenterSchemeActivate", { domain: hostDomain, id: id });
-    },
-    render: function () { return "已切换配置方案（宿主配置中心）"; },
-  });
-
-  api.action("sites.configOptions", {
-    description: "列出可配置项、类型与默认值。" + DEPRECATED,
-    input: { type: "object", properties: {} },
-    execute: async function () {
-      return callHost("wb.configCenterGet", { domain: hostDomain });
-    },
-    render: function (s) {
-      const items = s && s.declared && Array.isArray(s.declared.items) ? s.declared.items : [];
-      return "可配置项 " + items.length + " 个（宿主配置中心）";
-    },
-  });
 }
 
 export const CONFIG_GROUPS = GROUPS;

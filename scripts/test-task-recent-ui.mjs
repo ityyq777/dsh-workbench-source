@@ -24,7 +24,7 @@ for(const lang of ['zh','en']) {
 let state=[],cursor=0,effects=[];const memo=(fn,deps)=>{const i=cursor++,old=state[i];if(!old||deps.some((v,j)=>v!==old.deps[j]))state[i]={value:fn(),deps};return state[i].value;};
 const R={createElement:(type,props,...children)=>({type,key:props?.key,props:props||{},children}),useState:v=>{const i=cursor++;if(!(i in state))state[i]=v;return[state[i],v=>state[i]=typeof v==='function'?v(state[i]):v];},useId:()=>"filter-test",useRef:v=>{const i=cursor++;return state[i]||={current:v};},useMemo:memo,useCallback:(fn,d)=>memo(()=>fn,d),useEffect:(fn,d)=>memo(()=>{effects.push(fn);},d)};
 const noop=()=>null, copy=require('../packages/addons/tasks/client/ui/copy.cjs');
-const View=require('../packages/addons/tasks/client/views/tasks-view.cjs')({React:R,configView:{useConfig:()=>({ready:true,values:{'ui.defaultTab':0,'list.sort':'difficulty','list.filterRestarted':true}})},COPY:copy,TABS:[],allTables:()=>[],treeWalk:()=>[],treeFlat:()=>[],cx:(...s)=>s.join(' '),injectCss:noop,Icon:noop,PathCrumbs:noop,TagFilter:noop});
+const View=require('../packages/addons/tasks/client/views/tasks-view.cjs')({React:R,configClient:{useConfig:()=>({ready:true,values:{'ui.defaultTab':0,'list.sort':'difficulty','list.filterRestarted':true}})},COPY:copy,TABS:[],allTables:()=>[],treeWalk:()=>[],treeFlat:()=>[],cx:(...s)=>s.join(' '),injectCss:noop,Icon:noop,PathCrumbs:noop,TagFilter:noop});
 const calls=[], outer=View({lang:'en',viewParams:{tableId:'t',groupId:'g',difficultyMissing:true},api:{subscribe:()=>noop,call:async(action,args)=>{calls.push({action,args});return {ok:true,result:action==='tasks.list'?{records:[],total:0}:[]};}}});
 cursor=0;const rendered=outer.type(outer.props);effects.forEach(f=>f());for(let i=0;i<12;i++)await Promise.resolve();
 const walkNode=n=>n&&typeof n==='object'?[n].concat((n.children||[]).flat(Infinity).flatMap(walkNode)):[];
@@ -52,7 +52,7 @@ for(const lang of ['zh','en']) for(const [configured,expected] of [[undefined,10
  state=[];cursor=0;effects=[];let fallback;const statsCalls=[];
  const cfg=configured===undefined?{}:{'stats.recentClaimedLimit':configured};
  const statsModule={exports:{}};
- runInNewContext(readFileSync(statsPath,'utf8'),{module:statsModule,require:n=>n==='react'?R:n==='./config.cjs'?{useConfig:(_api,f)=>{fallback=f;return {ready:true,values:cfg};}}:statsRequire(n),Date,document:{addEventListener(){},removeEventListener(){}}});
+ runInNewContext(readFileSync(statsPath,'utf8'),{module:statsModule,require:n=>n==='react'?R:String(n).includes('config-client')?{useConfig:(_api,_domain,f)=>{fallback=f;return {ready:true,values:cfg};}}:statsRequire(n),Date,document:{addEventListener(){},removeEventListener(){}}});
  const rows={recentPublish:{id:'p1',title:'Published',date:'2026-11-13',daysAgo:0,tableTitle:'T',tableId:'t',groupId:'g',difficulty:1},recentDone:{id:'d1',title:'Done',date:'2026-11-12',daysAgo:1,tableTitle:'T',tableId:'t',groupId:'g',difficulty:2},recentShutdown:{id:'s1',title:'Closed',date:'2026-11-11',daysAgo:2,tableTitle:'T',tableId:'t',groupId:'g',difficulty:3},recentClaimed:{id:'c1',title:'Claimed',date:'2026-11-10',daysAgo:3,tableTitle:'T',tableId:'t',groupId:'g',difficulty:4}};
  const api={call:async(action,args)=>{statsCalls.push({action,args});return {result:{totals:{total:1},lists:{recentPublish:[rows.recentPublish],recentDone:[rows.recentDone],recentShutdown:[rows.recentShutdown],recentClaimed:[rows.recentClaimed]}}};}};
  const root=statsModule.exports.TasksStatsView({lang,api});

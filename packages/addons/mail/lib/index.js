@@ -1,4 +1,7 @@
-/** wb-addon-mail：邮箱账户、文件夹、本地邮件、SMTP 发信与 IMAP 抓信。 */
+/**
+ * 邮箱、文件夹、本地邮件、SMTP 发信与 IMAP 抓信。
+ * 0.11.0：删除 mail.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
+ */
 import { bindClock, ensureSchema } from "./db/db.js";
 import { createRequire } from "node:module";
 
@@ -7,7 +10,7 @@ const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createMail } from "./domain/mail.js";
 import { registerMailActions } from "./domain/actions.js";
 import { createAutoSync, registerAutoSyncActions } from "./domain/auto-sync.js";
-import { bindHostConfig, configDecl, configValues, onConfigChange, registerConfigActions } from "./infra/config.js";
+import { bindHostConfig, configDecl, configValues, onConfigChange } from "./infra/config.js";
 import { setFetchDebug } from "./infra/parts.js";
 
 export const inject = ["workbench"];
@@ -21,7 +24,6 @@ export function setup(api) {
   bindHostConfig(api);
   engine = createMail({ db: api.db, host: api, log: api.log });
   registerMailActions(api, engine);
-  registerConfigActions(api);
   autoSync = createAutoSync({ db: api.db, engine, api, log: api.log });
   registerAutoSyncActions(api, autoSync);
   // 订阅不再在注册时登记：宿主每轮投递前调用 mail.eventSubscriptions 问「此刻订阅什么」，

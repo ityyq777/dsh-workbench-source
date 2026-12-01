@@ -8,15 +8,11 @@
  *
  * 读取路径是 `api.config.values()` 的本地缓存：首次读取时整份取回并按声明校验
  * 一次（越界/坏值回退默认并记 warning，与旧行为一致），宿主 onChange 时失效。
- * 旧配置 action（tasks.configGet 等）保留为兼容层，转调 wb.configCenter*。
+ * 配置读写只走宿主配置中心（wb.configCenter*）；插件不再注册 tasks.config* 兼容 action。
  */
 
 export const DOMAIN = "tasks";
 export const SCHEMA_VERSION = 1;
-// 宿主配置中心按业务域 id（registerDomain 的 id）索引，不是这里的 DOMAIN 简名；
-// 旧配置表迁移也用同一个 id 推短名（wb-addon-tasks → task_config_scheme）。
-const DEFAULT_HOST_DOMAIN = "wb-addon-tasks";
-
 const GROUPS = [
   { id: "ui", zh: "界面", en: "Interface" },
   { id: "list", zh: "列表", en: "List" },
@@ -206,9 +202,6 @@ const ITEMS = [
   },
 ];
 
-const BY_ID = Object.create(null);
-for (const item of ITEMS) BY_ID[item.id] = item;
-
 /* ── 声明：旧 ITEMS/GROUPS → 宿主 DomainConfigDecl ───────────────────── */
 
 function optionsOf(item) {
@@ -263,8 +256,6 @@ export function configDecl() {
 /* ── 读取：api.config 值缓存 ─────────────────────────────────────────── */
 
 let hostConfig = null;
-let hostCall = null;
-let hostDomain = DEFAULT_HOST_DOMAIN;
 let unsubscribe = null;
 let cachedValues = null;
 let cachedWarnings = [];
@@ -273,8 +264,6 @@ let cachedWarnings = [];
 export function bindHostConfig(api) {
   if (!api) return;
   hostConfig = api.config && typeof api.config.values === "function" ? api.config : null;
-  hostCall = typeof api.call === "function" ? api.call : null;
-  hostDomain = api.addon && api.addon.id ? String(api.addon.id) : DEFAULT_HOST_DOMAIN;
   if (unsubscribe) {
     try { unsubscribe(); } catch (e) { /* 旧监听已失效，忽略 */ }
     unsubscribe = null;
@@ -286,11 +275,6 @@ export function bindHostConfig(api) {
       cachedValues = null;
     });
   }
-}
-
-/** 兼容 action 转调宿主时用的业务域 id。 */
-export function configDomainId() {
-  return hostDomain;
 }
 
 /** 未绑定宿主的兜底（单测直接 import）：只给声明默认值，不再读任何库。 */
@@ -434,138 +418,6 @@ export function configState(_db) {
     scheme: loaded.scheme,
     schemes: [],
   };
-}
-
-/* ── 兼容 action：原样转调宿主配置中心 ─────────────────────────────── */
-
-function unwrap(res) {
-  return res && typeof res === "object" && res.result !== undefined ? res.result : res;
-}
-
-async function forward(action, args) {
-  if (!hostCall) throw new Error("宿主配置中心不可用：setup 未调用 bindHostConfig(api)");
-  return unwrap(await hostCall(action, args));
-}
-
-function requireValues(raw) {
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("values 需要 { 配置项: 值 } 形式");
-  const ids = Object.keys(raw);
-  if (!ids.length) throw new Error("没有要保存的配置项");
-  const values = Object.create(null);
-  for (const id of ids) {
-    const item = BY_ID[id];
-    if (!item) throw new Error("未知配置项：" + id + "（可用 tasks.configOptions 查看全部）");
-    values[id] = coerceValue(item, raw[id]);
-  }
-  return values;
-}
-
-function renderList(keys) {
-  return (keys || []).join(", ");
-}
-
-export function registerConfigActions(api) {
-  api.action("tasks.configGet", {
-    description: "已由宿主配置中心接管，保留一个版本：读取本域配置声明、生效值与方案（转调 wb.configCenterGet）",
-    input: { type: "object", properties: {} },
-    execute: function () { return forward("wb.configCenterGet", { domain: configDomainId() }); },
-    render: function (s) {
-      const declared = (s && s.declared) || { items: [] };
-      const values = (s && s.values) || {};
-      const overrides = (s && s.overrides) || {};
-      const lines = ["任务配置（" + declared.items.length + " 项）"];
-      for (const item of declared.items) {
-        lines.push("- " + item.key + " = " + JSON.stringify(values[item.key]) + (Object.hasOwn(overrides, item.key) ? "" : "（默认）"));
-      }
-      return lines.join("\n");
-    },
-  });
-
-  api.action("tasks.configSet", {
-    description: "已由宿主配置中心接管，保留一个版本：保存一项或多项配置（转调 wb.configCenterSet）",
-    input: { type: "object", properties: { values: { type: "object", description: "要保存的配置项，键为配置 id、值为新值", additionalProperties: true } }, required: ["values"] },
-    examples: [{ values: { "list.pageSize": 24, "stats.range": "90d" } }],
-    execute: function (args) { return forward("wb.configCenterSet", { domain: configDomainId(), values: requireValues(args && args.values) }); },
-    render: function (r) {
-      const changed = (r && r.changed) || [];
-      return "已保存任务配置：" + renderList(changed.map(function (c) { return c.key; }));
-    },
-  });
-
-  api.action("tasks.configReset", {
-    description: "已由宿主配置中心接管，保留一个版本：删除覆盖项回到默认值（转调 wb.configCenterReset）",
-    input: {
-      type: "object",
-      properties: { ids: { type: "array", items: { type: "string" }, description: "要重置的配置 id" } },
-    },
-    execute: function (args) {
-      const ids = args && args.ids;
-      if (Array.isArray(ids)) {
-        for (const id of ids) if (!BY_ID[id]) throw new Error("未知配置项：" + id);
-      }
-      return forward("wb.configCenterReset", { domain: configDomainId(), keys: Array.isArray(ids) && ids.length ? ids : undefined });
-    },
-    render: function (r) { return "已恢复默认：" + renderList((r && r.reset) || []); },
-  });
-
-  api.action("tasks.configSchemeCreate", {
-    description: "已由宿主配置中心接管，保留一个版本：新建并激活配置方案（转调 wb.configCenterSchemeCreate）",
-    input: {
-      type: "object",
-      properties: {
-        name: { type: "string", description: "方案名称，1–100 个字符" },
-        from: { type: "string", enum: ["current", "default"], description: "初始内容来源，默认 current" },
-      },
-      required: ["name"],
-    },
-    execute: function (args) {
-      const from = args && args.from === "default" ? "default" : "current";
-      return forward("wb.configCenterSchemeCreate", { domain: configDomainId(), name: args && args.name, from: from });
-    },
-    render: function () { return "已新建并启用配置方案"; },
-  });
-
-  api.action("tasks.configSchemeRename", {
-    description: "已由宿主配置中心接管，保留一个版本：重命名配置方案（转调 wb.configCenterSchemeRename）",
-    input: { type: "object", properties: { id: { type: "string" }, name: { type: "string" } }, required: ["id", "name"] },
-    execute: function (args) { return forward("wb.configCenterSchemeRename", { domain: configDomainId(), id: args && args.id, name: args && args.name }); },
-    render: function () { return "配置方案已改名"; },
-  });
-
-  api.action("tasks.configSchemeDelete", {
-    description: "已由宿主配置中心接管，保留一个版本：软删除配置方案（转调 wb.configCenterSchemeDelete）",
-    input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
-    execute: function (args) { return forward("wb.configCenterSchemeDelete", { domain: configDomainId(), id: args && args.id }); },
-    render: function () { return "配置方案已删除"; },
-  });
-
-  api.action("tasks.configSchemeActivate", {
-    description: "已由宿主配置中心接管，保留一个版本：切换当前方案，空 id 表示回到默认（转调 wb.configCenterSchemeActivate）",
-    input: { type: "object", properties: { id: { type: "string", description: "方案 id；省略或空串表示不使用方案" } } },
-    execute: function (args) {
-      const id = args && args.id;
-      return forward("wb.configCenterSchemeActivate", { domain: configDomainId(), id: id ? String(id) : null });
-    },
-    render: function (r) { return r && r.activeSchemeId ? "已切换配置方案" : "已改为不使用方案（插件默认配置）"; },
-  });
-
-  api.action("tasks.configOptions", {
-    description: "已由宿主配置中心接管，保留一个版本：列出可配置项与默认值（转调 wb.configCenterGet 的声明部分）",
-    input: { type: "object", properties: {} },
-    execute: async function () {
-      const snapshot = await forward("wb.configCenterGet", { domain: configDomainId() });
-      const declared = (snapshot && snapshot.declared) || {};
-      return { domain: configDomainId(), groups: declared.groups || [], items: declared.items || [] };
-    },
-    render: function (r) {
-      const items = (r && r.items) || [];
-      const lines = ["可配置项 " + items.length + " 个"];
-      for (const item of items) {
-        lines.push("- " + item.key + "（" + item.uiType + "）默认 " + JSON.stringify(item.default) + (item.options ? "，可选 " + item.options.map(function (o) { return o.value; }).join("/") : ""));
-      }
-      return lines.join("\n");
-    },
-  });
 }
 
 export const CONFIG_GROUPS = GROUPS;

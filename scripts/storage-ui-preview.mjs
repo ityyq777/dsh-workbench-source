@@ -38,7 +38,7 @@ var ITEMS = [
     createTime: now - 7200e3, updateTime: now - 600e3, imgList: [] },
 ];
 var api = { call: function (name, args) {
-  if (name === "storage.configGet") return Promise.resolve({ ok: true, result: { values: { "ui.bodyMode": "text" } } });
+  if (name === "wb.configCenterGet") return Promise.resolve({ ok: true, result: { values: { "ui.bodyMode": "text" } } });
   if (name === "storage.capabilities") return Promise.resolve({ ok: true, result: { capabilities: {} } });
   if (name === "storage.tagOptions") return Promise.resolve({ ok: true, result: { tags: [{ id: "tag_1", name: "日用品", total: 1 }], total: 1 } });
   if (name === "storage.list") {

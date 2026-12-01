@@ -158,7 +158,7 @@ test("消息页：真实控件事件调用、三栏结构、切换和正文竞�
         return a.id === "m1" ? new Promise((r) => (release = r)) : { ok: true, body: "second", attachments: [] };
       if (n === "mail.sync") return { nextBeforeUid: 33, uidValidity: 99, fetched: 2, inserted: 1 };
       // 配置决定每次抓取封数与「打开即标已读」：默认 20 封、自动已读开着。
-      if (n === "mail.configGet")
+      if (n === "wb.configCenterGet")
         return { domain: "mail", items: [], groups: [], values: { "images.remote": true, "display.html": true, "read.autoSeen": true, "list.pageSize": 20 }, overrides: {} };
       return {};
     },

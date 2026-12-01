@@ -1,5 +1,5 @@
 "use strict";
-// 消息插件客户端入口：收件箱 / 统计 / 配置 / 数据 / Action 五个视图，
+// 消息插件客户端入口：收件箱 / 统计两个视图（配置已交给宿主配置页），
 // 并在加载时启动提示音监听（只监听本域事件，不订阅其他插件的数据）。
 (function () {
   var root = typeof window !== "undefined" ? window : null;
@@ -17,7 +17,6 @@
 
   var COPY = require("./ui/copy.cjs");
   var CSS = require("./ui/styles.cjs");
-  var configView = require("./views/config.cjs");
   var inboxFactory = require("./views/inbox.cjs");
   var statsFactory = require("./views/stats.cjs");
   var notifier = require("./notify/notifier.cjs");
@@ -43,7 +42,6 @@
 
   var Inbox = withCopy(InboxView, null);
   var Stats = withCopy(StatsView, null);
-  var Config = withCopy(configView.ConfigView, null);
 
   // 样式模块可能返回数组（基础样式层），统一交给共享注入器规范化，避免逗号拼接成非法 CSS。
   var injectStyles = require("../../lib/inject-styles.cjs");
@@ -63,7 +61,7 @@
     ],
   });
 
-  // 提示音监听随前端加载启动：只响应 message.created，配置由 message.configGet 提供。
+  // 提示音监听随前端加载启动：只响应 message.created，配置由宿主 wb.configCenterGet 提供。
   try {
     notifier.start();
   } catch (e) {

@@ -14811,7 +14811,8 @@ function apiFor(id) {
       var targetId = id;
       var name = String(action || "");
       var dot = name.indexOf(".");
-      if (dot > 0) {
+      if (name.indexOf("wb.") === 0) targetId = "wb-shell";
+      else if (dot > 0) {
         var hinted = "wb-addon-" + name.slice(0, dot);
         if (hinted !== id && registry.has(hinted)) targetId = hinted;
       }

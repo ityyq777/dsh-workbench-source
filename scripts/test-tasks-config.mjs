@@ -6,9 +6,9 @@
  * 1. configDecl() 能被宿主 validateConfigDecl 接受（分组、控件类型、默认值都合法）；
  * 2. registerDomain 带上 config 声明，views 不再有 config 页，同步/备份不再声明旧表；
  * 3. 读取改走 api.config.values() 的本地缓存，宿主 onChange 时失效，越界值回退默认并给 warning；
- * 4. 8 个旧配置 action 仍可用（兼容一个版本），只是转调宿主 wb.configCenter*。
+ * 4. 8 个旧配置 action 已彻底移除，改为直接调宿主 wb.configCenter* 完成读写与方案操作。
  */
-import { configDecl, bindHostConfig, configDomainId, loadConfig, configValues, configState, registerConfigActions, CONFIG_GROUPS, CONFIG_ITEMS } from "../packages/addons/tasks/lib/infra/config.js";
+import { configDecl, bindHostConfig, loadConfig, configValues, configState, CONFIG_GROUPS, CONFIG_ITEMS } from "../packages/addons/tasks/lib/infra/config.js";
 import { validateConfigDecl } from "../packages/shell/lib/config/config-center.js";
 
 function assert(cond, msg) { if (!cond) throw new Error("ASSERT: " + msg); }
@@ -75,7 +75,6 @@ const forwarded = [];
 const hostPayload = {};
 function call(name, args) { forwarded.push({ name, args }); return Promise.resolve({ result: hostPayload[name] }); }
 bindHostConfig({ addon: { id: "wb-addon-tasks" }, config: hostConfig, call });
-assert(configDomainId() === "wb-addon-tasks", "转调宿主应使用业务域 id（registerDomain 的 id）");
 
 eq(configValues(null), defaults, "未设置覆盖项时应得到声明默认值");
 assert(valuesCalls === 1, "首次读取只应取一次宿主值（实际 " + valuesCalls + " 次）");
@@ -105,82 +104,13 @@ eq(state.domain, "tasks", "configState.domain");
 eq(state.items.map((item) => item.id), CONFIG_ITEMS.map((item) => item.id), "configState.items");
 eq(state.schemes, [], "configState 不再列方案表");
 
-// ── 4. 兼容 action：原样转调宿主 ──
-const defs = {};
-registerConfigActions({ action(name, def) { defs[name] = def; } });
-const compat = [
-  "tasks.configGet", "tasks.configSet", "tasks.configReset",
-  "tasks.configSchemeCreate", "tasks.configSchemeRename", "tasks.configSchemeDelete", "tasks.configSchemeActivate",
-  "tasks.configOptions",
-];
-for (const name of compat) assert(typeof defs[name] && typeof defs[name].execute === "function", name + " 应保留");
-for (const name of compat) assert(/由宿主配置中心接管/.test(defs[name].description || ""), name + " 的说明应写明已由宿主接管");
-
-async function mustReject(run, part, msg) {
-  try { await run(); }
-  catch (err) {
-    assert(String(err && err.message).includes(part), msg + "（实际：" + (err && err.message) + "）");
-    return;
-  }
-  throw new Error("ASSERT: " + msg + "（没有报错）");
+// ── 4. 兼容 action 已彻底移除 ──
+const configModule = await import("../packages/addons/tasks/lib/infra/config.js");
+for (const key of ["registerConfigActions", "configDomainId"]) {
+  assert(typeof configModule[key] === "undefined", "旧配置兼容层导出应已删除：" + key);
 }
 
-// 读类
-hostPayload["wb.configCenterGet"] = { domain: "tasks", declared: decl, values: defaults, schemes: [] };
-eq(await defs["tasks.configGet"].execute({}), hostPayload["wb.configCenterGet"], "configGet 应原样返回宿主快照");
-eq(forwarded.at(-1), { name: "wb.configCenterGet", args: { domain: "wb-addon-tasks" } }, "configGet 转调参数");
-
-// 写类：归一化后再转调，宿主不认的键/值在插件侧就拦下
-forwarded.length = 0;
-hostPayload["wb.configCenterSet"] = { domain: "tasks", values: defaults, changed: [{ key: "list.pageSize", value: 24 }] };
-const setResult = await defs["tasks.configSet"].execute({ values: { "list.pageSize": 24, "stats.sections": ["recentPublish"] } });
-eq(setResult, hostPayload["wb.configCenterSet"], "configSet 应原样返回宿主结果");
-eq(forwarded.at(-1).name, "wb.configCenterSet", "configSet 转调 wb.configCenterSet");
-eq(forwarded.at(-1).args.values, { "list.pageSize": 24, "stats.sections": ["recent"] }, "configSet 应转发归一化后的值");
-
-forwarded.length = 0;
-await mustReject(() => defs["tasks.configSet"].execute({ values: { "no.such.key": 1 } }), "未知配置项", "未知键应报错");
-await mustReject(() => defs["tasks.configSet"].execute({ values: { "list.pageSize": 999 } }), "list.pageSize", "越界值应报错");
-await mustReject(() => defs["tasks.configSet"].execute({ values: {} }), "没有要保存的配置项", "空批次应报错");
-await mustReject(() => defs["tasks.configSet"].execute({ values: { "list.pageSize": 24, "nope.key": 1 } }), "nope.key", "整批校验失败应报错");
-assert(forwarded.length === 0, "校验失败不应转到宿主（实际转了 " + forwarded.length + " 次）");
-
-// 重置
-forwarded.length = 0;
-hostPayload["wb.configCenterReset"] = { domain: "tasks", reset: ["list.pageSize"] };
-await defs["tasks.configReset"].execute({ ids: ["list.pageSize"] });
-eq(forwarded.at(-1), { name: "wb.configCenterReset", args: { domain: "wb-addon-tasks", keys: ["list.pageSize"] } }, "configReset 转调参数");
-await defs["tasks.configReset"].execute({});
-eq(forwarded.at(-1).args, { domain: "wb-addon-tasks", keys: undefined }, "不带 ids 表示全部重置");
-await mustReject(() => defs["tasks.configReset"].execute({ ids: ["nope.key"] }), "未知配置项", "重置未知键应报错");
-
-// 方案 CRUD
-forwarded.length = 0;
-hostPayload["wb.configCenterSchemeCreate"] = { domain: "tasks", activeSchemeId: "s2" };
-await defs["tasks.configSchemeCreate"].execute({ name: "工作日", from: "default" });
-eq(forwarded.at(-1), { name: "wb.configCenterSchemeCreate", args: { domain: "wb-addon-tasks", name: "工作日", from: "default" } }, "schemeCreate 转调参数");
-await defs["tasks.configSchemeCreate"].execute({ name: "默认来源" });
-eq(forwarded.at(-1).args.from, "current", "方案来源缺省为 current");
-await defs["tasks.configSchemeRename"].execute({ id: "s2", name: "改名" });
-eq(forwarded.at(-1), { name: "wb.configCenterSchemeRename", args: { domain: "wb-addon-tasks", id: "s2", name: "改名" } }, "schemeRename 转调参数");
-await defs["tasks.configSchemeDelete"].execute({ id: "s2" });
-eq(forwarded.at(-1), { name: "wb.configCenterSchemeDelete", args: { domain: "wb-addon-tasks", id: "s2" } }, "schemeDelete 转调参数");
-await defs["tasks.configSchemeActivate"].execute({});
-eq(forwarded.at(-1).args.id, null, "空 id 表示回到默认");
-await defs["tasks.configSchemeActivate"].execute({ id: "s3" });
-eq(forwarded.at(-1).args.id, "s3", "切换方案转 id");
-
-// 选项清单从宿主声明里取
-const options = await defs["tasks.configOptions"].execute({});
-eq(options.domain, "wb-addon-tasks", "configOptions.domain");
-eq(options.groups, decl.groups, "configOptions 分组来自宿主声明");
-eq(options.items, decl.items, "configOptions 项来自宿主声明");
-
-// 未绑定宿主（例如单测直接 import）时明确报错，而不是静默返回默认值
-bindHostConfig({ addon: { id: "wb-addon-tasks" }, config: null, call: null });
-await mustReject(() => defs["tasks.configGet"].execute({}), "宿主配置中心不可用", "未绑定宿主时 configGet 应报错");
-
-console.log("tasks-config: 全部用例通过（configDecl 契约 / 视图与同步声明 / api.config 缓存与回退 / 8 个兼容 action 转调）");
+console.log("tasks-config: 全部用例通过（configDecl 契约 / 视图与同步声明 / api.config 缓存与回退 / 兼容层已下线）");
 
 // ── 5. 与宿主配置中心真机联调：注册声明 → 写入 → 插件读到 ──
 const { DatabaseSync } = await import("node:sqlite");
@@ -211,20 +141,19 @@ bindHostConfig({ addon: { id: "wb-addon-tasks" }, config: center.api("wb-addon-t
 center.set("wb-addon-tasks", { "list.pageSize": 48 });
 eq(configValues(null)["list.pageSize"], 48, "宿主写入后插件应读到新值");
 
-// 插件兼容 action 端到端写进宿主，再读回来
-await defs["tasks.configSet"].execute({ values: { "ui.bodyMode": "text" } });
-eq(center.values("wb-addon-tasks")["ui.bodyMode"], "text", "兼容 action 应写进宿主配置中心");
-const live = await defs["tasks.configGet"].execute({});
-eq(live.values["ui.bodyMode"], "text", "configGet 应返回宿主快照");
-const liveOptions = await defs["tasks.configOptions"].execute({});
-assert(liveOptions.items.length === CONFIG_ITEMS.length, "configOptions 应来自宿主声明");
+// 旧客户端/agent 现在直接调宿主 action：写入后读回
+const setSnapshot = await invoke("wb.configCenterSet", { domain: "wb-addon-tasks", values: { "ui.bodyMode": "text" } });
+eq(setSnapshot.values["ui.bodyMode"], "text", "wb.configCenterSet 应写进宿主配置中心");
+const live = await invoke("wb.configCenterGet", { domain: "wb-addon-tasks" });
+eq(live.values["ui.bodyMode"], "text", "wb.configCenterGet 应返回宿主快照");
+assert(live.declared.items.length === CONFIG_ITEMS.length, "wb.configCenterGet 应带宿主声明");
 
 // 方案：新建生效 → 切回默认 → 值回到默认
-const created = await defs["tasks.configSchemeCreate"].execute({ name: "联调方案", from: "current" });
+const created = await invoke("wb.configCenterSchemeCreate", { domain: "wb-addon-tasks", name: "联调方案", from: "current" });
 const activeScheme = (created.schemes || []).find((scheme) => scheme.active);
 assert(created.activeSchemeId && activeScheme && activeScheme.name === "联调方案", "新建方案应激活（首次写入时宿主已自动建「本机配置」方案）");
 eq(created.values["ui.bodyMode"], "text", "新方案沿用当前值");
-await defs["tasks.configSchemeActivate"].execute({ id: "" });
+await invoke("wb.configCenterSchemeActivate", { domain: "wb-addon-tasks", id: null });
 eq(center.activeScheme("wb-addon-tasks"), null, "空 id 应回到声明默认");
 eq(configValues(null)["ui.bodyMode"], "markdown", "回到默认后插件读到默认值");
 

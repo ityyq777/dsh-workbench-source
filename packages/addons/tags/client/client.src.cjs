@@ -14,7 +14,8 @@ var h = React.createElement;
   var React = require("react");
   var h = React.createElement;
   var statsView = require("./views/stats.cjs");
-  var configView = require("./views/config.cjs");
+  // 配置统一从宿主配置中心读取，不再有插件自带的配置视图。
+  var configClient = require("../../lib/config-client.cjs");
 
   // 图标与视图标签图标统一收在 ui/icons.cjs，与其它插件共用 lib/icons.cjs 的映射。
   var icons = require("./ui/icons.cjs"), ICONS = icons.ICONS, Icon = icons.Icon, tabIcon = icons.tabIcon;
@@ -123,7 +124,7 @@ var h = React.createElement;
 
   function TagsView(props) {
     var lang = props.lang === "en" ? "en" : "zh";
-    var cfg = configView.useConfig(props.api, CFG_FALLBACK);
+    var cfg = configClient.useConfig(props.api, "tags", CFG_FALLBACK);
     if (!cfg.ready) {
       return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: .6 } }, lang === "en" ? "Loading…" : "载入中…");
     }

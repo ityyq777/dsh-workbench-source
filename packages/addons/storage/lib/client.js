@@ -3415,7 +3415,7 @@ var require_records = __commonJS({
       React.useEffect(
         function() {
           var active = true;
-          Promise.all([ui.call(api, "storage.configGet"), ui.call(api, "storage.capabilities")]).then(function(r) {
+          Promise.all([ui.call(api, "wb.configCenterGet", { domain: "wb-addon-storage" }), ui.call(api, "storage.capabilities")]).then(function(r) {
             if (!active) return;
             var v = r[0].values || {};
             size[1](v["list.pageSize"] || 12);
@@ -3788,7 +3788,7 @@ if (host) {
   h = require("react").createElement, icons = require_icons2(), Icon2 = icons.Icon, GLYPHS = icons.ICONS;
   host.registerAddon({
     id: "wb-addon-storage",
-    version: "1.6.3",
+    version: "1.7.0",
     icon: GLYPHS["stock"],
     views: [
       { id: "stats", icon: tabIcon2("chart"), title: { zh: "\u7EDF\u8BA1", en: "Statistics" }, component: require_stats().Stats },

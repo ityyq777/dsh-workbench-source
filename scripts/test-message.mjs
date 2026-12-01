@@ -176,9 +176,9 @@ try {
   const legacyTable = host.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='message_config_scheme'").get();
   assert(!legacyTable, "不应再创建 message_config_scheme");
 
-  // 8.3 兼容 action 转调宿主，返回值与 wb.configCenter* 一致。
-  const cfg = (await call("message.configGet", {})).result;
-  assert(cfg.domain === "wb-addon-message", "兼容层应返回宿主的完整域 id，实际 " + cfg.domain);
+  // 8.3 配置读写直接走宿主 wb.configCenter*（插件侧 message.config* 兼容 action 已下线）。
+  const cfg = (await call("wb.configCenterGet", { domain: "wb-addon-message" })).result;
+  assert(cfg.domain === "wb-addon-message", "宿主应返回完整域 id，实际 " + cfg.domain);
   assert(cfg.declared.items.length === 14, "宿主持有的声明应含 14 项");
   assert(cfg.declared.groups.length === 5, "宿主持有的声明应含 5 组");
   assert(cfg.values["sound.enabled"] === true, "提示音默认开");
@@ -189,39 +189,36 @@ try {
   assert(cfg.values["float.idleSeconds"] === 3, "空闲收起默认 3 秒");
   assert(cfg.values["float.edgeSnap"] === true, "贴边收起默认开");
   assert(cfg.activeSchemeId === null && cfg.schemes.length === 0, "初始没有配置方案");
-  const hostCfg = (await call("wb.configCenterGet", { domain: "wb-addon-message" })).result;
-  assert(JSON.stringify(hostCfg.values) === JSON.stringify(cfg.values), "兼容 configGet 应等价 wb.configCenterGet");
-  assert((await call("message.configGet", {})).result.declared.items.length === 14, "兼容层的 declared 与宿主一致");
 
   // 8.4 写入：没有方案时宿主自动建「本机配置」并激活。
-  const set = (await call("message.configSet", { values: { "sound.enabled": false } })).result;
+  const set = (await call("wb.configCenterSet", { domain: "wb-addon-message", values: { "sound.enabled": false } })).result;
   assert(set.values["sound.enabled"] === false, "写入后回读为 false");
   assert(set.overrides["sound.enabled"] === false, "overrides 记录覆盖项");
   assert(Array.isArray(set.changed) && set.changed.some((c) => c.key === "sound.enabled"), "changed 报告改动项");
   assert(set.activeSchemeId && set.schemes.length === 1, "首次写入自动建「本机配置」");
-  await expectFail("message.configSet", { values: { "quiet.from": "25:99" } }, "quiet.from");
-  await expectFail("message.configSet", { values: { "sound.volume": 2 } }, "sound.volume");
-  await expectFail("message.configSet", { values: { "nope.x": 1 } }, "未知配置项");
-  await expectFail("message.configSet", { values: {} }, "没有要保存的配置项");
+  await expectFail("wb.configCenterSet", { domain: "wb-addon-message", values: { "quiet.from": "25:99" } }, "quiet.from");
+  await expectFail("wb.configCenterSet", { domain: "wb-addon-message", values: { "sound.volume": 2 } }, "sound.volume");
+  await expectFail("wb.configCenterSet", { domain: "wb-addon-message", values: { "nope.x": 1 } }, "未知配置项");
+  await expectFail("wb.configCenterSet", { domain: "wb-addon-message", values: {} }, "没有要保存的配置项");
 
-  // 8.5 方案管理仍是同一套语义（新建/改名/激活/删除都转调宿主）。
-  const created = (await call("message.configSchemeCreate", { name: "测试方案", from: "current" })).result;
+  // 8.5 方案管理仍是同一套语义（全部在宿主配置中心完成）。
+  const created = (await call("wb.configCenterSchemeCreate", { domain: "wb-addon-message", name: "测试方案", from: "current" })).result;
   assert(created.activeSchemeId && created.schemes.length === 2, "新建方案后共 2 个方案");
   const createdId = created.activeSchemeId;
-  const renamed = (await call("message.configSchemeRename", { id: createdId, name: "改名方案" })).result;
+  const renamed = (await call("wb.configCenterSchemeRename", { domain: "wb-addon-message", id: createdId, name: "改名方案" })).result;
   assert(renamed.schemes.find((s) => s.id === createdId).name === "改名方案", "方案改名生效");
-  await call("message.configSet", { values: { "float.position": "bottom-left" } });
-  const reset = (await call("message.configReset", {})).result;
+  await call("wb.configCenterSet", { domain: "wb-addon-message", values: { "float.position": "bottom-left" } });
+  const reset = (await call("wb.configCenterReset", { domain: "wb-addon-message" })).result;
   assert(reset.values["float.position"] === "bottom-right", "恢复默认后回到右下角");
   assert(!("float.position" in reset.overrides), "恢复默认后不再有覆盖项");
-  const backToDefault = (await call("message.configSchemeActivate", { id: "" })).result;
+  const backToDefault = (await call("wb.configCenterSchemeActivate", { domain: "wb-addon-message", id: "" })).result;
   assert(backToDefault.activeSchemeId === null, "id 传空回到默认配置");
-  const deleted = (await call("message.configSchemeDelete", { id: createdId })).result;
+  const deleted = (await call("wb.configCenterSchemeDelete", { domain: "wb-addon-message", id: createdId })).result;
   assert(deleted.schemes.every((s) => s.id !== createdId), "删除后方案不再出现");
   assert(deleted.schemes.length === 1, "只剩自动创建的「本机配置」");
 
   // 9. 保留期清理：已读且早于 readDays 的消息在下次发送时被物理删除。
-  await call("message.configSet", { values: { "retention.readDays": 7 } });
+  await call("wb.configCenterSet", { domain: "wb-addon-message", values: { "retention.readDays": 7 } });
   const db = host.db;
   const old = (await call("message.send", { title: "很久以前的已读" })).result.message;
   await call("message.markRead", { ids: [old.id] });
@@ -236,11 +233,14 @@ try {
   await expectFail("message.dataTables", {}, "没有业务插件注册 action");
   await expectFail("message.dataQuery", { table: "message" }, "没有业务插件注册 action");
 
-  // 11. Action 清单自证：兼容 action 仍在 schema 里（旧客户端还要用），且能被快照读到。
+  // 11. Action 清单自证：旧配置 action 已下线，业务 action 仍能被快照读到。
   const schema = (await call("message.actionSchema", {})).result;
   const names = (schema.actions || []).map((a) => a.name);
-  for (const name of ["message.send", "message.list", "message.unreadCount", "message.markRead", "message.stats", "message.configGet", "message.configSet", "message.configReset", "message.configSchemeCreate", "message.configSchemeRename", "message.configSchemeDelete", "message.configSchemeActivate", "message.actionSchema"]) {
+  for (const name of ["message.send", "message.list", "message.unreadCount", "message.markRead", "message.stats", "message.actionSchema"]) {
     assert(names.indexOf(name) >= 0 || name === "message.actionSchema", "actionSchema 应包含 " + name);
+  }
+  for (const name of ["message.configGet", "message.configSet", "message.configReset", "message.configSchemeCreate", "message.configSchemeRename", "message.configSchemeDelete", "message.configSchemeActivate"]) {
+    assert(names.indexOf(name) < 0, "旧配置兼容 action 应已下线：" + name);
   }
 
   // 12. 子插件调用路径：host.invoke 与 UI 来源同样可用（解耦只靠 action 契约）。

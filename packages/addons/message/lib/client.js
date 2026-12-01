@@ -1536,804 +1536,6 @@ var require_styles = __commonJS({
   }
 });
 
-// packages/addons/message/client/notify/notifier.cjs
-var require_notifier = __commonJS({
-  "packages/addons/message/client/notify/notifier.cjs"(exports2, module2) {
-    "use strict";
-    var DOMAIN = "wb-addon-message";
-    var BASE = "/workbench/api";
-    var CFG_TTL = 3e4;
-    var SUPPRESS_MS = 5e3;
-    var LEVELS = ["info", "success", "warning", "error"];
-    var state = {
-      running: false,
-      source: null,
-      listeners: /* @__PURE__ */ new Set(),
-      cfg: { at: 0, values: null },
-      audio: null,
-      lastKey: "",
-      lastAt: 0
-    };
-    function unwrap(r) {
-      return r && r.result !== void 0 ? r.result : r;
-    }
-    function call(action, args) {
-      return fetch(BASE + "/domains/" + DOMAIN + "/actions/" + action, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(args || {})
-      }).then(function(r) {
-        return r.json();
-      }).then(unwrap);
-    }
-    function loadConfig(force) {
-      var fresh = state.cfg.values && Date.now() - state.cfg.at < CFG_TTL;
-      if (!force && fresh) return Promise.resolve(state.cfg.values);
-      return call("message.configGet").then(function(body) {
-        if (!body || !body.values) return state.cfg.values || {};
-        state.cfg = { at: Date.now(), values: body.values };
-        return body.values;
-      }).catch(function() {
-        return state.cfg.values || {};
-      });
-    }
-    function ensureAudio() {
-      if (state.audio) return state.audio;
-      var Ctor = typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext) || null;
-      if (!Ctor) return null;
-      try {
-        state.audio = new Ctor();
-      } catch (e) {
-        state.audio = null;
-      }
-      return state.audio;
-    }
-    function unlock() {
-      var audio = ensureAudio();
-      if (audio && audio.state === "suspended" && typeof audio.resume === "function") audio.resume();
-    }
-    function installUnlock() {
-      if (typeof document === "undefined" || !document.addEventListener) return;
-      document.addEventListener("pointerdown", unlock, { once: true, capture: true, passive: true });
-    }
-    function inWindow(from, to, date) {
-      var minutes = date.getHours() * 60 + date.getMinutes();
-      var parse = function(text) {
-        var parts = String(text || "").split(":");
-        var h = Number(parts[0]);
-        var m = Number(parts[1]);
-        if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
-        return h * 60 + m;
-      };
-      var start2 = parse(from);
-      var end = parse(to);
-      if (start2 === null || end === null) return false;
-      if (start2 === end) return true;
-      if (start2 < end) return minutes >= start2 && minutes < end;
-      return minutes >= start2 || minutes < end;
-    }
-    function isQuiet(values, date) {
-      if (!values || values["quiet.enabled"] !== true) return false;
-      return inWindow(values["quiet.from"], values["quiet.to"], date);
-    }
-    function passQuiet(values, level) {
-      var levels = values && Array.isArray(values["quiet.levels"]) ? values["quiet.levels"] : ["warning", "error"];
-      return levels.indexOf(level) >= 0;
-    }
-    function playTone(level, volume) {
-      var audio = ensureAudio();
-      if (!audio) return false;
-      unlock();
-      var pattern;
-      var freq;
-      if (level === "error") {
-        freq = 520;
-        pattern = [130, 70, 130, 70, 130];
-      } else if (level === "warning") {
-        freq = 660;
-        pattern = [110, 60, 110, 60, 110];
-      } else {
-        freq = 880;
-        pattern = [90, 60, 90];
-      }
-      var gain = Math.max(0, Math.min(1, Number(volume === void 0 ? 0.4 : volume))) * 0.22;
-      var t = audio.currentTime + 0.01;
-      for (var i = 0; i < pattern.length; i += 1) {
-        var dur = pattern[i] / 1e3;
-        if (i % 2 === 0) {
-          var osc = audio.createOscillator();
-          var amp = audio.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          amp.gain.setValueAtTime(1e-4, t);
-          amp.gain.exponentialRampToValueAtTime(Math.max(2e-4, gain), t + 0.012);
-          amp.gain.exponentialRampToValueAtTime(1e-4, t + dur);
-          osc.connect(amp);
-          amp.connect(audio.destination);
-          osc.start(t);
-          osc.stop(t + dur + 0.02);
-        }
-        t += dur;
-      }
-      return true;
-    }
-    function maybePlay(values, message) {
-      if (!values) return false;
-      if (values["sound.enabled"] === false) return false;
-      if (!message || message.audience === "agent") return false;
-      var hidden = typeof document !== "undefined" && document.visibilityState === "hidden";
-      if (hidden && values["sound.whileHidden"] !== true) return false;
-      var level = LEVELS.indexOf(message.level) >= 0 ? message.level : "info";
-      if (isQuiet(values, /* @__PURE__ */ new Date()) && !passQuiet(values, level)) return false;
-      return playTone(level, values["sound.volume"]);
-    }
-    function subscribe(fn) {
-      if (typeof fn !== "function") return function() {
-      };
-      state.listeners.add(fn);
-      return function() {
-        state.listeners.delete(fn);
-      };
-    }
-    function broadcast(event, data) {
-      state.listeners.forEach(function(fn) {
-        try {
-          fn(event, data);
-        } catch (e) {
-        }
-      });
-    }
-    function handleEvent(payload) {
-      if (!payload || payload.domainId !== DOMAIN) return;
-      if (payload.event === "message.created") {
-        var created = payload.data && payload.data.message;
-        if (created && created.id) broadcast("message.created", { message: created });
-      } else if (payload.event === "message.read") {
-        broadcast("message.read", payload.data || {});
-        return;
-      }
-      if (payload.event !== "message.created") return;
-      var message = payload.data && payload.data.message;
-      if (!message || !message.id) return;
-      var now = Date.now();
-      if (state.lastKey === message.id && now - state.lastAt < SUPPRESS_MS) return;
-      state.lastKey = message.id;
-      state.lastAt = now;
-      loadConfig(false).then(function(values) {
-        maybePlay(values, message);
-      });
-    }
-    function start() {
-      if (state.running) return;
-      state.running = true;
-      installUnlock();
-      if (typeof window === "undefined" || typeof window.EventSource !== "function") return;
-      try {
-        state.source = new window.EventSource(BASE + "/events");
-        state.source.addEventListener("domain-event", function(event) {
-          try {
-            handleEvent(JSON.parse(event.data));
-          } catch (e) {
-          }
-        });
-      } catch (e) {
-        state.source = null;
-      }
-      loadConfig(true);
-    }
-    function stop() {
-      state.running = false;
-      if (state.source && typeof state.source.close === "function") state.source.close();
-      state.source = null;
-    }
-    function preview(level) {
-      var lv = LEVELS.indexOf(level) >= 0 ? level : "info";
-      return loadConfig(false).then(function(values) {
-        return playTone(lv, values["sound.volume"] === void 0 ? 0.4 : values["sound.volume"]);
-      });
-    }
-    module2.exports = {
-      start,
-      stop,
-      subscribe,
-      preview,
-      refreshConfig: function() {
-        return loadConfig(true).then(function(values) {
-          broadcast("config", { values: values || {} });
-          return values;
-        });
-      }
-    };
-  }
-});
-
-// packages/addons/lib/config-scheme-bar.cjs
-var require_config_scheme_bar = __commonJS({
-  "packages/addons/lib/config-scheme-bar.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var COPY = {
-      zh: {
-        title: "\u914D\u7F6E\u65B9\u6848",
-        none: "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF09",
-        create: "\u65B0\u5EFA\u65B9\u6848",
-        rename: "\u91CD\u547D\u540D",
-        remove: "\u5220\u9664",
-        namePlaceholder: "\u65B9\u6848\u540D\u79F0",
-        ok: "\u786E\u5B9A",
-        cancel: "\u53D6\u6D88",
-        current: "\u5F53\u524D\u65B9\u6848",
-        defaultHint: "\u672A\u9009\u62E9\u65B9\u6848\u65F6\u4F7F\u7528\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF1B\u4FEE\u6539\u4EFB\u610F\u8BBE\u7F6E\u4F1A\u81EA\u52A8\u65B0\u5EFA\u300C\u672C\u673A\u914D\u7F6E\u300D\u65B9\u6848\u3002",
-        syncedHint: "\u65B9\u6848\u4F1A\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\u4E00\u8D77\u8D70\uFF1B\u5F53\u524D\u9009\u4E2D\u54EA\u4E2A\u65B9\u6848\u53EA\u4FDD\u5B58\u5728\u672C\u673A\u3002",
-        confirmDelete: "\u5220\u9664\u5F53\u524D\u65B9\u6848\u540E\u4F1A\u56DE\u5230\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF0C\u786E\u5B9A\u5220\u9664\uFF1F",
-        createTitle: "\u65B0\u5EFA\u914D\u7F6E\u65B9\u6848",
-        renameTitle: "\u91CD\u547D\u540D\u914D\u7F6E\u65B9\u6848",
-        fromCurrent: "\u4ECE\u5F53\u524D\u65B9\u6848\u590D\u5236",
-        fromDefault: "\u4ECE\u63D2\u4EF6\u9ED8\u8BA4\u5F00\u59CB"
-      },
-      en: {
-        title: "Config scheme",
-        none: "No scheme (plugin defaults)",
-        create: "New scheme",
-        rename: "Rename",
-        remove: "Delete",
-        namePlaceholder: "Scheme name",
-        ok: "OK",
-        cancel: "Cancel",
-        current: "Active scheme",
-        defaultHint: 'With no scheme selected the plugin defaults apply. Editing any setting creates a local "My config" scheme automatically.',
-        syncedHint: "Schemes sync to the cloud and travel with backups; which scheme this device uses stays local.",
-        confirmDelete: "Deleting the active scheme returns to plugin defaults. Delete it?",
-        createTitle: "New config scheme",
-        renameTitle: "Rename config scheme",
-        fromCurrent: "Copy active scheme",
-        fromDefault: "Start from plugin defaults"
-      }
-    };
-    var styles = [
-      ".__P__-cfg-schemes{display:flex;flex-direction:column;gap:10px;padding:13px 16px;border:1px solid var(--cfg-line);border-radius:12px;background:var(--cfg-surface)}",
-      ".__P__-cfg-schemes-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
-      ".__P__-cfg-schemes-label{font-size:12.5px;font-weight:660;white-space:nowrap}",
-      ".__P__-cfg-schemes-select{border:1px solid var(--cfg-line);background:var(--dsw-alias-bg-base,transparent);color:inherit;border-radius:9px;padding:7px 11px;font:inherit;font-size:13px;line-height:1.4;outline:none;min-width:190px;max-width:100%}",
-      ".__P__-cfg-schemes-select:focus{border-color:var(--dsw-alias-brand-primary,currentColor);box-shadow:0 0 0 3px color-mix(in oklab,var(--dsw-alias-brand-primary,currentColor) 14%,transparent)}",
-      ".__P__-cfg-schemes-actions{display:flex;gap:7px;flex-wrap:wrap}",
-      ".__P__-cfg-sbtn{appearance:none;border:1px solid var(--cfg-line);background:transparent;color:inherit;border-radius:8px;padding:5px 11px;font:inherit;font-size:12px;line-height:1.5;cursor:pointer;transition:background .12s ease,border-color .12s ease}",
-      ".__P__-cfg-sbtn:hover:not(:disabled){background:var(--cfg-hover);border-color:color-mix(in oklab,currentColor 28%,var(--cfg-line))}",
-      ".__P__-cfg-sbtn:disabled{opacity:.5;cursor:default}",
-      ".__P__-cfg-sbtn.danger{color:var(--dsw-alias-state-error-primary,inherit)}",
-      ".__P__-cfg-schemes-form{display:flex;align-items:center;gap:7px;flex-wrap:wrap}",
-      ".__P__-cfg-schemes-input{flex:1 1 180px;min-width:120px;border:1px solid var(--cfg-line);background:var(--dsw-alias-bg-base,transparent);color:inherit;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;outline:none}",
-      ".__P__-cfg-schemes-input:focus{border-color:var(--dsw-alias-brand-primary,currentColor)}",
-      ".__P__-cfg-schemes-hint{font-size:11.5px;color:var(--cfg-muted);line-height:1.6}"
-    ];
-    function SchemeBar(props) {
-      var lang = props.lang === "en" ? "en" : "zh";
-      var c = props.copy ? Object.assign({}, COPY[lang], props.copy) : COPY[lang];
-      var prefix = props.prefix || "wb";
-      var cls = function(suffix) {
-        return "." + prefix + "-cfg-" + suffix;
-      };
-      var schemes = Array.isArray(props.schemes) ? props.schemes : [];
-      var activeId = props.activeId || "";
-      var busy = Boolean(props.busy);
-      var [editing, setEditing] = React.useState(null);
-      var [name, setName] = React.useState("");
-      var [from, setFrom] = React.useState("current");
-      function begin(mode) {
-        var current = schemes.filter(function(s) {
-          return s.id === activeId;
-        })[0];
-        setName(mode === "rename" && current ? current.name : "");
-        setFrom(current ? "current" : "default");
-        setEditing(mode);
-      }
-      function submit(event) {
-        if (event && event.preventDefault) event.preventDefault();
-        var value = String(name || "").trim();
-        if (!value || busy) return;
-        if (editing === "rename") props.onRename(activeId, value);
-        else props.onCreate(value, from);
-        setEditing(null);
-        setName("");
-      }
-      function remove() {
-        if (typeof window !== "undefined" && window.confirm && !window.confirm(c.confirmDelete)) return;
-        props.onDelete(activeId);
-      }
-      return h(
-        "div",
-        { className: prefix + "-cfg-schemes" },
-        h(
-          "div",
-          { className: prefix + "-cfg-schemes-main" },
-          h("span", { className: prefix + "-cfg-schemes-label" }, c.title),
-          h(
-            "select",
-            {
-              className: prefix + "-cfg-schemes-select",
-              value: activeId,
-              disabled: busy,
-              onChange: function(event) {
-                props.onActivate(event.target.value || null);
-              },
-              "aria-label": c.title
-            },
-            h("option", { value: "" }, c.none),
-            schemes.map(function(s) {
-              return h("option", { key: s.id, value: s.id }, s.name);
-            })
-          ),
-          h("span", { className: prefix + "-cfg-schemes-hint" }, activeId ? c.current : "")
-        ),
-        editing ? h(
-          "form",
-          { className: prefix + "-cfg-schemes-form", onSubmit: submit },
-          h("span", { className: prefix + "-cfg-schemes-label" }, editing === "rename" ? c.renameTitle : c.createTitle),
-          h("input", {
-            className: prefix + "-cfg-schemes-input",
-            value: name,
-            placeholder: c.namePlaceholder,
-            maxLength: 64,
-            autoFocus: true,
-            disabled: busy,
-            onChange: function(event) {
-              setName(event.target.value);
-            }
-          }),
-          editing === "create" && activeId ? h(
-            "select",
-            { className: prefix + "-cfg-schemes-select", value: from, disabled: busy, onChange: function(event) {
-              setFrom(event.target.value);
-            }, "aria-label": c.createTitle },
-            h("option", { value: "current" }, c.fromCurrent),
-            h("option", { value: "default" }, c.fromDefault)
-          ) : null,
-          h("button", { className: prefix + "-cfg-sbtn", type: "submit", disabled: busy || !String(name || "").trim() }, c.ok),
-          h("button", { className: prefix + "-cfg-sbtn", type: "button", disabled: busy, onClick: function() {
-            setEditing(null);
-          } }, c.cancel)
-        ) : h(
-          "div",
-          { className: prefix + "-cfg-schemes-actions" },
-          h("button", { className: prefix + "-cfg-sbtn", type: "button", disabled: busy, onClick: function() {
-            begin("create");
-          } }, c.create),
-          activeId ? h("button", { className: prefix + "-cfg-sbtn", type: "button", disabled: busy, onClick: function() {
-            begin("rename");
-          } }, c.rename) : null,
-          activeId ? h("button", { className: prefix + "-cfg-sbtn danger", type: "button", disabled: busy, onClick: remove }, c.remove) : null
-        ),
-        h("div", { className: prefix + "-cfg-schemes-hint" }, activeId ? c.syncedHint : c.defaultHint)
-      );
-    }
-    module2.exports = { SchemeBar, styles, COPY };
-  }
-});
-
-// packages/addons/message/client/views/config.cjs
-var require_config = __commonJS({
-  "packages/addons/message/client/views/config.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var notifier = require_notifier();
-    var SW = require_switch();
-    var NF = require_number_field();
-    var SB = require_config_scheme_bar();
-    var DOMAIN = "message";
-    var SCHEME_CSS = [
-      ".wbm-config{--cfg-line:var(--wbm-line,var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent)));--cfg-surface:var(--wbm-surface,var(--dsw-alias-bg-layer-1,transparent));--cfg-muted:var(--dsw-alias-label-secondary,color-mix(in oklab,currentColor 62%,transparent));--cfg-hover:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}"
-    ].concat(SB.styles).join("\n").split("__P__").join("wbm");
-    function unwrap(r) {
-      return r && r.result !== void 0 ? r.result : r;
-    }
-    function useConfig(api, fallback) {
-      var fb = fallback || {};
-      var stateS = React.useState({
-        ready: false,
-        values: Object.assign({}, fb),
-        items: [],
-        groups: [],
-        overrides: {},
-        error: "",
-        state: null
-      });
-      var state = stateS[0];
-      var setState = stateS[1];
-      React.useEffect(function() {
-        var alive = true;
-        Promise.resolve(api.call(DOMAIN + ".configGet")).then(function(r) {
-          if (!alive) return;
-          if (r && r.ok === false) throw new Error(r && r.error || "load failed");
-          var body = unwrap(r);
-          if (!body || !body.values) throw new Error("empty config");
-          setState({
-            ready: true,
-            values: Object.assign({}, fb, body.values),
-            items: body.items || [],
-            groups: body.groups || [],
-            overrides: body.overrides || {},
-            error: "",
-            state: body
-          });
-        }).catch(function(e) {
-          if (!alive) return;
-          setState({ ready: true, values: Object.assign({}, fb), items: [], groups: [], overrides: {}, error: String(e && e.message || e), state: null });
-        });
-        return function() {
-          alive = false;
-        };
-      }, [api]);
-      function setValues(next) {
-        if (!next || typeof next !== "object") return;
-        setState(function(prev) {
-          var values = Object.assign({}, prev.values, next);
-          var body = prev.state;
-          if (body && typeof body === "object") body = Object.assign({}, body, { values });
-          return Object.assign({}, prev, { values, state: body });
-        });
-      }
-      function setBody(body) {
-        if (!body) return;
-        setState({
-          ready: true,
-          values: Object.assign({}, fb, body.values || {}),
-          items: body.items || [],
-          groups: body.groups || [],
-          overrides: body.overrides || {},
-          error: "",
-          state: body
-        });
-      }
-      return Object.assign({}, state, { setValues, setBody });
-    }
-    function labelOf(item, lang) {
-      return lang === "en" ? item.en || item.zh || item.id : item.zh || item.en || item.id;
-    }
-    function hintOf(item, lang) {
-      return lang === "en" ? item.hintEn || "" : item.hintZh || "";
-    }
-    function ConfigView(props) {
-      var api = props.api;
-      var t = props.t;
-      var lang = props.lang;
-      var cfg = useConfig(api, {});
-      React.useEffect(function() {
-        if (typeof document === "undefined") return;
-        var old = document.getElementById("wb-addon-message-config-scheme-css");
-        if (old) {
-          old.textContent = SCHEME_CSS;
-          return;
-        }
-        var el = document.createElement("style");
-        el.id = "wb-addon-message-config-scheme-css";
-        el.textContent = SCHEME_CSS;
-        document.head.appendChild(el);
-      }, []);
-      var toastS = React.useState("");
-      var toast = toastS[0];
-      var setToast = toastS[1];
-      var localS = React.useState({});
-      var local = localS[0];
-      var setLocal = localS[1];
-      var schemeBusyS = React.useState(false);
-      var schemeBusy = schemeBusyS[0];
-      var setSchemeBusy = schemeBusyS[1];
-      var schemeNote = lang === "en" ? "Schemes sync to the cloud and travel with backups; which scheme this device uses stays local" : "\u914D\u7F6E\u65B9\u6848\u4F1A\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\uFF1B\u5F53\u524D\u9009\u4E2D\u54EA\u4E2A\u65B9\u6848\u53EA\u4FDD\u5B58\u5728\u672C\u673A";
-      function values() {
-        return Object.assign({}, cfg.values, local);
-      }
-      function toastOnce(message) {
-        setToast(message);
-        setTimeout(function() {
-          setToast("");
-        }, 2e3);
-      }
-      var seqRef = React.useRef(0);
-      function dropLocal(id, value) {
-        setLocal(function(prev) {
-          if (!(id in prev)) return prev;
-          if (JSON.stringify(prev[id]) !== JSON.stringify(value)) return prev;
-          var next = Object.assign({}, prev);
-          delete next[id];
-          return next;
-        });
-      }
-      function save(id, value) {
-        var seq = ++seqRef.current;
-        var patch = {};
-        patch[id] = value;
-        setLocal(function(prev) {
-          var next = Object.assign({}, prev);
-          next[id] = value;
-          return next;
-        });
-        return Promise.resolve(api.call(DOMAIN + ".configSet", { values: patch })).then(function(r) {
-          if (r && r.ok === false) throw new Error(r && r.error || t.loadFail);
-          var body = unwrap(r) || {};
-          if (seq !== seqRef.current) return body;
-          if (typeof cfg.setValues === "function") cfg.setValues(body.values);
-          setLocal({});
-          toastOnce(t.saved);
-          if (notifier && typeof notifier.refreshConfig === "function") notifier.refreshConfig();
-          return body;
-        }).catch(function(e) {
-          dropLocal(id, value);
-          toastOnce(String(e && e.message || e));
-        });
-      }
-      function schemeCall(action, args) {
-        setSchemeBusy(true);
-        return Promise.resolve(api.call(DOMAIN + "." + action, args || {})).then(function(r) {
-          if (r && r.ok === false) throw new Error(r && r.error || t.loadFail);
-          var body = unwrap(r) || {};
-          var next = body.state || body;
-          if (next && typeof cfg.setBody === "function") {
-            cfg.setBody(next);
-            seqRef.current += 1;
-            setLocal({});
-          }
-          toastOnce(t.saved);
-          if (notifier && typeof notifier.refreshConfig === "function") notifier.refreshConfig();
-        }).catch(function(e) {
-          toastOnce(String(e && e.message || e));
-        }).then(function() {
-          setSchemeBusy(false);
-        });
-      }
-      function resetAll() {
-        Promise.resolve(api.call(DOMAIN + ".configReset", {})).then(function(r) {
-          if (r && r.ok === false) throw new Error(r && r.error || t.loadFail);
-          var body = unwrap(r) || {};
-          if (typeof cfg.setValues === "function") cfg.setValues(body.values);
-          seqRef.current += 1;
-          setLocal({});
-          toastOnce(t.saved);
-          if (notifier && typeof notifier.refreshConfig === "function") notifier.refreshConfig();
-        }).catch(function(e) {
-          toastOnce(String(e && e.message || e));
-        });
-      }
-      function resetPositionRow() {
-        var custom = values()["float.customPos"];
-        return h(
-          "div",
-          { className: "wbm-field", key: "float.resetPos" },
-          h(
-            "div",
-            { className: "wbm-field-main" },
-            h("span", { className: "wbm-field-label" }, t.resetPos),
-            h("span", { className: "wbm-field-hint" }, t.resetPosHint)
-          ),
-          h(
-            "div",
-            { className: "wbm-field-ctl" },
-            h(
-              "button",
-              { type: "button", className: "wbm-btn", disabled: !custom, onClick: function() {
-                save("float.customPos", "");
-              } },
-              props.Icon ? h(props.Icon, { name: "reset", size: 12 }) : null,
-              h("span", null, t.resetPos)
-            )
-          )
-        );
-      }
-      function control(item) {
-        var value = values()[item.id];
-        if (item.type === "bool") {
-          return h(SW.Switch, {
-            h,
-            checked: value === true,
-            label: labelOf(item, lang),
-            onChange: function(next) {
-              save(item.id, next);
-            }
-          });
-        }
-        if (item.type === "number") {
-          var pct = Math.round((Number(value) || 0) * 100);
-          return h(
-            "span",
-            { className: "wbm-field-ctl" },
-            h("input", {
-              className: "wbm-range",
-              type: "range",
-              min: item.min === void 0 ? 0 : item.min,
-              max: item.max === void 0 ? 1 : item.max,
-              step: 0.05,
-              value: Number(value) || 0,
-              "aria-label": labelOf(item, lang),
-              onChange: function(e) {
-                save(item.id, Number(e.target.value));
-              }
-            }),
-            h("span", { className: "wbm-note" }, String(pct) + "%")
-          );
-        }
-        if (item.type === "int") {
-          return h(NF.NumberField, {
-            h,
-            lang,
-            value: value === void 0 ? "" : value,
-            min: item.min,
-            max: item.max,
-            integer: true,
-            ariaLabel: labelOf(item, lang),
-            onCommit: function(next) {
-              save(item.id, next);
-            }
-          });
-        }
-        if (item.type === "time") {
-          return h("input", {
-            className: "wbm-time",
-            type: "time",
-            value: value || "",
-            "aria-label": labelOf(item, lang),
-            onChange: function(e) {
-              save(item.id, e.target.value);
-            }
-          });
-        }
-        if (item.type === "enum") {
-          return h(
-            "select",
-            {
-              className: "wbm-select",
-              value: String(value === void 0 ? "" : value),
-              "aria-label": labelOf(item, lang),
-              onChange: function(e) {
-                var hit = (item.values || []).filter(function(option) {
-                  return String(option.value) === e.target.value;
-                })[0];
-                save(item.id, hit ? hit.value : e.target.value);
-              }
-            },
-            (item.values || []).map(function(option) {
-              return h("option", { key: String(option.value), value: String(option.value) }, lang === "en" ? option.en : option.zh);
-            })
-          );
-        }
-        if (item.type === "multi") {
-          var picked = Array.isArray(value) ? value : [];
-          return h(
-            "span",
-            { className: "wbm-multis" },
-            (item.values || []).map(function(option) {
-              var on = picked.indexOf(option.value) >= 0;
-              return h(
-                "label",
-                { className: "wbm-check", key: option.value },
-                h("input", {
-                  type: "checkbox",
-                  checked: on,
-                  onChange: function() {
-                    var next = picked.slice();
-                    if (on) next = next.filter(function(x) {
-                      return x !== option.value;
-                    });
-                    else next.push(option.value);
-                    save(item.id, next);
-                  }
-                }),
-                h("span", null, lang === "en" ? option.en : option.zh)
-              );
-            })
-          );
-        }
-        return h("input", {
-          className: "wbm-input",
-          type: "text",
-          value: String(value === void 0 ? "" : value),
-          "aria-label": labelOf(item, lang),
-          onChange: function(e) {
-            save(item.id, e.target.value);
-          }
-        });
-      }
-      function schemeBar() {
-        return h(SB.SchemeBar, {
-          key: "schemes",
-          lang,
-          prefix: "wbm",
-          schemes: cfg.state && cfg.state.schemes || [],
-          activeId: cfg.state && cfg.state.scheme ? cfg.state.scheme.id : "",
-          busy: schemeBusy,
-          onActivate: function(id) {
-            schemeCall("configSchemeActivate", { id: id || "" });
-          },
-          onCreate: function(name, from) {
-            schemeCall("configSchemeCreate", { name, from: from || "current" });
-          },
-          onRename: function(id, name) {
-            schemeCall("configSchemeRename", { id, name });
-          },
-          onDelete: function(id) {
-            schemeCall("configSchemeDelete", { id });
-          }
-        });
-      }
-      if (cfg.error) return h("div", { className: "wbm-err", role: "alert" }, h("span", null, cfg.error));
-      if (!cfg.ready) return h("div", { className: "wbm-empty", role: "status", "aria-busy": "true" }, t.loading);
-      if (!cfg.items.length) {
-        return h(
-          "div",
-          { className: "wbm-root wbm-config" },
-          h("div", { className: "wbm-note" }, schemeNote),
-          schemeBar(),
-          h("div", { className: "wbm-empty" }, t.noData),
-          toast ? h("div", { className: "wbm-toast", role: "status" }, toast) : null
-        );
-      }
-      var groups = cfg.groups.length ? cfg.groups : [{ id: "", zh: "", en: "" }];
-      return h(
-        "div",
-        { className: "wbm-root wbm-config" },
-        h(
-          "div",
-          { className: "wbm-toolbar" },
-          h("span", { className: "wbm-grow" }),
-          h(
-            "button",
-            { type: "button", className: "wbm-btn", onClick: resetAll },
-            props.Icon ? h(props.Icon, { name: "reset", size: 13 }) : null,
-            h("span", null, t.resetAll)
-          )
-        ),
-        h(
-          "div",
-          { className: "wbm-note" },
-          schemeNote
-        ),
-        schemeBar(),
-        groups.map(function(group) {
-          var items = cfg.items.filter(function(item) {
-            return item.group === group.id;
-          });
-          if (!items.length) return null;
-          return h(
-            "div",
-            { className: "wbm-section", key: group.id || "all" },
-            group.zh || group.en ? h("h3", null, lang === "en" ? group.en || group.zh : group.zh || group.en) : null,
-            items.map(function(item) {
-              return h(
-                "div",
-                { className: "wbm-field", key: item.id, "data-config": item.id },
-                h(
-                  "div",
-                  { className: "wbm-field-main" },
-                  h("span", { className: "wbm-field-label" }, labelOf(item, lang)),
-                  hintOf(item, lang) ? h("span", { className: "wbm-field-hint" }, hintOf(item, lang)) : null
-                ),
-                h(
-                  "div",
-                  { className: "wbm-field-ctl" },
-                  control(item),
-                  item.id.indexOf("sound.") === 0 && notifier && typeof notifier.preview === "function" ? h(
-                    "button",
-                    { type: "button", className: "wbm-btn", onClick: function() {
-                      notifier.preview("info");
-                    } },
-                    props.Icon ? h(props.Icon, { name: "play", size: 12 }) : null,
-                    h("span", null, t.preview)
-                  ) : null
-                )
-              );
-            }),
-            group.id === "float" ? resetPositionRow() : null
-          );
-        }),
-        h("div", { className: "wbm-note" }, t.quietNote),
-        h("div", { className: "wbm-note" }, t.readDaysNote),
-        toast ? h("div", { className: "wbm-toast", role: "status" }, toast) : null
-      );
-    }
-    module2.exports = { ConfigView, useConfig, DOMAIN };
-  }
-});
-
 // packages/addons/message/client/views/inbox.cjs
 var require_inbox = __commonJS({
   "packages/addons/message/client/views/inbox.cjs"(exports2, module2) {
@@ -2728,6 +1930,434 @@ var require_stats = __commonJS({
   }
 });
 
+// packages/addons/lib/config-client.cjs
+var require_config_client = __commonJS({
+  "packages/addons/lib/config-client.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var BASE = "/workbench/api";
+    var HOST_DOMAIN = "wb-shell";
+    var DEFAULT_TTL = 3e4;
+    var cache = /* @__PURE__ */ new Map();
+    var inflight = /* @__PURE__ */ new Map();
+    var listeners = /* @__PURE__ */ new Map();
+    var events = null;
+    var eventRefs = 0;
+    function mergeValues(fallback, values) {
+      var out = {};
+      var base = fallback && typeof fallback === "object" ? fallback : {};
+      var key;
+      for (key in base) {
+        if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
+      }
+      if (values && typeof values === "object") {
+        for (key in values) {
+          if (Object.prototype.hasOwnProperty.call(values, key)) out[key] = values[key];
+        }
+      }
+      return out;
+    }
+    function unwrap(reply) {
+      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
+      return reply;
+    }
+    function fetchHost(action, args) {
+      return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(args || {})
+      }).then(function(res) {
+        return res.json().catch(function() {
+          return { ok: false, error: "HTTP " + res.status };
+        });
+      });
+    }
+    function callHost(api, action, args) {
+      if (api && typeof api.call === "function") {
+        return Promise.resolve(api.call(action, args)).catch(function(error) {
+          return { ok: false, error: String(error && error.message || error) };
+        });
+      }
+      if (typeof fetch !== "function") return Promise.reject(new Error("\u5F53\u524D\u73AF\u5883\u6CA1\u6709 fetch\uFF0C\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3"));
+      return fetchHost(action, args);
+    }
+    function toSnapshot(body) {
+      var reply = unwrap(body);
+      if (!reply || typeof reply !== "object") throw new Error("\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3\u6CA1\u6709\u8FD4\u56DE\u5FEB\u7167");
+      if (reply.error) throw new Error(String(reply.error));
+      var declared = reply.declared && typeof reply.declared === "object" ? reply.declared : {};
+      return {
+        values: reply.values && typeof reply.values === "object" ? reply.values : {},
+        items: Array.isArray(declared.items) ? declared.items : [],
+        groups: Array.isArray(declared.groups) ? declared.groups : [],
+        overrides: reply.overrides && typeof reply.overrides === "object" ? reply.overrides : {},
+        schemes: Array.isArray(reply.schemes) ? reply.schemes : [],
+        activeSchemeId: reply.activeSchemeId || null
+      };
+    }
+    function notify(domain, payload) {
+      var set = listeners.get(domain);
+      if (!set) return;
+      set.forEach(function(fn) {
+        try {
+          fn(payload);
+        } catch (error) {
+        }
+      });
+    }
+    function storeSnapshot(domain, snapshot) {
+      cache.set(domain, { at: Date.now(), values: snapshot.values, snapshot });
+    }
+    function loadSnapshot(api, domain) {
+      return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
+    }
+    function readConfig(api, domain, fallback, ttlMs) {
+      var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
+      var hit = cache.get(domain);
+      if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
+      if (inflight.has(domain)) {
+        return inflight.get(domain).then(
+          function(values) {
+            return mergeValues(fallback, values);
+          },
+          function() {
+            return mergeValues(fallback, hit ? hit.values : null);
+          }
+        );
+      }
+      var pending = loadSnapshot(api, domain).then(function(snapshot) {
+        storeSnapshot(domain, snapshot);
+        notify(domain, { reason: "read", values: snapshot.values });
+        return snapshot.values;
+      });
+      inflight.set(domain, pending);
+      var clear = function() {
+        inflight.delete(domain);
+      };
+      pending.then(clear, clear);
+      return pending.then(
+        function(values) {
+          return mergeValues(fallback, values);
+        },
+        function() {
+          return mergeValues(fallback, hit ? hit.values : null);
+        }
+      );
+    }
+    function writeConfig(api, domain, values) {
+      return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
+        var snapshot = toSnapshot(body);
+        storeSnapshot(domain, snapshot);
+        notify(domain, { reason: "set", values: snapshot.values });
+        return snapshot.values;
+      });
+    }
+    function invalidateConfig(domain) {
+      cache.delete(domain);
+    }
+    function subscribeConfigChange(api, domain, cb) {
+      if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
+      };
+      var set = listeners.get(domain);
+      if (!set) {
+        set = /* @__PURE__ */ new Set();
+        listeners.set(domain, set);
+      }
+      var handler = typeof cb === "function" ? cb : function() {
+      };
+      set.add(handler);
+      if (!events) {
+        events = new window.EventSource(BASE + "/events");
+        events.addEventListener("domain-event", function(event) {
+          var payload;
+          try {
+            payload = JSON.parse(event.data);
+          } catch (error) {
+            return;
+          }
+          if (!payload || payload.event !== "host.config-changed") return;
+          var data = payload.data || {};
+          var target = data.domain || payload.domainId;
+          if (!target) return;
+          invalidateConfig(target);
+          notify(target, data);
+        });
+      }
+      eventRefs += 1;
+      var closed = false;
+      return function() {
+        if (closed) return;
+        closed = true;
+        set.delete(handler);
+        if (!set.size) listeners.delete(domain);
+        eventRefs -= 1;
+        if (eventRefs <= 0 && events) {
+          try {
+            events.close();
+          } catch (error) {
+          }
+          events = null;
+          eventRefs = 0;
+        }
+      };
+    }
+    function useConfig(api, domain, fallback) {
+      var initial = React.useMemo(function() {
+        return {
+          ready: false,
+          values: mergeValues(fallback, null),
+          items: [],
+          groups: [],
+          overrides: {},
+          schemes: [],
+          activeSchemeId: null,
+          error: ""
+        };
+      }, []);
+      var state = React.useState(initial);
+      var current = state[0];
+      var set = state[1];
+      React.useEffect(function() {
+        var alive = true;
+        loadSnapshot(api, domain).then(
+          function(snapshot) {
+            if (!alive) return;
+            storeSnapshot(domain, snapshot);
+            set({
+              ready: true,
+              values: mergeValues(fallback, snapshot.values),
+              items: snapshot.items,
+              groups: snapshot.groups,
+              overrides: snapshot.overrides,
+              schemes: snapshot.schemes,
+              activeSchemeId: snapshot.activeSchemeId,
+              error: ""
+            });
+          },
+          function(error) {
+            if (!alive) return;
+            set(function(prev) {
+              return {
+                ready: true,
+                values: prev.values,
+                items: prev.items,
+                groups: prev.groups,
+                overrides: prev.overrides,
+                schemes: prev.schemes,
+                activeSchemeId: prev.activeSchemeId,
+                error: String(error && error.message || error)
+              };
+            });
+          }
+        );
+        return function() {
+          alive = false;
+        };
+      }, [api, domain]);
+      return current;
+    }
+    module2.exports = {
+      useConfig,
+      readConfig,
+      writeConfig,
+      invalidateConfig,
+      subscribeConfigChange
+    };
+  }
+});
+
+// packages/addons/message/client/notify/notifier.cjs
+var require_notifier = __commonJS({
+  "packages/addons/message/client/notify/notifier.cjs"(exports2, module2) {
+    "use strict";
+    var DOMAIN = "wb-addon-message";
+    var BASE = "/workbench/api";
+    var CFG_TTL = 3e4;
+    var configClient = require_config_client();
+    var SUPPRESS_MS = 5e3;
+    var LEVELS = ["info", "success", "warning", "error"];
+    var state = {
+      running: false,
+      source: null,
+      listeners: /* @__PURE__ */ new Set(),
+      audio: null,
+      lastKey: "",
+      lastAt: 0
+    };
+    function loadConfig(force) {
+      if (force) configClient.invalidateConfig(DOMAIN);
+      return configClient.readConfig(null, DOMAIN, {}, CFG_TTL);
+    }
+    function ensureAudio() {
+      if (state.audio) return state.audio;
+      var Ctor = typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext) || null;
+      if (!Ctor) return null;
+      try {
+        state.audio = new Ctor();
+      } catch (e) {
+        state.audio = null;
+      }
+      return state.audio;
+    }
+    function unlock() {
+      var audio = ensureAudio();
+      if (audio && audio.state === "suspended" && typeof audio.resume === "function") audio.resume();
+    }
+    function installUnlock() {
+      if (typeof document === "undefined" || !document.addEventListener) return;
+      document.addEventListener("pointerdown", unlock, { once: true, capture: true, passive: true });
+    }
+    function inWindow(from, to, date) {
+      var minutes = date.getHours() * 60 + date.getMinutes();
+      var parse = function(text) {
+        var parts = String(text || "").split(":");
+        var h = Number(parts[0]);
+        var m = Number(parts[1]);
+        if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
+        return h * 60 + m;
+      };
+      var start2 = parse(from);
+      var end = parse(to);
+      if (start2 === null || end === null) return false;
+      if (start2 === end) return true;
+      if (start2 < end) return minutes >= start2 && minutes < end;
+      return minutes >= start2 || minutes < end;
+    }
+    function isQuiet(values, date) {
+      if (!values || values["quiet.enabled"] !== true) return false;
+      return inWindow(values["quiet.from"], values["quiet.to"], date);
+    }
+    function passQuiet(values, level) {
+      var levels = values && Array.isArray(values["quiet.levels"]) ? values["quiet.levels"] : ["warning", "error"];
+      return levels.indexOf(level) >= 0;
+    }
+    function playTone(level, volume) {
+      var audio = ensureAudio();
+      if (!audio) return false;
+      unlock();
+      var pattern;
+      var freq;
+      if (level === "error") {
+        freq = 520;
+        pattern = [130, 70, 130, 70, 130];
+      } else if (level === "warning") {
+        freq = 660;
+        pattern = [110, 60, 110, 60, 110];
+      } else {
+        freq = 880;
+        pattern = [90, 60, 90];
+      }
+      var gain = Math.max(0, Math.min(1, Number(volume === void 0 ? 0.4 : volume))) * 0.22;
+      var t = audio.currentTime + 0.01;
+      for (var i = 0; i < pattern.length; i += 1) {
+        var dur = pattern[i] / 1e3;
+        if (i % 2 === 0) {
+          var osc = audio.createOscillator();
+          var amp = audio.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          amp.gain.setValueAtTime(1e-4, t);
+          amp.gain.exponentialRampToValueAtTime(Math.max(2e-4, gain), t + 0.012);
+          amp.gain.exponentialRampToValueAtTime(1e-4, t + dur);
+          osc.connect(amp);
+          amp.connect(audio.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        }
+        t += dur;
+      }
+      return true;
+    }
+    function maybePlay(values, message) {
+      if (!values) return false;
+      if (values["sound.enabled"] === false) return false;
+      if (!message || message.audience === "agent") return false;
+      var hidden = typeof document !== "undefined" && document.visibilityState === "hidden";
+      if (hidden && values["sound.whileHidden"] !== true) return false;
+      var level = LEVELS.indexOf(message.level) >= 0 ? message.level : "info";
+      if (isQuiet(values, /* @__PURE__ */ new Date()) && !passQuiet(values, level)) return false;
+      return playTone(level, values["sound.volume"]);
+    }
+    function subscribe(fn) {
+      if (typeof fn !== "function") return function() {
+      };
+      state.listeners.add(fn);
+      return function() {
+        state.listeners.delete(fn);
+      };
+    }
+    function broadcast(event, data) {
+      state.listeners.forEach(function(fn) {
+        try {
+          fn(event, data);
+        } catch (e) {
+        }
+      });
+    }
+    function handleEvent(payload) {
+      if (!payload || payload.domainId !== DOMAIN) return;
+      if (payload.event === "message.created") {
+        var created = payload.data && payload.data.message;
+        if (created && created.id) broadcast("message.created", { message: created });
+      } else if (payload.event === "message.read") {
+        broadcast("message.read", payload.data || {});
+        return;
+      }
+      if (payload.event !== "message.created") return;
+      var message = payload.data && payload.data.message;
+      if (!message || !message.id) return;
+      var now = Date.now();
+      if (state.lastKey === message.id && now - state.lastAt < SUPPRESS_MS) return;
+      state.lastKey = message.id;
+      state.lastAt = now;
+      loadConfig(false).then(function(values) {
+        maybePlay(values, message);
+      });
+    }
+    function start() {
+      if (state.running) return;
+      state.running = true;
+      installUnlock();
+      if (typeof window === "undefined" || typeof window.EventSource !== "function") return;
+      try {
+        state.source = new window.EventSource(BASE + "/events");
+        state.source.addEventListener("domain-event", function(event) {
+          try {
+            handleEvent(JSON.parse(event.data));
+          } catch (e) {
+          }
+        });
+      } catch (e) {
+        state.source = null;
+      }
+      loadConfig(true);
+    }
+    function stop() {
+      state.running = false;
+      if (state.source && typeof state.source.close === "function") state.source.close();
+      state.source = null;
+    }
+    function preview(level) {
+      var lv = LEVELS.indexOf(level) >= 0 ? level : "info";
+      return loadConfig(false).then(function(values) {
+        return playTone(lv, values["sound.volume"] === void 0 ? 0.4 : values["sound.volume"]);
+      });
+    }
+    module2.exports = {
+      start,
+      stop,
+      subscribe,
+      preview,
+      refreshConfig: function() {
+        return loadConfig(true).then(function(values) {
+          broadcast("config", { values: values || {} });
+          return values;
+        });
+      }
+    };
+  }
+});
+
 // packages/addons/message/client/float/style.cjs
 var require_style = __commonJS({
   "packages/addons/message/client/float/style.cjs"(exports2, module2) {
@@ -3029,6 +2659,7 @@ var require_mount = __commonJS({
     var styles = require_style();
     var buttons = require_button();
     var geo = require_geometry();
+    var configClient = require_config_client();
     var DOMAIN = "wb-addon-message";
     var BASE = "/workbench/api";
     var STYLE_ID = "wb-message-float-style";
@@ -3062,6 +2693,19 @@ var require_mount = __commonJS({
         });
       };
     }
+    function makeConfigApi(fetchImpl) {
+      return {
+        call: function(action, args) {
+          return fetchImpl(BASE + "/domains/wb-shell/actions/" + encodeURIComponent(action), {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(args || {})
+          }).then(function(res) {
+            return res.json();
+          });
+        }
+      };
+    }
     function createMount(options) {
       var opts = options || {};
       var doc = opts.doc || (typeof document !== "undefined" ? document : null);
@@ -3070,6 +2714,7 @@ var require_mount = __commonJS({
       var notifier = opts.notifier || null;
       var fetchImpl = opts.fetchImpl || (win && win.fetch ? win.fetch.bind(win) : null);
       var call = fetchImpl ? makeCall(fetchImpl) : null;
+      var configApi = fetchImpl ? makeConfigApi(fetchImpl) : null;
       var state = {
         mounted: false,
         root: null,
@@ -3233,7 +2878,7 @@ var require_mount = __commonJS({
         var text = geo.formatPos(state.rx, state.ry);
         state.customText = text;
         state.hasCustom = true;
-        Promise.resolve(call("message.configSet", { values: { "float.customPos": text } })).catch(function() {
+        Promise.resolve(configClient.writeConfig(configApi, DOMAIN, { "float.customPos": text })).catch(function() {
         });
       }
       function applyConfig(values) {
@@ -3449,10 +3094,8 @@ var require_mount = __commonJS({
       }
       function loadConfig() {
         if (!call) return Promise.resolve(state.enabled);
-        return call("message.configGet", {}).then(function(body) {
-          applyConfig(body && body.values);
-          return state.enabled;
-        }).catch(function() {
+        return configClient.readConfig(configApi, DOMAIN, {}, 3e4).then(function(values) {
+          applyConfig(values);
           return state.enabled;
         });
       }
@@ -3591,7 +3234,6 @@ var require_inject_styles = __commonJS({
   var icons = require_icons2(), ICONS = icons.ICONS, Icon2 = icons.Icon, tabIcon = icons.tabIcon;
   var COPY = require_copy();
   var CSS = require_styles();
-  var configView = require_config();
   var inboxFactory = require_inbox();
   var statsFactory = require_stats();
   var notifier = require_notifier();
@@ -3613,7 +3255,6 @@ var require_inject_styles = __commonJS({
   }
   var Inbox2 = withCopy(InboxView, null);
   var Stats = withCopy(StatsView, null);
-  var Config = withCopy(configView.ConfigView, null);
   var injectStyles = require_inject_styles();
   function ensureStyles() {
     injectStyles({ id: "wb-message-style", css: CSS, addon: "wb-addon-message" });
@@ -3621,7 +3262,7 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.3.4",
+    version: "0.4.0",
     icon: ICONS["message-square"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: Stats },

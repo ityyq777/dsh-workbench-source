@@ -1542,12 +1542,249 @@ var require_layer = __commonJS({
   }
 });
 
+// packages/addons/lib/config-client.cjs
+var require_config_client = __commonJS({
+  "packages/addons/lib/config-client.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var BASE = "/workbench/api";
+    var HOST_DOMAIN = "wb-shell";
+    var DEFAULT_TTL = 3e4;
+    var cache = /* @__PURE__ */ new Map();
+    var inflight = /* @__PURE__ */ new Map();
+    var listeners = /* @__PURE__ */ new Map();
+    var events = null;
+    var eventRefs = 0;
+    function mergeValues(fallback, values) {
+      var out = {};
+      var base = fallback && typeof fallback === "object" ? fallback : {};
+      var key;
+      for (key in base) {
+        if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
+      }
+      if (values && typeof values === "object") {
+        for (key in values) {
+          if (Object.prototype.hasOwnProperty.call(values, key)) out[key] = values[key];
+        }
+      }
+      return out;
+    }
+    function unwrap(reply) {
+      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
+      return reply;
+    }
+    function fetchHost(action, args) {
+      return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(args || {})
+      }).then(function(res) {
+        return res.json().catch(function() {
+          return { ok: false, error: "HTTP " + res.status };
+        });
+      });
+    }
+    function callHost(api, action, args) {
+      if (api && typeof api.call === "function") {
+        return Promise.resolve(api.call(action, args)).catch(function(error) {
+          return { ok: false, error: String(error && error.message || error) };
+        });
+      }
+      if (typeof fetch !== "function") return Promise.reject(new Error("\u5F53\u524D\u73AF\u5883\u6CA1\u6709 fetch\uFF0C\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3"));
+      return fetchHost(action, args);
+    }
+    function toSnapshot(body) {
+      var reply = unwrap(body);
+      if (!reply || typeof reply !== "object") throw new Error("\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3\u6CA1\u6709\u8FD4\u56DE\u5FEB\u7167");
+      if (reply.error) throw new Error(String(reply.error));
+      var declared = reply.declared && typeof reply.declared === "object" ? reply.declared : {};
+      return {
+        values: reply.values && typeof reply.values === "object" ? reply.values : {},
+        items: Array.isArray(declared.items) ? declared.items : [],
+        groups: Array.isArray(declared.groups) ? declared.groups : [],
+        overrides: reply.overrides && typeof reply.overrides === "object" ? reply.overrides : {},
+        schemes: Array.isArray(reply.schemes) ? reply.schemes : [],
+        activeSchemeId: reply.activeSchemeId || null
+      };
+    }
+    function notify(domain, payload) {
+      var set = listeners.get(domain);
+      if (!set) return;
+      set.forEach(function(fn) {
+        try {
+          fn(payload);
+        } catch (error) {
+        }
+      });
+    }
+    function storeSnapshot(domain, snapshot) {
+      cache.set(domain, { at: Date.now(), values: snapshot.values, snapshot });
+    }
+    function loadSnapshot(api, domain) {
+      return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
+    }
+    function readConfig(api, domain, fallback, ttlMs) {
+      var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
+      var hit = cache.get(domain);
+      if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
+      if (inflight.has(domain)) {
+        return inflight.get(domain).then(
+          function(values) {
+            return mergeValues(fallback, values);
+          },
+          function() {
+            return mergeValues(fallback, hit ? hit.values : null);
+          }
+        );
+      }
+      var pending = loadSnapshot(api, domain).then(function(snapshot) {
+        storeSnapshot(domain, snapshot);
+        notify(domain, { reason: "read", values: snapshot.values });
+        return snapshot.values;
+      });
+      inflight.set(domain, pending);
+      var clear = function() {
+        inflight.delete(domain);
+      };
+      pending.then(clear, clear);
+      return pending.then(
+        function(values) {
+          return mergeValues(fallback, values);
+        },
+        function() {
+          return mergeValues(fallback, hit ? hit.values : null);
+        }
+      );
+    }
+    function writeConfig(api, domain, values) {
+      return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
+        var snapshot = toSnapshot(body);
+        storeSnapshot(domain, snapshot);
+        notify(domain, { reason: "set", values: snapshot.values });
+        return snapshot.values;
+      });
+    }
+    function invalidateConfig(domain) {
+      cache.delete(domain);
+    }
+    function subscribeConfigChange(api, domain, cb) {
+      if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
+      };
+      var set = listeners.get(domain);
+      if (!set) {
+        set = /* @__PURE__ */ new Set();
+        listeners.set(domain, set);
+      }
+      var handler = typeof cb === "function" ? cb : function() {
+      };
+      set.add(handler);
+      if (!events) {
+        events = new window.EventSource(BASE + "/events");
+        events.addEventListener("domain-event", function(event) {
+          var payload;
+          try {
+            payload = JSON.parse(event.data);
+          } catch (error) {
+            return;
+          }
+          if (!payload || payload.event !== "host.config-changed") return;
+          var data = payload.data || {};
+          var target = data.domain || payload.domainId;
+          if (!target) return;
+          invalidateConfig(target);
+          notify(target, data);
+        });
+      }
+      eventRefs += 1;
+      var closed = false;
+      return function() {
+        if (closed) return;
+        closed = true;
+        set.delete(handler);
+        if (!set.size) listeners.delete(domain);
+        eventRefs -= 1;
+        if (eventRefs <= 0 && events) {
+          try {
+            events.close();
+          } catch (error) {
+          }
+          events = null;
+          eventRefs = 0;
+        }
+      };
+    }
+    function useConfig(api, domain, fallback) {
+      var initial = React.useMemo(function() {
+        return {
+          ready: false,
+          values: mergeValues(fallback, null),
+          items: [],
+          groups: [],
+          overrides: {},
+          schemes: [],
+          activeSchemeId: null,
+          error: ""
+        };
+      }, []);
+      var state = React.useState(initial);
+      var current = state[0];
+      var set = state[1];
+      React.useEffect(function() {
+        var alive = true;
+        loadSnapshot(api, domain).then(
+          function(snapshot) {
+            if (!alive) return;
+            storeSnapshot(domain, snapshot);
+            set({
+              ready: true,
+              values: mergeValues(fallback, snapshot.values),
+              items: snapshot.items,
+              groups: snapshot.groups,
+              overrides: snapshot.overrides,
+              schemes: snapshot.schemes,
+              activeSchemeId: snapshot.activeSchemeId,
+              error: ""
+            });
+          },
+          function(error) {
+            if (!alive) return;
+            set(function(prev) {
+              return {
+                ready: true,
+                values: prev.values,
+                items: prev.items,
+                groups: prev.groups,
+                overrides: prev.overrides,
+                schemes: prev.schemes,
+                activeSchemeId: prev.activeSchemeId,
+                error: String(error && error.message || error)
+              };
+            });
+          }
+        );
+        return function() {
+          alive = false;
+        };
+      }, [api, domain]);
+      return current;
+    }
+    module2.exports = {
+      useConfig,
+      readConfig,
+      writeConfig,
+      invalidateConfig,
+      subscribeConfigChange
+    };
+  }
+});
+
 // packages/addons/danmaku/client/overlay/mount.cjs
 var require_mount = __commonJS({
   "packages/addons/danmaku/client/overlay/mount.cjs"(exports2, module2) {
     "use strict";
     var overlayStyle = require_style();
     var layerModule = require_layer();
+    var configClient = require_config_client();
     var DOMAIN = "wb-addon-danmaku";
     var ACTION_PREFIX = "danmaku.";
     var STYLE_ID2 = "wbdm-dm-styles";
@@ -1663,19 +1900,11 @@ var require_mount = __commonJS({
         if (visible) place(config.layer);
       }
       function refresh() {
-        return call("configGet", {}).then(function(res) {
-          var result = res && res.result ? res.result : res;
-          if (res && res.ok && result && result.values) {
+        return configClient.readConfig(null, DOMAIN, DEFAULTS, 0).then(function(values) {
+          if (values && typeof values === "object") {
             retries = 0;
             configLoaded = true;
-            apply(result.values);
-            return;
-          }
-          throw new Error(res && res.error || "\u914D\u7F6E\u8BFB\u53D6\u5931\u8D25");
-        }).catch(function() {
-          if (retries < 5) {
-            retries += 1;
-            window.setTimeout(refresh, 1500 * retries);
+            apply(values);
           }
         });
       }
@@ -2993,7 +3222,7 @@ function definition(host) {
   var tab = makeTab(host.react);
   return {
     id: ADDON_ID,
-    version: "0.3.3",
+    version: "0.4.0",
     icon: tab("megaphone"),
     views: [
       {

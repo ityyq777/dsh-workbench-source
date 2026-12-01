@@ -6,7 +6,7 @@
  * 当前生效值，读取全部走 api.config.values()（宿主整批写入后由 onChange 让缓存失效），
  * 不再自建配置表、不再读写 meta、也不再把配置塞进同步与备份。
  *
- * 保留的 message.configXxx / message.configSchemeXxx 只是旧客户端的兼容层（标记已废弃），
+ * 插件不再注册 message.config*（旧配置兼容 action） / message.config*（旧配置兼容 action） 兼容 action，
  * 内部原样转调宿主 wb.configCenter* 的 action 并返回宿主结果。
  */
 
@@ -181,7 +181,6 @@ export function configDecl() {
 // ---------------------------------------------------------------------------
 
 let hostConfig = null;
-let hostCall = null;
 let stopListening = null;
 let valuesCache = null;
 
@@ -204,7 +203,6 @@ export function bindHostConfig(api) {
   }
   stopListening = null;
   valuesCache = null;
-  hostCall = api && typeof api.call === "function" ? api.call : null;
   hostConfig = api && api.config && typeof api.config.values === "function" ? api.config : null;
   if (!hostConfig || typeof hostConfig.onChange !== "function") return;
   try {
@@ -306,101 +304,4 @@ export function configState(_db) {
     scheme: loaded.scheme,
     schemes: [],
   };
-}
-
-// ---------------------------------------------------------------------------
-// 兼容 action：旧客户端仍在调 message.configXxx，全部转调宿主统一配置中心
-// ---------------------------------------------------------------------------
-
-/** 调宿主 action 并取出结果（api.call 返回 { result, text, domainId } 信封）。 */
-async function callHost(action, args) {
-  if (typeof hostCall !== "function") {
-    throw new Error("消息配置已由宿主统一配置中心接管，但当前宿主没有提供 action 调用入口（api.call）");
-  }
-  const out = await hostCall(action, args);
-  return out && typeof out === "object" && "result" in out ? out.result : out;
-}
-
-function itemCount(result) {
-  if (result && result.declared && Array.isArray(result.declared.items)) return result.declared.items.length;
-  return Object.keys((result && result.values) || {}).length;
-}
-
-/** 宿主的 changed 是 [{ key, value }]，旧版是配置项 id 数组，两种都渲染得出来。 */
-function changedText(result) {
-  return ((result && result.changed) || [])
-    .map((entry) => (entry && typeof entry === "object" ? entry.key : entry))
-    .join("、");
-}
-
-function schemeNameOf(result) {
-  const schemes = (result && result.schemes) || [];
-  const id = result && result.activeSchemeId;
-  const hit = id ? schemes.find((scheme) => scheme.id === id) : null;
-  return hit ? hit.name : "默认配置";
-}
-
-const DEPRECATED = "【已废弃，保留一个版本】已由宿主统一配置中心接管（等价 ";
-
-export function registerConfigActions(api) {
-  const domain = CONFIG_DOMAIN;
-
-  api.action("message.configGet", {
-    description: DEPRECATED + "wb.configCenterGet domain=wb-addon-message）。只读：消息配置的声明、当前生效值、覆盖项与方案列表；新代码请直接调宿主 action。",
-    input: { type: "object", properties: {}, additionalProperties: false },
-    execute: async () => callHost("wb.configCenterGet", { domain: domain }),
-    render: (r) => "消息配置 " + itemCount(r) + " 项；覆盖 " + Object.keys((r && r.overrides) || {}).length + " 项。",
-  });
-
-  api.action("message.configSet", {
-    description: DEPRECATED + "wb.configCenterSet）。写入配置覆盖项，值由宿主按声明校验（越界/格式错会抛错）；没有当前方案时宿主自动建「本机配置」并激活。",
-    input: {
-      type: "object",
-      properties: {
-        values: { type: "object", description: "要写入的配置项，如 {\"sound.enabled\": false, \"quiet.from\": \"22:30\"}" },
-      },
-      required: ["values"],
-    },
-    examples: [{ purpose: "关闭提示音并设置免打扰", args: { values: { "sound.enabled": false, "quiet.enabled": true, "quiet.from": "22:30" } } }],
-    execute: async (args) => callHost("wb.configCenterSet", { domain: domain, values: args && args.values }),
-    render: (r) => "已更新消息配置：" + changedText(r),
-  });
-
-  api.action("message.configReset", {
-    description: DEPRECATED + "wb.configCenterReset）。从当前方案里清除配置覆盖项；不传 ids 表示全部重置。",
-    input: {
-      type: "object",
-      properties: { ids: { type: "array", items: { type: "string" }, description: "要重置的配置项 id 列表" } },
-    },
-    execute: async (args) => callHost("wb.configCenterReset", { domain: domain, keys: args && args.ids }),
-    render: (r) => "已重置 " + ((r && r.reset) || []).length + " 个配置项。",
-  });
-
-  api.action("message.configSchemeCreate", {
-    description: DEPRECATED + "wb.configCenterSchemeCreate）。新建配置方案并立即切换过去；from=current 复制当前值，from=default 从声明默认值开始。",
-    input: { type: "object", properties: { name: { type: "string", description: "方案名称，1–100 个字" }, from: { type: "string", enum: ["current", "default"] } }, required: ["name"] },
-    execute: async (args) => callHost("wb.configCenterSchemeCreate", { domain: domain, name: args && args.name, from: args && args.from }),
-    render: (r) => "已新建并启用配置方案：" + schemeNameOf(r),
-  });
-
-  api.action("message.configSchemeRename", {
-    description: DEPRECATED + "wb.configCenterSchemeRename）。重命名配置方案。",
-    input: { type: "object", properties: { id: { type: "string" }, name: { type: "string" } }, required: ["id", "name"] },
-    execute: async (args) => callHost("wb.configCenterSchemeRename", { domain: domain, id: args && args.id, name: args && args.name }),
-    render: (r) => "配置方案已改名：" + schemeNameOf(r),
-  });
-
-  api.action("message.configSchemeDelete", {
-    description: DEPRECATED + "wb.configCenterSchemeDelete）。软删除配置方案；删除当前方案后回到声明默认值。",
-    input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
-    execute: async (args) => callHost("wb.configCenterSchemeDelete", { domain: domain, id: args && args.id }),
-    render: (r) => "配置方案已删除，当前方案 " + schemeNameOf(r),
-  });
-
-  api.action("message.configSchemeActivate", {
-    description: DEPRECATED + "wb.configCenterSchemeActivate）。切换当前设备的配置方案；id 传空表示不使用方案、回到声明默认配置。",
-    input: { type: "object", properties: { id: { type: "string" } } },
-    execute: async (args) => callHost("wb.configCenterSchemeActivate", { domain: domain, id: args && args.id }),
-    render: (r) => (r && r.activeSchemeId ? "已切换配置方案" : "已改为不使用方案（插件默认配置）"),
-  });
 }

@@ -40,7 +40,7 @@ const charts = load('../packages/addons/tasks/client/stats/charts.cjs', {
   './trend-interaction.cjs': { useTrendInteraction: () => ({}) },
 });
 const view = load('../packages/addons/tasks/client/views/stats.cjs', {
-  react:React, '../stats/charts.cjs':charts, './config.cjs':{useConfig:()=>({ready:true,values:{}})},
+  react:React, '../stats/charts.cjs':charts, '../../../lib/config-client.cjs':{useConfig:()=>({ready:true,values:{}})},
   '../item/recent-columns.cjs':()=>[], '../item/ranking-name.cjs':()=>({key:'title'}), '../stats/heatmap.cjs':()=>null, '../stats/today.cjs':()=>null, '../stats/timeline-section.cjs':{TimelineSection:()=>null},
   '../stats/task-link.cjs':()=>null,
   '../stats/node-scope-picker.cjs':()=>null,
