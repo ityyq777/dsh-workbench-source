@@ -10,13 +10,14 @@ var Heatmap = require("../stats/heatmap.cjs");
 var Today = require("../stats/today.cjs");
 var TimelineSection = require("../stats/timeline-section.cjs").TimelineSection;
 var listState = require("../stats/list-state.cjs");
+var NodeScopePicker = require("../stats/node-scope-picker.cjs");
 
 var COPY = {
   zh: {
     title: "任务统计", range7: "近 7 天", range30: "近 30 天", range90: "近 90 天", range365: "近 1 年", rangeAll: "全部",
-    secToday: "今日", secTodayNote: "服务端当日快照，不随上方时间范围变化",
+    secToday: "今日", secTodayNote: "服务端当日快照，不随上方时间范围变化；跟随上方任务节点范围",
     secHealth: "总体健康度", secHealthNote: "存量口径；「范围内」两项跟随时间范围",
-    secActivity: "活动与趋势", secActivityNote: "事件趋势跟随时间范围，年度活动覆盖整年",
+    secActivity: "活动与趋势", secActivityNote: "事件趋势跟随时间范围，年度活动覆盖整年；两者都跟随任务节点范围",
     secDist: "分布", secDistNote: "当前存量结构，点柱形可下钻到记录页",
     secRisk: "风险", secRiskNote: "当前存量；账龄与清单同一口径",
     secRank: "排行", secRankNote: "按任务表 / 任务组 / 工作区聚合",
@@ -24,6 +25,10 @@ var COPY = {
     rangeFrom: "起始日期", rangeTo: "终止日期", rangeClear: "清除自定义范围",
     rangeCustom: "自定义日期范围", rangeIncomplete: "请选择完整的起始与终止日期",
     rangeInvalid: "起始日期不能晚于终止日期",
+    nodeScope: "任务节点", nodeScopeAll: "全部", nodeScopeSearch: "搜索任务组或任务表",
+    nodeScopeEmpty: "没有匹配的任务节点", nodeScopeAria: "任务节点范围：作用于本页全部统计",
+    nodeScopeTables: "{n} 张任务表", nodeScopeTreeFail: "节点树读取失败，已按「全部」统计",
+    noDataScope: "所选任务节点下还没有任务。换一个节点，或在「记录」里创建任务",
     total: "总任务", active: "已开启", overdue: "逾期", completion: "完成率",
     dueToday: "今日到期", dueNext7: "未来 7 天到期", newInRange: "范围内新增", avgCycle: "平均完成周期",
     days: "天", current: "当前", inRange: "范围内", ofTotal: "占总量", ofActive: "占已开启",
@@ -55,9 +60,9 @@ var COPY = {
   },
   en: {
     title: "Task stats", range7: "7 days", range30: "30 days", range90: "90 days", range365: "1 year", rangeAll: "All",
-    secToday: "Today", secTodayNote: "Server-side snapshot for today; the range above does not affect it",
+    secToday: "Today", secTodayNote: "Server-side snapshot for today; the range above does not affect it, the task node scope does",
     secHealth: "Health", secHealthNote: "Current stock; the two in-range figures follow the range above",
-    secActivity: "Activity & trend", secActivityNote: "The event trend follows the range; annual activity covers the whole year",
+    secActivity: "Activity & trend", secActivityNote: "Event trend follows the range and the whole year for annual activity; both follow the task node scope",
     secDist: "Distribution", secDistNote: "Current stock; click a bar to list matching tasks",
     secRisk: "Risk", secRiskNote: "Current stock; aging and the overdue list share one scope",
     secRank: "Rankings", secRankNote: "Grouped by task table / group / workspace",
@@ -65,6 +70,10 @@ var COPY = {
     rangeFrom: "Start date", rangeTo: "End date", rangeClear: "Clear custom range",
     rangeCustom: "Custom date range", rangeIncomplete: "Pick both start and end dates",
     rangeInvalid: "Start date must not be after end date",
+    nodeScope: "Task node", nodeScopeAll: "All", nodeScopeSearch: "Search task groups or tables",
+    nodeScopeEmpty: "No matching task node", nodeScopeAria: "Task node scope: applies to every figure on this page",
+    nodeScopeTables: "{n} task tables", nodeScopeTreeFail: "Could not load the node tree; counting all tasks",
+    noDataScope: "No tasks under the selected task node. Pick another node or create tasks in Tasks",
     total: "Tasks", active: "Active", overdue: "Overdue", completion: "Completion",
     dueToday: "Due today", dueNext7: "Due next 7d", newInRange: "New in range", avgCycle: "Avg cycle",
     days: "d", current: "Current", inRange: "In range", ofTotal: "of total", ofActive: "of active",
@@ -178,6 +187,14 @@ function TasksStatsBody(props) {
   var err = errPair[0], setErr = errPair[1];
   var loadPair = React.useState(true);
   var loading = loadPair[0], setLoading = loadPair[1];
+  // 「任务节点」是作用于整页的全局范围：空串表示根节点「全部」，此时不传 nodeId，口径与旧版本完全一致。
+  // 放在 data/err/loading 之后声明，避免改变既有 data 槽位（前端渲染测试按槽位注入 fixture）。
+  var nodePair = React.useState("");
+  var nodeId = nodePair[0], setNodeId = nodePair[1];
+  var treePair = React.useState(null);
+  var tree = treePair[0], setTree = treePair[1];
+  var treeFailPair = React.useState(false);
+  var treeFail = treeFailPair[0], setTreeFail = treeFailPair[1];
   var req = React.useRef(0);
   var customPair = React.useState(null);
   var custom = customPair[0], setCustom = customPair[1];
@@ -213,6 +230,7 @@ function TasksStatsBody(props) {
       recentShutdownLimit: cfgLimit("stats.recentShutdownLimit"),
       recentClaimedLimit: cfgLimit("stats.recentClaimedLimit"),
     };
+    if (nodeId) args.nodeId = nodeId;
     if (customOk) { args.from = customFrom; args.to = customTo; } else { args.range = range; }
     return Promise.resolve(api.call("tasks.statsReport", args))
       .then(function (r) { return r && r.result !== undefined ? r.result : r; })
@@ -225,9 +243,26 @@ function TasksStatsBody(props) {
         setErr(String((e && e.message) || e || "load failed"));
       })
       .then(function () { if (id === req.current) setLoading(false); });
-  }, [api, range, dimension, customOk, customFrom, customTo, cfgTop, cfg]);
+  }, [api, range, dimension, nodeId, customOk, customFrom, customTo, cfgTop, cfg]);
 
   React.useEffect(function () { if (props.active !== false) load(true); }, [load, props.active]);
+
+  // 节点树只取一次；失败时降级成只有「全部」的选择器，不阻塞时间范围与其它统计。
+  React.useEffect(function () {
+    if (props.active === false || tree) return undefined;
+    var alive = true;
+    Promise.resolve()
+      .then(function () { return api.call("taskNodes.tree", {}); })
+      .then(function (r) {
+        if (!alive) return;
+        var data = r && r.result !== undefined ? r.result : r;
+        var nodes = data && Array.isArray(data.tree) ? data.tree : Array.isArray(data) ? data : [];
+        setTree(nodes);
+        setTreeFail(false);
+      })
+      .catch(function () { if (alive) { setTree([]); setTreeFail(true); } });
+    return function () { alive = false; };
+  }, [api, props.active, tree]);
 
   React.useEffect(function () {
     if (props.active === false || !api || typeof api.subscribe !== "function") return undefined;
@@ -280,7 +315,7 @@ function TasksStatsBody(props) {
   }
 
   if (data && totals.total === 0) {
-    children.push(h(ch.Card, { key: "empty", span: 12 }, h(ch.Empty, { text: t.noData })));
+    children.push(h(ch.Card, { key: "empty", span: 12 }, h(ch.Empty, { text: nodeId ? t.noDataScope : t.noData })));
   }
 
   if (data && totals.total > 0) {
@@ -319,7 +354,7 @@ function TasksStatsBody(props) {
           ],
         })));
     }
-    activity.push(h(Heatmap, { key: "heatmap", api: api, lang: lang, active: props.active, onNavigate: props.onNavigate }));
+    activity.push(h(Heatmap, { key: "heatmap", api: api, lang: lang, active: props.active, nodeId: nodeId, onNavigate: props.onNavigate }));
     children.push(h(ch.Section, { key: "activity", title: t.secActivity, note: t.secActivityNote }, activity));
 
     // ④ 分布：状态 / 优先级 / 难度三张结构图等宽一行。
@@ -472,7 +507,20 @@ function TasksStatsBody(props) {
       fromLabel: t.rangeFrom, toLabel: t.rangeTo, clearLabel: t.rangeClear, customAria: t.rangeCustom,
       onRefresh: function () { load(false); },
       loading: loading, generatedAt: data && data.generatedAt, refreshLabel: t.refresh, timeLabel: t.asOf,
+      right: h(NodeScopePicker, {
+        tree: tree || [], value: nodeId, onChange: setNodeId,
+        labels: {
+          trigger: t.nodeScope, all: t.nodeScopeAll, search: t.nodeScopeSearch,
+          empty: t.nodeScopeEmpty, aria: t.nodeScopeAria,
+        },
+      }),
     }),
+    data && data.scope && !data.scope.isRoot
+      ? h("div", { className: "wbt-nsp-scope", role: "status" },
+        t.nodeScope + "：" + (data.scope.nodePath || data.scope.nodeTitle) + " · " +
+          t.nodeScopeTables.replace("{n}", String(data.scope.tableCount)))
+      : null,
+    treeFail ? h("div", { className: "wbt-nsp-scope", role: "status" }, t.nodeScopeTreeFail) : null,
     err && data ? h(ch.ErrorBar, { message: err, onRetry: function () { load(false); }, retryLabel: t.retry }) : null,
     h("div", { className: "wbt-sgrid" }, children),
   );

@@ -52,6 +52,7 @@ const stubs = {
   '../stats/timeline-section.cjs': {TimelineSection: () => null},
   '../item/ranking-name.cjs': () => ({key: 'title'}),
   '../item/recent-columns.cjs': () => [],
+  '../stats/node-scope-picker.cjs': () => null,
 };
 runInNewContext(readFileSync('packages/addons/tasks/client/views/stats.cjs', 'utf8'), {module: mod, require: name => { assert(name in stubs, 'unexpected require: ' + name); return stubs[name]; }});
 const calls = [];

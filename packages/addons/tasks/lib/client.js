@@ -1987,6 +1987,29 @@ var require_charts = __commonJS({
         ".@-ghost{appearance:none;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-secondary,#646a73);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer}",
         ".@-ghost:hover{border-color:var(--dsw-alias-brand-primary,#4f6ef7);color:var(--dsw-alias-brand-primary,#4f6ef7)}",
         ".@-muted{color:var(--dsw-alias-label-tertiary,#8f959e);font-size:12px}",
+        // 「任务节点」全局范围选择器：按钮 + 可搜索树形浮层，颜色全部来自主题 token。
+        ".@-nsp{position:relative;display:inline-flex}",
+        ".@-nsp-trigger{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:240px;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-secondary,#646a73);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}",
+        ".@-nsp-trigger:hover,.@-nsp-trigger.on{border-color:var(--dsw-alias-brand-primary,#4f6ef7);color:var(--dsw-alias-label-primary,#1f2329)}",
+        ".@-nsp-trigger:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px}",
+        ".@-nsp-trigger-label{opacity:.55;font-size:11px;white-space:nowrap}",
+        ".@-nsp-trigger-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}",
+        ".@-nsp-caret{opacity:.45;font-size:10px}",
+        ".@-nsp-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:288px;max-width:min(88vw,320px);display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);box-shadow:0 12px 30px color-mix(in oklab,var(--dsw-alias-label-primary,#1f2329) 18%,transparent)}",
+        ".@-nsp-search{width:100%;box-sizing:border-box;appearance:none;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2329);border-radius:7px;font:inherit;font-size:12px;padding:6px 8px}",
+        ".@-nsp-search:focus-visible{outline:none;border-color:var(--dsw-alias-brand-primary,#4f6ef7);box-shadow:0 0 0 3px color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 18%,transparent)}",
+        ".@-nsp-list{max-height:264px;overflow:auto;display:flex;flex-direction:column;gap:1px;outline:none}",
+        ".@-nsp-row{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;line-height:1.45;padding:6px 8px;border-radius:7px;border:1px solid transparent;cursor:pointer;color:var(--dsw-alias-label-primary,#1f2329)}",
+        ".@-nsp-row:hover{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 8%,transparent)}",
+        ".@-nsp-row.on{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 13%,transparent);border-color:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 40%,transparent)}",
+        ".@-nsp-row.keyboard{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:-2px}",
+        ".@-nsp-row.group{font-weight:560;opacity:.9}",
+        ".@-nsp-mark{flex:none;width:12px;text-align:center;font-size:10px;opacity:.5}",
+        ".@-nsp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+        ".@-nsp-check{flex:none;width:12px;color:var(--dsw-alias-brand-primary,#4f6ef7)}",
+        ".@-nsp-empty{font-size:11.5px;opacity:.6;padding:8px}",
+        ".@-nsp-scope{font-size:11.5px;color:var(--dsw-alias-label-tertiary,#8f959e)}",
+        "@media (max-width:760px){.@-nsp-trigger{max-width:170px}.@-nsp-trigger-value{max-width:96px}.@-nsp-pop{width:min(84vw,300px)}}",
         // 难度分布的口径切换：轻量 tablist，视觉上与页首时间范围分段保持一致。
         ".@-dims{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}",
         ".@-dims button{appearance:none;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:3px 8px;border-radius:6px;cursor:pointer;opacity:.7;white-space:nowrap}",
@@ -3682,27 +3705,31 @@ var require_heatmap = __commonJS({
       var cache = React.useMemo(function() {
         return /* @__PURE__ */ new Map();
       }, [props.api]);
+      var scopeKey = String(props.nodeId || "");
+      var key = year + "|" + scopeKey;
       React.useEffect(function() {
         if (props.active === false) return;
         var alive = true;
         setResult(null);
         setError(false);
         setTip("");
-        if (!cache.has(year)) {
+        if (!cache.has(key)) {
+          var args = { year };
+          if (scopeKey) args.nodeId = scopeKey;
           var request = Promise.resolve().then(function() {
-            return props.api.call("tasks.activityCalendar", { year });
+            return props.api.call("tasks.activityCalendar", args);
           }).then(function(r) {
             if (!r || r.ok === false) throw new Error("calendar unavailable");
             var data = r.result === void 0 ? r : r.result;
             if (data.year !== year || !Array.isArray(data.days)) throw new Error("invalid calendar");
             return data;
           });
-          cache.set(year, request);
+          cache.set(key, request);
           request.catch(function() {
-            if (cache.get(year) === request) cache.delete(year);
+            if (cache.get(key) === request) cache.delete(key);
           });
         }
-        cache.get(year).then(function(data) {
+        cache.get(key).then(function(data) {
           if (alive) setResult(data);
         }, function() {
           if (alive) setError(true);
@@ -3710,7 +3737,7 @@ var require_heatmap = __commonJS({
         return function() {
           alive = false;
         };
-      }, [props.api, props.active, year, cache, refresh]);
+      }, [props.api, props.active, year, key, scopeKey, cache, refresh]);
       React.useEffect(function() {
         if (!props.api.subscribe) return;
         return props.api.subscribe(function(p) {
@@ -3732,7 +3759,7 @@ var require_heatmap = __commonJS({
       }, 0) : 0;
       var content;
       if (error) content = h("div", { className: "wbt-hm-state", role: "alert" }, t.error, " \xB7 ", h("button", { className: "wbt-hm-control", onClick: function() {
-        cache.delete(year);
+        cache.delete(key);
         setRefresh(function(n) {
           return n + 1;
         });
@@ -4183,6 +4210,190 @@ var require_list_state = __commonJS({
   }
 });
 
+// packages/addons/tasks/client/stats/node-scope-picker.cjs
+var require_node_scope_picker = __commonJS({
+  "packages/addons/tasks/client/stats/node-scope-picker.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    function walk(nodes, depth, prefix, out) {
+      (nodes || []).forEach(function(n) {
+        var name = String(n.name || "");
+        var path = prefix.concat(name);
+        var type = String(n.type) === "1" ? "1" : "0";
+        out.push({ id: String(n.id), name, type, depth, path: path.join(" / ") });
+        if (type !== "1") walk(n.children, depth + 1, path, out);
+      });
+      return out;
+    }
+    function flatten(tree, allLabel) {
+      return [{ id: "1", name: allLabel, type: "root", depth: 0, path: allLabel }].concat(walk(tree, 0, [], []));
+    }
+    function match(row, keyword) {
+      if (!keyword) return true;
+      return row.path.toLowerCase().indexOf(keyword) >= 0 || row.name.toLowerCase().indexOf(keyword) >= 0;
+    }
+    function filterRows(rows, query) {
+      var keyword = String(query || "").trim().toLowerCase();
+      return (rows || []).filter(function(row) {
+        return match(row, keyword);
+      });
+    }
+    function moveActive(shown, activeId, currentId, delta) {
+      if (!shown || !shown.length) return "";
+      var at = -1;
+      shown.forEach(function(row, i) {
+        if (row.id === activeId) at = i;
+      });
+      if (at < 0) shown.forEach(function(row, i) {
+        if (row.id === currentId) at = i;
+      });
+      var base = at < 0 ? delta > 0 ? -1 : 0 : at;
+      return shown[(base + delta + shown.length) % shown.length].id;
+    }
+    module2.exports = function NodeScopePicker(props) {
+      var labels = props.labels || {};
+      var rows = React.useMemo(function() {
+        return flatten(props.tree, labels.all || "\u5168\u90E8");
+      }, [props.tree, labels.all]);
+      var openPair = React.useState(false);
+      var open = openPair[0], setOpen = openPair[1];
+      var queryPair = React.useState("");
+      var query = queryPair[0], setQuery = queryPair[1];
+      var activePair = React.useState("");
+      var active = activePair[0], setActive = activePair[1];
+      var box = React.useRef(null), input = React.useRef(null), list = React.useRef(null), uid = React.useId();
+      var current = rows.find(function(r) {
+        return r.id === (props.value || "1");
+      }) || rows[0];
+      var shown = filterRows(rows, query);
+      function optionId(row) {
+        return uid + "-node-" + row.id;
+      }
+      React.useEffect(function() {
+        if (!open) return void 0;
+        if (input.current && input.current.focus) input.current.focus();
+        function onDown(e) {
+          if (box.current && !box.current.contains(e.target)) {
+            setOpen(false);
+            setQuery("");
+          }
+        }
+        document.addEventListener("mousedown", onDown);
+        return function() {
+          document.removeEventListener("mousedown", onDown);
+        };
+      }, [open]);
+      React.useEffect(function() {
+        if (!open || !list.current) return;
+        var id = optionId({ id: active || current.id });
+        var node = list.current.ownerDocument.getElementById(id);
+        if (node && node.scrollIntoView) node.scrollIntoView({ block: "nearest" });
+      }, [open, active, query]);
+      function pick(row) {
+        setOpen(false);
+        setQuery("");
+        setActive("");
+        if (props.onChange && row.id !== (props.value || "1")) props.onChange(row.id);
+      }
+      function key(e) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setOpen(false);
+          setQuery("");
+          return;
+        }
+        if (!open || e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Enter") return;
+        if (e.key === "Enter") {
+          var hit = shown.find(function(r) {
+            return r.id === (active || current.id);
+          }) || shown[0];
+          if (hit) {
+            e.preventDefault();
+            pick(hit);
+          }
+          return;
+        }
+        e.preventDefault();
+        var next = moveActive(shown, active, current.id, e.key === "ArrowDown" ? 1 : -1);
+        if (next) setActive(next);
+      }
+      var trigger = h(
+        "button",
+        {
+          type: "button",
+          className: "wbt-nsp-trigger" + (open ? " on" : ""),
+          "aria-haspopup": "listbox",
+          "aria-expanded": open,
+          "aria-label": (labels.trigger || "\u4EFB\u52A1\u8282\u70B9") + "\uFF1A" + current.path,
+          title: current.path,
+          onClick: function() {
+            setOpen(!open);
+            if (open) setQuery("");
+          }
+        },
+        h("span", { className: "wbt-nsp-trigger-label" }, labels.trigger || "\u4EFB\u52A1\u8282\u70B9"),
+        h("span", { className: "wbt-nsp-trigger-value" }, current.name),
+        h("span", { className: "wbt-nsp-caret", "aria-hidden": true }, "\u25BE")
+      );
+      if (!open) return h("div", { className: "wbt-nsp" }, trigger);
+      return h(
+        "div",
+        { className: "wbt-nsp", ref: box, onKeyDown: key },
+        trigger,
+        h(
+          "div",
+          { className: "wbt-nsp-pop" },
+          h("input", {
+            ref: input,
+            className: "wbt-nsp-search",
+            type: "text",
+            value: query,
+            placeholder: labels.search || "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
+            "aria-label": labels.search || "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
+            onChange: function(e) {
+              setQuery(e.target.value);
+              setActive("");
+            }
+          }),
+          h("div", {
+            ref: list,
+            className: "wbt-nsp-list",
+            role: "listbox",
+            "aria-label": labels.trigger || "\u4EFB\u52A1\u8282\u70B9",
+            tabIndex: 0,
+            "aria-activedescendant": shown.length ? optionId({ id: active || current.id }) : void 0
+          }, shown.map(function(row) {
+            var selected = row.id === (props.value || "1");
+            var isActive = row.id === (active || current.id);
+            return h(
+              "div",
+              {
+                key: row.id,
+                id: optionId(row),
+                role: "option",
+                "aria-selected": selected,
+                title: row.path,
+                className: "wbt-nsp-row" + (row.type === "1" ? " table" : "") + (row.type === "0" ? " group" : "") + (selected ? " on" : "") + (isActive ? " keyboard" : ""),
+                style: { paddingLeft: 8 + row.depth * 14 + "px" },
+                onClick: function() {
+                  pick(row);
+                }
+              },
+              h("span", { className: "wbt-nsp-mark", "aria-hidden": true }, row.type === "1" ? "\u25A4" : row.type === "0" ? "\u25B8" : "\u25CE"),
+              h("span", { className: "wbt-nsp-name" }, row.name),
+              h("span", { className: "wbt-nsp-check", "aria-hidden": true }, selected ? "\u2713" : "")
+            );
+          }), !shown.length ? h("div", { className: "wbt-nsp-empty", role: "status" }, labels.empty || "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9") : null)
+        )
+      );
+    };
+    module2.exports.flatten = flatten;
+    module2.exports.filterRows = filterRows;
+    module2.exports.moveActive = moveActive;
+  }
+});
+
 // packages/addons/tasks/client/views/stats.cjs
 var require_stats = __commonJS({
   "packages/addons/tasks/client/views/stats.cjs"(exports2, module2) {
@@ -4197,6 +4408,7 @@ var require_stats = __commonJS({
     var Today = require_today();
     var TimelineSection = require_timeline_section().TimelineSection;
     var listState = require_list_state();
+    var NodeScopePicker = require_node_scope_picker();
     var COPY = {
       zh: {
         title: "\u4EFB\u52A1\u7EDF\u8BA1",
@@ -4206,11 +4418,11 @@ var require_stats = __commonJS({
         range365: "\u8FD1 1 \u5E74",
         rangeAll: "\u5168\u90E8",
         secToday: "\u4ECA\u65E5",
-        secTodayNote: "\u670D\u52A1\u7AEF\u5F53\u65E5\u5FEB\u7167\uFF0C\u4E0D\u968F\u4E0A\u65B9\u65F6\u95F4\u8303\u56F4\u53D8\u5316",
+        secTodayNote: "\u670D\u52A1\u7AEF\u5F53\u65E5\u5FEB\u7167\uFF0C\u4E0D\u968F\u4E0A\u65B9\u65F6\u95F4\u8303\u56F4\u53D8\u5316\uFF1B\u8DDF\u968F\u4E0A\u65B9\u4EFB\u52A1\u8282\u70B9\u8303\u56F4",
         secHealth: "\u603B\u4F53\u5065\u5EB7\u5EA6",
         secHealthNote: "\u5B58\u91CF\u53E3\u5F84\uFF1B\u300C\u8303\u56F4\u5185\u300D\u4E24\u9879\u8DDF\u968F\u65F6\u95F4\u8303\u56F4",
         secActivity: "\u6D3B\u52A8\u4E0E\u8D8B\u52BF",
-        secActivityNote: "\u4E8B\u4EF6\u8D8B\u52BF\u8DDF\u968F\u65F6\u95F4\u8303\u56F4\uFF0C\u5E74\u5EA6\u6D3B\u52A8\u8986\u76D6\u6574\u5E74",
+        secActivityNote: "\u4E8B\u4EF6\u8D8B\u52BF\u8DDF\u968F\u65F6\u95F4\u8303\u56F4\uFF0C\u5E74\u5EA6\u6D3B\u52A8\u8986\u76D6\u6574\u5E74\uFF1B\u4E24\u8005\u90FD\u8DDF\u968F\u4EFB\u52A1\u8282\u70B9\u8303\u56F4",
         secDist: "\u5206\u5E03",
         secDistNote: "\u5F53\u524D\u5B58\u91CF\u7ED3\u6784\uFF0C\u70B9\u67F1\u5F62\u53EF\u4E0B\u94BB\u5230\u8BB0\u5F55\u9875",
         secRisk: "\u98CE\u9669",
@@ -4227,6 +4439,14 @@ var require_stats = __commonJS({
         rangeCustom: "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4",
         rangeIncomplete: "\u8BF7\u9009\u62E9\u5B8C\u6574\u7684\u8D77\u59CB\u4E0E\u7EC8\u6B62\u65E5\u671F",
         rangeInvalid: "\u8D77\u59CB\u65E5\u671F\u4E0D\u80FD\u665A\u4E8E\u7EC8\u6B62\u65E5\u671F",
+        nodeScope: "\u4EFB\u52A1\u8282\u70B9",
+        nodeScopeAll: "\u5168\u90E8",
+        nodeScopeSearch: "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
+        nodeScopeEmpty: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9",
+        nodeScopeAria: "\u4EFB\u52A1\u8282\u70B9\u8303\u56F4\uFF1A\u4F5C\u7528\u4E8E\u672C\u9875\u5168\u90E8\u7EDF\u8BA1",
+        nodeScopeTables: "{n} \u5F20\u4EFB\u52A1\u8868",
+        nodeScopeTreeFail: "\u8282\u70B9\u6811\u8BFB\u53D6\u5931\u8D25\uFF0C\u5DF2\u6309\u300C\u5168\u90E8\u300D\u7EDF\u8BA1",
+        noDataScope: "\u6240\u9009\u4EFB\u52A1\u8282\u70B9\u4E0B\u8FD8\u6CA1\u6709\u4EFB\u52A1\u3002\u6362\u4E00\u4E2A\u8282\u70B9\uFF0C\u6216\u5728\u300C\u8BB0\u5F55\u300D\u91CC\u521B\u5EFA\u4EFB\u52A1",
         total: "\u603B\u4EFB\u52A1",
         active: "\u5DF2\u5F00\u542F",
         overdue: "\u903E\u671F",
@@ -4320,11 +4540,11 @@ var require_stats = __commonJS({
         range365: "1 year",
         rangeAll: "All",
         secToday: "Today",
-        secTodayNote: "Server-side snapshot for today; the range above does not affect it",
+        secTodayNote: "Server-side snapshot for today; the range above does not affect it, the task node scope does",
         secHealth: "Health",
         secHealthNote: "Current stock; the two in-range figures follow the range above",
         secActivity: "Activity & trend",
-        secActivityNote: "The event trend follows the range; annual activity covers the whole year",
+        secActivityNote: "Event trend follows the range and the whole year for annual activity; both follow the task node scope",
         secDist: "Distribution",
         secDistNote: "Current stock; click a bar to list matching tasks",
         secRisk: "Risk",
@@ -4341,6 +4561,14 @@ var require_stats = __commonJS({
         rangeCustom: "Custom date range",
         rangeIncomplete: "Pick both start and end dates",
         rangeInvalid: "Start date must not be after end date",
+        nodeScope: "Task node",
+        nodeScopeAll: "All",
+        nodeScopeSearch: "Search task groups or tables",
+        nodeScopeEmpty: "No matching task node",
+        nodeScopeAria: "Task node scope: applies to every figure on this page",
+        nodeScopeTables: "{n} task tables",
+        nodeScopeTreeFail: "Could not load the node tree; counting all tasks",
+        noDataScope: "No tasks under the selected task node. Pick another node or create tasks in Tasks",
         total: "Tasks",
         active: "Active",
         overdue: "Overdue",
@@ -4503,6 +4731,12 @@ var require_stats = __commonJS({
       var err = errPair[0], setErr = errPair[1];
       var loadPair = React.useState(true);
       var loading = loadPair[0], setLoading = loadPair[1];
+      var nodePair = React.useState("");
+      var nodeId = nodePair[0], setNodeId = nodePair[1];
+      var treePair = React.useState(null);
+      var tree = treePair[0], setTree = treePair[1];
+      var treeFailPair = React.useState(false);
+      var treeFail = treeFailPair[0], setTreeFail = treeFailPair[1];
       var req = React.useRef(0);
       var customPair = React.useState(null);
       var custom = customPair[0], setCustom = customPair[1];
@@ -4537,6 +4771,7 @@ var require_stats = __commonJS({
           recentShutdownLimit: cfgLimit("stats.recentShutdownLimit"),
           recentClaimedLimit: cfgLimit("stats.recentClaimedLimit")
         };
+        if (nodeId) args.nodeId = nodeId;
         if (customOk) {
           args.from = customFrom;
           args.to = customTo;
@@ -4555,10 +4790,31 @@ var require_stats = __commonJS({
         }).then(function() {
           if (id === req.current) setLoading(false);
         });
-      }, [api, range, dimension, customOk, customFrom, customTo, cfgTop, cfg]);
+      }, [api, range, dimension, nodeId, customOk, customFrom, customTo, cfgTop, cfg]);
       React.useEffect(function() {
         if (props.active !== false) load(true);
       }, [load, props.active]);
+      React.useEffect(function() {
+        if (props.active === false || tree) return void 0;
+        var alive = true;
+        Promise.resolve().then(function() {
+          return api.call("taskNodes.tree", {});
+        }).then(function(r) {
+          if (!alive) return;
+          var data2 = r && r.result !== void 0 ? r.result : r;
+          var nodes = data2 && Array.isArray(data2.tree) ? data2.tree : Array.isArray(data2) ? data2 : [];
+          setTree(nodes);
+          setTreeFail(false);
+        }).catch(function() {
+          if (alive) {
+            setTree([]);
+            setTreeFail(true);
+          }
+        });
+        return function() {
+          alive = false;
+        };
+      }, [api, props.active, tree]);
       React.useEffect(function() {
         if (props.active === false || !api || typeof api.subscribe !== "function") return void 0;
         var timer = null;
@@ -4607,7 +4863,7 @@ var require_stats = __commonJS({
         ));
       }
       if (data && totals.total === 0) {
-        children.push(h(ch.Card, { key: "empty", span: 12 }, h(ch.Empty, { text: t.noData })));
+        children.push(h(ch.Card, { key: "empty", span: 12 }, h(ch.Empty, { text: nodeId ? t.noDataScope : t.noData })));
       }
       if (data && totals.total > 0) {
         if (cfg["stats.showKpi"] !== false) {
@@ -4650,7 +4906,7 @@ var require_stats = __commonJS({
             })
           ));
         }
-        activity.push(h(Heatmap, { key: "heatmap", api, lang, active: props.active, onNavigate: props.onNavigate }));
+        activity.push(h(Heatmap, { key: "heatmap", api, lang, active: props.active, nodeId, onNavigate: props.onNavigate }));
         children.push(h(ch.Section, { key: "activity", title: t.secActivity, note: t.secActivityNote }, activity));
         var dist = [];
         if (sectionOn("status")) {
@@ -4883,8 +5139,26 @@ var require_stats = __commonJS({
           loading,
           generatedAt: data && data.generatedAt,
           refreshLabel: t.refresh,
-          timeLabel: t.asOf
+          timeLabel: t.asOf,
+          right: h(NodeScopePicker, {
+            tree: tree || [],
+            value: nodeId,
+            onChange: setNodeId,
+            labels: {
+              trigger: t.nodeScope,
+              all: t.nodeScopeAll,
+              search: t.nodeScopeSearch,
+              empty: t.nodeScopeEmpty,
+              aria: t.nodeScopeAria
+            }
+          })
         }),
+        data && data.scope && !data.scope.isRoot ? h(
+          "div",
+          { className: "wbt-nsp-scope", role: "status" },
+          t.nodeScope + "\uFF1A" + (data.scope.nodePath || data.scope.nodeTitle) + " \xB7 " + t.nodeScopeTables.replace("{n}", String(data.scope.tableCount))
+        ) : null,
+        treeFail ? h("div", { className: "wbt-nsp-scope", role: "status" }, t.nodeScopeTreeFail) : null,
         err && data ? h(ch.ErrorBar, { message: err, onRetry: function() {
           load(false);
         }, retryLabel: t.retry }) : null,
@@ -13169,7 +13443,7 @@ var require_timeline_view = __commonJS({
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configView, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.5.5",
+    version: "5.6.0",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

@@ -43,6 +43,7 @@ const view = load('../packages/addons/tasks/client/views/stats.cjs', {
   react:React, '../stats/charts.cjs':charts, './config.cjs':{useConfig:()=>({ready:true,values:{}})},
   '../item/recent-columns.cjs':()=>[], '../item/ranking-name.cjs':()=>({key:'title'}), '../stats/heatmap.cjs':()=>null, '../stats/today.cjs':()=>null, '../stats/timeline-section.cjs':{TimelineSection:()=>null},
   '../stats/task-link.cjs':()=>null,
+  '../stats/node-scope-picker.cjs':()=>null,
   '../stats/list-state.cjs':{listState:()=>({rows:[]}), missingText:()=>''},
 });
 function nodes(node) { return node && typeof node==='object' ? [node,...(node.children||[]).flatMap(nodes)] : []; }

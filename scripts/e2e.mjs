@@ -38,6 +38,8 @@ const tests = [
   "scripts/test-task-filter-bar-ui.mjs",
   "scripts/test-task-today-stats-backend.mjs",
   "scripts/test-task-recent-ui.mjs",
+  "scripts/test-task-stats-node-scope.mjs",
+  "scripts/test-task-stats-node-scope-ui.mjs",
   "scripts/test-task-ranking-ui.mjs",
   "scripts/test-tasks-difficulty-ui.mjs",
   "scripts/test-tasks-search.mjs",

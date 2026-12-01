@@ -9,6 +9,8 @@ const call=(name,args={})=>actions.get(name).execute(args,{origin:'agent'});
 const list=args=>call('tasks.list',{statuses:[],...args});
 const ids=result=>result.records.map(r=>r.id);
 const leap='2024-02-29';
+// 5.6.0 起回执多一个 scope 回显节点范围；这里只关心活动本身，单独断言 scope 后剔除。
+const noScope = (value) => { const {scope, ...rest} = value; return rest; };
 try {
   db.exec("INSERT INTO task_node(id,name,type,parent_id,path,created_at,updated_at) VALUES('calendar','Calendar','1','1','/1/',0,0)");
   const insert=db.prepare('INSERT INTO task(id,title,status,table_id,publish_date,target_date,done_date,shutdown_date,restart_key,created_at,updated_at,deleted_at,claimed_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)');
@@ -27,12 +29,21 @@ try {
   add('claimed-pref','2','2024-06-01',null,null,null,null,Date.UTC(2025,0,3,9));
   const before=db.prepare('SELECT total_changes() n').get().n;
   const calendar=call('tasks.activityCalendar',{year:2024});
-  assert.deepEqual(calendar,{year:2024,days:[
+  assert.deepEqual(noScope(calendar),{year:2024,days:[
     {date:'2024-01-01',publish:1,done:0,shutdown:0,claimed:1,target:0},
     {date:leap,publish:4,done:2,shutdown:1,claimed:1,target:10},
     {date:'2024-03-01',publish:1,done:1,shutdown:0,claimed:1,target:0},
     {date:'2024-06-01',publish:1,done:0,shutdown:0,claimed:0,target:0},
   ],totals:{publish:7,done:3,shutdown:1,claimed:3,target:10,total:14},max:{publish:4,done:2,shutdown:1,claimed:1,target:10,total:8}});
+  const {requested:scopedRequested,...scopedRest}=calendar.scope;
+  assert.deepEqual(scopedRest,{nodeId:'1',nodeTitle:'全部任务组',nodePath:'全部任务组',isRoot:true,tableCount:2,fallback:false},'回执回显生效的节点范围');
+  assert.equal(calendar.scope.fallback,false,'根节点不标记回退');
+  // 指定子树后活动口径收窄，scope 回显所选节点。
+  const scoped=call('tasks.activityCalendar',{year:2024,nodeId:'calendar'});
+  assert.equal(scoped.scope.nodeId,'calendar');
+  assert.equal(scoped.scope.isRoot,false);
+  assert.equal(scoped.scope.tableCount,1);
+  assert.equal(scoped.totals.total,calendar.totals.total,'全部任务都挂在这张表上，口径一致');
   assert.equal(calendar.totals.total,14,'活动总数只累加四类事件，不含目标');
   assert.equal(calendar.max.total,8,'max.total 不受目标影响');
   assert.equal(calendar.totals.target,10,'目标按 target_date 计数，排除已删除任务');
@@ -60,7 +71,7 @@ try {
     assert.deepEqual(recentIds,ids(list({activityDate:day.date,activityType:'done'})).sort());
   }
   let queries=0;
-  activityCalendar({prepare(sql){queries++;assert.match(sql,/GROUP BY/);return db.prepare(sql);}},{year:2024});
+  activityCalendar({prepare(sql){if(/FROM task_node/.test(sql)) return db.prepare(sql);queries++;assert.match(sql,/GROUP BY/);return db.prepare(sql);}},{year:2024});
   assert.equal(queries,1,'one SQL aggregation, not per-day queries');
   for(const day of calendar.days) for(const type of ['publish','done','shutdown','claimed']) {
     const args={activityDate:day.date,activityType:type,sort:'created'};
@@ -81,7 +92,7 @@ try {
   assert.deepEqual(ids(list({activityDate:leap,titleKey:'done-b'})),['done-b'],'AND with search');
   const page=list({activityDate:leap,activityType:'publish',sort:'created',pageNumber:2,pageSize:2});
   assert.equal(page.total,4);assert.deepEqual(ids(page),['done-a','restarted']);
-  assert.deepEqual(call('tasks.activityCalendar',{year:2022}),{year:2022,days:[],totals:{publish:0,done:0,shutdown:0,claimed:0,target:0,total:0},max:{publish:0,done:0,shutdown:0,claimed:0,target:0,total:0}});
+  assert.deepEqual(noScope(call('tasks.activityCalendar',{year:2022})),{year:2022,days:[],totals:{publish:0,done:0,shutdown:0,claimed:0,target:0,total:0},max:{publish:0,done:0,shutdown:0,claimed:0,target:0,total:0}});
   for(const year of [undefined,null,'2024',2024.5,NaN,Infinity,1899,10000]) assert.throws(()=>call('tasks.activityCalendar',{year}),/year/);
   for(const year of [1900,2000,9999]) assert.equal(call('tasks.activityCalendar',{year}).year,year);
   for(const date of ['',null,'2023-02-29','1900-02-29','2024-04-31','2024-1-01','1899-12-31','10000-01-01',"2024-02-29' OR 1=1 --"]) {

@@ -11,6 +11,9 @@
  * 5.2.23：预览面板收尾——只保留右上角 × 一个关闭入口，滚动收敛到内容区（标题栏与 × 固定），滚动条跟随主题。
  * 5.2.25：日期输入统一到共享日期控件（lib/date-picker.cjs）——创建/编辑弹窗的发布、目标、完成、关闭日期与统计页自定义范围都用 DatePicker/RangePicker。
  * 5.2.24：事件趋势折线图可交互——图例点击开关序列（至少保留一条）、按日期悬停/键盘取值提示、量程按可见序列重算；序列顺序改为发布→目标→接取→关闭→完成（换序不换色）。
+ * 5.6.0：统计页新增「任务节点」全局范围——`tasks.statsReport` / `tasks.activityCalendar` 接收 nodeId，
+ *        按 parent_id 子树过滤全部统计口径（totals/分布/趋势/账龄/清单/排行/今日/热力图），
+ *        根节点与省略 nodeId 保持全库旧口径；非法或已删除节点回退根节点并在 scope.fallback 与 warnings 留痕。
  */
 
 import { registerActivityCalendarAction } from "./stats/activity-calendar.js";
