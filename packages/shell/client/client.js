@@ -760,7 +760,20 @@ var require_locale2 = __commonJS({
         queue_empty_domains: "\u8FD8\u6CA1\u6709\u4E1A\u52A1\u63D2\u4EF6\u6CE8\u518C",
         queue_empty_events: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u4E8B\u4EF6",
         queue_empty_deliveries: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u6295\u9012",
-        queue_empty_subs: "\u8FD8\u6CA1\u6709\u63D2\u4EF6\u767B\u8BB0\u8BA2\u9605",
+        queue_empty_subs: "\u8FD8\u6CA1\u6709\u57DF\u58F0\u660E\u8BA2\u9605\u67E5\u8BE2\u5165\u53E3",
+        queue_query_domains: "\u67E5\u8BE2\u578B\u57DF",
+        queue_query_runtime: "\u8FD0\u884C\u65F6\u8BA2\u9605\u67E5\u8BE2",
+        queue_query_runtime_hint: "\u57DF\u901A\u8FC7 DomainDef.events.subscriptionAction \u58F0\u660E\u67E5\u8BE2\u5165\u53E3\uFF1B\u6BCF\u8F6E\u6295\u9012\u5C55\u5F00\u524D\u95EE\u4E00\u6B21\uFF0C\u6539\u8BA2\u9605\u7ACB\u5373\u751F\u6548",
+        queue_query_action: "\u67E5\u8BE2 action",
+        queue_query_consumer: "\u6D88\u8D39 action",
+        queue_query_types: "\u5F53\u524D\u8BA2\u9605\u96C6\u5408",
+        queue_query_queried_at: "\u6700\u8FD1\u67E5\u8BE2",
+        queue_query_state: "\u67E5\u8BE2\u7ED3\u679C",
+        queue_query_ok: "\u5DF2\u8BA2\u9605",
+        queue_query_degraded: "\u67E5\u8BE2\u5931\u8D25\uFF08\u6309\u672A\u8BA2\u9605\uFF09",
+        queue_query_never: "\u5C1A\u672A\u67E5\u8BE2",
+        queue_query_empty_set: "\u672A\u8BA2\u9605\u4EFB\u4F55\u4E8B\u4EF6",
+        queue_query_empty: "\u8FD8\u6CA1\u6709\u57DF\u6539\u7528\u8FD0\u884C\u65F6\u8BA2\u9605\u67E5\u8BE2",
         queue_ago_just: "\u521A\u521A",
         queue_ago_min: "{n} \u5206\u949F\u524D",
         queue_ago_hour: "{n} \u5C0F\u65F6\u524D",
@@ -1169,7 +1182,20 @@ var require_locale2 = __commonJS({
         queue_empty_domains: "No plugin domain registered yet",
         queue_empty_events: "No events for this filter",
         queue_empty_deliveries: "No deliveries for this filter",
-        queue_empty_subs: "No plugin subscribed yet",
+        queue_empty_subs: "No domain declares a subscription query yet",
+        queue_query_domains: "Query domains",
+        queue_query_runtime: "Runtime subscription queries",
+        queue_query_runtime_hint: "Declared via DomainDef.events.subscriptionAction; asked once per drain round, changes take effect immediately",
+        queue_query_action: "Query action",
+        queue_query_consumer: "Consuming action",
+        queue_query_types: "Current types",
+        queue_query_queried_at: "Last query",
+        queue_query_state: "Result",
+        queue_query_ok: "subscribed",
+        queue_query_degraded: "query failed (treated as none)",
+        queue_query_never: "not yet",
+        queue_query_empty_set: "no types",
+        queue_query_empty: "No domain uses runtime subscription queries yet",
         queue_ago_just: "just now",
         queue_ago_min: "{n} min ago",
         queue_ago_hour: "{n} h ago",
@@ -3162,6 +3188,12 @@ var require_styles3 = __commonJS({
       ".wbq-pview-note{color:var(--wb-ok,var(--wb-accent,inherit))}",
       "@media (max-width:900px){.wbq-pmask{padding:12px}.wbq-pdialog{padding:14px;max-height:88vh}}",
       ".wbq-err{max-width:320px;font-size:11.5px;color:var(--wb-muted)}",
+      // 订阅页签：运行时查询 / 兼容登记 / 已忽略三段各自成块，标题只在段首出现一次。
+      ".wbq-subhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:4px 2px 0}",
+      ".wbq-subhead>b{font-size:12.5px;font-weight:650}",
+      ".wbq-subhead .wbq-hint{font-size:11.5px;color:var(--wb-muted)}",
+      ".wbq-ignored{list-style:none;margin:0;padding:10px 14px;display:flex;flex-direction:column;gap:6px;border:1px dashed var(--wb-line);border-radius:12px;background:color-mix(in oklab,currentColor 2%,transparent);font-size:12px;color:var(--wb-muted)}",
+      ".wbq-ignored code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
       ".wbq-domains{display:flex;flex-direction:column;gap:10px}",
       ".wbq-domain{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);backdrop-filter:blur(14px) saturate(1.1)}",
       ".wbq-domain.has-error{border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
@@ -7399,7 +7431,8 @@ var require_event_queue_page = __commonJS({
       pending: "\u5F85\u6295\u9012",
       running: "\u6267\u884C\u4E2D",
       done: "\u5DF2\u5B8C\u6210",
-      dead: "\u6B7B\u4FE1"
+      dead: "\u6B7B\u4FE1",
+      skipped: "\u5DF2\u8DF3\u8FC7"
     };
     var MODE_LABEL = { broadcast: "\u5E7F\u64AD", targeted: "\u5B9A\u5411" };
     var MODE_LABEL_EN = { broadcast: "broadcast", targeted: "targeted" };
@@ -7408,7 +7441,8 @@ var require_event_queue_page = __commonJS({
       pending: "pending",
       running: "running",
       done: "done",
-      dead: "dead"
+      dead: "dead",
+      skipped: "skipped"
     };
     function statusText(lang, status) {
       var table = lang === "en" ? STATUS_LABEL_EN : STATUS_LABEL;
@@ -7516,6 +7550,12 @@ var require_event_queue_page = __commonJS({
         body
       ] });
     }
+    function subhead(jsx2, title, hint) {
+      return jsx2.jsxs("div", { className: "wbq-subhead", children: [
+        jsx2.jsx("b", { children: title }),
+        hint ? jsx2.jsx("span", { className: "wbq-hint", children: hint }) : null
+      ] });
+    }
     function tableWrap(jsx2, head, rows) {
       return jsx2.jsx("div", { className: "wbq-table-wrap", children: jsx2.jsxs("table", { className: "wbq-table", children: [
         jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: head }) }),
@@ -7615,7 +7655,7 @@ var require_event_queue_page = __commonJS({
           setNote(String(e && e.message || e));
         });
       }
-      var stats = overview.state.data || { events: {}, deliveries: {}, subscriptions: 0 };
+      var stats = overview.state.data || { events: {}, deliveries: {}, queryDomains: 0 };
       var tabs = [
         ["domains", t("queue_tab_domains")],
         ["events", t("queue_tab_events")],
@@ -7634,7 +7674,7 @@ var require_event_queue_page = __commonJS({
       var pending = countOf(deliveryCounts, "pending") + countOf(deliveryCounts, "running");
       var done = countOf(eventCounts, "done");
       var dead = countOf(eventCounts, "dead") + countOf(deliveryCounts, "dead");
-      var subscriptions = typeof stats.subscriptions === "number" ? stats.subscriptions : 0;
+      var queryDomains = typeof stats.queryDomains === "number" ? stats.queryDomains : 0;
       var types = Array.isArray(stats.types) ? stats.types : [];
       var typeTotal = types.reduce(function(sum, item) {
         return sum + (Number(item.count) || 0);
@@ -7673,7 +7713,7 @@ var require_event_queue_page = __commonJS({
             metricTile(jsx2, t("queue_pending"), pending, pending ? "warn" : ""),
             metricTile(jsx2, t("queue_done"), done, "ok"),
             metricTile(jsx2, t("queue_dead"), dead, dead ? "danger" : ""),
-            metricTile(jsx2, t("queue_subscriptions"), subscriptions, "")
+            metricTile(jsx2, t("queue_query_domains"), queryDomains, queryDomains ? "ok" : "")
           ] })
         ] })
       );
@@ -7796,20 +7836,29 @@ var require_event_queue_page = __commonJS({
           ] }, d.domain);
         }).concat(bizCount ? [] : [emptyState(jsx2, t, t("queue_empty_domains"), "domain-empty")]) }));
       } else if (tab === "subscriptions") {
-        if (showing) body.push(loadingRows(jsx2, t, 4));
-        else body.push(rows.length ? tableWrap(jsx2, [
-          jsx2.jsx("th", { key: "d", children: t("queue_domain") }),
-          jsx2.jsx("th", { key: "t", children: t("queue_event_type") }),
-          jsx2.jsx("th", { key: "a", children: t("queue_action") }),
-          jsx2.jsx("th", { key: "c", children: t("queue_created") })
-        ], rows.map(function(r, i) {
-          return jsx2.jsxs("tr", { children: [
-            jsx2.jsx("td", { className: "wbq-cell-strong", children: r.domain }),
-            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.type }) }),
-            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.action }) }),
-            jsx2.jsx("td", { className: "wbq-cell-time", title: timeText(r.created_at), children: timeText(r.created_at) })
-          ] }, i);
-        })) : emptyState(jsx2, t, t("queue_empty_subs")));
+        var subsData = active.state.data || {};
+        var queryRows = subsData.queries || subsData.items || [];
+        if (showing) body.push(loadingRows(jsx2, t, 6));
+        else {
+          body.push(subhead(jsx2, t("queue_query_runtime"), t("queue_query_runtime_hint")));
+          body.push(queryRows.length ? tableWrap(jsx2, [
+            jsx2.jsx("th", { key: "d", children: t("queue_domain") }),
+            jsx2.jsx("th", { key: "q", children: t("queue_query_action") }),
+            jsx2.jsx("th", { key: "c", children: t("queue_query_consumer") }),
+            jsx2.jsx("th", { key: "s", children: t("queue_query_types") }),
+            jsx2.jsx("th", { key: "at", children: t("queue_query_queried_at") }),
+            jsx2.jsx("th", { key: "e", children: t("queue_query_state") })
+          ], queryRows.map(function(q, i) {
+            return jsx2.jsxs("tr", { className: q.degraded ? "is-dead" : "", children: [
+              jsx2.jsx("td", { className: "wbq-cell-strong", children: q.domain }),
+              jsx2.jsx("td", { children: jsx2.jsx("code", { children: q.action }) }),
+              jsx2.jsx("td", { children: q.consumer ? jsx2.jsx("code", { children: q.consumer }) : t("queue_query_never") }),
+              jsx2.jsx("td", { children: q.types && q.types.length ? jsx2.jsx("code", { children: q.types.join(", ") }) : t("queue_query_empty_set") }),
+              jsx2.jsx("td", { className: "wbq-cell-time", title: q.queriedAt ? timeText(q.queriedAt) : "", children: q.queriedAt ? agoText(t, q.queriedAt, now) : t("queue_query_never") }),
+              jsx2.jsx("td", { children: q.degraded ? jsx2.jsx("span", { className: "wbq-badge s-dead", title: q.error || "", children: t("queue_query_degraded") }) : jsx2.jsx("span", { className: "wbq-badge " + (q.subscribed ? "s-done" : "s-queued"), children: q.subscribed ? t("queue_query_ok") : t("queue_query_empty_set") }) })
+            ] }, i);
+          })) : emptyState(jsx2, t, t("queue_query_empty")));
+        }
       } else if (tab === "deliveries") {
         if (showing) body.push(loadingRows(jsx2, t, 8));
         else body.push(rows.length ? tableWrap(jsx2, [
