@@ -121,6 +121,32 @@ function withScope(base, nodeId) {
   return copy;
 }
 
+// 时间线统计样例：105 条有任务的时间线，用来核对 5.9.0 的条数限制与表格形态。
+// 前几条刻意造出「零值 / 全额完成 / 逾期」三种极端，其余用正弦波铺开，避免每行都长一样。
+// 与 tasks.timelineStats 契约一致：按 taskCount 降序、doneRate 是百分比（0–100）。
+var timelineRows = Array.from({ length: 105 }, function (_, i) {
+  var total = Math.max(1, Math.round(6 + 5 * Math.sin(i / 2.6) + (105 - i) * 0.12));
+  var done = i % 9 === 0 ? total : Math.round(total * (0.2 + (i % 6) * 0.13));
+  var shutdown = i % 11 === 0 && total > 3 ? 1 : 0;
+  var open = Math.max(0, total - done - shutdown);
+  var overdue = i % 7 === 0 ? Math.min(open, (i % 3) + 1) : 0;
+  return {
+    id: 'tl-' + i,
+    title: ['深色主题适配', '插件市场发布', '接取并发控制', '统计页分区重做', '事件队列运行时化', '凭据保险箱接线', '时间线成员面板'][i % 7] + ' · ' + (i + 1),
+    taskCount: total, openCount: open, doneCount: done, shutdownCount: shutdown,
+    overdueCount: overdue,
+    doneRate: Math.round((done / total) * 1000) / 10,
+    lastActivityDate: day(i % 40),
+  };
+}).sort(function (a, b) { return b.taskCount - a.taskCount || (a.id < b.id ? -1 : 1); });
+var timelineReport = {
+  totals: { timelines: 105, timelinesWithTasks: 105, emptyTimelines: 0, emptyRatio: 0, tasks: 486, assignedTasks: 331, unassignedTasks: 155, coverage: 68.1 },
+  top: { limit: 20, total: 105, returned: 20, truncated: true, records: timelineRows.slice(0, 20) },
+  distribution: [{ key: '0', label: '0（空线）', count: 0 }, { key: '1', label: '1', count: 8 }, { key: '2-5', label: '2–5', count: 41 }, { key: '6-10', label: '6–10', count: 33 }, { key: '11-50', label: '11–50', count: 21 }, { key: '51+', label: '51+', count: 2 }],
+  overdue: { limit: 20, returned: 15, lineCount: 15, truncated: false, taskCount: 27, lines: timelineRows.filter(function (r) { return r.overdueCount > 0; }).slice(0, 15) },
+  invariants: { assignedPlusUnassigned: true, linesPlusEmpty: true },
+};
+
 var api = {
   subscribe: function () { return function () {}; },
   call: function (name, args) {
@@ -133,6 +159,14 @@ var api = {
     if (name === 'wb.configCenterGet') result = { values: values };
     else if (name === 'tasks.activityCalendar') result = calendar;
     else if (name === 'tasks.statsReport') result = withScope(report, args && args.nodeId);
+    else if (name === 'tasks.timelineStats') {
+      // 与服务端一致：按 topLimit 截断排行，逾期清单固定 20 条。
+      var limit = (args && args.topLimit) || 20;
+      var lines = timelineRows.slice(0, limit);
+      result = Object.assign({}, timelineReport, {
+        top: { limit: limit, total: timelineRows.length, returned: lines.length, truncated: timelineRows.length > lines.length, records: lines },
+      });
+    }
     else if (name === 'taskNodes.tree') result = nodeTree;
     else result = {};
     return Promise.resolve({ ok: true, result: result });

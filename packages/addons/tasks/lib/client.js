@@ -1987,6 +1987,50 @@ var require_charts = __commonJS({
         ".@-ghost{appearance:none;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-secondary,#646a73);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer}",
         ".@-ghost:hover{border-color:var(--dsw-alias-brand-primary,#4f6ef7);color:var(--dsw-alias-brand-primary,#4f6ef7)}",
         ".@-muted{color:var(--dsw-alias-label-tertiary,#8f959e);font-size:12px}",
+        // 时间线排行：条数选择、粘顶表头、斑马纹与零值收敛，颜色全部来自主题 token。
+        ".@-tl-limit{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dsw-alias-label-secondary,#646a73)}",
+        ".@-tl-limit-l{opacity:.75}",
+        ".@-tl-select{appearance:none;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);border-radius:8px;background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2329);font:inherit;font-size:12px;padding:4px 8px;cursor:pointer}",
+        ".@-tl-select:hover{border-color:var(--dsw-alias-brand-primary,#4f6ef7)}",
+        ".@-tl-select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px}",
+        ".@-tl-count{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dsw-alias-label-tertiary,#8f959e);margin:2px 0 6px;flex-wrap:wrap}",
+        ".@-tl-trunc{color:var(--dsw-alias-state-warn-primary,#d99100)}",
+        ".@-tl-scroll{max-width:100%;overflow-x:auto;border-radius:10px}",
+        ".@-tl-scroll:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px}",
+        ".@-tl-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}",
+        ".@-tl-table thead th{position:sticky;top:0;z-index:1;background:var(--dsw-alias-bg-layer-1,#fff)}",
+        ".@-tl-th-name{text-align:left}",
+        ".@-tl-th-act{text-align:left}",
+        ".@-tl-row td{transition:background .12s ease}",
+        ".@-tl-row.alt td{background:color-mix(in oklab,var(--dsw-alias-label-primary,#1f2329) 3%,transparent)}",
+        ".@-tl-row:hover td{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 6%,transparent)}",
+        ".@-tl-row.on td{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 9%,transparent)}",
+        ".@-tl-name{min-width:200px;max-width:420px}",
+        ".@-tl-toggle{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;border:0;background:none;padding:0;margin:0;font:inherit;color:var(--dsw-alias-label-primary,#1f2329);cursor:pointer;text-align:left}",
+        ".@-tl-toggle svg{flex:none;opacity:.5}",
+        ".@-tl-toggle:hover .@-tl-title{color:var(--dsw-alias-brand-primary,#4f6ef7)}",
+        ".@-tl-toggle:hover svg{opacity:.9}",
+        ".@-tl-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:3px;border-radius:6px}",
+        ".@-tl-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:520}",
+        ".@-tl-zero{color:var(--dsw-alias-label-tertiary,#8f959e);opacity:.55;font-variant-numeric:tabular-nums}",
+        ".@-tl-rate-cell{width:132px}",
+        ".@-tl-rate{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end;width:100%}",
+        ".@-tl-rate-track{position:relative;flex:1;min-width:38px;max-width:72px;height:5px;border-radius:3px;background:color-mix(in oklab,var(--dsw-alias-label-primary,#1f2329) 10%,transparent);overflow:hidden}",
+        ".@-tl-rate-fill{display:block;height:100%;border-radius:3px;background:var(--dsw-alias-state-idle-primary,#8f959e);transition:width .2s ease}",
+        ".@-tl-rate.ok .@-tl-rate-fill{background:var(--dsw-alias-state-business-primary,#4f6ef7)}",
+        ".@-tl-rate.full .@-tl-rate-fill{background:var(--dsw-alias-state-success-primary,#2f9e6e)}",
+        ".@-tl-rate.low .@-tl-rate-fill{background:var(--dsw-alias-state-warn-primary,#d99100)}",
+        ".@-tl-rate-v{font-variant-numeric:tabular-nums;font-size:12px;color:var(--dsw-alias-label-secondary,#646a73);min-width:44px;text-align:right}",
+        ".@-tl-badge{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--dsw-alias-state-error-primary,#d9534f);background:color-mix(in oklab,var(--dsw-alias-state-error-primary,#d9534f) 14%,transparent)}",
+        ".@-tl-act{white-space:nowrap;color:var(--dsw-alias-label-tertiary,#8f959e)}",
+        ".@-tl-members-row td{background:color-mix(in oklab,var(--dsw-alias-label-primary,#1f2329) 4%,transparent);border-bottom:1px solid var(--dsw-alias-border-l2,#e5e6eb)}",
+        ".@-tl-members{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 2px;font-size:12px;color:var(--dsw-alias-label-secondary,#646a73)}",
+        ".@-tl-mem-label{font-weight:600;color:var(--dsw-alias-label-tertiary,#8f959e);font-size:11.5px}",
+        ".@-tl-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}",
+        ".@-tl-chip{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-secondary,#646a73);font-size:11.5px}",
+        ".@-tl-mem-more{color:var(--dsw-alias-label-tertiary,#8f959e);font-size:11.5px}",
+        ".@-tl-mem-hint{color:var(--dsw-alias-label-tertiary,#8f959e)}",
+        "@media (max-width:760px){.@-tl-table{min-width:620px}.@-tl-name{min-width:170px;max-width:240px}.@-tl-rate-cell{width:104px}.@-tl-limit-l{display:none}.@-tl-act{display:none}.@-tl-th-act{display:none}}",
         // 「任务节点」全局范围选择器：按钮 + 可搜索树形浮层，颜色全部来自主题 token。
         ".@-nsp{position:relative;display:inline-flex}",
         ".@-nsp-trigger{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:240px;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-secondary,#646a73);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}",
@@ -3203,299 +3247,6 @@ var require_today = __commonJS({
       );
     }
     module2.exports = Today;
-  }
-});
-
-// packages/addons/tasks/client/stats/timeline-section.cjs
-var require_timeline_section = __commonJS({
-  "packages/addons/tasks/client/stats/timeline-section.cjs"(exports2, module2) {
-    var React = require("react");
-    var h = React.createElement;
-    var COPY = {
-      zh: {
-        title: "\u65F6\u95F4\u7EBF",
-        note: "\u5F53\u524D\u5B58\u91CF\uFF1B\u5DF2\u91CD\u542F\u4EFB\u52A1\u4E0D\u8BA1\u5165\uFF0C\u65E0\u65F6\u95F4\u7EBF\u4E0D\u662F\u9519\u8BEF",
-        lines: "\u65F6\u95F4\u7EBF",
-        withTasks: "\u6709\u4EFB\u52A1",
-        empty: "\u7A7A\u7EBF",
-        emptyRatio: "\u7A7A\u7EBF\u5360\u6BD4",
-        tasks: "\u6709\u6548\u4EFB\u52A1",
-        coverage: "\u5F52\u5C5E\u8986\u76D6\u7387",
-        unassigned: "\u672A\u5F52\u5C5E {n} \u6761",
-        distribution: "\u89C4\u6A21\u5206\u5E03",
-        distributionNote: "\u6309\u6BCF\u6761\u7EBF\u6709\u6548\u4EFB\u52A1\u6570",
-        ranking: "\u65F6\u95F4\u7EBF\u6392\u884C",
-        rankingNote: "\u5168\u91CF\u805A\u5408\u540E\u53D6\u524D 100\uFF0C\u540C\u6570\u6309 id \u5347\u5E8F",
-        overdue: "\u903E\u671F\u65F6\u95F4\u7EBF",
-        overdueNote: "\u6309\u903E\u671F\u4EFB\u52A1\u6570\u964D\u5E8F",
-        trend: "\u8303\u56F4\u5185\u8D8B\u52BF",
-        trendNote: "\u53EA\u7EDF\u8BA1\u8303\u56F4\u5185\u4E8B\u4EF6\uFF0C\u4E0D\u6539\u53D8\u5B58\u91CF",
-        colName: "\u65F6\u95F4\u7EBF",
-        colTotal: "\u4EFB\u52A1",
-        colOpen: "\u5DF2\u5F00\u542F",
-        colDone: "\u5DF2\u5B8C\u6210",
-        colShutdown: "\u5DF2\u5173\u95ED",
-        colRate: "\u5B8C\u6210\u7387",
-        colOverdue: "\u903E\u671F",
-        colActivity: "\u6700\u8FD1\u6D3B\u52A8",
-        members: "\u6210\u5458",
-        memberEmpty: "\u6CA1\u6709\u6709\u6548\u6210\u5458",
-        loadFail: "\u65F6\u95F4\u7EBF\u7EDF\u8BA1\u6682\u4E0D\u53EF\u7528",
-        noData: "\u8FD8\u6CA1\u6709\u65F6\u95F4\u7EBF\u3002\u5728\u300C\u65F6\u95F4\u7EBF\u300D\u91CC\u521B\u5EFA\u540E\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
-        noOverdue: "\u6CA1\u6709\u903E\u671F\u65F6\u95F4\u7EBF",
-        newLines: "\u65B0\u589E\u65F6\u95F4\u7EBF",
-        newTasks: "\u65B0\u589E\u4EFB\u52A1",
-        doneTasks: "\u5B8C\u6210\u4EFB\u52A1"
-      },
-      en: {
-        title: "Timelines",
-        note: "Current stock; restarted tasks excluded, no timeline is not an error",
-        lines: "Timelines",
-        withTasks: "With tasks",
-        empty: "Empty",
-        emptyRatio: "Empty share",
-        tasks: "Active tasks",
-        coverage: "Coverage",
-        unassigned: "{n} unassigned",
-        distribution: "Size distribution",
-        distributionNote: "By active tasks per line",
-        ranking: "Timeline ranking",
-        rankingNote: "Full aggregation, top 100, ties by id",
-        overdue: "Overdue timelines",
-        overdueNote: "By overdue count",
-        trend: "In-range trend",
-        trendNote: "Events only; stock unchanged",
-        colName: "Timeline",
-        colTotal: "Tasks",
-        colOpen: "Active",
-        colDone: "Done",
-        colShutdown: "Closed",
-        colRate: "Completion",
-        colOverdue: "Overdue",
-        colActivity: "Last activity",
-        members: "Members",
-        memberEmpty: "No active members",
-        loadFail: "Timeline stats unavailable",
-        noData: "No timelines yet. Create one and it appears here.",
-        noOverdue: "No overdue timelines",
-        newLines: "New timelines",
-        newTasks: "New tasks",
-        doneTasks: "Done tasks"
-      }
-    };
-    function text(lang) {
-      return COPY[lang === "en" ? "en" : "zh"];
-    }
-    function fmt(v) {
-      return v === null || v === void 0 ? "\u2014" : v;
-    }
-    function buildSection(data, ctx) {
-      var ch = ctx.ch, t = ctx.t, lang = ctx.lang;
-      var members = ctx.members || {}, openId = ctx.openId || "", toggle = ctx.toggle || function() {
-      };
-      var totals = data.totals || {};
-      var rows = data.top && data.top.records || [];
-      var children = [];
-      children.push(h(
-        ch.Card,
-        { key: "tl", span: 12, title: t.title, note: t.note },
-        h(
-          "div",
-          { className: "wbt-kpis" },
-          h(ch.Kpi, { label: t.lines, value: fmt(totals.timelines), hint: t.emptyRatio + " " + fmt(totals.emptyRatio) + (totals.emptyRatio === null ? "" : "%"), lang }),
-          h(ch.Kpi, { label: t.withTasks, value: fmt(totals.timelinesWithTasks), hint: t.empty + " " + fmt(totals.emptyTimelines), lang }),
-          h(ch.Kpi, { label: t.empty, value: fmt(totals.emptyTimelines), tone: totals.emptyTimelines > 0 ? "warn" : "", hint: t.emptyRatio + " " + fmt(totals.emptyRatio) + (totals.emptyRatio === null ? "" : "%"), lang }),
-          h(ch.Kpi, { label: t.coverage, value: totals.coverage === null || totals.coverage === void 0 ? "\u2014" : ch.pct(totals.coverage / 100), hint: t.unassigned.replace("{n}", String(fmt(totals.unassignedTasks))) + " / " + fmt(totals.tasks), lang })
-        ),
-        totals.timelines === 0 ? h(ch.Empty, { text: t.noData }) : null,
-        totals.timelines > 0 ? h(
-          "table",
-          { className: "wbt-table", "data-ranking": t.ranking },
-          h("thead", null, h(
-            "tr",
-            null,
-            h("th", null, t.colName),
-            h("th", null, t.colTotal),
-            h("th", null, t.colOpen),
-            h("th", null, t.colDone),
-            h("th", null, t.colShutdown),
-            h("th", null, t.colRate),
-            h("th", null, t.colOverdue),
-            h("th", null, t.colActivity)
-          )),
-          h("tbody", null, rows.map(function(line) {
-            var memberRows = members[line.id];
-            var expanded = openId === line.id;
-            return h(
-              React.Fragment,
-              { key: line.id },
-              h(
-                "tr",
-                null,
-                h("td", null, h("button", {
-                  type: "button",
-                  className: "wbt-btn ghost",
-                  "aria-expanded": expanded,
-                  onClick: function() {
-                    toggle(line);
-                  }
-                }, line.title || line.id)),
-                h("td", { className: "num" }, line.taskCount),
-                h("td", { className: "num" }, line.openCount),
-                h("td", { className: "num" }, line.doneCount),
-                h("td", { className: "num" }, line.shutdownCount),
-                h("td", { className: "num" }, line.doneRate === null || line.doneRate === void 0 ? "\u2014" : ch.pct(line.doneRate / 100)),
-                h("td", { className: "num" }, line.overdueCount),
-                h("td", null, line.lastActivityDate || "\u2014")
-              ),
-              expanded ? h("tr", { key: line.id + "-members" }, h(
-                "td",
-                { colSpan: 8 },
-                h(
-                  "div",
-                  { className: "wbt-tl-members" },
-                  h("strong", null, t.members + "\uFF1A"),
-                  memberRows === void 0 ? h("span", null, "\u2026") : memberRows.length === 0 ? h("span", null, t.memberEmpty) : h("span", null, memberRows.map(function(task) {
-                    return task.title;
-                  }).join("\u3001"))
-                )
-              )) : null
-            );
-          })),
-          h("caption", null, (data.top && data.top.truncated ? lang === "en" ? "Showing the first " + rows.length + ". " : "\u4EC5\u663E\u793A\u524D " + rows.length + " \u6761\u3002" : "") + t.rankingNote)
-        ) : null
-      ));
-      if (totals.timelines > 0) {
-        children.push(h(
-          ch.Card,
-          { key: "tldist", span: 6, title: t.distribution, note: t.distributionNote },
-          h(ch.Histogram, { data: data.distribution || [], lang, color: ch.colors[3] })
-        ));
-        var overdue = data.overdue && data.overdue.lines || [];
-        children.push(h(
-          ch.Card,
-          { key: "tloverdue", span: 6, title: t.overdue, note: t.overdueNote },
-          h(ch.DataTable, {
-            rows: overdue,
-            lang,
-            empty: t.noOverdue,
-            columns: [
-              { key: "title", label: t.colName },
-              { key: "taskCount", label: t.colTotal, num: true },
-              { key: "overdueCount", label: t.colOverdue, num: true },
-              { key: "lastActivityDate", label: t.colActivity }
-            ]
-          })
-        ));
-      }
-      if (data.trend) {
-        children.push(h(
-          ch.Card,
-          { key: "tltrend", span: 12, title: t.trend, note: t.trendNote },
-          h(
-            "div",
-            { className: "wbt-kpis" },
-            h(ch.Kpi, { label: t.newLines, value: data.trend.newTimelines, hint: data.trend.from + " ~ " + data.trend.to, lang }),
-            h(ch.Kpi, { label: t.newTasks, value: data.trend.newTasks, lang }),
-            h(ch.Kpi, { label: t.doneTasks, value: data.trend.doneTasks, lang })
-          )
-        ));
-      }
-      return children;
-    }
-    function TimelineSection(props) {
-      var api = props.api;
-      var ch = props.ch;
-      var lang = props.lang;
-      var t = text(lang);
-      var state = React.useState(null);
-      var data = state[0], setData = state[1];
-      var failPair = React.useState("");
-      var err = failPair[0], setErr = failPair[1];
-      var openPair = React.useState("");
-      var openId = openPair[0], setOpenId = openPair[1];
-      var memberPair = React.useState({});
-      var members = memberPair[0], setMembers = memberPair[1];
-      var load = React.useCallback(function() {
-        return Promise.resolve(api.call("tasks.timelineStats", { topLimit: 100 })).then(function(r) {
-          return r && r.result !== void 0 ? r.result : r;
-        }).then(function(d) {
-          setData(d || null);
-          setErr("");
-        }).catch(function(e) {
-          setErr(String(e && e.message || e || "load failed"));
-        });
-      }, [api]);
-      React.useEffect(function() {
-        if (props.active !== false) load();
-      }, [load, props.active]);
-      React.useEffect(function() {
-        if (props.active === false || !api || typeof api.subscribe !== "function") return void 0;
-        var timer = null;
-        var off = api.subscribe(function(payload) {
-          var ev = payload && payload.event;
-          if (ev !== "tasks-changed" && ev !== "task-timelines-changed") return;
-          if (timer) clearTimeout(timer);
-          timer = setTimeout(function() {
-            load();
-          }, 800);
-        });
-        return function() {
-          if (timer) clearTimeout(timer);
-          if (typeof off === "function") off();
-        };
-      }, [api, load, props.active]);
-      function toggle(line) {
-        var next = openId === line.id ? "" : line.id;
-        setOpenId(next);
-        if (!next || members[next]) return;
-        Promise.resolve(api.call("tasks.timeline", { timelineId: line.id, pageNumber: 1, pageSize: 100 })).then(function(r) {
-          return r && r.result !== void 0 ? r.result : r;
-        }).then(function(r) {
-          setMembers(function(prev) {
-            var copy = Object.assign({}, prev);
-            copy[next] = r && r.records || [];
-            return copy;
-          });
-        }).catch(function() {
-          setMembers(function(prev) {
-            var copy = Object.assign({}, prev);
-            copy[next] = [];
-            return copy;
-          });
-        });
-      }
-      if (err && !data) {
-        return h(ch.Card, { key: "tlerr", span: 12, title: t.title }, h(ch.Empty, { text: t.loadFail }));
-      }
-      if (!data) return h(ch.Card, { key: "tlsk", span: 12, title: t.title }, h(ch.Skeleton, {}));
-      return h(React.Fragment, null, buildSection(data, { ch, t, lang, members, openId, toggle }));
-    }
-    module2.exports = { TimelineSection, buildSection, text };
-  }
-});
-
-// packages/addons/tasks/client/stats/list-state.cjs
-var require_list_state = __commonJS({
-  "packages/addons/tasks/client/stats/list-state.cjs"(exports2, module2) {
-    var LISTS = ["overdue", "recentPublish", "recentDone", "recentShutdown", "recentClaimed"];
-    var COPY = {
-      zh: "\u7EDF\u8BA1\u63A5\u53E3\u672A\u8FD4\u56DE\u300C{key}\u300D\u6E05\u5355\uFF0C\u524D\u540E\u7AEF\u7248\u672C\u53EF\u80FD\u4E0D\u4E00\u81F4\uFF1B\u8BF7\u91CD\u542F\u63D2\u4EF6\u670D\u52A1\u540E\u91CD\u8BD5",
-      en: 'Stats API did not return the "{key}" list; frontend and backend versions may differ. Restart the plugin service and retry.'
-    };
-    function listState(data, key) {
-      if (LISTS.indexOf(key) < 0) throw new Error("unknown list: " + key);
-      var lists = data && data.lists;
-      var declared = data && data.capabilities && Array.isArray(data.capabilities.lists) ? data.capabilities.lists : null;
-      var missing = !lists || !Object.prototype.hasOwnProperty.call(lists, key);
-      if (!missing && declared && declared.indexOf(key) < 0) missing = true;
-      var rows = !missing && Array.isArray(lists[key]) ? lists[key] : [];
-      return { key, missing, rows };
-    }
-    function missingText(lang, key) {
-      return (lang === "en" ? COPY.en : COPY.zh).replace("{key}", key);
-    }
-    module2.exports = { LISTS, listState, missingText };
   }
 });
 
@@ -4793,6 +4544,418 @@ var require_icons2 = __commonJS({
       // 「原邮件」回链：从邮件建出来的任务要能跳回去看一眼原文。
     }, {});
     module2.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label };
+  }
+});
+
+// packages/addons/tasks/client/stats/timeline-section.cjs
+var require_timeline_section = __commonJS({
+  "packages/addons/tasks/client/stats/timeline-section.cjs"(exports2, module2) {
+    var React = require("react");
+    var h = React.createElement;
+    var Icon2 = require_icons2().Icon;
+    var LIMIT_OPTIONS = [10, 20, 50, 100];
+    var DEFAULT_LIMIT = 20;
+    var MEMBER_CHIP_LIMIT = 10;
+    var COPY = {
+      zh: {
+        title: "\u65F6\u95F4\u7EBF",
+        note: "\u5F53\u524D\u5B58\u91CF\uFF1B\u5DF2\u91CD\u542F\u4EFB\u52A1\u4E0D\u8BA1\u5165\uFF0C\u65E0\u65F6\u95F4\u7EBF\u4E0D\u662F\u9519\u8BEF",
+        lines: "\u65F6\u95F4\u7EBF",
+        withTasks: "\u6709\u4EFB\u52A1",
+        empty: "\u7A7A\u7EBF",
+        emptyRatio: "\u7A7A\u7EBF\u5360\u6BD4",
+        tasks: "\u6709\u6548\u4EFB\u52A1",
+        coverage: "\u5F52\u5C5E\u8986\u76D6\u7387",
+        unassigned: "\u672A\u5F52\u5C5E {n} \u6761",
+        distribution: "\u89C4\u6A21\u5206\u5E03",
+        distributionNote: "\u6309\u6BCF\u6761\u7EBF\u6709\u6548\u4EFB\u52A1\u6570",
+        ranking: "\u65F6\u95F4\u7EBF\u6392\u884C",
+        rankingNote: "\u6309\u6709\u6548\u4EFB\u52A1\u6570\u964D\u5E8F\uFF0C\u540C\u6570\u6309 id \u5347\u5E8F",
+        limitLabel: "\u663E\u793A",
+        limitUnit: "\u6761",
+        limitAria: "\u6392\u884C\u663E\u793A\u6761\u6570",
+        countAll: "\u5171 {n} \u6761\u6709\u4EFB\u52A1\u7684\u65F6\u95F4\u7EBF",
+        countShown: "\u663E\u793A\u524D {m} \u6761",
+        hintWithTasks: "\u6709\u4EFB\u52A1 {n}",
+        overdue: "\u903E\u671F\u65F6\u95F4\u7EBF",
+        overdueNote: "\u6309\u903E\u671F\u4EFB\u52A1\u6570\u964D\u5E8F\uFF0C\u6700\u591A 20 \u6761",
+        trend: "\u8303\u56F4\u5185\u8D8B\u52BF",
+        trendNote: "\u53EA\u7EDF\u8BA1\u8303\u56F4\u5185\u4E8B\u4EF6\uFF0C\u4E0D\u6539\u53D8\u5B58\u91CF",
+        colName: "\u65F6\u95F4\u7EBF",
+        colTotal: "\u4EFB\u52A1",
+        colOpen: "\u5DF2\u5F00\u542F",
+        colDone: "\u5DF2\u5B8C\u6210",
+        colShutdown: "\u5DF2\u5173\u95ED",
+        colRate: "\u5B8C\u6210\u7387",
+        colOverdue: "\u903E\u671F",
+        colActivity: "\u6700\u8FD1\u6D3B\u52A8",
+        openLabel: "\u5C55\u5F00\u6210\u5458",
+        closeLabel: "\u6536\u8D77\u6210\u5458",
+        members: "\u6210\u5458",
+        memberCount: "\u6210\u5458 {n}",
+        moreMembers: "\u8FD8\u6709 {n} \u6761",
+        memberEmpty: "\u6CA1\u6709\u6709\u6548\u6210\u5458",
+        loadFail: "\u65F6\u95F4\u7EBF\u7EDF\u8BA1\u6682\u4E0D\u53EF\u7528",
+        noData: "\u8FD8\u6CA1\u6709\u65F6\u95F4\u7EBF\u3002\u5728\u300C\u65F6\u95F4\u7EBF\u300D\u91CC\u521B\u5EFA\u540E\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
+        noOverdue: "\u6CA1\u6709\u903E\u671F\u65F6\u95F4\u7EBF",
+        newLines: "\u65B0\u589E\u65F6\u95F4\u7EBF",
+        newTasks: "\u65B0\u589E\u4EFB\u52A1",
+        doneTasks: "\u5B8C\u6210\u4EFB\u52A1"
+      },
+      en: {
+        title: "Timelines",
+        note: "Current stock; restarted tasks excluded, no timeline is not an error",
+        lines: "Timelines",
+        withTasks: "With tasks",
+        empty: "Empty",
+        emptyRatio: "Empty share",
+        tasks: "Active tasks",
+        coverage: "Coverage",
+        unassigned: "{n} unassigned",
+        distribution: "Size distribution",
+        distributionNote: "By active tasks per line",
+        ranking: "Timeline ranking",
+        rankingNote: "Sorted by active tasks, ties by id",
+        limitLabel: "Show",
+        limitUnit: "rows",
+        limitAria: "Ranking rows shown",
+        countAll: "{n} timelines with tasks",
+        countShown: "showing first {m}",
+        hintWithTasks: "{n} with tasks",
+        overdue: "Overdue timelines",
+        overdueNote: "By overdue count, up to 20",
+        trend: "In-range trend",
+        trendNote: "Events only; stock unchanged",
+        colName: "Timeline",
+        colTotal: "Tasks",
+        colOpen: "Active",
+        colDone: "Done",
+        colShutdown: "Closed",
+        colRate: "Completion",
+        colOverdue: "Overdue",
+        colActivity: "Last activity",
+        openLabel: "Show members",
+        closeLabel: "Hide members",
+        members: "Members",
+        memberCount: "{n} members",
+        moreMembers: "{n} more",
+        memberEmpty: "No active members",
+        loadFail: "Timeline stats unavailable",
+        noData: "No timelines yet. Create one and it appears here.",
+        noOverdue: "No overdue timelines",
+        newLines: "New timelines",
+        newTasks: "New tasks",
+        doneTasks: "Done tasks"
+      }
+    };
+    function text(lang) {
+      return COPY[lang === "en" ? "en" : "zh"];
+    }
+    function fmt(v) {
+      return v === null || v === void 0 ? "\u2014" : v;
+    }
+    function fill(template, key, value) {
+      return String(template).replace("{" + key + "}", String(value));
+    }
+    function numCell(value, extra) {
+      var zero = !value;
+      return h("td", { className: "num" + (zero ? " wbt-tl-zero" : "") + (extra ? " " + extra : "") }, zero ? 0 : value);
+    }
+    function rateCell(ch, line) {
+      if (line.doneRate === null || line.doneRate === void 0) {
+        return h("td", { className: "num wbt-tl-zero" }, "\u2014");
+      }
+      var pct = Math.max(0, Math.min(100, Number(line.doneRate)));
+      var tone = pct >= 100 ? " full" : pct >= 60 ? " ok" : " low";
+      return h(
+        "td",
+        { className: "num wbt-tl-rate-cell" },
+        h(
+          "span",
+          { className: "wbt-tl-rate" + tone },
+          h(
+            "span",
+            { className: "wbt-tl-rate-track", "aria-hidden": "true" },
+            h("span", { className: "wbt-tl-rate-fill", style: { width: pct + "%" } })
+          ),
+          h("span", { className: "wbt-tl-rate-v" }, ch.pct(pct / 100))
+        )
+      );
+    }
+    function overdueCell(count) {
+      if (!count) return h("td", { className: "num wbt-tl-zero" }, 0);
+      return h("td", { className: "num" }, h("span", { className: "wbt-tl-badge" }, count));
+    }
+    function memberBlock(ch, t, line, memberRows) {
+      if (memberRows === void 0) return h("div", { className: "wbt-tl-members" }, h("span", { className: "wbt-tl-mem-hint" }, "\u2026"));
+      if (!memberRows.length) return h("div", { className: "wbt-tl-members" }, h("span", { className: "wbt-tl-mem-hint" }, t.memberEmpty));
+      var shown = memberRows.slice(0, MEMBER_CHIP_LIMIT);
+      var rest = memberRows.length - shown.length;
+      return h(
+        "div",
+        { className: "wbt-tl-members" },
+        h("span", { className: "wbt-tl-mem-label" }, fill(t.memberCount, "n", memberRows.length)),
+        h("span", { className: "wbt-tl-chips" }, shown.map(function(task, i) {
+          return h(
+            "span",
+            { key: task && task.id || i, className: "wbt-tl-chip", title: task && task.title ? String(task.title) : "" },
+            task && task.title || "\u2014"
+          );
+        })),
+        rest > 0 ? h("span", { className: "wbt-tl-mem-more" }, fill(t.moreMembers, "n", rest)) : null
+      );
+    }
+    function buildSection(data, ctx) {
+      var ch = ctx.ch, t = ctx.t, lang = ctx.lang;
+      var members = ctx.members || {}, openId = ctx.openId || "", toggle = ctx.toggle || function() {
+      };
+      var limit = Number(ctx.limit) > 0 ? Number(ctx.limit) : DEFAULT_LIMIT;
+      var onLimit = typeof ctx.onLimit === "function" ? ctx.onLimit : function() {
+      };
+      var totals = data.totals || {};
+      var top = data.top || {};
+      var rows = top.records || [];
+      var withTasks = top.total === void 0 || top.total === null ? rows.length : Number(top.total);
+      var truncated = top.truncated === true || withTasks > rows.length;
+      var children = [];
+      children.push(h(
+        ch.Card,
+        {
+          key: "tl",
+          span: 12,
+          title: t.title,
+          note: t.note,
+          right: h(
+            "label",
+            { className: "wbt-tl-limit" },
+            h("span", { className: "wbt-tl-limit-l" }, t.limitLabel),
+            h("select", {
+              className: "wbt-select wbt-tl-select",
+              value: String(limit),
+              "aria-label": t.limitAria,
+              onChange: function(e) {
+                onLimit(Number(e.target.value));
+              }
+            }, LIMIT_OPTIONS.map(function(n) {
+              return h("option", { key: n, value: String(n) }, n + " " + t.limitUnit);
+            }))
+          )
+        },
+        h(
+          "div",
+          { className: "wbt-kpis" },
+          h(ch.Kpi, { label: t.lines, value: fmt(totals.timelines), hint: t.emptyRatio + " " + fmt(totals.emptyRatio) + (totals.emptyRatio === null ? "" : "%"), lang }),
+          h(ch.Kpi, { label: t.withTasks, value: fmt(totals.timelinesWithTasks), hint: t.empty + " " + fmt(totals.emptyTimelines), lang }),
+          h(ch.Kpi, { label: t.empty, value: fmt(totals.emptyTimelines), tone: totals.emptyTimelines > 0 ? "warn" : "", hint: fill(t.hintWithTasks, "n", fmt(totals.timelinesWithTasks)), lang }),
+          h(ch.Kpi, { label: t.coverage, value: totals.coverage === null || totals.coverage === void 0 ? "\u2014" : ch.pct(totals.coverage / 100), hint: fill(t.unassigned, "n", fmt(totals.unassignedTasks)) + " / " + fmt(totals.tasks), lang })
+        ),
+        totals.timelines === 0 ? h(ch.Empty, { text: t.noData }) : null,
+        totals.timelines > 0 ? h(
+          "div",
+          { className: "wbt-tl-count" },
+          h("span", null, fill(t.countAll, "n", withTasks)),
+          truncated ? h("span", { className: "wbt-tl-trunc" }, "\xB7 " + fill(t.countShown, "m", rows.length)) : null
+        ) : null,
+        totals.timelines > 0 ? h(
+          "div",
+          { className: "wbt-tl-scroll", tabIndex: 0, role: "region", "aria-label": t.ranking },
+          h(
+            "table",
+            { className: "wbt-table wbt-tl-table", "data-ranking": t.ranking },
+            h("thead", null, h(
+              "tr",
+              null,
+              h("th", { className: "wbt-tl-th-name" }, t.colName),
+              h("th", { className: "num" }, t.colTotal),
+              h("th", { className: "num" }, t.colOpen),
+              h("th", { className: "num" }, t.colDone),
+              h("th", { className: "num" }, t.colShutdown),
+              h("th", { className: "num" }, t.colRate),
+              h("th", { className: "num" }, t.colOverdue),
+              h("th", { className: "wbt-tl-th-act" }, t.colActivity)
+            )),
+            h("tbody", null, rows.map(function(line, index) {
+              var expanded = openId === line.id;
+              return h(
+                React.Fragment,
+                { key: line.id },
+                h(
+                  "tr",
+                  { className: "wbt-tl-row" + (expanded ? " on" : "") + (index % 2 ? " alt" : "") },
+                  h("td", { className: "wbt-tl-name" }, h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "wbt-tl-toggle",
+                      "aria-expanded": expanded,
+                      "aria-label": (expanded ? t.closeLabel : t.openLabel) + "\uFF1A" + (line.title || line.id),
+                      onClick: function() {
+                        toggle(line);
+                      }
+                    },
+                    h(Icon2, { name: expanded ? "down" : "right", size: 13 }),
+                    h("span", { className: "wbt-tl-title" }, line.title || line.id)
+                  )),
+                  numCell(line.taskCount),
+                  numCell(line.openCount),
+                  numCell(line.doneCount),
+                  numCell(line.shutdownCount),
+                  rateCell(ch, line),
+                  overdueCell(line.overdueCount),
+                  h("td", { className: "wbt-tl-act" }, line.lastActivityDate || h("span", { className: "wbt-tl-zero" }, "\u2014"))
+                ),
+                expanded ? h(
+                  "tr",
+                  { key: line.id + "-members", className: "wbt-tl-members-row" },
+                  h("td", { colSpan: 8 }, memberBlock(ch, t, line, members[line.id]))
+                ) : null
+              );
+            }))
+          )
+        ) : null
+      ));
+      if (totals.timelines > 0) {
+        children.push(h(
+          ch.Card,
+          { key: "tldist", span: 6, title: t.distribution, note: t.distributionNote },
+          h(ch.Histogram, { data: data.distribution || [], lang, color: ch.colors[3] })
+        ));
+        var overdue = data.overdue && data.overdue.lines || [];
+        children.push(h(
+          ch.Card,
+          { key: "tloverdue", span: 6, title: t.overdue, note: t.overdueNote },
+          h(ch.DataTable, {
+            rows: overdue,
+            lang,
+            empty: t.noOverdue,
+            columns: [
+              { key: "title", label: t.colName },
+              { key: "taskCount", label: t.colTotal, num: true },
+              { key: "overdueCount", label: t.colOverdue, num: true },
+              { key: "lastActivityDate", label: t.colActivity }
+            ]
+          })
+        ));
+      }
+      if (data.trend) {
+        children.push(h(
+          ch.Card,
+          { key: "tltrend", span: 12, title: t.trend, note: t.trendNote },
+          h(
+            "div",
+            { className: "wbt-kpis" },
+            h(ch.Kpi, { label: t.newLines, value: data.trend.newTimelines, hint: data.trend.from + " ~ " + data.trend.to, lang }),
+            h(ch.Kpi, { label: t.newTasks, value: data.trend.newTasks, lang }),
+            h(ch.Kpi, { label: t.doneTasks, value: data.trend.doneTasks, lang })
+          )
+        ));
+      }
+      return children;
+    }
+    function TimelineSection(props) {
+      var api = props.api;
+      var ch = props.ch;
+      var lang = props.lang;
+      var t = text(lang);
+      var state = React.useState(null);
+      var data = state[0], setData = state[1];
+      var failPair = React.useState("");
+      var err = failPair[0], setErr = failPair[1];
+      var openPair = React.useState("");
+      var openId = openPair[0], setOpenId = openPair[1];
+      var memberPair = React.useState({});
+      var members = memberPair[0], setMembers = memberPair[1];
+      var limitPair = React.useState(DEFAULT_LIMIT);
+      var limit = limitPair[0], setLimit = limitPair[1];
+      var load = React.useCallback(function() {
+        return Promise.resolve(api.call("tasks.timelineStats", { topLimit: limit })).then(function(r) {
+          return r && r.result !== void 0 ? r.result : r;
+        }).then(function(d) {
+          setData(d || null);
+          setErr("");
+        }).catch(function(e) {
+          setErr(String(e && e.message || e || "load failed"));
+        });
+      }, [api, limit]);
+      React.useEffect(function() {
+        if (props.active !== false) load();
+      }, [load, props.active]);
+      React.useEffect(function() {
+        if (props.active === false || !api || typeof api.subscribe !== "function") return void 0;
+        var timer = null;
+        var off = api.subscribe(function(payload) {
+          var ev = payload && payload.event;
+          if (ev !== "tasks-changed" && ev !== "task-timelines-changed") return;
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function() {
+            load();
+          }, 800);
+        });
+        return function() {
+          if (timer) clearTimeout(timer);
+          if (typeof off === "function") off();
+        };
+      }, [api, load, props.active]);
+      function toggle(line) {
+        var next = openId === line.id ? "" : line.id;
+        setOpenId(next);
+        if (!next || members[next]) return;
+        Promise.resolve(api.call("tasks.timeline", { timelineId: line.id, pageNumber: 1, pageSize: 100 })).then(function(r) {
+          return r && r.result !== void 0 ? r.result : r;
+        }).then(function(r) {
+          setMembers(function(prev) {
+            var copy = Object.assign({}, prev);
+            copy[next] = r && r.records || [];
+            return copy;
+          });
+        }).catch(function() {
+          setMembers(function(prev) {
+            var copy = Object.assign({}, prev);
+            copy[next] = [];
+            return copy;
+          });
+        });
+      }
+      if (err && !data) {
+        return h(ch.Card, { key: "tlerr", span: 12, title: t.title }, h(ch.Empty, { text: t.loadFail }));
+      }
+      if (!data) return h(ch.Card, { key: "tlsk", span: 12, title: t.title }, h(ch.Skeleton, {}));
+      return h(React.Fragment, null, buildSection(data, {
+        ch,
+        t,
+        lang,
+        members,
+        openId,
+        toggle,
+        limit,
+        onLimit: setLimit
+      }));
+    }
+    module2.exports = { TimelineSection, buildSection, text, LIMIT_OPTIONS, DEFAULT_LIMIT, MEMBER_CHIP_LIMIT };
+  }
+});
+
+// packages/addons/tasks/client/stats/list-state.cjs
+var require_list_state = __commonJS({
+  "packages/addons/tasks/client/stats/list-state.cjs"(exports2, module2) {
+    var LISTS = ["overdue", "recentPublish", "recentDone", "recentShutdown", "recentClaimed"];
+    var COPY = {
+      zh: "\u7EDF\u8BA1\u63A5\u53E3\u672A\u8FD4\u56DE\u300C{key}\u300D\u6E05\u5355\uFF0C\u524D\u540E\u7AEF\u7248\u672C\u53EF\u80FD\u4E0D\u4E00\u81F4\uFF1B\u8BF7\u91CD\u542F\u63D2\u4EF6\u670D\u52A1\u540E\u91CD\u8BD5",
+      en: 'Stats API did not return the "{key}" list; frontend and backend versions may differ. Restart the plugin service and retry.'
+    };
+    function listState(data, key) {
+      if (LISTS.indexOf(key) < 0) throw new Error("unknown list: " + key);
+      var lists = data && data.lists;
+      var declared = data && data.capabilities && Array.isArray(data.capabilities.lists) ? data.capabilities.lists : null;
+      var missing = !lists || !Object.prototype.hasOwnProperty.call(lists, key);
+      if (!missing && declared && declared.indexOf(key) < 0) missing = true;
+      var rows = !missing && Array.isArray(lists[key]) ? lists[key] : [];
+      return { key, missing, rows };
+    }
+    function missingText(lang, key) {
+      return (lang === "en" ? COPY.en : COPY.zh).replace("{key}", key);
+    }
+    module2.exports = { LISTS, listState, missingText };
   }
 });
 
@@ -13000,7 +13163,7 @@ var require_timeline_view = __commonJS({
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.8.0",
+    version: "5.9.0",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

@@ -138,8 +138,14 @@ const c1 = task('C1'); attach(c1, tC);
     link.run('bulk-link-' + i, created, tid, now, now);
   }
   const r = stats();
-  assert.equal(r.top.returned, 100);
+  // 默认条数 20：默认值收紧后统计页不再一次铺 100 行；显式传 100 仍是原来的全量前 100。
+  assert.equal(r.top.limit, 20);
+  assert.equal(r.top.returned, 20);
   assert.equal(r.top.truncated, true);
+  assert.equal(r.top.total, r.totals.timelinesWithTasks);
+  const wide = stats({ topLimit: 100 });
+  assert.equal(wide.top.returned, 100);
+  assert.equal(wide.top.total, r.top.total);
   assert.equal(r.totals.timelines, 108);
   assert.equal(r.totals.timelinesWithTasks >= 100, true);
   assert.equal(r.totals.timelinesWithTasks > r.top.returned, true);
@@ -148,6 +154,30 @@ const c1 = task('C1'); attach(c1, tC);
   assert.equal(r.invariants.linesPlusEmpty, true);
   const counts = r.top.records.map((x) => x.taskCount);
   assert.deepEqual(counts, [...counts].sort((x, y) => y - x));
+}
+
+// 8b. 逾期清单与排行上限解耦：固定取前 20、按逾期数降序；排行收窄不会砍逾期清单。
+{
+  for (let i = 0; i < 25; i++) {
+    const lid = 'overdue-line-' + String(i).padStart(2, '0');
+    const tid = call('taskTimelines.create', { title: '逾期线 ' + i }).timeline.id;
+    // 每条线放 i%3+1 个逾期任务，制造不同逾期数以便验证降序。
+    for (let k = 0; k <= i % 3; k++) {
+      const taskId = call('tasks.create', { title: '逾期任务 ' + i + '-' + k, tableId: tableId(), publishDate: '1999-01-01', targetDate: '1999-01-02' }).id;
+      attach(taskId, tid);
+    }
+    void lid;
+  }
+  const narrow = stats({ topLimit: 5 });
+  assert.equal(narrow.top.returned, 5);
+  assert.equal(narrow.overdue.limit, 20);
+  assert.equal(narrow.overdue.lines.length, 20);
+  assert.equal(narrow.overdue.returned, 20);
+  assert.equal(narrow.overdue.truncated, true);
+  assert.equal(narrow.overdue.lineCount > 20, true);
+  const overdueCounts = narrow.overdue.lines.map((x) => x.overdueCount);
+  assert.deepEqual(overdueCounts, [...overdueCounts].sort((x, y) => y - x));
+  assert.equal(narrow.overdue.taskCount >= narrow.overdue.returned, true);
 }
 
 // 9. 趋势：只统计范围内事件；反序自动交换。

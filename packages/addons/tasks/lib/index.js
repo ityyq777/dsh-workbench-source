@@ -19,6 +19,10 @@
  * 5.8.0：终态不再清空接取时间——进入已完成/已关闭/已重启时只清 claim_token，claimed_at 与 owner 作为历史事实保留；
  *        `tasks.statsReport.lists.recentClaimed` 去掉状态过滤、只认真实接取时间戳并带出 owner，
  *        已彻底完成或关闭的任务按真实接取时间倒序列出；历史被清空的行可用 scripts/refresh-claimed-at-from-publish.mjs 回填。
+ * 5.9.0：时间线统计页改为可控条数——`tasks.timelineStats` 的 topLimit 默认 20（仍 1–100），
+ *        回执 `top` 增 `total` 便于界面回显「共 N 条 / 显示前 M 条」；逾期清单与排行上限解耦，
+ *        固定取前 20 条并按逾期任务数降序（此前复用 topLimit 且顺序不是从严到宽）；
+ *        排行表补完成率进度条、零值收敛、逾期徽标与成员分片，窄屏可横向滚动。
  */
 
 import { registerActivityCalendarAction } from "./stats/activity-calendar.js";
