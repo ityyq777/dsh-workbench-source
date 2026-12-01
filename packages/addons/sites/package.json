@@ -9,7 +9,7 @@
     "addon": {
       "id": "wb-addon-sites",
       "title": "站点",
-      "description": "站点 + 统计/记录/配置三个视图：目录树、链接与标签",
+      "description": "站点 + 统计/记录两个视图：目录树、链接与标签；配置项由宿主统一配置中心渲染",
       "version": "1.15.0",
       "minShell": "0.8.0",
       "tables": [
