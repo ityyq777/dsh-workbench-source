@@ -92,13 +92,41 @@ var calendar = { year: 2026, days: Array.from({ length: 365 }, function (_, i) {
   return { date: date, done: count, publish: Math.max(0, count - 1), shutdown: i % 29 === 0 ? 1 : 0, claimed: i % 7 === 0 ? 2 : 0, target: i % 4 === 0 ? 2 : 0 };
 }) };
 
+// 「任务节点」选择器的样例树（组/表混合，含孙级），用于预览范围选择与回显。
+var nodeTree = [
+  { id: '1', name: '全部任务组', type: '0', children: [
+    { id: '9', name: '日常工作', type: '0', children: [
+      { id: '11', name: 'dsh-workbench-task', type: '1', children: [] },
+      { id: '12', name: '插件市场', type: '1', children: [] },
+    ] },
+    { id: '10', name: '个人事务', type: '0', children: [
+      { id: '13', name: '阅读与写作', type: '1', children: [] },
+    ] },
+  ] },
+];
+function withScope(base, nodeId) {
+  var ids = nodeId && nodeId !== '1' ? [String(nodeId)] : null;
+  var copy = JSON.parse(JSON.stringify(base));
+  copy.scope = {
+    nodeId: nodeId && nodeId !== '1' ? String(nodeId) : '1',
+    nodeTitle: nodeId && nodeId !== '1' ? '日常任务表' : '全部任务组',
+    nodePath: nodeId && nodeId !== '1' ? '全部任务组 / 日常工作 / 日常任务表' : '全部任务组',
+    isRoot: !nodeId || nodeId === '1',
+    tableCount: ids ? 1 : 4,
+    requested: nodeId || null,
+    fallback: false,
+  };
+  return copy;
+}
+
 var api = {
   subscribe: function () { return function () {}; },
   call: function (name, args) {
     var result;
     if (name === 'tasks.configGet') result = { values: { 'stats.range': '30d', 'stats.top': 10, 'ui.bodyMode': 'full' } };
     else if (name === 'tasks.activityCalendar') result = calendar;
-    else if (name === 'tasks.statsReport') result = report;
+    else if (name === 'tasks.statsReport') result = withScope(report, args && args.nodeId);
+    else if (name === 'taskNodes.tree') result = nodeTree;
     else result = {};
     return Promise.resolve({ ok: true, result: result });
   },
@@ -191,7 +219,20 @@ if (new URLSearchParams(location.search).get('debug')) {
 var root = document.createElement('div');
 root.id = 'root';
 document.body.appendChild(root);
-createRoot(root).render(h(App));
+// ?embed=420：用固定宽度的 iframe 承载真实页面，让媒体查询按 420px 视口生效（核对窄屏）。
+var EMBED = Number(new URLSearchParams(location.search).get('embed') || 0);
+if (EMBED > 0) {
+  document.body.style.margin = '0';
+  var inner = new URLSearchParams(location.search);
+  inner.delete('embed');
+  inner.set('frame', 'shell');
+  var frame = document.createElement('iframe');
+  frame.src = location.pathname + '?' + inner.toString();
+  frame.style.cssText = 'width:' + EMBED + 'px;height:1600px;border:0;display:block';
+  root.appendChild(frame);
+} else {
+  createRoot(root).render(h(App));
+}
 `;
 
 const output = await build({

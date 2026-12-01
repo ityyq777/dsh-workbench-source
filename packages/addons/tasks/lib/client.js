@@ -1996,19 +1996,21 @@ var require_charts = __commonJS({
         ".@-nsp-trigger-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}",
         ".@-nsp-caret{opacity:.45;font-size:10px}",
         ".@-nsp-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:288px;max-width:min(88vw,320px);display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);box-shadow:0 12px 30px color-mix(in oklab,var(--dsw-alias-label-primary,#1f2329) 18%,transparent)}",
-        ".@-nsp-search{width:100%;box-sizing:border-box;appearance:none;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2329);border-radius:7px;font:inherit;font-size:12px;padding:6px 8px}",
-        ".@-nsp-search:focus-visible{outline:none;border-color:var(--dsw-alias-brand-primary,#4f6ef7);box-shadow:0 0 0 3px color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 18%,transparent)}",
-        ".@-nsp-list{max-height:264px;overflow:auto;display:flex;flex-direction:column;gap:1px;outline:none}",
-        ".@-nsp-row{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;line-height:1.45;padding:6px 8px;border-radius:7px;border:1px solid transparent;cursor:pointer;color:var(--dsw-alias-label-primary,#1f2329)}",
-        ".@-nsp-row:hover{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 8%,transparent)}",
-        ".@-nsp-row.on{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 13%,transparent);border-color:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 40%,transparent)}",
-        ".@-nsp-row.keyboard{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:-2px}",
-        ".@-nsp-row.group{font-weight:560;opacity:.9}",
-        ".@-nsp-mark{flex:none;width:12px;text-align:center;font-size:10px;opacity:.5}",
+        ".@-nsp-search{box-sizing:border-box;width:100%;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);border-radius:7px;background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2329);font:inherit;font-size:12px;padding:5px 8px}",
+        ".@-nsp-search:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
+        ".@-nsp-list{max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:1px}",
+        ".@-nsp-list:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px;border-radius:7px}",
+        ".@-nsp-row{display:flex;align-items:center;gap:6px;min-height:28px;padding:3px 6px;border-radius:7px;cursor:pointer;color:var(--dsw-alias-label-primary,#1f2329);font-size:12.5px}",
+        ".@-nsp-row:hover{background:color-mix(in oklab,var(--dsw-alias-label-primary,#1f2329) 6%,transparent)}",
+        ".@-nsp-row.keyboard{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 10%,transparent)}",
+        ".@-nsp-row.on{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 13%,transparent)}",
+        ".@-nsp-row.on .@-nsp-name{color:var(--dsw-alias-brand-primary,#4f6ef7);font-weight:620}",
+        ".@-nsp-ic{display:inline-flex;align-items:center;justify-content:center;width:16px;flex:none;opacity:.55;color:inherit}",
+        ".@-nsp-row.on .@-nsp-ic{opacity:.95}",
         ".@-nsp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-        ".@-nsp-check{flex:none;width:12px;color:var(--dsw-alias-brand-primary,#4f6ef7)}",
-        ".@-nsp-empty{font-size:11.5px;opacity:.6;padding:8px}",
-        ".@-nsp-scope{font-size:11.5px;color:var(--dsw-alias-label-tertiary,#8f959e)}",
+        ".@-nsp-check{display:inline-flex;align-items:center;color:var(--dsw-alias-brand-primary,#4f6ef7);flex:none}",
+        ".@-nsp-empty{padding:10px 8px;color:var(--dsw-alias-label-tertiary,#8f959e);font-size:12px;text-align:center}",
+        ".@-nsp-scope{padding:2px 2px 0;color:var(--dsw-alias-label-tertiary,#8f959e);font-size:11.5px;overflow-wrap:anywhere}",
         "@media (max-width:760px){.@-nsp-trigger{max-width:170px}.@-nsp-trigger-value{max-width:96px}.@-nsp-pop{width:min(84vw,300px)}}",
         // 难度分布的口径切换：轻量 tablist，视觉上与页首时间范围分段保持一致。
         ".@-dims{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}",
@@ -4210,1367 +4212,6 @@ var require_list_state = __commonJS({
   }
 });
 
-// packages/addons/tasks/client/stats/node-scope-picker.cjs
-var require_node_scope_picker = __commonJS({
-  "packages/addons/tasks/client/stats/node-scope-picker.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    function walk(nodes, depth, prefix, out) {
-      (nodes || []).forEach(function(n) {
-        var name = String(n.name || "");
-        var path = prefix.concat(name);
-        var type = String(n.type) === "1" ? "1" : "0";
-        out.push({ id: String(n.id), name, type, depth, path: path.join(" / ") });
-        if (type !== "1") walk(n.children, depth + 1, path, out);
-      });
-      return out;
-    }
-    function flatten(tree, allLabel) {
-      return [{ id: "1", name: allLabel, type: "root", depth: 0, path: allLabel }].concat(walk(tree, 0, [], []));
-    }
-    function match(row, keyword) {
-      if (!keyword) return true;
-      return row.path.toLowerCase().indexOf(keyword) >= 0 || row.name.toLowerCase().indexOf(keyword) >= 0;
-    }
-    function filterRows(rows, query) {
-      var keyword = String(query || "").trim().toLowerCase();
-      return (rows || []).filter(function(row) {
-        return match(row, keyword);
-      });
-    }
-    function moveActive(shown, activeId, currentId, delta) {
-      if (!shown || !shown.length) return "";
-      var at = -1;
-      shown.forEach(function(row, i) {
-        if (row.id === activeId) at = i;
-      });
-      if (at < 0) shown.forEach(function(row, i) {
-        if (row.id === currentId) at = i;
-      });
-      var base = at < 0 ? delta > 0 ? -1 : 0 : at;
-      return shown[(base + delta + shown.length) % shown.length].id;
-    }
-    module2.exports = function NodeScopePicker(props) {
-      var labels = props.labels || {};
-      var rows = React.useMemo(function() {
-        return flatten(props.tree, labels.all || "\u5168\u90E8");
-      }, [props.tree, labels.all]);
-      var openPair = React.useState(false);
-      var open = openPair[0], setOpen = openPair[1];
-      var queryPair = React.useState("");
-      var query = queryPair[0], setQuery = queryPair[1];
-      var activePair = React.useState("");
-      var active = activePair[0], setActive = activePair[1];
-      var box = React.useRef(null), input = React.useRef(null), list = React.useRef(null), uid = React.useId();
-      var current = rows.find(function(r) {
-        return r.id === (props.value || "1");
-      }) || rows[0];
-      var shown = filterRows(rows, query);
-      function optionId(row) {
-        return uid + "-node-" + row.id;
-      }
-      React.useEffect(function() {
-        if (!open) return void 0;
-        if (input.current && input.current.focus) input.current.focus();
-        function onDown(e) {
-          if (box.current && !box.current.contains(e.target)) {
-            setOpen(false);
-            setQuery("");
-          }
-        }
-        document.addEventListener("mousedown", onDown);
-        return function() {
-          document.removeEventListener("mousedown", onDown);
-        };
-      }, [open]);
-      React.useEffect(function() {
-        if (!open || !list.current) return;
-        var id = optionId({ id: active || current.id });
-        var node = list.current.ownerDocument.getElementById(id);
-        if (node && node.scrollIntoView) node.scrollIntoView({ block: "nearest" });
-      }, [open, active, query]);
-      function pick(row) {
-        setOpen(false);
-        setQuery("");
-        setActive("");
-        if (props.onChange && row.id !== (props.value || "1")) props.onChange(row.id);
-      }
-      function key(e) {
-        if (e.key === "Escape") {
-          e.preventDefault();
-          setOpen(false);
-          setQuery("");
-          return;
-        }
-        if (!open || e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Enter") return;
-        if (e.key === "Enter") {
-          var hit = shown.find(function(r) {
-            return r.id === (active || current.id);
-          }) || shown[0];
-          if (hit) {
-            e.preventDefault();
-            pick(hit);
-          }
-          return;
-        }
-        e.preventDefault();
-        var next = moveActive(shown, active, current.id, e.key === "ArrowDown" ? 1 : -1);
-        if (next) setActive(next);
-      }
-      var trigger = h(
-        "button",
-        {
-          type: "button",
-          className: "wbt-nsp-trigger" + (open ? " on" : ""),
-          "aria-haspopup": "listbox",
-          "aria-expanded": open,
-          "aria-label": (labels.trigger || "\u4EFB\u52A1\u8282\u70B9") + "\uFF1A" + current.path,
-          title: current.path,
-          onClick: function() {
-            setOpen(!open);
-            if (open) setQuery("");
-          }
-        },
-        h("span", { className: "wbt-nsp-trigger-label" }, labels.trigger || "\u4EFB\u52A1\u8282\u70B9"),
-        h("span", { className: "wbt-nsp-trigger-value" }, current.name),
-        h("span", { className: "wbt-nsp-caret", "aria-hidden": true }, "\u25BE")
-      );
-      if (!open) return h("div", { className: "wbt-nsp" }, trigger);
-      return h(
-        "div",
-        { className: "wbt-nsp", ref: box, onKeyDown: key },
-        trigger,
-        h(
-          "div",
-          { className: "wbt-nsp-pop" },
-          h("input", {
-            ref: input,
-            className: "wbt-nsp-search",
-            type: "text",
-            value: query,
-            placeholder: labels.search || "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
-            "aria-label": labels.search || "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
-            onChange: function(e) {
-              setQuery(e.target.value);
-              setActive("");
-            }
-          }),
-          h("div", {
-            ref: list,
-            className: "wbt-nsp-list",
-            role: "listbox",
-            "aria-label": labels.trigger || "\u4EFB\u52A1\u8282\u70B9",
-            tabIndex: 0,
-            "aria-activedescendant": shown.length ? optionId({ id: active || current.id }) : void 0
-          }, shown.map(function(row) {
-            var selected = row.id === (props.value || "1");
-            var isActive = row.id === (active || current.id);
-            return h(
-              "div",
-              {
-                key: row.id,
-                id: optionId(row),
-                role: "option",
-                "aria-selected": selected,
-                title: row.path,
-                className: "wbt-nsp-row" + (row.type === "1" ? " table" : "") + (row.type === "0" ? " group" : "") + (selected ? " on" : "") + (isActive ? " keyboard" : ""),
-                style: { paddingLeft: 8 + row.depth * 14 + "px" },
-                onClick: function() {
-                  pick(row);
-                }
-              },
-              h("span", { className: "wbt-nsp-mark", "aria-hidden": true }, row.type === "1" ? "\u25A4" : row.type === "0" ? "\u25B8" : "\u25CE"),
-              h("span", { className: "wbt-nsp-name" }, row.name),
-              h("span", { className: "wbt-nsp-check", "aria-hidden": true }, selected ? "\u2713" : "")
-            );
-          }), !shown.length ? h("div", { className: "wbt-nsp-empty", role: "status" }, labels.empty || "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9") : null)
-        )
-      );
-    };
-    module2.exports.flatten = flatten;
-    module2.exports.filterRows = filterRows;
-    module2.exports.moveActive = moveActive;
-  }
-});
-
-// packages/addons/tasks/client/views/stats.cjs
-var require_stats = __commonJS({
-  "packages/addons/tasks/client/views/stats.cjs"(exports2, module2) {
-    var React = require("react");
-    var h = React.createElement;
-    var charts = require_charts();
-    var configView = require_config();
-    var recentColumns = require_recent_columns();
-    var taskTitle = require_task_link();
-    var rankingName = require_ranking_name();
-    var Heatmap = require_heatmap();
-    var Today = require_today();
-    var TimelineSection = require_timeline_section().TimelineSection;
-    var listState = require_list_state();
-    var NodeScopePicker = require_node_scope_picker();
-    var COPY = {
-      zh: {
-        title: "\u4EFB\u52A1\u7EDF\u8BA1",
-        range7: "\u8FD1 7 \u5929",
-        range30: "\u8FD1 30 \u5929",
-        range90: "\u8FD1 90 \u5929",
-        range365: "\u8FD1 1 \u5E74",
-        rangeAll: "\u5168\u90E8",
-        secToday: "\u4ECA\u65E5",
-        secTodayNote: "\u670D\u52A1\u7AEF\u5F53\u65E5\u5FEB\u7167\uFF0C\u4E0D\u968F\u4E0A\u65B9\u65F6\u95F4\u8303\u56F4\u53D8\u5316\uFF1B\u8DDF\u968F\u4E0A\u65B9\u4EFB\u52A1\u8282\u70B9\u8303\u56F4",
-        secHealth: "\u603B\u4F53\u5065\u5EB7\u5EA6",
-        secHealthNote: "\u5B58\u91CF\u53E3\u5F84\uFF1B\u300C\u8303\u56F4\u5185\u300D\u4E24\u9879\u8DDF\u968F\u65F6\u95F4\u8303\u56F4",
-        secActivity: "\u6D3B\u52A8\u4E0E\u8D8B\u52BF",
-        secActivityNote: "\u4E8B\u4EF6\u8D8B\u52BF\u8DDF\u968F\u65F6\u95F4\u8303\u56F4\uFF0C\u5E74\u5EA6\u6D3B\u52A8\u8986\u76D6\u6574\u5E74\uFF1B\u4E24\u8005\u90FD\u8DDF\u968F\u4EFB\u52A1\u8282\u70B9\u8303\u56F4",
-        secDist: "\u5206\u5E03",
-        secDistNote: "\u5F53\u524D\u5B58\u91CF\u7ED3\u6784\uFF0C\u70B9\u67F1\u5F62\u53EF\u4E0B\u94BB\u5230\u8BB0\u5F55\u9875",
-        secRisk: "\u98CE\u9669",
-        secRiskNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u8D26\u9F84\u4E0E\u6E05\u5355\u540C\u4E00\u53E3\u5F84",
-        secRank: "\u6392\u884C",
-        secRankNote: "\u6309\u4EFB\u52A1\u8868 / \u4EFB\u52A1\u7EC4 / \u5DE5\u4F5C\u533A\u805A\u5408",
-        refresh: "\u5237\u65B0",
-        asOf: "\u622A\u81F3",
-        retry: "\u91CD\u8BD5",
-        loadFail: "\u7EDF\u8BA1\u670D\u52A1\u672A\u5C31\u7EEA\uFF0C\u8BF7\u5347\u7EA7\u63D2\u4EF6\u540E\u91CD\u8BD5",
-        rangeFrom: "\u8D77\u59CB\u65E5\u671F",
-        rangeTo: "\u7EC8\u6B62\u65E5\u671F",
-        rangeClear: "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
-        rangeCustom: "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4",
-        rangeIncomplete: "\u8BF7\u9009\u62E9\u5B8C\u6574\u7684\u8D77\u59CB\u4E0E\u7EC8\u6B62\u65E5\u671F",
-        rangeInvalid: "\u8D77\u59CB\u65E5\u671F\u4E0D\u80FD\u665A\u4E8E\u7EC8\u6B62\u65E5\u671F",
-        nodeScope: "\u4EFB\u52A1\u8282\u70B9",
-        nodeScopeAll: "\u5168\u90E8",
-        nodeScopeSearch: "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
-        nodeScopeEmpty: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9",
-        nodeScopeAria: "\u4EFB\u52A1\u8282\u70B9\u8303\u56F4\uFF1A\u4F5C\u7528\u4E8E\u672C\u9875\u5168\u90E8\u7EDF\u8BA1",
-        nodeScopeTables: "{n} \u5F20\u4EFB\u52A1\u8868",
-        nodeScopeTreeFail: "\u8282\u70B9\u6811\u8BFB\u53D6\u5931\u8D25\uFF0C\u5DF2\u6309\u300C\u5168\u90E8\u300D\u7EDF\u8BA1",
-        noDataScope: "\u6240\u9009\u4EFB\u52A1\u8282\u70B9\u4E0B\u8FD8\u6CA1\u6709\u4EFB\u52A1\u3002\u6362\u4E00\u4E2A\u8282\u70B9\uFF0C\u6216\u5728\u300C\u8BB0\u5F55\u300D\u91CC\u521B\u5EFA\u4EFB\u52A1",
-        total: "\u603B\u4EFB\u52A1",
-        active: "\u5DF2\u5F00\u542F",
-        overdue: "\u903E\u671F",
-        completion: "\u5B8C\u6210\u7387",
-        dueToday: "\u4ECA\u65E5\u5230\u671F",
-        dueNext7: "\u672A\u6765 7 \u5929\u5230\u671F",
-        newInRange: "\u8303\u56F4\u5185\u65B0\u589E",
-        avgCycle: "\u5E73\u5747\u5B8C\u6210\u5468\u671F",
-        days: "\u5929",
-        current: "\u5F53\u524D",
-        inRange: "\u8303\u56F4\u5185",
-        ofTotal: "\u5360\u603B\u91CF",
-        ofActive: "\u5360\u5DF2\u5F00\u542F",
-        eventTrend: "\u4E8B\u4EF6\u8D8B\u52BF",
-        eventTrendNote: "\u4E0E\u5E74\u5EA6\u6D3B\u52A8\u540C\u53E3\u5F84\uFF1B\u6309\u65E5 / \u5468 / \u6708\u5206\u6876\uFF0C\u76EE\u6807\u6309\u8BA1\u5212\u5B8C\u6210\u65E5\u671F\u7EDF\u8BA1",
-        publish: "\u53D1\u5E03",
-        target: "\u76EE\u6807",
-        evShutdown: "\u5173\u95ED",
-        evClaimed: "\u63A5\u53D6",
-        created: "\u65B0\u589E",
-        done: "\u5B8C\u6210",
-        due: "\u5230\u671F",
-        status: "\u72B6\u6001\u6784\u6210",
-        statusNote: "\u5F53\u524D\u5B58\u91CF",
-        priority: "\u4F18\u5148\u7EA7\u5206\u5E03",
-        priorityNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u4E0D\u542B\u5DF2\u5173\u95ED/\u5DF2\u5B8C\u6210\uFF1B\u70B9\u67F1\u5F62\u67E5\u770B\u4EFB\u52A1",
-        pickHint: "\u70B9\u51FB\u67F1\u5F62\u67E5\u770B\u5BF9\u5E94\u4EFB\u52A1",
-        difficulty: "\u96BE\u5EA6\u5206\u5E03",
-        difficultyNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u5305\u542B\u672A\u8BBE\u7F6E",
-        difficultyMissing: "\u672A\u586B\u96BE\u5EA6 {n} \u6761",
-        difficultyMissingLink: "\u67E5\u770B\u5E76\u8865\u9F50\u96BE\u5EA6",
-        difficultyDimension: "\u96BE\u5EA6\u5206\u5E03\u53E3\u5F84",
-        dimAll: "\u5168\u90E8",
-        dimDone: "\u5B8C\u6210",
-        dimPublish: "\u53D1\u5E03",
-        dimClaimed: "\u63A5\u53D6",
-        dimShutdown: "\u5173\u95ED",
-        difficultyNoteRange: "\u5E74\u5EA6\u6D3B\u52A8\u53E3\u5F84 {from} ~ {to}\uFF1B\u5305\u542B\u672A\u8BBE\u7F6E",
-        aging: "\u903E\u671F\u8D26\u9F84",
-        agingNote: "\u5F53\u524D\u903E\u671F\u4EFB\u52A1",
-        overdueList: "\u903E\u671F\u6E05\u5355",
-        overdueNote: "\u6309\u8D26\u9F84\u964D\u5E8F",
-        tables: "\u4EFB\u52A1\u8868\u6392\u884C",
-        tablesNote: "\u6309\u5DF2\u5F00\u542F + \u903E\u671F\u6743\u91CD",
-        groups: "\u4EFB\u52A1\u7EC4\u6392\u884C",
-        groupsNote: "\u4E00\u7EA7\u4EFB\u52A1\u7EC4",
-        workspaces: "\u5DE5\u4F5C\u533A\u6392\u884C",
-        workspacesNote: "\u5B58\u91CF\u53E3\u5F84\uFF1B\u4EFB\u52A1\u53EF\u6302\u591A\u4E2A\u5DE5\u4F5C\u533A\uFF0C\u5404\u884C\u5408\u8BA1\u53EF\u80FD\u5927\u4E8E\u4EFB\u52A1\u603B\u6570",
-        noWorkspaceRow: "\u672A\u5173\u8054\u5DE5\u4F5C\u533A",
-        noWorkspaceNote: "\u6B63\u5E38\u72B6\u6001\uFF1A\u8FD9\u4E9B\u4EFB\u52A1\u6CA1\u6709\u5F52\u5C5E\u4EFB\u4F55\u5DE5\u4F5C\u533A",
-        noWorkspacesEmpty: "\u8FD8\u6CA1\u6709\u5DE5\u4F5C\u533A\uFF0C\u4E5F\u6CA1\u6709\u672A\u5173\u8054\u5DE5\u4F5C\u533A\u7684\u4EFB\u52A1",
-        colName: "\u540D\u79F0",
-        colTotal: "\u603B\u6570",
-        colOpen: "\u5DF2\u5F00\u542F",
-        colOverdue: "\u903E\u671F",
-        colDone: "\u5DF2\u5B8C\u6210",
-        colRate: "\u5B8C\u6210\u7387",
-        colTitle: "\u4EFB\u52A1",
-        colTarget: "\u8BA1\u5212\u5B8C\u6210",
-        colAge: "\u903E\u671F\u5929\u6570",
-        colTable: "\u4EFB\u52A1\u8868",
-        recentTasks: "\u6700\u8FD1\u4EFB\u52A1",
-        recentTasksNote: "\u5207\u6362\u7EF4\u5EA6\u67E5\u770B\u6700\u8FD1\u53D1\u5E03 / \u5B8C\u6210 / \u5173\u95ED / \u63A5\u53D6\u7684\u4EFB\u52A1",
-        recentTabPublish: "\u6700\u8FD1\u53D1\u5E03",
-        recentTabDone: "\u6700\u8FD1\u5B8C\u6210",
-        recentTabShutdown: "\u6700\u8FD1\u5173\u95ED",
-        recentTabClaimed: "\u6700\u8FD1\u63A5\u53D6",
-        recentPublish: "\u6700\u8FD1\u53D1\u5E03",
-        recentPublishNote: "\u6309\u53D1\u5E03\u65E5\u671F\u5012\u5E8F",
-        noRecentPublish: "\u8FD8\u6CA1\u6709\u53D1\u5E03\u7684\u4EFB\u52A1",
-        recentDone: "\u6700\u8FD1\u5B8C\u6210",
-        recentDoneNote: "\u6309\u5B8C\u6210\u65E5\u671F\u5012\u5E8F",
-        recentShutdown: "\u6700\u8FD1\u5173\u95ED",
-        recentShutdownNote: "\u6309\u5173\u95ED\u65E5\u671F\u5012\u5E8F",
-        colDate: "\u65E5\u671F",
-        noRecentDone: "\u8FD8\u6CA1\u6709\u5DF2\u5B8C\u6210\u7684\u4EFB\u52A1",
-        noRecentShutdown: "\u8FD8\u6CA1\u6709\u5DF2\u5173\u95ED\u7684\u4EFB\u52A1",
-        noRecentClaimed: "\u8FD8\u6CA1\u6709\u5DF2\u63A5\u53D6\u7684\u4EFB\u52A1\uFF08\u63A5\u53D6\u65F6\u95F4\u53EA\u8BB0\u5F55 5.2.15 \u4E4B\u540E\u7684\u64CD\u4F5C\uFF09",
-        noOverdue: "\u6CA1\u6709\u903E\u671F\u4EFB\u52A1",
-        noData: "\u8FD8\u6CA1\u6709\u4EFB\u52A1\u3002\u5728\u300C\u8BB0\u5F55\u300D\u91CC\u521B\u5EFA\u540E\uFF0C\u8FD9\u91CC\u4F1A\u81EA\u52A8\u6C47\u603B",
-        open: "\u5DF2\u5F00\u542F",
-        claimed: "\u5DF2\u63A5\u53D6",
-        shutdown: "\u5DF2\u5173\u95ED",
-        restarted: "\u5DF2\u91CD\u542F"
-      },
-      en: {
-        title: "Task stats",
-        range7: "7 days",
-        range30: "30 days",
-        range90: "90 days",
-        range365: "1 year",
-        rangeAll: "All",
-        secToday: "Today",
-        secTodayNote: "Server-side snapshot for today; the range above does not affect it, the task node scope does",
-        secHealth: "Health",
-        secHealthNote: "Current stock; the two in-range figures follow the range above",
-        secActivity: "Activity & trend",
-        secActivityNote: "Event trend follows the range and the whole year for annual activity; both follow the task node scope",
-        secDist: "Distribution",
-        secDistNote: "Current stock; click a bar to list matching tasks",
-        secRisk: "Risk",
-        secRiskNote: "Current stock; aging and the overdue list share one scope",
-        secRank: "Rankings",
-        secRankNote: "Grouped by task table / group / workspace",
-        refresh: "Refresh",
-        asOf: "As of",
-        retry: "Retry",
-        loadFail: "Stats service not ready. Upgrade the plugin and retry.",
-        rangeFrom: "Start date",
-        rangeTo: "End date",
-        rangeClear: "Clear custom range",
-        rangeCustom: "Custom date range",
-        rangeIncomplete: "Pick both start and end dates",
-        rangeInvalid: "Start date must not be after end date",
-        nodeScope: "Task node",
-        nodeScopeAll: "All",
-        nodeScopeSearch: "Search task groups or tables",
-        nodeScopeEmpty: "No matching task node",
-        nodeScopeAria: "Task node scope: applies to every figure on this page",
-        nodeScopeTables: "{n} task tables",
-        nodeScopeTreeFail: "Could not load the node tree; counting all tasks",
-        noDataScope: "No tasks under the selected task node. Pick another node or create tasks in Tasks",
-        total: "Tasks",
-        active: "Active",
-        overdue: "Overdue",
-        completion: "Completion",
-        dueToday: "Due today",
-        dueNext7: "Due next 7d",
-        newInRange: "New in range",
-        avgCycle: "Avg cycle",
-        days: "d",
-        current: "Current",
-        inRange: "In range",
-        ofTotal: "of total",
-        ofActive: "of active",
-        eventTrend: "Event trend",
-        eventTrendNote: "Same scope as annual activity; bucketed by day / week / month, target by planned date",
-        publish: "Published",
-        target: "Target",
-        evShutdown: "Closed",
-        evClaimed: "Claimed",
-        created: "Created",
-        done: "Done",
-        due: "Due",
-        status: "Status",
-        statusNote: "Current",
-        priority: "Priority",
-        priorityNote: "Current; excludes closed/completed; click a bar to list tasks",
-        pickHint: "Click a bar to list matching tasks",
-        difficulty: "Difficulty",
-        difficultyNote: "Current; includes unset",
-        difficultyMissing: "{n} tasks without difficulty",
-        difficultyMissingLink: "Review missing difficulty",
-        difficultyDimension: "Difficulty scope",
-        dimAll: "All",
-        dimDone: "Done",
-        dimPublish: "Published",
-        dimClaimed: "Claimed",
-        dimShutdown: "Closed",
-        difficultyNoteRange: "Annual activity scope {from} ~ {to}; includes unset",
-        aging: "Overdue aging",
-        agingNote: "Current overdue",
-        overdueList: "Overdue list",
-        overdueNote: "Oldest first",
-        tables: "Task tables",
-        tablesNote: "Weighted by active + overdue",
-        groups: "Task groups",
-        groupsNote: "First-level groups",
-        workspaces: "Workspaces",
-        workspacesNote: "Current stock; a task can sit in several workspaces, so rows may add up to more than the total",
-        noWorkspaceRow: "No workspace",
-        noWorkspaceNote: "Normal state: these tasks belong to no workspace",
-        noWorkspacesEmpty: "No workspaces and no tasks without one yet",
-        colName: "Name",
-        colTotal: "Total",
-        colOpen: "Active",
-        colOverdue: "Overdue",
-        colDone: "Done",
-        colRate: "Completion",
-        colTitle: "Task",
-        colTarget: "Target",
-        colAge: "Days late",
-        colTable: "Table",
-        recentTasks: "Recent tasks",
-        recentTasksNote: "Switch the dimension: recently published / completed / closed / claimed",
-        recentTabPublish: "Published",
-        recentTabDone: "Completed",
-        recentTabShutdown: "Closed",
-        recentTabClaimed: "Claimed",
-        recentPublish: "Recently published",
-        recentPublishNote: "Newest publication first",
-        noRecentPublish: "No published tasks yet",
-        recentDone: "Recently completed",
-        recentDoneNote: "Newest completion first",
-        recentShutdown: "Recently closed",
-        recentShutdownNote: "Newest closure first",
-        colDate: "Date",
-        noRecentDone: "No completed tasks yet",
-        noRecentShutdown: "No closed tasks yet",
-        noRecentClaimed: "No claimed tasks yet (claim time is only recorded after 5.2.15)",
-        noOverdue: "No overdue tasks",
-        noData: "No tasks yet. Create one in Tasks and the summary appears here.",
-        open: "Active",
-        shutdown: "Closed",
-        restarted: "Restarted"
-      }
-    };
-    var RANGES = ["7d", "30d", "90d", "365d", "all"];
-    function listProps(data, key, lang, rest) {
-      var st = listState.listState(data, key);
-      return Object.assign({ rows: st.rows, missing: st.missing, missingText: listState.missingText(lang, key) }, rest);
-    }
-    function visibleBins(list) {
-      return (list || []).filter(function(b) {
-        return !b.hidden;
-      });
-    }
-    function priorityPicker(onNavigate) {
-      if (typeof onNavigate !== "function") return null;
-      return function(bin) {
-        var n = Number(bin && bin.key);
-        if (!Number.isInteger(n) || n < 1 || n > 10) return;
-        onNavigate("tasks", { priorityMin: n, priorityMax: n });
-      };
-    }
-    function difficultyPicker(onNavigate, dimension, range) {
-      if (typeof onNavigate !== "function") return null;
-      return function(bin) {
-        var key = bin && bin.key;
-        if (key === "unset") {
-          onNavigate("tasks", { difficultyMissing: true });
-          return;
-        }
-        var n = Number(key);
-        if (!(n >= 0.5 && n <= 5)) return;
-        if (!dimension || dimension === "all") {
-          onNavigate("tasks", { difficultyMin: n, difficultyMax: n });
-          return;
-        }
-        var params = { filterRoot: true, difficultyMin: n, difficultyMax: n };
-        if (range && range.from && range.to) {
-          params[dimension + "From"] = range.from;
-          params[dimension + "To"] = range.to;
-        }
-        onNavigate("tasks", params);
-      };
-    }
-    var CFG_FALLBACK = { "stats.range": "30d", "stats.top": 10, "stats.showKpi": true, "stats.recentPublishLimit": 10, "stats.recentDoneLimit": 10, "stats.recentShutdownLimit": 10, "stats.recentClaimedLimit": 10 };
-    function TasksStatsView(props) {
-      var lang = props.lang === "en" ? "en" : "zh";
-      var cfg = configView.useConfig(props.api, CFG_FALLBACK);
-      if (!cfg.ready) {
-        return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
-      }
-      return h(TasksStatsBody, Object.assign({}, props, { cfg: cfg.values }));
-    }
-    function TasksStatsBody(props) {
-      var lang = props.lang === "en" ? "en" : "zh";
-      var t = COPY[lang];
-      var api = props.api;
-      var cfg = props.cfg || {};
-      var cfgRange = RANGES.indexOf(cfg["stats.range"]) >= 0 ? cfg["stats.range"] : "30d";
-      var cfgTop = Math.floor(Number(cfg["stats.top"]));
-      if (!(cfgTop >= 5)) cfgTop = 10;
-      if (cfgTop > 20) cfgTop = 20;
-      var cfgSections = Array.isArray(cfg["stats.sections"]) ? cfg["stats.sections"] : null;
-      function sectionOn(key) {
-        return !cfgSections || cfgSections.indexOf(key) >= 0;
-      }
-      var ch = React.useMemo(function() {
-        return charts.makeCharts("wbt");
-      }, []);
-      var rangePair = React.useState(cfgRange);
-      var range = rangePair[0], setRange = rangePair[1];
-      var dimPair = React.useState("all");
-      var dimension = dimPair[0], setDimension = dimPair[1];
-      var recentPair = React.useState("publish");
-      var recentType = recentPair[0], setRecentType = recentPair[1];
-      var dataPair = React.useState(null);
-      var data = dataPair[0], setData = dataPair[1];
-      var errPair = React.useState("");
-      var err = errPair[0], setErr = errPair[1];
-      var loadPair = React.useState(true);
-      var loading = loadPair[0], setLoading = loadPair[1];
-      var nodePair = React.useState("");
-      var nodeId = nodePair[0], setNodeId = nodePair[1];
-      var treePair = React.useState(null);
-      var tree = treePair[0], setTree = treePair[1];
-      var treeFailPair = React.useState(false);
-      var treeFail = treeFailPair[0], setTreeFail = treeFailPair[1];
-      var req = React.useRef(0);
-      var customPair = React.useState(null);
-      var custom = customPair[0], setCustom = customPair[1];
-      var todayDay = React.useMemo(function() {
-        var d = /* @__PURE__ */ new Date();
-        function p(n) {
-          return String(n).padStart(2, "0");
-        }
-        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-      }, []);
-      var customFrom = custom && custom.from ? custom.from : "";
-      var customTo = custom && custom.to ? custom.to : "";
-      var customOk = !!(customFrom && customTo && customFrom <= customTo);
-      var customHint = "";
-      if (!customOk && (customFrom || customTo)) {
-        customHint = customFrom && customTo ? t.rangeInvalid : t.rangeIncomplete;
-      }
-      function cfgLimit(key) {
-        var n = Number(cfg[key]);
-        if (!Number.isFinite(n)) return 10;
-        return Math.max(1, Math.min(50, Math.floor(n)));
-      }
-      var load = React.useCallback(function(silent) {
-        if ((customFrom || customTo) && !customOk) return Promise.resolve();
-        var id = ++req.current;
-        if (!silent) setLoading(true);
-        var args = {
-          dimension,
-          top: cfgTop,
-          recentPublishLimit: cfgLimit("stats.recentPublishLimit"),
-          recentDoneLimit: cfgLimit("stats.recentDoneLimit"),
-          recentShutdownLimit: cfgLimit("stats.recentShutdownLimit"),
-          recentClaimedLimit: cfgLimit("stats.recentClaimedLimit")
-        };
-        if (nodeId) args.nodeId = nodeId;
-        if (customOk) {
-          args.from = customFrom;
-          args.to = customTo;
-        } else {
-          args.range = range;
-        }
-        return Promise.resolve(api.call("tasks.statsReport", args)).then(function(r) {
-          return r && r.result !== void 0 ? r.result : r;
-        }).then(function(d) {
-          if (id !== req.current) return;
-          setData(d);
-          setErr("");
-        }).catch(function(e) {
-          if (id !== req.current) return;
-          setErr(String(e && e.message || e || "load failed"));
-        }).then(function() {
-          if (id === req.current) setLoading(false);
-        });
-      }, [api, range, dimension, nodeId, customOk, customFrom, customTo, cfgTop, cfg]);
-      React.useEffect(function() {
-        if (props.active !== false) load(true);
-      }, [load, props.active]);
-      React.useEffect(function() {
-        if (props.active === false || tree) return void 0;
-        var alive = true;
-        Promise.resolve().then(function() {
-          return api.call("taskNodes.tree", {});
-        }).then(function(r) {
-          if (!alive) return;
-          var data2 = r && r.result !== void 0 ? r.result : r;
-          var nodes = data2 && Array.isArray(data2.tree) ? data2.tree : Array.isArray(data2) ? data2 : [];
-          setTree(nodes);
-          setTreeFail(false);
-        }).catch(function() {
-          if (alive) {
-            setTree([]);
-            setTreeFail(true);
-          }
-        });
-        return function() {
-          alive = false;
-        };
-      }, [api, props.active, tree]);
-      React.useEffect(function() {
-        if (props.active === false || !api || typeof api.subscribe !== "function") return void 0;
-        var timer = null;
-        var pending = false;
-        var off = api.subscribe(function(payload) {
-          var ev = payload && payload.event;
-          if (ev !== "tasks-changed" && ev !== "task-nodes-changed") return;
-          if (typeof document !== "undefined" && document.visibilityState && document.visibilityState !== "visible") {
-            pending = true;
-            return;
-          }
-          if (timer) clearTimeout(timer);
-          timer = setTimeout(function() {
-            load(true);
-          }, 800);
-        });
-        function onVisible() {
-          if (typeof document !== "undefined" && document.visibilityState === "visible" && pending) {
-            pending = false;
-            load(true);
-          }
-        }
-        if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisible);
-        return function() {
-          if (timer) clearTimeout(timer);
-          if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
-          if (typeof off === "function") off();
-        };
-      }, [api, load, props.active]);
-      var options = RANGES.map(function(key) {
-        return { key, label: t["range" + (key === "all" ? "All" : key.replace("d", ""))] };
-      });
-      var children = [];
-      var totals = data ? data.totals || {} : {};
-      var rates = data ? data.rates || {} : {};
-      var b = data ? data.breakdowns || {} : {};
-      if (!data && loading) children.push(h(ch.Skeleton, { key: "sk" }));
-      if (!data && !loading && err) {
-        children.push(h(ch.Card, { key: "err", span: 12 }, h(ch.Empty, { text: t.loadFail })));
-      }
-      if (data) {
-        children.push(h(
-          ch.Section,
-          { key: "today", title: t.secToday, note: t.secTodayNote },
-          data.today ? h(Today, { today: data.today, lang }) : null
-        ));
-      }
-      if (data && totals.total === 0) {
-        children.push(h(ch.Card, { key: "empty", span: 12 }, h(ch.Empty, { text: nodeId ? t.noDataScope : t.noData })));
-      }
-      if (data && totals.total > 0) {
-        if (cfg["stats.showKpi"] !== false) {
-          children.push(h(ch.Section, { key: "health", title: t.secHealth, note: t.secHealthNote }, [
-            h(
-              "div",
-              { key: "kpiMain", className: "wbt-kpis wbt-kpis-main" },
-              h(ch.Kpi, { label: t.total, value: totals.total, hint: t.current, size: "lg", lang }),
-              h(ch.Kpi, { label: t.active, value: totals.active, hint: t.ofTotal + " " + ch.pct(totals.total ? totals.active / totals.total : 0), size: "lg", lang }),
-              h(ch.Kpi, { label: t.overdue, value: totals.overdue, hint: t.ofActive + " " + ch.pct(rates.overdue), tone: totals.overdue > 0 ? "danger" : "", size: "lg", lang }),
-              h(ch.Kpi, { label: t.completion, value: ch.pct(rates.completion), hint: totals.done + " / " + totals.total, tone: "ok", size: "lg", lang })
-            ),
-            h(
-              "div",
-              { key: "kpiSub", className: "wbt-kpis wbt-kpis-sub" },
-              h(ch.Kpi, { label: t.dueToday, value: totals.dueToday, hint: t.current, tone: totals.dueToday > 0 ? "warn" : "", size: "sm", lang }),
-              h(ch.Kpi, { label: t.dueNext7, value: totals.dueNext7, hint: t.current, size: "sm", lang }),
-              h(ch.Kpi, { label: t.newInRange, value: totals.newInRange, hint: t.inRange, size: "sm", lang }),
-              h(ch.Kpi, { label: t.avgCycle, value: rates.avgCycleDays === null || rates.avgCycleDays === void 0 ? "\u2014" : rates.avgCycleDays, unit: t.days, hint: t.inRange, size: "sm", lang })
-            )
-          ]));
-        }
-        var activity = [];
-        if (sectionOn("eventTrend")) {
-          activity.push(h(
-            ch.Card,
-            { key: "eventTrend", span: 12, title: t.eventTrend, note: t.eventTrendNote },
-            h(ch.Trend, {
-              data: data.eventTrend || [],
-              lang,
-              // 顺序按用户要求：发布 → 目标 → 接取 → 关闭 → 完成；
-              // 颜色跟着含义走不跟着位置走（换序不换色），否则读者要重新认一遍颜色。
-              series: [
-                { key: "publish", label: t.publish, color: ch.colors[0] },
-                { key: "target", label: t.target, color: ch.colors[5] },
-                { key: "claimed", label: t.evClaimed, color: ch.colors[2] },
-                { key: "shutdown", label: t.evShutdown, color: ch.colors[3] },
-                { key: "done", label: t.done, color: ch.colors[1] }
-              ]
-            })
-          ));
-        }
-        activity.push(h(Heatmap, { key: "heatmap", api, lang, active: props.active, nodeId, onNavigate: props.onNavigate }));
-        children.push(h(ch.Section, { key: "activity", title: t.secActivity, note: t.secActivityNote }, activity));
-        var dist = [];
-        if (sectionOn("status")) {
-          var statusData = (b.status || []).filter(function(s) {
-            return Object.prototype.hasOwnProperty.call(ch.statusColors, s.key);
-          }).map(function(s) {
-            return { key: s.key, label: String(s.key) === "0" ? t.open : String(s.key) === "1" ? t.shutdown : String(s.key) === "4" ? t.claimed : t.colDone, count: s.count, color: ch.statusColors[s.key] };
-          });
-          var statusTotal = statusData.reduce(function(sum, s) {
-            return sum + Number(s.count || 0);
-          }, 0);
-          dist.push(h(
-            ch.Card,
-            { key: "status", span: 4, title: t.status, note: t.statusNote },
-            h(ch.Donut, {
-              data: statusData,
-              total: statusTotal,
-              lang,
-              centerLabel: t.total,
-              aria: t.total + " " + statusTotal + "; " + statusData.map(function(s) {
-                return s.label + " " + s.count;
-              }).join("; ")
-            })
-          ));
-        }
-        if (sectionOn("priority")) {
-          dist.push(h(
-            ch.Card,
-            { key: "priority", span: 4, title: t.priority, note: t.priorityNote },
-            h(ch.Histogram, { data: visibleBins(b.priority), lang, color: ch.colors[0], onSelect: priorityPicker(props.onNavigate), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" })
-          ));
-        }
-        if (sectionOn("difficulty")) {
-          var missingBin = (b.difficulty || []).find(function(bin) {
-            return bin.key === "unset";
-          });
-          var dims = [["all", t.dimAll], ["done", t.dimDone], ["publish", t.dimPublish], ["claimed", t.dimClaimed], ["shutdown", t.dimShutdown]];
-          var rangeBox = data.range || {};
-          var diffNote = dimension === "all" ? t.difficultyNote : t.difficultyNoteRange.replace("{from}", String(rangeBox.from || "")).replace("{to}", String(rangeBox.to || ""));
-          dist.push(h(
-            ch.Card,
-            { key: "difficulty", span: 4, title: t.difficulty, note: diffNote },
-            h(
-              "div",
-              { className: "wbt-dims", role: "tablist", "aria-label": t.difficultyDimension },
-              dims.map(function(item) {
-                return h("button", {
-                  key: item[0],
-                  type: "button",
-                  role: "tab",
-                  className: "wbt-dims-tab",
-                  "aria-selected": dimension === item[0],
-                  onClick: function() {
-                    setDimension(item[0]);
-                  }
-                }, item[1]);
-              })
-            ),
-            h(ch.Histogram, { data: (b.difficulty || []).map(function(bin) {
-              return bin.key === "unset" ? Object.assign({}, bin, { label: lang === "en" ? "Unset" : "\u672A\u8BBE\u7F6E" }) : bin;
-            }), lang, color: ch.colors[4], onSelect: difficultyPicker(props.onNavigate, dimension, dims.length ? data.range || null : null), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" }),
-            h(
-              "p",
-              null,
-              t.difficultyMissing.replace("{n}", String(missingBin ? missingBin.count : 0)),
-              " ",
-              typeof props.onNavigate === "function" ? h("button", { type: "button", className: "wbt-btn ghost", onClick: function() {
-                props.onNavigate("tasks", { difficultyMissing: true });
-              } }, t.difficultyMissingLink) : null
-            )
-          ));
-        }
-        children.push(h(ch.Section, { key: "distribution", title: t.secDist, note: t.secDistNote }, dist));
-        var risk = [];
-        if (sectionOn("aging")) {
-          risk.push(h(
-            ch.Card,
-            { key: "aging", span: 6, title: t.aging, note: t.agingNote },
-            h(ch.Histogram, { data: data.aging || [], lang, color: ch.colors[2] })
-          ));
-        }
-        if (sectionOn("overdue")) {
-          risk.push(h(
-            ch.Card,
-            { key: "overdue", span: 6, title: t.overdueList, note: t.overdueNote },
-            h(ch.DataTable, listProps(data, "overdue", lang, {
-              lang,
-              empty: t.noOverdue,
-              columns: [
-                { key: "title", label: t.colTitle, render: taskTitle(lang, props.onNavigate) },
-                { key: "targetDate", label: t.colTarget },
-                { key: "daysOverdue", label: t.colAge, num: true },
-                { key: "tableTitle", label: t.colTable }
-              ]
-            }))
-          ));
-        }
-        children.push(h(ch.Section, { key: "risk", title: t.secRisk, note: t.secRiskNote }, risk));
-        var rank = [];
-        if (sectionOn("tables")) {
-          rank.push(h(
-            ch.Card,
-            { key: "tables", span: 6, title: t.tables, note: t.tablesNote },
-            h(ch.DataTable, {
-              rows: data.rankings && data.rankings.tables || [],
-              lang,
-              columns: [
-                rankingName(t, lang, props.onNavigate, "table"),
-                { key: "total", label: t.colTotal, num: true, className: "wbt-c-total" },
-                { key: "open", label: t.colOpen, num: true, className: "wbt-c-open" },
-                { key: "overdue", label: t.colOverdue, num: true },
-                { key: "completion", label: t.colRate, num: true, render: function(r) {
-                  return ch.pct(r.completion);
-                } }
-              ]
-            })
-          ));
-        }
-        if (sectionOn("groups")) {
-          rank.push(h(
-            ch.Card,
-            { key: "groups", span: 6, title: t.groups, note: t.groupsNote },
-            h(ch.DataTable, {
-              rows: data.rankings && data.rankings.groups || [],
-              lang,
-              columns: [
-                rankingName(t, lang, props.onNavigate, "group"),
-                { key: "total", label: t.colTotal, num: true, className: "wbt-c-total" },
-                { key: "open", label: t.colOpen, num: true, className: "wbt-c-open" },
-                { key: "overdue", label: t.colOverdue, num: true },
-                { key: "completion", label: t.colRate, num: true, render: function(r) {
-                  return ch.pct(r.completion);
-                } }
-              ]
-            })
-          ));
-        }
-        if (sectionOn("workspaces")) {
-          var wsRows = (data.rankings && data.rankings.workspaces || []).slice();
-          var noneRow = data.rankings && data.rankings.noWorkspace;
-          if (noneRow && (wsRows.length || noneRow.total > 0)) {
-            wsRows.push(Object.assign({}, noneRow, { title: t.noWorkspaceRow }));
-          }
-          rank.push(h(
-            ch.Card,
-            { key: "workspaces", span: 12, title: t.workspaces, note: t.workspacesNote },
-            h(ch.DataTable, {
-              rows: wsRows,
-              lang,
-              empty: t.noWorkspacesEmpty,
-              columns: [
-                rankingName(t, lang, props.onNavigate, "workspace"),
-                // 窄屏按列裁剪：≤600px 只留「名称 / 逾期 / 完成率」，总数与已开启收进 逾期 的语义里。
-                { key: "total", label: t.colTotal, num: true, className: "wbt-c-total" },
-                { key: "open", label: t.colOpen, num: true, className: "wbt-c-open" },
-                { key: "overdue", label: t.colOverdue, num: true },
-                { key: "completion", label: t.colRate, num: true, render: function(r) {
-                  return ch.pct(r.completion);
-                } }
-              ]
-            })
-          ));
-        }
-        children.push(h(ch.Section, { key: "rank", title: t.secRank, note: t.secRankNote }, rank));
-        if (sectionOn("timeline")) {
-          children.push(h(TimelineSection, { key: "timeline", api, lang, active: props.active, ch }));
-        }
-        if (sectionOn("recent")) {
-          var recentCols = recentColumns(t, lang, props.onNavigate);
-          var recentTabs = [
-            ["publish", t.recentTabPublish, "recentPublish", t.noRecentPublish],
-            ["done", t.recentTabDone, "recentDone", t.noRecentDone],
-            ["shutdown", t.recentTabShutdown, "recentShutdown", t.noRecentShutdown],
-            ["claimed", t.recentTabClaimed, "recentClaimed", t.noRecentClaimed]
-          ];
-          var recentTab = recentTabs[0];
-          recentTabs.forEach(function(item) {
-            if (item[0] === recentType) recentTab = item;
-          });
-          children.push(h(
-            ch.Card,
-            { key: "recent", span: 12, title: t.recentTasks, note: t.recentTasksNote },
-            h(
-              "div",
-              { className: "wbt-dims", role: "tablist", "aria-label": t.recentTasks },
-              recentTabs.map(function(item) {
-                return h("button", {
-                  key: item[0],
-                  type: "button",
-                  role: "tab",
-                  className: "wbt-dims-tab",
-                  "aria-selected": recentType === item[0],
-                  onClick: function() {
-                    setRecentType(item[0]);
-                  }
-                }, item[1]);
-              })
-            ),
-            h(ch.DataTable, listProps(data, recentTab[2], lang, { lang, empty: recentTab[3], columns: recentCols }))
-          ));
-        }
-      }
-      if (data) children.push(h(ch.Warnings, { key: "warn", items: data.warnings || [] }));
-      return h(
-        "div",
-        { className: "wbt-stats" },
-        h(ch.RangeSwitch, {
-          options,
-          value: customFrom || customTo ? null : range,
-          onChange: function(key) {
-            setCustom(null);
-            setRange(key);
-          },
-          custom: { from: customFrom, to: customTo },
-          onCustomChange: function(next) {
-            setCustom({ from: next.from || "", to: next.to || "" });
-          },
-          onCustomClear: function() {
-            setCustom(null);
-          },
-          customHint,
-          today: todayDay,
-          fromLabel: t.rangeFrom,
-          toLabel: t.rangeTo,
-          clearLabel: t.rangeClear,
-          customAria: t.rangeCustom,
-          onRefresh: function() {
-            load(false);
-          },
-          loading,
-          generatedAt: data && data.generatedAt,
-          refreshLabel: t.refresh,
-          timeLabel: t.asOf,
-          right: h(NodeScopePicker, {
-            tree: tree || [],
-            value: nodeId,
-            onChange: setNodeId,
-            labels: {
-              trigger: t.nodeScope,
-              all: t.nodeScopeAll,
-              search: t.nodeScopeSearch,
-              empty: t.nodeScopeEmpty,
-              aria: t.nodeScopeAria
-            }
-          })
-        }),
-        data && data.scope && !data.scope.isRoot ? h(
-          "div",
-          { className: "wbt-nsp-scope", role: "status" },
-          t.nodeScope + "\uFF1A" + (data.scope.nodePath || data.scope.nodeTitle) + " \xB7 " + t.nodeScopeTables.replace("{n}", String(data.scope.tableCount))
-        ) : null,
-        treeFail ? h("div", { className: "wbt-nsp-scope", role: "status" }, t.nodeScopeTreeFail) : null,
-        err && data ? h(ch.ErrorBar, { message: err, onRetry: function() {
-          load(false);
-        }, retryLabel: t.retry }) : null,
-        h("div", { className: "wbt-sgrid" }, children)
-      );
-    }
-    module2.exports = { TasksStatsView };
-  }
-});
-
-// packages/addons/lib/body-copy.cjs
-var require_body_copy = __commonJS({
-  "packages/addons/lib/body-copy.cjs"(exports2, module2) {
-    module2.exports = {
-      zh: { desc: "\u63CF\u8FF0", markdown: "Markdown \u6E32\u67D3", plainText: "\u7EAF\u6587\u672C", bodyModeToggle: "{field} \xB7 \u5F53\u524D\uFF1A{current}\uFF1B\u5207\u6362\u4E3A{target}" },
-      en: { desc: "Description", markdown: "Rendered Markdown", plainText: "Plain text", bodyModeToggle: "{field} \xB7 Current: {current}; switch to {target}" }
-    };
-  }
-});
-
-// packages/addons/tasks/client/ui/copy.cjs
-var require_copy = __commonJS({
-  "packages/addons/tasks/client/ui/copy.cjs"(exports2, module2) {
-    "use strict";
-    var bodyCopy = require_body_copy();
-    module2.exports = {
-      zh: {
-        timelineTasks: "\u4EFB\u52A1\u6570",
-        timelineActivity: "\u6700\u8FD1\u6D3B\u52A8",
-        timelineMerge: "\u5408\u5E76",
-        timelineSingletons: "\u5305\u542B\u7A7A\u7EBF\u548C\u5355\u4EFB\u52A1\u65F6\u95F4\u7EBF",
-        timelineSearch: "\u641C\u7D22\u65F6\u95F4\u7EBF\u6807\u9898\u6216\u63CF\u8FF0",
-        timelineSearchButton: "\u641C\u7D22",
-        timelineMembers: "\u6210\u5458\u4EFB\u52A1",
-        timelineOrder: "\u6309\u53D1\u5E03\u65F6\u95F4\u6B63\u5E8F\u6392\u5217\uFF0C\u70B9\u51FB\u4EFB\u52A1\u6253\u5F00\u9884\u89C8",
-        timelineSearchEmpty: "\u6CA1\u6709\u627E\u5230\u5305\u542B \u201C{query}\u201D \u7684\u65F6\u95F4\u7EBF",
-        timelineEmpty: "\u6682\u65E0\u65F6\u95F4\u7EBF\uFF0C\u53EF\u70B9\u51FB\u201C\u65B0\u5EFA\u65F6\u95F4\u7EBF\u201D\u624B\u52A8\u5EFA\u7ACB\u3002",
-        timelineOpen: "\u5F00\u542F",
-        timelineDone: "\u5B8C\u6210",
-        timelinePrevious: "\u4E0A\u4E00\u9875",
-        timelineNext: "\u4E0B\u4E00\u9875",
-        timelineTarget: "\u5408\u5E76\u5230\u65F6\u95F4\u7EBF",
-        timelineMergeHint: "\u9009\u4E2D\u65F6\u95F4\u7EBF\u7684\u5168\u90E8\u6709\u6548\u4EFB\u52A1\u5C06\u5F52\u5E76\u5230\u76EE\u6807\u65F6\u95F4\u7EBF\uFF0C\u5305\u542B\u5F53\u524D\u9875\u5916\u7684\u4EFB\u52A1\uFF0C\u6392\u9664\u5DF2\u91CD\u542F\u548C\u5DF2\u5220\u9664\u4EFB\u52A1\u3002\u8BF7\u5148\u9884\u89C8\u518D\u786E\u8BA4\u3002",
-        timelinePreview: "\u9884\u89C8\u5408\u5E76",
-        timelinePreviewCount: "\u5C06\u79FB\u52A8 {n} \u6761\u4EFB\u52A1\u5230\u76EE\u6807\u65F6\u95F4\u7EBF\u3002",
-        timelineConfirm: "\u786E\u8BA4\u5408\u5E76",
-        previewLabel: "\u4EFB\u52A1\u9884\u89C8",
-        previewUntitled: "\u672A\u547D\u540D\u4EFB\u52A1",
-        previewOpen: "\u70B9\u51FB\u9884\u89C8\u4EFB\u52A1",
-        previewHint: "\u53EA\u8BFB\u9884\u89C8\uFF1B\u9700\u8981\u4FEE\u6539\u8BF7\u70B9\u4E0B\u65B9\u300C\u7F16\u8F91\u4EFB\u52A1\u300D\u3002",
-        bodyModeToggle: bodyCopy.zh.bodyModeToggle,
-        bodyMode: "\u63CF\u8FF0\u4E0E\u611F\u53D7\u663E\u793A\u6A21\u5F0F",
-        markdown: "Markdown \u6E32\u67D3",
-        plainText: "\u7EAF\u6587\u672C",
-        bodyModeLocal: "\u5DF2\u5728\u5F53\u524D\u6D4F\u89C8\u5668\u5207\u6362\uFF0C\u914D\u7F6E\u4FDD\u5B58\u5931\u8D25\uFF1A",
-        title: "\u4EFB\u52A1",
-        search: "\u641C\u7D22\u6807\u9898 / \u63CF\u8FF0 / \u611F\u53D7 / \u4EFB\u52A1 ID",
-        newTask: "\u65B0\u5EFA\u4EFB\u52A1",
-        tree: "\u4EFB\u52A1\u6811",
-        select: "\u9009\u62E9",
-        cancelSelect: "\u9000\u51FA\u9009\u62E9",
-        all: "\u5168\u90E8",
-        empty: "\u8FD9\u4E2A\u89C6\u56FE\u8FD8\u6CA1\u6709\u4EFB\u52A1",
-        loading: "\u52A0\u8F7D\u4E2D\u2026",
-        error: "\u64CD\u4F5C\u5931\u8D25\uFF1A",
-        save: "\u4FDD\u5B58",
-        cancel: "\u53D6\u6D88",
-        create: "\u521B\u5EFA",
-        close: "\u5173\u95ED",
-        taskId: "\u4EFB\u52A1 ID",
-        stepContent: "\u5185\u5BB9",
-        stepContentHint: "\u6807\u9898\u3001\u63CF\u8FF0\u4E0E\u8BA1\u5212",
-        stepTags: "\u6807\u7B7E",
-        stepTagsHint: "\u641C\u7D22\u5DF2\u6709\u6807\u7B7E\uFF0C\u6216\u8F93\u5165\u65B0\u6807\u7B7E\u56DE\u8F66\u6DFB\u52A0",
-        stepTable: "\u4EFB\u52A1\u8868",
-        stepTableHint: "\u9009\u62E9\u4EFB\u52A1\u5F52\u5230\u54EA\u5F20\u8868",
-        stepTimeline: "\u65F6\u95F4\u7EBF",
-        stepTimelineHint: "\u5173\u8054\u73B0\u6709\u65F6\u95F4\u7EBF\u6216\u65B0\u5EFA",
-        stepWorkspace: "\u5DE5\u4F5C\u533A",
-        stepWorkspaceHint: "\u5173\u8054\u5230\u5DE5\u4F5C\u533A\uFF08\u53EF\u9009\uFF09",
-        stepConfirm: "\u786E\u8BA4",
-        stepConfirmHint: "\u6838\u5BF9\u540E\u521B\u5EFA",
-        stepBelong: "\u5F52\u5C5E",
-        stepBelongHint: "\u65F6\u95F4\u7EBF\u3001\u5DE5\u4F5C\u533A\u4E0E\u4EFB\u52A1\u8868",
-        stepPlan: "\u8BA1\u5212",
-        stepPlanHint: "\u72B6\u6001\u3001\u4F18\u5148\u7EA7\u4E0E\u65E5\u671F",
-        confirmHint: "\u786E\u8BA4\u65E0\u8BEF\u540E\u70B9\u300C\u521B\u5EFA\u300D\uFF1B\u521B\u5EFA\u540E\u4ECD\u53EF\u7F16\u8F91\u6807\u9898\u3001\u63CF\u8FF0\u4E0E\u5F52\u5C5E\u3002",
-        createSteps: "\u521B\u5EFA\u6B65\u9AA4",
-        nextStep: "\u4E0B\u4E00\u6B65",
-        prevStep: "\u4E0A\u4E00\u6B65",
-        workspace: "\u5DE5\u4F5C\u533A",
-        addGroup: "\u65B0\u5EFA\u7EC4",
-        addTable: "\u65B0\u5EFA\u8868",
-        rename: "\u91CD\u547D\u540D",
-        del: "\u5220\u9664",
-        editGroup: "\u7F16\u8F91\u4EFB\u52A1\u7EC4",
-        editTable: "\u7F16\u8F91\u4EFB\u52A1\u8868",
-        nodeName: "\u540D\u79F0",
-        nodeDesc: "\u63CF\u8FF0\uFF08\u53EF\u9009\uFF09",
-        nodeDescPh: "\u5199\u6E05\u8FD9\u5F20\u8868\u662F\u505A\u4EC0\u4E48\u7684\uFF0C\u4EE5\u540E\u53EF\u6309\u63CF\u8FF0\u5173\u952E\u8BCD\u68C0\u7D22\u5B9A\u4F4D",
-        needName: "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A",
-        nodeDescSave: "\u63CF\u8FF0\u5DF2\u4FDD\u5B58",
-        deleteConfirm: "\u786E\u5B9A\u5220\u9664\u8FD9\u4E2A\u8282\u70B9\u53CA\u5176\u5B50\u6811\uFF1F\u5B50\u6811\u4E2D\u7684\u4EFB\u52A1\u4F1A\u88AB\u8F6F\u5220\u9664\u3002",
-        deleteTaskConfirm: "\u786E\u5B9A\u5220\u9664\u8FD9\u6761\u4EFB\u52A1\u5417\uFF1F\u5220\u9664\u540E\u4E0D\u53EF\u6062\u590D\u3002",
-        batchDelete: "\u6279\u91CF\u5220\u9664",
-        batchDeleteConfirm: "\u786E\u5B9A\u5220\u9664\u9009\u4E2D\u7684 {n} \u6761\u4EFB\u52A1\u5417\uFF1F\u5220\u9664\u540E\u4E0D\u53EF\u6062\u590D\u3002",
-        deletePartial: "\u90E8\u5206\u5220\u9664\u5931\u8D25",
-        claimSelected: "\u63A5\u53D6\u9009\u4E2D",
-        claimSummary: "\u6210\u529F {ok} \u6761\uFF1B\u5931\u8D25 {fail} \u6761\uFF1A\u5DF2\u88AB\u63A5\u53D6 {already}\u3001\u72B6\u6001\u4E0D\u652F\u6301 {notClaimable}\u3001\u4E0D\u5B58\u5728 {missing}",
-        claimedCount: "\u5DF2\u63A5\u53D6 {n} \u6761\u4EFB\u52A1",
-        root: "\u5168\u90E8\u4EFB\u52A1\u7EC4",
-        manager: "\u7BA1\u7406\u6A21\u5F0F",
-        treeSearch: "\u641C\u7D22\u4EFB\u52A1\u7EC4 / \u4EFB\u52A1\u8868",
-        treeHint: "\u70B9\u4EFB\u52A1\u8868\u7B5B\u9009\u4EFB\u52A1\uFF1B\u7BA1\u7406\u6A21\u5F0F\u53EF\u62D6\u62FD\u6392\u5E8F\u3001\u6539\u540D\u6216\u5220\u9664",
-        groups: "\u4E2A\u4EFB\u52A1\u7EC4",
-        tables: "\u5F20\u4EFB\u52A1\u8868",
-        treeNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u8282\u70B9",
-        tags: "\u6807\u7B7E",
-        tagsHint: "\u7528\u6807\u7B7E\u5F52\u7C7B\uFF08\u5DE5\u4F5C/\u751F\u6D3B/\u5B66\u4E60/\u5F00\u53D1 \u5DF2\u662F\u6807\u7B7E\uFF09",
-        tagPlaceholder: "\u591A\u4E2A\u6807\u7B7E\u7528\u9017\u53F7\u5206\u9694\uFF0C\u4F8B\u5982\uFF1A\u5DE5\u4F5C, \u5F00\u53D1",
-        tagFilter: "\u6807\u7B7E\u7B5B\u9009",
-        allTags: "\u5168\u90E8\u6807\u7B7E",
-        noTags: "\u6682\u65E0\u6807\u7B7E",
-        tagSearchPlaceholder: "\u641C\u7D22\u6807\u7B7E\u540D\u79F0",
-        tagNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u6807\u7B7E",
-        loadingMore: "\u52A0\u8F7D\u4E2D\u2026",
-        noMore: "\u6CA1\u6709\u66F4\u591A",
-        tagSelected: "\u5DF2\u9009",
-        tagRemove: "\u79FB\u9664",
-        tagSearchExisting: "\u641C\u7D22\u5DF2\u6709\u6807\u7B7E",
-        tagNewPlaceholder: "\u65B0\u5EFA\u6807\u7B7E\uFF0C\u56DE\u8F66\u6DFB\u52A0\uFF0C\u591A\u4E2A\u7528\u9017\u53F7\u5206\u9694",
-        tagAdd: "\u6DFB\u52A0",
-        tagNoPick: "\u8FD8\u6CA1\u6709\u9009\u6807\u7B7E\uFF0C\u4ECE\u4E0B\u9762\u70B9\u4E00\u4E2A\u6216\u76F4\u63A5\u8F93\u5165\u65B0\u6807\u7B7E\u540D",
-        workspaceFilter: "\u5DE5\u4F5C\u533A\u7B5B\u9009",
-        allWorkspaces: "\u5168\u90E8\u5DE5\u4F5C\u533A",
-        noWorkspaces: "\u6682\u65E0\u5DE5\u4F5C\u533A",
-        noWorkspace: "\u672A\u5173\u8054\u5DE5\u4F5C\u533A",
-        workspaceSearchPlaceholder: "\u641C\u7D22\u5DE5\u4F5C\u533A\u540D\u79F0",
-        workspaceNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u5DE5\u4F5C\u533A",
-        workspaceSelected: "\u5DF2\u9009\u5DE5\u4F5C\u533A",
-        workspaceRemove: "\u79FB\u9664",
-        untagged: "\u672A\u6253\u6807\u7B7E",
-        publish: "\u53D1\u5E03",
-        target: "\u8BA1\u5212\u5B8C\u6210",
-        done: "\u5B9E\u9645\u5B8C\u6210",
-        shutdown: "\u5173\u95ED\u65F6\u95F4",
-        priority: "\u4F18\u5148\u7EA7",
-        difficulty: "\u96BE\u5EA6",
-        desc: "\u63CF\u8FF0",
-        difficultyUnset: "\u672A\u8BBE\u7F6E",
-        difficultyMissing: "\u4EC5\u672A\u586B\u96BE\u5EA6",
-        difficultyUnsetHint: "\u4E0D\u586B=\u672A\u8BBE\u7F6E\uFF080\uFF09\uFF0C\u4E0D\u662F\u6700\u7B80\u5355\uFF1B\u5EFA\u8BAE\u586B\u5199 1\u20135",
-        difficultyGuideTitle: "\u5982\u4F55\u5224\u65AD\u96BE\u5EA6",
-        difficultyGuide: "1\uFF1A\u6587\u6848/\u6837\u5F0F\u7B49\u5355\u70B9\u5C0F\u6539\uFF1B2\uFF1A\u5355\u6A21\u5757\u5185\u5C40\u90E8\u529F\u80FD\uFF1B3\uFF1A\u8DE8 2\u20133 \u4E2A\u6A21\u5757\u6216\u6570\u636E\u8BFB\u53D6\u53D8\u66F4\uFF1B4\uFF1A\u5B58\u50A8\u3001\u8FC1\u79FB\u3001\u540C\u6B65\u6216\u6784\u5EFA\u94FE\u8DEF\uFF1B5\uFF1A\u8DE8\u8FDB\u7A0B\u67B6\u6784\u91CD\u6784\u6216\u591A\u9636\u6BB5\u9A8C\u8BC1\u3002\u7ED3\u5408\u6539\u52A8\u6587\u4EF6\u6570\u3001\u662F\u5426\u6D89\u53CA\u6570\u636E\u8FC1\u79FB\u548C\u6D4B\u8BD5\u9762\u5224\u65AD\u3002",
-        review: "\u611F\u53D7",
-        reviewHint: "\u4EFB\u4F55\u72B6\u6001\u90FD\u53EF\u8BB0\u5F55\u611F\u53D7\uFF08\u53EF\u9009\uFF09",
-        reviewPlaceholder: "\u4F8B\u5982\uFF1A\u601D\u8DEF\u5F88\u987A / \u5361\u5728\u63A5\u53E3\u8C03\u8BD5 / \u6BD4\u9884\u60F3\u8F7B\u677E",
-        reviewAdd: "\u8BB0\u5F55\u611F\u53D7",
-        status: "\u72B6\u6001",
-        publishDate: "\u53D1\u5E03\u65E5\u671F",
-        targetDate: "\u8BA1\u5212\u5B8C\u6210\u65E5\u671F",
-        doneDate: "\u5B8C\u6210\u65E5\u671F",
-        shutdownDate: "\u5173\u95ED\u65E5\u671F",
-        table: "\u4EFB\u52A1\u8868",
-        titleField: "\u6807\u9898",
-        timeline: "\u65F6\u95F4\u7EBF",
-        restart: "\u91CD\u542F",
-        complete: "\u5B8C\u6210",
-        shutdownOp: "\u5173\u95ED",
-        selected: "\u5DF2\u9009",
-        selectedTasks: "\u9009\u4E2D\u4EFB\u52A1",
-        batchTimeline: "\u5F52\u5E76\u65F6\u95F4\u7EBF",
-        batchMigrate: "\u8FC1\u79FB\u4EFB\u52A1\u8868",
-        refresh: "\u5237\u65B0",
-        clear: "\u6E05\u7A7A",
-        chooseBase: "\u9009\u62E9\u57FA\u51C6\u4EFB\u52A1\uFF08\u4F7F\u7528\u5B83\u7684\u65F6\u95F4\u7EBF\uFF09",
-        chooseTable: "\u9009\u62E9\u76EE\u6807\u4EFB\u52A1\u8868",
-        searchTable: "\u641C\u7D22\u4EFB\u52A1\u8868",
-        noTable: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8868",
-        baseLabel: "\u57FA\u51C6\u4EFB\u52A1",
-        targetLabel: "\u76EE\u6807\u4EFB\u52A1\u8868",
-        batchCount: "\u5DF2\u9009",
-        hasTimeline: "\u6709\u65F6\u95F4\u7EBF",
-        noTimelineTag: "\u65E0\u65F6\u95F4\u7EBF",
-        group: "\u4EFB\u52A1\u7EC4",
-        timelineTitle: "\u4EFB\u52A1\u65F6\u95F4\u7EBF",
-        newTimeline: "\u65B0\u5EFA\u65F6\u95F4\u7EBF\u4EFB\u52A1",
-        restartTitle: "\u91CD\u542F\u4EFB\u52A1",
-        noTimeline: "\u6CA1\u6709\u5173\u8054\u65F6\u95F4\u7EBF",
-        restartPriorityHint: "\u91CD\u542F\u4EFB\u52A1\u9700\u8981\u4F18\u5148\u7EA7 1\u201310\uFF0C0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
-        restartPriorityError: "\u91CD\u542F\u4EFB\u52A1\u7684\u4F18\u5148\u7EA7\u5FC5\u987B\u586B\u5199 1\u201310\uFF1B0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
-        activePriorityError: "\u5DF2\u5F00\u542F\u4EFB\u52A1\u7684\u4F18\u5148\u7EA7\u5FC5\u987B\u586B\u5199 1\u201310\uFF1B0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
-        confirm: "\u786E\u5B9A",
-        difficultyHint: "\u5EFA\u8BAE\u5B8C\u6210\u524D\u586B\u5199 1\u20135 \u96BE\u5EA6\uFF1B0 \u4F1A\u7EDF\u8BA1\u4E3A\u672A\u8BBE\u7F6E",
-        emptyTree: "\u4EFB\u52A1\u6811\u8FD8\u6CA1\u6709\u6570\u636E",
-        appear: "\u663E\u793A",
-        hide: "\u9690\u85CF",
-        move: "\u79FB\u52A8\u5230",
-        source: "\u6765\u6E90",
-        page: "\u9875",
-        total: "\u5171",
-        items: "\u6761",
-        doneSuccess: "\u5DF2\u5B8C\u6210",
-        saved: "\u5DF2\u4FDD\u5B58",
-        created: "\u5DF2\u521B\u5EFA",
-        updated: "\u5DF2\u66F4\u65B0",
-        edit: "\u7F16\u8F91",
-        editTitle: "\u7F16\u8F91\u4EFB\u52A1",
-        editHintDone: "\u5DF2\u5B8C\u6210\uFF1A\u6807\u9898\u3001\u63CF\u8FF0\u3001\u611F\u53D7\u3001\u96BE\u5EA6\u53EF\u6539\uFF1B\u4F18\u5148\u7EA7\u5728\u5B8C\u6210\u65F6\u5DF2\u6E05\u96F6\u3002",
-        editHintOpen: "\u672A\u5B8C\u6210\uFF1A\u6807\u9898\u3001\u63CF\u8FF0\u3001\u4F18\u5148\u7EA7\u3001\u611F\u53D7\u548C\u96BE\u5EA6\u53EF\u6539\u3002",
-        deleted: "\u5DF2\u5220\u9664",
-        needTitle: "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A",
-        needTable: "\u8BF7\u9009\u62E9\u4EFB\u52A1\u8868",
-        needDate: "\u65E5\u671F\u4E0D\u80FD\u4E3A\u7A7A",
-        needBase: "\u8BF7\u9009\u62E9\u57FA\u51C6\u4EFB\u52A1",
-        needDifficulty: "\u8BF7\u9009\u62E9\u96BE\u5EA6"
-      },
-      en: {
-        timelineTasks: "Tasks",
-        timelineActivity: "Last activity",
-        timelineMerge: "Merge",
-        timelineSingletons: "Include empty and single-task timelines",
-        timelineSearch: "Search timeline titles or descriptions",
-        timelineSearchButton: "Search",
-        timelineMembers: "Member tasks",
-        timelineOrder: "Oldest publication first. Click a task to open a preview.",
-        timelineSearchEmpty: "No timelines contain \u201C{query}\u201D.",
-        timelineEmpty: "No timelines yet. Use New timeline to create one manually.",
-        timelineOpen: "Open",
-        timelineDone: "Done",
-        timelinePrevious: "Previous page",
-        timelineNext: "Next page",
-        timelineTarget: "Merge into timeline",
-        timelineMergeHint: "Merge all valid tasks in the selected timelines, including tasks beyond the current page and excluding restarted and deleted tasks. Preview before confirming.",
-        timelinePreview: "Preview merge",
-        timelinePreviewCount: "{n} tasks will move into the target timeline.",
-        timelineConfirm: "Confirm merge",
-        previewLabel: "Task preview",
-        previewUntitled: "Untitled task",
-        previewOpen: "Click to preview task",
-        previewHint: "Read-only preview. Use Edit task below to make changes.",
-        bodyModeToggle: bodyCopy.en.bodyModeToggle,
-        bodyMode: "Description and reflection display mode",
-        markdown: "Render Markdown",
-        plainText: "Plain text",
-        bodyModeLocal: "Changed in this browser; could not save config:",
-        title: "Tasks",
-        search: "Search title / description / feeling / task ID",
-        newTask: "New task",
-        tree: "Task tree",
-        select: "Select",
-        cancelSelect: "Exit select",
-        all: "All",
-        empty: "No tasks in this view",
-        loading: "Loading\u2026",
-        error: "Failed: ",
-        save: "Save",
-        cancel: "Cancel",
-        create: "Create",
-        close: "Close",
-        taskId: "Task ID",
-        stepContent: "Content",
-        stepContentHint: "Title, description, schedule",
-        stepTags: "Tags",
-        stepTagsHint: "Search existing tags, or type a new one and press Enter",
-        stepTable: "Table",
-        stepTableHint: "Pick the table this task belongs to",
-        stepTimeline: "Timeline",
-        stepTimelineHint: "Attach to an existing timeline or create one",
-        stepWorkspace: "Workspace",
-        stepWorkspaceHint: "Link to a workspace (optional)",
-        stepConfirm: "Review",
-        stepConfirmHint: "Check before creating",
-        stepBelong: "Placement",
-        stepBelongHint: "Timeline, workspace, table",
-        stepPlan: "Schedule",
-        stepPlanHint: "Status, priority, dates",
-        confirmHint: "Review the summary, then Create. Title, description and placement stay editable afterwards.",
-        createSteps: "Create steps",
-        nextStep: "Next",
-        prevStep: "Back",
-        workspace: "Workspace",
-        addGroup: "New group",
-        addTable: "New table",
-        rename: "Rename",
-        del: "Delete",
-        editGroup: "Edit group",
-        editTable: "Edit table",
-        nodeName: "Name",
-        nodeDesc: "Description (optional)",
-        nodeDescPh: "Say what this table is for; agents can find it by description keywords",
-        needName: "Name is required",
-        nodeDescSave: "Description saved",
-        deleteConfirm: "Delete this node and its subtree? Tasks under it will be soft-deleted.",
-        deleteTaskConfirm: "Delete this task? This cannot be undone.",
-        batchDelete: "Delete",
-        batchDeleteConfirm: "Delete {n} selected tasks? This cannot be undone.",
-        deletePartial: "some deletes failed",
-        claimSelected: "Claim",
-        claimSummary: "Claimed {ok}; failed {fail}: already claimed {already}, not claimable {notClaimable}, missing {missing}",
-        claimedCount: "Claimed {n} task(s)",
-        root: "All tasks",
-        manager: "Manage",
-        treeSearch: "Search groups / tables",
-        treeHint: "Pick a table to filter tasks; Manage mode allows drag, rename and delete",
-        groups: "groups",
-        tables: "tables",
-        treeNoMatch: "No matching node",
-        tags: "Tags",
-        tagsHint: "Group tasks with tags (Work/Life/Study/Dev are tags now)",
-        tagPlaceholder: "Comma separated, e.g. Work, Dev",
-        tagFilter: "Filter by tag",
-        allTags: "All tags",
-        noTags: "No tags",
-        tagSearchPlaceholder: "Search tag name",
-        tagNoMatch: "No matching tag",
-        loadingMore: "Loading\u2026",
-        noMore: "No more",
-        tagSelected: "Selected",
-        tagRemove: "Remove",
-        tagSearchExisting: "Search existing tags",
-        tagNewPlaceholder: "New tag \u2014 press Enter to add, comma for several",
-        tagAdd: "Add",
-        tagNoPick: "No tags picked yet \u2014 click one below or type a new name",
-        workspaceFilter: "Filter by workspace",
-        allWorkspaces: "All workspaces",
-        noWorkspaces: "No workspaces",
-        noWorkspace: "No workspace",
-        workspaceSearchPlaceholder: "Search workspace name",
-        workspaceNoMatch: "No matching workspace",
-        workspaceSelected: "Selected workspaces",
-        workspaceRemove: "Remove",
-        untagged: "Untagged",
-        publish: "Published",
-        target: "Target",
-        done: "Done",
-        shutdown: "Closed",
-        priority: "Priority",
-        difficulty: "Difficulty",
-        desc: "Description",
-        difficultyUnset: "Unset",
-        difficultyMissing: "Missing difficulty only",
-        difficultyUnsetHint: "Blank = unset (0), not easiest; choose 1\u20135",
-        difficultyGuideTitle: "How to rate difficulty",
-        difficultyGuide: "1: a small copy/style change; 2: a local feature in one module; 3: 2\u20133 modules or data-reading changes; 4: storage, migrations, sync or build pipelines; 5: cross-process architecture changes or multi-stage validation. Consider changed file count, data migrations and test scope.",
-        review: "Reflection",
-        reviewHint: "Record a feeling in any status (optional)",
-        reviewPlaceholder: "e.g. smooth, stuck on the API, easier than expected",
-        reviewAdd: "Add feeling",
-        status: "Status",
-        publishDate: "Publish date",
-        targetDate: "Target date",
-        doneDate: "Done date",
-        shutdownDate: "Close date",
-        table: "Task table",
-        titleField: "Title",
-        timeline: "Timeline",
-        restart: "Restart",
-        complete: "Complete",
-        shutdownOp: "Close",
-        selected: "Selected",
-        selectedTasks: "Selected tasks",
-        batchTimeline: "Merge timeline",
-        batchMigrate: "Move table",
-        refresh: "Refresh",
-        clear: "Clear",
-        searchTable: "Search tables",
-        noTable: "No matching table",
-        baseLabel: "Base task",
-        targetLabel: "Target table",
-        batchCount: "Selected",
-        hasTimeline: "has timeline",
-        noTimelineTag: "no timeline",
-        group: "Group",
-        chooseBase: "Choose a base task (it supplies the timeline)",
-        chooseTable: "Choose target table",
-        timelineTitle: "Task timeline",
-        newTimeline: "New timeline task",
-        restartTitle: "Restart task",
-        noTimeline: "No associated timeline",
-        restartPriorityHint: "Restarted tasks require priority 1\u201310; 0 is only for completed or closed tasks.",
-        restartPriorityError: "Enter a priority from 1 to 10 to restart; 0 is only for completed or closed tasks.",
-        activePriorityError: "Active tasks require a priority from 1 to 10; 0 is only for completed or closed tasks.",
-        confirm: "OK",
-        difficultyHint: "Set difficulty 1\u20135 before completing; 0 is counted as unset",
-        emptyTree: "Task tree is empty",
-        appear: "Show",
-        hide: "Hide",
-        move: "Move to",
-        source: "Source",
-        page: "Page",
-        total: "Total",
-        items: "items",
-        doneSuccess: "Completed",
-        saved: "Saved",
-        created: "Created",
-        updated: "Updated",
-        edit: "Edit",
-        editTitle: "Edit task",
-        editHintDone: "Completed: title, description, feeling and difficulty can change; priority was cleared on completion.",
-        editHintOpen: "Not completed: title, description, priority, feeling and difficulty can change.",
-        deleted: "Deleted",
-        needTitle: "Title is required",
-        needTable: "Pick a task table",
-        needDate: "Date is required",
-        needBase: "Pick a base task",
-        needDifficulty: "Pick a difficulty"
-      }
-    };
-  }
-});
-
 // packages/addons/lib/icon-label.cjs
 var require_icon_label = __commonJS({
   "packages/addons/lib/icon-label.cjs"(exports2, module2) {
@@ -6865,6 +5506,1381 @@ var require_icons2 = __commonJS({
       // 「原邮件」回链：从邮件建出来的任务要能跳回去看一眼原文。
     }, {});
     module2.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label };
+  }
+});
+
+// packages/addons/tasks/client/stats/node-scope-picker.cjs
+var require_node_scope_picker = __commonJS({
+  "packages/addons/tasks/client/stats/node-scope-picker.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    var Icon2 = require_icons2().Icon;
+    function walk(nodes, depth, prefix, out) {
+      (nodes || []).forEach(function(n) {
+        var name = String(n.name || "");
+        var path = prefix.concat(name);
+        var type = String(n.type) === "1" ? "1" : "0";
+        out.push({ id: String(n.id), name, type, depth, path: path.join(" / ") });
+        if (type !== "1") walk(n.children, depth + 1, path, out);
+      });
+      return out;
+    }
+    function flatten(tree, allLabel) {
+      var nodes = tree || [];
+      var prefix = [];
+      if (nodes.length && String(nodes[0].id) === "1") {
+        prefix = [String(nodes[0].name || "")];
+        nodes = [].concat(nodes[0].children || []);
+      }
+      return [{ id: "1", name: allLabel, type: "root", depth: 0, path: allLabel }].concat(walk(nodes, 0, prefix, []));
+    }
+    function match(row, keyword) {
+      if (!keyword) return true;
+      return row.path.toLowerCase().indexOf(keyword) >= 0 || row.name.toLowerCase().indexOf(keyword) >= 0;
+    }
+    function filterRows(rows, query) {
+      var keyword = String(query || "").trim().toLowerCase();
+      return (rows || []).filter(function(row) {
+        return match(row, keyword);
+      });
+    }
+    function moveActive(shown, activeId, currentId, delta) {
+      if (!shown || !shown.length) return "";
+      var at = -1;
+      shown.forEach(function(row, i) {
+        if (row.id === activeId) at = i;
+      });
+      if (at < 0) shown.forEach(function(row, i) {
+        if (row.id === currentId) at = i;
+      });
+      var base = at < 0 ? delta > 0 ? -1 : 0 : at;
+      return shown[(base + delta + shown.length) % shown.length].id;
+    }
+    module2.exports = function NodeScopePicker(props) {
+      var labels = props.labels || {};
+      var rows = React.useMemo(function() {
+        return flatten(props.tree, labels.all || "\u5168\u90E8");
+      }, [props.tree, labels.all]);
+      var openPair = React.useState(false);
+      var open = openPair[0], setOpen = openPair[1];
+      var queryPair = React.useState("");
+      var query = queryPair[0], setQuery = queryPair[1];
+      var activePair = React.useState("");
+      var active = activePair[0], setActive = activePair[1];
+      var box = React.useRef(null), input = React.useRef(null), list = React.useRef(null), uid = React.useId();
+      var current = rows.find(function(r) {
+        return r.id === (props.value || "1");
+      }) || rows[0];
+      var focusId = active || "";
+      var shown = filterRows(rows, query);
+      function optionId(row) {
+        return uid + "-node-" + row.id;
+      }
+      React.useEffect(function() {
+        if (!open) return void 0;
+        if (input.current && input.current.focus) input.current.focus();
+        function onDown(e) {
+          if (box.current && !box.current.contains(e.target)) {
+            setOpen(false);
+            setQuery("");
+          }
+        }
+        document.addEventListener("mousedown", onDown);
+        return function() {
+          document.removeEventListener("mousedown", onDown);
+        };
+      }, [open]);
+      React.useEffect(function() {
+        if (!open || !list.current) return;
+        var id = optionId({ id: active || current.id });
+        var node = list.current.ownerDocument.getElementById(id);
+        if (node && node.scrollIntoView) node.scrollIntoView({ block: "nearest" });
+      }, [open, active, query]);
+      function pick(row) {
+        setOpen(false);
+        setQuery("");
+        setActive("");
+        if (props.onChange && row.id !== (props.value || "1")) props.onChange(row.id);
+      }
+      function key(e) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setOpen(false);
+          setQuery("");
+          return;
+        }
+        if (!open || e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Enter") return;
+        if (e.key === "Enter") {
+          var hit = shown.find(function(r) {
+            return r.id === (active || current.id);
+          }) || shown[0];
+          if (hit) {
+            e.preventDefault();
+            pick(hit);
+          }
+          return;
+        }
+        e.preventDefault();
+        var delta = e.key === "ArrowDown" ? 1 : -1;
+        setActive(function(prev) {
+          return moveActive(shown, prev, current.id, delta) || prev;
+        });
+      }
+      var trigger = h(
+        "button",
+        {
+          type: "button",
+          className: "wbt-nsp-trigger" + (open ? " on" : ""),
+          "aria-haspopup": "listbox",
+          "aria-expanded": open,
+          "aria-label": (labels.trigger || "\u4EFB\u52A1\u8282\u70B9") + "\uFF1A" + current.path,
+          title: current.path,
+          onClick: function() {
+            setOpen(!open);
+            if (open) setQuery("");
+          }
+        },
+        h("span", { className: "wbt-nsp-trigger-label" }, labels.trigger || "\u4EFB\u52A1\u8282\u70B9"),
+        h("span", { className: "wbt-nsp-trigger-value" }, current.name),
+        h("span", { className: "wbt-nsp-caret", "aria-hidden": true }, "\u25BE")
+      );
+      if (!open) return h("div", { className: "wbt-nsp" }, trigger);
+      return h(
+        "div",
+        { className: "wbt-nsp", ref: box, onKeyDown: key },
+        trigger,
+        h(
+          "div",
+          { className: "wbt-nsp-pop" },
+          h("input", {
+            ref: input,
+            className: "wbt-nsp-search",
+            type: "text",
+            value: query,
+            placeholder: labels.search || "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
+            "aria-label": labels.search || "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
+            onChange: function(e) {
+              setQuery(e.target.value);
+              setActive("");
+            }
+          }),
+          h("div", {
+            ref: list,
+            className: "wbt-nsp-list",
+            role: "listbox",
+            "aria-label": labels.trigger || "\u4EFB\u52A1\u8282\u70B9",
+            tabIndex: 0,
+            "aria-activedescendant": shown.length && active ? optionId({ id: active }) : void 0
+          }, shown.map(function(row) {
+            var selected = row.id === (props.value || "1");
+            var isActive = !!active && row.id === active;
+            return h(
+              "div",
+              {
+                key: row.id,
+                id: optionId(row),
+                role: "option",
+                "aria-selected": selected,
+                title: row.path,
+                className: "wbt-nsp-row" + (row.type === "1" ? " table" : "") + (row.type === "0" ? " group" : "") + (selected ? " on" : "") + (isActive ? " keyboard" : ""),
+                style: { paddingLeft: 8 + row.depth * 14 + "px" },
+                onClick: function() {
+                  pick(row);
+                }
+              },
+              h(
+                "span",
+                { className: "wbt-nsp-ic", "aria-hidden": true },
+                h(Icon2, { name: row.type === "1" ? "table" : row.type === "0" ? "folder" : "tree", size: 13 })
+              ),
+              h("span", { className: "wbt-nsp-name" }, row.name),
+              selected ? h("span", { className: "wbt-nsp-check" }, h(Icon2, { name: "check", size: 13 })) : null
+            );
+          }), !shown.length ? h("div", { className: "wbt-nsp-empty", role: "status" }, labels.empty || "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9") : null)
+        )
+      );
+    };
+    module2.exports.flatten = flatten;
+    module2.exports.filterRows = filterRows;
+    module2.exports.moveActive = moveActive;
+  }
+});
+
+// packages/addons/tasks/client/views/stats.cjs
+var require_stats = __commonJS({
+  "packages/addons/tasks/client/views/stats.cjs"(exports2, module2) {
+    var React = require("react");
+    var h = React.createElement;
+    var charts = require_charts();
+    var configView = require_config();
+    var recentColumns = require_recent_columns();
+    var taskTitle = require_task_link();
+    var rankingName = require_ranking_name();
+    var Heatmap = require_heatmap();
+    var Today = require_today();
+    var TimelineSection = require_timeline_section().TimelineSection;
+    var listState = require_list_state();
+    var NodeScopePicker = require_node_scope_picker();
+    var COPY = {
+      zh: {
+        title: "\u4EFB\u52A1\u7EDF\u8BA1",
+        range7: "\u8FD1 7 \u5929",
+        range30: "\u8FD1 30 \u5929",
+        range90: "\u8FD1 90 \u5929",
+        range365: "\u8FD1 1 \u5E74",
+        rangeAll: "\u5168\u90E8",
+        secToday: "\u4ECA\u65E5",
+        secTodayNote: "\u670D\u52A1\u7AEF\u5F53\u65E5\u5FEB\u7167\uFF0C\u4E0D\u968F\u4E0A\u65B9\u65F6\u95F4\u8303\u56F4\u53D8\u5316\uFF1B\u8DDF\u968F\u4E0A\u65B9\u4EFB\u52A1\u8282\u70B9\u8303\u56F4",
+        secHealth: "\u603B\u4F53\u5065\u5EB7\u5EA6",
+        secHealthNote: "\u5B58\u91CF\u53E3\u5F84\uFF1B\u300C\u8303\u56F4\u5185\u300D\u4E24\u9879\u8DDF\u968F\u65F6\u95F4\u8303\u56F4",
+        secActivity: "\u6D3B\u52A8\u4E0E\u8D8B\u52BF",
+        secActivityNote: "\u4E8B\u4EF6\u8D8B\u52BF\u8DDF\u968F\u65F6\u95F4\u8303\u56F4\uFF0C\u5E74\u5EA6\u6D3B\u52A8\u8986\u76D6\u6574\u5E74\uFF1B\u4E24\u8005\u90FD\u8DDF\u968F\u4EFB\u52A1\u8282\u70B9\u8303\u56F4",
+        secDist: "\u5206\u5E03",
+        secDistNote: "\u5F53\u524D\u5B58\u91CF\u7ED3\u6784\uFF0C\u70B9\u67F1\u5F62\u53EF\u4E0B\u94BB\u5230\u8BB0\u5F55\u9875",
+        secRisk: "\u98CE\u9669",
+        secRiskNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u8D26\u9F84\u4E0E\u6E05\u5355\u540C\u4E00\u53E3\u5F84",
+        secRank: "\u6392\u884C",
+        secRankNote: "\u6309\u4EFB\u52A1\u8868 / \u4EFB\u52A1\u7EC4 / \u5DE5\u4F5C\u533A\u805A\u5408",
+        refresh: "\u5237\u65B0",
+        asOf: "\u622A\u81F3",
+        retry: "\u91CD\u8BD5",
+        loadFail: "\u7EDF\u8BA1\u670D\u52A1\u672A\u5C31\u7EEA\uFF0C\u8BF7\u5347\u7EA7\u63D2\u4EF6\u540E\u91CD\u8BD5",
+        rangeFrom: "\u8D77\u59CB\u65E5\u671F",
+        rangeTo: "\u7EC8\u6B62\u65E5\u671F",
+        rangeClear: "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
+        rangeCustom: "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4",
+        rangeIncomplete: "\u8BF7\u9009\u62E9\u5B8C\u6574\u7684\u8D77\u59CB\u4E0E\u7EC8\u6B62\u65E5\u671F",
+        rangeInvalid: "\u8D77\u59CB\u65E5\u671F\u4E0D\u80FD\u665A\u4E8E\u7EC8\u6B62\u65E5\u671F",
+        nodeScope: "\u4EFB\u52A1\u8282\u70B9",
+        nodeScopeAll: "\u5168\u90E8",
+        nodeScopeSearch: "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
+        nodeScopeEmpty: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9",
+        nodeScopeAria: "\u4EFB\u52A1\u8282\u70B9\u8303\u56F4\uFF1A\u4F5C\u7528\u4E8E\u672C\u9875\u5168\u90E8\u7EDF\u8BA1",
+        nodeScopeTables: "{n} \u5F20\u4EFB\u52A1\u8868",
+        nodeScopeTreeFail: "\u8282\u70B9\u6811\u8BFB\u53D6\u5931\u8D25\uFF0C\u5DF2\u6309\u300C\u5168\u90E8\u300D\u7EDF\u8BA1",
+        noDataScope: "\u6240\u9009\u4EFB\u52A1\u8282\u70B9\u4E0B\u8FD8\u6CA1\u6709\u4EFB\u52A1\u3002\u6362\u4E00\u4E2A\u8282\u70B9\uFF0C\u6216\u5728\u300C\u8BB0\u5F55\u300D\u91CC\u521B\u5EFA\u4EFB\u52A1",
+        total: "\u603B\u4EFB\u52A1",
+        active: "\u5DF2\u5F00\u542F",
+        overdue: "\u903E\u671F",
+        completion: "\u5B8C\u6210\u7387",
+        dueToday: "\u4ECA\u65E5\u5230\u671F",
+        dueNext7: "\u672A\u6765 7 \u5929\u5230\u671F",
+        newInRange: "\u8303\u56F4\u5185\u65B0\u589E",
+        avgCycle: "\u5E73\u5747\u5B8C\u6210\u5468\u671F",
+        days: "\u5929",
+        current: "\u5F53\u524D",
+        inRange: "\u8303\u56F4\u5185",
+        ofTotal: "\u5360\u603B\u91CF",
+        ofActive: "\u5360\u5DF2\u5F00\u542F",
+        eventTrend: "\u4E8B\u4EF6\u8D8B\u52BF",
+        eventTrendNote: "\u4E0E\u5E74\u5EA6\u6D3B\u52A8\u540C\u53E3\u5F84\uFF1B\u6309\u65E5 / \u5468 / \u6708\u5206\u6876\uFF0C\u76EE\u6807\u6309\u8BA1\u5212\u5B8C\u6210\u65E5\u671F\u7EDF\u8BA1",
+        publish: "\u53D1\u5E03",
+        target: "\u76EE\u6807",
+        evShutdown: "\u5173\u95ED",
+        evClaimed: "\u63A5\u53D6",
+        created: "\u65B0\u589E",
+        done: "\u5B8C\u6210",
+        due: "\u5230\u671F",
+        status: "\u72B6\u6001\u6784\u6210",
+        statusNote: "\u5F53\u524D\u5B58\u91CF",
+        priority: "\u4F18\u5148\u7EA7\u5206\u5E03",
+        priorityNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u4E0D\u542B\u5DF2\u5173\u95ED/\u5DF2\u5B8C\u6210\uFF1B\u70B9\u67F1\u5F62\u67E5\u770B\u4EFB\u52A1",
+        pickHint: "\u70B9\u51FB\u67F1\u5F62\u67E5\u770B\u5BF9\u5E94\u4EFB\u52A1",
+        difficulty: "\u96BE\u5EA6\u5206\u5E03",
+        difficultyNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u5305\u542B\u672A\u8BBE\u7F6E",
+        difficultyMissing: "\u672A\u586B\u96BE\u5EA6 {n} \u6761",
+        difficultyMissingLink: "\u67E5\u770B\u5E76\u8865\u9F50\u96BE\u5EA6",
+        difficultyDimension: "\u96BE\u5EA6\u5206\u5E03\u53E3\u5F84",
+        dimAll: "\u5168\u90E8",
+        dimDone: "\u5B8C\u6210",
+        dimPublish: "\u53D1\u5E03",
+        dimClaimed: "\u63A5\u53D6",
+        dimShutdown: "\u5173\u95ED",
+        difficultyNoteRange: "\u5E74\u5EA6\u6D3B\u52A8\u53E3\u5F84 {from} ~ {to}\uFF1B\u5305\u542B\u672A\u8BBE\u7F6E",
+        aging: "\u903E\u671F\u8D26\u9F84",
+        agingNote: "\u5F53\u524D\u903E\u671F\u4EFB\u52A1",
+        overdueList: "\u903E\u671F\u6E05\u5355",
+        overdueNote: "\u6309\u8D26\u9F84\u964D\u5E8F",
+        tables: "\u4EFB\u52A1\u8868\u6392\u884C",
+        tablesNote: "\u6309\u5DF2\u5F00\u542F + \u903E\u671F\u6743\u91CD",
+        groups: "\u4EFB\u52A1\u7EC4\u6392\u884C",
+        groupsNote: "\u4E00\u7EA7\u4EFB\u52A1\u7EC4",
+        workspaces: "\u5DE5\u4F5C\u533A\u6392\u884C",
+        workspacesNote: "\u5B58\u91CF\u53E3\u5F84\uFF1B\u4EFB\u52A1\u53EF\u6302\u591A\u4E2A\u5DE5\u4F5C\u533A\uFF0C\u5404\u884C\u5408\u8BA1\u53EF\u80FD\u5927\u4E8E\u4EFB\u52A1\u603B\u6570",
+        noWorkspaceRow: "\u672A\u5173\u8054\u5DE5\u4F5C\u533A",
+        noWorkspaceNote: "\u6B63\u5E38\u72B6\u6001\uFF1A\u8FD9\u4E9B\u4EFB\u52A1\u6CA1\u6709\u5F52\u5C5E\u4EFB\u4F55\u5DE5\u4F5C\u533A",
+        noWorkspacesEmpty: "\u8FD8\u6CA1\u6709\u5DE5\u4F5C\u533A\uFF0C\u4E5F\u6CA1\u6709\u672A\u5173\u8054\u5DE5\u4F5C\u533A\u7684\u4EFB\u52A1",
+        colName: "\u540D\u79F0",
+        colTotal: "\u603B\u6570",
+        colOpen: "\u5DF2\u5F00\u542F",
+        colOverdue: "\u903E\u671F",
+        colDone: "\u5DF2\u5B8C\u6210",
+        colRate: "\u5B8C\u6210\u7387",
+        colTitle: "\u4EFB\u52A1",
+        colTarget: "\u8BA1\u5212\u5B8C\u6210",
+        colAge: "\u903E\u671F\u5929\u6570",
+        colTable: "\u4EFB\u52A1\u8868",
+        recentTasks: "\u6700\u8FD1\u4EFB\u52A1",
+        recentTasksNote: "\u5207\u6362\u7EF4\u5EA6\u67E5\u770B\u6700\u8FD1\u53D1\u5E03 / \u5B8C\u6210 / \u5173\u95ED / \u63A5\u53D6\u7684\u4EFB\u52A1",
+        recentTabPublish: "\u6700\u8FD1\u53D1\u5E03",
+        recentTabDone: "\u6700\u8FD1\u5B8C\u6210",
+        recentTabShutdown: "\u6700\u8FD1\u5173\u95ED",
+        recentTabClaimed: "\u6700\u8FD1\u63A5\u53D6",
+        recentPublish: "\u6700\u8FD1\u53D1\u5E03",
+        recentPublishNote: "\u6309\u53D1\u5E03\u65E5\u671F\u5012\u5E8F",
+        noRecentPublish: "\u8FD8\u6CA1\u6709\u53D1\u5E03\u7684\u4EFB\u52A1",
+        recentDone: "\u6700\u8FD1\u5B8C\u6210",
+        recentDoneNote: "\u6309\u5B8C\u6210\u65E5\u671F\u5012\u5E8F",
+        recentShutdown: "\u6700\u8FD1\u5173\u95ED",
+        recentShutdownNote: "\u6309\u5173\u95ED\u65E5\u671F\u5012\u5E8F",
+        colDate: "\u65E5\u671F",
+        noRecentDone: "\u8FD8\u6CA1\u6709\u5DF2\u5B8C\u6210\u7684\u4EFB\u52A1",
+        noRecentShutdown: "\u8FD8\u6CA1\u6709\u5DF2\u5173\u95ED\u7684\u4EFB\u52A1",
+        noRecentClaimed: "\u8FD8\u6CA1\u6709\u5DF2\u63A5\u53D6\u7684\u4EFB\u52A1\uFF08\u63A5\u53D6\u65F6\u95F4\u53EA\u8BB0\u5F55 5.2.15 \u4E4B\u540E\u7684\u64CD\u4F5C\uFF09",
+        noOverdue: "\u6CA1\u6709\u903E\u671F\u4EFB\u52A1",
+        noData: "\u8FD8\u6CA1\u6709\u4EFB\u52A1\u3002\u5728\u300C\u8BB0\u5F55\u300D\u91CC\u521B\u5EFA\u540E\uFF0C\u8FD9\u91CC\u4F1A\u81EA\u52A8\u6C47\u603B",
+        open: "\u5DF2\u5F00\u542F",
+        claimed: "\u5DF2\u63A5\u53D6",
+        shutdown: "\u5DF2\u5173\u95ED",
+        restarted: "\u5DF2\u91CD\u542F"
+      },
+      en: {
+        title: "Task stats",
+        range7: "7 days",
+        range30: "30 days",
+        range90: "90 days",
+        range365: "1 year",
+        rangeAll: "All",
+        secToday: "Today",
+        secTodayNote: "Server-side snapshot for today; the range above does not affect it, the task node scope does",
+        secHealth: "Health",
+        secHealthNote: "Current stock; the two in-range figures follow the range above",
+        secActivity: "Activity & trend",
+        secActivityNote: "Event trend follows the range and the whole year for annual activity; both follow the task node scope",
+        secDist: "Distribution",
+        secDistNote: "Current stock; click a bar to list matching tasks",
+        secRisk: "Risk",
+        secRiskNote: "Current stock; aging and the overdue list share one scope",
+        secRank: "Rankings",
+        secRankNote: "Grouped by task table / group / workspace",
+        refresh: "Refresh",
+        asOf: "As of",
+        retry: "Retry",
+        loadFail: "Stats service not ready. Upgrade the plugin and retry.",
+        rangeFrom: "Start date",
+        rangeTo: "End date",
+        rangeClear: "Clear custom range",
+        rangeCustom: "Custom date range",
+        rangeIncomplete: "Pick both start and end dates",
+        rangeInvalid: "Start date must not be after end date",
+        nodeScope: "Task node",
+        nodeScopeAll: "All",
+        nodeScopeSearch: "Search task groups or tables",
+        nodeScopeEmpty: "No matching task node",
+        nodeScopeAria: "Task node scope: applies to every figure on this page",
+        nodeScopeTables: "{n} task tables",
+        nodeScopeTreeFail: "Could not load the node tree; counting all tasks",
+        noDataScope: "No tasks under the selected task node. Pick another node or create tasks in Tasks",
+        total: "Tasks",
+        active: "Active",
+        overdue: "Overdue",
+        completion: "Completion",
+        dueToday: "Due today",
+        dueNext7: "Due next 7d",
+        newInRange: "New in range",
+        avgCycle: "Avg cycle",
+        days: "d",
+        current: "Current",
+        inRange: "In range",
+        ofTotal: "of total",
+        ofActive: "of active",
+        eventTrend: "Event trend",
+        eventTrendNote: "Same scope as annual activity; bucketed by day / week / month, target by planned date",
+        publish: "Published",
+        target: "Target",
+        evShutdown: "Closed",
+        evClaimed: "Claimed",
+        created: "Created",
+        done: "Done",
+        due: "Due",
+        status: "Status",
+        statusNote: "Current",
+        priority: "Priority",
+        priorityNote: "Current; excludes closed/completed; click a bar to list tasks",
+        pickHint: "Click a bar to list matching tasks",
+        difficulty: "Difficulty",
+        difficultyNote: "Current; includes unset",
+        difficultyMissing: "{n} tasks without difficulty",
+        difficultyMissingLink: "Review missing difficulty",
+        difficultyDimension: "Difficulty scope",
+        dimAll: "All",
+        dimDone: "Done",
+        dimPublish: "Published",
+        dimClaimed: "Claimed",
+        dimShutdown: "Closed",
+        difficultyNoteRange: "Annual activity scope {from} ~ {to}; includes unset",
+        aging: "Overdue aging",
+        agingNote: "Current overdue",
+        overdueList: "Overdue list",
+        overdueNote: "Oldest first",
+        tables: "Task tables",
+        tablesNote: "Weighted by active + overdue",
+        groups: "Task groups",
+        groupsNote: "First-level groups",
+        workspaces: "Workspaces",
+        workspacesNote: "Current stock; a task can sit in several workspaces, so rows may add up to more than the total",
+        noWorkspaceRow: "No workspace",
+        noWorkspaceNote: "Normal state: these tasks belong to no workspace",
+        noWorkspacesEmpty: "No workspaces and no tasks without one yet",
+        colName: "Name",
+        colTotal: "Total",
+        colOpen: "Active",
+        colOverdue: "Overdue",
+        colDone: "Done",
+        colRate: "Completion",
+        colTitle: "Task",
+        colTarget: "Target",
+        colAge: "Days late",
+        colTable: "Table",
+        recentTasks: "Recent tasks",
+        recentTasksNote: "Switch the dimension: recently published / completed / closed / claimed",
+        recentTabPublish: "Published",
+        recentTabDone: "Completed",
+        recentTabShutdown: "Closed",
+        recentTabClaimed: "Claimed",
+        recentPublish: "Recently published",
+        recentPublishNote: "Newest publication first",
+        noRecentPublish: "No published tasks yet",
+        recentDone: "Recently completed",
+        recentDoneNote: "Newest completion first",
+        recentShutdown: "Recently closed",
+        recentShutdownNote: "Newest closure first",
+        colDate: "Date",
+        noRecentDone: "No completed tasks yet",
+        noRecentShutdown: "No closed tasks yet",
+        noRecentClaimed: "No claimed tasks yet (claim time is only recorded after 5.2.15)",
+        noOverdue: "No overdue tasks",
+        noData: "No tasks yet. Create one in Tasks and the summary appears here.",
+        open: "Active",
+        shutdown: "Closed",
+        restarted: "Restarted"
+      }
+    };
+    var RANGES = ["7d", "30d", "90d", "365d", "all"];
+    function listProps(data, key, lang, rest) {
+      var st = listState.listState(data, key);
+      return Object.assign({ rows: st.rows, missing: st.missing, missingText: listState.missingText(lang, key) }, rest);
+    }
+    function visibleBins(list) {
+      return (list || []).filter(function(b) {
+        return !b.hidden;
+      });
+    }
+    function priorityPicker(onNavigate) {
+      if (typeof onNavigate !== "function") return null;
+      return function(bin) {
+        var n = Number(bin && bin.key);
+        if (!Number.isInteger(n) || n < 1 || n > 10) return;
+        onNavigate("tasks", { priorityMin: n, priorityMax: n });
+      };
+    }
+    function difficultyPicker(onNavigate, dimension, range) {
+      if (typeof onNavigate !== "function") return null;
+      return function(bin) {
+        var key = bin && bin.key;
+        if (key === "unset") {
+          onNavigate("tasks", { difficultyMissing: true });
+          return;
+        }
+        var n = Number(key);
+        if (!(n >= 0.5 && n <= 5)) return;
+        if (!dimension || dimension === "all") {
+          onNavigate("tasks", { difficultyMin: n, difficultyMax: n });
+          return;
+        }
+        var params = { filterRoot: true, difficultyMin: n, difficultyMax: n };
+        if (range && range.from && range.to) {
+          params[dimension + "From"] = range.from;
+          params[dimension + "To"] = range.to;
+        }
+        onNavigate("tasks", params);
+      };
+    }
+    var CFG_FALLBACK = { "stats.range": "30d", "stats.top": 10, "stats.showKpi": true, "stats.recentPublishLimit": 10, "stats.recentDoneLimit": 10, "stats.recentShutdownLimit": 10, "stats.recentClaimedLimit": 10 };
+    function TasksStatsView(props) {
+      var lang = props.lang === "en" ? "en" : "zh";
+      var cfg = configView.useConfig(props.api, CFG_FALLBACK);
+      if (!cfg.ready) {
+        return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
+      }
+      return h(TasksStatsBody, Object.assign({}, props, { cfg: cfg.values }));
+    }
+    function TasksStatsBody(props) {
+      var lang = props.lang === "en" ? "en" : "zh";
+      var t = COPY[lang];
+      var api = props.api;
+      var cfg = props.cfg || {};
+      var cfgRange = RANGES.indexOf(cfg["stats.range"]) >= 0 ? cfg["stats.range"] : "30d";
+      var cfgTop = Math.floor(Number(cfg["stats.top"]));
+      if (!(cfgTop >= 5)) cfgTop = 10;
+      if (cfgTop > 20) cfgTop = 20;
+      var cfgSections = Array.isArray(cfg["stats.sections"]) ? cfg["stats.sections"] : null;
+      function sectionOn(key) {
+        return !cfgSections || cfgSections.indexOf(key) >= 0;
+      }
+      var ch = React.useMemo(function() {
+        return charts.makeCharts("wbt");
+      }, []);
+      var rangePair = React.useState(cfgRange);
+      var range = rangePair[0], setRange = rangePair[1];
+      var dimPair = React.useState("all");
+      var dimension = dimPair[0], setDimension = dimPair[1];
+      var recentPair = React.useState("publish");
+      var recentType = recentPair[0], setRecentType = recentPair[1];
+      var dataPair = React.useState(null);
+      var data = dataPair[0], setData = dataPair[1];
+      var errPair = React.useState("");
+      var err = errPair[0], setErr = errPair[1];
+      var loadPair = React.useState(true);
+      var loading = loadPair[0], setLoading = loadPair[1];
+      var nodePair = React.useState("");
+      var nodeId = nodePair[0], setNodeId = nodePair[1];
+      var treePair = React.useState(null);
+      var tree = treePair[0], setTree = treePair[1];
+      var treeFailPair = React.useState(false);
+      var treeFail = treeFailPair[0], setTreeFail = treeFailPair[1];
+      var req = React.useRef(0);
+      var customPair = React.useState(null);
+      var custom = customPair[0], setCustom = customPair[1];
+      var todayDay = React.useMemo(function() {
+        var d = /* @__PURE__ */ new Date();
+        function p(n) {
+          return String(n).padStart(2, "0");
+        }
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      }, []);
+      var customFrom = custom && custom.from ? custom.from : "";
+      var customTo = custom && custom.to ? custom.to : "";
+      var customOk = !!(customFrom && customTo && customFrom <= customTo);
+      var customHint = "";
+      if (!customOk && (customFrom || customTo)) {
+        customHint = customFrom && customTo ? t.rangeInvalid : t.rangeIncomplete;
+      }
+      function cfgLimit(key) {
+        var n = Number(cfg[key]);
+        if (!Number.isFinite(n)) return 10;
+        return Math.max(1, Math.min(50, Math.floor(n)));
+      }
+      var load = React.useCallback(function(silent) {
+        if ((customFrom || customTo) && !customOk) return Promise.resolve();
+        var id = ++req.current;
+        if (!silent) setLoading(true);
+        var args = {
+          dimension,
+          top: cfgTop,
+          recentPublishLimit: cfgLimit("stats.recentPublishLimit"),
+          recentDoneLimit: cfgLimit("stats.recentDoneLimit"),
+          recentShutdownLimit: cfgLimit("stats.recentShutdownLimit"),
+          recentClaimedLimit: cfgLimit("stats.recentClaimedLimit")
+        };
+        if (nodeId) args.nodeId = nodeId;
+        if (customOk) {
+          args.from = customFrom;
+          args.to = customTo;
+        } else {
+          args.range = range;
+        }
+        return Promise.resolve(api.call("tasks.statsReport", args)).then(function(r) {
+          return r && r.result !== void 0 ? r.result : r;
+        }).then(function(d) {
+          if (id !== req.current) return;
+          setData(d);
+          setErr("");
+        }).catch(function(e) {
+          if (id !== req.current) return;
+          setErr(String(e && e.message || e || "load failed"));
+        }).then(function() {
+          if (id === req.current) setLoading(false);
+        });
+      }, [api, range, dimension, nodeId, customOk, customFrom, customTo, cfgTop, cfg]);
+      React.useEffect(function() {
+        if (props.active !== false) load(true);
+      }, [load, props.active]);
+      React.useEffect(function() {
+        if (props.active === false || tree) return void 0;
+        var alive = true;
+        Promise.resolve().then(function() {
+          return api.call("taskNodes.tree", {});
+        }).then(function(r) {
+          if (!alive) return;
+          var data2 = r && r.result !== void 0 ? r.result : r;
+          var nodes = data2 && Array.isArray(data2.tree) ? data2.tree : Array.isArray(data2) ? data2 : [];
+          setTree(nodes);
+          setTreeFail(false);
+        }).catch(function() {
+          if (alive) {
+            setTree([]);
+            setTreeFail(true);
+          }
+        });
+        return function() {
+          alive = false;
+        };
+      }, [api, props.active, tree]);
+      React.useEffect(function() {
+        if (props.active === false || !api || typeof api.subscribe !== "function") return void 0;
+        var timer = null;
+        var pending = false;
+        var off = api.subscribe(function(payload) {
+          var ev = payload && payload.event;
+          if (ev !== "tasks-changed" && ev !== "task-nodes-changed") return;
+          if (typeof document !== "undefined" && document.visibilityState && document.visibilityState !== "visible") {
+            pending = true;
+            return;
+          }
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function() {
+            load(true);
+          }, 800);
+        });
+        function onVisible() {
+          if (typeof document !== "undefined" && document.visibilityState === "visible" && pending) {
+            pending = false;
+            load(true);
+          }
+        }
+        if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisible);
+        return function() {
+          if (timer) clearTimeout(timer);
+          if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
+          if (typeof off === "function") off();
+        };
+      }, [api, load, props.active]);
+      var options = RANGES.map(function(key) {
+        return { key, label: t["range" + (key === "all" ? "All" : key.replace("d", ""))] };
+      });
+      var children = [];
+      var totals = data ? data.totals || {} : {};
+      var rates = data ? data.rates || {} : {};
+      var b = data ? data.breakdowns || {} : {};
+      if (!data && loading) children.push(h(ch.Skeleton, { key: "sk" }));
+      if (!data && !loading && err) {
+        children.push(h(ch.Card, { key: "err", span: 12 }, h(ch.Empty, { text: t.loadFail })));
+      }
+      if (data) {
+        children.push(h(
+          ch.Section,
+          { key: "today", title: t.secToday, note: t.secTodayNote },
+          data.today ? h(Today, { today: data.today, lang }) : null
+        ));
+      }
+      if (data && totals.total === 0) {
+        children.push(h(ch.Card, { key: "empty", span: 12 }, h(ch.Empty, { text: nodeId ? t.noDataScope : t.noData })));
+      }
+      if (data && totals.total > 0) {
+        if (cfg["stats.showKpi"] !== false) {
+          children.push(h(ch.Section, { key: "health", title: t.secHealth, note: t.secHealthNote }, [
+            h(
+              "div",
+              { key: "kpiMain", className: "wbt-kpis wbt-kpis-main" },
+              h(ch.Kpi, { label: t.total, value: totals.total, hint: t.current, size: "lg", lang }),
+              h(ch.Kpi, { label: t.active, value: totals.active, hint: t.ofTotal + " " + ch.pct(totals.total ? totals.active / totals.total : 0), size: "lg", lang }),
+              h(ch.Kpi, { label: t.overdue, value: totals.overdue, hint: t.ofActive + " " + ch.pct(rates.overdue), tone: totals.overdue > 0 ? "danger" : "", size: "lg", lang }),
+              h(ch.Kpi, { label: t.completion, value: ch.pct(rates.completion), hint: totals.done + " / " + totals.total, tone: "ok", size: "lg", lang })
+            ),
+            h(
+              "div",
+              { key: "kpiSub", className: "wbt-kpis wbt-kpis-sub" },
+              h(ch.Kpi, { label: t.dueToday, value: totals.dueToday, hint: t.current, tone: totals.dueToday > 0 ? "warn" : "", size: "sm", lang }),
+              h(ch.Kpi, { label: t.dueNext7, value: totals.dueNext7, hint: t.current, size: "sm", lang }),
+              h(ch.Kpi, { label: t.newInRange, value: totals.newInRange, hint: t.inRange, size: "sm", lang }),
+              h(ch.Kpi, { label: t.avgCycle, value: rates.avgCycleDays === null || rates.avgCycleDays === void 0 ? "\u2014" : rates.avgCycleDays, unit: t.days, hint: t.inRange, size: "sm", lang })
+            )
+          ]));
+        }
+        var activity = [];
+        if (sectionOn("eventTrend")) {
+          activity.push(h(
+            ch.Card,
+            { key: "eventTrend", span: 12, title: t.eventTrend, note: t.eventTrendNote },
+            h(ch.Trend, {
+              data: data.eventTrend || [],
+              lang,
+              // 顺序按用户要求：发布 → 目标 → 接取 → 关闭 → 完成；
+              // 颜色跟着含义走不跟着位置走（换序不换色），否则读者要重新认一遍颜色。
+              series: [
+                { key: "publish", label: t.publish, color: ch.colors[0] },
+                { key: "target", label: t.target, color: ch.colors[5] },
+                { key: "claimed", label: t.evClaimed, color: ch.colors[2] },
+                { key: "shutdown", label: t.evShutdown, color: ch.colors[3] },
+                { key: "done", label: t.done, color: ch.colors[1] }
+              ]
+            })
+          ));
+        }
+        activity.push(h(Heatmap, { key: "heatmap", api, lang, active: props.active, nodeId, onNavigate: props.onNavigate }));
+        children.push(h(ch.Section, { key: "activity", title: t.secActivity, note: t.secActivityNote }, activity));
+        var dist = [];
+        if (sectionOn("status")) {
+          var statusData = (b.status || []).filter(function(s) {
+            return Object.prototype.hasOwnProperty.call(ch.statusColors, s.key);
+          }).map(function(s) {
+            return { key: s.key, label: String(s.key) === "0" ? t.open : String(s.key) === "1" ? t.shutdown : String(s.key) === "4" ? t.claimed : t.colDone, count: s.count, color: ch.statusColors[s.key] };
+          });
+          var statusTotal = statusData.reduce(function(sum, s) {
+            return sum + Number(s.count || 0);
+          }, 0);
+          dist.push(h(
+            ch.Card,
+            { key: "status", span: 4, title: t.status, note: t.statusNote },
+            h(ch.Donut, {
+              data: statusData,
+              total: statusTotal,
+              lang,
+              centerLabel: t.total,
+              aria: t.total + " " + statusTotal + "; " + statusData.map(function(s) {
+                return s.label + " " + s.count;
+              }).join("; ")
+            })
+          ));
+        }
+        if (sectionOn("priority")) {
+          dist.push(h(
+            ch.Card,
+            { key: "priority", span: 4, title: t.priority, note: t.priorityNote },
+            h(ch.Histogram, { data: visibleBins(b.priority), lang, color: ch.colors[0], onSelect: priorityPicker(props.onNavigate), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" })
+          ));
+        }
+        if (sectionOn("difficulty")) {
+          var missingBin = (b.difficulty || []).find(function(bin) {
+            return bin.key === "unset";
+          });
+          var dims = [["all", t.dimAll], ["done", t.dimDone], ["publish", t.dimPublish], ["claimed", t.dimClaimed], ["shutdown", t.dimShutdown]];
+          var rangeBox = data.range || {};
+          var diffNote = dimension === "all" ? t.difficultyNote : t.difficultyNoteRange.replace("{from}", String(rangeBox.from || "")).replace("{to}", String(rangeBox.to || ""));
+          dist.push(h(
+            ch.Card,
+            { key: "difficulty", span: 4, title: t.difficulty, note: diffNote },
+            h(
+              "div",
+              { className: "wbt-dims", role: "tablist", "aria-label": t.difficultyDimension },
+              dims.map(function(item) {
+                return h("button", {
+                  key: item[0],
+                  type: "button",
+                  role: "tab",
+                  className: "wbt-dims-tab",
+                  "aria-selected": dimension === item[0],
+                  onClick: function() {
+                    setDimension(item[0]);
+                  }
+                }, item[1]);
+              })
+            ),
+            h(ch.Histogram, { data: (b.difficulty || []).map(function(bin) {
+              return bin.key === "unset" ? Object.assign({}, bin, { label: lang === "en" ? "Unset" : "\u672A\u8BBE\u7F6E" }) : bin;
+            }), lang, color: ch.colors[4], onSelect: difficultyPicker(props.onNavigate, dimension, dims.length ? data.range || null : null), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" }),
+            h(
+              "p",
+              null,
+              t.difficultyMissing.replace("{n}", String(missingBin ? missingBin.count : 0)),
+              " ",
+              typeof props.onNavigate === "function" ? h("button", { type: "button", className: "wbt-btn ghost", onClick: function() {
+                props.onNavigate("tasks", { difficultyMissing: true });
+              } }, t.difficultyMissingLink) : null
+            )
+          ));
+        }
+        children.push(h(ch.Section, { key: "distribution", title: t.secDist, note: t.secDistNote }, dist));
+        var risk = [];
+        if (sectionOn("aging")) {
+          risk.push(h(
+            ch.Card,
+            { key: "aging", span: 6, title: t.aging, note: t.agingNote },
+            h(ch.Histogram, { data: data.aging || [], lang, color: ch.colors[2] })
+          ));
+        }
+        if (sectionOn("overdue")) {
+          risk.push(h(
+            ch.Card,
+            { key: "overdue", span: 6, title: t.overdueList, note: t.overdueNote },
+            h(ch.DataTable, listProps(data, "overdue", lang, {
+              lang,
+              empty: t.noOverdue,
+              columns: [
+                { key: "title", label: t.colTitle, render: taskTitle(lang, props.onNavigate) },
+                { key: "targetDate", label: t.colTarget },
+                { key: "daysOverdue", label: t.colAge, num: true },
+                { key: "tableTitle", label: t.colTable }
+              ]
+            }))
+          ));
+        }
+        children.push(h(ch.Section, { key: "risk", title: t.secRisk, note: t.secRiskNote }, risk));
+        var rank = [];
+        if (sectionOn("tables")) {
+          rank.push(h(
+            ch.Card,
+            { key: "tables", span: 6, title: t.tables, note: t.tablesNote },
+            h(ch.DataTable, {
+              rows: data.rankings && data.rankings.tables || [],
+              lang,
+              columns: [
+                rankingName(t, lang, props.onNavigate, "table"),
+                { key: "total", label: t.colTotal, num: true, className: "wbt-c-total" },
+                { key: "open", label: t.colOpen, num: true, className: "wbt-c-open" },
+                { key: "overdue", label: t.colOverdue, num: true },
+                { key: "completion", label: t.colRate, num: true, render: function(r) {
+                  return ch.pct(r.completion);
+                } }
+              ]
+            })
+          ));
+        }
+        if (sectionOn("groups")) {
+          rank.push(h(
+            ch.Card,
+            { key: "groups", span: 6, title: t.groups, note: t.groupsNote },
+            h(ch.DataTable, {
+              rows: data.rankings && data.rankings.groups || [],
+              lang,
+              columns: [
+                rankingName(t, lang, props.onNavigate, "group"),
+                { key: "total", label: t.colTotal, num: true, className: "wbt-c-total" },
+                { key: "open", label: t.colOpen, num: true, className: "wbt-c-open" },
+                { key: "overdue", label: t.colOverdue, num: true },
+                { key: "completion", label: t.colRate, num: true, render: function(r) {
+                  return ch.pct(r.completion);
+                } }
+              ]
+            })
+          ));
+        }
+        if (sectionOn("workspaces")) {
+          var wsRows = (data.rankings && data.rankings.workspaces || []).slice();
+          var noneRow = data.rankings && data.rankings.noWorkspace;
+          if (noneRow && (wsRows.length || noneRow.total > 0)) {
+            wsRows.push(Object.assign({}, noneRow, { title: t.noWorkspaceRow }));
+          }
+          rank.push(h(
+            ch.Card,
+            { key: "workspaces", span: 12, title: t.workspaces, note: t.workspacesNote },
+            h(ch.DataTable, {
+              rows: wsRows,
+              lang,
+              empty: t.noWorkspacesEmpty,
+              columns: [
+                rankingName(t, lang, props.onNavigate, "workspace"),
+                // 窄屏按列裁剪：≤600px 只留「名称 / 逾期 / 完成率」，总数与已开启收进 逾期 的语义里。
+                { key: "total", label: t.colTotal, num: true, className: "wbt-c-total" },
+                { key: "open", label: t.colOpen, num: true, className: "wbt-c-open" },
+                { key: "overdue", label: t.colOverdue, num: true },
+                { key: "completion", label: t.colRate, num: true, render: function(r) {
+                  return ch.pct(r.completion);
+                } }
+              ]
+            })
+          ));
+        }
+        children.push(h(ch.Section, { key: "rank", title: t.secRank, note: t.secRankNote }, rank));
+        if (sectionOn("timeline")) {
+          children.push(h(TimelineSection, { key: "timeline", api, lang, active: props.active, ch }));
+        }
+        if (sectionOn("recent")) {
+          var recentCols = recentColumns(t, lang, props.onNavigate);
+          var recentTabs = [
+            ["publish", t.recentTabPublish, "recentPublish", t.noRecentPublish],
+            ["done", t.recentTabDone, "recentDone", t.noRecentDone],
+            ["shutdown", t.recentTabShutdown, "recentShutdown", t.noRecentShutdown],
+            ["claimed", t.recentTabClaimed, "recentClaimed", t.noRecentClaimed]
+          ];
+          var recentTab = recentTabs[0];
+          recentTabs.forEach(function(item) {
+            if (item[0] === recentType) recentTab = item;
+          });
+          children.push(h(
+            ch.Card,
+            { key: "recent", span: 12, title: t.recentTasks, note: t.recentTasksNote },
+            h(
+              "div",
+              { className: "wbt-dims", role: "tablist", "aria-label": t.recentTasks },
+              recentTabs.map(function(item) {
+                return h("button", {
+                  key: item[0],
+                  type: "button",
+                  role: "tab",
+                  className: "wbt-dims-tab",
+                  "aria-selected": recentType === item[0],
+                  onClick: function() {
+                    setRecentType(item[0]);
+                  }
+                }, item[1]);
+              })
+            ),
+            h(ch.DataTable, listProps(data, recentTab[2], lang, { lang, empty: recentTab[3], columns: recentCols }))
+          ));
+        }
+      }
+      if (data) children.push(h(ch.Warnings, { key: "warn", items: data.warnings || [] }));
+      return h(
+        "div",
+        { className: "wbt-stats" },
+        h(ch.RangeSwitch, {
+          options,
+          value: customFrom || customTo ? null : range,
+          onChange: function(key) {
+            setCustom(null);
+            setRange(key);
+          },
+          custom: { from: customFrom, to: customTo },
+          onCustomChange: function(next) {
+            setCustom({ from: next.from || "", to: next.to || "" });
+          },
+          onCustomClear: function() {
+            setCustom(null);
+          },
+          customHint,
+          today: todayDay,
+          fromLabel: t.rangeFrom,
+          toLabel: t.rangeTo,
+          clearLabel: t.rangeClear,
+          customAria: t.rangeCustom,
+          onRefresh: function() {
+            load(false);
+          },
+          loading,
+          generatedAt: data && data.generatedAt,
+          refreshLabel: t.refresh,
+          timeLabel: t.asOf,
+          right: h(NodeScopePicker, {
+            tree: tree || [],
+            value: nodeId,
+            onChange: setNodeId,
+            labels: {
+              trigger: t.nodeScope,
+              all: t.nodeScopeAll,
+              search: t.nodeScopeSearch,
+              empty: t.nodeScopeEmpty,
+              aria: t.nodeScopeAria
+            }
+          })
+        }),
+        data && data.scope && !data.scope.isRoot ? h(
+          "div",
+          { className: "wbt-nsp-scope", role: "status" },
+          t.nodeScope + "\uFF1A" + (data.scope.nodePath || data.scope.nodeTitle) + " \xB7 " + t.nodeScopeTables.replace("{n}", String(data.scope.tableCount))
+        ) : null,
+        treeFail ? h("div", { className: "wbt-nsp-scope", role: "status" }, t.nodeScopeTreeFail) : null,
+        err && data ? h(ch.ErrorBar, { message: err, onRetry: function() {
+          load(false);
+        }, retryLabel: t.retry }) : null,
+        h("div", { className: "wbt-sgrid" }, children)
+      );
+    }
+    module2.exports = { TasksStatsView };
+  }
+});
+
+// packages/addons/lib/body-copy.cjs
+var require_body_copy = __commonJS({
+  "packages/addons/lib/body-copy.cjs"(exports2, module2) {
+    module2.exports = {
+      zh: { desc: "\u63CF\u8FF0", markdown: "Markdown \u6E32\u67D3", plainText: "\u7EAF\u6587\u672C", bodyModeToggle: "{field} \xB7 \u5F53\u524D\uFF1A{current}\uFF1B\u5207\u6362\u4E3A{target}" },
+      en: { desc: "Description", markdown: "Rendered Markdown", plainText: "Plain text", bodyModeToggle: "{field} \xB7 Current: {current}; switch to {target}" }
+    };
+  }
+});
+
+// packages/addons/tasks/client/ui/copy.cjs
+var require_copy = __commonJS({
+  "packages/addons/tasks/client/ui/copy.cjs"(exports2, module2) {
+    "use strict";
+    var bodyCopy = require_body_copy();
+    module2.exports = {
+      zh: {
+        timelineTasks: "\u4EFB\u52A1\u6570",
+        timelineActivity: "\u6700\u8FD1\u6D3B\u52A8",
+        timelineMerge: "\u5408\u5E76",
+        timelineSingletons: "\u5305\u542B\u7A7A\u7EBF\u548C\u5355\u4EFB\u52A1\u65F6\u95F4\u7EBF",
+        timelineSearch: "\u641C\u7D22\u65F6\u95F4\u7EBF\u6807\u9898\u6216\u63CF\u8FF0",
+        timelineSearchButton: "\u641C\u7D22",
+        timelineMembers: "\u6210\u5458\u4EFB\u52A1",
+        timelineOrder: "\u6309\u53D1\u5E03\u65F6\u95F4\u6B63\u5E8F\u6392\u5217\uFF0C\u70B9\u51FB\u4EFB\u52A1\u6253\u5F00\u9884\u89C8",
+        timelineSearchEmpty: "\u6CA1\u6709\u627E\u5230\u5305\u542B \u201C{query}\u201D \u7684\u65F6\u95F4\u7EBF",
+        timelineEmpty: "\u6682\u65E0\u65F6\u95F4\u7EBF\uFF0C\u53EF\u70B9\u51FB\u201C\u65B0\u5EFA\u65F6\u95F4\u7EBF\u201D\u624B\u52A8\u5EFA\u7ACB\u3002",
+        timelineOpen: "\u5F00\u542F",
+        timelineDone: "\u5B8C\u6210",
+        timelinePrevious: "\u4E0A\u4E00\u9875",
+        timelineNext: "\u4E0B\u4E00\u9875",
+        timelineTarget: "\u5408\u5E76\u5230\u65F6\u95F4\u7EBF",
+        timelineMergeHint: "\u9009\u4E2D\u65F6\u95F4\u7EBF\u7684\u5168\u90E8\u6709\u6548\u4EFB\u52A1\u5C06\u5F52\u5E76\u5230\u76EE\u6807\u65F6\u95F4\u7EBF\uFF0C\u5305\u542B\u5F53\u524D\u9875\u5916\u7684\u4EFB\u52A1\uFF0C\u6392\u9664\u5DF2\u91CD\u542F\u548C\u5DF2\u5220\u9664\u4EFB\u52A1\u3002\u8BF7\u5148\u9884\u89C8\u518D\u786E\u8BA4\u3002",
+        timelinePreview: "\u9884\u89C8\u5408\u5E76",
+        timelinePreviewCount: "\u5C06\u79FB\u52A8 {n} \u6761\u4EFB\u52A1\u5230\u76EE\u6807\u65F6\u95F4\u7EBF\u3002",
+        timelineConfirm: "\u786E\u8BA4\u5408\u5E76",
+        previewLabel: "\u4EFB\u52A1\u9884\u89C8",
+        previewUntitled: "\u672A\u547D\u540D\u4EFB\u52A1",
+        previewOpen: "\u70B9\u51FB\u9884\u89C8\u4EFB\u52A1",
+        previewHint: "\u53EA\u8BFB\u9884\u89C8\uFF1B\u9700\u8981\u4FEE\u6539\u8BF7\u70B9\u4E0B\u65B9\u300C\u7F16\u8F91\u4EFB\u52A1\u300D\u3002",
+        bodyModeToggle: bodyCopy.zh.bodyModeToggle,
+        bodyMode: "\u63CF\u8FF0\u4E0E\u611F\u53D7\u663E\u793A\u6A21\u5F0F",
+        markdown: "Markdown \u6E32\u67D3",
+        plainText: "\u7EAF\u6587\u672C",
+        bodyModeLocal: "\u5DF2\u5728\u5F53\u524D\u6D4F\u89C8\u5668\u5207\u6362\uFF0C\u914D\u7F6E\u4FDD\u5B58\u5931\u8D25\uFF1A",
+        title: "\u4EFB\u52A1",
+        search: "\u641C\u7D22\u6807\u9898 / \u63CF\u8FF0 / \u611F\u53D7 / \u4EFB\u52A1 ID",
+        newTask: "\u65B0\u5EFA\u4EFB\u52A1",
+        tree: "\u4EFB\u52A1\u6811",
+        select: "\u9009\u62E9",
+        cancelSelect: "\u9000\u51FA\u9009\u62E9",
+        all: "\u5168\u90E8",
+        empty: "\u8FD9\u4E2A\u89C6\u56FE\u8FD8\u6CA1\u6709\u4EFB\u52A1",
+        loading: "\u52A0\u8F7D\u4E2D\u2026",
+        error: "\u64CD\u4F5C\u5931\u8D25\uFF1A",
+        save: "\u4FDD\u5B58",
+        cancel: "\u53D6\u6D88",
+        create: "\u521B\u5EFA",
+        close: "\u5173\u95ED",
+        taskId: "\u4EFB\u52A1 ID",
+        stepContent: "\u5185\u5BB9",
+        stepContentHint: "\u6807\u9898\u3001\u63CF\u8FF0\u4E0E\u8BA1\u5212",
+        stepTags: "\u6807\u7B7E",
+        stepTagsHint: "\u641C\u7D22\u5DF2\u6709\u6807\u7B7E\uFF0C\u6216\u8F93\u5165\u65B0\u6807\u7B7E\u56DE\u8F66\u6DFB\u52A0",
+        stepTable: "\u4EFB\u52A1\u8868",
+        stepTableHint: "\u9009\u62E9\u4EFB\u52A1\u5F52\u5230\u54EA\u5F20\u8868",
+        stepTimeline: "\u65F6\u95F4\u7EBF",
+        stepTimelineHint: "\u5173\u8054\u73B0\u6709\u65F6\u95F4\u7EBF\u6216\u65B0\u5EFA",
+        stepWorkspace: "\u5DE5\u4F5C\u533A",
+        stepWorkspaceHint: "\u5173\u8054\u5230\u5DE5\u4F5C\u533A\uFF08\u53EF\u9009\uFF09",
+        stepConfirm: "\u786E\u8BA4",
+        stepConfirmHint: "\u6838\u5BF9\u540E\u521B\u5EFA",
+        stepBelong: "\u5F52\u5C5E",
+        stepBelongHint: "\u65F6\u95F4\u7EBF\u3001\u5DE5\u4F5C\u533A\u4E0E\u4EFB\u52A1\u8868",
+        stepPlan: "\u8BA1\u5212",
+        stepPlanHint: "\u72B6\u6001\u3001\u4F18\u5148\u7EA7\u4E0E\u65E5\u671F",
+        confirmHint: "\u786E\u8BA4\u65E0\u8BEF\u540E\u70B9\u300C\u521B\u5EFA\u300D\uFF1B\u521B\u5EFA\u540E\u4ECD\u53EF\u7F16\u8F91\u6807\u9898\u3001\u63CF\u8FF0\u4E0E\u5F52\u5C5E\u3002",
+        createSteps: "\u521B\u5EFA\u6B65\u9AA4",
+        nextStep: "\u4E0B\u4E00\u6B65",
+        prevStep: "\u4E0A\u4E00\u6B65",
+        workspace: "\u5DE5\u4F5C\u533A",
+        addGroup: "\u65B0\u5EFA\u7EC4",
+        addTable: "\u65B0\u5EFA\u8868",
+        rename: "\u91CD\u547D\u540D",
+        del: "\u5220\u9664",
+        editGroup: "\u7F16\u8F91\u4EFB\u52A1\u7EC4",
+        editTable: "\u7F16\u8F91\u4EFB\u52A1\u8868",
+        nodeName: "\u540D\u79F0",
+        nodeDesc: "\u63CF\u8FF0\uFF08\u53EF\u9009\uFF09",
+        nodeDescPh: "\u5199\u6E05\u8FD9\u5F20\u8868\u662F\u505A\u4EC0\u4E48\u7684\uFF0C\u4EE5\u540E\u53EF\u6309\u63CF\u8FF0\u5173\u952E\u8BCD\u68C0\u7D22\u5B9A\u4F4D",
+        needName: "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A",
+        nodeDescSave: "\u63CF\u8FF0\u5DF2\u4FDD\u5B58",
+        deleteConfirm: "\u786E\u5B9A\u5220\u9664\u8FD9\u4E2A\u8282\u70B9\u53CA\u5176\u5B50\u6811\uFF1F\u5B50\u6811\u4E2D\u7684\u4EFB\u52A1\u4F1A\u88AB\u8F6F\u5220\u9664\u3002",
+        deleteTaskConfirm: "\u786E\u5B9A\u5220\u9664\u8FD9\u6761\u4EFB\u52A1\u5417\uFF1F\u5220\u9664\u540E\u4E0D\u53EF\u6062\u590D\u3002",
+        batchDelete: "\u6279\u91CF\u5220\u9664",
+        batchDeleteConfirm: "\u786E\u5B9A\u5220\u9664\u9009\u4E2D\u7684 {n} \u6761\u4EFB\u52A1\u5417\uFF1F\u5220\u9664\u540E\u4E0D\u53EF\u6062\u590D\u3002",
+        deletePartial: "\u90E8\u5206\u5220\u9664\u5931\u8D25",
+        claimSelected: "\u63A5\u53D6\u9009\u4E2D",
+        claimSummary: "\u6210\u529F {ok} \u6761\uFF1B\u5931\u8D25 {fail} \u6761\uFF1A\u5DF2\u88AB\u63A5\u53D6 {already}\u3001\u72B6\u6001\u4E0D\u652F\u6301 {notClaimable}\u3001\u4E0D\u5B58\u5728 {missing}",
+        claimedCount: "\u5DF2\u63A5\u53D6 {n} \u6761\u4EFB\u52A1",
+        root: "\u5168\u90E8\u4EFB\u52A1\u7EC4",
+        manager: "\u7BA1\u7406\u6A21\u5F0F",
+        treeSearch: "\u641C\u7D22\u4EFB\u52A1\u7EC4 / \u4EFB\u52A1\u8868",
+        treeHint: "\u70B9\u4EFB\u52A1\u8868\u7B5B\u9009\u4EFB\u52A1\uFF1B\u7BA1\u7406\u6A21\u5F0F\u53EF\u62D6\u62FD\u6392\u5E8F\u3001\u6539\u540D\u6216\u5220\u9664",
+        groups: "\u4E2A\u4EFB\u52A1\u7EC4",
+        tables: "\u5F20\u4EFB\u52A1\u8868",
+        treeNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u8282\u70B9",
+        tags: "\u6807\u7B7E",
+        tagsHint: "\u7528\u6807\u7B7E\u5F52\u7C7B\uFF08\u5DE5\u4F5C/\u751F\u6D3B/\u5B66\u4E60/\u5F00\u53D1 \u5DF2\u662F\u6807\u7B7E\uFF09",
+        tagPlaceholder: "\u591A\u4E2A\u6807\u7B7E\u7528\u9017\u53F7\u5206\u9694\uFF0C\u4F8B\u5982\uFF1A\u5DE5\u4F5C, \u5F00\u53D1",
+        tagFilter: "\u6807\u7B7E\u7B5B\u9009",
+        allTags: "\u5168\u90E8\u6807\u7B7E",
+        noTags: "\u6682\u65E0\u6807\u7B7E",
+        tagSearchPlaceholder: "\u641C\u7D22\u6807\u7B7E\u540D\u79F0",
+        tagNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u6807\u7B7E",
+        loadingMore: "\u52A0\u8F7D\u4E2D\u2026",
+        noMore: "\u6CA1\u6709\u66F4\u591A",
+        tagSelected: "\u5DF2\u9009",
+        tagRemove: "\u79FB\u9664",
+        tagSearchExisting: "\u641C\u7D22\u5DF2\u6709\u6807\u7B7E",
+        tagNewPlaceholder: "\u65B0\u5EFA\u6807\u7B7E\uFF0C\u56DE\u8F66\u6DFB\u52A0\uFF0C\u591A\u4E2A\u7528\u9017\u53F7\u5206\u9694",
+        tagAdd: "\u6DFB\u52A0",
+        tagNoPick: "\u8FD8\u6CA1\u6709\u9009\u6807\u7B7E\uFF0C\u4ECE\u4E0B\u9762\u70B9\u4E00\u4E2A\u6216\u76F4\u63A5\u8F93\u5165\u65B0\u6807\u7B7E\u540D",
+        workspaceFilter: "\u5DE5\u4F5C\u533A\u7B5B\u9009",
+        allWorkspaces: "\u5168\u90E8\u5DE5\u4F5C\u533A",
+        noWorkspaces: "\u6682\u65E0\u5DE5\u4F5C\u533A",
+        noWorkspace: "\u672A\u5173\u8054\u5DE5\u4F5C\u533A",
+        workspaceSearchPlaceholder: "\u641C\u7D22\u5DE5\u4F5C\u533A\u540D\u79F0",
+        workspaceNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u5DE5\u4F5C\u533A",
+        workspaceSelected: "\u5DF2\u9009\u5DE5\u4F5C\u533A",
+        workspaceRemove: "\u79FB\u9664",
+        untagged: "\u672A\u6253\u6807\u7B7E",
+        publish: "\u53D1\u5E03",
+        target: "\u8BA1\u5212\u5B8C\u6210",
+        done: "\u5B9E\u9645\u5B8C\u6210",
+        shutdown: "\u5173\u95ED\u65F6\u95F4",
+        priority: "\u4F18\u5148\u7EA7",
+        difficulty: "\u96BE\u5EA6",
+        desc: "\u63CF\u8FF0",
+        difficultyUnset: "\u672A\u8BBE\u7F6E",
+        difficultyMissing: "\u4EC5\u672A\u586B\u96BE\u5EA6",
+        difficultyUnsetHint: "\u4E0D\u586B=\u672A\u8BBE\u7F6E\uFF080\uFF09\uFF0C\u4E0D\u662F\u6700\u7B80\u5355\uFF1B\u5EFA\u8BAE\u586B\u5199 1\u20135",
+        difficultyGuideTitle: "\u5982\u4F55\u5224\u65AD\u96BE\u5EA6",
+        difficultyGuide: "1\uFF1A\u6587\u6848/\u6837\u5F0F\u7B49\u5355\u70B9\u5C0F\u6539\uFF1B2\uFF1A\u5355\u6A21\u5757\u5185\u5C40\u90E8\u529F\u80FD\uFF1B3\uFF1A\u8DE8 2\u20133 \u4E2A\u6A21\u5757\u6216\u6570\u636E\u8BFB\u53D6\u53D8\u66F4\uFF1B4\uFF1A\u5B58\u50A8\u3001\u8FC1\u79FB\u3001\u540C\u6B65\u6216\u6784\u5EFA\u94FE\u8DEF\uFF1B5\uFF1A\u8DE8\u8FDB\u7A0B\u67B6\u6784\u91CD\u6784\u6216\u591A\u9636\u6BB5\u9A8C\u8BC1\u3002\u7ED3\u5408\u6539\u52A8\u6587\u4EF6\u6570\u3001\u662F\u5426\u6D89\u53CA\u6570\u636E\u8FC1\u79FB\u548C\u6D4B\u8BD5\u9762\u5224\u65AD\u3002",
+        review: "\u611F\u53D7",
+        reviewHint: "\u4EFB\u4F55\u72B6\u6001\u90FD\u53EF\u8BB0\u5F55\u611F\u53D7\uFF08\u53EF\u9009\uFF09",
+        reviewPlaceholder: "\u4F8B\u5982\uFF1A\u601D\u8DEF\u5F88\u987A / \u5361\u5728\u63A5\u53E3\u8C03\u8BD5 / \u6BD4\u9884\u60F3\u8F7B\u677E",
+        reviewAdd: "\u8BB0\u5F55\u611F\u53D7",
+        status: "\u72B6\u6001",
+        publishDate: "\u53D1\u5E03\u65E5\u671F",
+        targetDate: "\u8BA1\u5212\u5B8C\u6210\u65E5\u671F",
+        doneDate: "\u5B8C\u6210\u65E5\u671F",
+        shutdownDate: "\u5173\u95ED\u65E5\u671F",
+        table: "\u4EFB\u52A1\u8868",
+        titleField: "\u6807\u9898",
+        timeline: "\u65F6\u95F4\u7EBF",
+        restart: "\u91CD\u542F",
+        complete: "\u5B8C\u6210",
+        shutdownOp: "\u5173\u95ED",
+        selected: "\u5DF2\u9009",
+        selectedTasks: "\u9009\u4E2D\u4EFB\u52A1",
+        batchTimeline: "\u5F52\u5E76\u65F6\u95F4\u7EBF",
+        batchMigrate: "\u8FC1\u79FB\u4EFB\u52A1\u8868",
+        refresh: "\u5237\u65B0",
+        clear: "\u6E05\u7A7A",
+        chooseBase: "\u9009\u62E9\u57FA\u51C6\u4EFB\u52A1\uFF08\u4F7F\u7528\u5B83\u7684\u65F6\u95F4\u7EBF\uFF09",
+        chooseTable: "\u9009\u62E9\u76EE\u6807\u4EFB\u52A1\u8868",
+        searchTable: "\u641C\u7D22\u4EFB\u52A1\u8868",
+        noTable: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8868",
+        baseLabel: "\u57FA\u51C6\u4EFB\u52A1",
+        targetLabel: "\u76EE\u6807\u4EFB\u52A1\u8868",
+        batchCount: "\u5DF2\u9009",
+        hasTimeline: "\u6709\u65F6\u95F4\u7EBF",
+        noTimelineTag: "\u65E0\u65F6\u95F4\u7EBF",
+        group: "\u4EFB\u52A1\u7EC4",
+        timelineTitle: "\u4EFB\u52A1\u65F6\u95F4\u7EBF",
+        newTimeline: "\u65B0\u5EFA\u65F6\u95F4\u7EBF\u4EFB\u52A1",
+        restartTitle: "\u91CD\u542F\u4EFB\u52A1",
+        noTimeline: "\u6CA1\u6709\u5173\u8054\u65F6\u95F4\u7EBF",
+        restartPriorityHint: "\u91CD\u542F\u4EFB\u52A1\u9700\u8981\u4F18\u5148\u7EA7 1\u201310\uFF0C0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
+        restartPriorityError: "\u91CD\u542F\u4EFB\u52A1\u7684\u4F18\u5148\u7EA7\u5FC5\u987B\u586B\u5199 1\u201310\uFF1B0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
+        activePriorityError: "\u5DF2\u5F00\u542F\u4EFB\u52A1\u7684\u4F18\u5148\u7EA7\u5FC5\u987B\u586B\u5199 1\u201310\uFF1B0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
+        confirm: "\u786E\u5B9A",
+        difficultyHint: "\u5EFA\u8BAE\u5B8C\u6210\u524D\u586B\u5199 1\u20135 \u96BE\u5EA6\uFF1B0 \u4F1A\u7EDF\u8BA1\u4E3A\u672A\u8BBE\u7F6E",
+        emptyTree: "\u4EFB\u52A1\u6811\u8FD8\u6CA1\u6709\u6570\u636E",
+        appear: "\u663E\u793A",
+        hide: "\u9690\u85CF",
+        move: "\u79FB\u52A8\u5230",
+        source: "\u6765\u6E90",
+        page: "\u9875",
+        total: "\u5171",
+        items: "\u6761",
+        doneSuccess: "\u5DF2\u5B8C\u6210",
+        saved: "\u5DF2\u4FDD\u5B58",
+        created: "\u5DF2\u521B\u5EFA",
+        updated: "\u5DF2\u66F4\u65B0",
+        edit: "\u7F16\u8F91",
+        editTitle: "\u7F16\u8F91\u4EFB\u52A1",
+        editHintDone: "\u5DF2\u5B8C\u6210\uFF1A\u6807\u9898\u3001\u63CF\u8FF0\u3001\u611F\u53D7\u3001\u96BE\u5EA6\u53EF\u6539\uFF1B\u4F18\u5148\u7EA7\u5728\u5B8C\u6210\u65F6\u5DF2\u6E05\u96F6\u3002",
+        editHintOpen: "\u672A\u5B8C\u6210\uFF1A\u6807\u9898\u3001\u63CF\u8FF0\u3001\u4F18\u5148\u7EA7\u3001\u611F\u53D7\u548C\u96BE\u5EA6\u53EF\u6539\u3002",
+        deleted: "\u5DF2\u5220\u9664",
+        needTitle: "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A",
+        needTable: "\u8BF7\u9009\u62E9\u4EFB\u52A1\u8868",
+        needDate: "\u65E5\u671F\u4E0D\u80FD\u4E3A\u7A7A",
+        needBase: "\u8BF7\u9009\u62E9\u57FA\u51C6\u4EFB\u52A1",
+        needDifficulty: "\u8BF7\u9009\u62E9\u96BE\u5EA6"
+      },
+      en: {
+        timelineTasks: "Tasks",
+        timelineActivity: "Last activity",
+        timelineMerge: "Merge",
+        timelineSingletons: "Include empty and single-task timelines",
+        timelineSearch: "Search timeline titles or descriptions",
+        timelineSearchButton: "Search",
+        timelineMembers: "Member tasks",
+        timelineOrder: "Oldest publication first. Click a task to open a preview.",
+        timelineSearchEmpty: "No timelines contain \u201C{query}\u201D.",
+        timelineEmpty: "No timelines yet. Use New timeline to create one manually.",
+        timelineOpen: "Open",
+        timelineDone: "Done",
+        timelinePrevious: "Previous page",
+        timelineNext: "Next page",
+        timelineTarget: "Merge into timeline",
+        timelineMergeHint: "Merge all valid tasks in the selected timelines, including tasks beyond the current page and excluding restarted and deleted tasks. Preview before confirming.",
+        timelinePreview: "Preview merge",
+        timelinePreviewCount: "{n} tasks will move into the target timeline.",
+        timelineConfirm: "Confirm merge",
+        previewLabel: "Task preview",
+        previewUntitled: "Untitled task",
+        previewOpen: "Click to preview task",
+        previewHint: "Read-only preview. Use Edit task below to make changes.",
+        bodyModeToggle: bodyCopy.en.bodyModeToggle,
+        bodyMode: "Description and reflection display mode",
+        markdown: "Render Markdown",
+        plainText: "Plain text",
+        bodyModeLocal: "Changed in this browser; could not save config:",
+        title: "Tasks",
+        search: "Search title / description / feeling / task ID",
+        newTask: "New task",
+        tree: "Task tree",
+        select: "Select",
+        cancelSelect: "Exit select",
+        all: "All",
+        empty: "No tasks in this view",
+        loading: "Loading\u2026",
+        error: "Failed: ",
+        save: "Save",
+        cancel: "Cancel",
+        create: "Create",
+        close: "Close",
+        taskId: "Task ID",
+        stepContent: "Content",
+        stepContentHint: "Title, description, schedule",
+        stepTags: "Tags",
+        stepTagsHint: "Search existing tags, or type a new one and press Enter",
+        stepTable: "Table",
+        stepTableHint: "Pick the table this task belongs to",
+        stepTimeline: "Timeline",
+        stepTimelineHint: "Attach to an existing timeline or create one",
+        stepWorkspace: "Workspace",
+        stepWorkspaceHint: "Link to a workspace (optional)",
+        stepConfirm: "Review",
+        stepConfirmHint: "Check before creating",
+        stepBelong: "Placement",
+        stepBelongHint: "Timeline, workspace, table",
+        stepPlan: "Schedule",
+        stepPlanHint: "Status, priority, dates",
+        confirmHint: "Review the summary, then Create. Title, description and placement stay editable afterwards.",
+        createSteps: "Create steps",
+        nextStep: "Next",
+        prevStep: "Back",
+        workspace: "Workspace",
+        addGroup: "New group",
+        addTable: "New table",
+        rename: "Rename",
+        del: "Delete",
+        editGroup: "Edit group",
+        editTable: "Edit table",
+        nodeName: "Name",
+        nodeDesc: "Description (optional)",
+        nodeDescPh: "Say what this table is for; agents can find it by description keywords",
+        needName: "Name is required",
+        nodeDescSave: "Description saved",
+        deleteConfirm: "Delete this node and its subtree? Tasks under it will be soft-deleted.",
+        deleteTaskConfirm: "Delete this task? This cannot be undone.",
+        batchDelete: "Delete",
+        batchDeleteConfirm: "Delete {n} selected tasks? This cannot be undone.",
+        deletePartial: "some deletes failed",
+        claimSelected: "Claim",
+        claimSummary: "Claimed {ok}; failed {fail}: already claimed {already}, not claimable {notClaimable}, missing {missing}",
+        claimedCount: "Claimed {n} task(s)",
+        root: "All tasks",
+        manager: "Manage",
+        treeSearch: "Search groups / tables",
+        treeHint: "Pick a table to filter tasks; Manage mode allows drag, rename and delete",
+        groups: "groups",
+        tables: "tables",
+        treeNoMatch: "No matching node",
+        tags: "Tags",
+        tagsHint: "Group tasks with tags (Work/Life/Study/Dev are tags now)",
+        tagPlaceholder: "Comma separated, e.g. Work, Dev",
+        tagFilter: "Filter by tag",
+        allTags: "All tags",
+        noTags: "No tags",
+        tagSearchPlaceholder: "Search tag name",
+        tagNoMatch: "No matching tag",
+        loadingMore: "Loading\u2026",
+        noMore: "No more",
+        tagSelected: "Selected",
+        tagRemove: "Remove",
+        tagSearchExisting: "Search existing tags",
+        tagNewPlaceholder: "New tag \u2014 press Enter to add, comma for several",
+        tagAdd: "Add",
+        tagNoPick: "No tags picked yet \u2014 click one below or type a new name",
+        workspaceFilter: "Filter by workspace",
+        allWorkspaces: "All workspaces",
+        noWorkspaces: "No workspaces",
+        noWorkspace: "No workspace",
+        workspaceSearchPlaceholder: "Search workspace name",
+        workspaceNoMatch: "No matching workspace",
+        workspaceSelected: "Selected workspaces",
+        workspaceRemove: "Remove",
+        untagged: "Untagged",
+        publish: "Published",
+        target: "Target",
+        done: "Done",
+        shutdown: "Closed",
+        priority: "Priority",
+        difficulty: "Difficulty",
+        desc: "Description",
+        difficultyUnset: "Unset",
+        difficultyMissing: "Missing difficulty only",
+        difficultyUnsetHint: "Blank = unset (0), not easiest; choose 1\u20135",
+        difficultyGuideTitle: "How to rate difficulty",
+        difficultyGuide: "1: a small copy/style change; 2: a local feature in one module; 3: 2\u20133 modules or data-reading changes; 4: storage, migrations, sync or build pipelines; 5: cross-process architecture changes or multi-stage validation. Consider changed file count, data migrations and test scope.",
+        review: "Reflection",
+        reviewHint: "Record a feeling in any status (optional)",
+        reviewPlaceholder: "e.g. smooth, stuck on the API, easier than expected",
+        reviewAdd: "Add feeling",
+        status: "Status",
+        publishDate: "Publish date",
+        targetDate: "Target date",
+        doneDate: "Done date",
+        shutdownDate: "Close date",
+        table: "Task table",
+        titleField: "Title",
+        timeline: "Timeline",
+        restart: "Restart",
+        complete: "Complete",
+        shutdownOp: "Close",
+        selected: "Selected",
+        selectedTasks: "Selected tasks",
+        batchTimeline: "Merge timeline",
+        batchMigrate: "Move table",
+        refresh: "Refresh",
+        clear: "Clear",
+        searchTable: "Search tables",
+        noTable: "No matching table",
+        baseLabel: "Base task",
+        targetLabel: "Target table",
+        batchCount: "Selected",
+        hasTimeline: "has timeline",
+        noTimelineTag: "no timeline",
+        group: "Group",
+        chooseBase: "Choose a base task (it supplies the timeline)",
+        chooseTable: "Choose target table",
+        timelineTitle: "Task timeline",
+        newTimeline: "New timeline task",
+        restartTitle: "Restart task",
+        noTimeline: "No associated timeline",
+        restartPriorityHint: "Restarted tasks require priority 1\u201310; 0 is only for completed or closed tasks.",
+        restartPriorityError: "Enter a priority from 1 to 10 to restart; 0 is only for completed or closed tasks.",
+        activePriorityError: "Active tasks require a priority from 1 to 10; 0 is only for completed or closed tasks.",
+        confirm: "OK",
+        difficultyHint: "Set difficulty 1\u20135 before completing; 0 is counted as unset",
+        emptyTree: "Task tree is empty",
+        appear: "Show",
+        hide: "Hide",
+        move: "Move to",
+        source: "Source",
+        page: "Page",
+        total: "Total",
+        items: "items",
+        doneSuccess: "Completed",
+        saved: "Saved",
+        created: "Created",
+        updated: "Updated",
+        edit: "Edit",
+        editTitle: "Edit task",
+        editHintDone: "Completed: title, description, feeling and difficulty can change; priority was cleared on completion.",
+        editHintOpen: "Not completed: title, description, priority, feeling and difficulty can change.",
+        deleted: "Deleted",
+        needTitle: "Title is required",
+        needTable: "Pick a task table",
+        needDate: "Date is required",
+        needBase: "Pick a base task",
+        needDifficulty: "Pick a difficulty"
+      }
+    };
   }
 });
 

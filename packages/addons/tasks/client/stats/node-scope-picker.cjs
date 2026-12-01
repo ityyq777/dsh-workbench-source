@@ -3,6 +3,8 @@
 "use strict";
 var React = require("react");
 var h = React.createElement;
+// 图标与任务树抽屉保持一致：组用 folder、表用 table、根用 folder-tree，全部走本插件图标表。
+var Icon = require("../ui/icons.cjs").Icon;
 
 function walk(nodes, depth, prefix, out) {
   (nodes || []).forEach(function (n) {
@@ -16,7 +18,16 @@ function walk(nodes, depth, prefix, out) {
 }
 
 function flatten(tree, allLabel) {
-  return [{ id: "1", name: allLabel, type: "root", depth: 0, path: allLabel }].concat(walk(tree, 0, [], []));
+  // taskNodes.tree 的首元素就是根节点（id=1「全部任务组」），它和「全部」是同一个范围：
+  // 只保留一条合成项，否则列表里会出现两个同义选项、并且都打勾。
+  var nodes = tree || [];
+  var prefix = [];
+  if (nodes.length && String(nodes[0].id) === "1") {
+    prefix = [String(nodes[0].name || "")];
+    // 只用根节点的子节点：直接 slice 会把整棵子树丢掉。
+    nodes = [].concat(nodes[0].children || []);
+  }
+  return [{ id: "1", name: allLabel, type: "root", depth: 0, path: allLabel }].concat(walk(nodes, 0, prefix, []));
 }
 
 function match(row, keyword) {
@@ -51,6 +62,8 @@ module.exports = function NodeScopePicker(props) {
   var active = activePair[0], setActive = activePair[1];
   var box = React.useRef(null), input = React.useRef(null), list = React.useRef(null), uid = React.useId();
   var current = rows.find(function (r) { return r.id === (props.value || "1"); }) || rows[0];
+  // active 只在用户按过方向键后才有值；未按键时不额外高亮，避免和打勾的当前选中混淆。
+  var focusId = active || "";
   var shown = filterRows(rows, query);
 
   function optionId(row) { return uid + "-node-" + row.id; }
@@ -88,8 +101,9 @@ module.exports = function NodeScopePicker(props) {
       return;
     }
     e.preventDefault();
-    var next = moveActive(shown, active, current.id, e.key === "ArrowDown" ? 1 : -1);
-    if (next) setActive(next);
+    // 用函数式更新：连续快速按键（按住方向键）时不会读到上一帧的旧 active 而原地打转。
+    var delta = e.key === "ArrowDown" ? 1 : -1;
+    setActive(function (prev) { return moveActive(shown, prev, current.id, delta) || prev; });
   }
 
   var trigger = h("button", {
@@ -117,10 +131,10 @@ module.exports = function NodeScopePicker(props) {
       h("div", {
         ref: list, className: "wbt-nsp-list", role: "listbox",
         "aria-label": labels.trigger || "任务节点", tabIndex: 0,
-        "aria-activedescendant": shown.length ? optionId({ id: active || current.id }) : undefined,
+        "aria-activedescendant": shown.length && active ? optionId({ id: active }) : undefined,
       }, shown.map(function (row) {
         var selected = row.id === (props.value || "1");
-        var isActive = row.id === (active || current.id);
+        var isActive = !!active && row.id === active;
         return h("div", {
           key: row.id, id: optionId(row), role: "option",
           "aria-selected": selected, title: row.path,
@@ -129,9 +143,10 @@ module.exports = function NodeScopePicker(props) {
           style: { paddingLeft: 8 + row.depth * 14 + "px" },
           onClick: function () { pick(row); },
         },
-          h("span", { className: "wbt-nsp-mark", "aria-hidden": true }, row.type === "1" ? "▤" : row.type === "0" ? "▸" : "◎"),
+          h("span", { className: "wbt-nsp-ic", "aria-hidden": true },
+            h(Icon, { name: row.type === "1" ? "table" : row.type === "0" ? "folder" : "tree", size: 13 })),
           h("span", { className: "wbt-nsp-name" }, row.name),
-          h("span", { className: "wbt-nsp-check", "aria-hidden": true }, selected ? "✓" : ""));
+          selected ? h("span", { className: "wbt-nsp-check" }, h(Icon, { name: "check", size: 13 })) : null);
       }), !shown.length ? h("div", { className: "wbt-nsp-empty", role: "status" }, labels.empty || "没有匹配的任务节点") : null)));
 };
 module.exports.flatten = flatten;

@@ -25,6 +25,13 @@ assert.equal(rows[4].path, "组一 / 子组 / 表二");
 assert.equal(rows[0].type, "root");
 assert.equal(rows[2].type, "1");
 assert.equal(Picker.flatten([], "全部").length, 1, "empty tree still offers the root");
+// 宿主真实形状：taskNodes.tree 首元素就是根节点（id=1），不能和合成的「全部」重复。
+const hostRows = Picker.flatten([{ id: "1", name: "全部任务组", type: "0", children: [
+  { id: "g1", name: "组一", type: "0", children: [{ id: "t1", name: "表一", type: "1", children: [] }] },
+] }], "全部");
+assert.deepEqual(hostRows.map((r) => r.id), ["1", "g1", "t1"], "host root is not listed twice");
+assert.equal(hostRows.filter((r) => r.id === "1").length, 1);
+assert.equal(hostRows[2].path, "全部任务组 / 组一 / 表一", "paths keep the root prefix");
 
 // 2) 关闭态 SSR：只渲染触发按钮，语义是 combobox 弹层而不是原生 select。
 const closed = renderToStaticMarkup(React.createElement(Picker, { tree, value: "", labels }));
