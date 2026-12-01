@@ -39,6 +39,8 @@ function recent(n) {
       difficulty: i % 3 === 0 ? null : (i % 5) + 1,
       tableTitle: i % 4 === 0 ? '' : 'dsh-workbench-task',
       date: day(i * 2),
+      // 「最近接取」行内的接取人/办结人：5.8.0 起终态也保留，空值渲染为「—」。
+      owner: i % 5 === 3 ? '' : (i % 2 === 0 ? 'yyq' : 'agent'),
     };
   });
 }
@@ -123,7 +125,12 @@ var api = {
   subscribe: function () { return function () {}; },
   call: function (name, args) {
     var result;
-    if (name === 'tasks.configGet') result = { values: { 'stats.range': '30d', 'stats.top': 10, 'ui.bodyMode': 'full' } };
+    // 配置改由宿主配置中心提供（7 个插件自带的配置 action 已下线，5.9.0 起）。
+    // ?sections=recent 只留「最近任务」一卡，方便单独截图核对接取清单。
+    var only = new URLSearchParams(location.search).get('sections');
+    var values = { 'stats.range': '30d', 'stats.top': 10, 'ui.bodyMode': 'full' };
+    if (only) values['stats.sections'] = only.split(',');
+    if (name === 'wb.configCenterGet') result = { values: values };
     else if (name === 'tasks.activityCalendar') result = calendar;
     else if (name === 'tasks.statsReport') result = withScope(report, args && args.nodeId);
     else if (name === 'taskNodes.tree') result = nodeTree;

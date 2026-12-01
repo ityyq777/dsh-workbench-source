@@ -54,7 +54,7 @@ var COPY = {
     recentTabPublish: "最近发布", recentTabDone: "最近完成", recentTabShutdown: "最近关闭", recentTabClaimed: "最近接取",
     recentPublish: "最近发布", recentPublishNote: "按发布日期倒序", noRecentPublish: "还没有发布的任务",
     recentDone: "最近完成", recentDoneNote: "按完成日期倒序", recentShutdown: "最近关闭", recentShutdownNote: "按关闭日期倒序",
-    colDate: "日期", noRecentDone: "还没有已完成的任务", noRecentShutdown: "还没有已关闭的任务",
+    colDate: "日期", colOwner: "接取人·办结人", noRecentDone: "还没有已完成的任务", noRecentShutdown: "还没有已关闭的任务",
     noRecentClaimed: "还没有可查的接取记录（5.8.0 前完成或关闭的任务，接取时间曾被清空，可用刷新脚本按发布日期回填）",
     noOverdue: "没有逾期任务", noData: "还没有任务。在「记录」里创建后，这里会自动汇总",
     open: "已开启", claimed: "已接取", shutdown: "已关闭", restarted: "已重启",
@@ -99,7 +99,7 @@ var COPY = {
     recentTabPublish: "Published", recentTabDone: "Completed", recentTabShutdown: "Closed", recentTabClaimed: "Claimed",
     recentPublish: "Recently published", recentPublishNote: "Newest publication first", noRecentPublish: "No published tasks yet",
     recentDone: "Recently completed", recentDoneNote: "Newest completion first", recentShutdown: "Recently closed", recentShutdownNote: "Newest closure first",
-    colDate: "Date", noRecentDone: "No completed tasks yet", noRecentShutdown: "No closed tasks yet",
+    colDate: "Date", colOwner: "Claimed / closed by", noRecentDone: "No completed tasks yet", noRecentShutdown: "No closed tasks yet",
     noRecentClaimed: "No claim records yet (tasks finished before 5.8.0 lost their claim time; the refresh script can backfill it from the publish date)",
     noOverdue: "No overdue tasks", noData: "No tasks yet. Create one in Tasks and the summary appears here.",
     open: "Active", shutdown: "Closed", restarted: "Restarted",
@@ -473,7 +473,6 @@ function TasksStatsBody(props) {
 
     // ⑧ 明细：最近任务四维度共用一张整行卡。
     if (sectionOn("recent")) {
-      var recentCols = recentColumns(t, lang, props.onNavigate);
       var recentTabs = [
         ["publish", t.recentTabPublish, "recentPublish", t.noRecentPublish],
         ["done", t.recentTabDone, "recentDone", t.noRecentDone],
@@ -482,6 +481,7 @@ function TasksStatsBody(props) {
       ];
       var recentTab = recentTabs[0];
       recentTabs.forEach(function (item) { if (item[0] === recentType) recentTab = item; });
+      var recentCols = recentColumns(t, lang, props.onNavigate, { owner: recentTab[0] === "claimed" });
       children.push(h(ch.Card, { key: "recent", span: 12, title: t.recentTasks, note: t.recentTasksNote },
         h("div", { className: "wbt-dims", role: "tablist", "aria-label": t.recentTasks },
           recentTabs.map(function (item) {

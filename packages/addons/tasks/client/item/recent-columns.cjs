@@ -1,9 +1,9 @@
 // Shared recent-completed/closed table cells retain native table and button semantics.
 var React = require("react"), h = React.createElement;
 var taskTitle = require("../stats/task-link.cjs");
-module.exports = function recentColumns(t, lang, onNavigate) {
+module.exports = function recentColumns(t, lang, onNavigate, options) {
   var en = lang === "en";
-  return [
+  var cols = [
     { key: "title", label: t.colTitle, render: taskTitle(lang, onNavigate) },
     { key: "difficulty", label: en ? "Difficulty" : "难度", className: "wbt-c-difficulty", render: function (row) {
       var n = Number(row.difficulty);
@@ -21,4 +21,15 @@ module.exports = function recentColumns(t, lang, onNavigate) {
     } },
     { key: "date", label: t.colDate, render: function (row) { return row.date || "—"; } },
   ];
+  // 「最近接取」多一列：同一列在已接取时是执有人、终态时是办结人（5.8.0 起终态保留 owner）。
+  if (options && options.owner) {
+    cols.splice(2, 0, {
+      key: "owner", label: t.colOwner || (en ? "Claimed by" : "接取人"), className: "wbt-c-owner",
+      render: function (row) {
+        var who = row.owner === null || row.owner === undefined ? "" : String(row.owner).trim();
+        return who || "—";
+      },
+    });
+  }
+  return cols;
 };

@@ -2758,9 +2758,9 @@ var require_recent_columns = __commonJS({
     var React = require("react");
     var h = React.createElement;
     var taskTitle = require_task_link();
-    module2.exports = function recentColumns(t, lang, onNavigate) {
+    module2.exports = function recentColumns(t, lang, onNavigate, options) {
       var en = lang === "en";
-      return [
+      var cols = [
         { key: "title", label: t.colTitle, render: taskTitle(lang, onNavigate) },
         { key: "difficulty", label: en ? "Difficulty" : "\u96BE\u5EA6", className: "wbt-c-difficulty", render: function(row) {
           var n = Number(row.difficulty);
@@ -2789,6 +2789,18 @@ var require_recent_columns = __commonJS({
           return row.date || "\u2014";
         } }
       ];
+      if (options && options.owner) {
+        cols.splice(2, 0, {
+          key: "owner",
+          label: t.colOwner || (en ? "Claimed by" : "\u63A5\u53D6\u4EBA"),
+          className: "wbt-c-owner",
+          render: function(row) {
+            var who = row.owner === null || row.owner === void 0 ? "" : String(row.owner).trim();
+            return who || "\u2014";
+          }
+        });
+      }
+      return cols;
     };
   }
 });
@@ -5110,6 +5122,7 @@ var require_stats = __commonJS({
         recentShutdown: "\u6700\u8FD1\u5173\u95ED",
         recentShutdownNote: "\u6309\u5173\u95ED\u65E5\u671F\u5012\u5E8F",
         colDate: "\u65E5\u671F",
+        colOwner: "\u63A5\u53D6\u4EBA\xB7\u529E\u7ED3\u4EBA",
         noRecentDone: "\u8FD8\u6CA1\u6709\u5DF2\u5B8C\u6210\u7684\u4EFB\u52A1",
         noRecentShutdown: "\u8FD8\u6CA1\u6709\u5DF2\u5173\u95ED\u7684\u4EFB\u52A1",
         noRecentClaimed: "\u8FD8\u6CA1\u6709\u53EF\u67E5\u7684\u63A5\u53D6\u8BB0\u5F55\uFF085.8.0 \u524D\u5B8C\u6210\u6216\u5173\u95ED\u7684\u4EFB\u52A1\uFF0C\u63A5\u53D6\u65F6\u95F4\u66FE\u88AB\u6E05\u7A7A\uFF0C\u53EF\u7528\u5237\u65B0\u811A\u672C\u6309\u53D1\u5E03\u65E5\u671F\u56DE\u586B\uFF09",
@@ -5232,6 +5245,7 @@ var require_stats = __commonJS({
         recentShutdown: "Recently closed",
         recentShutdownNote: "Newest closure first",
         colDate: "Date",
+        colOwner: "Claimed / closed by",
         noRecentDone: "No completed tasks yet",
         noRecentShutdown: "No closed tasks yet",
         noRecentClaimed: "No claim records yet (tasks finished before 5.8.0 lost their claim time; the refresh script can backfill it from the publish date)",
@@ -5663,7 +5677,6 @@ var require_stats = __commonJS({
           children.push(h(TimelineSection, { key: "timeline", api, lang, active: props.active, ch }));
         }
         if (sectionOn("recent")) {
-          var recentCols = recentColumns(t, lang, props.onNavigate);
           var recentTabs = [
             ["publish", t.recentTabPublish, "recentPublish", t.noRecentPublish],
             ["done", t.recentTabDone, "recentDone", t.noRecentDone],
@@ -5674,6 +5687,7 @@ var require_stats = __commonJS({
           recentTabs.forEach(function(item) {
             if (item[0] === recentType) recentTab = item;
           });
+          var recentCols = recentColumns(t, lang, props.onNavigate, { owner: recentTab[0] === "claimed" });
           children.push(h(
             ch.Card,
             { key: "recent", span: 12, title: t.recentTasks, note: t.recentTasksNote },
