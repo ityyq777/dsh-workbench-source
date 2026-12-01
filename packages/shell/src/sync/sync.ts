@@ -337,6 +337,7 @@ export class SyncEngine {
       setSyncStateText(this.db, "clock_offset", String(this.clock.getOffset()));
       this.sessionId = opened.session_id;
       const versions = opened.tables ?? {};
+      this.reconcileCloudEpoch(opened.data_epoch, tables);
       const tablesOpen: { name: string; mode: "row" | "tree" }[] = [];
       for (const [name, binding] of tables) {
         tablesOpen.push({ name, mode: binding.table.mode });
@@ -432,6 +433,33 @@ export class SyncEngine {
       this.sessionId = "";
     }
     return report;
+  }
+
+  /**
+   * 云端数据被清空（或换了实例）后，服务端表版本归零、变更日志清空，
+   * 而本机仍留着上次的游标与版本号：历史行被当成“已同步”不再上传，树表推送
+   * 还会撞上 409「表版本已变化」。用云端数据代次识别这种情况，代次变了就把该
+   * 账号下所有表的同步位点清零，让这一轮走全量重建。
+   */
+  private reconcileCloudEpoch(dataEpoch: string | undefined, tables: Map<string, SyncTableBinding>): void {
+    const epoch = String(dataEpoch ?? "").trim();
+    if (!epoch) return;
+    const stored = getSyncStateText(this.db, "cloud_data_epoch");
+    if (stored === epoch) return;
+    setSyncStateText(this.db, "cloud_data_epoch", epoch);
+    // 首次登记（老版本没有这个键）只记录代次，不动位点，避免无故全量重传。
+    if (!stored) return;
+    for (const name of tables.keys()) {
+      setSyncStateText(this.db, keyOf(this.userId, name, "table_version"), "0");
+      setSyncState(this.db, keyOf(this.userId, name, "push_after"), 0);
+      setSyncState(this.db, keyOf(this.userId, name, "pull_cursor"), 0);
+      setSyncStateText(this.db, keyOf(this.userId, name, "backfill_done"), "0");
+    }
+    this.emit("sync-status", {
+      phase: "reset",
+      running: true,
+      note: "云端数据已被清空，正在重新全量上传本机数据",
+    });
   }
 
   private snapshotCursors(tables: string[]): Record<string, number> {

@@ -71,6 +71,7 @@ const tests = [
   "scripts/test-storage-selection.mjs",
   "scripts/test-backup.mjs",
   "scripts/test-host-account-offline.mjs",
+  "scripts/test-sync-cloud-reset.mjs",
 ];
 
 for (const test of tests) {

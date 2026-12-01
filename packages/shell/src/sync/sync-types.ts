@@ -17,6 +17,8 @@ export interface SyncOpenResult {
   server_time: number;
   expires_at: number;
   tables: Record<string, { version: number; mode: "row" | "tree" }>;
+  /** 云端数据代次：云端清空会换新值，宿主据此重建本机同步位点。 */
+  data_epoch?: string;
 }
 
 export interface SyncPushResponse {
