@@ -14,7 +14,7 @@ import {
 import { tagMissingNotices, withNotices, STATUSES, STATUS_NAMES, asCode, putTypeCode, clampDifficulty, dateArg, getTask, requireTable, saveTaskRow, outOne, writeChange, checkRequiredDates, resolveTagPatch } from "../model/task-model.js";
 import { taskTransaction } from './task-transaction.js';
 import { setTaskWorkspaces, attachWorkspaces } from '../../workspace/workspace-store.js';
-import { assertClaimToken, clearClaimFields, claimError } from './task-claim.js';
+import { assertClaimToken, clearClaimToken, claimError } from './task-claim.js';
 import { ownershipFields } from '../model/task-ownership-path.js';
 export function updateTask(db, args, origin, api, opts) {
   if (!opts?.skipTx) return taskTransaction(db, api, buffered => updateTask(db,args,origin,buffered,{skipTx:true}));
@@ -80,8 +80,8 @@ export function updateTask(db, args, origin, api, opts) {
   // 优先级不变量兜底：非开启/非已接取状态一律 P0；开启类不允许 P0（历史数据回落到 P1）。
   if (next.status !== "0" && next.status !== "4") next.priority = 0;
   else if (!next.priority) next.priority = 1;
-  // 进入终态时清空接取字段，保持「status=4 才允许有 owner/token」的列不变量。
-  if (next.status === "1" || next.status === "2") Object.assign(next, clearClaimFields(next));
+  // 进入终态只清接取锁凭据（claim_token）；claimed_at 与 owner 作为历史事实保留。
+  if (next.status === "1" || next.status === "2") Object.assign(next, clearClaimToken(next));
   if (next.status === "1" && next.shutdown_date === null) next.shutdown_date = todayStr();
   checkRequiredDates(next);
   next.updated_at = ts;

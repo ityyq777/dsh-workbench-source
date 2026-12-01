@@ -16,6 +16,9 @@
  *        根节点与省略 nodeId 保持全库旧口径；非法或已删除节点回退根节点并在 scope.fallback 与 warnings 留痕。
  * 5.7.0：删除 tasks.config*（旧配置兼容 action）/configSet/configReset/configOptions 与 configScheme* 兼容 action，
  *        配置与方案统一由宿主配置中心（wb.configCenter*）提供；插件不再自带「设置」页。
+ * 5.8.0：终态不再清空接取时间——进入已完成/已关闭/已重启时只清 claim_token，claimed_at 与 owner 作为历史事实保留；
+ *        `tasks.statsReport.lists.recentClaimed` 去掉状态过滤、只认真实接取时间戳并带出 owner，
+ *        已彻底完成或关闭的任务按真实接取时间倒序列出；历史被清空的行可用 scripts/refresh-claimed-at-from-publish.mjs 回填。
  */
 
 import { registerActivityCalendarAction } from "./stats/activity-calendar.js";

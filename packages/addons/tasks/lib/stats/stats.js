@@ -401,11 +401,14 @@ export function statsReport(db, args, api) {
     };
   });
 
-  // 最近接取：只列真实接取时间（claimed_at 非空）且已接取过（2/4）的任务，按接取时间倒序；
-  // 历史任务普遍缺 claimed_at，不按发布日近似，避免伪造接取记录。
+  // 最近接取：只列有真实接取时间（claimed_at 毫秒戳 > 0）的任务，按接取时间倒序。
+  // 判据只看 claimed_at 本身、不再限制状态：5.8.0 起终态保留接取时间，已完成（2）/已关闭（1）/
+  // 已重启（3）都在内；从未接取的任务该列为 NULL，自然不出现，所以不需要拿发布日兜底。
+  // 5.6.x 及更早被清空的历史行由 scripts/refresh-claimed-at-from-publish.mjs 按发布日回填，
+  // 那些行的日期等同发布日（来源见 audit_log），这里不额外伪造。
   const recentClaimedRows = db.prepare(
-    "SELECT id,title,claimed_at,table_id,difficulty FROM task WHERE deleted_at IS NULL " +
-      "AND status IN ('2','4') AND claimed_at IS NOT NULL AND claimed_at <> '' AND claimed_at > 0" + narrow.sql +
+    "SELECT id,title,claimed_at,owner,table_id,difficulty FROM task WHERE deleted_at IS NULL " +
+      "AND claimed_at IS NOT NULL AND claimed_at <> '' AND claimed_at > 0" + narrow.sql +
       " ORDER BY claimed_at DESC, updated_at DESC, id DESC LIMIT ?",
   ).all(...narrow.params, recentClaimedLimit);
   const recentClaimed = recentClaimedRows.map(function (row) {
@@ -419,6 +422,8 @@ export function statsReport(db, args, api) {
       date: day ? dayStr(day) : "",
       daysAgo: day ? Math.max(0, diffDays(day, todayStart)) : null,
       difficulty: Number(row.difficulty) || 0,
+      // 办结人：status=4 时是当前执有人，终态时是办结人（同一列，语义随状态变化）。
+      owner: row.owner === null || row.owner === undefined ? "" : String(row.owner),
       ...recentTable(row.table_id),
     };
   });

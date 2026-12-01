@@ -86,7 +86,7 @@ for(const lang of ['zh','en']) for(const [configured,expected] of [[undefined,10
  }
  const last=walk(walk(drawStats()).find(n=>n&&n.key==='recent')).find(n=>n&&n.props&&Array.isArray(n.props.rows)&&Array.isArray(n.props.columns));
  const emptyHtml=renderToStaticMarkup(React.createElement(last.type,{...last.props,rows:[]}));
- assert.ok(emptyHtml.includes(lang==='en'?'No claimed tasks yet (claim time is only recorded after 5.2.15)':'还没有已接取的任务（接取时间只记录 5.2.15 之后的操作）'),'claimed empty state explains the missing history');
+ assert.ok(emptyHtml.includes(lang==='en'?'No claim records yet (tasks finished before 5.8.0 lost their claim time; the refresh script can backfill it from the publish date)':'还没有可查的接取记录（5.8.0 前完成或关闭的任务，接取时间曾被清空，可用刷新脚本按发布日期回填）'),'claimed empty state explains the missing history');
  const legacyHtml=renderToStaticMarkup(React.createElement(last.type,{...last.props,rows:[{id:'old',title:'Old',date:'',daysAgo:null,tableDeleted:true}]}));
  assert.ok(legacyHtml.includes('—'));assert.ok(!legacyHtml.includes('NaN'));
  cfg['stats.sections']=['eventTrend'];

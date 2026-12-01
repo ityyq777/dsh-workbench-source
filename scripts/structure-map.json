@@ -72,7 +72,8 @@
         "config.js": "infra/config.js",
         "stats/difficulty-bins.js": "stats/difficulty-bins.js",
         "tagging/source.js": "tagging/source.js",
-        "stats/events.js": "stats/events.js"
+        "stats/events.js": "stats/events.js",
+        "stats/node-scope.js": "stats/node-scope.js"
       }
     },
     "tasks/client": {
@@ -133,7 +134,8 @@
         "modals/task-preview.cjs": "modals/task-preview.cjs",
         "views/slot-task-from-message.cjs": "views/slot-task-from-message.cjs",
         "stats/task-link.cjs": "stats/task-link.cjs",
-        "stats/trend-interaction.cjs": "stats/trend-interaction.cjs"
+        "stats/trend-interaction.cjs": "stats/trend-interaction.cjs",
+        "stats/node-scope-picker.cjs": "stats/node-scope-picker.cjs"
       }
     },
     "sites/lib": {
@@ -288,6 +290,11 @@
         "infra/cloud-config.ts": "infra/cloud-config.ts",
         "infra/categories.ts": "infra/categories.ts",
         "infra/event-queue.ts": "infra/event-queue.ts",
+        "infra/event-queue/types.ts": "infra/event-queue/types.ts",
+        "infra/event-queue/publish.ts": "infra/event-queue/publish.ts",
+        "infra/event-queue/consume.ts": "infra/event-queue/consume.ts",
+        "infra/event-queue/describe.ts": "infra/event-queue/describe.ts",
+        "infra/event-queue/subscriptions.ts": "infra/event-queue/subscriptions.ts",
         "infra/host-events-decl.ts": "infra/host-events-decl.ts",
         "infra/automation/exec-agent.ts": "infra/automation/exec-agent.ts",
         "infra/automation/builtin.ts": "infra/automation/builtin.ts",

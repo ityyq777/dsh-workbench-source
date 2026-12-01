@@ -99,7 +99,7 @@ assert.ok(!JSON.stringify(model.args(model.empty())).includes('urgent'));
 // 视图：没有会话记忆时套用 ui.defaultPreset；有记忆时以记忆为准。
 function mountView(cfg) {
   const View = require(dir + 'views/tasks-view.cjs')({
-    React, configView: { useConfig: () => ({ ready: true, values: cfg }) }, CFG_FALLBACK: cfg, COPY: copy,
+    React, configClient: { useConfig: () => ({ ready: true, values: cfg }) }, CFG_FALLBACK: cfg, COPY: copy,
     injectCss() {}, allTables: () => [], findFirstTable: () => null, treeWalk: () => [], treeFlat: () => [], cx: (...s) => s.join(' '),
     Icon: () => null, TaskItem: () => null, PathCrumbs: () => null, TagFilter: () => null, TreeNode: () => null,
     CreateModal: () => null, TimelineModal: () => null, NodeModal: () => null, EditModal: () => null, DoneModal: () => null, BatchModal: () => null,

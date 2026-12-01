@@ -1303,23 +1303,22 @@ var require_config_client = __commonJS({
         }
       };
     }
-    function useConfig(api, domain, fallback) {
-      var initial = React2.useMemo(function() {
-        return {
-          ready: false,
-          values: mergeValues(fallback, null),
-          items: [],
-          groups: [],
-          overrides: {},
-          schemes: [],
-          activeSchemeId: null,
-          error: ""
-        };
-      }, []);
-      var state = React2.useState(initial);
+    function useConfig(api, domain, fallback, ReactImpl) {
+      var R = ReactImpl || React2;
+      var initial = {
+        ready: false,
+        values: mergeValues(fallback, null),
+        items: [],
+        groups: [],
+        overrides: {},
+        schemes: [],
+        activeSchemeId: null,
+        error: ""
+      };
+      var state = R.useState(initial);
       var current = state[0];
       var set = state[1];
-      React2.useEffect(function() {
+      R.useEffect(function() {
         var alive = true;
         loadSnapshot(api, domain).then(
           function(snapshot) {

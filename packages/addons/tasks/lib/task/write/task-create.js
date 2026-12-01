@@ -141,7 +141,7 @@ export function createTask(db, args, origin, api, opts) {
       ).all(restartKey);
       const shutdownTs = now();
       for (const old of active) {
-        const next = Object.assign({}, old, { status: "1", priority: 0, shutdown_date: todayStr(), owner: null, claimed_at: null, claim_token: null, updated_at: shutdownTs, rev: Number(old.rev) + 1 });
+        const next = Object.assign({}, old, { status: "1", priority: 0, shutdown_date: todayStr(), claim_token: null, updated_at: shutdownTs, rev: Number(old.rev) + 1 });
         saveTaskRow(db, next);
         writeChange(db, next, "update", origin, api, shutdownTs);
       }

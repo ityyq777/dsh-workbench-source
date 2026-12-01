@@ -56,12 +56,13 @@ const cls=c=>all().filter(n=>(n.props.className||'').split(' ').includes(c));
 const calls=[];
 const item={id:'one',name:'Test inventory',remark:'**Stored body**',stock:'0',brand:'Maker',unit:'box',tags:[{id:'tag',name:'Tag'}],imgList:['https://example.test/a.png','https://example.test/b.png']};
 const api={async call(name,args){calls.push({name,args});const values={};
-  const result=name.endsWith('configGet')?{values,items:[{id:'list.pageSize',group:'list',type:'number',zh:'分页',en:'Page size',default:12}],groups:[{id:'list',zh:'列表',en:'List'}],overrides:{}}:
+  const result=(name==='wb.configCenterGet'||name.endsWith('configGet'))?{values,items:[{id:'list.pageSize',group:'list',type:'number',zh:'分页',en:'Page size',default:12}],groups:[{id:'list',zh:'列表',en:'List'}],overrides:{}}:
     name.endsWith('capabilities')?{tags:true}:name.endsWith('stats')?{total:1,tagged:1,withImages:1,recent:[item]}:
     name.endsWith('dataList')?{rows:[item],total:1,columns:[{name:'name',type:'TEXT'}]}:
     name.endsWith('list')?{records:[item],total:24,pages:2}:{};
   return {ok:true,result};}};
-assert.deepEqual(Array.from(addon.views,v=>v.id),['stats','storage','config'],'Action 页签已收敛到宿主「Action 权限」页');
+// 配置页已下线（1.7.0 起配置统一在宿主配置页），储物插件只剩「统计」「储物」两个视图。
+assert.deepEqual(Array.from(addon.views,v=>v.id),['stats','storage'],'Action 页签已收敛到宿主「Action 权限」页，自带配置页已下线');
 for(const v of addon.views){
   resetFrames();root=v.component;props={api,lang:'en'};render();
   assert.equal(cls('wbi-skeleton-card').length,3,v.id+' initial loading has three cards');
@@ -124,7 +125,8 @@ for(const v of addon.views){
 }
 assert.ok(!calls.some(c=>c.name==='storage.dataTables'),'插件不再调用自带的存储数据页 action（数据浏览走宿主统一数据页）');
 resetFrames(); root=addon.views.find(v=>v.id==='storage').component;
-props={lang:'en',api:{async call(name,args){const response=await api.call(name,args);if(name==='storage.configGet')response.result.values['ui.bodyMode']='text';return response;}}};
+props={lang:'en',api:{async call(name,args){const response=await api.call(name,args);// 配置页下线后页面直接读宿主配置中心，改名不影响注入的初始值。
+  if(name==='wb.configCenterGet'||name==='storage.configGet')response.result.values['ui.bodyMode']='text';return response;}}};
 render(); await settle();
 assert.equal(cls('wb-body-text').length,1,'storage config initial value reaches Records → Card → Description');
 assert.equal(cls('wb-markdown').length,0);

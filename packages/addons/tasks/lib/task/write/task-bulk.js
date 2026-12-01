@@ -100,7 +100,9 @@ export function applyPatchRow(db, cur, patch, ts) {
   if (next.status === "2" && (next.difficulty === null || next.difficulty === undefined)) next.difficulty = 0;
   if (next.status !== "0" && next.status !== "4") next.priority = 0;
   else if (!next.priority) next.priority = 1;
-  if (next.status === "1" || next.status === "2") { next.owner = null; next.claimed_at = null; next.claim_token = null; }
+  // 进入终态只清「仍持锁」的凭据：claimed_at 与 owner 是历史事实（真实接取时间、办结人），
+  // 清掉会让「最近接取」与审计回溯永远查不到，5.8.0 起保留。
+  if (next.status === "1" || next.status === "2") next.claim_token = null;
   if (next.status === "1" && !next.shutdown_date) next.shutdown_date = todayStr();
   checkRequiredDates(next);
   next.updated_at = ts;

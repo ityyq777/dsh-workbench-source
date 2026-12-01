@@ -116,12 +116,6 @@ function collectPlan(db, time) {
   return { alive, filled, candidates: rows.length, plan, skipped, collisions };
 }
 
-function sampleRows(db) {
-  return db.prepare(`SELECT id, publish_date, claimed_at FROM task WHERE deleted_at IS NULL
-    AND claimed_at IS NOT NULL AND claimed_at <> '' AND claimed_at > 0
-    ORDER BY publish_date ASC, id ASC LIMIT 5`).all();
-}
-
 function run() {
   const argv = parseArgv(process.argv.slice(2));
   if (argv.help) {
@@ -198,14 +192,16 @@ function run() {
 
     console.log('已更新：' + updated + '，跳过：' + plan.skipped.length + '，写入时已被他人填入：' + raced);
     console.log('接取时间非空行数：' + after + '（预期 ' + (plan.filled + updated) + '）');
+    // 抽检只针对本次写入的行：历史上真实的接取时间本来就与发布日不同，不能拿它当校验对象。
     let mismatch = 0;
-    for (const row of sampleRows(db)) {
-      const expected = /^\d{4}-\d{2}-\d{2}$/.test(String(row.publish_date || '').trim()) ? String(row.publish_date).trim() : null;
-      const actual = localDayOf(Number(row.claimed_at));
-      const ok = expected === actual;
+    for (const item of plan.plan.slice(0, 5)) {
+      const row = db.prepare('SELECT id, publish_date, claimed_at FROM task WHERE id=?').get(item.id);
+      const actual = row ? localDayOf(Number(row.claimed_at)) : '';
+      const ok = Boolean(row) && item.publishDate === actual;
       if (!ok) mismatch += 1;
-      console.log('  抽检 ' + row.id + '：publish_date=' + row.publish_date + '，claimed_at 本地日=' + actual + (ok ? ' ✓' : ' ✗'));
+      console.log('  抽检 ' + item.id + '：publish_date=' + (row ? row.publish_date : '?') + '，claimed_at 本地日=' + actual + (ok ? ' ✓' : ' ✗'));
     }
+    if (plan.filled) console.log('另有 ' + plan.filled + ' 行原本就有接取时间，按「只补不覆盖」保持原值。');
     console.log('回滚方法：停止 DSH 后把快照复制回 ' + path.resolve(argv.db) + '（并删除同名 -wal/-shm 文件）');
     return mismatch === 0 ? 0 : 1;
   } finally {

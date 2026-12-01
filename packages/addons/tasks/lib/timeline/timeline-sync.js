@@ -14,6 +14,8 @@ export function normalizeTimelineTask({db,row,local}) {
   if (!hasTimelineKey && local) result.timeline_key = local.timeline_key;
   // 旧客户端不认识接取列：incoming 缺这三列时保留本地值，绝不用 undefined 清空；
   // 显式传 null 视为新值（例如对方已释放），交给整行覆盖逻辑。
+  // 5.8.0 起终态也保留 claimed_at/owner（只清 claim_token），所以对端发来的终态行
+  // 若带真实接取时间与办结人，这里按普通字段整行保留即可，不会被本地规则抹掉。
   for (const column of ["owner", "claimed_at", "claim_token"]) {
     if (!Object.hasOwn(row, column) && local) result[column] = local[column];
   }

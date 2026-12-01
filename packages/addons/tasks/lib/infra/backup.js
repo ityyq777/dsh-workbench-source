@@ -273,6 +273,8 @@ export function importTasksData(api, raw, options) {
     api.emit?.("task-timelines-changed", { source: "import" });
   }
   // 接取列不变量：旧备份没有 owner/claim_token，status=4 的行恢复后需要人工补齐。
+  // 只检查 status=4：5.8.0 起终态（1/2/3）允许并应当保留 claimed_at 与 owner（历史事实），
+  // 只要求 claim_token 为空，所以终态行不算「缺列」。
   const claimBroken = [];
   for (const id of importedTaskIds) {
     const row = db.prepare("SELECT id,status,owner,claim_token FROM task WHERE id=?").get(id);

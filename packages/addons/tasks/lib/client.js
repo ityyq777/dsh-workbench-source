@@ -2662,23 +2662,22 @@ var require_config_client = __commonJS({
         }
       };
     }
-    function useConfig(api, domain, fallback) {
-      var initial = React.useMemo(function() {
-        return {
-          ready: false,
-          values: mergeValues(fallback, null),
-          items: [],
-          groups: [],
-          overrides: {},
-          schemes: [],
-          activeSchemeId: null,
-          error: ""
-        };
-      }, []);
-      var state = React.useState(initial);
+    function useConfig(api, domain, fallback, ReactImpl) {
+      var R = ReactImpl || React;
+      var initial = {
+        ready: false,
+        values: mergeValues(fallback, null),
+        items: [],
+        groups: [],
+        overrides: {},
+        schemes: [],
+        activeSchemeId: null,
+        error: ""
+      };
+      var state = R.useState(initial);
       var current = state[0];
       var set = state[1];
-      React.useEffect(function() {
+      R.useEffect(function() {
         var alive = true;
         loadSnapshot(api, domain).then(
           function(snapshot) {
@@ -5098,7 +5097,7 @@ var require_stats = __commonJS({
         colAge: "\u903E\u671F\u5929\u6570",
         colTable: "\u4EFB\u52A1\u8868",
         recentTasks: "\u6700\u8FD1\u4EFB\u52A1",
-        recentTasksNote: "\u5207\u6362\u7EF4\u5EA6\u67E5\u770B\u6700\u8FD1\u53D1\u5E03 / \u5B8C\u6210 / \u5173\u95ED / \u63A5\u53D6\u7684\u4EFB\u52A1",
+        recentTasksNote: "\u5207\u6362\u7EF4\u5EA6\u67E5\u770B\u6700\u8FD1\u53D1\u5E03 / \u5B8C\u6210 / \u5173\u95ED / \u63A5\u53D6\u7684\u4EFB\u52A1\uFF1B\u63A5\u53D6\u7EF4\u5EA6\u4E5F\u542B\u5DF2\u5B8C\u6210\u3001\u5DF2\u5173\u95ED\u4EFB\u52A1\u7684\u771F\u5B9E\u63A5\u53D6\u65F6\u95F4",
         recentTabPublish: "\u6700\u8FD1\u53D1\u5E03",
         recentTabDone: "\u6700\u8FD1\u5B8C\u6210",
         recentTabShutdown: "\u6700\u8FD1\u5173\u95ED",
@@ -5113,7 +5112,7 @@ var require_stats = __commonJS({
         colDate: "\u65E5\u671F",
         noRecentDone: "\u8FD8\u6CA1\u6709\u5DF2\u5B8C\u6210\u7684\u4EFB\u52A1",
         noRecentShutdown: "\u8FD8\u6CA1\u6709\u5DF2\u5173\u95ED\u7684\u4EFB\u52A1",
-        noRecentClaimed: "\u8FD8\u6CA1\u6709\u5DF2\u63A5\u53D6\u7684\u4EFB\u52A1\uFF08\u63A5\u53D6\u65F6\u95F4\u53EA\u8BB0\u5F55 5.2.15 \u4E4B\u540E\u7684\u64CD\u4F5C\uFF09",
+        noRecentClaimed: "\u8FD8\u6CA1\u6709\u53EF\u67E5\u7684\u63A5\u53D6\u8BB0\u5F55\uFF085.8.0 \u524D\u5B8C\u6210\u6216\u5173\u95ED\u7684\u4EFB\u52A1\uFF0C\u63A5\u53D6\u65F6\u95F4\u66FE\u88AB\u6E05\u7A7A\uFF0C\u53EF\u7528\u5237\u65B0\u811A\u672C\u6309\u53D1\u5E03\u65E5\u671F\u56DE\u586B\uFF09",
         noOverdue: "\u6CA1\u6709\u903E\u671F\u4EFB\u52A1",
         noData: "\u8FD8\u6CA1\u6709\u4EFB\u52A1\u3002\u5728\u300C\u8BB0\u5F55\u300D\u91CC\u521B\u5EFA\u540E\uFF0C\u8FD9\u91CC\u4F1A\u81EA\u52A8\u6C47\u603B",
         open: "\u5DF2\u5F00\u542F",
@@ -5220,7 +5219,7 @@ var require_stats = __commonJS({
         colAge: "Days late",
         colTable: "Table",
         recentTasks: "Recent tasks",
-        recentTasksNote: "Switch the dimension: recently published / completed / closed / claimed",
+        recentTasksNote: "Switch the dimension: recently published / completed / closed / claimed; claimed also lists finished tasks by their real claim time",
         recentTabPublish: "Published",
         recentTabDone: "Completed",
         recentTabShutdown: "Closed",
@@ -5235,7 +5234,7 @@ var require_stats = __commonJS({
         colDate: "Date",
         noRecentDone: "No completed tasks yet",
         noRecentShutdown: "No closed tasks yet",
-        noRecentClaimed: "No claimed tasks yet (claim time is only recorded after 5.2.15)",
+        noRecentClaimed: "No claim records yet (tasks finished before 5.8.0 lost their claim time; the refresh script can backfill it from the publish date)",
         noOverdue: "No overdue tasks",
         noData: "No tasks yet. Create one in Tasks and the summary appears here.",
         open: "Active",
@@ -10343,8 +10342,10 @@ var require_date_filter = __commonJS({
         label: name + (en ? " date range" : "\u65F6\u95F4\u8303\u56F4"),
         placeholder: en ? "Choose date range" : "\u9009\u62E9\u65E5\u671F\u8303\u56F4",
         value: props.value || { from: "", to: "" },
+        // swapped 必须一并透传：共享控件已经把起止排好序，下游再比较 from>to 永远为假，
+        // 只有把「这次是交换来的」带出去，筛选面板才能提示「起始晚于终止，已交换」。
         onChange: function(next) {
-          props.onChange({ from: next.from, to: next.to });
+          props.onChange({ from: next.from, to: next.to, swapped: next.swapped === true });
         }
       });
     }
@@ -10462,6 +10463,7 @@ var require_task_filter_model = __commonJS({
       return Object.assign({}, value, { statuses: statusFree(value) ? [status] : Array.from(new Set(value.statuses.concat(status))) });
     }
     function range(value, key, input) {
+      if (input && (input.from && !date.validDate(input.from) || input.to && !date.validDate(input.to))) return null;
       var normalized = date.normalize(input);
       if (!normalized) return null;
       var next = value;
@@ -12984,7 +12986,7 @@ var require_timeline_view = __commonJS({
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.7.0",
+    version: "5.8.0",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

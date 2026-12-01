@@ -2814,23 +2814,22 @@ var require_config_client = __commonJS({
         }
       };
     }
-    function useConfig(api, domain, fallback) {
-      var initial = React.useMemo(function() {
-        return {
-          ready: false,
-          values: mergeValues(fallback, null),
-          items: [],
-          groups: [],
-          overrides: {},
-          schemes: [],
-          activeSchemeId: null,
-          error: ""
-        };
-      }, []);
-      var state = React.useState(initial);
+    function useConfig(api, domain, fallback, ReactImpl) {
+      var R = ReactImpl || React;
+      var initial = {
+        ready: false,
+        values: mergeValues(fallback, null),
+        items: [],
+        groups: [],
+        overrides: {},
+        schemes: [],
+        activeSchemeId: null,
+        error: ""
+      };
+      var state = R.useState(initial);
       var current = state[0];
       var set = state[1];
-      React.useEffect(function() {
+      R.useEffect(function() {
         var alive = true;
         loadSnapshot(api, domain).then(
           function(snapshot) {
@@ -2891,7 +2890,7 @@ var require_prefs = __commonJS({
       return Math.min(Math.max(n, 10), 50);
     }
     function usePrefs(React, api) {
-      var cfg = configClient.useConfig(api, "wb-addon-mail", PREFS);
+      var cfg = configClient.useConfig(api, "wb-addon-mail", PREFS, React);
       var prefs = Object.assign({}, PREFS, cfg.values || {});
       prefs.pageSize = clampPageSize(prefs["list.pageSize"]);
       return prefs;

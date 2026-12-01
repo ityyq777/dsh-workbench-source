@@ -118,6 +118,19 @@ export function createReact() {
     },
   };
 
+  // 错误边界（packages/shell/client/slot-outlet.cjs）用 react.Component 派生子类，
+  // 迷你 React 必须提供最小实现，否则插槽落点在测试里直接抛 TypeError。
+  React.Component = class Component {
+    constructor(props) {
+      this.props = props || {};
+      this.state = {};
+      this.setState = (next) => {
+        const patch = typeof next === "function" ? next(this.state) : next;
+        this.state = Object.assign({}, this.state, patch);
+      };
+    }
+  };
+
   // 迷你 React 只渲染一棵元素树；视图现在包了一层 useConfig 外壳，
   // 这里把函数组件就地展开（hook 槽位按调用顺序稳定即可）。
   function expand(node) {

@@ -217,11 +217,15 @@ export function assertClaimToken(db, id, token) {
   }
 }
 
-/** 进入终态（关闭/完成/重启）时清空接取字段，保持列不变量。 */
-export function clearClaimFields(row) {
+/**
+ * 进入终态（关闭/完成/重启）时清空接取锁凭据。
+ *
+ * 5.8.0 起只清 claim_token：它是「仍持锁」的凭据，留在终态会被误读成任务还在办。
+ * claimed_at 与 owner 是历史事实（真实接取时间、办结人），保留才能让「最近接取」
+ * 与审计回溯查到已完成/已关闭任务的接取记录——这正是用户否掉「终态清空」的原因。
+ */
+export function clearClaimToken(row) {
   const next = Object.assign({}, row);
-  next.owner = null;
-  next.claimed_at = null;
   next.claim_token = null;
   return next;
 }

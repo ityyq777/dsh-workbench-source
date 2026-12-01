@@ -22,6 +22,9 @@ const NF=require('../packages/addons/lib/number-field.cjs');
 const SW=require('../packages/addons/lib/switch.cjs');
 const walk=n=>n&&typeof n==='object'?[n,...n.children.flatMap(walk)]:[];
 const text=n=>n&&typeof n==='object'?n.children.map(text).join(''):String(n??'');
+// DateFilter 只把 props 转给共享 RangePicker，RangePicker 再组合 Calendar；两者都是函数组件，
+// 用假 React 直接调用只能拿到组件元素，所以需要递归展开到宿主元素才找得到 aria 与 data-day。
+const expand=(node)=>{if(node&&typeof node==='object'&&typeof node.type==='function'){const inner=node.type({...node.props,React,h:React.createElement});return {...inner,children:inner.children.map(expand)};}if(node&&typeof node==='object'&&Array.isArray(node.children))return {...node,children:node.children.map(expand)};return node;};
 const find=(tree,pred)=>{const n=walk(tree).find(pred);assert.ok(n,'expected control');return n;};
 const reset=()=>{state=[];cursor=0;effects=[];};
 const render=(C,p)=>{cursor=0;return C(p);};
@@ -32,7 +35,7 @@ const dates=load('ui/date-filter.cjs');
 assert.equal(dates.validDate('2025-02-29'),false);assert.equal(dates.validDate('2024-02-29'),true);
 assert.equal(dates.validDate('2026-04-31'),false);assert.equal(dates.validDate('0000-01-01'),false);
 const noop=()=>null,config={useConfig:()=>({ready:true,values:{'ui.defaultTab':8}})};
-const View=require(dir+'views/tasks-view.cjs')({React,configView:config,COPY:copy,TABS:[{id:8,en:'All'},{id:5,en:'Done'}],allTables:()=>[],treeWalk:()=>[],treeFlat:()=>[],cx:(...s)=>s.join(' '),injectCss:noop,Icon:noop,PathCrumbs:noop,TagFilter:noop});
+const View=require(dir+'views/tasks-view.cjs')({React,configClient:config,COPY:copy,TABS:[{id:8,en:'All'},{id:5,en:'Done'}],allTables:()=>[],treeWalk:()=>[],treeFlat:()=>[],cx:(...s)=>s.join(' '),injectCss:noop,Icon:noop,PathCrumbs:noop,TagFilter:noop});
 reset();const calls=[];const props={lang:'en',api:{subscribe:()=>noop,call:async(action,args)=>{calls.push({action,args});return {ok:true,result:action==='tasks.list'?{records:[],total:30,pageable:true}:[]};}}};
 const outer=View(props),Body=outer.type;
 const draw=()=>render(Body,outer.props),list=()=>calls.filter(c=>c.action==='tasks.list').at(-1).args;
@@ -66,7 +69,7 @@ outer.props.viewParams={activityDate:'2026-11-09',activityType:'done'};draw();aw
 reset();const tableOuter=View({...props,viewParams:{tableId:'table-a',groupId:'1'}});render(tableOuter.type,tableOuter.props);await flush();assert.equal(list().tableId,'table-a');assert.equal(list().publishFrom,undefined);assert.equal(list().publishTo,undefined);
 for(const lang of ['zh','en']) {
  reset();const changed=[];const p={lang,value:{from:'2026-11-01',to:'2026-11-09'},onChange:v=>changed.push(v)};
- const drawDate=()=>render(dates.DateFilter,p);
+ const drawDate=()=>{cursor=0;return expand(dates.DateFilter(p));};
  const trigger=()=>find(drawDate(),n=>n.props['aria-expanded']!==undefined);
  assert.equal(trigger().props['aria-expanded'],false);assert.ok(!walk(drawDate()).some(n=>n.props.type==='date'));
  trigger().props.onClick();assert.equal(trigger().props['aria-expanded'],true);
@@ -74,20 +77,34 @@ for(const lang of ['zh','en']) {
  day('2026-11-09').props.onClick();assert.equal(changed.length,0);
  day('2026-11-01').props.onClick();assert.equal(changed.at(-1).from,'2026-11-01');assert.equal(changed.at(-1).to,'2026-11-09');assert.equal(changed.at(-1).swapped,true);assert.equal(trigger().props['aria-expanded'],false);
  trigger().props.onClick();day('2026-11-05').props.onClick();day('2026-11-05').props.onClick();assert.equal(changed.at(-1).from,changed.at(-1).to);
- trigger().props.onClick();day('2026-11-08').props.onClick();find(drawDate(),n=>n.type==='button'&&text(n)===(lang==='en'?'From this date':'仅起始日期')).props.onClick();assert.equal(changed.at(-1).to,'');
+ trigger().props.onClick();day('2026-11-08').props.onClick();find(drawDate(),n=>n.type==='button'&&text(n)===(lang==='en'?'Only start':'仅起始日期')).props.onClick();assert.equal(changed.at(-1).to,'');
  trigger().props.onClick();find(drawDate(),n=>n.props['aria-label']===(lang==='en'?'Next month':'下个月')).props.onClick();assert.ok(day('2026-12-01'));
- day('2026-12-01').props.onKeyDown({key:'ArrowLeft',preventDefault(){}});assert.ok(day('2026-11-30'));
- find(drawDate(),n=>n.props['aria-label']===(lang==='en'?'Clear time range':'清除时间范围')).props.onClick();assert.equal(changed.at(-1).from,'');assert.equal(changed.at(-1).to,'');
+ day('2026-12-01').props.onKeyDown({key:'ArrowLeft',preventDefault(){},currentTarget:{getAttribute:()=>'2026-12-01'}});assert.ok(day('2026-11-30'));
+ find(drawDate(),n=>n.props['aria-label']===(lang==='en'?'Clear range':'清除范围')).props.onClick();assert.equal(changed.at(-1).from,'');assert.equal(changed.at(-1).to,'');
 }
 const ch=require(dir+'stats/charts.cjs').makeCharts('test-date');
 for(const C of [ch.DateRangePicker,ch.RangeSwitch]) {
- const html=renderToStaticMarkup(RealReact.createElement(C,{custom:{from:'2026-11-01',to:'2026-11-09'},today:C===ch.RangeSwitch?'2026-11-08':undefined,customHint:'hint',options:C===ch.RangeSwitch?[{key:'7d',label:'7 days'}]:undefined}));
- assert.ok(html.includes('min="2026-11-01"'));assert.ok(html.includes('role="status"'));assert.ok(html.includes(C===ch.RangeSwitch?'max="2026-11-08"':'max="2026-11-09"'));
- assert.equal(html.includes('7 days'),C===ch.RangeSwitch);assert.equal(html.includes('刷新'),C===ch.RangeSwitch);
+ // 自定义范围改由共享日期选择器承载，原生 input 的 min/max 已不存在：断言换成当前契约。
+ const html=renderToStaticMarkup(RealReact.createElement(C,{custom:{from:'2026-11-01',to:'2026-11-09'},today:C===ch.RangeSwitch?'2026-11-08':undefined,customHint:'hint',options:C===ch.RangeSwitch?[{key:'7d',label:'7 days'}]:[],value:'7d',onChange(){}}));
+ assert.ok(html.includes('2026-11-01 — 2026-11-09'));
+ assert.ok(html.includes('role="status"'));
+ assert.ok(html.includes('清除自定义范围'));
+ assert.equal(html.includes('7 days'),C===ch.RangeSwitch);
+ assert.equal(html.includes('刷新'),C===ch.RangeSwitch);
+ // 上限与弹层契约：共享选择器的触发按钮带 aria-haspopup。
+ assert.ok(html.includes('aria-haspopup="dialog"'));
 }
-const fakeCharts=load('stats/charts.cjs').makeCharts('partial');let partialCalls=0,invalidCalls=0;
-const partial=fakeCharts.DateRangePicker({custom:{from:'2026-11-01',to:''},onCustomChange:()=>partialCalls++,onInvalidInput:()=>invalidCalls++});
-find(partial,n=>n.type==='input').props.onChange({target:{value:'',validity:{badInput:true}}});assert.equal(partialCalls,0);assert.equal(invalidCalls,1);
+const fakeCharts=load('stats/charts.cjs').makeCharts('partial');
+let partialCalls=[],clearCalls=0;
+// 共享选择器接管自定义范围后不再有原生 input/onInvalidInput：改为验证「只填一端读作起」「两端提交一次」「清除按钮」。
+const partialTree=()=>{cursor=0;return expand(fakeCharts.DateRangePicker({custom:{from:'2026-11-01',to:''},onCustomChange:v=>partialCalls.push(v),onCustomClear:()=>clearCalls++}));};
+assert.ok(text(partialTree()).includes('2026-11-01 起'),'single endpoint reads as onward');
+find(partialTree(),n=>n.props['aria-expanded']!==undefined).props.onClick();
+find(partialTree(),n=>n.props['data-day']==='2026-11-03').props.onClick();
+find(partialTree(),n=>n.props['data-day']==='2026-11-07').props.onClick();
+assert.deepEqual({...partialCalls.at(-1)},{from:'2026-11-03',to:'2026-11-07'});
+find(partialTree(),n=>n.props['aria-label']==='清除自定义范围').props.onClick();
+assert.equal(clearCalls,1);
 // 优先级/难度区间：草稿提交、自动交换、互斥、紧急派生、刷新保留与导航回显
 globalThis.sessionStorage = (() => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), clear: () => m.clear() }; })();
 const model = require(dir+'views/task-filter-model.cjs');

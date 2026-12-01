@@ -75,7 +75,7 @@ for(const status of ['0','1','2','3'])for(const card of [true,false])for(const d
 const config={useConfig:()=>({ready:true,values:{}})};
 const charts={makeCharts:()=>new Proxy({colors:[],pct:n=>String(n)},{get:(o,k)=>k in o?o[k]:String(k)})};
 const mod={exports:{}};
-runInNewContext(readFileSync('packages/addons/tasks/client/views/stats.cjs','utf8'),{module:mod,require:n=>n==='react'?React:n==='./config.cjs'?config:n==='../item/ranking-name.cjs'?require(dir+'item/ranking-name.cjs'):n==='../item/recent-columns.cjs'?require(dir+'item/recent-columns.cjs'):n==='../stats/list-state.cjs'?require(dir+'stats/list-state.cjs'):n==='../stats/task-link.cjs'?require(dir+'stats/task-link.cjs'):charts});
+runInNewContext(readFileSync('packages/addons/tasks/client/views/stats.cjs','utf8'),{module:mod,require:n=>n==='react'?React:n==='./config.cjs'?config:n==='../../../lib/config-client.cjs'?config:n==='../stats/node-scope-picker.cjs'?(()=>null):n==='../item/ranking-name.cjs'?require(dir+'item/ranking-name.cjs'):n==='../item/recent-columns.cjs'?require(dir+'item/recent-columns.cjs'):n==='../stats/list-state.cjs'?require(dir+'stats/list-state.cjs'):n==='../stats/task-link.cjs'?require(dir+'stats/task-link.cjs'):charts});
 for(const lang of ['zh','en']) {
   reset();let navigation;const props={lang,api:{call:async()=>({result:{totals:{total:5},breakdowns:{priority:[{key:'9',count:4,hidden:false},{key:'0',count:1,hidden:true}],difficulty:[{key:'unset',count:2,hidden:true},{key:'3',count:3}],aging:[{key:'1-7',count:2}]}}})},onNavigate:(...args)=>navigation=args};
   const outer=mod.exports.TasksStatsView(props), Body=outer.type;
@@ -100,7 +100,7 @@ for(const lang of ['zh','en']) {
   cases++;
 }
 const noop=()=>null;
-const View=require(dir+'views/tasks-view.cjs')({React,configView:config,COPY:copy,TABS:[],allTables:()=>[],treeWalk:()=>[],treeFlat:()=>[],cx:(...s)=>s.join(' '),injectCss:noop,Icon:noop,PathCrumbs:noop,TagFilter:noop});
+const View=require(dir+'views/tasks-view.cjs')({React,configClient:config,COPY:copy,TABS:[],allTables:()=>[],treeWalk:()=>[],treeFlat:()=>[],cx:(...s)=>s.join(' '),injectCss:noop,Icon:noop,PathCrumbs:noop,TagFilter:noop});
 reset();const calls=[];const props={lang:'en',viewParams:{difficultyMissing:true},api:{subscribe:()=>noop,call:async(action,args)=>{calls.push({action,args});return {ok:true,result:action==='tasks.list'?{records:[],total:0}:[]};}}};
 const outer=View(props), Body=outer.type;render(Body,outer.props);await flush();
 let list=calls.find(c=>c.action==='tasks.list');assert.deepEqual(list.args.statuses,[]);assert.ok(!('urgent' in list.args),'urgent is no longer sent');assert.equal(list.args.difficultyMissing,true);assert.equal(list.args.filterRestarted,undefined);

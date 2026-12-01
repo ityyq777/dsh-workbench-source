@@ -52,21 +52,24 @@ assert.throws(() => env.call('tasks.update', { id: a.id, title: '越权', claimT
 env.call('tasks.update', { id: a.id, title: '合法改名', claimToken: claimed.claimToken });
 assert.equal(row(a.id).title, '合法改名');
 
-// 4→2：允许，清空接取字段且 priority=0
+// 4→2：允许，priority=0；5.8.0 起只清锁凭据，接取时间与办结人保留
 env.call('tasks.update', { id: a.id, status: 2, difficulty: 2, claimToken: claimed.claimToken });
 const finished = row(a.id);
 assert.equal(finished.status, '2');
 assert.equal(Number(finished.priority), 0);
-assert.equal(finished.owner, null);
-assert.equal(finished.claimed_at, null);
-assert.equal(finished.claim_token, null);
+assert.equal(finished.owner, 'agent:s1', '终态保留 owner 作为办结人');
+assert.equal(finished.claimed_at, Number(claimed.task.claimedAt), '接取时间就是那次 claim 的时间');
+assert.ok(Number(finished.claimed_at) > 0, '终态保留真实接取时间');
+assert.equal(finished.claim_token, null, '终态清空锁凭据');
 
 // 4→1：允许
 const b = create('将被关闭');
 const cb = env.call('tasks.claim', { id: b.id });
 env.call('tasks.update', { id: b.id, status: 1 });
 assert.equal(row(b.id).status, '1');
-assert.equal(row(b.id).owner, null);
+assert.equal(row(b.id).owner, 'local', '关闭后保留办结人');
+assert.ok(Number(row(b.id).claimed_at) > 0, '关闭后保留接取时间');
+assert.equal(row(b.id).claim_token, null);
 assert.ok(cb.claimToken);
 
 // 1/2/3 → 4 拒绝
@@ -116,7 +119,7 @@ env.call('taskTimelines.create', { id: 'tl-restart' });
 env.call('taskTimelines.attach', { taskId: r.id, timelineId: 'tl-restart' });
 const restarted = env.call('tasks.create', { title: '重启后', tableId, source: 2, restartKey: r.id, targetDate: '2026-12-31' });
 assert.equal(row(r.id).status, '3', '旧任务被重启链推进到已重启');
-assert.equal(row(r.id).owner, null);
+assert.equal(row(r.id).owner, 'local', '重启链只清锁凭据，办结人保留');
 assert.equal(restarted.task.status, '0');
 
 // 列表/统计口径
