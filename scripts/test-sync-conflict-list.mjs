@@ -9,7 +9,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openDb } from "../packages/core/lib/db.js";
-import { writeConflict } from "../packages/core/lib/repo.js";
+import { monoNow } from "../packages/core/lib/db.js";
+import { pruneStaleConflicts, writeConflict } from "../packages/core/lib/repo.js";
 import {
   SyncClock,
   SyncEngine,
@@ -69,13 +70,28 @@ try {
   writeConflict(db, "task", "row-a", "push", "server", { id: "row-a", title: "again" }, { id: "row-a", title: "cloud" }, 2000, 1500);
   assert.equal(listConflicts(db).length, 1, "清理之后新的冲突照常记录");
 
+  // 按轮次刷新：只清「本轮没再判过」的行，且只清本轮成功的表
+  {
+    const before = monoNow();
+    writeConflict(db, "task", "round-a", "push", "server", { id: "round-a" }, { id: "round-a" }, 3000, 2500);
+    writeConflict(db, "tag_mapping", "round-b", "push", "server", { id: "round-b" }, { id: "round-b" }, 3000, 2500);
+    // 先前那条 row-a 写在水位之前 → 本轮没再判过，应被清掉；本轮写的两条保留
+    assert.equal(pruneStaleConflicts(db, ["task", "tag_mapping"], before), 1, "只清水位之前、本轮没再判过的旧行");
+    assert.equal(listConflicts(db).length, 2, "本轮判过的两条都还在");
+    assert.equal(pruneStaleConflicts(db, ["task"], monoNow()), 1, "只清理传入表里、水位之前没再判过的旧行");
+    const left = listConflicts(db).map((r) => r.row_id).sort();
+    assert.deepEqual(left, ["round-b"], "未纳入本轮范围（tag_mapping）的留档不被误删");
+    assert.equal(pruneStaleConflicts(db, [], monoNow()), 0, "没有成功表时一条都不清，避免抹掉排障线索");
+    assert.equal(listConflicts(db).length, 1, "只剩未纳入本轮范围的那条，留给后面的重开库校验");
+  }
+
   // 迁移不再一刀切删留档：重开库后记录仍在（由用户显式清理）
   db.close();
   db = openDb(file, "test");
   assert.equal(listConflicts(db).length, 1, "重开库不应悄悄清掉留档");
   db.close();
 
-  console.log("冲突留档语义通过：按实体唯一、自动处置标记、忽略删除、显式清理、重开库不清档");
+  console.log("冲突留档语义通过：按实体唯一、自动处置标记、忽略删除、显式清理、按轮次刷新、重开库不清档");
 } finally {
   try { db.close(); } catch { /* 已关闭 */ }
   rmSync(dir, { recursive: true, force: true });

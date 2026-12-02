@@ -226,6 +226,7 @@ function AccountTab(props) {
       jsx.jsxs("div", { className: "wb-sec", children: [
         jsx.jsx("h3", { children: t("sync_conflicts") + " (" + ((syncStatus && syncStatus.conflicts) || conflicts.length) + ")" }),
         jsx.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
+        jsx.jsx("span", { className: "wb-hint wb-conflict-refreshed", children: syncStatus && syncStatus.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(syncStatus.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
         conflicts.length ? jsx.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: prune, children: t("conflict_prune") }) : null,
       ] }),
       conflicts.length ? conflicts.map(function (c) {

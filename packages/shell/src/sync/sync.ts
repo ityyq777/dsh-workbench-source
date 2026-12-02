@@ -4,7 +4,7 @@ export * from "./sync-types.js";
 export { listConflicts, pruneConflicts, resolveConflict } from "./sync-conflicts.js";
 import type { DatabaseSync } from "node:sqlite";
 import type { SyncRow } from "@wb/sdk";
-import { getSyncStateText, recordDeadLetter, setSyncStateText, tableExists, writeConflict } from "@wb/core";
+import { getSyncStateText, monoNow, pruneStaleConflicts, recordDeadLetter, setSyncStateText, tableExists, writeConflict } from "@wb/core";
 
 export class SyncHttpError extends Error {
   status: number;
@@ -280,6 +280,8 @@ export class SyncEngine {
       last_sync_error: getSyncStateText(this.db, "last_sync_error"),
       failed_tables: failed,
       conflicts: conflicts.n,
+      conflicts_refreshed_at: Number(getSyncStateText(this.db, "conflicts_refreshed_at")) || 0,
+      conflicts_pruned: Number(getSyncStateText(this.db, "conflicts_pruned")) || 0,
       dead_letters: dead.n,
       progress: this.progress,
     };
@@ -312,6 +314,12 @@ export class SyncEngine {
     }
     this.running = true;
     const startedAt = this.clock.now();
+    // 留档刷新的水位：必须在任何一次 writeConflict 之前取，且用与本机写入同源的 monoNow()。
+    // 不能用 clock.now()（带服务端校准偏移），也不能用 Date.now()：monoNow() 为保证单调会在
+    // 同一毫秒内逐次 +1，可能略微超前于挂钟，用挂钟做水位会漏掉这些本该被清掉的旧记录。
+    const conflictPruneBefore = monoNow();
+    // 本轮真正同步成功的表：只清这些表的旧留档，失败的表保留上一条排障线索。
+    const okTables: string[] = [];
     const tables = this.bindings();
     const report: SyncReport = {
       ok: true,
@@ -363,6 +371,7 @@ export class SyncEngine {
           progress.index += 1;
           progress.pushed = report.pushed;
           progress.pulled = report.pulled;
+          okTables.push(name);
           progress.tables.push({ name, mode: "tree", ok: true, pushed: r.pushed, pulled: r.pulled, ms: Date.now() - t0 });
           setProgress({});
         } catch (e) {
@@ -386,6 +395,7 @@ export class SyncEngine {
           progress.index += 1;
           progress.pushed = report.pushed;
           progress.pulled = report.pulled;
+          okTables.push(name);
           progress.tables.push({ name, mode: "row", ok: true, pushed: r.pushed, pulled: r.pulled, ms: Date.now() - t0 });
           setProgress({});
         } catch (e) {
@@ -397,6 +407,13 @@ export class SyncEngine {
           recordDeadLetter(this.db, name, "*", "table", null, msg);
           setProgress({});
         }
+      }
+      // 留档跟着同步轮次走：本轮没再判过的旧记录清掉，面板只反映最近一次同步的结论。
+      // 只在本轮确有成功的表时执行；一张表都没同步成功时不清理，避免把排障线索一并抹掉。
+      if (okTables.length > 0) {
+        const pruned = pruneStaleConflicts(this.db, okTables, conflictPruneBefore);
+        setSyncStateText(this.db, "conflicts_refreshed_at", String(Date.now()));
+        setSyncStateText(this.db, "conflicts_pruned", String(pruned));
       }
       report.ok = report.failed_tables.length === 0;
       if (!report.ok) report.error = "部分表同步失败：" + report.failed_tables.join(", ");

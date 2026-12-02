@@ -56,6 +56,27 @@ export function writeConflict(
 }
 
 /**
+ * 按同步轮次刷新留档：一轮同步结束后，把「这一轮没有重新判过」的旧记录删掉，
+ * 让面板只反映最近一次同步的结论，而不是从上线起只增不删。
+ *
+ * `tables` 只传本轮同步成功的表：失败的表保留上一条留档，避免排障线索被一起抹掉。
+ * `before` 必须是本轮开始时的**本地**毫秒时间（Date.now()），不能用校准后的时钟——
+ * `writeConflict` 里的 `resolved_at` 来自本机 `monoNow()`，两者同一时间基准才能比较。
+ * 返回删除条数。
+ */
+export function pruneStaleConflicts(db: DatabaseSync, tables: string[], before: number): number {
+  const names = tables
+    .map((name) => String(name ?? "").trim())
+    .filter((name) => name.length > 0);
+  if (!names.length) return 0;
+  const holes = names.map(() => "?").join(",");
+  const result = db
+    .prepare(`DELETE FROM conflict_shadow WHERE resolved_at < ? AND table_name IN (${holes})`)
+    .run(Number(before) || 0, ...names);
+  return Number(result.changes ?? 0);
+}
+
+/**
  * 应用一条远端 upsert（pull 路径）：严格行级 LWW。
  *  - 本地 updated_at 更大：保留本地，写 conflict_shadow；
  *  - 相等：payload 相同则幂等，不同则以服务端为准并写 shadow；

@@ -158,6 +158,23 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
   assert.equal(total.n, 1, "冲突表总量应等于涉及的业务行数");
 }
 
+// 用例：留档跟着同步轮次走——本轮没再判过的旧记录，下一轮同步结束时被清掉
+{
+  const db = hostDb();
+  const cloud = createFakeCloud();
+  db.prepare("INSERT INTO note(id,title,updated_at,deleted_at,rev) VALUES('round','同刻行',4000,NULL,1)").run();
+  cloud.put("note", { id: "round", title: "同刻行（云端已删）", updated_at: 4000, deleted_at: 4000, rev: 2 });
+  const engine = engineFor(db, cloud);
+  const countOf = () => db.prepare("SELECT COUNT(*) AS n FROM conflict_shadow WHERE row_id='round'").get().n;
+  await engine.run();
+  assert.equal(countOf(), 1, "第一轮同刻墓碑应记一条留档");
+  assert.ok(engine.status().conflicts_refreshed_at > 0, "刷新时间应写进状态，供面板显示");
+  // 第二轮两侧已经一致，不会再产生 LWW 判定 → 旧留档必须被刷新清掉（以最新一次同步为准）
+  await engine.run();
+  assert.equal(countOf(), 0, "第二轮没有新的判定，旧留档应被清掉，实际仍剩 " + countOf());
+  assert.equal(engine.status().conflicts, 0, "状态条计数同步归零");
+}
+
 // 用例：直接写冲突也按实体覆盖（不依赖唯一索引），避免同一行刷屏
 {
   const db = hostDb();
@@ -189,4 +206,4 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
 }
 
 db.close();
-console.log("当前状态对比通过：双向补齐、同刻墓碑云端胜、推送被抢先改用云端、远端更旧不覆盖本机、软删同步、树表整表覆盖、无变化幂等、冲突按业务实体唯一");
+console.log("当前状态对比通过：双向补齐、同刻墓碑云端胜、推送被抢先改用云端、远端更旧不覆盖本机、软删同步、树表整表覆盖、无变化幂等、冲突按业务实体唯一、留档随轮次刷新");
