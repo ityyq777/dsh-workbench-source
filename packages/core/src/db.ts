@@ -125,6 +125,19 @@ function migrateLocalDb(db: DatabaseSync, version: string): void {
     db.exec("DROP TABLE IF EXISTS host_event_subscription");
     // 变更日志已整体下线：同步按当前状态对比，业务插件也不再写它。老库残留的表直接删掉。
     db.exec("DROP TABLE IF EXISTS sync_change_log");
+    // 冲突按业务实体唯一：老库里同一 (table_name,row_id) 可能攒了成百上千条，
+    // 先去重（保留最新一条），再建唯一索引，之后再写入都走 upsert。
+    // 顺带清掉「时间戳相同、只是列集合不同」的伪冲突：新的推送规则按本次推送覆盖，
+    // 这类记录不再是冲突（曾一次攒下 9,545 条）。
+    db.exec(
+      "DELETE FROM conflict_shadow WHERE local_updated_at IS NOT NULL " +
+        "AND server_updated_at IS NOT NULL AND local_updated_at = server_updated_at",
+    );
+    db.exec(
+      "DELETE FROM conflict_shadow WHERE id NOT IN " +
+        "(SELECT MAX(id) FROM conflict_shadow GROUP BY table_name, row_id)",
+    );
+    db.exec("CREATE UNIQUE INDEX IF NOT EXISTS ux_conflict_entity ON conflict_shadow(table_name, row_id)");
     // 同步换成「当前状态对比」：每表游标 / 版本 / 云端代次键都不再有读取方，
     // 老库残留只会让人误以为还有待推送队列，一并清掉。
     db.exec(

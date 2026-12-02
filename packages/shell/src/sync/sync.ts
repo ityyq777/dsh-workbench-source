@@ -488,12 +488,15 @@ export class SyncEngine {
         if (!wanted.has(id)) continue;
         const local = this.localRow(table, id);
         const serverTs = Number(row.updated_at) || 0;
+        const applied = this.applyRemoteRow(table, binding, row, serverTs);
+        if (applied) pulled += 1;
+        else repaired += 1;
+        // 同刻时间戳的冲突在落地之后再记：落地过程自己也会记一条（kind=pull-equal），
+        // 由这里覆盖成更明确的语义，并且冲突表按业务实体唯一，最终只留一行。
         if (local && ties.includes(id)) {
           writeConflict(this.db, table, id, "pull", "server", local, row as Record<string, unknown>, serverTs,
             Number(local.updated_at) || 0);
         }
-        if (this.applyRemoteRow(table, binding, row, serverTs)) pulled += 1;
-        else repaired += 1;
       }
     }
 

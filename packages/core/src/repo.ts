@@ -36,20 +36,23 @@ export function writeConflict(
   serverUpdatedAt: number | null,
   localUpdatedAt: number | null,
 ): void {
+  // 冲突按业务实体唯一：同一个 (table_name,row_id) 只保留一行，后来的覆盖先前那条。
+  // 否则同一行每轮各写一条，冲突列表会被同一个业务实体刷屏（曾出现 882 个实体攒出 1.2 万行）。
+  // 先 UPDATE 再按需 INSERT：不依赖唯一索引也能收敛（老库的索引由 migrateLocalDb 补建）。
+  const localPayload = local ? JSON.stringify(local) : null;
+  const serverPayload = server ? JSON.stringify(server) : null;
+  const resolvedAt = monoNow();
+  const updated = db
+    .prepare(
+      "UPDATE conflict_shadow SET kind=?, resolution=?, local_payload=?, server_payload=?, " +
+        "server_updated_at=?, local_updated_at=?, resolved_at=? WHERE table_name=? AND row_id=?",
+    )
+    .run(kind, resolution, localPayload, serverPayload, serverUpdatedAt, localUpdatedAt, resolvedAt, tableName, rowId);
+  if (Number(updated.changes ?? 0) > 0) return;
   db.prepare(
     "INSERT INTO conflict_shadow(table_name,row_id,kind,resolution,local_payload,server_payload,server_updated_at,local_updated_at,resolved_at) " +
       "VALUES(?,?,?,?,?,?,?,?,?)",
-  ).run(
-    tableName,
-    rowId,
-    kind,
-    resolution,
-    local ? JSON.stringify(local) : null,
-    server ? JSON.stringify(server) : null,
-    serverUpdatedAt,
-    localUpdatedAt,
-    monoNow(),
-  );
+  ).run(tableName, rowId, kind, resolution, localPayload, serverPayload, serverUpdatedAt, localUpdatedAt, resolvedAt);
 }
 
 /**

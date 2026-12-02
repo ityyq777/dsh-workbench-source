@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { SCHEMA_SQL } from "../packages/core/lib/schema.js";
 import { SyncEngine, SyncClock } from "../packages/shell/lib/sync/sync.js";
+import { writeConflict } from "../packages/core/lib/repo.js";
 import { createFakeCloud } from "./sync-fake-cloud.mjs";
 
 function hostDb() {
@@ -138,5 +139,34 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
   assert.equal(cloud.count("node"), 3, "覆盖不应改变行数");
 }
 
+// 用例：同一个业务行反复出现冲突时，conflict_shadow 只保留一条（按实体唯一）
+{
+  const db = hostDb();
+  const cloud = createFakeCloud();
+  db.prepare("INSERT INTO note(id,title,updated_at,deleted_at,rev) VALUES('tie','同刻行',4000,NULL,1)").run();
+  cloud.put("note", { id: "tie", title: "同刻行（云端已删）", updated_at: 4000, deleted_at: 4000, rev: 2 });
+  const engine = engineFor(db, cloud);
+  for (let round = 0; round < 3; round += 1) {
+    // 每轮都把本地恢复成「未删、同刻」，让同一业务行反复产生一次 LWW 决策
+    db.prepare("UPDATE note SET deleted_at=NULL,updated_at=4000,rev=rev+1 WHERE id='tie'").run();
+    await engine.run();
+  }
+  const rows = db.prepare("SELECT COUNT(*) AS n FROM conflict_shadow WHERE table_name='note' AND row_id='tie'").get();
+  assert.equal(rows.n, 1, "同一个业务行只应留一条冲突记录，实际 " + rows.n);
+  const total = db.prepare("SELECT COUNT(*) AS n FROM conflict_shadow").get();
+  assert.equal(total.n, 1, "冲突表总量应等于涉及的业务行数");
+}
+
+// 用例：直接写冲突也按实体覆盖（不依赖唯一索引），避免同一行刷屏
+{
+  const db = hostDb();
+  for (let i = 0; i < 5; i += 1) {
+    writeConflict(db, "note", "same", "push", "server", { id: "same", title: "本机" + i }, { id: "same", title: "云端" }, 2000 + i, 1000 + i);
+  }
+  const rows = db.prepare("SELECT * FROM conflict_shadow WHERE table_name='note' AND row_id='same'").all();
+  assert.equal(rows.length, 1, "同一业务行多次写冲突应只留一条，实际 " + rows.length);
+  assert.equal(JSON.parse(rows[0].server_updated_at ? String(rows[0].local_payload) : "{}").title, "本机4", "应保留最后一次的内容");
+}
+
 db.close();
-console.log("当前状态对比通过：双向补齐、同刻墓碑云端胜、推送被抢先改用云端、软删同步、树表整表覆盖、无变化幂等");
+console.log("当前状态对比通过：双向补齐、同刻墓碑云端胜、推送被抢先改用云端、软删同步、树表整表覆盖、无变化幂等、冲突按业务实体唯一");
