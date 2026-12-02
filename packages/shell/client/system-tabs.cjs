@@ -21,7 +21,8 @@ function ConflictRow(props) {
   var c = props.conflict || {};
   var t = props.t;
   var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
-  var openState = react.useState(props.defaultOpen === true); var open = openState[0]; var setOpen = openState[1];
+  // 默认展开：冲突页要的就是「一眼看到差在哪」，收起态只在用户主动收起或 defaultOpen:false 时生效。
+  var openState = react.useState(props.defaultOpen !== false); var open = openState[0]; var setOpen = openState[1];
   var allState = react.useState(false); var showAll = allState[0]; var setShowAll = allState[1];
   var fields = showAll ? diff.fields : diff.changed;
   var summary = diff.changed.length

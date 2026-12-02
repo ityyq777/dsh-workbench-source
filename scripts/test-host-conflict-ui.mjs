@@ -132,9 +132,18 @@ const conflict = {
   server_updated_at: 1796177000000,
 };
 
-// 收起态：只给汇总，不铺表格，但三个按钮必须在
+// 默认展开：不传 defaultOpen 时就该直接铺开对照表（用户要求「差异表格默认展开」）
 {
-  const { tree } = render(null, { conflict, t, lang: "zh", onResolve: () => {} }, false);
+  const { tree } = render(null, { conflict, t, lang: "zh", onResolve: () => {} });
+  const toggle = byClass(tree, "wb-conflict-toggle")[0];
+  assert.equal(toggle.props["aria-expanded"], "true", "默认应展开");
+  assert.ok(byClass(tree, "wb-conflict-diff")[0], "默认展开后要有对照表");
+  assert.ok(texts(tree).join(" ").includes("云端标题"), "默认展开时两侧值直接可见");
+}
+
+// 显式 defaultOpen:false 才收起：只给汇总，不铺表格，但三个按钮必须在
+{
+  const { tree } = render(null, { conflict, t, lang: "zh", onResolve: () => {}, defaultOpen: false });
   const all = texts(tree).join(" ");
   assert.match(all, /差异 3 处（其余 2 个字段一致）/, "按钮上直接报差异条数");
   assert.match(all, /本机推送被拒/);
@@ -146,7 +155,7 @@ const conflict = {
   assert.equal(toggle.props["aria-expanded"], "false");
 }
 
-// 展开态：两侧值都要出现，字段标签用中文，缺失值显示破折号
+// 展开态（显式）：两侧值都要出现，字段标签用中文，缺失值显示破折号
 {
   const { tree } = render(null, { conflict, t, lang: "zh", onResolve: () => {} }, true);
   const all = texts(tree).join(" ");

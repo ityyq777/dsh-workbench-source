@@ -61,7 +61,7 @@ const page = (themeName) => {
   const tokens = Object.entries(themeName === "dark" ? DARK : LIGHT).map(([k, v]) => `${k}:${v}`).join(";");
   // 第一条收起、第二条展开：一张截图同时看到两种形态。
   const body = CONFLICTS.map((conflict) =>
-    renderToString(React.createElement(ConflictRow, { conflict, t, lang: "zh", onResolve: () => {}, defaultOpen: conflict.id === 2 }, conflict.id)),
+    renderToString(React.createElement(ConflictRow, { conflict, t, lang: "zh", onResolve: () => {}, defaultOpen: conflict.id !== 3 }, conflict.id)),
   ).join("");
   return `<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>冲突面板预览</title>
 <style>:root{${tokens}}${theme}

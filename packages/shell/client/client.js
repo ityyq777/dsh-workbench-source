@@ -13352,7 +13352,7 @@ var require_system_tabs = __commonJS({
         var c = props.conflict || {};
         var t = props.t;
         var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
-        var openState = react2.useState(props.defaultOpen === true);
+        var openState = react2.useState(props.defaultOpen !== false);
         var open = openState[0];
         var setOpen = openState[1];
         var allState = react2.useState(false);
