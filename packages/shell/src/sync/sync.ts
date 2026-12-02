@@ -222,15 +222,28 @@ export class SyncEngine {
   }
 
   private applyRemoteRow(table: string, binding: SyncTableBinding, row: SyncRow, serverTs: number): boolean {
-    return applyIncoming(this.db, binding.table, row, serverTs, tomb => this.enqueueRepair(table, tomb));
+    try {
+      return applyIncoming(this.db, binding.table, row, serverTs, tomb => this.enqueueRepair(table, tomb));
+    } catch (e) {
+      // 单行落库失败（缺列、约束冲突一类脏数据）不能拖垮整张表：记死信跳过，
+      // 其余行照常同步，坏行留待人工处理。
+      const message = String((e && (e as Error).message) || e);
+      recordDeadLetter(this.db, table, String(row.id ?? "*"), "pull", JSON.stringify(row), message);
+      return false;
+    }
   }
 
   /** 把本地 change log 中的条目补成完整行 payload；旧数据 delete payload=null 时从当前行/墓碑补齐。 */
   private changePayload(table: string, rowId: string, updatedAt: number, payload: string | null): Record<string, unknown> {
     const parsed = parseObject(payload);
-    if (parsed && parsed.id !== undefined) return parsed;
     const row = this.localRow(table, rowId);
-    if (row) return row as unknown as Record<string, unknown>;
+    if (row) {
+      // 旧日志里的 payload 可能只有部分列（历史上写成过残缺快照），直接推上去会让云端
+      // 存成缺列行、回传时撞 NOT NULL。这里用本机整行打底，日志里的值覆盖其上。
+      const base = row as unknown as Record<string, unknown>;
+      return parsed && parsed.id !== undefined ? { ...base, ...parsed } : base;
+    }
+    if (parsed && parsed.id !== undefined) return parsed;
     return { id: rowId, updated_at: updatedAt, deleted_at: updatedAt, rev: 0 };
   }
 

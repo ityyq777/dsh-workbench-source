@@ -8,12 +8,27 @@ export function incomingTransaction<T>(db: DatabaseSync, fn: () => T): T {
   try { const result = fn(); db.exec("RELEASE sync_incoming"); return result; }
   catch (error) { db.exec("ROLLBACK TO sync_incoming; RELEASE sync_incoming"); throw error; }
 }
+/**
+ * 远端行缺列时用本机同 id 行补齐。
+ * 旧版本推送过「只含 id 与少数字段」的变更日志 payload，云端照存，回传时整行替换就会
+ * 撞上 NOT NULL 列缺失，导致整张表每轮同步都失败（tag_mapping 就是因为 9 条缺
+ * created_at 的记录被卡死）。补齐只补远端没给的列，远端给了的值一律优先。
+ */
+function fillMissingFromLocal(remote: SyncRow, local: SyncRow): SyncRow {
+  const missing = Object.keys(local).filter((column) => remote[column] === undefined);
+  if (!missing.length) return remote;
+  const merged: SyncRow = { ...remote };
+  for (const column of missing) merged[column] = local[column];
+  return merged;
+}
+
 export function applyIncoming(db: DatabaseSync, table: DomainSyncTable, input: SyncRow, serverTs: number,
   repair?: (row: SyncRow) => void, force = false): boolean {
   return incomingTransaction(db, () => {
     const local = db.prepare("SELECT * FROM " + table.name + " WHERE id=?").get(String(input.id)) as SyncRow | undefined;
     const context = { db, row: input, local: local ?? null };
-    const row = table.normalizeIncoming?.(context) ?? input;
+    const normalized = table.normalizeIncoming?.(context) ?? input;
+    const row = local ? fillMissingFromLocal(normalized, local) : normalized;
     if (row.id !== input.id) throw new Error("SYNC_ROW_ID_CHANGED");
     const keys = table.uniqueKeys;
     if (keys?.length && (table.uniquePolicy ?? "lww-tombstone") === "lww-tombstone" && row.deleted_at === null) {
