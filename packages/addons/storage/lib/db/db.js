@@ -38,18 +38,6 @@ export function tx(db, fn) {
     throw error;
   }
 }
-export function logChange(db, table, id, op, origin, ts) {
-  if (origin === "sync") return;
-  const row = db.prepare("SELECT * FROM " + table + " WHERE id=?").get(id);
-  db.prepare("INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)").run(
-    table,
-    id,
-    op,
-    JSON.stringify(row),
-    origin || "ui",
-    ts,
-  );
-}
 export function tagsOn(api) {
   const has =
     typeof api.hasDomain === "function"

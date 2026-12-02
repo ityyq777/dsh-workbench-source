@@ -6,7 +6,7 @@
  * 返回回执与失败原因，不参与抢锁决策。
  */
 import { randomUUID } from "node:crypto";
-import { now, idOf, logChange } from "../../db/db.js";
+import { now, idOf } from "../../db/db.js";
 import { ownershipError } from "../model/task-ownership-path.js";
 import { getTask, outOne, emitChange } from "../model/task-model.js";
 
@@ -83,7 +83,6 @@ export function claimTask(db, args, origin, api) {
 }
 
 function writeClaimChange(db, row, origin, api, ts, kind) {
-  logChange(db, "task", row.id, "update", row, origin, ts);
   emitChange(api, row.id, kind || "tasks-changed");
 }
 
@@ -141,7 +140,6 @@ export function claimBatch(db, args, origin, api) {
       const row = Object.assign({}, cur, {
         status: STATUS_CLAIMED, owner: owner, claimed_at: ts, claim_token: token, updated_at: ts, rev: Number(cur.rev) + 1,
       });
-      logChange(db, "task", row.id, "update", row, origin, ts);
       claimed.push({ id: id, task: outOne(db, row), previousStatus: STATUS_OPEN });
     }
     // 整批只发一次变更事件；事件在事务提交后由 taskTransaction 统一发出。

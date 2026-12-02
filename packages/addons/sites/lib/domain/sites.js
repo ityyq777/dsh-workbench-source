@@ -5,22 +5,7 @@
  * 跨 addon 不互相调用 action，因此标签查询在这里直接读同一张本地表。
  */
 
-import {
-  now,
-  newId,
-  idOf,
-  tx,
-  logChange,
-  formatTime,
-  parseLinks,
-  encodeLinks,
-  rowSite,
-  nodeById,
-  subtreeRows,
-  hasTagDomain,
-  SITE_TABLE,
-  NODE_MAPPING_TABLE,
-} from "../db/db.js";
+import { now, newId, idOf, tx, formatTime, parseLinks, encodeLinks, rowSite, nodeById, subtreeRows, hasTagDomain, SITE_TABLE, NODE_MAPPING_TABLE } from "../db/db.js";
 import { statsReport, renderStats } from "../stats/stats.js";
 import { unbindSite } from "../infra/vault-link.js";
 import { configValues } from "../infra/config.js";
@@ -279,7 +264,6 @@ function createSite(db, args, origin, api, tagsAvailable) {
     db.prepare(
       "INSERT INTO " + SITE_TABLE + "(id,site_name,description,bindable,site_link,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?,?,?)",
     ).run(id, row.site_name, row.description, row.bindable, row.site_link, ts, ts, null, 1);
-    logChange(db, SITE_TABLE, id, "create", row, origin, ts);
     replaceDirMappings(db, id, nodes, ts, origin);
     replaceTagMappings(db, id, tags, ts, origin, tagsAvailable);
   });
@@ -309,14 +293,6 @@ function updateSite(db, args, origin, api, tagsAvailable) {
     db.prepare(
       "UPDATE " + SITE_TABLE + " SET site_name=?, description=?, bindable=?, site_link=?, updated_at=?, rev=rev+1 WHERE id=?",
     ).run(siteName, description, bindable, encodeLinks(links), ts, id);
-    logChange(db, SITE_TABLE, id, "upsert", Object.assign({}, existing, {
-      site_name: siteName,
-      description: description,
-      bindable: bindable,
-      site_link: encodeLinks(links),
-      updated_at: ts,
-      rev: Number(existing.rev) + 1,
-    }), origin, ts);
     if (nodes) replaceDirMappings(db, id, nodes, ts, origin);
     if (tags) replaceTagMappings(db, id, tags, ts, origin, tagsAvailable);
   });
@@ -334,13 +310,11 @@ async function deleteSite(db, args, origin, api) {
   let removedTagMappings = 0;
   tx(db, function () {
     db.prepare("UPDATE " + SITE_TABLE + " SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, id);
-    logChange(db, SITE_TABLE, id, "delete", null, origin, ts);
     const dirs = db.prepare(
       "SELECT * FROM " + NODE_MAPPING_TABLE + " WHERE site_id=? AND deleted_at IS NULL",
     ).all(id);
     for (const m of dirs) {
       db.prepare("UPDATE " + NODE_MAPPING_TABLE + " SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, String(m.id));
-      logChange(db, NODE_MAPPING_TABLE, String(m.id), "delete", null, origin, ts);
       removedNodeMappings++;
     }
     if (hasTagDomain(db)) {
@@ -349,7 +323,6 @@ async function deleteSite(db, args, origin, api) {
       ).all(id);
       for (const m of tags) {
         db.prepare("UPDATE tag_mapping SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, String(m.id));
-        logChange(db, "tag_mapping", String(m.id), "delete", null, origin, ts);
         removedTagMappings++;
       }
     }

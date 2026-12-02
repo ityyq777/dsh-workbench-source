@@ -6,7 +6,7 @@
  * 所有行（含软删）都会导出，保证删除标记也能随备份恢复。
  */
 
-import { logChange, tableExists, tx } from "../db/db.js";
+import { tableExists, tx } from "../db/db.js";
 import { LEGACY_TYPE_TAGS, addTaskTagByName, tagsAvailable } from "../tagging/tagging.js";
 
 const SCHEMA_VERSION = 6;
@@ -244,7 +244,6 @@ export function importTasksData(api, raw, options) {
         db.prepare("UPDATE task SET timeline_key=?,updated_at=?,rev=? WHERE id=?").run(key, updated, rev, id);
         if (!taskChange) {
           const stored = { ...projected, updated_at: updated, rev };
-          logChange(db, "task", id, stored.deleted_at == null ? "upsert" : "delete", stored, "import", updated);
         }
       }
       for (const record of plan.migrationRecords) {
@@ -257,7 +256,6 @@ export function importTasksData(api, raw, options) {
         if (local && columns.every(c => local[c] === stored[c])) {
           counts[table].imported--; counts[table].skipped++; imported--; skipped++; continue;
         }
-        logChange(db, table, row.id, stored.deleted_at == null ? "upsert" : "delete", stored, "import", stored.updated_at);
         if (table === "task") {
           const legacyName = LEGACY_TYPE_TAGS[String(original.type)];
           if (legacyName && tagsAvailable(db, api)) addTaskTagByName(db, row.id, legacyName, row.updated_at, "import");

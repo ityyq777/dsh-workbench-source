@@ -8,13 +8,7 @@
  * 旧备份里的 configSchemes 键会被忽略，不影响恢复；本模块不再导出它。
  */
 
-import {
-  NODE_MAPPING_TABLE,
-  NODE_TABLE,
-  SITE_TABLE,
-  logChange,
-  tableExists,
-} from "../db/db.js";
+import { NODE_MAPPING_TABLE, NODE_TABLE, SITE_TABLE, tableExists } from "../db/db.js";
 import { TAG_SOURCE, TAG_SOURCE_OWNER, TAG_SOURCE_TITLE, ensureTagSource, tagSourceReady, tagSourceError } from "../tagging/source.js";
 
 const SCHEMA_VERSION = 2;
@@ -195,7 +189,6 @@ export function importSitesData(api, raw, options) {
     const result = stmt.run(...values, force);
     if (result.changes > 0) {
       imported += 1;
-      logChange(db, table, values[0], "upsert", row, "import", values[tsIndex]);
     } else {
       skipped += 1;
     }

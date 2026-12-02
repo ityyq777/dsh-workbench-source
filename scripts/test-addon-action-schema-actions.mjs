@@ -7,11 +7,8 @@ import { setup as setupTags } from '../packages/addons/tags/lib/index.js';
 import { setup as setupSites } from '../packages/addons/sites/lib/index.js';
 import { setup as setupStorage } from '../packages/addons/storage/lib/index.js';
 
-const SYNC_DDL = 'CREATE TABLE IF NOT EXISTS sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)';
-
 function boot(setup, version) {
   const db = new DatabaseSync(':memory:');
-  db.exec(SYNC_DDL);
   const actions = new Map();
   const api = {
     db,

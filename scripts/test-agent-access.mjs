@@ -43,7 +43,7 @@ let env, db;
 try {
   env = boot();
   db = new DatabaseSync(join(home, 'workbench.db'));
-  const count = () => db.prepare('SELECT COUNT(*) AS n FROM sync_change_log').get().n;
+  const assertNoChangeLog = () => assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n, 0, '变更日志表已下线');
   const set = (origins, target = action, origin = 'ui') => env.call(setter, { action: target, origins }, origin);
   const entries = async (name, origin) => (await env.call(name, {}, origin)).actions;
   const find = (list, name) => list.find(x => x.name === name);
@@ -75,9 +75,8 @@ try {
   assert.deepEqual(find(await entries('contacts.actionSchema', 'ui'), contact).origins, ['ui']);
 
   // 3) 收窄 tags.create：只给界面，agent 从此在发现与调用两条路上都看不到它；权限改动不写同步。
-  const initial = count();
   await set(['ui'], action);
-  assert.equal(count(), initial);
+  assertNoChangeLog();
   assert.deepEqual(find(await entries('tags.actionSchema', 'ui'), action).origins, ['ui']);
   for (const list of ['tags.actionSchema', 'actions.list']) assert(!(await env.call(list)).includes(action));
   await assert.rejects(env.call('actions.help', { action }));
@@ -90,7 +89,7 @@ try {
   await assert.rejects(set(['ui', 'agent'], action, 'agent'));
   await assert.rejects(set(['ui', 'agent'], setter));
   await assert.rejects(set([], action));
-  assert.equal(count(), initial);
+  assertNoChangeLog();
 
   // 5) 界面自身不受影响；被拦的调用留下审计。
   await env.call(action, { name: '界面可创建' }, 'ui');
@@ -101,9 +100,8 @@ try {
   // 6) 覆盖存在本机 meta：重启后仍生效。
   env.close(); env = boot();
   assert.ok(isDenied(await denied(env.call(action, { name: '跨重启仍关闭' }))));
-  const beforeRestore = count();
   await set(['ui', 'plugin', 'agent'], action);
-  assert.equal(count(), beforeRestore);
+  assertNoChangeLog();
   await env.call(action, { name: '恢复后可创建' });
   // 7) 跨插件后台调用：保险箱的后台动作必须对 plugin 开放（邮件同步取凭据走的就是这条路径）。
   const leaseEntry = find(await entries('vault.actionSchema', 'ui'), 'vault.lease');

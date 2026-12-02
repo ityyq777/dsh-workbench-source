@@ -18,8 +18,7 @@ const task=(id,key=null,extra={})=>({id,title:'Task '+id,timeline_key:key,...sta
 const link=(id,timeline_id,extra={})=>({id,task_id:id,timeline_id,...stamp,...extra});
 const put=(a,body,policy='newest')=>importTasksData(a,JSON.stringify(body),{policy});
 const base={schemaVersion:2,tasks:[task('t','e'),task('dead','old',{deleted_at:25})],taskNodes:[],taskDeps:[],taskTimelines:[entity('e'),entity('old',{deleted_at:25})],taskTimelineLinks:[link('t','e'),link('dead','old',{deleted_at:25})],timelineMigrationRecords:[{k:'task_timeline_migration:hash',v:'{"migrationVersion":1}'}]};
-const logCount=a=>a.db.prepare('SELECT count(*) n FROM sync_change_log').get().n;
-const snapshot=a=>JSON.stringify({data:exportTasksData(a),logs:a.db.prepare('SELECT * FROM sync_change_log').all()});
+const snapshot=a=>JSON.stringify(exportTasksData(a));
 try {
  const a=api(); assert.equal(put(a,base).ok,true); const exported=exportTasksData(a);
  const b=api();assert.equal(put(b,exported).ok,true);assert.deepEqual(exportTasksData(b),exported);
@@ -28,18 +27,20 @@ try {
  const migrated=put(legacy,v1);assert.equal(migrated.ok,true);assert.equal(migrated.timelineCandidates.length,2);assert.equal(exportTasksData(legacy).taskTimelines.length,0);assert.equal(exportTasksData(legacy).taskTimelineLinks.length,0);assert.equal(legacy.db.prepare('SELECT timeline_key FROM task WHERE id=?').get('empty').timeline_key,'');
  const before=snapshot(a);assert.equal(put(a,{...base,taskTimelineLinks:[link('t','absent',{updated_at:99})]}).ok,false);assert.equal(snapshot(a),before);
  assert.equal(put(a,{...base,taskTimelineLinks:[{...link('t','e'),id:'random'}]}).ok,false);assert.equal(snapshot(a),before);
- a.db.exec("CREATE TRIGGER fail_import BEFORE INSERT ON sync_change_log WHEN NEW.table_name='task_timeline_link' BEGIN SELECT RAISE(ABORT,'injected'); END");
+ a.db.exec("CREATE TRIGGER fail_import BEFORE UPDATE ON task_timeline_link WHEN NEW.id='t' AND NEW.updated_at=80 BEGIN SELECT RAISE(ABORT,'injected'); END");
  const update={...base,taskTimelines:[entity('e',{title:'changed',updated_at:80})],taskTimelineLinks:[link('t','e',{updated_at:80})]};
  assert.equal(put(a,update).rolledBack,true);assert.equal(snapshot(a),before);a.db.exec('DROP TRIGGER fail_import');
  // A newer local task may be skipped while its imported membership still changes.
  const projection=api();assert.equal(put(projection,{schemaVersion:1,tasks:[task('p',null,{updated_at:100,rev:7})],taskNodes:[]}).ok,true);
  const membership={schemaVersion:2,tasks:[task('p',null)],taskNodes:[],taskDeps:[],taskTimelines:[entity('pe',{updated_at:80})],taskTimelineLinks:[link('p','pe',{updated_at:90})]};
- const projectionLogs=logCount(projection);assert.equal(put(projection,membership).ok,true);
+ assert.equal(put(projection,membership).ok,true);
  let projected=projection.db.prepare('SELECT * FROM task WHERE id=?').get('p');assert.equal(projected.timeline_key,'pe');assert.equal(projected.updated_at,101);assert.equal(projected.rev,8);
- assert.equal(logCount(projection),projectionLogs+3);assert.deepEqual(JSON.parse(projection.db.prepare("SELECT payload FROM sync_change_log WHERE table_name='task' ORDER BY seq DESC LIMIT 1").get().payload),{...projected});
+ assert.equal(projection.db.prepare("SELECT COUNT(*) AS n FROM task_timeline_link WHERE task_id='p'").get().n,1,'导入后成员关系已写入 task_timeline_link');
+ assert.equal(projection.db.prepare("SELECT COUNT(*) AS n FROM task_timeline WHERE id='pe'").get().n,1,'导入后时间线实体已写入');
+ assert.equal(projection.db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n,0,'变更日志表已下线');
  for(const policy of ['newest','overwrite','overwrite']) {const stable=snapshot(projection);assert.equal(put(projection,membership,policy).ok,true);assert.equal(snapshot(projection),stable);}
  const entityDelete={schemaVersion:2,tasks:[],taskNodes:[],taskDeps:[],taskTimelines:[entity('pe',{updated_at:200,deleted_at:200})],taskTimelineLinks:[]};
- const preDelete=snapshot(projection);projection.db.exec("CREATE TRIGGER fail_projection BEFORE INSERT ON sync_change_log WHEN NEW.table_name='task' BEGIN SELECT RAISE(ABORT,'projection log failed'); END");
+ const preDelete=snapshot(projection);projection.db.exec("CREATE TRIGGER fail_projection BEFORE UPDATE ON task WHEN NEW.id='p' AND NEW.timeline_key IS NULL BEGIN SELECT RAISE(ABORT,'projection rollback'); END");
  assert.equal(put(projection,entityDelete).rolledBack,true);assert.equal(snapshot(projection),preDelete);projection.db.exec('DROP TRIGGER fail_projection');
  assert.equal(put(projection,entityDelete).ok,true);projected=projection.db.prepare('SELECT * FROM task WHERE id=?').get('p');assert.equal(projected.timeline_key,null);assert.equal(projected.updated_at,201);assert.equal(projected.rev,9);
  const stableDelete=snapshot(projection);assert.equal(put(projection,entityDelete).ok,true);assert.equal(snapshot(projection),stableDelete);
@@ -54,7 +55,7 @@ try {
  assert.equal(sync.db.prepare('SELECT * FROM task WHERE id=?').get('later'),undefined);
  incoming('task_timeline',entity('future'));const seed=api();put(seed,{schemaVersion:1,tasks:[task('later','unknown')],taskNodes:[]});
  incoming('task',exportTasksData(seed).tasks[0]);assert.equal(activeTimeline(sync.db,'later').id,'future');
- assert.equal(sync.db.prepare('SELECT timeline_key FROM task WHERE id=?').get('later').timeline_key,'future');assert.equal(logCount(sync),0);
+ assert.equal(sync.db.prepare('SELECT timeline_key FROM task WHERE id=?').get('later').timeline_key,'future');assert.equal(sync.db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n,0,'变更日志表已下线');
  assert.equal(JSON.parse(sync.db.prepare('SELECT v FROM meta WHERE k LIKE ?').get('task_timeline_migration:sync-candidate:%').v).timelineKey,'unknown');
  const candidateCount=()=>sync.db.prepare('SELECT count(*) n FROM meta WHERE k LIKE ?').get('task_timeline_migration:sync-candidate:%').n;
  const beforeOmitted=candidateCount(),omitted={...sync.db.prepare('SELECT * FROM task WHERE id=?').get('later'),updated_at:30};delete omitted.timeline_key;

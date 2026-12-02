@@ -1,7 +1,7 @@
 /**
  * 宿主「数据」「配置」两页的自测：不启动 DSH，直接以原生插件形态加载宿主，
  * 走真实 UI 入口 POST /workbench/api/domains/wb-shell/actions/<action>。
- * 覆盖：13 张平台表（含事件队列三张与自动化三张）、白名单拦截、分页与关键字、配置读写与恢复默认。
+ * 覆盖：12 张平台表（含事件队列三张与自动化三张；变更日志表已下线）、白名单拦截、分页与关键字、配置读写与恢复默认。
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -58,12 +58,11 @@ try {
   if (!probe.payload || !probe.payload.result) {
     throw new Error("wb.dataTables 未返回 result，HTTP " + probe.status + "：" + JSON.stringify(probe.payload));
   }
-  // 1. 表清单：13 张平台表（含事件队列三张、自动化三张），带列信息
+  // 1. 表清单：12 张平台表（含事件队列三张、自动化三张；sync_change_log 已下线），带列信息
   const tables = (await uiCall("wb.dataTables", {})).payload.result.tables;
   const names = tables.map((t) => t.name);
   for (const name of [
     "meta",
-    "sync_change_log",
     "conflict_shadow",
     "sync_dead_letter",
     "sync_state",
@@ -79,6 +78,7 @@ try {
     assert(names.includes(name), "缺少平台表 " + name + "（实际 " + names.join(",") + "）");
   }
   assert(!names.includes("task"), "业务表不应出现在宿主数据页");
+  assert(!names.includes("sync_change_log"), "变更日志表应已下线");
   const meta = tables.find((t) => t.name === "meta");
   assert(Array.isArray(meta.columns) && meta.columns.length > 0 && meta.columns.some((c) => c.name === "k"), "meta 应有列信息");
   // 列元信息：中文名与 kind 要下发（字段页签按它渲染），平台表声明了中文名

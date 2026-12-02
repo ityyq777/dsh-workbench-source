@@ -11,7 +11,7 @@
 //    空值、格式非法、年份超出 2000..今年+1 的行跳过并逐条报告原因。
 // 3. --apply 前先复制数据库快照（含 WAL checkpoint）并记录 sha256，便于回滚。
 // 4. 不改 schema：来源标记写一条 audit_log（actor=script:publish-date-fallback，action=tasks.claimed_at_backfill）。
-// 5. 不写 sync_change_log：这是历史数据的批量回填，不应伪装成一次真实变更往各端推送。
+// 5. 不写本地变更日志（该表已下线）：这是历史数据的批量回填，不应伪装成一次真实变更往各端推送。
 //
 // 用法：
 //   node scripts/refresh-claimed-at-from-publish.mjs                 # dry-run（默认，只读）

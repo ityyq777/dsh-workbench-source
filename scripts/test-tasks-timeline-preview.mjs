@@ -13,7 +13,6 @@ const h = React.createElement;
 
 // ---------- 后端：tasks.timeline 与列表同口径带上 tags/workspaces ----------
 const db = new DatabaseSync(':memory:');
-db.exec('CREATE TABLE sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)');
 const actions = new Map();
 const api = { hasDomain: () => true, emit() {} };
 setup({ db, addon: { version: 'test' }, log() {}, hasDomain: (name) => String(name).includes('tags'), emit() {}, action: (name, def) => actions.set(name, def) });
@@ -115,7 +114,7 @@ assert.ok(!/\.wbt-modal\{[^}]*overflow:hidden/.test(sheet), '没有为预览改�
 assert.match(sheet, /\.wbt-preview-head\{flex:none\}/, '标题栏不参与压缩');
 
 const entry = src('client/client.src.cjs');
-assert.match(entry, /timeline-view\.cjs"\)\(\{ React: React, COPY: COPY, injectCss: injectCss, statusInfo: statusInfo, configView: configView, CFG_FALLBACK: CFG_FALLBACK, TaskItem: TaskItem, EditModal: EditModal, DoneModal: DoneModal, TimelineModal: TimelineModal, CreateModal: CreateModal \}/, '入口注入预览所需依赖');
+assert.match(entry, /timeline-view\.cjs"\)\(\{ React: React, COPY: COPY, injectCss: injectCss, statusInfo: statusInfo, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, TaskItem: TaskItem, EditModal: EditModal, DoneModal: DoneModal, TimelineModal: TimelineModal, CreateModal: CreateModal \}/, '入口注入预览所需依赖');
 
 // ---------- 时间线弹窗内部：成员点击同样只开预览，弹窗不卸载 ----------
 const modal = src('client/timeline/task-timeline-modal.cjs');

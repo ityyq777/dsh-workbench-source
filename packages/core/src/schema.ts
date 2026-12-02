@@ -11,18 +11,6 @@ CREATE TABLE IF NOT EXISTS meta (
   k TEXT PRIMARY KEY, v TEXT NOT NULL
 );
 
--- 本地变更历史：业务插件在写事务内追加，供「变更历史」类界面与审计查询。
--- 同步不再读取这张表（v3 起按当前状态对比），因此它不再承担待推送队列的职责。
-CREATE TABLE IF NOT EXISTS sync_change_log (
-  seq INTEGER PRIMARY KEY AUTOINCREMENT,
-  table_name TEXT NOT NULL,
-  row_id TEXT NOT NULL,
-  op TEXT NOT NULL,
-  payload TEXT,
-  origin TEXT NOT NULL,
-  updated_at INTEGER NOT NULL
-);
-
 -- 冲突展示（LWW 输方的版本留档，绝不静默吞数据）
 CREATE TABLE IF NOT EXISTS conflict_shadow (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -4,11 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const dir = mkdtempSync(join(tmpdir(), "wb-tags-"));
-function base(d) {
-  d.exec("CREATE TABLE IF NOT EXISTS sync_change_log (seq INTEGER PRIMARY KEY AUTOINCREMENT, table_name TEXT NOT NULL, row_id TEXT NOT NULL, op TEXT NOT NULL, payload TEXT, origin TEXT NOT NULL, updated_at INTEGER NOT NULL)");
-}
 const db = new DatabaseSync(join(dir, "tags.db"));
-base(db);
 const events = [];
 const defs = {};
 
@@ -109,8 +105,7 @@ r = call("tags.byIds", { ids: [firstId] });
 assert(r.records.length === 0, "deleted tag hidden");
 const mapRow = db.prepare("SELECT * FROM tag_mapping WHERE id=?").get("m1");
 assert(mapRow && mapRow.deleted_at, "mapping soft deleted");
-const logRows = db.prepare("SELECT * FROM sync_change_log WHERE table_name IN ('tag','tag_mapping')").all();
-assert(logRows.length >= 4, "change log rows");
+assert(db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n === 0, "变更日志表已下线");
 r = call("tags.create", { name: "工作" });
 assert(r.tag.name === "工作" && r.existing !== true, "recreate same name after soft delete");
 r = call("tags.list", {});
@@ -120,7 +115,6 @@ assert(r.records.length === 1, "byIds");
 
 // 存量重名合并：setup 时按名字并成一条，映射改挂保留者
 const db3 = new DatabaseSync(join(dir, "dup.db"));
-base(db3);
 db3.exec("CREATE TABLE tag(id TEXT PRIMARY KEY,name TEXT,created_at INTEGER,updated_at INTEGER,deleted_at INTEGER,rev INTEGER)");
 db3.exec("CREATE TABLE tag_mapping(id TEXT PRIMARY KEY,tag_id TEXT,item_id TEXT,item_type TEXT,created_at INTEGER,updated_at INTEGER,deleted_at INTEGER,rev INTEGER)");
 const ts3 = Date.now();
@@ -158,7 +152,6 @@ assert(db.prepare("SELECT tag_id FROM tag_mapping WHERE id='im-b'").get().tag_id
 
 // v2 表迁移
 const db2 = new DatabaseSync(join(dir, "v2.db"));
-base(db2);
 db2.exec("CREATE TABLE tag(id TEXT PRIMARY KEY,name TEXT,is_deleted INTEGER,update_time INTEGER,create_time INTEGER)");
 db2.exec("CREATE TABLE tag_mapping(id TEXT PRIMARY KEY,tag_id TEXT,item_id TEXT,item_type TEXT,is_deleted INTEGER,create_time INTEGER,update_time INTEGER)");
 db2.exec("INSERT INTO tag VALUES('old1','旧标签',0,1000,900)");

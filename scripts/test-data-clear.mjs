@@ -86,7 +86,7 @@ try {
   await host.invoke("sites.create", { siteName: "清空测试站点", dirIds: [node.id], tagIds: [tag.id] }, "agent");
   await host.invoke("storage.create", { name: "清空测试物品", stock: "1" }, "agent");
   host.db.prepare("INSERT INTO sync_state(k, v) VALUES('probe.cursor', '42')").run();
-  host.db.prepare("INSERT INTO sync_change_log(seq, table_name, row_id, op, payload, origin, updated_at) VALUES(900001, 'tasks', 'x', 'upsert', '{}', 'local', 1)").run();
+  if (host.db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n !== 0) throw new Error("变更日志表已下线");
 
   const before = {
     tasks: count("task"),

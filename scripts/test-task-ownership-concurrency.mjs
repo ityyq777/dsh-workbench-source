@@ -18,7 +18,6 @@ if (!isMainThread) {
 } else {
  const home=mkdtempSync(join(tmpdir(),'wb-ownership-concurrent-')), file=join(home,'test.sqlite');
  const db=new DatabaseSync(file);
- db.exec('CREATE TABLE sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)');
  setup(apiFor(db));
  const worker=(dedupeKey,timeout=5000)=>new Promise((resolve,reject)=>{
   const child=new Worker(new URL(import.meta.url),{workerData:{file,dedupeKey,timeout}});
@@ -37,12 +36,14 @@ if (!isMainThread) {
   assert.ok(nonDedupe.every(r=>r.ok));assert.ok(nonDedupe.every(r=>r.result.tableId===firstTable));
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM task').get().n,3);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM task_node WHERE name IN ('parallel','shared')").get().n,2);
-  const before=db.prepare('SELECT COUNT(*) AS n FROM sync_change_log').get().n;
+  const businessRows=()=>JSON.stringify([db.prepare('SELECT COUNT(*) AS n FROM task').get().n,db.prepare('SELECT COUNT(*) AS n FROM task_node').get().n]);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n,0,'变更日志表已下线');
+  const before=businessRows();
   db.exec('BEGIN IMMEDIATE');
   const busy=await worker('busy',0);
   assert.equal(busy.code,'DATABASE_BUSY');assert.equal(busy.details.retryable,true);assert.match(busy.message,/未执行本次写入/);
   db.exec('ROLLBACK');
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sync_change_log').get().n,before);
+  assert.equal(businessRows(),before,'回滚后业务行未变化');
   console.log('TASK OWNERSHIP CONCURRENCY PASS: same-path reuse, single deduped task, no-key repeated tasks, busy retry diagnostic');
  } finally {
   db.close();

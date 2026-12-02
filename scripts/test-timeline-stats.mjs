@@ -4,7 +4,6 @@ import { DatabaseSync } from 'node:sqlite';
 import { setup } from '../packages/addons/tasks/lib/index.js';
 
 const db = new DatabaseSync(':memory:');
-db.exec('CREATE TABLE sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)');
 const actions = new Map();
 setup({ db, addon: { version: 'test' }, log() {}, hasDomain: () => false, emit() {}, action: (name, def) => actions.set(name, def) });
 const call = (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' });

@@ -11,7 +11,6 @@ const databases = [];
 function database() {
   const db = new DatabaseSync(":memory:");
   databases.push(db);
-  db.exec("CREATE TABLE sync_change_log(seq INTEGER PRIMARY KEY AUTOINCREMENT, table_name TEXT, row_id TEXT, op TEXT, payload TEXT, origin TEXT, updated_at INTEGER)");
   db.exec("CREATE TABLE sync_state(k TEXT PRIMARY KEY, v TEXT NOT NULL)");
   return db;
 }
@@ -70,8 +69,7 @@ try {
   result = call("siteNodes.rename", { id, description: long });
   assert.equal(result.node.name, "未命名", "preserve legacy omitted-name behavior");
   assert.equal(result.node.description, long);
-  const logged = JSON.parse(db.prepare("SELECT payload FROM sync_change_log WHERE row_id=? ORDER BY seq DESC LIMIT 1").get(id).payload);
-  assert.equal(logged.description, long);
+  assert.equal(db.prepare("SELECT description FROM site_node WHERE id=?").get(id).description, long, "节点行 description 已更新");
 
   const exported = exportSitesData(api);
   assert.equal(exported.nodes.find(row => row.id === id).description, long);
@@ -89,7 +87,7 @@ try {
   assert.ok(legacyDb.prepare("SELECT description FROM site_node").all().every(row => row.description === ""));
   assert.equal(importSitesData(restoredApi, JSON.stringify(legacy), { policy: "overwrite" }).ok, true);
   assert.equal(restored.prepare("SELECT description FROM site_node WHERE id=?").get(id).description, "");
-  assert.equal(JSON.parse(restored.prepare("SELECT payload FROM sync_change_log WHERE row_id=? ORDER BY seq DESC LIMIT 1").get(id).payload).description, "");
+  assert.equal(restored.prepare("SELECT description FROM site_node WHERE id=?").get(id).description, "", "节点行 description 已清空");
   assert.equal(importSitesData(restoredApi, JSON.stringify(exported), { policy: "overwrite" }).ok, true);
   assert.equal(restored.prepare("SELECT description FROM site_node WHERE id=?").get(id).description, long);
 

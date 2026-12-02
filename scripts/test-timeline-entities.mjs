@@ -2,11 +2,10 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { setup } from '../packages/addons/tasks/lib/index.js';
 const db=new DatabaseSync(':memory:'),actions=new Map(),events=[];
-db.exec('CREATE TABLE sync_change_log(table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)');
 setup({db,addon:{version:'test'},log(){},emit:(...e)=>events.push(e),hasDomain:()=>false,action:(n,a)=>actions.set(n,a)});
 const call=(n,args={})=>actions.get(n).execute(args,{origin:'test'});
 const create=args=>call('tasks.create',{tableId:'t',title:'task',...args}).task;
-const snap=()=>JSON.stringify(['task','task_node','task_timeline','task_timeline_link','sync_change_log','meta'].map(t=>db.prepare('SELECT * FROM '+t).all()));
+const snap=()=>JSON.stringify(['task','task_node','task_timeline','task_timeline_link','meta'].map(t=>db.prepare('SELECT * FROM '+t).all()));
 const fail=(n,args,code)=>{const before=snap(),count=events.length;assert.throws(()=>call(n,args),e=>e.code===code);assert.equal(snap(),before);assert.equal(events.length,count);};
 const entity=id=>call('taskTimelines.get',{timelineId:id}).timeline;
 try {

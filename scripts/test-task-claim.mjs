@@ -7,7 +7,6 @@ import { join } from 'node:path';
 import { setup } from '../packages/addons/tasks/lib/index.js';
 
 function boot(db) {
-  db.exec('CREATE TABLE IF NOT EXISTS sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)');
   const actions = new Map(), events = [];
   setup({ db, addon: { version: 'test' }, log() {}, hasDomain: () => false, emit: (...e) => events.push(e), action: (n, d) => actions.set(n, d) });
   return { db, actions, events, call: (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' }) };
@@ -97,7 +96,10 @@ assert.deepEqual(batch.counts, { claimed: 1, alreadyClaimed: 1, notClaimable: 0,
 assert.equal(env.events.length, batchEvents + 1, '整批只发一次聚合事件');
 assert.equal(env.events.at(-1)[1].op, 'claimBatch');
 assert.equal(batch.failed.find(f => f.reason === 'already_claimed').status, '4');
-assert.equal(env.db.prepare("SELECT COUNT(*) AS n FROM sync_change_log WHERE table_name='task' AND row_id=?").get(m1.id).n, 2);
+const claimedRow = env.db.prepare("SELECT status, owner FROM task WHERE id=?").get(m1.id);
+assert.equal(claimedRow.status, '4', '批量接取后任务行状态已更新');
+assert.equal(claimedRow.owner, 'agent:batch', '批量接取后办结人已写入任务行');
+assert.equal(env.db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n, 0, '变更日志表已下线');
 
 // grab：从 0 抢、从 4 覆盖并换 token、终态拒绝
 const g = create('被抢任务');

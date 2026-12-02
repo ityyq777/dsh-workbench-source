@@ -7,7 +7,7 @@
  * 旧备份里的 configSchemes 字段读到时直接忽略。
  */
 
-import { MAPPING_TABLE, TAG_TABLE, logChange, tableExists } from "../db/db.js";
+import { MAPPING_TABLE, TAG_TABLE, tableExists } from "../db/db.js";
 import { ensureSourceRegistered } from "../domain/sources.js";
 
 const SCHEMA_VERSION = 2;
@@ -186,7 +186,6 @@ export function importTagsData(api, raw, options) {
       const result = tagUpsert.run(...values, force);
       if (result.changes > 0) {
         imported += 1;
-        logChange(db, TAG_TABLE, values[0], "upsert", row, "import", values[3]);
       } else {
         skipped += 1;
       }
@@ -211,7 +210,6 @@ export function importTagsData(api, raw, options) {
       const result = mappingUpsert.run(...values, force);
       if (result.changes > 0) {
         imported += 1;
-        logChange(db, MAPPING_TABLE, values[0], "upsert", row, "import", values[5]);
       } else {
         skipped += 1;
       }

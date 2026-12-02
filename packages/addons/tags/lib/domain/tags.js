@@ -9,16 +9,7 @@
  * tag_mapping 预留给后续 site 模块：tag_id × item_id × item_type。
  */
 
-import {
-  TAG_TABLE,
-  MAPPING_TABLE,
-  now,
-  newId,
-  idOf,
-  tx,
-  logChange,
-  rowTag,
-} from "../db/db.js";
+import { TAG_TABLE, MAPPING_TABLE, now, newId, idOf, tx, rowTag } from "../db/db.js";
 import { quickStats, statsReport, renderStats } from "../stats/stats.js";
 import { configValues } from "../infra/config.js";
 import { sourceGate } from "./sources.js";
@@ -105,7 +96,6 @@ function createTag(db, args, origin, api) {
     throw e;
   }
   const row = getTag(db, id);
-  logChange(db, TAG_TABLE, id, "upsert", rowTag(row), origin, ts);
   api.emit("tags-changed", { id: id, op: "create", name: name });
   return { id: id, tag: rowTag(row) };
 }
@@ -132,7 +122,6 @@ function updateTag(db, args, origin, api) {
     throw e;
   }
   const next = getTag(db, id);
-  logChange(db, TAG_TABLE, id, "update", rowTag(next), origin, ts);
   api.emit("tags-changed", { id: id, op: "update", name: name, prevName: String(row.name || "") });
   return { id: id, tag: rowTag(next), changed: true };
 }
@@ -149,10 +138,8 @@ function deleteTag(db, args, origin, api) {
     db.prepare("UPDATE tag_mapping SET deleted_at=?, updated_at=?, rev=rev+1 WHERE tag_id=? AND deleted_at IS NULL").run(ts, ts, id);
     for (const m of mappings) {
       const tomb = Object.assign({}, m, { deleted_at: ts, updated_at: ts, rev: Number(m.rev) + 1 });
-      logChange(db, MAPPING_TABLE, String(m.id), "delete", tomb, origin, ts);
     }
     const tomb = Object.assign({}, row, { deleted_at: ts, updated_at: ts, rev: Number(row.rev) + 1 });
-    logChange(db, TAG_TABLE, id, "delete", tomb, origin, ts);
   });
   api.emit("tags-changed", { id: id, op: "delete", name: String(row.name || "") });
   return { id: id, deleted: true, missing: false, removedMappings: mappings.length };
@@ -229,18 +216,12 @@ function linkTags(db, args, origin, api) {
         ).get(tagId, itemId, itemType);
         if (deleted) {
           db.prepare("UPDATE tag_mapping SET deleted_at=NULL, updated_at=?, rev=rev+1 WHERE id=?").run(ts, String(deleted.id));
-          logChange(db, MAPPING_TABLE, String(deleted.id), "upsert", {
-            id: String(deleted.id), tag_id: tagId, item_id: itemId, item_type: itemType, updated_at: ts, deleted_at: null, rev: Number(deleted.rev) + 1,
-          }, origin, ts);
           linked.push({ id: String(deleted.id), tagId: tagId, itemId: itemId });
         } else {
           const id = newId();
           db.prepare(
             "INSERT INTO tag_mapping(id,tag_id,item_id,item_type,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,NULL,1)",
           ).run(id, tagId, itemId, itemType, ts, ts);
-          logChange(db, MAPPING_TABLE, id, "create", {
-            id: id, tag_id: tagId, item_id: itemId, item_type: itemType, created_at: ts, updated_at: ts, deleted_at: null, rev: 1,
-          }, origin, ts);
           linked.push({ id: id, tagId: tagId, itemId: itemId });
         }
       }
@@ -270,7 +251,6 @@ function unlinkTags(db, args, origin, api) {
   tx(db, function () {
     for (const row of rows) {
       db.prepare("UPDATE tag_mapping SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, String(row.id));
-      logChange(db, MAPPING_TABLE, String(row.id), "delete", null, origin, ts);
     }
   });
   api.emit("tags-changed", { op: "unlink", itemType: itemType, count: rows.length });

@@ -59,7 +59,6 @@ assert.equal(typeof ch.Missing, "function");
 // 9) 后端 statsReport 自带 capabilities.lists，覆盖全部清单。
 {
   const db = new DatabaseSync(":memory:");
-  db.exec("CREATE TABLE sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)");
   const actions = new Map();
   setup({ db, addon: { version: "test" }, log() {}, hasDomain: () => false, emit() {}, action: (name, def) => actions.set(name, def) });
   const report = actions.get("tasks.statsReport").execute({}, { origin: "agent" });

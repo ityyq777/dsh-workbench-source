@@ -15,7 +15,6 @@ import { setup } from '../packages/addons/tasks/lib/index.js';
 import { statsReport } from '../packages/addons/tasks/lib/stats/stats.js';
 
 function boot(db) {
-  db.exec('CREATE TABLE IF NOT EXISTS sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)');
   const actions = new Map();
   const events = [];
   setup({ db, addon: { version: 'test' }, log() {}, hasDomain: () => false, emit: (...e) => events.push(e), action: (n, d) => actions.set(n, d) });

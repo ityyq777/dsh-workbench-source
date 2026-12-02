@@ -503,11 +503,12 @@ try {
     assert(error && /sort/.test(error.message), "tasks.list 未拒绝已移除的 " + sort);
   }
 
-  // ── 12. 历史 / 变更日志 / 导出 / 分组统计 ──
-  const hist = await call("tasks.history", { id, limit: 20 });
-  assert(hist.result.count >= 1 && hist.result.entries.some((e) => e.op === "create"), "tasks.history 缺少 create 记录");
-  const change = await call("tasks.changelog", { limit: 5 });
-  assert(change.result.count >= 1 && change.result.count <= 5, "tasks.changelog 条数不对");
+  // ── 12. 变更日志已整体下线 / 导出 / 分组统计 ──
+  for (const name of ["tasks.history", "tasks.changelog"]) {
+    let error = null;
+    try { await call(name, { id, limit: 5 }); } catch (e) { error = e; }
+    assert(error && /没有|未知|不存在|unknown/.test(error.message), name + " 应该已经下线");
+  }
   const expJson = await call("tasks.export", { ids: [id], format: "json" });
   const parsed = JSON.parse(expJson.result.content);
   assert(parsed.count === 1 && parsed.tasks[0].id === id, "tasks.export json 内容不对");

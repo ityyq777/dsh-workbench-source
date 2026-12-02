@@ -9,29 +9,9 @@ import { ownershipFields, renderOwnership } from '../model/task-ownership-path.j
  */
 
 import { setMembership, touchTimelines } from "../../timeline/timeline-store.js";
-import { now, idOf, todayStr, logChange, taskOut, nodeMap } from "../../db/db.js";
+import { now, idOf, todayStr, taskOut, nodeMap } from "../../db/db.js";
 import { tagsAvailable, replaceTaskTags } from "../../tagging/tagging.js";
-import {
-  PATCH_FIELDS,
-  DIFF_COLUMNS,
-  STATUSES,
-  STATUS_NAMES,
-  asCode,
-  priorityForStatus,
-  clampDifficulty,
-  dateArg,
-  requireTable,
-  checkRequiredDates,
-  getTask,
-  saveTaskRow,
-  writeChange,
-  currentTaskTagIds,
-  resolveTagPatch,
-  withNotices,
-  tagMissingNotices,
-  createTask,
-  emitChange,
-} from "../../tasks.js";
+import { PATCH_FIELDS, DIFF_COLUMNS, STATUSES, STATUS_NAMES, asCode, priorityForStatus, clampDifficulty, dateArg, requireTable, checkRequiredDates, getTask, saveTaskRow, writeChange, currentTaskTagIds, resolveTagPatch, withNotices, tagMissingNotices, createTask, emitChange } from "../../tasks.js";
 
 export function idList(argsIds) {
   const ids = Array.isArray(argsIds) ? argsIds.map(function (x) { return idOf(x); }).filter(Boolean) : [];
@@ -205,7 +185,6 @@ export function bulkDelete(db, args, origin, api) {
         setMembership(db,id,null,origin,buffered,{ts,project:false,touched});
         const next = Object.assign({}, cur, { timeline_key:null, deleted_at: ts, updated_at: ts, rev: Number(cur.rev) + 1 });
         saveTaskRow(db, next);
-        logChange(db, "task", next.id, "delete", null, origin, ts);
         emitChange(buffered, next.id, "delete");
       }
     }

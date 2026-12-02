@@ -5,13 +5,12 @@ import { setup } from '../packages/addons/tasks/lib/index.js';
 import { reconcileTaskTree } from '../packages/addons/tasks/lib/infra/sync.js';
 import { TAG_TABLE_DDL, TAG_INDEX_DDL } from '../packages/addons/tags/lib/db/db.js';
 const db = new DatabaseSync(':memory:');
-db.exec('CREATE TABLE sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)');
 for(const ddl of [...TAG_TABLE_DDL,...TAG_INDEX_DDL]) db.exec(ddl);
 const actions=new Map(), events=[];
 let tagOn=true;
 setup({db,addon:{version:'test'},log(){},hasDomain:()=>tagOn,emit:(...event)=>events.push(event),action:(name,def)=>actions.set(name,def)});
 const call=(name,args={})=>actions.get(name).execute(args,{origin:'agent'});
-const counts=()=>Object.fromEntries(['task_node','task','task_timeline','task_timeline_link','tag','tag_mapping','sync_change_log'].map(t=>[t,Number(db.prepare('SELECT COUNT(*) AS n FROM '+t).get().n)]));
+const counts=()=>Object.fromEntries(['task_node','task','task_timeline','task_timeline_link','tag','tag_mapping'].map(t=>[t,Number(db.prepare('SELECT COUNT(*) AS n FROM '+t).get().n)]));
 const snapshot=()=>JSON.stringify({counts:counts(),tasks:db.prepare('SELECT * FROM task ORDER BY id').all(),events});
 const fail=(name,args,code)=>{const before=snapshot();assert.throws(()=>call(name,args),code);assert.equal(snapshot(),before,'failed operation is atomic');};
 const newArgs={title:'Storage implementation',tablePath:['产品','storage'],createMissing:true,pathDescriptions:['产品开发','物品存储模块开发'],tags:['开发'],dedupeKey:'session:one'};
@@ -55,10 +54,11 @@ try {
  const original=call('tasks.create',{title:'Original',tableId}).task;
  call('taskTimelines.create',{id:'ownership-restart'});
  call('taskTimelines.attach',{taskId:original.id,timelineId:'ownership-restart'});
- // Failure after the original restart transition, node insert, tag insert and task insert.
- db.exec("CREATE TRIGGER fail_log BEFORE INSERT ON sync_change_log WHEN NEW.table_name='task' AND NEW.op='create' BEGIN SELECT RAISE(ABORT,'injected failure'); END");
+ // 失败注入改到同一事务里真正写的 tag_mapping：此时原任务重启流转、节点、标签行与任务行都已写入，
+ // 标签映射阶段失败，验证整体回滚（变更日志表已下线）。
+ db.exec("CREATE TRIGGER fail_tag_mapping BEFORE INSERT ON tag_mapping WHEN NEW.item_type='task' AND NEW.item_id IN (SELECT id FROM task WHERE title='Restart') BEGIN SELECT RAISE(ABORT,'injected failure'); END");
  fail('tasks.create',{title:'Restart',tablePath:'原子/重启',createMissing:true,pathDescriptions:['atomic','restart'],source:2,restartKey:original.id,tags:['rollback-tag']},/injected failure/);
- db.exec('DROP TRIGGER fail_log');
+ db.exec('DROP TRIGGER fail_tag_mapping');
  const group=created.pathSegments[1].id;
  fail('taskNodes.create',{parentId:group,type:1,name:'storage'},/PATH_AMBIGUOUS/);
  const other=call('taskNodes.create',{parentId:group,type:1,name:'other',description:'另一个模块'}).node;
@@ -131,5 +131,5 @@ try {
  db.prepare('UPDATE task_node SET deleted_at=?').run(Date.now());
  const none=call('tasks.capabilities',{});assert.equal(none.total,0);assert.match(none.notice,/没有任何存活任务表.*未配置/);
  const miss2=call('tasks.resolveTable',{query:'anything'});assert.equal(miss2.noMatch,true);assert.equal(miss2.catalogSize,0);assert.match(miss2.notice,/不代表不存在任务表/);
- console.log('TASK OWNERSHIP BACKEND PASS: atomic failure, zero-write target errors, full path, ambiguity, dedupe, tags/restart/log rollback, dryRun, discovery and node consistency');
+ console.log('TASK OWNERSHIP BACKEND PASS: atomic failure, zero-write target errors, full path, ambiguity, dedupe, tags/restart rollback, dryRun, discovery and node consistency');
 } finally { db.close(); }

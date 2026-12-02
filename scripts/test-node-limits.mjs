@@ -6,10 +6,9 @@ import { parseTablePath } from '../packages/addons/tasks/lib/task/model/task-own
 import ownership from '../packages/addons/tasks/client/modals/ownership.cjs';
 import limits from '../packages/addons/tasks/shared/tree/limits.cjs';
 const db = new DatabaseSync(':memory:'), actions = new Map(), events = [];
-db.exec('CREATE TABLE sync_change_log(id INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)');
 setup({db,addon:{version:'test'},log(){},hasDomain:()=>false,emit:(...event)=>events.push(event),action:(name,def)=>actions.set(name,def)});
 const call=(name,args)=>actions.get(name).execute(args,{origin:'agent'});
-const snapshot=()=>JSON.stringify({nodes:db.prepare('SELECT * FROM task_node ORDER BY id').all(),tasks:db.prepare('SELECT * FROM task ORDER BY id').all(),log:db.prepare('SELECT * FROM sync_change_log').all(),events});
+const snapshot=()=>JSON.stringify({nodes:db.prepare('SELECT * FROM task_node ORDER BY id').all(),tasks:db.prepare('SELECT * FROM task ORDER BY id').all(),events});
 const reject=(action,args,pattern)=>{const before=snapshot();assert.throws(()=>call(action,args),pattern);assert.equal(snapshot(),before);};
 const tree=[{id:'root',type:'2',name:'根',children:[]}];
 try {

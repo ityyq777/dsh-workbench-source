@@ -163,7 +163,6 @@ import { overview as sitesOverview, renderOverview as sitesRender } from "./pack
 import { overview as tasksOverview, renderOverview as tasksRender } from "./packages/addons/tasks/lib/stats/overview.js";
 for (const domain of ["sites", "tasks"]) {
   const db = new DatabaseSync(":memory:");
-  db.exec("CREATE TABLE sync_change_log (seq INTEGER PRIMARY KEY, table_name TEXT, row_id TEXT, op TEXT, payload TEXT, origin TEXT, updated_at INTEGER)");
   const api = { db, addon: { version: "test" }, log() {}, emit() {}, action() {}, hasAddon() { return false; } };
   (domain === "sites" ? setupSites : setupTasks)(api);
   const rows = [

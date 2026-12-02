@@ -1,4 +1,4 @@
-import { now, newId, tx, logChange, tagsOn, idsOf, fieldsOf, rowStorage, pageInfo, sizeOf } from "../db/db.js";
+import { now, newId, tx, tagsOn, idsOf, fieldsOf, rowStorage, pageInfo, sizeOf } from "../db/db.js";
 import { validateTags, replaceTags, searchTags, tagsByIds } from "./tags.js";
 import { configValues } from "../infra/config.js";
 import { deleteRow, bulkDelete } from "./deletion.js";
@@ -64,7 +64,6 @@ function save(api, args, origin, update) {
         "INSERT INTO storage(id,name,brand,unit,stock,location,img_list,remark,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?,?,?,?,NULL,1)",
       ).run(id, fields.name, fields.brand, fields.unit, fields.stock, fields.location, fields.img_list, fields.remark, ts, ts);
     replaceTags(api, id, tags, origin, ts);
-    logChange(db, "storage", id, update ? "upsert" : "create", origin, ts);
   });
   api.emit("storage-changed", { id, op: update ? "update" : "create" });
   return { ok: true, storage: get(api, id) };

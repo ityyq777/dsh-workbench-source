@@ -209,23 +209,6 @@ export function tx(db, fn) {
   }
 }
 
-export function logChange(db, table, rowId, op, payload, origin, ts) {
-  if (String(origin || "ui") === "sync") return;
-  let value = payload;
-  if (String(op) === "delete" && (value === undefined || value === null)) {
-    try {
-      const row = db.prepare("SELECT * FROM " + String(table) + " WHERE id=?").get(String(rowId));
-      if (row) value = row;
-    } catch (err) {
-      // 表不存在或列不匹配时仍记录墓碑时间和 id。
-    }
-  }
-  const p = value === undefined ? null : typeof value === "string" ? value : JSON.stringify(value);
-  db.prepare(
-    "INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)",
-  ).run(String(table), String(rowId), String(op), p, String(origin || "ui"), Number(ts || now()));
-}
-
 export function rowTask(row) {
   if (!row) return null;
   return {

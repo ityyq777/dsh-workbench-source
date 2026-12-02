@@ -23,6 +23,9 @@
  *        回执 `top` 增 `total` 便于界面回显「共 N 条 / 显示前 M 条」；逾期清单与排行上限解耦，
  *        固定取前 20 条并按逾期任务数降序（此前复用 topLimit 且顺序不是从严到宽）；
  *        排行表补完成率进度条、零值收敛、逾期徽标与成员分片，窄屏可横向滚动。
+ * 5.10.0：本地变更日志整体下线——删除 `logChange()` 与全部调用点（同步已改为按当前状态对比，
+ *        不再需要待推送队列），`sync_change_log` 表由宿主迁移删除；只读它的 `tasks.history`、
+ *        `tasks.changelog` 两个 action 一并移除。
  */
 
 import { registerActivityCalendarAction } from "./stats/activity-calendar.js";

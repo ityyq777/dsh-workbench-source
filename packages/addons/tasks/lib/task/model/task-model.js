@@ -1,21 +1,8 @@
 // 模型助手；与 task-bulk 的循环引用只在调用期取值，顶层不求值。
-import {
-  idOf,
-  dateText,
-  logChange,
-  taskOut,
-  nodeMap,
-} from "../../db/db.js";
+import { idOf, dateText, taskOut, nodeMap } from "../../db/db.js";
 // task-query 循环依赖仅在调用期读取 tasks 的函数/常量。
 import { configValues } from "../../infra/config.js";
-import {
-  normalizeTagIds,
-  normalizeTagNames,
-  requireTagRows,
-  availableTagsText,
-  tagIdsByNames,
-  ensureTagsByNames,
-} from "../../tagging/tagging.js";
+import { normalizeTagIds, normalizeTagNames, requireTagRows, availableTagsText, tagIdsByNames, ensureTagsByNames } from "../../tagging/tagging.js";
 /**
  * 标签名校验：默认（form.autoCreateTags=true）未知名字会被补建；
  * 关掉开关后未知名字直接报错，并把可用标签列出来，调用方一次就能改成已存在的名字。
@@ -188,7 +175,6 @@ export function emitChange(api, id, op, kind) {
 }
 
 export function writeChange(db, row, op, origin, api, ts, kind) {
-  logChange(db, "task", row.id, op, op === "delete" ? null : row, origin, ts);
   emitChange(api, row.id, op, kind);
 }
 

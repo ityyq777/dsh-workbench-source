@@ -6,7 +6,6 @@ import { join } from "node:path";
 const dir = mkdtempSync(join(tmpdir(), "wb-sites-"));
 const db = new DatabaseSync(join(dir, "sites.db"));
 db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
-db.exec("CREATE TABLE IF NOT EXISTS sync_change_log (seq INTEGER PRIMARY KEY AUTOINCREMENT, table_name TEXT NOT NULL, row_id TEXT NOT NULL, op TEXT NOT NULL, payload TEXT, origin TEXT NOT NULL, updated_at INTEGER NOT NULL)");
 const tagDdl = [
   "CREATE TABLE tag (id TEXT PRIMARY KEY,name TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,deleted_at INTEGER,rev INTEGER NOT NULL DEFAULT 1)",
   "CREATE TABLE tag_mapping (id TEXT PRIMARY KEY,tag_id TEXT NOT NULL,item_id TEXT NOT NULL,item_type TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,deleted_at INTEGER,rev INTEGER NOT NULL DEFAULT 1)",
@@ -274,8 +273,10 @@ err = null;
 try { call("sites.create", { siteName: "x", dirIds: ["missing"] }); } catch (e) { err = e; }
 assert(err && err.message.indexOf("目录不存在") >= 0, "missing dir rejected");
 
-const logs = db.prepare("SELECT * FROM sync_change_log WHERE table_name IN ('site','site_node','site_node_mapping','tag_mapping')").all();
-assert(logs.length >= 10, "change log rows");
+assert(db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n === 0, "变更日志表已下线");
+assert(db.prepare("SELECT COUNT(*) AS n FROM site").get().n >= 1, "站点行仍在写入");
+assert(db.prepare("SELECT COUNT(*) AS n FROM site_node").get().n >= 3, "节点行仍在写入（含已删除节点）");
+assert(db.prepare("SELECT COUNT(*) AS n FROM tag_mapping").get().n >= 1, "标签映射仍在写入");
 assert(events.some(function (e) { return e.event === "sites-changed"; }), "emit sites-changed");
 assert(events.some(function (e) { return e.event === "site-nodes-changed"; }), "emit site-nodes-changed");
 
@@ -359,6 +360,6 @@ for (const name of [
   assert(!defs[name], "旧配置兼容 action 应已删除：" + name);
 }
 
-console.log("SITES TEST PASS", { events: events.length, logs: logs.length, tables: db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().length });
+console.log("SITES TEST PASS", { events: events.length, sites: db.prepare("SELECT COUNT(*) AS n FROM site").get().n, nodes: db.prepare("SELECT COUNT(*) AS n FROM site_node").get().n, tables: db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().length });
 db.close();
 rmSync(dir, { recursive: true, force: true });

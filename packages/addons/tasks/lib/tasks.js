@@ -19,7 +19,7 @@ import { TASK_FILTER_SCHEMA } from "./task/read/task-search-schema.js";
 import { listTasks } from "./task/read/task-query.js";
 import { statsReport, renderStats } from "./stats/stats.js";
 import { registerTagOptionsAction } from "./tagging/tag-options.js";
-import { taskHistory, changelog, renderArray, renderList, renderTaskDetail } from "./task/read/task-view.js";
+import { renderArray, renderList, renderTaskDetail } from "./task/read/task-view.js";
 import { bulkUpdate, bulkCreate, bulkDelete, renderBulkUpdate, renderBulkCreate, renderBulkDelete } from "./task/write/task-bulk.js";
 import {
   attachTags,
@@ -254,36 +254,6 @@ export function registerTaskActions(api) {
     examples: [{ ids: ["1001", "1002"], dryRun: true }],
     execute: function (args, ctx) { return bulkDelete(db, args || {}, ctx.origin, api); },
     render: renderBulkDelete,
-  });
-
-  action("tasks.history", {
-    description: "读单个任务的变更历史（来自 sync_change_log，倒序）",
-    input: {
-      type: "object",
-      properties: {
-        id: { type: "string" },
-        taskId: { type: ["string", "number"] },
-        limit: { type: "number", description: "默认 50，最大 500" },
-      },
-    },
-    examples: [{ id: "1001", limit: 20 }],
-    execute: function (args) { return taskHistory(db, args || {}); },
-    render: function (r) { return "任务 " + r.id + " 变更 " + r.count + " 条"; },
-  });
-
-  action("tasks.changelog", {
-    description: "增量读变更日志（task / tag_mapping），可按 since 与表过滤",
-    input: {
-      type: "object",
-      properties: {
-        since: { type: "string", description: "只返回该时间点之后的记录（ISO 或 YYYY-MM-DD）" },
-        tables: { type: "array", items: { type: "string" }, description: "默认 task / tag_mapping" },
-        limit: { type: "number", description: "默认 100，最大 1000" },
-      },
-    },
-    examples: [{ since: "2026-11-07T00:00:00.000Z", limit: 200 }],
-    execute: function (args) { return changelog(db, args || {}); },
-    render: function (r) { return "变更 " + r.count + " 条" + (r.since ? "（since " + r.since + "）" : ""); },
   });
 
   action("tasks.export", {

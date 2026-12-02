@@ -1,4 +1,4 @@
-import { fieldsOf, tableExists, tx, logChange } from "../db/db.js";
+import { fieldsOf, tableExists, tx } from "../db/db.js";
 import { TAG_SOURCE, TAG_SOURCE_OWNER, TAG_SOURCE_TITLE, ensureTagSource, tagSourceReady, tagSourceError } from "../tagging/source.js";
 export const SCHEMA_VERSION = 2;
 export function exportStorageData(api) {
@@ -138,7 +138,6 @@ export function importStorageData(api, raw, options = {}) {
               .map((k) => k + "=excluded." + k)
               .join(","),
         ).run(...keys.map((k) => row[k]));
-        logChange(db, table, row.id, row.deleted_at === null ? "upsert" : "delete", "import", row.updated_at);
         imported++;
       }
       for (const row of rows) apply("storage", row);

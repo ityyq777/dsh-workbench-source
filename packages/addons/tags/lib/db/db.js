@@ -130,23 +130,6 @@ export function tx(db, fn) {
   }
 }
 
-export function logChange(db, table, rowId, op, payload, origin, ts) {
-  if (String(origin || "ui") === "sync") return;
-  let value = payload;
-  if (String(op) === "delete" && (value === undefined || value === null)) {
-    try {
-      const row = db.prepare("SELECT * FROM " + String(table) + " WHERE id=?").get(String(rowId));
-      if (row) value = row;
-    } catch (err) {
-      // 表不存在或列不匹配时仍记录墓碑时间和 id。
-    }
-  }
-  const p = value === undefined ? null : typeof value === "string" ? value : JSON.stringify(value);
-  db.prepare(
-    "INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)",
-  ).run(String(table), String(rowId), String(op), p, String(origin || "ui"), Number(ts || now()));
-}
-
 export function formatTime(ms) {
   if (!ms) return "";
   const d = new Date(Number(ms));
@@ -239,9 +222,7 @@ export function mergeDuplicateTagNames(db, log) {
   const ts = now();
   let merged = 0;
   const safeLog = function (table, id, op, payload) {
-    // 迁移发生在 setup 早期：sync_change_log 应由宿主建好；缺失时不阻断建索引。
     try {
-      logChange(db, table, id, op, payload, "migrate", ts);
     } catch {
       /* ignore */
     }

@@ -16,11 +16,6 @@ const mod = await import("../packages/addons/tags/lib/index.js");
 function assert(cond, msg) {
   if (!cond) throw new Error("ASSERT: " + msg);
 }
-function base(d) {
-  d.exec(
-    "CREATE TABLE IF NOT EXISTS sync_change_log (seq INTEGER PRIMARY KEY AUTOINCREMENT, table_name TEXT NOT NULL, row_id TEXT NOT NULL, op TEXT NOT NULL, payload TEXT, origin TEXT NOT NULL, updated_at INTEGER NOT NULL)",
-  );
-}
 function makeApi(db) {
   const defs = {};
   const events = [];
@@ -53,7 +48,6 @@ function errOf(fn) {
 
 // ---- 1. 全新库：seed + 注册语义 -----------------------------------------
 const db = new DatabaseSync(join(dir, "a.db"));
-base(db);
 const api = makeApi(db);
 mod.setup(api);
 
@@ -160,7 +154,6 @@ assert(errOf(function () { call(api, "tags.registerSource", { source: "x".repeat
 
 // ---- 6. 老库兜底：既有 item_type 自动补 legacy ---------------------------
 const db2 = new DatabaseSync(join(dir, "b.db"));
-base(db2);
 db2.exec(
   "CREATE TABLE tag (id TEXT PRIMARY KEY,name TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,deleted_at INTEGER,rev INTEGER NOT NULL DEFAULT 1);" +
     "CREATE TABLE tag_mapping (id TEXT PRIMARY KEY,tag_id TEXT NOT NULL,item_id TEXT NOT NULL,item_type TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,deleted_at INTEGER,rev INTEGER NOT NULL DEFAULT 1);",
@@ -183,7 +176,6 @@ assert(r.linked === 1, "legacy 来源应可继续写入");
 
 // ---- 7. 备份导入：旧 item_type 自动补注册，不整批失败 -------------------
 const db3 = new DatabaseSync(join(dir, "c.db"));
-base(db3);
 const api3 = makeApi(db3);
 mod.setup(api3);
 const exported = call(api3, "tags.create", { name: "导入标签" });

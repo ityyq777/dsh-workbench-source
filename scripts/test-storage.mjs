@@ -12,9 +12,6 @@ const db = new DatabaseSync(":memory:"),
   defs = {},
   events = [];
 let enabled = false;
-db.exec(
-  "CREATE TABLE sync_change_log(seq INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)",
-);
 // 配置已交给宿主统一配置中心：测试里接真实配置中心（内存库），
 // 这样能同时验证声明合法、读值走 api.config.values()、兼容 action 转调 wb.configCenter*。
 const HOST_DOMAIN = "wb-addon-storage";
@@ -98,18 +95,21 @@ assert.equal(page.pages, 3);
 assert.equal(call("storage.list", { pageNumber: 999, pageSize: 8 }).current, 3);
 assert.throws(() => call("storage.list", { sortColumn: "name;DROP TABLE storage" }), /排序/);
 const before = count("storage"),
-  logs = count("sync_change_log"),
+  beforeMappings = count("tag_mapping"),
   ev = events.length;
-db.exec("CREATE TRIGGER reject_log BEFORE INSERT ON sync_change_log BEGIN SELECT RAISE(ABORT,'injected failure'); END");
+assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n, 0, "变更日志表已下线");
+// 失败注入改到同一事务里确实会写的 tag_mapping：storage 行先写，标签替换阶段再失败，验证整体回滚。
+db.exec("CREATE TRIGGER reject_mapping_insert BEFORE INSERT ON tag_mapping BEGIN SELECT RAISE(ABORT,'injected failure'); END");
+db.exec("CREATE TRIGGER reject_mapping_update BEFORE UPDATE ON tag_mapping BEGIN SELECT RAISE(ABORT,'injected failure'); END");
 assert.throws(() => call("storage.create", { name: "回滚", tagIds: ["t1"] }), /injected/);
 assert.throws(() => call("storage.update", { id: first.id, name: "回滚更新", tagIds: [] }), /injected/);
 assert.throws(() => call("storage.delete", { id: first.id }), /injected/);
 assert.equal(count("storage"), before);
-assert.equal(count("sync_change_log"), logs);
+assert.equal(count("tag_mapping"), beforeMappings);
 assert.equal(events.length, ev);
 assert.equal(call("storage.get", { id: first.id }).name, "电池");
 assert.equal(call("storage.get", { id: first.id }).tags.length, 2);
-db.exec("DROP TRIGGER reject_log");
+db.exec("DROP TRIGGER reject_mapping_insert; DROP TRIGGER reject_mapping_update");
 // ── 配置：声明交给宿主，读取走 api.config.values()，旧 action 变兼容层 ──
 // 声明形状自检（宿主 register 时已校验过一遍，这里守住事实源不被改坏）。
 const decl = configDecl();
@@ -197,9 +197,6 @@ assert.equal(
 );
 // Restore into a clean database, with tags restored first.
 const db2 = new DatabaseSync(":memory:");
-db2.exec(
-  "CREATE TABLE sync_change_log(seq INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)",
-);
 const api2 = { ...api, db: db2, action: () => {}, emit: () => {} };
 setup(api2);
 assert.equal(importStorageData(api2, JSON.stringify(backup)).ok, false);
@@ -217,7 +214,7 @@ const incoming = {
   ...backup,
   storage: backup.storage.map((r) => ({ ...r, remark: "新备份", updated_at: r.updated_at + 10000 })),
 };
-db2.exec("CREATE TRIGGER reject_log BEFORE INSERT ON sync_change_log BEGIN SELECT RAISE(ABORT,'backup rollback'); END");
+db2.exec("CREATE TRIGGER reject_storage_update BEFORE UPDATE ON storage BEGIN SELECT RAISE(ABORT,'backup rollback'); END");
 result = importStorageData(api2, JSON.stringify(incoming));
 assert.equal(result.ok, false);
 assert.equal(result.imported, 0);
@@ -225,9 +222,6 @@ assert.notEqual(db2.prepare("SELECT remark FROM storage LIMIT 1").get().remark, 
 db2.close();
 // Real tags import merges t1 into existing t0; storage resolves its snapshot.
 const db3 = new DatabaseSync(":memory:");
-db3.exec(
-  "CREATE TABLE sync_change_log(seq INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op TEXT,payload TEXT,origin TEXT,updated_at INTEGER)",
-);
 ensureTagsSchema(db3, () => {});
 const api3 = { ...api, db: db3, action: () => {}, emit: () => {} };
 setup(api3);
@@ -292,7 +286,7 @@ for (const tagReferences of [
 // Remapping and storage rows also roll back together on a failed mapping log.
 const beforeRollback = db3.prepare("SELECT remark FROM storage WHERE id=?").get(first.id).remark;
 db3.exec(
-  "CREATE TRIGGER reject_mapping_log BEFORE INSERT ON sync_change_log WHEN NEW.table_name='tag_mapping' BEGIN SELECT RAISE(ABORT,'mapped backup rollback'); END",
+  "CREATE TRIGGER reject_mapping_log BEFORE INSERT ON tag_mapping BEGIN SELECT RAISE(ABORT,'mapped backup rollback'); END",
 );
 result = importStorageData(api3, JSON.stringify(incoming), { policy: "overwrite" });
 assert.equal(result.ok, false);
@@ -332,9 +326,6 @@ assert.deepEqual(domain.capability.requires, []);
 for (const def of Object.values(defs)) for (const key of def.input.required || []) assert.ok(def.input.properties[key]);
 // 1.5.0 -> 1.5.1：老库缺 location 列时必须幂等补列且原数据不丢。
 const db4 = new DatabaseSync(":memory:");
-db4.exec(
-  "CREATE TABLE sync_change_log(seq INTEGER PRIMARY KEY,table_name TEXT,row_id TEXT,op,payload TEXT,origin TEXT,updated_at INTEGER)",
-);
 db4.exec(
   "CREATE TABLE storage (id TEXT PRIMARY KEY,name TEXT NOT NULL,brand TEXT NOT NULL DEFAULT '',unit TEXT NOT NULL DEFAULT '',stock TEXT NOT NULL DEFAULT '',img_list TEXT NOT NULL DEFAULT '[]',remark TEXT NOT NULL DEFAULT '',created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,deleted_at INTEGER,rev INTEGER NOT NULL DEFAULT 1)",
 );
