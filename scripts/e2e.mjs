@@ -74,6 +74,8 @@ const tests = [
   "scripts/test-sync-cloud-reset.mjs",
   "scripts/test-sync-compare.mjs",
   "scripts/test-sync-partial-row.mjs",
+  "scripts/test-sync-conflict-list.mjs",
+  "scripts/test-host-conflict-ui.mjs",
 ];
 
 for (const test of tests) {

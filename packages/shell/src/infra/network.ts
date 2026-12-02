@@ -2,7 +2,7 @@ import { sessionKey } from "../session/roles.js";
 import { actionErrorText } from "../actions/action-output.js";
 import { randomUUID } from "node:crypto";
 import { getSyncStateText, setSyncStateText } from "@wb/core";
-import { SyncEngine, SyncHttpError, listConflicts, resolveConflict, type SyncTransport, type SyncDomain } from "../sync/sync.js";
+import { SyncEngine, SyncHttpError, listConflicts, pruneConflicts, resolveConflict, type SyncTransport, type SyncDomain } from "../sync/sync.js";
 import { BackupError, createBackup, importBackup, normalizeBackupFormat, normalizeImportPolicy } from "./backup.js";
 import type { Subscriber } from "../types/host-types.js";
 import { publicCategories } from "./categories.js";
@@ -463,6 +463,11 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
               if (p === "/sync/conflicts" && m === "GET") {
                 const limit = Number(url.searchParams.get("limit") ?? "100");
                 return send(200, { ok: true, conflicts: listConflicts(state.db, limit) });
+              }
+              // 清理「已自动处置」的冲突留档：只删本地记录，不碰业务数据。
+              if (p === "/sync/conflicts/prune" && m === "POST") {
+                const removed = pruneConflicts(state.db);
+                return send(200, { ok: true, removed });
               }
               const conflictM = /^\/sync\/conflicts\/(\d+)\/resolve$/.exec(p);
               if (conflictM && m === "POST") {

@@ -1,7 +1,7 @@
 import { applyIncoming } from "./sync-incoming.js";
 import type { SyncDomain, SyncTableBinding, SyncTransport, SyncSummaryRow } from "./sync-types.js";
 export * from "./sync-types.js";
-export { listConflicts, resolveConflict } from "./sync-conflicts.js";
+export { listConflicts, pruneConflicts, resolveConflict } from "./sync-conflicts.js";
 import type { DatabaseSync } from "node:sqlite";
 import type { SyncRow } from "@wb/sdk";
 import { getSyncStateText, recordDeadLetter, setSyncStateText, tableExists, writeConflict } from "@wb/core";

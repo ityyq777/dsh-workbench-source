@@ -977,10 +977,28 @@ var require_locale2 = __commonJS({
         sync_failed_tables: "\u5931\u8D25\u7684\u8868",
         sync_clock: "\u65F6\u949F\u504F\u79FB",
         sync_no_conflicts: "\u6CA1\u6709\u5F85\u5904\u7406\u7684\u51B2\u7A81",
-        sync_conflict_hint: "\u540C\u4E00\u884C\u5728\u672C\u5730\u548C\u4E91\u7AEF\u90FD\u88AB\u4FEE\u6539\uFF0C\u9009\u62E9\u4FDD\u7559\u54EA\u4E2A\u7248\u672C",
+        sync_conflict_hint: "\u51B2\u7A81\u7559\u6863\uFF1A\u8FD9\u4E9B\u884C\u66FE\u88AB\u4E91\u7AEF\u7248\u672C\u8986\u76D6\uFF08\u5DF2\u81EA\u52A8\u6309\u4E91\u7AEF\u5904\u7F6E\uFF09\u3002\u5C55\u5F00\u53EF\u9010\u5B57\u6BB5\u5BF9\u7167\uFF0C\u4E5F\u53EF\u4EE5\u6539\u56DE\u672C\u5730",
+        conflict_auto_resolved: "\u5DF2\u81EA\u52A8\u6309\u4E91\u7AEF\u5904\u7F6E",
+        conflict_pending: "\u5F85\u5904\u7F6E",
+        conflict_prune: "\u6E05\u7406\u7559\u6863",
         sync_keep_local: "\u4FDD\u7559\u672C\u5730",
         sync_keep_server: "\u91C7\u7528\u4E91\u7AEF",
         sync_dismiss: "\u5FFD\u7565",
+        conflict_diff_count: "\u5DEE\u5F02 {n} \u5904\uFF08\u5176\u4F59 {same} \u4E2A\u5B57\u6BB5\u4E00\u81F4\uFF09",
+        conflict_same_all: "\u4E24\u7AEF\u5185\u5BB9\u4E00\u81F4\uFF0C\u53EA\u6709\u65F6\u95F4\u6216\u6765\u6E90\u4E0D\u540C",
+        conflict_show_diff: "\u5C55\u5F00\u5BF9\u7167",
+        conflict_hide_diff: "\u6536\u8D77\u5BF9\u7167",
+        conflict_diff_table: "\u672C\u5730\u4E0E\u4E91\u7AEF\u5B57\u6BB5\u5BF9\u7167",
+        conflict_field: "\u5B57\u6BB5",
+        conflict_local_value: "\u672C\u5730",
+        conflict_server_value: "\u4E91\u7AEF",
+        conflict_local_time: "\u672C\u5730\u66F4\u65B0\u4E8E",
+        conflict_server_time: "\u4E91\u7AEF\u66F4\u65B0\u4E8E",
+        conflict_local_missing: "\u672C\u673A\u6CA1\u6709\u8FD9\u4E00\u884C\uFF1A\u91C7\u7528\u4E91\u7AEF\u4F1A\u65B0\u589E\u5230\u672C\u673A\u3002",
+        conflict_server_missing: "\u4E91\u7AEF\u6CA1\u6709\u8FD9\u4E00\u884C\uFF1A\u4FDD\u7559\u672C\u5730\u4F1A\u628A\u5B83\u8865\u4F20\u4E0A\u53BB\u3002",
+        conflict_no_diff: "\u4E24\u7AEF\u6574\u884C\u5185\u5BB9\u4E00\u81F4\uFF0C\u53EA\u662F\u591A\u8BB0\u4E86\u4E00\u6761\u51B2\u7A81\u3002",
+        conflict_only_changed: "\u53EA\u770B\u5DEE\u5F02\u5B57\u6BB5",
+        conflict_all_fields: "\u663E\u793A\u5168\u90E8 {n} \u4E2A\u5B57\u6BB5",
         sync_resolve_failed: "\u51B2\u7A81\u5904\u7406\u5931\u8D25",
         sync_ok: "\u540C\u6B65\u5B8C\u6210",
         sync_partial: "\u90E8\u5206\u8868\u540C\u6B65\u5931\u8D25",
@@ -1400,10 +1418,28 @@ var require_locale2 = __commonJS({
         sync_failed_tables: "Failed tables",
         sync_clock: "Clock offset",
         sync_no_conflicts: "No pending conflicts",
-        sync_conflict_hint: "The same row changed locally and remotely; choose which version to keep",
+        sync_conflict_hint: "Conflict archive: the cloud version overwrote these rows (auto-resolved). Expand to compare field by field, or restore local",
+        conflict_auto_resolved: "auto-resolved to cloud",
+        conflict_pending: "pending",
+        conflict_prune: "Clear archive",
         sync_keep_local: "Keep local",
         sync_keep_server: "Use remote",
         sync_dismiss: "Dismiss",
+        conflict_diff_count: "{n} field(s) differ ({same} identical)",
+        conflict_same_all: "Same content; only timestamp or source differs",
+        conflict_show_diff: "Show comparison",
+        conflict_hide_diff: "Hide comparison",
+        conflict_diff_table: "Local vs cloud fields",
+        conflict_field: "Field",
+        conflict_local_value: "Local",
+        conflict_server_value: "Cloud",
+        conflict_local_time: "local updated",
+        conflict_server_time: "cloud updated",
+        conflict_local_missing: "This row is missing locally: choosing cloud adds it here.",
+        conflict_server_missing: "This row is missing in the cloud: keeping local will upload it.",
+        conflict_no_diff: "The whole row is identical; a conflict was recorded anyway.",
+        conflict_only_changed: "Only differing fields",
+        conflict_all_fields: "Show all {n} fields",
         sync_resolve_failed: "Failed to resolve conflict",
         sync_ok: "Sync complete",
         sync_partial: "Some tables failed",
@@ -2877,11 +2913,37 @@ var require_styles3 = __commonJS({
       ".wb-audit-pager{display:flex;align-items:center;gap:10px;margin-top:12px}",
       ".wb-sync-status{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.7;margin-top:10px;line-height:1.6}",
       ".wb-sync-status b{font-weight:600;opacity:.9}",
-      ".wb-conflict{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--wb-line);font-size:12px}",
+      ".wb-conflict{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--wb-line);font-size:12px}",
       ".wb-conflict:first-of-type{border-top:0;padding-top:0}",
-      ".wb-conflict-main{min-width:0;display:flex;flex-direction:column;gap:2px}",
-      ".wb-conflict-meta{font-size:11px;opacity:.55;word-break:break-word}",
+      ".wb-conflict-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;flex-wrap:wrap}",
+      ".wb-conflict-main{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wb-conflict-id{word-break:break-all}",
+      ".wb-conflict-meta{font-size:11px;opacity:.55;word-break:break-word;display:flex;align-items:center;gap:6px;flex-wrap:wrap}",
+      ".wb-conflict-kind{font-family:var(--wb-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)}",
+      ".wb-conflict-done,.wb-conflict-pending{border-radius:999px;padding:0 6px;line-height:16px;font-size:10px;opacity:1}",
+      ".wb-conflict-done{background:var(--wb-surface);color:var(--wb-muted)}",
+      ".wb-conflict-pending{background:var(--wb-warn);color:var(--wb-card)}",
+      ".wb-conflict-prune{margin-left:auto}",
       ".wb-conflict-actions{display:flex;gap:6px;flex:none}",
+      ".wb-conflict-toggle{display:flex;align-items:center;gap:6px;align-self:flex-start;margin-left:-6px;padding:2px 6px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:11px;opacity:.82;cursor:pointer;text-align:left}",
+      ".wb-conflict-toggle:hover{background:var(--wb-surface);opacity:1}",
+      ".wb-conflict-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wb-conflict-caret{width:10px;flex:none;opacity:.7}",
+      ".wb-conflict-toggle-hint{opacity:.6}",
+      ".wb-conflict-body{display:flex;flex-direction:column;gap:6px}",
+      ".wb-conflict-note{font-size:11px;line-height:1.6;opacity:.75;border-left:2px solid var(--wb-warn);padding-left:8px}",
+      ".wb-conflict-diff{border:1px solid var(--wb-line);border-radius:8px;overflow:hidden}",
+      ".wb-conflict-row{display:grid;grid-template-columns:minmax(76px,140px) minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--wb-line)}",
+      ".wb-conflict-row+.wb-conflict-row{margin-top:1px}",
+      ".wb-conflict-row>span{min-width:0;padding:5px 8px;background:var(--wb-card);word-break:break-all;white-space:pre-wrap;max-height:96px;overflow:auto}",
+      ".wb-conflict-tr>span{font-size:11px;opacity:.6;background:var(--wb-surface)}",
+      ".wb-conflict-row.same>span{opacity:.55}",
+      ".wb-conflict-row:not(.wb-conflict-tr):not(.same)>span:nth-child(2){box-shadow:inset 2px 0 0 var(--wb-accent)}",
+      ".wb-conflict-row:not(.wb-conflict-tr):not(.same)>span:nth-child(3){box-shadow:inset 2px 0 0 var(--wb-ok)}",
+      ".wb-conflict-field{font-family:var(--wb-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px}",
+      ".wb-conflict-val.muted{opacity:.5;font-style:italic}",
+      ".wb-conflict-more{align-self:flex-start;border:0;background:transparent;color:var(--wb-accent);font:inherit;font-size:11px;padding:0;cursor:pointer}",
+      ".wb-conflict-more:hover{text-decoration:underline}",
       require_styles(),
       ".wb-search-wrap{position:relative;display:flex;flex-direction:column;gap:6px}",
       ".wb-search-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface)}",
@@ -12641,6 +12703,119 @@ var require_slot_outlet = __commonJS({
   }
 });
 
+// packages/shell/client/conflict-diff.cjs
+var require_conflict_diff = __commonJS({
+  "packages/shell/client/conflict-diff.cjs"(exports2, module2) {
+    "use strict";
+    var FIELD_LABELS = {
+      id: { zh: "ID", en: "ID" },
+      title: { zh: "\u6807\u9898", en: "Title" },
+      name: { zh: "\u540D\u79F0", en: "Name" },
+      description: { zh: "\u8BF4\u660E", en: "Description" },
+      status: { zh: "\u72B6\u6001", en: "Status" },
+      priority: { zh: "\u4F18\u5148\u7EA7", en: "Priority" },
+      difficulty: { zh: "\u96BE\u5EA6", en: "Difficulty" },
+      owner: { zh: "\u8D1F\u8D23\u4EBA", en: "Owner" },
+      tags: { zh: "\u6807\u7B7E", en: "Tags" },
+      target_date: { zh: "\u76EE\u6807\u65E5\u671F", en: "Target date" },
+      publish_date: { zh: "\u53D1\u5E03\u65E5\u671F", en: "Published" },
+      done_date: { zh: "\u5B8C\u6210\u65E5\u671F", en: "Done date" },
+      shutdown_date: { zh: "\u5173\u95ED\u65E5\u671F", en: "Closed date" },
+      created_at: { zh: "\u521B\u5EFA\u65F6\u95F4", en: "Created" },
+      updated_at: { zh: "\u66F4\u65B0\u65F6\u95F4", en: "Updated" },
+      deleted_at: { zh: "\u5220\u9664\u65F6\u95F4", en: "Deleted" },
+      claimed_at: { zh: "\u63A5\u53D6\u65F6\u95F4", en: "Claimed" },
+      claim_token: { zh: "\u63A5\u53D6\u4EE4\u724C", en: "Claim token" },
+      rev: { zh: "\u7248\u672C\u53F7", en: "Rev" },
+      table_id: { zh: "\u4EFB\u52A1\u8868", en: "Table" },
+      timeline_key: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
+      path: { zh: "\u8DEF\u5F84", en: "Path" },
+      parent_id: { zh: "\u4E0A\u7EA7\u8282\u70B9", en: "Parent" },
+      sort: { zh: "\u6392\u5E8F", en: "Sort" },
+      item_type: { zh: "\u5BF9\u8C61\u7C7B\u578B", en: "Item type" },
+      item_id: { zh: "\u5BF9\u8C61 ID", en: "Item ID" },
+      tag_id: { zh: "\u6807\u7B7E ID", en: "Tag ID" }
+    };
+    function stringify(value) {
+      if (value === void 0 || value === null) return "";
+      if (typeof value === "string") return value;
+      try {
+        return JSON.stringify(value);
+      } catch (e) {
+        return String(value);
+      }
+    }
+    function parsePayload(value) {
+      if (value === void 0 || value === null || value === "") return null;
+      if (typeof value === "object") return value;
+      try {
+        var parsed = JSON.parse(String(value));
+        return parsed && typeof parsed === "object" ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function isTimestampKey(key) {
+      return /(^|_)(at|time)$/i.test(key);
+    }
+    function formatValue(key, value, lang) {
+      if (value === void 0 || value === null || value === "") return "\u2014";
+      if (isTimestampKey(key) && typeof value === "number" && value > 0) {
+        var date = new Date(value);
+        if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
+      }
+      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "\u662F" : "\u5426";
+      return stringify(value);
+    }
+    function diffPayload(localRaw, serverRaw, lang) {
+      var local = parsePayload(localRaw);
+      var server = parsePayload(serverRaw);
+      var keys = {};
+      Object.keys(local || {}).forEach(function(key) {
+        keys[key] = true;
+      });
+      Object.keys(server || {}).forEach(function(key) {
+        keys[key] = true;
+      });
+      var fields = Object.keys(keys).sort().map(function(key) {
+        var left = local ? local[key] : void 0;
+        var right = server ? server[key] : void 0;
+        return {
+          key,
+          label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
+          localText: local ? formatValue(key, left, lang) : "\u2014",
+          serverText: server ? formatValue(key, right, lang) : "\u2014",
+          same: stringify(left) === stringify(right)
+        };
+      });
+      var changed = fields.filter(function(field) {
+        return !field.same;
+      });
+      return {
+        fields,
+        changed,
+        same: fields.length - changed.length,
+        localMissing: !local,
+        serverMissing: !server
+      };
+    }
+    function kindLabel(kind, lang) {
+      var en = lang === "en";
+      if (kind === "push") return en ? "local push rejected" : "\u672C\u673A\u63A8\u9001\u88AB\u62D2";
+      if (kind === "pull") return en ? "cloud newer on pull" : "\u62C9\u53D6\u65F6\u53D1\u73B0\u672C\u673A\u4E5F\u6539\u8FC7";
+      if (!kind) return en ? "unknown" : "\u672A\u77E5\u6765\u6E90";
+      return String(kind);
+    }
+    module2.exports = {
+      FIELD_LABELS,
+      parsePayload,
+      formatValue,
+      diffPayload,
+      kindLabel
+    };
+  }
+});
+
 // packages/shell/client/backup-tab.cjs
 var require_backup_tab = __commonJS({
   "packages/shell/client/backup-tab.cjs"(exports2, module2) {
@@ -13164,8 +13339,93 @@ var require_system_tabs = __commonJS({
   "packages/shell/client/system-tabs.cjs"(exports2, module2) {
     "use strict";
     var SW = require_switch();
+    var ConflictDiff = require_conflict_diff();
     module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
       var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
+      function fill(template, values) {
+        if (typeof template !== "string") return "";
+        return template.replace(/\{(\w+)\}/g, function(match, key) {
+          return values && values[key] !== void 0 ? String(values[key]) : match;
+        });
+      }
+      function ConflictRow(props) {
+        var c = props.conflict || {};
+        var t = props.t;
+        var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
+        var openState = react2.useState(props.defaultOpen === true);
+        var open = openState[0];
+        var setOpen = openState[1];
+        var allState = react2.useState(false);
+        var showAll = allState[0];
+        var setShowAll = allState[1];
+        var fields = showAll ? diff.fields : diff.changed;
+        var summary = diff.changed.length ? fill(t("conflict_diff_count"), { n: diff.changed.length, same: diff.same }) : t("conflict_same_all");
+        var head = jsx2.jsxs("div", { className: "wb-conflict-head", children: [
+          jsx2.jsxs("div", { className: "wb-conflict-main", children: [
+            jsx2.jsxs("div", { className: "wb-conflict-id", children: [jsx2.jsx("b", { children: c.table_name || "" }), " \xB7 ", c.row_id || ""] }),
+            jsx2.jsxs("div", { className: "wb-conflict-meta", children: [
+              jsx2.jsx("span", { className: "wb-conflict-kind", children: ConflictDiff.kindLabel(c.kind, props.lang) }),
+              c.resolved_at ? jsx2.jsx("span", { className: "wb-conflict-done", children: t("conflict_auto_resolved") + " " + new Date(c.resolved_at).toLocaleString() }) : jsx2.jsx("span", { className: "wb-conflict-pending", children: t("conflict_pending") }),
+              c.local_updated_at ? " \xB7 " + t("conflict_local_time") + " " + new Date(c.local_updated_at).toLocaleString() : "",
+              c.server_updated_at ? " \xB7 " + t("conflict_server_time") + " " + new Date(c.server_updated_at).toLocaleString() : ""
+            ] })
+          ] }),
+          jsx2.jsxs("div", { className: "wb-conflict-actions", children: [
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "keep_local");
+            }, children: t("sync_keep_local") }),
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "keep_server");
+            }, children: t("sync_keep_server") }),
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "dismiss");
+            }, children: t("sync_dismiss") })
+          ] })
+        ] });
+        var toggle = jsx2.jsx("button", {
+          type: "button",
+          className: "wb-conflict-toggle",
+          "aria-expanded": open ? "true" : "false",
+          onClick: function() {
+            setOpen(!open);
+          },
+          children: [
+            jsx2.jsx("span", { className: "wb-conflict-caret", children: open ? "\u25BE" : "\u25B8" }),
+            jsx2.jsx("span", { children: summary }),
+            jsx2.jsx("span", { className: "wb-conflict-toggle-hint", children: open ? t("conflict_hide_diff") : t("conflict_show_diff") })
+          ]
+        });
+        var body = null;
+        if (open) {
+          var banner = null;
+          if (diff.localMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_local_missing") });
+          else if (diff.serverMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_server_missing") });
+          var table = fields.length ? jsx2.jsxs("div", { className: "wb-conflict-diff", role: "table", "aria-label": t("conflict_diff_table"), children: [
+            jsx2.jsxs("div", { className: "wb-conflict-row wb-conflict-tr", role: "row", children: [
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_field") }),
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_local_value") }),
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_server_value") })
+            ] }),
+            fields.map(function(field) {
+              return jsx2.jsxs("div", { className: "wb-conflict-row" + (field.same ? " same" : ""), role: "row", children: [
+                jsx2.jsx("span", { className: "wb-conflict-field", role: "cell", title: field.key, children: field.label }),
+                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.localMissing ? " muted" : ""), role: "cell", children: field.localText }),
+                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.serverMissing ? " muted" : ""), role: "cell", children: field.serverText })
+              ] }, field.key);
+            })
+          ] }) : null;
+          var foot = diff.changed.length ? null : jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_no_diff") });
+          body = jsx2.jsxs("div", { className: "wb-conflict-body", children: [
+            banner,
+            diff.changed.length === 0 && !diff.localMissing && !diff.serverMissing ? foot : null,
+            table,
+            diff.changed.length ? jsx2.jsx("button", { type: "button", className: "wb-conflict-more", onClick: function() {
+              setShowAll(!showAll);
+            }, children: showAll ? t("conflict_only_changed") : fill(t("conflict_all_fields"), { n: diff.fields.length }) }) : null
+          ] });
+        }
+        return jsx2.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
+      }
       function AccountTab2(props) {
         var t = props.t;
         var api = useApi2();
@@ -13220,6 +13480,12 @@ var require_system_tabs = __commonJS({
           api.post("/account/login", { email: form.email, password: form.password, signup: form.signup }).then(function(r) {
             setMsg(r.ok ? "" : r.error || "failed");
             refresh();
+          });
+        }
+        function prune() {
+          api.post("/sync/conflicts/prune", {}).then(function(r) {
+            setMsg(r && r.ok ? "" : t("sync_resolve_failed"));
+            refreshSync();
           });
         }
         function resolve(id, action) {
@@ -13326,27 +13592,12 @@ var require_system_tabs = __commonJS({
           ] }),
           jsx2.jsxs("div", { className: "wb-card", children: [
             jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("sync_conflicts") + " (" + conflicts.length + ")" }),
-              jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") })
+              jsx2.jsx("h3", { children: t("sync_conflicts") + " (" + (syncStatus && syncStatus.conflicts || conflicts.length) + ")" }),
+              jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
+              conflicts.length ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: prune, children: t("conflict_prune") }) : null
             ] }),
             conflicts.length ? conflicts.map(function(c) {
-              return jsx2.jsxs("div", { className: "wb-conflict", children: [
-                jsx2.jsxs("div", { className: "wb-conflict-main", children: [
-                  jsx2.jsx("div", { children: (c.table_name || "") + " \xB7 " + (c.row_id || "") }),
-                  jsx2.jsx("div", { className: "wb-conflict-meta", children: (c.kind || "") + (c.server_updated_at ? " \xB7 " + new Date(c.server_updated_at).toLocaleString() : "") })
-                ] }),
-                jsx2.jsxs("div", { className: "wb-conflict-actions", children: [
-                  jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-                    resolve(c.id, "keep_local");
-                  }, children: t("sync_keep_local") }),
-                  jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-                    resolve(c.id, "keep_server");
-                  }, children: t("sync_keep_server") }),
-                  jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-                    resolve(c.id, "dismiss");
-                  }, children: t("sync_dismiss") })
-                ] })
-              ] }, c.id);
+              return jsx2.jsx(ConflictRow, { conflict: c, t, lang: props.lang, onResolve: resolve }, c.id);
             }) : jsx2.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") })
           ] })
         ] });
@@ -13572,7 +13823,7 @@ var require_system_tabs = __commonJS({
           ] })
         ] });
       }
-      return { AccountTab: AccountTab2, BackupTab: BackupTab2, AuditTab: AuditTab2 };
+      return { AccountTab: AccountTab2, BackupTab: BackupTab2, AuditTab: AuditTab2, ConflictRow };
     };
   }
 });
@@ -15391,7 +15642,7 @@ function WorkbenchPage(props) {
   }
   if (route === "account") {
     return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_account"), t("account_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: AccountTab, api, t, openConfig: function() {
+      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_account"), t("account_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: AccountTab, api, t, lang, openConfig: function() {
         go("config");
       } }, "account")] })
     ] });

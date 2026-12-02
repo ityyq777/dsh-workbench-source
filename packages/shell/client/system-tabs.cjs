@@ -1,10 +1,91 @@
 // 布尔开关走共享控件（wbctl-*），样式由 shell/client/styles.cjs 统一注入。
 var SW = require("../../addons/lib/switch.cjs");
+// 冲突对照：把 local_payload / server_payload 拆成字段级差异（纯函数，单独回归）。
+var ConflictDiff = require("./conflict-diff.cjs");
 
 // 管理页面组件；注入既有宿主依赖，无顶层副作用或循环依赖。
 module.exports = function createSystemTabs(react, jsx, useApi) {
 // 备份页单独成文件：格式选择、拖拽导入、结果回执已经把这块撑得比其它系统页大。
 var BackupTab = require("./backup-tab.cjs")(react, jsx).BackupTab;
+// 极简模板填充：文案里的 {n} / {same} 由调用方给值，缺失时保留原样便于发现漏填。
+function fill(template, values) {
+  if (typeof template !== "string") return "";
+  return template.replace(/\{(\w+)\}/g, function (match, key) {
+    return values && values[key] !== undefined ? String(values[key]) : match;
+  });
+}
+
+// 一条冲突：头部是「表 · 行 id」与来源，下面是可展开的字段级对照。
+// 用户要在这三选一之前知道两边到底差在哪，所以默认收起、按钮上直接报差异条数。
+function ConflictRow(props) {
+  var c = props.conflict || {};
+  var t = props.t;
+  var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
+  var openState = react.useState(props.defaultOpen === true); var open = openState[0]; var setOpen = openState[1];
+  var allState = react.useState(false); var showAll = allState[0]; var setShowAll = allState[1];
+  var fields = showAll ? diff.fields : diff.changed;
+  var summary = diff.changed.length
+    ? fill(t("conflict_diff_count"), { n: diff.changed.length, same: diff.same })
+    : t("conflict_same_all");
+  var head = jsx.jsxs("div", { className: "wb-conflict-head", children: [
+    jsx.jsxs("div", { className: "wb-conflict-main", children: [
+      jsx.jsxs("div", { className: "wb-conflict-id", children: [jsx.jsx("b", { children: c.table_name || "" }), " · ", c.row_id || ""] }),
+      jsx.jsxs("div", { className: "wb-conflict-meta", children: [
+        jsx.jsx("span", { className: "wb-conflict-kind", children: ConflictDiff.kindLabel(c.kind, props.lang) }),
+        c.resolved_at
+          ? jsx.jsx("span", { className: "wb-conflict-done", children: t("conflict_auto_resolved") + " " + new Date(c.resolved_at).toLocaleString() })
+          : jsx.jsx("span", { className: "wb-conflict-pending", children: t("conflict_pending") }),
+        c.local_updated_at ? " · " + t("conflict_local_time") + " " + new Date(c.local_updated_at).toLocaleString() : "",
+        c.server_updated_at ? " · " + t("conflict_server_time") + " " + new Date(c.server_updated_at).toLocaleString() : "",
+      ] }),
+    ] }),
+    jsx.jsxs("div", { className: "wb-conflict-actions", children: [
+      jsx.jsx("button", { className: "wb-btn ghost", onClick: function () { props.onResolve(c.id, "keep_local"); }, children: t("sync_keep_local") }),
+      jsx.jsx("button", { className: "wb-btn ghost", onClick: function () { props.onResolve(c.id, "keep_server"); }, children: t("sync_keep_server") }),
+      jsx.jsx("button", { className: "wb-btn ghost", onClick: function () { props.onResolve(c.id, "dismiss"); }, children: t("sync_dismiss") }),
+    ] }),
+  ] });
+  var toggle = jsx.jsx("button", {
+    type: "button",
+    className: "wb-conflict-toggle",
+    "aria-expanded": open ? "true" : "false",
+    onClick: function () { setOpen(!open); },
+    children: [
+      jsx.jsx("span", { className: "wb-conflict-caret", children: open ? "▾" : "▸" }),
+      jsx.jsx("span", { children: summary }),
+      jsx.jsx("span", { className: "wb-conflict-toggle-hint", children: open ? t("conflict_hide_diff") : t("conflict_show_diff") }),
+    ],
+  });
+  var body = null;
+  if (open) {
+    var banner = null;
+    if (diff.localMissing) banner = jsx.jsx("div", { className: "wb-conflict-note", children: t("conflict_local_missing") });
+    else if (diff.serverMissing) banner = jsx.jsx("div", { className: "wb-conflict-note", children: t("conflict_server_missing") });
+    var table = fields.length ? jsx.jsxs("div", { className: "wb-conflict-diff", role: "table", "aria-label": t("conflict_diff_table"), children: [
+      jsx.jsxs("div", { className: "wb-conflict-row wb-conflict-tr", role: "row", children: [
+        jsx.jsx("span", { role: "columnheader", children: t("conflict_field") }),
+        jsx.jsx("span", { role: "columnheader", children: t("conflict_local_value") }),
+        jsx.jsx("span", { role: "columnheader", children: t("conflict_server_value") }),
+      ] }),
+      fields.map(function (field) {
+        return jsx.jsxs("div", { className: "wb-conflict-row" + (field.same ? " same" : ""), role: "row", children: [
+          jsx.jsx("span", { className: "wb-conflict-field", role: "cell", title: field.key, children: field.label }),
+          jsx.jsx("span", { className: "wb-conflict-val" + (diff.localMissing ? " muted" : ""), role: "cell", children: field.localText }),
+          jsx.jsx("span", { className: "wb-conflict-val" + (diff.serverMissing ? " muted" : ""), role: "cell", children: field.serverText }),
+        ] }, field.key);
+      }),
+    ] }) : null;
+    var foot = diff.changed.length ? null : jsx.jsx("div", { className: "wb-conflict-note", children: t("conflict_no_diff") });
+    body = jsx.jsxs("div", { className: "wb-conflict-body", children: [
+      banner,
+      diff.changed.length === 0 && !diff.localMissing && !diff.serverMissing ? foot : null,
+      table,
+      diff.changed.length ? jsx.jsx("button", { type: "button", className: "wb-conflict-more", onClick: function () { setShowAll(!showAll); }, children: showAll ? t("conflict_only_changed") : fill(t("conflict_all_fields"), { n: diff.fields.length }) }) : null,
+    ] });
+  }
+  return jsx.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
+}
+
 function AccountTab(props) {
   var t = props.t;
   var api = useApi();
@@ -37,6 +118,12 @@ function AccountTab(props) {
     api.post("/account/login", { email: form.email, password: form.password, signup: form.signup }).then(function (r) {
       setMsg(r.ok ? "" : (r.error || "failed"));
       refresh();
+    });
+  }
+  function prune() {
+    api.post("/sync/conflicts/prune", {}).then(function (r) {
+      setMsg(r && r.ok ? "" : t("sync_resolve_failed"));
+      refreshSync();
     });
   }
   function resolve(id, action) {
@@ -136,21 +223,12 @@ function AccountTab(props) {
     ] }),
     jsx.jsxs("div", { className: "wb-card", children: [
       jsx.jsxs("div", { className: "wb-sec", children: [
-        jsx.jsx("h3", { children: t("sync_conflicts") + " (" + conflicts.length + ")" }),
+        jsx.jsx("h3", { children: t("sync_conflicts") + " (" + ((syncStatus && syncStatus.conflicts) || conflicts.length) + ")" }),
         jsx.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
+        conflicts.length ? jsx.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: prune, children: t("conflict_prune") }) : null,
       ] }),
       conflicts.length ? conflicts.map(function (c) {
-        return jsx.jsxs("div", { className: "wb-conflict", children: [
-          jsx.jsxs("div", { className: "wb-conflict-main", children: [
-            jsx.jsx("div", { children: (c.table_name || "") + " · " + (c.row_id || "") }),
-            jsx.jsx("div", { className: "wb-conflict-meta", children: (c.kind || "") + (c.server_updated_at ? " · " + new Date(c.server_updated_at).toLocaleString() : "") }),
-          ] }),
-          jsx.jsxs("div", { className: "wb-conflict-actions", children: [
-            jsx.jsx("button", { className: "wb-btn ghost", onClick: function () { resolve(c.id, "keep_local"); }, children: t("sync_keep_local") }),
-            jsx.jsx("button", { className: "wb-btn ghost", onClick: function () { resolve(c.id, "keep_server"); }, children: t("sync_keep_server") }),
-            jsx.jsx("button", { className: "wb-btn ghost", onClick: function () { resolve(c.id, "dismiss"); }, children: t("sync_dismiss") }),
-          ] }),
-        ] }, c.id);
+        return jsx.jsx(ConflictRow, { conflict: c, t: t, lang: props.lang, onResolve: resolve }, c.id);
       }) : jsx.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") }),
     ] }),
   ] });
@@ -313,5 +391,5 @@ function AuditTab(props) {
     ] }),
   ] });
 }
-return { AccountTab, BackupTab, AuditTab };
+return { AccountTab, BackupTab, AuditTab, ConflictRow };
 };
