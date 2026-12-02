@@ -7,11 +7,16 @@
 // 口径与保护：
 // 1. 只处理存活任务（deleted_at IS NULL），且只更新 claimed_at 为空/NULL/0 的行，
 //    已有真实值的行绝不覆盖；重复执行第二次更新 0 行（幂等）。
+//    写入时同时把 updated_at 抬到「max(原值+1, 当前时间)」，保证本机这份在 LWW 里是最新的。
 // 2. publish_date 是 YYYY-MM-DD 字符串，按 Asia/Shanghai 时区取当天 00:00:00 的毫秒时间戳。
 //    空值、格式非法、年份超出 2000..今年+1 的行跳过并逐条报告原因。
 // 3. --apply 前先复制数据库快照（含 WAL checkpoint）并记录 sha256，便于回滚。
 // 4. 不改 schema：来源标记写一条 audit_log（actor=script:publish-date-fallback，action=tasks.claimed_at_backfill）。
 // 5. 不写本地变更日志（该表已下线）：这是历史数据的批量回填，不应伪装成一次真实变更往各端推送。
+// 6. updated_at 必须**单调前进**（取 max(原值+1, 当前时间)），绝不能写成 claimed_at。
+//    v3 同步按 updated_at 做 LWW 比对，把 updated_at 写回发布日 00:00 会让本机那份「变旧」，
+//    下一轮同步云端那份（更旧内容、但没有 claimed_at）反而获胜，把刚填好的接取时间覆盖掉——
+//    2026-12-02 的 855 条「push 被拒」冲突就是这么来的。
 //
 // 用法：
 //   node scripts/refresh-claimed-at-from-publish.mjs                 # dry-run（默认，只读）
@@ -166,7 +171,9 @@ function run() {
     console.log('快照：' + snapshot + '\nsha256：' + digest);
 
     ensureAuditLog(db);
-    const update = db.prepare(`UPDATE task SET claimed_at = ?, updated_at = ?
+    // updated_at 单调前进：不写 claimed_at（写回去会让本机那份在 LWW 里变旧，云端旧内容反胜）。
+    const update = db.prepare(`UPDATE task SET claimed_at = ?,
+      updated_at = MAX(COALESCE(updated_at, 0) + 1, ?)
       WHERE id = ? AND (claimed_at IS NULL OR claimed_at = '' OR claimed_at = 0)`);
     let updated = 0;
     let raced = 0;
@@ -174,7 +181,7 @@ function run() {
     db.exec('BEGIN');
     try {
       for (const item of plan.plan) {
-        const changes = Number(update.run(item.claimedAt, item.claimedAt, item.id).changes || 0);
+        const changes = Number(update.run(item.claimedAt, startedAt, item.id).changes || 0);
         if (changes === 1) updated += 1; else raced += 1;
       }
       db.exec('COMMIT');

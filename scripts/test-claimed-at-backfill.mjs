@@ -2,7 +2,8 @@
  * 一次性维护脚本验收：scripts/refresh-claimed-at-from-publish.mjs（任务 01a22f6b）。
  *
  * 在临时库里覆盖：dry-run 零写入、时区口径（Asia/Shanghai 当天 00:00:00）、只补不覆盖、
- * 非法 publish_date 逐条跳过、快照与 sha256、二次执行幂等、audit_log 留痕。
+ * 非法 publish_date 逐条跳过、快照与 sha256、updated_at 单调前进（不能写回发布日，否则
+ * 下一轮 LWW 会让云端旧内容反胜并覆盖掉接取时间）、二次执行幂等、audit_log 留痕。
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -49,7 +50,7 @@ function run(args) {
 
 function read() {
   const db = new DatabaseSync(dbPath, { readOnly: true });
-  const rows = db.prepare('SELECT id, claimed_at FROM task ORDER BY id').all();
+  const rows = db.prepare('SELECT id, claimed_at, updated_at FROM task ORDER BY id').all();
   const audit = db.prepare("SELECT actor, action, target, result FROM audit_log WHERE actor='script:publish-date-fallback'").all();
   db.close();
   return { rows, audit };
@@ -73,6 +74,8 @@ try {
   assert.match(applied, /sha256：[0-9a-f]{64}/);
   const after = read();
   const byId = new Map(after.rows.map((row) => [row.id, row.claimed_at]));
+  const updatedById = new Map(after.rows.map((row) => [row.id, row.updated_at]));
+  const updatedBefore = new Map(before.rows.map((row) => [row.id, row.updated_at]));
   assert.equal(byId.get('ok-1'), Date.parse('2026-03-01T00:00:00+08:00'), '时区口径固定 Asia/Shanghai');
   assert.equal(byId.get('ok-2'), Date.parse('2026-11-21T00:00:00+08:00'));
   assert.equal(byId.get('keep'), 1700000000000, '已有真实接取时间不被覆盖');
@@ -80,6 +83,12 @@ try {
   assert.equal(byId.get('bad-day'), null, '溢出日期保持不变');
   assert.equal(byId.get('no-publish'), null, '缺发布日保持不变');
   assert.equal(byId.get('deleted'), null, '软删除任务不动');
+  // updated_at 必须单调前进（写回发布日会让本机在 LWW 里变旧，云端旧内容反胜）
+  for (const id of ['ok-1', 'ok-2']) {
+    assert.ok(updatedById.get(id) > updatedBefore.get(id), id + ' 的 updated_at 应前进');
+    assert.notEqual(updatedById.get(id), byId.get(id), id + ' 的 updated_at 不能等于 claimed_at');
+  }
+  assert.equal(updatedById.get('keep'), updatedBefore.get('keep'), '不动的行 updated_at 不变');
   assert.equal(after.audit.length, 1, 'apply 写一条 audit_log 留痕');
   assert.equal(after.audit[0].action, 'tasks.claimed_at_backfill');
   assert.equal(after.audit[0].target, 'task×2');
@@ -105,7 +114,7 @@ try {
   run(['--apply']);
   assert.equal(readdirSync(dir).filter((name) => name.includes('.bak-')).length, 2, '第二次回填生成独立快照');
 
-  console.log('CLAIMED-AT BACKFILL PASS: dry-run 只读、时区口径正确、只补不覆盖、非法日期跳过、快照+sha256、幂等、撞名递增');
+  console.log('CLAIMED-AT BACKFILL PASS: dry-run 只读、时区口径正确、只补不覆盖、非法日期跳过、快照+sha256、updated_at 单调前进、幂等、撞名递增');
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { SCHEMA_SQL } from "../packages/core/lib/schema.js";
 import { SyncEngine, SyncClock } from "../packages/shell/lib/sync/sync.js";
 import { writeConflict } from "../packages/core/lib/repo.js";
+import { applyIncoming } from "../packages/shell/lib/sync/sync-incoming.js";
 import { createFakeCloud } from "./sync-fake-cloud.mjs";
 
 function hostDb() {
@@ -168,5 +169,24 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
   assert.equal(JSON.parse(rows[0].server_updated_at ? String(rows[0].local_payload) : "{}").title, "本机4", "应保留最后一次的内容");
 }
 
+// 用例：云端那份比本机旧（本机刚回填/刚改过），落地必须保住本机，不能拿旧副本覆盖
+{
+  const db = hostDb();
+  const cloud = createFakeCloud();
+  const engine = engineFor(db, cloud);
+  // 本机行是新的（updated_at 5000），云端那份还是旧的（3000）且缺 claimed_at
+  db.prepare("INSERT INTO note(id,title,updated_at,deleted_at,rev) VALUES(?,?,?,?,?)").run("stale-1", "本机新标题", 5000, null, 1);
+  cloud.put("note", { id: "stale-1", title: "云端旧标题", updated_at: 3000, deleted_at: null, rev: 1 });
+  const applied = applyIncoming(db, { name: "note", mode: "row" }, cloud.row("note", "stale-1"), 3000);
+  assert.equal(applied, false, "远端更旧时不得落地");
+  const kept = db.prepare("SELECT title, updated_at FROM note WHERE id=?").get("stale-1");
+  assert.equal(kept.title, "本机新标题", "本机较新的内容必须保留");
+  assert.equal(kept.updated_at, 5000);
+  // 同一轮同步会把本机版本推上去，云端随之被抬到 5000
+  await engine.run();
+  assert.equal(cloud.row("note", "stale-1").title, "本机新标题", "下一轮推送应把云端抬到本机版本");
+  assert.equal(cloud.row("note", "stale-1").updated_at, 5000);
+}
+
 db.close();
-console.log("当前状态对比通过：双向补齐、同刻墓碑云端胜、推送被抢先改用云端、软删同步、树表整表覆盖、无变化幂等、冲突按业务实体唯一");
+console.log("当前状态对比通过：双向补齐、同刻墓碑云端胜、推送被抢先改用云端、远端更旧不覆盖本机、软删同步、树表整表覆盖、无变化幂等、冲突按业务实体唯一");

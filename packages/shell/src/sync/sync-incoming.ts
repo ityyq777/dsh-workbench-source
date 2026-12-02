@@ -79,6 +79,15 @@ export function applyIncoming(db: DatabaseSync, table: DomainSyncTable, input: S
         writeConflict(db, table.name, row.id, "unique", "server", other, row, remoteTs, localTs);
       }
     }
+    // 远端更旧就别覆盖本机：LWW 里「更新的一方胜」，云端送来比本机旧的行只可能是
+    // 云端那份还没被本机最新改动追上（例如本机刚回填、云端仍是旧副本）。此时保住本机，
+    // 下一轮推送会把云端抬到同一版本——反过来直接落地就会丢掉本机刚写入的字段
+    // （2026-12-02 的「接取时间被旧云端副本抹掉」就是这条路径）。
+    if (!force && local) {
+      const remoteTs = Number(row.updated_at) || Number(serverTs) || 0;
+      const localTs = Number(local.updated_at) || 0;
+      if (remoteTs < localTs) return false;
+    }
     let applied: boolean;
     if (force) {
       const cols = Object.keys(row);
