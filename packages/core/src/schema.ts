@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS meta (
   k TEXT PRIMARY KEY, v TEXT NOT NULL
 );
 
--- 通用变更日志：写事务内追加；未推送尾部即待同步队列
+-- 本地变更历史：业务插件在写事务内追加，供「变更历史」类界面与审计查询。
+-- 同步不再读取这张表（v3 起按当前状态对比），因此它不再承担待推送队列的职责。
 CREATE TABLE IF NOT EXISTS sync_change_log (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
   table_name TEXT NOT NULL,

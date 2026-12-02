@@ -1,12 +1,10 @@
 import { applyIncoming } from "./sync-incoming.js";
-import { parseObject, stableStringify } from "./sync-values.js";
-import type { SyncDomain, SyncTableBinding, SyncTransport, SyncPullEntry } from "./sync-types.js";
+import type { SyncDomain, SyncTableBinding, SyncTransport, SyncSummaryRow } from "./sync-types.js";
 export * from "./sync-types.js";
 export { listConflicts, resolveConflict } from "./sync-conflicts.js";
 import type { DatabaseSync } from "node:sqlite";
 import type { SyncRow } from "@wb/sdk";
-import { getSyncState, getSyncStateText, recordDeadLetter, writeConflict,
-  setSyncState, setSyncStateText, tableExists } from "@wb/core";
+import { getSyncStateText, recordDeadLetter, setSyncStateText, tableExists, writeConflict } from "@wb/core";
 
 export class SyncHttpError extends Error {
   status: number;
@@ -42,14 +40,14 @@ export class SyncClock {
   }
 }
 
-const SESSION_LIMIT = 200;
+/** 协议版本：v3 只比对「当前状态」，没有变更日志、没有表版本、没有游标。 */
+const PROTOCOL = 3;
+/** 一次推送最多带多少条变更（云端上限 500，取 200 是为了失败时少重传）。 */
 const PUSH_BATCH = 200;
-const PULL_BATCH = 300;
-const TREE_RETRY = 3;
-
-function keyOf(userId: string, table: string, kind: string): string {
-  return kind + ":" + userId + ":" + table;
-}
+/** 一次按 id 取行最多带多少个 id（云端上限 500）。 */
+const ROW_IDS_BATCH = 500;
+/** 摘要分页大小（云端上限 5000，取 2000 让内存与请求体都温和）。 */
+const SUMMARY_LIMIT = 2000;
 
 /** 一轮同步的可见结果。 */
 export interface SyncReport {
@@ -90,7 +88,18 @@ export interface SyncProgress {
   finished_at?: number;
 }
 
-/** 宿主 v2 同步引擎。所有业务差异都在 DomainSyncTable.reconcile 中，引擎只做协议与平台语义。 */
+interface TableOutcome {
+  pushed: number;
+  pulled: number;
+  repaired: number;
+}
+
+/**
+ * 宿主 v3 同步引擎：每张表把「本机当前行」与「云端当前摘要」按 updated_at 对一遍，
+ * 谁新谁赢，双向补齐差异。没有变更日志、没有表版本、没有游标，因此云端被清空、
+ * 换实例、单行脏数据都不会留下「以为同步过了」的静默缺口。
+ * 业务差异（树表合并、唯一键收敛）仍在 DomainSyncTable.reconcile / normalizeIncoming 里。
+ */
 export class SyncEngine {
   private db: DatabaseSync;
   private domains: SyncDomain[];
@@ -189,32 +198,6 @@ export class SyncEngine {
     }
   }
 
-  private maxSeq(table: string): number {
-    const row = this.db
-      .prepare("SELECT MAX(seq) AS n FROM sync_change_log WHERE table_name=?")
-      .get(table) as { n: number | null } | undefined;
-    return row?.n ?? 0;
-  }
-
-  private hasChanges(table: string, after: number): boolean {
-    return Boolean(
-      this.db
-        .prepare("SELECT 1 FROM sync_change_log WHERE table_name=? AND seq>? LIMIT 1")
-        .get(table, after),
-    );
-  }
-
-  private enqueueRepair(table: string, row: SyncRow): void {
-    if (!this.tableExists(table) || !row || !row.id) return;
-    const payload = stableStringify(row);
-    const op = row.deleted_at !== null && row.deleted_at !== undefined ? "delete" : "upsert";
-    this.db
-      .prepare(
-        "INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)",
-      )
-      .run(table, String(row.id), op, payload, "sync-repair", Number(row.updated_at) || this.clock.now());
-  }
-
   private localRow(table: string, rowId: string): SyncRow | null {
     if (!this.tableExists(table)) return null;
     const row = this.db.prepare("SELECT * FROM " + table + " WHERE id=?").get(rowId) as SyncRow | undefined;
@@ -223,7 +206,7 @@ export class SyncEngine {
 
   private applyRemoteRow(table: string, binding: SyncTableBinding, row: SyncRow, serverTs: number): boolean {
     try {
-      return applyIncoming(this.db, binding.table, row, serverTs, tomb => this.enqueueRepair(table, tomb));
+      return applyIncoming(this.db, binding.table, row, serverTs);
     } catch (e) {
       // 单行落库失败（缺列、约束冲突一类脏数据）不能拖垮整张表：记死信跳过，
       // 其余行照常同步，坏行留待人工处理。
@@ -233,18 +216,34 @@ export class SyncEngine {
     }
   }
 
-  /** 把本地 change log 中的条目补成完整行 payload；旧数据 delete payload=null 时从当前行/墓碑补齐。 */
-  private changePayload(table: string, rowId: string, updatedAt: number, payload: string | null): Record<string, unknown> {
-    const parsed = parseObject(payload);
-    const row = this.localRow(table, rowId);
-    if (row) {
-      // 旧日志里的 payload 可能只有部分列（历史上写成过残缺快照），直接推上去会让云端
-      // 存成缺列行、回传时撞 NOT NULL。这里用本机整行打底，日志里的值覆盖其上。
-      const base = row as unknown as Record<string, unknown>;
-      return parsed && parsed.id !== undefined ? { ...base, ...parsed } : base;
+  /** 拉全某张表的云端摘要（分页游标按 row_id 升序推进，不会漏行也不会重复）。 */
+  private async remoteSummary(table: string): Promise<Map<string, SyncSummaryRow>> {
+    const out = new Map<string, SyncSummaryRow>();
+    let after: string | null = null;
+    for (;;) {
+      const page = await this.transport.summary({
+        session_id: this.sessionId,
+        table,
+        ...(after ? { after } : {}),
+        limit: SUMMARY_LIMIT,
+      });
+      for (const row of page.rows ?? []) out.set(String(row.id), row);
+      if (!page.has_more || !page.next) break;
+      after = page.next;
     }
-    if (parsed && parsed.id !== undefined) return parsed;
-    return { id: rowId, updated_at: updatedAt, deleted_at: updatedAt, rev: 0 };
+    return out;
+  }
+
+  /** 按 id 批量取云端完整行；云端没这两行时直接省略。 */
+  private async fetchRows(table: string, ids: string[]): Promise<SyncRow[]> {
+    const out: SyncRow[] = [];
+    for (let i = 0; i < ids.length; i += ROW_IDS_BATCH) {
+      const slice = ids.slice(i, i + ROW_IDS_BATCH);
+      if (!slice.length) continue;
+      const page = await this.transport.rows({ session_id: this.sessionId, table, ids: slice });
+      for (const row of page.rows ?? []) out.push(row as SyncRow);
+    }
+    return out;
   }
 
   private report(partial: Partial<SyncReport>): void {
@@ -345,16 +344,10 @@ export class SyncEngine {
     try {
       this.ensureAccount();
       const t1 = Date.now();
-      const opened = await this.transport.open(2, this.deviceId);
+      const opened = await this.transport.open(PROTOCOL, this.deviceId);
       this.clock.calibrate(opened.server_time, t1, Date.now());
       setSyncStateText(this.db, "clock_offset", String(this.clock.getOffset()));
       this.sessionId = opened.session_id;
-      const versions = opened.tables ?? {};
-      this.reconcileCloudEpoch(opened.data_epoch, tables);
-      const tablesOpen: { name: string; mode: "row" | "tree" }[] = [];
-      for (const [name, binding] of tables) {
-        tablesOpen.push({ name, mode: binding.table.mode });
-      }
       const treeTables = [...tables.entries()].filter(([, b]) => b.table.mode === "tree");
       const rowTables = [...tables.entries()].filter(([, b]) => b.table.mode !== "tree");
 
@@ -363,9 +356,14 @@ export class SyncEngine {
         const t0 = Date.now();
         setProgress({ current: name });
         try {
-          await this.syncTreeTable(name, binding, versions[name]?.version ?? 0);
+          const r = await this.syncTreeTable(name, binding);
+          report.pushed += r.pushed;
+          report.pulled += r.pulled;
+          report.repaired += r.repaired;
           progress.index += 1;
-          progress.tables.push({ name, mode: "tree", ok: true, ms: Date.now() - t0 });
+          progress.pushed = report.pushed;
+          progress.pulled = report.pulled;
+          progress.tables.push({ name, mode: "tree", ok: true, pushed: r.pushed, pulled: r.pulled, ms: Date.now() - t0 });
           setProgress({});
         } catch (e) {
           const msg = String((e && (e as Error).message) || e);
@@ -435,11 +433,7 @@ export class SyncEngine {
       });
       this.running = false;
       try {
-        await this.transport.close({
-          session_id: this.sessionId,
-          success: report.ok,
-          cursors: this.snapshotCursors([...tables.keys()]),
-        });
+        await this.transport.close({ session_id: this.sessionId, success: report.ok });
       } catch {
         /* close 幂等；网络失败不影响本轮结果 */
       }
@@ -449,258 +443,110 @@ export class SyncEngine {
   }
 
   /**
-   * 云端数据被清空（或换了实例）后，服务端表版本归零、变更日志清空，
-   * 而本机仍留着上次的游标与版本号：历史行被当成“已同步”不再上传，树表推送
-   * 还会撞上 409「表版本已变化」。用云端数据代次识别这种情况，代次变了就把该
-   * 账号下所有表的同步位点清零，让这一轮走全量重建。
+   * A 类行级表：云端摘要（id/deleted/updated_at）与本地整行做双向差集。
+   * - 本地有、云端没有 → 推
+   * - 本地更新 → 推；云端更新 → 拉
+   * - 时间戳相同视为同版本（一次成功同步后两侧必然相等），但 deleted 标记不一致说明
+   *   有一侧漏了墓碑，按服务端胜拉回来并记一条冲突，免得本地一直以为这行还活着。
    */
-  private reconcileCloudEpoch(dataEpoch: string | undefined, tables: Map<string, SyncTableBinding>): void {
-    const epoch = String(dataEpoch ?? "").trim();
-    if (!epoch) return;
-    const stored = getSyncStateText(this.db, "cloud_data_epoch");
-    if (stored === epoch) return;
-    setSyncStateText(this.db, "cloud_data_epoch", epoch);
-    // 首次登记（老版本没有这个键）只记录代次，不动位点，避免无故全量重传。
-    if (!stored) return;
-    for (const name of tables.keys()) {
-      setSyncStateText(this.db, keyOf(this.userId, name, "table_version"), "0");
-      setSyncState(this.db, keyOf(this.userId, name, "push_after"), 0);
-      setSyncState(this.db, keyOf(this.userId, name, "pull_cursor"), 0);
-      setSyncStateText(this.db, keyOf(this.userId, name, "backfill_done"), "0");
+  private async syncRowTable(table: string, binding: SyncTableBinding): Promise<TableOutcome> {
+    if (!this.tableExists(table)) throw new Error("表不存在：" + table + "（业务插件未初始化？）");
+    const remote = await this.remoteSummary(table);
+    const localRows = this.readRows(table);
+    const localIds = new Set<string>();
+    const toPush: SyncRow[] = [];
+    const toPull: string[] = [];
+    const ties: string[] = [];
+    for (const row of localRows) {
+      const id = String(row.id);
+      localIds.add(id);
+      const cur = remote.get(id);
+      if (!cur) {
+        toPush.push(row);
+        continue;
+      }
+      const localTs = Number(row.updated_at) || 0;
+      const localDeleted = row.deleted_at !== null && row.deleted_at !== undefined;
+      if (localTs > cur.updated_at) toPush.push(row);
+      else if (localTs < cur.updated_at) toPull.push(id);
+      else if (localDeleted !== cur.deleted) {
+        toPull.push(id);
+        ties.push(id);
+      }
     }
-    this.emit("sync-status", {
-      phase: "reset",
-      running: true,
-      note: "云端数据已被清空，正在重新全量上传本机数据",
-    });
-  }
-
-  private snapshotCursors(tables: string[]): Record<string, number> {
-    const out: Record<string, number> = {};
-    for (const table of tables) {
-      out[table] = getSyncState(this.db, keyOf(this.userId, table, "pull_cursor"));
+    for (const id of remote.keys()) {
+      if (!localIds.has(id)) toPull.push(id);
     }
-    return out;
-  }
 
-  private async syncRowTable(
-    table: string,
-    binding: SyncTableBinding,
-  ): Promise<{ pushed: number; pulled: number; repaired: number }> {
-    let pushed = 0;
     let pulled = 0;
     let repaired = 0;
-    if (!this.tableExists(table)) {
-      throw new Error("表不存在：" + table + "（业务插件未初始化？）");
-    }
-    const backfillKey = keyOf(this.userId, table, "backfill_done");
-    const pullKey = keyOf(this.userId, table, "pull_cursor");
-    const pushKey = keyOf(this.userId, table, "push_after");
-    if (getSyncStateText(this.db, backfillKey) !== "1") {
-      const snap = await this.transport.snapshot({ session_id: this.sessionId, table });
-      const remoteIds = new Set<string>();
-      for (const row of snap.rows ?? []) {
-        const id = String(row.id ?? "");
-        if (!id) continue;
-        remoteIds.add(id);
-        const applied = this.applyRemoteRow(table, binding, row, Number(row.updated_at) || 0);
-        if (!applied) {
-          const local = this.localRow(table, String(row.id));
-          if (local) {
-            this.enqueueRepair(table, local);
-            repaired++;
-          }
+    if (toPull.length) {
+      const rows = await this.fetchRows(table, toPull);
+      const wanted = new Map(toPull.map((id) => [id, true]));
+      for (const row of rows) {
+        const id = String(row.id);
+        if (!wanted.has(id)) continue;
+        const local = this.localRow(table, id);
+        const serverTs = Number(row.updated_at) || 0;
+        if (local && ties.includes(id)) {
+          writeConflict(this.db, table, id, "pull", "server", local, row as Record<string, unknown>, serverTs,
+            Number(local.updated_at) || 0);
         }
+        if (this.applyRemoteRow(table, binding, row, serverTs)) pulled += 1;
+        else repaired += 1;
       }
-      for (const row of this.readRows(table)) {
-        if (!remoteIds.has(String(row.id))) {
-          this.enqueueRepair(table, row);
-          repaired++;
-        }
-      }
-      setSyncState(this.db, pullKey, snap.cursor ?? 0);
-      setSyncStateText(this.db, backfillKey, "1");
-      this.emit("sync-status", { phase: "backfill", table, rows: snap.rows?.length ?? 0 });
     }
 
-    // push 本地尾部（包含 backfill 补进来的 repair）
-    for (;;) {
-      const after = getSyncState(this.db, pushKey);
-      const changes = this.db
-        .prepare("SELECT * FROM sync_change_log WHERE table_name=? AND seq>? ORDER BY seq ASC LIMIT ?")
-        .all(table, after, PUSH_BATCH) as unknown as {
-        seq: number;
-        table_name: string;
-        row_id: string;
-        op: string;
-        payload: string | null;
-        updated_at: number;
-      }[];
-      if (!changes.length) break;
-      const sent = changes.map((c) => {
-        const payload = this.changePayload(table, c.row_id, c.updated_at, c.payload);
+    let pushed = 0;
+    for (let i = 0; i < toPush.length; i += PUSH_BATCH) {
+      const slice = toPush.slice(i, i + PUSH_BATCH);
+      const changes = slice.map((row) => {
+        const updatedAt = Number(row.updated_at) || this.clock.now();
+        const deleted = row.deleted_at !== null && row.deleted_at !== undefined;
         return {
-          client_seq: c.seq,
-          table_name: c.table_name,
-          row_id: c.row_id,
-          op: c.op === "delete" ? "delete" : "upsert",
-          payload,
-          updated_at: Number(payload.updated_at) || c.updated_at,
+          table_name: table,
+          row_id: String(row.id),
+          op: deleted ? ("delete" as const) : ("upsert" as const),
+          payload: row as unknown as Record<string, unknown>,
+          updated_at: updatedAt,
         };
       });
-      const res = await this.transport.push({
-        session_id: this.sessionId,
-        client_epoch: this.epoch,
-        changes: sent,
-      });
-      let handled = 0;
+      const res = await this.transport.push({ session_id: this.sessionId, changes });
       for (const r of res.results ?? []) {
-        const seq = Number(r.client_seq) || 0;
-        if (r.status === "conflict" && r.current) {
+        if (r.status === "stale" && r.current) {
+          // 云端比本机新（或同时间戳但内容不同）：云端胜，把它的当前行落回本地并留证。
           const local = this.localRow(table, r.row_id);
-          const serverTs = Number(r.current.updated_at) || 0;
+          const serverTs = Number((r.current as Record<string, unknown>).updated_at) || 0;
           if (local) {
-            writeConflict(this.db, table, r.row_id, "push", "server", local, r.current, serverTs, Number(local.updated_at) || 0);
+            writeConflict(this.db, table, r.row_id, "push", "server", local, r.current, serverTs,
+              Number(local.updated_at) || 0);
           }
-          this.applyRemoteRow(table, binding, r.current as SyncRow, serverTs);
+          if (this.applyRemoteRow(table, binding, r.current as unknown as SyncRow, serverTs)) pulled += 1;
+          else repaired += 1;
         } else if (r.status === "invalid") {
           recordDeadLetter(this.db, table, r.row_id, "upsert", null, r.error ?? "invalid");
         }
-        handled = Math.max(handled, seq);
       }
-      const advance = Math.max(after, handled, Math.min(res.accepted_up_to ?? 0, sent[sent.length - 1].client_seq));
-      setSyncState(this.db, pushKey, advance);
-      pushed += sent.length;
-      if (changes.length < PUSH_BATCH) break;
-    }
-
-    // pull 远端变更（按表游标；不看全局游标）
-    let cursor = getSyncState(this.db, pullKey);
-    for (;;) {
-      const page = await this.transport.pull({
-        session_id: this.sessionId,
-        cursors: { [table]: cursor },
-        limit: PULL_BATCH,
-      });
-      if (page.min_seq > 0 && cursor + 1 < page.min_seq) {
-        // 云端日志已被截断，单表重新 snapshot 重建游标，避免永久缺口。
-        const snap = await this.transport.snapshot({ session_id: this.sessionId, table });
-        for (const row of snap.rows ?? []) {
-          const applied = this.applyRemoteRow(table, binding, row, Number(row.updated_at) || 0);
-          if (!applied) {
-            const local = this.localRow(table, String(row.id));
-            if (local) {
-              this.enqueueRepair(table, local);
-              repaired++;
-            }
-          }
-        }
-        cursor = snap.cursor ?? 0;
-        setSyncState(this.db, pullKey, cursor);
-        break;
-      }
-      let pageMax = cursor;
-      for (const e of page.entries ?? []) {
-        pageMax = Math.max(pageMax, Number(e.server_seq) || 0);
-        if (e.op === "reset") continue;
-        if (e.device_id === this.deviceId) continue;
-        const applied = this.applyEntry(table, binding, e);
-        if (!applied) {
-          repaired++;
-          const row = this.localRow(table, e.row_id);
-          if (row) this.enqueueRepair(table, row);
-        }
-        pulled++;
-      }
-      cursor = Math.max(cursor, Number(page.next_cursors?.[table] ?? pageMax));
-      setSyncState(this.db, pullKey, cursor);
-      if (!page.has_more) break;
-      if (!(page.entries ?? []).length) break;
+      pushed += slice.length;
+      if (slice.length < PUSH_BATCH) break;
     }
     return { pushed, pulled, repaired };
   }
 
-  private applyEntry(table: string, binding: SyncTableBinding, entry: SyncPullEntry): boolean {
-    if (entry.op === "delete") {
-      const payload = entry.payload ?? this.localRow(table, entry.row_id);
-      if (!payload) return false;
-      return this.applyRemoteRow(table, binding, { ...payload, id: entry.row_id,
-        updated_at: entry.updated_at, deleted_at: payload.deleted_at ?? entry.updated_at } as SyncRow, entry.updated_at);
-    }
-    if (entry.payload) {
-      return this.applyRemoteRow(table, binding, entry.payload as SyncRow, Number(entry.payload.updated_at) || entry.updated_at);
-    }
-    return false;
-  }
-
-  private async syncTreeTable(
-    table: string,
-    binding: SyncTableBinding,
-    remoteVersion: number,
-  ): Promise<void> {
-    if (!binding.table.reconcile) {
-      throw new Error("树表缺少 reconcile：" + table);
-    }
+  /**
+   * B 类树形表：拉云端全量 → 交给业务 reconcile 合并（path/sort/depth 由业务重算）
+   * → 整表覆盖写回。没有表版本，所以不存在 409 重试链，也不会因为版本号对不上而跳过。
+   */
+  private async syncTreeTable(table: string, binding: SyncTableBinding): Promise<TableOutcome> {
+    if (!binding.table.reconcile) throw new Error("树表缺少 reconcile：" + table);
     if (!this.tableExists(table)) throw new Error("表不存在：" + table);
-    const versionKey = keyOf(this.userId, table, "table_version");
-    const pushKey = keyOf(this.userId, table, "push_after");
-    const pullKey = keyOf(this.userId, table, "pull_cursor");
-    const backfillKey = keyOf(this.userId, table, "backfill_done");
-    const localVersion = Number(getSyncStateText(this.db, versionKey)) || 0;
-    const backfilled = getSyncStateText(this.db, backfillKey) === "1";
-    const after = getSyncState(this.db, pushKey);
-    const dirty = this.hasChanges(table, after);
-    if (backfilled && localVersion === remoteVersion && !dirty) return;
-
-    // 版本一致但有本地改动：以服务端版本为 base 整表推上去。
-    if (backfilled && localVersion === remoteVersion && dirty) {
-      const rows = this.readRows(table);
-      const maxBefore = this.maxSeq(table);
-      try {
-        const full = await this.transport.full({
-          session_id: this.sessionId,
-          table,
-          base_version: remoteVersion,
-          rows,
-        });
-        setSyncStateText(this.db, versionKey, String(full.version));
-        setSyncState(this.db, pullKey, Math.max(getSyncState(this.db, pullKey), full.cursor));
-        setSyncState(this.db, pushKey, maxBefore);
-        return;
-      } catch (e) {
-        if (!(e instanceof SyncHttpError) || e.code !== "version_conflict") throw e;
-        // 版本被别人推进：走 snapshot/reconcile。
-      }
-    }
-
-    let lastError: unknown = null;
-    for (let attempt = 0; attempt < TREE_RETRY; attempt++) {
-      const snap = await this.transport.snapshot({ session_id: this.sessionId, table });
-      const localRows = this.readRows(table);
-      const result = await binding.table.reconcile(snap.rows ?? [], localRows);
-      const rows = Array.isArray(result?.rows) ? result.rows : localRows;
-      this.replaceRows(table, rows);
-      for (const dirtyTable of result?.dirtyRowTables ?? []) {
-        for (const row of this.readRows(dirtyTable)) this.enqueueRepair(dirtyTable, row);
-      }
-      const maxBefore = this.maxSeq(table);
-      try {
-        const full = await this.transport.full({
-          session_id: this.sessionId,
-          table,
-          base_version: snap.version,
-          rows,
-        });
-        setSyncStateText(this.db, versionKey, String(full.version));
-        setSyncState(this.db, pullKey, Math.max(getSyncState(this.db, pullKey), full.cursor));
-        setSyncState(this.db, pushKey, maxBefore);
-        setSyncStateText(this.db, backfillKey, "1");
-        return;
-      } catch (e) {
-        lastError = e;
-        if (!(e instanceof SyncHttpError) || e.code !== "version_conflict") throw e;
-      }
-    }
-    throw lastError instanceof Error ? lastError : new Error("树表同步失败：" + table);
+    const summary = await this.remoteSummary(table);
+    const remoteRows = await this.fetchRows(table, [...summary.keys()]);
+    const localRows = this.readRows(table);
+    const result = await binding.table.reconcile(remoteRows, localRows);
+    const rows = Array.isArray(result?.rows) ? result.rows : localRows;
+    this.replaceRows(table, rows);
+    await this.transport.full({ session_id: this.sessionId, table, rows });
+    return { pushed: rows.length, pulled: remoteRows.length, repaired: 0 };
   }
 }

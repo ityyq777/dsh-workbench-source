@@ -82,8 +82,10 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
     const r = await cloudFetch(path, { method: "POST", json });
     if (r && r.ok === false) {
       const code = String(r.code ?? "sync_error");
+      // 409 只留给「另一台设备正在同步」；会话失效类错误走 401，宿主据此重新 open，
+      // 不再像 v2 那样把会话过期的 401 当成 409 去重试树表版本。
       const status =
-        code === "version_conflict" || code === "sync_locked" || code.startsWith("session_") ? 409 : Number(r.status) || 400;
+        code === "sync_locked" ? 409 : code.startsWith("session_") ? 401 : Number(r.status) || 400;
       throw new SyncHttpError(status, code, String(r.error ?? code), r);
     }
     return r;
@@ -91,9 +93,9 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
 
   const syncTransport: SyncTransport = {
     open: (protocol, deviceId) => syncCall("/v1/sync/open", { protocol, device_id: deviceId }),
+    summary: (body) => syncCall("/v1/sync/summary", body),
+    rows: (body) => syncCall("/v1/sync/rows", body),
     push: (body) => syncCall("/v1/sync/push", body),
-    pull: (body) => syncCall("/v1/sync/pull", body),
-    snapshot: (body) => syncCall("/v1/sync/snapshot", body),
     full: (body) => syncCall("/v1/sync/full", body),
     close: (body) => syncCall("/v1/sync/close", body),
   };

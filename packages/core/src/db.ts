@@ -123,6 +123,12 @@ function migrateLocalDb(db: DatabaseSync, version: string): void {
     db.exec("DROP TABLE IF EXISTS session_mode");
     // 订阅登记表已整体移除（破坏性变更，无兼容期）：老库残留的表直接删掉，不再声明也不再读取。
     db.exec("DROP TABLE IF EXISTS host_event_subscription");
+    // 同步换成「当前状态对比」：每表游标 / 版本 / 云端代次键都不再有读取方，
+    // 老库残留只会让人误以为还有待推送队列，一并清掉。
+    db.exec(
+      "DELETE FROM sync_state WHERE k LIKE 'push_after:%' OR k LIKE 'pull_cursor:%' " +
+        "OR k LIKE 'backfill_done:%' OR k LIKE 'table_version:%' OR k = 'cloud_data_epoch'",
+    );
     db.exec("COMMIT");
   } catch (e) {
     try {

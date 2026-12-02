@@ -112,12 +112,25 @@ try {
     db: syncDb, domains: [{ id: "sites", sync: siteSync }], userId: "test", deviceId: "test", epoch: "test",
     clock: { now: () => 1 },
     transport: {
-      async snapshot() { return { rows: [remote, tombstone], version: 1 }; },
-      async full(request) { pushed = request.rows; return { version: 2, cursor: 1 }; },
+      // v3 树表：先取摘要与完整行，再整表覆盖；没有版本号、没有 snapshot。
+      async summary() {
+        return {
+          ok: true, table: "site_node", next: null, has_more: false, count: 2, server_time: 1,
+          rows: [
+            { id: remote.id, deleted: false, updated_at: remote.updated_at },
+            { id: "tomb", deleted: true, updated_at: tombstone.updated_at },
+          ],
+        };
+      },
+      async rows(request) {
+        const all = [remote, tombstone];
+        return { ok: true, table: "site_node", rows: all.filter((row) => request.ids.includes(row.id)), server_time: 1 };
+      },
+      async full(request) { pushed = request.rows; return { ok: true, table: "site_node", count: request.rows.length, server_time: 1 }; },
     },
   });
   // Exercise actual host reconcile -> replaceRows -> full-save transport with an offline fake.
-  await engine.syncTreeTable("site_node", { domainId: "sites", table: siteSync.tables.find(t => t.name === "site_node") }, 1);
+  await engine.syncTreeTable("site_node", { domainId: "sites", table: siteSync.tables.find(t => t.name === "site_node") });
   assert.equal(syncDb.prepare("SELECT description FROM site_node WHERE id=?").get(id).description, remote.description);
   assert.equal(syncDb.prepare("SELECT parent_id FROM site_node WHERE id=?").get(id).parent_id, "0");
   assert.equal(syncDb.prepare("SELECT description FROM site_node WHERE id='tomb'").get().description, long);

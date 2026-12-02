@@ -72,8 +72,8 @@ try {
  writeConflict(sync.db,'task_timeline_link','invalid','pull','local',invalid,invalid,30,20);
  const conflict=sync.db.prepare('SELECT id FROM conflict_shadow WHERE row_id=?').get('invalid').id;
  assert.throws(()=>resolveConflict(sync.db,conflict,'keep_server',30,[{id:'tasks',sync:taskSync}]),/ID_MISMATCH/);assert.ok(sync.db.prepare('SELECT id FROM conflict_shadow WHERE id=?').get(conflict));
- const engine=new SyncEngine({db:sync.db,domains:[{id:'tasks',sync:taskSync}],transport:{},clock:new SyncClock(),userId:'u',deviceId:'d',epoch:'e'});
- engine.applyEntry('task_timeline_link',{domainId:'tasks',table:def('task_timeline_link')},{op:'delete',row_id:'later',payload:null,updated_at:500});
+ // v3 不再有「op=delete + payload=null」的拉取条目：墓碑就是一条 deleted_at 非空整行。
+ applyIncoming(sync.db,def('task_timeline_link'),{...link('later','future'),updated_at:500,deleted_at:500},500);
  assert.equal(activeTimeline(sync.db,'later'),null);assert.equal(sync.db.prepare('SELECT timeline_key FROM task').get().timeline_key,null);
  assert.equal(sync.db.prepare('SELECT deleted_at FROM task_timeline_link').get().deleted_at,500);
  console.log('timeline backup/sync: roundtrip, tombstones, v1 candidates, policies, rollback, stable IDs, out-of-order and conflict hooks passed');

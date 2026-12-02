@@ -155,21 +155,6 @@ export function recordDeadLetter(
 }
 
 /** 读取待推送的变更尾部（seq > afterSeq），按 seq 升序。 */
-export function pendingChanges(
-  db: DatabaseSync,
-  afterSeq: number,
-  limit = 200,
-): {
-  seq: number;
-  table_name: string;
-  row_id: string;
-  op: string;
-  payload: string | null;
-  origin: string;
-  updated_at: number;
-}[] {
-  return db.prepare("SELECT * FROM sync_change_log WHERE seq>? ORDER BY seq ASC LIMIT ?").all(afterSeq, limit) as never;
-}
 
 /** 记录已同步水位（数字；v1 兼容）。 */
 export function setSyncState(db: DatabaseSync, key: string, value: number): void {

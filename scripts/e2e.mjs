@@ -72,6 +72,7 @@ const tests = [
   "scripts/test-backup.mjs",
   "scripts/test-host-account-offline.mjs",
   "scripts/test-sync-cloud-reset.mjs",
+  "scripts/test-sync-compare.mjs",
   "scripts/test-sync-partial-row.mjs",
 ];
 

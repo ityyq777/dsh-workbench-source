@@ -287,7 +287,6 @@ export function createConfigCenter(options: ConfigCenterOptions) {
     const row = { id: randomUUID(), domain, name, data: JSON.stringify(data), createdAt: ts, updatedAt: ts, rev: 1 };
     db.prepare("INSERT INTO " + CONFIG_TABLE + " (id,domain,name,data,created_at,updated_at,deleted_at,rev) VALUES (?,?,?,?,?,?,NULL,?)")
       .run(row.id, row.domain, row.name, row.data, row.createdAt, row.updatedAt, row.rev);
-    logChange(domain, row.id, "upsert", { id: row.id, domain, name, data, created_at: ts, updated_at: ts, rev: 1 });
     return { ...row, data };
   }
 
@@ -296,23 +295,10 @@ export function createConfigCenter(options: ConfigCenterOptions) {
     const nextRev = scheme.rev + 1;
     db.prepare("UPDATE " + CONFIG_TABLE + " SET name=?, data=?, updated_at=?, rev=? WHERE id=? AND domain=?")
       .run(name ?? scheme.name, JSON.stringify(data), ts, nextRev, scheme.id, scheme.domain);
-    logChange(scheme.domain, scheme.id, "upsert", {
-      id: scheme.id, domain: scheme.domain, name: name ?? scheme.name, data, created_at: scheme.createdAt, updated_at: ts, rev: nextRev,
-    });
     scheme.data = data;
     scheme.name = name ?? scheme.name;
     scheme.updatedAt = ts;
     scheme.rev = nextRev;
-  }
-
-  /** 落一条变更日志：宿主自身表也要走 sync_change_log，换机才能带走方案。 */
-  function logChange(domain: string, rowId: string, op: string, payload: unknown) {
-    try {
-      db.prepare("INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES(?,?,?,?,?,?)")
-        .run(CONFIG_TABLE, CONFIG_TABLE + ":" + domain + ":" + rowId, op, JSON.stringify(payload), "host", now());
-    } catch (error) {
-      log("[config] 写变更日志失败：" + String((error as Error)?.message ?? error));
-    }
   }
 
   function fire(domain: string, change: ConfigChange) {
@@ -474,7 +460,6 @@ export function createConfigCenter(options: ConfigCenterOptions) {
       const ts = now();
       db.prepare("UPDATE " + CONFIG_TABLE + " SET deleted_at=?, updated_at=?, rev=? WHERE id=? AND domain=?")
         .run(ts, ts, scheme.rev + 1, scheme.id, domain);
-      logChange(domain, scheme.id, "delete", { id: scheme.id, domain, deleted_at: ts, updated_at: ts, rev: scheme.rev + 1 });
       if (readPointer(domain) === scheme.id) writePointer(domain, null);
       settle(domain, "scheme", before);
     },

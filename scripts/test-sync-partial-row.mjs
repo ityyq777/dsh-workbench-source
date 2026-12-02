@@ -1,73 +1,66 @@
-// 残缺远端行不能拖垮整张表：历史上推送过只含部分列的 payload，
-// 云端照存之后再拉回来会撞 NOT NULL，导致该表每轮同步都失败（tag_mapping 被 9 条
-// 缺 created_at 的记录卡死）。这里覆盖三件事：
-//   1) 推送：残缺日志 payload 用本机整行补齐，云端不再收到缺列行；
-//   2) 落地：本机已有同 id 行时，缺失列用本机值补齐；
-//   3) 兜底：确实补不齐的单行写死信跳过，其余行照常同步。
+// 云端行的容错：历史脏 payload 不能让整张表同步失败。
+// v3 传的是云端「当前行」，脏行可能来自早期版本（缺列、用废弃的 camelCase 列名）：
+//   1. 本机有同 id 行 → 用本机行补齐缺失列，远端给了的值仍优先；
+//   2. 远端带表里不存在的列 → 丢弃未知列后照常落地；
+//   3. 本机没有这行且缺 NOT NULL 列 → 记死信跳过，其余行照常同步。
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { applyIncoming } from "../packages/shell/lib/sync/sync-incoming.js";
+import { SCHEMA_SQL } from "../packages/core/lib/schema.js";
 import { SyncEngine, SyncClock } from "../packages/shell/lib/sync/sync.js";
+import { createFakeCloud } from "./sync-fake-cloud.mjs";
 
-function database() {
+function hostDb() {
   const db = new DatabaseSync(":memory:");
-  db.exec("CREATE TABLE sync_change_log(seq INTEGER PRIMARY KEY AUTOINCREMENT, table_name TEXT, row_id TEXT, op TEXT, payload TEXT, origin TEXT, updated_at INTEGER)");
-  db.exec("CREATE TABLE sync_state(k TEXT PRIMARY KEY, v TEXT NOT NULL)");
-  db.exec("CREATE TABLE sync_dead_letter(id INTEGER PRIMARY KEY AUTOINCREMENT, table_name TEXT, row_id TEXT, op TEXT, payload TEXT, error TEXT, attempts INTEGER DEFAULT 1, created_at INTEGER, updated_at INTEGER)");
-  db.exec("CREATE TABLE note(id TEXT PRIMARY KEY, title TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER)");
+  db.exec(SCHEMA_SQL);
+  db.exec(
+    "CREATE TABLE tag_mapping(id TEXT PRIMARY KEY, item_id TEXT NOT NULL, created_at INTEGER NOT NULL, " +
+      "updated_at INTEGER NOT NULL DEFAULT 0, deleted_at INTEGER, rev INTEGER NOT NULL DEFAULT 1)",
+  );
   return db;
 }
 
-const binding = { domainId: "notes", table: { name: "note", mode: "row" } };
-
-try {
-  // 1) 本机有行、远端缺 created_at：补齐后正常落地，且保留本机的 created_at。
-  const db = database();
-  db.exec("INSERT INTO note(id,title,created_at,updated_at,deleted_at) VALUES('n1','旧标题',1000,1000,NULL)");
-  const partialRemote = { id: "n1", title: "新标题", updated_at: 2000, deleted_at: null };
-  const applied = applyIncoming(db, binding.table, partialRemote, 2000);
-  assert.equal(applied, true, "缺列的远端行应能落地");
-  const row = db.prepare("SELECT * FROM note WHERE id=?").get("n1");
-  assert.equal(row.title, "新标题", "远端给的值优先");
-  assert.equal(row.created_at, 1000, "远端没给的列用本机值补齐");
-
-  // 2) 推送侧：日志 payload 残缺时用本机整行补齐，云端不再收到缺列行。
-  db.exec("INSERT INTO note(id,title,created_at,updated_at,deleted_at) VALUES('n2','第二条',1500,1500,NULL)");
-  db.prepare("INSERT INTO sync_change_log(table_name,row_id,op,payload,origin,updated_at) VALUES('note','n2','upsert',?,'ui',1500)")
-    .run(JSON.stringify({ id: "n2", title: "第二条", updated_at: 1500, deleted_at: null }));
-  let sent = [];
-  const transport = {
-    async open() { return { session_id: "s", server_time: Date.now(), expires_at: Date.now(), tables: {}, data_epoch: "e" }; },
-    async push(body) {
-      sent = sent.concat(body.changes);
-      const last = body.changes[body.changes.length - 1];
-      return { ok: true, results: body.changes.map((c) => ({ client_seq: c.client_seq, status: "ok" })), accepted_up_to: last.client_seq };
-    },
-    async pull() { return { ok: true, entries: [], next_cursors: {}, min_seq: 0, has_more: false }; },
-    async snapshot() { return { ok: true, rows: [], version: 0, cursor: 0 }; },
-    async full() { return { ok: true, version: 1, cursor: 0 }; },
-    async close() { return { ok: true }; },
-  };
-  const engine = new SyncEngine({ db, domains: [{ id: "notes", sync: { tables: [binding.table] } }], transport, clock: new SyncClock(), userId: "u", deviceId: "d", epoch: "e" });
-  await engine.syncRowTable("note", binding);
-  const pushed = sent.find((c) => c.row_id === "n2");
-  assert.ok(pushed, "n2 应被推送");
-  assert.equal(pushed.payload.created_at, 1500, "残缺日志 payload 应被本机整行补齐后再推送");
-
-  // 3) 兜底：本机没有该行、远端又缺 NOT NULL 列 → 写死信跳过，不抛异常。
-  const before = db.prepare("SELECT COUNT(*) AS n FROM sync_dead_letter").get().n;
-  const ok = engine.applyRemoteRow("note", binding, { id: "ghost", title: "幽灵行", updated_at: 3000, deleted_at: null }, 3000);
-  assert.equal(ok, false, "补不齐的单行应返回 false 而不是抛错");
-  const after = db.prepare("SELECT COUNT(*) AS n FROM sync_dead_letter").get().n;
-  assert.equal(after, before + 1, "坏行要写死信留痕");
-  const dead = db.prepare("SELECT * FROM sync_dead_letter ORDER BY id DESC LIMIT 1").get();
-  assert.equal(dead.row_id, "ghost");
-  assert.match(String(dead.error), /created_at|NOT NULL/i, "死信里要留下真实原因");
-  assert.equal(db.prepare("SELECT * FROM note WHERE id=?").get("ghost"), undefined, "坏行不应被写入");
-
-  db.close();
-  console.log("残缺远端行兜底通过：推送补全、落地补列、坏行写死信不拖垮整表");
-} catch (e) {
-  console.error(e);
-  process.exit(1);
+function run(db, cloud) {
+  return new SyncEngine({
+    db,
+    domains: [{ id: "tags", sync: { tables: [{ name: "tag_mapping", mode: "row" }] } }],
+    transport: cloud.transport,
+    clock: new SyncClock(),
+    userId: "owner",
+    deviceId: "dev-a",
+    epoch: "client-epoch-1",
+  }).run();
 }
+
+const db = hostDb();
+const cloud = createFakeCloud();
+db.prepare("INSERT INTO tag_mapping(id,item_id,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?)")
+  .run("m1", "item-1", 1000, 1500, null, 1);
+
+// 1) 云端这行缺 created_at（历史半行 payload），本机有完整行 → 补齐后落地，标题用云端的。
+cloud.put("tag_mapping", { id: "m1", item_id: "item-1-改", updated_at: 2000, deleted_at: null, rev: 2 });
+// 2) 云端带废弃的 camelCase 列名 → 未知列丢弃后照常落地。
+cloud.put("tag_mapping", { id: "m2", item_id: "item-2", created_at: 1100, updated_at: 1100, rev: 1, createdAt: 999, updateTime: 999 });
+
+const first = await run(db, cloud);
+assert.equal(first.ok, true, "脏行不应让整张表同步失败：" + (first.error ?? ""));
+
+const m1 = db.prepare("SELECT * FROM tag_mapping WHERE id='m1'").get();
+assert.equal(m1.item_id, "item-1-改", "云端给了的列应以云端为准");
+assert.equal(m1.created_at, 1000, "云端没给的 NOT NULL 列应保留本机值");
+
+const m2 = db.prepare("SELECT * FROM tag_mapping WHERE id='m2'").get();
+assert.ok(m2, "带未知列的远端行也应能落地");
+const columns = db.prepare("PRAGMA table_info(tag_mapping)").all().map((c) => c.name);
+assert.equal(columns.includes("createdAt"), false, "未知列不应被写进表里");
+
+// 3) 云端有、本机没有，且缺 NOT NULL 列 → 记死信，不拖垮整表。
+cloud.put("tag_mapping", { id: "ghost", item_id: "item-3", updated_at: 1200, rev: 1 });
+const second = await run(db, cloud);
+assert.equal(second.ok, true, "坏行不应让整张表同步失败");
+assert.equal(db.prepare("SELECT 1 FROM tag_mapping WHERE id='ghost'").get(), undefined, "坏行不应被写进表里");
+const dead = db.prepare("SELECT * FROM sync_dead_letter WHERE row_id='ghost'").get();
+assert.ok(dead, "坏行应写进死信队列");
+assert.match(dead.error, /created_at|NOT NULL/i, "死信里应记录缺列原因");
+
+db.close();
+console.log("云端脏行容错通过：缺列补本地值、未知列丢弃、坏行写死信不拖垮整表");

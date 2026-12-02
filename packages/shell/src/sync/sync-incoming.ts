@@ -22,13 +22,43 @@ function fillMissingFromLocal(remote: SyncRow, local: SyncRow): SyncRow {
   return merged;
 }
 
+const columnCache = new WeakMap<DatabaseSync, Map<string, Set<string>>>();
+/** 读表结构（缓存），用于丢掉远端行里表里并不存在的列。 */
+function tableColumns(db: DatabaseSync, table: string): Set<string> {
+  let perDb = columnCache.get(db);
+  if (!perDb) { perDb = new Map(); columnCache.set(db, perDb); }
+  let columns = perDb.get(table);
+  if (!columns) {
+    const info = db.prepare("PRAGMA table_info(" + table + ")").all() as { name: string }[];
+    columns = new Set(info.map((column) => column.name));
+    perDb.set(table, columns);
+  }
+  return columns;
+}
+/**
+ * 远端行可能带表里不存在的列：早期版本把接口入参（camelCase）直接写进变更日志，
+ * 这种 payload 回传到某台宿主机上再 INSERT 会报 no such column。未知列一律丢弃，
+ * 缺失的列交给 fillMissingFromLocal 用本机行补齐。
+ */
+function dropUnknownColumns(db: DatabaseSync, table: string, row: SyncRow): SyncRow {
+  const columns = tableColumns(db, table);
+  let dirty = false;
+  const cleaned = {} as SyncRow;
+  for (const key of Object.keys(row)) {
+    if (columns.has(key)) cleaned[key] = row[key];
+    else dirty = true;
+  }
+  return dirty ? cleaned : row;
+}
+
 export function applyIncoming(db: DatabaseSync, table: DomainSyncTable, input: SyncRow, serverTs: number,
   repair?: (row: SyncRow) => void, force = false): boolean {
   return incomingTransaction(db, () => {
     const local = db.prepare("SELECT * FROM " + table.name + " WHERE id=?").get(String(input.id)) as SyncRow | undefined;
     const context = { db, row: input, local: local ?? null };
     const normalized = table.normalizeIncoming?.(context) ?? input;
-    const row = local ? fillMissingFromLocal(normalized, local) : normalized;
+    const cleaned = dropUnknownColumns(db, table.name, normalized);
+    const row = local ? fillMissingFromLocal(cleaned, local) : cleaned;
     if (row.id !== input.id) throw new Error("SYNC_ROW_ID_CHANGED");
     const keys = table.uniqueKeys;
     if (keys?.length && (table.uniquePolicy ?? "lww-tombstone") === "lww-tombstone" && row.deleted_at === null) {
