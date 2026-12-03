@@ -5,8 +5,8 @@
  * 声明同步/导出；这里补一个宿主内置的伪域，让方案跟着同步走、跟着备份走（用户已确认）。
  *
  * 边界：
- * - 同步走行级 LWW，按 id 冲突；「哪个方案是当前」只存本机 meta（configScheme.<domain>.active），
- *   不参与同步——换机不该把别人设备上激活的方案顶掉；
+ * - 同步走行级 LWW，按 id 冲突；「哪个方案是当前」只存本机 meta，落在**该插件自己的域**下
+ *   （domain=插件 id，key=configScheme.active），不参与同步——换机不该把别人设备上激活的方案顶掉；
  * - 备份只搬方案行，激活指针同样不入包；
  * - 两条路径落库后都让受影响的域重新广播一次，插件据此刷新内存缓存。
  */
@@ -122,9 +122,9 @@ export function hostConfigBackupDomain(db: any, center: ConfigCenter): DomainDef
 /**
  * 旧库升级：把某个域自己维护的 `<short>_config_scheme` 表搬进统一表。
  *
- * 旧插件把「当前方案」写在 meta 的 `configScheme.<short>.active`，与宿主统一后的键
- * （`configScheme.<完整域 id>.active`）不同，所以迁移时读旧键并按新键重写，保证
- * 「升级前选中的是哪个方案，升级后还是哪个」。表名按域短名匹配（tasks ↔ task_*），
+ * 旧插件把「当前方案」写在 meta 的 `configScheme.<short>.active`（落在 wb-shell 或插件域里），
+ * 与现在的位置（domain=插件 id, key=configScheme.active）不同，所以迁移时读旧键并按新位置重写，
+ * 保证「升级前选中的是哪个方案，升级后还是哪个」。表名按域短名匹配（tasks ↔ task_*），
  * 避免在宿主里硬编码每张旧表名。
  */
 export function migrateLegacyForDomain(center: ConfigCenter, db: any, domainId: string): string | null {

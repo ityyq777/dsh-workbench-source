@@ -10,12 +10,12 @@
 import { randomUUID } from "node:crypto";
 import type { DomainConfigApi, DomainConfigDecl, DomainConfigItemDecl } from "@wb/sdk";
 import { HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
+import { CONFIG_POINTER_KEY, clearLegacyPointers, readLegacyPointer } from "./config-pointer.js";
 
 /** 统一方案表：一行一个方案，domain 区分归属，data 只存覆盖项。 */
 export const CONFIG_TABLE = "host_config_scheme";
 
-/** 当前方案指针沿用按设备的 meta 键，不参与同步（换机不覆盖）。 */
-const POINTER_PREFIX = "configScheme.";
+export { LEGACY_POINTER_PREFIX } from "./config-pointer.js";
 
 const TABLE_SQL = `CREATE TABLE IF NOT EXISTS ${CONFIG_TABLE} (
   id TEXT PRIMARY KEY,
@@ -170,22 +170,31 @@ export function createConfigCenter(options: ConfigCenterOptions) {
   const decls = new Map<string, DomainConfigDecl>();
   const listeners = new Map<string, Set<(change: ConfigChange) => void>>();
 
-  function pointerKey(domain: string) {
-    return POINTER_PREFIX + domain + ".active";
-  }
-
-  // 指针属于宿主自身状态（插件看不到也写不到），统一落在 wb-shell 域，key 维持 configScheme.<域>.active。
+  /**
+   * 指针存在**该域自己的 meta 域**下（domain=<域 id>, key=configScheme.active），
+   * 也就是「哪个方案是当前」由插件自己持有，宿主只负责按域读写。
+   * 仍然按设备成立，不参与云同步、不进备份包。
+   */
   function readPointer(domain: string): string | null {
-    return metaGet(db, HOST_META_DOMAIN, pointerKey(domain));
+    const own = metaGet(db, domain, CONFIG_POINTER_KEY);
+    if (own) return own;
+    const legacy = readLegacyPointer(db, domain);
+    if (!legacy) return null;
+    // 兜底命中说明库还没被 openDb 的迁移搬过：就地搬到新位置并清掉旧键，避免每次读都回退。
+    writePointer(domain, legacy);
+    clearLegacyPointers(db, domain);
+    log("[config] 方案指针搬到插件域 " + domain + " → " + legacy);
+    return legacy;
   }
 
   function writePointer(domain: string, id: string | null) {
-    const key = pointerKey(domain);
     if (id === null) {
-      metaDelete(db, HOST_META_DOMAIN, key);
+      metaDelete(db, domain, CONFIG_POINTER_KEY);
+      // 回到默认也要把旧布局的残留清掉，否则下一次 readPointer 会把它们当兜底又捡回来。
+      clearLegacyPointers(db, domain);
       return;
     }
-    metaSet(db, HOST_META_DOMAIN, key, id);
+    metaSet(db, domain, CONFIG_POINTER_KEY, id);
   }
 
   function toScheme(row: any): ConfigScheme {
@@ -529,7 +538,9 @@ export function createConfigCenter(options: ConfigCenterOptions) {
         }
         // 当前方案指针沿用旧项的语义：旧库里指到哪个方案，升级后还是那个方案。
         if (!readPointer(domain)) {
-          const pointer = legacyPointer ? metaGet(db, HOST_META_DOMAIN, legacyPointer) : null;
+          const pointer = legacyPointer
+            ? (metaGet(db, HOST_META_DOMAIN, legacyPointer) ?? metaGet(db, domain, legacyPointer))
+            : null;
           const wanted = pointer ? pointer : "";
           if (wanted && findScheme(domain, wanted)) {
             writePointer(domain, wanted);

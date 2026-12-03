@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  CONFIG_POINTER_KEY,
   HOST_META_DOMAIN,
   META_TABLE,
   createMetaHandle,
@@ -16,6 +17,8 @@ import {
   metaSet,
   metaSetMany,
   migrateMetaDomains,
+  migrateMetaLayout,
+  resolveMetaKey,
 } from "../packages/core/lib/index.js";
 import { openDb, SCHEMA_SQL } from "../packages/core/lib/index.js";
 import { createHostMetaActions } from "../packages/shell/lib/actions/host/host-meta.js";
@@ -31,6 +34,8 @@ function oldDb() {
   db.exec("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
   const insert = db.prepare("INSERT INTO meta (k, v) VALUES (?, ?)");
   insert.run("configScheme.wb-addon-tasks.active", "scheme-1");
+  // 同域的历史两种写法（短名 + 完整包名）同时存在：完整包名那份是后写的，必须胜出。
+  insert.run("configScheme.mail.active", "stale");
   insert.run("configScheme.wb-addon-mail.active", "scheme-2");
   insert.run("wb.localBackupSchemes", '{"items":[]}');
   insert.run("audit.recordReads", "1");
@@ -49,12 +54,19 @@ function oldDb() {
   const logs = [];
   const result = migrateMetaDomains(db, (message) => logs.push(message));
   assert.equal(result.migrated, true, "旧结构应被重建");
-  assert.equal(result.rows, 10, "迁移条数应等于旧库行数（实际 " + result.rows + "）");
+  assert.equal(result.rows, 10, "迁移条数应等于旧库行数减掉撞车的指针（实际 " + result.rows + "）");
   assert.equal(columns(db, META_TABLE).join(","), "domain,key,v", "meta 应是 (domain, key, v) 三列");
   const pk = db.prepare("PRAGMA table_info(meta)").all().filter((row) => row.pk > 0).map((row) => row.name);
   assert.equal(pk.join(","), "domain,key", "联合主键应是 (domain, key)（实际 " + pk.join(",") + "）");
 
-  assert.equal(metaGet(db, HOST_META_DOMAIN, "configScheme.wb-addon-tasks.active"), "scheme-1", "配置指针 key 原样保留");
+  assert.equal(
+    metaGet(db, "wb-addon-tasks", CONFIG_POINTER_KEY),
+    "scheme-1",
+    "配置指针归任务插件自己的域，key 归一成 configScheme.active",
+  );
+  assert.equal(metaGet(db, "wb-addon-mail", CONFIG_POINTER_KEY), "scheme-2", "完整包名写法优先于短名写法");
+  assert.equal(metaGet(db, HOST_META_DOMAIN, "configScheme.wb-addon-tasks.active"), null, "旧指针不能留在 wb-shell");
+  assert.equal(metaGet(db, HOST_META_DOMAIN, "configScheme.mail.active"), null, "短名旧指针同样被搬走");
   assert.equal(metaGet(db, HOST_META_DOMAIN, "wb.localBackupSchemes"), '{"items":[]}', "备份方案 store 归宿主");
   assert.equal(metaGet(db, HOST_META_DOMAIN, "audit.recordReads"), "1");
   assert.equal(metaGet(db, HOST_META_DOMAIN, "audit.retentionDays"), "90");
@@ -68,8 +80,44 @@ function oldDb() {
   // 迁移后再跑一次必须无副作用（可重入哨兵就是表结构本身）。
   const again = migrateMetaDomains(db, () => {});
   assert.equal(again.migrated, false, "第二次迁移应直接跳过");
+  // 11 条旧键里两条 mail 指针撞成一条，所以新表是 10 行。
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM meta").get().n, 10, "重复迁移不能丢行");
-  assert.equal(metaGet(db, HOST_META_DOMAIN, "configScheme.wb-addon-tasks.active"), "scheme-1");
+  assert.equal(metaGet(db, "wb-addon-tasks", CONFIG_POINTER_KEY), "scheme-1");
+}
+
+// ── 1b. 已经是新结构、但指针还留在 wb-shell 的库（0.21.0 早期版本）：归位到插件域 ──
+{
+  const db = new DatabaseSync(":memory:");
+  db.exec(SCHEMA_SQL);
+  const insert = db.prepare("INSERT INTO meta (domain, key, v) VALUES (?,?,?)");
+  insert.run("wb-shell", "configScheme.wb-addon-mail.active", "cs-mail-new");
+  insert.run("wb-shell", "configScheme.mail.active", "cs-mail-stale");
+  insert.run("wb-shell", "configScheme.sites.active", "cs-sites");
+  insert.run("wb-shell", "config.wb-addon-danmaku.intervalMs", "800");
+  insert.run("wb-shell", "audit.recordReads", "1");
+  insert.run("wb-addon-tasks", "task_schema_version", "6");
+  const first = migrateMetaLayout(db, () => {});
+  // 两条 mail 指针撞到同一个目标，所以是 3 个落点、4 行旧记录被清掉。
+  assert.equal(first.moved, 3, "三个落点应被搬走（实际 " + first.moved + "）");
+  assert.equal(metaGet(db, "wb-addon-mail", CONFIG_POINTER_KEY), "cs-mail-new", "完整包名那份胜出");
+  assert.equal(metaGet(db, "wb-addon-sites", CONFIG_POINTER_KEY), "cs-sites", "短名写法补成完整包名");
+  assert.equal(metaGet(db, "wb-addon-danmaku", "config.wb-addon-danmaku.intervalMs"), "800", "config.<插件 id>.<项> 也归位");
+  assert.equal(metaGet(db, HOST_META_DOMAIN, "configScheme.wb-addon-mail.active"), null, "旧位置不能留两份");
+  assert.equal(metaGet(db, HOST_META_DOMAIN, "audit.recordReads"), "1", "宿主自己的键不动");
+  assert.equal(metaGet(db, "wb-addon-tasks", "task_schema_version"), "6", "已经在正确域的键不动");
+  // 幂等：再跑一次什么都不动，尤其不能把 configScheme.active 搬回 wb-shell。
+  const second = migrateMetaLayout(db, () => {});
+  assert.equal(second.moved, 0, "第二次归位应无事可做（实际 " + second.moved + "）");
+  assert.equal(metaGet(db, "wb-addon-mail", CONFIG_POINTER_KEY), "cs-mail-new", "归一后的指针不能被搬回去");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM meta").get().n, 5, "重复归位不能增删行");
+  // openDb 在新结构库上也要顺手归位（真实库正是这个形态）。
+  const db2 = new DatabaseSync(":memory:");
+  db2.exec(SCHEMA_SQL);
+  db2.prepare("INSERT INTO meta (domain, key, v) VALUES (?,?,?)").run("wb-shell", "configScheme.wb-addon-mail.active", "cs-x");
+  const logs2 = [];
+  migrateMetaDomains(db2, (message) => logs2.push(message));
+  assert.equal(metaGet(db2, "wb-addon-mail", CONFIG_POINTER_KEY), "cs-x", "新结构库打开时也要归位");
+  assert(logs2.some((line) => line.includes("归位")), "归位要留日志：" + logs2.join(" | "));
 }
 
 // ── 2. 全新库：openDb 直接建新结构，迁移是空操作 ──
@@ -147,7 +195,15 @@ function oldDb() {
 
 // ── 5. 语义推断表（迁移映射的唯一来源） ──
 {
-  assert.deepEqual(inferMetaDomain("configScheme.wb-addon-mail.active"), { domain: HOST_META_DOMAIN, known: true });
+  // 配置方案指针属于插件自己：domain 就是该插件，不再堆到 wb-shell。
+  assert.deepEqual(inferMetaDomain("configScheme.wb-addon-mail.active"), { domain: "wb-addon-mail", known: true });
+  assert.deepEqual(inferMetaDomain("configScheme.mail.active"), { domain: "wb-addon-mail", known: true }, "短名要补成完整包名");
+  assert.deepEqual(resolveMetaKey("configScheme.mail.active"), {
+    domain: "wb-addon-mail",
+    key: CONFIG_POINTER_KEY,
+    known: true,
+    priority: 1,
+  }, "短名写法优先级低");
   assert.deepEqual(inferMetaDomain("wb.localBackupSchemes"), { domain: HOST_META_DOMAIN, known: true });
   assert.deepEqual(inferMetaDomain("audit.recordReads"), { domain: HOST_META_DOMAIN, known: true });
   assert.deepEqual(inferMetaDomain("origin-access.tasks.create"), { domain: HOST_META_DOMAIN, known: true });

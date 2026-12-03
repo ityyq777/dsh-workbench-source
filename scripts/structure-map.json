@@ -309,6 +309,7 @@
         "infra/automation/time.ts": "infra/automation/time.ts",
         "infra/automation/agent-bridge.ts": "infra/automation/agent-bridge.ts",
         "config/config-center.ts": "config/config-center.ts",
+      "config/config-pointer.ts": "config/config-pointer.ts",
         "config/config-host-domain.ts": "config/config-host-domain.ts",
         "config/host-config-actions.ts": "config/host-config-actions.ts",
         "actions/backup-schemes.ts": "actions/backup-schemes.ts",

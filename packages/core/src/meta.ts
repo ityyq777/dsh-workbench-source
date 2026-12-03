@@ -20,6 +20,24 @@ export const HOST_META_DOMAIN = "wb-shell";
 /** 任务插件在 meta 里的 domain（历史 key 的归属方）。 */
 export const TASKS_META_DOMAIN = "wb-addon-tasks";
 
+/**
+ * 「当前激活的配置方案」在 meta 里的 key。
+ *
+ * 归属由 domain 表达（配置方案属于哪个域就存在那个域下），所以 key 不再重复域 id，
+ * 历史布局 `configScheme.<域>.active` 在迁移时归一成这一条。
+ */
+export const CONFIG_POINTER_KEY = "configScheme.active";
+
+/** 历史指针 key：configScheme.<域短名或完整包名>.active。 */
+const LEGACY_POINTER_KEY = /^configScheme\.(.+)\.active$/;
+
+/** 短名补全成完整包名（迁移只认这两种写法，别的名字原样当域 id 用）。 */
+function pointerDomain(name: string): string {
+  const text = name.trim();
+  if (!text) return HOST_META_DOMAIN;
+  return text.startsWith("wb-addon-") ? text : "wb-addon-" + text;
+}
+
 const DOMAIN_MAX = 120;
 const KEY_MAX = 200;
 const PREFIX_MAX = 200;
@@ -206,9 +224,11 @@ export function createMetaHandle(db: DatabaseSync | any, domain: string): MetaHa
  * 只认这几类，其余一律当成宿主的键并告警：宁可留在 wb-shell 让人看见，也不静默丢。
  */
 export function inferMetaDomain(key: string): { domain: string; known: boolean } {
-  // 配置方案指针：configScheme.<domain>.active。
-  // 指针由宿主读写、插件连它的存在都不该知道，所以归 wb-shell，key 原样保留。
-  if (/^configScheme\..+\.active$/.test(key)) return { domain: HOST_META_DOMAIN, known: true };
+  // 配置方案指针：历史布局 configScheme.<域>.active，归**该插件自己的域**。
+  // 「哪个方案是当前」是插件自己的状态，宿主只按域读写，不把十三个插件的东西堆在 wb-shell 里。
+  const pointer = LEGACY_POINTER_KEY.exec(key);
+  if (pointer) return { domain: pointerDomain(pointer[1]), known: true };
+  if (key === CONFIG_POINTER_KEY) return { domain: HOST_META_DOMAIN, known: true };
   // 宿主自己的键：备份偏好、审计、来源权限开关。
   if (key === "wb.localBackupSchemes") return { domain: HOST_META_DOMAIN, known: true };
   if (key === "audit.recordReads" || key === "audit.retentionDays") {
@@ -227,6 +247,100 @@ export function inferMetaDomain(key: string): { domain: string; known: boolean }
   const legacyConfig = /^config\.(wb-addon-[a-z0-9-]+)\.[^.]/.exec(key);
   if (legacyConfig) return { domain: legacyConfig[1], known: true };
   return { domain: HOST_META_DOMAIN, known: false };
+}
+
+/** 迁移时一个历史键的落点：domain 与归一后的 key（指针会改名）。 */
+export interface MetaKeyOwner {
+  domain: string;
+  key: string;
+  known: boolean;
+  /** 同一 (domain, key) 撞车时的优先级：历史写法越具体越高（完整包名 2 > 短名 1）。 */
+  priority: number;
+}
+
+/**
+ * 把历史裸 key 解析成新布局下的 (domain, key)。
+ *
+ * 目前唯一会改名的只有配置方案指针：`configScheme.<域>.active` → (domain=<域>, key=configScheme.active)。
+ * 其余 key 原样搬，只补 domain。
+ */
+export function resolveMetaKey(rawKey: string): MetaKeyOwner {
+  const key = String(rawKey);
+  const pointer = LEGACY_POINTER_KEY.exec(key);
+  if (pointer) {
+    const name = pointer[1];
+    return {
+      domain: pointerDomain(name),
+      key: CONFIG_POINTER_KEY,
+      known: true,
+      priority: name.startsWith("wb-addon-") ? 2 : 1,
+    };
+  }
+  const owner = inferMetaDomain(key);
+  return { domain: owner.domain, key, known: owner.known, priority: 0 };
+}
+
+/**
+ * 把「放错域」的历史行就地归位（幂等）。
+ *
+ * 覆盖三种库：
+ * 1. 老的单键表 meta(k, v)：所有行都会在重建时按 resolveMetaKey 落位；
+ * 2. 0.21.0 早期版本已经重建过表、但配置指针仍落在 wb-shell 的库；
+ * 3. 早期把 `config.<插件 id>.<项>` 一起塞进 wb-shell 的库。
+ *
+ * 规则：目标是 resolveMetaKey 给出的 (domain, key)；同域多个历史写法撞到同一个目标时
+ * 完整包名优先、值非空优先；目标位置已有值时保留已有值（说明已经归位过）。返回搬了几条。
+ */
+export function migrateMetaLayout(
+  db: DatabaseSync | any,
+  log?: (message: string) => void,
+): { moved: number } {
+  let rows: Array<{ domain: string; key: string; v: string }> = [];
+  try {
+    rows = db.prepare("SELECT domain, key, v FROM " + META_TABLE).all() as Array<{
+      domain: string;
+      key: string;
+      v: string;
+    }>;
+  } catch {
+    return { moved: 0 };
+  }
+
+  const pending = rows
+    // 已经归位过的 key 不再参与判断：configScheme.active 本身不带域名，靠所在 domain 表达归属。
+    .filter((row) => String(row.key) !== CONFIG_POINTER_KEY)
+    .map((row) => ({
+      from: { domain: String(row.domain), key: String(row.key) },
+      owner: resolveMetaKey(String(row.key)),
+      v: row.v === undefined || row.v === null ? "" : String(row.v),
+    }))
+    .filter((item) => item.owner.domain !== item.from.domain || item.owner.key !== item.from.key);
+  if (!pending.length) return { moved: 0 };
+
+  const best = new Map<string, { domain: string; key: string; v: string; priority: number }>();
+  for (const item of pending) {
+    const slot = item.owner.domain + "\u0000" + item.owner.key;
+    const previous = best.get(slot);
+    const better =
+      !previous || item.owner.priority > previous.priority || (item.owner.priority === previous.priority && !previous.v && item.v);
+    if (better) {
+      best.set(slot, { domain: item.owner.domain, key: item.owner.key, v: item.v, priority: item.owner.priority });
+    }
+  }
+
+  let moved = 0;
+  for (const item of best.values()) {
+    if (metaGet(db, item.domain, item.key) === null && item.v) {
+      metaSet(db, item.domain, item.key, item.v);
+      moved += 1;
+    }
+  }
+  // 旧位置统一清掉：搬完不该留两份，否则以后读写会打架。
+  for (const item of pending) metaDelete(db, item.from.domain, item.from.key);
+  if (log && moved) {
+    log("[meta] 历史键归位到正确域 " + moved + " 条（含配置方案指针 configScheme.active）");
+  }
+  return { moved };
 }
 
 export interface MetaMigrationResult {
@@ -260,7 +374,11 @@ export function migrateMetaDomains(db: DatabaseSync | any, log?: (message: strin
     // 表还不存在：SCHEMA_SQL 会按新结构建，这里无事可做。
     return { migrated: false, rows: 0, unknown: [] };
   }
-  if (columns.includes("domain")) return { migrated: false, rows: 0, unknown: [] };
+  if (columns.includes("domain")) {
+    // 表结构已经是新的，但可能有放错域的历史行（0.21.0 早期版本），顺手归位。
+    migrateMetaLayout(db, log);
+    return { migrated: false, rows: 0, unknown: [] };
+  }
   if (!columns.includes("k")) {
     // 既没有 domain 也没有 k：不是我们认识的结构，宁可报错也不要静默清空。
     throw new Error("meta 表结构无法识别（列：" + columns.join(",") + "），拒绝自动迁移");
@@ -268,12 +386,28 @@ export function migrateMetaDomains(db: DatabaseSync | any, log?: (message: strin
 
   const legacy = db.prepare("SELECT k, v FROM meta").all() as Array<{ k: string; v: string }>;
   const unknown: string[] = [];
-  const mapped = legacy.map((row) => {
-    const key = String(row.k);
-    const owner = inferMetaDomain(key);
-    if (!owner.known) unknown.push(key);
-    return { domain: owner.domain, key, v: row.v === undefined || row.v === null ? "" : String(row.v) };
-  });
+  const kept = new Map<string, { domain: string; key: string; v: string; source: string }>();
+  for (const row of legacy) {
+    const rawKey = String(row.k);
+    const owner = resolveMetaKey(rawKey);
+    if (!owner.known) unknown.push(rawKey);
+    const v = row.v === undefined || row.v === null ? "" : String(row.v);
+    const slot = owner.domain + "\u0000" + owner.key;
+    const previous = kept.get(slot);
+    if (previous) {
+      // 同一个指针的历史写法可能同时存在（短名与完整包名）：完整包名那份更新，优先留下它。
+      const previousOwner = resolveMetaKey(previous.source);
+      if (owner.priority > previousOwner.priority) {
+        kept.set(slot, { domain: owner.domain, key: owner.key, v, source: rawKey });
+        if (log && previous.v !== v) {
+          log("[meta] 指针 " + slot.replace("\u0000", "/") + " 有两条历史写法且值不同，采用 " + rawKey);
+        }
+      }
+      continue;
+    }
+    kept.set(slot, { domain: owner.domain, key: owner.key, v, source: rawKey });
+  }
+  const mapped = [...kept.values()].map(({ domain, key, v }) => ({ domain, key, v }));
 
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -295,6 +429,8 @@ export function migrateMetaDomains(db: DatabaseSync | any, log?: (message: strin
     }
     throw error;
   }
+
+  migrateMetaLayout(db, log);
 
   if (log) {
     log("[meta] 重建 meta 表为 (domain, key) 联合主键，迁移 " + mapped.length + " 条");
