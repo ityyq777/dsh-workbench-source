@@ -2,10 +2,12 @@
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { setup } from '../packages/addons/tasks/lib/index.js';
+import { SCHEMA_SQL, createMetaHandle } from '../packages/core/lib/index.js';
 
 function boot(db) {
   const actions = new Map(), events = [];
-  setup({ db, addon: { version: 'test' }, log() {}, hasDomain: () => false, emit: (...e) => events.push(e), action: (n, d) => actions.set(n, d) });
+  db.exec(SCHEMA_SQL);
+  setup({ db, meta: createMetaHandle(db, 'wb-addon-tasks'), addon: { version: 'test' }, log() {}, hasDomain: () => false, emit: (...e) => events.push(e), action: (n, d) => actions.set(n, d) });
   return { db, actions, events, call: (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' }) };
 }
 
@@ -14,7 +16,7 @@ const tableId = env.db.prepare("SELECT id FROM task_node WHERE type='1' AND dele
 const create = (title, extra) => env.call('tasks.create', Object.assign({ title, tableId, priority: 7, targetDate: '2026-12-31' }, extra)).task;
 
 // 迁移：schema 版本递增，两表存在
-assert.equal(env.db.prepare("SELECT v FROM meta WHERE k='task_schema_version'").get().v, '6');
+assert.equal(env.db.prepare("SELECT v FROM meta WHERE domain='wb-addon-tasks' AND key='task_schema_version'").get().v, '6');
 for (const name of ['task_workspace', 'task_workspace_link']) {
   assert.ok(env.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(name), name + ' 表应存在');
 }

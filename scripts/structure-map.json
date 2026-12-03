@@ -319,6 +319,7 @@
         "actions/origin-access.ts": "actions/origin-access.ts",
         "actions/host/host-data.ts": "actions/host/host-data.ts",
         "actions/host/host-events.ts": "actions/host/host-events.ts",
+        "actions/host/host-meta.ts": "actions/host/host-meta.ts",
         "actions/host/host-addons.ts": "actions/host/host-addons.ts",
         "session/tool-policy.ts": "session/tool-policy.ts",
         "session/tool.ts": "session/tool.ts",

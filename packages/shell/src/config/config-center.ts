@@ -9,6 +9,7 @@
  */
 import { randomUUID } from "node:crypto";
 import type { DomainConfigApi, DomainConfigDecl, DomainConfigItemDecl } from "@wb/sdk";
+import { HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
 
 /** 统一方案表：一行一个方案，domain 区分归属，data 只存覆盖项。 */
 export const CONFIG_TABLE = "host_config_scheme";
@@ -173,19 +174,18 @@ export function createConfigCenter(options: ConfigCenterOptions) {
     return POINTER_PREFIX + domain + ".active";
   }
 
+  // 指针属于宿主自身状态（插件看不到也写不到），统一落在 wb-shell 域，key 维持 configScheme.<域>.active。
   function readPointer(domain: string): string | null {
-    const row = db.prepare("SELECT v FROM meta WHERE k=?").get(pointerKey(domain));
-    const value = row && row.v !== undefined && row.v !== null ? String(row.v) : "";
-    return value || null;
+    return metaGet(db, HOST_META_DOMAIN, pointerKey(domain));
   }
 
   function writePointer(domain: string, id: string | null) {
     const key = pointerKey(domain);
     if (id === null) {
-      db.prepare("DELETE FROM meta WHERE k=?").run(key);
+      metaDelete(db, HOST_META_DOMAIN, key);
       return;
     }
-    db.prepare("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").run(key, id);
+    metaSet(db, HOST_META_DOMAIN, key, id);
   }
 
   function toScheme(row: any): ConfigScheme {
@@ -529,8 +529,8 @@ export function createConfigCenter(options: ConfigCenterOptions) {
         }
         // 当前方案指针沿用旧项的语义：旧库里指到哪个方案，升级后还是那个方案。
         if (!readPointer(domain)) {
-          const pointer = legacyPointer ? db.prepare("SELECT v FROM meta WHERE k=?").get(legacyPointer) : null;
-          const wanted = pointer && pointer.v ? String(pointer.v) : "";
+          const pointer = legacyPointer ? metaGet(db, HOST_META_DOMAIN, legacyPointer) : null;
+          const wanted = pointer ? pointer : "";
           if (wanted && findScheme(domain, wanted)) {
             writePointer(domain, wanted);
             log("[config] 沿用旧方案指针 " + domain + " → " + wanted + "（" + legacyPointer + "）");

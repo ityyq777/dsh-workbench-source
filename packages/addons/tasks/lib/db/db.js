@@ -17,9 +17,7 @@ export * from "./db-core.js";
 export { migrateLegacy, migrateCurrentTasks, ensureTaskColumns, ensureNodeColumns, normalizePriorities } from "./db-legacy.js";
 
 export function ensureSchema(db, log) {
-  if (!tableExists(db, "meta")) {
-    db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);");
-  }
+  // meta 是宿主的平台表（按 domain 分区），插件不再自建也不再直连：记录 schema 版本走 bindMeta 注入的句柄。
   const report = {
     at: new Date(now()).toISOString(),
     source: "existing",

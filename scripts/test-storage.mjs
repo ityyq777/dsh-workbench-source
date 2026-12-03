@@ -15,7 +15,7 @@ let enabled = false;
 // 配置已交给宿主统一配置中心：测试里接真实配置中心（内存库），
 // 这样能同时验证声明合法、读值走 api.config.values()、兼容 action 转调 wb.configCenter*。
 const HOST_DOMAIN = "wb-addon-storage";
-db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+db.exec("CREATE TABLE IF NOT EXISTS meta (domain TEXT NOT NULL, key TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY(domain, key))");
 const hostCenter = createConfigCenter({ db, log: () => {} });
 hostCenter.register(HOST_DOMAIN, configDecl());
 const hostConfigActions = createHostConfigActions(hostCenter);

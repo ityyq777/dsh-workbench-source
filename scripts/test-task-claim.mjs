@@ -5,10 +5,13 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setup } from '../packages/addons/tasks/lib/index.js';
+import { SCHEMA_SQL, createMetaHandle } from '../packages/core/lib/index.js';
 
 function boot(db) {
   const actions = new Map(), events = [];
-  setup({ db, addon: { version: 'test' }, log() {}, hasDomain: () => false, emit: (...e) => events.push(e), action: (n, d) => actions.set(n, d) });
+  // 宿主会先建平台表（含 meta）再注入句柄：单测照做，句柄的 domain 已固化。
+  db.exec(SCHEMA_SQL);
+  setup({ db, meta: createMetaHandle(db, 'wb-addon-tasks'), addon: { version: 'test' }, log() {}, hasDomain: () => false, emit: (...e) => events.push(e), action: (n, d) => actions.set(n, d) });
   return { db, actions, events, call: (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' }) };
 }
 
@@ -18,7 +21,7 @@ const create = (title, extra) => env.call('tasks.create', Object.assign({ title,
 const row = id => env.db.prepare('SELECT * FROM task WHERE id=?').get(id);
 
 // 状态机元数据
-assert.equal(env.db.prepare("SELECT v FROM meta WHERE k='task_schema_version'").get().v, '6');
+assert.equal(env.db.prepare("SELECT v FROM meta WHERE domain='wb-addon-tasks' AND key='task_schema_version'").get().v, '6');
 
 // update/bulkUpdate 不允许直接写 4
 const u1 = create('直接写四');

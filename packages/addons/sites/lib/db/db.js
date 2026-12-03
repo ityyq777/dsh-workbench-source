@@ -124,19 +124,6 @@ export function columnsOf(db, name) {
   }
 }
 
-export function metaGet(db, key) {
-  try {
-    const row = db.prepare("SELECT v FROM meta WHERE k=?").get(String(key));
-    return row ? String(row.v) : null;
-  } catch {
-    return null;
-  }
-}
-
-export function metaSet(db, key, value) {
-  db.prepare("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").run(String(key), String(value));
-}
-
 export function tx(db, fn) {
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -284,9 +271,7 @@ export function insertNode(db, row) {
 }
 
 export function ensureSchema(db, log) {
-  if (!tableExists(db, "meta")) {
-    db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);");
-  }
+  // meta 是宿主的平台表（按 domain 分区）：站点插件没有任何要记的键，也不许自建或直连它。
   // 目前没有旧版 site 表；若检测到旧结构，拒绝混用而不是静默破坏数据。
   if (tableExists(db, SITE_TABLE)) {
     const cols = columnsOf(db, SITE_TABLE);

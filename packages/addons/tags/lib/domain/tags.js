@@ -9,7 +9,7 @@
  * tag_mapping 预留给后续 site 模块：tag_id × item_id × item_type。
  */
 
-import { TAG_TABLE, MAPPING_TABLE, now, newId, idOf, tx, rowTag } from "../db/db.js";
+import { now, newId, idOf, tx, rowTag } from "../db/db.js";
 import { quickStats, statsReport, renderStats } from "../stats/stats.js";
 import { configValues } from "../infra/config.js";
 import { sourceGate } from "./sources.js";

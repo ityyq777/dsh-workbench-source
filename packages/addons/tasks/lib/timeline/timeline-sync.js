@@ -1,3 +1,4 @@
+import { metaSetIfAbsent } from '../db/db-core.js';
 /** Legacy keys are candidates only. Membership comes exclusively from stable link rows. */
 function fail(code) { throw Object.assign(new Error(code), { code }); }
 function projectTask(db, id) {
@@ -30,7 +31,7 @@ export function normalizeTimelineTask({db,row,local}) {
       // Keep the incoming hint for explicit review; do not silently reinterpret it as membership.
       const key = "task_timeline_migration:sync-candidate:" + JSON.stringify([row.id,row.updated_at,row.timeline_key ?? null]);
       const value = JSON.stringify({taskId:row.id,timelineKey:row.timeline_key ?? null,updatedAt:row.updated_at,reason:"INCOMING_KEY_DIFFERS_FROM_LINK",requiresApproval:true});
-      db.prepare("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO NOTHING").run(key,value);
+      metaSetIfAbsent(db,key,value);
     }
   }
   return result;

@@ -162,11 +162,11 @@ try {
   assert(http2.payload.stats && http2.payload.stats.total === 2, "GET /audit?stats=1 统计不对");
 
   // 10. recordReads 开关：打开后只读 action 也记
-  host.db.prepare("INSERT INTO meta(k, v) VALUES('audit.recordReads','1') ON CONFLICT(k) DO UPDATE SET v='1'").run();
+  host.db.prepare("INSERT INTO meta(domain, key, v) VALUES('wb-shell','audit.recordReads','1') ON CONFLICT(domain, key) DO UPDATE SET v='1'").run();
   await agentCall("tags.list", {});
   list = (await uiCall("audit.list", { action: "tags.list" })).payload.result;
   assert(list.total === 1, "打开 recordReads 后 tags.list 应被记录");
-  host.db.prepare("DELETE FROM meta WHERE k='audit.recordReads'").run();
+  host.db.prepare("DELETE FROM meta WHERE domain='wb-shell' AND key='audit.recordReads'").run();
   await agentCall("tags.list", {});
   list = (await uiCall("audit.list", { action: "tags.list" })).payload.result;
   assert(list.total === 1, "关闭 recordReads 后 tags.list 不应再记录");

@@ -2,6 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { SCHEMA_SQL } from "./schema.js";
+import { migrateMetaDomains } from "./meta.js";
 
 function hasColumn(db: DatabaseSync, table: string, column: string): boolean {
   try {
@@ -155,11 +156,17 @@ function migrateLocalDb(db: DatabaseSync, version: string): void {
   }
 }
 
-/** 打开（或创建）工作台本地库并跑基线 schema。单进程权威，WAL。 */
-export function openDb(file: string, version = "0"): DatabaseSync {
+/**
+ * 打开（或创建）工作台本地库并跑基线 schema。单进程权威，WAL。
+ *
+ * `log` 可选：宿主在打开库时自己的日志函数还没构造出来，不传就静默；测试传进来可以直接断言迁移日志。
+ */
+export function openDb(file: string, version = "0", log?: (message: string) => void): DatabaseSync {
   mkdirSync(dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec(SCHEMA_SQL);
+  // meta 从单键表升级为 (domain, key) 联合主键：形状变了只能重建，必须在跑业务迁移之前完成。
+  migrateMetaDomains(db, log);
   migrateLocalDb(db, version);
   return db;
 }

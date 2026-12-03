@@ -10,6 +10,7 @@
  * 3. 不参与同步与备份 —— audit_log 是平台表，不登记进任何业务域的 tables。
  */
 import type { DatabaseSync } from "node:sqlite";
+import { HOST_META_DOMAIN, metaGet, metaSet } from "@wb/core";
 
 export const AUDIT_LIMITS = {
   /** 保留期（天），可用 meta.audit.retentionDays 覆盖 */
@@ -187,17 +188,14 @@ export function auditTargetOf(args: unknown): string | null {
 
 function getMeta(db: DatabaseSync, key: string): string {
   try {
-    const row = db.prepare("SELECT v FROM meta WHERE k = ?").get(key) as { v?: string } | undefined;
-    return row && row.v !== undefined && row.v !== null ? String(row.v) : "";
+    return metaGet(db, HOST_META_DOMAIN, key) ?? "";
   } catch {
     return "";
   }
 }
 
 export function setAuditMeta(db: DatabaseSync, key: string, value: string): void {
-  db.prepare(
-    "INSERT INTO meta(k, v) VALUES(?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v",
-  ).run(key, String(value));
+  metaSet(db, HOST_META_DOMAIN, key, String(value));
 }
 
 /** 把毫秒时间戳或 YYYY-MM-DD 归一成毫秒；endOfDay 用于 until。 */

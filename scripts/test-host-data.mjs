@@ -80,7 +80,11 @@ try {
   assert(!names.includes("task"), "业务表不应出现在宿主数据页");
   assert(!names.includes("sync_change_log"), "变更日志表应已下线");
   const meta = tables.find((t) => t.name === "meta");
-  assert(Array.isArray(meta.columns) && meta.columns.length > 0 && meta.columns.some((c) => c.name === "k"), "meta 应有列信息");
+  assert(
+    Array.isArray(meta.columns) &&
+      meta.columns.map((c) => c.name).join(",") === "domain,key,v",
+    "meta 应声明 (domain, key, v) 三列（实际 " + JSON.stringify((meta.columns || []).map((c) => c.name)) + "）",
+  );
   // 列元信息：中文名与 kind 要下发（字段页签按它渲染），平台表声明了中文名
   assert(meta.columns.some((c) => c.label && c.label !== c.name), "平台表列应带中文名：" + JSON.stringify(meta.columns.slice(0, 3)));
   assert(meta.columns.every((c) => typeof c.kind === "string" && c.kind), "每列都应有渲染 kind");

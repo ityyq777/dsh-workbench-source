@@ -1,17 +1,16 @@
 /** Isolated SQLite regression: no profile, server, or production database. */
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { SCHEMA_SQL } from '../packages/core/lib/schema.js';
-import { createSchema } from '../packages/addons/tasks/lib/db/db-core.js';
+import { SCHEMA_SQL, createMetaHandle } from '../packages/core/lib/index.js';
+import { bindMeta, createSchema } from '../packages/addons/tasks/lib/db/db-core.js';
 import { exportTasksData, importTasksData } from '../packages/addons/tasks/lib/infra/backup.js';
 import { taskSync } from '../packages/addons/tasks/lib/infra/sync.js';
 import { activeTimeline } from '../packages/addons/tasks/lib/timeline/timeline-store.js';
 import { applyIncoming } from '../packages/shell/lib/sync/sync-incoming.js';
 import { resolveConflict } from '../packages/shell/lib/sync/sync-conflicts.js';
-import { SyncEngine, SyncClock } from '../packages/shell/lib/sync/sync.js';
 import { writeConflict, applyRemoteUpsert } from '../packages/core/lib/repo.js';
 const all=[];
-function api() { const db=new DatabaseSync(':memory:');all.push(db);db.exec(SCHEMA_SQL);createSchema(db);return {db,emit(){},hasDomain(){return false;}}; }
+function api() { const db=new DatabaseSync(':memory:');all.push(db);db.exec(SCHEMA_SQL);bindMeta(db,createMetaHandle(db,'wb-addon-tasks'));createSchema(db);return {db,emit(){},hasDomain(){return false;}}; }
 const stamp={created_at:10,updated_at:20,deleted_at:null,rev:1};
 const entity=(id,extra={})=>({id,title:'Timeline '+id,description:'',...stamp,...extra});
 const task=(id,key=null,extra={})=>({id,title:'Task '+id,timeline_key:key,...stamp,...extra});
@@ -56,8 +55,8 @@ try {
  incoming('task_timeline',entity('future'));const seed=api();put(seed,{schemaVersion:1,tasks:[task('later','unknown')],taskNodes:[]});
  incoming('task',exportTasksData(seed).tasks[0]);assert.equal(activeTimeline(sync.db,'later').id,'future');
  assert.equal(sync.db.prepare('SELECT timeline_key FROM task WHERE id=?').get('later').timeline_key,'future');assert.equal(sync.db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='sync_change_log'").get().n,0,'变更日志表已下线');
- assert.equal(JSON.parse(sync.db.prepare('SELECT v FROM meta WHERE k LIKE ?').get('task_timeline_migration:sync-candidate:%').v).timelineKey,'unknown');
- const candidateCount=()=>sync.db.prepare('SELECT count(*) n FROM meta WHERE k LIKE ?').get('task_timeline_migration:sync-candidate:%').n;
+ assert.equal(JSON.parse(sync.db.prepare("SELECT v FROM meta WHERE domain='wb-addon-tasks' AND key LIKE ?").get('task_timeline_migration:sync-candidate:%').v).timelineKey,'unknown');
+ const candidateCount=()=>sync.db.prepare("SELECT count(*) n FROM meta WHERE domain='wb-addon-tasks' AND key LIKE ?").get('task_timeline_migration:sync-candidate:%').n;
  const beforeOmitted=candidateCount(),omitted={...sync.db.prepare('SELECT * FROM task WHERE id=?').get('later'),updated_at:30};delete omitted.timeline_key;
  incoming('task',omitted);assert.equal(candidateCount(),beforeOmitted);assert.equal(sync.db.prepare('SELECT timeline_key FROM task WHERE id=?').get('later').timeline_key,'future');
  const unlinked=api();put(unlinked,{schemaVersion:1,tasks:[task('unlinked','pending')],taskNodes:[]});const noKey={...exportTasksData(unlinked).tasks[0],updated_at:30};delete noKey.timeline_key;

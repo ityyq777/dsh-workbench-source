@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { HOST_META_DOMAIN, metaGet, metaSet } from "@wb/core";
 
 /** 方案正文与激活指针同存一项本机元数据，写入方在事务内完成读改写。 */
 const KEY = "wb.localBackupSchemes";
@@ -21,11 +22,11 @@ export function preferenceValue(id: string, raw: unknown): unknown {
   throw new Error("无效的宿主偏好值：" + id);
 }
 export function loadStore(db: any): Store {
-  const row = db.prepare("SELECT v FROM meta WHERE k=?").get(KEY);
-  return row ? JSON.parse(row.v) : { activeId: null, schemes: [] };
+  const raw = metaGet(db, HOST_META_DOMAIN, KEY);
+  return raw ? JSON.parse(raw) : { activeId: null, schemes: [] };
 }
 export function saveStore(db: any, store: Store) {
-  db.prepare("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").run(KEY, JSON.stringify(store));
+  metaSet(db, HOST_META_DOMAIN, KEY, JSON.stringify(store));
 }
 export function activeScheme(store: Store) { return store.schemes.find(s => s.id === store.activeId); }
 function add(store: Store, name: string, overrides: Values) {

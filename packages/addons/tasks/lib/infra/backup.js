@@ -6,7 +6,7 @@
  * 所有行（含软删）都会导出，保证删除标记也能随备份恢复。
  */
 
-import { tableExists, tx } from "../db/db.js";
+import { metaGet, metaListPrefix, metaSetIfAbsent, tableExists, tx } from "../db/db.js";
 import { LEGACY_TYPE_TAGS, addTaskTagByName, tagsAvailable } from "../tagging/tagging.js";
 
 const SCHEMA_VERSION = 6;
@@ -130,7 +130,8 @@ function linkValues(row) {
 
 export function exportTasksData(api) {
   return tx(api.db, () => {
-    const timelineMigrationRecords = tableExists(api.db, "meta") ? api.db.prepare("SELECT k,v FROM meta WHERE k LIKE ? ORDER BY k").all("task_timeline_migration:%") : [];
+    // 迁移记录存在宿主 meta 的 wb-addon-tasks 域里：走句柄读，插件不再自查 meta 表是否存在。
+    const timelineMigrationRecords = metaListPrefix(api.db, "task_timeline_migration:");
     const data = { schemaVersion: SCHEMA_VERSION, timelineMigrationVersion: 1, timelineMigrationRecords };
     for (const [table, key] of DEFINITIONS) {
       data[key] = tableExists(api.db, table) ? api.db.prepare("SELECT * FROM " + table + " ORDER BY id ASC").all() : [];
@@ -247,9 +248,9 @@ export function importTasksData(api, raw, options) {
         }
       }
       for (const record of plan.migrationRecords) {
-        const existing = db.prepare("SELECT v FROM meta WHERE k=?").get(record.k);
-        if (existing && existing.v !== record.v) throw new Error("TIMELINE_MIGRATION_RECORD_CONFLICT: " + record.k);
-        if (!existing) db.prepare("INSERT INTO meta(k,v) VALUES(?,?)").run(record.k, record.v);
+        const existing = metaGet(db, record.k);
+        if (existing !== null && existing !== record.v) throw new Error("TIMELINE_MIGRATION_RECORD_CONFLICT: " + record.k);
+        if (existing === null) metaSetIfAbsent(db, record.k, record.v);
       }
       for (const { table, row, original, local, columns } of changed) {
         const stored = db.prepare("SELECT * FROM " + table + " WHERE id=?").get(row.id);

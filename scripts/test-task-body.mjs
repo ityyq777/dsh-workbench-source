@@ -80,7 +80,7 @@ const { createConfigCenter: createHostCenter } = await import('../packages/shell
 const { createHostConfigActions } = await import('../packages/shell/lib/config/host-config-actions.js');
 function hostConfigCaller(domain, decl) {
   const cfgDb = new DatabaseSync(':memory:');
-  cfgDb.exec('CREATE TABLE meta(k TEXT PRIMARY KEY,v TEXT NOT NULL)');
+  cfgDb.exec('CREATE TABLE meta(domain TEXT NOT NULL, key TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY(domain, key))');
   const center = createHostCenter({ db: cfgDb });
   center.register(domain, decl);
   const actions = createHostConfigActions(center);

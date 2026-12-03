@@ -13,6 +13,7 @@ const tests = [
   "scripts/test-structure.mjs",
   "scripts/audit-structure.mjs",
   "scripts/test-native.mjs",
+  "scripts/test-meta-domains.mjs",
   "scripts/test-config-compat-removed.mjs",
   "scripts/test-config-client.mjs",
   "scripts/test-task-sort-removal.mjs",

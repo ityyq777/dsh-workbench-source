@@ -14,6 +14,7 @@
  */
 import type { DatabaseSync } from "node:sqlite";
 import type { ActionOrigin, DomainActionDef } from "@wb/sdk";
+import { HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
 
 /**
  * 来源全集，按固定顺序。
@@ -49,10 +50,10 @@ export function normalizeOrigins(input: unknown): ActionOrigin[] | null {
 
 function writeMeta(handle: DatabaseSync, key: string, value: string | null): void {
   if (value === null) {
-    handle.prepare("DELETE FROM meta WHERE k = ?").run(key);
+    metaDelete(handle, HOST_META_DOMAIN, key);
     return;
   }
-  handle.prepare("INSERT INTO meta(k, v) VALUES(?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").run(key, value);
+  metaSet(handle, HOST_META_DOMAIN, key, value);
 }
 
 export interface OriginAccessResult {
@@ -102,8 +103,7 @@ export function createOriginAccess(db: DatabaseSync | null | undefined, options:
     if (!store) return { value: null, failed: false };
     let raw = "";
     try {
-      const row = store.prepare("SELECT v FROM meta WHERE k = ?").get(originAccessKey(action)) as { v?: string } | undefined;
-      raw = row && row.v !== undefined && row.v !== null ? String(row.v).trim() : "";
+      raw = (metaGet(store, HOST_META_DOMAIN, originAccessKey(action)) ?? "").trim();
     } catch {
       return { value: null, failed: true };
     }

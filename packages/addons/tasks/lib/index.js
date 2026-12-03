@@ -31,7 +31,7 @@
 import { registerActivityCalendarAction } from "./stats/activity-calendar.js";
 import { registerTimelineStatsAction } from "./stats/timeline-stats.js";
 import { DIFFICULTY_GUIDANCE } from "./task/model/task-difficulty.js";
-import { bindClock, ensureSchema } from "./db/db.js";
+import { bindClock, bindMeta, ensureSchema } from "./db/db.js";
 import { createRequire } from "node:module";
 
 // 版本号只认 package.json：首页插件卡读的就是这里注册的 version，
@@ -96,6 +96,8 @@ export function setup(api) {
   // 配置读写全部委托宿主配置中心（api.config 缓存 + onChange 失效），插件不再持有配置表。
   bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
+  // meta 句柄必须在 ensureSchema 之前绑定：schema 版本与迁移报告要写进宿主 meta。
+  bindMeta(api.db, api.meta);
   ensureSchema(api.db, api.log);
   // 标签来源登记：标签域（tags ≥ 1.7.1）要求 item_type 先注册才能写 tag_mapping。
   ensureTaskTagSource(api.db, api.log);

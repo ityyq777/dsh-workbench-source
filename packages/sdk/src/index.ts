@@ -416,6 +416,24 @@ export interface DomainConfigApi {
   onChange(listener: (change: { reason: "set" | "reset" | "scheme"; itemKeys?: string[] }) => void): () => void;
 }
 
+/**
+ * 插件拿到的本机 meta 句柄：读写「重启不丢」的小状态（schema 版本、迁移标记、当前方案等）。
+ *
+ * domain 由宿主在构造句柄时固化成本插件的完整包名，调用方没有任何入口改它，
+ * 所以跨域读写在这层结构上就不可能；插件也拿不到这张表本身。
+ * 与 `wb.metaDataGet` / `wb.metaDataSet` 共用宿主实现，插件侧不许再写 meta SQL。
+ */
+export interface DomainMetaApi {
+  readonly domain: string;
+  get(key: string): string | null;
+  getMany(keys: string[]): Record<string, string | null>;
+  set(key: string, value: string): void;
+  /** 批量写：value 为 null 表示删除，整批一个事务 */
+  setMany(writes: Array<{ key: string; value: string | null }>): number;
+  delete(key: string): boolean;
+  list(prefix?: string): Array<{ key: string; v: string }>;
+}
+
 /** 跨域搜索：一条命中。宿主只做聚合与排序，不跨域读表。 */
 export interface SearchHit {
   id: string;
@@ -480,6 +498,8 @@ export interface DomainSetupApi {
   emit(event: string, data?: unknown): void;
   /** 本域配置句柄：读当前生效值、读当前方案、订阅变更（声明了 DomainDef.config 才有） */
   readonly config: DomainConfigApi;
+  /** 本域 meta 句柄：读写本域在宿主 meta 表里的那一份状态（domain 由宿主固化，不可跨域） */
+  readonly meta: DomainMetaApi;
   log(...args: unknown[]): void;
 }
 

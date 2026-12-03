@@ -142,7 +142,7 @@ try {
   console.log("重复清空幂等 ok");
 
   // 6) 同一个库句柄还能继续写入（业务域 setup 只跑一次，不能换连接）。
-  host.db.prepare("INSERT INTO meta(k, v) VALUES('probe.after_clear', '1')").run();
+  host.db.prepare("INSERT INTO meta(domain, key, v) VALUES('wb-shell', 'probe.after_clear', '1')").run();
   if (count("meta") !== 1) throw new Error("清空后库句柄不可写");
   console.log("清空后库句柄可写 ok");
 

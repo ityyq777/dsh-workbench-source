@@ -19,7 +19,7 @@ const DB = join(dir, "config.db");
 
 function openDb(file) {
   const db = new DatabaseSync(file);
-  db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+  db.exec("CREATE TABLE IF NOT EXISTS meta (domain TEXT NOT NULL, key TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY(domain, key))");
   return db;
 }
 
@@ -210,7 +210,7 @@ const legacyDb = openDb(join(dir, "legacy.db"));
 legacyDb.exec("CREATE TABLE task_config_scheme (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL DEFAULT '{}', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER, rev INTEGER NOT NULL DEFAULT 1)");
 legacyDb.prepare("INSERT INTO task_config_scheme (id,name,data,created_at,updated_at,deleted_at,rev) VALUES (?,?,?,?,?,?,?)").run("legacy-1", "旧的紧凑视图", JSON.stringify({ listPageSize: 50, showTimeline: false }), 1000, 1000, null, 3);
 legacyDb.prepare("INSERT INTO task_config_scheme (id,name,data,created_at,updated_at,deleted_at,rev) VALUES (?,?,?,?,?,?,?)").run("legacy-2", "旧的全量视图", "{}", 2000, 2000, null, 1);
-legacyDb.prepare("INSERT INTO meta (k,v) VALUES (?,?)").run("configScheme.tasks.active", "legacy-1");
+legacyDb.prepare("INSERT INTO meta (domain,key,v) VALUES (?,?,?)").run("wb-shell", "configScheme.tasks.active", "legacy-1");
 const legacyEvents = [];
 const legacyCenter = createConfigCenter({ db: legacyDb, log: () => {}, notify: (domain, change) => legacyEvents.push({ domain, change }) });
 legacyCenter.register(TASKS, tasksDecl);

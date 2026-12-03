@@ -7,8 +7,14 @@
 export const SCHEMA_SQL = `
 PRAGMA journal_mode=WAL;
 
+-- 本机键值记忆：按 domain 分区，(domain, key) 联合主键。
+-- domain 用完整插件包名（DomainDef.id），宿主自身用 wb-shell；
+-- 插件不直连这张表，只经宿主句柄/action 读写（见 meta.ts）。老库的单键结构由 db.ts 重建。
 CREATE TABLE IF NOT EXISTS meta (
-  k TEXT PRIMARY KEY, v TEXT NOT NULL
+  domain TEXT NOT NULL,
+  key TEXT NOT NULL,
+  v TEXT NOT NULL,
+  PRIMARY KEY (domain, key)
 );
 
 -- 冲突展示（LWW 输方的版本留档，绝不静默吞数据）

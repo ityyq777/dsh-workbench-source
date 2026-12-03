@@ -11,7 +11,7 @@
 import { homedir } from "node:os";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { openDb, setSyncStateText } from "@wb/core";
+import { createMetaHandle, openDb, setSyncStateText } from "@wb/core";
 import { parseDomainRoles } from "@wb/sdk";
 import { createSessionRoles } from "./session/roles.js";
 import type {
@@ -68,7 +68,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.20.6";
+export const SHELL_VERSION = "0.21.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -106,8 +106,10 @@ export function apply(ctx: any): void {
   // 云端类型先于同步：私人云端用配置里的密钥合成凭据，共享云端沿用登录令牌。
   const sharedCreds = loadCreds();
   const initialConfig = loadCloudConfig(WB_HOME, CLOUD_DEFAULT, sharedCreds);
+  // 打开库时宿主自己的 logger 还没构造好（log 依赖 emit 事件链），迁移日志先攒着，log 就绪后一次性吐出。
+  const bootLogs: string[] = [];
   const state: WbState = {
-    db: openDb(join(WB_HOME, "workbench.db"), SHELL_VERSION),
+    db: openDb(join(WB_HOME, "workbench.db"), SHELL_VERSION, (message) => bootLogs.push(message)),
     creds: credsForConfig(initialConfig, sharedCreds),
     cloudUrl: cloudUrlForConfig(initialConfig),
     cloudConfig: initialConfig,
@@ -143,6 +145,7 @@ export function apply(ctx: any): void {
   ctx.on?.("agent/inbox/claimed", sessionRoles.claim);
   ctx.on?.("agent/inbox/discarded", sessionRoles.discard);
   const log = (...args: unknown[]) => console.warn("[dsh-workbench]", ...args);
+  for (const message of bootLogs.splice(0)) log(message);
 
   // ── 跨域搜索：插件注册 provider，宿主只聚合，不读业务表 ──
   const searchProviders = new Map<string, SearchProvider>();
@@ -413,6 +416,8 @@ export function apply(ctx: any): void {
       hasDomain: (id: string) => domains.has(id),
       hasAddon: (id: string) => domains.has(id),
       config: configCenter.api(def.id),
+      // meta 句柄的 domain 在这里固化成完整包名：插件拿到句柄也改不了归属，跨域读写结构上不可能。
+      meta: createMetaHandle(state.db, def.id),
       action: (name: string, actionDef: DomainActionDef) => registerAction(rec, name, actionDef),
       tool: (name: string, actionDef: DomainActionDef) => registerAction(rec, name, actionDef),
       call: (action: string, args?: Record<string, unknown>) =>

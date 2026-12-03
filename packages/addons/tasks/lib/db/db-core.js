@@ -180,17 +180,66 @@ export function hasColumn(db, table, column) {
   return columnsOf(db, table).indexOf(column) >= 0;
 }
 
+/**
+ * 本机 meta 记忆层：插件不再直连 host 的 meta 表，只经宿主在 setup 时注入的句柄读写，
+ * domain 由宿主固化成 wb-addon-tasks，跨域在结构上就不可能。
+ *
+ * 句柄按 db 实例登记（WeakMap）：正式运行只有一个库，但单测经常同时开好几个内存库互相灌数据，
+ * 全局单例会把标记写到别的库里。
+ *
+ * 单测/独立脚本里不一定有宿主，此时该库没有句柄：读返回 null、写告警一次后跳过，
+ * 让不关心迁移标记的测试照旧能跑；宿主运行时一定会注入。
+ */
+const metaHandles = new WeakMap();
+let metaWarned = false;
+
+export function bindMeta(db, handle) {
+  if (db && handle) metaHandles.set(db, handle);
+}
+
+function metaApi(db) {
+  const handle = db ? metaHandles.get(db) : null;
+  if (handle) return handle;
+  if (!metaWarned) {
+    metaWarned = true;
+    console.warn("[tasks] 宿主没有注入 meta 句柄：本机 meta 记忆（schema 版本、迁移标记）本次不落库");
+  }
+  return null;
+}
+
+/** 读一个插件态标记（数据来源是宿主 meta 句柄，不是这张库里的表）。 */
 export function metaGet(db, key) {
+  const api = metaApi(db);
+  if (!api) return null;
   try {
-    const row = db.prepare("SELECT v FROM meta WHERE k=?").get(String(key));
-    return row ? String(row.v) : null;
+    return api.get(String(key));
   } catch {
     return null;
   }
 }
 
+/** 写一个插件态标记（值统一字符串，JSON 由调用方自己序列化）。 */
 export function metaSet(db, key, value) {
-  db.prepare("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").run(String(key), String(value));
+  const api = metaApi(db);
+  if (!api) return;
+  api.set(String(key), String(value));
+}
+
+/** 列某前缀下的标记（键值对，按 key 升序）；该库没有句柄时返回空数组。 */
+export function metaListPrefix(db, prefix) {
+  const api = metaApi(db);
+  if (!api) return [];
+  return api.list(String(prefix)).map((row) => ({ k: row.key, v: row.v }));
+}
+
+/** 只在键不存在时写入（跨设备的迁移记录不能被后到的包覆盖）；返回是否真的写了。 */
+export function metaSetIfAbsent(db, key, value) {
+  const api = metaApi(db);
+  if (!api) return false;
+  const text = String(key);
+  if (api.get(text) !== null) return false;
+  api.set(text, String(value));
+  return true;
 }
 
 export function tx(db, fn) {

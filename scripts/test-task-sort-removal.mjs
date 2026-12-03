@@ -1,7 +1,8 @@
 /** 任务手动排序移除：新库、旧库升级、关系保留、同步和目录排序回归。 */
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { ensureSchema, childrenOf } from "../packages/addons/tasks/lib/db/db.js";
+import { bindMeta, ensureSchema, childrenOf } from "../packages/addons/tasks/lib/db/db.js";
+import { SCHEMA_SQL, createMetaHandle } from "../packages/core/lib/index.js";
 import { taskSync, reconcileTaskTree } from "../packages/addons/tasks/lib/infra/sync.js";
 
 function columns(db, table) {
@@ -14,7 +15,7 @@ function verifySchema(db) {
   assert(!indexes.includes("idx_task_sort"), "idx_task_sort must be absent");
   assert(indexes.includes("idx_task_dedupe"), "unrelated task index must remain");
   assert(db.prepare("PRAGMA index_list(task_node)").all().some((r) => r.name === "idx_task_node_sort"));
-  assert.equal(db.prepare("SELECT v FROM meta WHERE k='task_schema_version'").get().v, "6");
+  assert.equal(db.prepare("SELECT v FROM meta WHERE domain='wb-addon-tasks' AND key='task_schema_version'").get().v, "6");
   assert(!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='task_dep'").get(), "task_dep must be dropped");
 }
 function snapshot(db) {
@@ -28,6 +29,8 @@ function snapshot(db) {
 }
 
 const db = new DatabaseSync(":memory:");
+db.exec(SCHEMA_SQL);
+bindMeta(db, createMetaHandle(db, "wb-addon-tasks"));
 try {
   ensureSchema(db);
   verifySchema(db);
@@ -35,7 +38,7 @@ try {
   db.exec(`
     ALTER TABLE task ADD COLUMN sort INTEGER NOT NULL DEFAULT 0;
     CREATE INDEX idx_task_sort ON task(sort);
-    UPDATE meta SET v='2' WHERE k='task_schema_version';
+    UPDATE meta SET v='2' WHERE domain='wb-addon-tasks' AND key='task_schema_version';
     INSERT INTO task_node(id,name,type,parent_id,path,sort,depth,created_at,updated_at,rev)
       VALUES('table-z','排序在前','1','1','/1/table-z/',10,1,100,200,2),
             ('table-a','排序在后','1','1','/1/table-a/',20,1,100,200,2);
@@ -81,6 +84,8 @@ try {
 
 // 更早版本同时缺 review/dedupe_key 且仍有 type：重建路径也不能重新引入 sort。
 const legacy = new DatabaseSync(":memory:");
+legacy.exec(SCHEMA_SQL);
+bindMeta(legacy, createMetaHandle(legacy, "wb-addon-tasks"));
 try {
   legacy.exec(`
     CREATE TABLE task(id TEXT PRIMARY KEY,title TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',

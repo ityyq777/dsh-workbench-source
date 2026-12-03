@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { setup } from '../packages/addons/tasks/lib/index.js';
+import { SCHEMA_SQL, createMetaHandle } from '../packages/core/lib/index.js';
 const db=new DatabaseSync(':memory:'),actions=new Map(),events=[];
-setup({db,addon:{version:'test'},log(){},emit:(...e)=>events.push(e),hasDomain:()=>false,action:(n,a)=>actions.set(n,a)});
+db.exec(SCHEMA_SQL);
+setup({db,meta:createMetaHandle(db,'wb-addon-tasks'),addon:{version:'test'},log(){},emit:(...e)=>events.push(e),hasDomain:()=>false,action:(n,a)=>actions.set(n,a)});
 const call=(n,args={})=>actions.get(n).execute(args,{origin:'test'});
 const create=args=>call('tasks.create',{tableId:'t',title:'task',...args}).task;
 const snap=()=>JSON.stringify(['task','task_node','task_timeline','task_timeline_link','meta'].map(t=>db.prepare('SELECT * FROM '+t).all()));
@@ -66,8 +68,8 @@ try {
  call('taskTimelines.update',{timelineId:'legacy',title:'changed'});const conflict=call('taskTimelines.migrate',{approvedKeys:['legacy']});fail('taskTimelines.migrate',{dryRun:false,approvedKeys:['legacy'],snapshotHash:conflict.snapshotHash},'MIGRATION_CONFLICT');
  call('tasks.delete',{id:history.id});assert.equal(call('tasks.timeline',{timelineId:'legacy'}).length,0);assert(entity('legacy'));
  const hint={taskId:restarted.id,timelineKey:'unapproved-sync-only',updatedAt:123,reason:'INCOMING_KEY_DIFFERS_FROM_LINK',requiresApproval:true};
- db.prepare('INSERT INTO meta(k,v) VALUES(?,?)').run('task_timeline_migration:sync-candidate:test',JSON.stringify(hint));
- db.prepare('INSERT INTO meta(k,v) VALUES(?,?)').run('task_timeline_migration:sync-candidate:malformed','{broken');
+ db.prepare('INSERT INTO meta(domain,key,v) VALUES(?,?,?)').run('wb-addon-tasks','task_timeline_migration:sync-candidate:test',JSON.stringify(hint));
+ db.prepare('INSERT INTO meta(domain,key,v) VALUES(?,?,?)').run('wb-addon-tasks','task_timeline_migration:sync-candidate:malformed','{broken');
  const hintsBefore=snap();db.exec('PRAGMA query_only=ON');const hints=call('taskTimelines.migrate');db.exec('PRAGMA query_only=OFF');
  assert.equal(snap(),hintsBefore);assert.equal(hints.syncCandidates.length,2);assert.equal(hints.syncCandidates.find(c=>c.taskId===restarted.id).approved,false);assert.equal(hints.wouldCreateTimelines,0);
  call('taskTimelines.migrate',{dryRun:false,approvedKeys:[],snapshotHash:hints.snapshotHash});assert.equal(snap(),hintsBefore);

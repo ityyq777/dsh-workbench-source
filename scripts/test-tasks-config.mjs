@@ -123,7 +123,7 @@ const { migrateLegacyForDomain } = await import("../packages/shell/lib/config/co
 
 const dir = mkdtempSync(join(tmpdir(), "wb-tasks-config-"));
 const db = new DatabaseSync(join(dir, "host.db"));
-db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+db.exec("CREATE TABLE IF NOT EXISTS meta (domain TEXT NOT NULL, key TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY(domain, key))");
 const center = createConfigCenter({ db });
 center.register("wb-addon-tasks", configDecl());
 eq(CONFIG_TABLE, "host_config_scheme", "宿主配置表名");
@@ -159,12 +159,12 @@ eq(configValues(null)["ui.bodyMode"], "markdown", "回到默认后插件读到�
 
 // ── 6. 旧库升级：task_config_scheme 搬到 host_config_scheme，方案与本机指针都不丢 ──
 const legacyDb = new DatabaseSync(join(dir, "legacy.db"));
-legacyDb.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+legacyDb.exec("CREATE TABLE IF NOT EXISTS meta (domain TEXT NOT NULL, key TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY(domain, key))");
 legacyDb.exec("CREATE TABLE IF NOT EXISTS task_config_scheme (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER, rev INTEGER NOT NULL DEFAULT 1)");
 legacyDb.prepare("INSERT INTO task_config_scheme (id,name,data,created_at,updated_at,deleted_at,rev) VALUES (?,?,?,?,?,NULL,1)").run("old-a", "旧方案", JSON.stringify({ "list.pageSize": 24 }), 1, 1);
 legacyDb.prepare("INSERT INTO task_config_scheme (id,name,data,created_at,updated_at,deleted_at,rev) VALUES (?,?,?,?,?,NULL,1)").run("old-b", "当前方案", JSON.stringify({ "ui.bodyMode": "text" }), 2, 2);
 // 旧版的任务配置表用短名做指针键（configScheme.tasks.active），迁移按 registerDomain 的 id 推短名。
-legacyDb.prepare("INSERT INTO meta (k,v) VALUES (?,?)").run("configScheme.tasks.active", "old-b");
+legacyDb.prepare("INSERT INTO meta (domain,key,v) VALUES (?,?,?)").run("wb-shell", "configScheme.tasks.active", "old-b");
 const legacyCenter = createConfigCenter({ db: legacyDb });
 legacyCenter.register("wb-addon-tasks", configDecl());
 const migrated = migrateLegacyForDomain(legacyCenter, legacyDb, "wb-addon-tasks");

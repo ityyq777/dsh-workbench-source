@@ -9,6 +9,7 @@
  * 配置页仍然只读写宿主本机 meta，与业务插件无关。
  */
 import { setAuditMeta } from "../../infra/audit.js";
+import { HOST_META_DOMAIN, metaDelete, metaGet } from "@wb/core";
 import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, safeIdent, PLATFORM_TABLES } from "../data-catalog.js";
 
 import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, writableScheme } from "../backup-schemes.js";
@@ -308,8 +309,7 @@ async function queryPayload(db: any, args: any, ctx: HostDataContext): Promise<a
 function readMetaValue(db: any, item: any): { value: unknown; overridden: boolean } {
   let raw = "";
   try {
-    const row = db.prepare("SELECT v FROM meta WHERE k = ?").get(item.id);
-    raw = row && row.v !== undefined && row.v !== null ? String(row.v) : "";
+    raw = metaGet(db, HOST_META_DOMAIN, item.id) ?? "";
   } catch {
     raw = "";
   }
@@ -409,7 +409,7 @@ function resetValues(db: any, ids: unknown): any {
     const store = loadStore(db);
     const scheme = activeScheme(store);
     for (const id of reset) {
-      if (CONFIG_BY_ID.has(id)) db.prepare("DELETE FROM meta WHERE k = ?").run(id);
+      if (CONFIG_BY_ID.has(id)) metaDelete(db, HOST_META_DOMAIN, id);
       else if (!preferenceItems.some(item => item.id === id)) throw new Error("未知宿主配置项：" + id);
       else if (scheme) delete scheme.overrides[id];
     }

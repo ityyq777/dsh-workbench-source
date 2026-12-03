@@ -23,7 +23,7 @@ function assert(cond, msg) {
 
 const dir = mkdtempSync(join(tmpdir(), "wb-danmaku-config-"));
 const db = new DatabaseSync(join(dir, "core.db"));
-db.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+db.exec("CREATE TABLE IF NOT EXISTS meta (domain TEXT NOT NULL, key TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY(domain, key))");
 
 const notices = [];
 const center = createConfigCenter({ db, log: () => {}, notify: (domain, change) => notices.push({ domain, change }) });

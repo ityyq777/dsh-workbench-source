@@ -36,7 +36,7 @@ export interface CatalogGroup {
 
 /** 宿主内置平台表：列 shell 自己的库、审计、同步、事件队列与自动化运行记录。 */
 export const PLATFORM_TABLES: DomainTableDecl[] = [
-  { name: "meta", label: "键值（meta）", sort: "k", desc: "本机配置与元数据", columns: [{ name: "k", label: "键" }, { name: "v", label: "值" }] },
+  { name: "meta", label: "键值（meta）", sort: "domain", desc: "按 domain 分区的本机键值记忆（不参与同步与备份）", columns: [{ name: "domain", label: "归属域" }, { name: "key", label: "键" }, { name: "v", label: "值" }] },
   { name: "conflict_shadow", label: "冲突留档", sort: "id", desc: "LWW 输方版本留档" },
   { name: "sync_dead_letter", label: "同步死信", sort: "id", desc: "单行/单表连续失败" },
   { name: "sync_state", label: "同步水位", sort: "k", desc: "水位、时钟、最后状态" },
