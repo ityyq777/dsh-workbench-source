@@ -99,10 +99,10 @@ assert.ok(readyPanel, "配置页必须挂载主从面板");
 assert.ok(readyPanel.host && readyPanel.host.key, "宿主项必须作为目录项交给主从面板");
 assert.equal(readyPanel.host.key, "wb-shell", "宿主项使用固定 key，避免和业务域撞键");
 assert.ok(readyPanel.host.pane, "宿主项必须带右栏内容");
-assertRenderable(readyPanel.host.pane, "宿主配置面板", 8);
+assertRenderable(readyPanel.host.pane, "宿主配置面板", 3);
 assert.ok(
-  elements(readyPanel.host.pane, n => n.props?.children === "审计").length > 0,
-  "宿主项右栏必须直接渲染审计分组",
+  elements(readyPanel.host.pane, n => n.props?.title === "审计").length > 0,
+  "宿主项右栏必须把审计分组交给折叠面板",
 );
 
 // 业务域配置区块：宿主 action 回执是 { ok, result } 外壳，页面必须先解包，
@@ -168,6 +168,23 @@ assert.ok(configHtml.includes("wbctl-switch"), "配置页应渲染共享开关�
 assert.ok(configHtml.includes("wbctl-num"), "配置页应渲染共享数字输入");
 assert.ok(configHtml.includes('role="switch"'), "开关应是 role=switch");
 assert.ok(configHtml.includes('value="120"'), "数字输入应带出当前值");
+assert.ok(configHtml.includes("wb-disc"), "宿主各板块应统一使用共享折叠面板");
+assert.ok(configHtml.includes("wbh-config-group"), "宿主折叠块复用主从面板的分组钩子");
+
+// 宿主三个板块（审计/数据备份/云端）都要收进折叠面板，云端用 bare 模式避免双层卡片。
+const foldedState = {
+  ready: true,
+  items: [
+    { id: "audit.recordReads", group: "审计", label: "记录读取", type: "boolean" },
+    { id: "backup.exportFormat", group: "数据备份", label: "默认导出格式", type: "select" },
+    { id: "cloud.syncOnStartup", group: "云端", label: "启动后补同步", type: "boolean" },
+  ],
+  values: {}, overrides: {}, schemes: [], scheme: null, error: "",
+};
+const foldedHtml = renderToString(HostPages.configBody(realDeps, { state: foldedState, busy: false, toast: "", onSave: () => {}, onReset: () => {} }));
+assert.ok((foldedHtml.match(/class="wb-disc/g) || []).length >= 3, "审计/数据备份/云端三块都应是折叠面板：" + foldedHtml.slice(0, 300));
+assert.ok(foldedHtml.includes("数据备份") && foldedHtml.includes("审计") && foldedHtml.includes("cloud_card_title"), "三个板块标题都要在折叠头里");
+assert.ok(foldedHtml.includes("wbh-cloud-block"), "云端块在折叠面板内用 bare 模式渲染");
 
 function ConfigPageWrapper() {
   return HostPages.configPage(realDeps);
@@ -229,7 +246,7 @@ for (const limit of [7, 20, 100]) {
 }
 // 配置卡读取已保存模式，选择草稿不写入；只有保存按钮提交连接参数。
 const CloudSettings = require("../packages/shell/client/cloud-settings.cjs");
-assert.ok(configHtml.includes('cloud_settings'), "配置页必须挂载云端类型编辑器");
+assert.ok(configHtml.includes("wbh-cloud-block"), "配置页必须挂载云端类型编辑器（折叠块内 bare 渲染）");
 function mountHooks() {
   const state = [];
   let cursor = 0, first = true;
@@ -276,7 +293,7 @@ const cfgTree = HostPages.configBody(deps, cfgView);
 const cfgHost = elements(cfgTree, n => n.type === DomainsMod.DomainsConfig)[0].host;
 const cfgPane = cfgHost.pane;
 assert.equal(elements(cfgPane, n => n.props?.children === "云端").length, 0, "「云端」分组不应再单独出卡");
-assert.ok(elements(cfgPane, n => n.props?.children === "数据备份").length, "其它分组仍要独立成卡");
+assert.ok(elements(cfgPane, n => n.props?.title === "数据备份").length, "其它分组仍要独立成折叠块");
 const cloudCardEl = elements(cfgPane, n => n.type === CloudSettings)[0];
 assert.ok(cloudCardEl && typeof cloudCardEl.preferenceRows === "function", "云端类型卡应接收偏好行");
 // 条件不满足 → 整行不渲染（不是禁用）；条件满足后回来，已保存值仍在。

@@ -104,17 +104,22 @@ module.exports = function CloudSettings(props) {
     var hintKey = "cloud_mode_" + mode + "_hint";
 
     var merged = Boolean(props.preferenceRows);
+    // bare：只出内容、不出卡片外壳。宿主配置面板把云端和其他板块一起塞进折叠块，
+    // 卡片头由折叠头承担，再套一层 .wb-card 会出现两层边框与重复标题。
+    var bare = props.bare === true;
     var modeSaved = (cfg && cfg.mode) || "none";
     var dirty = Boolean(cfg) && mode !== modeSaved;
     // 策略行完全由声明驱动：仅本机时四项的 cloud.mode 条件都不满足，这里自然拿到空数组。
     var strategyRows = merged ? props.preferenceRows({ onSave: savePreference, context: { "cloud.mode": mode } }) : [];
 
-    return jsx.jsxs("div", { className: "wb-card", children: [
-      jsx.jsxs("div", { className: "wb-sec", children: [
-        jsx.jsx("h3", { children: merged ? t("cloud_card_title") : t("cloud_settings") }),
-        jsx.jsx("span", { className: "wb-hint", children: t("cloud_switch_hint") }),
-      ] }),
-      merged ? jsx.jsx("div", { className: "wbh-sub", children: t("cloud_settings") }) : null,
+    return jsx.jsxs("div", { className: bare ? "wbh-cloud-block" : "wb-card", children: [
+      bare
+        ? jsx.jsx("div", { className: "wb-hint wbh-cloud-hint", children: t("cloud_switch_hint") })
+        : jsx.jsxs("div", { className: "wb-sec", children: [
+            jsx.jsx("h3", { children: merged ? t("cloud_card_title") : t("cloud_settings") }),
+            jsx.jsx("span", { className: "wb-hint", children: t("cloud_switch_hint") }),
+          ] }),
+      merged && !bare ? jsx.jsx("div", { className: "wbh-sub", children: t("cloud_settings") }) : null,
       jsx.jsx("div", { className: "wb-tabs", children: MODES.map(function (m) {
         return jsx.jsx("button", {
           disabled: !cfg || saving || testing,

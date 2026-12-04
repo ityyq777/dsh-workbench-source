@@ -690,6 +690,7 @@ var require_locale2 = __commonJS({
         config_desc: "\u5BBF\u4E3B\u4E0E\u63D2\u4EF6\u7684\u914D\u7F6E\u7EDF\u4E00\u5728\u8FD9\u91CC\u7BA1\u7406\uFF1A\u65B9\u6848\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\uFF0C\u2191\u2193 \u5207\u6362\u76EE\u5F55\uFF0C\u6539\u52A8\u5373\u5B58\u3002",
         config_host: "\u5BBF\u4E3B",
         config_host_hint: "\u5BA1\u8BA1\u3001\u6570\u636E\u5907\u4EFD\u4E0E\u4E91\u7AEF\u540C\u6B65",
+        config_group_meta: "{n} \u9879",
         tab_queue: "\u4E8B\u4EF6\u961F\u5217",
         queue_desc: "\u5BBF\u4E3B\u4E8B\u4EF6\u961F\u5217\u7684\u8FD0\u884C\u89C6\u56FE\uFF1A\u5BBF\u4E3B\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u4F1A\u53D1\u5E03/\u76D1\u542C\u54EA\u4E9B\u4E8B\u4EF6\u3001\u4E8B\u4EF6\u4E0E\u6309\u8BA2\u9605\u62C6\u51FA\u7684\u6295\u9012\uFF1B\u5931\u8D25\u6295\u9012\u53EF\u91CD\u6295\uFF0C\u5386\u53F2\u4E8B\u4EF6\u53EF\u6E05\u7406",
         queue_queued: "\u6392\u961F",
@@ -1150,6 +1151,7 @@ var require_locale2 = __commonJS({
         config_desc: "Host and add-on settings live in one place: schemes sync and travel with backups, \u2191\u2193 switches panels, changes save on edit.",
         config_host: "Host",
         config_host_hint: "Audit, data backup and cloud sync",
+        config_group_meta: "{n} items",
         tab_queue: "Event queue",
         queue_desc: "Runtime view of the host event queue: which events the host and each plugin declare to publish or listen to, plus events and per-subscription deliveries; failed deliveries can be replayed and finished events cleaned up",
         queue_queued: "Queued",
@@ -6512,15 +6514,16 @@ var require_cloud_settings = __commonJS({
       var hasSecret = Boolean(cfg && cfg.private && cfg.private.has_secret);
       var hintKey = "cloud_mode_" + mode + "_hint";
       var merged = Boolean(props.preferenceRows);
+      var bare = props.bare === true;
       var modeSaved = cfg && cfg.mode || "none";
       var dirty = Boolean(cfg) && mode !== modeSaved;
       var strategyRows = merged ? props.preferenceRows({ onSave: savePreference, context: { "cloud.mode": mode } }) : [];
-      return jsx2.jsxs("div", { className: "wb-card", children: [
-        jsx2.jsxs("div", { className: "wb-sec", children: [
+      return jsx2.jsxs("div", { className: bare ? "wbh-cloud-block" : "wb-card", children: [
+        bare ? jsx2.jsx("div", { className: "wb-hint wbh-cloud-hint", children: t("cloud_switch_hint") }) : jsx2.jsxs("div", { className: "wb-sec", children: [
           jsx2.jsx("h3", { children: merged ? t("cloud_card_title") : t("cloud_settings") }),
           jsx2.jsx("span", { className: "wb-hint", children: t("cloud_switch_hint") })
         ] }),
-        merged ? jsx2.jsx("div", { className: "wbh-sub", children: t("cloud_settings") }) : null,
+        merged && !bare ? jsx2.jsx("div", { className: "wbh-sub", children: t("cloud_settings") }) : null,
         jsx2.jsx("div", { className: "wb-tabs", children: MODES.map(function(m) {
           return jsx2.jsx("button", {
             disabled: !cfg || saving || testing,
@@ -7401,6 +7404,7 @@ var require_host_pages = __commonJS({
     var CloudSettings = require_cloud_settings();
     var ConfigForm = require_config_form();
     var schemes = require_config_scheme_bar();
+    var createDisclosure = require_disclosure().createDisclosure;
     var DomainsMod = require_host_config_domains();
     var DomainsConfig = DomainsMod.DomainsConfig;
     function catalogLoader(api) {
@@ -7496,6 +7500,16 @@ var require_host_pages = __commonJS({
       var state = view.state;
       if (state.error) return jsx2.jsx("div", { className: "wb-err", children: state.error });
       if (!state.ready) return jsx2.jsx("div", { className: "wb-msg", children: t("loading") });
+      var Disc = createDisclosure(deps.React).Disclosure;
+      function groupBlock(group, groupRows) {
+        return jsx2.jsx(Disc, {
+          className: "wbh-config-group",
+          title: group.title,
+          meta: t("config_group_meta").replace("{n}", String(group.items.length)),
+          defaultOpen: true,
+          children: groupRows
+        });
+      }
       var cloudItems = state.items.filter(function(item) {
         return (item.group || "\u901A\u7528") === "\u4E91\u7AEF";
       });
@@ -7532,7 +7546,7 @@ var require_host_pages = __commonJS({
             view.onScheme("Activate", { id });
           }
         }, "schemes"),
-        // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复。
+        // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复；外壳统一走折叠面板。
         ConfigForm.ConfigForm({
           React: deps.React,
           items: state.items.filter(function(item) {
@@ -7548,16 +7562,24 @@ var require_host_pages = __commonJS({
           }),
           resetLabel: t("reset_default"),
           onSave: view.onSave,
-          onReset: view.onReset
+          onReset: view.onReset,
+          renderGroup: groupBlock
         }),
-        jsx2.jsx(CloudSettings, {
-          React: deps.React,
-          jsx: jsx2,
-          api: deps.api,
-          t,
-          preferenceRows: cloudRows,
-          onPreferenceSave: view.onSave
-        }, "cloud")
+        // 云端块同样收进折叠面板：卡片头和标题由折叠头承担，内容用 bare 模式避免双层边框。
+        jsx2.jsx(Disc, {
+          className: "wbh-config-group",
+          title: t("cloud_card_title"),
+          defaultOpen: true,
+          children: jsx2.jsx(CloudSettings, {
+            React: deps.React,
+            jsx: jsx2,
+            api: deps.api,
+            t,
+            bare: true,
+            preferenceRows: cloudRows,
+            onPreferenceSave: view.onSave
+          })
+        })
       ] });
     }
     function configBody(deps, view) {

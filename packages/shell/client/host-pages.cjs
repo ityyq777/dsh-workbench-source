@@ -12,6 +12,7 @@ var createDataView = require("../../addons/lib/data-view.cjs");
 var CloudSettings = require("./cloud-settings.cjs");
 var ConfigForm = require("./config-form.cjs");
 var schemes = require("../../addons/lib/config-scheme-bar.cjs");
+var createDisclosure = require("../../addons/lib/disclosure.cjs").createDisclosure;
 var DomainsMod = require("./host-config-domains.cjs");
 var DomainsConfig = DomainsMod.DomainsConfig;
 
@@ -129,6 +130,17 @@ function hostConfigPane(deps, view) {
   var state = view.state;
   if (state.error) return jsx.jsx("div", { className: "wb-err", children: state.error });
   if (!state.ready) return jsx.jsx("div", { className: "wb-msg", children: t("loading") });
+  // 宿主各板块与业务域共用同一个折叠外壳（共享 disclosure），避免这里再手写 wb-card + h3。
+  var Disc = createDisclosure(deps.React).Disclosure;
+  function groupBlock(group, groupRows) {
+    return jsx.jsx(Disc, {
+      className: "wbh-config-group",
+      title: group.title,
+      meta: t("config_group_meta").replace("{n}", String(group.items.length)),
+      defaultOpen: true,
+      children: groupRows,
+    });
+  }
   var cloudItems = state.items.filter(function (item) { return (item.group || "通用") === "云端"; });
   var cloudRows = null;
   if (cloudItems.length) {
@@ -147,7 +159,7 @@ function hostConfigPane(deps, view) {
       onDelete: function (id) { view.onScheme("Delete", { id: id }); },
       onActivate: function (id) { view.onScheme("Activate", { id: id }); },
     }, "schemes"),
-    // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复。
+    // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复；外壳统一走折叠面板。
     ConfigForm.ConfigForm({
       React: deps.React,
       items: state.items.filter(function (item) { return (item.group || "通用") !== "云端"; }),
@@ -160,12 +172,19 @@ function hostConfigPane(deps, view) {
       resetLabel: t("reset_default"),
       onSave: view.onSave,
       onReset: view.onReset,
+      renderGroup: groupBlock,
     }),
-    jsx.jsx(CloudSettings, {
-      React: deps.React, jsx: jsx, api: deps.api, t: t,
-      preferenceRows: cloudRows,
-      onPreferenceSave: view.onSave,
-    }, "cloud"),
+    // 云端块同样收进折叠面板：卡片头和标题由折叠头承担，内容用 bare 模式避免双层边框。
+    jsx.jsx(Disc, {
+      className: "wbh-config-group",
+      title: t("cloud_card_title"),
+      defaultOpen: true,
+      children: jsx.jsx(CloudSettings, {
+        React: deps.React, jsx: jsx, api: deps.api, t: t, bare: true,
+        preferenceRows: cloudRows,
+        onPreferenceSave: view.onSave,
+      }),
+    }),
   ] });
 }
 
