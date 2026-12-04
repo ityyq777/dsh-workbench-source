@@ -171,13 +171,15 @@ module.exports = function CloudSettings(props) {
           jsx.jsx("h3", { children: t("cloud_sync_section") }),
           jsx.jsx("span", { className: "wb-hint", children: t("cloud_sync_section_hint") }),
         ] }),
-        schedule ? jsx.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " · " + skipText() : ""].join("") }) : null,
-        modeSaved === "none" ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : null,
-        dirty ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
-        props.preferenceRows({
-          disabled: modeSaved === "none",
-          onSave: savePreference,
-        }),
+        // 仅本机没有云端可同步：整段策略不展示，只留一句解释，避免一排灰控件。
+        modeSaved === "none" ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : jsx.jsxs("div", { children: [
+          schedule ? jsx.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " · " + skipText() : ""].join("") }) : null,
+          dirty ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
+          props.preferenceRows({
+            onSave: savePreference,
+            context: { "cloud.mode": modeSaved },
+          }),
+        ] }),
       ] }) : null,
     ] });
 };

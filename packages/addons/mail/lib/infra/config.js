@@ -31,7 +31,7 @@ const GROUPS = [
 
 const ITEMS = [
   {
-    id: "images.remote", group: "images", type: "bool", surface: "ui", apply: "mount", default: true,
+    id: "images.remote", condition: { dependent_config_key: "display.html", condition_value: true }, group: "images", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "默认加载远程图片", en: "Show remote images",
     hintZh: "打开即按原信显示图片；关闭后图片换成占位，每封可临时点「显示图片」。注意加载远程图片会让发件方知道你何时、从哪个 IP 读了这封信。",
     hintEn: "Images load as the sender wrote them. When off, images are blocked and you can reveal them per mail. Loading remote images tells the sender when and from which IP you read it.",
@@ -68,13 +68,13 @@ const ITEMS = [
     hintEn: "On by default: the mail add-on checks the inbox in the background and fetches new messages. Nothing runs while the credential vault is locked; the background never caches your password.",
   },
   {
-    id: "autosync.onUnlock", group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
+    id: "autosync.onUnlock", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
     zh: "解锁保险箱后立即同步", en: "Sync right after the vault unlocks",
     hintZh: "默认开启：保险箱解锁的那一刻立即同步一轮，不必等定时器。关掉后解锁不再触发同步，仍按「同步方式」收信。",
     hintEn: "On by default: one sync round starts as soon as the vault unlocks. Turn it off to rely only on the sync method above.",
   },
   {
-    id: "autosync.mode", group: "autosync", type: "multi", surface: "ui", apply: "background", default: "interval",
+    id: "autosync.mode", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "multi", surface: "ui", apply: "background", default: "interval",
     values: ["interval", "idle"],
     valueLabels: {
       interval: { zh: "定时循环", en: "Interval" },
@@ -85,13 +85,13 @@ const ITEMS = [
     hintEn: "Interval reconnects every few minutes and works everywhere; IMAP push keeps one long-lived connection so the server tells us immediately (a few providers do not support it).",
   },
   {
-    id: "autosync.intervalSec", group: "autosync", type: "int", surface: "ui", apply: "background", default: 300, min: 60, max: 1800,
+    id: "autosync.intervalSec", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "int", surface: "ui", apply: "background", default: 300, min: 60, max: 1800,
     zh: "定时间隔（秒）", en: "Interval (seconds)",
     hintZh: "定时循环的间隔，60–1800 秒。太短会被服务商限流；IMAP 推送模式下它仍是兜底检查周期。",
     hintEn: "Seconds between checks, 60–1800. Very short intervals may be throttled; in IMAP push mode this stays as a safety net.",
   },
   {
-    id: "autosync.notify", group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
+    id: "autosync.notify", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
     zh: "新邮件通知（推事件给订阅方）", en: "Publish new mail events for subscribers",
     hintZh: "自动抓到的新邮件会推一条事件进宿主事件队列，订阅了该事件的消息插件会留一条提醒（同一批新信只提醒一次）。",
     hintEn: "Each batch of new mail is pushed onto the host event queue; any subscriber (e.g. the messages add-on) turns it into one notice.",
@@ -140,6 +140,9 @@ function declItem(item, order) {
   } else {
     throw new Error("配置项 " + item.id + " 的类型无法映射到宿主配置中心：" + item.type);
   }
+  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+  if (item.condition) decl.condition = item.condition;
+
   return decl;
 }
 

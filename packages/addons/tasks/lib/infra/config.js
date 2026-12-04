@@ -149,22 +149,22 @@ const ITEMS = [
     aliases: { recentPublish: "recent", recentDone: "recent", recentShutdown: "recent", trend: "eventTrend" },
   },
   {
-    id: "stats.recentPublishLimit", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    id: "stats.recentPublishLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
     zh: "最近发布条数", en: "Recently published rows",
     hintZh: "「最近发布」区块显示多少条（1–50）", hintEn: "Rows in Recently published (1–50)",
   },
   {
-    id: "stats.recentDoneLimit", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    id: "stats.recentDoneLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
     zh: "最近完成条数", en: "Recently completed rows",
     hintZh: "「最近完成」区块显示多少条（1–50）", hintEn: "Rows in Recently completed (1–50)",
   },
   {
-    id: "stats.recentShutdownLimit", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    id: "stats.recentShutdownLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
     zh: "最近关闭条数", en: "Recently closed rows",
     hintZh: "「最近关闭」区块显示多少条（1–50）", hintEn: "Rows in Recently closed (1–50)",
   },
   {
-    id: "stats.recentClaimedLimit", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    id: "stats.recentClaimedLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
     zh: "最近接取条数", en: "Recently claimed rows",
     hintZh: "「最近接取」页签显示多少条（1–50）；只统计有真实接取时间的任务", hintEn: "Rows in Recently claimed (1–50); only tasks with a real claim time",
   },
@@ -240,6 +240,9 @@ function declItem(item, index) {
   if (item.max !== undefined) out.max = item.max;
   if (ui.uiType === "slider") out.step = 1;
   if (item.values) out.options = optionsOf(item);
+  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+  if (item.condition) out.condition = item.condition;
+
   return out;
 }
 

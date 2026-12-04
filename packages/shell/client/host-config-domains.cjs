@@ -15,6 +15,7 @@ var createCommon = require("../../addons/lib/client-common.cjs");
 var SW = require("../../addons/lib/switch.cjs");
 var NF = require("../../addons/lib/number-field.cjs");
 var schemes = require("../../addons/lib/config-scheme-bar.cjs");
+var Condition = require("./config-condition.cjs");
 
 var common = createCommon("wbh");
 
@@ -149,7 +150,10 @@ function domainPane(props) {
   // 声明缺失说明宿主没把该域的 config 登记进来（或返回形状不对），给可读错误而不是整页抛异常。
   if (!data.declared) return h("div", { className: "wb-err" }, t.noItems);
   var groups = (data.declared.groups || []).slice();
-  var declared = data.declared.items || [];
+  // 条件不满足的项直接不渲染（不是禁用）：声明里写条件，页面不再逐处手写判断。
+  var declared = (data.declared.items || []).filter(function (item) {
+    return Condition.visible(item, data.values, null);
+  });
   var loose = declared.filter(function (item) {
     return !groups.some(function (group) { return group.key === item.group; });
   });
@@ -161,7 +165,13 @@ function domainPane(props) {
     });
   };
   var rows = groups.map(function (group) {
-    var items = inGroup(group.key);
+    return { group: group, items: inGroup(group.key) };
+  }).filter(function (entry) {
+    // 整组都被条件隐藏时不留空折叠块。
+    return entry.items.length > 0;
+  }).map(function (entry) {
+    var group = entry.group;
+    var items = entry.items;
     return h(Disc, {
       key: group.key,
       className: "wbh-config-group",

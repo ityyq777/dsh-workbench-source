@@ -101,6 +101,33 @@ assert.equal(
 );
 assert.deepEqual(DomainsMod.unwrapReply({ domains: [] }, "x"), { domains: [] }, "直接返回业务数据时应原样透传");
 assert.throws(() => DomainsMod.unwrapReply({ ok: false, error: "域 wb-addon-x 没有声明配置" }, "x"), /没有声明配置/, "失败回执要抛出可读错误");
+// 插件配置区块按声明条件过滤：条件不满足的项不渲染、整组隐藏后不留空折叠块。
+const domainT = {
+  loading: "loading", noItems: "none", groupDefault: "其它", groupMeta: "{n} 项", localOnly: "local",
+  resetDefault: "恢复默认", schemeNone: "默认", schemeDefaultHint: "", schemeSyncedHint: "",
+  schemeConfirmDelete: "", schemeFromDefault: "", directory: "域",
+};
+const paneData = {
+  domain: "wb-addon-demo",
+  declared: {
+    groups: [{ key: "g", title: "组", order: 0 }],
+    items: [
+      { key: "switch.on", name: "开关", group: "g", uiType: "switch", valueType: "boolean", default: false, order: 0 },
+      { key: "num.n", name: "数字", group: "g", uiType: "slider", valueType: "number", default: 1, min: 0, max: 9, order: 1,
+        condition: { dependent_config_key: "switch.on", condition_value: true } },
+    ],
+    localOnly: false,
+  },
+  values: { "switch.on": false, "num.n": 3 },
+  overrides: { "num.n": 3 }, schemes: [], activeSchemeId: null,
+};
+const paneProps = { t: domainT, data: paneData, busy: false, lang: "zh", onSave() {}, onReset() {}, onScheme() {} };
+const paneClosed = DomainsMod.domainPane(paneProps);
+assert.equal(elements(paneClosed, n => n.props?.className === "wbh-config-row").length, 1, "条件不满足的插件配置项不应渲染");
+paneData.values["switch.on"] = true;
+const paneOpen = DomainsMod.domainPane(paneProps);
+assert.equal(elements(paneOpen, n => n.props?.className === "wbh-config-row").length, 2, "条件满足后插件配置项回来");
+
 let hasDomainsBlock = false;
 walk(HostPages.configBody(deps, noopView), (node) => { if (node.type === DomainsMod.DomainsConfig) hasDomainsBlock = true; });
 assert.ok(hasDomainsBlock, "配置页必须挂载业务域配置区块，否则插件配置下线后无处可配");
@@ -223,7 +250,7 @@ const cfgState = {
     { id: "cloud.conflictLimit", type: "number", group: "云端", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100 },
     { id: "cloud.syncOnStartup", type: "boolean", group: "云端", label: "启动后补同步", description: "", default: false },
     { id: "cloud.syncLoopEnabled", type: "boolean", group: "云端", label: "循环同步", description: "", default: false },
-    { id: "cloud.syncIntervalMinutes", type: "number", group: "云端", label: "循环间隔（分钟）", description: "", default: 1, min: 1, max: 720 },
+    { id: "cloud.syncIntervalMinutes", type: "number", group: "云端", label: "循环间隔（分钟）", description: "", default: 1, min: 1, max: 720, condition: { dependent_config_key: "cloud.syncLoopEnabled", condition_value: true } },
   ],
   values: { "backup.exportFormat": "zip", "cloud.conflictLimit": 20, "cloud.syncOnStartup": false, "cloud.syncLoopEnabled": false, "cloud.syncIntervalMinutes": 1 },
 };
@@ -233,16 +260,49 @@ assert.equal(elements(cfgTree, n => n.props?.children === "云端").length, 0, "
 assert.ok(elements(cfgTree, n => n.props?.children === "数据备份").length, "其它分组仍要独立成卡");
 const cloudCardEl = elements(cfgTree, n => n.type === CloudSettings)[0];
 assert.ok(cloudCardEl && typeof cloudCardEl.preferenceRows === "function", "云端类型卡应接收偏好行");
-const lockedRows = cloudCardEl.preferenceRows({});
-const intervalCtl = elements(lockedRows, n => n.props?.label === "循环间隔（分钟）")[0];
-assert.equal(intervalCtl.disabled, true, "循环关闭时间隔必须锁住");
-assert.ok(elements(lockedRows, n => n.props?.className === "wb-hint wbh-row-lock")[0]?.children === "cloud_interval_need_loop", "锁定要带原因");
+// 条件不满足 → 整行不渲染（不是禁用）；条件满足后回来，已保存值仍在。
+const closedRows = cloudCardEl.preferenceRows({});
+assert.equal(elements(closedRows, n => n.props?.label === "循环间隔（分钟）").length, 0, "循环关闭时间隔行必须隐藏");
 cfgState.values["cloud.syncLoopEnabled"] = true;
-const openRows = HostPages.configRows(deps, cfgView, cfgState.items.filter(i => i.group === "云端"), {});
-assert.equal(elements(openRows, n => n.props?.label === "循环间隔（分钟）")[0].disabled, false, "循环打开后间隔可改");
-assert.equal(elements(openRows, n => n.props?.label === "循环同步")[0].children, undefined);
+const openRows = cloudCardEl.preferenceRows({});
+const intervalCtl = elements(openRows, n => n.props?.label === "循环间隔（分钟）")[0];
+assert.ok(intervalCtl, "循环打开后间隔行出现");
+assert.equal(intervalCtl.disabled, false, "循环打开后间隔可改");
+// 上下文键：cloud.mode 由云端卡注入，条件未满足时按隐藏处理（不闪）。
+const contextRows = HostPages.configRows(deps, cfgView, [
+  { id: "cloud.conflictLimit", type: "number", group: "云端", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100,
+    condition: { dependent_config_key: "cloud.mode", condition_value: ["private", "shared"] } },
+], { context: { "cloud.mode": "none" } });
+assert.equal(contextRows.length, 0, "上下文键不满足时必须隐藏");
+const ctxOpen = HostPages.configRows(deps, cfgView, [
+  { id: "cloud.conflictLimit", type: "number", group: "云端", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100,
+    condition: { dependent_config_key: "cloud.mode", condition_value: ["private", "shared"] } },
+], { context: { "cloud.mode": "private" } });
+assert.equal(ctxOpen.length, 1, "上下文键命中后应展示");
+// 旧的整组禁用能力保留（插件页等仍可显式禁用）。
 const offRows = HostPages.configRows(deps, cfgView, cfgState.items.filter(i => i.group === "云端"), { disabled: true });
-assert.equal(elements(offRows, n => n.props?.label === "循环同步")[0].disabled, true, "仅本机时整组策略禁用");
+assert.equal(elements(offRows, n => n.props?.label === "循环同步")[0].disabled, true, "显式 disabled 时整组禁用");
+
+// 合并卡的条件展示：仅本机时整段「同步策略」隐藏（只留说明），有云端时渲染行并把
+// 模式作为上下文键传下去（cloud.mode 白名单），避免页面再手写一份判断。
+for (const saved of [undefined, 'none', 'private', 'shared']) {
+  const mount = mountHooks();
+  const api = {
+    get: async (path) => path === '/cloud/config'
+      ? { ok: true, mode: saved, private: { url: 'https://test.invalid', has_secret: true } }
+      : { ok: true, schedule: { enabled: false, interval_minutes: 1, skipped_reason: 'loop_disabled' } },
+    post: async () => ({ ok: true }),
+  };
+  const seen = [];
+  const render = () => mount.render(() => CloudSettings({
+    ...deps, api, React: mount.react,
+    preferenceRows: (options) => { seen.push(options || {}); return []; },
+  }));
+  render(); await Promise.resolve(); render(); await Promise.resolve();
+  const isNone = !saved || saved === 'none';
+  assert.equal(seen.length, isNone ? 0 : 1, '仅本机不应渲染同步策略行：' + saved);
+  if (!isNone) assert.equal(seen[0].context && seen[0].context['cloud.mode'], saved, '云端模式要作为上下文键传入');
+}
 
 for (const [mode, logged] of [['none', false], ['private', true], ['shared', false], ['shared', true]]) {
   const mount = mountHooks();

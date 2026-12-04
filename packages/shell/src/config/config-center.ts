@@ -11,6 +11,7 @@ import { randomUUID } from "node:crypto";
 import type { DomainConfigApi, DomainConfigDecl, DomainConfigItemDecl } from "@wb/sdk";
 import { HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
 import { CONFIG_POINTER_KEY, clearLegacyPointers, readLegacyPointer } from "./config-pointer.js";
+import { validateConfigConditions } from "./config-condition.js";
 
 /** 统一方案表：一行一个方案，domain 区分归属，data 只存覆盖项。 */
 export const CONFIG_TABLE = "host_config_scheme";
@@ -82,6 +83,7 @@ export function validateConfigDecl(domain: string, decl: DomainConfigDecl): void
     }
     checkItemShape(domain, item);
   }
+  validateConfigConditions(domain, items as DomainConfigItemDecl[]);
   if (decl.defaultScheme && decl.defaultScheme.data) {
     for (const key of Object.keys(decl.defaultScheme.data)) {
       if (!seen.has(key)) fail("默认方案引用了未声明的配置项：" + domain + " / " + key);

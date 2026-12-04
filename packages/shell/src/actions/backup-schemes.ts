@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { HOST_META_DOMAIN, metaGet, metaSet } from "@wb/core";
+import type { DomainConfigItemDecl } from "@wb/sdk";
+import { validateConfigConditions } from "../config/config-condition.js";
 import { DEFAULT_INTERVAL_MINUTES, MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES, normalizeIntervalMinutes } from "../infra/sync-schedule.js";
 
 /** 方案正文与激活指针同存一项本机元数据，写入方在事务内完成读改写。 */
@@ -16,8 +18,25 @@ export const preferenceItems = [
   // 两个开关默认关闭：升级后行为不变（仍是登录首轮 + 手动），需要自动同步的用户自己打开。
   { id: "cloud.syncOnStartup", type: "boolean", group: "云端", label: "启动后补同步", description: "宿主就绪且已连接云端时，启动后再补跑一轮同步；未登录或「仅本机」时跳过。", default: false },
   { id: "cloud.syncLoopEnabled", type: "boolean", group: "云端", label: "循环同步", description: "开启后按间隔自动同步；关闭时只保留登录后首轮、启动补同步与手动同步。", default: false },
-  { id: "cloud.syncIntervalMinutes", type: "number", group: "云端", label: "循环间隔（分钟）", description: "循环同步的间隔，" + MIN_INTERVAL_MINUTES + "–" + MAX_INTERVAL_MINUTES + " 分钟。保存后按新间隔重新计时，不会立刻补跑一轮。", default: DEFAULT_INTERVAL_MINUTES, min: MIN_INTERVAL_MINUTES, max: MAX_INTERVAL_MINUTES, step: 1 },
+  // 循环关闭时改间隔没有意义：条件不满足就整行不渲染（已存值保留）。
+  { id: "cloud.syncIntervalMinutes", type: "number", group: "云端", label: "循环间隔（分钟）", description: "循环同步的间隔，" + MIN_INTERVAL_MINUTES + "–" + MAX_INTERVAL_MINUTES + " 分钟。保存后按新间隔重新计时，不会立刻补跑一轮。", default: DEFAULT_INTERVAL_MINUTES, min: MIN_INTERVAL_MINUTES, max: MAX_INTERVAL_MINUTES, step: 1, condition: { dependent_config_key: "cloud.syncLoopEnabled", condition_value: true } },
 ];
+/** 偏好项的条件同样走统一校验：非法声明在宿主启动时就失败，而不是渲染时静默失效。 */
+validateConfigConditions("host-preferences", preferenceItems.map((item) => {
+  const decl: DomainConfigItemDecl = {
+    key: item.id,
+    name: item.label,
+    group: item.group,
+    default: item.default,
+  } as DomainConfigItemDecl;
+  if (item.type === "boolean") Object.assign(decl, { uiType: "switch", valueType: "boolean" });
+  else if (item.type === "select") Object.assign(decl, { uiType: "select", valueType: "string", options: (item as { options?: unknown[] }).options });
+  else if (item.type === "modules") Object.assign(decl, { uiType: "modules", valueType: "string[]" });
+  else Object.assign(decl, { uiType: "input", valueType: "number", min: (item as { min?: number }).min, max: (item as { max?: number }).max });
+  const condition = (item as { condition?: DomainConfigItemDecl["condition"] }).condition;
+  if (condition) decl.condition = condition;
+  return decl;
+}));
 /** 这三项要驱动后台定时器，页面保存偏好后宿主得立刻按新值重排。 */
 export const syncPreferenceIds = ["cloud.syncOnStartup", "cloud.syncLoopEnabled", "cloud.syncIntervalMinutes"];
 export function preferenceValue(id: string, raw: unknown): unknown {

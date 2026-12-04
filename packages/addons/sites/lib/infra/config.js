@@ -103,12 +103,12 @@ const ITEMS = [
     hintZh: "排行/清单最多显示多少条（5–20）", hintEn: "Rows shown in rankings and lists (5–20)",
   },
   {
-    id: "stats.staleDays", group: "stats", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
+    id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
     zh: "陈旧阈值（天）", en: "Stale after (days)",
     hintZh: "新鲜度分桶的最后一档阈值（7–3650）", hintEn: "Threshold for the oldest freshness bucket (7–3650)",
   },
   {
-    id: "stats.duplicateLimit", group: "stats", type: "int", surface: "api", apply: "api", default: 5, min: 1, max: 20,
+    id: "stats.duplicateLimit", condition: { dependent_config_key: "stats.sections", condition_value: "dup" }, group: "stats", type: "int", surface: "api", apply: "api", default: 5, min: 1, max: 20,
     zh: "重复 URL 组数", en: "Duplicate groups",
     hintZh: "重复 URL 清单最多列几组（1–20）", hintEn: "How many duplicate groups to list (1–20)",
   },
@@ -271,6 +271,9 @@ export function configDecl() {
         if (item.maxLength !== undefined) decl.maxLength = item.maxLength;
       }
       if (item.values) decl.options = declOptions(item, valueType);
+      // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+      if (item.condition) decl.condition = item.condition;
+
       return decl;
     }),
   };

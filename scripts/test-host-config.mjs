@@ -89,6 +89,25 @@ mustThrow(
   "分组不存在",
   "引用未声明分组要被拒绝",
 );
+// 条件展示：合法声明通过；未知依赖键与自依赖在注册期就被拒绝。
+validateConfigDecl(TASKS, { groups: [], items: [
+  { key: "a", name: "A", group: "", uiType: "switch", valueType: "boolean", default: true },
+  { key: "b", name: "B", group: "", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "a", condition_value: true } },
+] });
+mustThrow(
+  () => validateConfigDecl(TASKS, { groups: [], items: [
+    { key: "a", name: "A", group: "", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "nope", condition_value: true } },
+  ] }),
+  "未声明的配置项",
+  "条件依赖未声明的键要被拒绝",
+);
+mustThrow(
+  () => validateConfigDecl(TASKS, { groups: [], items: [
+    { key: "a", name: "A", group: "", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "a", condition_value: true } },
+  ] }),
+  "不能依赖自己",
+  "条件自依赖要被拒绝",
+);
 
 const db = openDb(DB);
 const events = [];
@@ -189,6 +208,7 @@ assert(typeof listed.domains[0].activeSchemeName === "string", "带当前方案�
 const got = call("wb.configCenterGet", { domain: TASKS });
 assert(got.declared.items.length === 4, "声明随快照返回");
 assert(got.declared.items[0].uiType === "slider", "控件类型回传");
+assert("condition" in got.declared.items[0], "condition 字段随声明回传（无依赖为 null）");
 assert(got.defaults.listPageSize === 12, "默认值回传");
 mustThrow(() => call("wb.configCenterGet", { domain: "wb-addon-vault" }), "没有声明配置", "未声明域要拒绝");
 

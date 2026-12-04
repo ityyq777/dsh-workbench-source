@@ -164,6 +164,9 @@ export function configDecl() {
           return { value: o.value, label: o.zh, description: o.en };
         });
       }
+      // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+      if (item.condition) decl.condition = item.condition;
+
       return decl;
     }),
   };

@@ -43,6 +43,7 @@ function snapshot(center: ConfigCenter, domain: string) {
         maxLength: item.maxLength ?? null,
         pattern: item.pattern ?? null,
         options: item.options ?? null,
+        condition: item.condition ?? null,
       })),
       localOnly: decl.localOnly === true,
     },
@@ -111,7 +112,7 @@ export function createHostConfigActions(center: ConfigCenter): Map<string, any> 
       "wb.configCenterGet",
       {
         description:
-          "读取某个业务域的配置：声明（分组与配置项、控件类型与取值范围）、当前生效值、声明默认值、当前方案的覆盖项，以及该域的全部方案。只读。",
+          "读取某个业务域的配置：声明（分组与配置项、控件类型与取值范围、条件展示依赖 condition）、当前生效值、声明默认值、当前方案的覆盖项，以及该域的全部方案。条件不满足的项只是不展示，值仍在。只读。",
         origins,
         input: { type: "object", properties: { domain: DOMAIN_KEY }, required: ["domain"], additionalProperties: false },
         examples: [{ domain: "wb-addon-tasks" }],

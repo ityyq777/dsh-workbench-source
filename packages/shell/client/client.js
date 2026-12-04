@@ -6572,16 +6572,57 @@ var require_cloud_settings = __commonJS({
             jsx2.jsx("h3", { children: t("cloud_sync_section") }),
             jsx2.jsx("span", { className: "wb-hint", children: t("cloud_sync_section_hint") })
           ] }),
-          schedule ? jsx2.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " \xB7 " + skipText() : ""].join("") }) : null,
-          modeSaved === "none" ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : null,
-          dirty ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
-          props.preferenceRows({
-            disabled: modeSaved === "none",
-            onSave: savePreference
-          })
+          // 仅本机没有云端可同步：整段策略不展示，只留一句解释，避免一排灰控件。
+          modeSaved === "none" ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : jsx2.jsxs("div", { children: [
+            schedule ? jsx2.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " \xB7 " + skipText() : ""].join("") }) : null,
+            dirty ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
+            props.preferenceRows({
+              onSave: savePreference,
+              context: { "cloud.mode": modeSaved }
+            })
+          ] })
         ] }) : null
       ] });
     };
+  }
+});
+
+// packages/shell/client/config-condition.cjs
+var require_config_condition = __commonJS({
+  "packages/shell/client/config-condition.cjs"(exports2, module2) {
+    "use strict";
+    function conditionsOf(item) {
+      var raw = item && item.condition;
+      if (raw === void 0 || raw === null) return [];
+      return Array.isArray(raw) ? raw : [raw];
+    }
+    function matches(actual, expected) {
+      var list = Array.isArray(expected) ? expected : [expected];
+      if (Array.isArray(actual)) {
+        return list.some(function(value) {
+          return actual.indexOf(value) >= 0;
+        });
+      }
+      return list.some(function(value) {
+        return actual === value;
+      });
+    }
+    function valueOf(key, values, context) {
+      if (context && Object.prototype.hasOwnProperty.call(context, key)) return context[key];
+      return values ? values[key] : void 0;
+    }
+    function visible(item, values, context) {
+      var list = conditionsOf(item);
+      if (!list.length) return true;
+      return list.every(function(condition) {
+        var key = condition && condition.dependent_config_key;
+        if (!key) return false;
+        var actual = valueOf(key, values, context);
+        if (actual === void 0) return false;
+        return matches(actual, condition.condition_value);
+      });
+    }
+    module2.exports = { visible, conditionsOf, matches };
   }
 });
 
@@ -6716,6 +6757,7 @@ var require_host_config_domains = __commonJS({
     var SW = require_switch();
     var NF = require_number_field();
     var schemes = require_config_scheme_bar();
+    var Condition = require_config_condition();
     var common = createCommon("wbh");
     var Disc = require_disclosure().createDisclosure(React).Disclosure;
     var LAST_DOMAIN_KEY = "wb.configDomains.last";
@@ -6872,7 +6914,9 @@ var require_host_config_domains = __commonJS({
       if (data.error) return h2("div", { className: "wb-err" }, data.error);
       if (!data.declared) return h2("div", { className: "wb-err" }, t.noItems);
       var groups = (data.declared.groups || []).slice();
-      var declared = data.declared.items || [];
+      var declared = (data.declared.items || []).filter(function(item) {
+        return Condition.visible(item, data.values, null);
+      });
       var loose = declared.filter(function(item) {
         return !groups.some(function(group) {
           return group.key === item.group;
@@ -6890,7 +6934,12 @@ var require_host_config_domains = __commonJS({
         });
       };
       var rows = groups.map(function(group) {
-        var items = inGroup(group.key);
+        return { group, items: inGroup(group.key) };
+      }).filter(function(entry) {
+        return entry.items.length > 0;
+      }).map(function(entry) {
+        var group = entry.group;
+        var items = entry.items;
         return h2(Disc, {
           key: group.key,
           className: "wbh-config-group",
@@ -7163,6 +7212,7 @@ var require_host_pages = __commonJS({
     "use strict";
     var createDataView = require_data_view();
     var CloudSettings = require_cloud_settings();
+    var Condition = require_config_condition();
     var schemes = require_config_scheme_bar();
     var SW = require_switch();
     var NF = require_number_field();
@@ -7274,7 +7324,10 @@ var require_host_pages = __commonJS({
       var opts = options || {};
       var disabledIds = opts.disabledIds || {};
       var save = opts.onSave || view.onSave;
-      return items.map(function(item) {
+      var context = opts.context || null;
+      return items.filter(function(item) {
+        return Condition.visible(item, state.values, context);
+      }).map(function(item) {
         var overridden = state.overrides[item.id] !== void 0;
         var reason = disabledIds[item.id] || "";
         var itemDisabled = busy || opts.disabled === true || Boolean(reason);
@@ -7358,23 +7411,21 @@ var require_host_pages = __commonJS({
         });
         if (cloudItems.length) {
           cloudRows = function(options) {
-            var merged = Object.assign({}, options || {});
-            var locked = Object.assign({}, merged.disabledIds || {});
-            if (state.values["cloud.syncLoopEnabled"] !== true) locked["cloud.syncIntervalMinutes"] = t("cloud_interval_need_loop");
-            merged.disabledIds = locked;
-            return configRows(deps, view, cloudItems, merged);
+            return configRows(deps, view, cloudItems, options);
           };
         }
         body = groups.filter(function(group) {
           return group !== "\u4E91\u7AEF";
         }).map(function(group) {
+          var rows = configRows(deps, view, state.items.filter(function(item) {
+            return (item.group || "\u901A\u7528") === group;
+          }), null);
+          if (!rows.length) return null;
           return jsx2.jsxs("div", { className: "wb-card", children: [
             jsx2.jsx("div", { className: "wb-card-head", children: jsx2.jsx("h3", { children: group }) }),
-            configRows(deps, view, state.items.filter(function(item) {
-              return (item.group || "\u901A\u7528") === group;
-            }), null)
+            rows
           ] }, group);
-        });
+        }).filter(Boolean);
       }
       return pageShell(deps, t("tab_config"), t("config_desc"), [
         state.ready && !state.error ? jsx2.jsx(schemes.SchemeBar, {

@@ -355,6 +355,14 @@ export interface DomainConfigOption {
  * number/slider 用 min/max/step，字符串用 minLength/maxLength/pattern，
  * select/multiselect 用 options。
  */
+/** 配置项条件：依赖某个配置键（或页面上下文键）取值后才展示。 */
+export interface DomainConfigCondition {
+  /** 同域配置键，或宿主登记的上下文键（如 cloud.mode） */
+  dependent_config_key: string;
+  /** 严格相等比较；数组表示任一命中；依赖值本身是数组时按包含匹配 */
+  condition_value: unknown | unknown[];
+}
+
 export interface DomainConfigItemDecl {
   /** 稳定键，全局在本域内唯一，如 list.pageSize */
   key: string;
@@ -381,6 +389,11 @@ export interface DomainConfigItemDecl {
   pattern?: string;
   /** select/multiselect 候选值 */
   options?: DomainConfigOption[];
+  /**
+   * 条件展示：只有依赖项被设成指定值（数组=任一命中）时才在配置页展示。
+   * 条件不满足只隐藏行，不删除已保存值；多处条件可传数组表示 AND。
+   */
+  condition?: DomainConfigCondition | DomainConfigCondition[];
 }
 
 /** 配置分组：配置页里的折叠面板。 */

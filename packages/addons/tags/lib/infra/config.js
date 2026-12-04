@@ -76,12 +76,12 @@ const ITEMS = [
     hintZh: "清单条数（5–100），沉睡最多 20、最近使用最多 10；Top 100 标签独立显示", hintEn: "List size (5–100), dormant up to 20, recent up to 10; Top 100 tags is independent",
   },
   {
-    id: "stats.staleDays", group: "stats", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
+    id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
     zh: "沉睡阈值（天）", en: "Dormant after (days)",
     hintZh: "多少天未使用算沉睡（7–3650）", hintEn: "Days without use before a tag counts as dormant (7–3650)",
   },
   {
-    id: "stats.staleIncludeUnused", group: "stats", type: "bool", surface: "api", apply: "api", default: true,
+    id: "stats.staleIncludeUnused", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats", type: "bool", surface: "api", apply: "api", default: true,
     zh: "沉睡含从未使用", en: "Include never-used tags",
     hintZh: "关闭后，从未使用过的标签不进入沉睡清单", hintEn: "When off, never-used tags are excluded from the dormant list",
   },
@@ -174,6 +174,9 @@ export function configDecl() {
           return { value: option.value, label: option.zh, description: option.en };
         });
       }
+      // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+      if (item.condition) decl.condition = item.condition;
+
       return decl;
     }),
   };

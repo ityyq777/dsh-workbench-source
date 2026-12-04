@@ -10,6 +10,7 @@
  */
 var createDataView = require("../../addons/lib/data-view.cjs");
 var CloudSettings = require("./cloud-settings.cjs");
+var Condition = require("./config-condition.cjs");
 var schemes = require("../../addons/lib/config-scheme-bar.cjs");
 var SW = require("../../addons/lib/switch.cjs");
 var NF = require("../../addons/lib/number-field.cjs");
@@ -123,7 +124,11 @@ function configRows(deps, view, items, options) {
   var opts = options || {};
   var disabledIds = opts.disabledIds || {};
   var save = opts.onSave || view.onSave;
-  return items.map(function (item) {
+  var context = opts.context || null;
+  // 条件由声明驱动：不满足就不渲染，页面不再逐处手写「什么时候该出现」。
+  return items.filter(function (item) {
+    return Condition.visible(item, state.values, context);
+  }).map(function (item) {
     var overridden = state.overrides[item.id] !== undefined;
     var reason = disabledIds[item.id] || "";
     var itemDisabled = busy || opts.disabled === true || Boolean(reason);
@@ -195,21 +200,20 @@ function configBody(deps, view) {
     });
     var cloudItems = state.items.filter(function (item) { return (item.group || "通用") === "云端"; });
     if (cloudItems.length) {
+      // 条件判断交给声明（configRows 内统一过滤），这里只负责把行交出去。
       cloudRows = function (options) {
-        var merged = Object.assign({}, options || {});
-        var locked = Object.assign({}, merged.disabledIds || {});
-        // 循环关闭时间隔没有意义，直接锁住并说明原因，比让用户改完看不到效果更好。
-        if (state.values["cloud.syncLoopEnabled"] !== true) locked["cloud.syncIntervalMinutes"] = t("cloud_interval_need_loop");
-        merged.disabledIds = locked;
-        return configRows(deps, view, cloudItems, merged);
+        return configRows(deps, view, cloudItems, options);
       };
     }
     body = groups.filter(function (group) { return group !== "云端"; }).map(function (group) {
+      var rows = configRows(deps, view, state.items.filter(function (item) { return (item.group || "通用") === group; }), null);
+      // 一组全被条件隐藏时不留空卡。
+      if (!rows.length) return null;
       return jsx.jsxs("div", { className: "wb-card", children: [
         jsx.jsx("div", { className: "wb-card-head", children: jsx.jsx("h3", { children: group }) }),
-        configRows(deps, view, state.items.filter(function (item) { return (item.group || "通用") === group; }), null),
+        rows,
       ] }, group);
-    });
+    }).filter(Boolean);
   }
 
   return pageShell(deps, t("tab_config"), t("config_desc"), [

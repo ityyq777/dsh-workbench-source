@@ -28,12 +28,12 @@ const ITEMS = [
     hintZh: "关闭后收到新消息不再发声（未读数照常增加）", hintEn: "When off, new messages stay silent (unread count still grows)",
   },
   {
-    id: "sound.volume", group: "sound", type: "number", surface: "ui", apply: "mount", default: 0.4, min: 0, max: 1,
+    id: "sound.volume", condition: { dependent_config_key: "sound.enabled", condition_value: true }, group: "sound", type: "number", surface: "ui", apply: "mount", default: 0.4, min: 0, max: 1,
     zh: "音量", en: "Volume",
     hintZh: "0 到 1 之间，默认 0.4", hintEn: "Between 0 and 1, default 0.4",
   },
   {
-    id: "sound.whileHidden", group: "sound", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "sound.whileHidden", condition: { dependent_config_key: "sound.enabled", condition_value: true }, group: "sound", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "窗口不在前台也响", en: "Play while hidden",
     hintZh: "关闭时只在工作台可见时发声，避免后台突然响", hintEn: "When off, only sound while the workbench is visible",
   },
@@ -43,17 +43,17 @@ const ITEMS = [
     hintZh: "开启后时间段内不发声，消息照常入库", hintEn: "Inside the window messages are stored silently",
   },
   {
-    id: "quiet.from", group: "quiet", type: "time", surface: "ui", apply: "mount", default: "22:00",
+    id: "quiet.from", condition: { dependent_config_key: "quiet.enabled", condition_value: true }, group: "quiet", type: "time", surface: "ui", apply: "mount", default: "22:00",
     zh: "免打扰开始", en: "Quiet from",
     hintZh: "24 小时制 HH:MM；跨零点自动按夜间区间处理", hintEn: "24h HH:MM; windows crossing midnight are handled",
   },
   {
-    id: "quiet.to", group: "quiet", type: "time", surface: "ui", apply: "mount", default: "08:00",
+    id: "quiet.to", condition: { dependent_config_key: "quiet.enabled", condition_value: true }, group: "quiet", type: "time", surface: "ui", apply: "mount", default: "08:00",
     zh: "免打扰结束", en: "Quiet until",
     hintZh: "等于开始时间表示全天免打扰", hintEn: "Same as start means all day",
   },
   {
-    id: "quiet.levels", group: "quiet", type: "multi", surface: "ui", apply: "mount", default: ["warning", "error"],
+    id: "quiet.levels", condition: { dependent_config_key: "quiet.enabled", condition_value: true }, group: "quiet", type: "multi", surface: "ui", apply: "mount", default: ["warning", "error"],
     zh: "免打扰仍响的级别", en: "Levels that still sound",
     hintZh: "默认只放行警告与错误", hintEn: "By default only warning and error are let through",
     values: [
@@ -89,12 +89,12 @@ const ITEMS = [
     hintEn: "Written after a drag as normalized center \"rx,ry\"; clear it to return to the default corner",
   },
   {
-    id: "float.idleSeconds", group: "float", type: "int", surface: "ui", apply: "mount", default: 3, min: 0, max: 60,
+    id: "float.idleSeconds", condition: { dependent_config_key: "float.enabled", condition_value: true }, group: "float", type: "int", surface: "ui", apply: "mount", default: 3, min: 0, max: 60,
     zh: "空闲多久贴边收起（秒）", en: "Idle seconds before edge collapse",
     hintZh: "0 表示不自动收起；只在按钮靠近左右边缘时生效", hintEn: "0 disables; only applies near the left or right edge",
   },
   {
-    id: "float.edgeSnap", group: "float", type: "bool", surface: "ui", apply: "mount", default: true,
+    id: "float.edgeSnap", condition: { dependent_config_key: "float.enabled", condition_value: true }, group: "float", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "靠近边缘自动半隐藏", en: "Auto collapse at the edge",
     hintZh: "关闭后空闲也不会贴边，按钮始终完整显示", hintEn: "When off the button never collapses at the edge",
   },
@@ -165,6 +165,9 @@ function declItem(item, order) {
   if (item.min !== undefined) decl.min = item.min;
   if (item.max !== undefined) decl.max = item.max;
   if (item.maxLength !== undefined && decl.maxLength === undefined) decl.maxLength = item.maxLength;
+  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+  if (item.condition) decl.condition = item.condition;
+
   return decl;
 }
 
