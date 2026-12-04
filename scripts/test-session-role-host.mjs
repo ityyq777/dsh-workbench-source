@@ -92,15 +92,23 @@ try {
   assert.notEqual(actionEdited.version, actionCreated.version);
   assert.equal((await call("roles.delete", {id:actionCreated.id})).deleted, actionCreated.id);
   assert.equal((await http("GET","role-catalog")).roles.some(role => role.id === actionCreated.id), false);
-  // agent 视角：读类可见，目录写被来源声明挡下。
+  // agent 视角：读类与目录写都放开（0.24.1 起目录写允许 agent），写操作必须落审计。
   assert.match(await invoke("Workbench","roles.list"), /角色 \d+ 个/);
   assert.match(await invoke("Workbench","roles.sessionRole",{sessionId:"main"}), /会话 main/);
-  assert.match(await invoke("Workbench","roles.create",{name:"agent 自造"}), /ACTION_ORIGIN_DENIED/);
-  // 发现链路：agent 的 actions.list 能看到 roles.* 读类，看不到目录写。
+  const agentMade = await invoke("Workbench","roles.create",{name:"agent 自造", description:"agent 建的临时角色", instructions:"只做只读汇总"});
+  assert.match(agentMade, /已新建角色 agent 自造/);
+  const agentRoleId = /（user:[0-9a-f-]+，/.exec(agentMade)[0].slice(1, -1);
+  assert.equal((await call("roles.get",{id:agentRoleId})).name, "agent 自造");
+  const agentAudit = await call("audit.list",{action:"roles.create", actor:"agent"});
+  assert.ok(((agentAudit.records || agentAudit.rows || []).length) > 0, "agent 写目录应落审计");
+  assert.match(await invoke("Workbench","roles.update",{id:agentRoleId, instructions:"只做汇总"}), /已保存角色/);
+  assert.match(await invoke("Workbench","roles.delete",{id:agentRoleId}), /已删除角色/);
+  await assert.rejects(() => call("roles.get",{id:agentRoleId}), /没有该角色/);
+  // 发现链路：agent 的 actions.list 能看到 roles.* 全部入口。
   const wbShellList = await invoke("Workbench","actions.list",{domain:"wb-shell"});
   assert.match(wbShellList, /roles\.list/);
   assert.match(wbShellList, /roles\.setSessionRole/);
-  assert.doesNotMatch(wbShellList, /roles\.create/);
+  assert.match(wbShellList, /roles\.create/);
   assert.equal((await catalog({op:"update",id:custom.id,actions:["*"]})).status,400);
   const selectCustom = () => http("POST","session-role",{sessionId:"catalog",roleId:custom.id});
   assert.equal((await selectCustom()).unavailable,false);
@@ -160,5 +168,5 @@ try {
   assert.equal((await http("GET","session-role?sessionId=main")).unavailable,true);
   // 插件卸掉后角色失效要用户重选，这条拦截仍然保留。
   assert.match(await invoke("Workbench","example.read"),/ACTION_ROLE_STALE/);
-  console.log("通过：旧入口退役、目录、宿主内置角色只读可复制、roles.* 与 HTTP 同源、agent 发现与来源拦截、轮次隔离、动作不再按角色名单拦截、计划模式只读、命令单次角色与卸载失效");
+  console.log("通过：旧入口退役、目录、宿主内置角色只读可复制、roles.* 与 HTTP 同源、agent 可读写目录且落审计、agent 发现入口、轮次隔离、动作不再按角色名单拦截、计划模式只读、命令单次角色与卸载失效");
 } finally { for (const dispose of cleanups.reverse()) dispose(); rmSync(dir,{recursive:true,force:true}); }

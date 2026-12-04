@@ -179,7 +179,7 @@ export function createHostRoleActions(sessionRoles: Roles): Map<string, DomainAc
   });
 
   actions.set("roles.create", {
-    description: "新建自建角色（id 由宿主生成 user:<uuid>，版本同样由宿主生成）。actions 只是给界面检索与展示的参考清单，不参与准入。仅界面与插件可调用。",
+    description: "新建自建角色（id 由宿主生成 user:<uuid>，版本同样由宿主生成）。actions 只是给界面检索与展示的参考清单，不参与准入。界面、插件与 agent 均可调用；agent 写入同样计入审计。",
     input: {
       type: "object",
       properties: {
@@ -192,7 +192,7 @@ export function createHostRoleActions(sessionRoles: Roles): Map<string, DomainAc
       additionalProperties: false,
     },
     examples: [{ name: "周报整理员", description: "汇总本周任务并生成周报", instructions: "只做只读汇总，不创建任务。" }],
-    origins: ["ui", "plugin"],
+    origins: ["ui", "plugin", "agent"],
     execute: (args: ArgMap) => {
       if (!Object.hasOwn(args, "name")) throw new Error("需要角色名称 name");
       const result = sessionRoles.catalog.mutate({ op: "create", ...roleFields(args) });
@@ -202,7 +202,7 @@ export function createHostRoleActions(sessionRoles: Roles): Map<string, DomainAc
   });
 
   actions.set("roles.copy", {
-    description: "复制一个角色（插件角色、宿主内置角色、自建角色都可以），复制结果是有独立 id 的自建角色，名称自动加「（副本）」，新版本号由宿主生成。仅界面与插件可调用。",
+    description: "复制一个角色（插件角色、宿主内置角色、自建角色都可以），复制结果是有独立 id 的自建角色，名称自动加「（副本）」，新版本号由宿主生成。界面、插件与 agent 均可调用；agent 写入同样计入审计。",
     input: {
       type: "object",
       properties: { id: { type: "string", description: "被复制的角色 id" } },
@@ -210,7 +210,7 @@ export function createHostRoleActions(sessionRoles: Roles): Map<string, DomainAc
       additionalProperties: false,
     },
     examples: [{ id: "wb-shell/task-publisher" }],
-    origins: ["ui", "plugin"],
+    origins: ["ui", "plugin", "agent"],
     execute: (args: ArgMap) => {
       const result = sessionRoles.catalog.mutate({ op: "copy", id: roleIdOf(args) });
       return { role: result.role, total: result.roles.length };
@@ -219,7 +219,7 @@ export function createHostRoleActions(sessionRoles: Roles): Map<string, DomainAc
   });
 
   actions.set("roles.update", {
-    description: "修改自建角色的字段（name / description / instructions / actions 至少给一个）；插件角色与宿主内置角色只读，改它们会报「内置角色只读，可以复制后编辑」。保存即生成新版本号。仅界面与插件可调用。",
+    description: "修改自建角色的字段（name / description / instructions / actions 至少给一个）；插件角色与宿主内置角色只读，改它们会报「内置角色只读，可以复制后编辑」。保存即生成新版本号。界面、插件与 agent 均可调用；agent 写入同样计入审计。",
     input: {
       type: "object",
       properties: {
@@ -233,7 +233,7 @@ export function createHostRoleActions(sessionRoles: Roles): Map<string, DomainAc
       additionalProperties: false,
     },
     examples: [{ id: "user:<uuid>", instructions: "只做只读汇总，不创建任务。" }],
-    origins: ["ui", "plugin"],
+    origins: ["ui", "plugin", "agent"],
     execute: (args: ArgMap) => {
       const body: ArgMap = { op: "update", id: roleIdOf(args), ...roleFields(args) };
       if (Object.keys(body).length === 2) throw new Error("需要至少一个要修改的字段：" + ROLE_FIELDS.join(" / "));
@@ -244,7 +244,7 @@ export function createHostRoleActions(sessionRoles: Roles): Map<string, DomainAc
   });
 
   actions.set("roles.delete", {
-    description: "删除自建角色；插件角色与宿主内置角色不可删除，会报「内置角色只读，可以复制后编辑」。仍在使用该角色的会话会变成 unavailable，需要重新选择。仅界面与插件可调用。",
+    description: "删除自建角色；插件角色与宿主内置角色不可删除，会报「内置角色只读，可以复制后编辑」。仍在使用该角色的会话会变成 unavailable，需要重新选择。界面、插件与 agent 均可调用；agent 写入同样计入审计。",
     input: {
       type: "object",
       properties: { id: { type: "string", description: "要删除的自建角色 id，必须以 user: 开头" } },
@@ -252,7 +252,7 @@ export function createHostRoleActions(sessionRoles: Roles): Map<string, DomainAc
       additionalProperties: false,
     },
     examples: [{ id: "user:<uuid>" }],
-    origins: ["ui", "plugin"],
+    origins: ["ui", "plugin", "agent"],
     execute: (args: ArgMap) => {
       const id = roleIdOf(args);
       const result = sessionRoles.catalog.mutate({ op: "delete", id });
