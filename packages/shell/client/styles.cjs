@@ -401,6 +401,13 @@ var CSS = [
   // 宿主「配置」页：分组卡片 + 每项一行（说明在左、控件在右），窄屏自动换行。
   ".wb-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}",
   ".wb-card-head h3{margin:0;font-size:13px;font-weight:650}",
+  // 云端卡内的子标题与锁定态提示：同一张卡里分「云端类型」「同步策略」两段。
+  ".wbh-sub{margin:14px 0 6px;font-size:12.5px;font-weight:600;opacity:.72}",
+  ".wbh-config-row.off .wbh-config-label{opacity:.55}",
+  ".wbh-config-row.off .wbh-config-ctl{opacity:.7}",
+  ".wbh-row-lock{color:var(--wb-warn)}",
+  ".wbh-schedule-line{margin-top:4px;font-variant-numeric:tabular-nums}",
+  ".wbh-sync-locked{margin-top:4px}",
   ".wbh-config-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--wb-line)}",
   ".wbh-config-row:first-of-type{border-top:0}",
   ".wbh-config-text{min-width:200px;flex:1 1 240px}",

@@ -214,6 +214,36 @@ for (const saved of [undefined, 'none', 'private', 'shared']) {
   elements(draft, n => n.props?.children === 'cloud_save')[0].onClick();
   assert.deepEqual(writes, [{ url: '/cloud/config', body: { mode: 'private', private: { url: 'https://test.invalid', secret: '', deviceName: '' } } }]);
 }
+// 云端偏好与「云端类型」合并成一张卡：配置页不再单独出「云端」卡，行注入卡内；
+// 循环关闭时间隔锁住并给原因，仅本机时整组策略不可用——合并后仍要能看出「为什么不能改」。
+const cfgState = {
+  ready: true, error: "", schemes: [], scheme: null, overrides: {}, toast: "",
+  items: [
+    { id: "backup.exportFormat", type: "select", group: "数据备份", label: "默认导出格式", description: "", default: "zip" },
+    { id: "cloud.conflictLimit", type: "number", group: "云端", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100 },
+    { id: "cloud.syncOnStartup", type: "boolean", group: "云端", label: "启动后补同步", description: "", default: false },
+    { id: "cloud.syncLoopEnabled", type: "boolean", group: "云端", label: "循环同步", description: "", default: false },
+    { id: "cloud.syncIntervalMinutes", type: "number", group: "云端", label: "循环间隔（分钟）", description: "", default: 1, min: 1, max: 720 },
+  ],
+  values: { "backup.exportFormat": "zip", "cloud.conflictLimit": 20, "cloud.syncOnStartup": false, "cloud.syncLoopEnabled": false, "cloud.syncIntervalMinutes": 1 },
+};
+const cfgView = { state: cfgState, busy: false, toast: "", onSave() {}, onReset() {}, onScheme() {} };
+const cfgTree = HostPages.configBody(deps, cfgView);
+assert.equal(elements(cfgTree, n => n.props?.children === "云端").length, 0, "「云端」分组不应再单独出卡");
+assert.ok(elements(cfgTree, n => n.props?.children === "数据备份").length, "其它分组仍要独立成卡");
+const cloudCardEl = elements(cfgTree, n => n.type === CloudSettings)[0];
+assert.ok(cloudCardEl && typeof cloudCardEl.preferenceRows === "function", "云端类型卡应接收偏好行");
+const lockedRows = cloudCardEl.preferenceRows({});
+const intervalCtl = elements(lockedRows, n => n.props?.label === "循环间隔（分钟）")[0];
+assert.equal(intervalCtl.disabled, true, "循环关闭时间隔必须锁住");
+assert.ok(elements(lockedRows, n => n.props?.className === "wb-hint wbh-row-lock")[0]?.children === "cloud_interval_need_loop", "锁定要带原因");
+cfgState.values["cloud.syncLoopEnabled"] = true;
+const openRows = HostPages.configRows(deps, cfgView, cfgState.items.filter(i => i.group === "云端"), {});
+assert.equal(elements(openRows, n => n.props?.label === "循环间隔（分钟）")[0].disabled, false, "循环打开后间隔可改");
+assert.equal(elements(openRows, n => n.props?.label === "循环同步")[0].children, undefined);
+const offRows = HostPages.configRows(deps, cfgView, cfgState.items.filter(i => i.group === "云端"), { disabled: true });
+assert.equal(elements(offRows, n => n.props?.label === "循环同步")[0].disabled, true, "仅本机时整组策略禁用");
+
 for (const [mode, logged] of [['none', false], ['private', true], ['shared', false], ['shared', true]]) {
   const mount = mountHooks();
   const api = { get: async path => path === '/account' ? { ok: true, mode, logged_in: logged } : { ok: true }, post() { throw new Error('打开账号页不能发起写入'); } };

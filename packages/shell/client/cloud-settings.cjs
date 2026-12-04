@@ -13,6 +13,7 @@ module.exports = function CloudSettings(props) {
     var st5 = react.useState(false); var testing = st5[0]; var setTesting = st5[1];
     var st6 = react.useState(""); var msg = st6[0]; var setMsg = st6[1];
     var st7 = react.useState(null); var probe = st7[0]; var setProbe = st7[1];
+    var st8 = react.useState(null); var schedule = st8[0]; var setSchedule = st8[1];
 
     function load() {
       api.get("/cloud/config").then(function (r) {
@@ -26,7 +27,38 @@ module.exports = function CloudSettings(props) {
         });
       }).catch(function (e) { setMsg(String(e.message || e)); });
     }
-    react.useEffect(function () { load(); }, []);
+    function loadStatus() {
+      api.get("/sync/status").then(function (r) {
+        if (r && r.ok) setSchedule(r.schedule || null);
+      }).catch(function () { /* 状态读不到不影响改设置 */ });
+    }
+    react.useEffect(function () { load(); loadStatus(); }, []);
+
+    // 策略行改完立刻回读调度状态：开/关循环、改间隔都要当场看到「下次同步」变化。
+    function savePreference(id, value) {
+      var pending = props.onPreferenceSave ? props.onPreferenceSave(id, value) : null;
+      return Promise.resolve(pending).then(loadStatus, loadStatus);
+    }
+
+    function scheduleText() {
+      if (!schedule) return "";
+      var every = t("sync_every_minutes").replace("{n}", String(schedule.interval_minutes || 1));
+      if (!schedule.enabled || !schedule.next_run_at) return t("sync_paused") + " · " + every;
+      return t("sync_next") + " · " + new Date(schedule.next_run_at).toLocaleTimeString() + " · " + every;
+    }
+
+    function skipText() {
+      if (!schedule || !schedule.skipped_reason) return "";
+      var keys = {
+        sync_busy: "sync_skip_busy",
+        not_logged_in: "sync_skip_not_logged_in",
+        loop_disabled: "sync_skip_loop_disabled",
+        startup_no_creds: "sync_skip_startup_no_creds",
+        startup_disabled: "sync_skip_startup_disabled",
+      };
+      var key = keys[schedule.skipped_reason];
+      return key ? t(key) : "";
+    }
 
     function save() {
       setSaving(true);
@@ -49,6 +81,7 @@ module.exports = function CloudSettings(props) {
           deviceName: (r.private && r.private.device_name) || "",
         });
         setMsg(t("cloud_saved"));
+        loadStatus();
       }).catch(function (e) { setSaving(false); setMsg(String(e.message || e)); });
     }
 
@@ -70,11 +103,16 @@ module.exports = function CloudSettings(props) {
     var hasSecret = Boolean(cfg && cfg.private && cfg.private.has_secret);
     var hintKey = "cloud_mode_" + mode + "_hint";
 
+    var merged = Boolean(props.preferenceRows);
+    var modeSaved = (cfg && cfg.mode) || "none";
+    var dirty = Boolean(cfg) && mode !== modeSaved;
+
     return jsx.jsxs("div", { className: "wb-card", children: [
       jsx.jsxs("div", { className: "wb-sec", children: [
-        jsx.jsx("h3", { children: t("cloud_settings") }),
+        jsx.jsx("h3", { children: merged ? t("cloud_card_title") : t("cloud_settings") }),
         jsx.jsx("span", { className: "wb-hint", children: t("cloud_switch_hint") }),
       ] }),
+      merged ? jsx.jsx("div", { className: "wbh-sub", children: t("cloud_settings") }) : null,
       jsx.jsx("div", { className: "wb-tabs", children: MODES.map(function (m) {
         return jsx.jsx("button", {
           disabled: !cfg || saving || testing,
@@ -127,6 +165,19 @@ module.exports = function CloudSettings(props) {
                 ? t("cloud_auth_ok") + (probe.devices && probe.devices.length ? " · " + t("cloud_devices_count") + " " + probe.devices.length : "")
                 : t("cloud_auth_bad") })
           : null,
+      ] }) : null,
+      merged ? jsx.jsxs("div", { children: [
+        jsx.jsxs("div", { className: "wb-sec", style: { marginTop: 18 }, children: [
+          jsx.jsx("h3", { children: t("cloud_sync_section") }),
+          jsx.jsx("span", { className: "wb-hint", children: t("cloud_sync_section_hint") }),
+        ] }),
+        schedule ? jsx.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " · " + skipText() : ""].join("") }) : null,
+        modeSaved === "none" ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : null,
+        dirty ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
+        props.preferenceRows({
+          disabled: modeSaved === "none",
+          onSave: savePreference,
+        }),
       ] }) : null,
     ] });
 };

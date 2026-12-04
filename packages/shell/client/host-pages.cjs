@@ -110,15 +110,79 @@ function dataPage(deps) {
 }
 
 /**
- * 配置页的纯渲染部分：拿到 state 就直接出界面，方便自测时不用真的发请求。
- * `view` 里带 state/busy/toast 与保存、重置两个回调。
+ * 偏好行渲染：配置页的普通分组与「云端」卡共用同一套行。
+ * options.disabled 整体禁用；options.disabledIds 按 id 单独锁住（例如循环关闭时锁住间隔）；
+ * options.onSave 覆盖保存回调（云端卡保存后要顺手刷新调度状态）。
  */
-function configBody(deps, view) {
+function configRows(deps, view, items, options) {
   var jsx = deps.jsx;
   var t = deps.t;
   var h = deps.React.createElement;
   var state = view.state;
   var busy = view.busy;
+  var opts = options || {};
+  var disabledIds = opts.disabledIds || {};
+  var save = opts.onSave || view.onSave;
+  return items.map(function (item) {
+    var overridden = state.overrides[item.id] !== undefined;
+    var reason = disabledIds[item.id] || "";
+    var itemDisabled = busy || opts.disabled === true || Boolean(reason);
+    var control;
+    if (item.id === "backup.moduleIds") {
+      control = moduleControl(h, deps, view, item);
+    } else if (item.id === "backup.exportFormat") {
+      control = h("select", { className: "wb-input", value: state.values[item.id], disabled: itemDisabled,
+        "aria-label": t("config_format"), onChange: function (e) { save(item.id, e.target.value); } },
+        ["zip", "json", "csv", "txt"].map(function (fmt) { return h("option", { key: fmt, value: fmt }, t("backup_fmt_" + fmt)); }));
+    } else if (item.type === "boolean") {
+      control = jsx.jsx(SW.Switch, {
+        h: h,
+        checked: state.values[item.id] === true,
+        disabled: itemDisabled,
+        label: item.label,
+        onChange: function (next) { save(item.id, !!next); },
+      });
+    } else {
+      control = jsx.jsx(NF.NumberField, {
+        h: h,
+        lang: deps.lang,
+        integer: true,
+        value: state.values[item.id],
+        min: item.min,
+        max: item.max,
+        step: item.step || 1,
+        disabled: itemDisabled,
+        label: item.label,
+        onCommit: function (next) { save(item.id, next); },
+      });
+    }
+    return jsx.jsxs("div", { className: "wbh-config-row" + (itemDisabled ? " off" : ""), children: [
+      jsx.jsxs("div", { className: "wbh-config-text", children: [
+        jsx.jsx("div", { className: "wbh-config-label", children: item.label }),
+        jsx.jsx("div", { className: "wb-hint", children: item.description || "" }),
+        reason ? jsx.jsx("div", { className: "wb-hint wbh-row-lock", children: reason }) : null,
+      ] }),
+      jsx.jsxs("div", { className: "wbh-config-ctl", children: [
+        control,
+        overridden
+          ? jsx.jsx("button", { type: "button", className: "wb-link", disabled: itemDisabled, onClick: function () { view.onReset(item.id); }, children: t("reset_default") })
+          : null,
+      ] }),
+    ] }, item.id);
+  });
+}
+
+/**
+ * 配置页的纯渲染部分：拿到 state 就直接出界面，方便自测时不用真的发请求。
+ * `view` 里带 state/busy/toast 与保存、重置两个回调。
+ * 「云端」分组不再单独出卡，而是作为行注入到云端类型卡里，避免同一件事分散两张卡。
+ */
+function configBody(deps, view) {
+  var jsx = deps.jsx;
+  var t = deps.t;
+  var state = view.state;
+  var busy = view.busy;
+  var cloudRows = null;
   var body;
 
   if (state.error) body = jsx.jsx("div", { className: "wb-err", children: state.error });
@@ -129,53 +193,21 @@ function configBody(deps, view) {
       var group = item.group || "通用";
       if (groups.indexOf(group) < 0) groups.push(group);
     });
-    body = groups.map(function (group) {
+    var cloudItems = state.items.filter(function (item) { return (item.group || "通用") === "云端"; });
+    if (cloudItems.length) {
+      cloudRows = function (options) {
+        var merged = Object.assign({}, options || {});
+        var locked = Object.assign({}, merged.disabledIds || {});
+        // 循环关闭时间隔没有意义，直接锁住并说明原因，比让用户改完看不到效果更好。
+        if (state.values["cloud.syncLoopEnabled"] !== true) locked["cloud.syncIntervalMinutes"] = t("cloud_interval_need_loop");
+        merged.disabledIds = locked;
+        return configRows(deps, view, cloudItems, merged);
+      };
+    }
+    body = groups.filter(function (group) { return group !== "云端"; }).map(function (group) {
       return jsx.jsxs("div", { className: "wb-card", children: [
         jsx.jsx("div", { className: "wb-card-head", children: jsx.jsx("h3", { children: group }) }),
-        state.items.filter(function (item) { return (item.group || "通用") === group; }).map(function (item) {
-          var overridden = state.overrides[item.id] !== undefined;
-          var control;
-          if (item.id === "backup.moduleIds") {
-            control = moduleControl(h, deps, view, item);
-          } else if (item.id === "backup.exportFormat") {
-            control = h("select", { className: "wb-input", value: state.values[item.id], disabled: busy,
-              "aria-label": t("config_format"), onChange: function (e) { view.onSave(item.id, e.target.value); } },
-              ["zip", "json", "csv", "txt"].map(function (fmt) { return h("option", { key: fmt, value: fmt }, t("backup_fmt_" + fmt)); }));
-          } else if (item.type === "boolean") {
-            control = jsx.jsx(SW.Switch, {
-              h: h,
-              checked: state.values[item.id] === true,
-              disabled: busy,
-              label: item.label,
-              onChange: function (next) { view.onSave(item.id, !!next); },
-            });
-          } else {
-            control = jsx.jsx(NF.NumberField, {
-              h: h,
-              lang: deps.lang,
-              integer: true,
-              value: state.values[item.id],
-              min: item.min,
-              max: item.max,
-              step: item.step || 1,
-              disabled: busy,
-              label: item.label,
-              onCommit: function (next) { view.onSave(item.id, next); },
-            });
-          }
-          return jsx.jsxs("div", { className: "wbh-config-row", children: [
-            jsx.jsxs("div", { className: "wbh-config-text", children: [
-              jsx.jsx("div", { className: "wbh-config-label", children: item.label }),
-              jsx.jsx("div", { className: "wb-hint", children: item.description || "" }),
-            ] }),
-            jsx.jsxs("div", { className: "wbh-config-ctl", children: [
-              control,
-              overridden
-                ? jsx.jsx("button", { type: "button", className: "wb-link", disabled: busy, onClick: function () { view.onReset(item.id); }, children: t("reset_default") })
-                : null,
-            ] }),
-          ] }, item.id);
-        }),
+        configRows(deps, view, state.items.filter(function (item) { return (item.group || "通用") === group; }), null),
       ] }, group);
     });
   }
@@ -191,7 +223,11 @@ function configBody(deps, view) {
       onActivate: function (id) { view.onScheme("Activate", { id: id }); },
     }, "schemes") : null,
     body,
-    jsx.jsx(CloudSettings, { React: deps.React, jsx: jsx, api: deps.api, t: t }, "cloud"),
+    jsx.jsx(CloudSettings, {
+      React: deps.React, jsx: jsx, api: deps.api, t: t,
+      preferenceRows: cloudRows,
+      onPreferenceSave: view.onSave,
+    }, "cloud"),
     // 业务域配置：插件只声明 schema，表单由宿主按声明渲染（不再有各自的配置页）。
     jsx.jsx(DomainsConfig, {
       React: deps.React, jsx: jsx, lang: deps.lang, call: hostApi(deps.api).call,
@@ -248,4 +284,4 @@ function ConfigView(props) {
   return configPage(props);
 }
 
-module.exports = { PreferenceView: PreferenceView, dataPage: dataPage, configPage: configPage, configBody: configBody, ConfigView: ConfigView, DataView: HostDataView, hostApi: hostApi };
+module.exports = { PreferenceView: PreferenceView, dataPage: dataPage, configPage: configPage, configBody: configBody, configRows: configRows, ConfigView: ConfigView, DataView: HostDataView, hostApi: hostApi };

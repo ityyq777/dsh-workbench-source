@@ -1032,6 +1032,12 @@ var require_locale2 = __commonJS({
         cloud_open: "\u6253\u5F00\u8D26\u53F7\u4E0E\u540C\u6B65",
         cloud_settings: "\u4E91\u7AEF\u7C7B\u578B",
         cloud_open_config: "\u524D\u5F80\u914D\u7F6E",
+        cloud_card_title: "\u4E91\u7AEF",
+        cloud_sync_section: "\u540C\u6B65\u7B56\u7565",
+        cloud_sync_section_hint: "\u6539\u52A8\u5373\u65F6\u4FDD\u5B58\uFF0C\u8DDF\u968F\u5F53\u524D\u914D\u7F6E\u65B9\u6848",
+        cloud_sync_none_hint: "\u5F53\u524D\u662F\u300C\u4EC5\u672C\u673A\u300D\uFF0C\u4E0D\u8FDB\u884C\u4E91\u7AEF\u540C\u6B65\uFF1B\u5207\u5230\u79C1\u4EBA/\u5171\u4EAB\u4E91\u7AEF\u5E76\u4FDD\u5B58\u540E\u8FD9\u4E9B\u7B56\u7565\u624D\u751F\u6548",
+        cloud_interval_need_loop: "\u5148\u6253\u5F00\u300C\u5FAA\u73AF\u540C\u6B65\u300D\u624D\u80FD\u8BBE\u7F6E\u95F4\u9694",
+        cloud_sync_dirty_hint: "\u4E91\u7AEF\u7C7B\u578B\u7684\u6539\u52A8\u8FD8\u6CA1\u4FDD\u5B58\uFF1B\u4FDD\u5B58\u540E\u540C\u6B65\u7B56\u7565\u6309\u65B0\u7C7B\u578B\u751F\u6548",
         cloud_mode_none: "\u4EC5\u672C\u673A",
         cloud_mode_private: "\u79C1\u4EBA\u4E91\u7AEF",
         cloud_mode_shared: "\u5171\u4EAB\u4E91\u7AEF",
@@ -1483,6 +1489,12 @@ var require_locale2 = __commonJS({
         cloud_open: "Open Account & Sync",
         cloud_settings: "Cloud type",
         cloud_open_config: "Open settings",
+        cloud_card_title: "Cloud",
+        cloud_sync_section: "Sync policy",
+        cloud_sync_section_hint: "Changes save immediately and follow the active scheme",
+        cloud_sync_none_hint: "This device is local-only, so nothing syncs; switch to a private/shared cloud and save first",
+        cloud_interval_need_loop: "Turn on loop sync before setting an interval",
+        cloud_sync_dirty_hint: "Cloud type changes are unsaved; the policy applies to the new type after saving",
         cloud_mode_none: "Local only",
         cloud_mode_private: "Private cloud",
         cloud_mode_shared: "Shared cloud",
@@ -3135,6 +3147,13 @@ var require_styles3 = __commonJS({
       // 宿主「配置」页：分组卡片 + 每项一行（说明在左、控件在右），窄屏自动换行。
       ".wb-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}",
       ".wb-card-head h3{margin:0;font-size:13px;font-weight:650}",
+      // 云端卡内的子标题与锁定态提示：同一张卡里分「云端类型」「同步策略」两段。
+      ".wbh-sub{margin:14px 0 6px;font-size:12.5px;font-weight:600;opacity:.72}",
+      ".wbh-config-row.off .wbh-config-label{opacity:.55}",
+      ".wbh-config-row.off .wbh-config-ctl{opacity:.7}",
+      ".wbh-row-lock{color:var(--wb-warn)}",
+      ".wbh-schedule-line{margin-top:4px;font-variant-numeric:tabular-nums}",
+      ".wbh-sync-locked{margin-top:4px}",
       ".wbh-config-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--wb-line)}",
       ".wbh-config-row:first-of-type{border-top:0}",
       ".wbh-config-text{min-width:200px;flex:1 1 240px}",
@@ -6390,6 +6409,9 @@ var require_cloud_settings = __commonJS({
       var st7 = react2.useState(null);
       var probe = st7[0];
       var setProbe = st7[1];
+      var st8 = react2.useState(null);
+      var schedule = st8[0];
+      var setSchedule = st8[1];
       function load() {
         api.get("/cloud/config").then(function(r) {
           if (!r || !r.ok) throw new Error(r && r.error || t("config_read_error"));
@@ -6404,9 +6426,38 @@ var require_cloud_settings = __commonJS({
           setMsg(String(e.message || e));
         });
       }
+      function loadStatus() {
+        api.get("/sync/status").then(function(r) {
+          if (r && r.ok) setSchedule(r.schedule || null);
+        }).catch(function() {
+        });
+      }
       react2.useEffect(function() {
         load();
+        loadStatus();
       }, []);
+      function savePreference(id, value) {
+        var pending = props.onPreferenceSave ? props.onPreferenceSave(id, value) : null;
+        return Promise.resolve(pending).then(loadStatus, loadStatus);
+      }
+      function scheduleText() {
+        if (!schedule) return "";
+        var every = t("sync_every_minutes").replace("{n}", String(schedule.interval_minutes || 1));
+        if (!schedule.enabled || !schedule.next_run_at) return t("sync_paused") + " \xB7 " + every;
+        return t("sync_next") + " \xB7 " + new Date(schedule.next_run_at).toLocaleTimeString() + " \xB7 " + every;
+      }
+      function skipText() {
+        if (!schedule || !schedule.skipped_reason) return "";
+        var keys = {
+          sync_busy: "sync_skip_busy",
+          not_logged_in: "sync_skip_not_logged_in",
+          loop_disabled: "sync_skip_loop_disabled",
+          startup_no_creds: "sync_skip_startup_no_creds",
+          startup_disabled: "sync_skip_startup_disabled"
+        };
+        var key = keys[schedule.skipped_reason];
+        return key ? t(key) : "";
+      }
       function save() {
         setSaving(true);
         setMsg("");
@@ -6428,6 +6479,7 @@ var require_cloud_settings = __commonJS({
             deviceName: r.private && r.private.device_name || ""
           });
           setMsg(t("cloud_saved"));
+          loadStatus();
         }).catch(function(e) {
           setSaving(false);
           setMsg(String(e.message || e));
@@ -6451,11 +6503,15 @@ var require_cloud_settings = __commonJS({
       var mode = draftMode || cfg && cfg.mode || "none";
       var hasSecret = Boolean(cfg && cfg.private && cfg.private.has_secret);
       var hintKey = "cloud_mode_" + mode + "_hint";
+      var merged = Boolean(props.preferenceRows);
+      var modeSaved = cfg && cfg.mode || "none";
+      var dirty = Boolean(cfg) && mode !== modeSaved;
       return jsx2.jsxs("div", { className: "wb-card", children: [
         jsx2.jsxs("div", { className: "wb-sec", children: [
-          jsx2.jsx("h3", { children: t("cloud_settings") }),
+          jsx2.jsx("h3", { children: merged ? t("cloud_card_title") : t("cloud_settings") }),
           jsx2.jsx("span", { className: "wb-hint", children: t("cloud_switch_hint") })
         ] }),
+        merged ? jsx2.jsx("div", { className: "wbh-sub", children: t("cloud_settings") }) : null,
         jsx2.jsx("div", { className: "wb-tabs", children: MODES.map(function(m) {
           return jsx2.jsx("button", {
             disabled: !cfg || saving || testing,
@@ -6510,6 +6566,19 @@ var require_cloud_settings = __commonJS({
             " \xB7 " + (probe.latency_ms != null ? probe.latency_ms + "ms" : "")
           ] }) : jsx2.jsx("div", { children: t("cloud_test_fail") + (probe.error ? " \xB7 " + probe.error : "") }),
           probe.reachable ? jsx2.jsx("div", { children: probe.unauthorized ? t("cloud_auth_bad") : probe.authorized ? t("cloud_auth_ok") + (probe.devices && probe.devices.length ? " \xB7 " + t("cloud_devices_count") + " " + probe.devices.length : "") : t("cloud_auth_bad") }) : null
+        ] }) : null,
+        merged ? jsx2.jsxs("div", { children: [
+          jsx2.jsxs("div", { className: "wb-sec", style: { marginTop: 18 }, children: [
+            jsx2.jsx("h3", { children: t("cloud_sync_section") }),
+            jsx2.jsx("span", { className: "wb-hint", children: t("cloud_sync_section_hint") })
+          ] }),
+          schedule ? jsx2.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " \xB7 " + skipText() : ""].join("") }) : null,
+          modeSaved === "none" ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : null,
+          dirty ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
+          props.preferenceRows({
+            disabled: modeSaved === "none",
+            onSave: savePreference
+          })
         ] }) : null
       ] });
     };
@@ -7196,12 +7265,85 @@ var require_host_pages = __commonJS({
         jsx2.jsx(HostDataView, { api: hostApi(deps.api), lang: deps.lang })
       );
     }
-    function configBody(deps, view) {
+    function configRows(deps, view, items, options) {
       var jsx2 = deps.jsx;
       var t = deps.t;
       var h2 = deps.React.createElement;
       var state = view.state;
       var busy = view.busy;
+      var opts = options || {};
+      var disabledIds = opts.disabledIds || {};
+      var save = opts.onSave || view.onSave;
+      return items.map(function(item) {
+        var overridden = state.overrides[item.id] !== void 0;
+        var reason = disabledIds[item.id] || "";
+        var itemDisabled = busy || opts.disabled === true || Boolean(reason);
+        var control;
+        if (item.id === "backup.moduleIds") {
+          control = moduleControl(h2, deps, view, item);
+        } else if (item.id === "backup.exportFormat") {
+          control = h2(
+            "select",
+            {
+              className: "wb-input",
+              value: state.values[item.id],
+              disabled: itemDisabled,
+              "aria-label": t("config_format"),
+              onChange: function(e) {
+                save(item.id, e.target.value);
+              }
+            },
+            ["zip", "json", "csv", "txt"].map(function(fmt) {
+              return h2("option", { key: fmt, value: fmt }, t("backup_fmt_" + fmt));
+            })
+          );
+        } else if (item.type === "boolean") {
+          control = jsx2.jsx(SW.Switch, {
+            h: h2,
+            checked: state.values[item.id] === true,
+            disabled: itemDisabled,
+            label: item.label,
+            onChange: function(next) {
+              save(item.id, !!next);
+            }
+          });
+        } else {
+          control = jsx2.jsx(NF.NumberField, {
+            h: h2,
+            lang: deps.lang,
+            integer: true,
+            value: state.values[item.id],
+            min: item.min,
+            max: item.max,
+            step: item.step || 1,
+            disabled: itemDisabled,
+            label: item.label,
+            onCommit: function(next) {
+              save(item.id, next);
+            }
+          });
+        }
+        return jsx2.jsxs("div", { className: "wbh-config-row" + (itemDisabled ? " off" : ""), children: [
+          jsx2.jsxs("div", { className: "wbh-config-text", children: [
+            jsx2.jsx("div", { className: "wbh-config-label", children: item.label }),
+            jsx2.jsx("div", { className: "wb-hint", children: item.description || "" }),
+            reason ? jsx2.jsx("div", { className: "wb-hint wbh-row-lock", children: reason }) : null
+          ] }),
+          jsx2.jsxs("div", { className: "wbh-config-ctl", children: [
+            control,
+            overridden ? jsx2.jsx("button", { type: "button", className: "wb-link", disabled: itemDisabled, onClick: function() {
+              view.onReset(item.id);
+            }, children: t("reset_default") }) : null
+          ] })
+        ] }, item.id);
+      });
+    }
+    function configBody(deps, view) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      var state = view.state;
+      var busy = view.busy;
+      var cloudRows = null;
       var body;
       if (state.error) body = jsx2.jsx("div", { className: "wb-err", children: state.error });
       else if (!state.ready) body = jsx2.jsx("div", { className: "wb-msg", children: t("loading") });
@@ -7211,71 +7353,26 @@ var require_host_pages = __commonJS({
           var group = item.group || "\u901A\u7528";
           if (groups.indexOf(group) < 0) groups.push(group);
         });
-        body = groups.map(function(group) {
+        var cloudItems = state.items.filter(function(item) {
+          return (item.group || "\u901A\u7528") === "\u4E91\u7AEF";
+        });
+        if (cloudItems.length) {
+          cloudRows = function(options) {
+            var merged = Object.assign({}, options || {});
+            var locked = Object.assign({}, merged.disabledIds || {});
+            if (state.values["cloud.syncLoopEnabled"] !== true) locked["cloud.syncIntervalMinutes"] = t("cloud_interval_need_loop");
+            merged.disabledIds = locked;
+            return configRows(deps, view, cloudItems, merged);
+          };
+        }
+        body = groups.filter(function(group) {
+          return group !== "\u4E91\u7AEF";
+        }).map(function(group) {
           return jsx2.jsxs("div", { className: "wb-card", children: [
             jsx2.jsx("div", { className: "wb-card-head", children: jsx2.jsx("h3", { children: group }) }),
-            state.items.filter(function(item) {
+            configRows(deps, view, state.items.filter(function(item) {
               return (item.group || "\u901A\u7528") === group;
-            }).map(function(item) {
-              var overridden = state.overrides[item.id] !== void 0;
-              var control;
-              if (item.id === "backup.moduleIds") {
-                control = moduleControl(h2, deps, view, item);
-              } else if (item.id === "backup.exportFormat") {
-                control = h2(
-                  "select",
-                  {
-                    className: "wb-input",
-                    value: state.values[item.id],
-                    disabled: busy,
-                    "aria-label": t("config_format"),
-                    onChange: function(e) {
-                      view.onSave(item.id, e.target.value);
-                    }
-                  },
-                  ["zip", "json", "csv", "txt"].map(function(fmt) {
-                    return h2("option", { key: fmt, value: fmt }, t("backup_fmt_" + fmt));
-                  })
-                );
-              } else if (item.type === "boolean") {
-                control = jsx2.jsx(SW.Switch, {
-                  h: h2,
-                  checked: state.values[item.id] === true,
-                  disabled: busy,
-                  label: item.label,
-                  onChange: function(next) {
-                    view.onSave(item.id, !!next);
-                  }
-                });
-              } else {
-                control = jsx2.jsx(NF.NumberField, {
-                  h: h2,
-                  lang: deps.lang,
-                  integer: true,
-                  value: state.values[item.id],
-                  min: item.min,
-                  max: item.max,
-                  step: item.step || 1,
-                  disabled: busy,
-                  label: item.label,
-                  onCommit: function(next) {
-                    view.onSave(item.id, next);
-                  }
-                });
-              }
-              return jsx2.jsxs("div", { className: "wbh-config-row", children: [
-                jsx2.jsxs("div", { className: "wbh-config-text", children: [
-                  jsx2.jsx("div", { className: "wbh-config-label", children: item.label }),
-                  jsx2.jsx("div", { className: "wb-hint", children: item.description || "" })
-                ] }),
-                jsx2.jsxs("div", { className: "wbh-config-ctl", children: [
-                  control,
-                  overridden ? jsx2.jsx("button", { type: "button", className: "wb-link", disabled: busy, onClick: function() {
-                    view.onReset(item.id);
-                  }, children: t("reset_default") }) : null
-                ] })
-              ] }, item.id);
-            })
+            }), null)
           ] }, group);
         });
       }
@@ -7307,7 +7404,14 @@ var require_host_pages = __commonJS({
           }
         }, "schemes") : null,
         body,
-        jsx2.jsx(CloudSettings, { React: deps.React, jsx: jsx2, api: deps.api, t }, "cloud"),
+        jsx2.jsx(CloudSettings, {
+          React: deps.React,
+          jsx: jsx2,
+          api: deps.api,
+          t,
+          preferenceRows: cloudRows,
+          onPreferenceSave: view.onSave
+        }, "cloud"),
         // 业务域配置：插件只声明 schema，表单由宿主按声明渲染（不再有各自的配置页）。
         jsx2.jsx(DomainsConfig, {
           React: deps.React,
@@ -7375,7 +7479,7 @@ var require_host_pages = __commonJS({
     function ConfigView(props) {
       return configPage(props);
     }
-    module2.exports = { PreferenceView, dataPage, configPage, configBody, ConfigView, DataView: HostDataView, hostApi };
+    module2.exports = { PreferenceView, dataPage, configPage, configBody, configRows, ConfigView, DataView: HostDataView, hostApi };
   }
 });
 
