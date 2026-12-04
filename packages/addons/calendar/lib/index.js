@@ -53,13 +53,9 @@ export function apply(ctx) {
       notes: ["只在本机保存，不参与云同步；备份包含日历与事件。", "提醒通过 message.send 发送，不新建通知通道。"],
     },
     exportData: () => ({ calendars: engine.listCalendars().items, events: engine.eventsBetween({ from: 0, to: Number.MAX_SAFE_INTEGER, limit: 500 }).items }),
-    importData: (payload) => {
-      const data = payload && typeof payload === "object" ? payload : {};
-      let imported = 0;
-      for (const e of Array.isArray(data.events) ? data.events : []) {
-        try { engine.createEvent(e); imported += 1; } catch { /* 跳过非法 */ }
-      }
-      return { imported };
+    importData: (payload, _ctx, options) => {
+      // 逐行 UPSERT：同一份备份重复导入不产生第二份日历/事件（策略由宿主传入）。
+      return engine.importBackup(payload, options && options.policy);
     },
     setup,
   }), "calendar-domain");

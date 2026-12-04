@@ -53,13 +53,9 @@ export function apply(ctx) {
       notes: ["只在本机保存，不参与云同步；备份包含联系人与分组。", "vCard 导入最多 500 条，导出默认最多 200 条。"],
     },
     exportData: () => ({ contacts: engine.list({ limit: 200 }).items, groups: engine.groups() }),
-    importData: (payload) => {
-      const data = payload && typeof payload === "object" ? payload : {};
-      let imported = 0;
-      for (const c of Array.isArray(data.contacts) ? data.contacts : []) {
-        try { engine.create(c); imported += 1; } catch { /* 跳过非法 */ }
-      }
-      return { imported };
+    importData: (payload, _ctx, options) => {
+      // 逐行 UPSERT：同一份备份重复导入不产生第二份联系人（策略由宿主传入）。
+      return engine.importBackup(payload, options && options.policy);
     },
     setup,
   }), "contacts-domain");

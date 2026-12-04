@@ -67,18 +67,14 @@ export function apply(ctx) {
       ],
     },
     exportData: () => ({ records: engine.dump() }),
-    importData: (payload) => {
+    importData: (payload, _ctx, options) => {
       let data = payload;
       if (typeof data === "string") {
         try { data = JSON.parse(data); } catch { data = {}; }
       }
       const records = data && Array.isArray(data.records) ? data.records : [];
-      let imported = 0;
-      let failed = 0;
-      for (const item of records) {
-        try { engine.create({ ...item, incomePeriod: item.incomePeriod ?? null }); imported += 1; } catch { failed += 1; }
-      }
-      return { imported, failed };
+      // 逐行 UPSERT：同一份备份导入两次不应再长出重复行（importRecords 内部按 policy 处理）。
+      return engine.importRecords(records, options && options.policy);
     },
     setup,
   }), "salary-domain");

@@ -182,5 +182,78 @@ export function createContacts({ db, host, log = () => {} }) {
     return { vcf: lines.join("\r\n"), count: rows.length };
   }
 
-  return { list, one, create, update, remove, groups, createGroup, deleteGroup, stats, search, importVcf, exportVcf, parseVcf };
+  // 备份导入：分组与联系人都按 id（或同名/同姓名+单位）UPSERT，三档策略与备份规格一致。
+  // 同一份备份导入两次不应该再长出第二份联系人。
+  const IMPORT_POLICIES = ["newest", "skip", "overwrite"];
+  function importStamp(row) {
+    return {
+      created: Number(row && row.createdAt) > 0 ? Number(row.createdAt) : now(),
+      updated: Number(row && row.updatedAt) > 0 ? Number(row.updatedAt) : now(),
+      rev: Number(row && row.rev) > 0 ? Number(row.rev) : 1,
+    };
+  }
+  function importBackup(payload, policy) {
+    const mode = IMPORT_POLICIES.includes(policy) ? policy : "newest";
+    const report = { ok: true, imported: 0, skipped: 0, failed: 0, policy: mode };
+    // 宿主把模块 JSON 原文交给域，域自己解析。
+    let raw = payload;
+    if (typeof raw === "string") {
+      try { raw = JSON.parse(raw); } catch { raw = {}; }
+    }
+    const data = plain(raw) ? raw : {};
+    // 分组先落库，联系人才能挂上去；备份里的分组 id 与本地可能不同源，按名字兜底。
+    for (const g of Array.isArray(data.groups) ? data.groups : []) {
+      try {
+        const name = str(g && g.name, 80);
+        if (!name) throw bad("分组名称不能为空");
+        const backupId = typeof (g && g.id) === "string" ? g.id.trim() : "";
+        let local = backupId ? db.prepare("SELECT * FROM contact_group WHERE id=?").get(backupId) : null;
+        if (!local) local = db.prepare("SELECT * FROM contact_group WHERE deleted_at IS NULL AND name=? ORDER BY created_at LIMIT 1").get(name);
+        if (local && local.deleted_at !== null && local.deleted_at !== undefined) { report.skipped += 1; continue; }
+        const stamp = importStamp(g);
+        if (local && (mode === "skip" || (mode === "newest" && Number(local.updated_at) >= stamp.updated))) { report.skipped += 1; continue; }
+        const id = local ? local.id : (backupId || newId("cg"));
+        db.prepare(`INSERT INTO contact_group (id,name,color,created_at,updated_at,rev) VALUES (?,?,?,?,?,?)
+          ON CONFLICT(id) DO UPDATE SET name=excluded.name,color=excluded.color,created_at=excluded.created_at,updated_at=excluded.updated_at,rev=excluded.rev,deleted_at=NULL`)
+          .run(id, name, str(g.color, 20), stamp.created, stamp.updated, stamp.rev);
+        report.imported += 1;
+      } catch { report.failed += 1; }
+    }
+    const groupByName = new Map(db.prepare("SELECT id,name FROM contact_group WHERE deleted_at IS NULL").all().map((r) => [r.name, r.id]));
+    for (const c of Array.isArray(data.contacts) ? data.contacts : []) {
+      try {
+        const source = plain(c) ? c : {};
+        const name = str(source.name, 120);
+        if (!name) throw bad("联系人姓名不能为空");
+        const backupId = typeof source.id === "string" ? source.id.trim() : "";
+        let local = backupId ? db.prepare("SELECT * FROM contact WHERE id=?").get(backupId) : null;
+        if (!local) local = db.prepare("SELECT * FROM contact WHERE deleted_at IS NULL AND name=? AND org=? ORDER BY created_at LIMIT 1").get(name, str(source.org, 120));
+        if (local && local.deleted_at !== null && local.deleted_at !== undefined) { report.skipped += 1; continue; }
+        const stamp = importStamp(source);
+        if (local && (mode === "skip" || (mode === "newest" && Number(local.updated_at) >= stamp.updated))) { report.skipped += 1; continue; }
+        const id = local ? local.id : (backupId || newId("ct"));
+        const groupIds = (Array.isArray(source.groups) ? source.groups : []).map((g) => {
+          if (plain(g)) return groupByName.get(String(g.name || "")) || "";
+          const key = String(g || "");
+          if (!key) return "";
+          const known = db.prepare("SELECT id,name FROM contact_group WHERE id=? AND deleted_at IS NULL").get(key);
+          return known ? known.id : (groupByName.get(key) || "");
+        }).filter(Boolean);
+        db.exec("BEGIN");
+        try {
+          db.prepare(`INSERT INTO contact(id,name,org,title,note,birthday,created_at,updated_at,rev) VALUES(?,?,?,?,?,?,?,?,?)
+            ON CONFLICT(id) DO UPDATE SET name=excluded.name,org=excluded.org,title=excluded.title,note=excluded.note,birthday=excluded.birthday,created_at=excluded.created_at,updated_at=excluded.updated_at,rev=excluded.rev,deleted_at=NULL`)
+            .run(id, name, str(source.org, 120), str(source.title, 120), str(source.note, 4000), str(source.birthday, 10), stamp.created, stamp.updated, stamp.rev);
+          writeFields(id, parseFields(source.fields));
+          writeGroups(id, groupIds);
+          db.exec("COMMIT");
+        } catch (e) { db.exec("ROLLBACK"); throw e; }
+        report.imported += 1;
+      } catch { report.failed += 1; }
+    }
+    report.ok = report.failed === 0;
+    return report;
+  }
+
+  return { list, one, create, update, remove, groups, createGroup, deleteGroup, stats, search, importVcf, exportVcf, parseVcf, importBackup };
 }

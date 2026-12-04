@@ -116,21 +116,33 @@ export function apply(ctx) {
       mailboxes: engine.mailboxes().items,
       messages: engine.messages({ limit: 200 }).items,
     }),
-    importData: (payload) => {
+    importData: (payload, _ctx, options) => {
       const d = payload && typeof payload === "object" ? payload : {};
-      let imported = 0;
+      const policy = ["newest", "skip", "overwrite"].includes(options && options.policy) ? options.policy : "newest";
+      const report = { ok: true, imported: 0, skipped: 0, failed: 0, policy };
+      const localAccounts = engine.listAccounts().items;
       for (const a of Array.isArray(d.accounts) ? d.accounts : []) {
-        // 已存在的账户按旧行为直接跳过：导入是补齐，不该因为重复而报失败。
+        // 账户按邮箱地址判重：同一份备份导入两次不应再建第二个账户。
         try {
+          const email = String((a && a.email) || "").trim().toLowerCase();
+          const local = email ? localAccounts.find((row) => String(row.email || "").trim().toLowerCase() === email) : null;
+          if (local) {
+            const newer = Number(a.updatedAt) > Number(local.updatedAt);
+            if (policy === "skip" || (policy === "newest" && !newer)) { report.skipped += 1; continue; }
+            engine.updateAccount({ ...a, id: local.id });
+            report.imported += 1;
+            continue;
+          }
           engine.createAccount(a);
-          imported += 1;
+          report.imported += 1;
         } catch {
-          /* 跳过 */
+          report.failed += 1;
         }
       }
       // 旧备份里的 configSchemes 不再落本插件：方案已归宿主 host_config_scheme，
       // 由宿主自己的备份清单搬运，这里忽略即可。
-      return { imported };
+      report.ok = report.failed === 0;
+      return report;
     },
     setup,
   }), "mail-domain");

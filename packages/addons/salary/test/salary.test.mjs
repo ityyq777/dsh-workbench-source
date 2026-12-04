@@ -300,3 +300,57 @@ test("年度与季度聚合跟随归月口径：到账月与所属月分别归�
   assert.equal(arrival.distribution.reduce((n, d) => n + d.count, 0), 2);
   assert.equal(income.distribution.reduce((n, d) => n + d.count, 0), 1);
 });
+
+test("备份导入幂等：同一份备份导入两次不新增行", () => {
+  const sal = fresh();
+  sal.create({ payDate: "2026-09-15", grossPay: 9000, netPay: 7600, note: "9月" });
+  sal.create({ payDate: "2026-10-15", grossPay: 9100, netPay: 7700, note: "10月" });
+  const backup = sal.dump();
+  assert.equal(backup.length, 2);
+
+  const first = sal.importRecords(backup, "newest");
+  assert.deepEqual({ imported: first.imported, skipped: first.skipped, failed: first.failed }, { imported: 0, skipped: 2, failed: 0 });
+  assert.equal(sal.dump().length, 2);
+
+  // 备份行去掉 id（不同源的老备份）也应靠自然键命中，而不是再插一份。
+  const noIds = backup.map(({ id, ...rest }) => rest);
+  const second = sal.importRecords(noIds, "overwrite");
+  assert.equal(second.imported, 2);
+  assert.equal(sal.dump().length, 2);
+  const third = sal.importRecords(noIds, "skip");
+  assert.equal(third.skipped, 2);
+  assert.equal(sal.dump().length, 2);
+});
+
+test("备份导入三档策略：skip 保留本地、overwrite 无条件覆盖、newest 只认更新的备份行", () => {
+  const sal = fresh();
+  const { item } = sal.create({ payDate: "2026-11-15", grossPay: 8000, netPay: 6800, note: "本地原值" });
+  const backupNew = { ...item, note: "备份新值", updatedAt: item.updatedAt + 5000 };
+  const backupOld = { ...item, note: "备份旧值", updatedAt: item.updatedAt - 5000 };
+
+  // skip：本地更新，备份行即使是新的也不覆盖。
+  assert.equal(sal.importRecords([backupNew], "skip").skipped, 1);
+  assert.equal(sal.get({ id: item.id }).item.note, "本地原值");
+
+  // newest：备份更旧 → 跳过；备份更新 → 覆盖。
+  assert.equal(sal.importRecords([backupOld], "newest").skipped, 1);
+  assert.equal(sal.get({ id: item.id }).item.note, "本地原值");
+  assert.equal(sal.importRecords([backupNew], "newest").imported, 1);
+  assert.equal(sal.get({ id: item.id }).item.note, "备份新值");
+
+  // overwrite：备份更旧也照样覆盖。
+  assert.equal(sal.importRecords([backupOld], "overwrite").imported, 1);
+  assert.equal(sal.get({ id: item.id }).item.note, "备份旧值");
+  // 未识别的策略名回落 newest。
+  assert.equal(sal.importRecords([], "bogus").policy, "newest");
+});
+
+test("备份导入不复活软删除的行", () => {
+  const sal = fresh();
+  const { item } = sal.create({ payDate: "2026-12-15", grossPay: 8100, netPay: 6900 });
+  const backup = sal.dump();
+  sal.remove({ id: item.id });
+  const report = sal.importRecords(backup, "overwrite");
+  assert.equal(report.skipped, 1);
+  assert.equal(sal.list({}).total, 0);
+});
