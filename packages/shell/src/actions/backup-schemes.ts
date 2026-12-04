@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { HOST_META_DOMAIN, metaGet, metaSet } from "@wb/core";
+import { DEFAULT_INTERVAL_MINUTES, MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES, normalizeIntervalMinutes } from "../infra/sync-schedule.js";
 
 /** 方案正文与激活指针同存一项本机元数据，写入方在事务内完成读改写。 */
 const KEY = "wb.localBackupSchemes";
@@ -11,15 +12,36 @@ export const preferenceItems = [
   { id: "backup.exportFormat", type: "select", group: "数据备份", label: "默认导出格式", description: "打开备份页时使用的导出格式。", default: "zip", options: formats },
   { id: "backup.moduleIds", type: "modules", group: "数据备份", label: "默认备份模块", description: "未指定时选中全部可导出的模块，空列表表示不预选模块。", default: null },
   { id: "cloud.conflictLimit", type: "number", group: "云端", label: "冲突列表条数", description: "云端同步页显示的最近冲突记录上限。", default: 20, min: 1, max: 100, step: 1 },
+  // 同步调度三项：控制后台自动同步的时机与频率，只落本机方案，不参与云同步。
+  { id: "cloud.syncOnStartup", type: "boolean", group: "云端", label: "启动后补同步", description: "宿主就绪且已连接云端时，启动后再补跑一轮同步；未登录或「仅本机」时跳过。", default: true },
+  { id: "cloud.syncLoopEnabled", type: "boolean", group: "云端", label: "循环同步", description: "关闭后不再按间隔自动同步，只保留登录后首轮、启动补同步与手动同步。", default: true },
+  { id: "cloud.syncIntervalMinutes", type: "number", group: "云端", label: "循环间隔（分钟）", description: "循环同步的间隔，" + MIN_INTERVAL_MINUTES + "–" + MAX_INTERVAL_MINUTES + " 分钟。保存后按新间隔重新计时，不会立刻补跑一轮。", default: DEFAULT_INTERVAL_MINUTES, min: MIN_INTERVAL_MINUTES, max: MAX_INTERVAL_MINUTES, step: 1 },
 ];
+/** 这三项要驱动后台定时器，页面保存偏好后宿主得立刻按新值重排。 */
+export const syncPreferenceIds = ["cloud.syncOnStartup", "cloud.syncLoopEnabled", "cloud.syncIntervalMinutes"];
 export function preferenceValue(id: string, raw: unknown): unknown {
   if (id === "backup.exportFormat" && typeof raw === "string" && formats.includes(raw)) return raw;
   if (id === "cloud.conflictLimit" && typeof raw === "number" && Number.isInteger(raw) && raw >= 1 && raw <= 100) return raw;
+  if (id === "cloud.syncOnStartup" || id === "cloud.syncLoopEnabled") {
+    const value = booleanValue(raw);
+    if (value !== null) return value;
+  }
+  if (id === "cloud.syncIntervalMinutes") {
+    const value = typeof raw === "number" ? raw : Number(raw);
+    if (Number.isInteger(value) && value >= MIN_INTERVAL_MINUTES && value <= MAX_INTERVAL_MINUTES) return value;
+  }
   if (id === "backup.moduleIds") {
     if (raw === null) return null;
     if (Array.isArray(raw) && raw.length <= 256 && raw.every(v => typeof v === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(v))) return [...new Set(raw)];
   }
   throw new Error("无效的宿主偏好值：" + id);
+}
+/** 开关偏好既接受布尔，也接受界面/agent 常见的文本写法，非法返回 null 交给调用方报错。 */
+function booleanValue(raw: unknown): boolean | null {
+  if (typeof raw === "boolean") return raw;
+  if (raw === 1 || raw === "1" || raw === "true") return true;
+  if (raw === 0 || raw === "0" || raw === "false") return false;
+  return null;
 }
 export function loadStore(db: any): Store {
   const raw = metaGet(db, HOST_META_DOMAIN, KEY);
@@ -29,6 +51,18 @@ export function saveStore(db: any, store: Store) {
   metaSet(db, HOST_META_DOMAIN, KEY, JSON.stringify(store));
 }
 export function activeScheme(store: Store) { return store.schemes.find(s => s.id === store.activeId); }
+/**
+ * 主进程读同步调度配置：默认值叠加当前方案覆盖项。
+ * 脏数据（手改 meta、旧版本残留）一律回落默认值，避免非法间隔让定时器永不触发。
+ */
+export function cloudSyncSchedule(db: any): { onStartup: boolean; loopEnabled: boolean; intervalMinutes: number } {
+  const overrides = activeScheme(loadStore(db))?.overrides ?? {};
+  return {
+    onStartup: booleanValue(overrides["cloud.syncOnStartup"]) ?? true,
+    loopEnabled: booleanValue(overrides["cloud.syncLoopEnabled"]) ?? true,
+    intervalMinutes: normalizeIntervalMinutes(overrides["cloud.syncIntervalMinutes"] ?? DEFAULT_INTERVAL_MINUTES),
+  };
+}
 function add(store: Store, name: string, overrides: Values) {
   const scheme = { id: randomUUID(), name, overrides: { ...overrides } };
   store.schemes.push(scheme);

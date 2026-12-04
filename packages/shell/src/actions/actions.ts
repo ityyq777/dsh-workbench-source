@@ -23,6 +23,7 @@ export function createActions({
   builtinAutomations,
   queueRef, sessionRoles,
   pluginCtx,
+  onHostPreferencesChanged,
 }: any) {
   /** 宿主内置的元 action 归属域（不参与备份，也不是业务插件）。 */
   const META_DOMAIN = "wb-shell";
@@ -561,7 +562,7 @@ function schemaSnapshot(domain?: string) {
     },
   });
   // 宿主自己的「数据」「配置」两个视图：与业务域同构，但挂在 wb-shell 元 action 下。
-  for (const [name, def] of createHostDataActions(db, { domains })) META_ACTIONS.set(name, def);
+  for (const [name, def] of createHostDataActions(db, { domains, onPreferencesChanged: onHostPreferencesChanged })) META_ACTIONS.set(name, def);
   // 本机 meta 记忆层：唯一的外部读写入口（读给 ui+agent，写只给 ui）。
   for (const [name, def] of createHostMetaActions(db)) META_ACTIONS.set(name, def);
   // 宿主「插件」页：按插件自己声明的 npm 更新来源查版本、装版本（服务缺失时降级为命令）。

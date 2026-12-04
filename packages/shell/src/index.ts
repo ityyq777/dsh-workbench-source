@@ -41,6 +41,8 @@ import { createHostConfigActions } from "./config/host-config-actions.js";
 import { createHostReady } from "./infra/host-ready.js";
 import { createAgentRun } from "./actions/agent-run.js";
 import { installNetwork } from "./infra/network.js";
+import { createSyncScheduler, type SyncScheduleStatus } from "./infra/sync-schedule.js";
+import { cloudSyncSchedule } from "./actions/backup-schemes.js";
 import { clearDatabase, clearHostFiles } from "./infra/data-clear.js";
 import { createSearch } from "./infra/search.js";
 import { FALLBACK_CATEGORY_ID, resolveCategory } from "./infra/categories.js";
@@ -258,6 +260,11 @@ export function apply(ctx: any): void {
     automation,
   );
 
+  // 同步调度器在 installNetwork 之后才建，这里先留可替换的接线点：
+  // 配置保存、登录登出、云端切换、宿主就绪都通过它们触发重排或补同步。
+  let reconfigureSyncSchedule: () => void = () => {};
+  let hostReadyScheduleHook: (() => void) | null = null;
+
   // 统一配置中心：各业务域只声明 schema，方案与覆盖项由宿主集中存 host_config_scheme。
   // 必须先于 createActions 建好，wb.configCenter* 这组元 action 要把它一起带进分发表。
   const configCenter = createConfigCenter({ db: state.db, log });
@@ -278,6 +285,7 @@ export function apply(ctx: any): void {
       ...createHostConfigActions(configCenter).entries(),
     ],
     builtinAutomations: (domainId: string) => automation.builtinCount(domainId),
+    onHostPreferencesChanged: () => reconfigureSyncSchedule(),
     // 插件更新要读 DSH 的 pluginManager 服务，只能从插件上下文里取；这里只传取值回调。
     pluginCtx: () => ctx,
     queueRef,
@@ -337,6 +345,12 @@ export function apply(ctx: any): void {
     version: SHELL_VERSION,
     publish: (payload) => {
       eventQueue.push(HOST_READY_TYPE, payload, "host", HOST_EVENT_DECLS);
+      // 就绪后再补一轮同步：只在这里触发一次，调度器内部做幂等。
+      try {
+        hostReadyScheduleHook?.();
+      } catch (error) {
+        log("启动补同步触发失败", error);
+      }
     },
     quietMs: envMs("WB_HOST_READY_QUIET_MS", 1500),
     fallbackMs: envMs("WB_HOST_READY_FALLBACK_MS", 8000),
@@ -686,6 +700,7 @@ export function apply(ctx: any): void {
       log("重载云端配置后清空同步进度失败", e);
     }
     emit("account-changed", { logged_in: Boolean(state.creds), mode: next.mode });
+    reconfigureSyncSchedule();
     log("已重新载入磁盘上的云端配置", next.mode);
     return true;
   }
@@ -707,6 +722,7 @@ export function apply(ctx: any): void {
       }
     }
     emit("account-changed", { logged_in: Boolean(state.creds), mode: next.mode });
+    reconfigureSyncSchedule();
     if (changed && state.creds && runSyncHolder) {
       void runSyncHolder().catch((e) => log("切换云端后首轮同步失败", e));
     }
@@ -728,27 +744,32 @@ export function apply(ctx: any): void {
     emit("account-changed", { logged_in: false, mode: next.mode });
     emit("domains-changed", listDomains());
     emit("data-cleared", { tables: result.tables, rows: result.rows });
+    reconfigureSyncSchedule();
     log("已清空本机数据", result.tables + " 张表 / " + result.rows + " 行", files.join(",") || "无状态文件");
     return { ...result, files, cloud: publicCloudConfig(next) };
   }
 
-  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter)] });
+  const syncScheduleStatus: { get: () => SyncScheduleStatus | null } = { get: () => null };
+  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter)], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule() });
   runSyncHolder = runSync;
   installTool(ctx);
 
-  // ── 后台同步循环：30s 周期；登录后立即一轮；离线静默 ──
-  let timer: ReturnType<typeof setInterval> | undefined;
-  const startLoop = () => {
-    if (timer) clearInterval(timer);
-    timer = setInterval(() => {
-      if (!state.creds) return;
-      void runSync().catch((e) => log("后台同步失败", String((e && (e as Error).message) || e)));
-    }, 30_000);
-  };
-  startLoop();
+  // ── 同步调度：启动补同步 + 可开关的循环同步 + 可调间隔（配置见「云端」偏好） ──
+  // 间隔与开关都来自本机配置方案；配置一改就重建定时器，不需要重启宿主。
+  const scheduler = createSyncScheduler({
+    readConfig: () => cloudSyncSchedule(state.db),
+    canSync: () => Boolean(state.creds),
+    run: () => runSync(),
+    onChange: (status) => emit("sync-status", status),
+    log: (message: string, detail?: unknown) => log(message, detail),
+  });
+  syncScheduleStatus.get = () => scheduler.status();
+  reconfigureSyncSchedule = () => scheduler.reconfigure();
+  hostReadyScheduleHook = () => scheduler.onHostReady();
+  scheduler.start();
   ctx.effect?.(
     () => () => {
-      if (timer) clearInterval(timer);
+      scheduler.stop();
       for (const rec of domains.values()) {
         try {
           rec.dispose?.();

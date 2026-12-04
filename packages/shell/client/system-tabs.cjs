@@ -219,6 +219,22 @@ function AccountTab(props) {
         jsx.jsxs("span", { children: [t("sync_last"), ": ", jsx.jsx("b", { children: syncStatus.last_sync_at ? new Date(syncStatus.last_sync_at).toLocaleString() : t("sync_never") })] }),
         jsx.jsxs("span", { children: [t("sync_conflicts"), ": ", jsx.jsx("b", { children: syncStatus.conflicts || 0 })] }),
         failed.length ? jsx.jsxs("span", { children: [t("sync_failed_tables"), ": ", jsx.jsx("b", { children: failed.join(", ") })] }) : null,
+        syncStatus.schedule ? (function () {
+          var sc = syncStatus.schedule;
+          var skipText = {
+            sync_busy: t("sync_skip_busy"),
+            not_logged_in: t("sync_skip_not_logged_in"),
+            loop_disabled: t("sync_skip_loop_disabled"),
+            startup_no_creds: t("sync_skip_startup_no_creds"),
+            startup_disabled: t("sync_skip_startup_disabled"),
+          }[sc.skipped_reason];
+          return jsx.jsxs("span", { children: [
+            t("sync_next"), ": ",
+            jsx.jsx("b", { children: sc.enabled && sc.next_run_at ? new Date(sc.next_run_at).toLocaleTimeString() : t("sync_paused") }),
+            " · " + fill(t("sync_every_minutes"), { n: sc.interval_minutes || 1 }),
+            skipText ? " · " + skipText : null,
+          ] });
+        })() : null,
         syncStatus.clock_offset ? jsx.jsxs("span", { children: [t("sync_clock"), ": ", jsx.jsx("b", { children: syncStatus.clock_offset + "ms" })] }) : null,
       ] }) : null,
     ] }),

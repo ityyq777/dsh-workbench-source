@@ -8,7 +8,7 @@ import type { Subscriber } from "../types/host-types.js";
 import { publicCategories } from "./categories.js";
 import { normalizeUrl } from "./cloud-config.js";
 import { CLEAR_CONFIRM } from "./data-clear.js";
-export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains }: any) {
+export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged }: any) {
   /** 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。 */
   async function cloudFetch(path: string, init?: RequestInit & { json?: unknown }, retry = true): Promise<any> {
     const headers: Record<string, string> = {
@@ -458,6 +458,8 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                   running: syncBusy,
                   progress: syncProgress,
                   cloud,
+                  // 自动同步的排期：页面据此显示「下次同步」或「已暂停」。
+                  schedule: getSyncSchedule ? getSyncSchedule() : null,
                 });
               }
               if (p === "/sync/conflicts" && m === "GET") {
@@ -616,6 +618,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                   saveCreds(state.creds);
                   cloudHealthCache = null;
                   emit("account-changed", { logged_in: true });
+                  onCredsChanged?.();
                   void runSync().catch((e) => log("登录后首轮同步失败", e));
                 }
                 return send(r.ok ? 200 : 401, r);
@@ -628,6 +631,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                 saveCreds(null);
                 cloudHealthCache = null;
                 emit("account-changed", { logged_in: false });
+                onCredsChanged?.();
                 return send(200, { ok: true });
               }
 

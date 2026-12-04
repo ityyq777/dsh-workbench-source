@@ -9,10 +9,11 @@
  * 配置页仍然只读写宿主本机 meta，与业务插件无关。
  */
 import { setAuditMeta } from "../../infra/audit.js";
+import { MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES } from "../../infra/sync-schedule.js";
 import { HOST_META_DOMAIN, metaDelete, metaGet } from "@wb/core";
 import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, safeIdent, PLATFORM_TABLES } from "../data-catalog.js";
 
-import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, writableScheme } from "../backup-schemes.js";
+import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, syncPreferenceIds, writableScheme } from "../backup-schemes.js";
 
 const DOMAIN = "wb";
 const PAGE_SIZES = [10, 25, 50, 100, 200];
@@ -421,12 +422,27 @@ function resetValues(db: any, ids: unknown): any {
 /** 数据页要用到的宿主上下文：已注册域表（声明 + 可选发现 + 属主 dataQuery 都从它取）。 */
 export interface HostDataContext {
   domains: Map<string, any>;
+  /** 本机偏好保存/重置后的回调：同步调度器靠它立刻按新配置重排定时器。 */
+  onPreferencesChanged?: () => void;
 }
 
 /** 把宿主的数据/配置 action 并进元 action 表（wb-shell 域，不进备份）。 */
 export function createHostDataActions(db: any, ctx: HostDataContext = { domains: new Map() }): Map<string, any> {
+  // 方案切换/删除同样会改变生效的同步偏好，统一在写完之后通知一次重排。
+  const schemes = schemeActions(db, () => configState(db));
+  for (const [name, def] of schemes) {
+    const execute = def.execute;
+    schemes.set(name, {
+      ...def,
+      execute: (args: any) => {
+        const result = execute(args);
+        ctx.onPreferencesChanged?.();
+        return result;
+      },
+    });
+  }
   return new Map<string, any>([
-    ...schemeActions(db, () => configState(db)),
+    ...schemes,
     [
       "wb.dataTables",
       {
@@ -490,6 +506,9 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
                 "backup.exportFormat": { type: "string", enum: ["zip", "json", "csv", "txt"] },
                 "backup.moduleIds": { type: ["array", "null"], maxItems: 256, items: { type: "string", pattern: "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$" }, description: "null 动态全选，空数组不预选" },
                 "cloud.conflictLimit": { type: "integer", minimum: 1, maximum: 100 },
+                "cloud.syncOnStartup": { type: "boolean", description: "启动就绪后补跑一轮同步" },
+                "cloud.syncLoopEnabled": { type: "boolean", description: "是否按间隔循环同步" },
+                "cloud.syncIntervalMinutes": { type: "integer", minimum: MIN_INTERVAL_MINUTES, maximum: MAX_INTERVAL_MINUTES, description: "循环同步间隔（分钟）" },
               },
               additionalProperties: false,
             },
@@ -497,7 +516,11 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
           required: ["values"],
         },
         examples: [{ values: { "audit.retentionDays": 90 } }],
-        execute: (args: any) => writeValues(db, args && args.values),
+        execute: (args: any) => {
+          const result = writeValues(db, args && args.values);
+          if (result.changed.some((item: any) => syncPreferenceIds.includes(item.id))) ctx.onPreferencesChanged?.();
+          return result;
+        },
         render: (r: any) => "已保存宿主配置：" + r.changed.map((c: any) => c.id + "=" + JSON.stringify(c.value)).join("、"),
       },
     ],
@@ -509,7 +532,11 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
           type: "object",
           properties: { ids: { type: "array", items: { type: "string" }, description: "要重置的配置 id" } },
         },
-        execute: (args: any) => resetValues(db, args && args.ids),
+        execute: (args: any) => {
+          const result = resetValues(db, args && args.ids);
+          if (result.reset.some((id: string) => syncPreferenceIds.includes(id))) ctx.onPreferencesChanged?.();
+          return result;
+        },
         render: (r: any) => "已恢复默认：" + r.reset.join("、"),
       },
     ],

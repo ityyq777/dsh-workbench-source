@@ -974,6 +974,14 @@ var require_locale2 = __commonJS({
         sync_last: "\u4E0A\u6B21\u540C\u6B65",
         sync_never: "\u5C1A\u672A\u540C\u6B65",
         sync_conflicts: "\u51B2\u7A81",
+        sync_next: "\u4E0B\u6B21\u540C\u6B65",
+        sync_paused: "\u5DF2\u6682\u505C",
+        sync_every_minutes: "\u6BCF {n} \u5206\u949F",
+        sync_skip_busy: "\u4E0A\u4E00\u8F6E\u8FD8\u5728\u8FDB\u884C",
+        sync_skip_not_logged_in: "\u672A\u767B\u5F55\u4E91\u7AEF",
+        sync_skip_loop_disabled: "\u5FAA\u73AF\u540C\u6B65\u5DF2\u5173\u95ED",
+        sync_skip_startup_no_creds: "\u542F\u52A8\u65F6\u6CA1\u6709\u53EF\u7528\u4E91\u7AEF\u8FDE\u63A5",
+        sync_skip_startup_disabled: "\u672A\u5F00\u542F\u542F\u52A8\u8865\u540C\u6B65",
         sync_failed_tables: "\u5931\u8D25\u7684\u8868",
         sync_clock: "\u65F6\u949F\u504F\u79FB",
         sync_no_conflicts: "\u6CA1\u6709\u5F85\u5904\u7406\u7684\u51B2\u7A81",
@@ -1417,6 +1425,14 @@ var require_locale2 = __commonJS({
         sync_last: "Last sync",
         sync_never: "Never synced",
         sync_conflicts: "Conflicts",
+        sync_next: "Next sync",
+        sync_paused: "Paused",
+        sync_every_minutes: "every {n} min",
+        sync_skip_busy: "previous round still running",
+        sync_skip_not_logged_in: "not signed in",
+        sync_skip_loop_disabled: "loop sync is off",
+        sync_skip_startup_no_creds: "no cloud connection at startup",
+        sync_skip_startup_disabled: "startup sync is off",
         sync_failed_tables: "Failed tables",
         sync_clock: "Clock offset",
         sync_no_conflicts: "No pending conflicts",
@@ -13591,6 +13607,23 @@ var require_system_tabs = __commonJS({
               jsx2.jsxs("span", { children: [t("sync_last"), ": ", jsx2.jsx("b", { children: syncStatus.last_sync_at ? new Date(syncStatus.last_sync_at).toLocaleString() : t("sync_never") })] }),
               jsx2.jsxs("span", { children: [t("sync_conflicts"), ": ", jsx2.jsx("b", { children: syncStatus.conflicts || 0 })] }),
               failed.length ? jsx2.jsxs("span", { children: [t("sync_failed_tables"), ": ", jsx2.jsx("b", { children: failed.join(", ") })] }) : null,
+              syncStatus.schedule ? (function() {
+                var sc = syncStatus.schedule;
+                var skipText = {
+                  sync_busy: t("sync_skip_busy"),
+                  not_logged_in: t("sync_skip_not_logged_in"),
+                  loop_disabled: t("sync_skip_loop_disabled"),
+                  startup_no_creds: t("sync_skip_startup_no_creds"),
+                  startup_disabled: t("sync_skip_startup_disabled")
+                }[sc.skipped_reason];
+                return jsx2.jsxs("span", { children: [
+                  t("sync_next"),
+                  ": ",
+                  jsx2.jsx("b", { children: sc.enabled && sc.next_run_at ? new Date(sc.next_run_at).toLocaleTimeString() : t("sync_paused") }),
+                  " \xB7 " + fill(t("sync_every_minutes"), { n: sc.interval_minutes || 1 }),
+                  skipText ? " \xB7 " + skipText : null
+                ] });
+              })() : null,
               syncStatus.clock_offset ? jsx2.jsxs("span", { children: [t("sync_clock"), ": ", jsx2.jsx("b", { children: syncStatus.clock_offset + "ms" })] }) : null
             ] }) : null
           ] }),
