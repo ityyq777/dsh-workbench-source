@@ -172,12 +172,13 @@ module.exports = function CloudSettings(props) {
           jsx.jsx("span", { className: "wb-hint", children: t("cloud_sync_section_hint") }),
         ] }),
         // 仅本机没有云端可同步：整段策略不展示，只留一句解释，避免一排灰控件。
-        modeSaved === "none" ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : jsx.jsxs("div", { children: [
+        // 判定跟着「当前选中的类型」走，切到仅本机立刻收起；各配置项自身也声明了 cloud.mode 条件。
+        mode === "none" ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : jsx.jsxs("div", { children: [
           schedule ? jsx.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " · " + skipText() : ""].join("") }) : null,
           dirty ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
           props.preferenceRows({
             onSave: savePreference,
-            context: { "cloud.mode": modeSaved },
+            context: { "cloud.mode": mode },
           }),
         ] }),
       ] }) : null,

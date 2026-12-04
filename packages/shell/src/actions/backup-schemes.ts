@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { HOST_META_DOMAIN, metaGet, metaSet } from "@wb/core";
-import type { DomainConfigItemDecl } from "@wb/sdk";
+import type { DomainConfigCondition, DomainConfigItemDecl } from "@wb/sdk";
 import { validateConfigConditions } from "../config/config-condition.js";
 import { DEFAULT_INTERVAL_MINUTES, MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES, normalizeIntervalMinutes } from "../infra/sync-schedule.js";
 
@@ -10,16 +10,19 @@ type Values = Record<string, unknown>;
 type Scheme = { id: string; name: string; overrides: Values };
 type Store = { activeId: string | null; schemes: Scheme[] };
 const formats = ["zip", "json", "csv", "txt"];
+/** 云端类型不是「仅本机」时才需要这些项；上下文值由云端卡按当前选中的类型提供。 */
+const CLOUD_ONLY: DomainConfigCondition = { dependent_config_key: "cloud.mode", condition_value: ["private", "shared"] };
 export const preferenceItems = [
   { id: "backup.exportFormat", type: "select", group: "数据备份", label: "默认导出格式", description: "打开备份页时使用的导出格式。", default: "zip", options: formats },
   { id: "backup.moduleIds", type: "modules", group: "数据备份", label: "默认备份模块", description: "未指定时选中全部可导出的模块，空列表表示不预选模块。", default: null },
-  { id: "cloud.conflictLimit", type: "number", group: "云端", label: "冲突列表条数", description: "云端同步页显示的最近冲突记录上限。", default: 20, min: 1, max: 100, step: 1 },
+  // 云端相关项统一按「当前云端类型」声明：仅本机时整组不渲染（条件由宿主判定，组件不再手写分支）。
+  { id: "cloud.conflictLimit", type: "number", group: "云端", label: "冲突列表条数", description: "云端同步页显示的最近冲突记录上限。", default: 20, min: 1, max: 100, step: 1, condition: CLOUD_ONLY },
   // 同步调度三项：控制后台自动同步的时机与频率，只落本机方案，不参与云同步。
   // 两个开关默认关闭：升级后行为不变（仍是登录首轮 + 手动），需要自动同步的用户自己打开。
-  { id: "cloud.syncOnStartup", type: "boolean", group: "云端", label: "启动后补同步", description: "宿主就绪且已连接云端时，启动后再补跑一轮同步；未登录或「仅本机」时跳过。", default: false },
-  { id: "cloud.syncLoopEnabled", type: "boolean", group: "云端", label: "循环同步", description: "开启后按间隔自动同步；关闭时只保留登录后首轮、启动补同步与手动同步。", default: false },
+  { id: "cloud.syncOnStartup", type: "boolean", group: "云端", label: "启动后补同步", description: "宿主就绪且已连接云端时，启动后再补跑一轮同步；未登录或「仅本机」时跳过。", default: false, condition: CLOUD_ONLY },
+  { id: "cloud.syncLoopEnabled", type: "boolean", group: "云端", label: "循环同步", description: "开启后按间隔自动同步；关闭时只保留登录后首轮、启动补同步与手动同步。", default: false, condition: CLOUD_ONLY },
   // 循环关闭时改间隔没有意义：条件不满足就整行不渲染（已存值保留）。
-  { id: "cloud.syncIntervalMinutes", type: "number", group: "云端", label: "循环间隔（分钟）", description: "循环同步的间隔，" + MIN_INTERVAL_MINUTES + "–" + MAX_INTERVAL_MINUTES + " 分钟。保存后按新间隔重新计时，不会立刻补跑一轮。", default: DEFAULT_INTERVAL_MINUTES, min: MIN_INTERVAL_MINUTES, max: MAX_INTERVAL_MINUTES, step: 1, condition: { dependent_config_key: "cloud.syncLoopEnabled", condition_value: true } },
+  { id: "cloud.syncIntervalMinutes", type: "number", group: "云端", label: "循环间隔（分钟）", description: "循环同步的间隔，" + MIN_INTERVAL_MINUTES + "–" + MAX_INTERVAL_MINUTES + " 分钟。保存后按新间隔重新计时，不会立刻补跑一轮。", default: DEFAULT_INTERVAL_MINUTES, min: MIN_INTERVAL_MINUTES, max: MAX_INTERVAL_MINUTES, step: 1, condition: [{ dependent_config_key: "cloud.syncLoopEnabled", condition_value: true }, CLOUD_ONLY] },
 ];
 /** 偏好项的条件同样走统一校验：非法声明在宿主启动时就失败，而不是渲染时静默失效。 */
 validateConfigConditions("host-preferences", preferenceItems.map((item) => {

@@ -118,4 +118,18 @@ for (const [domain, spec] of Object.entries(MIGRATED)) {
   }
 }
 
-console.log("CONFIG CONDITION TEST PASS：声明校验（未知键/自依赖/成环/取值/上下文/列表成员）、客户端判定、5 个插件声明迁移");
+// ⑪ 宿主云端偏好：四项都声明「非仅本机」，间隔额外依赖循环开关（AND）。
+const hostPrefs = (await import(pathToFileURL(join(ROOT, "packages/shell/lib/actions/backup-schemes.js")).href)).preferenceItems;
+const cloudPrefs = hostPrefs.filter((item) => item.group === "云端");
+assert.equal(cloudPrefs.length, 4, "云端偏好应为 4 项，实际 " + cloudPrefs.length);
+for (const item of cloudPrefs) {
+  const list = Array.isArray(item.condition) ? item.condition : [item.condition];
+  const modeCond = list.find((c) => c && c.dependent_config_key === "cloud.mode");
+  assert.ok(modeCond, item.id + " 应声明 cloud.mode 条件");
+  assert.deepEqual(modeCond.condition_value, ["private", "shared"], item.id + " 的云端类型条件值不正确");
+}
+const intervalPref = cloudPrefs.find((item) => item.id === "cloud.syncIntervalMinutes");
+assert.ok(Array.isArray(intervalPref.condition), "间隔项应同时受循环开关与云端类型约束");
+assert.ok(intervalPref.condition.some((c) => c.dependent_config_key === "cloud.syncLoopEnabled"), "间隔项应保留循环开关条件");
+
+console.log("CONFIG CONDITION TEST PASS：声明校验（未知键/自依赖/成环/取值/上下文/列表成员）、客户端判定、5 个插件声明迁移、宿主云端偏好依赖");

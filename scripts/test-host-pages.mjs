@@ -304,6 +304,30 @@ for (const saved of [undefined, 'none', 'private', 'shared']) {
   if (!isNone) assert.equal(seen[0].context && seen[0].context['cloud.mode'], saved, '云端模式要作为上下文键传入');
 }
 
+// 切换类型要先于保存生效：已保存 private、草稿切到仅本机时，策略行必须立刻收起（不必等保存）。
+{
+  const mount = mountHooks();
+  const api = {
+    get: async (path) => path === '/cloud/config'
+      ? { ok: true, mode: 'private', private: { url: 'https://test.invalid', has_secret: true } }
+      : { ok: true, schedule: { enabled: true, interval_minutes: 5, next_run_at: Date.now() + 60000 } },
+    post: async () => ({ ok: true }),
+  };
+  const seen = [];
+  const render = () => mount.render(() => CloudSettings({
+    ...deps, api, React: mount.react,
+    preferenceRows: (options) => { seen.push(options || {}); return []; },
+  }));
+  render(); await Promise.resolve();
+  const loaded = render();
+  assert.equal(seen.length, 1, '已保存 private 时应渲染策略行');
+  assert.equal(seen[0].context['cloud.mode'], 'private');
+  elements(loaded, n => n.props?.children === 'cloud_mode_none')[0].onClick();
+  const switched = render();
+  assert.equal(seen.length, 1, '切到仅本机后不应再渲染策略行（草稿即生效）');
+  assert.equal(elements(switched, n => n.props?.children === 'cloud_sync_none_hint').length, 1, '切到仅本机后要给出说明');
+}
+
 for (const [mode, logged] of [['none', false], ['private', true], ['shared', false], ['shared', true]]) {
   const mount = mountHooks();
   const api = { get: async path => path === '/account' ? { ok: true, mode, logged_in: logged } : { ok: true }, post() { throw new Error('打开账号页不能发起写入'); } };
