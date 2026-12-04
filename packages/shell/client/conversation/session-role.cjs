@@ -253,9 +253,14 @@ function SessionRole({ sessionId: sid, t, ensureStream }) {
   }
 
   return h(React.Fragment, null,
+    // 触发器是「图标 + 文字」的胶囊：图标与弹层选项同源（插件角色 bot、自建角色 user），
+    // 未选或角色不可用时与退出项一致用 x-circle，视觉上也和输入区左侧带图标的权限胶囊对齐。
     h(Button, { className: "wb-role-trigger", "aria-haspopup": "dialog", "aria-expanded": open,
       title: t("role_title"), onClick: () => { setOpen(true); refresh(); } },
-      state ? label : t("role_title")),
+      h("span", { className: "wb-role-trigger-icon", "aria-hidden": "true" },
+        h(Icon, { name: selected ? glyphOf(selected) : "x-circle", size: 14 })),
+      // 省略号只截文字：文字单独一层可收缩 span，图标固定尺寸不参与收缩，否则角色名一长图标就没了。
+      h("span", { className: "wb-role-trigger-label" }, state ? label : t("role_title"))),
     open && createPortal(h(Dialog, { title: t("role_title"), subtitle: t("role_next"),
       onClose: () => { setQuery(""); setOpen(false); }, closeOnEscape: !busy, closeOnMask: !busy, autoFocus: false },
       error && h("div", { className: "wb-role-error", role: "alert" },

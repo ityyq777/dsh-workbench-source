@@ -254,3 +254,19 @@ test("宿主内置角色同样进入列表，可按名称检索并选中", async
     roleId = null;
   }
 });
+
+test("触发器是「图标 + 文字」：图标签在左侧且不参与收缩，文字单独一层负责省略", async () => {
+  roleId = null;
+  const { tree } = await mount();
+  const trigger = buttons(tree).find((n) => n.props["aria-haspopup"] === "dialog");
+  assert.ok(trigger, "应有触发器按钮");
+  const [icon, label] = trigger.children || [];
+  assert.equal(hasClass(icon, "wb-role-trigger-icon"), true, "左侧应是图标层");
+  assert.equal(icon.props["aria-hidden"], "true", "图标是装饰性的，不进无障碍树");
+  const svg = all(icon).find((n) => hasClass(n, "wb-role-svg"));
+  assert.ok(svg, "图标应走共享 Icon 工厂渲染");
+  assert.equal(svg.props.size ?? svg.props.width, 14, "图标固定 14px，与 12px 文字并排居中");
+  assert.equal(hasClass(label, "wb-role-trigger-label"), true, "文字应单独一层，省略号只截文字");
+  assert.equal(textOf(label), "不使用工作台角色", "未选角色时文案保持不变");
+  assert.equal((trigger.children || []).length, 2, "胶囊里只有图标与文字两层，不再是一行纯文字");
+});
