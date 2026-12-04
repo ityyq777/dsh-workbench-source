@@ -11,6 +11,7 @@ export function installWorkbenchTools(ctx: any, { findActionDef, actionParams, i
       "物品用 storage.create，开发工作用 tasks.create；创建任务前用 tasks.capabilities / tasks.resolveTable 明确目标，不能默认第一张表。" +
       "actions.list / actions.help 用于自举：先 actions.list 看有哪些 action，再 actions.help 看真实字段。" +
       "审计留痕可直接查 audit.list / audit.get / audit.stats（本机行为账本：谁在何时调了什么、成功与否，参数已脱敏）。" +
+      "会话角色用 roles.list / roles.get 查目录，roles.sessionRole 读当前选择，roles.setSessionRole 绑定（sessionId 取提示词里的「当前会话」，只在用户明确要求时改）。" +
       "入参统一放进 args；不要再按旧版顶层字段（due_at / tags / parentId 等）猜参数。" +
       "被本机在 Action 页关闭 agent 访问的 action 不会出现在 actions.list 中，直接调用返回 ACTION_AGENT_DISABLED（界面仍可正常使用）；" +
       "安装或卸载业务插件请使用 DSH 的插件管理，不在本工具里做。",

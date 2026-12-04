@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { createSessionRoles } from "./roles.js";
 
 // 仅允许已核过语义的读取动作在角色计划模式下使用。未知动作按写处理。
-const reads = new Set(["actions.list", "actions.help", "capabilities.list", "capabilities.get", "tasks.list", "tasks.get", "tasks.capabilities", "tasks.resolveTable", "tasks.tagOptions", "tasks.tags", "taskNodes.overview", "taskWorkspaces.list", "taskTimelines.list", "sites.list", "tags.list", "tags.search", "siteNodes.overview"]);
+const reads = new Set(["actions.list", "actions.help", "capabilities.list", "capabilities.get", "roles.list", "roles.get", "roles.sessionRole", "tasks.list", "tasks.get", "tasks.capabilities", "tasks.resolveTable", "tasks.tagOptions", "tasks.tags", "taskNodes.overview", "taskWorkspaces.list", "taskTimelines.list", "sites.list", "tags.list", "tags.search", "siteNodes.overview"]);
 
 type Roles = ReturnType<typeof createSessionRoles>;
 /**

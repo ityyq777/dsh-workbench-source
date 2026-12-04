@@ -65,6 +65,42 @@ try {
   assert.notEqual(copiedAgain.id,clone.id);
   const custom = (await catalog({op:"create",name:"审查员",description:"校对",instructions:"检查用字"})).role;
   assert.deepEqual(custom.actions,[]);
+  // roles.* action：与 HTTP 入口共用同一份服务，读到的目录必须逐字段一致。
+  const call = async (action, args = {}) => (await host.invoke(action, args)).result;
+  const viaAction = await call("roles.list");
+  assert.deepEqual(viaAction.roles, (await http("GET","role-catalog")).roles);
+  assert.equal(viaAction.total, viaAction.roles.length);
+  assert.ok((await call("roles.list", {domain:"wb-shell"})).roles.every(role => role.domain === "wb-shell"));
+  assert.equal((await call("roles.get", {id:migrator.id})).id, migrator.id);
+  await assert.rejects(() => call("roles.get", {id:"nope"}), /没有该角色/);
+  await assert.rejects(() => call("roles.sessionRole", {}), /需要 sessionId/);
+  // 会话选择：action 写的行，HTTP 入口立刻能读到，反过来也一样。
+  assert.equal((await call("roles.sessionRole", {sessionId:"main"})).roleId, null);
+  // 会话绑定写只给 ui/agent，用 Workbench 工具（agent 来源）走一遍，再由 HTTP 读回同一行。
+  assert.match(await invoke("Workbench","roles.setSessionRole",{sessionId:"main", roleId:migrator.id}), /数据迁移员/);
+  assert.equal((await http("GET","session-role?sessionId=main")).roleId, migrator.id);
+  await http("POST","session-role",{sessionId:"main",roleId:null});
+  assert.equal((await call("roles.sessionRole", {sessionId:"main"})).roleId, null);
+  assert.match(await invoke("Workbench","roles.setSessionRole",{sessionId:"main"}), /需要 roleId/);
+  // 目录写走 action：新建、修改、删除都与 HTTP 结果一致；内置角色仍只读。
+  await assert.rejects(() => call("roles.update", {id:migrator.id, name:"改名"}), /内置角色只读/);
+  await assert.rejects(() => call("roles.delete", {id:migrator.id}), /内置角色只读/);
+  const actionCreated = (await call("roles.create", {name:"自动化校对", description:"校对", instructions:"只读校对"})).role;
+  assert.equal(actionCreated.source, "user");
+  assert.ok((await http("GET","role-catalog")).roles.some(role => role.id === actionCreated.id));
+  const actionEdited = (await call("roles.update", {id:actionCreated.id, instructions:"改成只读"})).role;
+  assert.notEqual(actionEdited.version, actionCreated.version);
+  assert.equal((await call("roles.delete", {id:actionCreated.id})).deleted, actionCreated.id);
+  assert.equal((await http("GET","role-catalog")).roles.some(role => role.id === actionCreated.id), false);
+  // agent 视角：读类可见，目录写被来源声明挡下。
+  assert.match(await invoke("Workbench","roles.list"), /角色 \d+ 个/);
+  assert.match(await invoke("Workbench","roles.sessionRole",{sessionId:"main"}), /会话 main/);
+  assert.match(await invoke("Workbench","roles.create",{name:"agent 自造"}), /ACTION_ORIGIN_DENIED/);
+  // 发现链路：agent 的 actions.list 能看到 roles.* 读类，看不到目录写。
+  const wbShellList = await invoke("Workbench","actions.list",{domain:"wb-shell"});
+  assert.match(wbShellList, /roles\.list/);
+  assert.match(wbShellList, /roles\.setSessionRole/);
+  assert.doesNotMatch(wbShellList, /roles\.create/);
   assert.equal((await catalog({op:"update",id:custom.id,actions:["*"]})).status,400);
   const selectCustom = () => http("POST","session-role",{sessionId:"catalog",roleId:custom.id});
   assert.equal((await selectCustom()).unavailable,false);
@@ -101,6 +137,9 @@ try {
   plan = true;
   // 计划模式只读是另一条限制，与角色无关，有自己的错误码。
   assert.match(await invoke("Workbench","example.read"),/ACTION_PLAN_READ_ONLY/);
+  // 角色读 action 是只读白名单，计划模式下仍可用；写会话角色则被拦。
+  assert.match(await invoke("Workbench","roles.list"), /角色 \d+ 个/);
+  assert.match(await invoke("Workbench","roles.setSessionRole",{sessionId:"main",roleId:null}), /ACTION_PLAN_READ_ONLY/);
   plan = false;
   await patch({roleId:null});
   assert.match(section.text({agent}),/只读示例/);
@@ -121,5 +160,5 @@ try {
   assert.equal((await http("GET","session-role?sessionId=main")).unavailable,true);
   // 插件卸掉后角色失效要用户重选，这条拦截仍然保留。
   assert.match(await invoke("Workbench","example.read"),/ACTION_ROLE_STALE/);
-  console.log("通过：旧入口退役、目录、宿主内置角色只读可复制、轮次隔离、动作不再按角色名单拦截、计划模式只读、命令单次角色与卸载失效");
+  console.log("通过：旧入口退役、目录、宿主内置角色只读可复制、roles.* 与 HTTP 同源、agent 发现与来源拦截、轮次隔离、动作不再按角色名单拦截、计划模式只读、命令单次角色与卸载失效");
 } finally { for (const dispose of cleanups.reverse()) dispose(); rmSync(dir,{recursive:true,force:true}); }

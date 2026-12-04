@@ -10,6 +10,7 @@ import { createHostDataActions } from "./host/host-data.js";
 import { createHostMetaActions } from "./host/host-meta.js";
 import { createHostAddonActions } from "./host/host-addons.js";
 import { createHostEventActions } from "./host/host-events.js";
+import { createHostRoleActions } from "./host/host-roles.js";
 export function createActions({
   domains,
   SHELL_VERSION,
@@ -571,6 +572,9 @@ function schemaSnapshot(domain?: string) {
   for (const [name, def] of createHostEventActions(db, queueRef || { value: null }, domains)) {
     META_ACTIONS.set(name, def);
   }
+  // 宿主「角色」页与输入区选择器：把角色目录与会话绑定注册成 action，
+  // HTTP 的两个 handler 与这里调用同一份 sessionRoles 服务，落库与事件只有一份。
+  for (const [name, def] of createHostRoleActions(sessionRoles)) META_ACTIONS.set(name, def);
   META_ACTIONS.set("search.providers", {
     description: "列出已注册的跨域搜索提供者，供 UI 做域筛选。",
     input: { type: "object", properties: {}, additionalProperties: false },

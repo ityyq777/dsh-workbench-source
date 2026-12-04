@@ -11,7 +11,7 @@
     "cloud-private:start": "node cloud-private/bin/wb-private-cloud.mjs start",
     "cloud-private:test": "node --test cloud-private/test/*.test.mjs",
     "dist:shell": "node scripts/dist-shell.mjs",
-    "test:native": "node scripts/test-native.mjs && node scripts/test-agent-access.mjs && node scripts/test-origin-decls.mjs",
+    "test:native": "node scripts/test-native.mjs && node scripts/test-agent-access.mjs && node scripts/test-origin-decls.mjs && node scripts/test-session-role-host.mjs",
     "test:workspace-stats": "node scripts/test-workspace-stats.mjs",
     "test:claim": "node scripts/test-task-claim.mjs && node scripts/test-task-claim-ui.mjs",
     "test:task-publisher": "node scripts/test-task-publisher.mjs",
