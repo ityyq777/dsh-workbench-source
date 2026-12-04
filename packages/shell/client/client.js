@@ -687,7 +687,9 @@ var require_locale2 = __commonJS({
         tab_data: "\u6570\u636E",
         data_desc: "\u53EA\u8BFB\u6D4F\u89C8\u58F0\u660E\u8FC7\u7684\u8868\uFF1A\u5BBF\u4E3B\u5E73\u53F0\u8868\uFF08meta\u3001\u540C\u6B65\u65E5\u5FD7/\u6B7B\u4FE1/\u6C34\u4F4D\u3001\u914D\u7F6E\u3001\u5BA1\u8BA1\u3001\u4E8B\u4EF6\u961F\u5217\u3001\u81EA\u52A8\u5316\uFF09\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u7684\u4E1A\u52A1\u8868\uFF0C\u6309\u57DF\u5206\u7EC4\u3001\u53EF\u641C\u8868\u540D\u3001\u53EF\u5206\u9875",
         tab_config: "\u914D\u7F6E",
-        config_desc: "\u6309\u65B9\u6848\u7BA1\u7406\u5907\u4EFD\u504F\u597D\u3002\u5BA1\u8BA1\u8BBE\u7F6E\u5BF9\u672C\u673A\u6240\u6709\u65B9\u6848\u751F\u6548\u3002",
+        config_desc: "\u5BBF\u4E3B\u4E0E\u63D2\u4EF6\u7684\u914D\u7F6E\u7EDF\u4E00\u5728\u8FD9\u91CC\u7BA1\u7406\uFF1A\u65B9\u6848\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\uFF0C\u2191\u2193 \u5207\u6362\u76EE\u5F55\uFF0C\u6539\u52A8\u5373\u5B58\u3002",
+        config_host: "\u5BBF\u4E3B",
+        config_host_hint: "\u5BA1\u8BA1\u3001\u6570\u636E\u5907\u4EFD\u4E0E\u4E91\u7AEF\u540C\u6B65",
         tab_queue: "\u4E8B\u4EF6\u961F\u5217",
         queue_desc: "\u5BBF\u4E3B\u4E8B\u4EF6\u961F\u5217\u7684\u8FD0\u884C\u89C6\u56FE\uFF1A\u5BBF\u4E3B\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u4F1A\u53D1\u5E03/\u76D1\u542C\u54EA\u4E9B\u4E8B\u4EF6\u3001\u4E8B\u4EF6\u4E0E\u6309\u8BA2\u9605\u62C6\u51FA\u7684\u6295\u9012\uFF1B\u5931\u8D25\u6295\u9012\u53EF\u91CD\u6295\uFF0C\u5386\u53F2\u4E8B\u4EF6\u53EF\u6E05\u7406",
         queue_queued: "\u6392\u961F",
@@ -1145,7 +1147,9 @@ var require_locale2 = __commonJS({
         tab_data: "Data",
         data_desc: "Read-only browsing of declared tables: host platform tables (meta, sync log/dead letters/state, config, audit, event queue, automations) plus tables declared by plugins, grouped by domain, searchable and paged",
         tab_config: "Settings",
-        config_desc: "Manage backup preferences in schemes. Audit settings apply to every scheme on this device.",
+        config_desc: "Host and add-on settings live in one place: schemes sync and travel with backups, \u2191\u2193 switches panels, changes save on edit.",
+        config_host: "Host",
+        config_host_hint: "Audit, data backup and cloud sync",
         tab_queue: "Event queue",
         queue_desc: "Runtime view of the host event queue: which events the host and each plugin declare to publish or listen to, plus events and per-subscription deliveries; failed deliveries can be replayed and finished events cleaned up",
         queue_queued: "Queued",
@@ -3170,10 +3174,14 @@ var require_styles3 = __commonJS({
       ".wbh-domain-item-name{font-size:12.5px;font-weight:620;line-height:1.4;overflow-wrap:anywhere;min-width:0}",
       ".wbh-domain-item-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;line-height:1.4;color:var(--wb-muted,currentColor);opacity:.8;min-width:0}",
       ".wbh-domain-item-count{padding:0 5px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);color:var(--wb-accent);opacity:1}",
+      // 宿主项固定在目录首位，用一条分隔线把它和插件域区分开（选中态由 accent 边框负责）。
+      ".wbh-domain-item.is-host{margin-bottom:5px;border-bottom-color:var(--wb-line)}",
       ".wbh-domain-pane{min-width:0}",
       // 窄屏：目录退化为一行横向 chips（沿用数据页先例），右侧单域内容占满宽度。
-      "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}}",
+      "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}.wbh-domain-item.is-host{margin:0 6px 0 0;border-bottom-color:transparent}}",
       // 分组头要和组内每条配置拉开层级：分组做成带强调色的标题条，配置项退回普通行。
+      // 云端设置卡嵌在宿主条目里：降一档底色，避免和右侧主卡片形成「卡中卡」的双层描边。
+      ".wbh-domain-card .wb-card{margin-top:14px;background:color-mix(in oklab,currentColor 2%,transparent)}",
       ".wbh-domain-card .wb-disc{margin-top:14px;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden;background:color-mix(in oklab,currentColor 2%,transparent)}",
       // 分组头：左侧强调色竖条 + 着色底 + 更重字重，和组内配置项（普通行、常规字重）形成两层层级。
       ".wbh-domain-card .wb-disc>summary{padding:9px 12px 9px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);box-shadow:inset 3px 0 0 var(--wb-accent);border-bottom:1px solid color-mix(in oklab,var(--wb-accent) 26%,var(--wb-line))}",
@@ -7055,25 +7063,10 @@ var require_host_config_domains = __commonJS({
     var ConfigForm = require_config_form();
     var common = createCommon("wbh");
     var Disc = require_disclosure().createDisclosure(React).Disclosure;
-    var LAST_DOMAIN_KEY = "wb.configDomains.last";
-    function readLastDomain() {
-      try {
-        return window.localStorage.getItem(LAST_DOMAIN_KEY) || "";
-      } catch (e) {
-        return "";
-      }
-    }
-    function rememberDomain(domain) {
-      try {
-        window.localStorage.setItem(LAST_DOMAIN_KEY, domain);
-      } catch (e) {
-      }
-    }
+    var HOST_KEY = "wb-shell";
     var COPY = {
       zh: {
-        section: "\u63D2\u4EF6\u914D\u7F6E",
-        sectionDesc: "\u7531\u5BBF\u4E3B\u7EDF\u4E00\u6258\u7BA1\uFF1A\u65B9\u6848\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\uFF0C\u5F53\u524D\u542F\u7528\u54EA\u4E2A\u65B9\u6848\u53EA\u5B58\u672C\u673A\u3002",
-        empty: "\u5F53\u524D\u6CA1\u6709\u63D2\u4EF6\u628A\u914D\u7F6E\u4EA4\u7ED9\u5BBF\u4E3B\u6258\u7BA1\u3002",
+        empty: "\u5F53\u524D\u6CA1\u6709\u53EF\u914D\u7F6E\u7684\u63D2\u4EF6\u3002",
         loading: "\u8BFB\u53D6\u914D\u7F6E\u4E2D\u2026",
         save: "\u4FDD\u5B58",
         saved: "\u5DF2\u4FDD\u5B58",
@@ -7081,23 +7074,19 @@ var require_host_config_domains = __commonJS({
         schemeDefault: "\u9ED8\u8BA4\u503C",
         overrideBadge: "\u5DF2\u6539 {n} \u9879",
         groupMeta: "{n} \u9879",
-        hintKey: "\u2191\u2193 \u5207\u57DF \xB7 Tab \u805A\u7126 \xB7 \u6539\u5B8C\u5373\u5B58",
         localOnly: "\u8BE5\u57DF\u914D\u7F6E\u53EA\u5728\u672C\u673A\u751F\u6548\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u7AEF\u540C\u6B65\u3002",
         groupDefault: "\u901A\u7528",
         noItems: "\u8BE5\u57DF\u6CA1\u6709\u53EF\u914D\u7F6E\u9879\u3002"
       },
       en: {
-        section: "Add-on config",
-        sectionDesc: "Host-managed: schemes sync and travel with backups; which scheme this device uses stays local.",
-        empty: "No add-on has handed its config to the host yet.",
+        empty: "No add-on to configure yet.",
         loading: "Loading config\u2026",
         save: "Save",
         saved: "Saved",
-        directory: "Domains",
+        directory: "Settings",
         schemeDefault: "defaults",
         overrideBadge: "{n} changed",
         groupMeta: "{n} items",
-        hintKey: "\u2191\u2193 switch \xB7 Tab focus \xB7 saves on change",
         localOnly: "This domain's config stays on this device.",
         groupDefault: "General",
         noItems: "This domain has nothing to configure."
@@ -7182,51 +7171,52 @@ var require_host_config_domains = __commonJS({
       var t = props.t;
       var list = props.list || [];
       var selected = props.selected || "";
-      var indexOf = function(domain) {
-        for (var i = 0; i < list.length; i += 1) if (list[i].domain === domain) return i;
-        return -1;
-      };
       return h2(
         "div",
         { className: "wbh-domain-list", role: "tablist", "aria-orientation": "vertical", "aria-label": t.directory },
         list.map(function(item, index) {
-          var current = item.domain === selected;
+          var key = item.key || item.domain;
+          var current = key === selected;
+          var name = item.label || shortName(key);
+          var meta = item.meta !== void 0 ? item.meta : item.activeSchemeName || t.schemeDefault;
+          var badge = item.badge !== void 0 ? item.badge : item.overrideCount;
           return h2(
             "button",
             {
-              key: item.domain,
+              key,
               type: "button",
               role: "tab",
-              id: "wbh-domain-tab-" + item.domain,
+              id: "wbh-domain-tab-" + key,
               "aria-selected": current,
               "aria-controls": "wbh-domain-pane",
               tabIndex: current ? 0 : -1,
-              className: "wbh-domain-item",
+              className: "wbh-domain-item" + (item.host ? " is-host" : ""),
               onClick: function() {
-                props.onSelect(item.domain);
+                props.onSelect(key);
               },
               onKeyDown: function(event) {
-                var key = event.key;
+                var k = event.key;
                 var to = null;
-                if (key === "ArrowDown" || key === "ArrowRight") to = Math.min(list.length - 1, index + 1);
-                else if (key === "ArrowUp" || key === "ArrowLeft") to = Math.max(0, index - 1);
-                else if (key === "Home") to = 0;
-                else if (key === "End") to = list.length - 1;
+                if (k === "ArrowDown" || k === "ArrowRight") to = Math.min(list.length - 1, index + 1);
+                else if (k === "ArrowUp" || k === "ArrowLeft") to = Math.max(0, index - 1);
+                else if (k === "Home") to = 0;
+                else if (k === "End") to = list.length - 1;
                 if (to === null) return;
                 event.preventDefault();
                 var next = list[to];
-                if (!next || next.domain === item.domain) return;
-                props.onSelect(next.domain);
-                var el = typeof document !== "undefined" ? document.getElementById("wbh-domain-tab-" + next.domain) : null;
+                var nextKey = next && (next.key || next.domain);
+                if (!nextKey || nextKey === key) return;
+                props.onSelect(nextKey);
+                var el = typeof document !== "undefined" ? document.getElementById("wbh-domain-tab-" + nextKey) : null;
                 if (el && el.focus) el.focus();
               }
             },
-            h2("span", { key: "name", className: "wbh-domain-item-name" }, shortName(item.domain)),
+            h2("span", { key: "name", className: "wbh-domain-item-name" }, name),
             h2(
               "span",
               { key: "meta", className: "wbh-domain-item-meta" },
-              h2("span", { key: "scheme" }, item.activeSchemeName || t.schemeDefault),
-              item.overrideCount > 0 ? h2("span", { key: "count", className: "wbh-domain-item-count" }, t.overrideBadge.replace("{n}", String(item.overrideCount))) : null
+              h2("span", { key: "scheme" }, meta),
+              badge > 0 ? h2("span", { key: "count", className: "wbh-domain-item-count" }, t.overrideBadge.replace("{n}", String(badge))) : null
             )
           );
         })
@@ -7239,19 +7229,20 @@ var require_host_config_domains = __commonJS({
           return unwrapReply(reply, action);
         });
       };
+      var hostEntry = props.host || null;
+      var hostKey = hostEntry ? hostEntry.key : "";
       var listS = React.useState(null);
       var list = listS[0], setList = listS[1];
       var dataS = React.useState({});
       var data = dataS[0], setData = dataS[1];
-      var selS = React.useState("");
+      var selS = React.useState(hostKey);
       var selected = selS[0], setSelected = selS[1];
       var busyS = React.useState(false);
       var busy = busyS[0], setBusy = busyS[1];
       var toastS = React.useState("");
       var toast = toastS[0], setToast = toastS[1];
-      function select(domain) {
-        setSelected(domain);
-        rememberDomain(domain);
+      function select(key) {
+        setSelected(key);
       }
       function loadDomain(domain) {
         return call("wb.configCenterGet", { domain }).then(function(snapshot) {
@@ -7275,11 +7266,13 @@ var require_host_config_domains = __commonJS({
           if (!active) return;
           var domains = body && body.domains || [];
           setList(domains);
-          var remembered = readLastDomain();
-          var hit = domains.some(function(item) {
-            return item.domain === remembered;
+          setSelected(function(prev) {
+            if (prev === hostKey) return prev;
+            var known = domains.some(function(item) {
+              return item.domain === prev;
+            });
+            return known ? prev : hostKey || domains[0] && domains[0].domain || "";
           });
-          setSelected(hit ? remembered : domains[0] && domains[0].domain || "");
         }).catch(function(error) {
           if (active) setList([]);
           setToast(common.errText(error));
@@ -7289,7 +7282,7 @@ var require_host_config_domains = __commonJS({
         };
       }, []);
       React.useEffect(function() {
-        if (!selected) return;
+        if (!selected || selected === hostKey) return;
         if (data[selected]) return;
         loadDomain(selected);
       }, [selected, list]);
@@ -7309,11 +7302,29 @@ var require_host_config_domains = __commonJS({
           setBusy(false);
         });
       }
-      if (list === null) return h2("div", { className: "wb-msg" }, t.loading);
-      if (!list.length) return h2("div", { className: "wb-msg" }, t.empty);
-      var current = list.filter(function(item) {
-        return item.domain === selected;
-      })[0] || list[0];
+      if (list === null && !hostKey) return h2("div", { className: "wb-msg" }, t.loading);
+      var entries = (list || []).map(function(item) {
+        return {
+          key: item.domain,
+          label: shortName(item.domain),
+          meta: item.activeSchemeName || t.schemeDefault,
+          badge: item.overrideCount || 0
+        };
+      });
+      if (hostKey) {
+        entries.unshift({
+          key: hostKey,
+          label: hostEntry.label || hostKey,
+          meta: hostEntry.meta || t.schemeDefault,
+          badge: hostEntry.badge || 0,
+          host: true
+        });
+      }
+      if (!entries.length) return h2("div", { className: "wb-msg" }, t.empty);
+      var current = entries[0];
+      entries.forEach(function(entry) {
+        if (entry.key === selected) current = entry;
+      });
       var schemeCopy = {
         schemeNone: props.schemeCopy && props.schemeCopy.none,
         schemeDefaultHint: props.schemeCopy && props.schemeCopy.defaultHint,
@@ -7322,19 +7333,32 @@ var require_host_config_domains = __commonJS({
         schemeFromDefault: props.schemeCopy && props.schemeCopy.fromDefault,
         resetDefault: props.resetDefault
       };
+      var pane = current.host ? hostEntry.pane : domainPane(Object.assign(
+        { t, lang: props.lang, busy, data: data[current.key] },
+        schemeCopy,
+        {
+          onSave: function(key, value) {
+            var values = {};
+            values[key] = value;
+            return mutate(current.key, "wb.configCenterSet", { values });
+          },
+          onReset: function(key) {
+            return mutate(current.key, "wb.configCenterReset", { keys: [key] });
+          },
+          onScheme: function(verb, args) {
+            return mutate(current.key, "wb.configCenterScheme" + verb, args, function(snapshot) {
+              loadDomain(snapshot.domain || current.key);
+            });
+          }
+        }
+      ));
       return h2(
         "div",
         { className: "wbh-domains-config" },
         h2(
           "div",
-          { className: "wb-card-head" },
-          h2("h3", null, t.section),
-          h2("span", { className: "wb-hint" }, t.sectionDesc + " \xB7 " + t.hintKey)
-        ),
-        h2(
-          "div",
           { className: "wbh-domains-split" },
-          h2(domainDirectory, { key: "dir", t, list, selected: current ? current.domain : "", onSelect: select }),
+          h2(domainDirectory, { key: "dir", t, list: entries, selected: current.key, onSelect: select }),
           h2(
             "div",
             {
@@ -7342,29 +7366,15 @@ var require_host_config_domains = __commonJS({
               className: "wb-card wbh-domain-card",
               id: "wbh-domain-pane",
               role: "tabpanel",
-              "aria-labelledby": current ? "wbh-domain-tab-" + current.domain : void 0
+              "aria-labelledby": "wbh-domain-tab-" + current.key
             },
-            current ? h2(
+            h2(
               "div",
               { className: "wb-card-head" },
-              h2("h3", null, shortName(current.domain)),
-              h2("span", { className: "wb-hint" }, current.domain)
-            ) : null,
-            current ? domainPane(Object.assign({ t, lang: props.lang, busy, data: data[current.domain] }, schemeCopy, {
-              onSave: function(key, value) {
-                var values = {};
-                values[key] = value;
-                return mutate(current.domain, "wb.configCenterSet", { values });
-              },
-              onReset: function(key) {
-                return mutate(current.domain, "wb.configCenterReset", { keys: [key] });
-              },
-              onScheme: function(verb, args) {
-                return mutate(current.domain, "wb.configCenterScheme" + verb, args, function(snapshot) {
-                  loadDomain(snapshot.domain || current.domain);
-                });
-              }
-            })) : null
+              h2("h3", null, current.label),
+              current.host && hostEntry.hint ? h2("span", { className: "wb-hint" }, hostEntry.hint) : h2("span", { className: "wb-hint" }, current.host ? "" : current.key)
+            ),
+            pane
           )
         ),
         toast ? h2("div", { className: "wb-toast" }, toast) : null
@@ -7373,6 +7383,7 @@ var require_host_config_domains = __commonJS({
     module2.exports = {
       DomainsConfig,
       COPY,
+      HOST_KEY,
       // 兼容既有导出：控件映射已收进共享表单，这里转发同一份实现。
       itemControl: ConfigForm.itemControl,
       unwrapReply,
@@ -7390,7 +7401,8 @@ var require_host_pages = __commonJS({
     var CloudSettings = require_cloud_settings();
     var ConfigForm = require_config_form();
     var schemes = require_config_scheme_bar();
-    var DomainsConfig = require_host_config_domains().DomainsConfig;
+    var DomainsMod = require_host_config_domains();
+    var DomainsConfig = DomainsMod.DomainsConfig;
     function catalogLoader(api) {
       return api.call("wb.dataTables", {});
     }
@@ -7478,49 +7490,28 @@ var require_host_pages = __commonJS({
         onReset: view.onReset
       });
     }
-    function configBody(deps, view) {
+    function hostConfigPane(deps, view) {
       var jsx2 = deps.jsx;
       var t = deps.t;
       var state = view.state;
-      var busy = view.busy;
+      if (state.error) return jsx2.jsx("div", { className: "wb-err", children: state.error });
+      if (!state.ready) return jsx2.jsx("div", { className: "wb-msg", children: t("loading") });
+      var cloudItems = state.items.filter(function(item) {
+        return (item.group || "\u901A\u7528") === "\u4E91\u7AEF";
+      });
       var cloudRows = null;
-      var body;
-      if (state.error) body = jsx2.jsx("div", { className: "wb-err", children: state.error });
-      else if (!state.ready) body = jsx2.jsx("div", { className: "wb-msg", children: t("loading") });
-      else {
-        var cloudItems = state.items.filter(function(item) {
-          return (item.group || "\u901A\u7528") === "\u4E91\u7AEF";
-        });
-        if (cloudItems.length) {
-          cloudRows = function(options) {
-            return configRows(deps, view, cloudItems, options);
-          };
-        }
-        body = ConfigForm.ConfigForm({
-          React: deps.React,
-          items: state.items.filter(function(item) {
-            return (item.group || "\u901A\u7528") !== "\u4E91\u7AEF";
-          }),
-          values: state.values,
-          overrides: state.overrides,
-          busy,
-          lang: deps.lang,
-          t,
-          modules: (deps.addons || []).filter(function(a) {
-            return a.backup && a.backup.export;
-          }),
-          resetLabel: t("reset_default"),
-          onSave: view.onSave,
-          onReset: view.onReset
-        });
+      if (cloudItems.length) {
+        cloudRows = function(options) {
+          return configRows(deps, view, cloudItems, options);
+        };
       }
-      return pageShell(deps, t("tab_config"), t("config_desc"), [
-        state.ready && !state.error ? jsx2.jsx(schemes.SchemeBar, {
+      return jsx2.jsxs("div", { className: "wbh-domain-pane-body", children: [
+        jsx2.jsx(schemes.SchemeBar, {
           prefix: "wbh",
           lang: deps.lang,
           schemes: state.schemes,
           activeId: state.scheme && state.scheme.id,
-          busy,
+          busy: view.busy,
           copy: {
             none: t("config_scheme_none"),
             defaultHint: t("config_scheme_default"),
@@ -7540,8 +7531,25 @@ var require_host_pages = __commonJS({
           onActivate: function(id) {
             view.onScheme("Activate", { id });
           }
-        }, "schemes") : null,
-        body,
+        }, "schemes"),
+        // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复。
+        ConfigForm.ConfigForm({
+          React: deps.React,
+          items: state.items.filter(function(item) {
+            return (item.group || "\u901A\u7528") !== "\u4E91\u7AEF";
+          }),
+          values: state.values,
+          overrides: state.overrides,
+          busy: view.busy,
+          lang: deps.lang,
+          t,
+          modules: (deps.addons || []).filter(function(a) {
+            return a.backup && a.backup.export;
+          }),
+          resetLabel: t("reset_default"),
+          onSave: view.onSave,
+          onReset: view.onReset
+        }),
         jsx2.jsx(CloudSettings, {
           React: deps.React,
           jsx: jsx2,
@@ -7549,8 +7557,14 @@ var require_host_pages = __commonJS({
           t,
           preferenceRows: cloudRows,
           onPreferenceSave: view.onSave
-        }, "cloud"),
-        // 业务域配置：插件只声明 schema，表单由宿主按声明渲染（不再有各自的配置页）。
+        }, "cloud")
+      ] });
+    }
+    function configBody(deps, view) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      var state = view.state;
+      return pageShell(deps, t("tab_config"), t("config_desc"), [
         jsx2.jsx(DomainsConfig, {
           React: deps.React,
           jsx: jsx2,
@@ -7563,6 +7577,15 @@ var require_host_pages = __commonJS({
             syncedHint: t("config_scheme_local"),
             confirmDelete: t("config_scheme_delete"),
             fromDefault: t("config_scheme_from_default")
+          },
+          host: {
+            key: DomainsMod.HOST_KEY,
+            label: t("config_host"),
+            hint: t("config_host_hint"),
+            // 目录副标题沿用「当前方案名」口径；没有方案时交给 DomainsConfig 显示「默认值」。
+            meta: state.ready && !state.error && state.scheme ? state.scheme.name : "",
+            badge: state.overrides ? Object.keys(state.overrides).length : 0,
+            pane: hostConfigPane(deps, view)
           }
         }, "domains"),
         view.toast ? jsx2.jsx("div", { className: "wb-toast", children: view.toast }) : null

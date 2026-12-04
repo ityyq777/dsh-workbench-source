@@ -13,6 +13,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const HostPages = require("../packages/shell/client/host-pages.cjs");
+const DomainsMod = require("../packages/shell/client/host-config-domains.cjs");
 const React = require("react");
 const jsxRuntime = require("react/jsx-runtime");
 const { renderToString } = require("react-dom/server");
@@ -89,11 +90,23 @@ const readyState = {
   error: "",
 };
 const noopView = { state: readyState, busy: false, toast: "", onSave: () => {}, onReset: () => {} };
-assertRenderable(HostPages.configBody(deps, noopView), "配置页就绪态", 8);
+const readyTree = HostPages.configBody(deps, noopView);
+assertRenderable(readyTree, "配置页就绪态", 4);
+// 合并后宿主配置不再是页面顶层的卡片，而是主从面板目录首项的右栏内容：
+// 假 jsx 看不到组件内部，直接拿到 host.pane 断言它仍然完整渲染。
+const readyPanel = elements(readyTree, n => n.type === DomainsMod.DomainsConfig)[0];
+assert.ok(readyPanel, "配置页必须挂载主从面板");
+assert.ok(readyPanel.host && readyPanel.host.key, "宿主项必须作为目录项交给主从面板");
+assert.equal(readyPanel.host.key, "wb-shell", "宿主项使用固定 key，避免和业务域撞键");
+assert.ok(readyPanel.host.pane, "宿主项必须带右栏内容");
+assertRenderable(readyPanel.host.pane, "宿主配置面板", 8);
+assert.ok(
+  elements(readyPanel.host.pane, n => n.props?.children === "审计").length > 0,
+  "宿主项右栏必须直接渲染审计分组",
+);
 
 // 业务域配置区块：宿主 action 回执是 { ok, result } 外壳，页面必须先解包，
 // 否则会把外壳当数据读 undefined.declared，整块配置区在渲染期抛错（曾经真的踩过）。
-const DomainsMod = require("../packages/shell/client/host-config-domains.cjs");
 assert.equal(
   DomainsMod.unwrapReply({ ok: true, result: { domains: [{ domain: "wb-addon-tasks" }] } }, "wb.configCenterDomains").domains.length,
   1,
@@ -131,6 +144,10 @@ assert.equal(elements(paneOpen, n => n.props?.className === "wbh-config-row").le
 let hasDomainsBlock = false;
 walk(HostPages.configBody(deps, noopView), (node) => { if (node.type === DomainsMod.DomainsConfig) hasDomainsBlock = true; });
 assert.ok(hasDomainsBlock, "配置页必须挂载业务域配置区块，否则插件配置下线后无处可配");
+assert.ok(
+  elements(HostPages.configBody(deps, noopView), n => n.type === require("../packages/shell/client/cloud-settings.cjs")).length === 0,
+  "云端设置卡必须移进宿主项，不能再作为页面顶层卡片",
+);
 
 // B. 真 React 渲染
 const realDeps = {
@@ -256,9 +273,11 @@ const cfgState = {
 };
 const cfgView = { state: cfgState, busy: false, toast: "", onSave() {}, onReset() {}, onScheme() {} };
 const cfgTree = HostPages.configBody(deps, cfgView);
-assert.equal(elements(cfgTree, n => n.props?.children === "云端").length, 0, "「云端」分组不应再单独出卡");
-assert.ok(elements(cfgTree, n => n.props?.children === "数据备份").length, "其它分组仍要独立成卡");
-const cloudCardEl = elements(cfgTree, n => n.type === CloudSettings)[0];
+const cfgHost = elements(cfgTree, n => n.type === DomainsMod.DomainsConfig)[0].host;
+const cfgPane = cfgHost.pane;
+assert.equal(elements(cfgPane, n => n.props?.children === "云端").length, 0, "「云端」分组不应再单独出卡");
+assert.ok(elements(cfgPane, n => n.props?.children === "数据备份").length, "其它分组仍要独立成卡");
+const cloudCardEl = elements(cfgPane, n => n.type === CloudSettings)[0];
 assert.ok(cloudCardEl && typeof cloudCardEl.preferenceRows === "function", "云端类型卡应接收偏好行");
 // 条件不满足 → 整行不渲染（不是禁用）；条件满足后回来，已保存值仍在。
 const closedRows = cloudCardEl.preferenceRows({});
@@ -351,6 +370,9 @@ for (const [mode, logged] of [['none', false], ['private', true], ['shared', fal
     assert.equal(elements(page, n => n.type === 'button' && n.props.children === name).length, Number(visible));
 }
 assert.ok(configHtml.includes("wbh-cfg-schemes"), "配置页应复用共享方案条");
+// 首屏（业务域目录还没回来）就应该能操作宿主配置：目录里先只有宿主项且默认选中。
+assert.ok(configHtml.includes('id="wbh-domain-tab-wb-shell"'), "首屏目录必须先渲染宿主项");
+assert.ok(/id="wbh-domain-tab-wb-shell"[^>]*aria-selected="true"/.test(configHtml), "宿主项默认选中");
 // C. 插件页：路由传进来的是宿主页面的 POST 通道（只有 api.post），必须先经 hostApi 适配。
 const addonsPage = require("../packages/shell/client/addons-page.cjs");
 assert.equal(typeof HostPages.hostApi, "function", "host-pages 应导出 hostApi 适配器");
@@ -406,6 +428,21 @@ picked = "";
 tabs[1].props.onKeyDown({ key: "Home", preventDefault() {} });
 assert.equal(picked, "wb-addon-tasks", "Home 应回到第一个域");
 
+// 目录首项是宿主：默认选中、键盘可从宿主进入业务域，宿主项带 is-host 便于和插件域区分。
+const mergedList = [{ key: "wb-shell", label: "宿主", meta: "", badge: 0, host: true }].concat(
+  domainList.map((d) => ({ key: d.domain, label: d.domain.replace(/^wb-addon-/, ""), meta: d.activeSchemeName || "默认值", badge: d.overrideCount })),
+);
+const mergedTabs = [];
+walk(DomainsMod.domainDirectory({ t: domCopy, list: mergedList, selected: "wb-shell", onSelect: (k) => { picked = k; } }), (n) => {
+  if (n.props && n.props.role === "tab") mergedTabs.push(n);
+});
+assert.equal(mergedTabs.length, 3, "目录应含宿主 + 两个业务域");
+assert.equal(mergedTabs[0].props["aria-selected"], true, "宿主项默认选中");
+assert.ok(String(mergedTabs[0].props.className).includes("is-host"), "宿主项要带 is-host");
+picked = "";
+mergedTabs[0].props.onKeyDown({ key: "ArrowDown", preventDefault() {} });
+assert.equal(picked, "wb-addon-tasks", "从宿主项按下方向键进入第一个业务域");
+
 const snapshot = {
   domain: "wb-addon-tasks",
   declared: {
@@ -434,7 +471,10 @@ assert.ok(paneHtml.includes("恢复默认"), "被覆盖的配置项应给出恢�
 const domainsSrc = require("node:fs").readFileSync(new URL("../packages/shell/client/host-config-domains.cjs", import.meta.url), "utf8");
 assert.ok(!/domains\.forEach\(function \(item\) \{ loadDomain/.test(domainsSrc), "不得在 mount 时并发读取所有域");
 assert.ok(domainsSrc.includes("if (data[selected]) return;"), "切回已加载的域应命中缓存，不再请求");
-assert.ok(domainsSrc.includes('wb.configDomains.last'), "刷新后应停在最后选中的域");
+assert.ok(domainsSrc.includes('var HOST_KEY = "wb-shell"'), "宿主项使用固定 key");
+assert.ok(domainsSrc.includes("React.useState(hostKey)"), "打开页面默认选中宿主项");
+assert.ok(!domainsSrc.includes("localStorage"), "不再记忆上次选中的域：每次打开配置页都先看到宿主配置");
+assert.ok(domainsSrc.includes("if (!selected || selected === hostKey) return;"), "宿主项的数据由 host-pages 读取，不能发 configCenterGet");
 
 // 主从布局样式：窄屏退化到 chips、只用主题 token。
 const hostCss = require("../packages/shell/client/styles.cjs");

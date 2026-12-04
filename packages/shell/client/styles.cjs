@@ -424,10 +424,14 @@ var CSS = [
   ".wbh-domain-item-name{font-size:12.5px;font-weight:620;line-height:1.4;overflow-wrap:anywhere;min-width:0}",
   ".wbh-domain-item-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;line-height:1.4;color:var(--wb-muted,currentColor);opacity:.8;min-width:0}",
   ".wbh-domain-item-count{padding:0 5px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);color:var(--wb-accent);opacity:1}",
+  // 宿主项固定在目录首位，用一条分隔线把它和插件域区分开（选中态由 accent 边框负责）。
+  ".wbh-domain-item.is-host{margin-bottom:5px;border-bottom-color:var(--wb-line)}",
   ".wbh-domain-pane{min-width:0}",
   // 窄屏：目录退化为一行横向 chips（沿用数据页先例），右侧单域内容占满宽度。
-  "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}}",
+  "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}.wbh-domain-item.is-host{margin:0 6px 0 0;border-bottom-color:transparent}}",
   // 分组头要和组内每条配置拉开层级：分组做成带强调色的标题条，配置项退回普通行。
+  // 云端设置卡嵌在宿主条目里：降一档底色，避免和右侧主卡片形成「卡中卡」的双层描边。
+  ".wbh-domain-card .wb-card{margin-top:14px;background:color-mix(in oklab,currentColor 2%,transparent)}",
   ".wbh-domain-card .wb-disc{margin-top:14px;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden;background:color-mix(in oklab,currentColor 2%,transparent)}",
   // 分组头：左侧强调色竖条 + 着色底 + 更重字重，和组内配置项（普通行、常规字重）形成两层层级。
   ".wbh-domain-card .wb-disc>summary{padding:9px 12px 9px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);box-shadow:inset 3px 0 0 var(--wb-accent);border-bottom:1px solid color-mix(in oklab,var(--wb-accent) 26%,var(--wb-line))}",

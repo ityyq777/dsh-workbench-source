@@ -1,10 +1,11 @@
 "use strict";
 /**
- * 宿主配置页里的「业务域配置」区块：按各域在宿主登记的配置声明渲染表单。
+ * 宿主配置页的主从面板：左侧目录（宿主 + 各业务域），右侧单域配置。
  *
- * 插件不再各自维护配置页，也不各自建 <domain>_config_scheme 表：声明（分组、控件、
- * 取值范围、默认值）在 registerDomain 时交给宿主，这里只按声明渲染；读写都走
- * wb.configCenter* 一组 action，方案条沿用共享的 config-scheme-bar。
+ * 宿主自身偏好（审计、备份、云端）原本独立占页面最上方，现在作为目录里的固定首项
+ * 「宿主」并入同一面板：右栏内容由 host-pages.cjs 组装后通过 `host.pane` 传进来，
+ * 数据仍走 wb.configGet/Set/Reset 与 wb.configScheme*；业务域配置走 wb.configCenter*，
+ * 声明（分组、控件、取值范围、默认值）在 registerDomain 时交给宿主，这里只按声明渲染。
  *
  * 控件全部复用 packages/addons/lib 下的共享件：switch / number-field / SchemeBar / Btn，
  * 不自建开关与数字输入。
@@ -20,24 +21,14 @@ var common = createCommon("wbh");
 // 分组折叠复用共享 <details> 外壳（AGENTS 红线：禁止手写 details）。
 var Disc = require("../../addons/lib/disclosure.cjs").createDisclosure(React).Disclosure;
 
-// 记住上次选中的域：只是页面偏好，不进配置方案、不参与同步与备份。
-var LAST_DOMAIN_KEY = "wb.configDomains.last";
-
-function readLastDomain() {
-  try { return (window.localStorage.getItem(LAST_DOMAIN_KEY) || ""); }
-  catch (e) { return ""; }
-}
-
-function rememberDomain(domain) {
-  try { window.localStorage.setItem(LAST_DOMAIN_KEY, domain); }
-  catch (e) { /* 隐私模式或禁用存储时忽略，退回默认第一个域 */ }
-}
+// 宿主自身配置在目录里的固定 key。业务域 id 取自插件包名，不会用这个前缀，避免撞键。
+// 打开配置页默认停在宿主项上（用户要求「点击页面默认展示宿主相关的配置项」），
+// 因此不再记忆上次选中的域：再次进入页面同样先看到宿主配置。
+var HOST_KEY = "wb-shell";
 
 var COPY = {
   zh: {
-    section: "插件配置",
-    sectionDesc: "由宿主统一托管：方案随云端同步与备份，当前启用哪个方案只存本机。",
-    empty: "当前没有插件把配置交给宿主托管。",
+    empty: "当前没有可配置的插件。",
     loading: "读取配置中…",
     save: "保存",
     saved: "已保存",
@@ -45,23 +36,19 @@ var COPY = {
     schemeDefault: "默认值",
     overrideBadge: "已改 {n} 项",
     groupMeta: "{n} 项",
-    hintKey: "↑↓ 切域 · Tab 聚焦 · 改完即存",
     localOnly: "该域配置只在本机生效，不参与云端同步。",
     groupDefault: "通用",
     noItems: "该域没有可配置项。",
   },
   en: {
-    section: "Add-on config",
-    sectionDesc: "Host-managed: schemes sync and travel with backups; which scheme this device uses stays local.",
-    empty: "No add-on has handed its config to the host yet.",
+    empty: "No add-on to configure yet.",
     loading: "Loading config…",
     save: "Save",
     saved: "Saved",
-    directory: "Domains",
+    directory: "Settings",
     schemeDefault: "defaults",
     overrideBadge: "{n} changed",
     groupMeta: "{n} items",
-    hintKey: "↑↓ switch · Tab focus · saves on change",
     localOnly: "This domain's config stays on this device.",
     groupDefault: "General",
     noItems: "This domain has nothing to configure.",
@@ -136,56 +123,63 @@ function domainPane(props) {
 }
 
 /**
- * 左侧域目录：每域一行（域名 + 当前方案名 + 已改动项数）。
+ * 左侧目录：每项一行（名称 + 当前方案名 + 已改动项数）。
+ * `list` 里既有宿主项也有业务域项，统一按 { key, label, meta, badge } 读取；
+ * 业务域条目仍兼容旧字段（domain / activeSchemeName / overrideCount），避免调用方各自适配。
  * 用 tablist/tab 语义表达主从关系，Tab 只进当前项，上下键在同级之间移动。
  */
 function domainDirectory(props) {
   var t = props.t;
   var list = props.list || [];
   var selected = props.selected || "";
-  var indexOf = function (domain) {
-    for (var i = 0; i < list.length; i += 1) if (list[i].domain === domain) return i;
-    return -1;
-  };
   return h("div", { className: "wbh-domain-list", role: "tablist", "aria-orientation": "vertical", "aria-label": t.directory },
     list.map(function (item, index) {
-      var current = item.domain === selected;
+      var key = item.key || item.domain;
+      var current = key === selected;
+      var name = item.label || shortName(key);
+      var meta = item.meta !== undefined ? item.meta : (item.activeSchemeName || t.schemeDefault);
+      var badge = item.badge !== undefined ? item.badge : item.overrideCount;
       return h("button", {
-        key: item.domain,
+        key: key,
         type: "button",
         role: "tab",
-        id: "wbh-domain-tab-" + item.domain,
+        id: "wbh-domain-tab-" + key,
         "aria-selected": current,
         "aria-controls": "wbh-domain-pane",
         tabIndex: current ? 0 : -1,
-        className: "wbh-domain-item",
-        onClick: function () { props.onSelect(item.domain); },
+        className: "wbh-domain-item" + (item.host ? " is-host" : ""),
+        onClick: function () { props.onSelect(key); },
         onKeyDown: function (event) {
-          var key = event.key;
+          var k = event.key;
           var to = null;
-          if (key === "ArrowDown" || key === "ArrowRight") to = Math.min(list.length - 1, index + 1);
-          else if (key === "ArrowUp" || key === "ArrowLeft") to = Math.max(0, index - 1);
-          else if (key === "Home") to = 0;
-          else if (key === "End") to = list.length - 1;
+          if (k === "ArrowDown" || k === "ArrowRight") to = Math.min(list.length - 1, index + 1);
+          else if (k === "ArrowUp" || k === "ArrowLeft") to = Math.max(0, index - 1);
+          else if (k === "Home") to = 0;
+          else if (k === "End") to = list.length - 1;
           if (to === null) return;
           event.preventDefault();
           var next = list[to];
-          if (!next || next.domain === item.domain) return;
-          props.onSelect(next.domain);
-          var el = typeof document !== "undefined" ? document.getElementById("wbh-domain-tab-" + next.domain) : null;
+          var nextKey = next && (next.key || next.domain);
+          if (!nextKey || nextKey === key) return;
+          props.onSelect(nextKey);
+          var el = typeof document !== "undefined" ? document.getElementById("wbh-domain-tab-" + nextKey) : null;
           if (el && el.focus) el.focus();
         },
       },
-      h("span", { key: "name", className: "wbh-domain-item-name" }, shortName(item.domain)),
+      h("span", { key: "name", className: "wbh-domain-item-name" }, name),
       h("span", { key: "meta", className: "wbh-domain-item-meta" },
-        h("span", { key: "scheme" }, item.activeSchemeName || t.schemeDefault),
-        item.overrideCount > 0
-          ? h("span", { key: "count", className: "wbh-domain-item-count" }, t.overrideBadge.replace("{n}", String(item.overrideCount)))
+        h("span", { key: "scheme" }, meta),
+        badge > 0
+          ? h("span", { key: "count", className: "wbh-domain-item-count" }, t.overrideBadge.replace("{n}", String(badge)))
           : null));
     }));
 }
 
-/** 配置页里的业务域区块：左侧域目录 + 右侧单域配置，切域按需拉取。 */
+/**
+ * 配置页唯一的「目录 + 详情」面板：目录首项固定是宿主，其余是业务域。
+ * 宿主项的内容与数据由 host-pages.cjs 组装后经 `host.pane` 传入，这里只负责布局、
+ * 选中态与惰性加载；两套 action（wb.config* / wb.configCenter*）仍各走各的通道。
+ */
 function DomainsConfig(props) {
   var t = copyOf(props.lang);
   // api.post 返回的是 { ok, result } 外壳，与 host-pages.cjs 的 configAction 保持同一解包口径；
@@ -193,20 +187,21 @@ function DomainsConfig(props) {
   var call = function (action, args) {
     return props.call(action, args).then(function (reply) { return unwrapReply(reply, action); });
   };
+  var hostEntry = props.host || null;
+  var hostKey = hostEntry ? hostEntry.key : "";
   var listS = React.useState(null);
   var list = listS[0], setList = listS[1];
   var dataS = React.useState({});
   var data = dataS[0], setData = dataS[1];
-  var selS = React.useState("");
+  var selS = React.useState(hostKey);
   var selected = selS[0], setSelected = selS[1];
   var busyS = React.useState(false);
   var busy = busyS[0], setBusy = busyS[1];
   var toastS = React.useState("");
   var toast = toastS[0], setToast = toastS[1];
 
-  function select(domain) {
-    setSelected(domain);
-    rememberDomain(domain);
+  function select(key) {
+    setSelected(key);
   }
 
   function loadDomain(domain) {
@@ -232,9 +227,12 @@ function DomainsConfig(props) {
       if (!active) return;
       var domains = (body && body.domains) || [];
       setList(domains);
-      var remembered = readLastDomain();
-      var hit = domains.some(function (item) { return item.domain === remembered; });
-      setSelected(hit ? remembered : (domains[0] && domains[0].domain) || "");
+      // 默认停在宿主项；只有宿主项不存在（或它被移除）时才退回第一个业务域。
+      setSelected(function (prev) {
+        if (prev === hostKey) return prev;
+        var known = domains.some(function (item) { return item.domain === prev; });
+        return known ? prev : (hostKey || (domains[0] && domains[0].domain) || "");
+      });
     }).catch(function (error) {
       if (active) setList([]);
       setToast(common.errText(error));
@@ -242,9 +240,10 @@ function DomainsConfig(props) {
     return function () { active = false; };
   }, []);
 
-  // 懒加载：只取当前选中的域；已取过的域直接命中内存缓存，切回不再发请求。
+  // 懒加载：宿主项的数据由 host-pages.cjs 读取，这里不为它发 configCenterGet；
+  // 已取过的域直接命中内存缓存，切回不再发请求。
   React.useEffect(function () {
-    if (!selected) return;
+    if (!selected || selected === hostKey) return;
     if (data[selected]) return;
     loadDomain(selected);
   }, [selected, list]);
@@ -264,10 +263,31 @@ function DomainsConfig(props) {
     }).finally(function () { setBusy(false); });
   }
 
-  if (list === null) return h("div", { className: "wb-msg" }, t.loading);
-  if (!list.length) return h("div", { className: "wb-msg" }, t.empty);
+  // 业务域列表还没回来时先只画宿主项：宿主配置不依赖 wb.configCenterDomains，
+  // 首屏不必等这趟请求（它只影响目录后半段）。
+  if (list === null && !hostKey) return h("div", { className: "wb-msg" }, t.loading);
 
-  var current = list.filter(function (item) { return item.domain === selected; })[0] || list[0];
+  var entries = (list || []).map(function (item) {
+    return {
+      key: item.domain,
+      label: shortName(item.domain),
+      meta: item.activeSchemeName || t.schemeDefault,
+      badge: item.overrideCount || 0,
+    };
+  });
+  if (hostKey) {
+    entries.unshift({
+      key: hostKey,
+      label: hostEntry.label || hostKey,
+      meta: hostEntry.meta || t.schemeDefault,
+      badge: hostEntry.badge || 0,
+      host: true,
+    });
+  }
+  if (!entries.length) return h("div", { className: "wb-msg" }, t.empty);
+
+  var current = entries[0];
+  entries.forEach(function (entry) { if (entry.key === selected) current = entry; });
   var schemeCopy = {
     schemeNone: props.schemeCopy && props.schemeCopy.none,
     schemeDefaultHint: props.schemeCopy && props.schemeCopy.defaultHint,
@@ -276,47 +296,47 @@ function DomainsConfig(props) {
     schemeFromDefault: props.schemeCopy && props.schemeCopy.fromDefault,
     resetDefault: props.resetDefault,
   };
+  var pane = current.host ? hostEntry.pane : domainPane(Object.assign(
+    { t: t, lang: props.lang, busy: busy, data: data[current.key] },
+    schemeCopy,
+    {
+      onSave: function (key, value) {
+        var values = {};
+        values[key] = value;
+        return mutate(current.key, "wb.configCenterSet", { values: values });
+      },
+      onReset: function (key) { return mutate(current.key, "wb.configCenterReset", { keys: [key] }); },
+      onScheme: function (verb, args) {
+        return mutate(current.key, "wb.configCenterScheme" + verb, args, function (snapshot) {
+          // 方案动作会改「当前方案」，清掉缓存强制重读一次声明与值。
+          loadDomain(snapshot.domain || current.key);
+        });
+      },
+    }));
 
   return h("div", { className: "wbh-domains-config" },
-    h("div", { className: "wb-card-head" },
-      h("h3", null, t.section),
-      h("span", { className: "wb-hint" }, t.sectionDesc + " · " + t.hintKey)),
     h("div", { className: "wbh-domains-split" },
-      h(domainDirectory, { key: "dir", t: t, list: list, selected: current ? current.domain : "", onSelect: select }),
+      h(domainDirectory, { key: "dir", t: t, list: entries, selected: current.key, onSelect: select }),
       h("div", {
         key: "pane",
         className: "wb-card wbh-domain-card",
         id: "wbh-domain-pane",
         role: "tabpanel",
-        "aria-labelledby": current ? "wbh-domain-tab-" + current.domain : undefined,
+        "aria-labelledby": "wbh-domain-tab-" + current.key,
       },
-      current
-        ? h("div", { className: "wb-card-head" },
-          h("h3", null, shortName(current.domain)),
-          h("span", { className: "wb-hint" }, current.domain))
-        : null,
-      current
-        ? domainPane(Object.assign({ t: t, lang: props.lang, busy: busy, data: data[current.domain] }, schemeCopy, {
-          onSave: function (key, value) {
-            var values = {};
-            values[key] = value;
-            return mutate(current.domain, "wb.configCenterSet", { values: values });
-          },
-          onReset: function (key) { return mutate(current.domain, "wb.configCenterReset", { keys: [key] }); },
-          onScheme: function (verb, args) {
-            return mutate(current.domain, "wb.configCenterScheme" + verb, args, function (snapshot) {
-              // 方案动作会改「当前方案」，清掉缓存强制重读一次声明与值。
-              loadDomain(snapshot.domain || current.domain);
-            });
-          },
-        }))
-        : null)),
+      h("div", { className: "wb-card-head" },
+        h("h3", null, current.label),
+        current.host && hostEntry.hint
+          ? h("span", { className: "wb-hint" }, hostEntry.hint)
+          : h("span", { className: "wb-hint" }, current.host ? "" : current.key)),
+      pane)),
     toast ? h("div", { className: "wb-toast" }, toast) : null);
 }
 
 module.exports = {
   DomainsConfig: DomainsConfig,
   COPY: COPY,
+  HOST_KEY: HOST_KEY,
   // 兼容既有导出：控件映射已收进共享表单，这里转发同一份实现。
   itemControl: ConfigForm.itemControl,
   unwrapReply: unwrapReply,

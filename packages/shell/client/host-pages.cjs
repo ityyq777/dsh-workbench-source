@@ -12,7 +12,8 @@ var createDataView = require("../../addons/lib/data-view.cjs");
 var CloudSettings = require("./cloud-settings.cjs");
 var ConfigForm = require("./config-form.cjs");
 var schemes = require("../../addons/lib/config-scheme-bar.cjs");
-var DomainsConfig = require("./host-config-domains.cjs").DomainsConfig;
+var DomainsMod = require("./host-config-domains.cjs");
+var DomainsConfig = DomainsMod.DomainsConfig;
 
 /**
  * 数据页的目录由宿主 action 下发（wb.dataTables）：宿主内置平台表 + 各业务域声明
@@ -119,61 +120,65 @@ function configRows(deps, view, items, options) {
 }
 
 /**
- * 配置页的纯渲染部分：拿到 state 就直接出界面，方便自测时不用真的发请求。
- * `view` 里带 state/busy/toast 与保存、重置两个回调。
- * 「云端」分组不再单独出卡，而是作为行注入到云端类型卡里，避免同一件事分散两张卡。
+ * 主从面板里宿主项的内容：方案栏 + 审计/数据备份分组 + 云端设置卡。
+ * 渲染与保存逻辑与合并前一致，只是不再单独占页面最上方；云端偏好行仍按声明注入卡内。
  */
-function configBody(deps, view) {
+function hostConfigPane(deps, view) {
   var jsx = deps.jsx;
   var t = deps.t;
   var state = view.state;
-  var busy = view.busy;
+  if (state.error) return jsx.jsx("div", { className: "wb-err", children: state.error });
+  if (!state.ready) return jsx.jsx("div", { className: "wb-msg", children: t("loading") });
+  var cloudItems = state.items.filter(function (item) { return (item.group || "通用") === "云端"; });
   var cloudRows = null;
-  var body;
-
-  if (state.error) body = jsx.jsx("div", { className: "wb-err", children: state.error });
-  else if (!state.ready) body = jsx.jsx("div", { className: "wb-msg", children: t("loading") });
-  else {
-    var cloudItems = state.items.filter(function (item) { return (item.group || "通用") === "云端"; });
-    if (cloudItems.length) {
-      // 条件判断交给声明（configRows 内统一过滤），这里只负责把行交出去。
-      cloudRows = function (options) {
-        return configRows(deps, view, cloudItems, options);
-      };
-    }
-    // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复。
-    body = ConfigForm.ConfigForm({
-      React: deps.React,
-      items: state.items.filter(function (item) { return (item.group || "通用") !== "云端"; }),
-      values: state.values,
-      overrides: state.overrides,
-      busy: busy,
-      lang: deps.lang,
-      t: t,
-      modules: (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }),
-      resetLabel: t("reset_default"),
-      onSave: view.onSave,
-      onReset: view.onReset,
-    });
+  if (cloudItems.length) {
+    // 条件判断交给声明（configRows 内统一过滤），这里只负责把行交出去。
+    cloudRows = function (options) {
+      return configRows(deps, view, cloudItems, options);
+    };
   }
-
-  return pageShell(deps, t("tab_config"), t("config_desc"), [
-    state.ready && !state.error ? jsx.jsx(schemes.SchemeBar, {
-      prefix: "wbh", lang: deps.lang, schemes: state.schemes, activeId: state.scheme && state.scheme.id, busy: busy,
+  return jsx.jsxs("div", { className: "wbh-domain-pane-body", children: [
+    jsx.jsx(schemes.SchemeBar, {
+      prefix: "wbh", lang: deps.lang, schemes: state.schemes, activeId: state.scheme && state.scheme.id, busy: view.busy,
       copy: { none: t("config_scheme_none"), defaultHint: t("config_scheme_default"), syncedHint: t("config_scheme_local"),
         confirmDelete: t("config_scheme_delete"), fromDefault: t("config_scheme_from_default") },
       onCreate: function (name, from) { view.onScheme("Create", { name: name, from: from }); },
       onRename: function (id, name) { view.onScheme("Rename", { id: id, name: name }); },
       onDelete: function (id) { view.onScheme("Delete", { id: id }); },
       onActivate: function (id) { view.onScheme("Activate", { id: id }); },
-    }, "schemes") : null,
-    body,
+    }, "schemes"),
+    // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复。
+    ConfigForm.ConfigForm({
+      React: deps.React,
+      items: state.items.filter(function (item) { return (item.group || "通用") !== "云端"; }),
+      values: state.values,
+      overrides: state.overrides,
+      busy: view.busy,
+      lang: deps.lang,
+      t: t,
+      modules: (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }),
+      resetLabel: t("reset_default"),
+      onSave: view.onSave,
+      onReset: view.onReset,
+    }),
     jsx.jsx(CloudSettings, {
       React: deps.React, jsx: jsx, api: deps.api, t: t,
       preferenceRows: cloudRows,
       onPreferenceSave: view.onSave,
     }, "cloud"),
-    // 业务域配置：插件只声明 schema，表单由宿主按声明渲染（不再有各自的配置页）。
+  ] });
+}
+
+/**
+ * 配置页的纯渲染部分：页面只剩一个「目录 + 详情」面板。
+ * 宿主偏好作为目录首项交给 DomainsConfig（`host.pane`），业务域由它自己按声明渲染；
+ * `view` 里带 state/busy/toast 与保存、重置两个回调，方便自测时不用真的发请求。
+ */
+function configBody(deps, view) {
+  var jsx = deps.jsx;
+  var t = deps.t;
+  var state = view.state;
+  return pageShell(deps, t("tab_config"), t("config_desc"), [
     jsx.jsx(DomainsConfig, {
       React: deps.React, jsx: jsx, lang: deps.lang, call: hostApi(deps.api).call,
       resetDefault: t("reset_default"),
@@ -181,6 +186,15 @@ function configBody(deps, view) {
         none: t("config_scheme_none"), defaultHint: t("config_scheme_default"),
         syncedHint: t("config_scheme_local"), confirmDelete: t("config_scheme_delete"),
         fromDefault: t("config_scheme_from_default"),
+      },
+      host: {
+        key: DomainsMod.HOST_KEY,
+        label: t("config_host"),
+        hint: t("config_host_hint"),
+        // 目录副标题沿用「当前方案名」口径；没有方案时交给 DomainsConfig 显示「默认值」。
+        meta: state.ready && !state.error && state.scheme ? state.scheme.name : "",
+        badge: state.overrides ? Object.keys(state.overrides).length : 0,
+        pane: hostConfigPane(deps, view),
       },
     }, "domains"),
     view.toast ? jsx.jsx("div", { className: "wb-toast", children: view.toast }) : null,
