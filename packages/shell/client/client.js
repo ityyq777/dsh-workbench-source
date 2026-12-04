@@ -6506,6 +6506,7 @@ var require_cloud_settings = __commonJS({
       var merged = Boolean(props.preferenceRows);
       var modeSaved = cfg && cfg.mode || "none";
       var dirty = Boolean(cfg) && mode !== modeSaved;
+      var strategyRows = merged ? props.preferenceRows({ onSave: savePreference, context: { "cloud.mode": mode } }) : [];
       return jsx2.jsxs("div", { className: "wb-card", children: [
         jsx2.jsxs("div", { className: "wb-sec", children: [
           jsx2.jsx("h3", { children: merged ? t("cloud_card_title") : t("cloud_settings") }),
@@ -6572,16 +6573,13 @@ var require_cloud_settings = __commonJS({
             jsx2.jsx("h3", { children: t("cloud_sync_section") }),
             jsx2.jsx("span", { className: "wb-hint", children: t("cloud_sync_section_hint") })
           ] }),
-          // 仅本机没有云端可同步：整段策略不展示，只留一句解释，避免一排灰控件。
-          // 判定跟着「当前选中的类型」走，切到仅本机立刻收起；各配置项自身也声明了 cloud.mode 条件。
-          mode === "none" ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : jsx2.jsxs("div", { children: [
+          // 仅本机没有云端可同步：条件不满足时行数组为空，只留一句解释，避免一排灰控件。
+          // 判定跟着「当前选中的类型」走，切到仅本机立刻收起。
+          strategyRows.length ? jsx2.jsxs("div", { children: [
             schedule ? jsx2.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " \xB7 " + skipText() : ""].join("") }) : null,
             dirty ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
-            props.preferenceRows({
-              onSave: savePreference,
-              context: { "cloud.mode": mode }
-            })
-          ] })
+            strategyRows
+          ] }) : jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") })
         ] }) : null
       ] });
     };
@@ -6624,6 +6622,304 @@ var require_config_condition = __commonJS({
       });
     }
     module2.exports = { visible, conditionsOf, matches };
+  }
+});
+
+// packages/shell/client/config-form.cjs
+var require_config_form = __commonJS({
+  "packages/shell/client/config-form.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var Condition = require_config_condition();
+    var SW = require_switch();
+    var NF = require_number_field();
+    var UI_ALIAS = {
+      boolean: "switch",
+      number: "slider",
+      string: "input",
+      "string[]": "multiselect"
+    };
+    function keyOf(item) {
+      return String(item.key != null ? item.key : item.id);
+    }
+    function uiTypeOf(item) {
+      return item.uiType || UI_ALIAS[item.type] || item.type || "input";
+    }
+    function labelOf(item) {
+      return item.label || item.name || keyOf(item);
+    }
+    function descriptionOf(item) {
+      return item.description || "";
+    }
+    function optionLabel(option, t) {
+      if (option === null || option === void 0) return "";
+      if (typeof option !== "object") return String(option);
+      if (option.labelKey) return t ? t(option.labelKey) : String(option.labelKey);
+      if (option.label !== void 0) return String(option.label);
+      return String(option.value);
+    }
+    function optionValue(option) {
+      return option !== null && typeof option === "object" ? option.value : option;
+    }
+    function optionsOf(item) {
+      return Array.isArray(item.options) ? item.options : [];
+    }
+    function itemControl(props) {
+      var item = props.item;
+      var ui = uiTypeOf(item);
+      var value = props.value;
+      var busy = Boolean(props.disabled);
+      var save = props.onCommit;
+      var t = props.t;
+      if (ui === "switch") {
+        return h2(SW.Switch, {
+          h: h2,
+          checked: value === true,
+          disabled: busy,
+          label: labelOf(item),
+          onChange: function(next) {
+            save(!!next);
+          }
+        });
+      }
+      if (ui === "slider" || ui === "number") {
+        return h2(NF.NumberField, {
+          h: h2,
+          lang: props.lang,
+          integer: item.integer !== false,
+          value,
+          min: item.min,
+          max: item.max,
+          step: item.step || 1,
+          disabled: busy,
+          label: labelOf(item),
+          onCommit: function(next) {
+            save(next);
+          }
+        });
+      }
+      if (ui === "select") {
+        return h2("select", {
+          className: "wb-input",
+          value: value === void 0 || value === null ? "" : String(value),
+          disabled: busy,
+          "aria-label": labelOf(item),
+          onChange: function(event) {
+            save(event.target.value);
+          }
+        }, optionsOf(item).map(function(option) {
+          var optionVal = optionValue(option);
+          return h2("option", { key: String(optionVal), value: String(optionVal) }, optionLabel(option, t));
+        }));
+      }
+      if (ui === "multiselect") {
+        var picked = Array.isArray(value) ? value : [];
+        return h2(
+          "div",
+          { className: "wbh-config-checks", role: "group", "aria-label": labelOf(item) },
+          optionsOf(item).map(function(option) {
+            var optionVal = optionValue(option);
+            var on = picked.indexOf(optionVal) >= 0;
+            return h2(
+              "label",
+              { key: String(optionVal), className: "wbh-config-check" },
+              h2("input", {
+                type: "checkbox",
+                checked: on,
+                disabled: busy,
+                onChange: function() {
+                  save(on ? picked.filter(function(each) {
+                    return each !== optionVal;
+                  }) : picked.concat([optionVal]));
+                }
+              }),
+              h2("span", null, optionLabel(option, t))
+            );
+          })
+        );
+      }
+      if (ui === "textarea") {
+        return h2("textarea", {
+          className: "wb-input wbh-config-textarea",
+          value: value === void 0 || value === null ? "" : String(value),
+          disabled: busy,
+          "aria-label": labelOf(item),
+          maxLength: item.maxLength || void 0,
+          onChange: function(event) {
+            save(event.target.value);
+          }
+        });
+      }
+      if (ui === "modules") {
+        return moduleControl(props);
+      }
+      return h2("input", {
+        className: "wb-input",
+        type: "text",
+        value: value === void 0 || value === null ? "" : String(value),
+        disabled: busy,
+        "aria-label": labelOf(item),
+        maxLength: item.maxLength || void 0,
+        onChange: function(event) {
+          save(event.target.value);
+        }
+      });
+    }
+    function moduleControl(props) {
+      var t = props.t || function(key) {
+        return key;
+      };
+      var selected = props.value;
+      var all = !Array.isArray(selected);
+      var modules = Array.isArray(props.modules) ? props.modules : [];
+      return h2(
+        "fieldset",
+        { className: "wbh-modules", disabled: Boolean(props.disabled) },
+        h2("legend", null, t("config_modules")),
+        h2(
+          "label",
+          null,
+          h2("input", {
+            type: "checkbox",
+            checked: all,
+            onChange: function(event) {
+              props.onCommit(event.target.checked ? null : modules.map(function(entry) {
+                return entry.id;
+              }));
+            }
+          }),
+          t("config_dynamic_all")
+        ),
+        modules.map(function(entry) {
+          return h2(
+            "label",
+            { key: entry.id },
+            h2("input", {
+              type: "checkbox",
+              checked: all || selected.indexOf(entry.id) >= 0,
+              disabled: all,
+              onChange: function(event) {
+                props.onCommit(event.target.checked ? selected.concat(entry.id) : selected.filter(function(id) {
+                  return id !== entry.id;
+                }));
+              }
+            }),
+            entry.title || entry.id
+          );
+        })
+      );
+    }
+    function ConfigRow(props) {
+      var item = props.item;
+      var key = keyOf(item);
+      var t = props.t;
+      var overridden = Boolean(props.overrides && props.overrides[key] !== void 0);
+      var reason = props.disabledIds && props.disabledIds[key] || "";
+      var disabled = Boolean(props.busy || props.disabled || reason);
+      var control = itemControl({
+        item,
+        value: props.values ? props.values[key] : void 0,
+        disabled,
+        lang: props.lang,
+        t,
+        modules: props.modules,
+        onCommit: function(next) {
+          props.onSave(key, next);
+        }
+      });
+      return h2(
+        "div",
+        { key, className: "wbh-config-row" + (disabled ? " off" : "") },
+        h2(
+          "div",
+          { className: "wbh-config-text" },
+          h2("div", { className: "wbh-config-label" }, labelOf(item)),
+          descriptionOf(item) ? h2("div", { className: "wb-hint" }, descriptionOf(item)) : null,
+          reason ? h2("div", { className: "wb-hint wbh-row-lock" }, reason) : null
+        ),
+        h2(
+          "div",
+          { className: "wbh-config-ctl" },
+          control,
+          overridden ? h2("button", {
+            type: "button",
+            className: "wb-link",
+            disabled,
+            onClick: function() {
+              props.onReset(key);
+            }
+          }, props.resetLabel || (typeof t === "function" ? t("reset_default") : "\u6062\u590D\u9ED8\u8BA4")) : null
+        )
+      );
+    }
+    function visibleItems(props) {
+      var values = props.values || {};
+      return (props.items || []).filter(function(item) {
+        return Condition.visible(item, values, props.context || null);
+      });
+    }
+    function ConfigRows(props) {
+      return visibleItems(props).map(function(item) {
+        return ConfigRow(Object.assign({}, props, { item }));
+      });
+    }
+    function groupOf(items) {
+      var order = [];
+      var map = {};
+      items.forEach(function(item) {
+        var key = item.group || "__loose";
+        if (!map[key]) {
+          map[key] = [];
+          order.push(key);
+        }
+        map[key].push(item);
+      });
+      return order.map(function(key) {
+        return { key, items: map[key] };
+      });
+    }
+    function ConfigForm(props) {
+      var declared = Array.isArray(props.groups) ? props.groups : [];
+      var rank = {};
+      var titles = {};
+      declared.forEach(function(group, index) {
+        rank[group.key] = index;
+        titles[group.key] = group.title || group.label || group.key;
+      });
+      var entries = groupOf(visibleItems(props));
+      entries.sort(function(a, b) {
+        var ra = rank[a.key] === void 0 ? 999 : rank[a.key];
+        var rb = rank[b.key] === void 0 ? 999 : rank[b.key];
+        return ra - rb;
+      });
+      var renderGroup = props.renderGroup || function(group, rows) {
+        return h2(
+          "div",
+          { key: group.key, className: "wb-card" },
+          h2("div", { className: "wb-card-head" }, h2("h3", null, titles[group.key] || group.key)),
+          rows
+        );
+      };
+      return entries.map(function(group) {
+        var title = titles[group.key] || (group.key === "__loose" ? props.looseTitle || group.key : group.key);
+        var rows = group.items.map(function(item) {
+          return ConfigRow(Object.assign({}, props, { item }));
+        });
+        return renderGroup({ key: group.key, title, items: group.items }, rows);
+      });
+    }
+    module2.exports = {
+      ConfigForm,
+      ConfigRows,
+      ConfigRow,
+      itemControl,
+      uiTypeOf,
+      keyOf,
+      labelOf,
+      optionLabel,
+      optionValue
+    };
   }
 });
 
@@ -6755,10 +7051,8 @@ var require_host_config_domains = __commonJS({
     var React = require("react");
     var h2 = React.createElement;
     var createCommon = require_client_common();
-    var SW = require_switch();
-    var NF = require_number_field();
     var schemes = require_config_scheme_bar();
-    var Condition = require_config_condition();
+    var ConfigForm = require_config_form();
     var common = createCommon("wbh");
     var Disc = require_disclosure().createDisclosure(React).Disclosure;
     var LAST_DOMAIN_KEY = "wb.configDomains.last";
@@ -6819,157 +7113,37 @@ var require_host_config_domains = __commonJS({
     function shortName(domain) {
       return String(domain || "").replace(/^wb-addon-/, "");
     }
-    function itemControl(props) {
-      var item = props.item;
-      var value = props.values[item.key];
-      var save = props.onSave;
-      var busy = props.busy;
-      var t = props.t;
-      if (item.uiType === "switch") {
-        return h2(SW.Switch, { h: h2, checked: value === true, disabled: busy, label: item.name, onChange: function(next) {
-          save(item.key, !!next);
-        } });
-      }
-      if (item.uiType === "slider") {
-        return h2(NF.NumberField, {
-          h: h2,
-          lang: props.lang,
-          integer: true,
-          value,
-          min: item.min,
-          max: item.max,
-          step: item.step || 1,
-          disabled: busy,
-          label: item.name,
-          onCommit: function(next) {
-            save(item.key, next);
-          }
-        });
-      }
-      if (item.uiType === "select") {
-        return h2("select", {
-          className: "wb-input",
-          value: value === void 0 ? "" : String(value),
-          disabled: busy,
-          "aria-label": item.name,
-          onChange: function(e) {
-            save(item.key, e.target.value);
-          }
-        }, (item.options || []).map(function(option) {
-          return h2("option", { key: String(option.value), value: String(option.value) }, option.label || String(option.value));
-        }));
-      }
-      if (item.uiType === "multiselect") {
-        var picked = Array.isArray(value) ? value : [];
-        return h2(
-          "div",
-          { className: "wbh-config-checks", role: "group", "aria-label": item.name },
-          (item.options || []).map(function(option) {
-            var on = picked.indexOf(option.value) >= 0;
-            return h2(
-              "label",
-              { key: String(option.value), className: "wbh-config-check" },
-              h2("input", {
-                type: "checkbox",
-                checked: on,
-                disabled: busy,
-                onChange: function() {
-                  save(item.key, on ? picked.filter(function(v) {
-                    return v !== option.value;
-                  }) : picked.concat([option.value]));
-                }
-              }),
-              h2("span", null, option.label || String(option.value))
-            );
-          })
-        );
-      }
-      if (item.uiType === "textarea") {
-        return h2("textarea", {
-          className: "wb-input wbh-config-textarea",
-          value: value === void 0 ? "" : String(value),
-          disabled: busy,
-          "aria-label": item.name,
-          maxLength: item.maxLength || void 0,
-          onChange: function(e) {
-            save(item.key, e.target.value);
-          }
-        });
-      }
-      return h2("input", {
-        className: "wb-input",
-        type: "text",
-        value: value === void 0 ? "" : String(value),
-        disabled: busy,
-        "aria-label": item.name,
-        maxLength: item.maxLength || void 0,
-        onChange: function(e) {
-          save(item.key, e.target.value);
-        }
-      });
-    }
     function domainPane(props) {
       var t = props.t;
       var data = props.data;
       if (!data) return h2("div", { className: "wb-msg" }, t.loading);
       if (data.error) return h2("div", { className: "wb-err" }, data.error);
       if (!data.declared) return h2("div", { className: "wb-err" }, t.noItems);
-      var groups = (data.declared.groups || []).slice();
-      var declared = (data.declared.items || []).filter(function(item) {
-        return Condition.visible(item, data.values, null);
-      });
-      var loose = declared.filter(function(item) {
-        return !groups.some(function(group) {
-          return group.key === item.group;
-        });
-      });
-      if (loose.length) groups.push({ key: "__loose", title: t.groupDefault, order: 999 });
-      if (groups.length) groups.sort(function(a, b) {
+      var groups = (data.declared.groups || []).slice().sort(function(a, b) {
         return (a.order || 0) - (b.order || 0);
       });
-      var inGroup = function(key) {
-        return declared.filter(function(item) {
-          return key === "__loose" ? !groups.some(function(g) {
-            return g.key === item.group;
-          }) : item.group === key;
-        });
-      };
-      var rows = groups.map(function(group) {
-        return { group, items: inGroup(group.key) };
-      }).filter(function(entry) {
-        return entry.items.length > 0;
-      }).map(function(entry) {
-        var group = entry.group;
-        var items = entry.items;
-        return h2(Disc, {
-          key: group.key,
-          className: "wbh-config-group",
-          title: group.title || group.key,
-          meta: t.groupMeta.replace("{n}", String(items.length)),
-          defaultOpen: true
-        }, items.map(function(item) {
-          var overridden = data.overrides && data.overrides[item.key] !== void 0;
-          return h2(
-            "div",
-            { key: item.key, className: "wbh-config-row" },
-            h2(
-              "div",
-              { className: "wbh-config-text" },
-              h2("div", { className: "wbh-config-label" }, item.name),
-              item.description ? h2("div", { className: "wb-hint" }, item.description) : null
-            ),
-            h2(
-              "div",
-              { className: "wbh-config-ctl" },
-              itemControl({ item, values: data.values, busy: props.busy, lang: props.lang, t, onSave: function(key, value) {
-                props.onSave(key, value);
-              } }),
-              overridden ? h2("button", { type: "button", className: "wb-link", disabled: props.busy, onClick: function() {
-                props.onReset(item.key);
-              } }, t.resetDefault || "\u6062\u590D\u9ED8\u8BA4") : null
-            )
-          );
-        }));
+      var rows = ConfigForm.ConfigForm({
+        React,
+        items: data.declared.items || [],
+        groups,
+        looseTitle: t.groupDefault,
+        values: data.values,
+        overrides: data.overrides,
+        busy: props.busy,
+        lang: props.lang,
+        t,
+        resetLabel: props.resetDefault,
+        onSave: props.onSave,
+        onReset: props.onReset,
+        renderGroup: function(group, groupRows) {
+          return h2(Disc, {
+            key: group.key,
+            className: "wbh-config-group",
+            title: group.title,
+            meta: t.groupMeta.replace("{n}", String(group.items.length)),
+            defaultOpen: true
+          }, groupRows);
+        }
       });
       return h2(
         "div",
@@ -7199,7 +7373,8 @@ var require_host_config_domains = __commonJS({
     module2.exports = {
       DomainsConfig,
       COPY,
-      itemControl,
+      // 兼容既有导出：控件映射已收进共享表单，这里转发同一份实现。
+      itemControl: ConfigForm.itemControl,
       unwrapReply,
       domainPane,
       domainDirectory
@@ -7213,10 +7388,8 @@ var require_host_pages = __commonJS({
     "use strict";
     var createDataView = require_data_view();
     var CloudSettings = require_cloud_settings();
-    var Condition = require_config_condition();
+    var ConfigForm = require_config_form();
     var schemes = require_config_scheme_bar();
-    var SW = require_switch();
-    var NF = require_number_field();
     var DomainsConfig = require_host_config_domains().DomainsConfig;
     function catalogLoader(api) {
       return api.call("wb.dataTables", {});
@@ -7266,38 +7439,6 @@ var require_host_pages = __commonJS({
         React.createElement(props.component, Object.assign({}, props, { preferences: prefs.values }))
       );
     }
-    function moduleControl(h2, deps, view, item) {
-      var ids = view.state.values[item.id];
-      var all = !Array.isArray(ids);
-      var modules = (deps.addons || []).filter(function(a) {
-        return a.backup && a.backup.export;
-      });
-      function save(next) {
-        view.onSave(item.id, next);
-      }
-      return h2(
-        "fieldset",
-        { className: "wbh-modules", disabled: view.busy },
-        h2("legend", null, deps.t("config_modules")),
-        h2("label", null, h2("input", { type: "checkbox", checked: all, onChange: function(e) {
-          save(e.target.checked ? null : modules.map(function(a) {
-            return a.id;
-          }));
-        } }), deps.t("config_dynamic_all")),
-        modules.map(function(a) {
-          return h2("label", { key: a.id }, h2("input", {
-            type: "checkbox",
-            checked: all || ids.includes(a.id),
-            disabled: all,
-            onChange: function(e) {
-              save(e.target.checked ? ids.concat(a.id) : ids.filter(function(id) {
-                return id !== a.id;
-              }));
-            }
-          }), a.title || a.id);
-        })
-      );
-    }
     function pageShell(deps, title, desc, body) {
       var jsx2 = deps.jsx;
       return jsx2.jsxs("div", { className: "wb-root", children: [
@@ -7317,79 +7458,24 @@ var require_host_pages = __commonJS({
       );
     }
     function configRows(deps, view, items, options) {
-      var jsx2 = deps.jsx;
-      var t = deps.t;
-      var h2 = deps.React.createElement;
-      var state = view.state;
-      var busy = view.busy;
       var opts = options || {};
-      var disabledIds = opts.disabledIds || {};
-      var save = opts.onSave || view.onSave;
-      var context = opts.context || null;
-      return items.filter(function(item) {
-        return Condition.visible(item, state.values, context);
-      }).map(function(item) {
-        var overridden = state.overrides[item.id] !== void 0;
-        var reason = disabledIds[item.id] || "";
-        var itemDisabled = busy || opts.disabled === true || Boolean(reason);
-        var control;
-        if (item.id === "backup.moduleIds") {
-          control = moduleControl(h2, deps, view, item);
-        } else if (item.id === "backup.exportFormat") {
-          control = h2(
-            "select",
-            {
-              className: "wb-input",
-              value: state.values[item.id],
-              disabled: itemDisabled,
-              "aria-label": t("config_format"),
-              onChange: function(e) {
-                save(item.id, e.target.value);
-              }
-            },
-            ["zip", "json", "csv", "txt"].map(function(fmt) {
-              return h2("option", { key: fmt, value: fmt }, t("backup_fmt_" + fmt));
-            })
-          );
-        } else if (item.type === "boolean") {
-          control = jsx2.jsx(SW.Switch, {
-            h: h2,
-            checked: state.values[item.id] === true,
-            disabled: itemDisabled,
-            label: item.label,
-            onChange: function(next) {
-              save(item.id, !!next);
-            }
-          });
-        } else {
-          control = jsx2.jsx(NF.NumberField, {
-            h: h2,
-            lang: deps.lang,
-            integer: true,
-            value: state.values[item.id],
-            min: item.min,
-            max: item.max,
-            step: item.step || 1,
-            disabled: itemDisabled,
-            label: item.label,
-            onCommit: function(next) {
-              save(item.id, next);
-            }
-          });
-        }
-        return jsx2.jsxs("div", { className: "wbh-config-row" + (itemDisabled ? " off" : ""), children: [
-          jsx2.jsxs("div", { className: "wbh-config-text", children: [
-            jsx2.jsx("div", { className: "wbh-config-label", children: item.label }),
-            jsx2.jsx("div", { className: "wb-hint", children: item.description || "" }),
-            reason ? jsx2.jsx("div", { className: "wb-hint wbh-row-lock", children: reason }) : null
-          ] }),
-          jsx2.jsxs("div", { className: "wbh-config-ctl", children: [
-            control,
-            overridden ? jsx2.jsx("button", { type: "button", className: "wb-link", disabled: itemDisabled, onClick: function() {
-              view.onReset(item.id);
-            }, children: t("reset_default") }) : null
-          ] })
-        ] }, item.id);
+      return ConfigForm.ConfigRows({
+        React: deps.React,
+        items,
+        values: view.state.values,
+        overrides: view.state.overrides,
+        busy: view.busy,
+        disabled: opts.disabled === true,
+        disabledIds: opts.disabledIds,
+        lang: deps.lang,
+        t: deps.t,
+        context: opts.context || null,
+        modules: (deps.addons || []).filter(function(a) {
+          return a.backup && a.backup.export;
+        }),
+        resetLabel: deps.t("reset_default"),
+        onSave: opts.onSave || view.onSave,
+        onReset: view.onReset
       });
     }
     function configBody(deps, view) {
@@ -7402,11 +7488,6 @@ var require_host_pages = __commonJS({
       if (state.error) body = jsx2.jsx("div", { className: "wb-err", children: state.error });
       else if (!state.ready) body = jsx2.jsx("div", { className: "wb-msg", children: t("loading") });
       else {
-        var groups = [];
-        state.items.forEach(function(item) {
-          var group = item.group || "\u901A\u7528";
-          if (groups.indexOf(group) < 0) groups.push(group);
-        });
         var cloudItems = state.items.filter(function(item) {
           return (item.group || "\u901A\u7528") === "\u4E91\u7AEF";
         });
@@ -7415,18 +7496,23 @@ var require_host_pages = __commonJS({
             return configRows(deps, view, cloudItems, options);
           };
         }
-        body = groups.filter(function(group) {
-          return group !== "\u4E91\u7AEF";
-        }).map(function(group) {
-          var rows = configRows(deps, view, state.items.filter(function(item) {
-            return (item.group || "\u901A\u7528") === group;
-          }), null);
-          if (!rows.length) return null;
-          return jsx2.jsxs("div", { className: "wb-card", children: [
-            jsx2.jsx("div", { className: "wb-card-head", children: jsx2.jsx("h3", { children: group }) }),
-            rows
-          ] }, group);
-        }).filter(Boolean);
+        body = ConfigForm.ConfigForm({
+          React: deps.React,
+          items: state.items.filter(function(item) {
+            return (item.group || "\u901A\u7528") !== "\u4E91\u7AEF";
+          }),
+          values: state.values,
+          overrides: state.overrides,
+          busy,
+          lang: deps.lang,
+          t,
+          modules: (deps.addons || []).filter(function(a) {
+            return a.backup && a.backup.export;
+          }),
+          resetLabel: t("reset_default"),
+          onSave: view.onSave,
+          onReset: view.onReset
+        });
       }
       return pageShell(deps, t("tab_config"), t("config_desc"), [
         state.ready && !state.error ? jsx2.jsx(schemes.SchemeBar, {

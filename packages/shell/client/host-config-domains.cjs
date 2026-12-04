@@ -12,10 +12,8 @@
 var React = require("react");
 var h = React.createElement;
 var createCommon = require("../../addons/lib/client-common.cjs");
-var SW = require("../../addons/lib/switch.cjs");
-var NF = require("../../addons/lib/number-field.cjs");
 var schemes = require("../../addons/lib/config-scheme-bar.cjs");
-var Condition = require("./config-condition.cjs");
+var ConfigForm = require("./config-form.cjs");
 
 var common = createCommon("wbh");
 
@@ -87,60 +85,6 @@ function shortName(domain) {
   return String(domain || "").replace(/^wb-addon-/, "");
 }
 
-/** 每个配置项按 uiType 选控件；值类型只用于比较与提交，不参与控件选择。 */
-function itemControl(props) {
-  var item = props.item;
-  var value = props.values[item.key];
-  var save = props.onSave;
-  var busy = props.busy;
-  var t = props.t;
-  if (item.uiType === "switch") {
-    return h(SW.Switch, { h: h, checked: value === true, disabled: busy, label: item.name, onChange: function (next) { save(item.key, !!next); } });
-  }
-  if (item.uiType === "slider") {
-    return h(NF.NumberField, {
-      h: h, lang: props.lang, integer: true, value: value, min: item.min, max: item.max,
-      step: item.step || 1, disabled: busy, label: item.name, onCommit: function (next) { save(item.key, next); },
-    });
-  }
-  if (item.uiType === "select") {
-    return h("select", {
-      className: "wb-input", value: value === undefined ? "" : String(value), disabled: busy, "aria-label": item.name,
-      onChange: function (e) { save(item.key, e.target.value); },
-    }, (item.options || []).map(function (option) {
-      return h("option", { key: String(option.value), value: String(option.value) }, option.label || String(option.value));
-    }));
-  }
-  if (item.uiType === "multiselect") {
-    // 多选清单按仓库约定用原生 checkbox，不做自定义多选组件。
-    var picked = Array.isArray(value) ? value : [];
-    return h("div", { className: "wbh-config-checks", role: "group", "aria-label": item.name },
-      (item.options || []).map(function (option) {
-        var on = picked.indexOf(option.value) >= 0;
-        return h("label", { key: String(option.value), className: "wbh-config-check" },
-          h("input", {
-            type: "checkbox", checked: on, disabled: busy,
-            onChange: function () {
-              save(item.key, on ? picked.filter(function (v) { return v !== option.value; }) : picked.concat([option.value]));
-            },
-          }),
-          h("span", null, option.label || String(option.value)));
-      }));
-  }
-  if (item.uiType === "textarea") {
-    return h("textarea", {
-      className: "wb-input wbh-config-textarea", value: value === undefined ? "" : String(value), disabled: busy,
-      "aria-label": item.name, maxLength: item.maxLength || undefined,
-      onChange: function (e) { save(item.key, e.target.value); },
-    });
-  }
-  return h("input", {
-    className: "wb-input", type: "text", value: value === undefined ? "" : String(value), disabled: busy,
-    "aria-label": item.name, maxLength: item.maxLength || undefined,
-    onChange: function (e) { save(item.key, e.target.value); },
-  });
-}
-
 /** 右侧单域内容：不套卡片外壳，由主从布局的右栏负责。 */
 function domainPane(props) {
   var t = props.t;
@@ -149,47 +93,30 @@ function domainPane(props) {
   if (data.error) return h("div", { className: "wb-err" }, data.error);
   // 声明缺失说明宿主没把该域的 config 登记进来（或返回形状不对），给可读错误而不是整页抛异常。
   if (!data.declared) return h("div", { className: "wb-err" }, t.noItems);
-  var groups = (data.declared.groups || []).slice();
-  // 条件不满足的项直接不渲染（不是禁用）：声明里写条件，页面不再逐处手写判断。
-  var declared = (data.declared.items || []).filter(function (item) {
-    return Condition.visible(item, data.values, null);
-  });
-  var loose = declared.filter(function (item) {
-    return !groups.some(function (group) { return group.key === item.group; });
-  });
-  if (loose.length) groups.push({ key: "__loose", title: t.groupDefault, order: 999 });
-  if (groups.length) groups.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-  var inGroup = function (key) {
-    return declared.filter(function (item) {
-      return key === "__loose" ? !groups.some(function (g) { return g.key === item.group; }) : item.group === key;
-    });
-  };
-  var rows = groups.map(function (group) {
-    return { group: group, items: inGroup(group.key) };
-  }).filter(function (entry) {
-    // 整组都被条件隐藏时不留空折叠块。
-    return entry.items.length > 0;
-  }).map(function (entry) {
-    var group = entry.group;
-    var items = entry.items;
-    return h(Disc, {
-      key: group.key,
-      className: "wbh-config-group",
-      title: group.title || group.key,
-      meta: t.groupMeta.replace("{n}", String(items.length)),
-      defaultOpen: true,
-    }, items.map(function (item) {
-      var overridden = data.overrides && data.overrides[item.key] !== undefined;
-      return h("div", { key: item.key, className: "wbh-config-row" },
-        h("div", { className: "wbh-config-text" },
-          h("div", { className: "wbh-config-label" }, item.name),
-          item.description ? h("div", { className: "wb-hint" }, item.description) : null),
-        h("div", { className: "wbh-config-ctl" },
-          itemControl({ item: item, values: data.values, busy: props.busy, lang: props.lang, t: t, onSave: function (key, value) { props.onSave(key, value); } }),
-          overridden
-            ? h("button", { type: "button", className: "wb-link", disabled: props.busy, onClick: function () { props.onReset(item.key); } }, t.resetDefault || "恢复默认")
-            : null));
-    }));
+  var groups = (data.declared.groups || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  // 行与条件过滤交给共享表单；这里只负责「声明里的分组顺序」和折叠块外壳。
+  var rows = ConfigForm.ConfigForm({
+    React: React,
+    items: data.declared.items || [],
+    groups: groups,
+    looseTitle: t.groupDefault,
+    values: data.values,
+    overrides: data.overrides,
+    busy: props.busy,
+    lang: props.lang,
+    t: t,
+    resetLabel: props.resetDefault,
+    onSave: props.onSave,
+    onReset: props.onReset,
+    renderGroup: function (group, groupRows) {
+      return h(Disc, {
+        key: group.key,
+        className: "wbh-config-group",
+        title: group.title,
+        meta: t.groupMeta.replace("{n}", String(group.items.length)),
+        defaultOpen: true,
+      }, groupRows);
+    },
   });
   return h("div", { className: "wbh-domain-pane-body" },
     h(schemes.SchemeBar, {
@@ -390,7 +317,8 @@ function DomainsConfig(props) {
 module.exports = {
   DomainsConfig: DomainsConfig,
   COPY: COPY,
-  itemControl: itemControl,
+  // 兼容既有导出：控件映射已收进共享表单，这里转发同一份实现。
+  itemControl: ConfigForm.itemControl,
   unwrapReply: unwrapReply,
   domainPane: domainPane,
   domainDirectory: domainDirectory,

@@ -296,12 +296,19 @@ for (const saved of [undefined, 'none', 'private', 'shared']) {
   const seen = [];
   const render = () => mount.render(() => CloudSettings({
     ...deps, api, React: mount.react,
-    preferenceRows: (options) => { seen.push(options || {}); return []; },
+    preferenceRows: (options) => {
+      seen.push(options || {});
+      return (options && options.context && options.context['cloud.mode'] === 'none')
+        ? [] : [mount.react.createElement('div', { className: 'strategy-row' })];
+    },
   }));
-  render(); await Promise.resolve(); render(); await Promise.resolve();
-  const isNone = !saved || saved === 'none';
-  assert.equal(seen.length, isNone ? 0 : 1, '仅本机不应渲染同步策略行：' + saved);
-  if (!isNone) assert.equal(seen[0].context && seen[0].context['cloud.mode'], saved, '云端模式要作为上下文键传入');
+  render(); await Promise.resolve(); const loaded = render();
+  const mode = saved || 'none';
+  // 行由声明条件决定：策略段始终问一次表单，仅本机时拿到空数组，只留一句说明。
+  assert.ok(seen.length >= 1, '策略段应始终交给共享表单：' + saved);
+  assert.equal(seen[seen.length - 1].context && seen[seen.length - 1].context['cloud.mode'], mode, '云端模式要作为上下文键传入');
+  assert.equal(elements(loaded, n => n.props?.children === 'cloud_sync_none_hint').length, mode === 'none' ? 1 : 0, '仅本机只留说明');
+  assert.equal(elements(loaded, n => n.props?.className === 'wb-hint wbh-schedule-line').length, mode === 'none' ? 0 : 1, '仅本机不显示调度状态行');
 }
 
 // 切换类型要先于保存生效：已保存 private、草稿切到仅本机时，策略行必须立刻收起（不必等保存）。
@@ -316,15 +323,18 @@ for (const saved of [undefined, 'none', 'private', 'shared']) {
   const seen = [];
   const render = () => mount.render(() => CloudSettings({
     ...deps, api, React: mount.react,
-    preferenceRows: (options) => { seen.push(options || {}); return []; },
+    preferenceRows: (options) => {
+      seen.push(options || {});
+      return (options && options.context && options.context['cloud.mode'] === 'none')
+        ? [] : [mount.react.createElement('div', { className: 'strategy-row' })];
+    },
   }));
   render(); await Promise.resolve();
   const loaded = render();
-  assert.equal(seen.length, 1, '已保存 private 时应渲染策略行');
-  assert.equal(seen[0].context['cloud.mode'], 'private');
+  assert.equal(seen[seen.length - 1].context['cloud.mode'], 'private');
   elements(loaded, n => n.props?.children === 'cloud_mode_none')[0].onClick();
   const switched = render();
-  assert.equal(seen.length, 1, '切到仅本机后不应再渲染策略行（草稿即生效）');
+  assert.equal(seen[seen.length - 1].context['cloud.mode'], 'none', '切到仅本机后上下文立即变化（草稿即生效）');
   assert.equal(elements(switched, n => n.props?.children === 'cloud_sync_none_hint').length, 1, '切到仅本机后要给出说明');
 }
 

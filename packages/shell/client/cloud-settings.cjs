@@ -106,6 +106,8 @@ module.exports = function CloudSettings(props) {
     var merged = Boolean(props.preferenceRows);
     var modeSaved = (cfg && cfg.mode) || "none";
     var dirty = Boolean(cfg) && mode !== modeSaved;
+    // 策略行完全由声明驱动：仅本机时四项的 cloud.mode 条件都不满足，这里自然拿到空数组。
+    var strategyRows = merged ? props.preferenceRows({ onSave: savePreference, context: { "cloud.mode": mode } }) : [];
 
     return jsx.jsxs("div", { className: "wb-card", children: [
       jsx.jsxs("div", { className: "wb-sec", children: [
@@ -171,16 +173,13 @@ module.exports = function CloudSettings(props) {
           jsx.jsx("h3", { children: t("cloud_sync_section") }),
           jsx.jsx("span", { className: "wb-hint", children: t("cloud_sync_section_hint") }),
         ] }),
-        // 仅本机没有云端可同步：整段策略不展示，只留一句解释，避免一排灰控件。
-        // 判定跟着「当前选中的类型」走，切到仅本机立刻收起；各配置项自身也声明了 cloud.mode 条件。
-        mode === "none" ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }) : jsx.jsxs("div", { children: [
+        // 仅本机没有云端可同步：条件不满足时行数组为空，只留一句解释，避免一排灰控件。
+        // 判定跟着「当前选中的类型」走，切到仅本机立刻收起。
+        strategyRows.length ? jsx.jsxs("div", { children: [
           schedule ? jsx.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " · " + skipText() : ""].join("") }) : null,
           dirty ? jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
-          props.preferenceRows({
-            onSave: savePreference,
-            context: { "cloud.mode": mode },
-          }),
-        ] }),
+          strategyRows,
+        ] }) : jsx.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") }),
       ] }) : null,
     ] });
 };
