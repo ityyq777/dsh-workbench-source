@@ -14,7 +14,6 @@ var ICONS = {
   addons: require("lucide-react/icons/package").default,
   data: require("lucide-react/icons/database").default,
   config: require("lucide-react/icons/sliders-horizontal").default,
-  backup: require("lucide-react/icons/hard-drive-download").default,
   audit: require("lucide-react/icons/scroll-text").default,
   account: require("lucide-react/icons/refresh-cw").default,
 };

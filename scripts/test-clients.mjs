@@ -72,7 +72,7 @@ try {
     yield node;
     for (const child of [node.props?.children].flat(Infinity)) yield* nodes(child);
   }
-  for (const tab of ["tab_actions", "tab_backup", "tab_audit", "tab_account"]) {
+  for (const tab of ["tab_actions", "tab_audit", "tab_account"]) {
     const entry = [...nodes(renderPage())].find(n => n.type === "button" && [...nodes(n)].some(c => c.props?.children === tab));
     if (!entry) throw new Error("missing home entry: " + tab);
     entry.props.onClick();
@@ -81,11 +81,42 @@ try {
     page.find(n => n.props?.className === "wb-back").props.onClick();
     if (![...nodes(renderPage())].some(n => n.props?.className === "wb-hero")) throw new Error("return home failed: " + tab);
   }
-  // 插件页升级风险提示：版本操作区上方必须可见，且「打开数据备份」能直达备份页；
-  // 返回首页后插件页入口仍在（验收里「返回后仍可检查更新和切换版本」）。
   function entryOf(label) {
     return [...nodes(renderPage())].find(n => n.type === "button" && [...nodes(n)].some(c => c.props?.children === label));
   }
+  // 「数据」与「数据备份」合并为一页两页签：首页不再有独立备份入口，默认落在「浏览」页签。
+  if (entryOf("tab_backup")) throw new Error("home still has a separate backup entry");
+  const dataEntry = entryOf("tab_data");
+  if (!dataEntry) throw new Error("missing home entry: tab_data");
+  dataEntry.props.onClick();
+  let dataNodes = [...nodes(renderPage())];
+  if (!dataNodes.some(n => n.type === "h2" && n.props.children === "tab_data")) throw new Error("missing heading: tab_data");
+  const dataTabs = () => dataNodes.filter(n => n.type === "button" && n.props?.role === "tab");
+  let tabs = dataTabs();
+  if (tabs.length !== 2) throw new Error("data page tabs = " + tabs.length);
+  if (tabs[0].props.children !== "tab_data_browse" || tabs[1].props.children !== "tab_data_backup") throw new Error("unexpected data page tabs");
+  if (tabs[0].props["aria-selected"] !== true) throw new Error("merged data page should default to the browse tab");
+  // 默认浏览页签只读数据表，不挂备份面板（备份面板挂载时会读配置中心）。
+  if (!dataNodes.some(n => n.props?.className === "wb-data-pane" && !n.props.hidden)) throw new Error("browse panel missing");
+  if (dataNodes.some(n => n.props?.className === "wb-data-pane" && n.props.hidden === false && n.props.id === "wb-data-panel-backup")) throw new Error("backup panel mounted before its tab is opened");
+  tabs[1].props.onClick();
+  dataNodes = [...nodes(renderPage())];
+  tabs = dataTabs();
+  if (tabs[1].props["aria-selected"] !== true) throw new Error("backup tab not selected after click");
+  const panelOf = id => dataNodes.find(n => n.props?.id === id);
+  if (!panelOf("wb-data-panel-backup") || panelOf("wb-data-panel-backup").props.hidden) throw new Error("backup panel not shown");
+  if (!panelOf("wb-data-panel-data") || !panelOf("wb-data-panel-data").props.hidden) throw new Error("browse panel should be hidden");
+  // ←/→ 在页签间切换。
+  const tablist = dataNodes.find(n => n.props?.role === "tablist" && n.props?.className === "wb-page-tabs");
+  if (!tablist) throw new Error("data page tablist missing");
+  tablist.props.onKeyDown({ key: "ArrowLeft", preventDefault() {} });
+  dataNodes = [...nodes(renderPage())];
+  if (dataTabs()[0].props["aria-selected"] !== true) throw new Error("ArrowLeft did not switch back to browse");
+  dataNodes.find(n => n.props?.className === "wb-back").props.onClick();
+  if (![...nodes(renderPage())].some(n => n.props?.className === "wb-hero")) throw new Error("return home failed from data page");
+  if (!entryOf("tab_data")) throw new Error("data entry lost after returning home");
+  // 插件页升级风险提示：版本操作区上方必须可见，且「打开数据备份」能直达备份页签；
+  // 返回首页后插件页入口仍在（验收里「返回后仍可检查更新和切换版本」）。
   const addonsEntry = entryOf("tab_addons");
   if (!addonsEntry) throw new Error("missing home entry: tab_addons");
   addonsEntry.props.onClick();
@@ -105,7 +136,9 @@ try {
   if (!backupLink) throw new Error("upgrade risk tip missing backup link");
   backupLink.props.onClick();
   const backupPage = [...nodes(renderPage())];
-  if (!backupPage.some(n => n.type === "h2" && n.props.children === "tab_backup")) throw new Error("backup link did not open backup page");
+  if (!backupPage.some(n => n.type === "h2" && n.props.children === "tab_data")) throw new Error("backup link did not open the data page");
+  const backupTabs = backupPage.filter(n => n.type === "button" && n.props?.role === "tab");
+  if (backupTabs.length !== 2 || backupTabs[1].props["aria-selected"] !== true) throw new Error("backup link did not select the backup tab");
   backupPage.find(n => n.props?.className === "wb-back").props.onClick();
   if (!entryOf("tab_addons")) throw new Error("plugin page entry lost after returning from backup");
   entryOf("tab_addons").props.onClick();

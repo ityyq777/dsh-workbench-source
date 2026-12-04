@@ -168,8 +168,10 @@ function Editor(props) {
       h: h, steps: steps, current: step, maxVisited: maxVisited, invalid: invalid,
       disabled: busy, label: t("role_step_label"), onJump: goTo, className: "wbr-steps",
     }),
-    panes[step](),
-    status ? h("p", { className: "wbr-step-status", role: "alert" }, status) : null,
+    // 正文区吃满卡片剩余高度：指令框随窗口长高，内容超长时只在这一层滚动，底部按钮始终可见。
+    h("div", { className: "wbr-editor-body" },
+      panes[step](),
+      status ? h("p", { className: "wbr-step-status", role: "alert" }, status) : null),
     h("div", { className: "wbr-wizard-foot" },
       h(Button, { icon: "x", onClick: props.onCancel, disabled: busy }, t("role_cancel")),
       h("div", { className: "wbr-wizard-nav" },

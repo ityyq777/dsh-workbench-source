@@ -293,10 +293,11 @@ const roster = {
   assert.match(text(tree), /Action 权限/);
   assert.match(text(tree), /audit\.list/);
   const cards = pages.manageCards({ t, systemCard: (key, icon, title) => rt.React.createElement("b", { "data-card": key }, title) });
-  assert.equal(cards.length, 10, "删掉 Agent 权限清单后首页管理区剩十张卡");
+  // 「数据」与「数据备份」合并成一个入口后少一张卡：备份页签收进数据页里。
+  assert.equal(cards.length, 9, "数据与数据备份合并后首页管理区剩九张卡");
   assert.equal(
     JSON.stringify(cards.map((c) => c.props["data-card"])),
-    JSON.stringify(["roles", "actions", "queue", "automation", "addons", "data", "config", "backup", "audit", "account"]),
+    JSON.stringify(["roles", "actions", "queue", "automation", "addons", "data", "config", "audit", "account"]),
   );
 }
 
@@ -305,7 +306,10 @@ const roster = {
   const shellClient = readFileSync(resolve(ROOT, "packages/shell/client/client.src.cjs"), "utf8");
   const systemPages = readFileSync(resolve(ROOT, "packages/shell/client/system-pages.cjs"), "utf8");
   assert.match(shellClient, /SystemPages\.actionsPage\(\{ jsx: jsx, t: t, lang: lang, api: api, head: pageHead \}\)/, "宿主路由应挂到独立的 Action 权限页模块");
-  assert.match(shellClient, /SystemPages\.manageCards\(\{ t: t, systemCard: systemCard \}\)/, "首页管理区应有 Action 权限等入口");
+  // 首页卡片区已拆到 home-cards.cjs：壳只负责把 manageCards 传进去，渲染在 home-cards 里。
+  const homeCards = readFileSync(resolve(ROOT, "packages/shell/client/home-cards.cjs"), "utf8");
+  assert.match(shellClient, /manageCards: SystemPages\.manageCards/, "首页管理区应有 Action 权限等入口");
+  assert.match(homeCards, /props\.manageCards\(\{/, "home-cards 应渲染管理入口网格");
   assert.ok(!/agentListPage/.test(shellClient), "Agent 权限清单页的路由必须删掉");
   assert.match(systemPages, /createActionSchemaView\(\{\s*domain: "wb-shell",\s*source: "actions\.list",\s*multiDomain: true/, "宿主页复用共享 Action 页的多域模式");
   assert.ok(!/agentListPage|agent_list_/.test(systemPages), "宿主页模块不得残留 Agent 权限清单实现");

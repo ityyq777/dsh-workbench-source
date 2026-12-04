@@ -37,7 +37,7 @@
     "test:storage-visual": "node scripts/test-storage-visual.mjs",
     "test:config-condition": "node scripts/test-config-condition.mjs",
     "test:config-form": "node scripts/test-config-form.mjs",
-    "test:clients": "node scripts/test-clients.mjs && node scripts/test-workbench-navigation.mjs",
+    "test:clients": "node scripts/test-clients.mjs && node scripts/test-workbench-navigation.mjs && node scripts/test-home-categories.mjs",
     "test:slots": "node scripts/test-addon-slots.mjs && node scripts/audit-slots.mjs",
     "test:shared-ui": "node scripts/test-shared-ui.mjs",
     "test:automation-compat": "node scripts/test-automation-compat.mjs",

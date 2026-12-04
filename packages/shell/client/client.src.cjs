@@ -14,6 +14,8 @@ var addonNav = require("./addon-nav.cjs")();
 // 共享 Action 视图：宿主「Action 权限」页用它的多域模式，数据源是 actions.list（宿主 action 不属于任何业务域）。
 var SystemPages = require("./system-pages.cjs");
 var HostPages = require("./host-pages.cjs");
+var DataPages = require("./data-pages.cjs"); // 「数据」合并页：浏览 + 数据备份两个页签
+var HomeCards = require("./home-cards.cjs"); // 首页卡片三态（标准/紧凑/列表）与切换控件
 // 宿主「事件队列」页：队列三张表的运行视图 + 重投/清理。
 var QueuePage = require("./event-queue-page.cjs");
 // 宿主「自动化」页：概览/规则/运行记录/设置/Action 五页签（数据页签已并入宿主数据页）。
@@ -397,6 +399,9 @@ function WorkbenchPage(props) {
   var store = useAddonStore();
   var rs = react.useState("home"); var route = rs[0]; var setRoute = rs[1];
   var navigation = react.useState({}); var viewParams = navigation[0];
+  // 首页卡片密度：当前值留在页面状态里，读写本机偏好由 home-cards.cjs 负责（非法值回落 standard）。
+  var cardModeState = react.useState(HomeCards.readMode());
+  var cardMode = HomeCards.normalizeMode(cardModeState[0]);
   var lang = currentLang();
   var api = useApi();
   react.useEffect(function () { ensureCss(); }, []);
@@ -454,48 +459,28 @@ function WorkbenchPage(props) {
     if (hit) openAddon(hit, want.viewId, want.params);
     return off;
   }, [addons]);
-  function pageHead(title, desc) {
+  function pageHead(title, desc, iconKey) {
     return jsx.jsxs("div", { className: "wb-page-head", children: [
       jsx.jsx("div", { className: "wb-page-top", children: [
         jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function () { go("home"); }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }),jsx.jsx("span", { className: "wb-back-label", children: t("back_home") }),] }),
       ] }),
       jsx.jsxs("div", { className: "wb-page-title", children: [
-        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(route, title) }),
+        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(iconKey || route, title) }),
         jsx.jsx("h2", { children: title }),
       ] }),
       desc ? jsx.jsx("div", { className: "wb-page-desc", children: desc }) : null,
     ] });
   }
-  function addonCard(a) {
-    var m = registry.get(a.id);
-    var v = (m && m.views && m.views[0]) || (a.views && a.views[0]) || null;
-    var title = a.title || pickTitle(v && v.title, lang) || a.id;
-    return jsx.jsxs("button", { type: "button", className: "wb-home-card" + (a.error ? " dim" : ""), onClick: function () { openAddon(a); }, children: [
-      jsx.jsxs("div", { className: "wb-home-top", children: [
-        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(a.id, a.title || title) }),
-        jsx.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") }),
-      ] }),
-      jsx.jsx("div", { className: "wb-home-title", children: title }),
-      a.description ? jsx.jsx("div", { className: "wb-home-desc", children: a.description }) : null,
-      a.error ? jsx.jsx("div", { className: "wb-err", children: t("addon_error") + ": " + a.error }) : null,
-    ] }, a.id);
-  }
-  function systemCard(key, icon, title, desc) {
-    return jsx.jsxs("button", { type: "button", className: "wb-home-card", onClick: function () { go(key); }, children: [
-      jsx.jsxs("div", { className: "wb-home-top", children: [
-        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(key, icon) }),
-      ] }),
-      jsx.jsx("div", { className: "wb-home-title", children: title }),
-      jsx.jsx("div", { className: "wb-home-desc", children: desc }),
-    ] }, key);
-  }
 
   if (route === "roles") return h(require("./conversation/catalog.cjs"), { api: api, lang: lang, head: pageHead });
   if (route === "actions") return SystemPages.actionsPage({ jsx: jsx, t: t, lang: lang, api: api, head: pageHead });
-  if (route === "backup") {
-    return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_backup"), t("backup_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: BackupTab, api: api, t: t, lang: lang, addons: addons }, "backup")] }),
-    ] });
+  // 「数据」与「数据备份」已合并为同一个入口的两个页签；route==="backup" 保留为兼容入口
+  // （旧书签、插件页的「先备份」），落到同一页并默认选中备份页签。
+  if (route === "data" || route === "backup") {
+    return DataPages.dataPages({
+      jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead, addons: addons,
+      initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
+    });
   }
   if (route === "audit") {
     return jsx.jsxs("div", { className: "wb-root", children: [
@@ -511,14 +496,11 @@ function WorkbenchPage(props) {
   if (route === "addons") {
     // 宿主页面只持有 POST 通道（api.post），复用 host-pages.cjs 的 hostApi 适配成 api.call。
     var addonsPageMod = require("./addons-page.cjs");
-    // openBackup：版本操作区旁的「先备份」入口直达宿主既有「数据备份」页，不另做弹窗或新流程。
+    // openBackup：版本操作区旁的「先备份」入口直达「数据」页的备份页签，不另做弹窗或新流程。
     return addonsPageMod({
       jsx: jsx, React: react, api: HostPages.hostApi(api), t: t, lang: lang, head: pageHead,
-      openBackup: function () { go("backup"); },
+      openBackup: function () { go("data", { tab: "backup" }); },
     });
-  }
-  if (route === "data") {
-    return HostPages.dataPage({ jsx: jsx, api: api, lang: lang, t: t, head: pageHead });
   }
   if (route === "config") {
     return jsx.jsx(HostPages.ConfigView, { addons: addons, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
@@ -557,23 +539,15 @@ function WorkbenchPage(props) {
     ] });
   }
 
-  return jsx.jsxs("div", { className: "wb-root", children: [
-    jsx.jsxs("div", { className: "wb-inner", children: [
-      jsx.jsxs("div", { className: "wb-hero", children: [
-        jsx.jsxs("div", { children: [jsx.jsx("h2", { children: t("title") }), jsx.jsx("span", { className: "wb-tag", children: t("tagline") })] }),
-        jsx.jsx(CloudStatusPill, { t: t, onOpen: function () { go("account"); } }),
-      ] }),
-      jsx.jsx(SearchPanel, { api: api, addons: addons, go: go, t: t }),
-      addons.length
-        ? homeCategory.homeSection(jsx, addonState.categories, addons, { t: t, lang: lang, addonCard: addonCard })
-        : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg wb-empty-cta", children: t("no_installed") }) }),
-      jsx.jsxs("div", { className: "wb-sec", children: [
-        jsx.jsx("h3", { children: t("manage") }),
-        jsx.jsx("span", { className: "wb-hint", children: t("home_hint") }),
-      ] }),
-      jsx.jsx("div", { className: "wb-home-grid manage", children: SystemPages.manageCards({ t: t, systemCard: systemCard }) }),
-    ] }),
-  ] });
+  // 首页卡片区（三态切换、卡片渲染、管理入口）都在 home-cards.cjs，这里只传上下文。
+  return HomeCards.homeCards({
+    jsx: jsx, React: react, api: api, t: t, lang: lang, addons: addons, categories: addonState.categories,
+    go: go, openAddon: openAddon, cardIcon: cardIcon, pickTitle: pickTitle, registry: registry,
+    Search: SearchPanel, CloudPill: CloudStatusPill, homeSection: homeCategory.homeSection,
+    manageCards: SystemPages.manageCards,
+    mode: cardMode,
+    onPick: function (next) { cardModeState[1](next); HomeCards.writeMode(next); },
+  });
 }
 
 

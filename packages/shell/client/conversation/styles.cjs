@@ -72,8 +72,9 @@ module.exports += "\n" + ROLES_BASE + "\n" + STEPS_BASE + "\n" + DESC_BASE + `
 /* 分栏工作区：列表与详情各自滚动，整块高度交给页面（宿主为带 wb-fill 的页面保留可用高度）。 */
 /* 界面红线：业务视图撑满可用宽度，不靠 max-width + margin auto 居中收窄。 */
 .wbr-page>.wb-inner{max-width:none}
-/* 分栏工作区才需要纵向占满；编辑器展开时高度交回整页滚动。 */
-.wbr-page>.wb-inner:has(.wbr-split){flex:1 1 auto;min-height:0}
+/* 列表态（分栏）与编辑态都纵向占满可用高度：两者底边齐平，页面根部不留半屏空背景。
+   编辑态内部由卡片自己分配高度（正文区滚动、按钮贴底），不再把高度交回整页滚动。 */
+.wbr-page>.wb-inner:has(.wbr-split),.wbr-page>.wb-inner:has(.wbr-editor){flex:1 1 auto;min-height:0}
 .wbr-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card)}
 .wbr-input,.wbr-select{border:1px solid var(--wb-line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;background:var(--wb-surface);color:inherit;min-width:0;outline:none}
 .wbr-input:focus,.wbr-select:focus{border-color:var(--wb-accent)}
@@ -119,14 +120,18 @@ module.exports += "\n" + ROLES_BASE + "\n" + STEPS_BASE + "\n" + DESC_BASE + `
 .wbr-page .wbr-btn>svg,.wbr-editor .wbr-btn>svg{flex:none}
 .wbr-danger-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid color-mix(in oklab,var(--wb-danger) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-danger) 8%,transparent);font-size:12.5px;line-height:1.5}
 .wbr-danger-box>span{flex:1 1 200px}
-.wbr-editor{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
+.wbr-editor{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
+/* 编辑正文区：步骤内容在这里滚动，底部按钮始终留在卡片底。 */
+.wbr-editor-body{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;overflow:auto}
 .wbr-steps .wbctl-step-list{margin:0}
-.wbr-step-pane{display:flex;flex-direction:column;gap:10px;min-width:0}
+.wbr-step-pane{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 auto;min-height:0}
 .wbr-field-error{margin:0;font-size:12px;color:var(--wb-danger)}
 .wbr-step-status{margin:0;font-size:12px;color:var(--wb-muted)}
 .wbr-editor-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .wbr-editor-head code{color:var(--wb-muted);font-size:11.5px;overflow-wrap:anywhere}
-.wbr-instructions{display:flex;flex-direction:column;gap:6px}
+.wbr-instructions{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0}
+/* 指令输入区随窗口高度长高：不再靠固定 rows 撑卡片，内容超长时在框内滚动。 */
+.wbr-instructions textarea{flex:1 1 auto;min-height:140px;resize:none}
 .wbr-instructions-hint{margin:0;font-size:11.5px;line-height:1.5;color:var(--wb-muted)}
 .wbr-instructions-head{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
 .wbr-instructions-head .wbr-tabs{margin-inline-start:auto}
@@ -135,9 +140,9 @@ module.exports += "\n" + ROLES_BASE + "\n" + STEPS_BASE + "\n" + DESC_BASE + `
 .wbr-tab>svg{flex:none}
 .wbr-tab[aria-selected=true]{background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent)}
 .wbr-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}
-.wbr-preview{border:1px dashed var(--wb-line);border-radius:8px;padding:8px 10px;min-height:3em;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.wbr-preview{border:1px dashed var(--wb-line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.6;overflow-wrap:anywhere;flex:1 1 auto;min-height:3em;overflow:auto}
 .wbr-count{font-size:11.5px;color:var(--wb-muted);font-weight:400}
-.wbr-wizard-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--wb-line);padding-top:10px}
+.wbr-wizard-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--wb-line);padding-top:10px;margin-top:auto}
 .wbr-wizard-nav{display:flex;gap:8px;margin-inline-start:auto}
 @media(max-width:900px){
   /* 窄屏退回单列：高度交给整页滚动，两栏不再各自滚动。 */
@@ -145,6 +150,13 @@ module.exports += "\n" + ROLES_BASE + "\n" + STEPS_BASE + "\n" + DESC_BASE + `
   .wbr-split{grid-template-columns:minmax(0,1fr);flex:0 0 auto;gap:12px}
   .wbr-items{overflow:visible;max-height:52vh}
   .wbr-detail{overflow:visible}
+  /* 窄屏编辑态同样交回整页滚动：卡片按内容高，卡片内不再出现双滚动条。 */
+  .wbr-page>.wb-inner:has(.wbr-editor){flex:0 0 auto}
+  .wbr-editor{flex:0 0 auto}
+  .wbr-editor-body{flex:0 0 auto;overflow:visible}
+  .wbr-step-pane,.wbr-instructions{flex:0 0 auto}
+  .wbr-instructions textarea{flex:none;min-height:220px}
+  .wbr-preview{flex:none;min-height:3em}
 }
 @media(max-width:520px){
   .wbr-toolbar{padding:8px}

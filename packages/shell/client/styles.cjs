@@ -96,6 +96,15 @@ var CSS = [
   ".wb-page-desc{font-size:12px;opacity:.6;line-height:1.5}",
   ".wb-page-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--wb-line)}",
   ".wb-page-loading{display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
+  // 「数据」合并页：全宽铺满；页签下面是「浏览」与「数据备份」两个面板，
+  // 隐藏的页签只 display:none，不卸载（备份表单的半成品与已读到的配置都留着）。
+  ".wb-data-page{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}",
+  // 页签文案不折行：窄屏靠 .wb-page-tabs 横向滚动，而不是把「数据备份」拆成两行
+  ".wb-data-page .wb-tab{white-space:nowrap}",
+  ".wb-data-pane{min-width:0}",
+  ".wb-data-pane[hidden]{display:none}",
+  // 窄屏页签横向滚动，不折行把正文顶下去。
+  "@media (max-width:760px){.wb-data-page .wb-page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.wb-data-page .wb-tab{flex:none;white-space:nowrap}}",
   ".wb-grow{flex:1;min-width:0}",
   // 全屏页铺满整个窗口（inset:0），但根节点必须声明 -webkit-app-region:no-drag：
   // macOS 的宿主 chrome 把顶部条带标成 drag 区，Electron 按图层几何计算拖拽区，
@@ -332,6 +341,25 @@ var CSS = [
   ".wb-root .wb-home-title{font-size:15px;font-weight:660;margin-top:8px}",
   ".wb-root .wb-home-desc{font-size:12px;line-height:1.55;opacity:.62;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:56px}",
   ".wb-root .wb-home-card .wb-badge{background:color-mix(in oklab,currentColor 5%,transparent);border:1px solid color-mix(in oklab,currentColor 8%,transparent);opacity:.72;font-variant-numeric:tabular-nums}",
+  // 首页卡片三态：根节点带 mode-standard|mode-small|mode-list，三态共用同一套 DOM，只改布局密度
+  ".wb-hero-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}",
+  ".wb-hero-modes{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--wb-line);border-radius:10px;background:color-mix(in oklab,currentColor 3%,transparent)}",
+  ".wb-hero-modes .wb-tab{display:inline-flex;align-items:center;justify-content:center;padding:5px 7px;border-bottom:0;border-radius:7px;opacity:.58}",
+  ".wb-hero-modes .wb-tab[aria-pressed=\"true\"]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent)}",
+  ".wb-hero-modes .wb-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+  ".wb-root.mode-small .wb-home-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}",
+  ".wb-root.mode-small .wb-home-card{min-height:0;padding:12px;gap:4px;align-items:center;text-align:center}",
+  ".wb-root.mode-small .wb-home-top{justify-content:center}",
+  ".wb-root.mode-list .wb-home-grid{grid-template-columns:1fr;gap:8px}",
+  ".wb-root.mode-list .wb-home-card{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;grid-template-areas:\"icon title badge desc arrow\";align-items:center;gap:10px;min-height:0;padding:9px 14px;border-radius:12px}",
+  ".wb-root.mode-list .wb-home-top{display:contents}",
+  ".wb-root.mode-list .wb-home-icon{grid-area:icon;width:28px;height:28px;border-radius:8px;font-size:13px}",
+  ".wb-root.mode-list .wb-home-title{grid-area:title;margin-top:0;font-size:13.5px;white-space:nowrap}",
+  ".wb-root.mode-list .wb-badge{grid-area:badge}",
+  ".wb-root.mode-list .wb-home-desc{grid-area:desc;margin:0;min-height:0;display:block;white-space:nowrap;text-overflow:ellipsis;-webkit-line-clamp:1}",
+  ".wb-root.mode-list .wb-home-card::after{grid-area:arrow;content:\"›\";font-size:15px;line-height:1;opacity:.4;justify-self:end}",
+  ".wb-root.mode-list .wb-err{grid-column:1/-1}",
+  "@media (max-width:760px){.wb-root.mode-small .wb-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-root.mode-list .wb-home-desc{display:none}.wb-hero-right{gap:8px}}",
   ".wb-root .wb-immersive-bar{background:color-mix(in oklab,var(--wb-card) 86%,transparent);backdrop-filter:saturate(1.15) blur(14px);box-shadow:0 1px 0 var(--wb-line)}",
   ".wb-root .wb-page-tabs{gap:2px;padding:2px 0}",
   ".wb-root .wb-tab{border-radius:8px 8px 0 0;padding:9px 13px;font-weight:500}",

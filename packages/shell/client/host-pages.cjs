@@ -84,14 +84,13 @@ function pageShell(deps, title, desc, body) {
   ] });
 }
 
+/** 数据视图本体（不含页面骨架）：合并页把它放进「浏览」页签的面板里。 */
+function dataBody(deps) {
+  return deps.jsx.jsx(HostDataView, { api: hostApi(deps.api), lang: deps.lang });
+}
+
 function dataPage(deps) {
-  var jsx = deps.jsx;
-  return pageShell(
-    deps,
-    deps.t("tab_data"),
-    deps.t("data_desc"),
-    jsx.jsx(HostDataView, { api: hostApi(deps.api), lang: deps.lang }),
-  );
+  return pageShell(deps, deps.t("tab_data"), deps.t("data_desc"), dataBody(deps));
 }
 
 /**
@@ -262,4 +261,4 @@ function ConfigView(props) {
   return configPage(props);
 }
 
-module.exports = { PreferenceView: PreferenceView, dataPage: dataPage, configPage: configPage, configBody: configBody, configRows: configRows, ConfigView: ConfigView, DataView: HostDataView, hostApi: hostApi };
+module.exports = { PreferenceView: PreferenceView, dataPage: dataPage, dataBody: dataBody, configPage: configPage, configBody: configBody, configRows: configRows, ConfigView: ConfigView, DataView: HostDataView, hostApi: hostApi };

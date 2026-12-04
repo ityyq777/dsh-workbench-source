@@ -685,7 +685,9 @@ var require_locale2 = __commonJS({
         plugins_upgrade_risk: "\u5347\u7EA7\u6216\u5207\u6362\u7248\u672C\u53EF\u80FD\u6539\u53D8\u63D2\u4EF6\u7684\u6570\u636E\u7ED3\u6784\uFF0C\u65E7\u6570\u636E\u5728\u65B0\u7248\u91CC\u672A\u5FC5\u517C\u5BB9\u3002\u8BF7\u5148\u5728\u300C\u6570\u636E\u5907\u4EFD\u300D\u5BFC\u51FA\u6D89\u53CA\u7684\u6A21\u5757\uFF0C\u518D\u66F4\u65B0\u6216\u5207\u6362\u7248\u672C\u3002",
         plugins_backup_link: "\u6253\u5F00\u6570\u636E\u5907\u4EFD",
         tab_data: "\u6570\u636E",
-        data_desc: "\u53EA\u8BFB\u6D4F\u89C8\u58F0\u660E\u8FC7\u7684\u8868\uFF1A\u5BBF\u4E3B\u5E73\u53F0\u8868\uFF08meta\u3001\u540C\u6B65\u65E5\u5FD7/\u6B7B\u4FE1/\u6C34\u4F4D\u3001\u914D\u7F6E\u3001\u5BA1\u8BA1\u3001\u4E8B\u4EF6\u961F\u5217\u3001\u81EA\u52A8\u5316\uFF09\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u7684\u4E1A\u52A1\u8868\uFF0C\u6309\u57DF\u5206\u7EC4\u3001\u53EF\u641C\u8868\u540D\u3001\u53EF\u5206\u9875",
+        tab_data_browse: "\u6D4F\u89C8",
+        tab_data_backup: "\u6570\u636E\u5907\u4EFD",
+        data_desc: "\u53EA\u8BFB\u6D4F\u89C8\u58F0\u660E\u8FC7\u7684\u8868\uFF08\u5BBF\u4E3B\u5E73\u53F0\u8868\u4E0E\u5404\u63D2\u4EF6\u4E1A\u52A1\u8868\uFF0C\u6309\u57DF\u5206\u7EC4\u3001\u53EF\u641C\u8868\u540D\u3001\u53EF\u5206\u9875\uFF09\uFF1B\u5907\u4EFD\u9875\u7B7E\u6309\u6A21\u5757\u5BFC\u51FA\u6216\u5BFC\u5165\u672C\u5730\u6570\u636E",
         tab_config: "\u914D\u7F6E",
         config_desc: "\u5BBF\u4E3B\u4E0E\u63D2\u4EF6\u7684\u914D\u7F6E\u7EDF\u4E00\u5728\u8FD9\u91CC\u7BA1\u7406\uFF1A\u65B9\u6848\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\uFF0C\u2191\u2193 \u5207\u6362\u76EE\u5F55\uFF0C\u6539\u52A8\u5373\u5B58\u3002",
         config_host: "\u5BBF\u4E3B",
@@ -893,6 +895,10 @@ var require_locale2 = __commonJS({
         cat_auto: "\u81EA\u52A8\u5316\u4E0E\u96C6\u6210",
         cat_other: "\u5176\u4ED6",
         home_hint: "\u70B9\u5F00\u5361\u7247\u8FDB\u5165\u4E1A\u52A1\u63D2\u4EF6\uFF1B\u5B89\u88C5\u4E0E\u5378\u8F7D\u5728 DSH \u63D2\u4EF6\u7BA1\u7406\u91CC",
+        card_mode: "\u9996\u9875\u5361\u7247\u5BC6\u5EA6",
+        mode_standard: "\u6807\u51C6\u5361\u7247",
+        mode_small: "\u7D27\u51D1\u5361\u7247",
+        mode_list: "\u5217\u8868\u89C6\u56FE",
         search_placeholder: "\u641C\u7D22\u4EFB\u52A1\u3001\u6807\u7B7E\u3001\u7AD9\u70B9\u3001\u8FDE\u63A5\u5668\u5185\u5BB9\u2026\uFF08\u2318K\uFF09",
         searching: "\u641C\u7D22\u4E2D\u2026",
         search_none: "\u6CA1\u6709\u547D\u4E2D",
@@ -1146,7 +1152,9 @@ var require_locale2 = __commonJS({
         plugins_upgrade_risk: "Updating or switching versions can change a plugin's data shape, and older data may not work with the new version. Export the affected modules from Data backup before updating or switching.",
         plugins_backup_link: "Open data backup",
         tab_data: "Data",
-        data_desc: "Read-only browsing of declared tables: host platform tables (meta, sync log/dead letters/state, config, audit, event queue, automations) plus tables declared by plugins, grouped by domain, searchable and paged",
+        tab_data_browse: "Browse",
+        tab_data_backup: "Data backup",
+        data_desc: "Read-only browsing of declared tables (host platform tables and plugin tables, grouped by domain, searchable and paged); the backup tab exports or imports local data per module",
         tab_config: "Settings",
         config_desc: "Host and add-on settings live in one place: schemes sync and travel with backups, \u2191\u2193 switches panels, changes save on edit.",
         config_host: "Host",
@@ -1353,6 +1361,10 @@ var require_locale2 = __commonJS({
         cat_auto: "Automation & Integrations",
         cat_other: "Other",
         home_hint: "Open a card to enter a domain; install or remove plugins in DSH",
+        card_mode: "Home card layout",
+        mode_standard: "Standard cards",
+        mode_small: "Compact cards",
+        mode_list: "List view",
         search_placeholder: "Search tasks, tags, sites, connector items\u2026 (\u2318K)",
         searching: "Searching\u2026",
         search_none: "No matches",
@@ -2190,8 +2202,9 @@ var require_styles = __commonJS({
 /* \u5206\u680F\u5DE5\u4F5C\u533A\uFF1A\u5217\u8868\u4E0E\u8BE6\u60C5\u5404\u81EA\u6EDA\u52A8\uFF0C\u6574\u5757\u9AD8\u5EA6\u4EA4\u7ED9\u9875\u9762\uFF08\u5BBF\u4E3B\u4E3A\u5E26 wb-fill \u7684\u9875\u9762\u4FDD\u7559\u53EF\u7528\u9AD8\u5EA6\uFF09\u3002 */
 /* \u754C\u9762\u7EA2\u7EBF\uFF1A\u4E1A\u52A1\u89C6\u56FE\u6491\u6EE1\u53EF\u7528\u5BBD\u5EA6\uFF0C\u4E0D\u9760 max-width + margin auto \u5C45\u4E2D\u6536\u7A84\u3002 */
 .wbr-page>.wb-inner{max-width:none}
-/* \u5206\u680F\u5DE5\u4F5C\u533A\u624D\u9700\u8981\u7EB5\u5411\u5360\u6EE1\uFF1B\u7F16\u8F91\u5668\u5C55\u5F00\u65F6\u9AD8\u5EA6\u4EA4\u56DE\u6574\u9875\u6EDA\u52A8\u3002 */
-.wbr-page>.wb-inner:has(.wbr-split){flex:1 1 auto;min-height:0}
+/* \u5217\u8868\u6001\uFF08\u5206\u680F\uFF09\u4E0E\u7F16\u8F91\u6001\u90FD\u7EB5\u5411\u5360\u6EE1\u53EF\u7528\u9AD8\u5EA6\uFF1A\u4E24\u8005\u5E95\u8FB9\u9F50\u5E73\uFF0C\u9875\u9762\u6839\u90E8\u4E0D\u7559\u534A\u5C4F\u7A7A\u80CC\u666F\u3002
+   \u7F16\u8F91\u6001\u5185\u90E8\u7531\u5361\u7247\u81EA\u5DF1\u5206\u914D\u9AD8\u5EA6\uFF08\u6B63\u6587\u533A\u6EDA\u52A8\u3001\u6309\u94AE\u8D34\u5E95\uFF09\uFF0C\u4E0D\u518D\u628A\u9AD8\u5EA6\u4EA4\u56DE\u6574\u9875\u6EDA\u52A8\u3002 */
+.wbr-page>.wb-inner:has(.wbr-split),.wbr-page>.wb-inner:has(.wbr-editor){flex:1 1 auto;min-height:0}
 .wbr-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card)}
 .wbr-input,.wbr-select{border:1px solid var(--wb-line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;background:var(--wb-surface);color:inherit;min-width:0;outline:none}
 .wbr-input:focus,.wbr-select:focus{border-color:var(--wb-accent)}
@@ -2237,14 +2250,18 @@ var require_styles = __commonJS({
 .wbr-page .wbr-btn>svg,.wbr-editor .wbr-btn>svg{flex:none}
 .wbr-danger-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid color-mix(in oklab,var(--wb-danger) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-danger) 8%,transparent);font-size:12.5px;line-height:1.5}
 .wbr-danger-box>span{flex:1 1 200px}
-.wbr-editor{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
+.wbr-editor{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
+/* \u7F16\u8F91\u6B63\u6587\u533A\uFF1A\u6B65\u9AA4\u5185\u5BB9\u5728\u8FD9\u91CC\u6EDA\u52A8\uFF0C\u5E95\u90E8\u6309\u94AE\u59CB\u7EC8\u7559\u5728\u5361\u7247\u5E95\u3002 */
+.wbr-editor-body{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;overflow:auto}
 .wbr-steps .wbctl-step-list{margin:0}
-.wbr-step-pane{display:flex;flex-direction:column;gap:10px;min-width:0}
+.wbr-step-pane{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 auto;min-height:0}
 .wbr-field-error{margin:0;font-size:12px;color:var(--wb-danger)}
 .wbr-step-status{margin:0;font-size:12px;color:var(--wb-muted)}
 .wbr-editor-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .wbr-editor-head code{color:var(--wb-muted);font-size:11.5px;overflow-wrap:anywhere}
-.wbr-instructions{display:flex;flex-direction:column;gap:6px}
+.wbr-instructions{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0}
+/* \u6307\u4EE4\u8F93\u5165\u533A\u968F\u7A97\u53E3\u9AD8\u5EA6\u957F\u9AD8\uFF1A\u4E0D\u518D\u9760\u56FA\u5B9A rows \u6491\u5361\u7247\uFF0C\u5185\u5BB9\u8D85\u957F\u65F6\u5728\u6846\u5185\u6EDA\u52A8\u3002 */
+.wbr-instructions textarea{flex:1 1 auto;min-height:140px;resize:none}
 .wbr-instructions-hint{margin:0;font-size:11.5px;line-height:1.5;color:var(--wb-muted)}
 .wbr-instructions-head{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
 .wbr-instructions-head .wbr-tabs{margin-inline-start:auto}
@@ -2253,9 +2270,9 @@ var require_styles = __commonJS({
 .wbr-tab>svg{flex:none}
 .wbr-tab[aria-selected=true]{background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent)}
 .wbr-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}
-.wbr-preview{border:1px dashed var(--wb-line);border-radius:8px;padding:8px 10px;min-height:3em;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.wbr-preview{border:1px dashed var(--wb-line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.6;overflow-wrap:anywhere;flex:1 1 auto;min-height:3em;overflow:auto}
 .wbr-count{font-size:11.5px;color:var(--wb-muted);font-weight:400}
-.wbr-wizard-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--wb-line);padding-top:10px}
+.wbr-wizard-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--wb-line);padding-top:10px;margin-top:auto}
 .wbr-wizard-nav{display:flex;gap:8px;margin-inline-start:auto}
 @media(max-width:900px){
   /* \u7A84\u5C4F\u9000\u56DE\u5355\u5217\uFF1A\u9AD8\u5EA6\u4EA4\u7ED9\u6574\u9875\u6EDA\u52A8\uFF0C\u4E24\u680F\u4E0D\u518D\u5404\u81EA\u6EDA\u52A8\u3002 */
@@ -2263,6 +2280,13 @@ var require_styles = __commonJS({
   .wbr-split{grid-template-columns:minmax(0,1fr);flex:0 0 auto;gap:12px}
   .wbr-items{overflow:visible;max-height:52vh}
   .wbr-detail{overflow:visible}
+  /* \u7A84\u5C4F\u7F16\u8F91\u6001\u540C\u6837\u4EA4\u56DE\u6574\u9875\u6EDA\u52A8\uFF1A\u5361\u7247\u6309\u5185\u5BB9\u9AD8\uFF0C\u5361\u7247\u5185\u4E0D\u518D\u51FA\u73B0\u53CC\u6EDA\u52A8\u6761\u3002 */
+  .wbr-page>.wb-inner:has(.wbr-editor){flex:0 0 auto}
+  .wbr-editor{flex:0 0 auto}
+  .wbr-editor-body{flex:0 0 auto;overflow:visible}
+  .wbr-step-pane,.wbr-instructions{flex:0 0 auto}
+  .wbr-instructions textarea{flex:none;min-height:220px}
+  .wbr-preview{flex:none;min-height:3em}
 }
 @media(max-width:520px){
   .wbr-toolbar{padding:8px}
@@ -2850,6 +2874,15 @@ var require_styles3 = __commonJS({
       ".wb-page-desc{font-size:12px;opacity:.6;line-height:1.5}",
       ".wb-page-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--wb-line)}",
       ".wb-page-loading{display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
+      // 「数据」合并页：全宽铺满；页签下面是「浏览」与「数据备份」两个面板，
+      // 隐藏的页签只 display:none，不卸载（备份表单的半成品与已读到的配置都留着）。
+      ".wb-data-page{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}",
+      // 页签文案不折行：窄屏靠 .wb-page-tabs 横向滚动，而不是把「数据备份」拆成两行
+      ".wb-data-page .wb-tab{white-space:nowrap}",
+      ".wb-data-pane{min-width:0}",
+      ".wb-data-pane[hidden]{display:none}",
+      // 窄屏页签横向滚动，不折行把正文顶下去。
+      "@media (max-width:760px){.wb-data-page .wb-page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.wb-data-page .wb-tab{flex:none;white-space:nowrap}}",
       ".wb-grow{flex:1;min-width:0}",
       // 全屏页铺满整个窗口（inset:0），但根节点必须声明 -webkit-app-region:no-drag：
       // macOS 的宿主 chrome 把顶部条带标成 drag 区，Electron 按图层几何计算拖拽区，
@@ -3086,6 +3119,25 @@ var require_styles3 = __commonJS({
       ".wb-root .wb-home-title{font-size:15px;font-weight:660;margin-top:8px}",
       ".wb-root .wb-home-desc{font-size:12px;line-height:1.55;opacity:.62;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:56px}",
       ".wb-root .wb-home-card .wb-badge{background:color-mix(in oklab,currentColor 5%,transparent);border:1px solid color-mix(in oklab,currentColor 8%,transparent);opacity:.72;font-variant-numeric:tabular-nums}",
+      // 首页卡片三态：根节点带 mode-standard|mode-small|mode-list，三态共用同一套 DOM，只改布局密度
+      ".wb-hero-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}",
+      ".wb-hero-modes{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--wb-line);border-radius:10px;background:color-mix(in oklab,currentColor 3%,transparent)}",
+      ".wb-hero-modes .wb-tab{display:inline-flex;align-items:center;justify-content:center;padding:5px 7px;border-bottom:0;border-radius:7px;opacity:.58}",
+      '.wb-hero-modes .wb-tab[aria-pressed="true"]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent)}',
+      ".wb-hero-modes .wb-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wb-root.mode-small .wb-home-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}",
+      ".wb-root.mode-small .wb-home-card{min-height:0;padding:12px;gap:4px;align-items:center;text-align:center}",
+      ".wb-root.mode-small .wb-home-top{justify-content:center}",
+      ".wb-root.mode-list .wb-home-grid{grid-template-columns:1fr;gap:8px}",
+      '.wb-root.mode-list .wb-home-card{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;grid-template-areas:"icon title badge desc arrow";align-items:center;gap:10px;min-height:0;padding:9px 14px;border-radius:12px}',
+      ".wb-root.mode-list .wb-home-top{display:contents}",
+      ".wb-root.mode-list .wb-home-icon{grid-area:icon;width:28px;height:28px;border-radius:8px;font-size:13px}",
+      ".wb-root.mode-list .wb-home-title{grid-area:title;margin-top:0;font-size:13.5px;white-space:nowrap}",
+      ".wb-root.mode-list .wb-badge{grid-area:badge}",
+      ".wb-root.mode-list .wb-home-desc{grid-area:desc;margin:0;min-height:0;display:block;white-space:nowrap;text-overflow:ellipsis;-webkit-line-clamp:1}",
+      '.wb-root.mode-list .wb-home-card::after{grid-area:arrow;content:"\u203A";font-size:15px;line-height:1;opacity:.4;justify-self:end}',
+      ".wb-root.mode-list .wb-err{grid-column:1/-1}",
+      "@media (max-width:760px){.wb-root.mode-small .wb-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-root.mode-list .wb-home-desc{display:none}.wb-hero-right{gap:8px}}",
       ".wb-root .wb-immersive-bar{background:color-mix(in oklab,var(--wb-card) 86%,transparent);backdrop-filter:saturate(1.15) blur(14px);box-shadow:0 1px 0 var(--wb-line)}",
       ".wb-root .wb-page-tabs{gap:2px;padding:2px 0}",
       ".wb-root .wb-tab{border-radius:8px 8px 0 0;padding:9px 13px;font-weight:500}",
@@ -3875,43 +3927,17 @@ var init_sliders_horizontal = __esm({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hard-drive-download.mjs
-var hard_drive_download_exports = {};
-__export(hard_drive_download_exports, {
-  __iconData: () => __iconData8,
-  default: () => HardDriveDownload
-});
-var __iconData8, HardDriveDownload;
-var init_hard_drive_download = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hard-drive-download.mjs"() {
-    init_createLucideIcon();
-    __iconData8 = {
-      name: "hard-drive-download",
-      size: 24,
-      node: [
-        ["path", { d: "M12 2v8", key: "1q4o3n" }],
-        ["path", { d: "m16 6-4 4-4-4", key: "6wukr" }],
-        ["rect", { width: "20", height: "8", x: "2", y: "14", rx: "2", key: "w68u3i" }],
-        ["path", { d: "M6 18h.01", key: "uhywen" }],
-        ["path", { d: "M10 18h.01", key: "h775k" }]
-      ]
-    };
-    __iconData8.node;
-    HardDriveDownload = createLucideIcon(__iconData8);
-  }
-});
-
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs
 var scroll_text_exports = {};
 __export(scroll_text_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData8,
   default: () => ScrollText
 });
-var __iconData9, ScrollText;
+var __iconData8, ScrollText;
 var init_scroll_text = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData8 = {
       name: "scroll-text",
       size: 24,
       node: [
@@ -3927,22 +3953,22 @@ var init_scroll_text = __esm({
         ]
       ]
     };
-    __iconData9.node;
-    ScrollText = createLucideIcon(__iconData9);
+    __iconData8.node;
+    ScrollText = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData9,
   default: () => RefreshCw
 });
-var __iconData10, RefreshCw;
+var __iconData9, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData9 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -3952,8 +3978,8 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData10.node;
-    RefreshCw = createLucideIcon(__iconData10);
+    __iconData9.node;
+    RefreshCw = createLucideIcon(__iconData9);
   }
 });
 
@@ -3969,7 +3995,6 @@ var require_host_icons = __commonJS({
       addons: (init_package(), __toCommonJS(package_exports)).default,
       data: (init_database(), __toCommonJS(database_exports)).default,
       config: (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
-      backup: (init_hard_drive_download(), __toCommonJS(hard_drive_download_exports)).default,
       audit: (init_scroll_text(), __toCommonJS(scroll_text_exports)).default,
       account: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default
     };
@@ -4096,20 +4121,20 @@ var require_highlight = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 var chevron_right_exports = {};
 __export(chevron_right_exports, {
-  __iconData: () => __iconData11,
+  __iconData: () => __iconData10,
   default: () => ChevronRight
 });
-var __iconData11, ChevronRight;
+var __iconData10, ChevronRight;
 var init_chevron_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
     init_createLucideIcon();
-    __iconData11 = {
+    __iconData10 = {
       name: "chevron-right",
       size: 24,
       node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
     };
-    __iconData11.node;
-    ChevronRight = createLucideIcon(__iconData11);
+    __iconData10.node;
+    ChevronRight = createLucideIcon(__iconData10);
   }
 });
 
@@ -5082,9 +5107,9 @@ var require_system_pages = __commonJS({
         card("queue", "\u961F", t("tab_queue"), t("queue_desc")),
         card("automation", "\u81EA", t("tab_automation"), t("automation_desc")),
         card("addons", "\u4EF6", t("tab_addons"), t("addons_desc")),
+        // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
         card("data", "\u6570", t("tab_data"), t("data_desc")),
         card("config", "\u914D", t("tab_config"), t("config_desc")),
-        card("backup", "\u5907", t("tab_backup"), t("backup_desc")),
         card("audit", "\u5BA1", t("tab_audit"), t("audit_desc")),
         card("account", "\u8D26", t("tab_account"), t("account_desc"))
       ];
@@ -7466,14 +7491,11 @@ var require_host_pages = __commonJS({
         ] })
       ] });
     }
+    function dataBody(deps) {
+      return deps.jsx.jsx(HostDataView, { api: hostApi(deps.api), lang: deps.lang });
+    }
     function dataPage(deps) {
-      var jsx2 = deps.jsx;
-      return pageShell(
-        deps,
-        deps.t("tab_data"),
-        deps.t("data_desc"),
-        jsx2.jsx(HostDataView, { api: hostApi(deps.api), lang: deps.lang })
-      );
+      return pageShell(deps, deps.t("tab_data"), deps.t("data_desc"), dataBody(deps));
     }
     function configRows(deps, view, items, options) {
       var opts = options || {};
@@ -7664,7 +7686,858 @@ var require_host_pages = __commonJS({
     function ConfigView(props) {
       return configPage(props);
     }
-    module2.exports = { PreferenceView, dataPage, configPage, configBody, configRows, ConfigView, DataView: HostDataView, hostApi };
+    module2.exports = { PreferenceView, dataPage, dataBody, configPage, configBody, configRows, ConfigView, DataView: HostDataView, hostApi };
+  }
+});
+
+// packages/shell/client/backup-tab.cjs
+var require_backup_tab = __commonJS({
+  "packages/shell/client/backup-tab.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createBackupTab(react2, jsx2) {
+      var FORMATS = [
+        { value: "zip", name: "backup_fmt_zip", hint: "backup_fmt_zip_hint" },
+        { value: "json", name: "backup_fmt_json", hint: "backup_fmt_json_hint" },
+        { value: "csv", name: "backup_fmt_csv", hint: "backup_fmt_csv_hint" },
+        { value: "txt", name: "backup_fmt_txt", hint: "backup_fmt_txt_hint" }
+      ];
+      function icon(name) {
+        var paths = {
+          gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4 0a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.63.75 1.08 1.41 1.14H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z",
+          download: "M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5",
+          upload: "M12 16V5m0 0 4.2 4.2M12 5 7.8 9.2M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5"
+        };
+        return jsx2.jsx("svg", {
+          className: "wb-backup-icon",
+          viewBox: "0 0 24 24",
+          width: 16,
+          height: 16,
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 1.7,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          "aria-hidden": "true",
+          children: jsx2.jsx("path", { d: paths[name] || paths.gear })
+        });
+      }
+      function BackupTab2(props) {
+        var t = props.t;
+        var addons = props.addons || [];
+        var exportable = addons.filter(function(a) {
+          return a && a.backup && a.backup.export;
+        });
+        var preferences = props.preferences || {};
+        var preferredIds = preferences["backup.moduleIds"];
+        var stSel = react2.useState({});
+        var selected = stSel[0];
+        var setSelected = stSel[1];
+        var stBusy = react2.useState("");
+        var busy = stBusy[0];
+        var setBusy = stBusy[1];
+        var stMsg = react2.useState(null);
+        var msg = stMsg[0];
+        var setMsg = stMsg[1];
+        var stReport = react2.useState(null);
+        var report = stReport[0];
+        var setReport = stReport[1];
+        var stExported = react2.useState(null);
+        var exported = stExported[0];
+        var setExported = stExported[1];
+        var stPolicies = react2.useState({});
+        var policies = stPolicies[0];
+        var setPolicies = stPolicies[1];
+        var stOpen = react2.useState({});
+        var openConfig = stOpen[0];
+        var setOpenConfig = stOpen[1];
+        var stFormat = react2.useState(preferences["backup.exportFormat"] || "zip");
+        var format = stFormat[0];
+        var setFormat = stFormat[1];
+        var stDrag = react2.useState(false);
+        var dragging = stDrag[0];
+        var setDragging = stDrag[1];
+        var stClearPhrase = react2.useState("");
+        var clearPhrase = stClearPhrase[0];
+        var setClearPhrase = stClearPhrase[1];
+        var stClearMsg = react2.useState(null);
+        var clearMsg = stClearMsg[0];
+        var setClearMsg = stClearMsg[1];
+        var stClearDone = react2.useState(null);
+        var clearDone = stClearDone[0];
+        var setClearDone = stClearDone[1];
+        var fileRef = react2.useRef(null);
+        function isSelected(id) {
+          if (Object.hasOwn(selected, id)) return selected[id];
+          return !Array.isArray(preferredIds) || preferredIds.includes(id);
+        }
+        var chosen = exportable.filter(function(a) {
+          return isSelected(a.id);
+        });
+        var allSelected = exportable.length > 0 && chosen.length === exportable.length;
+        function toggle(id) {
+          var next = Object.assign({}, selected);
+          next[id] = !isSelected(id);
+          setSelected(next);
+        }
+        function selectAll(flag) {
+          var next = {};
+          exportable.forEach(function(a) {
+            next[a.id] = flag;
+          });
+          setSelected(next);
+        }
+        function policyOf(id) {
+          return policies[id] || "newest";
+        }
+        function policyLabel(policy) {
+          if (policy === "skip") return t("backup_dup_skip");
+          if (policy === "overwrite") return t("backup_dup_overwrite");
+          return t("backup_dup_newest");
+        }
+        function setPolicy(id, value) {
+          setPolicies(function(prev) {
+            var next = Object.assign({}, prev);
+            next[id] = value;
+            return next;
+          });
+        }
+        function toggleConfig(id) {
+          setOpenConfig(function(prev) {
+            var next = Object.assign({}, prev);
+            next[id] = !next[id];
+            return next;
+          });
+        }
+        var CLEAR_PHRASE = "\u6E05\u7A7A\u5168\u90E8\u6570\u636E";
+        var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
+        function doClear() {
+          if (!clearArmed || busy) return;
+          setBusy("clear");
+          setClearMsg(null);
+          fetch("/workbench/api/data/clear", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ confirm: clearPhrase.trim() })
+          }).then(function(res) {
+            return res.json().catch(function() {
+              return null;
+            }).then(function(data) {
+              return { status: res.status, data };
+            });
+          }).then(function(r) {
+            setBusy("");
+            var d = r.data || {};
+            if (r.status === 200 && d.ok) {
+              setClearDone(d);
+              setClearPhrase("");
+              return;
+            }
+            var text = d.code === "sync_running" ? t("clear_sync_busy") : d.error || t("clear_failed");
+            setClearMsg(text);
+          }).catch(function(e) {
+            setBusy("");
+            setClearMsg(String(e && e.message || e));
+          });
+        }
+        function statusLabel(status) {
+          if (status === "ok") return t("backup_ok");
+          if (status === "partial") return t("backup_partial");
+          if (status === "skipped") return t("backup_skipped_status");
+          return t("backup_failed_status");
+        }
+        function formatName(value) {
+          var hit = FORMATS.filter(function(f) {
+            return f.value === value;
+          })[0];
+          return hit ? t(hit.name) : value;
+        }
+        function doExport() {
+          if (busy) return;
+          var ids = chosen.map(function(a) {
+            return a.id;
+          });
+          if (!ids.length) {
+            setMsg({ kind: "err", text: t("backup_select_required") });
+            return;
+          }
+          setBusy("export");
+          setMsg(null);
+          setReport(null);
+          setExported(null);
+          var url = "/workbench/api/backup/export?modules=" + ids.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
+          fetch(url).then(function(r) {
+            if (!r.ok) {
+              return r.json().catch(function() {
+                return {};
+              }).then(function(j) {
+                throw new Error(j && j.error || "HTTP " + r.status);
+              });
+            }
+            var cd = r.headers.get("content-disposition") || "";
+            var m = /filename="?([^";]+)"?/.exec(cd);
+            var name = m ? m[1] : "dsh-workbench-export." + format;
+            return r.blob().then(function(blob) {
+              var href = URL.createObjectURL(blob);
+              var a = document.createElement("a");
+              a.href = href;
+              a.download = name;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(function() {
+                URL.revokeObjectURL(href);
+              }, 1500);
+              setMsg({ kind: "ok", text: t("backup_download_started") });
+              var rows = [];
+              chosen.forEach(function(a2) {
+                var tables = a2.tables || [];
+                if (!tables.length) rows.push({ id: a2.id + ":*", table: t("backup_no_tables"), module: a2.title || a2.id, version: a2.version });
+                tables.forEach(function(table) {
+                  rows.push({ id: a2.id + ":" + table, table, module: a2.title || a2.id, version: a2.version });
+                });
+              });
+              setExported({ format, filename: name, size: blob.size, rows, moduleCount: chosen.length });
+            });
+          }).catch(function(e) {
+            setMsg({ kind: "err", text: t("backup_export_failed") + "\uFF1A" + String(e && e.message || e) });
+          }).then(function() {
+            setBusy("");
+          });
+        }
+        function doImportFile(file) {
+          if (!file || busy) return;
+          setBusy("import");
+          setMsg(null);
+          setReport(null);
+          var policyMap = {};
+          exportable.forEach(function(a) {
+            policyMap[a.id] = policyOf(a.id);
+          });
+          fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
+            if (r.status === 422) {
+              return r.json().catch(function() {
+                return {};
+              }).then(function() {
+                setMsg({ kind: "err", text: t("backup_incompatible") });
+                return null;
+              });
+            }
+            return r.json().catch(function() {
+              return null;
+            }).then(function(j) {
+              if (!r.ok) throw new Error(j && j.error || "HTTP " + r.status);
+              if (!j) throw new Error(t("backup_invalid"));
+              setReport(j);
+              setMsg({ kind: j.ok ? "ok" : "err", text: j.ok ? t("backup_import_done") : t("backup_import_result") });
+              return j;
+            });
+          }).catch(function(e) {
+            setMsg({ kind: "err", text: t("backup_import_failed") + "\uFF1A" + String(e && e.message || e) });
+          }).then(function() {
+            setBusy("");
+          });
+        }
+        function doImport(ev) {
+          var file = ev.target.files && ev.target.files[0];
+          ev.target.value = "";
+          doImportFile(file);
+        }
+        function onDrop(ev) {
+          ev.preventDefault();
+          setDragging(false);
+          var file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+          doImportFile(file);
+        }
+        function moduleCaps(a) {
+          var caps = [];
+          if (a.backup && a.backup.export) caps.push(t("backup_cap_export"));
+          if (a.backup && a.backup.import) caps.push(t("backup_cap_import"));
+          return caps.join(" \xB7 ");
+        }
+        return jsx2.jsxs("div", { className: "wb-backup", children: [
+          jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
+            jsx2.jsxs("div", { className: "wb-backup-overview-main", children: [
+              jsx2.jsx("div", { className: "wb-backup-overview-title", children: t("backup_modules") }),
+              jsx2.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_count").replace("{n}", String(chosen.length)).replace("{all}", String(exportable.length)) })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-toolbar", children: [
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !exportable.length || allSelected, onClick: function() {
+                selectAll(true);
+              }, children: t("backup_select_all") }),
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !chosen.length, onClick: function() {
+                selectAll(false);
+              }, children: t("backup_clear") })
+            ] })
+          ] }),
+          jsx2.jsxs("div", { className: "wb-backup-layout", children: [
+            jsx2.jsxs("section", { className: "wb-card wb-backup-modules", children: [
+              jsx2.jsxs("div", { className: "wb-sec", children: [
+                jsx2.jsx("h3", { children: t("backup_modules_title") }),
+                jsx2.jsx("span", { className: "wb-hint", children: t("backup_modules_hint") })
+              ] }),
+              exportable.length ? jsx2.jsx("div", { className: "wb-backup-list", children: exportable.map(function(a) {
+                var open = !!openConfig[a.id];
+                var sel = isSelected(a.id);
+                var tables = a.tables || [];
+                return jsx2.jsxs("div", { className: "wb-backup-item" + (sel ? " on" : ""), children: [
+                  jsx2.jsxs("div", { className: "wb-backup-row" + (open ? " open" : ""), children: [
+                    jsx2.jsxs("label", { className: "wb-backup-row-main", children: [
+                      jsx2.jsx("input", { type: "checkbox", checked: sel, onChange: function() {
+                        toggle(a.id);
+                      } }),
+                      jsx2.jsxs("span", { className: "wb-backup-main", children: [
+                        jsx2.jsxs("span", { className: "wb-backup-name", children: [a.title || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
+                        jsx2.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
+                        tables.length ? jsx2.jsx("span", { className: "wb-backup-tables", children: tables.map(function(tb) {
+                          return jsx2.jsx("span", { className: "wb-backup-chip", children: tb }, tb);
+                        }) }) : jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_no_tables") }),
+                        a.description ? jsx2.jsx("span", { className: "wb-backup-meta", children: a.description }) : null
+                      ] })
+                    ] }),
+                    jsx2.jsx("button", {
+                      type: "button",
+                      className: "wb-backup-gear" + (open ? " active" : ""),
+                      title: t("backup_dup_policy"),
+                      "aria-label": t("backup_dup_policy"),
+                      "aria-expanded": open,
+                      onClick: function() {
+                        toggleConfig(a.id);
+                      },
+                      children: icon("gear")
+                    })
+                  ] }),
+                  open ? jsx2.jsxs("div", { className: "wb-backup-config", children: [
+                    jsx2.jsx("span", { className: "wb-backup-config-label", children: t("backup_dup_policy") }),
+                    jsx2.jsx("select", {
+                      className: "wb-select",
+                      "aria-label": t("backup_dup_policy"),
+                      value: policyOf(a.id),
+                      onChange: function(e) {
+                        setPolicy(a.id, e.target.value);
+                      },
+                      children: [
+                        jsx2.jsx("option", { value: "newest", children: t("backup_dup_newest") }),
+                        jsx2.jsx("option", { value: "skip", children: t("backup_dup_skip") }),
+                        jsx2.jsx("option", { value: "overwrite", children: t("backup_dup_overwrite") })
+                      ]
+                    }),
+                    jsx2.jsx("span", { className: "wb-backup-note", children: t("backup_dup_hint") })
+                  ] }) : null
+                ] }, a.id);
+              }) }) : jsx2.jsx("div", { className: "wb-msg", children: t("backup_no_modules") })
+            ] }),
+            jsx2.jsxs("aside", { className: "wb-backup-side", children: [
+              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
+                jsx2.jsxs("div", { className: "wb-sec", children: [
+                  jsx2.jsx("h3", { children: t("backup_export_title") }),
+                  jsx2.jsx("span", { className: "wb-hint", children: formatName(format) })
+                ] }),
+                jsx2.jsx("div", { className: "wb-backup-formats", role: "radiogroup", "aria-label": t("backup_export_format"), children: FORMATS.map(function(f) {
+                  var on = format === f.value;
+                  return jsx2.jsxs("button", {
+                    type: "button",
+                    role: "radio",
+                    "aria-checked": on,
+                    className: "wb-backup-format" + (on ? " on" : ""),
+                    onClick: function() {
+                      setFormat(f.value);
+                    },
+                    children: [
+                      jsx2.jsxs("span", { className: "wb-backup-format-head", children: [
+                        jsx2.jsx("span", { className: "wb-backup-format-name", children: t(f.name) }),
+                        on ? jsx2.jsx("span", { className: "wb-backup-format-check", children: "\u2713" }) : null
+                      ] }),
+                      jsx2.jsx("span", { className: "wb-backup-format-desc", children: t(f.hint) })
+                    ]
+                  }, f.value);
+                }) }),
+                jsx2.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !exportable.length, onClick: doExport, children: [
+                  icon("download"),
+                  jsx2.jsx("span", { children: busy === "export" ? t("backup_exporting") : t("backup_export") })
+                ] }),
+                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_readonly_hint") })
+              ] }),
+              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
+                jsx2.jsx("div", { className: "wb-sec", children: jsx2.jsx("h3", { children: t("backup_import_title") }) }),
+                jsx2.jsxs("p", { className: "wb-backup-note", children: [
+                  t("backup_dup_policy"),
+                  " \xB7 ",
+                  policyLabel("newest"),
+                  exportable.filter(function(a) {
+                    return policyOf(a.id) !== "newest";
+                  }).map(function(a) {
+                    return jsx2.jsx("span", { children: " \xB7 " + (a.title || a.id) + "\uFF1A" + policyLabel(policyOf(a.id)) }, a.id);
+                  })
+                ] }),
+                jsx2.jsxs("label", {
+                  className: "wb-backup-drop" + (dragging ? " drag" : ""),
+                  onDragOver: function(ev) {
+                    ev.preventDefault();
+                    setDragging(true);
+                  },
+                  onDragLeave: function() {
+                    setDragging(false);
+                  },
+                  onDrop,
+                  children: [
+                    jsx2.jsx("input", { ref: fileRef, type: "file", accept: ".zip,application/zip", className: "wb-backup-file", onChange: doImport }),
+                    icon("upload"),
+                    jsx2.jsx("span", { className: "wb-backup-drop-title", children: busy === "import" ? t("backup_importing") : t("backup_import_drop") }),
+                    jsx2.jsx("span", { className: "wb-backup-drop-sub", children: t("backup_import_drop_sub") })
+                  ]
+                }),
+                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_import_hint") })
+              ] })
+            ] })
+          ] }),
+          msg ? jsx2.jsx("div", { className: "wb-backup-msg " + msg.kind, role: "status", "aria-live": "polite", children: msg.text }) : null,
+          exported ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("backup_export_result") }),
+              jsx2.jsx("span", { className: "wb-hint", children: formatName(exported.format) })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-file-line", children: [
+              jsx2.jsx("span", { className: "wb-backup-file-name", children: exported.filename }),
+              jsx2.jsx("span", { className: "wb-backup-meta", children: Math.max(1, Math.round(exported.size / 1024)) + " KB \xB7 " + exported.rows.length + " " + t("backup_table_unit") })
+            ] }),
+            jsx2.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function(a) {
+              return jsx2.jsxs("div", { className: "wb-backup-result-row", children: [
+                jsx2.jsx("span", { className: "wb-backup-table", children: a.table }),
+                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
+              ] }, a.id);
+            }) })
+          ] }) : null,
+          report ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("backup_import_result") }),
+              jsx2.jsxs("span", { className: "wb-hint", children: [
+                t("backup_summary"),
+                "\uFF1A",
+                t("backup_ok") + " " + report.summary.ok + " \xB7 ",
+                t("backup_partial") + " " + report.summary.partial + " \xB7 ",
+                t("backup_failed") + " " + report.summary.failed + " \xB7 ",
+                t("backup_skipped") + " " + report.summary.skipped
+              ] })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-meta", children: [
+              t("backup_exported_at") + "\uFF1A" + (report.exportedAt || "?"),
+              " \xB7 " + t("backup_shell_version") + "\uFF1A" + (report.shellVersion || "?"),
+              " \xB7 " + t("backup_format") + "\uFF1Av" + report.formatVersion
+            ] }),
+            jsx2.jsx("div", { className: "wb-backup-table-wrap", children: jsx2.jsx("table", { className: "wb-backup-table", children: [
+              jsx2.jsxs("thead", { children: [
+                jsx2.jsxs("tr", { children: [
+                  jsx2.jsx("th", { children: t("backup_detail") }),
+                  jsx2.jsx("th", { children: t("backup_status") }),
+                  jsx2.jsx("th", { children: t("backup_policy") }),
+                  jsx2.jsx("th", { children: t("backup_imported") }),
+                  jsx2.jsx("th", { children: t("backup_skipped") }),
+                  jsx2.jsx("th", { children: t("backup_failed") })
+                ] })
+              ] }),
+              jsx2.jsxs("tbody", { children: (report.results || []).map(function(r) {
+                return jsx2.jsxs("tr", { children: [
+                  jsx2.jsxs("td", { children: [
+                    jsx2.jsx("div", { children: r.title || r.id }),
+                    r.message ? jsx2.jsx("div", { className: "wb-backup-meta", children: r.message }) : null
+                  ] }),
+                  jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
+                  jsx2.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
+                  jsx2.jsx("td", { className: "num", children: r.imported || 0 }),
+                  jsx2.jsx("td", { className: "num", children: r.skipped || 0 }),
+                  jsx2.jsx("td", { className: "num", children: r.failed || 0 })
+                ] }, r.id);
+              }) })
+            ] }) })
+          ] }) : null,
+          jsx2.jsxs("section", { className: "wb-card wb-danger", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("clear_title") }),
+              jsx2.jsx("span", { className: "wb-hint", children: t("clear_scope_hint") })
+            ] }),
+            jsx2.jsx("p", { className: "wb-danger-desc", children: t("clear_desc") }),
+            jsx2.jsx("ul", { className: "wb-danger-scope", children: [
+              jsx2.jsx("li", { children: t("clear_scope_data") }),
+              jsx2.jsx("li", { children: t("clear_scope_config") }),
+              jsx2.jsx("li", { children: t("clear_scope_sync") }),
+              jsx2.jsx("li", { children: t("clear_scope_cloud") })
+            ] }),
+            clearDone ? jsx2.jsxs("div", { className: "wb-danger-done", role: "status", "aria-live": "polite", children: [
+              jsx2.jsxs("div", { className: "wb-danger-done-text", children: [
+                t("clear_done") + "\uFF1A" + t("clear_done_counts").replace("{tables}", String(clearDone.tables || 0)).replace("{rows}", String(clearDone.rows || 0))
+              ] }),
+              jsx2.jsx("div", { className: "wb-danger-done-sub", children: t("clear_done_sub") }),
+              jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: function() {
+                window.location.reload();
+              }, children: t("clear_reload") })
+            ] }) : jsx2.jsxs("div", { className: "wb-danger-action", children: [
+              jsx2.jsxs("label", { className: "wb-danger-label", children: [
+                t("clear_confirm_label"),
+                jsx2.jsx("code", { className: "wb-danger-phrase", children: CLEAR_PHRASE })
+              ] }),
+              jsx2.jsxs("div", { className: "wb-danger-row", children: [
+                jsx2.jsx("input", {
+                  className: "wb-input",
+                  value: clearPhrase,
+                  placeholder: t("clear_phrase_placeholder"),
+                  autoComplete: "off",
+                  onChange: function(e) {
+                    setClearPhrase(e.target.value);
+                    if (clearMsg) setClearMsg(null);
+                  },
+                  onKeyDown: function(e) {
+                    if (e.key === "Enter") doClear();
+                  }
+                }),
+                jsx2.jsxs("button", {
+                  type: "button",
+                  className: "wb-btn danger",
+                  disabled: !clearArmed || busy === "clear",
+                  onClick: doClear,
+                  children: busy === "clear" ? t("clear_running") : t("clear_action")
+                })
+              ] }),
+              clearMsg ? jsx2.jsx("div", { className: "wb-danger-msg", role: "alert", children: clearMsg }) : null,
+              jsx2.jsx("p", { className: "wb-danger-note", children: t("clear_note") })
+            ] })
+          ] })
+        ] });
+      }
+      return { BackupTab: BackupTab2 };
+    };
+  }
+});
+
+// packages/shell/client/data-pages.cjs
+var require_data_pages = __commonJS({
+  "packages/shell/client/data-pages.cjs"(exports2, module2) {
+    "use strict";
+    var HostPages2 = require_host_pages();
+    var createBackupTab = require_backup_tab();
+    var TABS = ["data", "backup"];
+    function tabButton(jsx2, id, label, active, onPick) {
+      return jsx2.jsx("button", {
+        type: "button",
+        role: "tab",
+        id: "wb-data-tab-" + id,
+        className: "wb-tab" + (active ? " on" : ""),
+        "aria-selected": active,
+        "aria-controls": "wb-data-panel-" + id,
+        tabIndex: active ? 0 : -1,
+        onClick: function() {
+          onPick(id);
+        },
+        children: label
+      });
+    }
+    function dataPages(deps) {
+      var jsx2 = deps.jsx;
+      var React = deps.React;
+      var t = deps.t;
+      var initial = deps.initialTab === "backup" ? "backup" : "data";
+      var tabState = React.useState(initial);
+      var tab = tabState[0], setTab = tabState[1];
+      var visitedState = React.useState(initial === "backup");
+      var visited = visitedState[0], setVisited = visitedState[1];
+      function pick(id) {
+        setTab(id);
+        if (id === "backup" && !visited) setVisited(true);
+      }
+      function onKeyDown(e) {
+        var key = e && e.key;
+        if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+        if (e.preventDefault) e.preventDefault();
+        var next = tab === "data" ? "backup" : "data";
+        pick(next);
+        var node = typeof document !== "undefined" && document.getElementById("wb-data-tab-" + next);
+        if (node && node.focus) node.focus();
+      }
+      var BackupTab2 = createBackupTab(React, jsx2).BackupTab;
+      var dataPanel = jsx2.jsx("div", {
+        className: "wb-data-pane",
+        role: "tabpanel",
+        id: "wb-data-panel-data",
+        "aria-labelledby": "wb-data-tab-data",
+        hidden: tab !== "data",
+        children: HostPages2.dataBody(deps)
+      });
+      var backupPanel = visited ? jsx2.jsx("div", {
+        className: "wb-data-pane",
+        role: "tabpanel",
+        id: "wb-data-panel-backup",
+        "aria-labelledby": "wb-data-tab-backup",
+        hidden: tab !== "backup",
+        children: jsx2.jsx(HostPages2.PreferenceView, {
+          React,
+          component: BackupTab2,
+          api: deps.api,
+          t,
+          lang: deps.lang,
+          addons: deps.addons
+        })
+      }) : null;
+      return jsx2.jsxs("div", {
+        className: "wb-root",
+        children: [jsx2.jsxs("div", {
+          className: "wb-data-page",
+          children: [
+            deps.head(t("tab_data"), t("data_desc"), "data"),
+            jsx2.jsxs("div", {
+              className: "wb-page-tabs",
+              role: "tablist",
+              "aria-label": t("tab_data"),
+              onKeyDown,
+              children: [
+                tabButton(jsx2, "data", t("tab_data_browse"), tab === "data", pick),
+                tabButton(jsx2, "backup", t("tab_data_backup"), tab === "backup", pick)
+              ]
+            }),
+            dataPanel,
+            backupPanel
+          ]
+        })]
+      });
+    }
+    module2.exports = { dataPages, TABS };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
+var layout_grid_exports = {};
+__export(layout_grid_exports, {
+  __iconData: () => __iconData11,
+  default: () => LayoutGrid
+});
+var __iconData11, LayoutGrid;
+var init_layout_grid = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
+    init_createLucideIcon();
+    __iconData11 = {
+      name: "layout-grid",
+      size: 24,
+      node: [
+        ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1", key: "1g98yp" }],
+        ["rect", { width: "7", height: "7", x: "14", y: "3", rx: "1", key: "6d4xhi" }],
+        ["rect", { width: "7", height: "7", x: "14", y: "14", rx: "1", key: "nxv5o0" }],
+        ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
+      ]
+    };
+    __iconData11.node;
+    LayoutGrid = createLucideIcon(__iconData11);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
+var grid_3x3_exports = {};
+__export(grid_3x3_exports, {
+  __iconData: () => __iconData12,
+  default: () => Grid3x3
+});
+var __iconData12, Grid3x3;
+var init_grid_3x3 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs"() {
+    init_createLucideIcon();
+    __iconData12 = {
+      name: "grid-3x3",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
+        ["path", { d: "M3 9h18", key: "1pudct" }],
+        ["path", { d: "M3 15h18", key: "5xshup" }],
+        ["path", { d: "M9 3v18", key: "fh3hqa" }],
+        ["path", { d: "M15 3v18", key: "14nvp0" }]
+      ],
+      aliases: ["grid", "grid-3-x-3"]
+    };
+    __iconData12.node;
+    Grid3x3 = createLucideIcon(__iconData12);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layout-list.mjs
+var layout_list_exports = {};
+__export(layout_list_exports, {
+  __iconData: () => __iconData13,
+  default: () => LayoutList
+});
+var __iconData13, LayoutList;
+var init_layout_list = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layout-list.mjs"() {
+    init_createLucideIcon();
+    __iconData13 = {
+      name: "layout-list",
+      size: 24,
+      node: [
+        ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1", key: "1g98yp" }],
+        ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }],
+        ["path", { d: "M14 4h7", key: "3xa0d5" }],
+        ["path", { d: "M14 9h7", key: "1icrd9" }],
+        ["path", { d: "M14 15h7", key: "1mj8o2" }],
+        ["path", { d: "M14 20h7", key: "11slyb" }]
+      ]
+    };
+    __iconData13.node;
+    LayoutList = createLucideIcon(__iconData13);
+  }
+});
+
+// packages/shell/client/home-cards.cjs
+var require_home_cards = __commonJS({
+  "packages/shell/client/home-cards.cjs"(exports2, module2) {
+    "use strict";
+    var MODES = ["standard", "small", "list"];
+    var STORE_KEY = "wb.home.cardMode";
+    var ICONS = {
+      standard: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
+      small: (init_grid_3x3(), __toCommonJS(grid_3x3_exports)).default,
+      list: (init_layout_list(), __toCommonJS(layout_list_exports)).default
+    };
+    var LABELS = { standard: "mode_standard", small: "mode_small", list: "mode_list" };
+    function normalizeMode(raw) {
+      return MODES.indexOf(raw) >= 0 ? raw : "standard";
+    }
+    function readMode() {
+      try {
+        var store = typeof window !== "undefined" && window ? window.localStorage : null;
+        return normalizeMode(store ? store.getItem(STORE_KEY) : null);
+      } catch (e) {
+        return "standard";
+      }
+    }
+    function writeMode(mode) {
+      try {
+        var store = typeof window !== "undefined" && window ? window.localStorage : null;
+        if (store) store.setItem(STORE_KEY, normalizeMode(mode));
+      } catch (e) {
+      }
+    }
+    function modeSwitch(props) {
+      var jsx2 = props.jsx;
+      var t = props.t;
+      return jsx2.jsx("div", {
+        className: "wb-hero-modes",
+        role: "group",
+        "aria-label": t("card_mode"),
+        children: MODES.map(function(id) {
+          var Icon2 = ICONS[id];
+          var on = id === props.mode;
+          return jsx2.jsx("button", {
+            key: id,
+            type: "button",
+            // 选中态用 aria-pressed 表达，不再加 .on：.wb-tab.on 是视图页签的语义，
+            // 复用会让「当前视图页签」这类选择器误判到这个控件上。
+            className: "wb-tab wb-hero-mode",
+            "aria-pressed": on,
+            title: t(LABELS[id]),
+            "aria-label": t(LABELS[id]),
+            onClick: function() {
+              props.onPick(id);
+            },
+            children: jsx2.jsx(Icon2, { size: 15, strokeWidth: 1.9, "aria-hidden": "true" })
+          }, id);
+        })
+      });
+    }
+    function addonCard(props, a) {
+      var jsx2 = props.jsx;
+      var m = props.registry.get(a.id);
+      var v = m && m.views && m.views[0] || a.views && a.views[0] || null;
+      var title = a.title || props.pickTitle(v && v.title, props.lang) || a.id;
+      return jsx2.jsxs("button", {
+        type: "button",
+        key: a.id,
+        className: "wb-home-card" + (a.error ? " dim" : ""),
+        // small 态只剩名称，说明与被隐藏的版本另放进 title，保证悬停/读屏仍能拿到
+        title: a.description ? title + " \xB7 " + a.description : title,
+        onClick: function() {
+          props.openAddon(a);
+        },
+        children: [
+          jsx2.jsxs("div", { className: "wb-home-top", children: [
+            jsx2.jsx("span", { className: "wb-home-icon", children: props.cardIcon(a.id, a.title || title) }),
+            props.dense ? null : jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })
+          ] }),
+          jsx2.jsx("div", { className: "wb-home-title", children: title }),
+          a.description && !props.dense ? jsx2.jsx("div", { className: "wb-home-desc", children: a.description }) : null,
+          a.error ? jsx2.jsx("div", { className: "wb-err", children: props.t("addon_error") + ": " + a.error }) : null
+        ]
+      }, a.id);
+    }
+    function systemCard(props, key, icon, title, desc) {
+      var jsx2 = props.jsx;
+      return jsx2.jsxs("button", {
+        type: "button",
+        key,
+        className: "wb-home-card",
+        title: desc ? title + " \xB7 " + desc : title,
+        onClick: function() {
+          props.go(key);
+        },
+        children: [
+          jsx2.jsxs("div", { className: "wb-home-top", children: [
+            jsx2.jsx("span", { className: "wb-home-icon", children: props.cardIcon(key, icon) })
+          ] }),
+          jsx2.jsx("div", { className: "wb-home-title", children: title }),
+          props.dense ? null : jsx2.jsx("div", { className: "wb-home-desc", children: desc })
+        ]
+      }, key);
+    }
+    function homeCards(props) {
+      var jsx2 = props.jsx;
+      var t = props.t;
+      var mode = normalizeMode(props.mode);
+      var pick = props.onPick;
+      var cardDeps = {
+        jsx: jsx2,
+        t,
+        lang: props.lang,
+        registry: props.registry,
+        pickTitle: props.pickTitle,
+        cardIcon: props.cardIcon,
+        openAddon: props.openAddon,
+        go: props.go,
+        // 紧凑态只留 icon + 名称：版本徽标与说明连节点都不渲染，读屏也不会念出来
+        dense: mode === "small"
+      };
+      var children = [
+        jsx2.jsxs("div", { className: "wb-hero", children: [
+          jsx2.jsxs("div", { children: [
+            jsx2.jsx("h2", { children: t("title") }),
+            jsx2.jsx("span", { className: "wb-tag", children: t("tagline") })
+          ] }),
+          jsx2.jsxs("div", { className: "wb-hero-right", children: [
+            modeSwitch({ jsx: jsx2, t, mode, onPick: pick }),
+            jsx2.jsx(props.CloudPill, { t, onOpen: function() {
+              props.go("account");
+            } })
+          ] })
+        ] }),
+        jsx2.jsx(props.Search, { api: props.api, addons: props.addons, go: props.go, t }),
+        props.addons.length ? props.homeSection(jsx2, props.categories, props.addons, {
+          t,
+          lang: props.lang,
+          addonCard: function(a) {
+            return addonCard(cardDeps, a);
+          }
+        }) : jsx2.jsx("div", { className: "wb-card", children: jsx2.jsx("div", { className: "wb-msg wb-empty-cta", children: t("no_installed") }) }),
+        jsx2.jsxs("div", { className: "wb-sec", children: [
+          jsx2.jsx("h3", { children: t("manage") }),
+          jsx2.jsx("span", { className: "wb-hint", children: t("home_hint") })
+        ] }),
+        jsx2.jsx("div", { className: "wb-home-grid manage", children: props.manageCards({
+          t,
+          systemCard: function(key, icon, title, desc) {
+            return systemCard(cardDeps, key, icon, title, desc);
+          }
+        }) })
+      ];
+      return jsx2.jsx("div", {
+        className: "wb-root wb-home mode-" + mode,
+        "data-card-mode": mode,
+        children: jsx2.jsx("div", { className: "wb-inner", children })
+      });
+    }
+    module2.exports = { homeCards, normalizeMode, readMode, writeMode, MODES, STORE_KEY };
   }
 });
 
@@ -8396,14 +9269,14 @@ var require_icons = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/activity.mjs
 var activity_exports = {};
 __export(activity_exports, {
-  __iconData: () => __iconData12,
+  __iconData: () => __iconData14,
   default: () => Activity
 });
-var __iconData12, Activity;
+var __iconData14, Activity;
 var init_activity = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
     init_createLucideIcon();
-    __iconData12 = {
+    __iconData14 = {
       name: "activity",
       size: 24,
       node: [
@@ -8416,22 +9289,22 @@ var init_activity = __esm({
         ]
       ]
     };
-    __iconData12.node;
-    Activity = createLucideIcon(__iconData12);
+    __iconData14.node;
+    Activity = createLucideIcon(__iconData14);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/bot.mjs
 var bot_exports = {};
 __export(bot_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData15,
   default: () => Bot
 });
-var __iconData13, Bot;
+var __iconData15, Bot;
 var init_bot = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData15 = {
       name: "bot",
       size: 24,
       node: [
@@ -8443,22 +9316,22 @@ var init_bot = __esm({
         ["path", { d: "M9 13v2", key: "rq6x2g" }]
       ]
     };
-    __iconData13.node;
-    Bot = createLucideIcon(__iconData13);
+    __iconData15.node;
+    Bot = createLucideIcon(__iconData15);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
 var calendar_clock_exports = {};
 __export(calendar_clock_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData16,
   default: () => CalendarClock
 });
-var __iconData14, CalendarClock;
+var __iconData16, CalendarClock;
 var init_calendar_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData16 = {
       name: "calendar-clock",
       size: 24,
       node: [
@@ -8470,22 +9343,22 @@ var init_calendar_clock = __esm({
         ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
       ]
     };
-    __iconData14.node;
-    CalendarClock = createLucideIcon(__iconData14);
+    __iconData16.node;
+    CalendarClock = createLucideIcon(__iconData16);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/clock.mjs
 var clock_exports = {};
 __export(clock_exports, {
-  __iconData: () => __iconData15,
+  __iconData: () => __iconData17,
   default: () => Clock
 });
-var __iconData15, Clock;
+var __iconData17, Clock;
 var init_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData17 = {
       name: "clock",
       size: 24,
       node: [
@@ -8493,22 +9366,22 @@ var init_clock = __esm({
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
       ]
     };
-    __iconData15.node;
-    Clock = createLucideIcon(__iconData15);
+    __iconData17.node;
+    Clock = createLucideIcon(__iconData17);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
 var hourglass_exports = {};
 __export(hourglass_exports, {
-  __iconData: () => __iconData16,
+  __iconData: () => __iconData18,
   default: () => Hourglass
 });
-var __iconData16, Hourglass;
+var __iconData18, Hourglass;
 var init_hourglass = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData18 = {
       name: "hourglass",
       size: 24,
       node: [
@@ -8530,22 +9403,22 @@ var init_hourglass = __esm({
         ]
       ]
     };
-    __iconData16.node;
-    Hourglass = createLucideIcon(__iconData16);
+    __iconData18.node;
+    Hourglass = createLucideIcon(__iconData18);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 var repeat_exports = {};
 __export(repeat_exports, {
-  __iconData: () => __iconData17,
+  __iconData: () => __iconData19,
   default: () => Repeat
 });
-var __iconData17, Repeat;
+var __iconData19, Repeat;
 var init_repeat = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData19 = {
       name: "repeat",
       size: 24,
       node: [
@@ -8555,22 +9428,22 @@ var init_repeat = __esm({
         ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
       ]
     };
-    __iconData17.node;
-    Repeat = createLucideIcon(__iconData17);
+    __iconData19.node;
+    Repeat = createLucideIcon(__iconData19);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/send.mjs
 var send_exports = {};
 __export(send_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData20,
   default: () => Send
 });
-var __iconData18, Send;
+var __iconData20, Send;
 var init_send = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData20 = {
       name: "send",
       size: 24,
       node: [
@@ -8584,22 +9457,22 @@ var init_send = __esm({
         ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
       ]
     };
-    __iconData18.node;
-    Send = createLucideIcon(__iconData18);
+    __iconData20.node;
+    Send = createLucideIcon(__iconData20);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
 var sparkles_exports = {};
 __export(sparkles_exports, {
-  __iconData: () => __iconData19,
+  __iconData: () => __iconData21,
   default: () => Sparkles
 });
-var __iconData19, Sparkles;
+var __iconData21, Sparkles;
 var init_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData21 = {
       name: "sparkles",
       size: 24,
       node: [
@@ -8616,22 +9489,22 @@ var init_sparkles = __esm({
       ],
       aliases: ["stars"]
     };
-    __iconData19.node;
-    Sparkles = createLucideIcon(__iconData19);
+    __iconData21.node;
+    Sparkles = createLucideIcon(__iconData21);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
 var alarm_clock_exports = {};
 __export(alarm_clock_exports, {
-  __iconData: () => __iconData20,
+  __iconData: () => __iconData22,
   default: () => AlarmClock
 });
-var __iconData20, AlarmClock;
+var __iconData22, AlarmClock;
 var init_alarm_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData22 = {
       name: "alarm-clock",
       size: 24,
       node: [
@@ -8643,17 +9516,17 @@ var init_alarm_clock = __esm({
         ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
       ]
     };
-    __iconData20.node;
-    AlarmClock = createLucideIcon(__iconData20);
+    __iconData22.node;
+    AlarmClock = createLucideIcon(__iconData22);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData21, TriangleExclamationPoint;
+var __iconData23, TriangleExclamationPoint;
 var init_triangle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData23 = {
       name: "triangle-exclamation-point",
       size: 24,
       node: [
@@ -8669,8 +9542,8 @@ var init_triangle_exclamation_point = __esm({
       ],
       aliases: ["alert-triangle", "triangle-alert"]
     };
-    __iconData21.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData21);
+    __iconData23.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData23);
   }
 });
 
@@ -8686,11 +9559,11 @@ var init_alert_triangle = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-var __iconData22, CircleCheckBig;
+var __iconData24, CircleCheckBig;
 var init_circle_check_big = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
     init_createLucideIcon();
-    __iconData22 = {
+    __iconData24 = {
       name: "circle-check-big",
       size: 24,
       node: [
@@ -8699,8 +9572,8 @@ var init_circle_check_big = __esm({
       ],
       aliases: ["check-circle"]
     };
-    __iconData22.node;
-    CircleCheckBig = createLucideIcon(__iconData22);
+    __iconData24.node;
+    CircleCheckBig = createLucideIcon(__iconData24);
   }
 });
 
@@ -8718,14 +9591,14 @@ var init_check_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hand.mjs
 var hand_exports = {};
 __export(hand_exports, {
-  __iconData: () => __iconData23,
+  __iconData: () => __iconData25,
   default: () => Hand
 });
-var __iconData23, Hand;
+var __iconData25, Hand;
 var init_hand = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData25 = {
       name: "hand",
       size: 24,
       node: [
@@ -8741,17 +9614,17 @@ var init_hand = __esm({
         ]
       ]
     };
-    __iconData23.node;
-    Hand = createLucideIcon(__iconData23);
+    __iconData25.node;
+    Hand = createLucideIcon(__iconData25);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
-var __iconData24, RotateCcwClock;
+var __iconData26, RotateCcwClock;
 var init_rotate_ccw_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
     init_createLucideIcon();
-    __iconData24 = {
+    __iconData26 = {
       name: "rotate-ccw-clock",
       size: 24,
       node: [
@@ -8761,8 +9634,8 @@ var init_rotate_ccw_clock = __esm({
       ],
       aliases: ["history"]
     };
-    __iconData24.node;
-    RotateCcwClock = createLucideIcon(__iconData24);
+    __iconData26.node;
+    RotateCcwClock = createLucideIcon(__iconData26);
   }
 });
 
@@ -8780,14 +9653,14 @@ var init_history = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layers.mjs
 var layers_exports = {};
 __export(layers_exports, {
-  __iconData: () => __iconData25,
+  __iconData: () => __iconData27,
   default: () => Layers
 });
-var __iconData25, Layers;
+var __iconData27, Layers;
 var init_layers = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
     init_createLucideIcon();
-    __iconData25 = {
+    __iconData27 = {
       name: "layers",
       size: 24,
       node: [
@@ -8815,22 +9688,22 @@ var init_layers = __esm({
       ],
       aliases: ["layers-3"]
     };
-    __iconData25.node;
-    Layers = createLucideIcon(__iconData25);
+    __iconData27.node;
+    Layers = createLucideIcon(__iconData27);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData26,
+  __iconData: () => __iconData28,
   default: () => List
 });
-var __iconData26, List;
+var __iconData28, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData26 = {
+    __iconData28 = {
       name: "list",
       size: 24,
       node: [
@@ -8842,22 +9715,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData26.node;
-    List = createLucideIcon(__iconData26);
+    __iconData28.node;
+    List = createLucideIcon(__iconData28);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/pencil.mjs
 var pencil_exports = {};
 __export(pencil_exports, {
-  __iconData: () => __iconData27,
+  __iconData: () => __iconData29,
   default: () => Pencil
 });
-var __iconData27, Pencil;
+var __iconData29, Pencil;
 var init_pencil = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
     init_createLucideIcon();
-    __iconData27 = {
+    __iconData29 = {
       name: "pencil",
       size: 24,
       node: [
@@ -8871,22 +9744,22 @@ var init_pencil = __esm({
         ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
       ]
     };
-    __iconData27.node;
-    Pencil = createLucideIcon(__iconData27);
+    __iconData29.node;
+    Pencil = createLucideIcon(__iconData29);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData28,
+  __iconData: () => __iconData30,
   default: () => Plus
 });
-var __iconData28, Plus;
+var __iconData30, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData30 = {
       name: "plus",
       size: 24,
       node: [
@@ -8894,22 +9767,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData28.node;
-    Plus = createLucideIcon(__iconData28);
+    __iconData30.node;
+    Plus = createLucideIcon(__iconData30);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData29,
+  __iconData: () => __iconData31,
   default: () => Play
 });
-var __iconData29, Play;
+var __iconData31, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData31 = {
       name: "play",
       size: 24,
       node: [
@@ -8922,22 +9795,22 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData29.node;
-    Play = createLucideIcon(__iconData29);
+    __iconData31.node;
+    Play = createLucideIcon(__iconData31);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/power.mjs
 var power_exports = {};
 __export(power_exports, {
-  __iconData: () => __iconData30,
+  __iconData: () => __iconData32,
   default: () => Power
 });
-var __iconData30, Power;
+var __iconData32, Power;
 var init_power = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
     init_createLucideIcon();
-    __iconData30 = {
+    __iconData32 = {
       name: "power",
       size: 24,
       node: [
@@ -8945,22 +9818,22 @@ var init_power = __esm({
         ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
       ]
     };
-    __iconData30.node;
-    Power = createLucideIcon(__iconData30);
+    __iconData32.node;
+    Power = createLucideIcon(__iconData32);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/power-off.mjs
 var power_off_exports = {};
 __export(power_off_exports, {
-  __iconData: () => __iconData31,
+  __iconData: () => __iconData33,
   default: () => PowerOff
 });
-var __iconData31, PowerOff;
+var __iconData33, PowerOff;
 var init_power_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
     init_createLucideIcon();
-    __iconData31 = {
+    __iconData33 = {
       name: "power-off",
       size: 24,
       node: [
@@ -8970,22 +9843,22 @@ var init_power_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData31.node;
-    PowerOff = createLucideIcon(__iconData31);
+    __iconData33.node;
+    PowerOff = createLucideIcon(__iconData33);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/radio.mjs
 var radio_exports = {};
 __export(radio_exports, {
-  __iconData: () => __iconData32,
+  __iconData: () => __iconData34,
   default: () => Radio
 });
-var __iconData32, Radio;
+var __iconData34, Radio;
 var init_radio = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
     init_createLucideIcon();
-    __iconData32 = {
+    __iconData34 = {
       name: "radio",
       size: 24,
       node: [
@@ -8996,22 +9869,22 @@ var init_radio = __esm({
         ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
       ]
     };
-    __iconData32.node;
-    Radio = createLucideIcon(__iconData32);
+    __iconData34.node;
+    Radio = createLucideIcon(__iconData34);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
 var skip_forward_exports = {};
 __export(skip_forward_exports, {
-  __iconData: () => __iconData33,
+  __iconData: () => __iconData35,
   default: () => SkipForward
 });
-var __iconData33, SkipForward;
+var __iconData35, SkipForward;
 var init_skip_forward = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
     init_createLucideIcon();
-    __iconData33 = {
+    __iconData35 = {
       name: "skip-forward",
       size: 24,
       node: [
@@ -9025,22 +9898,22 @@ var init_skip_forward = __esm({
         ]
       ]
     };
-    __iconData33.node;
-    SkipForward = createLucideIcon(__iconData33);
+    __iconData35.node;
+    SkipForward = createLucideIcon(__iconData35);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/timer.mjs
 var timer_exports = {};
 __export(timer_exports, {
-  __iconData: () => __iconData34,
+  __iconData: () => __iconData36,
   default: () => Timer
 });
-var __iconData34, Timer;
+var __iconData36, Timer;
 var init_timer = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
     init_createLucideIcon();
-    __iconData34 = {
+    __iconData36 = {
       name: "timer",
       size: 24,
       node: [
@@ -9049,17 +9922,17 @@ var init_timer = __esm({
         ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
       ]
     };
-    __iconData34.node;
-    Timer = createLucideIcon(__iconData34);
+    __iconData36.node;
+    Timer = createLucideIcon(__iconData36);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData35, Trash;
+var __iconData37, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData35 = {
+    __iconData37 = {
       name: "trash",
       size: 24,
       node: [
@@ -9071,8 +9944,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData35.node;
-    Trash = createLucideIcon(__iconData35);
+    __iconData37.node;
+    Trash = createLucideIcon(__iconData37);
   }
 });
 
@@ -9090,14 +9963,14 @@ var init_trash_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/x.mjs
 var x_exports = {};
 __export(x_exports, {
-  __iconData: () => __iconData36,
+  __iconData: () => __iconData38,
   default: () => X
 });
-var __iconData36, X;
+var __iconData38, X;
 var init_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
     init_createLucideIcon();
-    __iconData36 = {
+    __iconData38 = {
       name: "x",
       size: 24,
       node: [
@@ -9105,8 +9978,8 @@ var init_x = __esm({
         ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ]
     };
-    __iconData36.node;
-    X = createLucideIcon(__iconData36);
+    __iconData38.node;
+    X = createLucideIcon(__iconData38);
   }
 });
 
@@ -12305,34 +13178,34 @@ var require_button = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/check.mjs
 var check_exports = {};
 __export(check_exports, {
-  __iconData: () => __iconData37,
+  __iconData: () => __iconData39,
   default: () => Check
 });
-var __iconData37, Check;
+var __iconData39, Check;
 var init_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
     init_createLucideIcon();
-    __iconData37 = {
+    __iconData39 = {
       name: "check",
       size: 24,
       node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
     };
-    __iconData37.node;
-    Check = createLucideIcon(__iconData37);
+    __iconData39.node;
+    Check = createLucideIcon(__iconData39);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/user.mjs
 var user_exports = {};
 __export(user_exports, {
-  __iconData: () => __iconData38,
+  __iconData: () => __iconData40,
   default: () => User
 });
-var __iconData38, User;
+var __iconData40, User;
 var init_user = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/user.mjs"() {
     init_createLucideIcon();
-    __iconData38 = {
+    __iconData40 = {
       name: "user",
       size: 24,
       node: [
@@ -12340,17 +13213,17 @@ var init_user = __esm({
         ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
       ]
     };
-    __iconData38.node;
-    User = createLucideIcon(__iconData38);
+    __iconData40.node;
+    User = createLucideIcon(__iconData40);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
-var __iconData39, CircleX;
+var __iconData41, CircleX;
 var init_circle_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-x.mjs"() {
     init_createLucideIcon();
-    __iconData39 = {
+    __iconData41 = {
       name: "circle-x",
       size: 24,
       node: [
@@ -12360,8 +13233,8 @@ var init_circle_x = __esm({
       ],
       aliases: ["x-circle"]
     };
-    __iconData39.node;
-    CircleX = createLucideIcon(__iconData39);
+    __iconData41.node;
+    CircleX = createLucideIcon(__iconData41);
   }
 });
 
@@ -12379,14 +13252,14 @@ var init_x_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/copy.mjs
 var copy_exports = {};
 __export(copy_exports, {
-  __iconData: () => __iconData40,
+  __iconData: () => __iconData42,
   default: () => Copy
 });
-var __iconData40, Copy;
+var __iconData42, Copy;
 var init_copy = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
     init_createLucideIcon();
-    __iconData40 = {
+    __iconData42 = {
       name: "copy",
       size: 24,
       node: [
@@ -12394,22 +13267,22 @@ var init_copy = __esm({
         ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
       ]
     };
-    __iconData40.node;
-    Copy = createLucideIcon(__iconData40);
+    __iconData42.node;
+    Copy = createLucideIcon(__iconData42);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye.mjs
 var eye_exports = {};
 __export(eye_exports, {
-  __iconData: () => __iconData41,
+  __iconData: () => __iconData43,
   default: () => Eye
 });
-var __iconData41, Eye;
+var __iconData43, Eye;
 var init_eye = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
     init_createLucideIcon();
-    __iconData41 = {
+    __iconData43 = {
       name: "eye",
       size: 24,
       node: [
@@ -12423,22 +13296,22 @@ var init_eye = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData41.node;
-    Eye = createLucideIcon(__iconData41);
+    __iconData43.node;
+    Eye = createLucideIcon(__iconData43);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 var arrow_left_exports = {};
 __export(arrow_left_exports, {
-  __iconData: () => __iconData42,
+  __iconData: () => __iconData44,
   default: () => ArrowLeft
 });
-var __iconData42, ArrowLeft;
+var __iconData44, ArrowLeft;
 var init_arrow_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
     init_createLucideIcon();
-    __iconData42 = {
+    __iconData44 = {
       name: "arrow-left",
       size: 24,
       node: [
@@ -12446,22 +13319,22 @@ var init_arrow_left = __esm({
         ["path", { d: "M19 12H5", key: "x3x0zl" }]
       ]
     };
-    __iconData42.node;
-    ArrowLeft = createLucideIcon(__iconData42);
+    __iconData44.node;
+    ArrowLeft = createLucideIcon(__iconData44);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 var arrow_right_exports = {};
 __export(arrow_right_exports, {
-  __iconData: () => __iconData43,
+  __iconData: () => __iconData45,
   default: () => ArrowRight
 });
-var __iconData43, ArrowRight;
+var __iconData45, ArrowRight;
 var init_arrow_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
     init_createLucideIcon();
-    __iconData43 = {
+    __iconData45 = {
       name: "arrow-right",
       size: 24,
       node: [
@@ -12469,17 +13342,17 @@ var init_arrow_right = __esm({
         ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
       ]
     };
-    __iconData43.node;
-    ArrowRight = createLucideIcon(__iconData43);
+    __iconData45.node;
+    ArrowRight = createLucideIcon(__iconData45);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
-var __iconData44, CodeXml;
+var __iconData46, CodeXml;
 var init_code_xml = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
     init_createLucideIcon();
-    __iconData44 = {
+    __iconData46 = {
       name: "code-xml",
       size: 24,
       node: [
@@ -12489,8 +13362,8 @@ var init_code_xml = __esm({
       ],
       aliases: ["code-2"]
     };
-    __iconData44.node;
-    CodeXml = createLucideIcon(__iconData44);
+    __iconData46.node;
+    CodeXml = createLucideIcon(__iconData46);
   }
 });
 
@@ -12508,14 +13381,14 @@ var init_code_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
 var pilcrow_exports = {};
 __export(pilcrow_exports, {
-  __iconData: () => __iconData45,
+  __iconData: () => __iconData47,
   default: () => Pilcrow
 });
-var __iconData45, Pilcrow;
+var __iconData47, Pilcrow;
 var init_pilcrow = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
     init_createLucideIcon();
-    __iconData45 = {
+    __iconData47 = {
       name: "pilcrow",
       size: 24,
       node: [
@@ -12524,8 +13397,8 @@ var init_pilcrow = __esm({
         ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
       ]
     };
-    __iconData45.node;
-    Pilcrow = createLucideIcon(__iconData45);
+    __iconData47.node;
+    Pilcrow = createLucideIcon(__iconData47);
   }
 });
 
@@ -13129,524 +14002,6 @@ var require_conflict_diff = __commonJS({
       formatValue,
       diffPayload,
       kindLabel
-    };
-  }
-});
-
-// packages/shell/client/backup-tab.cjs
-var require_backup_tab = __commonJS({
-  "packages/shell/client/backup-tab.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createBackupTab(react2, jsx2) {
-      var FORMATS = [
-        { value: "zip", name: "backup_fmt_zip", hint: "backup_fmt_zip_hint" },
-        { value: "json", name: "backup_fmt_json", hint: "backup_fmt_json_hint" },
-        { value: "csv", name: "backup_fmt_csv", hint: "backup_fmt_csv_hint" },
-        { value: "txt", name: "backup_fmt_txt", hint: "backup_fmt_txt_hint" }
-      ];
-      function icon(name) {
-        var paths = {
-          gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4 0a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.63.75 1.08 1.41 1.14H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z",
-          download: "M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5",
-          upload: "M12 16V5m0 0 4.2 4.2M12 5 7.8 9.2M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5"
-        };
-        return jsx2.jsx("svg", {
-          className: "wb-backup-icon",
-          viewBox: "0 0 24 24",
-          width: 16,
-          height: 16,
-          fill: "none",
-          stroke: "currentColor",
-          strokeWidth: 1.7,
-          strokeLinecap: "round",
-          strokeLinejoin: "round",
-          "aria-hidden": "true",
-          children: jsx2.jsx("path", { d: paths[name] || paths.gear })
-        });
-      }
-      function BackupTab2(props) {
-        var t = props.t;
-        var addons = props.addons || [];
-        var exportable = addons.filter(function(a) {
-          return a && a.backup && a.backup.export;
-        });
-        var preferences = props.preferences || {};
-        var preferredIds = preferences["backup.moduleIds"];
-        var stSel = react2.useState({});
-        var selected = stSel[0];
-        var setSelected = stSel[1];
-        var stBusy = react2.useState("");
-        var busy = stBusy[0];
-        var setBusy = stBusy[1];
-        var stMsg = react2.useState(null);
-        var msg = stMsg[0];
-        var setMsg = stMsg[1];
-        var stReport = react2.useState(null);
-        var report = stReport[0];
-        var setReport = stReport[1];
-        var stExported = react2.useState(null);
-        var exported = stExported[0];
-        var setExported = stExported[1];
-        var stPolicies = react2.useState({});
-        var policies = stPolicies[0];
-        var setPolicies = stPolicies[1];
-        var stOpen = react2.useState({});
-        var openConfig = stOpen[0];
-        var setOpenConfig = stOpen[1];
-        var stFormat = react2.useState(preferences["backup.exportFormat"] || "zip");
-        var format = stFormat[0];
-        var setFormat = stFormat[1];
-        var stDrag = react2.useState(false);
-        var dragging = stDrag[0];
-        var setDragging = stDrag[1];
-        var stClearPhrase = react2.useState("");
-        var clearPhrase = stClearPhrase[0];
-        var setClearPhrase = stClearPhrase[1];
-        var stClearMsg = react2.useState(null);
-        var clearMsg = stClearMsg[0];
-        var setClearMsg = stClearMsg[1];
-        var stClearDone = react2.useState(null);
-        var clearDone = stClearDone[0];
-        var setClearDone = stClearDone[1];
-        var fileRef = react2.useRef(null);
-        function isSelected(id) {
-          if (Object.hasOwn(selected, id)) return selected[id];
-          return !Array.isArray(preferredIds) || preferredIds.includes(id);
-        }
-        var chosen = exportable.filter(function(a) {
-          return isSelected(a.id);
-        });
-        var allSelected = exportable.length > 0 && chosen.length === exportable.length;
-        function toggle(id) {
-          var next = Object.assign({}, selected);
-          next[id] = !isSelected(id);
-          setSelected(next);
-        }
-        function selectAll(flag) {
-          var next = {};
-          exportable.forEach(function(a) {
-            next[a.id] = flag;
-          });
-          setSelected(next);
-        }
-        function policyOf(id) {
-          return policies[id] || "newest";
-        }
-        function policyLabel(policy) {
-          if (policy === "skip") return t("backup_dup_skip");
-          if (policy === "overwrite") return t("backup_dup_overwrite");
-          return t("backup_dup_newest");
-        }
-        function setPolicy(id, value) {
-          setPolicies(function(prev) {
-            var next = Object.assign({}, prev);
-            next[id] = value;
-            return next;
-          });
-        }
-        function toggleConfig(id) {
-          setOpenConfig(function(prev) {
-            var next = Object.assign({}, prev);
-            next[id] = !next[id];
-            return next;
-          });
-        }
-        var CLEAR_PHRASE = "\u6E05\u7A7A\u5168\u90E8\u6570\u636E";
-        var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
-        function doClear() {
-          if (!clearArmed || busy) return;
-          setBusy("clear");
-          setClearMsg(null);
-          fetch("/workbench/api/data/clear", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ confirm: clearPhrase.trim() })
-          }).then(function(res) {
-            return res.json().catch(function() {
-              return null;
-            }).then(function(data) {
-              return { status: res.status, data };
-            });
-          }).then(function(r) {
-            setBusy("");
-            var d = r.data || {};
-            if (r.status === 200 && d.ok) {
-              setClearDone(d);
-              setClearPhrase("");
-              return;
-            }
-            var text = d.code === "sync_running" ? t("clear_sync_busy") : d.error || t("clear_failed");
-            setClearMsg(text);
-          }).catch(function(e) {
-            setBusy("");
-            setClearMsg(String(e && e.message || e));
-          });
-        }
-        function statusLabel(status) {
-          if (status === "ok") return t("backup_ok");
-          if (status === "partial") return t("backup_partial");
-          if (status === "skipped") return t("backup_skipped_status");
-          return t("backup_failed_status");
-        }
-        function formatName(value) {
-          var hit = FORMATS.filter(function(f) {
-            return f.value === value;
-          })[0];
-          return hit ? t(hit.name) : value;
-        }
-        function doExport() {
-          if (busy) return;
-          var ids = chosen.map(function(a) {
-            return a.id;
-          });
-          if (!ids.length) {
-            setMsg({ kind: "err", text: t("backup_select_required") });
-            return;
-          }
-          setBusy("export");
-          setMsg(null);
-          setReport(null);
-          setExported(null);
-          var url = "/workbench/api/backup/export?modules=" + ids.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
-          fetch(url).then(function(r) {
-            if (!r.ok) {
-              return r.json().catch(function() {
-                return {};
-              }).then(function(j) {
-                throw new Error(j && j.error || "HTTP " + r.status);
-              });
-            }
-            var cd = r.headers.get("content-disposition") || "";
-            var m = /filename="?([^";]+)"?/.exec(cd);
-            var name = m ? m[1] : "dsh-workbench-export." + format;
-            return r.blob().then(function(blob) {
-              var href = URL.createObjectURL(blob);
-              var a = document.createElement("a");
-              a.href = href;
-              a.download = name;
-              document.body.appendChild(a);
-              a.click();
-              a.remove();
-              setTimeout(function() {
-                URL.revokeObjectURL(href);
-              }, 1500);
-              setMsg({ kind: "ok", text: t("backup_download_started") });
-              var rows = [];
-              chosen.forEach(function(a2) {
-                var tables = a2.tables || [];
-                if (!tables.length) rows.push({ id: a2.id + ":*", table: t("backup_no_tables"), module: a2.title || a2.id, version: a2.version });
-                tables.forEach(function(table) {
-                  rows.push({ id: a2.id + ":" + table, table, module: a2.title || a2.id, version: a2.version });
-                });
-              });
-              setExported({ format, filename: name, size: blob.size, rows, moduleCount: chosen.length });
-            });
-          }).catch(function(e) {
-            setMsg({ kind: "err", text: t("backup_export_failed") + "\uFF1A" + String(e && e.message || e) });
-          }).then(function() {
-            setBusy("");
-          });
-        }
-        function doImportFile(file) {
-          if (!file || busy) return;
-          setBusy("import");
-          setMsg(null);
-          setReport(null);
-          var policyMap = {};
-          exportable.forEach(function(a) {
-            policyMap[a.id] = policyOf(a.id);
-          });
-          fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
-            if (r.status === 422) {
-              return r.json().catch(function() {
-                return {};
-              }).then(function() {
-                setMsg({ kind: "err", text: t("backup_incompatible") });
-                return null;
-              });
-            }
-            return r.json().catch(function() {
-              return null;
-            }).then(function(j) {
-              if (!r.ok) throw new Error(j && j.error || "HTTP " + r.status);
-              if (!j) throw new Error(t("backup_invalid"));
-              setReport(j);
-              setMsg({ kind: j.ok ? "ok" : "err", text: j.ok ? t("backup_import_done") : t("backup_import_result") });
-              return j;
-            });
-          }).catch(function(e) {
-            setMsg({ kind: "err", text: t("backup_import_failed") + "\uFF1A" + String(e && e.message || e) });
-          }).then(function() {
-            setBusy("");
-          });
-        }
-        function doImport(ev) {
-          var file = ev.target.files && ev.target.files[0];
-          ev.target.value = "";
-          doImportFile(file);
-        }
-        function onDrop(ev) {
-          ev.preventDefault();
-          setDragging(false);
-          var file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
-          doImportFile(file);
-        }
-        function moduleCaps(a) {
-          var caps = [];
-          if (a.backup && a.backup.export) caps.push(t("backup_cap_export"));
-          if (a.backup && a.backup.import) caps.push(t("backup_cap_import"));
-          return caps.join(" \xB7 ");
-        }
-        return jsx2.jsxs("div", { className: "wb-backup", children: [
-          jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
-            jsx2.jsxs("div", { className: "wb-backup-overview-main", children: [
-              jsx2.jsx("div", { className: "wb-backup-overview-title", children: t("backup_modules") }),
-              jsx2.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_count").replace("{n}", String(chosen.length)).replace("{all}", String(exportable.length)) })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-toolbar", children: [
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !exportable.length || allSelected, onClick: function() {
-                selectAll(true);
-              }, children: t("backup_select_all") }),
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !chosen.length, onClick: function() {
-                selectAll(false);
-              }, children: t("backup_clear") })
-            ] })
-          ] }),
-          jsx2.jsxs("div", { className: "wb-backup-layout", children: [
-            jsx2.jsxs("section", { className: "wb-card wb-backup-modules", children: [
-              jsx2.jsxs("div", { className: "wb-sec", children: [
-                jsx2.jsx("h3", { children: t("backup_modules_title") }),
-                jsx2.jsx("span", { className: "wb-hint", children: t("backup_modules_hint") })
-              ] }),
-              exportable.length ? jsx2.jsx("div", { className: "wb-backup-list", children: exportable.map(function(a) {
-                var open = !!openConfig[a.id];
-                var sel = isSelected(a.id);
-                var tables = a.tables || [];
-                return jsx2.jsxs("div", { className: "wb-backup-item" + (sel ? " on" : ""), children: [
-                  jsx2.jsxs("div", { className: "wb-backup-row" + (open ? " open" : ""), children: [
-                    jsx2.jsxs("label", { className: "wb-backup-row-main", children: [
-                      jsx2.jsx("input", { type: "checkbox", checked: sel, onChange: function() {
-                        toggle(a.id);
-                      } }),
-                      jsx2.jsxs("span", { className: "wb-backup-main", children: [
-                        jsx2.jsxs("span", { className: "wb-backup-name", children: [a.title || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
-                        jsx2.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
-                        tables.length ? jsx2.jsx("span", { className: "wb-backup-tables", children: tables.map(function(tb) {
-                          return jsx2.jsx("span", { className: "wb-backup-chip", children: tb }, tb);
-                        }) }) : jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_no_tables") }),
-                        a.description ? jsx2.jsx("span", { className: "wb-backup-meta", children: a.description }) : null
-                      ] })
-                    ] }),
-                    jsx2.jsx("button", {
-                      type: "button",
-                      className: "wb-backup-gear" + (open ? " active" : ""),
-                      title: t("backup_dup_policy"),
-                      "aria-label": t("backup_dup_policy"),
-                      "aria-expanded": open,
-                      onClick: function() {
-                        toggleConfig(a.id);
-                      },
-                      children: icon("gear")
-                    })
-                  ] }),
-                  open ? jsx2.jsxs("div", { className: "wb-backup-config", children: [
-                    jsx2.jsx("span", { className: "wb-backup-config-label", children: t("backup_dup_policy") }),
-                    jsx2.jsx("select", {
-                      className: "wb-select",
-                      "aria-label": t("backup_dup_policy"),
-                      value: policyOf(a.id),
-                      onChange: function(e) {
-                        setPolicy(a.id, e.target.value);
-                      },
-                      children: [
-                        jsx2.jsx("option", { value: "newest", children: t("backup_dup_newest") }),
-                        jsx2.jsx("option", { value: "skip", children: t("backup_dup_skip") }),
-                        jsx2.jsx("option", { value: "overwrite", children: t("backup_dup_overwrite") })
-                      ]
-                    }),
-                    jsx2.jsx("span", { className: "wb-backup-note", children: t("backup_dup_hint") })
-                  ] }) : null
-                ] }, a.id);
-              }) }) : jsx2.jsx("div", { className: "wb-msg", children: t("backup_no_modules") })
-            ] }),
-            jsx2.jsxs("aside", { className: "wb-backup-side", children: [
-              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
-                jsx2.jsxs("div", { className: "wb-sec", children: [
-                  jsx2.jsx("h3", { children: t("backup_export_title") }),
-                  jsx2.jsx("span", { className: "wb-hint", children: formatName(format) })
-                ] }),
-                jsx2.jsx("div", { className: "wb-backup-formats", role: "radiogroup", "aria-label": t("backup_export_format"), children: FORMATS.map(function(f) {
-                  var on = format === f.value;
-                  return jsx2.jsxs("button", {
-                    type: "button",
-                    role: "radio",
-                    "aria-checked": on,
-                    className: "wb-backup-format" + (on ? " on" : ""),
-                    onClick: function() {
-                      setFormat(f.value);
-                    },
-                    children: [
-                      jsx2.jsxs("span", { className: "wb-backup-format-head", children: [
-                        jsx2.jsx("span", { className: "wb-backup-format-name", children: t(f.name) }),
-                        on ? jsx2.jsx("span", { className: "wb-backup-format-check", children: "\u2713" }) : null
-                      ] }),
-                      jsx2.jsx("span", { className: "wb-backup-format-desc", children: t(f.hint) })
-                    ]
-                  }, f.value);
-                }) }),
-                jsx2.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !exportable.length, onClick: doExport, children: [
-                  icon("download"),
-                  jsx2.jsx("span", { children: busy === "export" ? t("backup_exporting") : t("backup_export") })
-                ] }),
-                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_readonly_hint") })
-              ] }),
-              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
-                jsx2.jsx("div", { className: "wb-sec", children: jsx2.jsx("h3", { children: t("backup_import_title") }) }),
-                jsx2.jsxs("p", { className: "wb-backup-note", children: [
-                  t("backup_dup_policy"),
-                  " \xB7 ",
-                  policyLabel("newest"),
-                  exportable.filter(function(a) {
-                    return policyOf(a.id) !== "newest";
-                  }).map(function(a) {
-                    return jsx2.jsx("span", { children: " \xB7 " + (a.title || a.id) + "\uFF1A" + policyLabel(policyOf(a.id)) }, a.id);
-                  })
-                ] }),
-                jsx2.jsxs("label", {
-                  className: "wb-backup-drop" + (dragging ? " drag" : ""),
-                  onDragOver: function(ev) {
-                    ev.preventDefault();
-                    setDragging(true);
-                  },
-                  onDragLeave: function() {
-                    setDragging(false);
-                  },
-                  onDrop,
-                  children: [
-                    jsx2.jsx("input", { ref: fileRef, type: "file", accept: ".zip,application/zip", className: "wb-backup-file", onChange: doImport }),
-                    icon("upload"),
-                    jsx2.jsx("span", { className: "wb-backup-drop-title", children: busy === "import" ? t("backup_importing") : t("backup_import_drop") }),
-                    jsx2.jsx("span", { className: "wb-backup-drop-sub", children: t("backup_import_drop_sub") })
-                  ]
-                }),
-                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_import_hint") })
-              ] })
-            ] })
-          ] }),
-          msg ? jsx2.jsx("div", { className: "wb-backup-msg " + msg.kind, role: "status", "aria-live": "polite", children: msg.text }) : null,
-          exported ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("backup_export_result") }),
-              jsx2.jsx("span", { className: "wb-hint", children: formatName(exported.format) })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-file-line", children: [
-              jsx2.jsx("span", { className: "wb-backup-file-name", children: exported.filename }),
-              jsx2.jsx("span", { className: "wb-backup-meta", children: Math.max(1, Math.round(exported.size / 1024)) + " KB \xB7 " + exported.rows.length + " " + t("backup_table_unit") })
-            ] }),
-            jsx2.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function(a) {
-              return jsx2.jsxs("div", { className: "wb-backup-result-row", children: [
-                jsx2.jsx("span", { className: "wb-backup-table", children: a.table }),
-                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
-              ] }, a.id);
-            }) })
-          ] }) : null,
-          report ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("backup_import_result") }),
-              jsx2.jsxs("span", { className: "wb-hint", children: [
-                t("backup_summary"),
-                "\uFF1A",
-                t("backup_ok") + " " + report.summary.ok + " \xB7 ",
-                t("backup_partial") + " " + report.summary.partial + " \xB7 ",
-                t("backup_failed") + " " + report.summary.failed + " \xB7 ",
-                t("backup_skipped") + " " + report.summary.skipped
-              ] })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-meta", children: [
-              t("backup_exported_at") + "\uFF1A" + (report.exportedAt || "?"),
-              " \xB7 " + t("backup_shell_version") + "\uFF1A" + (report.shellVersion || "?"),
-              " \xB7 " + t("backup_format") + "\uFF1Av" + report.formatVersion
-            ] }),
-            jsx2.jsx("div", { className: "wb-backup-table-wrap", children: jsx2.jsx("table", { className: "wb-backup-table", children: [
-              jsx2.jsxs("thead", { children: [
-                jsx2.jsxs("tr", { children: [
-                  jsx2.jsx("th", { children: t("backup_detail") }),
-                  jsx2.jsx("th", { children: t("backup_status") }),
-                  jsx2.jsx("th", { children: t("backup_policy") }),
-                  jsx2.jsx("th", { children: t("backup_imported") }),
-                  jsx2.jsx("th", { children: t("backup_skipped") }),
-                  jsx2.jsx("th", { children: t("backup_failed") })
-                ] })
-              ] }),
-              jsx2.jsxs("tbody", { children: (report.results || []).map(function(r) {
-                return jsx2.jsxs("tr", { children: [
-                  jsx2.jsxs("td", { children: [
-                    jsx2.jsx("div", { children: r.title || r.id }),
-                    r.message ? jsx2.jsx("div", { className: "wb-backup-meta", children: r.message }) : null
-                  ] }),
-                  jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
-                  jsx2.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
-                  jsx2.jsx("td", { className: "num", children: r.imported || 0 }),
-                  jsx2.jsx("td", { className: "num", children: r.skipped || 0 }),
-                  jsx2.jsx("td", { className: "num", children: r.failed || 0 })
-                ] }, r.id);
-              }) })
-            ] }) })
-          ] }) : null,
-          jsx2.jsxs("section", { className: "wb-card wb-danger", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("clear_title") }),
-              jsx2.jsx("span", { className: "wb-hint", children: t("clear_scope_hint") })
-            ] }),
-            jsx2.jsx("p", { className: "wb-danger-desc", children: t("clear_desc") }),
-            jsx2.jsx("ul", { className: "wb-danger-scope", children: [
-              jsx2.jsx("li", { children: t("clear_scope_data") }),
-              jsx2.jsx("li", { children: t("clear_scope_config") }),
-              jsx2.jsx("li", { children: t("clear_scope_sync") }),
-              jsx2.jsx("li", { children: t("clear_scope_cloud") })
-            ] }),
-            clearDone ? jsx2.jsxs("div", { className: "wb-danger-done", role: "status", "aria-live": "polite", children: [
-              jsx2.jsxs("div", { className: "wb-danger-done-text", children: [
-                t("clear_done") + "\uFF1A" + t("clear_done_counts").replace("{tables}", String(clearDone.tables || 0)).replace("{rows}", String(clearDone.rows || 0))
-              ] }),
-              jsx2.jsx("div", { className: "wb-danger-done-sub", children: t("clear_done_sub") }),
-              jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: function() {
-                window.location.reload();
-              }, children: t("clear_reload") })
-            ] }) : jsx2.jsxs("div", { className: "wb-danger-action", children: [
-              jsx2.jsxs("label", { className: "wb-danger-label", children: [
-                t("clear_confirm_label"),
-                jsx2.jsx("code", { className: "wb-danger-phrase", children: CLEAR_PHRASE })
-              ] }),
-              jsx2.jsxs("div", { className: "wb-danger-row", children: [
-                jsx2.jsx("input", {
-                  className: "wb-input",
-                  value: clearPhrase,
-                  placeholder: t("clear_phrase_placeholder"),
-                  autoComplete: "off",
-                  onChange: function(e) {
-                    setClearPhrase(e.target.value);
-                    if (clearMsg) setClearMsg(null);
-                  },
-                  onKeyDown: function(e) {
-                    if (e.key === "Enter") doClear();
-                  }
-                }),
-                jsx2.jsxs("button", {
-                  type: "button",
-                  className: "wb-btn danger",
-                  disabled: !clearArmed || busy === "clear",
-                  onClick: doClear,
-                  children: busy === "clear" ? t("clear_running") : t("clear_action")
-                })
-              ] }),
-              clearMsg ? jsx2.jsx("div", { className: "wb-danger-msg", role: "alert", children: clearMsg }) : null,
-              jsx2.jsx("p", { className: "wb-danger-note", children: t("clear_note") })
-            ] })
-          ] })
-        ] });
-      }
-      return { BackupTab: BackupTab2 };
     };
   }
 });
@@ -14732,8 +15087,13 @@ var require_catalog_editor = __commonJS({
           onJump: goTo,
           className: "wbr-steps"
         }),
-        panes[step](),
-        status ? h2("p", { className: "wbr-step-status", role: "alert" }, status) : null,
+        // 正文区吃满卡片剩余高度：指令框随窗口长高，内容超长时只在这一层滚动，底部按钮始终可见。
+        h2(
+          "div",
+          { className: "wbr-editor-body" },
+          panes[step](),
+          status ? h2("p", { className: "wbr-step-status", role: "alert" }, status) : null
+        ),
         h2(
           "div",
           { className: "wbr-wizard-foot" },
@@ -15367,6 +15727,8 @@ var createPanellistIcon = require_panellist_icon();
 var addonNav = require_addon_nav()();
 var SystemPages = require_system_pages();
 var HostPages = require_host_pages();
+var DataPages = require_data_pages();
+var HomeCards = require_home_cards();
 var QueuePage = require_event_queue_page();
 var AutomationPage = require_automation_page();
 var slotCatalog = require_slot_catalog();
@@ -15820,6 +16182,8 @@ function WorkbenchPage(props) {
   var setRoute = rs[1];
   var navigation = react.useState({});
   var viewParams = navigation[0];
+  var cardModeState = react.useState(HomeCards.readMode());
+  var cardMode = HomeCards.normalizeMode(cardModeState[0]);
   var lang = currentLang();
   var api = useApi();
   react.useEffect(function() {
@@ -15896,7 +16260,7 @@ function WorkbenchPage(props) {
     if (hit) openAddon(hit, want.viewId, want.params);
     return off;
   }, [addons]);
-  function pageHead(title, desc) {
+  function pageHead(title, desc, iconKey) {
     return jsx.jsxs("div", { className: "wb-page-head", children: [
       jsx.jsx("div", { className: "wb-page-top", children: [
         jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
@@ -15904,45 +16268,25 @@ function WorkbenchPage(props) {
         }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "\u2190" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] })
       ] }),
       jsx.jsxs("div", { className: "wb-page-title", children: [
-        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(route, title) }),
+        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(iconKey || route, title) }),
         jsx.jsx("h2", { children: title })
       ] }),
       desc ? jsx.jsx("div", { className: "wb-page-desc", children: desc }) : null
     ] });
   }
-  function addonCard(a) {
-    var m = registry.get(a.id);
-    var v = m && m.views && m.views[0] || a.views && a.views[0] || null;
-    var title = a.title || pickTitle(v && v.title, lang) || a.id;
-    return jsx.jsxs("button", { type: "button", className: "wb-home-card" + (a.error ? " dim" : ""), onClick: function() {
-      openAddon(a);
-    }, children: [
-      jsx.jsxs("div", { className: "wb-home-top", children: [
-        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(a.id, a.title || title) }),
-        jsx.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })
-      ] }),
-      jsx.jsx("div", { className: "wb-home-title", children: title }),
-      a.description ? jsx.jsx("div", { className: "wb-home-desc", children: a.description }) : null,
-      a.error ? jsx.jsx("div", { className: "wb-err", children: t("addon_error") + ": " + a.error }) : null
-    ] }, a.id);
-  }
-  function systemCard(key, icon, title, desc) {
-    return jsx.jsxs("button", { type: "button", className: "wb-home-card", onClick: function() {
-      go(key);
-    }, children: [
-      jsx.jsxs("div", { className: "wb-home-top", children: [
-        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(key, icon) })
-      ] }),
-      jsx.jsx("div", { className: "wb-home-title", children: title }),
-      jsx.jsx("div", { className: "wb-home-desc", children: desc })
-    ] }, key);
-  }
   if (route === "roles") return h(require_catalog(), { api, lang, head: pageHead });
   if (route === "actions") return SystemPages.actionsPage({ jsx, t, lang, api, head: pageHead });
-  if (route === "backup") {
-    return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_backup"), t("backup_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: BackupTab, api, t, lang, addons }, "backup")] })
-    ] });
+  if (route === "data" || route === "backup") {
+    return DataPages.dataPages({
+      jsx,
+      React: react,
+      api,
+      lang,
+      t,
+      head: pageHead,
+      addons,
+      initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data"
+    });
   }
   if (route === "audit") {
     return jsx.jsxs("div", { className: "wb-root", children: [
@@ -15965,12 +16309,9 @@ function WorkbenchPage(props) {
       lang,
       head: pageHead,
       openBackup: function() {
-        go("backup");
+        go("data", { tab: "backup" });
       }
     });
-  }
-  if (route === "data") {
-    return HostPages.dataPage({ jsx, api, lang, t, head: pageHead });
   }
   if (route === "config") {
     return jsx.jsx(HostPages.ConfigView, { addons, jsx, React: react, api, lang, t, head: pageHead });
@@ -16006,23 +16347,29 @@ function WorkbenchPage(props) {
       ] })
     ] });
   }
-  return jsx.jsxs("div", { className: "wb-root", children: [
-    jsx.jsxs("div", { className: "wb-inner", children: [
-      jsx.jsxs("div", { className: "wb-hero", children: [
-        jsx.jsxs("div", { children: [jsx.jsx("h2", { children: t("title") }), jsx.jsx("span", { className: "wb-tag", children: t("tagline") })] }),
-        jsx.jsx(CloudStatusPill, { t, onOpen: function() {
-          go("account");
-        } })
-      ] }),
-      jsx.jsx(SearchPanel, { api, addons, go, t }),
-      addons.length ? homeCategory.homeSection(jsx, addonState.categories, addons, { t, lang, addonCard }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg wb-empty-cta", children: t("no_installed") }) }),
-      jsx.jsxs("div", { className: "wb-sec", children: [
-        jsx.jsx("h3", { children: t("manage") }),
-        jsx.jsx("span", { className: "wb-hint", children: t("home_hint") })
-      ] }),
-      jsx.jsx("div", { className: "wb-home-grid manage", children: SystemPages.manageCards({ t, systemCard }) })
-    ] })
-  ] });
+  return HomeCards.homeCards({
+    jsx,
+    React: react,
+    api,
+    t,
+    lang,
+    addons,
+    categories: addonState.categories,
+    go,
+    openAddon,
+    cardIcon,
+    pickTitle,
+    registry,
+    Search: SearchPanel,
+    CloudPill: CloudStatusPill,
+    homeSection: homeCategory.homeSection,
+    manageCards: SystemPages.manageCards,
+    mode: cardMode,
+    onPick: function(next) {
+      cardModeState[1](next);
+      HomeCards.writeMode(next);
+    }
+  });
 }
 var exports_ = {
   name: NS,

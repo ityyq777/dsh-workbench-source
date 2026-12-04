@@ -6,11 +6,13 @@
  * B. 栏目表：publicCategories() 顺序稳定、中英文齐全、有且只有一个兜底栏目。
  * C. 首页渲染：用最小 React stub 真实渲染壳首页，验证按栏目分段、段内保持注册顺序、
  *    空栏目不渲染、未知栏目落「其他」、宿主没下发栏目定义时回退单网格。
+ * D. 卡片三态：默认 standard、切 small 不再渲染版本与说明、切 list 每卡仍带版本与说明、
+ *    组内顺序不变、选择写进 localStorage 并在下次渲染保持、非法值与无 localStorage 回落 standard。
  */
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { createContext, runInContext } from "node:vm";
 
 const root = new URL("../", import.meta.url).pathname;
@@ -83,8 +85,14 @@ async function hostSide() {
 // ── C：客户端渲染 ──
 function reactStub() {
   const createElement = (type, props, ...children) => ({ type, props: props || {}, children });
+  // 插槽落点用类组件做错误边界（slot-outlet.cjs 读 react.Component），stub 必须给一个。
+  function Component(props) { this.props = props || {}; this.state = {}; }
+  Component.prototype.setState = function (next) {
+    this.state = Object.assign({}, this.state, typeof next === "function" ? next(this.state) : next);
+  };
   return {
     createElement,
+    Component,
     useState: (v) => [typeof v === "function" ? v() : v, () => {}],
     useEffect: () => {}, useMemo: (fn) => fn(), useCallback: (fn) => fn,
     useRef: (v) => ({ current: v }), Fragment: "Fragment",
@@ -105,7 +113,7 @@ function nodes(node) {
 }
 
 /** 造一个最小浏览器沙箱，加载壳客户端并渲染首页。 */
-async function renderHome({ domains, categories, lang }) {
+async function renderHome({ domains, categories, lang, storage }) {
   const react = reactStub();
   // useEffect 立即执行：让 useAddonStore 的 refreshAddons 真正发出请求。
   react.useEffect = (fn) => { const d = fn(); if (typeof d === "function") d(); };
@@ -125,6 +133,8 @@ async function renderHome({ domains, categories, lang }) {
     EventSource: function () { this.addEventListener = () => {}; this.close = () => {}; },
     navigator: { language: lang || "zh-CN" },
     document,
+    // 首页卡片三态要读/写本机偏好；不传时模拟「没有 localStorage 的环境」。
+    localStorage: storage || { getItem: () => null, setItem: () => {} },
   };
   sandbox.window = sandbox;
   createContext(sandbox);
@@ -152,11 +162,17 @@ async function renderHome({ domains, categories, lang }) {
     if (!(i in states)) states[i] = typeof initial === "function" ? initial() : initial;
     return [states[i], (value) => { states[i] = typeof value === "function" ? value(states[i]) : value; }];
   };
-  function renderPage() { cursor = 0; const el = mainSlot(); return el.type(el.props); }
+  // 首页正文由 homeCards 组件渲染，函数组件要再展开一层才能看到内部 DOM。
+  function renderPage() {
+    cursor = 0;
+    let page = mainSlot();
+    for (let depth = 0; depth < 5 && typeof page.type === "function"; depth += 1) page = page.type(page.props);
+    return page;
+  }
   // 首帧后把 fetch 的回包跑完，再渲染真正的首页。
   renderPage();
   await new Promise((r) => setTimeout(r, 20));
-  return renderPage();
+  return { page: renderPage(), render: renderPage };
 }
 
 const CATS = [
@@ -195,7 +211,7 @@ try {
   await hostSide();
 
   // 1. 中文首页：顺序取宿主栏目表，空栏目（assets）不渲染，未知/未声明落「其他」。
-  const zh = sectionsOf(await renderHome({ domains: DOMAINS, categories: CATS, lang: "zh" }));
+  const zh = sectionsOf((await renderHome({ domains: DOMAINS, categories: CATS, lang: "zh" })).page);
   assert.deepEqual(zh.map((s) => s.title), ["工作与计划", "沟通与消息", "其他"], "栏目顺序与空栏目处理不符");
   assert.deepEqual(zh.map((s) => s.count), [2, 1, 2], "栏目插件数不符");
   assert.deepEqual(zh[0].cards, ["任务", "标签"], "栏目内应保持注册顺序");
@@ -204,11 +220,11 @@ try {
   assert.ok(!zh.some((s) => s.title === "资产与资料"), "空栏目不应渲染");
 
   // 2. 英文首页用 en 文案。
-  const en = sectionsOf(await renderHome({ domains: DOMAINS, categories: CATS, lang: "en" }));
+  const en = sectionsOf((await renderHome({ domains: DOMAINS, categories: CATS, lang: "en" })).page);
   assert.deepEqual(en.map((s) => s.title), ["Work & Planning", "Communication", "Other"], "英文栏目名不符");
 
   // 3. 宿主没下发栏目定义（旧插件包/旧宿主）：回退单网格，卡片一个不少。
-  const legacy = await renderHome({ domains: DOMAINS, lang: "zh" });
+  const legacy = (await renderHome({ domains: DOMAINS, lang: "zh" })).page;
   assert.equal(sectionsOf(legacy).length, 0, "没有栏目定义时不应分段");
   // 只数首页那片网格（「工作台管理」区是另一个 .wb-home-grid manage，卡片类名相同）。
   const homeGrid = nodes(legacy).find((n) => n.type === "div" && n.props?.className === "wb-home-grid");
@@ -216,7 +232,108 @@ try {
   const flatCards = [homeGrid.props.children].flat(Infinity).filter((c) => c && c.type === "button");
   assert.equal(flatCards.length, DOMAINS.length, "回退单网格应平铺全部插件卡片");
 
-  console.log("HOME CATEGORIES TEST PASS", { sections: zh.map((s) => s.title + "(" + s.count + ")") });
+  // ── D：首页卡片三态与偏好记忆 ──
+  const storageOf = (initial) => {
+    const map = new Map(Object.entries(initial || {}));
+    return {
+      map,
+      getItem: (k) => (map.has(k) ? map.get(k) : null),
+      setItem: (k, v) => { map.set(k, String(v)); },
+    };
+  };
+  const isHomeRoot = (n) => typeof n.props?.className === "string" && /(^| )wb-home( |$)/.test(n.props.className);
+  const modeOf = (page) => nodes(page).find(isHomeRoot)?.props["data-card-mode"];
+  const gridOf = (page, manage) => nodes(page).find((n) => n.type === "div" && n.props?.className === (manage ? "wb-home-grid manage" : "wb-home-grid"));
+  const cardsOf = (grid) => [grid.props?.children].flat(Infinity).filter((c) => c && c.type === "button");
+  const cardParts = (card) => {
+    const inner = nodes(card);
+    const pick = (cls) => inner.find((x) => x.props?.className === cls);
+    return {
+      title: pick("wb-home-title")?.props?.children,
+      badge: pick("wb-badge")?.props?.children,
+      desc: pick("wb-home-desc")?.props?.children,
+      icon: pick("wb-home-icon") !== undefined,
+      name: card.props?.["title"],
+    };
+  };
+  const modeBtn = (page, label) => nodes(page).find((n) => n.type === "button" && n.props?.["aria-label"] === label);
+  const modeLabels = ["mode_standard", "mode_small", "mode_list"];
+  const expectMode = (page, want) => {
+    assert.equal(modeOf(page), want, "根节点应有 data-card-mode=" + want);
+    const root = nodes(page).find(isHomeRoot);
+    assert.ok((" " + root.props.className + " ").includes(" mode-" + want + " "), "根节点应有修饰类 mode-" + want);
+    assert.equal(modeButtons(page).length, 3, want + " 态下切换控件应有三枚按钮");
+    for (const label of modeLabels) {
+      const btn = modeBtn(page, label);
+      assert.ok(btn, "缺少切换按钮 " + label);
+      assert.equal(btn.props["aria-pressed"], label === "mode_" + want, label + " 的选中态不符");
+      assert.equal(btn.props.title, label, label + " 缺 title");
+      assert.ok(btn.props.onClick, label + " 应可点击");
+    }
+  };
+  function modeButtons(page) {
+    return nodes(page).filter((n) => n.type === "button" && modeLabels.includes(n.props?.["aria-label"]));
+  }
+
+  // 三态用例的域名带说明，才能验证「small 去掉说明、list 保留说明」
+  const MODE_DOMAINS = [
+    { id: "wb-addon-tasks", title: "任务", version: "5.2.33", category: "work", description: "任务与计划：接取、推进、统计", views: [{ id: "stats", title: "统计" }], error: null, enabled: true },
+    { id: "wb-addon-tags", title: "标签", version: "1.7.5", category: "work", description: "标签与分类维护", views: [{ id: "stats", title: "统计" }], error: null, enabled: true },
+  ];
+
+  const store = storageOf();
+  const first = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", storage: store });
+  expectMode(first.page, "standard");
+  const standardCards = cardsOf(gridOf(first.page)).map(cardParts);
+  assert.deepEqual(standardCards.map((c) => c.title), ["任务", "标签"], "standard 态栏目内顺序应保持注册顺序");
+  assert.ok(standardCards.every((c) => c.icon), "standard 卡片应带图标");
+  assert.ok(standardCards.every((c) => c.badge && c.desc), "standard 卡片应有版本徽标与说明");
+
+  // 切到 small：只剩 icon + 名称，版本与说明连节点都不渲染，顺序不变
+  modeBtn(first.page, "mode_small").props.onClick();
+  const small = { page: first.render() };
+  expectMode(small.page, "small");
+  assert.equal(store.getItem("wb.home.cardMode"), "small", "选择应写进 localStorage");
+  const smallCards = cardsOf(gridOf(small.page)).map(cardParts);
+  assert.deepEqual(smallCards.map((c) => c.title), standardCards.map((c) => c.title), "small 态组内顺序不变");
+  assert.ok(smallCards.every((c) => c.icon), "small 卡片保留图标");
+  assert.ok(smallCards.every((c) => !c.badge && !c.desc), "small 卡片不应渲染版本徽标与说明");
+  assert.ok(smallCards.every((c) => typeof c.name === "string" && c.name.length > 0), "small 卡片应有 title 兜底可访问名称");
+  const smallManage = cardsOf(gridOf(small.page, true)).map(cardParts);
+  assert.equal(smallManage.length, 9, "管理入口卡应为 9 张");
+  assert.ok(smallManage.every((c) => !c.desc), "small 态管理入口卡也不应渲染说明");
+
+  // 切到 list：每卡一行，版本与说明仍在，顺序不变
+  modeBtn(small.page, "mode_list").props.onClick();
+  const list = { page: first.render() };
+  expectMode(list.page, "list");
+  const listCards = cardsOf(gridOf(list.page)).map(cardParts);
+  assert.deepEqual(listCards.map((c) => c.title), standardCards.map((c) => c.title), "list 态组内顺序不变");
+  assert.ok(listCards.every((c) => c.badge && c.desc), "list 卡片应保留版本与单行说明");
+  assert.equal(store.getItem("wb.home.cardMode"), "list", "list 也应写进 localStorage");
+
+  // 重开页面（同 localStorage）应保持上次选择
+  const reopen = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", storage: store });
+  expectMode(reopen.page, "list");
+  modeBtn(reopen.page, "mode_standard").props.onClick();
+  expectMode(reopen.render(), "standard");
+  assert.equal(store.getItem("wb.home.cardMode"), "standard", "切回标准态应写回 localStorage");
+
+  // 非法值回落 standard；没有 localStorage 也不能抛
+  const bad = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", storage: storageOf({ "wb.home.cardMode": "huge" }) });
+  expectMode(bad.page, "standard");
+  const bare = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh" });
+  expectMode(bare.page, "standard");
+
+  // 布局样式必须挂在根节点自身的修饰类上（.wb-root.mode-list），不是后代（.wb-root .mode-list）：
+  // 首页根节点自己就带 wb-root 与 mode-*，后代选择器永远不会命中，三态会看起来完全一样。
+  const modeCss = readFileSync(resolve(process.cwd(), "packages/shell/client/styles.cjs"), "utf8");
+  for (const mode of ["mode-small", "mode-list"]) {
+    assert.ok(modeCss.includes(".wb-root." + mode + " "), "三态样式应写成根节点修饰类 .wb-root." + mode);
+    assert.ok(!modeCss.includes(".wb-root ." + mode), "不要写成后代选择器 .wb-root ." + mode + "（首页根节点自己就带这两个类）");
+  }
+
+  console.log("HOME CATEGORIES TEST PASS", { sections: zh.map((s) => s.title + "(" + s.count + ")"), modes: ["standard", "small", "list"] });
 } finally {
   rmSync(home, { recursive: true, force: true });
 }
