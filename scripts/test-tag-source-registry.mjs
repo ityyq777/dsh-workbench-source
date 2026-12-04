@@ -105,7 +105,13 @@ e = errOf(function () {
     .run("raw-m1", tagId, "d1", "device", ts, ts);
 });
 assert(e, "未注册来源的直接 INSERT 应被触发器拦截");
-assert(/标签来源未注册或重复/.test(String(e.message)) && /device/.test(String(e.message)), "触发器错误应含来源标识：" + e.message);
+assert(/标签来源未注册或重复/.test(String(e.message)), "触发器错误应给固定文案：" + e.message);
+// DDL 必须只用字面量：旧版 SQLite（3.45.3）读 sqlite_master 时遇到 `||` 会报 malformed database schema，整库打不开。
+const triggerRows = db.prepare("SELECT name, sql FROM sqlite_master WHERE type='trigger' AND name LIKE 'trg_tag_mapping_source_%'").all();
+assert(triggerRows.length === 2, "应有两条来源门禁触发器，实际 " + triggerRows.length);
+for (const row of triggerRows) {
+  assert(!String(row.sql).includes("||"), "触发器 SQL 不得含 || 表达式：" + row.name);
+}
 assert(db.prepare("SELECT COUNT(*) AS n FROM tag_mapping WHERE id='raw-m1'").get().n === 0, "被拦截的行不应落库");
 
 // 已注册来源的直接写入照常

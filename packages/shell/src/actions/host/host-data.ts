@@ -427,6 +427,41 @@ export interface HostDataContext {
 }
 
 /** 把宿主的数据/配置 action 并进元 action 表（wb-shell 域，不进备份）。 */
+const RENDER_ROWS = 10;
+const RENDER_VALUE_MAX = 60;
+
+/** 渲染用：null 显式写 null，长文本截断，避免把整段内容塞进回执。 */
+function shortValue(value: unknown): string {
+  if (value === undefined || value === null) return "null";
+  const raw = typeof value === "string" ? value : JSON.stringify(value);
+  const text = String(raw === undefined ? "" : raw);
+  return text.length > RENDER_VALUE_MAX ? text.slice(0, RENDER_VALUE_MAX) + "…" : text;
+}
+
+/**
+ * 查询回执：分页摘要 + 列清单（标主键）+ 前若干行 k=v。
+ * agent 靠它核对数据，例如从 task_workspace 读出工作区 id：
+ * 回执不再只有「共 n 行」，但也不整页倾倒，最多渲染 RENDER_ROWS 行。
+ */
+function renderQueryPage(result: any): string {
+  const lines = [result.table + " 第 " + result.page + "/" + result.pages + " 页，共 " + result.total + " 行"];
+  const columns = Array.isArray(result.columns) ? result.columns : [];
+  const names: string[] = columns.length
+    ? columns.map((c: any) => String(c.name))
+    : result.rows && result.rows[0] ? Object.keys(result.rows[0]) : [];
+  if (names.length) {
+    const pk = columns.filter((c: any) => c.pk).map((c: any) => String(c.name));
+    lines.push("列：" + names.join("、") + (pk.length ? "（主键：" + pk.join("、") + "）" : ""));
+  }
+  const rows = Array.isArray(result.rows) ? result.rows : [];
+  for (const row of rows.slice(0, RENDER_ROWS)) {
+    lines.push("- " + names.map((name: string) => name + "=" + shortValue(row[name])).join(" · "));
+  }
+  if (rows.length > RENDER_ROWS) lines.push("… 本页还有 " + (rows.length - RENDER_ROWS) + " 行未显示");
+  if (result.owner) lines.push("（属主：" + result.owner + "）");
+  return lines.join("\n");
+}
+
 export function createHostDataActions(db: any, ctx: HostDataContext = { domains: new Map() }): Map<string, any> {
   // 方案切换/删除同样会改变生效的同步偏好，统一在写完之后通知一次重排。
   const schemes = schemeActions(db, () => configState(db));
@@ -477,7 +512,7 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
         },
         examples: [{ table: "audit_log", pageSize: 20 }, { table: "vault_group", domain: "wb-addon-vault" }, { table: "sync_dead_letter", search: "mail" }],
         execute: (args: any) => queryPayload(db, args || {}, ctx),
-        render: (r: any) => r.table + " 第 " + r.page + "/" + r.pages + " 页，共 " + r.total + " 行",
+        render: renderQueryPage,
       },
     ],
     [

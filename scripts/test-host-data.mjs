@@ -101,8 +101,12 @@ try {
   assert(/未知表|只浏览声明过/.test(String(denied.payload.text) + String(denied.payload.error)), "未声明的业务表应被白名单拒绝");
 
   // 3. 分页与关键字
-  const page = (await uiCall("wb.dataQuery", { table: "meta", page: 1, pageSize: 5 })).payload.result;
+  const pageRes = await uiCall("wb.dataQuery", { table: "meta", page: 1, pageSize: 5 });
+  const page = pageRes.payload.result;
   assert(Array.isArray(page.rows) && page.pageSize === 10 && page.rows.length <= 10, "分页字段不对");
+  // 回执要能让 agent 看到列与行内容（例如直接读出 task_workspace 里的工作区 id）
+  const pageText = String(pageRes.payload.text);
+  assert(/meta 第 1\/\d+ 页/.test(pageText) && pageText.includes("列：") && pageText.includes("（主键："), "查询回执应回显列与主键：" + pageText.slice(0, 300));
 
   // 4. 配置读默认值
   let config = (await uiCall("wb.configGet", {})).payload.result;
@@ -114,6 +118,9 @@ try {
   assert(setRes && setRes.result && setRes.result.values && Number(setRes.result.values["audit.retentionDays"]) === 120, "保存配置应成功：" + JSON.stringify(setRes).slice(0, 200));
   config = (await uiCall("wb.configGet", {})).payload.result;
   assert(Number(config.values["audit.retentionDays"]) === 120, "配置应写入 meta 并回读 120：" + JSON.stringify(config.values));
+  // 有行时回执要回显 k=v，agent 才能直接读出主键（如工作区 id）
+  const metaText = String((await uiCall("wb.dataQuery", { table: "meta", page: 1, pageSize: 10, search: "audit.retentionDays" })).payload.text);
+  assert(metaText.includes("key=audit.retentionDays") && /- \S+=\S+ · /.test(metaText), "查询回执应回显行内容：" + metaText.slice(0, 300));
 
   // 6. 非法值拒绝
   const bad = await uiCall("wb.configSet", { values: { "audit.retentionDays": 3 } });

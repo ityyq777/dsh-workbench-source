@@ -8,7 +8,10 @@ function boot(db) {
   const actions = new Map(), events = [];
   db.exec(SCHEMA_SQL);
   setup({ db, meta: createMetaHandle(db, 'wb-addon-tasks'), addon: { version: 'test' }, log() {}, hasDomain: () => false, emit: (...e) => events.push(e), action: (n, d) => actions.set(n, d) });
-  return { db, actions, events, call: (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' }) };
+  const call = (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' });
+  // 回执渲染：agent 只看得见 render 的文本，断言必须落在 render 上而不是 execute 结果
+  const render = (name, args = {}) => actions.get(name).render(call(name, args));
+  return { db, actions, events, call, render };
 }
 
 const env = boot(new DatabaseSync(':memory:'));
@@ -46,6 +49,10 @@ const t3 = create('任务三');
 assert.deepEqual(t1.workspaces.map(w => w.id).sort(), [ws.id, w2.id].sort());
 assert.equal(env.call('taskWorkspaces.get', { id: ws.id }).taskCount, 2);
 assert.equal(env.call('tasks.get', { id: t1.id }).task.workspaces.length, 2);
+
+// 回执必须带工作区 id：只给名称时 agent 无法再挂载或修改
+assert.ok(env.render('taskWorkspaces.list', {}).includes('id=' + ws.id), '工作区列表回执应含 id：' + env.render('taskWorkspaces.list', {}));
+assert.ok(env.render('tasks.workspaces', { id: t1.id }).includes('id=' + ws.id), '任务工作区回执应含 id：' + env.render('tasks.workspaces', { id: t1.id }));
 
 // create 带不存在的工作区整体失败
 assert.throws(() => create('坏关联', { workspaceIds: ['nope'] }), /工作区不存在/);
