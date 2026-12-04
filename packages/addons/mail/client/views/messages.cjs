@@ -292,8 +292,11 @@ function Inbox(props) {
   var result = server[0] || list;
   var items = (result.data && result.data.items) || [],
     canSync = !!accountId[0];
+  var bulkScope = require("./bulk.cjs").createBulkScope({ call: function (a, x) { return C.call(api, a, x); },
+    accountId: accountId[0], folder: folder[0], unified: !accountId[0] && unified[0], q: q[0], unread: unseen[0], serverActive: !!server[0] });
   var bulk = require("./bulk.cjs").useBulk({ React, h, api, accounts: accs, items,
-    scope: JSON.stringify([accountId[0], folder[0], unified[0], q[0], unseen[0], tokens, searchRev.current]),
+    scope: bulkScope.scope, filterArgs: bulkScope.filterArgs, fetchAll: bulkScope.fetchAll,
+    canSelectAll: bulkScope.canSelectAll, selectAllReason: bulkScope.selectAllReason,
     blocked: !!(busy[0] || result.loading || result.error || current),
     refresh: (kind, ids) => {
       list.refresh();

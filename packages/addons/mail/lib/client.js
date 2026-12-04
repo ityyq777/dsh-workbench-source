@@ -3228,21 +3228,24 @@ var require_bulk = __commonJS({
     var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
     var icons = require_icons2();
     var labels = { trash: "\u79FB\u5165\u5E9F\u7EB8\u7BD3", read: "\u6807\u4E3A\u5DF2\u8BFB" };
+    var SELECT_ALL_CAP = 2e3;
     var remote = (m) => Boolean(m?.id && m.accountId && m.mailbox && m.uid > 0 && m.uidValidity > 0);
     var unread = (m) => !/\\Seen\b/i.test(String(m.flags || ""));
+    var snap = (m) => Object.freeze({
+      id: m.id,
+      accountId: m.accountId,
+      accountName: m.accountName || m.accountId,
+      subject: m.subject || "(\u65E0\u4E3B\u9898)",
+      mailbox: m.mailbox,
+      uid: m.uid,
+      uidValidity: m.uidValidity,
+      flags: String(m.flags || "")
+    });
     function snapshot(items, kind, checked) {
       const result = /* @__PURE__ */ new Map();
       for (const m of items) {
         if (!remote(m) || (kind === "trash" ? !checked.has(m.id) : !unread(m))) continue;
-        result.set(m.id, Object.freeze({
-          id: m.id,
-          accountId: m.accountId,
-          accountName: m.accountName || m.accountId,
-          subject: m.subject || "(\u65E0\u4E3B\u9898)",
-          mailbox: m.mailbox,
-          uid: m.uid,
-          uidValidity: m.uidValidity
-        }));
+        result.set(m.id, snap(m));
       }
       return [...result.values()];
     }
@@ -3279,7 +3282,29 @@ var require_bulk = __commonJS({
       }
       return [...counts.values()].map(({ name, count }) => `${name} ${count} \u5C01`).join("\u3001");
     }
-    function useBulk({ React: React2, h, api, items, scope, accounts, blocked, refresh }) {
+    function createBulkScope(opts) {
+      const filterArgs = {
+        accountId: opts.accountId || void 0,
+        mailbox: opts.folder || void 0,
+        unifiedInbox: !!opts.unified,
+        q: opts.q,
+        unread: opts.unread
+      };
+      const serverActive = !!opts.serverActive;
+      return {
+        filterArgs,
+        scope: JSON.stringify([opts.accountId || "", opts.folder || "", !!opts.unified, opts.q || "", !!opts.unread, serverActive ? 1 : 0]),
+        fetchAll: serverActive || typeof opts.call !== "function" ? null : (cursor) => opts.call("mail.messageList", Object.assign({}, filterArgs, { limit: 200, cursor })),
+        canSelectAll: !serverActive,
+        selectAllReason: "\u670D\u52A1\u5668\u641C\u7D22\u7ED3\u679C\u53EF\u80FD\u88AB\u622A\u65AD\uFF0C\u8BF7\u5148\u6E05\u9664\u670D\u52A1\u5668\u641C\u7D22\u518D\u7528\u672C\u5730\u7B5B\u9009\u5168\u9009"
+      };
+    }
+    function useBulk(opts) {
+      const { React: React2, h, api, items, scope, accounts, blocked, refresh } = opts;
+      const filterArgs = opts.filterArgs || null;
+      const fetchAll = typeof opts.fetchAll === "function" ? opts.fetchAll : null;
+      const canFetchAll = opts.canSelectAll !== false;
+      const fetchAllReason = opts.selectAllReason || "\u5F53\u524D\u7B5B\u9009\u4E0D\u652F\u6301\u4E00\u6B21\u9009\u5168";
       const [, setRev] = React2.useState(0);
       const ref = React2.useRef(null), mounted = React2.useRef(true);
       React2.useEffect(() => {
@@ -3288,19 +3313,64 @@ var require_bulk = __commonJS({
           mounted.current = false;
         };
       }, []);
-      if (!ref.current || ref.current.scope !== scope) ref.current = { scope, checked: /* @__PURE__ */ new Set(), selecting: false };
+      if (!ref.current || ref.current.scope !== scope) {
+        const stale = ref.current && ref.current.checked.size > 0;
+        const notice = stale ? "\u7B5B\u9009\u6761\u4EF6\u5DF2\u53D8\u5316\uFF0C\u5DF2\u6E05\u7A7A\u4E4B\u524D\u7684\u52FE\u9009" : "";
+        ref.current = { scope, checked: /* @__PURE__ */ new Map(), selecting: false, notice };
+      }
       const state = ref.current;
       const active = () => mounted.current && ref.current === state;
       const redraw = () => setRev((v) => v + 1);
       const available = items.filter(remote);
-      const selected = available.filter((m) => state.checked.has(m.id));
+      const selected = [...state.checked.values()].filter(remote);
+      const pageIds = new Set(available.map((m) => m.id));
+      const offPage = selected.filter((m) => !pageIds.has(m.id)).length;
+      const pageAll = available.length > 0 && available.every((m) => state.checked.has(m.id));
       const button = (text, onClick, disabled) => h(C.Btn, { h, onClick, disabled }, text);
-      function prepare(kind) {
+      function prepare(kind, targets) {
         if (blocked || state.running || ref.current !== state) return;
-        const targets = snapshot(items, kind, state.checked);
-        if (!targets.length) return;
-        state.plan = { kind, targets, done: 0 };
+        const picked = (targets || []).filter(Boolean);
+        if (!picked.length) return;
+        state.plan = { kind, targets: picked, done: 0 };
         redraw();
+      }
+      function toggle(m, on) {
+        if (on) state.checked.set(m.id, snap(m));
+        else state.checked.delete(m.id);
+        redraw();
+      }
+      function togglePage() {
+        if (pageAll) for (const id of pageIds) state.checked.delete(id);
+        else for (const m of available) state.checked.set(m.id, snap(m));
+        redraw();
+      }
+      async function selectAllFiltered() {
+        if (!fetchAll || blocked || state.running || state.filling || ref.current !== state) return;
+        state.filling = true;
+        state.notice = "";
+        redraw();
+        let cursor = void 0, capped = false;
+        try {
+          for (; ; ) {
+            const r = await fetchAll(cursor);
+            if (!active()) return;
+            for (const m of r && r.items || []) if (remote(m)) state.checked.set(m.id, snap(m));
+            if (state.checked.size >= SELECT_ALL_CAP) {
+              capped = true;
+              break;
+            }
+            if (!r || !r.hasMore || !r.nextCursor) break;
+            cursor = r.nextCursor;
+          }
+          state.notice = capped ? `\u5DF2\u9009\u4E2D\u524D ${SELECT_ALL_CAP} \u5C01\uFF08\u547D\u4E2D\u66F4\u591A\uFF0C\u8BF7\u7F29\u5C0F\u7B5B\u9009\u8303\u56F4\uFF09` : "";
+        } catch (error) {
+          if (active()) state.notice = "\u9009\u4E2D\u5168\u90E8\u5931\u8D25\uFF1A" + C.errText(error);
+        } finally {
+          if (active()) {
+            state.filling = false;
+            redraw();
+          }
+        }
       }
       async function run() {
         const plan2 = state.plan;
@@ -3331,29 +3401,39 @@ var require_bulk = __commonJS({
           redraw();
         }, disabled: state.running }, "\u53D6\u6D88")
       ] : null;
+      const summary = state.selecting && selected.length > 0 ? h("span", { key: "sum", className: "wbml-muted" }, `\u5DF2\u9009 ${selected.length} \u5C01` + (offPage ? `\uFF08\u5176\u4E2D ${offPage} \u5C01\u5728\u5176\u4ED6\u9875\uFF09` : "")) : null;
+      const noticeNode = state.notice ? h("span", { key: "notice", className: "wbml-muted", role: "status" }, state.notice) : null;
+      const checkedUnread = selected.filter(unread).length;
+      const readTargets = state.selecting ? selected.filter(unread) : snapshot(items, "read", state.checked);
       const tools = plan ? null : [
         h(
           C.Btn,
           { key: "pick", h, disabled: blocked || !available.length, onClick: () => {
             state.selecting = !state.selecting;
             state.checked.clear();
+            state.notice = "";
             redraw();
           } },
           icons.label("square-check", state.selecting ? "\u9000\u51FA\u9009\u62E9" : "\u9009\u62E9\u90AE\u4EF6")
         ),
-        state.selecting && button(selected.length && selected.length === available.length ? "\u6E05\u9664\u9009\u62E9" : "\u672C\u9875\u5168\u9009", () => {
-          state.checked = selected.length === available.length ? /* @__PURE__ */ new Set() : new Set(available.map((m) => m.id));
-          redraw();
-        }, blocked || !available.length),
+        state.selecting && button(pageAll ? "\u6E05\u9664\u9009\u62E9" : "\u672C\u9875\u5168\u9009", togglePage, blocked || !available.length),
+        state.selecting && fetchAll && h(
+          C.Btn,
+          { key: "all", h, disabled: blocked || !canFetchAll || state.filling, onClick: selectAllFiltered },
+          state.filling ? "\u6B63\u5728\u9009\u4E2D\u2026" : "\u9009\u4E2D\u5168\u90E8\u7B5B\u9009\u7ED3\u679C"
+        ),
+        state.selecting && !canFetchAll ? h("span", { key: "nofetch", className: "wbml-muted" }, fetchAllReason) : null,
+        state.selecting && summary,
+        noticeNode,
         state.selecting && h(
           C.Btn,
-          { key: "trash", h, disabled: blocked || !selected.length, onClick: () => prepare("trash") },
+          { key: "trash", h, disabled: blocked || !selected.length, onClick: () => prepare("trash", selected) },
           icons.label("trash-2", `\u79FB\u5165\u5E9F\u7EB8\u7BD3\uFF08${selected.length}\uFF09`)
         ),
         h(
           C.Btn,
-          { key: "read", h, disabled: blocked || !available.some(unread), onClick: () => prepare("read") },
-          icons.label("check-check", "\u5168\u90E8\u6807\u4E3A\u5DF2\u8BFB")
+          { key: "read", h, disabled: blocked || !readTargets.length, onClick: () => prepare("read", readTargets) },
+          icons.label("check-check", state.selecting ? `\u6807\u4E3A\u5DF2\u8BFB\uFF08${checkedUnread}\uFF09` : "\u5168\u90E8\u6807\u4E3A\u5DF2\u8BFB")
         ),
         state.selecting && items.length > available.length ? h("span", { key: "hint", className: "wbml-muted" }, "\u672C\u5730\u526F\u672C\u6216\u8FDC\u7AEF\u8EAB\u4EFD\u672A\u786E\u8BA4\u7684\u90AE\u4EF6\u4E0D\u53EF\u9009\u62E9") : null
       ];
@@ -3386,11 +3466,7 @@ var require_bulk = __commonJS({
             "aria-label": "\u9009\u62E9\u90AE\u4EF6\uFF1A" + (m.subject || "(\u65E0\u4E3B\u9898)"),
             checked: state.checked.has(m.id),
             disabled: blocked || !remote(m) || !!plan,
-            onChange: (e) => {
-              if (e.target.checked) state.checked.add(m.id);
-              else state.checked.delete(m.id);
-              redraw();
-            }
+            onChange: (e) => toggle(m, e.target.checked)
           }),
           row
         );
@@ -3406,7 +3482,7 @@ var require_bulk = __commonJS({
       });
       return { ...server, data: { ...server.data, items } };
     }
-    module2.exports = { snapshot, executeBatch, useBulk, updateSearch };
+    module2.exports = { snapshot, executeBatch, useBulk, updateSearch, createBulkScope, SELECT_ALL_CAP };
   }
 });
 
@@ -3704,13 +3780,28 @@ var require_messages = __commonJS({
       var current = sel[0], state = bodyState[0], data = state.data || {};
       var result = server[0] || list;
       var items = result.data && result.data.items || [], canSync = !!accountId[0];
+      var bulkScope = require_bulk().createBulkScope({
+        call: function(a, x) {
+          return C.call(api, a, x);
+        },
+        accountId: accountId[0],
+        folder: folder[0],
+        unified: !accountId[0] && unified[0],
+        q: q[0],
+        unread: unseen[0],
+        serverActive: !!server[0]
+      });
       var bulk = require_bulk().useBulk({
         React,
         h,
         api,
         accounts: accs,
         items,
-        scope: JSON.stringify([accountId[0], folder[0], unified[0], q[0], unseen[0], tokens, searchRev.current]),
+        scope: bulkScope.scope,
+        filterArgs: bulkScope.filterArgs,
+        fetchAll: bulkScope.fetchAll,
+        canSelectAll: bulkScope.canSelectAll,
+        selectAllReason: bulkScope.selectAllReason,
         blocked: !!(busy[0] || result.loading || result.error || current),
         refresh: (kind, ids) => {
           list.refresh();
@@ -5763,7 +5854,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.12.1",
+    version: "0.12.2",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

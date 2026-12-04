@@ -107,7 +107,7 @@
     "test:automation": "node --test scripts/test-automation-engine.mjs scripts/test-automation-memory.mjs scripts/test-automation-ui.mjs scripts/test-automation-views.mjs scripts/test-automation-host-prefix.mjs",
     "test:contacts": "node --test packages/addons/contacts/test/contacts.test.mjs",
     "test:calendar": "node --test packages/addons/calendar/test/calendar.test.mjs",
-    "test:mail": "node --test packages/addons/mail/test/*.test.mjs && node scripts/test-mail-accounts.mjs && node scripts/test-mail-mime.mjs && node scripts/test-mail-layout.mjs && node scripts/test-mail-vault-gate.mjs && node scripts/test-mail-theme.mjs",
+    "test:mail": "node --test packages/addons/mail/test/*.test.mjs && node scripts/test-mail-accounts.mjs && node scripts/test-mail-mime.mjs && node scripts/test-mail-layout.mjs && node scripts/test-mail-vault-gate.mjs && node scripts/test-mail-theme.mjs && node scripts/test-mail-selection.mjs",
     "test:mail-theme": "node scripts/test-mail-theme.mjs",
     "test:mail-vault-gate": "node scripts/test-mail-vault-gate.mjs",
     "test:salary": "node --test packages/addons/salary/test/salary.test.mjs && node scripts/test-salary-ui.mjs",
