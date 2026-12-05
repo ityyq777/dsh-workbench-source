@@ -830,10 +830,13 @@ var staged = require("../../lib/staged-dialog.cjs");
     var treePane = h("aside", { className: "wbs-tree" },
           h("div", { className: "wbs-tree-top" },
             h("span", { className: "wbs-tree-title" }, h(Icon, { name: "folder-tree", size: 13 }), text(lang, "directory")),
+            h("span", { className: "wbs-grow" }),
             h("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function () { setDirDlg({ mode: "create", parentId: "0", name: "" }); } }, h(Icon, { name: "folder-plus", size: 13 })),
-            h(SW.Switch, { h: h, checked: moveMode, onChange: function (next) { setMoveMode(next); dragRef.current = ""; }, label: text(lang, "moveMode"), title: text(lang, "moveModeTip"), className: "wbs-move-switch" }),
             h("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h(Icon, { name: "refresh", size: 13 })),
             h("button", { className: "wbs-mini", title: text(lang, "collapseTree"), onClick: function () { setTreeCollapsed(true); } }, h(Icon, { name: "chevron-left", size: 13 })),
+          ),
+          h("div", { className: "wbs-tree-sub" },
+            h(SW.Switch, { h: h, checked: moveMode, onChange: function (next) { setMoveMode(next); dragRef.current = ""; }, label: text(lang, "moveMode"), title: text(lang, "moveModeTip"), className: "wbs-move-switch" }),
           ),
           h("div", { className: "wbs-tree-scroll" },
           (kids["0"] || []).map(function (node) { return renderNode(node, 1); }),
@@ -892,10 +895,10 @@ var staged = require("../../lib/staged-dialog.cjs");
               h("colgroup", null,
                 h("col", { style: { width: 34 } }),
                 h("col", null),
-                tagsVisible ? h("col", { style: { width: 150 } }) : null,
-                h("col", { style: { width: 112 } }),
-                h("col", { style: { width: 112 } }),
-                h("col", { style: { width: 214 } }),
+                tagsVisible ? h("col", { style: { width: 132 } }) : null,
+                h("col", { style: { width: 96 } }),
+                h("col", { style: { width: 96 } }),
+                h("col", { style: { width: 262 } }),
               ),
               h("thead", null,
                 h("tr", null,
@@ -920,19 +923,24 @@ var staged = require("../../lib/staged-dialog.cjs");
                   var row = h("tr", { key: s.id },
                     h("td", null, h("input", { type: "checkbox", checked: !!selected[s.id], onChange: function () { toggleSelected(s.id); }, "aria-label": "选择" })),
                     h("td", null,
-                      h("div", { className: "wbs-site-name" }, s.siteName),
-                      s.description ? h("div", { className: "wbs-site-desc" }, s.description) : h("div", { className: "wbs-site-desc wbs-muted" }, text(lang, "noDesc")),
-                      s.defaultLink ? h("a", { className: "wbs-site-link", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, h(Icon, { name: "link", size: 11 }), h("span", null, s.defaultLink)) : h("div", { className: "wbs-site-desc wbs-muted" }, text(lang, "noLink")),
+                      s.defaultLink
+                        ? h("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName)
+                        : h("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
+                      s.description ? h("div", { className: "wbs-site-desc", title: s.description }, s.description) : null,
+                      null,
                     ),
-                    tagsVisible ? h("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? s.tags.map(function (t) {
-                      return h("span", { className: "wbs-chip", key: t.id }, t.name);
-                    }) : h("span", { className: "wbs-muted" }, "—")) : null,
+                    tagsVisible ? h("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? h("div", {
+                      className: "wbs-tagstrip",
+                      onWheel: function (e) { if (e.currentTarget.scrollWidth > e.currentTarget.clientWidth) { e.currentTarget.scrollLeft += e.deltaY; e.stopPropagation(); } },
+                    }, s.tags.map(function (t) {
+                      return h("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
+                    })) : h("span", { className: "wbs-muted" }, "—")) : null,
                     h("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "—"),
                     h("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "—"),
                     h("td", null,
                       h("div", { className: "wbs-actions" },
-                        h("button", { className: "wbs-btn sm", title: text(lang, "links"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" }); } }, h(Icon, { name: "link", size: 12 }), text(lang, "links") + " " + (s.siteLinks ? s.siteLinks.length : 0)),
-                        h("button", { className: "wbs-btn sm", title: text(lang, "dirs"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" }); } }, h(Icon, { name: "folder", size: 12 }), text(lang, "dirs") + " " + (s.dirs ? s.dirs.length : 0)),
+                        h("button", { className: "wbs-btn sm", title: text(lang, "links"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" }); } }, h(Icon, { name: "link", size: 12 }), String(s.siteLinks ? s.siteLinks.length : 0)),
+                        h("button", { className: "wbs-btn sm", title: text(lang, "dirs"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" }); } }, h(Icon, { name: "folder", size: 12 }), String(s.dirs ? s.dirs.length : 0)),
                         h(host.Slot, {
                           slot: "item.actions",
                           item: { kind: "site", id: s.id, title: s.siteName },
@@ -978,7 +986,7 @@ var staged = require("../../lib/staged-dialog.cjs");
           ),
         );
 
-    return h("div", { className: "wbs-root" },
+    return h("div", { className: "wbs-root wb-fill" },
       h("div", { className: "wbs-body" },
         h(SP.SplitPanel, {
           h: h,

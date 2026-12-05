@@ -273,7 +273,9 @@ assert(stylesText.includes(".wbs-table th{position:sticky"), "表头在滚动区
 assert(stylesText.includes(".wbs-pager{flex:none"), "分页不随内容伸缩");
 assert(stylesText.includes(".wbs-tree-scroll{flex:1"), "树内容独立滚动");
 assert(!stylesText.includes(".wbs-head{"), "旧页头样式已删除");
-assert(stylesText.includes(".wbsplit-main") && stylesText.includes("min-height:440px"), "分栏与定高来自共享分栏样式");
+assert(stylesText.includes(".wbsplit-main") && stylesText.includes(".wbs-root{") && stylesText.includes("height:100%"), "分栏与定高来自共享分栏样式与满高约定");
+assert(stylesText.includes(".wbs-tagstrip{display:flex"), "标签列单行横向滚动");
+assert(!/wbs-tone-/.test(stylesText) && stylesText.includes(".wbs-chip{") && stylesText.includes("var(--wbs-line)"), "标签统一跟随主题 token，不另建色板");
 assert(stylesText.includes(".wbsplit{flex-direction:column}"), "窄屏分栏转纵向");
 
 console.log("SITES TREE UI PASS", { nodes: nodes.length, moveCalls: 3 });

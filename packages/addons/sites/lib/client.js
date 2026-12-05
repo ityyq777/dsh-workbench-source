@@ -4437,7 +4437,8 @@ var require_styles = __commonJS({
   "packages/addons/sites/client/ui/styles.cjs"(exports2, module2) {
     "use strict";
     module2.exports = [
-      ".wbs-root{--wbs-line:var(--dsw-alias-border-l2, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 13%, transparent));--wbs-soft:var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 4.5%, transparent));--wbs-accent:var(--dsw-alias-brand-primary,#0a8f7d);--wbs-muted:var(--dsw-alias-label-secondary, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 58%, transparent));display:flex;flex-direction:column;flex:1;min-height:520px;color:var(--dsw-alias-label-primary,#1f2328);font-size:13px}",
+      ".wbs-root{--wbs-line:var(--dsw-alias-border-l2, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 13%, transparent));--wbs-soft:var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 4.5%, transparent));--wbs-accent:var(--dsw-alias-brand-primary,#0a8f7d);--wbs-muted:var(--dsw-alias-label-secondary, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 58%, transparent));display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;color:var(--dsw-alias-label-primary,#1f2328);font-size:13px}",
+      ".wbs-body{display:flex;align-items:stretch;flex:1 1 auto;min-height:0;min-width:0}",
       ".wbs-grow{flex:1;min-width:0}",
       ".wbs-btn{appearance:none;border:1px solid var(--wbs-line);background:transparent;color:inherit;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;line-height:1.35;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:background .12s ease,border-color .12s ease,color .12s ease}",
       ".wbs-btn:hover{background:var(--wbs-soft)}",
@@ -4450,11 +4451,11 @@ var require_styles = __commonJS({
       ".wbs-btn.danger:hover{background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#bd3b32) 8%,transparent)}",
       ".wbs-btn.sm{padding:3px 7px;font-size:11px;border-radius:6px}",
       ".wbs-btn:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbs-body{display:flex;align-items:stretch;flex:1;min-height:0;height:calc(100vh - 150px);min-height:440px}",
-      ".wbs-tree{width:100%;height:100%;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 62%,transparent);padding:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden}",
+      ".wbs-tree{width:100%;height:100%;min-height:0;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 62%,transparent);padding:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden}",
       ".wbs-tree-scroll{flex:1;min-height:0;overflow:auto;margin:0 -2px;padding:0 2px}",
-      ".wbs-tree-top{display:flex;align-items:center;gap:6px;padding:3px 4px 8px;border-bottom:1px solid var(--wbs-line);margin-bottom:6px}",
-      ".wbs-tree-title{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--wbs-muted);flex:1}",
+      ".wbs-tree-top{display:flex;align-items:center;gap:6px;padding:2px 4px 6px}",
+      ".wbs-tree-sub{display:flex;align-items:center;gap:6px;padding:0 4px 7px;margin-bottom:6px;border-bottom:1px solid var(--wbs-line)}",
+      ".wbs-tree-title{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--wbs-muted);flex:none;white-space:nowrap}",
       ".wbs-tree-title .wbs-svg{opacity:.75}",
       ".wbs-node{display:flex;align-items:center;gap:3px;padding:4px 5px;border-radius:7px;cursor:pointer;min-height:27px;box-sizing:border-box;transition:background .12s ease}",
       ".wbs-node:hover{background:var(--wbs-soft)}",
@@ -4478,14 +4479,14 @@ var require_styles = __commonJS({
       ".wbs-mini:hover{background:var(--wbs-line);color:inherit}",
       ".wbs-svg{display:block;flex:none}",
       ".wbs-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}",
-      ".wbs-topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px}",
-      ".wbs-topactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}",
-      ".wbs-crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;min-height:22px;flex:1 1 220px;min-width:0}",
+      ".wbs-topbar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-height:34px;flex:none}",
+      ".wbs-topactions{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-left:auto;flex:none}",
+      ".wbs-crumbs{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow:hidden;font-size:12px;min-height:22px;flex:1 1 auto;min-width:0}",
       ".wbs-crumb{appearance:none;border:0;background:transparent;color:var(--wbs-muted);padding:3px 4px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:12px}",
       ".wbs-crumb:hover{background:var(--wbs-soft);color:inherit}",
       ".wbs-crumb.cur{color:inherit;font-weight:600}",
       ".wbs-sep{display:inline-flex;align-items:center;color:var(--wbs-muted);opacity:.45}",
-      ".wbs-search{display:flex;align-items:center;gap:6px;border:1px solid var(--wbs-line);border-radius:8px;padding:0 8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 58%,transparent);min-width:210px;flex:0 1 300px}",
+      ".wbs-search{display:flex;align-items:center;gap:6px;border:1px solid var(--wbs-line);border-radius:8px;padding:0 8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 58%,transparent);width:230px;min-width:0;flex:none}",
       ".wbs-search input{border:0;outline:0;background:transparent;color:inherit;font:inherit;padding:7px 0;flex:1;min-width:0}",
       ".wbs-search button{border:0;background:transparent;color:var(--wbs-muted);cursor:pointer;font-size:12px;padding:3px}",
       ".wbs-tagfilter{position:relative}",
@@ -4493,10 +4494,10 @@ var require_styles = __commonJS({
       ".wbs-tagmenu-head{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--wbs-muted);padding:2px 4px 7px}",
       ".wbs-tagopt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;cursor:pointer;font-size:12px}",
       ".wbs-tagopt:hover{background:var(--wbs-soft)}",
-      ".wbs-tablewrap{flex:1;min-height:0;border:1px solid var(--wbs-line);border-radius:12px;overflow:auto;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 55%,transparent)}",
+      ".wbs-tablewrap{flex:1;min-height:0;min-width:0;border:1px solid var(--wbs-line);border-radius:12px;overflow:auto;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 55%,transparent)}",
       ".wbs-table{width:100%;border-collapse:collapse;table-layout:fixed}",
-      ".wbs-table th{position:sticky;top:0;z-index:1;font-size:11px;font-weight:600;color:var(--wbs-muted);text-align:left;padding:9px 9px;border-bottom:1px solid var(--wbs-line);white-space:nowrap;background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#f4f1e4) 55%,transparent)}",
-      ".wbs-table td{padding:10px 9px;border-bottom:1px solid color-mix(in srgb,var(--wbs-line) 68%,transparent);vertical-align:top}",
+      ".wbs-table th{position:sticky;top:0;z-index:2;font-size:11px;font-weight:600;color:var(--wbs-muted);text-align:left;padding:8px 9px;border-bottom:1px solid var(--wbs-line);white-space:nowrap;background:var(--dsw-alias-bg-layer-1,#fff)}",
+      ".wbs-table td{padding:7px 9px;border-bottom:1px solid color-mix(in srgb,var(--wbs-line) 68%,transparent);vertical-align:top}",
       ".wbs-table tr:last-child td{border-bottom:0}",
       ".wbs-table tbody tr:hover td{background:color-mix(in srgb,var(--wbs-accent) 3.5%,transparent)}",
       ".wbs-th-sort{cursor:pointer;user-select:none}",
@@ -4506,8 +4507,10 @@ var require_styles = __commonJS({
       ".wbs-th-sort:hover .wbs-sort-ico{opacity:.6}",
       ".wbs-th-sort.on{color:var(--wbs-accent)}",
       ".wbs-th-sort.on .wbs-sort-ico{opacity:1}",
-      ".wbs-site-name{font-weight:600;font-size:13px;word-break:break-word}",
-      ".wbs-site-desc{font-size:12px;color:var(--wbs-muted);margin-top:3px;word-break:break-word}",
+      ".wbs-site-name{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbs-site-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:inherit;text-decoration:none}",
+      "a.wbs-site-name:hover{color:var(--wbs-accent);text-decoration:underline}",
+      ".wbs-site-desc{font-size:11px;line-height:1.4;color:var(--wbs-muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbs-site-link{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11.5px;color:var(--wbs-accent);text-decoration:none;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:top}",
       ".wbs-site-link .wbs-svg{opacity:.75}",
       ".wbs-site-link span{overflow:hidden;text-overflow:ellipsis}",
@@ -4535,10 +4538,13 @@ var require_styles = __commonJS({
       ".wbs-acc-empty{padding:18px;text-align:center;font-size:12px;color:var(--wbs-muted)}",
       ".wbs-mini{border:0;background:transparent;color:var(--wbs-muted);cursor:pointer;padding:1px 3px;border-radius:4px;display:inline-flex;align-items:center}",
       ".wbs-mini:hover{background:color-mix(in srgb,var(--wbs-accent) 12%,transparent);color:var(--wbs-accent)}",
-      ".wbs-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--wbs-line);border-radius:999px;padding:2px 7px;font-size:11px;margin:0 4px 3px 0;background:color-mix(in srgb,var(--wbs-accent) 6%,transparent);max-width:100%}",
+      ".wbs-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--wbs-line);border-radius:999px;padding:1px 7px;font-size:11px;line-height:1.5;margin:0;background:color-mix(in srgb,var(--wbs-accent) 6%,transparent);max-width:100%;white-space:nowrap}",
+      ".wbs-c-tags{max-width:0;overflow:hidden}",
+      ".wbs-tagstrip{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;padding-bottom:1px}",
+      ".wbs-tagstrip::-webkit-scrollbar{display:none}",
       ".wbs-chip button{border:0;background:transparent;color:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;opacity:.6}",
       ".wbs-chip button:hover{opacity:1}",
-      ".wbs-actions{display:flex;gap:4px;flex-wrap:nowrap;align-items:center}",
+      ".wbs-actions{display:flex;gap:3px;flex-wrap:wrap;align-items:center}",
       ".wbs-expand td{background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#f4f1e4) 52%,transparent);padding:10px 12px}",
       ".wbs-subtable{width:100%;border-collapse:collapse;font-size:12px}",
       ".wbs-subtable th{font-size:10px;color:var(--wbs-muted);text-align:left;padding:3px 6px;border-bottom:1px solid var(--wbs-line)}",
@@ -5576,17 +5582,22 @@ var staged = require_staged_dialog();
         "div",
         { className: "wbs-tree-top" },
         h2("span", { className: "wbs-tree-title" }, h2(Icon2, { name: "folder-tree", size: 13 }), text(lang, "directory")),
+        h2("span", { className: "wbs-grow" }),
         h2("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function() {
           setDirDlg({ mode: "create", parentId: "0", name: "" });
         } }, h2(Icon2, { name: "folder-plus", size: 13 })),
-        h2(SW.Switch, { h: h2, checked: moveMode, onChange: function(next) {
-          setMoveMode(next);
-          dragRef.current = "";
-        }, label: text(lang, "moveMode"), title: text(lang, "moveModeTip"), className: "wbs-move-switch" }),
         h2("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h2(Icon2, { name: "refresh", size: 13 })),
         h2("button", { className: "wbs-mini", title: text(lang, "collapseTree"), onClick: function() {
           setTreeCollapsed(true);
         } }, h2(Icon2, { name: "chevron-left", size: 13 }))
+      ),
+      h2(
+        "div",
+        { className: "wbs-tree-sub" },
+        h2(SW.Switch, { h: h2, checked: moveMode, onChange: function(next) {
+          setMoveMode(next);
+          dragRef.current = "";
+        }, label: text(lang, "moveMode"), title: text(lang, "moveModeTip"), className: "wbs-move-switch" })
       ),
       h2(
         "div",
@@ -5697,10 +5708,10 @@ var staged = require_staged_dialog();
             null,
             h2("col", { style: { width: 34 } }),
             h2("col", null),
-            tagsVisible ? h2("col", { style: { width: 150 } }) : null,
-            h2("col", { style: { width: 112 } }),
-            h2("col", { style: { width: 112 } }),
-            h2("col", { style: { width: 214 } })
+            tagsVisible ? h2("col", { style: { width: 132 } }) : null,
+            h2("col", { style: { width: 96 } }),
+            h2("col", { style: { width: 96 } }),
+            h2("col", { style: { width: 262 } })
           ),
           h2(
             "thead",
@@ -5745,13 +5756,21 @@ var staged = require_staged_dialog();
                 h2(
                   "td",
                   null,
-                  h2("div", { className: "wbs-site-name" }, s.siteName),
-                  s.description ? h2("div", { className: "wbs-site-desc" }, s.description) : h2("div", { className: "wbs-site-desc wbs-muted" }, text(lang, "noDesc")),
-                  s.defaultLink ? h2("a", { className: "wbs-site-link", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, h2(Icon2, { name: "link", size: 11 }), h2("span", null, s.defaultLink)) : h2("div", { className: "wbs-site-desc wbs-muted" }, text(lang, "noLink"))
+                  s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
+                  s.description ? h2("div", { className: "wbs-site-desc", title: s.description }, s.description) : null,
+                  null
                 ),
-                tagsVisible ? h2("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? s.tags.map(function(t) {
-                  return h2("span", { className: "wbs-chip", key: t.id }, t.name);
-                }) : h2("span", { className: "wbs-muted" }, "\u2014")) : null,
+                tagsVisible ? h2("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? h2("div", {
+                  className: "wbs-tagstrip",
+                  onWheel: function(e) {
+                    if (e.currentTarget.scrollWidth > e.currentTarget.clientWidth) {
+                      e.currentTarget.scrollLeft += e.deltaY;
+                      e.stopPropagation();
+                    }
+                  }
+                }, s.tags.map(function(t) {
+                  return h2("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
+                })) : h2("span", { className: "wbs-muted" }, "\u2014")) : null,
                 h2("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "\u2014"),
                 h2("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "\u2014"),
                 h2(
@@ -5762,10 +5781,10 @@ var staged = require_staged_dialog();
                     { className: "wbs-actions" },
                     h2("button", { className: "wbs-btn sm", title: text(lang, "links"), onClick: function() {
                       setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" });
-                    } }, h2(Icon2, { name: "link", size: 12 }), text(lang, "links") + " " + (s.siteLinks ? s.siteLinks.length : 0)),
+                    } }, h2(Icon2, { name: "link", size: 12 }), String(s.siteLinks ? s.siteLinks.length : 0)),
                     h2("button", { className: "wbs-btn sm", title: text(lang, "dirs"), onClick: function() {
                       setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" });
-                    } }, h2(Icon2, { name: "folder", size: 12 }), text(lang, "dirs") + " " + (s.dirs ? s.dirs.length : 0)),
+                    } }, h2(Icon2, { name: "folder", size: 12 }), String(s.dirs ? s.dirs.length : 0)),
                     h2(host.Slot, {
                       slot: "item.actions",
                       item: { kind: "site", id: s.id, title: s.siteName },
@@ -5834,7 +5853,7 @@ var staged = require_staged_dialog();
     );
     return h2(
       "div",
-      { className: "wbs-root" },
+      { className: "wbs-root wb-fill" },
       h2(
         "div",
         { className: "wbs-body" },
@@ -5886,7 +5905,7 @@ var staged = require_staged_dialog();
   injectCss();
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.18.0",
+    version: "1.18.1",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },
