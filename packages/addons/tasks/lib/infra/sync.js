@@ -160,8 +160,12 @@ export function reconcileTaskTree(remoteRows, localRows) {
 /**
  * 工作区关联的行级同步：id 由 workspace_id + ":" + task_id 决定，
  * 校验不通过直接阻断本轮同步，避免多设备合并出找不到父行的半行。
+ *
+ * 宿主 normalizeIncoming 的入参是上下文 `{db,row,local}`，不是行本身
+ * （见 packages/shell/src/sync/sync-incoming.ts:58-59），必须解构出 row，
+ * 否则 workspace_id / task_id 永远是 undefined，整表关联会被全量拒绝。
  */
-function normalizeWorkspaceLink(row) {
+function normalizeWorkspaceLink({ row }) {
   const workspaceId = String(row.workspace_id || row.workspaceId || '').trim();
   const taskId = String(row.task_id || row.taskId || '').trim();
   if (!workspaceId || !taskId) {

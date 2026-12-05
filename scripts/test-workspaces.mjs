@@ -129,14 +129,14 @@ const badLink = importTasksData(api, JSON.stringify(Object.assign({}, backup, {
 assert.equal(badLink.ok, false);
 assert.match(badLink.message, /WORKSPACE_LINK_ID_MISMATCH/);
 
-// sync 声明：workspace 在 link 前，link normalize 校验 id 规则
+// sync 声明：workspace 在 link 前，link normalize 按宿主的上下文契约 {db,row,local} 校验 id 规则
 const { taskSync } = await import('../packages/addons/tasks/lib/infra/sync.js');
 const names = taskSync.tables.map(t => t.name);
 assert.ok(names.indexOf('task_workspace') >= 0 && names.indexOf('task_workspace') < names.indexOf('task_workspace_link'));
 const linkTable = taskSync.tables.find(t => t.name === 'task_workspace_link');
-const normalized = linkTable.normalizeIncoming({ workspace_id: 'w1', task_id: 't1', updated_at: 1 });
+const normalized = linkTable.normalizeIncoming({ row: { workspace_id: 'w1', task_id: 't1', updated_at: 1 } });
 assert.equal(normalized.id, 'w1:t1');
-assert.throws(() => linkTable.normalizeIncoming({ id: 'x:y', workspace_id: 'w1', task_id: 't1' }), e => e.code === 'WORKSPACE_LINK_ID_MISMATCH');
-assert.throws(() => linkTable.normalizeIncoming({ workspace_id: '', task_id: 't1' }), e => e.code === 'WORKSPACE_LINK_INVALID');
+assert.throws(() => linkTable.normalizeIncoming({ row: { id: 'x:y', workspace_id: 'w1', task_id: 't1' } }), e => e.code === 'WORKSPACE_LINK_ID_MISMATCH');
+assert.throws(() => linkTable.normalizeIncoming({ row: { workspace_id: '', task_id: 't1' } }), e => e.code === 'WORKSPACE_LINK_INVALID');
 
 console.log('WORKSPACES PASS: crud, dir validation, m:n, replace, cascade, live join, filters, backup, sync');

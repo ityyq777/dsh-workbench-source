@@ -21,11 +21,14 @@ const PKG = JSON.parse(readFileSync(resolve(ROOT, "packages/addons/tasks/package
 const filters = require("../packages/addons/tasks/client/views/task-filter-model.cjs");
 
 // ── 1. 页签顺序与清单 ──
+// 「配置」页已交给宿主统一配置方案（04a617ea），插件只剩统计/记录/时间线/工作区四个页签。
 const clientSource = readFileSync(CLIENT_SRC, "utf8");
 const timelineAt = clientSource.indexOf('id: "timeline"');
 const workspaceAt = clientSource.indexOf('id: "workspace"');
-const configAt = clientSource.indexOf('id: "config"');
-assert.ok(timelineAt > 0 && workspaceAt > timelineAt && configAt > workspaceAt, "「工作区」页签应位于「时间线」之后、「配置」之前");
+const statsAt = clientSource.indexOf('id: "stats"');
+const tasksAt = clientSource.indexOf('id: "tasks"');
+assert.ok(statsAt > 0 && tasksAt > statsAt && timelineAt > tasksAt && workspaceAt > timelineAt, "页签顺序应为 统计 → 记录 → 时间线 → 工作区");
+assert.ok(!clientSource.includes('id: "config"'), "配置页签已移交宿主，插件内不应再声明");
 assert.ok(clientSource.includes('icon: tabIcon("folder")'), "工作区页签应复用 folder 图标");
 assert.match(clientSource, /require\("\.\/views\/workspace-view\.cjs"\)/, "客户端应加载工作区视图");
 assert.ok(!clientSource.includes("api.schema("), "页面不得走宿主统一 schema 接口");
@@ -35,7 +38,7 @@ for (const name of ["taskWorkspaces.list", "taskWorkspaces.create", "taskWorkspa
 }
 assert.deepEqual(
   PKG.wb.addon.views,
-  ["stats", "tasks", "timeline", "workspace", "config", "actions"],
+  ["stats", "tasks", "timeline", "workspace"],
   "package.json 的 wb.addon.views 必须与实际页签一致",
 );
 

@@ -78,6 +78,7 @@
     "test:sync-roles-danmaku": "node scripts/test-sync-roles-danmaku.mjs",
     "test:sync-progress-ui": "node scripts/test-sync-progress-ui.mjs",
     "test:sync-row-failure": "node scripts/test-sync-row-failure.mjs",
+    "test:task-workspace-link-sync": "node scripts/test-task-workspace-link-sync.mjs",
     "test:host-pages": "node scripts/test-host-pages.mjs",
     "test:device": "node scripts/test-device-info.mjs",
     "test:roles-page": "node --test packages/shell/client/conversation/catalog.test.mjs packages/shell/client/conversation/session-role.test.mjs",
