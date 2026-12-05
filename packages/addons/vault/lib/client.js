@@ -3052,7 +3052,6 @@ var require_secrets = __commonJS({
           name: row.name,
           kinds: K.kindsOf(row),
           secret: "",
-          setIds: (row.setIds || []).slice(),
           note: noteOf(meta)
         });
         editingS[1](true);
@@ -3061,13 +3060,6 @@ var require_secrets = __commonJS({
       function closeForm() {
         editingS[1](false);
         showSecretS[1](false);
-      }
-      function toggleSet(id) {
-        var cur = formS[0].setIds || [];
-        var next = cur.indexOf(id) >= 0 ? cur.filter(function(x) {
-          return x !== id;
-        }) : cur.concat([id]);
-        formS[1](Object.assign({}, formS[0], { setIds: next }));
       }
       function isLockedText(text) {
         return /保险箱已锁定|请先解锁/.test(String(text || ""));
@@ -3102,7 +3094,6 @@ var require_secrets = __commonJS({
         var meta = {};
         var note = (f.note || "").trim();
         if (note) meta.note = note;
-        var picked = f.setIds || [];
         var payload = {
           name: f.name.trim(),
           kinds: f.kinds,
@@ -3110,19 +3101,13 @@ var require_secrets = __commonJS({
         };
         if (f.secret) payload.secret = f.secret;
         if (f.id) payload.id = f.id;
-        if (!f.id && picked.length) payload.setId = picked[0];
         var p = f.id ? C.call(api, "vault.secretUpdate", payload) : C.call(api, "vault.secretCreate", payload);
-        p.then(function(r) {
-          var createdId = r && r.id || f.id;
-          return syncSets(createdId, f.setIds || [], f.id ? rowSetIds(f.id) : []).catch(function(e) {
-            msgS[1]("\u51ED\u636E\u5DF2\u4FDD\u5B58\uFF0C\u4F46\u96C6\u5408\u6302\u8F7D\u5931\u8D25\uFF1A" + C.errText(e));
-          }).then(function() {
-            busyS[1](false);
-            editingS[1](false);
-            showSecretS[1](false);
-            formS[1](emptyForm());
-            load();
-          });
+        p.then(function() {
+          busyS[1](false);
+          editingS[1](false);
+          showSecretS[1](false);
+          formS[1](emptyForm());
+          load();
         }).catch(function(e) {
           busyS[1](false);
           var text = C.errText(e);
@@ -3130,24 +3115,6 @@ var require_secrets = __commonJS({
           load();
           if (isLockedText(text)) askUnlock("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u4FDD\u5B58\u3002");
         });
-      }
-      function rowSetIds(id) {
-        for (var i = 0; i < rows.length; i += 1) if (rows[i].id === id) return (rows[i].setIds || []).slice();
-        return [];
-      }
-      function syncSets(secretId, next, prev) {
-        var added = next.filter(function(x) {
-          return prev.indexOf(x) < 0;
-        });
-        var removed = prev.filter(function(x) {
-          return next.indexOf(x) < 0;
-        });
-        var jobs = added.map(function(setId) {
-          return C.call(api, "vault.setAttachSecret", { setId, secretId });
-        }).concat(removed.map(function(setId) {
-          return C.call(api, "vault.setDetachSecret", { setId, secretId });
-        }));
-        return Promise.all(jobs);
       }
       function remove(row) {
         delS[1]({ row });
@@ -3342,7 +3309,7 @@ var require_secrets = __commonJS({
             },
             {
               key: "secret",
-              label: "\u660E\u6587",
+              label: "\u660E\u6587\u4E0E\u5907\u6CE8",
               hint: formS[0].id ? "\u7559\u7A7A\u4E0D\u8F6E\u6362" : "\u5FC5\u586B",
               render: function(hh) {
                 return hh(
@@ -3367,41 +3334,6 @@ var require_secrets = __commonJS({
                         }
                       })
                     )
-                  )
-                );
-              },
-              validate: function() {
-                return formS[0].id || formS[0].secret ? "" : "\u65B0\u589E\u51ED\u636E\u5FC5\u987B\u586B\u5199\u660E\u6587";
-              }
-            },
-            {
-              key: "meta",
-              label: "\u96C6\u5408\u4E0E\u5907\u6CE8",
-              optional: true,
-              render: function(hh) {
-                return hh(
-                  "div",
-                  { className: "wbctl-form" },
-                  hh(
-                    "div",
-                    { className: "full" },
-                    hh(
-                      C.Field,
-                      { h: hh, label: "\u6240\u5C5E\u96C6\u5408\uFF08\u53EF\u591A\u9009\uFF09", hint: setsS[0].length ? "\u52FE\u9009\u540E\u4FDD\u5B58\u65F6\u540C\u6B65\u6302\u8F7D/\u6458\u9664" : "\u8FD8\u6CA1\u6709\u96C6\u5408\uFF0C\u53EF\u5148\u5728\u300C\u96C6\u5408\u300D\u9875\u65B0\u5EFA" },
-                      setsS[0].length ? hh("div", { className: "wbv-check-list" }, setsS[0].map(function(s) {
-                        var on = (formS[0].setIds || []).indexOf(s.id) >= 0;
-                        return hh(
-                          "label",
-                          { key: s.id, className: "wbv-check" },
-                          hh("input", { type: "checkbox", checked: on, onChange: function() {
-                            toggleSet(s.id);
-                          } }),
-                          hh("span", { className: "wbv-dot", style: { background: s.color || "var(--wb-accent)" } }),
-                          hh("span", null, s.name),
-                          hh("span", { className: "wbv-muted" }, " \xB7 " + (s.secretCount || 0) + " \u6761")
-                        );
-                      })) : hh("span", { className: "wbv-muted" }, "\u2014")
-                    )
                   ),
                   hh(
                     "div",
@@ -3420,6 +3352,9 @@ var require_secrets = __commonJS({
                     )
                   )
                 );
+              },
+              validate: function() {
+                return formS[0].id || formS[0].secret ? "" : "\u65B0\u589E\u51ED\u636E\u5FC5\u987B\u586B\u5199\u660E\u6587";
               }
             }
           ],
@@ -3504,7 +3439,7 @@ var require_secrets = __commonJS({
       return [meta.username, meta.url].filter(Boolean).join(" \xB7 ");
     }
     function emptyForm() {
-      return { id: "", name: "", kinds: ["password"], secret: "", setIds: [], note: "" };
+      return { id: "", name: "", kinds: ["password"], secret: "", note: "" };
     }
     module2.exports.noteOf = noteOf;
   }
@@ -5107,7 +5042,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.14",
+    version: "0.7.15",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

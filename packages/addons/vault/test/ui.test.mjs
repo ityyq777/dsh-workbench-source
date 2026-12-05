@@ -122,6 +122,25 @@ test("保存路径只写 meta.note，不再写 username/url", () => {
   assert.doesNotMatch(src, /备注用户名|备注 URL/);
 });
 
+test("凭据弹窗不再兼任集合归属：两步、无勾选、保存不碰挂载", () => {
+  const src = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  // 集合归属只在集合页完成（vault.setAttachSecret / setDetachSecret 由集合页与详情页调用）
+  assert.doesNotMatch(src, /所属集合（可多选）/, "弹窗里不再有集合勾选");
+  assert.doesNotMatch(src, /wbv-check-list/, "勾选清单的渲染一并删掉");
+  assert.doesNotMatch(src, /toggleSet|syncSets|rowSetIds/, "集合同步链路整段删净");
+  assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/, "保存不再读写集合挂载");
+  assert.doesNotMatch(src, /payload\.setId/, "create 不再传 setId");
+  // 备注并入第 2 步，弹窗回归两步；空壳的「集合与备注」步不存在
+  assert.doesNotMatch(src, /集合与备注/);
+  assert.match(src, /label: "明文与备注"/);
+  const steps = src.match(/key: "(?:basic|secret|meta)"/g) || [];
+  assert.equal(steps.length, 2, "凭据弹窗只剩两步");
+  // 只读展示保留：列表列与行内 chips 仍要显示所属集合
+  assert.match(src, /label: "所属集合"/);
+  assert.match(src, /row\.setIds/);
+  assert.match(src, /setIndex\[id\]/);
+});
+
 test("分组页：建组走弹窗，顶部不再有内联建组表单", () => {
   const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8");
   assert.doesNotMatch(src, /新分组名称/);
@@ -251,8 +270,9 @@ test("凭据页：create 参数不含 id，保存成功后无条件刷新列表"
   assert.doesNotMatch(src, /secret: f\.secret \|\| undefined/);
   assert.match(src, /if \(f\.id\) payload\.id = f\.id;/);
   assert.match(src, /if \(f\.secret\) payload\.secret = f\.secret;/);
-  // 集合同步失败只提示，仍然关闭弹窗并刷新列表
-  assert.match(src, /凭据已保存，但集合挂载失败/);
+  // 保存只写凭据本身：不再有集合挂载链路，成功即关闭弹窗并刷新列表
+  assert.doesNotMatch(src, /syncSets|rowSetIds|toggleSet/);
+  assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/);
   assert.match(src, /formS\[1\]\(emptyForm\(\)\);\s*load\(\);/);
 });
 
@@ -426,14 +446,13 @@ test("保存成功后弹窗关闭、列表出现新凭据；失败时保留弹�
 
   button(tree, "新增凭据").props.onClick();
   tree = view.paint();
-  // 第 1 步：名称 → 第 2 步：明文 → 第 3 步：保存
+  // 弹窗只剩两步：第 1 步名称 → 第 2 步明文与备注 → 保存
   inputBy(tree, { placeholder: "工作邮箱" }).props.onChange({ target: { value: "ID_CARD" } });
   tree = view.paint();
   button(tree, "下一步").props.onClick();
   tree = view.paint();
+  assert.match(texts(tree), /明文与备注/);
   inputBy(tree, { type: "password" }).props.onChange({ target: { value: "123456789012345678" } });
-  tree = view.paint();
-  button(tree, "下一步").props.onClick();
   tree = view.paint();
   button(tree, "保存").props.onClick();
 
@@ -458,8 +477,6 @@ test("保存成功后弹窗关闭、列表出现新凭据；失败时保留弹�
   button(tree, "下一步").props.onClick();
   tree = view.paint();
   inputBy(tree, { type: "password" }).props.onChange({ target: { value: "123456789012345678" } });
-  tree = view.paint();
-  button(tree, "下一步").props.onClick();
   tree = view.paint();
   button(tree, "保存").props.onClick();
   await flush();

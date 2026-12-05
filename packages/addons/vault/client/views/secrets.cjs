@@ -1,6 +1,9 @@
 "use strict";
 /**
- * 凭据库：全局列表 + 搜索/类型筛选 + 所属集合；明文只在 reveal 弹层里出现。
+ * 凭据库：全局列表 + 搜索/类型筛选 + 所属集合（只读）；明文只在 reveal 弹层里出现。
+ *
+ * 凭据弹窗只管凭据本身（名称、类型、明文、备注）：集合归属统一在「集合」页完成，
+ * 弹窗里不再出现集合勾选，保存也不会去读写集合挂载。
  *
  * 页面结构走 ui/page.cjs（页头 / 工具条 / 表格 / 空态），弹层走 ui/dialog.cjs
  * （共享 overlay 的键盘契约），删除改成应用内二次确认——桌面端 webview 没有可用的
@@ -110,7 +113,6 @@ module.exports = function SecretsView(props) {
       name: row.name,
       kinds: K.kindsOf(row),
       secret: "",
-      setIds: (row.setIds || []).slice(),
       note: noteOf(meta),
     });
     editingS[1](true);
@@ -120,12 +122,6 @@ module.exports = function SecretsView(props) {
   function closeForm() {
     editingS[1](false);
     showSecretS[1](false);
-  }
-
-  function toggleSet(id) {
-    var cur = formS[0].setIds || [];
-    var next = cur.indexOf(id) >= 0 ? cur.filter(function (x) { return x !== id; }) : cur.concat([id]);
-    formS[1](Object.assign({}, formS[0], { setIds: next }));
   }
 
   /** 服务端拒绝（锁定）时的原文，用来识别「要不要顺手弹解锁框」。 */
@@ -172,7 +168,6 @@ module.exports = function SecretsView(props) {
     var meta = {};
     var note = (f.note || "").trim();
     if (note) meta.note = note;
-    var picked = f.setIds || [];
     // create 的 payload 里不能出现 id 键：schema 是 additionalProperties:false，多带一个键就会被拒。
     var payload = {
       name: f.name.trim(),
@@ -181,17 +176,11 @@ module.exports = function SecretsView(props) {
     };
     if (f.secret) payload.secret = f.secret;
     if (f.id) payload.id = f.id;
-    if (!f.id && picked.length) payload.setId = picked[0];
     var p = f.id
       ? C.call(api, "vault.secretUpdate", payload)
       : C.call(api, "vault.secretCreate", payload);
-    p.then(function (r) {
-      var createdId = (r && r.id) || f.id;
-      return syncSets(createdId, f.setIds || [], f.id ? rowSetIds(f.id) : []).catch(function (e) {
-        msgS[1]("凭据已保存，但集合挂载失败：" + C.errText(e));
-      }).then(function () {
-        busyS[1](false); editingS[1](false); showSecretS[1](false); formS[1](emptyForm()); load();
-      });
+    p.then(function () {
+      busyS[1](false); editingS[1](false); showSecretS[1](false); formS[1](emptyForm()); load();
     }).catch(function (e) {
       busyS[1](false);
       var text = C.errText(e);
@@ -200,22 +189,6 @@ module.exports = function SecretsView(props) {
       load();
       if (isLockedText(text)) askUnlock("保险箱已锁定，输入主口令后会自动继续保存。");
     });
-  }
-
-  function rowSetIds(id) {
-    for (var i = 0; i < rows.length; i += 1) if (rows[i].id === id) return (rows[i].setIds || []).slice();
-    return [];
-  }
-
-  function syncSets(secretId, next, prev) {
-    var added = next.filter(function (x) { return prev.indexOf(x) < 0; });
-    var removed = prev.filter(function (x) { return next.indexOf(x) < 0; });
-    var jobs = added.map(function (setId) {
-      return C.call(api, "vault.setAttachSecret", { setId: setId, secretId: secretId });
-    }).concat(removed.map(function (setId) {
-      return C.call(api, "vault.setDetachSecret", { setId: setId, secretId: secretId });
-    }));
-    return Promise.all(jobs);
   }
 
   function remove(row) {
@@ -373,7 +346,7 @@ module.exports = function SecretsView(props) {
           },
         },
         {
-          key: "secret", label: "明文", hint: formS[0].id ? "留空不轮换" : "必填",
+          key: "secret", label: "明文与备注", hint: formS[0].id ? "留空不轮换" : "必填",
           render: function (hh) {
             return hh("div", { className: "wbctl-form" },
               hh("div", { className: "full" },
@@ -385,24 +358,7 @@ module.exports = function SecretsView(props) {
                     placeholder: formS[0].id ? "不修改请留空" : "密码 / 手机号 / 证件号 / token",
                     onChange: function (v) { formS[1](Object.assign({}, formS[0], { secret: v })); },
                     onToggle: function () { showSecretS[1](!showSecretS[0]); },
-                  }))));
-          },
-          validate: function () { return formS[0].id || formS[0].secret ? "" : "新增凭据必须填写明文"; },
-        },
-        {
-          key: "meta", label: "集合与备注", optional: true,
-          render: function (hh) {
-            return hh("div", { className: "wbctl-form" },
-              hh("div", { className: "full" },
-                hh(C.Field, { h: hh, label: "所属集合（可多选）", hint: setsS[0].length ? "勾选后保存时同步挂载/摘除" : "还没有集合，可先在「集合」页新建" },
-                  setsS[0].length ? hh("div", { className: "wbv-check-list" }, setsS[0].map(function (s) {
-                    var on = (formS[0].setIds || []).indexOf(s.id) >= 0;
-                    return hh("label", { key: s.id, className: "wbv-check" },
-                      hh("input", { type: "checkbox", checked: on, onChange: function () { toggleSet(s.id); } }),
-                      hh("span", { className: "wbv-dot", style: { background: s.color || "var(--wb-accent)" } }),
-                      hh("span", null, s.name),
-                      hh("span", { className: "wbv-muted" }, " · " + (s.secretCount || 0) + " 条"));
-                  })) : hh("span", { className: "wbv-muted" }, "—"))),
+                  }))),
               hh("div", { className: "full" },
                 hh(C.Field, { h: hh, label: "备注", hint: "非敏感信息（用户名、URL、过期提醒）" },
                   hh(P.Input, {
@@ -412,6 +368,7 @@ module.exports = function SecretsView(props) {
                     onChange: function (e) { formS[1](Object.assign({}, formS[0], { note: e.target.value })); },
                   }))));
           },
+          validate: function () { return formS[0].id || formS[0].secret ? "" : "新增凭据必须填写明文"; },
         },
       ],
       submitting: busyS[0],
@@ -477,7 +434,7 @@ function noteOf(meta) {
 }
 
 function emptyForm() {
-  return { id: "", name: "", kinds: ["password"], secret: "", setIds: [], note: "" };
+  return { id: "", name: "", kinds: ["password"], secret: "", note: "" };
 }
 
 module.exports.noteOf = noteOf;
