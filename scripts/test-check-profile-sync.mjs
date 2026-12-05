@@ -23,6 +23,7 @@ const SOURCE_PKGS = [
   { dir: "packages/addons/calendar", name: "dsh-workbench-calendar", version: "11.0.0", addon: true },
   { dir: "packages/addons/mail", name: "dsh-workbench-mail", version: "12.0.0", addon: true },
   { dir: "packages/addons/salary", name: "dsh-workbench-salary", version: "13.0.0", addon: true },
+  { dir: "packages/addons/danmaku", name: "dsh-workbench-danmaku", version: "14.0.0", addon: true },
 ];
 
 function writeFile(path, content) {
