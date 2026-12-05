@@ -49,3 +49,9 @@ export function assertMeta(meta) {
   if (text.length > 4000) throw new Error("meta 最多 4000 字节");
   return text;
 }
+
+/**
+ * 重建保险箱的确认短语：由用户手输，服务端比对，不依赖前端弹窗自行把关。
+ * 放在这里是为了 action 描述与实现同一份口径（schema 是契约）。
+ */
+export const RESET_PHRASE = "重置保险箱";

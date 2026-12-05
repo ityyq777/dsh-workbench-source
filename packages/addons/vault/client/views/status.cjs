@@ -13,6 +13,7 @@ var C = require("../ui/common.cjs");
 var P = require("../ui/page.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
 var SecretField = require("../../../lib/secret-field.cjs");
+var ResetGuide = require("../ui/reset-guide.cjs");
 
 var Lock = GLYPHS["lock"];
 var Unlock = GLYPHS["lock-open"];
@@ -182,6 +183,7 @@ module.exports = function StatusView(props) {
           h(C.Btn, { h: h, kind: "primary", disabled: busy[0], onClick: unlockNow },
             iconLabel(h, Unlock, busy[0] ? "解锁中…" : "解锁")))),
       h(C.Notice, { h: h, kind: "error", text: msg[0] }),
+      h(ResetGuide, { h: h, C: C, api: api, React: React, onDone: refresh }),
       );
   }
 

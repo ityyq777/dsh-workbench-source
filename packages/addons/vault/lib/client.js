@@ -748,17 +748,53 @@ var init_shield_check = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
+var shield_off_exports = {};
+__export(shield_off_exports, {
+  __iconData: () => __iconData14,
+  default: () => ShieldOff
+});
+var __iconData14, ShieldOff;
+var init_shield_off = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
+    init_createLucideIcon();
+    __iconData14 = {
+      name: "shield-off",
+      size: 24,
+      node: [
+        ["path", { d: "m2 2 20 20", key: "1ooewy" }],
+        [
+          "path",
+          {
+            d: "M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71",
+            key: "1jlk70"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264",
+            key: "18rp1v"
+          }
+        ]
+      ]
+    };
+    __iconData14.node;
+    ShieldOff = createLucideIcon(__iconData14);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-plus.mjs
 var shield_plus_exports = {};
 __export(shield_plus_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData15,
   default: () => ShieldPlus
 });
-var __iconData14, ShieldPlus;
+var __iconData15, ShieldPlus;
 var init_shield_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-plus.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData15 = {
       name: "shield-plus",
       size: 24,
       node: [
@@ -773,22 +809,22 @@ var init_shield_plus = __esm({
         ["path", { d: "M12 9v6", key: "199k2o" }]
       ]
     };
-    __iconData14.node;
-    ShieldPlus = createLucideIcon(__iconData14);
+    __iconData15.node;
+    ShieldPlus = createLucideIcon(__iconData15);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 var sliders_horizontal_exports = {};
 __export(sliders_horizontal_exports, {
-  __iconData: () => __iconData15,
+  __iconData: () => __iconData16,
   default: () => SlidersHorizontal
 });
-var __iconData15, SlidersHorizontal;
+var __iconData16, SlidersHorizontal;
 var init_sliders_horizontal = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData16 = {
       name: "sliders-horizontal",
       size: 24,
       node: [
@@ -803,17 +839,17 @@ var init_sliders_horizontal = __esm({
         ["path", { d: "M8 12H3", key: "a7s4jb" }]
       ]
     };
-    __iconData15.node;
-    SlidersHorizontal = createLucideIcon(__iconData15);
+    __iconData16.node;
+    SlidersHorizontal = createLucideIcon(__iconData16);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData16, Trash;
+var __iconData17, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData17 = {
       name: "trash",
       size: 24,
       node: [
@@ -825,8 +861,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData16.node;
-    Trash = createLucideIcon(__iconData16);
+    __iconData17.node;
+    Trash = createLucideIcon(__iconData17);
   }
 });
 
@@ -844,14 +880,14 @@ var init_trash_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/x.mjs
 var x_exports = {};
 __export(x_exports, {
-  __iconData: () => __iconData17,
+  __iconData: () => __iconData18,
   default: () => X
 });
-var __iconData17, X;
+var __iconData18, X;
 var init_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData18 = {
       name: "x",
       size: 24,
       node: [
@@ -859,8 +895,8 @@ var init_x = __esm({
         ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ]
     };
-    __iconData17.node;
-    X = createLucideIcon(__iconData17);
+    __iconData18.node;
+    X = createLucideIcon(__iconData18);
   }
 });
 
@@ -883,6 +919,7 @@ var require_icons2 = __commonJS({
       "refresh-cw": (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
       "shield": (init_shield(), __toCommonJS(shield_exports)).default,
       "shield-check": (init_shield_check(), __toCommonJS(shield_check_exports)).default,
+      "shield-off": (init_shield_off(), __toCommonJS(shield_off_exports)).default,
       "shield-plus": (init_shield_plus(), __toCommonJS(shield_plus_exports)).default,
       "sliders-horizontal": (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
       "trash-2": (init_trash_2(), __toCommonJS(trash_2_exports)).default,
@@ -1619,6 +1656,9 @@ var require_styles = __commonJS({
       ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
       ".wbv-choice:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border))}",
       ".wbv-choice:has(input:checked){border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-surface))}",
+      /* 重建引导：说明清单与入口只作次级提示，不能抢解锁按钮的视觉重心 */
+      ".wbv-reset-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;font-size:12px}",
+      ".wbv-guide{margin:0;padding-left:18px;font-size:12px;line-height:1.7;color:var(--wb-muted)}",
       ".wbv-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}",
       ".wbv-form-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}",
       ".wbv-choice-text{display:flex;flex-direction:column;gap:2px;min-width:0}",
@@ -2504,14 +2544,14 @@ var require_slot_bind_site_groups = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var eye_off_exports = {};
 __export(eye_off_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData19,
   default: () => EyeOff
 });
-var __iconData18, EyeOff;
+var __iconData19, EyeOff;
 var init_eye_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData19 = {
       name: "eye-off",
       size: 24,
       node: [
@@ -2533,8 +2573,8 @@ var init_eye_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData18.node;
-    EyeOff = createLucideIcon(__iconData18);
+    __iconData19.node;
+    EyeOff = createLucideIcon(__iconData19);
   }
 });
 
@@ -2600,6 +2640,156 @@ var require_secret_field = __commonJS({
   }
 });
 
+// packages/addons/vault/client/ui/reset-guide.cjs
+var require_reset_guide = __commonJS({
+  "packages/addons/vault/client/ui/reset-guide.cjs"(exports2, module2) {
+    "use strict";
+    var Dialog = require_dialog().Dialog;
+    var SecretField = require_secret_field();
+    var iconLabel = require_icon_label();
+    var GLYPHS2 = require_icons2().ICONS;
+    var PHRASE = "\u91CD\u7F6E\u4FDD\u9669\u7BB1";
+    module2.exports = function ResetGuide(props) {
+      var h = props.h;
+      var C = props.C;
+      var api = props.api;
+      var React = props.React;
+      var onDone = props.onDone || function() {
+      };
+      var openS = React.useState(false);
+      var passS = React.useState("");
+      var pass2S = React.useState("");
+      var phraseS = React.useState("");
+      var showS = React.useState(false);
+      var show2S = React.useState(false);
+      var busyS = React.useState(false);
+      var msgS = React.useState("");
+      var ready = !busyS[0] && phraseS[0].trim() === PHRASE && passS[0].length >= 12 && passS[0] === pass2S[0];
+      function start() {
+        passS[1]("");
+        pass2S[1]("");
+        phraseS[1]("");
+        msgS[1]("");
+        openS[1](true);
+      }
+      function close() {
+        if (busyS[0]) return;
+        openS[1](false);
+      }
+      function submit() {
+        if (busyS[0]) return;
+        if (phraseS[0].trim() !== PHRASE) return msgS[1]("\u8BF7\u624B\u8F93\u786E\u8BA4\u77ED\u8BED\u300C" + PHRASE + "\u300D");
+        if (passS[0].length < 12) return msgS[1]("\u65B0\u53E3\u4EE4\u81F3\u5C11 12 \u4E2A\u5B57\u7B26");
+        if (passS[0] !== pass2S[0]) return msgS[1]("\u4E24\u6B21\u8F93\u5165\u7684\u65B0\u53E3\u4EE4\u4E0D\u4E00\u81F4");
+        busyS[1](true);
+        msgS[1]("");
+        C.call(api, "vault.reset", { confirm: PHRASE, passphrase: passS[0] }).then(function() {
+          busyS[1](false);
+          openS[1](false);
+          passS[1]("");
+          pass2S[1]("");
+          phraseS[1]("");
+          onDone();
+        }).catch(function(e) {
+          busyS[1](false);
+          msgS[1](C.errText(e));
+        });
+      }
+      var hint = h(
+        "p",
+        { className: "wbv-muted wbv-reset-hint" },
+        "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\u540E\uFF0C\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u65E0\u6CD5\u518D\u89E3\u5BC6\u3002",
+        h(C.Btn, { h, kind: "ghost", onClick: start }, iconLabel(h, GLYPHS2["key-round"], "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\uFF1F"))
+      );
+      var dialog = !openS[0] ? null : h(
+        Dialog,
+        {
+          h,
+          React,
+          title: "\u91CD\u5EFA\u4FDD\u9669\u7BB1",
+          titleId: "wbv-reset-title",
+          busy: busyS[0],
+          onClose: close
+        },
+        h(C.Notice, {
+          h,
+          kind: "error",
+          text: "\u8FD9\u662F\u4E0D\u53EF\u64A4\u9500\u7684\u7834\u574F\u6027\u64CD\u4F5C\uFF1A\u672C\u673A\u7684\u5168\u90E8\u51ED\u636E\u3001\u96C6\u5408\u4E0E\u5206\u7EC4\u4F1A\u88AB\u6E05\u7A7A\uFF0C\u6CA1\u6709\u5BFC\u51FA\u3001\u6CA1\u6709\u6062\u590D\u7801\u3002"
+        }),
+        h(
+          "ul",
+          { className: "wbv-guide" },
+          h("li", null, "\u65E7\u5BC6\u6587\u7528\u65E7\u4E3B\u53E3\u4EE4\u5305\u88F9\uFF0C\u5FD8\u8BB0\u53E3\u4EE4\u5C31\u518D\u4E5F\u89E3\u4E0D\u5F00\u2014\u2014\u91CD\u5EFA\u53EA\u662F\u7ED9\u4F60\u4E00\u6761\u91CD\u65B0\u5F00\u59CB\u7684\u8DEF\u3002"),
+          h("li", null, "\u6E05\u7A7A\u53EA\u9488\u5BF9\u8FD9\u4E2A\u4FDD\u9669\u7BB1\u7684\u51ED\u636E\u3001\u96C6\u5408\u4E0E\u5206\u7EC4\uFF0C\u5176\u5B83\u6A21\u5757\u7684\u6570\u636E\u4E0D\u53D7\u5F71\u54CD\u3002"),
+          h("li", null, "\u91CD\u5EFA\u540E\u7ACB\u523B\u751F\u6548\uFF1A\u672C\u673A\u76F4\u63A5\u5C31\u662F\u5DF2\u89E3\u9501\u7684\u7A7A\u4FDD\u9669\u7BB1\uFF0C\u53EF\u4EE5\u9A6C\u4E0A\u5F55\u5165\u65B0\u51ED\u636E\u3002")
+        ),
+        h(
+          "div",
+          { className: "wbv-form-grid" },
+          h(
+            C.Field,
+            { h, label: "\u65B0\u4E3B\u53E3\u4EE4\uFF08\u81F3\u5C11 12 \u4F4D\uFF09", hint: "\u7528\u4E8E\u6D3E\u751F\u65B0\u5BC6\u94A5\uFF0C\u8BF7\u81EA\u884C\u59A5\u5584\u4FDD\u5B58" },
+            h(SecretField, {
+              h,
+              autoComplete: "new-password",
+              ariaLabel: "\u65B0\u4E3B\u53E3\u4EE4",
+              value: passS[0],
+              show: showS[0],
+              onChange: passS[1],
+              onToggle: function() {
+                showS[1](!showS[0]);
+              }
+            })
+          ),
+          h(
+            C.Field,
+            { h, label: "\u786E\u8BA4\u65B0\u4E3B\u53E3\u4EE4" },
+            h(SecretField, {
+              h,
+              autoComplete: "new-password",
+              ariaLabel: "\u786E\u8BA4\u65B0\u4E3B\u53E3\u4EE4",
+              value: pass2S[0],
+              show: show2S[0],
+              onChange: pass2S[1],
+              onToggle: function() {
+                show2S[1](!show2S[0]);
+              }
+            })
+          ),
+          h(
+            C.Field,
+            { h, label: "\u786E\u8BA4\u77ED\u8BED", hint: "\u624B\u8F93\u300C" + PHRASE + "\u300D\u4EE5\u786E\u8BA4\u4F60\u7406\u89E3\u540E\u679C" },
+            h("input", {
+              className: "wbv-input",
+              type: "text",
+              autoComplete: "off",
+              "aria-label": "\u786E\u8BA4\u77ED\u8BED",
+              placeholder: PHRASE,
+              value: phraseS[0],
+              onChange: function(e) {
+                phraseS[1](e.target.value);
+              }
+            })
+          )
+        ),
+        h(C.Notice, { h, kind: "error", text: msgS[0] }),
+        h(
+          "div",
+          { className: "wbv-modal-foot" },
+          h("span", { className: "wbv-grow wbv-muted" }, "\u6309\u94AE\u8981\u7B49\u4E09\u4E2A\u8F93\u5165\u6846\u90FD\u586B\u5BF9\u624D\u4F1A\u53D8\u53EF\u7528\u3002"),
+          h(C.Btn, { h, disabled: busyS[0], onClick: close }, "\u53D6\u6D88"),
+          h(
+            C.Btn,
+            { h, kind: "danger", disabled: !ready, onClick: submit },
+            iconLabel(h, GLYPHS2["shield-off"], busyS[0] ? "\u91CD\u5EFA\u4E2D\u2026" : "\u6E05\u7A7A\u5E76\u91CD\u5EFA")
+          )
+        )
+      );
+      return h("div", { className: "wbv-reset" }, hint, dialog);
+    };
+  }
+});
+
 // packages/addons/vault/client/views/status.cjs
 var require_status = __commonJS({
   "packages/addons/vault/client/views/status.cjs"(exports2, module2) {
@@ -2609,6 +2799,7 @@ var require_status = __commonJS({
     var P = require_page();
     var iconLabel = require_icon_label();
     var SecretField = require_secret_field();
+    var ResetGuide = require_reset_guide();
     var Lock2 = GLYPHS2["lock"];
     var Unlock = GLYPHS2["lock-open"];
     var ShieldPlus2 = GLYPHS2["shield-plus"];
@@ -2811,7 +3002,8 @@ var require_status = __commonJS({
               )
             )
           ),
-          h(C.Notice, { h, kind: "error", text: msg[0] })
+          h(C.Notice, { h, kind: "error", text: msg[0] }),
+          h(ResetGuide, { h, C, api, React, onDone: refresh })
         );
       }
       return h(
@@ -4890,7 +5082,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.20",
+    version: "0.7.21",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

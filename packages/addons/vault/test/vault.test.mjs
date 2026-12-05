@@ -827,3 +827,60 @@ test("数据页已下线：只保留表声明，不再注册 dataTables/dataQuer
   assert.ok(!pkg.wb.addon.views.includes("data"), "视图清单不再有数据页");
 });
 
+
+test("重建保险箱：agent 被拒、短语不对不动数据、成功清空并可换新口令解锁", () => {
+  const { db, run } = makeVault();
+  run("vault.setup", { passphrase: PASS });
+  run("vault.secretCreate", { name: "邮箱密码", kinds: ["password"], secret: "p@ss-1" });
+  run("vault.secretCreate", { name: "备用手机号", kinds: ["phone"], secret: "13800000000" });
+  const setId = run("vault.setCreate", { name: "工作集合", secretIds: [] }).id;
+  const groupId = run("vault.groupCreate", { name: "工作" }).id;
+  const before = run("vault.status");
+
+  // 1) 来源门禁：agent 一律不许重建。
+  assert.throws(() => run("vault.reset", { confirm: "重置保险箱", passphrase: "brand-new-pass-1" }, "agent"), /不允许 agent/);
+
+  // 2) 确认短语不匹配：一个字节都不许动。
+  assert.throws(() => run("vault.reset", { confirm: "重置", passphrase: "brand-new-pass-1" }), /确认短语不正确/);
+  const unchanged = run("vault.status");
+  assert.equal(unchanged.secretCount, before.secretCount);
+  assert.equal(unchanged.groupCount, before.groupCount);
+  assert.equal(unchanged.passphraseHint, before.passphraseHint);
+
+  // 3) 新口令太短也要拦下。
+  assert.throws(() => run("vault.reset", { confirm: "重置保险箱", passphrase: "short" }), /至少 12 个字符/);
+
+  // 4) 正常重建：旧内容软删、计数归零、header 仍是同一行但换了包裹。
+  const headBefore = headerGet(db);
+  const out = run("vault.reset", { confirm: "重置保险箱", passphrase: "brand-new-pass-1" });
+  assert.equal(out.ok, true);
+  assert.ok(out.cleared >= 4, "至少要软删凭据/类型/集合/分组四行");
+  assert.equal(out.passphraseRev, Number(headBefore.passphrase_rev || 1) + 1);
+
+  const after = run("vault.status");
+  assert.equal(after.initialized, true, "重建后仍是已初始化的空保险箱，而不是未初始化");
+  assert.equal(after.locked, false, "重建后直接处于解锁态，不必再输一次新口令");
+  assert.equal(after.secretCount, 0);
+  assert.equal(after.groupCount, 0);
+  assert.notEqual(after.passphraseHint, before.passphraseHint, "指纹必须换新，否则看不出主口令变了");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_header").get().n, 1, "header 只换内容不新增行");
+  assert.equal(run("vault.setList", {}).items.length, 0);
+  assert.equal(run("vault.groupList", {}).items.length, 0);
+  assert.equal(run("vault.secretList", {}).items.length, 0);
+  assert.equal(run("vault.bindingsOf", { subjectType: "site", subjectId: "site_1" }).items.length, 0);
+
+  // 软删而不是物理删：行还在，deleted_at 有值（同步靠墓碑把删除推上去）。
+  const tomb = db.prepare("SELECT COUNT(*) AS n FROM vault_secret WHERE deleted_at IS NOT NULL").get();
+  assert.equal(tomb.n, 2);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_secret").get().n, 2);
+
+  // 5) 旧口令再也解不开，新口令可以；重建后可继续正常新建。
+  run("vault.lock", {});
+  assert.throws(() => run("vault.unlock", { passphrase: PASS }), /口令错误/);
+  assert.equal(run("vault.unlock", { passphrase: "brand-new-pass-1" }).ok, true);
+  const newSet = run("vault.setCreate", { name: "重建后的集合", secretIds: [] }).id;
+  const created = run("vault.secretCreate", { name: "新凭据", kinds: ["token"], secret: "tk-1", setId: newSet });
+  assert.ok(created.id.startsWith("sec_"));
+  assert.equal(run("vault.status").secretCount, 1);
+  assert.ok(groupId && setId, "旧集合与分组已软删，但变量仍有值，仅用于引用");
+});

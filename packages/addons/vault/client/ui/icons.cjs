@@ -16,6 +16,7 @@ var set = icons.create("wbv", {
   "refresh-cw": require("lucide-react/icons/refresh-cw").default,
   "shield": require("lucide-react/icons/shield").default,
   "shield-check": require("lucide-react/icons/shield-check").default,
+  "shield-off": require("lucide-react/icons/shield-off").default,
   "shield-plus": require("lucide-react/icons/shield-plus").default,
   "sliders-horizontal": require("lucide-react/icons/sliders-horizontal").default,
   "trash-2": require("lucide-react/icons/trash-2").default,

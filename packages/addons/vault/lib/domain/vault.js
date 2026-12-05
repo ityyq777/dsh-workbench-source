@@ -24,6 +24,7 @@ import {
   newId,
   now,
   secretRow,
+  tombstoneVaultRows,
   touchUsage,
   tx,
   usageMap,
@@ -31,7 +32,7 @@ import {
 import { createSets } from "./sets.js";
 import { migrateV7 } from "../db/db.js";
 import { migrateAccountsToV5, migrateToV3, migrateToV6 } from "./migrate.js";
-import { assertKinds, assertMeta, assertSecretName } from "./secret-input.js";
+import { RESET_PHRASE, assertKinds, assertMeta, assertSecretName } from "./secret-input.js";
 import { attachKinds, kindsMap, kindsOf, replaceKinds } from "./kinds.js";
 
 const SYNC_NOTE =
@@ -435,6 +436,58 @@ export function createVault({ db, log = () => {} }) {
   }
 
   /**
+   * 忘记主口令时的重建：不碰已存密文的可解性，而是换一把新钥匙 + 把旧内容软删。
+   *
+   * 为什么不是「删掉 vault_header 回到未初始化」：宿主同步是状态对账，本机没有的行会被
+   * 当成云端新增拉回来；vault_header 的同步策略是 row/lww（单行幂等），没有墓碑语义，
+   * 删了它下一轮同步就会把旧口令包裹原样写回来——用户会看到「清了又变回旧锁」。
+   * 所以这里重写同一行（新 salt、新包裹、passphrase_rev 加一），旧密文全部软删，
+   * 云端看到的是「头表更新 + 一堆墓碑」，最终态是空保险箱 + 新主口令。
+   * 其它设备下次解锁会因 passphrase_rev 变大而收到「主口令已在其它设备修改」。
+   */
+  function reset(args = {}) {
+    if (!initialized()) throw new Error("保险箱还没有初始化，直接设置主口令即可");
+    if (String(args.confirm || "").trim() !== RESET_PHRASE) {
+      throw new Error("确认短语不正确：请在输入框里手输「" + RESET_PHRASE + "」");
+    }
+    const passphrase = assertPassphrase(args.passphrase);
+    const head = headerGet(db);
+    const salt = randomBytes(16);
+    const dek = randomBytes(32);
+    const kek = deriveKey(passphrase, salt.toString("base64"), KDF_DEFAULT);
+    const wrapped = seal(kek, dek, "vault:dek");
+    const ts = now();
+    const passphraseRev = Number(head.passphrase_rev || 1) + 1;
+    let cleared = 0;
+    tx(db, () => {
+      cleared = tombstoneVaultRows(db, ts);
+      headerSet(db, {
+        schema_version: SCHEMA_VERSION,
+        salt: salt.toString("base64"),
+        kdf: JSON.stringify(KDF_DEFAULT),
+        wrapped_dek: wrapped,
+        passphrase_fp: passphraseFingerprint(kek),
+        passphrase_rev: passphraseRev,
+      });
+      deviceSet(db, { last_unlock_at: ts, passphrase_rev_seen: passphraseRev });
+    });
+    // 内存态跟着换新：重建后立刻处于「已解锁的空保险箱」，不必再输一次新口令。
+    state.dek = dek;
+    state.lastActivity = ts;
+    state.failures = 0;
+    state.lockUntil = 0;
+    log("保险箱已重建：清掉 " + cleared + " 行旧内容，主口令 rev " + passphraseRev);
+    return {
+      ok: true,
+      cleared,
+      passphraseRev,
+      passphraseHint: passphraseFingerprint(kek),
+      cloudSync: true,
+      syncNote: SYNC_NOTE,
+    };
+  }
+
+  /**
    * 供受绑定约束的 plugin 写接口使用：按 (groupId, name) 幂等写入一条凭据。
    * 绑定/授权校验在 action 层完成，这里只负责加密落库。
    */
@@ -522,6 +575,7 @@ export function createVault({ db, log = () => {} }) {
     reveal,
     lease,
     changePassphrase,
+    reset,
     exportData,
     importData,
     initialized,

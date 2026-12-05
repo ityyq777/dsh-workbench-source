@@ -2,7 +2,7 @@
  * 保险箱 action 契约：所有写操作按 origin 门禁，agent 永远拿不到明文。
  * 分组与关联对 plugin 开放，业务模块用自身标识注册，不需要依赖 sites。
  */
-import { KINDS } from "./secret-input.js";
+import { KINDS, RESET_PHRASE } from "./secret-input.js";
 import { registerSetActions } from "./actions-sets.js";
 
 function only(ctx, allowed, action) {
@@ -93,6 +93,30 @@ export function registerVaultActions(api, vault, groups) {
     execute: (args, ctx) => {
       only(ctx, ["ui"], "vault.changePassphrase");
       return vault.changePassphrase(args);
+    },
+  });
+
+  api.action("vault.reset", {
+    origins: ["ui"],
+    // 破坏性、不可撤销：只能从界面发起，agent / plugin 一律拒绝。
+    // 服务端自己比对确认短语，不依赖前端弹窗的「二次确认」。
+    description:
+      "破坏性、不可撤销：忘记主口令时重建保险箱——把全部凭据、凭据集合、分组与绑定软删，" +
+      "并用新主口令重写密钥包裹（passphrase_rev 加一，其它设备下次解锁会提示主口令已更换）。" +
+      "必须手输确认短语 confirm=\"" + RESET_PHRASE + "\" 才会执行。主口令本身永不落库、永不上云。",
+    input: {
+      type: "object",
+      properties: {
+        confirm: { type: "string", description: "用户手输的确认短语，必须等于「" + RESET_PHRASE + "」" },
+        passphrase: { type: "string", description: "新的主口令，至少 12 个字符；请在所有设备上使用同一个" },
+      },
+      required: ["confirm", "passphrase"],
+      additionalProperties: false,
+    },
+    examples: [{ confirm: RESET_PHRASE, passphrase: "correct horse battery staple" }],
+    execute: (args, ctx) => {
+      only(ctx, ["ui"], "vault.reset");
+      return vault.reset(args);
     },
   });
 

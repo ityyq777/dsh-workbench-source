@@ -285,3 +285,47 @@ test("初始化页：两次不一致回门不提交", async () => {
   assert.equal(api.calls.filter((c) => c.action === "vault.setup").length, 0, "不一致不发请求");
   assert.match(texts(view.paint()), /两次输入不一致/);
 });
+
+test("忘记主口令：锁定页入口 → 短语不对按钮不可用 → 填对才提交 vault.reset", async () => {
+  const api = makeApi({ locked: true });
+  const view = mount(api);
+  let tree = await settle(view);
+  assert.match(texts(tree), /忘记主口令/);
+
+  // 入口只存在于锁定态：点开前页面上没有任何口令输入框之外的重建字段。
+  assert.equal(inputByLabel(tree, "确认短语"), null);
+  buttonByText(tree, "忘记主口令？").props.onClick();
+  tree = view.paint();
+  assert.match(texts(tree), /重建保险箱/);
+  assert.match(texts(tree), /不可撤销/);
+  assert.ok(inputByLabel(tree, "确认短语"), "点开入口后才出现确认短语输入框");
+  assert.ok(inputByLabel(tree, "新主口令") && inputByLabel(tree, "确认新主口令"), "两个新口令框都要有");
+
+  // 三个输入框都填对之前按钮一直是禁用态。
+  let go = buttonByText(tree, "清空并重建");
+  assert.equal(go.props.disabled, true);
+
+  inputByLabel(tree, "新主口令").props.onChange({ target: { value: "brand-new-pass-1" } });
+  tree = view.paint();
+  inputByLabel(tree, "确认新主口令").props.onChange({ target: { value: "brand-new-pass-1" } });
+  tree = view.paint();
+  inputByLabel(tree, "确认短语").props.onChange({ target: { value: "重置" } });
+  tree = view.paint();
+  go = buttonByText(tree, "清空并重建");
+  assert.equal(go.props.disabled, true, "短语不对时不能提交");
+
+  inputByLabel(tree, "确认短语").props.onChange({ target: { value: "重置保险箱" } });
+  tree = view.paint();
+  go = buttonByText(tree, "清空并重建");
+  assert.equal(go.props.disabled, false);
+
+  go.props.onClick();
+  await flush();
+  tree = view.paint();
+  const resetCall = api.calls.filter((c) => c.action === "vault.reset");
+  assert.equal(resetCall.length, 1);
+  assert.equal(resetCall[0].args.confirm, "重置保险箱");
+  assert.equal(resetCall[0].args.passphrase, "brand-new-pass-1");
+  // 成功后弹层关闭，回到页面（vault.status 会再刷一次）。
+  assert.equal(inputByLabel(tree, "确认短语"), null);
+});

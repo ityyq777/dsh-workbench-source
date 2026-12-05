@@ -347,6 +347,38 @@ export function deviceSet(db, patch = {}) {
   return next;
 }
 
+/**
+ * 重建保险箱时要清掉的表清单：只列「凭据内容与归属」，一处写死。
+ *
+ * 为什么不是 DELETE：宿主同步是「状态对账」——本机没有的行会被当成「云端新增」拉回来，
+ * vault_header 的同步策略更是 row/lww（幂等单行，根本没有墓碑语义）。所以清库必须写成
+ * 软删（deleted_at + 更新的 updated_at），同步才会把删除推上去而不是把旧行拉回来。
+ * 头表与 vault_subject_type 不在清单里：前者靠换新主口令重写同一行，后者是各插件注册的
+ * 类型目录，不属于用户数据，且没有 deleted_at 列。
+ */
+export const VAULT_RESET_TABLES = [
+  "vault_secret",
+  "vault_secret_kind",
+  "vault_group",
+  "vault_set",
+  "vault_group_set",
+  "vault_set_secret",
+  "vault_binding",
+];
+
+/** 软删所有凭据内容，返回被标记的行数；vault_secret_usage 只留本机，直接清行。 */
+export function tombstoneVaultRows(db, ts = now()) {
+  let cleared = 0;
+  for (const table of VAULT_RESET_TABLES) {
+    const info = db
+      .prepare("UPDATE " + table + " SET deleted_at = ?, updated_at = ? WHERE deleted_at IS NULL")
+      .run(ts, ts);
+    cleared += Number(info && info.changes ? info.changes : 0);
+  }
+  db.prepare("DELETE FROM vault_secret_usage").run();
+  return cleared;
+}
+
 export function touchUsage(db, secretId) {
   db.prepare(
     "INSERT INTO vault_secret_usage(secret_id, last_used_at) VALUES(?, ?) " +
