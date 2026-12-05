@@ -805,7 +805,7 @@ var require_locale2 = __commonJS({
         sync_current_table: "\u5F53\u524D\u8868",
         sync_mode_tree: "\u6574\u8868",
         sync_mode_row: "\u9010\u884C",
-        sync_delta_hint: "\u5DE6\u4FA7\u672C\u673A\u63A8\u9001\u3001\u53F3\u4FA7\u4E91\u7AEF\u5E94\u7528\uFF1B\u6BCF\u683C\u4F9D\u6B21\u662F\u65B0\u589E\u3001\u4FEE\u6539\u3001\u5220\u9664\uFF0C\u989C\u8272\u5BF9\u5E94\u7C7B\u578B",
+        sync_delta_hint: "\u4E24\u5217\u90FD\u662F\u672C\u8F6E\u771F\u6B63\u5199\u4E0B\u53BB\u7684\u53D8\u66F4\uFF1A\u672C\u673A\u53D8\u66F4\u843D\u5728\u672C\u673A\u5E93\uFF0C\u4E91\u7AEF\u53D8\u66F4\u4EA4\u7ED9\u4E91\u7AEF\uFF1B\u6BCF\u683C\u4F9D\u6B21\u662F\u65B0\u589E\u3001\u4FEE\u6539\u3001\u5220\u9664",
         sync_delta_summary: "\u672C\u8F6E\u6C47\u603B",
         sync_added: "\u65B0\u589E",
         sync_updated: "\u4FEE\u6539",
@@ -818,15 +818,25 @@ var require_locale2 = __commonJS({
         sync_row_collapse: "\u6536\u8D77",
         sync_other_tables: "\u5176\u4F59 {n} \u5F20\u8868\u672C\u8F6E\u65E0\u53D8\u66F4",
         sync_quiet_meta: "\u5DF2\u6838\u5BF9\uFF0C\u65E0\u65B0\u589E\u3001\u65E0\u51B2\u7A81",
-        // 逐表对账表：列名与三类数字的读法，颜色由样式按 ins/upd/del 区分。
+        // 逐表对账表：两列按「变更落在哪一侧」命名，颜色由样式按 ins/upd/del 区分。
+        // 引擎的 local/remote 是统计口径侧：remote 是拉到本机的行，local 是要推进云端的行，
+        // 所以「本机变更」取 remote、「云端变更」取 local，两侧的增删判定方向正好相反。
         sync_col_table: "\u8868",
-        sync_col_local: "\u672C\u673A\u63A8\u9001",
-        sync_col_remote: "\u4E91\u7AEF\u5E94\u7528",
+        sync_col_device: "\u672C\u673A\u53D8\u66F4",
+        sync_col_cloud: "\u4E91\u7AEF\u53D8\u66F4",
         sync_col_state: "\u72B6\u6001",
         sync_col_legend: "\u589E / \u6539 / \u5220",
         sync_ins_hint: "\u65B0\u589E",
         sync_upd_hint: "\u4FEE\u6539",
         sync_del_hint: "\u5220\u9664",
+        sync_col_device_hint: "\u672C\u673A\u53D8\u66F4\uFF1A\u65B0\u589E\uFF1D\u4E91\u7AEF\u6709\u3001\u672C\u673A\u6CA1\u6709\uFF1B\u66F4\u65B0\uFF1D\u4E91\u7AEF\u7248\u672C\u66F4\u65B0\uFF0C\u8986\u76D6\u672C\u673A\uFF1B\u5220\u9664\uFF1D\u4E91\u7AEF\u66F4\u665A\u4E14\u5DF2\u6807\u8BB0\u5220\u9664",
+        sync_col_cloud_hint: "\u4E91\u7AEF\u53D8\u66F4\uFF1A\u65B0\u589E\uFF1D\u672C\u673A\u6709\u3001\u4E91\u7AEF\u6CA1\u6709\uFF1B\u66F4\u65B0\uFF1D\u672C\u673A\u7248\u672C\u66F4\u65B0\uFF0C\u8986\u76D6\u4E91\u7AEF\uFF1B\u5220\u9664\uFF1D\u672C\u673A\u66F4\u665A\u4E14\u5DF2\u6807\u8BB0\u5220\u9664",
+        sync_device_ins_hint: "\u65B0\u589E\uFF1A\u4E91\u7AEF\u6709\u3001\u672C\u673A\u6CA1\u6709",
+        sync_device_upd_hint: "\u66F4\u65B0\uFF1A\u4E91\u7AEF\u7248\u672C\u66F4\u65B0\uFF0C\u8986\u76D6\u672C\u673A",
+        sync_device_del_hint: "\u5220\u9664\uFF1A\u4E91\u7AEF\u66F4\u665A\u4E14\u5DF2\u6807\u8BB0\u5220\u9664",
+        sync_cloud_ins_hint: "\u65B0\u589E\uFF1A\u672C\u673A\u6709\u3001\u4E91\u7AEF\u6CA1\u6709",
+        sync_cloud_upd_hint: "\u66F4\u65B0\uFF1A\u672C\u673A\u7248\u672C\u66F4\u65B0\uFF0C\u8986\u76D6\u4E91\u7AEF",
+        sync_cloud_del_hint: "\u5220\u9664\uFF1A\u672C\u673A\u66F4\u665A\u4E14\u5DF2\u6807\u8BB0\u5220\u9664",
         // 当前设备信息卡：先说清本机是谁，再说云端身份与同步结果。
         device_current: "\u5F53\u524D\u8BBE\u5907",
         device_local_hint: "\u672C\u673A\u4FE1\u606F\uFF0C\u4E0D\u8054\u7F51\u63A2\u6D4B",
@@ -1342,7 +1352,7 @@ var require_locale2 = __commonJS({
         sync_current_table: "Current table",
         sync_mode_tree: "tree",
         sync_mode_row: "row",
-        sync_delta_hint: "Left: pushed locally \xB7 right: applied to cloud; each group is inserted, updated, deleted",
+        sync_delta_hint: "Both columns are changes actually written this round: device changes land in the local database, cloud changes go to the cloud; each group is inserted, updated, deleted",
         sync_delta_summary: "This round",
         sync_added: "inserted",
         sync_updated: "updated",
@@ -1355,14 +1365,23 @@ var require_locale2 = __commonJS({
         sync_row_collapse: "Hide",
         sync_other_tables: "{n} other table(s) unchanged this pass",
         sync_quiet_meta: "Checked; no new rows, no conflicts",
+        // 两列按变更落点命名；引擎的 remote 是拉到本机的行，local 是要推进云端的行。
         sync_col_table: "Table",
-        sync_col_local: "Local push",
-        sync_col_remote: "Cloud applied",
+        sync_col_device: "Device changes",
+        sync_col_cloud: "Cloud changes",
         sync_col_state: "State",
         sync_col_legend: "ins / upd / del",
         sync_ins_hint: "Inserted",
         sync_upd_hint: "Updated",
         sync_del_hint: "Deleted",
+        sync_col_device_hint: "Device changes: inserted = cloud has it, device does not; updated = cloud version is newer and overwrites the device; deleted = cloud is newer and tombstoned",
+        sync_col_cloud_hint: "Cloud changes: inserted = device has it, cloud does not; updated = device version is newer and overwrites the cloud; deleted = device is newer and tombstoned",
+        sync_device_ins_hint: "Inserted: cloud has it, device does not",
+        sync_device_upd_hint: "Updated: cloud version is newer and overwrites the device",
+        sync_device_del_hint: "Deleted: cloud is newer and tombstoned",
+        sync_cloud_ins_hint: "Inserted: device has it, cloud does not",
+        sync_cloud_upd_hint: "Updated: device version is newer and overwrites the cloud",
+        sync_cloud_del_hint: "Deleted: device is newer and tombstoned",
         device_current: "Current device",
         device_local_hint: "Read locally; no cloud probe",
         device_refresh: "Refresh",
@@ -3416,6 +3435,7 @@ var require_styles3 = __commonJS({
       ".wb-sync-delta-sum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;opacity:.9}",
       ".wb-sync-delta-sum b{font-weight:600}",
       ".wb-sync-delta-hint{font-size:11px;opacity:.6}",
+      ".wb-sync-delta-note{margin:4px 0 10px;font-size:11px;opacity:.65}",
       ".wb-sync-delta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}",
       ".wb-sync-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 18px;padding-top:10px;border-top:1px solid var(--wb-line)}",
       ".wb-sync-metric{display:flex;flex-direction:column;gap:2px;min-width:0}",
@@ -14579,22 +14599,23 @@ var require_sync_panel = __commonJS({
       if (delta && mode === "tree") title = t("sync_tree_delta") + (title ? "\n" + title : "");
       return jsx2.jsx("span", { className: "wb-sync-delta", title, children: text });
     }
-    function numChip(jsx2, t, kind, value) {
+    function numChip(jsx2, t, kind, value, side) {
       var n = value === null || value === void 0 ? null : Number(value) || 0;
+      var rule = t(side ? "sync_" + side + "_" + kind + "_hint" : "sync_" + kind + "_hint");
       return jsx2.jsx("span", {
         className: "wb-sync-num " + kind + (n ? "" : " zero"),
-        title: t("sync_" + kind + "_hint") + " " + (n === null ? "\u2014" : n),
+        title: rule + " " + (n === null ? "\u2014" : n),
         children: n === null ? "\u2014" : String(n)
       });
     }
-    function deltaChips(jsx2, t, delta, mode) {
+    function deltaChips(jsx2, t, delta, mode, side) {
       if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "\u2014" });
       var title = t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted;
       if (mode === "tree") title = t("sync_tree_delta") + "\n" + title;
       return jsx2.jsxs("span", { className: "wb-sync-nums", title, children: [
-        numChip(jsx2, t, "ins", delta.inserted),
-        numChip(jsx2, t, "upd", delta.updated),
-        numChip(jsx2, t, "del", delta.deleted)
+        numChip(jsx2, t, "ins", delta.inserted, side),
+        numChip(jsx2, t, "upd", delta.updated, side),
+        numChip(jsx2, t, "del", delta.deleted, side)
       ] });
     }
     function deltaTotals(pg) {
@@ -14795,8 +14816,8 @@ var require_sync_panel = __commonJS({
           return jsx2.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
             jsx2.jsxs("div", { className: "wb-sync-tcells", children: [
               jsx2.jsx("span", { className: "wb-sync-tname", children: row.name }),
-              deltaChips(jsx2, t, entry ? entry.local : null, entry ? entry.mode : null),
-              deltaChips(jsx2, t, entry ? entry.remote : null, entry ? entry.mode : null),
+              deltaChips(jsx2, t, entry ? entry.remote : null, entry ? entry.mode : null, "device"),
+              deltaChips(jsx2, t, entry ? entry.local : null, entry ? entry.mode : null, "cloud"),
               jsx2.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
               row.conflicts.length ? jsx2.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) }) : jsx2.jsx("span", { className: "wb-sync-badge none", children: "" }),
               details ? jsx2.jsx("button", {
@@ -14828,21 +14849,25 @@ var require_sync_panel = __commonJS({
           pg ? jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }) : null,
           pg && pg.current ? jsx2.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "\uFF1A" + pg.current }) : null,
           props.msg ? jsx2.jsx("div", { className: "wb-msg wb-sync-msg", children: props.msg }) : null,
-          // 汇总：本机推送与云端应用各一组彩色数字，与下表两列的胶囊一一对应。
+          // 汇总：本机变更与云端变更各一组彩色数字，与下表两列的胶囊一一对应。
+          // 与逐表行同一套映射：本机变更 = 引擎 remote（落到本机），云端变更 = 引擎 local（进云端）。
           jsx2.jsx("div", {
             className: "wb-sync-deltas",
             children: jsx2.jsxs("div", { className: "wb-sync-delta-sum", title: t("sync_delta_hint"), children: [
               jsx2.jsx("b", { children: t("sync_delta_summary") }),
               totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
-                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_local") }),
-                deltaChips(jsx2, t, totals.local, null)
+                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_device") }),
+                deltaChips(jsx2, t, totals.remote, null, "device")
               ] }) : null,
               totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
-                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_remote") }),
-                deltaChips(jsx2, t, totals.remote, null)
+                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_cloud") }),
+                deltaChips(jsx2, t, totals.local, null, "cloud")
               ] }) : jsx2.jsx("span", { children: "\u2014" })
             ] })
           }),
+          // 口径写成可见的一行：两列按「变更落在哪一侧」读，逐项条件挂在列头的 title 上。
+          // 只在有进度时显示，空态不必解释一张不存在的表。
+          pg ? jsx2.jsx("div", { className: "wb-hint wb-sync-delta-note", children: t("sync_delta_hint") }) : null,
           jsx2.jsxs("div", { className: "wb-sync-metrics", children: [
             metric(t("sync_last"), ss && ss.last_sync_at ? new Date(ss.last_sync_at).toLocaleString() : t("sync_never")),
             metric(t("sync_conflicts"), String(conflictCount), conflictCount ? "bad" : ""),
@@ -14857,12 +14882,12 @@ var require_sync_panel = __commonJS({
             jsx2.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
             jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: props.onPrune, children: t("conflict_prune") })
           ] }) : null,
-          // 表头固定列：表 / 本机推送三连 / 云端应用三连 / 状态 / 冲突 / 详情。
+          // 表头固定列：表 / 本机变更三连 / 云端变更三连 / 状态 / 冲突 / 详情。
           busyRows.length ? jsx2.jsxs("div", { className: "wb-sync-rows", children: [
             jsx2.jsxs("div", { className: "wb-sync-thead", children: [
               jsx2.jsx("span", { children: t("sync_col_table") }),
-              jsx2.jsxs("span", { children: [t("sync_col_local"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
-              jsx2.jsxs("span", { children: [t("sync_col_remote"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+              jsx2.jsxs("span", { title: t("sync_col_device_hint"), children: [t("sync_col_device"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+              jsx2.jsxs("span", { title: t("sync_col_cloud_hint"), children: [t("sync_col_cloud"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
               jsx2.jsx("span", { children: t("sync_col_state") }),
               jsx2.jsx("span", { children: t("sync_conflicts") }),
               jsx2.jsx("span", {})

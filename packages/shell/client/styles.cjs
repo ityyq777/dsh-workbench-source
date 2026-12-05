@@ -500,6 +500,7 @@ var CSS = [
   ".wb-sync-delta-sum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;opacity:.9}",
   ".wb-sync-delta-sum b{font-weight:600}",
   ".wb-sync-delta-hint{font-size:11px;opacity:.6}",
+  ".wb-sync-delta-note{margin:4px 0 10px;font-size:11px;opacity:.65}",
   ".wb-sync-delta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}",
   ".wb-sync-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 18px;padding-top:10px;border-top:1px solid var(--wb-line)}",
   ".wb-sync-metric{display:flex;flex-direction:column;gap:2px;min-width:0}",

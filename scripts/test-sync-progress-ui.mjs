@@ -92,8 +92,21 @@ const en = load("en");
   // 0.27.1 起改成表格 + 分色数字：三类数字各一粒胶囊，表头列固定，不再用箭头和斜杠。
   assert.match(panelSrc, /wb-sync-num/, "逐表数字应走分色胶囊");
   assert.match(panelSrc, /wb-sync-thead/, "逐表对账应有固定表头");
-  assert.ok(!/↑/.test(panelSrc), "逐表行不应再用上箭头表示本机推送");
-  assert.ok(!/↓/.test(panelSrc), "逐表行不应再用下箭头表示云端应用");
+  assert.ok(!/↑/.test(panelSrc), "逐表行不应再用上箭头表示本机侧变更");
+  assert.ok(!/↓/.test(panelSrc), "逐表行不应再用下箭头表示云端侧变更");
+  // 列名按「变更落在哪一侧」：本机变更取引擎 remote（拉到本机），云端变更取 local（推进云端），
+  // 两侧方向相反，写反了会把「云端新增」显示成本机新增。
+  assert.match(panelSrc, /entry\.remote : null, entry \? entry\.mode : null, "device"/, "本机变更列应读 remote 并标 device 口径");
+  assert.match(panelSrc, /entry\.local : null, entry \? entry\.mode : null, "cloud"/, "云端变更列应读 local 并标 cloud 口径");
+  for (const pack of [zh.locale.zh, zh.locale.en]) {
+    for (const key of ["sync_col_device", "sync_col_cloud", "sync_col_device_hint", "sync_col_cloud_hint",
+      "sync_device_ins_hint", "sync_device_upd_hint", "sync_device_del_hint",
+      "sync_cloud_ins_hint", "sync_cloud_upd_hint", "sync_cloud_del_hint"]) {
+      assert.ok(pack[key], "缺少文案 " + key);
+    }
+  }
+  assert.match(zh.locale.zh.sync_col_device_hint, /云端有、本机没有/, "本机新增应说清方向");
+  assert.match(zh.locale.zh.sync_col_cloud_hint, /本机有、云端没有/, "云端新增应说清方向");
 }
 
 console.log("SYNC PROGRESS UI TEST PASS：逐表增改删、失败表「—」、树表口径、汇总求和、中英文案、构建接线");

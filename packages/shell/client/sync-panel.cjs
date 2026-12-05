@@ -39,24 +39,27 @@ function deltaCell(jsx, t, delta, mode) {
 /**
  * 增/改/删按类型拆开上色：每个数字单独一粒胶囊，蓝绿=新增、琥珀=修改、红=删除，
  * 表里三列固定顺序，扫一眼就知道哪类动作产生了多少行。0 与「没数」都弱化。
+ * side 决定口径说明：「device」是落到本机的变更，「cloud」是推到云端的变更，
+ * 两侧「新增」的判定方向相反，不能共用一句提示。
  */
-function numChip(jsx, t, kind, value) {
+function numChip(jsx, t, kind, value, side) {
   var n = value === null || value === undefined ? null : Number(value) || 0;
+  var rule = t(side ? "sync_" + side + "_" + kind + "_hint" : "sync_" + kind + "_hint");
   return jsx.jsx("span", {
     className: "wb-sync-num " + kind + (n ? "" : " zero"),
-    title: t("sync_" + kind + "_hint") + " " + (n === null ? "—" : n),
+    title: rule + " " + (n === null ? "—" : n),
     children: n === null ? "—" : String(n),
   });
 }
 
-function deltaChips(jsx, t, delta, mode) {
+function deltaChips(jsx, t, delta, mode, side) {
   if (!delta) return jsx.jsx("span", { className: "wb-sync-nums empty", children: "—" });
   var title = t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted;
   if (mode === "tree") title = t("sync_tree_delta") + "\n" + title;
   return jsx.jsxs("span", { className: "wb-sync-nums", title: title, children: [
-    numChip(jsx, t, "ins", delta.inserted),
-    numChip(jsx, t, "upd", delta.updated),
-    numChip(jsx, t, "del", delta.deleted),
+    numChip(jsx, t, "ins", delta.inserted, side),
+    numChip(jsx, t, "upd", delta.updated, side),
+    numChip(jsx, t, "del", delta.deleted, side),
   ] });
 }
 
@@ -253,7 +256,11 @@ module.exports = function createSyncPanel(react, jsx) {
       setOpenRows(next);
     }
 
-    /** 一行 = 一张表：表名 / 本机推送三连 / 云端应用三连 / 状态 / 冲突 / 详情，列序与表头一致。 */
+    /**
+     * 一行 = 一张表：表名 / 本机变更三连 / 云端变更三连 / 状态 / 冲突 / 详情，列序与表头一致。
+     * 引擎的字段名是统计口径侧而不是变更落点：entry.local 是推送侧（行要进云端），
+     * entry.remote 是拉取侧（行要落到本机）。所以「本机变更」取 remote、「云端变更」取 local。
+     */
     function rowNode(row) {
       var entry = row.progress;
       var open = rowOpen(row);
@@ -266,8 +273,8 @@ module.exports = function createSyncPanel(react, jsx) {
       return jsx.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
         jsx.jsxs("div", { className: "wb-sync-tcells", children: [
           jsx.jsx("span", { className: "wb-sync-tname", children: row.name }),
-          deltaChips(jsx, t, entry ? entry.local : null, entry ? entry.mode : null),
-          deltaChips(jsx, t, entry ? entry.remote : null, entry ? entry.mode : null),
+          deltaChips(jsx, t, entry ? entry.remote : null, entry ? entry.mode : null, "device"),
+          deltaChips(jsx, t, entry ? entry.local : null, entry ? entry.mode : null, "cloud"),
           jsx.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
           row.conflicts.length
             ? jsx.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) })
@@ -303,20 +310,24 @@ module.exports = function createSyncPanel(react, jsx) {
       pg ? jsx.jsx("div", { className: "wb-sync-bar", children: jsx.jsx("span", { style: { width: pct + "%" } }) }) : null,
       pg && pg.current ? jsx.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "：" + pg.current }) : null,
       props.msg ? jsx.jsx("div", { className: "wb-msg wb-sync-msg", children: props.msg }) : null,
-      // 汇总：本机推送与云端应用各一组彩色数字，与下表两列的胶囊一一对应。
+      // 汇总：本机变更与云端变更各一组彩色数字，与下表两列的胶囊一一对应。
+      // 与逐表行同一套映射：本机变更 = 引擎 remote（落到本机），云端变更 = 引擎 local（进云端）。
       jsx.jsx("div", { className: "wb-sync-deltas", children:
         jsx.jsxs("div", { className: "wb-sync-delta-sum", title: t("sync_delta_hint"), children: [
           jsx.jsx("b", { children: t("sync_delta_summary") }),
           totals ? jsx.jsxs("span", { className: "wb-sync-sum-group", children: [
-            jsx.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_local") }),
-            deltaChips(jsx, t, totals.local, null),
+            jsx.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_device") }),
+            deltaChips(jsx, t, totals.remote, null, "device"),
           ] }) : null,
           totals ? jsx.jsxs("span", { className: "wb-sync-sum-group", children: [
-            jsx.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_remote") }),
-            deltaChips(jsx, t, totals.remote, null),
+            jsx.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_cloud") }),
+            deltaChips(jsx, t, totals.local, null, "cloud"),
           ] }) : jsx.jsx("span", { children: "—" }),
         ] }),
       }),
+      // 口径写成可见的一行：两列按「变更落在哪一侧」读，逐项条件挂在列头的 title 上。
+      // 只在有进度时显示，空态不必解释一张不存在的表。
+      pg ? jsx.jsx("div", { className: "wb-hint wb-sync-delta-note", children: t("sync_delta_hint") }) : null,
       jsx.jsxs("div", { className: "wb-sync-metrics", children: [
         metric(t("sync_last"), ss && ss.last_sync_at ? new Date(ss.last_sync_at).toLocaleString() : t("sync_never")),
         metric(t("sync_conflicts"), String(conflictCount), conflictCount ? "bad" : ""),
@@ -329,12 +340,12 @@ module.exports = function createSyncPanel(react, jsx) {
         jsx.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
         jsx.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: props.onPrune, children: t("conflict_prune") }),
       ] }) : null,
-      // 表头固定列：表 / 本机推送三连 / 云端应用三连 / 状态 / 冲突 / 详情。
+      // 表头固定列：表 / 本机变更三连 / 云端变更三连 / 状态 / 冲突 / 详情。
       busyRows.length ? jsx.jsxs("div", { className: "wb-sync-rows", children: [
         jsx.jsxs("div", { className: "wb-sync-thead", children: [
           jsx.jsx("span", { children: t("sync_col_table") }),
-          jsx.jsxs("span", { children: [t("sync_col_local"), jsx.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
-          jsx.jsxs("span", { children: [t("sync_col_remote"), jsx.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+          jsx.jsxs("span", { title: t("sync_col_device_hint"), children: [t("sync_col_device"), jsx.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+          jsx.jsxs("span", { title: t("sync_col_cloud_hint"), children: [t("sync_col_cloud"), jsx.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
           jsx.jsx("span", { children: t("sync_col_state") }),
           jsx.jsx("span", { children: t("sync_conflicts") }),
           jsx.jsx("span", {}),

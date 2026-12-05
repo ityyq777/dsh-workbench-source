@@ -74,15 +74,21 @@ var LOCALE = {
     config_read_error: "无法读取配置", config_saved: "已保存", config_fallback: "读取备份偏好失败，本次使用默认值。",
     loading: "读取中…", reset_default: "恢复默认",
     sync_progress: "同步进度", sync_current_table: "当前表", sync_mode_tree: "整表", sync_mode_row: "逐行",
-    sync_delta_hint: "左侧本机推送、右侧云端应用；每格依次是新增、修改、删除，颜色对应类型",
+    sync_delta_hint: "两列都是本轮真正写下去的变更：本机变更落在本机库，云端变更交给云端；每格依次是新增、修改、删除",
     sync_delta_summary: "本轮汇总", sync_added: "新增", sync_updated: "修改", sync_deleted: "删除",
     sync_tree_delta: "整表同步：统计为相对同步前的差异行数，不是整表上传量",
     // 同步与冲突合并面板：一张卡按表回答「这轮同步了什么、哪张表有冲突」。
     sync_panel_title: "同步与冲突", sync_row_conflicts: "{n} 处冲突", sync_row_details: "详情", sync_row_collapse: "收起",
     sync_other_tables: "其余 {n} 张表本轮无变更", sync_quiet_meta: "已核对，无新增、无冲突",
-    // 逐表对账表：列名与三类数字的读法，颜色由样式按 ins/upd/del 区分。
-    sync_col_table: "表", sync_col_local: "本机推送", sync_col_remote: "云端应用", sync_col_state: "状态", sync_col_legend: "增 / 改 / 删",
+    // 逐表对账表：两列按「变更落在哪一侧」命名，颜色由样式按 ins/upd/del 区分。
+    // 引擎的 local/remote 是统计口径侧：remote 是拉到本机的行，local 是要推进云端的行，
+    // 所以「本机变更」取 remote、「云端变更」取 local，两侧的增删判定方向正好相反。
+    sync_col_table: "表", sync_col_device: "本机变更", sync_col_cloud: "云端变更", sync_col_state: "状态", sync_col_legend: "增 / 改 / 删",
     sync_ins_hint: "新增", sync_upd_hint: "修改", sync_del_hint: "删除",
+    sync_col_device_hint: "本机变更：新增＝云端有、本机没有；更新＝云端版本更新，覆盖本机；删除＝云端更晚且已标记删除",
+    sync_col_cloud_hint: "云端变更：新增＝本机有、云端没有；更新＝本机版本更新，覆盖云端；删除＝本机更晚且已标记删除",
+    sync_device_ins_hint: "新增：云端有、本机没有", sync_device_upd_hint: "更新：云端版本更新，覆盖本机", sync_device_del_hint: "删除：云端更晚且已标记删除",
+    sync_cloud_ins_hint: "新增：本机有、云端没有", sync_cloud_upd_hint: "更新：本机版本更新，覆盖云端", sync_cloud_del_hint: "删除：本机更晚且已标记删除",
     // 当前设备信息卡：先说清本机是谁，再说云端身份与同步结果。
     device_current: "当前设备", device_local_hint: "本机信息，不联网探测", device_refresh: "刷新",
     device_loading: "正在读取本机信息…", device_read_failed: "读取本机信息失败",
@@ -306,14 +312,19 @@ var LOCALE = {
     config_read_error: "Could not read configuration", config_saved: "Saved", config_fallback: "Could not read backup preferences. Using defaults for this visit.",
     loading: "Loading…", reset_default: "Reset to default",
     sync_progress: "Sync progress", sync_current_table: "Current table", sync_mode_tree: "tree", sync_mode_row: "row",
-    sync_delta_hint: "Left: pushed locally · right: applied to cloud; each group is inserted, updated, deleted",
+    sync_delta_hint: "Both columns are changes actually written this round: device changes land in the local database, cloud changes go to the cloud; each group is inserted, updated, deleted",
     sync_delta_summary: "This round", sync_added: "inserted", sync_updated: "updated", sync_deleted: "deleted",
     sync_tree_delta: "Tree table: counts are diff rows against the pre-sync state, not the full upload",
     // Merged sync + conflict panel: one card answers "what synced this pass" and "which table conflicts".
     sync_panel_title: "Sync & conflicts", sync_row_conflicts: "{n} conflict(s)", sync_row_details: "Details", sync_row_collapse: "Hide",
     sync_other_tables: "{n} other table(s) unchanged this pass", sync_quiet_meta: "Checked; no new rows, no conflicts",
-    sync_col_table: "Table", sync_col_local: "Local push", sync_col_remote: "Cloud applied", sync_col_state: "State", sync_col_legend: "ins / upd / del",
+    // 两列按变更落点命名；引擎的 remote 是拉到本机的行，local 是要推进云端的行。
+    sync_col_table: "Table", sync_col_device: "Device changes", sync_col_cloud: "Cloud changes", sync_col_state: "State", sync_col_legend: "ins / upd / del",
     sync_ins_hint: "Inserted", sync_upd_hint: "Updated", sync_del_hint: "Deleted",
+    sync_col_device_hint: "Device changes: inserted = cloud has it, device does not; updated = cloud version is newer and overwrites the device; deleted = cloud is newer and tombstoned",
+    sync_col_cloud_hint: "Cloud changes: inserted = device has it, cloud does not; updated = device version is newer and overwrites the cloud; deleted = device is newer and tombstoned",
+    sync_device_ins_hint: "Inserted: cloud has it, device does not", sync_device_upd_hint: "Updated: cloud version is newer and overwrites the device", sync_device_del_hint: "Deleted: cloud is newer and tombstoned",
+    sync_cloud_ins_hint: "Inserted: device has it, cloud does not", sync_cloud_upd_hint: "Updated: device version is newer and overwrites the cloud", sync_cloud_del_hint: "Deleted: device is newer and tombstoned",
     device_current: "Current device", device_local_hint: "Read locally; no cloud probe", device_refresh: "Refresh",
     device_loading: "Reading local device info…", device_read_failed: "Could not read local device info",
     device_sec_local: "Local environment", device_sec_cloud: "Cloud identity", device_sec_sync: "Sync status",
