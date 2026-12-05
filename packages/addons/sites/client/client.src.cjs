@@ -2,6 +2,7 @@
 var React = require("react");
 var h = React.createElement;
 var TagFilter = require("./ui/tagfilter.cjs");
+var SW = require("../../lib/switch.cjs");
 var createOverlay = require("../../lib/overlay.cjs");
 var staged = require("../../lib/staged-dialog.cjs");
 
@@ -496,6 +497,8 @@ var staged = require("../../lib/staged-dialog.cjs");
     var [kids, setKids] = useState({});
     var kidsRef = useRef({});
     var [expanded, setExpanded] = useState({});
+    var [moveMode, setMoveMode] = useState(false);
+    var [rootOver, setRootOver] = useState(false);
     var [current, setCurrent] = useState({ id: "0", path: [] });
     var [sites, setSites] = useState([]);
     var [total, setTotal] = useState(0);
@@ -653,20 +656,43 @@ var staged = require("../../lib/staged-dialog.cjs");
       });
     }
 
-    function onDropNode(e, target) {
-      e.preventDefault();
-      e.stopPropagation();
-      var sourceId = dragRef.current;
-      dragRef.current = "";
-      if (!sourceId || sourceId === target.id) return;
-      var moveType = expanded[target.id] ? 0 : 2;
-      callApi(api, "siteNodes.move", { sourceId: sourceId, targetId: target.id, moveType: moveType }).then(function () {
+    function applyMove(sourceId, targetId, moveType) {
+      callApi(api, "siteNodes.move", { sourceId: sourceId, targetId: targetId, moveType: moveType }).then(function () {
         showToast(text(lang, "moved"));
         refreshTree();
         setTick(function (x) { return x + 1; });
       }).catch(function (e) {
         showToast(text(lang, "opFail", { msg: errText(e) }), "err");
       });
+    }
+
+    function onDropNode(e, target) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!moveMode) return;
+      var sourceId = dragRef.current;
+      dragRef.current = "";
+      if (!sourceId || sourceId === String(target.id)) return;
+      // 与源系统一致：拖到折叠目录上成为其子目录，拖到展开目录上排到它后面。
+      applyMove(sourceId, target.id, expanded[target.id] ? 2 : 0);
+    }
+
+    function onDropRoot(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setRootOver(false);
+      if (!moveMode) return;
+      var sourceId = dragRef.current;
+      dragRef.current = "";
+      if (!sourceId) return;
+      // 移回根级不改后端语义：以最后一个根级目录为参照，moveType=2 落在它的同级。
+      var roots = (kids["0"] || []).filter(function (n) { return String(n.id) !== String(sourceId); });
+      var last = roots[roots.length - 1];
+      if (!last) {
+        showToast(text(lang, "rootDropEmpty"), "err");
+        return;
+      }
+      applyMove(sourceId, last.id, 2);
     }
 
     function renderNode(node, depth) {
@@ -676,8 +702,8 @@ var staged = require("../../lib/staged-dialog.cjs");
         h("div", {
           className: "wbs-node" + (current.id === String(node.id) ? " active" : ""),
           style: { paddingLeft: 4 + depth * 14 },
-          draggable: true,
-          onDragStart: function (e) { dragRef.current = String(node.id); e.dataTransfer.effectAllowed = "move"; },
+          draggable: moveMode,
+          onDragStart: function (e) { if (!moveMode) return; dragRef.current = String(node.id); e.dataTransfer.effectAllowed = "move"; },
           onDragOver: function (e) { e.preventDefault(); },
           onDrop: function (e) { onDropNode(e, node); },
         },
@@ -811,19 +837,18 @@ var staged = require("../../lib/staged-dialog.cjs");
           h("div", { className: "wbs-tree-top" },
             h("span", { className: "wbs-tree-title" }, h(Icon, { name: "folder-tree", size: 13 }), text(lang, "directory")),
             h("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function () { setDirDlg({ mode: "create", parentId: "0", name: "" }); } }, h(Icon, { name: "folder-plus", size: 13 })),
+            h(SW.Switch, { h: h, checked: moveMode, onChange: function (next) { setMoveMode(next); dragRef.current = ""; }, label: text(lang, "moveMode"), title: text(lang, "moveModeTip"), className: "wbs-move-switch" }),
             h("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h(Icon, { name: "refresh", size: 13 })),
           ),
-          h("div", {
-            className: "wbs-node" + (current.id === "0" ? " active" : ""),
-            style: { paddingLeft: 4 },
-          },
-            h("span", { className: "wbs-caret plain" }, h(Icon, { name: "house", size: 13 })),
-            h("span", { className: "wbs-node-name", onClick: function () { selectDir("0"); } }, text(lang, "all")),
-            h("span", { className: "wbs-node-actions" },
-              h("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function (e) { e.stopPropagation(); setDirDlg({ mode: "create", parentId: "0", name: "" }); } }, h(Icon, { name: "folder-plus", size: 13 })),
-            ),
-          ),
           (kids["0"] || []).map(function (node) { return renderNode(node, 1); }),
+          moveMode
+            ? h("div", {
+                className: "wbs-rootdrop" + (rootOver ? " over" : ""),
+                onDragOver: function (e) { e.preventDefault(); setRootOver(true); },
+                onDragLeave: function () { setRootOver(false); },
+                onDrop: onDropRoot,
+              }, text(lang, "rootDrop"))
+            : null,
         ),
         h("section", { className: "wbs-main" },
           h("div", { className: "wbs-crumbs" },

@@ -93,7 +93,9 @@ assert(r.site.tags.length === 1 && r.site.tags[0].name === "工作", "tags attac
 r = call("sites.list", { nodeId: 0, pageNumber: 1, pageSize: 16 });
 assert(r.total === 1 && r.records.length === 1, "list root");
 r = call("sites.list", { nodeId: workId });
-assert(r.total === 1, "list ancestor subtree");
+assert(r.total === 0, "list parent excludes child sites (direct association)");
+r = call("sites.list", { nodeId: backendId });
+assert(r.total === 1, "list direct node");
 r = call("sites.list", { nodeId: lifeId });
 assert(r.total === 0, "list other subtree");
 r = call("sites.list", { text: "mozilla" });
@@ -109,6 +111,8 @@ assert(r.total === 0, "tag filter no match");
 r = call("sites.update", { id: siteId, siteName: "MDN 文档", dirIds: [workId], tagIds: [] });
 assert(r.site.siteName === "MDN 文档", "update name");
 assert(r.site.dirs.length === 1 && r.site.dirs[0].id === workId, "update dirs");
+assert(call("sites.list", { nodeId: workId }).total === 1, "direct node lists its site after move");
+assert(call("sites.list", { nodeId: backendId }).total === 0, "child node no longer lists moved site");
 assert(r.site.tags.length === 0, "remove tags");
 let tm = db.prepare("SELECT * FROM tag_mapping WHERE item_type='site' AND item_id=?").all(siteId);
 assert(tm.length === 1 && tm[0].deleted_at, "tag mapping soft deleted");
@@ -126,6 +130,12 @@ const moved = call("siteNodes.path", { id: backendId }).map(function (n) { retur
 assert(moved === "生活/后端", "moved path");
 r = call("sites.get", { id: siteId });
 assert(r.dirs[0].path.map(function (n) { return n.name; }).join("/") === "工作", "site stays in old dir");
+
+// 移回根级：以根级目录为 target + moveType=2，落在其同级（后端语义已支持，树空白区就是走这条）
+r = call("siteNodes.move", { sourceId: backendId, targetId: lifeId, moveType: 2 });
+assert(r.ok, "move node back to root level");
+assert(call("siteNodes.path", { id: backendId }).map(function (n) { return n.name; }).join("/") === "后端", "root level path");
+assert(call("siteNodes.children", { id: 0 }).map(function (n) { return n.name; }).join("/") === "工作/生活/后端", "root order after move");
 
 // 删除目录：站点不删，映射清理
 r = call("siteNodes.delete", { id: workId });
@@ -255,9 +265,10 @@ mod.apply({
   effect: function (fn) { fn(); },
 });
 assert(domainDefs.length === 1, "registerDomain called once");
+const declaredNames = domainDefs[0].tables.map(function (t) { return typeof t === "string" ? t : t.name; });
 assert(
-  domainDefs[0].tables.join(",") === "site,site_node,site_node_mapping",
-  "DomainDef.tables 不含 tag_mapping: " + domainDefs[0].tables.join(","),
+  declaredNames.join(",") === "site,site_node,site_node_mapping",
+  "DomainDef.tables 不含 tag_mapping: " + declaredNames.join(","),
 );
 const sitesPkg = JSON.parse(readFileSync(new URL("../packages/addons/sites/package.json", import.meta.url), "utf8"));
 assert(
@@ -359,6 +370,15 @@ for (const name of [
 ]) {
   assert(!defs[name], "旧配置兼容 action 应已删除：" + name);
 }
+
+// 客户端契约：根节点行不再渲染、移动模式开关复用共享控件、根级放置区与拖拽语义存在。
+const clientSrc = readFileSync(new URL("../packages/addons/sites/client/client.src.cjs", import.meta.url), "utf8");
+assert(!clientSrc.includes('className: "wbs-caret plain"'), "目录树不再渲染根节点行");
+assert(clientSrc.includes("wbs-rootdrop") && clientSrc.includes("onDropRoot"), "目录树有根级放置区");
+assert(clientSrc.includes("draggable: moveMode"), "仅移动模式开启时节点可拖");
+assert(clientSrc.includes("expanded[target.id] ? 2 : 0"), "折叠目录落子目录、展开目录落同级");
+assert(clientSrc.includes("SW.Switch") && clientSrc.includes('text(lang, "moveMode")'), "移动模式开关复用共享 Switch");
+assert(clientSrc.includes("rootDropEmpty"), "根级无参照时给出可读提示");
 
 console.log("SITES TEST PASS", { events: events.length, sites: db.prepare("SELECT COUNT(*) AS n FROM site").get().n, nodes: db.prepare("SELECT COUNT(*) AS n FROM site_node").get().n, tables: db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().length });
 db.close();

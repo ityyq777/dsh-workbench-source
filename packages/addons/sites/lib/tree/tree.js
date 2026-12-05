@@ -344,7 +344,7 @@ export function registerSiteTreeActions(api) {
   });
 
   action("siteNodes.move", {
-    description: "移动目录；moveType=0 作为目标子目录，2 作为目标同级（目标之后）",
+    description: "移动目录；moveType=0 作为目标子目录，2 作为目标同级（目标之后）。移回根级时以某个根级目录为 target 并传 moveType=2（目标父为根即落在根级）",
     input: {
       type: "object",
       properties: {

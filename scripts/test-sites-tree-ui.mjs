@@ -1,0 +1,217 @@
+// 站点目录树前端行为：无根行、移动模式开关控制拖拽、三种落点参数正确。
+// 用 scripts/data-ui-harness.mjs 的迷你 React 就地挂载真实 view 源码，不启动浏览器。
+import { loadCjs, createReact } from "./data-ui-harness.mjs";
+
+function assert(cond, msg) {
+  if (!cond) throw new Error("ASSERT: " + msg);
+}
+
+const calls = [];
+const children = {
+  0: [
+    { id: "n-work", name: "工作", parent_id: "0" },
+    { id: "n-life", name: "生活", parent_id: "0" },
+  ],
+  "n-work": [{ id: "n-backend", name: "后端", parent_id: "n-work" }],
+  "n-life": [],
+};
+
+const api = {
+  call(action, args) {
+    calls.push({ action: action, args: args || {} });
+    if (action === "wb.configCenterGet")
+      return Promise.resolve({ ok: true, result: { values: { "list.pageSize": 16 }, declared: { items: [] } } });
+    if (action === "siteNodes.children") return Promise.resolve({ ok: true, result: children[String(args.id)] || [] });
+    if (action === "sites.capabilities") return Promise.resolve({ ok: true, result: { tags: false } });
+    if (action === "sites.list") return Promise.resolve({ ok: true, result: { records: [], total: 0 } });
+    if (action === "siteNodes.move") return Promise.resolve({ ok: true, result: { ok: true } });
+    return Promise.resolve({ ok: true, result: {} });
+  },
+  subscribe() {
+    return function () {};
+  },
+};
+
+let registered = null;
+const documentStub = {
+  getElementById() {
+    return null;
+  },
+  createElement() {
+    return {
+      setAttribute() {},
+      appendChild() {},
+      textContent: "",
+      style: {},
+    };
+  },
+  head: { appendChild() {} },
+  body: { appendChild() {}, removeChild() {} },
+  addEventListener() {},
+  removeEventListener() {},
+};
+const windowStub = {
+  __WB_HOST__: {
+    registerAddon(def) {
+      registered = def;
+    },
+  },
+};
+
+const rt = createReact();
+loadCjs(
+  new URL("../packages/addons/sites/client/client.src.cjs", import.meta.url).pathname,
+  { react: rt.React },
+  {
+    window: windowStub,
+    document: documentStub,
+    __ADDON_VERSION__: "1.0.0-test",
+    fetch: undefined,
+    setTimeout,
+    clearTimeout,
+  },
+);
+
+assert(registered && Array.isArray(registered.views), "view 注册成功");
+const view = registered.views.find(function (v) {
+  return v.id === "sites";
+});
+assert(view && typeof view.component === "function", "找到站点记录视图");
+
+const flush = function () {
+  return new Promise(function (r) {
+    setTimeout(r, 0);
+  });
+};
+
+function walk(node, out) {
+  if (node === null || node === undefined) return out;
+  if (Array.isArray(node)) {
+    node.forEach(function (n) {
+      walk(n, out);
+    });
+    return out;
+  }
+  if (typeof node !== "object") {
+    out.push(node);
+    return out;
+  }
+  out.push(node);
+  (node.children || []).forEach(function (c) {
+    walk(c, out);
+  });
+  return out;
+}
+
+function cls(node) {
+  var c = node.props && node.props.className;
+  return typeof c === "string" ? c : "";
+}
+
+function byClass(tree, prefix) {
+  return walk(tree, []).filter(function (n) {
+    return cls(n).split(" ")[0] === prefix;
+  });
+}
+
+function byText(tree, text) {
+  return walk(tree, []).filter(function (n) {
+    return typeof n === "string" && n === text;
+  });
+}
+
+function fire(el, name, extra) {
+  var fn = el && el.props && el.props[name];
+  assert(typeof fn === "function", "元素缺少事件 " + name);
+  return fn(Object.assign({ preventDefault() {}, stopPropagation() {} }, extra || {}));
+}
+
+const props = { api: api, lang: "zh" };
+rt.mount(view.component, props);
+for (let i = 0; i < 6; i++) {
+  await flush();
+  rt.rerender();
+}
+const tree = rt.tree;
+
+// ① 目录树不再渲染「全部」根行（入口留在面包屑）
+assert(byClass(tree, "wbs-caret").every(function (n) { return !cls(n).includes("plain"); }), "树里没有根节点行");
+const scoped = byClass(tree, "wbs-tree")[0];
+assert(!walk(scoped, []).some(function (n) { return n === "全部站点"; }), "树里没有「全部站点」行");
+assert(walk(byClass(tree, "wbs-crumbs")[0], []).some(function (n) { return n === "全部站点"; }), "根入口保留在面包屑");
+const nodes = byClass(tree, "wbs-node");
+assert(nodes.length === 2, "根级两个目录各一行，得到 " + nodes.length);
+
+// ② 移动模式关闭时不可拖、没有放置区
+assert(nodes.every(function (n) { return n.props.draggable === false; }), "关闭时节点不可拖");
+assert(byClass(tree, "wbs-rootdrop").length === 0, "关闭时没有根级放置区");
+
+// 开关复用共享 Switch：打开后允许拖拽
+const sw = walk(tree, []).filter(function (n) {
+  return n.type === "button" && n.props && n.props.role === "switch";
+});
+assert(sw.length === 1, "工具栏只有一个共享开关，得到 " + sw.length);
+const toggle = sw;
+fire(toggle[0], "onClick");
+rt.rerender();
+const tree2 = rt.tree;
+assert(byClass(tree2, "wbs-node").every(function (n) { return n.props.draggable === true; }), "开启后可拖");
+assert(byClass(tree2, "wbs-rootdrop").length === 1, "开启后出现根级放置区");
+
+// ① 折叠目录：拖「生活」到「工作」上=作为子目录（moveType 0）
+function findNode(name) {
+  return byClass(rt.tree, "wbs-node").find(function (n) {
+    return walk(n, []).some(function (x) { return x === name; });
+  });
+}
+let life = findNode("生活");
+let work = findNode("工作");
+fire(life, "onDragStart", { dataTransfer: {} });
+calls.length = 0;
+fire(work, "onDrop");
+let move = calls.filter(function (c) { return c.action === "siteNodes.move"; });
+assert(move.length === 1, "拖到折叠目录发出一次 move");
+assert(move[0].args.sourceId === "n-life" && move[0].args.targetId === "n-work" && move[0].args.moveType === 0, "折叠目录落点=子目录: " + JSON.stringify(move[0].args));
+
+// ② 展开「工作」（顺便让「后端」可见），再拖「生活」上去=排到其后（moveType 2）
+work = findNode("工作");
+fire(byClass(work, "wbs-caret")[0], "onClick", {});
+for (let i = 0; i < 3; i++) {
+  await flush();
+  rt.rerender();
+}
+assert(findNode("后端"), "展开后能看到子目录");
+life = findNode("生活");
+work = findNode("工作");
+fire(life, "onDragStart", { dataTransfer: {} });
+calls.length = 0;
+fire(work, "onDrop");
+move = calls.filter(function (c) { return c.action === "siteNodes.move"; });
+assert(move.length === 1 && move[0].args.moveType === 2, "展开目录落点=同级之后: " + JSON.stringify(move[0] && move[0].args));
+
+// 拖到树空白区：以最后一个根级目录为参照落回根级（moveType 2）
+rt.rerender();
+let backend = findNode("后端");
+assert(backend, "空白区拖拽的源仍在树中");
+fire(backend, "onDragStart", { dataTransfer: {} });
+calls.length = 0;
+fire(byClass(rt.tree, "wbs-rootdrop")[0], "onDrop");
+move = calls.filter(function (c) { return c.action === "siteNodes.move"; });
+assert(move.length === 1 && move[0].args.targetId === "n-life" && move[0].args.moveType === 2, "空白区落点=根级末尾: " + JSON.stringify(move[0] && move[0].args));
+
+// 关闭移动模式后拖拽不再触发移动
+function currentSwitch() {
+  return walk(rt.tree, []).filter(function (n) {
+    return n.type === "button" && n.props && n.props.role === "switch";
+  })[0];
+}
+fire(currentSwitch(), "onClick");
+rt.rerender();
+const tree4 = rt.tree;
+const anyNode = byClass(tree4, "wbs-node")[0];
+assert(anyNode.props.draggable === false, "再次关闭后不可拖");
+calls.length = 0;
+fire(anyNode, "onDrop");
+assert(calls.filter(function (c) { return c.action === "siteNodes.move"; }).length === 0, "关闭时落点不生效");
+
+console.log("SITES TREE UI PASS", { nodes: nodes.length, moveCalls: 3 });

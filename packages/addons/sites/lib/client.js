@@ -641,6 +641,57 @@ var require_tagfilter = __commonJS({
   }
 });
 
+// packages/addons/lib/switch.cjs
+var require_switch = __commonJS({
+  "packages/addons/lib/switch.cjs"(exports2, module2) {
+    "use strict";
+    var SWITCH_STYLES = [
+      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted,#6b7280);cursor:pointer;user-select:none;border-radius:999px}",
+      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
+      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
+      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent,#2563eb)}",
+      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent,#2563eb)}",
+      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
+      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent,#2563eb)}",
+      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
+      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
+      ".wbctl-switch-text{white-space:nowrap}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
+    ];
+    function Switch(props) {
+      var h2 = props.h;
+      var on = props.checked === true || props.checked === "true";
+      var disabled = !!props.disabled;
+      var text = props.label;
+      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
+      return h2(
+        "button",
+        {
+          type: "button",
+          role: "switch",
+          "aria-checked": on ? "true" : "false",
+          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
+          disabled,
+          title: props.title,
+          "aria-label": text ? void 0 : props.ariaLabel,
+          onClick: function(e) {
+            e.preventDefault();
+            if (disabled) return;
+            if (typeof props.onChange === "function") props.onChange(!on);
+          }
+        },
+        h2(
+          "span",
+          { className: "wbctl-switch-track", "aria-hidden": "true" },
+          h2("span", { className: "wbctl-switch-knob" })
+        ),
+        text ? h2("span", { className: "wbctl-switch-text" }, text) : null
+      );
+    }
+    module2.exports = { Switch, styles: SWITCH_STYLES };
+  }
+});
+
 // packages/addons/lib/overlay.cjs
 var require_overlay = __commonJS({
   "packages/addons/lib/overlay.cjs"(exports2, module2) {
@@ -4080,6 +4131,10 @@ var require_copy = __commonJS({
         saved: "\u5DF2\u4FDD\u5B58",
         deleted: "\u5DF2\u5220\u9664",
         moved: "\u5DF2\u79FB\u52A8",
+        moveMode: "\u79FB\u52A8\u6A21\u5F0F",
+        moveModeTip: "\u5F00\u542F\u540E\u62D6\u62FD\u76EE\u5F55\uFF1A\u62D6\u5230\u6298\u53E0\u76EE\u5F55\u4E0A\u6210\u4E3A\u5176\u5B50\u76EE\u5F55\uFF0C\u62D6\u5230\u5C55\u5F00\u76EE\u5F55\u4E0A\u6392\u5230\u5176\u540E\uFF1B\u62D6\u5230\u4E0B\u65B9\u7A7A\u767D\u5904\u79FB\u56DE\u6839\u7EA7",
+        rootDrop: "\u62D6\u5230\u8FD9\u91CC\u79FB\u56DE\u6839\u7EA7",
+        rootDropEmpty: "\u6839\u7EA7\u6CA1\u6709\u53EF\u4F5C\u4E3A\u53C2\u7167\u7684\u76EE\u5F55\uFF0C\u65E0\u6CD5\u79FB\u56DE\u6839\u7EA7",
         groupName: "\u5206\u7EC4",
         groupSecrets: "\u51ED\u636E\u6570",
         close: "\u5173\u95ED",
@@ -4178,6 +4233,10 @@ var require_copy = __commonJS({
         saved: "Saved",
         deleted: "Deleted",
         moved: "Moved",
+        moveMode: "Move mode",
+        moveModeTip: "While on, drag a folder onto a collapsed folder to nest it, onto an expanded folder to place it after; drop on the blank area to move it back to root.",
+        rootDrop: "Drop here to move back to root",
+        rootDropEmpty: "No root folder to anchor on; cannot move back to root",
         groupName: "Group",
         groupSecrets: "Secrets",
         close: "Close",
@@ -4284,57 +4343,6 @@ var require_client_base_styles = __commonJS({
   }
 });
 
-// packages/addons/lib/switch.cjs
-var require_switch = __commonJS({
-  "packages/addons/lib/switch.cjs"(exports2, module2) {
-    "use strict";
-    var SWITCH_STYLES = [
-      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted,#6b7280);cursor:pointer;user-select:none;border-radius:999px}",
-      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
-      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
-      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent,#2563eb)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent,#2563eb)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
-      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent,#2563eb)}",
-      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
-      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
-      ".wbctl-switch-text{white-space:nowrap}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
-    ];
-    function Switch(props) {
-      var h2 = props.h;
-      var on = props.checked === true || props.checked === "true";
-      var disabled = !!props.disabled;
-      var text = props.label;
-      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
-      return h2(
-        "button",
-        {
-          type: "button",
-          role: "switch",
-          "aria-checked": on ? "true" : "false",
-          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title,
-          "aria-label": text ? void 0 : props.ariaLabel,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onChange === "function") props.onChange(!on);
-          }
-        },
-        h2(
-          "span",
-          { className: "wbctl-switch-track", "aria-hidden": "true" },
-          h2("span", { className: "wbctl-switch-knob" })
-        ),
-        text ? h2("span", { className: "wbctl-switch-text" }, text) : null
-      );
-    }
-    module2.exports = { Switch, styles: SWITCH_STYLES };
-  }
-});
-
 // packages/addons/sites/client/ui/styles.cjs
 var require_styles = __commonJS({
   "packages/addons/sites/client/ui/styles.cjs"(exports2, module2) {
@@ -4364,6 +4372,10 @@ var require_styles = __commonJS({
       ".wbs-tree-title .wbs-svg{opacity:.75}",
       ".wbs-node{display:flex;align-items:center;gap:3px;padding:4px 5px;border-radius:7px;cursor:pointer;min-height:27px;box-sizing:border-box;transition:background .12s ease}",
       ".wbs-node:hover{background:var(--wbs-soft)}",
+      ".wbs-rootdrop{margin-top:8px;padding:9px 8px;border:1px dashed var(--wbs-line);border-radius:8px;color:var(--wbs-muted);font-size:12px;text-align:center;transition:border-color .12s ease,color .12s ease,background .12s ease}",
+      ".wbs-rootdrop.over{border-color:var(--wbs-accent);color:var(--wbs-accent);background:color-mix(in srgb,var(--wbs-accent) 8%,transparent)}",
+      ".wbs-node[draggable=true]{cursor:grab}",
+      ".wbs-node[draggable=true]:active{cursor:grabbing}",
       ".wbs-node.active{background:color-mix(in srgb,var(--wbs-accent) 13%,transparent);color:var(--wbs-accent);font-weight:600}",
       ".wbs-caret{width:17px;height:17px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;color:var(--wbs-muted);cursor:pointer;opacity:.8}",
       ".wbs-caret:hover{background:var(--wbs-soft);color:inherit;opacity:1}",
@@ -4501,6 +4513,7 @@ var require_styles = __commonJS({
 var React = require("react");
 var h = React.createElement;
 var TagFilter = require_tagfilter();
+var SW = require_switch();
 var createOverlay = require_overlay();
 var staged = require_staged_dialog();
 (function() {
@@ -5083,6 +5096,8 @@ var staged = require_staged_dialog();
     var [kids, setKids] = useState({});
     var kidsRef = useRef({});
     var [expanded, setExpanded] = useState({});
+    var [moveMode, setMoveMode] = useState(false);
+    var [rootOver, setRootOver] = useState(false);
     var [current, setCurrent] = useState({ id: "0", path: [] });
     var [sites, setSites] = useState([]);
     var [total, setTotal] = useState(0);
@@ -5250,22 +5265,43 @@ var staged = require_staged_dialog();
         return next;
       });
     }
-    function onDropNode(e, target) {
-      e.preventDefault();
-      e.stopPropagation();
-      var sourceId = dragRef.current;
-      dragRef.current = "";
-      if (!sourceId || sourceId === target.id) return;
-      var moveType = expanded[target.id] ? 0 : 2;
-      callApi(api, "siteNodes.move", { sourceId, targetId: target.id, moveType }).then(function() {
+    function applyMove(sourceId, targetId, moveType) {
+      callApi(api, "siteNodes.move", { sourceId, targetId, moveType }).then(function() {
         showToast(text(lang, "moved"));
         refreshTree();
         setTick(function(x) {
           return x + 1;
         });
-      }).catch(function(e2) {
-        showToast(text(lang, "opFail", { msg: errText(e2) }), "err");
+      }).catch(function(e) {
+        showToast(text(lang, "opFail", { msg: errText(e) }), "err");
       });
+    }
+    function onDropNode(e, target) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!moveMode) return;
+      var sourceId = dragRef.current;
+      dragRef.current = "";
+      if (!sourceId || sourceId === String(target.id)) return;
+      applyMove(sourceId, target.id, expanded[target.id] ? 2 : 0);
+    }
+    function onDropRoot(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setRootOver(false);
+      if (!moveMode) return;
+      var sourceId = dragRef.current;
+      dragRef.current = "";
+      if (!sourceId) return;
+      var roots = (kids["0"] || []).filter(function(n) {
+        return String(n.id) !== String(sourceId);
+      });
+      var last = roots[roots.length - 1];
+      if (!last) {
+        showToast(text(lang, "rootDropEmpty"), "err");
+        return;
+      }
+      applyMove(sourceId, last.id, 2);
     }
     function renderNode(node, depth) {
       var open = !!expanded[node.id];
@@ -5278,8 +5314,9 @@ var staged = require_staged_dialog();
           {
             className: "wbs-node" + (current.id === String(node.id) ? " active" : ""),
             style: { paddingLeft: 4 + depth * 14 },
-            draggable: true,
+            draggable: moveMode,
             onDragStart: function(e) {
+              if (!moveMode) return;
               dragRef.current = String(node.id);
               e.dataTransfer.effectAllowed = "move";
             },
@@ -5467,30 +5504,26 @@ var staged = require_staged_dialog();
             h2("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function() {
               setDirDlg({ mode: "create", parentId: "0", name: "" });
             } }, h2(Icon2, { name: "folder-plus", size: 13 })),
+            h2(SW.Switch, { h: h2, checked: moveMode, onChange: function(next) {
+              setMoveMode(next);
+              dragRef.current = "";
+            }, label: text(lang, "moveMode"), title: text(lang, "moveModeTip"), className: "wbs-move-switch" }),
             h2("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h2(Icon2, { name: "refresh", size: 13 }))
-          ),
-          h2(
-            "div",
-            {
-              className: "wbs-node" + (current.id === "0" ? " active" : ""),
-              style: { paddingLeft: 4 }
-            },
-            h2("span", { className: "wbs-caret plain" }, h2(Icon2, { name: "house", size: 13 })),
-            h2("span", { className: "wbs-node-name", onClick: function() {
-              selectDir("0");
-            } }, text(lang, "all")),
-            h2(
-              "span",
-              { className: "wbs-node-actions" },
-              h2("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function(e) {
-                e.stopPropagation();
-                setDirDlg({ mode: "create", parentId: "0", name: "" });
-              } }, h2(Icon2, { name: "folder-plus", size: 13 }))
-            )
           ),
           (kids["0"] || []).map(function(node) {
             return renderNode(node, 1);
-          })
+          }),
+          moveMode ? h2("div", {
+            className: "wbs-rootdrop" + (rootOver ? " over" : ""),
+            onDragOver: function(e) {
+              e.preventDefault();
+              setRootOver(true);
+            },
+            onDragLeave: function() {
+              setRootOver(false);
+            },
+            onDrop: onDropRoot
+          }, text(lang, "rootDrop")) : null
         ),
         h2(
           "section",
@@ -5746,7 +5779,7 @@ var staged = require_staged_dialog();
   injectCss();
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.17.2",
+    version: "1.17.3",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },

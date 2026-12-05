@@ -5,7 +5,7 @@
  * 跨 addon 不互相调用 action，因此标签查询在这里直接读同一张本地表。
  */
 
-import { now, newId, idOf, tx, formatTime, parseLinks, encodeLinks, rowSite, nodeById, subtreeRows, hasTagDomain, SITE_TABLE, NODE_MAPPING_TABLE } from "../db/db.js";
+import { now, newId, idOf, tx, formatTime, parseLinks, encodeLinks, rowSite, nodeById, hasTagDomain, SITE_TABLE, NODE_MAPPING_TABLE } from "../db/db.js";
 import { statsReport, renderStats } from "../stats/stats.js";
 import { unbindSite } from "../infra/vault-link.js";
 import { configValues } from "../infra/config.js";
@@ -155,13 +155,9 @@ function listSites(db, args, tagsAvailable) {
       const info = pageInfo(0, pageNumber, pageSize);
       return Object.assign({ records: [] }, info);
     }
-    const ids = subtreeRows(db, node).map(function (r) { return String(r.id); });
-    if (!ids.length) {
-      const info = pageInfo(0, pageNumber, pageSize);
-      return Object.assign({ records: [] }, info);
-    }
-    where.push("EXISTS (SELECT 1 FROM " + NODE_MAPPING_TABLE + " m WHERE m.site_id=s.id AND m.deleted_at IS NULL AND m.node_id IN (" + ids.map(function () { return "?"; }).join(",") + "))");
-    for (const id of ids) params.push(id);
+    // 只认直接关联：选中某个目录时只列挂在该目录上的站点，不展开子目录（与源系统 getSiteList 只传 nodeId 的口径一致）。
+    where.push("EXISTS (SELECT 1 FROM " + NODE_MAPPING_TABLE + " m WHERE m.site_id=s.id AND m.deleted_at IS NULL AND m.node_id=?)");
+    params.push(String(node.id));
   }
 
   if (tagIds.length) {
@@ -398,7 +394,7 @@ export function registerSiteActions(api) {
   });
 
   action("sites.list", {
-    description: "分页查询站点；可按目录子树、标签、标题/描述关键字过滤",
+    description: "分页查询站点；可按目录（只含直接关联该目录的站点，不含子目录）、标签、标题/描述关键字过滤",
     input: {
       type: "object",
       properties: {
