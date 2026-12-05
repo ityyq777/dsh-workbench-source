@@ -525,6 +525,7 @@ var staged = require("../../lib/staged-dialog.cjs");
     var [deleting, setDeleting] = useState(null);
     var [toast, setToast] = useState(null);
     var dragRef = useRef("");
+    var crumbsRef = useRef(null);
 
     var tagKey = tagFilter.slice().sort().join(",");
 
@@ -537,6 +538,11 @@ var staged = require("../../lib/staged-dialog.cjs");
       var timer = setTimeout(function () { setToast(null); }, cfgToast);
       return function () { clearTimeout(timer); };
     }, [toast, cfgToast]);
+
+    useEffect(function () {
+      var box = crumbsRef.current;
+      if (box) box.scrollLeft = box.scrollWidth;
+    }, [current.id, (current.path || []).length]);
 
     function refreshTree() {
       return callApi(api, "siteNodes.children", { id: 0 }).then(function (root) {
@@ -853,15 +859,26 @@ var staged = require("../../lib/staged-dialog.cjs");
 
     var mainPane = h("section", { className: "wbs-main" },
           h("div", { className: "wbs-topbar" },
-          h("div", { className: "wbs-crumbs" },
-            h("button", { className: "wbs-crumb" + (current.id === "0" ? " cur" : ""), onClick: function () { selectDir("0"); } }, text(lang, "all")),
+          h("div", {
+            className: "wbs-crumbs",
+            ref: crumbsRef,
+            onWheel: function (e) { var box = e.currentTarget; if (box.scrollWidth > box.clientWidth) { box.scrollLeft += e.deltaY; e.stopPropagation(); } },
+          },
+            h("button", {
+              className: "wbs-crumb home" + (current.id === "0" ? " cur" : ""),
+              title: text(lang, "all"),
+              "aria-label": text(lang, "all"),
+              onClick: function () { selectDir("0"); },
+            }, h(Icon, { name: "house", size: 13 })),
             (current.path || []).map(function (p, i) {
+              var last = i === current.path.length - 1;
               return h(React.Fragment, { key: String(p.id) },
-                h("span", { className: "wbs-sep" }, h(Icon, { name: "chevron-right", size: 12 })),
+                h("span", { className: "wbs-sep", "aria-hidden": "true" }, h(Icon, { name: "chevron-right", size: 11 })),
                 h("button", {
-                  className: "wbs-crumb" + (i === current.path.length - 1 ? " cur" : ""),
+                  className: "wbs-crumb" + (last ? " cur" : ""),
+                  title: p.name,
                   onClick: function () { setCurrent({ id: String(p.id), path: current.path.slice(0, i + 1) }); setPage(1); },
-                }, p.name),
+                }, h(Icon, { name: last ? "folder-open" : "folder", size: 12 }), h("span", null, p.name)),
               );
             }),
           ),
@@ -895,10 +912,10 @@ var staged = require("../../lib/staged-dialog.cjs");
               h("colgroup", null,
                 h("col", { style: { width: 34 } }),
                 h("col", null),
-                tagsVisible ? h("col", { style: { width: 132 } }) : null,
+                tagsVisible ? h("col", { style: { width: 200 } }) : null,
                 h("col", { style: { width: 96 } }),
                 h("col", { style: { width: 96 } }),
-                h("col", { style: { width: 262 } }),
+                h("col", { style: { width: 252 } }),
               ),
               h("thead", null,
                 h("tr", null,
@@ -939,8 +956,8 @@ var staged = require("../../lib/staged-dialog.cjs");
                     h("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "—"),
                     h("td", null,
                       h("div", { className: "wbs-actions" },
-                        h("button", { className: "wbs-btn sm", title: text(lang, "links"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" }); } }, h(Icon, { name: "link", size: 12 }), String(s.siteLinks ? s.siteLinks.length : 0)),
-                        h("button", { className: "wbs-btn sm", title: text(lang, "dirs"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" }); } }, h(Icon, { name: "folder", size: 12 }), String(s.dirs ? s.dirs.length : 0)),
+                        h("button", { className: "wbs-btn sm", title: text(lang, "links") + " · " + String(s.siteLinks ? s.siteLinks.length : 0), "aria-label": text(lang, "links"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" }); } }, h(Icon, { name: "link", size: 12 })),
+                        h("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " · " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" }); } }, h(Icon, { name: "folder", size: 12 })),
                         h(host.Slot, {
                           slot: "item.actions",
                           item: { kind: "site", id: s.id, title: s.siteName },

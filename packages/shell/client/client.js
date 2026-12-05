@@ -7387,10 +7387,11 @@ var require_client_common = __commonJS({
         var h2 = props.h;
         return h2("button", {
           type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : ""),
+          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
           disabled: props.disabled,
           onClick: props.onClick,
           title: props.title,
+          "aria-label": props["aria-label"],
           children: props.children
         });
       }

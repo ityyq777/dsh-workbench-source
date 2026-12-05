@@ -40,6 +40,8 @@ module.exports = [
   ".wbv-btn:active:enabled{background:color-mix(in srgb,var(--wb-accent) 14%,var(--wb-card))}",
   ".wbv-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
   ".wbv-btn:disabled{opacity:.45;cursor:not-allowed}",
+  ".wbv-btn.wbv-slot-icon{width:28px;min-height:26px;padding:0;flex:none}",
+  ".wbv-btn.wbv-slot-icon svg{flex:none}",
   ".wbv-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted,#fff);font-weight:600}",
   ".wbv-btn.primary:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 86%,var(--wb-muted));border-color:transparent}",
   ".wbv-btn.primary:active:enabled{background:color-mix(in srgb,var(--wb-accent) 78%,var(--wb-muted))}",

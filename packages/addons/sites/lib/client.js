@@ -4481,10 +4481,13 @@ var require_styles = __commonJS({
       ".wbs-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}",
       ".wbs-topbar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-height:34px;flex:none}",
       ".wbs-topactions{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-left:auto;flex:none}",
-      ".wbs-crumbs{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow:hidden;font-size:12px;min-height:22px;flex:1 1 auto;min-width:0}",
-      ".wbs-crumb{appearance:none;border:0;background:transparent;color:var(--wbs-muted);padding:3px 4px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:12px}",
-      ".wbs-crumb:hover{background:var(--wbs-soft);color:inherit}",
-      ".wbs-crumb.cur{color:inherit;font-weight:600}",
+      ".wbs-crumbs{display:inline-flex;align-items:center;gap:2px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;font-size:12px;min-height:24px;flex:0 1 auto;min-width:0;max-width:100%}",
+      ".wbs-crumbs::-webkit-scrollbar{width:0;height:0;display:none}",
+      ".wbs-crumb{appearance:none;border:0;background:transparent;color:var(--wbs-muted);padding:3px 5px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:12px;display:inline-flex;align-items:center;gap:4px;max-width:220px;white-space:nowrap;flex:none}",
+      ".wbs-crumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbs-crumb:hover{background:color-mix(in srgb,var(--wbs-accent) 10%,transparent);color:var(--dsw-alias-label-primary,#1f2328)}",
+      ".wbs-crumb.cur{color:var(--wbs-accent);font-weight:600;background:transparent}",
+      ".wbs-crumb.home{padding:2px 5px}",
       ".wbs-sep{display:inline-flex;align-items:center;color:var(--wbs-muted);opacity:.45}",
       ".wbs-search{display:flex;align-items:center;gap:6px;border:1px solid var(--wbs-line);border-radius:8px;padding:0 8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 58%,transparent);width:230px;min-width:0;flex:none}",
       ".wbs-search input{border:0;outline:0;background:transparent;color:inherit;font:inherit;padding:7px 0;flex:1;min-width:0}",
@@ -4540,8 +4543,8 @@ var require_styles = __commonJS({
       ".wbs-mini:hover{background:color-mix(in srgb,var(--wbs-accent) 12%,transparent);color:var(--wbs-accent)}",
       ".wbs-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--wbs-line);border-radius:999px;padding:1px 7px;font-size:11px;line-height:1.5;margin:0;background:color-mix(in srgb,var(--wbs-accent) 6%,transparent);max-width:100%;white-space:nowrap}",
       ".wbs-c-tags{max-width:0;overflow:hidden}",
-      ".wbs-tagstrip{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;padding-bottom:1px}",
-      ".wbs-tagstrip::-webkit-scrollbar{display:none}",
+      ".wbs-tagstrip{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;white-space:nowrap}",
+      ".wbs-tagstrip::-webkit-scrollbar{width:0;height:0;display:none}",
       ".wbs-chip button{border:0;background:transparent;color:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;opacity:.6}",
       ".wbs-chip button:hover{opacity:1}",
       ".wbs-actions{display:flex;gap:3px;flex-wrap:wrap;align-items:center}",
@@ -5217,6 +5220,7 @@ var staged = require_staged_dialog();
     var [deleting, setDeleting] = useState(null);
     var [toast, setToast] = useState(null);
     var dragRef = useRef("");
+    var crumbsRef = useRef(null);
     var tagKey = tagFilter.slice().sort().join(",");
     function showToast(msg, kind) {
       setToast({ msg, kind: kind || "" });
@@ -5230,6 +5234,10 @@ var staged = require_staged_dialog();
         clearTimeout(timer);
       };
     }, [toast, cfgToast]);
+    useEffect(function() {
+      var box = crumbsRef.current;
+      if (box) box.scrollLeft = box.scrollWidth;
+    }, [current.id, (current.path || []).length]);
     function refreshTree() {
       return callApi(api, "siteNodes.children", { id: 0 }).then(function(root) {
         var map = { "0": root || [] };
@@ -5626,22 +5634,39 @@ var staged = require_staged_dialog();
         { className: "wbs-topbar" },
         h2(
           "div",
-          { className: "wbs-crumbs" },
-          h2("button", { className: "wbs-crumb" + (current.id === "0" ? " cur" : ""), onClick: function() {
-            selectDir("0");
-          } }, text(lang, "all")),
+          {
+            className: "wbs-crumbs",
+            ref: crumbsRef,
+            onWheel: function(e) {
+              var box = e.currentTarget;
+              if (box.scrollWidth > box.clientWidth) {
+                box.scrollLeft += e.deltaY;
+                e.stopPropagation();
+              }
+            }
+          },
+          h2("button", {
+            className: "wbs-crumb home" + (current.id === "0" ? " cur" : ""),
+            title: text(lang, "all"),
+            "aria-label": text(lang, "all"),
+            onClick: function() {
+              selectDir("0");
+            }
+          }, h2(Icon2, { name: "house", size: 13 })),
           (current.path || []).map(function(p, i) {
+            var last = i === current.path.length - 1;
             return h2(
               React2.Fragment,
               { key: String(p.id) },
-              h2("span", { className: "wbs-sep" }, h2(Icon2, { name: "chevron-right", size: 12 })),
+              h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon2, { name: "chevron-right", size: 11 })),
               h2("button", {
-                className: "wbs-crumb" + (i === current.path.length - 1 ? " cur" : ""),
+                className: "wbs-crumb" + (last ? " cur" : ""),
+                title: p.name,
                 onClick: function() {
                   setCurrent({ id: String(p.id), path: current.path.slice(0, i + 1) });
                   setPage(1);
                 }
-              }, p.name)
+              }, h2(Icon2, { name: last ? "folder-open" : "folder", size: 12 }), h2("span", null, p.name))
             );
           })
         ),
@@ -5708,10 +5733,10 @@ var staged = require_staged_dialog();
             null,
             h2("col", { style: { width: 34 } }),
             h2("col", null),
-            tagsVisible ? h2("col", { style: { width: 132 } }) : null,
+            tagsVisible ? h2("col", { style: { width: 200 } }) : null,
             h2("col", { style: { width: 96 } }),
             h2("col", { style: { width: 96 } }),
-            h2("col", { style: { width: 262 } })
+            h2("col", { style: { width: 252 } })
           ),
           h2(
             "thead",
@@ -5779,12 +5804,12 @@ var staged = require_staged_dialog();
                   h2(
                     "div",
                     { className: "wbs-actions" },
-                    h2("button", { className: "wbs-btn sm", title: text(lang, "links"), onClick: function() {
+                    h2("button", { className: "wbs-btn sm", title: text(lang, "links") + " \xB7 " + String(s.siteLinks ? s.siteLinks.length : 0), "aria-label": text(lang, "links"), onClick: function() {
                       setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" });
-                    } }, h2(Icon2, { name: "link", size: 12 }), String(s.siteLinks ? s.siteLinks.length : 0)),
-                    h2("button", { className: "wbs-btn sm", title: text(lang, "dirs"), onClick: function() {
+                    } }, h2(Icon2, { name: "link", size: 12 })),
+                    h2("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " \xB7 " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function() {
                       setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" });
-                    } }, h2(Icon2, { name: "folder", size: 12 }), String(s.dirs ? s.dirs.length : 0)),
+                    } }, h2(Icon2, { name: "folder", size: 12 })),
                     h2(host.Slot, {
                       slot: "item.actions",
                       item: { kind: "site", id: s.id, title: s.siteName },
@@ -5905,7 +5930,7 @@ var staged = require_staged_dialog();
   injectCss();
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.18.1",
+    version: "1.18.2",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },

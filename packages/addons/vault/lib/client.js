@@ -1508,6 +1508,8 @@ var require_styles = __commonJS({
       ".wbv-btn:active:enabled{background:color-mix(in srgb,var(--wb-accent) 14%,var(--wb-card))}",
       ".wbv-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
       ".wbv-btn:disabled{opacity:.45;cursor:not-allowed}",
+      ".wbv-btn.wbv-slot-icon{width:28px;min-height:26px;padding:0;flex:none}",
+      ".wbv-btn.wbv-slot-icon svg{flex:none}",
       ".wbv-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted,#fff);font-weight:600}",
       ".wbv-btn.primary:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 86%,var(--wb-muted));border-color:transparent}",
       ".wbv-btn.primary:active:enabled{background:color-mix(in srgb,var(--wb-accent) 78%,var(--wb-muted))}",
@@ -1945,10 +1947,11 @@ var require_client_common = __commonJS({
         var h = props.h;
         return h("button", {
           type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : ""),
+          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
           disabled: props.disabled,
           onClick: props.onClick,
           title: props.title,
+          "aria-label": props["aria-label"],
           children: props.children
         });
       }
@@ -2347,9 +2350,14 @@ var require_slot_bind_site_groups = __commonJS({
           null,
           h(
             C.Btn,
-            { h, title: en ? "Credential groups" : "\u51ED\u636E\u5206\u7EC4", onClick: openDialog },
-            Key ? h(Key, { size: 12, strokeWidth: 2, "aria-hidden": "true" }) : null,
-            en ? "Groups" : "\u51ED\u636E\u5206\u7EC4"
+            {
+              h,
+              title: en ? "Credential groups" : "\u51ED\u636E\u5206\u7EC4",
+              "aria-label": en ? "Credential groups" : "\u51ED\u636E\u5206\u7EC4",
+              className: "wbv-slot-icon",
+              onClick: openDialog
+            },
+            Key ? h(Key, { size: 13, strokeWidth: 2, "aria-hidden": "true" }) : null
           ),
           openS[0] ? h(
             Dialog,
@@ -5133,7 +5141,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.11",
+    version: "0.7.12",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

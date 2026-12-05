@@ -139,7 +139,10 @@ const tree = rt.tree;
 assert(byClass(tree, "wbs-caret").every(function (n) { return !cls(n).includes("plain"); }), "树里没有根节点行");
 const scoped = byClass(tree, "wbs-tree")[0];
 assert(!walk(scoped, []).some(function (n) { return n === "全部站点"; }), "树里没有「全部站点」行");
-assert(walk(byClass(tree, "wbs-crumbs")[0], []).some(function (n) { return n === "全部站点"; }), "根入口保留在面包屑");
+const crumbsEl = byClass(tree, "wbs-crumbs")[0];
+const homeCrumb = byClass(crumbsEl, "wbs-crumb").find(function (n) { return cls(n).includes("home"); });
+assert(homeCrumb && homeCrumb.props["aria-label"] === "全部站点", "根入口保留在面包屑（房子图标按钮）");
+assert(typeof crumbsEl.props.onWheel === "function", "面包屑可横向滚动查看深路径");
 const nodes = byClass(tree, "wbs-node");
 assert(nodes.length === 2, "根级两个目录各一行，得到 " + nodes.length);
 

@@ -96,9 +96,14 @@ module.exports = function createSlotBindSiteGroups(deps) {
       null,
       h(
         C.Btn,
-        { h: h, title: en ? "Credential groups" : "凭据分组", onClick: openDialog },
-        Key ? h(Key, { size: 12, strokeWidth: 2, "aria-hidden": "true" }) : null,
-        en ? "Groups" : "凭据分组",
+        {
+          h: h,
+          title: en ? "Credential groups" : "凭据分组",
+          "aria-label": en ? "Credential groups" : "凭据分组",
+          className: "wbv-slot-icon",
+          onClick: openDialog,
+        },
+        Key ? h(Key, { size: 13, strokeWidth: 2, "aria-hidden": "true" }) : null,
       ),
       openS[0]
         ? h(
