@@ -5,6 +5,8 @@
 // 约定：
 // - 本文件不 import 任何业务域，只依赖 ./filter-checklist.cjs；
 // - 候选来源二选一：items（本地数组，本地过滤）或 fetchPage(query, page)（远端分页）；
+// - selectAll=true 时清单头部出现「全选」：一键把当前候选全部选中（候选是静态清单时即全部）；
+//   不传则完全没有这个按钮，其它调用方不受影响；
 // - 外壳 class 由调用方传 classes 决定（沿用各插件既有下拉样式），本文件不写死配色。
 "use strict";
 
@@ -21,6 +23,7 @@ var DEFAULT_TEXTS = {
   noMatch: "没有匹配项",
   loading: "加载中…",
   noMore: "没有更多",
+  selectAll: "全选",
 };
 
 function asText(x) {
@@ -253,6 +256,13 @@ function SearchPicker(props) {
               commit([]);
               queryS[1]("");
             },
+            onSelectAll: props.selectAll
+              ? function () {
+                  var pool = remote ? rows : allItems;
+                  commit(pool.map(function (x) { return String(x.id); }));
+                }
+              : null,
+            selectAllText: texts.selectAll,
             searchPlaceholder: texts.searchPlaceholder,
             loading: loading,
             hasMore: hasMore,

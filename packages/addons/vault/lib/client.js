@@ -1523,6 +1523,11 @@ var require_filter_checklist_styles = __commonJS({
       ".wbck-clear:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
       ".wbck-clear:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbck-clear:disabled{opacity:.4;cursor:not-allowed}",
+      // 「全选」与「清空」同一外形：两者都是头部的小号文字按钮，只靠位置区分。
+      ".wbck-all{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
+      ".wbck-all:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
+      ".wbck-all:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbck-all:disabled{opacity:.4;cursor:not-allowed}",
       ".wbck-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:10px;padding:2px}",
       ".wbck-opt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;font-size:12.5px;cursor:pointer}",
       ".wbck-opt:hover{background:color-mix(in srgb, currentColor 7%, transparent)}",
@@ -1666,6 +1671,13 @@ var require_styles = __commonJS({
       ".wbv-toolbar>.wbv-search{flex:0 1 260px;width:260px;max-width:100%}",
       ".wbv-toolbar>.wbv-select{flex:0 0 auto;width:auto;min-width:120px}",
       ".wbv-toolbar-tail{flex:1 1 auto}",
+      // 类型筛选下拉（共享 search-picker）：外形对齐同排的搜索框/下拉，浮层只用主题 token。
+      ".wbv-filter{position:relative;display:inline-flex;flex:none;min-width:0}",
+      ".wbv-filter-btn{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:30px;padding:5px 9px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}",
+      ".wbv-filter-btn:hover:enabled{border-color:color-mix(in srgb,var(--wb-accent) 52%,var(--wb-border))}",
+      ".wbv-filter-btn.on{border-color:color-mix(in srgb,var(--wb-accent) 62%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 9%,var(--wb-surface))}",
+      ".wbv-filter-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbv-filter-menu{position:absolute;z-index:60;top:calc(100% + 6px);left:0;width:236px;max-height:320px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 14px 34px color-mix(in srgb,var(--wb-muted) 32%,transparent)}",
       /* ---------- 按钮 ---------- */
       ".wbv-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:0 11px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;font:inherit;font-size:12.5px;white-space:nowrap;cursor:pointer;transition:background 140ms ease,border-color 140ms ease,color 140ms ease}",
       ".wbv-btn:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-card));border-color:color-mix(in srgb,var(--wb-accent) 52%,var(--wb-border))}",
@@ -1705,8 +1717,6 @@ var require_styles = __commonJS({
       ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
       ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
       /* 集合弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
-      ".wbv-colorrow{display:flex;align-items:center;gap:10px}",
-      ".wbv-colorchip{width:26px;height:26px;flex:none;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-accent)}",
       ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
       ".wbv-choice:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border))}",
       ".wbv-choice:has(input:checked){border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-surface))}",
@@ -3297,6 +3307,15 @@ var require_kinds = __commonJS({
         return hh("span", { key: label, className: "wbv-pill" }, label);
       }));
     }
+    function matchesKinds(row, picked) {
+      var want = picked || [];
+      if (!want.length) return false;
+      var kinds = kindsOf(row);
+      if (!kinds.length) return want.indexOf("other") >= 0;
+      return kinds.some(function(kind) {
+        return want.indexOf(kind) >= 0;
+      });
+    }
     function toggleKind(list, kind) {
       var arr = (list || []).slice();
       var at = arr.indexOf(kind);
@@ -3328,9 +3347,423 @@ var require_kinds = __commonJS({
       kindLabels,
       kindsText,
       kindPills,
+      matchesKinds,
       toggleKind,
       kindChecks
     };
+  }
+});
+
+// packages/addons/lib/filter-checklist.cjs
+var require_filter_checklist = __commonJS({
+  "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    var NEAR = 24;
+    function nearBottom(el, threshold) {
+      if (!el) return false;
+      var gap = Number(threshold);
+      if (!isFinite(gap) || gap < 0) gap = NEAR;
+      return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
+    }
+    function FilterChecklist(props) {
+      var items = props.items || [];
+      var selected = props.selected || [];
+      var disabled = props.disabled === true;
+      var loading = props.loading === true;
+      var hasMore = props.hasMore === true;
+      var query = props.query || "";
+      var total = typeof props.total === "number" ? props.total : items.length;
+      var title = props.title || "\u5168\u90E8";
+      var selectedText = props.selectedText || "\u5DF2\u9009";
+      var clearText = props.clearText || "\u6E05\u7A7A";
+      var searchPlaceholder = props.searchPlaceholder || "\u641C\u7D22";
+      var emptyText = props.emptyText || "\u6682\u65E0\u6570\u636E";
+      var noMatchText = props.noMatchText || "\u6CA1\u6709\u5339\u914D\u9879";
+      var loadingText = props.loadingText || "\u52A0\u8F7D\u4E2D\u2026";
+      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "\u6CA1\u6709\u66F4\u591A";
+      var onToggle = props.onToggle || function() {
+      };
+      var onQuery = props.onQuery || function() {
+      };
+      var onLoadMore = props.onLoadMore;
+      var onClear = props.onClear || function() {
+      };
+      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
+      var selectAllText = props.selectAllText || "\u5168\u9009";
+      var single = props.mode === "single";
+      var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
+      function toggle(id) {
+        if (disabled) return;
+        onToggle(id);
+      }
+      function scroll(e) {
+        if (disabled || loading || !hasMore || !onLoadMore) return;
+        if (nearBottom(e.currentTarget)) onLoadMore();
+      }
+      var head = h(
+        "div",
+        { className: "wbck-head" },
+        h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
+        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
+        !single && onSelectAll ? h("button", {
+          type: "button",
+          className: "wbck-all",
+          title: selectAllText,
+          disabled,
+          onClick: function() {
+            if (disabled) return;
+            onSelectAll();
+          }
+        }, selectAllText) : null,
+        !single && (selected.length || query) ? h("button", {
+          type: "button",
+          className: "wbck-clear",
+          title: clearText,
+          disabled,
+          onClick: function() {
+            if (disabled) return;
+            onClear();
+          }
+        }, clearText) : null
+      );
+      var body;
+      if (!items.length) {
+        body = h("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
+      } else {
+        body = items.map(function(x) {
+          var on = selected.indexOf(String(x.id)) >= 0;
+          if (single) {
+            return h(
+              "button",
+              {
+                key: x.id,
+                type: "button",
+                role: "radio",
+                "aria-checked": on ? "true" : "false",
+                className: "wbck-opt" + (on ? " is-on" : ""),
+                disabled,
+                onClick: function() {
+                  if (disabled) return;
+                  onPick(x.id);
+                }
+              },
+              h("span", { className: "wbck-nm", title: x.name }, x.name),
+              x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
+            );
+          }
+          return h(
+            "label",
+            { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
+            h("input", {
+              type: "checkbox",
+              checked: on,
+              disabled,
+              onChange: function() {
+                toggle(x.id);
+              }
+            }),
+            h("span", { className: "wbck-nm", title: x.name }, x.name),
+            x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
+          );
+        });
+        var more = loading ? loadingText : hasMore ? "" : noMoreText;
+        if (more) body = body.concat([h("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
+      }
+      return h(
+        "div",
+        { className: "wbck", "data-role": "checklist" },
+        h(
+          "div",
+          { className: "wbck-search" },
+          h("input", {
+            type: "search",
+            autoFocus: props.autoFocus !== false,
+            className: "wbck-input",
+            placeholder: searchPlaceholder,
+            "aria-label": searchPlaceholder,
+            value: query,
+            disabled,
+            onChange: function(e) {
+              onQuery(e.target.value);
+            }
+          })
+        ),
+        props.beforeHead || null,
+        head,
+        h("div", {
+          className: "wbck-list",
+          onScroll: scroll,
+          role: single ? "radiogroup" : void 0,
+          "aria-label": single ? props.groupLabel || searchPlaceholder : void 0,
+          "aria-busy": loading ? "true" : "false"
+        }, body)
+      );
+    }
+    module2.exports = FilterChecklist;
+    module2.exports.nearBottom = nearBottom;
+  }
+});
+
+// packages/addons/lib/search-picker.cjs
+var require_search_picker = __commonJS({
+  "packages/addons/lib/search-picker.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    var FilterChecklist = require_filter_checklist();
+    var DEFAULT_TEXTS = {
+      all: "\u5168\u90E8",
+      selected: "\u5DF2\u9009",
+      clear: "\u6E05\u7A7A",
+      searchPlaceholder: "\u641C\u7D22",
+      empty: "\u6682\u65E0\u6570\u636E",
+      noMatch: "\u6CA1\u6709\u5339\u914D\u9879",
+      loading: "\u52A0\u8F7D\u4E2D\u2026",
+      noMore: "\u6CA1\u6709\u66F4\u591A",
+      selectAll: "\u5168\u9009"
+    };
+    function asText(x) {
+      return String(x == null ? "" : x).toLowerCase();
+    }
+    function filterLocal(items, query) {
+      var q = String(query || "").trim();
+      if (!q) return items;
+      var needle = asText(q);
+      return items.filter(function(x) {
+        return asText(x.name).indexOf(needle) >= 0 || asText(x.meta).indexOf(needle) >= 0;
+      });
+    }
+    function useRemoteSource(conf) {
+      var RT = conf.React || React;
+      var open = conf.open;
+      var query = conf.query;
+      var fetchPage = conf.fetchPage;
+      var pageSize = conf.pageSize;
+      var debounce = conf.debounce;
+      var dedupe = conf.dedupe;
+      var mapPage = conf.mapPage;
+      var reloadKey = conf.reloadKey;
+      var rowsS = RT.useState([]);
+      var totalS = RT.useState(0);
+      var pageS = RT.useState(0);
+      var moreS = RT.useState(false);
+      var loadS = RT.useState(false);
+      var seq = RT.useRef ? RT.useRef(0) : { current: 0 };
+      function load(q, pageNumber, append) {
+        var mine = ++seq.current;
+        loadS[1](true);
+        return Promise.resolve(fetchPage(q, pageNumber)).then(function(raw) {
+          if (mine !== seq.current) return;
+          loadS[1](false);
+          var next = mapPage ? mapPage(raw, pageNumber) : raw || {};
+          var list = next.rows || [];
+          rowsS[1](function(prev) {
+            if (!append) return list;
+            var joined = dedupe === false ? prev.concat(list) : prev.concat(list);
+            if (dedupe === false) return joined;
+            var seen = {};
+            return joined.filter(function(x) {
+              var key = String(x.id);
+              if (seen[key]) return false;
+              seen[key] = true;
+              return true;
+            });
+          });
+          totalS[1](typeof next.total === "number" ? next.total : list.length);
+          pageS[1](next.page || pageNumber);
+          moreS[1](!!next.hasMore);
+        }).catch(function() {
+          if (mine === seq.current) loadS[1](false);
+        });
+      }
+      RT.useEffect(
+        function() {
+          if (!open) return void 0;
+          var timer = setTimeout(
+            function() {
+              load(query, 1, false);
+            },
+            query ? debounce : 0
+          );
+          return function() {
+            clearTimeout(timer);
+          };
+        },
+        [open, query, reloadKey]
+      );
+      return {
+        rows: rowsS[0],
+        total: totalS[0],
+        page: pageS[0],
+        hasMore: moreS[0],
+        loading: loadS[0],
+        loadQuery: load,
+        reset: function() {
+          seq.current += 1;
+          rowsS[1]([]);
+          totalS[1](0);
+          pageS[1](0);
+          moreS[1](false);
+          loadS[1](false);
+        }
+      };
+    }
+    function SearchPicker(props) {
+      var RT = props.React || React;
+      var texts = Object.assign({}, DEFAULT_TEXTS, props.texts || {});
+      var classes = props.classes || {};
+      var mode = props.mode === "single" ? "single" : "multi";
+      var disabled = props.disabled === true;
+      var selected = (props.selected || []).map(String);
+      var items = props.items || null;
+      var fetchPage = props.fetchPage || null;
+      var pageSize = props.pageSize || 20;
+      var debounce = props.debounce === void 0 ? 200 : props.debounce;
+      var allItems = items || [];
+      var openS = RT.useState(false);
+      var open = openS[0];
+      var queryS = RT.useState("");
+      var query = queryS[0];
+      var boxRef = RT.useRef ? RT.useRef(null) : { current: null };
+      var remote = fetchPage ? useRemoteSource({
+        React: RT,
+        open,
+        query,
+        fetchPage,
+        pageSize,
+        debounce,
+        dedupe: props.dedupe,
+        mapPage: props.mapPage,
+        reloadKey: props.reloadKey
+      }) : null;
+      var rows = remote ? remote.rows : filterLocal(allItems, query);
+      var loading = remote ? remote.loading : false;
+      var total = remote ? remote.total : rows.length;
+      var hasMore = remote ? remote.hasMore : false;
+      RT.useEffect(function() {
+        if (!open || typeof document === "undefined") return void 0;
+        function onDown(e) {
+          var box = boxRef.current;
+          if (box && !box.contains(e.target)) openS[1](false);
+        }
+        function onKey(e) {
+          if (e.key === "Escape") openS[1](false);
+        }
+        document.addEventListener("mousedown", onDown);
+        document.addEventListener("keydown", onKey);
+        return function() {
+          document.removeEventListener("mousedown", onDown);
+          document.removeEventListener("keydown", onKey);
+        };
+      }, [open]);
+      function commit(next) {
+        if (props.onChange) props.onChange(next);
+      }
+      function toggle(id) {
+        if (disabled) return;
+        var key = String(id);
+        if (mode === "single") {
+          openS[1](false);
+          if (props.onPick) props.onPick(key, rowOf(key));
+          commit([key]);
+          return;
+        }
+        var next = selected.slice();
+        var i = next.indexOf(key);
+        if (i >= 0) next.splice(i, 1);
+        else next.push(key);
+        commit(next);
+      }
+      function rowOf(id) {
+        var hit = rows.filter(function(x) {
+          return String(x.id) === String(id);
+        })[0];
+        if (hit) return hit;
+        return (allItems || []).filter(function(x) {
+          return String(x.id) === String(id);
+        })[0] || null;
+      }
+      var label = props.label || texts.all;
+      var caret = props.caret === void 0 ? "\u25BE" : props.caret;
+      var count = selected.length;
+      var chips = props.renderSelected ? props.renderSelected({ ids: selected, toggle, nameOf: props.nameOf || rowOf, texts }) : null;
+      return h(
+        "div",
+        { className: classes.root, ref: boxRef },
+        h(
+          "button",
+          {
+            type: "button",
+            className: classes.btn + (count ? " " + (classes.btnOn || "is-on") : ""),
+            "aria-haspopup": "dialog",
+            "aria-expanded": open ? "true" : "false",
+            disabled,
+            onClick: function(e) {
+              if (props.stopPropagation) e.stopPropagation();
+              openS[1](!open);
+            }
+          },
+          props.icon ? props.icon : null,
+          label + (count ? " \xB7 " + count : ""),
+          typeof caret === "function" ? caret : caret
+        ),
+        chips,
+        open ? h(
+          "div",
+          {
+            className: classes.menu,
+            role: props.menuRole,
+            style: props.menuStyle,
+            onClick: props.stopPropagation ? function(e) {
+              e.stopPropagation();
+            } : void 0
+          },
+          h(FilterChecklist, {
+            mode,
+            items: rows,
+            selected,
+            onToggle: toggle,
+            onPick: toggle,
+            query,
+            onQuery: queryS[1],
+            title: props.title || label,
+            total,
+            selectedText: texts.selected,
+            clearText: texts.clear,
+            onClear: function() {
+              commit([]);
+              queryS[1]("");
+            },
+            onSelectAll: props.selectAll ? function() {
+              var pool = remote ? rows : allItems;
+              commit(pool.map(function(x) {
+                return String(x.id);
+              }));
+            } : null,
+            selectAllText: texts.selectAll,
+            searchPlaceholder: texts.searchPlaceholder,
+            loading,
+            hasMore,
+            onLoadMore: remote ? function() {
+              remote.loadQuery(query, (remote.page || 1) + 1, true);
+            } : void 0,
+            emptyText: texts.empty,
+            noMatchText: texts.noMatch,
+            loadingText: texts.loading,
+            noMoreText: texts.noMore,
+            groupLabel: props.title || label,
+            autoFocus: props.autoFocus,
+            beforeHead: props.beforeHead || null
+          }),
+          props.footer || null
+        ) : null
+      );
+    }
+    module2.exports = SearchPicker;
+    module2.exports.filterLocal = filterLocal;
+    module2.exports.DEFAULT_TEXTS = DEFAULT_TEXTS;
   }
 });
 
@@ -3357,6 +3790,10 @@ var require_secrets = __commonJS({
     var KeyIcon = GLYPHS2["key-round"];
     var K = require_kinds();
     var KIND_LABEL = K.KIND_LABEL;
+    var KIND_ITEMS = K.CREATABLE_KINDS.map(function(kind) {
+      return { id: kind, name: KIND_LABEL[kind] || kind };
+    });
+    var SearchPicker = require_search_picker();
     module2.exports = function SecretsView(props) {
       var h = props.h;
       var api = props.api;
@@ -3364,7 +3801,7 @@ var require_secrets = __commonJS({
       var React = props.React;
       var listS = React.useState({ loading: true, rows: [], error: "" });
       var qS = React.useState("");
-      var kindS = React.useState("");
+      var kindsS = React.useState(K.CREATABLE_KINDS.slice());
       var statusS = React.useState(null);
       var setsS = React.useState([]);
       var formS = React.useState(emptyForm());
@@ -3392,7 +3829,10 @@ var require_secrets = __commonJS({
           return Object.assign({}, old, { loading: true });
         });
         Promise.all([
-          C.call(api, "vault.secretList", { q: qS[0], kind: kindS[0] || void 0 }),
+          // 类型不走服务端 kind 参数：列表本来就全量返回（不分页），在渲染前按多选结果过滤，
+          // 勾选/取消就立即生效，不会出现「请求带的是上一次筛选值」的晚一拍问题。
+          // 将来若给凭据列表加分页，必须把这段过滤搬回服务端（listSecrets 的 kinds 数组）。
+          C.call(api, "vault.secretList", { q: qS[0] }),
           C.call(api, "vault.status").catch(function() {
             return null;
           }),
@@ -3563,7 +4003,12 @@ var require_secrets = __commonJS({
       if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
       if (guard.locked) return h(Lock2.Panel, { h, C, lang, error: guard.error });
       var locked = statusS[0] && statusS[0].locked;
-      var filtered = Boolean(qS[0] || kindS[0]);
+      var pickedKinds = kindsS[0] || [];
+      var allKindsPicked = pickedKinds.length >= K.CREATABLE_KINDS.length;
+      var visibleRows = pickedKinds.length ? rows.filter(function(row) {
+        return K.matchesKinds(row, pickedKinds);
+      }) : [];
+      var filtered = Boolean(qS[0] || !allKindsPicked);
       var columns = [
         { key: "name", label: "\u540D\u79F0" },
         { key: "kind", label: "\u7C7B\u578B", className: "wbv-c-kind" },
@@ -3637,28 +4082,42 @@ var require_secrets = __commonJS({
               if (e.key === "Enter") load();
             }
           }),
-          h(
-            P.Select,
-            {
-              h,
-              value: kindS[0],
-              "aria-label": "\u6309\u7C7B\u578B\u7B5B\u9009",
-              onChange: function(e) {
-                kindS[1](e.target.value);
-                setTimeout(load, 0);
-              }
+          h(SearchPicker, {
+            h,
+            React,
+            mode: "multi",
+            selectAll: true,
+            label: "\u7C7B\u578B",
+            title: "\u51ED\u636E\u7C7B\u578B",
+            items: KIND_ITEMS,
+            selected: pickedKinds,
+            autoFocus: false,
+            classes: { root: "wbv-filter", btn: "wbv-filter-btn", btnOn: "on", menu: "wbv-filter-menu" },
+            texts: {
+              all: "\u51ED\u636E\u7C7B\u578B",
+              selected: "\u5DF2\u9009",
+              clear: "\u6E05\u7A7A",
+              selectAll: "\u5168\u9009",
+              searchPlaceholder: "\u641C\u7D22\u7C7B\u578B",
+              empty: "\u6CA1\u6709\u53EF\u9009\u7C7B\u578B",
+              noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u7C7B\u578B",
+              noMore: "\u5171 " + K.CREATABLE_KINDS.length + " \u79CD\u7C7B\u578B"
             },
-            h("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"),
-            K.CREATABLE_KINDS.map(function(k) {
-              return h("option", { key: k, value: k }, KIND_LABEL[k]);
-            })
-          ),
+            onChange: function(next) {
+              kindsS[1](next);
+            }
+          }),
           h("span", { className: "wbv-toolbar-tail" }),
-          h("span", { className: "wbv-muted" }, listS[0].loading ? "\u8BFB\u53D6\u4E2D\u2026" : rows.length + " \u6761")
+          h("span", { className: "wbv-muted" }, listS[0].loading ? "\u8BFB\u53D6\u4E2D\u2026" : visibleRows.length + " \u6761")
         ),
         locked ? h(C.Notice, { h, kind: "error", text: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF1A\u65B0\u589E\u3001\u7F16\u8F91\u548C\u67E5\u770B\u660E\u6587\u90FD\u9700\u8981\u5148\u7528\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u89E3\u9501\u300D\uFF0C\u6216\u76F4\u63A5\u4FDD\u5B58\u65F6\u6309\u63D0\u793A\u89E3\u9501\u3002" }) : null,
         h(C.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
-        listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : rows.length === 0 ? h(
+        listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : !pickedKinds.length ? h(P.EmptyState, {
+          h,
+          icon: KeyIcon,
+          title: "\u672A\u9009\u62E9\u7C7B\u578B",
+          hint: "\u7C7B\u578B\u7B5B\u9009\u91CC\u81F3\u5C11\u8981\u52FE\u9009\u4E00\u79CD\u7C7B\u578B\uFF1B\u70B9\u300C\u5168\u9009\u300D\u53EF\u4EE5\u6062\u590D\u663E\u793A\u5168\u90E8\u51ED\u636E\u3002"
+        }) : visibleRows.length === 0 ? h(
           P.EmptyState,
           {
             h,
@@ -3667,7 +4126,7 @@ var require_secrets = __commonJS({
             hint: filtered ? "\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u8BD5\u8BD5\u3002" : "\u65B0\u589E\u4E00\u6761\u540E\uFF0C\u628A\u5B83\u52A0\u5165\u96C6\u5408\uFF1B\u7AD9\u70B9\u8D26\u53F7\u4F1A\u81EA\u52A8\u7528\u8D26\u53F7 id \u4F5C\u4E3A\u96C6\u5408\u540D\uFF0C\u5E76\u628A\u767B\u5F55\u540D\u5199\u8FDB\u8D26\u53F7\u3002"
           },
           filtered ? null : h(C.Btn, { h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E"))
-        ) : h(P.DataTable, { h, label: "\u51ED\u636E\u5217\u8868", columns, rows, renderRow }),
+        ) : h(P.DataTable, { h, label: "\u51ED\u636E\u5217\u8868", columns, rows: visibleRows, renderRow }),
         editingS[0] ? h(FormDialog, {
           h,
           React,
@@ -3831,146 +4290,6 @@ var require_secrets = __commonJS({
   }
 });
 
-// packages/addons/lib/filter-checklist.cjs
-var require_filter_checklist = __commonJS({
-  "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var NEAR = 24;
-    function nearBottom(el, threshold) {
-      if (!el) return false;
-      var gap = Number(threshold);
-      if (!isFinite(gap) || gap < 0) gap = NEAR;
-      return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
-    }
-    function FilterChecklist(props) {
-      var items = props.items || [];
-      var selected = props.selected || [];
-      var disabled = props.disabled === true;
-      var loading = props.loading === true;
-      var hasMore = props.hasMore === true;
-      var query = props.query || "";
-      var total = typeof props.total === "number" ? props.total : items.length;
-      var title = props.title || "\u5168\u90E8";
-      var selectedText = props.selectedText || "\u5DF2\u9009";
-      var clearText = props.clearText || "\u6E05\u7A7A";
-      var searchPlaceholder = props.searchPlaceholder || "\u641C\u7D22";
-      var emptyText = props.emptyText || "\u6682\u65E0\u6570\u636E";
-      var noMatchText = props.noMatchText || "\u6CA1\u6709\u5339\u914D\u9879";
-      var loadingText = props.loadingText || "\u52A0\u8F7D\u4E2D\u2026";
-      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "\u6CA1\u6709\u66F4\u591A";
-      var onToggle = props.onToggle || function() {
-      };
-      var onQuery = props.onQuery || function() {
-      };
-      var onLoadMore = props.onLoadMore;
-      var onClear = props.onClear || function() {
-      };
-      var single = props.mode === "single";
-      var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
-      function toggle(id) {
-        if (disabled) return;
-        onToggle(id);
-      }
-      function scroll(e) {
-        if (disabled || loading || !hasMore || !onLoadMore) return;
-        if (nearBottom(e.currentTarget)) onLoadMore();
-      }
-      var head = h(
-        "div",
-        { className: "wbck-head" },
-        h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
-        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
-        !single && (selected.length || query) ? h("button", {
-          type: "button",
-          className: "wbck-clear",
-          title: clearText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onClear();
-          }
-        }, clearText) : null
-      );
-      var body;
-      if (!items.length) {
-        body = h("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
-      } else {
-        body = items.map(function(x) {
-          var on = selected.indexOf(String(x.id)) >= 0;
-          if (single) {
-            return h(
-              "button",
-              {
-                key: x.id,
-                type: "button",
-                role: "radio",
-                "aria-checked": on ? "true" : "false",
-                className: "wbck-opt" + (on ? " is-on" : ""),
-                disabled,
-                onClick: function() {
-                  if (disabled) return;
-                  onPick(x.id);
-                }
-              },
-              h("span", { className: "wbck-nm", title: x.name }, x.name),
-              x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
-            );
-          }
-          return h(
-            "label",
-            { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
-            h("input", {
-              type: "checkbox",
-              checked: on,
-              disabled,
-              onChange: function() {
-                toggle(x.id);
-              }
-            }),
-            h("span", { className: "wbck-nm", title: x.name }, x.name),
-            x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
-          );
-        });
-        var more = loading ? loadingText : hasMore ? "" : noMoreText;
-        if (more) body = body.concat([h("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
-      }
-      return h(
-        "div",
-        { className: "wbck", "data-role": "checklist" },
-        h(
-          "div",
-          { className: "wbck-search" },
-          h("input", {
-            type: "search",
-            autoFocus: props.autoFocus !== false,
-            className: "wbck-input",
-            placeholder: searchPlaceholder,
-            "aria-label": searchPlaceholder,
-            value: query,
-            disabled,
-            onChange: function(e) {
-              onQuery(e.target.value);
-            }
-          })
-        ),
-        props.beforeHead || null,
-        head,
-        h("div", {
-          className: "wbck-list",
-          onScroll: scroll,
-          role: single ? "radiogroup" : void 0,
-          "aria-label": single ? props.groupLabel || searchPlaceholder : void 0,
-          "aria-busy": loading ? "true" : "false"
-        }, body)
-      );
-    }
-    module2.exports = FilterChecklist;
-    module2.exports.nearBottom = nearBottom;
-  }
-});
-
 // packages/addons/vault/client/views/sets.cjs
 var require_sets = __commonJS({
   "packages/addons/vault/client/views/sets.cjs"(exports2, module2) {
@@ -4061,7 +4380,7 @@ var require_sets = __commonJS({
         });
       }
       function startCreate() {
-        draftS[1]({ name: "", description: "", color: "", secretIds: [], prevSecretIds: [] });
+        draftS[1]({ name: "", description: "", secretIds: [], prevSecretIds: [] });
         pickQS[1]("");
         msgS[1]("");
       }
@@ -4074,7 +4393,6 @@ var require_sets = __commonJS({
           id: set.id,
           name: set.name,
           description: set.description || "",
-          color: set.color || "",
           secretIds: ids,
           prevSecretIds: ids.slice()
         });
@@ -4093,8 +4411,7 @@ var require_sets = __commonJS({
         });
         var body = {
           name: String(d.name).trim(),
-          description: d.description || "",
-          color: d.color || ""
+          description: d.description || ""
         };
         if (secrets.length) body.secrets = secrets;
         var req = d.id ? C.call(api, "vault.setUpdate", Object.assign({ id: d.id }, body)) : C.call(api, "vault.setCreate", body);
@@ -4220,7 +4537,6 @@ var require_sets = __commonJS({
                 h(
                   "div",
                   { className: "wbv-item-top" },
-                  h("span", { className: "wbv-dot", style: set.color ? { background: set.color } : null }),
                   h("span", { className: "wbv-item-title" }, set.name),
                   h("span", { className: "wbv-grow" }),
                   h("span", { className: "wbv-pill" }, (set.secretCount || 0) + " \u6761")
@@ -4348,35 +4664,6 @@ var require_sets = __commonJS({
                         draftS[1](Object.assign({}, draftS[0], { description: e.target.value }));
                       }
                     })
-                  ),
-                  hh(
-                    C.Field,
-                    {
-                      h: hh,
-                      label: "\u989C\u8272",
-                      hint: "\u7559\u7A7A\u4F7F\u7528\u4E3B\u9898\u5F3A\u8C03\u8272\uFF1B\u5EFA\u8BAE\u586B --wb-accent \u4E00\u7C7B\u4E3B\u9898 token\uFF0C\u4E5F\u53EF\u586B\u8272\u503C"
-                    },
-                    hh(
-                      "div",
-                      { className: "wbv-colorrow" },
-                      hh("span", {
-                        className: "wbv-colorchip",
-                        style: { background: String(draftS[0].color || "").trim() || "var(--wb-accent)" },
-                        "aria-hidden": "true"
-                      }),
-                      hh(
-                        "div",
-                        { className: "wbv-grow" },
-                        hh(P.Input, {
-                          h: hh,
-                          value: draftS[0].color,
-                          placeholder: "\u5982 --wb-accent",
-                          onChange: function(e) {
-                            draftS[1](Object.assign({}, draftS[0], { color: e.target.value }));
-                          }
-                        })
-                      )
-                    )
                   )
                 );
               },
@@ -4882,7 +5169,6 @@ var require_groups = __commonJS({
                 h("input", { type: "checkbox", checked: on, disabled: busyS[0], onChange: function() {
                   toggleSet(openS[0].group, set);
                 } }),
-                h("span", { className: "wbv-dot", style: { background: set.color || "var(--wb-accent)" } }),
                 h("span", null, set.name),
                 h("span", { className: "wbv-muted" }, " \xB7 " + (set.secretCount || 0) + " \u6761")
               );
@@ -5122,7 +5408,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.29",
+    version: "0.7.30",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

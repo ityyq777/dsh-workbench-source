@@ -4377,6 +4377,8 @@ var require_filter_checklist = __commonJS({
       var onLoadMore = props.onLoadMore;
       var onClear = props.onClear || function() {
       };
+      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
+      var selectAllText = props.selectAllText || "\u5168\u9009";
       var single = props.mode === "single";
       var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
       function toggle(id) {
@@ -4392,6 +4394,16 @@ var require_filter_checklist = __commonJS({
         { className: "wbck-head" },
         h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
         !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
+        !single && onSelectAll ? h("button", {
+          type: "button",
+          className: "wbck-all",
+          title: selectAllText,
+          disabled,
+          onClick: function() {
+            if (disabled) return;
+            onSelectAll();
+          }
+        }, selectAllText) : null,
         !single && (selected.length || query) ? h("button", {
           type: "button",
           className: "wbck-clear",

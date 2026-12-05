@@ -30,6 +30,11 @@ var KeyIcon = GLYPHS["key-round"];
 
 var K = require("../ui/kinds.cjs");
 var KIND_LABEL = K.KIND_LABEL;
+// 类型筛选的候选是静态八项；SearchPicker 传 items 时走本地过滤，不需要任何 action。
+var KIND_ITEMS = K.CREATABLE_KINDS.map(function (kind) {
+  return { id: kind, name: KIND_LABEL[kind] || kind };
+});
+var SearchPicker = require("../../../lib/search-picker.cjs");
 
 module.exports = function SecretsView(props) {
   var h = props.h;
@@ -39,7 +44,8 @@ module.exports = function SecretsView(props) {
 
   var listS = React.useState({ loading: true, rows: [], error: "" });
   var qS = React.useState("");
-  var kindS = React.useState("");
+  // 类型筛选默认全选：与「不筛选」等价，用户取消勾选后才真正收窄。
+  var kindsS = React.useState(K.CREATABLE_KINDS.slice());
   var statusS = React.useState(null);
   var setsS = React.useState([]);
   var formS = React.useState(emptyForm());
@@ -67,7 +73,10 @@ module.exports = function SecretsView(props) {
     var seq = (inflight.seq += 1);
     listS[1](function (old) { return Object.assign({}, old, { loading: true }); });
     Promise.all([
-      C.call(api, "vault.secretList", { q: qS[0], kind: kindS[0] || undefined }),
+      // 类型不走服务端 kind 参数：列表本来就全量返回（不分页），在渲染前按多选结果过滤，
+      // 勾选/取消就立即生效，不会出现「请求带的是上一次筛选值」的晚一拍问题。
+      // 将来若给凭据列表加分页，必须把这段过滤搬回服务端（listSecrets 的 kinds 数组）。
+      C.call(api, "vault.secretList", { q: qS[0] }),
       C.call(api, "vault.status").catch(function () { return null; }),
       C.call(api, "vault.setList", {}).catch(function () { return { items: [] }; }),
     ]).then(function (r) {
@@ -257,7 +266,13 @@ module.exports = function SecretsView(props) {
   if (guard.locked) return h(Lock.Panel, { h: h, C: C, lang: lang, error: guard.error });
 
   var locked = statusS[0] && statusS[0].locked;
-  var filtered = Boolean(qS[0] || kindS[0]);
+  var pickedKinds = kindsS[0] || [];
+  var allKindsPicked = pickedKinds.length >= K.CREATABLE_KINDS.length;
+  // 多值凭据按「任一命中」：与后端 kind 筛选（EXISTS ... kind = ?）的口径一致。
+  var visibleRows = pickedKinds.length
+    ? rows.filter(function (row) { return K.matchesKinds(row, pickedKinds); })
+    : [];
+  var filtered = Boolean(qS[0] || !allKindsPicked);
   var columns = [
     { key: "name", label: "名称" },
     { key: "kind", label: "类型", className: "wbv-c-kind" },
@@ -307,15 +322,31 @@ module.exports = function SecretsView(props) {
         onChange: function (e) { qS[1](e.target.value); },
         onKeyDown: function (e) { if (e.key === "Enter") load(); },
       }),
-      h(P.Select, {
+      h(SearchPicker, {
         h: h,
-        value: kindS[0],
-        "aria-label": "按类型筛选",
-        onChange: function (e) { kindS[1](e.target.value); setTimeout(load, 0); },
-      }, h("option", { value: "" }, "全部类型"),
-        K.CREATABLE_KINDS.map(function (k) { return h("option", { key: k, value: k }, KIND_LABEL[k]); })),
+        React: React,
+        mode: "multi",
+        selectAll: true,
+        label: "类型",
+        title: "凭据类型",
+        items: KIND_ITEMS,
+        selected: pickedKinds,
+        autoFocus: false,
+        classes: { root: "wbv-filter", btn: "wbv-filter-btn", btnOn: "on", menu: "wbv-filter-menu" },
+        texts: {
+          all: "凭据类型",
+          selected: "已选",
+          clear: "清空",
+          selectAll: "全选",
+          searchPlaceholder: "搜索类型",
+          empty: "没有可选类型",
+          noMatch: "没有匹配的类型",
+          noMore: "共 " + K.CREATABLE_KINDS.length + " 种类型",
+        },
+        onChange: function (next) { kindsS[1](next); },
+      }),
       h("span", { className: "wbv-toolbar-tail" }),
-      h("span", { className: "wbv-muted" }, listS[0].loading ? "读取中…" : rows.length + " 条")),
+      h("span", { className: "wbv-muted" }, listS[0].loading ? "读取中…" : visibleRows.length + " 条")),
 
     locked
       ? h(C.Notice, { h: h, kind: "error", text: "保险箱已锁定：新增、编辑和查看明文都需要先用主口令解锁。点右上角「解锁」，或直接保存时按提示解锁。" })
@@ -324,17 +355,24 @@ module.exports = function SecretsView(props) {
 
     listS[0].loading
       ? h(C.Empty, { h: h, text: "读取中…" })
-      : rows.length === 0
+      : !pickedKinds.length
         ? h(P.EmptyState, {
             h: h,
             icon: KeyIcon,
-            title: filtered ? "没有匹配的凭据" : "还没有凭据",
-            hint: filtered
-              ? "换个关键词或类型试试。"
-              : "新增一条后，把它加入集合；站点账号会自动用账号 id 作为集合名，并把登录名写进账号。",
-          },
-            filtered ? null : h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据")))
-        : h(P.DataTable, { h: h, label: "凭据列表", columns: columns, rows: rows, renderRow: renderRow }),
+            title: "未选择类型",
+            hint: "类型筛选里至少要勾选一种类型；点「全选」可以恢复显示全部凭据。",
+          })
+        : visibleRows.length === 0
+          ? h(P.EmptyState, {
+              h: h,
+              icon: KeyIcon,
+              title: filtered ? "没有匹配的凭据" : "还没有凭据",
+              hint: filtered
+                ? "换个关键词或类型试试。"
+                : "新增一条后，把它加入集合；站点账号会自动用账号 id 作为集合名，并把登录名写进账号。",
+            },
+              filtered ? null : h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据")))
+          : h(P.DataTable, { h: h, label: "凭据列表", columns: columns, rows: visibleRows, renderRow: renderRow }),
 
     editingS[0] ? h(FormDialog, {
       h: h,

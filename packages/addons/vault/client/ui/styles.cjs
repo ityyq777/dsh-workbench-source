@@ -33,6 +33,13 @@ module.exports = [
   ".wbv-toolbar>.wbv-search{flex:0 1 260px;width:260px;max-width:100%}",
   ".wbv-toolbar>.wbv-select{flex:0 0 auto;width:auto;min-width:120px}",
   ".wbv-toolbar-tail{flex:1 1 auto}",
+  // 类型筛选下拉（共享 search-picker）：外形对齐同排的搜索框/下拉，浮层只用主题 token。
+  ".wbv-filter{position:relative;display:inline-flex;flex:none;min-width:0}",
+  ".wbv-filter-btn{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:30px;padding:5px 9px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}",
+  ".wbv-filter-btn:hover:enabled{border-color:color-mix(in srgb,var(--wb-accent) 52%,var(--wb-border))}",
+  ".wbv-filter-btn.on{border-color:color-mix(in srgb,var(--wb-accent) 62%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 9%,var(--wb-surface))}",
+  ".wbv-filter-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+  ".wbv-filter-menu{position:absolute;z-index:60;top:calc(100% + 6px);left:0;width:236px;max-height:320px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 14px 34px color-mix(in srgb,var(--wb-muted) 32%,transparent)}",
 
   /* ---------- 按钮 ---------- */
   ".wbv-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:0 11px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;font:inherit;font-size:12.5px;white-space:nowrap;cursor:pointer;transition:background 140ms ease,border-color 140ms ease,color 140ms ease}",
@@ -74,8 +81,6 @@ module.exports = [
   ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
   ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
   /* 集合弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
-  ".wbv-colorrow{display:flex;align-items:center;gap:10px}",
-  ".wbv-colorchip{width:26px;height:26px;flex:none;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-accent)}",
   ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
   ".wbv-choice:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border))}",
   ".wbv-choice:has(input:checked){border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-surface))}",

@@ -334,7 +334,6 @@ module.exports = function GroupsView(props) {
           var on = (set.groupIds || []).indexOf(openS[0].group.id) >= 0;
           return h("label", { key: set.id, className: "wbv-check" },
             h("input", { type: "checkbox", checked: on, disabled: busyS[0], onChange: function () { toggleSet(openS[0].group, set); } }),
-            h("span", { className: "wbv-dot", style: { background: set.color || "var(--wb-accent)" } }),
             h("span", null, set.name),
             h("span", { className: "wbv-muted" }, " · " + (set.secretCount || 0) + " 条"));
         }) : h("span", { className: "wbv-muted" }, "还没有集合")),

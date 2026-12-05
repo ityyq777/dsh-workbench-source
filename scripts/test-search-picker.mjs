@@ -169,3 +169,26 @@ test('tag-filter 适配层：展开即按页取数，勾选回传 id', async () 
   findInput(findByClass(rt.tree, 'wbck-opt')).props.onChange({});
   assert.deepEqual(changed, ['t1']);
 });
+
+test('全选：给了 selectAll 才出现「全选」，点一下把候选全部选中', () => {
+  const off = mountPicker();
+  off.open();
+  assert.equal(findByClass(off.rt.tree, 'wbck-all'), null, '没传 selectAll 时不应出现全选按钮');
+
+  const { rt, state, open } = mountPicker({ selectAll: true });
+  open();
+  const btn = findByClass(rt.tree, 'wbck-all');
+  assert.ok(btn, '传了 selectAll 应出现全选按钮');
+  assert.equal(text(btn), '全选');
+  btn.props.onClick({});
+  assert.deepEqual(state.changes.at(-1), ITEMS.map((x) => String(x.id)), '点全选应提交全部候选 id');
+});
+
+test('全选：本地过滤后仍在候选池里全选，不只看当前可见项', () => {
+  const { rt, state, open } = mountPicker({ selectAll: true });
+  open();
+  findInput(findByClass(rt.tree, 'wbck-input')).props.onChange({ target: { value: '手机' } });
+  rt.rerender();
+  findByClass(rt.tree, 'wbck-all').props.onClick({});
+  assert.equal(state.changes.at(-1).length, ITEMS.length);
+});

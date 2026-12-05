@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 
 process.env.WB_HOME = mkdtempSync(join(tmpdir(), "wb-vault-test-"));
 
-const { ensureSchema, hasColumn, headerGet, headerSet, deviceGet, deviceSet, legacySet, legacyGet } = await import("../lib/db/db.js");
+const { ensureSchema, hasColumn, headerGet, headerSet, deviceGet, deviceSet, legacySet, legacyGet, migrateV8 } = await import("../lib/db/db.js");
 const { createVault } = await import("../lib/domain/vault.js");
 const { createGroups } = await import("../lib/domain/groups.js");
 const { createSets } = await import("../lib/domain/sets.js");
@@ -33,6 +33,46 @@ function makeVault() {
 
 const PASS = "correct-horse-1";
 
+test("老库升到 schema 8：先留整库快照再删 vault_set.color，数据原样保留", () => {
+  const db = new DatabaseSync(":memory:");
+  ensureSchema(db);
+  // 造一个「0.7.x 的库」：把 color 列加回去、版本号退回 7，并塞一条集合。
+  db.exec("ALTER TABLE vault_set ADD COLUMN color TEXT");
+  headerSet(db, { schema_version: 7, salt: "c2FsdA==", kdf: "scrypt", wrapped_dek: "v1:aaaa:bbbb:cccc" });
+  const ts = Date.now();
+  db.prepare(
+    "INSERT INTO vault_set(id, name, description, color, created_at, updated_at, rev) VALUES(?, ?, ?, ?, ?, ?, 3)",
+  ).run("set_old", "老集合", "升级前就存在", "--wb-accent", ts, ts);
+
+  const result = migrateV8(db);
+  assert.equal(result.migrated, true);
+  assert.ok(result.backup && existsSync(result.backup), "删列前必须留下整库快照");
+  assert.equal(hasColumn(db, "vault_set", "color"), false, "color 列必须消失");
+  assert.equal(Number(headerGet(db).schema_version), 8);
+  const row = db.prepare("SELECT * FROM vault_set WHERE id = ?").get("set_old");
+  assert.equal(row.name, "老集合");
+  assert.equal(row.description, "升级前就存在");
+  assert.equal(row.rev, 3, "升级不改业务行的 rev");
+  assert.equal(row.created_at, ts);
+
+  // 幂等：再跑一次什么都不做（版本已经是 8）。
+  assert.equal(migrateV8(db).migrated, false);
+  assert.equal(Number(headerGet(db).schema_version), 8);
+});
+
+test("集合写入不再带颜色字段", () => {
+  const { db, groups } = makeVault();
+  const sets = createSets({ db });
+  const made = sets.createSet({ name: "无颜色", description: "只有名称与描述", color: "--wb-accent" });
+  assert.equal(made.color, undefined, "返回值里不再有 color");
+  const row = db.prepare("SELECT * FROM vault_set WHERE id = ?").get(made.id);
+  assert.equal(Object.prototype.hasOwnProperty.call(row, "color"), false, "表里没有 color 列");
+  assert.equal(sets.ensureSet("无颜色").id, made.id, "同名复用仍然有效");
+  sets.updateSet({ id: made.id, name: "改名", color: "#f00" });
+  assert.equal(db.prepare("SELECT name FROM vault_set WHERE id = ?").get(made.id).name, "改名");
+  void groups;
+});
+
 test("A 模式初始化、加密落库、解锁/失败锁", () => {
   const { db, run } = makeVault();
   run("vault.setup", { passphrase: PASS });
@@ -40,7 +80,7 @@ test("A 模式初始化、加密落库、解锁/失败锁", () => {
   assert.equal(st.initialized, true);
   assert.equal(st.locked, false);
   assert.match(String(st.passphraseHint || ""), /^[0-9a-f]{8}$/);
-  assert.equal(st.schemaVersion, 7);
+  assert.equal(st.schemaVersion, 8);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_header").get().n, 1);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_device").get().n, 1);
 
@@ -401,7 +441,7 @@ test("6.x → 7.0 结构迁移：header 补主口令指纹、device 表丢掉 de
   ).run(ts, ts, ts);
 
   ensureSchema(db);
-  assert.equal(headerGet(db).schema_version, 7);
+  assert.equal(headerGet(db).schema_version, 8);
   assert.equal(hasColumn(db, "vault_header", "passphrase_fp"), true);
   assert.equal(hasColumn(db, "vault_device", "wrapped_dek_device"), false);
   assert.equal(hasColumn(db, "vault_device", "unlock_mode"), false);
@@ -635,7 +675,7 @@ test("0.2.x → 0.3.0 迁移：分组直属凭据收进默认集合，site-accou
   const res = run("vault.unlock", { passphrase: PASS });
   assert.match(String(res.notice || ""), /集合与账号/);
   assert.match(String(res.notice || ""), /凭据类型拆表/);
-  assert.equal(headerGet(db).schema_version, 7);
+  assert.equal(headerGet(db).schema_version, 8);
   assert.equal(hasColumn(db, "vault_secret", "group_id"), false, "迁移后应删掉 group_id 列");
   assert.equal(hasColumn(db, "vault_secret", "kind"), false, "0.6.0 起类型拆到 vault_secret_kind");
 
@@ -845,7 +885,7 @@ test("5.x → 6.0 迁移：单值类型拆表、旧 AAD 重封装、集合账号
   vault.lock();
   const res = run("vault.unlock", { passphrase: PASS });
   assert.match(String(res.notice || ""), /凭据类型拆表/);
-  assert.equal(headerGet(db).schema_version, 7);
+  assert.equal(headerGet(db).schema_version, 8);
   assert.equal(hasColumn(db, "vault_secret", "kind"), false);
   assert.equal(hasColumn(db, "vault_set", "account"), false);
 

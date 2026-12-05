@@ -197,6 +197,27 @@ test("集合页：不再选集合类型/填账号；凭据弹窗的类型多选�
   assert.match(secrets, /kinds: K\.kindsOf\(row\)/);
 });
 
+test("凭据页：类型筛选改多选默认全选，命中口径是任一类型", () => {
+  const K = require("../client/ui/kinds.cjs");
+  const phone = { kinds: ["account", "phone"] };
+  assert.equal(K.matchesKinds(phone, ["account"]), true, "勾账号应命中手机号类凭据");
+  assert.equal(K.matchesKinds(phone, ["phone", "id_card"]), true, "并集里任一命中即可");
+  assert.equal(K.matchesKinds(phone, ["password"]), false);
+  assert.equal(K.matchesKinds(phone, []), false, "取消全部勾选不返回全部");
+  assert.equal(K.matchesKinds({}, ["other"]), true, "没有类型行的凭据按「其它」命中");
+  assert.equal(K.matchesKinds({}, ["account"]), false);
+
+  const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  // 旧实现的坑：onChange 里 setTimeout(load) 读到的仍是上一轮的 kind 状态。
+  assert.doesNotMatch(secrets, /setTimeout\(load/, "筛选不得再用晚一拍的 setTimeout 刷新");
+  assert.match(secrets, /selectAll: true/, "类型筛选要能一键全选");
+  assert.match(secrets, /K\.CREATABLE_KINDS\.slice\(\)/, "默认全选");
+  assert.match(secrets, /K\.matchesKinds/, "命中口径走共享谓词");
+  assert.match(secrets, /vault\.secretList", \{ q: qS\[0\] \}/, "类型不再作为请求参数：客户端过滤即时生效");
+  assert.match(secrets, /visibleRows\.length \+ " 条"/, "计数与实际可见行一致");
+  assert.match(secrets, /未选择类型/, "全部取消要给出空态而不是静默显示全部");
+});
+
 test("集合页：弹窗只剩两步，只关联已有凭据，新建凭据入口不在弹窗里", () => {
   const src = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
   assert.match(src, /FormDialog/, "集合弹窗改用分步外壳");

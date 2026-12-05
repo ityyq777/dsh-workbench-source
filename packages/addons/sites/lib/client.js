@@ -74,6 +74,8 @@ var require_filter_checklist = __commonJS({
       var onLoadMore = props.onLoadMore;
       var onClear = props.onClear || function() {
       };
+      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
+      var selectAllText = props.selectAllText || "\u5168\u9009";
       var single = props.mode === "single";
       var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
       function toggle(id) {
@@ -89,6 +91,16 @@ var require_filter_checklist = __commonJS({
         { className: "wbck-head" },
         h2("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
         !single && selected.length ? h2("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
+        !single && onSelectAll ? h2("button", {
+          type: "button",
+          className: "wbck-all",
+          title: selectAllText,
+          disabled,
+          onClick: function() {
+            if (disabled) return;
+            onSelectAll();
+          }
+        }, selectAllText) : null,
         !single && (selected.length || query) ? h2("button", {
           type: "button",
           className: "wbck-clear",
@@ -193,7 +205,8 @@ var require_search_picker = __commonJS({
       empty: "\u6682\u65E0\u6570\u636E",
       noMatch: "\u6CA1\u6709\u5339\u914D\u9879",
       loading: "\u52A0\u8F7D\u4E2D\u2026",
-      noMore: "\u6CA1\u6709\u66F4\u591A"
+      noMore: "\u6CA1\u6709\u66F4\u591A",
+      selectAll: "\u5168\u9009"
     };
     function asText(x) {
       return String(x == null ? "" : x).toLowerCase();
@@ -407,6 +420,13 @@ var require_search_picker = __commonJS({
               commit([]);
               queryS[1]("");
             },
+            onSelectAll: props.selectAll ? function() {
+              var pool = remote ? rows : allItems;
+              commit(pool.map(function(x) {
+                return String(x.id);
+              }));
+            } : null,
+            selectAllText: texts.selectAll,
             searchPlaceholder: texts.searchPlaceholder,
             loading,
             hasMore,
@@ -4441,6 +4461,11 @@ var require_filter_checklist_styles = __commonJS({
       ".wbck-clear:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
       ".wbck-clear:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbck-clear:disabled{opacity:.4;cursor:not-allowed}",
+      // 「全选」与「清空」同一外形：两者都是头部的小号文字按钮，只靠位置区分。
+      ".wbck-all{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
+      ".wbck-all:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
+      ".wbck-all:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbck-all:disabled{opacity:.4;cursor:not-allowed}",
       ".wbck-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:10px;padding:2px}",
       ".wbck-opt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;font-size:12.5px;cursor:pointer}",
       ".wbck-opt:hover{background:color-mix(in srgb, currentColor 7%, transparent)}",

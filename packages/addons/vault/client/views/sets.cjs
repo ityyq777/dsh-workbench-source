@@ -3,7 +3,7 @@
  * 集合页：集合可复用（挂多个分组、装多条凭据）；
  * 集合不再区分类型，条目只按 id 区分；账号本身是一条 kind=account 的凭据；
  * 详情页只读：加入/移出凭据只在「编辑」面板里做，外围不再提供写操作入口。
- * 弹窗只做两件事：定义集合（名称/描述/颜色）与关联已有凭据；新建凭据回凭据页做。
+ * 弹窗只做两件事：定义集合（名称/描述）与关联已有凭据；新建凭据回凭据页做。
  * 锁定态整页让位：集合名、描述与凭据名同样是业务信息，未解锁时不渲染列表/详情，
  * 也不向服务端发列表请求；解锁后自动重载。
  * 凭据选择用共享的 lib/filter-checklist.cjs：搜索框与勾选清单直接铺在弹窗第二步里，
@@ -39,7 +39,7 @@ module.exports = function SetsView(props) {
   var qS = React.useState("");
   var msgS = React.useState("");
   var busyS = React.useState(false);
-  var draftS = React.useState(null); // { id?, name, description, color, secretIds }
+  var draftS = React.useState(null); // { id?, name, description, secretIds }
   var delS = React.useState(null); // { set } 删除确认
   var pickQS = React.useState(""); // 弹窗第二步的凭据搜索词（清单直接铺在表单里，不用触发器）
   // 未解锁守卫：锁定期间三个列表接口都不发；在途响应按序号作废，避免迟到的明文回填。
@@ -103,7 +103,7 @@ module.exports = function SetsView(props) {
   }
 
   function startCreate() {
-    draftS[1]({ name: "", description: "", color: "", secretIds: [], prevSecretIds: [] });
+    draftS[1]({ name: "", description: "", secretIds: [], prevSecretIds: [] });
     pickQS[1]("");
     msgS[1]("");
   }
@@ -116,7 +116,6 @@ module.exports = function SetsView(props) {
       id: set.id,
       name: set.name,
       description: set.description || "",
-      color: set.color || "",
       secretIds: ids,
       prevSecretIds: ids.slice(),
     });
@@ -135,7 +134,6 @@ module.exports = function SetsView(props) {
     var body = {
       name: String(d.name).trim(),
       description: d.description || "",
-      color: d.color || "",
     };
     if (secrets.length) body.secrets = secrets;
     var req = d.id
@@ -251,7 +249,6 @@ module.exports = function SetsView(props) {
                   onClick: function () { open(set); },
                 },
                   h("div", { className: "wbv-item-top" },
-                    h("span", { className: "wbv-dot", style: set.color ? { background: set.color } : null }),
                     h("span", { className: "wbv-item-title" }, set.name),
                     h("span", { className: "wbv-grow" }),
                     h("span", { className: "wbv-pill" }, (set.secretCount || 0) + " 条")),
@@ -333,25 +330,7 @@ module.exports = function SetsView(props) {
                   value: draftS[0].description,
                   placeholder: "可选",
                   onChange: function (e) { draftS[1](Object.assign({}, draftS[0], { description: e.target.value })); },
-                })),
-              hh(C.Field, {
-                h: hh,
-                label: "颜色",
-                hint: "留空使用主题强调色；建议填 --wb-accent 一类主题 token，也可填色值",
-              },
-                hh("div", { className: "wbv-colorrow" },
-                  hh("span", {
-                    className: "wbv-colorchip",
-                    style: { background: String(draftS[0].color || "").trim() || "var(--wb-accent)" },
-                    "aria-hidden": "true",
-                  }),
-                  hh("div", { className: "wbv-grow" },
-                    hh(P.Input, {
-                      h: hh,
-                      value: draftS[0].color,
-                      placeholder: "如 --wb-accent",
-                      onChange: function (e) { draftS[1](Object.assign({}, draftS[0], { color: e.target.value })); },
-                    })))));
+                })));
           },
           validate: function () {
             return String(draftS[0].name || "").trim() ? "" : "集合名不能为空";

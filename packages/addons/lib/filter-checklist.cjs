@@ -5,6 +5,9 @@
 // mode:"single" 是单选变体（保险箱凭据选择器在用）：每项渲染成 role="radio"、
 // 点选即回调 onPick（没有 onPick 时退回 onToggle），头部不出现「已选 n / 清空」。
 // 默认仍是多选 checkbox，既有调用方一行都不用改。
+//
+// 传 onSelectAll 时多选头部多一个「全选」按钮（保险箱类型筛选在用）：候选很多时
+// 逐个点回来太慢；不传就不渲染，老调用方行为不变。
 "use strict";
 
 var React = require("react");
@@ -40,6 +43,8 @@ function FilterChecklist(props) {
     var onQuery = props.onQuery || function () {};
     var onLoadMore = props.onLoadMore;
     var onClear = props.onClear || function () {};
+    var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
+    var selectAllText = props.selectAllText || "全选";
     var single = props.mode === "single";
     var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
 
@@ -56,6 +61,16 @@ function FilterChecklist(props) {
     var head = h("div", { className: "wbck-head" },
         h("span", { className: "wbck-grow" }, title + (total ? " · " + total : "")),
         !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
+        !single && onSelectAll ? h("button", {
+            type: "button",
+            className: "wbck-all",
+            title: selectAllText,
+            disabled: disabled,
+            onClick: function () {
+                if (disabled) return;
+                onSelectAll();
+            },
+        }, selectAllText) : null,
         !single && (selected.length || query) ? h("button", {
             type: "button",
             className: "wbck-clear",

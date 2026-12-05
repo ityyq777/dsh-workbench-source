@@ -14,6 +14,11 @@ module.exports = [
     ".wbck-clear:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
     ".wbck-clear:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
     ".wbck-clear:disabled{opacity:.4;cursor:not-allowed}",
+    // 「全选」与「清空」同一外形：两者都是头部的小号文字按钮，只靠位置区分。
+    ".wbck-all{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
+    ".wbck-all:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
+    ".wbck-all:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+    ".wbck-all:disabled{opacity:.4;cursor:not-allowed}",
     ".wbck-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:10px;padding:2px}",
     ".wbck-opt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;font-size:12.5px;cursor:pointer}",
     ".wbck-opt:hover{background:color-mix(in srgb, currentColor 7%, transparent)}",

@@ -92,7 +92,6 @@ export function registerSetActions({ api, sets, groups, vault, only, KINDS }) {
       properties: {
         name: { type: "string", description: "集合名，1–100 字，全局唯一" },
         description: { type: "string", description: "用途说明" },
-        color: { type: "string", description: "主题色 token 名或色值，可空" },
         secrets: SECRETS_INPUT,
       },
       required: ["name"],
@@ -107,14 +106,13 @@ export function registerSetActions({ api, sets, groups, vault, only, KINDS }) {
   });
 
   api.action("vault.setUpdate", {
-    description: "改集合的名称/描述/颜色；改名不影响已有凭据（归属不进 AAD）。",
+    description: "改集合的名称/描述；改名不影响已有凭据（归属不进 AAD）。",
     input: {
       type: "object",
       properties: {
         id: { type: "string" },
         name: { type: "string" },
         description: { type: "string" },
-        color: { type: "string" },
         secrets: SECRETS_INPUT,
       },
       required: ["id"],

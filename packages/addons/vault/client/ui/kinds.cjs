@@ -47,6 +47,18 @@ function kindPills(hh, kinds) {
   }));
 }
 
+/**
+ * 类型多选的命中口径：凭据的任一类型被勾选即命中（与后端 kind 筛选的 EXISTS 口径一致）；
+ * 没有任何类型行的凭据按「其它」展示，所以只在勾了其它时命中。
+ */
+function matchesKinds(row, picked) {
+  var want = picked || [];
+  if (!want.length) return false;
+  var kinds = kindsOf(row);
+  if (!kinds.length) return want.indexOf("other") >= 0;
+  return kinds.some(function (kind) { return want.indexOf(kind) >= 0; });
+}
+
 function toggleKind(list, kind) {
   var arr = (list || []).slice();
   var at = arr.indexOf(kind);
@@ -76,6 +88,7 @@ module.exports = {
   kindLabels: kindLabels,
   kindsText: kindsText,
   kindPills: kindPills,
+  matchesKinds: matchesKinds,
   toggleKind: toggleKind,
   kindChecks: kindChecks,
 };

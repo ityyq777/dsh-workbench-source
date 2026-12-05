@@ -3,6 +3,8 @@
  * 0.2.0 起拆表：vault_header（单行、参与同步）+ vault_device（本机）+ 使用记录。
  * 表结构见 docs/specs/46-连接器与凭据保险箱方案.md 7.3。
  */
+import { backupDatabase } from "./backup.js";
+
 export const VAULT_HEADER = "vault_header";
 export const VAULT_DEVICE = "vault_device";
 export const VAULT_GROUP = "vault_group";
@@ -23,8 +25,10 @@ export const VAULT_META_LEGACY = "vault_meta_legacy";
  * 0.7.0 起：只保留主口令一种解锁因子，设备 key 与 A/B/C 模式下线；schema_version 7。
  *           vault_header 增 passphrase_fp（主口令一致性指纹，不含口令与密钥）；
  *           vault_device 去掉 device key 与模式的四列，只留本机空闲超时与解锁时间。
+ * 0.8.0 起：集合不再有颜色字段，vault_set.color 下线；schema_version 8。
+ *           删列不可逆，启动时的 migrateV8 会先 VACUUM INTO 留一份整库快照再动手。
  */
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 export const VAULT_DDL = [
   "CREATE TABLE IF NOT EXISTS vault_header (" +
@@ -85,7 +89,6 @@ export const VAULT_DDL = [
     "id TEXT PRIMARY KEY," +
     "name TEXT NOT NULL," +
     "description TEXT NOT NULL DEFAULT ''," +
-    "color TEXT," +
     "created_at INTEGER NOT NULL," +
     "updated_at INTEGER NOT NULL," +
     "deleted_at INTEGER," +
@@ -196,6 +199,7 @@ export function ensureSchema(db) {
   migrateV4(db);
   upgradeStructure(db);
   migrateV7(db);
+  migrateV8(db);
 }
 
 /**
@@ -304,6 +308,64 @@ export function migrateV7(db) {
   tx(db, () => {
     upgradeStructure(db);
     headerSet(db, { schema_version: 7 });
+  });
+}
+
+/**
+ * 0.7.x → 0.8.0：删掉 vault_set.color（纯结构升级，不需要 DEK）。
+ *
+ * 集合颜色从没被做进任何界面约定，站点插槽读的是 vault_group.color（另一张表，保留），
+ * 所以这一列只剩「弹窗里填一个颜色值、列表里画一个色点」两处自用，下线不影响别的插件。
+ *
+ * 删列不可逆，因此：
+ * 1) 先 VACUUM INTO 留一份整库快照，快照失败就整次放弃、版本停在 7，下次启动重试；
+ * 2) 优先 ALTER TABLE ... DROP COLUMN（老库若有残留索引会拒绝，SQLite 会报错），
+ *    不支持或失败时退到「重建表 + 整行搬迁」；
+ * 3) 只有列真的没了才写 schema_version=8；中途失败不写版本号，下次启动还会重来。
+ */
+export function migrateV8(db) {
+  const head = headerGet(db);
+  if (!head) return { migrated: false };
+  const version = Number(head.schema_version || 0);
+  if (version < 7 || version >= 8) return { migrated: false };
+  if (!tableExists(db, "vault_set") || !hasColumn(db, "vault_set", "color")) {
+    headerSet(db, { schema_version: 8 });
+    return { migrated: true, backup: null };
+  }
+
+  const backup = backupDatabase(db, { suffix: "pre-vault-schema8" });
+  try {
+    db.exec("ALTER TABLE vault_set DROP COLUMN color");
+  } catch {
+    rebuildSetWithoutColor(db);
+  }
+  if (hasColumn(db, "vault_set", "color")) throw new Error("vault_set.color 删除失败，已保留快照：" + backup);
+  headerSet(db, { schema_version: 8 });
+  return { migrated: true, backup };
+}
+
+/** DROP COLUMN 不可用时的退路：建新表、整行搬过去、改名、重建唯一索引。 */
+function rebuildSetWithoutColor(db) {
+  tx(db, () => {
+    db.exec("DROP INDEX IF EXISTS uk_vault_set_name");
+    db.exec(
+      "CREATE TABLE vault_set_next (" +
+        "id TEXT PRIMARY KEY," +
+        "name TEXT NOT NULL," +
+        "description TEXT NOT NULL DEFAULT ''," +
+        "created_at INTEGER NOT NULL," +
+        "updated_at INTEGER NOT NULL," +
+        "deleted_at INTEGER," +
+        "rev INTEGER NOT NULL DEFAULT 1" +
+        ");",
+    );
+    db.exec(
+      "INSERT INTO vault_set_next(id, name, description, created_at, updated_at, deleted_at, rev) " +
+        "SELECT id, name, description, created_at, updated_at, deleted_at, rev FROM vault_set;",
+    );
+    db.exec("DROP TABLE vault_set");
+    db.exec("ALTER TABLE vault_set_next RENAME TO vault_set");
+    db.exec("CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_set_name ON vault_set(name) WHERE deleted_at IS NULL;");
   });
 }
 
@@ -547,7 +609,6 @@ export function setRow(row) {
     id: row.id,
     name: row.name,
     description: row.description || "",
-    color: row.color || null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     rev: row.rev,

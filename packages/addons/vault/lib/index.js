@@ -16,6 +16,9 @@
  *        重封成当前 secretAad 可解，干跑出报告、落库前 VACUUM INTO 备份、幂等可重跑；
  *        reveal/lease 仍只有一条解密路径，GCM 校验失败时给中文提示并区分
  *        「密文未完成转换」与「解锁后钥匙被其它设备换掉」，不再把英文 OpenSSL 原文上屏。
+ * 0.7.30：集合颜色下线（schema_version 8）——集合弹窗只留名称与描述，vault_set.color 在启动时
+ *        先留整库快照再删列，写入与入参一并去掉 color；分组颜色（vault_group.color）不动。
+ *        顺带把凭据库的类型筛选改成多选（共享 search-picker + 全选，客户端过滤即时生效）。
  */
 import { ensureSchema, bindClock } from "./db/db.js";
 import { createRequire } from "node:module";

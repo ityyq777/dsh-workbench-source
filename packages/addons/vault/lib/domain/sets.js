@@ -46,16 +46,8 @@ export function createSets({ db }) {
     const id = newId("set");
     try {
       db.prepare(
-        "INSERT INTO vault_set(id, name, description, color, created_at, updated_at, rev) " +
-          "VALUES(?, ?, ?, ?, ?, ?, 1)",
-      ).run(
-        id,
-        value,
-        String(extra.description || ""),
-        extra.color ? String(extra.color) : null,
-        ts,
-        ts,
-      );
+        "INSERT INTO vault_set(id, name, description, created_at, updated_at, rev) " + "VALUES(?, ?, ?, ?, ?, 1)",
+      ).run(id, value, String(extra.description || ""), ts, ts);
     } catch (error) {
       if (!String(error && error.message).includes("UNIQUE")) throw error;
       const row = findSetByName(value);
@@ -210,16 +202,8 @@ export function createSets({ db }) {
     const ts = now();
     const id = newId("set");
     db.prepare(
-      "INSERT INTO vault_set(id, name, description, color, created_at, updated_at, rev) " +
-        "VALUES(?, ?, ?, ?, ?, ?, 1)",
-    ).run(
-      id,
-      name,
-      String(args.description || "").slice(0, 500),
-      args.color ? String(args.color) : null,
-      ts,
-      ts,
-    );
+      "INSERT INTO vault_set(id, name, description, created_at, updated_at, rev) " + "VALUES(?, ?, ?, ?, ?, 1)",
+    ).run(id, name, String(args.description || "").slice(0, 500), ts, ts);
     return setView(db.prepare("SELECT * FROM vault_set WHERE id = ?").get(id));
   }
 
@@ -228,10 +212,12 @@ export function createSets({ db }) {
     const name = args.name == null ? row.name : assertSetName(args.name);
     if (name !== row.name && findSetByName(name)) throw new Error("已有同名集合：" + name);
     const description = args.description == null ? row.description : String(args.description).slice(0, 500);
-    const color = args.color === undefined ? row.color : args.color ? String(args.color) : null;
-    db.prepare(
-      "UPDATE vault_set SET name = ?, description = ?, color = ?, updated_at = ?, rev = rev + 1 WHERE id = ?",
-    ).run(name, description, color, now(), row.id);
+    db.prepare("UPDATE vault_set SET name = ?, description = ?, updated_at = ?, rev = rev + 1 WHERE id = ?").run(
+      name,
+      description,
+      now(),
+      row.id,
+    );
     return setView(db.prepare("SELECT * FROM vault_set WHERE id = ?").get(row.id));
   }
 

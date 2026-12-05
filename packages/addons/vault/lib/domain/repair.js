@@ -16,9 +16,8 @@
  * 转不了的两种原因必须分开报：一种是旧 AAD 也解不开（DEK 对不上，比如 header 被别的设备覆盖），
  * 另一种是密文本身格式坏了。两种都不能盲写——盲写会把本来还能救的密文彻底毁掉。
  */
-import { existsSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
-import { legacySecretAad, open, seal, secretAad, wbHome } from "../infra/crypto.js";
+import { legacySecretAad, open, seal, secretAad } from "../infra/crypto.js";
+import { backupDatabase } from "../db/backup.js";
 import { headerGet, now, tx } from "../db/db.js";
 
 /** 一条凭据的密文长度；报告里用它证明密文确实变了。 */
@@ -54,29 +53,6 @@ function openWithLegacyAad(dek, row, kinds) {
     }
   }
   return null;
-}
-
-/** 写库前的整库快照；返回快照路径（快照失败就让整次迁移失败，不能没有回滚点）。 */
-function backupDatabase(db, stamp) {
-  const dir = wbHome();
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-  const path = join(dir, "workbench.db.bak-" + stamp + "-pre-vault-aad");
-  db.exec("VACUUM INTO '" + path.replace(/'/g, "''") + "'");
-  return path;
-}
-
-function stampOf(ts) {
-  const d = new Date(ts);
-  const pad = (n) => String(n).padStart(2, "0");
-  return (
-    d.getFullYear() +
-    pad(d.getMonth() + 1) +
-    pad(d.getDate()) +
-    "-" +
-    pad(d.getHours()) +
-    pad(d.getMinutes()) +
-    pad(d.getSeconds())
-  );
 }
 
 /**
@@ -168,7 +144,7 @@ export function repairSecretAad({ db, dek, dryRun = true, log = () => {} }) {
 
   if (!report.dryRun && plan.length) {
     // 快照失败就整次失败：没有回滚点不允许写库。
-    report.backup = backupDatabase(db, stampOf(startedAt));
+    report.backup = backupDatabase(db, { at: startedAt, suffix: "pre-vault-aad" });
     log("已备份数据库", report.backup);
     const write = db.prepare("UPDATE vault_secret SET ciphertext = ?, updated_at = ?, rev = rev + 1 WHERE id = ?");
     tx(db, () => {

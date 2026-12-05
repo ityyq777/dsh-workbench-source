@@ -8,7 +8,7 @@
  * 每批一个事务：任一步失败回滚、版本号停在原位，下次解锁重试。
  * 0.4.0 起结构升级（account 列）由 ensureSchema 的 migrateV4 补齐，本文件只管数据。
  */
-import { SCHEMA_VERSION, hasColumn, headerGet, headerSet, newId, now, tx } from "../db/db.js";
+import { hasColumn, headerGet, headerSet, newId, now, tx } from "../db/db.js";
 import {
   isSealedAccount,
   legacySecretAad,
@@ -188,7 +188,9 @@ export function migrateAccountsToV5({ db, dek, log = () => {} }) {
 export function migrateToV6({ db, dek, log = () => {} }) {
   const head = headerGet(db);
   if (!head) return { migrated: false, reason: "uninitialized" };
-  if (Number(head.schema_version || 0) >= SCHEMA_VERSION) return { migrated: false, reason: "current" };
+  // 这一批只负责 6 这一步：写版本号写 7，剩下的结构步骤（migrateV7/migrateV8）由 runMigration
+  // 接着跑。若写成 SCHEMA_VERSION，0.8.0 起会直接把版本号写成 8 却跳过删列。
+  if (Number(head.schema_version || 0) >= 7) return { migrated: false, reason: "current" };
   if (!dek) return { migrated: false, reason: "locked" };
 
   const sets = createSets({ db });
@@ -258,7 +260,7 @@ export function migrateToV6({ db, dek, log = () => {} }) {
     }
     if (setHasAccount) db.exec("ALTER TABLE vault_set DROP COLUMN account");
 
-    headerSet(db, { schema_version: SCHEMA_VERSION });
+    headerSet(db, { schema_version: 7 });
   });
 
   if (stats.accounts) log("集合账号已转为账号凭据", stats.accounts + " 条");
