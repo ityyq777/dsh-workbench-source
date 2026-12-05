@@ -2635,6 +2635,7 @@ var require_status = __commonJS({
       var showMainS = React.useState(false);
       var showConfirmS = React.useState(false);
       var showUnlockS = React.useState(false);
+      var setupBoxS = React.useRef(null);
       var refreshTick = React.useState(0);
       var refresh = function() {
         refreshTick[1](refreshTick[0] + 1);
@@ -2661,6 +2662,27 @@ var require_status = __commonJS({
         }).catch(function(e) {
           msg[1](C.errText(e));
           busy[1](false);
+        });
+      }
+      function enterPressed(e) {
+        if (!e || e.key !== "Enter") return false;
+        if (e.isComposing || e.keyCode === 229) return false;
+        if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return false;
+        return true;
+      }
+      function unlockNow() {
+        if (busy[0]) return;
+        if (!pass[0]) return msg[1]("\u8BF7\u8F93\u5165\u53E3\u4EE4");
+        run(function() {
+          return C.call(api, "vault.unlock", { passphrase: pass[0] });
+        });
+      }
+      function setupNow() {
+        if (busy[0]) return;
+        if (pass[0].length < 12) return msg[1]("\u53E3\u4EE4\u81F3\u5C11 12 \u4E2A\u5B57\u7B26");
+        if (pass[0] !== pass2[0]) return msg[1]("\u4E24\u6B21\u8F93\u5165\u4E0D\u4E00\u81F4");
+        run(function() {
+          return C.call(api, "vault.setup", { passphrase: pass[0] });
         });
       }
       function pageHead(title, sub, extra) {
@@ -2694,7 +2716,7 @@ var require_status = __commonJS({
             { h, title: "\u521B\u5EFA\u4FDD\u9669\u7BB1" },
             h(
               "div",
-              { className: "wbv-form-grid" },
+              { className: "wbv-form-grid", ref: setupBoxS },
               h(
                 C.Field,
                 { h, label: "\u4E3B\u53E3\u4EE4\uFF08\u81F3\u5C11 12 \u4F4D\uFF09", hint: "\u7528\u4E8E\u6D3E\u751F\u5BC6\u94A5\uFF0C\u8BF7\u81EA\u884C\u59A5\u5584\u4FDD\u5B58" },
@@ -2707,6 +2729,14 @@ var require_status = __commonJS({
                   onChange: pass[1],
                   onToggle: function() {
                     showMainS[1](!showMainS[0]);
+                  },
+                  autoFocus: true,
+                  onKeyDown: function(e) {
+                    if (!enterPressed(e)) return;
+                    e.preventDefault();
+                    var box = setupBoxS.current;
+                    var next = box && box.querySelector ? box.querySelector('input[aria-label="\u786E\u8BA4\u53E3\u4EE4"]') : null;
+                    if (next && next.focus) next.focus();
                   }
                 })
               ),
@@ -2722,6 +2752,11 @@ var require_status = __commonJS({
                   onChange: pass2[1],
                   onToggle: function() {
                     showConfirmS[1](!showConfirmS[0]);
+                  },
+                  onKeyDown: function(e) {
+                    if (!enterPressed(e)) return;
+                    e.preventDefault();
+                    setupNow();
                   }
                 })
               )
@@ -2731,13 +2766,11 @@ var require_status = __commonJS({
               "div",
               { className: "wbv-form-actions" },
               h("span", { className: "wbv-grow" }),
-              h(C.Btn, { h, kind: "primary", disabled: busy[0], onClick: function() {
-                if (pass[0].length < 12) return msg[1]("\u53E3\u4EE4\u81F3\u5C11 12 \u4E2A\u5B57\u7B26");
-                if (pass[0] !== pass2[0]) return msg[1]("\u4E24\u6B21\u8F93\u5165\u4E0D\u4E00\u81F4");
-                run(function() {
-                  return C.call(api, "vault.setup", { passphrase: pass[0] });
-                });
-              } }, iconLabel(h, ShieldPlus2, busy[0] ? "\u521D\u59CB\u5316\u4E2D\u2026" : "\u521B\u5EFA\u4FDD\u9669\u7BB1"))
+              h(
+                C.Btn,
+                { h, kind: "primary", disabled: busy[0], onClick: setupNow },
+                iconLabel(h, ShieldPlus2, busy[0] ? "\u521D\u59CB\u5316\u4E2D\u2026" : "\u521B\u5EFA\u4FDD\u9669\u7BB1")
+              )
             )
           )
         );
@@ -2765,6 +2798,12 @@ var require_status = __commonJS({
                   onChange: pass[1],
                   onToggle: function() {
                     showUnlockS[1](!showUnlockS[0]);
+                  },
+                  autoFocus: true,
+                  onKeyDown: function(e) {
+                    if (!enterPressed(e)) return;
+                    e.preventDefault();
+                    unlockNow();
                   }
                 })
               )
@@ -2773,12 +2812,11 @@ var require_status = __commonJS({
               "div",
               { className: "wbv-form-actions" },
               h("span", { className: "wbv-grow wbv-muted" }, "\u8FDE\u7EED\u5931\u8D25 5 \u6B21\u4F1A\u9501\u5B9A 5 \u5206\u949F\uFF1B\u4E3B\u53E3\u4EE4\u4E0E\u5176\u5B83\u8BBE\u5907\u4E0D\u4E00\u81F4\u65F6\u540C\u6837\u62A5\u300C\u53E3\u4EE4\u9519\u8BEF\u300D\u3002"),
-              h(C.Btn, { h, kind: "primary", disabled: busy[0], onClick: function() {
-                if (!pass[0]) return msg[1]("\u8BF7\u8F93\u5165\u53E3\u4EE4");
-                run(function() {
-                  return C.call(api, "vault.unlock", { passphrase: pass[0] });
-                });
-              } }, iconLabel(h, Unlock, busy[0] ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501"))
+              h(
+                C.Btn,
+                { h, kind: "primary", disabled: busy[0], onClick: unlockNow },
+                iconLabel(h, Unlock, busy[0] ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501")
+              )
             )
           ),
           h(C.Notice, { h, kind: "error", text: msg[0] })
@@ -4966,7 +5004,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.16",
+    version: "0.7.17",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

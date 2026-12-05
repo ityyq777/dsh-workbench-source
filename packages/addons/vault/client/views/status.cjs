@@ -4,6 +4,9 @@
  *
  * 0.7.0 起只有主口令一种解锁因子：初始化、解锁、状态三个分支都围绕同一份主口令说明，
  * 不再有模式切换弹层。
+ *
+ * 键盘契约：口令框里按 Enter 等于点主按钮（解锁 / 创建保险箱），输入法组合期与在途请求
+ * 都不提交；初始化第一步的 Enter 只把焦点送到确认框。小眼睛是 button，Enter 交给原生点击。
  */
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 var C = require("../ui/common.cjs");
@@ -31,6 +34,7 @@ module.exports = function StatusView(props) {
   var showMainS = React.useState(false);
   var showConfirmS = React.useState(false);
   var showUnlockS = React.useState(false);
+  var setupBoxS = React.useRef(null); // 初始化分支两个口令框的容器，用来把焦点从主口令送到确认框
   var refreshTick = React.useState(0);
   var refresh = function () {
     refreshTick[1](refreshTick[0] + 1);
@@ -62,6 +66,29 @@ module.exports = function StatusView(props) {
     });
   }
 
+  // Enter 只在输入框本身生效：输入法组合期（isComposing / keyCode 229）与带修饰键的都不算，
+  // 避免中文选词回车、Cmd+Enter 一类误提交。
+  function enterPressed(e) {
+    if (!e || e.key !== "Enter") return false;
+    if (e.isComposing || e.keyCode === 229) return false;
+    if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return false;
+    return true;
+  }
+
+  // 回车与按钮共用这一条路径：同样的空值校验、busy 护栏与错误提示，不另写提交逻辑。
+  function unlockNow() {
+    if (busy[0]) return;
+    if (!pass[0]) return msg[1]("请输入口令");
+    run(function () { return C.call(api, "vault.unlock", { passphrase: pass[0] }); });
+  }
+
+  function setupNow() {
+    if (busy[0]) return;
+    if (pass[0].length < 12) return msg[1]("口令至少 12 个字符");
+    if (pass[0] !== pass2[0]) return msg[1]("两次输入不一致");
+    run(function () { return C.call(api, "vault.setup", { passphrase: pass[0] }); });
+  }
+
   function pageHead(title, sub, extra) {
     return h(P.PageHead, { h: h, title: title, sub: sub, actions: extra });
   }
@@ -85,7 +112,7 @@ module.exports = function StatusView(props) {
       pageHead("初始化凭据保险箱", "口令只用于派生密钥，不会落库；忘记口令无法恢复已保存的凭据。"),
       h(C.Notice, { h: h, kind: "info", text: "主口令是保险箱唯一的钥匙：不落库、不上云，忘记后无法恢复已保存的凭据；创建后请在所有设备上使用同一个主口令。" }),
       h(P.Card, { h: h, title: "创建保险箱" },
-        h("div", { className: "wbv-form-grid" },
+        h("div", { className: "wbv-form-grid", ref: setupBoxS },
           h(C.Field, { h: h, label: "主口令（至少 12 位）", hint: "用于派生密钥，请自行妥善保存" },
             h(SecretField, {
               h: h,
@@ -95,6 +122,15 @@ module.exports = function StatusView(props) {
               show: showMainS[0],
               onChange: pass[1],
               onToggle: function () { showMainS[1](!showMainS[0]); },
+              autoFocus: true,
+              onKeyDown: function (e) {
+                if (!enterPressed(e)) return;
+                e.preventDefault();
+                // 第一步的 Enter 只负责跳到确认框，真正创建仍由第二步的 Enter / 按钮触发。
+                var box = setupBoxS.current;
+                var next = box && box.querySelector ? box.querySelector('input[aria-label="确认口令"]') : null;
+                if (next && next.focus) next.focus();
+              },
             })),
           h(C.Field, { h: h, label: "确认口令" },
             h(SecretField, {
@@ -105,16 +141,18 @@ module.exports = function StatusView(props) {
               show: showConfirmS[0],
               onChange: pass2[1],
               onToggle: function () { showConfirmS[1](!showConfirmS[0]); },
+              onKeyDown: function (e) {
+                if (!enterPressed(e)) return;
+                e.preventDefault();
+                setupNow();
+              },
             })),
         ),
         h(C.Notice, { h: h, kind: "error", text: msg[0] }),
         h("div", { className: "wbv-form-actions" },
           h("span", { className: "wbv-grow" }),
-          h(C.Btn, { h: h, kind: "primary", disabled: busy[0], onClick: function () {
-            if (pass[0].length < 12) return msg[1]("口令至少 12 个字符");
-            if (pass[0] !== pass2[0]) return msg[1]("两次输入不一致");
-            run(function () { return C.call(api, "vault.setup", { passphrase: pass[0] }); });
-          } }, iconLabel(h, ShieldPlus, busy[0] ? "初始化中…" : "创建保险箱")))),
+          h(C.Btn, { h: h, kind: "primary", disabled: busy[0], onClick: setupNow },
+            iconLabel(h, ShieldPlus, busy[0] ? "初始化中…" : "创建保险箱")))),
       );
   }
 
@@ -132,13 +170,17 @@ module.exports = function StatusView(props) {
               show: showUnlockS[0],
               onChange: pass[1],
               onToggle: function () { showUnlockS[1](!showUnlockS[0]); },
+              autoFocus: true,
+              onKeyDown: function (e) {
+                if (!enterPressed(e)) return;
+                e.preventDefault();
+                unlockNow();
+              },
             }))),
         h("div", { className: "wbv-form-actions" },
           h("span", { className: "wbv-grow wbv-muted" }, "连续失败 5 次会锁定 5 分钟；主口令与其它设备不一致时同样报「口令错误」。"),
-          h(C.Btn, { h: h, kind: "primary", disabled: busy[0], onClick: function () {
-            if (!pass[0]) return msg[1]("请输入口令");
-            run(function () { return C.call(api, "vault.unlock", { passphrase: pass[0] }); });
-          } }, iconLabel(h, Unlock, busy[0] ? "解锁中…" : "解锁")))),
+          h(C.Btn, { h: h, kind: "primary", disabled: busy[0], onClick: unlockNow },
+            iconLabel(h, Unlock, busy[0] ? "解锁中…" : "解锁")))),
       h(C.Notice, { h: h, kind: "error", text: msg[0] }),
       );
   }
