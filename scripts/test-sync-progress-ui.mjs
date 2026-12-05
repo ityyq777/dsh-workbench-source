@@ -85,9 +85,15 @@ const en = load("en");
   assert.match(client, /wb-sync-deltas/, "构建产物应包含逐表统计容器");
   assert.match(client, /sync_delta_hint/, "构建产物应包含口径说明文案");
   assert.match(client, /wb-sync-delta-sum/, "构建产物应包含顶部汇总行");
-  const tabsSrc = readFileSync(resolve(ROOT, "packages/shell/client/system-tabs.cjs"), "utf8");
-  assert.match(tabsSrc, /x\.local, x\.mode/, "逐表渲染应读进度里的 local 字段");
-  assert.match(tabsSrc, /x\.remote, x\.mode/, "逐表渲染应读进度里的 remote 字段");
+  // 逐表渲染 0.27 起搬进 sync-panel.cjs：面板按表对账，字段名照样不许写错。
+  const panelSrc = readFileSync(resolve(ROOT, "packages/shell/client/sync-panel.cjs"), "utf8");
+  assert.match(panelSrc, /entry\.local/, "逐表渲染应读进度里的 local 字段");
+  assert.match(panelSrc, /entry\.remote/, "逐表渲染应读进度里的 remote 字段");
+  // 0.27.1 起改成表格 + 分色数字：三类数字各一粒胶囊，表头列固定，不再用箭头和斜杠。
+  assert.match(panelSrc, /wb-sync-num/, "逐表数字应走分色胶囊");
+  assert.match(panelSrc, /wb-sync-thead/, "逐表对账应有固定表头");
+  assert.ok(!/↑/.test(panelSrc), "逐表行不应再用上箭头表示本机推送");
+  assert.ok(!/↓/.test(panelSrc), "逐表行不应再用下箭头表示云端应用");
 }
 
 console.log("SYNC PROGRESS UI TEST PASS：逐表增改删、失败表「—」、树表口径、汇总求和、中英文案、构建接线");

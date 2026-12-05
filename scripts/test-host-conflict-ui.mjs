@@ -228,9 +228,12 @@ const conflict = {
 
 // ---------- C. 源码与文案契约 ----------
 {
-  const source = readFileSync("packages/shell/client/system-tabs.cjs", "utf8");
+  // 冲突对照 0.27 起挂在同步面板的逐表行里：源码契约跟着搬进 sync-panel.cjs。
+  const source = readFileSync("packages/shell/client/sync-panel.cjs", "utf8");
   assert.match(source, /require\("\.\/conflict-diff\.cjs"\)/, "面板要复用 diff 模块，不许内联解析");
-  assert.match(source, /jsx\.jsx\(ConflictRow, \{ conflict: c, t: t, lang: props\.lang, onResolve: resolve \}/);
+  assert.match(source, /jsx\.jsx\(ConflictRow, \{ conflict: conflict, t: t, lang: lang, onResolve: props\.onResolve \}/);
+  const tabsSource = readFileSync("packages/shell/client/system-tabs.cjs", "utf8");
+  assert.match(tabsSource, /require\("\.\/sync-panel\.cjs"\)/, "账号页要挂合并后的同步面板");
   assert.ok(!/JSON\.parse\(c\.local_payload\)/.test(source), "解析逻辑只准在 conflict-diff.cjs 里一份");
 
   const locale = readFileSync("packages/shell/client/locale.cjs", "utf8");

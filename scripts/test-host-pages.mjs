@@ -383,8 +383,10 @@ for (const [mode, logged] of [['none', false], ['private', true], ['shared', fal
   render(); await Promise.resolve(); const page = render();
   assert.equal(elements(page, n => n.type === CloudSettings).length, 0);
   elements(page, n => n.props?.children === 'cloud_open_config')[0].onClick(); assert.ok(jumped);
-  for (const [name, visible] of [['login', mode === 'shared' && !logged], ['sync_now', logged], ['logout', mode === 'shared' && logged]])
+  for (const [name, visible] of [['login', mode === 'shared' && !logged], ['logout', mode === 'shared' && logged]])
     assert.equal(elements(page, n => n.type === 'button' && n.props.children === name).length, Number(visible));
+  // 立即同步按钮 0.27 起收进 SyncPanel（同步与冲突合并面板）：假 jsx 不展开函数组件，改判面板是否挂上。
+  assert.equal(elements(page, n => typeof n.type === 'function' && n.type.name === 'SyncPanel').length, Number(logged), '已登录才挂同步面板');
 }
 assert.ok(configHtml.includes("wbh-cfg-schemes"), "配置页应复用共享方案条");
 // 首屏（业务域目录还没回来）就应该能操作宿主配置：目录里先只有宿主项且默认选中。

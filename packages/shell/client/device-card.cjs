@@ -110,6 +110,8 @@ module.exports = function createDeviceCards(react, jsx) {
         ] }) : null,
       ] }),
     ] });
+    // 仅本机：云端身份与同步状态都属于云端，这一段不渲染，只留本机自己。
+    if (props.localOnly) return jsx.jsxs("div", { className: "wb-card wb-device-card", children: [head, who] });
     return jsx.jsxs("div", { className: "wb-card wb-device-card", children: [head, who, cloud, sync] });
   }
 

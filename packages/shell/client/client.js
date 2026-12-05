@@ -805,12 +805,28 @@ var require_locale2 = __commonJS({
         sync_current_table: "\u5F53\u524D\u8868",
         sync_mode_tree: "\u6574\u8868",
         sync_mode_row: "\u9010\u884C",
-        sync_delta_hint: "\u2191 \u672C\u673A\u63A8\u9001 \u589E/\u6539/\u5220 \xB7 \u2193 \u4E91\u7AEF\u5E94\u7528 \u589E/\u6539/\u5220",
+        sync_delta_hint: "\u5DE6\u4FA7\u672C\u673A\u63A8\u9001\u3001\u53F3\u4FA7\u4E91\u7AEF\u5E94\u7528\uFF1B\u6BCF\u683C\u4F9D\u6B21\u662F\u65B0\u589E\u3001\u4FEE\u6539\u3001\u5220\u9664\uFF0C\u989C\u8272\u5BF9\u5E94\u7C7B\u578B",
         sync_delta_summary: "\u672C\u8F6E\u6C47\u603B",
         sync_added: "\u65B0\u589E",
         sync_updated: "\u4FEE\u6539",
         sync_deleted: "\u5220\u9664",
         sync_tree_delta: "\u6574\u8868\u540C\u6B65\uFF1A\u7EDF\u8BA1\u4E3A\u76F8\u5BF9\u540C\u6B65\u524D\u7684\u5DEE\u5F02\u884C\u6570\uFF0C\u4E0D\u662F\u6574\u8868\u4E0A\u4F20\u91CF",
+        // 同步与冲突合并面板：一张卡按表回答「这轮同步了什么、哪张表有冲突」。
+        sync_panel_title: "\u540C\u6B65\u4E0E\u51B2\u7A81",
+        sync_row_conflicts: "{n} \u5904\u51B2\u7A81",
+        sync_row_details: "\u8BE6\u60C5",
+        sync_row_collapse: "\u6536\u8D77",
+        sync_other_tables: "\u5176\u4F59 {n} \u5F20\u8868\u672C\u8F6E\u65E0\u53D8\u66F4",
+        sync_quiet_meta: "\u5DF2\u6838\u5BF9\uFF0C\u65E0\u65B0\u589E\u3001\u65E0\u51B2\u7A81",
+        // 逐表对账表：列名与三类数字的读法，颜色由样式按 ins/upd/del 区分。
+        sync_col_table: "\u8868",
+        sync_col_local: "\u672C\u673A\u63A8\u9001",
+        sync_col_remote: "\u4E91\u7AEF\u5E94\u7528",
+        sync_col_state: "\u72B6\u6001",
+        sync_col_legend: "\u589E / \u6539 / \u5220",
+        sync_ins_hint: "\u65B0\u589E",
+        sync_upd_hint: "\u4FEE\u6539",
+        sync_del_hint: "\u5220\u9664",
         // 当前设备信息卡：先说清本机是谁，再说云端身份与同步结果。
         device_current: "\u5F53\u524D\u8BBE\u5907",
         device_local_hint: "\u672C\u673A\u4FE1\u606F\uFF0C\u4E0D\u8054\u7F51\u63A2\u6D4B",
@@ -1326,12 +1342,27 @@ var require_locale2 = __commonJS({
         sync_current_table: "Current table",
         sync_mode_tree: "tree",
         sync_mode_row: "row",
-        sync_delta_hint: "\u2191 local push ins/upd/del \xB7 \u2193 cloud applied ins/upd/del",
+        sync_delta_hint: "Left: pushed locally \xB7 right: applied to cloud; each group is inserted, updated, deleted",
         sync_delta_summary: "This round",
         sync_added: "inserted",
         sync_updated: "updated",
         sync_deleted: "deleted",
         sync_tree_delta: "Tree table: counts are diff rows against the pre-sync state, not the full upload",
+        // Merged sync + conflict panel: one card answers "what synced this pass" and "which table conflicts".
+        sync_panel_title: "Sync & conflicts",
+        sync_row_conflicts: "{n} conflict(s)",
+        sync_row_details: "Details",
+        sync_row_collapse: "Hide",
+        sync_other_tables: "{n} other table(s) unchanged this pass",
+        sync_quiet_meta: "Checked; no new rows, no conflicts",
+        sync_col_table: "Table",
+        sync_col_local: "Local push",
+        sync_col_remote: "Cloud applied",
+        sync_col_state: "State",
+        sync_col_legend: "ins / upd / del",
+        sync_ins_hint: "Inserted",
+        sync_upd_hint: "Updated",
+        sync_del_hint: "Deleted",
         device_current: "Current device",
         device_local_hint: "Read locally; no cloud probe",
         device_refresh: "Refresh",
@@ -3374,24 +3405,53 @@ var require_styles3 = __commonJS({
       // 同步进度：顶栏胶囊里的细进度条 + 账号页的步骤列表。
       ".wb-cloud-bar{display:block;width:46px;height:3px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);overflow:hidden}",
       ".wb-cloud-bar>span{display:block;height:100%;background:var(--dsw-alias-brand-primary,#11a89b);transition:width .2s ease}",
-      ".wb-sync-progress{margin-top:10px;padding-top:10px;border-top:1px solid var(--wb-line)}",
-      ".wb-sync-progress-head{display:flex;align-items:center;gap:10px;font-size:12px;flex-wrap:wrap}",
-      ".wb-sync-progress-head b{font-weight:600}",
-      ".wb-sync-count{margin-left:auto;opacity:.72}",
-      ".wb-sync-bar{margin-top:6px;height:5px;border-radius:999px;background:color-mix(in oklab,currentColor 14%,transparent);overflow:hidden}",
+      // 同步与冲突面板：一张卡按表对账。首屏只铺有动作的行，其余表折叠。
+      ".wb-sync-panel{display:flex;flex-direction:column;gap:10px}",
+      ".wb-sync-panel-head{display:flex;align-items:center;gap:10px;font-size:12px;flex-wrap:wrap}",
+      ".wb-sync-panel-head b{font-weight:600}",
+      ".wb-sync-count{margin-left:auto;opacity:.72;font-variant-numeric:tabular-nums}",
+      ".wb-sync-bar{height:5px;border-radius:999px;background:color-mix(in oklab,currentColor 14%,transparent);overflow:hidden}",
       ".wb-sync-bar>span{display:block;height:100%;background:var(--dsw-alias-brand-primary,#11a89b);transition:width .2s ease}",
-      ".wb-sync-tables{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12px}",
-      ".wb-sync-tables li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.5}",
-      ".wb-sync-tables li.fail{color:var(--wb-danger,inherit)}",
-      ".wb-sync-table-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}",
-      ".wb-sync-deltas{margin-top:8px}",
+      ".wb-sync-current,.wb-sync-msg{font-size:12px}",
       ".wb-sync-delta-sum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;opacity:.9}",
       ".wb-sync-delta-sum b{font-weight:600}",
       ".wb-sync-delta-hint{font-size:11px;opacity:.6}",
       ".wb-sync-delta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}",
-      ".wb-sync-table-direction{opacity:.55;font-size:11px}",
-      ".wb-sync-tables li.fail .wb-sync-delta{opacity:.7}",
-      ".wb-sync-table-state{margin-left:auto;opacity:.8;overflow-wrap:anywhere}",
+      ".wb-sync-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 18px;padding-top:10px;border-top:1px solid var(--wb-line)}",
+      ".wb-sync-metric{display:flex;flex-direction:column;gap:2px;min-width:0}",
+      ".wb-sync-metric-k{font-size:11px;color:var(--wb-muted)}",
+      ".wb-sync-metric-v{font-size:12px;overflow-wrap:anywhere}",
+      ".wb-sync-metric.bad .wb-sync-metric-v{color:var(--wb-danger)}",
+      ".wb-sync-conflict-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid color-mix(in oklab,var(--wb-danger,currentColor) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-danger,currentColor) 6%,transparent)}",
+      ".wb-sync-conflict-note .wb-btn{margin-left:auto}",
+      // 逐表对账：固定列网格，键在表头；三类数字各上一色，0 弱化，失败行整行标红。
+      ".wb-sync-rows{display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden}",
+      ".wb-sync-thead,.wb-sync-tcells{display:grid;grid-template-columns:minmax(110px,1.2fr) 148px 148px minmax(88px,1fr) 78px 66px;align-items:center;gap:8px;padding:7px 10px;font-size:12px}",
+      ".wb-sync-thead{font-size:11px;color:var(--wb-muted);border-bottom:1px solid var(--wb-line);background:color-mix(in oklab,currentColor 3%,transparent)}",
+      ".wb-sync-legend{font-style:normal;font-size:10px;opacity:.7;margin-left:6px;white-space:nowrap}",
+      ".wb-sync-trow+.wb-sync-trow{border-top:1px solid var(--wb-line)}",
+      ".wb-sync-trow.fail .wb-sync-tcells{color:var(--wb-danger)}",
+      ".wb-sync-trow.conflict{background:color-mix(in oklab,var(--wb-warn) 5%,transparent)}",
+      ".wb-sync-tname{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
+      ".wb-sync-nums{display:inline-flex;gap:4px;justify-content:flex-start}",
+      ".wb-sync-nums.empty{opacity:.5}",
+      ".wb-sync-num{min-width:26px;text-align:center;padding:1px 6px;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-variant-numeric:tabular-nums;background:color-mix(in oklab,currentColor 6%,transparent)}",
+      ".wb-sync-num.ins{color:var(--wb-ok);background:color-mix(in oklab,var(--wb-ok) 14%,transparent)}",
+      ".wb-sync-num.upd{color:var(--wb-warn);background:color-mix(in oklab,var(--wb-warn) 14%,transparent)}",
+      ".wb-sync-num.del{color:var(--wb-danger);background:color-mix(in oklab,var(--wb-danger) 14%,transparent)}",
+      ".wb-sync-num.zero{color:var(--wb-muted);background:transparent;opacity:.55}",
+      ".wb-sync-tstate{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wb-sync-badge{font-size:11px;color:var(--wb-danger);border:1px solid var(--wb-danger);border-radius:999px;padding:0 6px;justify-self:start}",
+      ".wb-sync-badge.none{color:var(--wb-muted);border-color:var(--wb-line);opacity:.6}",
+      ".wb-sync-row-toggle{font-size:11px;padding:1px 6px;justify-self:start}",
+      ".wb-sync-sum-group{display:inline-flex;align-items:center;gap:6px}",
+      ".wb-sync-sum-label{font-size:11px;color:var(--wb-muted)}",
+      "@media (max-width:760px){.wb-sync-thead{display:none}.wb-sync-tcells{grid-template-columns:auto auto;justify-content:start;row-gap:6px}.wb-sync-tname,.wb-sync-tstate{grid-column:1/-1}.wb-sync-tstate{white-space:normal}}",
+      ".wb-sync-row-body{display:flex;flex-direction:column;gap:8px;padding:8px 10px 10px;border-top:1px solid var(--wb-line)}",
+      ".wb-sync-row-error{font-size:12px}",
+      ".wb-sync-quiet{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12px}",
+      ".wb-sync-quiet li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      "@media (max-width:760px){.wb-sync-metrics{grid-template-columns:1fr}}",
       // 当前设备卡：标签-值网格，值可能很长（路径/地址），窄屏退化成单列。
       ".wb-device-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}",
       ".wb-device-head .wb-btn{margin-left:auto}",
@@ -14204,119 +14264,6 @@ var require_slot_outlet = __commonJS({
   }
 });
 
-// packages/shell/client/conflict-diff.cjs
-var require_conflict_diff = __commonJS({
-  "packages/shell/client/conflict-diff.cjs"(exports2, module2) {
-    "use strict";
-    var FIELD_LABELS = {
-      id: { zh: "ID", en: "ID" },
-      title: { zh: "\u6807\u9898", en: "Title" },
-      name: { zh: "\u540D\u79F0", en: "Name" },
-      description: { zh: "\u8BF4\u660E", en: "Description" },
-      status: { zh: "\u72B6\u6001", en: "Status" },
-      priority: { zh: "\u4F18\u5148\u7EA7", en: "Priority" },
-      difficulty: { zh: "\u96BE\u5EA6", en: "Difficulty" },
-      owner: { zh: "\u8D1F\u8D23\u4EBA", en: "Owner" },
-      tags: { zh: "\u6807\u7B7E", en: "Tags" },
-      target_date: { zh: "\u76EE\u6807\u65E5\u671F", en: "Target date" },
-      publish_date: { zh: "\u53D1\u5E03\u65E5\u671F", en: "Published" },
-      done_date: { zh: "\u5B8C\u6210\u65E5\u671F", en: "Done date" },
-      shutdown_date: { zh: "\u5173\u95ED\u65E5\u671F", en: "Closed date" },
-      created_at: { zh: "\u521B\u5EFA\u65F6\u95F4", en: "Created" },
-      updated_at: { zh: "\u66F4\u65B0\u65F6\u95F4", en: "Updated" },
-      deleted_at: { zh: "\u5220\u9664\u65F6\u95F4", en: "Deleted" },
-      claimed_at: { zh: "\u63A5\u53D6\u65F6\u95F4", en: "Claimed" },
-      claim_token: { zh: "\u63A5\u53D6\u4EE4\u724C", en: "Claim token" },
-      rev: { zh: "\u7248\u672C\u53F7", en: "Rev" },
-      table_id: { zh: "\u4EFB\u52A1\u8868", en: "Table" },
-      timeline_key: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
-      path: { zh: "\u8DEF\u5F84", en: "Path" },
-      parent_id: { zh: "\u4E0A\u7EA7\u8282\u70B9", en: "Parent" },
-      sort: { zh: "\u6392\u5E8F", en: "Sort" },
-      item_type: { zh: "\u5BF9\u8C61\u7C7B\u578B", en: "Item type" },
-      item_id: { zh: "\u5BF9\u8C61 ID", en: "Item ID" },
-      tag_id: { zh: "\u6807\u7B7E ID", en: "Tag ID" }
-    };
-    function stringify(value) {
-      if (value === void 0 || value === null) return "";
-      if (typeof value === "string") return value;
-      try {
-        return JSON.stringify(value);
-      } catch (e) {
-        return String(value);
-      }
-    }
-    function parsePayload(value) {
-      if (value === void 0 || value === null || value === "") return null;
-      if (typeof value === "object") return value;
-      try {
-        var parsed = JSON.parse(String(value));
-        return parsed && typeof parsed === "object" ? parsed : null;
-      } catch (e) {
-        return null;
-      }
-    }
-    function isTimestampKey(key) {
-      return /(^|_)(at|time)$/i.test(key);
-    }
-    function formatValue(key, value, lang) {
-      if (value === void 0 || value === null || value === "") return "\u2014";
-      if (isTimestampKey(key) && typeof value === "number" && value > 0) {
-        var date = new Date(value);
-        if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
-      }
-      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "\u662F" : "\u5426";
-      return stringify(value);
-    }
-    function diffPayload(localRaw, serverRaw, lang) {
-      var local = parsePayload(localRaw);
-      var server = parsePayload(serverRaw);
-      var keys = {};
-      Object.keys(local || {}).forEach(function(key) {
-        keys[key] = true;
-      });
-      Object.keys(server || {}).forEach(function(key) {
-        keys[key] = true;
-      });
-      var fields = Object.keys(keys).sort().map(function(key) {
-        var left = local ? local[key] : void 0;
-        var right = server ? server[key] : void 0;
-        return {
-          key,
-          label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
-          localText: local ? formatValue(key, left, lang) : "\u2014",
-          serverText: server ? formatValue(key, right, lang) : "\u2014",
-          same: stringify(left) === stringify(right)
-        };
-      });
-      var changed = fields.filter(function(field) {
-        return !field.same;
-      });
-      return {
-        fields,
-        changed,
-        same: fields.length - changed.length,
-        localMissing: !local,
-        serverMissing: !server
-      };
-    }
-    function kindLabel(kind, lang) {
-      var en = lang === "en";
-      if (kind === "push") return en ? "local push rejected" : "\u672C\u673A\u63A8\u9001\u88AB\u62D2";
-      if (kind === "pull") return en ? "cloud newer on pull" : "\u62C9\u53D6\u65F6\u53D1\u73B0\u672C\u673A\u4E5F\u6539\u8FC7";
-      if (!kind) return en ? "unknown" : "\u672A\u77E5\u6765\u6E90";
-      return String(kind);
-    }
-    module2.exports = {
-      FIELD_LABELS,
-      parsePayload,
-      formatValue,
-      diffPayload,
-      kindLabel
-    };
-  }
-});
-
 // packages/addons/lib/clipboard.cjs
 var require_clipboard = __commonJS({
   "packages/addons/lib/clipboard.cjs"(exports2, module2) {
@@ -14454,6 +14401,7 @@ var require_device_card = __commonJS({
             ] }) : null
           ] })
         ] });
+        if (props.localOnly) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, who] });
         return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, who, cloud, sync] });
       }
       function DeviceListCard(props) {
@@ -14489,22 +14437,216 @@ var require_device_card = __commonJS({
   }
 });
 
-// packages/shell/client/system-tabs.cjs
-var require_system_tabs = __commonJS({
-  "packages/shell/client/system-tabs.cjs"(exports2, module2) {
+// packages/shell/client/conflict-diff.cjs
+var require_conflict_diff = __commonJS({
+  "packages/shell/client/conflict-diff.cjs"(exports2, module2) {
     "use strict";
-    var SW = require_switch();
-    var ConflictDiff = require_conflict_diff();
-    module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
-      var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
-      var DeviceCards = require_device_card();
-      function fill(template, values) {
-        if (typeof template !== "string") return "";
-        return template.replace(/\{(\w+)\}/g, function(match, key) {
-          return values && values[key] !== void 0 ? String(values[key]) : match;
-        });
+    var FIELD_LABELS = {
+      id: { zh: "ID", en: "ID" },
+      title: { zh: "\u6807\u9898", en: "Title" },
+      name: { zh: "\u540D\u79F0", en: "Name" },
+      description: { zh: "\u8BF4\u660E", en: "Description" },
+      status: { zh: "\u72B6\u6001", en: "Status" },
+      priority: { zh: "\u4F18\u5148\u7EA7", en: "Priority" },
+      difficulty: { zh: "\u96BE\u5EA6", en: "Difficulty" },
+      owner: { zh: "\u8D1F\u8D23\u4EBA", en: "Owner" },
+      tags: { zh: "\u6807\u7B7E", en: "Tags" },
+      target_date: { zh: "\u76EE\u6807\u65E5\u671F", en: "Target date" },
+      publish_date: { zh: "\u53D1\u5E03\u65E5\u671F", en: "Published" },
+      done_date: { zh: "\u5B8C\u6210\u65E5\u671F", en: "Done date" },
+      shutdown_date: { zh: "\u5173\u95ED\u65E5\u671F", en: "Closed date" },
+      created_at: { zh: "\u521B\u5EFA\u65F6\u95F4", en: "Created" },
+      updated_at: { zh: "\u66F4\u65B0\u65F6\u95F4", en: "Updated" },
+      deleted_at: { zh: "\u5220\u9664\u65F6\u95F4", en: "Deleted" },
+      claimed_at: { zh: "\u63A5\u53D6\u65F6\u95F4", en: "Claimed" },
+      claim_token: { zh: "\u63A5\u53D6\u4EE4\u724C", en: "Claim token" },
+      rev: { zh: "\u7248\u672C\u53F7", en: "Rev" },
+      table_id: { zh: "\u4EFB\u52A1\u8868", en: "Table" },
+      timeline_key: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
+      path: { zh: "\u8DEF\u5F84", en: "Path" },
+      parent_id: { zh: "\u4E0A\u7EA7\u8282\u70B9", en: "Parent" },
+      sort: { zh: "\u6392\u5E8F", en: "Sort" },
+      item_type: { zh: "\u5BF9\u8C61\u7C7B\u578B", en: "Item type" },
+      item_id: { zh: "\u5BF9\u8C61 ID", en: "Item ID" },
+      tag_id: { zh: "\u6807\u7B7E ID", en: "Tag ID" }
+    };
+    function stringify(value) {
+      if (value === void 0 || value === null) return "";
+      if (typeof value === "string") return value;
+      try {
+        return JSON.stringify(value);
+      } catch (e) {
+        return String(value);
       }
-      function ConflictRow(props) {
+    }
+    function parsePayload(value) {
+      if (value === void 0 || value === null || value === "") return null;
+      if (typeof value === "object") return value;
+      try {
+        var parsed = JSON.parse(String(value));
+        return parsed && typeof parsed === "object" ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function isTimestampKey(key) {
+      return /(^|_)(at|time)$/i.test(key);
+    }
+    function formatValue(key, value, lang) {
+      if (value === void 0 || value === null || value === "") return "\u2014";
+      if (isTimestampKey(key) && typeof value === "number" && value > 0) {
+        var date = new Date(value);
+        if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
+      }
+      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "\u662F" : "\u5426";
+      return stringify(value);
+    }
+    function diffPayload(localRaw, serverRaw, lang) {
+      var local = parsePayload(localRaw);
+      var server = parsePayload(serverRaw);
+      var keys = {};
+      Object.keys(local || {}).forEach(function(key) {
+        keys[key] = true;
+      });
+      Object.keys(server || {}).forEach(function(key) {
+        keys[key] = true;
+      });
+      var fields = Object.keys(keys).sort().map(function(key) {
+        var left = local ? local[key] : void 0;
+        var right = server ? server[key] : void 0;
+        return {
+          key,
+          label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
+          localText: local ? formatValue(key, left, lang) : "\u2014",
+          serverText: server ? formatValue(key, right, lang) : "\u2014",
+          same: stringify(left) === stringify(right)
+        };
+      });
+      var changed = fields.filter(function(field) {
+        return !field.same;
+      });
+      return {
+        fields,
+        changed,
+        same: fields.length - changed.length,
+        localMissing: !local,
+        serverMissing: !server
+      };
+    }
+    function kindLabel(kind, lang) {
+      var en = lang === "en";
+      if (kind === "push") return en ? "local push rejected" : "\u672C\u673A\u63A8\u9001\u88AB\u62D2";
+      if (kind === "pull") return en ? "cloud newer on pull" : "\u62C9\u53D6\u65F6\u53D1\u73B0\u672C\u673A\u4E5F\u6539\u8FC7";
+      if (!kind) return en ? "unknown" : "\u672A\u77E5\u6765\u6E90";
+      return String(kind);
+    }
+    module2.exports = {
+      FIELD_LABELS,
+      parsePayload,
+      formatValue,
+      diffPayload,
+      kindLabel
+    };
+  }
+});
+
+// packages/shell/client/sync-panel.cjs
+var require_sync_panel = __commonJS({
+  "packages/shell/client/sync-panel.cjs"(exports2, module2) {
+    "use strict";
+    var ConflictDiff = require_conflict_diff();
+    var createDisclosure = require_disclosure().createDisclosure;
+    function fill(template, values) {
+      if (typeof template !== "string") return "";
+      return template.replace(/\{(\w+)\}/g, function(match, key) {
+        return values && values[key] !== void 0 ? String(values[key]) : match;
+      });
+    }
+    function tableKey(name) {
+      return String(name || "").trim().toLowerCase().replace(/[-.\s]+/g, "_");
+    }
+    function deltaSum(delta) {
+      if (!delta) return 0;
+      return (Number(delta.inserted) || 0) + (Number(delta.updated) || 0) + (Number(delta.deleted) || 0);
+    }
+    function deltaCell(jsx2, t, delta, mode) {
+      var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "\u2014";
+      var title = delta ? t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted : "";
+      if (delta && mode === "tree") title = t("sync_tree_delta") + (title ? "\n" + title : "");
+      return jsx2.jsx("span", { className: "wb-sync-delta", title, children: text });
+    }
+    function numChip(jsx2, t, kind, value) {
+      var n = value === null || value === void 0 ? null : Number(value) || 0;
+      return jsx2.jsx("span", {
+        className: "wb-sync-num " + kind + (n ? "" : " zero"),
+        title: t("sync_" + kind + "_hint") + " " + (n === null ? "\u2014" : n),
+        children: n === null ? "\u2014" : String(n)
+      });
+    }
+    function deltaChips(jsx2, t, delta, mode) {
+      if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "\u2014" });
+      var title = t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted;
+      if (mode === "tree") title = t("sync_tree_delta") + "\n" + title;
+      return jsx2.jsxs("span", { className: "wb-sync-nums", title, children: [
+        numChip(jsx2, t, "ins", delta.inserted),
+        numChip(jsx2, t, "upd", delta.updated),
+        numChip(jsx2, t, "del", delta.deleted)
+      ] });
+    }
+    function deltaTotals(pg) {
+      var local = pg.local, remote = pg.remote;
+      if (local && remote) return { local, remote };
+      local = { inserted: 0, updated: 0, deleted: 0 };
+      remote = { inserted: 0, updated: 0, deleted: 0 };
+      (pg.tables || []).forEach(function(x) {
+        if (!x.ok || !x.local || !x.remote) return;
+        local.inserted += x.local.inserted;
+        local.updated += x.local.updated;
+        local.deleted += x.local.deleted;
+        remote.inserted += x.remote.inserted;
+        remote.updated += x.remote.updated;
+        remote.deleted += x.remote.deleted;
+      });
+      return { local, remote };
+    }
+    function deltaText(delta) {
+      return delta.inserted + "/" + delta.updated + "/" + delta.deleted;
+    }
+    function mergeSyncRows(progress, conflicts) {
+      var rows = [];
+      var byKey = {};
+      function ensure(name) {
+        var key = tableKey(name);
+        if (!byKey[key]) {
+          byKey[key] = { key, name: String(name || ""), progress: null, conflicts: [] };
+          rows.push(byKey[key]);
+        }
+        return byKey[key];
+      }
+      var tables = progress && Array.isArray(progress.tables) ? progress.tables : [];
+      tables.forEach(function(entry) {
+        if (!entry || !entry.name) return;
+        var row = ensure(entry.name);
+        row.progress = entry;
+        row.name = String(entry.name);
+      });
+      (Array.isArray(conflicts) ? conflicts : []).forEach(function(conflict) {
+        if (!conflict) return;
+        ensure(conflict.table_name).conflicts.push(conflict);
+      });
+      rows.forEach(function(row) {
+        var entry = row.progress;
+        row.failed = !!(entry && entry.ok === false);
+        row.changed = !!(entry && deltaSum(entry.local) + deltaSum(entry.remote) > 0);
+        row.rank = row.failed ? 0 : row.conflicts.length ? 1 : row.changed ? 2 : 3;
+      });
+      rows.sort(function(a, b) {
+        return a.rank - b.rank || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      });
+      return rows;
+    }
+    function createConflictRow(react2, jsx2) {
+      return function ConflictRow(props) {
         var c = props.conflict || {};
         var t = props.t;
         var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
@@ -14581,32 +14723,178 @@ var require_system_tabs = __commonJS({
           ] });
         }
         return jsx2.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
+      };
+    }
+    function scheduleText(t, schedule) {
+      if (!schedule) return t("sync_paused");
+      var skipText = {
+        sync_busy: t("sync_skip_busy"),
+        not_logged_in: t("sync_skip_not_logged_in"),
+        loop_disabled: t("sync_skip_loop_disabled"),
+        startup_no_creds: t("sync_skip_startup_no_creds"),
+        startup_disabled: t("sync_skip_startup_disabled")
+      }[schedule.skipped_reason];
+      var head = schedule.enabled && schedule.next_run_at ? new Date(schedule.next_run_at).toLocaleTimeString() : t("sync_paused");
+      var text = head + " \xB7 " + fill(t("sync_every_minutes"), { n: schedule.interval_minutes || 1 });
+      return skipText ? text + " \xB7 " + skipText : text;
+    }
+    module2.exports = function createSyncPanel(react2, jsx2) {
+      var Disclosure = createDisclosure(react2).Disclosure;
+      var ConflictRow = createConflictRow(react2, jsx2);
+      function metric(label, value, tone, title) {
+        return jsx2.jsxs("div", { className: "wb-sync-metric" + (tone ? " " + tone : ""), title: title || "", children: [
+          jsx2.jsx("span", { className: "wb-sync-metric-k", children: label }),
+          jsx2.jsx("span", { className: "wb-sync-metric-v", children: value })
+        ] });
       }
-      function deltaCell(jsx3, t, delta, mode) {
-        var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "\u2014";
-        var title = delta ? t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted : "";
-        if (delta && mode === "tree") title = t("sync_tree_delta") + (title ? "\n" + title : "");
-        return jsx3.jsx("span", { className: "wb-sync-delta", title, children: text });
-      }
-      function deltaTotals(pg) {
-        var local = pg.local, remote = pg.remote;
-        if (local && remote) return { local, remote };
-        local = { inserted: 0, updated: 0, deleted: 0 };
-        remote = { inserted: 0, updated: 0, deleted: 0 };
-        (pg.tables || []).forEach(function(x) {
-          if (!x.ok || !x.local || !x.remote) return;
-          local.inserted += x.local.inserted;
-          local.updated += x.local.updated;
-          local.deleted += x.local.deleted;
-          remote.inserted += x.remote.inserted;
-          remote.updated += x.remote.updated;
-          remote.deleted += x.remote.deleted;
+      function SyncPanel(props) {
+        var t = props.t;
+        var lang = props.lang;
+        var ss = props.syncStatus || null;
+        var pg = ss && ss.progress ? ss.progress : null;
+        var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
+        var rows = mergeSyncRows(pg, conflicts);
+        var openState = react2.useState({});
+        var openRows = openState[0];
+        var setOpenRows = openState[1];
+        var failed = rows.filter(function(row) {
+          return row.failed;
         });
-        return { local, remote };
+        var conflicted = rows.filter(function(row) {
+          return row.conflicts.length > 0;
+        });
+        var busyRows = rows.filter(function(row) {
+          return row.rank <= 2;
+        });
+        var quietRows = rows.filter(function(row) {
+          return row.rank === 3;
+        });
+        var totals = pg ? deltaTotals(pg) : null;
+        var done = pg && pg.total ? Math.min(pg.index || 0, pg.total) : 0;
+        var pct = pg && pg.total ? Math.round(done / pg.total * 100) : 0;
+        var running = !!(pg && pg.running);
+        var statusText = running ? t("cloud_syncing") : !pg ? t("sync_never") : pg.ok ? t("sync_ok") : t("sync_partial");
+        var conflictCount = ss && typeof ss.conflicts === "number" ? ss.conflicts : conflicts.length;
+        function rowOpen(row) {
+          return openRows[row.key] !== void 0 ? openRows[row.key] : row.conflicts.length > 0;
+        }
+        function toggleRow(row) {
+          var next = Object.assign({}, openRows);
+          next[row.key] = !rowOpen(row);
+          setOpenRows(next);
+        }
+        function rowNode(row) {
+          var entry = row.progress;
+          var open = rowOpen(row);
+          var details = row.conflicts.length > 0 || !!(entry && entry.ok === false);
+          var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (entry.error || "");
+          return jsx2.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
+            jsx2.jsxs("div", { className: "wb-sync-tcells", children: [
+              jsx2.jsx("span", { className: "wb-sync-tname", children: row.name }),
+              deltaChips(jsx2, t, entry ? entry.local : null, entry ? entry.mode : null),
+              deltaChips(jsx2, t, entry ? entry.remote : null, entry ? entry.mode : null),
+              jsx2.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
+              row.conflicts.length ? jsx2.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) }) : jsx2.jsx("span", { className: "wb-sync-badge none", children: "" }),
+              details ? jsx2.jsx("button", {
+                type: "button",
+                className: "wb-btn ghost wb-sync-row-toggle",
+                "aria-expanded": open ? "true" : "false",
+                onClick: function() {
+                  toggleRow(row);
+                },
+                children: open ? t("sync_row_collapse") : t("sync_row_details")
+              }) : jsx2.jsx("span", {})
+            ] }),
+            open ? jsx2.jsxs("div", { className: "wb-sync-row-body", children: [
+              entry && entry.ok === false ? jsx2.jsx("div", { className: "wb-err wb-sync-row-error", children: entry.error || t("sync_partial") }) : null,
+              row.conflicts.map(function(conflict) {
+                return jsx2.jsx(ConflictRow, { conflict, t, lang, onResolve: props.onResolve }, conflict.id);
+              })
+            ] }) : null
+          ] }, row.key);
+        }
+        var head = jsx2.jsxs("div", { className: "wb-sync-panel-head", children: [
+          jsx2.jsx("b", { children: t("sync_panel_title") }),
+          jsx2.jsx("span", { className: "wb-hint", children: statusText }),
+          pg ? jsx2.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) }) : null,
+          jsx2.jsx("button", { type: "button", className: "wb-btn", disabled: props.syncing, onClick: props.onSync, children: props.syncing ? "\u2026" : t("sync_now") })
+        ] });
+        return jsx2.jsxs("div", { className: "wb-card wb-sync-panel", id: "wb-conflicts", children: [
+          head,
+          pg ? jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }) : null,
+          pg && pg.current ? jsx2.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "\uFF1A" + pg.current }) : null,
+          props.msg ? jsx2.jsx("div", { className: "wb-msg wb-sync-msg", children: props.msg }) : null,
+          // 汇总：本机推送与云端应用各一组彩色数字，与下表两列的胶囊一一对应。
+          jsx2.jsx("div", {
+            className: "wb-sync-deltas",
+            children: jsx2.jsxs("div", { className: "wb-sync-delta-sum", title: t("sync_delta_hint"), children: [
+              jsx2.jsx("b", { children: t("sync_delta_summary") }),
+              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
+                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_local") }),
+                deltaChips(jsx2, t, totals.local, null)
+              ] }) : null,
+              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
+                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_remote") }),
+                deltaChips(jsx2, t, totals.remote, null)
+              ] }) : jsx2.jsx("span", { children: "\u2014" })
+            ] })
+          }),
+          jsx2.jsxs("div", { className: "wb-sync-metrics", children: [
+            metric(t("sync_last"), ss && ss.last_sync_at ? new Date(ss.last_sync_at).toLocaleString() : t("sync_never")),
+            metric(t("sync_conflicts"), String(conflictCount), conflictCount ? "bad" : ""),
+            metric(t("sync_failed_tables"), String(failed.length), failed.length ? "bad" : "", failed.length ? failed.map(function(row) {
+              return row.name;
+            }).join(", ") : ""),
+            metric(t("sync_next"), scheduleText(t, ss && ss.schedule)),
+            ss && ss.clock_offset ? metric(t("sync_clock"), ss.clock_offset + "ms") : null
+          ] }),
+          conflicted.length ? jsx2.jsxs("div", { className: "wb-sync-conflict-note", children: [
+            jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
+            jsx2.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
+            jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: props.onPrune, children: t("conflict_prune") })
+          ] }) : null,
+          // 表头固定列：表 / 本机推送三连 / 云端应用三连 / 状态 / 冲突 / 详情。
+          busyRows.length ? jsx2.jsxs("div", { className: "wb-sync-rows", children: [
+            jsx2.jsxs("div", { className: "wb-sync-thead", children: [
+              jsx2.jsx("span", { children: t("sync_col_table") }),
+              jsx2.jsxs("span", { children: [t("sync_col_local"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+              jsx2.jsxs("span", { children: [t("sync_col_remote"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+              jsx2.jsx("span", { children: t("sync_col_state") }),
+              jsx2.jsx("span", { children: t("sync_conflicts") }),
+              jsx2.jsx("span", {})
+            ] }),
+            busyRows.map(rowNode)
+          ] }) : null,
+          quietRows.length ? jsx2.jsx(Disclosure, {
+            className: "wb-sync-quiet-disc",
+            attrs: { "data-sync-quiet": "1" },
+            title: fill(t("sync_other_tables"), { n: quietRows.length }),
+            meta: t("sync_quiet_meta"),
+            children: jsx2.jsx("ul", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
+              var entry = row.progress;
+              return jsx2.jsxs("li", { children: [
+                jsx2.jsx("span", { className: "wb-sync-table-name", children: row.name }),
+                jsx2.jsx("span", { className: "wb-hint", children: entry ? entry.ok ? "\u2713 " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (entry.error || "") : "\u2014" })
+              ] }, row.key);
+            }) })
+          }) : null,
+          !rows.length ? jsx2.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") }) : null
+        ] });
       }
-      function deltaText(delta) {
-        return delta.inserted + "/" + delta.updated + "/" + delta.deleted;
-      }
+      return { SyncPanel, ConflictRow, deltaCell, deltaTotals, deltaText, mergeSyncRows, scheduleText };
+    };
+  }
+});
+
+// packages/shell/client/system-tabs.cjs
+var require_system_tabs = __commonJS({
+  "packages/shell/client/system-tabs.cjs"(exports2, module2) {
+    "use strict";
+    var SW = require_switch();
+    module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
+      var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
+      var DeviceCards = require_device_card();
+      var SyncPanelMod = require_sync_panel()(react2, jsx2);
       function AccountTab2(props) {
         var t = props.t;
         var api = useApi2();
@@ -14635,6 +14923,7 @@ var require_system_tabs = __commonJS({
         var cst = react2.useState("");
         var copied = cst[0];
         var setCopied = cst[1];
+        var SyncPanel = SyncPanelMod.SyncPanel;
         function loadDevice() {
           api.get("/device").then(function(r) {
             setDevice(r && typeof r === "object" ? r : { ok: false });
@@ -14691,6 +14980,18 @@ var require_system_tabs = __commonJS({
             refresh();
           });
         }
+        function runSync() {
+          setSyncing(true);
+          api.post("/sync/now").then(function(r) {
+            setSyncing(false);
+            if (r && r.ok && Array.isArray(r.failed_tables) && r.failed_tables.length) {
+              setMsg(t("sync_partial") + ": " + r.failed_tables.join(", "));
+            } else {
+              setMsg(r && r.ok ? t("sync_ok") + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled : r && r.error || "fail");
+            }
+            refreshSync();
+          });
+        }
         function prune() {
           api.post("/sync/conflicts/prune", {}).then(function(r) {
             setMsg(r && r.ok ? "" : t("sync_resolve_failed"));
@@ -14714,7 +15015,7 @@ var require_system_tabs = __commonJS({
         }
         var mode = me.mode || "none";
         var offline = mode !== "none" && me.cloud_reachable === false;
-        var deviceCard = jsx2.jsx(dc.DeviceCard, { t, device, copied, onCopy: copyValue, onRefresh: refresh, onJumpConflicts: jumpConflicts });
+        var deviceCard = jsx2.jsx(dc.DeviceCard, { t, device, copied, onCopy: copyValue, onRefresh: refresh, onJumpConflicts: jumpConflicts, localOnly: mode === "none" });
         var deviceListCard = jsx2.jsx(dc.DeviceListCard, { t, devices: me && me.devices || [], currentId: device && device.device_id, offline });
         var settingsCard = jsx2.jsxs("div", { className: "wb-card wb-sec", children: [
           jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + t("cloud_mode_" + mode) + (offline ? " \xB7 " + t("cloud_offline") : "") }),
@@ -14727,10 +15028,9 @@ var require_system_tabs = __commonJS({
         ] }) : null;
         if (mode === "none") return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, deviceCard] });
         if (!me.logged_in) {
-          if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard, deviceCard, mode === "shared" ? deviceListCard : null] });
+          if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard, deviceCard] });
           return jsx2.jsxs("div", { className: "wb-stack", children: [
             settingsCard,
-            deviceCard,
             jsx2.jsxs("div", { className: "wb-card", children: [
               jsx2.jsx("div", { className: "wb-msg", style: { marginBottom: 10 }, children: t("not_logged_in") }),
               jsx2.jsxs("div", { className: "wb-form", children: [
@@ -14748,105 +15048,34 @@ var require_system_tabs = __commonJS({
                 jsx2.jsx("button", { className: "wb-btn", onClick: submit, children: form.signup ? t("signup") : t("login") })
               ] }),
               msg ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 8 }, children: msg }) : null
-            ] })
+            ] }),
+            deviceCard
           ] });
         }
-        var failed = syncStatus && Array.isArray(syncStatus.failed_tables) ? syncStatus.failed_tables : [];
+        var identityCard = jsx2.jsxs("div", { className: "wb-card wb-sec wb-identity", children: [
+          jsx2.jsx("span", { children: t("logged_in_as") + " " + (mode === "private" ? t("cloud_mode_private") : me.user ? me.user.email : "") + " (" + t("device_name") + ")" }),
+          mode === "shared" ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+            api.post("/account/logout").then(refresh);
+          }, children: t("logout") }) : null
+        ] });
         return jsx2.jsxs("div", { className: "wb-stack", children: [
           settingsCard,
           offlineCard,
-          jsx2.jsxs("div", { className: "wb-card", children: [
-            jsx2.jsxs("div", { children: [t("logged_in_as"), " ", mode === "private" ? t("cloud_mode_private") : me.user ? me.user.email : "", " (", t("device_name"), ")"] }),
-            jsx2.jsxs("div", { className: "wb-form", style: { marginTop: 10 }, children: [
-              jsx2.jsx("button", { className: "wb-btn", disabled: syncing, onClick: function() {
-                setSyncing(true);
-                api.post("/sync/now").then(function(r) {
-                  setSyncing(false);
-                  if (r && r.ok && Array.isArray(r.failed_tables) && r.failed_tables.length) {
-                    setMsg(t("sync_partial") + ": " + r.failed_tables.join(", "));
-                  } else {
-                    setMsg(r && r.ok ? t("sync_ok") + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled : r && r.error || "fail");
-                  }
-                  refreshSync();
-                });
-              }, children: syncing ? "\u2026" : t("sync_now") }),
-              mode === "shared" ? jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-                api.post("/account/logout").then(refresh);
-              }, children: t("logout") }) : null
-            ] }),
-            msg ? jsx2.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: msg }) : null,
-            syncStatus && syncStatus.progress ? (function() {
-              var pg = syncStatus.progress;
-              var done = pg.total ? Math.min(pg.index || 0, pg.total) : 0;
-              var pct = pg.total ? Math.round(done / pg.total * 100) : 0;
-              return jsx2.jsxs("div", { className: "wb-sync-progress", children: [
-                jsx2.jsxs("div", { className: "wb-sync-progress-head", children: [
-                  jsx2.jsx("b", { children: t("sync_progress") }),
-                  jsx2.jsx("span", { children: pg.running ? t("cloud_syncing") : pg.ok ? t("sync_ok") : t("sync_partial") }),
-                  jsx2.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) })
-                ] }),
-                jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }),
-                (function() {
-                  if (!(pg.tables || []).length) return null;
-                  var totals = deltaTotals(pg);
-                  return jsx2.jsxs("div", { className: "wb-sync-deltas", children: [
-                    jsx2.jsxs("div", { className: "wb-sync-delta-sum", children: [
-                      jsx2.jsx("b", { children: t("sync_delta_summary") }),
-                      jsx2.jsx("span", { children: "\u2191 " + deltaText(totals.local) + " \xB7 \u2193 " + deltaText(totals.remote) }),
-                      jsx2.jsx("span", { className: "wb-sync-delta-hint", children: t("sync_delta_hint") })
-                    ] }),
-                    jsx2.jsx("ul", { className: "wb-sync-tables", children: pg.tables.map(function(x) {
-                      return jsx2.jsxs("li", { className: x.ok ? "ok" : "fail", children: [
-                        jsx2.jsx("span", { className: "wb-sync-table-name", children: x.name }),
-                        jsx2.jsx("span", { className: "wb-sync-table-direction", children: "\u2191" }),
-                        deltaCell(jsx2, t, x.local, x.mode),
-                        jsx2.jsx("span", { className: "wb-sync-table-direction", children: "\u2193" }),
-                        deltaCell(jsx2, t, x.remote, x.mode),
-                        jsx2.jsx("span", { className: "wb-sync-table-state", children: x.ok ? "\u2713 " + (x.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (x.error || "") })
-                      ] }, x.name + ":" + (x.ok ? "ok" : "fail"));
-                    }) })
-                  ] });
-                })(),
-                pg.current ? jsx2.jsx("div", { className: "wb-hint", children: t("sync_current_table") + "\uFF1A" + pg.current }) : null
-              ] });
-            })() : null,
-            syncStatus ? jsx2.jsxs("div", { className: "wb-sync-status", children: [
-              jsx2.jsxs("span", { children: [t("sync_last"), ": ", jsx2.jsx("b", { children: syncStatus.last_sync_at ? new Date(syncStatus.last_sync_at).toLocaleString() : t("sync_never") })] }),
-              jsx2.jsxs("span", { children: [t("sync_conflicts"), ": ", jsx2.jsx("b", { children: syncStatus.conflicts || 0 })] }),
-              failed.length ? jsx2.jsxs("span", { children: [t("sync_failed_tables"), ": ", jsx2.jsx("b", { children: failed.join(", ") })] }) : null,
-              syncStatus.schedule ? (function() {
-                var sc = syncStatus.schedule;
-                var skipText = {
-                  sync_busy: t("sync_skip_busy"),
-                  not_logged_in: t("sync_skip_not_logged_in"),
-                  loop_disabled: t("sync_skip_loop_disabled"),
-                  startup_no_creds: t("sync_skip_startup_no_creds"),
-                  startup_disabled: t("sync_skip_startup_disabled")
-                }[sc.skipped_reason];
-                return jsx2.jsxs("span", { children: [
-                  t("sync_next"),
-                  ": ",
-                  jsx2.jsx("b", { children: sc.enabled && sc.next_run_at ? new Date(sc.next_run_at).toLocaleTimeString() : t("sync_paused") }),
-                  " \xB7 " + fill(t("sync_every_minutes"), { n: sc.interval_minutes || 1 }),
-                  skipText ? " \xB7 " + skipText : null
-                ] });
-              })() : null,
-              syncStatus.clock_offset ? jsx2.jsxs("span", { children: [t("sync_clock"), ": ", jsx2.jsx("b", { children: syncStatus.clock_offset + "ms" })] }) : null
-            ] }) : null
-          ] }),
+          identityCard,
           deviceCard,
           deviceListCard,
-          jsx2.jsxs("div", { className: "wb-card", id: "wb-conflicts", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("sync_conflicts") + " (" + (syncStatus && syncStatus.conflicts || conflicts.length) + ")" }),
-              jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
-              jsx2.jsx("span", { className: "wb-hint wb-conflict-refreshed", children: syncStatus && syncStatus.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(syncStatus.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
-              conflicts.length ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: prune, children: t("conflict_prune") }) : null
-            ] }),
-            conflicts.length ? conflicts.map(function(c) {
-              return jsx2.jsx(ConflictRow, { conflict: c, t, lang: props.lang, onResolve: resolve }, c.id);
-            }) : jsx2.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") })
-          ] })
+          jsx2.jsx(SyncPanel, {
+            t,
+            lang: props.lang,
+            preferences: props.preferences,
+            syncStatus,
+            conflicts,
+            syncing,
+            msg,
+            onSync: runSync,
+            onPrune: prune,
+            onResolve: resolve
+          })
         ] });
       }
       function AuditTab2(props) {
@@ -15071,7 +15300,7 @@ var require_system_tabs = __commonJS({
           ] })
         ] });
       }
-      return { AccountTab: AccountTab2, BackupTab: BackupTab2, AuditTab: AuditTab2, ConflictRow, deltaCell, deltaTotals, deltaText };
+      return { AccountTab: AccountTab2, BackupTab: BackupTab2, AuditTab: AuditTab2, ConflictRow: SyncPanelMod.ConflictRow, deltaCell: SyncPanelMod.deltaCell, deltaTotals: SyncPanelMod.deltaTotals, deltaText: SyncPanelMod.deltaText };
     };
   }
 });

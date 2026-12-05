@@ -193,7 +193,9 @@ const sync = {
     assert.ok(!text.includes(key), "返回体不能出现凭据字段 " + key);
   }
   assert.ok(!text.includes(SECRET), "返回体不能出现密钥原文");
-  assert.equal(body.shell_version, "0.26.2");
+  // 版本号跟着 packages/shell/package.json 走，避免每次升版都要改测试。
+  const shellVersion = JSON.parse(readFileSync(resolve(ROOT, "packages/shell/package.json"), "utf8")).version;
+  assert.equal(body.shell_version, shellVersion);
   console.log("设备接口实测：", JSON.stringify({ mode: body.cloud_mode, masked: body.device_id_masked, db_bytes: body.db_bytes, tables: body.table_count }));
   rmSync(home, { recursive: true, force: true });
 }
