@@ -12,6 +12,10 @@
  * 0.6.1：标签页「集合与账号」改名「集合」；「集合」与「数据」页在锁定态整页让位（只留锁定提示卡，不渲染集合/凭据/表清单，也不发起列表与取数请求）。
  * 0.7.0：主口令成为唯一解锁因子——device key 与 A/B/C 解锁模式下线；header 增 passphrase_fp 指纹，
  *        便于各设备核对是否同一个主口令；schema_version 7（vault_device 去掉 device key 与模式列）。
+ * 0.7.28：新增一次性运维动作 vault.repairAad（不是读路径）：把 0.5.x 回灌、仍用旧 AAD 封的密文
+ *        重封成当前 secretAad 可解，干跑出报告、落库前 VACUUM INTO 备份、幂等可重跑；
+ *        reveal/lease 仍只有一条解密路径，GCM 校验失败时给中文提示并区分
+ *        「密文未完成转换」与「解锁后钥匙被其它设备换掉」，不再把英文 OpenSSL 原文上屏。
  */
 import { ensureSchema, bindClock } from "./db/db.js";
 import { createRequire } from "node:module";

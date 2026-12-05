@@ -35,6 +35,7 @@ import {
 import { createSets } from "./sets.js";
 import { migrateV7 } from "../db/db.js";
 import { migrateAccountsToV5, migrateToV3, migrateToV6 } from "./migrate.js";
+import { repairSecretAad } from "./repair.js";
 import { RESET_PHRASE, assertKinds, assertMeta, assertSecretName } from "./secret-input.js";
 import { attachKinds, kindsMap, kindsOf, replaceKinds } from "./kinds.js";
 
@@ -71,6 +72,8 @@ export function createVault({ db, log = () => {} }) {
     lastActivity: 0,
     failures: 0,
     lockUntil: 0,
+    // 解锁时主口令的指纹：用来判断「解锁后 header 又被别的设备换过」，是错误分类的依据之一。
+    fingerprint: "",
   };
   // 集合账号的加解密要 DEK：解锁前返回空，锁定态读不到账号明文。
   const sets = createSets({ db, getDek: () => state.dek });
@@ -93,6 +96,7 @@ export function createVault({ db, log = () => {} }) {
   function lock() {
     state.dek = null;
     state.lastActivity = 0;
+    state.fingerprint = "";
   }
 
   function requireUnlocked() {
@@ -271,6 +275,7 @@ export function createVault({ db, log = () => {} }) {
     });
     state.dek = dek;
     state.lastActivity = ts;
+    state.fingerprint = passphraseFingerprint(passphrase);
     return { ok: true, passphraseHint: passphraseFingerprint(passphrase), cloudSync: true, syncNote: SYNC_NOTE };
   }
 
@@ -295,6 +300,7 @@ export function createVault({ db, log = () => {} }) {
       // 指纹只用于核对各设备是否同一个主口令，不参与任何解密判断。
       // 旧版本按「KEK + salt」算指纹，同一个口令在重建后会变样；解锁时顺手改成与 salt 无关的新算法。
       const fingerprint = passphraseFingerprint(passphrase);
+      state.fingerprint = fingerprint;
       if (head.passphrase_fp !== fingerprint) headerSet(db, { passphrase_fp: fingerprint });
       if (removeLegacyDeviceKey()) log("已删除不再使用的 vault-device.key（0.7.0 起只用主口令）");
       deviceSet(db, { last_unlock_at: now(), passphrase_rev_seen: head.passphrase_rev });
@@ -455,6 +461,38 @@ export function createVault({ db, log = () => {} }) {
     return { ok: true };
   }
 
+  /**
+   * 把「GCM 校验失败」翻译成用户能照着做的中文，并区分两类原因：
+   * 1) 解锁之后 header 又被别的设备换过（指纹变了）：内存里的 DEK 已过期，属于「钥匙/口令不匹配」，
+   *    动作是重新解锁；
+   * 2) 否则就是这行密文还是旧格式（0.5.x 回灌直接写库，绕过了 migrateToV6）：属于「密文未完成转换」，
+   *    动作是跑一次性迁移（repairSecretAad 干跑 → 落库）。
+   *
+   * 这里只读表里已有的结构信息，**绝不**在读路径上试旧 AAD——用户明确要求读路径单一 AAD。
+   * 其它错误（例如 `密文格式不支持`）已经是中文，原样抛出。
+   */
+  function explainOpenFailure(error) {
+    // 重建时选择「保留旧凭据」才会出现：旧密文由旧主口令的 DEK 加密，当前钥匙读不出来。
+    if (legacyGet(db)) {
+      return new Error(
+        "这条凭据是重建前用旧主口令加密的，当前主口令解不开；要读它得在重建时输入当时的主口令，或者重新录一条。",
+      );
+    }
+    const message = String((error && error.message) || error || "");
+    if (!/unable to authenticate|Unsupported state|bad decrypt/i.test(message)) return error;
+    const head = headerGet(db);
+    const current = String((head && head.passphrase_fp) || "");
+    if (state.fingerprint && current && current !== state.fingerprint) {
+      return new Error(
+        "保险箱的主口令在解锁后被其它设备改过，本机内存里的钥匙已经过期，所以这条解不开；请先锁定（或重启应用）再重新解锁一次，然后用新主口令查看。",
+      );
+    }
+    return new Error(
+      "这条凭据的密文还是旧版格式（0.5.x 回灌时写进来的），当前读路径只认新格式，所以解不开。" +
+        "请先执行一次性密文迁移的干跑报告，确认这条可转换后再落库；报告显示旧格式也解不开的，只能重新录一条。",
+    );
+  }
+
   function reveal(args = {}) {
     // 0.7.0 起只有主口令一种解锁因子：能解锁就代表握有主口令，查看明文不再二次验证。
     const dek = requireUnlocked();
@@ -465,11 +503,7 @@ export function createVault({ db, log = () => {} }) {
     try {
       secret = open(dek, row.ciphertext, secretAad(row.id, row.name)).toString("utf8");
     } catch (error) {
-      // 重建时选择「保留旧凭据」才会出现：旧密文由旧主口令的 DEK 加密，当前钥匙读不出来。
-      if (legacyGet(db)) {
-        throw new Error("这条凭据是重建前用旧主口令加密的，当前主口令解不开；要读它得在重建时输入当时的主口令，或者重新录一条。");
-      }
-      throw error;
+      throw explainOpenFailure(error);
     }
     touchUsage(db, id);
     return { secret, id: row.id, name: row.name, kinds: kindsOf(db, row.id) };
@@ -489,7 +523,12 @@ export function createVault({ db, log = () => {} }) {
     const ttl = Math.max(30, Math.min(300, Number(args.ttlSeconds) || 60));
     const row = db.prepare("SELECT * FROM vault_secret WHERE id = ? AND deleted_at IS NULL").get(id);
     if (!row) throw new Error("secret 不存在：" + id);
-    const secret = open(dek, row.ciphertext, secretAad(row.id, row.name)).toString("utf8");
+    let secret;
+    try {
+      secret = open(dek, row.ciphertext, secretAad(row.id, row.name)).toString("utf8");
+    } catch (error) {
+      throw explainOpenFailure(error);
+    }
     touchUsage(db, id);
     return {
       secret,
@@ -500,6 +539,15 @@ export function createVault({ db, log = () => {} }) {
       expiresAt: now() + ttl * 1000,
       purpose: String(args.purpose || ""),
     };
+  }
+
+  /**
+   * 一次性密文迁移入口（不是读路径）：把旧 AAD 封的密文换成 secretAad 可解的形态。
+   * 默认干跑只出报告；dryRun=false 时先留整库快照再写回。幂等：已是新格式的行原样跳过。
+   */
+  function repairAad(args = {}) {
+    const dek = requireUnlocked();
+    return repairSecretAad({ db, dek, dryRun: args.dryRun !== false, log });
   }
 
   function changePassphrase(args = {}) {
@@ -523,6 +571,7 @@ export function createVault({ db, log = () => {} }) {
       });
       deviceSet(db, { passphrase_rev_seen: passphraseRev });
     });
+    state.fingerprint = passphraseFingerprint(next);
     return { ok: true, passphraseRev };
   }
 
@@ -588,6 +637,7 @@ export function createVault({ db, log = () => {} }) {
     // 内存态跟着换新：重建后立刻处于「已解锁的空保险箱」，不必再输一次新口令。
     state.dek = dek;
     state.lastActivity = ts;
+    state.fingerprint = passphraseFingerprint(passphrase);
     state.failures = 0;
     state.lockUntil = 0;
     log(
@@ -696,6 +746,7 @@ export function createVault({ db, log = () => {} }) {
     detachSecretFromSet,
     reveal,
     lease,
+    repairAad,
     changePassphrase,
     reset,
     exportData,

@@ -657,3 +657,25 @@ test("编辑凭据：取明文被锁时拉主口令，取消则关掉面板", as
   assert.doesNotMatch(texts(tree), /明文与备注/, "取消解锁应关闭编辑面板");
   assert.equal(calls.filter(function (c) { return c.action === "vault.secretUpdate"; }).length, 0, "取消后不得提交");
 });
+
+test("凭据类型一值一标签：多类型拆成多颗 pill，斜线拼接只留给 title", () => {
+  const K = require("../client/ui/kinds.cjs");
+
+  // 单类型视觉不变：仍然只有一颗 pill。
+  assert.deepEqual(K.kindLabels(["password"]), ["密码"]);
+  const one = renderToStaticMarkup(K.kindPills(h, ["password"]));
+  assert.equal((one.match(/wbv-pill/g) || []).length, 1);
+  assert.doesNotMatch(one, /密码 \//, "单类型不得出现分隔符");
+
+  // 多类型：每种类型一颗 pill，容器复用 .wbv-chips（flex + wrap，窄屏不截断）。
+  const many = renderToStaticMarkup(K.kindPills(h, ["password", "account"]));
+  assert.equal((many.match(/wbv-pill/g) || []).length, 2);
+  assert.match(many, /class="wbv-chips"/);
+  assert.match(many, />密码</);
+  assert.match(many, />账号</);
+  assert.doesNotMatch(many, /密码 \/ 账号/, "列表里不得再出现斜线拼接的合成标签");
+
+  // 拼接文本仍在：用于 title / aria-label，读屏一次能念全。
+  assert.equal(K.kindsText(["password", "account"]), "密码 / 账号");
+  assert.equal(K.kindsText([]), "其它", "没有类型时兜底为「其它」");
+});

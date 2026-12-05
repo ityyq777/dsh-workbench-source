@@ -3282,12 +3282,20 @@ var require_kinds = __commonJS({
       if (row && row.kind) return [row.kind];
       return [];
     }
-    function kindsText(list) {
+    function kindLabels(list) {
       var arr = Array.isArray(list) ? list : list ? [list] : [];
-      if (!arr.length) return KIND_LABEL.other;
+      if (!arr.length) return [KIND_LABEL.other];
       return arr.map(function(kind) {
         return KIND_LABEL[kind] || kind;
-      }).join(" / ");
+      });
+    }
+    function kindsText(list) {
+      return kindLabels(list).join(" / ");
+    }
+    function kindPills(hh, kinds) {
+      return hh("div", { className: "wbv-chips" }, kindLabels(kinds).map(function(label) {
+        return hh("span", { key: label, className: "wbv-pill" }, label);
+      }));
     }
     function toggleKind(list, kind) {
       var arr = (list || []).slice();
@@ -3317,7 +3325,9 @@ var require_kinds = __commonJS({
       KIND_LABEL,
       CREATABLE_KINDS,
       kindsOf,
+      kindLabels,
       kindsText,
+      kindPills,
       toggleKind,
       kindChecks
     };
@@ -3576,7 +3586,7 @@ var require_secrets = __commonJS({
           "tr",
           { key: row.id },
           h("td", null, h("div", { className: "wbv-cell-main" }, row.name), h("div", { className: "wbv-cell-sub" }, row.id)),
-          h("td", { className: "wbv-c-kind" }, h("span", { className: "wbv-pill" }, K.kindsText(K.kindsOf(row)))),
+          h("td", { className: "wbv-c-kind", title: K.kindsText(K.kindsOf(row)) }, K.kindPills(h, K.kindsOf(row))),
           h("td", { className: "wbv-c-sets" }, chips.length ? h("div", { className: "wbv-chips" }, chips) : h("span", { className: "wbv-muted" }, "\u672A\u52A0\u5165\u96C6\u5408")),
           h("td", null, noteOf(meta) || "\u2014"),
           h("td", { className: "wbv-c-used" }, C.fmtTime(row.lastUsedAt, lang)),
@@ -4261,7 +4271,7 @@ var require_sets = __commonJS({
                     "tr",
                     { key: s.id },
                     h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
-                    h("td", null, h("span", { className: "wbv-pill" }, K.kindsText(K.kindsOf(s)))),
+                    h("td", { title: K.kindsText(K.kindsOf(s)) }, K.kindPills(h, K.kindsOf(s))),
                     h("td", null, C.fmtTime(s.updatedAt, lang)),
                     h("td", null, h(
                       "div",
@@ -5112,7 +5122,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.27",
+    version: "0.7.29",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

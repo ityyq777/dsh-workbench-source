@@ -83,17 +83,19 @@ var CSS = [
   ".wb-home-card.dim{opacity:.72}",
   ".wb-home-grid.manage{margin-top:2px}",
   ".wb-wide{max-width:1280px}",
-  ".wb-page-head{display:flex;flex-direction:column;gap:8px;padding-bottom:2px}",
-  ".wb-page-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
-  ".wb-back{border:1px solid var(--wb-line);background:transparent;color:inherit;border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit;font-size:12px;opacity:.75;display:inline-flex;align-items:center;gap:5px}",
+  // 页头只有一行：返回按钮与图标、标题同排；副标题宽屏贴行尾，≤900px 换到第二行。
+  ".wb-page-head{display:flex;flex-direction:column;gap:6px;padding-bottom:2px}",
+  ".wb-back{height:30px;border:1px solid var(--wb-line);background:transparent;color:inherit;border-radius:8px;padding:0 10px;cursor:pointer;font:inherit;font-size:12px;opacity:.75;display:inline-flex;align-items:center;gap:5px;flex:none}",
+  ".wb-back:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
   ".wb-back:hover{opacity:1;border-color:var(--dsw-alias-brand-primary,#11a89b)}",
   // 「返回首页」拆成图标 + 文字两段：窄屏只留箭头图标，避免四个字被挤成两行。
   ".wb-back-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1}",
   // 返回按钮只留箭头：文字会把顶栏挤窄屏一行放不下，图标本身已足够（附 aria-label/title）。
   ".wb-back-label{display:none}",
-  ".wb-page-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-  ".wb-page-title h2{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px}",
-  ".wb-page-desc{font-size:12px;opacity:.6;line-height:1.5}",
+  ".wb-page-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}",
+  ".wb-page-title h2{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px;min-width:0;overflow-wrap:anywhere}",
+  ".wb-page-desc{font-size:12px;opacity:.6;line-height:1.5;margin-left:auto;max-width:min(58ch,62%);text-align:right}",
+  "@media (max-width:900px){.wb-page-desc{flex-basis:100%;margin-left:0;max-width:none;text-align:left}}",
   ".wb-page-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--wb-line)}",
   ".wb-page-loading{display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
   // 「数据」合并页：全宽铺满；页签下面是「浏览」与「数据备份」两个面板，

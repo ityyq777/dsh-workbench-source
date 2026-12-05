@@ -68,11 +68,24 @@ for (const marker of ["-webkit-app-region:no-drag", ".wb-immersive{position:fixe
 }
 
 // 6. 两个返回入口（普通页头 / 全屏页工具栏）都必须回到首页。
+// 页头从 0.30.3 起把返回按钮并进标题行，className 与 onClick 之间多了 aria-label/title，
+// 所以按「wb-back 元素内部出现 go("home")」计数，不再要求两者紧邻。
 assert.equal(
-  clientSrc.match(/className: "wb-back", onClick: function \(\) \{ go\("home"\); \}/g)?.length,
+  clientSrc.match(/className: "wb-back"[^}]*?onClick: function \(\) \{ go\("home"\); \}/g)?.length,
   2,
   "pages 的返回按钮与全屏页返回按钮都应调用 go(\"home\")",
 );
 assert.match(clientSrc, /className: "wb-root wb-immersive"/);
+
+// 7. 宿主页头只有一行：返回按钮与标题同处 .wb-page-title，不再有只装返回按钮的 .wb-page-top。
+assert.doesNotMatch(clientSrc, /className: "wb-page-top"/, "页头不得再为返回按钮单开一行");
+assert.match(
+  clientSrc,
+  /className: "wb-page-title", children: \[\s*jsx\.jsx\("button", \{ className: "wb-back"/,
+  "返回按钮应作为 .wb-page-title 的第一个子节点",
+);
+assert.match(styles, /\.wb-page-desc\{[^}]*margin-left:auto/, "副标题宽屏贴行尾（同一行右侧）");
+assert.match(styles, /@media \(max-width:900px\)\{\.wb-page-desc\{flex-basis:100%/, "窄屏副标题落到第二行");
+assert.match(styles, /\.wb-back:focus-visible\{outline:2px solid var\(--wb-accent\);outline-offset:2px\}/, "返回按钮需要可见的聚焦外环");
 
 console.log("SHELL IMMERSIVE PASS: 全屏页从 y=0 覆盖、工具栏 no-drag，返回首页可点击");

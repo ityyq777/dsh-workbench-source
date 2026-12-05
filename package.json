@@ -112,7 +112,7 @@
     "test:home-categories": "node scripts/test-home-categories.mjs && node scripts/test-data-pages.mjs && node scripts/test-host-prefs.mjs && node scripts/test-sync-progress-ui.mjs",
     "verify:standalone": "node scripts/verify-standalone-install.mjs",
     "test:message": "node scripts/test-message.mjs && node scripts/test-message-float.mjs",
-    "test:vault": "node --test packages/addons/vault/test/vault.test.mjs packages/addons/vault/test/ui.test.mjs packages/addons/vault/test/sets-lock.test.mjs packages/addons/vault/test/status-enter.test.mjs",
+    "test:vault": "node --test packages/addons/vault/test/vault.test.mjs packages/addons/vault/test/ui.test.mjs packages/addons/vault/test/sets-lock.test.mjs packages/addons/vault/test/status-enter.test.mjs packages/addons/vault/test/repair-aad.test.mjs",
     "test:connector": "node --test packages/addons/connector/test/connector.test.mjs packages/addons/connector/test/ui.test.mjs",
     "test:automation": "node --test scripts/test-automation-engine.mjs scripts/test-automation-memory.mjs scripts/test-automation-ui.mjs scripts/test-automation-views.mjs scripts/test-automation-host-prefix.mjs",
     "test:contacts": "node --test packages/addons/contacts/test/contacts.test.mjs",

@@ -275,7 +275,7 @@ module.exports = function SecretsView(props) {
     });
     return h("tr", { key: row.id },
       h("td", null, h("div", { className: "wbv-cell-main" }, row.name), h("div", { className: "wbv-cell-sub" }, row.id)),
-      h("td", { className: "wbv-c-kind" }, h("span", { className: "wbv-pill" }, K.kindsText(K.kindsOf(row)))),
+      h("td", { className: "wbv-c-kind", title: K.kindsText(K.kindsOf(row)) }, K.kindPills(h, K.kindsOf(row))),
       h("td", { className: "wbv-c-sets" }, chips.length ? h("div", { className: "wbv-chips" }, chips) : h("span", { className: "wbv-muted" }, "未加入集合")),
       h("td", null, noteOf(meta) || "—"),
       h("td", { className: "wbv-c-used" }, C.fmtTime(row.lastUsedAt, lang)),

@@ -501,17 +501,17 @@ function WorkbenchPage(props) {
     if (hit) openAddon(hit, want.viewId, want.params);
     return off;
   }, [addons]);
+  // 页头一行说完：返回按钮、页面图标、标题同处一个 flex 行，副标题宽屏放行尾、
+  // 窄屏（≤900px）自动落到第二行，不再为「只有一颗返回按钮」单独占一行。
   function pageHead(title, desc, iconKey) {
-    return jsx.jsxs("div", { className: "wb-page-head", children: [
-      jsx.jsx("div", { className: "wb-page-top", children: [
-        jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function () { go("home"); }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }),jsx.jsx("span", { className: "wb-back-label", children: t("back_home") }),] }),
-      ] }),
+    return jsx.jsx("div", { className: "wb-page-head", children:
       jsx.jsxs("div", { className: "wb-page-title", children: [
+        jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function () { go("home"); }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }),jsx.jsx("span", { className: "wb-back-label", children: t("back_home") }),] }),
         jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(iconKey || route, title) }),
         jsx.jsx("h2", { children: title }),
+        desc ? jsx.jsx("span", { className: "wb-page-desc", children: desc }) : null,
       ] }),
-      desc ? jsx.jsx("div", { className: "wb-page-desc", children: desc }) : null,
-    ] });
+    });
   }
 
   if (route === "roles") return h(require("./conversation/catalog.cjs"), { api: api, lang: lang, head: pageHead });

@@ -283,7 +283,7 @@ module.exports = function SetsView(props) {
                     renderRow: function (s) {
                       return h("tr", { key: s.id },
                         h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
-                        h("td", null, h("span", { className: "wbv-pill" }, K.kindsText(K.kindsOf(s)))),
+                        h("td", { title: K.kindsText(K.kindsOf(s)) }, K.kindPills(h, K.kindsOf(s))),
                         h("td", null, C.fmtTime(s.updatedAt, lang)),
                         h("td", null, h("div", { className: "wbv-actions" },
                           h(C.Btn, {

@@ -230,6 +230,26 @@ export function registerVaultActions(api, vault, groups) {
     },
   });
 
+  api.action("vault.repairAad", {
+    origins: ["ui", "agent"],
+    description:
+      "一次性密文迁移（运维动作，不是读路径）：把 0.5.x 回灌进来、仍用旧 AAD 封装的凭据重封成当前格式，" +
+      "让 vault.secretReveal / vault.lease 只留一条解密路径就能读。默认 dryRun=true 只出报告不写库；" +
+      "dryRun=false 会先 VACUUM INTO 备份整库再写回。幂等：已是新格式的行原样跳过，重跑不改密文。",
+    input: {
+      type: "object",
+      properties: {
+        dryRun: { type: "boolean", description: "默认 true 只出报告；false 才写库（写前备份）" },
+      },
+      additionalProperties: false,
+    },
+    examples: [{ dryRun: true }, { dryRun: false }],
+    execute: (args, ctx) => {
+      only(ctx, ["ui", "agent"], "vault.repairAad");
+      return vault.repairAad(args);
+    },
+  });
+
   api.action("vault.lease", {
     origins: ["plugin"],
     description: "后台插件租用凭据明文，ttl 30–300 秒；只允许 plugin origin，传 subject 时校验绑定。",
