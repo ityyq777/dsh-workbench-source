@@ -7,6 +7,8 @@ var ConflictDiff = require("./conflict-diff.cjs");
 module.exports = function createSystemTabs(react, jsx, useApi) {
 // 备份页单独成文件：格式选择、拖拽导入、结果回执已经把这块撑得比其它系统页大。
 var BackupTab = require("./backup-tab.cjs")(react, jsx).BackupTab;
+// 当前设备卡与同账号设备列表单独成文件：本机信息的字段多，塞进这里会把账号页撑爆。
+var DeviceCards = require("./device-card.cjs");
 // 极简模板填充：文案里的 {n} / {same} 由调用方给值，缺失时保留原样便于发现漏填。
 function fill(template, values) {
   if (typeof template !== "string") return "";
@@ -127,11 +129,30 @@ function AccountTab(props) {
   var st4 = react.useState(false); var syncing = st4[0]; var setSyncing = st4[1];
   var st5 = react.useState(null); var syncStatus = st5[0]; var setSyncStatus = st5[1];
   var st6 = react.useState([]); var conflicts = st6[0]; var setConflicts = st6[1];
+  var dc = DeviceCards(react, jsx);
+  var dst = react.useState(null); var device = dst[0]; var setDevice = dst[1];
+  var cst = react.useState(""); var copied = cst[0]; var setCopied = cst[1];
+  // /device 与本机状态无关，未登录也要能看：和 /account 并行发，互相不阻塞。
+  function loadDevice() {
+    api.get("/device").then(function (r) { setDevice(r && typeof r === "object" ? r : { ok: false }); }, function (e) { setDevice({ ok: false, error: String((e && e.message) || e) }); });
+  }
+  function copyValue(key, text) {
+    dc.copyText(text).then(function (ok) {
+      setCopied(ok ? key : "");
+      setMsg(ok ? "" : t("device_copy_failed"));
+      if (ok) setTimeout(function () { setCopied(""); }, 2000);
+    });
+  }
+  function jumpConflicts() {
+    var el = typeof document !== "undefined" ? document.getElementById("wb-conflicts") : null;
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   function refreshSync() {
     api.get("/sync/status").then(function (r) { if (r && r.ok) setSyncStatus(r); });
     api.get("/sync/conflicts?limit=" + ((props.preferences || {})["cloud.conflictLimit"] || 20)).then(function (r) { setConflicts(r && Array.isArray(r.conflicts) ? r.conflicts : []); });
   }
   function refresh() {
+    loadDevice();
     api.get("/account").then(function (r) {
       setMe(r);
       if (r && r.logged_in && (r.mode === "shared" || r.mode === "private")) refreshSync();
@@ -177,6 +198,9 @@ function AccountTab(props) {
   var mode = me.mode || "none";
   // cloud_reachable === false 表示「配置是这个类型，但这轮连不上」，与「仅本机」是两件事。
   var offline = mode !== "none" && me.cloud_reachable === false;
+  // 设备卡与设备列表：本机段永远渲染；列表在未登录/离线时降级为提示。
+  var deviceCard = jsx.jsx(dc.DeviceCard, { t: t, device: device, copied: copied, onCopy: copyValue, onRefresh: refresh, onJumpConflicts: jumpConflicts });
+  var deviceListCard = jsx.jsx(dc.DeviceListCard, { t: t, devices: (me && me.devices) || [], currentId: device && device.device_id, offline: offline });
   var settingsCard = jsx.jsxs("div", { className: "wb-card wb-sec", children: [
     jsx.jsx("span", { children: t("cloud_settings") + " · " + t("cloud_mode_" + mode) + (offline ? " · " + t("cloud_offline") : "") }),
     jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.openConfig, children: t("cloud_open_config") }),
@@ -186,12 +210,13 @@ function AccountTab(props) {
     me.cloud_error ? jsx.jsx("div", { className: "wb-hint", children: me.cloud_error }) : null,
     jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") }),
   ] }) : null;
-  if (mode === "none") return jsx.jsx("div", { className: "wb-stack", children: settingsCard });
+  if (mode === "none") return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, deviceCard] });
   if (!me.logged_in) {
     // 只有共享云端才需要账号登录；私人云端连不上时只给状态与重试。
-    if (mode !== "shared" || offline) return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard] });
+    if (mode !== "shared" || offline) return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard, deviceCard, mode === "shared" ? deviceListCard : null] });
     return jsx.jsxs("div", { className: "wb-stack", children: [
       settingsCard,
+      deviceCard,
       jsx.jsxs("div", { className: "wb-card", children: [
         jsx.jsx("div", { className: "wb-msg", style: { marginBottom: 10 }, children: t("not_logged_in") }),
         jsx.jsxs("div", { className: "wb-form", children: [
@@ -284,7 +309,9 @@ function AccountTab(props) {
         syncStatus.clock_offset ? jsx.jsxs("span", { children: [t("sync_clock"), ": ", jsx.jsx("b", { children: syncStatus.clock_offset + "ms" })] }) : null,
       ] }) : null,
     ] }),
-    jsx.jsxs("div", { className: "wb-card", children: [
+    deviceCard,
+    deviceListCard,
+    jsx.jsxs("div", { className: "wb-card", id: "wb-conflicts", children: [
       jsx.jsxs("div", { className: "wb-sec", children: [
         jsx.jsx("h3", { children: t("sync_conflicts") + " (" + ((syncStatus && syncStatus.conflicts) || conflicts.length) + ")" }),
         jsx.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),

@@ -7,8 +7,10 @@ import { BackupError, createBackup, importBackup, normalizeBackupFormat, normali
 import type { Subscriber } from "../types/host-types.js";
 import { publicCategories } from "./categories.js";
 import { normalizeUrl } from "./cloud-config.js";
+import { buildDeviceInfo } from "./device-info.js";
+import { hostname } from "node:os";
 import { CLEAR_CONFIRM } from "./data-clear.js";
-export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged }: any) {
+export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged, dbPath, dataDir }: any) {
   /** 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。 */
   async function cloudFetch(path: string, init?: RequestInit & { json?: unknown }, retry = true): Promise<any> {
     const headers: Record<string, string> = {
@@ -597,6 +599,32 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                     cloud_error: actionErrorText(e),
                   });
                 }
+              }
+              if (p === "/device" && m === "GET") {
+                // 只读本机、不探测云端：云端连不上时这张卡仍要能说清「这台机器是谁」。
+                // 字段由 buildDeviceInfo 逐个挑，密钥/令牌一律不进入返回体。
+                const identity = state.creds ? ensureSyncIdentity() : null;
+                const status = new SyncEngine({
+                  db: state.db,
+                  domains: syncDomains(),
+                  transport: syncTransport,
+                  clock,
+                  userId: identity?.userId ?? "",
+                  deviceId: identity?.deviceId ?? "",
+                  epoch: identity?.epoch ?? "",
+                  onEvent: onSyncEvent,
+                }).status();
+                return send(200, buildDeviceInfo({
+                  db: state.db,
+                  dbPath: String(dbPath ?? ""),
+                  dataDir: String(dataDir ?? ""),
+                  shellVersion: SHELL_VERSION,
+                  cloudConfig: state.cloudConfig,
+                  creds: state.creds ? { userId: state.creds.userId, deviceId: state.creds.deviceId } : null,
+                  sync: status,
+                  hostname: hostname(),
+                  env: process.env,
+                }));
               }
               if (p === "/account/login" && m === "POST") {
                 if (state.cloudConfig.mode !== "shared") {

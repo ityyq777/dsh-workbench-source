@@ -811,6 +811,51 @@ var require_locale2 = __commonJS({
         sync_updated: "\u4FEE\u6539",
         sync_deleted: "\u5220\u9664",
         sync_tree_delta: "\u6574\u8868\u540C\u6B65\uFF1A\u7EDF\u8BA1\u4E3A\u76F8\u5BF9\u540C\u6B65\u524D\u7684\u5DEE\u5F02\u884C\u6570\uFF0C\u4E0D\u662F\u6574\u8868\u4E0A\u4F20\u91CF",
+        // 当前设备信息卡：先说清本机是谁，再说云端身份与同步结果。
+        device_current: "\u5F53\u524D\u8BBE\u5907",
+        device_local_hint: "\u672C\u673A\u4FE1\u606F\uFF0C\u4E0D\u8054\u7F51\u63A2\u6D4B",
+        device_refresh: "\u5237\u65B0",
+        device_loading: "\u6B63\u5728\u8BFB\u53D6\u672C\u673A\u4FE1\u606F\u2026",
+        device_read_failed: "\u8BFB\u53D6\u672C\u673A\u4FE1\u606F\u5931\u8D25",
+        device_sec_local: "\u672C\u673A\u73AF\u5883",
+        device_sec_cloud: "\u4E91\u7AEF\u8EAB\u4EFD",
+        device_sec_sync: "\u540C\u6B65\u72B6\u6001",
+        device_display_name: "\u8BBE\u5907\u540D",
+        device_id: "\u8BBE\u5907 ID",
+        device_runtime: "\u8FD0\u884C\u73AF\u5883",
+        device_host_version: "\u5BBF\u4E3B\u7248\u672C",
+        device_dsh_version: "DSH \u7248\u672C",
+        device_profile: "\u914D\u7F6E\u6863",
+        device_data_dir: "\u6570\u636E\u76EE\u5F55",
+        device_db: "\u672C\u5730\u5E93",
+        device_tables: "\u5F20\u8868",
+        device_cloud_mode: "\u4E91\u7AEF\u7C7B\u578B",
+        device_cloud_url: "\u4E91\u7AEF\u5730\u5740",
+        device_user: "\u8D26\u53F7",
+        device_protocol: "\u540C\u6B65\u534F\u8BAE",
+        device_last_sync: "\u6700\u8FD1\u540C\u6B65",
+        device_last_result: "\u7ED3\u679C",
+        device_ok: "\u6210\u529F",
+        device_failed: "\u5931\u8D25",
+        device_conflicts: "\u51B2\u7A81",
+        device_dead_letters: "\u6B7B\u4FE1",
+        device_clock_offset: "\u65F6\u949F\u504F\u79FB",
+        device_failed_tables: "\u5931\u8D25\u7684\u8868",
+        device_jump_conflicts: "\u8DF3\u5230\u51B2\u7A81\u533A",
+        device_copy: "\u590D\u5236",
+        device_copied: "\u5DF2\u590D\u5236",
+        device_copy_failed: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u6587\u672C",
+        device_never: "\u4ECE\u672A\u540C\u6B65",
+        device_list: "\u540C\u8D26\u53F7\u8BBE\u5907",
+        device_list_count: "\u5171 {n} \u53F0",
+        device_list_offline: "\u4E91\u7AEF\u4E0D\u53EF\u8FBE",
+        device_list_offline_hint: "\u4E91\u7AEF\u8FDE\u4E0D\u4E0A\uFF0C\u8BBE\u5907\u5217\u8868\u6682\u4E0D\u53EF\u7528\uFF1B\u672C\u673A\u4FE1\u606F\u4E0E\u6700\u8FD1\u540C\u6B65\u4ECD\u53EF\u67E5\u770B\u3002",
+        device_list_empty: "\u6CA1\u6709\u5176\u4ED6\u8BBE\u5907",
+        device_this_one: "\u5F53\u524D\u8BBE\u5907",
+        time_ago_just: "\u521A\u521A",
+        time_ago_min: "{n} \u5206\u949F\u524D",
+        time_ago_hour: "{n} \u5C0F\u65F6\u524D",
+        time_ago_day: "{n} \u5929\u524D",
         backup_desc: "\u6309\u6A21\u5757\u5BFC\u51FA\u6216\u5BFC\u5165\u672C\u5730\u6570\u636E\uFF1B\u5BFC\u5165\u53EA\u5408\u5E76\uFF0C\u4E0D\u5220\u9664\u5DF2\u6709\u6570\u636E",
         backup_modules: "\u9009\u62E9\u8981\u5BFC\u51FA\u7684\u6A21\u5757",
         backup_export_result: "\u5BFC\u51FA\u7ED3\u679C",
@@ -1287,6 +1332,50 @@ var require_locale2 = __commonJS({
         sync_updated: "updated",
         sync_deleted: "deleted",
         sync_tree_delta: "Tree table: counts are diff rows against the pre-sync state, not the full upload",
+        device_current: "Current device",
+        device_local_hint: "Read locally; no cloud probe",
+        device_refresh: "Refresh",
+        device_loading: "Reading local device info\u2026",
+        device_read_failed: "Could not read local device info",
+        device_sec_local: "Local environment",
+        device_sec_cloud: "Cloud identity",
+        device_sec_sync: "Sync status",
+        device_display_name: "Device name",
+        device_id: "Device ID",
+        device_runtime: "Runtime",
+        device_host_version: "Host version",
+        device_dsh_version: "DSH version",
+        device_profile: "Profile",
+        device_data_dir: "Data directory",
+        device_db: "Local database",
+        device_tables: "tables",
+        device_cloud_mode: "Cloud type",
+        device_cloud_url: "Cloud URL",
+        device_user: "Account",
+        device_protocol: "Sync protocol",
+        device_last_sync: "Last sync",
+        device_last_result: "Result",
+        device_ok: "Succeeded",
+        device_failed: "Failed",
+        device_conflicts: "Conflicts",
+        device_dead_letters: "Dead letters",
+        device_clock_offset: "Clock offset",
+        device_failed_tables: "Failed tables",
+        device_jump_conflicts: "Jump to conflicts",
+        device_copy: "Copy",
+        device_copied: "Copied",
+        device_copy_failed: "Copy failed; select the text manually",
+        device_never: "Never synced",
+        device_list: "Devices on this account",
+        device_list_count: "{n} total",
+        device_list_offline: "Cloud unreachable",
+        device_list_offline_hint: "Cloud is unreachable, so the device list is unavailable; local info and last sync are still shown.",
+        device_list_empty: "No other devices",
+        device_this_one: "This device",
+        time_ago_just: "just now",
+        time_ago_min: "{n} min ago",
+        time_ago_hour: "{n} h ago",
+        time_ago_day: "{n} d ago",
         backup_desc: "Export or import local data per module; import merges and never deletes existing rows",
         backup_modules: "Modules to export",
         backup_export_result: "Export result",
@@ -3303,6 +3392,26 @@ var require_styles3 = __commonJS({
       ".wb-sync-table-direction{opacity:.55;font-size:11px}",
       ".wb-sync-tables li.fail .wb-sync-delta{opacity:.7}",
       ".wb-sync-table-state{margin-left:auto;opacity:.8;overflow-wrap:anywhere}",
+      // 当前设备卡：标签-值网格，值可能很长（路径/地址），窄屏退化成单列。
+      ".wb-device-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}",
+      ".wb-device-head .wb-btn{margin-left:auto}",
+      ".wb-device-sec + .wb-device-sec{margin-top:12px;padding-top:10px;border-top:1px solid var(--wb-line)}",
+      ".wb-device-sec-title{display:block;font-size:12px;color:var(--wb-muted);margin-bottom:8px}",
+      ".wb-device-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 18px}",
+      ".wb-device-kv{display:flex;gap:8px;align-items:baseline;min-width:0}",
+      ".wb-device-k{flex:0 0 auto;color:var(--wb-muted);font-size:12px}",
+      ".wb-device-v{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}",
+      ".wb-device-kv.bad .wb-device-v{color:var(--wb-danger)}",
+      ".wb-device-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:1px 6px;border:1px solid var(--wb-line);border-radius:6px;background:color-mix(in oklab,currentColor 4%,transparent)}",
+      ".wb-device-copy-btn{font-size:11px;padding:1px 6px}",
+      ".wb-device-failed-chip{font-size:12px;padding:1px 8px;border:1px solid var(--wb-danger);border-radius:999px;background:transparent;color:inherit;cursor:pointer}",
+      ".wb-device-failed-chip:hover{background:color-mix(in oklab,var(--wb-danger) 12%,transparent)}",
+      ".wb-device-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}",
+      ".wb-device-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px}",
+      ".wb-device-item-name{font-weight:600}",
+      ".wb-device-badge{font-size:11px;color:var(--wb-accent);border:1px solid var(--wb-accent);border-radius:999px;padding:0 6px}",
+      ".wb-device-current{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 8%,transparent)}",
+      "@media (max-width:760px){.wb-device-grid{grid-template-columns:1fr}.wb-device-item{align-items:flex-start}}",
       ".wb-inner.wb-queue{max-width:none;gap:14px}",
       ".wbq{display:flex;flex-direction:column;gap:14px;padding:4px 0 24px;box-sizing:border-box;min-width:0}",
       ".wbq-hero{display:flex;flex-direction:column;gap:14px;padding:14px 16px;border:1px solid var(--wb-line);border-radius:14px;background:var(--wb-card);backdrop-filter:blur(14px) saturate(1.1);min-width:0}",
@@ -14208,6 +14317,178 @@ var require_conflict_diff = __commonJS({
   }
 });
 
+// packages/addons/lib/clipboard.cjs
+var require_clipboard = __commonJS({
+  "packages/addons/lib/clipboard.cjs"(exports2, module2) {
+    function copyText(text) {
+      var value = String(text == null ? "" : text);
+      if (!value) return Promise.resolve(false);
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(value).then(function() {
+          return true;
+        }, function() {
+          return fallback(value);
+        });
+      }
+      return Promise.resolve(fallback(value));
+    }
+    function fallback(value) {
+      try {
+        if (typeof document === "undefined" || !document.body) return false;
+        var area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "readonly");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        return Boolean(ok);
+      } catch (e) {
+        return false;
+      }
+    }
+    module2.exports = { copyText };
+  }
+});
+
+// packages/shell/client/device-card.cjs
+var require_device_card = __commonJS({
+  "packages/shell/client/device-card.cjs"(exports2, module2) {
+    "use strict";
+    var Clip = require_clipboard();
+    function bytesText(size) {
+      var n = Number(size) || 0;
+      if (n < 1024) return n + " B";
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+      if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " MB";
+      return (n / 1024 / 1024 / 1024).toFixed(2) + " GB";
+    }
+    function agoText(t, value) {
+      var ts = Number(value) || 0;
+      if (!ts) return t("device_never");
+      var diff = Math.max(0, Date.now() - ts);
+      var minute = 6e4, hour = 36e5, day = 864e5;
+      if (diff < minute) return t("time_ago_just");
+      if (diff < hour) return t("time_ago_min").replace("{n}", String(Math.floor(diff / minute)));
+      if (diff < day) return t("time_ago_hour").replace("{n}", String(Math.floor(diff / hour)));
+      return t("time_ago_day").replace("{n}", String(Math.floor(diff / day)));
+    }
+    var MODE_KEYS = { none: "cloud_mode_none", private: "cloud_mode_private", shared: "cloud_mode_shared" };
+    module2.exports = function createDeviceCards(react2, jsx2) {
+      function kv(label, value, tone) {
+        return jsx2.jsxs("div", { className: "wb-device-kv" + (tone ? " " + tone : ""), children: [
+          jsx2.jsx("span", { className: "wb-device-k", children: label }),
+          jsx2.jsx("span", { className: "wb-device-v", children: value })
+        ] });
+      }
+      function copyValue(label, shown, full, props) {
+        var t = props.t;
+        var key = "c:" + label;
+        var isCopied = props.copied === key;
+        return jsx2.jsxs("div", { className: "wb-device-kv wb-device-copy", children: [
+          jsx2.jsx("span", { className: "wb-device-k", children: label }),
+          jsx2.jsx("span", { className: "wb-device-v", children: [
+            jsx2.jsx("code", { className: "wb-device-code", children: shown }),
+            jsx2.jsx("button", {
+              type: "button",
+              className: "wb-btn ghost wb-device-copy-btn",
+              onClick: function() {
+                props.onCopy(key, full);
+              },
+              children: isCopied ? t("device_copied") : t("device_copy"),
+              title: t("device_copy") + " " + label
+            })
+          ] })
+        ] });
+      }
+      function DeviceCard(props) {
+        var t = props.t;
+        var dev = props.device;
+        var head = jsx2.jsxs("div", { className: "wb-device-head", children: [
+          jsx2.jsx("b", { children: t("device_current") }),
+          jsx2.jsx("span", { className: "wb-hint", children: t("device_local_hint") }),
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.onRefresh, children: t("device_refresh") })
+        ] });
+        if (!dev) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_loading") })] });
+        if (dev.ok === false) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx2.jsx("div", { className: "wb-err", children: String(dev.error || t("device_read_failed")) })] });
+        var syncFailed = (dev.failed_tables || []).length > 0;
+        var who = jsx2.jsxs("div", { className: "wb-device-sec", children: [
+          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_local") }),
+          jsx2.jsxs("div", { className: "wb-device-grid", children: [
+            kv(t("device_display_name"), dev.device_name || t("device_name")),
+            copyValue(t("device_id"), dev.device_id_masked || "\u2014", dev.device_id || "", props),
+            kv(t("device_runtime"), [dev.platform, dev.arch, dev.node].filter(Boolean).join(" \xB7 ") || "\u2014"),
+            kv(t("device_host_version"), dev.shell_version || "\u2014"),
+            kv(t("device_dsh_version"), dev.dsh_version || "\u2014"),
+            kv(t("device_profile"), dev.profile || "\u2014"),
+            copyValue(t("device_data_dir"), dev.data_dir || "\u2014", dev.data_dir || "", props),
+            kv(t("device_db"), bytesText(dev.db_bytes) + " \xB7 " + (Number(dev.table_count) || 0) + " " + t("device_tables"))
+          ] })
+        ] });
+        var cloud = jsx2.jsxs("div", { className: "wb-device-sec", children: [
+          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_cloud") }),
+          jsx2.jsxs("div", { className: "wb-device-grid", children: [
+            kv(t("device_cloud_mode"), t(MODE_KEYS[dev.cloud_mode] || MODE_KEYS.none)),
+            dev.cloud_url ? copyValue(t("device_cloud_url"), dev.cloud_url, dev.cloud_url, props) : kv(t("device_cloud_url"), "\u2014"),
+            kv(t("device_user"), dev.user_id || "\u2014"),
+            kv(t("device_protocol"), "v" + (Number(dev.protocol) || 0) + (dev.epoch ? " \xB7 " + dev.epoch : ""))
+          ] })
+        ] });
+        var sync = jsx2.jsxs("div", { className: "wb-device-sec", children: [
+          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_sync") }),
+          jsx2.jsxs("div", { className: "wb-device-grid", children: [
+            kv(t("device_last_sync"), agoText(t, dev.last_sync_at)),
+            kv(t("device_last_result"), dev.last_sync_at ? dev.last_sync_ok ? t("device_ok") : t("device_failed") : "\u2014", dev.last_sync_at && !dev.last_sync_ok ? "bad" : ""),
+            kv(t("device_conflicts"), String(Number(dev.conflicts) || 0)),
+            kv(t("device_dead_letters"), String(Number(dev.dead_letters) || 0)),
+            kv(t("device_clock_offset"), Number(dev.clock_offset) ? String(Math.round(Number(dev.clock_offset) / 1e3)) + "s" : "0s"),
+            syncFailed ? jsx2.jsxs("div", { className: "wb-device-kv wb-device-failed", children: [
+              jsx2.jsx("span", { className: "wb-device-k", children: t("device_failed_tables") }),
+              jsx2.jsxs("span", { className: "wb-device-v", children: [
+                (dev.failed_tables || []).map(function(name) {
+                  return jsx2.jsx("button", { type: "button", className: "wb-device-failed-chip", onClick: props.onJumpConflicts, title: t("device_jump_conflicts"), children: name });
+                })
+              ] })
+            ] }) : null
+          ] })
+        ] });
+        return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, who, cloud, sync] });
+      }
+      function DeviceListCard(props) {
+        var t = props.t;
+        var list = Array.isArray(props.devices) ? props.devices : [];
+        var head = jsx2.jsxs("div", { className: "wb-device-head", children: [
+          jsx2.jsx("b", { children: t("device_list") }),
+          jsx2.jsx("span", { className: "wb-hint", children: props.offline ? t("device_list_offline") : t("device_list_count").replace("{n}", String(list.length)) })
+        ] });
+        if (props.offline) return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_list_offline_hint") })] });
+        if (!list.length) return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_list_empty") })] });
+        return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("ul", { className: "wb-device-items", children: list.map(function(d, index) {
+          var id = String(d.device_id || d.deviceId || d.id || "");
+          var current = Boolean(id) && id === props.currentId;
+          var name = d.device_name || d.deviceName || d.name || t("device_name");
+          var last = Number(d.last_sync_at || d.lastSyncAt || d.last_seen_at || d.lastSeenAt || 0);
+          return jsx2.jsxs("li", { className: "wb-device-item" + (current ? " wb-device-current" : ""), children: [
+            jsx2.jsx("span", { className: "wb-device-item-name", children: name }),
+            current ? jsx2.jsx("span", { className: "wb-device-badge", children: t("device_this_one") }) : null,
+            jsx2.jsx("code", { className: "wb-device-code", children: id ? String(d.device_id_masked || d.masked || "") || mask(id) : "\u2014" }),
+            jsx2.jsx("span", { className: "wb-hint", children: t("device_last_sync") + " " + (last ? agoText(t, last) : "\u2014") })
+          ] }, id || index);
+        }) })] });
+      }
+      return { DeviceCard, DeviceListCard, copyText: Clip.copyText };
+    };
+    function mask(id) {
+      var text = String(id || "");
+      if (!text) return "";
+      if (text.length <= 12) return text.slice(0, 4) + "\u2026";
+      return text.slice(0, 8) + "\u2026" + text.slice(-4);
+    }
+  }
+});
+
 // packages/shell/client/system-tabs.cjs
 var require_system_tabs = __commonJS({
   "packages/shell/client/system-tabs.cjs"(exports2, module2) {
@@ -14216,6 +14497,7 @@ var require_system_tabs = __commonJS({
     var ConflictDiff = require_conflict_diff();
     module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
       var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
+      var DeviceCards = require_device_card();
       function fill(template, values) {
         if (typeof template !== "string") return "";
         return template.replace(/\{(\w+)\}/g, function(match, key) {
@@ -14346,6 +14628,33 @@ var require_system_tabs = __commonJS({
         var st6 = react2.useState([]);
         var conflicts = st6[0];
         var setConflicts = st6[1];
+        var dc = DeviceCards(react2, jsx2);
+        var dst = react2.useState(null);
+        var device = dst[0];
+        var setDevice = dst[1];
+        var cst = react2.useState("");
+        var copied = cst[0];
+        var setCopied = cst[1];
+        function loadDevice() {
+          api.get("/device").then(function(r) {
+            setDevice(r && typeof r === "object" ? r : { ok: false });
+          }, function(e) {
+            setDevice({ ok: false, error: String(e && e.message || e) });
+          });
+        }
+        function copyValue(key, text) {
+          dc.copyText(text).then(function(ok) {
+            setCopied(ok ? key : "");
+            setMsg(ok ? "" : t("device_copy_failed"));
+            if (ok) setTimeout(function() {
+              setCopied("");
+            }, 2e3);
+          });
+        }
+        function jumpConflicts() {
+          var el = typeof document !== "undefined" ? document.getElementById("wb-conflicts") : null;
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         function refreshSync() {
           api.get("/sync/status").then(function(r) {
             if (r && r.ok) setSyncStatus(r);
@@ -14355,6 +14664,7 @@ var require_system_tabs = __commonJS({
           });
         }
         function refresh() {
+          loadDevice();
           api.get("/account").then(function(r) {
             setMe(r);
             if (r && r.logged_in && (r.mode === "shared" || r.mode === "private")) refreshSync();
@@ -14404,6 +14714,8 @@ var require_system_tabs = __commonJS({
         }
         var mode = me.mode || "none";
         var offline = mode !== "none" && me.cloud_reachable === false;
+        var deviceCard = jsx2.jsx(dc.DeviceCard, { t, device, copied, onCopy: copyValue, onRefresh: refresh, onJumpConflicts: jumpConflicts });
+        var deviceListCard = jsx2.jsx(dc.DeviceListCard, { t, devices: me && me.devices || [], currentId: device && device.device_id, offline });
         var settingsCard = jsx2.jsxs("div", { className: "wb-card wb-sec", children: [
           jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + t("cloud_mode_" + mode) + (offline ? " \xB7 " + t("cloud_offline") : "") }),
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.openConfig, children: t("cloud_open_config") })
@@ -14413,11 +14725,12 @@ var require_system_tabs = __commonJS({
           me.cloud_error ? jsx2.jsx("div", { className: "wb-hint", children: me.cloud_error }) : null,
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") })
         ] }) : null;
-        if (mode === "none") return jsx2.jsx("div", { className: "wb-stack", children: settingsCard });
+        if (mode === "none") return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, deviceCard] });
         if (!me.logged_in) {
-          if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard] });
+          if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard, deviceCard, mode === "shared" ? deviceListCard : null] });
           return jsx2.jsxs("div", { className: "wb-stack", children: [
             settingsCard,
+            deviceCard,
             jsx2.jsxs("div", { className: "wb-card", children: [
               jsx2.jsx("div", { className: "wb-msg", style: { marginBottom: 10 }, children: t("not_logged_in") }),
               jsx2.jsxs("div", { className: "wb-form", children: [
@@ -14521,7 +14834,9 @@ var require_system_tabs = __commonJS({
               syncStatus.clock_offset ? jsx2.jsxs("span", { children: [t("sync_clock"), ": ", jsx2.jsx("b", { children: syncStatus.clock_offset + "ms" })] }) : null
             ] }) : null
           ] }),
-          jsx2.jsxs("div", { className: "wb-card", children: [
+          deviceCard,
+          deviceListCard,
+          jsx2.jsxs("div", { className: "wb-card", id: "wb-conflicts", children: [
             jsx2.jsxs("div", { className: "wb-sec", children: [
               jsx2.jsx("h3", { children: t("sync_conflicts") + " (" + (syncStatus && syncStatus.conflicts || conflicts.length) + ")" }),
               jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),

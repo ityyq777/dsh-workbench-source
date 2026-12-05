@@ -64,13 +64,15 @@ export const inject = ["webServer", "tools", "connection"];
 
 /** 本地库与云端配置路径（05 文档约定目录）。 */
 const WB_HOME = process.env.WB_HOME ?? join(homedir(), ".dsh", "workbench");
+/** 主库文件路径：设备信息卡要报体积，单独存一份避免各处拼字符串。 */
+const DB_PATH = join(WB_HOME, "workbench.db");
 const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
 
 /**
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.26.1";
+export const SHELL_VERSION = "0.26.2";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -111,7 +113,7 @@ export function apply(ctx: any): void {
   // 打开库时宿主自己的 logger 还没构造好（log 依赖 emit 事件链），迁移日志先攒着，log 就绪后一次性吐出。
   const bootLogs: string[] = [];
   const state: WbState = {
-    db: openDb(join(WB_HOME, "workbench.db"), SHELL_VERSION, (message) => bootLogs.push(message)),
+    db: openDb(DB_PATH, SHELL_VERSION, (message) => bootLogs.push(message)),
     creds: credsForConfig(initialConfig, sharedCreds),
     cloudUrl: cloudUrlForConfig(initialConfig),
     cloudConfig: initialConfig,
@@ -750,7 +752,7 @@ export function apply(ctx: any): void {
   }
 
   const syncScheduleStatus: { get: () => SyncScheduleStatus | null } = { get: () => null };
-  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter)], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule() });
+  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter)], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
   runSyncHolder = runSync;
   installTool(ctx);
 
