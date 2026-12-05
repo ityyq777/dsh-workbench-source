@@ -138,6 +138,20 @@ export const VAULT_DDL = [
     "rev INTEGER NOT NULL DEFAULT 1" +
     ");",
   "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_subject_type ON vault_subject_type(type);",
+  // 重建时选择「保留旧凭据」才会写入的旧口令包裹：只留本机（声明为 ephemeral），
+  // 不进云同步、不进备份。它让「以后想起旧主口令还能救回来」这件事成立——
+  // 没有这行，旧密文换钥匙后就永久解不开了。
+  "CREATE TABLE IF NOT EXISTS vault_header_legacy (" +
+    "id INTEGER PRIMARY KEY CHECK (id = 1)," +
+    "salt TEXT NOT NULL," +
+    "kdf TEXT NOT NULL," +
+    "wrapped_dek TEXT NOT NULL," +
+    "passphrase_fp TEXT NOT NULL DEFAULT ''," +
+    "passphrase_rev INTEGER NOT NULL DEFAULT 1," +
+    "created_at INTEGER NOT NULL," +
+    "updated_at INTEGER NOT NULL," +
+    "rev INTEGER NOT NULL DEFAULT 1" +
+    ");",
   "CREATE TABLE IF NOT EXISTS vault_secret_usage (" +
     "secret_id TEXT PRIMARY KEY," +
     "last_used_at INTEGER NOT NULL" +
@@ -314,6 +328,34 @@ export function headerSet(db, patch = {}) {
     next.rev,
   );
   return next;
+}
+
+/** 重建时保留下来的旧口令包裹（只留本机）；没有重建过就是 null。 */
+export function legacyGet(db) {
+  return db.prepare("SELECT * FROM vault_header_legacy WHERE id = 1").get() || null;
+}
+
+/** 把当前 header 的包裹快照进本机：只保留最近一次，重复重建会覆盖。 */
+export function legacySet(db, head, ts = now()) {
+  db.prepare(
+    "INSERT INTO vault_header_legacy(id, salt, kdf, wrapped_dek, passphrase_fp, passphrase_rev, created_at, updated_at, rev) " +
+      "VALUES(1, ?, ?, ?, ?, ?, ?, ?, 1) " +
+      "ON CONFLICT(id) DO UPDATE SET salt = excluded.salt, kdf = excluded.kdf, wrapped_dek = excluded.wrapped_dek, " +
+      "passphrase_fp = excluded.passphrase_fp, passphrase_rev = excluded.passphrase_rev, updated_at = excluded.updated_at, " +
+      "rev = vault_header_legacy.rev + 1",
+  ).run(
+    String(head.salt || ""),
+    String(head.kdf || "{}"),
+    String(head.wrapped_dek || ""),
+    String(head.passphrase_fp || ""),
+    Number(head.passphrase_rev || 1),
+    Number(head.created_at || ts),
+    ts,
+  );
+}
+
+export function legacyClear(db) {
+  db.prepare("DELETE FROM vault_header_legacy").run();
 }
 
 export function deviceGet(db) {

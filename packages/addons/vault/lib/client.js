@@ -1590,6 +1590,57 @@ var require_client_base_styles = __commonJS({
   }
 });
 
+// packages/addons/lib/switch.cjs
+var require_switch = __commonJS({
+  "packages/addons/lib/switch.cjs"(exports2, module2) {
+    "use strict";
+    var SWITCH_STYLES = [
+      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted,#6b7280);cursor:pointer;user-select:none;border-radius:999px}",
+      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
+      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
+      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent,#2563eb)}",
+      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent,#2563eb)}",
+      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
+      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent,#2563eb)}",
+      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
+      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
+      ".wbctl-switch-text{white-space:nowrap}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
+    ];
+    function Switch(props) {
+      var h = props.h;
+      var on = props.checked === true || props.checked === "true";
+      var disabled = !!props.disabled;
+      var text = props.label;
+      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
+      return h(
+        "button",
+        {
+          type: "button",
+          role: "switch",
+          "aria-checked": on ? "true" : "false",
+          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
+          disabled,
+          title: props.title,
+          "aria-label": text ? void 0 : props.ariaLabel,
+          onClick: function(e) {
+            e.preventDefault();
+            if (disabled) return;
+            if (typeof props.onChange === "function") props.onChange(!on);
+          }
+        },
+        h(
+          "span",
+          { className: "wbctl-switch-track", "aria-hidden": "true" },
+          h("span", { className: "wbctl-switch-knob" })
+        ),
+        text ? h("span", { className: "wbctl-switch-text" }, text) : null
+      );
+    }
+    module2.exports = { Switch, styles: SWITCH_STYLES };
+  }
+});
+
 // packages/addons/vault/client/ui/styles.cjs
 var require_styles = __commonJS({
   "packages/addons/vault/client/ui/styles.cjs"(exports2, module2) {
@@ -1647,6 +1698,9 @@ var require_styles = __commonJS({
       ".wbv-input:disabled,.wbv-select:disabled,.wbv-textarea:disabled{opacity:.6;cursor:not-allowed}",
       ".wbv-textarea{min-height:76px;resize:vertical}",
       ".wbv input[type=checkbox],.wbv input[type=radio]{accent-color:var(--wb-accent);width:15px;height:15px;margin:0;flex:none;cursor:pointer}",
+      // 锁定页的次级入口：纯文字链接，不能用「图标 + 长文案」的按钮标签（文字会被视觉隐藏）。
+      ".wbv-btn.wbv-forgot{align-self:flex-start;padding:2px 0;border:0;background:transparent;color:var(--wb-muted);font-size:12px;text-decoration:underline;text-underline-offset:2px}",
+      ".wbv-btn.wbv-forgot:hover{color:var(--wb-accent)}",
       ".wbv-check-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0}",
       ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
       ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
@@ -1737,7 +1791,7 @@ var require_styles = __commonJS({
       "@media (max-width:900px){.wbv-split{grid-template-columns:1fr}.wbv-head{flex-direction:column;align-items:stretch}.wbv-head-actions{justify-content:flex-start}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}}",
       /* 窄屏：凭据/集合表只保留主列与操作列，类型、所属集合、最近使用下放到详情。 */
       "@media (max-width:600px){.wbv-c-kind,.wbv-c-sets,.wbv-c-used{display:none}.wbv-table th,.wbv-table td{padding:8px 9px}.wbv-table td{overflow-wrap:anywhere}.wbv-table .wbv-actions{flex-wrap:nowrap;gap:0}.wbv-table .wbv-actions .wbv-btn{padding-left:6px;padding-right:6px;white-space:nowrap;font-size:12px}/* \u540D\u79F0\u5217\u53EF\u4EE5\u6362\u884C\uFF0C\u4F46\u4E0D\u8981\u56E0\u4E3A\u64CD\u4F5C\u5217\u53D8\u5BBD\u88AB\u6324\u6210\u7AD6\u6392 */.wbv-cell-main{overflow-wrap:anywhere;min-width:88px}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}.wbv-form-grid{grid-template-columns:minmax(0,1fr)}.wbv-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}"
-    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles()).concat(require_client_base_styles().secretFieldStyles, require_icon_label().styles);
+    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles()).concat(require_client_base_styles().secretFieldStyles, require_icon_label().styles, require_switch().styles);
   }
 });
 
@@ -1769,57 +1823,6 @@ var require_inject_styles = __commonJS({
       return css;
     };
     module2.exports.toCss = toCss;
-  }
-});
-
-// packages/addons/lib/switch.cjs
-var require_switch = __commonJS({
-  "packages/addons/lib/switch.cjs"(exports2, module2) {
-    "use strict";
-    var SWITCH_STYLES = [
-      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted,#6b7280);cursor:pointer;user-select:none;border-radius:999px}",
-      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
-      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
-      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent,#2563eb)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent,#2563eb)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
-      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent,#2563eb)}",
-      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
-      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
-      ".wbctl-switch-text{white-space:nowrap}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
-    ];
-    function Switch(props) {
-      var h = props.h;
-      var on = props.checked === true || props.checked === "true";
-      var disabled = !!props.disabled;
-      var text = props.label;
-      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
-      return h(
-        "button",
-        {
-          type: "button",
-          role: "switch",
-          "aria-checked": on ? "true" : "false",
-          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title,
-          "aria-label": text ? void 0 : props.ariaLabel,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onChange === "function") props.onChange(!on);
-          }
-        },
-        h(
-          "span",
-          { className: "wbctl-switch-track", "aria-hidden": "true" },
-          h("span", { className: "wbctl-switch-knob" })
-        ),
-        text ? h("span", { className: "wbctl-switch-text" }, text) : null
-      );
-    }
-    module2.exports = { Switch, styles: SWITCH_STYLES };
   }
 });
 
@@ -2646,8 +2649,7 @@ var require_reset_guide = __commonJS({
     "use strict";
     var Dialog = require_dialog().Dialog;
     var SecretField = require_secret_field();
-    var iconLabel = require_icon_label();
-    var GLYPHS2 = require_icons2().ICONS;
+    var SW = require_switch();
     var PHRASE = "\u91CD\u7F6E\u4FDD\u9669\u7BB1";
     module2.exports = function ResetGuide(props) {
       var h = props.h;
@@ -2660,6 +2662,7 @@ var require_reset_guide = __commonJS({
       var passS = React.useState("");
       var pass2S = React.useState("");
       var phraseS = React.useState("");
+      var clearS = React.useState(true);
       var showS = React.useState(false);
       var show2S = React.useState(false);
       var busyS = React.useState(false);
@@ -2683,7 +2686,7 @@ var require_reset_guide = __commonJS({
         if (passS[0] !== pass2S[0]) return msgS[1]("\u4E24\u6B21\u8F93\u5165\u7684\u65B0\u53E3\u4EE4\u4E0D\u4E00\u81F4");
         busyS[1](true);
         msgS[1]("");
-        C.call(api, "vault.reset", { confirm: PHRASE, passphrase: passS[0] }).then(function() {
+        C.call(api, "vault.reset", { confirm: PHRASE, passphrase: passS[0], keepSecrets: !clearS[0] }).then(function() {
           busyS[1](false);
           openS[1](false);
           passS[1]("");
@@ -2699,7 +2702,9 @@ var require_reset_guide = __commonJS({
         "p",
         { className: "wbv-muted wbv-reset-hint" },
         "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\u540E\uFF0C\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u65E0\u6CD5\u518D\u89E3\u5BC6\u3002",
-        h(C.Btn, { h, kind: "ghost", onClick: start }, iconLabel(h, GLYPHS2["key-round"], "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\uFF1F"))
+        // 入口写文字而不是「图标 + 长文案」：共享 iconLabel 在按钮里会把长文案视觉隐藏，
+        // 只剩一个钥匙图标，用户根本不知道这里能重建。
+        h(C.Btn, { h, kind: "ghost", className: "wbv-forgot", onClick: start, title: "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\uFF1F" }, "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\uFF1F")
       );
       var dialog = !openS[0] ? null : h(
         Dialog,
@@ -2714,7 +2719,7 @@ var require_reset_guide = __commonJS({
         h(C.Notice, {
           h,
           kind: "error",
-          text: "\u8FD9\u662F\u4E0D\u53EF\u64A4\u9500\u7684\u7834\u574F\u6027\u64CD\u4F5C\uFF1A\u672C\u673A\u7684\u5168\u90E8\u51ED\u636E\u3001\u96C6\u5408\u4E0E\u5206\u7EC4\u4F1A\u88AB\u6E05\u7A7A\uFF0C\u6CA1\u6709\u5BFC\u51FA\u3001\u6CA1\u6709\u6062\u590D\u7801\u3002"
+          text: "\u8FD9\u4F1A\u66F4\u6362\u4E3B\u53E3\u4EE4\u5E76\u91CD\u5EFA\u672C\u673A\u4FDD\u9669\u7BB1\uFF1A\u6CA1\u6709\u5BFC\u51FA\u3001\u6CA1\u6709\u6062\u590D\u7801\uFF1B\u662F\u5426\u540C\u65F6\u6E05\u7A7A\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u7531\u4F60\u4E0B\u9762\u7684\u52FE\u9009\u51B3\u5B9A\u3002"
         }),
         h(
           "ul",
@@ -2758,6 +2763,23 @@ var require_reset_guide = __commonJS({
           ),
           h(
             C.Field,
+            {
+              h,
+              label: "\u65E7\u51ED\u636E\u600E\u4E48\u5904\u7406",
+              hint: clearS[0] ? "\u91CD\u5EFA\u540E\u65E7\u51ED\u636E\u5168\u90E8\u6E05\u7A7A\uFF0C\u4E91\u7AEF\u4E5F\u4F1A\u8DDF\u7740\u5220\u6389\u3002" : "\u65E7\u51ED\u636E\u4E00\u884C\u4E0D\u52A8\uFF0C\u4F46\u6362\u6210\u65B0\u94A5\u5319\u540E\u8BFB\u4E0D\u51FA\u660E\u6587\uFF1B\u60F3\u8D77\u65E7\u4E3B\u53E3\u4EE4\u65F6\u8FD8\u80FD\u6062\u590D\uFF08\u6062\u590D\u5165\u53E3\u8FD8\u6CA1\u505A\uFF09\u3002"
+            },
+            h(SW.Switch, {
+              h,
+              checked: clearS[0],
+              label: "\u540C\u65F6\u6E05\u7A7A\u91CD\u5EFA\u524D\u7684\u65E7\u51ED\u636E",
+              ariaLabel: "\u540C\u65F6\u6E05\u7A7A\u91CD\u5EFA\u524D\u7684\u65E7\u51ED\u636E",
+              onChange: function(next) {
+                clearS[1](next);
+              }
+            })
+          ),
+          h(
+            C.Field,
             { h, label: "\u786E\u8BA4\u77ED\u8BED", hint: "\u624B\u8F93\u300C" + PHRASE + "\u300D\u4EE5\u786E\u8BA4\u4F60\u7406\u89E3\u540E\u679C" },
             h("input", {
               className: "wbv-input",
@@ -2778,10 +2800,12 @@ var require_reset_guide = __commonJS({
           { className: "wbv-modal-foot" },
           h("span", { className: "wbv-grow wbv-muted" }, "\u6309\u94AE\u8981\u7B49\u4E09\u4E2A\u8F93\u5165\u6846\u90FD\u586B\u5BF9\u624D\u4F1A\u53D8\u53EF\u7528\u3002"),
           h(C.Btn, { h, disabled: busyS[0], onClick: close }, "\u53D6\u6D88"),
+          // 破坏性按钮直接写文字：共享 iconLabel 在按钮里会把长文案视觉隐藏，
+          // 只剩一个图标的小方块，既看不出要做什么，也容易误点。
           h(
             C.Btn,
             { h, kind: "danger", disabled: !ready, onClick: submit },
-            iconLabel(h, GLYPHS2["shield-off"], busyS[0] ? "\u91CD\u5EFA\u4E2D\u2026" : "\u6E05\u7A7A\u5E76\u91CD\u5EFA")
+            busyS[0] ? "\u91CD\u5EFA\u4E2D\u2026" : "\u91CD\u5EFA\u4FDD\u9669\u7BB1"
           )
         )
       );
@@ -3026,6 +3050,12 @@ var require_status = __commonJS({
           h(P.Stat, { h, label: "\u4E0A\u6B21\u89E3\u9501", value: C.fmtTime(status.lastUnlockAt, lang) })
         ),
         h(C.Notice, { h, kind: "info", text: "\u4E3B\u53E3\u4EE4\u6307\u7EB9 " + (status.passphraseHint || "\u2014") + "\uFF1A\u7531\u4E3B\u53E3\u4EE4\u6D3E\u751F\uFF0C\u7528\u6765\u6838\u5BF9\u5404\u8BBE\u5907\u662F\u5426\u540C\u4E00\u4E2A\u53E3\u4EE4\uFF1Bagent \u53EA\u80FD\u770B\u5230\u540D\u79F0\u548C\u5907\u6CE8\uFF0C\u67E5\u770B\u660E\u6587\u5FC5\u987B\u7531\u4F60\u5728\u754C\u9762\u4E0A\u64CD\u4F5C\u3002" }),
+        // 重建时选了「保留旧凭据」才会出现：这些行由旧主口令加密，当前钥匙读不出明文。
+        status.legacy ? h(C.Notice, {
+          h,
+          kind: "warn",
+          text: "\u8FD9\u4E2A\u4FDD\u9669\u7BB1\u662F\u4ECE\u65E7\u4E3B\u53E3\u4EE4\u91CD\u5EFA\u6765\u7684\uFF0C\u4FDD\u7559\u4E86 " + (status.secretCount || 0) + " \u6761\u65E7\u51ED\u636E\uFF08\u65E7\u53E3\u4EE4\u6307\u7EB9 " + (status.legacy.passphraseHint || "\u2014") + "\uFF09\u3002\u5B83\u4EEC\u73B0\u5728\u8BFB\u4E0D\u51FA\u660E\u6587\uFF1B\u7528\u65E7\u4E3B\u53E3\u4EE4\u6062\u590D\u7684\u5165\u53E3\u8FD8\u6CA1\u505A\uFF0C\u5305\u88F9\u5B8C\u597D\u5730\u5B58\u5728\u672C\u673A\u3002"
+        }) : null,
         h(C.Notice, { h, kind: "error", text: msg[0] })
       );
     };
@@ -5082,7 +5112,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.21",
+    version: "0.7.22",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

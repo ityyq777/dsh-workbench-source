@@ -24,6 +24,9 @@ import {
   newId,
   now,
   secretRow,
+  legacyClear,
+  legacyGet,
+  legacySet,
   tombstoneVaultRows,
   touchUsage,
   tx,
@@ -140,6 +143,11 @@ export function createVault({ db, log = () => {} }) {
     }
   }
 
+  function countSecrets() {
+    if (!initialized()) return 0;
+    return Number(db.prepare("SELECT COUNT(*) AS n FROM vault_secret WHERE deleted_at IS NULL").get()?.n || 0);
+  }
+
   function status() {
     if (initialized()) {
       if (state.dek) {
@@ -152,9 +160,7 @@ export function createVault({ db, log = () => {} }) {
     }
     const head = headerGet(db);
     const device = deviceGet(db) || {};
-    const count = initialized()
-      ? Number(db.prepare("SELECT COUNT(*) AS n FROM vault_secret WHERE deleted_at IS NULL").get()?.n || 0)
-      : 0;
+    const count = countSecrets();
     const groupCount = initialized()
       ? Number(db.prepare("SELECT COUNT(*) AS n FROM vault_group WHERE deleted_at IS NULL").get()?.n || 0)
       : 0;
@@ -168,6 +174,12 @@ export function createVault({ db, log = () => {} }) {
       lastUnlockAt: Number(device.last_unlock_at || 0) || null,
       passphraseRev: head ? Number(head.passphrase_rev || 1) : 0,
       schemaVersion: head ? Number(head.schema_version || 2) : 0,
+      // 重建时选择保留旧内容才会有：UI 用它解释「为什么有凭据却看不见明文」。
+      legacy: (() => {
+        const old = legacyGet(db);
+        if (!old) return null;
+        return { passphraseHint: String(old.passphrase_fp || ""), passphraseRev: Number(old.passphrase_rev || 1), keptAt: Number(old.updated_at || 0) };
+      })(),
       cloudSync: true,
       syncNote: SYNC_NOTE,
     };
@@ -379,7 +391,16 @@ export function createVault({ db, log = () => {} }) {
     const id = String(args.id || "");
     const row = db.prepare("SELECT * FROM vault_secret WHERE id = ? AND deleted_at IS NULL").get(id);
     if (!row) throw new Error("secret 不存在：" + id);
-    const secret = open(dek, row.ciphertext, secretAad(row.id, row.name)).toString("utf8");
+    let secret;
+    try {
+      secret = open(dek, row.ciphertext, secretAad(row.id, row.name)).toString("utf8");
+    } catch (error) {
+      // 重建时选择「保留旧凭据」才会出现：旧密文由旧主口令的 DEK 加密，当前钥匙读不出来。
+      if (legacyGet(db)) {
+        throw new Error("这条凭据是重建前用旧主口令加密的，当前主口令读不出来；恢复入口尚未实现，旧主口令包裹仍留在本机。");
+      }
+      throw error;
+    }
     touchUsage(db, id);
     return { secret, id: row.id, name: row.name, kinds: kindsOf(db, row.id) };
   }
@@ -451,6 +472,8 @@ export function createVault({ db, log = () => {} }) {
       throw new Error("确认短语不正确：请在输入框里手输「" + RESET_PHRASE + "」");
     }
     const passphrase = assertPassphrase(args.passphrase);
+    // 默认清空（破坏性操作宁可少留东西）；只有显式要保留才快照旧包裹、保留旧内容。
+    const keep = args.keepSecrets === true;
     const head = headerGet(db);
     const salt = randomBytes(16);
     const dek = randomBytes(32);
@@ -460,7 +483,13 @@ export function createVault({ db, log = () => {} }) {
     const passphraseRev = Number(head.passphrase_rev || 1) + 1;
     let cleared = 0;
     tx(db, () => {
-      cleared = tombstoneVaultRows(db, ts);
+      if (keep) {
+        // 只换钥匙：旧密文一行不动，旧口令包裹快照到本机，留给以后想起旧主口令时恢复。
+        legacySet(db, head, ts);
+      } else {
+        cleared = tombstoneVaultRows(db, ts);
+        legacyClear(db);
+      }
       headerSet(db, {
         schema_version: SCHEMA_VERSION,
         salt: salt.toString("base64"),
@@ -476,9 +505,14 @@ export function createVault({ db, log = () => {} }) {
     state.lastActivity = ts;
     state.failures = 0;
     state.lockUntil = 0;
-    log("保险箱已重建：清掉 " + cleared + " 行旧内容，主口令 rev " + passphraseRev);
+    log(
+      keep
+        ? "保险箱已重建：保留 " + countSecrets() + " 行旧内容，旧口令包裹留在本机，主口令 rev " + passphraseRev
+        : "保险箱已重建：清掉 " + cleared + " 行旧内容，主口令 rev " + passphraseRev,
+    );
     return {
       ok: true,
+      kept: keep,
       cleared,
       passphraseRev,
       passphraseHint: passphraseFingerprint(kek),

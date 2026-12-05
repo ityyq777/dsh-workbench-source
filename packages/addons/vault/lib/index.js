@@ -83,6 +83,19 @@ export function createDomain(host) {
       { name: "vault_binding", persistence: "persistent", backupKey: null },
       { name: "vault_subject_type", persistence: "persistent", backupKey: null },
       { name: "vault_secret_usage", persistence: "persistent", backupKey: null },
+      // 重建时保留旧凭据才会写入的旧口令包裹：只留本机，声明为 ephemeral 就永不进云同步与备份。
+      {
+        name: "vault_header_legacy",
+        persistence: "ephemeral",
+        backupKey: null,
+        label: "旧口令包裹",
+        desc: "重建时保留旧凭据才会写入的旧主口令包裹，只留本机，用于以后想起旧主口令时恢复",
+        columns: [
+          { name: "salt", label: "盐值", mask: true },
+          { name: "wrapped_dek", label: "包裹的密钥", mask: true },
+          { name: "passphrase_fp", label: "旧主口令指纹" },
+        ],
+      },
     ],
     // 事件授权清单：解锁成功后通知订阅方（邮件插件据此立刻同步一轮）。
     events: {
@@ -185,6 +198,7 @@ export function createDomain(host) {
         "0.6.0 起类型存在 vault_secret_kind 关联表，一条凭据可多类型；AAD 只绑 id 与名称，改类型/归属不重加密，改名称才重加密；schema_version 升到 6 时在解锁后自动迁移，两端插件都升到 0.6.0 才能正确读写。",
         "0.6.1 起界面上标签页只叫「集合」；「集合」与「数据」页在保险箱未解锁时不显示任何集合、凭据或表数据，只显示锁定提示卡。",
         "0.7.0 起只用主口令解锁（不再有 device key 与自动解锁模式）；忘记主口令无法恢复，只能重新录入凭据；各设备的主口令必须一致，状态页显示的 8 位指纹可用来核对。",
+        "重建时可选择「保留旧凭据」：只换主口令不清内容，旧口令包裹快照进本机的 vault_header_legacy（声明为 ephemeral，不入云、不备份）；旧内容在换成新钥匙后读不出明文，等以后想起旧主口令再恢复。vault_header_legacy 不属于同步范围。",
         "0.7.21 起锁定页提供「忘记主口令 → 重建保险箱」：需要手输确认短语「重置保险箱」并设置新主口令；服务端把全部凭据/集合/分组软删（墓碑随同步推上去），同一行 header 换新盐与新包裹、passphrase_rev 加一，其它设备下次解锁会提示主口令已更换。破坏性、不可撤销。",
       ],
     },

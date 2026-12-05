@@ -817,6 +817,47 @@ test("5.x → 6.0 迁移：单值类型拆表、旧 AAD 重封装、集合账号
 
 // 数据浏览已收敛到宿主统一「数据」页：宿主按 vault 域 registerDomain({ tables }) 的声明
 // （含中文名与 ciphertext 掩码列）聚合目录与查询，插件不再注册 vault.dataTables/vault.dataQuery。
+test("重建时选择保留旧凭据：只换钥匙不清内容，旧包裹留本机等以后恢复", () => {
+  const { db, run } = makeVault();
+  run("vault.setup", { passphrase: PASS });
+  const kept = run("vault.secretCreate", { name: "旧凭据", kinds: ["password"], secret: "old-pw" });
+  const headBefore = headerGet(db);
+
+  // 保留模式下重建：不软删、不写墓碑，旧包裹快照进本机表。
+  const out = run("vault.reset", { confirm: "重置保险箱", passphrase: "brand-new-pass-2", keepSecrets: true });
+  assert.equal(out.ok, true);
+  assert.equal(out.kept, true);
+  assert.equal(out.cleared, 0, "保留模式清空数为 0");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_secret WHERE deleted_at IS NOT NULL").get().n, 0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_secret").get().n, 1);
+
+  const legacy = db.prepare("SELECT * FROM vault_header_legacy").get();
+  assert.ok(legacy, "旧包裹必须留在本机，否则以后无法恢复");
+  assert.equal(legacy.wrapped_dek, String(headBefore.wrapped_dek));
+  assert.equal(legacy.salt, String(headBefore.salt));
+  assert.equal(Number(legacy.passphrase_rev), Number(headBefore.passphrase_rev || 1));
+
+  const status = run("vault.status");
+  assert.equal(status.secretCount, 1, "旧凭据仍在列表里");
+  assert.ok(status.legacy, "status 要告诉界面存在旧包裹");
+  assert.equal(status.legacy.passphraseHint, String(headBefore.passphrase_fp || ""));
+
+  // 旧密文用新钥匙读不出来，但要给出能懂的提示而不是底层解密异常。
+  assert.throws(() => run("vault.secretReveal", { id: kept.id }), /重建前用旧主口令加密/);
+
+  // 换钥匙后旧口令失效、新口令可解锁；新建不受影响。
+  run("vault.lock", {});
+  assert.throws(() => run("vault.unlock", { passphrase: PASS }), /口令错误/);
+  assert.equal(run("vault.unlock", { passphrase: "brand-new-pass-2" }).ok, true);
+
+  // 再建一次且选择清空：墓碑补上、旧包裹清掉，恢复路径正确关闭。
+  const out2 = run("vault.reset", { confirm: "重置保险箱", passphrase: "brand-new-pass-3" });
+  assert.equal(out2.kept, false);
+  assert.ok(out2.cleared >= 1);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_header_legacy").get().n, 0, "清空后不能再留旧包裹");
+  assert.equal(run("vault.status").legacy, null);
+});
+
 test("数据页已下线：只保留表声明，不再注册 dataTables/dataQuery", () => {
   const { actions } = makeVault();
   assert.equal(actions.has("vault.dataTables"), false, "插件不再提供 dataTables");

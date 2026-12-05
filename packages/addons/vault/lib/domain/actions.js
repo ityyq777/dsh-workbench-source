@@ -103,12 +103,18 @@ export function registerVaultActions(api, vault, groups) {
     description:
       "破坏性、不可撤销：忘记主口令时重建保险箱——把全部凭据、凭据集合、分组与绑定软删，" +
       "并用新主口令重写密钥包裹（passphrase_rev 加一，其它设备下次解锁会提示主口令已更换）。" +
-      "必须手输确认短语 confirm=\"" + RESET_PHRASE + "\" 才会执行。主口令本身永不落库、永不上云。",
+      "必须手输确认短语 confirm=\"" + RESET_PHRASE + "\" 才会执行；keepSecrets=true 时只换钥匙不清内容。主口令本身永不落库、永不上云。",
     input: {
       type: "object",
       properties: {
         confirm: { type: "string", description: "用户手输的确认短语，必须等于「" + RESET_PHRASE + "」" },
         passphrase: { type: "string", description: "新的主口令，至少 12 个字符；请在所有设备上使用同一个" },
+        keepSecrets: {
+          type: "boolean",
+          description:
+            "是否保留重建前的旧凭据：true=只换主口令、旧内容一行不动（旧口令包裹快照在本机，等想起旧主口令再恢复），" +
+            "false=清空（默认）。旧内容在换成新钥匙后再也读不出明文。",
+        },
       },
       required: ["confirm", "passphrase"],
       additionalProperties: false,

@@ -8,8 +8,8 @@
  */
 var Dialog = require("./dialog.cjs").Dialog;
 var SecretField = require("../../../lib/secret-field.cjs");
-var iconLabel = require("../../../lib/icon-label.cjs");
-var GLYPHS = require("./icons.cjs").ICONS;
+var SW = require("../../../lib/switch.cjs");
+
 
 // 与服务端 RESET_PHRASE 同一份口径；测试会核对两处字面量一致。
 var PHRASE = "重置保险箱";
@@ -25,6 +25,7 @@ module.exports = function ResetGuide(props) {
   var passS = React.useState("");
   var pass2S = React.useState("");
   var phraseS = React.useState("");
+  var clearS = React.useState(true);
   var showS = React.useState(false);
   var show2S = React.useState(false);
   var busyS = React.useState(false);
@@ -56,7 +57,7 @@ module.exports = function ResetGuide(props) {
     if (passS[0] !== pass2S[0]) return msgS[1]("两次输入的新口令不一致");
     busyS[1](true);
     msgS[1]("");
-    C.call(api, "vault.reset", { confirm: PHRASE, passphrase: passS[0] })
+    C.call(api, "vault.reset", { confirm: PHRASE, passphrase: passS[0], keepSecrets: !clearS[0] })
       .then(function () {
         busyS[1](false);
         openS[1](false);
@@ -75,7 +76,9 @@ module.exports = function ResetGuide(props) {
     "p",
     { className: "wbv-muted wbv-reset-hint" },
     "忘记主口令后，已保存的凭据无法再解密。",
-    h(C.Btn, { h: h, kind: "ghost", onClick: start }, iconLabel(h, GLYPHS["key-round"], "忘记主口令？")));
+    // 入口写文字而不是「图标 + 长文案」：共享 iconLabel 在按钮里会把长文案视觉隐藏，
+    // 只剩一个钥匙图标，用户根本不知道这里能重建。
+    h(C.Btn, { h: h, kind: "ghost", className: "wbv-forgot", onClick: start, title: "忘记主口令？" }, "忘记主口令？"));
 
   var dialog = !openS[0]
     ? null
@@ -92,7 +95,7 @@ module.exports = function ResetGuide(props) {
         h(C.Notice, {
           h: h,
           kind: "error",
-          text: "这是不可撤销的破坏性操作：本机的全部凭据、集合与分组会被清空，没有导出、没有恢复码。",
+          text: "这会更换主口令并重建本机保险箱：没有导出、没有恢复码；是否同时清空已保存的凭据由你下面的勾选决定。",
         }),
         h(
           "ul",
@@ -124,6 +127,20 @@ module.exports = function ResetGuide(props) {
               onChange: pass2S[1],
               onToggle: function () { show2S[1](!show2S[0]); },
             })),
+          h(C.Field, {
+            h: h,
+            label: "旧凭据怎么处理",
+            hint: clearS[0]
+              ? "重建后旧凭据全部清空，云端也会跟着删掉。"
+              : "旧凭据一行不动，但换成新钥匙后读不出明文；想起旧主口令时还能恢复（恢复入口还没做）。",
+          },
+            h(SW.Switch, {
+              h: h,
+              checked: clearS[0],
+              label: "同时清空重建前的旧凭据",
+              ariaLabel: "同时清空重建前的旧凭据",
+              onChange: function (next) { clearS[1](next); },
+            })),
           h(C.Field, { h: h, label: "确认短语", hint: "手输「" + PHRASE + "」以确认你理解后果" },
             h("input", {
               className: "wbv-input",
@@ -141,8 +158,10 @@ module.exports = function ResetGuide(props) {
           { className: "wbv-modal-foot" },
           h("span", { className: "wbv-grow wbv-muted" }, "按钮要等三个输入框都填对才会变可用。"),
           h(C.Btn, { h: h, disabled: busyS[0], onClick: close }, "取消"),
+          // 破坏性按钮直接写文字：共享 iconLabel 在按钮里会把长文案视觉隐藏，
+          // 只剩一个图标的小方块，既看不出要做什么，也容易误点。
           h(C.Btn, { h: h, kind: "danger", disabled: !ready, onClick: submit },
-            iconLabel(h, GLYPHS["shield-off"], busyS[0] ? "重建中…" : "清空并重建")),
+            busyS[0] ? "重建中…" : "重建保险箱"),
         ));
 
   return h("div", { className: "wbv-reset" }, hint, dialog);
