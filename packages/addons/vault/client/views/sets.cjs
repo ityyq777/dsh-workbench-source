@@ -2,6 +2,7 @@
 /**
  * 集合页：集合可复用（挂多个分组、装多条凭据）；
  * 集合不再区分类型，条目只按 id 区分；账号本身是一条 kind=account 的凭据；
+ * 详情页只读：加入/移出凭据只在「编辑」面板里做，外围不再提供写操作入口。
  * 弹窗只做两件事：定义集合（名称/描述/颜色）与关联已有凭据；新建凭据回凭据页做。
  * 锁定态整页让位：集合名、描述与凭据名同样是业务信息，未解锁时不渲染列表/详情，
  * 也不向服务端发列表请求；解锁后自动重载。
@@ -35,7 +36,6 @@ module.exports = function SetsView(props) {
   var msgS = React.useState("");
   var busyS = React.useState(false);
   var draftS = React.useState(null); // { id?, name, description, color, secretIds }
-  var pickS = React.useState([]); // 待加入集合的凭据 id
   var delS = React.useState(null); // { set } 删除确认
   // 未解锁守卫：锁定期间三个列表接口都不发；在途响应按序号作废，避免迟到的明文回填。
   var guard = Lock.use({ api: api, C: C, React: React });
@@ -74,18 +74,12 @@ module.exports = function SetsView(props) {
       detailS[1]({ setId: "", secrets: [], groups: [], error: "" });
       qS[1]("");
       draftS[1](null);
-      pickS[1]([]);
       delS[1](null);
       msgS[1]("");
       return;
     }
     load();
   }, [guard.ready, guard.locked]);
-
-  function secretName(id) {
-    for (var i = 0; i < secretsS[0].length; i += 1) if (secretsS[0][i].id === id) return secretsS[0][i].name;
-    return id;
-  }
 
   function open(row) {
     activeS[1](row);
@@ -101,17 +95,21 @@ module.exports = function SetsView(props) {
   }
 
   function startCreate() {
-    draftS[1]({ name: "", description: "", color: "", secretIds: [] });
+    draftS[1]({ name: "", description: "", color: "", secretIds: [], prevSecretIds: [] });
     msgS[1]("");
   }
 
   function startEdit(set) {
+    // 已挂凭据回填到草稿：编辑面板既是唯一入口，就得先显示现状，否则「取消已选」无从操作。
+    var current = detailS[0].setId === set.id ? detailS[0].secrets : [];
+    var ids = current.map(function (s) { return s.id; });
     draftS[1]({
       id: set.id,
       name: set.name,
       description: set.description || "",
       color: set.color || "",
-      secretIds: [],
+      secretIds: ids,
+      prevSecretIds: ids.slice(),
     });
     msgS[1]("");
   }
@@ -122,7 +120,8 @@ module.exports = function SetsView(props) {
     busyS[1](true); msgS[1]("");
     // 弹窗只挂已有凭据：提交 { id } 数组；空数组不传 secrets，后端内联新建能力与 schema 保持不动。
     var secrets = [];
-    (d.secretIds || []).forEach(function (id) { secrets.push({ id: id }); });
+    var next = d.secretIds || [];
+    next.forEach(function (id) { secrets.push({ id: id }); });
     var body = {
       name: String(d.name).trim(),
       description: d.description || "",
@@ -133,6 +132,17 @@ module.exports = function SetsView(props) {
       ? C.call(api, "vault.setUpdate", Object.assign({ id: d.id }, body))
       : C.call(api, "vault.setCreate", body);
     req.then(function () {
+      // setUpdate 只负责「挂上」，被取消勾选的要在保存后逐个摘除：同一个写操作集中在这里，
+      // 详情页不再提供「移出」按钮，能力本身（vault.setDetachSecret）保持不动。
+      var removed = (d.prevSecretIds || []).filter(function (id) { return next.indexOf(id) < 0; });
+      if (!d.id || !removed.length) return null;
+      var jobs = removed.map(function (secretId) {
+        return C.call(api, "vault.setDetachSecret", { setId: d.id, secretId: secretId });
+      });
+      return Promise.all(jobs).catch(function (e) {
+        msgS[1]("集合已保存，但有凭据没能移出：" + C.errText(e));
+      });
+    }).then(function () {
       busyS[1](false); draftS[1](null); load();
     }).catch(function (e) {
       busyS[1](false);
@@ -150,30 +160,6 @@ module.exports = function SetsView(props) {
     busyS[1](true); msgS[1]("");
     C.call(api, "vault.setDelete", { id: d.set.id }).then(function () {
       busyS[1](false); delS[1](null); activeS[1](null); load();
-    }).catch(function (e) {
-      busyS[1](false);
-      msgS[1](C.errText(e));
-    });
-  }
-
-  function detach(secretId) {
-    busyS[1](true); msgS[1]("");
-    C.call(api, "vault.setDetachSecret", { setId: activeS[0].id, secretId: secretId }).then(function () {
-      busyS[1](false); open(activeS[0]); load();
-    }).catch(function (e) {
-      busyS[1](false);
-      msgS[1](C.errText(e));
-    });
-  }
-
-  function attachPicked() {
-    if (!pickS[0].length) return;
-    busyS[1](true); msgS[1]("");
-    var jobs = pickS[0].map(function (secretId) {
-      return C.call(api, "vault.setAttachSecret", { setId: activeS[0].id, secretId: secretId });
-    });
-    Promise.all(jobs).then(function () {
-      busyS[1](false); pickS[1]([]); open(activeS[0]); load();
     }).catch(function (e) {
       busyS[1](false);
       msgS[1](C.errText(e));
@@ -198,9 +184,6 @@ module.exports = function SetsView(props) {
       || (set.description || "").indexOf(q) >= 0;
   });
   var detail = detailS[0];
-  var inSet = {};
-  detail.secrets.forEach(function (s) { inSet[s.id] = true; });
-  var candidates = secretsS[0].filter(function (s) { return !inSet[s.id]; });
 
   if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
 
@@ -211,7 +194,6 @@ module.exports = function SetsView(props) {
     { key: "name", label: "名称" },
     { key: "kind", label: "类型" },
     { key: "updated", label: "更新时间" },
-    { key: "ops", label: "操作", align: "right" },
   ];
 
   return h("div", { className: "wbv" },
@@ -280,7 +262,7 @@ module.exports = function SetsView(props) {
               detail.error ? h(C.Notice, { h: h, kind: "error", text: detail.error }) : null,
               h("div", { className: "wbv-label" }, "集合内凭据"),
               detail.secrets.length === 0
-                ? h("div", { className: "wbv-muted" }, "还没有凭据。")
+                ? h("div", { className: "wbv-muted" }, "还没有凭据。点右上角「编辑」，在面板里勾选要挂入的凭据。")
                 : h(P.DataTable, {
                     h: h,
                     label: "集合内凭据",
@@ -290,47 +272,9 @@ module.exports = function SetsView(props) {
                       return h("tr", { key: s.id },
                         h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
                         h("td", null, h("span", { className: "wbv-pill" }, K.kindsText(K.kindsOf(s)))),
-                        h("td", null, C.fmtTime(s.updatedAt, lang)),
-                        h("td", null, h("div", { className: "wbv-actions" },
-                          h(C.Btn, { h: h, kind: "ghost", onClick: function () { detach(s.id); } }, "移出"))));
+                        h("td", null, C.fmtTime(s.updatedAt, lang)));
                     },
                   }),
-              h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "加入凭据"),
-              h("div", { className: "wbv-row" },
-                    h(SearchPicker, {
-                      h: h,
-                      React: React,
-                      mode: "multi",
-                      label: "凭据",
-                      title: "可加入的凭据",
-                      items: candidates.map(function (s) {
-                        return { id: s.id, name: s.name, meta: K.kindsText(K.kindsOf(s)) };
-                      }),
-                      selected: pickS[0],
-                      onChange: function (ids) { pickS[1](ids); },
-                      disabled: busyS[0],
-                      classes: { root: "wbv-picker", btn: "wbv-picker-btn", btnOn: "on", menu: "wbv-picker-menu" },
-                      texts: {
-                        all: "选择要加入的凭据",
-                        selected: "已选",
-                        clear: "清空",
-                        searchPlaceholder: "搜索凭据名或类型",
-                        empty: "没有可加入的凭据",
-                        noMatch: "没有匹配的凭据",
-                      },
-                      renderSelected: function (ctx) {
-                        return ctx.ids.length
-                          ? h("span", { className: "wbv-chips" }, ctx.ids.map(function (id) {
-                              return h("span", { className: "wbv-chip", key: id },
-                                h("span", null, secretName(id)),
-                                h("button", { type: "button", className: "wbv-btn ghost", onClick: function () { ctx.toggle(id); } }, "×"));
-                            }))
-                          : null;
-                      },
-                    }),
-                    h("span", { className: "wbv-grow" }),
-                    h(C.Btn, { h: h, kind: "primary", disabled: !pickS[0].length || busyS[0], onClick: attachPicked }, "加入 " + (pickS[0].length || ""))),
-
               h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "挂靠分组"),
               h("div", { className: "wbv-chips" },
                 groupsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "还没有分组。") :

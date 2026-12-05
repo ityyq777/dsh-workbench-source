@@ -3866,7 +3866,6 @@ var require_sets = __commonJS({
       var msgS = React.useState("");
       var busyS = React.useState(false);
       var draftS = React.useState(null);
-      var pickS = React.useState([]);
       var delS = React.useState(null);
       var guard = Lock2.use({ api, C, React });
       var inflight = React.useState({ seq: 0 })[0];
@@ -3902,17 +3901,12 @@ var require_sets = __commonJS({
           detailS[1]({ setId: "", secrets: [], groups: [], error: "" });
           qS[1]("");
           draftS[1](null);
-          pickS[1]([]);
           delS[1](null);
           msgS[1]("");
           return;
         }
         load();
       }, [guard.ready, guard.locked]);
-      function secretName(id) {
-        for (var i = 0; i < secretsS[0].length; i += 1) if (secretsS[0][i].id === id) return secretsS[0][i].name;
-        return id;
-      }
       function open(row) {
         activeS[1](row);
         detailS[1]({ setId: row.id, secrets: [], groups: [], error: "" });
@@ -3926,16 +3920,21 @@ var require_sets = __commonJS({
         });
       }
       function startCreate() {
-        draftS[1]({ name: "", description: "", color: "", secretIds: [] });
+        draftS[1]({ name: "", description: "", color: "", secretIds: [], prevSecretIds: [] });
         msgS[1]("");
       }
       function startEdit(set) {
+        var current = detailS[0].setId === set.id ? detailS[0].secrets : [];
+        var ids = current.map(function(s) {
+          return s.id;
+        });
         draftS[1]({
           id: set.id,
           name: set.name,
           description: set.description || "",
           color: set.color || "",
-          secretIds: []
+          secretIds: ids,
+          prevSecretIds: ids.slice()
         });
         msgS[1]("");
       }
@@ -3945,7 +3944,8 @@ var require_sets = __commonJS({
         busyS[1](true);
         msgS[1]("");
         var secrets = [];
-        (d.secretIds || []).forEach(function(id) {
+        var next = d.secretIds || [];
+        next.forEach(function(id) {
           secrets.push({ id });
         });
         var body = {
@@ -3956,6 +3956,17 @@ var require_sets = __commonJS({
         if (secrets.length) body.secrets = secrets;
         var req = d.id ? C.call(api, "vault.setUpdate", Object.assign({ id: d.id }, body)) : C.call(api, "vault.setCreate", body);
         req.then(function() {
+          var removed = (d.prevSecretIds || []).filter(function(id) {
+            return next.indexOf(id) < 0;
+          });
+          if (!d.id || !removed.length) return null;
+          var jobs = removed.map(function(secretId) {
+            return C.call(api, "vault.setDetachSecret", { setId: d.id, secretId });
+          });
+          return Promise.all(jobs).catch(function(e) {
+            msgS[1]("\u96C6\u5408\u5DF2\u4FDD\u5B58\uFF0C\u4F46\u6709\u51ED\u636E\u6CA1\u80FD\u79FB\u51FA\uFF1A" + C.errText(e));
+          });
+        }).then(function() {
           busyS[1](false);
           draftS[1](null);
           load();
@@ -3982,35 +3993,6 @@ var require_sets = __commonJS({
           msgS[1](C.errText(e));
         });
       }
-      function detach(secretId) {
-        busyS[1](true);
-        msgS[1]("");
-        C.call(api, "vault.setDetachSecret", { setId: activeS[0].id, secretId }).then(function() {
-          busyS[1](false);
-          open(activeS[0]);
-          load();
-        }).catch(function(e) {
-          busyS[1](false);
-          msgS[1](C.errText(e));
-        });
-      }
-      function attachPicked() {
-        if (!pickS[0].length) return;
-        busyS[1](true);
-        msgS[1]("");
-        var jobs = pickS[0].map(function(secretId) {
-          return C.call(api, "vault.setAttachSecret", { setId: activeS[0].id, secretId });
-        });
-        Promise.all(jobs).then(function() {
-          busyS[1](false);
-          pickS[1]([]);
-          open(activeS[0]);
-          load();
-        }).catch(function(e) {
-          busyS[1](false);
-          msgS[1](C.errText(e));
-        });
-      }
       function toggleGroup(groupId, on) {
         busyS[1](true);
         msgS[1]("");
@@ -4030,21 +4012,13 @@ var require_sets = __commonJS({
         return (set.name || "").indexOf(q) >= 0 || (set.description || "").indexOf(q) >= 0;
       });
       var detail = detailS[0];
-      var inSet = {};
-      detail.secrets.forEach(function(s) {
-        inSet[s.id] = true;
-      });
-      var candidates = secretsS[0].filter(function(s) {
-        return !inSet[s.id];
-      });
       if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
       if (guard.locked) return h(Lock2.Panel, { h, C, lang, error: guard.error });
       var active = activeS[0];
       var secretColumns = [
         { key: "name", label: "\u540D\u79F0" },
         { key: "kind", label: "\u7C7B\u578B" },
-        { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" },
-        { key: "ops", label: "\u64CD\u4F5C", align: "right" }
+        { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" }
       ];
       return h(
         "div",
@@ -4142,7 +4116,7 @@ var require_sets = __commonJS({
               ),
               detail.error ? h(C.Notice, { h, kind: "error", text: detail.error }) : null,
               h("div", { className: "wbv-label" }, "\u96C6\u5408\u5185\u51ED\u636E"),
-              detail.secrets.length === 0 ? h("div", { className: "wbv-muted" }, "\u8FD8\u6CA1\u6709\u51ED\u636E\u3002") : h(P.DataTable, {
+              detail.secrets.length === 0 ? h("div", { className: "wbv-muted" }, "\u8FD8\u6CA1\u6709\u51ED\u636E\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u7F16\u8F91\u300D\uFF0C\u5728\u9762\u677F\u91CC\u52FE\u9009\u8981\u6302\u5165\u7684\u51ED\u636E\u3002") : h(P.DataTable, {
                 h,
                 label: "\u96C6\u5408\u5185\u51ED\u636E",
                 columns: secretColumns,
@@ -4153,60 +4127,10 @@ var require_sets = __commonJS({
                     { key: s.id },
                     h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
                     h("td", null, h("span", { className: "wbv-pill" }, K.kindsText(K.kindsOf(s)))),
-                    h("td", null, C.fmtTime(s.updatedAt, lang)),
-                    h("td", null, h(
-                      "div",
-                      { className: "wbv-actions" },
-                      h(C.Btn, { h, kind: "ghost", onClick: function() {
-                        detach(s.id);
-                      } }, "\u79FB\u51FA")
-                    ))
+                    h("td", null, C.fmtTime(s.updatedAt, lang))
                   );
                 }
               }),
-              h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "\u52A0\u5165\u51ED\u636E"),
-              h(
-                "div",
-                { className: "wbv-row" },
-                h(SearchPicker, {
-                  h,
-                  React,
-                  mode: "multi",
-                  label: "\u51ED\u636E",
-                  title: "\u53EF\u52A0\u5165\u7684\u51ED\u636E",
-                  items: candidates.map(function(s) {
-                    return { id: s.id, name: s.name, meta: K.kindsText(K.kindsOf(s)) };
-                  }),
-                  selected: pickS[0],
-                  onChange: function(ids) {
-                    pickS[1](ids);
-                  },
-                  disabled: busyS[0],
-                  classes: { root: "wbv-picker", btn: "wbv-picker-btn", btnOn: "on", menu: "wbv-picker-menu" },
-                  texts: {
-                    all: "\u9009\u62E9\u8981\u52A0\u5165\u7684\u51ED\u636E",
-                    selected: "\u5DF2\u9009",
-                    clear: "\u6E05\u7A7A",
-                    searchPlaceholder: "\u641C\u7D22\u51ED\u636E\u540D\u6216\u7C7B\u578B",
-                    empty: "\u6CA1\u6709\u53EF\u52A0\u5165\u7684\u51ED\u636E",
-                    noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E"
-                  },
-                  renderSelected: function(ctx) {
-                    return ctx.ids.length ? h("span", { className: "wbv-chips" }, ctx.ids.map(function(id) {
-                      return h(
-                        "span",
-                        { className: "wbv-chip", key: id },
-                        h("span", null, secretName(id)),
-                        h("button", { type: "button", className: "wbv-btn ghost", onClick: function() {
-                          ctx.toggle(id);
-                        } }, "\xD7")
-                      );
-                    })) : null;
-                  }
-                }),
-                h("span", { className: "wbv-grow" }),
-                h(C.Btn, { h, kind: "primary", disabled: !pickS[0].length || busyS[0], onClick: attachPicked }, "\u52A0\u5165 " + (pickS[0].length || ""))
-              ),
               h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "\u6302\u9760\u5206\u7EC4"),
               h(
                 "div",
@@ -5042,7 +4966,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.15",
+    version: "0.7.16",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

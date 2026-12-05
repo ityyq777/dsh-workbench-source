@@ -4,13 +4,14 @@
  * 覆盖：
  * - 锁定态整页让位：不渲染集合/凭据/分组信息，也不发列表与详情请求，只留锁定提示卡；
  * - 解锁后正常渲染集合列表、凭据名与操作入口；
- * - 解锁后「加入凭据」是共享 SearchPicker（关键字搜索 + 多选 + chip 回显），不再是原生下拉；
+ * - 详情页只读：外围不再有「加入凭据」选择器与每行「移出」，增删只在编辑面板（第二步 SearchPicker）；
  * - 弹窗里的凭据选择同样是 SearchPicker；
  * - 集合弹窗只有两步（基本信息 / 关联凭据），新建凭据整步已移除。
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import fs from "node:fs";
 import path from "node:path";
 
 const require = createRequire(import.meta.url);
@@ -189,47 +190,59 @@ test("锁定态：整页让位，不渲染集合/凭据信息也不发列表请�
   assert.deepEqual(listCalls, [], "锁定时不应请求任何列表/详情接口");
 });
 
-test("解锁态：加入凭据用共享选择器，搜索后勾选并回显 chip", async () => {
+test("解锁态：详情页只读，加入/移出只在编辑面板里做", async () => {
   const api = makeApi(false);
   const view = mountSets(api);
   let tree = await settle(view);
-
-  assert.doesNotMatch(texts(tree), /保险箱已锁定/, "解锁后不应出现锁定说明");
-  assert.notEqual(buttonByText(tree, "新建集合").props.disabled, true, "解锁后新建可用");
 
   byClass(tree, "wbv-item")[0].props.onClick();
   await flush();
   tree = view.paint();
 
-  const pickers = byClass(tree, "wbv-picker");
-  assert.equal(pickers.length, 1, "详情里应有一个共享选择器");
-  assert.ok(byClass(tree, "wbv-picker-btn")[0], "选择器应有触发按钮");
-  assert.equal(walk(tree, []).some((n) => n.props?.["aria-label"] === "选择要加入的凭据"), false, "不应再有原生下拉");
+  // 详情页只有展示：没有选择器、没有加入按钮、每行也没有移出
+  assert.equal(byClass(tree, "wbv-picker").length, 0, "详情页不再有凭据选择器");
+  assert.doesNotMatch(texts(tree), /加入凭据|加入 1/, "外围不再有加入入口");
+  assert.equal(buttonByText(tree, "移出"), null, "每行不再有移出按钮");
+  assert.equal(byClass(tree, "wbv-actions").length, 0, "详情表不再渲染操作列");
+  assert.match(texts(tree), /名称/, "只读列仍在");
+  assert.match(texts(tree), /更新时间/, "只读列仍在");
+  assert.doesNotMatch(texts(tree), /操作/, "操作列已移除");
+  assert.match(texts(tree), /邮箱密码/, "集合内凭据仍要展示");
 
-  // 展开面板 → 搜索 → 勾选
+  // 增删都走编辑面板：取消已挂的、勾一条新的，保存后一个 setUpdate + 一个 setDetachSecret
+  buttonByText(tree, "编辑").props.onClick();
+  tree = view.paint();
+  buttonByText(tree, "下一步").props.onClick();
+  tree = view.paint();
+  assert.equal(byClass(tree, "wbv-picker").length, 1, "面板第二步是共享凭据选择器");
+  assert.match(texts(tree), /邮箱密码/, "已挂凭据在面板里回显");
+
   byClass(tree, "wbv-picker-btn")[0].props.onClick({ stopPropagation() {} });
   tree = view.paint();
-  assert.ok(byClass(tree, "wbck"), "展开后应出现勾选清单");
-  const search = walk(tree, []).filter((n) => n.type === "input")[0];
-  search.props.onChange({ target: { value: "手机" } });
+  const opts = byClass(tree, "wbck-opt");
+  assert.equal(opts.length, 2, "两条凭据都可勾选");
+  // 取消已挂的 sec_1、勾上 sec_2
+  walk(opts[0], []).filter((n) => n.type === "input")[0].props.onChange({});
   tree = view.paint();
-  const menu = byClass(tree, "wbv-picker-menu")[0];
-  assert.ok(menu, "展开后应渲染面板");
-  assert.match(texts(menu), /备用手机号/, "关键字应命中凭据名");
-  assert.doesNotMatch(texts(menu), /邮箱密码/, "不匹配的凭据应被过滤");
-
-  const opt = byClass(tree, "wbck-opt")[0];
-  assert.ok(opt, "应渲染候选项");
-  walk(opt, []).filter((n) => n.type === "input")[0].props.onChange({});
+  walk(byClass(tree, "wbck-opt")[1], []).filter((n) => n.type === "input")[0].props.onChange({});
   tree = view.paint();
-  assert.match(texts(tree), /备用手机号/, "已选项应作为 chip 回显");
-  const attach = buttonByText(tree, "加入 1");
-  assert.ok(attach, "已选 1 条时出现「加入 1」按钮");
-  assert.notEqual(attach.props.disabled, true);
-
-  attach.props.onClick();
+  buttonByText(tree, "保存").props.onClick();
   await flush();
-  assert.ok(api.calls.some((c) => c.action === "vault.setAttachSecret" && c.args.secretId === "sec_2"), "应调用挂载接口");
+
+  const update = api.calls.filter((c) => c.action === "vault.setUpdate").pop();
+  assert.ok(update, "保存应调用 vault.setUpdate");
+  assert.equal(update.args.id, "set_1");
+  assert.deepEqual(update.args.secrets, [{ id: "sec_2" }], "新勾选的凭据随集合保存");
+  const detached = api.calls.filter((c) => c.action === "vault.setDetachSecret");
+  assert.deepEqual(detached.map((c) => c.args.secretId), ["sec_1"], "取消勾选的凭据在保存后摘除");
+
+  // 反向断言挡住回流：外围写入口与其配套状态、辅助函数都不许再出现
+  const src = fs.readFileSync(path.join(root, "packages/addons/vault/client/views/sets.cjs"), "utf8");
+  assert.doesNotMatch(src, /"加入凭据"/, "外围「加入凭据」标题不许回流");
+  assert.doesNotMatch(src, /"移出"/, "移出按钮不许回流");
+  assert.doesNotMatch(src, /attachPicked|pickS/, "外围「待加入」状态与按钮不许回流");
+  assert.doesNotMatch(src, /function detach\(|onClick: function \(\) \{ detach/, "详情页不再直接调摘除");
+  assert.match(src, /点右上角「编辑」/, "空态要引导用户去编辑面板");
 });
 
 function inputByPlaceholder(tree, ph) {
