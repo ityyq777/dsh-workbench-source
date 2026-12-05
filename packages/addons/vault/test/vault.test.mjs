@@ -67,6 +67,23 @@ test("A 模式初始化、加密落库、解锁/失败锁", () => {
   assert.equal(run("vault.status").locked, false);
 });
 
+test("主口令指纹只认口令本身：换 salt、重建、换设备都不变", () => {
+  const a = makeVault();
+  const b = makeVault();
+  a.run("vault.setup", { passphrase: PASS });
+  b.run("vault.setup", { passphrase: PASS });
+  assert.equal(
+    a.run("vault.status").passphraseHint,
+    b.run("vault.status").passphraseHint,
+    "两台设备的 salt 不同，但同一个主口令必须得到同一个指纹",
+  );
+  // 用同一个口令走重建：指纹依旧不变（这正是用户「口令没变」的判据）。
+  const out = a.run("vault.reset", { confirm: "重置保险箱", passphrase: PASS });
+  assert.equal(out.reused, true);
+  assert.equal(a.run("vault.status").passphraseHint, b.run("vault.status").passphraseHint);
+  assert.notEqual(passphraseFingerprint(PASS + "x"), passphraseFingerprint(PASS));
+});
+
 test("主口令是唯一解锁因子：不落 device key，指纹可核对，锁定后必须重新输入", () => {
   process.env.WB_HOME = mkdtempSync(join(tmpdir(), "wb-vault-test-p-"));
   const a = makeVault();
@@ -90,8 +107,8 @@ test("主口令是唯一解锁因子：不落 device key，指纹可核对，锁
   ).run(head.schema_version, head.salt, head.kdf, head.wrapped_dek, head.passphrase_fp, head.passphrase_rev, head.created_at, head.updated_at, head.rev);
   assert.throws(() => b.run("vault.unlock", { passphrase: "another-pass-9" }), /口令错误/);
   assert.equal(b.run("vault.unlock", { passphrase: PASS }).ok, true, "同一主口令必须能打开同步过来的 header");
-  assert.equal(b.run("vault.status").passphraseHint, hint, "同一主口令 + 同一 header 的指纹应一致");
-  assert.notEqual(passphraseFingerprint(Buffer.alloc(32, 1)), hint, "不同 KEK 的指纹必须不同");
+  assert.equal(b.run("vault.status").passphraseHint, hint, "同一主口令的指纹应一致");
+  assert.notEqual(passphraseFingerprint("another-pass-9"), hint, "不同主口令的指纹必须不同");
 
   a.run("vault.unlock", { passphrase: PASS });
   const id = a.run("vault.secretList").items[0].id;
@@ -859,7 +876,7 @@ test("重建时新口令若本来就能解开旧钥匙：只换口令、内容�
   assert.equal(run("vault.status").secretCount, 1);
   assert.equal(run("vault.status").legacy, null, "能解开就不该留旧包裹");
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_header_legacy").get().n, 0);
-  assert.notEqual(run("vault.status").passphraseHint, before.passphraseHint, "重包会换 salt 与指纹");
+  assert.equal(run("vault.status").passphraseHint, before.passphraseHint, "同一个口令重建后指纹不能变");
 
   // 换一把真新口令（解不开旧钥匙）时才进入保留/清空的分支。
   run("vault.lock", {});

@@ -91,11 +91,17 @@ export function wbHome() {
 }
 
 /**
- * 主口令一致性指纹：由 KEK 派生的 8 位十六进制，只用来核对两台设备是不是同一个主口令。
- * 不含口令本身，也不能反推 KEK 或 DEK；换了口令指纹自然变化。
+ * 主口令一致性指纹：由主口令 + 固定盐派生出的 8 位十六进制，只用来核对两台设备是不是同一个主口令。
+ *
+ * 关键约定：指纹**不随 salt 走**。0.7.x 早期版本用「包裹 DEK 的 KEK」算指纹，而 KEK 掺了每次重建都会换的
+ * salt，于是同一个口令在重建后指纹会变——看起来像「口令变了」，与事实相反。指纹只回答「是不是同一个口令」，
+ * 所以必须与具体一次包裹无关；口令与 DEK 的关系只由 wrapped_dek 决定，任何解密判断都不看指纹。
  */
-export function passphraseFingerprint(kek) {
-  return createHash("sha256").update(kek).update("vault:passphrase-fingerprint").digest("hex").slice(0, 8);
+export const FINGERPRINT_SALT = "vault:passphrase-fingerprint.v1";
+
+export function passphraseFingerprint(passphrase) {
+  const kek = deriveKey(String(passphrase), Buffer.from(FINGERPRINT_SALT, "utf8").toString("base64"), KDF_DEFAULT);
+  return createHash("sha256").update(kek).update(FINGERPRINT_SALT).digest("hex").slice(0, 8);
 }
 
 /**

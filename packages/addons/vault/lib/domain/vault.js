@@ -258,7 +258,7 @@ export function createVault({ db, log = () => {} }) {
         salt: salt.toString("base64"),
         kdf: JSON.stringify(kdf),
         wrapped_dek: wrapped,
-        passphrase_fp: passphraseFingerprint(kek),
+        passphrase_fp: passphraseFingerprint(passphrase),
         passphrase_rev: 1,
         created_at: ts,
       });
@@ -271,7 +271,7 @@ export function createVault({ db, log = () => {} }) {
     });
     state.dek = dek;
     state.lastActivity = ts;
-    return { ok: true, passphraseHint: passphraseFingerprint(kek), cloudSync: true, syncNote: SYNC_NOTE };
+    return { ok: true, passphraseHint: passphraseFingerprint(passphrase), cloudSync: true, syncNote: SYNC_NOTE };
   }
 
   function unlock(args = {}) {
@@ -292,8 +292,10 @@ export function createVault({ db, log = () => {} }) {
       state.dek = open(kek, head.wrapped_dek, "vault:dek");
       state.failures = 0;
       state.lastActivity = now();
-      // 指纹只用于核对各设备是否同一个主口令；旧库首次解锁时补上。
-      if (!head.passphrase_fp) headerSet(db, { passphrase_fp: passphraseFingerprint(kek) });
+      // 指纹只用于核对各设备是否同一个主口令，不参与任何解密判断。
+      // 旧版本按「KEK + salt」算指纹，同一个口令在重建后会变样；解锁时顺手改成与 salt 无关的新算法。
+      const fingerprint = passphraseFingerprint(passphrase);
+      if (head.passphrase_fp !== fingerprint) headerSet(db, { passphrase_fp: fingerprint });
       if (removeLegacyDeviceKey()) log("已删除不再使用的 vault-device.key（0.7.0 起只用主口令）");
       deviceSet(db, { last_unlock_at: now(), passphrase_rev_seen: head.passphrase_rev });
       const migrated = runMigration();
@@ -516,7 +518,7 @@ export function createVault({ db, log = () => {} }) {
         salt: salt.toString("base64"),
         kdf: JSON.stringify(KDF_DEFAULT),
         wrapped_dek: wrapped,
-        passphrase_fp: passphraseFingerprint(kek),
+        passphrase_fp: passphraseFingerprint(next),
         passphrase_rev: passphraseRev,
       });
       deviceSet(db, { passphrase_rev_seen: passphraseRev });
@@ -575,7 +577,7 @@ export function createVault({ db, log = () => {} }) {
         salt: salt.toString("base64"),
         kdf: JSON.stringify(KDF_DEFAULT),
         wrapped_dek: wrapped,
-        passphrase_fp: passphraseFingerprint(kek),
+        passphrase_fp: passphraseFingerprint(passphrase),
         passphrase_rev: passphraseRev,
       });
       deviceSet(db, { last_unlock_at: ts, passphrase_rev_seen: passphraseRev });
@@ -598,7 +600,7 @@ export function createVault({ db, log = () => {} }) {
       reused: Boolean(reusedDek),
       cleared,
       passphraseRev,
-      passphraseHint: passphraseFingerprint(kek),
+      passphraseHint: passphraseFingerprint(passphrase),
       cloudSync: true,
       syncNote: SYNC_NOTE,
     };
