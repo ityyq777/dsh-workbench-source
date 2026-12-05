@@ -74,6 +74,9 @@ export function createVault({ db, log = () => {} }) {
     lockUntil: 0,
     // 解锁时主口令的指纹：用来判断「解锁后 header 又被别的设备换过」，是错误分类的依据之一。
     fingerprint: "",
+    // 解锁时 header 的 salt：写新密文前要核对。别的进程/设备在我们解锁后换过钥匙时，
+    // 进程里这把 DEK 已经不是库里的钥匙了，再封新密文等于把数据封进一把马上会丢的钥匙里。
+    salt: "",
   };
   // 集合账号的加解密要 DEK：解锁前返回空，锁定态读不到账号明文。
   const sets = createSets({ db, getDek: () => state.dek });
@@ -97,11 +100,24 @@ export function createVault({ db, log = () => {} }) {
     state.dek = null;
     state.lastActivity = 0;
     state.fingerprint = "";
+    state.salt = "";
   }
 
-  function requireUnlocked() {
+  // 写新密文前的守卫：header 的 salt 变了说明钥匙在本进程外被换过，
+  // 此时继续用内存里的旧 DEK 加密，写出来的就是「谁也解不开」的密文。
+  function assertHeaderFresh() {
+    const head = headerGet(db);
+    if (!head || !state.salt) return;
+    if (String(head.salt) === String(state.salt)) return;
+    throw new Error(
+      "保险箱的钥匙在本进程外被换过（当前还握着旧钥匙）。为避免把新密文封进旧钥匙，请先锁定再重新解锁，或重启应用后重试。",
+    );
+  }
+
+  function requireUnlocked(options = {}) {
     touch();
     if (!state.dek) throw new Error("保险箱已锁定，请先解锁");
+    if (options.fresh) assertHeaderFresh();
     return state.dek;
   }
 
@@ -278,6 +294,7 @@ export function createVault({ db, log = () => {} }) {
     state.dek = dek;
     state.lastActivity = ts;
     state.fingerprint = passphraseFingerprint(passphrase);
+    state.salt = String(headerGet(db).salt || "");
     return { ok: true, passphraseHint: passphraseFingerprint(passphrase), cloudSync: true, syncNote: SYNC_NOTE };
   }
 
@@ -297,6 +314,7 @@ export function createVault({ db, log = () => {} }) {
     try {
       const kek = deriveKey(passphrase, head.salt, parseKdf(head.kdf));
       state.dek = open(kek, head.wrapped_dek, "vault:dek");
+      state.salt = String(head.salt || "");
       state.failures = 0;
       state.lastActivity = now();
       // 指纹只用于核对各设备是否同一个主口令，不参与任何解密判断。
@@ -381,7 +399,7 @@ export function createVault({ db, log = () => {} }) {
   }
 
   function createSecret(args = {}) {
-    const dek = requireUnlocked();
+    const dek = requireUnlocked({ fresh: true });
     const name = assertSecretName(args.name);
     const kinds = assertKinds(args.kinds != null ? args.kinds : args.kind);
     const secret = String(args.secret ?? "");
@@ -416,7 +434,7 @@ export function createVault({ db, log = () => {} }) {
   }
 
   function updateSecret(args = {}) {
-    const dek = requireUnlocked();
+    const dek = requireUnlocked({ fresh: true });
     const id = String(args.id || "");
     const row = db.prepare("SELECT * FROM vault_secret WHERE id = ? AND deleted_at IS NULL").get(id);
     if (!row) throw new Error("secret 不存在：" + id);
@@ -548,12 +566,12 @@ export function createVault({ db, log = () => {} }) {
    * 默认干跑只出报告；dryRun=false 时先留整库快照再写回。幂等：已是新格式的行原样跳过。
    */
   function repairAad(args = {}) {
-    const dek = requireUnlocked();
+    const dek = requireUnlocked({ fresh: true });
     return repairSecretAad({ db, dek, dryRun: args.dryRun !== false, log });
   }
 
   function changePassphrase(args = {}) {
-    requireUnlocked();
+    requireUnlocked({ fresh: true });
     const oldPassphrase = String(args.oldPassphrase || "");
     checkPassphrase(oldPassphrase);
     const next = assertPassphrase(args.newPassphrase);
@@ -574,6 +592,7 @@ export function createVault({ db, log = () => {} }) {
       deviceSet(db, { passphrase_rev_seen: passphraseRev });
     });
     state.fingerprint = passphraseFingerprint(next);
+    state.salt = salt.toString("base64");
     return { ok: true, passphraseRev };
   }
 
@@ -640,6 +659,7 @@ export function createVault({ db, log = () => {} }) {
     state.dek = dek;
     state.lastActivity = ts;
     state.fingerprint = passphraseFingerprint(passphrase);
+    state.salt = String(headerGet(db).salt || "");
     state.failures = 0;
     state.lockUntil = 0;
     log(

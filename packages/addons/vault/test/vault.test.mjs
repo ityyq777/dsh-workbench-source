@@ -707,6 +707,34 @@ test("0.2.x → 0.3.0 迁移：分组直属凭据收进默认集合，site-accou
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_set").get().n, before);
 });
 
+test("钥匙在进程外被换过时拒绝写新密文（不把数据封进旧钥匙）", () => {
+  const db = new DatabaseSync(":memory:");
+  ensureSchema(db);
+  const vault = createVault({ db });
+  vault.setup({ passphrase: PASS });
+  const created = vault.createSecret({ name: "旧钥匙时期的凭据", kinds: ["account"], secret: "s3cret" });
+  assert.ok(created.id);
+
+  // 模拟另一个进程换了钥匙：新 salt + 新 DEK 的包裹（同一个主口令仍能解开新钥匙）。
+  const salt2 = randomBytes(16).toString("base64");
+  const dek2 = randomBytes(32);
+  headerSet(db, { salt: salt2, wrapped_dek: seal(deriveKey(PASS, salt2, KDF_DEFAULT), dek2, "vault:dek") });
+  assert.throws(
+    () => vault.createSecret({ name: "新凭据", kinds: ["account"], secret: "x" }),
+    /钥匙在本进程外被换过/,
+  );
+  assert.throws(
+    () => vault.repairAad({ dryRun: true }),
+    /钥匙在本进程外被换过/,
+    "一次性迁移同样要拦，否则会按旧钥匙报告/重封",
+  );
+
+  // 重新解锁后恢复正常：解锁读到的就是新 header。
+  vault.lock();
+  assert.equal(vault.unlock({ passphrase: PASS }).ok, true);
+  assert.ok(vault.createSecret({ name: "新凭据", kinds: ["account"], secret: "y" }).id);
+});
+
 test("迁移失败整批回滚，schema_version 停在迁移前", async () => {
   const { db, run, vault } = makeVault();
   run("vault.setup", { passphrase: PASS });

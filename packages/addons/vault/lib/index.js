@@ -24,6 +24,8 @@
  *        浅色与深色主题下都能分辨；一值一标签的结构与拼接 title 不变。
  * 0.7.32：集合与凭据的关联加备注（vault_set_secret.note，schema 9）——同一个凭据挂不同集合
  *        可以写不同备注；绑定时随 secrets 一起提交，关联列表新增「本集合备注」列。
+ * 0.7.33：钥匙过期守卫——写新密文前核对 header 的 salt；其它进程/设备在解锁后换过钥匙时
+ *        拒绝写入并提示「先锁定再解锁或重启」，避免把新密文封进进程里那把已经被换掉的旧钥匙。
  */
 import { ensureSchema, bindClock } from "./db/db.js";
 import { createRequire } from "node:module";
