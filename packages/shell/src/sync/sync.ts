@@ -5,6 +5,10 @@ export { listConflicts, pruneConflicts, resolveConflict } from "./sync-conflicts
 import type { DatabaseSync } from "node:sqlite";
 import type { SyncRow } from "@wb/sdk";
 import { getSyncStateText, monoNow, pruneStaleConflicts, recordDeadLetter, setSyncStateText, tableExists, writeConflict } from "@wb/core";
+import { addDelta, diffRows, emptyDelta, type SyncDelta } from "./sync-delta.js";
+import type { SyncProgress, SyncReport } from "./sync-progress.js";
+export type { SyncDelta } from "./sync-delta.js";
+export type { SyncProgress, SyncReport, SyncTableProgress } from "./sync-progress.js";
 
 export class SyncHttpError extends Error {
   status: number;
@@ -49,49 +53,12 @@ const ROW_IDS_BATCH = 500;
 /** 摘要分页大小（云端上限 5000，取 2000 让内存与请求体都温和）。 */
 const SUMMARY_LIMIT = 2000;
 
-/** 一轮同步的可见结果。 */
-export interface SyncReport {
-  ok: boolean;
-  pushed: number;
-  pulled: number;
-  tables: string[];
-  failed_tables: string[];
-  error?: string;
-  repaired: number;
-  started_at: number;
-  finished_at: number;
-}
-
-/** 单表进度：界面据此显示「哪些表好了、哪张在跑、哪张失败」。 */
-export interface SyncTableProgress {
-  name: string;
-  mode: string;
-  ok: boolean;
-  pushed?: number;
-  pulled?: number;
-  ms: number;
-  error?: string;
-}
-
-/** 一轮同步的进度快照；顶栏与账号页只读这一份，不再各自猜。 */
-export interface SyncProgress {
-  phase: string;
-  running: boolean;
-  total: number;
-  index: number;
-  current: string | null;
-  tables: SyncTableProgress[];
-  pushed: number;
-  pulled: number;
-  failed: string[];
-  ok?: boolean;
-  finished_at?: number;
-}
-
 interface TableOutcome {
   pushed: number;
   pulled: number;
   repaired: number;
+  local: SyncDelta;
+  remote: SyncDelta;
 }
 
 /**
@@ -304,6 +271,8 @@ export class SyncEngine {
         ok: false,
         pushed: 0,
         pulled: 0,
+        local: emptyDelta(),
+        remote: emptyDelta(),
         tables: [],
         failed_tables: [],
         error: "sync already running",
@@ -325,6 +294,8 @@ export class SyncEngine {
       ok: true,
       pushed: 0,
       pulled: 0,
+      local: emptyDelta(),
+      remote: emptyDelta(),
       tables: [...tables.keys()],
       failed_tables: [],
       repaired: 0,
@@ -341,6 +312,8 @@ export class SyncEngine {
       tables: [],
       pushed: 0,
       pulled: 0,
+      local: emptyDelta(),
+      remote: emptyDelta(),
       failed: [],
     };
     this.progress = progress;
@@ -372,7 +345,11 @@ export class SyncEngine {
           progress.pushed = report.pushed;
           progress.pulled = report.pulled;
           okTables.push(name);
-          progress.tables.push({ name, mode: "tree", ok: true, pushed: r.pushed, pulled: r.pulled, ms: Date.now() - t0 });
+          addDelta(report.local, r.local);
+          addDelta(report.remote, r.remote);
+          progress.local = { ...report.local };
+          progress.remote = { ...report.remote };
+          progress.tables.push({ name, mode: "tree", ok: true, pushed: r.pushed, pulled: r.pulled, local: r.local, remote: r.remote, ms: Date.now() - t0 });
           setProgress({});
         } catch (e) {
           const msg = String((e && (e as Error).message) || e);
@@ -396,7 +373,11 @@ export class SyncEngine {
           progress.pushed = report.pushed;
           progress.pulled = report.pulled;
           okTables.push(name);
-          progress.tables.push({ name, mode: "row", ok: true, pushed: r.pushed, pulled: r.pulled, ms: Date.now() - t0 });
+          addDelta(report.local, r.local);
+          addDelta(report.remote, r.remote);
+          progress.local = { ...report.local };
+          progress.remote = { ...report.remote };
+          progress.tables.push({ name, mode: "row", ok: true, pushed: r.pushed, pulled: r.pulled, local: r.local, remote: r.remote, ms: Date.now() - t0 });
           setProgress({});
         } catch (e) {
           const msg = String((e && (e as Error).message) || e);
@@ -432,6 +413,8 @@ export class SyncEngine {
         current: null,
         pushed: report.pushed,
         pulled: report.pulled,
+        local: { ...report.local },
+        remote: { ...report.remote },
         failed: progress.failed.slice(),
         tables: progress.tables.slice(),
         finished_at: report.finished_at,
@@ -445,6 +428,8 @@ export class SyncEngine {
         ok: report.ok,
         pushed: report.pushed,
         pulled: report.pulled,
+        local: { ...report.local },
+        remote: { ...report.remote },
         failed_tables: report.failed_tables,
         error: report.error ?? "",
       });
@@ -470,6 +455,8 @@ export class SyncEngine {
     if (!this.tableExists(table)) throw new Error("表不存在：" + table + "（业务插件未初始化？）");
     const remote = await this.remoteSummary(table);
     const localRows = this.readRows(table);
+    const localDelta = emptyDelta();
+    const remoteDelta = emptyDelta();
     const localIds = new Set<string>();
     const toPush: SyncRow[] = [];
     const toPull: string[] = [];
@@ -494,6 +481,14 @@ export class SyncEngine {
     for (const id of remote.keys()) {
       if (!localIds.has(id)) toPull.push(id);
     }
+    // 推送侧口径（顺序固定）：云端没有该 id → 增（本地已是墓碑也算增，避免「新增后即删」
+    // 被算成两端各一次）；云端有且本地是墓碑 → 删；其余 → 改。
+    for (const row of toPush) {
+      const tombstone = row.deleted_at !== null && row.deleted_at !== undefined;
+      if (!remote.has(String(row.id))) localDelta.inserted += 1;
+      else if (tombstone) localDelta.deleted += 1;
+      else localDelta.updated += 1;
+    }
 
     let pulled = 0;
     let repaired = 0;
@@ -506,8 +501,14 @@ export class SyncEngine {
         const local = this.localRow(table, id);
         const serverTs = Number(row.updated_at) || 0;
         const applied = this.applyRemoteRow(table, binding, row, serverTs);
-        if (applied) pulled += 1;
-        else repaired += 1;
+        if (applied) {
+          pulled += 1;
+          // 拉取侧口径：本地原本没有 → 增；远端是墓碑 → 删；其余 → 改。
+          const remoteDeleted = row.deleted_at !== null && row.deleted_at !== undefined;
+          if (!local) remoteDelta.inserted += 1;
+          else if (remoteDeleted) remoteDelta.deleted += 1;
+          else remoteDelta.updated += 1;
+        } else repaired += 1;
         // 同刻时间戳的冲突在落地之后再记：落地过程自己也会记一条（kind=pull-equal），
         // 由这里覆盖成更明确的语义，并且冲突表按业务实体唯一，最终只留一行。
         if (local && ties.includes(id)) {
@@ -541,8 +542,14 @@ export class SyncEngine {
             writeConflict(this.db, table, r.row_id, "push", "server", local, r.current, serverTs,
               Number(local.updated_at) || 0);
           }
-          if (this.applyRemoteRow(table, binding, r.current as unknown as SyncRow, serverTs)) pulled += 1;
-          else repaired += 1;
+          if (this.applyRemoteRow(table, binding, r.current as unknown as SyncRow, serverTs)) {
+            pulled += 1;
+            const current = r.current as Record<string, unknown>;
+            const remoteDeleted = current.deleted_at !== null && current.deleted_at !== undefined;
+            if (!local) remoteDelta.inserted += 1;
+            else if (remoteDeleted) remoteDelta.deleted += 1;
+            else remoteDelta.updated += 1;
+          } else repaired += 1;
         } else if (r.status === "invalid") {
           recordDeadLetter(this.db, table, r.row_id, "upsert", null, r.error ?? "invalid");
         }
@@ -550,7 +557,7 @@ export class SyncEngine {
       pushed += slice.length;
       if (slice.length < PUSH_BATCH) break;
     }
-    return { pushed, pulled, repaired };
+    return { pushed, pulled, repaired, local: localDelta, remote: remoteDelta };
   }
 
   /**
@@ -567,6 +574,10 @@ export class SyncEngine {
     const rows = Array.isArray(result?.rows) ? result.rows : localRows;
     this.replaceRows(table, rows);
     await this.transport.full({ session_id: this.sessionId, table, rows });
-    return { pushed: rows.length, pulled: remoteRows.length, repaired: 0 };
+    // 整表上传的是全量行，统计要的是差异：本机侧相对「同步前的云端」、云端侧相对
+    // 「同步前的本机」，两边都以合并后的最终行为基准。
+    const localDelta = diffRows(remoteRows, rows);
+    const remoteDelta = diffRows(localRows, rows);
+    return { pushed: rows.length, pulled: remoteRows.length, repaired: 0, local: localDelta, remote: remoteDelta };
   }
 }

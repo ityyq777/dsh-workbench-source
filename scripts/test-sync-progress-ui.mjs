@@ -1,0 +1,93 @@
+// 同步进度页的逐表增删改展示：口径文案、失败表「—」、汇总回退、中英文齐全、构建产物接线。
+// 只测纯渲染函数与文案，不启动宿主；引擎侧统计由 scripts/test-sync-compare.mjs 覆盖。
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const require = createRequire(import.meta.url);
+const ROOT = process.cwd();
+
+function load(lang) {
+  delete require.cache[require.resolve("../packages/shell/client/locale.cjs")];
+  delete require.cache[require.resolve("../packages/shell/client/system-tabs.cjs")];
+  const locale = require("../packages/shell/client/locale.cjs");
+  const pack = locale[lang] ?? locale.zh;
+  const t = (key) => pack[key] ?? key;
+  const jsx = {
+    jsx: (type, props) => ({ type, props: props ?? {} }),
+    jsxs: (type, props) => ({ type, props: props ?? {} }),
+  };
+  const React = { useState: (v) => [v, () => {}], useEffect: () => {}, useMemo: (f) => f(), useRef: (v) => ({ current: v }) };
+  const mod = require("../packages/shell/client/system-tabs.cjs")(React, jsx);
+  return { t, mod, locale };
+}
+
+const zh = load("zh");
+const en = load("en");
+
+// 1) 成功表：三连数字按「增/改/删」顺序，title 用中文说清每一项
+{
+  const cell = zh.mod.deltaCell({ jsx: (type, props) => ({ type, props }) }, zh.t,
+    { inserted: 2, updated: 1, deleted: 3 }, "row");
+  assert.equal(cell.props.children, "2/1/3", "应按增/改/删顺序显示数字");
+  assert.equal(cell.props.className, "wb-sync-delta");
+  assert.match(cell.props.title, /新增 2 · 修改 1 · 删除 3/, "title 应写清三项，实际 " + cell.props.title);
+  assert.doesNotMatch(cell.props.title, /整表同步/, "逐行表不应带整表口径说明");
+}
+
+// 2) 失败表：没有统计就显示「—」，不能显示成 0/0/0
+{
+  const cell = zh.mod.deltaCell({ jsx: (type, props) => ({ type, props }) }, zh.t, undefined, "row");
+  assert.equal(cell.props.children, "—", "失败表应显示「—」");
+  assert.equal(cell.props.title, "", "没有统计时不应编造 title");
+}
+
+// 3) 树表：同一组数字是差异行数，title 必须说明口径
+{
+  const cell = zh.mod.deltaCell({ jsx: (type, props) => ({ type, props }) }, zh.t,
+    { inserted: 1, updated: 0, deleted: 0 }, "tree");
+  assert.match(cell.props.title, /整表同步/, "树表应说明统计口径，实际 " + cell.props.title);
+}
+
+// 4) 汇总：引擎给的合计优先；老进度没有合计时按成功表求和，失败表不计入
+{
+  const direct = zh.mod.deltaTotals({ local: { inserted: 1, updated: 0, deleted: 0 }, remote: { inserted: 0, updated: 2, deleted: 0 }, tables: [] });
+  assert.equal(zh.mod.deltaText(direct.local), "1/0/0");
+  assert.equal(zh.mod.deltaText(direct.remote), "0/2/0");
+
+  const summed = zh.mod.deltaTotals({
+    tables: [
+      { name: "a", ok: true, local: { inserted: 1, updated: 1, deleted: 0 }, remote: { inserted: 0, updated: 0, deleted: 1 } },
+      { name: "b", ok: true, local: { inserted: 0, updated: 2, deleted: 1 }, remote: { inserted: 3, updated: 0, deleted: 0 } },
+      { name: "c", ok: false },
+    ],
+  });
+  assert.equal(zh.mod.deltaText(summed.local), "1/3/1", "成功表求和，失败表不计入");
+  assert.equal(zh.mod.deltaText(summed.remote), "3/0/1");
+}
+
+// 5) 中英文案齐全：新增/修改/删除、口径说明、汇总标题都不能只写一种语言
+{
+  for (const [lang, pack] of [["zh", zh.locale.zh], ["en", zh.locale.en]]) {
+    for (const key of ["sync_delta_hint", "sync_delta_summary", "sync_added", "sync_updated", "sync_deleted", "sync_tree_delta"]) {
+      assert.ok(pack[key], lang + " 缺少文案 " + key);
+    }
+  }
+  const cellEn = en.mod.deltaCell({ jsx: (type, props) => ({ type, props }) }, en.t,
+    { inserted: 4, updated: 5, deleted: 6 }, "row");
+  assert.match(cellEn.props.title, /inserted 4 · updated 5 · deleted 6/, "英文 title 应使用英文项名，实际 " + cellEn.props.title);
+}
+
+// 6) 构建产物接线：页面确实渲染汇总行与逐表三连，且进度字段名没被写错
+{
+  const client = readFileSync(resolve(ROOT, "packages/shell/client/client.js"), "utf8");
+  assert.match(client, /wb-sync-deltas/, "构建产物应包含逐表统计容器");
+  assert.match(client, /sync_delta_hint/, "构建产物应包含口径说明文案");
+  assert.match(client, /wb-sync-delta-sum/, "构建产物应包含顶部汇总行");
+  const tabsSrc = readFileSync(resolve(ROOT, "packages/shell/client/system-tabs.cjs"), "utf8");
+  assert.match(tabsSrc, /x\.local, x\.mode/, "逐表渲染应读进度里的 local 字段");
+  assert.match(tabsSrc, /x\.remote, x\.mode/, "逐表渲染应读进度里的 remote 字段");
+}
+
+console.log("SYNC PROGRESS UI TEST PASS：逐表增改删、失败表「—」、树表口径、汇总求和、中英文案、构建接线");

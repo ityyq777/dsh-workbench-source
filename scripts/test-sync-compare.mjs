@@ -205,5 +205,102 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
   assert.equal(cloud.row("note", "stale-1").updated_at, 5000);
 }
 
+
+// ── 6) 逐表增删改统计：本机侧按「云端无→增 / 本地墓碑→删 / 其余→改」，云端侧按「本地无→增 / 远端墓碑→删 / 其余→改」
+{
+  const db = hostDb();
+  const cloud = createFakeCloud();
+  const put = (id, title, at, deleted) =>
+    cloud.put("note", { id, title, updated_at: at, deleted_at: deleted ?? null, rev: 1 });
+  const local = (id, title, at, deleted) =>
+    db.prepare("INSERT INTO note(id,title,updated_at,deleted_at,rev) VALUES(?,?,?,?,1)").run(id, title, at, deleted ?? null);
+
+  // 本机侧三条：新增（云端没有）、修改（云端较旧）、删除（云端有且本地墓碑较新）
+  local("push-new", "本机新增", 2000);
+  local("push-upd", "本机修改", 3000);
+  put("push-upd", "云端旧稿", 1000);
+  local("push-del", "本机删除", 3000, 3000);
+  put("push-del", "云端仍在", 1000);
+  // 云端侧三条：新增（本机没有）、修改（云端较新）、删除（云端墓碑较新）
+  put("pull-new", "云端新增", 2000);
+  local("pull-upd", "本机旧稿", 1000);
+  put("pull-upd", "云端修改", 3000);
+  local("pull-del", "本机仍在", 1000);
+  put("pull-del", "云端删除", 3000, 3000);
+  // 边界：本地墓碑但云端根本没有这行 —— 口径固定为「增」，不能算成两端各一次
+  local("tomb-no-cloud", "新增后即删", 4000, 4000);
+
+  const engine = engineFor(db, cloud);
+  const report = await engine.run();
+  assert.equal(report.ok, true, "同步应成功：" + (report.error ?? ""));
+
+  const progress = engine.progress;
+  assert.ok(progress, "同步后应留下进度快照");
+  const note = progress.tables.find((x) => x.name === "note");
+  assert.ok(note && note.ok, "note 表应成功");
+
+  assert.deepEqual(JSON.parse(JSON.stringify(note.local)), { inserted: 2, updated: 1, deleted: 1 },
+    "本机侧应为 增2（新增 + 新增后即删）/ 改1 / 删1，实际 " + JSON.stringify(note.local));
+  assert.deepEqual(JSON.parse(JSON.stringify(note.remote)), { inserted: 1, updated: 1, deleted: 1 },
+    "云端侧应为 增1 / 改1 / 删1，实际 " + JSON.stringify(note.remote));
+  assert.equal(cloud.row("note", "tomb-no-cloud").deleted_at, 4000, "新增后即删的墓碑应推到云端");
+  assert.deepEqual(JSON.parse(JSON.stringify(progress.local)), { inserted: 2, updated: 1, deleted: 1 }, "进度合计应与单表一致");
+  assert.deepEqual(JSON.parse(JSON.stringify(report.local)), { inserted: 2, updated: 1, deleted: 1 }, "报告合计也应带上统计");
+  assert.equal(note.pushed, 4, "pushed 兼容字段仍是推送行数（含新增后即删的墓碑行）");
+  assert.equal(note.pulled, 3, "pulled 兼容字段仍是落地行数");
+
+  // 统计只保留本轮：下一轮没有变化就全是 0，不会被上一轮污染
+  const idle = await engineFor(db, cloud).run();
+  const idleNote = idle.local;
+  assert.deepEqual(JSON.parse(JSON.stringify(idleNote)), { inserted: 0, updated: 0, deleted: 0 }, "无变化时本机统计应归零");
+  assert.deepEqual(JSON.parse(JSON.stringify(idle.remote)), { inserted: 0, updated: 0, deleted: 0 }, "无变化时云端统计应归零");
+}
+
+// ── 7) 树表统计是差异行数，不是整表上传量
+{
+  const db = hostDb();
+  const cloud = createFakeCloud();
+  const merge = (remoteRows, localRows) => {
+    const byId = new Map();
+    for (const row of remoteRows) byId.set(String(row.id), { ...row });
+    for (const row of localRows) {
+      const cur = byId.get(String(row.id));
+      if (!cur || Number(row.updated_at) >= Number(cur.updated_at)) byId.set(String(row.id), { ...row });
+    }
+    return { rows: [...byId.values()].sort((a, b) => String(a.id).localeCompare(String(b.id))) };
+  };
+  cloud.put("node", { id: "r1", name: "云端一", parent_id: null, sort: 1, updated_at: 1000, deleted_at: null, rev: 1 });
+  cloud.put("node", { id: "r2", name: "云端二", parent_id: null, sort: 2, updated_at: 1000, deleted_at: null, rev: 1 });
+  db.prepare("INSERT INTO node(id,name,parent_id,sort,updated_at,deleted_at,rev) VALUES('l1','本地一',NULL,9,2000,NULL,1)").run();
+
+  const engine = engineFor(db, cloud, [{ name: "node", mode: "tree", reconcile: merge }]);
+  await engine.run();
+  const node = engine.progress.tables.find((x) => x.name === "node");
+  assert.ok(node && node.ok, "树表应成功");
+  assert.equal(node.pushed, 3, "兼容字段 pushed 仍是整表上传行数");
+  assert.deepEqual(JSON.parse(JSON.stringify(node.local)), { inserted: 1, updated: 0, deleted: 0 },
+    "树表本机侧应只有 1 行新增（l1），不是整表 3 行，实际 " + JSON.stringify(node.local));
+  assert.deepEqual(JSON.parse(JSON.stringify(node.remote)), { inserted: 2, updated: 0, deleted: 0 },
+    "树表云端侧应把云端独有的两行算成新增，实际 " + JSON.stringify(node.remote));
+
+  const again = await engineFor(db, cloud, [{ name: "node", mode: "tree", reconcile: merge }]).run();
+  assert.deepEqual(JSON.parse(JSON.stringify(again.local)), { inserted: 0, updated: 0, deleted: 0 }, "第二轮树表无差异");
+}
+
+// ── 8) 失败表没有统计：进度里 local/remote 缺省，界面显示「—」而不是 0
+{
+  const db = hostDb();
+  const cloud = createFakeCloud();
+  const engine = engineFor(db, cloud, [{ name: "missing_table", mode: "row" }]);
+  const report = await engine.run();
+  assert.equal(report.ok, false, "缺表应判为部分失败");
+  const failed = engine.progress.tables.find((x) => x.name === "missing_table");
+  assert.ok(failed, "失败表也要出现在进度里");
+  assert.equal(failed.ok, false);
+  assert.equal(failed.local, undefined, "失败表不应有本机统计");
+  assert.equal(failed.remote, undefined, "失败表不应有云端统计");
+  assert.match(String(failed.error), /表不存在/, "失败原因应可读");
+}
+
 db.close();
-console.log("当前状态对比通过：双向补齐、同刻墓碑云端胜、推送被抢先改用云端、远端更旧不覆盖本机、软删同步、树表整表覆盖、无变化幂等、冲突按业务实体唯一、留档随轮次刷新");
+console.log("当前状态对比通过：双向补齐、同刻墓碑云端胜、推送被抢先改用云端、远端更旧不覆盖本机、软删同步、树表整表覆盖、无变化幂等、冲突按业务实体唯一、留档随轮次刷新、逐表本机/云端增删改统计、树表差异统计、失败表无统计");

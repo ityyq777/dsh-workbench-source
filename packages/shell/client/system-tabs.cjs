@@ -87,6 +87,37 @@ function ConflictRow(props) {
   return jsx.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
 }
 
+/**
+ * 增/改/删三连：失败的表没有统计，显示「—」而不是 0，免得把「没数」读成「没有变化」。
+ * 树表整表上传，同一组数字是「相对同步前的差异行数」，用 title 说明口径。
+ */
+function deltaCell(jsx, t, delta, mode) {
+  var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "—";
+  var title = delta
+    ? t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted
+    : "";
+  if (delta && mode === "tree") title = t("sync_tree_delta") + (title ? "\n" + title : "");
+  return jsx.jsx("span", { className: "wb-sync-delta", title: title, children: text });
+}
+
+/** 顶部汇总：优先用引擎给的合计，老版本进度没有合计字段时按表求和。 */
+function deltaTotals(pg) {
+  var local = pg.local, remote = pg.remote;
+  if (local && remote) return { local: local, remote: remote };
+  local = { inserted: 0, updated: 0, deleted: 0 };
+  remote = { inserted: 0, updated: 0, deleted: 0 };
+  (pg.tables || []).forEach(function (x) {
+    if (!x.ok || !x.local || !x.remote) return;
+    local.inserted += x.local.inserted; local.updated += x.local.updated; local.deleted += x.local.deleted;
+    remote.inserted += x.remote.inserted; remote.updated += x.remote.updated; remote.deleted += x.remote.deleted;
+  });
+  return { local: local, remote: remote };
+}
+
+function deltaText(delta) {
+  return delta.inserted + "/" + delta.updated + "/" + delta.deleted;
+}
+
 function AccountTab(props) {
   var t = props.t;
   var api = useApi();
@@ -206,13 +237,28 @@ function AccountTab(props) {
             jsx.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) }),
           ] }),
           jsx.jsx("div", { className: "wb-sync-bar", children: jsx.jsx("span", { style: { width: pct + "%" } }) }),
+          (function () {
+            if (!(pg.tables || []).length) return null;
+            var totals = deltaTotals(pg);
+            return jsx.jsxs("div", { className: "wb-sync-deltas", children: [
+              jsx.jsxs("div", { className: "wb-sync-delta-sum", children: [
+                jsx.jsx("b", { children: t("sync_delta_summary") }),
+                jsx.jsx("span", { children: "↑ " + deltaText(totals.local) + " · ↓ " + deltaText(totals.remote) }),
+                jsx.jsx("span", { className: "wb-sync-delta-hint", children: t("sync_delta_hint") }),
+              ] }),
+              jsx.jsx("ul", { className: "wb-sync-tables", children: pg.tables.map(function (x) {
+                return jsx.jsxs("li", { className: x.ok ? "ok" : "fail", children: [
+                  jsx.jsx("span", { className: "wb-sync-table-name", children: x.name }),
+                  jsx.jsx("span", { className: "wb-sync-table-direction", children: "↑" }),
+                  deltaCell(jsx, t, x.local, x.mode),
+                  jsx.jsx("span", { className: "wb-sync-table-direction", children: "↓" }),
+                  deltaCell(jsx, t, x.remote, x.mode),
+                  jsx.jsx("span", { className: "wb-sync-table-state", children: x.ok ? "✓ " + (x.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "✗ " + (x.error || "") }),
+                ] }, x.name + ":" + (x.ok ? "ok" : "fail"));
+              }) }),
+            ] });
+          })(),
           pg.current ? jsx.jsx("div", { className: "wb-hint", children: t("sync_current_table") + "：" + pg.current }) : null,
-          (pg.tables || []).length ? jsx.jsx("ul", { className: "wb-sync-tables", children: pg.tables.map(function (x) {
-            return jsx.jsxs("li", { className: x.ok ? "ok" : "fail", children: [
-              jsx.jsx("span", { className: "wb-sync-table-name", children: x.name }),
-              jsx.jsx("span", { className: "wb-sync-table-state", children: x.ok ? "✓ " + (x.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "✗ " + (x.error || "") }),
-            ] }, x.name + ":" + (x.ok ? "ok" : "fail"));
-          }) }) : null,
         ] });
       })() : null,
       syncStatus ? jsx.jsxs("div", { className: "wb-sync-status", children: [
@@ -411,5 +457,5 @@ function AuditTab(props) {
     ] }),
   ] });
 }
-return { AccountTab, BackupTab, AuditTab, ConflictRow };
+return { AccountTab, BackupTab, AuditTab, ConflictRow, deltaCell, deltaTotals, deltaText };
 };

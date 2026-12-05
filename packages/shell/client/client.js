@@ -805,6 +805,12 @@ var require_locale2 = __commonJS({
         sync_current_table: "\u5F53\u524D\u8868",
         sync_mode_tree: "\u6574\u8868",
         sync_mode_row: "\u9010\u884C",
+        sync_delta_hint: "\u2191 \u672C\u673A\u63A8\u9001 \u589E/\u6539/\u5220 \xB7 \u2193 \u4E91\u7AEF\u5E94\u7528 \u589E/\u6539/\u5220",
+        sync_delta_summary: "\u672C\u8F6E\u6C47\u603B",
+        sync_added: "\u65B0\u589E",
+        sync_updated: "\u4FEE\u6539",
+        sync_deleted: "\u5220\u9664",
+        sync_tree_delta: "\u6574\u8868\u540C\u6B65\uFF1A\u7EDF\u8BA1\u4E3A\u76F8\u5BF9\u540C\u6B65\u524D\u7684\u5DEE\u5F02\u884C\u6570\uFF0C\u4E0D\u662F\u6574\u8868\u4E0A\u4F20\u91CF",
         backup_desc: "\u6309\u6A21\u5757\u5BFC\u51FA\u6216\u5BFC\u5165\u672C\u5730\u6570\u636E\uFF1B\u5BFC\u5165\u53EA\u5408\u5E76\uFF0C\u4E0D\u5220\u9664\u5DF2\u6709\u6570\u636E",
         backup_modules: "\u9009\u62E9\u8981\u5BFC\u51FA\u7684\u6A21\u5757",
         backup_export_result: "\u5BFC\u51FA\u7ED3\u679C",
@@ -1275,6 +1281,12 @@ var require_locale2 = __commonJS({
         sync_current_table: "Current table",
         sync_mode_tree: "tree",
         sync_mode_row: "row",
+        sync_delta_hint: "\u2191 local push ins/upd/del \xB7 \u2193 cloud applied ins/upd/del",
+        sync_delta_summary: "This round",
+        sync_added: "inserted",
+        sync_updated: "updated",
+        sync_deleted: "deleted",
+        sync_tree_delta: "Tree table: counts are diff rows against the pre-sync state, not the full upload",
         backup_desc: "Export or import local data per module; import merges and never deletes existing rows",
         backup_modules: "Modules to export",
         backup_export_result: "Export result",
@@ -3283,6 +3295,13 @@ var require_styles3 = __commonJS({
       ".wb-sync-tables li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.5}",
       ".wb-sync-tables li.fail{color:var(--wb-danger,inherit)}",
       ".wb-sync-table-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}",
+      ".wb-sync-deltas{margin-top:8px}",
+      ".wb-sync-delta-sum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;opacity:.9}",
+      ".wb-sync-delta-sum b{font-weight:600}",
+      ".wb-sync-delta-hint{font-size:11px;opacity:.6}",
+      ".wb-sync-delta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}",
+      ".wb-sync-table-direction{opacity:.55;font-size:11px}",
+      ".wb-sync-tables li.fail .wb-sync-delta{opacity:.7}",
       ".wb-sync-table-state{margin-left:auto;opacity:.8;overflow-wrap:anywhere}",
       ".wb-inner.wb-queue{max-width:none;gap:14px}",
       ".wbq{display:flex;flex-direction:column;gap:14px;padding:4px 0 24px;box-sizing:border-box;min-width:0}",
@@ -14281,6 +14300,31 @@ var require_system_tabs = __commonJS({
         }
         return jsx2.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
       }
+      function deltaCell(jsx3, t, delta, mode) {
+        var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "\u2014";
+        var title = delta ? t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted : "";
+        if (delta && mode === "tree") title = t("sync_tree_delta") + (title ? "\n" + title : "");
+        return jsx3.jsx("span", { className: "wb-sync-delta", title, children: text });
+      }
+      function deltaTotals(pg) {
+        var local = pg.local, remote = pg.remote;
+        if (local && remote) return { local, remote };
+        local = { inserted: 0, updated: 0, deleted: 0 };
+        remote = { inserted: 0, updated: 0, deleted: 0 };
+        (pg.tables || []).forEach(function(x) {
+          if (!x.ok || !x.local || !x.remote) return;
+          local.inserted += x.local.inserted;
+          local.updated += x.local.updated;
+          local.deleted += x.local.deleted;
+          remote.inserted += x.remote.inserted;
+          remote.updated += x.remote.updated;
+          remote.deleted += x.remote.deleted;
+        });
+        return { local, remote };
+      }
+      function deltaText(delta) {
+        return delta.inserted + "/" + delta.updated + "/" + delta.deleted;
+      }
       function AccountTab2(props) {
         var t = props.t;
         var api = useApi2();
@@ -14429,13 +14473,28 @@ var require_system_tabs = __commonJS({
                   jsx2.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) })
                 ] }),
                 jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }),
-                pg.current ? jsx2.jsx("div", { className: "wb-hint", children: t("sync_current_table") + "\uFF1A" + pg.current }) : null,
-                (pg.tables || []).length ? jsx2.jsx("ul", { className: "wb-sync-tables", children: pg.tables.map(function(x) {
-                  return jsx2.jsxs("li", { className: x.ok ? "ok" : "fail", children: [
-                    jsx2.jsx("span", { className: "wb-sync-table-name", children: x.name }),
-                    jsx2.jsx("span", { className: "wb-sync-table-state", children: x.ok ? "\u2713 " + (x.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (x.error || "") })
-                  ] }, x.name + ":" + (x.ok ? "ok" : "fail"));
-                }) }) : null
+                (function() {
+                  if (!(pg.tables || []).length) return null;
+                  var totals = deltaTotals(pg);
+                  return jsx2.jsxs("div", { className: "wb-sync-deltas", children: [
+                    jsx2.jsxs("div", { className: "wb-sync-delta-sum", children: [
+                      jsx2.jsx("b", { children: t("sync_delta_summary") }),
+                      jsx2.jsx("span", { children: "\u2191 " + deltaText(totals.local) + " \xB7 \u2193 " + deltaText(totals.remote) }),
+                      jsx2.jsx("span", { className: "wb-sync-delta-hint", children: t("sync_delta_hint") })
+                    ] }),
+                    jsx2.jsx("ul", { className: "wb-sync-tables", children: pg.tables.map(function(x) {
+                      return jsx2.jsxs("li", { className: x.ok ? "ok" : "fail", children: [
+                        jsx2.jsx("span", { className: "wb-sync-table-name", children: x.name }),
+                        jsx2.jsx("span", { className: "wb-sync-table-direction", children: "\u2191" }),
+                        deltaCell(jsx2, t, x.local, x.mode),
+                        jsx2.jsx("span", { className: "wb-sync-table-direction", children: "\u2193" }),
+                        deltaCell(jsx2, t, x.remote, x.mode),
+                        jsx2.jsx("span", { className: "wb-sync-table-state", children: x.ok ? "\u2713 " + (x.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (x.error || "") })
+                      ] }, x.name + ":" + (x.ok ? "ok" : "fail"));
+                    }) })
+                  ] });
+                })(),
+                pg.current ? jsx2.jsx("div", { className: "wb-hint", children: t("sync_current_table") + "\uFF1A" + pg.current }) : null
               ] });
             })() : null,
             syncStatus ? jsx2.jsxs("div", { className: "wb-sync-status", children: [
@@ -14697,7 +14756,7 @@ var require_system_tabs = __commonJS({
           ] })
         ] });
       }
-      return { AccountTab: AccountTab2, BackupTab: BackupTab2, AuditTab: AuditTab2, ConflictRow };
+      return { AccountTab: AccountTab2, BackupTab: BackupTab2, AuditTab: AuditTab2, ConflictRow, deltaCell, deltaTotals, deltaText };
     };
   }
 });
