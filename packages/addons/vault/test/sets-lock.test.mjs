@@ -4,8 +4,8 @@
  * 覆盖：
  * - 锁定态整页让位：不渲染集合/凭据/分组信息，也不发列表与详情请求，只留锁定提示卡；
  * - 解锁后正常渲染集合列表、凭据名与操作入口；
- * - 详情页只读：外围不再有「加入凭据」选择器与每行「移出」，增删只在编辑面板（第二步 SearchPicker）；
- * - 弹窗里的凭据选择同样是 SearchPicker；
+ * - 详情页只读：外围不再有「加入凭据」选择器与每行「移出」，增删只在编辑面板；
+ * - 弹窗第二步直接把搜索框与勾选清单铺在表单里（不用触发器浮层，避免被弹窗裁切）；
  * - 集合弹窗只有两步（基本信息 / 关联凭据），新建凭据整步已移除。
  */
 import { test } from "node:test";
@@ -200,7 +200,7 @@ test("解锁态：详情页只读，加入/移出只在编辑面板里做", asyn
   tree = view.paint();
 
   // 详情页只有展示：没有选择器、没有加入按钮、每行也没有移出
-  assert.equal(byClass(tree, "wbv-picker").length, 0, "详情页不再有凭据选择器");
+  assert.equal(byClass(tree, "wbck").length, 0, "详情页不再有凭据清单");
   assert.doesNotMatch(texts(tree), /加入凭据|加入 1/, "外围不再有加入入口");
   assert.equal(buttonByText(tree, "移出"), null, "每行不再有移出按钮");
   assert.equal(byClass(tree, "wbv-actions").length, 0, "详情表不再渲染操作列");
@@ -214,11 +214,9 @@ test("解锁态：详情页只读，加入/移出只在编辑面板里做", asyn
   tree = view.paint();
   buttonByText(tree, "下一步").props.onClick();
   tree = view.paint();
-  assert.equal(byClass(tree, "wbv-picker").length, 1, "面板第二步是共享凭据选择器");
-  assert.match(texts(tree), /邮箱密码/, "已挂凭据在面板里回显");
+  assert.equal(byClass(tree, "wbck").length, 1, "面板第二步直接铺出共享勾选清单");
+  assert.match(texts(tree), /邮箱密码/, "已挂凭据在清单里回显");
 
-  byClass(tree, "wbv-picker-btn")[0].props.onClick({ stopPropagation() {} });
-  tree = view.paint();
   const opts = byClass(tree, "wbck-opt");
   assert.equal(opts.length, 2, "两条凭据都可勾选");
   // 取消已挂的 sec_1、勾上 sec_2
@@ -259,7 +257,7 @@ function toStep2(view, name) {
   return view.paint();
 }
 
-test("解锁态：集合弹窗分两步，凭据选择在第二步且是共享选择器", async () => {
+test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选清单铺出来", async () => {
   const api = makeApi(false);
   const view = mountSets(api);
   await settle(view);
@@ -271,22 +269,29 @@ test("解锁态：集合弹窗分两步，凭据选择在第二步且是共享�
   assert.match(labels, /关联凭据/, "步骤条列出第二步");
   assert.doesNotMatch(labels, /新建凭据/, "集合弹窗不再兼任新建凭据入口");
   assert.match(labels, /1 \/ 2/, "步骤计数按两步算");
-  assert.equal(byClass(step1, "wbv-picker").length, 0, "第一步不渲染凭据选择");
+  assert.equal(byClass(step1, "wbck").length, 0, "第一步不渲染凭据清单");
 
   const tree = toStep2(view, "工作集合");
-  assert.equal(byClass(tree, "wbv-picker").length, 1, "第二步是共享凭据选择器");
+  assert.equal(byClass(tree, "wbck").length, 1, "第二步直接铺出共享勾选清单");
+  assert.equal(byClass(tree, "wbck-input").length, 1, "清单自带搜索框，不用再点按钮展开");
+  assert.equal(walk(tree, []).filter((n) => n.type === "button" && n.props["aria-haspopup"] === "dialog").length, 0,
+    "不再有展开浮层的触发器");
   assert.match(texts(tree), /空集合也能保存/, "第二步给出可选提示");
   assert.match(texts(tree), /2 \/ 2/, "末步进度显示 2 / 2");
   assert.ok(buttonByText(tree, "保存"), "末步按钮直接是保存");
   assert.equal(buttonByText(tree, "下一步"), null, "末步不再出现下一步");
 
-  byClass(tree, "wbv-picker-btn")[0].props.onClick({ stopPropagation() {} });
-  const open = view.paint();
-  assert.equal(byClass(open, "wbck").length, 1);
-  walk(byClass(open, "wbck-opt")[0], []).filter((n) => n.type === "input")[0].props.onChange({});
-  assert.match(texts(view.paint()), /邮箱密码/, "已选凭据应回显");
-  const trigger = walk(view.paint(), []).filter((n) => n.type === "button" && n.props["aria-haspopup"] === "dialog")[0];
-  assert.match(labelOf(trigger), /选择凭据 · 1/, "触发按钮应显示已选数量");
+  walk(byClass(tree, "wbck-opt")[0], []).filter((n) => n.type === "input")[0].props.onChange({});
+  const picked = view.paint();
+  assert.match(texts(picked), /邮箱密码/, "清单里始终能看到凭据名");
+  assert.match(texts(picked), /已选 1/, "勾选后清单头部显示已选数量");
+
+  // 搜索框直接用：输入关键字后清单就地收窄，不再经过浮层。
+  byClass(picked, "wbck-input")[0].props.onChange({ target: { value: "手机" } });
+  const filtered = view.paint();
+  assert.equal(byClass(filtered, "wbck-opt").length, 1, "搜索后只剩一条匹配");
+  assert.match(texts(filtered), /备用手机号/, "匹配项留下");
+  assert.doesNotMatch(texts(filtered), /邮箱密码/, "不匹配项被过滤掉");
 });
 
 test("解锁态：空名拦在第一步；弹窗只剩两步，新建凭据整步不存在", async () => {
@@ -298,7 +303,7 @@ test("解锁态：空名拦在第一步；弹窗只剩两步，新建凭据整�
   buttonByText(view.paint(), "下一步").props.onClick();
   let tree = view.paint();
   assert.match(texts(tree), /集合名不能为空/, "空名就地提示");
-  assert.equal(byClass(tree, "wbv-picker").length, 0, "校验失败停在第 1 步");
+  assert.equal(byClass(tree, "wbck").length, 0, "校验失败停在第 1 步");
 
   tree = toStep2(view, "工作集合");
   const flat = walk(tree, []);
@@ -313,7 +318,7 @@ test("解锁态：空名拦在第一步；弹窗只剩两步，新建凭据整�
   buttonByText(view.paint(), "新建集合").props.onClick();
   assert.match(texts(view.paint()), /基本信息/, "重开回到第一步");
   const again = toStep2(view, "二次打开");
-  assert.equal(byClass(again, "wbv-picker").length, 1, "第二步仍然只有共享凭据选择器");
+  assert.equal(byClass(again, "wbck").length, 1, "第二步仍然直接铺出共享勾选清单");
   assert.equal(walk(again, []).filter((n) => n.type === "input" && n.props.type === "password").length, 0, "重开后也没有明文入口");
 });
 
@@ -332,8 +337,6 @@ test("解锁态：只挂已有凭据保存，提交 { id } 形式且空集合不
 
   // 勾一条已有凭据再保存：只提交 { id }，不再拼内联明文对象。
   tree = toStep2(view, "工作集合");
-  byClass(tree, "wbv-picker-btn")[0].props.onClick({ stopPropagation() {} });
-  tree = view.paint();
   walk(byClass(tree, "wbck-opt")[0], []).filter((n) => n.type === "input")[0].props.onChange({});
   tree = view.paint();
   buttonByText(tree, "保存").props.onClick();

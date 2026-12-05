@@ -6,7 +6,8 @@
  * 弹窗只做两件事：定义集合（名称/描述/颜色）与关联已有凭据；新建凭据回凭据页做。
  * 锁定态整页让位：集合名、描述与凭据名同样是业务信息，未解锁时不渲染列表/详情，
  * 也不向服务端发列表请求；解锁后自动重载。
- * 凭据选择用共享的 lib/search-picker.cjs（关键字搜索 + 多选），替换原来的原生下拉与一长条复选框。
+ * 凭据选择用共享的 lib/filter-checklist.cjs：搜索框与勾选清单直接铺在弹窗第二步里，
+ * 不再套一层「点按钮才展开」的浮层（弹窗里浮层容易被裁切，也多一步）。
  * 页面骨架与弹层外壳分别来自 ui/page.cjs、ui/dialog.cjs。
  */
 var C = require("../ui/common.cjs");
@@ -17,7 +18,7 @@ var Dialog = require("../ui/dialog.cjs").Dialog;
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var GLYPHS = require("../ui/icons.cjs").ICONS;
-var SearchPicker = require("../../../lib/search-picker.cjs");
+var FilterChecklist = require("../../../lib/filter-checklist.cjs");
 
 var Layers = GLYPHS["layers"];
 
@@ -37,6 +38,7 @@ module.exports = function SetsView(props) {
   var busyS = React.useState(false);
   var draftS = React.useState(null); // { id?, name, description, color, secretIds }
   var delS = React.useState(null); // { set } 删除确认
+  var pickQS = React.useState(""); // 弹窗第二步的凭据搜索词（清单直接铺在表单里，不用触发器）
   // 未解锁守卫：锁定期间三个列表接口都不发；在途响应按序号作废，避免迟到的明文回填。
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
@@ -96,6 +98,7 @@ module.exports = function SetsView(props) {
 
   function startCreate() {
     draftS[1]({ name: "", description: "", color: "", secretIds: [], prevSecretIds: [] });
+    pickQS[1]("");
     msgS[1]("");
   }
 
@@ -111,6 +114,7 @@ module.exports = function SetsView(props) {
       secretIds: ids,
       prevSecretIds: ids.slice(),
     });
+    pickQS[1]("");
     msgS[1]("");
   }
 
@@ -342,44 +346,44 @@ module.exports = function SetsView(props) {
           hint: "可跳过；保存集合时一并建立关联",
           optional: true,
           render: function (hh) {
+            // 清单直接铺在表里：弹窗里再点一次按钮才展开既多一步，浮层还容易被裁切，这里省掉触发器。
+            var q = pickQS[0].trim().toLowerCase();
+            var rows = secretsS[0].filter(function (sec) {
+              if (!q) return true;
+              var kind = K.KIND_LABEL[sec.kind] || sec.kind || "";
+              return (sec.name || "").toLowerCase().indexOf(q) >= 0 || kind.toLowerCase().indexOf(q) >= 0;
+            });
+            function toggleSecret(id) {
+              var ids = (draftS[0].secretIds || []).slice();
+              var at = ids.indexOf(id);
+              if (at >= 0) ids.splice(at, 1); else ids.push(id);
+              draftS[1](Object.assign({}, draftS[0], { secretIds: ids }));
+            }
             return hh("div", { className: "wbctl-form" },
               hh("div", { className: "full" },
-                hh(C.Field, {
-                  h: hh,
-                  label: "凭据",
-                  hint: "搜索后勾选要挂到这个集合上的凭据；空集合也能保存，稍后再挂",
-                },
-                  hh(SearchPicker, {
-                    h: hh,
-                    React: React,
-                    mode: "multi",
-                    label: "选择凭据",
-                    title: "保险箱里的凭据",
-                    items: secretsS[0].map(function (sec) {
+                hh(C.Field, { h: hh, label: "凭据", hint: "上面直接搜、下面直接勾；空集合也能保存，稍后再挂" },
+                  hh(FilterChecklist, {
+                    items: rows.map(function (sec) {
                       return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
                     }),
-                    selected: draftS[0].secretIds,
-                    onChange: function (ids) { draftS[1](Object.assign({}, draftS[0], { secretIds: ids })); },
+                    selected: draftS[0].secretIds || [],
+                    onToggle: toggleSecret,
+                    query: pickQS[0],
+                    onQuery: function (v) { pickQS[1](v); },
+                    title: "保险箱里的凭据",
+                    total: secretsS[0].length,
+                    selectedText: "已选",
+                    clearText: "清空",
+                    onClear: function () {
+                      if (busyS[0]) return;
+                      draftS[1](Object.assign({}, draftS[0], { secretIds: [] }));
+                    },
+                    searchPlaceholder: "搜索凭据名或类型",
+                    emptyText: "保险箱还没有凭据，先去凭据页新建一条",
+                    noMatchText: "没有匹配的凭据",
+                    loadingText: "读取中…",
                     disabled: busyS[0],
-                    classes: { root: "wbv-picker", btn: "wbv-picker-btn", btnOn: "on", menu: "wbv-picker-menu" },
-                    texts: {
-                      all: "选择凭据",
-                      selected: "已选",
-                      clear: "清空",
-                      searchPlaceholder: "搜索凭据名或类型",
-                      empty: "保险箱还没有凭据",
-                      noMatch: "没有匹配的凭据",
-                    },
-                    renderSelected: function (ctx) {
-                      return ctx.ids.length
-                        ? hh("span", { className: "wbv-chips" }, ctx.ids.map(function (id) {
-                            var sec = ctx.nameOf(id) || { name: id };
-                            return hh("span", { className: "wbv-chip", key: id },
-                              hh("span", null, sec.name),
-                              hh("button", { type: "button", className: "wbv-btn ghost", onClick: function () { ctx.toggle(id); } }, "×"));
-                          }))
-                        : null;
-                    },
+                    autoFocus: false,
                   }))));
           },
           validate: function () { return ""; },

@@ -1685,14 +1685,6 @@ var require_styles = __commonJS({
       ".wbv-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}",
       ".wbv-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-surface);font-size:11px;line-height:1.6;max-width:100%}",
       ".wbv-chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      /* ---------- 共享选择器（凭据多选，内核见 lib/search-picker.cjs） ---------- */
-      ".wbv-picker{position:relative;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;max-width:100%}",
-      ".wbv-picker-btn{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;font:inherit;font-size:12.5px;max-width:100%;cursor:pointer;transition:background 140ms ease,border-color 140ms ease,color 140ms ease}",
-      ".wbv-picker-btn:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-card));border-color:color-mix(in srgb,var(--wb-accent) 52%,var(--wb-border))}",
-      ".wbv-picker-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      ".wbv-picker-btn.on{border-color:color-mix(in srgb,var(--wb-accent) 60%,var(--wb-border));color:var(--wb-accent)}",
-      ".wbv-picker-btn:disabled{opacity:.45;cursor:not-allowed}",
-      ".wbv-picker-menu{position:absolute;z-index:40;top:calc(100% + 4px);left:0;box-sizing:border-box;min-width:300px;max-width:min(420px,88vw);padding:8px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 14px 34px color-mix(in srgb,var(--wb-muted) 30%,transparent)}",
       ".wbv-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:11px;line-height:1.7;background:color-mix(in srgb,var(--wb-muted) 14%,transparent);color:inherit;white-space:nowrap}",
       ".wbv-pill.ok{background:color-mix(in srgb,var(--wb-ok) 16%,transparent);color:var(--wb-ok)}",
       ".wbv-pill.warn{background:color-mix(in srgb,var(--wb-warn) 18%,transparent);color:var(--wb-warn)}",
@@ -3623,259 +3615,6 @@ var require_filter_checklist = __commonJS({
   }
 });
 
-// packages/addons/lib/search-picker.cjs
-var require_search_picker = __commonJS({
-  "packages/addons/lib/search-picker.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var FilterChecklist = require_filter_checklist();
-    var DEFAULT_TEXTS = {
-      all: "\u5168\u90E8",
-      selected: "\u5DF2\u9009",
-      clear: "\u6E05\u7A7A",
-      searchPlaceholder: "\u641C\u7D22",
-      empty: "\u6682\u65E0\u6570\u636E",
-      noMatch: "\u6CA1\u6709\u5339\u914D\u9879",
-      loading: "\u52A0\u8F7D\u4E2D\u2026",
-      noMore: "\u6CA1\u6709\u66F4\u591A"
-    };
-    function asText(x) {
-      return String(x == null ? "" : x).toLowerCase();
-    }
-    function filterLocal(items, query) {
-      var q = String(query || "").trim();
-      if (!q) return items;
-      var needle = asText(q);
-      return items.filter(function(x) {
-        return asText(x.name).indexOf(needle) >= 0 || asText(x.meta).indexOf(needle) >= 0;
-      });
-    }
-    function useRemoteSource(conf) {
-      var RT = conf.React || React;
-      var open = conf.open;
-      var query = conf.query;
-      var fetchPage = conf.fetchPage;
-      var pageSize = conf.pageSize;
-      var debounce = conf.debounce;
-      var dedupe = conf.dedupe;
-      var mapPage = conf.mapPage;
-      var reloadKey = conf.reloadKey;
-      var rowsS = RT.useState([]);
-      var totalS = RT.useState(0);
-      var pageS = RT.useState(0);
-      var moreS = RT.useState(false);
-      var loadS = RT.useState(false);
-      var seq = RT.useRef ? RT.useRef(0) : { current: 0 };
-      function load(q, pageNumber, append) {
-        var mine = ++seq.current;
-        loadS[1](true);
-        return Promise.resolve(fetchPage(q, pageNumber)).then(function(raw) {
-          if (mine !== seq.current) return;
-          loadS[1](false);
-          var next = mapPage ? mapPage(raw, pageNumber) : raw || {};
-          var list = next.rows || [];
-          rowsS[1](function(prev) {
-            if (!append) return list;
-            var joined = dedupe === false ? prev.concat(list) : prev.concat(list);
-            if (dedupe === false) return joined;
-            var seen = {};
-            return joined.filter(function(x) {
-              var key = String(x.id);
-              if (seen[key]) return false;
-              seen[key] = true;
-              return true;
-            });
-          });
-          totalS[1](typeof next.total === "number" ? next.total : list.length);
-          pageS[1](next.page || pageNumber);
-          moreS[1](!!next.hasMore);
-        }).catch(function() {
-          if (mine === seq.current) loadS[1](false);
-        });
-      }
-      RT.useEffect(
-        function() {
-          if (!open) return void 0;
-          var timer = setTimeout(
-            function() {
-              load(query, 1, false);
-            },
-            query ? debounce : 0
-          );
-          return function() {
-            clearTimeout(timer);
-          };
-        },
-        [open, query, reloadKey]
-      );
-      return {
-        rows: rowsS[0],
-        total: totalS[0],
-        page: pageS[0],
-        hasMore: moreS[0],
-        loading: loadS[0],
-        loadQuery: load,
-        reset: function() {
-          seq.current += 1;
-          rowsS[1]([]);
-          totalS[1](0);
-          pageS[1](0);
-          moreS[1](false);
-          loadS[1](false);
-        }
-      };
-    }
-    function SearchPicker(props) {
-      var RT = props.React || React;
-      var texts = Object.assign({}, DEFAULT_TEXTS, props.texts || {});
-      var classes = props.classes || {};
-      var mode = props.mode === "single" ? "single" : "multi";
-      var disabled = props.disabled === true;
-      var selected = (props.selected || []).map(String);
-      var items = props.items || null;
-      var fetchPage = props.fetchPage || null;
-      var pageSize = props.pageSize || 20;
-      var debounce = props.debounce === void 0 ? 200 : props.debounce;
-      var allItems = items || [];
-      var openS = RT.useState(false);
-      var open = openS[0];
-      var queryS = RT.useState("");
-      var query = queryS[0];
-      var boxRef = RT.useRef ? RT.useRef(null) : { current: null };
-      var remote = fetchPage ? useRemoteSource({
-        React: RT,
-        open,
-        query,
-        fetchPage,
-        pageSize,
-        debounce,
-        dedupe: props.dedupe,
-        mapPage: props.mapPage,
-        reloadKey: props.reloadKey
-      }) : null;
-      var rows = remote ? remote.rows : filterLocal(allItems, query);
-      var loading = remote ? remote.loading : false;
-      var total = remote ? remote.total : rows.length;
-      var hasMore = remote ? remote.hasMore : false;
-      RT.useEffect(function() {
-        if (!open || typeof document === "undefined") return void 0;
-        function onDown(e) {
-          var box = boxRef.current;
-          if (box && !box.contains(e.target)) openS[1](false);
-        }
-        function onKey(e) {
-          if (e.key === "Escape") openS[1](false);
-        }
-        document.addEventListener("mousedown", onDown);
-        document.addEventListener("keydown", onKey);
-        return function() {
-          document.removeEventListener("mousedown", onDown);
-          document.removeEventListener("keydown", onKey);
-        };
-      }, [open]);
-      function commit(next) {
-        if (props.onChange) props.onChange(next);
-      }
-      function toggle(id) {
-        if (disabled) return;
-        var key = String(id);
-        if (mode === "single") {
-          openS[1](false);
-          if (props.onPick) props.onPick(key, rowOf(key));
-          commit([key]);
-          return;
-        }
-        var next = selected.slice();
-        var i = next.indexOf(key);
-        if (i >= 0) next.splice(i, 1);
-        else next.push(key);
-        commit(next);
-      }
-      function rowOf(id) {
-        var hit = rows.filter(function(x) {
-          return String(x.id) === String(id);
-        })[0];
-        if (hit) return hit;
-        return (allItems || []).filter(function(x) {
-          return String(x.id) === String(id);
-        })[0] || null;
-      }
-      var label = props.label || texts.all;
-      var caret = props.caret === void 0 ? "\u25BE" : props.caret;
-      var count = selected.length;
-      var chips = props.renderSelected ? props.renderSelected({ ids: selected, toggle, nameOf: props.nameOf || rowOf, texts }) : null;
-      return h(
-        "div",
-        { className: classes.root, ref: boxRef },
-        h(
-          "button",
-          {
-            type: "button",
-            className: classes.btn + (count ? " " + (classes.btnOn || "is-on") : ""),
-            "aria-haspopup": "dialog",
-            "aria-expanded": open ? "true" : "false",
-            disabled,
-            onClick: function(e) {
-              if (props.stopPropagation) e.stopPropagation();
-              openS[1](!open);
-            }
-          },
-          props.icon ? props.icon : null,
-          label + (count ? " \xB7 " + count : ""),
-          typeof caret === "function" ? caret : caret
-        ),
-        chips,
-        open ? h(
-          "div",
-          {
-            className: classes.menu,
-            role: props.menuRole,
-            style: props.menuStyle,
-            onClick: props.stopPropagation ? function(e) {
-              e.stopPropagation();
-            } : void 0
-          },
-          h(FilterChecklist, {
-            mode,
-            items: rows,
-            selected,
-            onToggle: toggle,
-            onPick: toggle,
-            query,
-            onQuery: queryS[1],
-            title: props.title || label,
-            total,
-            selectedText: texts.selected,
-            clearText: texts.clear,
-            onClear: function() {
-              commit([]);
-              queryS[1]("");
-            },
-            searchPlaceholder: texts.searchPlaceholder,
-            loading,
-            hasMore,
-            onLoadMore: remote ? function() {
-              remote.loadQuery(query, (remote.page || 1) + 1, true);
-            } : void 0,
-            emptyText: texts.empty,
-            noMatchText: texts.noMatch,
-            loadingText: texts.loading,
-            noMoreText: texts.noMore,
-            groupLabel: props.title || label,
-            autoFocus: props.autoFocus,
-            beforeHead: props.beforeHead || null
-          }),
-          props.footer || null
-        ) : null
-      );
-    }
-    module2.exports = SearchPicker;
-    module2.exports.filterLocal = filterLocal;
-    module2.exports.DEFAULT_TEXTS = DEFAULT_TEXTS;
-  }
-});
-
 // packages/addons/vault/client/views/sets.cjs
 var require_sets = __commonJS({
   "packages/addons/vault/client/views/sets.cjs"(exports2, module2) {
@@ -3888,7 +3627,7 @@ var require_sets = __commonJS({
     var ConfirmDialog = require_dialog().ConfirmDialog;
     var FormDialog = require_dialog().FormDialog;
     var GLYPHS2 = require_icons2().ICONS;
-    var SearchPicker = require_search_picker();
+    var FilterChecklist = require_filter_checklist();
     var Layers2 = GLYPHS2["layers"];
     module2.exports = function SetsView(props) {
       var h = props.h;
@@ -3905,6 +3644,7 @@ var require_sets = __commonJS({
       var busyS = React.useState(false);
       var draftS = React.useState(null);
       var delS = React.useState(null);
+      var pickQS = React.useState("");
       var guard = Lock2.use({ api, C, React });
       var inflight = React.useState({ seq: 0 })[0];
       function load() {
@@ -3959,6 +3699,7 @@ var require_sets = __commonJS({
       }
       function startCreate() {
         draftS[1]({ name: "", description: "", color: "", secretIds: [], prevSecretIds: [] });
+        pickQS[1]("");
         msgS[1]("");
       }
       function startEdit(set) {
@@ -3974,6 +3715,7 @@ var require_sets = __commonJS({
           secretIds: ids,
           prevSecretIds: ids.slice()
         });
+        pickQS[1]("");
         msgS[1]("");
       }
       function saveDraft() {
@@ -4269,6 +4011,19 @@ var require_sets = __commonJS({
               hint: "\u53EF\u8DF3\u8FC7\uFF1B\u4FDD\u5B58\u96C6\u5408\u65F6\u4E00\u5E76\u5EFA\u7ACB\u5173\u8054",
               optional: true,
               render: function(hh) {
+                var q = pickQS[0].trim().toLowerCase();
+                var rows = secretsS[0].filter(function(sec) {
+                  if (!q) return true;
+                  var kind = K.KIND_LABEL[sec.kind] || sec.kind || "";
+                  return (sec.name || "").toLowerCase().indexOf(q) >= 0 || kind.toLowerCase().indexOf(q) >= 0;
+                });
+                function toggleSecret(id) {
+                  var ids = (draftS[0].secretIds || []).slice();
+                  var at = ids.indexOf(id);
+                  if (at >= 0) ids.splice(at, 1);
+                  else ids.push(id);
+                  draftS[1](Object.assign({}, draftS[0], { secretIds: ids }));
+                }
                 return hh(
                   "div",
                   { className: "wbctl-form" },
@@ -4277,47 +4032,31 @@ var require_sets = __commonJS({
                     { className: "full" },
                     hh(
                       C.Field,
-                      {
-                        h: hh,
-                        label: "\u51ED\u636E",
-                        hint: "\u641C\u7D22\u540E\u52FE\u9009\u8981\u6302\u5230\u8FD9\u4E2A\u96C6\u5408\u4E0A\u7684\u51ED\u636E\uFF1B\u7A7A\u96C6\u5408\u4E5F\u80FD\u4FDD\u5B58\uFF0C\u7A0D\u540E\u518D\u6302"
-                      },
-                      hh(SearchPicker, {
-                        h: hh,
-                        React,
-                        mode: "multi",
-                        label: "\u9009\u62E9\u51ED\u636E",
-                        title: "\u4FDD\u9669\u7BB1\u91CC\u7684\u51ED\u636E",
-                        items: secretsS[0].map(function(sec) {
+                      { h: hh, label: "\u51ED\u636E", hint: "\u4E0A\u9762\u76F4\u63A5\u641C\u3001\u4E0B\u9762\u76F4\u63A5\u52FE\uFF1B\u7A7A\u96C6\u5408\u4E5F\u80FD\u4FDD\u5B58\uFF0C\u7A0D\u540E\u518D\u6302" },
+                      hh(FilterChecklist, {
+                        items: rows.map(function(sec) {
                           return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
                         }),
-                        selected: draftS[0].secretIds,
-                        onChange: function(ids) {
-                          draftS[1](Object.assign({}, draftS[0], { secretIds: ids }));
+                        selected: draftS[0].secretIds || [],
+                        onToggle: toggleSecret,
+                        query: pickQS[0],
+                        onQuery: function(v) {
+                          pickQS[1](v);
                         },
+                        title: "\u4FDD\u9669\u7BB1\u91CC\u7684\u51ED\u636E",
+                        total: secretsS[0].length,
+                        selectedText: "\u5DF2\u9009",
+                        clearText: "\u6E05\u7A7A",
+                        onClear: function() {
+                          if (busyS[0]) return;
+                          draftS[1](Object.assign({}, draftS[0], { secretIds: [] }));
+                        },
+                        searchPlaceholder: "\u641C\u7D22\u51ED\u636E\u540D\u6216\u7C7B\u578B",
+                        emptyText: "\u4FDD\u9669\u7BB1\u8FD8\u6CA1\u6709\u51ED\u636E\uFF0C\u5148\u53BB\u51ED\u636E\u9875\u65B0\u5EFA\u4E00\u6761",
+                        noMatchText: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E",
+                        loadingText: "\u8BFB\u53D6\u4E2D\u2026",
                         disabled: busyS[0],
-                        classes: { root: "wbv-picker", btn: "wbv-picker-btn", btnOn: "on", menu: "wbv-picker-menu" },
-                        texts: {
-                          all: "\u9009\u62E9\u51ED\u636E",
-                          selected: "\u5DF2\u9009",
-                          clear: "\u6E05\u7A7A",
-                          searchPlaceholder: "\u641C\u7D22\u51ED\u636E\u540D\u6216\u7C7B\u578B",
-                          empty: "\u4FDD\u9669\u7BB1\u8FD8\u6CA1\u6709\u51ED\u636E",
-                          noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E"
-                        },
-                        renderSelected: function(ctx) {
-                          return ctx.ids.length ? hh("span", { className: "wbv-chips" }, ctx.ids.map(function(id) {
-                            var sec = ctx.nameOf(id) || { name: id };
-                            return hh(
-                              "span",
-                              { className: "wbv-chip", key: id },
-                              hh("span", null, sec.name),
-                              hh("button", { type: "button", className: "wbv-btn ghost", onClick: function() {
-                                ctx.toggle(id);
-                              } }, "\xD7")
-                            );
-                          })) : null;
-                        }
+                        autoFocus: false
                       })
                     )
                   )
@@ -5004,7 +4743,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.17",
+    version: "0.7.18",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
