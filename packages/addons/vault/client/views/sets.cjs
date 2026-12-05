@@ -21,9 +21,13 @@ var GLYPHS = require("../ui/icons.cjs").ICONS;
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
 var Reveal = require("../ui/reveal.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
+var ListPager = require("../../../lib/list-pager.cjs");
 
 var Layers = GLYPHS["layers"];
 var Eye = GLYPHS["eye"];
+
+// 左侧集合列表每页条数：22 个集合时一屏能扫完，继续变多也只翻一两次。
+var SET_PAGE_SIZE = 10;
 
 module.exports = function SetsView(props) {
   var h = props.h;
@@ -37,6 +41,8 @@ module.exports = function SetsView(props) {
   var activeS = React.useState(null); // { set, loading }
   var detailS = React.useState({ setId: "", secrets: [], groups: [], error: "" });
   var qS = React.useState("");
+  // 左栏页码从 1 开始；渲染前用 clampPage 收敛（删除当前页最后一条不会留空白页）。
+  var pageS = React.useState(1);
   var msgS = React.useState("");
   var busyS = React.useState(false);
   var draftS = React.useState(null); // { id?, name, description, secretIds }
@@ -157,7 +163,10 @@ module.exports = function SetsView(props) {
         msgS[1]("集合已保存，但有凭据没能移出：" + C.errText(e));
       });
     }).then(function () {
-      busyS[1](false); draftS[1](null); load();
+      busyS[1](false); draftS[1](null);
+      // 新建的集合排在最前（按更新时间倒序），保存后回到第 1 页让它可见；编辑保页。
+      if (!d.id) pageS[1](1);
+      load();
     }).catch(function (e) {
       busyS[1](false);
       msgS[1](C.errText(e));
@@ -197,6 +206,9 @@ module.exports = function SetsView(props) {
     return (set.name || "").indexOf(q) >= 0
       || (set.description || "").indexOf(q) >= 0;
   });
+  // 页码收敛：搜索词变化、删除集合后都靠这里兜底，状态里不额外存「是否越界」。
+  var page = ListPager.clampPage(pageS[0], items.length, SET_PAGE_SIZE);
+  var pagedItems = ListPager.pageSlice(items, page, SET_PAGE_SIZE);
   var detail = detailS[0];
 
   if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
@@ -230,7 +242,7 @@ module.exports = function SetsView(props) {
         placeholder: "搜索集合名或描述",
         "aria-label": "搜索集合",
         value: qS[0],
-        onChange: function (e) { qS[1](e.target.value); },
+        onChange: function (e) { qS[1](e.target.value); pageS[1](1); },
       }),
       h("span", { className: "wbv-toolbar-tail" }),
       h("span", { className: "wbv-muted" }, listS[0].loading ? "读取中…" : items.length + " 个集合")),
@@ -247,7 +259,7 @@ module.exports = function SetsView(props) {
                 title: qS[0] ? "没有匹配的集合" : "还没有集合",
                 hint: qS[0] ? "换个关键词试试。" : "新建一个后，可以把凭据和分组都挂进来。",
               }, h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, "新建集合"))
-            : items.map(function (set) {
+            : pagedItems.map(function (set) {
                 var on = active && active.id === set.id;
                 return h("button", {
                   key: set.id,
@@ -262,7 +274,19 @@ module.exports = function SetsView(props) {
                   h("div", { className: "wbv-item-sub" },
                     (set.description || "—")
                       + " · " + (set.groupIds || []).length + " 个分组"));
-              })),
+              })
+              // 只有一页时不显示分页条：避免占地方又什么都点不了。
+              .concat(ListPager.pageCount(items.length, SET_PAGE_SIZE) > 1
+                ? [h(ListPager, {
+                    h: h,
+                    key: "__pager",
+                    page: page,
+                    pageSize: SET_PAGE_SIZE,
+                    total: items.length,
+                    label: "集合",
+                    onChange: function (next) { pageS[1](next); },
+                  })]
+                : [])),
 
       h(P.Card, { h: h },
         !active

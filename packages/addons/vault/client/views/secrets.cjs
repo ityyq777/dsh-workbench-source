@@ -14,6 +14,7 @@ var C = require("../ui/common.cjs");
 var P = require("../ui/page.cjs");
 var AskPassphrase = require("../ui/ask-passphrase.cjs");
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
+var Dialog = require("../ui/dialog.cjs").Dialog;
 var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var iconLabel = require("../../../lib/icon-label.cjs");
 var SecretField = require("../../../lib/secret-field.cjs");
@@ -27,6 +28,7 @@ var Eye = GLYPHS["eye"];
 var Pencil = GLYPHS["pencil"];
 var Trash = GLYPHS["trash-2"];
 var KeyIcon = GLYPHS["key-round"];
+var Folders = GLYPHS["folder"];
 
 var K = require("../ui/kinds.cjs");
 var KIND_LABEL = K.KIND_LABEL;
@@ -57,6 +59,8 @@ module.exports = function SecretsView(props) {
   var fillS = React.useState(false); // 编辑时正在回填当前明文
   var fillPendingS = React.useState(null); // { row, retried } 锁定后要回填的那一条
   var delS = React.useState(null); // { row } 删除确认弹层
+  // 所属集合弹窗：列表不再铺胶囊，改成操作列一枚按钮点开只读清单。
+  var setsOfS = React.useState(null); // { row }
   // 未解锁守卫：锁定期间不请求列表；在途请求用序号作废，返回时若已锁定/已重载就丢弃。
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
@@ -100,6 +104,7 @@ module.exports = function SecretsView(props) {
       reveal.close();
       unlockS[1](null);
       delS[1](null);
+      setsOfS[1](null);
       formS[1](emptyForm());
       editingS[1](false);
       showSecretS[1](false);
@@ -253,14 +258,48 @@ module.exports = function SecretsView(props) {
     });
   }
 
+  /** 所属集合弹窗：只读展示，不在这里增删（归属修改统一走集合页）。 */
+  function openSets(row) {
+    msgS[1]("");
+    setsOfS[1]({ row: row });
+  }
+
+  function renderSetsDialog() {
+    var d = setsOfS[0];
+    if (!d) return null;
+    var items = (d.row.setIds || []).map(function (id) {
+      return { id: id, name: (setIndex[id] && setIndex[id].name) || id, count: setIndex[id] ? setIndex[id].count : 0 };
+    }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "zh-Hans-CN"); });
+    return h(Dialog, {
+      h: h,
+      React: React,
+      title: "所属集合",
+      titleId: "wbv-sets-of-title",
+      onClose: function () { setsOfS[1](null); },
+      closeLabel: "关闭",
+    },
+      h("p", { className: "wbv-modal-sub" }, "「" + d.row.name + "」共 " + items.length + " 个集合；集合归属在「集合」页修改。"),
+      items.length
+        ? h("div", { className: "wbv-chips wbv-sets-of" },
+            items.map(function (item) {
+              return h("span", { key: item.id, className: "wbv-chip", title: item.name + " · " + item.count + " 条" },
+                h("span", null, item.name),
+                h("span", { className: "wbv-muted" }, item.count + " 条"));
+            }))
+        : h(C.Empty, { h: h, text: "未加入任何集合" }),
+      h("div", { className: "wbv-modal-foot" },
+        h(C.Btn, { h: h, onClick: function () { setsOfS[1](null); } }, "关闭")));
+  }
+
   function revealRow(row) {
     // 0.7.0 起只有主口令一种解锁因子：已解锁即可直接查看明文，不再二次验证。
     msgS[1]("");
     reveal.show(row);
   }
 
+  // 集合索引：弹窗按名称排序列出集合名与条数（条数来自 setList 的 secretCount）。
   var setIndex = {};
-  setsS[0].forEach(function (s) { setIndex[s.id] = s.name; });
+  setsS[0].forEach(function (s) { setIndex[s.id] = { name: s.name, count: Number(s.secretCount || 0) }; });
 
   if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
   if (guard.locked) return h(Lock.Panel, { h: h, C: C, lang: lang, error: guard.error });
@@ -276,7 +315,6 @@ module.exports = function SecretsView(props) {
   var columns = [
     { key: "name", label: "名称" },
     { key: "kind", label: "类型", className: "wbv-c-kind" },
-    { key: "sets", label: "所属集合", className: "wbv-c-sets" },
     { key: "note", label: "备注" },
     { key: "used", label: "最近使用", className: "wbv-c-used" },
     { key: "ops", label: "操作", align: "right" },
@@ -285,18 +323,23 @@ module.exports = function SecretsView(props) {
   function renderRow(row) {
     var meta = {};
     try { meta = JSON.parse(row.meta || "{}"); } catch (e) { meta = {}; }
-    var chips = (row.setIds || []).map(function (id) {
-      return h("span", { key: id, className: "wbv-chip" }, h("span", null, setIndex[id] || id));
-    });
+    var sets = row.setIds || [];
     return h("tr", { key: row.id },
       h("td", null, h("div", { className: "wbv-cell-main" }, row.name), h("div", { className: "wbv-cell-sub" }, row.id)),
       h("td", { className: "wbv-c-kind", title: K.kindsText(K.kindsOf(row)) }, K.kindPills(h, K.kindsOf(row))),
-      h("td", { className: "wbv-c-sets" }, chips.length ? h("div", { className: "wbv-chips" }, chips) : h("span", { className: "wbv-muted" }, "未加入集合")),
       h("td", null, noteOf(meta) || "—"),
       h("td", { className: "wbv-c-used" }, C.fmtTime(row.lastUsedAt, lang)),
       h("td", null, h("div", { className: "wbv-actions" },
         h(C.Btn, { h: h, kind: "ghost", onClick: function () { revealRow(row); } }, iconLabel(h, Eye, "查看")),
         h(C.Btn, { h: h, kind: "ghost", onClick: function () { startEdit(row); } }, iconLabel(h, Pencil, "编辑")),
+        // 集合信息改到操作列：一条凭据可能挂十几个集合，铺在列表里会把行高撑成好几行。
+        h(C.Btn, {
+          h: h,
+          kind: "ghost",
+          title: "查看所属集合",
+          "aria-label": "查看所属集合",
+          onClick: function () { openSets(row); },
+        }, iconLabel(h, Folders, "所属集合")),
         h(C.Btn, { h: h, kind: "ghost wbv-delete", onClick: function () { remove(row); } }, iconLabel(h, Trash, "删除")))));
   }
 
@@ -471,6 +514,8 @@ module.exports = function SecretsView(props) {
       },
       onConfirm: confirmUnlock,
     }) : null,
+
+    renderSetsDialog(),
 
     delS[0] ? h(ConfirmDialog, {
       h: h,

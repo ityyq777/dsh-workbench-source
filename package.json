@@ -66,6 +66,7 @@
     "test:checklist": "node --test packages/addons/lib/filter-checklist.test.cjs",
     "test:steps": "node --test packages/addons/lib/steps.test.cjs",
     "test:picker": "node --test scripts/test-search-picker.mjs",
+    "test:pager": "node --test scripts/test-list-pager.mjs",
     "test:number-field": "node --test packages/addons/lib/number-field.test.cjs",
     "test:config": "node scripts/test-config.mjs",
     "test:host-config": "node scripts/test-host-config.mjs",

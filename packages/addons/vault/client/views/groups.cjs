@@ -27,7 +27,9 @@ module.exports = function GroupsView(props) {
   var listS = React.useState({ loading: true, rows: [], error: "" });
   var msgS = React.useState("");
   var busyS = React.useState(false);
-  var createS = React.useState(null); // { name, description, setIds, error, busy }
+  // 分组表单：新建与编辑共用同一份（mode: create|edit）。挂载集合只在表单里改，
+  // 右栏详情保持只读预览——用户在详情里点一下 checkbox 就直接落库，是之前最容易误触的路径。
+  var formS = React.useState(null); // { mode, id, name, description, setIds, error, busy }
   // 右侧详情：当前选中的分组 + 组内每个集合的凭据；切组即重建，避免串数据。
   var activeS = React.useState(null);
   var detailS = React.useState({ id: null, rows: [], loading: false, error: "" });
@@ -81,7 +83,7 @@ module.exports = function GroupsView(props) {
       setsS[1]([]);
       activeS[1](null);
       detailS[1]({ id: null, rows: [], loading: false, error: "" });
-      createS[1](null);
+      formS[1](null);
       delS[1](null);
       subjectsS[1](null);
       clearRevealed();
@@ -93,24 +95,35 @@ module.exports = function GroupsView(props) {
   }, [guard.ready, guard.locked]);
 
   function openCreate() {
-    createS[1]({ name: "", description: "", setIds: [], error: "", busy: false });
+    formS[1]({ mode: "create", id: "", name: "", description: "", setIds: [], error: "", busy: false });
   }
-  function closeCreate() {
-    if (createS[0] && createS[0].busy) return;
-    createS[1](null);
+  function openEdit(row) {
+    formS[1]({
+      mode: "edit",
+      id: row.id,
+      name: row.name || "",
+      description: row.description || "",
+      setIds: setsOfGroup(row).map(function (set) { return set.id; }),
+      error: "",
+      busy: false,
+    });
   }
-  function patchCreate(patch) {
-    createS[1](function (old) { return old ? Object.assign({}, old, patch) : old; });
+  function closeForm() {
+    if (formS[0] && formS[0].busy) return;
+    formS[1](null);
   }
-  function toggleCreateSet(id) {
-    var cur = (createS[0] && createS[0].setIds) || [];
+  function patchForm(patch) {
+    formS[1](function (old) { return old ? Object.assign({}, old, patch) : old; });
+  }
+  function toggleFormSet(id) {
+    var cur = (formS[0] && formS[0].setIds) || [];
     var next = cur.indexOf(id) >= 0 ? cur.filter(function (x) { return x !== id; }) : cur.concat([id]);
-    patchCreate({ setIds: next });
+    patchForm({ setIds: next });
   }
 
   // 建组弹窗的集合清单：200ms 防抖走后端模糊搜索；接口不分页，本地每页 20 条切片。
   var PICK_PAGE = 20;
-  var pickOpen = Boolean(createS[0]);
+  var pickOpen = Boolean(formS[0]);
   var pickQ = pickS[0].q;
   React.useEffect(function () {
     if (!pickOpen) return undefined;
@@ -136,31 +149,70 @@ module.exports = function GroupsView(props) {
     });
   }
   function pickClear() {
-    patchCreate({ setIds: [] });
+    patchForm({ setIds: [] });
     pickS[1](function (old) { return Object.assign({}, old, { q: "", page: 1 }); });
   }
 
-  // 建组 + 挂集合：groupCreate 拿 id 后逐个 groupAttachSet（幂等）；部分失败只提示，不回滚分组。
-  function create() {
-    var c = createS[0];
-    if (!c) return;
-    if (!c.name.trim()) return patchCreate({ error: "分组名称不能为空" });
-    patchCreate({ busy: true, error: "" });
-    C.call(api, "vault.groupCreate", { name: c.name.trim(), description: c.description.trim() }).then(function (r) {
-      var groupId = r && r.id;
-      var picks = c.setIds || [];
-      return Promise.all(picks.map(function (setId) {
-        return C.call(api, "vault.groupAttachSet", { groupId: groupId, setId: setId }).then(
-          function () { return true; },
-          function () { return false; },
-        );
-      })).then(function (results) {
-        var failed = results.filter(function (ok) { return !ok; }).length;
-        createS[1](null);
-        msgS[1](failed ? "分组已创建，" + failed + " 个集合挂载失败，可在右侧勾选补挂" : "");
-        load();
-      });
-    }).catch(function (e) { patchCreate({ busy: false, error: C.errText(e) }); });
+  // 挂/摘一批集合：逐条发（接口幂等），返回失败条数；部分失败只提示，不回滚分组。
+  function syncSets(groupId, setIds) {
+    return Promise.all(setIds.map(function (setId) {
+      return C.call(api, "vault.groupAttachSet", { groupId: groupId, setId: setId }).then(
+        function () { return 0; },
+        function () { return 1; },
+      );
+    })).then(function (results) {
+      return results.reduce(function (sum, n) { return sum + n; }, 0);
+    });
+  }
+  function unsyncSets(groupId, setIds) {
+    return Promise.all(setIds.map(function (setId) {
+      return C.call(api, "vault.groupDetachSet", { groupId: groupId, setId: setId }).then(
+        function () { return 0; },
+        function () { return 1; },
+      );
+    })).then(function (results) {
+      return results.reduce(function (sum, n) { return sum + n; }, 0);
+    });
+  }
+
+  function submitForm() {
+    var f = formS[0];
+    if (!f) return;
+    if (!f.name.trim()) return patchForm({ error: "分组名称不能为空" });
+    var name = f.name.trim();
+    var description = f.description.trim();
+    patchForm({ busy: true, error: "" });
+
+    if (f.mode === "create") {
+      C.call(api, "vault.groupCreate", { name: name, description: description }).then(function (r) {
+        return syncSets(r && r.id, f.setIds || []).then(function (failed) {
+          formS[1](null);
+          msgS[1](failed ? "分组已创建，" + failed + " 个集合挂载失败，可再次编辑补挂" : "");
+          load();
+        });
+      }).catch(function (e) { patchForm({ busy: false, error: C.errText(e) }); });
+      return;
+    }
+
+    // 编辑：名称/描述没改就不发 groupUpdate；集合只对差异逐条挂/摘（幂等，重复提交安全）。
+    var group = listS[0].rows.filter(function (g) { return g.id === f.id; })[0];
+    if (!group) return patchForm({ busy: false, error: "这个分组已不存在，请刷新后再试" });
+    var attached = setsOfGroup(group).map(function (set) { return set.id; });
+    var toAdd = (f.setIds || []).filter(function (id) { return attached.indexOf(id) < 0; });
+    var toRemove = attached.filter(function (id) { return (f.setIds || []).indexOf(id) < 0; });
+    var renamed = name !== String(group.name || "");
+    var redescribed = description !== String(group.description || "");
+    var update = renamed || redescribed
+      ? C.call(api, "vault.groupUpdate", { id: f.id, name: name, description: description })
+      : Promise.resolve(null);
+    update.then(function () {
+      return Promise.all([syncSets(f.id, toAdd), unsyncSets(f.id, toRemove)]);
+    }).then(function (counts) {
+      var failed = (counts[0] || 0) + (counts[1] || 0);
+      formS[1](null);
+      msgS[1](failed ? "分组已保存，" + failed + " 个集合调整失败，可再次编辑补做" : "");
+      load();
+    }).catch(function (e) { patchForm({ busy: false, error: C.errText(e) }); });
   }
 
   // 桌面端 webview 不支持 window.prompt，删除分组用应用内确认弹层（可选接收分组）。
@@ -189,29 +241,6 @@ module.exports = function GroupsView(props) {
 
   function setsOfGroup(row) {
     return setsS[0].filter(function (set) { return (set.groupIds || []).indexOf(row.id) >= 0; });
-  }
-
-  function toggleSet(row, set) {
-    var linked = (set.groupIds || []).indexOf(row.id) >= 0;
-    busyS[1](true); msgS[1]("");
-    var call = linked
-      ? C.call(api, "vault.groupDetachSet", { groupId: row.id, setId: set.id })
-      : C.call(api, "vault.groupAttachSet", { groupId: row.id, setId: set.id });
-    call.then(function () {
-      busyS[1](false);
-      clearRevealed();
-      setsS[1](function (old) {
-        return old.map(function (item) {
-          if (item.id !== set.id) return item;
-          var ids = (item.groupIds || []).slice();
-          var i = ids.indexOf(row.id);
-          if (linked && i >= 0) ids.splice(i, 1);
-          if (!linked && i < 0) ids.push(row.id);
-          return Object.assign({}, item, { groupIds: ids });
-        });
-      });
-      load();
-    }).catch(function (e) { busyS[1](false); msgS[1](C.errText(e)); });
   }
 
   // 右侧详情：选中分组后按组内集合逐个取凭据（setGet 已带类型与关联备注）。
@@ -315,7 +344,7 @@ module.exports = function GroupsView(props) {
   function renderGroupSets() {
     if (activeSets.length === 0) {
       return h("div", { className: "wbv-muted", style: { marginTop: "10px" } },
-        "这个分组还没挂集合。勾选上方集合，组里就会带上它们的凭据。");
+        "这个分组还没挂集合。点右上角「编辑」把集合挂进来，组里就会带上它们的凭据。");
     }
     return h(React.Fragment, null, activeSets.map(function (set, i) {
       var hit = detailS[0].id === active.id
@@ -392,64 +421,66 @@ module.exports = function GroupsView(props) {
               h("div", { className: "wbv-card-head" },
                 h("h3", { className: "wbv-card-title" }, active.name),
                 h("div", { className: "wbv-card-actions" },
+                  h(C.Btn, {
+                    h: h,
+                    onClick: function () { openEdit(active); },
+                  }, iconLabel(h, GLYPHS["pencil"], "编辑")),
                   h(C.Btn, { h: h, onClick: function () { showSubjects(active); } }, "关联对象"),
                   h(C.Btn, { h: h, kind: "danger", onClick: function () { remove(active); } }, "删除分组"))),
               h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "未填写描述"),
 
               h("div", { className: "wbv-label" }, "挂载集合"),
-              h("div", { className: "wbv-chips" },
-                setsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "还没有集合。") :
-                  setsS[0].map(function (set) {
-                    var on = (set.groupIds || []).indexOf(active.id) >= 0;
-                    return h("label", { key: set.id, className: "wbv-chip", style: { cursor: "pointer" } },
-                      h("input", {
-                        type: "checkbox",
-                        checked: on,
-                        disabled: busyS[0],
-                        onChange: function () { toggleSet(active, set); },
-                      }),
-                      h("span", null, set.name));
-                  })),
+              // 只读预览：改挂载统一走「编辑」，避免在详情里误点一下就改库。
+              activeSets.length === 0
+                ? h("div", { className: "wbv-muted" }, "未挂载集合")
+                : h("div", { className: "wbv-chips" }, activeSets
+                    .slice()
+                    .sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "zh-Hans-CN"); })
+                    .map(function (set) {
+                      return h("span", { key: set.id, className: "wbv-chip" },
+                        h("span", null, set.name),
+                        h("span", { className: "wbv-muted" }, " · " + (set.secretCount || 0) + " 条"));
+                    })),
 
               renderGroupSets()))),
 
-    createS[0] ? h(Dialog, {
+    formS[0] ? h(Dialog, {
       h: h,
       React: React,
-      title: "新建分组",
-      titleId: "wbv-group-create-title",
-      busy: createS[0].busy,
-      onClose: closeCreate,
-      closeOnEscape: !createS[0].busy,
-      closeOnMask: !createS[0].busy,
+      title: formS[0].mode === "edit" ? "编辑分组" : "新建分组",
+      titleId: "wbv-group-form-title",
+      busy: formS[0].busy,
+      onClose: closeForm,
+      closeOnEscape: !formS[0].busy,
+      closeOnMask: !formS[0].busy,
       autoFocus: false,
     },
       h("div", { className: "wbv-modal-body" },
         h(C.Field, { h: h, label: "分组名称" },
           h(P.Input, {
             h: h,
-            value: createS[0].name,
+            value: formS[0].name,
             placeholder: "如 少数派 / 工作邮箱",
-            disabled: createS[0].busy,
+            disabled: formS[0].busy,
             autoFocus: true,
-            onChange: function (e) { patchCreate({ name: e.target.value }); },
+            onChange: function (e) { patchForm({ name: e.target.value }); },
           })),
         h(C.Field, { h: h, label: "描述" },
           h(P.Input, {
             h: h,
-            value: createS[0].description,
+            value: formS[0].description,
             placeholder: "可选",
-            disabled: createS[0].busy,
-            onChange: function (e) { patchCreate({ description: e.target.value }); },
+            disabled: formS[0].busy,
+            onChange: function (e) { patchForm({ description: e.target.value }); },
           })),
         h(C.Field, { h: h, label: "集合（可多选）", hint: "勾选的集合会一并挂到这个分组" },
           h(FilterChecklist, {
             items: pickS[0].rows.slice(0, pickS[0].page * PICK_PAGE).map(function (set) {
               return { id: set.id, name: set.name, meta: (set.secretCount || 0) + " 条" };
             }),
-            selected: createS[0].setIds || [],
-            onToggle: toggleCreateSet,
+            selected: formS[0].setIds || [],
+            onToggle: toggleFormSet,
             query: pickS[0].q,
             onQuery: pickQuery,
             title: "全部集合",
@@ -465,14 +496,17 @@ module.exports = function GroupsView(props) {
             noMatchText: "没有匹配的集合",
             noMoreText: pickS[0].rows.length > PICK_PAGE ? "没有更多" : "",
             loadingText: "加载中…",
-            disabled: createS[0].busy,
+            disabled: formS[0].busy,
             autoFocus: false,
           })),
-        h(C.Notice, { h: h, kind: "error", text: createS[0].error })),
+        h(C.Notice, { h: h, kind: "error", text: formS[0].error })),
       h("div", { className: "wbv-modal-foot" },
         h("span", { className: "wbv-grow" }),
-        h(C.Btn, { h: h, disabled: createS[0].busy, onClick: closeCreate }, "取消"),
-        h(C.Btn, { h: h, kind: "primary", disabled: createS[0].busy, onClick: create }, createS[0].busy ? "创建中…" : "创建"))) : null,
+        h(C.Btn, { h: h, disabled: formS[0].busy, onClick: closeForm }, "取消"),
+        h(C.Btn, { h: h, kind: "primary", disabled: formS[0].busy, onClick: submitForm },
+          formS[0].busy
+            ? (formS[0].mode === "edit" ? "保存中…" : "创建中…")
+            : (formS[0].mode === "edit" ? "保存" : "创建")))) : null,
 
     delS[0] ? h(ConfirmDialog, {
       h: h,

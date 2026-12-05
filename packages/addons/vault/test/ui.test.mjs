@@ -136,10 +136,20 @@ test("凭据弹窗不再兼任集合归属：两步、无勾选、保存不碰�
   assert.match(src, /label: "明文与备注"/);
   const steps = src.match(/key: "(?:basic|secret|meta)"/g) || [];
   assert.equal(steps.length, 2, "凭据弹窗只剩两步");
-  // 只读展示保留：列表列与行内 chips 仍要显示所属集合
-  assert.match(src, /label: "所属集合"/);
+  // 所属集合仍可查看，但不再占列表列：改成操作列按钮 + 只读弹窗（2026-12-06 用户反馈行高被撑爆）。
+  assert.match(src, /"aria-label": "查看所属集合"/);
   assert.match(src, /row\.setIds/);
   assert.match(src, /setIndex\[id\]/);
+});
+
+test("集合页：左栏按每页 10 条分页，搜索回第 1 页，删除后页码收敛", () => {
+  const src = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
+  assert.match(src, /var SET_PAGE_SIZE = 10;/, "每页 10 条");
+  assert.match(src, /ListPager\.clampPage\(pageS\[0\], items\.length, SET_PAGE_SIZE\)/, "渲染前收敛页码");
+  assert.match(src, /pagedItems = ListPager\.pageSlice\(items, page, SET_PAGE_SIZE\)/, "只渲染当前页切片");
+  assert.match(src, /qS\[1\]\(e\.target\.value\); pageS\[1\]\(1\);/, "搜索变化回第 1 页");
+  assert.match(src, /pageCount\(items\.length, SET_PAGE_SIZE\) > 1/, "只有一页时不显示分页条");
+  assert.doesNotMatch(src, /items\.map\(function \(set\)/, "不再全量渲染左栏");
 });
 
 test("分组页：建组走弹窗，顶部不再有内联建组表单", () => {
@@ -177,9 +187,32 @@ test("分组页：创建时先 groupCreate 再逐个 groupAttachSet，Esc 可关
   // Esc 不再由视图自写 window 监听，改由共享 overlay 的 closeOnEscape 收口
   assert.doesNotMatch(src, /e\.key === "Escape"/);
   assert.doesNotMatch(src, /window\.addEventListener\("keydown"/);
-  assert.match(src, /closeOnEscape: !createS\[0\]\.busy/);
-  assert.match(src, /if \(createS\[0\] && createS\[0\]\.busy\) return;/);
+  assert.match(src, /closeOnEscape: !formS\[0\]\.busy/);
+  assert.match(src, /if \(formS\[0\] && formS\[0\]\.busy\) return;/);
   assert.match(src, /个集合挂载失败/);
+});
+
+test("分组页：详情只读预览集合，改挂载走「编辑」面板且只对差异发请求", () => {
+  const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8");
+  // 右栏不再直写库：checkbox 与 toggleSet 整段删掉，挂载集合按名称排序只读渲染
+  assert.doesNotMatch(src, /toggleSet/, "详情里不再有直写库的勾选");
+  assert.doesNotMatch(src, /type: "checkbox"[\s\S]{0,200}vault\.groupAttachSet/);
+  assert.match(src, /未挂载集合/);
+  assert.match(src, /String\(a\.name\)\.localeCompare\(String\(b\.name\), "zh-Hans-CN"\)/);
+  // 卡片头「编辑」在「关联对象」之前，回填名称/描述/已挂集合
+  const editIdx = src.indexOf('iconLabel(h, GLYPHS["pencil"], "编辑")');
+  const subjectsIdx = src.indexOf('onClick: function () { showSubjects(active); }');
+  assert.ok(editIdx > 0 && subjectsIdx > editIdx, "「编辑」按钮要在「关联对象」之前");
+  assert.match(src, /setIds: setsOfGroup\(row\)\.map\(function \(set\) \{ return set\.id; \}\)/);
+  // 编辑提交：名称/描述都没改不发 groupUpdate，集合只发差异
+  assert.match(src, /var update = renamed \|\| redescribed/);
+  assert.match(src, /filter\(function \(id\) \{ return attached\.indexOf\(id\) < 0; \}\)/);
+  assert.match(src, /filter\(function \(id\) \{ return \(f\.setIds \|\| \[\]\)\.indexOf\(id\) < 0; \}\)/);
+  assert.match(src, /vault\.groupUpdate/);
+  // 新建与编辑共用同一份表单，不复制第二套字段
+  const formTitles = src.match(/title: formS\[0\]\.mode === "edit"/g) || [];
+  assert.equal(formTitles.length, 1, "只有一个表单弹窗");
+  assert.equal((src.match(/label: "分组名称"/g) || []).length, 1, "名称字段只写一份");
 });
 
 test("集合页：不再选集合类型/填账号；凭据弹窗的类型多选保留在凭据页", () => {
@@ -761,4 +794,26 @@ test("分组页：左右分栏，右栏按集合列出凭据并带行内看明�
   assert.match(src, /vault\.subjectsOf/, "关联对象查询要保留");
   assert.match(src, /关联对象/, "分组详情里要有查看关联对象的入口");
   assert.doesNotMatch(src, /window\.prompt\(/, "桌面端 webview 不支持 window.prompt，不要调用它");
+});
+
+test("凭据库：所属集合从列表列改成操作按钮 + 只读弹窗", () => {
+  const src = fs.readFileSync(new URL("../client/views/secrets.cjs", import.meta.url), "utf8");
+
+  // 列表不再有「所属集合」列，也不再渲染集合胶囊。
+  assert.doesNotMatch(src, /label: "所属集合"/, "所属集合不能再占一列");
+  assert.doesNotMatch(src, /className: "wbv-c-sets"/, "所属集合单元格要整列删掉");
+  assert.doesNotMatch(src, /chips\.length \?/, "原来的胶囊渲染分支要删干净");
+
+  // 操作列新增集合按钮，带无障碍名称；点开只读弹窗。
+  assert.match(src, /"aria-label": "查看所属集合"/, "集合按钮要有明确的读屏名称");
+  assert.match(src, /iconLabel\(h, Folders, "所属集合"\)/, "按钮文案是「所属集合」");
+  assert.match(src, /var Dialog = require\("\.\.\/ui\/dialog\.cjs"\)\.Dialog/, "弹窗外壳复用共享 Dialog");
+  assert.match(src, /function renderSetsDialog\(\)/, "弹窗内容单独渲染");
+  assert.match(src, /localeCompare\(String\(b\.name\), "zh-Hans-CN"\)/, "集合名按中文名称排序");
+  assert.match(src, /未加入任何集合/, "没有集合时要有空态");
+  assert.match(src, /secretCount/, "弹窗里要带每个集合的条数");
+
+  // 窄屏样式不再隐藏一个不存在的列。
+  const styles = fs.readFileSync(new URL("../client/ui/styles.cjs", import.meta.url), "utf8");
+  assert.doesNotMatch(styles, /\.wbv-c-sets/, "窄屏规则里不该再残留 .wbv-c-sets");
 });
