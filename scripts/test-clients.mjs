@@ -84,13 +84,39 @@ try {
   function entryOf(label) {
     return [...nodes(renderPage())].find(n => n.type === "button" && [...nodes(n)].some(c => c.props?.children === label));
   }
+  // 合并页按组件挂载（DataPagesView）：浅渲染只展开到组件元素，不进入组件内部，
+  // 这里按真实 props 调一次；并用独立的状态槽，避免与首页 WorkbenchPage 的 useState 索引串号。
+  const dataStates = [];
+  function mountData() {
+    const page = [...nodes(renderPage())];
+    const body = page[0];
+    if (!body || typeof body.type !== "function") throw new Error("merged data page must be mounted as a component");
+    const savedUseState = react.useState;
+    let cursor2 = 0;
+    react.useState = initial => {
+      const i = cursor2++;
+      if (!(i in dataStates)) dataStates[i] = typeof initial === "function" ? initial() : initial;
+      return [dataStates[i], value => { dataStates[i] = typeof value === "function" ? value(dataStates[i]) : value; }];
+    };
+    try {
+      return [...nodes(body.type(body.props))];
+    } finally {
+      react.useState = savedUseState;
+    }
+  }
+  function dataPageNodes() {
+    const list = mountData();
+    if (!list.some(n => n.type === "h2" && n.props.children === "tab_data")) throw new Error("missing heading: tab_data");
+    return list;
+  }
   // 「数据」与「数据备份」合并为一页两页签：首页不再有独立备份入口，默认落在「浏览」页签。
   if (entryOf("tab_backup")) throw new Error("home still has a separate backup entry");
   const dataEntry = entryOf("tab_data");
   if (!dataEntry) throw new Error("missing home entry: tab_data");
+  // 每次从别的路由重新进入数据页，都相当于组件重新挂载：清掉上一次留下的页签状态。
+  dataStates.length = 0;
   dataEntry.props.onClick();
-  let dataNodes = [...nodes(renderPage())];
-  if (!dataNodes.some(n => n.type === "h2" && n.props.children === "tab_data")) throw new Error("missing heading: tab_data");
+  let dataNodes = dataPageNodes();
   const dataTabs = () => dataNodes.filter(n => n.type === "button" && n.props?.role === "tab");
   let tabs = dataTabs();
   if (tabs.length !== 2) throw new Error("data page tabs = " + tabs.length);
@@ -100,7 +126,7 @@ try {
   if (!dataNodes.some(n => n.props?.className === "wb-data-pane" && !n.props.hidden)) throw new Error("browse panel missing");
   if (dataNodes.some(n => n.props?.className === "wb-data-pane" && n.props.hidden === false && n.props.id === "wb-data-panel-backup")) throw new Error("backup panel mounted before its tab is opened");
   tabs[1].props.onClick();
-  dataNodes = [...nodes(renderPage())];
+  dataNodes = dataPageNodes();
   tabs = dataTabs();
   if (tabs[1].props["aria-selected"] !== true) throw new Error("backup tab not selected after click");
   const panelOf = id => dataNodes.find(n => n.props?.id === id);
@@ -110,7 +136,7 @@ try {
   const tablist = dataNodes.find(n => n.props?.role === "tablist" && n.props?.className === "wb-page-tabs");
   if (!tablist) throw new Error("data page tablist missing");
   tablist.props.onKeyDown({ key: "ArrowLeft", preventDefault() {} });
-  dataNodes = [...nodes(renderPage())];
+  dataNodes = dataPageNodes();
   if (dataTabs()[0].props["aria-selected"] !== true) throw new Error("ArrowLeft did not switch back to browse");
   dataNodes.find(n => n.props?.className === "wb-back").props.onClick();
   if (![...nodes(renderPage())].some(n => n.props?.className === "wb-hero")) throw new Error("return home failed from data page");
@@ -134,9 +160,9 @@ try {
   if (!risk) throw new Error("plugin page missing upgrade risk tip");
   const backupLink = [...nodes(risk)].find(n => n.type === "button" && n.props?.["data-addons-backup-link"] === "1");
   if (!backupLink) throw new Error("upgrade risk tip missing backup link");
+  dataStates.length = 0;
   backupLink.props.onClick();
-  const backupPage = [...nodes(renderPage())];
-  if (!backupPage.some(n => n.type === "h2" && n.props.children === "tab_data")) throw new Error("backup link did not open the data page");
+  const backupPage = dataPageNodes();
   const backupTabs = backupPage.filter(n => n.type === "button" && n.props?.role === "tab");
   if (backupTabs.length !== 2 || backupTabs[1].props["aria-selected"] !== true) throw new Error("backup link did not select the backup tab");
   backupPage.find(n => n.props?.className === "wb-back").props.onClick();

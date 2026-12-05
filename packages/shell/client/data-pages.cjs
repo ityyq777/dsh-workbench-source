@@ -106,4 +106,15 @@ function dataPages(deps) {
   });
 }
 
-module.exports = { dataPages: dataPages, TABS: TABS };
+/**
+ * 组件壳：路由分支必须写成 jsx.jsx(DataPagesView, deps) 按组件挂载。
+ *
+ * 不能直接调用 dataPages(deps)：工厂内部有 useState，直接调用会让这些 hook 记账到
+ * WorkbenchPage 上，首页（hook 少）切到数据页（hook 多）时 hook 数量变化，抛 React #310。
+ * 与 host-pages.cjs 的 ConfigView 同一处理方式，是本页 hooks 与路由分支之间的唯一入口。
+ */
+function DataPagesView(props) {
+  return dataPages(props);
+}
+
+module.exports = { dataPages: dataPages, DataPagesView: DataPagesView, TABS: TABS };

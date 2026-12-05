@@ -8298,7 +8298,10 @@ var require_data_pages = __commonJS({
         })]
       });
     }
-    module2.exports = { dataPages, TABS };
+    function DataPagesView(props) {
+      return dataPages(props);
+    }
+    module2.exports = { dataPages, DataPagesView, TABS };
   }
 });
 
@@ -16277,7 +16280,7 @@ function WorkbenchPage(props) {
   if (route === "roles") return h(require_catalog(), { api, lang, head: pageHead });
   if (route === "actions") return SystemPages.actionsPage({ jsx, t, lang, api, head: pageHead });
   if (route === "data" || route === "backup") {
-    return DataPages.dataPages({
+    return jsx.jsx(DataPages.DataPagesView, {
       jsx,
       React: react,
       api,

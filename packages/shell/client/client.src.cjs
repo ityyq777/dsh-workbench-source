@@ -476,8 +476,10 @@ function WorkbenchPage(props) {
   if (route === "actions") return SystemPages.actionsPage({ jsx: jsx, t: t, lang: lang, api: api, head: pageHead });
   // 「数据」与「数据备份」已合并为同一个入口的两个页签；route==="backup" 保留为兼容入口
   // （旧书签、插件页的「先备份」），落到同一页并默认选中备份页签。
+  // 必须按组件挂载（DataPagesView）：合并页工厂内部有 useState，直接调用会把 hook
+  // 挂到 WorkbenchPage 上，切路由时 hook 数量变化抛 React #310（整页白屏）。
   if (route === "data" || route === "backup") {
-    return DataPages.dataPages({
+    return jsx.jsx(DataPages.DataPagesView, {
       jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead, addons: addons,
       initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
     });
