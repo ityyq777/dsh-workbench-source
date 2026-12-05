@@ -290,14 +290,39 @@ function Inbox(props) {
     state = bodyState[0],
     data = state.data || {};
   var result = server[0] || list;
-  var items = (result.data && result.data.items) || [],
+  // 批量移入废纸篓时先把整批行摘掉（乐观更新），失败的单封再放回来；行数据本身由 refresh 校正。
+  var hiddenPair = React.useState({}), hidden = hiddenPair[0], setHidden = hiddenPair[1];
+  var rawItems = (result.data && result.data.items) || [],
+    items = rawItems.filter(function (m) { return !hidden[m.id]; }),
     canSync = !!accountId[0];
+  (React.useLayoutEffect || React.useEffect)(function () {
+    var ids = new Set(((result.data && result.data.items) || []).map(function (m) { return m.id; }));
+    setHidden(function (prev) {
+      var changed = false, next = {};
+      Object.keys(prev).forEach(function (id) { if (ids.has(id)) next[id] = true; else changed = true; });
+      return changed ? next : prev;
+    });
+  }, [result.data]);
   var bulkScope = require("./bulk.cjs").createBulkScope({ call: function (a, x) { return C.call(api, a, x); },
     accountId: accountId[0], folder: folder[0], unified: !accountId[0] && unified[0], q: q[0], unread: unseen[0], serverActive: !!server[0] });
   var bulk = require("./bulk.cjs").useBulk({ React, h, api, accounts: accs, items,
     scope: bulkScope.scope, filterArgs: bulkScope.filterArgs, fetchAll: bulkScope.fetchAll,
     canSelectAll: bulkScope.canSelectAll, selectAllReason: bulkScope.selectAllReason,
     blocked: !!(busy[0] || result.loading || result.error || current),
+    onHide: function (ids) {
+      setHidden(function (prev) {
+        var next = Object.assign({}, prev);
+        ids.forEach(function (id) { next[id] = true; });
+        return next;
+      });
+    },
+    onRestore: function (id) {
+      setHidden(function (prev) {
+        var next = Object.assign({}, prev);
+        delete next[id];
+        return next;
+      });
+    },
     refresh: (kind, ids) => {
       list.refresh();
       if (server[0]?.data) server[1](require("./bulk.cjs").updateSearch(server[0], kind, ids, unseen[0]));

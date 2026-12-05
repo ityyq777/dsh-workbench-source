@@ -1,5 +1,5 @@
 import { newId, now } from "../db/db.js";
-import { imapRecent, imapSeen, imapMove, imapSearchHeaders } from "../infra/imap.js";
+import { imapRecent, imapSeen, imapMove, imapMoveMany, imapSearchHeaders } from "../infra/imap.js";
 import { visibleMessage } from "../db/visibility.js";
 
 export function createSync({ db, account, password, message }) {
@@ -190,6 +190,24 @@ export function createSync({ db, account, password, message }) {
     }
     return { updated };
   }
+  /** 把本地行按远端结果改到目标文件夹；目标 UID 撞车时让旧行退休 */
+  function applyMoved(row, dest, remote) {
+    const clash = one(
+      "SELECT * FROM mail_message WHERE account_id=? AND mailbox=? AND uid=?",
+      row.account_id,
+      dest,
+      remote.uid,
+    );
+    if (clash && clash.id !== row.id) retire(clash);
+    run(
+      "UPDATE mail_message SET mailbox=?,uid=?,uid_validity=?,updated_at=? WHERE id=?",
+      dest,
+      remote.uid,
+      remote.uidValidity,
+      now(),
+      row.id,
+    );
+  }
   async function move(input = {}) {
     const id = input.id;
     return serial(byId(id).account_id, async () => {
@@ -201,34 +219,91 @@ export function createSync({ db, account, password, message }) {
       const remote = await imapMove(...(await login(row.account_id)), row, dest);
       return tx(() => {
         byId(id);
-        const clash = one(
-          "SELECT * FROM mail_message WHERE account_id=? AND mailbox=? AND uid=?",
-          row.account_id,
-          dest,
-          remote.uid,
-        );
-        if (clash) retire(clash);
-        run(
-          "UPDATE mail_message SET mailbox=?,uid=?,uid_validity=?,updated_at=? WHERE id=?",
-          dest,
-          remote.uid,
-          remote.uidValidity,
-          now(),
-          id,
-        );
+        applyMoved(row, dest, remote);
         return message(id);
       });
     });
   }
-  async function remove(input = {}) {
-    const row = byId(input.id);
+  function errText(error) {
+    return (error && error.message) || String(error);
+  }
+  function trashOf(accountId) {
     const trash = one(
       "SELECT name FROM mail_mailbox WHERE account_id=? AND role='trash' ORDER BY name LIMIT 1",
-      row.account_id,
+      accountId,
     );
     if (!trash) throw new Error("未识别废纸篓，请先同步文件夹");
-    await move({ id: row.id, mailbox: trash.name });
+    return trash.name;
+  }
+  /**
+   * 批量移入废纸篓：按账户串行，同文件夹合成一条 UID MOVE。
+   * 批量命令失败（服务器不认多 UID 或 COPYUID 不可解析）时降级逐封，仍是同一条复用连接。
+   */
+  async function removeMany(ids = []) {
+    const unique = [...new Set((Array.isArray(ids) ? ids : []).map((id) => String(id)).filter(Boolean))];
+    const done = [];
+    const failed = [];
+    const byAccount = new Map();
+    for (const id of unique) {
+      let row;
+      try {
+        row = byId(id);
+        writable(row);
+      } catch (error) {
+        failed.push({ id, error: errText(error) });
+        continue;
+      }
+      const list = byAccount.get(row.account_id) || [];
+      list.push(row);
+      byAccount.set(row.account_id, list);
+    }
+    for (const [accountId, rows] of byAccount) {
+      await serial(accountId, async () => {
+        const trash = trashOf(accountId);
+        const groups = new Map();
+        for (const row of rows) {
+          if (row.mailbox === trash) {
+            done.push(row.id);
+            continue;
+          }
+          const list = groups.get(row.mailbox) || [];
+          list.push(row);
+          groups.set(row.mailbox, list);
+        }
+        for (const list of groups.values()) {
+          const conn = await login(accountId);
+          let remote;
+          try {
+            remote = await imapMoveMany(...conn, list, trash);
+          } catch {
+            remote = new Map();
+            for (const row of list) {
+              try {
+                remote.set(row.uid, await imapMove(...conn, row, trash));
+              } catch (error) {
+                failed.push({ id: row.id, error: errText(error) });
+              }
+            }
+          }
+          tx(() => {
+            for (const row of list) {
+              const moved = remote.get(row.uid);
+              if (!moved) continue;
+              applyMoved(row, trash, moved);
+              done.push(row.id);
+            }
+          });
+        }
+      });
+    }
+    return { trashed: true, done, failed };
+  }
+  async function remove(input = {}) {
+    if (Array.isArray(input.ids)) return removeMany(input.ids);
+    const row = byId(input.id);
+    const out = await removeMany([row.id]);
+    if (out.failed.length) throw new Error(out.failed[0].error);
     return { deleted: false, trashed: true, id: row.id };
   }
-  return { sync, serverSearch, markRead, move, remove };
+  return { sync, serverSearch, markRead, move, remove, removeMany };
 }

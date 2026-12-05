@@ -24,8 +24,9 @@ function snapshot(items, kind, checked) {
   return [...result.values()];
 }
 
-async function executeBatch(api, kind, targets, active) {
+async function executeBatch(api, kind, targets, active, hooks = {}) {
   const done = [], failed = [];
+  let finished = 0;
   for (const item of targets) {
     if (!active()) break;
     try {
@@ -42,7 +43,13 @@ async function executeBatch(api, kind, targets, active) {
         if (ack?.trashed !== true) throw new Error("未收到移入废纸篓回执");
       }
       done.push(item.id);
-    } catch (error) { failed.push({ item, error: C.errText(error) }); }
+    } catch (error) {
+      failed.push({ item, error: C.errText(error) });
+      // 乐观隐藏的行要在这封失败时立刻放回来，不能让用户以为已经删掉。
+      if (kind === "trash" && hooks.restore) hooks.restore(item.id);
+    }
+    finished += 1;
+    if (hooks.progress) hooks.progress(finished, targets.length);
   }
   return { done, failed };
 }
@@ -148,10 +155,21 @@ function useBulk(opts) {
     const plan = state.plan;
     if (!plan || blocked || state.running || ref.current !== state) return;
     state.running = true;
+    state.progress = { done: 0, total: plan.targets.length };
     redraw();
-    const result = await executeBatch(api, plan.kind, plan.targets, active);
+    // 批量移入废纸篓：先把整批行从列表里摘掉（乐观），再逐封拿回执；失败的单封由 restore 放回。
+    if (plan.kind === "trash" && opts.onHide) opts.onHide(plan.targets.map(item => item.id));
+    const result = await executeBatch(api, plan.kind, plan.targets, active, {
+      restore: id => { if (opts.onRestore) opts.onRestore(id); },
+      progress: (done, total) => {
+        if (!active() || state.plan !== plan) return;
+        state.progress = { done, total };
+        redraw();
+      },
+    });
     if (!active()) return;
     state.running = false;
+    state.progress = null;
     state.checked.clear();
     state.selecting = false;
     state.plan = null;
@@ -165,7 +183,9 @@ function useBulk(opts) {
     h("strong", { key: "ask" }, `确认将 ${plan.targets.length} 封邮件${labels[plan.kind]}？`),
     h("span", { key: "who" }, accountCounts(plan.targets, accounts)),
     h(C.Btn, { key: "go", h: h, onClick: run, disabled: blocked || state.running },
-      state.running ? "正在处理…" : "确认" + labels[plan.kind]),
+      state.running
+        ? (state.progress ? `正在处理 ${state.progress.done}/${state.progress.total}…` : "正在处理…")
+        : "确认" + labels[plan.kind]),
     h(C.Btn, { key: "cancel", h: h, onClick: () => { state.plan = null; redraw(); }, disabled: state.running }, "取消"),
   ] : null;
   // 跨页时「已选 N 封」是这个集合的真实规模，另标出其中不在当前页的封数。

@@ -3249,8 +3249,9 @@ var require_bulk = __commonJS({
       }
       return [...result.values()];
     }
-    async function executeBatch(api, kind, targets, active) {
+    async function executeBatch(api, kind, targets, active, hooks = {}) {
       const done = [], failed = [];
+      let finished = 0;
       for (const item of targets) {
         if (!active()) break;
         try {
@@ -3269,7 +3270,10 @@ var require_bulk = __commonJS({
           done.push(item.id);
         } catch (error) {
           failed.push({ item, error: C.errText(error) });
+          if (kind === "trash" && hooks.restore) hooks.restore(item.id);
         }
+        finished += 1;
+        if (hooks.progress) hooks.progress(finished, targets.length);
       }
       return { done, failed };
     }
@@ -3376,10 +3380,22 @@ var require_bulk = __commonJS({
         const plan2 = state.plan;
         if (!plan2 || blocked || state.running || ref.current !== state) return;
         state.running = true;
+        state.progress = { done: 0, total: plan2.targets.length };
         redraw();
-        const result = await executeBatch(api, plan2.kind, plan2.targets, active);
+        if (plan2.kind === "trash" && opts.onHide) opts.onHide(plan2.targets.map((item) => item.id));
+        const result = await executeBatch(api, plan2.kind, plan2.targets, active, {
+          restore: (id) => {
+            if (opts.onRestore) opts.onRestore(id);
+          },
+          progress: (done, total) => {
+            if (!active() || state.plan !== plan2) return;
+            state.progress = { done, total };
+            redraw();
+          }
+        });
         if (!active()) return;
         state.running = false;
+        state.progress = null;
         state.checked.clear();
         state.selecting = false;
         state.plan = null;
@@ -3394,7 +3410,7 @@ var require_bulk = __commonJS({
         h(
           C.Btn,
           { key: "go", h, onClick: run, disabled: blocked || state.running },
-          state.running ? "\u6B63\u5728\u5904\u7406\u2026" : "\u786E\u8BA4" + labels[plan.kind]
+          state.running ? state.progress ? `\u6B63\u5728\u5904\u7406 ${state.progress.done}/${state.progress.total}\u2026` : "\u6B63\u5728\u5904\u7406\u2026" : "\u786E\u8BA4" + labels[plan.kind]
         ),
         h(C.Btn, { key: "cancel", h, onClick: () => {
           state.plan = null;
@@ -3779,7 +3795,23 @@ var require_messages = __commonJS({
       }
       var current = sel[0], state = bodyState[0], data = state.data || {};
       var result = server[0] || list;
-      var items = result.data && result.data.items || [], canSync = !!accountId[0];
+      var hiddenPair = React.useState({}), hidden = hiddenPair[0], setHidden = hiddenPair[1];
+      var rawItems = result.data && result.data.items || [], items = rawItems.filter(function(m) {
+        return !hidden[m.id];
+      }), canSync = !!accountId[0];
+      (React.useLayoutEffect || React.useEffect)(function() {
+        var ids = new Set((result.data && result.data.items || []).map(function(m) {
+          return m.id;
+        }));
+        setHidden(function(prev) {
+          var changed = false, next2 = {};
+          Object.keys(prev).forEach(function(id) {
+            if (ids.has(id)) next2[id] = true;
+            else changed = true;
+          });
+          return changed ? next2 : prev;
+        });
+      }, [result.data]);
       var bulkScope = require_bulk().createBulkScope({
         call: function(a, x) {
           return C.call(api, a, x);
@@ -3803,6 +3835,22 @@ var require_messages = __commonJS({
         canSelectAll: bulkScope.canSelectAll,
         selectAllReason: bulkScope.selectAllReason,
         blocked: !!(busy[0] || result.loading || result.error || current),
+        onHide: function(ids) {
+          setHidden(function(prev) {
+            var next2 = Object.assign({}, prev);
+            ids.forEach(function(id) {
+              next2[id] = true;
+            });
+            return next2;
+          });
+        },
+        onRestore: function(id) {
+          setHidden(function(prev) {
+            var next2 = Object.assign({}, prev);
+            delete next2[id];
+            return next2;
+          });
+        },
         refresh: (kind, ids) => {
           list.refresh();
           if (server[0]?.data) server[1](require_bulk().updateSearch(server[0], kind, ids, unseen[0]));
@@ -5854,7 +5902,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.12.4",
+    version: "0.12.5",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

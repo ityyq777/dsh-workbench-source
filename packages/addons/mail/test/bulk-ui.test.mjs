@@ -45,6 +45,23 @@ test('执行前核对远端身份，已读为幂等成功，缺回执为失败',
   assert.deepEqual(result.failed.map(f => f.item.id), ['local', 'moved', 'denied']);
 });
 
+test('批量删除：逐封进度回调，失败的单封立刻放回（回滚乐观隐藏）', async () => {
+  const targets = ['a', 'b', 'c'].map((id) => message(id));
+  const progress = [], restored = [];
+  const result = await bulk.executeBatch({ call(n, args) {
+    if (n === 'mail.messageGet') return message(args.id);
+    if (args.id === 'b') throw new Error('denied');
+    return { trashed: true };
+  } }, 'trash', targets, active, {
+    restore: (id) => restored.push(id),
+    progress: (done, total) => progress.push([done, total]),
+  });
+  assert.deepEqual(result.done, ['a', 'c']);
+  assert.deepEqual(result.failed.map((f) => f.item.id), ['b']);
+  assert.deepEqual(restored, ['b']);
+  assert.deepEqual(progress, [[1, 3], [2, 3], [3, 3]]);
+});
+
 test('交互：勾选后取消零写入，确认冻结集合，切页清空选择', async () => {
   const slots = [], calls = [];
   let index = 0;
