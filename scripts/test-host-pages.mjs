@@ -204,33 +204,44 @@ assert(
   "ConfigView 应能作为组件类型交给 jsx 渲染",
 );
 
-// 两个方案重开备份页：默认勾选与导出请求使用同一组模块和格式。
-const addons = ["one", "two"].map((id) => ({ id, title: id, backup: { export: true } }));
+// 备份页按表勾选：默认预选与导出请求使用同一组表；临时表列出来但勾不动。
+const addons = [
+  {
+    id: "one", title: "one", version: "1", backup: { export: true },
+    tableDefs: [{ name: "rows", label: "行", persistence: "persistent" }, { name: "logs", label: "日志", persistence: "ephemeral" }],
+  },
+  { id: "two", title: "two", version: "1", backup: { export: true }, tableDefs: [{ name: "items", label: "条目", persistence: "persistent" }] },
+];
 const backupTab = require("../packages/shell/client/backup-tab.cjs")(reactStub(), fakeJsx).BackupTab;
 const previousFetch = globalThis.fetch;
 const urls = [];
 globalThis.fetch = async (url) => { urls.push(url); return { ok: false, status: 400, json: async () => ({}) }; };
 try {
-  for (const [ids, fmt, included] of [[null, "zip", ["one", "two"]], [["two", "absent"], "json", ["two"]], [[], "csv", []]]) {
+  const cases = [
+    [null, "zip", { "one.rows": true, "one.logs": false, "two.items": true }, "one.rows,two.items"],
+    [["two.items"], "json", { "one.rows": false, "one.logs": false, "two.items": true }, "two.items"],
+    [[], "csv", { "one.rows": false, "one.logs": false, "two.items": false }, ""],
+  ];
+  for (const [ids, fmt, expected, refs] of cases) {
     const beforeOpen = urls.length;
-    const tree = backupTab({ addons, t: deps.t, preferences: { "backup.moduleIds": ids, "backup.exportFormat": fmt } });
-    const checks = [], radios = [];
+    const tree = backupTab({ addons, t: deps.t, preferences: { "backup.tableIds": ids, "backup.exportFormat": fmt } });
+    const checks = {}, radios = [];
     let run;
     walk(tree, (n) => {
-      if (n.type === "input" && n.props.type === "checkbox") checks.push(n.props.checked);
+      if (n.props && n.props["data-table"]) {
+        let checked = false;
+        walk(n, (m) => { if (m.type === "input" && m.props.type === "checkbox") checked = !!m.props.checked; });
+        checks[n.props["data-table"]] = checked;
+      }
       if (n.props?.role === "radio") radios.push(n.props["aria-checked"]);
       if (n.type === "button" && n.props.onClick?.name === "doExport") run = n.props;
     });
     assert.equal(urls.length, beforeOpen, "打开页面不自动导出");
-    assert.deepEqual(checks, addons.map((a) => included.includes(a.id)));
+    assert.deepEqual(checks, expected);
     assert.deepEqual(radios, ["zip", "json", "csv", "txt"].map((f) => f === fmt));
-    if (included.length) {
-      run.onClick();
-      assert.equal(urls.at(-1), `/workbench/api/backup/export?modules=${included.join(",")}&format=${fmt}`);
-    } else {
-      run.onClick();
-      assert.equal(urls.length, beforeOpen, "未选择模块时不能提交导出");
-    }
+    run.onClick();
+    if (refs) assert.equal(urls.at(-1), `/workbench/api/backup/export?tables=${refs}&format=${fmt}`);
+    else assert.equal(urls.length, beforeOpen, "未选择表时不能提交导出");
   }
 } finally { globalThis.fetch = previousFetch; }
 

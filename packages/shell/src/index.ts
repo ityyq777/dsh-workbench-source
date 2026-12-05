@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { createMetaHandle, openDb, setSyncStateText } from "@wb/core";
 import { parseDomainRoles } from "@wb/sdk";
 import { createSessionRoles } from "./session/roles.js";
+import { ensureRolesSyncTable, rolesBackupDomain, rolesSyncDomain, seedRolesSync } from "./infra/roles-sync.js";
 import type {
   DomainActionDef,
   DomainDef,
@@ -73,7 +74,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.29.0";
+export const SHELL_VERSION = "0.30.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -146,10 +147,14 @@ export function apply(ctx: any): void {
       }
     }
   };
-  const sessionRoles = createSessionRoles(state.db, domains, emit);
+  // 角色目录要上云：业务表 user_role 没有时间戳，先补齐承载时间戳的镜像表。
+  ensureRolesSyncTable(state.db);
+  const seededRoles = seedRolesSync(state.db, () => clock.now());
+  const sessionRoles = createSessionRoles(state.db, domains, emit, () => clock.now());
   ctx.on?.("agent/inbox/claimed", sessionRoles.claim);
   ctx.on?.("agent/inbox/discarded", sessionRoles.discard);
   const log = (...args: unknown[]) => console.warn("[dsh-workbench]", ...args);
+  if (seededRoles > 0) log("已补齐用户角色同步镜像 " + seededRoles + " 行");
   for (const message of bootLogs.splice(0)) log(message);
 
   // ── 跨域搜索：插件注册 provider，宿主只聚合，不读业务表 ──
@@ -540,6 +545,12 @@ export function apply(ctx: any): void {
       enabled: true,
       error: null,
     });
+    // 用户角色目录也是宿主平台表：跟着备份走，session 里选中的角色仍留本机。
+    out.push({
+      def: rolesBackupDomain(state.db, () => clock.now()),
+      enabled: true,
+      error: null,
+    });
     return out;
   }
 
@@ -759,7 +770,7 @@ export function apply(ctx: any): void {
   }
 
   const syncScheduleStatus: { get: () => SyncScheduleStatus | null } = { get: () => null };
-  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter)], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
+  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter), rolesSyncDomain(state.db)], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
   runSyncHolder = runSync;
   installTool(ctx);
 

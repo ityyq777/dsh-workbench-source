@@ -43,7 +43,7 @@ export const PLATFORM_TABLES: DomainTableDecl[] = [
   { persistence: "ephemeral", name: "conflict_shadow", label: "冲突留档", sort: "id", desc: "LWW 输方版本留档" },
   { persistence: "ephemeral", name: "sync_dead_letter", label: "同步死信", sort: "id", desc: "单行/单表连续失败" },
   { persistence: "ephemeral", name: "sync_state", label: "同步水位", sort: "k", desc: "水位、时钟、最后状态" },
-  { persistence: "ephemeral", name: "user_role", label: "用户角色", sort: "id", desc: "用户自定义角色目录：版本号 + 定义 JSON（本机数据，不参与同步与备份）", columns: [{ name: "id", label: "角色 ID" }, { name: "version", label: "版本" }, { name: "definition", label: "定义（JSON）" }] },
+  { persistence: "persistent", name: "user_role", label: "用户角色", sort: "id", desc: "用户自定义角色目录：版本号 + 定义 JSON（随云同步与备份，会话里选中的角色仍留本机）", columns: [{ name: "id", label: "角色 ID" }, { name: "version", label: "版本" }, { name: "definition", label: "定义（JSON）" }] },
   { persistence: "ephemeral", name: "session_role", label: "会话角色", sort: "session_id", desc: "只影响本机当前会话", columns: [{ name: "session_id", label: "会话 ID" }, { name: "role_id", label: "角色 ID" }, { name: "role_version", label: "角色版本" }, { name: "updated_at", label: "更新时间" }] },
   { persistence: "ephemeral", name: "session_message_role", label: "消息级角色绑定", sort: "session_id", desc: "单条消息绑定的角色与版本，回放时按它取定义；仅本机生效", columns: [{ name: "session_id", label: "会话 ID" }, { name: "message_id", label: "消息 ID" }, { name: "role_id", label: "角色 ID" }, { name: "role_version", label: "角色版本" }] },
   { persistence: "ephemeral", name: "audit_log", label: "审计日志", sort: "id", desc: "action 调用账本" },

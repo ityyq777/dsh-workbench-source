@@ -3,13 +3,16 @@ import type { DatabaseSync } from "node:sqlite";
 import { parseDomainRoles, type DomainRoleDef } from "@wb/sdk";
 import type { RegisteredDomain } from "../types/host-types.js";
 import { HOST_ROLE_DOMAIN, HOST_ROLES } from "./host-roles.js";
+import { ensureRolesSyncTable, mirrorRole } from "../infra/roles-sync.js";
 
 type Entry = DomainRoleDef & { source: "plugin" | "user"; domain: string };
 const fields = ["name", "description", "instructions", "actions"];
 // 冒号不属于合法业务域标识，用户角色与任何插件角色均不会重名。
 const prefix = "user:";
 
-export function createRoleCatalog(db: DatabaseSync, domains: Map<string, RegisteredDomain>, emit: (type: string, value: unknown) => void) {
+export function createRoleCatalog(db: DatabaseSync, domains: Map<string, RegisteredDomain>, emit: (type: string, value: unknown) => void, now: () => number = Date.now) {
+  // 写入要同步镜像；宿主启动时也会建，这里再保证一次，独立建库的测试/工具不会缺表。
+  ensureRolesSyncTable(db);
   const query = db.prepare("SELECT id, version, definition FROM user_role WHERE id=?");
   // 宿主自己声明的内置角色：在目录里与插件角色同形（域记 wb-shell），只是不来自任何业务域注册。
   const builtinIds = new Map(HOST_ROLES.map(role => [HOST_ROLE_DOMAIN + "/" + role.id, role]));
@@ -52,6 +55,8 @@ export function createRoleCatalog(db: DatabaseSync, domains: Map<string, Registe
     let role: Entry | undefined;
     if (op === "delete") {
       db.prepare("DELETE FROM user_role WHERE id=?").run(id);
+      // 同步载体要留墓碑，其他设备才会跟着删掉；时间戳取本机时钟。
+      mirrorRole(db, { id, deleted: true, at: now() });
     } else {
       if (op === "update" && !fields.some(key => Object.hasOwn(body,key))) throw new Error("未提供要修改的角色字段");
       const defaults = original ? { ...original, name: op === "copy" ? original.name + "（副本）" : original.name } : { actions: [] };
@@ -60,8 +65,11 @@ export function createRoleCatalog(db: DatabaseSync, domains: Map<string, Registe
       const { name, description, instructions, actions } = definition;
       const content = { name, description, instructions, actions };
       const key = op === "update" ? id : prefix + randomUUID();
-      if (op === "update") db.prepare("UPDATE user_role SET version=?,definition=? WHERE id=?").run(version,JSON.stringify(content),key);
-      else db.prepare("INSERT INTO user_role(id,version,definition) VALUES(?,?,?)").run(key,version,JSON.stringify(content));
+      const definitionJson = JSON.stringify(content);
+      if (op === "update") db.prepare("UPDATE user_role SET version=?,definition=? WHERE id=?").run(version,definitionJson,key);
+      else db.prepare("INSERT INTO user_role(id,version,definition) VALUES(?,?,?)").run(key,version,definitionJson);
+      // 业务表没有时间戳，同步载体在这里跟着写一行（时间取本机时钟）。
+      mirrorRole(db, { id: key, version, definition: definitionJson, at: now() });
       role = { ...content, id: key, version, domain: "user", source: "user" };
     }
     emit("role-catalog", {op,id:role?.id ?? id});

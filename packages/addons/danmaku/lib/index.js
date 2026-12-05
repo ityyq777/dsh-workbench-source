@@ -16,6 +16,7 @@
  */
 
 import { bindClock, ensureSchema } from "./db/db.js";
+import { exportDanmakuData, importDanmakuData } from "./backup.js";
 import { createRequire } from "node:module";
 
 // 版本号只认 package.json：首页插件卡读的就是这里注册的 version。
@@ -128,10 +129,12 @@ export function apply(ctx) {
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-danmaku" },
         category: "comm",
-        // 弹幕只在本机保存：没有导出、不同步，性质是临时。
-        tables: [{ name: TABLES[0], persistence: "ephemeral" }],
-        // 配置交给宿主统一配置中心：不再声明 sync/exportData/importData，
-        // 也就没有属于本插件的配置表需要同步或备份。
+        // 弹幕库跟着云同步与备份走（表里已有 updated_at/deleted_at，可直接走行级 LWW）。
+        tables: [{ name: TABLES[0], persistence: "persistent", backupKey: TABLES[0] }],
+        // 只同步/备份弹幕库本体；播放节奏与桌面层开关属于本机配置，留在配置中心。
+        sync: { tables: [{ name: TABLES[0], mode: "row" }] },
+        exportData: () => exportDanmakuData(host.db),
+        importData: (payload, _ctx, options) => importDanmakuData(host.db, payload, options && options.policy),
         config: configDecl(),
         views: [{ id: "library", title: { zh: "弹幕库", en: "Library" } }],
         capability: {

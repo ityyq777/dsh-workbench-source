@@ -8,7 +8,7 @@ export function sessionKey(id: unknown): string {
 }
 
 /** 目录跟随业务域的注册周期。会话只保存选择与版本，不保存插件的提示词。 */
-export function createSessionRoles(db: DatabaseSync, domains: Map<string, RegisteredDomain>, emit: (type: string, data: unknown) => void) {
+export function createSessionRoles(db: DatabaseSync, domains: Map<string, RegisteredDomain>, emit: (type: string, data: unknown) => void, now?: () => number) {
   const select = db.prepare("SELECT role_id, role_version FROM session_role WHERE session_id=?");
   const selectMessage = db.prepare("SELECT role_id, role_version FROM session_message_role WHERE session_id=? AND message_id=?");
   const removeMessage = db.prepare("DELETE FROM session_message_role WHERE session_id=? AND message_id=?");
@@ -16,7 +16,7 @@ export function createSessionRoles(db: DatabaseSync, domains: Map<string, Regist
     const row = select.get(sid);
     return { roleId: row?.role_id as string || null, version: row?.role_version as string || null };
   }
-  const catalog = createRoleCatalog(db, domains, emit);
+  const catalog = createRoleCatalog(db, domains, emit, now);
   const resolve = catalog.resolve;
   function info(sid: string) {
     const cfg = config(sid);

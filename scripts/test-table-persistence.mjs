@@ -186,8 +186,8 @@ for (const addon of ADDONS) {
 }
 
 // 口径固化：这些表在库里只服务本机（无导出、不同步），必须是临时；其余业务表都随备份/同步走。
+// 弹幕 0.4.2 起补了 exportData/importData 与 sync.tables，随备份与云同步，不再是临时表。
 const EPHEMERAL = {
-  danmaku: ["TABLES[0]"],
   message: ["message"],
   connector: ["connector_source_state", "connector_item", "connector_run"],
 };
