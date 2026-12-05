@@ -14,8 +14,10 @@ var K = require("../ui/kinds.cjs");
 var Lock = require("../ui/lock.cjs");
 var Dialog = require("../ui/dialog.cjs").Dialog;
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
+var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 var SearchPicker = require("../../../lib/search-picker.cjs");
+var SecretField = require("../../../lib/secret-field.cjs");
 
 var Layers = GLYPHS["layers"];
 
@@ -35,6 +37,7 @@ module.exports = function SetsView(props) {
   var busyS = React.useState(false);
   var draftS = React.useState(null); // { id?, name, description, color, secretIds, newSecrets }
   var nsD = React.useState({ name: "", kinds: ["password"], secret: "" }); // 弹窗里「新建凭据」的草稿行
+  var showSecretS = React.useState(false); // 集合弹窗第 3 步明文框是否临时显示
   var pickS = React.useState([]); // 待加入集合的凭据 id
   var delS = React.useState(null); // { set } 删除确认
   // 未解锁守卫：锁定期间三个列表接口都不发；在途响应按序号作废，避免迟到的明文回填。
@@ -103,6 +106,7 @@ module.exports = function SetsView(props) {
   function startCreate() {
     draftS[1]({ name: "", description: "", color: "", secretIds: [], newSecrets: [] });
     nsD[1]({ name: "", kinds: ["password"], secret: "" });
+    showSecretS[1](false);
     msgS[1]("");
   }
 
@@ -116,6 +120,7 @@ module.exports = function SetsView(props) {
       newSecrets: [],
     });
     nsD[1]({ name: "", kinds: ["password"], secret: "" });
+    showSecretS[1](false);
     msgS[1]("");
   }
 
@@ -360,116 +365,178 @@ module.exports = function SetsView(props) {
                       h("span", null, g.name));
                   }))))),
 
-    draftS[0] ? h(Dialog, {
+    draftS[0] ? h(FormDialog, {
       h: h,
       React: React,
       title: draftS[0].id ? "编辑集合" : "新建集合",
       titleId: "wbv-set-form-title",
-      busy: busyS[0],
-      onClose: busyS[0] ? null : function () { draftS[1](null); },
-      closeOnEscape: !busyS[0],
-      closeOnMask: !busyS[0],
-      autoFocus: false,
-    },
-      h("div", { className: "wbv-modal-body" },
-        h(C.Field, { h: h, label: "集合名" },
-          h(P.Input, {
-            h: h,
-            autoFocus: true,
-            value: draftS[0].name,
-            placeholder: "如 acc_1 / 工作邮箱",
-            onChange: function (e) { draftS[1](Object.assign({}, draftS[0], { name: e.target.value })); },
-          })),
-        h(C.Field, { h: h, label: "描述" },
-          h(P.Input, {
-            h: h,
-            value: draftS[0].description,
-            placeholder: "可选",
-            onChange: function (e) { draftS[1](Object.assign({}, draftS[0], { description: e.target.value })); },
-          })),
-        h(C.Field, { h: h, label: "颜色（可选，主题 token 名或色值）", hint: "留空使用主题强调色；建议填 --wb-accent 一类 token" },
-          h(P.Input, {
-            h: h,
-            value: draftS[0].color,
-            placeholder: "如 --wb-accent",
-            onChange: function (e) { draftS[1](Object.assign({}, draftS[0], { color: e.target.value })); },
-          })),
-        h(C.Field, {
-          h: h,
-          label: "凭据",
-          hint: "搜索后勾选要挂到这个集合上的凭据；保存集合时一并建立关联",
+      bodyClassName: "wbv-modal-body",
+      steps: [
+        {
+          key: "basic",
+          label: "基本信息",
+          hint: "集合名与外观",
+          render: function (hh) {
+            return hh("div", { className: "wbctl-form" },
+              hh(C.Field, { h: hh, label: "集合名", hint: "集合是凭据的归类容器，名称在集合页可见" },
+                hh(P.Input, {
+                  h: hh,
+                  autoFocus: true,
+                  value: draftS[0].name,
+                  placeholder: "如 acc_1 / 工作邮箱",
+                  onChange: function (e) { draftS[1](Object.assign({}, draftS[0], { name: e.target.value })); },
+                })),
+              hh(C.Field, { h: hh, label: "描述", hint: "可选，一句话说明用途" },
+                hh(P.Input, {
+                  h: hh,
+                  value: draftS[0].description,
+                  placeholder: "可选",
+                  onChange: function (e) { draftS[1](Object.assign({}, draftS[0], { description: e.target.value })); },
+                })),
+              hh(C.Field, {
+                h: hh,
+                label: "颜色",
+                hint: "留空使用主题强调色；建议填 --wb-accent 一类主题 token，也可填色值",
+              },
+                hh("div", { className: "wbv-colorrow" },
+                  hh("span", {
+                    className: "wbv-colorchip",
+                    style: { background: String(draftS[0].color || "").trim() || "var(--wb-accent)" },
+                    "aria-hidden": "true",
+                  }),
+                  hh("div", { className: "wbv-grow" },
+                    hh(P.Input, {
+                      h: hh,
+                      value: draftS[0].color,
+                      placeholder: "如 --wb-accent",
+                      onChange: function (e) { draftS[1](Object.assign({}, draftS[0], { color: e.target.value })); },
+                    })))));
+          },
+          validate: function () {
+            return String(draftS[0].name || "").trim() ? "" : "集合名不能为空";
+          },
         },
-          h(SearchPicker, {
-            h: h,
-            React: React,
-            mode: "multi",
-            label: "选择凭据",
-            title: "保险箱里的凭据",
-            items: secretsS[0].map(function (sec) {
-              return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
-            }),
-            selected: draftS[0].secretIds,
-            onChange: function (ids) { draftS[1](Object.assign({}, draftS[0], { secretIds: ids })); },
-            disabled: busyS[0],
-            classes: { root: "wbv-picker", btn: "wbv-picker-btn", btnOn: "on", menu: "wbv-picker-menu" },
-            texts: {
-              all: "选择凭据",
-              selected: "已选",
-              clear: "清空",
-              searchPlaceholder: "搜索凭据名或类型",
-              empty: "保险箱还没有凭据",
-              noMatch: "没有匹配的凭据",
-            },
-            renderSelected: function (ctx) {
-              return ctx.ids.length
-                ? h("span", { className: "wbv-chips" }, ctx.ids.map(function (id) {
-                    var sec = ctx.nameOf(id) || { name: id };
-                    return h("span", { className: "wbv-chip", key: id },
-                      h("span", null, sec.name),
-                      h("button", { type: "button", className: "wbv-btn ghost", onClick: function () { ctx.toggle(id); } }, "×"));
+        {
+          key: "secrets",
+          label: "关联凭据",
+          hint: "可跳过；保存集合时一并建立关联",
+          optional: true,
+          render: function (hh) {
+            return hh("div", { className: "wbctl-form" },
+              hh("div", { className: "full" },
+                hh(C.Field, {
+                  h: hh,
+                  label: "凭据",
+                  hint: "搜索后勾选要挂到这个集合上的凭据；空集合也能保存，稍后再挂",
+                },
+                  hh(SearchPicker, {
+                    h: hh,
+                    React: React,
+                    mode: "multi",
+                    label: "选择凭据",
+                    title: "保险箱里的凭据",
+                    items: secretsS[0].map(function (sec) {
+                      return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
+                    }),
+                    selected: draftS[0].secretIds,
+                    onChange: function (ids) { draftS[1](Object.assign({}, draftS[0], { secretIds: ids })); },
+                    disabled: busyS[0],
+                    classes: { root: "wbv-picker", btn: "wbv-picker-btn", btnOn: "on", menu: "wbv-picker-menu" },
+                    texts: {
+                      all: "选择凭据",
+                      selected: "已选",
+                      clear: "清空",
+                      searchPlaceholder: "搜索凭据名或类型",
+                      empty: "保险箱还没有凭据",
+                      noMatch: "没有匹配的凭据",
+                    },
+                    renderSelected: function (ctx) {
+                      return ctx.ids.length
+                        ? hh("span", { className: "wbv-chips" }, ctx.ids.map(function (id) {
+                            var sec = ctx.nameOf(id) || { name: id };
+                            return hh("span", { className: "wbv-chip", key: id },
+                              hh("span", null, sec.name),
+                              hh("button", { type: "button", className: "wbv-btn ghost", onClick: function () { ctx.toggle(id); } }, "×"));
+                          }))
+                        : null;
+                    },
+                  }))));
+          },
+          validate: function () { return ""; },
+        },
+        {
+          key: "new-secret",
+          label: "新建凭据",
+          hint: "可跳过；保存集合时一并创建并挂上",
+          optional: true,
+          render: function (hh) {
+            return hh("div", { className: "wbctl-form" },
+              hh(C.Field, { h: hh, label: "新凭据名称", hint: "留空表示这一步不新建凭据" },
+                hh(P.Input, {
+                  h: hh,
+                  value: nsD[0].name,
+                  placeholder: "如 工作邮箱 / GitHub",
+                  onChange: function (e) { nsD[1](Object.assign({}, nsD[0], { name: e.target.value })); },
+                })),
+              hh(C.Field, { h: hh, label: "类型（可多选）", hint: "至少一个；同一条凭据可同时是账号与密码" },
+                hh("div", { className: "wbv-kindgrid" },
+                  K.kindChecks(hh, nsD[0].kinds, function (kind) {
+                    nsD[1](Object.assign({}, nsD[0], { kinds: K.toggleKind(nsD[0].kinds, kind) }));
+                  }, "新凭据类型"))),
+              hh(C.Field, { h: hh, label: "明文", hint: "只在本机加密保存，保存后界面不回显" },
+                hh(SecretField, {
+                  h: hh,
+                  show: showSecretS[0],
+                  value: nsD[0].secret,
+                  placeholder: "密码 / 手机号 / 证件号 / token",
+                  onChange: function (v) { nsD[1](Object.assign({}, nsD[0], { secret: v })); },
+                  onToggle: function () { showSecretS[1](!showSecretS[0]); },
+                })),
+              hh("div", { className: "wbv-actions" },
+                hh(C.Btn, {
+                  h: hh,
+                  disabled: busyS[0] || !String(nsD[0].name || "").trim() || !String(nsD[0].secret || ""),
+                  onClick: addNewSecret,
+                }, "加入待建清单")),
+              (draftS[0].newSecrets || []).length
+                ? hh("div", { className: "wbv-chips" }, draftS[0].newSecrets.map(function (sec, index) {
+                    return hh("span", { className: "wbv-chip", key: index },
+                      hh("span", null, sec.name + " · " + K.kindsText(sec.kinds)),
+                      hh("button", {
+                        type: "button",
+                        className: "wbv-btn ghost",
+                        onClick: function () {
+                          var list = draftS[0].newSecrets.slice();
+                          list.splice(index, 1);
+                          draftS[1](Object.assign({}, draftS[0], { newSecrets: list }));
+                        },
+                      }, "×"));
                   }))
-                : null;
-            },
-          })),
-        h("div", { className: "wbv-card-title", style: { marginTop: "10px" } }, "或直接新建一条凭据"),
-        h("div", { className: "wbv-inline" },
-          h(P.Input, {
-            h: h,
-            placeholder: "新凭据名称",
-            value: nsD[0].name,
-            onChange: function (e) { nsD[1](Object.assign({}, nsD[0], { name: e.target.value })); },
-          }),
-          K.kindChecks(h, nsD[0].kinds, function (kind) {
-            nsD[1](Object.assign({}, nsD[0], { kinds: K.toggleKind(nsD[0].kinds, kind) }));
-          }, "新凭据类型"),
-          h(P.Input, {
-            h: h,
-            type: "password",
-            placeholder: "明文（只在本机加密保存）",
-            value: nsD[0].secret,
-            onChange: function (e) { nsD[1](Object.assign({}, nsD[0], { secret: e.target.value })); },
-          }),
-          h(C.Btn, { h: h, disabled: !String(nsD[0].name || "").trim() || !String(nsD[0].secret || ""), onClick: addNewSecret }, "添加")),
-        (draftS[0].newSecrets || []).length
-          ? h("div", { className: "wbv-chips" }, draftS[0].newSecrets.map(function (sec, index) {
-              return h("span", { className: "wbv-chip", key: index },
-                h("span", null, sec.name + " · " + K.kindsText(sec.kinds)),
-                h("button", {
-                  type: "button",
-                  className: "wbv-btn ghost",
-                  onClick: function () {
-                    var list = draftS[0].newSecrets.slice();
-                    list.splice(index, 1);
-                    draftS[1](Object.assign({}, draftS[0], { newSecrets: list }));
-                  },
-                }, "×"));
-            }))
-          : null,
-        h(C.Notice, { h: h, kind: "error", text: msgS[0] })),
-      h("div", { className: "wbv-modal-foot" },
-        h("span", { className: "wbv-grow" }),
-        h(C.Btn, { h: h, disabled: busyS[0], onClick: function () { draftS[1](null); } }, "取消"),
-        h(C.Btn, { h: h, kind: "primary", disabled: busyS[0], onClick: saveDraft }, busyS[0] ? "保存中…" : "保存"))) : null,
+                : null);
+          },
+          // 只有用户在本步填了任意一项时才要求三项齐全；什么都不填=跳过，已加入清单的条目不受影响。
+          validate: function () {
+            var row = nsD[0];
+            var name = String(row.name || "").trim();
+            var secret = String(row.secret || "");
+            var kinds = row.kinds || [];
+            if (!name && !secret && !kinds.length) return "";
+            if (!name) return "新凭据需要填写名称";
+            if (!kinds.length) return "新凭据至少要选一个类型";
+            if (!secret) return "新凭据需要填写明文";
+            return "";
+          },
+        },
+      ],
+      submitting: busyS[0],
+      error: msgS[0],
+      onClose: busyS[0] ? null : function () { draftS[1](null); },
+      onSubmit: saveDraft,
+      submitText: "保存",
+      cancelText: "取消",
+      nextText: "下一步",
+      backText: "上一步",
+    }) : null,
 
     delS[0] ? h(ConfirmDialog, {
       h: h,

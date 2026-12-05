@@ -1535,6 +1535,10 @@ var require_styles = __commonJS({
       ".wbv-check-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0}",
       ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
       ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
+      /* 集合弹窗分步表单：颜色预览与类型网格（窄宽度自动降列，不再把 8 个复选框挤成一行） */
+      ".wbv-colorrow{display:flex;align-items:center;gap:10px}",
+      ".wbv-colorchip{width:26px;height:26px;flex:none;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-accent)}",
+      ".wbv-kindgrid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 12px}",
       ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
       ".wbv-choice:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border))}",
       ".wbv-choice:has(input:checked){border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-surface))}",
@@ -3824,8 +3828,10 @@ var require_sets = __commonJS({
     var Lock2 = require_lock();
     var Dialog = require_dialog().Dialog;
     var ConfirmDialog = require_dialog().ConfirmDialog;
+    var FormDialog = require_dialog().FormDialog;
     var GLYPHS2 = require_icons2().ICONS;
     var SearchPicker = require_search_picker();
+    var SecretField = require_secret_field();
     var Layers2 = GLYPHS2["layers"];
     module2.exports = function SetsView(props) {
       var h = props.h;
@@ -3842,6 +3848,7 @@ var require_sets = __commonJS({
       var busyS = React.useState(false);
       var draftS = React.useState(null);
       var nsD = React.useState({ name: "", kinds: ["password"], secret: "" });
+      var showSecretS = React.useState(false);
       var pickS = React.useState([]);
       var delS = React.useState(null);
       var guard = Lock2.use({ api, C, React });
@@ -3904,6 +3911,7 @@ var require_sets = __commonJS({
       function startCreate() {
         draftS[1]({ name: "", description: "", color: "", secretIds: [], newSecrets: [] });
         nsD[1]({ name: "", kinds: ["password"], secret: "" });
+        showSecretS[1](false);
         msgS[1]("");
       }
       function startEdit(set) {
@@ -3916,6 +3924,7 @@ var require_sets = __commonJS({
           newSecrets: []
         });
         nsD[1]({ name: "", kinds: ["password"], secret: "" });
+        showSecretS[1](false);
         msgS[1]("");
       }
       function addNewSecret() {
@@ -4220,160 +4229,245 @@ var require_sets = __commonJS({
             )
           )
         ),
-        draftS[0] ? h(
-          Dialog,
-          {
-            h,
-            React,
-            title: draftS[0].id ? "\u7F16\u8F91\u96C6\u5408" : "\u65B0\u5EFA\u96C6\u5408",
-            titleId: "wbv-set-form-title",
-            busy: busyS[0],
-            onClose: busyS[0] ? null : function() {
-              draftS[1](null);
-            },
-            closeOnEscape: !busyS[0],
-            closeOnMask: !busyS[0],
-            autoFocus: false
-          },
-          h(
-            "div",
-            { className: "wbv-modal-body" },
-            h(
-              C.Field,
-              { h, label: "\u96C6\u5408\u540D" },
-              h(P.Input, {
-                h,
-                autoFocus: true,
-                value: draftS[0].name,
-                placeholder: "\u5982 acc_1 / \u5DE5\u4F5C\u90AE\u7BB1",
-                onChange: function(e) {
-                  draftS[1](Object.assign({}, draftS[0], { name: e.target.value }));
-                }
-              })
-            ),
-            h(
-              C.Field,
-              { h, label: "\u63CF\u8FF0" },
-              h(P.Input, {
-                h,
-                value: draftS[0].description,
-                placeholder: "\u53EF\u9009",
-                onChange: function(e) {
-                  draftS[1](Object.assign({}, draftS[0], { description: e.target.value }));
-                }
-              })
-            ),
-            h(
-              C.Field,
-              { h, label: "\u989C\u8272\uFF08\u53EF\u9009\uFF0C\u4E3B\u9898 token \u540D\u6216\u8272\u503C\uFF09", hint: "\u7559\u7A7A\u4F7F\u7528\u4E3B\u9898\u5F3A\u8C03\u8272\uFF1B\u5EFA\u8BAE\u586B --wb-accent \u4E00\u7C7B token" },
-              h(P.Input, {
-                h,
-                value: draftS[0].color,
-                placeholder: "\u5982 --wb-accent",
-                onChange: function(e) {
-                  draftS[1](Object.assign({}, draftS[0], { color: e.target.value }));
-                }
-              })
-            ),
-            h(
-              C.Field,
-              {
-                h,
-                label: "\u51ED\u636E",
-                hint: "\u641C\u7D22\u540E\u52FE\u9009\u8981\u6302\u5230\u8FD9\u4E2A\u96C6\u5408\u4E0A\u7684\u51ED\u636E\uFF1B\u4FDD\u5B58\u96C6\u5408\u65F6\u4E00\u5E76\u5EFA\u7ACB\u5173\u8054"
+        draftS[0] ? h(FormDialog, {
+          h,
+          React,
+          title: draftS[0].id ? "\u7F16\u8F91\u96C6\u5408" : "\u65B0\u5EFA\u96C6\u5408",
+          titleId: "wbv-set-form-title",
+          bodyClassName: "wbv-modal-body",
+          steps: [
+            {
+              key: "basic",
+              label: "\u57FA\u672C\u4FE1\u606F",
+              hint: "\u96C6\u5408\u540D\u4E0E\u5916\u89C2",
+              render: function(hh) {
+                return hh(
+                  "div",
+                  { className: "wbctl-form" },
+                  hh(
+                    C.Field,
+                    { h: hh, label: "\u96C6\u5408\u540D", hint: "\u96C6\u5408\u662F\u51ED\u636E\u7684\u5F52\u7C7B\u5BB9\u5668\uFF0C\u540D\u79F0\u5728\u96C6\u5408\u9875\u53EF\u89C1" },
+                    hh(P.Input, {
+                      h: hh,
+                      autoFocus: true,
+                      value: draftS[0].name,
+                      placeholder: "\u5982 acc_1 / \u5DE5\u4F5C\u90AE\u7BB1",
+                      onChange: function(e) {
+                        draftS[1](Object.assign({}, draftS[0], { name: e.target.value }));
+                      }
+                    })
+                  ),
+                  hh(
+                    C.Field,
+                    { h: hh, label: "\u63CF\u8FF0", hint: "\u53EF\u9009\uFF0C\u4E00\u53E5\u8BDD\u8BF4\u660E\u7528\u9014" },
+                    hh(P.Input, {
+                      h: hh,
+                      value: draftS[0].description,
+                      placeholder: "\u53EF\u9009",
+                      onChange: function(e) {
+                        draftS[1](Object.assign({}, draftS[0], { description: e.target.value }));
+                      }
+                    })
+                  ),
+                  hh(
+                    C.Field,
+                    {
+                      h: hh,
+                      label: "\u989C\u8272",
+                      hint: "\u7559\u7A7A\u4F7F\u7528\u4E3B\u9898\u5F3A\u8C03\u8272\uFF1B\u5EFA\u8BAE\u586B --wb-accent \u4E00\u7C7B\u4E3B\u9898 token\uFF0C\u4E5F\u53EF\u586B\u8272\u503C"
+                    },
+                    hh(
+                      "div",
+                      { className: "wbv-colorrow" },
+                      hh("span", {
+                        className: "wbv-colorchip",
+                        style: { background: String(draftS[0].color || "").trim() || "var(--wb-accent)" },
+                        "aria-hidden": "true"
+                      }),
+                      hh(
+                        "div",
+                        { className: "wbv-grow" },
+                        hh(P.Input, {
+                          h: hh,
+                          value: draftS[0].color,
+                          placeholder: "\u5982 --wb-accent",
+                          onChange: function(e) {
+                            draftS[1](Object.assign({}, draftS[0], { color: e.target.value }));
+                          }
+                        })
+                      )
+                    )
+                  )
+                );
               },
-              h(SearchPicker, {
-                h,
-                React,
-                mode: "multi",
-                label: "\u9009\u62E9\u51ED\u636E",
-                title: "\u4FDD\u9669\u7BB1\u91CC\u7684\u51ED\u636E",
-                items: secretsS[0].map(function(sec) {
-                  return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
-                }),
-                selected: draftS[0].secretIds,
-                onChange: function(ids) {
-                  draftS[1](Object.assign({}, draftS[0], { secretIds: ids }));
-                },
-                disabled: busyS[0],
-                classes: { root: "wbv-picker", btn: "wbv-picker-btn", btnOn: "on", menu: "wbv-picker-menu" },
-                texts: {
-                  all: "\u9009\u62E9\u51ED\u636E",
-                  selected: "\u5DF2\u9009",
-                  clear: "\u6E05\u7A7A",
-                  searchPlaceholder: "\u641C\u7D22\u51ED\u636E\u540D\u6216\u7C7B\u578B",
-                  empty: "\u4FDD\u9669\u7BB1\u8FD8\u6CA1\u6709\u51ED\u636E",
-                  noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E"
-                },
-                renderSelected: function(ctx) {
-                  return ctx.ids.length ? h("span", { className: "wbv-chips" }, ctx.ids.map(function(id) {
-                    var sec = ctx.nameOf(id) || { name: id };
-                    return h(
+              validate: function() {
+                return String(draftS[0].name || "").trim() ? "" : "\u96C6\u5408\u540D\u4E0D\u80FD\u4E3A\u7A7A";
+              }
+            },
+            {
+              key: "secrets",
+              label: "\u5173\u8054\u51ED\u636E",
+              hint: "\u53EF\u8DF3\u8FC7\uFF1B\u4FDD\u5B58\u96C6\u5408\u65F6\u4E00\u5E76\u5EFA\u7ACB\u5173\u8054",
+              optional: true,
+              render: function(hh) {
+                return hh(
+                  "div",
+                  { className: "wbctl-form" },
+                  hh(
+                    "div",
+                    { className: "full" },
+                    hh(
+                      C.Field,
+                      {
+                        h: hh,
+                        label: "\u51ED\u636E",
+                        hint: "\u641C\u7D22\u540E\u52FE\u9009\u8981\u6302\u5230\u8FD9\u4E2A\u96C6\u5408\u4E0A\u7684\u51ED\u636E\uFF1B\u7A7A\u96C6\u5408\u4E5F\u80FD\u4FDD\u5B58\uFF0C\u7A0D\u540E\u518D\u6302"
+                      },
+                      hh(SearchPicker, {
+                        h: hh,
+                        React,
+                        mode: "multi",
+                        label: "\u9009\u62E9\u51ED\u636E",
+                        title: "\u4FDD\u9669\u7BB1\u91CC\u7684\u51ED\u636E",
+                        items: secretsS[0].map(function(sec) {
+                          return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
+                        }),
+                        selected: draftS[0].secretIds,
+                        onChange: function(ids) {
+                          draftS[1](Object.assign({}, draftS[0], { secretIds: ids }));
+                        },
+                        disabled: busyS[0],
+                        classes: { root: "wbv-picker", btn: "wbv-picker-btn", btnOn: "on", menu: "wbv-picker-menu" },
+                        texts: {
+                          all: "\u9009\u62E9\u51ED\u636E",
+                          selected: "\u5DF2\u9009",
+                          clear: "\u6E05\u7A7A",
+                          searchPlaceholder: "\u641C\u7D22\u51ED\u636E\u540D\u6216\u7C7B\u578B",
+                          empty: "\u4FDD\u9669\u7BB1\u8FD8\u6CA1\u6709\u51ED\u636E",
+                          noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E"
+                        },
+                        renderSelected: function(ctx) {
+                          return ctx.ids.length ? hh("span", { className: "wbv-chips" }, ctx.ids.map(function(id) {
+                            var sec = ctx.nameOf(id) || { name: id };
+                            return hh(
+                              "span",
+                              { className: "wbv-chip", key: id },
+                              hh("span", null, sec.name),
+                              hh("button", { type: "button", className: "wbv-btn ghost", onClick: function() {
+                                ctx.toggle(id);
+                              } }, "\xD7")
+                            );
+                          })) : null;
+                        }
+                      })
+                    )
+                  )
+                );
+              },
+              validate: function() {
+                return "";
+              }
+            },
+            {
+              key: "new-secret",
+              label: "\u65B0\u5EFA\u51ED\u636E",
+              hint: "\u53EF\u8DF3\u8FC7\uFF1B\u4FDD\u5B58\u96C6\u5408\u65F6\u4E00\u5E76\u521B\u5EFA\u5E76\u6302\u4E0A",
+              optional: true,
+              render: function(hh) {
+                return hh(
+                  "div",
+                  { className: "wbctl-form" },
+                  hh(
+                    C.Field,
+                    { h: hh, label: "\u65B0\u51ED\u636E\u540D\u79F0", hint: "\u7559\u7A7A\u8868\u793A\u8FD9\u4E00\u6B65\u4E0D\u65B0\u5EFA\u51ED\u636E" },
+                    hh(P.Input, {
+                      h: hh,
+                      value: nsD[0].name,
+                      placeholder: "\u5982 \u5DE5\u4F5C\u90AE\u7BB1 / GitHub",
+                      onChange: function(e) {
+                        nsD[1](Object.assign({}, nsD[0], { name: e.target.value }));
+                      }
+                    })
+                  ),
+                  hh(
+                    C.Field,
+                    { h: hh, label: "\u7C7B\u578B\uFF08\u53EF\u591A\u9009\uFF09", hint: "\u81F3\u5C11\u4E00\u4E2A\uFF1B\u540C\u4E00\u6761\u51ED\u636E\u53EF\u540C\u65F6\u662F\u8D26\u53F7\u4E0E\u5BC6\u7801" },
+                    hh(
+                      "div",
+                      { className: "wbv-kindgrid" },
+                      K.kindChecks(hh, nsD[0].kinds, function(kind) {
+                        nsD[1](Object.assign({}, nsD[0], { kinds: K.toggleKind(nsD[0].kinds, kind) }));
+                      }, "\u65B0\u51ED\u636E\u7C7B\u578B")
+                    )
+                  ),
+                  hh(
+                    C.Field,
+                    { h: hh, label: "\u660E\u6587", hint: "\u53EA\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\uFF0C\u4FDD\u5B58\u540E\u754C\u9762\u4E0D\u56DE\u663E" },
+                    hh(SecretField, {
+                      h: hh,
+                      show: showSecretS[0],
+                      value: nsD[0].secret,
+                      placeholder: "\u5BC6\u7801 / \u624B\u673A\u53F7 / \u8BC1\u4EF6\u53F7 / token",
+                      onChange: function(v) {
+                        nsD[1](Object.assign({}, nsD[0], { secret: v }));
+                      },
+                      onToggle: function() {
+                        showSecretS[1](!showSecretS[0]);
+                      }
+                    })
+                  ),
+                  hh(
+                    "div",
+                    { className: "wbv-actions" },
+                    hh(C.Btn, {
+                      h: hh,
+                      disabled: busyS[0] || !String(nsD[0].name || "").trim() || !String(nsD[0].secret || ""),
+                      onClick: addNewSecret
+                    }, "\u52A0\u5165\u5F85\u5EFA\u6E05\u5355")
+                  ),
+                  (draftS[0].newSecrets || []).length ? hh("div", { className: "wbv-chips" }, draftS[0].newSecrets.map(function(sec, index) {
+                    return hh(
                       "span",
-                      { className: "wbv-chip", key: id },
-                      h("span", null, sec.name),
-                      h("button", { type: "button", className: "wbv-btn ghost", onClick: function() {
-                        ctx.toggle(id);
-                      } }, "\xD7")
+                      { className: "wbv-chip", key: index },
+                      hh("span", null, sec.name + " \xB7 " + K.kindsText(sec.kinds)),
+                      hh("button", {
+                        type: "button",
+                        className: "wbv-btn ghost",
+                        onClick: function() {
+                          var list = draftS[0].newSecrets.slice();
+                          list.splice(index, 1);
+                          draftS[1](Object.assign({}, draftS[0], { newSecrets: list }));
+                        }
+                      }, "\xD7")
                     );
-                  })) : null;
-                }
-              })
-            ),
-            h("div", { className: "wbv-card-title", style: { marginTop: "10px" } }, "\u6216\u76F4\u63A5\u65B0\u5EFA\u4E00\u6761\u51ED\u636E"),
-            h(
-              "div",
-              { className: "wbv-inline" },
-              h(P.Input, {
-                h,
-                placeholder: "\u65B0\u51ED\u636E\u540D\u79F0",
-                value: nsD[0].name,
-                onChange: function(e) {
-                  nsD[1](Object.assign({}, nsD[0], { name: e.target.value }));
-                }
-              }),
-              K.kindChecks(h, nsD[0].kinds, function(kind) {
-                nsD[1](Object.assign({}, nsD[0], { kinds: K.toggleKind(nsD[0].kinds, kind) }));
-              }, "\u65B0\u51ED\u636E\u7C7B\u578B"),
-              h(P.Input, {
-                h,
-                type: "password",
-                placeholder: "\u660E\u6587\uFF08\u53EA\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\uFF09",
-                value: nsD[0].secret,
-                onChange: function(e) {
-                  nsD[1](Object.assign({}, nsD[0], { secret: e.target.value }));
-                }
-              }),
-              h(C.Btn, { h, disabled: !String(nsD[0].name || "").trim() || !String(nsD[0].secret || ""), onClick: addNewSecret }, "\u6DFB\u52A0")
-            ),
-            (draftS[0].newSecrets || []).length ? h("div", { className: "wbv-chips" }, draftS[0].newSecrets.map(function(sec, index) {
-              return h(
-                "span",
-                { className: "wbv-chip", key: index },
-                h("span", null, sec.name + " \xB7 " + K.kindsText(sec.kinds)),
-                h("button", {
-                  type: "button",
-                  className: "wbv-btn ghost",
-                  onClick: function() {
-                    var list = draftS[0].newSecrets.slice();
-                    list.splice(index, 1);
-                    draftS[1](Object.assign({}, draftS[0], { newSecrets: list }));
-                  }
-                }, "\xD7")
-              );
-            })) : null,
-            h(C.Notice, { h, kind: "error", text: msgS[0] })
-          ),
-          h(
-            "div",
-            { className: "wbv-modal-foot" },
-            h("span", { className: "wbv-grow" }),
-            h(C.Btn, { h, disabled: busyS[0], onClick: function() {
-              draftS[1](null);
-            } }, "\u53D6\u6D88"),
-            h(C.Btn, { h, kind: "primary", disabled: busyS[0], onClick: saveDraft }, busyS[0] ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
-          )
-        ) : null,
+                  })) : null
+                );
+              },
+              // 只有用户在本步填了任意一项时才要求三项齐全；什么都不填=跳过，已加入清单的条目不受影响。
+              validate: function() {
+                var row = nsD[0];
+                var name = String(row.name || "").trim();
+                var secret = String(row.secret || "");
+                var kinds = row.kinds || [];
+                if (!name && !secret && !kinds.length) return "";
+                if (!name) return "\u65B0\u51ED\u636E\u9700\u8981\u586B\u5199\u540D\u79F0";
+                if (!kinds.length) return "\u65B0\u51ED\u636E\u81F3\u5C11\u8981\u9009\u4E00\u4E2A\u7C7B\u578B";
+                if (!secret) return "\u65B0\u51ED\u636E\u9700\u8981\u586B\u5199\u660E\u6587";
+                return "";
+              }
+            }
+          ],
+          submitting: busyS[0],
+          error: msgS[0],
+          onClose: busyS[0] ? null : function() {
+            draftS[1](null);
+          },
+          onSubmit: saveDraft,
+          submitText: "\u4FDD\u5B58",
+          cancelText: "\u53D6\u6D88",
+          nextText: "\u4E0B\u4E00\u6B65",
+          backText: "\u4E0A\u4E00\u6B65"
+        }) : null,
         delS[0] ? h(ConfirmDialog, {
           h,
           React,
@@ -5039,7 +5133,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.10",
+    version: "0.7.11",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

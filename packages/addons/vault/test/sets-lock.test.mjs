@@ -231,17 +231,36 @@ test("解锁态：加入凭据用共享选择器，搜索后勾选并回显 chip
   assert.ok(api.calls.some((c) => c.action === "vault.setAttachSecret" && c.args.secretId === "sec_2"), "应调用挂载接口");
 });
 
-test("解锁态：弹窗里的凭据选择同样是共享选择器", async () => {
+function inputByPlaceholder(tree, ph) {
+  return walk(tree, []).filter((n) => n.type === "input" && n.props?.placeholder === ph)[0] || null;
+}
+
+/** 走完第 1 步（填集合名）并进入第 2 步；返回当前渲染树。 */
+function toStep2(view, name) {
+  buttonByText(view.paint(), "新建集合").props.onClick();
+  let tree = view.paint();
+  inputByPlaceholder(tree, "如 acc_1 / 工作邮箱").props.onChange({ target: { value: name || "工作集合" } });
+  tree = view.paint();
+  buttonByText(tree, "下一步").props.onClick();
+  return view.paint();
+}
+
+test("解锁态：集合弹窗分三步，凭据选择在第二步且是共享选择器", async () => {
   const api = makeApi(false);
   const view = mountSets(api);
   await settle(view);
 
   buttonByText(view.paint(), "新建集合").props.onClick();
-  const tree = view.paint();
-  const pickers = byClass(tree, "wbv-picker");
-  assert.equal(pickers.length, 1, "弹窗里应有一个共享选择器");
-  assert.equal(walk(tree, []).some((n) => n.props?.["aria-label"] === "新凭据类型"), true, "「新建一条凭据」入口保留");
-  assert.match(texts(tree), /或直接新建一条凭据/);
+  const step1 = view.paint();
+  const labels = texts(step1);
+  assert.match(labels, /基本信息/, "第一步是基本信息");
+  assert.match(labels, /关联凭据/, "步骤条列出第二步");
+  assert.match(labels, /新建凭据/, "步骤条列出第三步");
+  assert.equal(byClass(step1, "wbv-picker").length, 0, "第一步不渲染凭据选择");
+
+  const tree = toStep2(view, "工作集合");
+  assert.equal(byClass(tree, "wbv-picker").length, 1, "第二步是共享凭据选择器");
+  assert.match(texts(tree), /空集合也能保存/, "第二步给出可选提示");
 
   byClass(tree, "wbv-picker-btn")[0].props.onClick({ stopPropagation() {} });
   const open = view.paint();
@@ -250,4 +269,38 @@ test("解锁态：弹窗里的凭据选择同样是共享选择器", async () =>
   assert.match(texts(view.paint()), /邮箱密码/, "已选凭据应回显");
   const trigger = walk(view.paint(), []).filter((n) => n.type === "button" && n.props["aria-haspopup"] === "dialog")[0];
   assert.match(labelOf(trigger), /选择凭据 · 1/, "触发按钮应显示已选数量");
+});
+
+test("解锁态：空名拦在第一步；第三步骤网格与明文遮罩可切换、重开不残留", async () => {
+  const api = makeApi(false);
+  const view = mountSets(api);
+  await settle(view);
+
+  buttonByText(view.paint(), "新建集合").props.onClick();
+  buttonByText(view.paint(), "下一步").props.onClick();
+  let tree = view.paint();
+  assert.match(texts(tree), /集合名不能为空/, "空名就地提示");
+  assert.equal(byClass(tree, "wbv-picker").length, 0, "校验失败停在第 1 步");
+
+  tree = toStep2(view, "工作集合");
+  buttonByText(tree, "下一步").props.onClick();
+  const step3 = view.paint();
+  assert.equal(byClass(step3, "wbv-kindgrid").length, 1, "类型多选放进网格");
+  assert.equal(walk(step3, []).filter((n) => n.props?.["aria-label"] === "新凭据类型").length, 1, "类型组仍在");
+  const masked = walk(step3, []).filter((n) => n.type === "input" && n.props.type === "password")[0];
+  assert.ok(masked, "明文默认遮罩");
+
+  const eye = walk(step3, []).filter((n) => n.type === "button" && n.props?.["aria-label"] === "显示明文")[0];
+  assert.ok(eye, "眼睛按钮带可读标签");
+  eye.props.onClick({ preventDefault() {}, stopPropagation() {}, currentTarget: null });
+  const shown = view.paint();
+  assert.ok(walk(shown, []).some((n) => n.type === "input" && n.props.type === "text"), "点眼睛后显示明文");
+
+  buttonByText(shown, "取消").props.onClick();
+  buttonByText(view.paint(), "新建集合").props.onClick();
+  assert.match(texts(view.paint()), /基本信息/, "重开回到第一步");
+  let again = toStep2(view, "二次打开");
+  buttonByText(again, "下一步").props.onClick();
+  again = view.paint();
+  assert.ok(walk(again, []).some((n) => n.type === "input" && n.props.type === "password"), "重开后明文重新遮罩");
 });

@@ -178,12 +178,18 @@ test("集合页：不再选集合类型/填账号，凭据类型改为多选", (
 
 test("集合页：新建/编辑弹窗里可勾已有凭据，也可填明文新建一条随集合保存", () => {
   const src = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
+  assert.match(src, /FormDialog/, "集合弹窗改用分步外壳");
+  assert.match(src, /"基本信息"/);
+  assert.match(src, /"关联凭据"/);
+  assert.match(src, /"新建凭据"/);
   assert.match(src, /新凭据名称/);
-  assert.match(src, /明文（只在本机加密保存）/);
+  assert.match(src, /只在本机加密保存/);
+  assert.match(src, /SecretField/, "明文改用共享小眼睛控件");
+  assert.match(src, /wbv-kindgrid/, "类型多选改用可换行网格");
   assert.match(src, /function addNewSecret\(\)/);
   assert.match(src, /newSecrets/);
   assert.match(src, /if \(secrets\.length\) body\.secrets = secrets/);
-  assert.match(src, /"添加"/);
+  assert.match(src, /"加入待建清单"/);
   const actions = fs.readFileSync(path.join(dir, "../lib/domain/actions-sets.js"), "utf8");
   assert.match(actions, /vault\.writeSecretToSet/);
   assert.match(actions, /secrets: SECRETS_INPUT/);
