@@ -542,9 +542,12 @@ export function createVault({ db, log = () => {} }) {
       throw new Error("确认短语不正确：请在输入框里手输「" + RESET_PHRASE + "」");
     }
     const passphrase = assertPassphrase(args.passphrase);
-    // 默认清空（破坏性操作宁可少留东西）；只有显式要保留才快照旧包裹、保留旧内容。
-    const keep = args.keepSecrets === true;
     const head = headerGet(db);
+    // 更旧的库（schema < 6）内容表还没迁移过，保留下来也读不出、迁不动，只能清空；
+    // 这类库真正可能踩的坑是结构没补齐（见 db.js 的 upgradeStructure），不是保留与否。
+    const legacySchema = Number(head.schema_version || 0) < 6;
+    // 默认清空（破坏性操作宁可少留东西）；只有显式要保留才快照旧包裹、保留旧内容。
+    const keep = args.keepSecrets === true && !legacySchema;
     // 先试一下这串新口令能不能解开现有的钥匙：能解开说明根本没忘，只是要从重建入口改口令。
     // 这种情况下不能换钥匙，否则把本来读得出来的数据变成读不出来——用户会当场炸。
     let reusedDek = null;

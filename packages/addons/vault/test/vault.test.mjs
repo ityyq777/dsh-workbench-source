@@ -67,6 +67,39 @@ test("A 模式初始化、加密落库、解锁/失败锁", () => {
   assert.equal(run("vault.status").locked, false);
 });
 
+test("老库（schema 5、没有 passphrase_fp 列）也能重建：结构在启动时就补齐，不报 no column", () => {
+  const db = new DatabaseSync(":memory:");
+  // 复刻 0.4/0.5 时代的表结构：header 没有 passphrase_fp，device 还带 device key 与解锁模式四列。
+  db.exec(
+    "CREATE TABLE vault_header (id INTEGER PRIMARY KEY CHECK (id = 1), schema_version INTEGER NOT NULL DEFAULT 3, salt TEXT NOT NULL, kdf TEXT NOT NULL, wrapped_dek TEXT NOT NULL, passphrase_rev INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, rev INTEGER NOT NULL DEFAULT 1)",
+  );
+  db.exec(
+    "CREATE TABLE vault_device (id TEXT PRIMARY KEY, idle_timeout_sec INTEGER NOT NULL DEFAULT 900, last_unlock_at INTEGER, device_key TEXT NOT NULL DEFAULT '', device_key_hash TEXT NOT NULL DEFAULT '', unlock_mode TEXT NOT NULL DEFAULT 'passphrase', auto_unlock INTEGER NOT NULL DEFAULT 0, reveal_policy TEXT NOT NULL DEFAULT 'ask', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, rev INTEGER NOT NULL DEFAULT 1)",
+  );
+  ensureSchema(db);
+  assert.equal(hasColumn(db, "vault_header", "passphrase_fp"), true, "ensureSchema 必须与版本无关地补列");
+  assert.equal(hasColumn(db, "vault_device", "device_key"), false, "结构升级要丢掉设备 key 列");
+
+  const salt = randomBytes(16).toString("base64");
+  const oldKek = deriveKey("old-pass-1234", salt, KDF_DEFAULT);
+  db.prepare(
+    "INSERT INTO vault_header(id, schema_version, salt, kdf, wrapped_dek, passphrase_rev, created_at, updated_at, rev) VALUES(1, 5, ?, ?, ?, 1, 11, 11, 1)",
+  ).run(salt, JSON.stringify(KDF_DEFAULT), seal(oldKek, randomBytes(32), "vault:dek"), );
+
+  const vault = createVault({ db });
+  const actions = new Map();
+  registerVaultActions({ db, now: () => Date.now(), action: (name, def) => actions.set(name, def) }, vault, createGroups({ db }));
+  const run = (name, args = {}) => actions.get(name).execute(args, { origin: "ui" });
+
+  // 重建：老库不该抛 "vault_header has no column passphrase_fp"。
+  const out = run("vault.reset", { confirm: "重置保险箱", passphrase: PASS, keepSecrets: true });
+  assert.equal(out.ok, true);
+  assert.equal(out.kept, false, "schema < 6 的库内容还没迁移，保留没有意义，应强制清空");
+  assert.equal(hasColumn(db, "vault_header", "passphrase_fp"), true);
+  assert.match(String(headerGet(db).passphrase_fp), /^[0-9a-f]{8}$/, "重建后指纹应写成新算法");
+  assert.equal(run("vault.status").legacy, null);
+});
+
 test("主口令指纹只认口令本身：换 salt、重建、换设备都不变", () => {
   const a = makeVault();
   const b = makeVault();

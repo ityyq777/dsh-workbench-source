@@ -194,7 +194,48 @@ export function ensureSchema(db) {
   for (const sql of VAULT_DDL) db.exec(sql);
   migrateV1(db);
   migrateV4(db);
+  upgradeStructure(db);
   migrateV7(db);
+}
+
+/**
+ * 纯结构升级：与 schema_version 无关，任何老库、任何一次启动都要先补齐。
+ *
+ * 为什么单独抽出来：migrateV7 只管「已经到 6」的库，更旧的库（5 及以下）要等解锁时的数据迁移
+ * 才补表结构。可「忘记主口令重建」恰恰发生在锁定状态、且用户可能就是在一台没解锁过的老机器上——
+ * 那时 headerSet 会写 passphrase_fp，而列还不存在，于是报 "vault_header has no column passphrase_fp"。
+ * 结构类改动不需要 DEK，没有理由推迟到解锁。
+ */
+export function upgradeStructure(db) {
+  if (!tableExists(db, "vault_header")) return;
+  if (!hasColumn(db, "vault_header", "passphrase_fp")) {
+    db.exec("ALTER TABLE vault_header ADD COLUMN passphrase_fp TEXT NOT NULL DEFAULT ''");
+  }
+  if (!tableExists(db, "vault_device")) return;
+  const cols = columnNames(db, "vault_device");
+  const stale = ["device_key", "device_key_hash", "unlock_mode", "auto_unlock", "reveal_policy"].some((c) => cols.includes(c));
+  if (!stale && cols.includes("passphrase_rev_seen")) return;
+  tx(db, () => {
+    db.exec(
+      "CREATE TABLE vault_device_next (" +
+        "id TEXT PRIMARY KEY," +
+        "idle_timeout_sec INTEGER NOT NULL DEFAULT 900," +
+        "last_unlock_at INTEGER," +
+        "passphrase_rev_seen INTEGER NOT NULL DEFAULT 0," +
+        "created_at INTEGER NOT NULL," +
+        "updated_at INTEGER NOT NULL," +
+        "rev INTEGER NOT NULL DEFAULT 1" +
+        ")",
+    );
+    db.exec(
+      "INSERT INTO vault_device_next(id, idle_timeout_sec, last_unlock_at, passphrase_rev_seen, created_at, updated_at, rev) " +
+        "SELECT id, idle_timeout_sec, last_unlock_at, " +
+        (cols.includes("passphrase_rev_seen") ? "passphrase_rev_seen" : "0") +
+        ", created_at, updated_at, rev FROM vault_device",
+    );
+    db.exec("DROP TABLE vault_device");
+    db.exec("ALTER TABLE vault_device_next RENAME TO vault_device");
+  });
 }
 
 /**
@@ -210,28 +251,7 @@ export function migrateV7(db) {
   const version = Number(head.schema_version || 0);
   if (version < 6 || version >= 7) return;
   tx(db, () => {
-    if (!hasColumn(db, "vault_header", "passphrase_fp")) {
-      db.exec("ALTER TABLE vault_header ADD COLUMN passphrase_fp TEXT NOT NULL DEFAULT ''");
-    }
-    if (tableExists(db, "vault_device")) {
-      db.exec(
-        "CREATE TABLE vault_device_next (" +
-          "id TEXT PRIMARY KEY," +
-          "idle_timeout_sec INTEGER NOT NULL DEFAULT 900," +
-          "last_unlock_at INTEGER," +
-          "passphrase_rev_seen INTEGER NOT NULL DEFAULT 0," +
-          "created_at INTEGER NOT NULL," +
-          "updated_at INTEGER NOT NULL," +
-          "rev INTEGER NOT NULL DEFAULT 1" +
-          ")",
-      );
-      db.exec(
-        "INSERT INTO vault_device_next(id, idle_timeout_sec, last_unlock_at, passphrase_rev_seen, created_at, updated_at, rev) " +
-          "SELECT id, idle_timeout_sec, last_unlock_at, passphrase_rev_seen, created_at, updated_at, rev FROM vault_device",
-      );
-      db.exec("DROP TABLE vault_device");
-      db.exec("ALTER TABLE vault_device_next RENAME TO vault_device");
-    }
+    upgradeStructure(db);
     headerSet(db, { schema_version: 7 });
   });
 }
@@ -298,6 +318,10 @@ export function headerGet(db) {
 }
 
 export function headerSet(db, patch = {}) {
+  // 兜底：老库可能还没补 passphrase_fp（例如从更旧版本直接走重建），写入前先保证列存在。
+  if (tableExists(db, "vault_header") && !hasColumn(db, "vault_header", "passphrase_fp")) {
+    db.exec("ALTER TABLE vault_header ADD COLUMN passphrase_fp TEXT NOT NULL DEFAULT ''");
+  }
   const cur = headerGet(db) || {};
   const next = {
     schema_version: patch.schema_version ?? cur.schema_version ?? SCHEMA_VERSION,
