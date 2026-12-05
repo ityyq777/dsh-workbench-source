@@ -184,7 +184,7 @@ test("锁定态：整页让位，不渲染集合/凭据信息也不发列表请�
   assert.doesNotMatch(body, /工作邮箱/, "锁定时不得渲染集合名");
   assert.doesNotMatch(body, /邮箱密码/, "锁定时不得渲染凭据名");
   assert.equal(byClass(tree, "wbv-split").length, 0, "锁定时不应渲染列表/详情分栏");
-  assert.equal(buttonByText(tree, "新建集合"), null, "锁定时不渲染新建入口");
+  assert.equal(buttonByText(tree, "新建凭据集"), null, "锁定时不渲染新建入口");
   assert.equal(buttonByText(tree, "刷新"), null, "锁定时不渲染刷新入口");
 
   const listCalls = api.calls.filter((c) => ["vault.setList", "vault.setGet", "vault.secretList", "vault.groupList"].indexOf(c.action) >= 0);
@@ -250,7 +250,7 @@ function inputByPlaceholder(tree, ph) {
 
 /** 走完第 1 步（填集合名）并进入第 2 步；返回当前渲染树。 */
 function toStep2(view, name) {
-  buttonByText(view.paint(), "新建集合").props.onClick();
+  buttonByText(view.paint(), "新建凭据集").props.onClick();
   let tree = view.paint();
   inputByPlaceholder(tree, "如 acc_1 / 工作邮箱").props.onChange({ target: { value: name || "工作集合" } });
   tree = view.paint();
@@ -335,12 +335,12 @@ test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选�
   const view = mountSets(api);
   await settle(view);
 
-  buttonByText(view.paint(), "新建集合").props.onClick();
+  buttonByText(view.paint(), "新建凭据集").props.onClick();
   const step1 = view.paint();
   const labels = texts(step1);
   assert.match(labels, /基本信息/, "第一步是基本信息");
   assert.match(labels, /关联凭据/, "步骤条列出第二步");
-  assert.doesNotMatch(labels, /新建凭据/, "集合弹窗不再兼任新建凭据入口");
+  assert.doesNotMatch(labels, /新凭据名称|新凭据需要/, "集合弹窗不再兼任新建凭据入口");
   assert.match(labels, /1 \/ 2/, "步骤计数按两步算");
   assert.equal(byClass(step1, "wbck").length, 0, "第一步不渲染凭据清单");
 
@@ -349,7 +349,7 @@ test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选�
   assert.equal(byClass(tree, "wbck-input").length, 1, "清单自带搜索框，不用再点按钮展开");
   assert.equal(walk(tree, []).filter((n) => n.type === "button" && n.props["aria-haspopup"] === "dialog").length, 0,
     "不再有展开浮层的触发器");
-  assert.match(texts(tree), /空集合也能保存/, "第二步给出可选提示");
+  assert.match(texts(tree), /空凭据集也能保存/, "第二步给出可选提示");
   assert.match(texts(tree), /2 \/ 2/, "末步进度显示 2 / 2");
   assert.ok(buttonByText(tree, "保存"), "末步按钮直接是保存");
   assert.equal(buttonByText(tree, "下一步"), null, "末步不再出现下一步");
@@ -372,10 +372,10 @@ test("解锁态：空名拦在第一步；弹窗只剩两步，新建凭据整�
   const view = mountSets(api);
   await settle(view);
 
-  buttonByText(view.paint(), "新建集合").props.onClick();
+  buttonByText(view.paint(), "新建凭据集").props.onClick();
   buttonByText(view.paint(), "下一步").props.onClick();
   let tree = view.paint();
-  assert.match(texts(tree), /集合名不能为空/, "空名就地提示");
+  assert.match(texts(tree), /凭据集名不能为空/, "空名就地提示");
   assert.equal(byClass(tree, "wbck").length, 0, "校验失败停在第 1 步");
 
   tree = toStep2(view, "工作集合");
@@ -384,11 +384,11 @@ test("解锁态：空名拦在第一步；弹窗只剩两步，新建凭据整�
   assert.equal(flat.filter((n) => n.props?.["aria-label"] === "新凭据类型").length, 0, "没有新凭据类型组");
   assert.equal(flat.filter((n) => n.type === "input" && n.props.type === "password").length, 0, "弹窗里没有明文输入");
   assert.equal(flat.filter((n) => n.type === "button" && labelOf(n) === "加入待建清单").length, 0, "没有加入待建清单入口");
-  assert.doesNotMatch(texts(tree), /新建凭据|新凭据名称|新凭据需要/, "弹窗里找不到新建凭据相关文案");
+  assert.doesNotMatch(texts(tree), /新凭据名称|新凭据需要|加入待建清单/, "弹窗里找不到新建凭据相关文案");
 
   // 重开不残留：取消后再新建，仍从第一步开始，第二步只有凭据选择。
   buttonByText(tree, "取消").props.onClick();
-  buttonByText(view.paint(), "新建集合").props.onClick();
+  buttonByText(view.paint(), "新建凭据集").props.onClick();
   assert.match(texts(view.paint()), /基本信息/, "重开回到第一步");
   const again = toStep2(view, "二次打开");
   assert.equal(byClass(again, "wbck").length, 1, "第二步仍然直接铺出共享勾选清单");

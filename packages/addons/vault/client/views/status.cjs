@@ -194,7 +194,7 @@ module.exports = function StatusView(props) {
     ]),
     h("div", { className: "wbv-stats" },
       h(P.Stat, { h: h, label: "凭据数量", value: status.secretCount || 0 }),
-      h(P.Stat, { h: h, label: "分组数量", value: status.groupCount || 0 }),
+      h(P.Stat, { h: h, label: "凭据集组数量", value: status.groupCount || 0 }),
       h(P.Stat, { h: h, label: "主口令指纹", value: status.passphraseHint || "—", hint: "各设备显示一致即同一个主口令" }),
       h(P.Stat, { h: h, label: "上次解锁", value: C.fmtTime(status.lastUnlockAt, lang) })),
     h(C.Notice, { h: h, kind: "info", text: "主口令指纹 " + (status.passphraseHint || "—") + "：由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。" }),

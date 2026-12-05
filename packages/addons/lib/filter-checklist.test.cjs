@@ -92,3 +92,40 @@ test("nearBottom：距底部 24px 内算触底，默认阈值生效", () => {
     assert.equal(nearBottom({ scrollTop: 80, clientHeight: 100, scrollHeight: 220 }, 40), true);
     assert.equal(nearBottom(null), false);
 });
+
+test("清单：disabledIds 只禁用在写库的那一行，其余行仍可点", () => {
+    const out = html({
+        items: [
+            { id: "a", name: "A" },
+            { id: "b", name: "B" },
+        ],
+        selected: ["a"],
+        disabledIds: ["a"],
+    });
+    const tags = out.match(/<input[^>]*>/g) || [];
+    const checks = tags.filter((tag) => /type="checkbox"/.test(tag));
+    assert.equal(checks.length, 2);
+    assert.match(checks[0], /disabled=""/);
+    assert.doesNotMatch(checks[1], /disabled=""/);
+});
+
+test("清单：hideClear 时不渲染清空，selectedSuffix 接在已选计数后面", () => {
+    const shown = html({ items: [{ id: "a", name: "A" }], selected: ["a"], selectedSuffix: " 个分组" });
+    assert.match(shown, /已选 1 个分组/);
+    assert.match(shown, /wbck-clear/);
+
+    const hidden = html({ items: [{ id: "a", name: "A" }], selected: ["a"], hideClear: true });
+    assert.match(hidden, /已选 1/);
+    assert.doesNotMatch(hidden, /wbck-clear/);
+});
+
+test("清单：每项的 dot 只在传了颜色时渲染小色点", () => {
+    const out = html({
+        items: [
+            { id: "a", name: "A", dot: "var(--wb-accent)" },
+            { id: "b", name: "B" },
+        ],
+        selected: [],
+    });
+    assert.equal((out.match(/wbck-dot/g) || []).length, 1);
+});

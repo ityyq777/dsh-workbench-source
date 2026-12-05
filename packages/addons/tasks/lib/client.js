@@ -85,6 +85,12 @@ var require_filter_checklist = __commonJS({
       var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
       var selectAllText = props.selectAllText || "\u5168\u9009";
       var single = props.mode === "single";
+      var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
+      var hideClear = props.hideClear === true;
+      var selectedSuffix = props.selectedSuffix || "";
+      var rowDisabled = function(id) {
+        return disabled || disabledIds.indexOf(String(id)) >= 0;
+      };
       var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
       function toggle(id) {
         if (disabled) return;
@@ -98,7 +104,7 @@ var require_filter_checklist = __commonJS({
         "div",
         { className: "wbck-head" },
         h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
-        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
+        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
         !single && onSelectAll ? h("button", {
           type: "button",
           className: "wbck-all",
@@ -109,7 +115,7 @@ var require_filter_checklist = __commonJS({
             onSelectAll();
           }
         }, selectAllText) : null,
-        !single && (selected.length || query) ? h("button", {
+        !single && !hideClear && (selected.length || query) ? h("button", {
           type: "button",
           className: "wbck-clear",
           title: clearText,
@@ -151,11 +157,16 @@ var require_filter_checklist = __commonJS({
             h("input", {
               type: "checkbox",
               checked: on,
-              disabled,
+              disabled: rowDisabled(x.id),
               onChange: function() {
                 toggle(x.id);
               }
             }),
+            x.dot ? h("span", {
+              className: "wbck-dot",
+              style: { background: x.dot },
+              "aria-hidden": "true"
+            }) : null,
             h("span", { className: "wbck-nm", title: x.name }, x.name),
             x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
           );
@@ -7207,6 +7218,7 @@ var require_filter_checklist_styles = __commonJS({
       '.wbck-opt[role="radio"]{appearance:none;width:100%;box-sizing:border-box;border:0;background:transparent;color:inherit;font:inherit;text-align:left}',
       '.wbck-opt[role="radio"]:disabled{opacity:.55;cursor:not-allowed}',
       '.wbck-opt[role="radio"]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}',
+      ".wbck-dot{flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent)}",
       ".wbck-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbck-meta{margin-left:auto;flex:none;font-size:11.5px;color:var(--wb-muted)}",
       ".wbck-note{font-size:12px;color:var(--wb-muted);padding:8px 6px}",

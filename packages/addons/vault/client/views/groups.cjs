@@ -1,8 +1,8 @@
 "use strict";
 /**
- * 分组与关联：左侧分组、右侧看组内集合与凭据；明文只在行内小眼睛里出现。
+ * 凭据集组：左侧凭据集组、右侧看组内凭据集与凭据；明文只在行内小眼睛里出现。
  *
- * 明文只活在 revealedS 里：切换分组、刷新列表、锁定即清空；不写日志、不进 URL。
+ * 明文只活在 revealedS 里：切换凭据集组、刷新列表、锁定即清空；不写日志、不进 URL。
  */
 var C = require("../ui/common.cjs");
 var P = require("../ui/page.cjs");
@@ -27,10 +27,10 @@ module.exports = function GroupsView(props) {
   var listS = React.useState({ loading: true, rows: [], error: "" });
   var msgS = React.useState("");
   var busyS = React.useState(false);
-  // 分组表单：新建与编辑共用同一份（mode: create|edit）。挂载集合只在表单里改，
+  // 凭据集组表单：新建与编辑共用同一份（mode: create|edit）。挂载凭据集只在表单里改，
   // 右栏详情保持只读预览——用户在详情里点一下 checkbox 就直接落库，是之前最容易误触的路径。
   var formS = React.useState(null); // { mode, id, name, description, setIds, error, busy }
-  // 右侧详情：当前选中的分组 + 组内每个集合的凭据；切组即重建，避免串数据。
+  // 右侧详情：当前选中的凭据集组 + 组内每个凭据集的凭据；切组即重建，避免串数据。
   var activeS = React.useState(null);
   var detailS = React.useState({ id: null, rows: [], loading: false, error: "" });
   var revealedS = React.useState({}); // { [secretId]: { plain, show, loading } }
@@ -61,7 +61,7 @@ module.exports = function GroupsView(props) {
       if (inflight.seq !== seq) return;
       listS[1]({ loading: false, rows: (r[0] && r[0].items) || [], error: "" });
       setsS[1]((r[1] && r[1].items) || []);
-      // 选中的分组被删/改名时，用最新列表里的那一份替换。
+      // 选中的凭据集组被删/改名时，用最新列表里的那一份替换。
       var cur = activeS[0];
       if (cur) {
         var hit = ((r[0] && r[0].items) || []).filter(function (g) { return g.id === cur.id; })[0];
@@ -121,7 +121,7 @@ module.exports = function GroupsView(props) {
     patchForm({ setIds: next });
   }
 
-  // 建组弹窗的集合清单：200ms 防抖走后端模糊搜索；接口不分页，本地每页 20 条切片。
+  // 建组弹窗的凭据集清单：200ms 防抖走后端模糊搜索；接口不分页，本地每页 20 条切片。
   var PICK_PAGE = 20;
   var pickOpen = Boolean(formS[0]);
   var pickQ = pickS[0].q;
@@ -153,7 +153,7 @@ module.exports = function GroupsView(props) {
     pickS[1](function (old) { return Object.assign({}, old, { q: "", page: 1 }); });
   }
 
-  // 挂/摘一批集合：逐条发（接口幂等），返回失败条数；部分失败只提示，不回滚分组。
+  // 挂/摘一批凭据集：逐条发（接口幂等），返回失败条数；部分失败只提示，不回滚凭据集组。
   function syncSets(groupId, setIds) {
     return Promise.all(setIds.map(function (setId) {
       return C.call(api, "vault.groupAttachSet", { groupId: groupId, setId: setId }).then(
@@ -178,7 +178,7 @@ module.exports = function GroupsView(props) {
   function submitForm() {
     var f = formS[0];
     if (!f) return;
-    if (!f.name.trim()) return patchForm({ error: "分组名称不能为空" });
+    if (!f.name.trim()) return patchForm({ error: "凭据集组名称不能为空" });
     var name = f.name.trim();
     var description = f.description.trim();
     patchForm({ busy: true, error: "" });
@@ -187,16 +187,16 @@ module.exports = function GroupsView(props) {
       C.call(api, "vault.groupCreate", { name: name, description: description }).then(function (r) {
         return syncSets(r && r.id, f.setIds || []).then(function (failed) {
           formS[1](null);
-          msgS[1](failed ? "分组已创建，" + failed + " 个集合挂载失败，可再次编辑补挂" : "");
+          msgS[1](failed ? "凭据集组已创建，" + failed + " 个凭据集挂载失败，可再次编辑补挂" : "");
           load();
         });
       }).catch(function (e) { patchForm({ busy: false, error: C.errText(e) }); });
       return;
     }
 
-    // 编辑：名称/描述没改就不发 groupUpdate；集合只对差异逐条挂/摘（幂等，重复提交安全）。
+    // 编辑：名称/描述没改就不发 groupUpdate；凭据集只对差异逐条挂/摘（幂等，重复提交安全）。
     var group = listS[0].rows.filter(function (g) { return g.id === f.id; })[0];
-    if (!group) return patchForm({ busy: false, error: "这个分组已不存在，请刷新后再试" });
+    if (!group) return patchForm({ busy: false, error: "这个凭据集组已不存在，请刷新后再试" });
     var attached = setsOfGroup(group).map(function (set) { return set.id; });
     var toAdd = (f.setIds || []).filter(function (id) { return attached.indexOf(id) < 0; });
     var toRemove = attached.filter(function (id) { return (f.setIds || []).indexOf(id) < 0; });
@@ -210,12 +210,12 @@ module.exports = function GroupsView(props) {
     }).then(function (counts) {
       var failed = (counts[0] || 0) + (counts[1] || 0);
       formS[1](null);
-      msgS[1](failed ? "分组已保存，" + failed + " 个集合调整失败，可再次编辑补做" : "");
+      msgS[1](failed ? "凭据集组已保存，" + failed + " 个凭据集调整失败，可再次编辑补做" : "");
       load();
     }).catch(function (e) { patchForm({ busy: false, error: C.errText(e) }); });
   }
 
-  // 桌面端 webview 不支持 window.prompt，删除分组用应用内确认弹层（可选接收分组）。
+  // 桌面端 webview 不支持 window.prompt，删除凭据集组用应用内确认弹层（可选接收凭据集组）。
   function remove(row) { delS[1]({ row: row, moveTo: "" }); }
   function confirmRemove() {
     var d = delS[0];
@@ -243,7 +243,7 @@ module.exports = function GroupsView(props) {
     return setsS[0].filter(function (set) { return (set.groupIds || []).indexOf(row.id) >= 0; });
   }
 
-  // 右侧详情：选中分组后按组内集合逐个取凭据（setGet 已带类型与关联备注）。
+  // 右侧详情：选中凭据集组后按组内凭据集逐个取凭据（setGet 已带类型与关联备注）。
   var active = activeS[0];
   var activeSets = active ? setsOfGroup(active) : [];
   var activeSetKey = activeSets.map(function (set) { return set.id; }).join(",");
@@ -335,16 +335,16 @@ module.exports = function GroupsView(props) {
   var secretColumns = [
     { key: "name", label: "名称" },
     { key: "kind", label: "类型" },
-    { key: "note", label: "本集合备注" },
+    { key: "note", label: "本凭据集备注" },
     { key: "plain", label: "明文" },
     { key: "updated", label: "更新时间" },
   ];
 
-  // 右栏主体：组内每个集合一段，段内是该集合的凭据（行内小眼睛看明文）。
+  // 右栏主体：组内每个凭据集一段，段内是该凭据集的凭据（行内小眼睛看明文）。
   function renderGroupSets() {
     if (activeSets.length === 0) {
       return h("div", { className: "wbv-muted", style: { marginTop: "10px" } },
-        "这个分组还没挂集合。点右上角「编辑」把集合挂进来，组里就会带上它们的凭据。");
+        "这个凭据集组还没挂凭据集。点右上角「编辑」把凭据集挂进来，组里就会带上它们的凭据。");
     }
     return h(React.Fragment, null, activeSets.map(function (set, i) {
       var hit = detailS[0].id === active.id
@@ -353,7 +353,7 @@ module.exports = function GroupsView(props) {
       var body;
       if (!hit || detailS[0].loading) body = h("div", { className: "wbv-muted" }, "读取中…");
       else if (hit.error) body = h(C.Notice, { h: h, kind: "error", text: hit.error });
-      else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "这个集合还没有凭据。");
+      else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "这个凭据集还没有凭据。");
       else body = h(P.DataTable, {
         h: h,
         label: set.name + " 的凭据",
@@ -385,7 +385,7 @@ module.exports = function GroupsView(props) {
         h("span", { className: "wbv-grow" }),
         h("span", { className: "wbv-pill" }, (row.secretCount || 0) + " 条")),
       h("div", { className: "wbv-item-sub" },
-        (row.description || "—") + " · " + sets.length + " 个集合"));
+        (row.description || "—") + " · " + sets.length + " 个凭据集"));
   }
 
   if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
@@ -394,11 +394,11 @@ module.exports = function GroupsView(props) {
   return h("div", { className: "wbv" },
     h(P.PageHead, {
       h: h,
-      title: "分组与关联",
-      sub: "业务模块（站点、连接器等）把自己的对象关联到分组，再按组取用组内凭据；关联引用保存在保险箱，不要求模块依赖 sites。",
+      title: "凭据集组",
+      sub: "业务模块（站点、连接器等）把自己的对象关联到凭据集组，再按组取用组内凭据；关联引用保存在保险箱，不要求模块依赖 sites。",
       actions: [
         h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新")),
-        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus, "新建分组")),
+        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus, "新建凭据集组")),
       ],
     }),
     h(C.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
@@ -406,17 +406,17 @@ module.exports = function GroupsView(props) {
     h("div", { className: "wbv-split" },
       h("div", { className: "wbv-list" },
         listS[0].loading
-          ? h(C.Empty, { h: h, text: "读取分组…" })
+          ? h(C.Empty, { h: h, text: "读取凭据集组…" })
           : rows.length === 0
             ? h(P.EmptyState, {
                 h: h,
-                title: "还没有分组",
-                hint: "建一个组，把集合挂进来，再把模块对象关联到组。",
-              }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, "新建分组"))
+                title: "还没有凭据集组",
+                hint: "建一个组，把凭据集挂进来，再把模块对象关联到组。",
+              }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, "新建凭据集组"))
             : rows.map(renderItem)),
       h(P.Card, { h: h },
         !active
-          ? h(C.Empty, { h: h, text: "左侧选一个分组，查看组内集合与凭据。" })
+          ? h(C.Empty, { h: h, text: "左侧选一个凭据集组，查看组内凭据集与凭据。" })
           : h(React.Fragment, null,
               h("div", { className: "wbv-card-head" },
                 h("h3", { className: "wbv-card-title" }, active.name),
@@ -426,14 +426,14 @@ module.exports = function GroupsView(props) {
                     onClick: function () { openEdit(active); },
                   }, iconLabel(h, GLYPHS["pencil"], "编辑")),
                   h(C.Btn, { h: h, onClick: function () { showSubjects(active); } }, "关联对象"),
-                  h(C.Btn, { h: h, kind: "danger", onClick: function () { remove(active); } }, "删除分组"))),
+                  h(C.Btn, { h: h, kind: "danger", onClick: function () { remove(active); } }, "删除凭据集组"))),
               h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "未填写描述"),
 
-              h("div", { className: "wbv-label" }, "挂载集合"),
+              h("div", { className: "wbv-label" }, "挂载凭据集"),
               // 只读预览：改挂载统一走「编辑」，避免在详情里误点一下就改库。
               activeSets.length === 0
-                ? h("div", { className: "wbv-muted" }, "未挂载集合")
+                ? h("div", { className: "wbv-muted" }, "未挂载凭据集")
                 : h("div", { className: "wbv-chips" }, activeSets
                     .slice()
                     .sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "zh-Hans-CN"); })
@@ -448,7 +448,7 @@ module.exports = function GroupsView(props) {
     formS[0] ? h(Dialog, {
       h: h,
       React: React,
-      title: formS[0].mode === "edit" ? "编辑分组" : "新建分组",
+      title: formS[0].mode === "edit" ? "编辑凭据集组" : "新建凭据集组",
       titleId: "wbv-group-form-title",
       busy: formS[0].busy,
       onClose: closeForm,
@@ -457,7 +457,7 @@ module.exports = function GroupsView(props) {
       autoFocus: false,
     },
       h("div", { className: "wbv-modal-body" },
-        h(C.Field, { h: h, label: "分组名称" },
+        h(C.Field, { h: h, label: "凭据集组名称" },
           h(P.Input, {
             h: h,
             value: formS[0].name,
@@ -474,7 +474,7 @@ module.exports = function GroupsView(props) {
             disabled: formS[0].busy,
             onChange: function (e) { patchForm({ description: e.target.value }); },
           })),
-        h(C.Field, { h: h, label: "集合（可多选）", hint: "勾选的集合会一并挂到这个分组" },
+        h(C.Field, { h: h, label: "凭据集（可多选）", hint: "勾选的凭据集会一并挂到这个凭据集组" },
           h(FilterChecklist, {
             items: pickS[0].rows.slice(0, pickS[0].page * PICK_PAGE).map(function (set) {
               return { id: set.id, name: set.name, meta: (set.secretCount || 0) + " 条" };
@@ -483,17 +483,17 @@ module.exports = function GroupsView(props) {
             onToggle: toggleFormSet,
             query: pickS[0].q,
             onQuery: pickQuery,
-            title: "全部集合",
+            title: "全部凭据集",
             total: pickS[0].rows.length,
             selectedText: "已选",
             clearText: "清空",
             onClear: pickClear,
-            searchPlaceholder: "搜索集合名、账号或描述",
+            searchPlaceholder: "搜索凭据集名、账号或描述",
             loading: pickS[0].loading,
             hasMore: pickS[0].page * PICK_PAGE < pickS[0].rows.length,
             onLoadMore: pickMore,
-            emptyText: "还没有集合，可先建组，再到「集合」页新建",
-            noMatchText: "没有匹配的集合",
+            emptyText: "还没有凭据集，可先建组，再到「凭据集」页新建",
+            noMatchText: "没有匹配的凭据集",
             noMoreText: pickS[0].rows.length > PICK_PAGE ? "没有更多" : "",
             loadingText: "加载中…",
             disabled: formS[0].busy,
@@ -511,22 +511,22 @@ module.exports = function GroupsView(props) {
     delS[0] ? h(ConfirmDialog, {
       h: h,
       React: React,
-      title: "删除分组「" + delS[0].row.name + "」？",
-      message: "只删除分组与集合、关联对象的绑定，凭据与集合本身都保留。",
+      title: "删除凭据集组「" + delS[0].row.name + "」？",
+      message: "只删除凭据集组与凭据集、关联对象的绑定，凭据与凭据集本身都保留。",
       confirmText: "确认删除",
       busyText: "删除中…",
       busy: busyS[0],
       onCancel: function () { if (!busyS[0]) delS[1](null); },
       onConfirm: confirmRemove,
     },
-      h(C.Field, { h: h, label: "组内集合改挂到", hint: "留空表示从所有分组移出（集合与凭据不删）" },
+      h(C.Field, { h: h, label: "组内凭据集改挂到", hint: "留空表示从所有凭据集组移出（凭据集与凭据不删）" },
         h(P.Select, {
           h: h,
           value: delS[0].moveTo,
           disabled: busyS[0],
           onChange: function (e) { delS[1]({ row: delS[0].row, moveTo: e.target.value }); },
         },
-          h("option", { value: "" }, "不转移（移出分组）"),
+          h("option", { value: "" }, "不转移（移出凭据集组）"),
           rows.filter(function (g) { return g.id !== delS[0].row.id; }).map(function (g) {
             return h("option", { key: g.id, value: g.id }, g.name);
           })))) : null,
@@ -541,7 +541,7 @@ module.exports = function GroupsView(props) {
       h("div", { className: "wbv-modal-body" },
         subjectsS[0].loading ? h(C.Empty, { h: h, text: "读取中…" })
           : subjectsS[0].error ? h(C.Notice, { h: h, kind: "error", text: subjectsS[0].error })
-          : subjectsS[0].items.length === 0 ? h(P.EmptyState, { h: h, title: "还没有模块关联到这个分组", hint: "关联在业务方界面里设置（例如站点记录页的「凭据分组」）；这里只读。" })
+          : subjectsS[0].items.length === 0 ? h(P.EmptyState, { h: h, title: "还没有模块关联到这个凭据集组", hint: "关联在业务方界面里设置（例如站点记录页的「凭据集组」）；这里只读。" })
           : h(P.DataTable, {
               h: h,
               label: "关联对象",
@@ -555,6 +555,6 @@ module.exports = function GroupsView(props) {
               },
             })),
       h("div", { className: "wbv-modal-foot" },
-        h("span", { className: "wbv-muted wbv-grow" }, "关联在业务方界面里设置（例如站点记录页的「凭据分组」）；这里只读。"),
+        h("span", { className: "wbv-muted wbv-grow" }, "关联在业务方界面里设置（例如站点记录页的「凭据集组」）；这里只读。"),
         h(C.Btn, { h: h, onClick: function () { subjectsS[1](null); } }, "关闭"))) : null);
 };

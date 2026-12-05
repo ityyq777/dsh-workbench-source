@@ -4380,6 +4380,12 @@ var require_filter_checklist = __commonJS({
       var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
       var selectAllText = props.selectAllText || "\u5168\u9009";
       var single = props.mode === "single";
+      var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
+      var hideClear = props.hideClear === true;
+      var selectedSuffix = props.selectedSuffix || "";
+      var rowDisabled = function(id) {
+        return disabled || disabledIds.indexOf(String(id)) >= 0;
+      };
       var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
       function toggle(id) {
         if (disabled) return;
@@ -4393,7 +4399,7 @@ var require_filter_checklist = __commonJS({
         "div",
         { className: "wbck-head" },
         h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
-        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
+        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
         !single && onSelectAll ? h("button", {
           type: "button",
           className: "wbck-all",
@@ -4404,7 +4410,7 @@ var require_filter_checklist = __commonJS({
             onSelectAll();
           }
         }, selectAllText) : null,
-        !single && (selected.length || query) ? h("button", {
+        !single && !hideClear && (selected.length || query) ? h("button", {
           type: "button",
           className: "wbck-clear",
           title: clearText,
@@ -4446,11 +4452,16 @@ var require_filter_checklist = __commonJS({
             h("input", {
               type: "checkbox",
               checked: on,
-              disabled,
+              disabled: rowDisabled(x.id),
               onChange: function() {
                 toggle(x.id);
               }
             }),
+            x.dot ? h("span", {
+              className: "wbck-dot",
+              style: { background: x.dot },
+              "aria-hidden": "true"
+            }) : null,
             h("span", { className: "wbck-nm", title: x.name }, x.name),
             x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
           );

@@ -1,10 +1,10 @@
 "use strict";
 /**
- * 集合页：集合可复用（挂多个分组、装多条凭据）；
- * 集合不再区分类型，条目只按 id 区分；账号本身是一条 kind=account 的凭据；
+ * 凭据集页：凭据集可复用（挂多个凭据集组、装多条凭据）；
+ * 凭据集不再区分类型，条目只按 id 区分；账号本身是一条 kind=account 的凭据；
  * 详情页只读：加入/移出凭据只在「编辑」面板里做，外围不再提供写操作入口。
- * 弹窗只做两件事：定义集合（名称/描述）与关联已有凭据；新建凭据回凭据页做。
- * 锁定态整页让位：集合名、描述与凭据名同样是业务信息，未解锁时不渲染列表/详情，
+ * 弹窗只做两件事：定义凭据集（名称/描述）与关联已有凭据；新建凭据回凭据页做。
+ * 锁定态整页让位：凭据集名、描述与凭据名同样是业务信息，未解锁时不渲染列表/详情，
  * 也不向服务端发列表请求；解锁后自动重载。
  * 凭据选择用共享的 lib/filter-checklist.cjs：搜索框与勾选清单直接铺在弹窗第二步里，
  * 不再套一层「点按钮才展开」的浮层（弹窗里浮层容易被裁切，也多一步）。
@@ -26,7 +26,7 @@ var ListPager = require("../../../lib/list-pager.cjs");
 var Layers = GLYPHS["layers"];
 var Eye = GLYPHS["eye"];
 
-// 左侧集合列表每页条数：22 个集合时一屏能扫完，继续变多也只翻一两次。
+// 左侧凭据集列表每页条数：22 个凭据集时一屏能扫完，继续变多也只翻一两次。
 var SET_PAGE_SIZE = 10;
 
 module.exports = function SetsView(props) {
@@ -55,7 +55,7 @@ module.exports = function SetsView(props) {
   var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
 
   function load() {
-    // 只在解锁态调用：锁定后不再请求集合/凭据/分组列表。
+    // 只在解锁态调用：锁定后不再请求凭据集/凭据/凭据集组列表。
     var seq = (inflight.seq += 1);
     listS[1](function (old) { return Object.assign({}, old, { loading: true }); });
     Promise.all([
@@ -74,7 +74,7 @@ module.exports = function SetsView(props) {
     });
   }
 
-  // 锁定态整页让位：清空集合/详情/凭据/分组与全部临时状态，作废在途响应；
+  // 锁定态整页让位：清空凭据集/详情/凭据/凭据集组与全部临时状态，作废在途响应；
   // 解锁后自动重载。
   React.useEffect(function () {
     if (!guard.ready) return;
@@ -118,7 +118,7 @@ module.exports = function SetsView(props) {
     // 已挂凭据回填到草稿：编辑面板既是唯一入口，就得先显示现状，否则「取消已选」无从操作。
     var current = detailS[0].setId === set.id ? detailS[0].secrets : [];
     var ids = current.map(function (s) { return s.id; });
-    // 关联备注随草稿回填：这是「这条凭据在本集合下」的备注，不是凭据本体的 meta。
+    // 关联备注随草稿回填：这是「这条凭据在本凭据集下」的备注，不是凭据本体的 meta。
     var notes = {};
     current.forEach(function (s) { if (s.note) notes[s.id] = s.note; });
     draftS[1]({
@@ -135,7 +135,7 @@ module.exports = function SetsView(props) {
 
   function saveDraft() {
     var d = draftS[0];
-    if (!d || !String(d.name || "").trim()) return msgS[1]("集合名不能为空");
+    if (!d || !String(d.name || "").trim()) return msgS[1]("凭据集名不能为空");
     busyS[1](true); msgS[1]("");
     // 弹窗只挂已有凭据：提交 { id } 数组；空数组不传 secrets，后端内联新建能力与 schema 保持不动。
     var secrets = [];
@@ -160,11 +160,11 @@ module.exports = function SetsView(props) {
         return C.call(api, "vault.setDetachSecret", { setId: d.id, secretId: secretId });
       });
       return Promise.all(jobs).catch(function (e) {
-        msgS[1]("集合已保存，但有凭据没能移出：" + C.errText(e));
+        msgS[1]("凭据集已保存，但有凭据没能移出：" + C.errText(e));
       });
     }).then(function () {
       busyS[1](false); draftS[1](null);
-      // 新建的集合排在最前（按更新时间倒序），保存后回到第 1 页让它可见；编辑保页。
+      // 新建的凭据集排在最前（按更新时间倒序），保存后回到第 1 页让它可见；编辑保页。
       if (!d.id) pageS[1](1);
       load();
     }).catch(function (e) {
@@ -206,7 +206,7 @@ module.exports = function SetsView(props) {
     return (set.name || "").indexOf(q) >= 0
       || (set.description || "").indexOf(q) >= 0;
   });
-  // 页码收敛：搜索词变化、删除集合后都靠这里兜底，状态里不额外存「是否越界」。
+  // 页码收敛：搜索词变化、删除凭据集后都靠这里兜底，状态里不额外存「是否越界」。
   var page = ListPager.clampPage(pageS[0], items.length, SET_PAGE_SIZE);
   var pagedItems = ListPager.pageSlice(items, page, SET_PAGE_SIZE);
   var detail = detailS[0];
@@ -219,7 +219,7 @@ module.exports = function SetsView(props) {
   var secretColumns = [
     { key: "name", label: "名称" },
     { key: "kind", label: "类型" },
-    { key: "note", label: "本集合备注" },
+    { key: "note", label: "本凭据集备注" },
     { key: "updated", label: "更新时间" },
     { key: "ops", label: "操作", align: "right" },
   ];
@@ -228,37 +228,37 @@ module.exports = function SetsView(props) {
     reveal.view,
     h(P.PageHead, {
       h: h,
-      title: "集合",
-      sub: "集合只装凭据：一个集合可挂多个分组、装多条凭据；账号本身是一条 kind=account 的凭据，删除集合只断关联，不删凭据。",
+      title: "凭据集",
+      sub: "凭据集只装凭据：一个凭据集可挂多个凭据集组、装多条凭据；账号本身是一条 kind=account 的凭据，删除凭据集只断关联，不删凭据。",
       actions: [
         h(C.Btn, { h: h, key: "refresh", onClick: load }, "刷新"),
-        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, "新建集合"),
+        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, "新建凭据集"),
       ],
     }),
     h(P.Toolbar, { h: h },
       h(P.Input, {
         h: h,
         className: "wbv-search",
-        placeholder: "搜索集合名或描述",
-        "aria-label": "搜索集合",
+        placeholder: "搜索凭据集名或描述",
+        "aria-label": "搜索凭据集",
         value: qS[0],
         onChange: function (e) { qS[1](e.target.value); pageS[1](1); },
       }),
       h("span", { className: "wbv-toolbar-tail" }),
-      h("span", { className: "wbv-muted" }, listS[0].loading ? "读取中…" : items.length + " 个集合")),
+      h("span", { className: "wbv-muted" }, listS[0].loading ? "读取中…" : items.length + " 个凭据集")),
     h(C.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
 
     h("div", { className: "wbv-split" },
       h("div", { className: "wbv-list" },
         listS[0].loading
-          ? h(C.Empty, { h: h, text: "读取集合…" })
+          ? h(C.Empty, { h: h, text: "读取凭据集…" })
           : items.length === 0
             ? h(P.EmptyState, {
                 h: h,
                 icon: Layers,
-                title: qS[0] ? "没有匹配的集合" : "还没有集合",
-                hint: qS[0] ? "换个关键词试试。" : "新建一个后，可以把凭据和分组都挂进来。",
-              }, h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, "新建集合"))
+                title: qS[0] ? "没有匹配的凭据集" : "还没有凭据集",
+                hint: qS[0] ? "换个关键词试试。" : "新建一个后，可以把凭据和凭据集组都挂进来。",
+              }, h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, "新建凭据集"))
             : pagedItems.map(function (set) {
                 var on = active && active.id === set.id;
                 return h("button", {
@@ -273,7 +273,7 @@ module.exports = function SetsView(props) {
                     h("span", { className: "wbv-pill" }, (set.secretCount || 0) + " 条")),
                   h("div", { className: "wbv-item-sub" },
                     (set.description || "—")
-                      + " · " + (set.groupIds || []).length + " 个分组"));
+                      + " · " + (set.groupIds || []).length + " 个凭据集组"));
               })
               // 只有一页时不显示分页条：避免占地方又什么都点不了。
               .concat(ListPager.pageCount(items.length, SET_PAGE_SIZE) > 1
@@ -283,29 +283,29 @@ module.exports = function SetsView(props) {
                     page: page,
                     pageSize: SET_PAGE_SIZE,
                     total: items.length,
-                    label: "集合",
+                    label: "凭据集",
                     onChange: function (next) { pageS[1](next); },
                   })]
                 : [])),
 
       h(P.Card, { h: h },
         !active
-          ? h(C.Empty, { h: h, text: "左侧选一个集合，查看凭据与分组。" })
+          ? h(C.Empty, { h: h, text: "左侧选一个凭据集，查看凭据与凭据集组。" })
           : h(React.Fragment, null,
               h("div", { className: "wbv-card-head" },
                 h("h3", { className: "wbv-card-title" }, active.name),
                 h("div", { className: "wbv-card-actions" },
                   h(C.Btn, { h: h, onClick: function () { startEdit(active); } }, "编辑"),
-                  h(C.Btn, { h: h, kind: "danger", onClick: function () { removeSet(active); } }, "删除集合"))),
+                  h(C.Btn, { h: h, kind: "danger", onClick: function () { removeSet(active); } }, "删除凭据集"))),
               h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "未填写描述"),
               detail.error ? h(C.Notice, { h: h, kind: "error", text: detail.error }) : null,
-              h("div", { className: "wbv-label" }, "集合内凭据"),
+              h("div", { className: "wbv-label" }, "凭据集内凭据"),
               detail.secrets.length === 0
                 ? h("div", { className: "wbv-muted" }, "还没有凭据。点右上角「编辑」，在面板里勾选要挂入的凭据。")
                 : h(P.DataTable, {
                     h: h,
-                    label: "集合内凭据",
+                    label: "凭据集内凭据",
                     columns: secretColumns,
                     rows: detail.secrets,
                     renderRow: function (s) {
@@ -326,9 +326,9 @@ module.exports = function SetsView(props) {
                           }, iconLabel(h, Eye, "查看明文")))));
                     },
                   }),
-              h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "挂靠分组"),
+              h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "挂靠凭据集组"),
               h("div", { className: "wbv-chips" },
-                groupsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "还没有分组。") :
+                groupsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "还没有凭据集组。") :
                   groupsS[0].map(function (g) {
                     var on = detail.groups.indexOf(g.id) >= 0;
                     return h("label", { key: g.id, className: "wbv-chip", style: { cursor: "pointer" } },
@@ -339,17 +339,17 @@ module.exports = function SetsView(props) {
     draftS[0] ? h(FormDialog, {
       h: h,
       React: React,
-      title: draftS[0].id ? "编辑集合" : "新建集合",
+      title: draftS[0].id ? "编辑凭据集" : "新建凭据集",
       titleId: "wbv-set-form-title",
       bodyClassName: "wbv-modal-body",
       steps: [
         {
           key: "basic",
           label: "基本信息",
-          hint: "集合名与外观",
+          hint: "凭据集名与外观",
           render: function (hh) {
             return hh("div", { className: "wbctl-form" },
-              hh(C.Field, { h: hh, label: "集合名", hint: "集合是凭据的归类容器，名称在集合页可见" },
+              hh(C.Field, { h: hh, label: "凭据集名", hint: "凭据集是凭据的归类容器，名称在凭据集页可见" },
                 hh(P.Input, {
                   h: hh,
                   autoFocus: true,
@@ -366,13 +366,13 @@ module.exports = function SetsView(props) {
                 })));
           },
           validate: function () {
-            return String(draftS[0].name || "").trim() ? "" : "集合名不能为空";
+            return String(draftS[0].name || "").trim() ? "" : "凭据集名不能为空";
           },
         },
         {
           key: "secrets",
           label: "关联凭据",
-          hint: "可跳过；保存集合时一并建立关联",
+          hint: "可跳过；保存凭据集时一并建立关联",
           optional: true,
           render: function (hh) {
             // 清单直接铺在表里：弹窗里再点一次按钮才展开既多一步，浮层还容易被裁切，这里省掉触发器。
@@ -402,8 +402,8 @@ module.exports = function SetsView(props) {
               hh("div", { className: "full" },
                 picked.length ? hh(C.Field, {
                   h: hh,
-                  label: "本集合的备注",
-                  hint: "可选：每行只作用于「这条凭据 + 这个集合」，不影响凭据本体的备注",
+                  label: "本凭据集的备注",
+                  hint: "可选：每行只作用于「这条凭据 + 这个凭据集」，不影响凭据本体的备注",
                 }, picked.map(function (item) {
                   return hh("div", { key: item.id, className: "wbv-note-row" },
                     hh("span", { className: "wbv-note-name", title: item.name }, item.name),
@@ -416,7 +416,7 @@ module.exports = function SetsView(props) {
                       onChange: function (e) { setNote(item.id, e.target.value); },
                     }));
                 })) : null,
-              hh(C.Field, { h: hh, label: "凭据", hint: "上面直接搜、下面直接勾；空集合也能保存，稍后再挂" },
+              hh(C.Field, { h: hh, label: "凭据", hint: "上面直接搜、下面直接勾；空凭据集也能保存，稍后再挂" },
                   hh(FilterChecklist, {
                     items: rows.map(function (sec) {
                       return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
@@ -457,8 +457,8 @@ module.exports = function SetsView(props) {
     delS[0] ? h(ConfirmDialog, {
       h: h,
       React: React,
-      title: "删除集合「" + delS[0].set.name + "」？",
-      message: "只解除与凭据、分组的关联，凭据本身保留。",
+      title: "删除凭据集「" + delS[0].set.name + "」？",
+      message: "只解除与凭据、凭据集组的关联，凭据本身保留。",
       confirmText: "确认删除",
       busyText: "删除中…",
       busy: busyS[0],

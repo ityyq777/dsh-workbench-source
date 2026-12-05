@@ -1,17 +1,22 @@
 "use strict";
 /**
- * 插槽贡献：在站点记录行上挂「凭据分组」入口，弹窗里勾选/取消分组完成关联。
+ * 插槽贡献：在站点记录行上挂「凭据集组」入口，弹窗里勾选/取消凭据集组完成关联。
  *
  * 为什么由保险箱贡献、站点只放落点：
  *  - vault_binding 只归保险箱写（vault.bind / vault.unbind），站点侧不该出现第二套写入；
- *  - 「哪些分组能挂、挂了以后有哪些凭据」只有保险箱知道，管理界面留在属主侧才不会两边口径打架。
+ *  - 「哪些凭据集组能挂、挂了以后有哪些凭据」只有保险箱知道，管理界面留在属主侧才不会两边口径打架。
  * 站点只负责把 item 传进来：{ kind: "site", id, title }。
  *
  * 组件只认 kind === "site"，别的条目（比如邮件）直接返回 null，不影响同一个插槽的其他贡献。
+ *
+ * 0.7.36 起清单交给共享 FilterChecklist：凭据集组一多，内联标签云就没有行结构、也没法搜索。
+ * 勾选仍是即时写库（vault.bind / vault.unbind），所以关掉了「清空」——那等于一键解绑；
+ * 正在写库的那一行用 disabledIds 单独禁用，避免连点。
  */
 var C = require("../ui/common.cjs");
 var Page = require("../ui/page.cjs");
 var Dialog = require("../ui/dialog.cjs").Dialog;
+var FilterChecklist = require("../../../lib/filter-checklist.cjs");
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 
 var KIND = "site";
@@ -33,6 +38,7 @@ module.exports = function createSlotBindSiteGroups(deps) {
     var openS = React.useState(false);
     var stateS = React.useState({ loading: false, groups: [], bound: {}, error: "" });
     var busyS = React.useState("");
+    var queryS = React.useState("");
 
     // 不是站点条目就什么都不做：贡献方只认自己声明过的 kind。
     if (!item || item.kind !== KIND || !item.id) return null;
@@ -58,6 +64,7 @@ module.exports = function createSlotBindSiteGroups(deps) {
     }
 
     function openDialog() {
+      queryS[1]("");
       openS[1](true);
       load();
     }
@@ -90,6 +97,56 @@ module.exports = function createSlotBindSiteGroups(deps) {
 
     var state = stateS[0];
     var title = String(item.title || item.id);
+    var q = String(queryS[0] || "").trim().toLowerCase();
+    var selectedIds = Object.keys(state.bound);
+    var items = state.groups
+      .filter(function (group) {
+        return !q || String(group.name || "").toLowerCase().indexOf(q) >= 0;
+      })
+      .map(function (group) {
+        return {
+          id: String(group.id),
+          name: String(group.name || group.id),
+          meta: (group.secretCount || 0) + (en ? " secrets" : " 条凭据"),
+          // 只有凭据集组确实带了自定义颜色才画点；默认 accent 不画，否则一片同色点纯噪声。
+          dot: group.color ? String(group.color) : "",
+        };
+      });
+
+    var body;
+    if (state.loading) {
+      body = h(C.Empty, { h: h, text: en ? "Loading…" : "读取中…" });
+    } else if (!state.groups.length) {
+      body = h(Page.EmptyState, {
+        h: h,
+        title: en ? "No credential groups yet" : "还没有凭据集组",
+        hint: en
+          ? "Create one in the vault's Groups page, then come back to link this site."
+          : "先到保险箱「凭据集组」新建凭据集组，再回这里关联本站点。",
+      });
+    } else {
+      body = h(FilterChecklist, {
+        items: items,
+        selected: selectedIds,
+        title: en ? "All groups" : "全部凭据集组",
+        total: state.groups.length,
+        selectedText: en ? "Selected" : "已选",
+        selectedSuffix: en ? " groups" : " 个凭据集组",
+        hideClear: true,
+        disabledIds: busyS[0] ? [busyS[0]] : [],
+        query: queryS[0],
+        onQuery: function (next) { queryS[1](next); },
+        onToggle: function (id) {
+          var group = state.groups.filter(function (g) { return String(g.id) === String(id); })[0];
+          if (group) toggle(group);
+        },
+        searchPlaceholder: en ? "Search group name" : "搜索凭据集组名",
+        emptyText: en ? "No groups" : "还没有凭据集组",
+        noMatchText: en ? "No matching groups" : "没有匹配的凭据集组",
+        noMoreText: "",
+        autoFocus: true,
+      });
+    }
 
     return h(
       React.Fragment,
@@ -98,8 +155,8 @@ module.exports = function createSlotBindSiteGroups(deps) {
         C.Btn,
         {
           h: h,
-          title: en ? "Credential groups" : "凭据分组",
-          "aria-label": en ? "Credential groups" : "凭据分组",
+          title: en ? "Credential groups" : "凭据集组",
+          "aria-label": en ? "Credential groups" : "凭据集组",
           className: "wbv-slot-icon",
           onClick: openDialog,
         },
@@ -111,7 +168,7 @@ module.exports = function createSlotBindSiteGroups(deps) {
             {
               h: h,
               React: React,
-              title: (en ? "Credential groups · " : "凭据分组 · ") + title,
+              title: (en ? "Credential groups · " : "凭据集组 · ") + title,
               titleId: "wbv-site-groups-title",
               onClose: function () { openS[1](false); },
             },
@@ -123,46 +180,10 @@ module.exports = function createSlotBindSiteGroups(deps) {
                 { className: "wbv-modal-sub" },
                 en
                   ? "Checked means linked; unchecking removes the link. Only vault_binding changes, credentials stay untouched."
-                  : "勾选即关联到该分组，取消勾选即解除；只改关联，不动凭据与集合。",
+                  : "勾选即关联到该凭据集组，取消勾选即解除；只改关联，不动凭据与凭据集。",
               ),
               h(C.Notice, { h: h, kind: "error", text: state.error }),
-              state.loading
-                ? h(C.Empty, { h: h, text: en ? "Loading…" : "读取中…" })
-                : h(
-                    "div",
-                    { className: "wbv-check-list" },
-                    state.groups.length
-                      ? state.groups.map(function (group) {
-                          var id = String(group.id);
-                          return h(
-                            "label",
-                            { key: id, className: "wbv-check" },
-                            h("input", {
-                              type: "checkbox",
-                              checked: !!state.bound[id],
-                              disabled: busyS[0] === id,
-                              onChange: function () { toggle(group); },
-                            }),
-                            h("span", {
-                              className: "wbv-dot",
-                              style: { background: group.color || "var(--wb-accent)" },
-                            }),
-                            h("span", null, group.name),
-                            h(
-                              "span",
-                              { className: "wbv-muted" },
-                              " · " + (group.secretCount || 0) + (en ? " secrets" : " 条凭据"),
-                            ),
-                          );
-                        })
-                      : h(Page.EmptyState, {
-                          h: h,
-                          title: en ? "No credential groups yet" : "还没有凭据分组",
-                          hint: en
-                            ? "Create one in the vault's Groups page, then come back to link this site."
-                            : "先到保险箱「分组与关联」新建分组，再回这里关联本站点。",
-                        }),
-                  ),
+              body,
             ),
             h(
               "div",

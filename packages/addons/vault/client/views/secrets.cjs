@@ -1,9 +1,9 @@
 "use strict";
 /**
- * 凭据库：全局列表 + 搜索/类型筛选 + 所属集合（只读）；明文只在 reveal 弹层里出现。
+ * 凭据库：全局列表 + 搜索/类型筛选 + 所属凭据集（只读）；明文只在 reveal 弹层里出现。
  *
- * 凭据弹窗只管凭据本身（名称、类型、明文、备注）：集合归属统一在「集合」页完成，
- * 弹窗里不再出现集合勾选，保存也不会去读写集合挂载。
+ * 凭据弹窗只管凭据本身（名称、类型、明文、备注）：凭据集归属统一在「凭据集」页完成，
+ * 弹窗里不再出现凭据集勾选，保存也不会去读写凭据集挂载。
  *
  * 页面结构走 ui/page.cjs（页头 / 工具条 / 表格 / 空态），弹层走 ui/dialog.cjs
  * （共享 overlay 的键盘契约），删除改成应用内二次确认——桌面端 webview 没有可用的
@@ -59,12 +59,12 @@ module.exports = function SecretsView(props) {
   var fillS = React.useState(false); // 编辑时正在回填当前明文
   var fillPendingS = React.useState(null); // { row, retried } 锁定后要回填的那一条
   var delS = React.useState(null); // { row } 删除确认弹层
-  // 所属集合弹窗：列表不再铺胶囊，改成操作列一枚按钮点开只读清单。
+  // 所属凭据集弹窗：列表不再铺胶囊，改成操作列一枚按钮点开只读清单。
   var setsOfS = React.useState(null); // { row }
   // 未解锁守卫：锁定期间不请求列表；在途请求用序号作废，返回时若已锁定/已重载就丢弃。
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
-  // 明文弹层与解锁重试都在共享模块里：集合详情页用的是同一份。
+  // 明文弹层与解锁重试都在共享模块里：凭据集详情页用的是同一份。
   var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
 
   var rows = listS[0].rows;
@@ -203,7 +203,7 @@ module.exports = function SecretsView(props) {
    *
    * 三条硬约定（都来自「保存后列表不新增」这个线上问题）：
    * 1. 锁定态必须当场说清楚，并给出解锁入口，不能点了保存什么都不发生；
-   * 2. 写入成功后**无条件** load()，集合挂载失败只提示、不回滚、不跳过刷新；
+   * 2. 写入成功后**无条件** load()，凭据集挂载失败只提示、不回滚、不跳过刷新；
    * 3. 失败时保留弹窗和用户输入，错误原文留在弹窗内。
    */
   function save(alreadyUnlocked) {
@@ -258,7 +258,7 @@ module.exports = function SecretsView(props) {
     });
   }
 
-  /** 所属集合弹窗：只读展示，不在这里增删（归属修改统一走集合页）。 */
+  /** 所属凭据集弹窗：只读展示，不在这里增删（归属修改统一走凭据集页）。 */
   function openSets(row) {
     msgS[1]("");
     setsOfS[1]({ row: row });
@@ -273,12 +273,12 @@ module.exports = function SecretsView(props) {
     return h(Dialog, {
       h: h,
       React: React,
-      title: "所属集合",
+      title: "所属凭据集",
       titleId: "wbv-sets-of-title",
       onClose: function () { setsOfS[1](null); },
       closeLabel: "关闭",
     },
-      h("p", { className: "wbv-modal-sub" }, "「" + d.row.name + "」共 " + items.length + " 个集合；集合归属在「集合」页修改。"),
+      h("p", { className: "wbv-modal-sub" }, "「" + d.row.name + "」共 " + items.length + " 个凭据集；凭据集归属在「凭据集」页修改。"),
       items.length
         ? h("div", { className: "wbv-chips wbv-sets-of" },
             items.map(function (item) {
@@ -286,7 +286,7 @@ module.exports = function SecretsView(props) {
                 h("span", null, item.name),
                 h("span", { className: "wbv-muted" }, item.count + " 条"));
             }))
-        : h(C.Empty, { h: h, text: "未加入任何集合" }),
+        : h(C.Empty, { h: h, text: "未加入任何凭据集" }),
       h("div", { className: "wbv-modal-foot" },
         h(C.Btn, { h: h, onClick: function () { setsOfS[1](null); } }, "关闭")));
   }
@@ -297,7 +297,7 @@ module.exports = function SecretsView(props) {
     reveal.show(row);
   }
 
-  // 集合索引：弹窗按名称排序列出集合名与条数（条数来自 setList 的 secretCount）。
+  // 凭据集索引：弹窗按名称排序列出凭据集名与条数（条数来自 setList 的 secretCount）。
   var setIndex = {};
   setsS[0].forEach(function (s) { setIndex[s.id] = { name: s.name, count: Number(s.secretCount || 0) }; });
 
@@ -332,14 +332,14 @@ module.exports = function SecretsView(props) {
       h("td", null, h("div", { className: "wbv-actions" },
         h(C.Btn, { h: h, kind: "ghost", onClick: function () { revealRow(row); } }, iconLabel(h, Eye, "查看")),
         h(C.Btn, { h: h, kind: "ghost", onClick: function () { startEdit(row); } }, iconLabel(h, Pencil, "编辑")),
-        // 集合信息改到操作列：一条凭据可能挂十几个集合，铺在列表里会把行高撑成好几行。
+        // 凭据集信息改到操作列：一条凭据可能挂十几个凭据集，铺在列表里会把行高撑成好几行。
         h(C.Btn, {
           h: h,
           kind: "ghost",
-          title: "查看所属集合",
-          "aria-label": "查看所属集合",
+          title: "查看所属凭据集",
+          "aria-label": "查看所属凭据集",
           onClick: function () { openSets(row); },
-        }, iconLabel(h, Folders, "所属集合")),
+        }, iconLabel(h, Folders, "所属凭据集")),
         h(C.Btn, { h: h, kind: "ghost wbv-delete", onClick: function () { remove(row); } }, iconLabel(h, Trash, "删除")))));
   }
 
@@ -348,7 +348,7 @@ module.exports = function SecretsView(props) {
     h(P.PageHead, {
       h: h,
       title: "凭据库",
-      sub: "凭据按「集合」组织：一条凭据可以进多个集合，一个集合可以挂到多个分组。明文只在本机解锁后可见。",
+      sub: "凭据按「凭据集」组织：一条凭据可以进多个凭据集，一个凭据集可以挂到多个凭据集组。明文只在本机解锁后可见。",
       actions: [
         h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新")),
         locked ? h(C.Btn, { h: h, key: "unlock", kind: "primary", onClick: function () { askUnlock(""); } }, iconLabel(h, Unlock, "解锁")) : null,
@@ -359,7 +359,7 @@ module.exports = function SecretsView(props) {
       h(P.Input, {
         h: h,
         className: "wbv-search",
-        placeholder: "搜索名称、备注或集合",
+        placeholder: "搜索名称、备注或凭据集",
         "aria-label": "搜索凭据",
         value: qS[0],
         onChange: function (e) { qS[1](e.target.value); },
@@ -412,7 +412,7 @@ module.exports = function SecretsView(props) {
               title: filtered ? "没有匹配的凭据" : "还没有凭据",
               hint: filtered
                 ? "换个关键词或类型试试。"
-                : "新增一条后，把它加入集合；站点账号会自动用账号 id 作为集合名，并把登录名写进账号。",
+                : "新增一条后，把它加入凭据集；站点账号会自动用账号 id 作为凭据集名，并把登录名写进账号。",
             },
               filtered ? null : h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据")))
           : h(P.DataTable, { h: h, label: "凭据列表", columns: columns, rows: visibleRows, renderRow: renderRow }),

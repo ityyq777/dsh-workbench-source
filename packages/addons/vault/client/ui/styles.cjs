@@ -77,10 +77,11 @@ module.exports = [
   // 锁定页的次级入口：纯文字链接，不能用「图标 + 长文案」的按钮标签（文字会被视觉隐藏）。
   ".wbv-btn.wbv-forgot{align-self:flex-start;padding:2px 0;border:0;background:transparent;color:var(--wb-muted);font-size:12px;text-decoration:underline;text-underline-offset:2px}",
   ".wbv-btn.wbv-forgot:hover{color:var(--wb-accent)}",
+  /* 类型多选（kinds.cjs）用；站点「凭据集组」弹窗已改用共享 filter-checklist，不再走这两条 */
   ".wbv-check-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0}",
   ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
   ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
-  /* 集合弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
+  /* 凭据集弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
   ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
   ".wbv-choice:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border))}",
   ".wbv-choice:has(input:checked){border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-surface))}",
@@ -186,7 +187,7 @@ module.exports = [
 
   /* ---------- 窄屏 ---------- */
   "@media (max-width:900px){.wbv-split{grid-template-columns:1fr}.wbv-head{flex-direction:column;align-items:stretch}.wbv-head-actions{justify-content:flex-start}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}}",
-  /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属集合改在操作按钮的弹窗里看。 */
+  /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属凭据集改在操作按钮的弹窗里看。 */
   "@media (max-width:600px){.wbv-c-kind,.wbv-c-used{display:none}"
     + ".wbv-table th,.wbv-table td{padding:8px 9px}"
     + ".wbv-table td{overflow-wrap:anywhere}"

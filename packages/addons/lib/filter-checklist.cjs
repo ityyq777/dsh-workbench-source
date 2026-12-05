@@ -8,6 +8,12 @@
 //
 // 传 onSelectAll 时多选头部多一个「全选」按钮（保险箱类型筛选在用）：候选很多时
 // 逐个点回来太慢；不传就不渲染，老调用方行为不变。
+//
+// 三个给「服务端即时写入」场景的参数：
+//  - disabledIds：只禁用某几行（正在写库的那一行），其余行照常可点；
+//  - hideClear：不渲染「清空」——勾选本身就是绑定关系时，一键清空等于批量解绑；
+//  - selectedSuffix：已选计数后面的量词，如「 个分组」。
+// items 里的 dot 只在确实带了自定义颜色时传入，组件本身不猜默认色。
 "use strict";
 
 var React = require("react");
@@ -46,6 +52,12 @@ function FilterChecklist(props) {
     var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
     var selectAllText = props.selectAllText || "全选";
     var single = props.mode === "single";
+    var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
+    var hideClear = props.hideClear === true;
+    var selectedSuffix = props.selectedSuffix || "";
+    var rowDisabled = function (id) {
+        return disabled || disabledIds.indexOf(String(id)) >= 0;
+    };
     var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
 
     function toggle(id) {
@@ -60,7 +72,7 @@ function FilterChecklist(props) {
 
     var head = h("div", { className: "wbck-head" },
         h("span", { className: "wbck-grow" }, title + (total ? " · " + total : "")),
-        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
+        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
         !single && onSelectAll ? h("button", {
             type: "button",
             className: "wbck-all",
@@ -71,7 +83,7 @@ function FilterChecklist(props) {
                 onSelectAll();
             },
         }, selectAllText) : null,
-        !single && (selected.length || query) ? h("button", {
+        !single && !hideClear && (selected.length || query) ? h("button", {
             type: "button",
             className: "wbck-clear",
             title: clearText,
@@ -109,9 +121,14 @@ function FilterChecklist(props) {
                 h("input", {
                     type: "checkbox",
                     checked: on,
-                    disabled: disabled,
+                    disabled: rowDisabled(x.id),
                     onChange: function () { toggle(x.id); },
                 }),
+                x.dot ? h("span", {
+                    className: "wbck-dot",
+                    style: { background: x.dot },
+                    "aria-hidden": "true",
+                }) : null,
                 h("span", { className: "wbck-nm", title: x.name }, x.name),
                 x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null);
         });

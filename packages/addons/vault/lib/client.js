@@ -1537,6 +1537,7 @@ var require_filter_checklist_styles = __commonJS({
       '.wbck-opt[role="radio"]{appearance:none;width:100%;box-sizing:border-box;border:0;background:transparent;color:inherit;font:inherit;text-align:left}',
       '.wbck-opt[role="radio"]:disabled{opacity:.55;cursor:not-allowed}',
       '.wbck-opt[role="radio"]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}',
+      ".wbck-dot{flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent)}",
       ".wbck-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbck-meta{margin-left:auto;flex:none;font-size:11.5px;color:var(--wb-muted)}",
       ".wbck-note{font-size:12px;color:var(--wb-muted);padding:8px 6px}",
@@ -1782,10 +1783,11 @@ var require_styles = __commonJS({
       // 锁定页的次级入口：纯文字链接，不能用「图标 + 长文案」的按钮标签（文字会被视觉隐藏）。
       ".wbv-btn.wbv-forgot{align-self:flex-start;padding:2px 0;border:0;background:transparent;color:var(--wb-muted);font-size:12px;text-decoration:underline;text-underline-offset:2px}",
       ".wbv-btn.wbv-forgot:hover{color:var(--wb-accent)}",
+      /* 类型多选（kinds.cjs）用；站点「凭据集组」弹窗已改用共享 filter-checklist，不再走这两条 */
       ".wbv-check-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0}",
       ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
       ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
-      /* 集合弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
+      /* 凭据集弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
       ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
       ".wbv-choice:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border))}",
       ".wbv-choice:has(input:checked){border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-surface))}",
@@ -1883,7 +1885,7 @@ var require_styles = __commonJS({
       ".wbv-scroll{max-height:220px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:9px}",
       /* ---------- 窄屏 ---------- */
       "@media (max-width:900px){.wbv-split{grid-template-columns:1fr}.wbv-head{flex-direction:column;align-items:stretch}.wbv-head-actions{justify-content:flex-start}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}}",
-      /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属集合改在操作按钮的弹窗里看。 */
+      /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属凭据集改在操作按钮的弹窗里看。 */
       "@media (max-width:600px){.wbv-c-kind,.wbv-c-used{display:none}.wbv-table th,.wbv-table td{padding:8px 9px}.wbv-table td{overflow-wrap:anywhere}.wbv-table .wbv-actions{flex-wrap:nowrap;gap:0}.wbv-table .wbv-actions .wbv-btn{padding-left:6px;padding-right:6px;white-space:nowrap;font-size:12px}/* \u540D\u79F0\u5217\u53EF\u4EE5\u6362\u884C\uFF0C\u4F46\u4E0D\u8981\u56E0\u4E3A\u64CD\u4F5C\u5217\u53D8\u5BBD\u88AB\u6324\u6210\u7AD6\u6392 */.wbv-cell-main{overflow-wrap:anywhere;min-width:88px}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}.wbv-form-grid{grid-template-columns:minmax(0,1fr)}.wbv-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}"
     ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label().styles, require_switch().styles);
   }
@@ -2482,6 +2484,169 @@ var require_dialog = __commonJS({
   }
 });
 
+// packages/addons/lib/filter-checklist.cjs
+var require_filter_checklist = __commonJS({
+  "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    var NEAR = 24;
+    function nearBottom(el, threshold) {
+      if (!el) return false;
+      var gap = Number(threshold);
+      if (!isFinite(gap) || gap < 0) gap = NEAR;
+      return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
+    }
+    function FilterChecklist(props) {
+      var items = props.items || [];
+      var selected = props.selected || [];
+      var disabled = props.disabled === true;
+      var loading = props.loading === true;
+      var hasMore = props.hasMore === true;
+      var query = props.query || "";
+      var total = typeof props.total === "number" ? props.total : items.length;
+      var title = props.title || "\u5168\u90E8";
+      var selectedText = props.selectedText || "\u5DF2\u9009";
+      var clearText = props.clearText || "\u6E05\u7A7A";
+      var searchPlaceholder = props.searchPlaceholder || "\u641C\u7D22";
+      var emptyText = props.emptyText || "\u6682\u65E0\u6570\u636E";
+      var noMatchText = props.noMatchText || "\u6CA1\u6709\u5339\u914D\u9879";
+      var loadingText = props.loadingText || "\u52A0\u8F7D\u4E2D\u2026";
+      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "\u6CA1\u6709\u66F4\u591A";
+      var onToggle = props.onToggle || function() {
+      };
+      var onQuery = props.onQuery || function() {
+      };
+      var onLoadMore = props.onLoadMore;
+      var onClear = props.onClear || function() {
+      };
+      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
+      var selectAllText = props.selectAllText || "\u5168\u9009";
+      var single = props.mode === "single";
+      var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
+      var hideClear = props.hideClear === true;
+      var selectedSuffix = props.selectedSuffix || "";
+      var rowDisabled = function(id) {
+        return disabled || disabledIds.indexOf(String(id)) >= 0;
+      };
+      var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
+      function toggle(id) {
+        if (disabled) return;
+        onToggle(id);
+      }
+      function scroll(e) {
+        if (disabled || loading || !hasMore || !onLoadMore) return;
+        if (nearBottom(e.currentTarget)) onLoadMore();
+      }
+      var head = h(
+        "div",
+        { className: "wbck-head" },
+        h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
+        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
+        !single && onSelectAll ? h("button", {
+          type: "button",
+          className: "wbck-all",
+          title: selectAllText,
+          disabled,
+          onClick: function() {
+            if (disabled) return;
+            onSelectAll();
+          }
+        }, selectAllText) : null,
+        !single && !hideClear && (selected.length || query) ? h("button", {
+          type: "button",
+          className: "wbck-clear",
+          title: clearText,
+          disabled,
+          onClick: function() {
+            if (disabled) return;
+            onClear();
+          }
+        }, clearText) : null
+      );
+      var body;
+      if (!items.length) {
+        body = h("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
+      } else {
+        body = items.map(function(x) {
+          var on = selected.indexOf(String(x.id)) >= 0;
+          if (single) {
+            return h(
+              "button",
+              {
+                key: x.id,
+                type: "button",
+                role: "radio",
+                "aria-checked": on ? "true" : "false",
+                className: "wbck-opt" + (on ? " is-on" : ""),
+                disabled,
+                onClick: function() {
+                  if (disabled) return;
+                  onPick(x.id);
+                }
+              },
+              h("span", { className: "wbck-nm", title: x.name }, x.name),
+              x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
+            );
+          }
+          return h(
+            "label",
+            { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
+            h("input", {
+              type: "checkbox",
+              checked: on,
+              disabled: rowDisabled(x.id),
+              onChange: function() {
+                toggle(x.id);
+              }
+            }),
+            x.dot ? h("span", {
+              className: "wbck-dot",
+              style: { background: x.dot },
+              "aria-hidden": "true"
+            }) : null,
+            h("span", { className: "wbck-nm", title: x.name }, x.name),
+            x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
+          );
+        });
+        var more = loading ? loadingText : hasMore ? "" : noMoreText;
+        if (more) body = body.concat([h("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
+      }
+      return h(
+        "div",
+        { className: "wbck", "data-role": "checklist" },
+        h(
+          "div",
+          { className: "wbck-search" },
+          h("input", {
+            type: "search",
+            autoFocus: props.autoFocus !== false,
+            className: "wbck-input",
+            placeholder: searchPlaceholder,
+            "aria-label": searchPlaceholder,
+            value: query,
+            disabled,
+            onChange: function(e) {
+              onQuery(e.target.value);
+            }
+          })
+        ),
+        props.beforeHead || null,
+        head,
+        h("div", {
+          className: "wbck-list",
+          onScroll: scroll,
+          role: single ? "radiogroup" : void 0,
+          "aria-label": single ? props.groupLabel || searchPlaceholder : void 0,
+          "aria-busy": loading ? "true" : "false"
+        }, body)
+      );
+    }
+    module2.exports = FilterChecklist;
+    module2.exports.nearBottom = nearBottom;
+  }
+});
+
 // packages/addons/vault/client/views/slot-bind-site-groups.cjs
 var require_slot_bind_site_groups = __commonJS({
   "packages/addons/vault/client/views/slot-bind-site-groups.cjs"(exports2, module2) {
@@ -2489,6 +2654,7 @@ var require_slot_bind_site_groups = __commonJS({
     var C = require_common();
     var Page = require_page();
     var Dialog = require_dialog().Dialog;
+    var FilterChecklist = require_filter_checklist();
     var GLYPHS2 = require_icons2().ICONS;
     var KIND = "site";
     module2.exports = function createSlotBindSiteGroups(deps) {
@@ -2507,6 +2673,7 @@ var require_slot_bind_site_groups = __commonJS({
         var openS = React.useState(false);
         var stateS = React.useState({ loading: false, groups: [], bound: {}, error: "" });
         var busyS = React.useState("");
+        var queryS = React.useState("");
         if (!item || item.kind !== KIND || !item.id) return null;
         function load() {
           stateS[1](function(old) {
@@ -2526,6 +2693,7 @@ var require_slot_bind_site_groups = __commonJS({
           });
         }
         function openDialog() {
+          queryS[1]("");
           openS[1](true);
           load();
         }
@@ -2551,6 +2719,55 @@ var require_slot_bind_site_groups = __commonJS({
         }
         var state = stateS[0];
         var title = String(item.title || item.id);
+        var q = String(queryS[0] || "").trim().toLowerCase();
+        var selectedIds = Object.keys(state.bound);
+        var items = state.groups.filter(function(group) {
+          return !q || String(group.name || "").toLowerCase().indexOf(q) >= 0;
+        }).map(function(group) {
+          return {
+            id: String(group.id),
+            name: String(group.name || group.id),
+            meta: (group.secretCount || 0) + (en ? " secrets" : " \u6761\u51ED\u636E"),
+            // 只有凭据集组确实带了自定义颜色才画点；默认 accent 不画，否则一片同色点纯噪声。
+            dot: group.color ? String(group.color) : ""
+          };
+        });
+        var body;
+        if (state.loading) {
+          body = h(C.Empty, { h, text: en ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026" });
+        } else if (!state.groups.length) {
+          body = h(Page.EmptyState, {
+            h,
+            title: en ? "No credential groups yet" : "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
+            hint: en ? "Create one in the vault's Groups page, then come back to link this site." : "\u5148\u5230\u4FDD\u9669\u7BB1\u300C\u51ED\u636E\u96C6\u7EC4\u300D\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4\uFF0C\u518D\u56DE\u8FD9\u91CC\u5173\u8054\u672C\u7AD9\u70B9\u3002"
+          });
+        } else {
+          body = h(FilterChecklist, {
+            items,
+            selected: selectedIds,
+            title: en ? "All groups" : "\u5168\u90E8\u51ED\u636E\u96C6\u7EC4",
+            total: state.groups.length,
+            selectedText: en ? "Selected" : "\u5DF2\u9009",
+            selectedSuffix: en ? " groups" : " \u4E2A\u51ED\u636E\u96C6\u7EC4",
+            hideClear: true,
+            disabledIds: busyS[0] ? [busyS[0]] : [],
+            query: queryS[0],
+            onQuery: function(next) {
+              queryS[1](next);
+            },
+            onToggle: function(id) {
+              var group = state.groups.filter(function(g) {
+                return String(g.id) === String(id);
+              })[0];
+              if (group) toggle(group);
+            },
+            searchPlaceholder: en ? "Search group name" : "\u641C\u7D22\u51ED\u636E\u96C6\u7EC4\u540D",
+            emptyText: en ? "No groups" : "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
+            noMatchText: en ? "No matching groups" : "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6\u7EC4",
+            noMoreText: "",
+            autoFocus: true
+          });
+        }
         return h(
           React.Fragment,
           null,
@@ -2558,8 +2775,8 @@ var require_slot_bind_site_groups = __commonJS({
             C.Btn,
             {
               h,
-              title: en ? "Credential groups" : "\u51ED\u636E\u5206\u7EC4",
-              "aria-label": en ? "Credential groups" : "\u51ED\u636E\u5206\u7EC4",
+              title: en ? "Credential groups" : "\u51ED\u636E\u96C6\u7EC4",
+              "aria-label": en ? "Credential groups" : "\u51ED\u636E\u96C6\u7EC4",
               className: "wbv-slot-icon",
               onClick: openDialog
             },
@@ -2570,7 +2787,7 @@ var require_slot_bind_site_groups = __commonJS({
             {
               h,
               React,
-              title: (en ? "Credential groups \xB7 " : "\u51ED\u636E\u5206\u7EC4 \xB7 ") + title,
+              title: (en ? "Credential groups \xB7 " : "\u51ED\u636E\u96C6\u7EC4 \xB7 ") + title,
               titleId: "wbv-site-groups-title",
               onClose: function() {
                 openS[1](false);
@@ -2582,42 +2799,10 @@ var require_slot_bind_site_groups = __commonJS({
               h(
                 "p",
                 { className: "wbv-modal-sub" },
-                en ? "Checked means linked; unchecking removes the link. Only vault_binding changes, credentials stay untouched." : "\u52FE\u9009\u5373\u5173\u8054\u5230\u8BE5\u5206\u7EC4\uFF0C\u53D6\u6D88\u52FE\u9009\u5373\u89E3\u9664\uFF1B\u53EA\u6539\u5173\u8054\uFF0C\u4E0D\u52A8\u51ED\u636E\u4E0E\u96C6\u5408\u3002"
+                en ? "Checked means linked; unchecking removes the link. Only vault_binding changes, credentials stay untouched." : "\u52FE\u9009\u5373\u5173\u8054\u5230\u8BE5\u51ED\u636E\u96C6\u7EC4\uFF0C\u53D6\u6D88\u52FE\u9009\u5373\u89E3\u9664\uFF1B\u53EA\u6539\u5173\u8054\uFF0C\u4E0D\u52A8\u51ED\u636E\u4E0E\u51ED\u636E\u96C6\u3002"
               ),
               h(C.Notice, { h, kind: "error", text: state.error }),
-              state.loading ? h(C.Empty, { h, text: en ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026" }) : h(
-                "div",
-                { className: "wbv-check-list" },
-                state.groups.length ? state.groups.map(function(group) {
-                  var id = String(group.id);
-                  return h(
-                    "label",
-                    { key: id, className: "wbv-check" },
-                    h("input", {
-                      type: "checkbox",
-                      checked: !!state.bound[id],
-                      disabled: busyS[0] === id,
-                      onChange: function() {
-                        toggle(group);
-                      }
-                    }),
-                    h("span", {
-                      className: "wbv-dot",
-                      style: { background: group.color || "var(--wb-accent)" }
-                    }),
-                    h("span", null, group.name),
-                    h(
-                      "span",
-                      { className: "wbv-muted" },
-                      " \xB7 " + (group.secretCount || 0) + (en ? " secrets" : " \u6761\u51ED\u636E")
-                    )
-                  );
-                }) : h(Page.EmptyState, {
-                  h,
-                  title: en ? "No credential groups yet" : "\u8FD8\u6CA1\u6709\u51ED\u636E\u5206\u7EC4",
-                  hint: en ? "Create one in the vault's Groups page, then come back to link this site." : "\u5148\u5230\u4FDD\u9669\u7BB1\u300C\u5206\u7EC4\u4E0E\u5173\u8054\u300D\u65B0\u5EFA\u5206\u7EC4\uFF0C\u518D\u56DE\u8FD9\u91CC\u5173\u8054\u672C\u7AD9\u70B9\u3002"
-                })
-              )
+              body
             ),
             h(
               "div",
@@ -2820,7 +3005,7 @@ var require_reset_guide = __commonJS({
           "ul",
           { className: "wbv-guide" },
           h("li", null, "\u65E7\u5BC6\u6587\u7528\u65E7\u4E3B\u53E3\u4EE4\u5305\u88F9\uFF0C\u5FD8\u8BB0\u53E3\u4EE4\u5C31\u518D\u4E5F\u89E3\u4E0D\u5F00\u2014\u2014\u91CD\u5EFA\u53EA\u662F\u7ED9\u4F60\u4E00\u6761\u91CD\u65B0\u5F00\u59CB\u7684\u8DEF\u3002"),
-          h("li", null, "\u6E05\u7A7A\u53EA\u9488\u5BF9\u8FD9\u4E2A\u4FDD\u9669\u7BB1\u7684\u51ED\u636E\u3001\u96C6\u5408\u4E0E\u5206\u7EC4\uFF0C\u5176\u5B83\u6A21\u5757\u7684\u6570\u636E\u4E0D\u53D7\u5F71\u54CD\u3002"),
+          h("li", null, "\u6E05\u7A7A\u53EA\u9488\u5BF9\u8FD9\u4E2A\u4FDD\u9669\u7BB1\u7684\u51ED\u636E\u3001\u51ED\u636E\u96C6\u4E0E\u51ED\u636E\u96C6\u7EC4\uFF0C\u5176\u5B83\u6A21\u5757\u7684\u6570\u636E\u4E0D\u53D7\u5F71\u54CD\u3002"),
           h("li", null, "\u91CD\u5EFA\u540E\u7ACB\u523B\u751F\u6548\uFF1A\u672C\u673A\u76F4\u63A5\u5C31\u662F\u5DF2\u89E3\u9501\u7684\u7A7A\u4FDD\u9669\u7BB1\uFF0C\u53EF\u4EE5\u9A6C\u4E0A\u5F55\u5165\u65B0\u51ED\u636E\u3002")
         ),
         h(
@@ -3140,7 +3325,7 @@ var require_status = __commonJS({
           "div",
           { className: "wbv-stats" },
           h(P.Stat, { h, label: "\u51ED\u636E\u6570\u91CF", value: status.secretCount || 0 }),
-          h(P.Stat, { h, label: "\u5206\u7EC4\u6570\u91CF", value: status.groupCount || 0 }),
+          h(P.Stat, { h, label: "\u51ED\u636E\u96C6\u7EC4\u6570\u91CF", value: status.groupCount || 0 }),
           h(P.Stat, { h, label: "\u4E3B\u53E3\u4EE4\u6307\u7EB9", value: status.passphraseHint || "\u2014", hint: "\u5404\u8BBE\u5907\u663E\u793A\u4E00\u81F4\u5373\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4" }),
           h(P.Stat, { h, label: "\u4E0A\u6B21\u89E3\u9501", value: C.fmtTime(status.lastUnlockAt, lang) })
         ),
@@ -3442,158 +3627,6 @@ var require_kinds = __commonJS({
       toggleKind,
       kindChecks
     };
-  }
-});
-
-// packages/addons/lib/filter-checklist.cjs
-var require_filter_checklist = __commonJS({
-  "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var NEAR = 24;
-    function nearBottom(el, threshold) {
-      if (!el) return false;
-      var gap = Number(threshold);
-      if (!isFinite(gap) || gap < 0) gap = NEAR;
-      return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
-    }
-    function FilterChecklist(props) {
-      var items = props.items || [];
-      var selected = props.selected || [];
-      var disabled = props.disabled === true;
-      var loading = props.loading === true;
-      var hasMore = props.hasMore === true;
-      var query = props.query || "";
-      var total = typeof props.total === "number" ? props.total : items.length;
-      var title = props.title || "\u5168\u90E8";
-      var selectedText = props.selectedText || "\u5DF2\u9009";
-      var clearText = props.clearText || "\u6E05\u7A7A";
-      var searchPlaceholder = props.searchPlaceholder || "\u641C\u7D22";
-      var emptyText = props.emptyText || "\u6682\u65E0\u6570\u636E";
-      var noMatchText = props.noMatchText || "\u6CA1\u6709\u5339\u914D\u9879";
-      var loadingText = props.loadingText || "\u52A0\u8F7D\u4E2D\u2026";
-      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "\u6CA1\u6709\u66F4\u591A";
-      var onToggle = props.onToggle || function() {
-      };
-      var onQuery = props.onQuery || function() {
-      };
-      var onLoadMore = props.onLoadMore;
-      var onClear = props.onClear || function() {
-      };
-      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
-      var selectAllText = props.selectAllText || "\u5168\u9009";
-      var single = props.mode === "single";
-      var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
-      function toggle(id) {
-        if (disabled) return;
-        onToggle(id);
-      }
-      function scroll(e) {
-        if (disabled || loading || !hasMore || !onLoadMore) return;
-        if (nearBottom(e.currentTarget)) onLoadMore();
-      }
-      var head = h(
-        "div",
-        { className: "wbck-head" },
-        h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
-        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length) : null,
-        !single && onSelectAll ? h("button", {
-          type: "button",
-          className: "wbck-all",
-          title: selectAllText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onSelectAll();
-          }
-        }, selectAllText) : null,
-        !single && (selected.length || query) ? h("button", {
-          type: "button",
-          className: "wbck-clear",
-          title: clearText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onClear();
-          }
-        }, clearText) : null
-      );
-      var body;
-      if (!items.length) {
-        body = h("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
-      } else {
-        body = items.map(function(x) {
-          var on = selected.indexOf(String(x.id)) >= 0;
-          if (single) {
-            return h(
-              "button",
-              {
-                key: x.id,
-                type: "button",
-                role: "radio",
-                "aria-checked": on ? "true" : "false",
-                className: "wbck-opt" + (on ? " is-on" : ""),
-                disabled,
-                onClick: function() {
-                  if (disabled) return;
-                  onPick(x.id);
-                }
-              },
-              h("span", { className: "wbck-nm", title: x.name }, x.name),
-              x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
-            );
-          }
-          return h(
-            "label",
-            { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
-            h("input", {
-              type: "checkbox",
-              checked: on,
-              disabled,
-              onChange: function() {
-                toggle(x.id);
-              }
-            }),
-            h("span", { className: "wbck-nm", title: x.name }, x.name),
-            x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
-          );
-        });
-        var more = loading ? loadingText : hasMore ? "" : noMoreText;
-        if (more) body = body.concat([h("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
-      }
-      return h(
-        "div",
-        { className: "wbck", "data-role": "checklist" },
-        h(
-          "div",
-          { className: "wbck-search" },
-          h("input", {
-            type: "search",
-            autoFocus: props.autoFocus !== false,
-            className: "wbck-input",
-            placeholder: searchPlaceholder,
-            "aria-label": searchPlaceholder,
-            value: query,
-            disabled,
-            onChange: function(e) {
-              onQuery(e.target.value);
-            }
-          })
-        ),
-        props.beforeHead || null,
-        head,
-        h("div", {
-          className: "wbck-list",
-          onScroll: scroll,
-          role: single ? "radiogroup" : void 0,
-          "aria-label": single ? props.groupLabel || searchPlaceholder : void 0,
-          "aria-busy": loading ? "true" : "false"
-        }, body)
-      );
-    }
-    module2.exports = FilterChecklist;
-    module2.exports.nearBottom = nearBottom;
   }
 });
 
@@ -4104,14 +4137,14 @@ var require_secrets = __commonJS({
           {
             h,
             React,
-            title: "\u6240\u5C5E\u96C6\u5408",
+            title: "\u6240\u5C5E\u51ED\u636E\u96C6",
             titleId: "wbv-sets-of-title",
             onClose: function() {
               setsOfS[1](null);
             },
             closeLabel: "\u5173\u95ED"
           },
-          h("p", { className: "wbv-modal-sub" }, "\u300C" + d.row.name + "\u300D\u5171 " + items.length + " \u4E2A\u96C6\u5408\uFF1B\u96C6\u5408\u5F52\u5C5E\u5728\u300C\u96C6\u5408\u300D\u9875\u4FEE\u6539\u3002"),
+          h("p", { className: "wbv-modal-sub" }, "\u300C" + d.row.name + "\u300D\u5171 " + items.length + " \u4E2A\u51ED\u636E\u96C6\uFF1B\u51ED\u636E\u96C6\u5F52\u5C5E\u5728\u300C\u51ED\u636E\u96C6\u300D\u9875\u4FEE\u6539\u3002"),
           items.length ? h(
             "div",
             { className: "wbv-chips wbv-sets-of" },
@@ -4123,7 +4156,7 @@ var require_secrets = __commonJS({
                 h("span", { className: "wbv-muted" }, item.count + " \u6761")
               );
             })
-          ) : h(C.Empty, { h, text: "\u672A\u52A0\u5165\u4EFB\u4F55\u96C6\u5408" }),
+          ) : h(C.Empty, { h, text: "\u672A\u52A0\u5165\u4EFB\u4F55\u51ED\u636E\u96C6" }),
           h(
             "div",
             { className: "wbv-modal-foot" },
@@ -4181,16 +4214,16 @@ var require_secrets = __commonJS({
             h(C.Btn, { h, kind: "ghost", onClick: function() {
               startEdit(row);
             } }, iconLabel(h, Pencil2, "\u7F16\u8F91")),
-            // 集合信息改到操作列：一条凭据可能挂十几个集合，铺在列表里会把行高撑成好几行。
+            // 凭据集信息改到操作列：一条凭据可能挂十几个凭据集，铺在列表里会把行高撑成好几行。
             h(C.Btn, {
               h,
               kind: "ghost",
-              title: "\u67E5\u770B\u6240\u5C5E\u96C6\u5408",
-              "aria-label": "\u67E5\u770B\u6240\u5C5E\u96C6\u5408",
+              title: "\u67E5\u770B\u6240\u5C5E\u51ED\u636E\u96C6",
+              "aria-label": "\u67E5\u770B\u6240\u5C5E\u51ED\u636E\u96C6",
               onClick: function() {
                 openSets(row);
               }
-            }, iconLabel(h, Folders, "\u6240\u5C5E\u96C6\u5408")),
+            }, iconLabel(h, Folders, "\u6240\u5C5E\u51ED\u636E\u96C6")),
             h(C.Btn, { h, kind: "ghost wbv-delete", onClick: function() {
               remove(row);
             } }, iconLabel(h, Trash2, "\u5220\u9664"))
@@ -4204,7 +4237,7 @@ var require_secrets = __commonJS({
         h(P.PageHead, {
           h,
           title: "\u51ED\u636E\u5E93",
-          sub: "\u51ED\u636E\u6309\u300C\u96C6\u5408\u300D\u7EC4\u7EC7\uFF1A\u4E00\u6761\u51ED\u636E\u53EF\u4EE5\u8FDB\u591A\u4E2A\u96C6\u5408\uFF0C\u4E00\u4E2A\u96C6\u5408\u53EF\u4EE5\u6302\u5230\u591A\u4E2A\u5206\u7EC4\u3002\u660E\u6587\u53EA\u5728\u672C\u673A\u89E3\u9501\u540E\u53EF\u89C1\u3002",
+          sub: "\u51ED\u636E\u6309\u300C\u51ED\u636E\u96C6\u300D\u7EC4\u7EC7\uFF1A\u4E00\u6761\u51ED\u636E\u53EF\u4EE5\u8FDB\u591A\u4E2A\u51ED\u636E\u96C6\uFF0C\u4E00\u4E2A\u51ED\u636E\u96C6\u53EF\u4EE5\u6302\u5230\u591A\u4E2A\u51ED\u636E\u96C6\u7EC4\u3002\u660E\u6587\u53EA\u5728\u672C\u673A\u89E3\u9501\u540E\u53EF\u89C1\u3002",
           actions: [
             h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0")),
             locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
@@ -4219,7 +4252,7 @@ var require_secrets = __commonJS({
           h(P.Input, {
             h,
             className: "wbv-search",
-            placeholder: "\u641C\u7D22\u540D\u79F0\u3001\u5907\u6CE8\u6216\u96C6\u5408",
+            placeholder: "\u641C\u7D22\u540D\u79F0\u3001\u5907\u6CE8\u6216\u51ED\u636E\u96C6",
             "aria-label": "\u641C\u7D22\u51ED\u636E",
             value: qS[0],
             onChange: function(e) {
@@ -4270,7 +4303,7 @@ var require_secrets = __commonJS({
             h,
             icon: KeyIcon,
             title: filtered ? "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E" : "\u8FD8\u6CA1\u6709\u51ED\u636E",
-            hint: filtered ? "\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u8BD5\u8BD5\u3002" : "\u65B0\u589E\u4E00\u6761\u540E\uFF0C\u628A\u5B83\u52A0\u5165\u96C6\u5408\uFF1B\u7AD9\u70B9\u8D26\u53F7\u4F1A\u81EA\u52A8\u7528\u8D26\u53F7 id \u4F5C\u4E3A\u96C6\u5408\u540D\uFF0C\u5E76\u628A\u767B\u5F55\u540D\u5199\u8FDB\u8D26\u53F7\u3002"
+            hint: filtered ? "\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u8BD5\u8BD5\u3002" : "\u65B0\u589E\u4E00\u6761\u540E\uFF0C\u628A\u5B83\u52A0\u5165\u51ED\u636E\u96C6\uFF1B\u7AD9\u70B9\u8D26\u53F7\u4F1A\u81EA\u52A8\u7528\u8D26\u53F7 id \u4F5C\u4E3A\u51ED\u636E\u96C6\u540D\uFF0C\u5E76\u628A\u767B\u5F55\u540D\u5199\u8FDB\u8D26\u53F7\u3002"
           },
           filtered ? null : h(C.Btn, { h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E"))
         ) : h(P.DataTable, { h, label: "\u51ED\u636E\u5217\u8868", columns, rows: visibleRows, renderRow }),
@@ -4557,7 +4590,7 @@ var require_sets = __commonJS({
       }
       function saveDraft() {
         var d = draftS[0];
-        if (!d || !String(d.name || "").trim()) return msgS[1]("\u96C6\u5408\u540D\u4E0D\u80FD\u4E3A\u7A7A");
+        if (!d || !String(d.name || "").trim()) return msgS[1]("\u51ED\u636E\u96C6\u540D\u4E0D\u80FD\u4E3A\u7A7A");
         busyS[1](true);
         msgS[1]("");
         var secrets = [];
@@ -4581,7 +4614,7 @@ var require_sets = __commonJS({
             return C.call(api, "vault.setDetachSecret", { setId: d.id, secretId });
           });
           return Promise.all(jobs).catch(function(e) {
-            msgS[1]("\u96C6\u5408\u5DF2\u4FDD\u5B58\uFF0C\u4F46\u6709\u51ED\u636E\u6CA1\u80FD\u79FB\u51FA\uFF1A" + C.errText(e));
+            msgS[1]("\u51ED\u636E\u96C6\u5DF2\u4FDD\u5B58\uFF0C\u4F46\u6709\u51ED\u636E\u6CA1\u80FD\u79FB\u51FA\uFF1A" + C.errText(e));
           });
         }).then(function() {
           busyS[1](false);
@@ -4638,7 +4671,7 @@ var require_sets = __commonJS({
       var secretColumns = [
         { key: "name", label: "\u540D\u79F0" },
         { key: "kind", label: "\u7C7B\u578B" },
-        { key: "note", label: "\u672C\u96C6\u5408\u5907\u6CE8" },
+        { key: "note", label: "\u672C\u51ED\u636E\u96C6\u5907\u6CE8" },
         { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" },
         { key: "ops", label: "\u64CD\u4F5C", align: "right" }
       ];
@@ -4648,11 +4681,11 @@ var require_sets = __commonJS({
         reveal.view,
         h(P.PageHead, {
           h,
-          title: "\u96C6\u5408",
-          sub: "\u96C6\u5408\u53EA\u88C5\u51ED\u636E\uFF1A\u4E00\u4E2A\u96C6\u5408\u53EF\u6302\u591A\u4E2A\u5206\u7EC4\u3001\u88C5\u591A\u6761\u51ED\u636E\uFF1B\u8D26\u53F7\u672C\u8EAB\u662F\u4E00\u6761 kind=account \u7684\u51ED\u636E\uFF0C\u5220\u9664\u96C6\u5408\u53EA\u65AD\u5173\u8054\uFF0C\u4E0D\u5220\u51ED\u636E\u3002",
+          title: "\u51ED\u636E\u96C6",
+          sub: "\u51ED\u636E\u96C6\u53EA\u88C5\u51ED\u636E\uFF1A\u4E00\u4E2A\u51ED\u636E\u96C6\u53EF\u6302\u591A\u4E2A\u51ED\u636E\u96C6\u7EC4\u3001\u88C5\u591A\u6761\u51ED\u636E\uFF1B\u8D26\u53F7\u672C\u8EAB\u662F\u4E00\u6761 kind=account \u7684\u51ED\u636E\uFF0C\u5220\u9664\u51ED\u636E\u96C6\u53EA\u65AD\u5173\u8054\uFF0C\u4E0D\u5220\u51ED\u636E\u3002",
           actions: [
             h(C.Btn, { h, key: "refresh", onClick: load }, "\u5237\u65B0"),
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, "\u65B0\u5EFA\u96C6\u5408")
+            h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6")
           ]
         }),
         h(
@@ -4661,8 +4694,8 @@ var require_sets = __commonJS({
           h(P.Input, {
             h,
             className: "wbv-search",
-            placeholder: "\u641C\u7D22\u96C6\u5408\u540D\u6216\u63CF\u8FF0",
-            "aria-label": "\u641C\u7D22\u96C6\u5408",
+            placeholder: "\u641C\u7D22\u51ED\u636E\u96C6\u540D\u6216\u63CF\u8FF0",
+            "aria-label": "\u641C\u7D22\u51ED\u636E\u96C6",
             value: qS[0],
             onChange: function(e) {
               qS[1](e.target.value);
@@ -4670,7 +4703,7 @@ var require_sets = __commonJS({
             }
           }),
           h("span", { className: "wbv-toolbar-tail" }),
-          h("span", { className: "wbv-muted" }, listS[0].loading ? "\u8BFB\u53D6\u4E2D\u2026" : items.length + " \u4E2A\u96C6\u5408")
+          h("span", { className: "wbv-muted" }, listS[0].loading ? "\u8BFB\u53D6\u4E2D\u2026" : items.length + " \u4E2A\u51ED\u636E\u96C6")
         ),
         h(C.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
         h(
@@ -4679,12 +4712,12 @@ var require_sets = __commonJS({
           h(
             "div",
             { className: "wbv-list" },
-            listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u96C6\u5408\u2026" }) : items.length === 0 ? h(P.EmptyState, {
+            listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u2026" }) : items.length === 0 ? h(P.EmptyState, {
               h,
               icon: Layers2,
-              title: qS[0] ? "\u6CA1\u6709\u5339\u914D\u7684\u96C6\u5408" : "\u8FD8\u6CA1\u6709\u96C6\u5408",
-              hint: qS[0] ? "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\u3002" : "\u65B0\u5EFA\u4E00\u4E2A\u540E\uFF0C\u53EF\u4EE5\u628A\u51ED\u636E\u548C\u5206\u7EC4\u90FD\u6302\u8FDB\u6765\u3002"
-            }, h(C.Btn, { h, kind: "primary", onClick: startCreate }, "\u65B0\u5EFA\u96C6\u5408")) : pagedItems.map(function(set) {
+              title: qS[0] ? "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6" : "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6",
+              hint: qS[0] ? "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\u3002" : "\u65B0\u5EFA\u4E00\u4E2A\u540E\uFF0C\u53EF\u4EE5\u628A\u51ED\u636E\u548C\u51ED\u636E\u96C6\u7EC4\u90FD\u6302\u8FDB\u6765\u3002"
+            }, h(C.Btn, { h, kind: "primary", onClick: startCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6")) : pagedItems.map(function(set) {
               var on = active && active.id === set.id;
               return h(
                 "button",
@@ -4706,7 +4739,7 @@ var require_sets = __commonJS({
                 h(
                   "div",
                   { className: "wbv-item-sub" },
-                  (set.description || "\u2014") + " \xB7 " + (set.groupIds || []).length + " \u4E2A\u5206\u7EC4"
+                  (set.description || "\u2014") + " \xB7 " + (set.groupIds || []).length + " \u4E2A\u51ED\u636E\u96C6\u7EC4"
                 )
               );
             }).concat(ListPager.pageCount(items.length, SET_PAGE_SIZE) > 1 ? [h(ListPager, {
@@ -4715,7 +4748,7 @@ var require_sets = __commonJS({
               page,
               pageSize: SET_PAGE_SIZE,
               total: items.length,
-              label: "\u96C6\u5408",
+              label: "\u51ED\u636E\u96C6",
               onChange: function(next) {
                 pageS[1](next);
               }
@@ -4724,7 +4757,7 @@ var require_sets = __commonJS({
           h(
             P.Card,
             { h },
-            !active ? h(C.Empty, { h, text: "\u5DE6\u4FA7\u9009\u4E00\u4E2A\u96C6\u5408\uFF0C\u67E5\u770B\u51ED\u636E\u4E0E\u5206\u7EC4\u3002" }) : h(
+            !active ? h(C.Empty, { h, text: "\u5DE6\u4FA7\u9009\u4E00\u4E2A\u51ED\u636E\u96C6\uFF0C\u67E5\u770B\u51ED\u636E\u4E0E\u51ED\u636E\u96C6\u7EC4\u3002" }) : h(
               React.Fragment,
               null,
               h(
@@ -4739,7 +4772,7 @@ var require_sets = __commonJS({
                   } }, "\u7F16\u8F91"),
                   h(C.Btn, { h, kind: "danger", onClick: function() {
                     removeSet(active);
-                  } }, "\u5220\u9664\u96C6\u5408")
+                  } }, "\u5220\u9664\u51ED\u636E\u96C6")
                 )
               ),
               h(
@@ -4748,10 +4781,10 @@ var require_sets = __commonJS({
                 active.description || "\u672A\u586B\u5199\u63CF\u8FF0"
               ),
               detail.error ? h(C.Notice, { h, kind: "error", text: detail.error }) : null,
-              h("div", { className: "wbv-label" }, "\u96C6\u5408\u5185\u51ED\u636E"),
+              h("div", { className: "wbv-label" }, "\u51ED\u636E\u96C6\u5185\u51ED\u636E"),
               detail.secrets.length === 0 ? h("div", { className: "wbv-muted" }, "\u8FD8\u6CA1\u6709\u51ED\u636E\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u7F16\u8F91\u300D\uFF0C\u5728\u9762\u677F\u91CC\u52FE\u9009\u8981\u6302\u5165\u7684\u51ED\u636E\u3002") : h(P.DataTable, {
                 h,
-                label: "\u96C6\u5408\u5185\u51ED\u636E",
+                label: "\u51ED\u636E\u96C6\u5185\u51ED\u636E",
                 columns: secretColumns,
                 rows: detail.secrets,
                 renderRow: function(s) {
@@ -4783,11 +4816,11 @@ var require_sets = __commonJS({
                   );
                 }
               }),
-              h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "\u6302\u9760\u5206\u7EC4"),
+              h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "\u6302\u9760\u51ED\u636E\u96C6\u7EC4"),
               h(
                 "div",
                 { className: "wbv-chips" },
-                groupsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "\u8FD8\u6CA1\u6709\u5206\u7EC4\u3002") : groupsS[0].map(function(g) {
+                groupsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4\u3002") : groupsS[0].map(function(g) {
                   var on = detail.groups.indexOf(g.id) >= 0;
                   return h(
                     "label",
@@ -4805,21 +4838,21 @@ var require_sets = __commonJS({
         draftS[0] ? h(FormDialog, {
           h,
           React,
-          title: draftS[0].id ? "\u7F16\u8F91\u96C6\u5408" : "\u65B0\u5EFA\u96C6\u5408",
+          title: draftS[0].id ? "\u7F16\u8F91\u51ED\u636E\u96C6" : "\u65B0\u5EFA\u51ED\u636E\u96C6",
           titleId: "wbv-set-form-title",
           bodyClassName: "wbv-modal-body",
           steps: [
             {
               key: "basic",
               label: "\u57FA\u672C\u4FE1\u606F",
-              hint: "\u96C6\u5408\u540D\u4E0E\u5916\u89C2",
+              hint: "\u51ED\u636E\u96C6\u540D\u4E0E\u5916\u89C2",
               render: function(hh) {
                 return hh(
                   "div",
                   { className: "wbctl-form" },
                   hh(
                     C.Field,
-                    { h: hh, label: "\u96C6\u5408\u540D", hint: "\u96C6\u5408\u662F\u51ED\u636E\u7684\u5F52\u7C7B\u5BB9\u5668\uFF0C\u540D\u79F0\u5728\u96C6\u5408\u9875\u53EF\u89C1" },
+                    { h: hh, label: "\u51ED\u636E\u96C6\u540D", hint: "\u51ED\u636E\u96C6\u662F\u51ED\u636E\u7684\u5F52\u7C7B\u5BB9\u5668\uFF0C\u540D\u79F0\u5728\u51ED\u636E\u96C6\u9875\u53EF\u89C1" },
                     hh(P.Input, {
                       h: hh,
                       autoFocus: true,
@@ -4845,13 +4878,13 @@ var require_sets = __commonJS({
                 );
               },
               validate: function() {
-                return String(draftS[0].name || "").trim() ? "" : "\u96C6\u5408\u540D\u4E0D\u80FD\u4E3A\u7A7A";
+                return String(draftS[0].name || "").trim() ? "" : "\u51ED\u636E\u96C6\u540D\u4E0D\u80FD\u4E3A\u7A7A";
               }
             },
             {
               key: "secrets",
               label: "\u5173\u8054\u51ED\u636E",
-              hint: "\u53EF\u8DF3\u8FC7\uFF1B\u4FDD\u5B58\u96C6\u5408\u65F6\u4E00\u5E76\u5EFA\u7ACB\u5173\u8054",
+              hint: "\u53EF\u8DF3\u8FC7\uFF1B\u4FDD\u5B58\u51ED\u636E\u96C6\u65F6\u4E00\u5E76\u5EFA\u7ACB\u5173\u8054",
               optional: true,
               render: function(hh) {
                 var q = pickQS[0].trim().toLowerCase();
@@ -4887,8 +4920,8 @@ var require_sets = __commonJS({
                     { className: "full" },
                     picked.length ? hh(C.Field, {
                       h: hh,
-                      label: "\u672C\u96C6\u5408\u7684\u5907\u6CE8",
-                      hint: "\u53EF\u9009\uFF1A\u6BCF\u884C\u53EA\u4F5C\u7528\u4E8E\u300C\u8FD9\u6761\u51ED\u636E + \u8FD9\u4E2A\u96C6\u5408\u300D\uFF0C\u4E0D\u5F71\u54CD\u51ED\u636E\u672C\u4F53\u7684\u5907\u6CE8"
+                      label: "\u672C\u51ED\u636E\u96C6\u7684\u5907\u6CE8",
+                      hint: "\u53EF\u9009\uFF1A\u6BCF\u884C\u53EA\u4F5C\u7528\u4E8E\u300C\u8FD9\u6761\u51ED\u636E + \u8FD9\u4E2A\u51ED\u636E\u96C6\u300D\uFF0C\u4E0D\u5F71\u54CD\u51ED\u636E\u672C\u4F53\u7684\u5907\u6CE8"
                     }, picked.map(function(item) {
                       return hh(
                         "div",
@@ -4908,7 +4941,7 @@ var require_sets = __commonJS({
                     })) : null,
                     hh(
                       C.Field,
-                      { h: hh, label: "\u51ED\u636E", hint: "\u4E0A\u9762\u76F4\u63A5\u641C\u3001\u4E0B\u9762\u76F4\u63A5\u52FE\uFF1B\u7A7A\u96C6\u5408\u4E5F\u80FD\u4FDD\u5B58\uFF0C\u7A0D\u540E\u518D\u6302" },
+                      { h: hh, label: "\u51ED\u636E", hint: "\u4E0A\u9762\u76F4\u63A5\u641C\u3001\u4E0B\u9762\u76F4\u63A5\u52FE\uFF1B\u7A7A\u51ED\u636E\u96C6\u4E5F\u80FD\u4FDD\u5B58\uFF0C\u7A0D\u540E\u518D\u6302" },
                       hh(FilterChecklist, {
                         items: rows.map(function(sec) {
                           return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
@@ -4957,8 +4990,8 @@ var require_sets = __commonJS({
         delS[0] ? h(ConfirmDialog, {
           h,
           React,
-          title: "\u5220\u9664\u96C6\u5408\u300C" + delS[0].set.name + "\u300D\uFF1F",
-          message: "\u53EA\u89E3\u9664\u4E0E\u51ED\u636E\u3001\u5206\u7EC4\u7684\u5173\u8054\uFF0C\u51ED\u636E\u672C\u8EAB\u4FDD\u7559\u3002",
+          title: "\u5220\u9664\u51ED\u636E\u96C6\u300C" + delS[0].set.name + "\u300D\uFF1F",
+          message: "\u53EA\u89E3\u9664\u4E0E\u51ED\u636E\u3001\u51ED\u636E\u96C6\u7EC4\u7684\u5173\u8054\uFF0C\u51ED\u636E\u672C\u8EAB\u4FDD\u7559\u3002",
           confirmText: "\u786E\u8BA4\u5220\u9664",
           busyText: "\u5220\u9664\u4E2D\u2026",
           busy: busyS[0],
@@ -5166,7 +5199,7 @@ var require_groups = __commonJS({
       function submitForm() {
         var f = formS[0];
         if (!f) return;
-        if (!f.name.trim()) return patchForm({ error: "\u5206\u7EC4\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A" });
+        if (!f.name.trim()) return patchForm({ error: "\u51ED\u636E\u96C6\u7EC4\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A" });
         var name = f.name.trim();
         var description = f.description.trim();
         patchForm({ busy: true, error: "" });
@@ -5174,7 +5207,7 @@ var require_groups = __commonJS({
           C.call(api, "vault.groupCreate", { name, description }).then(function(r) {
             return syncSets(r && r.id, f.setIds || []).then(function(failed) {
               formS[1](null);
-              msgS[1](failed ? "\u5206\u7EC4\u5DF2\u521B\u5EFA\uFF0C" + failed + " \u4E2A\u96C6\u5408\u6302\u8F7D\u5931\u8D25\uFF0C\u53EF\u518D\u6B21\u7F16\u8F91\u8865\u6302" : "");
+              msgS[1](failed ? "\u51ED\u636E\u96C6\u7EC4\u5DF2\u521B\u5EFA\uFF0C" + failed + " \u4E2A\u51ED\u636E\u96C6\u6302\u8F7D\u5931\u8D25\uFF0C\u53EF\u518D\u6B21\u7F16\u8F91\u8865\u6302" : "");
               load();
             });
           }).catch(function(e) {
@@ -5185,7 +5218,7 @@ var require_groups = __commonJS({
         var group = listS[0].rows.filter(function(g) {
           return g.id === f.id;
         })[0];
-        if (!group) return patchForm({ busy: false, error: "\u8FD9\u4E2A\u5206\u7EC4\u5DF2\u4E0D\u5B58\u5728\uFF0C\u8BF7\u5237\u65B0\u540E\u518D\u8BD5" });
+        if (!group) return patchForm({ busy: false, error: "\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4\u5DF2\u4E0D\u5B58\u5728\uFF0C\u8BF7\u5237\u65B0\u540E\u518D\u8BD5" });
         var attached = setsOfGroup(group).map(function(set) {
           return set.id;
         });
@@ -5203,7 +5236,7 @@ var require_groups = __commonJS({
         }).then(function(counts) {
           var failed = (counts[0] || 0) + (counts[1] || 0);
           formS[1](null);
-          msgS[1](failed ? "\u5206\u7EC4\u5DF2\u4FDD\u5B58\uFF0C" + failed + " \u4E2A\u96C6\u5408\u8C03\u6574\u5931\u8D25\uFF0C\u53EF\u518D\u6B21\u7F16\u8F91\u8865\u505A" : "");
+          msgS[1](failed ? "\u51ED\u636E\u96C6\u7EC4\u5DF2\u4FDD\u5B58\uFF0C" + failed + " \u4E2A\u51ED\u636E\u96C6\u8C03\u6574\u5931\u8D25\uFF0C\u53EF\u518D\u6B21\u7F16\u8F91\u8865\u505A" : "");
           load();
         }).catch(function(e) {
           patchForm({ busy: false, error: C.errText(e) });
@@ -5343,7 +5376,7 @@ var require_groups = __commonJS({
       var secretColumns = [
         { key: "name", label: "\u540D\u79F0" },
         { key: "kind", label: "\u7C7B\u578B" },
-        { key: "note", label: "\u672C\u96C6\u5408\u5907\u6CE8" },
+        { key: "note", label: "\u672C\u51ED\u636E\u96C6\u5907\u6CE8" },
         { key: "plain", label: "\u660E\u6587" },
         { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" }
       ];
@@ -5352,7 +5385,7 @@ var require_groups = __commonJS({
           return h(
             "div",
             { className: "wbv-muted", style: { marginTop: "10px" } },
-            "\u8FD9\u4E2A\u5206\u7EC4\u8FD8\u6CA1\u6302\u96C6\u5408\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u7F16\u8F91\u300D\u628A\u96C6\u5408\u6302\u8FDB\u6765\uFF0C\u7EC4\u91CC\u5C31\u4F1A\u5E26\u4E0A\u5B83\u4EEC\u7684\u51ED\u636E\u3002"
+            "\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4\u8FD8\u6CA1\u6302\u51ED\u636E\u96C6\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u7F16\u8F91\u300D\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u7EC4\u91CC\u5C31\u4F1A\u5E26\u4E0A\u5B83\u4EEC\u7684\u51ED\u636E\u3002"
           );
         }
         return h(React.Fragment, null, activeSets.map(function(set, i) {
@@ -5362,7 +5395,7 @@ var require_groups = __commonJS({
           var body;
           if (!hit || detailS[0].loading) body = h("div", { className: "wbv-muted" }, "\u8BFB\u53D6\u4E2D\u2026");
           else if (hit.error) body = h(C.Notice, { h, kind: "error", text: hit.error });
-          else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "\u8FD9\u4E2A\u96C6\u5408\u8FD8\u6CA1\u6709\u51ED\u636E\u3002");
+          else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "\u8FD9\u4E2A\u51ED\u636E\u96C6\u8FD8\u6CA1\u6709\u51ED\u636E\u3002");
           else body = h(P.DataTable, {
             h,
             label: set.name + " \u7684\u51ED\u636E",
@@ -5407,7 +5440,7 @@ var require_groups = __commonJS({
           h(
             "div",
             { className: "wbv-item-sub" },
-            (row.description || "\u2014") + " \xB7 " + sets.length + " \u4E2A\u96C6\u5408"
+            (row.description || "\u2014") + " \xB7 " + sets.length + " \u4E2A\u51ED\u636E\u96C6"
           )
         );
       }
@@ -5418,11 +5451,11 @@ var require_groups = __commonJS({
         { className: "wbv" },
         h(P.PageHead, {
           h,
-          title: "\u5206\u7EC4\u4E0E\u5173\u8054",
-          sub: "\u4E1A\u52A1\u6A21\u5757\uFF08\u7AD9\u70B9\u3001\u8FDE\u63A5\u5668\u7B49\uFF09\u628A\u81EA\u5DF1\u7684\u5BF9\u8C61\u5173\u8054\u5230\u5206\u7EC4\uFF0C\u518D\u6309\u7EC4\u53D6\u7528\u7EC4\u5185\u51ED\u636E\uFF1B\u5173\u8054\u5F15\u7528\u4FDD\u5B58\u5728\u4FDD\u9669\u7BB1\uFF0C\u4E0D\u8981\u6C42\u6A21\u5757\u4F9D\u8D56 sites\u3002",
+          title: "\u51ED\u636E\u96C6\u7EC4",
+          sub: "\u4E1A\u52A1\u6A21\u5757\uFF08\u7AD9\u70B9\u3001\u8FDE\u63A5\u5668\u7B49\uFF09\u628A\u81EA\u5DF1\u7684\u5BF9\u8C61\u5173\u8054\u5230\u51ED\u636E\u96C6\u7EC4\uFF0C\u518D\u6309\u7EC4\u53D6\u7528\u7EC4\u5185\u51ED\u636E\uFF1B\u5173\u8054\u5F15\u7528\u4FDD\u5B58\u5728\u4FDD\u9669\u7BB1\uFF0C\u4E0D\u8981\u6C42\u6A21\u5757\u4F9D\u8D56 sites\u3002",
           actions: [
             h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0")),
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus2, "\u65B0\u5EFA\u5206\u7EC4"))
+            h(C.Btn, { h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus2, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4"))
           ]
         }),
         h(C.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
@@ -5432,16 +5465,16 @@ var require_groups = __commonJS({
           h(
             "div",
             { className: "wbv-list" },
-            listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u5206\u7EC4\u2026" }) : rows.length === 0 ? h(P.EmptyState, {
+            listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u7EC4\u2026" }) : rows.length === 0 ? h(P.EmptyState, {
               h,
-              title: "\u8FD8\u6CA1\u6709\u5206\u7EC4",
-              hint: "\u5EFA\u4E00\u4E2A\u7EC4\uFF0C\u628A\u96C6\u5408\u6302\u8FDB\u6765\uFF0C\u518D\u628A\u6A21\u5757\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002"
-            }, h(C.Btn, { h, kind: "primary", onClick: openCreate }, "\u65B0\u5EFA\u5206\u7EC4")) : rows.map(renderItem)
+              title: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
+              hint: "\u5EFA\u4E00\u4E2A\u7EC4\uFF0C\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u518D\u628A\u6A21\u5757\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002"
+            }, h(C.Btn, { h, kind: "primary", onClick: openCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4")) : rows.map(renderItem)
           ),
           h(
             P.Card,
             { h },
-            !active ? h(C.Empty, { h, text: "\u5DE6\u4FA7\u9009\u4E00\u4E2A\u5206\u7EC4\uFF0C\u67E5\u770B\u7EC4\u5185\u96C6\u5408\u4E0E\u51ED\u636E\u3002" }) : h(
+            !active ? h(C.Empty, { h, text: "\u5DE6\u4FA7\u9009\u4E00\u4E2A\u51ED\u636E\u96C6\u7EC4\uFF0C\u67E5\u770B\u7EC4\u5185\u51ED\u636E\u96C6\u4E0E\u51ED\u636E\u3002" }) : h(
               React.Fragment,
               null,
               h(
@@ -5462,7 +5495,7 @@ var require_groups = __commonJS({
                   } }, "\u5173\u8054\u5BF9\u8C61"),
                   h(C.Btn, { h, kind: "danger", onClick: function() {
                     remove(active);
-                  } }, "\u5220\u9664\u5206\u7EC4")
+                  } }, "\u5220\u9664\u51ED\u636E\u96C6\u7EC4")
                 )
               ),
               h(
@@ -5470,9 +5503,9 @@ var require_groups = __commonJS({
                 { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "\u672A\u586B\u5199\u63CF\u8FF0"
               ),
-              h("div", { className: "wbv-label" }, "\u6302\u8F7D\u96C6\u5408"),
+              h("div", { className: "wbv-label" }, "\u6302\u8F7D\u51ED\u636E\u96C6"),
               // 只读预览：改挂载统一走「编辑」，避免在详情里误点一下就改库。
-              activeSets.length === 0 ? h("div", { className: "wbv-muted" }, "\u672A\u6302\u8F7D\u96C6\u5408") : h("div", { className: "wbv-chips" }, activeSets.slice().sort(function(a, b) {
+              activeSets.length === 0 ? h("div", { className: "wbv-muted" }, "\u672A\u6302\u8F7D\u51ED\u636E\u96C6") : h("div", { className: "wbv-chips" }, activeSets.slice().sort(function(a, b) {
                 return String(a.name).localeCompare(String(b.name), "zh-Hans-CN");
               }).map(function(set) {
                 return h(
@@ -5491,7 +5524,7 @@ var require_groups = __commonJS({
           {
             h,
             React,
-            title: formS[0].mode === "edit" ? "\u7F16\u8F91\u5206\u7EC4" : "\u65B0\u5EFA\u5206\u7EC4",
+            title: formS[0].mode === "edit" ? "\u7F16\u8F91\u51ED\u636E\u96C6\u7EC4" : "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4",
             titleId: "wbv-group-form-title",
             busy: formS[0].busy,
             onClose: closeForm,
@@ -5504,7 +5537,7 @@ var require_groups = __commonJS({
             { className: "wbv-modal-body" },
             h(
               C.Field,
-              { h, label: "\u5206\u7EC4\u540D\u79F0" },
+              { h, label: "\u51ED\u636E\u96C6\u7EC4\u540D\u79F0" },
               h(P.Input, {
                 h,
                 value: formS[0].name,
@@ -5531,7 +5564,7 @@ var require_groups = __commonJS({
             ),
             h(
               C.Field,
-              { h, label: "\u96C6\u5408\uFF08\u53EF\u591A\u9009\uFF09", hint: "\u52FE\u9009\u7684\u96C6\u5408\u4F1A\u4E00\u5E76\u6302\u5230\u8FD9\u4E2A\u5206\u7EC4" },
+              { h, label: "\u51ED\u636E\u96C6\uFF08\u53EF\u591A\u9009\uFF09", hint: "\u52FE\u9009\u7684\u51ED\u636E\u96C6\u4F1A\u4E00\u5E76\u6302\u5230\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4" },
               h(FilterChecklist, {
                 items: pickS[0].rows.slice(0, pickS[0].page * PICK_PAGE).map(function(set) {
                   return { id: set.id, name: set.name, meta: (set.secretCount || 0) + " \u6761" };
@@ -5540,17 +5573,17 @@ var require_groups = __commonJS({
                 onToggle: toggleFormSet,
                 query: pickS[0].q,
                 onQuery: pickQuery,
-                title: "\u5168\u90E8\u96C6\u5408",
+                title: "\u5168\u90E8\u51ED\u636E\u96C6",
                 total: pickS[0].rows.length,
                 selectedText: "\u5DF2\u9009",
                 clearText: "\u6E05\u7A7A",
                 onClear: pickClear,
-                searchPlaceholder: "\u641C\u7D22\u96C6\u5408\u540D\u3001\u8D26\u53F7\u6216\u63CF\u8FF0",
+                searchPlaceholder: "\u641C\u7D22\u51ED\u636E\u96C6\u540D\u3001\u8D26\u53F7\u6216\u63CF\u8FF0",
                 loading: pickS[0].loading,
                 hasMore: pickS[0].page * PICK_PAGE < pickS[0].rows.length,
                 onLoadMore: pickMore,
-                emptyText: "\u8FD8\u6CA1\u6709\u96C6\u5408\uFF0C\u53EF\u5148\u5EFA\u7EC4\uFF0C\u518D\u5230\u300C\u96C6\u5408\u300D\u9875\u65B0\u5EFA",
-                noMatchText: "\u6CA1\u6709\u5339\u914D\u7684\u96C6\u5408",
+                emptyText: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\uFF0C\u53EF\u5148\u5EFA\u7EC4\uFF0C\u518D\u5230\u300C\u51ED\u636E\u96C6\u300D\u9875\u65B0\u5EFA",
+                noMatchText: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6",
                 noMoreText: pickS[0].rows.length > PICK_PAGE ? "\u6CA1\u6709\u66F4\u591A" : "",
                 loadingText: "\u52A0\u8F7D\u4E2D\u2026",
                 disabled: formS[0].busy,
@@ -5576,8 +5609,8 @@ var require_groups = __commonJS({
           {
             h,
             React,
-            title: "\u5220\u9664\u5206\u7EC4\u300C" + delS[0].row.name + "\u300D\uFF1F",
-            message: "\u53EA\u5220\u9664\u5206\u7EC4\u4E0E\u96C6\u5408\u3001\u5173\u8054\u5BF9\u8C61\u7684\u7ED1\u5B9A\uFF0C\u51ED\u636E\u4E0E\u96C6\u5408\u672C\u8EAB\u90FD\u4FDD\u7559\u3002",
+            title: "\u5220\u9664\u51ED\u636E\u96C6\u7EC4\u300C" + delS[0].row.name + "\u300D\uFF1F",
+            message: "\u53EA\u5220\u9664\u51ED\u636E\u96C6\u7EC4\u4E0E\u51ED\u636E\u96C6\u3001\u5173\u8054\u5BF9\u8C61\u7684\u7ED1\u5B9A\uFF0C\u51ED\u636E\u4E0E\u51ED\u636E\u96C6\u672C\u8EAB\u90FD\u4FDD\u7559\u3002",
             confirmText: "\u786E\u8BA4\u5220\u9664",
             busyText: "\u5220\u9664\u4E2D\u2026",
             busy: busyS[0],
@@ -5588,7 +5621,7 @@ var require_groups = __commonJS({
           },
           h(
             C.Field,
-            { h, label: "\u7EC4\u5185\u96C6\u5408\u6539\u6302\u5230", hint: "\u7559\u7A7A\u8868\u793A\u4ECE\u6240\u6709\u5206\u7EC4\u79FB\u51FA\uFF08\u96C6\u5408\u4E0E\u51ED\u636E\u4E0D\u5220\uFF09" },
+            { h, label: "\u7EC4\u5185\u51ED\u636E\u96C6\u6539\u6302\u5230", hint: "\u7559\u7A7A\u8868\u793A\u4ECE\u6240\u6709\u51ED\u636E\u96C6\u7EC4\u79FB\u51FA\uFF08\u51ED\u636E\u96C6\u4E0E\u51ED\u636E\u4E0D\u5220\uFF09" },
             h(
               P.Select,
               {
@@ -5599,7 +5632,7 @@ var require_groups = __commonJS({
                   delS[1]({ row: delS[0].row, moveTo: e.target.value });
                 }
               },
-              h("option", { value: "" }, "\u4E0D\u8F6C\u79FB\uFF08\u79FB\u51FA\u5206\u7EC4\uFF09"),
+              h("option", { value: "" }, "\u4E0D\u8F6C\u79FB\uFF08\u79FB\u51FA\u51ED\u636E\u96C6\u7EC4\uFF09"),
               rows.filter(function(g) {
                 return g.id !== delS[0].row.id;
               }).map(function(g) {
@@ -5622,7 +5655,7 @@ var require_groups = __commonJS({
           h(
             "div",
             { className: "wbv-modal-body" },
-            subjectsS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : subjectsS[0].error ? h(C.Notice, { h, kind: "error", text: subjectsS[0].error }) : subjectsS[0].items.length === 0 ? h(P.EmptyState, { h, title: "\u8FD8\u6CA1\u6709\u6A21\u5757\u5173\u8054\u5230\u8FD9\u4E2A\u5206\u7EC4", hint: "\u5173\u8054\u5728\u4E1A\u52A1\u65B9\u754C\u9762\u91CC\u8BBE\u7F6E\uFF08\u4F8B\u5982\u7AD9\u70B9\u8BB0\u5F55\u9875\u7684\u300C\u51ED\u636E\u5206\u7EC4\u300D\uFF09\uFF1B\u8FD9\u91CC\u53EA\u8BFB\u3002" }) : h(P.DataTable, {
+            subjectsS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : subjectsS[0].error ? h(C.Notice, { h, kind: "error", text: subjectsS[0].error }) : subjectsS[0].items.length === 0 ? h(P.EmptyState, { h, title: "\u8FD8\u6CA1\u6709\u6A21\u5757\u5173\u8054\u5230\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4", hint: "\u5173\u8054\u5728\u4E1A\u52A1\u65B9\u754C\u9762\u91CC\u8BBE\u7F6E\uFF08\u4F8B\u5982\u7AD9\u70B9\u8BB0\u5F55\u9875\u7684\u300C\u51ED\u636E\u96C6\u7EC4\u300D\uFF09\uFF1B\u8FD9\u91CC\u53EA\u8BFB\u3002" }) : h(P.DataTable, {
               h,
               label: "\u5173\u8054\u5BF9\u8C61",
               columns: [{ key: "type", label: "\u7C7B\u578B" }, { key: "id", label: "\u5BF9\u8C61 id" }, { key: "title", label: "\u6807\u9898" }],
@@ -5641,7 +5674,7 @@ var require_groups = __commonJS({
           h(
             "div",
             { className: "wbv-modal-foot" },
-            h("span", { className: "wbv-muted wbv-grow" }, "\u5173\u8054\u5728\u4E1A\u52A1\u65B9\u754C\u9762\u91CC\u8BBE\u7F6E\uFF08\u4F8B\u5982\u7AD9\u70B9\u8BB0\u5F55\u9875\u7684\u300C\u51ED\u636E\u5206\u7EC4\u300D\uFF09\uFF1B\u8FD9\u91CC\u53EA\u8BFB\u3002"),
+            h("span", { className: "wbv-muted wbv-grow" }, "\u5173\u8054\u5728\u4E1A\u52A1\u65B9\u754C\u9762\u91CC\u8BBE\u7F6E\uFF08\u4F8B\u5982\u7AD9\u70B9\u8BB0\u5F55\u9875\u7684\u300C\u51ED\u636E\u96C6\u7EC4\u300D\uFF09\uFF1B\u8FD9\u91CC\u53EA\u8BFB\u3002"),
             h(C.Btn, { h, onClick: function() {
               subjectsS[1](null);
             } }, "\u5173\u95ED")
@@ -5857,14 +5890,14 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.35",
+    version: "0.7.36",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
       { id: "status", icon: tabIcon("shield"), title: { zh: "\u4FDD\u9669\u7BB1", en: "Vault" }, component: withProps(require_status(), "\u4FDD\u9669\u7BB1") },
       { id: "secrets", icon: tabIcon("key"), title: { zh: "\u51ED\u636E", en: "Secrets" }, component: withProps(require_secrets(), "\u51ED\u636E") },
-      { id: "sets", icon: tabIcon("layers"), title: { zh: "\u96C6\u5408", en: "Sets" }, component: withProps(require_sets(), "\u96C6\u5408") },
-      { id: "groups", icon: tabIcon("folder"), title: { zh: "\u5206\u7EC4\u4E0E\u5173\u8054", en: "Groups" }, component: withProps(require_groups(), "\u5206\u7EC4\u4E0E\u5173\u8054") },
+      { id: "sets", icon: tabIcon("layers"), title: { zh: "\u51ED\u636E\u96C6", en: "Sets" }, component: withProps(require_sets(), "\u51ED\u636E\u96C6") },
+      { id: "groups", icon: tabIcon("folder"), title: { zh: "\u51ED\u636E\u96C6\u7EC4", en: "Groups" }, component: withProps(require_groups(), "\u51ED\u636E\u96C6\u7EC4") },
       { id: "config", icon: tabIcon("sliders"), title: { zh: "\u8BBE\u7F6E", en: "Settings" }, component: withProps(require_config(), "\u8BBE\u7F6E") }
     ]
   });

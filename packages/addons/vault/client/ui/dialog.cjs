@@ -44,8 +44,8 @@ var Dialog = createOverlay({
 });
 
 /**
- * 二次确认弹层：危险操作（删除凭据/集合/分组）统一走这里，替代桌面端不可用的
- * window.confirm，并且可以带一个额外的选择项（如「组内集合改挂到」）。
+ * 二次确认弹层：危险操作（删除凭据/凭据集/凭据集组）统一走这里，替代桌面端不可用的
+ * window.confirm，并且可以带一个额外的选择项（如「组内凭据集改挂到」）。
  */
 function ConfirmDialog(props) {
   var h = props.h;

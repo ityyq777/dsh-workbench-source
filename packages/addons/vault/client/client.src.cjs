@@ -1,7 +1,7 @@
 "use strict";
 var GLYPHS = require("./ui/icons.cjs").ICONS;
 
-// 凭据保险箱客户端：首页 / 凭据 / 分组与关联 / 设置 / 数据 / Action 六个视图。
+// 凭据保险箱客户端：首页 / 凭据 / 凭据集组 / 设置 / 数据 / Action 六个视图。
 // 只调用本插件注册的 vault.* action。
 (function () {
   // 版本号只认 package.json，避免 package.json / 客户端注册 / 服务端注册三处漂移。
@@ -55,7 +55,7 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
 
   ensureStyles();
 
-  // 插槽贡献：站点记录行上的「凭据分组」入口由保险箱渲染，站点只放落点（host.Slot）。
+  // 插槽贡献：站点记录行上的「凭据集组」入口由保险箱渲染，站点只放落点（host.Slot）。
   // 组件只认 item.kind === "site"，装在邮件等别的落点上时自动渲染成 null。
   var slotBindSiteGroups = require("./views/slot-bind-site-groups.cjs")({
     React: React,
@@ -71,8 +71,8 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
     views: [
       { id: "status", icon: tabIcon("shield"), title: { zh: "保险箱", en: "Vault" }, component: withProps(require("./views/status.cjs"), "保险箱") },
       { id: "secrets", icon: tabIcon("key"), title: { zh: "凭据", en: "Secrets" }, component: withProps(require("./views/secrets.cjs"), "凭据") },
-      { id: "sets", icon: tabIcon("layers"), title: { zh: "集合", en: "Sets" }, component: withProps(require("./views/sets.cjs"), "集合") },
-      { id: "groups", icon: tabIcon("folder"), title: { zh: "分组与关联", en: "Groups" }, component: withProps(require("./views/groups.cjs"), "分组与关联") },
+      { id: "sets", icon: tabIcon("layers"), title: { zh: "凭据集", en: "Sets" }, component: withProps(require("./views/sets.cjs"), "凭据集") },
+      { id: "groups", icon: tabIcon("folder"), title: { zh: "凭据集组", en: "Groups" }, component: withProps(require("./views/groups.cjs"), "凭据集组") },
       { id: "config", icon: tabIcon("sliders"), title: { zh: "设置", en: "Settings" }, component: withProps(require("./views/config.cjs"), "设置") },
     ],
   });

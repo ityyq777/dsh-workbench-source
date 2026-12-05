@@ -45,8 +45,8 @@ function kindsText(list) {
 }
 
 /**
- * 一值一标签渲染：每种类型一颗 pill，外层复用「所属集合」那套 .wbv-chips 容器
- * （flex + wrap，窄屏不会把标签截断）。凭据库列表与集合详情共用这一处，别再各写 map。
+ * 一值一标签渲染：每种类型一颗 pill，外层复用「所属凭据集」那套 .wbv-chips 容器
+ * （flex + wrap，窄屏不会把标签截断）。凭据库列表与凭据集详情共用这一处，别再各写 map。
  * 颜色由 k-<类型> 类决定（styles.cjs 里用主题 token 混出八种色相），类型越多越容易区分。
  */
 function kindPills(hh, kinds) {

@@ -123,26 +123,26 @@ test("保存路径只写 meta.note，不再写 username/url", () => {
   assert.doesNotMatch(src, /备注用户名|备注 URL/);
 });
 
-test("凭据弹窗不再兼任集合归属：两步、无勾选、保存不碰挂载", () => {
+test("凭据弹窗不再兼任凭据集归属：两步、无勾选、保存不碰挂载", () => {
   const src = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
-  // 集合归属只在集合页完成（vault.setAttachSecret / setDetachSecret 由集合页与详情页调用）
-  assert.doesNotMatch(src, /所属集合（可多选）/, "弹窗里不再有集合勾选");
+  // 凭据集归属只在凭据集页完成（vault.setAttachSecret / setDetachSecret 由凭据集页与详情页调用）
+  assert.doesNotMatch(src, /所属凭据集（可多选）/, "弹窗里不再有凭据集勾选");
   assert.doesNotMatch(src, /wbv-check-list/, "勾选清单的渲染一并删掉");
-  assert.doesNotMatch(src, /toggleSet|syncSets|rowSetIds/, "集合同步链路整段删净");
-  assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/, "保存不再读写集合挂载");
+  assert.doesNotMatch(src, /toggleSet|syncSets|rowSetIds/, "凭据集同步链路整段删净");
+  assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/, "保存不再读写凭据集挂载");
   assert.doesNotMatch(src, /payload\.setId/, "create 不再传 setId");
-  // 备注并入第 2 步，弹窗回归两步；空壳的「集合与备注」步不存在
-  assert.doesNotMatch(src, /集合与备注/);
+  // 备注并入第 2 步，弹窗回归两步；空壳的「凭据集与备注」步不存在
+  assert.doesNotMatch(src, /凭据集与备注/);
   assert.match(src, /label: "明文与备注"/);
   const steps = src.match(/key: "(?:basic|secret|meta)"/g) || [];
   assert.equal(steps.length, 2, "凭据弹窗只剩两步");
-  // 所属集合仍可查看，但不再占列表列：改成操作列按钮 + 只读弹窗（2026-12-06 用户反馈行高被撑爆）。
-  assert.match(src, /"aria-label": "查看所属集合"/);
+  // 所属凭据集仍可查看，但不再占列表列：改成操作列按钮 + 只读弹窗（2026-12-06 用户反馈行高被撑爆）。
+  assert.match(src, /"aria-label": "查看所属凭据集"/);
   assert.match(src, /row\.setIds/);
   assert.match(src, /setIndex\[id\]/);
 });
 
-test("集合页：左栏按每页 10 条分页，搜索回第 1 页，删除后页码收敛", () => {
+test("凭据集页：左栏按每页 10 条分页，搜索回第 1 页，删除后页码收敛", () => {
   const src = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
   assert.match(src, /var SET_PAGE_SIZE = 10;/, "每页 10 条");
   assert.match(src, /ListPager\.clampPage\(pageS\[0\], items\.length, SET_PAGE_SIZE\)/, "渲染前收敛页码");
@@ -152,25 +152,25 @@ test("集合页：左栏按每页 10 条分页，搜索回第 1 页，删除后�
   assert.doesNotMatch(src, /items\.map\(function \(set\)/, "不再全量渲染左栏");
 });
 
-test("分组页：建组走弹窗，顶部不再有内联建组表单", () => {
+test("凭据集组页：建组走弹窗，顶部不再有内联建组表单", () => {
   const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8");
-  assert.doesNotMatch(src, /新分组名称/);
+  assert.doesNotMatch(src, /新凭据集组名称/);
   assert.doesNotMatch(src, /wbv-card wbv-row/);
   // 弹层外壳改成共享 overlay（ui/dialog.cjs），不再手拼遮罩 + 弹窗容器
   assert.doesNotMatch(src, /className: "wbv-modal"/);
   assert.doesNotMatch(src, /className: "wbv-modal-box"/);
   assert.match(src, /require\("\.\.\/ui\/dialog\.cjs"\)/);
   assert.match(src, /h\(Dialog, \{/);
-  assert.match(src, /label: "集合（可多选）"/);
+  assert.match(src, /label: "凭据集（可多选）"/);
   assert.match(src, /kind: "primary", onClick: openCreate/);
 });
 
-test("分组页：集合选择器复用共享清单，搜索走后端、本地每页 20 条", () => {
+test("凭据集组页：凭据集选择器复用共享清单，搜索走后端、本地每页 20 条", () => {
   const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8");
   assert.match(src, /require\("\.\.\/\.\.\/\.\.\/lib\/filter-checklist\.cjs"\)/);
   assert.match(src, /h\(FilterChecklist, \{/);
-  assert.match(src, /title: "全部集合"/);
-  assert.match(src, /searchPlaceholder: "搜索集合名、账号或描述"/);
+  assert.match(src, /title: "全部凭据集"/);
+  assert.match(src, /searchPlaceholder: "搜索凭据集名、账号或描述"/);
   assert.match(src, /"vault\.setList", pickQ \? \{ q: pickQ \} : \{\}/);
   assert.match(src, /var PICK_PAGE = 20;/);
   assert.match(src, /slice\(0, pickS\[0\]\.page \* PICK_PAGE\)/);
@@ -180,7 +180,7 @@ test("分组页：集合选择器复用共享清单，搜索走后端、本地�
   assert.doesNotMatch(src, /pickQuery[\s\S]{0,200}setIds: \[\]/);
 });
 
-test("分组页：创建时先 groupCreate 再逐个 groupAttachSet，Esc 可关、创建中不可关", () => {
+test("凭据集组页：创建时先 groupCreate 再逐个 groupAttachSet，Esc 可关、创建中不可关", () => {
   const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8");
   assert.match(src, /vault\.groupCreate/);
   assert.match(src, /vault\.groupAttachSet/);
@@ -189,22 +189,22 @@ test("分组页：创建时先 groupCreate 再逐个 groupAttachSet，Esc 可关
   assert.doesNotMatch(src, /window\.addEventListener\("keydown"/);
   assert.match(src, /closeOnEscape: !formS\[0\]\.busy/);
   assert.match(src, /if \(formS\[0\] && formS\[0\]\.busy\) return;/);
-  assert.match(src, /个集合挂载失败/);
+  assert.match(src, /个凭据集挂载失败/);
 });
 
-test("分组页：详情只读预览集合，改挂载走「编辑」面板且只对差异发请求", () => {
+test("凭据集组页：详情只读预览凭据集，改挂载走「编辑」面板且只对差异发请求", () => {
   const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8");
-  // 右栏不再直写库：checkbox 与 toggleSet 整段删掉，挂载集合按名称排序只读渲染
+  // 右栏不再直写库：checkbox 与 toggleSet 整段删掉，挂载凭据集按名称排序只读渲染
   assert.doesNotMatch(src, /toggleSet/, "详情里不再有直写库的勾选");
   assert.doesNotMatch(src, /type: "checkbox"[\s\S]{0,200}vault\.groupAttachSet/);
-  assert.match(src, /未挂载集合/);
+  assert.match(src, /未挂载凭据集/);
   assert.match(src, /String\(a\.name\)\.localeCompare\(String\(b\.name\), "zh-Hans-CN"\)/);
-  // 卡片头「编辑」在「关联对象」之前，回填名称/描述/已挂集合
+  // 卡片头「编辑」在「关联对象」之前，回填名称/描述/已挂凭据集
   const editIdx = src.indexOf('iconLabel(h, GLYPHS["pencil"], "编辑")');
   const subjectsIdx = src.indexOf('onClick: function () { showSubjects(active); }');
   assert.ok(editIdx > 0 && subjectsIdx > editIdx, "「编辑」按钮要在「关联对象」之前");
   assert.match(src, /setIds: setsOfGroup\(row\)\.map\(function \(set\) \{ return set\.id; \}\)/);
-  // 编辑提交：名称/描述都没改不发 groupUpdate，集合只发差异
+  // 编辑提交：名称/描述都没改不发 groupUpdate，凭据集只发差异
   assert.match(src, /var update = renamed \|\| redescribed/);
   assert.match(src, /filter\(function \(id\) \{ return attached\.indexOf\(id\) < 0; \}\)/);
   assert.match(src, /filter\(function \(id\) \{ return \(f\.setIds \|\| \[\]\)\.indexOf\(id\) < 0; \}\)/);
@@ -212,15 +212,15 @@ test("分组页：详情只读预览集合，改挂载走「编辑」面板且�
   // 新建与编辑共用同一份表单，不复制第二套字段
   const formTitles = src.match(/title: formS\[0\]\.mode === "edit"/g) || [];
   assert.equal(formTitles.length, 1, "只有一个表单弹窗");
-  assert.equal((src.match(/label: "分组名称"/g) || []).length, 1, "名称字段只写一份");
+  assert.equal((src.match(/label: "凭据集组名称"/g) || []).length, 1, "名称字段只写一份");
 });
 
-test("集合页：不再选集合类型/填账号；凭据弹窗的类型多选保留在凭据页", () => {
+test("凭据集页：不再选凭据集类型/填账号；凭据弹窗的类型多选保留在凭据页", () => {
   const sets = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
-  assert.doesNotMatch(sets, /集合类型/, "集合不再区分类型");
-  assert.doesNotMatch(sets, /accountText|draftS\[0\]\.account/, "集合不再有账号字段");
-  // 集合弹窗第三步（新建凭据）已移除，类型多选只剩凭据页一份，别在集合页复活。
-  assert.doesNotMatch(sets, /K\.kindChecks/, "集合弹窗不再有类型多选");
+  assert.doesNotMatch(sets, /凭据集类型/, "凭据集不再区分类型");
+  assert.doesNotMatch(sets, /accountText|draftS\[0\]\.account/, "凭据集不再有账号字段");
+  // 凭据集弹窗第三步（新建凭据）已移除，类型多选只剩凭据页一份，别在凭据集页复活。
+  assert.doesNotMatch(sets, /K\.kindChecks/, "凭据集弹窗不再有类型多选");
   assert.doesNotMatch(sets, /kinds: \["password"\]/, "不再有新建凭据的默认类型");
 
   const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
@@ -251,9 +251,9 @@ test("凭据页：类型筛选改多选默认全选，命中口径是任一类�
   assert.match(secrets, /未选择类型/, "全部取消要给出空态而不是静默显示全部");
 });
 
-test("集合页：弹窗只剩两步，只关联已有凭据，新建凭据入口不在弹窗里", () => {
+test("凭据集页：弹窗只剩两步，只关联已有凭据，新建凭据入口不在弹窗里", () => {
   const src = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
-  assert.match(src, /FormDialog/, "集合弹窗改用分步外壳");
+  assert.match(src, /FormDialog/, "凭据集弹窗改用分步外壳");
   assert.match(src, /"基本信息"/);
   assert.match(src, /"关联凭据"/);
   assert.doesNotMatch(src, /"新建凭据"/, "第三步已移除");
@@ -327,7 +327,7 @@ test("凭据页：create 参数不含 id，保存成功后无条件刷新列表"
   // 明文恒带：编辑面板里显示的就是当前值，留空不再有「不轮换」语义。
   assert.match(src, /payload\.secret = f\.secret;/);
   assert.match(src, /vault\.secretReveal/, "编辑时回填当前明文");
-  // 保存只写凭据本身：不再有集合挂载链路，成功即关闭弹窗并刷新列表
+  // 保存只写凭据本身：不再有凭据集挂载链路，成功即关闭弹窗并刷新列表
   assert.doesNotMatch(src, /syncSets|rowSetIds|toggleSet/);
   assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/);
   assert.match(src, /formS\[1\]\(emptyForm\(\)\);\s*load\(\);/);
@@ -542,7 +542,7 @@ test("保存成功后弹窗关闭、列表出现新凭据；失败时保留弹�
   assert.match(texts(tree), /解锁保险箱/);
 });
 
-// ── 站点「凭据分组」插槽贡献 ───────────────────────────────────────────────
+// ── 站点「凭据集组」插槽贡献 ───────────────────────────────────────────────
 // 站点只放落点（host.Slot），入口与弹窗由保险箱贡献；这里锁住两件事：
 // 组件只认 kind=site（装在邮件等落点上要渲染成 null），以及关联只写 vault.bind/unbind。
 const SlotBindSiteGroups = require("../client/views/slot-bind-site-groups.cjs")({
@@ -559,8 +559,8 @@ test("站点插槽贡献：只认 kind=site，别的条目渲染成空", () => {
   assert.equal(renderSlot({ item: { kind: "mail.message", id: "m1", title: "邮件" } }), "");
   assert.equal(renderSlot({ item: null }), "");
   const html = renderSlot({ item: { kind: "site", id: "s1", title: "站点 A" } });
-  assert.match(html, /凭据分组/);
-  // 常态下不预渲染弹窗，点开才加载分组
+  assert.match(html, /凭据集组/);
+  // 常态下不预渲染弹窗，点开才加载凭据集组
   assert.doesNotMatch(html, /勾选即关联/);
 });
 
@@ -575,6 +575,25 @@ test("站点插槽贡献：关联只走 vault.bind / vault.unbind，只读列表
   assert.doesNotMatch(src, /(INSERT|UPDATE|DELETE)\s+(INTO|FROM)?\s*vault_binding/i);
   assert.doesNotMatch(src, /className: "wbv-modal"/);
   assert.match(src, /require\("\.\.\/ui\/dialog\.cjs"\)/);
+});
+
+test("站点插槽贡献：清单改用共享 filter-checklist，可搜索、按行禁用、无自定义色不画点", () => {
+  const src = fs.readFileSync(path.join(dir, "views/slot-bind-site-groups.cjs"), "utf8");
+  // 老的内联标签云 DOM 与样式名不能再出现
+  assert.doesNotMatch(src, /wbv-check-list|wbv-check"|wbv-dot/);
+  assert.match(src, /require\("\.\.\/\.\.\/\.\.\/lib\/filter-checklist\.cjs"\)/);
+  // 勾选即写库，所以关掉「清空」（那等于一键解绑）
+  assert.match(src, /hideClear: true/);
+  assert.match(src, /disabledIds: busyS\[0\] \? \[busyS\[0\]\] : \[\]/);
+  assert.match(src, /searchPlaceholder: en \? "Search group name" : "搜索凭据集组名"/);
+  assert.match(src, /selectedSuffix: en \? " groups" : " 个凭据集组"/);
+  // 色点只在凭据集组确实带自定义颜色时传入
+  assert.match(src, /dot: group\.color \? String\(group\.color\) : ""/);
+  assert.match(src, /meta: \(group\.secretCount \|\| 0\) \+/);
+  // 三态：加载、空态、无匹配都走共享组件或共享空态
+  assert.match(src, /emptyText: en \? "No groups" : "还没有凭据集组"/);
+  assert.match(src, /noMatchText: en \? "No matching groups" : "没有匹配的凭据集组"/);
+  assert.match(src, /Page\.EmptyState/);
 });
 
 test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边成对", () => {
@@ -596,13 +615,13 @@ test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边�
   assert.match(sitesLib, /registerSiteSubject\(\)/);
 });
 
-test("明文弹层抽成共享模块：凭据页与集合详情页 require 同一份", () => {
+test("明文弹层抽成共享模块：凭据页与凭据集详情页 require 同一份", () => {
   const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
   const sets = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
   const reveal = fs.readFileSync(path.join(dir, "ui/reveal.cjs"), "utf8");
 
   assert.match(secrets, /require\("\.\.\/ui\/reveal\.cjs"\)/, "凭据页引用共享模块");
-  assert.match(sets, /require\("\.\.\/ui\/reveal\.cjs"\)/, "集合详情页引用共享模块");
+  assert.match(sets, /require\("\.\.\/ui\/reveal\.cjs"\)/, "凭据集详情页引用共享模块");
   assert.match(reveal, /vault\.secretReveal/, "共享模块负责取明文");
   assert.match(reveal, /凭据明文 · /, "弹层标题只写一份");
 
@@ -611,10 +630,10 @@ test("明文弹层抽成共享模块：凭据页与集合详情页 require 同�
   assert.doesNotMatch(secrets, /className: "wbv-secret"/, "凭据页不再内联明文弹层");
   assert.doesNotMatch(secrets, /wbv-secret-form-title[\s\S]*reveal/, "明文弹层标题不再写在凭据页");
   assert.doesNotMatch(secrets, /h\(Dialog, \{\s*\n?\s*h: h,\s*\n?\s*React: React,\s*\n?\s*title: "凭据明文/, "凭据页不再内联 Dialog 明文弹层");
-  assert.doesNotMatch(sets, /revealS/, "集合页不自己管明文状态");
-  assert.doesNotMatch(sets, /wbv-secret/, "集合页不自己渲染明文区");
+  assert.doesNotMatch(sets, /revealS/, "凭据集页不自己管明文状态");
+  assert.doesNotMatch(sets, /wbv-secret/, "凭据集页不自己渲染明文区");
 
-  // 集合详情表补的是只读的小眼睛列。
+  // 凭据集详情表补的是只读的小眼睛列。
   assert.match(sets, /label: "操作", align: "right"/, "详情表有操作列");
   assert.match(sets, /aria-label": "查看明文"/, "图标按钮带可读名称");
   assert.match(sets, /reveal\.show\(s\)/, "点击按行取明文");
@@ -761,25 +780,25 @@ test("凭据类型一类一色：每种类型带自己的 k-<类型> 类，颜�
   assert.match(styles, /\.wbv-pill\[class\*=' k-'\]\{background:color-mix\(in srgb,var\(--wb-kind/);
 });
 
-test("集合页：关联备注能在弹窗里逐条填，详情表有「本集合备注」列", () => {
+test("凭据集页：关联备注能在弹窗里逐条填，详情表有「本凭据集备注」列", () => {
   const src = fs.readFileSync(new URL("../client/views/sets.cjs", import.meta.url), "utf8");
-  assert.match(src, /\{ key: "note", label: "本集合备注" \}/, "详情表要有本集合备注列");
+  assert.match(src, /\{ key: "note", label: "本凭据集备注" \}/, "详情表要有本凭据集备注列");
   assert.match(src, /未填备注/, "空备注要有占位，不能留空白歧义");
   assert.match(src, /function setNote\(id, value\)/, "弹窗里要能逐条改备注");
   assert.match(src, /note: String\(notes\[id\] \|\| ""\)/, "备注要随关联一起提交");
   assert.match(src, /var notes = \{\};/, "编辑时要回填已有备注");
-  assert.doesNotMatch(src, /wbv-colorrow|wbv-colorchip/, "集合颜色输入已下线，不要再出现");
+  assert.doesNotMatch(src, /wbv-colorrow|wbv-colorchip/, "凭据集颜色输入已下线，不要再出现");
 });
 
-test("分组页：左右分栏，右栏按集合列出凭据并带行内看明文的小眼睛", () => {
+test("凭据集组页：左右分栏，右栏按凭据集列出凭据并带行内看明文的小眼睛", () => {
   const src = fs.readFileSync(new URL("../client/views/groups.cjs", import.meta.url), "utf8");
 
-  // 分栏骨架复用集合页的 .wbv-split / .wbv-list（<=900px 自动单列），不再用整页表格。
-  assert.match(src, /className: "wbv-split"/, "分组页要用左右分栏");
-  assert.match(src, /className: "wbv-list"/, "左栏是分组列表");
-  assert.match(src, /function renderGroupSets\(\)/, "右栏要按集合分段展示组内凭据");
+  // 分栏骨架复用凭据集页的 .wbv-split / .wbv-list（<=900px 自动单列），不再用整页表格。
+  assert.match(src, /className: "wbv-split"/, "凭据集组页要用左右分栏");
+  assert.match(src, /className: "wbv-list"/, "左栏是凭据集组列表");
+  assert.match(src, /function renderGroupSets\(\)/, "右栏要按凭据集分段展示组内凭据");
   assert.match(src, /className: "wbv-item"/, "左栏条目用 .wbv-item 按钮，不再退回整页表格");
-  assert.doesNotMatch(src, /columns: \[\{ key: "name", label: "分组" \}/, "分组列表不再是表格列");
+  assert.doesNotMatch(src, /columns: \[\{ key: "name", label: "凭据集组" \}/, "凭据集组列表不再是表格列");
 
   // 行内看明文：只走 secretReveal，明文只存 state（revealedS），不改请求参数。
   assert.match(src, /var SecretField = require\("\.\.\/\.\.\/\.\.\/lib\/secret-field\.cjs"\)/, "要复用共享小眼睛组件");
@@ -788,30 +807,30 @@ test("分组页：左右分栏，右栏按集合列出凭据并带行内看明�
   assert.match(src, /var revealedS = React\.useState\(\{\}\)/, "明文只放在本页 state 里");
   assert.match(src, /function clearRevealed\(\)/, "切组/刷新/锁定都要清空明文");
   const clears = (src.match(/clearRevealed\(\);/g) || []).length;
-  assert.ok(clears >= 4, "切组、刷新、锁定、摘挂集合都要主动清空明文，当前只有 " + clears + " 处");
+  assert.ok(clears >= 4, "切组、刷新、锁定、摘挂凭据集都要主动清空明文，当前只有 " + clears + " 处");
 
   // 「关联对象」仍可查，但改成弹层按钮，不再占表格一列。
   assert.match(src, /vault\.subjectsOf/, "关联对象查询要保留");
-  assert.match(src, /关联对象/, "分组详情里要有查看关联对象的入口");
+  assert.match(src, /关联对象/, "凭据集组详情里要有查看关联对象的入口");
   assert.doesNotMatch(src, /window\.prompt\(/, "桌面端 webview 不支持 window.prompt，不要调用它");
 });
 
-test("凭据库：所属集合从列表列改成操作按钮 + 只读弹窗", () => {
+test("凭据库：所属凭据集从列表列改成操作按钮 + 只读弹窗", () => {
   const src = fs.readFileSync(new URL("../client/views/secrets.cjs", import.meta.url), "utf8");
 
-  // 列表不再有「所属集合」列，也不再渲染集合胶囊。
-  assert.doesNotMatch(src, /label: "所属集合"/, "所属集合不能再占一列");
-  assert.doesNotMatch(src, /className: "wbv-c-sets"/, "所属集合单元格要整列删掉");
+  // 列表不再有「所属凭据集」列，也不再渲染凭据集胶囊。
+  assert.doesNotMatch(src, /label: "所属凭据集"/, "所属凭据集不能再占一列");
+  assert.doesNotMatch(src, /className: "wbv-c-sets"/, "所属凭据集单元格要整列删掉");
   assert.doesNotMatch(src, /chips\.length \?/, "原来的胶囊渲染分支要删干净");
 
-  // 操作列新增集合按钮，带无障碍名称；点开只读弹窗。
-  assert.match(src, /"aria-label": "查看所属集合"/, "集合按钮要有明确的读屏名称");
-  assert.match(src, /iconLabel\(h, Folders, "所属集合"\)/, "按钮文案是「所属集合」");
+  // 操作列新增凭据集按钮，带无障碍名称；点开只读弹窗。
+  assert.match(src, /"aria-label": "查看所属凭据集"/, "凭据集按钮要有明确的读屏名称");
+  assert.match(src, /iconLabel\(h, Folders, "所属凭据集"\)/, "按钮文案是「所属凭据集」");
   assert.match(src, /var Dialog = require\("\.\.\/ui\/dialog\.cjs"\)\.Dialog/, "弹窗外壳复用共享 Dialog");
   assert.match(src, /function renderSetsDialog\(\)/, "弹窗内容单独渲染");
-  assert.match(src, /localeCompare\(String\(b\.name\), "zh-Hans-CN"\)/, "集合名按中文名称排序");
-  assert.match(src, /未加入任何集合/, "没有集合时要有空态");
-  assert.match(src, /secretCount/, "弹窗里要带每个集合的条数");
+  assert.match(src, /localeCompare\(String\(b\.name\), "zh-Hans-CN"\)/, "凭据集名按中文名称排序");
+  assert.match(src, /未加入任何凭据集/, "没有凭据集时要有空态");
+  assert.match(src, /secretCount/, "弹窗里要带每个凭据集的条数");
 
   // 窄屏样式不再隐藏一个不存在的列。
   const styles = fs.readFileSync(new URL("../client/ui/styles.cjs", import.meta.url), "utf8");

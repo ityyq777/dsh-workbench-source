@@ -28,6 +28,8 @@
  *        拒绝写入并提示「先锁定再解锁或重启」，避免把新密文封进进程里那把已经被换掉的旧钥匙。
  * 0.7.34：分组页改成左右分栏（左分组列表、右看组内集合与凭据）；每条凭据带行内小眼睛看明文，
  *        明文只存页面 state。改用集合页同款 .wbv-split，「关联对象」从表格列改成详情按钮 + 弹层。
+ * 0.7.36：界面术语改为「凭据集 / 凭据集组」（集合→凭据集、分组→凭据集组），
+ *        顶栏标签、页标题、表头、按钮、空态与能力文案同步；标识符与 action 名不变。
  * 0.7.35：分组详情改只读预览（挂载集合只显示 chips，不再点一下就写库），改挂载收进「编辑分组」面板，
  *        与新建共用一份表单，提交只对差异发 groupAttachSet/groupDetachSet、名称描述没改不发请求；
  *        集合页左栏接共享分页条 list-pager（每页 10 条）；凭据库「所属集合」列改为操作列的
@@ -158,35 +160,35 @@ export function createDomain(host) {
     views: [
       { id: "status", title: "保险箱", icon: "shield" },
       { id: "secrets", title: "凭据", icon: "key" },
-      { id: "sets", title: "集合", icon: "layers" },
-      { id: "groups", title: "分组与关联", icon: "folder" },
+      { id: "sets", title: "凭据集", icon: "layers" },
+      { id: "groups", title: "凭据集组", icon: "folder" },
       { id: "config", title: "设置", icon: "sliders" },
     ],
     capability: {
       summary:
-        "保存连接器/站点需要的密码、手机号、证件号与 token；分组挂集合，集合只装凭据，账号本身也是一条凭据（kind=account），一条凭据可同时有多种类型，明文只向 UI 或 plugin 租约暴露。",
+        "保存连接器/站点需要的密码、手机号、证件号与 token；凭据集组挂凭据集，凭据集只装凭据，账号本身也是一条凭据（kind=account），一条凭据可同时有多种类型，明文只向 UI 或 plugin 租约暴露。",
       records: [
         {
           kind: "set",
           table: "vault_set",
-          title: "集合",
+          title: "凭据集",
           description:
-            "凭据容器，一个集合能挂到多个分组，也能装多条凭据，删除只断关联；不再区分账号/普通集合，账号作为 kind=account 的凭据放入集合。",
-          when: ["同一个业务账号要复用多条凭据", "一份凭据要给多个分组使用"],
+            "凭据容器，一个凭据集能挂到多个凭据集组，也能装多条凭据，删除只断关联；不再区分账号/普通凭据集，账号作为 kind=account 的凭据放入凭据集。",
+          when: ["同一个业务账号要复用多条凭据", "一份凭据要给多个凭据集组使用"],
           primaryAction: "vault.setList",
         },
         {
           kind: "secret",
           table: "vault_secret",
           title: "凭据",
-          description: "一条加密凭据（密码/账号/手机号/证件号/token），可同时有多个类型，可加入多个集合，列表只显示名称、类型与备注。",
+          description: "一条加密凭据（密码/账号/手机号/证件号/token），可同时有多个类型，可加入多个凭据集，列表只显示名称、类型与备注。",
           when: ["需要保存邮箱密码或授权码", "连接器要绑定一个 token", "想在 agent 面前隐藏明文"],
           primaryAction: "vault.secretCreate",
         },
         {
           kind: "group",
           table: "vault_group",
-          title: "凭据分组",
+          title: "凭据集组",
           description: "把多条凭据收成一组，业务对象通过 vault_binding 关联到组，而不是逐条绑定。",
           when: ["一个站点/邮箱要复用多条凭据", "按用途（邮件、订阅、支付）归类"],
           primaryAction: "vault.groupCreate",
@@ -199,8 +201,8 @@ export function createDomain(host) {
           type: "string[]",
           description: "凭据类型，至少一个，可多选：password/account/phone/id_card/token/app_password/api_key/other（account=账号/登录名）",
         },
-        { name: "groupId", type: "string", description: "所属分组，可空；写入时自动挂到该组的默认集合" },
-        { name: "setId", type: "string", description: "直接指定所属集合，优先于 groupId" },
+        { name: "groupId", type: "string", description: "所属凭据集组，可空；写入时自动挂到该组的默认凭据集" },
+        { name: "setId", type: "string", description: "直接指定所属凭据集，优先于 groupId" },
         { name: "meta", type: "object", description: "非敏感备注（用户名、URL、过期提醒）" },
       ],
       notFor: ["浏览器密码自动填充", "跨设备同步明文", "给 agent 读取明文"],
@@ -213,6 +215,7 @@ export function createDomain(host) {
         "0.5.0 起集合账号曾用 DEK 加密在 vault_set.account；0.6.0 起该列取消，存量账号在解锁后转成 kind=account 的凭据。",
         "0.6.0 起类型存在 vault_secret_kind 关联表，一条凭据可多类型；AAD 只绑 id 与名称，改类型/归属不重加密，改名称才重加密；schema_version 升到 6 时在解锁后自动迁移，两端插件都升到 0.6.0 才能正确读写。",
         "0.6.1 起界面上标签页只叫「集合」；「集合」与「数据」页在保险箱未解锁时不显示任何集合、凭据或表数据，只显示锁定提示卡。",
+        "0.7.36 起界面术语改为「凭据集」与「凭据集组」（一个容器装凭据 / 一组凭据集）；标识符、action 名与表名不变，本条之前的旧叫法都是当时的记录。",
         "0.7.0 起只用主口令解锁（不再有 device key 与自动解锁模式）；忘记主口令无法恢复，只能重新录入凭据；各设备的主口令必须一致，状态页显示的 8 位指纹可用来核对。",
         "重建时可选择「保留旧凭据」：只换主口令不清内容，旧口令包裹快照进本机的 vault_header_legacy（声明为 ephemeral，不入云、不备份）；旧内容在换成新钥匙后读不出明文，等以后想起旧主口令再恢复。vault_header_legacy 不属于同步范围。",
         "0.7.21 起锁定页提供「忘记主口令 → 重建保险箱」：需要手输确认短语「重置保险箱」并设置新主口令；服务端把全部凭据/集合/分组软删（墓碑随同步推上去），同一行 header 换新盐与新包裹、passphrase_rev 加一，其它设备下次解锁会提示主口令已更换。破坏性、不可撤销。",
