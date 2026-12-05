@@ -211,6 +211,7 @@ export function upgradeStructure(db) {
   if (!hasColumn(db, "vault_header", "passphrase_fp")) {
     db.exec("ALTER TABLE vault_header ADD COLUMN passphrase_fp TEXT NOT NULL DEFAULT ''");
   }
+  repairSecretKindColumn(db);
   if (!tableExists(db, "vault_device")) return;
   const cols = columnNames(db, "vault_device");
   const stale = ["device_key", "device_key_hash", "unlock_mode", "auto_unlock", "reveal_policy"].some((c) => cols.includes(c));
@@ -235,6 +236,56 @@ export function upgradeStructure(db) {
     );
     db.exec("DROP TABLE vault_device");
     db.exec("ALTER TABLE vault_device_next RENAME TO vault_device");
+  });
+}
+
+/**
+ * 去掉 vault_secret 上遗留的 kind 列（0.6.0 之前的表结构是多出来的 NOT NULL 列）。
+ *
+ * 为什么单独修：5 → 6 的迁移本该把 kind 拆进 vault_secret_kind 并删列，但它按 schema_version
+ * 判断，版本号一旦已是 7（例如被云端同步写回、或迁移中途被打断），这一步就永远不会再跑。
+ * 于是云端新格式的行（payload 没有 kind）拉下来必然撞 `NOT NULL constraint failed`，
+ * 逐行进死信、整表却仍判 ok —— 界面就成了「同步成功、没有差异」而列表空白。
+ *
+ * 安全前提：类型必须已经落在 vault_secret_kind 里。只要有一条存活凭据没有类型行，就说明
+ * 真的还没迁移过，留给解锁后的 migrateToV6 按 kind 回填，这里不动。
+ */
+export function repairSecretKindColumn(db) {
+  if (!tableExists(db, "vault_secret") || !hasColumn(db, "vault_secret", "kind")) return;
+  if (!tableExists(db, "vault_secret_kind")) return;
+  const live = db.prepare("SELECT COUNT(*) AS n FROM vault_secret WHERE deleted_at IS NULL").get();
+  if (Number(live && live.n) > 0) {
+    const untyped = db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM vault_secret s WHERE s.deleted_at IS NULL " +
+          "AND NOT EXISTS (SELECT 1 FROM vault_secret_kind k WHERE k.secret_id = s.id AND k.deleted_at IS NULL)",
+      )
+      .get();
+    if (Number(untyped && untyped.n) > 0) return;
+  }
+  tx(db, () => {
+    // 旧表上的索引跟着表一起消失，重建后按当前 DDL 补回唯一索引。
+    db.exec("DROP INDEX IF EXISTS idx_vault_secret_kind");
+    db.exec("DROP INDEX IF EXISTS uk_vault_secret_name");
+    db.exec(
+      "CREATE TABLE vault_secret_next (" +
+        "id TEXT PRIMARY KEY," +
+        "name TEXT NOT NULL," +
+        "meta TEXT NOT NULL DEFAULT '{}'," +
+        "ciphertext TEXT NOT NULL," +
+        "created_at INTEGER NOT NULL," +
+        "updated_at INTEGER NOT NULL," +
+        "deleted_at INTEGER," +
+        "rev INTEGER NOT NULL DEFAULT 1" +
+        ")",
+    );
+    db.exec(
+      "INSERT INTO vault_secret_next(id, name, meta, ciphertext, created_at, updated_at, deleted_at, rev) " +
+        "SELECT id, name, meta, ciphertext, created_at, updated_at, deleted_at, rev FROM vault_secret",
+    );
+    db.exec("DROP TABLE vault_secret");
+    db.exec("ALTER TABLE vault_secret_next RENAME TO vault_secret");
+    db.exec("CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_secret_name ON vault_secret(name) WHERE deleted_at IS NULL");
   });
 }
 
