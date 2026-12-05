@@ -520,7 +520,12 @@ var CSS = [
   ".wb-sync-metric-k{font-size:11px;color:var(--wb-muted)}",
   ".wb-sync-metric-v{font-size:12px;overflow-wrap:anywhere}",
   ".wb-sync-metric.bad .wb-sync-metric-v{color:var(--wb-danger)}",
-  ".wb-sync-conflict-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid color-mix(in oklab,var(--wb-danger,currentColor) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-danger,currentColor) 6%,transparent)}",
+  ".wb-sync-conflict-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid color-mix(in oklab,var(--wb-danger,currentColor) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-danger,currentColor) 6%,transparent)}",  ".wb-sync-rowfail{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px solid color-mix(in oklab,var(--wb-warn,currentColor) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-warn,currentColor) 6%,transparent)}",
+  ".wb-sync-rowfail-list{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}",
+  ".wb-sync-rowfail-item{display:flex;align-items:center;gap:8px;font-size:12px;min-width:0}",
+  ".wb-sync-rowfail-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--wb-muted)}",
+  ".wb-sync-rowfail-dir{color:var(--wb-muted)}",
+  ".wb-sync-rowfail-item i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}",
   ".wb-sync-conflict-note .wb-btn{margin-left:auto}",
   // 逐表对账：固定列网格，键在表头；三类数字各上一色，0 弱化，失败行整行标红。
   ".wb-sync-rows{display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden}",

@@ -237,6 +237,10 @@ module.exports = function createSyncPanel(react, jsx) {
     var openState = react.useState({}); var openRows = openState[0]; var setOpenRows = openState[1];
     var failed = rows.filter(function (row) { return row.failed; });
     var conflicted = rows.filter(function (row) { return row.conflicts.length > 0; });
+    // 行级失败：表本身算成功，但这些行没落进本机。与「失败的表」分开呈现——
+    // 表全绿时如果只看到「失败的表 0」，就会误判成数据全到了。
+    var rowFailures = ss && Array.isArray(ss.row_failures) ? ss.row_failures : [];
+    var rowFailuresTotal = Number(ss && ss.row_failures_total) || rowFailures.length;
     var busyRows = rows.filter(function (row) { return row.rank <= 2; });
     var quietRows = rows.filter(function (row) { return row.rank === 3; });
     var totals = pg ? deltaTotals(pg) : null;
@@ -334,9 +338,23 @@ module.exports = function createSyncPanel(react, jsx) {
         metric(t("sync_last"), ss && ss.last_sync_at ? new Date(ss.last_sync_at).toLocaleString() : t("sync_never")),
         metric(t("sync_conflicts"), String(conflictCount), conflictCount ? "bad" : ""),
         metric(t("sync_failed_tables"), String(failed.length), failed.length ? "bad" : "", failed.length ? failed.map(function (row) { return row.name; }).join(", ") : ""),
+        rowFailuresTotal ? metric(t("sync_partial_rows"), String(rowFailuresTotal), "bad", t("sync_partial_hint")) : null,
         metric(t("sync_next"), scheduleText(t, ss && ss.schedule)),
         ss && ss.clock_offset ? metric(t("sync_clock"), ss.clock_offset + "ms") : null,
       ] }),
+      // 行级失败清单：表 + 行 id + 方向 + 错误平铺，后端最多给 20 条，总数在指标里单独显示。
+      // 带 title 让超长错误能在悬停时看全，不再只留一句「同步成功」。
+      rowFailuresTotal ? jsx.jsxs("div", { className: "wb-sync-rowfail", children: [
+        jsx.jsx("div", { className: "wb-hint", children: t("sync_partial_hint") }),
+        jsx.jsx("div", { className: "wb-sync-rowfail-list", children: rowFailures.map(function (it, i) {
+          return jsx.jsxs("div", { className: "wb-sync-rowfail-item", title: String(it.error || ""), children: [
+            jsx.jsx("b", { children: String(it.table || "") }),
+            jsx.jsx("span", { className: "wb-sync-rowfail-id", children: "#" + String(it.row_id || "") }),
+            jsx.jsx("span", { className: "wb-sync-rowfail-dir", children: "→ " + t(it.phase === "push" ? "sync_col_cloud" : "sync_col_device") }),
+            jsx.jsx("i", { children: String(it.error || "") }),
+          ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
+        }) }),
+      ] }) : null,
       conflicted.length ? jsx.jsxs("div", { className: "wb-sync-conflict-note", children: [
         jsx.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
         jsx.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),

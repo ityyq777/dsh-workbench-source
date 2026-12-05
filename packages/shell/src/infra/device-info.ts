@@ -75,6 +75,9 @@ export function buildDeviceInfo(input: DeviceBuildInput): Record<string, unknown
   const config = input.cloudConfig;
   const deviceId = String(sync.device_id ?? creds?.deviceId ?? "");
   const failed = Array.isArray(sync.failed_tables) ? sync.failed_tables.map(String) : [];
+  // 行级部分失败：表算成功、但个别行没落库，单独字段交给页面提示，别混进 failed_tables。
+  const rowFailures = Array.isArray(sync.row_failures) ? sync.row_failures : [];
+  const rowFailuresTotal = Number(sync.row_failures_total) || rowFailures.length;
   return {
     ok: true,
     protocol: DEVICE_PROTOCOL,
@@ -103,6 +106,8 @@ export function buildDeviceInfo(input: DeviceBuildInput): Record<string, unknown
     last_sync_ok: sync.last_sync_ok === true,
     last_sync_error: String(sync.last_sync_error ?? ""),
     failed_tables: failed,
+    row_failures_total: rowFailuresTotal,
+    row_failures: rowFailures,
     clock_offset: Number(sync.clock_offset) || 0,
     conflicts: Number(sync.conflicts) || 0,
     dead_letters: Number(sync.dead_letters) || 0,

@@ -7,9 +7,9 @@ import type { DatabaseSync } from "node:sqlite";
 import type { SyncRow } from "@wb/sdk";
 import { getSyncStateText, monoNow, pruneStaleConflicts, recordDeadLetter, setSyncStateText, tableExists, writeConflict } from "@wb/core";
 import { addDelta, diffRows, emptyDelta, type SyncDelta } from "./sync-delta.js";
-import type { SyncProgress, SyncReport } from "./sync-progress.js";
+import type { SyncProgress, SyncReport, SyncRowFailure } from "./sync-progress.js";
 export type { SyncDelta } from "./sync-delta.js";
-export type { SyncProgress, SyncReport, SyncTableProgress } from "./sync-progress.js";
+export type { SyncProgress, SyncReport, SyncRowFailure, SyncTableProgress } from "./sync-progress.js";
 
 export class SyncHttpError extends Error {
   status: number;
@@ -53,6 +53,10 @@ const PUSH_BATCH = 200;
 const ROW_IDS_BATCH = 500;
 /** 摘要分页大小（云端上限 5000，取 2000 让内存与请求体都温和）。 */
 const SUMMARY_LIMIT = 2000;
+/** 行级失败明细的留档上限：够排障，又不至于把 sync_state 撑成日志表。 */
+const MAX_ROW_FAILURES = 50;
+/** /sync/status 每次最多带多少条行级失败明细（顶栏高频轮询，只给最近几条）。 */
+const STATUS_ROW_FAILURES = 20;
 
 interface TableOutcome {
   pushed: number;
@@ -60,6 +64,8 @@ interface TableOutcome {
   repaired: number;
   local: SyncDelta;
   remote: SyncDelta;
+  /** 本表没落地的行明细；树表恒为空（树表任何一行出错都直接抛，整表判失败）。 */
+  failed: SyncRowFailure[];
 }
 
 /**
@@ -189,15 +195,24 @@ export class SyncEngine {
     return row ?? null;
   }
 
-  private applyRemoteRow(table: string, binding: SyncTableBinding, row: SyncRow, serverTs: number): boolean {
+  /**
+   * 把一行云端数据落到本机。失败不抛（单行脏数据不能拖垮整张表），但必须把原因带回去：
+   * 上层据此记进 row_failures，让「表成功了、这行没进来」也能被界面看见。
+   */
+  private applyRemoteRow(
+    table: string,
+    binding: SyncTableBinding,
+    row: SyncRow,
+    serverTs: number,
+  ): { ok: boolean; error?: string } {
     try {
-      return applyIncoming(this.db, binding.table, row, serverTs);
+      return { ok: applyIncoming(this.db, binding.table, row, serverTs) };
     } catch (e) {
       // 单行落库失败（缺列、约束冲突一类脏数据）不能拖垮整张表：记死信跳过，
       // 其余行照常同步，坏行留待人工处理。
       const message = String((e && (e as Error).message) || e);
       recordDeadLetter(this.db, table, String(row.id ?? "*"), "pull", JSON.stringify(row), message);
-      return false;
+      return { ok: false, error: message };
     }
   }
 
@@ -237,6 +252,11 @@ export class SyncEngine {
     setSyncStateText(this.db, "last_sync_ok", partial.ok ? "1" : "0");
     setSyncStateText(this.db, "last_sync_error", partial.error ?? "");
     setSyncStateText(this.db, "failed_tables", JSON.stringify(partial.failed_tables ?? []));
+    // 行级失败单独留档：表算成功，但「这几行没进来」必须能被界面读到，
+    // 否则又回到「同步成功、数据没到」。总数另存，避免明细被截断后计数失准。
+    const rowFailures = partial.row_failures ?? [];
+    setSyncStateText(this.db, "row_failures", JSON.stringify(rowFailures.slice(0, MAX_ROW_FAILURES)));
+    setSyncStateText(this.db, "row_failures_total", String(rowFailures.length));
   }
 
   status(): Record<string, unknown> {
@@ -245,6 +265,27 @@ export class SyncEngine {
     try {
       const v = JSON.parse(failedRaw);
       if (Array.isArray(v)) failed = v.map(String);
+    } catch {
+      /* ignore */
+    }
+    // 行级失败明细：读不到就当没有（旧库里没有这两个键），读到了就带上最近几条。
+    let rowFailures: SyncRowFailure[] = [];
+    try {
+      const v = JSON.parse(getSyncStateText(this.db, "row_failures") || "[]");
+      if (Array.isArray(v)) {
+        rowFailures = v
+          .filter((it) => it && typeof it === "object")
+          .slice(0, STATUS_ROW_FAILURES)
+          .map((it) => {
+            const raw = it as Record<string, unknown>;
+            return {
+              table: String(raw.table ?? ""),
+              row_id: String(raw.row_id ?? ""),
+              phase: raw.phase === "push" ? "push" : "pull",
+              error: String(raw.error ?? ""),
+            };
+          });
+      }
     } catch {
       /* ignore */
     }
@@ -264,6 +305,9 @@ export class SyncEngine {
       last_sync_ok: getSyncStateText(this.db, "last_sync_ok") === "1",
       last_sync_error: getSyncStateText(this.db, "last_sync_error"),
       failed_tables: failed,
+      // 行级部分失败：ok 仍可能是 true，界面必须看这个字段才知道「有行没进来」。
+      row_failures: rowFailures,
+      row_failures_total: Number(getSyncStateText(this.db, "row_failures_total")) || 0,
       conflicts: conflicts.n,
       conflicts_refreshed_at: Number(getSyncStateText(this.db, "conflicts_refreshed_at")) || 0,
       conflicts_pruned: Number(getSyncStateText(this.db, "conflicts_pruned")) || 0,
@@ -293,6 +337,7 @@ export class SyncEngine {
         remote: emptyDelta(),
         tables: [],
         failed_tables: [],
+        row_failures: [],
         error: "sync already running",
         repaired: 0,
         started_at: this.clock.now(),
@@ -307,6 +352,8 @@ export class SyncEngine {
     const conflictPruneBefore = monoNow();
     // 本轮真正同步成功的表：只清这些表的旧留档，失败的表保留上一条排障线索。
     const okTables: string[] = [];
+    // 失败表的原始原因：failed_tables 只留表名供界面按表着色，错误详情单独汇总成 last_sync_error。
+    const tableErrors: Array<{ table: string; error: string }> = [];
     const tables = this.bindings();
     const report: SyncReport = {
       ok: true,
@@ -316,6 +363,7 @@ export class SyncEngine {
       remote: emptyDelta(),
       tables: [...tables.keys()],
       failed_tables: [],
+      row_failures: [],
       repaired: 0,
       started_at: startedAt,
       finished_at: startedAt,
@@ -333,6 +381,7 @@ export class SyncEngine {
       local: emptyDelta(),
       remote: emptyDelta(),
       failed: [],
+      row_failures: [],
     };
     this.progress = progress;
     const setProgress = (patch: Partial<SyncProgress>): void => {
@@ -372,6 +421,7 @@ export class SyncEngine {
         } catch (e) {
           const msg = String((e && (e as Error).message) || e);
           report.failed_tables.push(name);
+          tableErrors.push({ table: name, error: msg });
           progress.index += 1;
           progress.failed.push(name);
           progress.tables.push({ name, mode: "tree", ok: false, error: msg, ms: Date.now() - t0 });
@@ -387,19 +437,24 @@ export class SyncEngine {
           report.pushed += r.pushed;
           report.pulled += r.pulled;
           report.repaired += r.repaired;
+          // 行级失败不判整表失败（一行脏数据不该拦住其它行），但必须汇总进本轮结果：
+          // 否则「表成功」会被界面读成「全部同步好了」，正是这次保险箱事故的骗点。
+          if (r.failed.length) report.row_failures.push(...r.failed);
           progress.index += 1;
           progress.pushed = report.pushed;
           progress.pulled = report.pulled;
+          progress.row_failures = report.row_failures.slice();
           okTables.push(name);
           addDelta(report.local, r.local);
           addDelta(report.remote, r.remote);
           progress.local = { ...report.local };
           progress.remote = { ...report.remote };
-          progress.tables.push({ name, mode: "row", ok: true, pushed: r.pushed, pulled: r.pulled, local: r.local, remote: r.remote, ms: Date.now() - t0 });
+          progress.tables.push({ name, mode: "row", ok: true, pushed: r.pushed, pulled: r.pulled, local: r.local, remote: r.remote, failed_rows: r.failed.length, ms: Date.now() - t0 });
           setProgress({});
         } catch (e) {
           const msg = String((e && (e as Error).message) || e);
           report.failed_tables.push(name);
+          tableErrors.push({ table: name, error: msg });
           progress.index += 1;
           progress.failed.push(name);
           progress.tables.push({ name, mode: "row", ok: false, error: msg, ms: Date.now() - t0 });
@@ -415,7 +470,11 @@ export class SyncEngine {
         setSyncStateText(this.db, "conflicts_pruned", String(pruned));
       }
       report.ok = report.failed_tables.length === 0;
-      if (!report.ok) report.error = "部分表同步失败：" + report.failed_tables.join(", ");
+      if (!report.ok) {
+        // 表名 + 原因一起说：只报「部分表同步失败：a, b」等于把排障起点藏起来。
+        const detail = tableErrors.map((it) => it.table + "（" + it.error + "）").join("；");
+        report.error = "部分表同步失败：" + (detail || report.failed_tables.join(", "));
+      }
     } catch (e) {
       report.ok = false;
       report.error = String((e && (e as Error).message) || e);
@@ -434,6 +493,7 @@ export class SyncEngine {
         local: { ...report.local },
         remote: { ...report.remote },
         failed: progress.failed.slice(),
+        row_failures: report.row_failures.slice(),
         tables: progress.tables.slice(),
         finished_at: report.finished_at,
       };
@@ -449,6 +509,7 @@ export class SyncEngine {
         local: { ...report.local },
         remote: { ...report.remote },
         failed_tables: report.failed_tables,
+        row_failures: report.row_failures.slice(),
         error: report.error ?? "",
       });
       this.running = false;
@@ -510,6 +571,8 @@ export class SyncEngine {
 
     let pulled = 0;
     let repaired = 0;
+    // 行级失败明细：一行没落地也要留证并上报，否则「表成功」就等于「什么都没发生」。
+    const failures: SyncRowFailure[] = [];
     if (toPull.length) {
       const rows = await this.fetchRows(table, toPull);
       const wanted = new Map(toPull.map((id) => [id, true]));
@@ -519,14 +582,17 @@ export class SyncEngine {
         const local = this.localRow(table, id);
         const serverTs = Number(row.updated_at) || 0;
         const applied = this.applyRemoteRow(table, binding, row, serverTs);
-        if (applied) {
+        if (applied.ok) {
           pulled += 1;
           // 拉取侧口径：本地原本没有 → 增；远端是墓碑 → 删；其余 → 改。
           const remoteDeleted = row.deleted_at !== null && row.deleted_at !== undefined;
           if (!local) remoteDelta.inserted += 1;
           else if (remoteDeleted) remoteDelta.deleted += 1;
           else remoteDelta.updated += 1;
-        } else repaired += 1;
+        } else {
+          repaired += 1;
+          failures.push({ table, row_id: id, phase: "pull", error: applied.error ?? "落库失败" });
+        }
         // 同刻时间戳的冲突在落地之后再记：落地过程自己也会记一条（kind=pull-equal），
         // 由这里覆盖成更明确的语义，并且冲突表按业务实体唯一，最终只留一行。
         if (local && ties.includes(id)) {
@@ -560,27 +626,38 @@ export class SyncEngine {
             writeConflict(this.db, table, r.row_id, "push", "server", local, r.current, serverTs,
               Number(local.updated_at) || 0);
           }
-          if (this.applyRemoteRow(table, binding, r.current as unknown as SyncRow, serverTs)) {
+          const landed = this.applyRemoteRow(table, binding, r.current as unknown as SyncRow, serverTs);
+          if (landed.ok) {
             pulled += 1;
             const current = r.current as Record<string, unknown>;
             const remoteDeleted = current.deleted_at !== null && current.deleted_at !== undefined;
             if (!local) remoteDelta.inserted += 1;
             else if (remoteDeleted) remoteDelta.deleted += 1;
             else remoteDelta.updated += 1;
-          } else repaired += 1;
+          } else {
+            repaired += 1;
+            failures.push({ table, row_id: r.row_id, phase: "push", error: landed.error ?? "落库失败" });
+          }
         } else if (r.status === "invalid") {
-          recordDeadLetter(this.db, table, r.row_id, "upsert", null, r.error ?? "invalid");
+          const message = r.error ?? "invalid";
+          recordDeadLetter(this.db, table, r.row_id, "upsert", null, message);
+          repaired += 1;
+          failures.push({ table, row_id: r.row_id, phase: "push", error: message });
         }
       }
       pushed += slice.length;
       if (slice.length < PUSH_BATCH) break;
     }
-    return { pushed, pulled, repaired, local: localDelta, remote: remoteDelta };
+    return { pushed, pulled, repaired, failed: failures, local: localDelta, remote: remoteDelta };
   }
 
   /**
    * B 类树形表：拉云端全量 → 交给业务 reconcile 合并（path/sort/depth 由业务重算）
    * → 整表覆盖写回。没有表版本，所以不存在 409 重试链，也不会因为版本号对不上而跳过。
+   *
+   * 失败口径与行级表相反：树表是整树结构，缺一个节点就会让 path/depth 与父子关系变得
+   * 不可解释，所以任何一步出错（reconcile 抛错、本机整表替换失败、云端没有收下全部行）
+   * 都直接抛出去，由 run() 记进 failed_tables 并把整轮标为失败，绝不吞成「部分成功」。
    */
   private async syncTreeTable(table: string, binding: SyncTableBinding): Promise<TableOutcome> {
     if (!binding.table.reconcile) throw new Error("树表缺少 reconcile：" + table);
@@ -591,11 +668,23 @@ export class SyncEngine {
     const result = await binding.table.reconcile(remoteRows, localRows);
     const rows = Array.isArray(result?.rows) ? result.rows : localRows;
     this.replaceRows(table, rows);
-    await this.transport.full({ session_id: this.sessionId, table, rows });
+    const pushed = await this.transport.full({ session_id: this.sessionId, table, rows });
+    // 云端只收下部分行同样是「有一行没同步成功」，按树表口径整表判失败。
+    const received = Number(pushed.count ?? rows.length);
+    if (received !== rows.length) {
+      throw new Error("树表 " + table + " 云端只收下 " + received + "/" + rows.length + " 行，按整表失败处理");
+    }
     // 整表上传的是全量行，统计要的是差异：本机侧相对「同步前的云端」、云端侧相对
     // 「同步前的本机」，两边都以合并后的最终行为基准。
     const localDelta = diffRows(remoteRows, rows);
     const remoteDelta = diffRows(localRows, rows);
-    return { pushed: rows.length, pulled: remoteRows.length, repaired: 0, local: localDelta, remote: remoteDelta };
+    return {
+      pushed: rows.length,
+      pulled: remoteRows.length,
+      repaired: 0,
+      failed: [],
+      local: localDelta,
+      remote: remoteDelta,
+    };
   }
 }

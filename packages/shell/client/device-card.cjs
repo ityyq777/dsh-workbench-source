@@ -68,6 +68,8 @@ module.exports = function createDeviceCards(react, jsx) {
     if (!dev) return jsx.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx.jsx("div", { className: "wb-msg", children: t("device_loading") })] });
     if (dev.ok === false) return jsx.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx.jsx("div", { className: "wb-err", children: String(dev.error || t("device_read_failed")) })] });
     var syncFailed = (dev.failed_tables || []).length > 0;
+    // 行级部分失败：表都成功也可能有行没落库，单列一项，别让「结果：成功」把它盖住。
+    var rowFailed = Number(dev.row_failures_total) || 0;
     var who = jsx.jsxs("div", { className: "wb-device-sec", children: [
       jsx.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_local") }),
       jsx.jsxs("div", { className: "wb-device-grid", children: [
@@ -107,6 +109,10 @@ module.exports = function createDeviceCards(react, jsx) {
               return jsx.jsx("button", { type: "button", className: "wb-device-failed-chip", onClick: props.onJumpConflicts, title: t("device_jump_conflicts"), children: name });
             }),
           ] }),
+        ] }) : null,
+        rowFailed ? jsx.jsxs("div", { className: "wb-device-kv", children: [
+          jsx.jsx("span", { className: "wb-device-k", children: t("device_row_failures") }),
+          jsx.jsx("span", { className: "wb-device-v", children: String(rowFailed) }),
         ] }) : null,
       ] }),
     ] });

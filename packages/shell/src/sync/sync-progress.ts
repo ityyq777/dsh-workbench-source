@@ -1,5 +1,20 @@
 import type { SyncDelta } from "./sync-delta.js";
 
+/**
+ * 行级表里没能落地的一行。
+ *
+ * 行级表按行容错：一行脏数据不该拦住其它行、其它表，但「拦不住」不等于「不用报」。
+ * 这些明细会汇总进 SyncReport / SyncProgress / sync_state，界面据此提示「部分行失败」，
+ * 不再出现「同步成功、数据没到」的假象。
+ */
+export interface SyncRowFailure {
+  table: string;
+  row_id: string;
+  /** 失败发生在哪个方向：pull = 云端行落本机，push = 本机行推云端后被判无效。 */
+  phase: "pull" | "push";
+  error: string;
+}
+
 /** 一轮同步的可见结果。 */
 export interface SyncReport {
   ok: boolean;
@@ -11,6 +26,11 @@ export interface SyncReport {
   remote: SyncDelta;
   tables: string[];
   failed_tables: string[];
+  /**
+   * 行级表本轮没落地的行明细（空数组表示没有部分失败）。
+   * 与 failed_tables 的区别：这里是「表同步成功、个别行没进」，属于可继续的告警而非整轮失败。
+   */
+  row_failures: SyncRowFailure[];
   error?: string;
   repaired: number;
   started_at: number;
@@ -30,6 +50,8 @@ export interface SyncTableProgress {
   remote?: SyncDelta;
   ms: number;
   error?: string;
+  /** 本表的行级失败条数（仅行级表可能非 0）；明细见 SyncProgress.row_failures。 */
+  failed_rows?: number;
 }
 
 /** 一轮同步的进度快照；顶栏与账号页只读这一份，不再各自猜。 */
@@ -46,6 +68,8 @@ export interface SyncProgress {
   local: SyncDelta;
   remote: SyncDelta;
   failed: string[];
+  /** 本轮行级失败的明细（含失败的表的行 id 与原因），顶栏提示与同步面板都用它。 */
+  row_failures: SyncRowFailure[];
   ok?: boolean;
   finished_at?: number;
 }

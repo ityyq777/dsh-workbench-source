@@ -69,8 +69,12 @@ function AccountTab(props) {
     setSyncing(true);
     api.post("/sync/now").then(function (r) {
       setSyncing(false);
+      var rowFailed = Array.isArray(r && r.row_failures) ? r.row_failures.length : 0;
       if (r && r.ok && Array.isArray(r.failed_tables) && r.failed_tables.length) {
         setMsg(t("sync_partial") + ": " + r.failed_tables.join(", "));
+      } else if (r && r.ok && rowFailed) {
+        // 表全过但有行没落库：手动同步的提示也必须说出来，别只报数字好看的部分。
+        setMsg(t("cloud_sync_partial") + " " + rowFailed + " · " + t("sync_pushed") + " " + r.pushed + " · " + t("sync_pulled") + " " + r.pulled);
       } else {
         setMsg(r && r.ok ? t("sync_ok") + " · " + t("sync_pushed") + " " + r.pushed + " · " + t("sync_pulled") + " " + r.pulled : (r && r.error || "fail"));
       }

@@ -875,6 +875,7 @@ var require_locale2 = __commonJS({
         device_clock_offset: "\u65F6\u949F\u504F\u79FB",
         device_failed_tables: "\u5931\u8D25\u7684\u8868",
         device_jump_conflicts: "\u8DF3\u5230\u51B2\u7A81\u533A",
+        device_row_failures: "\u672A\u843D\u5E93\u7684\u884C",
         device_copy: "\u590D\u5236",
         device_copied: "\u5DF2\u590D\u5236",
         device_copy_failed: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u6587\u672C",
@@ -1093,6 +1094,8 @@ var require_locale2 = __commonJS({
         sync_failed_tables: "\u5931\u8D25\u7684\u8868",
         sync_clock: "\u65F6\u949F\u504F\u79FB",
         sync_no_conflicts: "\u6CA1\u6709\u5F85\u5904\u7406\u7684\u51B2\u7A81",
+        sync_partial_rows: "\u672A\u843D\u5E93\u7684\u884C",
+        sync_partial_hint: "\u8868\u672C\u8EAB\u540C\u6B65\u6210\u529F\uFF0C\u4F46\u8FD9\u4E9B\u884C\u6CA1\u80FD\u843D\u8FDB\u672C\u673A\uFF1A\u4E0B\u9762\u6309\u8868\u4E0E\u884C id \u5217\u51FA\uFF0C\u6539\u5B8C\u5BF9\u5E94\u8868\u7ED3\u6784\u540E\u4E0B\u4E00\u8F6E\u4F1A\u91CD\u8BD5\u3002",
         sync_conflict_hint: "\u51B2\u7A81\u7559\u6863\u53EA\u4FDD\u7559\u6700\u8FD1\u4E00\u6B21\u540C\u6B65\u7684\u5224\u5B9A\uFF1A\u540C\u6B65\u524D\u88AB\u5224\u8FC7\u7684\u65E7\u8BB0\u5F55\u4F1A\u968F\u672C\u8F6E\u5237\u65B0\u6E05\u6389\u3002\u5C55\u5F00\u53EF\u9010\u5B57\u6BB5\u5BF9\u7167\uFF0C\u4E5F\u53EF\u4EE5\u6539\u56DE\u672C\u5730",
         conflict_auto_resolved: "\u5DF2\u81EA\u52A8\u6309\u4E91\u7AEF\u5904\u7F6E",
         conflict_pending: "\u5F85\u5904\u7F6E",
@@ -1137,6 +1140,8 @@ var require_locale2 = __commonJS({
         cloud_never_hint: "\u5DF2\u767B\u5F55\u4E91\u7AEF\uFF0C\u6B63\u5728\u7B49\u5F85\u9996\u8F6E\u540C\u6B65",
         cloud_sync_failed: "\u540C\u6B65\u5F02\u5E38",
         cloud_sync_failed_hint: "\u4E91\u7AEF\u53EF\u8FDE\u63A5\uFF0C\u4F46\u4E0A\u6B21\u540C\u6B65\u672A\u5B8C\u5168\u6210\u529F",
+        cloud_sync_partial: "\u90E8\u5206\u884C\u672A\u540C\u6B65",
+        cloud_sync_partial_hint: "\u8868\u90FD\u540C\u6B65\u6210\u529F\u4E86\uFF0C\u4F46\u6709 {n} \u884C\u6CA1\u843D\u8FDB\u672C\u673A\uFF1B\u70B9\u5F00\u540C\u6B65\u9762\u677F\u770B\u662F\u54EA\u51E0\u5F20\u8868\u7684\u54EA\u51E0\u884C",
         cloud_open: "\u6253\u5F00\u8D26\u53F7\u4E0E\u540C\u6B65",
         cloud_settings: "\u4E91\u7AEF\u7C7B\u578B",
         cloud_open_config: "\u524D\u5F80\u914D\u7F6E",
@@ -1438,6 +1443,7 @@ var require_locale2 = __commonJS({
         device_clock_offset: "Clock offset",
         device_failed_tables: "Failed tables",
         device_jump_conflicts: "Jump to conflicts",
+        device_row_failures: "Rows not landed",
         device_copy: "Copy",
         device_copied: "Copied",
         device_copy_failed: "Copy failed; select the text manually",
@@ -1655,6 +1661,8 @@ var require_locale2 = __commonJS({
         sync_failed_tables: "Failed tables",
         sync_clock: "Clock offset",
         sync_no_conflicts: "No pending conflicts",
+        sync_partial_rows: "Rows not landed",
+        sync_partial_hint: "The table synced, but these rows never landed locally; listed by table and row id, retried next round once the table structure is fixed.",
         sync_conflict_hint: "The archive only keeps the latest sync pass: records judged in earlier passes are cleared when a new pass refreshes it. Expand to compare field by field, or restore local",
         conflict_auto_resolved: "auto-resolved to cloud",
         conflict_pending: "pending",
@@ -1699,6 +1707,8 @@ var require_locale2 = __commonJS({
         cloud_never_hint: "Signed in; waiting for the first sync",
         cloud_sync_failed: "Sync issue",
         cloud_sync_failed_hint: "Cloud is reachable but the last sync did not fully succeed",
+        cloud_sync_partial: "Some rows not synced",
+        cloud_sync_partial_hint: "Every table synced, but {n} row(s) did not land locally; open the sync panel to see which tables and rows",
         cloud_open: "Open Account & Sync",
         cloud_settings: "Cloud type",
         cloud_open_config: "Open settings",
@@ -3570,6 +3580,12 @@ var require_styles3 = __commonJS({
       ".wb-sync-metric-v{font-size:12px;overflow-wrap:anywhere}",
       ".wb-sync-metric.bad .wb-sync-metric-v{color:var(--wb-danger)}",
       ".wb-sync-conflict-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid color-mix(in oklab,var(--wb-danger,currentColor) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-danger,currentColor) 6%,transparent)}",
+      ".wb-sync-rowfail{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px solid color-mix(in oklab,var(--wb-warn,currentColor) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-warn,currentColor) 6%,transparent)}",
+      ".wb-sync-rowfail-list{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}",
+      ".wb-sync-rowfail-item{display:flex;align-items:center;gap:8px;font-size:12px;min-width:0}",
+      ".wb-sync-rowfail-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--wb-muted)}",
+      ".wb-sync-rowfail-dir{color:var(--wb-muted)}",
+      ".wb-sync-rowfail-item i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}",
       ".wb-sync-conflict-note .wb-btn{margin-left:auto}",
       // 逐表对账：固定列网格，键在表头；三类数字各上一色，0 弱化，失败行整行标红。
       ".wb-sync-rows{display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden}",
@@ -14694,6 +14710,7 @@ var require_device_card = __commonJS({
         if (!dev) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_loading") })] });
         if (dev.ok === false) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx2.jsx("div", { className: "wb-err", children: String(dev.error || t("device_read_failed")) })] });
         var syncFailed = (dev.failed_tables || []).length > 0;
+        var rowFailed = Number(dev.row_failures_total) || 0;
         var who = jsx2.jsxs("div", { className: "wb-device-sec", children: [
           jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_local") }),
           jsx2.jsxs("div", { className: "wb-device-grid", children: [
@@ -14731,6 +14748,10 @@ var require_device_card = __commonJS({
                   return jsx2.jsx("button", { type: "button", className: "wb-device-failed-chip", onClick: props.onJumpConflicts, title: t("device_jump_conflicts"), children: name });
                 })
               ] })
+            ] }) : null,
+            rowFailed ? jsx2.jsxs("div", { className: "wb-device-kv", children: [
+              jsx2.jsx("span", { className: "wb-device-k", children: t("device_row_failures") }),
+              jsx2.jsx("span", { className: "wb-device-v", children: String(rowFailed) })
             ] }) : null
           ] })
         ] });
@@ -15098,6 +15119,8 @@ var require_sync_panel = __commonJS({
         var conflicted = rows.filter(function(row) {
           return row.conflicts.length > 0;
         });
+        var rowFailures = ss && Array.isArray(ss.row_failures) ? ss.row_failures : [];
+        var rowFailuresTotal = Number(ss && ss.row_failures_total) || rowFailures.length;
         var busyRows = rows.filter(function(row) {
           return row.rank <= 2;
         });
@@ -15184,9 +15207,23 @@ var require_sync_panel = __commonJS({
             metric(t("sync_failed_tables"), String(failed.length), failed.length ? "bad" : "", failed.length ? failed.map(function(row) {
               return row.name;
             }).join(", ") : ""),
+            rowFailuresTotal ? metric(t("sync_partial_rows"), String(rowFailuresTotal), "bad", t("sync_partial_hint")) : null,
             metric(t("sync_next"), scheduleText(t, ss && ss.schedule)),
             ss && ss.clock_offset ? metric(t("sync_clock"), ss.clock_offset + "ms") : null
           ] }),
+          // 行级失败清单：表 + 行 id + 方向 + 错误平铺，后端最多给 20 条，总数在指标里单独显示。
+          // 带 title 让超长错误能在悬停时看全，不再只留一句「同步成功」。
+          rowFailuresTotal ? jsx2.jsxs("div", { className: "wb-sync-rowfail", children: [
+            jsx2.jsx("div", { className: "wb-hint", children: t("sync_partial_hint") }),
+            jsx2.jsx("div", { className: "wb-sync-rowfail-list", children: rowFailures.map(function(it, i) {
+              return jsx2.jsxs("div", { className: "wb-sync-rowfail-item", title: String(it.error || ""), children: [
+                jsx2.jsx("b", { children: String(it.table || "") }),
+                jsx2.jsx("span", { className: "wb-sync-rowfail-id", children: "#" + String(it.row_id || "") }),
+                jsx2.jsx("span", { className: "wb-sync-rowfail-dir", children: "\u2192 " + t(it.phase === "push" ? "sync_col_cloud" : "sync_col_device") }),
+                jsx2.jsx("i", { children: String(it.error || "") })
+              ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
+            }) })
+          ] }) : null,
           conflicted.length ? jsx2.jsxs("div", { className: "wb-sync-conflict-note", children: [
             jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
             jsx2.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
@@ -15344,8 +15381,11 @@ var require_system_tabs = __commonJS({
           setSyncing(true);
           api.post("/sync/now").then(function(r) {
             setSyncing(false);
+            var rowFailed = Array.isArray(r && r.row_failures) ? r.row_failures.length : 0;
             if (r && r.ok && Array.isArray(r.failed_tables) && r.failed_tables.length) {
               setMsg(t("sync_partial") + ": " + r.failed_tables.join(", "));
+            } else if (r && r.ok && rowFailed) {
+              setMsg(t("cloud_sync_partial") + " " + rowFailed + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled);
             } else {
               setMsg(r && r.ok ? t("sync_ok") + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled : r && r.error || "fail");
             }
@@ -17151,6 +17191,8 @@ function cloudView(status, t) {
   if (status.cloud && status.cloud.reachable === false) return { kind: "off", label: t("cloud_offline"), hint: t("cloud_offline_hint") };
   if (!status.last_sync_at) return { kind: "warn", label: t("cloud_never"), hint: t("cloud_never_hint") };
   if (status.last_sync_ok === false || failed.length) return { kind: "warn", label: t("cloud_sync_failed"), hint: t("cloud_sync_failed_hint") };
+  var rowFailed = Number(status.row_failures_total) || 0;
+  if (rowFailed > 0) return { kind: "warn", label: t("cloud_sync_partial"), hint: t("cloud_sync_partial_hint").replace("{n}", String(rowFailed)) };
   return { kind: "on", label: t("cloud_online"), hint: t("cloud_online_hint") };
 }
 function cloudTitle(view, status, t) {
@@ -17160,6 +17202,14 @@ function cloudTitle(view, status, t) {
     if (status.conflicts) parts.push(t("sync_conflicts") + ": " + status.conflicts);
     var failed = Array.isArray(status.failed_tables) ? status.failed_tables : [];
     if (failed.length) parts.push(t("sync_failed_tables") + ": " + failed.join(", "));
+    var rowFailed = Number(status.row_failures_total) || 0;
+    if (rowFailed) {
+      var rowList = Array.isArray(status.row_failures) ? status.row_failures.slice(0, 3) : [];
+      var brief = rowList.map(function(it) {
+        return String(it.table) + "#" + String(it.row_id);
+      }).join(", ");
+      parts.push(t("cloud_sync_partial") + ": " + rowFailed + (brief ? "\uFF08" + brief + (rowFailed > rowList.length ? " \u2026" : "") + "\uFF09" : ""));
+    }
     if (status.last_sync_error) parts.push(status.last_sync_error);
     if (status.cloud && status.cloud.error) parts.push(status.cloud.error);
   }

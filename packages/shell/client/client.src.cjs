@@ -235,6 +235,10 @@ function cloudView(status, t) {
   if (status.cloud && status.cloud.reachable === false) return { kind: "off", label: t("cloud_offline"), hint: t("cloud_offline_hint") };
   if (!status.last_sync_at) return { kind: "warn", label: t("cloud_never"), hint: t("cloud_never_hint") };
   if (status.last_sync_ok === false || failed.length) return { kind: "warn", label: t("cloud_sync_failed"), hint: t("cloud_sync_failed_hint") };
+  // 表都成功、但个别行没落库：仍然是黄色告警。绿点＋「已同步」会把「有行没进来」藏起来，
+  // 这正是保险箱那次事故骗过界面的地方。
+  var rowFailed = Number(status.row_failures_total) || 0;
+  if (rowFailed > 0) return { kind: "warn", label: t("cloud_sync_partial"), hint: t("cloud_sync_partial_hint").replace("{n}", String(rowFailed)) };
   return { kind: "on", label: t("cloud_online"), hint: t("cloud_online_hint") };
 }
 
@@ -245,6 +249,13 @@ function cloudTitle(view, status, t) {
     if (status.conflicts) parts.push(t("sync_conflicts") + ": " + status.conflicts);
     var failed = Array.isArray(status.failed_tables) ? status.failed_tables : [];
     if (failed.length) parts.push(t("sync_failed_tables") + ": " + failed.join(", "));
+    // 行级失败单独列：只给最近几条表名#行 id，完整清单在同步面板里看。
+    var rowFailed = Number(status.row_failures_total) || 0;
+    if (rowFailed) {
+      var rowList = Array.isArray(status.row_failures) ? status.row_failures.slice(0, 3) : [];
+      var brief = rowList.map(function (it) { return String(it.table) + "#" + String(it.row_id); }).join(", ");
+      parts.push(t("cloud_sync_partial") + ": " + rowFailed + (brief ? "（" + brief + (rowFailed > rowList.length ? " …" : "") + "）" : ""));
+    }
     if (status.last_sync_error) parts.push(status.last_sync_error);
     if (status.cloud && status.cloud.error) parts.push(status.cloud.error);
   }
