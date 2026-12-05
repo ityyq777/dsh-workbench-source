@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 
 process.env.WB_HOME = mkdtempSync(join(tmpdir(), "wb-vault-test-"));
 
-const { ensureSchema, hasColumn, headerGet, headerSet, deviceGet, deviceSet } = await import("../lib/db/db.js");
+const { ensureSchema, hasColumn, headerGet, headerSet, deviceGet, deviceSet, legacySet, legacyGet } = await import("../lib/db/db.js");
 const { createVault } = await import("../lib/domain/vault.js");
 const { createGroups } = await import("../lib/domain/groups.js");
 const { createSets } = await import("../lib/domain/sets.js");
@@ -817,6 +817,32 @@ test("5.x → 6.0 迁移：单值类型拆表、旧 AAD 重封装、集合账号
 
 // 数据浏览已收敛到宿主统一「数据」页：宿主按 vault 域 registerDomain({ tables }) 的声明
 // （含中文名与 ciphertext 掩码列）聚合目录与查询，插件不再注册 vault.dataTables/vault.dataQuery。
+test("旧版本重建误换了钥匙、但口令其实没变：下次解锁自动把旧密文重封回来", () => {
+  const { db, run } = makeVault();
+  run("vault.setup", { passphrase: PASS });
+  const row = run("vault.secretCreate", { name: "邮箱密码", kinds: ["password"], secret: "p@ss-old" });
+
+  // 复刻 0.7.21/0.7.22 的行为：先快照旧口令包裹，再无条件换一把新随机 DEK（口令字符串一模一样）。
+  legacySet(db, headerGet(db));
+  const salt = randomBytes(16).toString("base64");
+  const dekNew = randomBytes(32);
+  headerSet(db, {
+    salt,
+    kdf: JSON.stringify(KDF_DEFAULT),
+    wrapped_dek: seal(deriveKey(PASS, salt, KDF_DEFAULT), dekNew, "vault:dek"),
+    passphrase_fp: passphraseFingerprint(PASS),
+    passphrase_rev: Number(headerGet(db).passphrase_rev) + 1,
+  });
+  run("vault.lock", {});
+
+  const out = run("vault.unlock", { passphrase: PASS });
+  assert.equal(out.ok, true);
+  assert.match(String(out.notice || ""), /重新加密/, "解锁时应当提示把旧凭据救回来了");
+  assert.equal(run("vault.secretReveal", { id: row.id }).secret, "p@ss-old", "明文恢复可读");
+  assert.equal(run("vault.status").legacy, null, "重封完就不该再留旧包裹");
+  assert.equal(legacyGet(db), null);
+});
+
 test("重建时新口令若本来就能解开旧钥匙：只换口令、内容照常可读，不吓人", () => {
   const { db, run } = makeVault();
   run("vault.setup", { passphrase: PASS });

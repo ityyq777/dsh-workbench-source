@@ -155,6 +155,44 @@ export function createVault({ db, log = () => {} }) {
     }
   }
 
+  /**
+   * 用主口令把「重建前保留、当时读不出」的旧密文重新加密成当前钥匙能解的形状。
+   *
+   * 场景：用户以为口令改了，其实输入的是原口令——旧版本重建时无论如何都换了一把新 DEK，
+   * 于是明明同一个口令也解不开。旧包裹已经留在本机（vault_header_legacy），这里用同一串
+   * 口令再去解旧包裹，解得开就把每条旧密文解出来、用当前 DEK 重新封一遍。
+   * 解不开（真忘了原口令）就什么都不做，留给用户自己决定。
+   */
+  function healLegacy(passphrase) {
+    const old = legacyGet(db);
+    if (!old || !state.dek) return 0;
+    let dekOld;
+    try {
+      dekOld = open(deriveKey(passphrase, old.salt, parseKdf(old.kdf)), old.wrapped_dek, "vault:dek");
+    } catch {
+      return 0;
+    }
+    const rows = db.prepare("SELECT * FROM vault_secret WHERE deleted_at IS NULL").all();
+    const ts = now();
+    const rewrapped = [];
+    for (const row of rows) {
+      try {
+        const plain = open(dekOld, row.ciphertext, secretAad(row.id, row.name));
+        rewrapped.push({ id: row.id, ciphertext: seal(state.dek, plain, secretAad(row.id, row.name)) });
+      } catch {
+        // 已经是当前钥匙加密的行（重建后新录的）会落到这里：跳过。
+      }
+    }
+    if (!rewrapped.length) return 0;
+    tx(db, () => {
+      for (const item of rewrapped) {
+        db.prepare("UPDATE vault_secret SET ciphertext = ?, updated_at = ?, rev = rev + 1 WHERE id = ?").run(item.ciphertext, ts, item.id);
+      }
+      legacyClear(db);
+    });
+    return rewrapped.length;
+  }
+
   function countSecrets() {
     if (!initialized()) return 0;
     return Number(db.prepare("SELECT COUNT(*) AS n FROM vault_secret WHERE deleted_at IS NULL").get()?.n || 0);
@@ -259,8 +297,19 @@ export function createVault({ db, log = () => {} }) {
       if (removeLegacyDeviceKey()) log("已删除不再使用的 vault-device.key（0.7.0 起只用主口令）");
       deviceSet(db, { last_unlock_at: now(), passphrase_rev_seen: head.passphrase_rev });
       const migrated = runMigration();
+      // 同一个口令能解开重建前留下的旧包裹时，顺手把旧密文重封成当前钥匙可解的形态。
+      let healed = 0;
+      try {
+        healed = healLegacy(passphrase);
+      } catch (error) {
+        log("旧包裹重封失败，保持原样：" + (error && error.message));
+      }
       const changed = Number(head.passphrase_rev) > Number(device.passphrase_rev_seen || 0);
-      const notice = [changed ? "主口令已在其它设备修改，本机已按云端的口令包裹重新解锁。" : "", migrated].filter(Boolean).join(" ");
+      const notice = [
+        changed ? "主口令已在其它设备修改，本机已按云端的口令包裹重新解锁。" : "",
+        healed ? "已用当前主口令把重建前保留的 " + healed + " 条凭据重新加密，现在可以正常查看。" : "",
+        migrated,
+      ].filter(Boolean).join(" ");
       return notice ? { ok: true, notice } : { ok: true };
     } catch (error) {
       state.failures += 1;
