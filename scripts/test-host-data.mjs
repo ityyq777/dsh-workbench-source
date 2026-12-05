@@ -1,7 +1,7 @@
 /**
  * 宿主「数据」「配置」两页的自测：不启动 DSH，直接以原生插件形态加载宿主，
  * 走真实 UI 入口 POST /workbench/api/domains/wb-shell/actions/<action>。
- * 覆盖：12 张平台表（含事件队列三张与自动化三张；变更日志表已下线）、白名单拦截、分页与关键字、配置读写与恢复默认。
+ * 覆盖：14 张平台表（含事件队列三张、自动化三张与角色三张；变更日志表已下线）、白名单拦截、分页与关键字、配置读写与恢复默认。
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -58,7 +58,7 @@ try {
   if (!probe.payload || !probe.payload.result) {
     throw new Error("wb.dataTables 未返回 result，HTTP " + probe.status + "：" + JSON.stringify(probe.payload));
   }
-  // 1. 表清单：12 张平台表（含事件队列三张、自动化三张；sync_change_log 已下线），带列信息
+  // 1. 表清单：14 张平台表（含事件队列三张、自动化三张、角色三张；sync_change_log 已下线），带列信息
   const tables = (await uiCall("wb.dataTables", {})).payload.result.tables;
   const names = tables.map((t) => t.name);
   for (const name of [
@@ -66,7 +66,9 @@ try {
     "conflict_shadow",
     "sync_dead_letter",
     "sync_state",
+    "user_role",
     "session_role",
+    "session_message_role",
     "audit_log",
     "host_event",
     "host_event_delivery",
@@ -88,6 +90,21 @@ try {
   // 列元信息：中文名与 kind 要下发（字段页签按它渲染），平台表声明了中文名
   assert(meta.columns.some((c) => c.label && c.label !== c.name), "平台表列应带中文名：" + JSON.stringify(meta.columns.slice(0, 3)));
   assert(meta.columns.every((c) => typeof c.kind === "string" && c.kind), "每列都应有渲染 kind");
+  // 1a. 角色两表：目录要有只读入口，列声明要带中文名与渲染 kind（definition 按 text 走 JSON 高亮）
+  const roleTable = tables.find((t) => t.name === "user_role");
+  assert(roleTable && roleTable.label === "用户角色" && roleTable.readonly, "user_role 应以只读形式进目录：" + JSON.stringify(roleTable));
+  assert(roleTable.columns.map((c) => c.name).join(",") === "id,version,definition", "user_role 应声明 id/version/definition：");
+  assert(roleTable.columns.every((c) => c.label && c.label !== c.name && c.kind), "user_role 列声明应带中文名与 kind");
+  const defCol = roleTable.columns.find((c) => c.name === "definition");
+  assert(defCol.kind === "text", "definition 应作为文本列渲染（JSON 高亮由前端判形）：" + JSON.stringify(defCol));
+  const msgRole = tables.find((t) => t.name === "session_message_role");
+  assert(msgRole && msgRole.label === "消息级角色绑定" && msgRole.readonly, "session_message_role 应以只读形式进目录：" + JSON.stringify(msgRole));
+  assert(msgRole.columns.map((c) => c.name).join(",") === "session_id,message_id,role_id,role_version", "session_message_role 列声明不全");
+  // 1a-1. 两表都能真读：空库返回空页而不是报错
+  const rolePage = (await uiCall("wb.dataQuery", { table: "user_role", page: 1, pageSize: 10 })).payload.result;
+  assert(rolePage && Array.isArray(rolePage.rows) && rolePage.table === "user_role", "user_role 应能只读查询：" + JSON.stringify(rolePage).slice(0, 200));
+  const msgRolePage = (await uiCall("wb.dataQuery", { table: "session_message_role", page: 1, pageSize: 10 })).payload.result;
+  assert(msgRolePage && Array.isArray(msgRolePage.rows), "session_message_role 应能只读查询");
 
   // 1b. 目录按域分组：宿主平台表自己一组，表项同时出现在扁平列表里（老口径兼容）
   const payload = (await uiCall("wb.dataTables", {})).payload.result;
