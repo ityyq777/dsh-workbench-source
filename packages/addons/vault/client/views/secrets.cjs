@@ -48,6 +48,8 @@ module.exports = function SecretsView(props) {
   var busyS = React.useState(false);
   var msgS = React.useState("");
   var unlockS = React.useState(null); // { value, busy, error } 解锁弹层
+  var fillS = React.useState(false); // 编辑时正在回填当前明文
+  var fillPendingS = React.useState(null); // { row, retried } 锁定后要回填的那一条
   var delS = React.useState(null); // { row } 删除确认弹层
   // 未解锁守卫：锁定期间不请求列表；在途请求用序号作废，返回时若已锁定/已重载就丢弃。
   var guard = Lock.use({ api: api, C: C, React: React });
@@ -92,6 +94,8 @@ module.exports = function SecretsView(props) {
       formS[1](emptyForm());
       editingS[1](false);
       showSecretS[1](false);
+      fillPendingS[1](null);
+      formS[1](emptyForm());
       msgS[1]("");
       return;
     }
@@ -118,11 +122,40 @@ module.exports = function SecretsView(props) {
     });
     editingS[1](true);
     msgS[1]("");
+    fillSecret(row, false);
+  }
+
+  /**
+   * 编辑时回填当前明文：面板不再玩「留空不轮换」，所以打开就得看到原值。
+   * 取不到（会话超时被锁）时拉主口令框，解锁后重试一次；用户取消就关掉面板，
+   * 不留下一个永远填不上明文的保存按钮。
+   */
+  function fillSecret(row, retried) {
+    fillS[1](true);
+    C.call(api, "vault.secretReveal", { id: row.id }).then(function (r) {
+      fillS[1](false);
+      // 只回填还没被改过的那一版，避免迟到的响应盖掉用户已经输入的明文。
+      formS[1](function (old) {
+        if (!old || old.id !== row.id || old.secret) return old;
+        return Object.assign({}, old, { secret: (r && r.secret) || "" });
+      });
+    }).catch(function (e) {
+      fillS[1](false);
+      var text = C.errText(e);
+      if (isLockedText(text) && !retried) {
+        fillPendingS[1]({ row: row, retried: true });
+        askUnlock("保险箱已锁定，输入主口令后会自动回填当前明文。");
+        return;
+      }
+      msgS[1]("没能读到当前明文：" + text);
+    });
   }
 
   function closeForm() {
     editingS[1](false);
     showSecretS[1](false);
+    fillPendingS[1](null);
+    formS[1](emptyForm()); // 明文只活在这个面板里：关闭即清空
   }
 
   /** 服务端拒绝（锁定）时的原文，用来识别「要不要顺手弹解锁框」。 */
@@ -139,9 +172,12 @@ module.exports = function SecretsView(props) {
     if (!u || !u.value) return;
     unlockS[1](Object.assign({}, u, { busy: true, error: "" }));
     C.call(api, "vault.unlock", { passphrase: u.value }).then(function () {
+      var p = fillPendingS[0];
       unlockS[1](null);
       msgS[1]("");
-      if (editingS[0]) save(true);
+      fillPendingS[1](null);
+      if (p) fillSecret(p.row, true);
+      else if (editingS[0]) save(true);
       else load();
     }).catch(function (e) {
       unlockS[1](Object.assign({}, u, { busy: false, error: C.errText(e) }));
@@ -159,7 +195,7 @@ module.exports = function SecretsView(props) {
   function save(alreadyUnlocked) {
     var f = formS[0];
     if (!f.name.trim()) return msgS[1]("名称不能为空");
-    if (!f.id && !f.secret) return msgS[1]("新增凭据必须填写明文");
+    if (!f.secret) return msgS[1]("请填写明文");
     if (!alreadyUnlocked && statusS[0] && statusS[0].locked) {
       msgS[1]("保险箱已锁定，请先解锁再保存");
       askUnlock("保险箱已锁定，输入主口令后会自动继续保存。");
@@ -175,7 +211,7 @@ module.exports = function SecretsView(props) {
       kinds: f.kinds,
       meta: meta,
     };
-    if (f.secret) payload.secret = f.secret;
+    payload.secret = f.secret; // 编辑也带明文：面板里就是当前值，保存即覆盖（重新加密写入）
     if (f.id) payload.id = f.id;
     var p = f.id
       ? C.call(api, "vault.secretUpdate", payload)
@@ -329,16 +365,22 @@ module.exports = function SecretsView(props) {
           },
         },
         {
-          key: "secret", label: "明文与备注", hint: formS[0].id ? "留空不轮换" : "必填",
+          key: "secret", label: "明文与备注", hint: "必填",
           render: function (hh) {
             return hh("div", { className: "wbctl-form" },
               hh("div", { className: "full" },
-                hh(C.Field, { h: hh, label: formS[0].id ? "新明文（留空不轮换）" : "明文", hint: "明文只在保存时发给保险箱，界面不回显已存值" },
+                hh(C.Field, {
+                  h: hh,
+                  label: "明文",
+                  hint: formS[0].id
+                    ? "已回填当前明文（默认遮蔽，点右侧眼睛查看）；保存后覆盖原值"
+                    : "明文只在本机加密保存，不会进日志",
+                },
                   hh(SecretField, {
                     h: hh,
                     show: showSecretS[0],
                     value: formS[0].secret,
-                    placeholder: formS[0].id ? "不修改请留空" : "密码 / 手机号 / 证件号 / token",
+                    placeholder: formS[0].id ? (fillS[0] ? "正在读取当前明文…" : "当前明文") : "密码 / 手机号 / 证件号 / token",
                     onChange: function (v) { formS[1](Object.assign({}, formS[0], { secret: v })); },
                     onToggle: function () { showSecretS[1](!showSecretS[0]); },
                   }))),
@@ -351,10 +393,13 @@ module.exports = function SecretsView(props) {
                     onChange: function (e) { formS[1](Object.assign({}, formS[0], { note: e.target.value })); },
                   }))));
           },
-          validate: function () { return formS[0].id || formS[0].secret ? "" : "新增凭据必须填写明文"; },
+          validate: function () {
+            if (fillS[0]) return "正在读取当前明文，请稍候";
+            return formS[0].secret ? "" : "请填写明文";
+          },
         },
       ],
-      submitting: busyS[0],
+      submitting: busyS[0] || fillS[0],
       error: msgS[0],
       onClose: busyS[0] ? null : closeForm,
       onSubmit: function () { save(false); },
@@ -377,7 +422,15 @@ module.exports = function SecretsView(props) {
       show: unlockS[0].show,
       onChange: function (v) { unlockS[1](Object.assign({}, unlockS[0], { value: v })); },
       onToggle: function () { unlockS[1](Object.assign({}, unlockS[0], { show: !unlockS[0].show })); },
-      onCancel: function () { if (!unlockS[0].busy) unlockS[1](null); },
+      onCancel: function () {
+        if (unlockS[0].busy) return;
+        unlockS[1](null);
+        if (fillPendingS[0]) {
+          fillPendingS[1](null);
+          closeForm();
+          msgS[1]("已关闭编辑：查看当前明文需要先解锁。");
+        }
+      },
       onConfirm: confirmUnlock,
     }) : null,
 

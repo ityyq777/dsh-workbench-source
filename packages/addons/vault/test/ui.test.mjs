@@ -270,7 +270,9 @@ test("凭据页：create 参数不含 id，保存成功后无条件刷新列表"
   assert.doesNotMatch(src, /id: f\.id \|\| undefined/);
   assert.doesNotMatch(src, /secret: f\.secret \|\| undefined/);
   assert.match(src, /if \(f\.id\) payload\.id = f\.id;/);
-  assert.match(src, /if \(f\.secret\) payload\.secret = f\.secret;/);
+  // 明文恒带：编辑面板里显示的就是当前值，留空不再有「不轮换」语义。
+  assert.match(src, /payload\.secret = f\.secret;/);
+  assert.match(src, /vault\.secretReveal/, "编辑时回填当前明文");
   // 保存只写凭据本身：不再有集合挂载链路，成功即关闭弹窗并刷新列表
   assert.doesNotMatch(src, /syncSets|rowSetIds|toggleSet/);
   assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/);
@@ -573,4 +575,85 @@ test("共享明文模块：明文只活在组件 state 里，关闭即清空", (
   assert.match(reveal, /function closeReveal/, "有关闭入口");
   assert.match(reveal, /revealS\[1\]\(null\)/, "关闭时清空明文 state");
   assert.match(Reveal.name, /useReveal/, "导出的是工厂函数");
+});
+
+test("编辑凭据：回填当前明文、清空被拦下、关闭即清除", async () => {
+  const calls = [];
+  const row = { id: "sec_1", name: "工作邮箱", kinds: ["password"], meta: "{}", updatedAt: 1700000000000 };
+  const api = {
+    call(action, args) {
+      calls.push({ action: action, args: args });
+      if (action === "vault.secretList") return Promise.resolve({ ok: true, result: { items: [row] } });
+      if (action === "vault.status") return Promise.resolve({ ok: true, result: { locked: false } });
+      if (action === "vault.secretReveal") return Promise.resolve({ ok: true, result: { secret: "p@ss" } });
+      return Promise.resolve({ ok: true, result: { items: [] } });
+    },
+  };
+
+  const view = mountSecrets(api);
+  let tree = view.paint();
+  await flush();
+  tree = view.paint();
+  await flush();
+  tree = view.paint();
+
+  button(tree, "编辑").props.onClick();
+  await flush(); // 回填是异步的
+  tree = view.paint();
+  const revealCall = calls.filter(function (c) { return c.action === "vault.secretReveal"; }).pop();
+  assert.deepEqual(revealCall.args, { id: "sec_1" }, "打开编辑就按 id 取当前明文");
+  assert.doesNotMatch(texts(tree), /留空不轮换|不修改请留空/, "不再有留空不轮换的文案");
+
+  button(tree, "下一步").props.onClick();
+  tree = view.paint();
+  const pass = inputBy(tree, { type: "password" });
+  assert.equal(pass.props.value, "p@ss", "第 2 步明文已回填");
+  assert.match(texts(tree), /已回填当前明文/, "提示说明已回填");
+
+  // 清空后保存：必须被拦下，且不发 secretUpdate。
+  pass.props.onChange({ target: { value: "" } });
+  tree = view.paint();
+  button(tree, "保存").props.onClick();
+  await flush();
+  tree = view.paint();
+  assert.equal(calls.filter(function (c) { return c.action === "vault.secretUpdate"; }).length, 0, "空明文不得提交");
+  assert.match(texts(tree), /请填写明文/, "提示要填写明文");
+
+  // 只改备注：明文仍写回原值，保存后重新打开还是同一明文。
+  inputBy(tree, { type: "password" }).props.onChange({ target: { value: "p@ss" } });
+  tree = view.paint();
+  button(tree, "保存").props.onClick();
+  await flush();
+  const update = calls.filter(function (c) { return c.action === "vault.secretUpdate"; }).pop();
+  assert.ok(update, "应调用 vault.secretUpdate");
+  assert.equal(update.args.secret, "p@ss", "明文写回原值");
+});
+
+test("编辑凭据：取明文被锁时拉主口令，取消则关掉面板", async () => {
+  const calls = [];
+  const row = { id: "sec_1", name: "工作邮箱", kinds: ["password"], meta: "{}", updatedAt: 1700000000000 };
+  const api = {
+    call(action, args) {
+      calls.push({ action: action, args: args });
+      if (action === "vault.secretList") return Promise.resolve({ ok: true, result: { items: [row] } });
+      if (action === "vault.status") return Promise.resolve({ ok: true, result: { locked: false } });
+      if (action === "vault.secretReveal") return Promise.reject(new Error("保险箱已锁定，请先解锁"));
+      return Promise.resolve({ ok: true, result: { items: [] } });
+    },
+  };
+  const view = mountSecrets(api);
+  view.paint(); await flush(); view.paint(); await flush();
+  let tree = view.paint();
+
+  button(tree, "编辑").props.onClick();
+  await flush();
+  tree = view.paint();
+  assert.match(texts(tree), /自动回填当前明文/, "锁定错误要弹出主口令框并说明会自动回填");
+
+  button(tree, "取消").props.onClick();
+  tree = view.paint();
+  await flush();
+  tree = view.paint();
+  assert.doesNotMatch(texts(tree), /明文与备注/, "取消解锁应关闭编辑面板");
+  assert.equal(calls.filter(function (c) { return c.action === "vault.secretUpdate"; }).length, 0, "取消后不得提交");
 });

@@ -3141,6 +3141,8 @@ var require_secrets = __commonJS({
       var busyS = React.useState(false);
       var msgS = React.useState("");
       var unlockS = React.useState(null);
+      var fillS = React.useState(false);
+      var fillPendingS = React.useState(null);
       var delS = React.useState(null);
       var guard = Lock2.use({ api, C, React });
       var inflight = React.useState({ seq: 0 })[0];
@@ -3186,6 +3188,8 @@ var require_secrets = __commonJS({
           formS[1](emptyForm());
           editingS[1](false);
           showSecretS[1](false);
+          fillPendingS[1](null);
+          formS[1](emptyForm());
           msgS[1]("");
           return;
         }
@@ -3214,10 +3218,32 @@ var require_secrets = __commonJS({
         });
         editingS[1](true);
         msgS[1]("");
+        fillSecret(row, false);
+      }
+      function fillSecret(row, retried) {
+        fillS[1](true);
+        C.call(api, "vault.secretReveal", { id: row.id }).then(function(r) {
+          fillS[1](false);
+          formS[1](function(old) {
+            if (!old || old.id !== row.id || old.secret) return old;
+            return Object.assign({}, old, { secret: r && r.secret || "" });
+          });
+        }).catch(function(e) {
+          fillS[1](false);
+          var text = C.errText(e);
+          if (isLockedText(text) && !retried) {
+            fillPendingS[1]({ row, retried: true });
+            askUnlock("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u4F1A\u81EA\u52A8\u56DE\u586B\u5F53\u524D\u660E\u6587\u3002");
+            return;
+          }
+          msgS[1]("\u6CA1\u80FD\u8BFB\u5230\u5F53\u524D\u660E\u6587\uFF1A" + text);
+        });
       }
       function closeForm() {
         editingS[1](false);
         showSecretS[1](false);
+        fillPendingS[1](null);
+        formS[1](emptyForm());
       }
       function isLockedText(text) {
         return /保险箱已锁定|请先解锁/.test(String(text || ""));
@@ -3230,9 +3256,12 @@ var require_secrets = __commonJS({
         if (!u || !u.value) return;
         unlockS[1](Object.assign({}, u, { busy: true, error: "" }));
         C.call(api, "vault.unlock", { passphrase: u.value }).then(function() {
+          var p = fillPendingS[0];
           unlockS[1](null);
           msgS[1]("");
-          if (editingS[0]) save(true);
+          fillPendingS[1](null);
+          if (p) fillSecret(p.row, true);
+          else if (editingS[0]) save(true);
           else load();
         }).catch(function(e) {
           unlockS[1](Object.assign({}, u, { busy: false, error: C.errText(e) }));
@@ -3241,7 +3270,7 @@ var require_secrets = __commonJS({
       function save(alreadyUnlocked) {
         var f = formS[0];
         if (!f.name.trim()) return msgS[1]("\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A");
-        if (!f.id && !f.secret) return msgS[1]("\u65B0\u589E\u51ED\u636E\u5FC5\u987B\u586B\u5199\u660E\u6587");
+        if (!f.secret) return msgS[1]("\u8BF7\u586B\u5199\u660E\u6587");
         if (!alreadyUnlocked && statusS[0] && statusS[0].locked) {
           msgS[1]("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8BF7\u5148\u89E3\u9501\u518D\u4FDD\u5B58");
           askUnlock("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u4FDD\u5B58\u3002");
@@ -3257,7 +3286,7 @@ var require_secrets = __commonJS({
           kinds: f.kinds,
           meta
         };
-        if (f.secret) payload.secret = f.secret;
+        payload.secret = f.secret;
         if (f.id) payload.id = f.id;
         var p = f.id ? C.call(api, "vault.secretUpdate", payload) : C.call(api, "vault.secretCreate", payload);
         p.then(function() {
@@ -3451,7 +3480,7 @@ var require_secrets = __commonJS({
             {
               key: "secret",
               label: "\u660E\u6587\u4E0E\u5907\u6CE8",
-              hint: formS[0].id ? "\u7559\u7A7A\u4E0D\u8F6E\u6362" : "\u5FC5\u586B",
+              hint: "\u5FC5\u586B",
               render: function(hh) {
                 return hh(
                   "div",
@@ -3461,12 +3490,16 @@ var require_secrets = __commonJS({
                     { className: "full" },
                     hh(
                       C.Field,
-                      { h: hh, label: formS[0].id ? "\u65B0\u660E\u6587\uFF08\u7559\u7A7A\u4E0D\u8F6E\u6362\uFF09" : "\u660E\u6587", hint: "\u660E\u6587\u53EA\u5728\u4FDD\u5B58\u65F6\u53D1\u7ED9\u4FDD\u9669\u7BB1\uFF0C\u754C\u9762\u4E0D\u56DE\u663E\u5DF2\u5B58\u503C" },
+                      {
+                        h: hh,
+                        label: "\u660E\u6587",
+                        hint: formS[0].id ? "\u5DF2\u56DE\u586B\u5F53\u524D\u660E\u6587\uFF08\u9ED8\u8BA4\u906E\u853D\uFF0C\u70B9\u53F3\u4FA7\u773C\u775B\u67E5\u770B\uFF09\uFF1B\u4FDD\u5B58\u540E\u8986\u76D6\u539F\u503C" : "\u660E\u6587\u53EA\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\uFF0C\u4E0D\u4F1A\u8FDB\u65E5\u5FD7"
+                      },
                       hh(SecretField, {
                         h: hh,
                         show: showSecretS[0],
                         value: formS[0].secret,
-                        placeholder: formS[0].id ? "\u4E0D\u4FEE\u6539\u8BF7\u7559\u7A7A" : "\u5BC6\u7801 / \u624B\u673A\u53F7 / \u8BC1\u4EF6\u53F7 / token",
+                        placeholder: formS[0].id ? fillS[0] ? "\u6B63\u5728\u8BFB\u53D6\u5F53\u524D\u660E\u6587\u2026" : "\u5F53\u524D\u660E\u6587" : "\u5BC6\u7801 / \u624B\u673A\u53F7 / \u8BC1\u4EF6\u53F7 / token",
                         onChange: function(v) {
                           formS[1](Object.assign({}, formS[0], { secret: v }));
                         },
@@ -3495,11 +3528,12 @@ var require_secrets = __commonJS({
                 );
               },
               validate: function() {
-                return formS[0].id || formS[0].secret ? "" : "\u65B0\u589E\u51ED\u636E\u5FC5\u987B\u586B\u5199\u660E\u6587";
+                if (fillS[0]) return "\u6B63\u5728\u8BFB\u53D6\u5F53\u524D\u660E\u6587\uFF0C\u8BF7\u7A0D\u5019";
+                return formS[0].secret ? "" : "\u8BF7\u586B\u5199\u660E\u6587";
               }
             }
           ],
-          submitting: busyS[0],
+          submitting: busyS[0] || fillS[0],
           error: msgS[0],
           onClose: busyS[0] ? null : closeForm,
           onSubmit: function() {
@@ -3528,7 +3562,13 @@ var require_secrets = __commonJS({
             unlockS[1](Object.assign({}, unlockS[0], { show: !unlockS[0].show }));
           },
           onCancel: function() {
-            if (!unlockS[0].busy) unlockS[1](null);
+            if (unlockS[0].busy) return;
+            unlockS[1](null);
+            if (fillPendingS[0]) {
+              fillPendingS[1](null);
+              closeForm();
+              msgS[1]("\u5DF2\u5173\u95ED\u7F16\u8F91\uFF1A\u67E5\u770B\u5F53\u524D\u660E\u6587\u9700\u8981\u5148\u89E3\u9501\u3002");
+            }
           },
           onConfirm: confirmUnlock
         }) : null,
@@ -4850,7 +4890,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.19",
+    version: "0.7.20",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
