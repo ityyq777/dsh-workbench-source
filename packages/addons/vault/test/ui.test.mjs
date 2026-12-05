@@ -229,7 +229,7 @@ test("集合页：弹窗只剩两步，只关联已有凭据，新建凭据入�
   assert.doesNotMatch(src, /wbv-kindgrid/, "类型网格不复存在");
   assert.doesNotMatch(src, /addNewSecret|newSecrets|加入待建清单/, "新建凭据的草稿与入口删净");
   assert.match(src, /if \(secrets\.length\) body\.secrets = secrets/, "数组为空时不传 secrets");
-  assert.match(src, /secrets\.push\(\{ id: id \}\)/, "只提交已有凭据的 id");
+  assert.match(src, /secrets\.push\(\{ id: id, note: String\(notes\[id\] \|\| ""\) \}\)/, "只提交已有凭据的 id 与关联备注");
   const actions = fs.readFileSync(path.join(dir, "../lib/domain/actions-sets.js"), "utf8");
   assert.match(actions, /vault\.writeSecretToSet/);
   assert.match(actions, /secrets: SECRETS_INPUT/, "后端内联新建能力与 schema 不动");
@@ -726,4 +726,14 @@ test("凭据类型一类一色：每种类型带自己的 k-<类型> 类，颜�
   const kindBlock = styles.slice(styles.indexOf(".wbv-pill.k-password"), styles.indexOf(".wbv-pill.bad") + 4000);
   assert.doesNotMatch(kindBlock, /#[0-9a-fA-F]{3,6}\b/, "类型胶囊颜色不得写死十六进制色值");
   assert.match(styles, /\.wbv-pill\[class\*=' k-'\]\{background:color-mix\(in srgb,var\(--wb-kind/);
+});
+
+test("集合页：关联备注能在弹窗里逐条填，详情表有「本集合备注」列", () => {
+  const src = fs.readFileSync(new URL("../client/views/sets.cjs", import.meta.url), "utf8");
+  assert.match(src, /\{ key: "note", label: "本集合备注" \}/, "详情表要有本集合备注列");
+  assert.match(src, /未填备注/, "空备注要有占位，不能留空白歧义");
+  assert.match(src, /function setNote\(id, value\)/, "弹窗里要能逐条改备注");
+  assert.match(src, /note: String\(notes\[id\] \|\| ""\)/, "备注要随关联一起提交");
+  assert.match(src, /var notes = \{\};/, "编辑时要回填已有备注");
+  assert.doesNotMatch(src, /wbv-colorrow|wbv-colorchip/, "集合颜色输入已下线，不要再出现");
 });

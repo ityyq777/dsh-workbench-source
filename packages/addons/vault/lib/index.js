@@ -22,6 +22,8 @@
  * 0.7.31：凭据类型一类一色——每颗类型胶囊带 k-<类型> 类，八种类型的色相全部由主题 token
  *        （accent / ok / warn / danger / muted）按比例混出，文字色与 currentColor 混合，
  *        浅色与深色主题下都能分辨；一值一标签的结构与拼接 title 不变。
+ * 0.7.32：集合与凭据的关联加备注（vault_set_secret.note，schema 9）——同一个凭据挂不同集合
+ *        可以写不同备注；绑定时随 secrets 一起提交，关联列表新增「本集合备注」列。
  */
 import { ensureSchema, bindClock } from "./db/db.js";
 import { createRequire } from "node:module";

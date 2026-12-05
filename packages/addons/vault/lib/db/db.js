@@ -27,8 +27,10 @@ export const VAULT_META_LEGACY = "vault_meta_legacy";
  *           vault_device 去掉 device key 与模式的四列，只留本机空闲超时与解锁时间。
  * 0.8.0 起：集合不再有颜色字段，vault_set.color 下线；schema_version 8。
  *           删列不可逆，启动时的 migrateV8 会先 VACUUM INTO 留一份整库快照再动手。
+ * 0.8.1 起：集合与凭据的关联行带一条「本集合备注」（vault_set_secret.note）；schema_version 9。
+ *           同一个凭据挂在不同集合下可以写不同备注，备注属明文业务信息，不进 AAD。
  */
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 export const VAULT_DDL = [
   "CREATE TABLE IF NOT EXISTS vault_header (" +
@@ -111,6 +113,7 @@ export const VAULT_DDL = [
     "id TEXT PRIMARY KEY," +
     "set_id TEXT NOT NULL," +
     "secret_id TEXT NOT NULL," +
+    "note TEXT NOT NULL DEFAULT ''," +
     "created_at INTEGER NOT NULL," +
     "updated_at INTEGER NOT NULL," +
     "deleted_at INTEGER," +
@@ -200,6 +203,7 @@ export function ensureSchema(db) {
   upgradeStructure(db);
   migrateV7(db);
   migrateV8(db);
+  migrateV9(db);
 }
 
 /**
@@ -342,6 +346,28 @@ export function migrateV8(db) {
   if (hasColumn(db, "vault_set", "color")) throw new Error("vault_set.color 删除失败，已保留快照：" + backup);
   headerSet(db, { schema_version: 8 });
   return { migrated: true, backup };
+}
+
+/**
+ * 9：关联行加「本集合备注」。
+ *
+ * 只加列不删列，老行默认空字符串，不需要解锁（备注是明文业务信息）。
+ * 仍按 schema_version 分段执行：老库可能连表都没有（更早的版本），那时等建表语句带上新列即可。
+ */
+export function migrateV9(db) {
+  const head = headerGet(db);
+  if (!head) return { migrated: false };
+  const version = Number(head.schema_version || 0);
+  if (version < 8 || version >= 9) return { migrated: false };
+  if (!tableExists(db, "vault_set_secret") || hasColumn(db, "vault_set_secret", "note")) {
+    headerSet(db, { schema_version: 9 });
+    return { migrated: true };
+  }
+  tx(db, () => {
+    db.exec("ALTER TABLE vault_set_secret ADD COLUMN note TEXT NOT NULL DEFAULT ''");
+    headerSet(db, { schema_version: 9 });
+  });
+  return { migrated: true };
 }
 
 /** DROP COLUMN 不可用时的退路：建新表、整行搬过去、改名、重建唯一索引。 */
@@ -633,6 +659,7 @@ export function setSecretRow(row) {
     id: row.id,
     setId: row.set_id,
     secretId: row.secret_id,
+    note: String(row.note || ""),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     rev: row.rev,

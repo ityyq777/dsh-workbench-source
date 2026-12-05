@@ -123,6 +123,10 @@ module.exports = [
   ".wbv-table code{font-size:11px;color:var(--wb-muted)}",
   ".wbv-table .wbv-actions{display:flex;align-items:center;gap:2px;justify-content:flex-end;flex-wrap:wrap}",
   ".wbv-table .wbv-cell-main{font-weight:600}",
+  ".wbv-table .wbv-note-cell{max-width:220px;overflow-wrap:anywhere}",
+  ".wbv-note-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}",
+  ".wbv-note-name{flex:none;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--wb-muted)}",
+  ".wbv-note-row .wbv-input{flex:1;min-width:0}",
   ".wbv-table .wbv-cell-sub{font-size:11px;color:var(--wb-muted)}",
 
   /* ---------- 空态 ---------- */

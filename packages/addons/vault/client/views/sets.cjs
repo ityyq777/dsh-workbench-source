@@ -103,7 +103,7 @@ module.exports = function SetsView(props) {
   }
 
   function startCreate() {
-    draftS[1]({ name: "", description: "", secretIds: [], prevSecretIds: [] });
+    draftS[1]({ name: "", description: "", secretIds: [], prevSecretIds: [], notes: {} });
     pickQS[1]("");
     msgS[1]("");
   }
@@ -112,12 +112,16 @@ module.exports = function SetsView(props) {
     // 已挂凭据回填到草稿：编辑面板既是唯一入口，就得先显示现状，否则「取消已选」无从操作。
     var current = detailS[0].setId === set.id ? detailS[0].secrets : [];
     var ids = current.map(function (s) { return s.id; });
+    // 关联备注随草稿回填：这是「这条凭据在本集合下」的备注，不是凭据本体的 meta。
+    var notes = {};
+    current.forEach(function (s) { if (s.note) notes[s.id] = s.note; });
     draftS[1]({
       id: set.id,
       name: set.name,
       description: set.description || "",
       secretIds: ids,
       prevSecretIds: ids.slice(),
+      notes: notes,
     });
     pickQS[1]("");
     msgS[1]("");
@@ -130,7 +134,9 @@ module.exports = function SetsView(props) {
     // 弹窗只挂已有凭据：提交 { id } 数组；空数组不传 secrets，后端内联新建能力与 schema 保持不动。
     var secrets = [];
     var next = d.secretIds || [];
-    next.forEach(function (id) { secrets.push({ id: id }); });
+    var notes = d.notes || {};
+    // 备注随关联一起提交：值为空串表示清空，后端只比较关联行上的那一份，不碰凭据本体。
+    next.forEach(function (id) { secrets.push({ id: id, note: String(notes[id] || "") }); });
     var body = {
       name: String(d.name).trim(),
       description: d.description || "",
@@ -201,6 +207,7 @@ module.exports = function SetsView(props) {
   var secretColumns = [
     { key: "name", label: "名称" },
     { key: "kind", label: "类型" },
+    { key: "note", label: "本集合备注" },
     { key: "updated", label: "更新时间" },
     { key: "ops", label: "操作", align: "right" },
   ];
@@ -281,6 +288,8 @@ module.exports = function SetsView(props) {
                       return h("tr", { key: s.id },
                         h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
                         h("td", { title: K.kindsText(K.kindsOf(s)) }, K.kindPills(h, K.kindsOf(s))),
+                        h("td", { className: "wbv-note-cell" },
+                          s.note ? s.note : h("span", { className: "wbv-muted" }, "未填备注")),
                         h("td", null, C.fmtTime(s.updatedAt, lang)),
                         h("td", null, h("div", { className: "wbv-actions" },
                           h(C.Btn, {
@@ -349,6 +358,16 @@ module.exports = function SetsView(props) {
               var kind = K.KIND_LABEL[sec.kind] || sec.kind || "";
               return (sec.name || "").toLowerCase().indexOf(q) >= 0 || kind.toLowerCase().indexOf(q) >= 0;
             });
+            var notes = draftS[0].notes || {};
+            var picked = (draftS[0].secretIds || []).map(function (id) {
+              var hit = secretsS[0].filter(function (sec) { return sec.id === id; })[0];
+              return { id: id, name: hit ? hit.name : id };
+            });
+            function setNote(id, value) {
+              var next = Object.assign({}, notes);
+              next[id] = value;
+              draftS[1](Object.assign({}, draftS[0], { notes: next }));
+            }
             function toggleSecret(id) {
               var ids = (draftS[0].secretIds || []).slice();
               var at = ids.indexOf(id);
@@ -357,7 +376,23 @@ module.exports = function SetsView(props) {
             }
             return hh("div", { className: "wbctl-form" },
               hh("div", { className: "full" },
-                hh(C.Field, { h: hh, label: "凭据", hint: "上面直接搜、下面直接勾；空集合也能保存，稍后再挂" },
+                picked.length ? hh(C.Field, {
+                  h: hh,
+                  label: "本集合的备注",
+                  hint: "可选：每行只作用于「这条凭据 + 这个集合」，不影响凭据本体的备注",
+                }, picked.map(function (item) {
+                  return hh("div", { key: item.id, className: "wbv-note-row" },
+                    hh("span", { className: "wbv-note-name", title: item.name }, item.name),
+                    hh(P.Input, {
+                      h: hh,
+                      value: notes[item.id] || "",
+                      maxLength: 200,
+                      placeholder: "如：工作邮箱 / 每月轮换",
+                      "aria-label": item.name + " 的备注",
+                      onChange: function (e) { setNote(item.id, e.target.value); },
+                    }));
+                })) : null,
+              hh(C.Field, { h: hh, label: "凭据", hint: "上面直接搜、下面直接勾；空集合也能保存，稍后再挂" },
                   hh(FilterChecklist, {
                     items: rows.map(function (sec) {
                       return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };

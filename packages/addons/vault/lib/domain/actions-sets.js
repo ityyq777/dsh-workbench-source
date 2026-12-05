@@ -16,6 +16,7 @@ export function registerSetActions({ api, sets, groups, vault, only, KINDS }) {
         kinds: { type: "array", items: { type: "string", enum: KINDS }, description: "新凭据类型，至少一个（新凭据必填）" },
         secret: { type: "string", description: "新凭据明文，只在内存加密后落库" },
         meta: { type: "object", description: "新凭据备注，如用户名" },
+        note: { type: "string", description: "这条凭据在这个集合下的备注，最多 200 字" },
       },
       additionalProperties: false,
     },
@@ -31,7 +32,7 @@ export function registerSetActions({ api, sets, groups, vault, only, KINDS }) {
           .prepare("SELECT 1 FROM vault_secret WHERE id = ? AND deleted_at IS NULL")
           .get(String(item.id));
         if (!exists) throw new Error("集合已保存，但凭据不存在：" + item.id);
-        sets.linkSecret(setId, String(item.id));
+        sets.linkSecret(setId, String(item.id), item.note);
         ids.push(String(item.id));
         continue;
       }
@@ -43,6 +44,7 @@ export function registerSetActions({ api, sets, groups, vault, only, KINDS }) {
           secret: item.secret,
           meta: item.meta,
         });
+        if (item.note != null) sets.setSecretNote({ setId, secretId: result.id, note: item.note });
         ids.push(result.id);
       } catch (error) {
         throw new Error(
@@ -71,7 +73,7 @@ export function registerSetActions({ api, sets, groups, vault, only, KINDS }) {
   });
 
   api.action("vault.setGet", {
-    description: "只读：单个集合及其凭据清单（id/名称/类型/更新时间），不含明文。",
+    description: "只读：单个集合及其凭据清单（id/名称/类型/本集合备注 note/更新时间），不含明文。",
     input: {
       type: "object",
       properties: { id: { type: "string" } },
@@ -152,6 +154,7 @@ export function registerSetActions({ api, sets, groups, vault, only, KINDS }) {
       properties: {
         setId: { type: "string" },
         secretId: { type: "string" },
+        note: { type: "string", description: "这条凭据在这个集合下的备注，最多 200 字；不传则不动已有备注" },
         subjectType: { type: "string", description: "plugin 调用时必填" },
         subjectId: { type: "string", description: "plugin 调用时必填" },
       },
@@ -164,8 +167,32 @@ export function registerSetActions({ api, sets, groups, vault, only, KINDS }) {
         .prepare("SELECT 1 FROM vault_secret WHERE id = ? AND deleted_at IS NULL")
         .get(String(args.secretId || ""));
       if (!row) throw new Error("凭据不存在：" + args.secretId);
-      const res = sets.linkSecret(args.setId, args.secretId);
-      return { ok: true, setId: String(args.setId), secretId: String(args.secretId), existing: res.existing };
+      const res = sets.linkSecret(args.setId, args.secretId, args.note);
+      return {
+        ok: true,
+        setId: String(args.setId),
+        secretId: String(args.secretId),
+        existing: res.existing,
+        noted: Boolean(res.noted),
+      };
+    },
+  });
+
+  api.action("vault.setSecretNote", {
+    description: "改「某条凭据在某个集合下」的备注（只改关联行，不碰凭据本身，也不重新加密）。",
+    input: {
+      type: "object",
+      properties: {
+        setId: { type: "string" },
+        secretId: { type: "string" },
+        note: { type: "string", description: "新备注，trim 后最多 200 字；空串表示清空" },
+      },
+      required: ["setId", "secretId", "note"],
+      additionalProperties: false,
+    },
+    execute: (args, ctx) => {
+      only(ctx, ["ui"], "vault.setSecretNote");
+      return sets.setSecretNote(args);
     },
   });
 

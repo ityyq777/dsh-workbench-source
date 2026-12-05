@@ -33,7 +33,7 @@ import {
   usageMap,
 } from "../db/db.js";
 import { createSets } from "./sets.js";
-import { migrateV7, migrateV8 } from "../db/db.js";
+import { migrateV7, migrateV8, migrateV9 } from "../db/db.js";
 import { migrateAccountsToV5, migrateToV3, migrateToV6 } from "./migrate.js";
 import { repairSecretAad } from "./repair.js";
 import { RESET_PHRASE, assertKinds, assertMeta, assertSecretName } from "./secret-input.js";
@@ -141,6 +141,7 @@ export function createVault({ db, log = () => {} }) {
       if (kinds.migrated) notes.push("凭据类型拆表");
       migrateV7(db);
       migrateV8(db);
+      migrateV9(db);
       return notes.length ? "保险箱已升级（schema " + SCHEMA_VERSION + "）：" + notes.join("、") + "。" : "";
     } catch (error) {
       log("保险箱迁移失败，已回滚", String(error && error.message));

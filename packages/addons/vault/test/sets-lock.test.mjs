@@ -231,7 +231,7 @@ test("解锁态：详情页只读，加入/移出只在编辑面板里做", asyn
   const update = api.calls.filter((c) => c.action === "vault.setUpdate").pop();
   assert.ok(update, "保存应调用 vault.setUpdate");
   assert.equal(update.args.id, "set_1");
-  assert.deepEqual(update.args.secrets, [{ id: "sec_2" }], "新勾选的凭据随集合保存");
+  assert.deepEqual(update.args.secrets, [{ id: "sec_2", note: "" }], "新勾选的凭据随集合保存（备注默认空串）");
   const detached = api.calls.filter((c) => c.action === "vault.setDetachSecret");
   assert.deepEqual(detached.map((c) => c.args.secretId), ["sec_1"], "取消勾选的凭据在保存后摘除");
 
@@ -364,7 +364,7 @@ test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选�
   const filtered = view.paint();
   assert.equal(byClass(filtered, "wbck-opt").length, 1, "搜索后只剩一条匹配");
   assert.match(texts(filtered), /备用手机号/, "匹配项留下");
-  assert.doesNotMatch(texts(filtered), /邮箱密码/, "不匹配项被过滤掉");
+  assert.doesNotMatch(texts(byClass(filtered, "wbck")[0]), /邮箱密码/, "不匹配项被过滤掉");
 });
 
 test("解锁态：空名拦在第一步；弹窗只剩两步，新建凭据整步不存在", async () => {
@@ -415,6 +415,6 @@ test("解锁态：只挂已有凭据保存，提交 { id } 形式且空集合不
   buttonByText(tree, "保存").props.onClick();
   await flush();
   const saved = api.calls.filter((c) => c.action === "vault.setCreate").pop();
-  assert.deepEqual(saved.args.secrets, [{ id: "sec_1" }], "只提交已有凭据的 id");
+  assert.deepEqual(saved.args.secrets, [{ id: "sec_1", note: "" }], "只提交已有凭据的 id 与关联备注");
   assert.doesNotMatch(JSON.stringify(saved.args.secrets), /secret|name|kinds/, "不残留内联新建字段");
 });

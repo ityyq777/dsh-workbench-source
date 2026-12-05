@@ -1756,6 +1756,10 @@ var require_styles = __commonJS({
       ".wbv-table code{font-size:11px;color:var(--wb-muted)}",
       ".wbv-table .wbv-actions{display:flex;align-items:center;gap:2px;justify-content:flex-end;flex-wrap:wrap}",
       ".wbv-table .wbv-cell-main{font-weight:600}",
+      ".wbv-table .wbv-note-cell{max-width:220px;overflow-wrap:anywhere}",
+      ".wbv-note-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}",
+      ".wbv-note-name{flex:none;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--wb-muted)}",
+      ".wbv-note-row .wbv-input{flex:1;min-width:0}",
       ".wbv-table .wbv-cell-sub{font-size:11px;color:var(--wb-muted)}",
       /* ---------- 空态 ---------- */
       ".wbv-empty{padding:26px 16px;text-align:center;color:var(--wb-muted);font-size:12.5px;border:1px dashed var(--wb-border);border-radius:12px}",
@@ -4397,7 +4401,7 @@ var require_sets = __commonJS({
         });
       }
       function startCreate() {
-        draftS[1]({ name: "", description: "", secretIds: [], prevSecretIds: [] });
+        draftS[1]({ name: "", description: "", secretIds: [], prevSecretIds: [], notes: {} });
         pickQS[1]("");
         msgS[1]("");
       }
@@ -4406,12 +4410,17 @@ var require_sets = __commonJS({
         var ids = current.map(function(s) {
           return s.id;
         });
+        var notes = {};
+        current.forEach(function(s) {
+          if (s.note) notes[s.id] = s.note;
+        });
         draftS[1]({
           id: set.id,
           name: set.name,
           description: set.description || "",
           secretIds: ids,
-          prevSecretIds: ids.slice()
+          prevSecretIds: ids.slice(),
+          notes
         });
         pickQS[1]("");
         msgS[1]("");
@@ -4423,8 +4432,9 @@ var require_sets = __commonJS({
         msgS[1]("");
         var secrets = [];
         var next = d.secretIds || [];
+        var notes = d.notes || {};
         next.forEach(function(id) {
-          secrets.push({ id });
+          secrets.push({ id, note: String(notes[id] || "") });
         });
         var body = {
           name: String(d.name).trim(),
@@ -4495,6 +4505,7 @@ var require_sets = __commonJS({
       var secretColumns = [
         { key: "name", label: "\u540D\u79F0" },
         { key: "kind", label: "\u7C7B\u578B" },
+        { key: "note", label: "\u672C\u96C6\u5408\u5907\u6CE8" },
         { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" },
         { key: "ops", label: "\u64CD\u4F5C", align: "right" }
       ];
@@ -4605,6 +4616,11 @@ var require_sets = __commonJS({
                     { key: s.id },
                     h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
                     h("td", { title: K.kindsText(K.kindsOf(s)) }, K.kindPills(h, K.kindsOf(s))),
+                    h(
+                      "td",
+                      { className: "wbv-note-cell" },
+                      s.note ? s.note : h("span", { className: "wbv-muted" }, "\u672A\u586B\u5907\u6CE8")
+                    ),
                     h("td", null, C.fmtTime(s.updatedAt, lang)),
                     h("td", null, h(
                       "div",
@@ -4700,6 +4716,18 @@ var require_sets = __commonJS({
                   var kind = K.KIND_LABEL[sec.kind] || sec.kind || "";
                   return (sec.name || "").toLowerCase().indexOf(q) >= 0 || kind.toLowerCase().indexOf(q) >= 0;
                 });
+                var notes = draftS[0].notes || {};
+                var picked = (draftS[0].secretIds || []).map(function(id) {
+                  var hit = secretsS[0].filter(function(sec) {
+                    return sec.id === id;
+                  })[0];
+                  return { id, name: hit ? hit.name : id };
+                });
+                function setNote(id, value) {
+                  var next = Object.assign({}, notes);
+                  next[id] = value;
+                  draftS[1](Object.assign({}, draftS[0], { notes: next }));
+                }
                 function toggleSecret(id) {
                   var ids = (draftS[0].secretIds || []).slice();
                   var at = ids.indexOf(id);
@@ -4713,6 +4741,27 @@ var require_sets = __commonJS({
                   hh(
                     "div",
                     { className: "full" },
+                    picked.length ? hh(C.Field, {
+                      h: hh,
+                      label: "\u672C\u96C6\u5408\u7684\u5907\u6CE8",
+                      hint: "\u53EF\u9009\uFF1A\u6BCF\u884C\u53EA\u4F5C\u7528\u4E8E\u300C\u8FD9\u6761\u51ED\u636E + \u8FD9\u4E2A\u96C6\u5408\u300D\uFF0C\u4E0D\u5F71\u54CD\u51ED\u636E\u672C\u4F53\u7684\u5907\u6CE8"
+                    }, picked.map(function(item) {
+                      return hh(
+                        "div",
+                        { key: item.id, className: "wbv-note-row" },
+                        hh("span", { className: "wbv-note-name", title: item.name }, item.name),
+                        hh(P.Input, {
+                          h: hh,
+                          value: notes[item.id] || "",
+                          maxLength: 200,
+                          placeholder: "\u5982\uFF1A\u5DE5\u4F5C\u90AE\u7BB1 / \u6BCF\u6708\u8F6E\u6362",
+                          "aria-label": item.name + " \u7684\u5907\u6CE8",
+                          onChange: function(e) {
+                            setNote(item.id, e.target.value);
+                          }
+                        })
+                      );
+                    })) : null,
                     hh(
                       C.Field,
                       { h: hh, label: "\u51ED\u636E", hint: "\u4E0A\u9762\u76F4\u63A5\u641C\u3001\u4E0B\u9762\u76F4\u63A5\u52FE\uFF1B\u7A7A\u96C6\u5408\u4E5F\u80FD\u4FDD\u5B58\uFF0C\u7A0D\u540E\u518D\u6302" },
@@ -5425,7 +5474,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.31",
+    version: "0.7.32",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 
 process.env.WB_HOME = mkdtempSync(join(tmpdir(), "wb-vault-test-"));
 
-const { ensureSchema, hasColumn, headerGet, headerSet, deviceGet, deviceSet, legacySet, legacyGet, migrateV8 } = await import("../lib/db/db.js");
+const { ensureSchema, hasColumn, headerGet, headerSet, deviceGet, deviceSet, legacySet, legacyGet, migrateV8, migrateV9 } = await import("../lib/db/db.js");
 const { createVault } = await import("../lib/domain/vault.js");
 const { createGroups } = await import("../lib/domain/groups.js");
 const { createSets } = await import("../lib/domain/sets.js");
@@ -80,7 +80,7 @@ test("A 模式初始化、加密落库、解锁/失败锁", () => {
   assert.equal(st.initialized, true);
   assert.equal(st.locked, false);
   assert.match(String(st.passphraseHint || ""), /^[0-9a-f]{8}$/);
-  assert.equal(st.schemaVersion, 8);
+  assert.equal(st.schemaVersion, 9);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_header").get().n, 1);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_device").get().n, 1);
 
@@ -441,7 +441,7 @@ test("6.x → 7.0 结构迁移：header 补主口令指纹、device 表丢掉 de
   ).run(ts, ts, ts);
 
   ensureSchema(db);
-  assert.equal(headerGet(db).schema_version, 8);
+  assert.equal(headerGet(db).schema_version, 9);
   assert.equal(hasColumn(db, "vault_header", "passphrase_fp"), true);
   assert.equal(hasColumn(db, "vault_device", "wrapped_dek_device"), false);
   assert.equal(hasColumn(db, "vault_device", "unlock_mode"), false);
@@ -675,7 +675,7 @@ test("0.2.x → 0.3.0 迁移：分组直属凭据收进默认集合，site-accou
   const res = run("vault.unlock", { passphrase: PASS });
   assert.match(String(res.notice || ""), /集合与账号/);
   assert.match(String(res.notice || ""), /凭据类型拆表/);
-  assert.equal(headerGet(db).schema_version, 8);
+  assert.equal(headerGet(db).schema_version, 9);
   assert.equal(hasColumn(db, "vault_secret", "group_id"), false, "迁移后应删掉 group_id 列");
   assert.equal(hasColumn(db, "vault_secret", "kind"), false, "0.6.0 起类型拆到 vault_secret_kind");
 
@@ -885,7 +885,7 @@ test("5.x → 6.0 迁移：单值类型拆表、旧 AAD 重封装、集合账号
   vault.lock();
   const res = run("vault.unlock", { passphrase: PASS });
   assert.match(String(res.notice || ""), /凭据类型拆表/);
-  assert.equal(headerGet(db).schema_version, 8);
+  assert.equal(headerGet(db).schema_version, 9);
   assert.equal(hasColumn(db, "vault_secret", "kind"), false);
   assert.equal(hasColumn(db, "vault_set", "account"), false);
 
@@ -1063,4 +1063,71 @@ test("重建保险箱：agent 被拒、短语不对不动数据、成功清空�
   assert.ok(created.id.startsWith("sec_"));
   assert.equal(run("vault.status").secretCount, 1);
   assert.ok(groupId && setId, "旧集合与分组已软删，但变量仍有值，仅用于引用");
+});
+
+test("关联备注：绑定时可填、两集合互不影响、重复挂载只更新备注、空串可清空", () => {
+  const { db, run } = makeVault();
+  run("vault.setup", { passphrase: PASS });
+  const setA = run("vault.setCreate", { name: "集合 A" }).id;
+  const setB = run("vault.setCreate", { name: "集合 B" }).id;
+  const secret = run("vault.secretCreate", { name: "邮箱账号", kinds: ["account"], secret: "u@example.com" });
+
+  // 1) 绑定时带备注
+  const first = run("vault.setAttachSecret", { setId: setA, secretId: secret.id, note: "工作邮箱" });
+  assert.equal(first.existing, false);
+  assert.equal(first.noted, false);
+  assert.equal(run("vault.setGet", { id: setA }).secrets[0].note, "工作邮箱");
+
+  // 2) 同一凭据挂另一个集合，备注各自独立
+  run("vault.setAttachSecret", { setId: setB, secretId: secret.id, note: "私人邮箱" });
+  assert.equal(run("vault.setGet", { id: setA }).secrets[0].note, "工作邮箱");
+  assert.equal(run("vault.setGet", { id: setB }).secrets[0].note, "私人邮箱");
+
+  // 3) 重复挂载：只更新备注，不产生第二条关联行
+  assert.equal(run("vault.setAttachSecret", { setId: setA, secretId: secret.id, note: "工作邮箱（改名）" }).noted, true);
+  assert.equal(run("vault.setGet", { id: setA }).secrets[0].note, "工作邮箱（改名）");
+  const links = db
+    .prepare("SELECT COUNT(*) AS n FROM vault_set_secret WHERE set_id = ? AND secret_id = ? AND deleted_at IS NULL")
+    .get(setA, secret.id).n;
+  assert.equal(links, 1, "关联行仍唯一");
+
+  // 4) 单独改备注与清空
+  assert.equal(run("vault.setSecretNote", { setId: setA, secretId: secret.id, note: "  每月轮换  " }).note, "每月轮换");
+  assert.equal(run("vault.setGet", { id: setA }).secrets[0].note, "每月轮换");
+  assert.equal(run("vault.setSecretNote", { setId: setA, secretId: secret.id, note: "" }).note, "");
+  assert.equal(run("vault.setGet", { id: setA }).secrets[0].note, "");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_set_secret WHERE deleted_at IS NULL").get().n, 2, "清空备注不删关联");
+
+  // 5) 备注只走 ui，长度上限 200
+  assert.throws(
+    () => run("vault.setSecretNote", { setId: setA, secretId: secret.id, note: "x" }, "agent"),
+    /agent/,
+  );
+  assert.throws(() => run("vault.setSecretNote", { setId: setA, secretId: secret.id, note: "长".repeat(201) }), /200/);
+  assert.throws(() => run("vault.setSecretNote", { setId: setB, secretId: "sec_nope", note: "x" }), /不在该集合/);
+});
+
+test("老库升到 schema 9：只加 vault_set_secret.note 列，默认空串，关联条数不变", () => {
+  const db = new DatabaseSync(":memory:");
+  ensureSchema(db);
+  // 造一个 0.7.x 的库：把 note 列去掉做不到（SQLite 3 支持 DROP COLUMN），直接删了重建更贴近老库。
+  db.exec("ALTER TABLE vault_set_secret DROP COLUMN note");
+  headerSet(db, { schema_version: 8, salt: "c2FsdA==", kdf: "scrypt", wrapped_dek: "v1:aaaa:bbbb:cccc" });
+  const ts = Date.now();
+  db.prepare("INSERT INTO vault_set(id, name, description, created_at, updated_at, rev) VALUES('set_old', '老集合', '', ?, ?, 1)").run(ts, ts);
+  db.prepare("INSERT INTO vault_secret(id, name, meta, ciphertext, created_at, updated_at, rev) VALUES('sec_old', '老凭据', '{}', 'v1:a:b:c', ?, ?, 1)").run(ts, ts);
+  db.prepare(
+    "INSERT INTO vault_set_secret(id, set_id, secret_id, created_at, updated_at, rev) VALUES('ss_old', 'set_old', 'sec_old', ?, ?, 2)",
+  ).run(ts, ts);
+
+  assert.equal(hasColumn(db, "vault_set_secret", "note"), false);
+  const result = migrateV9(db);
+  assert.equal(result.migrated, true);
+  assert.equal(hasColumn(db, "vault_set_secret", "note"), true);
+  assert.equal(Number(headerGet(db).schema_version), 9);
+  const link = db.prepare("SELECT * FROM vault_set_secret WHERE id = 'ss_old'").get();
+  assert.equal(link.note, "", "老关联备注默认空串");
+  assert.equal(link.rev, 2, "加列不改业务行的 rev");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_set_secret").get().n, 1);
+  assert.equal(migrateV9(db).migrated, false, "幂等");
 });
