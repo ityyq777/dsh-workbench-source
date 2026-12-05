@@ -7,7 +7,7 @@ import { BackupError, createBackup, importBackup, normalizeBackupFormat, normali
 import type { Subscriber } from "../types/host-types.js";
 import { publicCategories } from "./categories.js";
 import { normalizeUrl } from "./cloud-config.js";
-import { buildDeviceInfo } from "./device-info.js";
+import { buildDeviceInfo } from "./device/info.js";
 import { hostname } from "node:os";
 import { CLEAR_CONFIRM } from "./data-clear.js";
 export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged, dbPath, dataDir }: any) {

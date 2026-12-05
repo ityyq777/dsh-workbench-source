@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { buildDeviceInfo, maskDeviceId, DEVICE_PROTOCOL } from "../packages/shell/lib/infra/device-info.js";
+import { buildDeviceInfo, maskDeviceId, DEVICE_PROTOCOL } from "../packages/shell/lib/infra/device/info.js";
 
 const ROOT = process.cwd();
 const tmp = mkdtempSync(join(tmpdir(), "wb-device-"));

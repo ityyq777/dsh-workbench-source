@@ -1,4 +1,4 @@
-import { declaredPersistence, persistentTableNames } from "../infra/table-persistence.js";
+import { declaredPersistence, persistentTableNames } from "../infra/data/persistence.js";
 import type { SyncDomain, SyncStrategyContext, SyncTableBinding, SyncTransport, SyncSummaryRow } from "./sync-types.js";
 export * from "./sync-types.js";
 export { listConflicts, pruneConflicts, resolveConflict } from "./sync-conflicts.js";

@@ -14,7 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCHEMA_SQL } from "../packages/core/lib/schema.js";
 import { SyncEngine, SyncClock } from "../packages/shell/lib/sync/sync.js";
-import { declaredPersistence, persistentTableNames, readPersistence } from "../packages/shell/lib/infra/table-persistence.js";
+import { declaredPersistence, persistentTableNames, readPersistence } from "../packages/shell/lib/infra/data/persistence.js";
 import { createFakeCloud } from "./sync-fake-cloud.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");

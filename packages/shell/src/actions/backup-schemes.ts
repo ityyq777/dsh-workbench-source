@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { HOST_META_DOMAIN, metaGet, metaSet } from "@wb/core";
 import type { DomainConfigCondition, DomainConfigItemDecl } from "@wb/sdk";
 import { validateConfigConditions } from "../config/config-condition.js";
-import { DEFAULT_INTERVAL_MINUTES, MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES, normalizeIntervalMinutes } from "../infra/sync-schedule.js";
+import { DEFAULT_INTERVAL_MINUTES, MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES, normalizeIntervalMinutes } from "../infra/sync/schedule.js";
 
 /** 方案正文与激活指针同存一项本机元数据，写入方在事务内完成读改写。 */
 const KEY = "wb.localBackupSchemes";

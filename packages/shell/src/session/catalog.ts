@@ -3,7 +3,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { parseDomainRoles, type DomainRoleDef } from "@wb/sdk";
 import type { RegisteredDomain } from "../types/host-types.js";
 import { HOST_ROLE_DOMAIN, HOST_ROLES } from "./host-roles.js";
-import { ensureRolesSyncTable, mirrorRole } from "../infra/roles-sync.js";
+import { ensureRolesSyncTable, mirrorRole } from "../infra/roles/sync.js";
 
 type Entry = DomainRoleDef & { source: "plugin" | "user"; domain: string };
 const fields = ["name", "description", "instructions", "actions"];

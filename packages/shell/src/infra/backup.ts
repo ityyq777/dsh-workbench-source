@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import type { DomainDataContext, DomainDef, DomainImportPolicy, DomainImportReport } from "@wb/sdk";
 import { zipCreate, zipRead } from "./zip.js";
 import { backupStamp, buildReadableExport, exportPartsOf, filterExportTables, normalizeBackupFormat, type BackupExportModule } from "./backup-export.js";
-import { declaredTables, type DeclaredTable } from "./table-persistence.js";
+import { declaredTables, type DeclaredTable } from "./data/persistence.js";
 
 export { normalizeBackupFormat } from "./backup-export.js";
 

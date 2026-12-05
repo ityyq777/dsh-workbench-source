@@ -11,7 +11,7 @@
  * 声明了 mask 的列在输出前统一替换成 ***（插件返回的行也会再过一遍）。
  */
 import type { DomainTableDecl, DomainTableColumnDecl } from "@wb/sdk";
-import { readPersistence, type TablePersistence } from "../infra/table-persistence.js";
+import { readPersistence, type TablePersistence } from "../infra/data/persistence.js";
 
 /** 目录里的一个表项。 */
 export interface CatalogTable {
@@ -60,7 +60,7 @@ const HOST_DOMAIN = "wb-shell";
 
 /** 把声明的表归一成对象形式；字符串写法等价于只给名字。非法名字直接丢弃。 */
 export function normalizeTableDecl(raw: string | DomainTableDecl): CatalogTable | null {
-  // 字符串写法只给名字、没给 persistence，产物按「未声明」处理（见 infra/table-persistence）。
+  // 字符串写法只给名字、没给 persistence，产物按「未声明」处理（见 infra/data/persistence）。
   const decl: DomainTableDecl =
     typeof raw === "string" ? ({ name: raw } as DomainTableDecl) : raw || ({} as DomainTableDecl);
   const name = String(decl.name ?? "").trim();

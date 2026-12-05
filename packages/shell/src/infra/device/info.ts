@@ -6,7 +6,7 @@
  */
 import { statSync } from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
-import type { CloudConfig } from "./cloud-config.js";
+import type { CloudConfig } from "../cloud-config.js";
 
 /** 同步协议版本：与 sync.ts 的 PROTOCOL 保持一致，页面用来说明「这台设备说的是哪一版协议」。 */
 export const DEVICE_PROTOCOL = 3;

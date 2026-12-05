@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { createMetaHandle, openDb, setSyncStateText } from "@wb/core";
 import { parseDomainRoles } from "@wb/sdk";
 import { createSessionRoles } from "./session/roles.js";
-import { ensureRolesSyncTable, rolesBackupDomain, rolesSyncDomain, seedRolesSync } from "./infra/roles-sync.js";
+import { ensureRolesSyncTable, rolesBackupDomain, rolesSyncDomain, seedRolesSync } from "./infra/roles/sync.js";
 import type {
   DomainActionDef,
   DomainDef,
@@ -43,8 +43,8 @@ import { createHostConfigActions } from "./config/host-config-actions.js";
 import { createHostReady } from "./infra/host-ready.js";
 import { createAgentRun } from "./actions/agent-run.js";
 import { installNetwork } from "./infra/network.js";
-import { persistentTableNames } from "./infra/table-persistence.js";
-import { createSyncScheduler, type SyncScheduleStatus } from "./infra/sync-schedule.js";
+import { persistentTableNames } from "./infra/data/persistence.js";
+import { createSyncScheduler, type SyncScheduleStatus } from "./infra/sync/schedule.js";
 import { cloudSyncSchedule } from "./actions/backup-schemes.js";
 import { clearDatabase, clearHostFiles } from "./infra/data-clear.js";
 import { createSearch } from "./infra/search.js";
@@ -75,7 +75,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.30.3";
+export const SHELL_VERSION = "0.30.4";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;

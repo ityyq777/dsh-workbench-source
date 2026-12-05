@@ -326,7 +326,18 @@
         "session/tool.ts": "session/tool.ts",
         "session/host-roles.ts": "session/host-roles.ts",
         "session/roles.ts": "session/roles.ts",
-        "session/catalog.ts": "session/catalog.ts"
+        "session/catalog.ts": "session/catalog.ts",
+        "infra/sync-schedule.ts": "infra/sync/schedule.ts",
+        "infra/table-persistence.ts": "infra/data/persistence.ts",
+        "infra/device-info.ts": "infra/device/info.ts",
+        "infra/roles-sync.ts": "infra/roles/sync.ts",
+        "sync/sync-progress.ts": "sync/sync-progress.ts",
+        "sync/sync-delta.ts": "sync/sync-delta.ts",
+        "sync/sync-strategies.ts": "sync/sync-strategies.ts",
+        "sync/sync-skip.ts": "sync/sync-skip.ts",
+        "config/config-condition.ts": "config/config-condition.ts",
+        "actions/host/host-config-items.ts": "actions/host/host-config-items.ts",
+        "actions/host/host-roles.ts": "actions/host/host-roles.ts"
       }
     },
     "message/lib": {

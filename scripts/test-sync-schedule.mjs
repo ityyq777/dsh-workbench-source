@@ -3,7 +3,7 @@
  * 覆盖间隔换算、循环开关、启动补同步、并发去重、非法值回落与保存即重排。
  */
 import assert from "node:assert/strict";
-import { normalizeIntervalMinutes, createSyncScheduler } from "../packages/shell/lib/infra/sync-schedule.js";
+import { normalizeIntervalMinutes, createSyncScheduler } from "../packages/shell/lib/infra/sync/schedule.js";
 import { preferenceValue } from "../packages/shell/lib/actions/backup-schemes.js";
 
 const MINUTE = 60_000;

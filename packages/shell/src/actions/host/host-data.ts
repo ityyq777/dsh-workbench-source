@@ -8,7 +8,7 @@
  *
  * 配置页仍然只读写宿主本机 meta，与业务插件无关。
  */
-import { MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES } from "../../infra/sync-schedule.js";
+import { MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES } from "../../infra/sync/schedule.js";
 import {
   HOST_CONFIG_BY_ID,
   HOST_CONFIG_GROUPS,

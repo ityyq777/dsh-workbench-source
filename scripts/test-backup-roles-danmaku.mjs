@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { SCHEMA_SQL } from "../packages/core/lib/schema.js";
 import { createBackup, importBackup } from "../packages/shell/lib/infra/backup.js";
-import { ensureRolesSyncTable, mirrorRole, rolesBackupDomain } from "../packages/shell/lib/infra/roles-sync.js";
+import { ensureRolesSyncTable, mirrorRole, rolesBackupDomain } from "../packages/shell/lib/infra/roles/sync.js";
 import { DANMAKU_DDL } from "../packages/addons/danmaku/lib/db/db.js";
 import { exportDanmakuData, importDanmakuData } from "../packages/addons/danmaku/lib/backup.js";
 
