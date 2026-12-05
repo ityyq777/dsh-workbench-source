@@ -23,6 +23,7 @@ const api = {
       return Promise.resolve({ ok: true, result: { values: { "list.pageSize": 16 }, declared: { items: [] } } });
     if (action === "siteNodes.children") return Promise.resolve({ ok: true, result: children[String(args.id)] || [] });
     if (action === "sites.capabilities") return Promise.resolve({ ok: true, result: { tags: false } });
+    if (action === "siteNodes.path") return Promise.resolve({ ok: true, result: [{ id: String(args.id), name: args.id === "n-work" ? "工作" : "生活" }] });
     if (action === "sites.list") return Promise.resolve({ ok: true, result: { records: [], total: 0 } });
     if (action === "siteNodes.move") return Promise.resolve({ ok: true, result: { ok: true } });
     return Promise.resolve({ ok: true, result: {} });
@@ -213,5 +214,66 @@ assert(anyNode.props.draggable === false, "再次关闭后不可拖");
 calls.length = 0;
 fire(anyNode, "onDrop");
 assert(calls.filter(function (c) { return c.action === "siteNodes.move"; }).length === 0, "关闭时落点不生效");
+
+// ── 布局：顶栏合并、分栏可拖可折叠、分页贴底 ──
+assert(byClass(rt.tree, "wbs-head").length === 0, "页面不再有独立页头");
+const topbar = byClass(rt.tree, "wbs-topbar")[0];
+assert(topbar, "存在顶栏");
+assert(byClass(topbar, "wbs-crumbs").length === 1, "顶栏左侧是面包屑");
+const actions = byClass(topbar, "wbs-topactions")[0];
+assert(actions, "顶栏右侧是操作区");
+assert(walk(actions, []).some(function (n) { return n === "新建站点"; }), "新建站点入口在操作区");
+const mainCol = byClass(rt.tree, "wbs-main")[0];
+const mainKids = mainCol.children || [];
+const lastKid = mainKids[mainKids.length - 1];
+assert(cls(lastKid) === "wbs-pager", "分页贴在主体最后一个位置");
+
+function splitHandle() {
+  return walk(rt.tree, []).find(function (n) {
+    return n.props && n.props.role === "separator";
+  });
+}
+const h0 = splitHandle();
+assert(h0 && h0.props["aria-valuenow"] === 236, "分栏初始宽度 236");
+fire(h0, "onKeyDown", { key: "ArrowRight", preventDefault: function () {} });
+rt.rerender();
+assert(splitHandle().props["aria-valuenow"] === 252, "键盘可调分栏宽度");
+
+// 选中「工作」后折叠再展开：选中目录仍是「工作」，不因折叠丢状态
+const workNode = byClass(rt.tree, "wbs-node").find(function (n) {
+  return walk(n, []).some(function (x) { return x === "工作"; });
+});
+fire(byClass(workNode, "wbs-node-name")[0], "onClick");
+for (let i = 0; i < 3; i++) {
+  await flush();
+  rt.rerender();
+}
+assert(walk(byClass(rt.tree, "wbs-crumbs")[0], []).some(function (n) { return n === "工作"; }), "选中的目录已在面包屑");
+
+const collapseBtn = byClass(rt.tree, "wbs-tree-top")[0] && walk(byClass(rt.tree, "wbs-tree-top")[0], []).find(function (n) {
+  return n.props && n.props.title === "收起目录";
+});
+assert(collapseBtn, "树顶有收起按钮");
+fire(collapseBtn, "onClick");
+rt.rerender();
+assert(byClass(rt.tree, "wbs-tree").length === 0, "折叠后左树隐藏、表格区铺满");
+const showBtn = walk(rt.tree, []).find(function (n) {
+  return n.props && n.props.title === "展开目录";
+});
+assert(showBtn, "折叠后顶栏给出展开入口");
+fire(showBtn, "onClick");
+rt.rerender();
+assert(byClass(rt.tree, "wbs-tree").length === 1, "展开后左树回来");
+assert(walk(byClass(rt.tree, "wbs-crumbs")[0], []).some(function (n) { return n === "工作"; }), "折叠不丢选中目录");
+
+// 样式契约：表头 sticky、分页贴底、树内独立滚动、窄屏分栏转纵向、旧页头规则已删
+const { createRequire } = await import("node:module");
+const stylesText = createRequire(import.meta.url)("../packages/addons/sites/client/ui/styles.cjs");
+assert(stylesText.includes(".wbs-table th{position:sticky"), "表头在滚动区里吸顶");
+assert(stylesText.includes(".wbs-pager{flex:none"), "分页不随内容伸缩");
+assert(stylesText.includes(".wbs-tree-scroll{flex:1"), "树内容独立滚动");
+assert(!stylesText.includes(".wbs-head{"), "旧页头样式已删除");
+assert(stylesText.includes(".wbsplit-main") && stylesText.includes("min-height:440px"), "分栏与定高来自共享分栏样式");
+assert(stylesText.includes(".wbsplit{flex-direction:column}"), "窄屏分栏转纵向");
 
 console.log("SITES TREE UI PASS", { nodes: nodes.length, moveCalls: 3 });

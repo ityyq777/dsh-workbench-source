@@ -3,6 +3,7 @@ var React = require("react");
 var h = React.createElement;
 var TagFilter = require("./ui/tagfilter.cjs");
 var SW = require("../../lib/switch.cjs");
+var SP = require("../../lib/split-panel.cjs");
 var createOverlay = require("../../lib/overlay.cjs");
 var staged = require("../../lib/staged-dialog.cjs");
 
@@ -317,7 +318,7 @@ var staged = require("../../lib/staged-dialog.cjs");
                 );
               }),
             ),
-            hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "站点可同时挂在多个目录下；列表会按目录子树过滤。"),
+            hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "站点可同时挂在多个目录下；列表只显示直接挂在该目录的站点，不含子目录。"),
           );
         },
         validate: function () { return dirIds.length ? "" : text(lang, "requiredDirs"); },
@@ -499,6 +500,8 @@ var staged = require("../../lib/staged-dialog.cjs");
     var [expanded, setExpanded] = useState({});
     var [moveMode, setMoveMode] = useState(false);
     var [rootOver, setRootOver] = useState(false);
+    var [treeWidth, setTreeWidth] = useState(236);
+    var [treeCollapsed, setTreeCollapsed] = useState(false);
     var [current, setCurrent] = useState({ id: "0", path: [] });
     var [sites, setSites] = useState([]);
     var [total, setTotal] = useState(0);
@@ -824,22 +827,15 @@ var staged = require("../../lib/staged-dialog.cjs");
     var tagsVisible = tagOn && hostHasAddon("wb-addon-tags");
     var colCount = tagsVisible ? 6 : 5;
 
-    return h("div", { className: "wbs-root" },
-      h("div", { className: "wbs-head" },
-        h("span", { className: "wbs-badge" }, h(Icon, { name: "folder-tree", size: 15 })),
-        h("h2", null, text(lang, "title")),
-        h("span", { className: "wbs-count" }, text(lang, "total", { n: total })),
-        h("div", { className: "wbs-grow" }),
-        h("button", { className: "wbs-btn primary", onClick: openCreate }, h(Icon, { name: "plus", size: 14 }), text(lang, "newSite")),
-      ),
-      h("div", { className: "wbs-body" },
-        h("aside", { className: "wbs-tree" },
+    var treePane = h("aside", { className: "wbs-tree" },
           h("div", { className: "wbs-tree-top" },
             h("span", { className: "wbs-tree-title" }, h(Icon, { name: "folder-tree", size: 13 }), text(lang, "directory")),
             h("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function () { setDirDlg({ mode: "create", parentId: "0", name: "" }); } }, h(Icon, { name: "folder-plus", size: 13 })),
             h(SW.Switch, { h: h, checked: moveMode, onChange: function (next) { setMoveMode(next); dragRef.current = ""; }, label: text(lang, "moveMode"), title: text(lang, "moveModeTip"), className: "wbs-move-switch" }),
             h("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h(Icon, { name: "refresh", size: 13 })),
+            h("button", { className: "wbs-mini", title: text(lang, "collapseTree"), onClick: function () { setTreeCollapsed(true); } }, h(Icon, { name: "chevron-left", size: 13 })),
           ),
+          h("div", { className: "wbs-tree-scroll" },
           (kids["0"] || []).map(function (node) { return renderNode(node, 1); }),
           moveMode
             ? h("div", {
@@ -849,8 +845,11 @@ var staged = require("../../lib/staged-dialog.cjs");
                 onDrop: onDropRoot,
               }, text(lang, "rootDrop"))
             : null,
-        ),
-        h("section", { className: "wbs-main" },
+          ),
+        );
+
+    var mainPane = h("section", { className: "wbs-main" },
+          h("div", { className: "wbs-topbar" },
           h("div", { className: "wbs-crumbs" },
             h("button", { className: "wbs-crumb" + (current.id === "0" ? " cur" : ""), onClick: function () { selectDir("0"); } }, text(lang, "all")),
             (current.path || []).map(function (p, i) {
@@ -863,7 +862,8 @@ var staged = require("../../lib/staged-dialog.cjs");
               );
             }),
           ),
-          h("div", { className: "wbs-toolbar" },
+          h("div", { className: "wbs-topactions" },
+            treeCollapsed ? h("button", { className: "wbs-btn sm", title: text(lang, "showTree"), onClick: function () { setTreeCollapsed(false); } }, h(Icon, { name: "chevron-right", size: 13 }), text(lang, "directory")) : null,
             h("div", { className: "wbs-search" },
               h("input", {
                 value: searchInput,
@@ -883,7 +883,9 @@ var staged = require("../../lib/staged-dialog.cjs");
             }),
             h("div", { className: "wbs-grow" }),
             selectedIds.length ? h("button", { className: "wbs-btn danger", onClick: deleteSelected }, h(Icon, { name: "trash", size: 13 }), text(lang, "deleteSelected") + " (" + selectedIds.length + ")") : null,
+            h("button", { className: "wbs-btn primary", onClick: openCreate }, h(Icon, { name: "plus", size: 14 }), text(lang, "newSite")),
           ),
+        ),
           error ? h("div", { className: "wbs-error" }, error) : null,
           h("div", { className: "wbs-tablewrap" },
             h("table", { className: "wbs-table" },
@@ -974,7 +976,21 @@ var staged = require("../../lib/staged-dialog.cjs");
               onChange: function (e) { setPageSize(Number(e.target.value)); setPage(1); },
             }, [16, 30, 50].map(function (n) { return h("option", { key: n, value: n }, n + " / 页"); })),
           ),
-        ),
+        );
+
+    return h("div", { className: "wbs-root" },
+      h("div", { className: "wbs-body" },
+        h(SP.SplitPanel, {
+          h: h,
+          width: treeWidth,
+          minWidth: 200,
+          maxWidth: 520,
+          collapsed: treeCollapsed,
+          onWidth: setTreeWidth,
+          label: text(lang, "splitTip"),
+          left: treePane,
+          right: mainPane,
+        }),
       ),
 
       editing ? h(SiteFormModal, {

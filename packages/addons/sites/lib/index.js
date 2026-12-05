@@ -173,7 +173,7 @@ export function apply(ctx) {
             { name: "description", type: "string", description: "站点说明/备注，可空" },
             { name: "siteLinks", type: "array", description: "链接列表，元素是 url 字符串；缺省表示还没有链接；健康度检查以这些 url 为准" },
             { name: "dirIds", type: "string[]", description: "所属站点目录 id 列表；写入时整体替换该站点的目录映射，传空数组等于移出所有目录" },
-            { name: "nodeId / dirId", type: "string|number", description: "查询时按目录子树过滤；0 或省略表示全部目录" },
+            { name: "nodeId / dirId", type: "string|number", description: "查询时只列直接挂在该目录的站点（不含子目录）；0 或省略表示全部目录" },
             { name: "tagIds", type: "string[]", description: "站点标签 id 列表；写入时整体替换，查询时命中任一即可" },
             { name: "bindable", type: "0|1", description: "是否允许被绑定/展示（缺省取插件配置 form.defaultBindable）；0 表示只在列表里留着但不参与绑定" },
             { name: "text / titleKey", type: "string", description: "关键词，匹配站点标题与描述" },
