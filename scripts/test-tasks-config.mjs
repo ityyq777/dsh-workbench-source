@@ -56,7 +56,10 @@ apply({
 assert(domain && domain.id === "wb-addon-tasks", "应注册任务域");
 eq(domain.config, decl, "registerDomain 应带上 configDecl()");
 eq(domain.views.map((view) => view.id), ["stats", "tasks", "timeline"], "views 不应再有 config 页");
-assert(!domain.tables.includes("task_config_scheme"), "tables 不应再声明 task_config_scheme");
+// 0.30 起表声明是 [{name,persistence}]：先取名字再判断，否则 includes 永远为 false，等于没断言。
+const tableNames = (domain.tables || []).map((table) => (typeof table === "string" ? table : table.name));
+assert(!tableNames.includes("task_config_scheme"), "tables 不应再声明 task_config_scheme");
+assert(tableNames.length === 6, "任务六张表应逐张声明数据性质，实际 " + tableNames.length + " 张");
 assert(!domain.sync.tables.some((table) => table.name === "task_config_scheme"), "同步不应再声明 task_config_scheme");
 
 // ── 3. 读取走 api.config 缓存，越界值回退默认 ──
