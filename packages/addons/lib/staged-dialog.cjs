@@ -19,6 +19,9 @@
  *
  * 校验契约：`steps[i].validate()` 返回非空字符串即「该步不通过」，返回空串/undefined 通过；
  * 点「下一步」只校验当前步，点「保存」从第一步起全量校验，第一处不通过就把用户送回那一步。
+ *
+ * 键盘契约：切步后焦点落到当前步首个可编辑字段；单行输入框里 Enter = 下一步 / 保存
+ * （多行输入、按钮、选择器与清单搜索保留自己的回车语义）；Esc 与焦点归还由 overlay.cjs 负责。
  */
 var defaultReact = require("react");
 var overlayFactory = require("./overlay.cjs");
@@ -41,16 +44,63 @@ function firstFailing(steps) {
   return null;
 }
 
+// Enter 的归属：只有「单行输入」才把 Enter 交给外壳推进步骤；多行输入、按钮、
+// 选择器、日期面板与清单搜索都保留自己的回车语义（回车=搜索/选中），避免变成
+// 「回车下一步」把用户的输入法候选或展开的选择器打断。
+var ENTER_OWN_SELECTOR = [
+  "[data-role=checklist]",
+  "[data-role=datepicker]",
+  "[role=combobox]",
+  "[role=listbox]",
+  "[role=menu]",
+  "[aria-haspopup]",
+  ".wbctl-step",
+].join(",");
+
+var INPUT_TYPES_OWN_ENTER = [
+  "checkbox",
+  "radio",
+  "file",
+  "range",
+  "color",
+  "button",
+  "submit",
+  "reset",
+  "search",
+];
+
+function isEnterTarget(target) {
+  if (!target || typeof target.tagName !== "string") return false;
+  if (target.isContentEditable) return false;
+  if (target.tagName.toUpperCase() !== "INPUT") return false;
+  var type = String(target.type || "text").toLowerCase();
+  if (INPUT_TYPES_OWN_ENTER.indexOf(type) >= 0) return false;
+  if (target.disabled || target.readOnly) return false;
+  if (typeof target.closest === "function" && target.closest(ENTER_OWN_SELECTOR)) return false;
+  return true;
+}
+
+// 切步后落焦的首个字段：可编辑控件优先，没有可编辑控件时退回内容区。
+var STEP_FIELD_SELECTOR = [
+  "input:not([type=hidden]):not([disabled]):not([readonly])",
+  "textarea:not([disabled]):not([readonly])",
+  "select:not([disabled])",
+  "[contenteditable=true]",
+].join(",");
+
 function createStagedDialog(options) {
   var opts = options || {};
   var React = opts.React || defaultReact;
   var h = React.createElement;
-  // 共享外壳自带宽高与纵向布局，插件只传自己的遮罩/对话框类名做皮肤。
+  // 共享外壳自带宽高与纵向布局，插件只传自己的遮罩/对话框类名做皮肤；
+  // wbctl-mask / wbctl-dialog 是共享层自己的兜底样式（遮罩加深、底板不透明）。
   var dialogClass = ((opts.dialogClass || "") + " wbctl-dialog").trim();
+  var maskClass = ((opts.maskClass || "") + " wbctl-mask").trim();
   var Overlay = overlayFactory(
     Object.assign({}, opts, {
       React: React,
       dialogClass: dialogClass,
+      maskClass: maskClass,
       // 首焦点由外壳送进对话框，字段由 focusStep 负责，避免打开瞬间落进第一个输入框。
       autoFocusDialog: opts.autoFocusDialog !== false,
     }),
@@ -100,11 +150,30 @@ function createStagedDialog(options) {
       if (el && typeof el.focus === "function") el.focus();
     }
 
-    // 步骤切换后把焦点送到内容区顶部，键盘用户不会停在上一页的按钮上。
+    // 切步后把焦点送进当前步的首个可编辑字段：键盘用户接着就能输入，
+    // 不必再 Tab 一次跳过步骤条；当前步没有字段（纯确认步）才退回内容区。
+    function focusFirstField() {
+      var el = bodyRef.current;
+      if (!el || typeof el.querySelector !== "function") {
+        focusBody();
+        return;
+      }
+      var field = el.querySelector(STEP_FIELD_SELECTOR);
+      if (field && typeof field.focus === "function") field.focus();
+      else focusBody();
+    }
+
+    var firstStep = R.useRef(true);
+    // 首次打开仍把焦点留在对话框中（不抢输入法），只有切步时才跳到字段上。
     R.useEffect(
       function () {
         if (!mounted.current) return;
-        focusBody();
+        if (firstStep.current) {
+          firstStep.current = false;
+          focusBody();
+          return;
+        }
+        focusFirstField();
       },
       [index],
     );
@@ -195,6 +264,17 @@ function createStagedDialog(options) {
           className: "wbctl-dialog-body" + (props.bodyClassName ? " " + props.bodyClassName : ""),
           ref: bodyRef,
           tabIndex: -1,
+          // Enter 在当前步的单个输入框里等于「下一步 / 保存」：连续回车能一路走完表单。
+          onKeyDown: function (e) {
+            if (e.key !== "Enter") return;
+            // 输入法组字中的回车是选字，不是提交（keyCode 229 兼容旧 IME 事件）。
+            if (e.isComposing || e.keyCode === 229) return;
+            if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+            if (busy || !isEnterTarget(e.target)) return;
+            e.preventDefault();
+            if (isLast) submit();
+            else next();
+          },
         },
         current ? current.render(h, props) : null,
       ),
@@ -235,6 +315,12 @@ function createStagedDialog(options) {
 }
 
 var STYLES = [
+  // 遮罩：比各插件原来的 45% 更深，并模糊背后内容——自定义主题把底色写成半透明时，
+  // 背后的表格文字也不会透出来（用双类名压过插件自己的 .xxx-modal 单类规则，不依赖拼接顺序）。
+  ".wbctl-mask.wbctl-mask{background:color-mix(in oklab,var(--wb-muted,var(--wb-border,currentColor)) 58%,transparent);backdrop-filter:blur(4px)}",
+  // 弹窗底板：先铺主题的页面底色（一般是实色），再把可能带透明的卡片色叠上去，
+  // 最后模糊背后内容；任何主题下弹窗本体都可读，不再依赖各插件自己写背景。
+  ".wbctl-dialog.wbctl-dialog{background-color:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,var(--wb-card,transparent)));background-image:linear-gradient(var(--wb-card,transparent),var(--wb-card,transparent));backdrop-filter:blur(12px) saturate(1.04)}",
   // 宽表单：内容多时给足横向空间，窄屏留 16px 边距后铺满。
   ".wbctl-dialog{width:min(880px,calc(100vw - 32px));max-height:min(92vh,760px);display:flex;flex-direction:column;overflow:hidden}",
   ".wbctl-dialog-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 2px 10px;outline:none}",
@@ -261,5 +347,8 @@ module.exports = {
   createStagedDialog: createStagedDialog,
   validateStep: validateStep,
   firstFailing: firstFailing,
+  isEnterTarget: isEnterTarget,
+  enterOwnSelector: ENTER_OWN_SELECTOR,
+  stepFieldSelector: STEP_FIELD_SELECTOR,
   styles: STYLES,
 };

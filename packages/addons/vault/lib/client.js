@@ -963,11 +963,14 @@ var require_stepper = __commonJS({
       ".wbctl-step-index{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;font-size:11px;font-variant-numeric:tabular-nums;background:color-mix(in oklab,currentColor 15%,transparent)}",
       ".wbctl-step[data-state=current] .wbctl-step-index{background:var(--wb-accent,#2563eb);color:var(--wb-on-accent,#fff)}",
       ".wbctl-step[data-state=done] .wbctl-step-index{background:color-mix(in oklab,var(--wb-ok,var(--wb-accent,#2563eb)) 20%,transparent);color:var(--wb-ok,var(--wb-accent,#2563eb))}",
-      ".wbctl-step-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbctl-step-hint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:400;opacity:.62}",
+      // 标题优先可读：label 不收缩、不省略，宽度不够时让 hint 先让位（截断或整体隐藏），
+      // 不再出现「关联凭…」这种把步骤标题截掉的结果。
+      ".wbctl-step-label{flex:0 0 auto;min-width:0;white-space:nowrap}",
+      ".wbctl-step-hint{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:400;opacity:.62}",
       ".wbctl-step-opt{flex:none;font-size:10px;font-weight:400;opacity:.55}",
-      "@media (max-width:760px){.wbctl-step{padding:6px 7px;font-size:11.5px}.wbctl-step-hint,.wbctl-step-opt{display:none}.wbctl-step-index{width:18px;height:18px;font-size:10px}}",
-      "@media (max-width:520px){.wbctl-step-list{gap:4px}.wbctl-step-label{white-space:normal}.wbctl-step{gap:5px}}",
+      // 窄屏先藏提示，标题仍占满整行；再窄就把标题折行，宁可变高也不截字。
+      "@media (max-width:760px){.wbctl-step-list{flex-wrap:wrap}.wbctl-step{padding:6px 7px;font-size:11.5px}.wbctl-step-hint,.wbctl-step-opt{display:none}.wbctl-step-index{width:18px;height:18px;font-size:10px}}",
+      "@media (max-width:520px){.wbctl-step-list{gap:4px}.wbctl-step-label{white-space:normal;overflow-wrap:anywhere}.wbctl-step{gap:5px}}",
       "@media (prefers-reduced-motion:reduce){.wbctl-step{transition:none}}"
     ];
     module2.exports = { Steps, stepState, styles: STYLES };
@@ -1095,15 +1098,53 @@ var require_staged_dialog = __commonJS({
       }
       return null;
     }
+    var ENTER_OWN_SELECTOR = [
+      "[data-role=checklist]",
+      "[data-role=datepicker]",
+      "[role=combobox]",
+      "[role=listbox]",
+      "[role=menu]",
+      "[aria-haspopup]",
+      ".wbctl-step"
+    ].join(",");
+    var INPUT_TYPES_OWN_ENTER = [
+      "checkbox",
+      "radio",
+      "file",
+      "range",
+      "color",
+      "button",
+      "submit",
+      "reset",
+      "search"
+    ];
+    function isEnterTarget(target) {
+      if (!target || typeof target.tagName !== "string") return false;
+      if (target.isContentEditable) return false;
+      if (target.tagName.toUpperCase() !== "INPUT") return false;
+      var type = String(target.type || "text").toLowerCase();
+      if (INPUT_TYPES_OWN_ENTER.indexOf(type) >= 0) return false;
+      if (target.disabled || target.readOnly) return false;
+      if (typeof target.closest === "function" && target.closest(ENTER_OWN_SELECTOR)) return false;
+      return true;
+    }
+    var STEP_FIELD_SELECTOR = [
+      "input:not([type=hidden]):not([disabled]):not([readonly])",
+      "textarea:not([disabled]):not([readonly])",
+      "select:not([disabled])",
+      "[contenteditable=true]"
+    ].join(",");
     function createStagedDialog(options) {
       var opts = options || {};
       var React = opts.React || defaultReact;
       var h = React.createElement;
       var dialogClass = ((opts.dialogClass || "") + " wbctl-dialog").trim();
+      var maskClass = ((opts.maskClass || "") + " wbctl-mask").trim();
       var Overlay = overlayFactory(
         Object.assign({}, opts, {
           React,
           dialogClass,
+          maskClass,
           // 首焦点由外壳送进对话框，字段由 focusStep 负责，避免打开瞬间落进第一个输入框。
           autoFocusDialog: opts.autoFocusDialog !== false
         })
@@ -1143,10 +1184,26 @@ var require_staged_dialog = __commonJS({
           var el = bodyRef.current;
           if (el && typeof el.focus === "function") el.focus();
         }
+        function focusFirstField() {
+          var el = bodyRef.current;
+          if (!el || typeof el.querySelector !== "function") {
+            focusBody();
+            return;
+          }
+          var field = el.querySelector(STEP_FIELD_SELECTOR);
+          if (field && typeof field.focus === "function") field.focus();
+          else focusBody();
+        }
+        var firstStep = R.useRef(true);
         R.useEffect(
           function() {
             if (!mounted.current) return;
-            focusBody();
+            if (firstStep.current) {
+              firstStep.current = false;
+              focusBody();
+              return;
+            }
+            focusFirstField();
           },
           [index]
         );
@@ -1225,7 +1282,17 @@ var require_staged_dialog = __commonJS({
             {
               className: "wbctl-dialog-body" + (props.bodyClassName ? " " + props.bodyClassName : ""),
               ref: bodyRef,
-              tabIndex: -1
+              tabIndex: -1,
+              // Enter 在当前步的单个输入框里等于「下一步 / 保存」：连续回车能一路走完表单。
+              onKeyDown: function(e) {
+                if (e.key !== "Enter") return;
+                if (e.isComposing || e.keyCode === 229) return;
+                if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+                if (busy || !isEnterTarget(e.target)) return;
+                e.preventDefault();
+                if (isLast) submit();
+                else next();
+              }
             },
             current ? current.render(h, props) : null
           ),
@@ -1262,6 +1329,12 @@ var require_staged_dialog = __commonJS({
       return StagedDialog;
     }
     var STYLES = [
+      // 遮罩：比各插件原来的 45% 更深，并模糊背后内容——自定义主题把底色写成半透明时，
+      // 背后的表格文字也不会透出来（用双类名压过插件自己的 .xxx-modal 单类规则，不依赖拼接顺序）。
+      ".wbctl-mask.wbctl-mask{background:color-mix(in oklab,var(--wb-muted,var(--wb-border,currentColor)) 58%,transparent);backdrop-filter:blur(4px)}",
+      // 弹窗底板：先铺主题的页面底色（一般是实色），再把可能带透明的卡片色叠上去，
+      // 最后模糊背后内容；任何主题下弹窗本体都可读，不再依赖各插件自己写背景。
+      ".wbctl-dialog.wbctl-dialog{background-color:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,var(--wb-card,transparent)));background-image:linear-gradient(var(--wb-card,transparent),var(--wb-card,transparent));backdrop-filter:blur(12px) saturate(1.04)}",
       // 宽表单：内容多时给足横向空间，窄屏留 16px 边距后铺满。
       ".wbctl-dialog{width:min(880px,calc(100vw - 32px));max-height:min(92vh,760px);display:flex;flex-direction:column;overflow:hidden}",
       ".wbctl-dialog-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 2px 10px;outline:none}",
@@ -1287,6 +1360,9 @@ var require_staged_dialog = __commonJS({
       createStagedDialog,
       validateStep,
       firstFailing,
+      isEnterTarget,
+      enterOwnSelector: ENTER_OWN_SELECTOR,
+      stepFieldSelector: STEP_FIELD_SELECTOR,
       styles: STYLES
     };
   }
@@ -1584,7 +1660,9 @@ var require_styles = __commonJS({
       ".wbv-empty-title{font-size:14px;font-weight:600}",
       ".wbv-empty-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}",
       /* ---------- 弹层 ---------- */
-      ".wbv-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:color-mix(in srgb,var(--wb-muted) 45%,transparent)}",
+      // 遮罩比之前更深并模糊背后内容：半透明主题下，背后凭据列表的文字不应可辨认。
+      // 分阶段弹窗另有共享层 .wbctl-mask 兜底（见 lib/staged-dialog.cjs），这里让普通确认弹窗同一观感。
+      ".wbv-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:color-mix(in srgb,var(--wb-muted) 55%,transparent);backdrop-filter:blur(4px)}",
       ".wbv-modal-box{display:flex;flex-direction:column;gap:12px;width:min(540px,100%);max-height:88vh;padding:16px;border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 18px 50px color-mix(in srgb,var(--wb-muted) 32%,transparent);outline:none}",
       ".wbv-modal-box:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
       ".wbv-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}",
@@ -5029,7 +5107,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.13",
+    version: "0.7.14",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

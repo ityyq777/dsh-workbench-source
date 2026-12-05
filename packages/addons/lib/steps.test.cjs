@@ -142,3 +142,75 @@ test("分阶段弹窗：单步表单不渲染步骤条", () => {
   assert.doesNotMatch(out, /wbctl-steps/);
   assert.match(out, /字段/);
 });
+
+// ——遮罩/底板/步骤条可读性：这几条是「分阶段弹窗透底与标题截断」的回归锁——
+test("分阶段弹窗：共享外壳给遮罩与底板加上兜底类名", () => {
+  const Dialog = staged.createStagedDialog({ maskClass: "m-mask", dialogClass: "m-modal" });
+  const out = renderToStaticMarkup(
+    h(Dialog, {
+      steps: [{ key: "a", label: "内容", render: function (hh) { return hh("p", null, "字段"); } }],
+      onClose: function () {},
+      onSubmit: function () {},
+    }),
+  );
+  assert.match(out, /class="m-mask wbctl-mask"/);
+  assert.match(out, /class="m-modal wbctl-dialog"/);
+});
+
+test("遮罩与底板样式：遮罩加深并模糊，底板先铺实色页面底再叠卡片色", () => {
+  const css = staged.styles.join("\n");
+  // 遮罩走双类名，压过各插件自己的 .xxx-modal 单类规则（不依赖样式拼接顺序）。
+  assert.match(css, /\.wbctl-mask\.wbctl-mask\{[^}]*58%[^}]*backdrop-filter:blur\(4px\)/);
+  assert.match(css, /\.wbctl-dialog\.wbctl-dialog\{[^}]*background-color:var\(--dsw-alias-bg-layer-1[^}]*linear-gradient\(var\(--wb-card/);
+  assert.match(css, /backdrop-filter:blur\(12px\)/);
+});
+
+test("步骤条样式：标题不收缩不省略，提示让位并单独省略，窄屏只藏提示", () => {
+  const css = stepper.styles.join("\n");
+  const label = css.match(/\.wbctl-step-label\{([^}]*)\}/)[1];
+  const hint = css.match(/\.wbctl-step-hint\{([^}]*)\}/)[1];
+  assert.match(label, /flex:0 0 auto/);
+  assert.doesNotMatch(label, /text-overflow:ellipsis/);
+  assert.match(hint, /text-overflow:ellipsis/);
+  assert.match(css, /@media \(max-width:760px\)\{\.wbctl-step-list\{flex-wrap:wrap\}/);
+  assert.ok(css.includes(".wbctl-step-hint,.wbctl-step-opt{display:none}"));
+  assert.match(css, /@media \(max-width:520px\)\{[^@]*\.wbctl-step-label\{white-space:normal/);
+});
+
+test("Enter 归属：只有单行输入推进步骤，多行/按钮/选择器/清单搜索保留自己的回车", () => {
+  function input(type, extra) {
+    return Object.assign(
+      {
+        tagName: "INPUT",
+        type: type,
+        disabled: false,
+        readOnly: false,
+        isContentEditable: false,
+        closest: function () { return null; },
+      },
+      extra || {},
+    );
+  }
+  assert.equal(staged.isEnterTarget(input("text")), true);
+  assert.equal(staged.isEnterTarget(input("password")), true);
+  assert.equal(staged.isEnterTarget(input("")), true);
+  assert.equal(staged.isEnterTarget(input("text", { disabled: true })), false);
+  assert.equal(staged.isEnterTarget(input("text", { readOnly: true })), false);
+  assert.equal(staged.isEnterTarget(input("checkbox")), false);
+  assert.equal(staged.isEnterTarget({ tagName: "TEXTAREA", type: "" }), false);
+  assert.equal(staged.isEnterTarget({ tagName: "BUTTON" }), false);
+  assert.equal(staged.isEnterTarget({ tagName: "SELECT" }), false);
+  assert.equal(
+    staged.isEnterTarget(input("text", { isContentEditable: true })),
+    false,
+  );
+  assert.equal(
+    staged.isEnterTarget(input("text", { closest: function (sel) { return sel.indexOf("[data-role=checklist]") >= 0 ? {} : null; } })),
+    false,
+  );
+  assert.equal(
+    staged.isEnterTarget(input("text", { closest: function (sel) { return sel.indexOf("[aria-haspopup]") >= 0 ? {} : null; } })),
+    false,
+  );
+  assert.equal(staged.isEnterTarget(null), false);
+});
