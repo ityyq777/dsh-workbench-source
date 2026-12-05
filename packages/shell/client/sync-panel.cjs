@@ -347,11 +347,18 @@ module.exports = function createSyncPanel(react, jsx) {
             attrs: { "data-sync-quiet": "1" },
             title: fill(t("sync_other_tables"), { n: quietRows.length }),
             meta: t("sync_quiet_meta"),
-            children: jsx.jsx("ul", { className: "wb-sync-quiet", children: quietRows.map(function (row) {
+            // 无变更的表也按上面的表名走等宽字体、同一套状态标记，排成自适应网格，
+            // 不再是从表格掉回一串裸文本列表；它们全是 0/0/0，再铺三列数字只会更吵。
+            children: jsx.jsx("div", { className: "wb-sync-quiet", children: quietRows.map(function (row) {
               var entry = row.progress;
-              return jsx.jsxs("li", { children: [
-                jsx.jsx("span", { className: "wb-sync-table-name", children: row.name }),
-                jsx.jsx("span", { className: "wb-hint", children: entry ? (entry.ok ? "✓ " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "✗ " + (entry.error || "")) : "—" }),
+              var state = !entry
+                ? "—"
+                : entry.ok
+                  ? "✓ " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row"))
+                  : "✗ " + (entry.error || t("sync_partial"));
+              return jsx.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
+                jsx.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
+                jsx.jsx("span", { className: "wb-sync-quiet-state", children: state }),
               ] }, row.key);
             }) }),
           })

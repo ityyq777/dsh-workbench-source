@@ -3449,8 +3449,12 @@ var require_styles3 = __commonJS({
       "@media (max-width:760px){.wb-sync-thead{display:none}.wb-sync-tcells{grid-template-columns:auto auto;justify-content:start;row-gap:6px}.wb-sync-tname,.wb-sync-tstate{grid-column:1/-1}.wb-sync-tstate{white-space:normal}}",
       ".wb-sync-row-body{display:flex;flex-direction:column;gap:8px;padding:8px 10px 10px;border-top:1px solid var(--wb-line)}",
       ".wb-sync-row-error{font-size:12px}",
-      ".wb-sync-quiet{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12px}",
-      ".wb-sync-quiet li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wb-sync-quiet{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2px 10px;padding:2px 0}",
+      ".wb-sync-quiet-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 8px;border-radius:6px;font-size:12px}",
+      ".wb-sync-quiet-item:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
+      ".wb-sync-quiet-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
+      ".wb-sync-quiet-state{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+      ".wb-sync-quiet-item.fail .wb-sync-quiet-state{color:var(--wb-danger)}",
       "@media (max-width:760px){.wb-sync-metrics{grid-template-columns:1fr}}",
       // 当前设备卡：标签-值网格，值可能很长（路径/地址），窄屏退化成单列。
       ".wb-device-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}",
@@ -14870,11 +14874,14 @@ var require_sync_panel = __commonJS({
             attrs: { "data-sync-quiet": "1" },
             title: fill(t("sync_other_tables"), { n: quietRows.length }),
             meta: t("sync_quiet_meta"),
-            children: jsx2.jsx("ul", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
+            // 无变更的表也按上面的表名走等宽字体、同一套状态标记，排成自适应网格，
+            // 不再是从表格掉回一串裸文本列表；它们全是 0/0/0，再铺三列数字只会更吵。
+            children: jsx2.jsx("div", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
               var entry = row.progress;
-              return jsx2.jsxs("li", { children: [
-                jsx2.jsx("span", { className: "wb-sync-table-name", children: row.name }),
-                jsx2.jsx("span", { className: "wb-hint", children: entry ? entry.ok ? "\u2713 " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (entry.error || "") : "\u2014" })
+              var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (entry.error || t("sync_partial"));
+              return jsx2.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
+                jsx2.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
+                jsx2.jsx("span", { className: "wb-sync-quiet-state", children: state })
               ] }, row.key);
             }) })
           }) : null,
