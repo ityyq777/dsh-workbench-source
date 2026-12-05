@@ -821,10 +821,13 @@ var require_locale2 = __commonJS({
         sync_other_tables: "\u5176\u4F59 {n} \u5F20\u8868\u672C\u8F6E\u65E0\u53D8\u66F4",
         sync_quiet_meta: "\u5DF2\u6838\u5BF9\uFF0C\u65E0\u65B0\u589E\u3001\u65E0\u51B2\u7A81",
         sync_excluded_tables: "\u4E0D\u53C2\u4E0E\u540C\u6B65\u7684\u8868 \xB7 {n}",
-        sync_excluded_meta: "\u4E34\u65F6\u8868\u4E0E\u672A\u58F0\u660E\u7684\u8868\uFF1A\u4E0D\u7531\u672C\u673A\u4E0A\u4F20\uFF0C\u4E5F\u4E0D\u4F1A\u88AB\u4E91\u7AEF\u8986\u76D6",
+        sync_excluded_meta: "\u4E34\u65F6\u8868\u3001\u672A\u58F0\u660E\u8868\u3001\u58F0\u660E\u4E86\u7A7A\u6E05\u5355\u7684\u57DF\u3001\u7F3A updated_at \u7684\u884C\u7EA7\u8868\uFF1A\u4E0D\u7531\u672C\u673A\u4E0A\u4F20\uFF0C\u4E5F\u4E0D\u4F1A\u88AB\u4E91\u7AEF\u8986\u76D6",
         sync_excluded_kind_ephemeral: "\u4E34\u65F6",
         sync_excluded_kind_undeclared: "\u672A\u58F0\u660E",
-        sync_excluded_hint: "\u8FD9\u5F20\u8868\u7684\u6570\u636E\u6027\u8D28\u662F\u300C{kind}\u300D\uFF0C\u53EA\u5728\u672C\u673A\u4FDD\u5B58\uFF1B\u8981\u53C2\u4E0E\u540C\u6B65\u9700\u5728\u63D2\u4EF6\u58F0\u660E\u91CC\u5199\u6210 persistent\u3002",
+        sync_excluded_kind_empty_list: "\u7A7A\u6E05\u5355",
+        sync_excluded_kind_missing_updated_at: "\u7F3A updated_at",
+        sync_excluded_hint: "\u8FD9\u5F20\u8868\u4E0D\u53C2\u4E0E\u540C\u6B65\uFF1A{kind}\u3002\u8981\u53C2\u4E0E\u540C\u6B65\uFF0C\u4E34\u65F6\u8868\u6539\u6210 persistent\uFF1B\u7A7A\u6E05\u5355\u6539\u4E3A\u663E\u5F0F\u5217\u51FA\u8868\uFF1B\u884C\u7EA7\u8868\u8865 updated_at \u5217\u6216\u6539\u7528 whole \u7B56\u7565\u3002",
+        sync_fallback_notice: "\u8FD9\u4E9B\u57DF\u8FD8\u6CA1\u58F0\u660E sync.tables\uFF0C\u6B63\u6309\u8FC1\u79FB\u671F\u517C\u5BB9\u56DE\u9000\u4E3A\u540C\u6B65\u5168\u90E8\u6301\u4E45\u8868\uFF1A{domains}\u3002\u8BF7\u663E\u5F0F\u58F0\u660E\uFF08tables: [] \u8868\u793A\u672C\u57DF\u4E0D\u540C\u6B65\uFF09\u3002",
         // 逐表对账表：两列按「变更落在哪一侧」命名，颜色由样式按 ins/upd/del 区分。
         // 引擎的 local/remote 是统计口径侧：remote 是拉到本机的行，local 是要推进云端的行，
         // 所以「本机变更」取 remote、「云端变更」取 local，两侧的增删判定方向正好相反。
@@ -875,7 +878,7 @@ var require_locale2 = __commonJS({
         device_clock_offset: "\u65F6\u949F\u504F\u79FB",
         device_failed_tables: "\u5931\u8D25\u7684\u8868",
         device_jump_conflicts: "\u8DF3\u5230\u51B2\u7A81\u533A",
-        device_row_failures: "\u672A\u843D\u5E93\u7684\u884C",
+        device_row_failures: "\u672A\u540C\u6B65\u7684\u884C",
         device_copy: "\u590D\u5236",
         device_copied: "\u5DF2\u590D\u5236",
         device_copy_failed: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u6587\u672C",
@@ -1094,8 +1097,8 @@ var require_locale2 = __commonJS({
         sync_failed_tables: "\u5931\u8D25\u7684\u8868",
         sync_clock: "\u65F6\u949F\u504F\u79FB",
         sync_no_conflicts: "\u6CA1\u6709\u5F85\u5904\u7406\u7684\u51B2\u7A81",
-        sync_partial_rows: "\u672A\u843D\u5E93\u7684\u884C",
-        sync_partial_hint: "\u8868\u672C\u8EAB\u540C\u6B65\u6210\u529F\uFF0C\u4F46\u8FD9\u4E9B\u884C\u6CA1\u80FD\u843D\u8FDB\u672C\u673A\uFF1A\u4E0B\u9762\u6309\u8868\u4E0E\u884C id \u5217\u51FA\uFF0C\u6539\u5B8C\u5BF9\u5E94\u8868\u7ED3\u6784\u540E\u4E0B\u4E00\u8F6E\u4F1A\u91CD\u8BD5\u3002",
+        sync_partial_rows: "\u672A\u540C\u6B65\u7684\u884C",
+        sync_partial_hint: "\u8868\u672C\u8EAB\u540C\u6B65\u6210\u529F\uFF0C\u4F46\u8FD9\u4E9B\u884C\u6CA1\u540C\u6B65\u6210\u529F\uFF1A\u4E0B\u9762\u6309\u8868\u3001\u884C id \u4E0E\u65B9\u5411\u5217\u51FA\uFF08\u2192 \u4E91\u7AEF\uFF1D\u63A8\u9001\u88AB\u4E91\u7AEF\u62D2\u6536\uFF0C\u2192 \u672C\u673A\uFF1D\u62C9\u53D6\u540E\u843D\u5E93\u5931\u8D25\uFF09\uFF0C\u6539\u5B8C\u5BF9\u5E94\u8868\u7ED3\u6784\u540E\u4E0B\u4E00\u8F6E\u4F1A\u91CD\u8BD5\u3002",
         sync_conflict_hint: "\u51B2\u7A81\u7559\u6863\u53EA\u4FDD\u7559\u6700\u8FD1\u4E00\u6B21\u540C\u6B65\u7684\u5224\u5B9A\uFF1A\u540C\u6B65\u524D\u88AB\u5224\u8FC7\u7684\u65E7\u8BB0\u5F55\u4F1A\u968F\u672C\u8F6E\u5237\u65B0\u6E05\u6389\u3002\u5C55\u5F00\u53EF\u9010\u5B57\u6BB5\u5BF9\u7167\uFF0C\u4E5F\u53EF\u4EE5\u6539\u56DE\u672C\u5730",
         conflict_auto_resolved: "\u5DF2\u81EA\u52A8\u6309\u4E91\u7AEF\u5904\u7F6E",
         conflict_pending: "\u5F85\u5904\u7F6E",
@@ -1141,7 +1144,7 @@ var require_locale2 = __commonJS({
         cloud_sync_failed: "\u540C\u6B65\u5F02\u5E38",
         cloud_sync_failed_hint: "\u4E91\u7AEF\u53EF\u8FDE\u63A5\uFF0C\u4F46\u4E0A\u6B21\u540C\u6B65\u672A\u5B8C\u5168\u6210\u529F",
         cloud_sync_partial: "\u90E8\u5206\u884C\u672A\u540C\u6B65",
-        cloud_sync_partial_hint: "\u8868\u90FD\u540C\u6B65\u6210\u529F\u4E86\uFF0C\u4F46\u6709 {n} \u884C\u6CA1\u843D\u8FDB\u672C\u673A\uFF1B\u70B9\u5F00\u540C\u6B65\u9762\u677F\u770B\u662F\u54EA\u51E0\u5F20\u8868\u7684\u54EA\u51E0\u884C",
+        cloud_sync_partial_hint: "\u8868\u90FD\u540C\u6B65\u6210\u529F\u4E86\uFF0C\u4F46\u6709 {n} \u884C\u6CA1\u540C\u6B65\u6210\u529F\uFF1B\u70B9\u5F00\u540C\u6B65\u9762\u677F\u770B\u662F\u54EA\u51E0\u5F20\u8868\u3001\u662F\u63A8\u9001\u8FD8\u662F\u62C9\u53D6\u65B9\u5411",
         cloud_open: "\u6253\u5F00\u8D26\u53F7\u4E0E\u540C\u6B65",
         cloud_settings: "\u4E91\u7AEF\u7C7B\u578B",
         cloud_open_config: "\u524D\u5F80\u914D\u7F6E",
@@ -1392,10 +1395,13 @@ var require_locale2 = __commonJS({
         sync_other_tables: "{n} other table(s) unchanged this pass",
         sync_quiet_meta: "Checked; no new rows, no conflicts",
         sync_excluded_tables: "Tables not synced \xB7 {n}",
-        sync_excluded_meta: "Ephemeral and undeclared tables: never uploaded, never overwritten from the cloud",
+        sync_excluded_meta: "Ephemeral and undeclared tables, domains with an empty sync list, and row tables without updated_at: never uploaded, never overwritten from the cloud",
         sync_excluded_kind_ephemeral: "Ephemeral",
         sync_excluded_kind_undeclared: "Undeclared",
-        sync_excluded_hint: 'Persistence is "{kind}": this table stays on this device. Declare it persistent to include it in sync.',
+        sync_excluded_kind_empty_list: "Empty list",
+        sync_excluded_kind_missing_updated_at: "No updated_at",
+        sync_excluded_hint: "This table is skipped: {kind}. To include it, mark it persistent, list tables explicitly instead of an empty list, or add an updated_at column / switch to the whole strategy.",
+        sync_fallback_notice: "These domains do not declare sync.tables yet and still fall back to syncing every persistent table: {domains}. Declare them explicitly (tables: [] means this domain does not sync).",
         // 两列按变更落点命名；引擎的 remote 是拉到本机的行，local 是要推进云端的行。
         sync_col_table: "Table",
         sync_col_device: "Device changes",
@@ -1443,7 +1449,7 @@ var require_locale2 = __commonJS({
         device_clock_offset: "Clock offset",
         device_failed_tables: "Failed tables",
         device_jump_conflicts: "Jump to conflicts",
-        device_row_failures: "Rows not landed",
+        device_row_failures: "Rows not synced",
         device_copy: "Copy",
         device_copied: "Copied",
         device_copy_failed: "Copy failed; select the text manually",
@@ -1661,8 +1667,8 @@ var require_locale2 = __commonJS({
         sync_failed_tables: "Failed tables",
         sync_clock: "Clock offset",
         sync_no_conflicts: "No pending conflicts",
-        sync_partial_rows: "Rows not landed",
-        sync_partial_hint: "The table synced, but these rows never landed locally; listed by table and row id, retried next round once the table structure is fixed.",
+        sync_partial_rows: "Rows not synced",
+        sync_partial_hint: "The table synced, but these rows did not; listed by table, row id and direction (\u2192 Cloud = push rejected, \u2192 Device = pull failed to land), retried next round once the cause is fixed.",
         sync_conflict_hint: "The archive only keeps the latest sync pass: records judged in earlier passes are cleared when a new pass refreshes it. Expand to compare field by field, or restore local",
         conflict_auto_resolved: "auto-resolved to cloud",
         conflict_pending: "pending",
@@ -1708,7 +1714,7 @@ var require_locale2 = __commonJS({
         cloud_sync_failed: "Sync issue",
         cloud_sync_failed_hint: "Cloud is reachable but the last sync did not fully succeed",
         cloud_sync_partial: "Some rows not synced",
-        cloud_sync_partial_hint: "Every table synced, but {n} row(s) did not land locally; open the sync panel to see which tables and rows",
+        cloud_sync_partial_hint: "Every table synced, but {n} row(s) did not sync; open the sync panel to see which tables and which direction",
         cloud_open: "Open Account & Sync",
         cloud_settings: "Cloud type",
         cloud_open_config: "Open settings",
@@ -3624,7 +3630,8 @@ var require_styles3 = __commonJS({
       ".wb-sync-excluded-item:hover{opacity:1;background:color-mix(in oklab,currentColor 5%,transparent)}",
       ".wb-sync-excluded-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
       ".wb-sync-excluded-badge{font-size:10px;line-height:1.6;padding:0 6px;border-radius:999px;border:1px solid var(--wb-border);color:var(--wb-muted);background:color-mix(in oklab,currentColor 6%,transparent);white-space:nowrap}",
-      ".wb-sync-excluded-item.is-undeclared .wb-sync-excluded-badge{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 34%,transparent)}",
+      ".wb-sync-excluded-item.is-undeclared .wb-sync-excluded-badge,.wb-sync-excluded-item.is-warn .wb-sync-excluded-badge{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 34%,transparent)}",
+      ".wb-sync-fallback{margin:6px 0 2px;}",
       "@media (max-width:760px){.wb-sync-metrics{grid-template-columns:1fr}}",
       // 当前设备卡：标签-值网格，值可能很长（路径/地址），窄屏退化成单列。
       ".wb-device-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}",
@@ -15121,6 +15128,7 @@ var require_sync_panel = __commonJS({
         var pg = ss && ss.progress ? ss.progress : null;
         var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
         var excluded = ss && Array.isArray(ss.excluded) ? ss.excluded : [];
+        var fallbackDomains = ss && Array.isArray(ss.fallback_domains) ? ss.fallback_domains : [];
         var rows = mergeSyncRows(pg, conflicts);
         var openState = react2.useState({});
         var openRows = openState[0];
@@ -15236,6 +15244,7 @@ var require_sync_panel = __commonJS({
               ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
             }) })
           ] }) : null,
+          fallbackDomains.length ? jsx2.jsx("div", { className: "wb-hint wb-sync-fallback", children: fill(t("sync_fallback_notice"), { domains: fallbackDomains.join(", ") }) }) : null,
           conflicted.length ? jsx2.jsxs("div", { className: "wb-sync-conflict-note", children: [
             jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
             jsx2.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
@@ -15276,9 +15285,10 @@ var require_sync_panel = __commonJS({
             title: fill(t("sync_excluded_tables"), { n: excluded.length }),
             meta: t("sync_excluded_meta"),
             children: jsx2.jsx("div", { className: "wb-sync-excluded", children: excluded.map(function(item) {
-              var kind = item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
+              var kind = item.reason === "empty_list" ? t("sync_excluded_kind_empty_list") : item.reason === "missing_updated_at" ? t("sync_excluded_kind_missing_updated_at") : item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
+              var warn = item.reason === "missing_updated_at" || item.reason === "empty_list" || item.persistence === "undeclared";
               return jsx2.jsxs("div", {
-                className: "wb-sync-excluded-item" + (item.persistence === "undeclared" ? " is-undeclared" : ""),
+                className: "wb-sync-excluded-item" + (warn ? " is-warn" : ""),
                 title: fill(t("sync_excluded_hint"), { kind }),
                 children: [
                   jsx2.jsx("span", { className: "wb-sync-excluded-name", children: item.name }),

@@ -673,7 +673,7 @@ export interface DomainDef {
    * 运行记录保留。
    */
   automations?: BuiltinAutomationDecl[];
-  /** 同步声明：每张表只写策略 id（缺省 row；whole 必须实现 reconcile），旧 mode 兼容一版 */
+  /** 同步声明：tables 为 [] 表示本域不同步（不回退）；表只写策略 id（缺省 row，whole 需 reconcile）；省略 sync 回退同步全部持久表，已 deprecated */
   sync?: DomainSyncDef;
   /** UI 视图贡献点：客户端模块注册同名 view 后出现在工作台首页 */
   views?: DomainViewDecl[];

@@ -564,7 +564,8 @@ var CSS = [
   ".wb-sync-excluded-item:hover{opacity:1;background:color-mix(in oklab,currentColor 5%,transparent)}",
   ".wb-sync-excluded-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
   ".wb-sync-excluded-badge{font-size:10px;line-height:1.6;padding:0 6px;border-radius:999px;border:1px solid var(--wb-border);color:var(--wb-muted);background:color-mix(in oklab,currentColor 6%,transparent);white-space:nowrap}",
-  ".wb-sync-excluded-item.is-undeclared .wb-sync-excluded-badge{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 34%,transparent)}",
+  ".wb-sync-excluded-item.is-undeclared .wb-sync-excluded-badge,.wb-sync-excluded-item.is-warn .wb-sync-excluded-badge{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 34%,transparent)}",
+  ".wb-sync-fallback{margin:6px 0 2px;}",
   "@media (max-width:760px){.wb-sync-metrics{grid-template-columns:1fr}}",
   // 当前设备卡：标签-值网格，值可能很长（路径/地址），窄屏退化成单列。
   ".wb-device-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}",

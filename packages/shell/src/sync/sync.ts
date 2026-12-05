@@ -8,7 +8,10 @@ import type { DatabaseSync } from "node:sqlite";
 import type { DomainSyncTable, SyncRow } from "@wb/sdk";
 import { getSyncStateText, monoNow, pruneStaleConflicts, recordDeadLetter, setSyncStateText, tableExists } from "@wb/core";
 import { addDelta, emptyDelta } from "./sync-delta.js";
-import { resolveSyncStrategy, strategyIdOf } from "./sync-strategies.js";
+import { resolveSyncStrategy, strategyIdOf, syncStrategyKindOf } from "./sync-strategies.js";
+import { warnFallbackOnce, warnSkipOnce } from "./sync-skip.js";
+import type { SyncSkippedTable } from "./sync-skip.js";
+export type { SyncSkippedTable, SyncSkipReason } from "./sync-skip.js";
 import type { SyncProgress, SyncReport, SyncRowFailure } from "./sync-progress.js";
 export type { SyncDelta } from "./sync-delta.js";
 export type { SyncProgress, SyncReport, SyncRowFailure, SyncTableProgress } from "./sync-progress.js";
@@ -58,7 +61,6 @@ const MAX_ROW_FAILURES = 50;
 /** /sync/status 每次最多带多少条行级失败明细（顶栏高频轮询，只给最近几条）。 */
 const STATUS_ROW_FAILURES = 20;
 
-
 /**
  * 宿主 v3 同步引擎：每张表把「本机当前行」与「云端当前摘要」按 updated_at 对一遍，
  * 谁新谁赢，双向补齐差异。没有变更日志、没有表版本、没有游标，因此云端被清空、
@@ -97,6 +99,8 @@ export class SyncEngine {
     this.deviceId = opts.deviceId;
     this.epoch = opts.epoch;
     this.onEvent = opts.onEvent;
+    // 启动即把「哪些域还在回退」写进日志：数据页会标出来源，日志里也要能查到。
+    for (const domainId of this.fallbackDomains()) warnFallbackOnce(domainId);
   }
 
   isRunning(): boolean {
@@ -115,6 +119,11 @@ export class SyncEngine {
    * 同步清单 = 声明为 persistent 的表。临时表与「未声明」表一律不进清单，
    * 这是唯一的闸门：即使域的 sync.tables 里写了它，也在这里被挡掉。
    *
+   * 三种「不参与」必须分开，不能再混成一种：
+   *   - `sync.tables: []`：本域明确不参与云同步，不再回退成「全部持久表」；
+   *   - 没写 `sync`：迁移期兼容，仍回退为全部持久表，但只告警一次并标出来源；
+   *   - 行级表缺 `updated_at`：推送注定被云端拒收，建清单时就不放进来。
+   *
    * 每张表在这里就把策略解析成对象：未注册的策略 id、整体策略缺 reconcile 都在建清单
    * 时直接报错（错误带表名），不会等到跑到那张表才发现，也绝不静默降级成行级。
    * 清单顺序 = 域与表声明的书写顺序，run() 严格按它执行。
@@ -126,34 +135,79 @@ export class SyncEngine {
       const strategy = resolveSyncStrategy(strategyIdOf(table), table.name);
       const binding: SyncTableBinding = { domainId, table, strategy };
       strategy.requires?.(binding);
+      // 行级策略按整行原样推送，envelope 的 updated_at 就是行里的更新时刻；
+      // 表里没有这一列时云端会回「payload.updated_at 必须等于 updated_at」并无限重试，
+      // 所以必须在建清单时就拦下，而不是每轮推一遍、每轮留一条死信。
+      if (strategy.kind === "rows" && !this.hasUpdatedAt(table.name)) {
+        warnSkipOnce(domainId, table.name, "missing_updated_at");
+        return;
+      }
       out.set(table.name, binding);
     };
     for (const domain of this.domains) {
       const persistent = persistentTableNames(domain.tables);
       const declared = domain.sync?.tables;
-      if (declared && declared.length) {
+      // 显式声明（含空数组）就是完整答案：空数组表示本域不同步，不再回退。
+      if (Array.isArray(declared)) {
         for (const table of declared) {
           if (!persistent.has(table.name)) continue;
           bind(domain.id, table);
         }
         continue;
       }
-      for (const name of persistent) {
-        // 没写 sync.tables 的域：按缺省策略（row）补一条声明。
-        bind(domain.id, { name });
-      }
+      // 没写 sync.tables 的域：迁移期兼容，仍按缺省策略（row）同步全部持久表，但只告警一次。
+      if (persistent.size) warnFallbackOnce(domain.id);
+      for (const name of persistent) bind(domain.id, { name });
     }
     return out;
   }
 
-
-  /** 声明了但不会参与同步的表（临时/未声明），同步页用它解释「为什么没同步」。 */
-  skippedTables(): Array<{ domainId: string; name: string; persistence: string }> {
-    const out: Array<{ domainId: string; name: string; persistence: string }> = [];
+  /** 该域是否在「没写 sync」的回退兼容路径上（数据页据此标出来源）。 */
+  fallbackDomains(): string[] {
+    const out: string[] = [];
     for (const domain of this.domains) {
+      if (Array.isArray(domain.sync?.tables)) continue;
+      if (persistentTableNames(domain.tables).size) out.push(domain.id);
+    }
+    return out;
+  }
+
+  /** 表里是否真有 updated_at 列：用 PRAGMA 实测，不信声明（避免误伤已带该列的表）。 */
+  private hasUpdatedAt(table: string): boolean {
+    // 表还没建（插件未初始化）：留给执行阶段报「表不存在」，不在建清单时误判。
+    if (!this.tableExists(table)) return true;
+    const cols = this.db.prepare("PRAGMA table_info(" + table + ")").all() as Array<{ name: string }>;
+    return cols.some((col) => col.name === "updated_at");
+  }
+
+  /**
+   * 声明了但不会参与同步的表，附带原因：临时、未声明、空清单、缺 updated_at。
+   * 只读声明与表结构，不解析策略对象，因此 /sync/status 轮询时不会因配置写错而报错。
+   */
+  skippedTables(): SyncSkippedTable[] {
+    const out: SyncSkippedTable[] = [];
+    for (const domain of this.domains) {
+      const persistent = persistentTableNames(domain.tables);
       for (const [name, persistence] of declaredPersistence(domain.tables)) {
         if (persistence === "persistent") continue;
-        out.push({ domainId: domain.id, name, persistence });
+        out.push({ domainId: domain.id, name, persistence, reason: persistence });
+      }
+      const declared = domain.sync?.tables;
+      if (Array.isArray(declared) && !declared.length) {
+        // 空清单：域内所有持久表都不参与，逐张列出来比只写一句「本域不同步」更好查。
+        for (const name of persistent) {
+          out.push({ domainId: domain.id, name, persistence: "persistent", reason: "empty_list" });
+        }
+        continue;
+      }
+      const candidates: DomainSyncTable[] = Array.isArray(declared)
+        ? declared.filter((table) => persistent.has(table.name))
+        : [...persistent].map((name) => ({ name }) as DomainSyncTable);
+      for (const table of candidates) {
+        // 这里用不抛错的 kind 查询：状态页不能因为策略写错就整个 500。
+        if (syncStrategyKindOf(strategyIdOf(table)) !== "rows") continue;
+        if (this.hasUpdatedAt(table.name)) continue;
+        out.push({ domainId: domain.id, name: table.name, persistence: "persistent", reason: "missing_updated_at" });
       }
     }
     return out;
@@ -308,6 +362,8 @@ export class SyncEngine {
       last_sync_ok: getSyncStateText(this.db, "last_sync_ok") === "1",
       last_sync_error: getSyncStateText(this.db, "last_sync_error"),
       failed_tables: failed,
+      // 没写 sync.tables、仍在按迁移期兼容回退的域：数据页据此标出「回退来源」。
+      fallback_domains: this.fallbackDomains(),
       // 行级部分失败：ok 仍可能是 true，界面必须看这个字段才知道「有行没进来」。
       row_failures: rowFailures,
       row_failures_total: Number(getSyncStateText(this.db, "row_failures_total")) || 0,

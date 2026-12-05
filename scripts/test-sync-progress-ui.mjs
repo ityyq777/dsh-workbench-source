@@ -126,14 +126,29 @@ const en = load("en");
   const styles = readFileSync(resolve(ROOT, "packages/shell/client/styles.cjs"), "utf8");
   assert.match(styles, /\.wb-sync-excluded-badge/, "需要徽标样式");
   assert.match(styles, /var\(--wb-warn\)/, "未声明态用 warn 主题色");
+  // 跳过原因有三种新增写法（空清单、缺 updated_at、回退来源），都要有文案与渲染分支。
+  assert.match(panelSrc, /sync_fallback_notice/, "未声明 sync 的回退来源要在面板上标出");
+  assert.match(panelSrc, /item\.reason === "empty_list"/, "空清单原因要走独立徽标");
+  assert.match(panelSrc, /item\.reason === "missing_updated_at"/, "缺列原因要走独立徽标");
   for (const [lang, pack] of [["zh", zh.locale.zh], ["en", zh.locale.en]]) {
     for (const key of ["sync_excluded_tables", "sync_excluded_meta", "sync_excluded_kind_ephemeral",
-      "sync_excluded_kind_undeclared", "sync_excluded_hint"]) {
+      "sync_excluded_kind_undeclared", "sync_excluded_kind_empty_list", "sync_excluded_kind_missing_updated_at",
+      "sync_excluded_hint", "sync_fallback_notice"]) {
       assert.ok(pack[key], lang + " 缺少文案 " + key);
     }
   }
   assert.match(zh.locale.zh.sync_excluded_kind_ephemeral, /临时/, "中文应显示「临时」");
   assert.match(zh.locale.zh.sync_excluded_kind_undeclared, /未声明/, "中文应显示「未声明」");
+  assert.match(zh.locale.zh.sync_excluded_kind_empty_list, /空清单/, "中文应显示「空清单」");
+  assert.match(zh.locale.zh.sync_excluded_kind_missing_updated_at, /updated_at/, "缺列徽标应直说列名");
+}
+
+// 7.1) 「未落库的行」文案方向：push 被云端拒收与 pull 落库失败都要说清，不能只写「没落进本机」
+{
+  assert.match(zh.locale.zh.sync_partial_hint, /推送|云端/, "中文失败提示要说明推送方向");
+  assert.match(zh.locale.zh.sync_partial_hint, /拉取|本机/, "中文失败提示要说明拉取方向");
+  assert.match(zh.locale.en.sync_partial_hint, /push|Cloud/, "英文失败提示要说明推送方向");
+  assert.doesNotMatch(zh.locale.zh.sync_partial_hint, /没能落进本机：/, "不能再把双向失败都写成「没落进本机」");
 }
 
 console.log("SYNC PROGRESS UI TEST PASS：逐表增改删、失败表「—」、树表口径、汇总求和、不参与同步的表、中英文案、构建接线");

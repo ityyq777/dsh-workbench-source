@@ -252,6 +252,8 @@ module.exports = function createSyncPanel(react, jsx) {
     var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
     // 声明为临时/未声明的表：同步引擎根本不会碰它们，这里只把「为什么没同步」讲清楚。
     var excluded = ss && Array.isArray(ss.excluded) ? ss.excluded : [];
+    // 没写 sync.tables 的域仍在按迁移期兼容回退：标出来源，别让「看起来在同步」掩盖声明缺失。
+    var fallbackDomains = ss && Array.isArray(ss.fallback_domains) ? ss.fallback_domains : [];
     var rows = mergeSyncRows(pg, conflicts);
     var openState = react.useState({}); var openRows = openState[0]; var setOpenRows = openState[1];
     var failed = rows.filter(function (row) { return row.failed; });
@@ -374,6 +376,9 @@ module.exports = function createSyncPanel(react, jsx) {
           ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
         }) }),
       ] }) : null,
+      fallbackDomains.length
+        ? jsx.jsx("div", { className: "wb-hint wb-sync-fallback", children: fill(t("sync_fallback_notice"), { domains: fallbackDomains.join(", ") }) })
+        : null,
       conflicted.length ? jsx.jsxs("div", { className: "wb-sync-conflict-note", children: [
         jsx.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
         jsx.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
@@ -421,9 +426,17 @@ module.exports = function createSyncPanel(react, jsx) {
             title: fill(t("sync_excluded_tables"), { n: excluded.length }),
             meta: t("sync_excluded_meta"),
             children: jsx.jsx("div", { className: "wb-sync-excluded", children: excluded.map(function (item) {
-              var kind = item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
+              // 原因优先：空清单与缺列都要说清「是声明没写对，还是表结构不匹配」。
+              var kind = item.reason === "empty_list"
+                ? t("sync_excluded_kind_empty_list")
+                : item.reason === "missing_updated_at"
+                  ? t("sync_excluded_kind_missing_updated_at")
+                  : item.persistence === "ephemeral"
+                    ? t("sync_excluded_kind_ephemeral")
+                    : t("sync_excluded_kind_undeclared");
+              var warn = item.reason === "missing_updated_at" || item.reason === "empty_list" || item.persistence === "undeclared";
               return jsx.jsxs("div", {
-                className: "wb-sync-excluded-item" + (item.persistence === "undeclared" ? " is-undeclared" : ""),
+                className: "wb-sync-excluded-item" + (warn ? " is-warn" : ""),
                 title: fill(t("sync_excluded_hint"), { kind: kind }),
                 children: [
                   jsx.jsx("span", { className: "wb-sync-excluded-name", children: item.name }),

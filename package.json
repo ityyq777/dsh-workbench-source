@@ -79,6 +79,7 @@
     "test:sync-progress-ui": "node scripts/test-sync-progress-ui.mjs",
     "test:sync-compare": "node scripts/test-sync-compare.mjs",
     "test:sync-strategies": "node scripts/test-sync-strategies.mjs",
+    "test:sync-empty-list": "node scripts/test-sync-empty-list.mjs",
     "test:sync-row-failure": "node scripts/test-sync-row-failure.mjs",
     "test:task-workspace-link-sync": "node scripts/test-task-workspace-link-sync.mjs",
     "test:host-pages": "node scripts/test-host-pages.mjs",
