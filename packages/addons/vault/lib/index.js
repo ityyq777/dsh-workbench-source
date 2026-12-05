@@ -105,32 +105,28 @@ export function createDomain(host) {
     },
     sync: {
       tables: [
-        { name: "vault_header", mode: "row", uniqueKeys: [["id"]], uniquePolicy: "lww" },
-        { name: "vault_secret", mode: "row", uniqueKeys: [["id"], ["name"]], uniquePolicy: "lww-tombstone" },
-        { name: "vault_group", mode: "row", uniqueKeys: [["id"], ["name"]], uniquePolicy: "lww-tombstone" },
+        { name: "vault_header", uniqueKeys: [["id"]], uniquePolicy: "lww" },
+        { name: "vault_secret", uniqueKeys: [["id"], ["name"]], uniquePolicy: "lww-tombstone" },
+        { name: "vault_group", uniqueKeys: [["id"], ["name"]], uniquePolicy: "lww-tombstone" },
         {
           name: "vault_binding",
-          mode: "row",
           uniqueKeys: [["id"], ["subject_type", "subject_id", "group_id"]],
           uniquePolicy: "lww-tombstone",
         },
-        { name: "vault_subject_type", mode: "row", uniqueKeys: [["id"], ["type"]], uniquePolicy: "lww-tombstone" },
-        { name: "vault_set", mode: "row", uniqueKeys: [["id"], ["name"]], uniquePolicy: "lww-tombstone" },
+        { name: "vault_subject_type", uniqueKeys: [["id"], ["type"]], uniquePolicy: "lww-tombstone" },
+        { name: "vault_set", uniqueKeys: [["id"], ["name"]], uniquePolicy: "lww-tombstone" },
         {
           name: "vault_secret_kind",
-          mode: "row",
           uniqueKeys: [["id"], ["secret_id", "kind"]],
           uniquePolicy: "lww-tombstone",
         },
         {
           name: "vault_group_set",
-          mode: "row",
           uniqueKeys: [["id"], ["group_id", "set_id"]],
           uniquePolicy: "lww-tombstone",
         },
         {
           name: "vault_set_secret",
-          mode: "row",
           uniqueKeys: [["id"], ["set_id", "secret_id"]],
           uniquePolicy: "lww-tombstone",
         },

@@ -4,10 +4,9 @@
  */
 export const tagSync = {
   tables: [
-    { name: "tag", mode: "row" },
+    { name: "tag" },
     {
       name: "tag_mapping",
-      mode: "row",
       uniqueKeys: [["tag_id", "item_id", "item_type"]],
       uniquePolicy: "lww-tombstone",
     },

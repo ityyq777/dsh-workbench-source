@@ -24,7 +24,7 @@ export function resolveConflict(db: DatabaseSync, id: number, action: "keep_loca
     if (!shadow) return false;
     if (action === "dismiss") { db.prepare("DELETE FROM conflict_shadow WHERE id=?").run(id); return true; }
     const name = String(shadow.table_name);
-    const table = domains.flatMap(d => d.sync?.tables ?? []).find(t => t.name === name) ?? {name,mode:"row" as const};
+    const table = domains.flatMap(d => d.sync?.tables ?? []).find(t => t.name === name) ?? { name };
     const row = parseObject(action === "keep_server" ? shadow.server_payload : shadow.local_payload) as SyncRow | null;
     if (!row) return false;
     if (row.id !== shadow.row_id) throw new Error("SYNC_ROW_ID_MISMATCH");

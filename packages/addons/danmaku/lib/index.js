@@ -132,7 +132,7 @@ export function apply(ctx) {
         // 弹幕库跟着云同步与备份走（表里已有 updated_at/deleted_at，可直接走行级 LWW）。
         tables: [{ name: TABLES[0], persistence: "persistent", backupKey: TABLES[0] }],
         // 只同步/备份弹幕库本体；播放节奏与桌面层开关属于本机配置，留在配置中心。
-        sync: { tables: [{ name: TABLES[0], mode: "row" }] },
+        sync: { tables: [{ name: TABLES[0] }] },
         exportData: () => exportDanmakuData(host.db),
         importData: (payload, _ctx, options) => importDanmakuData(host.db, payload, options && options.policy),
         config: configDecl(),

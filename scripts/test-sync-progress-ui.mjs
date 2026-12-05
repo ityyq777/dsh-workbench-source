@@ -29,25 +29,25 @@ const en = load("en");
 // 1) 成功表：三连数字按「增/改/删」顺序，title 用中文说清每一项
 {
   const cell = zh.mod.deltaCell({ jsx: (type, props) => ({ type, props }) }, zh.t,
-    { inserted: 2, updated: 1, deleted: 3 }, "row");
+    { inserted: 2, updated: 1, deleted: 3 }, "rows");
   assert.equal(cell.props.children, "2/1/3", "应按增/改/删顺序显示数字");
   assert.equal(cell.props.className, "wb-sync-delta");
   assert.match(cell.props.title, /新增 2 · 修改 1 · 删除 3/, "title 应写清三项，实际 " + cell.props.title);
-  assert.doesNotMatch(cell.props.title, /整表同步/, "逐行表不应带整表口径说明");
+  assert.doesNotMatch(cell.props.title, /整体策略/, "行级表不应带整体口径说明");
 }
 
 // 2) 失败表：没有统计就显示「—」，不能显示成 0/0/0
 {
-  const cell = zh.mod.deltaCell({ jsx: (type, props) => ({ type, props }) }, zh.t, undefined, "row");
+  const cell = zh.mod.deltaCell({ jsx: (type, props) => ({ type, props }) }, zh.t, undefined, "rows");
   assert.equal(cell.props.children, "—", "失败表应显示「—」");
   assert.equal(cell.props.title, "", "没有统计时不应编造 title");
 }
 
-// 3) 树表：同一组数字是差异行数，title 必须说明口径
+// 3) 整体策略表：同一组数字是差异行数，title 必须说明口径
 {
   const cell = zh.mod.deltaCell({ jsx: (type, props) => ({ type, props }) }, zh.t,
-    { inserted: 1, updated: 0, deleted: 0 }, "tree");
-  assert.match(cell.props.title, /整表同步/, "树表应说明统计口径，实际 " + cell.props.title);
+    { inserted: 1, updated: 0, deleted: 0 }, "whole");
+  assert.match(cell.props.title, /整体策略/, "整体策略表应说明统计口径，实际 " + cell.props.title);
 }
 
 // 4) 汇总：引擎给的合计优先；老进度没有合计时按成功表求和，失败表不计入
@@ -96,8 +96,13 @@ const en = load("en");
   assert.ok(!/↓/.test(panelSrc), "逐表行不应再用下箭头表示云端侧变更");
   // 列名按「变更落在哪一侧」：本机变更取引擎 remote（拉到本机），云端变更取 local（推进云端），
   // 两侧方向相反，写反了会把「云端新增」显示成本机新增。
-  assert.match(panelSrc, /entry\.remote : null, entry \? entry\.mode : null, "device"/, "本机变更列应读 remote 并标 device 口径");
-  assert.match(panelSrc, /entry\.local : null, entry \? entry\.mode : null, "cloud"/, "云端变更列应读 local 并标 cloud 口径");
+  assert.match(panelSrc, /entry\.remote : null, entryKind\(entry\), "device"/, "本机变更列应读 remote 并标 device 口径");
+  assert.match(panelSrc, /entry\.local : null, entryKind\(entry\), "cloud"/, "云端变更列应读 local 并标 cloud 口径");
+  // 进度按策略表达：整体口径由策略 kind 决定，状态前缀直接显示注册表给的 label。
+  assert.match(panelSrc, /entry\.kind === "whole"/, "整体口径应由策略 kind 判定，不再比对 mode");
+  assert.match(panelSrc, /strategyLabel\(t, entry\)/, "状态前缀应显示策略 label");
+  // 旧 mode 只在兼容函数里出现一次（老进度快照兜底），状态渲染不再按它分支。
+  assert.equal((panelSrc.match(/entry\.mode/g) ?? []).length, 1, "旧 mode 只允许出现在兼容兜底处");
   for (const pack of [zh.locale.zh, zh.locale.en]) {
     for (const key of ["sync_col_device", "sync_col_cloud", "sync_col_device_hint", "sync_col_cloud_hint",
       "sync_device_ins_hint", "sync_device_upd_hint", "sync_device_del_hint",

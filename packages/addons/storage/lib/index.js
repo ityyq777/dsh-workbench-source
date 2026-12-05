@@ -15,7 +15,7 @@ import { bindHostConfig, configDecl } from "./infra/config.js";
 import { exportStorageData, importStorageData } from "./infra/backup.js";
 export const inject = ["workbench"];
 // 配置方案归宿主配置中心（host_config_scheme），本域只同步物品行。
-export const storageSync = { tables: [{ name: "storage", mode: "row" }] };
+export const storageSync = { tables: [{ name: "storage" }] };
 /**
  * 只读「Action」页的数据源完全由插件自己维护：注册时记录 action 定义，
  * 再由本插件注册的 <域>.actionSchema 返回，不经过宿主 schema 接口。

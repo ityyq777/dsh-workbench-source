@@ -25,6 +25,7 @@ import type {
 } from "@wb/sdk";
 import {
   SyncClock,
+  syncModeOf,
 } from "./sync/sync.js";
 import { AuditLog } from "./infra/audit.js";
 import {
@@ -199,8 +200,9 @@ export function apply(ctx: any): void {
       slotHosts: rec.def.slotHosts ?? [],
       sync: {
         // 回退口径同样只认持久表：临时表/未声明表不在这里冒充成待同步表。
+        // mode 是从策略 kind 派生的兼容值（whole→tree，其余→row），声明侧以 strategy 为准。
         tables:
-          rec.def.sync?.tables?.map((t) => ({ name: t.name, mode: t.mode })) ??
+          rec.def.sync?.tables?.map((t) => ({ name: t.name, mode: syncModeOf(t) })) ??
           [...persistentTableNames(rec.def.tables)].map((name) => ({ name, mode: "row" as const })),
       },
       backup: {

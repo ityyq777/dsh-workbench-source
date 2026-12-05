@@ -183,12 +183,12 @@ function normalizeWorkspaceLink({ row }) {
 
 export const taskSync = {
   tables: [
-    { name: "task", mode: "row", normalizeIncoming: normalizeTimelineTask, afterApply: afterTimelineTask },
-    { name: "task_timeline", mode: "row", afterApply: afterTimelineEntity },
-    { name: "task_timeline_link", mode: "row", normalizeIncoming: normalizeTimelineLink, afterApply: afterTimelineLink },
-    { name: "task_workspace", mode: "row" },
-    { name: "task_workspace_link", mode: "row", normalizeIncoming: normalizeWorkspaceLink },
-    { name: "task_node", mode: "tree", reconcile: reconcileTaskTree },
+    { name: "task", normalizeIncoming: normalizeTimelineTask, afterApply: afterTimelineTask },
+    { name: "task_timeline", afterApply: afterTimelineEntity },
+    { name: "task_timeline_link", normalizeIncoming: normalizeTimelineLink, afterApply: afterTimelineLink },
+    { name: "task_workspace" },
+    { name: "task_workspace_link", normalizeIncoming: normalizeWorkspaceLink },
+    { name: "task_node", strategy: "whole", reconcile: reconcileTaskTree },
     // 配置方案已交给宿主统一配置中心（host_config_scheme），由宿主自己决定同步策略，本域不再声明。
   ],
 };

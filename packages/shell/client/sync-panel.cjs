@@ -24,15 +24,34 @@ function deltaSum(delta) {
 }
 
 /**
- * 增/改/删三连：失败的表没有统计，显示「—」而不是 0，免得把「没数」读成「没有变化」。
- * 树表整表上传，同一组数字是「相对同步前的差异行数」，用 title 说明口径。
+ * 策略粗分类：整体策略（whole）的统计口径与行级不同，界面只需要知道这一个区别；
+ * 老进度快照只带 mode，按 tree 兼容。
  */
-function deltaCell(jsx, t, delta, mode) {
+function entryKind(entry) {
+  if (!entry) return null;
+  if (entry.kind) return entry.kind === "whole" ? "whole" : "rows";
+  return entry.mode === "tree" ? "whole" : "rows";
+}
+
+/** 状态前缀用的策略显示名：注册表给的 label 优先，老进度按 kind/mode 兜底。 */
+function strategyLabel(t, entry) {
+  if (!entry) return "";
+  if (entry.label) return String(entry.label);
+  if (entryKind(entry) === "whole") return t("sync_mode_tree");
+  if (entry.strategy && entry.strategy !== "row") return String(entry.strategy);
+  return t("sync_mode_row");
+}
+
+/**
+ * 增/改/删三连：失败的表没有统计，显示「—」而不是 0，免得把「没数」读成「没有变化」。
+ * 整体策略整表上传，同一组数字是「相对同步前的差异行数」，用 title 说明口径。
+ */
+function deltaCell(jsx, t, delta, kind) {
   var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "—";
   var title = delta
     ? t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted
     : "";
-  if (delta && mode === "tree") title = t("sync_tree_delta") + (title ? "\n" + title : "");
+  if (delta && kind === "whole") title = t("sync_tree_delta") + (title ? "\n" + title : "");
   return jsx.jsx("span", { className: "wb-sync-delta", title: title, children: text });
 }
 
@@ -52,10 +71,10 @@ function numChip(jsx, t, kind, value, side) {
   });
 }
 
-function deltaChips(jsx, t, delta, mode, side) {
+function deltaChips(jsx, t, delta, kind, side) {
   if (!delta) return jsx.jsx("span", { className: "wb-sync-nums empty", children: "—" });
   var title = t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted;
-  if (mode === "tree") title = t("sync_tree_delta") + "\n" + title;
+  if (kind === "whole") title = t("sync_tree_delta") + "\n" + title;
   return jsx.jsxs("span", { className: "wb-sync-nums", title: title, children: [
     numChip(jsx, t, "ins", delta.inserted, side),
     numChip(jsx, t, "upd", delta.updated, side),
@@ -274,13 +293,13 @@ module.exports = function createSyncPanel(react, jsx) {
       var state = !entry
         ? "—"
         : entry.ok
-          ? "✓ " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row"))
+          ? "✓ " + strategyLabel(t, entry)
           : "✗ " + (entry.error || "");
       return jsx.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
         jsx.jsxs("div", { className: "wb-sync-tcells", children: [
           jsx.jsx("span", { className: "wb-sync-tname", children: row.name }),
-          deltaChips(jsx, t, entry ? entry.remote : null, entry ? entry.mode : null, "device"),
-          deltaChips(jsx, t, entry ? entry.local : null, entry ? entry.mode : null, "cloud"),
+          deltaChips(jsx, t, entry ? entry.remote : null, entryKind(entry), "device"),
+          deltaChips(jsx, t, entry ? entry.local : null, entryKind(entry), "cloud"),
           jsx.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
           row.conflicts.length
             ? jsx.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) })
@@ -385,7 +404,7 @@ module.exports = function createSyncPanel(react, jsx) {
               var state = !entry
                 ? "—"
                 : entry.ok
-                  ? "✓ " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row"))
+                  ? "✓ " + strategyLabel(t, entry)
                   : "✗ " + (entry.error || t("sync_partial"));
               return jsx.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
                 jsx.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),

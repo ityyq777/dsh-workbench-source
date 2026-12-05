@@ -40,7 +40,12 @@ export interface SyncReport {
 /** 单表进度：界面据此显示「哪些表好了、哪张在跑、哪张失败」。 */
 export interface SyncTableProgress {
   name: string;
-  mode: string;
+  /** 策略 id：由表声明解析（缺省 row），自定义策略也原样出现在这里。 */
+  strategy: string;
+  /** 策略粗分类：界面按它决定「整体」口径的文案，不认识的策略 id 按行级展示。 */
+  kind: "rows" | "whole";
+  /** 策略显示名（行级/整体），界面直接展示，不再按 mode 分支硬编码。 */
+  label: string;
   ok: boolean;
   pushed?: number;
   pulled?: number;

@@ -39,7 +39,7 @@ export function createDomain(host) {
       { name: "connector_run", persistence: "ephemeral" },
     ],
     sync: {
-      tables: [{ name: "connector_source", mode: "row", uniqueKeys: [["id"]], uniquePolicy: "lww-tombstone" }],
+      tables: [{ name: "connector_source", uniqueKeys: [["id"]], uniquePolicy: "lww-tombstone" }],
     },
     views: [
       { id: "stats", title: "概览", icon: "activity" },

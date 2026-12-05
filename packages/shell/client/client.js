@@ -805,14 +805,14 @@ var require_locale2 = __commonJS({
         reset_default: "\u6062\u590D\u9ED8\u8BA4",
         sync_progress: "\u540C\u6B65\u8FDB\u5EA6",
         sync_current_table: "\u5F53\u524D\u8868",
-        sync_mode_tree: "\u6574\u8868",
-        sync_mode_row: "\u9010\u884C",
+        sync_mode_tree: "\u6574\u4F53",
+        sync_mode_row: "\u884C\u7EA7",
         sync_delta_hint: "\u4E24\u5217\u90FD\u662F\u672C\u8F6E\u771F\u6B63\u5199\u4E0B\u53BB\u7684\u53D8\u66F4\uFF1A\u672C\u673A\u53D8\u66F4\u843D\u5728\u672C\u673A\u5E93\uFF0C\u4E91\u7AEF\u53D8\u66F4\u4EA4\u7ED9\u4E91\u7AEF\uFF1B\u6BCF\u683C\u4F9D\u6B21\u662F\u65B0\u589E\u3001\u4FEE\u6539\u3001\u5220\u9664",
         sync_delta_summary: "\u672C\u8F6E\u6C47\u603B",
         sync_added: "\u65B0\u589E",
         sync_updated: "\u4FEE\u6539",
         sync_deleted: "\u5220\u9664",
-        sync_tree_delta: "\u6574\u8868\u540C\u6B65\uFF1A\u7EDF\u8BA1\u4E3A\u76F8\u5BF9\u540C\u6B65\u524D\u7684\u5DEE\u5F02\u884C\u6570\uFF0C\u4E0D\u662F\u6574\u8868\u4E0A\u4F20\u91CF",
+        sync_tree_delta: "\u6574\u4F53\u7B56\u7565\uFF1A\u7EDF\u8BA1\u4E3A\u76F8\u5BF9\u540C\u6B65\u524D\u7684\u5DEE\u5F02\u884C\u6570\uFF0C\u4E0D\u662F\u6574\u8868\u4E0A\u4F20\u91CF",
         // 同步与冲突合并面板：一张卡按表回答「这轮同步了什么、哪张表有冲突」。
         sync_panel_title: "\u540C\u6B65\u4E0E\u51B2\u7A81",
         sync_row_conflicts: "{n} \u5904\u51B2\u7A81",
@@ -1376,14 +1376,14 @@ var require_locale2 = __commonJS({
         reset_default: "Reset to default",
         sync_progress: "Sync progress",
         sync_current_table: "Current table",
-        sync_mode_tree: "tree",
+        sync_mode_tree: "whole",
         sync_mode_row: "row",
         sync_delta_hint: "Both columns are changes actually written this round: device changes land in the local database, cloud changes go to the cloud; each group is inserted, updated, deleted",
         sync_delta_summary: "This round",
         sync_added: "inserted",
         sync_updated: "updated",
         sync_deleted: "deleted",
-        sync_tree_delta: "Tree table: counts are diff rows against the pre-sync state, not the full upload",
+        sync_tree_delta: "Whole-table strategy: counts are diff rows against the pre-sync state, not the full upload",
         // Merged sync + conflict panel: one card answers "what synced this pass" and "which table conflicts".
         sync_panel_title: "Sync & conflicts",
         sync_row_conflicts: "{n} conflict(s)",
@@ -14923,10 +14923,22 @@ var require_sync_panel = __commonJS({
       if (!delta) return 0;
       return (Number(delta.inserted) || 0) + (Number(delta.updated) || 0) + (Number(delta.deleted) || 0);
     }
-    function deltaCell(jsx2, t, delta, mode) {
+    function entryKind(entry) {
+      if (!entry) return null;
+      if (entry.kind) return entry.kind === "whole" ? "whole" : "rows";
+      return entry.mode === "tree" ? "whole" : "rows";
+    }
+    function strategyLabel(t, entry) {
+      if (!entry) return "";
+      if (entry.label) return String(entry.label);
+      if (entryKind(entry) === "whole") return t("sync_mode_tree");
+      if (entry.strategy && entry.strategy !== "row") return String(entry.strategy);
+      return t("sync_mode_row");
+    }
+    function deltaCell(jsx2, t, delta, kind) {
       var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "\u2014";
       var title = delta ? t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted : "";
-      if (delta && mode === "tree") title = t("sync_tree_delta") + (title ? "\n" + title : "");
+      if (delta && kind === "whole") title = t("sync_tree_delta") + (title ? "\n" + title : "");
       return jsx2.jsx("span", { className: "wb-sync-delta", title, children: text });
     }
     function numChip(jsx2, t, kind, value, side) {
@@ -14938,10 +14950,10 @@ var require_sync_panel = __commonJS({
         children: n === null ? "\u2014" : String(n)
       });
     }
-    function deltaChips(jsx2, t, delta, mode, side) {
+    function deltaChips(jsx2, t, delta, kind, side) {
       if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "\u2014" });
       var title = t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted;
-      if (mode === "tree") title = t("sync_tree_delta") + "\n" + title;
+      if (kind === "whole") title = t("sync_tree_delta") + "\n" + title;
       return jsx2.jsxs("span", { className: "wb-sync-nums", title, children: [
         numChip(jsx2, t, "ins", delta.inserted, side),
         numChip(jsx2, t, "upd", delta.updated, side),
@@ -15145,12 +15157,12 @@ var require_sync_panel = __commonJS({
           var entry = row.progress;
           var open = rowOpen(row);
           var details = row.conflicts.length > 0 || !!(entry && entry.ok === false);
-          var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (entry.error || "");
+          var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + strategyLabel(t, entry) : "\u2717 " + (entry.error || "");
           return jsx2.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
             jsx2.jsxs("div", { className: "wb-sync-tcells", children: [
               jsx2.jsx("span", { className: "wb-sync-tname", children: row.name }),
-              deltaChips(jsx2, t, entry ? entry.remote : null, entry ? entry.mode : null, "device"),
-              deltaChips(jsx2, t, entry ? entry.local : null, entry ? entry.mode : null, "cloud"),
+              deltaChips(jsx2, t, entry ? entry.remote : null, entryKind(entry), "device"),
+              deltaChips(jsx2, t, entry ? entry.local : null, entryKind(entry), "cloud"),
               jsx2.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
               row.conflicts.length ? jsx2.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) }) : jsx2.jsx("span", { className: "wb-sync-badge none", children: "" }),
               details ? jsx2.jsx("button", {
@@ -15250,7 +15262,7 @@ var require_sync_panel = __commonJS({
             // 不再是从表格掉回一串裸文本列表；它们全是 0/0/0，再铺三列数字只会更吵。
             children: jsx2.jsx("div", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
               var entry = row.progress;
-              var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + (entry.mode === "tree" ? t("sync_mode_tree") : t("sync_mode_row")) : "\u2717 " + (entry.error || t("sync_partial"));
+              var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + strategyLabel(t, entry) : "\u2717 " + (entry.error || t("sync_partial"));
               return jsx2.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
                 jsx2.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
                 jsx2.jsx("span", { className: "wb-sync-quiet-state", children: state })

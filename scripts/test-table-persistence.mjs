@@ -190,6 +190,8 @@ for (const addon of ADDONS) {
 const EPHEMERAL = {
   message: ["message"],
   connector: ["connector_source_state", "connector_item", "connector_run"],
+  // 旧主口令包裹快照只在本机留着以便日后恢复，声明成 ephemeral 就是不进备份、不入云。
+  vault: ["vault_header_legacy"],
 };
 for (const [addon, names] of Object.entries(persistenceByAddon)) {
   const ephemeral = Object.entries(names)

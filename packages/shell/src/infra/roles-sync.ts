@@ -116,7 +116,6 @@ export function rolesSyncDomain(db: any) {
       tables: [
         {
           name: ROLES_SYNC_TABLE,
-          mode: "row" as const,
           afterApply: (context: { row: Record<string, unknown> }) => applyRoleFromSync(db, context?.row ?? {}),
         },
       ],

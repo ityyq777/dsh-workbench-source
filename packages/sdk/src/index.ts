@@ -298,6 +298,7 @@ export interface SyncRow {
   [key: string]: unknown;
 }
 
+/** 旧的表模式，见 DomainSyncTable.mode 的弃用说明。 */
 export type SyncMode = "row" | "tree";
 
 /** 树表 reconcile：拿远端快照与本地行，返回要整表覆盖的最终行。 */
@@ -318,11 +319,11 @@ export interface DomainSyncTable {
   normalizeIncoming?(context: SyncIncomingContext): SyncRow;
   afterApply?(context: SyncIncomingContext): void;
   name: string;
-  mode: SyncMode;
-  /**
-   * 仅树表需要：把远端快照合并进本地数据，返回最终整表。
-   * second 参数是本地当前行，便于保留本地新节点/修复孤儿。
-   */
+  /** 同步策略 id：缺省 `row`（行级）；`whole` 是整表 reconcile 覆盖；未知 id 报错不降级。 */
+  strategy?: string;
+  /** @deprecated 用 strategy 代替（tree 等价 whole），宿主归一后只提示一次弃用。 */
+  mode?: SyncMode;
+  /** 仅整体策略（whole）需要：合并远端快照与本地行（保留本地新节点、修孤儿），返回整表 */
   reconcile?(remoteRows: SyncRow[], localRows: SyncRow[]): SyncReconcileResult | Promise<SyncReconcileResult>;
   /** 唯一键组合；冲突时用于 lww-tombstone 处理（可选） */
   uniqueKeys?: string[][];
@@ -672,7 +673,7 @@ export interface DomainDef {
    * 运行记录保留。
    */
   automations?: BuiltinAutomationDecl[];
-  /** 同步声明：mode=row 行级 LWW；mode=tree 必须实现 reconcile，整表覆盖 */
+  /** 同步声明：每张表只写策略 id（缺省 row；whole 必须实现 reconcile），旧 mode 兼容一版 */
   sync?: DomainSyncDef;
   /** UI 视图贡献点：客户端模块注册同名 view 后出现在工作台首页 */
   views?: DomainViewDecl[];
@@ -789,7 +790,7 @@ export interface DomainPublicInfo {
   slots: string[];
   /** 声明渲染的界面插槽 id（即它提供落点） */
   slotHosts: string[];
-  /** 同步参与方式（给 UI/诊断用） */
+  /** 同步参与方式（给 UI/诊断用）：mode 是从策略 kind 派生的兼容值（whole→tree，其余→row） */
   sync: { tables: { name: string; mode: SyncMode }[] };
   /**
    * 宿主统一配置中心接管了本域的配置（即 DomainDef.config 声明成功）。

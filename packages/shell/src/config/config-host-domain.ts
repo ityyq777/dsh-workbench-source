@@ -26,7 +26,6 @@ export function hostConfigSyncDomain(center: ConfigCenter) {
       tables: [
         {
           name: CONFIG_TABLE,
-          mode: "row" as const,
           // 远端应用完一行就让该域刷新：否则插件内存里还是旧值，要等重启才对。
           afterApply: (context: { row: Record<string, unknown> }) => {
             const domain = String(context?.row?.domain ?? "").trim();

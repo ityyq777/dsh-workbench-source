@@ -23,7 +23,16 @@ function hostDb() {
 function engineFor(db, cloud, tables, transport) {
   return new SyncEngine({
     db,
-    domains: [{ id: "notes", sync: { tables: tables ?? [{ name: "note", mode: "row" }] } }],
+    domains: [{
+      id: "notes",
+      // 同步闸门只放行声明成 persistent 的表：测试域也要照实声明，否则清单是空的。
+      tables: [
+        { name: "note", persistence: "persistent" },
+        { name: "node", persistence: "persistent" },
+        { name: "missing_table", persistence: "persistent" },
+      ],
+      sync: { tables: tables ?? [{ name: "note" }] },
+    }],
     transport: transport ?? cloud.transport,
     clock: new SyncClock(),
     userId: "owner",
@@ -129,13 +138,13 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
   cloud.put("node", { id: "r2", name: "云端二", parent_id: null, sort: 2, updated_at: 1000, deleted_at: null, rev: 1 });
   db.prepare("INSERT INTO node(id,name,parent_id,sort,updated_at,deleted_at,rev) VALUES('l1','本地一',NULL,9,2000,NULL,1)").run();
 
-  const report = await engineFor(db, cloud, [{ name: "node", mode: "tree", reconcile: merge }]).run();
+  const report = await engineFor(db, cloud, [{ name: "node", strategy: "whole", reconcile: merge }]).run();
   assert.equal(report.ok, true, "树表同步应成功：" + (report.error ?? ""));
   assert.equal(cloud.count("node"), 3, "树表应整表覆盖为合并后的三行");
   assert.equal(cloud.row("node", "l1").sort, 1, "合并后应按 id 重新排 sort（l1 排第一）");
   assert.equal(cloud.calls.full, 1, "树表每轮应整表覆盖一次");
 
-  const again = await engineFor(db, cloud, [{ name: "node", mode: "tree", reconcile: merge }]).run();
+  const again = await engineFor(db, cloud, [{ name: "node", strategy: "whole", reconcile: merge }]).run();
   assert.equal(again.ok, true, "树表再跑一轮仍应成功");
   assert.equal(cloud.count("node"), 3, "覆盖不应改变行数");
 }
@@ -273,7 +282,7 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
   cloud.put("node", { id: "r2", name: "云端二", parent_id: null, sort: 2, updated_at: 1000, deleted_at: null, rev: 1 });
   db.prepare("INSERT INTO node(id,name,parent_id,sort,updated_at,deleted_at,rev) VALUES('l1','本地一',NULL,9,2000,NULL,1)").run();
 
-  const engine = engineFor(db, cloud, [{ name: "node", mode: "tree", reconcile: merge }]);
+  const engine = engineFor(db, cloud, [{ name: "node", strategy: "whole", reconcile: merge }]);
   await engine.run();
   const node = engine.progress.tables.find((x) => x.name === "node");
   assert.ok(node && node.ok, "树表应成功");
@@ -283,7 +292,7 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
   assert.deepEqual(JSON.parse(JSON.stringify(node.remote)), { inserted: 2, updated: 0, deleted: 0 },
     "树表云端侧应把云端独有的两行算成新增，实际 " + JSON.stringify(node.remote));
 
-  const again = await engineFor(db, cloud, [{ name: "node", mode: "tree", reconcile: merge }]).run();
+  const again = await engineFor(db, cloud, [{ name: "node", strategy: "whole", reconcile: merge }]).run();
   assert.deepEqual(JSON.parse(JSON.stringify(again.local)), { inserted: 0, updated: 0, deleted: 0 }, "第二轮树表无差异");
 }
 
@@ -291,7 +300,7 @@ const titleOf = (id) => db.prepare("SELECT title FROM note WHERE id=?").get(id)?
 {
   const db = hostDb();
   const cloud = createFakeCloud();
-  const engine = engineFor(db, cloud, [{ name: "missing_table", mode: "row" }]);
+  const engine = engineFor(db, cloud, [{ name: "missing_table" }]);
   const report = await engine.run();
   assert.equal(report.ok, false, "缺表应判为部分失败");
   const failed = engine.progress.tables.find((x) => x.name === "missing_table");
