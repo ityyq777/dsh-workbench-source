@@ -16,6 +16,7 @@
  *   ariaLabel                 输入框的无障碍名
  *   onKeyDown                 透传给 input（口令弹层用它接回车确认）
  *   showLabel / hideLabel     眼睛按钮文案，默认「显示明文 / 隐藏明文」
+ *   readOnly                  只读展示（行内看明文用）：输入框不可编辑，但眼睛仍可切换
  */
 var Eye = require("lucide-react/icons/eye").default;
 var EyeOff = require("lucide-react/icons/eye-off").default;
@@ -52,6 +53,7 @@ function SecretField(props) {
       autoFocus: props.autoFocus ? true : undefined,
       spellCheck: false,
       disabled: props.disabled ? true : undefined,
+      readOnly: props.readOnly ? true : undefined,
       "aria-label": props.ariaLabel || undefined,
       value: props.value == null ? "" : props.value,
       placeholder: props.placeholder || undefined,

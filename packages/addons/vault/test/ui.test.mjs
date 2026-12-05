@@ -737,3 +737,28 @@ test("集合页：关联备注能在弹窗里逐条填，详情表有「本集�
   assert.match(src, /var notes = \{\};/, "编辑时要回填已有备注");
   assert.doesNotMatch(src, /wbv-colorrow|wbv-colorchip/, "集合颜色输入已下线，不要再出现");
 });
+
+test("分组页：左右分栏，右栏按集合列出凭据并带行内看明文的小眼睛", () => {
+  const src = fs.readFileSync(new URL("../client/views/groups.cjs", import.meta.url), "utf8");
+
+  // 分栏骨架复用集合页的 .wbv-split / .wbv-list（<=900px 自动单列），不再用整页表格。
+  assert.match(src, /className: "wbv-split"/, "分组页要用左右分栏");
+  assert.match(src, /className: "wbv-list"/, "左栏是分组列表");
+  assert.match(src, /function renderGroupSets\(\)/, "右栏要按集合分段展示组内凭据");
+  assert.match(src, /className: "wbv-item"/, "左栏条目用 .wbv-item 按钮，不再退回整页表格");
+  assert.doesNotMatch(src, /columns: \[\{ key: "name", label: "分组" \}/, "分组列表不再是表格列");
+
+  // 行内看明文：只走 secretReveal，明文只存 state（revealedS），不改请求参数。
+  assert.match(src, /var SecretField = require\("\.\.\/\.\.\/\.\.\/lib\/secret-field\.cjs"\)/, "要复用共享小眼睛组件");
+  assert.match(src, /vault\.secretReveal/, "明文只能经 vault.secretReveal 取");
+  assert.match(src, /readOnly: true/, "行内明文框是只读展示");
+  assert.match(src, /var revealedS = React\.useState\(\{\}\)/, "明文只放在本页 state 里");
+  assert.match(src, /function clearRevealed\(\)/, "切组/刷新/锁定都要清空明文");
+  const clears = (src.match(/clearRevealed\(\);/g) || []).length;
+  assert.ok(clears >= 4, "切组、刷新、锁定、摘挂集合都要主动清空明文，当前只有 " + clears + " 处");
+
+  // 「关联对象」仍可查，但改成弹层按钮，不再占表格一列。
+  assert.match(src, /vault\.subjectsOf/, "关联对象查询要保留");
+  assert.match(src, /关联对象/, "分组详情里要有查看关联对象的入口");
+  assert.doesNotMatch(src, /window\.prompt\(/, "桌面端 webview 不支持 window.prompt，不要调用它");
+});

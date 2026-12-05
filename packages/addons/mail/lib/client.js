@@ -5728,6 +5728,7 @@ var require_secret_field = __commonJS({
           autoFocus: props.autoFocus ? true : void 0,
           spellCheck: false,
           disabled: props.disabled ? true : void 0,
+          readOnly: props.readOnly ? true : void 0,
           "aria-label": props.ariaLabel || void 0,
           value: props.value == null ? "" : props.value,
           placeholder: props.placeholder || void 0,

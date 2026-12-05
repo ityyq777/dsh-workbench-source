@@ -1,11 +1,17 @@
 "use strict";
-/** 分组与关联：vault 持有引用，业务模块用自身标识注册；这里只做管理与查看。 */
+/**
+ * 分组与关联：左侧分组、右侧看组内集合与凭据；明文只在行内小眼睛里出现。
+ *
+ * 明文只活在 revealedS 里：切换分组、刷新列表、锁定即清空；不写日志、不进 URL。
+ */
 var C = require("../ui/common.cjs");
 var P = require("../ui/page.cjs");
+var K = require("../ui/kinds.cjs");
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
 var Dialog = require("../ui/dialog.cjs").Dialog;
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var Lock = require("../ui/lock.cjs");
+var SecretField = require("../../../lib/secret-field.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 
@@ -22,7 +28,11 @@ module.exports = function GroupsView(props) {
   var msgS = React.useState("");
   var busyS = React.useState(false);
   var createS = React.useState(null); // { name, description, setIds, error, busy }
-  var openS = React.useState(null); // { group, items, loading, error }
+  // 右侧详情：当前选中的分组 + 组内每个集合的凭据；切组即重建，避免串数据。
+  var activeS = React.useState(null);
+  var detailS = React.useState({ id: null, rows: [], loading: false, error: "" });
+  var revealedS = React.useState({}); // { [secretId]: { plain, show, loading } }
+  var subjectsS = React.useState(null); // 模块关联对象的只读弹层
   var setsS = React.useState([]);
   var delS = React.useState(null); // { row, moveTo }
   var pickS = React.useState({ q: "", rows: [], page: 1, loading: false });
@@ -30,11 +40,16 @@ module.exports = function GroupsView(props) {
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
 
+  function clearRevealed() {
+    revealedS[1]({});
+  }
+
   function load() {
     if (guard.locked) {
       listS[1]({ loading: false, rows: [], error: "" });
       return;
     }
+    clearRevealed();
     var seq = (inflight.seq += 1);
     listS[1](function (old) { return Object.assign({}, old, { loading: true }); });
     Promise.all([
@@ -44,22 +59,32 @@ module.exports = function GroupsView(props) {
       if (inflight.seq !== seq) return;
       listS[1]({ loading: false, rows: (r[0] && r[0].items) || [], error: "" });
       setsS[1]((r[1] && r[1].items) || []);
+      // 选中的分组被删/改名时，用最新列表里的那一份替换。
+      var cur = activeS[0];
+      if (cur) {
+        var hit = ((r[0] && r[0].items) || []).filter(function (g) { return g.id === cur.id; })[0];
+        activeS[1](hit || null);
+        if (!hit) detailS[1]({ id: null, rows: [], loading: false, error: "" });
+      }
     }).catch(function (e) {
       if (inflight.seq !== seq) return;
       listS[1]({ loading: false, rows: [], error: C.errText(e) });
     });
   }
 
-  // 锁定时收起新建/删除/查看关联等全部弹窗并清空列表；解锁后自动重载。
+  // 锁定时收起新建/删除/查看等全部弹窗并清空列表与明文；解锁后自动重载。
   React.useEffect(function () {
     if (!guard.ready) return;
     inflight.seq += 1;
     if (guard.locked) {
       listS[1]({ loading: false, rows: [], error: "" });
       setsS[1]([]);
-      openS[1](null);
+      activeS[1](null);
+      detailS[1]({ id: null, rows: [], loading: false, error: "" });
       createS[1](null);
       delS[1](null);
+      subjectsS[1](null);
+      clearRevealed();
       pickS[1]({ q: "", rows: [], page: 1, loading: false });
       msgS[1]("");
       return;
@@ -132,7 +157,7 @@ module.exports = function GroupsView(props) {
       })).then(function (results) {
         var failed = results.filter(function (ok) { return !ok; }).length;
         createS[1](null);
-        msgS[1](failed ? "分组已创建，" + failed + " 个集合挂载失败，可在「查看关联」里补挂" : "");
+        msgS[1](failed ? "分组已创建，" + failed + " 个集合挂载失败，可在右侧勾选补挂" : "");
         load();
       });
     }).catch(function (e) { patchCreate({ busy: false, error: C.errText(e) }); });
@@ -146,22 +171,20 @@ module.exports = function GroupsView(props) {
     busyS[1](true); msgS[1]("");
     C.call(api, "vault.groupDelete", { id: d.row.id, moveTo: d.moveTo || undefined }).then(function () {
       busyS[1](false); delS[1](null);
-      if (openS[0] && openS[0].group.id === d.row.id) openS[1](null);
+      if (activeS[0] && activeS[0].id === d.row.id) {
+        activeS[1](null);
+        detailS[1]({ id: null, rows: [], loading: false, error: "" });
+        clearRevealed();
+      }
       load();
     }).catch(function (e) { busyS[1](false); msgS[1](C.errText(e)); });
   }
 
-  function open(row) {
+  function selectGroup(row) {
     if (guard.locked) return;
-    openS[1]({ group: row, items: [], loading: true, error: "" });
-    var seq = (inflight.seq += 1);
-    C.call(api, "vault.subjectsOf", { groupId: row.id }).then(function (r) {
-      if (inflight.seq !== seq) return;
-      openS[1]({ group: row, items: (r && r.items) || [], loading: false, error: "" });
-    }).catch(function (e) {
-      if (inflight.seq !== seq) return;
-      openS[1]({ group: row, items: [], loading: false, error: C.errText(e) });
-    });
+    if (activeS[0] && activeS[0].id === row.id) return;
+    clearRevealed();
+    activeS[1](row);
   }
 
   function setsOfGroup(row) {
@@ -176,6 +199,7 @@ module.exports = function GroupsView(props) {
       : C.call(api, "vault.groupAttachSet", { groupId: row.id, setId: set.id });
     call.then(function () {
       busyS[1](false);
+      clearRevealed();
       setsS[1](function (old) {
         return old.map(function (item) {
           if (item.id !== set.id) return item;
@@ -190,29 +214,149 @@ module.exports = function GroupsView(props) {
     }).catch(function (e) { busyS[1](false); msgS[1](C.errText(e)); });
   }
 
-  var rows = listS[0].rows;
-  var columns = [
-    { key: "name", label: "分组" },
-    { key: "description", label: "描述" },
-    { key: "sets", label: "集合" },
-    { key: "secrets", label: "凭据", align: "right" },
-    { key: "bindings", label: "关联对象", align: "right" },
-    { key: "ops", label: "操作", align: "right" },
+  // 右侧详情：选中分组后按组内集合逐个取凭据（setGet 已带类型与关联备注）。
+  var active = activeS[0];
+  var activeSets = active ? setsOfGroup(active) : [];
+  var activeSetKey = activeSets.map(function (set) { return set.id; }).join(",");
+  var activeId = active ? active.id : "";
+  React.useEffect(function () {
+    if (!activeId || guard.locked) {
+      detailS[1]({ id: null, rows: [], loading: false, error: "" });
+      return undefined;
+    }
+    var alive = true;
+    detailS[1]({ id: activeId, rows: [], loading: true, error: "" });
+    var jobs = activeSets.map(function (set) {
+      return C.call(api, "vault.setGet", { id: set.id }).then(function (r) {
+        return { id: set.id, name: set.name, secrets: (r && r.secrets) || [], error: "" };
+      }).catch(function (e) {
+        return { id: set.id, name: set.name, secrets: [], error: C.errText(e) };
+      });
+    });
+    Promise.all(jobs).then(function (rows) {
+      if (!alive) return;
+      detailS[1]({ id: activeId, rows: rows, loading: false, error: "" });
+    });
+    return function () { alive = false; };
+  }, [activeId, activeSetKey, guard.locked]);
+
+  function showSubjects(row) {
+    subjectsS[1]({ group: row, items: [], loading: true, error: "" });
+    var seq = (inflight.seq += 1);
+    C.call(api, "vault.subjectsOf", { groupId: row.id }).then(function (r) {
+      if (inflight.seq !== seq) return;
+      subjectsS[1]({ group: row, items: (r && r.items) || [], loading: false, error: "" });
+    }).catch(function (e) {
+      if (inflight.seq !== seq) return;
+      subjectsS[1]({ group: row, items: [], loading: false, error: C.errText(e) });
+    });
+  }
+
+  // 行内看明文：第一次点小眼睛才取明文；再点只切换显示，不重复请求。
+  function toggleSecret(sec) {
+    if (guard.locked) {
+      msgS[1]("保险箱已锁定，请先解锁再查看明文。");
+      return;
+    }
+    var cur = revealedS[0][sec.id];
+    if (cur && cur.plain != null) {
+      revealedS[1](Object.assign({}, revealedS[0], { [sec.id]: { plain: cur.plain, show: !cur.show, loading: false } }));
+      return;
+    }
+    revealedS[1](Object.assign({}, revealedS[0], { [sec.id]: { plain: "", show: true, loading: true } }));
+    C.call(api, "vault.secretReveal", { id: sec.id }).then(function (r) {
+      revealedS[1](function (old) {
+        var next = Object.assign({}, old);
+        next[sec.id] = { plain: String((r && r.secret) || ""), show: true, loading: false };
+        return next;
+      });
+    }).catch(function (e) {
+      revealedS[1](function (old) {
+        var next = Object.assign({}, old);
+        delete next[sec.id];
+        return next;
+      });
+      msgS[1](C.errText(e));
+    });
+  }
+
+  function renderSecretRow(sec) {
+    var rev = revealedS[0][sec.id];
+    return h("tr", { key: sec.id },
+      h("td", null, h("div", { className: "wbv-cell-main" }, sec.name)),
+      h("td", { title: K.kindsText(K.kindsOf(sec)) }, K.kindPills(h, K.kindsOf(sec))),
+      h("td", { className: "wbv-note-cell" },
+        sec.note ? sec.note : h("span", { className: "wbv-muted" }, "未填备注")),
+      h("td", { className: "wbv-reveal-cell" },
+        h(SecretField, {
+          h: h,
+          readOnly: true,
+          value: rev && rev.plain != null ? rev.plain : "",
+          placeholder: rev && rev.loading ? "读取中…" : "点小眼睛查看",
+          show: Boolean(rev && rev.show),
+          disabled: Boolean(rev && rev.loading),
+          ariaLabel: sec.name + " 的明文",
+          onToggle: function () { toggleSecret(sec); },
+          showLabel: "查看明文",
+          hideLabel: "隐藏明文",
+        })),
+      h("td", null, C.fmtTime(sec.updatedAt, lang)));
+  }
+
+  var secretColumns = [
+    { key: "name", label: "名称" },
+    { key: "kind", label: "类型" },
+    { key: "note", label: "本集合备注" },
+    { key: "plain", label: "明文" },
+    { key: "updated", label: "更新时间" },
   ];
 
-  function renderRow(row) {
+  // 右栏主体：组内每个集合一段，段内是该集合的凭据（行内小眼睛看明文）。
+  function renderGroupSets() {
+    if (activeSets.length === 0) {
+      return h("div", { className: "wbv-muted", style: { marginTop: "10px" } },
+        "这个分组还没挂集合。勾选上方集合，组里就会带上它们的凭据。");
+    }
+    return h(React.Fragment, null, activeSets.map(function (set, i) {
+      var hit = detailS[0].id === active.id
+        ? (detailS[0].rows.filter(function (r) { return r.id === set.id; })[0] || null)
+        : null;
+      var body;
+      if (!hit || detailS[0].loading) body = h("div", { className: "wbv-muted" }, "读取中…");
+      else if (hit.error) body = h(C.Notice, { h: h, kind: "error", text: hit.error });
+      else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "这个集合还没有凭据。");
+      else body = h(P.DataTable, {
+        h: h,
+        label: set.name + " 的凭据",
+        columns: secretColumns,
+        rows: hit.secrets,
+        renderRow: renderSecretRow,
+      });
+      return h("div", { key: set.id, className: "wbv-set-block" },
+        h("div", { className: "wbv-label", style: { marginTop: i === 0 ? "14px" : "12px" } },
+          set.name + " · " + ((set.secretCount || 0) + " 条")),
+        body);
+    }));
+  }
+
+  var rows = listS[0].rows;
+
+  function renderItem(row) {
+    var on = active && active.id === row.id;
     var sets = setsOfGroup(row);
-    return h("tr", { key: row.id },
-      h("td", null, h("div", { className: "wbv-cell-main" }, row.name), h("div", { className: "wbv-cell-sub" }, row.id)),
-      h("td", null, row.description || "—"),
-      h("td", null, sets.length
-        ? h("div", { className: "wbv-chips" }, sets.map(function (set) { return h("span", { key: set.id, className: "wbv-chip" }, set.name); }))
-        : h("span", { className: "wbv-muted" }, "未挂集合")),
-      h("td", { className: "wbv-right" }, row.secretCount || 0),
-      h("td", { className: "wbv-right" }, row.bindingCount || 0),
-      h("td", null, h("div", { className: "wbv-actions" },
-        h(C.Btn, { h: h, kind: "ghost", onClick: function () { open(row); } }, "查看关联"),
-        h(C.Btn, { h: h, kind: "ghost wbv-delete", onClick: function () { remove(row); } }, "删除"))));
+    return h("button", {
+      key: row.id,
+      type: "button",
+      className: "wbv-item" + (on ? " on" : ""),
+      "aria-pressed": on ? "true" : "false",
+      onClick: function () { selectGroup(row); },
+    },
+      h("div", { className: "wbv-item-top" },
+        h("span", { className: "wbv-item-title" }, row.name),
+        h("span", { className: "wbv-grow" }),
+        h("span", { className: "wbv-pill" }, (row.secretCount || 0) + " 条")),
+      h("div", { className: "wbv-item-sub" },
+        (row.description || "—") + " · " + sets.length + " 个集合"));
   }
 
   if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
@@ -230,13 +374,45 @@ module.exports = function GroupsView(props) {
     }),
     h(C.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
 
-    listS[0].loading ? h(C.Empty, { h: h, text: "读取分组…" })
-      : rows.length === 0 ? h(P.EmptyState, {
-          h: h,
-          title: "还没有分组",
-          hint: "建一个组，把集合挂进来，再把模块对象关联到组。",
-        }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, "新建分组"))
-      : h(P.DataTable, { h: h, label: "分组列表", columns: columns, rows: rows, renderRow: renderRow }),
+    h("div", { className: "wbv-split" },
+      h("div", { className: "wbv-list" },
+        listS[0].loading
+          ? h(C.Empty, { h: h, text: "读取分组…" })
+          : rows.length === 0
+            ? h(P.EmptyState, {
+                h: h,
+                title: "还没有分组",
+                hint: "建一个组，把集合挂进来，再把模块对象关联到组。",
+              }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, "新建分组"))
+            : rows.map(renderItem)),
+      h(P.Card, { h: h },
+        !active
+          ? h(C.Empty, { h: h, text: "左侧选一个分组，查看组内集合与凭据。" })
+          : h(React.Fragment, null,
+              h("div", { className: "wbv-card-head" },
+                h("h3", { className: "wbv-card-title" }, active.name),
+                h("div", { className: "wbv-card-actions" },
+                  h(C.Btn, { h: h, onClick: function () { showSubjects(active); } }, "关联对象"),
+                  h(C.Btn, { h: h, kind: "danger", onClick: function () { remove(active); } }, "删除分组"))),
+              h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
+                active.description || "未填写描述"),
+
+              h("div", { className: "wbv-label" }, "挂载集合"),
+              h("div", { className: "wbv-chips" },
+                setsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "还没有集合。") :
+                  setsS[0].map(function (set) {
+                    var on = (set.groupIds || []).indexOf(active.id) >= 0;
+                    return h("label", { key: set.id, className: "wbv-chip", style: { cursor: "pointer" } },
+                      h("input", {
+                        type: "checkbox",
+                        checked: on,
+                        disabled: busyS[0],
+                        onChange: function () { toggleSet(active, set); },
+                      }),
+                      h("span", null, set.name));
+                  })),
+
+              renderGroupSets()))),
 
     createS[0] ? h(Dialog, {
       h: h,
@@ -321,30 +497,22 @@ module.exports = function GroupsView(props) {
             return h("option", { key: g.id, value: g.id }, g.name);
           })))) : null,
 
-    openS[0] ? h(Dialog, {
+    subjectsS[0] ? h(Dialog, {
       h: h,
       React: React,
-      title: "「" + openS[0].group.name + "」的关联对象",
-      titleId: "wbv-group-open-title",
-      onClose: function () { openS[1](null); },
+      title: "「" + subjectsS[0].group.name + "」的关联对象",
+      titleId: "wbv-group-subjects-title",
+      onClose: function () { subjectsS[1](null); },
     },
       h("div", { className: "wbv-modal-body" },
-        h("p", { className: "wbv-modal-sub" }, "挂载集合（勾选即挂载，取消即摘除，只改关联不动凭据）"),
-        h("div", { className: "wbv-check-list" }, setsS[0].length ? setsS[0].map(function (set) {
-          var on = (set.groupIds || []).indexOf(openS[0].group.id) >= 0;
-          return h("label", { key: set.id, className: "wbv-check" },
-            h("input", { type: "checkbox", checked: on, disabled: busyS[0], onChange: function () { toggleSet(openS[0].group, set); } }),
-            h("span", null, set.name),
-            h("span", { className: "wbv-muted" }, " · " + (set.secretCount || 0) + " 条"));
-        }) : h("span", { className: "wbv-muted" }, "还没有集合")),
-        openS[0].loading ? h(C.Empty, { h: h, text: "读取中…" })
-          : openS[0].error ? h(C.Notice, { h: h, kind: "error", text: openS[0].error })
-          : openS[0].items.length === 0 ? h(P.EmptyState, { h: h, title: "还没有模块关联到这个分组", hint: "关联在业务方界面里设置（例如站点记录页的「凭据分组」）；这里只读。" })
+        subjectsS[0].loading ? h(C.Empty, { h: h, text: "读取中…" })
+          : subjectsS[0].error ? h(C.Notice, { h: h, kind: "error", text: subjectsS[0].error })
+          : subjectsS[0].items.length === 0 ? h(P.EmptyState, { h: h, title: "还没有模块关联到这个分组", hint: "关联在业务方界面里设置（例如站点记录页的「凭据分组」）；这里只读。" })
           : h(P.DataTable, {
               h: h,
               label: "关联对象",
               columns: [{ key: "type", label: "类型" }, { key: "id", label: "对象 id" }, { key: "title", label: "标题" }],
-              rows: openS[0].items,
+              rows: subjectsS[0].items,
               renderRow: function (item, i) {
                 return h("tr", { key: i },
                   h("td", null, h("span", { className: "wbv-pill" }, item.subjectType)),
@@ -354,5 +522,5 @@ module.exports = function GroupsView(props) {
             })),
       h("div", { className: "wbv-modal-foot" },
         h("span", { className: "wbv-muted wbv-grow" }, "关联在业务方界面里设置（例如站点记录页的「凭据分组」）；这里只读。"),
-        h(C.Btn, { h: h, onClick: function () { openS[1](null); } }, "关闭"))) : null);
+        h(C.Btn, { h: h, onClick: function () { subjectsS[1](null); } }, "关闭"))) : null);
 };
