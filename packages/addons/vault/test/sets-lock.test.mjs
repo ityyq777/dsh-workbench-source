@@ -168,6 +168,7 @@ function makeApi(locked) {
       }
       if (action === "vault.secretList") return Promise.resolve({ items: ITEMS.secrets });
       if (action === "vault.groupList") return Promise.resolve({ items: ITEMS.groups });
+      if (action === "vault.secretReveal") return Promise.resolve({ secret: "p@ss" });
       return Promise.resolve({ ok: true });
     },
   };
@@ -203,10 +204,10 @@ test("解锁态：详情页只读，加入/移出只在编辑面板里做", asyn
   assert.equal(byClass(tree, "wbck").length, 0, "详情页不再有凭据清单");
   assert.doesNotMatch(texts(tree), /加入凭据|加入 1/, "外围不再有加入入口");
   assert.equal(buttonByText(tree, "移出"), null, "每行不再有移出按钮");
-  assert.equal(byClass(tree, "wbv-actions").length, 0, "详情表不再渲染操作列");
+  assert.equal(byClass(tree, "wbv-actions").length, 1, "操作列只留一个只读入口");
   assert.match(texts(tree), /名称/, "只读列仍在");
   assert.match(texts(tree), /更新时间/, "只读列仍在");
-  assert.doesNotMatch(texts(tree), /操作/, "操作列已移除");
+  assert.match(texts(tree), /操作/, "操作列仍在，但只有查看明文");
   assert.match(texts(tree), /邮箱密码/, "集合内凭据仍要展示");
 
   // 增删都走编辑面板：取消已挂的、勾一条新的，保存后一个 setUpdate + 一个 setDetachSecret
@@ -256,6 +257,78 @@ function toStep2(view, name) {
   buttonByText(tree, "下一步").props.onClick();
   return view.paint();
 }
+
+test("解锁态：详情页每行小眼睛看明文，弹层与凭据页同一份", async () => {
+  const api = makeApi(false);
+  const view = mountSets(api);
+  let tree = await settle(view);
+
+  byClass(tree, "wbv-item")[0].props.onClick();
+  await flush();
+  tree = view.paint();
+
+  const eye = buttonByText(tree, "查看明文");
+  assert.ok(eye, "每行应该有「查看明文」按钮");
+  assert.equal(eye.props["aria-label"] || "", "查看明文", "图标按钮要有可读名称");
+  assert.doesNotMatch(texts(tree), /p@ss/, "列表里内联不出现明文");
+
+  eye.props.onClick();
+  await flush();
+  tree = view.paint();
+
+  const revealCall = api.calls.filter((c) => c.action === "vault.secretReveal").pop();
+  assert.deepEqual(revealCall.args, { id: "sec_1" }, "按凭据 id 取明文");
+  assert.match(texts(tree), /凭据明文 · 邮箱密码/, "弹层标题带凭据名");
+  assert.match(texts(tree), /p@ss/, "弹层里显示明文");
+  assert.match(texts(tree), /复制/, "弹层可复制");
+  assert.match(texts(tree), /明文不会写入日志/, "弹层给出提醒");
+
+  buttonByText(tree, "关闭").props.onClick();
+  tree = view.paint();
+  assert.doesNotMatch(texts(tree), /p@ss/, "关闭后明文从树里消失");
+});
+
+test("解锁态：会话超时被锁时，点小眼睛拉起主口令并重试一次", async () => {
+  const api = makeApi(false);
+  let locked = true;
+  api.call = function (action, args) {
+    api.calls.push({ action, args });
+    if (action === "vault.status") return Promise.resolve({ locked: false, initialized: true });
+    if (action === "vault.setList") return Promise.resolve({ items: ITEMS.sets });
+    if (action === "vault.setGet") return Promise.resolve({ set: ITEMS.sets[0], secrets: [ITEMS.secrets[0]], groupIds: [] });
+    if (action === "vault.secretList") return Promise.resolve({ items: ITEMS.secrets });
+    if (action === "vault.groupList") return Promise.resolve({ items: [] });
+    if (action === "vault.secretReveal") {
+      return locked ? Promise.reject(new Error("保险箱已锁定")) : Promise.resolve({ secret: "p@ss" });
+    }
+    if (action === "vault.unlock") {
+      locked = false;
+      return Promise.resolve({ ok: true });
+    }
+    return Promise.resolve({ ok: true });
+  };
+  const view = mountSets(api);
+  let tree = await settle(view);
+  byClass(tree, "wbv-item")[0].props.onClick();
+  await flush();
+  tree = view.paint();
+
+  buttonByText(tree, "查看明文").props.onClick();
+  await flush();
+  tree = view.paint();
+  assert.match(texts(tree), /自动继续查看/, "锁定错误要就地提示并弹解锁框");
+
+  const passInput = walk(tree, []).filter((n) => n.type === "input")[0];
+  passInput.props.onChange({ target: { value: "hunter2" } });
+  tree = view.paint();
+  buttonByText(tree, "确认").props.onClick();
+  await flush();
+  tree = view.paint();
+
+  assert.match(texts(tree), /凭据明文 · 邮箱密码/, "解锁后自动重试并弹出明文");
+  assert.match(texts(tree), /p@ss/);
+  assert.equal(api.calls.filter((c) => c.action === "vault.secretReveal").length, 2, "只重试一次");
+});
 
 test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选清单铺出来", async () => {
   const api = makeApi(false);

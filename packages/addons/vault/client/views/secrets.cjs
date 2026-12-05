@@ -13,12 +13,12 @@ var GLYPHS = require("../ui/icons.cjs").ICONS;
 var C = require("../ui/common.cjs");
 var P = require("../ui/page.cjs");
 var AskPassphrase = require("../ui/ask-passphrase.cjs");
-var Dialog = require("../ui/dialog.cjs").Dialog;
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var iconLabel = require("../../../lib/icon-label.cjs");
 var SecretField = require("../../../lib/secret-field.cjs");
 var Lock = require("../ui/lock.cjs");
+var Reveal = require("../ui/reveal.cjs");
 
 var Refresh = GLYPHS["refresh-cw"];
 var Unlock = GLYPHS["lock-open"];
@@ -47,12 +47,13 @@ module.exports = function SecretsView(props) {
   var showSecretS = React.useState(false);
   var busyS = React.useState(false);
   var msgS = React.useState("");
-  var revealS = React.useState(null);
   var unlockS = React.useState(null); // { value, busy, error } 解锁弹层
   var delS = React.useState(null); // { row } 删除确认弹层
   // 未解锁守卫：锁定期间不请求列表；在途请求用序号作废，返回时若已锁定/已重载就丢弃。
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
+  // 明文弹层与解锁重试都在共享模块里：集合详情页用的是同一份。
+  var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
 
   var rows = listS[0].rows;
 
@@ -85,7 +86,7 @@ module.exports = function SecretsView(props) {
     inflight.seq += 1;
     if (guard.locked) {
       listS[1]({ loading: false, rows: [], error: "" });
-      revealS[1](null);
+      reveal.close();
       unlockS[1](null);
       delS[1](null);
       formS[1](emptyForm());
@@ -207,29 +208,10 @@ module.exports = function SecretsView(props) {
     });
   }
 
-  function reveal(row) {
+  function revealRow(row) {
     // 0.7.0 起只有主口令一种解锁因子：已解锁即可直接查看明文，不再二次验证。
     msgS[1]("");
-    doReveal(row);
-  }
-
-  function doReveal(row) {
-    busyS[1](true);
-    C.call(api, "vault.secretReveal", { id: row.id }).then(function (r) {
-      busyS[1](false); revealS[1]({ name: row.name, secret: r.secret });
-    }).catch(function (e) {
-      busyS[1](false);
-      msgS[1](C.errText(e));
-    });
-  }
-
-  function copyRevealed() {
-    if (!revealS[0] || !navigator.clipboard) return;
-    navigator.clipboard.writeText(revealS[0].secret).then(function () {
-      msgS[1]("已复制");
-    }, function () {
-      msgS[1]("复制失败，请手动选中复制");
-    });
+    reveal.show(row);
   }
 
   var setIndex = {};
@@ -262,12 +244,13 @@ module.exports = function SecretsView(props) {
       h("td", null, noteOf(meta) || "—"),
       h("td", { className: "wbv-c-used" }, C.fmtTime(row.lastUsedAt, lang)),
       h("td", null, h("div", { className: "wbv-actions" },
-        h(C.Btn, { h: h, kind: "ghost", onClick: function () { reveal(row); } }, iconLabel(h, Eye, "查看")),
+        h(C.Btn, { h: h, kind: "ghost", onClick: function () { revealRow(row); } }, iconLabel(h, Eye, "查看")),
         h(C.Btn, { h: h, kind: "ghost", onClick: function () { startEdit(row); } }, iconLabel(h, Pencil, "编辑")),
         h(C.Btn, { h: h, kind: "ghost wbv-delete", onClick: function () { remove(row); } }, iconLabel(h, Trash, "删除")))));
   }
 
   return h("div", { className: "wbv" },
+    reveal.view,
     h(P.PageHead, {
       h: h,
       title: "凭据库",
@@ -397,21 +380,6 @@ module.exports = function SecretsView(props) {
       onCancel: function () { if (!unlockS[0].busy) unlockS[1](null); },
       onConfirm: confirmUnlock,
     }) : null,
-
-    revealS[0] ? h(Dialog, {
-      h: h,
-      React: React,
-      title: "凭据明文 · " + revealS[0].name,
-      titleId: "wbv-reveal-title",
-      onClose: function () { revealS[1](null); },
-    },
-      h("div", { className: "wbv-modal-body" },
-        h("div", { className: "wbv-secret" }, revealS[0].secret),
-        h("p", { className: "wbv-modal-sub" }, "明文不会写入日志；复制后请尽快用到目标处。")),
-      h("div", { className: "wbv-modal-foot" },
-        h(C.Btn, { h: h, onClick: copyRevealed }, "复制"),
-        h("span", { className: "wbv-grow" }),
-        h(C.Btn, { h: h, onClick: function () { revealS[1](null); } }, "关闭"))) : null,
 
     delS[0] ? h(ConfirmDialog, {
       h: h,

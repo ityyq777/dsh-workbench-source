@@ -19,8 +19,11 @@ var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
+var Reveal = require("../ui/reveal.cjs");
+var iconLabel = require("../../../lib/icon-label.cjs");
 
 var Layers = GLYPHS["layers"];
+var Eye = GLYPHS["eye"];
 
 module.exports = function SetsView(props) {
   var h = props.h;
@@ -42,6 +45,8 @@ module.exports = function SetsView(props) {
   // 未解锁守卫：锁定期间三个列表接口都不发；在途响应按序号作废，避免迟到的明文回填。
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
+  // 明文查看复用凭据页那一份（弹层、复制、锁定后重新解锁都在 ui/reveal.cjs 里）。
+  var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
 
   function load() {
     // 只在解锁态调用：锁定后不再请求集合/凭据/分组列表。
@@ -77,6 +82,7 @@ module.exports = function SetsView(props) {
       qS[1]("");
       draftS[1](null);
       delS[1](null);
+      reveal.close();
       msgS[1]("");
       return;
     }
@@ -198,9 +204,11 @@ module.exports = function SetsView(props) {
     { key: "name", label: "名称" },
     { key: "kind", label: "类型" },
     { key: "updated", label: "更新时间" },
+    { key: "ops", label: "操作", align: "right" },
   ];
 
   return h("div", { className: "wbv" },
+    reveal.view,
     h(P.PageHead, {
       h: h,
       title: "集合",
@@ -276,7 +284,16 @@ module.exports = function SetsView(props) {
                       return h("tr", { key: s.id },
                         h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
                         h("td", null, h("span", { className: "wbv-pill" }, K.kindsText(K.kindsOf(s)))),
-                        h("td", null, C.fmtTime(s.updatedAt, lang)));
+                        h("td", null, C.fmtTime(s.updatedAt, lang)),
+                        h("td", null, h("div", { className: "wbv-actions" },
+                          h(C.Btn, {
+                            h: h,
+                            kind: "ghost",
+                            disabled: reveal.busy,
+                            title: "查看明文",
+                            "aria-label": "查看明文",
+                            onClick: function () { reveal.show(s); },
+                          }, iconLabel(h, Eye, "查看明文")))));
                     },
                   }),
               h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "挂靠分组"),

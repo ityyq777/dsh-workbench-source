@@ -13,6 +13,7 @@ const C = require("../../lib/client-common.cjs")("wbv");
 const SecretField = require("../../lib/secret-field.cjs");
 const AskPassphrase = require("../client/ui/ask-passphrase.cjs");
 const SecretsView = require("../client/views/secrets.cjs");
+const Reveal = require("../client/ui/reveal.cjs");
 
 const dir = path.join(process.cwd(), "packages/addons/vault/client");
 
@@ -537,4 +538,39 @@ test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边�
   const sitesLib = fs.readFileSync(path.join(process.cwd(), "packages/addons/sites/lib/index.js"), "utf8");
   assert.match(sitesLib, /slotHosts: \["item\.actions"\]/);
   assert.match(sitesLib, /registerSiteSubject\(\)/);
+});
+
+test("明文弹层抽成共享模块：凭据页与集合详情页 require 同一份", () => {
+  const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  const sets = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
+  const reveal = fs.readFileSync(path.join(dir, "ui/reveal.cjs"), "utf8");
+
+  assert.match(secrets, /require\("\.\.\/ui\/reveal\.cjs"\)/, "凭据页引用共享模块");
+  assert.match(sets, /require\("\.\.\/ui\/reveal\.cjs"\)/, "集合详情页引用共享模块");
+  assert.match(reveal, /vault\.secretReveal/, "共享模块负责取明文");
+  assert.match(reveal, /凭据明文 · /, "弹层标题只写一份");
+
+  // 弹层实现不许再各自内联：两页都不再自己渲染 .wbv-secret 与 revealS 状态。
+  assert.doesNotMatch(secrets, /revealS/, "凭据页不再持有明文状态");
+  assert.doesNotMatch(secrets, /className: "wbv-secret"/, "凭据页不再内联明文弹层");
+  assert.doesNotMatch(secrets, /wbv-secret-form-title[\s\S]*reveal/, "明文弹层标题不再写在凭据页");
+  assert.doesNotMatch(secrets, /h\(Dialog, \{\s*\n?\s*h: h,\s*\n?\s*React: React,\s*\n?\s*title: "凭据明文/, "凭据页不再内联 Dialog 明文弹层");
+  assert.doesNotMatch(sets, /revealS/, "集合页不自己管明文状态");
+  assert.doesNotMatch(sets, /wbv-secret/, "集合页不自己渲染明文区");
+
+  // 集合详情表补的是只读的小眼睛列。
+  assert.match(sets, /label: "操作", align: "right"/, "详情表有操作列");
+  assert.match(sets, /aria-label": "查看明文"/, "图标按钮带可读名称");
+  assert.match(sets, /reveal\.show\(s\)/, "点击按行取明文");
+});
+
+test("共享明文模块：明文只活在组件 state 里，关闭即清空", () => {
+  const reveal = fs.readFileSync(path.join(dir, "ui/reveal.cjs"), "utf8");
+  // 不允许把明文写到模块级变量、window、localStorage 或 console。
+  assert.doesNotMatch(reveal, /^(var|let)\s+\w*secret\w*\s*=\s*(?!React)/m, "明文不得存模块级变量");
+  assert.doesNotMatch(reveal, /localStorage|sessionStorage|window\./);
+  assert.doesNotMatch(reveal, /console\.[a-z]+\(/);
+  assert.match(reveal, /function closeReveal/, "有关闭入口");
+  assert.match(reveal, /revealS\[1\]\(null\)/, "关闭时清空明文 state");
+  assert.match(Reveal.name, /useReveal/, "导出的是工厂函数");
 });

@@ -2914,6 +2914,132 @@ var require_lock = __commonJS({
   }
 });
 
+// packages/addons/vault/client/ui/reveal.cjs
+var require_reveal = __commonJS({
+  "packages/addons/vault/client/ui/reveal.cjs"(exports2, module2) {
+    "use strict";
+    var Dialog = require_dialog().Dialog;
+    var AskPassphrase = require_ask_passphrase();
+    function isLockedText(text) {
+      return /保险箱已锁定|请先解锁/.test(String(text || ""));
+    }
+    module2.exports = function useReveal(ctx) {
+      var React = ctx.React;
+      var h = ctx.h;
+      var api = ctx.api;
+      var C = ctx.C;
+      var onError = ctx.onError || function() {
+      };
+      var revealS = React.useState(null);
+      var unlockS = React.useState(null);
+      var pendingS = React.useState(null);
+      var noteS = React.useState("");
+      var busyS = React.useState(false);
+      function show(row, retried) {
+        if (!row) return;
+        busyS[1](true);
+        noteS[1]("");
+        C.call(api, "vault.secretReveal", { id: row.id }).then(function(r) {
+          busyS[1](false);
+          revealS[1]({ name: row.name, secret: r && r.secret || "" });
+        }).catch(function(e) {
+          busyS[1](false);
+          var text = C.errText(e);
+          if (isLockedText(text) && !retried) {
+            pendingS[1]({ id: row.id, name: row.name, retried: true });
+            unlockS[1]({ value: "", busy: false, error: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u67E5\u770B\u3002", show: false });
+            return;
+          }
+          onError(text);
+        });
+      }
+      function cancelUnlock() {
+        if (unlockS[0] && unlockS[0].busy) return;
+        unlockS[1](null);
+        pendingS[1](null);
+      }
+      function confirmUnlock() {
+        var u = unlockS[0];
+        if (!u || !u.value) return;
+        unlockS[1](Object.assign({}, u, { busy: true, error: "" }));
+        C.call(api, "vault.unlock", { passphrase: u.value }).then(function() {
+          var p = pendingS[0];
+          unlockS[1](null);
+          pendingS[1](null);
+          if (p) show(p, true);
+        }).catch(function(e) {
+          unlockS[1](Object.assign({}, u, { busy: false, error: C.errText(e) }));
+        });
+      }
+      function copyRevealed() {
+        if (!revealS[0]) return;
+        var clip = typeof navigator !== "undefined" ? navigator.clipboard : null;
+        if (!clip) {
+          noteS[1]("\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u526A\u8D34\u677F\u6743\u9650\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236\u3002");
+          return;
+        }
+        clip.writeText(revealS[0].secret).then(function() {
+          noteS[1]("\u5DF2\u590D\u5236");
+        }, function() {
+          noteS[1]("\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236\u3002");
+        });
+      }
+      function closeReveal() {
+        revealS[1](null);
+        noteS[1]("");
+      }
+      var view = h(
+        React.Fragment,
+        null,
+        unlockS[0] ? h(AskPassphrase, {
+          h,
+          React,
+          C,
+          title: "\u89E3\u9501\u4FDD\u9669\u7BB1",
+          hint: "\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002",
+          label: "\u4E3B\u53E3\u4EE4",
+          value: unlockS[0].value,
+          busy: unlockS[0].busy,
+          error: unlockS[0].error,
+          show: unlockS[0].show,
+          onChange: function(v) {
+            unlockS[1](Object.assign({}, unlockS[0], { value: v }));
+          },
+          onToggle: function() {
+            unlockS[1](Object.assign({}, unlockS[0], { show: !unlockS[0].show }));
+          },
+          onCancel: cancelUnlock,
+          onConfirm: confirmUnlock
+        }) : null,
+        revealS[0] ? h(
+          Dialog,
+          {
+            h,
+            React,
+            title: "\u51ED\u636E\u660E\u6587 \xB7 " + revealS[0].name,
+            titleId: "wbv-reveal-title",
+            onClose: closeReveal
+          },
+          h(
+            "div",
+            { className: "wbv-modal-body" },
+            h("div", { className: "wbv-secret" }, revealS[0].secret),
+            h("p", { className: "wbv-modal-sub" }, noteS[0] || "\u660E\u6587\u4E0D\u4F1A\u5199\u5165\u65E5\u5FD7\uFF1B\u590D\u5236\u540E\u8BF7\u5C3D\u5FEB\u7528\u5230\u76EE\u6807\u5904\u3002")
+          ),
+          h(
+            "div",
+            { className: "wbv-modal-foot" },
+            h(C.Btn, { h, onClick: copyRevealed }, "\u590D\u5236"),
+            h("span", { className: "wbv-grow" }),
+            h(C.Btn, { h, onClick: closeReveal }, "\u5173\u95ED")
+          )
+        ) : null
+      );
+      return { show, close: closeReveal, busy: busyS[0], view };
+    };
+  }
+});
+
 // packages/addons/vault/client/ui/kinds.cjs
 var require_kinds = __commonJS({
   "packages/addons/vault/client/ui/kinds.cjs"(exports2, module2) {
@@ -2984,12 +3110,12 @@ var require_secrets = __commonJS({
     var C = require_common();
     var P = require_page();
     var AskPassphrase = require_ask_passphrase();
-    var Dialog = require_dialog().Dialog;
     var ConfirmDialog = require_dialog().ConfirmDialog;
     var FormDialog = require_dialog().FormDialog;
     var iconLabel = require_icon_label();
     var SecretField = require_secret_field();
     var Lock2 = require_lock();
+    var Reveal = require_reveal();
     var Refresh = GLYPHS2["refresh-cw"];
     var Unlock = GLYPHS2["lock-open"];
     var Plus2 = GLYPHS2["plus"];
@@ -3014,11 +3140,13 @@ var require_secrets = __commonJS({
       var showSecretS = React.useState(false);
       var busyS = React.useState(false);
       var msgS = React.useState("");
-      var revealS = React.useState(null);
       var unlockS = React.useState(null);
       var delS = React.useState(null);
       var guard = Lock2.use({ api, C, React });
       var inflight = React.useState({ seq: 0 })[0];
+      var reveal = Reveal({ api, C, React, h, onError: function(text) {
+        msgS[1](text);
+      } });
       var rows = listS[0].rows;
       function load() {
         if (guard.locked) {
@@ -3052,7 +3180,7 @@ var require_secrets = __commonJS({
         inflight.seq += 1;
         if (guard.locked) {
           listS[1]({ loading: false, rows: [], error: "" });
-          revealS[1](null);
+          reveal.close();
           unlockS[1](null);
           delS[1](null);
           formS[1](emptyForm());
@@ -3163,27 +3291,9 @@ var require_secrets = __commonJS({
           msgS[1](C.errText(e));
         });
       }
-      function reveal(row) {
+      function revealRow(row) {
         msgS[1]("");
-        doReveal(row);
-      }
-      function doReveal(row) {
-        busyS[1](true);
-        C.call(api, "vault.secretReveal", { id: row.id }).then(function(r) {
-          busyS[1](false);
-          revealS[1]({ name: row.name, secret: r.secret });
-        }).catch(function(e) {
-          busyS[1](false);
-          msgS[1](C.errText(e));
-        });
-      }
-      function copyRevealed() {
-        if (!revealS[0] || !navigator.clipboard) return;
-        navigator.clipboard.writeText(revealS[0].secret).then(function() {
-          msgS[1]("\u5DF2\u590D\u5236");
-        }, function() {
-          msgS[1]("\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236");
-        });
+        reveal.show(row);
       }
       var setIndex = {};
       setsS[0].forEach(function(s) {
@@ -3223,7 +3333,7 @@ var require_secrets = __commonJS({
             "div",
             { className: "wbv-actions" },
             h(C.Btn, { h, kind: "ghost", onClick: function() {
-              reveal(row);
+              revealRow(row);
             } }, iconLabel(h, Eye2, "\u67E5\u770B")),
             h(C.Btn, { h, kind: "ghost", onClick: function() {
               startEdit(row);
@@ -3237,6 +3347,7 @@ var require_secrets = __commonJS({
       return h(
         "div",
         { className: "wbv" },
+        reveal.view,
         h(P.PageHead, {
           h,
           title: "\u51ED\u636E\u5E93",
@@ -3421,33 +3532,6 @@ var require_secrets = __commonJS({
           },
           onConfirm: confirmUnlock
         }) : null,
-        revealS[0] ? h(
-          Dialog,
-          {
-            h,
-            React,
-            title: "\u51ED\u636E\u660E\u6587 \xB7 " + revealS[0].name,
-            titleId: "wbv-reveal-title",
-            onClose: function() {
-              revealS[1](null);
-            }
-          },
-          h(
-            "div",
-            { className: "wbv-modal-body" },
-            h("div", { className: "wbv-secret" }, revealS[0].secret),
-            h("p", { className: "wbv-modal-sub" }, "\u660E\u6587\u4E0D\u4F1A\u5199\u5165\u65E5\u5FD7\uFF1B\u590D\u5236\u540E\u8BF7\u5C3D\u5FEB\u7528\u5230\u76EE\u6807\u5904\u3002")
-          ),
-          h(
-            "div",
-            { className: "wbv-modal-foot" },
-            h(C.Btn, { h, onClick: copyRevealed }, "\u590D\u5236"),
-            h("span", { className: "wbv-grow" }),
-            h(C.Btn, { h, onClick: function() {
-              revealS[1](null);
-            } }, "\u5173\u95ED")
-          )
-        ) : null,
         delS[0] ? h(ConfirmDialog, {
           h,
           React,
@@ -3628,7 +3712,10 @@ var require_sets = __commonJS({
     var FormDialog = require_dialog().FormDialog;
     var GLYPHS2 = require_icons2().ICONS;
     var FilterChecklist = require_filter_checklist();
+    var Reveal = require_reveal();
+    var iconLabel = require_icon_label();
     var Layers2 = GLYPHS2["layers"];
+    var Eye2 = GLYPHS2["eye"];
     module2.exports = function SetsView(props) {
       var h = props.h;
       var api = props.api;
@@ -3647,6 +3734,9 @@ var require_sets = __commonJS({
       var pickQS = React.useState("");
       var guard = Lock2.use({ api, C, React });
       var inflight = React.useState({ seq: 0 })[0];
+      var reveal = Reveal({ api, C, React, h, onError: function(text) {
+        msgS[1](text);
+      } });
       function load() {
         var seq = inflight.seq += 1;
         listS[1](function(old) {
@@ -3680,6 +3770,7 @@ var require_sets = __commonJS({
           qS[1]("");
           draftS[1](null);
           delS[1](null);
+          reveal.close();
           msgS[1]("");
           return;
         }
@@ -3798,11 +3889,13 @@ var require_sets = __commonJS({
       var secretColumns = [
         { key: "name", label: "\u540D\u79F0" },
         { key: "kind", label: "\u7C7B\u578B" },
-        { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" }
+        { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" },
+        { key: "ops", label: "\u64CD\u4F5C", align: "right" }
       ];
       return h(
         "div",
         { className: "wbv" },
+        reveal.view,
         h(P.PageHead, {
           h,
           title: "\u96C6\u5408",
@@ -3907,7 +4000,21 @@ var require_sets = __commonJS({
                     { key: s.id },
                     h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
                     h("td", null, h("span", { className: "wbv-pill" }, K.kindsText(K.kindsOf(s)))),
-                    h("td", null, C.fmtTime(s.updatedAt, lang))
+                    h("td", null, C.fmtTime(s.updatedAt, lang)),
+                    h("td", null, h(
+                      "div",
+                      { className: "wbv-actions" },
+                      h(C.Btn, {
+                        h,
+                        kind: "ghost",
+                        disabled: reveal.busy,
+                        title: "\u67E5\u770B\u660E\u6587",
+                        "aria-label": "\u67E5\u770B\u660E\u6587",
+                        onClick: function() {
+                          reveal.show(s);
+                        }
+                      }, iconLabel(h, Eye2, "\u67E5\u770B\u660E\u6587"))
+                    ))
                   );
                 }
               }),
@@ -4743,7 +4850,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.18",
+    version: "0.7.19",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
