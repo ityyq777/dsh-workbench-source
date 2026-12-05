@@ -1537,10 +1537,9 @@ var require_styles = __commonJS({
       ".wbv-check-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0}",
       ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
       ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
-      /* 集合弹窗分步表单：颜色预览与类型网格（窄宽度自动降列，不再把 8 个复选框挤成一行） */
+      /* 集合弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
       ".wbv-colorrow{display:flex;align-items:center;gap:10px}",
       ".wbv-colorchip{width:26px;height:26px;flex:none;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-accent)}",
-      ".wbv-kindgrid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 12px}",
       ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
       ".wbv-choice:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border))}",
       ".wbv-choice:has(input:checked){border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-surface))}",
@@ -3839,7 +3838,6 @@ var require_sets = __commonJS({
     var FormDialog = require_dialog().FormDialog;
     var GLYPHS2 = require_icons2().ICONS;
     var SearchPicker = require_search_picker();
-    var SecretField = require_secret_field();
     var Layers2 = GLYPHS2["layers"];
     module2.exports = function SetsView(props) {
       var h = props.h;
@@ -3855,8 +3853,6 @@ var require_sets = __commonJS({
       var msgS = React.useState("");
       var busyS = React.useState(false);
       var draftS = React.useState(null);
-      var nsD = React.useState({ name: "", kinds: ["password"], secret: "" });
-      var showSecretS = React.useState(false);
       var pickS = React.useState([]);
       var delS = React.useState(null);
       var guard = Lock2.use({ api, C, React });
@@ -3917,9 +3913,7 @@ var require_sets = __commonJS({
         });
       }
       function startCreate() {
-        draftS[1]({ name: "", description: "", color: "", secretIds: [], newSecrets: [] });
-        nsD[1]({ name: "", kinds: ["password"], secret: "" });
-        showSecretS[1](false);
+        draftS[1]({ name: "", description: "", color: "", secretIds: [] });
         msgS[1]("");
       }
       function startEdit(set) {
@@ -3928,22 +3922,8 @@ var require_sets = __commonJS({
           name: set.name,
           description: set.description || "",
           color: set.color || "",
-          secretIds: [],
-          newSecrets: []
+          secretIds: []
         });
-        nsD[1]({ name: "", kinds: ["password"], secret: "" });
-        showSecretS[1](false);
-        msgS[1]("");
-      }
-      function addNewSecret() {
-        var row = nsD[0];
-        var name = String(row.name || "").trim();
-        if (!name) return msgS[1]("\u65B0\u51ED\u636E\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A");
-        if (!String(row.secret || "")) return msgS[1]("\u65B0\u51ED\u636E\u9700\u8981\u586B\u5199\u660E\u6587");
-        if (!(row.kinds || []).length) return msgS[1]("\u65B0\u51ED\u636E\u81F3\u5C11\u8981\u9009\u4E00\u4E2A\u7C7B\u578B");
-        var list = (draftS[0].newSecrets || []).concat([{ name, kinds: row.kinds.slice(), secret: String(row.secret) }]);
-        draftS[1](Object.assign({}, draftS[0], { newSecrets: list }));
-        nsD[1]({ name: "", kinds: ["password"], secret: "" });
         msgS[1]("");
       }
       function saveDraft() {
@@ -3954,10 +3934,6 @@ var require_sets = __commonJS({
         var secrets = [];
         (d.secretIds || []).forEach(function(id) {
           secrets.push({ id });
-        });
-        (d.newSecrets || []).forEach(function(s) {
-          if (!String(s.name || "").trim() || !String(s.secret || "")) return;
-          secrets.push({ name: String(s.name).trim(), kinds: s.kinds || ["other"], secret: String(s.secret) });
         });
         var body = {
           name: String(d.name).trim(),
@@ -4373,94 +4349,6 @@ var require_sets = __commonJS({
                 );
               },
               validate: function() {
-                return "";
-              }
-            },
-            {
-              key: "new-secret",
-              label: "\u65B0\u5EFA\u51ED\u636E",
-              hint: "\u53EF\u8DF3\u8FC7\uFF1B\u4FDD\u5B58\u96C6\u5408\u65F6\u4E00\u5E76\u521B\u5EFA\u5E76\u6302\u4E0A",
-              optional: true,
-              render: function(hh) {
-                return hh(
-                  "div",
-                  { className: "wbctl-form" },
-                  hh(
-                    C.Field,
-                    { h: hh, label: "\u65B0\u51ED\u636E\u540D\u79F0", hint: "\u7559\u7A7A\u8868\u793A\u8FD9\u4E00\u6B65\u4E0D\u65B0\u5EFA\u51ED\u636E" },
-                    hh(P.Input, {
-                      h: hh,
-                      value: nsD[0].name,
-                      placeholder: "\u5982 \u5DE5\u4F5C\u90AE\u7BB1 / GitHub",
-                      onChange: function(e) {
-                        nsD[1](Object.assign({}, nsD[0], { name: e.target.value }));
-                      }
-                    })
-                  ),
-                  hh(
-                    C.Field,
-                    { h: hh, label: "\u7C7B\u578B\uFF08\u53EF\u591A\u9009\uFF09", hint: "\u81F3\u5C11\u4E00\u4E2A\uFF1B\u540C\u4E00\u6761\u51ED\u636E\u53EF\u540C\u65F6\u662F\u8D26\u53F7\u4E0E\u5BC6\u7801" },
-                    hh(
-                      "div",
-                      { className: "wbv-kindgrid" },
-                      K.kindChecks(hh, nsD[0].kinds, function(kind) {
-                        nsD[1](Object.assign({}, nsD[0], { kinds: K.toggleKind(nsD[0].kinds, kind) }));
-                      }, "\u65B0\u51ED\u636E\u7C7B\u578B")
-                    )
-                  ),
-                  hh(
-                    C.Field,
-                    { h: hh, label: "\u660E\u6587", hint: "\u53EA\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\uFF0C\u4FDD\u5B58\u540E\u754C\u9762\u4E0D\u56DE\u663E" },
-                    hh(SecretField, {
-                      h: hh,
-                      show: showSecretS[0],
-                      value: nsD[0].secret,
-                      placeholder: "\u5BC6\u7801 / \u624B\u673A\u53F7 / \u8BC1\u4EF6\u53F7 / token",
-                      onChange: function(v) {
-                        nsD[1](Object.assign({}, nsD[0], { secret: v }));
-                      },
-                      onToggle: function() {
-                        showSecretS[1](!showSecretS[0]);
-                      }
-                    })
-                  ),
-                  hh(
-                    "div",
-                    { className: "wbv-actions" },
-                    hh(C.Btn, {
-                      h: hh,
-                      disabled: busyS[0] || !String(nsD[0].name || "").trim() || !String(nsD[0].secret || ""),
-                      onClick: addNewSecret
-                    }, "\u52A0\u5165\u5F85\u5EFA\u6E05\u5355")
-                  ),
-                  (draftS[0].newSecrets || []).length ? hh("div", { className: "wbv-chips" }, draftS[0].newSecrets.map(function(sec, index) {
-                    return hh(
-                      "span",
-                      { className: "wbv-chip", key: index },
-                      hh("span", null, sec.name + " \xB7 " + K.kindsText(sec.kinds)),
-                      hh("button", {
-                        type: "button",
-                        className: "wbv-btn ghost",
-                        onClick: function() {
-                          var list = draftS[0].newSecrets.slice();
-                          list.splice(index, 1);
-                          draftS[1](Object.assign({}, draftS[0], { newSecrets: list }));
-                        }
-                      }, "\xD7")
-                    );
-                  })) : null
-                );
-              },
-              // 只有用户在本步填了任意一项时才要求三项齐全；什么都不填=跳过，已加入清单的条目不受影响。
-              validate: function() {
-                var row = nsD[0];
-                var name = String(row.name || "").trim();
-                var secret = String(row.secret || "");
-                var kinds = row.kinds || [];
-                if (!name && !secret && !kinds.length) return "";
-                if (!name) return "\u65B0\u51ED\u636E\u9700\u8981\u586B\u5199\u540D\u79F0";
-                if (!kinds.length) return "\u65B0\u51ED\u636E\u81F3\u5C11\u8981\u9009\u4E00\u4E2A\u7C7B\u578B";
-                if (!secret) return "\u65B0\u51ED\u636E\u9700\u8981\u586B\u5199\u660E\u6587";
                 return "";
               }
             }
@@ -5141,7 +5029,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.12",
+    version: "0.7.13",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

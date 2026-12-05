@@ -2,7 +2,7 @@
 /**
  * 集合页：集合可复用（挂多个分组、装多条凭据）；
  * 集合不再区分类型，条目只按 id 区分；账号本身是一条 kind=account 的凭据；
- * 弹窗里可顺手勾选已有凭据，或直接填名称/类型/明文新建一条，保存集合时一并挂上。
+ * 弹窗只做两件事：定义集合（名称/描述/颜色）与关联已有凭据；新建凭据回凭据页做。
  * 锁定态整页让位：集合名、描述与凭据名同样是业务信息，未解锁时不渲染列表/详情，
  * 也不向服务端发列表请求；解锁后自动重载。
  * 凭据选择用共享的 lib/search-picker.cjs（关键字搜索 + 多选），替换原来的原生下拉与一长条复选框。
@@ -17,7 +17,6 @@ var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 var SearchPicker = require("../../../lib/search-picker.cjs");
-var SecretField = require("../../../lib/secret-field.cjs");
 
 var Layers = GLYPHS["layers"];
 
@@ -35,9 +34,7 @@ module.exports = function SetsView(props) {
   var qS = React.useState("");
   var msgS = React.useState("");
   var busyS = React.useState(false);
-  var draftS = React.useState(null); // { id?, name, description, color, secretIds, newSecrets }
-  var nsD = React.useState({ name: "", kinds: ["password"], secret: "" }); // 弹窗里「新建凭据」的草稿行
-  var showSecretS = React.useState(false); // 集合弹窗第 3 步明文框是否临时显示
+  var draftS = React.useState(null); // { id?, name, description, color, secretIds }
   var pickS = React.useState([]); // 待加入集合的凭据 id
   var delS = React.useState(null); // { set } 删除确认
   // 未解锁守卫：锁定期间三个列表接口都不发；在途响应按序号作废，避免迟到的明文回填。
@@ -104,9 +101,7 @@ module.exports = function SetsView(props) {
   }
 
   function startCreate() {
-    draftS[1]({ name: "", description: "", color: "", secretIds: [], newSecrets: [] });
-    nsD[1]({ name: "", kinds: ["password"], secret: "" });
-    showSecretS[1](false);
+    draftS[1]({ name: "", description: "", color: "", secretIds: [] });
     msgS[1]("");
   }
 
@@ -117,23 +112,7 @@ module.exports = function SetsView(props) {
       description: set.description || "",
       color: set.color || "",
       secretIds: [],
-      newSecrets: [],
     });
-    nsD[1]({ name: "", kinds: ["password"], secret: "" });
-    showSecretS[1](false);
-    msgS[1]("");
-  }
-
-  // 弹窗里暂存一条待新建的凭据（明文只留在内存，保存时随集合一起提交）。
-  function addNewSecret() {
-    var row = nsD[0];
-    var name = String(row.name || "").trim();
-    if (!name) return msgS[1]("新凭据名称不能为空");
-    if (!String(row.secret || "")) return msgS[1]("新凭据需要填写明文");
-    if (!(row.kinds || []).length) return msgS[1]("新凭据至少要选一个类型");
-    var list = (draftS[0].newSecrets || []).concat([{ name: name, kinds: row.kinds.slice(), secret: String(row.secret) }]);
-    draftS[1](Object.assign({}, draftS[0], { newSecrets: list }));
-    nsD[1]({ name: "", kinds: ["password"], secret: "" });
     msgS[1]("");
   }
 
@@ -141,12 +120,9 @@ module.exports = function SetsView(props) {
     var d = draftS[0];
     if (!d || !String(d.name || "").trim()) return msgS[1]("集合名不能为空");
     busyS[1](true); msgS[1]("");
+    // 弹窗只挂已有凭据：提交 { id } 数组；空数组不传 secrets，后端内联新建能力与 schema 保持不动。
     var secrets = [];
     (d.secretIds || []).forEach(function (id) { secrets.push({ id: id }); });
-    (d.newSecrets || []).forEach(function (s) {
-      if (!String(s.name || "").trim() || !String(s.secret || "")) return;
-      secrets.push({ name: String(s.name).trim(), kinds: s.kinds || ["other"], secret: String(s.secret) });
-    });
     var body = {
       name: String(d.name).trim(),
       description: d.description || "",
@@ -463,69 +439,6 @@ module.exports = function SetsView(props) {
                   }))));
           },
           validate: function () { return ""; },
-        },
-        {
-          key: "new-secret",
-          label: "新建凭据",
-          hint: "可跳过；保存集合时一并创建并挂上",
-          optional: true,
-          render: function (hh) {
-            return hh("div", { className: "wbctl-form" },
-              hh(C.Field, { h: hh, label: "新凭据名称", hint: "留空表示这一步不新建凭据" },
-                hh(P.Input, {
-                  h: hh,
-                  value: nsD[0].name,
-                  placeholder: "如 工作邮箱 / GitHub",
-                  onChange: function (e) { nsD[1](Object.assign({}, nsD[0], { name: e.target.value })); },
-                })),
-              hh(C.Field, { h: hh, label: "类型（可多选）", hint: "至少一个；同一条凭据可同时是账号与密码" },
-                hh("div", { className: "wbv-kindgrid" },
-                  K.kindChecks(hh, nsD[0].kinds, function (kind) {
-                    nsD[1](Object.assign({}, nsD[0], { kinds: K.toggleKind(nsD[0].kinds, kind) }));
-                  }, "新凭据类型"))),
-              hh(C.Field, { h: hh, label: "明文", hint: "只在本机加密保存，保存后界面不回显" },
-                hh(SecretField, {
-                  h: hh,
-                  show: showSecretS[0],
-                  value: nsD[0].secret,
-                  placeholder: "密码 / 手机号 / 证件号 / token",
-                  onChange: function (v) { nsD[1](Object.assign({}, nsD[0], { secret: v })); },
-                  onToggle: function () { showSecretS[1](!showSecretS[0]); },
-                })),
-              hh("div", { className: "wbv-actions" },
-                hh(C.Btn, {
-                  h: hh,
-                  disabled: busyS[0] || !String(nsD[0].name || "").trim() || !String(nsD[0].secret || ""),
-                  onClick: addNewSecret,
-                }, "加入待建清单")),
-              (draftS[0].newSecrets || []).length
-                ? hh("div", { className: "wbv-chips" }, draftS[0].newSecrets.map(function (sec, index) {
-                    return hh("span", { className: "wbv-chip", key: index },
-                      hh("span", null, sec.name + " · " + K.kindsText(sec.kinds)),
-                      hh("button", {
-                        type: "button",
-                        className: "wbv-btn ghost",
-                        onClick: function () {
-                          var list = draftS[0].newSecrets.slice();
-                          list.splice(index, 1);
-                          draftS[1](Object.assign({}, draftS[0], { newSecrets: list }));
-                        },
-                      }, "×"));
-                  }))
-                : null);
-          },
-          // 只有用户在本步填了任意一项时才要求三项齐全；什么都不填=跳过，已加入清单的条目不受影响。
-          validate: function () {
-            var row = nsD[0];
-            var name = String(row.name || "").trim();
-            var secret = String(row.secret || "");
-            var kinds = row.kinds || [];
-            if (!name && !secret && !kinds.length) return "";
-            if (!name) return "新凭据需要填写名称";
-            if (!kinds.length) return "新凭据至少要选一个类型";
-            if (!secret) return "新凭据需要填写明文";
-            return "";
-          },
         },
       ],
       submitting: busyS[0],

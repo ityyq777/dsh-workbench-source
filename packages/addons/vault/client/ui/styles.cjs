@@ -70,10 +70,9 @@ module.exports = [
   ".wbv-check-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0}",
   ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
   ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
-  /* 集合弹窗分步表单：颜色预览与类型网格（窄宽度自动降列，不再把 8 个复选框挤成一行） */
+  /* 集合弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
   ".wbv-colorrow{display:flex;align-items:center;gap:10px}",
   ".wbv-colorchip{width:26px;height:26px;flex:none;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-accent)}",
-  ".wbv-kindgrid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 12px}",
   ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
   ".wbv-choice:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border))}",
   ".wbv-choice:has(input:checked){border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-surface))}",

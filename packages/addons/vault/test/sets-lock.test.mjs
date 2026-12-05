@@ -5,7 +5,8 @@
  * - 锁定态整页让位：不渲染集合/凭据/分组信息，也不发列表与详情请求，只留锁定提示卡；
  * - 解锁后正常渲染集合列表、凭据名与操作入口；
  * - 解锁后「加入凭据」是共享 SearchPicker（关键字搜索 + 多选 + chip 回显），不再是原生下拉；
- * - 弹窗里的凭据选择同样是 SearchPicker。
+ * - 弹窗里的凭据选择同样是 SearchPicker；
+ * - 集合弹窗只有两步（基本信息 / 关联凭据），新建凭据整步已移除。
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -245,7 +246,7 @@ function toStep2(view, name) {
   return view.paint();
 }
 
-test("解锁态：集合弹窗分三步，凭据选择在第二步且是共享选择器", async () => {
+test("解锁态：集合弹窗分两步，凭据选择在第二步且是共享选择器", async () => {
   const api = makeApi(false);
   const view = mountSets(api);
   await settle(view);
@@ -255,12 +256,16 @@ test("解锁态：集合弹窗分三步，凭据选择在第二步且是共享�
   const labels = texts(step1);
   assert.match(labels, /基本信息/, "第一步是基本信息");
   assert.match(labels, /关联凭据/, "步骤条列出第二步");
-  assert.match(labels, /新建凭据/, "步骤条列出第三步");
+  assert.doesNotMatch(labels, /新建凭据/, "集合弹窗不再兼任新建凭据入口");
+  assert.match(labels, /1 \/ 2/, "步骤计数按两步算");
   assert.equal(byClass(step1, "wbv-picker").length, 0, "第一步不渲染凭据选择");
 
   const tree = toStep2(view, "工作集合");
   assert.equal(byClass(tree, "wbv-picker").length, 1, "第二步是共享凭据选择器");
   assert.match(texts(tree), /空集合也能保存/, "第二步给出可选提示");
+  assert.match(texts(tree), /2 \/ 2/, "末步进度显示 2 / 2");
+  assert.ok(buttonByText(tree, "保存"), "末步按钮直接是保存");
+  assert.equal(buttonByText(tree, "下一步"), null, "末步不再出现下一步");
 
   byClass(tree, "wbv-picker-btn")[0].props.onClick({ stopPropagation() {} });
   const open = view.paint();
@@ -271,7 +276,7 @@ test("解锁态：集合弹窗分三步，凭据选择在第二步且是共享�
   assert.match(labelOf(trigger), /选择凭据 · 1/, "触发按钮应显示已选数量");
 });
 
-test("解锁态：空名拦在第一步；第三步骤网格与明文遮罩可切换、重开不残留", async () => {
+test("解锁态：空名拦在第一步；弹窗只剩两步，新建凭据整步不存在", async () => {
   const api = makeApi(false);
   const view = mountSets(api);
   await settle(view);
@@ -283,24 +288,44 @@ test("解锁态：空名拦在第一步；第三步骤网格与明文遮罩可�
   assert.equal(byClass(tree, "wbv-picker").length, 0, "校验失败停在第 1 步");
 
   tree = toStep2(view, "工作集合");
-  buttonByText(tree, "下一步").props.onClick();
-  const step3 = view.paint();
-  assert.equal(byClass(step3, "wbv-kindgrid").length, 1, "类型多选放进网格");
-  assert.equal(walk(step3, []).filter((n) => n.props?.["aria-label"] === "新凭据类型").length, 1, "类型组仍在");
-  const masked = walk(step3, []).filter((n) => n.type === "input" && n.props.type === "password")[0];
-  assert.ok(masked, "明文默认遮罩");
+  const flat = walk(tree, []);
+  assert.equal(byClass(tree, "wbv-kindgrid").length, 0, "类型网格随第三步一起移除");
+  assert.equal(flat.filter((n) => n.props?.["aria-label"] === "新凭据类型").length, 0, "没有新凭据类型组");
+  assert.equal(flat.filter((n) => n.type === "input" && n.props.type === "password").length, 0, "弹窗里没有明文输入");
+  assert.equal(flat.filter((n) => n.type === "button" && labelOf(n) === "加入待建清单").length, 0, "没有加入待建清单入口");
+  assert.doesNotMatch(texts(tree), /新建凭据|新凭据名称|新凭据需要/, "弹窗里找不到新建凭据相关文案");
 
-  const eye = walk(step3, []).filter((n) => n.type === "button" && n.props?.["aria-label"] === "显示明文")[0];
-  assert.ok(eye, "眼睛按钮带可读标签");
-  eye.props.onClick({ preventDefault() {}, stopPropagation() {}, currentTarget: null });
-  const shown = view.paint();
-  assert.ok(walk(shown, []).some((n) => n.type === "input" && n.props.type === "text"), "点眼睛后显示明文");
-
-  buttonByText(shown, "取消").props.onClick();
+  // 重开不残留：取消后再新建，仍从第一步开始，第二步只有凭据选择。
+  buttonByText(tree, "取消").props.onClick();
   buttonByText(view.paint(), "新建集合").props.onClick();
   assert.match(texts(view.paint()), /基本信息/, "重开回到第一步");
-  let again = toStep2(view, "二次打开");
-  buttonByText(again, "下一步").props.onClick();
-  again = view.paint();
-  assert.ok(walk(again, []).some((n) => n.type === "input" && n.props.type === "password"), "重开后明文重新遮罩");
+  const again = toStep2(view, "二次打开");
+  assert.equal(byClass(again, "wbv-picker").length, 1, "第二步仍然只有共享凭据选择器");
+  assert.equal(walk(again, []).filter((n) => n.type === "input" && n.props.type === "password").length, 0, "重开后也没有明文入口");
+});
+
+test("解锁态：只挂已有凭据保存，提交 { id } 形式且空集合不带 secrets", async () => {
+  const api = makeApi(false);
+  const view = mountSets(api);
+  await settle(view);
+
+  // 不选凭据直接保存：能存空集合，body 里不带 secrets。
+  let tree = toStep2(view, "空集合");
+  buttonByText(tree, "保存").props.onClick();
+  await flush();
+  const empty = api.calls.filter((c) => c.action === "vault.setCreate").pop();
+  assert.ok(empty, "空集合也能保存");
+  assert.equal("secrets" in empty.args, false, "没有挂凭据时不传 secrets 字段");
+
+  // 勾一条已有凭据再保存：只提交 { id }，不再拼内联明文对象。
+  tree = toStep2(view, "工作集合");
+  byClass(tree, "wbv-picker-btn")[0].props.onClick({ stopPropagation() {} });
+  tree = view.paint();
+  walk(byClass(tree, "wbck-opt")[0], []).filter((n) => n.type === "input")[0].props.onChange({});
+  tree = view.paint();
+  buttonByText(tree, "保存").props.onClick();
+  await flush();
+  const saved = api.calls.filter((c) => c.action === "vault.setCreate").pop();
+  assert.deepEqual(saved.args.secrets, [{ id: "sec_1" }], "只提交已有凭据的 id");
+  assert.doesNotMatch(JSON.stringify(saved.args.secrets), /secret|name|kinds/, "不残留内联新建字段");
 });

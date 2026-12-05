@@ -162,12 +162,13 @@ test("分组页：创建时先 groupCreate 再逐个 groupAttachSet，Esc 可关
   assert.match(src, /个集合挂载失败/);
 });
 
-test("集合页：不再选集合类型/填账号，凭据类型改为多选", () => {
+test("集合页：不再选集合类型/填账号；凭据弹窗的类型多选保留在凭据页", () => {
   const sets = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
   assert.doesNotMatch(sets, /集合类型/, "集合不再区分类型");
   assert.doesNotMatch(sets, /accountText|draftS\[0\]\.account/, "集合不再有账号字段");
-  assert.match(sets, /K\.kindChecks/);
-  assert.match(sets, /kinds: \["password"\]/);
+  // 集合弹窗第三步（新建凭据）已移除，类型多选只剩凭据页一份，别在集合页复活。
+  assert.doesNotMatch(sets, /K\.kindChecks/, "集合弹窗不再有类型多选");
+  assert.doesNotMatch(sets, /kinds: \["password"\]/, "不再有新建凭据的默认类型");
 
   const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
   assert.match(secrets, /类型（可多选）/);
@@ -176,23 +177,21 @@ test("集合页：不再选集合类型/填账号，凭据类型改为多选", (
   assert.match(secrets, /kinds: K\.kindsOf\(row\)/);
 });
 
-test("集合页：新建/编辑弹窗里可勾已有凭据，也可填明文新建一条随集合保存", () => {
+test("集合页：弹窗只剩两步，只关联已有凭据，新建凭据入口不在弹窗里", () => {
   const src = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
   assert.match(src, /FormDialog/, "集合弹窗改用分步外壳");
   assert.match(src, /"基本信息"/);
   assert.match(src, /"关联凭据"/);
-  assert.match(src, /"新建凭据"/);
-  assert.match(src, /新凭据名称/);
-  assert.match(src, /只在本机加密保存/);
-  assert.match(src, /SecretField/, "明文改用共享小眼睛控件");
-  assert.match(src, /wbv-kindgrid/, "类型多选改用可换行网格");
-  assert.match(src, /function addNewSecret\(\)/);
-  assert.match(src, /newSecrets/);
-  assert.match(src, /if \(secrets\.length\) body\.secrets = secrets/);
-  assert.match(src, /"加入待建清单"/);
+  assert.doesNotMatch(src, /"新建凭据"/, "第三步已移除");
+  assert.doesNotMatch(src, /新凭据名称/, "弹窗里不再有新建凭据字段");
+  assert.doesNotMatch(src, /SecretField/, "明文输入随第三步一起移除");
+  assert.doesNotMatch(src, /wbv-kindgrid/, "类型网格不复存在");
+  assert.doesNotMatch(src, /addNewSecret|newSecrets|加入待建清单/, "新建凭据的草稿与入口删净");
+  assert.match(src, /if \(secrets\.length\) body\.secrets = secrets/, "数组为空时不传 secrets");
+  assert.match(src, /secrets\.push\(\{ id: id \}\)/, "只提交已有凭据的 id");
   const actions = fs.readFileSync(path.join(dir, "../lib/domain/actions-sets.js"), "utf8");
   assert.match(actions, /vault\.writeSecretToSet/);
-  assert.match(actions, /secrets: SECRETS_INPUT/);
+  assert.match(actions, /secrets: SECRETS_INPUT/, "后端内联新建能力与 schema 不动");
 });
 
 test("弹层统一走共享 overlay：视图里不再手拼遮罩，外壳只保留一份", () => {
