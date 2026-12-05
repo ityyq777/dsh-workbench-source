@@ -73,7 +73,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.28.0";
+export const SHELL_VERSION = "0.29.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -551,11 +551,11 @@ export function apply(ctx: any): void {
       description: "定时、域事件或手动触发白名单 action；规则随备份迁移，运行记录只在本机",
       version: SHELL_VERSION,
       category: "auto",
-      // 平台表统一是临时性质；规则进包这件事由后续「按表勾选备份」任务重新定口径。
+      // 按表备份后重新定口径：规则与内置覆盖进备份（持久），运行记录只在本机（临时）。
       tables: [
-        { name: "host_automation_rule", persistence: "ephemeral" as const, label: "自动化规则" },
+        { name: "host_automation_rule", persistence: "persistent" as const, backupKey: "rules", label: "自动化规则" },
         { name: "host_automation_run", persistence: "ephemeral" as const, label: "自动化运行记录" },
-        { name: "host_automation_meta", persistence: "ephemeral" as const, label: "自动化设置" },
+        { name: "host_automation_meta", persistence: "persistent" as const, backupKey: "builtin", label: "自动化设置" },
       ],
       sync: { tables: [] },
       exportData: () => automation.exportData(),

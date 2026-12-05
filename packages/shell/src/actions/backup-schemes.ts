@@ -15,7 +15,9 @@ const CLOUD_ONLY: DomainConfigCondition = { dependent_config_key: "cloud.mode", 
 export const preferenceItems = [
   // uiType 与 labelKey 也写在声明里：表单只按声明取值与取词，不再按 id 写分支。
   { id: "backup.exportFormat", type: "select", uiType: "select", group: "数据备份", label: "默认导出格式", description: "打开备份页时使用的导出格式。", default: "zip", options: formats.map((value) => ({ value, labelKey: "backup_fmt_" + value })) },
-  { id: "backup.moduleIds", type: "modules", uiType: "modules", group: "数据备份", label: "默认备份模块", description: "未指定时选中全部可导出的模块，空列表表示不预选模块。", default: null },
+  // 勾选单位是表（v2）：`域.表名`；旧值 backup.moduleIds 仍被读取，备份页按它的模块展开成表。
+  { id: "backup.tableIds", type: "modules", uiType: "tables", group: "数据备份", label: "默认备份表", description: "未指定时选中全部可备份的持久表，空列表表示不预选；临时表与未声明表不在此列。", default: null },
+  { id: "backup.moduleIds", type: "modules", uiType: "modules", group: "数据备份", label: "默认备份模块（旧）", description: "已由「默认备份表」取代；保留是为了迁移旧方案，新方案请改用表级预选。", default: null },
   // 云端相关项统一按「当前云端类型」声明：仅本机时整组不渲染（条件由宿主判定，组件不再手写分支）。
   { id: "cloud.conflictLimit", type: "number", uiType: "slider", group: "云端", label: "冲突列表条数", description: "云端同步页显示的最近冲突记录上限。", default: 20, min: 1, max: 100, step: 1, condition: CLOUD_ONLY },
   // 同步调度三项：控制后台自动同步的时机与频率，只落本机方案，不参与云同步。
@@ -35,7 +37,7 @@ validateConfigConditions("host-preferences", preferenceItems.map((item) => {
   } as DomainConfigItemDecl;
   if (item.type === "boolean") Object.assign(decl, { uiType: "switch", valueType: "boolean" });
   else if (item.type === "select") Object.assign(decl, { uiType: "select", valueType: "string", options: (item as { options?: unknown[] }).options });
-  else if (item.type === "modules") Object.assign(decl, { uiType: "modules", valueType: "string[]" });
+  else if (item.type === "modules") Object.assign(decl, { uiType: (item as { uiType?: string }).uiType || "modules", valueType: "string[]" });
   else Object.assign(decl, { uiType: "input", valueType: "number", min: (item as { min?: number }).min, max: (item as { max?: number }).max });
   const condition = (item as { condition?: DomainConfigItemDecl["condition"] }).condition;
   if (condition) decl.condition = condition;
@@ -57,6 +59,10 @@ export function preferenceValue(id: string, raw: unknown): unknown {
   if (id === "backup.moduleIds") {
     if (raw === null) return null;
     if (Array.isArray(raw) && raw.length <= 256 && raw.every(v => typeof v === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(v))) return [...new Set(raw)];
+  }
+  if (id === "backup.tableIds") {
+    if (raw === null) return null;
+    if (Array.isArray(raw) && raw.length <= 512 && raw.every(v => typeof v === "string" && /^[a-z][a-z0-9_-]{2,63}\.[A-Za-z_][A-Za-z0-9_]{0,63}$/.test(v))) return [...new Set(raw)];
   }
   throw new Error("无效的宿主偏好值：" + id);
 }

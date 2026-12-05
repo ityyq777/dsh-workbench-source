@@ -170,6 +170,9 @@ function itemControl(props) {
   if (ui === "modules") {
     return moduleControl(props);
   }
+  if (ui === "tables") {
+    return moduleControl(props, props.tables, "config_backup_tables", "config_backup_tables_all");
+  }
   return h("input", {
     className: "wb-input",
     type: "text",
@@ -181,14 +184,17 @@ function itemControl(props) {
   });
 }
 
-/** 备份模块多选：`null` 表示「全部可导出模块」，与 backup.moduleIds 的存储语义一致。 */
-function moduleControl(props) {
+/**
+ * 多选清单：备份的勾选单位是表（`域.表名`），也兼容旧的模块清单。
+ * `null` 表示「全部可备份项」，与 backup.tableIds / backup.moduleIds 的存储语义一致。
+ */
+function moduleControl(props, items, legendKey, allKey) {
   var t = props.t || function (key) { return key; };
   var selected = props.value;
   var all = !Array.isArray(selected);
-  var modules = Array.isArray(props.modules) ? props.modules : [];
+  var modules = Array.isArray(items) ? items : Array.isArray(props.modules) ? props.modules : [];
   return h("fieldset", { className: "wbh-modules", disabled: Boolean(props.disabled) },
-    h("legend", null, t("config_modules")),
+    h("legend", null, t(legendKey || "config_modules")),
     h("label", null,
       h("input", {
         type: "checkbox",
@@ -197,7 +203,7 @@ function moduleControl(props) {
           props.onCommit(event.target.checked ? null : modules.map(function (entry) { return entry.id; }));
         },
       }),
-      t("config_dynamic_all")),
+      t(allKey || "config_dynamic_all")),
     modules.map(function (entry) {
       return h("label", { key: entry.id },
         h("input", {

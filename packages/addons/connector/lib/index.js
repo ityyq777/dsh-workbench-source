@@ -33,7 +33,7 @@ export function createDomain(host) {
     category: "auto",
     // 只有来源定义随备份与同步；游标状态、条目与运行记录都留在本机。
     tables: [
-      { name: "connector_source", persistence: "persistent" },
+      { name: "connector_source", persistence: "persistent", backupKey: "sources" },
       { name: "connector_source_state", persistence: "ephemeral" },
       { name: "connector_item", persistence: "ephemeral" },
       { name: "connector_run", persistence: "ephemeral" },

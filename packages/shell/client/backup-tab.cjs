@@ -1,4 +1,5 @@
-// 数据备份页：模块勾选 + 导出格式（zip/json/csv/txt）+ 拖拽导入 + 结果回执。
+// 数据备份页：表勾选（模块折叠分组）+ 导出格式（zip/json/csv/txt）+ 拖拽导入 + 结果回执。
+// 勾选单位是表：临时表、未声明表与内嵌表列出但置灰，说明为什么不能备份。
 // 组件独立成文件，避免 system-tabs.cjs 继续膨胀；依赖由 createSystemTabs 注入。
 module.exports = function createBackupTab(react, jsx) {
   var FORMATS = [
@@ -30,12 +31,42 @@ module.exports = function createBackupTab(react, jsx) {
     });
   }
 
+  /** 把插件公开的表声明归一成备份条目：只认持久且有独立导出键的表。 */
+  function tableEntriesOf(addon) {
+    var defs = addon.tableDefs || [];
+    var declared = defs.length ? defs : (addon.tables || []).map(function (name) { return { name: name }; });
+    return declared.map(function (def) {
+      var persistence = def.persistence === "persistent" || def.persistence === "ephemeral" ? def.persistence : "undeclared";
+      var embedded = def.backupKey === null;
+      return {
+        ref: addon.id + "." + def.name,
+        domain: addon.id,
+        moduleTitle: addon.title || addon.id,
+        moduleVersion: addon.version,
+        name: def.name,
+        label: def.label || def.name,
+        persistence: persistence,
+        embedded: embedded,
+        backupable: persistence === "persistent" && !embedded,
+        reason: persistence !== "persistent" ? persistence : embedded ? "embedded" : "",
+      };
+    });
+  }
+
   function BackupTab(props) {
     var t = props.t;
     var addons = props.addons || [];
     var exportable = addons.filter(function (a) { return a && a.backup && a.backup.export; });
+    var groups = exportable.map(function (a) {
+      var entries = tableEntriesOf(a);
+      return { addon: a, entries: entries, backupable: entries.filter(function (x) { return x.backupable; }) };
+    });
+    var allTables = [];
+    groups.forEach(function (g) { g.entries.forEach(function (x) { allTables.push(x); }); });
+    var backupable = allTables.filter(function (x) { return x.backupable; });
     var preferences = props.preferences || {};
-    var preferredIds = preferences["backup.moduleIds"];
+    var preferred = preferences["backup.tableIds"];
+    var legacyModules = preferences["backup.moduleIds"];
     var stSel = react.useState({}); var selected = stSel[0]; var setSelected = stSel[1];
     var stBusy = react.useState(""); var busy = stBusy[0]; var setBusy = stBusy[1];
     var stMsg = react.useState(null); var msg = stMsg[0]; var setMsg = stMsg[1];
@@ -50,64 +81,97 @@ module.exports = function createBackupTab(react, jsx) {
     var stClearDone = react.useState(null); var clearDone = stClearDone[0]; var setClearDone = stClearDone[1];
     var fileRef = react.useRef(null);
 
-    function isSelected(id) {
-      if (Object.hasOwn(selected, id)) return selected[id];
-      return !Array.isArray(preferredIds) || preferredIds.includes(id);
+    // 预选来源：优先按表（backup.tableIds）；老偏好 backup.moduleIds 迁移成「这些模块的全部可备份表」。
+    function isSelected(ref) {
+      if (Object.hasOwn(selected, ref)) return selected[ref];
+      if (Array.isArray(preferred)) return preferred.indexOf(ref) >= 0;
+      if (Array.isArray(legacyModules)) {
+        var domain = ref.split(".")[0];
+        return legacyModules.indexOf(domain) >= 0;
+      }
+      return true;
     }
-    var chosen = exportable.filter(function (a) { return isSelected(a.id); });
-    var allSelected = exportable.length > 0 && chosen.length === exportable.length;
-    function toggle(id) {
+    var chosen = backupable.filter(function (x) { return isSelected(x.ref); });
+    var allSelected = backupable.length > 0 && chosen.length === backupable.length;
+    function toggle(ref) {
       var next = Object.assign({}, selected);
-      next[id] = !isSelected(id);
+      next[ref] = !isSelected(ref);
+      setSelected(next);
+    }
+    function moduleSelected(group) {
+      var on = group.backupable.filter(function (x) { return isSelected(x.ref); }).length;
+      if (!group.backupable.length) return false;
+      return on === group.backupable.length ? true : on ? "mixed" : false;
+    }
+    function selectModule(group, flag) {
+      var next = Object.assign({}, selected);
+      group.backupable.forEach(function (x) { next[x.ref] = flag; });
       setSelected(next);
     }
     function selectAll(flag) {
       var next = {};
-      exportable.forEach(function (a) { next[a.id] = flag; });
+      backupable.forEach(function (x) { next[x.ref] = flag; });
       setSelected(next);
     }
-    function policyOf(id) { return policies[id] || "newest"; }
+    function policyOf(ref) { return policies[ref] || "newest"; }
     function policyLabel(policy) {
       if (policy === "skip") return t("backup_dup_skip");
       if (policy === "overwrite") return t("backup_dup_overwrite");
       return t("backup_dup_newest");
     }
-    function setPolicy(id, value) {
-      setPolicies(function (prev) { var next = Object.assign({}, prev); next[id] = value; return next; });
+    function setPolicy(group, value) {
+      setPolicies(function (prev) {
+        var next = Object.assign({}, prev);
+        group.backupable.forEach(function (x) { next[x.ref] = value; });
+        return next;
+      });
     }
     function toggleConfig(id) {
       setOpenConfig(function (prev) { var next = Object.assign({}, prev); next[id] = !next[id]; return next; });
     }
-    // 清空确认词必须与宿主 CLEAR_CONFIRM 完全一致，服务端还会再校验一次。
-  var CLEAR_PHRASE = "清空全部数据";
-  var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
-  function doClear() {
-    if (!clearArmed || busy) return;
-    setBusy("clear");
-    setClearMsg(null);
-    fetch("/workbench/api/data/clear", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ confirm: clearPhrase.trim() }),
-    }).then(function (res) {
-      return res.json().catch(function () { return null; }).then(function (data) { return { status: res.status, data: data }; });
-    }).then(function (r) {
-      setBusy("");
-      var d = r.data || {};
-      if (r.status === 200 && d.ok) {
-        setClearDone(d);
-        setClearPhrase("");
-        return;
+    function tableBadge(x) {
+      if (x.persistence !== "persistent") {
+        return jsx.jsx("span", { className: "wb-backup-tag is-" + x.persistence, children: t(x.persistence === "ephemeral" ? "backup_table_ephemeral" : "backup_table_undeclared") });
       }
-      var text = d.code === "sync_running" ? t("clear_sync_busy") : (d.error || t("clear_failed"));
-      setClearMsg(text);
-    }).catch(function (e) {
-      setBusy("");
-      setClearMsg(String((e && e.message) || e));
-    });
-  }
+      if (x.embedded) return jsx.jsx("span", { className: "wb-backup-tag is-embedded", children: t("backup_table_embedded") });
+      return null;
+    }
+    function tableHint(x) {
+      if (x.persistence === "ephemeral") return t("backup_table_ephemeral_hint");
+      if (x.persistence === "undeclared") return t("backup_table_undeclared_hint");
+      if (x.embedded) return t("backup_table_embedded_hint");
+      return "";
+    }
+    // 清空确认词必须与宿主 CLEAR_CONFIRM 完全一致，服务端还会再校验一次。
+    var CLEAR_PHRASE = "清空全部数据";
+    var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
+    function doClear() {
+      if (!clearArmed || busy) return;
+      setBusy("clear");
+      setClearMsg(null);
+      fetch("/workbench/api/data/clear", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ confirm: clearPhrase.trim() }),
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (data) { return { status: res.status, data: data }; });
+      }).then(function (r) {
+        setBusy("");
+        var d = r.data || {};
+        if (r.status === 200 && d.ok) {
+          setClearDone(d);
+          setClearPhrase("");
+          return;
+        }
+        var text = d.code === "sync_running" ? t("clear_sync_busy") : (d.error || t("clear_failed"));
+        setClearMsg(text);
+      }).catch(function (e) {
+        setBusy("");
+        setClearMsg(String((e && e.message) || e));
+      });
+    }
 
-  function statusLabel(status) {
+    function statusLabel(status) {
       if (status === "ok") return t("backup_ok");
       if (status === "partial") return t("backup_partial");
       if (status === "skipped") return t("backup_skipped_status");
@@ -120,13 +184,13 @@ module.exports = function createBackupTab(react, jsx) {
 
     function doExport() {
       if (busy) return;
-      var ids = chosen.map(function (a) { return a.id; });
-      if (!ids.length) { setMsg({ kind: "err", text: t("backup_select_required") }); return; }
+      var refs = chosen.map(function (x) { return x.ref; });
+      if (!refs.length) { setMsg({ kind: "err", text: t("backup_export_pick_tables") }); return; }
       setBusy("export");
       setMsg(null);
       setReport(null);
       setExported(null);
-      var url = "/workbench/api/backup/export?modules=" + ids.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
+      var url = "/workbench/api/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
       fetch(url).then(function (r) {
         if (!r.ok) {
           return r.json().catch(function () { return {}; }).then(function (j) {
@@ -146,15 +210,12 @@ module.exports = function createBackupTab(react, jsx) {
           a.remove();
           setTimeout(function () { URL.revokeObjectURL(href); }, 1500);
           setMsg({ kind: "ok", text: t("backup_download_started") });
-          var rows = [];
-          chosen.forEach(function (a) {
-            var tables = a.tables || [];
-            if (!tables.length) rows.push({ id: a.id + ":*", table: t("backup_no_tables"), module: a.title || a.id, version: a.version });
-            tables.forEach(function (table) {
-              rows.push({ id: a.id + ":" + table, table: table, module: a.title || a.id, version: a.version });
-            });
+          var rows = chosen.map(function (x) {
+            return { id: x.ref, table: x.label, name: x.name, module: x.moduleTitle, version: x.moduleVersion };
           });
-          setExported({ format: format, filename: name, size: blob.size, rows: rows, moduleCount: chosen.length });
+          setExported({ format: format, filename: name, size: blob.size, rows: rows, moduleCount: groups.filter(function (g) {
+            return g.backupable.some(function (x) { return isSelected(x.ref); });
+          }).length });
         });
       }).catch(function (e) {
         setMsg({ kind: "err", text: t("backup_export_failed") + "：" + String((e && e.message) || e) });
@@ -167,7 +228,7 @@ module.exports = function createBackupTab(react, jsx) {
       setMsg(null);
       setReport(null);
       var policyMap = {};
-      exportable.forEach(function (a) { policyMap[a.id] = policyOf(a.id); });
+      backupable.forEach(function (x) { policyMap[x.ref] = policyOf(x.ref); });
       fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file })
         .then(function (r) {
           if (r.status === 422) {
@@ -185,7 +246,9 @@ module.exports = function createBackupTab(react, jsx) {
           });
         })
         .catch(function (e) {
-          setMsg({ kind: "err", text: t("backup_import_failed") + "：" + String((e && e.message) || e) });
+          var text = String((e && e.message) || e);
+          if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
+          setMsg({ kind: "err", text: t("backup_import_failed") + "：" + text });
         })
         .then(function () { setBusy(""); });
     }
@@ -210,11 +273,11 @@ module.exports = function createBackupTab(react, jsx) {
     return jsx.jsxs("div", { className: "wb-backup", children: [
       jsx.jsxs("div", { className: "wb-card wb-backup-overview", children: [
         jsx.jsxs("div", { className: "wb-backup-overview-main", children: [
-          jsx.jsx("div", { className: "wb-backup-overview-title", children: t("backup_modules") }),
-          jsx.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_count").replace("{n}", String(chosen.length)).replace("{all}", String(exportable.length)) }),
+          jsx.jsx("div", { className: "wb-backup-overview-title", children: t("backup_tables_title") }),
+          jsx.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_tables").replace("{n}", String(chosen.length)).replace("{all}", String(backupable.length)) }),
         ] }),
         jsx.jsxs("div", { className: "wb-backup-toolbar", children: [
-          jsx.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !exportable.length || allSelected, onClick: function () { selectAll(true); }, children: t("backup_select_all") }),
+          jsx.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !backupable.length || allSelected, onClick: function () { selectAll(true); }, children: t("backup_select_all") }),
           jsx.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !chosen.length, onClick: function () { selectAll(false); }, children: t("backup_clear") }),
         ] }),
       ] }),
@@ -223,26 +286,28 @@ module.exports = function createBackupTab(react, jsx) {
         jsx.jsxs("section", { className: "wb-card wb-backup-modules", children: [
           jsx.jsxs("div", { className: "wb-sec", children: [
             jsx.jsx("h3", { children: t("backup_modules_title") }),
-            jsx.jsx("span", { className: "wb-hint", children: t("backup_modules_hint") }),
+            jsx.jsx("span", { className: "wb-hint", children: t("backup_tables_hint") }),
           ] }),
-          exportable.length
-            ? jsx.jsx("div", { className: "wb-backup-list", children: exportable.map(function (a) {
+          groups.length
+            ? jsx.jsx("div", { className: "wb-backup-list", children: groups.map(function (g) {
+                var a = g.addon;
                 var open = !!openConfig[a.id];
-                var sel = isSelected(a.id);
-                var tables = a.tables || [];
-                return jsx.jsxs("div", { className: "wb-backup-item" + (sel ? " on" : ""), children: [
+                var sel = moduleSelected(g);
+                var picked = g.backupable.filter(function (x) { return isSelected(x.ref); }).length;
+                return jsx.jsxs("div", { className: "wb-backup-item" + (picked ? " on" : ""), children: [
                   jsx.jsxs("div", { className: "wb-backup-row" + (open ? " open" : ""), children: [
                     jsx.jsxs("label", { className: "wb-backup-row-main", children: [
-                      jsx.jsx("input", { type: "checkbox", checked: sel, onChange: function () { toggle(a.id); } }),
+                      jsx.jsx("input", {
+                        type: "checkbox",
+                        checked: sel === true,
+                        disabled: !g.backupable.length,
+                        ref: function (node) { if (node) node.indeterminate = sel === "mixed"; },
+                        onChange: function () { selectModule(g, sel !== true); },
+                      }),
                       jsx.jsxs("span", { className: "wb-backup-main", children: [
                         jsx.jsxs("span", { className: "wb-backup-name", children: [a.title || a.id, jsx.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
                         jsx.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
-                        tables.length
-                          ? jsx.jsx("span", { className: "wb-backup-tables", children: tables.map(function (tb) {
-                              return jsx.jsx("span", { className: "wb-backup-chip", children: tb }, tb);
-                            }) })
-                          : jsx.jsx("span", { className: "wb-backup-meta", children: t("backup_no_tables") }),
-                        a.description ? jsx.jsx("span", { className: "wb-backup-meta", children: a.description }) : null,
+                        jsx.jsx("span", { className: "wb-backup-meta", children: t("backup_table_count").replace("{n}", String(g.entries.length)).replace("{m}", String(picked)) }),
                       ] }),
                     ] }),
                     jsx.jsx("button", {
@@ -260,8 +325,9 @@ module.exports = function createBackupTab(react, jsx) {
                     jsx.jsx("select", {
                       className: "wb-select",
                       "aria-label": t("backup_dup_policy"),
-                      value: policyOf(a.id),
-                      onChange: function (e) { setPolicy(a.id, e.target.value); },
+                      value: policyOf(g.backupable.length ? g.backupable[0].ref : a.id),
+                      disabled: !g.backupable.length,
+                      onChange: function (e) { setPolicy(g, e.target.value); },
                       children: [
                         jsx.jsx("option", { value: "newest", children: t("backup_dup_newest") }),
                         jsx.jsx("option", { value: "skip", children: t("backup_dup_skip") }),
@@ -270,6 +336,28 @@ module.exports = function createBackupTab(react, jsx) {
                     }),
                     jsx.jsx("span", { className: "wb-backup-note", children: t("backup_dup_hint") }),
                   ] }) : null,
+                  jsx.jsx("div", { className: "wb-backup-tablelist", children: g.entries.map(function (x) {
+                    var on = x.backupable && isSelected(x.ref);
+                    return jsx.jsxs("div", {
+                      className: "wb-backup-tablerow" + (on ? " on" : "") + (x.backupable ? "" : " off"),
+                      "data-table": x.ref,
+                      "data-persistence": x.persistence,
+                      children: [
+                        jsx.jsx("label", { className: "wb-backup-tablerow-main", title: tableHint(x), children: [
+                          jsx.jsx("input", {
+                            type: "checkbox",
+                            checked: on,
+                            disabled: !x.backupable,
+                            onChange: function () { toggle(x.ref); },
+                          }),
+                          jsx.jsx("span", { className: "wb-backup-tablelabel", children: x.label }),
+                          jsx.jsx("code", { className: "wb-backup-tablename", children: x.name }),
+                        ] }),
+                        tableBadge(x),
+                        tableHint(x) ? jsx.jsx("span", { className: "wb-backup-note", children: tableHint(x) }) : null,
+                      ],
+                    }, x.ref);
+                  }) }),
                 ] }, a.id);
               }) })
             : jsx.jsx("div", { className: "wb-msg", children: t("backup_no_modules") }),
@@ -298,7 +386,7 @@ module.exports = function createBackupTab(react, jsx) {
                 ],
               }, f.value);
             }) }),
-            jsx.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !exportable.length, onClick: doExport, children: [
+            jsx.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !backupable.length, onClick: doExport, children: [
               icon("download"),
               jsx.jsx("span", { children: busy === "export" ? t("backup_exporting") : t("backup_export") }),
             ] }),
@@ -308,8 +396,8 @@ module.exports = function createBackupTab(react, jsx) {
             jsx.jsx("div", { className: "wb-sec", children: jsx.jsx("h3", { children: t("backup_import_title") }) }),
             jsx.jsxs("p", { className: "wb-backup-note", children: [
               t("backup_dup_policy"), " · ", policyLabel("newest"),
-              exportable.filter(function (a) { return policyOf(a.id) !== "newest"; }).map(function (a) {
-                return jsx.jsx("span", { children: " · " + (a.title || a.id) + "：" + policyLabel(policyOf(a.id)) }, a.id);
+              backupable.filter(function (x) { return policyOf(x.ref) !== "newest"; }).map(function (x) {
+                return jsx.jsx("span", { children: " · " + x.moduleTitle + " / " + x.label + "：" + policyLabel(policyOf(x.ref)) }, x.ref);
               }),
             ] }),
             jsx.jsxs("label", {
@@ -343,7 +431,7 @@ module.exports = function createBackupTab(react, jsx) {
         jsx.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function (a) {
           return jsx.jsxs("div", { className: "wb-backup-result-row", children: [
             jsx.jsx("span", { className: "wb-backup-table", children: a.table }),
-            jsx.jsxs("span", { className: "wb-backup-meta", children: [a.module, jsx.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
+            jsx.jsxs("span", { className: "wb-backup-meta", children: [a.name + " · ", a.module, jsx.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
           ] }, a.id);
         }) }),
       ] }) : null,
@@ -368,6 +456,7 @@ module.exports = function createBackupTab(react, jsx) {
           jsx.jsxs("thead", { children: [
             jsx.jsxs("tr", { children: [
               jsx.jsx("th", { children: t("backup_detail") }),
+              jsx.jsx("th", { children: t("backup_tables_title") }),
               jsx.jsx("th", { children: t("backup_status") }),
               jsx.jsx("th", { children: t("backup_policy") }),
               jsx.jsx("th", { children: t("backup_imported") }),
@@ -381,6 +470,7 @@ module.exports = function createBackupTab(react, jsx) {
                 jsx.jsx("div", { children: r.title || r.id }),
                 r.message ? jsx.jsx("div", { className: "wb-backup-meta", children: r.message }) : null,
               ] }),
+              jsx.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" · ") || "—" }),
               jsx.jsx("td", { children: jsx.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
               jsx.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
               jsx.jsx("td", { className: "num", children: r.imported || 0 }),

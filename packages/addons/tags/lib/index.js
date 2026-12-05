@@ -100,8 +100,8 @@ export function apply(ctx) {
         category: "work",
         // 标签与映射都随同步/备份走。
         tables: [
-          { name: "tag", persistence: "persistent" },
-          { name: "tag_mapping", persistence: "persistent" },
+          { name: "tag", persistence: "persistent", backupKey: "tags" },
+          { name: "tag_mapping", persistence: "persistent", backupKey: "mappings" },
         ],
         sync: tagSync,
         // 配置项交给宿主配置中心：宿主负责表、方案、迁移与客户端配置视图。

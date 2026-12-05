@@ -34,10 +34,10 @@ export function apply(ctx) {
     category: "work",
     // 四张日历表随备份迁移（同步清单为空：不上云）。
     tables: [
-      { name: "calendar", persistence: "persistent" },
-      { name: "calendar_event", persistence: "persistent" },
-      { name: "calendar_attendee", persistence: "persistent" },
-      { name: "calendar_reminder", persistence: "persistent" },
+      { name: "calendar", persistence: "persistent", backupKey: "calendars" },
+      { name: "calendar_event", persistence: "persistent", backupKey: "events" },
+      { name: "calendar_attendee", persistence: "persistent", backupKey: null },
+      { name: "calendar_reminder", persistence: "persistent", backupKey: null },
     ],
     sync: { tables: [] },
     views: [

@@ -796,6 +796,8 @@ var require_locale2 = __commonJS({
         config_modules: "\u9ED8\u8BA4\u5BFC\u51FA\u6A21\u5757",
         config_dynamic_all: "\u81EA\u52A8\u9009\u62E9\u5168\u90E8\u53EF\u5BFC\u51FA\u6A21\u5757\uFF08\u542B\u4EE5\u540E\u65B0\u589E\uFF09",
         config_format: "\u9ED8\u8BA4\u5BFC\u51FA\u683C\u5F0F",
+        config_backup_tables: "\u9ED8\u8BA4\u5907\u4EFD\u8868",
+        config_backup_tables_all: "\u81EA\u52A8\u9009\u62E9\u5168\u90E8\u53EF\u5907\u4EFD\u7684\u6301\u4E45\u8868\uFF08\u542B\u4EE5\u540E\u65B0\u589E\uFF09",
         config_read_error: "\u65E0\u6CD5\u8BFB\u53D6\u914D\u7F6E",
         config_saved: "\u5DF2\u4FDD\u5B58",
         config_fallback: "\u8BFB\u53D6\u5907\u4EFD\u504F\u597D\u5931\u8D25\uFF0C\u672C\u6B21\u4F7F\u7528\u9ED8\u8BA4\u503C\u3002",
@@ -950,6 +952,18 @@ var require_locale2 = __commonJS({
         backup_import_drop: "\u9009\u62E9\u6216\u62D6\u5165 .zip \u5907\u4EFD\u5305",
         backup_import_drop_sub: "\u5BFC\u5165\u53EA\u5408\u5E76\uFF0C\u4E0D\u5220\u9664\u5DF2\u6709\u6570\u636E",
         backup_import_hint: "\u540C\u4E00 ID \u7684\u8BB0\u5F55\u6309\u5404\u6A21\u5757\u300C\u91CD\u590D ID \u65F6\u300D\u7684\u7B56\u7565\u5904\u7406",
+        backup_tables_title: "\u8868",
+        backup_tables_hint: "\u52FE\u9009\u8981\u5907\u4EFD\u7684\u8868\uFF1B\u6A21\u5757\u53EA\u505A\u5206\u7EC4\uFF0C\u52FE\u9009\u5355\u4F4D\u662F\u8868",
+        backup_selected_tables: "\u5DF2\u9009 {n} \u5F20\u8868 \xB7 \u5171 {all} \u5F20\u53EF\u5907\u4EFD",
+        backup_table_ephemeral: "\u4E34\u65F6",
+        backup_table_undeclared: "\u672A\u58F0\u660E",
+        backup_table_embedded: "\u5185\u5D4C",
+        backup_table_ephemeral_hint: "\u4E34\u65F6\u8868\u53EA\u5B58\u5728\u672C\u673A\uFF0C\u4E0D\u53C2\u4E0E\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
+        backup_table_undeclared_hint: '\u672A\u58F0\u660E\u6027\u8D28\uFF0C\u6309\u4E34\u65F6\u5904\u7406\uFF1B\u8868\u58F0\u660E\u8865 persistence: "persistent" \u624D\u80FD\u5907\u4EFD',
+        backup_table_embedded_hint: "\u968F\u6240\u5C5E\u8BB0\u5F55\u4E00\u5E76\u5BFC\u51FA\uFF0C\u4E0D\u80FD\u5355\u72EC\u52FE\u9009",
+        backup_table_count: "{n} \u5F20\u8868 \xB7 \u5DF2\u9009 {m}",
+        backup_export_pick_tables: "\u81F3\u5C11\u52FE\u9009\u4E00\u5F20\u8868",
+        backup_import_reject: "\u5907\u4EFD\u5305\u5305\u542B\u4E34\u65F6\u6216\u672A\u58F0\u660E\u7684\u8868\uFF0C\u5DF2\u62D2\u7EDD\u5BFC\u5165\uFF1B\u8BF7\u91CD\u65B0\u5BFC\u51FA\u540E\u518D\u8BD5",
         // 数据清空：确认词必须与宿主 packages/shell/src/infra/data-clear.ts 的 CLEAR_CONFIRM 一致。
         clear_title: "\u6E05\u7A7A\u672C\u673A\u6570\u636E",
         clear_scope_hint: "\u4E0D\u53EF\u64A4\u9500\uFF0C\u5EFA\u8BAE\u5148\u5BFC\u51FA zip \u5907\u4EFD",
@@ -1348,6 +1362,8 @@ var require_locale2 = __commonJS({
         config_modules: "Default export modules",
         config_dynamic_all: "Select all exportable modules, including future ones",
         config_format: "Default export format",
+        config_backup_tables: "Default backup tables",
+        config_backup_tables_all: "Select all backupable persistent tables, including future ones",
         config_read_error: "Could not read configuration",
         config_saved: "Saved",
         config_fallback: "Could not read backup preferences. Using defaults for this visit.",
@@ -1499,6 +1515,18 @@ var require_locale2 = __commonJS({
         backup_import_drop: "Choose or drop a .zip backup",
         backup_import_drop_sub: "Import merges and never deletes existing rows",
         backup_import_hint: "Rows with the same ID follow each module's duplicate-ID policy",
+        backup_tables_title: "Tables",
+        backup_tables_hint: "Pick the tables to back up; modules are just grouping",
+        backup_selected_tables: "{n} of {all} backupable tables selected",
+        backup_table_ephemeral: "ephemeral",
+        backup_table_undeclared: "undeclared",
+        backup_table_embedded: "embedded",
+        backup_table_ephemeral_hint: "Ephemeral tables stay on this machine and are never backed up or synced",
+        backup_table_undeclared_hint: 'No persistence declared, treated as ephemeral; add persistence: "persistent" to back it up',
+        backup_table_embedded_hint: "Exported together with its parent rows; cannot be picked alone",
+        backup_table_count: "{n} tables \xB7 {m} selected",
+        backup_export_pick_tables: "Select at least one table",
+        backup_import_reject: "The backup contains ephemeral or undeclared tables and was rejected; export again and retry",
         clear_title: "Clear local data",
         clear_scope_hint: "Cannot be undone; export a zip backup first",
         clear_desc: "Restores this workbench to the state right after installing the plugins. Only this device is affected; data in your private cloud is untouched, and the cloud connection is disconnected so the next sync cannot pull it back.",
@@ -3091,6 +3119,19 @@ var require_styles3 = __commonJS({
       ".wb-backup-meta{font-size:11.5px;opacity:.55;line-height:1.55;overflow-wrap:anywhere}",
       ".wb-backup-tables{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px}",
       ".wb-backup-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1;padding:4px 7px;border-radius:6px;border:1px solid var(--wb-line);background:var(--wb-surface);opacity:.8}",
+      ".wb-backup-tablelist{display:flex;flex-direction:column;border-top:1px solid var(--wb-line);padding:6px 13px 10px;gap:2px}",
+      ".wb-backup-tablerow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 6px;border-radius:8px;font-size:12px}",
+      ".wb-backup-tablerow:hover{background:color-mix(in oklab,var(--wb-accent) 5%,transparent)}",
+      ".wb-backup-tablerow.off{opacity:.55}",
+      ".wb-backup-tablerow-main{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer}",
+      ".wb-backup-tablerow-main input{accent-color:var(--wb-accent);cursor:pointer}",
+      ".wb-backup-tablerow-main input:disabled{cursor:not-allowed}",
+      ".wb-backup-tablelabel{font-weight:600;overflow-wrap:anywhere}",
+      ".wb-backup-tablename{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;opacity:.55;padding:2px 5px;border-radius:5px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wb-backup-tag{font-size:10.5px;line-height:1;padding:3px 6px;border-radius:999px;border:1px solid var(--wb-border);color:var(--wb-muted);background:transparent;white-space:nowrap}",
+      ".wb-backup-tag.is-ephemeral{border-style:dashed}",
+      ".wb-backup-tag.is-undeclared{border-color:color-mix(in oklab,var(--wb-warn) 45%,var(--wb-border));color:var(--wb-warn)}",
+      ".wb-backup-tag.is-embedded{border-style:dotted}",
       ".wb-backup-gear{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:inherit;opacity:.45;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-top:-2px;transition:opacity .12s ease,background .12s ease,border-color .12s ease}",
       ".wb-backup-gear:hover,.wb-backup-gear:focus-visible,.wb-backup-gear.active{opacity:1;border-color:var(--wb-line);background:color-mix(in oklab,var(--wb-accent) 10%,transparent);outline:none}",
       ".wb-backup-icon{display:block;flex:none}",
@@ -7137,6 +7178,9 @@ var require_config_form = __commonJS({
       if (ui === "modules") {
         return moduleControl(props);
       }
+      if (ui === "tables") {
+        return moduleControl(props, props.tables, "config_backup_tables", "config_backup_tables_all");
+      }
       return h2("input", {
         className: "wb-input",
         type: "text",
@@ -7149,17 +7193,17 @@ var require_config_form = __commonJS({
         }
       });
     }
-    function moduleControl(props) {
+    function moduleControl(props, items, legendKey, allKey) {
       var t = props.t || function(key) {
         return key;
       };
       var selected = props.value;
       var all = !Array.isArray(selected);
-      var modules = Array.isArray(props.modules) ? props.modules : [];
+      var modules = Array.isArray(items) ? items : Array.isArray(props.modules) ? props.modules : [];
       return h2(
         "fieldset",
         { className: "wbh-modules", disabled: Boolean(props.disabled) },
-        h2("legend", null, t("config_modules")),
+        h2("legend", null, t(legendKey || "config_modules")),
         h2(
           "label",
           null,
@@ -7172,7 +7216,7 @@ var require_config_form = __commonJS({
               }));
             }
           }),
-          t("config_dynamic_all")
+          t(allKey || "config_dynamic_all")
         ),
         modules.map(function(entry) {
           return h2(
@@ -7782,6 +7826,21 @@ var require_host_pages = __commonJS({
     var createDisclosure = require_disclosure().createDisclosure;
     var DomainsMod = require_host_config_domains();
     var DomainsConfig = DomainsMod.DomainsConfig;
+    function backupTablesOf(deps) {
+      var out = [];
+      (deps.addons || []).filter(function(a) {
+        return a.backup && a.backup.export;
+      }).forEach(function(a) {
+        var defs = a.tableDefs || (a.tables || []).map(function(name) {
+          return { name };
+        });
+        defs.forEach(function(def) {
+          if (def.persistence !== "persistent" || def.backupKey === null) return;
+          out.push({ id: a.id + "." + def.name, title: (a.title || a.id) + " \xB7 " + (def.label || def.name) });
+        });
+      });
+      return out;
+    }
     function catalogLoader(api) {
       return api.call("wb.dataTables", {});
     }
@@ -7887,6 +7946,7 @@ var require_host_pages = __commonJS({
         modules: (deps.addons || []).filter(function(a) {
           return a.backup && a.backup.export;
         }),
+        tables: backupTablesOf(deps),
         resetLabel: deps.t("reset_default"),
         onSave: opts.onSave || view.onSave,
         onReset: view.onReset
@@ -7959,6 +8019,7 @@ var require_host_pages = __commonJS({
           modules: (deps.addons || []).filter(function(a) {
             return a.backup && a.backup.export;
           }),
+          tables: backupTablesOf(deps),
           resetLabel: t("reset_default"),
           onSave: view.onSave,
           onReset: view.onReset,
@@ -8111,14 +8172,52 @@ var require_backup_tab = __commonJS({
           children: jsx2.jsx("path", { d: paths[name] || paths.gear })
         });
       }
+      function tableEntriesOf(addon) {
+        var defs = addon.tableDefs || [];
+        var declared = defs.length ? defs : (addon.tables || []).map(function(name) {
+          return { name };
+        });
+        return declared.map(function(def) {
+          var persistence = def.persistence === "persistent" || def.persistence === "ephemeral" ? def.persistence : "undeclared";
+          var embedded = def.backupKey === null;
+          return {
+            ref: addon.id + "." + def.name,
+            domain: addon.id,
+            moduleTitle: addon.title || addon.id,
+            moduleVersion: addon.version,
+            name: def.name,
+            label: def.label || def.name,
+            persistence,
+            embedded,
+            backupable: persistence === "persistent" && !embedded,
+            reason: persistence !== "persistent" ? persistence : embedded ? "embedded" : ""
+          };
+        });
+      }
       function BackupTab2(props) {
         var t = props.t;
         var addons = props.addons || [];
         var exportable = addons.filter(function(a) {
           return a && a.backup && a.backup.export;
         });
+        var groups = exportable.map(function(a) {
+          var entries = tableEntriesOf(a);
+          return { addon: a, entries, backupable: entries.filter(function(x) {
+            return x.backupable;
+          }) };
+        });
+        var allTables = [];
+        groups.forEach(function(g) {
+          g.entries.forEach(function(x) {
+            allTables.push(x);
+          });
+        });
+        var backupable = allTables.filter(function(x) {
+          return x.backupable;
+        });
         var preferences = props.preferences || {};
-        var preferredIds = preferences["backup.moduleIds"];
+        var preferred = preferences["backup.tableIds"];
+        var legacyModules = preferences["backup.moduleIds"];
         var stSel = react2.useState({});
         var selected = stSel[0];
         var setSelected = stSel[1];
@@ -8156,38 +8255,59 @@ var require_backup_tab = __commonJS({
         var clearDone = stClearDone[0];
         var setClearDone = stClearDone[1];
         var fileRef = react2.useRef(null);
-        function isSelected(id) {
-          if (Object.hasOwn(selected, id)) return selected[id];
-          return !Array.isArray(preferredIds) || preferredIds.includes(id);
+        function isSelected(ref) {
+          if (Object.hasOwn(selected, ref)) return selected[ref];
+          if (Array.isArray(preferred)) return preferred.indexOf(ref) >= 0;
+          if (Array.isArray(legacyModules)) {
+            var domain = ref.split(".")[0];
+            return legacyModules.indexOf(domain) >= 0;
+          }
+          return true;
         }
-        var chosen = exportable.filter(function(a) {
-          return isSelected(a.id);
+        var chosen = backupable.filter(function(x) {
+          return isSelected(x.ref);
         });
-        var allSelected = exportable.length > 0 && chosen.length === exportable.length;
-        function toggle(id) {
+        var allSelected = backupable.length > 0 && chosen.length === backupable.length;
+        function toggle(ref) {
           var next = Object.assign({}, selected);
-          next[id] = !isSelected(id);
+          next[ref] = !isSelected(ref);
+          setSelected(next);
+        }
+        function moduleSelected(group) {
+          var on = group.backupable.filter(function(x) {
+            return isSelected(x.ref);
+          }).length;
+          if (!group.backupable.length) return false;
+          return on === group.backupable.length ? true : on ? "mixed" : false;
+        }
+        function selectModule(group, flag) {
+          var next = Object.assign({}, selected);
+          group.backupable.forEach(function(x) {
+            next[x.ref] = flag;
+          });
           setSelected(next);
         }
         function selectAll(flag) {
           var next = {};
-          exportable.forEach(function(a) {
-            next[a.id] = flag;
+          backupable.forEach(function(x) {
+            next[x.ref] = flag;
           });
           setSelected(next);
         }
-        function policyOf(id) {
-          return policies[id] || "newest";
+        function policyOf(ref) {
+          return policies[ref] || "newest";
         }
         function policyLabel(policy) {
           if (policy === "skip") return t("backup_dup_skip");
           if (policy === "overwrite") return t("backup_dup_overwrite");
           return t("backup_dup_newest");
         }
-        function setPolicy(id, value) {
+        function setPolicy(group, value) {
           setPolicies(function(prev) {
             var next = Object.assign({}, prev);
-            next[id] = value;
+            group.backupable.forEach(function(x) {
+              next[x.ref] = value;
+            });
             return next;
           });
         }
@@ -8197,6 +8317,19 @@ var require_backup_tab = __commonJS({
             next[id] = !next[id];
             return next;
           });
+        }
+        function tableBadge(x) {
+          if (x.persistence !== "persistent") {
+            return jsx2.jsx("span", { className: "wb-backup-tag is-" + x.persistence, children: t(x.persistence === "ephemeral" ? "backup_table_ephemeral" : "backup_table_undeclared") });
+          }
+          if (x.embedded) return jsx2.jsx("span", { className: "wb-backup-tag is-embedded", children: t("backup_table_embedded") });
+          return null;
+        }
+        function tableHint(x) {
+          if (x.persistence === "ephemeral") return t("backup_table_ephemeral_hint");
+          if (x.persistence === "undeclared") return t("backup_table_undeclared_hint");
+          if (x.embedded) return t("backup_table_embedded_hint");
+          return "";
         }
         var CLEAR_PHRASE = "\u6E05\u7A7A\u5168\u90E8\u6570\u636E";
         var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
@@ -8243,18 +8376,18 @@ var require_backup_tab = __commonJS({
         }
         function doExport() {
           if (busy) return;
-          var ids = chosen.map(function(a) {
-            return a.id;
+          var refs = chosen.map(function(x) {
+            return x.ref;
           });
-          if (!ids.length) {
-            setMsg({ kind: "err", text: t("backup_select_required") });
+          if (!refs.length) {
+            setMsg({ kind: "err", text: t("backup_export_pick_tables") });
             return;
           }
           setBusy("export");
           setMsg(null);
           setReport(null);
           setExported(null);
-          var url = "/workbench/api/backup/export?modules=" + ids.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
+          var url = "/workbench/api/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
           fetch(url).then(function(r) {
             if (!r.ok) {
               return r.json().catch(function() {
@@ -8278,15 +8411,14 @@ var require_backup_tab = __commonJS({
                 URL.revokeObjectURL(href);
               }, 1500);
               setMsg({ kind: "ok", text: t("backup_download_started") });
-              var rows = [];
-              chosen.forEach(function(a2) {
-                var tables = a2.tables || [];
-                if (!tables.length) rows.push({ id: a2.id + ":*", table: t("backup_no_tables"), module: a2.title || a2.id, version: a2.version });
-                tables.forEach(function(table) {
-                  rows.push({ id: a2.id + ":" + table, table, module: a2.title || a2.id, version: a2.version });
-                });
+              var rows = chosen.map(function(x) {
+                return { id: x.ref, table: x.label, name: x.name, module: x.moduleTitle, version: x.moduleVersion };
               });
-              setExported({ format, filename: name, size: blob.size, rows, moduleCount: chosen.length });
+              setExported({ format, filename: name, size: blob.size, rows, moduleCount: groups.filter(function(g) {
+                return g.backupable.some(function(x) {
+                  return isSelected(x.ref);
+                });
+              }).length });
             });
           }).catch(function(e) {
             setMsg({ kind: "err", text: t("backup_export_failed") + "\uFF1A" + String(e && e.message || e) });
@@ -8300,8 +8432,8 @@ var require_backup_tab = __commonJS({
           setMsg(null);
           setReport(null);
           var policyMap = {};
-          exportable.forEach(function(a) {
-            policyMap[a.id] = policyOf(a.id);
+          backupable.forEach(function(x) {
+            policyMap[x.ref] = policyOf(x.ref);
           });
           fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
             if (r.status === 422) {
@@ -8322,7 +8454,9 @@ var require_backup_tab = __commonJS({
               return j;
             });
           }).catch(function(e) {
-            setMsg({ kind: "err", text: t("backup_import_failed") + "\uFF1A" + String(e && e.message || e) });
+            var text = String(e && e.message || e);
+            if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
+            setMsg({ kind: "err", text: t("backup_import_failed") + "\uFF1A" + text });
           }).then(function() {
             setBusy("");
           });
@@ -8347,11 +8481,11 @@ var require_backup_tab = __commonJS({
         return jsx2.jsxs("div", { className: "wb-backup", children: [
           jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
             jsx2.jsxs("div", { className: "wb-backup-overview-main", children: [
-              jsx2.jsx("div", { className: "wb-backup-overview-title", children: t("backup_modules") }),
-              jsx2.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_count").replace("{n}", String(chosen.length)).replace("{all}", String(exportable.length)) })
+              jsx2.jsx("div", { className: "wb-backup-overview-title", children: t("backup_tables_title") }),
+              jsx2.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_tables").replace("{n}", String(chosen.length)).replace("{all}", String(backupable.length)) })
             ] }),
             jsx2.jsxs("div", { className: "wb-backup-toolbar", children: [
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !exportable.length || allSelected, onClick: function() {
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !backupable.length || allSelected, onClick: function() {
                 selectAll(true);
               }, children: t("backup_select_all") }),
               jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !chosen.length, onClick: function() {
@@ -8363,25 +8497,33 @@ var require_backup_tab = __commonJS({
             jsx2.jsxs("section", { className: "wb-card wb-backup-modules", children: [
               jsx2.jsxs("div", { className: "wb-sec", children: [
                 jsx2.jsx("h3", { children: t("backup_modules_title") }),
-                jsx2.jsx("span", { className: "wb-hint", children: t("backup_modules_hint") })
+                jsx2.jsx("span", { className: "wb-hint", children: t("backup_tables_hint") })
               ] }),
-              exportable.length ? jsx2.jsx("div", { className: "wb-backup-list", children: exportable.map(function(a) {
+              groups.length ? jsx2.jsx("div", { className: "wb-backup-list", children: groups.map(function(g) {
+                var a = g.addon;
                 var open = !!openConfig[a.id];
-                var sel = isSelected(a.id);
-                var tables = a.tables || [];
-                return jsx2.jsxs("div", { className: "wb-backup-item" + (sel ? " on" : ""), children: [
+                var sel = moduleSelected(g);
+                var picked = g.backupable.filter(function(x) {
+                  return isSelected(x.ref);
+                }).length;
+                return jsx2.jsxs("div", { className: "wb-backup-item" + (picked ? " on" : ""), children: [
                   jsx2.jsxs("div", { className: "wb-backup-row" + (open ? " open" : ""), children: [
                     jsx2.jsxs("label", { className: "wb-backup-row-main", children: [
-                      jsx2.jsx("input", { type: "checkbox", checked: sel, onChange: function() {
-                        toggle(a.id);
-                      } }),
+                      jsx2.jsx("input", {
+                        type: "checkbox",
+                        checked: sel === true,
+                        disabled: !g.backupable.length,
+                        ref: function(node) {
+                          if (node) node.indeterminate = sel === "mixed";
+                        },
+                        onChange: function() {
+                          selectModule(g, sel !== true);
+                        }
+                      }),
                       jsx2.jsxs("span", { className: "wb-backup-main", children: [
                         jsx2.jsxs("span", { className: "wb-backup-name", children: [a.title || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
                         jsx2.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
-                        tables.length ? jsx2.jsx("span", { className: "wb-backup-tables", children: tables.map(function(tb) {
-                          return jsx2.jsx("span", { className: "wb-backup-chip", children: tb }, tb);
-                        }) }) : jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_no_tables") }),
-                        a.description ? jsx2.jsx("span", { className: "wb-backup-meta", children: a.description }) : null
+                        jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_table_count").replace("{n}", String(g.entries.length)).replace("{m}", String(picked)) })
                       ] })
                     ] }),
                     jsx2.jsx("button", {
@@ -8401,9 +8543,10 @@ var require_backup_tab = __commonJS({
                     jsx2.jsx("select", {
                       className: "wb-select",
                       "aria-label": t("backup_dup_policy"),
-                      value: policyOf(a.id),
+                      value: policyOf(g.backupable.length ? g.backupable[0].ref : a.id),
+                      disabled: !g.backupable.length,
                       onChange: function(e) {
-                        setPolicy(a.id, e.target.value);
+                        setPolicy(g, e.target.value);
                       },
                       children: [
                         jsx2.jsx("option", { value: "newest", children: t("backup_dup_newest") }),
@@ -8412,7 +8555,31 @@ var require_backup_tab = __commonJS({
                       ]
                     }),
                     jsx2.jsx("span", { className: "wb-backup-note", children: t("backup_dup_hint") })
-                  ] }) : null
+                  ] }) : null,
+                  jsx2.jsx("div", { className: "wb-backup-tablelist", children: g.entries.map(function(x) {
+                    var on = x.backupable && isSelected(x.ref);
+                    return jsx2.jsxs("div", {
+                      className: "wb-backup-tablerow" + (on ? " on" : "") + (x.backupable ? "" : " off"),
+                      "data-table": x.ref,
+                      "data-persistence": x.persistence,
+                      children: [
+                        jsx2.jsx("label", { className: "wb-backup-tablerow-main", title: tableHint(x), children: [
+                          jsx2.jsx("input", {
+                            type: "checkbox",
+                            checked: on,
+                            disabled: !x.backupable,
+                            onChange: function() {
+                              toggle(x.ref);
+                            }
+                          }),
+                          jsx2.jsx("span", { className: "wb-backup-tablelabel", children: x.label }),
+                          jsx2.jsx("code", { className: "wb-backup-tablename", children: x.name })
+                        ] }),
+                        tableBadge(x),
+                        tableHint(x) ? jsx2.jsx("span", { className: "wb-backup-note", children: tableHint(x) }) : null
+                      ]
+                    }, x.ref);
+                  }) })
                 ] }, a.id);
               }) }) : jsx2.jsx("div", { className: "wb-msg", children: t("backup_no_modules") })
             ] }),
@@ -8441,7 +8608,7 @@ var require_backup_tab = __commonJS({
                     ]
                   }, f.value);
                 }) }),
-                jsx2.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !exportable.length, onClick: doExport, children: [
+                jsx2.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !backupable.length, onClick: doExport, children: [
                   icon("download"),
                   jsx2.jsx("span", { children: busy === "export" ? t("backup_exporting") : t("backup_export") })
                 ] }),
@@ -8453,10 +8620,10 @@ var require_backup_tab = __commonJS({
                   t("backup_dup_policy"),
                   " \xB7 ",
                   policyLabel("newest"),
-                  exportable.filter(function(a) {
-                    return policyOf(a.id) !== "newest";
-                  }).map(function(a) {
-                    return jsx2.jsx("span", { children: " \xB7 " + (a.title || a.id) + "\uFF1A" + policyLabel(policyOf(a.id)) }, a.id);
+                  backupable.filter(function(x) {
+                    return policyOf(x.ref) !== "newest";
+                  }).map(function(x) {
+                    return jsx2.jsx("span", { children: " \xB7 " + x.moduleTitle + " / " + x.label + "\uFF1A" + policyLabel(policyOf(x.ref)) }, x.ref);
                   })
                 ] }),
                 jsx2.jsxs("label", {
@@ -8493,7 +8660,7 @@ var require_backup_tab = __commonJS({
             jsx2.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function(a) {
               return jsx2.jsxs("div", { className: "wb-backup-result-row", children: [
                 jsx2.jsx("span", { className: "wb-backup-table", children: a.table }),
-                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
+                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.name + " \xB7 ", a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
               ] }, a.id);
             }) })
           ] }) : null,
@@ -8518,6 +8685,7 @@ var require_backup_tab = __commonJS({
               jsx2.jsxs("thead", { children: [
                 jsx2.jsxs("tr", { children: [
                   jsx2.jsx("th", { children: t("backup_detail") }),
+                  jsx2.jsx("th", { children: t("backup_tables_title") }),
                   jsx2.jsx("th", { children: t("backup_status") }),
                   jsx2.jsx("th", { children: t("backup_policy") }),
                   jsx2.jsx("th", { children: t("backup_imported") }),
@@ -8531,6 +8699,7 @@ var require_backup_tab = __commonJS({
                     jsx2.jsx("div", { children: r.title || r.id }),
                     r.message ? jsx2.jsx("div", { className: "wb-backup-meta", children: r.message }) : null
                   ] }),
+                  jsx2.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" \xB7 ") || "\u2014" }),
                   jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
                   jsx2.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
                   jsx2.jsx("td", { className: "num", children: r.imported || 0 }),

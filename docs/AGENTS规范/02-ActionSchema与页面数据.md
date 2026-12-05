@@ -122,11 +122,16 @@ pnpm test:native && pnpm test:tags && pnpm test:sites
   `"ephemeral"`（本机运行时状态，如消息、弹幕、采集游标，换机即重建）。字符串写法 `"tasks"`
   等价 `{ name: "tasks" }`，**没有性质声明**——未声明的表既不进云同步也不进备份，数据页会标
   「未声明」并提示补齐；宿主不替你猜默认值（0.28.0 起）。
-- 要给中文名、说明、默认排序列、列掩码就写对象
-  （`{ name, persistence, label?, desc?, sort?, readonly?, columns?: Array<string | { name, label?, hidden?, mask? }> }`）。
+- 要给中文名、说明、默认排序列、列掩码或备份映射就写对象
+  （`{ name, persistence, backupKey?, label?, desc?, sort?, readonly?, columns?: Array<string | { name, label?, hidden?, mask? }> }`）。
+- `backupKey` 是表在插件 `exportData()` 里的 payload 键：缺省等于表名；插件把多张表导出成
+  `tags`/`mappings` 这种驼峰键时必须显式写（否则宿主按表名找不到、该表就备份不到）；
+  写成 `null` 表示这张表内嵌在别的记录里（日历出席人、邮件附件、保险箱密文），可以同步但
+  不能单表勾选备份。改 `exportData` 的键名要同步改 `backupKey`，`pnpm test:backup` 会逐表校验。
 - 数据性质是行为而非注释：同步 `bindings()` 只收 `persistent` 的表，`sync.tables` 里写了临时表
-  也会被跳过，并在账号与同步页的「不参与同步的表」里列出与原因。备份按表勾选随后续任务落地，
-  在此之前临时表仍可能被模块级导出带上（口径见 `docs/架构文档/host/shell/数据与同步.md` §5）。
+  也会被跳过，并在账号与同步页的「不参与同步的表」里列出与原因；备份同样只认 `persistent`
+  且 `backupKey !== null` 的表——勾选临时表会被 400 拒绝，导入包里声称带临时表整包拒收
+  （口径见 `docs/架构文档/host/shell/数据与同步.md` §5、`docs/架构文档/08-数据配置与同步.md` §8）。
 - **声明了就必须真读，读到了就必须声明**：宿主只直读声明过的表，没声明的表连 `wb.dataQuery`
   都调不到；密文、盐值、包裹密钥这类列必须声明 `mask: true`，宿主在输出层统一替换成 `***`。
   「自己 dataQuery 里已经掩过码」不算——宿主直读那条路径不经过插件代码。

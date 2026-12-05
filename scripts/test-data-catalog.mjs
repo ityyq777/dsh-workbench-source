@@ -189,7 +189,8 @@ ok(findCatalogTable(dupGroups, "dup_name") === null || findCatalogTable(dupGroup
 
 // 8. 数据性质：不设默认值——字符串写法与对象缺字段都归「未声明」，平台表一律临时
 ok(PLATFORM_TABLES.length === 14, "宿主平台表应为 14 张，实际 " + PLATFORM_TABLES.length);
-ok(PLATFORM_TABLES.every((t) => t.persistence === "ephemeral"), "宿主平台表必须全部声明为 ephemeral");
+const persistentPlatform = new Set(["host_automation_rule", "host_automation_meta"]);
+ok(PLATFORM_TABLES.every((t) => t.persistence === (persistentPlatform.has(t.name) ? "persistent" : "ephemeral")), "宿主平台表默认 ephemeral；只有确实进备份的自动化规则/设置是 persistent");
 const persisted = declaredTablesOf("wb-addon-p", ["bare_name", { name: "row_ok", persistence: "persistent" }, { name: "row_local", persistence: "ephemeral" }, { name: "row_none" }]);
 ok(persisted.map((t) => t.name + ":" + t.persistence).join(",") === "bare_name:undeclared,row_ok:persistent,row_local:ephemeral,row_none:undeclared", "数据性质归一不对：" + JSON.stringify(persisted.map((t) => [t.name, t.persistence])));
 const discoveredGroups = declaredCatalog(new Map());

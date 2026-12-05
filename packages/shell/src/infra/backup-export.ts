@@ -28,6 +28,68 @@ export interface ExportTable {
   rows: Record<string, unknown>[];
 }
 
+/**
+ * 导出结果的外形：决定导入时怎么把若干张表拼回插件认识的 payload。
+ *
+ * - array：插件直接返回行数组（表名固定 rows）；
+ * - object：插件返回 { 表名: 行数组 }；
+ * - record：纯配置对象（没有数组字段），整体是一行。
+ */
+export type ExportShape = "array" | "object" | "record";
+
+export interface ExportParts {
+  shape: ExportShape;
+  /** object 形态下插件 payload 的数组字段名（含空数组，导入时按它补空表保形）。 */
+  keys: string[];
+  tables: ExportTable[];
+}
+
+/**
+ * 把模块数据拆成「表 + 外形」；与 exportTablesOf 的判定一致，但额外给出重建所需的形状信息。
+ * 空表不产出条目，避免 zip 里出现空文件；object 形态的 keys 仍保留全部数组字段名。
+ */
+export function exportPartsOf(data: unknown): ExportParts {
+  if (Array.isArray(data)) {
+    return { shape: "array", keys: [], tables: data.length ? [{ name: "rows", rows: rowsOf(data) }] : [] };
+  }
+  if (!isPlainObject(data)) {
+    return { shape: "record", keys: [], tables: [{ name: "record", rows: [{ value: data }] }] };
+  }
+  const keys = Object.keys(data).filter((key) => Array.isArray(data[key]));
+  if (!keys.length) return { shape: "record", keys: [], tables: [{ name: "record", rows: [data] }] };
+  const tables: ExportTable[] = [];
+  for (const key of keys) {
+    const rows = data[key] as unknown[];
+    if (rows.length) tables.push({ name: key, rows: rowsOf(rows) });
+  }
+  return { shape: "object", keys, tables };
+}
+
+/**
+ * 用选中的表拼回插件 payload；没选中的表按空数组补位，保持插件 importData 认识的形状。
+ * 未知形状按 record 处理，避免返回 undefined 让上游静默丢数据。
+ */
+export function rebuildExportData(
+  shape: ExportShape,
+  keys: string[],
+  parts: { name: string; rows: Record<string, unknown>[] }[],
+): unknown {
+  if (shape === "array") {
+    const hit = parts.find((part) => part.name === "rows") || parts[0];
+    return hit ? hit.rows : [];
+  }
+  if (shape === "object") {
+    const byName = new Map(parts.map((part) => [part.name, part.rows] as const));
+    const out: Record<string, unknown> = {};
+    for (const key of keys) out[key] = byName.get(key) || [];
+    // 文件里出现但声明的 keys 里没有的表也要带上，宁可多给插件一列也不能丢。
+    for (const part of parts) if (!(part.name in out)) out[part.name] = part.rows;
+    return out;
+  }
+  const hit = parts.find((part) => part.name === "record") || parts[0];
+  return hit && hit.rows.length ? hit.rows[0] : {};
+}
+
 export interface ReadableExportFile {
   filename: string;
   /** 响应头用的 MIME；多表 CSV 会打包成 zip。 */
@@ -56,19 +118,23 @@ function rowsOf(value: unknown[]): Record<string, unknown>[] {
 
 /** 把模块数据拆成可读表；没有任何数据时返回空数组。 */
 export function exportTablesOf(data: unknown): ExportTable[] {
-  if (Array.isArray(data)) return data.length ? [{ name: "rows", rows: rowsOf(data) }] : [];
-  if (!isPlainObject(data)) return [{ name: "value", rows: [{ value: data }] }];
-  const tables: ExportTable[] = [];
-  let arrayKeys = 0;
+  return exportPartsOf(data).tables;
+}
+
+/**
+ * 按选中的导出键过滤模块 payload：未选中的数组字段清空成 `[]`，标量字段原样保留
+ * （schemaVersion、迁移版本一类是插件导入时的必需上下文，不能丢）。
+ * array 形态按 `rows` 键判断；record（纯配置对象）没有可拆的表，整体保留。
+ */
+export function filterExportTables(data: unknown, kept: Set<string>): unknown {
+  if (Array.isArray(data)) return kept.has("rows") ? data : [];
+  if (!isPlainObject(data)) return data;
+  const out: Record<string, unknown> = {};
   for (const key of Object.keys(data)) {
     const value = data[key];
-    if (!Array.isArray(value)) continue;
-    arrayKeys += 1;
-    if (value.length) tables.push({ name: key, rows: rowsOf(value) });
+    out[key] = Array.isArray(value) ? (kept.has(key) ? value : []) : value;
   }
-  // 一个数组字段都没有（纯配置对象）：整体当成一行更好读，也避免产出空文件。
-  if (!arrayKeys) return [{ name: "record", rows: [data] }];
-  return tables;
+  return out;
 }
 
 function columnsOf(rows: Record<string, unknown>[]): string[] {

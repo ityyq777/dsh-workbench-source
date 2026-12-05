@@ -116,9 +116,9 @@ export function apply(ctx) {
         // 只声明本域自建的表：tag_mapping 归标签域（tags）独占，站点仅读写 item_type='site' 的行。
         // 站点、节点映射与节点树都随同步/备份走。
         tables: [
-          { name: "site", persistence: "persistent" },
-          { name: "site_node", persistence: "persistent" },
-          { name: "site_node_mapping", persistence: "persistent" },
+          { name: "site", persistence: "persistent", backupKey: "sites" },
+          { name: "site_node", persistence: "persistent", backupKey: "nodes" },
+          { name: "site_node_mapping", persistence: "persistent", backupKey: "nodeMappings" },
         ],
         // 配置项声明给宿主统一配置中心；旧 site_config_scheme 由其登记时自动迁移。
         config: configDecl(),

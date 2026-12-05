@@ -1,15 +1,24 @@
 /**
  * 数据备份：宿主只做三件事——收集各业务插件导出的数据、打成 ZIP、按 manifest 路由回去。
  * 各业务插件自己负责数据格式、解析与校验；宿主不解释 modules/<id>.json。
+ *
+ * v2 起备份的单位从「模块」变成「表」：manifest.tables 逐条记录本次带了哪些表（域、表名、
+ * payload 键、行数），导出按表过滤 payload，导入按表归组回放。文件仍按模块落盘
+ * （一个模块的若干表共享 modules/<id>.json），这样插件不需要改导出格式，标量上下文字段
+ * （schemaVersion 等）也不会在拆分时丢失。
  */
 import { createHash } from "node:crypto";
 import type { DomainDataContext, DomainDef, DomainImportPolicy, DomainImportReport } from "@wb/sdk";
 import { zipCreate, zipRead } from "./zip.js";
-import { backupStamp, buildReadableExport, exportTablesOf, normalizeBackupFormat, type BackupExportModule } from "./backup-export.js";
+import { backupStamp, buildReadableExport, exportPartsOf, filterExportTables, normalizeBackupFormat, type BackupExportModule } from "./backup-export.js";
+import { declaredTables, type DeclaredTable } from "./table-persistence.js";
 
 export { normalizeBackupFormat } from "./backup-export.js";
 
-export const BACKUP_FORMAT_VERSION = 1;
+/** 当前备份格式：2=按表记录（仍兼容读 v1 模块级备份）。 */
+export const BACKUP_FORMAT_VERSION = 2;
+/** 可读入的历史格式。v1 没有 tables 清单，按模块整包导入。 */
+const READABLE_FORMAT_VERSIONS = new Set([1, 2]);
 
 /**
  * 旧备份里的模块 id → 当前模块 id。
@@ -40,11 +49,38 @@ export interface BackupManifestModule {
   sha256: string;
 }
 
+/** v2 清单里的一行：本次备份带上了哪张表。 */
+export interface BackupManifestTable {
+  /** 所属域（模块）id */
+  domain: string;
+  /** 表名 */
+  table: string;
+  /** 表在 payload 里的键；与表名不同时靠它定位（如 task_mapping→mappings） */
+  key: string;
+  /** 表的中文名 */
+  label: string;
+  /** 表性质：备份只收持久表，清单里恒为 persistent（导入侧据此拒收临时表） */
+  persistence: "persistent";
+  /** 该表在本次文件里的行数（只作回执与排查用，导入不依赖它） */
+  rows: number;
+  /** 模型文件路径；同一模块的若干表共享一个文件 */
+  file: string;
+  size: number;
+  sha256: string;
+}
+
 /** 全量导出时被跳过的域：例如只落本机、刻意不提供导出的消息插件。 */
 export interface BackupManifestSkip {
   id: string;
   title: string;
-  /** 跳过原因，当前只有 no-export（域没有实现 exportData） */
+  /** 跳过原因：no-export（域没有实现 exportData）/ no-tables（没有可单表备份的持久表） */
+  reason: string;
+}
+
+/** 导出时发现的「声明了但不该进备份」的情况，随 manifest 一起给回执提示。 */
+export interface BackupManifestWarning {
+  domain: string;
+  table: string;
   reason: string;
 }
 
@@ -54,8 +90,12 @@ export interface BackupManifest {
   shellVersion: string;
   exportedAt: string;
   modules: BackupManifestModule[];
+  /** v2 起：本次备份包含的表；v1 备份没有这个字段 */
+  tables?: BackupManifestTable[];
   /** 可选字段；旧版本客户端/旧备份包没有它也要正常工作 */
   skipped?: BackupManifestSkip[];
+  /** 可选字段：导出阶段被剔除的临时/未声明表说明 */
+  warnings?: BackupManifestWarning[];
 }
 
 export type BackupErrorCode = "invalid" | "incompatible" | "export" | "not_exportable";
@@ -80,6 +120,8 @@ export interface BackupModuleResult {
   failed?: number;
   /** 本次导入实际使用的重复 ID 策略 */
   policy?: DomainImportPolicy;
+  /** v2：本次导入回放了哪些表（表名） */
+  tables?: string[];
 }
 
 export function normalizeImportPolicy(value: unknown): DomainImportPolicy {
@@ -107,13 +149,51 @@ function contextOf(manifest: BackupManifest): DomainDataContext {
   };
 }
 
+const MODULE_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
+const TABLE_NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
+const TABLE_REF_RE = /^([a-z][a-z0-9_-]{2,63})\.([A-Za-z_][A-Za-z0-9_]{0,63})$/;
+
+function safePath(file: string): boolean {
+  return !!file && !file.startsWith("/") && !file.includes("\\") && !file.split("/").some((p) => p === ".." || p === ".");
+}
+
+function validateTables(value: any[]): BackupManifestTable[] {
+  const out: BackupManifestTable[] = [];
+  const seen = new Set<string>();
+  for (const raw of value) {
+    if (!raw || typeof raw !== "object") throw new BackupError("表清单格式不正确");
+    const domain = String(raw.domain || "");
+    const table = String(raw.table || "");
+    const key = String(raw.key || "");
+    const label = String(raw.label || table);
+    const rows = Number(raw.rows);
+    const file = String(raw.file || "");
+    const size = Number(raw.size);
+    const digest = String(raw.sha256 || "");
+    const ref = domain + "." + table;
+    if (!MODULE_ID_RE.test(domain)) throw new BackupError("表清单里的模块 id 不合法：" + domain);
+    if (!TABLE_NAME_RE.test(table)) throw new BackupError("表名不合法：" + table);
+    if (!key || key.length > 64) throw new BackupError("表导出键不合法：" + ref);
+    if (seen.has(ref)) throw new BackupError("表清单重复：" + ref);
+    seen.add(ref);
+    // 备份只收持久表：清单声称带了临时/未声明表就整包拒绝，避免「看起来能恢复、其实被丢」。
+    if (raw.persistence !== "persistent") throw new BackupError("备份包声称包含非持久表，已拒绝导入：" + ref);
+    if (!safePath(file)) throw new BackupError("表文件路径不合法：" + file);
+    if (!Number.isInteger(rows) || rows < 0) throw new BackupError("表行数不合法：" + ref);
+    if (!Number.isInteger(size) || size < 0) throw new BackupError("文件大小不合法：" + domain);
+    if (!/^[a-f0-9]{64}$/.test(digest)) throw new BackupError("文件校验值不合法：" + domain);
+    out.push({ domain, table, key, label, persistence: "persistent", rows, file, size, sha256: digest });
+  }
+  return out;
+}
+
 function validateManifest(value: any): BackupManifest {
   if (!value || typeof value !== "object") throw new BackupError("备份包缺少 manifest.json 或格式不正确");
   if (value.kind !== "dsh-workbench-backup") throw new BackupError("不是个人工作台备份文件");
   if (!Number.isInteger(value.formatVersion)) throw new BackupError("备份包缺少格式版本");
-  if (value.formatVersion !== BACKUP_FORMAT_VERSION) {
+  if (!READABLE_FORMAT_VERSIONS.has(value.formatVersion)) {
     throw new BackupError(
-      "备份格式版本 " + value.formatVersion + " 不兼容，当前工作台只支持版本 " + BACKUP_FORMAT_VERSION +
+      "备份格式版本 " + value.formatVersion + " 不兼容，当前工作台支持版本 " + [...READABLE_FORMAT_VERSIONS].join(" / ") +
         "。请升级工作台，或使用对应版本导出。",
       "incompatible",
     );
@@ -133,30 +213,35 @@ function validateManifest(value: any): BackupManifest {
     const file = String(raw.file || "");
     const size = Number(raw.size);
     const digest = String(raw.sha256 || "");
-    if (!/^[a-z][a-z0-9_-]{2,63}$/.test(id)) throw new BackupError("模块 id 不合法：" + id);
+    if (!MODULE_ID_RE.test(id)) throw new BackupError("模块 id 不合法：" + id);
     if (seen.has(id)) throw new BackupError("模块 id 重复：" + id);
     seen.add(id);
-    if (!file || file.startsWith("/") || file.includes("\\") || file.split("/").some((p) => p === ".." || p === ".")) {
-      throw new BackupError("模块文件路径不合法：" + file);
-    }
+    if (!safePath(file)) throw new BackupError("模块文件路径不合法：" + file);
     if (!Number.isInteger(size) || size < 0) throw new BackupError("模块文件大小不合法：" + id);
     if (!/^[a-f0-9]{64}$/.test(digest)) throw new BackupError("模块校验值不合法：" + id);
     return { id, title, version, file, size, sha256: digest };
   });
-  return {
+  const manifest: BackupManifest = {
     kind: "dsh-workbench-backup",
     formatVersion: value.formatVersion,
     shellVersion: value.shellVersion,
     exportedAt: value.exportedAt,
     modules,
   };
+  if (value.formatVersion >= 2) {
+    if (!Array.isArray(value.tables)) throw new BackupError("备份包缺少表清单");
+    if (value.tables.length > 1000) throw new BackupError("备份包表数超过上限");
+    manifest.tables = validateTables(value.tables);
+  }
+  return manifest;
 }
 
 /**
- * 导出选中的业务模块；任一模块失败则整体失败，避免产出缺数据的备份。
+ * 导出选中的表；任一模块失败则整体失败，避免产出缺数据的备份。
  *
- * moduleIds 为空（含 `all`）＝全量导出：跳过没有 exportData 的域，并在 manifest.skipped 注明；
- * 显式列表＝调用方指定：未知模块或不可导出模块都拒绝，不静默丢数据。
+ * - `tableIds`：`域.表名` 列表（备份页的勾选单位）；为空（含 `all`）＝导出全部可备份的持久表。
+ * - `moduleIds`：旧口径的模块勾选，等价于「这些模块的全部持久表」，保留给老调用方。
+ * 临时表、未声明表、内嵌表（backupKey: null）永远进不了备份。
  */
 export interface BackupExportResult {
   filename: string;
@@ -166,85 +251,167 @@ export interface BackupExportResult {
   manifest: BackupManifest;
 }
 
-/**
- * 导出选中的业务模块；任一模块失败则整体失败，避免产出缺数据的备份。
- *
- * moduleIds 为空（含 `all`）＝全量导出：跳过没有 exportData 的域，并在 manifest.skipped 注明；
- * 显式列表＝调用方指定：未知模块或不可导出模块都拒绝，不静默丢数据。
- * format 默认 zip（唯一可回导的形态）；json/csv/txt 是只读导出，见 backup-export.ts。
- */
+/** 解析 `域.表名`；格式不对直接报错，不做猜测。 */
+function parseTableIds(ids: string[] | null | undefined): Array<{ domain: string; table: string }> {
+  const out: Array<{ domain: string; table: string }> = [];
+  const seen = new Set<string>();
+  for (const raw of ids ?? []) {
+    const id = String(raw || "").trim();
+    if (!id || id === "all") continue;
+    const hit = TABLE_REF_RE.exec(id);
+    if (!hit) throw new BackupError("表标识不合法（应为「域名.表名」）：" + id);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({ domain: hit[1], table: hit[2] });
+  }
+  return out;
+}
+
 export async function createBackup(opts: {
   domains: BackupDomain[];
   shellVersion: string;
+  /** 旧口径：按模块勾选（等价于这些模块的全部持久表） */
   moduleIds?: string[] | null;
+  /** 按表勾选：`域.表名`；为空＝全部持久表 */
+  tableIds?: string[] | null;
   /** 导出形态；非法值按 zip 处理，保持旧调用方行为不变。 */
   format?: unknown;
 }): Promise<BackupExportResult> {
-  const asked = (opts.moduleIds ?? []).filter((id) => id && id !== "all");
-  const wanted = asked.length ? new Set(asked) : null;
   const known = new Map(opts.domains.map((d) => [d.def.id, d] as const));
-  if (wanted) {
-    for (const id of wanted) if (!known.has(id)) throw new BackupError("模块未安装：" + id);
-    for (const id of wanted) {
-      const rec = known.get(id)!;
+  const askedModules = (opts.moduleIds ?? []).filter((id) => id && id !== "all");
+  const wantedModules = askedModules.length ? new Set(askedModules) : null;
+  const askedTables = parseTableIds(opts.tableIds);
+  const wantedTables = askedTables.length ? new Set(askedTables.map((t) => t.domain + "." + t.table)) : null;
+
+  if (wantedModules) {
+    for (const id of wantedModules) {
+      const rec = known.get(id);
+      if (!rec) throw new BackupError("模块未安装：" + id);
       if (!rec.def.exportData) throw new BackupError("模块未实现数据导出：" + rec.def.title, "not_exportable");
     }
   }
-  const selected = opts.domains.filter((d) => d.enabled && (!wanted || wanted.has(d.def.id)));
-  if (!selected.length) {
-    throw new BackupError(wanted ? "选中的模块都未启用，无法导出：" + asked.join(", ") : "没有可导出的模块");
+  if (wantedTables) {
+    for (const ref of askedTables) {
+      const rec = known.get(ref.domain);
+      if (!rec) throw new BackupError("模块未安装：" + ref.domain);
+      if (!rec.enabled) throw new BackupError("模块未启用：" + rec.def.title);
+      if (!rec.def.exportData) throw new BackupError("模块未实现数据导出：" + rec.def.title, "not_exportable");
+      const decl = declaredTables(rec.def.tables).find((t) => t.name === ref.table);
+      if (!decl) throw new BackupError("表未声明，不在备份白名单：" + ref.domain + "." + ref.table);
+      if (decl.persistence !== "persistent") throw new BackupError("该表未声明为持久表，不参与备份：" + ref.domain + "." + ref.table);
+      if (decl.key === null) throw new BackupError("该表随所属记录一并导出，不能单独勾选：" + ref.domain + "." + ref.table);
+    }
   }
-  const skipped: BackupManifestSkip[] = wanted
-    ? []
-    : opts.domains
-        .filter((d) => d.enabled && typeof d.def.exportData !== "function")
-        .map((d) => ({ id: d.def.id, title: d.def.title, reason: "no-export" }));
-  // 全量导出只遍历能导出的域；显式列表在上面的校验里已保证都能导出。
-  const exportable = wanted ? selected : selected.filter((d) => typeof d.def.exportData === "function");
-  if (!exportable.length) throw new BackupError("没有可导出的模块");
 
+  const skipped: BackupManifestSkip[] = [];
+  const warnings: BackupManifestWarning[] = [];
+  const entries: BackupExportModule[] = [];
+  const modules: BackupManifestModule[] = [];
+  const tables: BackupManifestTable[] = [];
+  const files: { name: string; data: Buffer }[] = [];
   const format = normalizeBackupFormat(opts.format);
   const now = new Date();
   const exportedAt = now.toISOString();
   const shellVersion = opts.shellVersion;
-  const manifestBase = {
-    kind: "dsh-workbench-backup" as const,
-    formatVersion: BACKUP_FORMAT_VERSION,
-    shellVersion,
-    exportedAt,
-  };
-  const entries: BackupExportModule[] = [];
-  const modules: BackupManifestModule[] = [];
-  const files: { name: string; data: Buffer }[] = [];
-  for (const rec of exportable) {
+  const ctx: DomainDataContext = { shellVersion, formatVersion: BACKUP_FORMAT_VERSION, exportedAt };
+
+  for (const rec of opts.domains) {
     const def = rec.def;
+    if (!rec.enabled) {
+      if (wantedModules?.has(def.id) || askedTables.some((t) => t.domain === def.id)) {
+        throw new BackupError("模块未启用：" + def.title);
+      }
+      continue;
+    }
+    const decls = declaredTables(def.tables);
+    const exportable = typeof def.exportData === "function";
+    if (!exportable) {
+      if (wantedModules?.has(def.id) || askedTables.some((t) => t.domain === def.id)) {
+        throw new BackupError("模块未实现数据导出：" + def.title, "not_exportable");
+      }
+      if (!wantedModules || wantedModules.has(def.id)) skipped.push({ id: def.id, title: def.title, reason: "no-export" });
+      continue;
+    }
+    // 备份只认「持久 + 有独立导出键」的表
+    let picked = decls.filter((t) => t.persistence === "persistent" && t.key !== null);
+    if (wantedModules && !wantedModules.has(def.id)) picked = [];
+    if (wantedTables) picked = picked.filter((t) => wantedTables.has(def.id + "." + t.name));
+    if (!picked.length) {
+      if (askedTables.some((t) => t.domain === def.id)) {
+        throw new BackupError("选中的表都不可单表备份：" + def.title);
+      }
+      // 显式只选了别的模块/表时，这属于「没被选中」而不是「不可备份」，不进 skipped。
+      if (!wantedModules || wantedModules.has(def.id)) skipped.push({ id: def.id, title: def.title, reason: "no-tables" });
+      continue;
+    }
+
     let data: unknown;
     try {
-      data = await def.exportData!({ shellVersion, formatVersion: BACKUP_FORMAT_VERSION, exportedAt });
+      data = await def.exportData!(ctx);
     } catch (e) {
       throw new BackupError("模块「" + def.title + "」导出失败：" + String((e && (e as Error).message) || e), "export");
     }
-    const text = typeof data === "string" ? data : JSON.stringify(data);
+    // payload 里认得出的表键 → 声明；认不出的数组键（如 sites 的 tagMappings）始终随包带上。
+    const parts = exportPartsOf(data);
+    const byKey = new Map<string, DeclaredTable | null>();
+    for (const part of parts.tables) {
+      const decl = decls.find((t) => t.key === part.name) ?? null;
+      byKey.set(part.name, decl);
+    }
+    const keptKeys = new Set(picked.map((t) => t.key!));
+    for (const part of parts.tables) {
+      const decl = byKey.get(part.name) ?? null;
+      if (!decl) {
+        keptKeys.add(part.name);
+        continue;
+      }
+      if (decl.persistence !== "persistent") {
+        warnings.push({ domain: def.id, table: decl.name, reason: "non-persistent" });
+      }
+    }
+    const filtered = filterExportTables(data, keptKeys);
+    const text = typeof filtered === "string" ? filtered : JSON.stringify(filtered);
     if (!text) throw new BackupError("模块「" + def.title + "」没有可导出的数据", "export");
     const buf = Buffer.from(text, "utf8");
     const file = "modules/" + def.id + ".json";
-    // 只有 zip 需要模块文件；manifest 仍按同一份数据生成，便于两种回执保持一致。
     if (format === "zip") files.push({ name: file, data: buf });
-    entries.push({ id: def.id, title: def.title, version: def.version, data });
-    modules.push({
-      id: def.id,
-      title: def.title,
-      version: def.version,
-      file,
-      size: buf.length,
-      sha256: sha256(buf),
-    });
+    entries.push({ id: def.id, title: def.title, version: def.version, data: filtered });
+    const digest = sha256(buf);
+    modules.push({ id: def.id, title: def.title, version: def.version, file, size: buf.length, sha256: digest });
+    const filteredParts = exportPartsOf(filtered);
+    for (const decl of picked) {
+      const part = filteredParts.tables.find((p) => p.name === decl.key);
+      tables.push({
+        domain: def.id,
+        table: decl.name,
+        key: decl.key!,
+        label: decl.label,
+        persistence: "persistent",
+        rows: part ? part.rows.length : 0,
+        file,
+        size: buf.length,
+        sha256: digest,
+      });
+    }
   }
-  const manifest: BackupManifest = skipped.length ? { ...manifestBase, modules, skipped } : { ...manifestBase, modules };
+  if (!entries.length) {
+    throw new BackupError(wantedTables ? "选中的表都不参与备份" : "没有可备份的持久表");
+  }
+
+  const manifest: BackupManifest = {
+    kind: "dsh-workbench-backup",
+    formatVersion: BACKUP_FORMAT_VERSION,
+    shellVersion,
+    exportedAt,
+    modules,
+    tables,
+  };
+  if (skipped.length) manifest.skipped = skipped;
+  if (warnings.length) manifest.warnings = warnings;
   if (format !== "zip") {
     // 表都没有时明确报错：产出只有 metadata.json 的空包比报错更难排查。
-    if (!entries.some((m) => exportTablesOf(m.data).length)) {
-      throw new BackupError("选中的模块没有可导出的表格数据", "invalid");
+    if (!entries.some((m) => exportPartsOf(m.data).tables.length)) {
+      throw new BackupError("选中的表没有可导出的数据", "invalid");
     }
     return {
       ...buildReadableExport({ format, modules: entries, shellVersion, formatVersion: BACKUP_FORMAT_VERSION, exportedAt: now }),
@@ -273,11 +440,42 @@ function orderImports(modules: BackupManifestModule[], byId: Map<string, BackupD
   return ordered;
 }
 
+/** 同一模块的多张表是否给了互不相同的策略（插件只接受一个，需要提示用户）。 */
+function mixedTablePolicies(manifest: BackupManifest, moduleId: string, policies: Record<string, unknown> | undefined): boolean {
+  const picked = new Set<string>();
+  for (const item of manifest.tables ?? []) {
+    if (item.domain !== moduleId) continue;
+    const raw = policies ? policies[item.domain + "." + item.table] : undefined;
+    if (raw !== undefined) picked.add(normalizeImportPolicy(raw));
+  }
+  return picked.size > 1;
+}
+
+/**
+ * 解析一次导入要用的策略：优先按表策略（`域.表名`），退回模块策略；
+ * 同一模块的表策略不一致时取 newest 并在回执里说明——插件只接受一个策略。
+ */
+function pickPolicy(
+  manifest: BackupManifest,
+  moduleId: string,
+  policies: Record<string, unknown> | undefined,
+): DomainImportPolicy {
+  const picked = new Set<DomainImportPolicy>();
+  for (const item of manifest.tables ?? []) {
+    if (item.domain !== moduleId) continue;
+    const raw = policies ? policies[item.domain + "." + item.table] : undefined;
+    if (raw !== undefined) picked.add(normalizeImportPolicy(raw));
+  }
+  if (!picked.size) return normalizeImportPolicy(policies ? policies[moduleId] : undefined);
+  if (picked.size === 1) return [...picked][0];
+  return "newest";
+}
+
 /** 解压并按域声明依赖分发导入；单个模块失败不会阻断其他模块。 */
 export async function importBackup(opts: {
   buffer: Buffer;
   domains: BackupDomain[];
-  /** module id -> 策略；缺省 newest */
+  /** 策略：`域.表名` 优先，退回模块 id；缺省 newest */
   policies?: Record<string, unknown>;
 }): Promise<BackupImportResult> {
   let files: Map<string, Buffer>;
@@ -302,7 +500,7 @@ export async function importBackup(opts: {
   const results: BackupModuleResult[] = [];
   const seen = new Set<string>();
   for (const item of orderImports(manifest.modules, byId)) {
-    const policy = normalizeImportPolicy(opts.policies ? opts.policies[item.id] : undefined);
+    const policy = pickPolicy(manifest, item.id, opts.policies);
     const base: BackupModuleResult = {
       id: item.id,
       title: item.title,
@@ -334,24 +532,47 @@ export async function importBackup(opts: {
       results.push({ ...base, status: "failed", message: "模块文件校验失败：" + item.file });
       continue;
     }
+    const tablesHere = (manifest.tables ?? []).filter((t) => t.domain === item.id).map((t) => t.table);
+    // 拒收临时/未声明表：payload 里认得出的非持久表键一律清空，只回放持久表与附带键。
+    const decls = declaredTables(rec.def.tables);
+    const dropKeys = new Set(decls.filter((t) => t.persistence !== "persistent" && t.key !== null).map((t) => t.key!));
+    const text = data.toString("utf8");
+    let payload = text;
+    if (dropKeys.size) {
+      try {
+        const parsed = JSON.parse(text);
+        const kept = new Set<string>();
+        for (const part of exportPartsOf(parsed).tables) if (!dropKeys.has(part.name)) kept.add(part.name);
+        const filtered = filterExportTables(parsed, kept);
+        if (JSON.stringify(filtered) !== JSON.stringify(parsed)) payload = JSON.stringify(filtered);
+      } catch {
+        // 非 JSON payload 交给插件自己判断，宿主不替它解释格式。
+      }
+    }
     let report: DomainImportReport;
     try {
-      report = await rec.def.importData(data.toString("utf8"), ctx, { policy });
+      report = await rec.def.importData(payload, ctx, { policy });
     } catch (e) {
       results.push({ ...base, status: "failed", message: String((e && (e as Error).message) || e) });
       continue;
     }
     const imported = Number(report && report.imported) || 0;
     const failed = Number(report && report.failed) || 0;
-    const skipped = Number(report && report.skipped) || 0;
+    const skippedCount = Number(report && report.skipped) || 0;
     const status = failed > 0 ? (imported > 0 ? "partial" : "failed") : report && report.ok ? "ok" : imported > 0 ? "partial" : "failed";
+    const notes: string[] = [];
+    if (report && report.message) notes.push(String(report.message));
+    if (manifest.formatVersion >= 2 && !tablesHere.length) notes.push("清单未列具体表，按模块整体导入");
+    if (manifest.formatVersion < 2) notes.push("旧版模块级备份，已按模块整体导入");
+    if (mixedTablePolicies(manifest, item.id, opts.policies)) notes.push("该模块多张表策略不一致，统一按 newest 导入");
     results.push({
       ...base,
       status,
       imported,
-      skipped,
+      skipped: skippedCount,
       failed,
-      message: report && report.message ? String(report.message) : undefined,
+      message: notes.length ? notes.join("；") : undefined,
+      tables: tablesHere.length ? tablesHere : undefined,
     });
   }
 

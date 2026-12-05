@@ -44,3 +44,32 @@ export function persistentTableNames(tables: unknown): Set<string> {
   }
   return out;
 }
+
+/** 一条表声明的备份视角：备份用 key 定位行，label 用于界面与 manifest 展示。 */
+export interface DeclaredTable {
+  name: string;
+  persistence: TablePersistence;
+  /** 备份 payload 里承载本表行的键；null=内嵌在其它表里，不参与按表勾选。 */
+  key: string | null;
+  label: string;
+}
+
+/**
+ * 把声明归一成备份用的表清单。
+ * `backupKey` 缺省取表名；显式 null 表示内嵌（如日历出席人随事件导出），不可单表勾选。
+ */
+export function declaredTables(tables: unknown): DeclaredTable[] {
+  const out: DeclaredTable[] = [];
+  const seen = new Set<string>();
+  for (const raw of Array.isArray(tables) ? tables : []) {
+    const decl: any = typeof raw === "string" ? { name: raw } : raw;
+    const name = String(decl?.name ?? "").trim();
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    const persistence = readPersistence(decl?.persistence);
+    const backupKey = decl?.backupKey;
+    const key = backupKey === null ? null : typeof backupKey === "string" && backupKey.trim() ? backupKey.trim() : name;
+    out.push({ name, persistence, key, label: String(decl?.label ?? "").trim() || name });
+  }
+  return out;
+}

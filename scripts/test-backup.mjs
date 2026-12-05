@@ -115,7 +115,13 @@ try {
   const files = zip.zipRead(exported.body);
   const manifest = JSON.parse(files.get("manifest.json").toString("utf8"));
   if (manifest.kind !== "dsh-workbench-backup") throw new Error("bad manifest kind");
-  if (manifest.formatVersion !== 1) throw new Error("bad manifest formatVersion");
+  if (manifest.formatVersion !== 2) throw new Error("bad manifest formatVersion");
+  if (!Array.isArray(manifest.tables) || !manifest.tables.length) throw new Error("v2 manifest must list tables");
+  const ruleTable = manifest.tables.find((x) => x.domain === "wb-shell" && x.table === "host_automation_rule");
+  if (!ruleTable || ruleTable.key !== "rules") throw new Error("manifest table mapping missing: " + JSON.stringify(manifest.tables.map((x) => x.domain + "." + x.table)));
+  if (manifest.tables.some((x) => !x.label || !x.file || typeof x.rows !== "number")) throw new Error("manifest table entry incomplete");
+  const taskTableRow = manifest.tables.find((x) => x.domain === "wb-addon-tasks" && x.table === "task");
+  if (!taskTableRow || taskTableRow.rows < 1) throw new Error("task table rows missing from manifest: " + JSON.stringify(taskTableRow));
   if (manifest.shellVersion !== shell.SHELL_VERSION) throw new Error("bad manifest shellVersion");
   if (manifest.modules.length !== 6) throw new Error("expected 6 modules（含宿主配置）, got " + manifest.modules.length);
   if (!manifest.modules.some((m) => m.id === "wb-shell-config")) throw new Error("宿主配置模块 wb-shell-config 必须参与备份");
@@ -182,7 +188,7 @@ try {
   // createBackup 直接调用：空数组与 ["all"] 都按全量处理；显式不可导出模块抛 not_exportable。
   const { createBackup } = await import("../packages/shell/lib/infra/backup.js");
   const directDomains = [
-    { enabled: true, error: null, def: { id: "wb-addon-alpha", title: "Alpha", version: "1.0.0", exportData: () => ({ schemaVersion: 1, rows: [] }) } },
+    { enabled: true, error: null, def: { id: "wb-addon-alpha", title: "Alpha", version: "1.0.0", tables: [{ name: "rows", persistence: "persistent" }], exportData: () => ({ schemaVersion: 1, rows: [] }) } },
     { enabled: true, error: null, def: { id: "wb-addon-beta", title: "Beta", version: "1.0.0" } },
     { enabled: false, error: "boom", def: { id: "wb-addon-gamma", title: "Gamma", version: "1.0.0" } },
   ];
@@ -197,6 +203,55 @@ try {
   let missingError = null;
   try { await createBackup({ domains: directDomains, shellVersion: "9.9.9", moduleIds: ["wb-addon-missing"] }); } catch (e) { missingError = e; }
   if (!missingError || missingError.code !== "invalid") throw new Error("unknown id must throw invalid: " + String(missingError && missingError.code));
+  // v2 按表导出：只带选中的表；临时表 / 未声明表 / 内嵌表 / 坏标识都拒绝并给出可读原因。
+  const tasksOnly = await call("GET", "/workbench/api/backup/export?tables=" + encodeURIComponent("wb-addon-tasks.task"));
+  if (tasksOnly.status !== 200) throw new Error("table export failed: " + tasksOnly.status + " " + tasksOnly.body.toString());
+  const tasksOnlyFiles = zip.zipRead(tasksOnly.body);
+  const tasksOnlyManifest = JSON.parse(tasksOnlyFiles.get("manifest.json").toString("utf8"));
+  if (tasksOnlyManifest.tables.length !== 1 || tasksOnlyManifest.tables[0].table !== "task") {
+    throw new Error("table selection failed: " + JSON.stringify(tasksOnlyManifest.tables.map((x) => x.table)));
+  }
+  const tasksOnlyPayload = JSON.parse(tasksOnlyFiles.get("modules/wb-addon-tasks.json").toString("utf8"));
+  if (!tasksOnlyPayload.tasks.some((t) => t.id === taskId)) throw new Error("selected table rows missing");
+  if ((tasksOnlyPayload.taskNodes || []).length !== 0) throw new Error("unselected table rows must be empty");
+  if (tasksOnlyPayload.schemaVersion === undefined) throw new Error("scalar context must survive table filtering");
+  const ephemeralPick = await call("GET", "/workbench/api/backup/export?tables=" + encodeURIComponent("wb-shell.host_automation_run"));
+  const ephemeralBody = parseJson(ephemeralPick);
+  if (ephemeralPick.status !== 400 || !ephemeralBody || ephemeralBody.code !== "invalid" || !/未声明为持久表/.test(String(ephemeralBody.error))) {
+    throw new Error("ephemeral table must be rejected: " + ephemeralPick.status + " " + JSON.stringify(ephemeralBody));
+  }
+  const undeclaredPick = await call("GET", "/workbench/api/backup/export?tables=" + encodeURIComponent("wb-addon-tasks.nope"));
+  if (undeclaredPick.status !== 400 || !/表未声明/.test(String((parseJson(undeclaredPick) || {}).error))) throw new Error("undeclared table must be rejected");
+  const badRefPick = await call("GET", "/workbench/api/backup/export?tables=not-a-ref");
+  if (badRefPick.status !== 400 || !/表标识不合法/.test(String((parseJson(badRefPick) || {}).error))) throw new Error("bad table ref must be rejected");
+  let embeddedError = null;
+  try {
+    await createBackup({
+      domains: [{ enabled: true, error: null, def: { id: "wb-addon-emb", title: "Emb", version: "1.0.0", tables: [{ name: "child", persistence: "persistent", backupKey: null }], exportData: () => ({ parent: [] }) } }],
+      shellVersion: "9.9.9", tableIds: ["wb-addon-emb.child"],
+    });
+  } catch (e) { embeddedError = e; }
+  if (!embeddedError || embeddedError.code !== "invalid" || !/不能单独勾选/.test(String(embeddedError.message))) throw new Error("embedded table must be rejected: " + String(embeddedError && embeddedError.message));
+  console.log("table selection ok: tasks.task only, ephemeral/undeclared/embedded rejected");
+
+  // v2 导入：清单声称带临时表 → 整包拒绝；表级策略按 `域.表名` 生效。
+  const badTableManifest = { ...manifest, tables: manifest.tables.map((x, i) => (i === 0 ? { ...x, persistence: "ephemeral" } : x)) };
+  const badTableArchive = zip.zipCreate([...files].map(([name, data]) => ({
+    name, data: name === "manifest.json" ? Buffer.from(JSON.stringify(badTableManifest)) : data,
+  })));
+  const badTableImport = await call("POST", "/workbench/api/backup/import", badTableArchive);
+  if (badTableImport.status !== 400 || !/非持久表/.test(String((parseJson(badTableImport) || {}).error))) {
+    throw new Error("import must reject non-persistent table claim: " + badTableImport.status + " " + badTableImport.body.toString());
+  }
+  const tablePolicyRes = await call("POST", "/workbench/api/backup/import", exported.body, { "x-wb-backup-policy": JSON.stringify({ "wb-addon-tasks.task": "skip" }) });
+  const tablePolicyReport = parseJson(tablePolicyRes);
+  if (!tablePolicyReport || !tablePolicyReport.ok) throw new Error("table-policy import failed: " + JSON.stringify(tablePolicyReport));
+  const tasksResult = tablePolicyReport.results.find((r) => r.id === "wb-addon-tasks");
+  if (!tasksResult || tasksResult.policy !== "skip" || !(tasksResult.tables || []).includes("task")) {
+    throw new Error("table policy not applied: " + JSON.stringify(tasksResult));
+  }
+  console.log("v2 import ok: rejects ephemeral claims, table policy applied");
+
   console.log("createBackup semantics ok");
 
   // 可读导出：始终是 zip，metadata.json 放元数据，每张表一个 json/csv/txt 文件。
@@ -244,7 +299,7 @@ try {
   console.log("csv table export ok:", csvNames.join(", "));
 
   const singleTable = await createBackup({
-    domains: [{ enabled: true, error: null, def: { id: "wb-addon-one", title: "One", version: "1.0.0", exportData: () => ({ rows: [{ id: "a", label: "甲,乙" }] }) } }],
+    domains: [{ enabled: true, error: null, def: { id: "wb-addon-one", title: "One", version: "1.0.0", tables: [{ name: "rows", persistence: "persistent" }], exportData: () => ({ rows: [{ id: "a", label: "甲,乙" }] }) } }],
     shellVersion: "9.9.9", moduleIds: [], format: "csv",
   });
   if (!/-csv\.zip$/.test(singleTable.filename)) throw new Error("single-table csv filename wrong: " + singleTable.filename);
@@ -256,7 +311,7 @@ try {
   let emptyCsvError = null;
   try {
     await createBackup({
-      domains: [{ enabled: true, error: null, def: { id: "wb-addon-flat", title: "Flat", version: "1.0.0", exportData: () => ({ items: [] }) } }],
+      domains: [{ enabled: true, error: null, def: { id: "wb-addon-flat", title: "Flat", version: "1.0.0", tables: [{ name: "items", persistence: "persistent" }], exportData: () => ({ items: [] }) } }],
       shellVersion: "9.9.9", moduleIds: [], format: "csv",
     });
   } catch (e) { emptyCsvError = e; }
@@ -429,7 +484,7 @@ try {
   for (const [name, data] of files) {
     if (name === "manifest.json") {
       const bad = JSON.parse(data.toString("utf8"));
-      bad.formatVersion = 2;
+      bad.formatVersion = 99; // 未来版本：宿主必须明确拒绝而不是猜着导入
       tamperedFiles.push({ name, data: Buffer.from(JSON.stringify(bad), "utf8") });
     } else {
       tamperedFiles.push({ name, data });

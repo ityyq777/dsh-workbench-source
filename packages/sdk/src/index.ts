@@ -620,6 +620,8 @@ export interface DomainTableDecl {
   name: string;
   /** 数据性质：persistent=随备份/同步，ephemeral=仅本机。必填，缺省按未声明处理 */
   persistence: DomainTablePersistence;
+  /** 备份 payload 承载本表行的键名：缺省=表名，`null`=内嵌在其它记录里、不可单表勾选。 */
+  backupKey?: string | null;
   /** 中文展示名 */
   label?: string;
   /** 一句话说明，展示在表头下方 */

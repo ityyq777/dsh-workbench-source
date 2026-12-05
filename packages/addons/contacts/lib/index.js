@@ -34,10 +34,10 @@ export function apply(ctx) {
     category: "comm",
     // 联系人数据是本机主数据：随宿主备份导出（exportData 里带 contacts/groups），算持久表。
     tables: [
-      { name: "contact", persistence: "persistent", label: "联系人" },
-      { name: "contact_group", persistence: "persistent", label: "联系人群组" },
-      { name: "contact_field", persistence: "persistent", label: "联系人字段" },
-      { name: "contact_group_member", persistence: "persistent", label: "群组成员" },
+      { name: "contact", persistence: "persistent", label: "联系人", backupKey: "contacts" },
+      { name: "contact_group", persistence: "persistent", label: "联系人群组", backupKey: "groups" },
+      { name: "contact_field", persistence: "persistent", label: "联系人字段", backupKey: null },
+      { name: "contact_group_member", persistence: "persistent", label: "群组成员", backupKey: null },
     ],
     sync: { tables: [] },
     views: [

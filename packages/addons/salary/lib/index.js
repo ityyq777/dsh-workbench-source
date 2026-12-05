@@ -36,7 +36,7 @@ export function apply(ctx) {
     category: "finance",
     // 工资记录随备份迁移（同步清单为空：不上云）。
     tables: [
-      { name: "salary_record", persistence: "persistent" },
+      { name: "salary_record", persistence: "persistent", backupKey: "records" },
     ],
     sync: { tables: [] },
     views: VIEWS,

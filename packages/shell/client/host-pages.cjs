@@ -22,6 +22,19 @@ var DomainsConfig = DomainsMod.DomainsConfig;
  * 或暴露的表，按域分组。页面不再维护一份表名清单——之前这里少了自动化三张表，
  * 与宿主白名单对不上，正是这次收敛掉的问题。
  */
+/** 备份偏好用的表候选：只列「持久 + 有独立导出键」的表，与后端可导出口径一致。 */
+function backupTablesOf(deps) {
+  var out = [];
+  (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }).forEach(function (a) {
+    var defs = a.tableDefs || (a.tables || []).map(function (name) { return { name: name }; });
+    defs.forEach(function (def) {
+      if (def.persistence !== "persistent" || def.backupKey === null) return;
+      out.push({ id: a.id + "." + def.name, title: (a.title || a.id) + " · " + (def.label || def.name) });
+    });
+  });
+  return out;
+}
+
 function catalogLoader(api) {
   return api.call("wb.dataTables", {});
 }
@@ -143,6 +156,7 @@ function configRows(deps, view, items, options) {
     t: deps.t,
     context: opts.context || null,
     modules: (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }),
+    tables: backupTablesOf(deps),
     resetLabel: deps.t("reset_default"),
     onSave: opts.onSave || view.onSave,
     onReset: view.onReset,
@@ -199,6 +213,7 @@ function hostConfigPane(deps, view) {
       t: t,
       actionOptions: state.actionOptions || [],
       modules: (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }),
+    tables: backupTablesOf(deps),
       resetLabel: t("reset_default"),
       onSave: view.onSave,
       onReset: view.onReset,

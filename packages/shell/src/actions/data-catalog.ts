@@ -50,9 +50,9 @@ export const PLATFORM_TABLES: DomainTableDecl[] = [
   { persistence: "ephemeral", name: "host_event", label: "事件队列", sort: "created_at", desc: "push 进来的事件（queued/done/dead）" },
   { persistence: "ephemeral", name: "host_event_delivery", label: "事件投递", sort: "updated_at", desc: "按订阅集合展开的投递：pending/running/done/dead/skipped" },
   { persistence: "ephemeral", name: "host_event_subscription_probe", label: "订阅查询快照", sort: "domain", desc: "各域最近一次订阅查询的结果、时间与错误" },
-  { persistence: "ephemeral", name: "host_automation_rule", label: "自动化规则", sort: "created_at", desc: "触发条件 + 已启用 action（或交给 AI 的提示词）" },
+  { persistence: "persistent", name: "host_automation_rule", label: "自动化规则", sort: "created_at", desc: "触发条件 + 已启用 action（或交给 AI 的提示词）" },
   { persistence: "ephemeral", name: "host_automation_run", label: "自动化运行记录", sort: "started_at", desc: "每次触发的成败与错误，仅本机" },
-  { persistence: "ephemeral", name: "host_automation_meta", label: "自动化设置", sort: "key", desc: "可调用 action 白名单等本机配置" },
+  { persistence: "persistent", name: "host_automation_meta", label: "自动化设置", sort: "key", desc: "可调用 action 白名单等本机配置" },
 ];
 
 const TABLE_NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;

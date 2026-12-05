@@ -139,12 +139,12 @@ export function apply(ctx) {
         roles: TASK_ROLES,
         // 六张表都随备份迁移、也参与云同步，逐张声明数据性质（缺省按未声明处理=不同步）。
         tables: [
-          { name: "task", persistence: "persistent" },
-          { name: "task_node", persistence: "persistent" },
-          { name: "task_timeline", persistence: "persistent" },
-          { name: "task_timeline_link", persistence: "persistent" },
-          { name: "task_workspace", persistence: "persistent" },
-          { name: "task_workspace_link", persistence: "persistent" },
+          { name: "task", persistence: "persistent", backupKey: "tasks" },
+          { name: "task_node", persistence: "persistent", backupKey: "taskNodes" },
+          { name: "task_timeline", persistence: "persistent", backupKey: "taskTimelines" },
+          { name: "task_timeline_link", persistence: "persistent", backupKey: "taskTimelineLinks" },
+          { name: "task_workspace", persistence: "persistent", backupKey: "taskWorkspaces" },
+          { name: "task_workspace_link", persistence: "persistent", backupKey: "taskWorkspaceLinks" },
         ],
         // 配置声明交给宿主：宿主据此建 host_config_scheme、渲染统一配置页并迁移旧 task_config_scheme。
         config: configDecl(),

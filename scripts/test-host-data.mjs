@@ -81,7 +81,9 @@ try {
   }
   assert(!names.includes("task"), "业务表不应出现在宿主数据页");
   // 数据性质下发：平台表一律临时（只在本机，不进同步与备份），未声明才允许是 undeclared
-  const notEph = tables.filter((t) => t.persistence !== "ephemeral").map((t) => t.name);
+  // 平台表默认临时；只有确实进备份的自动化规则/设置声明为持久（按表备份后重定的口径）。
+  const persistentPlatform = new Set(["host_automation_rule", "host_automation_meta"]);
+  const notEph = tables.filter((t) => t.persistence !== (persistentPlatform.has(t.name) ? "persistent" : "ephemeral")).map((t) => t.name);
   assert(!notEph.length, "平台表应全部声明为临时（实际仍有：" + notEph.join(",") + "）");
   assert(!names.includes("sync_change_log"), "变更日志表应已下线");
   const meta = tables.find((t) => t.name === "meta");
