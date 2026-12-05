@@ -158,13 +158,13 @@ sequenceDiagram
 并在返回文本顶部列出被忽略项，避免静默丢参。真实校验由插件在 `execute` 里完成——这也是
 `actions.help` 必须准确的原因。
 
-HTTP 入口、审计写入时机、来源校验与注册表覆盖语义的逐行取证见 [专题 15：Action 分发器](专题/15-Action分发器.md)。
+HTTP 入口、审计写入时机、来源校验与注册表覆盖语义的逐行取证见 [专题 15：Action 分发器](15-Action分发器.md)。
 
 插件配置的读写也走这套分发：`wb.configCenter*` 是宿主元 action（`Domains`/`Get`/`Set`/`Reset` 与
 四个方案动作），插件旧有的 `configGet`/`configSet` 等只作为转调宿主的兼容层保留一个版本。
 
 准备动手改分发顺序、校验位置或审计写入时，先读
-[专题 15 Action 分发器](专题/15-Action分发器.md)：它把一条 `invoke` 从入口到回执的每一步、
+[专题 15 Action 分发器](15-Action分发器.md)：它把一条 `invoke` 从入口到回执的每一步、
 每一步的源码位置与失败语义都摊开了。
 
 ## 5. 返回值、渲染与错误
