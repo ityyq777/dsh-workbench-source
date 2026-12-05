@@ -4237,7 +4237,6 @@ var require_secrets = __commonJS({
         h(P.PageHead, {
           h,
           title: "\u51ED\u636E\u5E93",
-          sub: "\u51ED\u636E\u6309\u300C\u51ED\u636E\u96C6\u300D\u7EC4\u7EC7\uFF1A\u4E00\u6761\u51ED\u636E\u53EF\u4EE5\u8FDB\u591A\u4E2A\u51ED\u636E\u96C6\uFF0C\u4E00\u4E2A\u51ED\u636E\u96C6\u53EF\u4EE5\u6302\u5230\u591A\u4E2A\u51ED\u636E\u96C6\u7EC4\u3002\u660E\u6587\u53EA\u5728\u672C\u673A\u89E3\u9501\u540E\u53EF\u89C1\u3002",
           actions: [
             h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0")),
             locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
@@ -4682,7 +4681,6 @@ var require_sets = __commonJS({
         h(P.PageHead, {
           h,
           title: "\u51ED\u636E\u96C6",
-          sub: "\u51ED\u636E\u96C6\u53EA\u88C5\u51ED\u636E\uFF1A\u4E00\u4E2A\u51ED\u636E\u96C6\u53EF\u6302\u591A\u4E2A\u51ED\u636E\u96C6\u7EC4\u3001\u88C5\u591A\u6761\u51ED\u636E\uFF1B\u8D26\u53F7\u672C\u8EAB\u662F\u4E00\u6761 kind=account \u7684\u51ED\u636E\uFF0C\u5220\u9664\u51ED\u636E\u96C6\u53EA\u65AD\u5173\u8054\uFF0C\u4E0D\u5220\u51ED\u636E\u3002",
           actions: [
             h(C.Btn, { h, key: "refresh", onClick: load }, "\u5237\u65B0"),
             h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6")
@@ -5013,14 +5011,17 @@ var require_groups = __commonJS({
     var P = require_page();
     var K = require_kinds();
     var FilterChecklist = require_filter_checklist();
+    var ListPager = require_list_pager();
     var Dialog = require_dialog().Dialog;
     var ConfirmDialog = require_dialog().ConfirmDialog;
     var Lock2 = require_lock();
-    var SecretField = require_secret_field();
+    var Reveal = require_reveal();
     var iconLabel = require_icon_label();
     var GLYPHS2 = require_icons2().ICONS;
     var Plus2 = GLYPHS2["plus"];
     var Refresh = GLYPHS2["refresh-cw"];
+    var Eye2 = GLYPHS2["eye"];
+    var GROUP_PAGE_SIZE = 10;
     module2.exports = function GroupsView(props) {
       var h = props.h;
       var api = props.api;
@@ -5032,22 +5033,22 @@ var require_groups = __commonJS({
       var formS = React.useState(null);
       var activeS = React.useState(null);
       var detailS = React.useState({ id: null, rows: [], loading: false, error: "" });
-      var revealedS = React.useState({});
+      var groupPageS = React.useState(1);
+      var reveal = Reveal({ api, C, React, h, onError: function(text) {
+        msgS[1](text);
+      } });
       var subjectsS = React.useState(null);
       var setsS = React.useState([]);
       var delS = React.useState(null);
       var pickS = React.useState({ q: "", rows: [], page: 1, loading: false });
       var guard = Lock2.use({ api, C, React });
       var inflight = React.useState({ seq: 0 })[0];
-      function clearRevealed() {
-        revealedS[1]({});
-      }
       function load() {
         if (guard.locked) {
           listS[1]({ loading: false, rows: [], error: "" });
           return;
         }
-        clearRevealed();
+        reveal.close();
         var seq = inflight.seq += 1;
         listS[1](function(old) {
           return Object.assign({}, old, { loading: true });
@@ -5085,7 +5086,7 @@ var require_groups = __commonJS({
           formS[1](null);
           delS[1](null);
           subjectsS[1](null);
-          clearRevealed();
+          reveal.close();
           pickS[1]({ q: "", rows: [], page: 1, loading: false });
           msgS[1]("");
           return;
@@ -5256,7 +5257,7 @@ var require_groups = __commonJS({
           if (activeS[0] && activeS[0].id === d.row.id) {
             activeS[1](null);
             detailS[1]({ id: null, rows: [], loading: false, error: "" });
-            clearRevealed();
+            reveal.close();
           }
           load();
         }).catch(function(e) {
@@ -5267,7 +5268,7 @@ var require_groups = __commonJS({
       function selectGroup(row) {
         if (guard.locked) return;
         if (activeS[0] && activeS[0].id === row.id) return;
-        clearRevealed();
+        reveal.close();
         activeS[1](row);
       }
       function setsOfGroup(row) {
@@ -5314,34 +5315,7 @@ var require_groups = __commonJS({
           subjectsS[1]({ group: row, items: [], loading: false, error: C.errText(e) });
         });
       }
-      function toggleSecret(sec) {
-        if (guard.locked) {
-          msgS[1]("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8BF7\u5148\u89E3\u9501\u518D\u67E5\u770B\u660E\u6587\u3002");
-          return;
-        }
-        var cur = revealedS[0][sec.id];
-        if (cur && cur.plain != null) {
-          revealedS[1](Object.assign({}, revealedS[0], { [sec.id]: { plain: cur.plain, show: !cur.show, loading: false } }));
-          return;
-        }
-        revealedS[1](Object.assign({}, revealedS[0], { [sec.id]: { plain: "", show: true, loading: true } }));
-        C.call(api, "vault.secretReveal", { id: sec.id }).then(function(r) {
-          revealedS[1](function(old) {
-            var next = Object.assign({}, old);
-            next[sec.id] = { plain: String(r && r.secret || ""), show: true, loading: false };
-            return next;
-          });
-        }).catch(function(e) {
-          revealedS[1](function(old) {
-            var next = Object.assign({}, old);
-            delete next[sec.id];
-            return next;
-          });
-          msgS[1](C.errText(e));
-        });
-      }
       function renderSecretRow(sec) {
-        var rev = revealedS[0][sec.id];
         return h(
           "tr",
           { key: sec.id },
@@ -5352,33 +5326,28 @@ var require_groups = __commonJS({
             { className: "wbv-note-cell" },
             sec.note ? sec.note : h("span", { className: "wbv-muted" }, "\u672A\u586B\u5907\u6CE8")
           ),
+          h("td", null, C.fmtTime(sec.updatedAt, lang)),
           h(
             "td",
-            { className: "wbv-reveal-cell" },
-            h(SecretField, {
+            { className: "wbv-ops" },
+            h(C.Btn, {
               h,
-              readOnly: true,
-              value: rev && rev.plain != null ? rev.plain : "",
-              placeholder: rev && rev.loading ? "\u8BFB\u53D6\u4E2D\u2026" : "\u70B9\u5C0F\u773C\u775B\u67E5\u770B",
-              show: Boolean(rev && rev.show),
-              disabled: Boolean(rev && rev.loading),
-              ariaLabel: sec.name + " \u7684\u660E\u6587",
-              onToggle: function() {
-                toggleSecret(sec);
-              },
-              showLabel: "\u67E5\u770B\u660E\u6587",
-              hideLabel: "\u9690\u85CF\u660E\u6587"
-            })
-          ),
-          h("td", null, C.fmtTime(sec.updatedAt, lang))
+              kind: "ghost",
+              title: "\u67E5\u770B " + sec.name,
+              "aria-label": "\u67E5\u770B " + sec.name,
+              onClick: function() {
+                reveal.show(sec);
+              }
+            }, iconLabel(h, Eye2, "\u67E5\u770B"))
+          )
         );
       }
       var secretColumns = [
         { key: "name", label: "\u540D\u79F0" },
         { key: "kind", label: "\u7C7B\u578B" },
         { key: "note", label: "\u672C\u51ED\u636E\u96C6\u5907\u6CE8" },
-        { key: "plain", label: "\u660E\u6587" },
-        { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" }
+        { key: "updated", label: "\u66F4\u65B0\u65F6\u95F4" },
+        { key: "ops", label: "\u64CD\u4F5C", align: "right" }
       ];
       function renderGroupSets() {
         if (activeSets.length === 0) {
@@ -5416,6 +5385,8 @@ var require_groups = __commonJS({
         }));
       }
       var rows = listS[0].rows;
+      var groupPage = ListPager.clampPage(groupPageS[0], rows.length, GROUP_PAGE_SIZE);
+      var pagedGroups = ListPager.pageSlice(rows, groupPage, GROUP_PAGE_SIZE);
       function renderItem(row) {
         var on = active && active.id === row.id;
         var sets = setsOfGroup(row);
@@ -5452,7 +5423,6 @@ var require_groups = __commonJS({
         h(P.PageHead, {
           h,
           title: "\u51ED\u636E\u96C6\u7EC4",
-          sub: "\u4E1A\u52A1\u6A21\u5757\uFF08\u7AD9\u70B9\u3001\u8FDE\u63A5\u5668\u7B49\uFF09\u628A\u81EA\u5DF1\u7684\u5BF9\u8C61\u5173\u8054\u5230\u51ED\u636E\u96C6\u7EC4\uFF0C\u518D\u6309\u7EC4\u53D6\u7528\u7EC4\u5185\u51ED\u636E\uFF1B\u5173\u8054\u5F15\u7528\u4FDD\u5B58\u5728\u4FDD\u9669\u7BB1\uFF0C\u4E0D\u8981\u6C42\u6A21\u5757\u4F9D\u8D56 sites\u3002",
           actions: [
             h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0")),
             h(C.Btn, { h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus2, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4"))
@@ -5469,7 +5439,18 @@ var require_groups = __commonJS({
               h,
               title: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
               hint: "\u5EFA\u4E00\u4E2A\u7EC4\uFF0C\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u518D\u628A\u6A21\u5757\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002"
-            }, h(C.Btn, { h, kind: "primary", onClick: openCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4")) : rows.map(renderItem)
+            }, h(C.Btn, { h, kind: "primary", onClick: openCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4")) : pagedGroups.map(renderItem).concat(
+              ListPager.pageCount(rows.length, GROUP_PAGE_SIZE) > 1 ? [h(ListPager, {
+                page: groupPage,
+                pageSize: GROUP_PAGE_SIZE,
+                total: rows.length,
+                label: "\u51ED\u636E\u96C6\u7EC4",
+                key: "group-pager",
+                onChange: function(next) {
+                  groupPageS[1](next);
+                }
+              })] : []
+            )
           ),
           h(
             P.Card,
@@ -5679,7 +5660,8 @@ var require_groups = __commonJS({
               subjectsS[1](null);
             } }, "\u5173\u95ED")
           )
-        ) : null
+        ) : null,
+        reveal.view
       );
     };
   }
@@ -5738,7 +5720,6 @@ var require_config = __commonJS({
         h(P.PageHead, {
           h,
           title: "\u4FDD\u9669\u7BB1\u8BBE\u7F6E",
-          sub: "\u4E3B\u53E3\u4EE4\u662F\u5168\u4FDD\u9669\u7BB1\u552F\u4E00\u7684\u89E3\u9501\u56E0\u5B50\uFF1A\u6539\u53E3\u4EE4\u53EA\u91CD\u5305 DEK\uFF0C\u4E0D\u91CD\u65B0\u52A0\u5BC6\u51ED\u636E\u3002",
           pill: status ? h("span", { className: "wbv-pill" + (status.locked ? " warn" : " ok") }, status.locked ? "\u5DF2\u9501\u5B9A" : "\u5DF2\u89E3\u9501") : null
         }),
         h(C.Notice, { h, kind: "error", text: msg[0] }),
@@ -5890,7 +5871,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.36",
+    version: "0.7.37",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

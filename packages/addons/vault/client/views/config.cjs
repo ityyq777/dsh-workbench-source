@@ -43,7 +43,6 @@ module.exports = function ConfigView(props) {
     h(P.PageHead, {
       h: h,
       title: "保险箱设置",
-      sub: "主口令是全保险箱唯一的解锁因子：改口令只重包 DEK，不重新加密凭据。",
       pill: status ? h("span", { className: "wbv-pill" + (status.locked ? " warn" : " ok") }, status.locked ? "已锁定" : "已解锁") : null,
     }),
     h(C.Notice, { h: h, kind: "error", text: msg[0] }),

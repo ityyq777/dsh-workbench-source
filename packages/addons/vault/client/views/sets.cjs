@@ -229,7 +229,6 @@ module.exports = function SetsView(props) {
     h(P.PageHead, {
       h: h,
       title: "凭据集",
-      sub: "凭据集只装凭据：一个凭据集可挂多个凭据集组、装多条凭据；账号本身是一条 kind=account 的凭据，删除凭据集只断关联，不删凭据。",
       actions: [
         h(C.Btn, { h: h, key: "refresh", onClick: load }, "刷新"),
         h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, "新建凭据集"),

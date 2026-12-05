@@ -1,22 +1,25 @@
 "use strict";
 /**
- * 凭据集组：左侧凭据集组、右侧看组内凭据集与凭据；明文只在行内小眼睛里出现。
+ * 凭据集组：左侧凭据集组（分页）、右侧看组内凭据集与凭据；明文只在操作列的小眼睛里出现。
  *
- * 明文只活在 revealedS 里：切换凭据集组、刷新列表、锁定即清空；不写日志、不进 URL。
+ * 明文交给共享 Reveal 弹层：与凭据页、凭据集页同一份逻辑，切换凭据集组、刷新、锁定即关闭。
  */
 var C = require("../ui/common.cjs");
 var P = require("../ui/page.cjs");
 var K = require("../ui/kinds.cjs");
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
+var ListPager = require("../../../lib/list-pager.cjs");
 var Dialog = require("../ui/dialog.cjs").Dialog;
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var Lock = require("../ui/lock.cjs");
-var SecretField = require("../../../lib/secret-field.cjs");
+var Reveal = require("../ui/reveal.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 
 var Plus = GLYPHS["plus"];
 var Refresh = GLYPHS["refresh-cw"];
+var Eye = GLYPHS["eye"];
+var GROUP_PAGE_SIZE = 10;
 
 module.exports = function GroupsView(props) {
   var h = props.h;
@@ -33,7 +36,9 @@ module.exports = function GroupsView(props) {
   // 右侧详情：当前选中的凭据集组 + 组内每个凭据集的凭据；切组即重建，避免串数据。
   var activeS = React.useState(null);
   var detailS = React.useState({ id: null, rows: [], loading: false, error: "" });
-  var revealedS = React.useState({}); // { [secretId]: { plain, show, loading } }
+  var groupPageS = React.useState(1);
+  // 明文只在共享弹层里出现：与凭据页、凭据集页同一份 Reveal 逻辑。
+  var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
   var subjectsS = React.useState(null); // 模块关联对象的只读弹层
   var setsS = React.useState([]);
   var delS = React.useState(null); // { row, moveTo }
@@ -42,16 +47,12 @@ module.exports = function GroupsView(props) {
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
 
-  function clearRevealed() {
-    revealedS[1]({});
-  }
-
   function load() {
     if (guard.locked) {
       listS[1]({ loading: false, rows: [], error: "" });
       return;
     }
-    clearRevealed();
+    reveal.close();
     var seq = (inflight.seq += 1);
     listS[1](function (old) { return Object.assign({}, old, { loading: true }); });
     Promise.all([
@@ -86,7 +87,7 @@ module.exports = function GroupsView(props) {
       formS[1](null);
       delS[1](null);
       subjectsS[1](null);
-      clearRevealed();
+      reveal.close();
       pickS[1]({ q: "", rows: [], page: 1, loading: false });
       msgS[1]("");
       return;
@@ -226,7 +227,7 @@ module.exports = function GroupsView(props) {
       if (activeS[0] && activeS[0].id === d.row.id) {
         activeS[1](null);
         detailS[1]({ id: null, rows: [], loading: false, error: "" });
-        clearRevealed();
+        reveal.close();
       }
       load();
     }).catch(function (e) { busyS[1](false); msgS[1](C.errText(e)); });
@@ -235,7 +236,7 @@ module.exports = function GroupsView(props) {
   function selectGroup(row) {
     if (guard.locked) return;
     if (activeS[0] && activeS[0].id === row.id) return;
-    clearRevealed();
+    reveal.close();
     activeS[1](row);
   }
 
@@ -281,63 +282,29 @@ module.exports = function GroupsView(props) {
     });
   }
 
-  // 行内看明文：第一次点小眼睛才取明文；再点只切换显示，不重复请求。
-  function toggleSecret(sec) {
-    if (guard.locked) {
-      msgS[1]("保险箱已锁定，请先解锁再查看明文。");
-      return;
-    }
-    var cur = revealedS[0][sec.id];
-    if (cur && cur.plain != null) {
-      revealedS[1](Object.assign({}, revealedS[0], { [sec.id]: { plain: cur.plain, show: !cur.show, loading: false } }));
-      return;
-    }
-    revealedS[1](Object.assign({}, revealedS[0], { [sec.id]: { plain: "", show: true, loading: true } }));
-    C.call(api, "vault.secretReveal", { id: sec.id }).then(function (r) {
-      revealedS[1](function (old) {
-        var next = Object.assign({}, old);
-        next[sec.id] = { plain: String((r && r.secret) || ""), show: true, loading: false };
-        return next;
-      });
-    }).catch(function (e) {
-      revealedS[1](function (old) {
-        var next = Object.assign({}, old);
-        delete next[sec.id];
-        return next;
-      });
-      msgS[1](C.errText(e));
-    });
-  }
-
   function renderSecretRow(sec) {
-    var rev = revealedS[0][sec.id];
     return h("tr", { key: sec.id },
       h("td", null, h("div", { className: "wbv-cell-main" }, sec.name)),
       h("td", { title: K.kindsText(K.kindsOf(sec)) }, K.kindPills(h, K.kindsOf(sec))),
       h("td", { className: "wbv-note-cell" },
         sec.note ? sec.note : h("span", { className: "wbv-muted" }, "未填备注")),
-      h("td", { className: "wbv-reveal-cell" },
-        h(SecretField, {
+      h("td", null, C.fmtTime(sec.updatedAt, lang)),
+      h("td", { className: "wbv-ops" },
+        h(C.Btn, {
           h: h,
-          readOnly: true,
-          value: rev && rev.plain != null ? rev.plain : "",
-          placeholder: rev && rev.loading ? "读取中…" : "点小眼睛查看",
-          show: Boolean(rev && rev.show),
-          disabled: Boolean(rev && rev.loading),
-          ariaLabel: sec.name + " 的明文",
-          onToggle: function () { toggleSecret(sec); },
-          showLabel: "查看明文",
-          hideLabel: "隐藏明文",
-        })),
-      h("td", null, C.fmtTime(sec.updatedAt, lang)));
+          kind: "ghost",
+          title: "查看 " + sec.name,
+          "aria-label": "查看 " + sec.name,
+          onClick: function () { reveal.show(sec); },
+        }, iconLabel(h, Eye, "查看"))));
   }
 
   var secretColumns = [
     { key: "name", label: "名称" },
     { key: "kind", label: "类型" },
     { key: "note", label: "本凭据集备注" },
-    { key: "plain", label: "明文" },
     { key: "updated", label: "更新时间" },
+    { key: "ops", label: "操作", align: "right" },
   ];
 
   // 右栏主体：组内每个凭据集一段，段内是该凭据集的凭据（行内小眼睛看明文）。
@@ -369,6 +336,8 @@ module.exports = function GroupsView(props) {
   }
 
   var rows = listS[0].rows;
+  var groupPage = ListPager.clampPage(groupPageS[0], rows.length, GROUP_PAGE_SIZE);
+  var pagedGroups = ListPager.pageSlice(rows, groupPage, GROUP_PAGE_SIZE);
 
   function renderItem(row) {
     var on = active && active.id === row.id;
@@ -395,7 +364,6 @@ module.exports = function GroupsView(props) {
     h(P.PageHead, {
       h: h,
       title: "凭据集组",
-      sub: "业务模块（站点、连接器等）把自己的对象关联到凭据集组，再按组取用组内凭据；关联引用保存在保险箱，不要求模块依赖 sites。",
       actions: [
         h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新")),
         h(C.Btn, { h: h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus, "新建凭据集组")),
@@ -413,7 +381,17 @@ module.exports = function GroupsView(props) {
                 title: "还没有凭据集组",
                 hint: "建一个组，把凭据集挂进来，再把模块对象关联到组。",
               }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, "新建凭据集组"))
-            : rows.map(renderItem)),
+            : pagedGroups.map(renderItem).concat(
+                ListPager.pageCount(rows.length, GROUP_PAGE_SIZE) > 1
+                  ? [h(ListPager, {
+                      page: groupPage,
+                      pageSize: GROUP_PAGE_SIZE,
+                      total: rows.length,
+                      label: "凭据集组",
+                      key: "group-pager",
+                      onChange: function (next) { groupPageS[1](next); },
+                    })]
+                  : [])),
       h(P.Card, { h: h },
         !active
           ? h(C.Empty, { h: h, text: "左侧选一个凭据集组，查看组内凭据集与凭据。" })
@@ -556,5 +534,7 @@ module.exports = function GroupsView(props) {
             })),
       h("div", { className: "wbv-modal-foot" },
         h("span", { className: "wbv-muted wbv-grow" }, "关联在业务方界面里设置（例如站点记录页的「凭据集组」）；这里只读。"),
-        h(C.Btn, { h: h, onClick: function () { subjectsS[1](null); } }, "关闭"))) : null);
+        h(C.Btn, { h: h, onClick: function () { subjectsS[1](null); } }, "关闭"))) : null,
+
+    reveal.view);
 };

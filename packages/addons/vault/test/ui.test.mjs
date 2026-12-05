@@ -790,7 +790,7 @@ test("凭据集页：关联备注能在弹窗里逐条填，详情表有「本�
   assert.doesNotMatch(src, /wbv-colorrow|wbv-colorchip/, "凭据集颜色输入已下线，不要再出现");
 });
 
-test("凭据集组页：左右分栏，右栏按凭据集列出凭据并带行内看明文的小眼睛", () => {
+test("凭据集组页：左右分栏，明文件走操作列小眼睛弹层，与凭据页同一份", () => {
   const src = fs.readFileSync(new URL("../client/views/groups.cjs", import.meta.url), "utf8");
 
   // 分栏骨架复用凭据集页的 .wbv-split / .wbv-list（<=900px 自动单列），不再用整页表格。
@@ -800,14 +800,21 @@ test("凭据集组页：左右分栏，右栏按凭据集列出凭据并带行�
   assert.match(src, /className: "wbv-item"/, "左栏条目用 .wbv-item 按钮，不再退回整页表格");
   assert.doesNotMatch(src, /columns: \[\{ key: "name", label: "凭据集组" \}/, "凭据集组列表不再是表格列");
 
-  // 行内看明文：只走 secretReveal，明文只存 state（revealedS），不改请求参数。
-  assert.match(src, /var SecretField = require\("\.\.\/\.\.\/\.\.\/lib\/secret-field\.cjs"\)/, "要复用共享小眼睛组件");
-  assert.match(src, /vault\.secretReveal/, "明文只能经 vault.secretReveal 取");
-  assert.match(src, /readOnly: true/, "行内明文框是只读展示");
-  assert.match(src, /var revealedS = React\.useState\(\{\}\)/, "明文只放在本页 state 里");
-  assert.match(src, /function clearRevealed\(\)/, "切组/刷新/锁定都要清空明文");
-  const clears = (src.match(/clearRevealed\(\);/g) || []).length;
-  assert.ok(clears >= 4, "切组、刷新、锁定、摘挂凭据集都要主动清空明文，当前只有 " + clears + " 处");
+  // 明文：与凭据页/凭据集页共用 Reveal，操作列一枚眼睛按钮，不再占一整列输入框。
+  assert.match(src, /var Reveal = require\("\.\.\/ui\/reveal\.cjs"\)/, "要复用共享明文弹层");
+  assert.doesNotMatch(src, /SecretField|wbv-reveal-cell/, "行内明文输入框已下线");
+  assert.doesNotMatch(src, /\{ key: "plain", label: "明文" \}/, "详情表不再有明文列");
+  assert.match(src, /\{ key: "ops", label: "操作", align: "right" \}/, "操作列靠右，与凭据页一致");
+  assert.match(src, /reveal\.show\(sec\)/, "点小眼睛才取明文");
+  assert.match(src, /reveal\.view/, "弹层要挂在视图根部");
+  const closes = (src.match(/reveal\.close\(\);/g) || []).length;
+  assert.ok(closes >= 4, "切组、刷新、锁定、删组都要关闭明文弹层，当前只有 " + closes + " 处");
+
+  // 左栏分页：与凭据集页共用 list-pager，每页 10 个凭据集组。
+  assert.match(src, /var ListPager = require\("\.\.\/\.\.\/\.\.\/lib\/list-pager\.cjs"\)/);
+  assert.match(src, /var GROUP_PAGE_SIZE = 10;/);
+  assert.match(src, /ListPager\.pageSlice\(rows, groupPage, GROUP_PAGE_SIZE\)/);
+  assert.match(src, /ListPager\.pageCount\(rows\.length, GROUP_PAGE_SIZE\) > 1/);
 
   // 「关联对象」仍可查，但改成弹层按钮，不再占表格一列。
   assert.match(src, /vault\.subjectsOf/, "关联对象查询要保留");

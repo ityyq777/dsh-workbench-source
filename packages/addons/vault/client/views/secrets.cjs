@@ -348,7 +348,6 @@ module.exports = function SecretsView(props) {
     h(P.PageHead, {
       h: h,
       title: "凭据库",
-      sub: "凭据按「凭据集」组织：一条凭据可以进多个凭据集，一个凭据集可以挂到多个凭据集组。明文只在本机解锁后可见。",
       actions: [
         h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新")),
         locked ? h(C.Btn, { h: h, key: "unlock", kind: "primary", onClick: function () { askUnlock(""); } }, iconLabel(h, Unlock, "解锁")) : null,
