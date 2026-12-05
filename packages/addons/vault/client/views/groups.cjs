@@ -384,6 +384,7 @@ module.exports = function GroupsView(props) {
             : pagedGroups.map(renderItem).concat(
                 ListPager.pageCount(rows.length, GROUP_PAGE_SIZE) > 1
                   ? [h(ListPager, {
+                      h: h,
                       page: groupPage,
                       pageSize: GROUP_PAGE_SIZE,
                       total: rows.length,

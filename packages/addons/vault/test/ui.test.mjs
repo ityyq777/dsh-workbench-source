@@ -815,6 +815,8 @@ test("凭据集组页：左右分栏，明文件走操作列小眼睛弹层，�
   assert.match(src, /var GROUP_PAGE_SIZE = 10;/);
   assert.match(src, /ListPager\.pageSlice\(rows, groupPage, GROUP_PAGE_SIZE\)/);
   assert.match(src, /ListPager\.pageCount\(rows\.length, GROUP_PAGE_SIZE\) > 1/);
+  // 组件靠 props.h 渲染：漏了它会直接白屏（0.7.37 的真实事故），这里锁死。
+  assert.match(src, /h\(ListPager, \{\s*h: h,/, "渲染 ListPager 必须把 h 传进去");
 
   // 「关联对象」仍可查，但改成弹层按钮，不再占表格一列。
   assert.match(src, /vault\.subjectsOf/, "关联对象查询要保留");

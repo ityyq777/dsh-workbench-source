@@ -5441,6 +5441,7 @@ var require_groups = __commonJS({
               hint: "\u5EFA\u4E00\u4E2A\u7EC4\uFF0C\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u518D\u628A\u6A21\u5757\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002"
             }, h(C.Btn, { h, kind: "primary", onClick: openCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4")) : pagedGroups.map(renderItem).concat(
               ListPager.pageCount(rows.length, GROUP_PAGE_SIZE) > 1 ? [h(ListPager, {
+                h,
                 page: groupPage,
                 pageSize: GROUP_PAGE_SIZE,
                 total: rows.length,
@@ -5871,7 +5872,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.37",
+    version: "0.7.38",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
