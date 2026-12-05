@@ -198,14 +198,14 @@ module.exports = function StatusView(props) {
       h(P.Stat, { h: h, label: "主口令指纹", value: status.passphraseHint || "—", hint: "各设备显示一致即同一个主口令" }),
       h(P.Stat, { h: h, label: "上次解锁", value: C.fmtTime(status.lastUnlockAt, lang) })),
     h(C.Notice, { h: h, kind: "info", text: "主口令指纹 " + (status.passphraseHint || "—") + "：由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。" }),
-    // 重建时选了「保留旧凭据」才会出现：这些行由旧主口令加密，当前钥匙读不出明文。
-    status.legacy
+    // 只有「保留了旧凭据、而且当前钥匙确实解不开」时才提示；能解开就照常显示，不要多嘴。
+    status.legacy && status.legacy.unreadable === true
       ? h(C.Notice, {
           h: h,
           kind: "warn",
           text:
-            "这个保险箱是从旧主口令重建来的，保留了 " + (status.secretCount || 0) + " 条旧凭据（旧口令指纹 " +
-            (status.legacy.passphraseHint || "—") + "）。它们现在读不出明文；用旧主口令恢复的入口还没做，包裹完好地存在本机。",
+            "留有 " + (status.secretCount || 0) + " 条重建前的凭据（旧口令指纹 " +
+            (status.legacy.passphraseHint || "—") + "），当前主口令解不开它们；它们的明文要等用当时的主口令重建时才读得出来。",
         })
       : null,
     h(C.Notice, { h: h, kind: "error", text: msg[0] }),

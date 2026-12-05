@@ -2766,7 +2766,7 @@ var require_reset_guide = __commonJS({
             {
               h,
               label: "\u65E7\u51ED\u636E\u600E\u4E48\u5904\u7406",
-              hint: clearS[0] ? "\u91CD\u5EFA\u540E\u65E7\u51ED\u636E\u5168\u90E8\u6E05\u7A7A\uFF0C\u4E91\u7AEF\u4E5F\u4F1A\u8DDF\u7740\u5220\u6389\u3002" : "\u65E7\u51ED\u636E\u4E00\u884C\u4E0D\u52A8\uFF0C\u4F46\u6362\u6210\u65B0\u94A5\u5319\u540E\u8BFB\u4E0D\u51FA\u660E\u6587\uFF1B\u60F3\u8D77\u65E7\u4E3B\u53E3\u4EE4\u65F6\u8FD8\u80FD\u6062\u590D\uFF08\u6062\u590D\u5165\u53E3\u8FD8\u6CA1\u505A\uFF09\u3002"
+              hint: clearS[0] ? "\u91CD\u5EFA\u540E\u65E7\u51ED\u636E\u5168\u90E8\u6E05\u7A7A\uFF0C\u4E91\u7AEF\u4E5F\u4F1A\u8DDF\u7740\u5220\u6389\u3002\u82E5\u65B0\u53E3\u4EE4\u6B63\u597D\u8FD8\u80FD\u89E3\u5F00\u539F\u6709\u94A5\u5319\uFF0C\u5219\u7167\u5E38\u4FDD\u7559\u3001\u5185\u5BB9\u53EF\u8BFB\u3002" : "\u65E7\u51ED\u636E\u4E00\u884C\u4E0D\u52A8\uFF1B\u82E5\u65B0\u53E3\u4EE4\u80FD\u89E3\u5F00\u539F\u6709\u94A5\u5319\u5C31\u7167\u5E38\u663E\u793A\uFF0C\u89E3\u4E0D\u5F00\u5219\u6682\u65F6\u8BFB\u4E0D\u51FA\u660E\u6587\u3002"
             },
             h(SW.Switch, {
               h,
@@ -3050,11 +3050,11 @@ var require_status = __commonJS({
           h(P.Stat, { h, label: "\u4E0A\u6B21\u89E3\u9501", value: C.fmtTime(status.lastUnlockAt, lang) })
         ),
         h(C.Notice, { h, kind: "info", text: "\u4E3B\u53E3\u4EE4\u6307\u7EB9 " + (status.passphraseHint || "\u2014") + "\uFF1A\u7531\u4E3B\u53E3\u4EE4\u6D3E\u751F\uFF0C\u7528\u6765\u6838\u5BF9\u5404\u8BBE\u5907\u662F\u5426\u540C\u4E00\u4E2A\u53E3\u4EE4\uFF1Bagent \u53EA\u80FD\u770B\u5230\u540D\u79F0\u548C\u5907\u6CE8\uFF0C\u67E5\u770B\u660E\u6587\u5FC5\u987B\u7531\u4F60\u5728\u754C\u9762\u4E0A\u64CD\u4F5C\u3002" }),
-        // 重建时选了「保留旧凭据」才会出现：这些行由旧主口令加密，当前钥匙读不出明文。
-        status.legacy ? h(C.Notice, {
+        // 只有「保留了旧凭据、而且当前钥匙确实解不开」时才提示；能解开就照常显示，不要多嘴。
+        status.legacy && status.legacy.unreadable === true ? h(C.Notice, {
           h,
           kind: "warn",
-          text: "\u8FD9\u4E2A\u4FDD\u9669\u7BB1\u662F\u4ECE\u65E7\u4E3B\u53E3\u4EE4\u91CD\u5EFA\u6765\u7684\uFF0C\u4FDD\u7559\u4E86 " + (status.secretCount || 0) + " \u6761\u65E7\u51ED\u636E\uFF08\u65E7\u53E3\u4EE4\u6307\u7EB9 " + (status.legacy.passphraseHint || "\u2014") + "\uFF09\u3002\u5B83\u4EEC\u73B0\u5728\u8BFB\u4E0D\u51FA\u660E\u6587\uFF1B\u7528\u65E7\u4E3B\u53E3\u4EE4\u6062\u590D\u7684\u5165\u53E3\u8FD8\u6CA1\u505A\uFF0C\u5305\u88F9\u5B8C\u597D\u5730\u5B58\u5728\u672C\u673A\u3002"
+          text: "\u7559\u6709 " + (status.secretCount || 0) + " \u6761\u91CD\u5EFA\u524D\u7684\u51ED\u636E\uFF08\u65E7\u53E3\u4EE4\u6307\u7EB9 " + (status.legacy.passphraseHint || "\u2014") + "\uFF09\uFF0C\u5F53\u524D\u4E3B\u53E3\u4EE4\u89E3\u4E0D\u5F00\u5B83\u4EEC\uFF1B\u5B83\u4EEC\u7684\u660E\u6587\u8981\u7B49\u7528\u5F53\u65F6\u7684\u4E3B\u53E3\u4EE4\u91CD\u5EFA\u65F6\u624D\u8BFB\u5F97\u51FA\u6765\u3002"
         }) : null,
         h(C.Notice, { h, kind: "error", text: msg[0] })
       );
@@ -5112,7 +5112,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.22",
+    version: "0.7.23",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

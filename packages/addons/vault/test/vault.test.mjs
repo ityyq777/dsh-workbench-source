@@ -817,6 +817,29 @@ test("5.x → 6.0 迁移：单值类型拆表、旧 AAD 重封装、集合账号
 
 // 数据浏览已收敛到宿主统一「数据」页：宿主按 vault 域 registerDomain({ tables }) 的声明
 // （含中文名与 ciphertext 掩码列）聚合目录与查询，插件不再注册 vault.dataTables/vault.dataQuery。
+test("重建时新口令若本来就能解开旧钥匙：只换口令、内容照常可读，不吓人", () => {
+  const { db, run } = makeVault();
+  run("vault.setup", { passphrase: PASS });
+  const kept = run("vault.secretCreate", { name: "邮箱密码", kinds: ["password"], secret: "p@ss-2" });
+  const before = run("vault.status");
+
+  // 同一串口令走重建入口：等于「改口令」，不能把本来读得出的数据换成读不出。
+  const out = run("vault.reset", { confirm: "重置保险箱", passphrase: PASS });
+  assert.equal(out.ok, true);
+  assert.equal(out.reused, true, "能解开旧钥匙就复用原 DEK");
+  assert.equal(out.kept, true);
+  assert.equal(out.cleared, 0);
+  assert.equal(run("vault.secretReveal", { id: kept.id }).secret, "p@ss-2", "明文照常读得出来");
+  assert.equal(run("vault.status").secretCount, 1);
+  assert.equal(run("vault.status").legacy, null, "能解开就不该留旧包裹");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_header_legacy").get().n, 0);
+  assert.notEqual(run("vault.status").passphraseHint, before.passphraseHint, "重包会换 salt 与指纹");
+
+  // 换一把真新口令（解不开旧钥匙）时才进入保留/清空的分支。
+  run("vault.lock", {});
+  assert.equal(run("vault.unlock", { passphrase: PASS }).ok, true);
+});
+
 test("重建时选择保留旧凭据：只换钥匙不清内容，旧包裹留本机等以后恢复", () => {
   const { db, run } = makeVault();
   run("vault.setup", { passphrase: PASS });

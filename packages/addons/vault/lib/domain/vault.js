@@ -143,6 +143,18 @@ export function createVault({ db, log = () => {} }) {
     }
   }
 
+  /** 当前钥匙能不能读出任何一条内容：留着旧凭据但换了钥匙时，用这个决定要不要提示。 */
+  function canReadAnySecret(dek) {
+    const row = db.prepare("SELECT * FROM vault_secret WHERE deleted_at IS NULL LIMIT 1").get();
+    if (!row) return true;
+    try {
+      open(dek, row.ciphertext, secretAad(row.id, row.name));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function countSecrets() {
     if (!initialized()) return 0;
     return Number(db.prepare("SELECT COUNT(*) AS n FROM vault_secret WHERE deleted_at IS NULL").get()?.n || 0);
@@ -178,7 +190,14 @@ export function createVault({ db, log = () => {} }) {
       legacy: (() => {
         const old = legacyGet(db);
         if (!old) return null;
-        return { passphraseHint: String(old.passphrase_fp || ""), passphraseRev: Number(old.passphrase_rev || 1), keptAt: Number(old.updated_at || 0) };
+        // 解不开才算问题：重建时如果新口令本来就能解开旧钥匙，数据是读得出来的，不该吓人。
+        const unreadable = state.dek ? !canReadAnySecret(state.dek) : null;
+        return {
+          passphraseHint: String(old.passphrase_fp || ""),
+          passphraseRev: Number(old.passphrase_rev || 1),
+          keptAt: Number(old.updated_at || 0),
+          unreadable,
+        };
       })(),
       cloudSync: true,
       syncNote: SYNC_NOTE,
@@ -397,7 +416,7 @@ export function createVault({ db, log = () => {} }) {
     } catch (error) {
       // 重建时选择「保留旧凭据」才会出现：旧密文由旧主口令的 DEK 加密，当前钥匙读不出来。
       if (legacyGet(db)) {
-        throw new Error("这条凭据是重建前用旧主口令加密的，当前主口令读不出来；恢复入口尚未实现，旧主口令包裹仍留在本机。");
+        throw new Error("这条凭据是重建前用旧主口令加密的，当前主口令解不开；要读它得在重建时输入当时的主口令，或者重新录一条。");
       }
       throw error;
     }
@@ -475,15 +494,27 @@ export function createVault({ db, log = () => {} }) {
     // 默认清空（破坏性操作宁可少留东西）；只有显式要保留才快照旧包裹、保留旧内容。
     const keep = args.keepSecrets === true;
     const head = headerGet(db);
+    // 先试一下这串新口令能不能解开现有的钥匙：能解开说明根本没忘，只是要从重建入口改口令。
+    // 这种情况下不能换钥匙，否则把本来读得出来的数据变成读不出来——用户会当场炸。
+    let reusedDek = null;
+    try {
+      reusedDek = open(deriveKey(passphrase, head.salt, parseKdf(head.kdf)), head.wrapped_dek, "vault:dek");
+    } catch {
+      reusedDek = null;
+    }
+    const ts = now();
     const salt = randomBytes(16);
-    const dek = randomBytes(32);
+    const dek = reusedDek || randomBytes(32);
     const kek = deriveKey(passphrase, salt.toString("base64"), KDF_DEFAULT);
     const wrapped = seal(kek, dek, "vault:dek");
-    const ts = now();
     const passphraseRev = Number(head.passphrase_rev || 1) + 1;
+    const keeping = keep || Boolean(reusedDek);
     let cleared = 0;
     tx(db, () => {
-      if (keep) {
+      if (reusedDek) {
+        // 新口令能解开旧钥匙：等于只改口令，内容一行不动，也不该留旧包裹（没有旧钥匙这回事了）。
+        legacyClear(db);
+      } else if (keep) {
         // 只换钥匙：旧密文一行不动，旧口令包裹快照到本机，留给以后想起旧主口令时恢复。
         legacySet(db, head, ts);
       } else {
@@ -506,13 +537,16 @@ export function createVault({ db, log = () => {} }) {
     state.failures = 0;
     state.lockUntil = 0;
     log(
-      keep
-        ? "保险箱已重建：保留 " + countSecrets() + " 行旧内容，旧口令包裹留在本机，主口令 rev " + passphraseRev
-        : "保险箱已重建：清掉 " + cleared + " 行旧内容，主口令 rev " + passphraseRev,
+      reusedDek
+        ? "保险箱主口令已更换：新口令能解开原有钥匙，内容全部保留可读，rev " + passphraseRev
+        : keeping
+          ? "保险箱已重建：保留 " + countSecrets() + " 行旧内容，旧口令包裹留在本机，主口令 rev " + passphraseRev
+          : "保险箱已重建：清掉 " + cleared + " 行旧内容，主口令 rev " + passphraseRev,
     );
     return {
       ok: true,
-      kept: keep,
+      kept: keeping,
+      reused: Boolean(reusedDek),
       cleared,
       passphraseRev,
       passphraseHint: passphraseFingerprint(kek),
