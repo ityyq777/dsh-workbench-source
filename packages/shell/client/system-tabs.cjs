@@ -257,7 +257,9 @@ function AuditTab(props) {
   var fst = react.useState({ action: "", actor: "", ok: "", q: "", since: "", until: "" });
   var filters = fst[0]; var setFilters = fst[1];
   var pst = react.useState(1); var page = pst[0]; var setPage = pst[1];
-  var zst = react.useState(50); var pageSize = zst[0]; var setPageSize = zst[1];
+  // 默认页大小来自宿主配置 ui.auditPageSize；非法值回落 50，页内仍可临时切换。
+  var initialSize = [20, 50, 100, 200].indexOf(Number(props.defaultPageSize)) >= 0 ? Number(props.defaultPageSize) : 50;
+  var zst = react.useState(initialSize); var pageSize = zst[0]; var setPageSize = zst[1];
   var dst = react.useState(null); var data = dst[0]; var setData = dst[1];
   var sst = react.useState(null); var stats = sst[0]; var setStats = sst[1];
   var bst = react.useState(false); var busy = bst[0]; var setBusy = bst[1];

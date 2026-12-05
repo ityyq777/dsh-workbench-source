@@ -113,10 +113,11 @@ function nodes(node) {
 }
 
 /** 造一个最小浏览器沙箱，加载壳客户端并渲染首页。 */
-async function renderHome({ domains, categories, lang, storage }) {
+async function renderHome({ domains, categories, lang, storage, config }) {
   const react = reactStub();
   // useEffect 立即执行：让 useAddonStore 的 refreshAddons 真正发出请求。
-  react.useEffect = (fn) => { const d = fn(); if (typeof d === "function") d(); };
+  // 只执行副作用、不执行清理：清理会把「等请求回来再 setState」的 alive 标记提前置假。
+  react.useEffect = (fn) => { fn(); };
   const jsx = { jsx: react.createElement, jsxs: react.createElement, Fragment: "Fragment" };
   const document = {
     documentElement: { lang: lang || "zh" },
@@ -127,9 +128,26 @@ async function renderHome({ domains, categories, lang, storage }) {
   let domainsPayload = { ok: true, domains: [], shellVersion: "0.8.2" };
   if (domains) domainsPayload = { ok: true, domains, shellVersion: "0.8.2" };
   if (categories) domainsPayload.categories = categories;
+  // 卡片刻度（0.26.0 起）以宿主配置 ui.homeCardMode 为唯一真相：这里用一份内存配置假装服务端。
+  const configValues = Object.assign({}, config || {});
+  const configSets = [];
   const sandbox = {
     console, setTimeout, clearTimeout,
-    fetch: async (url) => ({ json: async () => (String(url).includes("/workbench/api/domains") ? domainsPayload : { ok: true }) }),
+    fetch: async (url, init) => {
+      const path = String(url);
+      // 宿主配置的 action 也走 /domains/wb-shell/actions/*，必须先于「取插件列表」那条判断。
+      if (path.includes("wb.configGet")) {
+        return { json: async () => ({ ok: true, result: { values: Object.assign({}, configValues), overrides: Object.assign({}, configValues) } }) };
+      }
+      if (path.includes("wb.configSet")) {
+        const body = JSON.parse((init && init.body) || "{}");
+        Object.assign(configValues, body.values || {});
+        configSets.push(body.values || {});
+        return { json: async () => ({ ok: true, result: { values: configValues, overrides: configValues } }) };
+      }
+      if (path.includes("/workbench/api/domains")) return { json: async () => domainsPayload };
+      return { json: async () => ({ ok: true }) };
+    },
     EventSource: function () { this.addEventListener = () => {}; this.close = () => {}; },
     navigator: { language: lang || "zh-CN" },
     document,
@@ -169,10 +187,12 @@ async function renderHome({ domains, categories, lang, storage }) {
     for (let depth = 0; depth < 5 && typeof page.type === "function"; depth += 1) page = page.type(page.props);
     return page;
   }
-  // 首帧后把 fetch 的回包跑完，再渲染真正的首页。
+  // 首帧后把 fetch 的回包跑完，再渲染真正的首页（effect 会随每次渲染重跑，多等两轮更稳）。
   renderPage();
-  await new Promise((r) => setTimeout(r, 20));
-  return { page: renderPage(), render: renderPage };
+  await new Promise((r) => setTimeout(r, 40));
+  const page = renderPage();
+  await new Promise((r) => setTimeout(r, 40));
+  return { page, render: renderPage, configValues, configSets };
 }
 
 const CATS = [
@@ -281,19 +301,22 @@ try {
     { id: "wb-addon-tags", title: "标签", version: "1.7.5", category: "work", description: "标签与分类维护", views: [{ id: "stats", title: "统计" }], error: null, enabled: true },
   ];
 
-  const store = storageOf();
-  const first = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", storage: store });
+  const configValues = {};
+  const first = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", config: configValues });
   expectMode(first.page, "standard");
   const standardCards = cardsOf(gridOf(first.page)).map(cardParts);
   assert.deepEqual(standardCards.map((c) => c.title), ["任务", "标签"], "standard 态栏目内顺序应保持注册顺序");
   assert.ok(standardCards.every((c) => c.icon), "standard 卡片应带图标");
   assert.ok(standardCards.every((c) => c.badge && c.desc), "standard 卡片应有版本徽标与说明");
 
-  // 切到 small：只剩 icon + 名称，版本与说明连节点都不渲染，顺序不变
+  // 切到 small：只剩 icon + 名称，版本与说明连节点都不渲染，顺序不变；选择写进宿主配置
   modeBtn(first.page, "mode_small").props.onClick();
+  // 配置写入是异步 HTTP（桩 fetch 也是 Promise），断言前先让事件循环走一轮。
+  await new Promise((r) => setTimeout(r, 0));
   const small = { page: first.render() };
   expectMode(small.page, "small");
-  assert.equal(store.getItem("wb.home.cardMode"), "small", "选择应写进 localStorage");
+  assert.deepEqual(first.configSets.at(-1), { "ui.homeCardMode": "small" }, "选择应写进宿主配置 ui.homeCardMode");
+  assert.equal(first.configValues["ui.homeCardMode"], "small", "写配置后本地状态立即生效");
   const smallCards = cardsOf(gridOf(small.page)).map(cardParts);
   assert.deepEqual(smallCards.map((c) => c.title), standardCards.map((c) => c.title), "small 态组内顺序不变");
   assert.ok(smallCards.every((c) => c.icon), "small 卡片保留图标");
@@ -305,22 +328,24 @@ try {
 
   // 切到 list：每卡一行，版本与说明仍在，顺序不变
   modeBtn(small.page, "mode_list").props.onClick();
+  await new Promise((r) => setTimeout(r, 0));
   const list = { page: first.render() };
   expectMode(list.page, "list");
   const listCards = cardsOf(gridOf(list.page)).map(cardParts);
   assert.deepEqual(listCards.map((c) => c.title), standardCards.map((c) => c.title), "list 态组内顺序不变");
   assert.ok(listCards.every((c) => c.badge && c.desc), "list 卡片应保留版本与单行说明");
-  assert.equal(store.getItem("wb.home.cardMode"), "list", "list 也应写进 localStorage");
+  assert.equal(first.configValues["ui.homeCardMode"], "list", "list 也应写进宿主配置");
 
-  // 重开页面（同 localStorage）应保持上次选择
-  const reopen = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", storage: store });
+  // 重开页面（同一份宿主配置）应保持上次选择
+  const reopen = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", config: first.configValues });
   expectMode(reopen.page, "list");
   modeBtn(reopen.page, "mode_standard").props.onClick();
+  await new Promise((r) => setTimeout(r, 0));
   expectMode(reopen.render(), "standard");
-  assert.equal(store.getItem("wb.home.cardMode"), "standard", "切回标准态应写回 localStorage");
+  assert.equal(reopen.configValues["ui.homeCardMode"], "standard", "切回标准态应写回宿主配置");
 
   // 非法值回落 standard；没有 localStorage 也不能抛
-  const bad = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", storage: storageOf({ "wb.home.cardMode": "huge" }) });
+  const bad = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh", config: { "ui.homeCardMode": "huge" } });
   expectMode(bad.page, "standard");
   const bare = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh" });
   expectMode(bare.page, "standard");

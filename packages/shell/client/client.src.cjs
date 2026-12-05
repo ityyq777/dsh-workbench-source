@@ -399,12 +399,43 @@ function WorkbenchPage(props) {
   var store = useAddonStore();
   var rs = react.useState("home"); var route = rs[0]; var setRoute = rs[1];
   var navigation = react.useState({}); var viewParams = navigation[0];
-  // 首页卡片密度：当前值留在页面状态里，读写本机偏好由 home-cards.cjs 负责（非法值回落 standard）。
-  var cardModeState = react.useState(HomeCards.readMode());
-  var cardMode = HomeCards.normalizeMode(cardModeState[0]);
+  // 宿主配置（界面/事件队列等偏好）以 wb.configGet 为唯一真相；卡片密度旧 localStorage 值只迁移一次。
+  var hostConfigState = react.useState(null);
+  var hostConfig = hostConfigState[0], setHostConfig = hostConfigState[1];
+  var cardMode = HomeCards.normalizeMode(hostConfig && hostConfig.values && hostConfig.values["ui.homeCardMode"]);
   var lang = currentLang();
   var api = useApi();
+  var hostValues = (hostConfig && hostConfig.values) || {};
   react.useEffect(function () { ensureCss(); }, []);
+
+  /** wb.configGet / wb.configSet 的回执外壳（{ ok, result }）在这里统一拆开。 */
+  function configBodyOf(reply) {
+    var body = reply && reply.result !== undefined ? reply.result : reply;
+    return { values: (body && body.values) || {}, overrides: (body && body.overrides) || {} };
+  }
+
+  /** 保存一项或多项宿主配置：先本地生效，再落库；失败时下一次读取会回滚显示。 */
+  function saveHostConfig(values) {
+    setHostConfig({ values: Object.assign({}, hostValues, values), overrides: Object.assign({}, (hostConfig && hostConfig.overrides) || {}, values) });
+    api.post("/domains/wb-shell/actions/wb.configSet", { values: values }).catch(function () {});
+  }
+
+  react.useEffect(function () {
+    var active = true;
+    api.post("/domains/wb-shell/actions/wb.configGet", {}).then(function (reply) {
+      var cfg = configBodyOf(reply);
+      if (!active) return;
+      // 一次性迁移：旧 localStorage 值只在配置没有覆盖项时写成覆盖项，迁完打标记，之后旧键不再生效。
+      var legacy = HomeCards.readStoredMode();
+      if (legacy && HomeCards.needsMigration() && cfg.overrides["ui.homeCardMode"] === undefined) {
+        saveHostConfig({ "ui.homeCardMode": legacy });
+        cfg = { values: Object.assign({}, cfg.values, { "ui.homeCardMode": legacy }), overrides: Object.assign({}, cfg.overrides, { "ui.homeCardMode": legacy }) };
+      }
+      if (HomeCards.needsMigration()) HomeCards.markMigrated();
+      setHostConfig(cfg);
+    }).catch(function () { if (active) setHostConfig({ values: {}, overrides: {} }); });
+    return function () { active = false; };
+  }, []);
 
   var addons = (store.addons || []).filter(function (a) { return a && a.enabled; });
   var currentAddon = null;
@@ -486,11 +517,19 @@ function WorkbenchPage(props) {
   }
   if (route === "audit") {
     return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_audit"), t("audit_desc")), jsx.jsx(AuditTab, { t: t })] }),
+      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_audit"), t("audit_desc")), jsx.jsx(AuditTab, { t: t, defaultPageSize: hostValues["ui.auditPageSize"] })] }),
     ] });
   }
   if (route === "queue") {
-    return jsx.jsx(QueuePage.QueueView, { jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
+    return jsx.jsx(QueuePage.QueueView, {
+      jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead,
+      defaults: {
+        pageSize: hostValues["ui.queuePageSize"],
+        autoRefresh: hostValues["ui.queueAutoRefresh"],
+        refreshSeconds: hostValues["ui.queueRefreshSeconds"],
+        retentionDays: hostValues["ui.queueRetentionDays"],
+      },
+    });
   }
   if (route === "automation") {
     return jsx.jsx(AutomationPage, { h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
@@ -548,7 +587,7 @@ function WorkbenchPage(props) {
     Search: SearchPanel, CloudPill: CloudStatusPill, homeSection: homeCategory.homeSection,
     manageCards: SystemPages.manageCards,
     mode: cardMode,
-    onPick: function (next) { cardModeState[1](next); HomeCards.writeMode(next); },
+    onPick: function (next) { saveHostConfig({ "ui.homeCardMode": HomeCards.normalizeMode(next) }); },
   });
 }
 

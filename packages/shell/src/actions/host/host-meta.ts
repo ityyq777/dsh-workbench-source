@@ -113,7 +113,7 @@ export function createHostMetaActions(db: any): Map<string, any> {
           },
         },
         examples: [
-          { domain: "wb-shell", key: "audit.retentionDays", value: "90" },
+          { domain: "wb-shell", key: "audit.retentionDays", value: "7" },
           { domain: "wb-addon-tasks", entries: [{ key: "task_schema_version", value: "6" }] },
           { domain: "wb-shell", key: "configScheme.wb-addon-tasks.active", value: null },
         ],

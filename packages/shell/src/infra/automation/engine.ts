@@ -10,8 +10,8 @@
  */
 
 import {
+  metaDelete,
   metaGet,
-  metaSet,
   newId,
   now as dbNow,
   parseJson,
@@ -20,6 +20,7 @@ import {
   type AutomationRule,
   type AutomationRun,
 } from "./db.js";
+import { HOST_META_DOMAIN, metaGet as hostMetaGet, metaSet as hostMetaSet } from "@wb/core";
 import { createActionExecutor, type ActionExecuteResult, type InvokeFn } from "./exec-action.js";
 import { createAgentRules } from "./exec-agent.js";
 import { createAgentBridge, type ScheduleService } from "./agent-bridge.js";
@@ -51,6 +52,16 @@ import * as registry from "./registry.js";
 
 /** 本机配置默认值（与源码完全一致）。 */
 const DEFAULT_CONFIG = { maxRules: 50, perHour: 60, allowedActions: [] as string[] };
+
+/**
+ * 三家配置项的 meta 键：与宿主配置页（packages/shell/src/actions/host/host-config-items.ts）
+ * 完全同名同域，配置页、自动化页与引擎读写的是同一份值。
+ */
+const CONFIG_KEYS = {
+  maxRules: "automation.maxRules",
+  perHour: "automation.perHour",
+  allowedActions: "automation.allowedActions",
+} as const;
 
 /** 自动化本机配置。 */
 export interface AutomationConfig {
@@ -173,23 +184,57 @@ export function createAutomation({
   // 「交给 AI」规则的宿主登记与对账单独成模块，规则引擎只负责 action 模式。
   const agentRules = createAgentRules({ db, agent, log, getRule, listRules, now: nowFn });
 
-  function config(): AutomationConfig {
+  function hostNumber(key: string, fallback: number): number {
+    const raw = Number(hostMetaGet(db, HOST_META_DOMAIN, key));
+    return Number.isFinite(raw) && raw > 0 ? raw : fallback;
+  }
+
+  /**
+   * 把旧版 host_automation_meta 的 `config` 一次性迁到宿主配置（wb-shell 域的 meta）。
+   * 只补缺失的键，迁完删掉旧键，避免两套值互相覆盖。幂等：没有旧键时什么也不做。
+   */
+  function migrateLegacyConfig(): void {
     const raw = metaGet(db, "config");
-    const parsed = raw ? parseJson(raw, {}) : {};
-    const next: any = Object.assign({}, DEFAULT_CONFIG, plainObject(parsed) ? parsed : {});
-    // 读取时静默清洗，保证老数据或手改配置不会让页面直接报错。
-    next.allowedActions = normalizeAllowedList(next.allowedActions, false);
+    if (!raw) return;
+    const parsed = parseJson(raw, null) as Record<string, any> | null;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      metaDelete(db, "config");
+      return;
+    }
+    const pairs: Array<[string, unknown]> = [
+      [CONFIG_KEYS.maxRules, parsed.maxRules],
+      [CONFIG_KEYS.perHour, parsed.perHour],
+      [CONFIG_KEYS.allowedActions, parsed.allowedActions],
+    ];
+    for (const [key, value] of pairs) {
+      if (value === undefined || hostMetaGet(db, HOST_META_DOMAIN, key) !== null) continue;
+      hostMetaSet(db, HOST_META_DOMAIN, key, typeof value === "string" ? value : JSON.stringify(value));
+    }
+    metaDelete(db, "config");
+  }
+
+  function config(): AutomationConfig {
+    migrateLegacyConfig();
+    const rawList = hostMetaGet(db, HOST_META_DOMAIN, CONFIG_KEYS.allowedActions);
+    const parsedList = rawList === null ? DEFAULT_CONFIG.allowedActions : parseJson(rawList, DEFAULT_CONFIG.allowedActions);
+    const next: any = {
+      maxRules: Math.max(1, Math.min(500, Math.floor(hostNumber(CONFIG_KEYS.maxRules, DEFAULT_CONFIG.maxRules)) || DEFAULT_CONFIG.maxRules)),
+      perHour: Math.max(1, Math.min(600, Math.floor(hostNumber(CONFIG_KEYS.perHour, DEFAULT_CONFIG.perHour)) || DEFAULT_CONFIG.perHour)),
+      allowedActions: normalizeAllowedList(parsedList, false),
+    };
     return next as AutomationConfig;
   }
 
   function saveConfig(patch?: Record<string, any>): AutomationConfig {
     const next: any = Object.assign({}, config(), patch);
-    next.maxRules = Math.max(1, Math.min(500, Number(next.maxRules) || DEFAULT_CONFIG.maxRules));
-    next.perHour = Math.max(1, Math.min(600, Number(next.perHour) || DEFAULT_CONFIG.perHour));
+    next.maxRules = Math.max(1, Math.min(500, Math.floor(Number(next.maxRules)) || DEFAULT_CONFIG.maxRules));
+    next.perHour = Math.max(1, Math.min(600, Math.floor(Number(next.perHour)) || DEFAULT_CONFIG.perHour));
     if (patch && Object.prototype.hasOwnProperty.call(patch, "allowedActions")) {
       next.allowedActions = normalizeAllowedList(patch.allowedActions, true);
     }
-    metaSet(db, "config", JSON.stringify(next));
+    hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.maxRules, String(next.maxRules));
+    hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.perHour, String(next.perHour));
+    hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.allowedActions, JSON.stringify(next.allowedActions));
     return next as AutomationConfig;
   }
 

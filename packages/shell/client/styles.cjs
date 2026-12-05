@@ -475,6 +475,13 @@ var CSS = [
   ".wbh-config-group-title{font-size:12.5px;font-weight:640;opacity:.86;padding:8px 0 2px}",
   ".wbh-config-checks{display:flex;flex-wrap:wrap;gap:8px 14px}",
   ".wbh-config-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}",
+  // action 白名单：候选可能上百条，给一块带最大高度的滚动区，避免把配置页撑长。
+  ".wbh-config-actions{display:flex;flex-direction:column;gap:8px;width:100%}",
+  ".wbh-config-actions .wbh-config-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 14px;max-height:240px;overflow:auto;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:color-mix(in oklab,currentColor 2%,transparent)}",
+  ".wbh-config-check-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".wbh-config-check-domain{font-size:11px;opacity:.6;white-space:nowrap}",
+  ".wbh-config-extras{display:flex;flex-wrap:wrap;align-items:center;gap:6px}",
+  ".wbh-config-extras .wb-btn{font-size:12px;padding:2px 8px}",
   ".wbh-config-textarea{min-height:64px;resize:vertical;font:inherit}",
   ".wb-link{border:0;background:transparent;color:var(--wb-accent,var(--dsw-alias-brand-primary,#11a89b));font:inherit;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}",
   ".wb-link:hover{text-decoration:underline}",

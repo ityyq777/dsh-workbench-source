@@ -144,6 +144,12 @@ export function metaGet(db: any, key: string): string | null {
   return row ? row.value : null;
 }
 
+/** 删 host_automation_meta 的一个键；不存在返回 false。 */
+export function metaDelete(db: any, key: string): boolean {
+  const out = db.prepare("DELETE FROM host_automation_meta WHERE key=?").run(String(key));
+  return Number((out as { changes?: number }).changes ?? 0) > 0;
+}
+
 /** 写 host_automation_meta（upsert）。 */
 export function metaSet(db: any, key: string, value: unknown): void {
   db.prepare(

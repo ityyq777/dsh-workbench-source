@@ -23,6 +23,23 @@ var STATUS_LABEL = {
   skipped: "已跳过",
 };
 
+/**
+ * 事件队列页的配置默认值归一：配置里可能是字符串、越界数字或缺失，这里统一夹回合法区间，
+ * 页面本身不再判断（也方便测试直接跑这个纯函数）。
+ */
+function normalizeQueueDefaults(raw) {
+  var src = raw || {};
+  var size = Number(src.pageSize);
+  var seconds = Number(src.refreshSeconds);
+  var days = Number(src.retentionDays);
+  return {
+    pageSize: [20, 50, 100, 200].indexOf(size) >= 0 ? size : PAGE_SIZE,
+    autoRefresh: src.autoRefresh === true,
+    refreshSeconds: seconds >= 2 && seconds <= 60 ? Math.floor(seconds) : 5,
+    retentionDays: days >= 1 && days <= 365 ? Math.floor(days) : 7,
+  };
+}
+
 var MODE_LABEL = { broadcast: "广播", targeted: "定向" };
 
 var MODE_LABEL_EN = { broadcast: "broadcast", targeted: "targeted" };
@@ -196,6 +213,12 @@ function queuePage(deps) {
   var t = deps.t;
   var lang = deps.lang;
 
+  // 默认值来自宿主配置（事件队列组）；非法值就地回落，页面不因配置脏数据报错。
+  var defaults = normalizeQueueDefaults(deps.defaults);
+  var pageSize = defaults.pageSize;
+  var refreshSeconds = defaults.refreshSeconds;
+  var retentionDays = defaults.retentionDays;
+
   var tabState = React.useState("events");
   var tab = tabState[0];
   var setTab = tabState[1];
@@ -212,7 +235,7 @@ function queuePage(deps) {
   var noteState = React.useState("");
   var note = noteState[0];
   var setNote = noteState[1];
-  var autoState = React.useState(false);
+  var autoState = React.useState(defaults.autoRefresh);
   var auto = autoState[0];
   var setAuto = autoState[1];
   var clockState = React.useState(0);
@@ -224,8 +247,8 @@ function queuePage(deps) {
   var setPayload = payloadState[1];
 
   var overview = useLoader(React, api, "wb.eventOverview", {}, []);
-  var events = useLoader(React, api, "wb.eventList", { status: filter || undefined, mode: modeFilter || undefined, page: page, pageSize: PAGE_SIZE }, [filter, modeFilter, page]);
-  var deliveries = useLoader(React, api, "wb.eventDeliveryList", { status: filter || undefined, mode: modeFilter || undefined, page: page, pageSize: PAGE_SIZE }, [filter, modeFilter, page]);
+  var events = useLoader(React, api, "wb.eventList", { status: filter || undefined, mode: modeFilter || undefined, page: page, pageSize: pageSize }, [filter, modeFilter, page, pageSize]);
+  var deliveries = useLoader(React, api, "wb.eventDeliveryList", { status: filter || undefined, mode: modeFilter || undefined, page: page, pageSize: pageSize }, [filter, modeFilter, page, pageSize]);
   var subs = useLoader(React, api, "wb.eventSubscriptionList", {}, []);
   var domainsView = useLoader(React, api, "wb.eventDomains", {}, []);
   var active =
@@ -244,11 +267,11 @@ function queuePage(deps) {
     var timer = setInterval(function () {
       overview.reload();
       active.reload();
-    }, 5000);
+    }, refreshSeconds * 1000);
     return function () {
       clearInterval(timer);
     };
-  }, [auto, tab]);
+  }, [auto, tab, refreshSeconds]);
 
   React.useEffect(function () {
     if (!active.state.loading && !active.state.error) setUpdatedAt(Date.now());
@@ -277,9 +300,9 @@ function queuePage(deps) {
   }
 
   function cleanup() {
-    if (!window.confirm(t("queue_cleanup_confirm"))) return;
+    if (!window.confirm(t("queue_cleanup_confirm").replace("{days}", String(retentionDays)))) return;
     api
-      .post("/domains/wb-shell/actions/wb.eventCleanup", { olderThanDays: 7 })
+      .post("/domains/wb-shell/actions/wb.eventCleanup", { olderThanDays: retentionDays })
       .then(readResult)
       .then(function (r) {
         setNote(t("queue_cleanup_ok") + " " + String((r && r.deleted) || 0));
@@ -615,4 +638,12 @@ function QueueView(props) {
   return queuePage(props);
 }
 
-module.exports = { queuePage: queuePage, QueueView: QueueView, readResult: readResult, agoText: agoText, clockText: clockText, statusText: statusText };
+module.exports = {
+  queuePage: queuePage,
+  QueueView: QueueView,
+  normalizeQueueDefaults: normalizeQueueDefaults,
+  readResult: readResult,
+  agoText: agoText,
+  clockText: clockText,
+  statusText: statusText,
+};

@@ -5,8 +5,10 @@
  *   - 三态共用同一套 DOM（插件卡与管理入口卡都只有一份渲染逻辑），只靠根节点修饰类
  *     `mode-standard|mode-small|mode-list` 改布局（样式在 styles.cjs 的「首页卡片三态」段），
  *     以后卡片加字段不必改三处。
- *   - 选择存本机 localStorage，写法照 packages/addons/lib/body-mode.cjs：非法值、无 window
- *     一律回落 standard，并且永不抛错（隐私模式 / 配额满时只影响本次会话）。
+ *   - 选择以宿主配置 `ui.homeCardMode` 为唯一真相；0.25.0 之前存在 localStorage 的旧值
+ *     只在 needsMigration() 为真时一次性写成配置覆盖项（见 client.src.cjs），之后旧键不再生效。
+ *     读写本机存储的写法照 packages/addons/lib/body-mode.cjs：非法值、无 window 一律回落
+ *     standard，并且永不抛错（隐私模式 / 配额满时只影响本次会话）。
  *   - lucide 图标由本文件自己 require，不合成总表（避免把整套图标打进宿主客户端）。
  */
 var MODES = ["standard", "small", "list"];
@@ -19,9 +21,43 @@ var ICONS = {
 // 文案键：控件标题与每枚按钮的可访问名称都用这三组（中英文在 locale.cjs 同步）。
 var LABELS = { standard: "mode_standard", small: "mode_small", list: "mode_list" };
 
+function storageOf() {
+  return typeof window !== "undefined" && window ? window.localStorage : null;
+}
+
 /** 非法值（含 null/undefined/旧值）一律归一成 standard。 */
 function normalizeMode(raw) {
   return MODES.indexOf(raw) >= 0 ? raw : "standard";
+}
+
+/**
+ * 读旧版 localStorage 里的卡片密度（0.25.0 之前是唯一真相）。
+ * 只在一次性迁移用：返回 null 表示没存过或值不合法，避免把默认值当成用户选择写进配置。
+ */
+function readStoredMode() {
+  var storage = storageOf();
+  if (!storage) return null;
+  try {
+    var raw = storage.getItem(STORE_KEY);
+    return MODES.indexOf(raw) >= 0 ? raw : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** 旧键迁移只做一次：迁完记标记，之后 localStorage 不再影响卡片密度。 */
+var MIGRATED_KEY = "wb.home.cardModeMigrated";
+
+function needsMigration() {
+  var storage = storageOf();
+  if (!storage) return false;
+  try { return storage.getItem(MIGRATED_KEY) !== "1"; } catch (e) { return false; }
+}
+
+function markMigrated() {
+  var storage = storageOf();
+  if (!storage) return;
+  try { storage.setItem(MIGRATED_KEY, "1"); } catch (e) { /* 隐私模式下忽略 */ }
 }
 
 function readMode() {
@@ -163,4 +199,14 @@ function homeCards(props) {
   });
 }
 
-module.exports = { homeCards: homeCards, normalizeMode: normalizeMode, readMode: readMode, writeMode: writeMode, MODES: MODES, STORE_KEY: STORE_KEY };
+module.exports = {
+  homeCards: homeCards,
+  normalizeMode: normalizeMode,
+  readMode: readMode,
+  writeMode: writeMode,
+  readStoredMode: readStoredMode,
+  needsMigration: needsMigration,
+  markMigrated: markMigrated,
+  MODES: MODES,
+  STORE_KEY: STORE_KEY,
+};

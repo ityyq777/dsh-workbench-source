@@ -134,4 +134,57 @@ const custom = render(React.createElement(ConfigForm.ConfigForm, Object.assign({
 })));
 assert.ok(custom.includes("data-group=\"g1\""), "自定义外壳接管分组渲染");
 
+/* ---------- 8. action 白名单控件（uiType=actions） ---------- */
+const actionItem = { id: "automation.allowedActions", uiType: "actions", type: "string[]", label: "允许调用的 action" };
+const actionOptions = [
+  { name: "tasks.create", domain: "wb-addon-tasks", description: "新建任务" },
+  { name: "message.send", domain: "wb-addon-message", description: "发消息" },
+];
+const actionHtml = render(React.createElement(ConfigForm.ConfigRows, Object.assign({}, base, {
+  items: [actionItem],
+  values: { "automation.allowedActions": ["tasks.create", "legacy.action"] },
+  actionOptions,
+  onCommit: () => {},
+})));
+assert.ok(actionHtml.includes("wbh-config-actions"), "actions 控件有自己的外壳");
+assert.ok(actionHtml.includes('role="group"'), "actions 控件是分组控件");
+assert.equal((actionHtml.match(/type="checkbox"/g) || []).length, 2, "候选项各一枚 checkbox");
+assert.ok(actionHtml.includes("tasks.create") && actionHtml.includes("message.send"), "候选项显示 action 名");
+assert.ok(actionHtml.includes("wb-addon-tasks"), "非宿主域的候选带域标记");
+assert.ok(actionHtml.includes("legacy.action"), "目录外的已选值仍显示，便于移除");
+assert.ok(actionHtml.includes("config_actions_extra"), "目录外值有说明文案");
+const emptyActionHtml = render(React.createElement(ConfigForm.ConfigRows, Object.assign({}, base, {
+  items: [actionItem],
+  values: { "automation.allowedActions": [] },
+  actionOptions: [],
+})));
+assert.ok(emptyActionHtml.includes("config_actions_empty"), "目录取不到时给出可读提示");
+
+// 交互：勾选/取消都回写完整数组（留空表示不额外限制，所以不做全选）。
+const { itemControl } = ConfigForm;
+const changes = [];
+const control = itemControl(Object.assign({}, base, {
+  item: actionItem, value: ["tasks.create"], actionOptions, disabled: false,
+  onCommit: (next) => changes.push(next),
+}));
+const walk = (node, out = []) => {
+  if (!node || typeof node !== "object") return out;
+  out.push(node);
+  for (const child of [node.props && node.props.children].flat(Infinity)) walk(child, out);
+  return out;
+};
+const labelNodes = walk(control).filter((n) => n.type === "label");
+assert.equal(labelNodes.length, 2, "两个 label");
+const boxes = labelNodes.map((label) => walk(label).find((c) => c.type === "input"));
+boxes[0].props.onChange();
+boxes[1].props.onChange();
+assert.deepEqual(changes[0], [], "取消勾选写回空数组");
+assert.deepEqual(changes[1], ["tasks.create", "message.send"], "追加勾选写回完整数组");
+const busyControl = itemControl(Object.assign({}, base, {
+  item: actionItem, value: [], actionOptions, disabled: true, onCommit: (next) => changes.push(next),
+}));
+const busyBox = walk(busyControl).filter((n) => n.type === "label").map((l) => walk(l).find((c) => c.type === "input"))[0];
+busyBox.props.onChange();
+assert.equal(changes.length, 2, "禁用时点击不回写");
+
 console.log("CONFIG FORM TEST PASS");

@@ -8,9 +8,18 @@
  *
  * 配置页仍然只读写宿主本机 meta，与业务插件无关。
  */
-import { setAuditMeta } from "../../infra/audit.js";
 import { MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES } from "../../infra/sync-schedule.js";
-import { HOST_META_DOMAIN, metaDelete, metaGet } from "@wb/core";
+import {
+  HOST_CONFIG_BY_ID,
+  HOST_CONFIG_GROUPS,
+  HOST_CONFIG_ITEMS,
+  coerceHostConfigValue,
+  describeHostConfigItem,
+  hostConfigSchemaProperties,
+  readHostConfigValue,
+  resetHostConfigValue,
+  writeHostConfigValue,
+} from "./host-config-items.js";
 import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, safeIdent, PLATFORM_TABLES } from "../data-catalog.js";
 
 import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, syncPreferenceIds, writableScheme } from "../backup-schemes.js";
@@ -24,34 +33,6 @@ const MAX_SEARCH = 100;
  * 表名只用来和 sqlite_master 对账，SQL 里的标识符另有 safeIdent 校验。
  */
 const PLATFORM_NAMES = PLATFORM_TABLES.map((t) => t.name);
-
-/** 配置项白名单：只暴露宿主自己维护、且允许从界面改的 meta 键。 */
-const CONFIG_ITEMS = [
-  {
-    id: "audit.recordReads",
-    type: "boolean",
-    defaultValue: false,
-    min: 0,
-    max: 0,
-    step: 0,
-    group: "审计",
-    label: "记录只读 action",
-    description: "关闭时只记录写操作与被拦截的调用；打开后审计量会明显变大。",
-  },
-  {
-    id: "audit.retentionDays",
-    type: "number",
-    defaultValue: 180,
-    min: 7,
-    max: 3650,
-    step: 1,
-    group: "审计",
-    label: "审计保留天数",
-    description: "超出保留期的记录在写入时惰性清理，最长 3650 天。",
-  },
-];
-
-const CONFIG_BY_ID = new Map(CONFIG_ITEMS.map((item) => [item.id, item]));
 
 function pickPageSize(value: unknown): number {
   const n = Number(value);
@@ -307,28 +288,11 @@ async function queryPayload(db: any, args: any, ctx: HostDataContext): Promise<a
   return directQueryPayload(db, table, args);
 }
 
-function readMetaValue(db: any, item: any): { value: unknown; overridden: boolean } {
-  let raw = "";
-  try {
-    raw = metaGet(db, HOST_META_DOMAIN, item.id) ?? "";
-  } catch {
-    raw = "";
-  }
-  if (raw === "") return { value: item.defaultValue, overridden: false };
-  if (item.type === "boolean") {
-    const text = raw.trim().toLowerCase();
-    return { value: text === "1" || text === "true" || text === "yes" || text === "on", overridden: true };
-  }
-  const num = Number(raw);
-  const value = Number.isFinite(num) ? Math.min(item.max, Math.max(item.min, Math.floor(num))) : item.defaultValue;
-  return { value, overridden: true };
-}
-
 function configState(db: any): any {
   const values: Record<string, unknown> = {};
   const overrides: Record<string, unknown> = {};
-  for (const item of CONFIG_ITEMS) {
-    const read = readMetaValue(db, item);
+  for (const item of HOST_CONFIG_ITEMS) {
+    const read = readHostConfigValue(db, item);
     values[item.id] = read.value;
     if (read.overridden) overrides[item.id] = read.value;
   }
@@ -339,41 +303,14 @@ function configState(db: any): any {
   Object.assign(overrides, current?.overrides);
   return {
     domain: DOMAIN,
-    items: [...CONFIG_ITEMS.map((item) => ({
-      id: item.id,
-      type: item.type,
-      group: item.group,
-      label: item.label,
-      description: item.description,
-      default: item.defaultValue,
-      min: item.min,
-      max: item.max,
-      step: item.step,
-    })), ...preferenceItems],
-    groups: ["审计", "数据备份", "云端"].map(id => ({ id, label: id })),
+    items: [...HOST_CONFIG_ITEMS.map(describeHostConfigItem), ...preferenceItems],
+    groups: HOST_CONFIG_GROUPS.map(id => ({ id, label: id })),
     scheme: current ? { id: current.id, name: current.name } : null,
     schemes: store.schemes.map(({ id, name }) => ({ id, name })),
     values,
     overrides,
     disclaimer: "这里只改本机 meta，不影响子插件配置与云端同步内容。",
   };
-}
-
-function coerceValue(item: any, value: unknown): unknown {
-  if (item.type === "boolean") {
-    if (typeof value === "boolean") return value;
-    const text = String(value === undefined || value === null ? "" : value).trim().toLowerCase();
-    if (["1", "true", "yes", "on"].includes(text)) return true;
-    if (["0", "false", "no", "off", ""].includes(text)) return false;
-    throw new Error("配置项 " + item.id + " 只能是 true/false");
-  }
-  const num = Number(value);
-  if (!Number.isFinite(num)) throw new Error("配置项 " + item.id + " 必须是数字");
-  const floor = Math.floor(num);
-  if (floor < item.min || floor > item.max) {
-    throw new Error("配置项 " + item.id + " 必须在 " + item.min + "–" + item.max + " 之间");
-  }
-  return floor;
 }
 
 function writeValues(db: any, values: unknown): any {
@@ -385,10 +322,10 @@ function writeValues(db: any, values: unknown): any {
     const store = loadStore(db);
     let preferencesChanged = false;
     for (const [id, raw] of entries) {
-      const item = CONFIG_BY_ID.get(id);
+      const item = HOST_CONFIG_BY_ID.get(id);
       if (item) {
-        const value = coerceValue(item, raw);
-        setAuditMeta(db, id, item.type === "boolean" ? (value ? "1" : "0") : String(value));
+        const value = coerceHostConfigValue(item, raw);
+        writeHostConfigValue(db, item, value);
         changed.push({ id, value });
       } else {
         if (!preferenceItems.some(item => item.id === id)) throw new Error("未知宿主配置项：" + id);
@@ -405,12 +342,12 @@ function writeValues(db: any, values: unknown): any {
 
 function resetValues(db: any, ids: unknown): any {
   if (ids !== undefined && !Array.isArray(ids)) throw new Error("ids 必须是数组");
-  const reset = Array.isArray(ids) && ids.length ? ids.map(String) : [...CONFIG_ITEMS, ...preferenceItems].map(item => item.id);
+  const reset = Array.isArray(ids) && ids.length ? ids.map(String) : [...HOST_CONFIG_ITEMS, ...preferenceItems].map(item => item.id);
   return atomic(db, () => {
     const store = loadStore(db);
     const scheme = activeScheme(store);
     for (const id of reset) {
-      if (CONFIG_BY_ID.has(id)) metaDelete(db, HOST_META_DOMAIN, id);
+      if (HOST_CONFIG_BY_ID.has(id)) resetHostConfigValue(db, HOST_CONFIG_BY_ID.get(id)!);
       else if (!preferenceItems.some(item => item.id === id)) throw new Error("未知宿主配置项：" + id);
       else if (scheme) delete scheme.overrides[id];
     }
@@ -536,8 +473,7 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
               type: "object",
               description: "要保存的配置项，键为配置 id、值为新值",
               properties: {
-                "audit.recordReads": { description: "全局审计开关，支持布尔值与旧开关文本" },
-                "audit.retentionDays": { description: "全局审计保留天数，7–3650" },
+                ...hostConfigSchemaProperties(),
                 "backup.exportFormat": { type: "string", enum: ["zip", "json", "csv", "txt"] },
                 "backup.moduleIds": { type: ["array", "null"], maxItems: 256, items: { type: "string", pattern: "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$" }, description: "null 动态全选，空数组不预选" },
                 "cloud.conflictLimit": { type: "integer", minimum: 1, maximum: 100 },
@@ -550,7 +486,7 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
           },
           required: ["values"],
         },
-        examples: [{ values: { "audit.retentionDays": 90 } }],
+        examples: [{ values: { "audit.retentionDays": 30 } }],
         execute: (args: any) => {
           const result = writeValues(db, args && args.values);
           if (result.changed.some((item: any) => syncPreferenceIds.includes(item.id))) ctx.onPreferencesChanged?.();

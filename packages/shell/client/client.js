@@ -749,7 +749,7 @@ var require_locale2 = __commonJS({
         queue_payload_clipped: "\u8F7D\u8377\u8D85\u8FC7 {n}KB\uFF0C\u4E0B\u9762\u53EA\u663E\u793A\u524D {n}KB",
         queue_replay_confirm: "\u91CD\u6295\u8FD9\u6761\u6295\u9012\uFF1F\u5C1D\u8BD5\u6B21\u6570\u4F1A\u6E05\u96F6\uFF0C\u961F\u5217\u4F1A\u7ACB\u523B\u518D\u6D3E\u53D1\u4E00\u6B21\u3002",
         queue_replay_ok: "\u5DF2\u91CD\u65B0\u6392\u961F",
-        queue_cleanup_confirm: "\u6E05\u7406 7 \u5929\u524D\u5DF2\u7EC8\u7ED3\uFF08\u5B8C\u6210/\u6B7B\u4FE1\uFF09\u7684\u4E8B\u4EF6\u53CA\u5176\u6295\u9012\uFF1F",
+        queue_cleanup_confirm: "\u6E05\u7406 {days} \u5929\u524D\u5DF2\u7EC8\u7ED3\uFF08\u5B8C\u6210/\u6B7B\u4FE1\uFF09\u7684\u4E8B\u4EF6\u53CA\u5176\u6295\u9012\uFF1F",
         queue_cleanup_ok: "\u5DF2\u6E05\u7406",
         queue_health_idle: "\u961F\u5217\u7A7A\u95F2",
         queue_health_busy: "\u6B63\u5728\u6D3E\u53D1",
@@ -783,6 +783,9 @@ var require_locale2 = __commonJS({
         queue_ago_min: "{n} \u5206\u949F\u524D",
         queue_ago_hour: "{n} \u5C0F\u65F6\u524D",
         queue_ago_day: "{n} \u5929\u524D",
+        config_actions_empty: "\u65E0\u6CD5\u8BFB\u53D6 action \u76EE\u5F55\uFF0C\u4ECD\u53EF\u4FDD\u7559\u5E76\u79FB\u9664\u5DF2\u9009\u503C\u3002",
+        config_actions_extra: "\u76EE\u5F55\u5916\u7684\u503C",
+        config_actions_remove: "\u79FB\u9664",
         queue_auto: "\u81EA\u52A8\u5237\u65B0",
         queue_updated_at: "\u66F4\u65B0\u4E8E {t}",
         config_scheme_none: "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u5BBF\u4E3B\u9ED8\u8BA4\u503C\uFF09",
@@ -1216,7 +1219,7 @@ var require_locale2 = __commonJS({
         queue_payload_clipped: "Payload exceeds {n}KB; only the first {n}KB is shown",
         queue_replay_confirm: "Replay this delivery? Attempts reset to zero and the queue dispatches again right away.",
         queue_replay_ok: "Re-queued",
-        queue_cleanup_confirm: "Delete finished (done/dead) events and their deliveries older than 7 days?",
+        queue_cleanup_confirm: "Delete finished (done/dead) events and their deliveries older than {days} days?",
         queue_cleanup_ok: "Deleted",
         queue_health_idle: "Queue idle",
         queue_health_busy: "Dispatching",
@@ -1250,6 +1253,9 @@ var require_locale2 = __commonJS({
         queue_ago_min: "{n} min ago",
         queue_ago_hour: "{n} h ago",
         queue_ago_day: "{n} d ago",
+        config_actions_empty: "Could not load the action catalog; existing picks can still be removed.",
+        config_actions_extra: "Not in catalog",
+        config_actions_remove: "Remove",
         queue_auto: "Auto refresh",
         queue_updated_at: "updated {t}",
         config_scheme_none: "No scheme (host defaults)",
@@ -3253,6 +3259,13 @@ var require_styles3 = __commonJS({
       ".wbh-config-group-title{font-size:12.5px;font-weight:640;opacity:.86;padding:8px 0 2px}",
       ".wbh-config-checks{display:flex;flex-wrap:wrap;gap:8px 14px}",
       ".wbh-config-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}",
+      // action 白名单：候选可能上百条，给一块带最大高度的滚动区，避免把配置页撑长。
+      ".wbh-config-actions{display:flex;flex-direction:column;gap:8px;width:100%}",
+      ".wbh-config-actions .wbh-config-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 14px;max-height:240px;overflow:auto;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:color-mix(in oklab,currentColor 2%,transparent)}",
+      ".wbh-config-check-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbh-config-check-domain{font-size:11px;opacity:.6;white-space:nowrap}",
+      ".wbh-config-extras{display:flex;flex-wrap:wrap;align-items:center;gap:6px}",
+      ".wbh-config-extras .wb-btn{font-size:12px;padding:2px 8px}",
       ".wbh-config-textarea{min-height:64px;resize:vertical;font:inherit}",
       ".wb-link{border:0;background:transparent;color:var(--wb-accent,var(--dsw-alias-brand-primary,#11a89b));font:inherit;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}",
       ".wb-link:hover{text-decoration:underline}",
@@ -6751,6 +6764,63 @@ var require_config_form = __commonJS({
           return h2("option", { key: String(optionVal), value: String(optionVal) }, optionLabel(option, t));
         }));
       }
+      if (ui === "actions") {
+        let toggle = function(name) {
+          if (busy) return;
+          save(name && picked.indexOf(name) >= 0 ? picked.filter(function(n) {
+            return n !== name;
+          }) : picked.concat(name ? [name] : []));
+        };
+        var picked = Array.isArray(value) ? value.map(String) : [];
+        var options = Array.isArray(props.actionOptions) ? props.actionOptions : [];
+        var known = {};
+        options.forEach(function(row) {
+          known[row.name] = true;
+        });
+        var extras = picked.filter(function(name) {
+          return !known[name];
+        });
+        var rows = options.map(function(row) {
+          var on = picked.indexOf(row.name) >= 0;
+          return h2(
+            "label",
+            { key: row.name, className: "wbh-config-check", title: row.description || row.name },
+            h2("input", {
+              type: "checkbox",
+              checked: on,
+              disabled: busy,
+              onChange: function() {
+                toggle(row.name);
+              }
+            }),
+            h2("span", { className: "wbh-config-check-name" }, row.name),
+            row.domain && row.domain !== "wb-shell" ? h2("span", { className: "wbh-config-check-domain" }, row.domain) : null
+          );
+        });
+        return h2(
+          "div",
+          { className: "wbh-config-actions", role: "group", "aria-label": labelOf(item) },
+          options.length ? null : h2("div", { className: "wb-hint" }, t ? t("config_actions_empty") : "\u65E0\u6CD5\u8BFB\u53D6 action \u76EE\u5F55\uFF0C\u4ECD\u53EF\u4FDD\u7559\u5DF2\u9009\u503C\u3002"),
+          h2("div", { className: "wbh-config-checks" }, rows),
+          extras.length ? h2(
+            "div",
+            { className: "wbh-config-extras" },
+            h2("span", { className: "wb-hint" }, t ? t("config_actions_extra") : "\u76EE\u5F55\u5916\u7684\u503C"),
+            extras.map(function(name) {
+              return h2("button", {
+                key: name,
+                type: "button",
+                className: "wb-btn",
+                disabled: busy,
+                title: t ? t("config_actions_remove") : "\u79FB\u9664",
+                onClick: function() {
+                  toggle(name);
+                }
+              }, name + " \xD7");
+            })
+          ) : null
+        );
+      }
       if (ui === "multiselect") {
         var picked = Array.isArray(value) ? value : [];
         return h2(
@@ -6862,6 +6932,8 @@ var require_config_form = __commonJS({
         lang: props.lang,
         t,
         modules: props.modules,
+        // action 白名单的候选项由页面注入：不传时控件退化为「只显示已选值」。
+        actionOptions: props.actionOptions,
         onCommit: function(next) {
           props.onSave(key, next);
         }
@@ -7427,6 +7499,7 @@ var require_host_config_domains = __commonJS({
 var require_host_pages = __commonJS({
   "packages/shell/client/host-pages.cjs"(exports2, module2) {
     "use strict";
+    var React = require("react");
     var createDataView = require_data_view();
     var CloudSettings = require_cloud_settings();
     var ConfigForm = require_config_form();
@@ -7437,8 +7510,34 @@ var require_host_pages = __commonJS({
     function catalogLoader(api) {
       return api.call("wb.dataTables", {});
     }
-    function useHostDisplayConfig() {
-      return { values: { "data.pageSize": 50, "data.showSystemColumns": false, "data.includeDeleted": false }, ready: true };
+    var DISPLAY_DEFAULTS = { "data.pageSize": 50, "data.showSystemColumns": false, "data.includeDeleted": false };
+    function useHostDisplayConfig(api) {
+      var s = React.useState(null);
+      var wrap = s[0], setWrap = s[1];
+      React.useEffect(function() {
+        var active = true;
+        var call = api && typeof api.call === "function" ? api.call("wb.configGet", {}) : Promise.reject(new Error("no api"));
+        call.then(function(reply) {
+          var body = reply && reply.result !== void 0 ? reply.result : reply;
+          var values = body && body.values || {};
+          var size = Number(values["ui.dataPageSize"]);
+          if (!active) return;
+          setWrap({
+            ready: true,
+            values: {
+              "data.pageSize": [20, 50, 100, 200].indexOf(size) >= 0 ? size : DISPLAY_DEFAULTS["data.pageSize"],
+              "data.showSystemColumns": values["ui.dataShowSystemColumns"] === true,
+              "data.includeDeleted": values["ui.dataIncludeDeleted"] === true
+            }
+          });
+        }).catch(function() {
+          if (active) setWrap({ ready: true, values: DISPLAY_DEFAULTS });
+        });
+        return function() {
+          active = false;
+        };
+      }, []);
+      return wrap || { ready: false, values: DISPLAY_DEFAULTS };
     }
     var HostDataView = createDataView({
       domain: "wb",
@@ -7461,9 +7560,9 @@ var require_host_pages = __commonJS({
       return Object.assign({ ready: true, items: [], overrides: {}, schemes: [] }, body);
     }
     function PreferenceView(props) {
-      var React = props.React;
-      var state = React.useState(null), prefs = state[0], setPrefs = state[1];
-      React.useEffect(function() {
+      var React2 = props.React;
+      var state = React2.useState(null), prefs = state[0], setPrefs = state[1];
+      React2.useEffect(function() {
         var active = true;
         configAction(props.api, "wb.configGet", {}, props.t).then(function(data) {
           if (active) setPrefs({ values: data.values });
@@ -7474,12 +7573,12 @@ var require_host_pages = __commonJS({
           active = false;
         };
       }, []);
-      if (!prefs) return React.createElement("div", { className: "wb-msg" }, props.t("loading"));
-      return React.createElement(
-        React.Fragment,
+      if (!prefs) return React2.createElement("div", { className: "wb-msg" }, props.t("loading"));
+      return React2.createElement(
+        React2.Fragment,
         null,
-        prefs.error && React.createElement("div", { className: "wb-err", role: "alert" }, props.t("config_fallback") + " " + prefs.error),
-        React.createElement(props.component, Object.assign({}, props, { preferences: prefs.values }))
+        prefs.error && React2.createElement("div", { className: "wb-err", role: "alert" }, props.t("config_fallback") + " " + prefs.error),
+        React2.createElement(props.component, Object.assign({}, props, { preferences: prefs.values }))
       );
     }
     function pageShell(deps, title, desc, body) {
@@ -7581,6 +7680,7 @@ var require_host_pages = __commonJS({
           busy: view.busy,
           lang: deps.lang,
           t,
+          actionOptions: state.actionOptions || [],
           modules: (deps.addons || []).filter(function(a) {
             return a.backup && a.backup.export;
           }),
@@ -7637,19 +7737,33 @@ var require_host_pages = __commonJS({
         view.toast ? jsx2.jsx("div", { className: "wb-toast", children: view.toast }) : null
       ]);
     }
+    function configActionCatalog(api) {
+      return hostApi(api).call("host.automation.actionCatalog", {}).then(function(reply) {
+        var body = reply && reply.result !== void 0 ? reply.result : reply;
+        var items = body && Array.isArray(body.items) ? body.items : [];
+        return items.map(function(row) {
+          return { name: String(row.name || ""), domain: String(row.domain || ""), description: String(row.description || "") };
+        }).filter(function(row) {
+          return row.name;
+        });
+      }).catch(function() {
+        return [];
+      });
+    }
     function configPage(deps) {
-      var React = deps.React;
+      var React2 = deps.React;
       var api = deps.api;
-      var stateS = React.useState({ ready: false, items: [], values: {}, overrides: {}, error: "" });
+      var stateS = React2.useState({ ready: false, items: [], values: {}, overrides: {}, error: "" });
       var state = stateS[0], setState = stateS[1];
-      var busyS = React.useState(false);
+      var busyS = React2.useState(false);
       var busy = busyS[0], setBusy = busyS[1];
-      var toastS = React.useState("");
+      var toastS = React2.useState("");
       var toast = toastS[0], setToast = toastS[1];
-      React.useEffect(function() {
+      React2.useEffect(function() {
         var active = true;
-        configAction(api, "wb.configGet", {}, deps.t).then(function(data) {
-          if (active) setState(data);
+        Promise.all([configAction(api, "wb.configGet", {}, deps.t), configActionCatalog(api)]).then(function(both) {
+          var data = both[0];
+          if (active) setState(Object.assign({}, data, { actionOptions: both[1] }));
         }).catch(function(e) {
           if (active) setState({ ready: true, error: String(e.message || e) });
         });
@@ -7660,7 +7774,8 @@ var require_host_pages = __commonJS({
       async function mutate(action, args) {
         setBusy(true);
         try {
-          setState(await configAction(api, action, args, deps.t));
+          var next = await configAction(api, action, args, deps.t);
+          setState(Object.assign({}, next, { actionOptions: state.actionOptions }));
           setToast(deps.t("config_saved"));
         } catch (e) {
           setToast(String(e.message || e));
@@ -8396,8 +8511,39 @@ var require_home_cards = __commonJS({
       list: (init_layout_list(), __toCommonJS(layout_list_exports)).default
     };
     var LABELS = { standard: "mode_standard", small: "mode_small", list: "mode_list" };
+    function storageOf() {
+      return typeof window !== "undefined" && window ? window.localStorage : null;
+    }
     function normalizeMode(raw) {
       return MODES.indexOf(raw) >= 0 ? raw : "standard";
+    }
+    function readStoredMode() {
+      var storage = storageOf();
+      if (!storage) return null;
+      try {
+        var raw = storage.getItem(STORE_KEY);
+        return MODES.indexOf(raw) >= 0 ? raw : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    var MIGRATED_KEY = "wb.home.cardModeMigrated";
+    function needsMigration() {
+      var storage = storageOf();
+      if (!storage) return false;
+      try {
+        return storage.getItem(MIGRATED_KEY) !== "1";
+      } catch (e) {
+        return false;
+      }
+    }
+    function markMigrated() {
+      var storage = storageOf();
+      if (!storage) return;
+      try {
+        storage.setItem(MIGRATED_KEY, "1");
+      } catch (e) {
+      }
     }
     function readMode() {
       try {
@@ -8540,7 +8686,17 @@ var require_home_cards = __commonJS({
         children: jsx2.jsx("div", { className: "wb-inner", children })
       });
     }
-    module2.exports = { homeCards, normalizeMode, readMode, writeMode, MODES, STORE_KEY };
+    module2.exports = {
+      homeCards,
+      normalizeMode,
+      readMode,
+      writeMode,
+      readStoredMode,
+      needsMigration,
+      markMigrated,
+      MODES,
+      STORE_KEY
+    };
   }
 });
 
@@ -8685,6 +8841,18 @@ var require_event_queue_page = __commonJS({
       dead: "\u6B7B\u4FE1",
       skipped: "\u5DF2\u8DF3\u8FC7"
     };
+    function normalizeQueueDefaults(raw) {
+      var src = raw || {};
+      var size = Number(src.pageSize);
+      var seconds = Number(src.refreshSeconds);
+      var days = Number(src.retentionDays);
+      return {
+        pageSize: [20, 50, 100, 200].indexOf(size) >= 0 ? size : PAGE_SIZE,
+        autoRefresh: src.autoRefresh === true,
+        refreshSeconds: seconds >= 2 && seconds <= 60 ? Math.floor(seconds) : 5,
+        retentionDays: days >= 1 && days <= 365 ? Math.floor(days) : 7
+      };
+    }
     var MODE_LABEL = { broadcast: "\u5E7F\u64AD", targeted: "\u5B9A\u5411" };
     var MODE_LABEL_EN = { broadcast: "broadcast", targeted: "targeted" };
     var STATUS_LABEL_EN = {
@@ -8833,6 +9001,10 @@ var require_event_queue_page = __commonJS({
       var api = deps.api;
       var t = deps.t;
       var lang = deps.lang;
+      var defaults = normalizeQueueDefaults(deps.defaults);
+      var pageSize = defaults.pageSize;
+      var refreshSeconds = defaults.refreshSeconds;
+      var retentionDays = defaults.retentionDays;
       var tabState = React.useState("events");
       var tab = tabState[0];
       var setTab = tabState[1];
@@ -8848,7 +9020,7 @@ var require_event_queue_page = __commonJS({
       var noteState = React.useState("");
       var note = noteState[0];
       var setNote = noteState[1];
-      var autoState = React.useState(false);
+      var autoState = React.useState(defaults.autoRefresh);
       var auto = autoState[0];
       var setAuto = autoState[1];
       var clockState = React.useState(0);
@@ -8858,8 +9030,8 @@ var require_event_queue_page = __commonJS({
       var payload = payloadState[0];
       var setPayload = payloadState[1];
       var overview = useLoader(React, api, "wb.eventOverview", {}, []);
-      var events = useLoader(React, api, "wb.eventList", { status: filter || void 0, mode: modeFilter || void 0, page, pageSize: PAGE_SIZE }, [filter, modeFilter, page]);
-      var deliveries = useLoader(React, api, "wb.eventDeliveryList", { status: filter || void 0, mode: modeFilter || void 0, page, pageSize: PAGE_SIZE }, [filter, modeFilter, page]);
+      var events = useLoader(React, api, "wb.eventList", { status: filter || void 0, mode: modeFilter || void 0, page, pageSize }, [filter, modeFilter, page, pageSize]);
+      var deliveries = useLoader(React, api, "wb.eventDeliveryList", { status: filter || void 0, mode: modeFilter || void 0, page, pageSize }, [filter, modeFilter, page, pageSize]);
       var subs = useLoader(React, api, "wb.eventSubscriptionList", {}, []);
       var domainsView = useLoader(React, api, "wb.eventDomains", {}, []);
       var active = tab === "events" ? events : tab === "deliveries" ? deliveries : tab === "domains" ? domainsView : subs;
@@ -8873,11 +9045,11 @@ var require_event_queue_page = __commonJS({
         var timer = setInterval(function() {
           overview.reload();
           active.reload();
-        }, 5e3);
+        }, refreshSeconds * 1e3);
         return function() {
           clearInterval(timer);
         };
-      }, [auto, tab]);
+      }, [auto, tab, refreshSeconds]);
       React.useEffect(function() {
         if (!active.state.loading && !active.state.error) setUpdatedAt(Date.now());
       }, [active.state.loading, active.state.error]);
@@ -8898,8 +9070,8 @@ var require_event_queue_page = __commonJS({
         });
       }
       function cleanup() {
-        if (!window.confirm(t("queue_cleanup_confirm"))) return;
-        api.post("/domains/wb-shell/actions/wb.eventCleanup", { olderThanDays: 7 }).then(readResult).then(function(r) {
+        if (!window.confirm(t("queue_cleanup_confirm").replace("{days}", String(retentionDays)))) return;
+        api.post("/domains/wb-shell/actions/wb.eventCleanup", { olderThanDays: retentionDays }).then(readResult).then(function(r) {
           setNote(t("queue_cleanup_ok") + " " + String(r && r.deleted || 0));
           reload();
         }).catch(function(e) {
@@ -9205,7 +9377,15 @@ var require_event_queue_page = __commonJS({
     function QueueView(props) {
       return queuePage(props);
     }
-    module2.exports = { queuePage, QueueView, readResult, agoText, clockText, statusText };
+    module2.exports = {
+      queuePage,
+      QueueView,
+      normalizeQueueDefaults,
+      readResult,
+      agoText,
+      clockText,
+      statusText
+    };
   }
 });
 
@@ -14303,7 +14483,8 @@ var require_system_tabs = __commonJS({
         var pst = react2.useState(1);
         var page = pst[0];
         var setPage = pst[1];
-        var zst = react2.useState(50);
+        var initialSize = [20, 50, 100, 200].indexOf(Number(props.defaultPageSize)) >= 0 ? Number(props.defaultPageSize) : 50;
+        var zst = react2.useState(initialSize);
         var pageSize = zst[0];
         var setPageSize = zst[1];
         var dst = react2.useState(null);
@@ -16185,12 +16366,42 @@ function WorkbenchPage(props) {
   var setRoute = rs[1];
   var navigation = react.useState({});
   var viewParams = navigation[0];
-  var cardModeState = react.useState(HomeCards.readMode());
-  var cardMode = HomeCards.normalizeMode(cardModeState[0]);
+  var hostConfigState = react.useState(null);
+  var hostConfig = hostConfigState[0], setHostConfig = hostConfigState[1];
+  var cardMode = HomeCards.normalizeMode(hostConfig && hostConfig.values && hostConfig.values["ui.homeCardMode"]);
   var lang = currentLang();
   var api = useApi();
+  var hostValues = hostConfig && hostConfig.values || {};
   react.useEffect(function() {
     ensureCss();
+  }, []);
+  function configBodyOf(reply) {
+    var body = reply && reply.result !== void 0 ? reply.result : reply;
+    return { values: body && body.values || {}, overrides: body && body.overrides || {} };
+  }
+  function saveHostConfig(values) {
+    setHostConfig({ values: Object.assign({}, hostValues, values), overrides: Object.assign({}, hostConfig && hostConfig.overrides || {}, values) });
+    api.post("/domains/wb-shell/actions/wb.configSet", { values }).catch(function() {
+    });
+  }
+  react.useEffect(function() {
+    var active = true;
+    api.post("/domains/wb-shell/actions/wb.configGet", {}).then(function(reply) {
+      var cfg = configBodyOf(reply);
+      if (!active) return;
+      var legacy = HomeCards.readStoredMode();
+      if (legacy && HomeCards.needsMigration() && cfg.overrides["ui.homeCardMode"] === void 0) {
+        saveHostConfig({ "ui.homeCardMode": legacy });
+        cfg = { values: Object.assign({}, cfg.values, { "ui.homeCardMode": legacy }), overrides: Object.assign({}, cfg.overrides, { "ui.homeCardMode": legacy }) };
+      }
+      if (HomeCards.needsMigration()) HomeCards.markMigrated();
+      setHostConfig(cfg);
+    }).catch(function() {
+      if (active) setHostConfig({ values: {}, overrides: {} });
+    });
+    return function() {
+      active = false;
+    };
   }, []);
   var addons = (store.addons || []).filter(function(a) {
     return a && a.enabled;
@@ -16293,11 +16504,24 @@ function WorkbenchPage(props) {
   }
   if (route === "audit") {
     return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_audit"), t("audit_desc")), jsx.jsx(AuditTab, { t })] })
+      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_audit"), t("audit_desc")), jsx.jsx(AuditTab, { t, defaultPageSize: hostValues["ui.auditPageSize"] })] })
     ] });
   }
   if (route === "queue") {
-    return jsx.jsx(QueuePage.QueueView, { jsx, React: react, api, lang, t, head: pageHead });
+    return jsx.jsx(QueuePage.QueueView, {
+      jsx,
+      React: react,
+      api,
+      lang,
+      t,
+      head: pageHead,
+      defaults: {
+        pageSize: hostValues["ui.queuePageSize"],
+        autoRefresh: hostValues["ui.queueAutoRefresh"],
+        refreshSeconds: hostValues["ui.queueRefreshSeconds"],
+        retentionDays: hostValues["ui.queueRetentionDays"]
+      }
+    });
   }
   if (route === "automation") {
     return jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang, t, head: pageHead });
@@ -16369,8 +16593,7 @@ function WorkbenchPage(props) {
     manageCards: SystemPages.manageCards,
     mode: cardMode,
     onPick: function(next) {
-      cardModeState[1](next);
-      HomeCards.writeMode(next);
+      saveHostConfig({ "ui.homeCardMode": HomeCards.normalizeMode(next) });
     }
   });
 }

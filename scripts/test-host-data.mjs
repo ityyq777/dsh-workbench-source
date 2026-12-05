@@ -112,6 +112,21 @@ try {
   let config = (await uiCall("wb.configGet", {})).payload.result;
   assert(config.items.some((i) => i.id === "audit.recordReads"), "缺少 audit.recordReads");
   assert(config.items.some((i) => i.id === "audit.retentionDays"), "缺少 audit.retentionDays");
+  // 本轮新增的 12 项：界面 5、事件队列 4、自动化 3，键名就是 meta 的键，改 id 等于丢用户设置。
+  const newIds = [
+    "ui.homeCardMode", "ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "ui.auditPageSize",
+    "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays",
+    "automation.maxRules", "automation.perHour", "automation.allowedActions",
+  ];
+  for (const id of newIds) assert(config.items.some((i) => i.id === id), "缺少配置项 " + id);
+  assert(Number(config.values["audit.retentionDays"]) === 7, "审计保留期默认应为 7 天（实际 " + config.values["audit.retentionDays"] + "）");
+  assert(config.values["ui.homeCardMode"] === "standard", "首页卡片密度默认 standard");
+  assert(JSON.stringify(config.values["automation.allowedActions"]) === "[]", "allowedActions 默认空数组");
+  const groups = config.groups.map((g) => g.id);
+  for (const id of ["审计", "界面", "事件队列", "自动化"]) assert(groups.includes(id), "缺少配置分组 " + id + "（实际 " + groups.join(",") + "）");
+  const refresh = config.items.find((i) => i.id === "ui.queueRefreshSeconds");
+  assert(refresh.condition && refresh.condition.dependent_config_key === "ui.queueAutoRefresh", "刷新间隔应挂在自动刷新开关上：" + JSON.stringify(refresh.condition));
+  assert(config.items.some((i) => i.id === "automation.allowedActions" && i.uiType === "actions"), "allowedActions 应声明 actions 控件");
 
   // 5. 写配置并回读
   const setRes = (await uiCall("wb.configSet", { values: { "audit.retentionDays": 120 } })).payload;
@@ -129,7 +144,20 @@ try {
   // 7. 恢复默认
   await uiCall("wb.configReset", { ids: ["audit.retentionDays"] });
   config = (await uiCall("wb.configGet", {})).payload.result;
-  assert(Number(config.values["audit.retentionDays"]) === 180 && !config.overrides["audit.retentionDays"], "恢复默认后应回到默认值");
+  assert(Number(config.values["audit.retentionDays"]) === 7 && !config.overrides["audit.retentionDays"], "恢复默认后应回到默认值 7");
+
+  // 7b. 数组与枚举：allowedActions 去重后落 meta（JSON），非法 action 名拒绝；卡片密度只认三档
+  await uiCall("wb.configSet", { values: { "automation.allowedActions": ["tasks.create", "message.send", "tasks.create"] } });
+  config = (await uiCall("wb.configGet", {})).payload.result;
+  assert(config.values["automation.allowedActions"].join(",") === "tasks.create,message.send", "allowedActions 应去重保序：" + JSON.stringify(config.values["automation.allowedActions"]));
+  let rejected = await uiCall("wb.configSet", { values: { "automation.allowedActions": ["not a name"] } });
+  assert(/不合法/.test(String(rejected.payload.text) + String(rejected.payload.error)), "非法 action 名应被拒绝");
+  rejected = await uiCall("wb.configSet", { values: { "ui.homeCardMode": "huge" } });
+  assert(/standard/.test(String(rejected.payload.text) + String(rejected.payload.error)), "卡片密度只认三档");
+  await uiCall("wb.configSet", { values: { "ui.homeCardMode": "list" } });
+  config = (await uiCall("wb.configGet", {})).payload.result;
+  assert(config.values["ui.homeCardMode"] === "list" && config.overrides["ui.homeCardMode"] === "list", "卡片密度应回读 list");
+  await uiCall("wb.configReset", { ids: ["automation.allowedActions", "ui.homeCardMode"] });
 
   const { verifyBackupSchemes } = await import("./test-host-backup-schemes.mjs");
   await verifyBackupSchemes(async (action, args) => {

@@ -8,6 +8,7 @@
  * 数据页复用 packages/addons/lib/data-view.cjs，配置页复用共享的开关与数字输入，
  * 不另写一套表格和表单。
  */
+var React = require("react");
 var createDataView = require("../../addons/lib/data-view.cjs");
 var CloudSettings = require("./cloud-settings.cjs");
 var ConfigForm = require("./config-form.cjs");
@@ -25,9 +26,38 @@ function catalogLoader(api) {
   return api.call("wb.dataTables", {});
 }
 
-/** 数据页只读本地配置档位；宿主的「数据」视图不需要落一份展示配置。 */
-function useHostDisplayConfig() {
-  return { values: { "data.pageSize": 50, "data.showSystemColumns": false, "data.includeDeleted": false }, ready: true };
+/**
+ * 数据页展示项（每页条数、系统列、已删除行）以宿主配置为唯一真相：
+ * 读 wb.configGet 的界面组，映射成共享数据视图认的 `data.*` 键；读不到时回落到默认值，
+ * 保证数据页在配置接口异常时仍能浏览（只是不跟随用户设置）。
+ */
+var DISPLAY_DEFAULTS = { "data.pageSize": 50, "data.showSystemColumns": false, "data.includeDeleted": false };
+
+function useHostDisplayConfig(api) {
+  var s = React.useState(null);
+  var wrap = s[0], setWrap = s[1];
+  React.useEffect(function () {
+    var active = true;
+    var call = api && typeof api.call === "function" ? api.call("wb.configGet", {}) : Promise.reject(new Error("no api"));
+    call.then(function (reply) {
+      var body = reply && reply.result !== undefined ? reply.result : reply;
+      var values = (body && body.values) || {};
+      var size = Number(values["ui.dataPageSize"]);
+      if (!active) return;
+      setWrap({
+        ready: true,
+        values: {
+          "data.pageSize": [20, 50, 100, 200].indexOf(size) >= 0 ? size : DISPLAY_DEFAULTS["data.pageSize"],
+          "data.showSystemColumns": values["ui.dataShowSystemColumns"] === true,
+          "data.includeDeleted": values["ui.dataIncludeDeleted"] === true,
+        },
+      });
+    }).catch(function () {
+      if (active) setWrap({ ready: true, values: DISPLAY_DEFAULTS });
+    });
+    return function () { active = false; };
+  }, []);
+  return wrap || { ready: false, values: DISPLAY_DEFAULTS };
 }
 
 // createDataView 返回的是 { DataView }，这里取组件本身；直接拿工厂返回值当组件会触发
@@ -167,6 +197,7 @@ function hostConfigPane(deps, view) {
       busy: view.busy,
       lang: deps.lang,
       t: t,
+      actionOptions: state.actionOptions || [],
       modules: (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }),
       resetLabel: t("reset_default"),
       onSave: view.onSave,
@@ -219,6 +250,20 @@ function configBody(deps, view) {
   ]);
 }
 
+/**
+ * 自动化「允许调用的 action」候选项：复用宿主已有的 actionCatalog（已过滤硬底线与 automation 自身）。
+ * 取不到时返回空数组，配置页退化成「只显示已选值」但不阻塞保存。
+ */
+function configActionCatalog(api) {
+  return hostApi(api).call("host.automation.actionCatalog", {}).then(function (reply) {
+    var body = reply && reply.result !== undefined ? reply.result : reply;
+    var items = body && Array.isArray(body.items) ? body.items : [];
+    return items.map(function (row) {
+      return { name: String(row.name || ""), domain: String(row.domain || ""), description: String(row.description || "") };
+    }).filter(function (row) { return row.name; });
+  }).catch(function () { return []; });
+}
+
 function configPage(deps) {
   var React = deps.React;
   var api = deps.api;
@@ -230,8 +275,9 @@ function configPage(deps) {
   var toast = toastS[0], setToast = toastS[1];
   React.useEffect(function () {
     var active = true;
-    configAction(api, "wb.configGet", {}, deps.t).then(function (data) {
-      if (active) setState(data);
+    Promise.all([configAction(api, "wb.configGet", {}, deps.t), configActionCatalog(api)]).then(function (both) {
+      var data = both[0];
+      if (active) setState(Object.assign({}, data, { actionOptions: both[1] }));
     }).catch(function (e) {
       if (active) setState({ ready: true, error: String(e.message || e) });
     });
@@ -241,7 +287,8 @@ function configPage(deps) {
   async function mutate(action, args) {
     setBusy(true);
     try {
-      setState(await configAction(api, action, args, deps.t));
+      var next = await configAction(api, action, args, deps.t);
+      setState(Object.assign({}, next, { actionOptions: state.actionOptions }));
       setToast(deps.t("config_saved"));
     } catch (e) { setToast(String(e.message || e)); }
     finally { setBusy(false); }

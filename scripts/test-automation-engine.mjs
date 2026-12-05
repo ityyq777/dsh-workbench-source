@@ -498,3 +498,27 @@ test("旧库升级后所有规则 origin 回填 user，统计按来源拆分", (
   assert.equal(stats.builtinRules, 1);
   assert.equal(stats.builtinEnabled, 1);
 });
+
+test("配置与宿主配置页同一份值：旧 host_automation_meta.config 一次性迁入后删除", async () => {
+  const { db, engine } = make([]);
+  // 模拟 0.25.0 之前的库：引擎自己存了一份 config。
+  db.prepare("INSERT INTO host_automation_meta(key,value) VALUES(?,?)").run(
+    "config",
+    JSON.stringify({ maxRules: 12, perHour: 30, allowedActions: ["message.send"] }),
+  );
+  const cfg = engine.config();
+  assert.equal(cfg.maxRules, 12);
+  assert.equal(cfg.perHour, 30);
+  assert.deepEqual(cfg.allowedActions, ["message.send"]);
+  // 迁到 wb-shell 域的宿主 meta，旧键删掉，避免两套值互相覆盖。
+  const read = (key) => db.prepare("SELECT v FROM meta WHERE domain='wb-shell' AND key=?").get(key)?.v;
+  assert.equal(String(read("automation.maxRules")), "12");
+  assert.equal(String(read("automation.perHour")), "30");
+  assert.equal(String(read("automation.allowedActions")), '["message.send"]');
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM host_automation_meta WHERE key='config'").get().n, 0);
+  // 幂等：再读一次不报错、不重复写。
+  assert.equal(engine.config().maxRules, 12);
+  // 宿主配置页改值后引擎立刻读到（同一份真相）。
+  db.prepare("UPDATE meta SET v=? WHERE domain='wb-shell' AND key='automation.maxRules'").run("40");
+  assert.equal(engine.config().maxRules, 40);
+});

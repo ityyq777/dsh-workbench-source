@@ -144,7 +144,7 @@ export function createActions({
     render: (result: any) => renderAuditStats(result),
   });
   META_ACTIONS.set("audit.prune", {
-    description: "按保留期清理旧审计（默认 90 天，可用 meta.audit.retentionDays 调整）。删除不可恢复，日常无需调用。",
+    description: "按保留期清理旧审计（默认 7 天，可用 meta.audit.retentionDays 调整）。删除不可恢复，日常无需调用。",
     input: {
       type: "object",
       properties: { retentionDays: { type: "number", description: "保留天数，1..3650；省略则用当前配置" } },

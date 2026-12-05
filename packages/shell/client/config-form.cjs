@@ -101,6 +101,43 @@ function itemControl(props) {
       return h("option", { key: String(optionVal), value: String(optionVal) }, optionLabel(option, t));
     }));
   }
+  if (ui === "actions") {
+    // action 白名单：候选项由宿主 actionCatalog 下发（已过滤硬底线），这里只做多选与回写。
+    // 留空表示「不额外限制」，所以没有全选/清空按钮；候选之外的历史值照原样保留并可单独移除。
+    var picked = Array.isArray(value) ? value.map(String) : [];
+    var options = Array.isArray(props.actionOptions) ? props.actionOptions : [];
+    var known = {};
+    options.forEach(function (row) { known[row.name] = true; });
+    var extras = picked.filter(function (name) { return !known[name]; });
+    function toggle(name) {
+      if (busy) return;
+      save(name && picked.indexOf(name) >= 0 ? picked.filter(function (n) { return n !== name; }) : picked.concat(name ? [name] : []));
+    }
+    var rows = options.map(function (row) {
+      var on = picked.indexOf(row.name) >= 0;
+      return h("label", { key: row.name, className: "wbh-config-check", title: row.description || row.name },
+        h("input", {
+          type: "checkbox",
+          checked: on,
+          disabled: busy,
+          onChange: function () { toggle(row.name); },
+        }),
+        h("span", { className: "wbh-config-check-name" }, row.name),
+        row.domain && row.domain !== "wb-shell" ? h("span", { className: "wbh-config-check-domain" }, row.domain) : null);
+    });
+    return h("div", { className: "wbh-config-actions", role: "group", "aria-label": labelOf(item) },
+      options.length ? null : h("div", { className: "wb-hint" }, t ? t("config_actions_empty") : "无法读取 action 目录，仍可保留已选值。"),
+      h("div", { className: "wbh-config-checks" }, rows),
+      extras.length ? h("div", { className: "wbh-config-extras" },
+        h("span", { className: "wb-hint" }, t ? t("config_actions_extra") : "目录外的值"),
+        extras.map(function (name) {
+          return h("button", {
+            key: name, type: "button", className: "wb-btn", disabled: busy,
+            title: t ? t("config_actions_remove") : "移除",
+            onClick: function () { toggle(name); },
+          }, name + " ×");
+        })) : null);
+  }
   if (ui === "multiselect") {
     // 多选清单按仓库约定用原生 checkbox，不另造多选组件。
     var picked = Array.isArray(value) ? value : [];
@@ -190,6 +227,8 @@ function ConfigRow(props) {
     lang: props.lang,
     t: t,
     modules: props.modules,
+    // action 白名单的候选项由页面注入：不传时控件退化为「只显示已选值」。
+    actionOptions: props.actionOptions,
     onCommit: function (next) { props.onSave(key, next); },
   });
   return h("div", { key: key, className: "wbh-config-row" + (disabled ? " off" : "") },
