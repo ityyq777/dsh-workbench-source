@@ -34,7 +34,10 @@ export function apply(ctx) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-salary" },
     category: "finance",
-    tables: ["salary_record"],
+    // 工资记录随备份迁移（同步清单为空：不上云）。
+    tables: [
+      { name: "salary_record", persistence: "persistent" },
+    ],
     sync: { tables: [] },
     views: VIEWS,
     capability: {

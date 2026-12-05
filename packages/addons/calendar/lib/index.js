@@ -32,7 +32,13 @@ export function apply(ctx) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-calendar" },
     category: "work",
-    tables: ["calendar", "calendar_event", "calendar_attendee", "calendar_reminder"],
+    // 四张日历表随备份迁移（同步清单为空：不上云）。
+    tables: [
+      { name: "calendar", persistence: "persistent" },
+      { name: "calendar_event", persistence: "persistent" },
+      { name: "calendar_attendee", persistence: "persistent" },
+      { name: "calendar_reminder", persistence: "persistent" },
+    ],
     sync: { tables: [] },
     views: [
       { id: "events", title: { zh: "日程", en: "Agenda" } },

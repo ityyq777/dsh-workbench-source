@@ -41,6 +41,7 @@ import { createHostConfigActions } from "./config/host-config-actions.js";
 import { createHostReady } from "./infra/host-ready.js";
 import { createAgentRun } from "./actions/agent-run.js";
 import { installNetwork } from "./infra/network.js";
+import { persistentTableNames } from "./infra/table-persistence.js";
 import { createSyncScheduler, type SyncScheduleStatus } from "./infra/sync-schedule.js";
 import { cloudSyncSchedule } from "./actions/backup-schemes.js";
 import { clearDatabase, clearHostFiles } from "./infra/data-clear.js";
@@ -72,7 +73,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.27.4";
+export const SHELL_VERSION = "0.28.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -192,9 +193,10 @@ export function apply(ctx: any): void {
       slots: rec.def.slots ?? [],
       slotHosts: rec.def.slotHosts ?? [],
       sync: {
+        // 回退口径同样只认持久表：临时表/未声明表不在这里冒充成待同步表。
         tables:
           rec.def.sync?.tables?.map((t) => ({ name: t.name, mode: t.mode })) ??
-          (rec.def.tables ?? []).map((t: any) => ({ name: typeof t === "string" ? t : String(t?.name ?? ""), mode: "row" as const })).filter((t: any) => t.name),
+          [...persistentTableNames(rec.def.tables)].map((name) => ({ name, mode: "row" as const })),
       },
       backup: {
         export: typeof rec.def.exportData === "function",
@@ -549,7 +551,12 @@ export function apply(ctx: any): void {
       description: "定时、域事件或手动触发白名单 action；规则随备份迁移，运行记录只在本机",
       version: SHELL_VERSION,
       category: "auto",
-      tables: ["host_automation_rule", "host_automation_run", "host_automation_meta"],
+      // 平台表统一是临时性质；规则进包这件事由后续「按表勾选备份」任务重新定口径。
+      tables: [
+        { name: "host_automation_rule", persistence: "ephemeral" as const, label: "自动化规则" },
+        { name: "host_automation_run", persistence: "ephemeral" as const, label: "自动化运行记录" },
+        { name: "host_automation_meta", persistence: "ephemeral" as const, label: "自动化设置" },
+      ],
       sync: { tables: [] },
       exportData: () => automation.exportData(),
       importData: (payload: string | Record<string, unknown>) => automation.importData(payload),

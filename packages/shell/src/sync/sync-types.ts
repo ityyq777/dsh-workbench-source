@@ -3,7 +3,8 @@ import type { DomainSyncTable, SyncRow } from "@wb/sdk";
 /** 宿主侧同步域的最小视图（不 import 任何业务插件）。 */
 export interface SyncDomain {
   id: string;
-  tables?: string[];
+  /** 表声明原样透传：字符串或对象都可能有，性质由 infra/table-persistence 归一。 */
+  tables?: unknown[];
   sync?: { tables: DomainSyncTable[] };
 }
 

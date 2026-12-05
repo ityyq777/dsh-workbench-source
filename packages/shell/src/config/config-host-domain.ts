@@ -20,7 +20,8 @@ export const HOST_CONFIG_DOMAIN_ID = "wb-shell-config";
 export function hostConfigSyncDomain(center: ConfigCenter) {
   return {
     id: HOST_CONFIG_DOMAIN_ID,
-    tables: [CONFIG_TABLE],
+    // 方案表随同步与备份走，性质必须是 persistent（未声明的表一律不进同步）。
+    tables: [{ name: CONFIG_TABLE, persistence: "persistent" as const, label: "配置方案" }],
     sync: {
       tables: [
         {
@@ -45,7 +46,7 @@ export function hostConfigBackupDomain(db: any, center: ConfigCenter): DomainDef
     description: "各业务域在宿主登记的配置方案；当前启用哪个方案只存本机，不进备份",
     version: "1",
     category: "auto",
-    tables: [CONFIG_TABLE],
+    tables: [{ name: CONFIG_TABLE, persistence: "persistent" as const, label: "配置方案" }],
     sync: { tables: [] },
     exportData: () => {
       const rows = db.prepare("SELECT * FROM " + CONFIG_TABLE + " ORDER BY domain ASC, created_at ASC").all() as any[];

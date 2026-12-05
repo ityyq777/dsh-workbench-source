@@ -109,4 +109,26 @@ const en = load("en");
   assert.match(zh.locale.zh.sync_col_cloud_hint, /本机有、云端没有/, "云端新增应说清方向");
 }
 
-console.log("SYNC PROGRESS UI TEST PASS：逐表增改删、失败表「—」、树表口径、汇总求和、中英文案、构建接线");
+// 7) 「不参与同步的表」：临时表与未声明表要能在同步页看见原因，而不是悄悄消失
+{
+  const panelSrc = readFileSync(resolve(ROOT, "packages/shell/client/sync-panel.cjs"), "utf8");
+  assert.match(panelSrc, /ss\.excluded/, "同步页应读 /sync/status 的 excluded 字段");
+  assert.match(panelSrc, /data-sync-excluded/, "不参与同步的表应有独立区块");
+  assert.match(panelSrc, /Disclosure/, "区块外壳复用共享 Disclosure，不手写折叠");
+  assert.match(panelSrc, /sync_excluded_tables/, "区块标题走文案表");
+  const client = readFileSync(resolve(ROOT, "packages/shell/client/client.js"), "utf8");
+  assert.match(client, /wb-sync-excluded/, "构建产物应包含不参与同步的表区块");
+  const styles = readFileSync(resolve(ROOT, "packages/shell/client/styles.cjs"), "utf8");
+  assert.match(styles, /\.wb-sync-excluded-badge/, "需要徽标样式");
+  assert.match(styles, /var\(--wb-warn\)/, "未声明态用 warn 主题色");
+  for (const [lang, pack] of [["zh", zh.locale.zh], ["en", zh.locale.en]]) {
+    for (const key of ["sync_excluded_tables", "sync_excluded_meta", "sync_excluded_kind_ephemeral",
+      "sync_excluded_kind_undeclared", "sync_excluded_hint"]) {
+      assert.ok(pack[key], lang + " 缺少文案 " + key);
+    }
+  }
+  assert.match(zh.locale.zh.sync_excluded_kind_ephemeral, /临时/, "中文应显示「临时」");
+  assert.match(zh.locale.zh.sync_excluded_kind_undeclared, /未声明/, "中文应显示「未声明」");
+}
+
+console.log("SYNC PROGRESS UI TEST PASS：逐表增改删、失败表「—」、树表口径、汇总求和、不参与同步的表、中英文案、构建接线");

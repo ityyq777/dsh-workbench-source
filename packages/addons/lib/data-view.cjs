@@ -407,6 +407,37 @@ function DataView(props) {
           h("div", { className: P + "-idxsub" }, t.fieldsHint)));
   }
 
+  /**
+   * 表的数据性质徽标：持久 / 临时 / 未声明。
+   * 三态只在这里翻译一次，颜色由 data-style.cjs 用主题 token 给出。
+   */
+  function persistenceOf(tb) {
+    var p = tb && tb.persistence;
+    return p === "persistent" || p === "ephemeral" ? p : "undeclared";
+  }
+
+  function persistenceText(p) {
+    if (p === "persistent") return t.persistPersistent;
+    if (p === "ephemeral") return t.persistEphemeral;
+    return t.persistUndeclared;
+  }
+
+  function persistenceNote(p) {
+    if (p === "persistent") return t.persistPersistentNote;
+    if (p === "ephemeral") return t.persistEphemeralNote;
+    return t.persistUndeclaredNote;
+  }
+
+  /** 每张表只出一个徽标：临时与未声明都在 title 里给出「为什么不参与备份/同步」。 */
+  function persistenceBadge(tb) {
+    var p = persistenceOf(tb);
+    return h("span", {
+      key: "persist",
+      className: P + "-persist is-" + p,
+      title: fmt(t.persistHint, { note: persistenceNote(p) }),
+    }, persistenceText(p));
+  }
+
   /** 表中文名：声明里既可能是 { zh, en }，也可能是裸字符串（宿主目录就是字符串），两种都认。 */
   function tableLabel(tb) {
     var label = tb && tb.label;
@@ -659,11 +690,12 @@ function DataView(props) {
     return h("button", {
       key: (tb.group || "") + "/" + tb.name, type: "button", className: P + "-stab" + (tb.name === active ? " on" : ""),
       "aria-pressed": tb.name === active,
-      title: label && label !== tb.name ? label + " · " + tb.name : tb.name,
+      title: (label && label !== tb.name ? label + " · " + tb.name : tb.name) + " · " + persistenceText(persistenceOf(tb)),
       onClick: function () { selectTable(tb.name); },
     },
       h("span", { className: P + "-stabname" },
         h("span", { className: P + "-stablabel" }, label || tb.name),
+        persistenceBadge(tb),
         count ? h("span", { className: P + "-sidecount" }, count) : null));
   }
 
@@ -733,11 +765,12 @@ function DataView(props) {
       view === "index" ? renderIndex() : view === "fields" ? renderFields() : [
       h("div", { className: P + "-head" },
         h("div", { className: P + "-headmain" },
-          h("h2", null, icon("database"), tableLabel(current), h("span", { className: P + "-code" }, active)),
+          h("h2", null, icon("database"), tableLabel(current), h("span", { className: P + "-code" }, active), current ? persistenceBadge(current) : null),
           h("div", { className: P + "-sub" },
             current && data && data.total !== undefined ? fmt(t.rowCount, { n: data.total }) : "",
             current && current.deletedCount ? " · " + fmt(t.deletedCount, { n: current.deletedCount }) : "",
-            " · " + t.subtitle)),
+            " · " + t.subtitle),
+          current && persistenceOf(current) === "undeclared" ? h("div", { className: P + "-persisttip" }, t.persistUndeclaredTip) : null),
         h("button", {
           type: "button", className: P + "-btn", "aria-label": t.refresh, title: t.refresh, "aria-busy": loadingRows ? "true" : "false",
           onClick: refresh,

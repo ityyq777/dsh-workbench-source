@@ -38,6 +38,12 @@ var CSS = [
   "." + P + "-sideitems ." + P + "-stabname{font-size:12px;font-weight:560}",
   "." + P + "-sideempty{padding:10px;font-size:11.5px;color:var(--cfg-faint)}",
   "." + P + "-sidecount{margin-left:auto;font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--cfg-muted);background:color-mix(in oklab,currentColor 8%,transparent);border-radius:999px;padding:1px 7px;flex:none}",
+  // 数据性质徽标：持久/临时/未声明三态，颜色全部来自主题 token（--wb-ok / --wb-warn / 中性）。
+  "." + P + "-persist{margin-left:6px;flex:none;font-size:9.5px;line-height:1.6;padding:0 6px;border-radius:999px;border:1px solid transparent;white-space:nowrap;vertical-align:middle}",
+  "." + P + "-persist.is-persistent{background:color-mix(in oklab,var(--wb-ok,var(--dsw-alias-state-success-primary,currentColor)) 16%,transparent);color:var(--wb-ok,var(--dsw-alias-state-success-primary,inherit));border-color:color-mix(in oklab,var(--wb-ok,currentColor) 32%,transparent)}",
+  "." + P + "-persist.is-ephemeral{background:color-mix(in oklab,currentColor 8%,transparent);color:var(--cfg-muted);border-color:var(--cfg-line)}",
+  "." + P + "-persist.is-undeclared{background:color-mix(in oklab,var(--wb-warn,var(--dsw-alias-state-warning-primary,currentColor)) 16%,transparent);color:var(--wb-warn,var(--dsw-alias-state-warning-primary,inherit));border-color:color-mix(in oklab,var(--wb-warn,currentColor) 34%,transparent)}",
+  "." + P + "-persisttip{margin-top:3px;font-size:11px;line-height:1.5;color:var(--wb-warn,var(--dsw-alias-state-warning-primary,var(--cfg-muted)))}",
   "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0;border:1px solid var(--cfg-line);border-radius:var(--wb-radius-card);background:var(--cfg-surface);padding:14px 16px 12px;box-shadow:0 1px 2px color-mix(in oklab,currentColor 3%,transparent)}",
   "." + P + "-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}",
   "." + P + "-headmain{min-width:0;flex:1}",

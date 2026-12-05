@@ -80,6 +80,11 @@ var LOCALE = {
     // 同步与冲突合并面板：一张卡按表回答「这轮同步了什么、哪张表有冲突」。
     sync_panel_title: "同步与冲突", sync_row_conflicts: "{n} 处冲突", sync_row_details: "详情", sync_row_collapse: "收起",
     sync_other_tables: "其余 {n} 张表本轮无变更", sync_quiet_meta: "已核对，无新增、无冲突",
+    sync_excluded_tables: "不参与同步的表 · {n}",
+    sync_excluded_meta: "临时表与未声明的表：不由本机上传，也不会被云端覆盖",
+    sync_excluded_kind_ephemeral: "临时",
+    sync_excluded_kind_undeclared: "未声明",
+    sync_excluded_hint: "这张表的数据性质是「{kind}」，只在本机保存；要参与同步需在插件声明里写成 persistent。",
     // 逐表对账表：两列按「变更落在哪一侧」命名，颜色由样式按 ins/upd/del 区分。
     // 引擎的 local/remote 是统计口径侧：remote 是拉到本机的行，local 是要推进云端的行，
     // 所以「本机变更」取 remote、「云端变更」取 local，两侧的增删判定方向正好相反。
@@ -318,6 +323,11 @@ var LOCALE = {
     // Merged sync + conflict panel: one card answers "what synced this pass" and "which table conflicts".
     sync_panel_title: "Sync & conflicts", sync_row_conflicts: "{n} conflict(s)", sync_row_details: "Details", sync_row_collapse: "Hide",
     sync_other_tables: "{n} other table(s) unchanged this pass", sync_quiet_meta: "Checked; no new rows, no conflicts",
+    sync_excluded_tables: "Tables not synced · {n}",
+    sync_excluded_meta: "Ephemeral and undeclared tables: never uploaded, never overwritten from the cloud",
+    sync_excluded_kind_ephemeral: "Ephemeral",
+    sync_excluded_kind_undeclared: "Undeclared",
+    sync_excluded_hint: "Persistence is \"{kind}\": this table stays on this device. Declare it persistent to include it in sync.",
     // 两列按变更落点命名；引擎的 remote 是拉到本机的行，local 是要推进云端的行。
     sync_col_table: "Table", sync_col_device: "Device changes", sync_col_cloud: "Cloud changes", sync_col_state: "State", sync_col_legend: "ins / upd / del",
     sync_ins_hint: "Inserted", sync_upd_hint: "Updated", sync_del_hint: "Deleted",

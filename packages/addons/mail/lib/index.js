@@ -63,7 +63,13 @@ export function apply(ctx) {
     update: { source: "npm", package: "dsh-workbench-mail" },
     category: "comm",
     // mail_draft 含私有未发正文，不加入宿主通用表清单或同步回退。
-    tables: ["mail_account", "mail_mailbox", "mail_message", "mail_attachment"],
+    // 四张表都随备份迁移（同步清单另见下方 sync：邮件正文不上云）。
+    tables: [
+      { name: "mail_account", persistence: "persistent" },
+      { name: "mail_mailbox", persistence: "persistent" },
+      { name: "mail_message", persistence: "persistent" },
+      { name: "mail_attachment", persistence: "persistent" },
+    ],
     // 事件授权清单：没在这里声明的类型既推不出去也订不上（宿主「事件队列」页按它对账）。
     events: {
       publishes: [

@@ -73,6 +73,8 @@
     "test:meta": "node scripts/test-meta-domains.mjs",
     "test:host-addons": "node scripts/test-host-addons.mjs",
     "test:data-catalog": "node scripts/test-data-catalog.mjs",
+    "test:table-persistence": "node scripts/test-table-persistence.mjs",
+    "test:sync-progress-ui": "node scripts/test-sync-progress-ui.mjs",
     "test:host-pages": "node scripts/test-host-pages.mjs",
     "test:device": "node scripts/test-device-info.mjs",
     "test:roles-page": "node --test packages/shell/client/conversation/catalog.test.mjs packages/shell/client/conversation/session-role.test.mjs",

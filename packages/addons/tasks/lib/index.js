@@ -137,7 +137,15 @@ export function apply(ctx) {
         update: { source: "npm", package: "dsh-workbench-tasks" },
         category: "work",
         roles: TASK_ROLES,
-        tables: ["task", "task_node", "task_timeline", "task_timeline_link", "task_workspace", "task_workspace_link"],
+        // 六张表都随备份迁移、也参与云同步，逐张声明数据性质（缺省按未声明处理=不同步）。
+        tables: [
+          { name: "task", persistence: "persistent" },
+          { name: "task_node", persistence: "persistent" },
+          { name: "task_timeline", persistence: "persistent" },
+          { name: "task_timeline_link", persistence: "persistent" },
+          { name: "task_workspace", persistence: "persistent" },
+          { name: "task_workspace_link", persistence: "persistent" },
+        ],
         // 配置声明交给宿主：宿主据此建 host_config_scheme、渲染统一配置页并迁移旧 task_config_scheme。
         config: configDecl(),
         sync: taskSync,

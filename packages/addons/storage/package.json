@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbench-storage",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "private": true,
   "type": "module",
   "description": "个人工作台储物插件",
@@ -10,7 +10,7 @@
       "id": "wb-addon-storage",
       "title": "储物",
       "description": "储物：统计/记录两个视图，配置已交给宿主统一配置中心",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "minShell": "0.8.0",
       "tables": [
         "storage"

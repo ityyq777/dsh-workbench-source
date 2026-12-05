@@ -128,7 +128,8 @@ export function apply(ctx) {
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-danmaku" },
         category: "comm",
-        tables: TABLES,
+        // 弹幕只在本机保存：没有导出、不同步，性质是临时。
+        tables: [{ name: TABLES[0], persistence: "ephemeral" }],
         // 配置交给宿主统一配置中心：不再声明 sync/exportData/importData，
         // 也就没有属于本插件的配置表需要同步或备份。
         config: configDecl(),

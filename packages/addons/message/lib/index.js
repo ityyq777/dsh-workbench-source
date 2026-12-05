@@ -95,7 +95,10 @@ export function apply(ctx) {
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-message" },
         category: "comm",
-        tables: ["message"],
+        // 消息是本机通知记录：没有导出、不同步，性质是临时。
+        tables: [
+          { name: "message", persistence: "ephemeral" },
+        ],
         // 订阅改成运行时查询：宿主每轮投递前问 message.eventSubscriptions 此刻订阅什么，
         // 集合由本插件内存变量决定，可在运行中调整、立即生效。没有对外发布的事件。
         events: {

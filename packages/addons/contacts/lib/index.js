@@ -32,7 +32,13 @@ export function apply(ctx) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-contacts" },
     category: "comm",
-    tables: ["contact", "contact_group", "contact_field", "contact_group_member"],
+    // 联系人数据是本机主数据：随宿主备份导出（exportData 里带 contacts/groups），算持久表。
+    tables: [
+      { name: "contact", persistence: "persistent", label: "联系人" },
+      { name: "contact_group", persistence: "persistent", label: "联系人群组" },
+      { name: "contact_field", persistence: "persistent", label: "联系人字段" },
+      { name: "contact_group_member", persistence: "persistent", label: "群组成员" },
+    ],
     sync: { tables: [] },
     views: [
       { id: "contacts", title: { zh: "联系人", en: "Contacts" } },

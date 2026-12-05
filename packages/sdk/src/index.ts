@@ -608,13 +608,18 @@ export interface DomainTableColumnDecl {
   mask?: boolean;
 }
 
+/** 表的数据性质：`persistent` 随备份与云同步，`ephemeral` 只在本机；未声明一律按临时处理。 */
+export type DomainTablePersistence = "persistent" | "ephemeral";
+
 /**
  * 声明一张可供宿主数据浏览页读取的表。
- * 字符串写法 `"tasks"` 等价于 `{ name: "tasks" }`，旧插件不需要改。
+ * 字符串写法 `"tasks"` 等价 `{ name: "tasks" }`：只给名字即「未声明」，不进同步与备份。
  */
 export interface DomainTableDecl {
   /** 真实表名（必须是本域建的表） */
   name: string;
+  /** 数据性质：persistent=随备份/同步，ephemeral=仅本机。必填，缺省按未声明处理 */
+  persistence: DomainTablePersistence;
   /** 中文展示名 */
   label?: string;
   /** 一句话说明，展示在表头下方 */

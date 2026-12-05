@@ -113,6 +113,8 @@ function tableView(db: any, table: any): any {
     sort: table.sort || "rowid",
     domain: table.domainId,
     source: table.source,
+    // 数据性质：persistent / ephemeral / undeclared，前端据此出徽标与补齐提示。
+    persistence: table.persistence || "undeclared",
     readonly: table.readonly !== false,
     exists,
     count: exists ? countOf(db, table.name) : null,

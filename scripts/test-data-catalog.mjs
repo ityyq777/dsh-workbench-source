@@ -11,7 +11,7 @@
  */
 import { DatabaseSync } from "node:sqlite";
 import { createHostDataActions } from "../packages/shell/lib/actions/host/host-data.js";
-import { PLATFORM_TABLES, declaredCatalog, findCatalogTable } from "../packages/shell/lib/actions/data-catalog.js";
+import { PLATFORM_TABLES, declaredCatalog, declaredTablesOf, findCatalogTable, mergeDiscovered } from "../packages/shell/lib/actions/data-catalog.js";
 
 function ok(cond, message) {
   if (!cond) throw new Error("断言失败：" + message);
@@ -186,6 +186,17 @@ const dupDef = { id: "wb-addon-dup", title: "重名域", version: "0.0.1", table
 const dupGroups = declaredCatalog(new Map([[dupDef.id, { def: dupDef }]]));
 ok(findCatalogTable(dupGroups, "dup_name", dupDef.id).domainId === dupDef.id, "重名时按域解析");
 ok(findCatalogTable(dupGroups, "dup_name") === null || findCatalogTable(dupGroups, "dup_name").domainId === dupDef.id, "全目录唯一时可不给域");
+
+// 8. 数据性质：不设默认值——字符串写法与对象缺字段都归「未声明」，平台表一律临时
+ok(PLATFORM_TABLES.length === 14, "宿主平台表应为 14 张，实际 " + PLATFORM_TABLES.length);
+ok(PLATFORM_TABLES.every((t) => t.persistence === "ephemeral"), "宿主平台表必须全部声明为 ephemeral");
+const persisted = declaredTablesOf("wb-addon-p", ["bare_name", { name: "row_ok", persistence: "persistent" }, { name: "row_local", persistence: "ephemeral" }, { name: "row_none" }]);
+ok(persisted.map((t) => t.name + ":" + t.persistence).join(",") === "bare_name:undeclared,row_ok:persistent,row_local:ephemeral,row_none:undeclared", "数据性质归一不对：" + JSON.stringify(persisted.map((t) => [t.name, t.persistence])));
+const discoveredGroups = declaredCatalog(new Map());
+mergeDiscovered(discoveredGroups, "wb-addon-g", "发现域", [{ name: "seen_only" }]);
+const seenGroup = discoveredGroups.find((g) => g.id === "wb-addon-g");
+const seenTable = seenGroup.tables[0];
+ok(seenTable.persistence === "undeclared", "只被发现出来的表应记未声明，不得默认成持久");
 
 console.log("DATA CATALOG TEST PASS", { groups: payload.groups.length, tables: payload.tables.length });
 process.exit(0);

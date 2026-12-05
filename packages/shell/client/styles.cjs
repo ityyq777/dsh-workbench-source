@@ -540,6 +540,13 @@ var CSS = [
   ".wb-sync-quiet-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
   ".wb-sync-quiet-state{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
   ".wb-sync-quiet-item.fail .wb-sync-quiet-state{color:var(--wb-danger)}",
+  // 不参与同步的表：与「本轮无变更」同构，但整体降透明度并给出性质徽标，读起来是「看得见但不可选」。
+  ".wb-sync-excluded{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 10px;padding:2px 0}",
+  ".wb-sync-excluded-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 8px;border-radius:6px;font-size:12px;opacity:.72}",
+  ".wb-sync-excluded-item:hover{opacity:1;background:color-mix(in oklab,currentColor 5%,transparent)}",
+  ".wb-sync-excluded-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
+  ".wb-sync-excluded-badge{font-size:10px;line-height:1.6;padding:0 6px;border-radius:999px;border:1px solid var(--wb-border);color:var(--wb-muted);background:color-mix(in oklab,currentColor 6%,transparent);white-space:nowrap}",
+  ".wb-sync-excluded-item.is-undeclared .wb-sync-excluded-badge{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 34%,transparent)}",
   "@media (max-width:760px){.wb-sync-metrics{grid-template-columns:1fr}}",
   // 当前设备卡：标签-值网格，值可能很长（路径/地址），窄屏退化成单列。
   ".wb-device-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}",

@@ -80,6 +80,9 @@ try {
     assert(names.includes(name), "缺少平台表 " + name + "（实际 " + names.join(",") + "）");
   }
   assert(!names.includes("task"), "业务表不应出现在宿主数据页");
+  // 数据性质下发：平台表一律临时（只在本机，不进同步与备份），未声明才允许是 undeclared
+  const notEph = tables.filter((t) => t.persistence !== "ephemeral").map((t) => t.name);
+  assert(!notEph.length, "平台表应全部声明为临时（实际仍有：" + notEph.join(",") + "）");
   assert(!names.includes("sync_change_log"), "变更日志表应已下线");
   const meta = tables.find((t) => t.name === "meta");
   assert(

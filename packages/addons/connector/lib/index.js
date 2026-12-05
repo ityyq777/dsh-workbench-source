@@ -31,7 +31,13 @@ export function createDomain(host) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-connector" },
     category: "auto",
-    tables: ["connector_source", "connector_source_state", "connector_item", "connector_run"],
+    // 只有来源定义随备份与同步；游标状态、条目与运行记录都留在本机。
+    tables: [
+      { name: "connector_source", persistence: "persistent" },
+      { name: "connector_source_state", persistence: "ephemeral" },
+      { name: "connector_item", persistence: "ephemeral" },
+      { name: "connector_run", persistence: "ephemeral" },
+    ],
     sync: {
       tables: [{ name: "connector_source", mode: "row", uniqueKeys: [["id"]], uniquePolicy: "lww-tombstone" }],
     },

@@ -77,7 +77,10 @@ export function apply(ctx) {
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-storage" },
         category: "assets",
-        tables: ["storage"],
+        // 物品记录随同步/备份走。
+        tables: [
+          { name: "storage", persistence: "persistent" },
+        ],
         sync: storageSync,
         backupAfter: ["wb-addon-tags"],
         // 配置声明交给宿主：方案存 host_config_scheme，旧的 storage_config_scheme 由宿主注册时迁移。

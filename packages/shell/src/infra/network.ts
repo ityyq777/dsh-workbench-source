@@ -457,6 +457,8 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                   ok: true,
                   logged_in: Boolean(state.creds),
                   ...engine.status(),
+                  // 声明为临时/未声明的表：同步页把它们列出来并说明「不参与同步」。
+                  excluded: engine.skippedTables(),
                   running: syncBusy,
                   progress: syncProgress,
                   cloud,

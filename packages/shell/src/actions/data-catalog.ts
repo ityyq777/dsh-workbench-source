@@ -11,10 +11,13 @@
  * 声明了 mask 的列在输出前统一替换成 ***（插件返回的行也会再过一遍）。
  */
 import type { DomainTableDecl, DomainTableColumnDecl } from "@wb/sdk";
+import { readPersistence, type TablePersistence } from "../infra/table-persistence.js";
 
 /** 目录里的一个表项。 */
 export interface CatalogTable {
   name: string;
+  /** 数据性质：persistent / ephemeral / undeclared（未声明） */
+  persistence: TablePersistence;
   /** 中文展示名；缺省用表名 */
   label?: string;
   desc?: string;
@@ -36,20 +39,20 @@ export interface CatalogGroup {
 
 /** 宿主内置平台表：列 shell 自己的库、审计、同步、事件队列与自动化运行记录。 */
 export const PLATFORM_TABLES: DomainTableDecl[] = [
-  { name: "meta", label: "键值（meta）", sort: "domain", desc: "按 domain 分区的本机键值记忆（不参与同步与备份）", columns: [{ name: "domain", label: "归属域" }, { name: "key", label: "键" }, { name: "v", label: "值" }] },
-  { name: "conflict_shadow", label: "冲突留档", sort: "id", desc: "LWW 输方版本留档" },
-  { name: "sync_dead_letter", label: "同步死信", sort: "id", desc: "单行/单表连续失败" },
-  { name: "sync_state", label: "同步水位", sort: "k", desc: "水位、时钟、最后状态" },
-  { name: "user_role", label: "用户角色", sort: "id", desc: "用户自定义角色目录：版本号 + 定义 JSON（本机数据，不参与同步与备份）", columns: [{ name: "id", label: "角色 ID" }, { name: "version", label: "版本" }, { name: "definition", label: "定义（JSON）" }] },
-  { name: "session_role", label: "会话角色", sort: "session_id", desc: "只影响本机当前会话", columns: [{ name: "session_id", label: "会话 ID" }, { name: "role_id", label: "角色 ID" }, { name: "role_version", label: "角色版本" }, { name: "updated_at", label: "更新时间" }] },
-  { name: "session_message_role", label: "消息级角色绑定", sort: "session_id", desc: "单条消息绑定的角色与版本，回放时按它取定义；仅本机生效", columns: [{ name: "session_id", label: "会话 ID" }, { name: "message_id", label: "消息 ID" }, { name: "role_id", label: "角色 ID" }, { name: "role_version", label: "角色版本" }] },
-  { name: "audit_log", label: "审计日志", sort: "id", desc: "action 调用账本" },
-  { name: "host_event", label: "事件队列", sort: "created_at", desc: "push 进来的事件（queued/done/dead）" },
-  { name: "host_event_delivery", label: "事件投递", sort: "updated_at", desc: "按订阅集合展开的投递：pending/running/done/dead/skipped" },
-  { name: "host_event_subscription_probe", label: "订阅查询快照", sort: "domain", desc: "各域最近一次订阅查询的结果、时间与错误" },
-  { name: "host_automation_rule", label: "自动化规则", sort: "created_at", desc: "触发条件 + 已启用 action（或交给 AI 的提示词）" },
-  { name: "host_automation_run", label: "自动化运行记录", sort: "started_at", desc: "每次触发的成败与错误，仅本机" },
-  { name: "host_automation_meta", label: "自动化设置", sort: "key", desc: "可调用 action 白名单等本机配置" },
+  { persistence: "ephemeral", name: "meta", label: "键值（meta）", sort: "domain", desc: "按 domain 分区的本机键值记忆（不参与同步与备份）", columns: [{ name: "domain", label: "归属域" }, { name: "key", label: "键" }, { name: "v", label: "值" }] },
+  { persistence: "ephemeral", name: "conflict_shadow", label: "冲突留档", sort: "id", desc: "LWW 输方版本留档" },
+  { persistence: "ephemeral", name: "sync_dead_letter", label: "同步死信", sort: "id", desc: "单行/单表连续失败" },
+  { persistence: "ephemeral", name: "sync_state", label: "同步水位", sort: "k", desc: "水位、时钟、最后状态" },
+  { persistence: "ephemeral", name: "user_role", label: "用户角色", sort: "id", desc: "用户自定义角色目录：版本号 + 定义 JSON（本机数据，不参与同步与备份）", columns: [{ name: "id", label: "角色 ID" }, { name: "version", label: "版本" }, { name: "definition", label: "定义（JSON）" }] },
+  { persistence: "ephemeral", name: "session_role", label: "会话角色", sort: "session_id", desc: "只影响本机当前会话", columns: [{ name: "session_id", label: "会话 ID" }, { name: "role_id", label: "角色 ID" }, { name: "role_version", label: "角色版本" }, { name: "updated_at", label: "更新时间" }] },
+  { persistence: "ephemeral", name: "session_message_role", label: "消息级角色绑定", sort: "session_id", desc: "单条消息绑定的角色与版本，回放时按它取定义；仅本机生效", columns: [{ name: "session_id", label: "会话 ID" }, { name: "message_id", label: "消息 ID" }, { name: "role_id", label: "角色 ID" }, { name: "role_version", label: "角色版本" }] },
+  { persistence: "ephemeral", name: "audit_log", label: "审计日志", sort: "id", desc: "action 调用账本" },
+  { persistence: "ephemeral", name: "host_event", label: "事件队列", sort: "created_at", desc: "push 进来的事件（queued/done/dead）" },
+  { persistence: "ephemeral", name: "host_event_delivery", label: "事件投递", sort: "updated_at", desc: "按订阅集合展开的投递：pending/running/done/dead/skipped" },
+  { persistence: "ephemeral", name: "host_event_subscription_probe", label: "订阅查询快照", sort: "domain", desc: "各域最近一次订阅查询的结果、时间与错误" },
+  { persistence: "ephemeral", name: "host_automation_rule", label: "自动化规则", sort: "created_at", desc: "触发条件 + 已启用 action（或交给 AI 的提示词）" },
+  { persistence: "ephemeral", name: "host_automation_run", label: "自动化运行记录", sort: "started_at", desc: "每次触发的成败与错误，仅本机" },
+  { persistence: "ephemeral", name: "host_automation_meta", label: "自动化设置", sort: "key", desc: "可调用 action 白名单等本机配置" },
 ];
 
 const TABLE_NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
@@ -57,7 +60,9 @@ const HOST_DOMAIN = "wb-shell";
 
 /** 把声明的表归一成对象形式；字符串写法等价于只给名字。非法名字直接丢弃。 */
 export function normalizeTableDecl(raw: string | DomainTableDecl): CatalogTable | null {
-  const decl: DomainTableDecl = typeof raw === "string" ? { name: raw } : raw || ({} as DomainTableDecl);
+  // 字符串写法只给名字、没给 persistence，产物按「未声明」处理（见 infra/table-persistence）。
+  const decl: DomainTableDecl =
+    typeof raw === "string" ? ({ name: raw } as DomainTableDecl) : raw || ({} as DomainTableDecl);
   const name = String(decl.name ?? "").trim();
   if (!TABLE_NAME_RE.test(name)) return null;
   const columns: Array<string | DomainTableColumnDecl> = [];
@@ -67,7 +72,7 @@ export function normalizeTableDecl(raw: string | DomainTableDecl): CatalogTable 
     if (!TABLE_NAME_RE.test(colName)) continue;
     columns.push(typeof col === "string" ? colName : { ...item, name: colName });
   }
-  const out: CatalogTable = { name, domainId: HOST_DOMAIN, source: "declared" };
+  const out: CatalogTable = { name, persistence: readPersistence(decl.persistence), domainId: HOST_DOMAIN, source: "declared" };
   if (decl.label) out.label = String(decl.label);
   if (decl.desc) out.desc = String(decl.desc);
   if (decl.sort && TABLE_NAME_RE.test(String(decl.sort))) out.sort = String(decl.sort);
@@ -122,7 +127,8 @@ export function mergeDiscovered(groups: CatalogGroup[], domainId: string, title:
       if (!hit.label && raw?.label) hit.label = typeof raw.label === "string" ? raw.label : raw.label.zh || raw.label.en;
       continue;
     }
-    const entry: CatalogTable = { name, domainId, source: "discovered" };
+    // 只由插件 dataTables 暴露的表没有声明，数据性质同样是「未声明」。
+    const entry: CatalogTable = { name, persistence: "undeclared", domainId, source: "discovered" };
     if (raw?.label) entry.label = typeof raw.label === "string" ? raw.label : raw.label.zh || raw.label.en;
     if (raw?.desc) entry.desc = String(raw.desc);
     group.tables.push(entry);

@@ -818,6 +818,11 @@ var require_locale2 = __commonJS({
         sync_row_collapse: "\u6536\u8D77",
         sync_other_tables: "\u5176\u4F59 {n} \u5F20\u8868\u672C\u8F6E\u65E0\u53D8\u66F4",
         sync_quiet_meta: "\u5DF2\u6838\u5BF9\uFF0C\u65E0\u65B0\u589E\u3001\u65E0\u51B2\u7A81",
+        sync_excluded_tables: "\u4E0D\u53C2\u4E0E\u540C\u6B65\u7684\u8868 \xB7 {n}",
+        sync_excluded_meta: "\u4E34\u65F6\u8868\u4E0E\u672A\u58F0\u660E\u7684\u8868\uFF1A\u4E0D\u7531\u672C\u673A\u4E0A\u4F20\uFF0C\u4E5F\u4E0D\u4F1A\u88AB\u4E91\u7AEF\u8986\u76D6",
+        sync_excluded_kind_ephemeral: "\u4E34\u65F6",
+        sync_excluded_kind_undeclared: "\u672A\u58F0\u660E",
+        sync_excluded_hint: "\u8FD9\u5F20\u8868\u7684\u6570\u636E\u6027\u8D28\u662F\u300C{kind}\u300D\uFF0C\u53EA\u5728\u672C\u673A\u4FDD\u5B58\uFF1B\u8981\u53C2\u4E0E\u540C\u6B65\u9700\u5728\u63D2\u4EF6\u58F0\u660E\u91CC\u5199\u6210 persistent\u3002",
         // 逐表对账表：两列按「变更落在哪一侧」命名，颜色由样式按 ins/upd/del 区分。
         // 引擎的 local/remote 是统计口径侧：remote 是拉到本机的行，local 是要推进云端的行，
         // 所以「本机变更」取 remote、「云端变更」取 local，两侧的增删判定方向正好相反。
@@ -1365,6 +1370,11 @@ var require_locale2 = __commonJS({
         sync_row_collapse: "Hide",
         sync_other_tables: "{n} other table(s) unchanged this pass",
         sync_quiet_meta: "Checked; no new rows, no conflicts",
+        sync_excluded_tables: "Tables not synced \xB7 {n}",
+        sync_excluded_meta: "Ephemeral and undeclared tables: never uploaded, never overwritten from the cloud",
+        sync_excluded_kind_ephemeral: "Ephemeral",
+        sync_excluded_kind_undeclared: "Undeclared",
+        sync_excluded_hint: 'Persistence is "{kind}": this table stays on this device. Declare it persistent to include it in sync.',
         // 两列按变更落点命名；引擎的 remote 是拉到本机的行，local 是要推进云端的行。
         sync_col_table: "Table",
         sync_col_device: "Device changes",
@@ -3475,6 +3485,13 @@ var require_styles3 = __commonJS({
       ".wb-sync-quiet-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
       ".wb-sync-quiet-state{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
       ".wb-sync-quiet-item.fail .wb-sync-quiet-state{color:var(--wb-danger)}",
+      // 不参与同步的表：与「本轮无变更」同构，但整体降透明度并给出性质徽标，读起来是「看得见但不可选」。
+      ".wb-sync-excluded{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 10px;padding:2px 0}",
+      ".wb-sync-excluded-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 8px;border-radius:6px;font-size:12px;opacity:.72}",
+      ".wb-sync-excluded-item:hover{opacity:1;background:color-mix(in oklab,currentColor 5%,transparent)}",
+      ".wb-sync-excluded-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
+      ".wb-sync-excluded-badge{font-size:10px;line-height:1.6;padding:0 6px;border-radius:999px;border:1px solid var(--wb-border);color:var(--wb-muted);background:color-mix(in oklab,currentColor 6%,transparent);white-space:nowrap}",
+      ".wb-sync-excluded-item.is-undeclared .wb-sync-excluded-badge{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 34%,transparent)}",
       "@media (max-width:760px){.wb-sync-metrics{grid-template-columns:1fr}}",
       // 当前设备卡：标签-值网格，值可能很长（路径/地址），窄屏退化成单列。
       ".wb-device-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}",
@@ -5385,6 +5402,14 @@ var require_data_copy = __commonJS({
         yes: "\u662F",
         no: "\u5426",
         json: "JSON",
+        persistPersistent: "\u6301\u4E45",
+        persistEphemeral: "\u4E34\u65F6",
+        persistUndeclared: "\u672A\u58F0\u660E",
+        persistHint: "\u6570\u636E\u6027\u8D28\uFF1A{note}",
+        persistPersistentNote: "\u4F1A\u968F\u6570\u636E\u5907\u4EFD\u8FC1\u79FB\uFF0C\u4E5F\u5141\u8BB8\u53C2\u4E0E\u4E91\u540C\u6B65",
+        persistEphemeralNote: "\u53EA\u5B58\u5728\u672C\u673A\uFF0C\u4E0D\u8FDB\u5165\u6570\u636E\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
+        persistUndeclaredNote: "\u8868\u58F0\u660E\u91CC\u6CA1\u5199 persistence\uFF1A\u65E2\u4E0D\u8FDB\u5907\u4EFD\u4E5F\u4E0D\u8FDB\u4E91\u540C\u6B65\uFF0C\u9700\u5728\u63D2\u4EF6\u58F0\u660E\u91CC\u8865\u9F50",
+        persistUndeclaredTip: "\u8FD9\u5F20\u8868\u672A\u58F0\u660E\u6301\u4E45/\u4E34\u65F6\u6027\u8D28\uFF0C\u6682\u4E0D\u53C2\u4E0E\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
         queryTime: "{n} ms",
         sortAsc: "\u5347\u5E8F",
         sortDesc: "\u964D\u5E8F",
@@ -5464,6 +5489,14 @@ var require_data_copy = __commonJS({
         yes: "Yes",
         no: "No",
         json: "JSON",
+        persistPersistent: "Persistent",
+        persistEphemeral: "Ephemeral",
+        persistUndeclared: "Undeclared",
+        persistHint: "Persistence: {note}",
+        persistPersistentNote: "travels with backups and may sync to the cloud",
+        persistEphemeralNote: "local only: not in backups, not synced",
+        persistUndeclaredNote: "no persistence declared: neither backed up nor synced until the plugin declares it",
+        persistUndeclaredTip: "No persistence declared for this table; it is excluded from backups and sync",
         queryTime: "{n} ms",
         sortAsc: "ascending",
         sortDesc: "descending",
@@ -5554,6 +5587,12 @@ var require_data_style = __commonJS({
         "." + P + "-sideitems ." + P + "-stabname{font-size:12px;font-weight:560}",
         "." + P + "-sideempty{padding:10px;font-size:11.5px;color:var(--cfg-faint)}",
         "." + P + "-sidecount{margin-left:auto;font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--cfg-muted);background:color-mix(in oklab,currentColor 8%,transparent);border-radius:999px;padding:1px 7px;flex:none}",
+        // 数据性质徽标：持久/临时/未声明三态，颜色全部来自主题 token（--wb-ok / --wb-warn / 中性）。
+        "." + P + "-persist{margin-left:6px;flex:none;font-size:9.5px;line-height:1.6;padding:0 6px;border-radius:999px;border:1px solid transparent;white-space:nowrap;vertical-align:middle}",
+        "." + P + "-persist.is-persistent{background:color-mix(in oklab,var(--wb-ok,var(--dsw-alias-state-success-primary,currentColor)) 16%,transparent);color:var(--wb-ok,var(--dsw-alias-state-success-primary,inherit));border-color:color-mix(in oklab,var(--wb-ok,currentColor) 32%,transparent)}",
+        "." + P + "-persist.is-ephemeral{background:color-mix(in oklab,currentColor 8%,transparent);color:var(--cfg-muted);border-color:var(--cfg-line)}",
+        "." + P + "-persist.is-undeclared{background:color-mix(in oklab,var(--wb-warn,var(--dsw-alias-state-warning-primary,currentColor)) 16%,transparent);color:var(--wb-warn,var(--dsw-alias-state-warning-primary,inherit));border-color:color-mix(in oklab,var(--wb-warn,currentColor) 34%,transparent)}",
+        "." + P + "-persisttip{margin-top:3px;font-size:11px;line-height:1.5;color:var(--wb-warn,var(--dsw-alias-state-warning-primary,var(--cfg-muted)))}",
         "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0;border:1px solid var(--cfg-line);border-radius:var(--wb-radius-card);background:var(--cfg-surface);padding:14px 16px 12px;box-shadow:0 1px 2px color-mix(in oklab,currentColor 3%,transparent)}",
         "." + P + "-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}",
         "." + P + "-headmain{min-width:0;flex:1}",
@@ -6106,6 +6145,28 @@ var require_data_view = __commonJS({
             )
           );
         }
+        function persistenceOf(tb) {
+          var p = tb && tb.persistence;
+          return p === "persistent" || p === "ephemeral" ? p : "undeclared";
+        }
+        function persistenceText(p) {
+          if (p === "persistent") return t.persistPersistent;
+          if (p === "ephemeral") return t.persistEphemeral;
+          return t.persistUndeclared;
+        }
+        function persistenceNote(p) {
+          if (p === "persistent") return t.persistPersistentNote;
+          if (p === "ephemeral") return t.persistEphemeralNote;
+          return t.persistUndeclaredNote;
+        }
+        function persistenceBadge(tb) {
+          var p = persistenceOf(tb);
+          return h2("span", {
+            key: "persist",
+            className: P + "-persist is-" + p,
+            title: fmt(t.persistHint, { note: persistenceNote(p) })
+          }, persistenceText(p));
+        }
         function tableLabel(tb) {
           var label = tb && tb.label;
           if (!label) return "";
@@ -6414,7 +6475,7 @@ var require_data_view = __commonJS({
               type: "button",
               className: P + "-stab" + (tb.name === active ? " on" : ""),
               "aria-pressed": tb.name === active,
-              title: label && label !== tb.name ? label + " \xB7 " + tb.name : tb.name,
+              title: (label && label !== tb.name ? label + " \xB7 " + tb.name : tb.name) + " \xB7 " + persistenceText(persistenceOf(tb)),
               onClick: function() {
                 selectTable(tb.name);
               }
@@ -6423,6 +6484,7 @@ var require_data_view = __commonJS({
               "span",
               { className: P + "-stabname" },
               h2("span", { className: P + "-stablabel" }, label || tb.name),
+              persistenceBadge(tb),
               count ? h2("span", { className: P + "-sidecount" }, count) : null
             )
           );
@@ -6519,14 +6581,15 @@ var require_data_view = __commonJS({
                 h2(
                   "div",
                   { className: P + "-headmain" },
-                  h2("h2", null, icon("database"), tableLabel(current), h2("span", { className: P + "-code" }, active)),
+                  h2("h2", null, icon("database"), tableLabel(current), h2("span", { className: P + "-code" }, active), current ? persistenceBadge(current) : null),
                   h2(
                     "div",
                     { className: P + "-sub" },
                     current && data && data.total !== void 0 ? fmt(t.rowCount, { n: data.total }) : "",
                     current && current.deletedCount ? " \xB7 " + fmt(t.deletedCount, { n: current.deletedCount }) : "",
                     " \xB7 " + t.subtitle
-                  )
+                  ),
+                  current && persistenceOf(current) === "undeclared" ? h2("div", { className: P + "-persisttip" }, t.persistUndeclaredTip) : null
                 ),
                 h2("button", {
                   type: "button",
@@ -14778,6 +14841,7 @@ var require_sync_panel = __commonJS({
         var ss = props.syncStatus || null;
         var pg = ss && ss.progress ? ss.progress : null;
         var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
+        var excluded = ss && Array.isArray(ss.excluded) ? ss.excluded : [];
         var rows = mergeSyncRows(pg, conflicts);
         var openState = react2.useState({});
         var openRows = openState[0];
@@ -14908,6 +14972,24 @@ var require_sync_panel = __commonJS({
                 jsx2.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
                 jsx2.jsx("span", { className: "wb-sync-quiet-state", children: state })
               ] }, row.key);
+            }) })
+          }) : null,
+          // 临时表与未声明表：可见、置灰、不可勾选，并直接给出补齐办法。
+          excluded.length ? jsx2.jsx(Disclosure, {
+            className: "wb-sync-excluded-disc",
+            attrs: { "data-sync-excluded": "1" },
+            title: fill(t("sync_excluded_tables"), { n: excluded.length }),
+            meta: t("sync_excluded_meta"),
+            children: jsx2.jsx("div", { className: "wb-sync-excluded", children: excluded.map(function(item) {
+              var kind = item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
+              return jsx2.jsxs("div", {
+                className: "wb-sync-excluded-item" + (item.persistence === "undeclared" ? " is-undeclared" : ""),
+                title: fill(t("sync_excluded_hint"), { kind }),
+                children: [
+                  jsx2.jsx("span", { className: "wb-sync-excluded-name", children: item.name }),
+                  jsx2.jsx("span", { className: "wb-sync-excluded-badge", children: kind })
+                ]
+              }, (item.domainId || "") + "/" + item.name);
             }) })
           }) : null,
           !rows.length ? jsx2.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") }) : null

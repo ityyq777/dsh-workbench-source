@@ -3221,7 +3221,7 @@ function definition(host) {
   var tab = makeTab(host.react);
   return {
     id: ADDON_ID,
-    version: "0.4.0",
+    version: "0.4.1",
     icon: tab("megaphone"),
     views: [
       {

@@ -290,12 +290,14 @@ async function exerciseGroupedCatalog(domain, prefix) {
     },
   };
   const createDataView = loadCjs(dataViewFile, { react: rt.React }, globals);
+  // 数据性质三态都要有样本：临时（宿主平台表）、未声明（老插件只给表名）、持久（任务表）。
   const groups = [
-    { id: "wb-shell", title: "宿主平台表", tables: [      { name: "meta", label: { zh: "键值（meta）" }, count: 3 },
-      { name: "platform", label: { zh: "宿主表" }, count: 8 },
+    { id: "wb-shell", title: "宿主平台表", tables: [      { name: "meta", label: { zh: "键值（meta）" }, count: 3, persistence: "ephemeral" },
+      { name: "platform", label: { zh: "宿主表" }, count: 8, persistence: "ephemeral" },
+      { name: "sync_state", label: { zh: "同步位点" }, count: 1 },
     ] },
-    { id: "tasks", title: "任务域", tables: [{ name: "task", label: { zh: "任务表" }, count: 4 }] },
-    { id: "mail", title: "邮件域", tables: [{ name: "mail", label: { zh: "邮件" }, count: 2 }] },
+    { id: "tasks", title: "任务域", tables: [{ name: "task", label: { zh: "任务表" }, count: 4, persistence: "persistent" }] },
+    { id: "mail", title: "邮件域", tables: [{ name: "mail", label: { zh: "邮件" }, count: 2, persistence: "persistent" }] },
   ];
   const calls = [];
   const api = {
@@ -326,7 +328,7 @@ async function exerciseGroupedCatalog(domain, prefix) {
   assert.equal(toggles()[1].props["aria-expanded"], false, "其余组默认折叠");
   assert.equal(toggles()[2].props["aria-expanded"], false);
   assert.equal(cls("sideitems").length, 1, "默认只展开一个组的表项块");
-  assert(text(toggles()[0]).includes("宿主平台表") && text(toggles()[0]).includes("2"), "折叠/展开都显示组表数");
+  assert(text(toggles()[0]).includes("宿主平台表") && text(toggles()[0]).includes("3"), "折叠/展开都显示组表数");
   assert(text(toggles()[1]).includes("任务域") && text(toggles()[1]).includes("1"));
   assert(activeStab() && text(activeStab()).includes("键值（meta）"), "默认选中首组首表");
   // 每个表项固定一行：不再渲染真实表名副行，表名只留在 title 提示里。
@@ -367,8 +369,37 @@ async function exerciseGroupedCatalog(domain, prefix) {
   assert.equal(cls("sideitems").length, 1, "选中项所在组清空搜索后保持展开");
   assert(text(cls("sideitems")[0]).includes("邮件"), "展开的是选中项所在组");
   assert(activeStab() === cls("stab").filter(n => text(n).includes("邮件"))[0], "选中态落在被选中的表项上");
+  // ⑥ 数据性质徽标：左侧目录与表头各一个，三态各自成类；未声明表额外给补齐提示。
+  const badges = () => cls("persist").map(n => (n.props.className || "").split(" ").filter(c => c.startsWith("is-")).join(" "));
+  const tip = () => cls("persisttip");
+  const selectTable = async (needle) => {
+    search().props.onChange({ target: { value: needle } });
+    await settle();
+    // 搜索只自动展开「没被手动折叠过」的组；前面几步手动折叠过的组要先点开。
+    if (toggles().length && toggles()[0].props["aria-expanded"] !== true) {
+      toggles()[0].props.onClick();
+      await settle();
+    }
+    cls("stab")[0].props.onClick();
+    await settle();
+  };
+  await selectTable("meta");
+  assert.equal(badges().length, 2, "左侧目录与表头各一个徽标，实际 " + JSON.stringify(badges()));
+  assert(badges().every(b => b === "is-ephemeral"), "临时表应显示「临时」徽标：" + JSON.stringify(badges()));
+  assert.equal(tip().length, 0, "临时表不显示补齐提示");
+  await selectTable("任务表");
+  assert(badges().every(b => b === "is-persistent"), "持久表应显示「持久」徽标：" + JSON.stringify(badges()));
+  assert.equal(tip().length, 0, "持久表不显示补齐提示");
+  await selectTable("同步位点");
+  assert(badges().every(b => b === "is-undeclared"), "未声明表应显示「未声明」徽标：" + JSON.stringify(badges()));
+  assert.equal(tip().length, 1, "未声明表要给出补齐提示");
+  assert(text(tip()[0]).length > 0, "补齐提示不能是空串");
+  const badgeCss = styles.map(el => el.textContent).join("\n").split("\n").filter(l => l.includes(prefix + "-data-persist"));
+  assert(badgeCss.some(l => l.includes(".is-persistent")), "持久态样式独立成类");
+  assert(badgeCss.some(l => l.includes(".is-undeclared") && l.includes("--wb-warn")), "未声明态用 warn 主题色");
+  assert(badgeCss.every(l => !/#[0-9a-fA-F]{3,8}\b|rgba?\(/i.test(l)), "性质徽标只用主题 token，不写死色值");
   for (const hook of rt.hooks) if (hook && hook.cleanup) hook.cleanup();
-  console.log("DATA UI PASS", domain, "grouped directory/default-open/search/toggle/selection");
+  console.log("DATA UI PASS", domain, "grouped directory/default-open/search/toggle/selection/persistence-badge");
 }
 
 await exercise("tasks", "wbt", "task");

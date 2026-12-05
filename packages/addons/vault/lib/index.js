@@ -49,6 +49,8 @@ export function createDomain(host) {
     tables: [
       {
         name: "vault_header",
+        // 保险箱各表都随加密同步与备份迁移。
+        persistence: "persistent",
         label: "保险箱头",
         desc: "主口令指纹、盐值与包裹的密钥",
         sort: "id",
@@ -58,10 +60,11 @@ export function createDomain(host) {
           { name: "passphrase_fp", label: "主口令指纹" },
         ],
       },
-      "vault_device",
-      "vault_group",
+      { name: "vault_device", persistence: "persistent" },
+      { name: "vault_group", persistence: "persistent" },
       {
         name: "vault_secret",
+        persistence: "persistent",
         label: "凭据",
         desc: "名称、元信息与加密后的密文",
         sort: "created_at",
@@ -71,13 +74,13 @@ export function createDomain(host) {
           { name: "meta", label: "元信息" },
         ],
       },
-      "vault_set",
-      "vault_secret_kind",
-      "vault_group_set",
-      "vault_set_secret",
-      "vault_binding",
-      "vault_subject_type",
-      "vault_secret_usage",
+      { name: "vault_set", persistence: "persistent" },
+      { name: "vault_secret_kind", persistence: "persistent" },
+      { name: "vault_group_set", persistence: "persistent" },
+      { name: "vault_set_secret", persistence: "persistent" },
+      { name: "vault_binding", persistence: "persistent" },
+      { name: "vault_subject_type", persistence: "persistent" },
+      { name: "vault_secret_usage", persistence: "persistent" },
     ],
     // 事件授权清单：解锁成功后通知订阅方（邮件插件据此立刻同步一轮）。
     events: {

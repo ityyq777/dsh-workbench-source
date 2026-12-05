@@ -231,6 +231,8 @@ module.exports = function createSyncPanel(react, jsx) {
     var ss = props.syncStatus || null;
     var pg = ss && ss.progress ? ss.progress : null;
     var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
+    // 声明为临时/未声明的表：同步引擎根本不会碰它们，这里只把「为什么没同步」讲清楚。
+    var excluded = ss && Array.isArray(ss.excluded) ? ss.excluded : [];
     var rows = mergeSyncRows(pg, conflicts);
     var openState = react.useState({}); var openRows = openState[0]; var setOpenRows = openState[1];
     var failed = rows.filter(function (row) { return row.failed; });
@@ -371,6 +373,26 @@ module.exports = function createSyncPanel(react, jsx) {
                 jsx.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
                 jsx.jsx("span", { className: "wb-sync-quiet-state", children: state }),
               ] }, row.key);
+            }) }),
+          })
+        : null,
+      // 临时表与未声明表：可见、置灰、不可勾选，并直接给出补齐办法。
+      excluded.length
+        ? jsx.jsx(Disclosure, {
+            className: "wb-sync-excluded-disc",
+            attrs: { "data-sync-excluded": "1" },
+            title: fill(t("sync_excluded_tables"), { n: excluded.length }),
+            meta: t("sync_excluded_meta"),
+            children: jsx.jsx("div", { className: "wb-sync-excluded", children: excluded.map(function (item) {
+              var kind = item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
+              return jsx.jsxs("div", {
+                className: "wb-sync-excluded-item" + (item.persistence === "undeclared" ? " is-undeclared" : ""),
+                title: fill(t("sync_excluded_hint"), { kind: kind }),
+                children: [
+                  jsx.jsx("span", { className: "wb-sync-excluded-name", children: item.name }),
+                  jsx.jsx("span", { className: "wb-sync-excluded-badge", children: kind }),
+                ],
+              }, (item.domainId || "") + "/" + item.name);
             }) }),
           })
         : null,

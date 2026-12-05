@@ -1,4 +1,5 @@
 import { applyIncoming } from "./sync-incoming.js";
+import { declaredPersistence, persistentTableNames } from "../infra/table-persistence.js";
 import type { SyncDomain, SyncTableBinding, SyncTransport, SyncSummaryRow } from "./sync-types.js";
 export * from "./sync-types.js";
 export { listConflicts, pruneConflicts, resolveConflict } from "./sync-conflicts.js";
@@ -113,20 +114,37 @@ export class SyncEngine {
     }
   }
 
+  /**
+   * 同步清单 = 声明为 persistent 的表。临时表与「未声明」表一律不进清单，
+   * 这是唯一的闸门：即使域的 sync.tables 里写了它，也在这里被挡掉。
+   */
   private bindings(): Map<string, SyncTableBinding> {
     const out = new Map<string, SyncTableBinding>();
     for (const domain of this.domains) {
+      const persistent = persistentTableNames(domain.tables);
       const declared = domain.sync?.tables;
       if (declared && declared.length) {
         for (const table of declared) {
-          if (out.has(table.name)) continue;
+          if (out.has(table.name) || !persistent.has(table.name)) continue;
           out.set(table.name, { domainId: domain.id, table });
         }
         continue;
       }
-      for (const name of domain.tables ?? []) {
+      for (const name of persistent) {
         if (out.has(name)) continue;
         out.set(name, { domainId: domain.id, table: { name, mode: "row" } });
+      }
+    }
+    return out;
+  }
+
+  /** 声明了但不会参与同步的表（临时/未声明），同步页用它解释「为什么没同步」。 */
+  skippedTables(): Array<{ domainId: string; name: string; persistence: string }> {
+    const out: Array<{ domainId: string; name: string; persistence: string }> = [];
+    for (const domain of this.domains) {
+      for (const [name, persistence] of declaredPersistence(domain.tables)) {
+        if (persistence === "persistent") continue;
+        out.push({ domainId: domain.id, name, persistence });
       }
     }
     return out;

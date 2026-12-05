@@ -98,7 +98,11 @@ export function apply(ctx) {
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-tags" },
         category: "work",
-        tables: ["tag", "tag_mapping"],
+        // 标签与映射都随同步/备份走。
+        tables: [
+          { name: "tag", persistence: "persistent" },
+          { name: "tag_mapping", persistence: "persistent" },
+        ],
         sync: tagSync,
         // 配置项交给宿主配置中心：宿主负责表、方案、迁移与客户端配置视图。
         config: configDecl(),
