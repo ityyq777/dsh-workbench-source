@@ -700,3 +700,30 @@ test("凭据类型一值一标签：多类型拆成多颗 pill，斜线拼接只
   assert.equal(K.kindsText(["password", "account"]), "密码 / 账号");
   assert.equal(K.kindsText([]), "其它", "没有类型时兜底为「其它」");
 });
+
+test("凭据类型一类一色：每种类型带自己的 k-<类型> 类，颜色全部由主题 token 混出", () => {
+  const K = require("../client/ui/kinds.cjs");
+
+  // 每条 pill 都带类型 id，样式按 id 分色；未知类型也能退到「其它」的类名。
+  assert.deepEqual(K.kindEntries(["password", "account"]), [
+    { id: "password", label: "密码" },
+    { id: "account", label: "账号" },
+  ]);
+  assert.deepEqual(K.kindEntries([]), [{ id: "other", label: "其它" }]);
+  assert.deepEqual(K.kindEntries(["id_card"]), [{ id: "id_card", label: "身份证号" }]);
+  const html = renderToStaticMarkup(K.kindPills(h, K.CREATABLE_KINDS));
+  for (const kind of K.CREATABLE_KINDS) {
+    assert.match(html, new RegExp('class="wbv-pill k-' + kind + '"'), "缺 " + kind + " 的专属色类");
+  }
+  const classes = new Set((html.match(/class="wbv-pill k-([a-z_]+)"/g) || []));
+  assert.equal(classes.size, K.CREATABLE_KINDS.length, "八种类型的类名必须互不相同");
+
+  // 样式侧：八种类型各一个色相变量，且只用主题 token（不许出现写死色值）。
+  const styles = fs.readFileSync(new URL("../client/ui/styles.cjs", import.meta.url), "utf8");
+  for (const kind of K.CREATABLE_KINDS) {
+    assert.match(styles, new RegExp("\\.wbv-pill\\.k-" + kind + "\\{--wb-kind:"), "缺少 k-" + kind + " 的色相定义");
+  }
+  const kindBlock = styles.slice(styles.indexOf(".wbv-pill.k-password"), styles.indexOf(".wbv-pill.bad") + 4000);
+  assert.doesNotMatch(kindBlock, /#[0-9a-fA-F]{3,6}\b/, "类型胶囊颜色不得写死十六进制色值");
+  assert.match(styles, /\.wbv-pill\[class\*=' k-'\]\{background:color-mix\(in srgb,var\(--wb-kind/);
+});

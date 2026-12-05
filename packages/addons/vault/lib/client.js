@@ -1793,6 +1793,17 @@ var require_styles = __commonJS({
       ".wbv-pill.ok{background:color-mix(in srgb,var(--wb-ok) 16%,transparent);color:var(--wb-ok)}",
       ".wbv-pill.warn{background:color-mix(in srgb,var(--wb-warn) 18%,transparent);color:var(--wb-warn)}",
       ".wbv-pill.bad{background:color-mix(in srgb,var(--wb-danger) 16%,transparent);color:var(--wb-danger)}",
+      /* 凭据类型一色一类：八种类型各取一个色相，全部由主题 token 混出（不写死颜色）。
+         文字色与 currentColor 混合，浅色/深色主题下都能保持对比度。 */
+      ".wbv-pill.k-password{--wb-kind:var(--wb-accent)}",
+      ".wbv-pill.k-account{--wb-kind:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-ok))}",
+      ".wbv-pill.k-token{--wb-kind:var(--wb-ok)}",
+      ".wbv-pill.k-app_password{--wb-kind:color-mix(in srgb,var(--wb-ok) 55%,var(--wb-warn))}",
+      ".wbv-pill.k-phone{--wb-kind:var(--wb-warn)}",
+      ".wbv-pill.k-api_key{--wb-kind:color-mix(in srgb,var(--wb-warn) 52%,var(--wb-danger))}",
+      ".wbv-pill.k-id_card{--wb-kind:var(--wb-danger)}",
+      ".wbv-pill.k-other{--wb-kind:var(--wb-muted)}",
+      ".wbv-pill[class*=' k-']{background:color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 16%,transparent);color:color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 74%,currentColor);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 26%,transparent)}",
       /* ---------- 明文与代码块 ---------- */
       ".wbv-secret{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;padding:10px 12px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface)}",
       ".wbv-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;padding:10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);max-height:320px;overflow:auto}",
@@ -3292,19 +3303,24 @@ var require_kinds = __commonJS({
       if (row && row.kind) return [row.kind];
       return [];
     }
-    function kindLabels(list) {
+    function kindEntries(list) {
       var arr = Array.isArray(list) ? list : list ? [list] : [];
-      if (!arr.length) return [KIND_LABEL.other];
+      if (!arr.length) return [{ id: "other", label: KIND_LABEL.other }];
       return arr.map(function(kind) {
-        return KIND_LABEL[kind] || kind;
+        return { id: String(kind), label: KIND_LABEL[kind] || String(kind) };
+      });
+    }
+    function kindLabels(list) {
+      return kindEntries(list).map(function(entry) {
+        return entry.label;
       });
     }
     function kindsText(list) {
       return kindLabels(list).join(" / ");
     }
     function kindPills(hh, kinds) {
-      return hh("div", { className: "wbv-chips" }, kindLabels(kinds).map(function(label) {
-        return hh("span", { key: label, className: "wbv-pill" }, label);
+      return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function(entry) {
+        return hh("span", { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label }, entry.label);
       }));
     }
     function matchesKinds(row, picked) {
@@ -3344,6 +3360,7 @@ var require_kinds = __commonJS({
       KIND_LABEL,
       CREATABLE_KINDS,
       kindsOf,
+      kindEntries,
       kindLabels,
       kindsText,
       kindPills,
@@ -5408,7 +5425,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.30",
+    version: "0.7.31",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

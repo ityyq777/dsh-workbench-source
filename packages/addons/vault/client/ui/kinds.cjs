@@ -23,13 +23,20 @@ function kindsOf(row) {
 }
 
 /**
- * 类型 → 标签数组，是「一值一标签」的唯一口径：每种类型一个标签，不再用斜线拼进同一个胶囊。
+ * 类型 → { id, label } 数组，是一值一标签与「一类一色」的唯一口径。
  * 没有类型时给「其它」，保证单元格不会空白。
  */
-function kindLabels(list) {
+function kindEntries(list) {
   var arr = Array.isArray(list) ? list : (list ? [list] : []);
-  if (!arr.length) return [KIND_LABEL.other];
-  return arr.map(function (kind) { return KIND_LABEL[kind] || kind; });
+  if (!arr.length) return [{ id: "other", label: KIND_LABEL.other }];
+  return arr.map(function (kind) {
+    return { id: String(kind), label: KIND_LABEL[kind] || String(kind) };
+  });
+}
+
+/** 类型 → 标签数组；颜色与 id 走 kindEntries。 */
+function kindLabels(list) {
+  return kindEntries(list).map(function (entry) { return entry.label; });
 }
 
 /** 拼接文本只用于 title / aria-label / 纯文本摘要，不得再拿去渲染胶囊。 */
@@ -40,10 +47,11 @@ function kindsText(list) {
 /**
  * 一值一标签渲染：每种类型一颗 pill，外层复用「所属集合」那套 .wbv-chips 容器
  * （flex + wrap，窄屏不会把标签截断）。凭据库列表与集合详情共用这一处，别再各写 map。
+ * 颜色由 k-<类型> 类决定（styles.cjs 里用主题 token 混出八种色相），类型越多越容易区分。
  */
 function kindPills(hh, kinds) {
-  return hh("div", { className: "wbv-chips" }, kindLabels(kinds).map(function (label) {
-    return hh("span", { key: label, className: "wbv-pill" }, label);
+  return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function (entry) {
+    return hh("span", { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label }, entry.label);
   }));
 }
 
@@ -85,6 +93,7 @@ module.exports = {
   KIND_LABEL: KIND_LABEL,
   CREATABLE_KINDS: CREATABLE_KINDS,
   kindsOf: kindsOf,
+  kindEntries: kindEntries,
   kindLabels: kindLabels,
   kindsText: kindsText,
   kindPills: kindPills,

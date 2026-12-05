@@ -19,6 +19,9 @@
  * 0.7.30：集合颜色下线（schema_version 8）——集合弹窗只留名称与描述，vault_set.color 在启动时
  *        先留整库快照再删列，写入与入参一并去掉 color；分组颜色（vault_group.color）不动。
  *        顺带把凭据库的类型筛选改成多选（共享 search-picker + 全选，客户端过滤即时生效）。
+ * 0.7.31：凭据类型一类一色——每颗类型胶囊带 k-<类型> 类，八种类型的色相全部由主题 token
+ *        （accent / ok / warn / danger / muted）按比例混出，文字色与 currentColor 混合，
+ *        浅色与深色主题下都能分辨；一值一标签的结构与拼接 title 不变。
  */
 import { ensureSchema, bindClock } from "./db/db.js";
 import { createRequire } from "node:module";
