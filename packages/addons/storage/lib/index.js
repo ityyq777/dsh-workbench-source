@@ -1,6 +1,6 @@
 /**
  * 储物业务插件：记录物品、库存文本、存放位置、图片 URL 与可选标签。
- * 当前版本：1.7.5（以 package.json 为准）。
+ * 当前版本：1.7.6（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";

@@ -1,7 +1,16 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.32.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.33.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.33.0 — 2026-12-06
+
+- 新增迁移守卫 `infra/migration/guard.ts`：单域 `ensureSchema` 用 `BEGIN IMMEDIATE` 包住（已在事务内则 `SAVEPOINT`），失败整域回滚、结果写宿主 meta。
+- 破坏性结构语句（`DROP COLUMN` / `RENAME TO` / `DROP TABLE`）在本次迁移首次出现前留整库快照 `workbench.db.bak-<时间戳>-pre-<域>-<阶段>.db`，按域保留最近 3 份（`WB_MIGRATION_BACKUP_KEEP`）。
+- 迁移失败的域不再静默：插件页与详情页显示「迁移失败：原因」，提供「重试」（`host.addons.retryMigration`）与「导出本域库」（`GET /workbench/api/backup/domain-db?domain=`）。
+- 客户端新增显式 action→domain 路由表（`client/action-routes.cjs`）：读 `/workbench/api/schema` 的 action 归属，替代「按 action 前缀猜域」；快照 60s 缓存、失败回退前缀并告警、`domains-changed` 时重置。
+- 客户端 api 增加 `domainId` / `isConnected()` / `onConnection()`，`fetch` 支持 `signal`。
+- `SHELL_VERSION` 升到 0.33.0。
 
 ## 0.32.0 — 2026-12-06
 

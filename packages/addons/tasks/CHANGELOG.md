@@ -1,7 +1,14 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.13.7（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.13.8（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.13.8 — 2026-12-06
+
+- 备份导入按本机表结构对齐列：本机缺的列丢弃并计数、本机有而备份缺的列取默认值、类型不兼容的行整行拒绝，成功回执恒定带 `skippedColumns` / `filledColumns` / `rejectedRows`。
+- 备份版本校验改用共享 `assertBackupVersion`，版本过高直接零写入。
+- `tx()` 支持嵌套：已在事务内改用 `SAVEPOINT`，配合宿主迁移守卫的外层事务。
+- 任务列表页迁移到共享查询层 `useQuery`（并发去重、卸载 abort、`tasks-changed` 事件驱动失效），树/标签仍走原手写请求。
 
 ## 5.13.7 — 2026-12-06
 

@@ -1067,6 +1067,14 @@ var require_locale2 = __commonJS({
         addon_error: "\u52A0\u8F7D\u5F02\u5E38",
         source_cloud: "\u4E91\u7AEF",
         source_local: "\u672C\u5730\u76EE\u5F55",
+        migration_failed: "\u8FC1\u79FB\u5931\u8D25",
+        migration_retrying: "\u91CD\u8BD5\u4E2D\u2026",
+        migration_retry_ok: "\u91CD\u8BD5\u6210\u529F\uFF0C\u63D2\u4EF6\u5DF2\u6062\u590D",
+        migration_retry_failed: "\u91CD\u8BD5\u4ECD\u7136\u5931\u8D25",
+        migration_export: "\u5BFC\u51FA\u672C\u57DF\u5E93",
+        migration_exporting: "\u5BFC\u51FA\u4E2D\u2026",
+        migration_export_failed: "\u5BFC\u51FA\u5931\u8D25",
+        migration_backup: "\u8FC1\u79FB\u524D\u5FEB\u7167",
         version: "\u7248\u672C",
         latest: "\u6700\u65B0",
         shell_version: "\u58F3\u7248\u672C",
@@ -1637,6 +1645,14 @@ var require_locale2 = __commonJS({
         addon_error: "load error",
         source_cloud: "cloud",
         source_local: "local dir",
+        migration_failed: "migration failed",
+        migration_retrying: "Retrying\u2026",
+        migration_retry_ok: "Retried successfully; the addon is back",
+        migration_retry_failed: "Retry failed again",
+        migration_export: "Export domain DB",
+        migration_exporting: "Exporting\u2026",
+        migration_export_failed: "Export failed",
+        migration_backup: "Pre-migration snapshot",
         version: "version",
         latest: "latest",
         shell_version: "shell",
@@ -7726,7 +7742,7 @@ var require_host_config_domains = __commonJS({
     var createCommon = require_client_common();
     var schemes = require_config_scheme_bar();
     var ConfigForm = require_config_form();
-    var common = createCommon("wbh");
+    var common2 = createCommon("wbh");
     var Disc = require_disclosure().createDisclosure(React).Disclosure;
     var HOST_KEY = "wb-shell";
     var COPY = {
@@ -7920,7 +7936,7 @@ var require_host_config_domains = __commonJS({
         }).catch(function(error) {
           setData(function(prev) {
             var next = Object.assign({}, prev);
-            next[domain] = { domain, error: common.errText(error) };
+            next[domain] = { domain, error: common2.errText(error) };
             return next;
           });
         });
@@ -7940,7 +7956,7 @@ var require_host_config_domains = __commonJS({
           });
         }).catch(function(error) {
           if (active) setList([]);
-          setToast(common.errText(error));
+          setToast(common2.errText(error));
         });
         return function() {
           active = false;
@@ -7962,7 +7978,7 @@ var require_host_config_domains = __commonJS({
           if (done) done(snapshot);
           setToast(t.saved);
         }).catch(function(error) {
-          setToast(common.errText(error));
+          setToast(common2.errText(error));
         }).finally(function() {
           setBusy(false);
         });
@@ -14425,6 +14441,117 @@ var require_session_role = __commonJS({
   }
 });
 
+// packages/shell/client/action-routes.cjs
+var require_action_routes = __commonJS({
+  "packages/shell/client/action-routes.cjs"(exports2, module2) {
+    "use strict";
+    var HOST_DOMAIN = "wb-shell";
+    var ADDON_PREFIX = "wb-addon-";
+    var SCHEMA_PATH = "/workbench/api/schema";
+    var SCHEMA_TTL = 6e4;
+    var SCHEMA_TIMEOUT = 3e3;
+    var FAILURE_COOLDOWN = 5e3;
+    var WARN_LIMIT = 200;
+    module2.exports = function createActionRoutes(options) {
+      var opts = options || {};
+      var fetchImpl = opts.fetch;
+      var registry2 = opts.registry;
+      var warn = typeof opts.warn === "function" ? opts.warn : function() {
+      };
+      var now = typeof opts.now === "function" ? opts.now : function() {
+        return Date.now();
+      };
+      var table = null;
+      var tableAt = 0;
+      var loading = null;
+      var failedAt = 0;
+      var warned = /* @__PURE__ */ new Set();
+      function warnOnce(message, detail) {
+        if (warned.has(message)) return;
+        if (warned.size >= WARN_LIMIT) warned.clear();
+        warned.add(message);
+        warn(message, detail);
+      }
+      function legacyTarget(currentId, name) {
+        if (name.indexOf("wb.") === 0) return HOST_DOMAIN;
+        var dot = name.indexOf(".");
+        if (dot > 0) {
+          var hinted = ADDON_PREFIX + name.slice(0, dot);
+          if (hinted !== currentId && registry2 && typeof registry2.has === "function" && registry2.has(hinted)) return hinted;
+        }
+        return currentId;
+      }
+      function loadTable() {
+        if (table && now() - tableAt < SCHEMA_TTL) return Promise.resolve(table);
+        if (loading) return loading;
+        if (failedAt && now() - failedAt < FAILURE_COOLDOWN) return Promise.resolve(null);
+        var timer = null;
+        var request = Promise.resolve().then(function() {
+          return fetchImpl(SCHEMA_PATH);
+        }).then(function(res) {
+          if (!res || typeof res.json !== "function") throw new Error("schema \u54CD\u5E94\u7F3A\u5C11 json()");
+          return res.json();
+        }).then(function(snapshot) {
+          var next = /* @__PURE__ */ new Map();
+          var actions = snapshot && Array.isArray(snapshot.actions) ? snapshot.actions : [];
+          actions.forEach(function(entry) {
+            if (!entry || !entry.name || !entry.domain) return;
+            next.set(String(entry.name), String(entry.domain));
+          });
+          table = next;
+          tableAt = now();
+          failedAt = 0;
+          return next;
+        }).catch(function(error) {
+          failedAt = now();
+          warn("[dsh-workbench] action\u2192domain \u6620\u5C04\u8BFB\u53D6\u5931\u8D25\uFF0C\u56DE\u9000\u65E7\u524D\u7F00\u8DEF\u7531", error);
+          return null;
+        });
+        var timeout = new Promise(function(resolve) {
+          timer = setTimeout(function() {
+            resolve(null);
+          }, SCHEMA_TIMEOUT);
+        });
+        loading = Promise.race([request, timeout]).then(function(result) {
+          if (timer) clearTimeout(timer);
+          loading = null;
+          if (result) return result;
+          if (table) return table;
+          warnOnce("[dsh-workbench] action\u2192domain \u6620\u5C04\u8BFB\u53D6\u8D85\u65F6\uFF0C\u672C\u6B21\u56DE\u9000\u65E7\u524D\u7F00\u8DEF\u7531");
+          return null;
+        });
+        return loading;
+      }
+      function targetFor(currentId, action) {
+        var name = String(action || "");
+        if (name.indexOf("wb.") === 0) return Promise.resolve(HOST_DOMAIN);
+        return loadTable().then(function(map) {
+          if (map && map.has(name)) return map.get(name);
+          warnOnce("[dsh-workbench] action \u672A\u5728\u5BBF\u4E3B\u6CE8\u518C\u8868\u4E2D\u627E\u5230\u5F52\u5C5E\u57DF\uFF0C\u56DE\u9000\u65E7\u524D\u7F00\u8DEF\u7531\uFF1A" + name);
+          return legacyTarget(currentId, name);
+        });
+      }
+      function reset() {
+        table = null;
+        tableAt = 0;
+        loading = null;
+        failedAt = 0;
+      }
+      return {
+        targetFor,
+        reset,
+        legacyTarget,
+        // 测试与诊断用：不暴露给业务代码。
+        _debug: function() {
+          return table ? Array.from(table.entries()) : null;
+        }
+      };
+    };
+    module2.exports.ADDON_PREFIX = ADDON_PREFIX;
+    module2.exports.HOST_DOMAIN = HOST_DOMAIN;
+  }
+});
+
 // packages/shell/client/slot-outlet.cjs
 var require_slot_outlet = __commonJS({
   "packages/shell/client/slot-outlet.cjs"(exports2, module2) {
@@ -15989,8 +16116,8 @@ var require_catalog_editor = __commonJS({
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
-    var common = require_client_common()("wbr");
-    var Field = common.Field;
+    var common2 = require_client_common()("wbr");
+    var Field = common2.Field;
     var Icon2 = require_icons2().Icon;
     var Button = require_button()({ prefix: "wbr", Icon: Icon2 });
     var Body = require_markdown().createBody(React);
@@ -16215,11 +16342,11 @@ var require_catalog = __commonJS({
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
-    var common = require_client_common()("wbr");
-    var Notice = common.Notice;
-    var Empty = common.Empty;
-    var Pill = common.Pill;
-    var unwrap = common.unwrap;
+    var common2 = require_client_common()("wbr");
+    var Notice = common2.Notice;
+    var Empty = common2.Empty;
+    var Pill = common2.Pill;
+    var unwrap = common2.unwrap;
     var bodyCopy = require_body_copy();
     var BodyMode = require_body_toggle()(React);
     var createBody = require_markdown().createBody;
@@ -16516,22 +16643,44 @@ var require_catalog = __commonJS({
 var require_addons_page = __commonJS({
   "packages/shell/client/addons-page.cjs"(exports2, module2) {
     "use strict";
-    var common = require_client_common()("wb");
+    var common2 = require_client_common()("wb");
     module2.exports = function addonsPage(deps) {
       var jsx2 = deps.jsx;
       var React = deps.React;
       var api = deps.api;
       var t = deps.t;
-      var Btn = common.Btn;
-      var Notice = common.Notice;
-      var call = common.call;
-      var errText = common.errText;
+      var Btn = common2.Btn;
+      var Notice = common2.Notice;
+      var call = common2.call;
+      var errText = common2.errText;
       function copyText(text) {
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
         } catch (e) {
         }
         return Promise.reject(new Error("clipboard unavailable"));
+      }
+      function downloadDomainDb(id) {
+        return fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(id)).then(function(r) {
+          if (!r.ok) return r.json().then(function(j) {
+            throw new Error(j && j.error || "HTTP " + r.status);
+          });
+          var name = id + ".db";
+          var hit = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "");
+          if (hit) name = hit[1];
+          return r.blob().then(function(blob) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function() {
+              URL.revokeObjectURL(url);
+            }, 1e3);
+          });
+        });
       }
       function SourceCell(props) {
         var row = props.row;
@@ -16612,6 +16761,31 @@ var require_addons_page = __commonJS({
             }
           }).catch(function(e) {
             setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+          });
+        }
+        function retryMigrationOne(row) {
+          setRow(row.id, { busy: "migrating", text: "", tone: "" });
+          call(api, "host.addons.retryMigration", { id: row.id }).then(function(data) {
+            if (data && data.ok) {
+              setNotice({ kind: "ok", text: row.title + "\uFF1A" + t("migration_retry_ok") });
+              load();
+            } else {
+              var text = data && data.error || t("migration_retry_failed");
+              setRow(row.id, { busy: "", text, tone: "error" });
+              setNotice({ kind: "error", text: row.title + "\uFF1A" + text });
+            }
+          }).catch(function(e) {
+            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+            setNotice({ kind: "error", text: row.title + "\uFF1A" + errText(e) });
+          });
+        }
+        function exportDomainOne(row) {
+          setRow(row.id, { busy: "exporting" });
+          downloadDomainDb(row.id).then(function() {
+            setRow(row.id, { busy: "" });
+          }).catch(function(e) {
+            setRow(row.id, { busy: "" });
+            setNotice({ kind: "error", text: t("migration_export_failed") + "\uFF1A" + errText(e) });
           });
         }
         function installOne(row, version) {
@@ -16714,8 +16888,30 @@ var require_addons_page = __commonJS({
               ] }) }),
               jsx2.jsx("tbody", { children: list.map(function(row) {
                 var live = rows[row.id] || {};
-                var busy = live.busy === "checking" || live.busy === "installing";
+                var busy = live.busy === "checking" || live.busy === "installing" || live.busy === "migrating" || live.busy === "exporting";
                 var actions = [];
+                if (row.error || row.migration && row.migration.ok === false) {
+                  actions.push(jsx2.jsx(Btn, {
+                    h: jsx2.jsx,
+                    key: "migrate-retry",
+                    kind: "primary",
+                    disabled: busy,
+                    children: live.busy === "migrating" ? t("migration_retrying") : t("plugins_retry"),
+                    onClick: function() {
+                      retryMigrationOne(row);
+                    }
+                  }));
+                  actions.push(jsx2.jsx(Btn, {
+                    h: jsx2.jsx,
+                    key: "migrate-export",
+                    kind: "ghost",
+                    disabled: busy,
+                    children: live.busy === "exporting" ? t("migration_exporting") : t("migration_export"),
+                    onClick: function() {
+                      exportDomainOne(row);
+                    }
+                  }));
+                }
                 if (row.update && supported) {
                   actions.push(jsx2.jsx(Btn, {
                     h: jsx2.jsx,
@@ -16772,8 +16968,10 @@ var require_addons_page = __commonJS({
                     }
                   }));
                 }
-                var statusText = live.text || (row.local ? t("plugins_local") : "");
-                var tone = live.tone || (row.local ? "muted" : "");
+                var failed = Boolean(row.error) || Boolean(row.migration && row.migration.ok === false);
+                var failText = row.error || row.migration && row.migration.error || "";
+                var statusText = live.text || (failed ? t("migration_failed") + "\uFF1A" + failText : row.local ? t("plugins_local") : "");
+                var tone = live.tone || (failed ? "error" : row.local ? "muted" : "");
                 return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
                   jsx2.jsxs("td", { children: [
                     jsx2.jsx("div", { className: "wb-addons-name", children: row.title }),
@@ -16781,7 +16979,7 @@ var require_addons_page = __commonJS({
                   ] }),
                   jsx2.jsx("td", { children: jsx2.jsx(VersionCell, { row }) }),
                   jsx2.jsx("td", { children: jsx2.jsx(SourceCell, { row }) }),
-                  jsx2.jsx("td", { children: statusText ? jsx2.jsx("span", { className: "wb-addons-status" + (tone ? " " + tone : ""), title: live.detail || "", "data-addon-status": row.id, children: statusText }) : jsx2.jsx("span", { className: "wb-addons-dim", "data-addon-status": row.id, children: "\u2014" }) }),
+                  jsx2.jsx("td", { children: statusText ? jsx2.jsx("span", { className: "wb-addons-status" + (tone ? " " + tone : ""), title: live.detail || failText || "", "data-addon-status": row.id, children: statusText }) : jsx2.jsx("span", { className: "wb-addons-dim", "data-addon-status": row.id, children: "\u2014" }) }),
                   jsx2.jsx("td", { className: "wb-addons-col-actions", children: jsx2.jsx("div", { className: "wb-actions", children: actions }) })
                 ] }, row.id);
               }) })
@@ -16824,6 +17022,7 @@ var createPanellistIcon = require_panellist_icon();
 var addonNav = require_addon_nav()();
 var SystemPages = require_system_pages();
 var HostPages = require_host_pages();
+var common = require_client_common()("wb");
 var DataPages = require_data_pages();
 var HomeCards = require_home_cards();
 var QueuePage = require_event_queue_page();
@@ -16842,6 +17041,15 @@ var cloudStatusListeners = /* @__PURE__ */ new Set();
 var sessionRole = require_session_role();
 var stream = null;
 var lastAddonError = null;
+var actionRoutes = require_action_routes()({
+  fetch: function(path) {
+    return fetch(path);
+  },
+  registry,
+  warn: function(message, detail) {
+    console.warn(message, detail || "");
+  }
+});
 function notifyStore() {
   storeVersion += 1;
   storeListeners.forEach(function(fn) {
@@ -16883,21 +17091,29 @@ function apiFor(id) {
   var cached = apiCache.get(id);
   if (cached) return cached;
   var api = {
-    call: function(action, args) {
-      var targetId = id;
+    // 当前实例所属域：共享查询层用它做缓存键的默认 domain。
+    domainId: id,
+    /**
+     * 调用 action。目标域由宿主注册表快照（/workbench/api/schema）里的
+     * action→domain 映射决定，不再按 action 名前缀猜；映射缺失时
+     * action-routes.cjs 会回退旧前缀规则并告警一次。
+     * 第三个参数 {signal} 供共享查询层在卸载时 abort 在途请求。
+     */
+    call: function(action, args, opts) {
       var name = String(action || "");
-      var dot = name.indexOf(".");
-      if (name.indexOf("wb.") === 0) targetId = "wb-shell";
-      else if (dot > 0) {
-        var hinted = "wb-addon-" + name.slice(0, dot);
-        if (hinted !== id && registry.has(hinted)) targetId = hinted;
-      }
-      return fetch("/workbench/api/domains/" + encodeURIComponent(targetId) + "/actions/" + encodeURIComponent(action), {
+      var init = {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(args || {})
-      }).then(function(r) {
-        return r.json();
+      };
+      if (opts && opts.signal) init.signal = opts.signal;
+      return actionRoutes.targetFor(id, name).then(function(targetId) {
+        return fetch("/workbench/api/domains/" + encodeURIComponent(targetId) + "/actions/" + encodeURIComponent(action), init).then(function(r) {
+          return r.json();
+        }).catch(function(e) {
+          var message = String(e && e.message || e);
+          return { ok: false, error: "\u8BF7\u6C42\u57DF " + targetId + " \u5931\u8D25\uFF1A" + message };
+        });
       }).catch(function(e) {
         return { ok: false, error: String(e && e.message || e) };
       });
@@ -16916,6 +17132,16 @@ function apiFor(id) {
       listeners.add(fn);
       return function() {
         listeners.delete(fn);
+      };
+    },
+    // 连接状态：共享查询层在「断→通」时补一轮兜底全量。
+    isConnected: function() {
+      return Boolean(streamState.connected);
+    },
+    onConnection: function(fn) {
+      streamState.listeners.add(fn);
+      return function() {
+        streamState.listeners.delete(fn);
       };
     }
   };
@@ -16968,6 +17194,67 @@ function refreshAddons() {
     return null;
   });
 }
+function AddonErrorPanel(props) {
+  var api = props.api, addon = props.addon, t = props.t;
+  var state = react.useState({ busy: "", error: "", ok: "" });
+  var view = state[0], setView = state[1];
+  function retry() {
+    setView({ busy: "retry", error: "", ok: "" });
+    HostPages.hostApi(api).call("host.addons.retryMigration", { id: addon.id }).then(function(reply) {
+      var body = reply && reply.result !== void 0 ? reply.result : reply;
+      if (body && body.ok) {
+        setView({ busy: "", error: "", ok: t("migration_retry_ok") });
+        refreshAddons();
+      } else {
+        setView({ busy: "", error: body && body.error || t("plugins_failed"), ok: "" });
+      }
+    }).catch(function(e) {
+      setView({ busy: "", error: common.errText(e), ok: "" });
+    });
+  }
+  function exportDb() {
+    setView({ busy: "export", error: "", ok: "" });
+    fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(addon.id)).then(function(r) {
+      if (!r.ok) {
+        return r.json().then(function(j) {
+          throw new Error(j && j.error || "HTTP " + r.status);
+        });
+      }
+      var name = addon.id + ".db";
+      var cd = r.headers.get("content-disposition") || "";
+      var hit = /filename="([^"]+)"/.exec(cd);
+      if (hit) name = hit[1];
+      return r.blob().then(function(blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function() {
+          URL.revokeObjectURL(url);
+        }, 1e3);
+      });
+    }).then(function() {
+      setView({ busy: "", error: "", ok: "" });
+    }).catch(function(e) {
+      setView({ busy: "", error: t("migration_export_failed") + "\uFF1A" + common.errText(e), ok: "" });
+    });
+  }
+  var mig = addon.migration || null;
+  return jsx.jsxs("div", { className: "wb-card", children: [
+    jsx.jsx("div", { className: "wb-err", role: "alert", children: t("addon_error") + ": " + (addon.error || mig && mig.error || "") }),
+    mig && !mig.ok ? jsx.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: t("migration_failed") + "\uFF1A" + (mig.error || "\u2014") + (mig.at ? "\uFF08" + new Date(mig.at).toLocaleString() + "\uFF09" : "") }) : null,
+    mig && mig.backup ? jsx.jsx("div", { className: "wb-msg", children: t("migration_backup") + "\uFF1A" + mig.backup }) : null,
+    jsx.jsxs("div", { className: "wb-actions", style: { marginTop: 12 }, children: [
+      jsx.jsx(common.Btn, { h: jsx.jsx, kind: "primary", disabled: !!view.busy, onClick: retry, children: view.busy === "retry" ? t("migration_retrying") : t("plugins_retry") }),
+      jsx.jsx(common.Btn, { h: jsx.jsx, kind: "ghost", disabled: !!view.busy, onClick: exportDb, children: view.busy === "export" ? t("migration_exporting") : t("migration_export") })
+    ] }),
+    view.error ? jsx.jsx("div", { className: "wb-err", role: "alert", style: { marginTop: 8 }, children: view.error }) : null,
+    view.ok ? jsx.jsx("div", { className: "wb-notice ok", children: view.ok }) : null
+  ] });
+}
 var streamState = { connected: false, listeners: /* @__PURE__ */ new Set() };
 function setStreamConnected(ok) {
   if (streamState.connected === ok) return;
@@ -16994,6 +17281,7 @@ function ensureStream() {
     setStreamConnected(false);
   });
   stream.addEventListener("domains-changed", function(e) {
+    actionRoutes.reset();
     try {
       setAddons(JSON.parse(e.data));
     } catch (err) {
@@ -17548,7 +17836,7 @@ function WorkbenchPage(props) {
       ] }),
       jsx.jsxs("div", { className: "wb-immersive-main", children: [
         jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
-          currentAddon.error ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-err", children: t("addon_error") + ": " + currentAddon.error }) }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, viewProps: { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
+          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, viewProps: { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
         ] })
       ] })
     ] });

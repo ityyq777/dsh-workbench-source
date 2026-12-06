@@ -1,7 +1,7 @@
 /**
  * wb-addon-vault：独立凭据保险箱域。
  * 明文只在 UI reveal 或 plugin lease 时短暂出现；agent 永远拿不到。
- * 当前版本：0.7.43（以 package.json 为准）。
+ * 当前版本：0.7.44（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { ensureSchema, bindClock, SCHEMA_VERSION } from "./db/db.js";

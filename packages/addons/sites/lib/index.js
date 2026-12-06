@@ -1,7 +1,7 @@
 /**
  * 站点业务插件（DSH 原生插件）。
  * 业务全部本地；云端只备份数据。标签能力通过 host.hasDomain 探测。
- * 当前版本：1.18.8（以 package.json 为准）。
+ * 当前版本：1.18.9（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 

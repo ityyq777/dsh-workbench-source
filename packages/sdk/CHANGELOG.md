@@ -1,7 +1,11 @@
 # SDK CHANGELOG
 
-> 包名：`@wb/sdk`；当前版本：0.11.2（以 `package.json` 为准）。
+> 包名：`@wb/sdk`；当前版本：0.11.3（以 `package.json` 为准）。
 > 本文件自 0.11.1 起维护；更早的版本史见 git 提交，不回填。
+
+## 0.11.3 — 2026-12-06
+
+- 新增 `DomainMigrationInfo`，`DomainPublicInfo` 增加 `migration`（迁移阶段、时间、错误、快照文件名）。
 
 ## 0.11.2 — 2026-12-06
 

@@ -1,7 +1,11 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.12.9（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.12.10（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.12.10 — 2026-12-06
+
+- 邮件列表页迁移到共享查询层 `useQuery`：并发去重、卸载 abort、`mail.synced` 事件驱动失效，删除手写事件订阅。
 
 ## 0.12.9 — 2026-12-06
 

@@ -1,7 +1,11 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.6（以 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.7（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.7 — 2026-12-06
+
+- `tx()` 支持嵌套：已在事务内改用 `SAVEPOINT`，配合宿主迁移守卫的外层事务。
 
 ## 0.4.6 — 2026-12-06
 

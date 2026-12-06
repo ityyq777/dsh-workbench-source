@@ -1,7 +1,11 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.18.8（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.18.9（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.18.9 — 2026-12-06
+
+- 备份导入按本机表结构对齐列并返回 `skippedColumns` / `filledColumns` / `rejectedRows`，版本过高零写入。
 
 ## 1.18.8 — 2026-12-06
 
