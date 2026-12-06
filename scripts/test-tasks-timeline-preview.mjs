@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createRequire } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
 import { setup } from '../packages/addons/tasks/lib/index.js';
+import { assertSiblingsInOrder } from './shared/source-order.mjs';
 
 const require = createRequire(import.meta.url);
 const src = (p) => readFileSync(new URL('../packages/addons/tasks/' + p, import.meta.url), 'utf8');
@@ -126,10 +127,9 @@ const tasksView = src('client/views/tasks-view.cjs');
 assert.match(tasksView, /onOpen: openTimelinePreview/, '记录页成员点击走预览');
 assert.match(tasksView, /refreshKey: timelineReload/, '记录页把刷新令牌接到弹窗');
 assert.doesNotMatch(tasksView, /setTimelineTask\(null\); setEditTask/, '记录页不再点成员直接进编辑面板');
-// 这是代码形态约束（两个弹窗在同一个 children 数组里的先后），不渲染整页也能判定：
-// 真渲染需要宿主 api 全链路，成本远高于收益；顺序写反会让 Esc 只关最上层这个交互失效。
-assert.ok(
-  tasksView.indexOf('h(TimelineModal, {') < tasksView.indexOf('h(TaskPreview, {'),
+assertSiblingsInOrder(
+  tasksView,
+  ['TimelineModal', 'TaskPreview'],
   '预览渲染在时间线弹窗之后，才叠在它上面（Esc 只关最上层）',
 );
 assert.match(tasksView, /trigger\.focus\(\{ preventScroll: true \}\)/, '关闭预览后焦点回到被点的成员行');
@@ -139,10 +139,7 @@ for (const key of ['onEdit:', 'onDone:', 'onRestart:', 'onTimeline:', 'onDelete:
 
 assert.doesNotMatch(view, /setTimelineTask\(null\); setEditTask/, '时间线页弹窗同样不再直接进编辑面板');
 assert.match(view, /refreshKey: refresh/, '时间线页把刷新令牌接到弹窗');
-assert.ok(
-  view.indexOf('h(deps.TimelineModal, {') < view.indexOf('h(TaskPreview, {'),
-  '时间线页的预览也叠在弹窗之后',
-);
+assertSiblingsInOrder(view, ['deps.TimelineModal', 'TaskPreview'], '时间线页的预览也叠在弹窗之后');
 assert.match(view, /function openPreview\(member\)/, '两处共用同一个预览打开函数');
 
 // Tab 陷阱：预览自己的控件循环，键盘焦点不跑到下层弹窗
