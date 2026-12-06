@@ -145,12 +145,24 @@ const DARK_TOKENS =
   "--dsw-alias-label-primary-inverted:#0b1020;--dsw-alias-state-success-primary:#4ec98b;" +
   "--dsw-alias-state-warn-primary:#e0a94a;--dsw-alias-state-error-primary:#f07b72;color-scheme:dark";
 
+// 浅色主题同样要显式给一套 DSH alias token：插件样式只写 var(--dsw-alias-*)，
+// 预览里没有主题引擎，缺变量会让弹窗底、输入框边框直接变透明（深色能用、浅色「看不见」）。
+const LIGHT_TOKENS =
+  "--wb-bg:#f5f7fa;--wb-card:#ffffff;--wb-surface:#fbfcfe;--wb-border:#e5e7eb;--wb-line:#e8eaef;" +
+  "--wb-accent:#0a8f7d;--wb-muted:#6b7280;--wb-ok:#1a9c62;--wb-warn:#b7791f;--wb-danger:#bd3b32;" +
+  "--dsw-alias-label-primary:#1f2328;--dsw-alias-label-secondary:#5b6472;--dsw-alias-label-tertiary:#8a93a6;" +
+  "--dsw-alias-bg-base:#f5f7fa;--dsw-alias-bg-layer-1:#ffffff;--dsw-alias-bg-layer-2:#f7f8fa;" +
+  "--dsw-alias-border-l1:#e8eaef;--dsw-alias-border-l2:#e5e7eb;--dsw-alias-brand-primary:#0a8f7d;" +
+  "--dsw-alias-label-primary-inverted:#ffffff;--dsw-alias-state-success-primary:#1a9c62;" +
+  "--dsw-alias-state-warn-primary:#b7791f;--dsw-alias-state-error-primary:#bd3b32;--dsw-alias-interactive-bg-hover:rgba(15,23,42,.045);color-scheme:light";
+
 const page = (theme, lang, width) => `<!doctype html><html lang="${lang}" data-theme="${theme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${plugin} preview</title>
 <style>${shellCss}
 html,body{margin:0;padding:0}
 body{margin:0;background:var(--wb-bg,#f5f7fa);color:var(--wb-text,#0f172a)}
+html{${LIGHT_TOKENS}}
 html[data-theme="dark"]{${DARK_TOKENS}}
 html[data-theme="dark"] body{background:#0b1020;color:#e8ecf4}
 #stage{min-height:100vh}
@@ -237,6 +249,16 @@ window.__WB_HOST__ = {
     ),
   );
   ReactDOM.createRoot(document.getElementById("stage")).render(frame);
+  // ?click=<按钮文字>：挂载后自动点一次，方便无头截图核对弹窗/展开态（Chrome --screenshot 不能交互）。
+  var wants = new URLSearchParams(location.search).get("click");
+  if (wants) {
+    setTimeout(function () {
+      var nodes = Array.prototype.slice.call(document.querySelectorAll("button,[role=button],a"));
+      var hit = nodes.filter(function (n) { return (n.textContent || "").trim().indexOf(wants) >= 0; })[0];
+      if (hit) hit.click();
+      else console.log("[preview] 没找到要点击的按钮：" + wants);
+    }, 600);
+  }
 })();
 </script>
 </body></html>`;

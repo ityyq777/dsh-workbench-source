@@ -42,8 +42,21 @@ function assertReactExternal(file) {
   if (text.indexOf('require("react")') < 0) throw new Error(relative(ROOT, file) + ' 没有通过 require("react") 取 React');
 }
 
+// 可选：--only=a,b 只重建指定插件（改一个小插件时不必把别人未提交的改动烘进产物）。
+// 不带 --only 时按全量构建宿主 + 12 个插件；带 --only 时宿主默认跳过，可用 --with-shell 带上。
+const argv = process.argv.slice(2);
+const onlyArg = argv.find((a) => a.startsWith("--only="));
+const ONLY = onlyArg ? new Set(onlyArg.slice("--only=".length).split(",").map((s) => s.trim()).filter(Boolean)) : null;
+const withShell = !ONLY || argv.includes("--with-shell");
+const names = ONLY ? ADDONS.filter((n) => ONLY.has(n)) : ADDONS;
+if (ONLY) {
+  const unknown = [...ONLY].filter((n) => ADDONS.indexOf(n) < 0);
+  if (unknown.length) throw new Error("未知插件：" + unknown.join("，") + "；可选：" + ADDONS.join("，"));
+}
+
 const results = [];
 const shellDir = join(ROOT, "packages/shell");
+if (withShell) {
 await build({
   entryPoints: [join(shellDir, "client/client.src.cjs")],
   outfile: join(shellDir, "client/client.js"),
@@ -56,7 +69,8 @@ await build({
 });
 assertReactExternal(join(shellDir, "client/client.js"));
 results.push({ package: "dsh-workbench", version: require(join(shellDir, "package.json")).version });
-for (const name of ADDONS) {
+}
+for (const name of names) {
   const dir = join(ROOT, "packages/addons", name);
   const pkg = require(join(dir, "package.json"));
   const entry = join(dir, "client/client.src.cjs");
