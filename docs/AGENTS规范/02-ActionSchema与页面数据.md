@@ -47,6 +47,18 @@ schema 不只是给 agent 看的说明书，现在由宿主在分发口执行。
   宿主只保证「声明与入参对得上」。
 - 回归：`pnpm test:action-validate`（校验器单测 + 分发器接线，含「非法时 execute 未被调用」）。
 
+### Action 页与 schema 快照只读宿主注册表（0.31.0 起）
+
+插件**不得**再自带 `actionSchema` 副本（历史实现是 `trackActions` + `registerActionSchemaAction`，
+或 `lib/domain/actions.js` 里维护 `defs` 数组再注册 `<域>.actionSchema`）。这些副本会和
+`registerAction` 的真实 schema 漂移，还让 Action 页有两套数据源。
+
+- Action 页与预览一律调宿主 `actions.list`：`{ detail: true, domain: "wb-addon-<域>" }`；
+  跨域总览只传 `{ detail: true }`。宿主不再对结果做任何补全装饰（`decorateSchemaResult` 已删）。
+- 新增/改 action 后不需要再同步任何「快照注册」代码；跑 `pnpm test:addon-action-schema-actions` /
+  `test:addon-action-schema-view` 即可确认视图仍在读宿主注册表。
+- 共享视图 `packages/addons/lib/action-schema-view.cjs` 是唯一实现，插件只传 `domain` 与 `t` 文案。
+
 ### 调用来源（origins）：唯一的权限字段
 
 每个 action 可以声明 `origins`，决定哪些来源能调用它：`ui`（界面）/ `plugin`（同进程插件）/

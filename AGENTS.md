@@ -63,8 +63,19 @@
   运行时取 DSH 共享模块表）；禁止 `__WB_HOST__.react` / `host.h`，禁止把 react / react-dom
   打进产物——`pnpm build` 会逐个产物断言，内联即失败。测试桩与预览脚本要用同一份 require
   垫片。见 [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md)。
+- **注册表不导出共享助手**：`lib/index.js` 与 `lib/<域>.js` 只做注册与再导出，行级 IO、notices、
+  幂等写下沉到 `lib/<域>/kernel.js`；跨域复用的后端代码放 `packages/addons/lib/backend/` 并用
+  hooks 接收域差异。改完跑 `pnpm audit:cycles`（0 环）——`tasks.js↔task-query/task-bulk` 那两条
+  环就是这么来的。发布时共享后端由 `stage-release` 复制进插件包，新增共享模块必须在发布树里
+  实测 `import()`。见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
+- **结构迁移不依赖同步版本号**：`schema_version` 会被云同步写高，拿它门控「补列/建表」必然
+  在某台设备上永不执行（保险箱缺 `vault_set_secret.note` 事故）。结构补齐靠 `PRAGMA` 形状探测、
+  事务内幂等执行；入站更高版本用 `normalizeIncoming` 收口、只记录不采纳；`migrateV*` 只搬数据。
+  新增结构迁移必须带老库 fixture 测试（模板 `pnpm test:migrate-vault`）。见
+  [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
 - **单文件与目录**：手写源单文件目标 ≤600 行（>600 告警、>900 失败），每目录 ≤12 个文件、
-  深度 ≤3，数据库基础层不得反向依赖业务层。见
+  深度 ≤3，数据库基础层不得反向依赖业务层。新增源码文件要登记 `scripts/structure-map.json`，
+  客户端非入口文件放子目录（`client/` 根只允许 `client.src.cjs` 一类白名单入口）。见
   [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)。
 - **插件页面自证数据源**：业务页面只用本插件注册的 action 取数，不走宿主统一接口。
   见 [`02-ActionSchema与页面数据.md`](docs/AGENTS规范/02-ActionSchema与页面数据.md)。
@@ -94,3 +105,4 @@
 | [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)           | 版本升级、构建发布树、npm 发布、GitHub 镜像、市场收录                | 发版、更新市场条目时               |
 | [`06-仓库结构与cloud子模块.md`](docs/AGENTS规范/06-仓库结构与cloud子模块.md) | 宿主与 cloud 子模块的提交、构建、部署关系                        | 改云端代码、更新子模块时           |
 | [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) | React 取法与 external、构建断言、测试桩、预览与截图验证 | 改客户端构建、插件入口、预览脚本时 |
+| [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)         | 注册表/kernel 边界、循环审计、共享后端发布复制、结构迁移形状探测、domain 自检、断言防漂移 | 拆后端模块、加共享后端、改结构迁移或测试断言时 |
