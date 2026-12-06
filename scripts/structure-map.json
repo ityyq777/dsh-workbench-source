@@ -383,6 +383,45 @@
         "float/button.cjs": "float/button.cjs",
         "float/mount.cjs": "float/mount.cjs"
       }
+    },
+    "devtools/lib": {
+      "root": "packages/addons/devtools/lib",
+      "entries": [
+        "index.js"
+      ],
+      "generated": [
+        "client.js"
+      ],
+      "files": {
+        "index.js": "index.js",
+        "client.js": "client.js"
+      }
+    },
+    "devtools/client": {
+      "root": "packages/addons/devtools/client",
+      "entries": [
+        "client.src.cjs"
+      ],
+      "generated": [],
+      "files": {
+        "client.src.cjs": "client.src.cjs",
+        "ui/common.cjs": "ui/common.cjs",
+        "ui/i18n.cjs": "ui/i18n.cjs",
+        "ui/icons.cjs": "ui/icons.cjs",
+        "ui/styles.cjs": "ui/styles.cjs",
+        "views/tools.cjs": "views/tools.cjs",
+        "units/registry.cjs": "units/registry.cjs",
+        "units/json/index.cjs": "units/json/index.cjs",
+        "units/json/engine.cjs": "units/json/engine.cjs",
+        "units/json/syntax.cjs": "units/json/syntax.cjs",
+        "units/json/parser.cjs": "units/json/parser.cjs",
+        "units/json/editor.cjs": "units/json/editor.cjs",
+        "units/json/io.cjs": "units/json/io.cjs",
+        "units/encoding/index.cjs": "units/encoding/index.cjs",
+        "units/encoding/codec.cjs": "units/encoding/codec.cjs",
+        "units/timestamp/index.cjs": "units/timestamp/index.cjs",
+        "units/timestamp/ts.cjs": "units/timestamp/ts.cjs"
+      }
     }
   }
 }

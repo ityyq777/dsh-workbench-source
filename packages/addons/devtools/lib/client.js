@@ -1506,9 +1506,9 @@ var require_i18n = __commonJS({
   }
 });
 
-// packages/addons/devtools/client/units/json/engine.cjs
-var require_engine = __commonJS({
-  "packages/addons/devtools/client/units/json/engine.cjs"(exports2, module2) {
+// packages/addons/devtools/client/units/json/syntax.cjs
+var require_syntax = __commonJS({
+  "packages/addons/devtools/client/units/json/syntax.cjs"(exports2, module2) {
     "use strict";
     var LIMITS = {
       depth: 128,
@@ -1541,6 +1541,30 @@ var require_engine = __commonJS({
       var column = offset - lastBreak;
       return { line, column };
     }
+    module2.exports = {
+      LIMITS,
+      NUMBER_STRICT,
+      NUMBER_STRICT_PREFIX,
+      NUMBER_LOOSE,
+      ParseError,
+      isSpace,
+      lineOf
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/json/parser.cjs
+var require_parser = __commonJS({
+  "packages/addons/devtools/client/units/json/parser.cjs"(exports2, module2) {
+    "use strict";
+    var syntax = require_syntax();
+    var LIMITS = syntax.LIMITS;
+    var NUMBER_STRICT = syntax.NUMBER_STRICT;
+    var NUMBER_STRICT_PREFIX = syntax.NUMBER_STRICT_PREFIX;
+    var NUMBER_LOOSE = syntax.NUMBER_LOOSE;
+    var ParseError = syntax.ParseError;
+    var isSpace = syntax.isSpace;
+    var lineOf = syntax.lineOf;
     function Parser(text, mode) {
       this.t = text;
       this.i = 0;
@@ -1787,6 +1811,20 @@ var require_engine = __commonJS({
         this.error("\u6570\u7EC4\u5143\u7D20\u4E4B\u95F4\u7F3A\u5C11\u9017\u53F7");
       }
     };
+    module2.exports = { Parser };
+  }
+});
+
+// packages/addons/devtools/client/units/json/engine.cjs
+var require_engine = __commonJS({
+  "packages/addons/devtools/client/units/json/engine.cjs"(exports2, module2) {
+    "use strict";
+    var syntax = require_syntax();
+    var LIMITS = syntax.LIMITS;
+    var NUMBER_STRICT = syntax.NUMBER_STRICT;
+    var ParseError = syntax.ParseError;
+    var lineOf = syntax.lineOf;
+    var Parser = require_parser().Parser;
     function toValue(node) {
       switch (node.type) {
         case "object": {
@@ -4010,7 +4048,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.1.0",
+    version: "0.1.1",
     icon: ui.ICONS["braces"],
     views: [
       {
