@@ -20,8 +20,8 @@ var staged = require("../../lib/staged-dialog.cjs");
   // 配置统一从宿主配置中心读取，不再有插件自带的配置视图。
   var configClient = require("../../lib/config-client.cjs");
 
-  // 图标、文案、请求助手与对话框外壳都收在 client/kit.cjs：本文件只留注册与三处装配。
-  var kit = require("./kit.cjs");
+  // 图标、文案、请求助手与对话框外壳都收在 client/shared/kit.cjs：本文件只留注册与三处装配。
+  var kit = require("./shared/kit.cjs");
   var icons = kit.icons, Icon = kit.Icon, tabIcon = kit.tabIcon;
   var modals = require("./views/modals.cjs");
   var SiteFormModal = modals.SiteFormModal, DirModal = modals.DirModal, DeleteSiteModal = modals.DeleteSiteModal;

@@ -182,8 +182,8 @@ const problems = [];
   }
 }
 if (!HOST.addon || HOST.addon.id !== "wb-addon-salary") problems.push("client.src.cjs 没有注册 wb-addon-salary");
-// 视图：统计 / 记录 / Action（数据页已下线，数据浏览走宿主统一「数据」页）。
-if (!HOST.addon || !Array.isArray(HOST.addon.views) || HOST.addon.views.length !== 3) problems.push("views 数量不是 3");
+// 视图：记录 / 统计（Action 视图已随「数据/Action 页统一」下线，数据浏览走宿主页面）。
+if (!HOST.addon || !Array.isArray(HOST.addon.views) || HOST.addon.views.length !== 2) problems.push("views 数量不是 2");
 const css = styles.map((el) => el.textContent).join("\n");
 for (const klass of ["wbsal-page", "wbsal-kpi", "wbsal-record-row", "wbsal-chart", "wbsal-comp", "wbsal-input", "--wb-card", "wbsal-card", "wbsal-metric", "wbsal-mask", "wbsal-form-modal", "wbsal-linechart", "wbsal-series", "wbsal-social-foot"]) {
   if (!css.includes(klass)) problems.push("样式表缺少 " + klass);

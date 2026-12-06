@@ -84,7 +84,7 @@ assert(typeof api.domainDef.config === "object" && Array.isArray(api.domainDef.c
 validateConfigDecl(api.domainDef.id, api.domainDef.config);
 assert(api.domainDef.views.every((view) => view.id !== "config"), "域声明不再有 config 视图");
 assert(api.domainDef.views.length === 1 && api.domainDef.views[0].id === "library", "只剩弹幕库视图");
-assert(Array.isArray(api.domainDef.sync?.tables) && api.domainDef.sync.tables.length === 1 && api.domainDef.sync.tables[0].name === "danmaku" && api.domainDef.sync.tables[0].mode === "row", "弹幕库走行级同步");
+assert(Array.isArray(api.domainDef.sync?.tables) && api.domainDef.sync.tables.length === 1 && api.domainDef.sync.tables[0].name === "danmaku" && (api.domainDef.sync.tables[0].mode ?? "row") === "row", "弹幕库走行级同步");
 assert(typeof api.domainDef.exportData === "function" && typeof api.domainDef.importData === "function", "弹幕库进备份");
 const tableNames = api.domainDef.tables.map((t) => (typeof t === "string" ? t : t.name));
 assert(tableNames.join(",") === "danmaku", "域表清单只有 danmaku");

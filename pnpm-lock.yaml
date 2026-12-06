@@ -66,6 +66,12 @@ importers:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
+  packages/addons/devtools:
+    dependencies:
+      dsh-workbench:
+        specifier: file:../../shell-dist
+        version: link:../../shell-dist
+
   packages/addons/mail:
     dependencies:
       dsh-workbench:

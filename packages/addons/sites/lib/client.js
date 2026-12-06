@@ -4487,9 +4487,9 @@ var require_copy = __commonJS({
   }
 });
 
-// packages/addons/sites/client/kit.cjs
+// packages/addons/sites/client/shared/kit.cjs
 var require_kit = __commonJS({
-  "packages/addons/sites/client/kit.cjs"(exports2, module2) {
+  "packages/addons/sites/client/shared/kit.cjs"(exports2, module2) {
     var React2 = require("react");
     var h2 = React2.createElement;
     var icons = require_icons2();
@@ -6200,7 +6200,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host2.registerAddon({
     id: "wb-addon-sites",
-    version: "1.18.6",
+    version: "1.18.7",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },

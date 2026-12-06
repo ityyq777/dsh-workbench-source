@@ -3,10 +3,10 @@
 // 不各自再包一层 overlay / staged-dialog。
 var React = require("react");
 var h = React.createElement;
-var icons = require("./ui/icons.cjs");
-var createOverlay = require("../../lib/overlay.cjs");
-var staged = require("../../lib/staged-dialog.cjs");
-var COPY = require("./ui/copy.cjs");
+var icons = require("../ui/icons.cjs");
+var createOverlay = require("../../../lib/overlay.cjs");
+var staged = require("../../../lib/staged-dialog.cjs");
+var COPY = require("../ui/copy.cjs");
 
 var Icon = icons.Icon;
 var tabIcon = icons.tabIcon;

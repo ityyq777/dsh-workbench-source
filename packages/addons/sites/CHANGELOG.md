@@ -1,0 +1,36 @@
+# 站点插件 CHANGELOG
+
+> 包名：`dsh-workbench-sites`；当前版本：1.18.7（以 `package.json` 为准）。
+> 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.18.7 — 2026-12-06
+
+- 站点同步合并改用共享 `addons/lib/backend/lww.js`，只保留 keepDescription/normalizeDescription 两个域内 hook。
+- `client/kit.cjs` 移入 `client/shared/kit.cjs`，满足结构审计对入口文件的白名单约束。
+
+## 1.18.4 — 2026-12-06
+
+- 目录「移动模式」从共享开关改成纯图标按钮（共享 lib/icon-toggle.cjs）——没开启时是普通图标，开启后主题色高亮，进入拖拽态；去掉整行说明条，按钮并进目录工具行。
+
+## 1.15.0 — 2026-12-01
+
+- 删除 sites.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
+
+## 1.13.0 — 2026-11-22
+
+- 站点不再维护账号实体：删除 site_account / site_account_external 与 sites.accounts.*，只保留 sites.vaultGroups 查询关联的凭据分组；账号、登录名与凭据统一放在保险箱。
+
+## 1.12.3 — 2026-11-18
+
+- 统计页自定义日期范围改用共享 DatePicker（lib/date-picker.cjs），删除插件内复制的区间控件。
+
+## 1.12.2 — 2026-11-17
+
+- 账号弹窗的口令/确认口令改用共享明文切换控件（lib/secret-field.cjs），与保险箱同一套小眼睛。
+
+## 1.12.1 — 2026-11-15
+
+- 站点标签筛选列表体改用共享 filter-checklist。
+
+> 当前版本 1.18.6 的变更未写入原源码注释，按“原样迁移”原则不补写；发版时请在此追加。
+

@@ -22,7 +22,8 @@ const DIR = join(ROOT, "packages/addons/automation");
 const pkg = JSON.parse(readFileSync(join(DIR, "package.json"), "utf8"));
 
 assert.equal(pkg.name, "dsh-workbench-automation");
-assert.equal(pkg.version, "0.5.1");
+// 兼容包只随宿主内化版本走，不钉死小版本，避免每次发版都改这条断言。
+assert.match(pkg.version, /^\d+\.\d+\.\d+$/u);
 assert.ok(pkg.dsh?.bundle?.patch, "市场硬条件要求 dsh.bundle.patch 存在");
 assert.equal(pkg.dsh?.client, undefined, "兼容包不得带 client（否则插件数变 13）");
 assert.equal(pkg.main, "lib/index.js");
@@ -64,7 +65,7 @@ try {
 assert.deepEqual(hostCalls, [], "apply 不得调用 workbench 的任何方法，实际：" + hostCalls.join(","));
 assert.equal(notices.length, 1);
 assert.match(notices[0], /已内置于宿主/);
-assert.match(notices[0], /兼容保留包 0\.5\.1/);
+assert.match(notices[0], /兼容保留包 \d+\.\d+\.\d+/);
 // 日志里的宿主版本是运行时从已装宿主读的，这里只校验形状，不钉具体版本。
 assert.match(notices[0], /dsh-workbench-host \d+\.\d+\.\d+/);
 assert.match(notices[0], /不插入任何插件行/);

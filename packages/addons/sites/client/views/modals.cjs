@@ -1,11 +1,11 @@
 // 站点客户端的三类弹窗：新建/编辑站点（分步表单）、目录编辑、删除确认。
-// 共享外壳与文案助手统一来自 client/kit.cjs，避免和主文件各存一份。
+// 共享外壳与文案助手统一来自 client/shared/kit.cjs，避免和主文件各存一份。
 var React = require("react");
 var h = React.createElement;
 var useState = React.useState;
 var useEffect = React.useEffect;
 var useMemo = React.useMemo;
-var kit = require("../kit.cjs");
+var kit = require("../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
 var errText = kit.errText;
