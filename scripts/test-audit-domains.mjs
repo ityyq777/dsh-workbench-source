@@ -36,7 +36,7 @@ function check(name, ok, detail) {
 async function loadSdk() {
   const out = join(TMP, "sdk");
   mkdirSync(out, { recursive: true });
-  for (const name of ["index", "roles", "domain-tables"]) {
+  for (const name of ["index", "roles", "domain-tables", "display"]) {
     const source = readFileSyncSafe(join(ROOT, "packages/sdk/src", name + ".ts"));
     const js = ts.transpileModule(source, {
       compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
