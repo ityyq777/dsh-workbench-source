@@ -169,12 +169,17 @@ function buildInventory(input) {
 
   var addonByKey = {};
   addons.forEach(function (addon) {
-    if (addon && addon.id) addonByKey[String(addon.id)] = addon;
+    if (!addon || !addon.id) return;
+    // 客户端模块注册的 id 是完整域名（`wb-addon-tasks`），服务端域表里也是它；
+    // 而插件在界面上按去掉前缀的短名归组。两种键都登记，否则对不上会被误判成
+    // 「服务端有域、客户端没注册」（真机上一次就冒 48 个假错误）。
+    addonByKey[String(addon.id)] = addon;
+    addonByKey[pluginKey(String(addon.id))] = addon;
   });
 
   var plugins = domains.map(function (domain) {
     var key = pluginKey(domain.id);
-    var addon = addonByKey[key] || null;
+    var addon = addonByKey[String(domain.id)] || addonByKey[key] || null;
     var issues = [];
     if (!addon) issues.push(issue("I1", "error", { detail: "服务端声明了域，但客户端没有注册同名插件" }));
 

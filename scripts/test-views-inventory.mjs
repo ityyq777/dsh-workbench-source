@@ -46,7 +46,9 @@ const DOMAIN = {
   slots: ["item.actions"],
   slotHosts: [],
 };
-const ADDON = { id: "tasks", title: "任务", version: "5.13.10", views: [taskView()] };
+// 真机上客户端 registerAddon 用的是完整域名（wb-addon-tasks），这里必须照实写，
+// 用短名做 fixture 会让「服务端域 ↔ 客户端模块」对不上这类 bug 在测试里隐形。
+const ADDON = { id: "wb-addon-tasks", title: "任务", version: "5.13.10", views: [taskView()] };
 const SLOTS = [{ id: "item.actions", title: { zh: "条目操作", en: "Item actions" } }];
 
 check("设备矩阵预设与 fixture 按 id 对齐", () => {
@@ -91,7 +93,7 @@ check("正常插件聚合出视图、变体与命中设备", () => {
 });
 
 check("E1：服务端声明了视图但客户端没有组件", () => {
-  const model = inventory.buildInventory({ domains: [DOMAIN], addons: [{ id: "tasks", views: [] }], slots: SLOTS, contributions: [] });
+  const model = inventory.buildInventory({ domains: [DOMAIN], addons: [{ id: "wb-addon-tasks", views: [] }], slots: SLOTS, contributions: [] });
   const codes = model.plugins[0].views[0].issues.map((item) => item.code);
   assert.ok(codes.includes("E1"), "缺组件必须报 E1");
 });
@@ -144,7 +146,7 @@ check("I1/I2/I3：id 对不上、视图 id 重复、没有视图", () => {
   const model = inventory.buildInventory({ domains: [dupViews], addons: [ADDON], slots: SLOTS, contributions: [] });
   assert.ok(model.plugins[0].issues.some((item) => item.code === "I2"));
 
-  const empty = inventory.buildInventory({ domains: [{ id: "wb-addon-nothing", views: [] }], addons: [{ id: "nothing", views: [] }] });
+  const empty = inventory.buildInventory({ domains: [{ id: "wb-addon-nothing", views: [] }], addons: [{ id: "wb-addon-nothing", views: [] }] });
   assert.ok(empty.plugins[0].issues.some((item) => item.code === "I3"));
 });
 

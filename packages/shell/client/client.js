@@ -16283,31 +16283,48 @@ var require_display = __commonJS({
       });
       var display = initial[0], setDisplay = initial[1];
       React.useEffect(function() {
-        var element = elementRef && elementRef.current;
+        var observed = null;
+        var retry = null;
         var pending = null;
+        var tries = 0;
+        var MAX_TRIES = 120;
+        function current() {
+          return elementRef && elementRef.current || null;
+        }
         function remeasure() {
+          var element = current();
           var next = variants.describeFromBox(boxOf(element), envFacts());
           var changed = !latest || variants.displayCacheKey(latest) !== variants.displayCacheKey(next);
           latest = next;
           paint(element, next);
           if (changed) setDisplay(next);
+          if (element && element !== observed && observer) {
+            observed = element;
+            observer.observe(element);
+          }
         }
         function schedule() {
           if (pending !== null) return;
-          pending = typeof requestAnimationFrame === "function" ? requestAnimationFrame(function() {
-            pending = null;
-            remeasure();
-          }) : setTimeout(function() {
+          pending = setTimeout(function() {
             pending = null;
             remeasure();
           }, 16);
         }
+        function retryUntilObserved() {
+          if (observed || tries >= MAX_TRIES) {
+            retry = null;
+            return;
+          }
+          tries += 1;
+          remeasure();
+          retry = setTimeout(retryUntilObserved, 16);
+        }
         remeasure();
         var observer = null;
-        if (element && typeof ResizeObserver === "function") {
+        if (typeof ResizeObserver === "function") {
           observer = new ResizeObserver(schedule);
-          observer.observe(element);
         }
+        if (!observed) retry = setTimeout(retryUntilObserved, 16);
         var list = queries();
         var media = [list.coarse, list.none, list.hover].filter(Boolean);
         media.forEach(function(mq) {
@@ -16318,6 +16335,7 @@ var require_display = __commonJS({
         window.addEventListener("orientationchange", schedule);
         return function() {
           if (observer) observer.disconnect();
+          if (retry !== null) clearTimeout(retry);
           media.forEach(function(mq) {
             if (mq.removeEventListener) mq.removeEventListener("change", schedule);
             else if (mq.removeListener) mq.removeListener(schedule);
@@ -16326,18 +16344,18 @@ var require_display = __commonJS({
           window.removeEventListener("orientationchange", schedule);
         };
       }, [elementRef]);
-      React.useLayoutEffect(function() {
-        paint(elementRef && elementRef.current, display);
-      }, [display, elementRef]);
       return display;
     }
     function snapshot() {
-      return latest ? Object.assign({}, latest, { safe: Object.assign({}, latest.safe) }) : null;
+      if (latest) return latest;
+      return variants.describeFromBox(boxOf(null), envFacts());
     }
     function densityOf(display) {
-      if (!display) return "comfortable";
-      if (display.pointer === "coarse" || display.width < 760 || display.height < 560) return "compact";
-      if (display.width >= 1440) return "spacious";
+      var d = display || {};
+      if (d.pointer === "coarse") return "compact";
+      if (typeof d.width === "number" && d.width < 760) return "compact";
+      if (typeof d.height === "number" && d.height < 560) return "compact";
+      if (typeof d.width === "number" && d.width >= 1440) return "spacious";
       return "comfortable";
     }
     module2.exports = { useDisplay, snapshot, densityOf, envFacts, boxOf, paint };
@@ -17647,11 +17665,13 @@ var require_views_inventory = __commonJS({
       });
       var addonByKey = {};
       addons.forEach(function(addon) {
-        if (addon && addon.id) addonByKey[String(addon.id)] = addon;
+        if (!addon || !addon.id) return;
+        addonByKey[String(addon.id)] = addon;
+        addonByKey[pluginKey(String(addon.id))] = addon;
       });
       var plugins = domains.map(function(domain) {
         var key = pluginKey(domain.id);
-        var addon = addonByKey[key] || null;
+        var addon = addonByKey[String(domain.id)] || addonByKey[key] || null;
         var issues = [];
         if (!addon) issues.push(issue("I1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u57DF\uFF0C\u4F46\u5BA2\u6237\u7AEF\u6CA1\u6709\u6CE8\u518C\u540C\u540D\u63D2\u4EF6" }));
         var serverViews = Array.isArray(domain.views) ? domain.views : [];
@@ -17927,12 +17947,13 @@ var require_inventory_page = __commonJS({
       var t = deps.t;
       var lang = deps.lang || "zh";
       var snapshot = deps.snapshot;
+      var storeVersion2 = deps.storeVersion;
       var raw = React.useMemo(function() {
         return snapshot ? snapshot() : {};
-      }, [snapshot]);
+      }, [snapshot, storeVersion2]);
       var model = React.useMemo(function() {
         return inventory.buildInventory(Object.assign({ lang }, raw));
-      }, [raw]);
+      }, [raw, lang]);
       var plugins = model.plugins;
       var state = React.useState({ plugin: plugins.length ? plugins[0].key : "", view: "", device: "", tab: "variants", issuesOnly: false });
       var view = state[0];
@@ -18209,6 +18230,9 @@ function notifyStore() {
       console.error(e);
     }
   });
+}
+function getStoreVersion() {
+  return storeVersion;
 }
 function subscribeStore(fn) {
   storeListeners.add(fn);
@@ -18984,7 +19008,7 @@ function WorkbenchPage(props) {
     return jsx.jsxs("div", { className: "wb-root", children: [
       jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
         pageHead(t("tab_views"), t("views_desc")),
-        jsx.jsx(InventoryPage, { jsx, React: react, h, t, lang, snapshot: inventorySnapshot })
+        jsx.jsx(InventoryPage, { jsx, React: react, h, t, lang, snapshot: inventorySnapshot, storeVersion: getStoreVersion() })
       ] })
     ] });
   }

@@ -1,7 +1,25 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.3（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.3 — 2026-12-06
+
+- 修「视图注册」页在真机上一直显示 0 个变体、48 个假错误：聚合时只按去掉 `wb-addon-`
+  前缀的短名查客户端模块，而 `registerAddon` 注册的是完整域名，两者永远对不上。现在两种键
+  都登记、两种键都查（`views-inventory.cjs` 的 `addonByKey`），`scripts/test-views-inventory.mjs`
+  的 fixture 也改成照真机写完整域名，避免这类错位再次隐形。
+- 修设备描述符在容器尺寸变化时不重算：`display.cjs` 的 `useDisplay` 把节点缓存进了 effect
+  闭包，挂载那一刻还是 `null` 时会退化成整个窗口尺寸，`ResizeObserver` 也就挂在 `null` 上，
+  于是声明的窄档变体永远选不中。现在每次测量现取 `elementRef.current`，节点晚到就在约 2 秒内
+  有界重试，拿到后再观察。
+- 修后台标签页里设备事实不再更新：`display.cjs` 用 `requestAnimationFrame` 合并通知，而页面
+  不可见时 rAF 被冻结，合并句柄永远是旧的，之后所有 resize 都被吞掉。改用 16ms 定时器合并。
+- 「视图注册」页的快照不再永久缓存：插件客户端是异步注册的，改为跟随宿主注册表版本号重算
+  （`client.src.cjs` 新增 `getStoreVersion()`）。
+- `scripts/stage-release.mjs` 增加陈旧产物守卫：`packages/shell-dist/client/client.js` 比源码产物旧
+  时直接报错并提示先跑 `pnpm dist:shell`——此前漏跑这一步会静默把上一版客户端打进发布树，
+  装上去的现象正是「代码改了却没生效」。
 
 ## 0.35.2 — 2026-12-06
 

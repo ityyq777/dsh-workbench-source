@@ -52,6 +52,9 @@ function notifyStore() {
   storeListeners.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
 }
 // useSyncExternalStore 的两个参数：快照必须是稳定原语，否则每次渲染都判为新值会无限重渲染。
+// 总览页要按 store 版本重算快照：插件是异步注册的，若只在挂载时取一次，
+// 先打开总览页就会把「客户端一个都没注册」的结果缓存住（表现为满屏 E1、变体恒为 0）。
+function getStoreVersion() { return storeVersion; }
 function subscribeStore(fn) {
   storeListeners.add(fn);
   return function () { storeListeners.delete(fn); };
@@ -735,7 +738,7 @@ function WorkbenchPage(props) {
     return jsx.jsxs("div", { className: "wb-root", children: [
       jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
         pageHead(t("tab_views"), t("views_desc")),
-        jsx.jsx(InventoryPage, { jsx: jsx, React: react, h: h, t: t, lang: lang, snapshot: inventorySnapshot }),
+        jsx.jsx(InventoryPage, { jsx: jsx, React: react, h: h, t: t, lang: lang, snapshot: inventorySnapshot, storeVersion: getStoreVersion() }),
       ] }),
     ] });
   }

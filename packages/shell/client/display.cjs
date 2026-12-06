@@ -134,28 +134,48 @@ function useDisplay(elementRef) {
   });
   var display = initial[0], setDisplay = initial[1];
   React.useEffect(function () {
-    var element = elementRef && elementRef.current;
+    // 元素在 effect 里现取，不在闭包里缓存：ref 有可能在挂载之后才被宿主填上
+    // （StrictMode 的二次挂载、Suspense 恢复、父级条件渲染都会造成这种先后差），
+    // 缓存住 null 就会一直按「整屏」在量，宿主下发的事实于是永远不变。
+    var observed = null;
+    var retry = null;
     var pending = null;
+    var tries = 0;
+    var MAX_TRIES = 120; // 约 2s；再拿不到就只按窗口量，不再空转
+    function current() { return (elementRef && elementRef.current) || null; }
     function remeasure() {
+      var element = current();
       var next = variants.describeFromBox(boxOf(element), envFacts());
       // 判定事实没变就只重绘 CSS 上下文（安全区、宽高微调都不该触发换壳）。
       var changed = !latest || variants.displayCacheKey(latest) !== variants.displayCacheKey(next);
       latest = next;
       paint(element, next);
       if (changed) setDisplay(next);
+      if (element && element !== observed && observer) {
+        observed = element;
+        observer.observe(element);
+      }
     }
+    // 合并同一轮里的多次通知用 setTimeout，不用 requestAnimationFrame：
+    // 页面进后台（document.hidden）时 rAF 会被冻结，`pending` 永远不复位，
+    // 之后容器怎么变都不再重测——面板被切到后台再回来正是这种场景。
     function schedule() {
       if (pending !== null) return;
-      pending = typeof requestAnimationFrame === "function"
-        ? requestAnimationFrame(function () { pending = null; remeasure(); })
-        : setTimeout(function () { pending = null; remeasure(); }, 16);
+      pending = setTimeout(function () { pending = null; remeasure(); }, 16);
+    }
+    // 节点晚到：每帧重试一次，直到拿到节点或超时；拿到后由 ResizeObserver 接手。
+    function retryUntilObserved() {
+      if (observed || tries >= MAX_TRIES) { retry = null; return; }
+      tries += 1;
+      remeasure();
+      retry = setTimeout(retryUntilObserved, 16);
     }
     remeasure();
     var observer = null;
-    if (element && typeof ResizeObserver === "function") {
+    if (typeof ResizeObserver === "function") {
       observer = new ResizeObserver(schedule);
-      observer.observe(element);
     }
+    if (!observed) retry = setTimeout(retryUntilObserved, 16);
     var list = queries();
     var media = [list.coarse, list.none, list.hover].filter(Boolean);
     media.forEach(function (mq) {
@@ -166,6 +186,7 @@ function useDisplay(elementRef) {
     window.addEventListener("orientationchange", schedule);
     return function () {
       if (observer) observer.disconnect();
+      if (retry !== null) clearTimeout(retry);
       media.forEach(function (mq) {
         if (mq.removeEventListener) mq.removeEventListener("change", schedule);
         else if (mq.removeListener) mq.removeListener(schedule);
@@ -173,24 +194,23 @@ function useDisplay(elementRef) {
       window.removeEventListener("resize", schedule);
       window.removeEventListener("orientationchange", schedule);
     };
-    // elementRef 在挂载后才指向真实节点，所以依赖它本身而不是 current。
   }, [elementRef]);
-  React.useLayoutEffect(function () {
-    paint(elementRef && elementRef.current, display);
-  }, [display, elementRef]);
   return display;
 }
 
-/** 当前描述符快照（__WB_HOST__.display() 用）。 */
+/** 最近一次实测的描述符；宿主桥 `display()` 与总览页的模拟器都读它。 */
 function snapshot() {
-  return latest ? Object.assign({}, latest, { safe: Object.assign({}, latest.safe) }) : null;
+  if (latest) return latest;
+  return variants.describeFromBox(boxOf(null), envFacts());
 }
 
-/** 密度档推导：粗指针或很窄就是紧凑档。插件显式声明 density 时优先用它的。 */
+/** 密度：只影响控件尺寸，不改结构。插件显式声明优先于这里的推导。 */
 function densityOf(display) {
-  if (!display) return "comfortable";
-  if (display.pointer === "coarse" || display.width < 760 || display.height < 560) return "compact";
-  if (display.width >= 1440) return "spacious";
+  var d = display || {};
+  if (d.pointer === "coarse") return "compact";
+  if (typeof d.width === "number" && d.width < 760) return "compact";
+  if (typeof d.height === "number" && d.height < 560) return "compact";
+  if (typeof d.width === "number" && d.width >= 1440) return "spacious";
   return "comfortable";
 }
 

@@ -15,7 +15,7 @@
  *   dist/release/README.md / LICENSE
  */
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
@@ -170,6 +170,20 @@ const pkgDirs = {
   host: join(root, "packages", "shell-dist"),
   ...Object.fromEntries(releaseOrder.map((name) => [name, join(addonsRoot, name)])),
 };
+
+// 发布树的宿主客户端来自 packages/shell-dist（dist:shell 拷进去的副本），不是源码目录。
+// 只跑 pnpm build 忘了 dist:shell 时，这里会默默打进上一版客户端——装上去的现象是
+// 「代码明明改了却没生效」。所以在打包前比对产物时间，旧了就直接拦住。
+{
+  const built = join(root, "packages", "shell", "client", "client.js");
+  const staged = join(pkgDirs.host, "client", "client.js");
+  if (existsSync(built) && existsSync(staged) && statSync(staged).mtimeMs < statSync(built).mtimeMs) {
+    throw new Error(
+      "packages/shell-dist 的宿主客户端比 packages/shell/client/client.js 旧：先跑 pnpm dist:shell 再打包，" +
+        "否则发布树会带上上一版客户端（装完看起来像没生效）。",
+    );
+  }
+}
 
 for (const [key, dir] of Object.entries(pkgDirs)) {
   if (!existsSync(join(dir, "package.json"))) {

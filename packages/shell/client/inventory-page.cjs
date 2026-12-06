@@ -83,8 +83,10 @@ module.exports = function InventoryPage(deps) {
   var t = deps.t;
   var lang = deps.lang || "zh";
   var snapshot = deps.snapshot;
-  var raw = React.useMemo(function () { return snapshot ? snapshot() : {}; }, [snapshot]);
-  var model = React.useMemo(function () { return inventory.buildInventory(Object.assign({ lang: lang }, raw)); }, [raw]);
+  var storeVersion = deps.storeVersion;
+  // store 版本变了就重取：插件注册晚于挂载时不能把旧快照缓存住。
+  var raw = React.useMemo(function () { return snapshot ? snapshot() : {}; }, [snapshot, storeVersion]);
+  var model = React.useMemo(function () { return inventory.buildInventory(Object.assign({ lang: lang }, raw)); }, [raw, lang]);
   var plugins = model.plugins;
   var state = React.useState({ plugin: plugins.length ? plugins[0].key : "", view: "", device: "", tab: "variants", issuesOnly: false });
   var view = state[0];

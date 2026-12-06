@@ -55,7 +55,9 @@ apply({
 });
 assert(domain && domain.id === "wb-addon-tasks", "应注册任务域");
 eq(domain.config, decl, "registerDomain 应带上 configDecl()");
-eq(domain.views.map((view) => view.id), ["stats", "tasks", "timeline"], "views 不应再有 config 页");
+// 断言的是「不再有 config 页」，不是这三条视图本身：工作区页签是客户端一直在用的，
+// 服务端此前漏声明，这里一并把它列为应有项。
+eq(domain.views.map((view) => view.id), ["stats", "tasks", "timeline", "workspace"], "views 不应再有 config 页");
 // 0.30 起表声明是 [{name,persistence}]：先取名字再判断，否则 includes 永远为 false，等于没断言。
 const tableNames = (domain.tables || []).map((table) => (typeof table === "string" ? table : table.name));
 assert(!tableNames.includes("task_config_scheme"), "tables 不应再声明 task_config_scheme");

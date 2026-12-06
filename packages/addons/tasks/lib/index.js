@@ -105,6 +105,9 @@ export function apply(ctx) {
           { id: "stats", title: { zh: "统计", en: "Stats" } },
           { id: "tasks", title: { zh: "记录", en: "Records" } },
           { id: "timeline", title: { zh: "时间线", en: "Timeline" } },
+          // 客户端一直在注册「工作区」页签，服务端漏声明会让它在首页没有入口、
+          // 只能靠地址栏进；总览页的 E2 检查就是抓这种前后端视图错位。
+          { id: "workspace", title: { zh: "工作区", en: "Workspaces" } },
         ],
         capability: {
           summary: "记录可执行、可交付的工作项（任务），支持任务树、时间线、重启链与工作区关联。",
