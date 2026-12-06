@@ -1023,6 +1023,7 @@ var require_locale2 = __commonJS({
         views_tab_simulate: "\u6A21\u62DF\u5668",
         views_tab_slots: "\u63D2\u69FD",
         views_tab_issues: "\u95EE\u9898",
+        views_back: "\u8FD4\u56DE",
         views_stat_error: "\u9519\u8BEF",
         views_stat_warn: "\u8B66\u544A",
         views_stat_plugins: "\u63D2\u4EF6",
@@ -1642,6 +1643,7 @@ var require_locale2 = __commonJS({
         views_tab_simulate: "Simulator",
         views_tab_slots: "Slots",
         views_tab_issues: "Issues",
+        views_back: "Back",
         views_stat_error: "errors",
         views_stat_warn: "warnings",
         views_stat_plugins: "addons",
@@ -17952,6 +17954,602 @@ var require_inject_styles = __commonJS({
   }
 });
 
+// packages/addons/lib/gestures.cjs
+var require_gestures = __commonJS({
+  "packages/addons/lib/gestures.cjs"(exports2, module2) {
+    "use strict";
+    var LONG_PRESS_MS = 500;
+    var LONG_PRESS_TOLERANCE = 10;
+    var PULL_THRESHOLD = 60;
+    var PULL_MAX = 120;
+    var PULL_RESISTANCE = 0.55;
+    var SWIPE_BACK_DISTANCE = 80;
+    var SWIPE_BACK_VELOCITY = 0.5;
+    var SWIPE_BACK_EDGE = 48;
+    function longPressDecision(input) {
+      var elapsed = Number(input && input.elapsed) || 0;
+      var moved = Number(input && input.moved) || 0;
+      var ms = Number(input && input.ms) > 0 ? Number(input.ms) : LONG_PRESS_MS;
+      var tolerance = Number(input && input.tolerance) > 0 ? Number(input.tolerance) : LONG_PRESS_TOLERANCE;
+      return elapsed >= ms && moved <= tolerance;
+    }
+    function pullDecision(input) {
+      var dy = Number(input && input.dy) || 0;
+      var atTop = !(input && input.atTop === false);
+      var threshold = Number(input && input.threshold) > 0 ? Number(input.threshold) : PULL_THRESHOLD;
+      var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
+      if (!atTop || dy <= 0) return { distance: 0, trigger: false };
+      var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
+      return { distance, trigger: distance >= threshold };
+    }
+    function swipeBackDecision(input) {
+      var dx = Number(input && input.dx) || 0;
+      var dy = Number(input && input.dy) || 0;
+      var velocity = Number(input && input.velocity) || 0;
+      var distance = Number(input && input.distance) > 0 ? Number(input.distance) : SWIPE_BACK_DISTANCE;
+      var minVelocity = Number(input && input.velocityThreshold) > 0 ? Number(input.velocityThreshold) : SWIPE_BACK_VELOCITY;
+      if (dx <= 0) return false;
+      if (Math.abs(dy) > dx) return false;
+      return dx >= distance || velocity >= minVelocity;
+    }
+    function followOffset(dx, width) {
+      var limit = Math.max(80, (Number(width) || 360) / 3);
+      return Math.max(0, Math.min(limit, Math.round(Number(dx) || 0)));
+    }
+    function useLongPress(React, options) {
+      var opts = options || {};
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var firedRef = React.useRef ? React.useRef(false) : { current: false };
+      var state = React.useState(false);
+      var pressing = state[0], setPressing = state[1];
+      function clear() {
+        var st = ref.current;
+        if (st && st.timer) {
+          clearTimeout(st.timer);
+          st.timer = null;
+        }
+        ref.current = null;
+        if (pressing) setPressing(false);
+      }
+      React.useEffect(function() {
+        return clear;
+      }, []);
+      function onPointerDown(event) {
+        if (opts.disabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        firedRef.current = false;
+        var timer = setTimeout(function() {
+          var st = ref.current;
+          if (!st) return;
+          firedRef.current = true;
+          setPressing(true);
+          st.timer = null;
+          if (typeof opts.onLongPress === "function") opts.onLongPress({ clientX: st.x, clientY: st.y, target: st.target });
+        }, Number(opts.ms) > 0 ? Number(opts.ms) : LONG_PRESS_MS);
+        ref.current = { x: event.clientX, y: event.clientY, target: event.currentTarget, timer };
+      }
+      function onPointerMove(event) {
+        var st = ref.current;
+        if (!st) return;
+        var moved = Math.abs(event.clientX - st.x) + Math.abs(event.clientY - st.y);
+        var tolerance = Number(opts.tolerance) > 0 ? Number(opts.tolerance) : LONG_PRESS_TOLERANCE;
+        if (moved <= tolerance) return;
+        if (st.timer) clearTimeout(st.timer);
+        ref.current = null;
+      }
+      function onPointerUp() {
+        clear();
+      }
+      function onPointerCancel() {
+        clear();
+      }
+      return {
+        pressing,
+        /** 取一次「刚刚发生过长按」并复位：用于在 onClick 里吞掉长按之后紧跟的点击。 */
+        consume: function() {
+          var fired = firedRef.current;
+          firedRef.current = false;
+          return fired;
+        },
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel,
+          onPointerLeave: onPointerUp
+        }
+      };
+    }
+    function usePullToRefresh(React, options) {
+      var opts = options || {};
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var pullState = React.useState(0);
+      var pull = pullState[0], setPull = pullState[1];
+      var refreshState = React.useState(false);
+      var refreshing = refreshState[0], setRefreshing = refreshState[1];
+      function containerOf(event) {
+        return opts.containerRef && opts.containerRef.current || event.currentTarget;
+      }
+      function onPointerDown(event) {
+        if (opts.disabled || refreshing) return;
+        var node = containerOf(event);
+        var atTop = !node || node.scrollTop <= 0;
+        startRef.current = { y: event.clientY, x: event.clientX, atTop };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var dy = event.clientY - st.y;
+        var dx = event.clientX - st.x;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          startRef.current = null;
+          setPull(0);
+          return;
+        }
+        var verdict = pullDecision({ dy, atTop: st.atTop, threshold: opts.threshold, max: opts.max });
+        setPull(verdict.distance);
+        st.trigger = verdict.trigger;
+      }
+      function onPointerUp() {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st || !st.trigger) {
+          setPull(0);
+          return;
+        }
+        setRefreshing(true);
+        setPull(Number(opts.threshold) > 0 ? Number(opts.threshold) : PULL_THRESHOLD);
+        var result = null;
+        try {
+          result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
+        } catch (error) {
+          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
+        }
+        var done = function() {
+          setRefreshing(false);
+          setPull(0);
+        };
+        if (result && typeof result.then === "function") result.then(done, done);
+        else done();
+      }
+      return {
+        pull,
+        refreshing,
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel: onPointerUp
+        }
+      };
+    }
+    function useEdgeSwipeBack(React, options) {
+      var opts = options || {};
+      var enabled = opts.enabled !== false;
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var offsetState = React.useState(0);
+      var offset = offsetState[0], setOffset = offsetState[1];
+      function onPointerDown(event) {
+        if (!enabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
+        var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
+        if (event.clientX - rect.left > edge) return;
+        startRef.current = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var now = Date.now();
+        var dt = now - st.lastAt;
+        if (dt > 0) st.velocity = (event.clientX - st.lastX) / dt;
+        st.lastX = event.clientX;
+        st.lastAt = now;
+        var dx = event.clientX - st.x;
+        if (dx <= 0) {
+          setOffset(0);
+          return;
+        }
+        setOffset(followOffset(dx, st.width));
+      }
+      function onPointerUp(event) {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st) return;
+        var dx = event && typeof event.clientX === "number" ? event.clientX - st.x : 0;
+        var dy = event && typeof event.clientY === "number" ? event.clientY - st.y : 0;
+        var verdict = swipeBackDecision({ dx, dy, velocity: st.velocity, distance: opts.distance, velocityThreshold: opts.velocityThreshold });
+        setOffset(0);
+        if (verdict && typeof opts.onBack === "function") opts.onBack();
+      }
+      return {
+        offset,
+        handlers: enabled ? { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: function() {
+          startRef.current = null;
+          setOffset(0);
+        } } : {}
+      };
+    }
+    module2.exports = {
+      LONG_PRESS_MS,
+      LONG_PRESS_TOLERANCE,
+      PULL_THRESHOLD,
+      PULL_MAX,
+      SWIPE_BACK_DISTANCE,
+      SWIPE_BACK_EDGE,
+      longPressDecision,
+      pullDecision,
+      swipeBackDecision,
+      followOffset,
+      useLongPress,
+      usePullToRefresh,
+      useEdgeSwipeBack
+    };
+  }
+});
+
+// packages/addons/lib/panel-host.cjs
+var require_panel_host = __commonJS({
+  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
+    "use strict";
+    var gestures = require_gestures();
+    var STYLES = [
+      // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
+      // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
+      // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
+      ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      ".wbpanel-base[hidden]{display:none}",
+      // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
+      // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
+      // 这里的默认值只用于没量到盒子时的兜底。
+      ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
+      ".wbpanel[data-kind=bottom]{align-items:flex-end}",
+      ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
+      ".wbpanel[data-kind=full]{align-items:stretch}",
+      ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
+      ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
+      ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
+      // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
+      // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
+      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,62%);max-height:92%;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
+      ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
+      // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
+      ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
+      '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
+      ".wbpanel-grab:active{cursor:grabbing}",
+      "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
+      ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
+      ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
+      ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
+      ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
+      ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
+      ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
+      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+      // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
+      ".wbpanel-body{transition:transform .16s ease-out}",
+      ".wbpanel-body[data-swiping=1]{transition:none}",
+      "@media (prefers-reduced-motion: no-preference){.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
+    ].join("\n");
+    function createStore(initial) {
+      var panels = Array.isArray(initial) ? initial.slice() : [];
+      var listeners2 = [];
+      var seq = 0;
+      function snapshot() {
+        return panels;
+      }
+      function emit() {
+        var list = listeners2.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i](panels);
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[panel-stack] \u8BA2\u9605\u8005\u629B\u9519", error);
+          }
+        }
+      }
+      var store = {
+        /** 当前栈（自底向上）。 */
+        get list() {
+          return panels;
+        },
+        depth: function() {
+          return panels.length;
+        },
+        top: function() {
+          return panels.length ? panels[panels.length - 1] : null;
+        },
+        subscribe: function(fn) {
+          listeners2.push(fn);
+          return function() {
+            var index = listeners2.indexOf(fn);
+            if (index >= 0) listeners2.splice(index, 1);
+          };
+        },
+        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
+        push: function(panel) {
+          if (!panel) return null;
+          var item = panel;
+          if (!item.id) {
+            seq += 1;
+            item = Object.assign({}, panel, { id: "panel-" + seq });
+          }
+          panels = panels.concat([item]);
+          emit();
+          return item;
+        },
+        /**
+         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
+         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
+         */
+        pop: function(id) {
+          if (!panels.length) return null;
+          var index = panels.length - 1;
+          if (id !== void 0 && id !== null) {
+            for (var i = panels.length - 1; i >= 0; i -= 1) {
+              if (panels[i] && panels[i].id === id) {
+                index = i;
+                break;
+              }
+            }
+            if (!panels[index] || panels[index].id !== id) return null;
+          }
+          var removed = panels[index];
+          if (removed && typeof removed.onClose === "function") {
+            try {
+              removed.onClose();
+            } catch (error) {
+              if (typeof console !== "undefined") console.error("[panel-stack] onClose \u629B\u9519", error);
+            }
+          }
+          panels = panels.slice(0, index).concat(panels.slice(index + 1));
+          emit();
+          return removed;
+        },
+        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
+        closeAll: function() {
+          while (panels.length) store.pop();
+        },
+        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
+        replace: function(panel) {
+          if (!panels.length) return store.push(panel);
+          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
+          panels = panels.slice(0, panels.length - 1).concat([item]);
+          emit();
+          return item;
+        },
+        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
+        find: function(id) {
+          for (var i = panels.length - 1; i >= 0; i -= 1) {
+            if (panels[i] && panels[i].id === id) return panels[i];
+          }
+          return null;
+        }
+      };
+      return store;
+    }
+    function usePanels(React, store) {
+      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
+      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
+        return store.list;
+      }) : (function() {
+        var state = React.useState(store.list);
+        React.useEffect(function() {
+          return store.subscribe(function(next) {
+            state[1](next);
+          });
+        }, [store]);
+        return state[0];
+      })();
+      return { list: list || [], depth: (list || []).length };
+    }
+    function PanelHost(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var store = props.store;
+      var state = usePanels(React, store);
+      var list = state.list || [];
+      var doc = typeof document !== "undefined" ? document : null;
+      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
+      var locked = React.useRef ? React.useRef(false) : { current: false };
+      var baseRef = React.useRef ? React.useRef(null) : { current: null };
+      var boxState = React.useState(null);
+      var box = boxState[0], setBox = boxState[1];
+      React.useEffect(function() {
+        if (!list.length || !doc || typeof window === "undefined") return void 0;
+        function measure() {
+          var target = baseRef.current;
+          if (target) target = target.parentElement;
+          while (target && typeof target.getBoundingClientRect === "function") {
+            var box2 = target.getBoundingClientRect();
+            if (box2.width >= 1 && box2.height >= 1) {
+              setBox({ left: Math.round(box2.left), top: Math.round(box2.top), width: Math.round(box2.width), height: Math.round(box2.height) });
+              return;
+            }
+            target = target.parentElement;
+          }
+        }
+        measure();
+        window.addEventListener("resize", measure);
+        window.addEventListener("orientationchange", measure);
+        return function() {
+          window.removeEventListener("resize", measure);
+          window.removeEventListener("orientationchange", measure);
+        };
+      }, [list.length]);
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        function onKey(event) {
+          if (event.key !== "Escape") return;
+          var top = store.top();
+          if (!top) return;
+          if (top.dismissible === false) return;
+          event.stopPropagation();
+          store.pop();
+        }
+        doc.addEventListener("keydown", onKey, true);
+        return function() {
+          doc.removeEventListener("keydown", onKey, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!doc || !doc.body) return void 0;
+        if (list.length && !locked.current) {
+          locked.current = true;
+          lastFocus.current = doc.activeElement || null;
+          doc.body.setAttribute("data-wb-panel-lock", "1");
+          var prev = doc.body.style.overflow;
+          doc.body.style.overflow = "hidden";
+          return function() {
+            doc.body.style.overflow = prev;
+            doc.body.removeAttribute("data-wb-panel-lock");
+            locked.current = false;
+            var back = lastFocus.current;
+            if (back && typeof back.focus === "function") {
+              try {
+                back.focus();
+              } catch (error) {
+              }
+            }
+            lastFocus.current = null;
+          };
+        }
+        return void 0;
+      }, [list.length]);
+      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
+      function grabProps(panel) {
+        return {
+          className: "wbpanel-grab",
+          role: "separator",
+          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
+          onPointerDown: function(event) {
+            var surface = event.currentTarget.parentElement;
+            var layer = surface && surface.parentElement;
+            if (!surface || !layer) return;
+            var box2 = layer.getBoundingClientRect();
+            if (box2.height < 1) return;
+            var saved = dragHeights.current[panel.id];
+            var startH = saved ? saved : box2.height * 0.62;
+            var startY = event.clientY;
+            if (event.currentTarget.setPointerCapture) {
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+            layer.setAttribute("data-resizing", "1");
+            function move(moveEvent) {
+              var next = startH + (startY - moveEvent.clientY);
+              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
+              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
+              dragHeights.current[panel.id] = Math.round(next / box2.height * 100) + "%";
+            }
+            function end() {
+              layer.removeAttribute("data-resizing");
+              window.removeEventListener("pointermove", move);
+              window.removeEventListener("pointerup", end);
+              window.removeEventListener("pointercancel", end);
+            }
+            window.addEventListener("pointermove", move);
+            window.addEventListener("pointerup", end);
+            window.addEventListener("pointercancel", end);
+            event.preventDefault();
+          }
+        };
+      }
+      function swipeBackProps(panel) {
+        if (panel.kind !== "full" && panel.kind !== "right") return {};
+        if (panel.dismissible === false) return {};
+        var start = null;
+        return {
+          onPointerDown: function(event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            var body = event.currentTarget;
+            var rect = body.getBoundingClientRect();
+            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
+            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+            body.setAttribute("data-swiping", "1");
+            if (body.setPointerCapture) {
+              try {
+                body.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+          },
+          onPointerMove: function(event) {
+            if (!start) return;
+            var now = Date.now();
+            var dt = now - start.lastAt;
+            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
+            start.lastX = event.clientX;
+            start.lastAt = now;
+            var dx = event.clientX - start.x;
+            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
+          },
+          onPointerUp: function(event) {
+            if (!start) return;
+            var body = event.currentTarget;
+            var dx = event.clientX - start.x;
+            var dy = event.clientY - start.y;
+            var velocity = start.velocity;
+            start = null;
+            body.removeAttribute("data-swiping");
+            body.style.transform = "none";
+            if (gestures.swipeBackDecision({ dx, dy, velocity })) store.pop(panel.id);
+          },
+          onPointerCancel: function(event) {
+            start = null;
+            event.currentTarget.removeAttribute("data-swiping");
+            event.currentTarget.style.transform = "none";
+          }
+        };
+      }
+      function renderPanel(panel) {
+        var kind = panel.kind || "bottom";
+        var dismissible = panel.dismissible !== false;
+        var place = box ? { left: box.left + "px", top: box.top + "px", width: box.width + "px", height: box.height + "px" } : null;
+        var savedH = dragHeights.current[panel.id];
+        if (place && kind === "bottom" && savedH) place["--wbpanel-h"] = savedH;
+        return h2("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id, style: place || void 0 }, [
+          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
+            store.pop(panel.id);
+          } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
+          h2("section", Object.assign({
+            className: "wbpanel-body",
+            key: "body",
+            role: kind === "dialog" ? "dialog" : "region",
+            "aria-modal": "true",
+            "aria-label": typeof panel.title === "string" ? panel.title : void 0
+          }, swipeBackProps(panel)), [
+            kind === "bottom" ? h2("div", { key: "grab", ...grabProps(panel) }) : null,
+            panel.title || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, [
+              h2("div", { className: "wbpanel-title", key: "title" }, panel.title || ""),
+              panel.headExtra || null,
+              dismissible ? h2("button", { type: "button", className: "wbpanel-close", key: "close", "aria-label": "\u5173\u95ED", onClick: function() {
+                store.pop(panel.id);
+              } }, "\xD7") : null
+            ]) : null,
+            h2("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
+              store.pop(panel.id);
+            }, store, panel }) : panel.children || null)
+          ])
+        ]);
+      }
+      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, [
+        h2("div", { className: "wbpanel-base", key: "base", ref: baseRef, hidden: list.some(function(panel) {
+          return panel.kind === "full" || panel.hideBase;
+        }) }, props.children)
+      ].concat(list.map(renderPanel)));
+    }
+    module2.exports = {
+      styles: STYLES,
+      createStore,
+      usePanels,
+      PanelHost
+    };
+  }
+});
+
 // packages/shell/client/inventory-page.cjs
 var require_inventory_page = __commonJS({
   "packages/shell/client/inventory-page.cjs"(exports2, module2) {
@@ -17962,6 +18560,7 @@ var require_inventory_page = __commonJS({
     var pickTitle2 = require_title_text().pickTitle;
     var inventory = require_views_inventory();
     var injectStyles = require_inject_styles();
+    var PS = require_panel_host();
     var STYLE_ID = "wb-inventory-style";
     var STYLE = [
       ".wbvi{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}",
@@ -18001,7 +18600,22 @@ var require_inventory_page = __commonJS({
       ".wbvi-matrix td.mono{text-align:left;font-family:ui-monospace,Menlo,monospace}",
       ".wbvi-matrix .hit{color:var(--wb-accent);font-weight:600}",
       "@container wbvi (max-width:1080px){.wbvi-body{grid-template-columns:200px minmax(0,1fr)}.wbvi-pane.side{grid-column:1/-1;max-height:340px}}",
-      "@container wbvi (max-width:760px){.wbvi-body{grid-template-columns:minmax(0,1fr)}.wbvi-pane.side{max-height:none}}"
+      "@container wbvi (max-width:760px){.wbvi-body{grid-template-columns:minmax(0,1fr)}.wbvi-pane.side{max-height:none}}",
+      // 窄档（粗指针或可用宽度 < 760）改「屏 + 面板栈」：插件列表是一屏，点进去是全屏面板，
+      // 返回/右滑退出都由共享面板栈负责，页面自己不再维护一套开关状态。
+      ".wbvi.is-compact{overflow:hidden}",
+      ".wbvi-list{display:flex;flex-direction:column;gap:8px;padding:2px;overflow:auto;min-height:0;flex:1}",
+      ".wbvi-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);padding:12px;text-align:left;color:var(--wb-text);cursor:pointer}",
+      ".wbvi-card:active{background:var(--wb-surface)}",
+      ".wbvi-card-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}",
+      ".wbvi-card-m{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--wb-muted)}",
+      ".wbvi-screen{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;padding:10px;overflow:auto}",
+      ".wbvi-screen-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}",
+      ".wbvi-back{border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);border-radius:8px;min-height:var(--wb-ctl-h-md,32px);min-width:var(--wb-ctl-h-md,32px);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
+      ".wbvi.is-compact .wbvi-pane{border:0;background:transparent;overflow:visible;min-height:0}",
+      ".wbvi.is-compact .wbvi-pane-h{display:none}",
+      ".wbvi.is-compact .wbvi-pane-b{overflow:visible;padding:0}",
+      ".wbvi.is-compact .wbvi-table{font-size:12px}"
     ].join("\n");
     function label(value) {
       if (!value) return "";
@@ -18239,6 +18853,87 @@ var require_inventory_page = __commonJS({
           h2("div", { key: "note", className: "wbvi-mono", style: { paddingTop: 8, whiteSpace: "normal" } }, t("views_sim_note"))
         ];
       }
+      var compact = engine.isCompact(model.current);
+      var panels = React.useRef(null);
+      if (!panels.current) panels.current = PS.createStore();
+      var live = React.useRef(view);
+      live.current = view;
+      function pluginTitle(key) {
+        var hit = null;
+        plugins.forEach(function(plugin) {
+          if (plugin.key === key) hit = plugin;
+        });
+        return hit ? pickTitle2(hit.title, lang) || hit.key : key;
+      }
+      function openPlugin(key) {
+        pick(key, "");
+        panels.current.push({ id: "inv-" + key, kind: "full", title: pluginTitle(key), render: renderDetailScreen });
+      }
+      function renderDetailScreen() {
+        var current = live.current;
+        var plugin = null;
+        plugins.forEach(function(item) {
+          if (item.key === current.plugin) plugin = item;
+        });
+        return h2("div", { className: "wbvi-screen" }, [
+          h2("div", { className: "wbvi-screen-h", key: "h" }, [
+            h2("button", { key: "b", className: "wbvi-back", type: "button", "aria-label": t("views_back"), onClick: function() {
+              panels.current.pop();
+            } }, "\u2039"),
+            h2("span", { key: "t" }, plugin ? pickTitle2(plugin.title, lang) || plugin.key : current.plugin),
+            h2("span", { className: "wbvi-grow", key: "g" }),
+            plugin && plugin.error ? h2("span", { key: "e", className: "wbvi-tag err" }, "error") : null
+          ]),
+          h2("div", { key: "body", style: { display: "flex", flexDirection: "column", gap: 10 } }, [middle, side])
+        ]);
+      }
+      function compactBar() {
+        return h2("div", { className: "wbvi-bar", key: "bar" }, [
+          h2("span", { className: "wbvi-chip err", key: "e" }, t("views_stat_error") + " " + countBy(issues, "error")),
+          h2("span", { className: "wbvi-chip warn", key: "w" }, t("views_stat_warn") + " " + countBy(issues, "warn")),
+          h2("span", { className: "wbvi-chip", key: "p" }, t("views_stat_plugins") + " " + model.totals.plugins),
+          h2("span", { className: "wbvi-grow", key: "g" }),
+          model.current ? h2("span", { className: "wbvi-chip", key: "c" }, model.current.width + "\xD7" + model.current.height) : null
+        ]);
+      }
+      function renderCompact() {
+        var current = live.current;
+        var plugin = null;
+        plugins.forEach(function(item) {
+          if (item.key === current.plugin) plugin = item;
+        });
+        return h2(
+          PS.PanelHost,
+          { h: h2, React, store: panels.current },
+          h2("div", { className: "wbvi-list", "data-wb-layout": "compact" }, plugins.map(function(item) {
+            var errors = countBy(item.issues, "error");
+            var warns = countBy(item.issues, "warn");
+            return h2("button", {
+              key: item.key,
+              type: "button",
+              className: "wbvi-card",
+              "data-wb-layout": "compact",
+              onClick: function() {
+                openPlugin(item.key);
+              }
+            }, [
+              h2("span", { className: "wbvi-card-h", key: "h" }, [
+                h2("span", { className: "wbvi-dot " + (errors ? "err" : warns ? "warn" : "ok"), key: "d" }),
+                h2("span", { className: "wbvi-grow", key: "n" }, pickTitle2(item.title, lang) || item.key)
+              ]),
+              h2("span", { className: "wbvi-card-m", key: "m" }, [
+                h2("span", { className: "wbvi-tag", key: "v" }, t("views_stat_views") + " " + item.views.length),
+                h2("span", { className: "wbvi-tag", key: "vr" }, t("views_stat_variants") + " " + item.views.reduce(function(sum, one) {
+                  return sum + one.variants.length;
+                }, 0)),
+                errors ? h2("span", { key: "e", className: "wbvi-tag err" }, "E " + errors) : null,
+                warns ? h2("span", { key: "w", className: "wbvi-tag warn" }, "W " + warns) : null
+              ])
+            ]);
+          }))
+        );
+      }
+      if (compact) return h2("div", { className: "wbvi is-compact" }, [compactBar(), renderCompact()]);
       return h2("div", { className: "wbvi", style: { containerType: "inline-size", containerName: "wbvi" } }, [
         h2("div", { className: "wbvi-bar", key: "bar" }, [
           h2("span", { className: "wbvi-chip err", key: "e" }, t("views_stat_error") + " " + countBy(issues, "error")),

@@ -16,6 +16,7 @@ var engine = require("../../addons/lib/display-variants.cjs");
 var pickTitle = require("./title-text.cjs").pickTitle;
 var inventory = require("./views-inventory.cjs");
 var injectStyles = require("../../addons/lib/inject-styles.cjs");
+var PS = require("../../addons/lib/panel-host.cjs");
 
 var STYLE_ID = "wb-inventory-style";
 var STYLE = [
@@ -57,6 +58,21 @@ var STYLE = [
   ".wbvi-matrix .hit{color:var(--wb-accent);font-weight:600}",
   "@container wbvi (max-width:1080px){.wbvi-body{grid-template-columns:200px minmax(0,1fr)}.wbvi-pane.side{grid-column:1/-1;max-height:340px}}",
   "@container wbvi (max-width:760px){.wbvi-body{grid-template-columns:minmax(0,1fr)}.wbvi-pane.side{max-height:none}}",
+  // 窄档（粗指针或可用宽度 < 760）改「屏 + 面板栈」：插件列表是一屏，点进去是全屏面板，
+  // 返回/右滑退出都由共享面板栈负责，页面自己不再维护一套开关状态。
+  ".wbvi.is-compact{overflow:hidden}",
+  ".wbvi-list{display:flex;flex-direction:column;gap:8px;padding:2px;overflow:auto;min-height:0;flex:1}",
+  ".wbvi-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);padding:12px;text-align:left;color:var(--wb-text);cursor:pointer}",
+  ".wbvi-card:active{background:var(--wb-surface)}",
+  ".wbvi-card-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}",
+  ".wbvi-card-m{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--wb-muted)}",
+  ".wbvi-screen{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;padding:10px;overflow:auto}",
+  ".wbvi-screen-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}",
+  ".wbvi-back{border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);border-radius:8px;min-height:var(--wb-ctl-h-md,32px);min-width:var(--wb-ctl-h-md,32px);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
+  ".wbvi.is-compact .wbvi-pane{border:0;background:transparent;overflow:visible;min-height:0}",
+  ".wbvi.is-compact .wbvi-pane-h{display:none}",
+  ".wbvi.is-compact .wbvi-pane-b{overflow:visible;padding:0}",
+  ".wbvi.is-compact .wbvi-table{font-size:12px}",
 ].join("\n");
 
 function label(value) {
@@ -284,6 +300,83 @@ module.exports = function InventoryPage(deps) {
       h("div", { key: "note", className: "wbvi-mono", style: { paddingTop: 8, whiteSpace: "normal" } }, t("views_sim_note")),
     ];
   }
+
+  // —— 窄档：屏 + 面板栈 ——
+  // 判据直接读宿主下发的描述符（粗指针或可用宽度 < 760），不看容器查询：
+  // 容器查询只能改样式，换不了结构，而窄档要的是「一次只显示一屏」。
+  var compact = engine.isCompact(model.current);
+  var panels = React.useRef(null);
+  if (!panels.current) panels.current = PS.createStore();
+  // 面板的 render 在 push 时就固定了闭包，标签页切换后要读最新状态，所以走 ref。
+  var live = React.useRef(view);
+  live.current = view;
+
+  function pluginTitle(key) {
+    var hit = null;
+    plugins.forEach(function (plugin) { if (plugin.key === key) hit = plugin; });
+    return hit ? pickTitle(hit.title, lang) || hit.key : key;
+  }
+
+  function openPlugin(key) {
+    pick(key, "");
+    panels.current.push({ id: "inv-" + key, kind: "full", title: pluginTitle(key), render: renderDetailScreen });
+  }
+
+  function renderDetailScreen() {
+    var current = live.current;
+    var plugin = null;
+    plugins.forEach(function (item) { if (item.key === current.plugin) plugin = item; });
+    return h("div", { className: "wbvi-screen" }, [
+      h("div", { className: "wbvi-screen-h", key: "h" }, [
+        h("button", { key: "b", className: "wbvi-back", type: "button", "aria-label": t("views_back"), onClick: function () { panels.current.pop(); } }, "‹"),
+        h("span", { key: "t" }, plugin ? (pickTitle(plugin.title, lang) || plugin.key) : current.plugin),
+        h("span", { className: "wbvi-grow", key: "g" }),
+        plugin && plugin.error ? h("span", { key: "e", className: "wbvi-tag err" }, "error") : null,
+      ]),
+      h("div", { key: "body", style: { display: "flex", flexDirection: "column", gap: 10 } }, [middle, side]),
+    ]);
+  }
+
+  function compactBar() {
+    return h("div", { className: "wbvi-bar", key: "bar" }, [
+      h("span", { className: "wbvi-chip err", key: "e" }, t("views_stat_error") + " " + countBy(issues, "error")),
+      h("span", { className: "wbvi-chip warn", key: "w" }, t("views_stat_warn") + " " + countBy(issues, "warn")),
+      h("span", { className: "wbvi-chip", key: "p" }, t("views_stat_plugins") + " " + model.totals.plugins),
+      h("span", { className: "wbvi-grow", key: "g" }),
+      model.current ? h("span", { className: "wbvi-chip", key: "c" }, model.current.width + "×" + model.current.height) : null,
+    ]);
+  }
+
+  function renderCompact() {
+    var current = live.current;
+    var plugin = null;
+    plugins.forEach(function (item) { if (item.key === current.plugin) plugin = item; });
+    return h(PS.PanelHost, { h: h, React: React, store: panels.current },
+      h("div", { className: "wbvi-list", "data-wb-layout": "compact" }, plugins.map(function (item) {
+        var errors = countBy(item.issues, "error");
+        var warns = countBy(item.issues, "warn");
+        return h("button", {
+          key: item.key,
+          type: "button",
+          className: "wbvi-card",
+          "data-wb-layout": "compact",
+          onClick: function () { openPlugin(item.key); },
+        }, [
+          h("span", { className: "wbvi-card-h", key: "h" }, [
+            h("span", { className: "wbvi-dot " + (errors ? "err" : warns ? "warn" : "ok"), key: "d" }),
+            h("span", { className: "wbvi-grow", key: "n" }, pickTitle(item.title, lang) || item.key),
+          ]),
+          h("span", { className: "wbvi-card-m", key: "m" }, [
+            h("span", { className: "wbvi-tag", key: "v" }, t("views_stat_views") + " " + item.views.length),
+            h("span", { className: "wbvi-tag", key: "vr" }, t("views_stat_variants") + " " + item.views.reduce(function (sum, one) { return sum + one.variants.length; }, 0)),
+            errors ? h("span", { key: "e", className: "wbvi-tag err" }, "E " + errors) : null,
+            warns ? h("span", { key: "w", className: "wbvi-tag warn" }, "W " + warns) : null,
+          ]),
+        ]);
+      })));
+  }
+
+  if (compact) return h("div", { className: "wbvi is-compact" }, [compactBar(), renderCompact()]);
 
   return h("div", { className: "wbvi", style: { containerType: "inline-size", containerName: "wbvi" } }, [
     h("div", { className: "wbvi-bar", key: "bar" }, [

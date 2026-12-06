@@ -183,27 +183,50 @@ check("问题清单按严重度排序并可筛掉提示", () => {
   assert.ok(inventory.collectIssues(model, "error").every((item) => item.severity === "error"));
 });
 
-check("页面能渲染出一棵树（冒烟）", async () => {
+const renderPage = async (display) => {
   // 页面里有 hooks，必须用垫片渲染；且模块里的 require("react") 要换成垫片，
   // 否则打进真实 React 会因为不在组件体内调用 hook 报「Invalid hook call」。
   const { createReact, loadCjs } = await import("./data-ui-harness.mjs");
   const rt = createReact();
   const sandboxGlobals = {
-    document: { head: { appendChild() {} }, getElementById: () => null, createElement: () => ({ setAttribute() {}, textContent: "" }) },
+    document: {
+      head: { appendChild() {} },
+      body: { style: {} },
+      getElementById: () => null,
+      createElement: () => ({ setAttribute() {}, textContent: "", style: {}, appendChild() {}, addEventListener() {}, removeEventListener() {} }),
+      addEventListener() {},
+      removeEventListener() {},
+      documentElement: { dataset: {}, style: { setProperty() {} } },
+    },
   };
   const page = loadCjs("packages/shell/client/inventory-page.cjs", { react: rt.React }, sandboxGlobals);
-  const tree = rt.mount(page, {
+  return rt.mount(page, {
     jsx: { jsx: rt.React.createElement, jsxs: rt.React.createElement, Fragment: rt.React.Fragment },
     React: rt.React,
     h: rt.React.createElement,
     t: (key) => key,
     lang: "zh",
-    snapshot: () => ({ domains: [DOMAIN], addons: [ADDON], slots: SLOTS, contributions: [], display: { width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" } }),
+    snapshot: () => ({ domains: [DOMAIN], addons: [ADDON], slots: SLOTS, contributions: [], display: display }),
   });
+};
+
+check("宽档渲染三栏骨架（冒烟）", async () => {
+  const tree = await renderPage({ width: 1440, height: 900, pointer: "fine", hover: true, platform: "web" });
   assert.ok(tree && typeof tree === "object", "页面没有返回元素");
   const text = JSON.stringify(tree);
   assert.ok(text.includes("wbvi-body"), "缺少三栏骨架");
-  assert.ok(text.includes("390"), "没有把当前设备尺寸画出来");
+  assert.ok(text.includes("1440"), "没有把当前设备尺寸画出来");
+  assert.ok(!text.includes("wbvi-list"), "宽档不该走屏栈");
+});
+
+check("窄档渲染屏 + 面板栈：卡片列表一屏，点开才进详情", async () => {
+  const tree = await renderPage({ width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" });
+  const text = JSON.stringify(tree);
+  assert.ok(text.includes("wbvi is-compact"), "窄档要打 compact 标记");
+  assert.ok(text.includes("wbvi-list"), "窄档首屏是卡片列表");
+  assert.ok(text.includes('"data-wb-layout":"compact"'), "卡片要带窄档标记，样式才跟得上");
+  assert.ok(!text.includes("wbvi-body"), "窄档不能再压三栏");
+  assert.ok(text.includes("390"), "窄档也要显示当前设备尺寸");
 });
 
 let failed = 0;
