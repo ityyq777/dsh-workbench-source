@@ -34,6 +34,7 @@ var set = icons.create("wbs", {
   "code-2": require("lucide-react/icons/code-xml").default,
   globe: require("lucide-react/icons/globe").default,
   copy: require("lucide-react/icons/copy").default,
+  move: require("lucide-react/icons/move").default,
 }, { classNameAppend: true, tabIcon: true });
 
 module.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label, tabIcon: set.tabIcon };

@@ -137,6 +137,8 @@ module.exports = function createCommon(prefix) {
     fmtTime: fmtTime,
     Switch: require("./switch.cjs").Switch,
     switchStyles: require("./switch.cjs").styles,
+    IconToggle: require("./icon-toggle.cjs").IconToggle,
+    iconToggleStyles: require("./icon-toggle.cjs").styles,
     NumberField: require("./number-field.cjs").NumberField,
     numberFieldStyles: require("./number-field.cjs").styles,
     validateNumber: require("./number-field.cjs").validateNumber,

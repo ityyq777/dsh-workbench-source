@@ -749,6 +749,54 @@ var require_switch = __commonJS({
   }
 });
 
+// packages/addons/lib/icon-toggle.cjs
+var require_icon_toggle = __commonJS({
+  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
+    "use strict";
+    var ICON_TOGGLE_STYLES = [
+      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted,#6b7280);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
+      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 12%,transparent);color:var(--wb-accent,#2563eb)}",
+      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#2563eb) 46%,transparent);color:var(--wb-accent,#2563eb)}",
+      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 24%,transparent)}",
+      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:1px}",
+      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
+    ];
+    function pickIcon(props) {
+      if (props.icon) return props.icon;
+      if (typeof props.Icon === "function" && props.name) {
+        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
+      }
+      return null;
+    }
+    function IconToggle(props) {
+      var h = props.h;
+      var on = props.on === true || props.on === "true";
+      var disabled = !!props.disabled;
+      var label = props.label || props.title || "";
+      return h(
+        "button",
+        {
+          type: "button",
+          role: "button",
+          "aria-pressed": on ? "true" : "false",
+          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
+          disabled,
+          title: props.title || label || void 0,
+          "aria-label": label || void 0,
+          onClick: function(e) {
+            e.preventDefault();
+            if (disabled) return;
+            if (typeof props.onClick === "function") props.onClick(!on);
+          }
+        },
+        pickIcon(props)
+      );
+    }
+    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
+  }
+});
+
 // packages/addons/lib/number-field.cjs
 var require_number_field = __commonJS({
   "packages/addons/lib/number-field.cjs"(exports2, module2) {
@@ -1054,6 +1102,8 @@ var require_client_common = __commonJS({
         fmtTime,
         Switch: require_switch().Switch,
         switchStyles: require_switch().styles,
+        IconToggle: require_icon_toggle().IconToggle,
+        iconToggleStyles: require_icon_toggle().styles,
         NumberField: require_number_field().NumberField,
         numberFieldStyles: require_number_field().styles,
         validateNumber: require_number_field().validateNumber,

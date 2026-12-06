@@ -773,11 +773,13 @@ test("凭据类型一类一色：每种类型带自己的 k-<类型> 类，颜�
   // 样式侧：八种类型各一个色相变量，且只用主题 token（不许出现写死色值）。
   const styles = fs.readFileSync(new URL("../client/ui/styles.cjs", import.meta.url), "utf8");
   for (const kind of K.CREATABLE_KINDS) {
-    assert.match(styles, new RegExp("\\.wbv-pill\\.k-" + kind + "\\{--wb-kind:"), "缺少 k-" + kind + " 的色相定义");
+    assert.match(styles, new RegExp("\\.wb-root \\.wbv-pill\\.k-" + kind + "\\{--wb-kind:"), "缺少 k-" + kind + " 的色相定义");
   }
-  const kindBlock = styles.slice(styles.indexOf(".wbv-pill.k-password"), styles.indexOf(".wbv-pill.bad") + 4000);
+  // 必须挂在 .wb-root 下：宿主对 .wbv-pill 有同特异度的通用外观规则且后注入，不加限定就会被盖成灰白。
+  assert.match(styles, /\.wb-root \.wbv-pill\[class\*=' k-'\]\{background:color-mix\(in srgb,var\(--wb-kind/, "类型底色必须用 .wb-root 提升特异度");
+  const kindStart = styles.indexOf(".wb-root .wbv-pill.k-password");
+  const kindBlock = styles.slice(kindStart, kindStart + 4000);
   assert.doesNotMatch(kindBlock, /#[0-9a-fA-F]{3,6}\b/, "类型胶囊颜色不得写死十六进制色值");
-  assert.match(styles, /\.wbv-pill\[class\*=' k-'\]\{background:color-mix\(in srgb,var\(--wb-kind/);
 });
 
 test("凭据集页：关联备注能在弹窗里逐条填，详情表有「本凭据集备注」列", () => {

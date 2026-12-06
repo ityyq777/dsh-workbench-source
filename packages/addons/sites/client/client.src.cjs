@@ -2,7 +2,7 @@
 var React = require("react");
 var h = React.createElement;
 var TagFilter = require("./ui/tagfilter.cjs");
-var SW = require("../../lib/switch.cjs");
+var IT = require("../../lib/icon-toggle.cjs");
 var SP = require("../../lib/split-panel.cjs");
 var createOverlay = require("../../lib/overlay.cjs");
 var staged = require("../../lib/staged-dialog.cjs");
@@ -837,12 +837,14 @@ var staged = require("../../lib/staged-dialog.cjs");
           h("div", { className: "wbs-tree-top" },
             h("span", { className: "wbs-tree-title" }, h(Icon, { name: "folder-tree", size: 13 }), text(lang, "directory")),
             h("span", { className: "wbs-grow" }),
+            h(IT.IconToggle, {
+              h: h, on: moveMode, icon: h(Icon, { name: "move", size: 14 }),
+              label: text(lang, "moveMode"), title: text(lang, "moveModeTip"),
+              onClick: function (next) { setMoveMode(next); dragRef.current = ""; },
+            }),
             h("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function () { setDirDlg({ mode: "create", parentId: "0", name: "" }); } }, h(Icon, { name: "folder-plus", size: 13 })),
             h("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h(Icon, { name: "refresh", size: 13 })),
             h("button", { className: "wbs-mini", title: text(lang, "collapseTree"), onClick: function () { setTreeCollapsed(true); } }, h(Icon, { name: "chevron-left", size: 13 })),
-          ),
-          h("div", { className: "wbs-tree-sub" },
-            h(SW.Switch, { h: h, checked: moveMode, onChange: function (next) { setMoveMode(next); dragRef.current = ""; }, label: text(lang, "moveMode"), title: text(lang, "moveModeTip"), className: "wbs-move-switch" }),
           ),
           h("div", { className: "wbs-tree-scroll" },
           (kids["0"] || []).map(function (node) { return renderNode(node, 1); }),

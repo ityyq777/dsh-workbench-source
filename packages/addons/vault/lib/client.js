@@ -1869,16 +1869,20 @@ var require_styles = __commonJS({
       ".wbv-pill.warn{background:color-mix(in srgb,var(--wb-warn) 18%,transparent);color:var(--wb-warn)}",
       ".wbv-pill.bad{background:color-mix(in srgb,var(--wb-danger) 16%,transparent);color:var(--wb-danger)}",
       /* 凭据类型一色一类：八种类型各取一个色相，全部由主题 token 混出（不写死颜色）。
-         文字色与 currentColor 混合，浅色/深色主题下都能保持对比度。 */
-      ".wbv-pill.k-password{--wb-kind:var(--wb-accent)}",
-      ".wbv-pill.k-account{--wb-kind:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-ok))}",
-      ".wbv-pill.k-token{--wb-kind:var(--wb-ok)}",
-      ".wbv-pill.k-app_password{--wb-kind:color-mix(in srgb,var(--wb-ok) 55%,var(--wb-warn))}",
-      ".wbv-pill.k-phone{--wb-kind:var(--wb-warn)}",
-      ".wbv-pill.k-api_key{--wb-kind:color-mix(in srgb,var(--wb-warn) 52%,var(--wb-danger))}",
-      ".wbv-pill.k-id_card{--wb-kind:var(--wb-danger)}",
-      ".wbv-pill.k-other{--wb-kind:var(--wb-muted)}",
-      ".wbv-pill[class*=' k-']{background:color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 16%,transparent);color:color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 74%,currentColor);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 26%,transparent)}",
+         文字色与 currentColor 混合，浅色/深色主题下都能保持对比度。
+         注意：宿主对 .wbv-pill 还有一条通用规则（`.wb-root .wbv-pill{background:currentColor 5%;color:inherit}`，
+         packages/shell/client/styles.cjs），它与这里的类选择器同特异度且后注入，会把类型底色和文字全部盖掉，
+         只剩 inset 色环——这就是「颜色区分不明显」的根因。所以类型色规则一律挂在 `.wb-root` 下（0,3,0），
+         稳压宿主的通用 pill 外观。 */
+      ".wb-root .wbv-pill.k-password{--wb-kind:var(--wb-accent)}",
+      ".wb-root .wbv-pill.k-account{--wb-kind:var(--dsw-alias-state-business-primary,color-mix(in srgb,var(--wb-accent) 45%,var(--wb-ok)))}",
+      ".wb-root .wbv-pill.k-token{--wb-kind:var(--wb-ok)}",
+      ".wb-root .wbv-pill.k-app_password{--wb-kind:color-mix(in srgb,var(--wb-ok) 55%,var(--wb-warn))}",
+      ".wb-root .wbv-pill.k-phone{--wb-kind:var(--wb-warn)}",
+      ".wb-root .wbv-pill.k-api_key{--wb-kind:color-mix(in srgb,var(--wb-warn) 52%,var(--wb-danger))}",
+      ".wb-root .wbv-pill.k-id_card{--wb-kind:var(--wb-danger)}",
+      ".wb-root .wbv-pill.k-other{--wb-kind:var(--wb-muted)}",
+      ".wb-root .wbv-pill[class*=' k-']{background:color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 18%,transparent);border-color:color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 34%,var(--wb-border));color:color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 82%,currentColor);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wb-kind,var(--wb-muted)) 22%,transparent)}",
       /* ---------- 明文与代码块 ---------- */
       ".wbv-secret{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;padding:10px 12px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface)}",
       ".wbv-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;padding:10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);max-height:320px;overflow:auto}",
@@ -1919,6 +1923,54 @@ var require_inject_styles = __commonJS({
       return css;
     };
     module2.exports.toCss = toCss;
+  }
+});
+
+// packages/addons/lib/icon-toggle.cjs
+var require_icon_toggle = __commonJS({
+  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
+    "use strict";
+    var ICON_TOGGLE_STYLES = [
+      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted,#6b7280);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
+      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 12%,transparent);color:var(--wb-accent,#2563eb)}",
+      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#2563eb) 46%,transparent);color:var(--wb-accent,#2563eb)}",
+      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 24%,transparent)}",
+      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:1px}",
+      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
+    ];
+    function pickIcon(props) {
+      if (props.icon) return props.icon;
+      if (typeof props.Icon === "function" && props.name) {
+        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
+      }
+      return null;
+    }
+    function IconToggle(props) {
+      var h = props.h;
+      var on = props.on === true || props.on === "true";
+      var disabled = !!props.disabled;
+      var label = props.label || props.title || "";
+      return h(
+        "button",
+        {
+          type: "button",
+          role: "button",
+          "aria-pressed": on ? "true" : "false",
+          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
+          disabled,
+          title: props.title || label || void 0,
+          "aria-label": label || void 0,
+          onClick: function(e) {
+            e.preventDefault();
+            if (disabled) return;
+            if (typeof props.onClick === "function") props.onClick(!on);
+          }
+        },
+        pickIcon(props)
+      );
+    }
+    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
   }
 });
 
@@ -2227,6 +2279,8 @@ var require_client_common = __commonJS({
         fmtTime,
         Switch: require_switch().Switch,
         switchStyles: require_switch().styles,
+        IconToggle: require_icon_toggle().IconToggle,
+        iconToggleStyles: require_icon_toggle().styles,
         NumberField: require_number_field().NumberField,
         numberFieldStyles: require_number_field().styles,
         validateNumber: require_number_field().validateNumber,
@@ -5872,7 +5926,7 @@ var GLYPHS = require_icons2().ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.38",
+    version: "0.7.39",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

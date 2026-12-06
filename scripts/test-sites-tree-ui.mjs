@@ -1,4 +1,4 @@
-// 站点目录树前端行为：无根行、移动模式开关控制拖拽、三种落点参数正确。
+// 站点目录树前端行为：无根行、移动模式纯图标按钮控制拖拽、三种落点参数正确。
 // 用 scripts/data-ui-harness.mjs 的迷你 React 就地挂载真实 view 源码，不启动浏览器。
 import { loadCjs, createReact } from "./data-ui-harness.mjs";
 
@@ -150,13 +150,17 @@ assert(nodes.length === 2, "根级两个目录各一行，得到 " + nodes.lengt
 assert(nodes.every(function (n) { return n.props.draggable === false; }), "关闭时节点不可拖");
 assert(byClass(tree, "wbs-rootdrop").length === 0, "关闭时没有根级放置区");
 
-// 开关复用共享 Switch：打开后允许拖拽
-const sw = walk(tree, []).filter(function (n) {
-  return n.type === "button" && n.props && n.props.role === "switch";
-});
-assert(sw.length === 1, "工具栏只有一个共享开关，得到 " + sw.length);
-const toggle = sw;
-fire(toggle[0], "onClick");
+// 移动模式复用共享的「纯图标模式按钮」（lib/icon-toggle.cjs）：打开后允许拖拽
+function modeToggles(node) {
+  return walk(node, []).filter(function (n) {
+    return n.type === "button" && n.props && String(n.props.className || "").indexOf("wbctl-icon-toggle") >= 0;
+  });
+}
+const sw = modeToggles(tree);
+assert(sw.length === 1, "目录树工具栏只有一个移动模式按钮，得到 " + sw.length);
+assert(sw[0].props["aria-pressed"] === "false", "未开启时 aria-pressed=false");
+assert(sw[0].props.title && String(sw[0].props.title).indexOf("拖拽") >= 0, "按钮 title 说明移动模式");
+fire(sw[0], "onClick");
 rt.rerender();
 const tree2 = rt.tree;
 assert(byClass(tree2, "wbs-node").every(function (n) { return n.props.draggable === true; }), "开启后可拖");
@@ -204,12 +208,9 @@ move = calls.filter(function (c) { return c.action === "siteNodes.move"; });
 assert(move.length === 1 && move[0].args.targetId === "n-life" && move[0].args.moveType === 2, "空白区落点=根级末尾: " + JSON.stringify(move[0] && move[0].args));
 
 // 关闭移动模式后拖拽不再触发移动
-function currentSwitch() {
-  return walk(rt.tree, []).filter(function (n) {
-    return n.type === "button" && n.props && n.props.role === "switch";
-  })[0];
-}
-fire(currentSwitch(), "onClick");
+const openingToggle = modeToggles(rt.tree)[0];
+assert(openingToggle.props["aria-pressed"] === "true", "开启后 aria-pressed=true");
+fire(openingToggle, "onClick");
 rt.rerender();
 const tree4 = rt.tree;
 const anyNode = byClass(tree4, "wbs-node")[0];

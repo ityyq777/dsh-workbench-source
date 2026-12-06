@@ -4,6 +4,7 @@ module.exports = function createTasksView(deps) {
   var h = React.createElement, filters = require("./task-filter-model.cjs"), renderFilters = require("./task-filter-panel.cjs"), claimBatch = require("./claim-batch.cjs"), renderSelectionBar = require("./selection-bar.cjs");
   var TaskPreview = require("../modals/task-preview.cjs")(React, TaskItem);
   var SW = require("../../../lib/switch.cjs");
+  var IT = require("../../../lib/icon-toggle.cjs");
   function TasksView(props) {
     var lang = props.lang === "en" ? "en" : "zh";
     var cfg = configClient.useConfig(props.api, "tasks", CFG_FALLBACK);
@@ -553,10 +554,10 @@ module.exports = function createTasksView(deps) {
               h("b", null, t.tree),
               h("span", { className: "wbt-drawer-meta" }, groupCount + " " + t.groups + " · " + tableCount + " " + t.tables)
             ),
-            h("button", {
-              className: "wbt-tool" + (manager ? " on" : ""),
-              onClick: function () { setManager(!manager); },
-            }, t.manager),
+            h(IT.IconToggle, {
+              h: h, on: manager, icon: h(Icon, { name: "pencil", size: 14 }),
+              label: t.manager, onClick: function (next) { setManager(next); },
+            }),
             h("button", { className: "wbt-icon", title: t.close, "aria-label": t.close, onClick: function () { setDrawer(false); } }, h(Icon, { name: "close", size: 15 }))
           ),
           h("div", { className: "wbt-drawer-search" },

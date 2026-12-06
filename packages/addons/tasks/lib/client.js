@@ -7279,6 +7279,54 @@ var require_switch = __commonJS({
   }
 });
 
+// packages/addons/lib/icon-toggle.cjs
+var require_icon_toggle = __commonJS({
+  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
+    "use strict";
+    var ICON_TOGGLE_STYLES = [
+      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted,#6b7280);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
+      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 12%,transparent);color:var(--wb-accent,#2563eb)}",
+      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#2563eb) 46%,transparent);color:var(--wb-accent,#2563eb)}",
+      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 24%,transparent)}",
+      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:1px}",
+      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
+    ];
+    function pickIcon(props) {
+      if (props.icon) return props.icon;
+      if (typeof props.Icon === "function" && props.name) {
+        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
+      }
+      return null;
+    }
+    function IconToggle(props) {
+      var h = props.h;
+      var on = props.on === true || props.on === "true";
+      var disabled = !!props.disabled;
+      var label = props.label || props.title || "";
+      return h(
+        "button",
+        {
+          type: "button",
+          role: "button",
+          "aria-pressed": on ? "true" : "false",
+          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
+          disabled,
+          title: props.title || label || void 0,
+          "aria-label": label || void 0,
+          onClick: function(e) {
+            e.preventDefault();
+            if (disabled) return;
+            if (typeof props.onClick === "function") props.onClick(!on);
+          }
+        },
+        pickIcon(props)
+      );
+    }
+    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
+  }
+});
+
 // packages/addons/lib/number-field.cjs
 var require_number_field = __commonJS({
   "packages/addons/lib/number-field.cjs"(exports2, module2) {
@@ -7903,7 +7951,7 @@ var require_styles = __commonJS({
       ".wbt-input,.wbt-select,.wbt-textarea{border:1px solid var(--wbt-line);background:transparent;color:inherit;border-radius:8px;padding:7px 10px;font-size:13px;outline:none;min-width:0}",
       ".wbt-input:focus,.wbt-select:focus,.wbt-textarea:focus{border-color:var(--wbt-accent)}",
       ".wbt-input:focus-visible,.wbt-select:focus-visible,.wbt-textarea:focus-visible{outline:none !important;border-color:var(--wbt-accent) !important;box-shadow:0 0 0 3px color-mix(in oklab,var(--wbt-accent) 18%,transparent) !important}",
-      ".wbt-btn:focus-visible,.wbt-icon:focus-visible,.wbt-tw:focus-visible,.wbt-tool:focus-visible,.wbt-tab:focus-visible,.wbt-tacts button:focus-visible,.wbt-addbtn:focus-visible,.wbt-search-clear:focus-visible{outline:2px solid color-mix(in oklab,var(--wbt-accent) 55%,transparent);outline-offset:1px}",
+      ".wbt-btn:focus-visible,.wbt-icon:focus-visible,.wbt-tw:focus-visible,.wbt-tab:focus-visible,.wbt-tacts button:focus-visible,.wbt-addbtn:focus-visible,.wbt-search-clear:focus-visible{outline:2px solid color-mix(in oklab,var(--wbt-accent) 55%,transparent);outline-offset:1px}",
       ".wbt-search{width:220px;max-width:46vw}",
       ".wbt-body{display:flex;gap:14px;align-items:stretch;min-height:0;flex:1;overflow:hidden}",
       ".wbt-filter-panel{flex:0 0 248px;width:248px;min-width:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--wbt-line);border-radius:10px;background:var(--wbt-bg);box-sizing:border-box;padding:12px}",
@@ -8032,9 +8080,6 @@ var require_styles = __commonJS({
       ".wbt-drawer-title{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0}",
       ".wbt-drawer-title b{font-size:14px;font-weight:650;letter-spacing:.2px}",
       ".wbt-drawer-meta{font-size:11px;opacity:.5;white-space:nowrap;font-variant-numeric:tabular-nums}",
-      ".wbt-tool{border:1px solid var(--wbt-line);background:color-mix(in oklab,currentColor 3%,transparent);color:inherit;font:inherit;font-size:11.5px;line-height:1;padding:5px 9px;border-radius:7px;cursor:pointer;opacity:.7;white-space:nowrap;flex:none}",
-      ".wbt-tool:hover{opacity:.9;background:color-mix(in oklab,currentColor 7%,transparent)}",
-      ".wbt-tool.on{opacity:1;border-color:color-mix(in oklab,var(--wbt-accent) 48%,transparent);background:color-mix(in oklab,var(--wbt-accent) 14%,transparent);color:var(--wbt-accent);font-weight:600}",
       ".wbt-drawer-search{padding:0 14px 8px;display:flex;align-items:center;gap:6px}",
       ".wbt-search-clear{flex:none;width:26px;height:26px;border:none;background:color-mix(in oklab,currentColor 6%,transparent);color:inherit;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.6;padding:0}",
       ".wbt-search-clear:hover{opacity:1;background:color-mix(in oklab,currentColor 11%,transparent)}",
@@ -8167,7 +8212,7 @@ var require_styles = __commonJS({
       ".wbtx-slot-note{color:var(--wbt-muted,var(--wb-muted))}",
       ".wbtx-slot-link{border:0;background:transparent;padding:0;font:inherit;font-size:12px;color:var(--wbt-accent,var(--wb-accent));cursor:pointer;text-decoration:underline}",
       ".wbt-mailback{font-size:11.5px;padding:2px 7px}"
-    ].concat(require_filter_checklist_styles(), require_date_picker_styles()("wbt"), require_switch().styles, require_number_field().styles, require_stepper().styles, require_staged_dialog().styles, require_disclosure_styles()).join("\n");
+    ].concat(require_filter_checklist_styles(), require_date_picker_styles()("wbt"), require_switch().styles, require_icon_toggle().styles, require_number_field().styles, require_stepper().styles, require_staged_dialog().styles, require_disclosure_styles()).join("\n");
   }
 });
 
@@ -11186,6 +11231,7 @@ var require_tasks_view = __commonJS({
       var h = React.createElement, filters = require_task_filter_model(), renderFilters = require_task_filter_panel(), claimBatch = require_claim_batch(), renderSelectionBar = require_selection_bar();
       var TaskPreview = require_task_preview()(React, TaskItem);
       var SW = require_switch();
+      var IT = require_icon_toggle();
       function TasksView(props) {
         var lang = props.lang === "en" ? "en" : "zh";
         var cfg = configClient.useConfig(props.api, "tasks", CFG_FALLBACK);
@@ -11920,12 +11966,15 @@ var require_tasks_view = __commonJS({
                   h("b", null, t.tree),
                   h("span", { className: "wbt-drawer-meta" }, groupCount + " " + t.groups + " \xB7 " + tableCount + " " + t.tables)
                 ),
-                h("button", {
-                  className: "wbt-tool" + (manager ? " on" : ""),
-                  onClick: function() {
-                    setManager(!manager);
+                h(IT.IconToggle, {
+                  h,
+                  on: manager,
+                  icon: h(Icon2, { name: "pencil", size: 14 }),
+                  label: t.manager,
+                  onClick: function(next) {
+                    setManager(next);
                   }
-                }, t.manager),
+                }),
                 h("button", { className: "wbt-icon", title: t.close, "aria-label": t.close, onClick: function() {
                   setDrawer(false);
                 } }, h(Icon2, { name: "close", size: 15 }))
@@ -13276,7 +13325,7 @@ var require_timeline_view = __commonJS({
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.13.2",
+    version: "5.13.3",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

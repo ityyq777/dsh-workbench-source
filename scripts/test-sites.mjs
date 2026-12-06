@@ -377,7 +377,8 @@ assert(!clientSrc.includes('className: "wbs-caret plain"'), "目录树不再渲�
 assert(clientSrc.includes("wbs-rootdrop") && clientSrc.includes("onDropRoot"), "目录树有根级放置区");
 assert(clientSrc.includes("draggable: moveMode"), "仅移动模式开启时节点可拖");
 assert(clientSrc.includes("expanded[target.id] ? 2 : 0"), "折叠目录落子目录、展开目录落同级");
-assert(clientSrc.includes("SW.Switch") && clientSrc.includes('text(lang, "moveMode")'), "移动模式开关复用共享 Switch");
+assert(clientSrc.includes('require("../../lib/icon-toggle.cjs")') && clientSrc.includes('text(lang, "moveMode")'), "移动模式复用共享纯图标模式按钮");
+assert(!clientSrc.includes("SW.Switch"), "移动模式不再用布尔开关");
 assert(clientSrc.includes("rootDropEmpty"), "根级无参照时给出可读提示");
 
 console.log("SITES TEST PASS", { events: events.length, sites: db.prepare("SELECT COUNT(*) AS n FROM site").get().n, nodes: db.prepare("SELECT COUNT(*) AS n FROM site_node").get().n, tables: db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().length });
