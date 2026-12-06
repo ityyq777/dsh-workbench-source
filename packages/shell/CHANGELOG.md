@@ -1,7 +1,14 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.31.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.32.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.32.0 — 2026-12-06
+
+- 新增 db 句柄白名单代理 `infra/db-guard/`：按 `DomainDef.tables` 与 `sharedTables` 判定跨域访问，默认 warn（写审计 `db.guard`），`WB_DB_GUARD=enforce` 才拦截；`transaction` 内句柄同样受控。
+- 新增统一测试闸门 `pnpm test`（`scripts/run-tests.mjs`，4 路并发、按域分组、`--group=fast|all|slow`、`--filter=`、`--serial`、`--timing`）。
+- 新增 `pnpm audit:docs`（文档版本锚点自检）与 `pnpm audit:changelog`（版本史自检），`stage-release` 生成前先跑 CHANGELOG 审计。
+- `SHELL_VERSION` 升到 0.32.0。
 
 ## 0.31.1 — 2026-12-06
 

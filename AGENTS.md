@@ -79,6 +79,15 @@
   [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)。
 - **插件页面自证数据源**：业务页面只用本插件注册的 action 取数，不走宿主统一接口。
   见 [`02-ActionSchema与页面数据.md`](docs/AGENTS规范/02-ActionSchema与页面数据.md)。
+- **跨域表访问必须声明**：宿主的 db 白名单代理按 `DomainDef.tables` / `sharedTables` 判定，
+  自己的表写进 `tables`（本机临时表标 `ephemeral`），读写别人的表写进
+  `sharedTables: [{ name, access: "read" | "write" }]`；默认只告警，`WB_DB_GUARD=enforce`
+  就是硬拦截。交付前跑 `node scripts/db-guard-inventory.mjs` 把越界清单打平。
+  见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
+- **提交前跑统一测试闸门**：`pnpm test`（快速集，4 路并发，约 30s）必须全绿才能提交；
+  交付前跑 `pnpm test:all`（约 100s）。单独失败项用 `pnpm test --filter=<名字>` 复现，
+  既有失败先用 `git stash -u` 在 HEAD 上复现再判断归属，不要顺手改断言。
+  见 [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)。
 - **跨插件界面只能走插槽**：想让别的插件界面出现入口，用 `registerAddon({ slots: [...] })`
   贡献到宿主白名单插槽（`item.actions` / `view.toolbar` / `settings.sections` / `home.card.footer`），
   禁止改对方代码或整页嵌套；属主**不得内建来源解析**（不许写 `MAIL_REF`/`SITE_REF` 这类分支，

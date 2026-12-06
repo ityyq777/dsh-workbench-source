@@ -1,7 +1,14 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.13.6（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.13.7（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.13.7 — 2026-12-06
+
+- DDL 改为声明式单一事实来源（`lib/backend/schema.js` 的 `defineTable`/`createTableSql`/`ensureColumns`/`ensureIndexes`），建库顺序统一为「建表 → 补列 → 建索引」。
+- 标签来源登记改用共享 `lib/backend/tag-source.js`，`lib/tagging/source.js` 只留域参数与策略。
+- 备份导出/导入收敛到共享 `lib/backend/backup-core.js`，本插件只保留表级 hooks 与策略。
+- 域声明补 `sharedTables`（读 tag / tag_mapping / tag_source），配合宿主 db 白名单代理。
 
 ## 5.13.6 — 2026-12-06
 

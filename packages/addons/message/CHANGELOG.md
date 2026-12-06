@@ -1,7 +1,11 @@
 # 消息插件 CHANGELOG
 
-> 包名：`dsh-workbench-message`；当前版本：0.5.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench-message`；当前版本：0.5.5（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.5.5 — 2026-12-06
+
+- DDL 改声明式（共享 `lib/backend/schema.js`），建库顺序统一为「建表 → 补列 → 建索引」。
 
 ## 0.5.4 — 2026-12-06
 

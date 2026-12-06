@@ -1,7 +1,12 @@
 # 标签插件 CHANGELOG
 
-> 包名：`dsh-workbench-tags`；当前版本：1.10.5（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tags`；当前版本：1.10.6（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.10.6 — 2026-12-06
+
+- DDL 改声明式（共享 `lib/backend/schema.js`）；`tag_source` 显式声明为 `ephemeral`（只在本机 meta 库，不进同步与备份）。
+- 备份收敛到共享 `lib/backend/backup-core.js`，列名映射单独放 `lib/infra/backup-names.js`。
 
 ## 1.10.5 — 2026-12-06
 

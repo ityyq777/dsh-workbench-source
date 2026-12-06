@@ -1,7 +1,12 @@
 # SDK CHANGELOG
 
-> 包名：`@wb/sdk`；当前版本：0.11.1（以 `package.json` 为准）。
+> 包名：`@wb/sdk`；当前版本：0.11.2（以 `package.json` 为准）。
 > 本文件自 0.11.1 起维护；更早的版本史见 git 提交，不回填。
+
+## 0.11.2 — 2026-12-06
+
+- `DomainDef` 支持 `sharedTables`（字符串或 `{ name, access: "read"|"write", reason }`），类型与运行时校验同步。
+- 新增 `src/domain-tables.ts`：把声明的表统一归一成 `{ name, persistence }`，供宿主白名单与同步/备份闸门共用。
 
 ## 0.11.1 — 2026-12-06
 

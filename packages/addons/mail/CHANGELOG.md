@@ -1,7 +1,11 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.12.8（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.12.9（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.12.9 — 2026-12-06
+
+- DDL 改声明式（共享 `lib/backend/schema.js`）；`mail_draft` / `mail_delivery` 显式声明为 `ephemeral`（草稿与投递队列不进备份与云同步）。
 
 ## 0.12.8 — 2026-12-06
 

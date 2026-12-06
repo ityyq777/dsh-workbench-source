@@ -1,7 +1,11 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.7.42（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.7.43（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.7.43 — 2026-12-06
+
+- DDL 收敛到 `lib/db/tables.js` 的声明式定义（共享 `lib/backend/schema.js`），补齐列与索引走统一 `ensureColumns`/`ensureIndexes`。
 
 ## 0.7.42 — 2026-12-06
 

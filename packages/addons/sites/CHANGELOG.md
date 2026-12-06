@@ -1,7 +1,14 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.18.7（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.18.8（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.18.8 — 2026-12-06
+
+- DDL 改声明式（共享 `lib/backend/schema.js`），建库顺序统一为「建表 → 补列 → 建索引」。
+- 备份收敛到共享 `lib/backend/backup-core.js`，`lib/infra/backup.js` 退为薄声明 + hooks。
+- 标签来源登记改用共享 `lib/backend/tag-source.js`。
+- 域声明补 `sharedTables`（读写 tag_mapping）。
 
 ## 1.18.7 — 2026-12-06
 
