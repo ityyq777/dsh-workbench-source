@@ -2,7 +2,7 @@
 
 `@wb/core` 是宿主打开本地 SQLite、建立平台表和应用远端行的公共代码。业务插件在 `setup` 获得宿主已经打开的连接。任务的字段约束、保险箱的解锁条件等规则由相应业务域执行。[公共导出](../../packages/core/src/index.ts) · [宿主装配](../../packages/shell/src/index.ts)
 
-三条硬规则决定这个包的边界（`packages/core/src/meta.ts:6-13`）：`meta` 的 domain 用完整插件包名；插件不直连平台表，只经 `api.meta` / `api.db`；`meta` 既不进云同步也不进备份包。core 只认「表名 + 形状」。
+三条硬规则决定这个包的边界（`packages/core/src/meta.ts`）：`meta` 的 domain 用完整插件包名；插件不直连平台表，只经 `api.meta` / `api.db`；`meta` 既不进云同步也不进备份包。core 只认「表名 + 形状」。
 
 ## 1. core 里有什么
 
@@ -14,15 +14,15 @@
 | `packages/core/src/repo.ts` | 远端行落库、冲突影表、死信、同步状态键 | `applyRemoteUpsert`、`writeConflict`、`recordDeadLetter` |
 | `packages/core/src/index.ts` | 纯再导出（5 行），不引入任何业务 | — |
 
-平台表全在这里建；业务表（`task*`、`vault*`…）由各域自己的迁移建，所以「卸载插件」真的等于「工作台里没有这张表」。`host_config_scheme`（`packages/shell/src/config/config-center.ts:21-30`）与 `user_role_sync`（`packages/shell/src/infra/roles/sync.ts:26-36`）是宿主自建的两张平台表，不在 `SCHEMA_SQL` 里。
+平台表全在这里建；业务表（`task*`、`vault*`…）由各域自己的迁移建，所以「卸载插件」真的等于「工作台里没有这张表」。`host_config_scheme`（`packages/shell/src/config/config-center.ts`）与 `user_role_sync`（`packages/shell/src/infra/roles/sync.ts`）是宿主自建的两张平台表，不在 `SCHEMA_SQL` 里。
 
 ## 2. 启动：openDb 做的三件事
 
-`openDb(file, version, log)` 只有五步（`packages/core/src/db.ts:164-172`）：建父目录 → `new DatabaseSync(file)` → `exec(SCHEMA_SQL)` → `migrateMetaDomains` → `migrateLocalDb`。走向见图 1。
+`openDb(file, version, log)` 只有五步（`packages/core/src/db.ts`）：建父目录 → `new DatabaseSync(file)` → `exec(SCHEMA_SQL)` → `migrateMetaDomains` → `migrateLocalDb`。走向见图 1。
 
 ```mermaid
 flowchart TD
-    S["宿主 apply 传入 DB_PATH<br/>index.ts:121"] --> O{"new DatabaseSync 成功？"}
+    S["宿主 apply 传入 DB_PATH<br/>index.ts"] --> O{"new DatabaseSync 成功？"}
     O -->|"失败：被占用 / 无权限 / 文件损坏"| T["直接抛错，openDb 不 catch<br/>插件加载失败，不建半成品库"]
     O -->|"成功"| SC["exec SCHEMA_SQL<br/>WAL 与平台表 IF NOT EXISTS"]
     SC --> M{"meta 是老的单键表？"}
@@ -40,25 +40,25 @@ flowchart TD
     Done --> V["version 只是旧表改名后缀<br/>不参与结构判断"]
 ```
 
-**怎么读图 1。** 主线是「先建基线、再对齐旧库」：`CREATE TABLE IF NOT EXISTS` 只保证**表在**，不保证**列齐**，旧库对齐全靠 `migrateLocalDb` 的 `PRAGMA` 形状探测（`packages/core/src/db.ts:71-157`）。三条失败分支互不相同：打不开（库被别的进程锁住、权限不对、文件损坏）在 `new DatabaseSync` 就抛，`openDb` 没有 catch，错误直接冒到宿主 `apply`（`packages/shell/src/index.ts:121`），profile 里看到「插件加载失败」而不是半个库；`meta` 形状不认识时抛 `meta 表结构无法识别（列：…），拒绝自动迁移`，宁可起不来也不猜（`packages/core/src/meta.ts:371-448`）；结构补齐中途出错整体 `ROLLBACK` 再抛。
+**怎么读图 1。** 主线是「先建基线、再对齐旧库」：`CREATE TABLE IF NOT EXISTS` 只保证**表在**，不保证**列齐**，旧库对齐全靠 `migrateLocalDb` 的 `PRAGMA` 形状探测（`packages/core/src/db.ts`）。三条失败分支互不相同：打不开（库被别的进程锁住、权限不对、文件损坏）在 `new DatabaseSync` 就抛，`openDb` 没有 catch，错误直接冒到宿主 `apply`（`packages/shell/src/index.ts`），profile 里看到「插件加载失败」而不是半个库；`meta` 形状不认识时抛 `meta 表结构无法识别（列：…），拒绝自动迁移`，宁可起不来也不猜（`packages/core/src/meta.ts`）；结构补齐中途出错整体 `ROLLBACK` 再抛。
 
-「库里的数据版本高于当前外壳」（云同步把 `schema_version` 写高、或降级安装）**没有版本闸门**：`version` 只被 `migrateLegacyAutomationTables` 当旧表改名后缀（`packages/core/src/db.ts:51-52`），结构该不该补只看 `PRAGMA table_info`；入站数据版本更高由业务域 `normalizeIncoming` 收口，只记录不采纳。
+「库里的数据版本高于当前外壳」（云同步把 `schema_version` 写高、或降级安装）**没有版本闸门**：`version` 只被 `migrateLegacyAutomationTables` 当旧表改名后缀（`packages/core/src/db.ts`），结构该不该补只看 `PRAGMA table_info`；入站数据版本更高由业务域 `normalizeIncoming` 收口，只记录不采纳。
 
 ### 2.1 旧库对齐的字段级细节
 
-`migrateLocalDb` 在一个 `BEGIN IMMEDIATE` 里按固定顺序做完（`packages/core/src/db.ts:71-157`）：
+`migrateLocalDb` 在一个 `BEGIN IMMEDIATE` 里按固定顺序做完（`packages/core/src/db.ts`）：
 
 | 顺序 | 对象 | 具体改动 | 源码 |
 | --- | --- | --- | --- |
-| 1 | `automation_rule/run/meta` | 新表空且旧表有数据才搬共同列；旧表改名 `automation_<name>_legacy_<版本>` | `db.ts:51-68` |
-| 2 | `conflict_shadow` | 补 `kind`（默认 `pull`）、`resolution`（默认 `server`）、`server_updated_at`、`local_updated_at` | `db.ts:76-87` |
-| 3 | `host_automation_rule` | 补 `exec_mode`、`agent_json`、`schedule_id`；补 `origin`（默认 `user`）、`owner_domain`、`rule_key`、`origin_version` | `db.ts:88-108` |
-| 4 | 内置规则索引 | 补列后才建：唯一索引 `idx_host_automation_rule_builtin`（`WHERE origin='plugin'`）与 `idx_host_automation_rule_origin` | `db.ts:110-114` |
-| 5 | `host_event` | 补 `mode`（默认 `broadcast`）：老库事件一律视为广播 | `db.ts:116-118` |
-| 6 | `session_role` | 仅检测到 `enabled` 列时：先删 `role_id IS NULL` 过渡行，再 `DROP COLUMN enabled` | `db.ts:120-123` |
-| 7 | 残留表 | `DROP TABLE IF EXISTS` `session_mode`、`host_event_subscription`、`sync_change_log` | `db.ts:124-128` |
-| 8 | `conflict_shadow` 清理 | 删 `local_updated_at = server_updated_at` 的伪冲突；按 `(table_name,row_id)` 去重保留 `MAX(id)`；建唯一索引 `ux_conflict_entity` | `db.ts:133-141` |
-| 9 | `sync_state` 旧键 | 删 `push_after:%`、`pull_cursor:%`、`backfill_done:%`、`table_version:%`、`cloud_data_epoch` | `db.ts:144-147` |
+| 1 | `automation_rule/run/meta` | 新表空且旧表有数据才搬共同列；旧表改名 `automation_<name>_legacy_<版本>` | `db.ts` |
+| 2 | `conflict_shadow` | 补 `kind`（默认 `pull`）、`resolution`（默认 `server`）、`server_updated_at`、`local_updated_at` | `db.ts` |
+| 3 | `host_automation_rule` | 补 `exec_mode`、`agent_json`、`schedule_id`；补 `origin`（默认 `user`）、`owner_domain`、`rule_key`、`origin_version` | `db.ts` |
+| 4 | 内置规则索引 | 补列后才建：唯一索引 `idx_host_automation_rule_builtin`（`WHERE origin='plugin'`）与 `idx_host_automation_rule_origin` | `db.ts` |
+| 5 | `host_event` | 补 `mode`（默认 `broadcast`）：老库事件一律视为广播 | `db.ts` |
+| 6 | `session_role` | 仅检测到 `enabled` 列时：先删 `role_id IS NULL` 过渡行，再 `DROP COLUMN enabled` | `db.ts` |
+| 7 | 残留表 | `DROP TABLE IF EXISTS` `session_mode`、`host_event_subscription`、`sync_change_log` | `db.ts` |
+| 8 | `conflict_shadow` 清理 | 删 `local_updated_at = server_updated_at` 的伪冲突；按 `(table_name,row_id)` 去重保留 `MAX(id)`；建唯一索引 `ux_conflict_entity` | `db.ts` |
+| 9 | `sync_state` 旧键 | 删 `push_after:%`、`pull_cursor:%`、`backfill_done:%`、`table_version:%`、`cloud_data_epoch` | `db.ts` |
 
 第 8、9 步承载两次架构纠偏：冲突按业务实体唯一（曾是每次同步新增一行，一台设备攒下几千条）；同步改成「按当前状态逐行对比」，每表游标不再是事实来源。新增平台字段时，空库与旧库升级必须得到同一形状，这也是 core 唯一值得写老库 fixture 的地方。
 
@@ -94,7 +94,7 @@ sequenceDiagram
     end
 ```
 
-**怎么读图 2。** 守卫的边界是「一个域一个事务」：`BEGIN IMMEDIATE` 绝不跨域，嵌套调用退化成 `SAVEPOINT`（`packages/shell/src/infra/migration/guard.ts:260-292`、`118-124`），一个域失败不会回滚已成功的域。快照只在本次运行第一次遇到破坏性语句时做，`DROP` 本来不存在的表或列不算破坏性（`guard.ts:147-157`、`218-234`），否则每次启动都白写一份；备份名 `workbench.db.bak-<YYYYMMDD-HHmmss>-pre-<域>-<阶段>.db`（`guard.ts:159`），默认留 3 份、`WB_MIGRATION_BACKUP_KEEP` 可调 1–20（`guard.ts:112`、`170-199`）。异步失败单独留档：`setup` 返回 Promise 时事务只覆盖同步段，之后失败由 `recordFailure(域, "setup-async", e)` 记录（`guard.ts:294-297`），日志写「事务只覆盖同步段」——已经提交的半截**不会回滚**，所以异步 setup 里不要做结构变更。
+**怎么读图 2。** 守卫的边界是「一个域一个事务」：`BEGIN IMMEDIATE` 绝不跨域，嵌套调用退化成 `SAVEPOINT`（`packages/shell/src/infra/migration/guard.ts`），一个域失败不会回滚已成功的域。快照只在本次运行第一次遇到破坏性语句时做，`DROP` 本来不存在的表或列不算破坏性（`guard.ts`），否则每次启动都白写一份；备份名 `workbench.db.bak-<YYYYMMDD-HHmmss>-pre-<域>-<阶段>.db`（`guard.ts`），默认留 3 份、`WB_MIGRATION_BACKUP_KEEP` 可调 1–20（`guard.ts`）。异步失败单独留档：`setup` 返回 Promise 时事务只覆盖同步段，之后失败由 `recordFailure(域, "setup-async", e)` 记录（`guard.ts`），日志写「事务只覆盖同步段」——已经提交的半截**不会回滚**，所以异步 setup 里不要做结构变更。
 
 ## 4. 本地写入和远端写回走哪条路
 
@@ -123,13 +123,13 @@ flowchart TD
     P2 --> B4
 ```
 
-**怎么读图 3。** 上半段是 app 进程里的写：`api.db` 是宿主包了白名单的代理（`createGuardedDb`，`packages/shell/src/index.ts:510-558`），越界访问别人的表会告警或硬拦。下半段是同步轮的判定，入口 `runRowStrategy`（`packages/shell/src/sync/sync-strategies.ts:90-115`）。两条路**不共享事务**：本地先提交、同步后读取，中途没人拿锁等网络。`updated_at` 必须由 `api.now()`（带校时的单调时钟）写，直接 `Date.now()` 会在时钟回拨时让新写入「变旧」，同步就把旧版本留下了。
+**怎么读图 3。** 上半段是 app 进程里的写：`api.db` 是宿主包了白名单的代理（`createGuardedDb`，`packages/shell/src/index.ts`），越界访问别人的表会告警或硬拦。下半段是同步轮的判定，入口 `runRowStrategy`（`packages/shell/src/sync/sync-strategies.ts`）。两条路**不共享事务**：本地先提交、同步后读取，中途没人拿锁等网络。`updated_at` 必须由 `api.now()`（带校时的单调时钟）写，直接 `Date.now()` 会在时钟回拨时让新写入「变旧」，同步就把旧版本留下了。
 
-本地写入**没有待推队列**：早期用 change log + `pendingChanges(seq > afterSeq)` 每批 200 条推进，这套机制已整体下线（`packages/core/src/db.ts:127-147` 会删老库的 `sync_change_log`），现在只剩推送时单请求的批量上限 `PUSH_BATCH = 200`（`sync-strategies.ts:251`）。`markSyncDirty` 仍写 `sync_state` 的 `dirty:<域>:<表>`（`packages/shell/src/index.ts:555`），但当前没有读取方，不要依赖它触发同步。
+本地写入**没有待推队列**：早期用 change log + `pendingChanges(seq > afterSeq)` 每批 200 条推进，这套机制已整体下线（`packages/core/src/db.ts` 会删老库的 `sync_change_log`），现在只剩推送时单请求的批量上限 `PUSH_BATCH = 200`（`sync-strategies.ts`）。`markSyncDirty` 仍写 `sync_state` 的 `dirty:<域>:<表>`（`packages/shell/src/index.ts`），但当前没有读取方，不要依赖它触发同步。
 
 ### 4.1 远端行的判定顺序
 
-`applyIncoming` 的顺序固定，任何一步都可能让这行不落地（`packages/shell/src/sync/sync-incoming.ts:54-101`）：
+`applyIncoming` 的顺序固定，任何一步都可能让这行不落地（`packages/shell/src/sync/sync-incoming.ts`）：
 
 1. 开 `SAVEPOINT sync_incoming`，查本机同 id 行。
 2. 调业务 `normalizeIncoming`（可改写、可拒绝）；缺列用本机值补，远端多余列丢弃；id 被改掉抛 `SYNC_ROW_ID_CHANGED`。
@@ -138,7 +138,7 @@ flowchart TD
 5. `force` 时 `DELETE + INSERT`，否则交 `applyRemoteUpsert` 做 LWW 判定与整行替换。
 6. 落地后调业务 `afterApply`（镜像表、索引维护）；单行异常记死信，不拖垮整表。
 
-`applyRemoteUpsert` 的三个分支在 `packages/core/src/repo.ts:86-123`：表不存在或 rowId 为空返回 false；本机时间更大 → `writeConflict(kind "pull", resolution "local")` 返回 false；时间相等但内容不同 → 记 `pull-equal`（resolution `server`）后继续用远端替换；否则在 `SAVEPOINT core_remote_row` 里整行替换，失败回滚到保存点并抛。冲突只留一行：`writeConflict` 先 `UPDATE` 再按需 `INSERT`（`repo.ts:28-56`），唯一索引 `ux_conflict_entity` 是兜底而不是依赖。
+`applyRemoteUpsert` 的三个分支在 `packages/core/src/repo.ts`：表不存在或 rowId 为空返回 false；本机时间更大 → `writeConflict(kind "pull", resolution "local")` 返回 false；时间相等但内容不同 → 记 `pull-equal`（resolution `server`）后继续用远端替换；否则在 `SAVEPOINT core_remote_row` 里整行替换，失败回滚到保存点并抛。冲突只留一行：`writeConflict` 先 `UPDATE` 再按需 `INSERT`（`repo.ts`），唯一索引 `ux_conflict_entity` 是兜底而不是依赖。
 
 ### 4.2 冲突与死信
 
@@ -170,9 +170,9 @@ erDiagram
         integer updated_at
     }
 ```
-**怎么读图 4。** 右边两张表是「同步出了事」的两本账。`sync_state` 是 `k/v` 纯文本表，值一律字符串化：`last_sync_ok` 存 `"1"`/`"0"`，`failed_tables` 与 `row_failures` 存 JSON（`packages/shell/src/sync/sync.ts:308-318`），读的时候要自己 `JSON.parse`，不要当布尔列。`conflict_shadow.kind` 有四种：`pull`（远端覆盖被本地拒绝）、`pull-equal`（时间相同、内容不同）、`push`（云端判 stale 后云端赢）、`unique`（唯一键撞车）；`resolved_at` 用 `monoNow()` 写，清理必须同基准（`repo.ts:67-77`），混用挂钟会把刚发生的冲突当旧记录删掉。
+**怎么读图 4。** 右边两张表是「同步出了事」的两本账。`sync_state` 是 `k/v` 纯文本表，值一律字符串化：`last_sync_ok` 存 `"1"`/`"0"`，`failed_tables` 与 `row_failures` 存 JSON（`packages/shell/src/sync/sync.ts`），读的时候要自己 `JSON.parse`，不要当布尔列。`conflict_shadow.kind` 有四种：`pull`（远端覆盖被本地拒绝）、`pull-equal`（时间相同、内容不同）、`push`（云端判 stale 后云端赢）、`unique`（唯一键撞车）；`resolved_at` 用 `monoNow()` 写，清理必须同基准（`repo.ts`），混用挂钟会把刚发生的冲突当旧记录删掉。
 
-`sync_dead_letter` 的语义是「同一行反复失败只留一条、`attempts` 累加」（`repo.ts:151-179`）：整表失败写 `row_id = "*"`、`op = "table"`；单行落库失败写声明的 `op`；云端判 `invalid` 记 `upsert`。总数硬上限 1000 行，超出按 `id DESC` 截断，所以它不是历史归档，处理完要人工清。失败信号还有第三处：`sync_state.row_failures_total` 大于 0 时，即使所有表都「成功」，界面也必须显示黄色告警（`packages/shell/client/client.src.cjs` 的 `cloudView`），否则又会回到「同步成功、数据没到」。
+`sync_dead_letter` 的语义是「同一行反复失败只留一条、`attempts` 累加」（`repo.ts`）：整表失败写 `row_id = "*"`、`op = "table"`；单行落库失败写声明的 `op`；云端判 `invalid` 记 `upsert`。总数硬上限 1000 行，超出按 `id DESC` 截断，所以它不是历史归档，处理完要人工清。失败信号还有第三处：`sync_state.row_failures_total` 大于 0 时，即使所有表都「成功」，界面也必须显示黄色告警（`packages/shell/client/client.src.cjs` 的 `cloudView`），否则又会回到「同步成功、数据没到」。
 
 ## 5. 事务与失败处置
 
@@ -206,7 +206,7 @@ stateDiagram-v2
     Rolled --> [*]
     Pending --> [*]
 ```
-**怎么读图 5。** 只有 `Committed` 是干净的；`Rolled` 表示库保持进入事务前的形状，进程继续、错误往上层抛；`Guarded` 不是终点，而是「执行破坏性语句前先写了一份 `workbench.db.bak-*` 快照」这个动作的状态，随后回到继续执行（`guard.ts:218-234`）。最需要理解的是 `Pending`：它出现在两种无法回滚的场合——`setup` 返回 Promise 之后才失败（事务只覆盖同步段），以及单行远端数据落库失败（外层表算成功）。前者由界面「迁移失败」面板重跑，后者写 `sync_dead_letter` + `row_failures` 等人处理或下一轮重拉。不要把 `Pending` 当成功，也不要对回滚后的域重新 `registerDomain`——重复注册会被忽略。
+**怎么读图 5。** 只有 `Committed` 是干净的；`Rolled` 表示库保持进入事务前的形状，进程继续、错误往上层抛；`Guarded` 不是终点，而是「执行破坏性语句前先写了一份 `workbench.db.bak-*` 快照」这个动作的状态，随后回到继续执行（`guard.ts`）。最需要理解的是 `Pending`：它出现在两种无法回滚的场合——`setup` 返回 Promise 之后才失败（事务只覆盖同步段），以及单行远端数据落库失败（外层表算成功）。前者由界面「迁移失败」面板重跑，后者写 `sync_dead_letter` + `row_failures` 等人处理或下一轮重拉。不要把 `Pending` 当成功，也不要对回滚后的域重新 `registerDomain`——重复注册会被忽略。
 
 ## 6. 改动落点
 

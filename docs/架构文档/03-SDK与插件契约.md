@@ -16,7 +16,7 @@ flowchart LR
 
 ## 一个 DomainDef 里混了四类字段
 
-`DomainDef`（[index.ts:582](../../packages/sdk/src/index.ts)）有 21 个字段，语义密度最高。按「宿主拿它干什么」能分成四组，四组的生命周期与失败后果都不一样：
+`DomainDef`（[index.ts](../../packages/sdk/src/index.ts)）有 21 个字段，语义密度最高。按「宿主拿它干什么」能分成四组，四组的生命周期与失败后果都不一样：
 
 ```mermaid
 classDiagram
@@ -58,9 +58,9 @@ classDiagram
     note for 行为型 "唯一的副作用来源，也只有它们会让 rec.error 有值"
 ```
 
-**怎么读。** 分组依据是「宿主读它做什么」，不是字段类型。第一组只在 `publicInfo`（[packages/shell/src/index.ts:200](../../packages/shell/src/index.ts)）、首页卡片与导航里被读；`id` 另有三处约束：`DOMAIN_ID_RE`（`packages/shell/src/index.ts:82`）、`wb-addon-` 前缀检查（`:452`）、`assertDomainDef` 里的 `/^wb-addon-[a-z0-9][a-z0-9_-]*$/`（index.ts:655）——宿主注册时只跑前两条，第三条只有审计脚本跑。
+**怎么读。** 分组依据是「宿主读它做什么」，不是字段类型。第一组只在 `publicInfo`（[packages/shell/src/index.ts](../../packages/shell/src/index.ts)）、首页卡片与导航里被读；`id` 另有三处约束：`DOMAIN_ID_RE`（`packages/shell/src/index.ts`）、`wb-addon-` 前缀检查、`assertDomainDef` 里的 `/^wb-addon-[a-z0-9][a-z0-9_-]*$/`（index.ts）——宿主注册时只跑前两条，第三条只有审计脚本跑。
 
-第二组在 `registerDomain` 里被一次性翻译：`tables`/`sharedTables` 变成 db 白名单与数据页，`events` 变成队列登记，`automations` 变成内存规则表，`config` 变成 configCenter 记录，`roles` 变成角色目录。翻译完宿主不再回读 `def`，所以运行期改这些字段没有效果——活的只有 `setupApi` 注入的那几项。第三组是唯一能产生副作用的：`setup` 的返回值被当作 dispose（index.ts:642），`exportData`/`importData` 的失败只影响一次导入导出，`backupAfter` 是备份钩子的时点声明。第四组不在 `DomainDef` 里，是宿主自己的记录 `RegisteredDomain`（[host-types.ts:20](../../packages/shell/src/types/host-types.ts)）；`error` 是 `enabled` 的唯一来源（`packages/shell/src/index.ts:200` 里 `enabled = rec.error === null`）。`capability` 归在声明型，但它描述的是行为：`records[].primaryAction` 必须指向真注册过的 action，否则能力清单只给告警、不报错（[capabilities.ts:72](../../packages/shell/src/actions/capabilities.ts)）。这就是「声明型字段约束行为型实现」的典型——图里 `声明型 *-- 行为型` 那条边的含义。
+第二组在 `registerDomain` 里被一次性翻译：`tables`/`sharedTables` 变成 db 白名单与数据页，`events` 变成队列登记，`automations` 变成内存规则表，`config` 变成 configCenter 记录，`roles` 变成角色目录。翻译完宿主不再回读 `def`，所以运行期改这些字段没有效果——活的只有 `setupApi` 注入的那几项。第三组是唯一能产生副作用的：`setup` 的返回值被当作 dispose（index.ts），`exportData`/`importData` 的失败只影响一次导入导出，`backupAfter` 是备份钩子的时点声明。第四组不在 `DomainDef` 里，是宿主自己的记录 `RegisteredDomain`（[host-types.ts](../../packages/shell/src/types/host-types.ts)）；`error` 是 `enabled` 的唯一来源（`packages/shell/src/index.ts` 里 `enabled = rec.error === null`）。`capability` 归在声明型，但它描述的是行为：`records[].primaryAction` 必须指向真注册过的 action，否则能力清单只给告警、不报错（[capabilities.ts](../../packages/shell/src/actions/capabilities.ts)）。这就是「声明型字段约束行为型实现」的典型——图里 `声明型 *-- 行为型` 那条边的含义。
 
 ## 接入的四个阶段：每阶段各校验什么
 
@@ -104,7 +104,7 @@ flowchart TD
     S3 --> S4
 ```
 
-**怎么读。** 四个闸门的责任方不同：编译期是插件自己的 `tsc`——不通过就是构建失败，插件根本打不出包、宿主看不到它；纯 JavaScript 插件没有这一层（`packages/addons/mail/lib/index.js` 是直接运行的 ESM），编译层只能检查调用方是否按 `api.events.push(type, payload)` 的签名传参，实际来源、消费入口与监听清单全靠运行时检查；注册期是 `registerDomain`（`packages/shell/src/index.ts:444`）；运行期是迁移守卫加 `runDomainSetup`（`:396`）；调用期在 `packages/shell/src/actions/actions.ts:445` 的 `invokeAction` 里。
+**怎么读。** 四个闸门的责任方不同：编译期是插件自己的 `tsc`——不通过就是构建失败，插件根本打不出包、宿主看不到它；纯 JavaScript 插件没有这一层（`packages/addons/mail/lib/index.js` 是直接运行的 ESM），编译层只能检查调用方是否按 `api.events.push(type, payload)` 的签名传参，实际来源、消费入口与监听清单全靠运行时检查；注册期是 `registerDomain`（`packages/shell/src/index.ts`）；运行期是迁移守卫加 `runDomainSetup`；调用期在 `packages/shell/src/actions/actions.ts` 的 `invokeAction` 里。
 
 失败形态要分三种，读图时别混：**返回空函数**（域静默不存在，插件其余代码照常跑，最难发现）、**抛错**（注册中断；`events.subscriptions` 那条更糟——抛点在 `domains.set` 之后，域进了表但 setup 永不执行）、**写 `rec.error`**（域在但 `enabled=false`，首页卡片与能力清单都会带出错误）。第三种最容易被误判成「插件没装」。前三期每进程一次，只有调用期是每请求都跑。所以「依赖没装」「表还没建好」这类判断放在 `execute` 里成本最低也最准，放在模块顶层就升级成注册期抛错。另外参数校验默认**不拦**：`assertArgsValid` 只把 `INVALID_ARGS` 记进审计，`WB_ACTION_VALIDATE=enforce` 才硬失败——这条常被当成 bug 报。
 
@@ -160,7 +160,7 @@ sequenceDiagram
     end
 ```
 
-**怎么读。** 类型层只给形状，不给校验：`DomainEventDecl`（index.ts:130）说 `type` 长什么样、是不是定向、`targets` 白名单；真正的正则在队列里（`packages/shell/src/infra/event-queue/types.ts:13` 的 `TYPE_RE`，最长 80 字符）。
+**怎么读。** 类型层只给形状，不给校验：`DomainEventDecl`（index.ts）说 `type` 长什么样、是不是定向、`targets` 白名单；真正的正则在队列里（`packages/shell/src/infra/event-queue/types.ts` 的 `TYPE_RE`，最长 80 字符）。
 
 三处校验拦的是三件不同的事：注册期把 `publishes` 记成**授权清单**（只记录，不验证能否发出去）；`push` 时校验「这个域有没有资格发这个类型」和 payload 能否 JSON 化；投递前才用订阅查询决定收件人。所以一个类型在 SDK 里有定义、在 `publishes` 里也声明了，仍可能零投递——发了，但没人订阅成功，或订阅查询超时被当作未就绪。定向投递绕开订阅集合：收件人来自 `options.targets`，必须在发布方声明的 `targets` 白名单内（`validateTargets`），广播事件带 `targets` 直接报错。两种模式落库也不同：广播在 `push` 时只落事件行、投递行在 drain 时展开，所以 `push` 的返回值 `deliveries` 对广播恒为 0（`packages/shell/src/infra/event-queue/publish.ts`）。而「未声明就发布」在 `push` 抛错，源码位置与错误文案在 `publish.ts` 的 `pushEvent`，别去 `registerDomain` 里找。队列送达时，`DomainEventDeliveryArgs` 包括 `eventId`、`deliveryId`、`type`、`source`、`payload`、`createdAt` 与 `deliveryMode`（`broadcast`/`targeted`）。具体载荷仍由事件双方约定，插件读到 `payload: unknown` 时需先判形状。[保险箱发布端](../../packages/addons/vault/lib/domain/actions.js) · [邮件注册端](../../packages/addons/mail/lib/index.js) · [队列实现](../../packages/shell/src/infra/event-queue.ts)
 
@@ -179,7 +179,7 @@ flowchart LR
     A -->|"发现漂移"| T
 ```
 
-**怎么读。** 顺序不能倒：类型改了宿主不读新字段，就是「声明了没人读」；宿主读了插件不写，就是「能力清单指向空」。仓库里已经有这类漂移的实例——真实插件在 `capability` 里写了 `requires` 与 `fields`（`packages/addons/mail/lib/index.js`），而 `DomainCapability`（index.ts:549）**没有这两个字段**，读它们的只有宿主（[capabilities.ts:28](../../packages/shell/src/actions/capabilities.ts)、`:72`）。所以第五步的契约测试必须同时覆盖正向（声明了要有人读）和反向（有人读了要声明）两种漂移。
+**怎么读。** 顺序不能倒：类型改了宿主不读新字段，就是「声明了没人读」；宿主读了插件不写，就是「能力清单指向空」。仓库里已经有这类漂移的实例——真实插件在 `capability` 里写了 `requires` 与 `fields`（`packages/addons/mail/lib/index.js`），而 `DomainCapability`（index.ts）**没有这两个字段**，读它们的只有宿主（[capabilities.ts](../../packages/shell/src/actions/capabilities.ts)）。所以第五步的契约测试必须同时覆盖正向（声明了要有人读）和反向（有人读了要声明）两种漂移。
 
 破坏性变更的判据是「旧宿主跑不跑得动新插件」，不是签名好不好看。SDK 0.8.0 移除 `subscribe` 时没留兼容期，直接改成由 `events.subscriptionAction` 指向的查询 action 回答，同时抬 `minShell`、要求改真插件与集成测试。图里最后一条回边就是审计脚本：`scripts/audit-domains.mjs` 用 TypeScript AST 比对表名、action 名与 `updated_at` 列，漂移了直接退出码 1。五处里最容易被漏的是第四处：agent 看不到源码，只能看到能力清单与 `input`。`input` 改了而清单没跟上，agent 会按旧参数调用，失败形态是 `INVALID_ARGS` 而不是类型错误，排查时容易怪到校验器头上。
 
@@ -205,7 +205,7 @@ flowchart TB
     D4 -->|"缺实现：到点报找不到 action"| I4
 ```
 
-**怎么读。** 左边四项在 `registerDomain` 里被读，右边四项只在 `setup` 里发生（`capability` 是第五对，放进下面的表），宿主**不检查两边是否配对**——`assertDomainDef`（index.ts:655）只查 `id`/`title`/`version`/`tables`/`sharedTables`/`sync.tables`/`capability.records` 的**形状**，而且宿主注册时根本不调它，只有 `scripts/audit-domains.mjs` 用。配对是约定，不是运行时保证。「缺实现」全部是运行期症状：push 抛错、action 找不到、页签空白，都有日志可查。「缺声明」则是静默降级，更难发现：表没写进 `tables` 就不进备份、不出数据页；配置没写 `config` 就显示「该插件没有配置」；反例是事件——没写 `publishes` 时 push **直接抛错**，这是唯一会立刻暴露的缺声明。所以改插件时从右往左读更安全：先看 `setup` 真做了什么，再回头核对左边有没有对应声明。
+**怎么读。** 左边四项在 `registerDomain` 里被读，右边四项只在 `setup` 里发生（`capability` 是第五对，放进下面的表），宿主**不检查两边是否配对**——`assertDomainDef`（index.ts）只查 `id`/`title`/`version`/`tables`/`sharedTables`/`sync.tables`/`capability.records` 的**形状**，而且宿主注册时根本不调它，只有 `scripts/audit-domains.mjs` 用。配对是约定，不是运行时保证。「缺实现」全部是运行期症状：push 抛错、action 找不到、页签空白，都有日志可查。「缺声明」则是静默降级，更难发现：表没写进 `tables` 就不进备份、不出数据页；配置没写 `config` 就显示「该插件没有配置」；反例是事件——没写 `publishes` 时 push **直接抛错**，这是唯一会立刻暴露的缺声明。所以改插件时从右往左读更安全：先看 `setup` 真做了什么，再回头核对左边有没有对应声明。
 
 | 只有声明、没有实现 | 只有实现、没有声明 |
 | --- | --- |
