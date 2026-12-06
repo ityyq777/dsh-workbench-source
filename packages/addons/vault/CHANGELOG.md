@@ -8,6 +8,15 @@
 - 表结构版本号移出同步契约：vault_header.schema_version 入站只收口到本机更低值（normalizeIncoming），云上高版本不再把本机门控顶死，老库缺 `vault_set_secret.note` 的报错随之消失。
 - 结构迁移改为形状探测：ensureSchema 先按 PRAGMA table_info 幂等补列，migrateV4/V8/V9 只看列在不在、不再看版本号；新增 `pnpm test:migrate-vault` 覆盖缺列、幂等、入站高版本与僵尸列。
 
+## 0.7.41 — 2026-12-06
+
+- 凭据类型收敛为七类：`api_key` 并入 `token`（界面显示「Token | Key」），入参保留别名、读取归一，库内迁移 schema 9 → 10（先软删重复再改名）；删掉 `api_key` 的分类色相。
+- 清理样式死兜底色与裸色值，颜色全部走主题 token；删除域内 `<域>.actionSchema` 副本。
+
+## 0.7.40 — 2026-12-06
+
+- 客户端统一 `require("react")` 取宿主共享 React（构建 external，运行时走 factory require），不再读 `__WB_HOST__.react`；`react-dom` 一并外置，避免插件包里再夹一份 development 版。
+
 ## 0.7.39 — 2026-12-06
 
 - 类型胶囊的分类配色提到 `.wb-root` 下（0,3,0）压过宿主通用 pill 规则——原先同特异度且宿主后注入，八种类型只剩一圈共同色环；同时加强底色/文字/色环比例，账号改用 business 主题色，两主题下都一眼可分。

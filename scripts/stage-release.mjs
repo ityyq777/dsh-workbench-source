@@ -14,6 +14,7 @@
  *   dist/release/release.json                      发布清单（publish-npm / publish-github 读它）
  *   dist/release/README.md / LICENSE
  */
+import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -270,6 +271,14 @@ function rewriteHostClient(file, hostName) {
   writeFileSync(file, next);
 }
 
+// 发布前先过 CHANGELOG 审计：缺文件、头部版本不一致、缺当前版本条目都不要发出去。
+const changelogAudit = spawnSync(process.execPath, [join(root, "scripts", "audit-changelog.mjs")], {
+  stdio: "inherit",
+});
+if (changelogAudit.status !== 0) {
+  throw new Error("CHANGELOG 审计未通过，已中止发布树生成");
+}
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "packages"), { recursive: true });
 mkdirSync(join(out, "marketplace"), { recursive: true });
@@ -284,7 +293,7 @@ const hostPkg = commonMeta(
   ["workbench", "sqlite", "sync", "tasks", "sites", "tags"],
 );
 hostPkg.name = HOST_NAME;
-hostPkg.files = ["lib", "client", "cordis.patch.yml", "README.md", "LICENSE"];
+hostPkg.files = ["lib", "client", "cordis.patch.yml", "README.md", "LICENSE", "CHANGELOG.md"];
 writeJson(join(hostDir, "package.json"), hostPkg);
 rewritePatch(join(hostDir, "cordis.patch.yml"), HOST_NAME);
 rewriteHostClient(join(hostDir, "client", "client.js"), HOST_NAME);
@@ -316,7 +325,9 @@ for (const [key, meta] of Object.entries(ADDON_META)) {
     meta.description,
     meta.keywords,
   );
-  pkg.files = [...new Set([...(pkg.files ?? ["lib", "cordis.patch.yml"]), "README.md", "LICENSE"])];
+  pkg.files = [
+    ...new Set([...(pkg.files ?? ["lib", "cordis.patch.yml"]), "README.md", "LICENSE", "CHANGELOG.md"]),
+  ];
   const deps = { ...(pkg.dependencies ?? {}) };
   delete deps["dsh-workbench"];
   for (const [name, spec] of Object.entries(deps)) {

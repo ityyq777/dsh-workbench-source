@@ -3,6 +3,11 @@
 > 包名：`dsh-workbench-message`；当前版本：0.5.4（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
 
+## 0.5.4 — 2026-12-06
+
+- 清理样式里写死的兜底色：`var(--token,#hex)` 统一改为 `var(--token)`，散落的裸色值改用 `--wb-*` 主题 token；浅色、深色都跟随宿主主题，不再为单个模块保留色板。
+- 删除域内自带的 `<域>.actionSchema` 副本，Action 页统一读宿主注册表。
+
 ## 0.4.0 — 2026-12-01
 
 - 删除 message.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。

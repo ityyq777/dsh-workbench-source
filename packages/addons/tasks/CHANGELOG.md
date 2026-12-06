@@ -8,6 +8,14 @@
 - 行级 IO、notices 与幂等写收进 `lib/task/kernel.js`，`tasks.js` 只留注册与再导出，解开 tasks.js↔task-query/task-bulk 两条 ESM 循环（`pnpm audit:cycles` 覆盖 12 个插件 154 文件）。
 - 同步合并改用共享 `addons/lib/backend/lww.js`，保留路径歧义等任务域 hook；发布树会把共享骨架复制进插件包并改写相对路径。
 
+## 5.13.5 — 2026-12-06
+
+- 删除域内自带的 `<域>.actionSchema` 副本，Action 页与 agent 清单统一读宿主 `actions.list(detail=true)`。
+
+## 5.13.4 — 2026-12-06
+
+- 清理样式里写死的兜底色：`var(--token,#hex)` 统一改为 `var(--token)`，散落的裸色值改用 `--wb-*` 主题 token；浅色、深色都跟随宿主主题，不再为单个模块保留色板。
+
 ## 5.13.3 — 2026-12-06
 
 - 任务树「管理模式」从文字按钮改成纯图标按钮（共享 lib/icon-toggle.cjs），开启后主题色高亮，与同排关闭按钮视觉一致。

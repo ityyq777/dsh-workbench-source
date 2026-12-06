@@ -44,6 +44,7 @@ inlinePackages(join(out, "lib"));
 // 客户端 bundle 与插件元数据
 cpSync(join(root, "packages", "shell", "client", "client.js"), join(out, "client", "client.js"));
 cpSync(join(root, "packages", "shell", "cordis.patch.yml"), join(out, "cordis.patch.yml"));
+cpSync(join(root, "packages", "shell", "CHANGELOG.md"), join(out, "CHANGELOG.md"));
 const pkg = JSON.parse(readFileSync(join(root, "packages", "shell", "package.json"), "utf8"));
 delete pkg.dependencies;
 delete pkg.devDependencies;

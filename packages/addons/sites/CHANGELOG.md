@@ -8,6 +8,14 @@
 - 站点同步合并改用共享 `addons/lib/backend/lww.js`，只保留 keepDescription/normalizeDescription 两个域内 hook。
 - `client/kit.cjs` 移入 `client/shared/kit.cjs`，满足结构审计对入口文件的白名单约束。
 
+## 1.18.6 — 2026-12-06
+
+- 客户端从 1066 行单文件拆成 `client.src.cjs`（注册）+ `shared/kit.cjs` + `views/sites-body.cjs` + `views/modals.cjs`，样式改走共享 `injectStyles`；同版删除域内 `<域>.actionSchema` 副本。
+
+## 1.18.5 — 2026-12-06
+
+- 清理样式里写死的兜底色：`var(--token,#hex)` 统一改为 `var(--token)`，散落的裸色值改用 `--wb-*` 主题 token；浅色、深色都跟随宿主主题，不再为单个模块保留色板。
+
 ## 1.18.4 — 2026-12-06
 
 - 目录「移动模式」从共享开关改成纯图标按钮（共享 lib/icon-toggle.cjs）——没开启时是普通图标，开启后主题色高亮，进入拖拽态；去掉整行说明条，按钮并进目录工具行。

@@ -107,6 +107,7 @@
     "test:profile-sync": "node scripts/test-check-profile-sync.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "audit:changelog": "node scripts/audit-changelog.mjs",
     "audit:domains": "node scripts/audit-domains.mjs",
     "audit:lines": "node scripts/audit-lines.mjs",
     "audit:cycles": "node scripts/audit-cycles.mjs",
