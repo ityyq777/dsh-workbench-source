@@ -29,7 +29,9 @@ var registry = new Map();     // addonId -> AddonClientModule
 var listeners = new Set();    // 子插件事件订阅者
 var apiCache = new Map();
 var addonState = { addons: [], categories: null, loaded: false, shellVersion: "" };
+// store 订阅走 useSyncExternalStore：只暴露「订阅 + 版本号快照」，不再手工 useState 自增。
 var storeListeners = new Set();
+var storeVersion = 0;
 var cloudStatusListeners = new Set();
 var sessionRole = require("./conversation/session-role.cjs");
 var stream = null;
@@ -38,10 +40,23 @@ var lastAddonError = null;
 
 
 function notifyStore() {
+  storeVersion += 1;
   storeListeners.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
 }
-function notifyCloudStatus() {
-  cloudStatusListeners.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
+// useSyncExternalStore 的两个参数：快照必须是稳定原语，否则每次渲染都判为新值会无限重渲染。
+function subscribeStore(fn) {
+  storeListeners.add(fn);
+  return function () { storeListeners.delete(fn); };
+}
+function getStoreSnapshot() { return storeVersion; }
+/**
+ * 云端状态通知：带补丁时（sync-status 事件）只合并进度，不再多打一发 /sync/status；
+ * 不带补丁（sync-done / account-changed）才整体重拉一次。
+ */
+function notifyCloudStatus(patch) {
+  cloudStatusListeners.forEach(function (fn) {
+    try { fn(patch || null); } catch (e) { console.error(e); }
+  });
 }
 function broadcast(payload) {
   listeners.forEach(function (fn) { try { fn(payload); } catch (e) { console.error(e); } });
@@ -89,7 +104,7 @@ var slotOutlet = require("./slot-outlet.cjs")(react, {
   registry: slotRegistry,
   apiFor: apiFor,
   navigate: function (addonId, viewId, params) { return addonNav.navigate(NS, addonId, viewId, params); },
-  subscribe: function (fn) { storeListeners.add(fn); return function () { storeListeners.delete(fn); }; },
+  subscribe: subscribeStore,
 });
 function registerAddon(mod) {
   if (!mod || typeof mod.id !== "string" || !Array.isArray(mod.views)) {
@@ -126,9 +141,26 @@ function refreshAddons() {
     })
     .catch(function (e) { console.warn("[dsh-workbench] 读取业务插件失败", e); return null; });
 }
+// SSE 连接状态：连上就停掉 15s 兜底轮询，断开才重新启用，重连时补拉一次。
+var streamState = { connected: false, listeners: new Set() };
+function setStreamConnected(ok) {
+  if (streamState.connected === ok) return;
+  streamState.connected = ok;
+  streamState.listeners.forEach(function (fn) { try { fn(ok); } catch (e) { console.error(e); } });
+}
+
 function ensureStream() {
   if (stream) return;
   stream = new EventSource("/workbench/api/events");
+  // 重连成功：插件目录与云端状态各补一次，补偿断线期间错过的事件。
+  stream.addEventListener("open", function () {
+    var was = streamState.connected;
+    setStreamConnected(true);
+    if (was) return;
+    refreshAddons();
+    notifyCloudStatus();
+  });
+  stream.addEventListener("error", function () { setStreamConnected(false); });
   stream.addEventListener("domains-changed", function (e) {
     try { setAddons(JSON.parse(e.data)); } catch (err) { console.warn(err); }
   });
@@ -136,20 +168,21 @@ function ensureStream() {
     try { broadcast(JSON.parse(e.data)); } catch (err) { console.warn(err); }
   });
   sessionRole.attachStream(stream);
-  stream.addEventListener("sync-done", notifyCloudStatus);
-  // 同步过程中每一步都要让顶栏与账号页立即动起来，而不是等 15s 轮询。
-  stream.addEventListener("sync-status", notifyCloudStatus);
-  stream.addEventListener("account-changed", notifyCloudStatus);
+  stream.addEventListener("sync-done", function () { notifyCloudStatus(); });
+  // 同步进度事件自带进度快照，直接合并进状态即可，不必再请求 /sync/status。
+  stream.addEventListener("sync-status", function (e) {
+    var patch = null;
+    try { patch = JSON.parse(e.data); } catch (err) { console.warn(err); }
+    notifyCloudStatus(patch);
+  });
+  stream.addEventListener("account-changed", function () { notifyCloudStatus(); });
 }
 function useAddonStore() {
-  var st = react.useState(0);
-  var bump = st[1];
+  // 版本号随 notifyStore 递增；插件注册/卸载、插槽贡献变化都会让它 +1，React 据此重渲染。
+  react.useSyncExternalStore(subscribeStore, getStoreSnapshot);
   react.useEffect(function () {
     ensureStream();
-    var fn = function () { bump(function (x) { return x + 1; }); };
-    storeListeners.add(fn);
     if (!addonState.loaded) refreshAddons();
-    return function () { storeListeners.delete(fn); };
   }, []);
   return addonState;
 }
@@ -197,23 +230,47 @@ function useCloudStatus() {
   var status = st[0]; var setStatus = st[1];
   react.useEffect(function () {
     var alive = true;
+    var pending = false;
+    var timer = null;
     function load() {
+      // 同一时刻只留一发：SSE 重连与页面回到前台可能同时触发补拉。
+      if (pending) return;
+      pending = true;
       api.get("/sync/status").then(function (r) {
         if (alive && r && r.ok) setStatus(r);
-      }).catch(function () { /* 网络异常时保留上一次已知状态 */ });
+      }).catch(function () { /* 网络异常时保留上一次已知状态 */ })
+        .then(function () { pending = false; });
     }
+    // SSE 连着就不轮询；断线期间才有 15s 兜底。
+    function syncPolling() {
+      if (!streamState.connected && !timer) timer = setInterval(load, 15000);
+      else if (streamState.connected && timer) { clearInterval(timer); timer = null; }
+    }
+    function onStatus(patch) {
+      if (!patch) { load(); return; }
+      // 进度事件直接合并，避免「事件 + 轮询」双份请求；failed_tables 等收尾字段一并带上。
+      setStatus(function (prev) {
+        if (!prev) return prev;
+        var progress = Object.assign({}, prev.progress || {}, patch);
+        return Object.assign({}, prev, patch, { progress: progress });
+      });
+    }
+    function onConn() { syncPolling(); }
     load();
-    var timer = setInterval(load, 15000);
+    ensureStream();
+    syncPolling();
+    streamState.listeners.add(onConn);
+    cloudStatusListeners.add(onStatus);
     function onVisible() {
       if (typeof document !== "undefined" && document.visibilityState === "visible") load();
     }
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisible);
-    cloudStatusListeners.add(load);
     return function () {
       alive = false;
-      clearInterval(timer);
+      if (timer) clearInterval(timer);
       if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
-      cloudStatusListeners.delete(load);
+      streamState.listeners.delete(onConn);
+      cloudStatusListeners.delete(onStatus);
     };
   }, [api]);
   return status;

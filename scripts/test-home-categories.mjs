@@ -96,6 +96,8 @@ function reactStub() {
     useState: (v) => [typeof v === "function" ? v() : v, () => {}],
     useEffect: () => {}, useMemo: (fn) => fn(), useCallback: (fn) => fn,
     useRef: (v) => ({ current: v }), Fragment: "Fragment",
+    // store 订阅改走 useSyncExternalStore：桩里直接读快照。
+    useSyncExternalStore: (_sub, get) => get(),
     forwardRef: (render) => render,
     createContext: (v) => ({ Provider: (p) => p, Consumer: () => null, _currentValue: v }),
     useContext: () => ({}), useId: () => "id",

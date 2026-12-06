@@ -105,6 +105,10 @@ export function createReact() {
       const i = slot({ v: fn });
       return rt.hooks[i].v;
     },
+    // store 订阅改走 useSyncExternalStore：桩里直接取快照，订阅本身不驱动重渲染。
+    useSyncExternalStore(_sub, get) {
+      return get();
+    },
     useEffect(fn, deps) {
       const i = rt.idx++;
       const prev = rt.hooks[i];

@@ -18,7 +18,9 @@ function load(lang) {
     jsx: (type, props) => ({ type, props: props ?? {} }),
     jsxs: (type, props) => ({ type, props: props ?? {} }),
   };
-  const React = { useState: (v) => [v, () => {}], useEffect: () => {}, useMemo: (f) => f(), useRef: (v) => ({ current: v }) };
+  const React = { useState: (v) => [v, () => {}], useEffect: () => {}, useMemo: (f) => f(), useRef: (v) => ({ current: v }),
+    // store 订阅走 useSyncExternalStore：桩里直接读快照。
+    useSyncExternalStore: (_sub, get) => get() };
   const mod = require("../packages/shell/client/system-tabs.cjs")(React, jsx);
   return { t, mod, locale };
 }
