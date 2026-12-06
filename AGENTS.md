@@ -110,6 +110,11 @@
   `registerAddon` 的 `version` 同一次提交；只追加不改历史，源码注释不再写版本史。交付前跑
   `pnpm audit:changelog`，`stage-release` 也会先跑同一份审计。见
   [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)。
+- **文档引用不写行号**：架构文档、规范与长注释引用源码或别的文档时，只写到路径加符号名
+  （如 `packages/shell/src/index.ts` 的 `registerDomain`、`packages/sdk/src/index.ts` 的
+  `DomainEventDecl`），不要写 `:123`、`:123-130` 这类行号。行号会随重构漂移，改了没人同步，
+  读者反而被带到错误位置；定位靠符号名、表名、action 名和 `rg`，不靠行号。
+  见 [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)。
 - **发布用官方 npm registry**，发布顺序 host → tasks → tags → sites；GitHub token、npm token
   只存本机 0600 私有文件。见
   [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)。
