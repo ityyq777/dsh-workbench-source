@@ -1,15 +1,10 @@
 /**
  * 消息业务插件（DSH 原生插件）。
- *
- * 定位：工作台内统一的「消息发送入口」——agent、子插件、界面都调用 message.send；
- * 消息只落本机 SQLite，不同步、不进备份，有新消息时由客户端 notifier 播放提示音。
- *
- * 配置（提示音、免打扰、保留期、悬浮入口、列表分页）已交给宿主统一配置中心：
- * 本文件只交 configDecl() 声明并在 setup 里绑定只读句柄，方案表由宿主维护。
- *
- * 与其他插件保持弱耦合：本插件不 import 任何业务插件；其他插件调用本域只能走
- * 宿主的 host.invoke("message.send", args)，或用客户端 api.call 的前缀路由。
- * 0.4.0：删除 message.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
+ * 工作台内统一的消息发送入口：agent、子插件、界面都调用 message.send。
+ * 消息只落本机 SQLite，不同步、不进备份；配置由宿主统一配置中心维护。
+ * 与其他插件弱耦合：不 import 业务插件，跨域调用走 host.invoke("message.send") 或客户端 api.call。
+ * 当前版本：0.5.4（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
  */
 
 import { bindClock, ensureSchema, now, rowMessage } from "./db/db.js";

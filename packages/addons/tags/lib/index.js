@@ -1,8 +1,8 @@
 /**
  * 标签业务插件（DSH 原生插件）。
  * 所有业务逻辑都在本地 SQLite 完成；云端只负责备份。
- * 1.7.2：统计页自定义日期范围改用共享 DatePicker（lib/date-picker.cjs），删除插件内复制的区间控件。
- * 1.9.0：删除 tags.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
+ * 当前版本：1.10.5（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
  */
 
 import { bindClock, ensureSchema } from "./db/db.js";

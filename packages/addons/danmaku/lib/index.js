@@ -1,18 +1,11 @@
 /**
  * 弹幕业务插件（DSH 原生插件）。
- *
- * 定位：把用户自己维护的一份弹幕清单，持续轮播在整个 DSH 界面（body 固定层），
- * 并可选叠加到整个桌面（独立 Electron helper 透明置顶窗）。
- *
- * 节奏只由宿主调度器决定（lib/player.js），两个显示端都只是渲染器：
- * 界面层走 SSE domain-event，桌面层走 helper 的 stdin。这样两端看到同一条弹幕、
- * 同一时刻出现，不会各飘各的。
- *
- * 配置由宿主统一配置中心维护（表 host_config_scheme）：本插件只声明 configDecl()，
- * 通过 setup 的 api.config 读生效值并订阅变更，不再自建配置表、也不参与同步与备份。
- *
- * 与其他插件弱耦合：不 import 任何业务插件；agent 通过 danmaku.* action 操作弹幕库。
- * 0.4.0：删除 danmaku.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
+ * 把用户维护的弹幕清单持续轮播在 DSH 界面，并可叠加到整个桌面。
+ * 节奏只由宿主调度器决定（lib/player.js）：界面走 SSE domain-event，桌面走 helper stdin。
+ * 配置由宿主统一配置中心维护，本插件只声明 configDecl() 并通过 api.config 读生效值。
+ * 与其他插件弱耦合：不 import 任何业务插件，agent 通过 danmaku.* action 操作弹幕库。
+ * 当前版本：0.4.5（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
  */
 
 import { bindClock, ensureSchema } from "./db/db.js";

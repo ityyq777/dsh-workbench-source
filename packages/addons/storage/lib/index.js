@@ -1,7 +1,7 @@
 /**
- * 储物业务插件：标签筛选列表体改用共享 filter-checklist（1.5.4）；
- * 搜索命中字段（名称/品牌/位置/备注）用共享 highlight 高亮（1.5.5）。
- * 1.7.0：删除 storage.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
+ * 储物业务插件：记录物品、库存文本、存放位置、图片 URL 与可选标签。
+ * 当前版本：1.7.4（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
 import { createRequire } from "node:module";

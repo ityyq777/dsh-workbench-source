@@ -1,4 +1,8 @@
-/** wb-addon-contacts：本地联系人、分组与 vCard 导入导出。 */
+/**
+ * wb-addon-contacts：本地联系人、分组与 vCard 导入导出。
+ * 当前版本：0.1.23（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
+ */
 import { bindClock, ensureSchema } from "./db/db.js";
 import { createRequire } from "node:module";
 

@@ -1,6 +1,7 @@
 /**
  * 邮箱、文件夹、本地邮件、SMTP 发信与 IMAP 抓信。
- * 0.11.0：删除 mail.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
+ * 当前版本：0.12.8（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
 import { createRequire } from "node:module";

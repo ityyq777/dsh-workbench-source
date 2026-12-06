@@ -1,15 +1,9 @@
 /**
  * 站点业务插件（DSH 原生插件）。
  * 业务全部本地；云端只备份数据。标签能力通过 host.hasDomain 探测。
- * 1.18.4：目录「移动模式」从共享开关改成纯图标按钮（共享 lib/icon-toggle.cjs）——没开启时是普通图标，
- *        开启后主题色高亮，进入拖拽态；去掉整行说明条，按钮并进目录工具行。
- * 1.12.3：统计页自定义日期范围改用共享 DatePicker（lib/date-picker.cjs），删除插件内复制的区间控件。
- * 1.13.0：站点不再维护账号实体：删除 site_account / site_account_external 与 sites.accounts.*，
- *         只保留 sites.vaultGroups 查询关联的凭据分组；账号、登录名与凭据统一放在保险箱。
- * 1.12.2：账号弹窗的口令/确认口令改用共享明文切换控件（lib/secret-field.cjs），与保险箱同一套小眼睛。
- * 1.12.1：站点标签筛选列表体改用共享 filter-checklist。
- * 1.15.0：删除 sites.config*（旧配置兼容 action） 等兼容 action 与自带的配置视图，配置只走宿主 wb.configCenter*。
-  */
+ * 当前版本：1.18.7（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
+ */
 
 import { bindClock, ensureSchema } from "./db/db.js";
 import { createRequire } from "node:module";
