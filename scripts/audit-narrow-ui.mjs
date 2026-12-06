@@ -30,6 +30,8 @@ const TABLE_MIN_BUDGET = 420;
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (name === "node_modules" || name === "lib") continue;
+    // 构建产物是拼接压缩后的 bundle，扫描它只会得到一堆假阳性（源码才是唯一事实）。
+    if (name === "client.js" || name.endsWith(".min.js")) continue;
     const full = path.join(dir, name);
     const st = statSync(full);
     if (st.isDirectory()) walk(full, out);
@@ -151,6 +153,31 @@ function auditFile(file) {
   return issues;
 }
 
+/**
+ * 按视口猜剩余高度：`calc(100vh - 260px)` 这类写法在移动端浏览器地址栏收放、
+ * 宿主顶栏高度变化时都会算错，而且与「滚动只在叶子」的范围链冲突。
+ * 唯一允许的 100vh 是页面根上的 `height:100vh;height:100dvh` 兜底对。
+ */
+const VH_ALLOW = /height\s*:\s*100vh\s*;\s*height\s*:\s*100dvh/;
+
+function auditViewportGuess(file) {
+  const out = [];
+  const lines = readFileSync(file, "utf8").split("\n");
+  lines.forEach((line, index) => {
+    if (!line.includes("100vh")) return;
+    if (VH_ALLOW.test(line)) return;
+    // 注释里提到 100vh 是在解释规矩，不是规矩本身。
+    if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+    out.push({
+      file: path.relative(ROOT, file),
+      selector: "line " + (index + 1),
+      value: 0,
+      kind: "viewport-guess",
+    });
+  });
+  return out;
+}
+
 const files = [];
 for (const plugin of readdirSync(ADDONS)) {
   const dir = path.join(ADDONS, plugin, "client");
@@ -161,7 +188,16 @@ for (const plugin of readdirSync(ADDONS)) {
   }
 }
 
-const issues = files.flatMap(auditFile);
+// 宿主外壳同样受范围链约束，单独扫一遍 packages/shell/client。
+const shellDir = path.join(ROOT, "packages/shell/client");
+let shellFiles = [];
+try {
+  shellFiles = walk(shellDir);
+} catch {
+  /* 没有宿主客户端目录（例如只装了插件） */
+}
+
+const issues = files.flatMap(auditFile).concat(files.concat(shellFiles).flatMap(auditViewportGuess));
 const byPlugin = new Map();
 for (const it of issues) {
   const plugin = it.file.split("/")[2] || "-";

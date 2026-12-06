@@ -163,7 +163,7 @@ module.exports = [
 
   /* ---------- 分栏、列表、标签 ---------- */
   ".wbv-split{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.6fr);gap:12px;align-items:start}",
-  ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 190px)}",
+  ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0;align-self:start;position:sticky;top:12px}",
   ".wbv-list>.wbv-search{flex:none;width:100%}",
   ".wbv-list-body{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto;padding-right:4px;flex:1 1 auto}",
   ".wbv-list>.wbp-pager{flex:none;margin-top:auto}",

@@ -24,7 +24,9 @@ module.exports = function baseStyles(prefix) {
   var p = String(prefix || "wb");
   var s = "." + p;
   return SECRET_FIELD.concat(STATE_STYLES(p), [
-    s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
+    // 视图根容器：填满 wb-view-host 的剩余高度，自己可以有滚动能力（页面里没有内部滚动槽时它就是唯一滚动层）。
+    // 不再写 height:100%：父级是 flex 列时 flex:1 才能正确解析，写死 100% 在 auto 高度父级里会被忽略。
+    s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;flex:1;min-height:0;box-sizing:border-box}",
     s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
     s + "-title{font-size:16px;font-weight:650;margin:0}",
     s + "-sub{font-size:12px;color:var(--wb-muted);margin:2px 0 0}",

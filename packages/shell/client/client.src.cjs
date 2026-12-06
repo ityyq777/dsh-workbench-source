@@ -766,7 +766,7 @@ function WorkbenchPage(props) {
         ] }),
       ] }),
       jsx.jsxs("div", { className: "wb-immersive-main", ref: function (node) { hostBoxRef.current = node; }, children: [
-        jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
+        jsx.jsxs("div", { className: "wb-inner wb-wide wb-view", children: [
           currentAddon.error
             ? jsx.jsx(AddonErrorPanel, { api: api, addon: currentAddon, t: t })
             : canRender

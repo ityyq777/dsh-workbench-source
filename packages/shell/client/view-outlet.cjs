@@ -38,6 +38,9 @@ function Slot(props) {
   return h("div", {
     ref: root,
     hidden: !props.active,
+    // wb-view-host：只做「填满剩余高度、不滚动」的测量与定位层，
+    // 滚动交给视图内部的叶子槽位（见 docs/specs/61 的 §5.1 页面范围链）。
+    className: "wb-view-host",
     "data-view-id": props.view.id,
     // 总览页的验收断言读这个属性：模拟器算出的结果必须与它一致。
     "data-wb-variant": props.view.id + "." + resolved.id,

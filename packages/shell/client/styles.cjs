@@ -112,13 +112,21 @@ var CSS = [
   // macOS 的宿主 chrome 把顶部条带标成 drag 区，Electron 按图层几何计算拖拽区，
   // 覆盖在 drag 区上的元素若不声明 no-drag，点击会被当成拖窗口，
   // 「返回首页」按钮就永远收不到 click。工具栏空白段再恢复 drag（按钮另有 no-drag 规则）。
-  ".wb-immersive{position:fixed;inset:0;z-index:700;height:100vh;box-sizing:border-box;padding:0;background:var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,#faf7ea));backdrop-filter:saturate(1.05) blur(10px);overflow:hidden;-webkit-app-region:no-drag}",
+  // 页面范围链的唯一高度定义点：移动端浏览器地址栏收放会让 100vh 溢出，先给 vh 兜底再覆盖 dvh。
+  ".wb-immersive{position:fixed;inset:0;z-index:700;height:100vh;height:100dvh;box-sizing:border-box;padding:0;background:var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,#faf7ea));backdrop-filter:saturate(1.05) blur(10px);overflow:hidden;-webkit-app-region:no-drag}",
   ".wb-immersive-bar{position:relative;display:flex;align-items:center;gap:10px;padding:calc(9px + var(--dsh-frame-top-clearance,0px)) 22px 9px;border-bottom:1px solid var(--wb-line);flex:none;background:transparent;-webkit-app-region:no-drag}"
   ,".wb-immersive-bar .wb-immersive-title{cursor:default;user-select:none}",
   ".wb-immersive-bar button,.wb-immersive-bar a,.wb-immersive-bar input,.wb-immersive-bar select,.wb-immersive-bar textarea,.wb-immersive-bar [role=button]{-webkit-app-region:no-drag}",
   ".wb-immersive-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.85}",
   ".wb-immersive-title .wb-home-icon{width:24px;height:24px;border-radius:7px;font-size:12px}",
-  ".wb-immersive-main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 24px 24px}",
+  // 中间层只传递剩余空间、自己不滚；滚动落在一个叶子槽位上（宿主页是 .wb-inner，插件页是视图内部的列表槽位）。
+  ".wb-immersive-main{flex:1;min-height:0;overflow:hidden;overscroll-behavior:contain;padding:18px 24px 24px;display:flex;flex-direction:column}",
+  ".wb-immersive-main>.wb-inner{height:100%;min-height:0;overflow:auto}",
+  // 插件视图页由视图自己管滚动，.wb-inner 这一层不再插一手（否则又变成两层都能滚）。
+  ".wb-immersive-main>.wb-inner.wb-view{overflow:hidden}",
+  ".wb-view-host{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
+  ".wb-view-host[hidden]{display:none}",
+  ".wb-view-host>*{flex:1;min-height:0;max-width:100%}",
   ".wb-immersive-main>.wb-inner{max-width:none}",
   // .wb-fill：页面根节点声明“我自己管滚动，请把整块可用高度给我”（三栏/双栏工作区这类应用式布局用）
   ".wb-immersive-main:has(.wb-fill)>.wb-inner{height:100%}",
@@ -388,7 +396,7 @@ var CSS = [
   ".wb-root .wbm-rail-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--wb-muted)}",
   ".wb-root .wbm-rail-stats b{font-size:15px;color:inherit;font-variant-numeric:tabular-nums;margin-right:2px}",
   ".wb-root .wbm-rail-tip{font-size:11.5px;line-height:1.55;color:var(--wb-muted);opacity:.8;padding:0 4px}",
-  ".wb-root .wbm-pane{border:1px solid var(--wb-border);border-radius:var(--wb-radius-card);background:var(--wb-card);min-width:0;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 250px)}",
+  ".wb-root .wbm-pane{border:1px solid var(--wb-border);border-radius:var(--wb-radius-card);background:var(--wb-card);min-width:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}",
   ".wb-root .wbm-pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--wb-border);font-size:12px;background:color-mix(in oklab,currentColor 2%,transparent)}",
   ".wb-root .wbm-list{display:flex;flex-direction:column;overflow:auto;min-height:0}",
   ".wb-root .wbm-list-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;text-align:left;border:0;border-bottom:1px solid color-mix(in oklab,var(--wb-border) 65%,transparent);background:transparent;color:inherit;font:inherit;padding:11px 14px;cursor:pointer;transition:background .12s ease}",
@@ -459,7 +467,7 @@ var CSS = [
   // 宿主统一配置中心：主从布局——左侧域目录（sticky、可滚动），右侧只放当前域，页面高度不随域数增长。
   ".wbh-domains-config{display:flex;flex-direction:column;gap:12px}",
   ".wbh-domains-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:12px;align-items:start}",
-  ".wbh-domain-list{display:flex;flex-direction:column;gap:2px;position:sticky;top:8px;max-height:calc(100vh - 220px);overflow:auto;padding:5px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
+  ".wbh-domain-list{display:flex;flex-direction:column;gap:2px;position:sticky;top:8px;overflow:auto;padding:5px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
   ".wbh-domain-item{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;padding:7px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s ease,border-color .12s ease}",
   ".wbh-domain-item:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
   ".wbh-domain-item[aria-selected=true]{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 32%,var(--wb-line))}",

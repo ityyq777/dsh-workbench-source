@@ -21,7 +21,7 @@ module.exports = function (PREFIX, DOMAIN) {
     // 多域布局（宿主「Action 权限」页）：左侧域清单 + 右侧所选域的 action 清单。
     "." + P + "-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:14px;align-items:start;width:100%;min-width:0}",
     "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0}",
-    "." + P + "-domains{display:flex;flex-direction:column;gap:1px;border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));padding:6px;min-width:0;max-height:calc(100vh - 220px);overflow:auto;position:sticky;top:12px}",
+    "." + P + "-domains{display:flex;flex-direction:column;gap:1px;border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));padding:6px;min-width:0;position:sticky;top:12px}",
     "." + P + "-domains-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}",
     "." + P + "-domains-title{font-size:11px;font-weight:620;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit)}",
     "." + P + "-domain{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;font-size:12.5px;color:inherit;cursor:pointer;min-width:0}",
