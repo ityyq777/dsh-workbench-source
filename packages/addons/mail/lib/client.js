@@ -1724,12 +1724,16 @@ var require_panel_host = __commonJS({
   "packages/addons/lib/panel-host.cjs"(exports2, module2) {
     "use strict";
     var gestures = require_gestures();
+    var PANEL_CLOSE_DISTANCE = 96;
+    var PANEL_CLOSE_VELOCITY = 0.5;
     var STYLES = [
       // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
       // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
       // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
       ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
-      ".wbpanel-base[hidden]{display:none}",
+      // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
+      // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
+      ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
       // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
       // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
       // 这里的默认值只用于没量到盒子时的兜底。
@@ -1756,7 +1760,13 @@ var require_panel_host = __commonJS({
       ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
       ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
-      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+      // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
+      // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
+      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
+      // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
+      // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
+      // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
+      ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
       // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
       ".wbpanel-body{transition:transform .16s ease-out}",
       ".wbpanel-body[data-swiping=1]{transition:none}",
@@ -1887,18 +1897,35 @@ var require_panel_host = __commonJS({
       var boxState = React.useState(null);
       var box = boxState[0], setBox = boxState[1];
       React.useEffect(function() {
-        if (!list.length || !doc || typeof window === "undefined") return void 0;
-        function measure() {
-          var target = baseRef.current;
-          if (target) target = target.parentElement;
-          while (target && typeof target.getBoundingClientRect === "function") {
-            var box2 = target.getBoundingClientRect();
-            if (box2.width >= 1 && box2.height >= 1) {
-              setBox({ left: Math.round(box2.left), top: Math.round(box2.top), width: Math.round(box2.width), height: Math.round(box2.height) });
-              return;
+        if (!doc || typeof window === "undefined") return void 0;
+        function containingBlock(el) {
+          var node = el && el.parentElement;
+          while (node && node !== doc.documentElement) {
+            var cs = window.getComputedStyle(node);
+            var will = cs.willChange || "";
+            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
+              return node;
             }
-            target = target.parentElement;
+            node = node.parentElement;
           }
+          return null;
+        }
+        function measure() {
+          var base = baseRef.current;
+          if (!base) return;
+          var frame = base.closest ? base.closest(".wb-immersive") : null;
+          var rect = frame ? frame.getBoundingClientRect() : null;
+          if (!rect || rect.width < 1 || rect.height < 1) {
+            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+          }
+          var block = containingBlock(base);
+          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
+          setBox({
+            left: Math.round(rect.left - origin.left),
+            top: Math.round(rect.top - origin.top),
+            width: Math.round(rect.width),
+            height: Math.round(rect.height)
+          });
         }
         measure();
         window.addEventListener("resize", measure);
@@ -1907,7 +1934,7 @@ var require_panel_host = __commonJS({
           window.removeEventListener("resize", measure);
           window.removeEventListener("orientationchange", measure);
         };
-      }, [list.length]);
+      }, [doc]);
       React.useEffect(function() {
         if (!list.length || !doc) return void 0;
         function onKey(event) {
@@ -1921,6 +1948,65 @@ var require_panel_host = __commonJS({
         doc.addEventListener("keydown", onKey, true);
         return function() {
           doc.removeEventListener("keydown", onKey, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        var top = store.top();
+        if (!top) return void 0;
+        function surfaceOf() {
+          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
+        }
+        function items() {
+          var surface = surfaceOf();
+          if (!surface) return [];
+          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+          return Array.prototype.slice.call(list2).filter(function(el) {
+            return el.offsetParent !== null;
+          });
+        }
+        var timer = setTimeout(function() {
+          var surface = surfaceOf();
+          if (!surface) return;
+          if (doc.activeElement && surface.contains(doc.activeElement)) return;
+          var wanted = surface.querySelector("[data-autofocus]");
+          var first = wanted || items()[0];
+          if (first && first.focus) {
+            first.focus();
+            return;
+          }
+          if (surface.focus) {
+            surface.setAttribute("tabindex", "-1");
+            surface.focus();
+          }
+        }, 0);
+        function onTab(event) {
+          if (event.key !== "Tab") return;
+          var surface = surfaceOf();
+          if (!surface) return;
+          var focusables = items();
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (!surface.contains(doc.activeElement)) {
+            event.preventDefault();
+            first.focus();
+            return;
+          }
+          if (event.shiftKey && doc.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+            return;
+          }
+          if (!event.shiftKey && doc.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        doc.addEventListener("keydown", onTab, true);
+        return function() {
+          clearTimeout(timer);
+          doc.removeEventListener("keydown", onTab, true);
         };
       }, [list.length, store]);
       React.useEffect(function() {
@@ -1969,17 +2055,29 @@ var require_panel_host = __commonJS({
               }
             }
             layer.setAttribute("data-resizing", "1");
+            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
             function move(moveEvent) {
+              var now = Date.now();
+              var dt = now - drag.lastAt;
+              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
+              drag.dy = moveEvent.clientY - startY;
+              drag.lastY = moveEvent.clientY;
+              drag.lastAt = now;
               var next = startH + (startY - moveEvent.clientY);
               next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
               surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
-              dragHeights.current[panel.id] = Math.round(next / box2.height * 100) + "%";
             }
             function end() {
               layer.removeAttribute("data-resizing");
               window.removeEventListener("pointermove", move);
               window.removeEventListener("pointerup", end);
               window.removeEventListener("pointercancel", end);
+              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
+              if (closed && panel.dismissible !== false) {
+                store.pop(panel.id);
+                return;
+              }
+              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
             }
             window.addEventListener("pointermove", move);
             window.addEventListener("pointerup", end);
@@ -2048,8 +2146,10 @@ var require_panel_host = __commonJS({
           h("section", Object.assign({
             className: "wbpanel-body",
             key: "body",
-            role: kind === "dialog" ? "dialog" : "region",
-            "aria-modal": "true",
+            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
+            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
+            role: dismissible && panel.mask !== false ? "dialog" : "region",
+            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
             "aria-label": typeof panel.title === "string" ? panel.title : void 0
           }, swipeBackProps(panel)), [
             kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
@@ -2062,14 +2162,25 @@ var require_panel_host = __commonJS({
             ]) : null,
             h("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
               store.pop(panel.id);
-            }, store, panel }) : panel.children || null)
+            }, store, panel }) : panel.children || null),
+            panel.footer ? h("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
+              store.pop(panel.id);
+            }, store, panel }) : panel.footer) : null
           ])
         ]);
       }
       return h("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-        h("div", { className: "wbpanel-base", key: "base", ref: baseRef, hidden: list.some(function(panel) {
-          return panel.kind === "full" || panel.hideBase;
-        }) }, props.children)
+        h("div", {
+          className: "wbpanel-base",
+          key: "base",
+          ref: baseRef,
+          "data-veiled": list.some(function(panel) {
+            return panel.kind === "full" || panel.hideBase;
+          }) ? "true" : void 0,
+          "aria-hidden": list.some(function(panel) {
+            return panel.kind === "full" || panel.hideBase;
+          }) ? "true" : void 0
+        }, props.children)
       ].concat(list.map(renderPanel)));
     }
     module2.exports = {

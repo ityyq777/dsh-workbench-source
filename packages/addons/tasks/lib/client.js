@@ -4776,6 +4776,94 @@ var init_refresh_cw = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+var ellipsis_exports = {};
+__export(ellipsis_exports, {
+  __iconData: () => __iconData36,
+  default: () => Ellipsis
+});
+var __iconData36, Ellipsis;
+var init_ellipsis = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
+    init_createLucideIcon();
+    __iconData36 = {
+      name: "ellipsis",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
+        ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
+        ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
+      ],
+      aliases: ["more-horizontal"]
+    };
+    __iconData36.node;
+    Ellipsis = createLucideIcon(__iconData36);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-up.mjs
+var chevron_up_exports = {};
+__export(chevron_up_exports, {
+  __iconData: () => __iconData37,
+  default: () => ChevronUp
+});
+var __iconData37, ChevronUp;
+var init_chevron_up = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-up.mjs"() {
+    init_createLucideIcon();
+    __iconData37 = {
+      name: "chevron-up",
+      size: 24,
+      node: [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]]
+    };
+    __iconData37.node;
+    ChevronUp = createLucideIcon(__iconData37);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
+var layers_exports = {};
+__export(layers_exports, {
+  __iconData: () => __iconData38,
+  default: () => Layers
+});
+var __iconData38, Layers;
+var init_layers = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
+    init_createLucideIcon();
+    __iconData38 = {
+      name: "layers",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
+            key: "zw3jo"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",
+            key: "1wduqc"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
+            key: "kqbvx6"
+          }
+        ]
+      ],
+      aliases: ["layers-3"]
+    };
+    __iconData38.node;
+    Layers = createLucideIcon(__iconData38);
+  }
+});
+
 // packages/addons/tasks/client/ui/icons.cjs
 var require_icons2 = __commonJS({
   "packages/addons/tasks/client/ui/icons.cjs"(exports2, module2) {
@@ -4816,7 +4904,11 @@ var require_icons2 = __commonJS({
       down: (init_chevron_down(), __toCommonJS(chevron_down_exports)).default,
       tag: (init_tag(), __toCommonJS(tag_exports)).default,
       clock: (init_clock(), __toCommonJS(clock_exports)).default,
-      refresh: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default
+      refresh: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
+      // 窄屏顶栏与 chips 行：更多用三点、展开用上下折角、目录入口用叠层。
+      more: (init_ellipsis(), __toCommonJS(ellipsis_exports)).default,
+      up: (init_chevron_up(), __toCommonJS(chevron_up_exports)).default,
+      layers: (init_layers(), __toCommonJS(layers_exports)).default
       // 「原邮件」回链：从邮件建出来的任务要能跳回去看一眼原文。
     }, {});
     module2.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label };
@@ -6270,6 +6362,25 @@ var require_copy = __commonJS({
         all: "\u5168\u90E8",
         empty: "\u8FD9\u4E2A\u89C6\u56FE\u8FD8\u6CA1\u6709\u4EFB\u52A1",
         loading: "\u52A0\u8F7D\u4E2D\u2026",
+        // 窄屏（屏 + 面板栈）专用文案：顶栏、作用域行、底条与选择模式各占一组。
+        records: "\u8BB0\u5F55",
+        dueToday: "\u4ECA\u5929\u5230\u671F",
+        dueTomorrow: "\u660E\u5929\u5230\u671F",
+        back: "\u8FD4\u56DE",
+        more: "\u66F4\u591A",
+        actions: "\u64CD\u4F5C",
+        catalog: "\u76EE\u5F55",
+        perPage: "\u6BCF\u9875",
+        reset: "\u91CD\u7F6E",
+        results: "\u663E\u793A {n} \u6761\u7ED3\u679C",
+        emptyDir: "\u8FD9\u4E2A\u76EE\u5F55\u8FD8\u6CA1\u6709\u4EFB\u52A1",
+        emptySearch: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1",
+        daysLeft: "\u8FD8\u5269 {n} \u5929",
+        overdue: "\u5DF2\u903E\u671F {n} \u5929",
+        selectedCount: "\u5DF2\u9009 {n} \u9879",
+        searchCount: "\u641C\u7D22 \xB7 {n} \u6761",
+        viewAll: "\u67E5\u770B\u5168\u90E8",
+        pageOf: "\u7B2C {n} / {total} \u9875",
         error: "\u64CD\u4F5C\u5931\u8D25\uFF1A",
         save: "\u4FDD\u5B58",
         cancel: "\u53D6\u6D88",
@@ -6466,6 +6577,25 @@ var require_copy = __commonJS({
         all: "All",
         empty: "No tasks in this view",
         loading: "Loading\u2026",
+        // Narrow (screen + panel stack) copy: top bar, scope row, bottom bar, selection mode.
+        records: "Records",
+        dueToday: "Due today",
+        dueTomorrow: "Due tomorrow",
+        back: "Back",
+        more: "More",
+        actions: "Actions",
+        catalog: "Folders",
+        perPage: "Per page",
+        reset: "Reset",
+        results: "Show {n} results",
+        emptyDir: "No tasks in this folder yet",
+        emptySearch: "No matching tasks",
+        daysLeft: "{n} days left",
+        overdue: "{n} days overdue",
+        selectedCount: "{n} selected",
+        searchCount: "Search \xB7 {n}",
+        viewAll: "View all",
+        pageOf: "Page {n} / {total}",
         error: "Failed: ",
         save: "Save",
         cancel: "Cancel",
@@ -6632,9 +6762,9 @@ var require_overlay = __commonJS({
     var defaultReact = require("react");
     var FOCUSABLE = "button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]";
     var SHEET_STYLES = [
-      ".wbov-mask.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
-      ".wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
-      ".wbov-sheet>*{max-width:100%}"
+      ".wbov-mask.is-sheet.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
+      ".wbov-sheet.wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
+      ".wbov-sheet.wbov-sheet>*{max-width:100%}"
     ].join("\n");
     module2.exports = function createOverlay(options) {
       var opts = options || {};
@@ -7477,6 +7607,240 @@ var require_visual_tokens = __commonJS({
 :where(.wbt-root,.wbi-root,.wbi-cfg,.wbt-data,.wbs-data,.wbg-data,.wbi-data,.wb-desc){--wb-radius-sm:8px;--wb-radius-card:12px;--wb-space-sm:8px;--wb-space-md:14px;--wb-border:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-description-bg:color-mix(in oklab,var(--dsw-alias-brand-primary,#5b7fd6) 7%,transparent);--wb-description-line:color-mix(in oklab,var(--dsw-alias-brand-primary,#5b7fd6) 34%,transparent);--wb-motion:140ms;--wb-btn-bg:transparent;--wb-btn-hover-bg:color-mix(in oklab,currentColor 6%,transparent);--wb-btn-active-bg:color-mix(in oklab,currentColor 11%,transparent);--wb-btn-primary-bg:var(--dsw-alias-brand-primary,#2563eb);--wb-btn-primary-fg:var(--dsw-alias-label-primary-inverted,#fff);--wb-btn-danger-fg:var(--dsw-alias-state-error-primary,#b91c1c);--wb-btn-size-sm:32px;--wb-btn-focus:2px solid var(--dsw-alias-brand-primary,#2563eb);--wb-btn-focus-offset:2px}
 .wb-desc{background:var(--wb-description-bg);border-left-color:var(--wb-description-line);border-radius:0 var(--wb-radius-sm) var(--wb-radius-sm) 0}
 `;
+  }
+});
+
+// packages/addons/lib/scroll-strip.cjs
+var require_scroll_strip = __commonJS({
+  "packages/addons/lib/scroll-strip.cjs"(exports2, module2) {
+    "use strict";
+    var STYLES = [
+      ".wbstrip{position:relative;min-width:0}",
+      ".wbstrip-inner{display:flex;gap:6px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px 0;overscroll-behavior-x:contain}",
+      ".wbstrip-inner::-webkit-scrollbar{display:none}",
+      ".wbstrip-inner>*{flex:none}",
+      ".wbstrip[data-edge=start] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px)}",
+      ".wbstrip[data-edge=end] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to left,transparent,currentColor 18px)}",
+      ".wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px,currentColor calc(100% - 18px),transparent)}",
+      ".wbstrip-inner:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent);border-radius:8px}",
+      "@media (prefers-reduced-motion: reduce){.wbstrip-inner{scroll-behavior:auto}}"
+    ].join("\n");
+    function wheelDelta(input) {
+      var deltaX = Number(input && input.deltaX) || 0;
+      var deltaY = Number(input && input.deltaY) || 0;
+      if (Math.abs(deltaX) >= Math.abs(deltaY)) return deltaX;
+      return deltaY;
+    }
+    function edgeState(input) {
+      var scrollLeft = Number(input && input.scrollLeft) || 0;
+      var scrollWidth = Number(input && input.scrollWidth) || 0;
+      var clientWidth = Number(input && input.clientWidth) || 0;
+      var overflow = scrollWidth - clientWidth > 1;
+      if (!overflow) return { scrollable: false, edge: "none" };
+      var atStart = scrollLeft <= 1;
+      var atEnd = scrollLeft + clientWidth >= scrollWidth - 1;
+      if (atStart && atEnd) return { scrollable: false, edge: "none" };
+      if (atStart) return { scrollable: true, edge: "end" };
+      if (atEnd) return { scrollable: true, edge: "start" };
+      return { scrollable: true, edge: "both" };
+    }
+    function ScrollStrip(props) {
+      var h = props.h;
+      var React = props.React;
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var state = React.useState("none");
+      var edge = state[0];
+      var setEdge = state[1];
+      function refresh() {
+        var node = ref.current;
+        if (!node) return;
+        var next = edgeState({ scrollLeft: node.scrollLeft, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth });
+        setEdge(next.edge);
+      }
+      React.useEffect(function() {
+        refresh();
+        var node = ref.current;
+        if (!node) return void 0;
+        node.addEventListener("scroll", refresh, { passive: true });
+        var observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(refresh) : null;
+        if (observer) observer.observe(node);
+        return function() {
+          node.removeEventListener("scroll", refresh);
+          if (observer) observer.disconnect();
+        };
+      }, []);
+      function onWheel(event) {
+        var node = ref.current;
+        if (!node) return;
+        var delta = wheelDelta({ deltaX: event.deltaX, deltaY: event.deltaY });
+        if (!delta) return;
+        var max = node.scrollWidth - node.clientWidth;
+        if (max <= 0) return;
+        event.preventDefault();
+        node.scrollLeft = Math.max(0, Math.min(max, node.scrollLeft + delta));
+      }
+      function onKeyDown(event) {
+        var node = ref.current;
+        if (!node) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        node.scrollLeft += event.key === "ArrowLeft" ? -120 : 120;
+      }
+      return h("div", { className: "wbstrip", "data-edge": edge }, [
+        h("div", {
+          className: "wbstrip-inner",
+          key: "inner",
+          ref,
+          tabIndex: 0,
+          role: props.role || "group",
+          "aria-label": props.label,
+          onWheel,
+          onKeyDown
+        }, props.children)
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      wheelDelta,
+      edgeState,
+      ScrollStrip
+    };
+  }
+});
+
+// packages/addons/tasks/client/ui/compact-styles.cjs
+var require_compact_styles = __commonJS({
+  "packages/addons/tasks/client/ui/compact-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = [
+      // ── 屏骨架：屏自己是一列，中间那段是唯一滚动区，底条由 flex 压到底 ─────────────
+      ".wbtc{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}",
+      ".wbtc-screen{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;background:var(--wb-surface)}",
+      // ── 顶栏：一层装下返回、标题、动作；搜索展开时整行让给输入框 ─────────────────
+      ".wbtc-top{display:flex;align-items:center;gap:6px;flex:none;padding:6px 10px 6px 6px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbtc-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--wb-text,currentColor);cursor:pointer}",
+      ".wbtc-icon:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 8%,transparent)}",
+      ".wbtc-icon:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:1px}",
+      ".wbtc-icon:disabled{opacity:.35;cursor:default;background:transparent}",
+      ".wbtc-icon[aria-pressed=true]{background:color-mix(in oklab,var(--wb-accent) 16%,transparent);color:var(--wb-accent)}",
+      ".wbtc-headtext{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:0 2px;color:inherit;font:inherit;cursor:pointer}",
+      ".wbtc-headtitle{font-size:15px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbtc-headsub{font-size:11.5px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbtc-search{display:flex;align-items:center;gap:6px;flex:1;min-width:0;padding-right:2px}",
+      ".wbtc-search input{flex:1;min-width:0;height:36px;border-radius:9px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text,currentColor);padding:0 10px;font:inherit;font-size:13.5px}",
+      ".wbtc-search input:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:-1px}",
+      ".wbtc-badge-dot{position:absolute;top:5px;right:5px;min-width:15px;height:15px;border-radius:8px;background:var(--wb-accent);color:var(--wb-on-accent,var(--dsw-alias-label-primary-inverted,#fff));font-size:10px;line-height:15px;text-align:center;padding:0 3px;font-variant-numeric:tabular-nums}",
+      ".wbtc-iconpos{position:relative}",
+      // ── 作用域行：面包屑 + 条数 + 目录入口 ────────────────────────────────────────
+      // 矮窗（横向手机）：纵向预算只够「顶栏 + 作用域行 + 一排 chips + 底条 + 两张卡」，
+      // 所以整屏每个部件都收一档，预设 chips 由 list-screen 直接不渲染。
+      ".wbtc-screen[data-dense=true]{gap:4px}",
+      ".wbtc-screen[data-dense=true] .wbtc-top{padding:4px 8px 4px 4px}",
+      ".wbtc-screen[data-dense=true] .wbtc-icon{width:32px;height:32px}",
+      ".wbtc-screen[data-dense=true] .wbtc-scope{min-height:28px;padding:2px 12px}",
+      ".wbtc-screen[data-dense=true] .wbtc-chip{height:26px;font-size:12px}",
+      ".wbtc-screen[data-dense=true] .wbtc-list{padding:6px 12px 8px;gap:6px}",
+      ".wbtc-screen[data-dense=true] .wbtc-card{padding:8px}",
+      ".wbtc-screen[data-dense=true] .wbtc-btn,.wbtc-screen[data-dense=true] .wbtc-primary{height:34px}",
+      ".wbtc-screen[data-dense=true] .wbbar{padding:4px 12px calc(4px + var(--wb-safe-bottom,0px))}",
+      ".wbtc-scope{display:flex;align-items:center;gap:8px;flex:none;padding:4px 12px;background:var(--wb-surface);font-size:12px;color:var(--wb-muted);min-height:32px}",
+      ".wbtc-scope .wbt-path{display:flex;align-items:center;gap:1px;flex:1;min-width:0;overflow:hidden}",
+      ".wbtc-scope .wbt-path button{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbtc-scope-count{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}",
+      ".wbtc-scope .wbtc-icon{width:28px;height:28px}",
+      // ── chips 行（状态 + 快捷预设）：横滑，预设默认一行、可展开两行 ────────────────
+      ".wbtc-chips{padding:2px 0 4px 12px;background:var(--wb-surface)}",
+      ".wbtc-chips .wbstrip-inner{gap:6px;padding-right:12px}",
+      ".wbtc-presets .wbstrip-inner{flex-wrap:nowrap}",
+      ".wbtc-presets[data-open=true] .wbstrip-inner{flex-wrap:wrap;overflow:visible}",
+      ".wbtc-chip{display:inline-flex;align-items:center;gap:5px;flex:none;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-card);color:var(--wb-text,currentColor);font-size:12.5px;cursor:pointer;white-space:nowrap}",
+      ".wbtc-chip:hover{border-color:var(--wb-border)}",
+      ".wbtc-chip:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px}",
+      ".wbtc-chip[aria-pressed=true]{border-color:color-mix(in oklab,var(--wb-accent) 55%,var(--wb-line));background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent);font-weight:600}",
+      ".wbtc-chip .n{font-size:11px;opacity:.72;font-variant-numeric:tabular-nums}",
+      ".wbtc-chip.is-preset{height:26px;padding:0 10px;font-size:12px}",
+      ".wbtc-more{display:inline-flex;align-items:center;gap:3px;flex:none;height:26px;padding:0 8px;border-radius:999px;border:1px dashed var(--wb-line);background:transparent;color:var(--wb-muted);font-size:11.5px;cursor:pointer}",
+      // ── 列表：唯一滚动层 ─────────────────────────────────────────────────────────
+      ".wbtc-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}",
+      ".wbtc-list.is-empty{justify-content:center;align-items:center;padding-bottom:32px}",
+      ".wbtc-empty{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--wb-muted);font-size:13px;text-align:center;padding:24px 12px}",
+      ".wbtc-note{padding:10px 12px;border-radius:9px;border:1px solid color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line));background:color-mix(in oklab,var(--wb-danger) 8%,transparent);color:var(--wb-danger);font-size:12.5px}",
+      // ── 卡片：卡内不留操作按钮，长按出菜单 ───────────────────────────────────────
+      ".wbtc-card{display:flex;align-items:flex-start;gap:8px;cursor:pointer;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);padding:10px}",
+      ".wbtc-card:hover{border-color:var(--wb-border)}",
+      ".wbtc-card:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px}",
+      ".wbtc-card[aria-selected=true]{border-color:color-mix(in oklab,var(--wb-accent) 60%,var(--wb-line));background:color-mix(in oklab,var(--wb-accent) 8%,var(--wb-card))}",
+      ".wbtc-card-inner{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0}",
+      ".wbtc-card-body{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}",
+      ".wbtc-card-top{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbtc-card-title{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+      ".wbtc-card-tags{display:flex;flex-wrap:wrap;gap:4px;min-width:0}",
+      // 目标日期左、难度与发布时间右：一行装完，日期写「还剩 N 天」而不是倒计时秒数。
+      ".wbtc-card-foot{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;font-size:11px;color:var(--wb-muted);min-width:0}",
+      ".wbtc-card-due{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}",
+      ".wbtc-card-due.is-over{color:var(--wb-danger)}",
+      ".wbtc-card-right{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}",
+      ".wbtc-card-stars{flex:none;letter-spacing:-1px}",
+      // 发布日期不许被压成半截数字（320 宽时最容易发生）：给右侧组撑住，必要时整体换行。
+      ".wbtc-card-pub{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}",
+      ".wbtc-card-right{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px}",
+      ".wbtc-card-ws{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbtc-card-go{flex:none;display:flex;align-items:center;color:var(--wb-muted);padding-top:2px}",
+      ".wbtc-check{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--wb-accent)}",
+      // ── 底条内部件 ───────────────────────────────────────────────────────────────
+      ".wbtc-pager{display:flex;align-items:center;gap:2px;flex:0 0 auto;min-width:0}",
+      ".wbtc-pager .wbtc-icon{width:32px;height:32px}",
+      ".wbtc-primary-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 320 宽时主按钮只剩约 32px 内容宽，标签必须能截断而不是撑破底条
+      ".wbtc-pageno{min-width:0;flex:0 1 auto;padding:0 2px;text-align:center;font-size:12px;color:var(--wb-muted);font-variant-numeric:tabular-nums;white-space:nowrap}",
+      ".wbtc-perpage{flex:none;height:32px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-card);color:var(--wb-text,currentColor);font:inherit;font-size:12px;padding:0 4px}",
+      ".wbtc-primary{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:1 1 auto;min-width:76px;padding:0 6px;height:40px;border-radius:10px;border:1px solid var(--wb-accent);background:var(--wb-accent);color:var(--wb-on-accent,var(--dsw-alias-label-primary-inverted,#fff));font:inherit;font-size:14px;font-weight:600;cursor:pointer}",
+      ".wbtc-primary:disabled{opacity:.5;cursor:default}",
+      ".wbtc-primary:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:2px}",
+      ".wbtc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--wb-line);background:var(--wb-card);color:var(--wb-text,currentColor);font:inherit;font-size:13.5px;cursor:pointer;flex:none}",
+      ".wbtc-btn:hover{border-color:var(--wb-border)}",
+      ".wbtc-btn:disabled{opacity:.5;cursor:default}",
+      ".wbtc-btn.is-danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 45%,var(--wb-line))}",
+      // ── 详情屏：整页滚动，顶栏与底条固定 ─────────────────────────────────────────
+      ".wbtc-detail .wbt-ops{display:none}",
+      // 详情屏的操作搬到底条（拇指区），正文里不再挂第二份入口
+      ".wbtc-detail{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 12px 16px;display:flex;flex-direction:column;gap:12px}",
+      ".wbtc-detail-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted)}",
+      ".wbtc-detail-title{font-size:18px;font-weight:650;line-height:1.35;word-break:break-word}",
+      ".wbtc-detail-facts{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--wb-muted)}",
+      ".wbtc-detail-facts .wbt-path{margin:0}",
+      ".wbtc-detail-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--wb-muted);word-break:break-all;border:0;background:transparent;padding:0;text-align:left;cursor:copy}",
+      // ── 长按菜单与筛选/目录面板内部 ──────────────────────────────────────────────
+      ".wbtc-actions{display:flex;flex-direction:column;gap:8px;padding:4px 0 calc(8px + var(--wb-safe-bottom,0px))}",
+      ".wbtc-actions .wbtc-btn{justify-content:flex-start;width:100%}",
+      // 面板内容自己管滚动：目录树占满剩余高度、底部「新建组/新建表/管理模式」钉在面板底，
+      // 否则树短的时候按钮会浮在半空、留下一大片空白。
+      ".wbtc-sheet{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto;padding:2px 0 8px}",
+      ".wbtc-sheet>.wbtc-tree-search,.wbtc-sheet>.wbtc-tree,.wbtc-sheet>.wbtc-tree-adds{flex:none}",
+      ".wbtc-sheet.is-catalog{overflow:hidden}",
+      ".wbtc-sheet.is-catalog>.wbtc-tree{flex:1 1 auto;min-height:0;overflow:auto;border-bottom:1px solid var(--wb-line)}",
+      ".wbtc-sheet .wbt-filter-panel{width:100%;max-height:none;flex:none;border:0;padding:0}",
+      ".wbtc-sheet .wbt-filter-toggle{display:none}",
+      // 目录面板的窄屏树：一行一个 44px 高的触屏目标，展开箭头在左、名字在中间可点、
+      // 条数在右、当前项用一个圆点而不是整行高亮（高亮在深色下会盖掉目录名）。
+      ".wbtc-tree{display:flex;flex-direction:column;gap:2px;padding:2px 0}",
+      ".wbtc-node{display:flex;align-items:center;gap:4px;min-height:44px;border-radius:8px}",
+      ".wbtc-node.is-current{background:var(--wb-surface)}",
+      ".wbtc-node-chev{flex:none;width:26px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:var(--wb-muted);padding:0}",
+      ".wbtc-node-main{flex:1;display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;border:0;background:none;color:var(--wb-text);font:inherit;text-align:left;padding:0 4px;cursor:pointer}",
+      ".wbtc-node-main .wbtc-node-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbtc-node-count{flex:none;color:var(--wb-muted);font-size:12px;font-variant-numeric:tabular-nums}",
+      ".wbtc-node-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--wb-accent);margin-right:6px}",
+      // 折叠的日期分组比常驻分组矮一档，标题字重也收一点，避免整页看起来全是标题。
+      ".wbtc-sheet .wb-disc.wbt-filter-fold{border-bottom:1px solid var(--wb-line);padding:2px 0}",
+      ".wbtc-sheet .wb-disc.wbt-filter-fold+ .wb-disc.wbt-filter-fold{border-top:0}",
+      ".wbtc-sheet-foot{flex:none;padding:8px 0 0;border-top:1px solid var(--wb-line);display:flex;gap:8px;align-items:center}",
+      ".wbtc-sheet-foot .wbtc-primary{flex:1}",
+      ".wbtc-tree-search{display:flex;gap:6px;flex:none}",
+      ".wbtc-tree-adds{display:flex;gap:6px;flex-wrap:wrap;flex:none;padding-top:8px;border-top:1px solid var(--wb-line)}",
+      ".wbtc-tree-adds:first-of-type{border-top:0}",
+      ".wbtc-crumb-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted)}"
+    ].join("\n");
   }
 });
 
@@ -8462,12 +8826,16 @@ var require_panel_host = __commonJS({
   "packages/addons/lib/panel-host.cjs"(exports2, module2) {
     "use strict";
     var gestures = require_gestures();
+    var PANEL_CLOSE_DISTANCE = 96;
+    var PANEL_CLOSE_VELOCITY = 0.5;
     var STYLES = [
       // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
       // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
       // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
       ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
-      ".wbpanel-base[hidden]{display:none}",
+      // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
+      // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
+      ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
       // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
       // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
       // 这里的默认值只用于没量到盒子时的兜底。
@@ -8494,7 +8862,13 @@ var require_panel_host = __commonJS({
       ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
       ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
-      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+      // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
+      // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
+      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
+      // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
+      // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
+      // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
+      ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
       // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
       ".wbpanel-body{transition:transform .16s ease-out}",
       ".wbpanel-body[data-swiping=1]{transition:none}",
@@ -8625,18 +8999,35 @@ var require_panel_host = __commonJS({
       var boxState = React.useState(null);
       var box = boxState[0], setBox = boxState[1];
       React.useEffect(function() {
-        if (!list.length || !doc || typeof window === "undefined") return void 0;
-        function measure() {
-          var target = baseRef.current;
-          if (target) target = target.parentElement;
-          while (target && typeof target.getBoundingClientRect === "function") {
-            var box2 = target.getBoundingClientRect();
-            if (box2.width >= 1 && box2.height >= 1) {
-              setBox({ left: Math.round(box2.left), top: Math.round(box2.top), width: Math.round(box2.width), height: Math.round(box2.height) });
-              return;
+        if (!doc || typeof window === "undefined") return void 0;
+        function containingBlock(el) {
+          var node = el && el.parentElement;
+          while (node && node !== doc.documentElement) {
+            var cs = window.getComputedStyle(node);
+            var will = cs.willChange || "";
+            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
+              return node;
             }
-            target = target.parentElement;
+            node = node.parentElement;
           }
+          return null;
+        }
+        function measure() {
+          var base = baseRef.current;
+          if (!base) return;
+          var frame = base.closest ? base.closest(".wb-immersive") : null;
+          var rect = frame ? frame.getBoundingClientRect() : null;
+          if (!rect || rect.width < 1 || rect.height < 1) {
+            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+          }
+          var block = containingBlock(base);
+          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
+          setBox({
+            left: Math.round(rect.left - origin.left),
+            top: Math.round(rect.top - origin.top),
+            width: Math.round(rect.width),
+            height: Math.round(rect.height)
+          });
         }
         measure();
         window.addEventListener("resize", measure);
@@ -8645,7 +9036,7 @@ var require_panel_host = __commonJS({
           window.removeEventListener("resize", measure);
           window.removeEventListener("orientationchange", measure);
         };
-      }, [list.length]);
+      }, [doc]);
       React.useEffect(function() {
         if (!list.length || !doc) return void 0;
         function onKey(event) {
@@ -8659,6 +9050,65 @@ var require_panel_host = __commonJS({
         doc.addEventListener("keydown", onKey, true);
         return function() {
           doc.removeEventListener("keydown", onKey, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        var top = store.top();
+        if (!top) return void 0;
+        function surfaceOf() {
+          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
+        }
+        function items() {
+          var surface = surfaceOf();
+          if (!surface) return [];
+          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+          return Array.prototype.slice.call(list2).filter(function(el) {
+            return el.offsetParent !== null;
+          });
+        }
+        var timer = setTimeout(function() {
+          var surface = surfaceOf();
+          if (!surface) return;
+          if (doc.activeElement && surface.contains(doc.activeElement)) return;
+          var wanted = surface.querySelector("[data-autofocus]");
+          var first = wanted || items()[0];
+          if (first && first.focus) {
+            first.focus();
+            return;
+          }
+          if (surface.focus) {
+            surface.setAttribute("tabindex", "-1");
+            surface.focus();
+          }
+        }, 0);
+        function onTab(event) {
+          if (event.key !== "Tab") return;
+          var surface = surfaceOf();
+          if (!surface) return;
+          var focusables = items();
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (!surface.contains(doc.activeElement)) {
+            event.preventDefault();
+            first.focus();
+            return;
+          }
+          if (event.shiftKey && doc.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+            return;
+          }
+          if (!event.shiftKey && doc.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        doc.addEventListener("keydown", onTab, true);
+        return function() {
+          clearTimeout(timer);
+          doc.removeEventListener("keydown", onTab, true);
         };
       }, [list.length, store]);
       React.useEffect(function() {
@@ -8707,17 +9157,29 @@ var require_panel_host = __commonJS({
               }
             }
             layer.setAttribute("data-resizing", "1");
+            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
             function move(moveEvent) {
+              var now = Date.now();
+              var dt = now - drag.lastAt;
+              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
+              drag.dy = moveEvent.clientY - startY;
+              drag.lastY = moveEvent.clientY;
+              drag.lastAt = now;
               var next = startH + (startY - moveEvent.clientY);
               next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
               surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
-              dragHeights.current[panel.id] = Math.round(next / box2.height * 100) + "%";
             }
             function end() {
               layer.removeAttribute("data-resizing");
               window.removeEventListener("pointermove", move);
               window.removeEventListener("pointerup", end);
               window.removeEventListener("pointercancel", end);
+              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
+              if (closed && panel.dismissible !== false) {
+                store.pop(panel.id);
+                return;
+              }
+              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
             }
             window.addEventListener("pointermove", move);
             window.addEventListener("pointerup", end);
@@ -8786,8 +9248,10 @@ var require_panel_host = __commonJS({
           h("section", Object.assign({
             className: "wbpanel-body",
             key: "body",
-            role: kind === "dialog" ? "dialog" : "region",
-            "aria-modal": "true",
+            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
+            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
+            role: dismissible && panel.mask !== false ? "dialog" : "region",
+            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
             "aria-label": typeof panel.title === "string" ? panel.title : void 0
           }, swipeBackProps(panel)), [
             kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
@@ -8800,14 +9264,25 @@ var require_panel_host = __commonJS({
             ]) : null,
             h("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
               store.pop(panel.id);
-            }, store, panel }) : panel.children || null)
+            }, store, panel }) : panel.children || null),
+            panel.footer ? h("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
+              store.pop(panel.id);
+            }, store, panel }) : panel.footer) : null
           ])
         ]);
       }
       return h("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-        h("div", { className: "wbpanel-base", key: "base", ref: baseRef, hidden: list.some(function(panel) {
-          return panel.kind === "full" || panel.hideBase;
-        }) }, props.children)
+        h("div", {
+          className: "wbpanel-base",
+          key: "base",
+          ref: baseRef,
+          "data-veiled": list.some(function(panel) {
+            return panel.kind === "full" || panel.hideBase;
+          }) ? "true" : void 0,
+          "aria-hidden": list.some(function(panel) {
+            return panel.kind === "full" || panel.hideBase;
+          }) ? "true" : void 0
+        }, props.children)
       ].concat(list.map(renderPanel)));
     }
     module2.exports = {
@@ -9168,7 +9643,10 @@ var require_sticky_bar = __commonJS({
       ".wbbar[data-tone=accent]{border-top-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
       ".wbbar-grow{flex:1;min-width:0}",
       ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
-      ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+      ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，
+      // 在桌面内嵌里掉到窗口底部。flow=inline 让条子回到文档流，由所在屏的 flex 列压到底。
+      ".wbbar[data-flow=inline]{position:static;left:auto;right:auto;bottom:auto;z-index:auto;box-shadow:none;flex:none}"
     ].join("\n");
     function spacerStyle(extra) {
       var pad = Number(extra) > 0 ? Number(extra) : 0;
@@ -9179,6 +9657,7 @@ var require_sticky_bar = __commonJS({
       return h("div", {
         className: "wbbar" + (props.className ? " " + props.className : ""),
         "data-tone": props.tone || "default",
+        "data-flow": props.flow || "fixed",
         role: "toolbar",
         "aria-label": props.label
       }, [
@@ -9489,36 +9968,10 @@ var require_styles = __commonJS({
       ".wbtx-slot-note{color:var(--wbt-muted,var(--wb-muted))}",
       ".wbtx-slot-link{border:0;background:transparent;padding:0;font:inherit;font-size:12px;color:var(--wbt-accent,var(--wb-accent));cursor:pointer;text-decoration:underline}",
       ".wbt-mailback{font-size:11.5px;padding:2px 7px}",
-      // 窄档：一屏一件事 + 面板栈；底条留白由 sticky-bar 的 spacerStyle 提供。
-      ".wbtc{display:flex;flex-direction:column;min-height:0;flex:1;position:relative}",
-      ".wbtc-screen{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;padding-bottom:calc(64px + var(--wb-safe-bottom,0px))}",
-      ".wbtc-head{display:flex;align-items:center;gap:6px;min-width:0}",
-      ".wbtc-sum{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
-      ".wbtc-crumbs{display:flex;min-width:0;flex:1;overflow:hidden}",
-      ".wbtc-desc{font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbtc-list{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}",
-      ".wbtc-sheet{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow:auto}",
-      ".wbtc-sheet .wbt-filter-panel{width:100%;max-height:none;flex:1;border:0;padding:0}",
-      ".wbtc-sheet .wbt-filter-toggle{display:none}",
-      ".wbtc-foot-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}",
-      ".wbtc-detail{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto}",
-      ".wbtc-pagerinfo{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
-      ".wbtc-card{cursor:pointer;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);padding:10px 10px 9px}",
-      // 长按快捷菜单：一列整行按钮，触屏上比网格好点。
-      ".wbtc-actions{display:flex;flex-direction:column;gap:8px;padding:4px 0 calc(8px + var(--wb-safe-bottom,0px))}",
-      ".wbtc-actions .wbt-btn{min-height:var(--wb-btn-toolbar,32px);justify-content:flex-start;padding:0 12px;font-size:14px}",
-      ".wbtc-card:hover{border-color:var(--wb-border)}",
-      ".wbtc-card-inner{display:flex;align-items:flex-start;gap:8px}",
-      ".wbtc-card-body{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}",
-      ".wbtc-card-top{display:flex;align-items:center;gap:6px;min-width:0}",
-      ".wbtc-card-title{min-width:0;flex:1;font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-      ".wbtc-card-desc{font-size:12px;color:var(--wb-muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-      ".wbtc-card-tags{display:flex;flex-wrap:wrap;gap:4px}",
-      ".wbtc-card-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--wb-muted)}",
-      ".wbtc-card-ws{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbtc-card-go{flex:none;display:flex;align-items:center;color:var(--wb-muted);padding-top:2px}",
-      ,
-      require_overlay().sheetStyles
+      require_overlay().sheetStyles,
+      // 窄屏 chips 用 scroll-strip 的横滑容器：少了这份样式，chips 会退化成 block 然后换行。
+      require_scroll_strip().styles,
+      require_compact_styles()
     ].concat(require_filter_checklist_styles(), require_date_picker_styles()("wbt"), require_switch().styles, require_icon_toggle().styles, require_number_field().styles, require_stepper().styles, require_staged_dialog().styles, require_disclosure_styles(), require_panel_host().styles, require_sheet().styles, require_card_list().styles, require_sticky_bar().styles).join("\n");
   }
 });
@@ -12270,12 +12723,19 @@ var require_task_filter_panel = __commonJS({
     var DateFilter = require_date_filter().DateFilter;
     var WorkspaceFilter = require_workspacefilter();
     var NF = require_number_field();
+    var disclosure = require_disclosure();
+    var disclosureCache = null;
+    function folds(React) {
+      if (!disclosureCache) disclosureCache = disclosure.createDisclosure(React);
+      return disclosureCache;
+    }
     module2.exports = function renderFilterPanel(React, p) {
       var h = React.createElement, en = p.lang === "en", value = p.value;
+      var D = folds(React);
       var title = en ? "Filters" : "\u7B5B\u9009";
       var labels = en ? { publish: "Publication range", done: "Completion range", shutdown: "Closure range", claimed: "Claim range", target: "Target range" } : { publish: "\u53D1\u5E03\u65F6\u95F4\u8303\u56F4", done: "\u5B8C\u6210\u65F6\u95F4\u8303\u56F4", shutdown: "\u5173\u95ED\u65F6\u95F4\u8303\u56F4", claimed: "\u63A5\u53D6\u65F6\u95F4\u8303\u56F4", target: "\u76EE\u6807\u65E5\u671F\u8303\u56F4" };
       var options = [["all", en ? "All" : "\u5168\u90E8"], ["0", en ? "Opened" : "\u5DF2\u5F00\u542F"], ["2", en ? "Completed" : "\u5DF2\u5B8C\u6210"], ["1", en ? "Closed" : "\u5DF2\u5173\u95ED"], ["3", en ? "Restarted" : "\u5DF2\u91CD\u542F"], ["4", en ? "Claimed" : "\u5DF2\u63A5\u53D6"]];
-      var presetNames = en ? { urgent: "Urgent (P8\u201310)", hard: "Hard (D4\u20135)", overdue: "Overdue", dueToday: "Due today", recentDone: "Done in 7 days", claimed: "Claimed" } : { urgent: "\u7D27\u6025\u4EFB\u52A1 P8\u201310", hard: "\u9AD8\u96BE\u5EA6 D4\u20135", overdue: "\u5DF2\u903E\u671F", dueToday: "\u4ECA\u65E5\u5230\u671F", recentDone: "\u8FD1 7 \u5929\u5B8C\u6210", claimed: "\u5DF2\u63A5\u53D6" };
+      var presetNames = module2.exports.presetNames(p.lang);
       var activePreset = model.activePreset(value);
       var unitId = p.id + "-unit";
       var units = en ? { priority: "0\u201310, higher is more urgent", difficulty: "0\u20135 in half steps, higher is harder" } : { priority: "0\u201310\uFF0C\u8D8A\u5927\u8D8A\u7D27\u6025", difficulty: "0\u20135\uFF0C\u534A\u6863\u9012\u589E\uFF0C\u8D8A\u5927\u8D8A\u96BE" };
@@ -12420,11 +12880,19 @@ var require_task_filter_panel = __commonJS({
               setRange("target", next);
             } })
           ),
+          // 发布时间/完成/关闭/接取四组默认折叠：它们很少同时用，全展开会把「状态 + 标签」
+          // 挤出首屏（窄屏整屏 sheet 里尤其明显）。已经填过的组保持展开，别把生效条件藏起来。
           model.groups.map(function(key) {
+            var filled = !!(value[key] && (value[key].from || value[key].to));
             return h(
-              "section",
-              { key, className: "wbt-filter-group", "aria-label": labels[key] },
-              h("strong", null, labels[key]),
+              D.Disclosure,
+              {
+                key,
+                className: "wbt-filter-group wbt-filter-fold",
+                "data-filter-group": key,
+                title: labels[key],
+                defaultOpen: filled
+              },
               h(DateFilter, { lang: p.lang, kind: key, value: value[key], onChange: function(next) {
                 setRange(key, next);
               } })
@@ -12434,6 +12902,9 @@ var require_task_filter_panel = __commonJS({
           p.hint ? h("div", { className: "wbt-mhint", role: "status" }, p.hint) : null
         )
       );
+    };
+    module2.exports.presetNames = function(lang) {
+      return lang === "en" ? { urgent: "Urgent (P8\u201310)", hard: "Hard (D4\u20135)", overdue: "Overdue", dueToday: "Due today", recentDone: "Done in 7 days", claimed: "Claimed" } : { urgent: "\u7D27\u6025\u4EFB\u52A1 P8\u201310", hard: "\u9AD8\u96BE\u5EA6 D4\u20135", overdue: "\u5DF2\u903E\u671F", dueToday: "\u4ECA\u65E5\u5230\u671F", recentDone: "\u8FD1 7 \u5929\u5B8C\u6210", claimed: "\u5DF2\u63A5\u53D6" };
     };
   }
 });
@@ -13319,6 +13790,18 @@ var require_tasks_state = __commonJS({
         else next.add(String(id));
         setExpanded(next);
       }
+      function expandIds(ids) {
+        if (!ids || !ids.length) return;
+        var next = new Set(expanded);
+        var changed = false;
+        ids.forEach(function(id) {
+          var key = String(id);
+          if (next.has(key)) return;
+          next.add(key);
+          changed = true;
+        });
+        if (changed) setExpanded(next);
+      }
       function addNode(parentId, type) {
         setNodeModal({ parentId, type, node: null });
       }
@@ -13681,6 +14164,7 @@ var require_tasks_state = __commonJS({
         pickNode,
         pickPath,
         toggleExpanded,
+        expandIds,
         addNode,
         nodeSaved,
         renameNode,
@@ -14219,6 +14703,497 @@ var require_tasks_wide_layout = __commonJS({
   }
 });
 
+// packages/addons/tasks/client/views/compact/bars.cjs
+var require_bars = __commonJS({
+  "packages/addons/tasks/client/views/compact/bars.cjs"(exports2, module2) {
+    "use strict";
+    var filters = require_task_filter_model();
+    var renderFilterPanel = require_task_filter_panel();
+    module2.exports = function createBars(deps) {
+      var React = deps.React, h = React.createElement;
+      var Icon2 = deps.Icon, statusInfo = deps.statusInfo, cx = deps.cx;
+      var SS = require_scroll_strip();
+      var STATUS_IDS = ["0", "2", "1", "4", "3"];
+      function IconButton(props) {
+        return h("button", {
+          type: "button",
+          className: "wbtc-icon" + (props.className ? " " + props.className : ""),
+          title: props.label,
+          "aria-label": props.label,
+          "aria-pressed": props.pressed === void 0 ? void 0 : !!props.pressed,
+          disabled: !!props.disabled,
+          onClick: props.onClick
+        }, h(Icon2, { name: props.name, size: props.size || 17 }), props.children || null);
+      }
+      function TopBar(props) {
+        var t = props.t;
+        if (props.selection) {
+          var sel = props.selection;
+          return h(
+            "div",
+            { className: "wbtc-top", role: "toolbar", "aria-label": t.select },
+            h(IconButton, { name: "close", label: t.cancelSelect, onClick: sel.onCancel }),
+            h(
+              "div",
+              { className: "wbtc-headtext" },
+              h("div", { className: "wbtc-headtitle" }, t.selectedCount.replace("{n}", String(sel.count))),
+              h("div", { className: "wbtc-headsub" }, t.all + " " + (props.total || 0))
+            ),
+            h("button", { type: "button", className: "wbtc-btn", onClick: sel.onSelectAll }, t.selectAll),
+            // 右侧按 §4.6 收成「全选 / 取消」两个动作：取消退出选择模式，与左侧 ✕ 等价，
+            // 留两份是因为单手拿手机时拇指更常落在右边。
+            h("button", { type: "button", className: "wbtc-btn", onClick: sel.onCancel }, t.cancel)
+          );
+        }
+        if (props.searchOpen) {
+          return h(
+            "div",
+            { className: "wbtc-top" },
+            h(IconButton, { name: "left", label: t.back, onClick: props.searchClose }),
+            h(
+              "form",
+              {
+                className: "wbtc-search",
+                onSubmit: function(e) {
+                  e.preventDefault();
+                  props.searchSubmit();
+                }
+              },
+              h("input", {
+                className: "wbtc-search-input",
+                type: "search",
+                inputMode: "search",
+                enterKeyHint: "search",
+                placeholder: t.search,
+                "aria-label": t.search,
+                value: props.searchValue,
+                autoFocus: true,
+                onChange: function(e) {
+                  props.searchInput(e.target.value);
+                }
+              }),
+              h(IconButton, { name: "search", label: t.search, onClick: props.searchSubmit })
+            )
+          );
+        }
+        return h(
+          "div",
+          { className: "wbtc-top", role: "toolbar" },
+          h(IconButton, { name: "left", label: t.back, onClick: props.onBack, disabled: props.backDisabled }),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "wbtc-headtext",
+              onClick: props.onTitleClick || null,
+              "aria-label": props.title + (props.sub ? " \xB7 " + props.sub : "")
+            },
+            h("div", { className: "wbtc-headtitle" }, props.title),
+            props.sub ? h("div", { className: "wbtc-headsub" }, props.sub) : null
+          ),
+          h(IconButton, { name: "search", label: t.search, onClick: props.onSearch }),
+          h(IconButton, { name: "more", label: t.more, onClick: props.onMore })
+        );
+      }
+      function ScopeRow(props) {
+        var t = props.t;
+        var path = (props.path || []).slice(0, -1);
+        var crumb = path.length ? h("div", { className: "wbt-path" }, path.map(function(p, i) {
+          return h(
+            React.Fragment,
+            { key: String(p.id) + "-" + i },
+            i > 0 ? h("span", { className: "sep", children: "\u203A" }) : null,
+            h("button", {
+              type: "button",
+              title: p.name || p.id,
+              onClick: function(e) {
+                e.stopPropagation();
+                props.onPick(p, i, props.path);
+              }
+            }, p.name || p.id)
+          );
+        })) : h("div", { className: "wbt-path" }, t.all);
+        return h(
+          "div",
+          { className: "wbtc-scope" },
+          crumb,
+          h("span", { className: "wbtc-scope-count" }, props.count + " " + t.items),
+          props.onFilter ? h(
+            "span",
+            { className: "wbtc-iconpos" },
+            h(IconButton, { name: "filter", label: t.filter, size: 15, onClick: props.onFilter }),
+            props.filterCount >= 2 ? h("span", { className: "wbtc-badge-dot", "aria-hidden": "true" }, String(props.filterCount)) : null
+          ) : null,
+          h(IconButton, { name: "layers", label: t.catalog, size: 15, onClick: props.onCatalog })
+        );
+      }
+      function StatusChips(props) {
+        var t = props.t, value = props.value;
+        var all = !value.statuses.length;
+        return h(
+          SS.ScrollStrip,
+          { h, React, label: t.status },
+          h("button", {
+            type: "button",
+            className: "wbtc-chip",
+            "aria-pressed": all,
+            onClick: function() {
+              props.onChange(filters.toggle(value, "all"));
+            }
+          }, t.all),
+          STATUS_IDS.map(function(id) {
+            var info = statusInfo(id);
+            var on = !all && filters.includes(value, id);
+            return h("button", {
+              key: id,
+              type: "button",
+              className: "wbtc-chip",
+              "aria-pressed": on,
+              "data-status": id,
+              onClick: function() {
+                props.onChange(filters.toggle(value, id));
+              }
+            }, props.lang === "en" ? info.en : info.zh);
+          })
+        );
+      }
+      function PresetChips(props) {
+        var t = props.t, value = props.value;
+        var active = filters.activePreset(value);
+        var openS = React.useState(false), open = openS[0], setOpen = openS[1];
+        var names = renderFilterPanel.presetNames(props.lang);
+        return h(
+          "div",
+          { className: "wbtc-chips wbtc-presets", "data-open": open ? "true" : "false" },
+          h(
+            SS.ScrollStrip,
+            { h, React, label: t.filter },
+            filters.presets.map(function(id) {
+              var on = active === id;
+              return h("button", {
+                key: id,
+                type: "button",
+                className: "wbtc-chip is-preset",
+                "data-preset": id,
+                "aria-pressed": on,
+                onClick: function() {
+                  props.onChange(on ? filters.empty() : filters.presetValue(id));
+                }
+              }, names[id] || id);
+            }),
+            h("button", {
+              type: "button",
+              className: "wbtc-more",
+              "aria-expanded": open,
+              onClick: function() {
+                setOpen(!open);
+              }
+            }, open ? t.hide : t.more, h(Icon2, { name: open ? "up" : "down", size: 12 }))
+          )
+        );
+      }
+      return { IconButton, TopBar, ScopeRow, StatusChips, PresetChips, STATUS_IDS };
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/compact/panels.cjs
+var require_panels = __commonJS({
+  "packages/addons/tasks/client/views/compact/panels.cjs"(exports2, module2) {
+    "use strict";
+    var filters = require_task_filter_model();
+    module2.exports = function createPanels(deps) {
+      var React = deps.React, h = React.createElement;
+      var Icon2 = deps.Icon;
+      var SB = require_sticky_bar();
+      function MenuRow(props) {
+        return h("button", {
+          type: "button",
+          className: "wbtc-btn" + (props.danger ? " is-danger" : ""),
+          onClick: props.onClick,
+          "data-action": props.action
+        }, props.icon ? h(Icon2, { name: props.icon, size: 15 }) : null, props.children);
+      }
+      function CatalogBody(props) {
+        var m = props.m, t = m.t;
+        var query = String(m.treeQuery || "").trim().toLowerCase();
+        var expanded = m.expanded || /* @__PURE__ */ new Set();
+        var tree = Array.isArray(m.tree) ? m.tree : [];
+        var currentTable = String(m.target && m.target.tableId || "");
+        var currentGroup = String(m.target && m.target.groupId || "");
+        function isTable(node) {
+          return String(node.type) === "1";
+        }
+        function isCurrent(node) {
+          return isTable(node) ? String(node.id) === currentTable : !currentTable && String(node.id) === currentGroup;
+        }
+        function countOf(node) {
+          return !isTable(node) && node.children && node.children.length ? node.children.length : 0;
+        }
+        function trailOf(nodes, id, trail) {
+          for (var i = 0; i < (nodes || []).length; i += 1) {
+            var node = nodes[i];
+            var next = trail.concat([String(node.id)]);
+            if (String(node.id) === id) return next;
+            var hit = node.children ? trailOf(node.children, id, next) : null;
+            if (hit) return hit;
+          }
+          return null;
+        }
+        var currentId = currentTable || currentGroup;
+        React.useEffect(function() {
+          if (!currentId || !m.expandIds) return;
+          var trail = trailOf(tree, currentId, []);
+          if (trail && trail.length > 1) m.expandIds(trail.slice(0, -1));
+        }, [currentId, tree.length]);
+        var rows = [];
+        function walk(nodes, depth) {
+          (nodes || []).forEach(function(node) {
+            var name = String(node.name || "");
+            var hit = !query || name.toLowerCase().indexOf(query) >= 0;
+            if (hit) rows.push({ node, depth });
+            var open = query ? true : expanded.has(String(node.id));
+            if (!isTable(node) && open && node.children && node.children.length) walk(node.children, depth + 1);
+          });
+        }
+        walk(tree, 0);
+        function pick(node) {
+          var id = String(node.id);
+          if (!isTable(node)) {
+            if (m.pickNode) m.pickNode(node);
+            if (m.toggleExpanded && !expanded.has(id)) m.toggleExpanded(id);
+            return;
+          }
+          if (m.pickNode) m.pickNode(node);
+          props.close();
+        }
+        return h(
+          "div",
+          { className: "wbtc-sheet is-catalog" },
+          h(
+            "form",
+            {
+              className: "wbtc-tree-search",
+              onSubmit: function(e) {
+                e.preventDefault();
+              }
+            },
+            h("input", {
+              className: "wbt-input",
+              // 面板打开时焦点落在搜索框：手机上「找目录」几乎总是从输入开始（§4.2）。
+              "data-autofocus": true,
+              ref: m.treeSearchRef,
+              type: "search",
+              placeholder: t.treeSearch,
+              "aria-label": t.treeSearch,
+              value: m.treeQuery,
+              onChange: function(e) {
+                m.setTreeQuery(e.target.value);
+              }
+            })
+          ),
+          h(
+            "div",
+            { className: "wbtc-tree", role: "tree", "aria-label": t.tree },
+            rows.length ? rows.map(function(row) {
+              var node = row.node, leaf = isTable(node), kids = countOf(node);
+              var open = query ? true : expanded.has(String(node.id));
+              var cur = isCurrent(node);
+              return h(
+                "div",
+                {
+                  key: String(node.id),
+                  className: "wbtc-node" + (leaf ? " is-leaf" : "") + (cur ? " is-current" : ""),
+                  role: "treeitem",
+                  "aria-selected": cur,
+                  "aria-expanded": leaf ? void 0 : !!open,
+                  "data-node-id": String(node.id),
+                  style: { paddingLeft: 6 + row.depth * 16 + "px" }
+                },
+                leaf ? h("span", { className: "wbtc-node-chev", "aria-hidden": true }) : h("button", {
+                  type: "button",
+                  className: "wbtc-node-chev",
+                  "aria-label": open ? t.hide : t.appear,
+                  onClick: function() {
+                    if (m.toggleExpanded) m.toggleExpanded(String(node.id));
+                  }
+                }, h(Icon2, { name: open ? "down" : "right", size: 14 })),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbtc-node-main",
+                    onClick: function() {
+                      pick(node);
+                    }
+                  },
+                  h(Icon2, { name: leaf ? "table" : "folder", size: 14 }),
+                  h("span", { className: "wbtc-node-name" }, String(node.name || "")),
+                  kids ? h("span", { className: "wbtc-node-count" }, String(kids)) : null
+                ),
+                cur ? h("span", { className: "wbtc-node-dot", "aria-hidden": true }) : null
+              );
+            }) : h("div", { className: "wbtc-empty", role: "status" }, h("div", { className: "wbtc-empty-title" }, t.treeNoMatch))
+          ),
+          h(
+            "div",
+            { className: "wbtc-tree-adds" },
+            h(MenuRow, { icon: "folderPlus", action: "add-group", onClick: function() {
+              m.setManager("add-group");
+              props.close();
+            } }, t.addGroup),
+            h(MenuRow, { icon: "filePlus", action: "add-table", onClick: function() {
+              m.setManager("add-table");
+              props.close();
+            } }, t.addTable),
+            h(MenuRow, { icon: "settings", action: "manager", onClick: function() {
+              m.setManager(true);
+              props.close();
+            } }, t.manager)
+          )
+        );
+      }
+      function FilterBody(props) {
+        var m = props.m;
+        return h("div", { className: "wbtc-sheet" }, m.filterPanel);
+      }
+      function FilterFooter(props) {
+        var m = props.m, t = m.t;
+        var total = m.data && typeof m.data.total === "number" ? m.data.total : 0;
+        return h(
+          SB.StickyBar,
+          { h, flow: "inline", label: t.filter },
+          m.filterHint ? h("div", { className: "wbbar-note", role: "status" }, m.filterHint) : null,
+          h("button", {
+            type: "button",
+            className: "wbtc-primary",
+            onClick: function() {
+              props.close();
+            }
+          }, h(Icon2, { name: "filter", size: 16 }), t.results.replace("{n}", String(total))),
+          h("button", {
+            type: "button",
+            className: "wbtc-btn",
+            onClick: function() {
+              m.setFilterValue(filters.empty());
+              m.setFilterTagIds([]);
+              m.setDifficultyMissing(false);
+              m.setPageNumber(1);
+            }
+          }, t.reset)
+        );
+      }
+      function ActionsBody(props) {
+        var m = props.m, t = m.t, task = props.task;
+        var confirmS = React.useState(""), confirm = confirmS[0], setConfirm = confirmS[1];
+        var openLike = String(task.status) === "0" || String(task.status) === "4";
+        if (confirm === "delete") {
+          return h(
+            "div",
+            { className: "wbtc-sheet" },
+            h("div", { className: "wbtc-note", role: "alert" }, t.deleteTaskConfirm),
+            h(MenuRow, {
+              danger: true,
+              action: "delete-confirm",
+              onClick: function() {
+                m.deleteTask(task);
+                props.close();
+              }
+            }, h(Icon2, { name: "trash", size: 15 }), t.del + " \xB7 " + task.title),
+            h(MenuRow, { action: "delete-cancel", onClick: function() {
+              setConfirm("");
+            } }, t.cancel)
+          );
+        }
+        return h(
+          "div",
+          { className: "wbtc-sheet" },
+          h(MenuRow, { icon: "pencil", action: "edit", onClick: function() {
+            props.onEdit(task);
+            props.close();
+          } }, t.edit),
+          openLike ? h(MenuRow, { icon: "check", action: "done", onClick: function() {
+            props.onDone(task);
+            props.close();
+          } }, t.complete) : h(MenuRow, { icon: "restart", action: "restart", onClick: function() {
+            props.onRestart(task);
+            props.close();
+          } }, t.restart),
+          openLike ? h(MenuRow, { icon: "stop", action: "shutdown", onClick: function() {
+            m.update(task, { type: "STATUS", status: "1", date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) });
+            props.close();
+          } }, t.shutdownOp) : null,
+          h(MenuRow, { icon: "timeline", action: "timeline", onClick: function() {
+            props.onTimeline(task);
+            props.close();
+          } }, t.timeline),
+          h(MenuRow, {
+            icon: "select",
+            action: "select",
+            onClick: function() {
+              m.setSelectionMode(true);
+              m.toggleSelect(task.id);
+              props.close();
+            }
+          }, t.select),
+          h(MenuRow, { danger: true, icon: "trash", action: "delete", onClick: function() {
+            setConfirm("delete");
+          } }, t.del)
+        );
+      }
+      function MoreBody(props) {
+        var m = props.m, t = m.t;
+        function run(fn) {
+          fn();
+          props.close();
+        }
+        return h(
+          "div",
+          { className: "wbtc-sheet" },
+          h(MenuRow, { icon: "plus", action: "new", onClick: function() {
+            run(props.onNew);
+          } }, t.newTask),
+          h(MenuRow, { icon: "folderPlus", action: "add-group", onClick: function() {
+            run(function() {
+              m.setManager("add-group");
+            });
+          } }, t.addGroup),
+          h(MenuRow, { icon: "filePlus", action: "add-table", onClick: function() {
+            run(function() {
+              m.setManager("add-table");
+            });
+          } }, t.addTable),
+          h(MenuRow, { icon: "settings", action: "manager", onClick: function() {
+            run(function() {
+              m.setManager(true);
+            });
+          } }, t.manager),
+          h(MenuRow, { icon: "refresh", action: "refresh", onClick: function() {
+            run(m.refreshList);
+          } }, t.refresh),
+          h(MenuRow, {
+            icon: "select",
+            action: "select",
+            onClick: function() {
+              run(function() {
+                m.setSelectionMode(true);
+              });
+            }
+          }, t.select)
+        );
+      }
+      return {
+        MenuRow,
+        CatalogBody,
+        FilterBody,
+        FilterFooter,
+        ActionsBody,
+        MoreBody
+      };
+    };
+  }
+});
+
 // packages/addons/tasks/client/item/task-card-compact.cjs
 var require_task_card_compact = __commonJS({
   "packages/addons/tasks/client/item/task-card-compact.cjs"(exports2, module2) {
@@ -14232,41 +15207,53 @@ var require_task_card_compact = __commonJS({
       var pClass = deps.pClass;
       var daysBetween = deps.daysBetween;
       var Icon2 = deps.Icon;
-      function preview(text) {
-        return String(text || "").replace(/```[\s\S]*?```/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[#>*`_~|-]{1,}/g, " ").replace(/\s+/g, " ").trim();
+      function shortDate(text) {
+        var v = String(text || "");
+        return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.slice(5) : v;
       }
-      return function TaskCardCompact(props) {
+      function dueOf(task, t) {
+        if (!task.targetDate) return { text: "", over: false };
+        var label = t.target + " " + shortDate(task.targetDate);
+        var openLike = String(task.status) === "0" || String(task.status) === "4";
+        if (!openLike) return { text: label, over: false };
+        var days = daysBetween(task.targetDate);
+        if (days === null || days === void 0) return { text: label, over: false };
+        if (days < 0) return { text: label + " \xB7 " + t.overdue.replace("{n}", String(-days)), over: true };
+        if (days === 0) return { text: label + " \xB7 " + t.dueToday, over: true };
+        if (days === 1) return { text: label + " \xB7 " + t.dueTomorrow, over: false };
+        return { text: label + " \xB7 " + t.daysLeft.replace("{n}", String(days)), over: false };
+      }
+      function TaskCardCompact(props) {
         var t = props.t;
         var task = props.task;
         var st = statusInfo(task.status);
         var stName = props.lang === "en" ? st.en : st.zh;
         var openLike = String(task.status) === "0" || String(task.status) === "4";
-        var myTags = Array.isArray(task.tags) ? task.tags : [];
-        var shown = myTags.slice(0, 3);
-        var rest = myTags.length - shown.length;
-        var meta = [];
-        if (task.publishDate) meta.push(h("span", { key: "p" }, t.publish + " " + task.publishDate));
-        if (task.targetDate) {
-          var cd = openLike ? daysBetween(task.targetDate) : null;
-          meta.push(h("span", { key: "g" }, t.target + " " + task.targetDate + (cd == null ? "" : " \xB7 " + cd + "d")));
-        } else if (task.doneDate) {
-          meta.push(h("span", { key: "d" }, t.done + " " + task.doneDate));
-        }
-        if (Number(task.difficulty) > 0) {
-          meta.push(h("span", { key: "s", className: "wbt-stars" }, stars(task.difficulty)));
-        }
-        var ws = Array.isArray(task.workspaces) && task.workspaces.length ? task.workspaces[0] : null;
-        if (ws) meta.push(h("span", { key: "w", className: "wbtc-card-ws", title: ws.dir || "" }, ws.title || ws.id));
-        var desc = preview(task.description);
+        var tags = (task.tags || []).slice(0, 3);
+        var rest = (task.tags || []).length - tags.length;
+        var due = dueOf(task, t);
         return h(
           "div",
-          { className: "wbtc-card-inner" },
+          {
+            className: "wbtc-card",
+            role: "button",
+            tabIndex: props.selectionMode ? -1 : 0,
+            "aria-selected": props.selectionMode ? !!props.checked : void 0,
+            "data-task-id": String(task.id),
+            onKeyDown: function(e) {
+              if (e.key !== "Enter" && e.key !== " ") return;
+              e.preventDefault();
+              if (props.onKeyboardOpen) props.onKeyboardOpen(task);
+            }
+          },
           props.selectionMode ? h("input", {
             type: "checkbox",
-            className: "wbt-check",
+            className: "wbtc-check",
             checked: !!props.checked,
-            onChange: function() {
-              props.onCheck(task.id);
+            "aria-label": task.title,
+            onChange: function(e) {
+              e.stopPropagation();
+              props.onCheck(task);
             },
             onClick: function(e) {
               e.stopPropagation();
@@ -14274,31 +15261,469 @@ var require_task_card_compact = __commonJS({
           }) : null,
           h(
             "div",
-            { className: "wbtc-card-body" },
+            { className: "wbtc-card-inner" },
             h(
               "div",
-              { className: "wbtc-card-top" },
-              openLike ? h("span", { className: "wbt-prio " + pClass(task.priority) }, "P" + task.priority) : h("span", { className: "wbt-prio low" }, "\u2014"),
-              h("span", { className: "wbt-badge " + st.cls }, stName),
-              h("div", { className: "wbtc-card-title" }, h(Highlight, { text: task.title, keyword: props.keyword }))
-            ),
-            desc ? h("div", { className: "wbtc-card-desc" }, desc) : null,
-            shown.length ? h("div", { className: "wbt-tags wbtc-card-tags" }, shown.map(function(tag) {
-              return h("span", {
-                key: "tag-" + String(tag.id),
-                className: "wbt-tag",
-                title: tag.name,
-                onClick: props.onTagPick ? function(e) {
-                  e.stopPropagation();
-                  props.onTagPick(String(tag.id));
-                } : null
-              }, "#" + tag.name);
-            }).concat(rest > 0 ? [h("span", { key: "more", className: "wbt-tag" }, "+" + rest)] : [])) : null,
-            meta.length ? h("div", { className: "wbtc-card-meta" }, meta) : null
+              { className: "wbtc-card-body" },
+              h(
+                "div",
+                { className: "wbtc-card-top" },
+                h(
+                  "span",
+                  { className: "wbt-prio " + (openLike ? pClass(task.priority) : "low") },
+                  openLike ? "P" + task.priority : "\u2014"
+                ),
+                h("span", { className: "wbt-badge " + st.cls }, stName),
+                h("div", { className: "wbtc-card-title" }, h(Highlight, { text: task.title, keyword: props.keyword }))
+              ),
+              tags.length ? h("div", { className: "wbtc-card-tags" }, tags.map(function(tag) {
+                return h("span", { key: String(tag.id), className: "wbt-tag", title: tag.name }, "#" + tag.name);
+              }).concat(rest > 0 ? [h("span", { key: "rest", className: "wbt-tag" }, "+" + rest)] : [])) : null,
+              due.text || Number(task.difficulty) > 0 || task.publishDate ? h(
+                "div",
+                { className: "wbtc-card-foot" },
+                due.text ? h("span", { className: "wbtc-card-due" + (due.over ? " is-over" : "") }, due.text) : null,
+                h(
+                  "span",
+                  { className: "wbtc-card-right" },
+                  Number(task.difficulty) > 0 ? h("span", {
+                    className: "wbtc-card-stars",
+                    title: t.difficulty + " " + Number(task.difficulty).toFixed(1),
+                    "aria-label": t.difficulty + " " + Number(task.difficulty).toFixed(1)
+                  }, stars(task.difficulty)) : null,
+                  task.publishDate ? h("span", { className: "wbtc-card-pub" }, shortDate(task.publishDate)) : null
+                )
+              ) : null
+            )
           ),
-          h("span", { className: "wbtc-card-go", "aria-hidden": "true" }, h(Icon2, { name: "right", size: 15 }))
+          props.selectionMode ? null : h(
+            "span",
+            { className: "wbtc-card-go", "aria-hidden": "true" },
+            h(Icon2, { name: "right", size: 15 })
+          )
         );
-      };
+      }
+      return TaskCardCompact;
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/compact/list-screen.cjs
+var require_list_screen = __commonJS({
+  "packages/addons/tasks/client/views/compact/list-screen.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var SB = require_sticky_bar();
+    module2.exports = function createListScreen(deps) {
+      var React = deps.React, h = React.createElement;
+      var Icon2 = deps.Icon, cx = deps.cx;
+      var TaskCardCompact = require_task_card_compact()(deps);
+      var PER_PAGE = [12, 24, 48, 96];
+      function activeCount(value, tagIds, missing) {
+        var n = value.statuses.length ? 1 : 0;
+        ["publish", "done", "shutdown", "claimed", "target"].forEach(function(key) {
+          if (value[key] && (value[key].from || value[key].to)) n += 1;
+        });
+        if (value.priority.min && value.priority.min !== "0" || value.priority.max && value.priority.max !== "10") n += 1;
+        if (value.difficulty.min && value.difficulty.min !== "0" || value.difficulty.max && value.difficulty.max !== "5") n += 1;
+        if (value.workspaceIds && value.workspaceIds.length) n += 1;
+        if (value.noWorkspace) n += 1;
+        if (tagIds && tagIds.length) n += 1;
+        if (missing) n += 1;
+        return n;
+      }
+      function BottomBar(props) {
+        var m = props.m, t = m.t;
+        if (m.selectionMode) {
+          var none = !m.selectedIds.size;
+          return h(
+            SB.StickyBar,
+            { h, tone: "accent", flow: "inline", label: t.select },
+            h("button", {
+              type: "button",
+              className: "wbtc-btn",
+              disabled: none,
+              onClick: function() {
+                m.claimSelected();
+              }
+            }, h(Icon2, { name: "check", size: 15 }), t.claimSelected),
+            h("button", {
+              type: "button",
+              className: "wbtc-btn is-danger",
+              disabled: none,
+              onClick: function() {
+                m.batchDelete();
+              }
+            }, h(Icon2, { name: "trash", size: 15 }), t.batchDelete),
+            h("button", {
+              type: "button",
+              className: "wbtc-btn",
+              disabled: none,
+              onClick: function() {
+                m.openSelected();
+              }
+            }, h(Icon2, { name: "more", size: 15 }), t.more)
+          );
+        }
+        var pages = m.totalPages || 1;
+        return h(
+          SB.StickyBar,
+          { h, flow: "inline", label: t.title },
+          h(
+            "div",
+            { className: "wbtc-pager" },
+            h("button", {
+              type: "button",
+              className: "wbtc-icon",
+              "aria-label": t.page,
+              disabled: m.pageNumber <= 1,
+              onClick: function() {
+                m.setPageNumber(Math.max(1, m.pageNumber - 1));
+              }
+            }, h(Icon2, { name: "left", size: 17 })),
+            h("span", { className: "wbtc-pageno", "aria-live": "polite" }, m.pageNumber + " / " + pages),
+            h("button", {
+              type: "button",
+              className: "wbtc-icon",
+              "aria-label": t.page,
+              disabled: m.pageNumber >= pages,
+              onClick: function() {
+                m.setPageNumber(Math.min(pages, m.pageNumber + 1));
+              }
+            }, h(Icon2, { name: "right", size: 17 }))
+          ),
+          h("select", {
+            className: "wbtc-perpage",
+            "aria-label": t.perPage,
+            value: String(m.pageSize),
+            onChange: function(e) {
+              m.setPageSize(Number(e.target.value));
+              m.setPageNumber(1);
+            }
+          }, PER_PAGE.map(function(n) {
+            return h("option", { key: n, value: String(n) }, String(n));
+          })),
+          h("button", {
+            type: "button",
+            className: "wbtc-primary",
+            onClick: props.onNew
+          }, h(Icon2, { name: "plus", size: 17 }), h("span", { className: "wbtc-primary-label" }, t.newTask))
+        );
+      }
+      function ListScreen(props) {
+        var m = props.m, t = m.t, bars = props.bars, view = props.view;
+        var dense = props.dense === true;
+        var records = m.data && m.data.records || [];
+        var total = m.data && typeof m.data.total === "number" ? m.data.total : 0;
+        var path = m.currentPath || [];
+        var nodeName = path.length ? String(path[path.length - 1].name || "") : "";
+        var listRef = React.useRef ? React.useRef(null) : { current: null };
+        React.useEffect(function() {
+          if (!view.needRestore || !view.needRestore.current) return void 0;
+          if (!listRef.current || !records.length) return void 0;
+          var target = view.scrollPos.current || 0;
+          var timers = [];
+          function apply() {
+            var el = listRef.current;
+            if (!el) return;
+            if (Math.abs(el.scrollTop - target) > 1) el.scrollTop = target;
+            if (!view.focusId) return;
+            var card = el.querySelector('[data-task-id="' + view.focusId + '"]');
+            if (card && card.focus && document.activeElement !== card) card.focus();
+          }
+          [16, 80, 200, 400].forEach(function(delay) {
+            timers.push(setTimeout(apply, delay));
+          });
+          return function() {
+            timers.forEach(function(id) {
+              clearTimeout(id);
+            });
+            view.needRestore.current = false;
+          };
+        }, [records.length]);
+        var sub = m.titleKey ? t.searchCount.replace("{n}", String(total)) : nodeName;
+        var headProps = {
+          t,
+          selection: m.selectionMode ? {
+            count: m.selectedIds.size,
+            onCancel: function() {
+              m.clearSelection();
+              m.setSelectionMode(false);
+            },
+            onSelectAll: function() {
+              var next = new Set(m.selectedIds);
+              var allOn = records.length && records.every(function(r) {
+                return next.has(String(r.id));
+              });
+              records.forEach(function(r) {
+                if (allOn) next.delete(String(r.id));
+                else next.add(String(r.id));
+              });
+              m.setSelectedIds(next);
+            },
+            onClear: function() {
+              m.clearSelection();
+            }
+          } : null,
+          total,
+          title: t.records,
+          sub,
+          backDisabled: m.selectionMode ? false : path.length < 2,
+          onBack: props.onBack,
+          onTitleClick: function() {
+            view.openCatalog();
+          },
+          searchOpen: view.searchOpen,
+          searchValue: m.searchDraft,
+          searchInput: function(v) {
+            m.setSearchDraft(v);
+          },
+          searchSubmit: function() {
+            m.setTitleKey(m.searchDraft);
+            m.setPageNumber(1);
+          },
+          searchClose: function() {
+            view.setSearchOpen(false);
+            m.setSearchDraft("");
+            m.setTitleKey("");
+            m.setPageNumber(1);
+          },
+          onSearch: function() {
+            view.setSearchOpen(!view.searchOpen);
+          },
+          onMore: function() {
+            view.openMore();
+          }
+        };
+        var emptyNode = h(
+          "div",
+          { className: "wbtc-empty" },
+          h(Icon2, { name: "list", size: 26 }),
+          h("div", null, m.titleKey ? t.emptySearch : t.emptyDir),
+          m.titleKey ? h(
+            "button",
+            { type: "button", className: "wbtc-btn", onClick: function() {
+              m.setSearchDraft("");
+              m.setTitleKey("");
+              m.setPageNumber(1);
+            } },
+            h(Icon2, { name: "close", size: 15 }),
+            t.clear
+          ) : h(
+            "button",
+            { type: "button", className: "wbtc-btn", onClick: props.onNew },
+            h(Icon2, { name: "plus", size: 15 }),
+            t.newTask
+          )
+        );
+        var list = h(
+          "div",
+          {
+            className: "wbtc-list",
+            ref: listRef,
+            onScroll: function(e) {
+              view.scrollPos.current = e.currentTarget.scrollTop;
+            },
+            "aria-busy": m.loading && !records.length ? "true" : void 0
+          },
+          h(CL.CardList, {
+            h,
+            React,
+            items: records,
+            keyOf: function(item) {
+              return String(item.id);
+            },
+            loading: m.loading && !records.length,
+            className: "wbtc-cards",
+            empty: emptyNode,
+            error: m.error ? t.error + m.error : null,
+            onRetry: function() {
+              m.refreshList();
+            },
+            retryLabel: t.refresh,
+            onItemClick: function(item) {
+              if (m.selectionMode) {
+                m.toggleSelect(item.id);
+                return;
+              }
+              props.onDetail(item, listRef.current ? listRef.current.scrollTop : 0);
+            },
+            // 长按进选择模式并选中这一条（§4.6/§12 的双入口之一）。单条的动作菜单挂在
+            // 详情屏右上角与选择模式底条上——卡片里不放按钮，长按也就不该再分叉出第二套语义。
+            onItemLongPress: function(item) {
+              props.onSelect(item);
+            },
+            renderItem: function(item) {
+              return h(TaskCardCompact, {
+                t,
+                lang: m.lang,
+                task: item,
+                keyword: m.titleKey,
+                selectionMode: m.selectionMode,
+                checked: m.selectedIds.has(String(item.id)),
+                onCheck: function() {
+                  m.toggleSelect(item.id);
+                },
+                onKeyboardOpen: function(x) {
+                  if (m.selectionMode) {
+                    m.toggleSelect(x.id);
+                    return;
+                  }
+                  props.onDetail(x);
+                }
+              });
+            }
+          })
+        );
+        return h(
+          "div",
+          { className: "wbtc-screen", "data-dense": dense ? "true" : void 0 },
+          h(bars.TopBar, headProps),
+          m.selectionMode ? null : h(bars.ScopeRow, {
+            t,
+            path,
+            title: t.title,
+            count: total,
+            onPick: function(p, i, arr) {
+              m.pickPath(p, i, arr);
+            },
+            onCatalog: function() {
+              view.openCatalog();
+            },
+            onFilter: function() {
+              view.openFilter();
+            },
+            filterCount: activeCount(m.filterValue, m.filterTagIds, m.difficultyMissing)
+          }),
+          m.selectionMode ? null : h(
+            "div",
+            { className: "wbtc-chips" },
+            h(bars.StatusChips, {
+              t,
+              lang: m.lang,
+              value: m.filterValue,
+              onChange: function(next) {
+                m.setFilterValue(next);
+                m.setPageNumber(1);
+              }
+            })
+          ),
+          m.selectionMode || dense ? null : h(bars.PresetChips, {
+            t,
+            lang: m.lang,
+            value: m.filterValue,
+            onChange: function(next) {
+              m.setFilterValue(next);
+              m.setPageNumber(1);
+            }
+          }),
+          list,
+          h(BottomBar, { m, onNew: props.onNew })
+        );
+      }
+      return { ListScreen, BottomBar, activeCount, PER_PAGE };
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/compact/detail-screen.cjs
+var require_detail_screen = __commonJS({
+  "packages/addons/tasks/client/views/compact/detail-screen.cjs"(exports2, module2) {
+    "use strict";
+    var SB = require_sticky_bar();
+    module2.exports = function createDetailScreen(deps) {
+      var React = deps.React, h = React.createElement;
+      var Icon2 = deps.Icon;
+      var TaskItem = deps.TaskItem;
+      function openLike(task) {
+        var s = String(task && task.status);
+        return s === "0" || s === "4";
+      }
+      function DetailScreen(props) {
+        var m = props.m, t = m.t, task = props.task, bars = props.bars, view = props.view;
+        var primary = openLike(task) ? h("button", {
+          type: "button",
+          className: "wbtc-primary",
+          onClick: function() {
+            props.onDone(task);
+          }
+        }, h(Icon2, { name: "check", size: 17 }), t.complete) : h("button", {
+          type: "button",
+          className: "wbtc-primary",
+          onClick: function() {
+            props.onRestart(task);
+          }
+        }, h(Icon2, { name: "restart", size: 17 }), t.restart);
+        return h(
+          "div",
+          { className: "wbtc-screen" },
+          h(
+            "div",
+            { className: "wbtc-top", role: "toolbar" },
+            h(bars.IconButton, { name: "left", label: t.back, onClick: props.onBack }),
+            h(
+              "div",
+              { className: "wbtc-headtext" },
+              h("div", { className: "wbtc-headtitle" }, t.detail),
+              task.path && task.path.length ? h("div", { className: "wbtc-headsub" }, task.path[task.path.length - 1].name || "") : null
+            ),
+            h(bars.IconButton, { name: "more", label: t.more, onClick: function() {
+              view.openActions(task);
+            } })
+          ),
+          h(
+            "div",
+            { className: "wbtc-detail" },
+            h(TaskItem, {
+              task,
+              t,
+              lang: m.lang,
+              bodyMode: m.cfg["ui.bodyMode"],
+              update: m.update,
+              onEdit: function(x) {
+                props.onEdit(x);
+              },
+              onDone: function(x) {
+                props.onDone(x);
+              },
+              onRestart: function(x) {
+                props.onRestart(x);
+              },
+              onTimeline: function(x) {
+                view.openTimeline(x);
+              },
+              onDelete: null,
+              onPathPick: function(p, i, arr) {
+                m.pickPath(p, i, arr);
+              },
+              onTagPick: function(id) {
+                m.toggleTagId(id);
+              }
+            })
+          ),
+          h(
+            SB.StickyBar,
+            { h, flow: "inline", label: t.detail },
+            primary,
+            h("button", {
+              type: "button",
+              className: "wbtc-btn",
+              onClick: function() {
+                props.onEdit(task);
+              }
+            }, h(Icon2, { name: "pencil", size: 15 }), t.edit),
+            openLike(task) ? h("button", {
+              type: "button",
+              className: "wbtc-btn",
+              "aria-label": t.more,
+              onClick: function() {
+                view.openActions(task);
+              }
+            }, h(Icon2, { name: "more", size: 15 })) : null
+          )
+        );
+      }
+      return { DetailScreen, openLike };
     };
   }
 });
@@ -14306,302 +15731,185 @@ var require_task_card_compact = __commonJS({
 // packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs
 var require_tasks_compact_view = __commonJS({
   "packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs"(exports2, module2) {
+    "use strict";
     module2.exports = function createCompactView(deps) {
       var React = deps.React;
       var h = React.createElement;
       var PS = require_panel_host();
-      var CL = require_card_list();
-      var SB = require_sticky_bar();
-      var TaskItem = deps.TaskItem;
-      var TaskCardCompact = require_task_card_compact()(deps);
-      var Icon2 = deps.Icon;
+      var bars = require_bars()(deps);
+      var panels = require_panels()(deps);
+      var listScreen = require_list_screen()(deps);
+      var detailScreen = require_detail_screen()(deps);
       var renderOverlays = require_tasks_overlays()(deps);
       function CompactView(props) {
         var m = props.model;
-        var t = m.t;
+        var actions = {
+          newTask: function() {
+            m.setCreateState({ source: "0", originTask: null, defaultTableId: m.target ? m.target.tableId : "" });
+          },
+          edit: function(task2) {
+            m.setEditTask(task2);
+          },
+          done: function(task2) {
+            m.setDoneTask(task2);
+          },
+          restart: function(task2) {
+            m.setCreateState({ source: "2", originTask: task2 });
+          },
+          timeline: function(task2) {
+            m.setTimelineTask(task2);
+          }
+        };
         var store = React.useMemo(function() {
           return PS.createStore();
         }, []);
-        function cardProps(task) {
-          return {
-            key: task.id,
-            task,
-            t,
-            lang: m.lang,
-            keyword: m.titleKey.trim(),
-            bodyMode: m.cfg["ui.bodyMode"],
-            selectionMode: m.selectionMode,
-            checked: m.selectedIds.has(String(task.id)),
-            onCheck: m.toggleSelect,
-            update: m.update,
-            toast: m.say,
-            onEdit: function(x) {
-              m.setEditTask(x);
-            },
-            onDone: function(x) {
-              m.setDoneTask(x);
-            },
-            onRestart: function(x) {
-              m.setCreateState({ source: "2", originTask: x });
-            },
-            onTimeline: function(x) {
-              m.setTimelineTask(x);
-            },
-            onDelete: m.deleteTask,
-            onPathPick: m.pickPath,
-            onTagPick: m.toggleTagId
-          };
+        var modelRef = React.useRef(m);
+        modelRef.current = m;
+        function panelModel() {
+          return modelRef.current;
         }
-        function openTree() {
-          store.push({
-            id: "tree",
-            kind: "bottom",
-            title: t.tree,
-            render: function(panel) {
-              return h(
-                "div",
-                { className: "wbtc-sheet" },
-                h(
-                  "div",
-                  { className: "wbt-drawer-search" },
-                  h("input", {
-                    className: "wbt-input",
-                    ref: m.treeSearchRef,
-                    placeholder: t.treeSearch,
-                    value: m.treeQuery,
-                    onChange: function(e) {
-                      m.setTreeQuery(e.target.value);
-                    }
-                  }),
-                  m.treeQuery ? h("button", {
-                    className: "wbt-search-clear",
-                    title: t.clear,
-                    "aria-label": t.clear,
-                    onClick: function() {
-                      m.setTreeQuery("");
-                    }
-                  }, h(Icon2, { name: "close", size: 13 })) : null
-                ),
-                h("div", { className: "wbtc-sheet" }, m.treeBody),
-                h(
-                  "div",
-                  { className: "wbtc-foot-acts" },
-                  h(
-                    "button",
-                    { className: "wbt-addbtn", onClick: function() {
-                      if (m.footGroupId) m.addNode(m.footGroupId, "0");
-                    } },
-                    h(Icon2, { name: "folderPlus", size: 13 }),
-                    t.addGroup
-                  ),
-                  h(
-                    "button",
-                    { className: "wbt-addbtn", onClick: function() {
-                      if (m.footGroupId) m.addNode(m.footGroupId, "1");
-                    } },
-                    h(Icon2, { name: "filePlus", size: 13 }),
-                    t.addTable
-                  ),
-                  h(
-                    "button",
-                    { className: "wbt-addbtn", onClick: function() {
-                      m.setManager(!m.manager);
-                    } },
-                    h(Icon2, { name: "pencil", size: 13 }),
-                    t.manager
-                  ),
-                  h("button", { className: "wbt-addbtn", onClick: panel.close }, t.close)
-                )
-              );
-            }
-          });
+        var searchS = React.useState(false), searchOpen = searchS[0], setSearchOpen = searchS[1];
+        var screensS = React.useState([]), screens = screensS[0], setScreens = screensS[1];
+        var scrollPos = React.useRef(0);
+        var needRestore = React.useRef(false);
+        var focusS = React.useState(""), focusId = focusS[0], setFocusId = focusS[1];
+        function topScreen() {
+          return screens.length ? screens[screens.length - 1] : null;
         }
-        function openFilter() {
-          store.push({ id: "filter", kind: "bottom", title: t.filter, render: function() {
-            return h("div", { className: "wbtc-sheet" }, m.filterPanel);
-          } });
-        }
-        function openActions(task) {
-          var active = task.status === 0 || task.status === 4;
-          var actions = [
-            { key: "edit", label: t.edit, run: function() {
-              m.setEditTask(task);
-            } },
-            active ? { key: "done", label: t.complete, run: function() {
-              m.setDoneTask(task);
-            } } : null,
-            { key: "timeline", label: t.timeline, run: function() {
-              m.setTimelineTask(task);
-            } },
-            { key: "select", label: t.select, run: function() {
-              m.setSelectionMode(true);
-              m.toggleSelect(task);
-            } },
-            { key: "del", label: t.del, run: function() {
-              m.deleteTask(task);
-            }, danger: true }
-          ].filter(Boolean);
-          store.push({
-            id: "actions-" + task.id,
-            kind: "bottom",
-            title: task.title || t.editTitle,
-            render: function(panel) {
-              return h("div", { className: "wbtc-actions" }, actions.map(function(item) {
-                return h("button", {
-                  key: item.key,
-                  className: "wbt-btn" + (item.danger ? " danger" : ""),
-                  onClick: function() {
-                    panel.close();
-                    item.run();
-                  }
-                }, item.label);
-              }));
-            }
-          });
-        }
-        function openDetail(task) {
-          store.push({
-            id: "detail-" + task.id,
-            kind: "full",
-            title: t.detail,
-            render: function() {
-              return h("div", { className: "wbtc-detail" }, h(TaskItem, cardProps(task)));
-            }
-          });
-        }
-        var filtered = !!(m.filterValue && JSON.stringify(m.filterValue) !== JSON.stringify(require_task_filter_model().empty())) || m.difficultyMissing;
-        var head = h(
-          "div",
-          { className: "wbtc-head" },
-          h(
-            "button",
-            { className: "wbt-btn ghost", title: t.tree, "aria-label": t.tree, onClick: function() {
-              openTree();
-              m.refreshTree();
-            } },
-            h(Icon2, { name: "tree", size: 16 })
-          ),
-          h("div", { className: "wbtc-crumbs" }, h(deps.PathCrumbs, { path: m.currentPath, onPick: m.pickPath })),
-          h("span", { className: "wbtc-sum", role: "status" }, String(m.data.total)),
-          h("button", {
-            className: "wbt-btn ghost",
-            title: t.filter,
-            "aria-label": t.filter,
-            style: { position: "relative" },
-            onClick: openFilter
-          }, h(Icon2, { name: "filter", size: 16 }), filtered ? h("span", { className: "wbtc-filter-dot" }) : null),
-          h("button", {
-            className: "wbt-btn ghost",
-            title: t.refresh,
-            "aria-label": t.refresh,
-            disabled: m.loading,
-            onClick: function() {
-              m.refreshList();
-              m.refreshTagNav();
-            }
-          }, h(Icon2, { name: "refresh", size: 16 }))
-        );
-        var list = h(CL.PullRefresh, {
-          h,
-          React,
-          // 下拉刷新同时刷列表与标签导航：窄屏没有刷新按钮的位置感，手势就是主入口。
-          onRefresh: function() {
-            m.refreshList();
-            m.refreshTagNav();
-          },
-          refreshingLabel: t.refreshing,
-          releaseLabel: t.releaseRefresh
-        }, h(CL.CardList, {
-          h,
-          React,
-          items: m.data.records || [],
-          loading: m.loading,
-          error: m.error,
-          onRetry: m.refreshList,
-          empty: t.empty,
-          keyOf: function(task) {
-            return task.id;
-          },
-          onItemClick: function(task, event) {
-            if (event && event.target && event.target.closest && event.target.closest("input,button,select,.wbt-tag")) return;
-            openDetail(task);
-          },
-          onItemLongPress: function(task) {
-            openActions(task);
-          },
-          renderItem: function(task) {
-            return h("div", { className: "wbtc-card" }, h(TaskCardCompact, cardProps(task)));
+        function goBack() {
+          if (store.depth()) {
+            store.pop();
+            return;
           }
-        }));
-        var sticky = m.selectionMode ? h(SB.StickyBar, {
-          h,
-          tone: "accent",
-          children: [
-            h("span", { key: "n", className: "wbtc-sum" }, t.selected + " " + m.selectedIds.size),
-            h("button", {
-              key: "all",
-              className: "wbt-btn ghost",
-              onClick: function() {
-                m.setSelectedIds(new Set((m.data.records || []).map(function(x) {
-                  return String(x.id);
-                })));
+          if (screens.length) {
+            var leaving = topScreen();
+            setFocusId(leaving && leaving.id ? leaving.id : "");
+            needRestore.current = true;
+            setScreens(screens.slice(0, -1));
+            return;
+          }
+          var path = m.currentPath || [];
+          if (path.length > 1) {
+            m.pickPath(path[path.length - 2], path.length - 2, path);
+            return;
+          }
+          if (props.onExit) props.onExit();
+        }
+        function openDetail(task2, top) {
+          if (typeof top === "number") scrollPos.current = top;
+          setFocusId("");
+          setScreens(screens.concat([{ kind: "detail", id: String(task2.id) }]));
+        }
+        function currentTask() {
+          var screen = topScreen();
+          if (!screen || screen.kind !== "detail") return null;
+          var records = m.data && m.data.records || [];
+          for (var i = 0; i < records.length; i += 1) {
+            if (String(records[i].id) === screen.id) return records[i];
+          }
+          return null;
+        }
+        function openPanel(spec) {
+          if (store.find(spec.id)) return;
+          store.push(spec);
+        }
+        var view = {
+          searchOpen,
+          setSearchOpen,
+          scrollPos,
+          needRestore,
+          focusId,
+          openCatalog: function() {
+            openPanel({
+              id: "catalog",
+              // 目录是「选完就走」的导航，不是来回翻的上下文：打开即占满整个视图（整屏面板），
+              // 选叶子直接回到列表。底 sheet 只露一半时手机上既看不清层级、又挡住列表。
+              kind: "full",
+              title: m.t.catalog,
+              render: function(arg) {
+                return h(panels.CatalogBody, { m: panelModel(), close: arg.close });
               }
-            }, t.selectAll),
-            h("button", { key: "batch", className: "wbt-btn", onClick: function() {
-              m.setBatchMode("timeline");
-              m.setSelectedOpen(true);
-            } }, t.batchTimeline),
-            h("button", { key: "del", className: "wbt-btn danger", onClick: m.batchDelete }, t.del),
-            h("button", { key: "clear", className: "wbt-btn ghost", onClick: m.clearSelection }, t.clear),
-            h("button", {
-              key: "off",
-              className: "wbt-btn ghost",
-              onClick: function() {
-                m.setSelectionMode(false);
-                m.clearSelection();
+            });
+            m.refreshTree();
+          },
+          openFilter: function() {
+            if (!m.panelOpen) m.setPanelOpen(true);
+            openPanel({
+              id: "filter",
+              kind: "full",
+              title: m.t.filter,
+              render: function() {
+                return h(panels.FilterBody, { m: panelModel() });
+              },
+              footer: function(arg) {
+                return h(panels.FilterFooter, { m: panelModel(), close: arg.close });
               }
-            }, t.cancelSelect)
-          ]
-        }) : h(SB.StickyBar, {
-          h,
-          children: [
-            h("button", {
-              key: "new",
-              className: "wbt-btn primary",
-              onClick: function() {
-                m.setCreateState({ source: "0", originTask: null, defaultTableId: m.target.tableId });
+            });
+          },
+          openMore: function() {
+            openPanel({
+              id: "more",
+              kind: "bottom",
+              title: m.t.more,
+              render: function(arg) {
+                return h(panels.MoreBody, { m: panelModel(), close: arg.close, onNew: actions.newTask });
               }
-            }, h(Icon2, { name: "plus", size: 15 }), t.newTask),
-            m.pageable ? h(
-              "div",
-              { key: "pager", className: "wbtc-foot-acts" },
-              h("button", { className: "wbt-btn ghost", disabled: m.pageNumber <= 1, onClick: function() {
-                m.setPageNumber(Math.max(1, m.pageNumber - 1));
-              } }, h(Icon2, { name: "left", size: 14 })),
-              h("span", { className: "wbtc-pagerinfo" }, m.pageNumber + " / " + m.totalPages),
-              h("button", { className: "wbt-btn ghost", disabled: m.pageNumber >= m.totalPages, onClick: function() {
-                m.setPageNumber(Math.min(m.totalPages, m.pageNumber + 1));
-              } }, h(Icon2, { name: "right", size: 14 }))
-            ) : null,
-            h("button", {
-              key: "sel",
-              className: "wbt-btn ghost",
-              title: t.select,
-              "aria-label": t.select,
-              onClick: function() {
-                m.setSelectionMode(true);
+            });
+          },
+          openActions: function(task2) {
+            if (!task2) return;
+            openPanel({
+              id: "actions-" + String(task2.id),
+              kind: "bottom",
+              title: task2.title,
+              render: function(arg) {
+                return h(panels.ActionsBody, {
+                  m: panelModel(),
+                  task: task2,
+                  close: arg.close,
+                  onEdit: actions.edit,
+                  onDone: actions.done,
+                  onRestart: actions.restart,
+                  onTimeline: actions.timeline
+                });
               }
-            }, h(Icon2, { name: "select", size: 15 }))
-          ]
+            });
+          },
+          openTimeline: function(task2) {
+            actions.timeline(task2);
+            if (store.depth()) store.closeAll();
+            setScreens([]);
+          }
+        };
+        var task = currentTask();
+        var base = task ? h(detailScreen.DetailScreen, {
+          m,
+          task,
+          bars,
+          view,
+          onBack: goBack,
+          onEdit: actions.edit,
+          onDone: actions.done,
+          onRestart: actions.restart
+        }) : h(listScreen.ListScreen, {
+          m,
+          bars,
+          view,
+          dense: props.variant === "short",
+          onBack: goBack,
+          onNew: actions.newTask,
+          onDetail: openDetail,
+          onSelect: function(item) {
+            var next = new Set(m.selectedIds);
+            next.add(String(item.id));
+            m.setSelectedIds(next);
+            m.setSelectionMode(true);
+          }
         });
         return h(
           "div",
           { className: "wbt-root wbtc" },
-          h(
-            PS.PanelHost,
-            { h, React, store },
-            h("div", { className: "wbtc-screen" }, head, m.curDesc ? h("div", { className: "wbtc-desc" }, m.curDesc) : null, list, sticky)
-          ),
+          h(PS.PanelHost, { h, React, store }, base),
           renderOverlays(m)
         );
       }
@@ -15795,7 +17103,14 @@ var require_timeline_view = __commonJS({
     // 不会在邮件里留一个渲染即报错的孤儿按钮。
     slots: [{ slot: "item.actions", id: "tasks.create-from-mail", order: 100, component: slotTaskFromMessage }],
     views: [
-      { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.TasksStatsView, keepAlive: true },
+      {
+        id: "stats",
+        icon: tabIcon("chart"),
+        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        component: statsView.TasksStatsView,
+        keepAlive: true,
+        display: [{ id: "compact", when: { maxWidth: 759 }, component: statsView.TasksStatsView }]
+      },
       {
         id: "tasks",
         icon: tabIcon("list"),
@@ -15812,8 +17127,22 @@ var require_timeline_view = __commonJS({
           { id: "compact", when: { maxWidth: 759 }, component: TasksView }
         ]
       },
-      { id: "timeline", icon: tabIcon("timeline"), title: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" }, component: TimelineView },
-      { id: "workspace", icon: tabIcon("folder"), title: { zh: "\u5DE5\u4F5C\u533A", en: "Workspaces" }, component: workspaceView.WorkspaceView }
+      // 统计/时间线/工作区：组件内部早就按 DV.isCompact 准备了窄档分支，但此前一条变体都没声明，
+      // 宿主 resolveVariant 永远返回空，那几个分支是死代码。规格 §6 要求先只声明 compact。
+      {
+        id: "timeline",
+        icon: tabIcon("timeline"),
+        title: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
+        component: TimelineView,
+        display: [{ id: "compact", when: { maxWidth: 759 }, component: TimelineView }]
+      },
+      {
+        id: "workspace",
+        icon: tabIcon("folder"),
+        title: { zh: "\u5DE5\u4F5C\u533A", en: "Workspaces" },
+        component: workspaceView.WorkspaceView,
+        display: [{ id: "compact", when: { maxWidth: 759 }, component: workspaceView.WorkspaceView }]
+      }
     ]
   });
   module.exports = { name: "dsh-workbench-tasks", inject: [], apply: function() {

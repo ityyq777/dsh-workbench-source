@@ -1,182 +1,166 @@
-// 窄档布局：一屏一件事 + 面板栈。
+// 窄屏容器：一个视图 = 一个面板栈 + 一叠屏（§2）。
 //
-// 窄屏不再是「把三栏压成一栏」：列表仍是唯一的常驻屏，目录/筛选/详情都进面板栈——
-// 面板有滚动锁、Esc、焦点归还和返回顺序，靠共享件 panel-host 统一实现，插件只填内容。
-// 状态全部来自 tasks-state 的模型，这里不取数、不写请求。
+// 这里只做四件事：①建一次面板栈（壳重建也不重置栈，否则筛选条件会丢）；②把「屏之间的
+// 导航」翻译成栈操作；③记住列表的滚动位置与被点开的卡片，返回时原样恢复；④把浮层内容
+// 交给 panels.cjs。列表屏与详情屏都不碰栈，所以它们的重绘不会把用户弹回列表。
+"use strict";
+
 module.exports = function createCompactView(deps) {
   var React = deps.React;
   var h = React.createElement;
   var PS = require("../../../../lib/panel-host.cjs");
-  var CL = require("../../../../lib/card-list.cjs");
-  var SB = require("../../../../lib/sticky-bar.cjs");
-  var TaskItem = deps.TaskItem;
-  // 列表用窄屏卡片（信息密度低、操作全在详情里），详情面板仍用完整 TaskItem。
-  var TaskCardCompact = require("../../item/task-card-compact.cjs")(deps);
-  var Icon = deps.Icon;
+  var bars = require("../compact/bars.cjs")(deps);
+  var panels = require("../compact/panels.cjs")(deps);
+  var listScreen = require("../compact/list-screen.cjs")(deps);
+  var detailScreen = require("../compact/detail-screen.cjs")(deps);
   var renderOverlays = require("./tasks-overlays.cjs")(deps);
 
   function CompactView(props) {
     var m = props.model;
-    var t = m.t;
+    // 新建/编辑/完成/重启/时间线都只是「给状态层塞一张弹层」：窄屏不用另造一套入口，
+    // 这样宽窄两壳打开的是同一份弹层实现，回归只需要测一处。
+    var actions = {
+      newTask: function () {
+        m.setCreateState({ source: "0", originTask: null, defaultTableId: m.target ? m.target.tableId : "" });
+      },
+      edit: function (task) { m.setEditTask(task); },
+      done: function (task) { m.setDoneTask(task); },
+      restart: function (task) { m.setCreateState({ source: "2", originTask: task }); },
+      timeline: function (task) { m.setTimelineTask(task); },
+    };
     var store = React.useMemo(function () { return PS.createStore(); }, []);
-    function cardProps(task) {
-      return {
-        key: task.id, task: task, t: t, lang: m.lang, keyword: m.titleKey.trim(),
-        bodyMode: m.cfg["ui.bodyMode"], selectionMode: m.selectionMode,
-        checked: m.selectedIds.has(String(task.id)), onCheck: m.toggleSelect,
-        update: m.update, toast: m.say,
-        onEdit: function (x) { m.setEditTask(x); },
-        onDone: function (x) { m.setDoneTask(x); },
-        onRestart: function (x) { m.setCreateState({ source: "2", originTask: x }); },
-        onTimeline: function (x) { m.setTimelineTask(x); },
-        onDelete: m.deleteTask,
-        onPathPick: m.pickPath,
-        onTagPick: m.toggleTagId,
-      };
+    // 面板里渲染的是「打开那一刻的 m」还是「最新的 m」是关键：store.push 的 render 闭包
+    // 捕获的是 push 那一帧的模型，之后筛选/展开/搜索再变，面板内容不会跟着重渲——
+    // 表现就是「点勾选没反应、点展开没反应」。用 ref 让面板每次渲染都读到最新模型。
+    var modelRef = React.useRef(m);
+    modelRef.current = m;
+    function panelModel() { return modelRef.current; }
+    var searchS = React.useState(false), searchOpen = searchS[0], setSearchOpen = searchS[1];
+    // 屏栈：空栈 = 列表屏，栈顶 = 当前详情。每个元素是 { kind, id }。
+    var screensS = React.useState([]), screens = screensS[0], setScreens = screensS[1];
+    // 列表滚动位置与被点开的卡片 id：返回时恢复，否则详情一开一关就回到顶部。
+    var scrollPos = React.useRef(0);
+    // 「刚从详情返回、还没回填滚动」的标记：列表屏看到它才恢复，翻页时不会误触发。
+    var needRestore = React.useRef(false);
+    var focusS = React.useState(""), focusId = focusS[0], setFocusId = focusS[1];
+
+    function topScreen() { return screens.length ? screens[screens.length - 1] : null; }
+
+    /** 回退优先级（§7）：先关浮层，再退屏，最后才交给「上级目录」或页面导航。 */
+    function goBack() {
+      if (store.depth()) { store.pop(); return; }
+      if (screens.length) {
+        var leaving = topScreen();
+        setFocusId(leaving && leaving.id ? leaving.id : "");
+        needRestore.current = true;
+        setScreens(screens.slice(0, -1));
+        return;
+      }
+      var path = m.currentPath || [];
+      if (path.length > 1) { m.pickPath(path[path.length - 2], path.length - 2, path); return; }
+      if (props.onExit) props.onExit();
     }
 
-    function openTree() {
-      store.push({
-        id: "tree", kind: "bottom", title: t.tree, render: function (panel) {
-          return h("div", { className: "wbtc-sheet" },
-            h("div", { className: "wbt-drawer-search" },
-              h("input", {
-                className: "wbt-input", ref: m.treeSearchRef, placeholder: t.treeSearch, value: m.treeQuery,
-                onChange: function (e) { m.setTreeQuery(e.target.value); },
-              }),
-              m.treeQuery ? h("button", {
-                className: "wbt-search-clear", title: t.clear, "aria-label": t.clear,
-                onClick: function () { m.setTreeQuery(""); },
-              }, h(Icon, { name: "close", size: 13 })) : null
-            ),
-            h("div", { className: "wbtc-sheet" }, m.treeBody),
-            h("div", { className: "wbtc-foot-acts" },
-              h("button", { className: "wbt-addbtn", onClick: function () { if (m.footGroupId) m.addNode(m.footGroupId, "0"); } },
-                h(Icon, { name: "folderPlus", size: 13 }), t.addGroup),
-              h("button", { className: "wbt-addbtn", onClick: function () { if (m.footGroupId) m.addNode(m.footGroupId, "1"); } },
-                h(Icon, { name: "filePlus", size: 13 }), t.addTable),
-              h("button", { className: "wbt-addbtn", onClick: function () { m.setManager(!m.manager); } },
-                h(Icon, { name: "pencil", size: 13 }), t.manager),
-              h("button", { className: "wbt-addbtn", onClick: panel.close }, t.close)
-            )
-          );
-        },
-      });
+    function openDetail(task, top) {
+      if (typeof top === "number") scrollPos.current = top;
+      setFocusId("");
+      setScreens(screens.concat([{ kind: "detail", id: String(task.id) }]));
     }
 
-    function openFilter() {
-      store.push({ id: "filter", kind: "bottom", title: t.filter, render: function () { return h("div", { className: "wbtc-sheet" }, m.filterPanel); } });
+    function currentTask() {
+      var screen = topScreen();
+      if (!screen || screen.kind !== "detail") return null;
+      var records = (m.data && m.data.records) || [];
+      for (var i = 0; i < records.length; i += 1) {
+        if (String(records[i].id) === screen.id) return records[i];
+      }
+      return null;
     }
 
-    /**
-     * 长按快捷菜单：不用右键菜单（触屏没有右键），也不把动作塞进卡片（窄屏会变成按钮缝隙）。
-     * 动作与详情面板里的按钮同源，都是模型已有的方法。
-     */
-    function openActions(task) {
-      var active = task.status === 0 || task.status === 4;
-      var actions = [
-        { key: "edit", label: t.edit, run: function () { m.setEditTask(task); } },
-        active ? { key: "done", label: t.complete, run: function () { m.setDoneTask(task); } } : null,
-        { key: "timeline", label: t.timeline, run: function () { m.setTimelineTask(task); } },
-        { key: "select", label: t.select, run: function () { m.setSelectionMode(true); m.toggleSelect(task); } },
-        { key: "del", label: t.del, run: function () { m.deleteTask(task); }, danger: true },
-      ].filter(Boolean);
-      store.push({
-        id: "actions-" + task.id, kind: "bottom", title: task.title || t.editTitle,
-        render: function (panel) {
-          return h("div", { className: "wbtc-actions" }, actions.map(function (item) {
-            return h("button", {
-              key: item.key,
-              className: "wbt-btn" + (item.danger ? " danger" : ""),
-              onClick: function () { panel.close(); item.run(); },
-            }, item.label);
-          }));
-        },
-      });
+    // 同一个面板不叠第二层：顶栏按钮与作用域行按钮都能开目录/筛选，连点两下会 push 两份
+    // 同 id 的 sheet，看起来像「关不掉」——面板层的 id 就是它的身份，已存在就不再入栈。
+    function openPanel(spec) {
+      if (store.find(spec.id)) return;
+      store.push(spec);
     }
 
-    function openDetail(task) {
-      store.push({
-        id: "detail-" + task.id, kind: "full", title: t.detail,
-        render: function () { return h("div", { className: "wbtc-detail" }, h(TaskItem, cardProps(task))); },
-      });
-    }
-
-    var filtered = !!(m.filterValue && JSON.stringify(m.filterValue) !== JSON.stringify(require("../task-filter-model.cjs").empty())) || m.difficultyMissing;
-
-    var head = h("div", { className: "wbtc-head" },
-      h("button", { className: "wbt-btn ghost", title: t.tree, "aria-label": t.tree, onClick: function () { openTree(); m.refreshTree(); } },
-        h(Icon, { name: "tree", size: 16 })),
-      h("div", { className: "wbtc-crumbs" }, h(deps.PathCrumbs, { path: m.currentPath, onPick: m.pickPath })),
-      h("span", { className: "wbtc-sum", role: "status" }, String(m.data.total)),
-      h("button", {
-        className: "wbt-btn ghost", title: t.filter, "aria-label": t.filter, style: { position: "relative" }, onClick: openFilter,
-      }, h(Icon, { name: "filter", size: 16 }), filtered ? h("span", { className: "wbtc-filter-dot" }) : null),
-      h("button", {
-        className: "wbt-btn ghost", title: t.refresh, "aria-label": t.refresh, disabled: m.loading,
-        onClick: function () { m.refreshList(); m.refreshTagNav(); },
-      }, h(Icon, { name: "refresh", size: 16 }))
-    );
-
-    var list = h(CL.PullRefresh, {
-      h: h, React: React,
-      // 下拉刷新同时刷列表与标签导航：窄屏没有刷新按钮的位置感，手势就是主入口。
-      onRefresh: function () { m.refreshList(); m.refreshTagNav(); },
-      refreshingLabel: t.refreshing, releaseLabel: t.releaseRefresh,
-    }, h(CL.CardList, {
-      h: h, React: React, items: m.data.records || [], loading: m.loading, error: m.error, onRetry: m.refreshList,
-      empty: t.empty, keyOf: function (task) { return task.id; },
-      onItemClick: function (task, event) {
-        if (event && event.target && event.target.closest && event.target.closest("input,button,select,.wbt-tag")) return;
-        openDetail(task);
-      },
-      onItemLongPress: function (task) { openActions(task); },
-      renderItem: function (task) {
-        // 列表里只放摘要卡片：操作按钮一律进详情面板或长按菜单，窄屏才不会变成「按钮之间的缝隙」。
-        return h("div", { className: "wbtc-card" }, h(TaskCardCompact, cardProps(task)));
-      },
-    }));
-
-    var sticky = m.selectionMode
-      ? h(SB.StickyBar, {
-          h: h, tone: "accent",
-          children: [
-            h("span", { key: "n", className: "wbtc-sum" }, t.selected + " " + m.selectedIds.size),
-            h("button", {
-              key: "all", className: "wbt-btn ghost",
-              onClick: function () { m.setSelectedIds(new Set((m.data.records || []).map(function (x) { return String(x.id); }))); },
-            }, t.selectAll),
-            h("button", { key: "batch", className: "wbt-btn", onClick: function () { m.setBatchMode("timeline"); m.setSelectedOpen(true); } }, t.batchTimeline),
-            h("button", { key: "del", className: "wbt-btn danger", onClick: m.batchDelete }, t.del),
-            h("button", { key: "clear", className: "wbt-btn ghost", onClick: m.clearSelection }, t.clear),
-            h("button", {
-              key: "off", className: "wbt-btn ghost",
-              onClick: function () { m.setSelectionMode(false); m.clearSelection(); },
-            }, t.cancelSelect),
-          ],
-        })
-      : h(SB.StickyBar, {
-          h: h,
-          children: [
-            h("button", {
-              key: "new", className: "wbt-btn primary",
-              onClick: function () { m.setCreateState({ source: "0", originTask: null, defaultTableId: m.target.tableId }); },
-            }, h(Icon, { name: "plus", size: 15 }), t.newTask),
-            m.pageable ? h("div", { key: "pager", className: "wbtc-foot-acts" },
-              h("button", { className: "wbt-btn ghost", disabled: m.pageNumber <= 1, onClick: function () { m.setPageNumber(Math.max(1, m.pageNumber - 1)); } }, h(Icon, { name: "left", size: 14 })),
-              h("span", { className: "wbtc-pagerinfo" }, m.pageNumber + " / " + m.totalPages),
-              h("button", { className: "wbt-btn ghost", disabled: m.pageNumber >= m.totalPages, onClick: function () { m.setPageNumber(Math.min(m.totalPages, m.pageNumber + 1)); } }, h(Icon, { name: "right", size: 14 }))
-            ) : null,
-            h("button", {
-              key: "sel", className: "wbt-btn ghost", title: t.select, "aria-label": t.select,
-              onClick: function () { m.setSelectionMode(true); },
-            }, h(Icon, { name: "select", size: 15 })),
-          ],
+    var view = {
+      searchOpen: searchOpen,
+      setSearchOpen: setSearchOpen,
+      scrollPos: scrollPos,
+      needRestore: needRestore,
+      focusId: focusId,
+      openCatalog: function () {
+        openPanel({
+          id: "catalog",
+          // 目录是「选完就走」的导航，不是来回翻的上下文：打开即占满整个视图（整屏面板），
+          // 选叶子直接回到列表。底 sheet 只露一半时手机上既看不清层级、又挡住列表。
+          kind: "full",
+          title: m.t.catalog,
+          render: function (arg) { return h(panels.CatalogBody, { m: panelModel(), close: arg.close }); },
         });
+        m.refreshTree();
+      },
+      openFilter: function () {
+        // 宽档的筛选面板是常驻侧栏，靠 panelOpen 控制展开；窄档它常开，条件才会实时生效。
+        if (!m.panelOpen) m.setPanelOpen(true);
+        openPanel({
+          id: "filter", kind: "full", title: m.t.filter,
+          render: function () { return h(panels.FilterBody, { m: panelModel() }); },
+          footer: function (arg) { return h(panels.FilterFooter, { m: panelModel(), close: arg.close }); },
+        });
+      },
+      openMore: function () {
+        openPanel({
+          id: "more", kind: "bottom", title: m.t.more,
+          render: function (arg) { return h(panels.MoreBody, { m: panelModel(), close: arg.close, onNew: actions.newTask }); },
+        });
+      },
+      openActions: function (task) {
+        if (!task) return;
+        openPanel({
+          id: "actions-" + String(task.id), kind: "bottom", title: task.title,
+          render: function (arg) {
+            return h(panels.ActionsBody, {
+              m: panelModel(), task: task, close: arg.close,
+              onEdit: actions.edit, onDone: actions.done, onRestart: actions.restart,
+              onTimeline: actions.timeline,
+            });
+          },
+        });
+      },
+      openTimeline: function (task) {
+        actions.timeline(task);
+        if (store.depth()) store.closeAll();
+        setScreens([]);
+      },
+    };
+
+    var task = currentTask();
+    var base = task
+      ? h(detailScreen.DetailScreen, {
+        m: m, task: task, bars: bars, view: view,
+        onBack: goBack,
+        onEdit: actions.edit,
+        onDone: actions.done,
+        onRestart: actions.restart,
+      })
+      : h(listScreen.ListScreen, {
+        m: m, bars: bars, view: view,
+        dense: props.variant === "short",
+        onBack: goBack,
+        onNew: actions.newTask,
+        onDetail: openDetail,
+        onSelect: function (item) {
+          var next = new Set(m.selectedIds);
+          next.add(String(item.id));
+          m.setSelectedIds(next);
+          m.setSelectionMode(true);
+        },
+      });
 
     return h("div", { className: "wbt-root wbtc" },
-      h(PS.PanelHost, { h: h, React: React, store: store },
-        h("div", { className: "wbtc-screen" }, head, m.curDesc ? h("div", { className: "wbtc-desc" }, m.curDesc) : null, list, sticky)),
+      h(PS.PanelHost, { h: h, React: React, store: store }, base),
       renderOverlays(m)
     );
   }

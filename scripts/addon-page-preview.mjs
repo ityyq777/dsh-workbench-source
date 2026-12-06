@@ -42,6 +42,56 @@ try {
   process.exit(2);
 }
 
+/** 日期按「今天±n 天」算：写死日期会随系统时间漂移，倒计时与逾期永远对不上真实观感。 */
+function dayOffset(n) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** tasks 的列表行：后端返回的字段很多，这里只给窄屏卡片与详情真正会读的那些。 */
+function taskRow(over) {
+  var row = {
+    id: "t0", title: "", status: "0", priority: 1, difficulty: 0,
+    publishDate: dayOffset(-12), targetDate: "", doneDate: "", shutdownDate: "", claimDate: "",
+    description: "", review: "", tags: [], workspaces: [], path: [],
+  };
+  Object.keys(over || {}).forEach(function (key) { row[key] = over[key]; });
+  row.workspaces = row.workspaces.length ? row.workspaces : [{ id: "w1", title: "客户 A 方案", dir: "~/code/client-a" }];
+  return row;
+}
+
+// 预览用的任务行；tasks.list 的假实现按参数在其上过滤与分页。
+const TASK_ROWS = [
+
+        taskRow({ id: "t1", title: "修好登录超时", status: "0", priority: 8, difficulty: 4, publishDate: dayOffset(-9), targetDate: dayOffset(3),
+          description: "线上偶发登录超时，先看网关 504 的比例，再确认是不是连接池泄漏。\n\n- 抓 3 次失败样本\n- 对齐网关日志时间戳",
+          tags: [{ id: "g1", name: "bug" }, { id: "g2", name: "客户" }] }),
+        taskRow({ id: "t2", title: "接口联调：订单列表分页与筛选", status: "4", priority: 5, difficulty: 3, publishDate: dayOffset(-6), targetDate: dayOffset(0),
+          tags: [{ id: "g2", name: "客户" }] }),
+        taskRow({ id: "t3", title: "文档整理", status: "0", priority: 2, difficulty: 1, publishDate: dayOffset(-2), targetDate: "",
+          tags: [] }),
+        taskRow({ id: "t4", title: "支付迁移回归", status: "2", priority: 6, difficulty: 4.5, publishDate: dayOffset(-20), doneDate: dayOffset(-1),
+          tags: [{ id: "g3", name: "重构" }] }),
+        taskRow({ id: "t5", title: "周报模板改成可折叠", status: "1", priority: 3, difficulty: 2, publishDate: dayOffset(-30), shutdownDate: dayOffset(-4),
+          tags: [] }),
+        taskRow({ id: "t6", title: "把消息推送的重试策略写清楚", status: "0", priority: 7, difficulty: 5, publishDate: dayOffset(-1), targetDate: dayOffset(-2),
+          tags: [{ id: "g4", name: "稳定性" }, { id: "g5", name: "文档" }, { id: "g6", name: "后端" }, { id: "g7", name: "排期" }] }),
+        taskRow({ id: "t7", title: "补齐月度对账脚本的空值分支", status: "0", priority: 6, difficulty: 3, publishDate: dayOffset(-5), targetDate: dayOffset(5),
+          tags: [{ id: "g8", name: "数据" }] }),
+        taskRow({ id: "t8", title: "把首页首屏的图片改成惰性加载", status: "4", priority: 4, difficulty: 2, publishDate: dayOffset(-3), targetDate: dayOffset(9),
+          tags: [{ id: "g9", name: "性能" }, { id: "g2", name: "客户" }] }),
+        taskRow({ id: "t9", title: "梳理退订流程里的三处重复判断", status: "3", priority: 5, difficulty: 3, publishDate: dayOffset(-8),
+          tags: [{ id: "g3", name: "重构" }] }),
+        taskRow({ id: "t10", title: "给定时任务加上失败重跑的看板", status: "2", priority: 7, difficulty: 4, publishDate: dayOffset(-15), doneDate: dayOffset(-3),
+          tags: [{ id: "g4", name: "稳定性" }] }),
+        taskRow({ id: "t11", title: "整理客户拜访纪要的模板", status: "0", priority: 3, difficulty: 1, publishDate: dayOffset(-1), targetDate: dayOffset(12),
+          tags: [{ id: "g2", name: "客户" }, { id: "g1", name: "bug" }] }),
+        taskRow({ id: "t12", title: "把权限校验抽到统一入口", status: "0", priority: 9, difficulty: 5, publishDate: dayOffset(-2), targetDate: dayOffset(-1),
+          tags: [{ id: "g6", name: "后端" }] })
+];
+
 /** 各插件的假数据：key 为 action 名，值是返回数据或函数。 */
 const FIXTURES = {
   contacts: {
@@ -111,6 +161,45 @@ const FIXTURES = {
     "storage.capabilities": { kinds: ["item", "tag"] },
     "wb.configCenterGet": { values: {} },
   },
+  // tasks 是窄屏样板（docs/specs/62-tasks-窄屏UI设计.md）：目录树 + 多级筛选 + 卡片列表
+  // 三样都在同一个视图里，假数据要给全，否则窄档的「作用域行 / chips / 底条」没有内容可看。
+  tasks: {
+    // 行数据单独放一个键：函数没法经 JSON.stringify 传到页面里（会被直接丢掉，
+    // 结果就是「筛选后 0 条」而看不出原因），所以过滤逻辑写在页面侧，这里只给数据。
+    "__tasks.rows": TASK_ROWS,
+    "taskNodes.tree": [
+      { id: "1", parent: "0", type: "0", name: "全部", description: "", children: [
+        { id: "2", parent: "1", type: "0", name: "工作", description: "工作日历里的任务", children: [
+          { id: "3", parent: "2", type: "0", name: "客户", description: "", children: [
+            { id: "11", parent: "3", type: "1", name: "本周任务", description: "本周要交付的客户需求", children: [] },
+            { id: "12", parent: "3", type: "1", name: "下周计划", description: "", children: [] },
+          ] },
+          { id: "4", parent: "2", type: "0", name: "内部", description: "", children: [
+            { id: "13", parent: "4", type: "1", name: "重构", description: "", children: [] },
+          ] },
+        ] },
+        { id: "5", parent: "1", type: "0", name: "个人", description: "", children: [
+          { id: "14", parent: "5", type: "1", name: "生活", description: "", children: [] },
+        ] },
+      ] },
+    ],
+    "taskNodes.path": [
+      { id: "1", type: "0", name: "全部" },
+      { id: "2", type: "0", name: "工作" },
+      { id: "3", type: "0", name: "客户" },
+      { id: "11", type: "1", name: "本周任务" },
+    ],
+    "tasks.tagOptions": {
+      available: true,
+      records: [{ id: "g1", name: "bug", count: 4 }, { id: "g2", name: "客户", count: 9 }, { id: "g3", name: "重构", count: 2 }],
+      total: 3, current: 1, hasNext: false,
+    },
+    "taskWorkspaces.list": {
+      records: [{ id: "w1", title: "客户 A 方案", dir: "~/code/client-a" }, { id: "w2", title: "内部工具", dir: "~/code/tools" }],
+      total: 2, pageNumber: 1,
+    },
+    "tasks.status": { total: 6 },
+  },
   calendar: {
     "calendar.list": { items: [{ id: "e1", title: "周会", startAt: 1795300000000, endAt: 1795303600000, allDay: false, location: "会议室 A" }, { id: "e2", title: "体检", startAt: 1795386400000, endAt: 1795386400000, allDay: true }] },
   },
@@ -119,7 +208,7 @@ const FIXTURES = {
 // 邮件等页面会先查保险箱状态；默认给“已解锁”，各插件自带同名 fixture 时以自带为准。
 const fixtures = Object.assign({ "vault.status": { locked: false, initialized: true } }, FIXTURES[plugin] || {});
 // storage 等插件的 ui.call 走 {ok, result} 信封，预览按插件名决定是否补外壳。
-const envelope = new Set(["storage"]).has(plugin);
+const envelope = new Set(["storage", "tasks"]).has(plugin);
 
 const css = path.join(ROOT, "packages/shell/client/styles.cjs");
 const shellCss = (() => {
@@ -156,7 +245,7 @@ const LIGHT_TOKENS =
   "--dsw-alias-label-primary-inverted:#ffffff;--dsw-alias-state-success-primary:#1a9c62;" +
   "--dsw-alias-state-warn-primary:#b7791f;--dsw-alias-state-error-primary:#bd3b32;--dsw-alias-interactive-bg-hover:rgba(15,23,42,.045);color-scheme:light";
 
-const page = (theme, lang, width) => `<!doctype html><html lang="${lang}" data-theme="${theme}"><head><meta charset="utf-8">
+const page = (theme, lang, width, height, variant) => `<!doctype html><html lang="${lang}" data-theme="${theme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${plugin} preview</title>
 <style>${shellCss}
@@ -167,6 +256,19 @@ html[data-theme="dark"]{${DARK_TOKENS}}
 html[data-theme="dark"] body{background:#0b1020;color:#e8ecf4}
 #stage{min-height:100vh}
 ${width ? `#stage{width:${width}px;margin:0 auto;border-left:1px solid var(--wb-line,#e5e7eb);border-right:1px solid var(--wb-line,#e5e7eb)}` : ""}
+/* 画一圈设备外框：窄档面板铺满的是这块 stage（= 真机的一整屏），外面的白底是预览页的
+   画布，不属于界面——没有边框时容易被误读成「面板左边留了空档」。 */
+/* 宿主外壳是 position:fixed + inset:0，直接放进窄 stage 会撑成视口宽；指定尺寸时改成
+   跟着 stage 的绝对定位，窄档的 390×844 才是真的 390×844。 */
+${width && height ? `#stage{position:relative;height:${height}px;min-height:0;overflow:hidden;margin:24px auto;border-radius:16px;border:1px solid var(--wb-line);box-shadow:0 12px 36px rgba(15,23,42,.16)}
+.wb-immersive{position:absolute;inset:0;width:${width}px;height:${height}px;min-height:0}
+.wb-root{height:100%;box-sizing:border-box}
+/* 真宿主的纵向布局靠 .wb-immersive 的 flex 列 + .wb-immersive-main 的 flex:1 撑满，
+   假外壳若不补这两条，main 只有内容高（约 500px），整屏面板按它量出来会缩成半屏。 */
+.wb-immersive{display:flex;flex-direction:column}
+.wb-immersive-main{flex:1;min-height:0;display:flex;flex-direction:column}
+.wb-immersive-main>.wb-inner{flex:1;min-height:0;height:100%;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+.wb-immersive-main>.wb-inner>*{flex:1;min-height:0}` : ""}
 </style></head>
 <body><div id="stage"></div>
 <script src="/react.js"></script>
@@ -184,6 +286,28 @@ window.__WB_HOST__ = {
 <script>
 (async function () {
   var hostApi = ${JSON.stringify(fixtures)};
+  function filterTaskRows(rows, args) {
+    var a = args || {};
+    var statuses = Array.isArray(a.statuses) ? a.statuses.map(Number) : [];
+    var hit = (rows || []).filter(function (r) {
+      if (statuses.length && statuses.indexOf(Number(r.status)) < 0) return false;
+      if (a.priorityMin != null && Number(r.priority) < Number(a.priorityMin)) return false;
+      if (a.priorityMax != null && Number(r.priority) > Number(a.priorityMax)) return false;
+      if (a.difficultyMin != null && Number(r.difficulty) < Number(a.difficultyMin)) return false;
+      if (a.difficultyMax != null && Number(r.difficulty) > Number(a.difficultyMax)) return false;
+      if (Array.isArray(a.tagIds) && a.tagIds.length) {
+        var tagged = (r.tags || []).some(function (g) { return a.tagIds.indexOf(g.id) >= 0; });
+        if (!tagged) return false;
+      }
+      if (a.titleKey && String(r.title).indexOf(a.titleKey) < 0) return false;
+      return true;
+    });
+    var size = Number(a.pageSize) || 12, cur = Number(a.pageNumber) || 1;
+    return {
+      records: hit.slice((cur - 1) * size, cur * size),
+      total: hit.length, current: cur, size: size, pageable: hit.length > size,
+    };
+  }
   // 少数插件的 ui.call 走 {ok, result} 信封（如 storage 的 wbi），预览按插件名补齐外壳。
   var envelope = ${JSON.stringify(envelope)};
   var api = {
@@ -193,6 +317,13 @@ window.__WB_HOST__ = {
     on: function () { return function () {}; },
     emit: function () {},
     call: function (action, args) {
+      // 记最近的调用，排查「筛选/搜索参数到底传没传」时直接读 window.__previewCalls。
+      (window.__previewCalls = window.__previewCalls || []).push({ action: action, args: args || null });
+      if (window.__previewCalls.length > 20) window.__previewCalls.shift();
+      // 列表按参数真过滤 + 真分页，否则筛选/搜索/翻页在预览里永远「没反应」。
+      if (action === "tasks.list" && hostApi["__tasks.rows"]) {
+        return Promise.resolve(envelope ? { ok: true, result: filterTaskRows(hostApi["__tasks.rows"], args) } : filterTaskRows(hostApi["__tasks.rows"], args));
+      }
       var v = hostApi[action];
       if (typeof v === "function") v = v(args);
       if (v === undefined) {
@@ -218,10 +349,23 @@ window.__WB_HOST__ = {
   var viewId = ${JSON.stringify(viewArg)};
   var view = (addon.views || []).filter(function (v) { return !viewId || v.id === viewId; })[0];
   if (!view) { document.getElementById("stage").textContent = "没有这个视图：" + viewId + "，可选 " + (addon.views || []).map(function (v) { return v.id; }).join(","); return; }
+  // 形态：?variant=compact 时按宿主 view-outlet 的口径把变体 id 与描述符一起传给视图，
+  // 插件只读 props.variant / props.display，不再自己监听尺寸（见 docs/specs/63 的「解析器」）。
+  var variant = ${JSON.stringify(variant || "")};
+  var display = variant ? {
+    width: ${width || 0} || window.innerWidth, height: ${height || 0} || window.innerHeight,
+    aspect: 0, orientation: "portrait", pointer: ${JSON.stringify(variant === "compact" ? "coarse" : "fine")},
+    hover: ${JSON.stringify(variant !== "compact")}, platform: "web",
+    safe: { top: 0, right: 0, bottom: 0, left: 0 },
+  } : null;
+  if (display) display.aspect = Math.round((display.width / (display.height || 1)) * 100) / 100;
+  if (display) display.orientation = display.width > display.height ? "landscape" : display.width < display.height ? "portrait" : "square";
   var props = {
     React: React, ReactDOM: ReactDOM, h: React.createElement, api: api, lang: ${JSON.stringify(lang)},
     active: true, theme: ${JSON.stringify(theme)},
   };
+  if (variant) props.variant = variant;
+  if (display) props.display = display;
   // 套一层宿主外壳（.wb-root > .wb-immersive > .wb-immersive-main > .wb-inner），
   // 这样截到的是带页面内边距的真实效果，而不是贴边渲染的假象。
   var frame = React.createElement(
@@ -288,7 +432,12 @@ const server = createServer(async (req, res) => {
     return;
   }
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-  res.end(page(url.searchParams.get("theme") === "dark" ? "dark" : "light", url.searchParams.get("lang") === "en" ? "en" : "zh", Number(url.searchParams.get("w")) || 0));
+  const w = Number(url.searchParams.get("w")) || 0;
+  const h = Number(url.searchParams.get("h")) || 0;
+  // ?variant=compact|short|org-compact 直接指定形态；不给就按宿主的兜底判据（窄于 760 或触控）。
+  const asked = String(url.searchParams.get("variant") || "");
+  const variant = asked === "default" ? "" : asked || (w && w < 760 ? "compact" : "");
+  res.end(page(url.searchParams.get("theme") === "dark" ? "dark" : "light", url.searchParams.get("lang") === "en" ? "en" : "zh", w, h, variant));
 });
 
 server.listen(portArg, () => {

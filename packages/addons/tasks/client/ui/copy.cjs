@@ -10,6 +10,11 @@ module.exports = {
       title: "任务", search: "搜索标题 / 描述 / 感受 / 任务 ID", newTask: "新建任务", tree: "任务树", filter: "筛选", selectAll: "全选", detail: "任务详情",
       select: "选择", cancelSelect: "退出选择",
       all: "全部", empty: "这个视图还没有任务", loading: "加载中…",
+      // 窄屏（屏 + 面板栈）专用文案：顶栏、作用域行、底条与选择模式各占一组。
+      records: "记录", dueToday: "今天到期", dueTomorrow: "明天到期", back: "返回", more: "更多", actions: "操作", catalog: "目录", perPage: "每页",
+      reset: "重置", results: "显示 {n} 条结果", emptyDir: "这个目录还没有任务", emptySearch: "没有匹配的任务",
+      daysLeft: "还剩 {n} 天", overdue: "已逾期 {n} 天", selectedCount: "已选 {n} 项",
+      searchCount: "搜索 · {n} 条", viewAll: "查看全部", pageOf: "第 {n} / {total} 页",
       error: "操作失败：", save: "保存", cancel: "取消", create: "创建", close: "关闭", taskId: "任务 ID",
       stepContent: "内容", stepContentHint: "标题、描述与计划", stepTags: "标签", stepTagsHint: "搜索已有标签，或输入新标签回车添加",
       stepTable: "任务表", stepTableHint: "选择任务归到哪张表", stepTimeline: "时间线", stepTimelineHint: "关联现有时间线或新建",
@@ -70,6 +75,11 @@ module.exports = {
       title: "Tasks", search: "Search title / description / feeling / task ID", newTask: "New task", tree: "Task tree", filter: "Filter", selectAll: "Select all", detail: "Task details",
       select: "Select", cancelSelect: "Exit select",
       all: "All", empty: "No tasks in this view", loading: "Loading…",
+      // Narrow (screen + panel stack) copy: top bar, scope row, bottom bar, selection mode.
+      records: "Records", dueToday: "Due today", dueTomorrow: "Due tomorrow", back: "Back", more: "More", actions: "Actions", catalog: "Folders", perPage: "Per page",
+      reset: "Reset", results: "Show {n} results", emptyDir: "No tasks in this folder yet", emptySearch: "No matching tasks",
+      daysLeft: "{n} days left", overdue: "{n} days overdue", selectedCount: "{n} selected",
+      searchCount: "Search · {n}", viewAll: "View all", pageOf: "Page {n} / {total}",
       error: "Failed: ", save: "Save", cancel: "Cancel", create: "Create", close: "Close", taskId: "Task ID",
       stepContent: "Content", stepContentHint: "Title, description, schedule", stepTags: "Tags", stepTagsHint: "Search existing tags, or type a new one and press Enter",
       stepTable: "Table", stepTableHint: "Pick the table this task belongs to", stepTimeline: "Timeline", stepTimelineHint: "Attach to an existing timeline or create one",

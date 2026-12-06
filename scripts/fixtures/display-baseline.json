@@ -1,4 +1,46 @@
 {
+  "tasks/stats": [
+    {
+      "device": "phone-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "compact"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "compact"
+    }
+  ],
   "tasks/tasks": [
     {
       "device": "phone-portrait",
@@ -35,6 +77,90 @@
     {
       "device": "desktop-short",
       "variant": "short"
+    },
+    {
+      "device": "phone-small",
+      "variant": "compact"
+    }
+  ],
+  "tasks/timeline": [
+    {
+      "device": "phone-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "compact"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "compact"
+    }
+  ],
+  "tasks/workspace": [
+    {
+      "device": "phone-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "compact"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
     },
     {
       "device": "phone-small",

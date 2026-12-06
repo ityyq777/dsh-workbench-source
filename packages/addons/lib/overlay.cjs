@@ -14,10 +14,13 @@ var FOCUSABLE = "button:not(:disabled),input:not(:disabled),textarea:not(:disabl
 
 // 窄档把一次性表单铺成整屏 sheet：遮罩变页面背景、对话框占满可用高度。
 // 只有调用方显式传 sheet 时才生效，宽档仍是居中对话框。
+// 选择器写成双类（.wbov-sheet.wbov-sheet）是有意的：插件侧皮肤（如分阶段弹窗的
+// .wbctl-dialog）与本样式同权重且往往排在后面，单类会被它按宽度/最大高度改回去，
+// 于是「铺整屏」只剩九成高度的一小块白框。双类把权重抬到 0,2,0，皮肤就改不动布局。
 var SHEET_STYLES = [
-  ".wbov-mask.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
-  ".wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
-  ".wbov-sheet>*{max-width:100%}",
+  ".wbov-mask.is-sheet.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
+  ".wbov-sheet.wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
+  ".wbov-sheet.wbov-sheet>*{max-width:100%}",
 ].join("\n");
 
 module.exports = function createOverlay(options) {

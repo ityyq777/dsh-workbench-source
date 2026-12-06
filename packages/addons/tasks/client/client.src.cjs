@@ -379,7 +379,10 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
     // 不会在邮件里留一个渲染即报错的孤儿按钮。
     slots: [{ slot: "item.actions", id: "tasks.create-from-mail", order: 100, component: slotTaskFromMessage }],
     views: [
-      { id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: statsView.TasksStatsView, keepAlive: true },
+      {
+        id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: statsView.TasksStatsView, keepAlive: true,
+        display: [{ id: "compact", when: { maxWidth: 759 }, component: statsView.TasksStatsView }],
+      },
       {
         id: "tasks", icon: tabIcon("list"), title: { zh: "记录", en: "Records" }, component: TasksView,
         // 形态声明：命中的变体用同一个窄档壳，靠谓词区分「手机/横屏矮窗/触摸设备」三种成因。
@@ -393,8 +396,16 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
           { id: "compact", when: { maxWidth: 759 }, component: TasksView },
         ],
       },
-      { id: "timeline", icon: tabIcon("timeline"), title: { zh: "时间线", en: "Timeline" }, component: TimelineView },
-      { id: "workspace", icon: tabIcon("folder"), title: { zh: "工作区", en: "Workspaces" }, component: workspaceView.WorkspaceView },
+      // 统计/时间线/工作区：组件内部早就按 DV.isCompact 准备了窄档分支，但此前一条变体都没声明，
+      // 宿主 resolveVariant 永远返回空，那几个分支是死代码。规格 §6 要求先只声明 compact。
+      {
+        id: "timeline", icon: tabIcon("timeline"), title: { zh: "时间线", en: "Timeline" }, component: TimelineView,
+        display: [{ id: "compact", when: { maxWidth: 759 }, component: TimelineView }],
+      },
+      {
+        id: "workspace", icon: tabIcon("folder"), title: { zh: "工作区", en: "Workspaces" }, component: workspaceView.WorkspaceView,
+        display: [{ id: "compact", when: { maxWidth: 759 }, component: workspaceView.WorkspaceView }],
+      },
     ],
   });
 

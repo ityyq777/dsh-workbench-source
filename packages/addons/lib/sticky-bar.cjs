@@ -11,6 +11,9 @@
  *   h(SB.StickyBar, { h: h, children: [primary, secondary] })
  *   内容容器 style: SB.spacerStyle()  // { paddingBottom: "calc(64px + 安全区)" }
  *   并把 SB.styles 追加进插件样式表。
+ *
+ * 放在整屏面板（panel-host 的 kind:"full"）里时要传 `flow: "inline"`：那种盒子自己就是
+ * position:fixed，条子再用 fixed 会以视口为准，桌面内嵌时掉到窗口底部。
  */
 
 var BAR_HEIGHT = 56;
@@ -21,6 +24,9 @@ var STYLES = [
   ".wbbar-grow{flex:1;min-width:0}",
   ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
   ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，
+  // 在桌面内嵌里掉到窗口底部。flow=inline 让条子回到文档流，由所在屏的 flex 列压到底。
+  ".wbbar[data-flow=inline]{position:static;left:auto;right:auto;bottom:auto;z-index:auto;box-shadow:none;flex:none}",
 ].join("\n");
 
 /** 内容区底部留白：条子高度 + 安全区，调用方直接塞进 paddingBottom。 */
@@ -34,6 +40,7 @@ function StickyBar(props) {
   return h("div", {
     className: "wbbar" + (props.className ? " " + props.className : ""),
     "data-tone": props.tone || "default",
+    "data-flow": props.flow || "fixed",
     role: "toolbar",
     "aria-label": props.label,
   }, [

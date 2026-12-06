@@ -23,12 +23,18 @@
 
 var gestures = require("./gestures.cjs");
 
+/** 底部面板向下拖明的关闭阈值：位移 96px，或向下速度 0.5px/ms（取先到者，§7）。 */
+var PANEL_CLOSE_DISTANCE = 96;
+var PANEL_CLOSE_VELOCITY = 0.5;
+
 var STYLES = [
   // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
   // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
   // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
   ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
-  ".wbpanel-base[hidden]{display:none}",
+  // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
+  // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
+  ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
   // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
   // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
   // 这里的默认值只用于没量到盒子时的兜底。
@@ -55,7 +61,13 @@ var STYLES = [
   ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
   ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
-  ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+  // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
+  // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
+  ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
+  // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
+  // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
+  // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
+  ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
   // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
   ".wbpanel-body{transition:transform .16s ease-out}",
   ".wbpanel-body[data-swiping=1]{transition:none}",
@@ -193,25 +205,58 @@ function PanelHost(props) {
   var lastFocus = React.useRef ? React.useRef(null) : { current: null };
   var locked = React.useRef ? React.useRef(false) : { current: false };
   var baseRef = React.useRef ? React.useRef(null) : { current: null };
-  // 面板层覆盖的范围 = 宿主视图盒（基础层的父元素）。display:contents 让基础层的父元素
-  // 正好是插件视图根节点，量它就能得到「该由面板盖住」的那块矩形。
+  // 面板层覆盖的范围 = 宿主视图盒（壳根 .wb-immersive 的矩形）。
   var boxState = React.useState(null);
   var box = boxState[0], setBox = boxState[1];
+  // 挂载时与窗口尺寸变化时都重量一次：整屏面板打开时基础层被隐藏，量它自己只会得到 0×0，
+  // 所以量的是壳根（.wb-immersive），它一直有真实盒子。
   React.useEffect(function () {
-    if (!list.length || !doc || typeof window === "undefined") return undefined;
-    function measure() {
-      // 从基础层往上找第一个「真有盒子」的祖先：本层与基础层都可能 display:contents /
-      // display:none（全屏层打开时基础层是隐藏的），直接量它们只会得到 0×0。
-      var target = baseRef.current;
-      if (target) target = target.parentElement;
-      while (target && typeof target.getBoundingClientRect === "function") {
-        var box = target.getBoundingClientRect();
-        if (box.width >= 1 && box.height >= 1) {
-          setBox({ left: Math.round(box.left), top: Math.round(box.top), width: Math.round(box.width), height: Math.round(box.height) });
-          return;
+    if (!doc || typeof window === "undefined") return undefined;
+    // position:fixed 的坐标原点不是视口，而是最近一个「会建立固定定位包含块」的祖先：
+    // 壳根的 backdrop-filter（毛玻璃）就足以把包含块抢走，于是 left 会再叠加一次壳根偏移，
+    // 面板整体向右下飘、宽度还按视口算。所以量到的矩形要换算成包含块里的本地坐标。
+    function containingBlock(el) {
+      var node = el && el.parentElement;
+      while (node && node !== doc.documentElement) {
+        var cs = window.getComputedStyle(node);
+        var will = cs.willChange || "";
+        if (
+          cs.transform !== "none" ||
+          cs.perspective !== "none" ||
+          cs.filter !== "none" ||
+          (cs.backdropFilter && cs.backdropFilter !== "none") ||
+          will.indexOf("transform") >= 0 ||
+          will.indexOf("filter") >= 0 ||
+          (cs.contain && cs.contain !== "none") ||
+          (cs.containerType && cs.containerType !== "normal")
+        ) {
+          return node;
         }
-        target = target.parentElement;
+        node = node.parentElement;
       }
+      return null;
+    }
+    function measure() {
+      // 面板盖住的是「宿主分给这个视图的那块矩形」= 壳根 .wb-immersive：真机上它就是一整屏，
+      // 桌面内嵌时它是被分到的那块区域——按它铺满，面板不会溢出到别人的地盘上。
+      // 注意 position:fixed 的原点会被壳根的 backdrop-filter（毛玻璃）抢走，固定定位的
+      // 包含块变成壳根自己，所以 left/top 要换算成相对包含块的本地坐标，否则会再叠一次
+      // 壳根偏移，面板整体往右下飘、左边留出一道空档。
+      var base = baseRef.current;
+      if (!base) return;
+      var frame = base.closest ? base.closest(".wb-immersive") : null;
+      var rect = frame ? frame.getBoundingClientRect() : null;
+      if (!rect || rect.width < 1 || rect.height < 1) {
+        rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+      }
+      var block = containingBlock(base);
+      var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
+      setBox({
+        left: Math.round(rect.left - origin.left),
+        top: Math.round(rect.top - origin.top),
+        width: Math.round(rect.width),
+        height: Math.round(rect.height),
+      });
     }
     measure();
     window.addEventListener("resize", measure);
@@ -220,7 +265,7 @@ function PanelHost(props) {
       window.removeEventListener("resize", measure);
       window.removeEventListener("orientationchange", measure);
     };
-  }, [list.length]);
+  }, [doc]);
 
   // Escape 关栈顶：手机外接键盘、桌面缩窄窗口都会用同一个退出语义。
   React.useEffect(function () {
@@ -235,6 +280,50 @@ function PanelHost(props) {
     }
     doc.addEventListener("keydown", onKey, true);
     return function () { doc.removeEventListener("keydown", onKey, true); };
+  }, [list.length, store]);
+
+  // 焦点陷阱：打开面板先把焦点送进栈顶，Tab 只在栈顶内循环。没有这一段，键盘用户
+  // 会一路 Tab 到被遮罩挡住的列表上——看得见却点不到，是比「不能用键盘」更糟的状态（§9）。
+  React.useEffect(function () {
+    if (!list.length || !doc) return undefined;
+    var top = store.top();
+    if (!top) return undefined;
+    function surfaceOf() {
+      return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
+    }
+    function items() {
+      var surface = surfaceOf();
+      if (!surface) return [];
+      var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+      return Array.prototype.slice.call(list2).filter(function (el) { return el.offsetParent !== null; });
+    }
+    var timer = setTimeout(function () {
+      var surface = surfaceOf();
+      if (!surface) return;
+      // 面板自己已经聚过焦（比如目录搜索框）就别抢。
+      if (doc.activeElement && surface.contains(doc.activeElement)) return;
+      var wanted = surface.querySelector("[data-autofocus]");
+      var first = wanted || items()[0];
+      if (first && first.focus) { first.focus(); return; }
+      if (surface.focus) { surface.setAttribute("tabindex", "-1"); surface.focus(); }
+    }, 0);
+    function onTab(event) {
+      if (event.key !== "Tab") return;
+      var surface = surfaceOf();
+      if (!surface) return;
+      var focusables = items();
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (!surface.contains(doc.activeElement)) { event.preventDefault(); first.focus(); return; }
+      if (event.shiftKey && doc.activeElement === first) { event.preventDefault(); last.focus(); return; }
+      if (!event.shiftKey && doc.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    doc.addEventListener("keydown", onTab, true);
+    return function () {
+      clearTimeout(timer);
+      doc.removeEventListener("keydown", onTab, true);
+    };
   }, [list.length, store]);
 
   // 滚动锁：开面板时锁住外层滚动，只让面板内部滚；关干净后恢复原状并归还焦点。
@@ -281,18 +370,31 @@ function PanelHost(props) {
           try { event.currentTarget.setPointerCapture(event.pointerId); } catch (error) { /* 老浏览器不支持，忽略 */ }
         }
         layer.setAttribute("data-resizing", "1");
+        // 往下拖是「关掉」：位移超过 96px，或者往下甩的速度超过 0.5px/ms（§7 的两个判据）。
+        var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
         function move(moveEvent) {
+          var now = Date.now();
+          var dt = now - drag.lastAt;
+          if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
+          drag.dy = moveEvent.clientY - startY;
+          drag.lastY = moveEvent.clientY;
+          drag.lastAt = now;
           // 往上拖变高：可用区间 30%–92%，两端留出遮罩与标题栏的呼吸位。
           var next = startH + (startY - moveEvent.clientY);
           next = Math.max(box.height * 0.3, Math.min(box.height * 0.92, next));
           surface.style.setProperty("--wbpanel-h", Math.round((next / box.height) * 100) + "%");
-          dragHeights.current[panel.id] = Math.round((next / box.height) * 100) + "%";
         }
         function end() {
           layer.removeAttribute("data-resizing");
           window.removeEventListener("pointermove", move);
           window.removeEventListener("pointerup", end);
           window.removeEventListener("pointercancel", end);
+          var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
+          if (closed && panel.dismissible !== false) {
+            store.pop(panel.id);
+            return;
+          }
+          dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || undefined;
         }
         window.addEventListener("pointermove", move);
         window.addEventListener("pointerup", end);
@@ -367,8 +469,10 @@ function PanelHost(props) {
       h("section", Object.assign({
         className: "wbpanel-body",
         key: "body",
-        role: kind === "dialog" ? "dialog" : "region",
-        "aria-modal": "true",
+        // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
+        // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
+        role: dismissible && panel.mask !== false ? "dialog" : "region",
+        "aria-modal": dismissible && panel.mask !== false ? "true" : undefined,
         "aria-label": typeof panel.title === "string" ? panel.title : undefined,
       }, swipeBackProps(panel)), [
         kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
@@ -384,12 +488,23 @@ function PanelHost(props) {
         h("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function"
           ? panel.render({ close: function () { store.pop(panel.id); }, store: store, panel: panel })
           : (panel.children || null)),
+        panel.footer
+          ? h("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function"
+            ? panel.footer({ close: function () { store.pop(panel.id); }, store: store, panel: panel })
+            : panel.footer)
+          : null,
       ]),
     ]);
   }
 
   return h("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-    h("div", { className: "wbpanel-base", key: "base", ref: baseRef, hidden: list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) }, props.children),
+    h("div", {
+      className: "wbpanel-base",
+      key: "base",
+      ref: baseRef,
+      "data-veiled": list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) ? "true" : undefined,
+      "aria-hidden": list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) ? "true" : undefined,
+    }, props.children),
   ].concat(list.map(renderPanel)));
 }
 

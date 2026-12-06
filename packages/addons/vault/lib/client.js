@@ -1598,9 +1598,9 @@ var require_overlay = __commonJS({
     var defaultReact = require("react");
     var FOCUSABLE = "button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]";
     var SHEET_STYLES = [
-      ".wbov-mask.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
-      ".wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
-      ".wbov-sheet>*{max-width:100%}"
+      ".wbov-mask.is-sheet.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
+      ".wbov-sheet.wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
+      ".wbov-sheet.wbov-sheet>*{max-width:100%}"
     ].join("\n");
     module2.exports = function createOverlay(options) {
       var opts = options || {};

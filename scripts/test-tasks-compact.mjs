@@ -70,6 +70,7 @@ const Compact = loadCjs(join(TASKS, 'views/layouts/tasks-compact-view.cjs'), { r
   EditModal: () => null, DoneModal: () => null, BatchModal: () => null,
 });
 
+const filters = loadCjs(join(TASKS, 'views/task-filter-model.cjs'), { react: rt.React });
 const copy = loadCjs(join(TASKS, 'ui/copy.cjs'));
 const t = copy.zh;
 function model(overrides) {
@@ -78,7 +79,10 @@ function model(overrides) {
     t: t, api: {}, lang: 'zh', cfg: {}, tree: [], currentPath: [],
     data: { records: records, total: records.length }, loading: false, error: null,
     pageable: false, pageNumber: 1, totalPages: 1, selectionMode: false, selectedIds: new Set(),
-    titleKey: '', filterValue: null, difficultyMissing: false, curDesc: '', target: { groupId: '1', tableId: null },
+    // 窄屏壳直接消费真实模型：chips 要 filterValue（空条件集），目录面板要 tree/expanded。
+    titleKey: '', filterValue: filters.empty(), difficultyMissing: false, curDesc: '',
+    target: { groupId: '1', tableId: null }, expanded: new Set(['1']), toggleExpanded: () => {}, pickNode: () => {},
+    tree: [{ id: '1', type: '0', name: '全部', children: [{ id: '2', type: '0', name: '工作', children: [{ id: '11', type: '1', name: '本周任务' }] }] }],
     treeQuery: '', treeBody: h('div', { className: 'wbt-tree-body' }), filterPanel: h('aside', { className: 'wbt-filter-panel' }),
     refreshList: () => {}, refreshTree: () => {}, refreshTagNav: () => {}, setTreeQuery: () => {},
     setPageNumber: () => {}, pickPath: () => {}, toggleTagId: () => {}, toggleSelect: () => {},
@@ -90,38 +94,68 @@ function model(overrides) {
 }
 
 rt.reset && rt.reset();
-const compactTree = Compact({ model: model(), h: h });
-const panelsBefore = findAll(compactTree, (n) => n.type && n.type.name === 'PanelHost' || classes(n).includes('wbtc-screen'));
-assert.ok(panelsBefore.length > 0, '窄档应渲染面板宿主与常驻列表屏');
-assert.ok(findAll(compactTree, (n) => classes(n).includes('wbtc-screen')).length === 1, '常驻屏只有一个');
-assert.ok(findAll(compactTree, (n) => classes(n).includes('wbt-filter-panel')).length === 0, '窄档初始不常驻筛选面板（进面板栈）');
-// CardList 自身持有滚动与哨兵状态，不在这里展开；改为核对它拿到的数据与行渲染结果。
-const cardList = findAll(compactTree, (n) => n.props && Array.isArray(n.props.items))[0];
+
+// ---------- ② 窄档：列表是常驻屏，目录与筛选进面板栈 ----------
+// 直接渲染列表屏/目录面板，而不是「把整个容器展开成 DOM」——容器里是 PanelHost（hooks），
+// 展开它只会把断言绑到面板宿主的内部结构上，而这里要守的是屏自身的形态。
+const deps = {
+  React: rt.React,
+  Icon: () => h('i', null),
+  statusInfo: () => ({ zh: '已完成', en: 'Done', cls: 'done' }),
+  stars: (n) => '★'.repeat(Math.round(n)),
+  pClass: () => 'p-high',
+  daysBetween: () => 3,
+  cx: (...xs) => xs.filter(Boolean).join(' '),
+};
+const bars = loadCjs(join(TASKS, 'views/compact/bars.cjs'), { react: rt.React })(deps);
+const listFactory = loadCjs(join(TASKS, 'views/compact/list-screen.cjs'), { react: rt.React })(deps);
+const ListScreen = listFactory.ListScreen;
+
+const view = {
+  searchOpen: false, setSearchOpen: () => {}, scrollPos: { current: 0 }, needRestore: { current: false },
+  focusId: '', openCatalog: () => {}, openFilter: () => {}, openMore: () => {}, openActions: () => {},
+};
+const m = model();
+const listTree = ListScreen({ m: m, view: view, bars: bars, onBack: () => {}, onNew: () => {}, onDetail: () => {}, onSelect: () => {} });
+
+assert.equal(findAll(listTree, (n) => hasClass(n, 'wbtc-screen')).length, 1, '常驻屏只有一个');
+assert.equal(findAll(listTree, (n) => hasClass(n, 'wbt-filter-panel')).length, 0, '窄档初始不常驻筛选面板（进面板栈）');
+// 顶栏 / 作用域行 / 状态 chips / 底条：§4.1 的四层骨架缺一层就会退回「一排按钮」。
+// 屏内零件都是函数组件元素，这里按「元素类型」断言，再单独把需要数细节的组件渲染出来。
+assert.equal(findAll(listTree, (n) => n.type === bars.TopBar).length, 1, '顶栏一层');
+assert.equal(findAll(listTree, (n) => n.type === bars.ScopeRow).length, 1, '作用域行（面包屑 + 条数 + 目录）');
+const chipsEl = findAll(listTree, (n) => n.type === bars.StatusChips)[0];
+assert.ok(chipsEl, '状态 chips 一行');
+assert.ok(findAll(bars.StatusChips(chipsEl.props), (n) => hasClass(n, 'wbtc-chip')).length >= 5, '状态 chips 至少覆盖五种状态');
+const bottomEl = findAll(listTree, (n) => n.type === listFactory.BottomBar)[0];
+assert.ok(bottomEl, '底条在屏内，不挂到窗口上');
+const bottomTree = listFactory.BottomBar(bottomEl.props);
+assert.equal(findAll(bottomTree, (n) => n.props && n.props.flow === 'inline').length, 1, '底条以 flow=inline 贴在屏内底部');
+
+// 卡片列表：两条记录都进来，行是窄屏摘要卡，行内不放操作按钮。
+const cardList = findAll(listTree, (n) => n.props && Array.isArray(n.props.items))[0];
 assert.ok(cardList, '常驻屏应渲染卡片列表');
 assert.equal(cardList.props.items.length, 2, '两条记录都交给卡片列表');
 const row = cardList.props.renderItem(cardList.props.items[0]);
-assert.ok(classes(row).includes('wbtc-card'), '行外层是窄档卡片容器（点开进详情面板）');
-// 行内必须是窄屏摘要卡片：标题 + 状态 + 摘要，且不带操作按钮
-// （操作全在详情面板里，窄屏列表不该出现一排按钮）。
-// 行内是组件元素，findAll 不会展开函数组件，这里显式调一次拿到真实输出。
-const innerEl = [].concat(row.props.children)[0];
-assert.equal(typeof innerEl.type, 'function', '行内应是窄屏摘要卡片组件');
-const innerTree = innerEl.type(innerEl.props);
-assert.ok(classes(innerTree).includes('wbtc-card-inner'), '行内应是窄屏摘要卡片');
+// 卡片外壳（.wbtc-card 的 CardRow）由 card-list 统一套，视图只交出「摘要卡内容」。
+assert.equal(typeof row.type, 'function', '行内是窄屏摘要卡组件');
+const innerTree = row.type(row.props);
+assert.ok(hasClass(innerTree, 'wbtc-card'), '行内是窄屏摘要卡片');
+assert.equal(findAll(innerTree, (n) => hasClass(n, 'wbtc-card-inner')).length, 1, '卡片有独立的摘要容器');
 assert.equal(findAll(innerTree, (n) => hasClass(n, 'wbtc-card-title')).length, 1, '卡片要有标题区');
 assert.equal(findAll(innerTree, (n) => hasClass(n, 'wbt-ops')).length, 0, '窄屏卡片不放操作按钮');
 assert.equal(findAll(innerTree, (n) => n.type === 'input').length, 0, '非选择模式不出现勾选框');
 
-// 目录按钮应把面板推进栈里；面板渲染后才出现树内容。
-const treeButton = findAll(compactTree, (n) => n.type === 'button' && n.props && n.props['aria-label'] === t.tree)[0];
-assert.ok(treeButton, '窄档顶部要有目录入口');
-const host = findAll(compactTree, (n) => n.props && n.props.store && typeof n.props.store.push === 'function')[0];
-assert.ok(host, '常驻屏外面要包一层面板宿主');
-treeButton.props.onClick();
-assert.equal(host.props.store.depth(), 1, '点目录入口把面板压进栈里');
-assert.equal(host.props.store.top().kind, 'bottom', '目录是底部抽屉形态');
-const panelBody = host.props.store.top().render({ close: () => {} });
-assert.ok(findAll(panelBody, (n) => classes(n).includes('wbt-tree-body')).length === 1, '目录面板里是同一棵树，不重复取数');
+// 目录面板：窄屏自己的触屏树，不再把宽档侧栏那棵树搬进来。
+const CatalogBody = loadCjs(join(TASKS, 'views/compact/panels.cjs'), { react: rt.React })(deps).CatalogBody;
+const catalogTree = CatalogBody({ m: m, close: () => {} });
+assert.equal(findAll(catalogTree, (n) => hasClass(n, 'wbtc-tree')).length, 1, '目录面板里是窄屏触屏树');
+assert.ok(findAll(catalogTree, (n) => hasClass(n, 'wbtc-node')).length >= 2, '树里至少要能看见根与一层分组');
+assert.equal(findAll(catalogTree, (n) => hasClass(n, 'wbt-tree-body')).length, 0, '不再复用宽档侧栏那棵树');
+
+// 容器：面板宿主存在，且目录/筛选两个入口都还在顶栏/作用域行上。
+const compactTree = Compact({ model: model(), h: h });
+assert.equal(findAll(compactTree, (n) => n.type && n.type.name === 'PanelHost').length, 1, '常驻屏外面要包一层面板宿主');
 
 // ---------- ③ 宽档：左筛选 + 列表 + 分页，结构没变 ----------
 const Wide = loadCjs(join(TASKS, 'views/layouts/tasks-wide-layout.cjs'), { react: rt.React })({

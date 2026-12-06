@@ -153,9 +153,14 @@ await check("card-list / panel-host 都已接上共享手势（源码形态守�
   assert.match(cards, /PullRefresh/);
   const panel = fs.readFileSync("packages/addons/lib/panel-host.cjs", "utf8");
   assert.match(panel, /swipeBackDecision/);
+  // 窄屏列表的点击/长按归 card-list 的 CardRow 管（500ms + 长按吞掉那次 click），
+  // 视图只负责把 onItemLongPress 接成「进选择模式」。下拉刷新按 62 规格 §11 不做，
+  // 所以这里不再要求窄屏出现 PullRefresh。
+  const list = fs.readFileSync("packages/addons/tasks/client/views/compact/list-screen.cjs", "utf8");
+  assert.match(list, /require\("\.\.\/\.\.\/\.\.\/\.\.\/lib\/card-list\.cjs"\)/);
+  assert.match(list, /onItemLongPress/);
   const compact = fs.readFileSync("packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs", "utf8");
-  assert.match(compact, /onItemLongPress/);
-  assert.match(compact, /PullRefresh/);
+  assert.match(compact, /onSelect:/);
 });
 
 /** 在渲染树里按 id 找节点。 */

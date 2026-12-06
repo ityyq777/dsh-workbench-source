@@ -227,13 +227,16 @@ ok('渲染：全屏面板隐藏基础内容，抽屉面板不隐藏', () => {
   const tree = rt.mount(PS.PanelHost, { h, React: rt.React, store, children: h('div', { id: 'base' }, '列表') });
   const base = findAll(tree, (node) => node.props && node.props.className === 'wbpanel-base');
   assert.equal(base.length, 1);
-  assert.equal(base[0].props.hidden, true);
+  // 基础层用 data-veiled（visibility:hidden）隐藏，而不是 hidden/display:none：
+  // display:none 会把它从布局里撤掉，整个视图根高度塌成 0，整屏面板再按祖先盒定位就只剩一条。
+  assert.equal(base[0].props['data-veiled'], 'true');
+  assert.equal(base[0].props['aria-hidden'], 'true');
   assert.match(textOf(tree), /详情内容/);
 
   const store2 = PS.createStore([{ id: 'p2', kind: 'bottom', title: '筛选', render: () => h('div', null, '筛选内容') }]);
   const tree2 = rt.mount(PS.PanelHost, { h, React: rt.React, store: store2, children: h('div', { id: 'base' }, '列表') });
   const base2 = findAll(tree2, (node) => node.props && node.props.className === 'wbpanel-base');
-  assert.equal(base2[0].props.hidden, false);
+  assert.equal(base2[0].props['data-veiled'], undefined);
   const panel = findAll(tree2, (node) => node.props && node.props['data-panel-id'] === 'p2');
   assert.equal(panel.length, 1);
   assert.equal(panel[0].props['data-kind'], 'bottom');

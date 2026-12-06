@@ -266,6 +266,20 @@ module.exports = function useTasksState(ctx) {
       setExpanded(next);
     }
 
+    /** 一次把一串目录展开（窄屏目录面板打开时，要把当前目录的祖先链摊开）。 */
+    function expandIds(ids) {
+      if (!ids || !ids.length) return;
+      var next = new Set(expanded);
+      var changed = false;
+      ids.forEach(function (id) {
+        var key = String(id);
+        if (next.has(key)) return;
+        next.add(key);
+        changed = true;
+      });
+      if (changed) setExpanded(next);
+    }
+
     function addNode(parentId, type) {
       setNodeModal({ parentId: parentId, type: type, node: null });
     }
@@ -499,6 +513,7 @@ module.exports = function useTasksState(ctx) {
     treeSearchRef: treeSearchRef, refreshRef: refreshRef,
     refreshTree: refreshTree, refreshTagNav: refreshTagNav, refreshPath: refreshPath,
     update: update, pickNode: pickNode, pickPath: pickPath, toggleExpanded: toggleExpanded,
+    expandIds: expandIds,
     addNode: addNode, nodeSaved: nodeSaved, renameNode: renameNode, deleteTask: deleteTask,
     openTimelinePreview: openTimelinePreview, closeTimelinePreview: closeTimelinePreview,
     bumpTimeline: bumpTimeline, deletePreviewTask: deletePreviewTask, batchDelete: batchDelete,
