@@ -844,7 +844,7 @@ var require_client_base_styles = __commonJS({
     module2.exports = function baseStyles(prefix) {
       var p = String(prefix || "wb");
       var s = "." + p;
-      return SECRET_FIELD.concat([
+      return SECRET_FIELD.concat(STATE_STYLES(p), [
         s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
         s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
         s + "-title{font-size:16px;font-weight:650;margin:0}",
@@ -875,6 +875,16 @@ var require_client_base_styles = __commonJS({
       ]);
     };
     module2.exports.secretFieldStyles = SECRET_FIELD;
+    function STATE_STYLES(p) {
+      var s = "." + p;
+      return [
+        s + "-table tbody tr{transition:background .14s ease}",
+        s + "-table tbody tr:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
+        s + "-list-row:hover," + s + "-row-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
+        s + "-list-row:focus-visible," + s + "-row-item:focus-visible," + s + "-item:focus-visible," + s + "-btn:focus-visible," + s + "-icon-btn:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+        s + "-input:focus-visible," + s + "-select:focus-visible," + s + "-textarea:focus-visible," + s + "-field input:focus-visible," + s + "-field select:focus-visible," + s + "-field textarea:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 18%,transparent)}"
+      ];
+    }
   }
 });
 
@@ -1108,9 +1118,9 @@ var require_number_field = __commonJS({
       ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
       ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
       ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
-      ".wbctl-num-input:focus{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
+      ".wbctl-num-input:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
       ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
-      ".wbctl-num-input.is-invalid:focus{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
+      ".wbctl-num-input.is-invalid:focus-visible{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
       ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
       ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
       ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
@@ -1153,11 +1163,11 @@ var require_styles = __commonJS({
         /* 添加区 */
         ".wbdm-textarea{display:block;width:100%;box-sizing:border-box;min-height:62px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px;line-height:1.55;resize:vertical}",
         ".wbdm-textarea::placeholder{color:var(--wb-muted)}",
-        ".wbdm-textarea:focus{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px rgba(37,99,235,.14)}",
+        ".wbdm-textarea:focus-visible{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
         ".wbdm-tones{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:auto}",
         ".wbdm-tone{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid var(--wb-border);border-radius:999px;background:transparent;color:var(--wb-muted);font-size:11px;line-height:1.6;cursor:pointer}",
         ".wbdm-tone:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
-        ".wbdm-tone.on{border-color:var(--wb-accent);color:var(--wb-accent);background:rgba(37,99,235,.08)}",
+        ".wbdm-tone.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
         ".wbdm-dot{width:6px;height:6px;border-radius:50%;background:var(--wb-muted);flex:none}",
         ".wbdm-dot.accent{background:var(--wb-accent)}",
         ".wbdm-dot.success{background:var(--wb-ok)}",
@@ -1176,17 +1186,17 @@ var require_styles = __commonJS({
         ".wbdm-list{display:flex;flex-direction:column}",
         ".wbdm-item{display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid var(--wb-line);min-width:0}",
         ".wbdm-item:first-child{border-top:0}",
-        ".wbdm-item:hover{background:rgba(127,127,127,.06);border-radius:8px}",
+        ".wbdm-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent);border-radius:8px}",
         ".wbdm-order{flex:none;width:18px;text-align:right;font-size:11px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
         ".wbdm-body{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}",
         ".wbdm-item.off .wbdm-body{color:var(--wb-muted);text-decoration:line-through}",
         ".wbdm-tag{display:inline-flex;align-items:center;gap:4px;flex:none;padding:1px 8px;border:1px solid var(--wb-border);border-radius:999px;font-size:11px;color:var(--wb-muted)}",
         ".wbdm-item-edit{flex:1 1 auto;min-width:0;padding:4px 8px;border:1px solid var(--wb-accent);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px}",
-        ".wbdm-item-edit:focus{outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.14)}",
+        ".wbdm-item-edit:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
         ".wbdm-ops{display:flex;align-items:center;gap:2px;flex:none;opacity:.55;transition:opacity .15s}",
         ".wbdm-item:hover .wbdm-ops,.wbdm-ops:focus-within{opacity:1}",
         ".wbdm-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--wb-muted);cursor:pointer}",
-        ".wbdm-icon-btn:hover{background:rgba(127,127,127,.12);color:var(--wb-accent)}",
+        ".wbdm-icon-btn:hover{background:color-mix(in oklab,currentColor 10%,transparent);color:var(--wb-accent)}",
         ".wbdm-icon-btn.danger:hover{color:var(--wb-danger)}",
         ".wbdm-icon-btn:disabled{opacity:.3;cursor:not-allowed}",
         /* 开关外观统一由 lib/switch.cjs 的 wbctl-* 规则提供，见文件末尾追加 */
@@ -1199,7 +1209,7 @@ var require_styles = __commonJS({
         ".wbdm-cardtag.plain{color:var(--wb-muted);border-style:dashed}",
         /* 空态与提示 */
         ".wbdm-empty-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 16px;border:1px dashed var(--wb-border);border-radius:10px;color:var(--wb-muted);font-size:12px;text-align:center}",
-        ".wbdm-empty-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(37,99,235,.1);color:var(--wb-accent)}",
+        ".wbdm-empty-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
         ".wbdm-notice{margin:0}",
         /* 配置页：分组卡 + 行式布局 */
         ".wbdm-crow{display:grid;grid-template-columns:minmax(150px,260px) minmax(0,1fr);align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--wb-line)}",
@@ -1212,7 +1222,7 @@ var require_styles = __commonJS({
         /* 数字项改用共享控件（wbctl-num*）后，这里只给它一个与其它控件一致的窄宽度。 */
         ".wbdm-crow .wbctl-num .wbctl-num-input{width:120px}",
         ".wbdm-select{min-width:140px;max-width:280px}",
-        ".wbdm-input:focus,.wbdm-select:focus{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px rgba(37,99,235,.14)}",
+        ".wbdm-input:focus-visible,.wbdm-select:focus-visible{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
         /* 桌面层状态 */
         ".wbdm-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:2px 0 12px}",
         ".wbdm-status-cell{padding:8px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface)}",
@@ -1228,14 +1238,15 @@ var require_styles = __commonJS({
         /* 颜色胶囊（详情面板复用添加区样式） */
         ".wbdm-tone-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid var(--wb-border);border-radius:999px;background:transparent;color:var(--wb-muted);font-size:11px;line-height:1.6;cursor:pointer}",
         ".wbdm-tone-chip:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
-        ".wbdm-tone-chip.on{border-color:var(--wb-accent);color:var(--wb-accent);background:rgba(37,99,235,.08)}",
+        ".wbdm-tone-chip.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
         /* 清单行：正文可点开详情 */
         "button.wbdm-body{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}",
         "button.wbdm-body:hover{color:var(--wb-accent)}",
+        "button.wbdm-body:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;border-radius:6px}",
         ".wbdm-meta{flex:none;font-size:10px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
         /* 详情面板 */
-        ".wbdm-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,17,21,.42)}",
-        ".wbdm-modal-card{display:flex;flex-direction:column;width:min(620px,100%);max-height:min(86vh,820px);border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 18px 60px rgba(0,0,0,.28);overflow:hidden}",
+        ".wbdm-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in oklab,var(--dsw-alias-bg-base,#000) 52%,transparent)}",
+        ".wbdm-modal-card{display:flex;flex-direction:column;width:min(620px,100%);max-height:min(86vh,820px);border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 18px 60px color-mix(in oklab,currentColor 18%,transparent);overflow:hidden}",
         ".wbdm-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--wb-line)}",
         ".wbdm-modal-t{font-size:15px;font-weight:660}",
         ".wbdm-modal-s{margin-top:2px;font-size:11px;color:var(--wb-muted)}",
@@ -3236,7 +3247,7 @@ function definition() {
   var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.8",
+    version: "0.4.9",
     icon: tab("megaphone"),
     views: [
       {

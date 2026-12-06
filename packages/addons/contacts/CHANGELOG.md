@@ -1,7 +1,11 @@
 # 联系人插件 CHANGELOG
 
-> 包名：`dsh-workbench-contacts`；当前版本：0.1.24（以 `package.json` 为准）。
+> 包名：`dsh-workbench-contacts`；当前版本：0.1.25（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.1.25 — 2026-12-06
+
+- 表格行悬停补上主题色底色（共享基类 `STATE_STYLES`），按钮与输入框补 `:focus-visible` 描边。
 
 ## 0.1.24 — 2026-12-06
 

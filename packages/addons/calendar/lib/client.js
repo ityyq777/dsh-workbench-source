@@ -585,7 +585,7 @@ var require_client_base_styles = __commonJS({
     module2.exports = function baseStyles(prefix) {
       var p = String(prefix || "wb");
       var s = "." + p;
-      return SECRET_FIELD.concat([
+      return SECRET_FIELD.concat(STATE_STYLES(p), [
         s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
         s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
         s + "-title{font-size:16px;font-weight:650;margin:0}",
@@ -616,6 +616,16 @@ var require_client_base_styles = __commonJS({
       ]);
     };
     module2.exports.secretFieldStyles = SECRET_FIELD;
+    function STATE_STYLES(p) {
+      var s = "." + p;
+      return [
+        s + "-table tbody tr{transition:background .14s ease}",
+        s + "-table tbody tr:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
+        s + "-list-row:hover," + s + "-row-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
+        s + "-list-row:focus-visible," + s + "-row-item:focus-visible," + s + "-item:focus-visible," + s + "-btn:focus-visible," + s + "-icon-btn:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+        s + "-input:focus-visible," + s + "-select:focus-visible," + s + "-textarea:focus-visible," + s + "-field input:focus-visible," + s + "-field select:focus-visible," + s + "-field textarea:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 18%,transparent)}"
+      ];
+    }
   }
 });
 
@@ -798,9 +808,9 @@ var require_number_field = __commonJS({
       ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
       ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
       ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
-      ".wbctl-num-input:focus{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
+      ".wbctl-num-input:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
       ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
-      ".wbctl-num-input.is-invalid:focus{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
+      ".wbctl-num-input.is-invalid:focus-visible{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
       ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
       ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
       ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
@@ -824,17 +834,22 @@ var require_styles = __commonJS({
     module2.exports = require_client_base_styles()("wbca").concat([
       ".wbca-page{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
       ".wbca-input{border:1px solid var(--wb-border);border-radius:7px;padding:6px 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:120px}",
+      ".wbca-input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbca-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}",
       ".wbca-list{display:flex;flex-direction:column;gap:2px}",
-      ".wbca-list-row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--wb-border)}",
+      ".wbca-list-row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--wb-border);border-radius:8px;transition:background .14s ease}",
+      // 行悬停用 accent 混色：深色主题下不会出现浅灰块；整行键盘可达时也给出同样的底。
+      ".wbca-list-row:hover,.wbca-list-row:focus-within{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
       ".wbca-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}",
       ".wbca-time{font-variant-numeric:tabular-nums;font-size:12px;color:var(--wb-muted);min-width:44px}",
-      ".wbca-dot{width:9px;height:9px;border-radius:50%;background:#11a89b;flex:none}",
+      ".wbca-dot{width:9px;height:9px;border-radius:50%;background:var(--wb-ok);flex:none}",
       ".wbca-big{font-size:22px;font-weight:700}",
       ".wbca-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}",
       ".wbca-group h3{font-size:12px;color:var(--wb-muted);margin:10px 0 2px}",
       ".wbca-icon-btn{border:0;background:transparent;color:var(--wb-muted);font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}",
-      ".wbca-icon-btn:hover{background:#fef2f2;color:#b91c1c}",
+      // 删除类图标按钮：底色与前景都从 danger token 派生，浅色主题下不再是一块粉红。
+      ".wbca-icon-btn:hover{background:color-mix(in oklab,var(--wb-danger) 12%,transparent);color:var(--wb-danger)}",
+      ".wbca-icon-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbca-ul{margin:6px 0 0;padding-left:18px;font-size:12px;line-height:1.7}"
     ], require_number_field().styles);
   }
@@ -1347,7 +1362,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-calendar",
-    version: "0.1.24",
+    version: "0.1.25",
     icon: GLYPHS["calendar-days"],
     views: [
       { id: "events", icon: tabIcon("calendar"), title: { zh: "\u65E5\u7A0B", en: "Agenda" }, component: withProps(require_events(), "\u65E5\u7A0B") },

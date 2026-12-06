@@ -1260,7 +1260,7 @@ var require_staged_dialog = __commonJS({
       ".wbctl-btn:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
       ".wbctl-btn:disabled{opacity:.55;cursor:default}",
       ".wbctl-btn.wbctl-btn-p{background:var(--wb-accent,#2563eb);border-color:transparent;color:var(--wb-on-accent,#fff)}",
-      ".wbctl-btn.wbctl-btn-p:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 86%,#000)}",
+      ".wbctl-btn.wbctl-btn-p:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 88%,transparent)}",
       // 确认步：键值对清单，各插件共用，避免再各写一套只读摘要。
       ".wbctl-review{display:flex;flex-direction:column;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;overflow:hidden}",
       ".wbctl-review-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:12.5px;background:var(--wb-surface,transparent)}",
@@ -5948,7 +5948,7 @@ var require_client_base_styles = __commonJS({
     module2.exports = function baseStyles(prefix) {
       var p = String(prefix || "wb");
       var s = "." + p;
-      return SECRET_FIELD.concat([
+      return SECRET_FIELD.concat(STATE_STYLES(p), [
         s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
         s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
         s + "-title{font-size:16px;font-weight:650;margin:0}",
@@ -5979,6 +5979,16 @@ var require_client_base_styles = __commonJS({
       ]);
     };
     module2.exports.secretFieldStyles = SECRET_FIELD;
+    function STATE_STYLES(p) {
+      var s = "." + p;
+      return [
+        s + "-table tbody tr{transition:background .14s ease}",
+        s + "-table tbody tr:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
+        s + "-list-row:hover," + s + "-row-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
+        s + "-list-row:focus-visible," + s + "-row-item:focus-visible," + s + "-item:focus-visible," + s + "-btn:focus-visible," + s + "-icon-btn:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+        s + "-input:focus-visible," + s + "-select:focus-visible," + s + "-textarea:focus-visible," + s + "-field input:focus-visible," + s + "-field select:focus-visible," + s + "-field textarea:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 18%,transparent)}"
+      ];
+    }
   }
 });
 
@@ -6149,7 +6159,7 @@ var require_styles = __commonJS({
       ".wbs-step.on{color:var(--wbs-accent);border-color:color-mix(in srgb,var(--wbs-accent) 30%,transparent);background:color-mix(in srgb,var(--wbs-accent) 8%,transparent);font-weight:600}",
       ".wbs-label{font-size:12px;font-weight:600;margin:12px 0 5px;display:block}",
       ".wbs-input,.wbs-textarea,.wbs-select{width:100%;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 55%,transparent);color:inherit;font:inherit;font-size:13px;padding:8px 9px;outline:0}",
-      ".wbs-input:focus,.wbs-textarea:focus{border-color:var(--wbs-accent)}",
+      ".wbs-input:focus,.wbs-textarea:focus-visible{border-color:var(--wbs-accent)}",
       ".wbs-textarea{min-height:70px;resize:vertical;line-height:1.6}",
       // 链接行沿用上方字段网格的 14px 列间距，描述:网址 维持 1:1.5，右端两个控件不再挤压输入框。
       ".wbs-linkrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto auto;gap:10px 14px;align-items:center;margin-bottom:10px}",
@@ -6225,7 +6235,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.18.10",
+    version: "1.18.11",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },

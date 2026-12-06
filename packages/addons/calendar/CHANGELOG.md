@@ -1,7 +1,13 @@
 # 日历插件 CHANGELOG
 
-> 包名：`dsh-workbench-calendar`；当前版本：0.1.24（以 `package.json` 为准）。
+> 包名：`dsh-workbench-calendar`；当前版本：0.1.25（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.1.25 — 2026-12-06
+
+- 图标按钮悬停由浅红 `#fef2f2` / `#b91c1c` 改为 `--wb-danger` 混色与前景色，深色主题下不再出现亮白粉块。
+- 列表行补悬停与 `:focus-within` 底色（accent 7% 混色），输入框补 `:focus-visible` 描边。
+- 事件圆点颜色由写死的青绿改为 `--wb-ok`。
 
 ## 0.1.24 — 2026-12-06
 

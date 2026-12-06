@@ -46,7 +46,7 @@ var PAGE = [
   ".wbsal-btn.ghost{border-color:transparent;background:color-mix(in srgb,var(--wb-muted) 11%,transparent);color:var(--wb-text,inherit)}",
   ".wbsal-btn.ghost:hover:not(:disabled){background:color-mix(in srgb,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
   ".wbsal-input{border:1px solid var(--wb-border);border-radius:8px;padding:7px 9px;font:inherit;font-size:12.5px;background:var(--wb-surface);color:var(--wb-text,inherit);min-width:88px;box-sizing:border-box}",
-  ".wbsal-input:focus{outline:2px solid color-mix(in srgb,var(--wb-accent) 45%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
+  ".wbsal-input:focus-visible{outline:2px solid color-mix(in srgb,var(--wb-accent) 45%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
   ".wbsal-field{display:flex;flex-direction:column;gap:4px;font-size:12px;min-width:0}",
   ".wbsal-label{font-size:11.5px;font-weight:600;color:var(--wb-muted)}",
   ".wbsal-hint{font-size:11px;color:var(--wb-muted)}",

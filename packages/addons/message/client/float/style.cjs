@@ -33,7 +33,7 @@ module.exports = function floatStyles() {
     "cursor:grab;pointer-events:auto;-webkit-app-region:no-drag;overflow:visible;",
     // 触屏拖动时不要被页面滚动抢走指针，文字也不要被选中。
     "touch-action:none;-webkit-user-select:none;user-select:none;",
-    "box-shadow:0 8px 22px rgba(0,0,0,.24),0 1px 3px rgba(0,0,0,.18);",
+    "box-shadow:0 8px 22px color-mix(in oklab,var(--wbm-float-ink) 22%,transparent),0 1px 3px color-mix(in oklab,var(--wbm-float-ink) 16%,transparent);",
     "transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}",
     // 首次定位完成后才允许 left/top 过渡（挂载瞬间不要从左上角滑过来）。
     ".wbm-float-root .wbm-float-btn[data-ready]{transition:left .18s ease,top .18s ease,transform .18s ease,",
@@ -41,8 +41,8 @@ module.exports = function floatStyles() {
     // 拖拽中必须跟手：关掉过渡，hover 的位移也一并取消。
     ".wbm-float-root .wbm-float-btn[data-dragging=1]{cursor:grabbing;transition:none}",
     ".wbm-float-root .wbm-float-btn[data-dragging=1]:hover{transform:none;",
-    "box-shadow:0 8px 22px rgba(0,0,0,.24),0 1px 3px rgba(0,0,0,.18)}",
-    ".wbm-float-root .wbm-float-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.2);",
+    "box-shadow:0 8px 22px color-mix(in oklab,var(--wbm-float-ink) 22%,transparent),0 1px 3px color-mix(in oklab,var(--wbm-float-ink) 16%,transparent)}",
+    ".wbm-float-root .wbm-float-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px color-mix(in oklab,var(--wbm-float-ink) 26%,transparent),0 1px 3px color-mix(in oklab,var(--wbm-float-ink) 18%,transparent);",
     "background:var(--dsw-alias-button-floating-hover,var(--wbm-float-bg))}",
     ".wbm-float-root .wbm-float-btn:active{transform:translateY(0)}",
     ".wbm-float-root .wbm-float-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,var(--wb-accent));outline-offset:2px}",

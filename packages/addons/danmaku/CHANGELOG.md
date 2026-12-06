@@ -1,7 +1,13 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.8（以 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.9（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.9 — 2026-12-06
+
+- 悬停底色与焦点环全部改走主题 token：列表行悬停由灰色 `rgba(127,127,127,.06)` 改为 accent 混色、图标按钮悬停改 `currentColor` 混色、输入框焦点环由蓝色 `rgba(37,99,235,.14)` 改为 accent 20% 混色，`:focus` 统一改 `:focus-visible`。
+- 选中态胶囊与空态图标的 accent 底色、弹层遮罩与阴影一并去掉写死色，深色主题下不再出现灰块与蓝环。
+- 可选中的正文按钮补 `:focus-visible` 描边。
 
 ## 0.4.8 — 2026-12-06
 

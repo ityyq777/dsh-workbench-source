@@ -23,7 +23,7 @@ var SECRET_FIELD = [
 module.exports = function baseStyles(prefix) {
   var p = String(prefix || "wb");
   var s = "." + p;
-  return SECRET_FIELD.concat([
+  return SECRET_FIELD.concat(STATE_STYLES(p), [
     s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
     s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
     s + "-title{font-size:16px;font-weight:650;margin:0}",
@@ -78,3 +78,28 @@ module.exports = function baseStyles(prefix) {
 
 /** 只想要明文框样式的插件（vault / sites 等自带样式表）可以直接取这一段。 */
 module.exports.secretFieldStyles = SECRET_FIELD;
+
+/**
+ * 悬停与焦点态的公共约定（见 docs/AGENTS规范/04-UI规范.md 的「悬停/焦点态」一节）。
+ *
+ * 之前每个插件各写一套：灰底 rgba(127,127,127,.06)、蓝环 rgba(37,99,235,.14)、
+ * 浅红 #fef2f2。浅色主题下看着还行，深色主题下就是灰块、蓝环、亮白斑。
+ * 这里按前缀生成同一套规则，插件只在需要改密度时覆盖：
+ *  - 列表行/表格行 hover：accent 6% 混透明；深色下 accent 会更亮，不会出现灰块。
+ *  - 控件焦点：统一 2px accent 描边 + 1px 偏移；输入框另加 accent 18% 的外扩阴影。
+ */
+function STATE_STYLES(p) {
+  var s = "." + p;
+  return [
+    s + "-table tbody tr{transition:background .14s ease}",
+    s + "-table tbody tr:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
+    s + "-list-row:hover," + s + "-row-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
+    s + "-list-row:focus-visible," + s + "-row-item:focus-visible,"
+      + s + "-item:focus-visible," + s + "-btn:focus-visible,"
+      + s + "-icon-btn:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+    s + "-input:focus-visible," + s + "-select:focus-visible," + s + "-textarea:focus-visible,"
+      + s + "-field input:focus-visible," + s + "-field select:focus-visible,"
+      + s + "-field textarea:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;"
+      + "box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 18%,transparent)}",
+  ];
+}

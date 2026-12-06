@@ -164,7 +164,7 @@ module.exports = [
     ".wbs-step.on{color:var(--wbs-accent);border-color:color-mix(in srgb,var(--wbs-accent) 30%,transparent);background:color-mix(in srgb,var(--wbs-accent) 8%,transparent);font-weight:600}",
     ".wbs-label{font-size:12px;font-weight:600;margin:12px 0 5px;display:block}",
     ".wbs-input,.wbs-textarea,.wbs-select{width:100%;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 55%,transparent);color:inherit;font:inherit;font-size:13px;padding:8px 9px;outline:0}",
-    ".wbs-input:focus,.wbs-textarea:focus{border-color:var(--wbs-accent)}",
+    ".wbs-input:focus,.wbs-textarea:focus-visible{border-color:var(--wbs-accent)}",
     ".wbs-textarea{min-height:70px;resize:vertical;line-height:1.6}",
     // 链接行沿用上方字段网格的 14px 列间距，描述:网址 维持 1:1.5，右端两个控件不再挤压输入框。
     ".wbs-linkrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto auto;gap:10px 14px;align-items:center;margin-bottom:10px}",

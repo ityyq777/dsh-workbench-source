@@ -1,7 +1,11 @@
 # 消息插件 CHANGELOG
 
-> 包名：`dsh-workbench-message`；当前版本：0.5.6（以 `package.json` 为准）。
+> 包名：`dsh-workbench-message`；当前版本：0.5.7（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.5.7 — 2026-12-06
+
+- 消息悬浮球阴影由黑色固定 rgba 改为跟随文字色（`var(--wbm-float-ink)`）的混色，浅色/深色与自定义主题下都自然。
 
 ## 0.5.6 — 2026-12-06
 
