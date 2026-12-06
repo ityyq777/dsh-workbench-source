@@ -13,6 +13,22 @@ module.exports = [
     component: require("./json/index.cjs"),
   },
   {
+    id: "xml",
+    group: "json",
+    titleKey: "unitXml",
+    descKey: "unitXmlDesc",
+    icon: "code",
+    component: require("./xml/index.cjs"),
+  },
+  {
+    id: "convert",
+    group: "json",
+    titleKey: "unitConvert",
+    descKey: "unitConvertDesc",
+    icon: "arrow-right-left",
+    component: require("./convert/index.cjs"),
+  },
+  {
     id: "encoding",
     group: "enc",
     titleKey: "unitEnc",

@@ -1072,6 +1072,29 @@ var init_file_down = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code.mjs
+var code_exports = {};
+__export(code_exports, {
+  __iconData: () => __iconData25,
+  default: () => Code
+});
+var __iconData25, Code;
+var init_code = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code.mjs"() {
+    init_createLucideIcon();
+    __iconData25 = {
+      name: "code",
+      size: 24,
+      node: [
+        ["path", { d: "m16 18 6-6-6-6", key: "eg8j8" }],
+        ["path", { d: "m8 6-6 6 6 6", key: "ppft3o" }]
+      ]
+    };
+    __iconData25.node;
+    Code = createLucideIcon(__iconData25);
+  }
+});
+
 // packages/addons/devtools/client/ui/icons.cjs
 var require_icons2 = __commonJS({
   "packages/addons/devtools/client/ui/icons.cjs"(exports2, module2) {
@@ -1103,7 +1126,8 @@ var require_icons2 = __commonJS({
         wand: (init_wand_sparkles(), __toCommonJS(wand_sparkles_exports)).default,
         "arrow-right-left": (init_arrow_right_left(), __toCommonJS(arrow_right_left_exports)).default,
         file: (init_file_json(), __toCommonJS(file_json_exports)).default,
-        "file-down": (init_file_down(), __toCommonJS(file_down_exports)).default
+        "file-down": (init_file_down(), __toCommonJS(file_down_exports)).default,
+        code: (init_code(), __toCommonJS(code_exports)).default
       },
       { fallback: "braces", classNameAppend: true, tabIcon: true }
     );
@@ -1403,7 +1427,32 @@ var require_i18n = __commonJS({
       jumpTo: "\u5B9A\u4F4D\u5230\u51FA\u9519\u5904",
       importDone: "\u5DF2\u5BFC\u5165 %s",
       pasteFail: "\u65E0\u6CD5\u8BFB\u53D6\u526A\u8D34\u677F\uFF0C\u8BF7\u624B\u52A8\u7C98\u8D34",
-      unescapeDone: "\u5DF2\u53CD\u8F6C\u4E49"
+      unescapeDone: "\u5DF2\u53CD\u8F6C\u4E49",
+      unitXml: "XML \u683C\u5F0F\u5316",
+      unitXmlDesc: "\u7F29\u8FDB\u91CD\u6392\u6216\u538B\u7F29 XML\uFF0C\u62A5\u9519\u5B9A\u4F4D\u5230\u884C\u5217",
+      unitConvert: "\u683C\u5F0F\u4E92\u8F6C",
+      unitConvertDesc: "YAML \u21C4 JSON\u3001XML \u21C4 JSON \u53CC\u5411\u8F6C\u6362",
+      xmlMode: "XML \u5904\u7406\u65B9\u5F0F",
+      xmlFormat: "\u683C\u5F0F\u5316",
+      xmlMinify: "\u538B\u7F29",
+      xmlInput: "XML \u539F\u6587",
+      xmlOutput: "\u5904\u7406\u7ED3\u679C",
+      xmlBad: "XML \u89E3\u6790\u5931\u8D25\uFF1A",
+      xmlEmpty: "\u8F93\u5165\u540E\u8FD9\u91CC\u663E\u793A\u7ED3\u679C",
+      xmlPlaceholder: '<root>\n  <item id="1">text</item>\n</root>',
+      indentSpaces: "\u4E2A\u7A7A\u683C",
+      indentTab: "Tab",
+      errAt: "\u7B2C %s \u884C\uFF0C\u7B2C %s \u5217",
+      convYamlInput: "YAML \u539F\u6587",
+      convJsonInput: "JSON \u539F\u6587",
+      convXmlInput: "XML \u539F\u6587",
+      convOutput: "\u8F6C\u6362\u7ED3\u679C",
+      convBad: "\u8F6C\u6362\u5931\u8D25\uFF1A",
+      convEmpty: "\u8F93\u5165\u540E\u8FD9\u91CC\u663E\u793A\u7ED3\u679C",
+      convSwap: "\u7ED3\u679C\u8F6C\u56DE\u5DE6\u4FA7",
+      convYamlPlaceholder: "name: demo\nlist:\n  - a\n  - b",
+      convJsonPlaceholder: '{\n  "name": "demo"\n}',
+      convXmlPlaceholder: "<root><name>demo</name></root>"
     };
     var EN = {
       addonTitle: "Dev Tools",
@@ -1497,7 +1546,32 @@ var require_i18n = __commonJS({
       jumpTo: "Jump to error",
       importDone: "Imported %s",
       pasteFail: "Clipboard unavailable \u2014 paste manually",
-      unescapeDone: "Unescaped"
+      unescapeDone: "Unescaped",
+      unitXml: "XML formatter",
+      unitXmlDesc: "Re-indent or minify XML, with line and column errors",
+      unitConvert: "Format convert",
+      unitConvertDesc: "YAML \u21C4 JSON and XML \u21C4 JSON, both ways",
+      xmlMode: "XML mode",
+      xmlFormat: "Format",
+      xmlMinify: "Minify",
+      xmlInput: "XML input",
+      xmlOutput: "Result",
+      xmlBad: "XML error: ",
+      xmlEmpty: "The result appears here",
+      xmlPlaceholder: '<root>\n  <item id="1">text</item>\n</root>',
+      indentSpaces: " spaces",
+      indentTab: "Tab",
+      errAt: "line %s, column %s",
+      convYamlInput: "YAML input",
+      convJsonInput: "JSON input",
+      convXmlInput: "XML input",
+      convOutput: "Result",
+      convBad: "Conversion failed: ",
+      convEmpty: "The result appears here",
+      convSwap: "Move result to input",
+      convYamlPlaceholder: "name: demo\nlist:\n  - a\n  - b",
+      convJsonPlaceholder: '{\n  "name": "demo"\n}',
+      convXmlPlaceholder: "<root><name>demo</name></root>"
     };
     function pick(lang) {
       return lang === "en" ? EN : ZH;
@@ -3375,6 +3449,1191 @@ var require_json = __commonJS({
   }
 });
 
+// packages/addons/devtools/client/units/xml/xml.cjs
+var require_xml = __commonJS({
+  "packages/addons/devtools/client/units/xml/xml.cjs"(exports2, module2) {
+    "use strict";
+    var NAME_RE = /^[A-Za-z_:][-A-Za-z0-9_:.]*/;
+    var NAME_FULL_RE = /^[A-Za-z_:][-A-Za-z0-9_:.]*$/;
+    var NAMED_ENTITIES = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" };
+    function lineColumn(text, offset) {
+      var before = text.slice(0, offset);
+      var last = before.lastIndexOf("\n");
+      return { line: before.split("\n").length, column: offset - last };
+    }
+    function XmlError(message, offset) {
+      this.name = "XmlError";
+      this.message = message;
+      this.offset = offset;
+    }
+    XmlError.prototype = Object.create(Error.prototype);
+    function decodeEntities(raw) {
+      if (raw.indexOf("&") < 0) return raw;
+      return raw.replace(/&(#x?[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);/g, function(whole, body) {
+        if (NAMED_ENTITIES[body]) return NAMED_ENTITIES[body];
+        if (body[0] === "#") {
+          var code = body[1] === "x" || body[1] === "X" ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+          if (isFinite(code) && code >= 0 && code <= 1114111) return String.fromCodePoint(code);
+        }
+        return whole;
+      });
+    }
+    function escapeText(value) {
+      return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escapeAttr(value) {
+      return escapeText(value).replace(/"/g, "&quot;");
+    }
+    function parse(text) {
+      var src = String(text == null ? "" : text).replace(/^\uFEFF/, "");
+      var len = src.length;
+      var i = 0;
+      function place(offset) {
+        return lineColumn(src, offset);
+      }
+      function fail(message, offset) {
+        throw new XmlError(message, offset);
+      }
+      function skipSpace() {
+        while (i < len && (src[i] === " " || src[i] === "\n" || src[i] === "	" || src[i] === "\r")) i += 1;
+      }
+      function readText() {
+        var start = i;
+        while (i < len && src[i] !== "<") i += 1;
+        return { type: "text", value: decodeEntities(src.slice(start, i)), start, end: i };
+      }
+      function readComment() {
+        var start = i;
+        var end = src.indexOf("-->", i + 4);
+        if (end < 0) fail("\u6CE8\u91CA\u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 -->\uFF09", start);
+        var node = { type: "comment", value: src.slice(i + 4, end), start, end: end + 3 };
+        i = end + 3;
+        return node;
+      }
+      function readCdata() {
+        var start = i;
+        var end = src.indexOf("]]>", i + 9);
+        if (end < 0) fail("CDATA \u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 ]]>\uFF09", start);
+        var node = { type: "cdata", value: src.slice(i + 9, end), start, end: end + 3 };
+        i = end + 3;
+        return node;
+      }
+      function readProcessing() {
+        var start = i;
+        var end = src.indexOf("?>", i + 2);
+        if (end < 0) fail("\u5904\u7406\u6307\u4EE4\u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 ?>\uFF09", start);
+        var body = src.slice(i + 2, end);
+        var node = { type: "pi", value: body, start, end: end + 2 };
+        i = end + 2;
+        return node;
+      }
+      function readDoctype() {
+        var start = i;
+        var depth = 0;
+        while (i < len) {
+          if (src[i] === "[") depth += 1;
+          else if (src[i] === "]") depth -= 1;
+          else if (src[i] === ">" && depth <= 0) {
+            i += 1;
+            return { type: "doctype", value: src.slice(start + 9, i - 1).trim(), start, end: i };
+          }
+          i += 1;
+        }
+        fail("DOCTYPE \u6CA1\u6709\u95ED\u5408", start);
+      }
+      function readName() {
+        var match = NAME_RE.exec(src.slice(i));
+        if (!match) fail("\u8FD9\u91CC\u9700\u8981\u6807\u7B7E\u540D", i);
+        i += match[0].length;
+        return match[0];
+      }
+      function readAttrValue() {
+        var quote = src[i];
+        if (quote !== '"' && quote !== "'") fail("\u5C5E\u6027\u503C\u5FC5\u987B\u7528\u5F15\u53F7\u5305\u8D77\u6765", i);
+        var start = i + 1;
+        var end = src.indexOf(quote, start);
+        if (end < 0) fail("\u5C5E\u6027\u503C\u6CA1\u6709\u95ED\u5408", i);
+        var raw = src.slice(start, end);
+        i = end + 1;
+        return decodeEntities(raw);
+      }
+      function readElement() {
+        var start = i;
+        i += 1;
+        var name = readName();
+        var attrs = [];
+        var seen = {};
+        while (i < len) {
+          skipSpace();
+          if (src[i] === "/" && src[i + 1] === ">") {
+            i += 2;
+            return { type: "element", name, attrs, children: [], selfClosed: true, start, end: i };
+          }
+          if (src[i] === ">") {
+            i += 1;
+            break;
+          }
+          var attrName = readName();
+          if (Object.prototype.hasOwnProperty.call(seen, attrName)) fail("\u5C5E\u6027\u91CD\u590D\uFF1A" + attrName, i);
+          seen[attrName] = true;
+          skipSpace();
+          if (src[i] !== "=") fail("\u5C5E\u6027 " + attrName + " \u7F3A\u5C11 =", i);
+          i += 1;
+          skipSpace();
+          attrs.push({ name: attrName, value: readAttrValue() });
+        }
+        var children = [];
+        while (i < len) {
+          if (src[i] !== "<") {
+            children.push(readText());
+            continue;
+          }
+          if (src.startsWith("</", i)) {
+            var closeStart = i;
+            i += 2;
+            var closeName = readName();
+            skipSpace();
+            if (src[i] !== ">") fail("\u7ED3\u675F\u6807\u7B7E\u6CA1\u6709\u95ED\u5408", i);
+            i += 1;
+            if (closeName !== name) fail("\u7ED3\u675F\u6807\u7B7E </" + closeName + "> \u4E0E\u5F00\u59CB\u6807\u7B7E <" + name + "> \u4E0D\u5339\u914D", closeStart);
+            return { type: "element", name, attrs, children, selfClosed: false, start, end: i };
+          }
+          if (src.startsWith("<!--", i)) {
+            children.push(readComment());
+            continue;
+          }
+          if (src.startsWith("<![CDATA[", i)) {
+            children.push(readCdata());
+            continue;
+          }
+          if (src.startsWith("<?", i)) {
+            children.push(readProcessing());
+            continue;
+          }
+          if (src.startsWith("<!", i)) {
+            children.push(readDoctype());
+            continue;
+          }
+          children.push(readElement());
+        }
+        fail("\u5143\u7D20 <" + name + "> \u6CA1\u6709\u95ED\u5408", start);
+      }
+      var doc = { prolog: "", nodes: [] };
+      try {
+        if (src.startsWith("<?xml", 0)) doc.prolog = readProcessing().value;
+        while (i < len) {
+          if (src[i] !== "<") {
+            var text = readText();
+            if (text.value.trim()) fail("\u6839\u5143\u7D20\u4E4B\u5916\u4E0D\u80FD\u6709\u6587\u672C", text.start);
+            continue;
+          }
+          if (src.startsWith("<!--", i)) {
+            doc.nodes.push(readComment());
+            continue;
+          }
+          if (src.startsWith("<?", i)) {
+            doc.nodes.push(readProcessing());
+            continue;
+          }
+          if (src.startsWith("<!DOCTYPE", i)) {
+            doc.nodes.push(readDoctype());
+            continue;
+          }
+          if (src.startsWith("</", i)) fail("\u591A\u4F59\u7684\u7ED3\u675F\u6807\u7B7E", i);
+          doc.nodes.push(readElement());
+        }
+        var roots = doc.nodes.filter(function(node) {
+          return node.type === "element";
+        });
+        if (!roots.length) fail("\u6CA1\u6709\u627E\u5230\u6839\u5143\u7D20", 0);
+        return { ok: true, doc, root: roots[0] };
+      } catch (error) {
+        if (!(error instanceof XmlError)) throw error;
+        var at = typeof error.offset === "number" ? error.offset : 0;
+        var pos = place(at);
+        return { ok: false, error: { message: error.message, offset: at, line: pos.line, column: pos.column } };
+      }
+    }
+    function isTextOnly(node) {
+      if (!node.children.length) return false;
+      return node.children.every(function(child) {
+        return child.type === "text";
+      });
+    }
+    function textOf(node) {
+      return node.children.map(function(child) {
+        return child.type === "text" ? child.value : "";
+      }).join("");
+    }
+    function openTag(node, indentText) {
+      var tag = "<" + node.name;
+      node.attrs.forEach(function(attr) {
+        tag += " " + attr.name + '="' + escapeAttr(attr.value) + '"';
+      });
+      return tag;
+    }
+    function render(nodes, indentUnit, level, minify, out) {
+      nodes.forEach(function(node) {
+        if (node.type === "comment") {
+          if (!minify) out.push(indentUnit.repeat(level) + "<!--" + node.value + "-->");
+          else out.push("<!--" + node.value + "-->");
+          return;
+        }
+        if (node.type === "cdata") {
+          if (!minify) out.push(indentUnit.repeat(level) + "<![CDATA[" + node.value + "]]>");
+          else out.push("<![CDATA[" + node.value + "]]>");
+          return;
+        }
+        if (node.type === "pi") {
+          if (!minify) out.push(indentUnit.repeat(level) + "<?" + node.value + "?>");
+          else out.push("<?" + node.value + "?>");
+          return;
+        }
+        if (node.type === "doctype") {
+          if (!minify) out.push(indentUnit.repeat(level) + "<!DOCTYPE " + node.value + ">");
+          else out.push("<!DOCTYPE " + node.value + ">");
+          return;
+        }
+        if (node.type === "text") {
+          var text = node.value;
+          if (minify) {
+            if (text.trim()) out.push(text);
+          } else if (text.trim()) out.push(indentUnit.repeat(level) + text.trim());
+          return;
+        }
+        var open = openTag(node);
+        if (node.selfClosed || !node.children.length) {
+          out.push((minify ? "" : indentUnit.repeat(level)) + open + (node.selfClosed ? "/>" : "></" + node.name + ">"));
+          return;
+        }
+        if (isTextOnly(node)) {
+          out.push((minify ? "" : indentUnit.repeat(level)) + open + ">" + escapeText(textOf(node)) + "</" + node.name + ">");
+          return;
+        }
+        out.push((minify ? "" : indentUnit.repeat(level)) + open + ">");
+        if (!minify) {
+          render(node.children, indentUnit, level + 1, minify, out);
+          out.push(indentUnit.repeat(level) + "</" + node.name + ">");
+        } else {
+          render(node.children, indentUnit, level + 1, minify, out);
+          out.push("</" + node.name + ">");
+        }
+      });
+    }
+    function format(text, options) {
+      var parsed = parse(text);
+      if (!parsed.ok) return parsed;
+      var opts = options || {};
+      var indentUnit = opts.indent === "	" ? "	" : " ".repeat(Math.max(1, Math.min(8, Number(opts.indent) || 2)));
+      var minify = Boolean(opts.minify);
+      var out = [];
+      if (parsed.doc.prolog) out.push("<?" + parsed.doc.prolog + "?>");
+      parsed.doc.nodes.forEach(function(node) {
+        if (node.type === "element") render([node], indentUnit, 0, minify, out);
+        else if (node.type === "comment" || node.type === "doctype") render([node], indentUnit, 0, minify, out);
+      });
+      return { ok: true, text: out.join(minify ? "" : "\n") };
+    }
+    function elementToValue(node) {
+      var attrs = node.attrs || [];
+      var children = (node.children || []).filter(function(child) {
+        return child.type === "element" || child.type === "text" && child.value.trim();
+      });
+      if (!attrs.length && !children.length) return null;
+      if (!attrs.length && children.length === 1 && children[0].type === "text") return children[0].value.trim();
+      var obj = {};
+      attrs.forEach(function(attr) {
+        if (Object.prototype.hasOwnProperty.call(obj, "@" + attr.name)) return;
+        obj["@" + attr.name] = attr.value;
+      });
+      var text = node.children.filter(function(child) {
+        return child.type === "text";
+      }).map(function(child) {
+        return child.value;
+      }).join("").trim();
+      if (text && !children.some(function(child) {
+        return child.type === "element";
+      })) obj["#text"] = text;
+      children.forEach(function(child) {
+        if (child.type !== "element") return;
+        var value = elementToValue(child);
+        if (Object.prototype.hasOwnProperty.call(obj, child.name)) {
+          if (!Array.isArray(obj[child.name])) obj[child.name] = [obj[child.name]];
+          obj[child.name].push(value);
+        } else {
+          obj[child.name] = value;
+        }
+      });
+      if (text && children.some(function(child) {
+        return child.type === "element";
+      })) obj["#text"] = text;
+      return obj;
+    }
+    function xmlToJson(text, options) {
+      var parsed = parse(text);
+      if (!parsed.ok) return parsed;
+      var roots = parsed.doc.nodes.filter(function(node) {
+        return node.type === "element";
+      });
+      if (roots.length !== 1) {
+        return { ok: false, error: { message: "\u9700\u8981\u4E14\u53EA\u80FD\u6709\u4E00\u4E2A\u6839\u5143\u7D20\uFF0C\u5F53\u524D\u6709 " + roots.length + " \u4E2A", offset: 0, line: 1, column: 1 } };
+      }
+      var value = {};
+      value[roots[0].name] = elementToValue(roots[0]);
+      var indent = Math.max(1, Math.min(8, Number(options && options.indent) || 2));
+      return { ok: true, value: JSON.stringify(value, null, indent) };
+    }
+    function scalarText(value) {
+      if (value === null || value === void 0) return "";
+      if (typeof value === "object") return "";
+      return String(value);
+    }
+    function buildElement(name, value, indentUnit, level, out) {
+      var pad = indentUnit.repeat(level);
+      if (Array.isArray(value)) {
+        value.forEach(function(item) {
+          buildElement(name, item, indentUnit, level, out);
+        });
+        return;
+      }
+      if (value === null || value === void 0) {
+        out.push(pad + "<" + name + "/>");
+        return;
+      }
+      if (typeof value !== "object") {
+        out.push(pad + "<" + name + ">" + escapeText(scalarText(value)) + "</" + name + ">");
+        return;
+      }
+      var attrs = "";
+      var inner = [];
+      Object.keys(value).forEach(function(key) {
+        if (key === "#text") {
+          inner.push({ text: scalarText(value[key]) });
+        } else if (key[0] === "@") {
+          attrs += " " + key.slice(1) + '="' + escapeAttr(scalarText(value[key])) + '"';
+        } else if (!NAME_FULL_RE.test(key)) {
+          throw new Error("\u5B50\u6807\u7B7E\u540D\u4E0D\u5408\u6CD5\uFF1A" + key);
+        } else {
+          inner.push({ name: key, value: value[key] });
+        }
+      });
+      if (!inner.length) {
+        out.push(pad + "<" + name + attrs + "/>");
+        return;
+      }
+      var onlyText = inner.length === 1 && inner[0].text !== void 0;
+      if (onlyText) {
+        out.push(pad + "<" + name + attrs + ">" + escapeText(inner[0].text) + "</" + name + ">");
+        return;
+      }
+      out.push(pad + "<" + name + attrs + ">");
+      inner.forEach(function(item) {
+        if (item.text !== void 0) {
+          if (item.text) out.push(pad + indentUnit + escapeText(item.text));
+        } else {
+          buildElement(item.name, item.value, indentUnit, level + 1, out);
+        }
+      });
+      out.push(pad + "</" + name + ">");
+    }
+    function jsonToXml(value, options) {
+      var indentUnit = (options && options.indent) === "	" ? "	" : " ".repeat(Math.max(1, Math.min(8, Number(options && options.indent) || 2)));
+      var keys = value && typeof value === "object" && !Array.isArray(value) ? Object.keys(value) : [];
+      if (keys.length !== 1 || keys[0][0] === "@" || keys[0] === "#text") {
+        return { ok: false, error: { message: 'JSON \u9876\u5C42\u9700\u8981\u4E00\u4E2A\u6839\u5143\u7D20\u540D\uFF0C\u4F8B\u5982 {"root": {...}}', offset: 0, line: 1, column: 1 } };
+      }
+      try {
+        var out = [];
+        buildElement(keys[0], value[keys[0]], indentUnit, 0, out);
+        return { ok: true, value: out.join("\n") };
+      } catch (error) {
+        return { ok: false, error: { message: error.message, offset: 0, line: 1, column: 1 } };
+      }
+    }
+    module2.exports = {
+      parse,
+      format,
+      xmlToJson,
+      jsonToXml,
+      elementToValue,
+      decodeEntities,
+      escapeText,
+      escapeAttr,
+      lineColumn
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/xml/index.cjs
+var require_xml2 = __commonJS({
+  "packages/addons/devtools/client/units/xml/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var xml = require_xml();
+    var C = require_common();
+    var i18n = require_i18n();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var INDENTS = ["2", "4", "tab"];
+    module2.exports = function XmlUnit(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var T = i18n.pick(lang);
+      var Icon2 = ui2.Icon;
+      var [text, setText] = React2.useState("");
+      var [mode, setMode] = React2.useState("format");
+      var [indent, setIndent] = React2.useState("2");
+      var [copied, setCopied] = React2.useState("");
+      var result = React2.useMemo(
+        function() {
+          if (!text.trim()) return { ok: true, text: "" };
+          return xml.format(text, {
+            indent: indent === "tab" ? "	" : Number(indent),
+            minify: mode === "minify"
+          });
+        },
+        [text, mode, indent]
+      );
+      var output = result.ok ? result.text : "";
+      var errorText = result.ok ? "" : result.error.message + (result.error.line ? "\uFF08" + T.errAt.replace("%s", result.error.line).replace("%s", result.error.column) + "\uFF09" : "");
+      function copyResult() {
+        if (!output) return;
+        copyText(output).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      return h(
+        "div",
+        { className: "wbdt-xml" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "div",
+            { className: "wbdt-seg-group", role: "group", "aria-label": T.xmlMode },
+            [
+              { id: "format", label: T.xmlFormat },
+              { id: "minify", label: T.xmlMinify }
+            ].map(function(item) {
+              return h(
+                "button",
+                {
+                  key: item.id,
+                  type: "button",
+                  className: "wbdt-seg" + (mode === item.id ? " is-on" : ""),
+                  "aria-pressed": mode === item.id,
+                  onClick: function() {
+                    setMode(item.id);
+                  }
+                },
+                item.label
+              );
+            })
+          ),
+          h(
+            "label",
+            { className: "wbdt-inline-field", title: T.indent },
+            h("span", null, T.indent),
+            h(
+              "select",
+              {
+                className: "wbdt-select",
+                value: indent,
+                "aria-label": T.indent,
+                onChange: function(event) {
+                  setIndent(event.target.value);
+                }
+              },
+              INDENTS.map(function(value) {
+                return h(
+                  "option",
+                  { key: value, value },
+                  value === "tab" ? T.indentTab : value + T.indentSpaces
+                );
+              })
+            )
+          ),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              onClick: function() {
+                setText("");
+              },
+              disabled: !text,
+              title: T.clear
+            },
+            h(Icon2, { name: "eraser", size: 13 }),
+            T.clear
+          ),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
+        ),
+        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.xmlBad + errorText }),
+        h(
+          "div",
+          { className: "wbdt-enc-grid" },
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, T.xmlInput)),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: text,
+              placeholder: T.xmlPlaceholder,
+              spellCheck: false,
+              "aria-label": T.xmlInput,
+              onChange: function(event) {
+                setText(event.target.value);
+              }
+            })
+          ),
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h(
+              "header",
+              { className: "wbdt-enc-head" },
+              h("span", null, T.xmlOutput),
+              h(
+                C.Btn,
+                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
+                h(Icon2, { name: "copy", size: 13 }),
+                T.copy
+              )
+            ),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: output,
+              readOnly: true,
+              placeholder: T.xmlEmpty,
+              spellCheck: false,
+              "aria-label": T.xmlOutput
+            })
+          )
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/convert/yaml.cjs
+var require_yaml = __commonJS({
+  "packages/addons/devtools/client/units/convert/yaml.cjs"(exports2, module2) {
+    "use strict";
+    var NULL_WORDS = ["null", "Null", "NULL", "~"];
+    var TRUE_WORDS = ["true", "True", "TRUE"];
+    var FALSE_WORDS = ["false", "False", "FALSE"];
+    var NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+    var UNSAFE_KEY_RE = /^[\d\-?:,[\]{}#&*!|>'"%@`\s]/;
+    var PLAIN_SAFE_RE = /^[A-Za-z_][\w\-./ ]*$/;
+    function YamlError(message, lineNo, column) {
+      this.name = "YamlError";
+      this.message = message;
+      this.line = lineNo;
+      this.column = column || 1;
+    }
+    YamlError.prototype = Object.create(Error.prototype);
+    function fail(message, lineNo, column) {
+      throw new YamlError(message, lineNo, column);
+    }
+    function stripComment(text) {
+      var quote = null;
+      for (var i = 0; i < text.length; i += 1) {
+        var ch = text[i];
+        if (quote) {
+          if (quote === '"' && ch === "\\") i += 1;
+          else if (ch === quote) quote = null;
+          continue;
+        }
+        if (ch === '"' || ch === "'") {
+          quote = ch;
+          continue;
+        }
+        if (ch === "#" && (i === 0 || text[i - 1] === " " || text[i - 1] === "	")) {
+          return text.slice(0, i).replace(/\s+$/, "");
+        }
+      }
+      return text.replace(/\s+$/, "");
+    }
+    function findColon(text) {
+      var quote = null;
+      var depth = 0;
+      for (var i = 0; i < text.length; i += 1) {
+        var ch = text[i];
+        if (quote) {
+          if (quote === '"' && ch === "\\") i += 1;
+          else if (ch === quote) quote = null;
+          continue;
+        }
+        if (ch === '"' || ch === "'") quote = ch;
+        else if (ch === "[" || ch === "{") depth += 1;
+        else if (ch === "]" || ch === "}") depth -= 1;
+        else if (ch === ":" && depth === 0 && (i === text.length - 1 || text[i + 1] === " ")) return i;
+      }
+      return -1;
+    }
+    function unquoteDouble(raw) {
+      var inner = raw.slice(1, -1);
+      if (inner.indexOf("\\") < 0) return inner;
+      try {
+        return JSON.parse('"' + inner + '"');
+      } catch (error) {
+        return inner.replace(/\\(["\\/])/g, "$1").replace(/\\n/g, "\n").replace(/\\t/g, "	");
+      }
+    }
+    function unquoteSingle(raw) {
+      return raw.slice(1, -1).replace(/''/g, "'");
+    }
+    function parseScalar(raw) {
+      var text = raw.trim();
+      if (text === "") return null;
+      if (text[0] === '"' && text[text.length - 1] === '"' && text.length >= 2) return unquoteDouble(text);
+      if (text[0] === "'" && text[text.length - 1] === "'" && text.length >= 2) return unquoteSingle(text);
+      if (NULL_WORDS.indexOf(text) >= 0) return null;
+      if (TRUE_WORDS.indexOf(text) >= 0) return true;
+      if (FALSE_WORDS.indexOf(text) >= 0) return false;
+      if (NUMBER_RE.test(text)) return Number(text);
+      if (text[0] === "&" || text[0] === "*") fail("\u4E0D\u652F\u6301\u951A\u70B9\u4E0E\u522B\u540D\uFF08" + text[0] + "\uFF09", 0, 1);
+      if (text[0] === "!") fail("\u4E0D\u652F\u6301\u81EA\u5B9A\u4E49\u6807\u7B7E\uFF08!\uFF09", 0, 1);
+      return text;
+    }
+    function parseFlow(text, lineNo) {
+      var pos = 0;
+      function skip() {
+        while (pos < text.length && (text[pos] === " " || text[pos] === "	")) pos += 1;
+      }
+      function readValue() {
+        skip();
+        var ch = text[pos];
+        if (ch === "[" || ch === "{") return readCollection();
+        if (ch === '"' || ch === "'") {
+          var quote = ch;
+          var start = pos;
+          pos += 1;
+          while (pos < text.length) {
+            if (text[pos] === "\\" && quote === '"') pos += 2;
+            else if (text[pos] === quote) {
+              if (quote === "'" && text[pos + 1] === "'") pos += 2;
+              else break;
+            } else pos += 1;
+          }
+          if (pos >= text.length) fail("\u5F15\u53F7\u6CA1\u6709\u95ED\u5408", lineNo, start + 1);
+          pos += 1;
+          return parseScalar(text.slice(start, pos));
+        }
+        var from = pos;
+        while (pos < text.length && text[pos] !== "," && text[pos] !== "]" && text[pos] !== "}") pos += 1;
+        return parseScalar(text.slice(from, pos));
+      }
+      function readCollection() {
+        var isSeq = text[pos] === "[";
+        var close = isSeq ? "]" : "}";
+        pos += 1;
+        var result = isSeq ? [] : {};
+        skip();
+        if (text[pos] === close) {
+          pos += 1;
+          return result;
+        }
+        while (pos < text.length) {
+          skip();
+          if (isSeq) {
+            result.push(readValue());
+          } else {
+            var keyStart = pos;
+            if (text[pos] === '"' || text[pos] === "'") {
+              readValue();
+              var keyRaw = text.slice(keyStart, pos);
+              var key = String(parseScalar(keyRaw));
+              skip();
+              if (text[pos] === ":") pos += 1;
+              result[key] = readValue();
+            } else {
+              while (pos < text.length && text[pos] !== ":" && text[pos] !== "}" && text[pos] !== ",") pos += 1;
+              var plainKey = String(parseScalar(text.slice(keyStart, pos)));
+              if (text[pos] === ":") pos += 1;
+              result[plainKey] = readValue();
+            }
+          }
+          skip();
+          if (text[pos] === ",") {
+            pos += 1;
+            continue;
+          }
+          if (text[pos] === close) {
+            pos += 1;
+            return result;
+          }
+          fail("\u6D41\u5F0F\u5199\u6CD5\u7F3A\u5C11 , \u6216 " + close, lineNo, pos + 1);
+        }
+        fail("\u6D41\u5F0F\u5199\u6CD5\u6CA1\u6709\u95ED\u5408", lineNo, pos + 1);
+      }
+      var value = readValue();
+      skip();
+      if (pos < text.length) fail("\u6D41\u5F0F\u5199\u6CD5\u540E\u9762\u8FD8\u6709\u591A\u4F59\u5185\u5BB9", lineNo, pos + 1);
+      return value;
+    }
+    function parse(text) {
+      var source = String(text == null ? "" : text).replace(/\r\n?/g, "\n").replace(/^\uFEFF/, "");
+      var lines = [];
+      source.split("\n").forEach(function(raw, index) {
+        var no = index + 1;
+        var stripped = stripComment(raw);
+        if (!stripped.trim()) {
+          lines.push({ no, blank: true, indent: 0, text: "" });
+          return;
+        }
+        var body = stripped.replace(/^\t+/, function(tabs) {
+          return " ".repeat(tabs.length);
+        });
+        var indent = body.match(/^ */)[0].length;
+        lines.push({ no, indent, text: body.slice(indent) });
+      });
+      while (lines.length && (lines[0].blank || lines[0].text === "---")) lines.shift();
+      var end = lines.findIndex(function(line) {
+        return line.text === "...";
+      });
+      if (end >= 0) lines = lines.slice(0, end);
+      while (lines.length && lines[lines.length - 1].blank) lines.pop();
+      if (!lines.length) return { ok: true, value: null };
+      function blockScalar(startIndex, header, parentIndent, lineNo) {
+        var chomp = header.indexOf("-") >= 0 ? "strip" : header.indexOf("+") >= 0 ? "keep" : "";
+        var folded = header[0] === ">";
+        var collected = [];
+        var j = startIndex;
+        while (j < lines.length && (lines[j].blank || lines[j].indent > parentIndent)) {
+          collected.push(lines[j]);
+          j += 1;
+        }
+        var indents = collected.filter(function(line) {
+          return !line.blank;
+        }).map(function(line) {
+          return line.indent;
+        });
+        var base = indents.length ? Math.min.apply(null, indents) : parentIndent + 2;
+        var body = collected.map(function(line) {
+          return line.blank ? "" : line.text.slice(Math.max(0, line.indent - base));
+        });
+        var value;
+        if (folded) {
+          var paragraphs = [];
+          var current = [];
+          body.forEach(function(lineText) {
+            if (lineText === "") {
+              if (current.length) {
+                paragraphs.push(current.join(" "));
+                current = [];
+              }
+            } else {
+              current.push(lineText);
+            }
+          });
+          if (current.length) paragraphs.push(current.join(" "));
+          value = paragraphs.join("\n");
+        } else {
+          value = body.join("\n");
+        }
+        if (chomp === "keep") value += "\n";
+        else if (chomp === "") value = value.replace(/\n+$/, "") + (value ? "\n" : "");
+        return { value, index: j, lineNo };
+      }
+      function parseNode(index, indent) {
+        while (index < lines.length && lines[index].blank) index += 1;
+        var line = lines[index];
+        if (!line) return { value: null, index };
+        var text2 = line.text;
+        if (text2 === "-" || text2.startsWith("- ")) return parseSequence(index, indent);
+        if (findColon(text2) >= 0) return parseMapping(index, indent);
+        if (text2[0] === "[" || text2[0] === "{") return { value: parseFlow(text2, line.no), index: index + 1 };
+        if (text2[0] === "|" || text2[0] === ">") {
+          var block = blockScalar(index + 1, text2, indent, line.no);
+          return { value: block.value, index: block.index };
+        }
+        return { value: parseScalar(text2), index: index + 1 };
+      }
+      function parseMapping(index, indent) {
+        var obj = {};
+        var i = index;
+        while (i < lines.length) {
+          var line = lines[i];
+          if (line.blank) {
+            i += 1;
+            continue;
+          }
+          if (line.indent < indent) break;
+          if (line.indent > indent) fail("\u7F29\u8FDB\u4E0D\u4E00\u81F4\uFF08\u591A\u51FA " + (line.indent - indent) + " \u4E2A\u7A7A\u683C\uFF09", line.no, line.indent + 1);
+          if (line.text === "-" || line.text.startsWith("- ")) break;
+          var colon = findColon(line.text);
+          if (colon < 0) fail("\u8FD9\u91CC\u9700\u8981\u300C\u952E: \u503C\u300D", line.no, 1);
+          var rawKey = line.text.slice(0, colon).trim();
+          if (!rawKey) fail("\u952E\u4E0D\u80FD\u4E3A\u7A7A", line.no, 1);
+          var key = unquoteKey(rawKey);
+          var rest = line.text.slice(colon + 1).trim();
+          if (rest === "") {
+            var next = i + 1;
+            while (next < lines.length && lines[next].blank) next += 1;
+            if (next < lines.length && lines[next].indent > indent) {
+              var child = parseNode(next, lines[next].indent);
+              obj[key] = child.value;
+              i = child.index;
+            } else {
+              obj[key] = null;
+              i = next;
+            }
+            continue;
+          }
+          if (rest[0] === "|" || rest[0] === ">") {
+            var block = blockScalar(i + 1, rest, line.indent, line.no);
+            obj[key] = block.value;
+            i = block.index;
+            continue;
+          }
+          if (rest[0] === "[" || rest[0] === "{") {
+            obj[key] = parseFlow(rest, line.no);
+            i += 1;
+            continue;
+          }
+          obj[key] = parseScalar(rest);
+          i += 1;
+        }
+        return { value: obj, index: i };
+      }
+      function parseSequence(index, indent) {
+        var list = [];
+        var i = index;
+        while (i < lines.length) {
+          var line = lines[i];
+          if (line.blank) {
+            i += 1;
+            continue;
+          }
+          if (line.indent < indent) break;
+          if (line.indent > indent) fail("\u7F29\u8FDB\u4E0D\u4E00\u81F4\uFF08\u591A\u51FA " + (line.indent - indent) + " \u4E2A\u7A7A\u683C\uFF09", line.no, line.indent + 1);
+          if (line.text !== "-" && !line.text.startsWith("- ")) break;
+          var rest = line.text === "-" ? "" : line.text.slice(2).trim();
+          if (rest === "") {
+            var next = i + 1;
+            while (next < lines.length && lines[next].blank) next += 1;
+            if (next < lines.length && lines[next].indent > indent) {
+              var child = parseNode(next, lines[next].indent);
+              list.push(child.value);
+              i = child.index;
+            } else {
+              list.push(null);
+              i = next;
+            }
+            continue;
+          }
+          var virtualIndent = indent + 2;
+          lines[i] = { no: line.no, indent: virtualIndent, text: rest };
+          if (rest[0] === "|" || rest[0] === ">") {
+            var block = blockScalar(i + 1, rest, line.indent, line.no);
+            list.push(block.value);
+            i = block.index;
+            continue;
+          }
+          if (rest[0] === "[" || rest[0] === "{") {
+            list.push(parseFlow(rest, line.no));
+            i += 1;
+            continue;
+          }
+          if (findColon(rest) >= 0 || rest === "-" || rest.startsWith("- ")) {
+            var item = parseNode(i, virtualIndent);
+            list.push(item.value);
+            i = item.index;
+            continue;
+          }
+          list.push(parseScalar(rest));
+          i += 1;
+        }
+        return { value: list, index: i };
+      }
+      function unquoteKey(raw) {
+        if (raw[0] === '"' && raw[raw.length - 1] === '"' && raw.length >= 2) return unquoteDouble(raw);
+        if (raw[0] === "'" && raw[raw.length - 1] === "'" && raw.length >= 2) return unquoteSingle(raw);
+        return raw;
+      }
+      try {
+        var result = parseNode(0, 0);
+        var restIndex = result.index;
+        while (restIndex < lines.length && lines[restIndex].blank) restIndex += 1;
+        if (restIndex < lines.length) {
+          fail("\u7B2C " + lines[restIndex].no + " \u884C\u7684\u7F29\u8FDB\u6216\u5185\u5BB9\u65E0\u6CD5\u89E3\u6790", lines[restIndex].no, 1);
+        }
+        return { ok: true, value: result.value };
+      } catch (error) {
+        if (!(error instanceof YamlError)) throw error;
+        return { ok: false, error: { message: error.message, line: error.line, column: error.column } };
+      }
+    }
+    function scalarToYaml(value) {
+      if (value === null || value === void 0) return "null";
+      if (typeof value === "boolean") return value ? "true" : "false";
+      if (typeof value === "number") return Number.isFinite(value) ? String(value) : "null";
+      var text = String(value);
+      if (!text) return '""';
+      var needsQuote = UNSAFE_KEY_RE.test(text) || /[:#\n\t"',[\]{}&*!|>%@`]/.test(text) || /\s$/.test(text) || NULL_WORDS.indexOf(text) >= 0 || TRUE_WORDS.indexOf(text) >= 0 || FALSE_WORDS.indexOf(text) >= 0 || NUMBER_RE.test(text) || /^(?:-|\?|:)$/.test(text);
+      return needsQuote ? JSON.stringify(text) : text;
+    }
+    function keyToYaml(key) {
+      var text = String(key);
+      if (!text) return '""';
+      var needsQuote = !PLAIN_SAFE_RE.test(text) || /^(?:true|false|null|~)$/i.test(text) || NUMBER_RE.test(text) || UNSAFE_KEY_RE.test(text);
+      return needsQuote ? JSON.stringify(text) : text;
+    }
+    function stringify(value) {
+      var out = [];
+      function emit(val, indent) {
+        var pad = " ".repeat(indent);
+        if (Array.isArray(val)) {
+          if (!val.length) {
+            out.push(pad + "[]");
+            return;
+          }
+          val.forEach(function(item) {
+            if (item !== null && typeof item === "object") {
+              var nested = [];
+              var saved = out;
+              out = nested;
+              emit(item, indent + 2);
+              out = saved;
+              var first = nested[0] !== void 0 ? nested[0].slice(indent + 2) : "";
+              out.push(pad + "- " + first);
+              nested.slice(1).forEach(function(line) {
+                out.push(line);
+              });
+            } else {
+              out.push(pad + "- " + scalarToYaml(item));
+            }
+          });
+          return;
+        }
+        if (val !== null && typeof val === "object") {
+          var keys = Object.keys(val);
+          if (!keys.length) {
+            out.push(pad + "{}");
+            return;
+          }
+          keys.forEach(function(key) {
+            var child = val[key];
+            if (child !== null && typeof child === "object") {
+              out.push(pad + keyToYaml(key) + ":");
+              emit(child, indent + 2);
+            } else {
+              out.push(pad + keyToYaml(key) + ": " + scalarToYaml(child));
+            }
+          });
+          return;
+        }
+        out.push(pad + scalarToYaml(val));
+      }
+      emit(value, 0);
+      return out.join("\n") + "\n";
+    }
+    module2.exports = {
+      parse,
+      stringify,
+      parseScalar,
+      stripComment,
+      findColon
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/convert/index.cjs
+var require_convert = __commonJS({
+  "packages/addons/devtools/client/units/convert/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var yaml = require_yaml();
+    var xml = require_xml();
+    var C = require_common();
+    var i18n = require_i18n();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var DIRECTIONS = ["yaml2json", "json2yaml", "xml2json", "json2xml"];
+    var INVERSE = {
+      yaml2json: "json2yaml",
+      json2yaml: "yaml2json",
+      xml2json: "json2xml",
+      json2xml: "xml2json"
+    };
+    function jsonParse(text) {
+      try {
+        return { ok: true, value: JSON.parse(text) };
+      } catch (error) {
+        return { ok: false, error: { message: error.message } };
+      }
+    }
+    function convert(direction, text) {
+      var parsed;
+      if (direction === "yaml2json") {
+        parsed = yaml.parse(text);
+        if (!parsed.ok) return parsed;
+        return { ok: true, value: JSON.stringify(parsed.value, null, 2) };
+      }
+      if (direction === "json2yaml") {
+        parsed = jsonParse(text);
+        if (!parsed.ok) return parsed;
+        return { ok: true, value: yaml.stringify(parsed.value) };
+      }
+      if (direction === "xml2json") {
+        return xml.xmlToJson(text, { indent: 2 });
+      }
+      parsed = jsonParse(text);
+      if (!parsed.ok) return parsed;
+      return xml.jsonToXml(parsed.value, { indent: 2 });
+    }
+    module2.exports = function ConvertUnit(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var T = i18n.pick(lang);
+      var Icon2 = ui2.Icon;
+      var [direction, setDirection] = React2.useState("yaml2json");
+      var [text, setText] = React2.useState("");
+      var [copied, setCopied] = React2.useState("");
+      var labels = {
+        yaml2json: "YAML \u2192 JSON",
+        json2yaml: "JSON \u2192 YAML",
+        xml2json: "XML \u2192 JSON",
+        json2xml: "JSON \u2192 XML"
+      };
+      var placeholder = {
+        yaml2json: T.convYamlPlaceholder,
+        json2yaml: T.convJsonPlaceholder,
+        xml2json: T.convXmlPlaceholder,
+        json2xml: T.convJsonPlaceholder
+      };
+      var inputLabel = {
+        yaml2json: T.convYamlInput,
+        json2yaml: T.convJsonInput,
+        xml2json: T.convXmlInput,
+        json2xml: T.convJsonInput
+      };
+      var result = React2.useMemo(
+        function() {
+          if (!text.trim()) return { ok: true, value: "" };
+          return convert(direction, text);
+        },
+        [direction, text]
+      );
+      var output = result.ok ? result.value : "";
+      var errorText = result.ok ? "" : result.error.message + (result.error.line ? "\uFF08" + T.errAt.replace("%s", result.error.line).replace("%s", result.error.column) + "\uFF09" : "");
+      function copyResult() {
+        if (!output) return;
+        copyText(output).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      function swapResult() {
+        if (!output) return;
+        setText(output);
+        setDirection(INVERSE[direction]);
+      }
+      return h(
+        "div",
+        { className: "wbdt-conv" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "div",
+            { className: "wbdt-seg-group", role: "group", "aria-label": T.unitConvert },
+            DIRECTIONS.map(function(id) {
+              return h(
+                "button",
+                {
+                  key: id,
+                  type: "button",
+                  className: "wbdt-seg" + (direction === id ? " is-on" : ""),
+                  "aria-pressed": direction === id,
+                  onClick: function() {
+                    setDirection(id);
+                  }
+                },
+                labels[id]
+              );
+            })
+          ),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          h(
+            C.Btn,
+            { h, kind: "ghost", onClick: swapResult, disabled: !output, title: T.convSwap },
+            h(Icon2, { name: "arrow-right-left", size: 13 }),
+            T.convSwap
+          ),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              onClick: function() {
+                setText("");
+              },
+              disabled: !text,
+              title: T.clear
+            },
+            h(Icon2, { name: "eraser", size: 13 }),
+            T.clear
+          ),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
+        ),
+        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.convBad + errorText }),
+        h(
+          "div",
+          { className: "wbdt-enc-grid" },
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, inputLabel[direction])),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: text,
+              placeholder: placeholder[direction],
+              spellCheck: false,
+              "aria-label": inputLabel[direction],
+              onChange: function(event) {
+                setText(event.target.value);
+              }
+            })
+          ),
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h(
+              "header",
+              { className: "wbdt-enc-head" },
+              h("span", null, T.convOutput),
+              h(
+                C.Btn,
+                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
+                h(Icon2, { name: "copy", size: 13 }),
+                T.copy
+              )
+            ),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: output,
+              readOnly: true,
+              placeholder: T.convEmpty,
+              spellCheck: false,
+              "aria-label": T.convOutput
+            })
+          )
+        )
+      );
+    };
+  }
+});
+
 // packages/addons/devtools/client/units/encoding/codec.cjs
 var require_codec = __commonJS({
   "packages/addons/devtools/client/units/encoding/codec.cjs"(exports2, module2) {
@@ -3857,6 +5116,22 @@ var require_registry = __commonJS({
         component: require_json()
       },
       {
+        id: "xml",
+        group: "json",
+        titleKey: "unitXml",
+        descKey: "unitXmlDesc",
+        icon: "code",
+        component: require_xml2()
+      },
+      {
+        id: "convert",
+        group: "json",
+        titleKey: "unitConvert",
+        descKey: "unitConvertDesc",
+        icon: "arrow-right-left",
+        component: require_convert()
+      },
+      {
         id: "encoding",
         group: "enc",
         titleKey: "unitEnc",
@@ -4048,7 +5323,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.1.1",
+    version: "0.1.2",
     icon: ui.ICONS["braces"],
     views: [
       {

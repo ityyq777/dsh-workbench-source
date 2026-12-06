@@ -314,6 +314,8 @@
         "infra/categories.ts": "infra/categories.ts",
         "infra/cloud-config.ts": "infra/cloud-config.ts",
         "infra/data-clear.ts": "infra/data-clear.ts",
+        "infra/db-guard/index.ts": "infra/db-guard/index.ts",
+        "infra/db-guard/sql-tables.ts": "infra/db-guard/sql-tables.ts",
         "infra/device-info.ts": "infra/device/info.ts",
         "infra/event-queue.ts": "infra/event-queue.ts",
         "infra/event-queue/consume.ts": "infra/event-queue/consume.ts",
@@ -420,7 +422,11 @@
         "units/encoding/index.cjs": "units/encoding/index.cjs",
         "units/encoding/codec.cjs": "units/encoding/codec.cjs",
         "units/timestamp/index.cjs": "units/timestamp/index.cjs",
-        "units/timestamp/ts.cjs": "units/timestamp/ts.cjs"
+        "units/timestamp/ts.cjs": "units/timestamp/ts.cjs",
+        "units/xml/xml.cjs": "units/xml/xml.cjs",
+        "units/xml/index.cjs": "units/xml/index.cjs",
+        "units/convert/yaml.cjs": "units/convert/yaml.cjs",
+        "units/convert/index.cjs": "units/convert/index.cjs"
       }
     }
   }

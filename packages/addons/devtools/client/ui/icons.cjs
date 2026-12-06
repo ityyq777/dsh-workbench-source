@@ -32,6 +32,7 @@ var set = icons.create(
     "arrow-right-left": require("lucide-react/icons/arrow-right-left").default,
     file: require("lucide-react/icons/file-json").default,
     "file-down": require("lucide-react/icons/file-down").default,
+    code: require("lucide-react/icons/code").default,
   },
   { fallback: "braces", classNameAppend: true, tabIcon: true },
 );
