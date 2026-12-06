@@ -21,24 +21,71 @@ const PKG = JSON.parse(readFileSync(resolve(ROOT, "packages/addons/tasks/package
 const filters = require("../packages/addons/tasks/client/views/task-filter-model.cjs");
 
 // ── 1. 页签顺序与清单 ──
-// 「配置」页已交给宿主统一配置方案（04a617ea），插件只剩统计/记录/时间线/工作区四个页签。
-const clientSource = readFileSync(CLIENT_SRC, "utf8");
-const timelineAt = clientSource.indexOf('id: "timeline"');
-const workspaceAt = clientSource.indexOf('id: "workspace"');
-const statsAt = clientSource.indexOf('id: "stats"');
-const tasksAt = clientSource.indexOf('id: "tasks"');
-assert.ok(statsAt > 0 && tasksAt > statsAt && timelineAt > tasksAt && workspaceAt > timelineAt, "页签顺序应为 统计 → 记录 → 时间线 → 工作区");
-assert.ok(!clientSource.includes('id: "config"'), "配置页签已移交宿主，插件内不应再声明");
-assert.ok(clientSource.includes('icon: tabIcon("folder")'), "工作区页签应复用 folder 图标");
-assert.match(clientSource, /require\("\.\/views\/workspace-view\.cjs"\)/, "客户端应加载工作区视图");
-assert.ok(!clientSource.includes("api.schema("), "页面不得走宿主统一 schema 接口");
-const viewSource = readFileSync(VIEW_SRC, "utf8");
-for (const name of ["taskWorkspaces.list", "taskWorkspaces.create", "taskWorkspaces.update", "taskWorkspaces.delete"]) {
-  assert.ok(viewSource.includes('"' + name + '"'), "视图应自己调用 " + name);
+// 不对源码做 indexOf：把客户端真跑一遍，读 registerAddon 收到的 views。
+// 这样换页签顺序、抽组件、把 tabIcon 换成别的写法都不会误报，顺序仍能准确判定。
+function loadRegistration(entry) {
+  let registered = null;
+  const sandbox = createContext({
+    console, Promise, Set, Map, WeakMap, JSON, Object, Array, String, Number, Boolean, Error, RegExp, Date, Math,
+    setTimeout: () => 0, clearTimeout: () => {}, setInterval: () => 0, clearInterval: () => {},
+    __ADDON_VERSION__: "test",
+    window: {
+      __WB_HOST__: {
+        addons: [],
+        registerAddon: (def) => { registered = def; },
+        Slot: () => null,
+        on: () => {},
+        emit: () => {},
+      },
+    },
+    document: {
+      head: { appendChild: () => {} },
+      createElement: () => ({ setAttribute() {}, appendChild() {}, style: {} }),
+      getElementById: () => null,
+      querySelector: () => null,
+    },
+  });
+  const cache = new Map();
+  function load(file) {
+    if (cache.has(file)) return cache.get(file).exports;
+    const mod = { exports: {} };
+    cache.set(file, mod);
+    const rq = (name) => {
+      if (name === "react") return createReact().React;
+      if (name.startsWith("lucide-react/")) return { default: () => null };
+      if (name.startsWith(".")) return load(resolve(dirname(file), name));
+      throw new Error("客户端出现了未预期的依赖：" + name);
+    };
+    runInContext("(function (module, exports, require) {" + readFileSync(file, "utf8") + "\n})", sandbox)(mod, mod.exports, rq);
+    return mod.exports;
+  }
+  load(entry);
+  assert.ok(registered, "客户端应调用 host.registerAddon");
+  return registered;
 }
+
+const registered = loadRegistration(CLIENT_SRC);
+// vm 里注册的数组属于沙箱 realm，转成主 realm 的数组再深比较，否则原型不同会误报。
+const registeredViews = Array.from(registered.views);
+assert.equal(registered.id, "wb-addon-tasks");
+assert.deepEqual(
+  registeredViews.map((v) => v.id),
+  ["stats", "tasks", "timeline", "workspace"],
+  "页签顺序应为 统计 → 记录 → 时间线 → 工作区",
+);
+assert.deepEqual(
+  registeredViews.map((v) => v.title.zh),
+  ["统计", "记录", "时间线", "工作区"],
+  "页签标题应跟着注册顺序走",
+);
+assert.deepEqual(
+  registeredViews.map((v) => v.icon().props.name),
+  ["chart", "list", "timeline", "folder"],
+  "工作区页签应复用 folder 图标",
+);
 assert.deepEqual(
   PKG.wb.addon.views,
-  ["stats", "tasks", "timeline", "workspace"],
+  registeredViews.map((v) => v.id),
   "package.json 的 wb.addon.views 必须与实际页签一致",
 );
 
@@ -56,6 +103,8 @@ assert.equal(filters.navigation({ workspaceIds: [] }), null, "空数组不是导
 assert.equal(filters.all(filters.empty()), true, "空筛选仍是全部");
 
 // ── 3. 页面四态与增删改 ──
+const viewSource = readFileSync(VIEW_SRC, "utf8");
+
 function loadView(React) {
   const sandbox = createContext({
     console, Promise, Set, Map, JSON, Object, Array, String, Number, Error, RegExp, Date,
