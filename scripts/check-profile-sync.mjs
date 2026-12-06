@@ -37,6 +37,7 @@ const PACKAGES = [
   { key: "mail", label: "邮件", dir: "packages/addons/mail", names: ["dsh-workbench-mail"], addon: true },
   { key: "salary", label: "工资", dir: "packages/addons/salary", names: ["dsh-workbench-salary"], addon: true },
   { key: "danmaku", label: "弹幕", dir: "packages/addons/danmaku", names: ["dsh-workbench-danmaku"], addon: true },
+  { key: "devtools", label: "开发者工具", dir: "packages/addons/devtools", names: ["dsh-workbench-devtools"], addon: true },
 ];
 
 const EXIT_OK = 0;
