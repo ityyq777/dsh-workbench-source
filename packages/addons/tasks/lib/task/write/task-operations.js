@@ -1,14 +1,14 @@
 import { setMembership } from "../../timeline/timeline-store.js";
 import { taskTransaction } from "./task-transaction.js";
-// 与 task-bulk 的循环引用只在调用期取值，顶层不求值。
+// 行级 IO、notices 从 ../kernel.js 取，日期与取行助手来自 model/task-model.js。
 import { now, idOf, todayStr, tx, taskOut, nodeMap } from "../../db/db.js";
-// task-query 循环依赖仅在调用期读取 tasks 的函数/常量。
 import { listTasks } from "../read/task-query.js";
 import { todayActivity } from "../../stats/stats-today.js";
 import { csvCell } from "../read/task-view.js";
 import { bulkUpdate } from "./task-bulk.js";
 import { tagsAvailable, attachTags } from "../../tagging/tagging.js";
-import { TAG_DOMAIN_NOTICE, withNotices, dateArg, getTask, saveTaskRow, emitChange, writeChange } from "../model/task-model.js";
+import { TAG_DOMAIN_NOTICE, withNotices, saveTaskRow, emitChange, writeChange } from "../kernel.js";
+import { dateArg, getTask } from "../model/task-model.js";
 import { clearTaskWorkspaces, attachWorkspaces } from "../../workspace/workspace-store.js";
 import { updateTask } from "./task-update.js";
 export function selectedTasks(db, args) {

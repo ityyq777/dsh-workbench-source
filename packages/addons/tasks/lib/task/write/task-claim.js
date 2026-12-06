@@ -8,7 +8,8 @@
 import { randomUUID } from "node:crypto";
 import { now, idOf } from "../../db/db.js";
 import { ownershipError } from "../model/task-ownership-path.js";
-import { getTask, outOne, emitChange } from "../model/task-model.js";
+import { emitChange } from "../kernel.js";
+import { getTask, outOne } from "../model/task-model.js";
 
 import { taskTransaction } from "./task-transaction.js";
 

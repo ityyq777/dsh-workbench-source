@@ -1,32 +1,9 @@
 /**
  * 任务记录业务插件（DSH 原生插件）。
- *
  * 所有业务逻辑都在本地 SQLite 完成；云端只负责备份。
  * 宿主由 dsh-workbench 提供，通过 ctx.workbench.registerDomain 注册。
- * 5.13.3：任务树「管理模式」从文字按钮改成纯图标按钮（共享 lib/icon-toggle.cjs），开启后主题色高亮，与同排关闭按钮视觉一致。
- * 5.2.17：标签筛选列表体改用共享 filter-checklist（搜索 + 滚动分页 + 三态文案）。
- * 5.2.18：年度活动热力图新增「目标」计划维度（target_date），单独口径、不计入活动总数。
- * 5.2.19：统计页新增「事件趋势」折线卡，发布/目标/完成/关闭/接取五条曲线，与年度活动同口径。
- * 5.2.20：时间线成员点击改为任务预览面板（复用列表卡片与操作按钮）；`tasks.timeline` 补齐 tags/workspaces。
- * 5.2.21：统计页版面重做——分区信息层级、KPI 两级字号、删除与事件趋势重复的旧趋势卡；存量区块开关 trend 迁移到 eventTrend。
- * 5.2.23：预览面板收尾——只保留右上角 × 一个关闭入口，滚动收敛到内容区（标题栏与 × 固定），滚动条跟随主题。
- * 5.2.25：日期输入统一到共享日期控件（lib/date-picker.cjs）——创建/编辑弹窗的发布、目标、完成、关闭日期与统计页自定义范围都用 DatePicker/RangePicker。
-  * 5.2.24：事件趋势折线图可交互——图例点击开关序列（至少保留一条）、按日期悬停/键盘取值提示、量程按可见序列重算；序列顺序改为发布→目标→接取→关闭→完成（换序不换色）。
- * 5.6.0：统计页新增「任务节点」全局范围——`tasks.statsReport` / `tasks.activityCalendar` 接收 nodeId，
- *        按 parent_id 子树过滤全部统计口径（totals/分布/趋势/账龄/清单/排行/今日/热力图），
- *        根节点与省略 nodeId 保持全库旧口径；非法或已删除节点回退根节点并在 scope.fallback 与 warnings 留痕。
- * 5.7.0：删除 tasks.config*（旧配置兼容 action）/configSet/configReset/configOptions 与 configScheme* 兼容 action，
- *        配置与方案统一由宿主配置中心（wb.configCenter*）提供；插件不再自带「设置」页。
- * 5.8.0：终态不再清空接取时间——进入已完成/已关闭/已重启时只清 claim_token，claimed_at 与 owner 作为历史事实保留；
- *        `tasks.statsReport.lists.recentClaimed` 去掉状态过滤、只认真实接取时间戳并带出 owner，
- *        已彻底完成或关闭的任务按真实接取时间倒序列出；历史被清空的行可用 scripts/refresh-claimed-at-from-publish.mjs 回填。
- * 5.9.0：时间线统计页改为可控条数——`tasks.timelineStats` 的 topLimit 默认 20（仍 1–100），
- *        回执 `top` 增 `total` 便于界面回显「共 N 条 / 显示前 M 条」；逾期清单与排行上限解耦，
- *        固定取前 20 条并按逾期任务数降序（此前复用 topLimit 且顺序不是从严到宽）；
- *        排行表补完成率进度条、零值收敛、逾期徽标与成员分片，窄屏可横向滚动。
- * 5.10.0：本地变更日志整体下线——删除 `logChange()` 与全部调用点（同步已改为按当前状态对比，
- *        不再需要待推送队列），`sync_change_log` 表由宿主迁移删除；只读它的 `tasks.history`、
- *        `tasks.changelog` 两个 action 一并移除。
+ * 当前版本：5.13.6（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
  */
 
 import { registerActivityCalendarAction } from "./stats/activity-calendar.js";

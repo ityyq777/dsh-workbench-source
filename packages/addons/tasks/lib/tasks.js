@@ -14,7 +14,6 @@ import { renderOwnership } from './task/model/task-ownership-path.js';
 import {
   idOf,
 } from "./db/db.js";
-// task-query 循环依赖仅在调用期读取 tasks 的函数/常量。
 import { TASK_FILTER_SCHEMA } from "./task/read/task-search-schema.js";
 import { listTasks } from "./task/read/task-query.js";
 import { statsReport, renderStats } from "./stats/stats.js";
@@ -26,17 +25,17 @@ import {
   tagNavStats,
   migrateLegacyTypes,
 } from "./tagging/tagging.js";
-import { getTask, outOne } from "./task/model/task-model.js";
-import { createTask } from "./task/write/task-create.js";
+import { getTask, outOne, createTask } from "./task/kernel.js";
 import { registerTimelineActions, TIMELINE_PAGE_SCHEMA } from "./timeline/task-timelines.js";
 import { updateTask } from "./task/write/task-update.js";
 import { claimTask, claimBatch, grabTask } from "./task/write/task-claim.js";
 import { registerWorkspaceActions } from "./workspace/workspace-actions.js";
 import { attachWorkspaces } from "./workspace/workspace-store.js";
 import { selectedTasks, timelineTasks, restartTasks, timelineRefactor, migrateTasks, sweepShutdown, stats, removeTask, completeTask, exportTasks } from "./task/write/task-operations.js";
-export { tagMissingNotices, withNotices, STATUSES, STATUS_NAMES, asCode, clampDifficulty, dateArg, getTask, requireTable, saveTaskRow, emitChange, writeChange, checkRequiredDates, currentTaskTagIds, resolveTagPatch, PATCH_FIELDS, DIFF_COLUMNS } from "./task/model/task-model.js";
-export { priorityForStatus } from "./task/model/task-priority.js";
-export { createTask } from "./task/write/task-create.js";
+// 行级 IO、notices 与幂等写在内核里；这里只 import 并再导出，保持对外导出面不变。
+export { tagMissingNotices, withNotices, STATUSES, STATUS_NAMES, asCode, clampDifficulty, dateArg, getTask, requireTable, saveTaskRow, emitChange, writeChange, checkRequiredDates, currentTaskTagIds, resolveTagPatch, PATCH_FIELDS, DIFF_COLUMNS } from "./task/kernel.js";
+export { priorityForStatus } from "./task/kernel.js";
+export { createTask } from "./task/kernel.js";
 export function registerTaskActions(api) {
   registerDiscoveryActions(api);
   registerTimelineActions(api);

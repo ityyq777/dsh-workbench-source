@@ -1,17 +1,17 @@
-// 与 task-bulk 的循环引用只在调用期取值，顶层不求值。
+// 行级 IO、notices 从 ../kernel.js 取，状态码与模型校验来自 model/task-model.js。
 import {
   now,
   idOf,
   todayStr,
 } from "../../db/db.js";
-// task-query 循环依赖仅在调用期读取 tasks 的函数/常量。
 import { priorityForStatus } from "../model/task-priority.js";
 import {
   tagsAvailable,
   replaceTaskTags,
   attachTags,
 } from "../../tagging/tagging.js";
-import { tagMissingNotices, withNotices, STATUSES, STATUS_NAMES, asCode, putTypeCode, clampDifficulty, dateArg, getTask, requireTable, saveTaskRow, outOne, writeChange, checkRequiredDates, resolveTagPatch } from "../model/task-model.js";
+import { tagMissingNotices, withNotices, saveTaskRow, writeChange, checkRequiredDates, resolveTagPatch } from "../kernel.js";
+import { STATUSES, STATUS_NAMES, asCode, putTypeCode, clampDifficulty, dateArg, getTask, requireTable, outOne } from "../model/task-model.js";
 import { taskTransaction } from './task-transaction.js';
 import { setTaskWorkspaces, attachWorkspaces } from '../../workspace/workspace-store.js';
 import { assertClaimToken, clearClaimToken, claimError } from './task-claim.js';

@@ -4,14 +4,13 @@ import { ownershipFields, renderOwnership } from '../model/task-ownership-path.j
 /**
  * 批量写入：bulkUpdate / bulkCreate / bulkDelete。
  *
- * 复用 tasks.js 的字段校验与行写入助手；这里只管批量语义（dryRun、skipMissing、逐条 change）。
- * 与 tasks.js 是允许的循环依赖：两边都只在调用期取对方的函数，顶层不做求值。
+ * 复用 ../kernel.js 的字段校验与行写入助手；这里只管批量语义（dryRun、skipMissing、逐条 change）。
  */
 
 import { setMembership, touchTimelines } from "../../timeline/timeline-store.js";
 import { now, idOf, todayStr, taskOut, nodeMap } from "../../db/db.js";
 import { tagsAvailable, replaceTaskTags } from "../../tagging/tagging.js";
-import { PATCH_FIELDS, DIFF_COLUMNS, STATUSES, STATUS_NAMES, asCode, priorityForStatus, clampDifficulty, dateArg, requireTable, checkRequiredDates, getTask, saveTaskRow, writeChange, currentTaskTagIds, resolveTagPatch, withNotices, tagMissingNotices, createTask, emitChange } from "../../tasks.js";
+import { PATCH_FIELDS, DIFF_COLUMNS, STATUSES, STATUS_NAMES, asCode, priorityForStatus, clampDifficulty, dateArg, requireTable, checkRequiredDates, getTask, saveTaskRow, writeChange, currentTaskTagIds, resolveTagPatch, withNotices, tagMissingNotices, createTask, emitChange } from "../kernel.js";
 
 export function idList(argsIds) {
   const ids = Array.isArray(argsIds) ? argsIds.map(function (x) { return idOf(x); }).filter(Boolean) : [];
