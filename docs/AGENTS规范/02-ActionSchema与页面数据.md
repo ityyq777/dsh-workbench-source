@@ -140,11 +140,6 @@ pnpm test:native && pnpm test:tags && pnpm test:sites && pnpm test:action-valida
 - push 与消费必须解耦：`push` 里不要等下游返回值，也不要把下游异常重新抛给业务写路径；
   投递失败由队列自己重试/进死信（`host_event_delivery.last_error`），可在宿主数据页查看。
 
-## 文档同步
-
-`docs/插件功能清单.md` 是给人看的 action 清单，含版本表与 action 表；改 schema 时
-把对应行的字段串、枚举描述、必填列一起改，并更新版本表与 action 数。
-
 ## 表声明是宿主数据页的契约（0.17.5 起）
 
 `DomainDef.tables` 不再只是「给备份和文档看的表名」，而是宿主统一数据页的读取白名单：
