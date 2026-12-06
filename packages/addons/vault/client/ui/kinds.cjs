@@ -3,6 +3,8 @@
  * 凭据类型口径：后端八种（packages/addons/vault/lib/domain/secret-input.js 的 KINDS），
  * 0.6.0 起一条凭据可同时有多种类型。旧缓存里可能只有单值 kind，展示与编辑时统一走 kindsOf 兜底。
  */
+var Icons = require("./icons.cjs");
+
 var KIND_LABEL = {
   password: "密码",
   account: "账号",
@@ -12,6 +14,18 @@ var KIND_LABEL = {
   app_password: "授权码",
   api_key: "API Key",
   other: "其它",
+};
+
+/** 一类一图：八种类型各自的语义图标，胶囊与筛选清单共用。 */
+var KIND_ICON = {
+  password: "key-round",
+  account: "user-round",
+  phone: "smartphone",
+  id_card: "id-card",
+  token: "ticket",
+  app_password: "book-key",
+  api_key: "key-square",
+  other: "tag",
 };
 
 var CREATABLE_KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "api_key", "other"];
@@ -51,7 +65,10 @@ function kindsText(list) {
  */
 function kindPills(hh, kinds) {
   return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function (entry) {
-    return hh("span", { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label }, entry.label);
+    var glyph = Icons.ICONS[KIND_ICON[entry.id]] || Icons.ICONS[KIND_ICON.other];
+    return hh("span", { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label },
+      hh(glyph, { size: "inline", "aria-hidden": true }),
+      hh("span", { className: "wbv-pill-text" }, entry.label));
   }));
 }
 
@@ -85,12 +102,15 @@ function kindChecks(hh, selected, onToggle, label) {
         checked: picked.indexOf(kind) >= 0,
         onChange: function () { onToggle(kind); },
       }),
-      hh("span", null, KIND_LABEL[kind] || kind));
+      hh("span", { className: "wbv-check-text" },
+        hh(Icons.ICONS[KIND_ICON[kind]] || Icons.ICONS[KIND_ICON.other], { size: "inline", "aria-hidden": true }),
+        hh("span", null, KIND_LABEL[kind] || kind)));
   }));
 }
 
 module.exports = {
   KIND_LABEL: KIND_LABEL,
+  KIND_ICON: KIND_ICON,
   CREATABLE_KINDS: CREATABLE_KINDS,
   kindsOf: kindsOf,
   kindEntries: kindEntries,

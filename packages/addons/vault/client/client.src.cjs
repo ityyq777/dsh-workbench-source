@@ -1,5 +1,6 @@
 "use strict";
-var GLYPHS = require("./ui/icons.cjs").ICONS;
+var ICONSET = require("./ui/icons.cjs");
+var GLYPHS = ICONSET.ICONS;
 
 // 凭据保险箱客户端：首页 / 凭据 / 凭据集组 / 设置 / 数据 / Action 六个视图。
 // 只调用本插件注册的 vault.* action。
@@ -17,22 +18,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
   var CSS_ARR = require("./ui/styles.cjs");
   var CSS = Array.isArray(CSS_ARR) ? CSS_ARR.join("\n") : String(CSS_ARR || "");
 
-  var ICONS = {
-    shield: GLYPHS["shield"],
-    key: GLYPHS["key-round"],
-    folder: GLYPHS["folder"],
-    sliders: GLYPHS["sliders-horizontal"],
-    list: GLYPHS["list"],
-    layers: GLYPHS["layers"],
-  };
-
-  function Icon(props) {
-    var C = ICONS[props.name] || ICONS.shield;
-    return h(C, { size: props.size || 14, strokeWidth: 2, "aria-hidden": "true", className: "wbg-svg" });
-  }
-
+  // 视图标签图标：统一走共享图标工厂（尺寸档位 inline），不在客户端自建 Icon。
   function tabIcon(name) {
-    return function () { return h(Icon, { name: name, size: 14 }); };
+    return function () { return h(ICONSET.Icon, { name: name, size: "inline" }); };
   }
 
   function withProps(Inner, title) {
@@ -70,10 +58,10 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
       { id: "status", icon: tabIcon("shield"), title: { zh: "保险箱", en: "Vault" }, component: withProps(require("./views/status.cjs"), "保险箱") },
-      { id: "secrets", icon: tabIcon("key"), title: { zh: "凭据", en: "Secrets" }, component: withProps(require("./views/secrets.cjs"), "凭据") },
+      { id: "secrets", icon: tabIcon("key-round"), title: { zh: "凭据", en: "Secrets" }, component: withProps(require("./views/secrets.cjs"), "凭据") },
       { id: "sets", icon: tabIcon("layers"), title: { zh: "凭据集", en: "Sets" }, component: withProps(require("./views/sets.cjs"), "凭据集") },
       { id: "groups", icon: tabIcon("folder"), title: { zh: "凭据集组", en: "Groups" }, component: withProps(require("./views/groups.cjs"), "凭据集组") },
-      { id: "config", icon: tabIcon("sliders"), title: { zh: "设置", en: "Settings" }, component: withProps(require("./views/config.cjs"), "设置") },
+      { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "设置", en: "Settings" }, component: withProps(require("./views/config.cjs"), "设置") },
     ],
   });
 

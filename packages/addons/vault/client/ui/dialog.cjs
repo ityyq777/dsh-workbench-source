@@ -24,7 +24,16 @@ var Dialog = createOverlay({
     return h(
       "div",
       { className: "wbv-modal-head" },
-      props.title ? h("h3", { className: "wbv-modal-title", id: props.titleId }, props.title) : h("span", null),
+      props.title
+        ? h(
+            "h3",
+            { className: "wbv-modal-title", id: props.titleId },
+            // 标题文字保持为唯一子节点（有图标时放进数组），读屏与文本断言都能拿到标题原文。
+            (props.icon && GLYPHS[props.icon])
+              ? [h(GLYPHS[props.icon], { size: "card", "aria-hidden": true, focusable: false }), props.title]
+              : props.title,
+          )
+        : h("span", null),
       props.onClose
         ? h(
             "button",
@@ -56,6 +65,7 @@ function ConfirmDialog(props) {
       React: props.React,
       title: props.title || "请确认",
       titleId: props.titleId || "wbv-confirm-title",
+      icon: props.icon || (props.primary ? "" : "triangle-alert"),
       onClose: props.busy ? null : props.onCancel,
       closeOnEscape: !props.busy,
       closeOnMask: !props.busy,
@@ -100,7 +110,16 @@ var FormDialog = stagedFactory.createStagedDialog({
     return h(
       "div",
       { className: "wbv-modal-head" },
-      props.title ? h("h3", { className: "wbv-modal-title", id: props.titleId }, props.title) : h("span", null),
+      props.title
+        ? h(
+            "h3",
+            { className: "wbv-modal-title", id: props.titleId },
+            // 标题文字保持为唯一子节点（有图标时放进数组），读屏与文本断言都能拿到标题原文。
+            (props.icon && GLYPHS[props.icon])
+              ? [h(GLYPHS[props.icon], { size: "card", "aria-hidden": true, focusable: false }), props.title]
+              : props.title,
+          )
+        : h("span", null),
       props.onClose
         ? h(
             "button",

@@ -4,22 +4,38 @@
  *
  * 只做结构组合，样式全部来自 ui/styles.cjs 的 .wbv-* 类，颜色由主题 token 派生；
  * 命名刻意避开 Button/Skeleton/Modal，避免和共享层控件重名（pnpm test:shared-ui 会拦）。
- * 图标由调用方传入，本文件不 require 图标库。
+ * 图标由调用方传入，本文件不 require 图标库；尺寸只传档位名（inline/card/section/empty），
+ * 具体像素由 ui/icons.cjs 定义，页面里不出现尺寸常量。
  */
 
+/**
+ * 页头：标题可选，因为视图标签（tab）已经写着页面名，页头再重复一遍就是噪音。
+ * 该页需要说明「现在是什么状态」时传 sub（一句话），需要计数时传 count，需要状态标记时传 pill。
+ * 四样都没有、也没有操作时返回 null，不留一条空白页头。
+ */
 function PageHead(props) {
   var h = props.h;
-  return h(
-    "div",
-    { className: "wbv-head" },
-    h(
-      "div",
-      { className: "wbv-head-main" },
-      h("div", { className: "wbv-title-row" }, h("h2", { className: "wbv-title" }, props.title), props.pill || null),
-      props.sub ? h("p", { className: "wbv-sub" }, props.sub) : null,
-    ),
-    props.actions ? h("div", { className: "wbv-head-actions" }, props.actions) : null,
-  );
+  var hasTitleRow = !!(props.title || props.count || props.pill);
+  var main =
+    hasTitleRow || props.sub
+      ? h(
+          "div",
+          { className: "wbv-head-main" },
+          hasTitleRow
+            ? h(
+                "div",
+                { className: "wbv-title-row" },
+                props.title ? h("h2", { className: "wbv-title" }, props.title) : null,
+                props.count ? h("span", { className: "wbv-count" }, props.count) : null,
+                props.pill || null,
+              )
+            : null,
+          props.sub ? h("p", { className: "wbv-sub" }, props.sub) : null,
+        )
+      : null;
+  var actions = props.actions ? h("div", { className: "wbv-head-actions" }, props.actions) : null;
+  if (!main && !actions) return null;
+  return h("div", { className: "wbv-head" }, main, actions);
 }
 
 function Toolbar(props) {
@@ -27,8 +43,10 @@ function Toolbar(props) {
   return h("div", { className: "wbv-toolbar" }, props.children);
 }
 
+/** 卡片：icon 是卡片主题的图标组件（如 h3 前的语义图标），跟标题一起成组。 */
 function Card(props) {
   var h = props.h;
+  var Icon = props.icon;
   return h(
     "section",
     { className: "wbv-card" + (props.className ? " " + props.className : "") },
@@ -36,7 +54,13 @@ function Card(props) {
       ? h(
           "div",
           { className: "wbv-card-head" },
-          props.title ? h("h3", { className: "wbv-card-title" }, props.title) : h("span", null),
+          props.title
+            ? h(
+                "h3",
+                { className: "wbv-card-title" },
+                Icon ? [h(Icon, { size: "card", "aria-hidden": true, focusable: false }), props.title] : props.title,
+              )
+            : h("span", null),
           props.actions ? h("div", { className: "wbv-card-actions" }, props.actions) : null,
         )
       : null,
@@ -46,10 +70,15 @@ function Card(props) {
 
 function Stat(props) {
   var h = props.h;
+  var Icon = props.icon;
   return h(
     "div",
     { className: "wbv-stat" },
-    h("div", { className: "wbv-stat-label" }, props.label),
+    h(
+      "div",
+      { className: "wbv-stat-label" },
+      Icon ? [h(Icon, { size: "inline", "aria-hidden": true, focusable: false }), props.label] : props.label,
+    ),
     h("div", { className: "wbv-stat-value" }, props.value),
     props.hint ? h("div", { className: "wbv-stat-hint" }, props.hint) : null,
   );
@@ -61,7 +90,7 @@ function EmptyState(props) {
   return h(
     "div",
     { className: "wbv-empty-card" },
-    Icon ? h("span", { className: "wbv-empty-icon" }, h(Icon, { size: 22, strokeWidth: 1.6, "aria-hidden": true, focusable: false })) : null,
+    Icon ? h("span", { className: "wbv-empty-icon" }, h(Icon, { size: "empty", strokeWidth: 1.6, "aria-hidden": true, focusable: false })) : null,
     props.title ? h("div", { className: "wbv-empty-title" }, props.title) : null,
     props.hint ? h("div", { className: "wbv-muted" }, props.hint) : null,
     props.children ? h("div", { className: "wbv-empty-actions" }, props.children) : null,

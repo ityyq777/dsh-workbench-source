@@ -737,12 +737,13 @@ test("凭据类型一值一标签：多类型拆成多颗 pill，斜线拼接只
   // 单类型视觉不变：仍然只有一颗 pill。
   assert.deepEqual(K.kindLabels(["password"]), ["密码"]);
   const one = renderToStaticMarkup(K.kindPills(h, ["password"]));
-  assert.equal((one.match(/wbv-pill/g) || []).length, 1);
+  // 只数胶囊本体（class 以 wbv-pill 结尾），胶囊内的 .wbv-pill-text 文字层不算一颗。
+  assert.equal((one.match(/class="wbv-pill k-/g) || []).length, 1);
   assert.doesNotMatch(one, /密码 \//, "单类型不得出现分隔符");
 
   // 多类型：每种类型一颗 pill，容器复用 .wbv-chips（flex + wrap，窄屏不截断）。
   const many = renderToStaticMarkup(K.kindPills(h, ["password", "account"]));
-  assert.equal((many.match(/wbv-pill/g) || []).length, 2);
+  assert.equal((many.match(/class="wbv-pill k-/g) || []).length, 2);
   assert.match(many, /class="wbv-chips"/);
   assert.match(many, />密码</);
   assert.match(many, />账号</);

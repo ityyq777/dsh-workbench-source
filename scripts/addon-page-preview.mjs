@@ -133,17 +133,30 @@ const shellCss = (() => {
   }
 })();
 
-const page = (theme, lang, width) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
+// 深色主题的 token 取值：宿主把 --wb-* 派生自 --dsw-alias-*，预览里没有 DSH 主题引擎，
+// 必须显式给出深色一套，否则「深色截图」只是浅色截图的副本（曾因 data-theme 写在 body 上
+// 与 html 选择器不匹配，两档截图 md5 完全相同）。
+const DARK_TOKENS =
+  "--wb-bg:#0b1020;--wb-card:#1a1e2a;--wb-surface:#141826;--wb-border:#2f3646;--wb-line:#262c3a;" +
+  "--wb-accent:#5b9cff;--wb-muted:#8a93a6;--wb-ok:#4ec98b;--wb-warn:#e0a94a;--wb-danger:#f07b72;" +
+  "--dsw-alias-label-primary:#e8ecf4;--dsw-alias-label-secondary:#aab3c5;--dsw-alias-label-tertiary:#8a93a6;" +
+  "--dsw-alias-bg-base:#0b1020;--dsw-alias-bg-layer-1:#1a1e2a;--dsw-alias-bg-layer-2:#141826;" +
+  "--dsw-alias-border-l1:#262c3a;--dsw-alias-border-l2:#2f3646;--dsw-alias-brand-primary:#5b9cff;" +
+  "--dsw-alias-label-primary-inverted:#0b1020;--dsw-alias-state-success-primary:#4ec98b;" +
+  "--dsw-alias-state-warn-primary:#e0a94a;--dsw-alias-state-error-primary:#f07b72;color-scheme:dark";
+
+const page = (theme, lang, width) => `<!doctype html><html lang="${lang}" data-theme="${theme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${plugin} preview</title>
 <style>${shellCss}
 html,body{margin:0;padding:0}
 body{margin:0;background:var(--wb-bg,#f5f7fa);color:var(--wb-text,#0f172a)}
+html[data-theme="dark"]{${DARK_TOKENS}}
 html[data-theme="dark"] body{background:#0b1020;color:#e8ecf4}
 #stage{min-height:100vh}
 ${width ? `#stage{width:${width}px;margin:0 auto;border-left:1px solid var(--wb-line,#e5e7eb);border-right:1px solid var(--wb-line,#e5e7eb)}` : ""}
 </style></head>
-<body data-theme="${theme}"><div id="stage"></div>
+<body><div id="stage"></div>
 <script src="/react.js"></script>
 <script>
 // 假宿主：插件 bundle 在加载时就要求 host.react / host.h / registerAddon（部分插件还要 Slot/ addons）。
