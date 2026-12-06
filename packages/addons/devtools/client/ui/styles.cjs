@@ -6,6 +6,7 @@
  * 颜色一律取主题 token（--wb-*），不写死色值；等宽字体用仓库统一的 ui-monospace 栈。
  */
 var baseStyles = require("../../../lib/client-base-styles.cjs");
+var shared = require("../../../lib/client-common.cjs")("wbdt");
 var PREFIX = "wbdt";
 var MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 
@@ -125,6 +126,10 @@ module.exports = baseStyles(PREFIX).concat([
   ".wbdt-hash-copy:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
   ".wbdt-hash-note{font-size:11px;color:var(--wb-muted);line-height:1.5}",
 
+  // ---- RSA 密钥对 ----
+  ".wbdt-rsa{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}",
+  ".wbdt-rsa-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}",
+
   // ---- 时间戳 ----
   ".wbdt-ts{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}",
   ".wbdt-ts-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}",
@@ -135,6 +140,19 @@ module.exports = baseStyles(PREFIX).concat([
   ".wbdt-ts-input:focus-visible{border-color:var(--wb-accent)}",
 
   // ---- 窄屏：侧栏收成顶部一条，双栏回落单列 ----
-  "@media(max-width:860px){.wbdt-root{flex-direction:column}.wbdt-rail{width:100%;flex:0 0 auto;max-height:190px;border-right:0;border-bottom:1px solid var(--wb-border)}.wbdt-rail-head{padding:10px 12px 6px}.wbdt-rail-sub{display:none}.wbdt-panes{grid-template-columns:minmax(0,1fr)}.wbdt-enc-grid{grid-template-columns:minmax(0,1fr)}.wbdt-unit{padding:8px 10px 10px}}",
+  "@media(max-width:860px){.wbdt-root{flex-direction:column}.wbdt-rail{width:100%;flex:0 0 auto;max-height:190px;border-right:0;border-bottom:1px solid var(--wb-border)}.wbdt-rail-head{padding:10px 12px 6px}.wbdt-rail-sub{display:none}.wbdt-panes{grid-template-columns:minmax(0,1fr)}.wbdt-enc-grid{grid-template-columns:minmax(0,1fr)}.wbdt-rsa-grid{grid-template-columns:minmax(0,1fr)}.wbdt-unit{padding:8px 10px 10px}}",
+  // ---- bcrypt / 密码生成器 ----
+  ".wbdt-bcrypt-check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:2px}",
+  ".wbdt-bcrypt-input{flex:1 1 220px;min-width:0;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:6px 9px;font-family:" + MONO + ";font-size:12px;outline:none}",
+  ".wbdt-bcrypt-input:focus-visible{border-color:var(--wb-accent)}",
+  ".wbdt-pwd{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+  ".wbdt-pwd-switches{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}",
+  ".wbdt-pwd-panel{flex:1;min-height:72px;display:flex;align-items:center;border:1px dashed var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:12px 14px;overflow:auto}",
+  ".wbdt-pwd-value{font-family:" + MONO + ";font-size:15px;line-height:1.6;word-break:break-all;user-select:text}",
+  ".wbdt-pwd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:11px;color:var(--wb-muted)}",
+  ".wbdt-pwd-meta .wbdt-pill-weak{color:var(--wb-danger);border-color:var(--wb-danger)}",
+  ".wbdt-pwd-meta .wbdt-pill-medium{color:var(--wb-warn);border-color:var(--wb-warn)}",
+  ".wbdt-pwd-meta .wbdt-pill-strong{color:var(--wb-ok);border-color:var(--wb-ok)}",
+
   "@media(max-width:640px){.wbdt-btn-text{display:none}.wbdt-btn{padding:5px 8px}.wbdt-editor-foot{font-size:10px}.wbdt-toolbar-sep{display:none}}",
-]);
+].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []));

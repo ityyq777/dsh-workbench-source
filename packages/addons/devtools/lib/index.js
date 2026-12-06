@@ -5,7 +5,7 @@
  * 注册业务域只是为了进「个人工作台」的模块清单与首页卡片；
  * 所有功能都在 client.js 里本地完成（不联网、不落盘），
  * 因此这里不声明 capability / toolActions，也不配置同步与事件。
- * 当前版本：0.1.2（以 package.json 为准）。
+ * 当前版本：0.2.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { createRequire } from "node:module";

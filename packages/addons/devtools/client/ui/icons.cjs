@@ -34,6 +34,9 @@ var set = icons.create(
     "file-down": require("lucide-react/icons/file-down").default,
     code: require("lucide-react/icons/code").default,
     hash: require("lucide-react/icons/hash").default,
+  dice: require("lucide-react/icons/dice-5").default,
+    lock: require("lucide-react/icons/lock").default,
+    key: require("lucide-react/icons/key-round").default,
   },
   { fallback: "braces", classNameAppend: true, tabIcon: true },
 );

@@ -1095,6 +1095,110 @@ var init_code = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hash.mjs
+var hash_exports = {};
+__export(hash_exports, {
+  __iconData: () => __iconData26,
+  default: () => Hash
+});
+var __iconData26, Hash;
+var init_hash = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hash.mjs"() {
+    init_createLucideIcon();
+    __iconData26 = {
+      name: "hash",
+      size: 24,
+      node: [
+        ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
+        ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
+        ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
+        ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
+      ]
+    };
+    __iconData26.node;
+    Hash = createLucideIcon(__iconData26);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/dice-5.mjs
+var dice_5_exports = {};
+__export(dice_5_exports, {
+  __iconData: () => __iconData27,
+  default: () => Dice5
+});
+var __iconData27, Dice5;
+var init_dice_5 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/dice-5.mjs"() {
+    init_createLucideIcon();
+    __iconData27 = {
+      name: "dice-5",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
+        ["path", { d: "M16 8h.01", key: "cr5u4v" }],
+        ["path", { d: "M8 8h.01", key: "1e4136" }],
+        ["path", { d: "M8 16h.01", key: "18s6g9" }],
+        ["path", { d: "M16 16h.01", key: "1f9h7w" }],
+        ["path", { d: "M12 12h.01", key: "1mp3jc" }]
+      ]
+    };
+    __iconData27.node;
+    Dice5 = createLucideIcon(__iconData27);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/lock.mjs
+var lock_exports = {};
+__export(lock_exports, {
+  __iconData: () => __iconData28,
+  default: () => Lock
+});
+var __iconData28, Lock;
+var init_lock = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/lock.mjs"() {
+    init_createLucideIcon();
+    __iconData28 = {
+      name: "lock",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+        ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
+      ]
+    };
+    __iconData28.node;
+    Lock = createLucideIcon(__iconData28);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/key-round.mjs
+var key_round_exports = {};
+__export(key_round_exports, {
+  __iconData: () => __iconData29,
+  default: () => KeyRound
+});
+var __iconData29, KeyRound;
+var init_key_round = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/key-round.mjs"() {
+    init_createLucideIcon();
+    __iconData29 = {
+      name: "key-round",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z",
+            key: "1s6t7t"
+          }
+        ],
+        ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor", key: "w0ekpg" }]
+      ]
+    };
+    __iconData29.node;
+    KeyRound = createLucideIcon(__iconData29);
+  }
+});
+
 // packages/addons/devtools/client/ui/icons.cjs
 var require_icons2 = __commonJS({
   "packages/addons/devtools/client/ui/icons.cjs"(exports2, module2) {
@@ -1127,7 +1231,11 @@ var require_icons2 = __commonJS({
         "arrow-right-left": (init_arrow_right_left(), __toCommonJS(arrow_right_left_exports)).default,
         file: (init_file_json(), __toCommonJS(file_json_exports)).default,
         "file-down": (init_file_down(), __toCommonJS(file_down_exports)).default,
-        code: (init_code(), __toCommonJS(code_exports)).default
+        code: (init_code(), __toCommonJS(code_exports)).default,
+        hash: (init_hash(), __toCommonJS(hash_exports)).default,
+        dice: (init_dice_5(), __toCommonJS(dice_5_exports)).default,
+        lock: (init_lock(), __toCommonJS(lock_exports)).default,
+        key: (init_key_round(), __toCommonJS(key_round_exports)).default
       },
       { fallback: "braces", classNameAppend: true, tabIcon: true }
     );
@@ -1184,11 +1292,433 @@ var require_client_base_styles = __commonJS({
   }
 });
 
+// packages/addons/lib/switch.cjs
+var require_switch = __commonJS({
+  "packages/addons/lib/switch.cjs"(exports2, module2) {
+    "use strict";
+    var SWITCH_STYLES = [
+      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted);cursor:pointer;user-select:none;border-radius:999px}",
+      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
+      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
+      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent)}",
+      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent)}",
+      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
+      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent)}",
+      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
+      ".wbctl-switch-text{white-space:nowrap}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
+    ];
+    function Switch(props) {
+      var h = props.h;
+      var on = props.checked === true || props.checked === "true";
+      var disabled = !!props.disabled;
+      var text = props.label;
+      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
+      return h(
+        "button",
+        {
+          type: "button",
+          role: "switch",
+          "aria-checked": on ? "true" : "false",
+          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
+          disabled,
+          title: props.title,
+          "aria-label": text ? void 0 : props.ariaLabel,
+          onClick: function(e) {
+            e.preventDefault();
+            if (disabled) return;
+            if (typeof props.onChange === "function") props.onChange(!on);
+          }
+        },
+        h(
+          "span",
+          { className: "wbctl-switch-track", "aria-hidden": "true" },
+          h("span", { className: "wbctl-switch-knob" })
+        ),
+        text ? h("span", { className: "wbctl-switch-text" }, text) : null
+      );
+    }
+    module2.exports = { Switch, styles: SWITCH_STYLES };
+  }
+});
+
+// packages/addons/lib/icon-toggle.cjs
+var require_icon_toggle = __commonJS({
+  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
+    "use strict";
+    var ICON_TOGGLE_STYLES = [
+      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
+      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
+      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 46%,transparent);color:var(--wb-accent)}",
+      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 24%,transparent)}",
+      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
+    ];
+    function pickIcon(props) {
+      if (props.icon) return props.icon;
+      if (typeof props.Icon === "function" && props.name) {
+        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
+      }
+      return null;
+    }
+    function IconToggle(props) {
+      var h = props.h;
+      var on = props.on === true || props.on === "true";
+      var disabled = !!props.disabled;
+      var label = props.label || props.title || "";
+      return h(
+        "button",
+        {
+          type: "button",
+          role: "button",
+          "aria-pressed": on ? "true" : "false",
+          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
+          disabled,
+          title: props.title || label || void 0,
+          "aria-label": label || void 0,
+          onClick: function(e) {
+            e.preventDefault();
+            if (disabled) return;
+            if (typeof props.onClick === "function") props.onClick(!on);
+          }
+        },
+        pickIcon(props)
+      );
+    }
+    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
+  }
+});
+
+// packages/addons/lib/number-field.cjs
+var require_number_field = __commonJS({
+  "packages/addons/lib/number-field.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var NUM = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+    var TEXT = {
+      zh: {
+        required: "\u8BF7\u586B\u5199\u6570\u5B57",
+        invalid: "\u8BF7\u8F93\u5165\u6570\u5B57",
+        integer: "\u9700\u8981\u662F\u6574\u6570",
+        min: "\u4E0D\u80FD\u5C0F\u4E8E {min}",
+        max: "\u4E0D\u80FD\u5927\u4E8E {max}",
+        range: "\u9700\u8981\u5728 {min}\u2013{max} \u4E4B\u95F4",
+        step: "\u9700\u8981\u662F {step} \u7684\u500D\u6570",
+        unit: "\u5355\u4F4D"
+      },
+      en: {
+        required: "Please enter a number",
+        invalid: "Please enter a number",
+        integer: "Must be a whole number",
+        min: "Must be at least {min}",
+        max: "Must be at most {max}",
+        range: "Must be between {min} and {max}",
+        step: "Must be a multiple of {step}",
+        unit: "unit"
+      }
+    };
+    function messages(lang) {
+      return lang === "en" ? TEXT.en : TEXT.zh;
+    }
+    function fill(text, vars) {
+      return String(text).replace(/\{(\w+)\}/g, function(m, key) {
+        return vars && vars[key] !== void 0 ? String(vars[key]) : m;
+      });
+    }
+    function validateNumber(raw, opts) {
+      var o = opts || {};
+      var M = messages(o.lang);
+      var text = raw === null || raw === void 0 ? "" : String(raw).trim();
+      if (text === "") {
+        return o.allowEmpty ? { ok: true, value: null, error: "" } : { ok: false, value: null, error: M.required };
+      }
+      if (!NUM.test(text)) return { ok: false, value: null, error: M.invalid };
+      var n = Number(text);
+      if (!isFinite(n)) return { ok: false, value: null, error: M.invalid };
+      if (o.integer && Math.round(n) !== n) return { ok: false, value: null, error: M.integer };
+      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
+      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
+      if (hasMin && hasMax && n >= o.min && n <= o.max) {
+      } else if (hasMin && hasMax) {
+        return { ok: false, value: null, error: fill(M.range, { min: o.min, max: o.max }) };
+      } else if (hasMin && n < o.min) {
+        return { ok: false, value: null, error: fill(M.min, { min: o.min }) };
+      } else if (hasMax && n > o.max) {
+        return { ok: false, value: null, error: fill(M.max, { max: o.max }) };
+      }
+      if (o.step && Number(o.step) > 0) {
+        var q = n / Number(o.step);
+        if (Math.abs(q - Math.round(q)) > 1e-9) {
+          return { ok: false, value: null, error: fill(M.step, { step: o.step }) };
+        }
+      }
+      return { ok: true, value: n, error: "" };
+    }
+    function rangeHint(opts, lang) {
+      var o = opts || {};
+      var M = messages(lang);
+      var en = lang === "en";
+      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
+      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
+      var parts = [];
+      if (hasMin && hasMax) parts.push(String(o.min) + "\u2013" + String(o.max));
+      else if (hasMin) parts.push((en ? "\u2265 " : "\u2265 ") + String(o.min));
+      else if (hasMax) parts.push((en ? "\u2264 " : "\u2264 ") + String(o.max));
+      if (o.integer) parts.push(en ? "whole numbers" : "\u6574\u6570");
+      else if (o.step && Number(o.step) > 0) parts.push((en ? "step " : "\u6B65\u957F ") + String(o.step));
+      return parts.join(en ? ", " : "\uFF0C");
+    }
+    function NumberField(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang;
+      var M = messages(lang);
+      var text = props.value === null || props.value === void 0 ? "" : String(props.value);
+      var draftS = React2.useState(text);
+      var draft = draftS[0];
+      var setDraft = draftS[1];
+      var focusS = React2.useState(false);
+      var focused = focusS[0];
+      var setFocused = focusS[1];
+      var errS = React2.useState("");
+      var err = errS[0];
+      var setErr = errS[1];
+      var lastRef = React2.useRef(text);
+      var skipBlurRef = React2.useRef(false);
+      React2.useEffect(
+        function() {
+          if (focused) return;
+          if (lastRef.current === text) return;
+          lastRef.current = text;
+          setDraft(text);
+          setErr("");
+        },
+        [text, focused]
+      );
+      function commit(raw) {
+        var r = validateNumber(raw, props);
+        if (!r.ok) {
+          setErr(r.error);
+          if (typeof props.onValidChange === "function") props.onValidChange(false, r.error);
+          return false;
+        }
+        setErr("");
+        if (typeof props.onValidChange === "function") props.onValidChange(true, "");
+        var cur = props.value === null || props.value === void 0 ? null : Number(props.value);
+        if (r.value !== cur) {
+          lastRef.current = r.value === null ? "" : String(r.value);
+          if (typeof props.onCommit === "function") props.onCommit(r.value);
+        }
+        return true;
+      }
+      var hint = props.hint !== void 0 ? props.hint : rangeHint(props, lang);
+      var shown = props.hint === false ? "" : hint;
+      return h(
+        "span",
+        { className: "wbctl-num" + (props.wide ? " is-wide" : "") + (props.className ? " " + props.className : "") },
+        h(
+          "span",
+          { className: "wbctl-num-box" },
+          h("input", {
+            className: "wbctl-num-input" + (err ? " is-invalid" : ""),
+            type: "text",
+            inputMode: props.integer || Number(props.step) === 1 ? "numeric" : "decimal",
+            value: draft,
+            disabled: !!props.disabled,
+            placeholder: props.placeholder,
+            title: props.title,
+            "aria-label": props.ariaLabel,
+            "aria-invalid": err ? "true" : void 0,
+            onFocus: function() {
+              setFocused(true);
+            },
+            onChange: function(e) {
+              setDraft(e.target.value);
+              if (err) setErr("");
+              if (typeof props.onDraft === "function") props.onDraft(e.target.value);
+            },
+            onBlur: function() {
+              setFocused(false);
+              if (skipBlurRef.current) {
+                skipBlurRef.current = false;
+                return;
+              }
+              commit(draft);
+            },
+            onKeyDown: function(e) {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                if (e.target && e.target.blur) e.target.blur();
+              } else if (e.key === "Escape") {
+                e.preventDefault();
+                skipBlurRef.current = true;
+                setDraft(text);
+                setErr("");
+                if (e.target && e.target.blur) e.target.blur();
+              }
+            }
+          }),
+          props.unit ? h("span", { className: "wbctl-num-unit" }, props.unit) : null
+        ),
+        err ? h("span", { className: "wbctl-num-err", role: "alert" }, err) : shown ? h("span", { className: "wbctl-num-hint" }, shown) : null
+      );
+    }
+    var NUMBER_STYLES = [
+      ".wbctl-num{display:inline-flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}",
+      ".wbctl-num.is-wide{display:flex;width:100%}",
+      ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
+      ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
+      ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
+      ".wbctl-num-input:focus{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
+      ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
+      ".wbctl-num-input.is-invalid:focus{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
+      ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
+      ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
+      ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
+      ".wbctl-num-err{color:var(--wb-danger);font-size:11px;line-height:1.4}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-num-input{transition:none}}"
+    ];
+    module2.exports = {
+      NumberField,
+      validateNumber,
+      rangeHint,
+      messages,
+      styles: NUMBER_STYLES
+    };
+  }
+});
+
+// packages/addons/lib/client-common.cjs
+var require_client_common = __commonJS({
+  "packages/addons/lib/client-common.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createCommon(prefix) {
+      var p = String(prefix || "wb");
+      function unwrap(r) {
+        if (r && r.ok === false) {
+          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
+          if (r.code !== void 0) error.code = r.code;
+          error.payload = r;
+          throw error;
+        }
+        return r && r.result !== void 0 ? r.result : r;
+      }
+      function call(api, action, args) {
+        return Promise.resolve(api.call(action, args || {})).then(unwrap);
+      }
+      function errText(e) {
+        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
+        if (typeof e === "string") return e;
+        return e.message || e.error || String(e);
+      }
+      function fmtTime(ts, lang) {
+        if (!ts) return "\u2014";
+        try {
+          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
+        } catch (e) {
+          return String(ts);
+        }
+      }
+      function Btn(props) {
+        var h = props.h;
+        return h("button", {
+          type: props.type || "button",
+          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
+          disabled: props.disabled,
+          onClick: props.onClick,
+          title: props.title,
+          "aria-label": props["aria-label"],
+          children: props.children
+        });
+      }
+      function Field(props) {
+        var h = props.h;
+        return h("label", {
+          className: p + "-field",
+          children: [
+            h("span", { key: "label", className: p + "-label", children: props.label }),
+            props.children,
+            props.hint ? h("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
+          ]
+        });
+      }
+      function Notice(props) {
+        var h = props.h;
+        if (!props.text) return null;
+        return h("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
+      }
+      function Empty(props) {
+        var h = props.h;
+        return h("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
+      }
+      function Pill(props) {
+        var h = props.h;
+        return h("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
+      }
+      function Json(props) {
+        var h = props.h;
+        var text;
+        try {
+          text = JSON.stringify(props.value, null, 2);
+        } catch (e) {
+          text = String(props.value);
+        }
+        return h("pre", { className: p + "-json", children: text });
+      }
+      function useLoad(React2, api, action, args, deps) {
+        var s = React2.useState({ loading: true, data: null, error: "" });
+        var tick = React2.useState(0);
+        var refresh = function() {
+          tick[1](tick[0] + 1);
+        };
+        React2.useEffect(
+          function() {
+            var alive = true;
+            s[1]({ loading: true, data: null, error: "" });
+            call(api, action, args).then(function(data) {
+              if (alive) s[1]({ loading: false, data, error: "" });
+            }).catch(function(e) {
+              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
+            });
+            return function() {
+              alive = false;
+            };
+          },
+          (deps || []).concat([tick[0]])
+        );
+        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
+      }
+      return {
+        unwrap,
+        call,
+        errText,
+        fmtTime,
+        Switch: require_switch().Switch,
+        switchStyles: require_switch().styles,
+        IconToggle: require_icon_toggle().IconToggle,
+        iconToggleStyles: require_icon_toggle().styles,
+        NumberField: require_number_field().NumberField,
+        numberFieldStyles: require_number_field().styles,
+        validateNumber: require_number_field().validateNumber,
+        Btn,
+        Field,
+        Notice,
+        Empty,
+        Pill,
+        Json,
+        useLoad
+      };
+    };
+  }
+});
+
 // packages/addons/devtools/client/ui/styles.cjs
 var require_styles = __commonJS({
   "packages/addons/devtools/client/ui/styles.cjs"(exports2, module2) {
     "use strict";
     var baseStyles = require_client_base_styles();
+    var shared = require_client_common()("wbdt");
     var PREFIX = "wbdt";
     var MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
     module2.exports = baseStyles(PREFIX).concat([
@@ -1261,7 +1791,7 @@ var require_styles = __commonJS({
       ".wbdt-gutter{flex:0 0 auto;width:46px;overflow:hidden;border-right:1px solid var(--wb-line);background:var(--wb-surface)}",
       ".wbdt-gutter-inner{margin:0;padding:10px 6px 10px 0;text-align:right;font-family:" + MONO + ";font-size:12px;line-height:20px;color:var(--wb-muted);will-change:transform;user-select:none}",
       ".wbdt-code{position:relative;flex:1;min-width:0;min-height:120px}",
-      ".wbdt-pre{position:absolute;inset:0;margin:0;padding:10px 14px;overflow:hidden;pointer-events:none;white-space:pre;font-family:" + MONO + ";font-size:12px;line-height:20px;color:var(--wb-text, inherit)}",
+      ".wbdt-pre{position:absolute;inset:0;margin:0;padding:10px 14px;overflow:hidden;pointer-events:none;white-space:pre;font-family:" + MONO + ";font-size:12px;line-height:20px;color:inherit}",
       ".wbdt-pre-inner{white-space:pre;min-width:max-content;will-change:transform}",
       ".wbdt-input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:10px 14px;border:0;outline:none;resize:none;background:transparent;color:transparent;caret-color:var(--wb-accent);font-family:" + MONO + ";font-size:12px;line-height:20px;white-space:pre;overflow:auto;tab-size:2}",
       ".wbdt-input::placeholder{color:var(--wb-muted)}",
@@ -1285,6 +1815,24 @@ var require_styles = __commonJS({
       ".wbdt-enc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--wb-line);font-size:12px;font-weight:600}",
       ".wbdt-textarea{flex:1;min-height:120px;width:100%;resize:none;border:0;outline:none;background:var(--wb-card);color:inherit;padding:10px 14px;font-family:" + MONO + ";font-size:12px;line-height:20px;white-space:pre;overflow:auto}",
       ".wbdt-textarea::placeholder{color:var(--wb-muted)}",
+      // ---- 哈希 / HMAC ----
+      ".wbdt-hash{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}",
+      ".wbdt-hash-input{height:110px;flex:0 0 auto}",
+      ".wbdt-hash-key{display:flex;align-items:center;gap:8px}",
+      ".wbdt-hash-key label{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
+      ".wbdt-hash-key input{flex:1;min-width:0;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;padding:6px 10px;font-family:" + MONO + ";font-size:12px;outline:none}",
+      ".wbdt-hash-key input:focus-visible{border-color:var(--wb-accent)}",
+      ".wbdt-hash-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px}",
+      ".wbdt-hash-row{display:flex;align-items:center;gap:10px;padding:5px 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);min-width:0}",
+      ".wbdt-hash-name{font-size:11px;color:var(--wb-muted);flex:0 0 88px}",
+      ".wbdt-hash-value{flex:1;min-width:0;font-family:" + MONO + ";font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:text}",
+      ".wbdt-hash-copy{border:1px solid transparent;background:transparent;color:var(--wb-muted);border-radius:6px;padding:3px;cursor:pointer;display:inline-flex;align-items:center}",
+      ".wbdt-hash-copy:hover{color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+      ".wbdt-hash-copy:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbdt-hash-note{font-size:11px;color:var(--wb-muted);line-height:1.5}",
+      // ---- RSA 密钥对 ----
+      ".wbdt-rsa{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}",
+      ".wbdt-rsa-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}",
       // ---- 时间戳 ----
       ".wbdt-ts{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}",
       ".wbdt-ts-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}",
@@ -1294,9 +1842,21 @@ var require_styles = __commonJS({
       ".wbdt-ts-input{width:100%;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;padding:7px 10px;font-family:" + MONO + ";font-size:13px;outline:none}",
       ".wbdt-ts-input:focus-visible{border-color:var(--wb-accent)}",
       // ---- 窄屏：侧栏收成顶部一条，双栏回落单列 ----
-      "@media(max-width:860px){.wbdt-root{flex-direction:column}.wbdt-rail{width:100%;flex:0 0 auto;max-height:190px;border-right:0;border-bottom:1px solid var(--wb-border)}.wbdt-rail-head{padding:10px 12px 6px}.wbdt-rail-sub{display:none}.wbdt-panes{grid-template-columns:minmax(0,1fr)}.wbdt-enc-grid{grid-template-columns:minmax(0,1fr)}.wbdt-unit{padding:8px 10px 10px}}",
+      "@media(max-width:860px){.wbdt-root{flex-direction:column}.wbdt-rail{width:100%;flex:0 0 auto;max-height:190px;border-right:0;border-bottom:1px solid var(--wb-border)}.wbdt-rail-head{padding:10px 12px 6px}.wbdt-rail-sub{display:none}.wbdt-panes{grid-template-columns:minmax(0,1fr)}.wbdt-enc-grid{grid-template-columns:minmax(0,1fr)}.wbdt-rsa-grid{grid-template-columns:minmax(0,1fr)}.wbdt-unit{padding:8px 10px 10px}}",
+      // ---- bcrypt / 密码生成器 ----
+      ".wbdt-bcrypt-check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:2px}",
+      ".wbdt-bcrypt-input{flex:1 1 220px;min-width:0;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:6px 9px;font-family:" + MONO + ";font-size:12px;outline:none}",
+      ".wbdt-bcrypt-input:focus-visible{border-color:var(--wb-accent)}",
+      ".wbdt-pwd{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+      ".wbdt-pwd-switches{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}",
+      ".wbdt-pwd-panel{flex:1;min-height:72px;display:flex;align-items:center;border:1px dashed var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:12px 14px;overflow:auto}",
+      ".wbdt-pwd-value{font-family:" + MONO + ";font-size:15px;line-height:1.6;word-break:break-all;user-select:text}",
+      ".wbdt-pwd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:11px;color:var(--wb-muted)}",
+      ".wbdt-pwd-meta .wbdt-pill-weak{color:var(--wb-danger);border-color:var(--wb-danger)}",
+      ".wbdt-pwd-meta .wbdt-pill-medium{color:var(--wb-warn);border-color:var(--wb-warn)}",
+      ".wbdt-pwd-meta .wbdt-pill-strong{color:var(--wb-ok);border-color:var(--wb-ok)}",
       "@media(max-width:640px){.wbdt-btn-text{display:none}.wbdt-btn{padding:5px 8px}.wbdt-editor-foot{font-size:10px}.wbdt-toolbar-sep{display:none}}"
-    ]);
+    ].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []));
   }
 });
 
@@ -1343,6 +1903,75 @@ var require_i18n = __commonJS({
       groupJson: "\u6570\u636E\u683C\u5F0F",
       groupEnc: "\u7F16\u7801\u8F6C\u6362",
       groupTime: "\u65F6\u95F4",
+      groupCrypto: "\u52A0\u5BC6\u5DE5\u5177",
+      unitHash: "\u54C8\u5E0C / HMAC",
+      unitHashDesc: "\u4E00\u6B21\u7B97\u51FA MD5\u3001SHA\u3001SHA3\u3001RIPEMD160 \u516B\u79CD\u6458\u8981\uFF0C\u652F\u6301 HMAC",
+      hashModeHash: "\u6458\u8981",
+      hashModeHmac: "HMAC",
+      hashInput: "\u8F93\u5165\u6587\u672C",
+      hashInputPlaceholder: "\u8F93\u5165\u8981\u8BA1\u7B97\u6458\u8981\u7684\u6587\u672C\u2026",
+      hashKey: "\u5BC6\u94A5",
+      hashKeyPlaceholder: "HMAC \u5BC6\u94A5\uFF08\u6309 UTF-8 \u6587\u672C\u5904\u7406\uFF09",
+      hashEncoding: "\u8F93\u51FA\u7F16\u7801",
+      hashEmpty: "\u8F93\u5165\u5185\u5BB9\u540E\u8FD9\u91CC\u663E\u793A\u516B\u79CD\u6458\u8981",
+      hashNote: "SHA3 \u6309\u539F\u7AD9\u53E3\u5F84\u4E3A Keccak-512\uFF0C\u4E0E\u6807\u51C6 SHA3-512 \u586B\u5145\u4E0D\u540C",
+      unitAes: "AES / DES \u52A0\u89E3\u5BC6",
+      unitAesDesc: "CryptoJS \u53E3\u5F84\u7684\u5E26\u76D0 AES \u4E0E 3DES \u52A0\u89E3\u5BC6",
+      aesMode: "\u52A0\u89E3\u5BC6\u6A21\u5F0F",
+      aesEncrypt: "\u52A0\u5BC6",
+      aesDecrypt: "\u89E3\u5BC6",
+      aesPassword: "\u53E3\u4EE4",
+      aesPasswordPlaceholder: "\u8F93\u5165\u53E3\u4EE4\uFF08\u4E0D\u4FDD\u5B58\u3001\u4E0D\u4E0A\u4F20\uFF09",
+      aesInput: "\u660E\u6587",
+      aesCipher: "\u5BC6\u6587\uFF08Base64\uFF09",
+      aesResult: "\u89E3\u5BC6\u7ED3\u679C",
+      aesPlaceholder: "\u8F93\u5165\u8981\u52A0\u5BC6\u7684\u6587\u672C\u2026",
+      aesCipherPlaceholder: "\u7C98\u8D34 Base64 \u5BC6\u6587\u2026",
+      aesEmpty: "\u7ED3\u679C\u4F1A\u663E\u793A\u5728\u8FD9\u91CC",
+      aesBad: "\u89E3\u5BC6\u5931\u8D25\uFF1A\u53E3\u4EE4\u6216\u5BC6\u6587\u4E0D\u5339\u914D",
+      aesNote: "\u4E0E CryptoJS / openssl enc -md md5 \u7684\u5E26\u76D0\u683C\u5F0F\u4E92\u901A\uFF0C\u968F\u673A salt \u968F\u5BC6\u6587\u4FDD\u5B58",
+      unitRsa: "RSA \u5BC6\u94A5\u5BF9",
+      unitRsaDesc: "\u672C\u5730\u751F\u6210 RSA \u516C\u79C1\u94A5 PEM\uFF0C\u4E0D\u505A\u52A0\u89E3\u5BC6",
+      rsaBits: "\u4F4D\u6570",
+      rsaGenerate: "\u751F\u6210\u5BC6\u94A5\u5BF9",
+      rsaBusy: "\u751F\u6210\u4E2D\u2026",
+      rsaPublic: "\u516C\u94A5\uFF08PUBLIC KEY\uFF09",
+      rsaPrivate: "\u79C1\u94A5\uFF08RSA PRIVATE KEY\uFF09",
+      rsaEmpty: "\u70B9\u51FB\u300C\u751F\u6210\u5BC6\u94A5\u5BF9\u300D\u540E\u663E\u793A",
+      rsaFail: "\u751F\u6210\u5931\u8D25\uFF1A\u5F53\u524D\u6D4F\u89C8\u5668\u4E0D\u652F\u6301\u8BE5\u4F4D\u6570",
+      rsaDone: "\u5DF2\u751F\u6210\uFF0C\u7528\u65F6 %s ms",
+      rsaNote: "\u79C1\u94A5\u4E3A PKCS#1 \u683C\u5F0F\uFF08BEGIN RSA PRIVATE KEY\uFF09\uFF0C\u516C\u94A5\u4E3A SPKI\uFF1B\u751F\u6210\u8FC7\u7A0B\u4E0D\u8054\u7F51",
+      unitBcrypt: "bcrypt \u54C8\u5E0C",
+      unitBcryptDesc: "\u751F\u6210 bcrypt \u54C8\u5E0C\u5E76\u6821\u9A8C\u539F\u6587\u662F\u5426\u5339\u914D",
+      bcCost: "cost",
+      bcGenerate: "\u751F\u6210\u54C8\u5E0C",
+      bcBusy: "\u8BA1\u7B97\u4E2D\u2026",
+      bcInput: "\u660E\u6587",
+      bcInputPlaceholder: "\u8F93\u5165\u8981\u54C8\u5E0C\u7684\u53E3\u4EE4\u6216\u6587\u672C",
+      bcHash: "bcrypt \u54C8\u5E0C",
+      bcEmpty: "\u7ED3\u679C\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
+      bcCheck: "\u6821\u9A8C",
+      bcCheckText: "\u5F85\u6821\u9A8C\u660E\u6587",
+      bcCheckHash: "\u5F85\u6821\u9A8C\u54C8\u5E0C",
+      bcMatch: "\u6821\u9A8C\u901A\u8FC7\uFF1A\u54C8\u5E0C\u4E0E\u660E\u6587\u5339\u914D",
+      bcNoMatch: "\u6821\u9A8C\u5931\u8D25\uFF1A\u54C8\u5E0C\u4E0E\u660E\u6587\u4E0D\u5339\u914D",
+      bcFail: "\u54C8\u5E0C\u8BA1\u7B97\u5931\u8D25",
+      bcNote: "bcrypt \u53EA\u7528\u524D 72 \u5B57\u8282\uFF0C\u8D85\u957F\u53E3\u4EE4\u4F1A\u88AB\u622A\u65AD\uFF1Bcost \u8D8A\u5927\u8D8A\u6162\uFF0C\u9ED8\u8BA4 10\u3002",
+      unitPwd: "\u5BC6\u7801\u751F\u6210\u5668",
+      unitPwdDesc: "\u6309\u5B57\u7B26\u96C6\u4E0E\u957F\u5EA6\u751F\u6210\u968F\u673A\u5BC6\u7801\uFF0C\u5E76\u7ED9\u51FA\u71B5\u4E0E\u5F3A\u5EA6",
+      pwdLength: "\u957F\u5EA6",
+      pwdLower: "\u5C0F\u5199\u5B57\u6BCD",
+      pwdUpper: "\u5927\u5199\u5B57\u6BCD",
+      pwdDigits: "\u6570\u5B57",
+      pwdSymbols: "\u7B26\u53F7",
+      pwdGenerate: "\u91CD\u65B0\u751F\u6210",
+      pwdEmpty: "\u70B9\u51FB\u300C\u91CD\u65B0\u751F\u6210\u300D\u751F\u6210\u5BC6\u7801",
+      pwdWeak: "\u5F31",
+      pwdMedium: "\u4E2D",
+      pwdStrong: "\u5F3A",
+      pwdEntropy: "\u7EA6 %s bit \u71B5",
+      pwdAlphabet: "\u5B57\u7B26\u96C6 %s \u4E2A",
+      pwdNote: "\u4F7F\u7528 crypto.getRandomValues \u751F\u6210\uFF0C\u7ED3\u679C\u4E0D\u4E0A\u4F20\u3001\u4E0D\u4FDD\u5B58\uFF1B\u5173\u95ED\u6700\u540E\u4E00\u4E2A\u5B57\u7B26\u96C6\u65F6\u4F1A\u4FDD\u7559\u81F3\u5C11\u4E00\u4E2A\u3002",
       placeholderUnit: "\u8BE5\u5DE5\u5177\u8FD8\u5728\u5F00\u53D1\u4E2D",
       copy: "\u590D\u5236",
       copied: "\u5DF2\u590D\u5236",
@@ -1462,6 +2091,75 @@ var require_i18n = __commonJS({
       groupJson: "Data formats",
       groupEnc: "Encoding",
       groupTime: "Time",
+      groupCrypto: "Crypto",
+      unitHash: "Hash / HMAC",
+      unitHashDesc: "MD5, SHA, SHA3 and RIPEMD160 digests in one pass, with HMAC",
+      hashModeHash: "Hash",
+      hashModeHmac: "HMAC",
+      hashInput: "Input",
+      hashInputPlaceholder: "Text to digest\u2026",
+      hashKey: "Key",
+      hashKeyPlaceholder: "HMAC key (UTF-8 text)",
+      hashEncoding: "Output",
+      hashEmpty: "Eight digests appear here once you type",
+      hashNote: "SHA3 follows the original site: Keccak-512, not NIST SHA3-512 padding",
+      unitAes: "AES / DES",
+      unitAesDesc: "CryptoJS-compatible salted AES and 3DES",
+      aesMode: "Mode",
+      aesEncrypt: "Encrypt",
+      aesDecrypt: "Decrypt",
+      aesPassword: "Passphrase",
+      aesPasswordPlaceholder: "Passphrase (never stored or uploaded)",
+      aesInput: "Plain text",
+      aesCipher: "Cipher (Base64)",
+      aesResult: "Result",
+      aesPlaceholder: "Text to encrypt\u2026",
+      aesCipherPlaceholder: "Paste Base64 cipher\u2026",
+      aesEmpty: "The result appears here",
+      aesBad: "Decryption failed: wrong passphrase or cipher",
+      aesNote: "Interoperates with CryptoJS / openssl enc -md md5 salted format; the random salt travels with the cipher",
+      unitRsa: "RSA key pair",
+      unitRsaDesc: "Generate RSA PEM key pairs locally, no encryption",
+      rsaBits: "Bits",
+      rsaGenerate: "Generate",
+      rsaBusy: "Generating\u2026",
+      rsaPublic: "Public key (PUBLIC KEY)",
+      rsaPrivate: "Private key (RSA PRIVATE KEY)",
+      rsaEmpty: "Click Generate to create a key pair",
+      rsaFail: "Generation failed: this key size is unsupported here",
+      rsaDone: "Generated in %s ms",
+      rsaNote: "Private key is PKCS#1 (BEGIN RSA PRIVATE KEY), public key is SPKI; nothing leaves the page",
+      unitBcrypt: "bcrypt hash",
+      unitBcryptDesc: "Generate and verify bcrypt hashes",
+      bcCost: "cost",
+      bcGenerate: "Generate",
+      bcBusy: "Hashing\u2026",
+      bcInput: "Plain text",
+      bcInputPlaceholder: "Text to hash",
+      bcHash: "bcrypt hash",
+      bcEmpty: "Result appears here",
+      bcCheck: "Verify",
+      bcCheckText: "Plain text",
+      bcCheckHash: "Hash to verify",
+      bcMatch: "Match: the hash belongs to this text",
+      bcNoMatch: "No match: hash and text differ",
+      bcFail: "Hashing failed",
+      bcNote: "bcrypt only uses the first 72 bytes; cost higher is slower, default 10.",
+      unitPwd: "Password generator",
+      unitPwdDesc: "Generate random passwords by charset and length with entropy estimate",
+      pwdLength: "Length",
+      pwdLower: "Lowercase",
+      pwdUpper: "Uppercase",
+      pwdDigits: "Digits",
+      pwdSymbols: "Symbols",
+      pwdGenerate: "Regenerate",
+      pwdEmpty: "Press Regenerate to create a password",
+      pwdWeak: "Weak",
+      pwdMedium: "Medium",
+      pwdStrong: "Strong",
+      pwdEntropy: "~%s bits of entropy",
+      pwdAlphabet: "%s characters",
+      pwdNote: "Generated with crypto.getRandomValues, never uploaded or stored; at least one charset stays on.",
       placeholderUnit: "This tool is not ready yet",
       copy: "Copy",
       copied: "Copied",
@@ -2548,427 +3246,6 @@ var require_editor = __commonJS({
     module2.exports = Editor;
     module2.exports.countLines = countLines;
     module2.exports.caretLineColumn = caretLineColumn;
-  }
-});
-
-// packages/addons/lib/switch.cjs
-var require_switch = __commonJS({
-  "packages/addons/lib/switch.cjs"(exports2, module2) {
-    "use strict";
-    var SWITCH_STYLES = [
-      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted);cursor:pointer;user-select:none;border-radius:999px}",
-      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
-      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
-      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
-      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent)}",
-      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
-      ".wbctl-switch-text{white-space:nowrap}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
-    ];
-    function Switch(props) {
-      var h = props.h;
-      var on = props.checked === true || props.checked === "true";
-      var disabled = !!props.disabled;
-      var text = props.label;
-      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
-      return h(
-        "button",
-        {
-          type: "button",
-          role: "switch",
-          "aria-checked": on ? "true" : "false",
-          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title,
-          "aria-label": text ? void 0 : props.ariaLabel,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onChange === "function") props.onChange(!on);
-          }
-        },
-        h(
-          "span",
-          { className: "wbctl-switch-track", "aria-hidden": "true" },
-          h("span", { className: "wbctl-switch-knob" })
-        ),
-        text ? h("span", { className: "wbctl-switch-text" }, text) : null
-      );
-    }
-    module2.exports = { Switch, styles: SWITCH_STYLES };
-  }
-});
-
-// packages/addons/lib/icon-toggle.cjs
-var require_icon_toggle = __commonJS({
-  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
-    "use strict";
-    var ICON_TOGGLE_STYLES = [
-      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
-      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
-      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 46%,transparent);color:var(--wb-accent)}",
-      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 24%,transparent)}",
-      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
-    ];
-    function pickIcon(props) {
-      if (props.icon) return props.icon;
-      if (typeof props.Icon === "function" && props.name) {
-        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
-      }
-      return null;
-    }
-    function IconToggle(props) {
-      var h = props.h;
-      var on = props.on === true || props.on === "true";
-      var disabled = !!props.disabled;
-      var label = props.label || props.title || "";
-      return h(
-        "button",
-        {
-          type: "button",
-          role: "button",
-          "aria-pressed": on ? "true" : "false",
-          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title || label || void 0,
-          "aria-label": label || void 0,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onClick === "function") props.onClick(!on);
-          }
-        },
-        pickIcon(props)
-      );
-    }
-    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
-  }
-});
-
-// packages/addons/lib/number-field.cjs
-var require_number_field = __commonJS({
-  "packages/addons/lib/number-field.cjs"(exports2, module2) {
-    "use strict";
-    var React2 = require("react");
-    var NUM = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
-    var TEXT = {
-      zh: {
-        required: "\u8BF7\u586B\u5199\u6570\u5B57",
-        invalid: "\u8BF7\u8F93\u5165\u6570\u5B57",
-        integer: "\u9700\u8981\u662F\u6574\u6570",
-        min: "\u4E0D\u80FD\u5C0F\u4E8E {min}",
-        max: "\u4E0D\u80FD\u5927\u4E8E {max}",
-        range: "\u9700\u8981\u5728 {min}\u2013{max} \u4E4B\u95F4",
-        step: "\u9700\u8981\u662F {step} \u7684\u500D\u6570",
-        unit: "\u5355\u4F4D"
-      },
-      en: {
-        required: "Please enter a number",
-        invalid: "Please enter a number",
-        integer: "Must be a whole number",
-        min: "Must be at least {min}",
-        max: "Must be at most {max}",
-        range: "Must be between {min} and {max}",
-        step: "Must be a multiple of {step}",
-        unit: "unit"
-      }
-    };
-    function messages(lang) {
-      return lang === "en" ? TEXT.en : TEXT.zh;
-    }
-    function fill(text, vars) {
-      return String(text).replace(/\{(\w+)\}/g, function(m, key) {
-        return vars && vars[key] !== void 0 ? String(vars[key]) : m;
-      });
-    }
-    function validateNumber(raw, opts) {
-      var o = opts || {};
-      var M = messages(o.lang);
-      var text = raw === null || raw === void 0 ? "" : String(raw).trim();
-      if (text === "") {
-        return o.allowEmpty ? { ok: true, value: null, error: "" } : { ok: false, value: null, error: M.required };
-      }
-      if (!NUM.test(text)) return { ok: false, value: null, error: M.invalid };
-      var n = Number(text);
-      if (!isFinite(n)) return { ok: false, value: null, error: M.invalid };
-      if (o.integer && Math.round(n) !== n) return { ok: false, value: null, error: M.integer };
-      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
-      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
-      if (hasMin && hasMax && n >= o.min && n <= o.max) {
-      } else if (hasMin && hasMax) {
-        return { ok: false, value: null, error: fill(M.range, { min: o.min, max: o.max }) };
-      } else if (hasMin && n < o.min) {
-        return { ok: false, value: null, error: fill(M.min, { min: o.min }) };
-      } else if (hasMax && n > o.max) {
-        return { ok: false, value: null, error: fill(M.max, { max: o.max }) };
-      }
-      if (o.step && Number(o.step) > 0) {
-        var q = n / Number(o.step);
-        if (Math.abs(q - Math.round(q)) > 1e-9) {
-          return { ok: false, value: null, error: fill(M.step, { step: o.step }) };
-        }
-      }
-      return { ok: true, value: n, error: "" };
-    }
-    function rangeHint(opts, lang) {
-      var o = opts || {};
-      var M = messages(lang);
-      var en = lang === "en";
-      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
-      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
-      var parts = [];
-      if (hasMin && hasMax) parts.push(String(o.min) + "\u2013" + String(o.max));
-      else if (hasMin) parts.push((en ? "\u2265 " : "\u2265 ") + String(o.min));
-      else if (hasMax) parts.push((en ? "\u2264 " : "\u2264 ") + String(o.max));
-      if (o.integer) parts.push(en ? "whole numbers" : "\u6574\u6570");
-      else if (o.step && Number(o.step) > 0) parts.push((en ? "step " : "\u6B65\u957F ") + String(o.step));
-      return parts.join(en ? ", " : "\uFF0C");
-    }
-    function NumberField(props) {
-      var h = props.h || React2.createElement;
-      var lang = props.lang;
-      var M = messages(lang);
-      var text = props.value === null || props.value === void 0 ? "" : String(props.value);
-      var draftS = React2.useState(text);
-      var draft = draftS[0];
-      var setDraft = draftS[1];
-      var focusS = React2.useState(false);
-      var focused = focusS[0];
-      var setFocused = focusS[1];
-      var errS = React2.useState("");
-      var err = errS[0];
-      var setErr = errS[1];
-      var lastRef = React2.useRef(text);
-      var skipBlurRef = React2.useRef(false);
-      React2.useEffect(
-        function() {
-          if (focused) return;
-          if (lastRef.current === text) return;
-          lastRef.current = text;
-          setDraft(text);
-          setErr("");
-        },
-        [text, focused]
-      );
-      function commit(raw) {
-        var r = validateNumber(raw, props);
-        if (!r.ok) {
-          setErr(r.error);
-          if (typeof props.onValidChange === "function") props.onValidChange(false, r.error);
-          return false;
-        }
-        setErr("");
-        if (typeof props.onValidChange === "function") props.onValidChange(true, "");
-        var cur = props.value === null || props.value === void 0 ? null : Number(props.value);
-        if (r.value !== cur) {
-          lastRef.current = r.value === null ? "" : String(r.value);
-          if (typeof props.onCommit === "function") props.onCommit(r.value);
-        }
-        return true;
-      }
-      var hint = props.hint !== void 0 ? props.hint : rangeHint(props, lang);
-      var shown = props.hint === false ? "" : hint;
-      return h(
-        "span",
-        { className: "wbctl-num" + (props.wide ? " is-wide" : "") + (props.className ? " " + props.className : "") },
-        h(
-          "span",
-          { className: "wbctl-num-box" },
-          h("input", {
-            className: "wbctl-num-input" + (err ? " is-invalid" : ""),
-            type: "text",
-            inputMode: props.integer || Number(props.step) === 1 ? "numeric" : "decimal",
-            value: draft,
-            disabled: !!props.disabled,
-            placeholder: props.placeholder,
-            title: props.title,
-            "aria-label": props.ariaLabel,
-            "aria-invalid": err ? "true" : void 0,
-            onFocus: function() {
-              setFocused(true);
-            },
-            onChange: function(e) {
-              setDraft(e.target.value);
-              if (err) setErr("");
-              if (typeof props.onDraft === "function") props.onDraft(e.target.value);
-            },
-            onBlur: function() {
-              setFocused(false);
-              if (skipBlurRef.current) {
-                skipBlurRef.current = false;
-                return;
-              }
-              commit(draft);
-            },
-            onKeyDown: function(e) {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                if (e.target && e.target.blur) e.target.blur();
-              } else if (e.key === "Escape") {
-                e.preventDefault();
-                skipBlurRef.current = true;
-                setDraft(text);
-                setErr("");
-                if (e.target && e.target.blur) e.target.blur();
-              }
-            }
-          }),
-          props.unit ? h("span", { className: "wbctl-num-unit" }, props.unit) : null
-        ),
-        err ? h("span", { className: "wbctl-num-err", role: "alert" }, err) : shown ? h("span", { className: "wbctl-num-hint" }, shown) : null
-      );
-    }
-    var NUMBER_STYLES = [
-      ".wbctl-num{display:inline-flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}",
-      ".wbctl-num.is-wide{display:flex;width:100%}",
-      ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
-      ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
-      ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
-      ".wbctl-num-input:focus{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
-      ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
-      ".wbctl-num-input.is-invalid:focus{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
-      ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
-      ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
-      ".wbctl-num-err{color:var(--wb-danger);font-size:11px;line-height:1.4}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-num-input{transition:none}}"
-    ];
-    module2.exports = {
-      NumberField,
-      validateNumber,
-      rangeHint,
-      messages,
-      styles: NUMBER_STYLES
-    };
-  }
-});
-
-// packages/addons/lib/client-common.cjs
-var require_client_common = __commonJS({
-  "packages/addons/lib/client-common.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createCommon(prefix) {
-      var p = String(prefix || "wb");
-      function unwrap(r) {
-        if (r && r.ok === false) {
-          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
-          if (r.code !== void 0) error.code = r.code;
-          error.payload = r;
-          throw error;
-        }
-        return r && r.result !== void 0 ? r.result : r;
-      }
-      function call(api, action, args) {
-        return Promise.resolve(api.call(action, args || {})).then(unwrap);
-      }
-      function errText(e) {
-        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
-      function fmtTime(ts, lang) {
-        if (!ts) return "\u2014";
-        try {
-          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
-        } catch (e) {
-          return String(ts);
-        }
-      }
-      function Btn(props) {
-        var h = props.h;
-        return h("button", {
-          type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
-          disabled: props.disabled,
-          onClick: props.onClick,
-          title: props.title,
-          "aria-label": props["aria-label"],
-          children: props.children
-        });
-      }
-      function Field(props) {
-        var h = props.h;
-        return h("label", {
-          className: p + "-field",
-          children: [
-            h("span", { key: "label", className: p + "-label", children: props.label }),
-            props.children,
-            props.hint ? h("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
-          ]
-        });
-      }
-      function Notice(props) {
-        var h = props.h;
-        if (!props.text) return null;
-        return h("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
-      }
-      function Empty(props) {
-        var h = props.h;
-        return h("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
-      }
-      function Pill(props) {
-        var h = props.h;
-        return h("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
-      }
-      function Json(props) {
-        var h = props.h;
-        var text;
-        try {
-          text = JSON.stringify(props.value, null, 2);
-        } catch (e) {
-          text = String(props.value);
-        }
-        return h("pre", { className: p + "-json", children: text });
-      }
-      function useLoad(React2, api, action, args, deps) {
-        var s = React2.useState({ loading: true, data: null, error: "" });
-        var tick = React2.useState(0);
-        var refresh = function() {
-          tick[1](tick[0] + 1);
-        };
-        React2.useEffect(
-          function() {
-            var alive = true;
-            s[1]({ loading: true, data: null, error: "" });
-            call(api, action, args).then(function(data) {
-              if (alive) s[1]({ loading: false, data, error: "" });
-            }).catch(function(e) {
-              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
-            });
-            return function() {
-              alive = false;
-            };
-          },
-          (deps || []).concat([tick[0]])
-        );
-        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
-      }
-      return {
-        unwrap,
-        call,
-        errText,
-        fmtTime,
-        Switch: require_switch().Switch,
-        switchStyles: require_switch().styles,
-        IconToggle: require_icon_toggle().IconToggle,
-        iconToggleStyles: require_icon_toggle().styles,
-        NumberField: require_number_field().NumberField,
-        numberFieldStyles: require_number_field().styles,
-        validateNumber: require_number_field().validateNumber,
-        Btn,
-        Field,
-        Notice,
-        Empty,
-        Pill,
-        Json,
-        useLoad
-      };
-    };
   }
 });
 
@@ -4884,6 +5161,5078 @@ var require_encoding = __commonJS({
   }
 });
 
+// packages/addons/devtools/client/units/hash/md5.cjs
+var require_md5 = __commonJS({
+  "packages/addons/devtools/client/units/hash/md5.cjs"(exports2, module2) {
+    "use strict";
+    var MD5_S = [
+      7,
+      12,
+      17,
+      22,
+      7,
+      12,
+      17,
+      22,
+      7,
+      12,
+      17,
+      22,
+      7,
+      12,
+      17,
+      22,
+      5,
+      9,
+      14,
+      20,
+      5,
+      9,
+      14,
+      20,
+      5,
+      9,
+      14,
+      20,
+      5,
+      9,
+      14,
+      20,
+      4,
+      11,
+      16,
+      23,
+      4,
+      11,
+      16,
+      23,
+      4,
+      11,
+      16,
+      23,
+      4,
+      11,
+      16,
+      23,
+      6,
+      10,
+      15,
+      21,
+      6,
+      10,
+      15,
+      21,
+      6,
+      10,
+      15,
+      21,
+      6,
+      10,
+      15,
+      21
+    ];
+    var MD5_K = new Uint32Array(64);
+    for (k = 0; k < 64; k += 1) MD5_K[k] = Math.floor(Math.abs(Math.sin(k + 1)) * 4294967296) >>> 0;
+    var k;
+    function padded(bytes) {
+      var len = bytes.length;
+      var total = ((len + 8 >> 6) + 1) * 64;
+      var buf = new Uint8Array(total);
+      buf.set(bytes, 0);
+      buf[len] = 128;
+      var bits = len * 8;
+      var low = bits >>> 0;
+      var high = Math.floor(bits / 4294967296) >>> 0;
+      buf[total - 8] = low & 255;
+      buf[total - 7] = low >>> 8 & 255;
+      buf[total - 6] = low >>> 16 & 255;
+      buf[total - 5] = low >>> 24 & 255;
+      buf[total - 4] = high & 255;
+      buf[total - 3] = high >>> 8 & 255;
+      buf[total - 2] = high >>> 16 & 255;
+      buf[total - 1] = high >>> 24 & 255;
+      return buf;
+    }
+    module2.exports = function md5(bytes) {
+      var buf = padded(bytes);
+      var a0 = 1732584193;
+      var b0 = 4023233417;
+      var c0 = 2562383102;
+      var d0 = 271733878;
+      var M = new Uint32Array(16);
+      for (var off = 0; off < buf.length; off += 64) {
+        for (var j = 0; j < 16; j += 1) {
+          var p = off + j * 4;
+          M[j] = (buf[p] | buf[p + 1] << 8 | buf[p + 2] << 16 | buf[p + 3] << 24) >>> 0;
+        }
+        var a = a0;
+        var b = b0;
+        var c = c0;
+        var d = d0;
+        for (var i = 0; i < 64; i += 1) {
+          var f;
+          var g;
+          if (i < 16) {
+            f = b & c | ~b & d;
+            g = i;
+          } else if (i < 32) {
+            f = d & b | ~d & c;
+            g = (5 * i + 1) % 16;
+          } else if (i < 48) {
+            f = b ^ c ^ d;
+            g = (3 * i + 5) % 16;
+          } else {
+            f = c ^ (b | ~d);
+            g = 7 * i % 16;
+          }
+          var sum = a + f + MD5_K[i] + M[g] >>> 0;
+          var s = MD5_S[i];
+          a = d;
+          d = c;
+          c = b;
+          b = b + ((sum << s | sum >>> 32 - s) >>> 0) >>> 0;
+        }
+        a0 = a0 + a >>> 0;
+        b0 = b0 + b >>> 0;
+        c0 = c0 + c >>> 0;
+        d0 = d0 + d >>> 0;
+      }
+      var out = new Uint8Array(16);
+      [a0, b0, c0, d0].forEach(function(word, idx) {
+        out[idx * 4] = word & 255;
+        out[idx * 4 + 1] = word >>> 8 & 255;
+        out[idx * 4 + 2] = word >>> 16 & 255;
+        out[idx * 4 + 3] = word >>> 24 & 255;
+      });
+      return out;
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/sha1.cjs
+var require_sha1 = __commonJS({
+  "packages/addons/devtools/client/units/hash/sha1.cjs"(exports2, module2) {
+    "use strict";
+    function padded(bytes) {
+      var len = bytes.length;
+      var total = ((len + 8 >> 6) + 1) * 64;
+      var buf = new Uint8Array(total);
+      buf.set(bytes, 0);
+      buf[len] = 128;
+      var bits = len * 8;
+      var high = Math.floor(bits / 4294967296) >>> 0;
+      buf[total - 8] = high >>> 24 & 255;
+      buf[total - 7] = high >>> 16 & 255;
+      buf[total - 6] = high >>> 8 & 255;
+      buf[total - 5] = high & 255;
+      buf[total - 4] = bits >>> 24 & 255;
+      buf[total - 3] = bits >>> 16 & 255;
+      buf[total - 2] = bits >>> 8 & 255;
+      buf[total - 1] = bits & 255;
+      return buf;
+    }
+    module2.exports = function sha1(bytes) {
+      var buf = padded(bytes);
+      var h0 = 1732584193;
+      var h1 = 4023233417;
+      var h2 = 2562383102;
+      var h3 = 271733878;
+      var h4 = 3285377520;
+      var W = new Uint32Array(80);
+      for (var off = 0; off < buf.length; off += 64) {
+        for (var i = 0; i < 16; i += 1) {
+          var p = off + i * 4;
+          W[i] = (buf[p] << 24 | buf[p + 1] << 16 | buf[p + 2] << 8 | buf[p + 3]) >>> 0;
+        }
+        for (var j = 16; j < 80; j += 1) {
+          var x = W[j - 3] ^ W[j - 8] ^ W[j - 14] ^ W[j - 16];
+          W[j] = (x << 1 | x >>> 31) >>> 0;
+        }
+        var a = h0;
+        var b = h1;
+        var c = h2;
+        var d = h3;
+        var e = h4;
+        for (var k = 0; k < 80; k += 1) {
+          var f;
+          var kk;
+          if (k < 20) {
+            f = b & c | ~b & d;
+            kk = 1518500249;
+          } else if (k < 40) {
+            f = b ^ c ^ d;
+            kk = 1859775393;
+          } else if (k < 60) {
+            f = b & c | b & d | c & d;
+            kk = 2400959708;
+          } else {
+            f = b ^ c ^ d;
+            kk = 3395469782;
+          }
+          var temp = (a << 5 | a >>> 27) + f + e + kk + W[k] >>> 0;
+          e = d;
+          d = c;
+          c = (b << 30 | b >>> 2) >>> 0;
+          b = a;
+          a = temp;
+        }
+        h0 = h0 + a >>> 0;
+        h1 = h1 + b >>> 0;
+        h2 = h2 + c >>> 0;
+        h3 = h3 + d >>> 0;
+        h4 = h4 + e >>> 0;
+      }
+      var out = new Uint8Array(20);
+      [h0, h1, h2, h3, h4].forEach(function(word, idx) {
+        out[idx * 4] = word >>> 24 & 255;
+        out[idx * 4 + 1] = word >>> 16 & 255;
+        out[idx * 4 + 2] = word >>> 8 & 255;
+        out[idx * 4 + 3] = word & 255;
+      });
+      return out;
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/sha256.cjs
+var require_sha256 = __commonJS({
+  "packages/addons/devtools/client/units/hash/sha256.cjs"(exports2, module2) {
+    "use strict";
+    var K = [
+      1116352408,
+      1899447441,
+      3049323471,
+      3921009573,
+      961987163,
+      1508970993,
+      2453635748,
+      2870763221,
+      3624381080,
+      310598401,
+      607225278,
+      1426881987,
+      1925078388,
+      2162078206,
+      2614888103,
+      3248222580,
+      3835390401,
+      4022224774,
+      264347078,
+      604807628,
+      770255983,
+      1249150122,
+      1555081692,
+      1996064986,
+      2554220882,
+      2821834349,
+      2952996808,
+      3210313671,
+      3336571891,
+      3584528711,
+      113926993,
+      338241895,
+      666307205,
+      773529912,
+      1294757372,
+      1396182291,
+      1695183700,
+      1986661051,
+      2177026350,
+      2456956037,
+      2730485921,
+      2820302411,
+      3259730800,
+      3345764771,
+      3516065817,
+      3600352804,
+      4094571909,
+      275423344,
+      430227734,
+      506948616,
+      659060556,
+      883997877,
+      958139571,
+      1322822218,
+      1537002063,
+      1747873779,
+      1955562222,
+      2024104815,
+      2227730452,
+      2361852424,
+      2428436474,
+      2756734187,
+      3204031479,
+      3329325298
+    ];
+    var IV256 = [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225];
+    var IV224 = [3238371032, 914150663, 812702999, 4144912697, 4290775857, 1750603025, 1694076839, 3204075428];
+    function core(bytes, iv, outBytes) {
+      var len = bytes.length;
+      var total = ((len + 8 >> 6) + 1) * 64;
+      var buf = new Uint8Array(total);
+      buf.set(bytes, 0);
+      buf[len] = 128;
+      var bits = len * 8;
+      var high = Math.floor(bits / 4294967296) >>> 0;
+      buf[total - 8] = high >>> 24 & 255;
+      buf[total - 7] = high >>> 16 & 255;
+      buf[total - 6] = high >>> 8 & 255;
+      buf[total - 5] = high & 255;
+      buf[total - 4] = bits >>> 24 & 255;
+      buf[total - 3] = bits >>> 16 & 255;
+      buf[total - 2] = bits >>> 8 & 255;
+      buf[total - 1] = bits & 255;
+      var h = new Uint32Array(iv);
+      var W = new Uint32Array(64);
+      for (var off = 0; off < buf.length; off += 64) {
+        for (var i = 0; i < 16; i += 1) {
+          var p = off + i * 4;
+          W[i] = (buf[p] << 24 | buf[p + 1] << 16 | buf[p + 2] << 8 | buf[p + 3]) >>> 0;
+        }
+        for (var j = 16; j < 64; j += 1) {
+          var w15 = W[j - 15];
+          var w2 = W[j - 2];
+          var s0 = (w15 >>> 7 | w15 << 25) ^ (w15 >>> 18 | w15 << 14) ^ w15 >>> 3;
+          var s1 = (w2 >>> 17 | w2 << 15) ^ (w2 >>> 19 | w2 << 13) ^ w2 >>> 10;
+          W[j] = W[j - 16] + s0 + W[j - 7] + s1 >>> 0;
+        }
+        var a = h[0];
+        var b = h[1];
+        var c = h[2];
+        var d = h[3];
+        var e = h[4];
+        var f = h[5];
+        var g = h[6];
+        var hh = h[7];
+        for (var k = 0; k < 64; k += 1) {
+          var S1 = (e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7);
+          var ch = e & f ^ ~e & g;
+          var t1 = hh + S1 + ch + K[k] + W[k] >>> 0;
+          var S0 = (a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10);
+          var maj = a & b ^ a & c ^ b & c;
+          var t2 = S0 + maj >>> 0;
+          hh = g;
+          g = f;
+          f = e;
+          e = d + t1 >>> 0;
+          d = c;
+          c = b;
+          b = a;
+          a = t1 + t2 >>> 0;
+        }
+        h[0] = h[0] + a >>> 0;
+        h[1] = h[1] + b >>> 0;
+        h[2] = h[2] + c >>> 0;
+        h[3] = h[3] + d >>> 0;
+        h[4] = h[4] + e >>> 0;
+        h[5] = h[5] + f >>> 0;
+        h[6] = h[6] + g >>> 0;
+        h[7] = h[7] + hh >>> 0;
+      }
+      var out = new Uint8Array(outBytes);
+      for (var n = 0; n < outBytes; n += 1) out[n] = h[n >> 2] >>> 24 - n % 4 * 8 & 255;
+      return out;
+    }
+    module2.exports = {
+      sha224: function(bytes) {
+        return core(bytes, IV224, 28);
+      },
+      sha256: function(bytes) {
+        return core(bytes, IV256, 32);
+      }
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/sha512.cjs
+var require_sha512 = __commonJS({
+  "packages/addons/devtools/client/units/hash/sha512.cjs"(exports2, module2) {
+    "use strict";
+    var MASK64 = 0xffffffffffffffffn;
+    var K = [
+      0x428a2f98d728ae22n,
+      0x7137449123ef65cdn,
+      0xb5c0fbcfec4d3b2fn,
+      0xe9b5dba58189dbbcn,
+      0x3956c25bf348b538n,
+      0x59f111f1b605d019n,
+      0x923f82a4af194f9bn,
+      0xab1c5ed5da6d8118n,
+      0xd807aa98a3030242n,
+      0x12835b0145706fben,
+      0x243185be4ee4b28cn,
+      0x550c7dc3d5ffb4e2n,
+      0x72be5d74f27b896fn,
+      0x80deb1fe3b1696b1n,
+      0x9bdc06a725c71235n,
+      0xc19bf174cf692694n,
+      0xe49b69c19ef14ad2n,
+      0xefbe4786384f25e3n,
+      0x0fc19dc68b8cd5b5n,
+      0x240ca1cc77ac9c65n,
+      0x2de92c6f592b0275n,
+      0x4a7484aa6ea6e483n,
+      0x5cb0a9dcbd41fbd4n,
+      0x76f988da831153b5n,
+      0x983e5152ee66dfabn,
+      0xa831c66d2db43210n,
+      0xb00327c898fb213fn,
+      0xbf597fc7beef0ee4n,
+      0xc6e00bf33da88fc2n,
+      0xd5a79147930aa725n,
+      0x06ca6351e003826fn,
+      0x142929670a0e6e70n,
+      0x27b70a8546d22ffcn,
+      0x2e1b21385c26c926n,
+      0x4d2c6dfc5ac42aedn,
+      0x53380d139d95b3dfn,
+      0x650a73548baf63den,
+      0x766a0abb3c77b2a8n,
+      0x81c2c92e47edaee6n,
+      0x92722c851482353bn,
+      0xa2bfe8a14cf10364n,
+      0xa81a664bbc423001n,
+      0xc24b8b70d0f89791n,
+      0xc76c51a30654be30n,
+      0xd192e819d6ef5218n,
+      0xd69906245565a910n,
+      0xf40e35855771202an,
+      0x106aa07032bbd1b8n,
+      0x19a4c116b8d2d0c8n,
+      0x1e376c085141ab53n,
+      0x2748774cdf8eeb99n,
+      0x34b0bcb5e19b48a8n,
+      0x391c0cb3c5c95a63n,
+      0x4ed8aa4ae3418acbn,
+      0x5b9cca4f7763e373n,
+      0x682e6ff3d6b2b8a3n,
+      0x748f82ee5defb2fcn,
+      0x78a5636f43172f60n,
+      0x84c87814a1f0ab72n,
+      0x8cc702081a6439ecn,
+      0x90befffa23631e28n,
+      0xa4506cebde82bde9n,
+      0xbef9a3f7b2c67915n,
+      0xc67178f2e372532bn,
+      0xca273eceea26619cn,
+      0xd186b8c721c0c207n,
+      0xeada7dd6cde0eb1en,
+      0xf57d4f7fee6ed178n,
+      0x06f067aa72176fban,
+      0x0a637dc5a2c898a6n,
+      0x113f9804bef90daen,
+      0x1b710b35131c471bn,
+      0x28db77f523047d84n,
+      0x32caab7b40c72493n,
+      0x3c9ebe0a15c9bebcn,
+      0x431d67c49c100d4cn,
+      0x4cc5d4becb3e42b6n,
+      0x597f299cfc657e2an,
+      0x5fcb6fab3ad6faecn,
+      0x6c44198c4a475817n
+    ];
+    var IV512 = [
+      0x6a09e667f3bcc908n,
+      0xbb67ae8584caa73bn,
+      0x3c6ef372fe94f82bn,
+      0xa54ff53a5f1d36f1n,
+      0x510e527fade682d1n,
+      0x9b05688c2b3e6c1fn,
+      0x1f83d9abfb41bd6bn,
+      0x5be0cd19137e2179n
+    ];
+    var IV384 = [
+      0xcbbb9d5dc1059ed8n,
+      0x629a292a367cd507n,
+      0x9159015a3070dd17n,
+      0x152fecd8f70e5939n,
+      0x67332667ffc00b31n,
+      0x8eb44a8768581511n,
+      0xdb0c2e0d64f98fa7n,
+      0x47b5481dbefa4fa4n
+    ];
+    function rotr64(x, n) {
+      var k = BigInt(n);
+      return (x >> k | x << 64n - k) & MASK64;
+    }
+    function core(bytes, iv, outBytes) {
+      var len = bytes.length;
+      var total = Math.ceil((len + 9) / 128) * 128;
+      var buf = new Uint8Array(total);
+      buf.set(bytes, 0);
+      buf[len] = 128;
+      var bits = BigInt(len) * 8n;
+      for (var b = 0; b < 16; b += 1) {
+        buf[total - 1 - b] = Number(bits >> BigInt(b * 8) & 0xffn);
+      }
+      var h = iv.slice();
+      var W = new Array(80);
+      for (var off = 0; off < total; off += 128) {
+        for (var i = 0; i < 16; i += 1) {
+          var p = off + i * 8;
+          var w = 0n;
+          for (var q = 0; q < 8; q += 1) w = w << 8n | BigInt(buf[p + q]);
+          W[i] = w;
+        }
+        for (var j = 16; j < 80; j += 1) {
+          var w15 = W[j - 15];
+          var w2 = W[j - 2];
+          var s0 = rotr64(w15, 1) ^ rotr64(w15, 8) ^ w15 >> 7n;
+          var s1 = rotr64(w2, 19) ^ rotr64(w2, 61) ^ w2 >> 6n;
+          W[j] = W[j - 16] + s0 + W[j - 7] + s1 & MASK64;
+        }
+        var a = h[0];
+        var bb = h[1];
+        var c = h[2];
+        var d = h[3];
+        var e = h[4];
+        var f = h[5];
+        var g = h[6];
+        var hh = h[7];
+        for (var k = 0; k < 80; k += 1) {
+          var S1 = rotr64(e, 14) ^ rotr64(e, 18) ^ rotr64(e, 41);
+          var ch = e & f ^ ~e & MASK64 & g;
+          var t1 = hh + S1 + ch + K[k] + W[k] & MASK64;
+          var S0 = rotr64(a, 28) ^ rotr64(a, 34) ^ rotr64(a, 39);
+          var maj = a & bb ^ a & c ^ bb & c;
+          var t2 = S0 + maj & MASK64;
+          hh = g;
+          g = f;
+          f = e;
+          e = d + t1 & MASK64;
+          d = c;
+          c = bb;
+          bb = a;
+          a = t1 + t2 & MASK64;
+        }
+        h[0] = h[0] + a & MASK64;
+        h[1] = h[1] + bb & MASK64;
+        h[2] = h[2] + c & MASK64;
+        h[3] = h[3] + d & MASK64;
+        h[4] = h[4] + e & MASK64;
+        h[5] = h[5] + f & MASK64;
+        h[6] = h[6] + g & MASK64;
+        h[7] = h[7] + hh & MASK64;
+      }
+      var out = new Uint8Array(outBytes);
+      for (var n = 0; n < outBytes; n += 1) {
+        out[n] = Number(h[n >> 3] >> BigInt(56 - n % 8 * 8) & 0xffn);
+      }
+      return out;
+    }
+    module2.exports = {
+      sha384: function(bytes) {
+        return core(bytes, IV384, 48);
+      },
+      sha512: function(bytes) {
+        return core(bytes, IV512, 64);
+      }
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/ripemd160.cjs
+var require_ripemd160 = __commonJS({
+  "packages/addons/devtools/client/units/hash/ripemd160.cjs"(exports2, module2) {
+    "use strict";
+    var R1 = [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      7,
+      4,
+      13,
+      1,
+      10,
+      6,
+      15,
+      3,
+      12,
+      0,
+      9,
+      5,
+      2,
+      14,
+      11,
+      8,
+      3,
+      10,
+      14,
+      4,
+      9,
+      15,
+      8,
+      1,
+      2,
+      7,
+      0,
+      6,
+      13,
+      11,
+      5,
+      12,
+      1,
+      9,
+      11,
+      10,
+      0,
+      8,
+      12,
+      4,
+      13,
+      3,
+      7,
+      15,
+      14,
+      5,
+      6,
+      2,
+      4,
+      0,
+      5,
+      9,
+      7,
+      12,
+      2,
+      10,
+      14,
+      1,
+      3,
+      8,
+      11,
+      6,
+      15,
+      13
+    ];
+    var R2 = [
+      5,
+      14,
+      7,
+      0,
+      9,
+      2,
+      11,
+      4,
+      13,
+      6,
+      15,
+      8,
+      1,
+      10,
+      3,
+      12,
+      6,
+      11,
+      3,
+      7,
+      0,
+      13,
+      5,
+      10,
+      14,
+      15,
+      8,
+      12,
+      4,
+      9,
+      1,
+      2,
+      15,
+      5,
+      1,
+      3,
+      7,
+      14,
+      6,
+      9,
+      11,
+      8,
+      12,
+      2,
+      10,
+      0,
+      4,
+      13,
+      8,
+      6,
+      4,
+      1,
+      3,
+      11,
+      15,
+      0,
+      5,
+      12,
+      2,
+      13,
+      9,
+      7,
+      10,
+      14,
+      12,
+      15,
+      10,
+      4,
+      1,
+      5,
+      8,
+      7,
+      6,
+      2,
+      13,
+      14,
+      0,
+      3,
+      9,
+      11
+    ];
+    var S1 = [
+      11,
+      14,
+      15,
+      12,
+      5,
+      8,
+      7,
+      9,
+      11,
+      13,
+      14,
+      15,
+      6,
+      7,
+      9,
+      8,
+      7,
+      6,
+      8,
+      13,
+      11,
+      9,
+      7,
+      15,
+      7,
+      12,
+      15,
+      9,
+      11,
+      7,
+      13,
+      12,
+      11,
+      13,
+      6,
+      7,
+      14,
+      9,
+      13,
+      15,
+      14,
+      8,
+      13,
+      6,
+      5,
+      12,
+      7,
+      5,
+      11,
+      12,
+      14,
+      15,
+      14,
+      15,
+      9,
+      8,
+      9,
+      14,
+      5,
+      6,
+      8,
+      6,
+      5,
+      12,
+      9,
+      15,
+      5,
+      11,
+      6,
+      8,
+      13,
+      12,
+      5,
+      12,
+      13,
+      14,
+      11,
+      8,
+      5,
+      6
+    ];
+    var S2 = [
+      8,
+      9,
+      9,
+      11,
+      13,
+      15,
+      15,
+      5,
+      7,
+      7,
+      8,
+      11,
+      14,
+      14,
+      12,
+      6,
+      9,
+      13,
+      15,
+      7,
+      12,
+      8,
+      9,
+      11,
+      7,
+      7,
+      12,
+      7,
+      6,
+      15,
+      13,
+      11,
+      9,
+      7,
+      15,
+      11,
+      8,
+      6,
+      6,
+      14,
+      12,
+      13,
+      5,
+      14,
+      13,
+      13,
+      7,
+      5,
+      15,
+      5,
+      8,
+      11,
+      14,
+      14,
+      6,
+      14,
+      6,
+      9,
+      12,
+      9,
+      12,
+      5,
+      15,
+      8,
+      8,
+      5,
+      12,
+      9,
+      12,
+      5,
+      14,
+      6,
+      8,
+      13,
+      6,
+      5,
+      15,
+      13,
+      11,
+      11
+    ];
+    var KL = [0, 1518500249, 1859775393, 2400959708, 2840853838];
+    var KR = [1352829926, 1548603684, 1836072691, 2053994217, 0];
+    function rotl32(x, n) {
+      return (x << n | x >>> 32 - n) >>> 0;
+    }
+    function fLeft(round, x, y, z) {
+      if (round === 0) return (x ^ y ^ z) >>> 0;
+      if (round === 1) return (x & y | ~x & z) >>> 0;
+      if (round === 2) return ((x | ~y) ^ z) >>> 0;
+      if (round === 3) return (x & z | y & ~z) >>> 0;
+      return (x ^ (y | ~z)) >>> 0;
+    }
+    function fRight(round, x, y, z) {
+      if (round === 0) return (x ^ (y | ~z)) >>> 0;
+      if (round === 1) return (x & z | y & ~z) >>> 0;
+      if (round === 2) return ((x | ~y) ^ z) >>> 0;
+      if (round === 3) return (x & y | ~x & z) >>> 0;
+      return (x ^ y ^ z) >>> 0;
+    }
+    module2.exports = function ripemd160(bytes) {
+      var len = bytes.length;
+      var total = ((len + 8 >> 6) + 1) * 64;
+      var buf = new Uint8Array(total);
+      buf.set(bytes, 0);
+      buf[len] = 128;
+      var bits = len * 8;
+      var high = Math.floor(bits / 4294967296) >>> 0;
+      buf[total - 8] = bits & 255;
+      buf[total - 7] = bits >>> 8 & 255;
+      buf[total - 6] = bits >>> 16 & 255;
+      buf[total - 5] = bits >>> 24 & 255;
+      buf[total - 4] = high & 255;
+      buf[total - 3] = high >>> 8 & 255;
+      buf[total - 2] = high >>> 16 & 255;
+      buf[total - 1] = high >>> 24 & 255;
+      var h0 = 1732584193;
+      var h1 = 4023233417;
+      var h2 = 2562383102;
+      var h3 = 271733878;
+      var h4 = 3285377520;
+      var X = new Uint32Array(16);
+      for (var off = 0; off < total; off += 64) {
+        for (var i = 0; i < 16; i += 1) {
+          var p = off + i * 4;
+          X[i] = (buf[p] | buf[p + 1] << 8 | buf[p + 2] << 16 | buf[p + 3] << 24) >>> 0;
+        }
+        var al = h0;
+        var bl = h1;
+        var cl = h2;
+        var dl = h3;
+        var el = h4;
+        var ar = h0;
+        var br = h1;
+        var cr = h2;
+        var dr = h3;
+        var er = h4;
+        for (var j = 0; j < 80; j += 1) {
+          var round = j >> 4;
+          var tl = rotl32(al + fLeft(round, bl, cl, dl) + X[R1[j]] + KL[round] >>> 0, S1[j]) + el >>> 0;
+          al = el;
+          el = dl;
+          dl = rotl32(cl, 10);
+          cl = bl;
+          bl = tl;
+          var tr = rotl32(ar + fRight(round, br, cr, dr) + X[R2[j]] + KR[round] >>> 0, S2[j]) + er >>> 0;
+          ar = er;
+          er = dr;
+          dr = rotl32(cr, 10);
+          cr = br;
+          br = tr;
+        }
+        var t = h1 + cl + dr >>> 0;
+        h1 = h2 + dl + er >>> 0;
+        h2 = h3 + el + ar >>> 0;
+        h3 = h4 + al + br >>> 0;
+        h4 = h0 + bl + cr >>> 0;
+        h0 = t;
+      }
+      var out = new Uint8Array(20);
+      [h0, h1, h2, h3, h4].forEach(function(word, idx) {
+        out[idx * 4] = word & 255;
+        out[idx * 4 + 1] = word >>> 8 & 255;
+        out[idx * 4 + 2] = word >>> 16 & 255;
+        out[idx * 4 + 3] = word >>> 24 & 255;
+      });
+      return out;
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/keccak.cjs
+var require_keccak = __commonJS({
+  "packages/addons/devtools/client/units/hash/keccak.cjs"(exports2, module2) {
+    "use strict";
+    var MASK64 = 0xffffffffffffffffn;
+    var RATE = 72;
+    var RC = [
+      0x0000000000000001n,
+      0x0000000000008082n,
+      0x800000000000808an,
+      0x8000000080008000n,
+      0x000000000000808bn,
+      0x0000000080000001n,
+      0x8000000080008081n,
+      0x8000000000008009n,
+      0x000000000000008an,
+      0x0000000000000088n,
+      0x0000000080008009n,
+      0x000000008000000an,
+      0x000000008000808bn,
+      0x800000000000008bn,
+      0x8000000000008089n,
+      0x8000000000008003n,
+      0x8000000000008002n,
+      0x8000000000000080n,
+      0x000000000000800an,
+      0x800000008000000an,
+      0x8000000080008081n,
+      0x8000000000008080n,
+      0x0000000080000001n,
+      0x8000000080008008n
+    ];
+    var ROT = [
+      [0, 36, 3, 41, 18],
+      [1, 44, 10, 45, 2],
+      [62, 6, 43, 15, 61],
+      [28, 55, 25, 21, 56],
+      [27, 20, 39, 8, 14]
+    ];
+    function rotl(x, n) {
+      if (n === 0) return x;
+      var k = BigInt(n);
+      return (x << k | x >> 64n - k) & MASK64;
+    }
+    function permute(A) {
+      var C = new Array(5);
+      var B = new Array(25);
+      for (var round = 0; round < 24; round += 1) {
+        for (var x = 0; x < 5; x += 1) {
+          C[x] = A[x] ^ A[x + 5] ^ A[x + 10] ^ A[x + 15] ^ A[x + 20];
+        }
+        for (var x2 = 0; x2 < 5; x2 += 1) {
+          var d = C[(x2 + 4) % 5] ^ rotl(C[(x2 + 1) % 5], 1);
+          for (var y = 0; y < 5; y += 1) A[x2 + 5 * y] ^= d;
+        }
+        for (var x3 = 0; x3 < 5; x3 += 1) {
+          for (var y3 = 0; y3 < 5; y3 += 1) {
+            B[y3 + 5 * ((2 * x3 + 3 * y3) % 5)] = rotl(A[x3 + 5 * y3], ROT[x3][y3]);
+          }
+        }
+        for (var x4 = 0; x4 < 5; x4 += 1) {
+          for (var y4 = 0; y4 < 5; y4 += 1) {
+            A[x4 + 5 * y4] = B[x4 + 5 * y4] ^ ~B[(x4 + 1) % 5 + 5 * y4] & MASK64 & B[(x4 + 2) % 5 + 5 * y4];
+          }
+        }
+        A[0] ^= RC[round];
+      }
+    }
+    module2.exports = function keccak512(bytes) {
+      var A = new Array(25);
+      for (var i = 0; i < 25; i += 1) A[i] = 0n;
+      var len = bytes.length;
+      var total = Math.ceil((len + 1) / RATE) * RATE;
+      var buf = new Uint8Array(total);
+      buf.set(bytes, 0);
+      buf[len] ^= 1;
+      buf[total - 1] ^= 128;
+      for (var off = 0; off < total; off += RATE) {
+        for (var lane = 0; lane < RATE / 8; lane += 1) {
+          var w = 0n;
+          for (var q = 7; q >= 0; q -= 1) w = w << 8n | BigInt(buf[off + lane * 8 + q] || 0);
+          A[lane] ^= w;
+        }
+        permute(A);
+      }
+      var out = new Uint8Array(64);
+      for (var n = 0; n < 64; n += 1) {
+        out[n] = Number(A[n >> 3] >> BigInt(n % 8 * 8) & 0xffn);
+      }
+      return out;
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/hmac.cjs
+var require_hmac = __commonJS({
+  "packages/addons/devtools/client/units/hash/hmac.cjs"(exports2, module2) {
+    "use strict";
+    function normalizeKey(keyBytes, hash, blockSize) {
+      var key = keyBytes;
+      if (key.length > blockSize) key = hash(key);
+      var out = new Uint8Array(blockSize);
+      out.set(key, 0);
+      return out;
+    }
+    module2.exports = function hmac(algo, keyBytes, msgBytes) {
+      var block = algo.blockSize;
+      var key = normalizeKey(keyBytes, algo.hash, block);
+      var inner = new Uint8Array(block + msgBytes.length);
+      var outer = new Uint8Array(block + algo.hash(new Uint8Array(0)).length);
+      for (var i = 0; i < block; i += 1) {
+        inner[i] = key[i] ^ 54;
+      }
+      inner.set(msgBytes, block);
+      var innerHash = algo.hash(inner);
+      for (var j = 0; j < block; j += 1) {
+        outer[j] = key[j] ^ 92;
+      }
+      outer.set(innerHash, block);
+      return algo.hash(outer);
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/encode.cjs
+var require_encode = __commonJS({
+  "packages/addons/devtools/client/units/hash/encode.cjs"(exports2, module2) {
+    "use strict";
+    var TABLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    function hex(bytes) {
+      var out = "";
+      for (var i = 0; i < bytes.length; i += 1) {
+        out += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+      }
+      return out;
+    }
+    function base64(bytes) {
+      var out = "";
+      for (var i = 0; i < bytes.length; i += 3) {
+        var b0 = bytes[i];
+        var b1 = i + 1 < bytes.length ? bytes[i + 1] : 0;
+        var b2 = i + 2 < bytes.length ? bytes[i + 2] : 0;
+        out += TABLE[b0 >> 2];
+        out += TABLE[(b0 & 3) << 4 | b1 >> 4];
+        out += i + 1 < bytes.length ? TABLE[(b1 & 15) << 2 | b2 >> 6] : "=";
+        out += i + 2 < bytes.length ? TABLE[b2 & 63] : "=";
+      }
+      return out;
+    }
+    function base64url(bytes) {
+      return base64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function binary(bytes) {
+      var parts = [];
+      for (var i = 0; i < bytes.length; i += 1) {
+        parts.push(bytes[i].toString(2).padStart(8, "0"));
+      }
+      return parts.join(" ");
+    }
+    var ENCODERS = { hex, base64, base64url, binary };
+    function encode(bytes, kind) {
+      var fn = ENCODERS[kind] || hex;
+      return fn(bytes);
+    }
+    module2.exports = { encode, hex, base64, base64url, binary, ENCODERS };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/digests.cjs
+var require_digests = __commonJS({
+  "packages/addons/devtools/client/units/hash/digests.cjs"(exports2, module2) {
+    "use strict";
+    var md5 = require_md5();
+    var sha1 = require_sha1();
+    var sha256 = require_sha256();
+    var sha512 = require_sha512();
+    var ripemd160 = require_ripemd160();
+    var keccak512 = require_keccak();
+    var hmac = require_hmac();
+    var enc = require_encode();
+    var ALGOS = [
+      { id: "md5", label: "MD5", blockSize: 64, hash: md5 },
+      { id: "sha1", label: "SHA1", blockSize: 64, hash: sha1 },
+      { id: "sha224", label: "SHA224", blockSize: 64, hash: sha256.sha224 },
+      { id: "sha256", label: "SHA256", blockSize: 64, hash: sha256.sha256 },
+      { id: "sha384", label: "SHA384", blockSize: 128, hash: sha512.sha384 },
+      { id: "sha512", label: "SHA512", blockSize: 128, hash: sha512.sha512 },
+      { id: "sha3", label: "SHA3-512", blockSize: 72, hash: keccak512 },
+      { id: "ripemd160", label: "RIPEMD160", blockSize: 64, hash: ripemd160 }
+    ];
+    function bytesOf(text) {
+      return new TextEncoder().encode(text);
+    }
+    function digestAll(text, encoding) {
+      var bytes = bytesOf(text);
+      return ALGOS.map(function(algo) {
+        var out = algo.hash(bytes);
+        return { id: algo.id, label: algo.label, bytes: out, text: enc.encode(out, encoding) };
+      });
+    }
+    function hmacAll(text, keyText, encoding) {
+      var msg = bytesOf(text);
+      var key = bytesOf(keyText);
+      return ALGOS.map(function(algo) {
+        var out = hmac(algo, key, msg);
+        return { id: algo.id, label: algo.label, bytes: out, text: enc.encode(out, encoding) };
+      });
+    }
+    module2.exports = {
+      ALGOS,
+      ENCODINGS: [
+        { id: "hex", label: "Hex" },
+        { id: "base64", label: "Base64" },
+        { id: "base64url", label: "Base64url" },
+        { id: "binary", label: "Binary" }
+      ],
+      digestAll,
+      hmacAll
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/hash/index.cjs
+var require_hash = __commonJS({
+  "packages/addons/devtools/client/units/hash/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var digests = require_digests();
+    var i18n = require_i18n();
+    var C = require_common();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var MODES = [
+      { id: "hash", labelKey: "hashModeHash" },
+      { id: "hmac", labelKey: "hashModeHmac" }
+    ];
+    module2.exports = function Hash2(props) {
+      var h = props.h || React2.createElement;
+      var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+      var Icon2 = ui2.Icon;
+      var modeState = React2.useState("hash");
+      var mode = modeState[0];
+      var setMode = modeState[1];
+      var textState = React2.useState("");
+      var text = textState[0];
+      var setText = textState[1];
+      var keyState = React2.useState("");
+      var key = keyState[0];
+      var setKey = keyState[1];
+      var encState = React2.useState("hex");
+      var encoding = encState[0];
+      var setEncoding = encState[1];
+      var rowsState = React2.useState([]);
+      var rows = rowsState[0];
+      var setRows = rowsState[1];
+      var copiedState = React2.useState("");
+      var copied = copiedState[0];
+      var setCopied = copiedState[1];
+      React2.useEffect(
+        function() {
+          if (!text) {
+            setRows([]);
+            return void 0;
+          }
+          var timer = setTimeout(function() {
+            try {
+              setRows(mode === "hmac" ? digests.hmacAll(text, key, encoding) : digests.digestAll(text, encoding));
+            } catch (err) {
+              setRows([]);
+            }
+          }, 120);
+          return function() {
+            clearTimeout(timer);
+          };
+        },
+        [mode, text, key, encoding]
+      );
+      function copyRow(row) {
+        copyText(row.text).then(function(ok) {
+          setCopied(row.id + ":" + (ok ? T.copied : T.copyFail));
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      var encSegs = digests.ENCODINGS.map(function(item) {
+        return h(
+          "button",
+          {
+            key: item.id,
+            type: "button",
+            className: "wbdt-seg" + (encoding === item.id ? " is-on" : ""),
+            "aria-pressed": encoding === item.id,
+            onClick: function() {
+              setEncoding(item.id);
+            }
+          },
+          item.label
+        );
+      });
+      var modeSegs = MODES.map(function(item) {
+        return h(
+          "button",
+          {
+            key: item.id,
+            type: "button",
+            className: "wbdt-seg" + (mode === item.id ? " is-on" : ""),
+            "aria-pressed": mode === item.id,
+            onClick: function() {
+              setMode(item.id);
+            }
+          },
+          T[item.labelKey]
+        );
+      });
+      return h(
+        "div",
+        { className: "wbdt-hash" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h("div", { className: "wbdt-seg-group", role: "group", "aria-label": T.unitHash }, modeSegs),
+          h("div", { className: "wbdt-seg-group", role: "group", "aria-label": T.hashEncoding }, encSegs),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied.slice(copied.indexOf(":") + 1)) : null,
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !text,
+              title: T.clear,
+              onClick: function() {
+                setText("");
+              }
+            },
+            T.clear
+          )
+        ),
+        h("textarea", {
+          className: "wbdt-textarea wbdt-hash-input",
+          value: text,
+          placeholder: T.hashInputPlaceholder,
+          spellCheck: false,
+          "aria-label": T.hashInput,
+          onChange: function(event) {
+            setText(event.target.value);
+          }
+        }),
+        mode === "hmac" ? h(
+          "div",
+          { className: "wbdt-hash-key" },
+          h("label", { htmlFor: "wbdt-hmac-key" }, T.hashKey),
+          h("input", {
+            id: "wbdt-hmac-key",
+            type: "text",
+            value: key,
+            placeholder: T.hashKeyPlaceholder,
+            spellCheck: false,
+            autoComplete: "off",
+            onChange: function(event) {
+              setKey(event.target.value);
+            }
+          })
+        ) : null,
+        text ? h(
+          "div",
+          { className: "wbdt-hash-list", role: "list" },
+          rows.map(function(row) {
+            return h(
+              "div",
+              { className: "wbdt-hash-row", key: row.id, role: "listitem" },
+              h("span", { className: "wbdt-hash-name" }, row.label),
+              h("code", { className: "wbdt-hash-value", title: row.text }, row.text),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "wbdt-hash-copy",
+                  title: T.copy + " " + row.label,
+                  "aria-label": T.copy + " " + row.label,
+                  onClick: function() {
+                    copyRow(row);
+                  }
+                },
+                h(Icon2, { name: "copy", size: 13 })
+              )
+            );
+          })
+        ) : h("div", { className: "wbdt-empty" }, T.hashEmpty),
+        h("div", { className: "wbdt-hash-note" }, T.hashNote)
+      );
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/aes/des.cjs
+var require_des = __commonJS({
+  "packages/addons/devtools/client/units/aes/des.cjs"(exports2, module2) {
+    "use strict";
+    var IP = [
+      58,
+      50,
+      42,
+      34,
+      26,
+      18,
+      10,
+      2,
+      60,
+      52,
+      44,
+      36,
+      28,
+      20,
+      12,
+      4,
+      62,
+      54,
+      46,
+      38,
+      30,
+      22,
+      14,
+      6,
+      64,
+      56,
+      48,
+      40,
+      32,
+      24,
+      16,
+      8,
+      57,
+      49,
+      41,
+      33,
+      25,
+      17,
+      9,
+      1,
+      59,
+      51,
+      43,
+      35,
+      27,
+      19,
+      11,
+      3,
+      61,
+      53,
+      45,
+      37,
+      29,
+      21,
+      13,
+      5,
+      63,
+      55,
+      47,
+      39,
+      31,
+      23,
+      15,
+      7
+    ];
+    var FP = [
+      40,
+      8,
+      48,
+      16,
+      56,
+      24,
+      64,
+      32,
+      39,
+      7,
+      47,
+      15,
+      55,
+      23,
+      63,
+      31,
+      38,
+      6,
+      46,
+      14,
+      54,
+      22,
+      62,
+      30,
+      37,
+      5,
+      45,
+      13,
+      53,
+      21,
+      61,
+      29,
+      36,
+      4,
+      44,
+      12,
+      52,
+      20,
+      60,
+      28,
+      35,
+      3,
+      43,
+      11,
+      51,
+      19,
+      59,
+      27,
+      34,
+      2,
+      42,
+      10,
+      50,
+      18,
+      58,
+      26,
+      33,
+      1,
+      41,
+      9,
+      49,
+      17,
+      57,
+      25
+    ];
+    var E = [
+      32,
+      1,
+      2,
+      3,
+      4,
+      5,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      28,
+      29,
+      30,
+      31,
+      32,
+      1
+    ];
+    var P = [
+      16,
+      7,
+      20,
+      21,
+      29,
+      12,
+      28,
+      17,
+      1,
+      15,
+      23,
+      26,
+      5,
+      18,
+      31,
+      10,
+      2,
+      8,
+      24,
+      14,
+      32,
+      27,
+      3,
+      9,
+      19,
+      13,
+      30,
+      6,
+      22,
+      11,
+      4,
+      25
+    ];
+    var PC1 = [
+      57,
+      49,
+      41,
+      33,
+      25,
+      17,
+      9,
+      1,
+      58,
+      50,
+      42,
+      34,
+      26,
+      18,
+      10,
+      2,
+      59,
+      51,
+      43,
+      35,
+      27,
+      19,
+      11,
+      3,
+      60,
+      52,
+      44,
+      36,
+      63,
+      55,
+      47,
+      39,
+      31,
+      23,
+      15,
+      7,
+      62,
+      54,
+      46,
+      38,
+      30,
+      22,
+      14,
+      6,
+      61,
+      53,
+      45,
+      37,
+      29,
+      21,
+      13,
+      5,
+      28,
+      20,
+      12,
+      4
+    ];
+    var PC2 = [
+      14,
+      17,
+      11,
+      24,
+      1,
+      5,
+      3,
+      28,
+      15,
+      6,
+      21,
+      10,
+      23,
+      19,
+      12,
+      4,
+      26,
+      8,
+      16,
+      7,
+      27,
+      20,
+      13,
+      2,
+      41,
+      52,
+      31,
+      37,
+      47,
+      55,
+      30,
+      40,
+      51,
+      45,
+      33,
+      48,
+      44,
+      49,
+      39,
+      56,
+      34,
+      53,
+      46,
+      42,
+      50,
+      36,
+      29,
+      32
+    ];
+    var SHIFTS = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1];
+    var SBOX = [
+      [
+        14,
+        4,
+        13,
+        1,
+        2,
+        15,
+        11,
+        8,
+        3,
+        10,
+        6,
+        12,
+        5,
+        9,
+        0,
+        7,
+        0,
+        15,
+        7,
+        4,
+        14,
+        2,
+        13,
+        1,
+        10,
+        6,
+        12,
+        11,
+        9,
+        5,
+        3,
+        8,
+        4,
+        1,
+        14,
+        8,
+        13,
+        6,
+        2,
+        11,
+        15,
+        12,
+        9,
+        7,
+        3,
+        10,
+        5,
+        0,
+        15,
+        12,
+        8,
+        2,
+        4,
+        9,
+        1,
+        7,
+        5,
+        11,
+        3,
+        14,
+        10,
+        0,
+        6,
+        13
+      ],
+      [
+        15,
+        1,
+        8,
+        14,
+        6,
+        11,
+        3,
+        4,
+        9,
+        7,
+        2,
+        13,
+        12,
+        0,
+        5,
+        10,
+        3,
+        13,
+        4,
+        7,
+        15,
+        2,
+        8,
+        14,
+        12,
+        0,
+        1,
+        10,
+        6,
+        9,
+        11,
+        5,
+        0,
+        14,
+        7,
+        11,
+        10,
+        4,
+        13,
+        1,
+        5,
+        8,
+        12,
+        6,
+        9,
+        3,
+        2,
+        15,
+        13,
+        8,
+        10,
+        1,
+        3,
+        15,
+        4,
+        2,
+        11,
+        6,
+        7,
+        12,
+        0,
+        5,
+        14,
+        9
+      ],
+      [
+        10,
+        0,
+        9,
+        14,
+        6,
+        3,
+        15,
+        5,
+        1,
+        13,
+        12,
+        7,
+        11,
+        4,
+        2,
+        8,
+        13,
+        7,
+        0,
+        9,
+        3,
+        4,
+        6,
+        10,
+        2,
+        8,
+        5,
+        14,
+        12,
+        11,
+        15,
+        1,
+        13,
+        6,
+        4,
+        9,
+        8,
+        15,
+        3,
+        0,
+        11,
+        1,
+        2,
+        12,
+        5,
+        10,
+        14,
+        7,
+        1,
+        10,
+        13,
+        0,
+        6,
+        9,
+        8,
+        7,
+        4,
+        15,
+        14,
+        3,
+        11,
+        5,
+        2,
+        12
+      ],
+      [
+        7,
+        13,
+        14,
+        3,
+        0,
+        6,
+        9,
+        10,
+        1,
+        2,
+        8,
+        5,
+        11,
+        12,
+        4,
+        15,
+        13,
+        8,
+        11,
+        5,
+        6,
+        15,
+        0,
+        3,
+        4,
+        7,
+        2,
+        12,
+        1,
+        10,
+        14,
+        9,
+        10,
+        6,
+        9,
+        0,
+        12,
+        11,
+        7,
+        13,
+        15,
+        1,
+        3,
+        14,
+        5,
+        2,
+        8,
+        4,
+        3,
+        15,
+        0,
+        6,
+        10,
+        1,
+        13,
+        8,
+        9,
+        4,
+        5,
+        11,
+        12,
+        7,
+        2,
+        14
+      ],
+      [
+        2,
+        12,
+        4,
+        1,
+        7,
+        10,
+        11,
+        6,
+        8,
+        5,
+        3,
+        15,
+        13,
+        0,
+        14,
+        9,
+        14,
+        11,
+        2,
+        12,
+        4,
+        7,
+        13,
+        1,
+        5,
+        0,
+        15,
+        10,
+        3,
+        9,
+        8,
+        6,
+        4,
+        2,
+        1,
+        11,
+        10,
+        13,
+        7,
+        8,
+        15,
+        9,
+        12,
+        5,
+        6,
+        3,
+        0,
+        14,
+        11,
+        8,
+        12,
+        7,
+        1,
+        14,
+        2,
+        13,
+        6,
+        15,
+        0,
+        9,
+        10,
+        4,
+        5,
+        3
+      ],
+      [
+        12,
+        1,
+        10,
+        15,
+        9,
+        2,
+        6,
+        8,
+        0,
+        13,
+        3,
+        4,
+        14,
+        7,
+        5,
+        11,
+        10,
+        15,
+        4,
+        2,
+        7,
+        12,
+        9,
+        5,
+        6,
+        1,
+        13,
+        14,
+        0,
+        11,
+        3,
+        8,
+        9,
+        14,
+        15,
+        5,
+        2,
+        8,
+        12,
+        3,
+        7,
+        0,
+        4,
+        10,
+        1,
+        13,
+        11,
+        6,
+        4,
+        3,
+        2,
+        12,
+        9,
+        5,
+        15,
+        10,
+        11,
+        14,
+        1,
+        7,
+        6,
+        0,
+        8,
+        13
+      ],
+      [
+        4,
+        11,
+        2,
+        14,
+        15,
+        0,
+        8,
+        13,
+        3,
+        12,
+        9,
+        7,
+        5,
+        10,
+        6,
+        1,
+        13,
+        0,
+        11,
+        7,
+        4,
+        9,
+        1,
+        10,
+        14,
+        3,
+        5,
+        12,
+        2,
+        15,
+        8,
+        6,
+        1,
+        4,
+        11,
+        13,
+        12,
+        3,
+        7,
+        14,
+        10,
+        15,
+        6,
+        8,
+        0,
+        5,
+        9,
+        2,
+        6,
+        11,
+        13,
+        8,
+        1,
+        4,
+        10,
+        7,
+        9,
+        5,
+        0,
+        15,
+        14,
+        2,
+        3,
+        12
+      ],
+      [
+        13,
+        2,
+        8,
+        4,
+        6,
+        15,
+        11,
+        1,
+        10,
+        9,
+        3,
+        14,
+        5,
+        0,
+        12,
+        7,
+        1,
+        15,
+        13,
+        8,
+        10,
+        3,
+        7,
+        4,
+        12,
+        5,
+        6,
+        11,
+        0,
+        14,
+        9,
+        2,
+        7,
+        11,
+        4,
+        1,
+        9,
+        12,
+        14,
+        2,
+        0,
+        6,
+        10,
+        13,
+        15,
+        3,
+        5,
+        8,
+        2,
+        1,
+        14,
+        7,
+        4,
+        10,
+        8,
+        13,
+        15,
+        12,
+        9,
+        0,
+        3,
+        5,
+        6,
+        11
+      ]
+    ];
+    var MASK28 = 0xfffffffn;
+    var MASK32 = 0xffffffffn;
+    function permute(input, table, inBits) {
+      var out = 0n;
+      for (var i = 0; i < table.length; i += 1) {
+        var bit = input >> BigInt(inBits - table[i]) & 1n;
+        out = out << 1n | bit;
+      }
+      return out;
+    }
+    function rotate28(value, by) {
+      var v = BigInt(by);
+      return (value << v | value >> 28n - v) & MASK28;
+    }
+    function subkeys(keyBytes) {
+      var key = 0n;
+      for (var i = 0; i < 8; i += 1) key = key << 8n | BigInt(keyBytes[i]);
+      var pc1 = permute(key, PC1, 64);
+      var c = pc1 >> 28n & MASK28;
+      var d = pc1 & MASK28;
+      var out = [];
+      for (var round = 0; round < 16; round += 1) {
+        c = rotate28(c, SHIFTS[round]);
+        d = rotate28(d, SHIFTS[round]);
+        out.push(permute(c << 28n | d, PC2, 56));
+      }
+      return out;
+    }
+    function feistel(r, k) {
+      var x = permute(r, E, 32) ^ k;
+      var out = 0n;
+      for (var i = 0; i < 8; i += 1) {
+        var six = Number(x >> BigInt((7 - i) * 6) & 0x3fn);
+        var row = (six >> 5 & 1) * 2 + (six & 1);
+        var col = six >> 1 & 15;
+        out = out << 4n | BigInt(SBOX[i][row * 16 + col]);
+      }
+      return permute(out, P, 32);
+    }
+    function desBlock(block, keys, encrypt) {
+      var x = permute(block, IP, 64);
+      var l = x >> 32n & MASK32;
+      var r = x & MASK32;
+      for (var i = 0; i < 16; i += 1) {
+        var k = keys[encrypt ? i : 15 - i];
+        var next = l ^ feistel(r, k);
+        l = r;
+        r = next;
+      }
+      return permute(r << 32n | l, FP, 64);
+    }
+    function bytesToBlock(bytes, off) {
+      var b = 0n;
+      for (var i = 0; i < 8; i += 1) b = b << 8n | BigInt(bytes[off + i]);
+      return b;
+    }
+    function blockToBytes(block, out, off) {
+      for (var i = 7; i >= 0; i -= 1) {
+        out[off + i] = Number(block & 0xffn);
+        block >>= 8n;
+      }
+    }
+    function des3Cbc(data, key, iv, encrypt) {
+      var k1 = subkeys(key.subarray(0, 8));
+      var k2 = subkeys(key.subarray(8, 16));
+      var k3 = subkeys(key.subarray(16, 24));
+      if (encrypt) {
+        var pad = 8 - data.length % 8;
+        var buf = new Uint8Array(data.length + pad);
+        buf.set(data, 0);
+        for (var p = 0; p < pad; p += 1) buf[data.length + p] = pad;
+        var out = new Uint8Array(buf.length);
+        var prev = bytesToBlock(iv, 0);
+        for (var off = 0; off < buf.length; off += 8) {
+          var block = bytesToBlock(buf, off) ^ prev;
+          block = desBlock(block, k1, true);
+          block = desBlock(block, k2, false);
+          block = desBlock(block, k3, true);
+          blockToBytes(block, out, off);
+          prev = block;
+        }
+        return out;
+      }
+      if (data.length === 0 || data.length % 8 !== 0) throw new Error("cipher-length");
+      var plain = new Uint8Array(data.length);
+      var prevC = bytesToBlock(iv, 0);
+      for (var o = 0; o < data.length; o += 8) {
+        var c = bytesToBlock(data, o);
+        var m = desBlock(c, k3, false);
+        m = desBlock(m, k2, true);
+        m = desBlock(m, k1, false);
+        blockToBytes(m ^ prevC, plain, o);
+        prevC = c;
+      }
+      var padding = plain[plain.length - 1];
+      if (padding < 1 || padding > 8) throw new Error("bad-padding");
+      for (var q = plain.length - padding; q < plain.length; q += 1) {
+        if (plain[q] !== padding) throw new Error("bad-padding");
+      }
+      return plain.subarray(0, plain.length - padding);
+    }
+    module2.exports = { des3Cbc };
+  }
+});
+
+// packages/addons/devtools/client/units/aes/openssl.cjs
+var require_openssl = __commonJS({
+  "packages/addons/devtools/client/units/aes/openssl.cjs"(exports2, module2) {
+    "use strict";
+    var des3 = require_des();
+    var base64 = require_encode().base64;
+    var ALGOS = [
+      { id: "aes-256-cbc", label: "AES-256-CBC", kind: "aes", keyLen: 32, ivLen: 16 },
+      { id: "aes-192-cbc", label: "AES-192-CBC", kind: "aes", keyLen: 24, ivLen: 16 },
+      { id: "aes-128-cbc", label: "AES-128-CBC", kind: "aes", keyLen: 16, ivLen: 16 },
+      { id: "des-ede3-cbc", label: "3DES-CBC", kind: "des", keyLen: 24, ivLen: 8 }
+    ];
+    var SALT_HEADER = [83, 97, 108, 116, 101, 100, 95, 95];
+    function findAlgo(id) {
+      for (var i = 0; i < ALGOS.length; i += 1) if (ALGOS[i].id === id) return ALGOS[i];
+      return null;
+    }
+    function utf8Bytes(text) {
+      return new TextEncoder().encode(text);
+    }
+    function base64Bytes(text) {
+      var clean = String(text).replace(/\s+/g, "");
+      if (!clean || clean.length % 4 !== 0) {
+        if (clean.length % 4 === 2) clean += "==";
+        else if (clean.length % 4 === 3) clean += "=";
+        else if (clean.length % 4 !== 0) throw new Error("bad-base64");
+      }
+      var TABLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+      var lookup = {};
+      for (var i = 0; i < TABLE.length; i += 1) lookup[TABLE[i]] = i;
+      var out = [];
+      for (var p = 0; p < clean.length; p += 4) {
+        var c0 = lookup[clean[p]];
+        var c1 = lookup[clean[p + 1]];
+        var c2 = clean[p + 2] === "=" ? 0 : lookup[clean[p + 2]];
+        var c3 = clean[p + 3] === "=" ? 0 : lookup[clean[p + 3]];
+        if (c0 === void 0 || c1 === void 0 || c2 === void 0 || c3 === void 0) {
+          throw new Error("bad-base64");
+        }
+        out.push((c0 << 2 | c1 >> 4) & 255);
+        if (clean[p + 2] !== "=") out.push((c1 << 4 | c2 >> 2) & 255);
+        if (clean[p + 3] !== "=") out.push((c2 << 6 | c3) & 255);
+      }
+      return new Uint8Array(out);
+    }
+    function evpBytesToKey(passwordBytes, saltBytes, keyLen, ivLen) {
+      var md5 = require_md5();
+      var need = keyLen + ivLen;
+      var chunks = [];
+      var prev = new Uint8Array(0);
+      var total = 0;
+      while (total < need) {
+        var input = new Uint8Array(prev.length + passwordBytes.length + saltBytes.length);
+        input.set(prev, 0);
+        input.set(passwordBytes, prev.length);
+        input.set(saltBytes, prev.length + passwordBytes.length);
+        prev = md5(input);
+        chunks.push(prev);
+        total += prev.length;
+      }
+      var all = new Uint8Array(need);
+      var at = 0;
+      for (var i = 0; i < chunks.length; i += 1) {
+        var take = Math.min(chunks[i].length, need - at);
+        all.set(chunks[i].subarray(0, take), at);
+        at += take;
+        if (at >= need) break;
+      }
+      return { key: all.subarray(0, keyLen), iv: all.subarray(keyLen, keyLen + ivLen) };
+    }
+    function randomSalt() {
+      var salt = new Uint8Array(8);
+      var source = globalThis.crypto;
+      if (!source || !source.getRandomValues) throw new Error("no-random");
+      source.getRandomValues(salt);
+      return salt;
+    }
+    function subtle() {
+      var cryptoObj = globalThis.crypto;
+      if (!cryptoObj || !cryptoObj.subtle) throw new Error("no-subtle");
+      return cryptoObj.subtle;
+    }
+    async function aesCbc(data, key, iv, encrypt2) {
+      var api = subtle();
+      var cryptoKey = await api.importKey("raw", key, { name: "AES-CBC" }, false, [encrypt2 ? "encrypt" : "decrypt"]);
+      var result = await api[encrypt2 ? "encrypt" : "decrypt"]({ name: "AES-CBC", iv }, cryptoKey, data);
+      return new Uint8Array(result);
+    }
+    async function encrypt(algoId, password, plainText) {
+      var algo = findAlgo(algoId);
+      if (!algo) return { ok: false, error: "unknown-algo" };
+      if (!password) return { ok: false, error: "no-password" };
+      try {
+        var salt = randomSalt();
+        var derived = evpBytesToKey(utf8Bytes(password), salt, algo.keyLen, algo.ivLen);
+        var data = utf8Bytes(plainText);
+        var body = algo.kind === "aes" ? await aesCbc(data, derived.key, derived.iv, true) : des3.des3Cbc(data, derived.key, derived.iv, true);
+        var out = new Uint8Array(16 + body.length);
+        out.set(SALT_HEADER, 0);
+        out.set(salt, 8);
+        out.set(body, 16);
+        return { ok: true, text: base64(out) };
+      } catch (err) {
+        return { ok: false, error: String(err && err.message ? err.message : err) };
+      }
+    }
+    async function decrypt(algoId, password, cipherText) {
+      var algo = findAlgo(algoId);
+      if (!algo) return { ok: false, error: "unknown-algo" };
+      if (!password) return { ok: false, error: "no-password" };
+      try {
+        var raw = base64Bytes(cipherText);
+        var salt = new Uint8Array(0);
+        var body = raw;
+        if (raw.length >= 16 && SALT_HEADER.every(function(b, i) {
+          return raw[i] === b;
+        })) {
+          salt = raw.subarray(8, 16);
+          body = raw.subarray(16);
+        }
+        if (body.length === 0) return { ok: false, error: "empty-cipher" };
+        var derived = evpBytesToKey(utf8Bytes(password), salt, algo.keyLen, algo.ivLen);
+        var plain = algo.kind === "aes" ? await aesCbc(body, derived.key, derived.iv, false) : des3.des3Cbc(body, derived.key, derived.iv, false);
+        var text = new TextDecoder("utf-8", { fatal: false }).decode(plain);
+        return { ok: true, text };
+      } catch (err) {
+        return { ok: false, error: String(err && err.message ? err.message : err) };
+      }
+    }
+    module2.exports = {
+      ALGOS,
+      evpBytesToKey,
+      encrypt,
+      decrypt,
+      base64Bytes
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/aes/index.cjs
+var require_aes = __commonJS({
+  "packages/addons/devtools/client/units/aes/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var api = require_openssl();
+    var i18n = require_i18n();
+    var C = require_common();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var MODES = [
+      { id: "encrypt", labelKey: "aesEncrypt" },
+      { id: "decrypt", labelKey: "aesDecrypt" }
+    ];
+    module2.exports = function Aes(props) {
+      var h = props.h || React2.createElement;
+      var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+      var Icon2 = ui2.Icon;
+      var algoState = React2.useState("aes-256-cbc");
+      var algoId = algoState[0];
+      var setAlgo = algoState[1];
+      var modeState = React2.useState("encrypt");
+      var mode = modeState[0];
+      var setMode = modeState[1];
+      var pwState = React2.useState("");
+      var password = pwState[0];
+      var setPassword = pwState[1];
+      var inputState = React2.useState("");
+      var input = inputState[0];
+      var setInput = inputState[1];
+      var outState = React2.useState("");
+      var output = outState[0];
+      var setOutput = outState[1];
+      var busyState = React2.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React2.useState("");
+      var error = errorState[0];
+      var setError = errorState[1];
+      var copiedState = React2.useState("");
+      var copied = copiedState[0];
+      var setCopied = copiedState[1];
+      React2.useEffect(
+        function() {
+          var cancelled = false;
+          if (!input || !password) {
+            setOutput("");
+            setError("");
+            return function() {
+              cancelled = true;
+            };
+          }
+          setBusy(true);
+          var timer = setTimeout(function() {
+            var pending = mode === "encrypt" ? api.encrypt(algoId, password, input) : api.decrypt(algoId, password, input);
+            pending.then(function(result) {
+              if (cancelled) return;
+              setBusy(false);
+              if (result.ok) {
+                setOutput(result.text);
+                setError("");
+              } else {
+                setOutput("");
+                setError(result.error === "empty-cipher" || result.error === "bad-padding" || result.error === "OperationError" ? T.aesBad : T.aesBad);
+              }
+            });
+          }, 250);
+          return function() {
+            cancelled = true;
+            clearTimeout(timer);
+            setBusy(false);
+          };
+        },
+        [algoId, mode, password, input]
+      );
+      function copyOutput() {
+        if (!output) return;
+        copyText(output).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      var algoSegs = api.ALGOS.map(function(algo) {
+        return h(
+          "button",
+          {
+            key: algo.id,
+            type: "button",
+            className: "wbdt-seg" + (algoId === algo.id ? " is-on" : ""),
+            "aria-pressed": algoId === algo.id,
+            onClick: function() {
+              setAlgo(algo.id);
+            }
+          },
+          algo.label
+        );
+      });
+      var modeSegs = MODES.map(function(item) {
+        return h(
+          "button",
+          {
+            key: item.id,
+            type: "button",
+            className: "wbdt-seg" + (mode === item.id ? " is-on" : ""),
+            "aria-pressed": mode === item.id,
+            onClick: function() {
+              setMode(item.id);
+            }
+          },
+          T[item.labelKey]
+        );
+      });
+      return h(
+        "div",
+        { className: "wbdt-enc wbdt-aes" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h("div", { className: "wbdt-seg-group", role: "group", "aria-label": T.unitAes }, algoSegs),
+          h("div", { className: "wbdt-seg-group", role: "group", "aria-label": T.aesMode }, modeSegs),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null,
+          busy ? h("span", { className: "wbdt-status-hint" }, "\u2026") : null,
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !output,
+              title: T.copy,
+              onClick: copyOutput
+            },
+            h(Icon2, { name: "copy", size: 13 })
+          ),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !input,
+              title: T.clear,
+              onClick: function() {
+                setInput("");
+                setOutput("");
+              }
+            },
+            T.clear
+          )
+        ),
+        h(
+          "div",
+          { className: "wbdt-hash-key" },
+          h("label", { htmlFor: "wbdt-aes-password" }, T.aesPassword),
+          h("input", {
+            id: "wbdt-aes-password",
+            type: "password",
+            value: password,
+            placeholder: T.aesPasswordPlaceholder,
+            spellCheck: false,
+            autoComplete: "off",
+            onChange: function(event) {
+              setPassword(event.target.value);
+            }
+          })
+        ),
+        error ? h(C.Notice, { h, kind: "error", text: error }) : null,
+        h(
+          "div",
+          { className: "wbdt-enc-grid" },
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, mode === "encrypt" ? T.aesInput : T.aesCipher)),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: input,
+              placeholder: mode === "encrypt" ? T.aesPlaceholder : T.aesCipherPlaceholder,
+              spellCheck: false,
+              "aria-label": mode === "encrypt" ? T.aesInput : T.aesCipher,
+              onChange: function(event) {
+                setInput(event.target.value);
+              }
+            })
+          ),
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, mode === "encrypt" ? T.aesCipher : T.aesResult)),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: output,
+              placeholder: T.aesEmpty,
+              readOnly: true,
+              spellCheck: false,
+              "aria-label": mode === "encrypt" ? T.aesCipher : T.aesResult
+            })
+          )
+        ),
+        h("div", { className: "wbdt-hash-note" }, T.aesNote)
+      );
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/rsa/keys.cjs
+var require_keys = __commonJS({
+  "packages/addons/devtools/client/units/rsa/keys.cjs"(exports2, module2) {
+    "use strict";
+    function derTlv(bytes, offset) {
+      if (offset + 2 > bytes.length) throw new Error("der-truncated");
+      var tag = bytes[offset];
+      var first = bytes[offset + 1];
+      var len;
+      var header;
+      if (first & 128) {
+        var count = first & 127;
+        len = 0;
+        for (var i = 0; i < count; i += 1) len = len * 256 + bytes[offset + 2 + i];
+        header = offset + 2 + count;
+      } else {
+        len = first;
+        header = offset + 2;
+      }
+      if (header + len > bytes.length) throw new Error("der-truncated");
+      return { tag, start: header, end: header + len };
+    }
+    function extractPkcs1(pkcs8) {
+      var outer = derTlv(pkcs8, 0);
+      if (outer.tag !== 48) throw new Error("der-not-sequence");
+      var p = outer.start;
+      var version = derTlv(pkcs8, p);
+      p = version.end;
+      var algorithm = derTlv(pkcs8, p);
+      p = algorithm.end;
+      var inner = derTlv(pkcs8, p);
+      if (inner.tag !== 4) throw new Error("der-not-octet-string");
+      return pkcs8.subarray(inner.start, inner.end);
+    }
+    function base64Lines(bytes) {
+      var raw = "";
+      for (var i = 0; i < bytes.length; i += 1) raw += String.fromCharCode(bytes[i]);
+      var b64 = btoa(raw);
+      var lines = [];
+      for (var p = 0; p < b64.length; p += 64) lines.push(b64.slice(p, p + 64));
+      return lines.join("\n");
+    }
+    function toPem(der, label) {
+      return "-----BEGIN " + label + "-----\n" + base64Lines(der) + "\n-----END " + label + "-----";
+    }
+    function subtle() {
+      var cryptoObj = globalThis.crypto;
+      if (!cryptoObj || !cryptoObj.subtle) throw new Error("no-subtle");
+      return cryptoObj.subtle;
+    }
+    async function generate(bits) {
+      var api = subtle();
+      var started = Date.now();
+      var pair = await api.generateKey(
+        {
+          name: "RSA-OAEP",
+          modulusLength: bits,
+          publicExponent: new Uint8Array([1, 0, 1]),
+          hash: "SHA-256"
+        },
+        true,
+        ["encrypt", "decrypt"]
+      );
+      var spki = new Uint8Array(await api.exportKey("spki", pair.publicKey));
+      var pkcs8 = new Uint8Array(await api.exportKey("pkcs8", pair.privateKey));
+      return {
+        publicKey: toPem(spki, "PUBLIC KEY"),
+        privateKey: toPem(extractPkcs1(pkcs8), "RSA PRIVATE KEY"),
+        bits,
+        ms: Date.now() - started
+      };
+    }
+    module2.exports = { generate, toPem, extractPkcs1, derTlv };
+  }
+});
+
+// packages/addons/devtools/client/units/rsa/index.cjs
+var require_rsa = __commonJS({
+  "packages/addons/devtools/client/units/rsa/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var keys = require_keys();
+    var i18n = require_i18n();
+    var C = require_common();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var SIZES = [1024, 2048, 3072, 4096];
+    module2.exports = function Rsa(props) {
+      var h = props.h || React2.createElement;
+      var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+      var Icon2 = ui2.Icon;
+      var bitsState = React2.useState(2048);
+      var bits = bitsState[0];
+      var setBits = bitsState[1];
+      var keyState = React2.useState(null);
+      var pair = keyState[0];
+      var setPair = keyState[1];
+      var busyState = React2.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React2.useState("");
+      var error = errorState[0];
+      var setError = errorState[1];
+      var copiedState = React2.useState("");
+      var copied = copiedState[0];
+      var setCopied = copiedState[1];
+      function run() {
+        setBusy(true);
+        setError("");
+        keys.generate(bits).then(function(result) {
+          setPair(result);
+          setBusy(false);
+        }).catch(function() {
+          setBusy(false);
+          setError(T.rsaFail);
+        });
+      }
+      function copy(label, text) {
+        copyText(text).then(function(ok) {
+          setCopied(label + ":" + (ok ? T.copied : T.copyFail));
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      function panel(title, value, name) {
+        return h(
+          "section",
+          { className: "wbdt-enc-panel" },
+          h(
+            "header",
+            { className: "wbdt-enc-head" },
+            h("span", null, title),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbdt-hash-copy",
+                title: T.copy,
+                "aria-label": T.copy + " " + title,
+                disabled: !value,
+                onClick: function() {
+                  copy(name, value);
+                }
+              },
+              h(Icon2, { name: "copy", size: 13 })
+            )
+          ),
+          h("textarea", {
+            className: "wbdt-textarea",
+            value,
+            readOnly: true,
+            spellCheck: false,
+            placeholder: T.rsaEmpty,
+            "aria-label": title
+          })
+        );
+      }
+      return h(
+        "div",
+        { className: "wbdt-rsa" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "label",
+            { className: "wbdt-inline-field" },
+            T.rsaBits,
+            h(
+              "select",
+              {
+                className: "wbdt-select",
+                value: bits,
+                onChange: function(event) {
+                  setBits(Number(event.target.value));
+                }
+              },
+              SIZES.map(function(size) {
+                return h("option", { key: size, value: size }, size);
+              })
+            )
+          ),
+          h(
+            C.Btn,
+            { h, kind: "primary", disabled: busy, onClick: run, title: T.rsaGenerate },
+            busy ? T.rsaBusy : T.rsaGenerate
+          ),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          pair ? h("span", { className: "wbdt-status-hint" }, T.rsaDone.replace("%s", pair.ms)) : null,
+          copied ? h("span", { className: "wbdt-status-copied" }, copied.slice(copied.indexOf(":") + 1)) : null
+        ),
+        error ? h(C.Notice, { h, kind: "error", text: error }) : null,
+        h(
+          "div",
+          { className: "wbdt-rsa-grid" },
+          panel(T.rsaPublic, pair ? pair.publicKey : "", "public"),
+          panel(T.rsaPrivate, pair ? pair.privateKey : "", "private")
+        ),
+        h("div", { className: "wbdt-hash-note" }, T.rsaNote)
+      );
+    };
+  }
+});
+
+// (disabled):crypto
+var require_crypto = __commonJS({
+  "(disabled):crypto"() {
+  }
+});
+
+// node_modules/.pnpm/bcryptjs@3.0.3/node_modules/bcryptjs/umd/index.js
+var require_umd = __commonJS({
+  "node_modules/.pnpm/bcryptjs@3.0.3/node_modules/bcryptjs/umd/index.js"(exports2, module2) {
+    (function(global, factory) {
+      function preferDefault(exports3) {
+        return exports3.default || exports3;
+      }
+      if (typeof define === "function" && define.amd) {
+        define(["crypto"], function(_crypto) {
+          var exports3 = {};
+          factory(exports3, _crypto);
+          return preferDefault(exports3);
+        });
+      } else if (typeof exports2 === "object") {
+        factory(exports2, require_crypto());
+        if (typeof module2 === "object") module2.exports = preferDefault(exports2);
+      } else {
+        (function() {
+          var exports3 = {};
+          factory(exports3, global.crypto);
+          global.bcrypt = preferDefault(exports3);
+        })();
+      }
+    })(
+      typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : exports2,
+      function(_exports, _crypto) {
+        "use strict";
+        Object.defineProperty(_exports, "__esModule", {
+          value: true
+        });
+        _exports.compare = compare;
+        _exports.compareSync = compareSync;
+        _exports.decodeBase64 = decodeBase64;
+        _exports.default = void 0;
+        _exports.encodeBase64 = encodeBase64;
+        _exports.genSalt = genSalt;
+        _exports.genSaltSync = genSaltSync;
+        _exports.getRounds = getRounds;
+        _exports.getSalt = getSalt;
+        _exports.hash = hash;
+        _exports.hashSync = hashSync;
+        _exports.setRandomFallback = setRandomFallback;
+        _exports.truncates = truncates;
+        _crypto = _interopRequireDefault(_crypto);
+        function _interopRequireDefault(e) {
+          return e && e.__esModule ? e : { default: e };
+        }
+        var randomFallback = null;
+        function randomBytes(len) {
+          try {
+            return crypto.getRandomValues(new Uint8Array(len));
+          } catch {
+          }
+          try {
+            return _crypto.default.randomBytes(len);
+          } catch {
+          }
+          if (!randomFallback) {
+            throw Error(
+              "Neither WebCryptoAPI nor a crypto module is available. Use bcrypt.setRandomFallback to set an alternative"
+            );
+          }
+          return randomFallback(len);
+        }
+        function setRandomFallback(random) {
+          randomFallback = random;
+        }
+        function genSaltSync(rounds, seed_length) {
+          rounds = rounds || GENSALT_DEFAULT_LOG2_ROUNDS;
+          if (typeof rounds !== "number")
+            throw Error(
+              "Illegal arguments: " + typeof rounds + ", " + typeof seed_length
+            );
+          if (rounds < 4) rounds = 4;
+          else if (rounds > 31) rounds = 31;
+          var salt = [];
+          salt.push("$2b$");
+          if (rounds < 10) salt.push("0");
+          salt.push(rounds.toString());
+          salt.push("$");
+          salt.push(base64_encode(randomBytes(BCRYPT_SALT_LEN), BCRYPT_SALT_LEN));
+          return salt.join("");
+        }
+        function genSalt(rounds, seed_length, callback) {
+          if (typeof seed_length === "function")
+            callback = seed_length, seed_length = void 0;
+          if (typeof rounds === "function")
+            callback = rounds, rounds = void 0;
+          if (typeof rounds === "undefined") rounds = GENSALT_DEFAULT_LOG2_ROUNDS;
+          else if (typeof rounds !== "number")
+            throw Error("illegal arguments: " + typeof rounds);
+          function _async(callback2) {
+            nextTick(function() {
+              try {
+                callback2(null, genSaltSync(rounds));
+              } catch (err) {
+                callback2(err);
+              }
+            });
+          }
+          if (callback) {
+            if (typeof callback !== "function")
+              throw Error("Illegal callback: " + typeof callback);
+            _async(callback);
+          } else
+            return new Promise(function(resolve, reject) {
+              _async(function(err, res) {
+                if (err) {
+                  reject(err);
+                  return;
+                }
+                resolve(res);
+              });
+            });
+        }
+        function hashSync(password, salt) {
+          if (typeof salt === "undefined") salt = GENSALT_DEFAULT_LOG2_ROUNDS;
+          if (typeof salt === "number") salt = genSaltSync(salt);
+          if (typeof password !== "string" || typeof salt !== "string")
+            throw Error(
+              "Illegal arguments: " + typeof password + ", " + typeof salt
+            );
+          return _hash(password, salt);
+        }
+        function hash(password, salt, callback, progressCallback) {
+          function _async(callback2) {
+            if (typeof password === "string" && typeof salt === "number")
+              genSalt(salt, function(err, salt2) {
+                _hash(password, salt2, callback2, progressCallback);
+              });
+            else if (typeof password === "string" && typeof salt === "string")
+              _hash(password, salt, callback2, progressCallback);
+            else
+              nextTick(
+                callback2.bind(
+                  this,
+                  Error(
+                    "Illegal arguments: " + typeof password + ", " + typeof salt
+                  )
+                )
+              );
+          }
+          if (callback) {
+            if (typeof callback !== "function")
+              throw Error("Illegal callback: " + typeof callback);
+            _async(callback);
+          } else
+            return new Promise(function(resolve, reject) {
+              _async(function(err, res) {
+                if (err) {
+                  reject(err);
+                  return;
+                }
+                resolve(res);
+              });
+            });
+        }
+        function safeStringCompare(known, unknown) {
+          var diff = known.length ^ unknown.length;
+          for (var i = 0; i < known.length; ++i) {
+            diff |= known.charCodeAt(i) ^ unknown.charCodeAt(i);
+          }
+          return diff === 0;
+        }
+        function compareSync(password, hash2) {
+          if (typeof password !== "string" || typeof hash2 !== "string")
+            throw Error(
+              "Illegal arguments: " + typeof password + ", " + typeof hash2
+            );
+          if (hash2.length !== 60) return false;
+          return safeStringCompare(
+            hashSync(password, hash2.substring(0, hash2.length - 31)),
+            hash2
+          );
+        }
+        function compare(password, hashValue, callback, progressCallback) {
+          function _async(callback2) {
+            if (typeof password !== "string" || typeof hashValue !== "string") {
+              nextTick(
+                callback2.bind(
+                  this,
+                  Error(
+                    "Illegal arguments: " + typeof password + ", " + typeof hashValue
+                  )
+                )
+              );
+              return;
+            }
+            if (hashValue.length !== 60) {
+              nextTick(callback2.bind(this, null, false));
+              return;
+            }
+            hash(
+              password,
+              hashValue.substring(0, 29),
+              function(err, comp) {
+                if (err) callback2(err);
+                else callback2(null, safeStringCompare(comp, hashValue));
+              },
+              progressCallback
+            );
+          }
+          if (callback) {
+            if (typeof callback !== "function")
+              throw Error("Illegal callback: " + typeof callback);
+            _async(callback);
+          } else
+            return new Promise(function(resolve, reject) {
+              _async(function(err, res) {
+                if (err) {
+                  reject(err);
+                  return;
+                }
+                resolve(res);
+              });
+            });
+        }
+        function getRounds(hash2) {
+          if (typeof hash2 !== "string")
+            throw Error("Illegal arguments: " + typeof hash2);
+          return parseInt(hash2.split("$")[2], 10);
+        }
+        function getSalt(hash2) {
+          if (typeof hash2 !== "string")
+            throw Error("Illegal arguments: " + typeof hash2);
+          if (hash2.length !== 60)
+            throw Error("Illegal hash length: " + hash2.length + " != 60");
+          return hash2.substring(0, 29);
+        }
+        function truncates(password) {
+          if (typeof password !== "string")
+            throw Error("Illegal arguments: " + typeof password);
+          return utf8Length(password) > 72;
+        }
+        var nextTick = typeof setImmediate === "function" ? setImmediate : typeof scheduler === "object" && typeof scheduler.postTask === "function" ? scheduler.postTask.bind(scheduler) : setTimeout;
+        function utf8Length(string) {
+          var len = 0, c = 0;
+          for (var i = 0; i < string.length; ++i) {
+            c = string.charCodeAt(i);
+            if (c < 128) len += 1;
+            else if (c < 2048) len += 2;
+            else if ((c & 64512) === 55296 && (string.charCodeAt(i + 1) & 64512) === 56320) {
+              ++i;
+              len += 4;
+            } else len += 3;
+          }
+          return len;
+        }
+        function utf8Array(string) {
+          var offset = 0, c1, c2;
+          var buffer = new Array(utf8Length(string));
+          for (var i = 0, k = string.length; i < k; ++i) {
+            c1 = string.charCodeAt(i);
+            if (c1 < 128) {
+              buffer[offset++] = c1;
+            } else if (c1 < 2048) {
+              buffer[offset++] = c1 >> 6 | 192;
+              buffer[offset++] = c1 & 63 | 128;
+            } else if ((c1 & 64512) === 55296 && ((c2 = string.charCodeAt(i + 1)) & 64512) === 56320) {
+              c1 = 65536 + ((c1 & 1023) << 10) + (c2 & 1023);
+              ++i;
+              buffer[offset++] = c1 >> 18 | 240;
+              buffer[offset++] = c1 >> 12 & 63 | 128;
+              buffer[offset++] = c1 >> 6 & 63 | 128;
+              buffer[offset++] = c1 & 63 | 128;
+            } else {
+              buffer[offset++] = c1 >> 12 | 224;
+              buffer[offset++] = c1 >> 6 & 63 | 128;
+              buffer[offset++] = c1 & 63 | 128;
+            }
+          }
+          return buffer;
+        }
+        var BASE64_CODE = "./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".split(
+          ""
+        );
+        var BASE64_INDEX = [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ];
+        function base64_encode(b, len) {
+          var off = 0, rs = [], c1, c2;
+          if (len <= 0 || len > b.length) throw Error("Illegal len: " + len);
+          while (off < len) {
+            c1 = b[off++] & 255;
+            rs.push(BASE64_CODE[c1 >> 2 & 63]);
+            c1 = (c1 & 3) << 4;
+            if (off >= len) {
+              rs.push(BASE64_CODE[c1 & 63]);
+              break;
+            }
+            c2 = b[off++] & 255;
+            c1 |= c2 >> 4 & 15;
+            rs.push(BASE64_CODE[c1 & 63]);
+            c1 = (c2 & 15) << 2;
+            if (off >= len) {
+              rs.push(BASE64_CODE[c1 & 63]);
+              break;
+            }
+            c2 = b[off++] & 255;
+            c1 |= c2 >> 6 & 3;
+            rs.push(BASE64_CODE[c1 & 63]);
+            rs.push(BASE64_CODE[c2 & 63]);
+          }
+          return rs.join("");
+        }
+        function base64_decode(s, len) {
+          var off = 0, slen = s.length, olen = 0, rs = [], c1, c2, c3, c4, o, code;
+          if (len <= 0) throw Error("Illegal len: " + len);
+          while (off < slen - 1 && olen < len) {
+            code = s.charCodeAt(off++);
+            c1 = code < BASE64_INDEX.length ? BASE64_INDEX[code] : -1;
+            code = s.charCodeAt(off++);
+            c2 = code < BASE64_INDEX.length ? BASE64_INDEX[code] : -1;
+            if (c1 == -1 || c2 == -1) break;
+            o = c1 << 2 >>> 0;
+            o |= (c2 & 48) >> 4;
+            rs.push(String.fromCharCode(o));
+            if (++olen >= len || off >= slen) break;
+            code = s.charCodeAt(off++);
+            c3 = code < BASE64_INDEX.length ? BASE64_INDEX[code] : -1;
+            if (c3 == -1) break;
+            o = (c2 & 15) << 4 >>> 0;
+            o |= (c3 & 60) >> 2;
+            rs.push(String.fromCharCode(o));
+            if (++olen >= len || off >= slen) break;
+            code = s.charCodeAt(off++);
+            c4 = code < BASE64_INDEX.length ? BASE64_INDEX[code] : -1;
+            o = (c3 & 3) << 6 >>> 0;
+            o |= c4;
+            rs.push(String.fromCharCode(o));
+            ++olen;
+          }
+          var res = [];
+          for (off = 0; off < olen; off++) res.push(rs[off].charCodeAt(0));
+          return res;
+        }
+        var BCRYPT_SALT_LEN = 16;
+        var GENSALT_DEFAULT_LOG2_ROUNDS = 10;
+        var BLOWFISH_NUM_ROUNDS = 16;
+        var MAX_EXECUTION_TIME = 100;
+        var P_ORIG = [
+          608135816,
+          2242054355,
+          320440878,
+          57701188,
+          2752067618,
+          698298832,
+          137296536,
+          3964562569,
+          1160258022,
+          953160567,
+          3193202383,
+          887688300,
+          3232508343,
+          3380367581,
+          1065670069,
+          3041331479,
+          2450970073,
+          2306472731
+        ];
+        var S_ORIG = [
+          3509652390,
+          2564797868,
+          805139163,
+          3491422135,
+          3101798381,
+          1780907670,
+          3128725573,
+          4046225305,
+          614570311,
+          3012652279,
+          134345442,
+          2240740374,
+          1667834072,
+          1901547113,
+          2757295779,
+          4103290238,
+          227898511,
+          1921955416,
+          1904987480,
+          2182433518,
+          2069144605,
+          3260701109,
+          2620446009,
+          720527379,
+          3318853667,
+          677414384,
+          3393288472,
+          3101374703,
+          2390351024,
+          1614419982,
+          1822297739,
+          2954791486,
+          3608508353,
+          3174124327,
+          2024746970,
+          1432378464,
+          3864339955,
+          2857741204,
+          1464375394,
+          1676153920,
+          1439316330,
+          715854006,
+          3033291828,
+          289532110,
+          2706671279,
+          2087905683,
+          3018724369,
+          1668267050,
+          732546397,
+          1947742710,
+          3462151702,
+          2609353502,
+          2950085171,
+          1814351708,
+          2050118529,
+          680887927,
+          999245976,
+          1800124847,
+          3300911131,
+          1713906067,
+          1641548236,
+          4213287313,
+          1216130144,
+          1575780402,
+          4018429277,
+          3917837745,
+          3693486850,
+          3949271944,
+          596196993,
+          3549867205,
+          258830323,
+          2213823033,
+          772490370,
+          2760122372,
+          1774776394,
+          2652871518,
+          566650946,
+          4142492826,
+          1728879713,
+          2882767088,
+          1783734482,
+          3629395816,
+          2517608232,
+          2874225571,
+          1861159788,
+          326777828,
+          3124490320,
+          2130389656,
+          2716951837,
+          967770486,
+          1724537150,
+          2185432712,
+          2364442137,
+          1164943284,
+          2105845187,
+          998989502,
+          3765401048,
+          2244026483,
+          1075463327,
+          1455516326,
+          1322494562,
+          910128902,
+          469688178,
+          1117454909,
+          936433444,
+          3490320968,
+          3675253459,
+          1240580251,
+          122909385,
+          2157517691,
+          634681816,
+          4142456567,
+          3825094682,
+          3061402683,
+          2540495037,
+          79693498,
+          3249098678,
+          1084186820,
+          1583128258,
+          426386531,
+          1761308591,
+          1047286709,
+          322548459,
+          995290223,
+          1845252383,
+          2603652396,
+          3431023940,
+          2942221577,
+          3202600964,
+          3727903485,
+          1712269319,
+          422464435,
+          3234572375,
+          1170764815,
+          3523960633,
+          3117677531,
+          1434042557,
+          442511882,
+          3600875718,
+          1076654713,
+          1738483198,
+          4213154764,
+          2393238008,
+          3677496056,
+          1014306527,
+          4251020053,
+          793779912,
+          2902807211,
+          842905082,
+          4246964064,
+          1395751752,
+          1040244610,
+          2656851899,
+          3396308128,
+          445077038,
+          3742853595,
+          3577915638,
+          679411651,
+          2892444358,
+          2354009459,
+          1767581616,
+          3150600392,
+          3791627101,
+          3102740896,
+          284835224,
+          4246832056,
+          1258075500,
+          768725851,
+          2589189241,
+          3069724005,
+          3532540348,
+          1274779536,
+          3789419226,
+          2764799539,
+          1660621633,
+          3471099624,
+          4011903706,
+          913787905,
+          3497959166,
+          737222580,
+          2514213453,
+          2928710040,
+          3937242737,
+          1804850592,
+          3499020752,
+          2949064160,
+          2386320175,
+          2390070455,
+          2415321851,
+          4061277028,
+          2290661394,
+          2416832540,
+          1336762016,
+          1754252060,
+          3520065937,
+          3014181293,
+          791618072,
+          3188594551,
+          3933548030,
+          2332172193,
+          3852520463,
+          3043980520,
+          413987798,
+          3465142937,
+          3030929376,
+          4245938359,
+          2093235073,
+          3534596313,
+          375366246,
+          2157278981,
+          2479649556,
+          555357303,
+          3870105701,
+          2008414854,
+          3344188149,
+          4221384143,
+          3956125452,
+          2067696032,
+          3594591187,
+          2921233993,
+          2428461,
+          544322398,
+          577241275,
+          1471733935,
+          610547355,
+          4027169054,
+          1432588573,
+          1507829418,
+          2025931657,
+          3646575487,
+          545086370,
+          48609733,
+          2200306550,
+          1653985193,
+          298326376,
+          1316178497,
+          3007786442,
+          2064951626,
+          458293330,
+          2589141269,
+          3591329599,
+          3164325604,
+          727753846,
+          2179363840,
+          146436021,
+          1461446943,
+          4069977195,
+          705550613,
+          3059967265,
+          3887724982,
+          4281599278,
+          3313849956,
+          1404054877,
+          2845806497,
+          146425753,
+          1854211946,
+          1266315497,
+          3048417604,
+          3681880366,
+          3289982499,
+          290971e4,
+          1235738493,
+          2632868024,
+          2414719590,
+          3970600049,
+          1771706367,
+          1449415276,
+          3266420449,
+          422970021,
+          1963543593,
+          2690192192,
+          3826793022,
+          1062508698,
+          1531092325,
+          1804592342,
+          2583117782,
+          2714934279,
+          4024971509,
+          1294809318,
+          4028980673,
+          1289560198,
+          2221992742,
+          1669523910,
+          35572830,
+          157838143,
+          1052438473,
+          1016535060,
+          1802137761,
+          1753167236,
+          1386275462,
+          3080475397,
+          2857371447,
+          1040679964,
+          2145300060,
+          2390574316,
+          1461121720,
+          2956646967,
+          4031777805,
+          4028374788,
+          33600511,
+          2920084762,
+          1018524850,
+          629373528,
+          3691585981,
+          3515945977,
+          2091462646,
+          2486323059,
+          586499841,
+          988145025,
+          935516892,
+          3367335476,
+          2599673255,
+          2839830854,
+          265290510,
+          3972581182,
+          2759138881,
+          3795373465,
+          1005194799,
+          847297441,
+          406762289,
+          1314163512,
+          1332590856,
+          1866599683,
+          4127851711,
+          750260880,
+          613907577,
+          1450815602,
+          3165620655,
+          3734664991,
+          3650291728,
+          3012275730,
+          3704569646,
+          1427272223,
+          778793252,
+          1343938022,
+          2676280711,
+          2052605720,
+          1946737175,
+          3164576444,
+          3914038668,
+          3967478842,
+          3682934266,
+          1661551462,
+          3294938066,
+          4011595847,
+          840292616,
+          3712170807,
+          616741398,
+          312560963,
+          711312465,
+          1351876610,
+          322626781,
+          1910503582,
+          271666773,
+          2175563734,
+          1594956187,
+          70604529,
+          3617834859,
+          1007753275,
+          1495573769,
+          4069517037,
+          2549218298,
+          2663038764,
+          504708206,
+          2263041392,
+          3941167025,
+          2249088522,
+          1514023603,
+          1998579484,
+          1312622330,
+          694541497,
+          2582060303,
+          2151582166,
+          1382467621,
+          776784248,
+          2618340202,
+          3323268794,
+          2497899128,
+          2784771155,
+          503983604,
+          4076293799,
+          907881277,
+          423175695,
+          432175456,
+          1378068232,
+          4145222326,
+          3954048622,
+          3938656102,
+          3820766613,
+          2793130115,
+          2977904593,
+          26017576,
+          3274890735,
+          3194772133,
+          1700274565,
+          1756076034,
+          4006520079,
+          3677328699,
+          720338349,
+          1533947780,
+          354530856,
+          688349552,
+          3973924725,
+          1637815568,
+          332179504,
+          3949051286,
+          53804574,
+          2852348879,
+          3044236432,
+          1282449977,
+          3583942155,
+          3416972820,
+          4006381244,
+          1617046695,
+          2628476075,
+          3002303598,
+          1686838959,
+          431878346,
+          2686675385,
+          1700445008,
+          1080580658,
+          1009431731,
+          832498133,
+          3223435511,
+          2605976345,
+          2271191193,
+          2516031870,
+          1648197032,
+          4164389018,
+          2548247927,
+          300782431,
+          375919233,
+          238389289,
+          3353747414,
+          2531188641,
+          2019080857,
+          1475708069,
+          455242339,
+          2609103871,
+          448939670,
+          3451063019,
+          1395535956,
+          2413381860,
+          1841049896,
+          1491858159,
+          885456874,
+          4264095073,
+          4001119347,
+          1565136089,
+          3898914787,
+          1108368660,
+          540939232,
+          1173283510,
+          2745871338,
+          3681308437,
+          4207628240,
+          3343053890,
+          4016749493,
+          1699691293,
+          1103962373,
+          3625875870,
+          2256883143,
+          3830138730,
+          1031889488,
+          3479347698,
+          1535977030,
+          4236805024,
+          3251091107,
+          2132092099,
+          1774941330,
+          1199868427,
+          1452454533,
+          157007616,
+          2904115357,
+          342012276,
+          595725824,
+          1480756522,
+          206960106,
+          497939518,
+          591360097,
+          863170706,
+          2375253569,
+          3596610801,
+          1814182875,
+          2094937945,
+          3421402208,
+          1082520231,
+          3463918190,
+          2785509508,
+          435703966,
+          3908032597,
+          1641649973,
+          2842273706,
+          3305899714,
+          1510255612,
+          2148256476,
+          2655287854,
+          3276092548,
+          4258621189,
+          236887753,
+          3681803219,
+          274041037,
+          1734335097,
+          3815195456,
+          3317970021,
+          1899903192,
+          1026095262,
+          4050517792,
+          356393447,
+          2410691914,
+          3873677099,
+          3682840055,
+          3913112168,
+          2491498743,
+          4132185628,
+          2489919796,
+          1091903735,
+          1979897079,
+          3170134830,
+          3567386728,
+          3557303409,
+          857797738,
+          1136121015,
+          1342202287,
+          507115054,
+          2535736646,
+          337727348,
+          3213592640,
+          1301675037,
+          2528481711,
+          1895095763,
+          1721773893,
+          3216771564,
+          62756741,
+          2142006736,
+          835421444,
+          2531993523,
+          1442658625,
+          3659876326,
+          2882144922,
+          676362277,
+          1392781812,
+          170690266,
+          3921047035,
+          1759253602,
+          3611846912,
+          1745797284,
+          664899054,
+          1329594018,
+          3901205900,
+          3045908486,
+          2062866102,
+          2865634940,
+          3543621612,
+          3464012697,
+          1080764994,
+          553557557,
+          3656615353,
+          3996768171,
+          991055499,
+          499776247,
+          1265440854,
+          648242737,
+          3940784050,
+          980351604,
+          3713745714,
+          1749149687,
+          3396870395,
+          4211799374,
+          3640570775,
+          1161844396,
+          3125318951,
+          1431517754,
+          545492359,
+          4268468663,
+          3499529547,
+          1437099964,
+          2702547544,
+          3433638243,
+          2581715763,
+          2787789398,
+          1060185593,
+          1593081372,
+          2418618748,
+          4260947970,
+          69676912,
+          2159744348,
+          86519011,
+          2512459080,
+          3838209314,
+          1220612927,
+          3339683548,
+          133810670,
+          1090789135,
+          1078426020,
+          1569222167,
+          845107691,
+          3583754449,
+          4072456591,
+          1091646820,
+          628848692,
+          1613405280,
+          3757631651,
+          526609435,
+          236106946,
+          48312990,
+          2942717905,
+          3402727701,
+          1797494240,
+          859738849,
+          992217954,
+          4005476642,
+          2243076622,
+          3870952857,
+          3732016268,
+          765654824,
+          3490871365,
+          2511836413,
+          1685915746,
+          3888969200,
+          1414112111,
+          2273134842,
+          3281911079,
+          4080962846,
+          172450625,
+          2569994100,
+          980381355,
+          4109958455,
+          2819808352,
+          2716589560,
+          2568741196,
+          3681446669,
+          3329971472,
+          1835478071,
+          660984891,
+          3704678404,
+          4045999559,
+          3422617507,
+          3040415634,
+          1762651403,
+          1719377915,
+          3470491036,
+          2693910283,
+          3642056355,
+          3138596744,
+          1364962596,
+          2073328063,
+          1983633131,
+          926494387,
+          3423689081,
+          2150032023,
+          4096667949,
+          1749200295,
+          3328846651,
+          309677260,
+          2016342300,
+          1779581495,
+          3079819751,
+          111262694,
+          1274766160,
+          443224088,
+          298511866,
+          1025883608,
+          3806446537,
+          1145181785,
+          168956806,
+          3641502830,
+          3584813610,
+          1689216846,
+          3666258015,
+          3200248200,
+          1692713982,
+          2646376535,
+          4042768518,
+          1618508792,
+          1610833997,
+          3523052358,
+          4130873264,
+          2001055236,
+          3610705100,
+          2202168115,
+          4028541809,
+          2961195399,
+          1006657119,
+          2006996926,
+          3186142756,
+          1430667929,
+          3210227297,
+          1314452623,
+          4074634658,
+          4101304120,
+          2273951170,
+          1399257539,
+          3367210612,
+          3027628629,
+          1190975929,
+          2062231137,
+          2333990788,
+          2221543033,
+          2438960610,
+          1181637006,
+          548689776,
+          2362791313,
+          3372408396,
+          3104550113,
+          3145860560,
+          296247880,
+          1970579870,
+          3078560182,
+          3769228297,
+          1714227617,
+          3291629107,
+          3898220290,
+          166772364,
+          1251581989,
+          493813264,
+          448347421,
+          195405023,
+          2709975567,
+          677966185,
+          3703036547,
+          1463355134,
+          2715995803,
+          1338867538,
+          1343315457,
+          2802222074,
+          2684532164,
+          233230375,
+          2599980071,
+          2000651841,
+          3277868038,
+          1638401717,
+          4028070440,
+          3237316320,
+          6314154,
+          819756386,
+          300326615,
+          590932579,
+          1405279636,
+          3267499572,
+          3150704214,
+          2428286686,
+          3959192993,
+          3461946742,
+          1862657033,
+          1266418056,
+          963775037,
+          2089974820,
+          2263052895,
+          1917689273,
+          448879540,
+          3550394620,
+          3981727096,
+          150775221,
+          3627908307,
+          1303187396,
+          508620638,
+          2975983352,
+          2726630617,
+          1817252668,
+          1876281319,
+          1457606340,
+          908771278,
+          3720792119,
+          3617206836,
+          2455994898,
+          1729034894,
+          1080033504,
+          976866871,
+          3556439503,
+          2881648439,
+          1522871579,
+          1555064734,
+          1336096578,
+          3548522304,
+          2579274686,
+          3574697629,
+          3205460757,
+          3593280638,
+          3338716283,
+          3079412587,
+          564236357,
+          2993598910,
+          1781952180,
+          1464380207,
+          3163844217,
+          3332601554,
+          1699332808,
+          1393555694,
+          1183702653,
+          3581086237,
+          1288719814,
+          691649499,
+          2847557200,
+          2895455976,
+          3193889540,
+          2717570544,
+          1781354906,
+          1676643554,
+          2592534050,
+          3230253752,
+          1126444790,
+          2770207658,
+          2633158820,
+          2210423226,
+          2615765581,
+          2414155088,
+          3127139286,
+          673620729,
+          2805611233,
+          1269405062,
+          4015350505,
+          3341807571,
+          4149409754,
+          1057255273,
+          2012875353,
+          2162469141,
+          2276492801,
+          2601117357,
+          993977747,
+          3918593370,
+          2654263191,
+          753973209,
+          36408145,
+          2530585658,
+          25011837,
+          3520020182,
+          2088578344,
+          530523599,
+          2918365339,
+          1524020338,
+          1518925132,
+          3760827505,
+          3759777254,
+          1202760957,
+          3985898139,
+          3906192525,
+          674977740,
+          4174734889,
+          2031300136,
+          2019492241,
+          3983892565,
+          4153806404,
+          3822280332,
+          352677332,
+          2297720250,
+          60907813,
+          90501309,
+          3286998549,
+          1016092578,
+          2535922412,
+          2839152426,
+          457141659,
+          509813237,
+          4120667899,
+          652014361,
+          1966332200,
+          2975202805,
+          55981186,
+          2327461051,
+          676427537,
+          3255491064,
+          2882294119,
+          3433927263,
+          1307055953,
+          942726286,
+          933058658,
+          2468411793,
+          3933900994,
+          4215176142,
+          1361170020,
+          2001714738,
+          2830558078,
+          3274259782,
+          1222529897,
+          1679025792,
+          2729314320,
+          3714953764,
+          1770335741,
+          151462246,
+          3013232138,
+          1682292957,
+          1483529935,
+          471910574,
+          1539241949,
+          458788160,
+          3436315007,
+          1807016891,
+          3718408830,
+          978976581,
+          1043663428,
+          3165965781,
+          1927990952,
+          4200891579,
+          2372276910,
+          3208408903,
+          3533431907,
+          1412390302,
+          2931980059,
+          4132332400,
+          1947078029,
+          3881505623,
+          4168226417,
+          2941484381,
+          1077988104,
+          1320477388,
+          886195818,
+          18198404,
+          3786409e3,
+          2509781533,
+          112762804,
+          3463356488,
+          1866414978,
+          891333506,
+          18488651,
+          661792760,
+          1628790961,
+          3885187036,
+          3141171499,
+          876946877,
+          2693282273,
+          1372485963,
+          791857591,
+          2686433993,
+          3759982718,
+          3167212022,
+          3472953795,
+          2716379847,
+          445679433,
+          3561995674,
+          3504004811,
+          3574258232,
+          54117162,
+          3331405415,
+          2381918588,
+          3769707343,
+          4154350007,
+          1140177722,
+          4074052095,
+          668550556,
+          3214352940,
+          367459370,
+          261225585,
+          2610173221,
+          4209349473,
+          3468074219,
+          3265815641,
+          314222801,
+          3066103646,
+          3808782860,
+          282218597,
+          3406013506,
+          3773591054,
+          379116347,
+          1285071038,
+          846784868,
+          2669647154,
+          3771962079,
+          3550491691,
+          2305946142,
+          453669953,
+          1268987020,
+          3317592352,
+          3279303384,
+          3744833421,
+          2610507566,
+          3859509063,
+          266596637,
+          3847019092,
+          517658769,
+          3462560207,
+          3443424879,
+          370717030,
+          4247526661,
+          2224018117,
+          4143653529,
+          4112773975,
+          2788324899,
+          2477274417,
+          1456262402,
+          2901442914,
+          1517677493,
+          1846949527,
+          2295493580,
+          3734397586,
+          2176403920,
+          1280348187,
+          1908823572,
+          3871786941,
+          846861322,
+          1172426758,
+          3287448474,
+          3383383037,
+          1655181056,
+          3139813346,
+          901632758,
+          1897031941,
+          2986607138,
+          3066810236,
+          3447102507,
+          1393639104,
+          373351379,
+          950779232,
+          625454576,
+          3124240540,
+          4148612726,
+          2007998917,
+          544563296,
+          2244738638,
+          2330496472,
+          2058025392,
+          1291430526,
+          424198748,
+          50039436,
+          29584100,
+          3605783033,
+          2429876329,
+          2791104160,
+          1057563949,
+          3255363231,
+          3075367218,
+          3463963227,
+          1469046755,
+          985887462
+        ];
+        var C_ORIG = [
+          1332899944,
+          1700884034,
+          1701343084,
+          1684370003,
+          1668446532,
+          1869963892
+        ];
+        function _encipher(lr, off, P, S) {
+          var n, l = lr[off], r = lr[off + 1];
+          l ^= P[0];
+          n = S[l >>> 24];
+          n += S[256 | l >> 16 & 255];
+          n ^= S[512 | l >> 8 & 255];
+          n += S[768 | l & 255];
+          r ^= n ^ P[1];
+          n = S[r >>> 24];
+          n += S[256 | r >> 16 & 255];
+          n ^= S[512 | r >> 8 & 255];
+          n += S[768 | r & 255];
+          l ^= n ^ P[2];
+          n = S[l >>> 24];
+          n += S[256 | l >> 16 & 255];
+          n ^= S[512 | l >> 8 & 255];
+          n += S[768 | l & 255];
+          r ^= n ^ P[3];
+          n = S[r >>> 24];
+          n += S[256 | r >> 16 & 255];
+          n ^= S[512 | r >> 8 & 255];
+          n += S[768 | r & 255];
+          l ^= n ^ P[4];
+          n = S[l >>> 24];
+          n += S[256 | l >> 16 & 255];
+          n ^= S[512 | l >> 8 & 255];
+          n += S[768 | l & 255];
+          r ^= n ^ P[5];
+          n = S[r >>> 24];
+          n += S[256 | r >> 16 & 255];
+          n ^= S[512 | r >> 8 & 255];
+          n += S[768 | r & 255];
+          l ^= n ^ P[6];
+          n = S[l >>> 24];
+          n += S[256 | l >> 16 & 255];
+          n ^= S[512 | l >> 8 & 255];
+          n += S[768 | l & 255];
+          r ^= n ^ P[7];
+          n = S[r >>> 24];
+          n += S[256 | r >> 16 & 255];
+          n ^= S[512 | r >> 8 & 255];
+          n += S[768 | r & 255];
+          l ^= n ^ P[8];
+          n = S[l >>> 24];
+          n += S[256 | l >> 16 & 255];
+          n ^= S[512 | l >> 8 & 255];
+          n += S[768 | l & 255];
+          r ^= n ^ P[9];
+          n = S[r >>> 24];
+          n += S[256 | r >> 16 & 255];
+          n ^= S[512 | r >> 8 & 255];
+          n += S[768 | r & 255];
+          l ^= n ^ P[10];
+          n = S[l >>> 24];
+          n += S[256 | l >> 16 & 255];
+          n ^= S[512 | l >> 8 & 255];
+          n += S[768 | l & 255];
+          r ^= n ^ P[11];
+          n = S[r >>> 24];
+          n += S[256 | r >> 16 & 255];
+          n ^= S[512 | r >> 8 & 255];
+          n += S[768 | r & 255];
+          l ^= n ^ P[12];
+          n = S[l >>> 24];
+          n += S[256 | l >> 16 & 255];
+          n ^= S[512 | l >> 8 & 255];
+          n += S[768 | l & 255];
+          r ^= n ^ P[13];
+          n = S[r >>> 24];
+          n += S[256 | r >> 16 & 255];
+          n ^= S[512 | r >> 8 & 255];
+          n += S[768 | r & 255];
+          l ^= n ^ P[14];
+          n = S[l >>> 24];
+          n += S[256 | l >> 16 & 255];
+          n ^= S[512 | l >> 8 & 255];
+          n += S[768 | l & 255];
+          r ^= n ^ P[15];
+          n = S[r >>> 24];
+          n += S[256 | r >> 16 & 255];
+          n ^= S[512 | r >> 8 & 255];
+          n += S[768 | r & 255];
+          l ^= n ^ P[16];
+          lr[off] = r ^ P[BLOWFISH_NUM_ROUNDS + 1];
+          lr[off + 1] = l;
+          return lr;
+        }
+        function _streamtoword(data, offp) {
+          for (var i = 0, word = 0; i < 4; ++i)
+            word = word << 8 | data[offp] & 255, offp = (offp + 1) % data.length;
+          return {
+            key: word,
+            offp
+          };
+        }
+        function _key(key, P, S) {
+          var offset = 0, lr = [0, 0], plen = P.length, slen = S.length, sw;
+          for (var i = 0; i < plen; i++)
+            sw = _streamtoword(key, offset), offset = sw.offp, P[i] = P[i] ^ sw.key;
+          for (i = 0; i < plen; i += 2)
+            lr = _encipher(lr, 0, P, S), P[i] = lr[0], P[i + 1] = lr[1];
+          for (i = 0; i < slen; i += 2)
+            lr = _encipher(lr, 0, P, S), S[i] = lr[0], S[i + 1] = lr[1];
+        }
+        function _ekskey(data, key, P, S) {
+          var offp = 0, lr = [0, 0], plen = P.length, slen = S.length, sw;
+          for (var i = 0; i < plen; i++)
+            sw = _streamtoword(key, offp), offp = sw.offp, P[i] = P[i] ^ sw.key;
+          offp = 0;
+          for (i = 0; i < plen; i += 2)
+            sw = _streamtoword(data, offp), offp = sw.offp, lr[0] ^= sw.key, sw = _streamtoword(data, offp), offp = sw.offp, lr[1] ^= sw.key, lr = _encipher(lr, 0, P, S), P[i] = lr[0], P[i + 1] = lr[1];
+          for (i = 0; i < slen; i += 2)
+            sw = _streamtoword(data, offp), offp = sw.offp, lr[0] ^= sw.key, sw = _streamtoword(data, offp), offp = sw.offp, lr[1] ^= sw.key, lr = _encipher(lr, 0, P, S), S[i] = lr[0], S[i + 1] = lr[1];
+        }
+        function _crypt(b, salt, rounds, callback, progressCallback) {
+          var cdata = C_ORIG.slice(), clen = cdata.length, err;
+          if (rounds < 4 || rounds > 31) {
+            err = Error("Illegal number of rounds (4-31): " + rounds);
+            if (callback) {
+              nextTick(callback.bind(this, err));
+              return;
+            } else throw err;
+          }
+          if (salt.length !== BCRYPT_SALT_LEN) {
+            err = Error(
+              "Illegal salt length: " + salt.length + " != " + BCRYPT_SALT_LEN
+            );
+            if (callback) {
+              nextTick(callback.bind(this, err));
+              return;
+            } else throw err;
+          }
+          rounds = 1 << rounds >>> 0;
+          var P, S, i = 0, j;
+          if (typeof Int32Array === "function") {
+            P = new Int32Array(P_ORIG);
+            S = new Int32Array(S_ORIG);
+          } else {
+            P = P_ORIG.slice();
+            S = S_ORIG.slice();
+          }
+          _ekskey(salt, b, P, S);
+          function next() {
+            if (progressCallback) progressCallback(i / rounds);
+            if (i < rounds) {
+              var start = Date.now();
+              for (; i < rounds; ) {
+                i = i + 1;
+                _key(b, P, S);
+                _key(salt, P, S);
+                if (Date.now() - start > MAX_EXECUTION_TIME) break;
+              }
+            } else {
+              for (i = 0; i < 64; i++)
+                for (j = 0; j < clen >> 1; j++) _encipher(cdata, j << 1, P, S);
+              var ret = [];
+              for (i = 0; i < clen; i++)
+                ret.push((cdata[i] >> 24 & 255) >>> 0), ret.push((cdata[i] >> 16 & 255) >>> 0), ret.push((cdata[i] >> 8 & 255) >>> 0), ret.push((cdata[i] & 255) >>> 0);
+              if (callback) {
+                callback(null, ret);
+                return;
+              } else return ret;
+            }
+            if (callback) nextTick(next);
+          }
+          if (typeof callback !== "undefined") {
+            next();
+          } else {
+            var res;
+            while (true)
+              if (typeof (res = next()) !== "undefined") return res || [];
+          }
+        }
+        function _hash(password, salt, callback, progressCallback) {
+          var err;
+          if (typeof password !== "string" || typeof salt !== "string") {
+            err = Error("Invalid string / salt: Not a string");
+            if (callback) {
+              nextTick(callback.bind(this, err));
+              return;
+            } else throw err;
+          }
+          var minor, offset;
+          if (salt.charAt(0) !== "$" || salt.charAt(1) !== "2") {
+            err = Error("Invalid salt version: " + salt.substring(0, 2));
+            if (callback) {
+              nextTick(callback.bind(this, err));
+              return;
+            } else throw err;
+          }
+          if (salt.charAt(2) === "$")
+            minor = String.fromCharCode(0), offset = 3;
+          else {
+            minor = salt.charAt(2);
+            if (minor !== "a" && minor !== "b" && minor !== "y" || salt.charAt(3) !== "$") {
+              err = Error("Invalid salt revision: " + salt.substring(2, 4));
+              if (callback) {
+                nextTick(callback.bind(this, err));
+                return;
+              } else throw err;
+            }
+            offset = 4;
+          }
+          if (salt.charAt(offset + 2) > "$") {
+            err = Error("Missing salt rounds");
+            if (callback) {
+              nextTick(callback.bind(this, err));
+              return;
+            } else throw err;
+          }
+          var r1 = parseInt(salt.substring(offset, offset + 1), 10) * 10, r2 = parseInt(salt.substring(offset + 1, offset + 2), 10), rounds = r1 + r2, real_salt = salt.substring(offset + 3, offset + 25);
+          password += minor >= "a" ? "\0" : "";
+          var passwordb = utf8Array(password), saltb = base64_decode(real_salt, BCRYPT_SALT_LEN);
+          function finish(bytes) {
+            var res = [];
+            res.push("$2");
+            if (minor >= "a") res.push(minor);
+            res.push("$");
+            if (rounds < 10) res.push("0");
+            res.push(rounds.toString());
+            res.push("$");
+            res.push(base64_encode(saltb, saltb.length));
+            res.push(base64_encode(bytes, C_ORIG.length * 4 - 1));
+            return res.join("");
+          }
+          if (typeof callback == "undefined")
+            return finish(_crypt(passwordb, saltb, rounds));
+          else {
+            _crypt(
+              passwordb,
+              saltb,
+              rounds,
+              function(err2, bytes) {
+                if (err2) callback(err2, null);
+                else callback(null, finish(bytes));
+              },
+              progressCallback
+            );
+          }
+        }
+        function encodeBase64(bytes, length) {
+          return base64_encode(bytes, length);
+        }
+        function decodeBase64(string, length) {
+          return base64_decode(string, length);
+        }
+        var _default = _exports.default = {
+          setRandomFallback,
+          genSaltSync,
+          genSalt,
+          hashSync,
+          hash,
+          compareSync,
+          compare,
+          getRounds,
+          getSalt,
+          truncates,
+          encodeBase64,
+          decodeBase64
+        };
+      }
+    );
+  }
+});
+
+// packages/addons/devtools/client/units/bcrypt/index.cjs
+var require_bcrypt = __commonJS({
+  "packages/addons/devtools/client/units/bcrypt/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var bcrypt = require_umd();
+    var i18n = require_i18n();
+    var C = require_common();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var COSTS = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+    module2.exports = function Bcrypt(props) {
+      var h = props.h || React2.createElement;
+      var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+      var Icon2 = ui2.Icon;
+      var textState = React2.useState("");
+      var text = textState[0];
+      var setText = textState[1];
+      var costState = React2.useState(10);
+      var cost = costState[0];
+      var setCost = costState[1];
+      var hashState = React2.useState("");
+      var hash = hashState[0];
+      var setHash = hashState[1];
+      var busyState = React2.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React2.useState("");
+      var error = errorState[0];
+      var setError = errorState[1];
+      var checkTextState = React2.useState("");
+      var checkText = checkTextState[0];
+      var setCheckText = checkTextState[1];
+      var checkHashState = React2.useState("");
+      var checkHash = checkHashState[0];
+      var setCheckHash = checkHashState[1];
+      var verifyState = React2.useState("");
+      var verify = verifyState[0];
+      var setVerify = verifyState[1];
+      var copiedState = React2.useState("");
+      var copied = copiedState[0];
+      var setCopied = copiedState[1];
+      function run() {
+        if (!text) return;
+        setBusy(true);
+        setError("");
+        setVerify("");
+        setTimeout(function() {
+          try {
+            setHash(bcrypt.hashSync(text, cost));
+          } catch (err) {
+            setError(T.bcFail);
+          }
+          setBusy(false);
+        }, 30);
+      }
+      function check() {
+        if (!checkText || !checkHash) return;
+        try {
+          setVerify(bcrypt.compareSync(checkText, checkHash) ? "ok" : "bad");
+        } catch (err) {
+          setVerify("bad");
+        }
+      }
+      function copyHash() {
+        if (!hash) return;
+        copyText(hash).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      return h(
+        "div",
+        { className: "wbdt-enc wbdt-bcrypt" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "label",
+            { className: "wbdt-inline-field" },
+            T.bcCost,
+            h(
+              "select",
+              {
+                className: "wbdt-select",
+                value: cost,
+                onChange: function(event) {
+                  setCost(Number(event.target.value));
+                }
+              },
+              COSTS.map(function(item) {
+                return h("option", { key: item, value: item }, item);
+              })
+            )
+          ),
+          h(C.Btn, { h, kind: "primary", disabled: busy || !text, onClick: run, title: T.bcGenerate }, busy ? T.bcBusy : T.bcGenerate),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null,
+          h(
+            C.Btn,
+            { h, kind: "ghost", disabled: !hash, title: T.copy, onClick: copyHash },
+            h(Icon2, { name: "copy", size: 13 })
+          ),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !text && !hash,
+              title: T.clear,
+              onClick: function() {
+                setText("");
+                setHash("");
+                setError("");
+              }
+            },
+            T.clear
+          )
+        ),
+        error ? h(C.Notice, { h, kind: "error", text: error }) : null,
+        h(
+          "div",
+          { className: "wbdt-enc-grid" },
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, T.bcInput)),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: text,
+              placeholder: T.bcInputPlaceholder,
+              spellCheck: false,
+              "aria-label": T.bcInput,
+              onChange: function(event) {
+                setText(event.target.value);
+              }
+            })
+          ),
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, T.bcHash)),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: hash,
+              readOnly: true,
+              spellCheck: false,
+              placeholder: T.bcEmpty,
+              "aria-label": T.bcHash
+            })
+          )
+        ),
+        h(
+          "div",
+          { className: "wbdt-bcrypt-check" },
+          h("input", {
+            className: "wbdt-bcrypt-input",
+            type: "text",
+            value: checkText,
+            placeholder: T.bcCheckText,
+            spellCheck: false,
+            autoComplete: "off",
+            onChange: function(event) {
+              setCheckText(event.target.value);
+              setVerify("");
+            }
+          }),
+          h("input", {
+            className: "wbdt-bcrypt-input",
+            type: "text",
+            value: checkHash,
+            placeholder: T.bcCheckHash,
+            spellCheck: false,
+            autoComplete: "off",
+            onChange: function(event) {
+              setCheckHash(event.target.value);
+              setVerify("");
+            }
+          }),
+          h(C.Btn, { h, kind: "ghost", disabled: !checkText || !checkHash, onClick: check, title: T.bcCheck }, T.bcCheck),
+          verify === "ok" ? h(C.Notice, { h, kind: "ok", text: T.bcMatch }) : null,
+          verify === "bad" ? h(C.Notice, { h, kind: "error", text: T.bcNoMatch }) : null
+        ),
+        h("div", { className: "wbdt-hash-note" }, T.bcNote)
+      );
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/pwd/gen.cjs
+var require_gen = __commonJS({
+  "packages/addons/devtools/client/units/pwd/gen.cjs"(exports2, module2) {
+    "use strict";
+    var SETS = {
+      lower: "abcdefghijklmnopqrstuvwxyz",
+      upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      digits: "0123456789",
+      symbols: "!@#$%^&*()-_=+[]{};:,.<>?/|~"
+    };
+    function randomInt(max) {
+      var limit = Math.floor(4294967296 / max) * max;
+      var buf = new Uint32Array(1);
+      var cryptoObj = globalThis.crypto;
+      if (!cryptoObj || !cryptoObj.getRandomValues) throw new Error("no-random");
+      for (; ; ) {
+        cryptoObj.getRandomValues(buf);
+        if (buf[0] < limit) return buf[0] % max;
+      }
+    }
+    function pick(pool) {
+      return pool[randomInt(pool.length)];
+    }
+    function generate(length, opts) {
+      var active = ["lower", "upper", "digits", "symbols"].filter(function(key) {
+        return opts && opts[key];
+      });
+      if (active.length === 0) return { ok: false, error: "no-charset" };
+      var pool = active.map(function(key) {
+        return SETS[key];
+      }).join("");
+      var order = active.slice();
+      for (var k = order.length - 1; k > 0; k -= 1) {
+        var r = randomInt(k + 1);
+        var tmp = order[k];
+        order[k] = order[r];
+        order[r] = tmp;
+      }
+      var chars = order.slice(0, Math.min(length, order.length)).map(function(key) {
+        return pick(SETS[key]);
+      });
+      while (chars.length < length) chars.push(pick(pool));
+      for (var i = chars.length - 1; i > 0; i -= 1) {
+        var j = randomInt(i + 1);
+        var t = chars[i];
+        chars[i] = chars[j];
+        chars[j] = t;
+      }
+      var entropy = Math.round(length * Math.log2(pool.length) * 10) / 10;
+      return { ok: true, text: chars.join(""), entropy, alphabet: pool.length };
+    }
+    function strength(entropy) {
+      if (entropy < 50) return "weak";
+      if (entropy < 80) return "medium";
+      return "strong";
+    }
+    module2.exports = { SETS, generate, strength };
+  }
+});
+
+// packages/addons/devtools/client/units/pwd/index.cjs
+var require_pwd = __commonJS({
+  "packages/addons/devtools/client/units/pwd/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var gen = require_gen();
+    var i18n = require_i18n();
+    var C = require_common();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var OPTIONS = [
+      { key: "lower", labelKey: "pwdLower" },
+      { key: "upper", labelKey: "pwdUpper" },
+      { key: "digits", labelKey: "pwdDigits" },
+      { key: "symbols", labelKey: "pwdSymbols" }
+    ];
+    module2.exports = function Pwd(props) {
+      var h = props.h || React2.createElement;
+      var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+      var Icon2 = ui2.Icon;
+      var lengthState = React2.useState(16);
+      var length = lengthState[0];
+      var setLength = lengthState[1];
+      var optsState = React2.useState({ lower: true, upper: true, digits: true, symbols: false });
+      var opts = optsState[0];
+      var setOpts = optsState[1];
+      var resultState = React2.useState(null);
+      var result = resultState[0];
+      var setResult = resultState[1];
+      var copiedState = React2.useState("");
+      var copied = copiedState[0];
+      var setCopied = copiedState[1];
+      var make = React2.useCallback(
+        function() {
+          setResult(gen.generate(length, opts));
+        },
+        [length, opts]
+      );
+      React2.useEffect(
+        function() {
+          setResult(gen.generate(length, opts));
+        },
+        [length, opts]
+      );
+      var entropy = result && result.ok ? result.entropy : 0;
+      var level = gen.strength(entropy);
+      var levelText = level === "weak" ? T.pwdWeak : level === "medium" ? T.pwdMedium : T.pwdStrong;
+      function copyResult() {
+        if (!result || !result.ok) return;
+        copyText(result.text).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      var switches = OPTIONS.map(function(item) {
+        return h(
+          C.Switch,
+          {
+            key: item.key,
+            h,
+            checked: !!opts[item.key],
+            label: T[item.labelKey],
+            onChange: function(next) {
+              var copy = Object.assign({}, opts);
+              copy[item.key] = next;
+              if (!copy.lower && !copy.upper && !copy.digits && !copy.symbols) return;
+              setOpts(copy);
+            }
+          }
+        );
+      });
+      return h(
+        "div",
+        { className: "wbdt-pwd" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "span",
+            { className: "wbdt-inline-field" },
+            T.pwdLength,
+            h(C.NumberField, {
+              h,
+              lang: props.lang === "en" ? "en" : "zh",
+              value: length,
+              min: 1,
+              max: 512,
+              integer: true,
+              ariaLabel: T.pwdLength,
+              onCommit: function(next) {
+                if (next) setLength(next);
+              }
+            })
+          ),
+          h("div", { className: "wbdt-pwd-switches" }, switches),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          h(
+            C.Btn,
+            { h, kind: "primary", onClick: make, title: T.pwdGenerate },
+            T.pwdGenerate
+          ),
+          h(
+            C.Btn,
+            { h, kind: "ghost", disabled: !result || !result.ok, title: T.copy, onClick: copyResult },
+            h(Icon2, { name: "copy", size: 13 })
+          ),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
+        ),
+        h(
+          "div",
+          { className: "wbdt-pwd-panel" },
+          h("div", { className: "wbdt-pwd-value", "aria-live": "polite" }, result && result.ok ? result.text : T.pwdEmpty)
+        ),
+        h(
+          "div",
+          { className: "wbdt-pwd-meta" },
+          h("span", { className: "wbdt-pill wbdt-pill-" + level }, levelText),
+          h("span", null, T.pwdEntropy.replace("%s", entropy)),
+          h("span", null, T.pwdAlphabet.replace("%s", result && result.ok ? result.alphabet : 0))
+        ),
+        h("div", { className: "wbdt-hash-note" }, T.pwdNote)
+      );
+    };
+  }
+});
+
 // packages/addons/devtools/client/units/timestamp/ts.cjs
 var require_ts = __commonJS({
   "packages/addons/devtools/client/units/timestamp/ts.cjs"(exports2, module2) {
@@ -5140,6 +10489,46 @@ var require_registry = __commonJS({
         component: require_encoding()
       },
       {
+        id: "hash",
+        group: "crypto",
+        titleKey: "unitHash",
+        descKey: "unitHashDesc",
+        icon: "hash",
+        component: require_hash()
+      },
+      {
+        id: "aes",
+        group: "crypto",
+        titleKey: "unitAes",
+        descKey: "unitAesDesc",
+        icon: "lock",
+        component: require_aes()
+      },
+      {
+        id: "rsa",
+        group: "crypto",
+        titleKey: "unitRsa",
+        descKey: "unitRsaDesc",
+        icon: "key",
+        component: require_rsa()
+      },
+      {
+        id: "bcrypt",
+        group: "crypto",
+        titleKey: "unitBcrypt",
+        descKey: "unitBcryptDesc",
+        icon: "lock",
+        component: require_bcrypt()
+      },
+      {
+        id: "pwd",
+        group: "crypto",
+        titleKey: "unitPwd",
+        descKey: "unitPwdDesc",
+        icon: "dice",
+        component: require_pwd()
+      },
+      {
         id: "timestamp",
         group: "time",
         titleKey: "unitTs",
@@ -5162,6 +10551,7 @@ var require_tools = __commonJS({
     var GROUPS = [
       { id: "json", labelKey: "groupJson" },
       { id: "enc", labelKey: "groupEnc" },
+      { id: "crypto", labelKey: "groupCrypto" },
       { id: "time", labelKey: "groupTime" }
     ];
     function findUnit(id) {
@@ -5323,7 +10713,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.1.2",
+    version: "0.2.0",
     icon: ui.ICONS["braces"],
     views: [
       {

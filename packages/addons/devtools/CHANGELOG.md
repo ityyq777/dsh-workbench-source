@@ -1,7 +1,14 @@
 # 开发者工具插件 CHANGELOG
 
-> 包名：`dsh-workbench-devtools`；当前版本：0.1.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-devtools`；当前版本：0.2.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.2.0 — 2026-12-06
+- 新增加密工具分组：哈希 / HMAC、AES/DES 加解密、RSA 密钥对、bcrypt 哈希、密码生成器五个单元。
+- 哈希单元自研 MD5、SHA-1、SHA-224/256、SHA-384/512、SHA-3（Keccak-512）与 RIPEMD-160，支持 Hex/Base64/Base64url/Binary 四种输出与 HMAC。
+- AES/DES 沿用 CryptoJS 的 OpenSSL 带盐格式（MD5 版 EVP_BytesToKey），与 `openssl enc -md md5` 互通；3DES 自研 BigInt 实现。
+- RSA 用 WebCrypto 生成，私钥输出 PKCS#1、公钥输出 SPKI，可直接交给 node/openssl 使用。
+- bcrypt 引入运行时依赖 `bcryptjs`；密码生成器用 `crypto.getRandomValues` 并给出熵与强度分级。
 
 ## 0.1.2 — 2026-12-06
 

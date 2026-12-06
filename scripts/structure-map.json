@@ -416,22 +416,50 @@
         "ui/i18n.cjs": "ui/i18n.cjs",
         "ui/icons.cjs": "ui/icons.cjs",
         "ui/styles.cjs": "ui/styles.cjs",
-        "views/tools.cjs": "views/tools.cjs",
-        "units/registry.cjs": "units/registry.cjs",
-        "units/json/index.cjs": "units/json/index.cjs",
-        "units/json/engine.cjs": "units/json/engine.cjs",
-        "units/json/syntax.cjs": "units/json/syntax.cjs",
-        "units/json/parser.cjs": "units/json/parser.cjs",
-        "units/json/editor.cjs": "units/json/editor.cjs",
-        "units/json/io.cjs": "units/json/io.cjs",
-        "units/encoding/index.cjs": "units/encoding/index.cjs",
+        "units/aes/des.cjs": "units/aes/des.cjs",
+        "units/aes/index.cjs": "units/aes/index.cjs",
+        "units/aes/openssl.cjs": "units/aes/openssl.cjs",
+        "units/bcrypt/index.cjs": "units/bcrypt/index.cjs",
+        "units/convert/index.cjs": "units/convert/index.cjs",
+        "units/convert/yaml.cjs": "units/convert/yaml.cjs",
         "units/encoding/codec.cjs": "units/encoding/codec.cjs",
+        "units/encoding/index.cjs": "units/encoding/index.cjs",
+        "units/hash/digests.cjs": "units/hash/digests.cjs",
+        "units/hash/encode.cjs": "units/hash/encode.cjs",
+        "units/hash/hmac.cjs": "units/hash/hmac.cjs",
+        "units/hash/index.cjs": "units/hash/index.cjs",
+        "units/hash/keccak.cjs": "units/hash/keccak.cjs",
+        "units/hash/md5.cjs": "units/hash/md5.cjs",
+        "units/hash/ripemd160.cjs": "units/hash/ripemd160.cjs",
+        "units/hash/sha1.cjs": "units/hash/sha1.cjs",
+        "units/hash/sha256.cjs": "units/hash/sha256.cjs",
+        "units/hash/sha512.cjs": "units/hash/sha512.cjs",
+        "units/json/editor.cjs": "units/json/editor.cjs",
+        "units/json/engine.cjs": "units/json/engine.cjs",
+        "units/json/index.cjs": "units/json/index.cjs",
+        "units/json/io.cjs": "units/json/io.cjs",
+        "units/json/parser.cjs": "units/json/parser.cjs",
+        "units/json/syntax.cjs": "units/json/syntax.cjs",
+        "units/pwd/gen.cjs": "units/pwd/gen.cjs",
+        "units/pwd/index.cjs": "units/pwd/index.cjs",
+        "units/registry.cjs": "units/registry.cjs",
+        "units/rsa/index.cjs": "units/rsa/index.cjs",
+        "units/rsa/keys.cjs": "units/rsa/keys.cjs",
         "units/timestamp/index.cjs": "units/timestamp/index.cjs",
         "units/timestamp/ts.cjs": "units/timestamp/ts.cjs",
-        "units/xml/xml.cjs": "units/xml/xml.cjs",
         "units/xml/index.cjs": "units/xml/index.cjs",
-        "units/convert/yaml.cjs": "units/convert/yaml.cjs",
-        "units/convert/index.cjs": "units/convert/index.cjs"
+        "units/xml/xml.cjs": "units/xml/xml.cjs",
+        "views/tools.cjs": "views/tools.cjs"
+      }
+    },
+    "addons/lib/client": {
+      "root": "packages/addons/lib/client",
+      "entries": [
+        "query.cjs"
+      ],
+      "generated": [],
+      "files": {
+        "query.cjs": "query.cjs"
       }
     }
   }
