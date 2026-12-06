@@ -304,6 +304,9 @@ module.exports = [
     ".wbtc-detail{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto}",
     ".wbtc-pagerinfo{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
     ".wbtc-card{cursor:pointer;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);padding:10px 10px 9px}",
+    // 长按快捷菜单：一列整行按钮，触屏上比网格好点。
+    ".wbtc-actions{display:flex;flex-direction:column;gap:8px;padding:4px 0 calc(8px + var(--wb-safe-bottom,0px))}",
+    ".wbtc-actions .wbt-btn{min-height:var(--wb-btn-toolbar,32px);justify-content:flex-start;padding:0 12px;font-size:14px}",
     ".wbtc-card:hover{border-color:var(--wb-border)}",
     ".wbtc-card-inner{display:flex;align-items:flex-start;gap:8px}",
     ".wbtc-card-body{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}",

@@ -15,8 +15,15 @@
  *   并把 CL.styles 追加进插件样式表。
  */
 
+var gestures = require("./gestures.cjs");
+
 var STYLES = [
   ".wbcard-list{display:flex;flex-direction:column;gap:8px;min-width:0}",
+  // 下拉刷新：滚动容器由共享件提供，插件不再各自建一个 overflow:auto 再配一套指示条。
+  ".wbcard-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column}",
+  ".wbcard-pull{flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--wb-muted);font-size:12px;transition:height .12s ease}",
+  ".wbcard-pull[data-refreshing=1] .wbcard-pull-text{color:var(--wb-accent)}",
+  ".wbcard-item[data-pressing=1]{opacity:.72}",
   ".wbcard-list-bar{display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 0;color:var(--wb-muted);font-size:12px}",
   ".wbcard{border:1px solid var(--wb-line);border-radius:var(--wb-radius-card,10px);background:var(--wb-card);color:var(--wb-text);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:border-color .12s ease,background .12s ease}",
   ".wbcard:hover{border-color:var(--wb-border)}",
@@ -96,6 +103,30 @@ function Card(props) {
   ]);
 }
 
+/** 单条列表项：包一层是为了让长按 hook 有自己的实例（列表循环里不能直接调 hook）。 */
+function CardRow(props) {
+  var h = props.h;
+  var React = props.React;
+  var longPress = gestures.useLongPress(React, {
+    disabled: !props.onLongPress,
+    onLongPress: props.onLongPress
+      ? function (point) { props.onLongPress(point); }
+      : undefined,
+  });
+  var handlers = props.onLongPress ? longPress.handlers : {};
+  return h("div", Object.assign({
+    className: "wbcard-item",
+    "data-pressing": longPress.pressing ? "1" : "0",
+    onClick: props.onLongPress
+      ? function (event) {
+        // 长按抬手依然会触发 click：吞掉这一次，否则「长按弹出菜单，菜单刚开又点进了详情」。
+        if (longPress.consume()) return;
+        if (typeof props.onClick === "function") props.onClick(event);
+      }
+      : props.onClick,
+  }, handlers), props.children);
+}
+
 function CardList(props) {
   var h = props.h;
   var React = props.React;
@@ -141,9 +172,13 @@ function CardList(props) {
     children.push(h("div", { className: "wbcard-empty", key: "empty" }, props.empty || "没有数据"));
   } else {
     items.forEach(function (item, index) {
-      children.push(typeof props.renderItem === "function"
-        ? React.createElement("div", { key: keyOf(item, index), className: "wbcard-item" }, props.renderItem(item, index))
-        : h(Card, { h: h, title: String(item && item.title), key: keyOf(item, index) }));
+      children.push(h(CardRow, {
+        key: keyOf(item, index),
+        h: h,
+        React: React,
+        onClick: props.onItemClick ? function (event) { props.onItemClick(item, event); } : undefined,
+        onLongPress: props.onItemLongPress ? function (point) { props.onItemLongPress(item, point); } : undefined,
+      }, typeof props.renderItem === "function" ? props.renderItem(item, index) : h(Card, { h: h, title: String(item && item.title) })));
     });
   }
 
@@ -159,10 +194,40 @@ function CardList(props) {
   return h("div", { className: "wbcard-list" + (props.className ? " " + props.className : "") }, children);
 }
 
+/**
+ * 下拉刷新容器：滚动容器 + 指示条 + 手势一次性接好。
+ * children 直接放 CardList；onRefresh 返回 Promise 时指示条保持到它结束。
+ */
+function PullRefresh(props) {
+  var h = props.h;
+  var React = props.React;
+  var ref = React.useRef ? React.useRef(null) : { current: null };
+  var pull = gestures.usePullToRefresh(React, {
+    containerRef: ref,
+    onRefresh: props.onRefresh,
+    disabled: props.disabled,
+    threshold: props.threshold,
+    max: props.max,
+  });
+  var label = pull.refreshing ? (props.refreshingLabel || "刷新中…") : pull.pull > 0 ? (props.releaseLabel || "松开刷新") : "";
+  return h("div", Object.assign({ className: "wbcard-scroll" + (props.className ? " " + props.className : ""), ref: ref }, pull.handlers), [
+    h("div", {
+      className: "wbcard-pull",
+      key: "pull",
+      "data-refreshing": pull.refreshing ? "1" : "0",
+      style: { height: pull.pull ? pull.pull + "px" : "0px" },
+      "aria-hidden": pull.pull || pull.refreshing ? "false" : "true",
+    }, h("span", { className: "wbcard-pull-text" }, label)),
+    h("div", { className: "wbcard-list-body", key: "body" }, props.children),
+  ]);
+}
+
 module.exports = {
   styles: STYLES,
   pageState: pageState,
   skeletonRows: skeletonRows,
   Card: Card,
   CardList: CardList,
+  CardRow: CardRow,
+  PullRefresh: PullRefresh,
 };

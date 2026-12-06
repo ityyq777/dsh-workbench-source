@@ -68,6 +68,33 @@ module.exports = function createCompactView(deps) {
       store.push({ id: "filter", kind: "bottom", title: t.filter, render: function () { return h("div", { className: "wbtc-sheet" }, m.filterPanel); } });
     }
 
+    /**
+     * 长按快捷菜单：不用右键菜单（触屏没有右键），也不把动作塞进卡片（窄屏会变成按钮缝隙）。
+     * 动作与详情面板里的按钮同源，都是模型已有的方法。
+     */
+    function openActions(task) {
+      var active = task.status === 0 || task.status === 4;
+      var actions = [
+        { key: "edit", label: t.edit, run: function () { m.setEditTask(task); } },
+        active ? { key: "done", label: t.complete, run: function () { m.setDoneTask(task); } } : null,
+        { key: "timeline", label: t.timeline, run: function () { m.setTimelineTask(task); } },
+        { key: "select", label: t.select, run: function () { m.setSelectionMode(true); m.toggleSelect(task); } },
+        { key: "del", label: t.del, run: function () { m.deleteTask(task); }, danger: true },
+      ].filter(Boolean);
+      store.push({
+        id: "actions-" + task.id, kind: "bottom", title: task.title || t.editTitle,
+        render: function (panel) {
+          return h("div", { className: "wbtc-actions" }, actions.map(function (item) {
+            return h("button", {
+              key: item.key,
+              className: "wbt-btn" + (item.danger ? " danger" : ""),
+              onClick: function () { panel.close(); item.run(); },
+            }, item.label);
+          }));
+        },
+      });
+    }
+
     function openDetail(task) {
       store.push({
         id: "detail-" + task.id, kind: "full", title: t.detail,
@@ -91,15 +118,24 @@ module.exports = function createCompactView(deps) {
       }, h(Icon, { name: "refresh", size: 16 }))
     );
 
-    var list = h(CL.CardList, {
+    var list = h(CL.PullRefresh, {
+      h: h, React: React,
+      // 下拉刷新同时刷列表与标签导航：窄屏没有刷新按钮的位置感，手势就是主入口。
+      onRefresh: function () { m.refreshList(); m.refreshTagNav(); },
+      refreshingLabel: t.refreshing, releaseLabel: t.releaseRefresh,
+    }, h(CL.CardList, {
       h: h, React: React, items: m.data.records || [], loading: m.loading, error: m.error, onRetry: m.refreshList,
       empty: t.empty, keyOf: function (task) { return task.id; },
-      renderItem: function (task) {
-        // 列表里只放摘要卡片：操作按钮一律进详情面板，窄屏才不会变成「按钮之间的缝隙」。
-        return h("div", { className: "wbtc-card", onClick: function (e) { if (e.target.closest("input,button,select,.wbt-tag")) return; openDetail(task); } },
-          h(TaskCardCompact, cardProps(task)));
+      onItemClick: function (task, event) {
+        if (event && event.target && event.target.closest && event.target.closest("input,button,select,.wbt-tag")) return;
+        openDetail(task);
       },
-    });
+      onItemLongPress: function (task) { openActions(task); },
+      renderItem: function (task) {
+        // 列表里只放摘要卡片：操作按钮一律进详情面板或长按菜单，窄屏才不会变成「按钮之间的缝隙」。
+        return h("div", { className: "wbtc-card" }, h(TaskCardCompact, cardProps(task)));
+      },
+    }));
 
     var sticky = m.selectionMode
       ? h(SB.StickyBar, {

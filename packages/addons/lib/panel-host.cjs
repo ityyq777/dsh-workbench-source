@@ -21,6 +21,8 @@
  * 调用方），这里只负责「谁在最上面、谁能关、关了之后怎么办」。
  */
 
+var gestures = require("./gestures.cjs");
+
 var STYLES = [
   // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
   // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
@@ -54,6 +56,9 @@ var STYLES = [
   ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
   ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
   ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+  // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
+  ".wbpanel-body{transition:transform .16s ease-out}",
+  ".wbpanel-body[data-swiping=1]{transition:none}",
   "@media (prefers-reduced-motion: no-preference){.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}",
 ].join("\n");
 
@@ -297,6 +302,56 @@ function PanelHost(props) {
     };
   }
 
+  /**
+   * 边缘右滑返回：只给「整屏 / 右侧推动」这类纵深面板挂；底部 sheet 的返回是往下拖。
+   * 跟手位移直接改 DOM（和拖高把手同一套做法），松手再裁决关不关，拖动过程不触发重绘。
+   */
+  function swipeBackProps(panel) {
+    if (panel.kind !== "full" && panel.kind !== "right") return {};
+    if (panel.dismissible === false) return {};
+    var start = null;
+    return {
+      onPointerDown: function (event) {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        var body = event.currentTarget;
+        var rect = body.getBoundingClientRect();
+        // 只有从左侧 48px 内起手才算返回手势，否则和面板内部横向滚动打架。
+        if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
+        start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+        body.setAttribute("data-swiping", "1");
+        if (body.setPointerCapture) {
+          try { body.setPointerCapture(event.pointerId); } catch (error) { /* 老浏览器不支持，忽略 */ }
+        }
+      },
+      onPointerMove: function (event) {
+        if (!start) return;
+        var now = Date.now();
+        var dt = now - start.lastAt;
+        if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
+        start.lastX = event.clientX;
+        start.lastAt = now;
+        var dx = event.clientX - start.x;
+        event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
+      },
+      onPointerUp: function (event) {
+        if (!start) return;
+        var body = event.currentTarget;
+        var dx = event.clientX - start.x;
+        var dy = event.clientY - start.y;
+        var velocity = start.velocity;
+        start = null;
+        body.removeAttribute("data-swiping");
+        body.style.transform = "none";
+        if (gestures.swipeBackDecision({ dx: dx, dy: dy, velocity: velocity })) store.pop(panel.id);
+      },
+      onPointerCancel: function (event) {
+        start = null;
+        event.currentTarget.removeAttribute("data-swiping");
+        event.currentTarget.style.transform = "none";
+      },
+    };
+  }
+
   function renderPanel(panel) {
     var kind = panel.kind || "bottom";
     var dismissible = panel.dismissible !== false;
@@ -309,13 +364,13 @@ function PanelHost(props) {
       dismissible && panel.mask !== false
         ? h("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "关闭", onClick: function () { store.pop(panel.id); } })
         : h("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
-      h("section", {
+      h("section", Object.assign({
         className: "wbpanel-body",
         key: "body",
         role: kind === "dialog" ? "dialog" : "region",
         "aria-modal": "true",
         "aria-label": typeof panel.title === "string" ? panel.title : undefined,
-      }, [
+      }, swipeBackProps(panel)), [
         kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
         panel.title || dismissible
           ? h("div", { className: "wbpanel-head", key: "head" }, [
