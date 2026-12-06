@@ -1,47 +1,10 @@
 /**
  * wb-addon-vault：独立凭据保险箱域。
  * 明文只在 UI reveal 或 plugin lease 时短暂出现；agent 永远拿不到。
- * 0.3.0：集合层（分组 ⊃ 集合 ⊃ 凭据）+ 七种通用凭据类型；密文与口令包裹上云，使用记录留本机。
- * 0.3.1：凭据表单明文支持小眼睛临时显示；主口令/删除确认改用应用内弹层（桌面端不支持 window.prompt）。
- * 0.3.3：备注两栏合并为单个「备注」（meta.note）；新建分组改弹窗并可直接勾选集合。
- * 0.3.4：集合选择改用共享 filter-checklist（关键字搜索 + 滚动分页），任务/站点/储物标签筛选同步复用。
- * 0.3.6：口令输入框统一用共享的明文切换控件（lib/secret-field.cjs），初始化页主/确认口令、解锁页与口令弹层都能点小眼睛看明文，各自独立切换。
- * 0.3.5：修复「保存凭据后列表不新增」——客户端 unwrap 对 ok:false 抛错、锁定态在凭据页提示并可内联解锁、写成功后无条件刷新列表。
- * 0.5.0：集合账号也加密——vault_set.account 改成 DEK 加密的 `va1:` 密文（AAD 绑定集合 id），本地库、同步与备份里都不再有登录名明文；锁定态读不到账号，写入账号需先解锁；schema_version 4 → 5 在解锁后迁移。
- * 0.6.0：账号本身也是一种凭据（kind=account），类型从 vault_secret.kind 单列拆到 vault_secret_kind 关联表，一条凭据可同时有多种类型；集合不再区分账号/普通，存量集合账号在解锁后转成 kind=account 的凭据；AAD 只绑 id 与名称，改类型不再重加密。
- * 0.6.1：标签页「集合与账号」改名「集合」；「集合」与「数据」页在锁定态整页让位（只留锁定提示卡，不渲染集合/凭据/表清单，也不发起列表与取数请求）。
- * 0.7.0：主口令成为唯一解锁因子——device key 与 A/B/C 解锁模式下线；header 增 passphrase_fp 指纹，
- *        便于各设备核对是否同一个主口令；schema_version 7（vault_device 去掉 device key 与模式列）。
- * 0.7.28：新增一次性运维动作 vault.repairAad（不是读路径）：把 0.5.x 回灌、仍用旧 AAD 封的密文
- *        重封成当前 secretAad 可解，干跑出报告、落库前 VACUUM INTO 备份、幂等可重跑；
- *        reveal/lease 仍只有一条解密路径，GCM 校验失败时给中文提示并区分
- *        「密文未完成转换」与「解锁后钥匙被其它设备换掉」，不再把英文 OpenSSL 原文上屏。
- * 0.7.30：集合颜色下线（schema_version 8）——集合弹窗只留名称与描述，vault_set.color 在启动时
- *        先留整库快照再删列，写入与入参一并去掉 color；分组颜色（vault_group.color）不动。
- *        顺带把凭据库的类型筛选改成多选（共享 search-picker + 全选，客户端过滤即时生效）。
- * 0.7.31：凭据类型一类一色——每颗类型胶囊带 k-<类型> 类，八种类型的色相全部由主题 token
- *        （accent / ok / warn / danger / muted）按比例混出，文字色与 currentColor 混合，
- *        浅色与深色主题下都能分辨；一值一标签的结构与拼接 title 不变。
- * 0.7.32：集合与凭据的关联加备注（vault_set_secret.note，schema 9）——同一个凭据挂不同集合
- *        可以写不同备注；绑定时随 secrets 一起提交，关联列表新增「本集合备注」列。
- * 0.7.33：钥匙过期守卫——写新密文前核对 header 的 salt；其它进程/设备在解锁后换过钥匙时
- *        拒绝写入并提示「先锁定再解锁或重启」，避免把新密文封进进程里那把已经被换掉的旧钥匙。
- * 0.7.34：分组页改成左右分栏（左分组列表、右看组内集合与凭据）；每条凭据带行内小眼睛看明文，
- *        明文只存页面 state。改用集合页同款 .wbv-split，「关联对象」从表格列改成详情按钮 + 弹层。
- * 0.7.38：修 0.7.37 的白屏——凭据集组页渲染 ListPager 时漏传 props.h，点标签页就抛
-  *        「h is not a function」；同一处已补测试断言，避免再漏。
- * 0.7.39：类型胶囊的分类配色提到 `.wb-root` 下（0,3,0）压过宿主通用 pill 规则——原先同特异度且宿主后注入，
- *        八种类型只剩一圈共同色环；同时加强底色/文字/色环比例，账号改用 business 主题色，两主题下都一眼可分。
- * 0.7.37：凭据集组页左栏接共享分页（每页 10 个）；详情表去掉「明文」列，改成操作列眼睛
- *        按钮 + 与凭据页共用的明文弹层；凭据/凭据集/凭据集组/设置四页页头去掉说明副标题。
- * 0.7.36：界面术语改为「凭据集 / 凭据集组」（集合→凭据集、分组→凭据集组），
- *        顶栏标签、页标题、表头、按钮、空态与能力文案同步；标识符与 action 名不变。
- * 0.7.35：分组详情改只读预览（挂载集合只显示 chips，不再点一下就写库），改挂载收进「编辑分组」面板，
- *        与新建共用一份表单，提交只对差异发 groupAttachSet/groupDetachSet、名称描述没改不发请求；
- *        集合页左栏接共享分页条 list-pager（每页 10 条）；凭据库「所属集合」列改为操作列的
- *        文件夹按钮 + 只读弹窗，窄屏也不再丢集合信息。
+ * 当前版本：0.7.42（以 package.json 为准）。
+ * 版本历史见 CHANGELOG.md。
  */
-import { ensureSchema, bindClock } from "./db/db.js";
+import { ensureSchema, bindClock, SCHEMA_VERSION } from "./db/db.js";
 import { createRequire } from "node:module";
 
 // 版本号只认 package.json：首页插件卡读的就是这里注册的 version。
@@ -133,7 +96,18 @@ export function createDomain(host) {
     },
     sync: {
       tables: [
-        { name: "vault_header", uniqueKeys: [["id"]], uniquePolicy: "lww" },
+        {
+          name: "vault_header",
+          uniqueKeys: [["id"]],
+          uniquePolicy: "lww",
+          // 表结构版本号只属于本机：同步表里的 vault_header 被整行覆盖时，远端更高的
+          // schema_version 会被写进本机，随后版本门控的结构迁移就永远不再执行（缺列报错）。
+          // 入站一律收口到本机结构版本，远端传来的更高版本只当数据，不采纳。
+          normalizeIncoming: ({ row }) => ({
+            ...row,
+            schema_version: Math.min(Number(row.schema_version) || SCHEMA_VERSION, SCHEMA_VERSION),
+          }),
+        },
         { name: "vault_secret", uniqueKeys: [["id"], ["name"]], uniquePolicy: "lww-tombstone" },
         { name: "vault_group", uniqueKeys: [["id"], ["name"]], uniquePolicy: "lww-tombstone" },
         {

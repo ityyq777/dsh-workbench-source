@@ -608,7 +608,7 @@ test("集合层：一条凭据进多个集合、一个集合挂多个分组、�
   assert.equal(sets.secretCountOfSet(setB.id), 0, "删凭据后集合不再显示它");
 });
 
-test("0.3.x → 0.4.0：启动补 account 列并把 schema_version 升到 4", () => {
+test("0.3.x 老库：启动按形状补齐结构并升到当前版本（account/color 均已下线）", () => {
   const { db } = makeVault();
   // 还原成 0.3.x 形态：vault_set 没有 account 列，header 停在 3。
   db.exec("DROP TABLE vault_set");
@@ -623,8 +623,11 @@ test("0.3.x → 0.4.0：启动补 account 列并把 schema_version 升到 4", ()
   ).run();
 
   ensureSchema(db);
-  assert.equal(headerGet(db).schema_version, 4);
-  assert.equal(hasColumn(db, "vault_set", "account"), true);
+  // 结构探测不再按版本号短路：0.3 的库会一路补到当前形状，版本号跟着升到最新，
+  // account（0.6 下线）与 color（0.8 下线）都不该再存在。
+  assert.equal(Number(headerGet(db).schema_version), 10);
+  assert.equal(hasColumn(db, "vault_set", "account"), false);
+  assert.equal(hasColumn(db, "vault_set", "color"), false);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_set").get().n, 0);
 });
 

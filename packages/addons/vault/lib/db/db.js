@@ -203,10 +203,32 @@ export function ensureSchema(db) {
   migrateV1(db);
   migrateV4(db);
   upgradeStructure(db);
+  // 结构探测放在所有版本门控迁移之前：schema_version 会跟着云同步被写高，
+  // 只要还按版本号决定「要不要补列」，任何一个被同步过的老库都会永久缺列。
+  probeStructure(db);
   migrateV7(db);
   migrateV8(db);
   migrateV9(db);
   migrateV10(db);
+}
+
+/**
+ * 结构探测：不看 schema_version，只按「PRAGMA 里现在缺什么」补齐。
+ *
+ * 背景：vault_header 是同步表，新设备的整行 LWW 覆盖会把老库的 schema_version 直接写成最新，
+ * 而 migrateV7–V10 全是版本门控——版本一旦被写高，补列的那一步就永远不会再跑，运行期报
+ * "table vault_set_secret has no column named note"。所以结构类改动必须幂等、可重入、
+ * 与版本号无关地每次启动都检查一遍。
+ *
+ * 已覆盖：
+ * - vault_set_secret.note（0.8.1 引入；只加列，老行默认空字符串）；
+ * - vault_header.passphrase_fp 与 vault_device 重排在 upgradeStructure 里，此处不重复。
+ */
+export function probeStructure(db) {
+  if (!tableExists(db, "vault_set_secret")) return false;
+  if (hasColumn(db, "vault_set_secret", "note")) return false;
+  db.exec("ALTER TABLE vault_set_secret ADD COLUMN note TEXT NOT NULL DEFAULT ''");
+  return true;
 }
 
 /**
@@ -334,10 +356,10 @@ export function migrateV8(db) {
   const head = headerGet(db);
   if (!head) return { migrated: false };
   const version = Number(head.schema_version || 0);
-  if (version < 7 || version >= 8) return { migrated: false };
+  // 是否动手只看形状：列还在就删（哪怕版本号已被同步写高），列不在就只补版本号。
   if (!tableExists(db, "vault_set") || !hasColumn(db, "vault_set", "color")) {
-    headerSet(db, { schema_version: 8 });
-    return { migrated: true, backup: null };
+    if (version < 8) headerSet(db, { schema_version: 8 });
+    return { migrated: version < 8, backup: null };
   }
 
   const backup = backupDatabase(db, { suffix: "pre-vault-schema8" });
@@ -347,7 +369,7 @@ export function migrateV8(db) {
     rebuildSetWithoutColor(db);
   }
   if (hasColumn(db, "vault_set", "color")) throw new Error("vault_set.color 删除失败，已保留快照：" + backup);
-  headerSet(db, { schema_version: 8 });
+  if (version < 8) headerSet(db, { schema_version: 8 });
   return { migrated: true, backup };
 }
 
@@ -361,16 +383,10 @@ export function migrateV9(db) {
   const head = headerGet(db);
   if (!head) return { migrated: false };
   const version = Number(head.schema_version || 0);
-  if (version < 8 || version >= 9) return { migrated: false };
-  if (!tableExists(db, "vault_set_secret") || hasColumn(db, "vault_set_secret", "note")) {
-    headerSet(db, { schema_version: 9 });
-    return { migrated: true };
-  }
-  tx(db, () => {
-    db.exec("ALTER TABLE vault_set_secret ADD COLUMN note TEXT NOT NULL DEFAULT ''");
-    headerSet(db, { schema_version: 9 });
-  });
-  return { migrated: true };
+  // 结构部分交给 probeStructure，这里不再按版本号补列：被同步写高版本号的老库同样要能补上。
+  const added = probeStructure(db);
+  if (version < 9) headerSet(db, { schema_version: 9 });
+  return { migrated: added || version < 9 };
 }
 
 /**
@@ -443,9 +459,8 @@ export function migrateV4(db) {
   if (!head) return;
   const version = Number(head.schema_version || 0);
   if (version < 3 || version >= 4) return;
-  if (tableExists(db, "vault_set") && !hasColumn(db, "vault_set", "account")) {
-    db.exec("ALTER TABLE vault_set ADD COLUMN account TEXT NOT NULL DEFAULT ''");
-  }
+  // 0.4 当年在这里补 vault_set.account；该列在 0.6.0 已彻底下线（账号改成 kind=account 的凭据），
+  // 现在再补一次只会给当前表结构留一个没人读的僵尸列，所以只补版本号、不再加列。
   headerSet(db, { schema_version: 4 });
 }
 

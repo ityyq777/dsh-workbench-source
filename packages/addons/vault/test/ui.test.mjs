@@ -608,7 +608,7 @@ test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边�
 
   // 站点客户端按行数规范拆成入口 + kit + views，插槽贡献搬到了 views/sites-body.cjs：断言扫整个目录。
   const sitesClientDir = path.join(process.cwd(), "packages/addons/sites/client");
-  const sitesClient = ["client.src.cjs", "kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]
+  const sitesClient = ["client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]
     .map((f) => fs.readFileSync(path.join(sitesClientDir, f), "utf8"))
     .join("\n");
   assert.match(sitesClient, /h\(host\.Slot, \{\s*slot: "item\.actions",\s*item: \{ kind: "site", id: s\.id, title: s\.siteName \}/);
