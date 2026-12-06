@@ -6,9 +6,14 @@
  * 对外一律按 KINDS 的固定顺序返回，避免同一条凭据在不同入口显示顺序不同。
  */
 import { newId } from "../db/db.js";
-import { KINDS } from "./secret-input.js";
+import { KINDS, normalizeKind } from "./secret-input.js";
 
 const ORDER = new Map(KINDS.map((kind, index) => [kind, index]));
+
+/** 归一后再去重：老库里同一条凭据可能既有 api_key 又有 token，读出来只算一个 Token。 */
+function uniqueKinds(list) {
+  return sortKinds(Array.from(new Set(list)));
+}
 
 function sortKinds(list) {
   return list.slice().sort((a, b) => (ORDER.get(a) ?? 999) - (ORDER.get(b) ?? 999));
@@ -18,7 +23,7 @@ export function kindsOf(db, secretId) {
   const rows = db
     .prepare("SELECT kind FROM vault_secret_kind WHERE secret_id = ? AND deleted_at IS NULL")
     .all(String(secretId));
-  return sortKinds(rows.map((row) => String(row.kind)));
+  return uniqueKinds(rows.map((row) => normalizeKind(row.kind)));
 }
 
 /** 批量取类型，列表页一次查完，避免 N+1。 */
@@ -33,9 +38,9 @@ export function kindsMap(db, secretIds) {
   for (const row of rows) {
     const key = String(row.secret_id);
     if (!out.has(key)) out.set(key, []);
-    out.get(key).push(String(row.kind));
+    out.get(key).push(normalizeKind(row.kind));
   }
-  for (const [, list] of out) list.sort((a, b) => (ORDER.get(a) ?? 999) - (ORDER.get(b) ?? 999));
+  for (const [key, list] of out) out.set(key, uniqueKinds(list));
   return out;
 }
 

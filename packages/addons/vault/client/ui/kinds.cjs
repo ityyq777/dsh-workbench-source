@@ -1,7 +1,8 @@
 "use strict";
 /**
- * 凭据类型口径：后端八种（packages/addons/vault/lib/domain/secret-input.js 的 KINDS），
- * 0.6.0 起一条凭据可同时有多种类型。旧缓存里可能只有单值 kind，展示与编辑时统一走 kindsOf 兜底。
+ * 凭据类型口径：后端七种（packages/addons/vault/lib/domain/secret-input.js 的 KINDS），
+ * 0.6.0 起一条凭据可同时有多种类型。旧缓存里可能只有单值 kind，展示与编辑时统一走 kindsOf 兜底；
+ * 0.8.2 起 API Key 并入 Token，读到旧值 api_key 一律按 token 展示（与后端迁移同一口径）。
  */
 var Icons = require("./icons.cjs");
 
@@ -10,9 +11,8 @@ var KIND_LABEL = {
   account: "账号",
   phone: "手机号",
   id_card: "身份证号",
-  token: "Token",
+  token: "Token | Key",
   app_password: "授权码",
-  api_key: "API Key",
   other: "其它",
 };
 
@@ -24,16 +24,29 @@ var KIND_ICON = {
   id_card: "id-card",
   token: "ticket",
   app_password: "book-key",
-  api_key: "key-square",
   other: "tag",
 };
 
-var CREATABLE_KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "api_key", "other"];
+var CREATABLE_KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "other"];
+
+/** 旧值 → 现值：老库/旧缓存里的 api_key 归一到 token，与后端 migrateV10 同一口径。 */
+var KIND_ALIAS = { api_key: "token" };
+
+function normalizeKind(kind) {
+  var value = String(kind == null ? "" : kind);
+  return KIND_ALIAS[value] || value;
+}
 
 function kindsOf(row) {
-  if (row && Array.isArray(row.kinds) && row.kinds.length) return row.kinds.slice();
-  if (row && row.kind) return [row.kind];
-  return [];
+  var list = [];
+  if (row && Array.isArray(row.kinds) && row.kinds.length) list = row.kinds.slice();
+  else if (row && row.kind) list = [row.kind];
+  var seen = [];
+  list.forEach(function (kind) {
+    var value = normalizeKind(kind);
+    if (value && seen.indexOf(value) < 0) seen.push(value);
+  });
+  return seen;
 }
 
 /**
@@ -42,10 +55,16 @@ function kindsOf(row) {
  */
 function kindEntries(list) {
   var arr = Array.isArray(list) ? list : (list ? [list] : []);
-  if (!arr.length) return [{ id: "other", label: KIND_LABEL.other }];
-  return arr.map(function (kind) {
-    return { id: String(kind), label: KIND_LABEL[kind] || String(kind) };
+  var seen = {};
+  var out = [];
+  arr.forEach(function (kind) {
+    var id = normalizeKind(kind);
+    if (!id || seen[id]) return;
+    seen[id] = true;
+    out.push({ id: id, label: KIND_LABEL[id] || id });
   });
+  if (!out.length) return [{ id: "other", label: KIND_LABEL.other }];
+  return out;
 }
 
 /** 类型 → 标签数组；颜色与 id 走 kindEntries。 */
@@ -61,7 +80,7 @@ function kindsText(list) {
 /**
  * 一值一标签渲染：每种类型一颗 pill，外层复用「所属凭据集」那套 .wbv-chips 容器
  * （flex + wrap，窄屏不会把标签截断）。凭据库列表与凭据集详情共用这一处，别再各写 map。
- * 颜色由 k-<类型> 类决定（styles.cjs 里用主题 token 混出八种色相），类型越多越容易区分。
+ * 颜色由 k-<类型> 类决定（styles.cjs 里用主题 token 混出七种色相），类型越多越容易区分。
  */
 function kindPills(hh, kinds) {
   return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function (entry) {
@@ -112,6 +131,7 @@ module.exports = {
   KIND_LABEL: KIND_LABEL,
   KIND_ICON: KIND_ICON,
   CREATABLE_KINDS: CREATABLE_KINDS,
+  KIND_ALIAS: KIND_ALIAS,
   kindsOf: kindsOf,
   kindEntries: kindEntries,
   kindLabels: kindLabels,

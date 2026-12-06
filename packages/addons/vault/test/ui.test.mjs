@@ -606,7 +606,11 @@ test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边�
   const vaultLib = fs.readFileSync(path.join(process.cwd(), "packages/addons/vault/lib/index.js"), "utf8");
   assert.match(vaultLib, /slots: \["item\.actions"\]/);
 
-  const sitesClient = fs.readFileSync(path.join(process.cwd(), "packages/addons/sites/client/client.src.cjs"), "utf8");
+  // 站点客户端按行数规范拆成入口 + kit + views，插槽贡献搬到了 views/sites-body.cjs：断言扫整个目录。
+  const sitesClientDir = path.join(process.cwd(), "packages/addons/sites/client");
+  const sitesClient = ["client.src.cjs", "kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]
+    .map((f) => fs.readFileSync(path.join(sitesClientDir, f), "utf8"))
+    .join("\n");
   assert.match(sitesClient, /h\(host\.Slot, \{\s*slot: "item\.actions",\s*item: \{ kind: "site", id: s\.id, title: s\.siteName \}/);
   // 站点不再有自己那套只读弹窗与按钮
   assert.doesNotMatch(sitesClient, /VaultGroupsModal/);
@@ -770,9 +774,9 @@ test("凭据类型一类一色：每种类型带自己的 k-<类型> 类，颜�
     assert.match(html, new RegExp('class="wbv-pill k-' + kind + '"'), "缺 " + kind + " 的专属色类");
   }
   const classes = new Set((html.match(/class="wbv-pill k-([a-z_]+)"/g) || []));
-  assert.equal(classes.size, K.CREATABLE_KINDS.length, "八种类型的类名必须互不相同");
+  assert.equal(classes.size, K.CREATABLE_KINDS.length, "七种类型的类名必须互不相同");
 
-  // 样式侧：八种类型各一个色相变量，且只用主题 token（不许出现写死色值）。
+  // 样式侧：七种类型各一个色相变量，且只用主题 token（不许出现写死色值）。
   const styles = fs.readFileSync(new URL("../client/ui/styles.cjs", import.meta.url), "utf8");
   for (const kind of K.CREATABLE_KINDS) {
     assert.match(styles, new RegExp("\\.wb-root \\.wbv-pill\\.k-" + kind + "\\{--wb-kind:"), "缺少 k-" + kind + " 的色相定义");

@@ -205,7 +205,7 @@ export function createDomain(host) {
         {
           name: "kinds",
           type: "string[]",
-          description: "凭据类型，至少一个，可多选：password/account/phone/id_card/token/app_password/api_key/other（account=账号/登录名）",
+          description: "凭据类型，至少一个，可多选：password/account/phone/id_card/token/app_password/other（七类；account=账号/登录名，token 覆盖 Token 与 API Key，旧值 api_key 按 token 处理）",
         },
         { name: "groupId", type: "string", description: "所属凭据集组，可空；写入时自动挂到该组的默认凭据集" },
         { name: "setId", type: "string", description: "直接指定所属凭据集，优先于 groupId" },

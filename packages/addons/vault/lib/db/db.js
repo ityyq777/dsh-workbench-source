@@ -29,8 +29,10 @@ export const VAULT_META_LEGACY = "vault_meta_legacy";
  *           删列不可逆，启动时的 migrateV8 会先 VACUUM INTO 留一份整库快照再动手。
  * 0.8.1 起：集合与凭据的关联行带一条「本集合备注」（vault_set_secret.note）；schema_version 9。
  *           同一个凭据挂在不同集合下可以写不同备注，备注属明文业务信息，不进 AAD。
+ * 0.8.2 起：凭据类型收口为七类，API Key 并入 Token；schema_version 10。
+ *           纯数据迁移、不需要 DEK：同一条凭据已有 token 时软删 api_key 行，其余 api_key 行改回 token。
  */
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 export const VAULT_DDL = [
   "CREATE TABLE IF NOT EXISTS vault_header (" +
@@ -204,6 +206,7 @@ export function ensureSchema(db) {
   migrateV7(db);
   migrateV8(db);
   migrateV9(db);
+  migrateV10(db);
 }
 
 /**
@@ -366,6 +369,40 @@ export function migrateV9(db) {
   tx(db, () => {
     db.exec("ALTER TABLE vault_set_secret ADD COLUMN note TEXT NOT NULL DEFAULT ''");
     headerSet(db, { schema_version: 9 });
+  });
+  return { migrated: true };
+}
+
+/**
+ * 9 → 10：API Key 并入 Token（七类类型）。
+ *
+ * 两步都在同一个事务里，失败整体回滚、版本停在 9，下次启动重试：
+ * 1) 已经有 token 类型的凭据，它的 api_key 行先软删——否则第 2 步 UPDATE 会撞
+ *    uk_vault_secret_kind(secret_id, kind) 唯一索引；
+ * 2) 剩下的 api_key 行改成 token，保留 rev 自增让同步收敛。
+ * 类型表是明文表，这一步不需要主口令，启动时就能跑完。
+ */
+export function migrateV10(db) {
+  const head = headerGet(db);
+  if (!head) return { migrated: false };
+  const version = Number(head.schema_version || 0);
+  if (version < 9 || version >= 10) return { migrated: false };
+  if (!tableExists(db, "vault_secret_kind")) {
+    headerSet(db, { schema_version: 10 });
+    return { migrated: true };
+  }
+  const ts = now();
+  tx(db, () => {
+    db.prepare(
+      "UPDATE vault_secret_kind SET deleted_at = ?, updated_at = ?, rev = rev + 1 " +
+        "WHERE kind = 'api_key' AND deleted_at IS NULL AND secret_id IN (" +
+        "SELECT secret_id FROM vault_secret_kind WHERE kind = 'token' AND deleted_at IS NULL)",
+    ).run(ts, ts);
+    db.prepare(
+      "UPDATE vault_secret_kind SET kind = 'token', updated_at = ?, rev = rev + 1 " +
+        "WHERE kind = 'api_key' AND deleted_at IS NULL",
+    ).run(ts);
+    headerSet(db, { schema_version: 10 });
   });
   return { migrated: true };
 }

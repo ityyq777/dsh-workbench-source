@@ -80,7 +80,7 @@ test("A 模式初始化、加密落库、解锁/失败锁", () => {
   assert.equal(st.initialized, true);
   assert.equal(st.locked, false);
   assert.match(String(st.passphraseHint || ""), /^[0-9a-f]{8}$/);
-  assert.equal(st.schemaVersion, 9);
+  assert.equal(st.schemaVersion, 10);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_header").get().n, 1);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_device").get().n, 1);
 
@@ -441,7 +441,7 @@ test("6.x → 7.0 结构迁移：header 补主口令指纹、device 表丢掉 de
   ).run(ts, ts, ts);
 
   ensureSchema(db);
-  assert.equal(headerGet(db).schema_version, 9);
+  assert.equal(headerGet(db).schema_version, 10);
   assert.equal(hasColumn(db, "vault_header", "passphrase_fp"), true);
   assert.equal(hasColumn(db, "vault_device", "wrapped_dek_device"), false);
   assert.equal(hasColumn(db, "vault_device", "unlock_mode"), false);
@@ -512,10 +512,10 @@ test("0.1.0 的 vault_meta 迁移到 header/device/usage", () => {
   assert.equal(run("vault.secretReveal", { id: "sec_old" }).secret, "old-secret");
 });
 
-const KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "api_key", "other"];
+const KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "other"];
 const clientKinds = createRequire(import.meta.url)("../client/ui/kinds.cjs");
 
-test("kinds 契约：schema、能力清单与界面标签三处同口径 8 种", async () => {
+test("kinds 契约：schema、能力清单与界面标签三处同口径 7 种", async () => {
   const { createDomain } = await import("../lib/index.js");
   const field = createDomain().capability.fields.find((f) => f.name === "kinds");
   assert.match(field.type + " " + field.description, /\baccount\b/);
@@ -534,6 +534,47 @@ test("kinds 契约：schema、能力清单与界面标签三处同口径 8 种",
   assert.deepEqual(clientKinds.CREATABLE_KINDS, KINDS);
   assert.deepEqual(clientKinds.kindsOf({ kind: "phone" }), ["phone"], "旧单值兜底");
   assert.deepEqual(clientKinds.kindsText(["account", "password"]), "账号 / 密码");
+});
+
+test("类型收口：api_key 归一为 token（入参别名 + schema 9 → 10 迁移）", async () => {
+  const { migrateV10 } = await import("../lib/db/db.js");
+  const { kindsOf } = await import("../lib/domain/kinds.js");
+  const { canonicalKinds } = await import("../lib/domain/secret-input.js");
+  const clientKinds = createRequire(import.meta.url)("../client/ui/kinds.cjs");
+
+  assert.deepEqual(canonicalKinds(["api_key"]), ["token"], "旧入参别名要归一到 token");
+  assert.deepEqual(canonicalKinds(["api_key", "token"]), ["token"], "别名与现值同时出现只留一个");
+
+  const db = new DatabaseSync(":memory:");
+  ensureSchema(db);
+  // 造一个「0.8.1 的库」：header 直接写成 schema 9，两条凭据分别是「只有 api_key」和「token + api_key」。
+  db.prepare(
+    "INSERT INTO vault_header(id, schema_version, salt, kdf, wrapped_dek, passphrase_rev, created_at, updated_at, rev) " +
+      "VALUES(1, 9, 'salt', '{}', 'wrapped', 1, 1, 1, 1)",
+  ).run();
+  const ts = Date.now();
+  const secret = db.prepare(
+    "INSERT INTO vault_secret(id, name, ciphertext, created_at, updated_at, rev) VALUES(?,?,?,?,?,1)",
+  );
+  secret.run("sec_a", "只有 Key", "x", ts, ts);
+  secret.run("sec_b", "两个都有", "x", ts, ts);
+  const kind = db.prepare(
+    "INSERT INTO vault_secret_kind(id, secret_id, kind, created_at, updated_at, rev) VALUES(?,?,?,?,?,1)",
+  );
+  kind.run("k1", "sec_a", "api_key", ts, ts);
+  kind.run("k2", "sec_b", "api_key", ts, ts);
+  kind.run("k3", "sec_b", "token", ts, ts);
+
+  assert.deepEqual(migrateV10(db), { migrated: true });
+  assert.equal(headerGet(db).schema_version, 10);
+  assert.deepEqual(kindsOf(db, "sec_a"), ["token"], "孤立的 api_key 行改成 token");
+  assert.deepEqual(kindsOf(db, "sec_b"), ["token"], "同时有 token 时不再多一颗");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM vault_secret_kind WHERE deleted_at IS NULL").get().n, 2);
+  assert.deepEqual(migrateV10(db), { migrated: false }, "重复执行是空操作");
+
+  // 客户端读旧缓存同口径归一，标签合并成「Token | Key」。
+  assert.deepEqual(clientKinds.kindEntries(["api_key"]), [{ id: "token", label: "Token | Key" }]);
+  assert.deepEqual(clientKinds.kindsOf({ kinds: ["api_key", "token"] }), ["token"]);
 });
 
 test("集合层：一条凭据进多个集合、一个集合挂多个分组、删除只断关联", () => {
@@ -675,7 +716,7 @@ test("0.2.x → 0.3.0 迁移：分组直属凭据收进默认集合，site-accou
   const res = run("vault.unlock", { passphrase: PASS });
   assert.match(String(res.notice || ""), /集合与账号/);
   assert.match(String(res.notice || ""), /凭据类型拆表/);
-  assert.equal(headerGet(db).schema_version, 9);
+  assert.equal(headerGet(db).schema_version, 10);
   assert.equal(hasColumn(db, "vault_secret", "group_id"), false, "迁移后应删掉 group_id 列");
   assert.equal(hasColumn(db, "vault_secret", "kind"), false, "0.6.0 起类型拆到 vault_secret_kind");
 
@@ -913,7 +954,7 @@ test("5.x → 6.0 迁移：单值类型拆表、旧 AAD 重封装、集合账号
   vault.lock();
   const res = run("vault.unlock", { passphrase: PASS });
   assert.match(String(res.notice || ""), /凭据类型拆表/);
-  assert.equal(headerGet(db).schema_version, 9);
+  assert.equal(headerGet(db).schema_version, 10);
   assert.equal(hasColumn(db, "vault_secret", "kind"), false);
   assert.equal(hasColumn(db, "vault_set", "account"), false);
 
