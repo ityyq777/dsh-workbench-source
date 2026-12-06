@@ -112,6 +112,9 @@ module.exports = [
   ".wbv-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}",
   ".wbv-card-title{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;margin:0}",
   ".wbv-card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+  /* 卡片内的次级分区标题（如「挂靠凭据集组」）：比卡片标题小一档，带语义图标。 */
+  ".wbv-section-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:14px 0 7px}",
+  ".wbv-section-title>svg{flex:none;color:var(--wb-accent)}",
   ".wbv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}",
   ".wbv-stat{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface);min-width:0}",
   ".wbv-stat-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--wb-muted)}",
@@ -167,6 +170,8 @@ module.exports = [
   ".wbv-item.on{border-color:var(--wb-accent);box-shadow:inset 3px 0 0 var(--wb-accent)}",
   ".wbv-item:disabled{opacity:.55;cursor:not-allowed}",
   ".wbv-item-top{display:flex;align-items:center;gap:8px;min-width:0}",
+  ".wbv-item-icon{flex:none;color:var(--wb-muted)}",
+  ".wbv-item.on .wbv-item-icon{color:var(--wb-accent)}",
   ".wbv-item-title{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbv-item-sub{font-size:11px;color:var(--wb-muted);line-height:1.4}",
   ".wbv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:var(--wb-accent)}",

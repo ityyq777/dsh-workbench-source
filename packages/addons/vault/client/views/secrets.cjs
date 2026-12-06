@@ -11,6 +11,7 @@
  */
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 var C = require("../ui/common.cjs");
+var N = require("../ui/notice.cjs");
 var P = require("../ui/page.cjs");
 var AskPassphrase = require("../ui/ask-passphrase.cjs");
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
@@ -347,11 +348,11 @@ module.exports = function SecretsView(props) {
     reveal.view,
     h(P.PageHead, {
       h: h,
-      title: "凭据库",
+      count: listS[0].loading ? "" : visibleRows.length + " 条凭据",
       actions: [
-        h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新")),
-        locked ? h(C.Btn, { h: h, key: "unlock", kind: "primary", onClick: function () { askUnlock(""); } }, iconLabel(h, Unlock, "解锁")) : null,
-        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据")),
+        h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新", { short: true })),
+        locked ? h(C.Btn, { h: h, key: "unlock", kind: "primary", onClick: function () { askUnlock(""); } }, iconLabel(h, Unlock, "解锁", { short: true })) : null,
+        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据", { short: true })),
       ],
     }),
     h(P.Toolbar, { h: h },
@@ -387,33 +388,32 @@ module.exports = function SecretsView(props) {
         },
         onChange: function (next) { kindsS[1](next); },
       }),
-      h("span", { className: "wbv-toolbar-tail" }),
-      h("span", { className: "wbv-muted" }, listS[0].loading ? "读取中…" : visibleRows.length + " 条")),
+      h("span", { className: "wbv-toolbar-tail" })),
 
     locked
-      ? h(C.Notice, { h: h, kind: "error", text: "保险箱已锁定：新增、编辑和查看明文都需要先用主口令解锁。点右上角「解锁」，或直接保存时按提示解锁。" })
+      ? h(N.Notice, { h: h, kind: "error", text: "保险箱已锁定：新增、编辑和查看明文都需要先用主口令解锁。点右上角「解锁」，或直接保存时按提示解锁。" })
       : null,
-    h(C.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
+    h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
 
     listS[0].loading
       ? h(C.Empty, { h: h, text: "读取中…" })
       : !pickedKinds.length
         ? h(P.EmptyState, {
             h: h,
-            icon: KeyIcon,
+            icon: GLYPHS["tag"],
             title: "未选择类型",
             hint: "类型筛选里至少要勾选一种类型；点「全选」可以恢复显示全部凭据。",
           })
         : visibleRows.length === 0
           ? h(P.EmptyState, {
               h: h,
-              icon: KeyIcon,
+              icon: filtered ? GLYPHS["search"] : KeyIcon,
               title: filtered ? "没有匹配的凭据" : "还没有凭据",
               hint: filtered
                 ? "换个关键词或类型试试。"
                 : "新增一条后，把它加入凭据集；站点账号会自动用账号 id 作为凭据集名，并把登录名写进账号。",
             },
-              filtered ? null : h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据")))
+              filtered ? null : h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据", { short: true })))
           : h(P.DataTable, { h: h, label: "凭据列表", columns: columns, rows: visibleRows, renderRow: renderRow }),
 
     editingS[0] ? h(FormDialog, {
@@ -421,6 +421,7 @@ module.exports = function SecretsView(props) {
       React: React,
       title: formS[0].id ? "编辑凭据" : "新增凭据",
       titleId: "wbv-secret-form-title",
+      icon: formS[0].id ? "pencil" : "plus",
       bodyClassName: "wbv-modal-body",
       steps: [
         {

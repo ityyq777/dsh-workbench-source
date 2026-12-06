@@ -9,7 +9,8 @@
  *   error → circle-alert    失败、被拒
  * 图标随 client.js 打包，颜色沿用 .wbv-notice.* 的 currentColor。
  */
-var GLYPHS = require("./icons.cjs").ICONS;
+var Icons = require("./icons.cjs");
+var GLYPHS = Icons.ICONS;
 
 var NOTICE_GLYPH = {
   info: "info",
@@ -27,7 +28,7 @@ function Notice(props) {
   return h(
     "div",
     { className: "wbv-notice " + kind, role: kind === "error" ? "alert" : "status" },
-    h(Glyph, { size: "card", "aria-hidden": true, focusable: false }),
+    h(Glyph, { size: Icons.SIZES.inline, "aria-hidden": true, focusable: false }),
     h("span", { className: "wbv-notice-text" }, text),
   );
 }

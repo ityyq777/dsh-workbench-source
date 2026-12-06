@@ -5,6 +5,7 @@
  * 明文交给共享 Reveal 弹层：与凭据页、凭据集页同一份逻辑，切换凭据集组、刷新、锁定即关闭。
  */
 var C = require("../ui/common.cjs");
+var N = require("../ui/notice.cjs");
 var P = require("../ui/page.cjs");
 var K = require("../ui/kinds.cjs");
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
@@ -15,10 +16,15 @@ var Lock = require("../ui/lock.cjs");
 var Reveal = require("../ui/reveal.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
 var GLYPHS = require("../ui/icons.cjs").ICONS;
+var Icon = require("../ui/icons.cjs").Icon;
 
 var Plus = GLYPHS["plus"];
 var Refresh = GLYPHS["refresh-cw"];
 var Eye = GLYPHS["eye"];
+var Folder = GLYPHS["folder"];
+var LinkIcon = GLYPHS["link-2"];
+var Trash = GLYPHS["trash-2"];
+var Pencil = GLYPHS["pencil"];
 var GROUP_PAGE_SIZE = 10;
 
 module.exports = function GroupsView(props) {
@@ -319,7 +325,7 @@ module.exports = function GroupsView(props) {
         : null;
       var body;
       if (!hit || detailS[0].loading) body = h("div", { className: "wbv-muted" }, "读取中…");
-      else if (hit.error) body = h(C.Notice, { h: h, kind: "error", text: hit.error });
+      else if (hit.error) body = h(N.Notice, { h: h, kind: "error", text: hit.error });
       else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "这个凭据集还没有凭据。");
       else body = h(P.DataTable, {
         h: h,
@@ -350,6 +356,7 @@ module.exports = function GroupsView(props) {
       onClick: function () { selectGroup(row); },
     },
       h("div", { className: "wbv-item-top" },
+        h(Icon, { name: "folder", size: "inline", className: "wbv-item-icon", "aria-hidden": true }),
         h("span", { className: "wbv-item-title" }, row.name),
         h("span", { className: "wbv-grow" }),
         h("span", { className: "wbv-pill" }, (row.secretCount || 0) + " 条")),
@@ -363,13 +370,13 @@ module.exports = function GroupsView(props) {
   return h("div", { className: "wbv" },
     h(P.PageHead, {
       h: h,
-      title: "凭据集组",
+      count: listS[0].loading ? "" : rows.length + " 个凭据集组",
       actions: [
-        h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新")),
-        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus, "新建凭据集组")),
+        h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新", { short: true })),
+        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus, "新建凭据集组", { short: true })),
       ],
     }),
-    h(C.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
+    h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
 
     h("div", { className: "wbv-split" },
       h("div", { className: "wbv-list" },
@@ -378,9 +385,11 @@ module.exports = function GroupsView(props) {
           : rows.length === 0
             ? h(P.EmptyState, {
                 h: h,
+                icon: Folder,
                 title: "还没有凭据集组",
                 hint: "建一个组，把凭据集挂进来，再把模块对象关联到组。",
-              }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, "新建凭据集组"))
+              }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate },
+                h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集组"))
             : pagedGroups.map(renderItem).concat(
                 ListPager.pageCount(rows.length, GROUP_PAGE_SIZE) > 1
                   ? [h(ListPager, {
@@ -393,23 +402,29 @@ module.exports = function GroupsView(props) {
                       onChange: function (next) { groupPageS[1](next); },
                     })]
                   : [])),
-      h(P.Card, { h: h },
+      h(P.Card, {
+        h: h,
+        title: active ? active.name : null,
+        icon: active ? Folder : null,
+        actions: active
+          ? [
+              h(C.Btn, { h: h, key: "edit", onClick: function () { openEdit(active); } },
+                h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
+              h(C.Btn, { h: h, key: "subjects", onClick: function () { showSubjects(active); } },
+                h(Icon, { name: "link-2", size: "inline", "aria-hidden": true }), "关联对象"),
+              h(C.Btn, { h: h, key: "del", kind: "danger", onClick: function () { remove(active); } },
+                h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集组"),
+            ]
+          : null,
+      },
         !active
           ? h(C.Empty, { h: h, text: "左侧选一个凭据集组，查看组内凭据集与凭据。" })
           : h(React.Fragment, null,
-              h("div", { className: "wbv-card-head" },
-                h("h3", { className: "wbv-card-title" }, active.name),
-                h("div", { className: "wbv-card-actions" },
-                  h(C.Btn, {
-                    h: h,
-                    onClick: function () { openEdit(active); },
-                  }, iconLabel(h, GLYPHS["pencil"], "编辑")),
-                  h(C.Btn, { h: h, onClick: function () { showSubjects(active); } }, "关联对象"),
-                  h(C.Btn, { h: h, kind: "danger", onClick: function () { remove(active); } }, "删除凭据集组"))),
               h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "未填写描述"),
 
-              h("div", { className: "wbv-label" }, "挂载凭据集"),
+              h("div", { className: "wbv-section-title" },
+                h(Icon, { name: "layers", size: "section", "aria-hidden": true }), "挂载凭据集"),
               // 只读预览：改挂载统一走「编辑」，避免在详情里误点一下就改库。
               activeSets.length === 0
                 ? h("div", { className: "wbv-muted" }, "未挂载凭据集")
@@ -429,6 +444,7 @@ module.exports = function GroupsView(props) {
       React: React,
       title: formS[0].mode === "edit" ? "编辑凭据集组" : "新建凭据集组",
       titleId: "wbv-group-form-title",
+      icon: formS[0].mode === "edit" ? "pencil" : "plus",
       busy: formS[0].busy,
       onClose: closeForm,
       closeOnEscape: !formS[0].busy,
@@ -478,7 +494,7 @@ module.exports = function GroupsView(props) {
             disabled: formS[0].busy,
             autoFocus: false,
           })),
-        h(C.Notice, { h: h, kind: "error", text: formS[0].error })),
+        h(N.Notice, { h: h, kind: "error", text: formS[0].error })),
       h("div", { className: "wbv-modal-foot" },
         h("span", { className: "wbv-grow" }),
         h(C.Btn, { h: h, disabled: formS[0].busy, onClick: closeForm }, "取消"),
@@ -519,7 +535,7 @@ module.exports = function GroupsView(props) {
     },
       h("div", { className: "wbv-modal-body" },
         subjectsS[0].loading ? h(C.Empty, { h: h, text: "读取中…" })
-          : subjectsS[0].error ? h(C.Notice, { h: h, kind: "error", text: subjectsS[0].error })
+          : subjectsS[0].error ? h(N.Notice, { h: h, kind: "error", text: subjectsS[0].error })
           : subjectsS[0].items.length === 0 ? h(P.EmptyState, { h: h, title: "还没有模块关联到这个凭据集组", hint: "关联在业务方界面里设置（例如站点记录页的「凭据集组」）；这里只读。" })
           : h(P.DataTable, {
               h: h,

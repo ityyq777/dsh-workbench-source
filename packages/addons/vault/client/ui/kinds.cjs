@@ -65,9 +65,9 @@ function kindsText(list) {
  */
 function kindPills(hh, kinds) {
   return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function (entry) {
-    var glyph = Icons.ICONS[KIND_ICON[entry.id]] || Icons.ICONS[KIND_ICON.other];
+    // 走图标工厂的 Icon（接收档位名）；直接把 glyph 组件塞进 h 会绕过尺寸档位。
     return hh("span", { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label },
-      hh(glyph, { size: "inline", "aria-hidden": true }),
+      hh(Icons.Icon, { name: KIND_ICON[entry.id] || KIND_ICON.other, size: "inline", "aria-hidden": true }),
       hh("span", { className: "wbv-pill-text" }, entry.label));
   }));
 }
@@ -103,7 +103,7 @@ function kindChecks(hh, selected, onToggle, label) {
         onChange: function () { onToggle(kind); },
       }),
       hh("span", { className: "wbv-check-text" },
-        hh(Icons.ICONS[KIND_ICON[kind]] || Icons.ICONS[KIND_ICON.other], { size: "inline", "aria-hidden": true }),
+        hh(Icons.Icon, { name: KIND_ICON[kind] || KIND_ICON.other, size: "inline", "aria-hidden": true }),
         hh("span", null, KIND_LABEL[kind] || kind)));
   }));
 }

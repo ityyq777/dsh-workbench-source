@@ -11,6 +11,7 @@
  * 页面骨架与弹层外壳分别来自 ui/page.cjs、ui/dialog.cjs。
  */
 var C = require("../ui/common.cjs");
+var N = require("../ui/notice.cjs");
 var P = require("../ui/page.cjs");
 var K = require("../ui/kinds.cjs");
 var Lock = require("../ui/lock.cjs");
@@ -18,6 +19,7 @@ var Dialog = require("../ui/dialog.cjs").Dialog;
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var GLYPHS = require("../ui/icons.cjs").ICONS;
+var Icon = require("../ui/icons.cjs").Icon;
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
 var Reveal = require("../ui/reveal.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
@@ -25,6 +27,8 @@ var ListPager = require("../../../lib/list-pager.cjs");
 
 var Layers = GLYPHS["layers"];
 var Eye = GLYPHS["eye"];
+var Refresh = GLYPHS["refresh-cw"];
+var Plus = GLYPHS["plus"];
 
 // 左侧凭据集列表每页条数：22 个凭据集时一屏能扫完，继续变多也只翻一两次。
 var SET_PAGE_SIZE = 10;
@@ -228,10 +232,12 @@ module.exports = function SetsView(props) {
     reveal.view,
     h(P.PageHead, {
       h: h,
-      title: "凭据集",
+      count: listS[0].loading ? "" : items.length + " 个凭据集",
       actions: [
-        h(C.Btn, { h: h, key: "refresh", onClick: load }, "刷新"),
-        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, "新建凭据集"),
+        h(C.Btn, { h: h, key: "refresh", onClick: load },
+          h(Icon, { name: "refresh-cw", size: "inline", "aria-hidden": true }), "刷新"),
+        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate },
+          h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集"),
       ],
     }),
     h(P.Toolbar, { h: h },
@@ -243,9 +249,8 @@ module.exports = function SetsView(props) {
         value: qS[0],
         onChange: function (e) { qS[1](e.target.value); pageS[1](1); },
       }),
-      h("span", { className: "wbv-toolbar-tail" }),
-      h("span", { className: "wbv-muted" }, listS[0].loading ? "读取中…" : items.length + " 个凭据集")),
-    h(C.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
+      h("span", { className: "wbv-toolbar-tail" })),
+    h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
 
     h("div", { className: "wbv-split" },
       h("div", { className: "wbv-list" },
@@ -254,10 +259,11 @@ module.exports = function SetsView(props) {
           : items.length === 0
             ? h(P.EmptyState, {
                 h: h,
-                icon: Layers,
+                icon: qS[0] ? GLYPHS["search"] : Layers,
                 title: qS[0] ? "没有匹配的凭据集" : "还没有凭据集",
                 hint: qS[0] ? "换个关键词试试。" : "新建一个后，可以把凭据和凭据集组都挂进来。",
-              }, h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, "新建凭据集"))
+              }, h(C.Btn, { h: h, kind: "primary", onClick: startCreate },
+                h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集"))
             : pagedItems.map(function (set) {
                 var on = active && active.id === set.id;
                 return h("button", {
@@ -267,6 +273,7 @@ module.exports = function SetsView(props) {
                   onClick: function () { open(set); },
                 },
                   h("div", { className: "wbv-item-top" },
+                    h(Icon, { name: "layers", size: "inline", className: "wbv-item-icon", "aria-hidden": true }),
                     h("span", { className: "wbv-item-title" }, set.name),
                     h("span", { className: "wbv-grow" }),
                     h("span", { className: "wbv-pill" }, (set.secretCount || 0) + " 条")),
@@ -287,19 +294,27 @@ module.exports = function SetsView(props) {
                   })]
                 : [])),
 
-      h(P.Card, { h: h },
+      h(P.Card, {
+        h: h,
+        title: active ? active.name : null,
+        icon: active ? Layers : null,
+        actions: active
+          ? [
+              h(C.Btn, { h: h, key: "edit", onClick: function () { startEdit(active); } },
+                h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
+              h(C.Btn, { h: h, key: "del", kind: "danger", onClick: function () { removeSet(active); } },
+                h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集"),
+            ]
+          : null,
+      },
         !active
           ? h(C.Empty, { h: h, text: "左侧选一个凭据集，查看凭据与凭据集组。" })
           : h(React.Fragment, null,
-              h("div", { className: "wbv-card-head" },
-                h("h3", { className: "wbv-card-title" }, active.name),
-                h("div", { className: "wbv-card-actions" },
-                  h(C.Btn, { h: h, onClick: function () { startEdit(active); } }, "编辑"),
-                  h(C.Btn, { h: h, kind: "danger", onClick: function () { removeSet(active); } }, "删除凭据集"))),
               h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "未填写描述"),
-              detail.error ? h(C.Notice, { h: h, kind: "error", text: detail.error }) : null,
-              h("div", { className: "wbv-label" }, "凭据集内凭据"),
+              detail.error ? h(N.Notice, { h: h, kind: "error", text: detail.error }) : null,
+              h("div", { className: "wbv-section-title" },
+                h(Icon, { name: "key-round", size: "section", "aria-hidden": true }), "凭据集内凭据"),
               detail.secrets.length === 0
                 ? h("div", { className: "wbv-muted" }, "还没有凭据。点右上角「编辑」，在面板里勾选要挂入的凭据。")
                 : h(P.DataTable, {
@@ -325,7 +340,8 @@ module.exports = function SetsView(props) {
                           }, iconLabel(h, Eye, "查看明文")))));
                     },
                   }),
-              h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "挂靠凭据集组"),
+              h("div", { className: "wbv-section-title", style: { marginTop: "14px" } },
+                h(Icon, { name: "folder-tree", size: "card", "aria-hidden": true }), "挂靠凭据集组"),
               h("div", { className: "wbv-chips" },
                 groupsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "还没有凭据集组。") :
                   groupsS[0].map(function (g) {
@@ -340,6 +356,7 @@ module.exports = function SetsView(props) {
       React: React,
       title: draftS[0].id ? "编辑凭据集" : "新建凭据集",
       titleId: "wbv-set-form-title",
+      icon: draftS[0].id ? "pencil" : "plus",
       bodyClassName: "wbv-modal-body",
       steps: [
         {

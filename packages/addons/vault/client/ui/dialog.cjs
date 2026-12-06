@@ -8,7 +8,8 @@
  */
 var createOverlay = require("../../../lib/overlay.cjs");
 var stagedFactory = require("../../../lib/staged-dialog.cjs");
-var GLYPHS = require("./icons.cjs").ICONS;
+var Icons = require("./icons.cjs");
+var GLYPHS = Icons.ICONS;
 
 var Dialog = createOverlay({
   tag: "div",
@@ -30,7 +31,8 @@ var Dialog = createOverlay({
             { className: "wbv-modal-title", id: props.titleId },
             // 标题文字保持为唯一子节点（有图标时放进数组），读屏与文本断言都能拿到标题原文。
             (props.icon && GLYPHS[props.icon])
-              ? [h(GLYPHS[props.icon], { size: "card", "aria-hidden": true, focusable: false }), props.title]
+              ? [h(GLYPHS[props.icon], { size: Icons.SIZES.card, "aria-hidden": true, focusable: false }),
+                  h("span", { className: "wbv-modal-title-text" }, props.title)]
               : props.title,
           )
         : h("span", null),
@@ -45,7 +47,7 @@ var Dialog = createOverlay({
               disabled: props.busy,
               onClick: props.onClose,
             },
-            Close ? h(Close, { size: 15, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "×",
+            Close ? h(Close, { size: Icons.SIZES.inline, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "×",
           )
         : null,
     );
@@ -116,7 +118,8 @@ var FormDialog = stagedFactory.createStagedDialog({
             { className: "wbv-modal-title", id: props.titleId },
             // 标题文字保持为唯一子节点（有图标时放进数组），读屏与文本断言都能拿到标题原文。
             (props.icon && GLYPHS[props.icon])
-              ? [h(GLYPHS[props.icon], { size: "card", "aria-hidden": true, focusable: false }), props.title]
+              ? [h(GLYPHS[props.icon], { size: Icons.SIZES.card, "aria-hidden": true, focusable: false }),
+                  h("span", { className: "wbv-modal-title-text" }, props.title)]
               : props.title,
           )
         : h("span", null),
@@ -131,7 +134,7 @@ var FormDialog = stagedFactory.createStagedDialog({
               disabled: !!props.submitting,
               onClick: props.onClose,
             },
-            Close ? h(Close, { size: 15, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "×",
+            Close ? h(Close, { size: Icons.SIZES.inline, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "×",
           )
         : null,
     );

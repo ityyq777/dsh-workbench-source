@@ -10,6 +10,7 @@
  */
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 var C = require("../ui/common.cjs");
+var N = require("../ui/notice.cjs");
 var P = require("../ui/page.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
 var SecretField = require("../../../lib/secret-field.cjs");
@@ -96,23 +97,26 @@ module.exports = function StatusView(props) {
 
   if (st[0].loading) {
     return h("div", { className: "wbv" },
-      pageHead("凭据保险箱", "正在读取保险箱状态…"),
+      pageHead(null, "正在读取保险箱状态…"),
       h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
   }
 
   if (error) {
     return h("div", { className: "wbv" },
-      pageHead("凭据保险箱", "读取状态失败，可以重试；口令与凭据不会因此丢失。"),
-      h(C.Notice, { h: h, kind: "error", text: error }),
-      h("div", { className: "wbv-row" }, h(C.Btn, { h: h, onClick: refresh }, iconLabel(h, GLYPHS["refresh-cw"], "重试"))),
+      pageHead(null, "读取状态失败，可以重试；口令与凭据不会因此丢失。", [
+        h(C.Btn, { h: h, key: "retry", onClick: refresh }, iconLabel(h, GLYPHS["refresh-cw"], "重试", { short: true })),
+      ]),
+      h(N.Notice, { h: h, kind: "error", text: error }),
       );
   }
 
   if (!status || !status.initialized) {
     return h("div", { className: "wbv" },
-      pageHead("初始化凭据保险箱", "口令只用于派生密钥，不会落库；忘记口令无法恢复已保存的凭据。"),
-      h(C.Notice, { h: h, kind: "info", text: "主口令是保险箱唯一的钥匙：不落库、不上云，忘记后无法恢复已保存的凭据；创建后请在所有设备上使用同一个主口令。" }),
-      h(P.Card, { h: h, title: "创建保险箱" },
+      pageHead(null, "口令只用于派生密钥，不会落库；忘记口令无法恢复已保存的凭据。", [
+        h(C.Pill, { h: h, kind: "warn", key: "state" }, "尚未初始化"),
+      ]),
+      h(N.Notice, { h: h, kind: "info", text: "主口令是保险箱唯一的钥匙：不落库、不上云，忘记后无法恢复已保存的凭据；创建后请在所有设备上使用同一个主口令。" }),
+      h(P.Card, { h: h, title: "创建保险箱", icon: ShieldPlus },
         h("div", { className: "wbv-form-grid", ref: setupBoxS },
           h(C.Field, { h: h, label: "主口令（至少 12 位）", hint: "用于派生密钥，请自行妥善保存" },
             h(SecretField, {
@@ -149,18 +153,20 @@ module.exports = function StatusView(props) {
               },
             })),
         ),
-        h(C.Notice, { h: h, kind: "error", text: msg[0] }),
+        h(N.Notice, { h: h, kind: "error", text: msg[0] }),
         h("div", { className: "wbv-form-actions" },
           h("span", { className: "wbv-grow" }),
           h(C.Btn, { h: h, kind: "primary", disabled: busy[0], onClick: setupNow },
-            iconLabel(h, ShieldPlus, busy[0] ? "初始化中…" : "创建保险箱")))),
+            iconLabel(h, ShieldPlus, busy[0] ? "初始化中…" : "创建保险箱", { short: true })))),
       );
   }
 
   if (status.locked) {
     return h("div", { className: "wbv" },
-      pageHead("保险箱已锁定", "输入主口令解锁。解锁状态只保存在当前进程内存，空闲超时会自动锁定。"),
-      h(P.Card, { h: h, title: "解锁" },
+      pageHead(null, "输入主口令解锁。解锁状态只保存在当前进程内存，空闲超时会自动锁定。", [
+        h(C.Pill, { h: h, kind: "bad", key: "state" }, "已锁定"),
+      ]),
+      h(P.Card, { h: h, title: "解锁", icon: Unlock },
         h("div", { className: "wbv-form-grid" },
           h(C.Field, { h: h, label: "主口令" },
             h(SecretField, {
@@ -181,26 +187,26 @@ module.exports = function StatusView(props) {
         h("div", { className: "wbv-form-actions" },
           h("span", { className: "wbv-grow wbv-muted" }, "连续失败 5 次会锁定 5 分钟；主口令与其它设备不一致时同样报「口令错误」。"),
           h(C.Btn, { h: h, kind: "primary", disabled: busy[0], onClick: unlockNow },
-            iconLabel(h, Unlock, busy[0] ? "解锁中…" : "解锁")))),
-      h(C.Notice, { h: h, kind: "error", text: msg[0] }),
+            iconLabel(h, Unlock, busy[0] ? "解锁中…" : "解锁", { short: true })))),
+      h(N.Notice, { h: h, kind: "error", text: msg[0] }),
       h(ResetGuide, { h: h, C: C, api: api, React: React, onDone: refresh }),
       );
   }
 
   return h("div", { className: "wbv" },
-    pageHead("凭据保险箱", "明文只在本机解锁后可见；下方是概况与快捷操作。", [
+    pageHead(null, "明文只在本机解锁后可见；下方是概况与快捷操作。", [
       h(C.Pill, { h: h, kind: "ok", key: "state" }, iconLabel(h, Unlock, "已解锁")),
-      h(C.Btn, { h: h, key: "lock", onClick: function () { run(function () { return C.call(api, "vault.lock"); }); } }, iconLabel(h, Lock, "立即锁定")),
+      h(C.Btn, { h: h, key: "lock", onClick: function () { run(function () { return C.call(api, "vault.lock"); }); } }, iconLabel(h, Lock, "立即锁定", { short: true })),
     ]),
     h("div", { className: "wbv-stats" },
-      h(P.Stat, { h: h, label: "凭据数量", value: status.secretCount || 0 }),
-      h(P.Stat, { h: h, label: "凭据集组数量", value: status.groupCount || 0 }),
-      h(P.Stat, { h: h, label: "主口令指纹", value: status.passphraseHint || "—", hint: "各设备显示一致即同一个主口令" }),
-      h(P.Stat, { h: h, label: "上次解锁", value: C.fmtTime(status.lastUnlockAt, lang) })),
-    h(C.Notice, { h: h, kind: "info", text: "主口令指纹 " + (status.passphraseHint || "—") + "：由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。" }),
+      h(P.Stat, { h: h, icon: GLYPHS["key-round"], label: "凭据数量", value: status.secretCount || 0 }),
+      h(P.Stat, { h: h, icon: GLYPHS["folder"], label: "凭据集组数量", value: status.groupCount || 0 }),
+      h(P.Stat, { h: h, icon: GLYPHS["hash"], label: "主口令指纹", value: status.passphraseHint || "—", hint: "各设备显示一致即同一个主口令" }),
+      h(P.Stat, { h: h, icon: GLYPHS["history"], label: "上次解锁", value: C.fmtTime(status.lastUnlockAt, lang) })),
+    h(N.Notice, { h: h, kind: "info", text: "主口令指纹 " + (status.passphraseHint || "—") + "：由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。" }),
     // 只有「保留了旧凭据、而且当前钥匙确实解不开」时才提示；能解开就照常显示，不要多嘴。
     status.legacy && status.legacy.unreadable === true
-      ? h(C.Notice, {
+      ? h(N.Notice, {
           h: h,
           kind: "warn",
           text:
@@ -208,7 +214,7 @@ module.exports = function StatusView(props) {
             (status.legacy.passphraseHint || "—") + "），当前主口令解不开它们；它们的明文要等用当时的主口令重建时才读得出来。",
         })
       : null,
-    h(C.Notice, { h: h, kind: "error", text: msg[0] }),
+    h(N.Notice, { h: h, kind: "error", text: msg[0] }),
   );
 };
 

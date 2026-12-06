@@ -4,9 +4,10 @@
  *
  * 只做结构组合，样式全部来自 ui/styles.cjs 的 .wbv-* 类，颜色由主题 token 派生；
  * 命名刻意避开 Button/Skeleton/Modal，避免和共享层控件重名（pnpm test:shared-ui 会拦）。
- * 图标由调用方传入，本文件不 require 图标库；尺寸只传档位名（inline/card/section/empty），
- * 具体像素由 ui/icons.cjs 定义，页面里不出现尺寸常量。
+ * 图标由调用方传入（组件形态），尺寸从 ui/icons.cjs 的档位表取（SIZES.card / inline / empty），
+ * 页面里不写死像素，这样图标档位只有一处定义。
  */
+var Icons = require("./icons.cjs");
 
 /**
  * 页头：标题可选，因为视图标签（tab）已经写着页面名，页头再重复一遍就是噪音。
@@ -58,7 +59,7 @@ function Card(props) {
             ? h(
                 "h3",
                 { className: "wbv-card-title" },
-                Icon ? [h(Icon, { size: "card", "aria-hidden": true, focusable: false }), props.title] : props.title,
+                Icon ? [h(Icon, { size: Icons.SIZES.card, "aria-hidden": true, focusable: false }), props.title] : props.title,
               )
             : h("span", null),
           props.actions ? h("div", { className: "wbv-card-actions" }, props.actions) : null,
@@ -77,7 +78,7 @@ function Stat(props) {
     h(
       "div",
       { className: "wbv-stat-label" },
-      Icon ? [h(Icon, { size: "inline", "aria-hidden": true, focusable: false }), props.label] : props.label,
+      Icon ? [h(Icon, { size: Icons.SIZES.inline, "aria-hidden": true, focusable: false }), props.label] : props.label,
     ),
     h("div", { className: "wbv-stat-value" }, props.value),
     props.hint ? h("div", { className: "wbv-stat-hint" }, props.hint) : null,
@@ -90,7 +91,7 @@ function EmptyState(props) {
   return h(
     "div",
     { className: "wbv-empty-card" },
-    Icon ? h("span", { className: "wbv-empty-icon" }, h(Icon, { size: "empty", strokeWidth: 1.6, "aria-hidden": true, focusable: false })) : null,
+    Icon ? h("span", { className: "wbv-empty-icon" }, h(Icon, { size: Icons.SIZES.empty, strokeWidth: 1.6, "aria-hidden": true, focusable: false })) : null,
     props.title ? h("div", { className: "wbv-empty-title" }, props.title) : null,
     props.hint ? h("div", { className: "wbv-muted" }, props.hint) : null,
     props.children ? h("div", { className: "wbv-empty-actions" }, props.children) : null,

@@ -387,98 +387,248 @@ var init_createLucideIcon = __esm({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/database.mjs
-var database_exports = {};
-__export(database_exports, {
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield.mjs
+var shield_exports = {};
+__export(shield_exports, {
   __iconData: () => __iconData,
-  default: () => Database
+  default: () => Shield
 });
-var __iconData, Database;
-var init_database = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
+var __iconData, Shield;
+var init_shield = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield.mjs"() {
     init_createLucideIcon();
     __iconData = {
-      name: "database",
+      name: "shield",
       size: 24,
       node: [
-        ["ellipse", { cx: "12", cy: "5", rx: "9", ry: "3", key: "msslwz" }],
-        ["path", { d: "M3 5V19A9 3 0 0 0 21 19V5", key: "1wlel7" }],
-        ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
+        [
+          "path",
+          {
+            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+            key: "oel41y"
+          }
+        ]
       ]
     };
     __iconData.node;
-    Database = createLucideIcon(__iconData);
+    Shield = createLucideIcon(__iconData);
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye.mjs
-var eye_exports = {};
-__export(eye_exports, {
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
+var shield_check_exports = {};
+__export(shield_check_exports, {
   __iconData: () => __iconData2,
-  default: () => Eye
+  default: () => ShieldCheck
 });
-var __iconData2, Eye;
-var init_eye = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
+var __iconData2, ShieldCheck;
+var init_shield_check = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-check.mjs"() {
     init_createLucideIcon();
     __iconData2 = {
-      name: "eye",
+      name: "shield-check",
       size: 24,
       node: [
         [
           "path",
           {
-            d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
-            key: "1nclc0"
+            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+            key: "oel41y"
           }
         ],
-        ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+        ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
       ]
     };
     __iconData2.node;
-    Eye = createLucideIcon(__iconData2);
+    ShieldCheck = createLucideIcon(__iconData2);
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/folder.mjs
-var folder_exports = {};
-__export(folder_exports, {
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
+var shield_off_exports = {};
+__export(shield_off_exports, {
   __iconData: () => __iconData3,
-  default: () => Folder
+  default: () => ShieldOff
 });
-var __iconData3, Folder;
-var init_folder = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/folder.mjs"() {
+var __iconData3, ShieldOff;
+var init_shield_off = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
     init_createLucideIcon();
     __iconData3 = {
-      name: "folder",
+      name: "shield-off",
       size: 24,
       node: [
+        ["path", { d: "m2 2 20 20", key: "1ooewy" }],
         [
           "path",
           {
-            d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
-            key: "1kt360"
+            d: "M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71",
+            key: "1jlk70"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264",
+            key: "18rp1v"
           }
         ]
       ]
     };
     __iconData3.node;
-    Folder = createLucideIcon(__iconData3);
+    ShieldOff = createLucideIcon(__iconData3);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-plus.mjs
+var shield_plus_exports = {};
+__export(shield_plus_exports, {
+  __iconData: () => __iconData4,
+  default: () => ShieldPlus
+});
+var __iconData4, ShieldPlus;
+var init_shield_plus = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-plus.mjs"() {
+    init_createLucideIcon();
+    __iconData4 = {
+      name: "shield-plus",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+            key: "oel41y"
+          }
+        ],
+        ["path", { d: "M9 12h6", key: "1c52cq" }],
+        ["path", { d: "M12 9v6", key: "199k2o" }]
+      ]
+    };
+    __iconData4.node;
+    ShieldPlus = createLucideIcon(__iconData4);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-exclamation-point.mjs
+var __iconData5, ShieldExclamationPoint;
+var init_shield_exclamation_point = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-exclamation-point.mjs"() {
+    init_createLucideIcon();
+    __iconData5 = {
+      name: "shield-exclamation-point",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+            key: "oel41y"
+          }
+        ],
+        ["path", { d: "M12 8v4", key: "1got3b" }],
+        ["path", { d: "M12 16h.01", key: "1drbdi" }]
+      ],
+      aliases: ["shield-alert"]
+    };
+    __iconData5.node;
+    ShieldExclamationPoint = createLucideIcon(__iconData5);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-alert.mjs
+var shield_alert_exports = {};
+__export(shield_alert_exports, {
+  default: () => ShieldExclamationPoint
+});
+var init_shield_alert = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-alert.mjs"() {
+    init_shield_exclamation_point();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock.mjs
+var lock_exports = {};
+__export(lock_exports, {
+  __iconData: () => __iconData6,
+  default: () => Lock
+});
+var __iconData6, Lock;
+var init_lock = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock.mjs"() {
+    init_createLucideIcon();
+    __iconData6 = {
+      name: "lock",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+        ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
+      ]
+    };
+    __iconData6.node;
+    Lock = createLucideIcon(__iconData6);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock-open.mjs
+var lock_open_exports = {};
+__export(lock_open_exports, {
+  __iconData: () => __iconData7,
+  default: () => LockOpen
+});
+var __iconData7, LockOpen;
+var init_lock_open = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock-open.mjs"() {
+    init_createLucideIcon();
+    __iconData7 = {
+      name: "lock-open",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+        ["path", { d: "M7 11V7a5 5 0 0 1 9.9-1", key: "1mm8w8" }]
+      ],
+      aliases: ["unlock"]
+    };
+    __iconData7.node;
+    LockOpen = createLucideIcon(__iconData7);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock-keyhole.mjs
+var lock_keyhole_exports = {};
+__export(lock_keyhole_exports, {
+  __iconData: () => __iconData8,
+  default: () => LockKeyhole
+});
+var __iconData8, LockKeyhole;
+var init_lock_keyhole = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock-keyhole.mjs"() {
+    init_createLucideIcon();
+    __iconData8 = {
+      name: "lock-keyhole",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "16", r: "1", key: "1au0dj" }],
+        ["rect", { x: "3", y: "10", width: "18", height: "12", rx: "2", key: "6s8ecr" }],
+        ["path", { d: "M7 10V7a5 5 0 0 1 10 0v3", key: "1pqi11" }]
+      ]
+    };
+    __iconData8.node;
+    LockKeyhole = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/key-round.mjs
 var key_round_exports = {};
 __export(key_round_exports, {
-  __iconData: () => __iconData4,
+  __iconData: () => __iconData9,
   default: () => KeyRound
 });
-var __iconData4, KeyRound;
+var __iconData9, KeyRound;
 var init_key_round = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/key-round.mjs"() {
     init_createLucideIcon();
-    __iconData4 = {
+    __iconData9 = {
       name: "key-round",
       size: 24,
       node: [
@@ -492,22 +642,331 @@ var init_key_round = __esm({
         ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor", key: "w0ekpg" }]
       ]
     };
-    __iconData4.node;
-    KeyRound = createLucideIcon(__iconData4);
+    __iconData9.node;
+    KeyRound = createLucideIcon(__iconData9);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/key-square.mjs
+var key_square_exports = {};
+__export(key_square_exports, {
+  __iconData: () => __iconData10,
+  default: () => KeySquare
+});
+var __iconData10, KeySquare;
+var init_key_square = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/key-square.mjs"() {
+    init_createLucideIcon();
+    __iconData10 = {
+      name: "key-square",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M12.4 2.7a2.5 2.5 0 0 1 3.4 0l5.5 5.5a2.5 2.5 0 0 1 0 3.4l-3.7 3.7a2.5 2.5 0 0 1-3.4 0L8.7 9.8a2.5 2.5 0 0 1 0-3.4z",
+            key: "165ttr"
+          }
+        ],
+        ["path", { d: "m14 7 3 3", key: "1r5n42" }],
+        [
+          "path",
+          {
+            d: "m9.4 10.6-6.814 6.814A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814",
+            key: "1ubxi2"
+          }
+        ]
+      ]
+    };
+    __iconData10.node;
+    KeySquare = createLucideIcon(__iconData10);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/book-key.mjs
+var book_key_exports = {};
+__export(book_key_exports, {
+  __iconData: () => __iconData11,
+  default: () => BookKey
+});
+var __iconData11, BookKey;
+var init_book_key = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/book-key.mjs"() {
+    init_createLucideIcon();
+    __iconData11 = {
+      name: "book-key",
+      size: 24,
+      node: [
+        ["path", { d: "M13 2H6.5A2.5 2.5 0 0 0 4 4.5v15", key: "4azifu" }],
+        ["path", { d: "M17 2v6", key: "qgmh37" }],
+        ["path", { d: "M17 4h2", key: "13vrzo" }],
+        ["path", { d: "M20 15.2V21a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20", key: "192hzx" }],
+        ["circle", { cx: "17", cy: "10", r: "2", key: "y0i25j" }]
+      ]
+    };
+    __iconData11.node;
+    BookKey = createLucideIcon(__iconData11);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hash.mjs
+var hash_exports = {};
+__export(hash_exports, {
+  __iconData: () => __iconData12,
+  default: () => Hash
+});
+var __iconData12, Hash;
+var init_hash = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/hash.mjs"() {
+    init_createLucideIcon();
+    __iconData12 = {
+      name: "hash",
+      size: 24,
+      node: [
+        ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
+        ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
+        ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
+        ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
+      ]
+    };
+    __iconData12.node;
+    Hash = createLucideIcon(__iconData12);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/user-round.mjs
+var user_round_exports = {};
+__export(user_round_exports, {
+  __iconData: () => __iconData13,
+  default: () => UserRound
+});
+var __iconData13, UserRound;
+var init_user_round = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/user-round.mjs"() {
+    init_createLucideIcon();
+    __iconData13 = {
+      name: "user-round",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "8", r: "5", key: "1hypcn" }],
+        ["path", { d: "M20 21a8 8 0 0 0-16 0", key: "rfgkzh" }]
+      ],
+      aliases: ["user-2"]
+    };
+    __iconData13.node;
+    UserRound = createLucideIcon(__iconData13);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/smartphone.mjs
+var smartphone_exports = {};
+__export(smartphone_exports, {
+  __iconData: () => __iconData14,
+  default: () => Smartphone
+});
+var __iconData14, Smartphone;
+var init_smartphone = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/smartphone.mjs"() {
+    init_createLucideIcon();
+    __iconData14 = {
+      name: "smartphone",
+      size: 24,
+      node: [
+        ["rect", { width: "14", height: "20", x: "5", y: "2", rx: "2", ry: "2", key: "1yt0o3" }],
+        ["path", { d: "M12 18h.01", key: "mhygvu" }]
+      ]
+    };
+    __iconData14.node;
+    Smartphone = createLucideIcon(__iconData14);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/id-card.mjs
+var id_card_exports = {};
+__export(id_card_exports, {
+  __iconData: () => __iconData15,
+  default: () => IdCard
+});
+var __iconData15, IdCard;
+var init_id_card = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/id-card.mjs"() {
+    init_createLucideIcon();
+    __iconData15 = {
+      name: "id-card",
+      size: 24,
+      node: [
+        ["path", { d: "M13 19a4 4 0 00-8 0", key: "cugzd5" }],
+        ["path", { d: "M16 10h2", key: "8sgtl7" }],
+        ["path", { d: "M16 14h2", key: "epxaof" }],
+        ["circle", { cx: "9", cy: "12", r: "3", key: "u3jwor" }],
+        ["rect", { x: "2", y: "5", width: "20", height: "14", rx: "2", key: "qneu4z" }]
+      ]
+    };
+    __iconData15.node;
+    IdCard = createLucideIcon(__iconData15);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/ticket.mjs
+var ticket_exports = {};
+__export(ticket_exports, {
+  __iconData: () => __iconData16,
+  default: () => Ticket
+});
+var __iconData16, Ticket;
+var init_ticket = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/ticket.mjs"() {
+    init_createLucideIcon();
+    __iconData16 = {
+      name: "ticket",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z",
+            key: "qn84l0"
+          }
+        ],
+        ["path", { d: "M13 5v2", key: "dyzc3o" }],
+        ["path", { d: "M13 17v2", key: "1ont0d" }],
+        ["path", { d: "M13 11v2", key: "1wjjxi" }]
+      ]
+    };
+    __iconData16.node;
+    Ticket = createLucideIcon(__iconData16);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/tag.mjs
+var tag_exports = {};
+__export(tag_exports, {
+  __iconData: () => __iconData17,
+  default: () => Tag
+});
+var __iconData17, Tag;
+var init_tag = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/tag.mjs"() {
+    init_createLucideIcon();
+    __iconData17 = {
+      name: "tag",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z",
+            key: "vktsd0"
+          }
+        ],
+        ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor", key: "kqv944" }]
+      ]
+    };
+    __iconData17.node;
+    Tag = createLucideIcon(__iconData17);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/database.mjs
+var database_exports = {};
+__export(database_exports, {
+  __iconData: () => __iconData18,
+  default: () => Database
+});
+var __iconData18, Database;
+var init_database = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
+    init_createLucideIcon();
+    __iconData18 = {
+      name: "database",
+      size: 24,
+      node: [
+        ["ellipse", { cx: "12", cy: "5", rx: "9", ry: "3", key: "msslwz" }],
+        ["path", { d: "M3 5V19A9 3 0 0 0 21 19V5", key: "1wlel7" }],
+        ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
+      ]
+    };
+    __iconData18.node;
+    Database = createLucideIcon(__iconData18);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/folder.mjs
+var folder_exports = {};
+__export(folder_exports, {
+  __iconData: () => __iconData19,
+  default: () => Folder
+});
+var __iconData19, Folder;
+var init_folder = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/folder.mjs"() {
+    init_createLucideIcon();
+    __iconData19 = {
+      name: "folder",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+            key: "1kt360"
+          }
+        ]
+      ]
+    };
+    __iconData19.node;
+    Folder = createLucideIcon(__iconData19);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/folder-tree.mjs
+var folder_tree_exports = {};
+__export(folder_tree_exports, {
+  __iconData: () => __iconData20,
+  default: () => FolderTree
+});
+var __iconData20, FolderTree;
+var init_folder_tree = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/folder-tree.mjs"() {
+    init_createLucideIcon();
+    __iconData20 = {
+      name: "folder-tree",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z",
+            key: "hod4my"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z",
+            key: "w4yl2u"
+          }
+        ],
+        ["path", { d: "M3 5a2 2 0 0 0 2 2h3", key: "f2jnh7" }],
+        ["path", { d: "M3 3v13a2 2 0 0 0 2 2h3", key: "k8epm1" }]
+      ]
+    };
+    __iconData20.node;
+    FolderTree = createLucideIcon(__iconData20);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layers.mjs
 var layers_exports = {};
 __export(layers_exports, {
-  __iconData: () => __iconData5,
+  __iconData: () => __iconData21,
   default: () => Layers
 });
-var __iconData5, Layers;
+var __iconData21, Layers;
 var init_layers = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
     init_createLucideIcon();
-    __iconData5 = {
+    __iconData21 = {
       name: "layers",
       size: 24,
       node: [
@@ -535,22 +994,22 @@ var init_layers = __esm({
       ],
       aliases: ["layers-3"]
     };
-    __iconData5.node;
-    Layers = createLucideIcon(__iconData5);
+    __iconData21.node;
+    Layers = createLucideIcon(__iconData21);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData6,
+  __iconData: () => __iconData22,
   default: () => List
 });
-var __iconData6, List;
+var __iconData22, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData6 = {
+    __iconData22 = {
       name: "list",
       size: 24,
       node: [
@@ -562,69 +1021,75 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData6.node;
-    List = createLucideIcon(__iconData6);
+    __iconData22.node;
+    List = createLucideIcon(__iconData22);
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock.mjs
-var lock_exports = {};
-__export(lock_exports, {
-  __iconData: () => __iconData7,
-  default: () => Lock
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/link-2.mjs
+var link_2_exports = {};
+__export(link_2_exports, {
+  __iconData: () => __iconData23,
+  default: () => Link2
 });
-var __iconData7, Lock;
-var init_lock = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock.mjs"() {
+var __iconData23, Link2;
+var init_link_2 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/link-2.mjs"() {
     init_createLucideIcon();
-    __iconData7 = {
-      name: "lock",
+    __iconData23 = {
+      name: "link-2",
       size: 24,
       node: [
-        ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
-        ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
+        ["path", { d: "M9 17H7A5 5 0 0 1 7 7h2", key: "8i5ue5" }],
+        ["path", { d: "M15 7h2a5 5 0 1 1 0 10h-2", key: "1b9ql8" }],
+        ["line", { x1: "8", x2: "16", y1: "12", y2: "12", key: "1jonct" }]
       ]
     };
-    __iconData7.node;
-    Lock = createLucideIcon(__iconData7);
+    __iconData23.node;
+    Link2 = createLucideIcon(__iconData23);
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock-open.mjs
-var lock_open_exports = {};
-__export(lock_open_exports, {
-  __iconData: () => __iconData8,
-  default: () => LockOpen
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye.mjs
+var eye_exports = {};
+__export(eye_exports, {
+  __iconData: () => __iconData24,
+  default: () => Eye
 });
-var __iconData8, LockOpen;
-var init_lock_open = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/lock-open.mjs"() {
+var __iconData24, Eye;
+var init_eye = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
-      name: "lock-open",
+    __iconData24 = {
+      name: "eye",
       size: 24,
       node: [
-        ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
-        ["path", { d: "M7 11V7a5 5 0 0 1 9.9-1", key: "1mm8w8" }]
-      ],
-      aliases: ["unlock"]
+        [
+          "path",
+          {
+            d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+            key: "1nclc0"
+          }
+        ],
+        ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+      ]
     };
-    __iconData8.node;
-    LockOpen = createLucideIcon(__iconData8);
+    __iconData24.node;
+    Eye = createLucideIcon(__iconData24);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/pencil.mjs
 var pencil_exports = {};
 __export(pencil_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData25,
   default: () => Pencil
 });
-var __iconData9, Pencil;
+var __iconData25, Pencil;
 var init_pencil = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData25 = {
       name: "pencil",
       size: 24,
       node: [
@@ -638,22 +1103,22 @@ var init_pencil = __esm({
         ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
       ]
     };
-    __iconData9.node;
-    Pencil = createLucideIcon(__iconData9);
+    __iconData25.node;
+    Pencil = createLucideIcon(__iconData25);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData26,
   default: () => Plus
 });
-var __iconData10, Plus;
+var __iconData26, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData26 = {
       name: "plus",
       size: 24,
       node: [
@@ -661,22 +1126,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData10.node;
-    Plus = createLucideIcon(__iconData10);
+    __iconData26.node;
+    Plus = createLucideIcon(__iconData26);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData11,
+  __iconData: () => __iconData27,
   default: () => RefreshCw
 });
-var __iconData11, RefreshCw;
+var __iconData27, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData11 = {
+    __iconData27 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -686,170 +1151,17 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData11.node;
-    RefreshCw = createLucideIcon(__iconData11);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield.mjs
-var shield_exports = {};
-__export(shield_exports, {
-  __iconData: () => __iconData12,
-  default: () => Shield
-});
-var __iconData12, Shield;
-var init_shield = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield.mjs"() {
-    init_createLucideIcon();
-    __iconData12 = {
-      name: "shield",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
-            key: "oel41y"
-          }
-        ]
-      ]
-    };
-    __iconData12.node;
-    Shield = createLucideIcon(__iconData12);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-var shield_check_exports = {};
-__export(shield_check_exports, {
-  __iconData: () => __iconData13,
-  default: () => ShieldCheck
-});
-var __iconData13, ShieldCheck;
-var init_shield_check = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-check.mjs"() {
-    init_createLucideIcon();
-    __iconData13 = {
-      name: "shield-check",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
-            key: "oel41y"
-          }
-        ],
-        ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
-      ]
-    };
-    __iconData13.node;
-    ShieldCheck = createLucideIcon(__iconData13);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
-var shield_off_exports = {};
-__export(shield_off_exports, {
-  __iconData: () => __iconData14,
-  default: () => ShieldOff
-});
-var __iconData14, ShieldOff;
-var init_shield_off = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
-    init_createLucideIcon();
-    __iconData14 = {
-      name: "shield-off",
-      size: 24,
-      node: [
-        ["path", { d: "m2 2 20 20", key: "1ooewy" }],
-        [
-          "path",
-          {
-            d: "M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71",
-            key: "1jlk70"
-          }
-        ],
-        [
-          "path",
-          {
-            d: "M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264",
-            key: "18rp1v"
-          }
-        ]
-      ]
-    };
-    __iconData14.node;
-    ShieldOff = createLucideIcon(__iconData14);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-plus.mjs
-var shield_plus_exports = {};
-__export(shield_plus_exports, {
-  __iconData: () => __iconData15,
-  default: () => ShieldPlus
-});
-var __iconData15, ShieldPlus;
-var init_shield_plus = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/shield-plus.mjs"() {
-    init_createLucideIcon();
-    __iconData15 = {
-      name: "shield-plus",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
-            key: "oel41y"
-          }
-        ],
-        ["path", { d: "M9 12h6", key: "1c52cq" }],
-        ["path", { d: "M12 9v6", key: "199k2o" }]
-      ]
-    };
-    __iconData15.node;
-    ShieldPlus = createLucideIcon(__iconData15);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
-var sliders_horizontal_exports = {};
-__export(sliders_horizontal_exports, {
-  __iconData: () => __iconData16,
-  default: () => SlidersHorizontal
-});
-var __iconData16, SlidersHorizontal;
-var init_sliders_horizontal = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
-    init_createLucideIcon();
-    __iconData16 = {
-      name: "sliders-horizontal",
-      size: 24,
-      node: [
-        ["path", { d: "M10 5H3", key: "1qgfaw" }],
-        ["path", { d: "M12 19H3", key: "yhmn1j" }],
-        ["path", { d: "M14 3v4", key: "1sua03" }],
-        ["path", { d: "M16 17v4", key: "1q0r14" }],
-        ["path", { d: "M21 12h-9", key: "1o4lsq" }],
-        ["path", { d: "M21 19h-5", key: "1rlt1p" }],
-        ["path", { d: "M21 5h-7", key: "1oszz2" }],
-        ["path", { d: "M8 10v4", key: "tgpxqk" }],
-        ["path", { d: "M8 12H3", key: "a7s4jb" }]
-      ]
-    };
-    __iconData16.node;
-    SlidersHorizontal = createLucideIcon(__iconData16);
+    __iconData27.node;
+    RefreshCw = createLucideIcon(__iconData27);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData17, Trash;
+var __iconData28, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData28 = {
       name: "trash",
       size: 24,
       node: [
@@ -861,8 +1173,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData17.node;
-    Trash = createLucideIcon(__iconData17);
+    __iconData28.node;
+    Trash = createLucideIcon(__iconData28);
   }
 });
 
@@ -880,14 +1192,14 @@ var init_trash_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/x.mjs
 var x_exports = {};
 __export(x_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData29,
   default: () => X
 });
-var __iconData18, X;
+var __iconData29, X;
 var init_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData29 = {
       name: "x",
       size: 24,
       node: [
@@ -895,8 +1207,208 @@ var init_x = __esm({
         ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ]
     };
-    __iconData18.node;
-    X = createLucideIcon(__iconData18);
+    __iconData29.node;
+    X = createLucideIcon(__iconData29);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/search.mjs
+var search_exports = {};
+__export(search_exports, {
+  __iconData: () => __iconData30,
+  default: () => Search
+});
+var __iconData30, Search;
+var init_search = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/search.mjs"() {
+    init_createLucideIcon();
+    __iconData30 = {
+      name: "search",
+      size: 24,
+      node: [
+        ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
+        ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
+      ]
+    };
+    __iconData30.node;
+    Search = createLucideIcon(__iconData30);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
+var sliders_horizontal_exports = {};
+__export(sliders_horizontal_exports, {
+  __iconData: () => __iconData31,
+  default: () => SlidersHorizontal
+});
+var __iconData31, SlidersHorizontal;
+var init_sliders_horizontal = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
+    init_createLucideIcon();
+    __iconData31 = {
+      name: "sliders-horizontal",
+      size: 24,
+      node: [
+        ["path", { d: "M10 5H3", key: "1qgfaw" }],
+        ["path", { d: "M12 19H3", key: "yhmn1j" }],
+        ["path", { d: "M14 3v4", key: "1sua03" }],
+        ["path", { d: "M16 17v4", key: "1q0r14" }],
+        ["path", { d: "M21 12h-9", key: "1o4lsq" }],
+        ["path", { d: "M21 19h-5", key: "1rlt1p" }],
+        ["path", { d: "M21 5h-7", key: "1oszz2" }],
+        ["path", { d: "M8 10v4", key: "tgpxqk" }],
+        ["path", { d: "M8 12H3", key: "a7s4jb" }]
+      ]
+    };
+    __iconData31.node;
+    SlidersHorizontal = createLucideIcon(__iconData31);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/info.mjs
+var info_exports = {};
+__export(info_exports, {
+  __iconData: () => __iconData32,
+  default: () => Info
+});
+var __iconData32, Info;
+var init_info = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/info.mjs"() {
+    init_createLucideIcon();
+    __iconData32 = {
+      name: "info",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+        ["path", { d: "M12 16v-4", key: "1dtifu" }],
+        ["path", { d: "M12 8h.01", key: "e9boi3" }]
+      ]
+    };
+    __iconData32.node;
+    Info = createLucideIcon(__iconData32);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-check.mjs
+var circle_check_exports = {};
+__export(circle_check_exports, {
+  __iconData: () => __iconData33,
+  default: () => CircleCheck
+});
+var __iconData33, CircleCheck;
+var init_circle_check = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-check.mjs"() {
+    init_createLucideIcon();
+    __iconData33 = {
+      name: "circle-check",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+        ["path", { d: "m16 9-5.5 5.5L8 12", key: "xofnsj" }]
+      ],
+      aliases: ["check-circle-2"]
+    };
+    __iconData33.node;
+    CircleCheck = createLucideIcon(__iconData33);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
+var __iconData34, TriangleExclamationPoint;
+var init_triangle_exclamation_point = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
+    init_createLucideIcon();
+    __iconData34 = {
+      name: "triangle-exclamation-point",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+            key: "wmoenq"
+          }
+        ],
+        ["path", { d: "M12 9v4", key: "juzpu7" }],
+        ["path", { d: "M12 17h.01", key: "p32p05" }]
+      ],
+      aliases: ["alert-triangle", "triangle-alert"]
+    };
+    __iconData34.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData34);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
+var triangle_alert_exports = {};
+__export(triangle_alert_exports, {
+  default: () => TriangleExclamationPoint
+});
+var init_triangle_alert = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs"() {
+    init_triangle_exclamation_point();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs
+var __iconData35, CircleExclamationPoint;
+var init_circle_exclamation_point = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs"() {
+    init_createLucideIcon();
+    __iconData35 = {
+      name: "circle-exclamation-point",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+        ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
+        ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
+      ],
+      aliases: ["alert-circle", "circle-alert"]
+    };
+    __iconData35.node;
+    CircleExclamationPoint = createLucideIcon(__iconData35);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-alert.mjs
+var circle_alert_exports = {};
+__export(circle_alert_exports, {
+  default: () => CircleExclamationPoint
+});
+var init_circle_alert = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/circle-alert.mjs"() {
+    init_circle_exclamation_point();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
+var __iconData36, RotateCcwClock;
+var init_rotate_ccw_clock = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
+    init_createLucideIcon();
+    __iconData36 = {
+      name: "rotate-ccw-clock",
+      size: 24,
+      node: [
+        ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+        ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
+        ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
+      ],
+      aliases: ["history"]
+    };
+    __iconData36.node;
+    RotateCcwClock = createLucideIcon(__iconData36);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/history.mjs
+var history_exports = {};
+__export(history_exports, {
+  default: () => RotateCcwClock
+});
+var init_history = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/history.mjs"() {
+    init_rotate_ccw_clock();
   }
 });
 
@@ -905,27 +1417,60 @@ var require_icons2 = __commonJS({
   "packages/addons/vault/client/ui/icons.cjs"(exports2, module2) {
     "use strict";
     var icons = require_icons();
-    var set = icons.create("wbv", {
-      "database": (init_database(), __toCommonJS(database_exports)).default,
-      "eye": (init_eye(), __toCommonJS(eye_exports)).default,
-      "folder": (init_folder(), __toCommonJS(folder_exports)).default,
-      "key-round": (init_key_round(), __toCommonJS(key_round_exports)).default,
-      "layers": (init_layers(), __toCommonJS(layers_exports)).default,
-      "list": (init_list(), __toCommonJS(list_exports)).default,
-      "lock": (init_lock(), __toCommonJS(lock_exports)).default,
-      "lock-open": (init_lock_open(), __toCommonJS(lock_open_exports)).default,
-      "pencil": (init_pencil(), __toCommonJS(pencil_exports)).default,
-      "plus": (init_plus(), __toCommonJS(plus_exports)).default,
-      "refresh-cw": (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
-      "shield": (init_shield(), __toCommonJS(shield_exports)).default,
-      "shield-check": (init_shield_check(), __toCommonJS(shield_check_exports)).default,
-      "shield-off": (init_shield_off(), __toCommonJS(shield_off_exports)).default,
-      "shield-plus": (init_shield_plus(), __toCommonJS(shield_plus_exports)).default,
-      "sliders-horizontal": (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
-      "trash-2": (init_trash_2(), __toCommonJS(trash_2_exports)).default,
-      "x": (init_x(), __toCommonJS(x_exports)).default
-    });
-    module2.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label };
+    var SIZES = { inline: 14, card: 16, section: 20, empty: 28 };
+    function sizeOf(props) {
+      var size = props.size;
+      if (typeof size === "number") return size;
+      return SIZES[size] || SIZES.inline;
+    }
+    var set = icons.create(
+      "wbv",
+      {
+        // 状态与保险箱
+        "shield": (init_shield(), __toCommonJS(shield_exports)).default,
+        "shield-check": (init_shield_check(), __toCommonJS(shield_check_exports)).default,
+        "shield-off": (init_shield_off(), __toCommonJS(shield_off_exports)).default,
+        "shield-plus": (init_shield_plus(), __toCommonJS(shield_plus_exports)).default,
+        "shield-alert": (init_shield_alert(), __toCommonJS(shield_alert_exports)).default,
+        "lock": (init_lock(), __toCommonJS(lock_exports)).default,
+        "lock-open": (init_lock_open(), __toCommonJS(lock_open_exports)).default,
+        "lock-keyhole": (init_lock_keyhole(), __toCommonJS(lock_keyhole_exports)).default,
+        "key-round": (init_key_round(), __toCommonJS(key_round_exports)).default,
+        "key-square": (init_key_square(), __toCommonJS(key_square_exports)).default,
+        "book-key": (init_book_key(), __toCommonJS(book_key_exports)).default,
+        "hash": (init_hash(), __toCommonJS(hash_exports)).default,
+        // 凭据类型（kinds.cjs 的八类一图）
+        "user-round": (init_user_round(), __toCommonJS(user_round_exports)).default,
+        "smartphone": (init_smartphone(), __toCommonJS(smartphone_exports)).default,
+        "id-card": (init_id_card(), __toCommonJS(id_card_exports)).default,
+        "ticket": (init_ticket(), __toCommonJS(ticket_exports)).default,
+        "tag": (init_tag(), __toCommonJS(tag_exports)).default,
+        // 容器与集合
+        "database": (init_database(), __toCommonJS(database_exports)).default,
+        "folder": (init_folder(), __toCommonJS(folder_exports)).default,
+        "folder-tree": (init_folder_tree(), __toCommonJS(folder_tree_exports)).default,
+        "layers": (init_layers(), __toCommonJS(layers_exports)).default,
+        "list": (init_list(), __toCommonJS(list_exports)).default,
+        "link-2": (init_link_2(), __toCommonJS(link_2_exports)).default,
+        // 操作
+        "eye": (init_eye(), __toCommonJS(eye_exports)).default,
+        "pencil": (init_pencil(), __toCommonJS(pencil_exports)).default,
+        "plus": (init_plus(), __toCommonJS(plus_exports)).default,
+        "refresh-cw": (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
+        "trash-2": (init_trash_2(), __toCommonJS(trash_2_exports)).default,
+        "x": (init_x(), __toCommonJS(x_exports)).default,
+        "search": (init_search(), __toCommonJS(search_exports)).default,
+        "sliders-horizontal": (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
+        // 瞬时状态与提示条四态
+        "info": (init_info(), __toCommonJS(info_exports)).default,
+        "circle-check": (init_circle_check(), __toCommonJS(circle_check_exports)).default,
+        "triangle-alert": (init_triangle_alert(), __toCommonJS(triangle_alert_exports)).default,
+        "circle-alert": (init_circle_alert(), __toCommonJS(circle_alert_exports)).default,
+        "history": (init_history(), __toCommonJS(history_exports)).default
+      },
+      { fallback: "shield", sizeOf, classNameAppend: true }
+    );
+    module2.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label, SIZES };
   }
 });
 
@@ -1722,7 +2267,8 @@ var require_styles = __commonJS({
     "use strict";
     module2.exports = [
       /* ---------- 根容器与文字 ---------- */
-      ".wbv{display:flex;flex-direction:column;gap:14px;min-height:100%;padding:2px;font-size:13px;line-height:1.5;color:inherit}",
+      // 间距刻度：页面/卡片/行三级，视图只引用变量，避免每处各写 14px、10px、6px 这类魔法数。
+      ".wbv{display:flex;flex-direction:column;gap:var(--wbv-gap-page,14px);min-height:100%;padding:2px;font-size:13px;line-height:1.5;color:inherit;--wbv-gap-page:14px;--wbv-gap-card:10px;--wbv-gap-row:6px}",
       ".wbv h2,.wbv h3{margin:0}",
       ".wbv-muted{color:var(--wb-muted)}",
       ".wbv-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
@@ -1734,6 +2280,8 @@ var require_styles = __commonJS({
       ".wbv-head-main{display:flex;flex-direction:column;gap:3px;min-width:0}",
       ".wbv-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
       ".wbv-title{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:650;line-height:1.25}",
+      /* 页头计数：只在标题行里做小号说明，不再往回长一个和 tab 重复的大标题。 */
+      ".wbv-count{font-size:11.5px;font-weight:500;color:var(--wb-muted);font-variant-numeric:tabular-nums;white-space:nowrap}",
       ".wbv-sub{margin:0;font-size:12px;color:var(--wb-muted);max-width:76ch}",
       ".wbv-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
       /* ---------- 工具条 ---------- */
@@ -1786,6 +2334,8 @@ var require_styles = __commonJS({
       /* 类型多选（kinds.cjs）用；站点「凭据集组」弹窗已改用共享 filter-checklist，不再走这两条 */
       ".wbv-check-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0}",
       ".wbv-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;min-height:24px}",
+      ".wbv-check-text{display:inline-flex;align-items:center;gap:5px}",
+      ".wbv-check svg{color:var(--wb-muted)}",
       ".wbv-check:has(input:disabled){opacity:.6;cursor:not-allowed}",
       /* 凭据集弹窗：颜色预览（第三步「新建凭据」已移除，类型网格样式一并删掉） */
       ".wbv-choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
@@ -1800,18 +2350,23 @@ var require_styles = __commonJS({
       ".wbv-choice-title{font-size:12.5px;font-weight:600}",
       ".wbv-choice-desc{font-size:11.5px;color:var(--wb-muted);line-height:1.45}",
       /* ---------- 提示 ---------- */
-      ".wbv-notice{border:1px solid color-mix(in srgb,var(--wb-accent) 35%,var(--wb-border));border-radius:9px;padding:8px 11px;font-size:12px;line-height:1.5;background:color-mix(in srgb,var(--wb-accent) 7%,transparent);color:inherit}",
+      ".wbv-notice{display:flex;align-items:flex-start;gap:7px;border:1px solid color-mix(in srgb,var(--wb-accent) 35%,var(--wb-border));border-radius:9px;padding:8px 11px;font-size:12px;line-height:1.5;background:color-mix(in srgb,var(--wb-accent) 7%,transparent);color:inherit}",
+      ".wbv-notice>svg{flex:none;margin-top:1px}",
+      ".wbv-notice-text{min-width:0}",
       ".wbv-notice.error{border-color:color-mix(in srgb,var(--wb-danger) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-danger) 9%,transparent);color:var(--wb-danger)}",
       ".wbv-notice.ok{border-color:color-mix(in srgb,var(--wb-ok) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-ok) 9%,transparent);color:var(--wb-ok)}",
       ".wbv-notice.warn{border-color:color-mix(in srgb,var(--wb-warn) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-warn) 9%,transparent);color:var(--wb-warn)}",
       /* ---------- 卡片与指标 ---------- */
       ".wbv-card{border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);padding:14px;min-width:0}",
       ".wbv-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}",
-      ".wbv-card-title{font-size:13.5px;font-weight:650;margin:0}",
+      ".wbv-card-title{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;margin:0}",
       ".wbv-card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      /* 卡片内的次级分区标题（如「挂靠凭据集组」）：比卡片标题小一档，带语义图标。 */
+      ".wbv-section-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:14px 0 7px}",
+      ".wbv-section-title>svg{flex:none;color:var(--wb-accent)}",
       ".wbv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}",
       ".wbv-stat{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface);min-width:0}",
-      ".wbv-stat-label{font-size:11px;font-weight:600;color:var(--wb-muted)}",
+      ".wbv-stat-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--wb-muted)}",
       ".wbv-stat-value{font-size:22px;font-weight:650;line-height:1.15;font-variant-numeric:tabular-nums}",
       ".wbv-stat-hint{font-size:11px;color:var(--wb-muted);line-height:1.4}",
       /* ---------- 表格 ---------- */
@@ -1836,6 +2391,7 @@ var require_styles = __commonJS({
       ".wbv-empty{padding:26px 16px;text-align:center;color:var(--wb-muted);font-size:12.5px;border:1px dashed var(--wb-border);border-radius:12px}",
       ".wbv-empty-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 16px;text-align:center;border:1px dashed var(--wb-border);border-radius:12px;background:var(--wb-card)}",
       ".wbv-empty-icon{display:inline-flex;color:var(--wb-muted)}",
+      ".wbv-empty-icon svg{display:block}",
       ".wbv-empty-title{font-size:14px;font-weight:600}",
       ".wbv-empty-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}",
       /* ---------- 弹层 ---------- */
@@ -1845,7 +2401,7 @@ var require_styles = __commonJS({
       ".wbv-modal-box{display:flex;flex-direction:column;gap:12px;width:min(540px,100%);max-height:88vh;padding:16px;border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 18px 50px color-mix(in srgb,var(--wb-muted) 32%,transparent);outline:none}",
       ".wbv-modal-box:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
       ".wbv-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}",
-      ".wbv-modal-title{margin:0;font-size:15px;font-weight:650;line-height:1.3}",
+      ".wbv-modal-title{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;font-weight:650;line-height:1.3}",
       ".wbv-modal-sub{margin:0;font-size:12px;color:var(--wb-muted);line-height:1.5}",
       ".wbv-modal-body{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}",
       ".wbv-modal-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:2px}",
@@ -1857,7 +2413,10 @@ var require_styles = __commonJS({
       ".wbv-item:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 5%,var(--wb-card))}",
       ".wbv-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbv-item.on{border-color:var(--wb-accent);box-shadow:inset 3px 0 0 var(--wb-accent)}",
+      ".wbv-item:disabled{opacity:.55;cursor:not-allowed}",
       ".wbv-item-top{display:flex;align-items:center;gap:8px;min-width:0}",
+      ".wbv-item-icon{flex:none;color:var(--wb-muted)}",
+      ".wbv-item.on .wbv-item-icon{color:var(--wb-accent)}",
       ".wbv-item-title{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbv-item-sub{font-size:11px;color:var(--wb-muted);line-height:1.4}",
       ".wbv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:var(--wb-accent)}",
@@ -1865,6 +2424,8 @@ var require_styles = __commonJS({
       ".wbv-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-surface);font-size:11px;line-height:1.6;max-width:100%}",
       ".wbv-chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbv-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:11px;line-height:1.7;background:color-mix(in srgb,var(--wb-muted) 14%,transparent);color:inherit;white-space:nowrap}",
+      ".wbv-pill>svg{flex:none}",
+      ".wbv-pill-text{min-width:0}",
       ".wbv-pill.ok{background:color-mix(in srgb,var(--wb-ok) 16%,transparent);color:var(--wb-ok)}",
       ".wbv-pill.warn{background:color-mix(in srgb,var(--wb-warn) 18%,transparent);color:var(--wb-warn)}",
       ".wbv-pill.bad{background:color-mix(in srgb,var(--wb-danger) 16%,transparent);color:var(--wb-danger)}",
@@ -2304,23 +2865,58 @@ var require_common = __commonJS({
   }
 });
 
+// packages/addons/vault/client/ui/notice.cjs
+var require_notice = __commonJS({
+  "packages/addons/vault/client/ui/notice.cjs"(exports2, module2) {
+    "use strict";
+    var Icons = require_icons2();
+    var GLYPHS2 = Icons.ICONS;
+    var NOTICE_GLYPH = {
+      info: "info",
+      ok: "circle-check",
+      warn: "triangle-alert",
+      error: "circle-alert"
+    };
+    function Notice(props) {
+      var h = props.h;
+      var text = props.text || props.children;
+      if (!text) return null;
+      var kind = NOTICE_GLYPH[props.kind] ? props.kind : "info";
+      var Glyph = GLYPHS2[NOTICE_GLYPH[kind]];
+      return h(
+        "div",
+        { className: "wbv-notice " + kind, role: kind === "error" ? "alert" : "status" },
+        h(Glyph, { size: Icons.SIZES.inline, "aria-hidden": true, focusable: false }),
+        h("span", { className: "wbv-notice-text" }, text)
+      );
+    }
+    module2.exports = { Notice, NOTICE_GLYPH };
+  }
+});
+
 // packages/addons/vault/client/ui/page.cjs
 var require_page = __commonJS({
   "packages/addons/vault/client/ui/page.cjs"(exports2, module2) {
     "use strict";
+    var Icons = require_icons2();
     function PageHead(props) {
       var h = props.h;
-      return h(
+      var hasTitleRow = !!(props.title || props.count || props.pill);
+      var main = hasTitleRow || props.sub ? h(
         "div",
-        { className: "wbv-head" },
-        h(
+        { className: "wbv-head-main" },
+        hasTitleRow ? h(
           "div",
-          { className: "wbv-head-main" },
-          h("div", { className: "wbv-title-row" }, h("h2", { className: "wbv-title" }, props.title), props.pill || null),
-          props.sub ? h("p", { className: "wbv-sub" }, props.sub) : null
-        ),
-        props.actions ? h("div", { className: "wbv-head-actions" }, props.actions) : null
-      );
+          { className: "wbv-title-row" },
+          props.title ? h("h2", { className: "wbv-title" }, props.title) : null,
+          props.count ? h("span", { className: "wbv-count" }, props.count) : null,
+          props.pill || null
+        ) : null,
+        props.sub ? h("p", { className: "wbv-sub" }, props.sub) : null
+      ) : null;
+      var actions = props.actions ? h("div", { className: "wbv-head-actions" }, props.actions) : null;
+      if (!main && !actions) return null;
+      return h("div", { className: "wbv-head" }, main, actions);
     }
     function Toolbar(props) {
       var h = props.h;
@@ -2328,13 +2924,18 @@ var require_page = __commonJS({
     }
     function Card(props) {
       var h = props.h;
+      var Icon2 = props.icon;
       return h(
         "section",
         { className: "wbv-card" + (props.className ? " " + props.className : "") },
         props.title || props.actions ? h(
           "div",
           { className: "wbv-card-head" },
-          props.title ? h("h3", { className: "wbv-card-title" }, props.title) : h("span", null),
+          props.title ? h(
+            "h3",
+            { className: "wbv-card-title" },
+            Icon2 ? [h(Icon2, { size: Icons.SIZES.card, "aria-hidden": true, focusable: false }), props.title] : props.title
+          ) : h("span", null),
           props.actions ? h("div", { className: "wbv-card-actions" }, props.actions) : null
         ) : null,
         props.children
@@ -2342,10 +2943,15 @@ var require_page = __commonJS({
     }
     function Stat(props) {
       var h = props.h;
+      var Icon2 = props.icon;
       return h(
         "div",
         { className: "wbv-stat" },
-        h("div", { className: "wbv-stat-label" }, props.label),
+        h(
+          "div",
+          { className: "wbv-stat-label" },
+          Icon2 ? [h(Icon2, { size: Icons.SIZES.inline, "aria-hidden": true, focusable: false }), props.label] : props.label
+        ),
         h("div", { className: "wbv-stat-value" }, props.value),
         props.hint ? h("div", { className: "wbv-stat-hint" }, props.hint) : null
       );
@@ -2356,7 +2962,7 @@ var require_page = __commonJS({
       return h(
         "div",
         { className: "wbv-empty-card" },
-        Icon2 ? h("span", { className: "wbv-empty-icon" }, h(Icon2, { size: 22, strokeWidth: 1.6, "aria-hidden": true, focusable: false })) : null,
+        Icon2 ? h("span", { className: "wbv-empty-icon" }, h(Icon2, { size: Icons.SIZES.empty, strokeWidth: 1.6, "aria-hidden": true, focusable: false })) : null,
         props.title ? h("div", { className: "wbv-empty-title" }, props.title) : null,
         props.hint ? h("div", { className: "wbv-muted" }, props.hint) : null,
         props.children ? h("div", { className: "wbv-empty-actions" }, props.children) : null
@@ -2433,7 +3039,8 @@ var require_dialog = __commonJS({
     "use strict";
     var createOverlay = require_overlay();
     var stagedFactory = require_staged_dialog();
-    var GLYPHS2 = require_icons2().ICONS;
+    var Icons = require_icons2();
+    var GLYPHS2 = Icons.ICONS;
     var Dialog = createOverlay({
       tag: "div",
       maskClass: "wbv-modal",
@@ -2448,7 +3055,15 @@ var require_dialog = __commonJS({
         return h(
           "div",
           { className: "wbv-modal-head" },
-          props.title ? h("h3", { className: "wbv-modal-title", id: props.titleId }, props.title) : h("span", null),
+          props.title ? h(
+            "h3",
+            { className: "wbv-modal-title", id: props.titleId },
+            // 标题文字保持为唯一子节点（有图标时放进数组），读屏与文本断言都能拿到标题原文。
+            props.icon && GLYPHS2[props.icon] ? [
+              h(GLYPHS2[props.icon], { size: Icons.SIZES.card, "aria-hidden": true, focusable: false }),
+              h("span", { className: "wbv-modal-title-text" }, props.title)
+            ] : props.title
+          ) : h("span", null),
           props.onClose ? h(
             "button",
             {
@@ -2473,6 +3088,7 @@ var require_dialog = __commonJS({
           React: props.React,
           title: props.title || "\u8BF7\u786E\u8BA4",
           titleId: props.titleId || "wbv-confirm-title",
+          icon: props.icon || (props.primary ? "" : "triangle-alert"),
           onClose: props.busy ? null : props.onCancel,
           closeOnEscape: !props.busy,
           closeOnMask: !props.busy,
@@ -2512,7 +3128,15 @@ var require_dialog = __commonJS({
         return h(
           "div",
           { className: "wbv-modal-head" },
-          props.title ? h("h3", { className: "wbv-modal-title", id: props.titleId }, props.title) : h("span", null),
+          props.title ? h(
+            "h3",
+            { className: "wbv-modal-title", id: props.titleId },
+            // 标题文字保持为唯一子节点（有图标时放进数组），读屏与文本断言都能拿到标题原文。
+            props.icon && GLYPHS2[props.icon] ? [
+              h(GLYPHS2[props.icon], { size: Icons.SIZES.card, "aria-hidden": true, focusable: false }),
+              h("span", { className: "wbv-modal-title-text" }, props.title)
+            ] : props.title
+          ) : h("span", null),
           props.onClose ? h(
             "button",
             {
@@ -2706,6 +3330,7 @@ var require_slot_bind_site_groups = __commonJS({
   "packages/addons/vault/client/views/slot-bind-site-groups.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
+    var N = require_notice();
     var Page = require_page();
     var Dialog = require_dialog().Dialog;
     var FilterChecklist = require_filter_checklist();
@@ -2855,7 +3480,7 @@ var require_slot_bind_site_groups = __commonJS({
                 { className: "wbv-modal-sub" },
                 en ? "Checked means linked; unchecking removes the link. Only vault_binding changes, credentials stay untouched." : "\u52FE\u9009\u5373\u5173\u8054\u5230\u8BE5\u51ED\u636E\u96C6\u7EC4\uFF0C\u53D6\u6D88\u52FE\u9009\u5373\u89E3\u9664\uFF1B\u53EA\u6539\u5173\u8054\uFF0C\u4E0D\u52A8\u51ED\u636E\u4E0E\u51ED\u636E\u96C6\u3002"
               ),
-              h(C.Notice, { h, kind: "error", text: state.error }),
+              h(N.Notice, { h, kind: "error", text: state.error }),
               body
             ),
             h(
@@ -2880,14 +3505,14 @@ var require_slot_bind_site_groups = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var eye_off_exports = {};
 __export(eye_off_exports, {
-  __iconData: () => __iconData19,
+  __iconData: () => __iconData37,
   default: () => EyeOff
 });
-var __iconData19, EyeOff;
+var __iconData37, EyeOff;
 var init_eye_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@19.2.0/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData37 = {
       name: "eye-off",
       size: 24,
       node: [
@@ -2909,8 +3534,8 @@ var init_eye_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData19.node;
-    EyeOff = createLucideIcon(__iconData19);
+    __iconData37.node;
+    EyeOff = createLucideIcon(__iconData37);
   }
 });
 
@@ -2982,6 +3607,7 @@ var require_reset_guide = __commonJS({
   "packages/addons/vault/client/ui/reset-guide.cjs"(exports2, module2) {
     "use strict";
     var Dialog = require_dialog().Dialog;
+    var N = require_notice();
     var SecretField = require_secret_field();
     var SW = require_switch();
     var PHRASE = "\u91CD\u7F6E\u4FDD\u9669\u7BB1";
@@ -3047,12 +3673,13 @@ var require_reset_guide = __commonJS({
           React,
           title: "\u91CD\u5EFA\u4FDD\u9669\u7BB1",
           titleId: "wbv-reset-title",
+          icon: "shield-alert",
           busy: busyS[0],
           onClose: close
         },
-        h(C.Notice, {
+        h(N.Notice, {
           h,
-          kind: "error",
+          kind: "warn",
           text: "\u8FD9\u4F1A\u66F4\u6362\u4E3B\u53E3\u4EE4\u5E76\u91CD\u5EFA\u672C\u673A\u4FDD\u9669\u7BB1\uFF1A\u6CA1\u6709\u5BFC\u51FA\u3001\u6CA1\u6709\u6062\u590D\u7801\uFF1B\u662F\u5426\u540C\u65F6\u6E05\u7A7A\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u7531\u4F60\u4E0B\u9762\u7684\u52FE\u9009\u51B3\u5B9A\u3002"
         }),
         h(
@@ -3128,7 +3755,7 @@ var require_reset_guide = __commonJS({
             })
           )
         ),
-        h(C.Notice, { h, kind: "error", text: msgS[0] }),
+        h(N.Notice, { h, kind: "error", text: msgS[0] }),
         h(
           "div",
           { className: "wbv-modal-foot" },
@@ -3154,6 +3781,7 @@ var require_status = __commonJS({
     "use strict";
     var GLYPHS2 = require_icons2().ICONS;
     var C = require_common();
+    var N = require_notice();
     var P = require_page();
     var iconLabel = require_icon_label();
     var SecretField = require_secret_field();
@@ -3233,7 +3861,7 @@ var require_status = __commonJS({
         return h(
           "div",
           { className: "wbv" },
-          pageHead("\u51ED\u636E\u4FDD\u9669\u7BB1", "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026"),
+          pageHead(null, "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026"),
           h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" })
         );
       }
@@ -3241,20 +3869,23 @@ var require_status = __commonJS({
         return h(
           "div",
           { className: "wbv" },
-          pageHead("\u51ED\u636E\u4FDD\u9669\u7BB1", "\u8BFB\u53D6\u72B6\u6001\u5931\u8D25\uFF0C\u53EF\u4EE5\u91CD\u8BD5\uFF1B\u53E3\u4EE4\u4E0E\u51ED\u636E\u4E0D\u4F1A\u56E0\u6B64\u4E22\u5931\u3002"),
-          h(C.Notice, { h, kind: "error", text: error }),
-          h("div", { className: "wbv-row" }, h(C.Btn, { h, onClick: refresh }, iconLabel(h, GLYPHS2["refresh-cw"], "\u91CD\u8BD5")))
+          pageHead(null, "\u8BFB\u53D6\u72B6\u6001\u5931\u8D25\uFF0C\u53EF\u4EE5\u91CD\u8BD5\uFF1B\u53E3\u4EE4\u4E0E\u51ED\u636E\u4E0D\u4F1A\u56E0\u6B64\u4E22\u5931\u3002", [
+            h(C.Btn, { h, key: "retry", onClick: refresh }, iconLabel(h, GLYPHS2["refresh-cw"], "\u91CD\u8BD5", { short: true }))
+          ]),
+          h(N.Notice, { h, kind: "error", text: error })
         );
       }
       if (!status || !status.initialized) {
         return h(
           "div",
           { className: "wbv" },
-          pageHead("\u521D\u59CB\u5316\u51ED\u636E\u4FDD\u9669\u7BB1", "\u53E3\u4EE4\u53EA\u7528\u4E8E\u6D3E\u751F\u5BC6\u94A5\uFF0C\u4E0D\u4F1A\u843D\u5E93\uFF1B\u5FD8\u8BB0\u53E3\u4EE4\u65E0\u6CD5\u6062\u590D\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u3002"),
-          h(C.Notice, { h, kind: "info", text: "\u4E3B\u53E3\u4EE4\u662F\u4FDD\u9669\u7BB1\u552F\u4E00\u7684\u94A5\u5319\uFF1A\u4E0D\u843D\u5E93\u3001\u4E0D\u4E0A\u4E91\uFF0C\u5FD8\u8BB0\u540E\u65E0\u6CD5\u6062\u590D\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\uFF1B\u521B\u5EFA\u540E\u8BF7\u5728\u6240\u6709\u8BBE\u5907\u4E0A\u4F7F\u7528\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4\u3002" }),
+          pageHead(null, "\u53E3\u4EE4\u53EA\u7528\u4E8E\u6D3E\u751F\u5BC6\u94A5\uFF0C\u4E0D\u4F1A\u843D\u5E93\uFF1B\u5FD8\u8BB0\u53E3\u4EE4\u65E0\u6CD5\u6062\u590D\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u3002", [
+            h(C.Pill, { h, kind: "warn", key: "state" }, "\u5C1A\u672A\u521D\u59CB\u5316")
+          ]),
+          h(N.Notice, { h, kind: "info", text: "\u4E3B\u53E3\u4EE4\u662F\u4FDD\u9669\u7BB1\u552F\u4E00\u7684\u94A5\u5319\uFF1A\u4E0D\u843D\u5E93\u3001\u4E0D\u4E0A\u4E91\uFF0C\u5FD8\u8BB0\u540E\u65E0\u6CD5\u6062\u590D\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\uFF1B\u521B\u5EFA\u540E\u8BF7\u5728\u6240\u6709\u8BBE\u5907\u4E0A\u4F7F\u7528\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4\u3002" }),
           h(
             P.Card,
-            { h, title: "\u521B\u5EFA\u4FDD\u9669\u7BB1" },
+            { h, title: "\u521B\u5EFA\u4FDD\u9669\u7BB1", icon: ShieldPlus2 },
             h(
               "div",
               { className: "wbv-form-grid", ref: setupBoxS },
@@ -3302,7 +3933,7 @@ var require_status = __commonJS({
                 })
               )
             ),
-            h(C.Notice, { h, kind: "error", text: msg[0] }),
+            h(N.Notice, { h, kind: "error", text: msg[0] }),
             h(
               "div",
               { className: "wbv-form-actions" },
@@ -3310,7 +3941,7 @@ var require_status = __commonJS({
               h(
                 C.Btn,
                 { h, kind: "primary", disabled: busy[0], onClick: setupNow },
-                iconLabel(h, ShieldPlus2, busy[0] ? "\u521D\u59CB\u5316\u4E2D\u2026" : "\u521B\u5EFA\u4FDD\u9669\u7BB1")
+                iconLabel(h, ShieldPlus2, busy[0] ? "\u521D\u59CB\u5316\u4E2D\u2026" : "\u521B\u5EFA\u4FDD\u9669\u7BB1", { short: true })
               )
             )
           )
@@ -3320,10 +3951,12 @@ var require_status = __commonJS({
         return h(
           "div",
           { className: "wbv" },
-          pageHead("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A", "\u8F93\u5165\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002"),
+          pageHead(null, "\u8F93\u5165\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002", [
+            h(C.Pill, { h, kind: "bad", key: "state" }, "\u5DF2\u9501\u5B9A")
+          ]),
           h(
             P.Card,
-            { h, title: "\u89E3\u9501" },
+            { h, title: "\u89E3\u9501", icon: Unlock },
             h(
               "div",
               { className: "wbv-form-grid" },
@@ -3356,41 +3989,41 @@ var require_status = __commonJS({
               h(
                 C.Btn,
                 { h, kind: "primary", disabled: busy[0], onClick: unlockNow },
-                iconLabel(h, Unlock, busy[0] ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501")
+                iconLabel(h, Unlock, busy[0] ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501", { short: true })
               )
             )
           ),
-          h(C.Notice, { h, kind: "error", text: msg[0] }),
+          h(N.Notice, { h, kind: "error", text: msg[0] }),
           h(ResetGuide, { h, C, api, React, onDone: refresh })
         );
       }
       return h(
         "div",
         { className: "wbv" },
-        pageHead("\u51ED\u636E\u4FDD\u9669\u7BB1", "\u660E\u6587\u53EA\u5728\u672C\u673A\u89E3\u9501\u540E\u53EF\u89C1\uFF1B\u4E0B\u65B9\u662F\u6982\u51B5\u4E0E\u5FEB\u6377\u64CD\u4F5C\u3002", [
+        pageHead(null, "\u660E\u6587\u53EA\u5728\u672C\u673A\u89E3\u9501\u540E\u53EF\u89C1\uFF1B\u4E0B\u65B9\u662F\u6982\u51B5\u4E0E\u5FEB\u6377\u64CD\u4F5C\u3002", [
           h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, Unlock, "\u5DF2\u89E3\u9501")),
           h(C.Btn, { h, key: "lock", onClick: function() {
             run(function() {
               return C.call(api, "vault.lock");
             });
-          } }, iconLabel(h, Lock2, "\u7ACB\u5373\u9501\u5B9A"))
+          } }, iconLabel(h, Lock2, "\u7ACB\u5373\u9501\u5B9A", { short: true }))
         ]),
         h(
           "div",
           { className: "wbv-stats" },
-          h(P.Stat, { h, label: "\u51ED\u636E\u6570\u91CF", value: status.secretCount || 0 }),
-          h(P.Stat, { h, label: "\u51ED\u636E\u96C6\u7EC4\u6570\u91CF", value: status.groupCount || 0 }),
-          h(P.Stat, { h, label: "\u4E3B\u53E3\u4EE4\u6307\u7EB9", value: status.passphraseHint || "\u2014", hint: "\u5404\u8BBE\u5907\u663E\u793A\u4E00\u81F4\u5373\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4" }),
-          h(P.Stat, { h, label: "\u4E0A\u6B21\u89E3\u9501", value: C.fmtTime(status.lastUnlockAt, lang) })
+          h(P.Stat, { h, icon: GLYPHS2["key-round"], label: "\u51ED\u636E\u6570\u91CF", value: status.secretCount || 0 }),
+          h(P.Stat, { h, icon: GLYPHS2["folder"], label: "\u51ED\u636E\u96C6\u7EC4\u6570\u91CF", value: status.groupCount || 0 }),
+          h(P.Stat, { h, icon: GLYPHS2["hash"], label: "\u4E3B\u53E3\u4EE4\u6307\u7EB9", value: status.passphraseHint || "\u2014", hint: "\u5404\u8BBE\u5907\u663E\u793A\u4E00\u81F4\u5373\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4" }),
+          h(P.Stat, { h, icon: GLYPHS2["history"], label: "\u4E0A\u6B21\u89E3\u9501", value: C.fmtTime(status.lastUnlockAt, lang) })
         ),
-        h(C.Notice, { h, kind: "info", text: "\u4E3B\u53E3\u4EE4\u6307\u7EB9 " + (status.passphraseHint || "\u2014") + "\uFF1A\u7531\u4E3B\u53E3\u4EE4\u6D3E\u751F\uFF0C\u7528\u6765\u6838\u5BF9\u5404\u8BBE\u5907\u662F\u5426\u540C\u4E00\u4E2A\u53E3\u4EE4\uFF1Bagent \u53EA\u80FD\u770B\u5230\u540D\u79F0\u548C\u5907\u6CE8\uFF0C\u67E5\u770B\u660E\u6587\u5FC5\u987B\u7531\u4F60\u5728\u754C\u9762\u4E0A\u64CD\u4F5C\u3002" }),
+        h(N.Notice, { h, kind: "info", text: "\u4E3B\u53E3\u4EE4\u6307\u7EB9 " + (status.passphraseHint || "\u2014") + "\uFF1A\u7531\u4E3B\u53E3\u4EE4\u6D3E\u751F\uFF0C\u7528\u6765\u6838\u5BF9\u5404\u8BBE\u5907\u662F\u5426\u540C\u4E00\u4E2A\u53E3\u4EE4\uFF1Bagent \u53EA\u80FD\u770B\u5230\u540D\u79F0\u548C\u5907\u6CE8\uFF0C\u67E5\u770B\u660E\u6587\u5FC5\u987B\u7531\u4F60\u5728\u754C\u9762\u4E0A\u64CD\u4F5C\u3002" }),
         // 只有「保留了旧凭据、而且当前钥匙确实解不开」时才提示；能解开就照常显示，不要多嘴。
-        status.legacy && status.legacy.unreadable === true ? h(C.Notice, {
+        status.legacy && status.legacy.unreadable === true ? h(N.Notice, {
           h,
           kind: "warn",
           text: "\u7559\u6709 " + (status.secretCount || 0) + " \u6761\u91CD\u5EFA\u524D\u7684\u51ED\u636E\uFF08\u65E7\u53E3\u4EE4\u6307\u7EB9 " + (status.legacy.passphraseHint || "\u2014") + "\uFF09\uFF0C\u5F53\u524D\u4E3B\u53E3\u4EE4\u89E3\u4E0D\u5F00\u5B83\u4EEC\uFF1B\u5B83\u4EEC\u7684\u660E\u6587\u8981\u7B49\u7528\u5F53\u65F6\u7684\u4E3B\u53E3\u4EE4\u91CD\u5EFA\u65F6\u624D\u8BFB\u5F97\u51FA\u6765\u3002"
         }) : null,
-        h(C.Notice, { h, kind: "error", text: msg[0] })
+        h(N.Notice, { h, kind: "error", text: msg[0] })
       );
     };
   }
@@ -3402,6 +4035,7 @@ var require_ask_passphrase = __commonJS({
     "use strict";
     var SecretField = require_secret_field();
     var Dialog = require_dialog().Dialog;
+    var N = require_notice();
     module2.exports = function AskPassphraseModal(props) {
       var h = props.h;
       var C = props.C;
@@ -3412,6 +4046,7 @@ var require_ask_passphrase = __commonJS({
           React: props.React,
           title: props.title || "\u8F93\u5165\u4E3B\u53E3\u4EE4",
           titleId: "wbv-ask-passphrase-title",
+          icon: "lock-keyhole",
           onClose: props.busy ? null : props.onCancel,
           closeOnEscape: !props.busy,
           closeOnMask: !props.busy,
@@ -3441,7 +4076,7 @@ var require_ask_passphrase = __commonJS({
               }
             })
           ),
-          props.error ? h(C.Notice, { h, kind: "error", text: props.error }) : null
+          props.error ? h(N.Notice, { h, kind: "error", text: props.error }) : null
         ),
         h(
           "div",
@@ -3600,6 +4235,7 @@ var require_reveal = __commonJS({
 var require_kinds = __commonJS({
   "packages/addons/vault/client/ui/kinds.cjs"(exports2, module2) {
     "use strict";
+    var Icons = require_icons2();
     var KIND_LABEL = {
       password: "\u5BC6\u7801",
       account: "\u8D26\u53F7",
@@ -3609,6 +4245,16 @@ var require_kinds = __commonJS({
       app_password: "\u6388\u6743\u7801",
       api_key: "API Key",
       other: "\u5176\u5B83"
+    };
+    var KIND_ICON = {
+      password: "key-round",
+      account: "user-round",
+      phone: "smartphone",
+      id_card: "id-card",
+      token: "ticket",
+      app_password: "book-key",
+      api_key: "key-square",
+      other: "tag"
     };
     var CREATABLE_KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "api_key", "other"];
     function kindsOf(row) {
@@ -3633,7 +4279,12 @@ var require_kinds = __commonJS({
     }
     function kindPills(hh, kinds) {
       return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function(entry) {
-        return hh("span", { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label }, entry.label);
+        return hh(
+          "span",
+          { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label },
+          hh(Icons.Icon, { name: KIND_ICON[entry.id] || KIND_ICON.other, size: "inline", "aria-hidden": true }),
+          hh("span", { className: "wbv-pill-text" }, entry.label)
+        );
       }));
     }
     function matchesKinds(row, picked) {
@@ -3665,12 +4316,18 @@ var require_kinds = __commonJS({
               onToggle(kind);
             }
           }),
-          hh("span", null, KIND_LABEL[kind] || kind)
+          hh(
+            "span",
+            { className: "wbv-check-text" },
+            hh(Icons.Icon, { name: KIND_ICON[kind] || KIND_ICON.other, size: "inline", "aria-hidden": true }),
+            hh("span", null, KIND_LABEL[kind] || kind)
+          )
         );
       }));
     }
     module2.exports = {
       KIND_LABEL,
+      KIND_ICON,
       CREATABLE_KINDS,
       kindsOf,
       kindEntries,
@@ -3951,6 +4608,7 @@ var require_secrets = __commonJS({
     "use strict";
     var GLYPHS2 = require_icons2().ICONS;
     var C = require_common();
+    var N = require_notice();
     var P = require_page();
     var AskPassphrase = require_ask_passphrase();
     var ConfirmDialog = require_dialog().ConfirmDialog;
@@ -4290,13 +4948,13 @@ var require_secrets = __commonJS({
         reveal.view,
         h(P.PageHead, {
           h,
-          title: "\u51ED\u636E\u5E93",
+          count: listS[0].loading ? "" : visibleRows.length + " \u6761\u51ED\u636E",
           actions: [
-            h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0")),
+            h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0", { short: true })),
             locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
               askUnlock("");
-            } }, iconLabel(h, Unlock, "\u89E3\u9501")) : null,
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E"))
+            } }, iconLabel(h, Unlock, "\u89E3\u9501", { short: true })) : null,
+            h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E", { short: true }))
           ]
         }),
         h(
@@ -4340,31 +4998,31 @@ var require_secrets = __commonJS({
               kindsS[1](next);
             }
           }),
-          h("span", { className: "wbv-toolbar-tail" }),
-          h("span", { className: "wbv-muted" }, listS[0].loading ? "\u8BFB\u53D6\u4E2D\u2026" : visibleRows.length + " \u6761")
+          h("span", { className: "wbv-toolbar-tail" })
         ),
-        locked ? h(C.Notice, { h, kind: "error", text: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF1A\u65B0\u589E\u3001\u7F16\u8F91\u548C\u67E5\u770B\u660E\u6587\u90FD\u9700\u8981\u5148\u7528\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u89E3\u9501\u300D\uFF0C\u6216\u76F4\u63A5\u4FDD\u5B58\u65F6\u6309\u63D0\u793A\u89E3\u9501\u3002" }) : null,
-        h(C.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
+        locked ? h(N.Notice, { h, kind: "error", text: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF1A\u65B0\u589E\u3001\u7F16\u8F91\u548C\u67E5\u770B\u660E\u6587\u90FD\u9700\u8981\u5148\u7528\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u89E3\u9501\u300D\uFF0C\u6216\u76F4\u63A5\u4FDD\u5B58\u65F6\u6309\u63D0\u793A\u89E3\u9501\u3002" }) : null,
+        h(N.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
         listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : !pickedKinds.length ? h(P.EmptyState, {
           h,
-          icon: KeyIcon,
+          icon: GLYPHS2["tag"],
           title: "\u672A\u9009\u62E9\u7C7B\u578B",
           hint: "\u7C7B\u578B\u7B5B\u9009\u91CC\u81F3\u5C11\u8981\u52FE\u9009\u4E00\u79CD\u7C7B\u578B\uFF1B\u70B9\u300C\u5168\u9009\u300D\u53EF\u4EE5\u6062\u590D\u663E\u793A\u5168\u90E8\u51ED\u636E\u3002"
         }) : visibleRows.length === 0 ? h(
           P.EmptyState,
           {
             h,
-            icon: KeyIcon,
+            icon: filtered ? GLYPHS2["search"] : KeyIcon,
             title: filtered ? "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E" : "\u8FD8\u6CA1\u6709\u51ED\u636E",
             hint: filtered ? "\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u8BD5\u8BD5\u3002" : "\u65B0\u589E\u4E00\u6761\u540E\uFF0C\u628A\u5B83\u52A0\u5165\u51ED\u636E\u96C6\uFF1B\u7AD9\u70B9\u8D26\u53F7\u4F1A\u81EA\u52A8\u7528\u8D26\u53F7 id \u4F5C\u4E3A\u51ED\u636E\u96C6\u540D\uFF0C\u5E76\u628A\u767B\u5F55\u540D\u5199\u8FDB\u8D26\u53F7\u3002"
           },
-          filtered ? null : h(C.Btn, { h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E"))
+          filtered ? null : h(C.Btn, { h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E", { short: true }))
         ) : h(P.DataTable, { h, label: "\u51ED\u636E\u5217\u8868", columns, rows: visibleRows, renderRow }),
         editingS[0] ? h(FormDialog, {
           h,
           React,
           title: formS[0].id ? "\u7F16\u8F91\u51ED\u636E" : "\u65B0\u589E\u51ED\u636E",
           titleId: "wbv-secret-form-title",
+          icon: formS[0].id ? "pencil" : "plus",
           bodyClassName: "wbv-modal-body",
           steps: [
             {
@@ -4529,6 +5187,7 @@ var require_sets = __commonJS({
   "packages/addons/vault/client/views/sets.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
+    var N = require_notice();
     var P = require_page();
     var K = require_kinds();
     var Lock2 = require_lock();
@@ -4536,12 +5195,15 @@ var require_sets = __commonJS({
     var ConfirmDialog = require_dialog().ConfirmDialog;
     var FormDialog = require_dialog().FormDialog;
     var GLYPHS2 = require_icons2().ICONS;
+    var Icon2 = require_icons2().Icon;
     var FilterChecklist = require_filter_checklist();
     var Reveal = require_reveal();
     var iconLabel = require_icon_label();
     var ListPager = require_list_pager();
     var Layers2 = GLYPHS2["layers"];
     var Eye2 = GLYPHS2["eye"];
+    var Refresh = GLYPHS2["refresh-cw"];
+    var Plus2 = GLYPHS2["plus"];
     var SET_PAGE_SIZE = 10;
     module2.exports = function SetsView(props) {
       var h = props.h;
@@ -4734,10 +5396,20 @@ var require_sets = __commonJS({
         reveal.view,
         h(P.PageHead, {
           h,
-          title: "\u51ED\u636E\u96C6",
+          count: listS[0].loading ? "" : items.length + " \u4E2A\u51ED\u636E\u96C6",
           actions: [
-            h(C.Btn, { h, key: "refresh", onClick: load }, "\u5237\u65B0"),
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6")
+            h(
+              C.Btn,
+              { h, key: "refresh", onClick: load },
+              h(Icon2, { name: "refresh-cw", size: "inline", "aria-hidden": true }),
+              "\u5237\u65B0"
+            ),
+            h(
+              C.Btn,
+              { h, key: "create", kind: "primary", onClick: startCreate },
+              h(Icon2, { name: "plus", size: "inline", "aria-hidden": true }),
+              "\u65B0\u5EFA\u51ED\u636E\u96C6"
+            )
           ]
         }),
         h(
@@ -4754,10 +5426,9 @@ var require_sets = __commonJS({
               pageS[1](1);
             }
           }),
-          h("span", { className: "wbv-toolbar-tail" }),
-          h("span", { className: "wbv-muted" }, listS[0].loading ? "\u8BFB\u53D6\u4E2D\u2026" : items.length + " \u4E2A\u51ED\u636E\u96C6")
+          h("span", { className: "wbv-toolbar-tail" })
         ),
-        h(C.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
+        h(N.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
         h(
           "div",
           { className: "wbv-split" },
@@ -4766,10 +5437,15 @@ var require_sets = __commonJS({
             { className: "wbv-list" },
             listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u2026" }) : items.length === 0 ? h(P.EmptyState, {
               h,
-              icon: Layers2,
+              icon: qS[0] ? GLYPHS2["search"] : Layers2,
               title: qS[0] ? "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6" : "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6",
               hint: qS[0] ? "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\u3002" : "\u65B0\u5EFA\u4E00\u4E2A\u540E\uFF0C\u53EF\u4EE5\u628A\u51ED\u636E\u548C\u51ED\u636E\u96C6\u7EC4\u90FD\u6302\u8FDB\u6765\u3002"
-            }, h(C.Btn, { h, kind: "primary", onClick: startCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6")) : pagedItems.map(function(set) {
+            }, h(
+              C.Btn,
+              { h, kind: "primary", onClick: startCreate },
+              h(Icon2, { name: "plus", size: "inline", "aria-hidden": true }),
+              "\u65B0\u5EFA\u51ED\u636E\u96C6"
+            )) : pagedItems.map(function(set) {
               var on = active && active.id === set.id;
               return h(
                 "button",
@@ -4784,6 +5460,7 @@ var require_sets = __commonJS({
                 h(
                   "div",
                   { className: "wbv-item-top" },
+                  h(Icon2, { name: "layers", size: "inline", className: "wbv-item-icon", "aria-hidden": true }),
                   h("span", { className: "wbv-item-title" }, set.name),
                   h("span", { className: "wbv-grow" }),
                   h("span", { className: "wbv-pill" }, (set.secretCount || 0) + " \u6761")
@@ -4808,32 +5485,44 @@ var require_sets = __commonJS({
           ),
           h(
             P.Card,
-            { h },
+            {
+              h,
+              title: active ? active.name : null,
+              icon: active ? Layers2 : null,
+              actions: active ? [
+                h(
+                  C.Btn,
+                  { h, key: "edit", onClick: function() {
+                    startEdit(active);
+                  } },
+                  h(Icon2, { name: "pencil", size: "inline", "aria-hidden": true }),
+                  "\u7F16\u8F91"
+                ),
+                h(
+                  C.Btn,
+                  { h, key: "del", kind: "danger", onClick: function() {
+                    removeSet(active);
+                  } },
+                  h(Icon2, { name: "trash-2", size: "inline", "aria-hidden": true }),
+                  "\u5220\u9664\u51ED\u636E\u96C6"
+                )
+              ] : null
+            },
             !active ? h(C.Empty, { h, text: "\u5DE6\u4FA7\u9009\u4E00\u4E2A\u51ED\u636E\u96C6\uFF0C\u67E5\u770B\u51ED\u636E\u4E0E\u51ED\u636E\u96C6\u7EC4\u3002" }) : h(
               React.Fragment,
               null,
               h(
                 "div",
-                { className: "wbv-card-head" },
-                h("h3", { className: "wbv-card-title" }, active.name),
-                h(
-                  "div",
-                  { className: "wbv-card-actions" },
-                  h(C.Btn, { h, onClick: function() {
-                    startEdit(active);
-                  } }, "\u7F16\u8F91"),
-                  h(C.Btn, { h, kind: "danger", onClick: function() {
-                    removeSet(active);
-                  } }, "\u5220\u9664\u51ED\u636E\u96C6")
-                )
-              ),
-              h(
-                "div",
                 { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "\u672A\u586B\u5199\u63CF\u8FF0"
               ),
-              detail.error ? h(C.Notice, { h, kind: "error", text: detail.error }) : null,
-              h("div", { className: "wbv-label" }, "\u51ED\u636E\u96C6\u5185\u51ED\u636E"),
+              detail.error ? h(N.Notice, { h, kind: "error", text: detail.error }) : null,
+              h(
+                "div",
+                { className: "wbv-section-title" },
+                h(Icon2, { name: "key-round", size: "section", "aria-hidden": true }),
+                "\u51ED\u636E\u96C6\u5185\u51ED\u636E"
+              ),
               detail.secrets.length === 0 ? h("div", { className: "wbv-muted" }, "\u8FD8\u6CA1\u6709\u51ED\u636E\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u7F16\u8F91\u300D\uFF0C\u5728\u9762\u677F\u91CC\u52FE\u9009\u8981\u6302\u5165\u7684\u51ED\u636E\u3002") : h(P.DataTable, {
                 h,
                 label: "\u51ED\u636E\u96C6\u5185\u51ED\u636E",
@@ -4868,7 +5557,12 @@ var require_sets = __commonJS({
                   );
                 }
               }),
-              h("div", { className: "wbv-card-title", style: { marginTop: "14px" } }, "\u6302\u9760\u51ED\u636E\u96C6\u7EC4"),
+              h(
+                "div",
+                { className: "wbv-section-title", style: { marginTop: "14px" } },
+                h(Icon2, { name: "folder-tree", size: "card", "aria-hidden": true }),
+                "\u6302\u9760\u51ED\u636E\u96C6\u7EC4"
+              ),
               h(
                 "div",
                 { className: "wbv-chips" },
@@ -4892,6 +5586,7 @@ var require_sets = __commonJS({
           React,
           title: draftS[0].id ? "\u7F16\u8F91\u51ED\u636E\u96C6" : "\u65B0\u5EFA\u51ED\u636E\u96C6",
           titleId: "wbv-set-form-title",
+          icon: draftS[0].id ? "pencil" : "plus",
           bodyClassName: "wbv-modal-body",
           steps: [
             {
@@ -5062,6 +5757,7 @@ var require_groups = __commonJS({
   "packages/addons/vault/client/views/groups.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
+    var N = require_notice();
     var P = require_page();
     var K = require_kinds();
     var FilterChecklist = require_filter_checklist();
@@ -5072,9 +5768,14 @@ var require_groups = __commonJS({
     var Reveal = require_reveal();
     var iconLabel = require_icon_label();
     var GLYPHS2 = require_icons2().ICONS;
+    var Icon2 = require_icons2().Icon;
     var Plus2 = GLYPHS2["plus"];
     var Refresh = GLYPHS2["refresh-cw"];
     var Eye2 = GLYPHS2["eye"];
+    var Folder2 = GLYPHS2["folder"];
+    var LinkIcon = GLYPHS2["link-2"];
+    var Trash2 = GLYPHS2["trash-2"];
+    var Pencil2 = GLYPHS2["pencil"];
     var GROUP_PAGE_SIZE = 10;
     module2.exports = function GroupsView(props) {
       var h = props.h;
@@ -5417,7 +6118,7 @@ var require_groups = __commonJS({
           })[0] || null : null;
           var body;
           if (!hit || detailS[0].loading) body = h("div", { className: "wbv-muted" }, "\u8BFB\u53D6\u4E2D\u2026");
-          else if (hit.error) body = h(C.Notice, { h, kind: "error", text: hit.error });
+          else if (hit.error) body = h(N.Notice, { h, kind: "error", text: hit.error });
           else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "\u8FD9\u4E2A\u51ED\u636E\u96C6\u8FD8\u6CA1\u6709\u51ED\u636E\u3002");
           else body = h(P.DataTable, {
             h,
@@ -5458,6 +6159,7 @@ var require_groups = __commonJS({
           h(
             "div",
             { className: "wbv-item-top" },
+            h(Icon2, { name: "folder", size: "inline", className: "wbv-item-icon", "aria-hidden": true }),
             h("span", { className: "wbv-item-title" }, row.name),
             h("span", { className: "wbv-grow" }),
             h("span", { className: "wbv-pill" }, (row.secretCount || 0) + " \u6761")
@@ -5476,13 +6178,13 @@ var require_groups = __commonJS({
         { className: "wbv" },
         h(P.PageHead, {
           h,
-          title: "\u51ED\u636E\u96C6\u7EC4",
+          count: listS[0].loading ? "" : rows.length + " \u4E2A\u51ED\u636E\u96C6\u7EC4",
           actions: [
-            h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0")),
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus2, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4"))
+            h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0", { short: true })),
+            h(C.Btn, { h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus2, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4", { short: true }))
           ]
         }),
-        h(C.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
+        h(N.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
         h(
           "div",
           { className: "wbv-split" },
@@ -5491,9 +6193,15 @@ var require_groups = __commonJS({
             { className: "wbv-list" },
             listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u7EC4\u2026" }) : rows.length === 0 ? h(P.EmptyState, {
               h,
+              icon: Folder2,
               title: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
               hint: "\u5EFA\u4E00\u4E2A\u7EC4\uFF0C\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u518D\u628A\u6A21\u5757\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002"
-            }, h(C.Btn, { h, kind: "primary", onClick: openCreate }, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4")) : pagedGroups.map(renderItem).concat(
+            }, h(
+              C.Btn,
+              { h, kind: "primary", onClick: openCreate },
+              h(Icon2, { name: "plus", size: "inline", "aria-hidden": true }),
+              "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4"
+            )) : pagedGroups.map(renderItem).concat(
               ListPager.pageCount(rows.length, GROUP_PAGE_SIZE) > 1 ? [h(ListPager, {
                 h,
                 page: groupPage,
@@ -5509,37 +6217,51 @@ var require_groups = __commonJS({
           ),
           h(
             P.Card,
-            { h },
+            {
+              h,
+              title: active ? active.name : null,
+              icon: active ? Folder2 : null,
+              actions: active ? [
+                h(
+                  C.Btn,
+                  { h, key: "edit", onClick: function() {
+                    openEdit(active);
+                  } },
+                  h(Icon2, { name: "pencil", size: "inline", "aria-hidden": true }),
+                  "\u7F16\u8F91"
+                ),
+                h(
+                  C.Btn,
+                  { h, key: "subjects", onClick: function() {
+                    showSubjects(active);
+                  } },
+                  h(Icon2, { name: "link-2", size: "inline", "aria-hidden": true }),
+                  "\u5173\u8054\u5BF9\u8C61"
+                ),
+                h(
+                  C.Btn,
+                  { h, key: "del", kind: "danger", onClick: function() {
+                    remove(active);
+                  } },
+                  h(Icon2, { name: "trash-2", size: "inline", "aria-hidden": true }),
+                  "\u5220\u9664\u51ED\u636E\u96C6\u7EC4"
+                )
+              ] : null
+            },
             !active ? h(C.Empty, { h, text: "\u5DE6\u4FA7\u9009\u4E00\u4E2A\u51ED\u636E\u96C6\u7EC4\uFF0C\u67E5\u770B\u7EC4\u5185\u51ED\u636E\u96C6\u4E0E\u51ED\u636E\u3002" }) : h(
               React.Fragment,
               null,
               h(
                 "div",
-                { className: "wbv-card-head" },
-                h("h3", { className: "wbv-card-title" }, active.name),
-                h(
-                  "div",
-                  { className: "wbv-card-actions" },
-                  h(C.Btn, {
-                    h,
-                    onClick: function() {
-                      openEdit(active);
-                    }
-                  }, iconLabel(h, GLYPHS2["pencil"], "\u7F16\u8F91")),
-                  h(C.Btn, { h, onClick: function() {
-                    showSubjects(active);
-                  } }, "\u5173\u8054\u5BF9\u8C61"),
-                  h(C.Btn, { h, kind: "danger", onClick: function() {
-                    remove(active);
-                  } }, "\u5220\u9664\u51ED\u636E\u96C6\u7EC4")
-                )
-              ),
-              h(
-                "div",
                 { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "\u672A\u586B\u5199\u63CF\u8FF0"
               ),
-              h("div", { className: "wbv-label" }, "\u6302\u8F7D\u51ED\u636E\u96C6"),
+              h(
+                "div",
+                { className: "wbv-section-title" },
+                h(Icon2, { name: "layers", size: "section", "aria-hidden": true }),
+                "\u6302\u8F7D\u51ED\u636E\u96C6"
+              ),
               // 只读预览：改挂载统一走「编辑」，避免在详情里误点一下就改库。
               activeSets.length === 0 ? h("div", { className: "wbv-muted" }, "\u672A\u6302\u8F7D\u51ED\u636E\u96C6") : h("div", { className: "wbv-chips" }, activeSets.slice().sort(function(a, b) {
                 return String(a.name).localeCompare(String(b.name), "zh-Hans-CN");
@@ -5562,6 +6284,7 @@ var require_groups = __commonJS({
             React,
             title: formS[0].mode === "edit" ? "\u7F16\u8F91\u51ED\u636E\u96C6\u7EC4" : "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4",
             titleId: "wbv-group-form-title",
+            icon: formS[0].mode === "edit" ? "pencil" : "plus",
             busy: formS[0].busy,
             onClose: closeForm,
             closeOnEscape: !formS[0].busy,
@@ -5626,7 +6349,7 @@ var require_groups = __commonJS({
                 autoFocus: false
               })
             ),
-            h(C.Notice, { h, kind: "error", text: formS[0].error })
+            h(N.Notice, { h, kind: "error", text: formS[0].error })
           ),
           h(
             "div",
@@ -5691,7 +6414,7 @@ var require_groups = __commonJS({
           h(
             "div",
             { className: "wbv-modal-body" },
-            subjectsS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : subjectsS[0].error ? h(C.Notice, { h, kind: "error", text: subjectsS[0].error }) : subjectsS[0].items.length === 0 ? h(P.EmptyState, { h, title: "\u8FD8\u6CA1\u6709\u6A21\u5757\u5173\u8054\u5230\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4", hint: "\u5173\u8054\u5728\u4E1A\u52A1\u65B9\u754C\u9762\u91CC\u8BBE\u7F6E\uFF08\u4F8B\u5982\u7AD9\u70B9\u8BB0\u5F55\u9875\u7684\u300C\u51ED\u636E\u96C6\u7EC4\u300D\uFF09\uFF1B\u8FD9\u91CC\u53EA\u8BFB\u3002" }) : h(P.DataTable, {
+            subjectsS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : subjectsS[0].error ? h(N.Notice, { h, kind: "error", text: subjectsS[0].error }) : subjectsS[0].items.length === 0 ? h(P.EmptyState, { h, title: "\u8FD8\u6CA1\u6709\u6A21\u5757\u5173\u8054\u5230\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4", hint: "\u5173\u8054\u5728\u4E1A\u52A1\u65B9\u754C\u9762\u91CC\u8BBE\u7F6E\uFF08\u4F8B\u5982\u7AD9\u70B9\u8BB0\u5F55\u9875\u7684\u300C\u51ED\u636E\u96C6\u7EC4\u300D\uFF09\uFF1B\u8FD9\u91CC\u53EA\u8BFB\u3002" }) : h(P.DataTable, {
               h,
               label: "\u5173\u8054\u5BF9\u8C61",
               columns: [{ key: "type", label: "\u7C7B\u578B" }, { key: "id", label: "\u5BF9\u8C61 id" }, { key: "title", label: "\u6807\u9898" }],
@@ -5726,7 +6449,10 @@ var require_groups = __commonJS({
 var require_config = __commonJS({
   "packages/addons/vault/client/views/config.cjs"(exports2, module2) {
     "use strict";
+    var GLYPHS2 = require_icons2().ICONS;
+    var Icon2 = require_icons2().Icon;
     var C = require_common();
+    var N = require_notice();
     var P = require_page();
     var SecretField = require_secret_field();
     module2.exports = function ConfigView(props) {
@@ -5774,13 +6500,13 @@ var require_config = __commonJS({
         { className: "wbv" },
         h(P.PageHead, {
           h,
-          title: "\u4FDD\u9669\u7BB1\u8BBE\u7F6E",
+          sub: "\u4E3B\u53E3\u4EE4\u662F\u4F60\u81EA\u5DF1\u8BB0\u4F4F\u7684\u90A3\u4E32\u53E3\u4EE4\uFF1A\u4E0D\u843D\u5E93\u3001\u4E0D\u4E0A\u4E91\uFF0C\u6362\u8BBE\u5907\u4E5F\u8F93\u5165\u540C\u4E00\u4E2A\u3002",
           pill: status ? h("span", { className: "wbv-pill" + (status.locked ? " warn" : " ok") }, status.locked ? "\u5DF2\u9501\u5B9A" : "\u5DF2\u89E3\u9501") : null
         }),
-        h(C.Notice, { h, kind: "error", text: msg[0] }),
+        h(N.Notice, { h, kind: "error", text: msg[0] }),
         h(
           P.Card,
-          { h, title: "\u4E3B\u53E3\u4EE4\u662F\u4EC0\u4E48" },
+          { h, title: "\u4E3B\u53E3\u4EE4\u662F\u4EC0\u4E48", icon: GLYPHS2["lock-keyhole"] },
           h(
             "p",
             { className: "wbv-sub" },
@@ -5794,14 +6520,19 @@ var require_config = __commonJS({
               { className: "wbv-muted wbv-grow" },
               "\u4E3B\u53E3\u4EE4\u6307\u7EB9\uFF1A" + hint + "\uFF08\u7531\u53E3\u4EE4\u6D3E\u751F\u7684\u5BC6\u94A5\u7B97\u51FA\uFF0C\u4E0D\u542B\u53E3\u4EE4\u672C\u8EAB\uFF1B\u5404\u8BBE\u5907\u663E\u793A\u4E00\u81F4\u5373\u8868\u793A\u662F\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4\uFF09"
             ),
-            h(C.Btn, { h, disabled: busy[0] || !status || status.locked, onClick: function() {
-              tick[1](tick[0] + 1);
-            } }, "\u5237\u65B0\u6307\u7EB9")
+            h(
+              C.Btn,
+              { h, disabled: busy[0] || !status || status.locked, onClick: function() {
+                tick[1](tick[0] + 1);
+              } },
+              h(Icon2, { name: "refresh-cw", size: "inline", "aria-hidden": true }),
+              "\u5237\u65B0\u6307\u7EB9"
+            )
           )
         ),
         h(
           P.Card,
-          { h, title: "\u4FEE\u6539\u4E3B\u53E3\u4EE4" },
+          { h, title: "\u4FEE\u6539\u4E3B\u53E3\u4EE4", icon: GLYPHS2["key-round"] },
           h(
             "p",
             { className: "wbv-sub" },
@@ -5863,7 +6594,12 @@ var require_config = __commonJS({
             "div",
             { className: "wbv-form-actions" },
             h("span", { className: "wbv-grow" }),
-            h(C.Btn, { h, kind: "primary", disabled: busy[0], onClick: changePass }, "\u4FEE\u6539\u53E3\u4EE4")
+            h(
+              C.Btn,
+              { h, kind: "primary", disabled: busy[0], onClick: changePass },
+              h(Icon2, { name: "key-round", size: "inline", "aria-hidden": true }),
+              "\u4FEE\u6539\u53E3\u4EE4"
+            )
           )
         )
       );
@@ -5872,7 +6608,8 @@ var require_config = __commonJS({
 });
 
 // packages/addons/vault/client/client.src.cjs
-var GLYPHS = require_icons2().ICONS;
+var ICONSET = require_icons2();
+var GLYPHS = ICONSET.ICONS;
 (function() {
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
@@ -5886,21 +6623,9 @@ var GLYPHS = require_icons2().ICONS;
   var h = host.h;
   var CSS_ARR = require_styles();
   var CSS = Array.isArray(CSS_ARR) ? CSS_ARR.join("\n") : String(CSS_ARR || "");
-  var ICONS = {
-    shield: GLYPHS["shield"],
-    key: GLYPHS["key-round"],
-    folder: GLYPHS["folder"],
-    sliders: GLYPHS["sliders-horizontal"],
-    list: GLYPHS["list"],
-    layers: GLYPHS["layers"]
-  };
-  function Icon2(props) {
-    var C = ICONS[props.name] || ICONS.shield;
-    return h(C, { size: props.size || 14, strokeWidth: 2, "aria-hidden": "true", className: "wbg-svg" });
-  }
   function tabIcon(name) {
     return function() {
-      return h(Icon2, { name, size: 14 });
+      return h(ICONSET.Icon, { name, size: "inline" });
     };
   }
   function withProps(Inner, title) {
@@ -5931,10 +6656,10 @@ var GLYPHS = require_icons2().ICONS;
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
       { id: "status", icon: tabIcon("shield"), title: { zh: "\u4FDD\u9669\u7BB1", en: "Vault" }, component: withProps(require_status(), "\u4FDD\u9669\u7BB1") },
-      { id: "secrets", icon: tabIcon("key"), title: { zh: "\u51ED\u636E", en: "Secrets" }, component: withProps(require_secrets(), "\u51ED\u636E") },
+      { id: "secrets", icon: tabIcon("key-round"), title: { zh: "\u51ED\u636E", en: "Secrets" }, component: withProps(require_secrets(), "\u51ED\u636E") },
       { id: "sets", icon: tabIcon("layers"), title: { zh: "\u51ED\u636E\u96C6", en: "Sets" }, component: withProps(require_sets(), "\u51ED\u636E\u96C6") },
       { id: "groups", icon: tabIcon("folder"), title: { zh: "\u51ED\u636E\u96C6\u7EC4", en: "Groups" }, component: withProps(require_groups(), "\u51ED\u636E\u96C6\u7EC4") },
-      { id: "config", icon: tabIcon("sliders"), title: { zh: "\u8BBE\u7F6E", en: "Settings" }, component: withProps(require_config(), "\u8BBE\u7F6E") }
+      { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "\u8BBE\u7F6E", en: "Settings" }, component: withProps(require_config(), "\u8BBE\u7F6E") }
     ]
   });
   module.exports = { name: "dsh-workbench-vault", inject: [], apply: function() {

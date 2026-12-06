@@ -14,6 +14,8 @@
  * 正在写库的那一行用 disabledIds 单独禁用，避免连点。
  */
 var C = require("../ui/common.cjs");
+var N = require("../ui/notice.cjs");
+var IconsSizes = require("../ui/icons.cjs").SIZES;
 var Page = require("../ui/page.cjs");
 var Dialog = require("../ui/dialog.cjs").Dialog;
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
@@ -160,7 +162,7 @@ module.exports = function createSlotBindSiteGroups(deps) {
           className: "wbv-slot-icon",
           onClick: openDialog,
         },
-        Key ? h(Key, { size: 13, strokeWidth: 2, "aria-hidden": "true" }) : null,
+        Key ? h(Key, { size: IconsSizes.inline, strokeWidth: 2, "aria-hidden": "true" }) : null,
       ),
       openS[0]
         ? h(
@@ -182,7 +184,7 @@ module.exports = function createSlotBindSiteGroups(deps) {
                   ? "Checked means linked; unchecking removes the link. Only vault_binding changes, credentials stay untouched."
                   : "勾选即关联到该凭据集组，取消勾选即解除；只改关联，不动凭据与凭据集。",
               ),
-              h(C.Notice, { h: h, kind: "error", text: state.error }),
+              h(N.Notice, { h: h, kind: "error", text: state.error }),
               body,
             ),
             h(

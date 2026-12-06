@@ -7,6 +7,7 @@
  * 都不自动聚焦，避免一进来就按回车误触发；真正的门禁是服务端对确认短语的比对。
  */
 var Dialog = require("./dialog.cjs").Dialog;
+var N = require("./notice.cjs");
 var SecretField = require("../../../lib/secret-field.cjs");
 var SW = require("../../../lib/switch.cjs");
 
@@ -89,12 +90,13 @@ module.exports = function ResetGuide(props) {
           React: React,
           title: "重建保险箱",
           titleId: "wbv-reset-title",
+          icon: "shield-alert",
           busy: busyS[0],
           onClose: close,
         },
-        h(C.Notice, {
+        h(N.Notice, {
           h: h,
-          kind: "error",
+          kind: "warn",
           text: "这会更换主口令并重建本机保险箱：没有导出、没有恢复码；是否同时清空已保存的凭据由你下面的勾选决定。",
         }),
         h(
@@ -152,7 +154,7 @@ module.exports = function ResetGuide(props) {
               onChange: function (e) { phraseS[1](e.target.value); },
             })),
         ),
-        h(C.Notice, { h: h, kind: "error", text: msgS[0] }),
+        h(N.Notice, { h: h, kind: "error", text: msgS[0] }),
         h(
           "div",
           { className: "wbv-modal-foot" },

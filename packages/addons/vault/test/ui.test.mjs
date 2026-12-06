@@ -200,7 +200,7 @@ test("凭据集组页：详情只读预览凭据集，改挂载走「编辑」�
   assert.match(src, /未挂载凭据集/);
   assert.match(src, /String\(a\.name\)\.localeCompare\(String\(b\.name\), "zh-Hans-CN"\)/);
   // 卡片头「编辑」在「关联对象」之前，回填名称/描述/已挂凭据集
-  const editIdx = src.indexOf('iconLabel(h, GLYPHS["pencil"], "编辑")');
+  const editIdx = src.indexOf('key: "edit", onClick: function () { openEdit(active); }');
   const subjectsIdx = src.indexOf('onClick: function () { showSubjects(active); }');
   assert.ok(editIdx > 0 && subjectsIdx > editIdx, "「编辑」按钮要在「关联对象」之前");
   assert.match(src, /setIds: setsOfGroup\(row\)\.map\(function \(set\) \{ return set\.id; \}\)/);
@@ -247,7 +247,8 @@ test("凭据页：类型筛选改多选默认全选，命中口径是任一类�
   assert.match(secrets, /K\.CREATABLE_KINDS\.slice\(\)/, "默认全选");
   assert.match(secrets, /K\.matchesKinds/, "命中口径走共享谓词");
   assert.match(secrets, /vault\.secretList", \{ q: qS\[0\] \}/, "类型不再作为请求参数：客户端过滤即时生效");
-  assert.match(secrets, /visibleRows\.length \+ " 条"/, "计数与实际可见行一致");
+  // 0.7.40 起计数从工具条尾部挪到页头，文案带上量词，口径仍是「可见行数」。
+  assert.match(secrets, /visibleRows\.length \+ " 条凭据"/, "计数与实际可见行一致");
   assert.match(secrets, /未选择类型/, "全部取消要给出空态而不是静默显示全部");
 });
 
@@ -847,4 +848,99 @@ test("凭据库：所属凭据集从列表列改成操作按钮 + 只读弹窗",
   // 窄屏样式不再隐藏一个不存在的列。
   const styles = fs.readFileSync(new URL("../client/ui/styles.cjs", import.meta.url), "utf8");
   assert.doesNotMatch(styles, /\.wbv-c-sets/, "窄屏规则里不该再残留 .wbv-c-sets");
+});
+
+test("图标体系四档：14/16/20/28 只在 ui/icons.cjs 定义，别名缺省走兜底", () => {
+  const icons = require("../client/ui/icons.cjs");
+  assert.ok(Object.keys(icons.ICONS).length >= 30, "语义图标至少 30 个");
+  assert.deepEqual(icons.SIZES, { inline: 14, card: 16, section: 20, empty: 28 }, "四档尺寸只在这里定义");
+
+  const inline = renderToStaticMarkup(h(icons.Icon, { name: "key-round", size: "inline" }));
+  assert.match(inline, /width="14"/, "行内档 14");
+  const card = renderToStaticMarkup(h(icons.Icon, { name: "folder", size: "card" }));
+  assert.match(card, /width="16"/, "卡片标题档 16");
+  const section = renderToStaticMarkup(h(icons.Icon, { name: "layers", size: "section" }));
+  assert.match(section, /width="20"/, "区块标题档 20");
+  const empty = renderToStaticMarkup(h(icons.Icon, { name: "tag", size: "empty" }));
+  assert.match(empty, /width="28"/, "空态档 28");
+
+  // 非法档位回落行内档，不出现第五种尺寸；未知别名回落兜底，不渲染成空白。
+  assert.match(renderToStaticMarkup(h(icons.Icon, { name: "layers", size: "huge" })), /width="14"/);
+  assert.match(renderToStaticMarkup(h(icons.Icon, { name: "not-exist" })), /lucide-shield[^"]*wbv-svg/, "缺别名时用兜底图标");
+
+  // 视图里不写死像素：vault 客户端只允许传档位名或 SIZES 里的值。
+  const dir = new URL("../client/", import.meta.url);
+  for (const rel of ["views/secrets.cjs", "views/sets.cjs", "views/groups.cjs", "views/status.cjs", "views/config.cjs", "ui/page.cjs", "ui/dialog.cjs", "ui/notice.cjs", "ui/kinds.cjs"]) {
+    const src = fs.readFileSync(new URL(rel, dir), "utf8");
+    assert.doesNotMatch(src, /size: \d/, rel + " 里出现了写死的图标像素");
+  }
+});
+
+test("类型胶囊一类一图：每颗 pill 有图标与文字两层，八类映射齐全", () => {
+  const K = require("../client/ui/kinds.cjs");
+  const icons = require("../client/ui/icons.cjs");
+  assert.equal(typeof K.KIND_ICON, "object", "类型到图标别名的映射要导出");
+  for (const kind of K.CREATABLE_KINDS) {
+    assert.ok(K.KIND_ICON[kind], "缺 " + kind + " 的图标别名");
+    assert.ok(icons.ICONS[K.KIND_ICON[kind]], "图标别名必须在图标表里：" + K.KIND_ICON[kind]);
+  }
+  const html = renderToStaticMarkup(K.kindPills(h, ["token", "password"]));
+  const pills = html.match(/<span class="wbv-pill k-[a-z_]+"[\s\S]*?<\/span><\/span>/g) || [];
+  assert.equal(pills.length, 2, "两种类型两颗胶囊");
+  for (const pill of pills) {
+    assert.match(pill, /<svg/, "胶囊要有类型图标");
+    assert.match(pill, /class="wbv-pill-text"/, "文字要单独一层，便于图标与文字对齐");
+    assert.match(pill, /width="14"/, "胶囊图标走行内档");
+  }
+  // 勾选清单同样一类一图，但保留原生 checkbox。
+  const checks = renderToStaticMarkup(h("div", null, K.kindChecks(h, ["password"], function () {}, "inline")));
+  assert.match(checks, /type="checkbox"/);
+  assert.match(checks, /wbv-check-text/);
+});
+
+test("页头不重复标签页名：只留计数/状态/操作", () => {
+  const dir = new URL("../client/views/", import.meta.url);
+  const tabs = {
+    "status.cjs": ["凭据保险箱"],
+    "secrets.cjs": ["凭据库"],
+    "sets.cjs": ["凭据集"],
+    "groups.cjs": ["凭据集组"],
+    "config.cjs": ["保险箱设置"],
+  };
+  for (const [file, titles] of Object.entries(tabs)) {
+    const src = fs.readFileSync(new URL(file, dir), "utf8");
+    for (const title of titles) {
+      assert.doesNotMatch(src, new RegExp('title: "' + title + '"'), file + " 仍把标签页名写成页头大标题：" + title);
+    }
+    assert.match(src, /h\(P\.PageHead/, file + " 仍要有页头（计数/状态/操作）");
+  }
+  // 三张列表页把条数挪进页头，工具条尾部不再重复。
+  assert.match(fs.readFileSync(new URL("secrets.cjs", dir), "utf8"), /count: listS\[0\]\.loading \? "" : visibleRows\.length \+ " 条凭据"/);
+  assert.match(fs.readFileSync(new URL("sets.cjs", dir), "utf8"), /count: listS\[0\]\.loading \? "" : items\.length \+ " 个凭据集"/);
+  assert.match(fs.readFileSync(new URL("groups.cjs", dir), "utf8"), /count: listS\[0\]\.loading \? "" : rows\.length \+ " 个凭据集组"/);
+});
+
+test("提示条四态带语义图标，样式复用主题 token", () => {
+  const N = require("../client/ui/notice.cjs");
+  assert.deepEqual(N.NOTICE_GLYPH, {
+    info: "info",
+    ok: "circle-check",
+    warn: "triangle-alert",
+    error: "circle-alert",
+  });
+  const warn = renderToStaticMarkup(h(N.Notice, { h: h, kind: "warn", text: "旧版数据" }));
+  assert.match(warn, /class="wbv-notice warn"/);
+  assert.match(warn, /<svg/);
+  assert.match(warn, /role="status"/);
+  const error = renderToStaticMarkup(h(N.Notice, { h: h, kind: "error", text: "解锁失败" }));
+  assert.match(error, /role="alert"/, "错误提示要能被读屏立刻播报");
+  assert.equal(renderToStaticMarkup(h(N.Notice, { h: h, kind: "info", text: "" })), "", "没有文案就不占位");
+
+  const styles = fs.readFileSync(new URL("../client/ui/styles.cjs", import.meta.url), "utf8");
+  assert.match(styles, /--wbv-gap-page:14px/, "间距刻度要收成变量");
+  assert.match(styles, /\.wbv-count\{/, "页头计数要有独立样式");
+  assert.match(styles, /\.wbv-section-title\{/, "卡内分区标题要能带图标");
+  assert.match(styles, /\.wbv-item:hover\{/, "列表项要有 hover 反馈");
+  assert.match(styles, /\.wbv-item:focus-visible\{/, "列表项要有键盘焦点环");
+  assert.match(styles, /\.wbv-item:disabled\{/, "不可用的列表项要有禁用态");
 });
