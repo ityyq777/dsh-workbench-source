@@ -367,8 +367,6 @@
   // 列表视图与它的窄档壳共用同一份依赖：两个壳都要用到卡片、路径面包屑与七个弹窗。
   var tasksViewDeps = { React: React, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, COPY: COPY, injectCss: injectCss, allTables: allTables, findFirstTable: findFirstTable, treeWalk: treeWalk, treeFlat: treeFlat, cx: cx, Icon: Icon, TaskItem: TaskItem, PathCrumbs: PathCrumbs, TagFilter: TagFilter, WorkspaceFilter: WorkspaceFilter, TreeNode: TreeNode, CreateModal: CreateModal, TimelineModal: TimelineModal, NodeModal: NodeModal, EditModal: EditModal, DoneModal: DoneModal, BatchModal: BatchModal };
   var TasksView = require("./views/tasks-view.cjs")(tasksViewDeps);
-  var TasksCompactView = require("./views/layouts/tasks-compact-view.cjs")(tasksViewDeps);
-
   var TimelineView = require("./views/timeline-view.cjs")({ React: React, COPY: COPY, injectCss: injectCss, statusInfo: statusInfo, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, TaskItem: TaskItem, EditModal: EditModal, DoneModal: DoneModal, TimelineModal: TimelineModal, CreateModal: CreateModal });
 
   host.registerAddon({
@@ -384,10 +382,13 @@
         id: "tasks", icon: tabIcon("list"), title: { zh: "记录", en: "Records" }, component: TasksView,
         // 形态声明：命中的变体用同一个窄档壳，靠谓词区分「手机/横屏矮窗/触摸设备」三种成因。
         // 声明顺序即同分优先级（后写者胜），所以 maxWidth 放在最后，与设备矩阵的预期一致。
+        // 三条窄档声明都指向同一个入口组件：入口按宿主解析出的 variant 自行挑壳。
+        // 变体组件收到的是宿主透传的 viewProps（含 variant），拿不到状态模型，
+        // 所以不能把窄档壳本身当 component 声明（2026-12-06 白屏事故就是这么来的）。
         display: [
-          { id: "org-compact", when: { pointer: "coarse" }, component: TasksCompactView },
-          { id: "short", when: { maxHeight: 560 }, component: TasksCompactView },
-          { id: "compact", when: { maxWidth: 759 }, component: TasksCompactView },
+          { id: "org-compact", when: { pointer: "coarse" }, component: TasksView },
+          { id: "short", when: { maxHeight: 560 }, component: TasksView },
+          { id: "compact", when: { maxWidth: 759 }, component: TasksView },
         ],
       },
       { id: "timeline", icon: tabIcon("timeline"), title: { zh: "时间线", en: "Timeline" }, component: TimelineView },

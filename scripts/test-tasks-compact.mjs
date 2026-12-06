@@ -39,7 +39,9 @@ assert.ok(declared, 'tasks 视图应声明 display 变体');
 const variants = [...declared[1].matchAll(/\{ id: "([^"]+)", when: (\{[^}]*\}), component: (\w+) \}/g)]
   .map((m) => ({ id: m[1], when: eval("(" + m[2] + ")"), componentName: m[3], component: function TasksCompactView() {} }));
 assert.deepEqual(variants.map((v) => v.id), ['org-compact', 'short', 'compact']);
-assert.ok(variants.every((v) => v.componentName === 'TasksCompactView'), '三种窄档成因共用一个壳，不为设备各写一套');
+// 变体组件只能是入口 TasksView：宿主给变体组件的是 viewProps（含 variant），拿不到状态模型，
+// 直接把窄档壳当 component 会 `props.model` 为 undefined 而白屏。
+assert.ok(variants.every((v) => v.componentName === 'TasksView'), '三种窄档成因共用一个入口壳，不为设备各写一套');
 assert.equal(new Set(variants.map((v) => JSON.stringify(v.when))).size, 3, '谓词必须各不相同');
 
 const expected = {

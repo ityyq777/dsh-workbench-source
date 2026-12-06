@@ -1,7 +1,15 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.14.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.14.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.14.1 — 2026-12-06
+
+- 修窄屏白屏：`display` 声明的变体组件收到的是宿主透传的 viewProps（含 `variant`），并不带状态模型，
+  原先三条声明直接指向窄档壳 `TasksCompactView`，渲染时 `props.model` 为 undefined 抛
+  `Cannot read properties of undefined (reading 't')`，`main` 插槽整块 crash。
+- 三条声明改为指向入口 `TasksView`：入口按 `variant` 自己挑壳，宽窄仍共用同一份状态模型。
+- `scripts/test-tasks-compact.mjs` 增加「变体组件必须是入口」的断言，防止同类回退。
 
 ## 5.14.0 — 2026-12-06
 

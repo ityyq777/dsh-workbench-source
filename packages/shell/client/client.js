@@ -1934,8 +1934,8 @@ var require_number_field = __commonJS({
         unit: "unit"
       }
     };
-    function messages(lang2) {
-      return lang2 === "en" ? TEXT.en : TEXT.zh;
+    function messages(lang) {
+      return lang === "en" ? TEXT.en : TEXT.zh;
     }
     function fill(text, vars) {
       return String(text).replace(/\{(\w+)\}/g, function(m, key) {
@@ -1971,10 +1971,10 @@ var require_number_field = __commonJS({
       }
       return { ok: true, value: n, error: "" };
     }
-    function rangeHint(opts, lang2) {
+    function rangeHint(opts, lang) {
       var o = opts || {};
-      var M = messages(lang2);
-      var en = lang2 === "en";
+      var M = messages(lang);
+      var en = lang === "en";
       var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
       var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
       var parts = [];
@@ -1987,8 +1987,8 @@ var require_number_field = __commonJS({
     }
     function NumberField(props) {
       var h2 = props.h || React.createElement;
-      var lang2 = props.lang;
-      var M = messages(lang2);
+      var lang = props.lang;
+      var M = messages(lang);
       var text = props.value === null || props.value === void 0 ? "" : String(props.value);
       var draftS = React.useState(text);
       var draft = draftS[0];
@@ -2027,7 +2027,7 @@ var require_number_field = __commonJS({
         }
         return true;
       }
-      var hint = props.hint !== void 0 ? props.hint : rangeHint(props, lang2);
+      var hint = props.hint !== void 0 ? props.hint : rangeHint(props, lang);
       var shown = props.hint === false ? "" : hint;
       return h2(
         "span",
@@ -2165,8 +2165,8 @@ var require_config_scheme_bar = __commonJS({
       ".__P__-cfg-schemes-hint{font-size:11.5px;color:var(--cfg-muted);line-height:1.6}"
     ];
     function SchemeBar(props) {
-      var lang2 = props.lang === "en" ? "en" : "zh";
-      var c = props.copy ? Object.assign({}, COPY[lang2], props.copy) : COPY[lang2];
+      var lang = props.lang === "en" ? "en" : "zh";
+      var c = props.copy ? Object.assign({}, COPY[lang], props.copy) : COPY[lang];
       var prefix = props.prefix || "wb";
       var cls = function(suffix) {
         return "." + prefix + "-cfg-" + suffix;
@@ -5131,8 +5131,8 @@ var require_action_schema_view = __commonJS({
         document.body.removeChild(area);
       }
       function ActionSchemaView(props) {
-        var lang2 = props.lang === "en" ? "en" : "zh";
-        var t = COPY[lang2];
+        var lang = props.lang === "en" ? "en" : "zh";
+        var t = COPY[lang];
         var api = props.api;
         var snapState = React.useState(null);
         var snap = snapState[0], setSnap = snapState[1];
@@ -5581,7 +5581,7 @@ var require_action_schema_view = __commonJS({
             h2(DomainPicker, {
               domains: domainRows,
               picked,
-              lang: lang2,
+              lang,
               onChange: function(next) {
                 setPicked(next.length ? next : []);
               }
@@ -5604,7 +5604,7 @@ var require_system_pages = __commonJS({
     function actionsPage(deps) {
       var jsx2 = deps.jsx;
       var t = deps.t;
-      var lang2 = deps.lang;
+      var lang = deps.lang;
       var api = deps.api;
       var View = createActionSchemaView({
         domain: "wb-shell",
@@ -5620,7 +5620,7 @@ var require_system_pages = __commonJS({
       return jsx2.jsxs("div", { className: "wb-root", children: [
         jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
           deps.head(t("tab_actions"), t("actions_desc")),
-          jsx2.jsx(View, { api: hostApi, lang: lang2 })
+          jsx2.jsx(View, { api: hostApi, lang })
         ] })
       ] });
     }
@@ -5834,7 +5834,7 @@ var require_data_panels = __commonJS({
   "packages/addons/lib/data-panels.cjs"(exports2, module2) {
     "use strict";
     module2.exports = function createPanels(ctx) {
-      var h2 = ctx.h, icon = ctx.icon, P = ctx.P, lang2 = ctx.lang, t = ctx.t, options = ctx.options;
+      var h2 = ctx.h, icon = ctx.icon, P = ctx.P, lang = ctx.lang, t = ctx.t, options = ctx.options;
       var api = ctx.api, DOMAIN = ctx.DOMAIN, fmt = ctx.fmt, unwrap = ctx.unwrap;
       var active = ctx.active, current = ctx.current, index = ctx.index, indexBusy = ctx.indexBusy;
       var loadingTables = ctx.loadingTables, tables = ctx.tables, tableQuery = ctx.tableQuery, groupOpen = ctx.groupOpen;
@@ -5927,7 +5927,7 @@ var require_data_panels = __commonJS({
             h2("span", null, t.idxCols, " ", h2("b", null, String(st.columnCount === void 0 ? (tb.columns || []).length : st.columnCount))),
             h2("span", null, fmt(t.idxCount, { n: indexes.length }))
           ) : null,
-          indexBusy ? options.Skeleton ? h2(options.Skeleton, { lang: lang2, label: t.loading }) : h2("div", { className: P + "-empty", role: "status", "aria-busy": "true" }, t.loading) : !st ? h2("div", { className: P + "-empty" }, t.idxEmpty) : !hasExtra ? h2("div", { className: P + "-empty" }, t.idxNoExtra) : h2(
+          indexBusy ? options.Skeleton ? h2(options.Skeleton, { lang, label: t.loading }) : h2("div", { className: P + "-empty", role: "status", "aria-busy": "true" }, t.loading) : !st ? h2("div", { className: P + "-empty" }, t.idxEmpty) : !hasExtra ? h2("div", { className: P + "-empty" }, t.idxNoExtra) : h2(
             "div",
             { className: P + "-tablewrap" },
             h2(
@@ -5993,7 +5993,7 @@ var require_data_panels = __commonJS({
               }
             }, icon("refresh"), h2("span", { className: P + "-btnlabel" }, t.refresh))
           ),
-          loadingTables ? options.Skeleton ? h2(options.Skeleton, { lang: lang2, label: t.loading }) : h2("div", { className: P + "-empty", role: "status", "aria-busy": "true" }, t.loading) : !cols.length ? h2("div", { className: P + "-empty" }, t.fieldsEmpty) : h2(
+          loadingTables ? options.Skeleton ? h2(options.Skeleton, { lang, label: t.loading }) : h2("div", { className: P + "-empty", role: "status", "aria-busy": "true" }, t.loading) : !cols.length ? h2("div", { className: P + "-empty" }, t.fieldsEmpty) : h2(
             "div",
             null,
             h2(
@@ -6369,8 +6369,8 @@ var require_data_view = __commonJS({
       }
       function DataView(props) {
         var api = props.api;
-        var lang2 = props.lang === "en" ? "en" : "zh";
-        var t = Object.assign({}, COPY[lang2], { indexSub: fmt(COPY[lang2].indexSub, { tables: (options.tables || []).join(" / ") || DOMAIN, domain: DOMAIN }) });
+        var lang = props.lang === "en" ? "en" : "zh";
+        var t = Object.assign({}, COPY[lang], { indexSub: fmt(COPY[lang].indexSub, { tables: (options.tables || []).join(" / ") || DOMAIN, domain: DOMAIN }) });
         var cfgWrap = configView.useConfig(api, CFG_FALLBACK);
         var cfg = cfgWrap.values;
         var tablesS = React.useState(null);
@@ -6607,13 +6607,13 @@ var require_data_view = __commonJS({
           var label = tb && tb.label;
           if (!label) return "";
           if (typeof label === "string") return label;
-          return (lang2 === "en" ? label.en || label.zh : label.zh || label.en) || "";
+          return (lang === "en" ? label.en || label.zh : label.zh || label.en) || "";
         }
         function colLabel(col) {
           var label = col.label;
           if (!label) return col.name;
           if (typeof label === "string") return label;
-          return lang2 === "en" ? label.en || label.zh : label.zh || label.en;
+          return lang === "en" ? label.en || label.zh : label.zh || label.en;
         }
         function normalizeColumn(col) {
           if (typeof col === "string") return { name: col, type: "TEXT", system: false };
@@ -6704,7 +6704,7 @@ var require_data_view = __commonJS({
           if (text === null) content = h2("span", { className: "v" }, t.nullText);
           else if (text === "") content = h2("span", { className: "v" }, '""');
           else content = h2("span", { className: "v" }, text);
-          if (hook && hook.render) content = hook.render({ value, row, col, lang: lang2, prefix: P, openDetail });
+          if (hook && hook.render) content = hook.render({ value, row, col, lang, prefix: P, openDetail });
           return h2("td", {
             key: col.name,
             className: cellClass(col, value),
@@ -6762,7 +6762,7 @@ var require_data_view = __commonJS({
           );
         }
         function renderRows() {
-          if (loadingRows && !data && options.Skeleton) return h2(options.Skeleton, { lang: lang2, label: t.loading });
+          if (loadingRows && !data && options.Skeleton) return h2(options.Skeleton, { lang, label: t.loading });
           if (loadingRows && !data) {
             return h2(
               "div",
@@ -6862,7 +6862,7 @@ var require_data_view = __commonJS({
             } }, t.next + " \u203A"),
             h2(NF.NumberField, {
               h: h2,
-              lang: lang2,
+              lang,
               className: P + "-jump",
               value: page,
               min: 1,
@@ -6881,7 +6881,7 @@ var require_data_view = __commonJS({
           h: h2,
           icon,
           P,
-          lang: lang2,
+          lang,
           t,
           options,
           api,
@@ -6919,7 +6919,7 @@ var require_data_view = __commonJS({
         var showRows = panels.showRows, showFields = panels.showFields, showIndex = panels.showIndex;
         var renderIndex = panels.renderIndex, renderFields = panels.renderFields;
         var isGrouped = panels.isGrouped, renderSideList = panels.renderSideList;
-        if (!tables && loadingTables && options.Skeleton) return h2(options.Skeleton, { lang: lang2, label: t.loading });
+        if (!tables && loadingTables && options.Skeleton) return h2(options.Skeleton, { lang, label: t.loading });
         if (!tables && loadingTables) {
           return h2("div", { className: P + "-skwrap", "aria-busy": "true" }, h2("span", { className: P + "-sr" }, t.loading), [0, 1, 2, 3].map(function(i2) {
             return h2("div", { key: i2, className: P + "-sk" });
@@ -6958,7 +6958,7 @@ var require_data_view = __commonJS({
             h2(
               "div",
               { className: P + "-tabs", role: "tablist", "aria-label": t.title },
-              h2("button", { type: "button", role: "tab", className: P + "-btn", "aria-selected": view === "rows", onClick: showRows }, icon("list"), lang2 === "en" ? "Row data" : "\u884C\u6570\u636E"),
+              h2("button", { type: "button", role: "tab", className: P + "-btn", "aria-selected": view === "rows", onClick: showRows }, icon("list"), lang === "en" ? "Row data" : "\u884C\u6570\u636E"),
               h2("button", { type: "button", role: "tab", className: P + "-btn", "aria-selected": view === "fields", onClick: showFields }, icon("table"), t.fields),
               h2("button", { type: "button", role: "tab", className: P + "-btn", "aria-selected": view === "index", onClick: showIndex }, icon("database"), t.index)
             ),
@@ -7054,7 +7054,7 @@ var require_data_view = __commonJS({
               "aside",
               { className: P + "-drawer", role: "dialog", "aria-modal": "true", "aria-label": drawer.column },
               h2("h3", null, fmt(t.drawerTitle, { column: drawer.column, row: drawer.row }), h2("span", { className: P + "-code" }, drawer.name)),
-              columnHooks[drawer.name] && columnHooks[drawer.name].detail ? columnHooks[drawer.name].detail({ value: drawer.value, lang: lang2, prefix: P }) : h2("pre", null, drawerText(drawer.value)),
+              columnHooks[drawer.name] && columnHooks[drawer.name].detail ? columnHooks[drawer.name].detail({ value: drawer.value, lang, prefix: P }) : h2("pre", null, drawerText(drawer.value)),
               h2(
                 "div",
                 { className: P + "-drawerfoot" },
@@ -7753,10 +7753,10 @@ var require_client_common = __commonJS({
         if (typeof e === "string") return e;
         return e.message || e.error || String(e);
       }
-      function fmtTime(ts, lang2) {
+      function fmtTime(ts, lang) {
         if (!ts) return "\u2014";
         try {
-          return new Date(ts).toLocaleString(lang2 === "en" ? "en-US" : "zh-CN", { hour12: false });
+          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
         } catch (e) {
           return String(ts);
         }
@@ -7898,8 +7898,8 @@ var require_host_config_domains = __commonJS({
       if (reply && reply.ok === false) throw new Error(reply.error || action || "\u8BF7\u6C42\u5931\u8D25");
       return reply && reply.result !== void 0 ? reply.result : reply;
     }
-    function copyOf(lang2) {
-      return lang2 === "en" ? COPY.en : COPY.zh;
+    function copyOf(lang) {
+      return lang === "en" ? COPY.en : COPY.zh;
     }
     function shortName(domain) {
       return String(domain || "").replace(/^wb-addon-/, "");
@@ -8526,11 +8526,11 @@ var require_host_pages = __commonJS({
 var require_title_text = __commonJS({
   "packages/shell/client/title-text.cjs"(exports2, module2) {
     "use strict";
-    function pickTitle2(title, lang2) {
+    function pickTitle2(title, lang) {
       if (!title) return "";
       if (typeof title === "string") return title;
       if (typeof title !== "object") return "";
-      return title[lang2] || title.zh || title.en || "";
+      return title[lang] || title.zh || title.en || "";
     }
     module2.exports = { pickTitle: pickTitle2 };
   }
@@ -9679,17 +9679,17 @@ var require_event_queue_page = __commonJS({
       dead: "dead",
       skipped: "skipped"
     };
-    function statusText(lang2, status) {
-      var table = lang2 === "en" ? STATUS_LABEL_EN : STATUS_LABEL;
+    function statusText(lang, status) {
+      var table = lang === "en" ? STATUS_LABEL_EN : STATUS_LABEL;
       return table[status] || status;
     }
-    function modeText(lang2, mode) {
-      var table = lang2 === "en" ? MODE_LABEL_EN : MODE_LABEL;
+    function modeText(lang, mode) {
+      var table = lang === "en" ? MODE_LABEL_EN : MODE_LABEL;
       return table[mode] || table.broadcast;
     }
-    function modeBadge(jsx2, lang2, mode) {
+    function modeBadge(jsx2, lang, mode) {
       var m = mode === "targeted" ? "targeted" : "broadcast";
-      return jsx2.jsx("span", { className: "wbq-mode m-" + m, children: modeText(lang2, m) });
+      return jsx2.jsx("span", { className: "wbq-mode m-" + m, children: modeText(lang, m) });
     }
     function pad2(x) {
       return x < 10 ? "0" + x : String(x);
@@ -9755,10 +9755,10 @@ var require_event_queue_page = __commonJS({
         jsx2.jsx("b", { className: "wbq-metric-value", children: String(value || 0) })
       ] });
     }
-    function statusBadge(jsx2, lang2, status) {
+    function statusBadge(jsx2, lang, status) {
       return jsx2.jsxs("span", { className: "wbq-badge s-" + status, children: [
         jsx2.jsx("i", { className: "wbq-badge-dot", "aria-hidden": "true" }),
-        statusText(lang2, status)
+        statusText(lang, status)
       ] });
     }
     function typeBars(jsx2, t, types) {
@@ -9816,7 +9816,7 @@ var require_event_queue_page = __commonJS({
       var React = deps.React;
       var api = deps.api;
       var t = deps.t;
-      var lang2 = deps.lang;
+      var lang = deps.lang;
       var defaults = normalizeQueueDefaults(deps.defaults);
       var pageSize = defaults.pageSize;
       var refreshSeconds = defaults.refreshSeconds;
@@ -9968,7 +9968,7 @@ var require_event_queue_page = __commonJS({
             recent.length ? jsx2.jsx("ul", { className: "wbq-recent", children: recent.map(function(r, i) {
               return jsx2.jsxs("li", { key: i, className: "wbq-recent-item", children: [
                 jsx2.jsx("code", { className: "wbq-recent-type", title: r.type, children: r.type }),
-                statusBadge(jsx2, lang2, r.status),
+                statusBadge(jsx2, lang, r.status),
                 jsx2.jsx("time", { className: "wbq-muted", title: timeText(r.created_at), children: agoText(t, r.created_at, now) })
               ] });
             }) }) : jsx2.jsx("div", { className: "wbq-hint", children: t("queue_empty") })
@@ -9991,7 +9991,7 @@ var require_event_queue_page = __commonJS({
             });
           }) }),
           filters.length ? jsx2.jsx("div", { className: "wbq-filters", children: [""].concat(filters).map(function(s) {
-            var label = s ? statusText(lang2, s) : t("queue_all_status");
+            var label = s ? statusText(lang, s) : t("queue_all_status");
             var on = filter === s;
             return jsx2.jsx("button", {
               key: s || "all",
@@ -10016,7 +10016,7 @@ var require_event_queue_page = __commonJS({
                 setModeFilter(m);
                 setPage(1);
               },
-              children: m ? modeText(lang2, m) : t("queue_all_modes")
+              children: m ? modeText(lang, m) : t("queue_all_modes")
             });
           }) }) : null
         ] })
@@ -10038,7 +10038,7 @@ var require_event_queue_page = __commonJS({
           var lis = d.listens || [];
           return jsx2.jsxs("article", { key: d.domain, className: "wbq-domain" + (d.error ? " has-error" : "") + (d.host ? " is-host" : ""), children: [
             jsx2.jsxs("header", { className: "wbq-domain-head", children: [
-              jsx2.jsx("b", { className: "wbq-domain-title", children: pickTitle2(d.title, lang2) }),
+              jsx2.jsx("b", { className: "wbq-domain-title", children: pickTitle2(d.title, lang) }),
               jsx2.jsx("code", { className: "wbq-domain-id", children: d.domain }),
               d.host ? jsx2.jsx("span", { className: "wbq-domain-host", children: t("queue_domain_host") }) : null,
               d.error ? jsx2.jsx("span", { className: "wbq-badge s-dead", children: t("queue_domain_error") }) : null
@@ -10048,7 +10048,7 @@ var require_event_queue_page = __commonJS({
               pub.length ? jsx2.jsx("div", { className: "wbq-chips", children: pub.map(function(p) {
                 return jsx2.jsxs("span", { key: p.type, className: "wbq-chip", title: p.description || "", children: [
                   jsx2.jsx("code", { children: p.type }),
-                  modeBadge(jsx2, lang2, p.mode),
+                  modeBadge(jsx2, lang, p.mode),
                   p.mode === "targeted" && (p.targets || []).length ? jsx2.jsx("em", { className: "wbq-chip-meta", children: (p.targets || []).join(", ") }) : null,
                   jsx2.jsx("em", { className: "wbq-chip-meta", children: t("queue_sent") + " " + String(p.sent || 0) })
                 ] });
@@ -10113,10 +10113,10 @@ var require_event_queue_page = __commonJS({
         ], rows.map(function(r, i) {
           return jsx2.jsxs("tr", { className: r.status === "dead" ? "is-dead" : "", children: [
             jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.event_type || "\u2014" }) }),
-            jsx2.jsx("td", { children: modeBadge(jsx2, lang2, r.delivery_mode) }),
+            jsx2.jsx("td", { children: modeBadge(jsx2, lang, r.delivery_mode) }),
             jsx2.jsx("td", { className: "wbq-cell-strong", children: r.domain }),
             jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.action }) }),
-            jsx2.jsx("td", { children: statusBadge(jsx2, lang2, r.status) }),
+            jsx2.jsx("td", { children: statusBadge(jsx2, lang, r.status) }),
             jsx2.jsx("td", { className: "wbq-cell-num", children: String(r.attempts || 0) }),
             jsx2.jsx("td", { className: "wbq-cell-time", children: r.status === "done" ? "\u2014" : timeText(r.next_at) }),
             jsx2.jsx("td", { className: "wbq-err", children: r.last_error || "\u2014" }),
@@ -10138,8 +10138,8 @@ var require_event_queue_page = __commonJS({
           return jsx2.jsxs("tr", { children: [
             jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.type }) }),
             jsx2.jsx("td", { className: "wbq-cell-strong", children: r.source }),
-            jsx2.jsx("td", { children: modeBadge(jsx2, lang2, r.mode) }),
-            jsx2.jsx("td", { children: statusBadge(jsx2, lang2, r.status) }),
+            jsx2.jsx("td", { children: modeBadge(jsx2, lang, r.mode) }),
+            jsx2.jsx("td", { children: statusBadge(jsx2, lang, r.status) }),
             jsx2.jsx("td", { className: "wbq-cell-time", title: timeText(r.created_at), children: agoText(t, r.created_at, now) }),
             jsx2.jsx("td", { className: "wbq-payload", children: jsx2.jsx("button", {
               type: "button",
@@ -10176,7 +10176,7 @@ var require_event_queue_page = __commonJS({
           React,
           jsx: jsx2,
           t,
-          lang: lang2,
+          lang,
           entry: payload,
           // payload 在列表里只有 200 字预览，截断时再取一次完整原文。
           load: function(entry) {
@@ -11160,7 +11160,7 @@ var require_stats = __commonJS({
       var h2 = props.h;
       var api = props.api;
       var React = props.React;
-      var lang2 = props.lang === "en" ? "en" : "zh";
+      var lang = props.lang === "en" ? "en" : "zh";
       var t = props.t;
       var stats = C.useLoad(React, api, "host.automation.stats", {}, []);
       var opts = C.useLoad(React, api, "host.automation.actionOptions", {}, []);
@@ -11251,7 +11251,7 @@ var require_trigger_fields = __commonJS({
       var set = props.set;
       var errs = props.errs || {};
       var icon = props.icon;
-      var lang2 = props.lang;
+      var lang = props.lang;
       function unitOf(minutes) {
         var n = Number(minutes) || 60;
         return n >= 60 && n % 60 === 0 ? 60 : 1;
@@ -11268,7 +11268,7 @@ var require_trigger_fields = __commonJS({
         if (typeof props.onValidChange === "function") props.onValidChange(ok);
       }
       function reportDraft(raw) {
-        reportValid(NF.validateNumber(raw, { min: INTERVAL.min, max: INTERVAL.max, integer: INTERVAL.integer, lang: lang2 }).ok);
+        reportValid(NF.validateNumber(raw, { min: INTERVAL.min, max: INTERVAL.max, integer: INTERVAL.integer, lang }).ok);
       }
       function toggleDay(day) {
         var days2 = daysOf(form.weekdays);
@@ -11318,7 +11318,7 @@ var require_trigger_fields = __commonJS({
               { className: "wba-inline" },
               h2(NF.NumberField, {
                 h: h2,
-                lang: lang2,
+                lang,
                 value: form.everyMinutes,
                 min: INTERVAL.min,
                 max: INTERVAL.max,
@@ -11538,7 +11538,7 @@ var require_agent_timing = __commonJS({
       var h2 = props.h;
       var t = props.t;
       var icon = props.icon;
-      var lang2 = props.lang;
+      var lang = props.lang;
       var form = props.form;
       var set = props.set;
       var errs = props.errs || {};
@@ -11582,7 +11582,7 @@ var require_agent_timing = __commonJS({
           h2("span", { className: "wba-label" }, t("agent.every")),
           h2(NF.NumberField, {
             h: h2,
-            lang: lang2,
+            lang,
             value: form.pEvery,
             min: EVERY.min,
             max: EVERY.max,
@@ -11605,7 +11605,7 @@ var require_agent_timing = __commonJS({
           h2("span", { className: "wba-label" }, t("agent.after")),
           h2(NF.NumberField, {
             h: h2,
-            lang: lang2,
+            lang,
             value: form.pAfter,
             min: AFTER.min,
             max: AFTER.max,
@@ -12002,7 +12002,7 @@ var require_rule_editor = __commonJS({
       var form = props.form;
       var set = props.set;
       var busy = props.busy;
-      var lang2 = props.lang;
+      var lang = props.lang;
       var actions = props.actions || [];
       var icon = props.icon;
       var initial = props.initial;
@@ -12117,7 +12117,7 @@ var require_rule_editor = __commonJS({
           agentMode ? hh(atiming.TimingFields, {
             h: hh,
             t,
-            lang: lang2,
+            lang,
             form,
             set,
             errs,
@@ -12128,7 +12128,7 @@ var require_rule_editor = __commonJS({
           }) : hh(trig.TriggerFields, {
             h: hh,
             t,
-            lang: lang2,
+            lang,
             form,
             set,
             errs,
@@ -12799,7 +12799,7 @@ var require_rules = __commonJS({
       var h2 = props.h;
       var api = props.api;
       var React = props.React;
-      var lang2 = props.lang === "en" ? "en" : "zh";
+      var lang = props.lang === "en" ? "en" : "zh";
       var t = props.t;
       var list = C.useLoad(React, api, "host.automation.ruleList", {}, []);
       var opts = C.useLoad(React, api, "host.automation.actionOptions", {}, []);
@@ -12894,7 +12894,7 @@ var require_rules = __commonJS({
         h2(RulesBody, {
           h: h2,
           t,
-          lang: lang2,
+          lang,
           icon: props.icon,
           rows,
           hasRules: all.length > 0,
@@ -12932,7 +12932,7 @@ var require_rules = __commonJS({
           C,
           t,
           React,
-          lang: lang2,
+          lang,
           icon: props.icon,
           form,
           initial: initS[0],
@@ -12950,7 +12950,7 @@ var require_rules = __commonJS({
           api,
           React,
           t,
-          lang: lang2,
+          lang,
           icon: props.icon,
           rule: historyS[0],
           onClose: function() {
@@ -12975,18 +12975,18 @@ var require_rules = __commonJS({
       autoFocusDialog: false
     });
     var LIMIT = 20;
-    function when(rec, lang2) {
+    function when(rec, lang) {
       var ts = rec && (rec.deliveredAt || rec.scheduledAt);
       if (!ts) return "";
       var ms = Date.parse(ts);
-      return isNaN(ms) ? String(ts) : C.fmtTime(ms, lang2);
+      return isNaN(ms) ? String(ts) : C.fmtTime(ms, lang);
     }
     function AgentHistory(props) {
       var h2 = props.h;
       var api = props.api;
       var React = props.React;
       var icon = props.icon;
-      var lang2 = props.lang === "en" ? "en" : "zh";
+      var lang = props.lang === "en" ? "en" : "zh";
       var t = props.t;
       var rule = props.rule;
       var cursorS = React.useState("");
@@ -13024,7 +13024,7 @@ var require_rules = __commonJS({
                   "div",
                   { className: "wba-inline" },
                   icon ? icon("send", 13) : null,
-                  h2("span", { className: "wba-nowrap" }, when(rec, lang2)),
+                  h2("span", { className: "wba-nowrap" }, when(rec, lang)),
                   h2("code", { className: "wba-mono wba-ellipsis", title: rec.targetSessionId }, rec.targetSessionId || "")
                 ),
                 rec.prompt ? h2("pre", { className: "wba-pre" }, rec.prompt) : null
@@ -13216,7 +13216,7 @@ var require_runs = __commonJS({
       var h2 = props.h;
       var api = props.api;
       var React = props.React;
-      var lang2 = props.lang === "en" ? "en" : "zh";
+      var lang = props.lang === "en" ? "en" : "zh";
       var t = props.t;
       var runs = C.useLoad(React, api, "host.automation.runList", { limit: LIMIT }, []);
       var rules = C.useLoad(React, api, "host.automation.ruleList", {}, []);
@@ -13255,7 +13255,7 @@ var require_runs = __commonJS({
         h2(RunsBody, {
           h: h2,
           t,
-          lang: lang2,
+          lang,
           icon: props.icon,
           rows,
           rules: ruleList,
@@ -13549,7 +13549,7 @@ var require_config = __commonJS({
       var h2 = props.h;
       var api = props.api;
       var React = props.React;
-      var lang2 = props.lang === "en" ? "en" : "zh";
+      var lang = props.lang === "en" ? "en" : "zh";
       var t = props.t;
       var cfg = C.useLoad(React, api, "host.automation.configGet", {}, []);
       var catalog = C.useLoad(React, api, "host.automation.actionCatalog", {}, []);
@@ -13607,7 +13607,7 @@ var require_config = __commonJS({
         cfg.error ? h2(C.Notice, { h: h2, kind: "error", text: cfg.error }) : null,
         cfg.loading && !cfg.data ? h2("div", { className: "wba-panel" }, h2("div", { className: "wba-skel" }), h2("div", { className: "wba-skel" })) : h2(ConfigBody, {
           h: h2,
-          lang: lang2,
+          lang,
           t,
           icon: props.icon,
           form,
@@ -14713,7 +14713,7 @@ var require_slot_outlet = __commonJS({
         }, []);
         var entries = deps.registry.get(props.slot);
         if (!entries.length) return null;
-        var lang2 = pickLang(props.lang);
+        var lang = pickLang(props.lang);
         var t = typeof props.t === "function" ? props.t : function(key) {
           return key;
         };
@@ -14727,7 +14727,7 @@ var require_slot_outlet = __commonJS({
               slot: props.slot,
               ownerId,
               contributorId: entry.addonId,
-              lang: lang2,
+              lang,
               t,
               api: deps.apiFor(entry.addonId),
               onNavigate: function(viewId, params) {
@@ -14980,16 +14980,16 @@ var require_conflict_diff = __commonJS({
     function isTimestampKey(key) {
       return /(^|_)(at|time)$/i.test(key);
     }
-    function formatValue(key, value, lang2) {
+    function formatValue(key, value, lang) {
       if (value === void 0 || value === null || value === "") return "\u2014";
       if (isTimestampKey(key) && typeof value === "number" && value > 0) {
         var date = new Date(value);
-        if (!isNaN(date.getTime())) return date.toLocaleString(lang2 === "en" ? "en-US" : "zh-CN");
+        if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
       }
-      if (typeof value === "boolean") return lang2 === "en" ? value ? "yes" : "no" : value ? "\u662F" : "\u5426";
+      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "\u662F" : "\u5426";
       return stringify(value);
     }
-    function diffPayload(localRaw, serverRaw, lang2) {
+    function diffPayload(localRaw, serverRaw, lang) {
       var local = parsePayload(localRaw);
       var server = parsePayload(serverRaw);
       var keys = {};
@@ -15004,9 +15004,9 @@ var require_conflict_diff = __commonJS({
         var right = server ? server[key] : void 0;
         return {
           key,
-          label: FIELD_LABELS[key] ? lang2 === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
-          localText: local ? formatValue(key, left, lang2) : "\u2014",
-          serverText: server ? formatValue(key, right, lang2) : "\u2014",
+          label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
+          localText: local ? formatValue(key, left, lang) : "\u2014",
+          serverText: server ? formatValue(key, right, lang) : "\u2014",
           same: stringify(left) === stringify(right)
         };
       });
@@ -15021,8 +15021,8 @@ var require_conflict_diff = __commonJS({
         serverMissing: !server
       };
     }
-    function kindLabel(kind, lang2) {
-      var en = lang2 === "en";
+    function kindLabel(kind, lang) {
+      var en = lang === "en";
       if (kind === "push") return en ? "local push rejected" : "\u672C\u673A\u63A8\u9001\u88AB\u62D2";
       if (kind === "pull") return en ? "cloud newer on pull" : "\u62C9\u53D6\u65F6\u53D1\u73B0\u672C\u673A\u4E5F\u6539\u8FC7";
       if (!kind) return en ? "unknown" : "\u672A\u77E5\u6765\u6E90";
@@ -15250,7 +15250,7 @@ var require_sync_panel = __commonJS({
       }
       function SyncPanel(props) {
         var t = props.t;
-        var lang2 = props.lang;
+        var lang = props.lang;
         var ss = props.syncStatus || null;
         var pg = ss && ss.progress ? ss.progress : null;
         var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
@@ -15313,7 +15313,7 @@ var require_sync_panel = __commonJS({
             open ? jsx2.jsxs("div", { className: "wb-sync-row-body", children: [
               entry && entry.ok === false ? jsx2.jsx("div", { className: "wb-err wb-sync-row-error", children: entry.error || t("sync_partial") }) : null,
               row.conflicts.map(function(conflict) {
-                return jsx2.jsx(ConflictRow, { conflict, t, lang: lang2, onResolve: props.onResolve }, conflict.id);
+                return jsx2.jsx(ConflictRow, { conflict, t, lang, onResolve: props.onResolve }, conflict.id);
               })
             ] }) : null
           ] }, row.key);
@@ -15859,13 +15859,13 @@ var require_home_categories = __commonJS({
   "packages/shell/client/home-categories.cjs"(exports2, module2) {
     "use strict";
     var pickTitle2 = require_title_text().pickTitle;
-    function categoryTitle(cat, t, lang2) {
+    function categoryTitle(cat, t, lang) {
       var key = "cat_" + String(cat && cat.id);
       var text = typeof t === "function" ? t(key) : key;
       if (text && text !== key) return text;
-      return pickTitle2(cat && cat.title, lang2) || String(cat && cat.id || "");
+      return pickTitle2(cat && cat.title, lang) || String(cat && cat.id || "");
     }
-    function homeGroups(categories, list, t, lang2) {
+    function homeGroups(categories, list, t, lang) {
       var cats = Array.isArray(categories) ? categories : null;
       if (!cats || !cats.length) return null;
       var known = {};
@@ -15888,7 +15888,7 @@ var require_home_categories = __commonJS({
       cats.forEach(function(c) {
         var items = bucket[c.id] || [];
         if (!items.length) return;
-        groups.push({ id: c.id, title: categoryTitle(c, t, lang2), count: items.length, items });
+        groups.push({ id: c.id, title: categoryTitle(c, t, lang), count: items.length, items });
       });
       return groups;
     }
@@ -16642,8 +16642,8 @@ var require_catalog_editor = __commonJS({
     var Body = require_markdown().createBody(React);
     var Steps = require_stepper().Steps;
     var LOCALE2 = require_locale2();
-    function translator(lang2) {
-      var dict = LOCALE2[lang2] || LOCALE2.zh;
+    function translator(lang) {
+      var dict = LOCALE2[lang] || LOCALE2.zh;
       return function(key, values) {
         var text = dict[key] || LOCALE2.zh[key] || key;
         return values ? String(text).replace(/\{(\w+)\}/g, function(all, name) {
@@ -16904,9 +16904,9 @@ var require_catalog = __commonJS({
       };
     }
     function RoleCatalog(props) {
-      var lang2 = props.lang === "en";
+      var lang = props.lang === "en";
       var tr = function(zh, en) {
-        return lang2 ? en : zh;
+        return lang ? en : zh;
       };
       var rowsState = React.useState(null), rows = rowsState[0], setRows = rowsState[1];
       var errorState = React.useState(""), error = errorState[0], setError = errorState[1];
@@ -17105,7 +17105,7 @@ var require_catalog = __commonJS({
               "div",
               { className: "wbr-section-head" },
               h2("span", { className: "wbr-section-label" }, tr("\u89D2\u8272\u6307\u4EE4", "Role instructions")),
-              h2(BodyMode, { mode, onChange: setMode, label: tr("\u89D2\u8272\u6307\u4EE4", "Role instructions"), t: bodyCopy[lang2 ? "en" : "zh"], Icon: Icon2 })
+              h2(BodyMode, { mode, onChange: setMode, label: tr("\u89D2\u8272\u6307\u4EE4", "Role instructions"), t: bodyCopy[lang ? "en" : "zh"], Icon: Icon2 })
             ),
             mode === "text" ? h2("div", { className: "wb-body-text wbr-section-body" }, current.instructions) : h2("div", { className: "wbr-section-body" }, h2(Body, { text: current.instructions, mode }))
           ),
@@ -17165,7 +17165,7 @@ var require_addons_page = __commonJS({
     var common2 = require_client_common()("wb");
     var pickTitle2 = require_title_text().pickTitle;
     module2.exports = function addonsPage(deps) {
-      var lang2 = deps.lang || "zh";
+      var lang = deps.lang || "zh";
       var jsx2 = deps.jsx;
       var React = deps.React;
       var api = deps.api;
@@ -17288,16 +17288,16 @@ var require_addons_page = __commonJS({
           setRow(row.id, { busy: "migrating", text: "", tone: "" });
           call(api, "host.addons.retryMigration", { id: row.id }).then(function(data) {
             if (data && data.ok) {
-              setNotice({ kind: "ok", text: pickTitle2(row.title, lang2) + "\uFF1A" + t("migration_retry_ok") });
+              setNotice({ kind: "ok", text: pickTitle2(row.title, lang) + "\uFF1A" + t("migration_retry_ok") });
               load();
             } else {
               var text = data && data.error || t("migration_retry_failed");
               setRow(row.id, { busy: "", text, tone: "error" });
-              setNotice({ kind: "error", text: pickTitle2(row.title, lang2) + "\uFF1A" + text });
+              setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + text });
             }
           }).catch(function(e) {
             setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-            setNotice({ kind: "error", text: pickTitle2(row.title, lang2) + "\uFF1A" + errText(e) });
+            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
           });
         }
         function exportDomainOne(row) {
@@ -17315,14 +17315,14 @@ var require_addons_page = __commonJS({
             var text = data && data.nextStep || t("plugins_failed");
             var tone = data && data.restartRequired ? "warn" : data && data.changed ? "ok" : "error";
             setRow(row.id, { busy: "", text, tone, latest: "" });
-            setNotice({ kind: tone, text: pickTitle2(row.title, lang2) + "\uFF1A" + text });
+            setNotice({ kind: tone, text: pickTitle2(row.title, lang) + "\uFF1A" + text });
             call(api, "host.addons.list", {}).then(function(fresh) {
               setSnap({ loading: false, error: "", data: fresh });
             }).catch(function() {
             });
           }).catch(function(e) {
             setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-            setNotice({ kind: "error", text: pickTitle2(row.title, lang2) + "\uFF1A" + errText(e) });
+            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
           });
         }
         function checkAll() {
@@ -17495,7 +17495,7 @@ var require_addons_page = __commonJS({
                 var tone = live.tone || (failed ? "error" : row.local ? "muted" : "");
                 return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
                   jsx2.jsxs("td", { children: [
-                    jsx2.jsx("div", { className: "wb-addons-name", children: pickTitle2(row.title, lang2) }),
+                    jsx2.jsx("div", { className: "wb-addons-name", children: pickTitle2(row.title, lang) }),
                     jsx2.jsx("div", { className: "wb-addons-id", children: row.id })
                   ] }),
                   jsx2.jsx("td", { children: jsx2.jsx(VersionCell, { row }) }),
@@ -17920,6 +17920,7 @@ var require_inventory_page = __commonJS({
     module2.exports = function InventoryPage(deps) {
       injectStyles({ id: STYLE_ID, css: STYLE });
       var t = deps.t;
+      var lang = deps.lang || "zh";
       var snapshot = deps.snapshot;
       var raw = React.useMemo(function() {
         return snapshot ? snapshot() : {};
@@ -18693,7 +18694,7 @@ function SearchPanel(props) {
   var error = es[0];
   var open = os[0];
   var t = props.t;
-  var lang2 = props.lang || "zh";
+  var lang = props.lang || "zh";
   react.useEffect(function() {
     function onKey(e) {
       if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === "k") {
@@ -18778,13 +18779,13 @@ function SearchPanel(props) {
         var addon = (props.addons || []).filter(function(a) {
           return a.id === hit.domainId;
         })[0];
-        var title = addon ? pickTitle(addon.title, lang2) || addon.id : hit.domainId;
+        var title = addon ? pickTitle(addon.title, lang) || addon.id : hit.domainId;
         return jsx.jsxs("button", { type: "button", className: "wb-search-hit", onClick: function() {
           pick(hit);
         }, children: [
           jsx.jsx("span", { className: "wb-search-domain", children: title }),
           jsx.jsxs("span", { className: "wb-search-hit-main", children: [
-            jsx.jsx("span", { className: "wb-search-hit-title", children: pickTitle(hit.title, lang2) }),
+            jsx.jsx("span", { className: "wb-search-hit-title", children: pickTitle(hit.title, lang) }),
             hit.snippet ? jsx.jsx("span", { className: "wb-search-hit-snippet", children: hit.snippet }) : null
           ] })
         ] }, hit.domainId + ":" + hit.id);
@@ -18803,7 +18804,7 @@ function WorkbenchPage(props) {
   var hostConfigState = react.useState(null);
   var hostConfig = hostConfigState[0], setHostConfig = hostConfigState[1];
   var cardMode = HomeCards.normalizeMode(hostConfig && hostConfig.values && hostConfig.values["ui.homeCardMode"]);
-  var lang2 = currentLang();
+  var lang = currentLang();
   var api = useApi();
   var hostValues = hostConfig && hostConfig.values || {};
   react.useEffect(function() {
@@ -18921,14 +18922,14 @@ function WorkbenchPage(props) {
       ] })
     });
   }
-  if (route === "roles") return h(require_catalog(), { api, lang: lang2, head: pageHead });
-  if (route === "actions") return SystemPages.actionsPage({ jsx, t, lang: lang2, api, head: pageHead });
+  if (route === "roles") return h(require_catalog(), { api, lang, head: pageHead });
+  if (route === "actions") return SystemPages.actionsPage({ jsx, t, lang, api, head: pageHead });
   if (route === "data" || route === "backup") {
     return jsx.jsx(DataPages.DataPagesView, {
       jsx,
       React: react,
       api,
-      lang: lang2,
+      lang,
       t,
       head: pageHead,
       addons,
@@ -18945,7 +18946,7 @@ function WorkbenchPage(props) {
       jsx,
       React: react,
       api,
-      lang: lang2,
+      lang,
       t,
       head: pageHead,
       defaults: {
@@ -18957,7 +18958,7 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "automation") {
-    return jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang: lang2, t, head: pageHead });
+    return jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang, t, head: pageHead });
   }
   if (route === "addons") {
     var addonsPageMod = require_addons_page();
@@ -18966,7 +18967,7 @@ function WorkbenchPage(props) {
       React: react,
       api: HostPages.hostApi(api),
       t,
-      lang: lang2,
+      lang,
       head: pageHead,
       openBackup: function() {
         go("data", { tab: "backup" });
@@ -18978,23 +18979,23 @@ function WorkbenchPage(props) {
     return jsx.jsxs("div", { className: "wb-root", children: [
       jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
         pageHead(t("tab_views"), t("views_desc")),
-        jsx.jsx(InventoryPage, { jsx, React: react, h, t, lang: lang2, snapshot: inventorySnapshot })
+        jsx.jsx(InventoryPage, { jsx, React: react, h, t, lang, snapshot: inventorySnapshot })
       ] })
     ] });
   }
   if (route === "config") {
-    return jsx.jsx(HostPages.ConfigView, { addons, jsx, React: react, api, lang: lang2, t, head: pageHead });
+    return jsx.jsx(HostPages.ConfigView, { addons, jsx, React: react, api, lang, t, head: pageHead });
   }
   if (route === "account") {
     return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_account"), t("account_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: AccountTab, api, t, lang: lang2, openConfig: function() {
+      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_account"), t("account_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: AccountTab, api, t, lang, openConfig: function() {
         go("config");
       } }, "account")] })
     ] });
   }
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";
-    var addonTitle = currentAddon.title || pickTitle(activeView && activeView.title, lang2) || currentAddon.id;
+    var addonTitle = currentAddon.title || pickTitle(activeView && activeView.title, lang) || currentAddon.id;
     return jsx.jsxs("div", { className: "wb-root wb-immersive", children: [
       jsx.jsxs("div", { className: "wb-immersive-bar", children: [
         jsx.jsxs("div", { className: "wb-immersive-left", children: [
@@ -19002,7 +19003,7 @@ function WorkbenchPage(props) {
           jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
             go("home");
           }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "\u2190" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
-          jsx.jsx(ViewTabs, { views: viewList, activeView, addonId: currentAddon.id, lang: lang2, go })
+          jsx.jsx(ViewTabs, { views: viewList, activeView, addonId: currentAddon.id, lang, go })
         ] }),
         jsx.jsxs("div", { className: "wb-immersive-title", children: [
           jsx.jsx("span", { children: addonTitle }),
@@ -19013,7 +19014,7 @@ function WorkbenchPage(props) {
         hostBoxRef.current = node;
       }, children: [
         jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
-          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: { api: apiFor(currentAddon.id), lang: lang2, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
+          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
         ] })
       ] })
     ] });
@@ -19023,7 +19024,7 @@ function WorkbenchPage(props) {
     React: react,
     api,
     t,
-    lang: lang2,
+    lang,
     addons,
     categories: addonState.categories,
     go,

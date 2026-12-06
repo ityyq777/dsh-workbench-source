@@ -14900,11 +14900,10 @@ var require_timeline_view = __commonJS({
   };
   var tasksViewDeps = { React, configClient, CFG_FALLBACK, COPY, injectCss, allTables, findFirstTable, treeWalk, treeFlat, cx, Icon: Icon2, TaskItem, PathCrumbs, TagFilter, WorkspaceFilter, TreeNode, CreateModal, TimelineModal, NodeModal, EditModal, DoneModal, BatchModal };
   var TasksView = require_tasks_view()(tasksViewDeps);
-  var TasksCompactView = require_tasks_compact_view()(tasksViewDeps);
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.14.0",
+    version: "5.14.1",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。
@@ -14918,10 +14917,13 @@ var require_timeline_view = __commonJS({
         component: TasksView,
         // 形态声明：命中的变体用同一个窄档壳，靠谓词区分「手机/横屏矮窗/触摸设备」三种成因。
         // 声明顺序即同分优先级（后写者胜），所以 maxWidth 放在最后，与设备矩阵的预期一致。
+        // 三条窄档声明都指向同一个入口组件：入口按宿主解析出的 variant 自行挑壳。
+        // 变体组件收到的是宿主透传的 viewProps（含 variant），拿不到状态模型，
+        // 所以不能把窄档壳本身当 component 声明（2026-12-06 白屏事故就是这么来的）。
         display: [
-          { id: "org-compact", when: { pointer: "coarse" }, component: TasksCompactView },
-          { id: "short", when: { maxHeight: 560 }, component: TasksCompactView },
-          { id: "compact", when: { maxWidth: 759 }, component: TasksCompactView }
+          { id: "org-compact", when: { pointer: "coarse" }, component: TasksView },
+          { id: "short", when: { maxHeight: 560 }, component: TasksView },
+          { id: "compact", when: { maxWidth: 759 }, component: TasksView }
         ]
       },
       { id: "timeline", icon: tabIcon("timeline"), title: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" }, component: TimelineView },
