@@ -8,11 +8,31 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { once } from 'node:events';
 
-const pkg = id => 'file:' + fileURLToPath(new URL(`../packages/addons/${id}`, import.meta.url));
-const [mail = pkg('mail'), vault = pkg('vault')] = process.argv.slice(2);
+// 必须装发布树：插件 lib 里 import 的 ../../../lib/backend/* 只在 stage-release 后
+// 才会被复制进 <插件>/lib/backend 并改写成包内路径；直接装机内源码树会 ERR_MODULE_NOT_FOUND。
+execFileSync(process.execPath, [fileURLToPath(new URL('./stage-release.mjs', import.meta.url))], { stdio: 'ignore' });
+const releaseDir = fileURLToPath(new URL('../dist/release/packages', import.meta.url));
 const cli = process.env.DSH_CLI || '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh';
 const scratch = mkdtempSync(join(realpathSync(tmpdir()), 'wb-mail-deps-'));
 const dshHome = join(scratch, '.dsh');
+const hostSpec = 'file:' + fileURLToPath(new URL('../packages/shell-dist', import.meta.url));
+// 发布树依赖已改写成 npm 版本号，本地安装要改回 file:，否则 pnpm 会去 registry 找未发布的 host。
+const localPackage = id => {
+  const dir = join(scratch, 'local-packages', id);
+  mkdirSync(dir, { recursive: true });
+  execFileSync('rsync', ['-a', join(releaseDir, id) + '/', dir + '/']);
+  const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+  const deps = { ...(manifest.dependencies || {}) };
+  for (const name of Object.keys(deps)) {
+    if (name === 'dsh-workbench-host') deps[name] = hostSpec;
+    else if (name === 'dsh-workbench-vault') deps[name] = 'file:' + join(scratch, 'local-packages', 'vault');
+  }
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ ...manifest, dependencies: deps }, null, 2));
+  return 'file:' + dir;
+};
+const [mailArg, vaultArg] = process.argv.slice(2);
+const mail = mailArg || localPackage('mail');
+const vault = vaultArg || localPackage('vault');
 const base = { ...process.env, HOME: scratch, DSH_HOME: dshHome };
 for (const key of ['DSH_PROFILE_DIR', 'DSH_PROFILE', 'DSH_SESSION_ID', 'DSH_WEB_URL']) delete base[key];
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -37,6 +57,7 @@ async function runtime(profile, env, stage, groupId) {
     assert.ok(cookie, '无法建立临时实例会话');
     const api = async (path, method = 'GET', body = {}) => {
       const res = await fetch(new URL('/workbench/api/' + path, url), { method, headers: { cookie, 'content-type': 'application/json' }, ...(method === 'POST' ? { body: JSON.stringify(body) } : {}) });
+      if (res.status !== 200) console.error('DBG-RESP', path, await res.clone().text().then(t=>t.slice(0,600)));
       assert.equal(res.status, 200, path);
       const data = await res.json(); assert.equal(data.ok, true, path); return data;
     };
@@ -47,7 +68,17 @@ async function runtime(profile, env, stage, groupId) {
     else {
       assert.deepEqual(domains.map(d => d.id).sort(), seed ? ['wb-addon-vault'] : ['wb-addon-mail', 'wb-addon-vault']);
       for (const d of domains) assert(d.enabled && !d.error && d.views?.length > 0, d.id + ': ' + d.error);
-      if (!seed) await api('domains/wb-addon-mail/actions/mail.status', 'POST');
+      // mail 的读写路径在保险箱锁定时一律 fail-closed（返回 VAULT_LOCKED），
+      // 新 profile 里保险箱还是未初始化状态，所以这里只验证「插件能响应」：
+      // 要么正常返回，要么是明确的 VAULT_LOCKED 领域错误——都不能是加载失败或 404。
+      if (!seed) {
+        const res = await fetch(new URL('/workbench/api/domains/wb-addon-mail/actions/mail.status', url), {
+          method: 'POST', headers: { cookie, 'content-type': 'application/json' }, body: '{}',
+        });
+        const body = await res.json().catch(() => ({}));
+        const gated = body && body.ok === false && /保险箱已锁定/.test(String(body.error || ''));
+        assert.ok(body.ok === true || gated, 'mail.status 必须可用或明确返回 VAULT_LOCKED：' + JSON.stringify(body).slice(0, 200));
+      }
       await api('domains/wb-addon-vault/actions/vault.status', 'POST');
     }
     const expected = seed ? ['workbench', 'workbench-vault'] : ['workbench', 'workbench-mail', 'workbench-vault'];

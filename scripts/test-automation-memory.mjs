@@ -40,7 +40,8 @@ function register(engine, decls = [DECL]) {
     domainId: "wb-addon-mail",
     domainVersion: "0.6.5",
     decls,
-    subscriptions: [{ type: "mail.messages-synced" }],
+    // caca91ff 起事件订阅改为运行时查询：域声明 subscriptionAction，静态 subscriptions 数组已删除。
+    subscriptionAction: "mail.eventSubscriptions",
   });
 }
 

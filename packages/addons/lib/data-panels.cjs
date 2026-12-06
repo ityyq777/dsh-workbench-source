@@ -13,6 +13,8 @@ module.exports = function createPanels(ctx) {
   var indexReqRef = ctx.indexReqRef, reqRef = ctx.reqRef;
   var tableColumns = ctx.tableColumns, tableLabel = ctx.tableLabel, colLabel = ctx.colLabel, loadTables = ctx.loadTables;
   var defaultGroupId = ctx.defaultGroupId, groupIsOpen = ctx.groupIsOpen;
+  var persistenceOf = ctx.persistenceOf, persistenceText = ctx.persistenceText, persistenceBadge = ctx.persistenceBadge;
+  var refresh = ctx.refresh, selectTable = ctx.selectTable;
 
   /** 回到行数据：作废未完成的索引请求，清掉索引数据。 */
   function showRows() {

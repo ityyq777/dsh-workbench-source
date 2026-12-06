@@ -38,7 +38,7 @@ const api = {
 setup(api);
 const call = (name, args = {}) => defs[name].execute(args, { origin: "ui" });
 const count = (table) => Number(db.prepare("SELECT COUNT(*) n FROM " + table).get().n);
-assert.equal(Object.keys(defs).length, 11, "删掉 8 个兼容 action 后剩 11 个业务 action");
+assert.equal(Object.keys(defs).length, 10, "删掉 8 个兼容 action 与 actionSchema 快照后剩 10 个业务 action");
 assert.equal(call("storage.capabilities").tags, false);
 assert.throws(() => call("storage.create", { name: " " }), /名称/);
 assert.throws(() => call("storage.create", { name: "x", stock: 1 }), /字符串/);

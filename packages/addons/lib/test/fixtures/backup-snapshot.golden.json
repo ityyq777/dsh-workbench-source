@@ -1,0 +1,1784 @@
+{
+  "sites": {
+    "empty": {
+      "exported": {
+        "nodeMappings": [],
+        "nodes": [],
+        "schemaVersion": 2,
+        "sites": [],
+        "tagMappings": []
+      }
+    },
+    "first": {
+      "events": [
+        [
+          "sites-changed",
+          {
+            "source": "import"
+          }
+        ],
+        [
+          "site-nodes-changed",
+          {
+            "source": "import"
+          }
+        ]
+      ],
+      "exported": {
+        "nodeMappings": [
+          {
+            "created_at": 12,
+            "deleted_at": null,
+            "id": "nm1",
+            "node_id": "n1",
+            "rev": 1,
+            "site_id": "s1",
+            "updated_at": 22
+          },
+          {
+            "created_at": 13,
+            "deleted_at": null,
+            "id": "nm2",
+            "node_id": "n2",
+            "rev": 1,
+            "site_id": "s1",
+            "updated_at": 23
+          }
+        ],
+        "nodes": [
+          {
+            "created_at": 10,
+            "deleted_at": null,
+            "depth": 0,
+            "description": "",
+            "id": "n1",
+            "name": "根节点",
+            "parent_id": "0",
+            "path": "/n1",
+            "rev": 1,
+            "sort": 0,
+            "updated_at": 20
+          },
+          {
+            "created_at": 11,
+            "deleted_at": null,
+            "depth": 1,
+            "description": "",
+            "id": "n2",
+            "name": "子节点",
+            "parent_id": "n1",
+            "path": "/n1/n2",
+            "rev": 1,
+            "sort": 1,
+            "updated_at": 21
+          }
+        ],
+        "schemaVersion": 2,
+        "sites": [
+          {
+            "bindable": 0,
+            "created_at": 10,
+            "deleted_at": null,
+            "description": "有链接",
+            "id": "s1",
+            "rev": 2,
+            "site_link": "[]",
+            "site_name": "主站",
+            "updated_at": 20
+          },
+          {
+            "bindable": 1,
+            "created_at": 12,
+            "deleted_at": null,
+            "description": "",
+            "id": "s2",
+            "rev": 1,
+            "site_link": null,
+            "site_name": "缺列站点",
+            "updated_at": 22
+          }
+        ],
+        "tagMappings": [
+          {
+            "created_at": 14,
+            "deleted_at": null,
+            "id": "tm1",
+            "item_id": "s1",
+            "item_type": "site",
+            "rev": 1,
+            "tag_id": "tag-work",
+            "updated_at": 24
+          }
+        ]
+      },
+      "report": {
+        "failed": 1,
+        "imported": 7,
+        "message": "部分站点行导入失败：tag_mapping 字段不完整：tm2",
+        "ok": false,
+        "skipped": 1
+      }
+    },
+    "invalidVersion": {
+      "events": [],
+      "exported": {
+        "nodeMappings": [
+          {
+            "created_at": 12,
+            "deleted_at": null,
+            "id": "nm1",
+            "node_id": "n1",
+            "rev": 1,
+            "site_id": "s1",
+            "updated_at": 22
+          },
+          {
+            "created_at": 13,
+            "deleted_at": null,
+            "id": "nm2",
+            "node_id": "n2",
+            "rev": 1,
+            "site_id": "s1",
+            "updated_at": 23
+          }
+        ],
+        "nodes": [
+          {
+            "created_at": 10,
+            "deleted_at": null,
+            "depth": 0,
+            "description": "",
+            "id": "n1",
+            "name": "根节点",
+            "parent_id": "0",
+            "path": "/n1",
+            "rev": 1,
+            "sort": 0,
+            "updated_at": 20
+          },
+          {
+            "created_at": 11,
+            "deleted_at": null,
+            "depth": 1,
+            "description": "",
+            "id": "n2",
+            "name": "子节点",
+            "parent_id": "n1",
+            "path": "/n1/n2",
+            "rev": 1,
+            "sort": 1,
+            "updated_at": 21
+          }
+        ],
+        "schemaVersion": 2,
+        "sites": [
+          {
+            "bindable": 0,
+            "created_at": 10,
+            "deleted_at": null,
+            "description": "有链接",
+            "id": "s1",
+            "rev": 2,
+            "site_link": "[]",
+            "site_name": "主站",
+            "updated_at": 20
+          },
+          {
+            "bindable": 1,
+            "created_at": 12,
+            "deleted_at": null,
+            "description": "",
+            "id": "s2",
+            "rev": 1,
+            "site_link": null,
+            "site_name": "缺列站点",
+            "updated_at": 22
+          }
+        ],
+        "tagMappings": [
+          {
+            "created_at": 14,
+            "deleted_at": null,
+            "id": "tm1",
+            "item_id": "s1",
+            "item_type": "site",
+            "rev": 1,
+            "tag_id": "tag-work",
+            "updated_at": 24
+          }
+        ]
+      },
+      "report": {
+        "failed": 0,
+        "imported": 0,
+        "message": "站点备份版本不兼容：支持 1–2",
+        "ok": false,
+        "skipped": 0
+      }
+    },
+    "second": {
+      "events": [],
+      "exported": {
+        "nodeMappings": [
+          {
+            "created_at": 12,
+            "deleted_at": null,
+            "id": "nm1",
+            "node_id": "n1",
+            "rev": 1,
+            "site_id": "s1",
+            "updated_at": 22
+          },
+          {
+            "created_at": 13,
+            "deleted_at": null,
+            "id": "nm2",
+            "node_id": "n2",
+            "rev": 1,
+            "site_id": "s1",
+            "updated_at": 23
+          }
+        ],
+        "nodes": [
+          {
+            "created_at": 10,
+            "deleted_at": null,
+            "depth": 0,
+            "description": "",
+            "id": "n1",
+            "name": "根节点",
+            "parent_id": "0",
+            "path": "/n1",
+            "rev": 1,
+            "sort": 0,
+            "updated_at": 20
+          },
+          {
+            "created_at": 11,
+            "deleted_at": null,
+            "depth": 1,
+            "description": "",
+            "id": "n2",
+            "name": "子节点",
+            "parent_id": "n1",
+            "path": "/n1/n2",
+            "rev": 1,
+            "sort": 1,
+            "updated_at": 21
+          }
+        ],
+        "schemaVersion": 2,
+        "sites": [
+          {
+            "bindable": 0,
+            "created_at": 10,
+            "deleted_at": null,
+            "description": "有链接",
+            "id": "s1",
+            "rev": 2,
+            "site_link": "[]",
+            "site_name": "主站",
+            "updated_at": 20
+          },
+          {
+            "bindable": 1,
+            "created_at": 12,
+            "deleted_at": null,
+            "description": "",
+            "id": "s2",
+            "rev": 1,
+            "site_link": null,
+            "site_name": "缺列站点",
+            "updated_at": 22
+          }
+        ],
+        "tagMappings": [
+          {
+            "created_at": 14,
+            "deleted_at": null,
+            "id": "tm1",
+            "item_id": "s1",
+            "item_type": "site",
+            "rev": 1,
+            "tag_id": "tag-work",
+            "updated_at": 24
+          }
+        ]
+      },
+      "report": {
+        "failed": 1,
+        "imported": 0,
+        "message": "部分站点行导入失败：tag_mapping 字段不完整：tm2",
+        "ok": false,
+        "skipped": 8
+      }
+    }
+  },
+  "storage": {
+    "brokenRef": {
+      "events": [],
+      "exported": {
+        "schemaVersion": 2,
+        "storage": [],
+        "tagMappings": [],
+        "tagReferences": []
+      },
+      "report": {
+        "failed": 1,
+        "imported": 0,
+        "message": "标签映射引用不存在的物品或标签",
+        "ok": false,
+        "skipped": 0
+      }
+    },
+    "empty": {
+      "exported": {
+        "schemaVersion": 2,
+        "storage": [],
+        "tagMappings": [],
+        "tagReferences": []
+      }
+    },
+    "first": {
+      "events": [
+        [
+          "storage-changed",
+          {
+            "source": "import"
+          }
+        ]
+      ],
+      "exported": {
+        "schemaVersion": 2,
+        "storage": [
+          {
+            "brand": "品牌",
+            "created_at": 10,
+            "deleted_at": null,
+            "id": "st1",
+            "img_list": "[\"https://example.com/a.png\"]",
+            "location": "A1",
+            "name": "电钻",
+            "remark": "备注",
+            "rev": 2,
+            "stock": "2",
+            "unit": "台",
+            "updated_at": 20
+          },
+          {
+            "brand": "",
+            "created_at": 12,
+            "deleted_at": 32,
+            "id": "st2",
+            "img_list": "[]",
+            "location": "",
+            "name": "缺列物品",
+            "remark": "",
+            "rev": 1,
+            "stock": "",
+            "unit": "",
+            "updated_at": 22
+          }
+        ],
+        "tagMappings": [
+          {
+            "created_at": 9,
+            "deleted_at": null,
+            "id": "map-old",
+            "item_id": "st1",
+            "item_type": "storage",
+            "rev": 1,
+            "tag_id": "tid-tool",
+            "updated_at": 20
+          },
+          {
+            "created_at": 11,
+            "deleted_at": 40,
+            "id": "map-d",
+            "item_id": "st2",
+            "item_type": "storage",
+            "rev": 1,
+            "tag_id": "tid-tool",
+            "updated_at": 21
+          }
+        ],
+        "tagReferences": [
+          {
+            "id": "tid-tool",
+            "name": "工具"
+          }
+        ]
+      },
+      "report": {
+        "failed": 0,
+        "imported": 3,
+        "ok": true,
+        "skipped": 2
+      }
+    },
+    "invalidVersion": {
+      "events": [],
+      "exported": {
+        "schemaVersion": 2,
+        "storage": [
+          {
+            "brand": "品牌",
+            "created_at": 10,
+            "deleted_at": null,
+            "id": "st1",
+            "img_list": "[\"https://example.com/a.png\"]",
+            "location": "A1",
+            "name": "电钻",
+            "remark": "备注",
+            "rev": 2,
+            "stock": "2",
+            "unit": "台",
+            "updated_at": 20
+          },
+          {
+            "brand": "",
+            "created_at": 12,
+            "deleted_at": 32,
+            "id": "st2",
+            "img_list": "[]",
+            "location": "",
+            "name": "缺列物品",
+            "remark": "",
+            "rev": 1,
+            "stock": "",
+            "unit": "",
+            "updated_at": 22
+          }
+        ],
+        "tagMappings": [
+          {
+            "created_at": 9,
+            "deleted_at": null,
+            "id": "map-old",
+            "item_id": "st1",
+            "item_type": "storage",
+            "rev": 1,
+            "tag_id": "tid-tool",
+            "updated_at": 20
+          },
+          {
+            "created_at": 11,
+            "deleted_at": 40,
+            "id": "map-d",
+            "item_id": "st2",
+            "item_type": "storage",
+            "rev": 1,
+            "tag_id": "tid-tool",
+            "updated_at": 21
+          }
+        ],
+        "tagReferences": [
+          {
+            "id": "tid-tool",
+            "name": "工具"
+          }
+        ]
+      },
+      "report": {
+        "failed": 1,
+        "imported": 0,
+        "message": "物品备份版本或结构不兼容",
+        "ok": false,
+        "skipped": 0
+      }
+    },
+    "second": {
+      "events": [],
+      "exported": {
+        "schemaVersion": 2,
+        "storage": [
+          {
+            "brand": "品牌",
+            "created_at": 10,
+            "deleted_at": null,
+            "id": "st1",
+            "img_list": "[\"https://example.com/a.png\"]",
+            "location": "A1",
+            "name": "电钻",
+            "remark": "备注",
+            "rev": 2,
+            "stock": "2",
+            "unit": "台",
+            "updated_at": 20
+          },
+          {
+            "brand": "",
+            "created_at": 12,
+            "deleted_at": 32,
+            "id": "st2",
+            "img_list": "[]",
+            "location": "",
+            "name": "缺列物品",
+            "remark": "",
+            "rev": 1,
+            "stock": "",
+            "unit": "",
+            "updated_at": 22
+          }
+        ],
+        "tagMappings": [
+          {
+            "created_at": 9,
+            "deleted_at": null,
+            "id": "map-old",
+            "item_id": "st1",
+            "item_type": "storage",
+            "rev": 1,
+            "tag_id": "tid-tool",
+            "updated_at": 20
+          },
+          {
+            "created_at": 11,
+            "deleted_at": 40,
+            "id": "map-d",
+            "item_id": "st2",
+            "item_type": "storage",
+            "rev": 1,
+            "tag_id": "tid-tool",
+            "updated_at": 21
+          }
+        ],
+        "tagReferences": [
+          {
+            "id": "tid-tool",
+            "name": "工具"
+          }
+        ]
+      },
+      "report": {
+        "failed": 0,
+        "imported": 0,
+        "ok": true,
+        "skipped": 5
+      }
+    },
+    "undefinedDeletedAt": {
+      "events": [],
+      "exported": {
+        "schemaVersion": 2,
+        "storage": [],
+        "tagMappings": [],
+        "tagReferences": []
+      },
+      "report": {
+        "failed": 1,
+        "imported": 0,
+        "message": "deleted_at 必须是非负整数时间戳",
+        "ok": false,
+        "skipped": 0
+      }
+    }
+  },
+  "tags": {
+    "empty": {
+      "exported": {
+        "mappings": [],
+        "schemaVersion": 2,
+        "tags": []
+      }
+    },
+    "first": {
+      "events": [
+        [
+          "tags-changed",
+          {
+            "source": "import"
+          }
+        ]
+      ],
+      "exported": {
+        "mappings": [
+          {
+            "created_at": 12,
+            "deleted_at": null,
+            "id": "map-1",
+            "item_id": "t1",
+            "item_type": "task",
+            "rev": 1,
+            "tag_id": "tag-a",
+            "updated_at": 22
+          },
+          {
+            "created_at": 15,
+            "deleted_at": 35,
+            "id": "map-5",
+            "item_id": "t2",
+            "item_type": "task",
+            "rev": 1,
+            "tag_id": "tag-a",
+            "updated_at": 25
+          }
+        ],
+        "schemaVersion": 2,
+        "tags": [
+          {
+            "created_at": 10,
+            "deleted_at": null,
+            "id": "tag-a",
+            "name": "工作",
+            "rev": 1,
+            "updated_at": 20
+          },
+          {
+            "created_at": 30,
+            "deleted_at": 50,
+            "id": "tag-c",
+            "name": "生活",
+            "rev": 1,
+            "updated_at": 40
+          }
+        ]
+      },
+      "report": {
+        "failed": 1,
+        "imported": 4,
+        "merged": 1,
+        "message": "部分标签行导入失败：tag_mapping 字段不完整：map-4",
+        "ok": false,
+        "skipped": 3
+      }
+    },
+    "invalidVersion": {
+      "events": [],
+      "exported": {
+        "mappings": [
+          {
+            "created_at": 12,
+            "deleted_at": null,
+            "id": "map-1",
+            "item_id": "t1",
+            "item_type": "task",
+            "rev": 1,
+            "tag_id": "tag-a",
+            "updated_at": 22
+          },
+          {
+            "created_at": 15,
+            "deleted_at": 35,
+            "id": "map-5",
+            "item_id": "t2",
+            "item_type": "task",
+            "rev": 1,
+            "tag_id": "tag-a",
+            "updated_at": 25
+          }
+        ],
+        "schemaVersion": 2,
+        "tags": [
+          {
+            "created_at": 10,
+            "deleted_at": null,
+            "id": "tag-a",
+            "name": "工作",
+            "rev": 1,
+            "updated_at": 20
+          },
+          {
+            "created_at": 30,
+            "deleted_at": 50,
+            "id": "tag-c",
+            "name": "生活",
+            "rev": 1,
+            "updated_at": 40
+          }
+        ]
+      },
+      "report": {
+        "failed": 0,
+        "imported": 0,
+        "message": "标签备份版本不兼容：支持 1–2",
+        "ok": false,
+        "skipped": 0
+      }
+    },
+    "second": {
+      "events": [],
+      "exported": {
+        "mappings": [
+          {
+            "created_at": 12,
+            "deleted_at": null,
+            "id": "map-1",
+            "item_id": "t1",
+            "item_type": "task",
+            "rev": 1,
+            "tag_id": "tag-a",
+            "updated_at": 22
+          },
+          {
+            "created_at": 15,
+            "deleted_at": 35,
+            "id": "map-5",
+            "item_id": "t2",
+            "item_type": "task",
+            "rev": 1,
+            "tag_id": "tag-a",
+            "updated_at": 25
+          }
+        ],
+        "schemaVersion": 2,
+        "tags": [
+          {
+            "created_at": 10,
+            "deleted_at": null,
+            "id": "tag-a",
+            "name": "工作",
+            "rev": 1,
+            "updated_at": 20
+          },
+          {
+            "created_at": 30,
+            "deleted_at": 50,
+            "id": "tag-c",
+            "name": "生活",
+            "rev": 1,
+            "updated_at": 40
+          }
+        ]
+      },
+      "report": {
+        "failed": 1,
+        "imported": 0,
+        "merged": 1,
+        "message": "部分标签行导入失败：tag_mapping 字段不完整：map-4",
+        "ok": false,
+        "skipped": 7
+      }
+    }
+  },
+  "tasks": {
+    "empty": {
+      "exported": {
+        "schemaVersion": 6,
+        "taskNodes": [],
+        "taskTimelineLinks": [],
+        "taskTimelines": [],
+        "taskWorkspaceLinks": [],
+        "taskWorkspaces": [],
+        "tasks": [],
+        "timelineMigrationRecords": [],
+        "timelineMigrationVersion": 1
+      }
+    },
+    "first": {
+      "events": [
+        [
+          "tasks-changed",
+          {
+            "source": "import"
+          }
+        ],
+        [
+          "task-nodes-changed",
+          {
+            "source": "import"
+          }
+        ],
+        [
+          "task-timelines-changed",
+          {
+            "source": "import"
+          }
+        ]
+      ],
+      "exported": {
+        "schemaVersion": 6,
+        "taskNodes": [
+          {
+            "created_at": 100,
+            "deleted_at": null,
+            "depth": 0,
+            "description": "",
+            "id": "n1",
+            "name": "根目录",
+            "parent_id": "0",
+            "path": "/n1",
+            "rev": 1,
+            "sort": 1,
+            "type": "0",
+            "updated_at": 200
+          },
+          {
+            "created_at": 101,
+            "deleted_at": null,
+            "depth": 1,
+            "description": "缺省字段",
+            "id": "n2",
+            "name": "子目录",
+            "parent_id": "n1",
+            "path": "/n1/n2",
+            "rev": 2,
+            "sort": 2,
+            "type": "0",
+            "updated_at": 201
+          }
+        ],
+        "taskTimelineLinks": [
+          {
+            "created_at": 106,
+            "deleted_at": null,
+            "id": "t1",
+            "rev": 1,
+            "task_id": "t1",
+            "timeline_id": "tl1",
+            "updated_at": 206
+          },
+          {
+            "created_at": 121,
+            "deleted_at": 230,
+            "id": "t3",
+            "rev": 2,
+            "task_id": "t3",
+            "timeline_id": "tl2",
+            "updated_at": 221
+          }
+        ],
+        "taskTimelines": [
+          {
+            "created_at": 105,
+            "deleted_at": null,
+            "description": "实体",
+            "id": "tl1",
+            "rev": 1,
+            "title": "主线",
+            "updated_at": 205
+          },
+          {
+            "created_at": 140,
+            "deleted_at": 250,
+            "description": "",
+            "id": "tl2",
+            "rev": 1,
+            "title": "已删除时间线",
+            "updated_at": 245
+          }
+        ],
+        "taskWorkspaceLinks": [
+          {
+            "created_at": 151,
+            "deleted_at": null,
+            "id": "w1:t1",
+            "rev": 1,
+            "task_id": "t1",
+            "updated_at": 251,
+            "workspace_id": "w1"
+          }
+        ],
+        "taskWorkspaces": [
+          {
+            "created_at": 150,
+            "deleted_at": null,
+            "description": "缺列",
+            "dir": "/tmp/w1",
+            "id": "w1",
+            "name": "w1",
+            "rev": 1,
+            "title": "工作区一",
+            "updated_at": 250
+          },
+          {
+            "created_at": 160,
+            "deleted_at": null,
+            "description": "",
+            "dir": null,
+            "id": "w2",
+            "name": "w2",
+            "rev": 1,
+            "title": "工作区二",
+            "updated_at": 260
+          }
+        ],
+        "tasks": [
+          {
+            "claim_token": "tok-1",
+            "claimed_at": 150,
+            "created_at": 110,
+            "dedupe_key": "d1",
+            "deleted_at": null,
+            "description": "有链接",
+            "difficulty": 2.5,
+            "done_date": null,
+            "id": "t1",
+            "owner": null,
+            "priority": 8,
+            "publish_date": "2026-01-01",
+            "restart_key": "r1",
+            "rev": 4,
+            "review": "",
+            "shutdown_date": null,
+            "status": "4",
+            "table_id": "n1",
+            "target_date": "2026-02-01",
+            "timeline_key": "tl1",
+            "title": "已接取任务",
+            "updated_at": 211
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 130,
+            "dedupe_key": null,
+            "deleted_at": null,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t2",
+            "owner": null,
+            "priority": 0,
+            "publish_date": "",
+            "restart_key": null,
+            "rev": 1,
+            "review": "",
+            "shutdown_date": null,
+            "status": "0",
+            "table_id": "n2",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "缺列任务",
+            "updated_at": 240
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 120,
+            "dedupe_key": null,
+            "deleted_at": 230,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t3",
+            "owner": null,
+            "priority": 3,
+            "publish_date": "2026-01-03",
+            "restart_key": null,
+            "rev": 3,
+            "review": "",
+            "shutdown_date": null,
+            "status": "2",
+            "table_id": "n1",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "墓碑任务",
+            "updated_at": 246
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 1765000000000,
+            "dedupe_key": null,
+            "deleted_at": null,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t4",
+            "owner": null,
+            "priority": 0,
+            "publish_date": "",
+            "restart_key": null,
+            "rev": 1,
+            "review": "",
+            "shutdown_date": null,
+            "status": "1",
+            "table_id": "",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "缺省时间任务",
+            "updated_at": 1765000000000
+          }
+        ],
+        "timelineMigrationRecords": [
+          {
+            "k": "task_timeline_migration:alpha",
+            "v": "{\"migrationVersion\":1}"
+          }
+        ],
+        "timelineMigrationVersion": 1
+      },
+      "report": {
+        "claimWarnings": [
+          {
+            "code": "CLAIM_FIELDS_MISSING",
+            "ids": [
+              "t1"
+            ],
+            "message": "恢复的 1 条任务状态为「已接取」但缺少 owner/claim_token（旧备份无此列）：请用 tasks.get 核对后重新接取或关闭"
+          }
+        ],
+        "failed": 0,
+        "imported": 13,
+        "message": "5.0.0 起任务依赖已移除，备份中的 1 条 taskDeps 已忽略",
+        "ok": true,
+        "skipped": 0,
+        "tables": {
+          "task": {
+            "imported": 4,
+            "skipped": 0
+          },
+          "task_node": {
+            "imported": 2,
+            "skipped": 0
+          },
+          "task_timeline": {
+            "imported": 2,
+            "skipped": 0
+          },
+          "task_timeline_link": {
+            "imported": 2,
+            "skipped": 0
+          },
+          "task_workspace": {
+            "imported": 2,
+            "skipped": 0
+          },
+          "task_workspace_link": {
+            "imported": 1,
+            "skipped": 0
+          }
+        },
+        "timelineCandidates": []
+      }
+    },
+    "invalidVersion": {
+      "events": [],
+      "exported": {
+        "schemaVersion": 6,
+        "taskNodes": [
+          {
+            "created_at": 100,
+            "deleted_at": null,
+            "depth": 0,
+            "description": "",
+            "id": "n1",
+            "name": "根目录",
+            "parent_id": "0",
+            "path": "/n1",
+            "rev": 1,
+            "sort": 1,
+            "type": "0",
+            "updated_at": 200
+          },
+          {
+            "created_at": 101,
+            "deleted_at": null,
+            "depth": 1,
+            "description": "缺省字段",
+            "id": "n2",
+            "name": "子目录",
+            "parent_id": "n1",
+            "path": "/n1/n2",
+            "rev": 2,
+            "sort": 2,
+            "type": "0",
+            "updated_at": 201
+          }
+        ],
+        "taskTimelineLinks": [
+          {
+            "created_at": 106,
+            "deleted_at": null,
+            "id": "t1",
+            "rev": 1,
+            "task_id": "t1",
+            "timeline_id": "tl1",
+            "updated_at": 206
+          },
+          {
+            "created_at": 121,
+            "deleted_at": 230,
+            "id": "t3",
+            "rev": 2,
+            "task_id": "t3",
+            "timeline_id": "tl2",
+            "updated_at": 221
+          }
+        ],
+        "taskTimelines": [
+          {
+            "created_at": 105,
+            "deleted_at": null,
+            "description": "实体",
+            "id": "tl1",
+            "rev": 1,
+            "title": "主线",
+            "updated_at": 205
+          },
+          {
+            "created_at": 140,
+            "deleted_at": 250,
+            "description": "",
+            "id": "tl2",
+            "rev": 1,
+            "title": "已删除时间线",
+            "updated_at": 245
+          }
+        ],
+        "taskWorkspaceLinks": [
+          {
+            "created_at": 151,
+            "deleted_at": null,
+            "id": "w1:t1",
+            "rev": 1,
+            "task_id": "t1",
+            "updated_at": 251,
+            "workspace_id": "w1"
+          }
+        ],
+        "taskWorkspaces": [
+          {
+            "created_at": 150,
+            "deleted_at": null,
+            "description": "缺列",
+            "dir": "/tmp/w1",
+            "id": "w1",
+            "name": "w1",
+            "rev": 1,
+            "title": "工作区一",
+            "updated_at": 250
+          },
+          {
+            "created_at": 160,
+            "deleted_at": null,
+            "description": "",
+            "dir": null,
+            "id": "w2",
+            "name": "w2",
+            "rev": 1,
+            "title": "工作区二",
+            "updated_at": 260
+          }
+        ],
+        "tasks": [
+          {
+            "claim_token": "tok-1",
+            "claimed_at": 150,
+            "created_at": 110,
+            "dedupe_key": "d1",
+            "deleted_at": null,
+            "description": "有链接",
+            "difficulty": 2.5,
+            "done_date": null,
+            "id": "t1",
+            "owner": null,
+            "priority": 8,
+            "publish_date": "2026-01-01",
+            "restart_key": "r1",
+            "rev": 4,
+            "review": "",
+            "shutdown_date": null,
+            "status": "4",
+            "table_id": "n1",
+            "target_date": "2026-02-01",
+            "timeline_key": "tl1",
+            "title": "已接取任务",
+            "updated_at": 211
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 130,
+            "dedupe_key": null,
+            "deleted_at": null,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t2",
+            "owner": null,
+            "priority": 0,
+            "publish_date": "",
+            "restart_key": null,
+            "rev": 1,
+            "review": "",
+            "shutdown_date": null,
+            "status": "0",
+            "table_id": "n2",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "缺列任务",
+            "updated_at": 240
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 120,
+            "dedupe_key": null,
+            "deleted_at": 230,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t3",
+            "owner": null,
+            "priority": 3,
+            "publish_date": "2026-01-03",
+            "restart_key": null,
+            "rev": 3,
+            "review": "",
+            "shutdown_date": null,
+            "status": "2",
+            "table_id": "n1",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "墓碑任务",
+            "updated_at": 246
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 1765000000000,
+            "dedupe_key": null,
+            "deleted_at": null,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t4",
+            "owner": null,
+            "priority": 0,
+            "publish_date": "",
+            "restart_key": null,
+            "rev": 1,
+            "review": "",
+            "shutdown_date": null,
+            "status": "1",
+            "table_id": "",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "缺省时间任务",
+            "updated_at": 1765000000000
+          }
+        ],
+        "timelineMigrationRecords": [
+          {
+            "k": "task_timeline_migration:alpha",
+            "v": "{\"migrationVersion\":1}"
+          }
+        ],
+        "timelineMigrationVersion": 1
+      },
+      "report": {
+        "errors": [
+          "任务备份版本不兼容：需要 1 到 6"
+        ],
+        "failed": 1,
+        "imported": 0,
+        "message": "任务备份版本不兼容：需要 1 到 6",
+        "ok": false,
+        "skipped": 0
+      }
+    },
+    "overwrite": {
+      "events": [],
+      "exported": {
+        "schemaVersion": 6,
+        "taskNodes": [
+          {
+            "created_at": 100,
+            "deleted_at": null,
+            "depth": 0,
+            "description": "",
+            "id": "n1",
+            "name": "根目录",
+            "parent_id": "0",
+            "path": "/n1",
+            "rev": 1,
+            "sort": 1,
+            "type": "0",
+            "updated_at": 200
+          },
+          {
+            "created_at": 101,
+            "deleted_at": null,
+            "depth": 1,
+            "description": "缺省字段",
+            "id": "n2",
+            "name": "子目录",
+            "parent_id": "n1",
+            "path": "/n1/n2",
+            "rev": 2,
+            "sort": 2,
+            "type": "0",
+            "updated_at": 201
+          }
+        ],
+        "taskTimelineLinks": [
+          {
+            "created_at": 106,
+            "deleted_at": null,
+            "id": "t1",
+            "rev": 1,
+            "task_id": "t1",
+            "timeline_id": "tl1",
+            "updated_at": 206
+          },
+          {
+            "created_at": 121,
+            "deleted_at": 230,
+            "id": "t3",
+            "rev": 2,
+            "task_id": "t3",
+            "timeline_id": "tl2",
+            "updated_at": 221
+          }
+        ],
+        "taskTimelines": [
+          {
+            "created_at": 105,
+            "deleted_at": null,
+            "description": "实体",
+            "id": "tl1",
+            "rev": 1,
+            "title": "主线",
+            "updated_at": 205
+          },
+          {
+            "created_at": 140,
+            "deleted_at": 250,
+            "description": "",
+            "id": "tl2",
+            "rev": 1,
+            "title": "已删除时间线",
+            "updated_at": 245
+          }
+        ],
+        "taskWorkspaceLinks": [
+          {
+            "created_at": 151,
+            "deleted_at": null,
+            "id": "w1:t1",
+            "rev": 1,
+            "task_id": "t1",
+            "updated_at": 251,
+            "workspace_id": "w1"
+          }
+        ],
+        "taskWorkspaces": [
+          {
+            "created_at": 150,
+            "deleted_at": null,
+            "description": "缺列",
+            "dir": "/tmp/w1",
+            "id": "w1",
+            "name": "w1",
+            "rev": 1,
+            "title": "工作区一",
+            "updated_at": 250
+          },
+          {
+            "created_at": 160,
+            "deleted_at": null,
+            "description": "",
+            "dir": null,
+            "id": "w2",
+            "name": "w2",
+            "rev": 1,
+            "title": "工作区二",
+            "updated_at": 260
+          }
+        ],
+        "tasks": [
+          {
+            "claim_token": "tok-1",
+            "claimed_at": 150,
+            "created_at": 110,
+            "dedupe_key": "d1",
+            "deleted_at": null,
+            "description": "有链接",
+            "difficulty": 2.5,
+            "done_date": null,
+            "id": "t1",
+            "owner": null,
+            "priority": 8,
+            "publish_date": "2026-01-01",
+            "restart_key": "r1",
+            "rev": 4,
+            "review": "",
+            "shutdown_date": null,
+            "status": "4",
+            "table_id": "n1",
+            "target_date": "2026-02-01",
+            "timeline_key": "tl1",
+            "title": "已接取任务",
+            "updated_at": 211
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 130,
+            "dedupe_key": null,
+            "deleted_at": null,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t2",
+            "owner": null,
+            "priority": 0,
+            "publish_date": "",
+            "restart_key": null,
+            "rev": 1,
+            "review": "",
+            "shutdown_date": null,
+            "status": "0",
+            "table_id": "n2",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "缺列任务",
+            "updated_at": 240
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 120,
+            "dedupe_key": null,
+            "deleted_at": 230,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t3",
+            "owner": null,
+            "priority": 3,
+            "publish_date": "2026-01-03",
+            "restart_key": null,
+            "rev": 3,
+            "review": "",
+            "shutdown_date": null,
+            "status": "2",
+            "table_id": "n1",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "墓碑任务",
+            "updated_at": 246
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 1765000000000,
+            "dedupe_key": null,
+            "deleted_at": null,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t4",
+            "owner": null,
+            "priority": 0,
+            "publish_date": "",
+            "restart_key": null,
+            "rev": 1,
+            "review": "",
+            "shutdown_date": null,
+            "status": "1",
+            "table_id": "",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "缺省时间任务",
+            "updated_at": 1765000000000
+          }
+        ],
+        "timelineMigrationRecords": [
+          {
+            "k": "task_timeline_migration:alpha",
+            "v": "{\"migrationVersion\":1}"
+          }
+        ],
+        "timelineMigrationVersion": 1
+      },
+      "report": {
+        "claimWarnings": [
+          {
+            "code": "CLAIM_FIELDS_MISSING",
+            "ids": [
+              "t1"
+            ],
+            "message": "恢复的 1 条任务状态为「已接取」但缺少 owner/claim_token（旧备份无此列）：请用 tasks.get 核对后重新接取或关闭"
+          }
+        ],
+        "failed": 0,
+        "imported": 0,
+        "message": "5.0.0 起任务依赖已移除，备份中的 1 条 taskDeps 已忽略",
+        "ok": true,
+        "skipped": 13,
+        "tables": {
+          "task": {
+            "imported": 0,
+            "skipped": 4
+          },
+          "task_node": {
+            "imported": 0,
+            "skipped": 2
+          },
+          "task_timeline": {
+            "imported": 0,
+            "skipped": 2
+          },
+          "task_timeline_link": {
+            "imported": 0,
+            "skipped": 2
+          },
+          "task_workspace": {
+            "imported": 0,
+            "skipped": 2
+          },
+          "task_workspace_link": {
+            "imported": 0,
+            "skipped": 1
+          }
+        },
+        "timelineCandidates": []
+      }
+    },
+    "second": {
+      "events": [],
+      "exported": {
+        "schemaVersion": 6,
+        "taskNodes": [
+          {
+            "created_at": 100,
+            "deleted_at": null,
+            "depth": 0,
+            "description": "",
+            "id": "n1",
+            "name": "根目录",
+            "parent_id": "0",
+            "path": "/n1",
+            "rev": 1,
+            "sort": 1,
+            "type": "0",
+            "updated_at": 200
+          },
+          {
+            "created_at": 101,
+            "deleted_at": null,
+            "depth": 1,
+            "description": "缺省字段",
+            "id": "n2",
+            "name": "子目录",
+            "parent_id": "n1",
+            "path": "/n1/n2",
+            "rev": 2,
+            "sort": 2,
+            "type": "0",
+            "updated_at": 201
+          }
+        ],
+        "taskTimelineLinks": [
+          {
+            "created_at": 106,
+            "deleted_at": null,
+            "id": "t1",
+            "rev": 1,
+            "task_id": "t1",
+            "timeline_id": "tl1",
+            "updated_at": 206
+          },
+          {
+            "created_at": 121,
+            "deleted_at": 230,
+            "id": "t3",
+            "rev": 2,
+            "task_id": "t3",
+            "timeline_id": "tl2",
+            "updated_at": 221
+          }
+        ],
+        "taskTimelines": [
+          {
+            "created_at": 105,
+            "deleted_at": null,
+            "description": "实体",
+            "id": "tl1",
+            "rev": 1,
+            "title": "主线",
+            "updated_at": 205
+          },
+          {
+            "created_at": 140,
+            "deleted_at": 250,
+            "description": "",
+            "id": "tl2",
+            "rev": 1,
+            "title": "已删除时间线",
+            "updated_at": 245
+          }
+        ],
+        "taskWorkspaceLinks": [
+          {
+            "created_at": 151,
+            "deleted_at": null,
+            "id": "w1:t1",
+            "rev": 1,
+            "task_id": "t1",
+            "updated_at": 251,
+            "workspace_id": "w1"
+          }
+        ],
+        "taskWorkspaces": [
+          {
+            "created_at": 150,
+            "deleted_at": null,
+            "description": "缺列",
+            "dir": "/tmp/w1",
+            "id": "w1",
+            "name": "w1",
+            "rev": 1,
+            "title": "工作区一",
+            "updated_at": 250
+          },
+          {
+            "created_at": 160,
+            "deleted_at": null,
+            "description": "",
+            "dir": null,
+            "id": "w2",
+            "name": "w2",
+            "rev": 1,
+            "title": "工作区二",
+            "updated_at": 260
+          }
+        ],
+        "tasks": [
+          {
+            "claim_token": "tok-1",
+            "claimed_at": 150,
+            "created_at": 110,
+            "dedupe_key": "d1",
+            "deleted_at": null,
+            "description": "有链接",
+            "difficulty": 2.5,
+            "done_date": null,
+            "id": "t1",
+            "owner": null,
+            "priority": 8,
+            "publish_date": "2026-01-01",
+            "restart_key": "r1",
+            "rev": 4,
+            "review": "",
+            "shutdown_date": null,
+            "status": "4",
+            "table_id": "n1",
+            "target_date": "2026-02-01",
+            "timeline_key": "tl1",
+            "title": "已接取任务",
+            "updated_at": 211
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 130,
+            "dedupe_key": null,
+            "deleted_at": null,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t2",
+            "owner": null,
+            "priority": 0,
+            "publish_date": "",
+            "restart_key": null,
+            "rev": 1,
+            "review": "",
+            "shutdown_date": null,
+            "status": "0",
+            "table_id": "n2",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "缺列任务",
+            "updated_at": 240
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 120,
+            "dedupe_key": null,
+            "deleted_at": 230,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t3",
+            "owner": null,
+            "priority": 3,
+            "publish_date": "2026-01-03",
+            "restart_key": null,
+            "rev": 3,
+            "review": "",
+            "shutdown_date": null,
+            "status": "2",
+            "table_id": "n1",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "墓碑任务",
+            "updated_at": 246
+          },
+          {
+            "claim_token": null,
+            "claimed_at": null,
+            "created_at": 1765000000000,
+            "dedupe_key": null,
+            "deleted_at": null,
+            "description": "",
+            "difficulty": null,
+            "done_date": null,
+            "id": "t4",
+            "owner": null,
+            "priority": 0,
+            "publish_date": "",
+            "restart_key": null,
+            "rev": 1,
+            "review": "",
+            "shutdown_date": null,
+            "status": "1",
+            "table_id": "",
+            "target_date": "",
+            "timeline_key": null,
+            "title": "缺省时间任务",
+            "updated_at": 1765000000000
+          }
+        ],
+        "timelineMigrationRecords": [
+          {
+            "k": "task_timeline_migration:alpha",
+            "v": "{\"migrationVersion\":1}"
+          }
+        ],
+        "timelineMigrationVersion": 1
+      },
+      "report": {
+        "claimWarnings": [],
+        "failed": 0,
+        "imported": 0,
+        "message": "5.0.0 起任务依赖已移除，备份中的 1 条 taskDeps 已忽略",
+        "ok": true,
+        "skipped": 13,
+        "tables": {
+          "task": {
+            "imported": 0,
+            "skipped": 4
+          },
+          "task_node": {
+            "imported": 0,
+            "skipped": 2
+          },
+          "task_timeline": {
+            "imported": 0,
+            "skipped": 2
+          },
+          "task_timeline_link": {
+            "imported": 0,
+            "skipped": 2
+          },
+          "task_workspace": {
+            "imported": 0,
+            "skipped": 2
+          },
+          "task_workspace_link": {
+            "imported": 0,
+            "skipped": 1
+          }
+        },
+        "timelineCandidates": []
+      }
+    }
+  },
+  "说明": "迁移前实现生成的备份特性化基线；键为场景，值含导出数据、导入回执与二次导入结果。"
+}

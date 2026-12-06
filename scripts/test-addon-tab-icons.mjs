@@ -21,7 +21,13 @@ function loadAddon(dir) {
   const iconCalls = [];
   const sandbox = createContext({
     console,
-    document: { getElementById: () => true, createElement: () => ({ appendChild() {}, style: {} }), head: { appendChild() {} } },
+    // 0.7.40 起插件样式统一走 lib/inject-styles.cjs：它按 id 查旧 <style> 再写 textContent，
+    // 桩必须返回 null 或可写节点，返回 true 会在赋值时抛 TypeError。
+    document: {
+      getElementById: () => null,
+      createElement: () => ({ id: "", textContent: "", setAttribute() {}, appendChild() {}, style: {} }),
+      head: { appendChild() {} },
+    },
   });
   sandbox.window = sandbox;
   sandbox.__WB_HOST__ = undefined;

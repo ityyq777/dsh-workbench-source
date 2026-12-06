@@ -32,17 +32,17 @@ function check(name, ok, detail) {
   }
 }
 
-/** 把 SDK 的两个 TS 源转成 ESM，供测试直接 import（不依赖已构建的 lib）。 */
+/** 把 SDK 的 TS 源转成 ESM，供测试直接 import（不依赖已构建的 lib）。 */
 async function loadSdk() {
   const out = join(TMP, "sdk");
   mkdirSync(out, { recursive: true });
-  for (const name of ["index", "roles"]) {
+  for (const name of ["index", "roles", "domain-tables"]) {
     const source = readFileSyncSafe(join(ROOT, "packages/sdk/src", name + ".ts"));
     const js = ts.transpileModule(source, {
       compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
       fileName: name + ".ts",
     }).outputText;
-    writeFileSync(join(out, name + ".mjs"), js.replace(/from "\.\/([a-z]+)\.js"/g, 'from "./$1.mjs"'), "utf8");
+    writeFileSync(join(out, name + ".mjs"), js.replace(/from "\.\/([a-z-]+)\.js"/g, 'from "./$1.mjs"'), "utf8");
   }
   return import(pathToFileURL(join(out, "index.mjs")).href);
 }
@@ -139,6 +139,11 @@ async function testAssertDomainDef() {
     check("tables 为空数组 → false", sdk.assertDomainDef({ ...good, tables: [] }) === false);
     check("tables 非数组 → false", sdk.assertDomainDef({ ...good, tables: "demo_item" }) === false);
     check("tables 项缺 name → false", sdk.assertDomainDef({ ...good, tables: [{ title: "x" }] }) === false);
+    // sharedTables 是 db 白名单代理的放行依据，形状写错必须在注册期就拒绝。
+    check("sharedTables 合法（表名 / 带 access 对象）仍 true", sdk.assertDomainDef({ ...good, sharedTables: ["tag", { name: "tag_mapping", access: "write", reason: "映射" }] }) === true);
+    check("sharedTables 非数组 → false", sdk.assertDomainDef({ ...good, sharedTables: "tag" }) === false);
+    check("sharedTables 空表名 → false", sdk.assertDomainDef({ ...good, sharedTables: ["  "] }) === false);
+    check("sharedTables access 非法 → false", sdk.assertDomainDef({ ...good, sharedTables: [{ name: "tag", access: "rw" }] }) === false);
     check("actions 非数组 → false", sdk.assertDomainDef({ ...good, actions: "demo.itemSave" }) === false);
     check("title 为空 → false", sdk.assertDomainDef({ ...good, title: "  " }) === false);
     check("version 为空 → false", sdk.assertDomainDef({ ...good, version: "" }) === false);

@@ -17,10 +17,11 @@ function hostDb() {
 }
 
 function engineFor(db, cloud) {
-  const binding = { domainId: "notes", table: { name: "note", mode: "row" } };
+  // 0.29 起「未声明 persistence 的表一律不进同步」，测试域也要显式声明 persistent。
+const binding = { domainId: "notes", table: { name: "note", mode: "row", persistence: "persistent" } };
   return new SyncEngine({
     db,
-    domains: [{ id: "notes", sync: { tables: [binding.table] } }],
+    domains: [{ id: "notes", tables: [binding.table], sync: { tables: [binding.table] } }],
     transport: cloud.transport,
     clock: new SyncClock(),
     userId: "owner",

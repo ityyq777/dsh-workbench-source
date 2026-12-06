@@ -4,7 +4,7 @@ import { ensureSchema, insertNode, rowNode } from "../packages/addons/sites/lib/
 import { registerSiteTreeActions } from "../packages/addons/sites/lib/tree/tree.js";
 import { exportSitesData, importSitesData } from "../packages/addons/sites/lib/infra/backup.js";
 import { reconcileSiteTree, siteSync } from "../packages/addons/sites/lib/infra/sync.js";
-import { SyncEngine } from "../packages/shell/lib/sync/sync.js";
+import { SyncEngine, SyncClock } from "../packages/shell/lib/sync/sync.js";
 
 // Entire suite uses isolated in-memory databases; no profile or network access.
 const databases = [];
@@ -107,9 +107,17 @@ try {
   insertNode(syncDb, local);
   let pushed;
   const engine = new SyncEngine({
-    db: syncDb, domains: [{ id: "sites", sync: siteSync }], userId: "test", deviceId: "test", epoch: "test",
-    clock: { now: () => 1 },
+    db: syncDb,
+    // 同步清单按域 tables 的 persistence 过滤：只给 sync 不给 tables 会被当成「未声明 persistence」跳过。
+    domains: [{ id: "sites", tables: [{ name: "site_node", persistence: "persistent" }], sync: { tables: siteSync.tables.filter((t) => t.name === "site_node") } }],
+    userId: "test", deviceId: "test", epoch: "test",
+    // 用真实 SyncClock（含 calibrate/getOffset/now），再把它钉在常量时间上便于断言。
+    clock: Object.assign(new SyncClock(), { now: () => 1 }),
     transport: {
+      // 0.31 起 run() 先开会话（open → 逐表策略 → close），单表入口 syncTreeTable 已删。
+      async open() { return { session_id: "test-session", server_time: 1, expires_at: 9e15 }; },
+      async close() { return { ok: true }; },
+      async push() { return { ok: true, table: "site_node", accepted: [], rejected: [], server_time: 1 }; },
       // v3 树表：先取摘要与完整行，再整表覆盖；没有版本号、没有 snapshot。
       async summary() {
         return {
@@ -128,7 +136,9 @@ try {
     },
   });
   // Exercise actual host reconcile -> replaceRows -> full-save transport with an offline fake.
-  await engine.syncTreeTable("site_node", { domainId: "sites", table: siteSync.tables.find(t => t.name === "site_node") });
+  // 0.31 起宿主同步按域清单逐表跑策略，"syncTreeTable" 单表入口已删；
+  // 这里只挂 site_node 一张表，用整表策略（strategy: whole）走同一套 reconcile → replaceRows。
+  await engine.run();
   assert.equal(syncDb.prepare("SELECT description FROM site_node WHERE id=?").get(id).description, remote.description);
   assert.equal(syncDb.prepare("SELECT parent_id FROM site_node WHERE id=?").get(id).parent_id, "0");
   assert.equal(syncDb.prepare("SELECT description FROM site_node WHERE id='tomb'").get().description, long);

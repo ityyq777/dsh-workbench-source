@@ -509,6 +509,8 @@ function DataView(props) {
     indexReqRef: indexReqRef, reqRef: reqRef,
     tableColumns: tableColumns, tableLabel: tableLabel, colLabel: colLabel, loadTables: loadTables,
     defaultGroupId: defaultGroupId, groupIsOpen: groupIsOpen,
+    persistenceOf: persistenceOf, persistenceText: persistenceText, persistenceBadge: persistenceBadge,
+    refresh: refresh, selectTable: selectTable,
   });
   var showRows = panels.showRows, showFields = panels.showFields, showIndex = panels.showIndex;
   var renderIndex = panels.renderIndex, renderFields = panels.renderFields;

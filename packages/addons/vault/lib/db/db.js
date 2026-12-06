@@ -4,6 +4,10 @@
  * 表结构见 docs/specs/46-连接器与凭据保险箱方案.md 7.3。
  */
 import { backupDatabase } from "./backup.js";
+import { ensureColumns, ensureTable, tableColumns, tableExists as sharedTableExists, hasColumn as sharedHasColumn } from "../../../lib/backend/schema.js";
+import { VAULT_DDL, VAULT_HEADER_TABLE, VAULT_SCHEMA_TABLES, VAULT_SET_SECRET_TABLE } from "./tables.js";
+
+export { VAULT_DDL, VAULT_SCHEMA_TABLES };
 
 export const VAULT_HEADER = "vault_header";
 export const VAULT_DEVICE = "vault_device";
@@ -34,138 +38,6 @@ export const VAULT_META_LEGACY = "vault_meta_legacy";
  */
 export const SCHEMA_VERSION = 10;
 
-export const VAULT_DDL = [
-  "CREATE TABLE IF NOT EXISTS vault_header (" +
-    "id INTEGER PRIMARY KEY CHECK (id = 1)," +
-    "schema_version INTEGER NOT NULL DEFAULT 3," +
-    "salt TEXT NOT NULL," +
-    "kdf TEXT NOT NULL," +
-    "wrapped_dek TEXT NOT NULL," +
-    "passphrase_fp TEXT NOT NULL DEFAULT ''," +
-    "passphrase_rev INTEGER NOT NULL DEFAULT 1," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE TABLE IF NOT EXISTS vault_device (" +
-    "id TEXT PRIMARY KEY," +
-    "idle_timeout_sec INTEGER NOT NULL DEFAULT 900," +
-    "last_unlock_at INTEGER," +
-    "passphrase_rev_seen INTEGER NOT NULL DEFAULT 0," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE TABLE IF NOT EXISTS vault_group (" +
-    "id TEXT PRIMARY KEY," +
-    "name TEXT NOT NULL," +
-    "description TEXT NOT NULL DEFAULT ''," +
-    "color TEXT," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_group_name ON vault_group(name) WHERE deleted_at IS NULL;",
-  "CREATE TABLE IF NOT EXISTS vault_secret (" +
-    "id TEXT PRIMARY KEY," +
-    "name TEXT NOT NULL," +
-    "meta TEXT NOT NULL DEFAULT '{}'," +
-    "ciphertext TEXT NOT NULL," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_secret_name ON vault_secret(name) WHERE deleted_at IS NULL;",
-  "CREATE TABLE IF NOT EXISTS vault_secret_kind (" +
-    "id TEXT PRIMARY KEY," +
-    "secret_id TEXT NOT NULL," +
-    "kind TEXT NOT NULL," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_secret_kind ON vault_secret_kind(secret_id, kind) WHERE deleted_at IS NULL;",
-  "CREATE INDEX IF NOT EXISTS idx_vault_secret_kind_secret ON vault_secret_kind(secret_id);",
-  "CREATE TABLE IF NOT EXISTS vault_set (" +
-    "id TEXT PRIMARY KEY," +
-    "name TEXT NOT NULL," +
-    "description TEXT NOT NULL DEFAULT ''," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_set_name ON vault_set(name) WHERE deleted_at IS NULL;",
-  "CREATE TABLE IF NOT EXISTS vault_group_set (" +
-    "id TEXT PRIMARY KEY," +
-    "group_id TEXT NOT NULL," +
-    "set_id TEXT NOT NULL," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_group_set ON vault_group_set(group_id, set_id) WHERE deleted_at IS NULL;",
-  "CREATE INDEX IF NOT EXISTS idx_vault_group_set_group ON vault_group_set(group_id);",
-  "CREATE INDEX IF NOT EXISTS idx_vault_group_set_set ON vault_group_set(set_id);",
-  "CREATE TABLE IF NOT EXISTS vault_set_secret (" +
-    "id TEXT PRIMARY KEY," +
-    "set_id TEXT NOT NULL," +
-    "secret_id TEXT NOT NULL," +
-    "note TEXT NOT NULL DEFAULT ''," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_set_secret ON vault_set_secret(set_id, secret_id) WHERE deleted_at IS NULL;",
-  "CREATE INDEX IF NOT EXISTS idx_vault_set_secret_set ON vault_set_secret(set_id);",
-  "CREATE INDEX IF NOT EXISTS idx_vault_set_secret_secret ON vault_set_secret(secret_id);",
-  "CREATE TABLE IF NOT EXISTS vault_binding (" +
-    "id TEXT PRIMARY KEY," +
-    "subject_type TEXT NOT NULL," +
-    "subject_id TEXT NOT NULL," +
-    "group_id TEXT NOT NULL," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_binding ON vault_binding(subject_type, subject_id, group_id) WHERE deleted_at IS NULL;",
-  "CREATE INDEX IF NOT EXISTS idx_vault_binding_subject ON vault_binding(subject_type, subject_id);",
-  "CREATE INDEX IF NOT EXISTS idx_vault_binding_group ON vault_binding(group_id);",
-  "CREATE TABLE IF NOT EXISTS vault_subject_type (" +
-    "id TEXT PRIMARY KEY," +
-    "type TEXT NOT NULL," +
-    "title TEXT NOT NULL," +
-    "description TEXT NOT NULL DEFAULT ''," +
-    "updated_at INTEGER NOT NULL," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_vault_subject_type ON vault_subject_type(type);",
-  // 重建时选择「保留旧凭据」才会写入的旧口令包裹：只留本机（声明为 ephemeral），
-  // 不进云同步、不进备份。它让「以后想起旧主口令还能救回来」这件事成立——
-  // 没有这行，旧密文换钥匙后就永久解不开了。
-  "CREATE TABLE IF NOT EXISTS vault_header_legacy (" +
-    "id INTEGER PRIMARY KEY CHECK (id = 1)," +
-    "salt TEXT NOT NULL," +
-    "kdf TEXT NOT NULL," +
-    "wrapped_dek TEXT NOT NULL," +
-    "passphrase_fp TEXT NOT NULL DEFAULT ''," +
-    "passphrase_rev INTEGER NOT NULL DEFAULT 1," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE TABLE IF NOT EXISTS vault_secret_usage (" +
-    "secret_id TEXT PRIMARY KEY," +
-    "last_used_at INTEGER NOT NULL" +
-    ");",
-];
-
 let clock = null;
 let last = 0;
 
@@ -187,19 +59,21 @@ export function newId(prefix = "sec") {
 }
 
 export function hasColumn(db, table, column) {
-  return tableExists(db, table) && columnNames(db, table).includes(String(column));
+  return sharedHasColumn(db, table, column);
 }
 
 export function tableExists(db, table) {
-  return Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(String(table)));
+  return sharedTableExists(db, table);
 }
 
 export function columnNames(db, table) {
-  return db.prepare("PRAGMA table_info(" + String(table) + ")").all().map((row) => row.name);
+  return tableColumns(db, table).map(function (row) {
+    return row.name;
+  });
 }
 
 export function ensureSchema(db) {
-  for (const sql of VAULT_DDL) db.exec(sql);
+  for (const table of VAULT_SCHEMA_TABLES) ensureTable(db, table);
   migrateV1(db);
   migrateV4(db);
   upgradeStructure(db);
@@ -226,9 +100,8 @@ export function ensureSchema(db) {
  */
 export function probeStructure(db) {
   if (!tableExists(db, "vault_set_secret")) return false;
-  if (hasColumn(db, "vault_set_secret", "note")) return false;
-  db.exec("ALTER TABLE vault_set_secret ADD COLUMN note TEXT NOT NULL DEFAULT ''");
-  return true;
+  const result = ensureColumns(db, "vault_set_secret", VAULT_SET_SECRET_TABLE.columns);
+  return result.added.indexOf("note") >= 0;
 }
 
 /**
@@ -242,7 +115,7 @@ export function probeStructure(db) {
 export function upgradeStructure(db) {
   if (!tableExists(db, "vault_header")) return;
   if (!hasColumn(db, "vault_header", "passphrase_fp")) {
-    db.exec("ALTER TABLE vault_header ADD COLUMN passphrase_fp TEXT NOT NULL DEFAULT ''");
+    ensureColumns(db, "vault_header", VAULT_HEADER_TABLE.columns);
   }
   repairSecretKindColumn(db);
   if (!tableExists(db, "vault_device")) return;
@@ -511,7 +384,7 @@ export function headerGet(db) {
 export function headerSet(db, patch = {}) {
   // 兜底：老库可能还没补 passphrase_fp（例如从更旧版本直接走重建），写入前先保证列存在。
   if (tableExists(db, "vault_header") && !hasColumn(db, "vault_header", "passphrase_fp")) {
-    db.exec("ALTER TABLE vault_header ADD COLUMN passphrase_fp TEXT NOT NULL DEFAULT ''");
+    ensureColumns(db, "vault_header", VAULT_HEADER_TABLE.columns);
   }
   const cur = headerGet(db) || {};
   const next = {

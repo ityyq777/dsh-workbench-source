@@ -3,7 +3,7 @@
  * 工作台内统一的消息发送入口：agent、子插件、界面都调用 message.send。
  * 消息只落本机 SQLite，不同步、不进备份；配置由宿主统一配置中心维护。
  * 与其他插件弱耦合：不 import 业务插件，跨域调用走 host.invoke("message.send") 或客户端 api.call。
- * 当前版本：0.5.4（以 package.json 为准）。
+ * 当前版本：0.5.5（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 

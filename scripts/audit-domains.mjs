@@ -287,6 +287,19 @@ function evalValue(node, file, seen = new Set()) {
       const sep = current.arguments.length ? evalValue(current.arguments[0], file, seen) : ",";
       if (Array.isArray(array) && typeof sep === "string") return array.map(String).join(sep);
     }
+    // 声明式列数组常用 [..].concat(动态列)：保留能求出的字面量列，求不出的元素留 UNKNOWN。
+    if (ts.isPropertyAccessExpression(callee) && callee.name.text === "concat") {
+      const array = evalValue(callee.expression, file, seen);
+      if (Array.isArray(array)) {
+        const out = array.slice();
+        for (const arg of current.arguments) {
+          const value = evalValue(arg, file, seen);
+          if (Array.isArray(value)) out.push(...value);
+          else out.push(value);
+        }
+        return out;
+      }
+    }
     return UNKNOWN;
   }
   return UNKNOWN;
@@ -363,6 +376,20 @@ export function collectTables(pluginDir) {
       let expr = null;
       if (ts.isVariableDeclaration(node) && node.initializer) expr = node.initializer;
       else if (ts.isCallExpression(node)) {
+        // 共享建表声明：defineTable({ name, columns }) 由 schema.js 生成 SQL，
+        // 这里直接读声明对象，避免把「DDL 只有一份事实来源」判成没有 CREATE TABLE。
+        if (ts.isIdentifier(node.expression) && node.expression.text === "defineTable" && node.arguments[0]) {
+          const def = evalValue(node.arguments[0], file);
+          if (def && typeof def === "object" && typeof def.name === "string" && Array.isArray(def.columns)) {
+            const columns = def.columns.map((column) => column && column.name).filter((name) => typeof name === "string");
+            const existing = tables.get(def.name);
+            if (existing) {
+              for (const column of columns) existing.columns.add(column);
+            } else {
+              tables.set(def.name, { name: def.name, columns: new Set(columns), file, node: node.arguments[0] });
+            }
+          }
+        }
         for (const arg of node.arguments) scanValue(evalValue(arg, file), arg, file);
         return;
       }

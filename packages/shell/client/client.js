@@ -5706,6 +5706,8 @@ var require_data_panels = __commonJS({
       var indexReqRef = ctx.indexReqRef, reqRef = ctx.reqRef;
       var tableColumns = ctx.tableColumns, tableLabel = ctx.tableLabel, colLabel = ctx.colLabel, loadTables = ctx.loadTables;
       var defaultGroupId = ctx.defaultGroupId, groupIsOpen = ctx.groupIsOpen;
+      var persistenceOf = ctx.persistenceOf, persistenceText = ctx.persistenceText, persistenceBadge = ctx.persistenceBadge;
+      var refresh = ctx.refresh, selectTable = ctx.selectTable;
       function showRows() {
         indexReqRef.current++;
         setIndex(null);
@@ -6357,7 +6359,7 @@ var require_data_view = __commonJS({
             if (toastTimer.current) clearTimeout(toastTimer.current);
           };
         }, []);
-        function selectTable2(name) {
+        function selectTable(name) {
           if (name === active) return;
           reqRef.current++;
           setActive(name);
@@ -6442,11 +6444,11 @@ var require_data_view = __commonJS({
         if (tables) {
           for (var i = 0; i < tables.length; i++) if (tables[i].name === active) current = tables[i];
         }
-        function persistenceOf2(tb) {
+        function persistenceOf(tb) {
           var p = tb && tb.persistence;
           return p === "persistent" || p === "ephemeral" ? p : "undeclared";
         }
-        function persistenceText2(p) {
+        function persistenceText(p) {
           if (p === "persistent") return t.persistPersistent;
           if (p === "ephemeral") return t.persistEphemeral;
           return t.persistUndeclared;
@@ -6456,13 +6458,13 @@ var require_data_view = __commonJS({
           if (p === "ephemeral") return t.persistEphemeralNote;
           return t.persistUndeclaredNote;
         }
-        function persistenceBadge2(tb) {
-          var p = persistenceOf2(tb);
+        function persistenceBadge(tb) {
+          var p = persistenceOf(tb);
           return h2("span", {
             key: "persist",
             className: P + "-persist is-" + p,
             title: fmt(t.persistHint, { note: persistenceNote(p) })
-          }, persistenceText2(p));
+          }, persistenceText(p));
         }
         function tableLabel(tb) {
           var label = tb && tb.label;
@@ -6770,7 +6772,12 @@ var require_data_view = __commonJS({
           colLabel,
           loadTables,
           defaultGroupId,
-          groupIsOpen
+          groupIsOpen,
+          persistenceOf,
+          persistenceText,
+          persistenceBadge,
+          refresh,
+          selectTable
         });
         var showRows = panels.showRows, showFields = panels.showFields, showIndex = panels.showIndex;
         var renderIndex = panels.renderIndex, renderFields = panels.renderFields;
@@ -6826,7 +6833,7 @@ var require_data_view = __commonJS({
                 h2(
                   "div",
                   { className: P + "-headmain" },
-                  h2("h2", null, icon("database"), tableLabel(current), h2("span", { className: P + "-code" }, active), current ? persistenceBadge2(current) : null),
+                  h2("h2", null, icon("database"), tableLabel(current), h2("span", { className: P + "-code" }, active), current ? persistenceBadge(current) : null),
                   h2(
                     "div",
                     { className: P + "-sub" },
@@ -6834,7 +6841,7 @@ var require_data_view = __commonJS({
                     current && current.deletedCount ? " \xB7 " + fmt(t.deletedCount, { n: current.deletedCount }) : "",
                     " \xB7 " + t.subtitle
                   ),
-                  current && persistenceOf2(current) === "undeclared" ? h2("div", { className: P + "-persisttip" }, t.persistUndeclaredTip) : null
+                  current && persistenceOf(current) === "undeclared" ? h2("div", { className: P + "-persisttip" }, t.persistUndeclaredTip) : null
                 ),
                 h2("button", {
                   type: "button",

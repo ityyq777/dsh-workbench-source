@@ -152,7 +152,7 @@ const recovered = await settle(sets);
 assert.equal(text(recovered).includes('保险箱已锁定'), false, '解锁后提示卡消失');
 assert.equal(text(recovered).includes('读取集合…'), false, '解锁后重新发起了列表请求并完成');
 assert.equal(text(recovered).includes('迟到的集合'), false, '丢弃的那份迟到响应不会借着解锁复活');
-assert.match(text(recovered), /还没有集合/, '解锁后展示的是真实后端结果');
+assert.match(text(recovered), /还没有凭据集/, '解锁后展示的是真实后端结果');
 
 // F. 源码契约：凭据/集合/分组页都接守卫，锁定时不保留明文/弹窗/列表状态。
 for (const file of ['secrets', 'groups', 'sets']) {
@@ -165,15 +165,18 @@ for (const file of ['secrets', 'groups', 'sets']) {
 const setsCode = readFileSync(resolve(root, 'packages/addons/vault/client/views/sets.cjs'), 'utf8');
 assert.doesNotMatch(setsCode, /var readOnly = guard\.locked;/, '集合页不再保留只读列表分支');
 assert.match(setsCode, /load\(\);\n  \}, \[guard\.ready, guard\.locked\]\);/, '集合页解锁后才加载列表');
-for (const clear of ['listS[1]({ loading: false, items: [], error: "" })', 'detailS[1]({ setId: "", secrets: [], groups: [], error: "" })', 'draftS[1](null)', 'pickS[1]([])', 'delS[1](null)']) {
+// 0.7.40 起勾选态拆成 secretsS/groupsS 两份（原 pickS 已删），锁定时两份都要清空。
+for (const clear of ['listS[1]({ loading: false, items: [], error: "" })', 'detailS[1]({ setId: "", secrets: [], groups: [], error: "" })', 'draftS[1](null)', 'secretsS[1]([])', 'groupsS[1]([])', 'delS[1](null)']) {
   assert.ok(setsCode.includes(clear), '集合页锁定时必须清空：' + clear);
 }
 const secretsCode = readFileSync(resolve(root, 'packages/addons/vault/client/views/secrets.cjs'), 'utf8');
-for (const clear of ['revealS[1](null)', 'unlockS[1](null)', 'editingS[1](false)', 'showSecretS[1](false)']) {
+// 揭示态收在 ui/reveal.cjs 里，锁定时调用其 close()（内部清空明文与密码），不再单独 setState。
+for (const clear of ['reveal.close()', 'unlockS[1](null)', 'editingS[1](false)', 'showSecretS[1](false)']) {
   assert.ok(secretsCode.includes(clear), '锁定时必须清空：' + clear);
 }
 const groupsCode = readFileSync(resolve(root, 'packages/addons/vault/client/views/groups.cjs'), 'utf8');
-for (const clear of ['openS[1](null)', 'createS[1](null)', 'delS[1](null)']) assert.ok(groupsCode.includes(clear), '锁定时必须收起：' + clear);
+// 0.7.40 起新建/编辑合成一个 formS，另有关联对象只读弹层 subjectsS 与揭示态。
+for (const clear of ['formS[1](null)', 'delS[1](null)', 'subjectsS[1](null)', 'reveal.close()']) assert.ok(groupsCode.includes(clear), '锁定时必须收起：' + clear);
 
 // 页面里的 10ms 轮询在测试结束前仍会触发，直接结束进程，避免关库后再被轮询读到。
 console.log('VAULT LOCK PASS: 凭据/集合/分组页未解锁只给提示卡、锁定时清空列表/详情/弹窗且不发请求、迟到响应不回填、重新解锁自动恢复');

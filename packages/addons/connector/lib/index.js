@@ -1,7 +1,7 @@
 /**
  * wb-addon-connector：把外部内容接入工作台。
  * 只有来源定义参与云同步；cursor、secret_id、条目与运行记录都留在本机。
- * 当前版本：0.1.21（以 package.json 为准）。
+ * 当前版本：0.1.23（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { ensureSchema, bindClock } from "./db/db.js";

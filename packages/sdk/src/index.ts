@@ -6,6 +6,8 @@
 
 import type { DomainRoleDef } from "./roles.js";
 export { parseDomainRoles, type DomainRoleDef } from "./roles.js";
+import { validateSharedTables, type DomainSharedTableDecl, type DomainTableDecl } from "./domain-tables.js";
+export * from "./domain-tables.js";
 
 export interface DomainViewTitle {
   zh: string;
@@ -576,47 +578,6 @@ export interface DomainHookResponse {
 
 export type DomainHookHandler = (req: DomainHookRequest) => DomainHookResponse | Promise<DomainHookResponse>;
 
-/**
- * 声明一张表里某一列的元信息。只影响宿主数据浏览页的展示与输出，
- * 不参与建表：列的真实结构仍以 PRAGMA table_info 为准。
- */
-export interface DomainTableColumnDecl {
-  /** 真实列名 */
-  name: string;
-  /** 中文展示名；缺省时直接用列名 */
-  label?: string;
-  /** 默认不在「行数据」页签显示（字段页签仍列出）；用于长文本、二进制一类 */
-  hidden?: boolean;
-  /** 输出层掩码：命中时值替换为 ***；宿主直读与透传插件结果都会再掩一次码 */
-  mask?: boolean;
-}
-
-/** 表的数据性质：`persistent` 随备份与云同步，`ephemeral` 只在本机；未声明一律按临时处理。 */
-export type DomainTablePersistence = "persistent" | "ephemeral";
-
-/**
- * 声明一张可供宿主数据浏览页读取的表。
- * 字符串写法 `"tasks"` 等价 `{ name: "tasks" }`：只给名字即「未声明」，不进同步与备份。
- */
-export interface DomainTableDecl {
-  /** 真实表名（必须是本域建的表） */
-  name: string;
-  /** 数据性质：persistent=随备份/同步，ephemeral=仅本机。必填，缺省按未声明处理 */
-  persistence: DomainTablePersistence;
-  /** 备份 payload 承载本表行的键名：缺省=表名，`null`=内嵌在其它记录里、不可单表勾选。 */
-  backupKey?: string | null;
-  /** 中文展示名 */
-  label?: string;
-  /** 一句话说明，展示在表头下方 */
-  desc?: string;
-  /** 默认排序列；缺省用主键列 */
-  sort?: string;
-  /** 只读声明：本期宿主统一只读，声明出来是为了明确语义与文档 */
-  readonly?: boolean;
-  /** 列元信息（可选）；未声明的列按真实结构生成 */
-  columns?: Array<string | DomainTableColumnDecl>;
-}
-
 /** 业务域定义：DSH 插件 apply() 里交给宿主。 */
 export interface DomainDef {
   /** 稳定 id，如 wb-addon-tasks；用于 DOM / action 归属 / 跨插件探测 */
@@ -630,6 +591,8 @@ export interface DomainDef {
    * 声明成对象时可以给出中文名、说明、默认排序列与列掩码。
    */
   tables?: Array<string | DomainTableDecl>;
+  /** 跨域共享表：读写他域建的表须在此登记；字符串=只读，写要用 { name, access: "write" }。 */
+  sharedTables?: Array<string | DomainSharedTableDecl>;
   /**
    * npm 更新来源：宿主「插件」页据此检查新版本并给一键安装入口；只接受官方 npm registry。
    * 不声明就只能在插件市场里手装。
@@ -701,6 +664,8 @@ export function assertDomainDef(def: DomainDef): boolean {
   if (!String(d.version ?? "").trim()) fail("version 不能为空");
   if (!Array.isArray(d.tables) || d.tables.length === 0) fail("tables 必须是非空数组");
   else if (d.tables.some(badTable)) fail("tables 每项须是表名或带 name 的对象");
+  const sharedError = validateSharedTables(d.sharedTables);
+  if (sharedError) fail(sharedError);
   if (d.actions !== undefined && !Array.isArray(d.actions)) fail("actions 必须是数组");
   if (d.sync !== undefined && !Array.isArray(d.sync && d.sync.tables)) fail("sync.tables 必须是数组");
   if (records !== undefined && !Array.isArray(records)) fail("capability.records 必须是数组");

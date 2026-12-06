@@ -2,7 +2,7 @@
  * 任务记录业务插件（DSH 原生插件）。
  * 所有业务逻辑都在本地 SQLite 完成；云端只负责备份。
  * 宿主由 dsh-workbench 提供，通过 ctx.workbench.registerDomain 注册。
- * 当前版本：5.13.6（以 package.json 为准）。
+ * 当前版本：5.13.7（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -87,6 +87,12 @@ export function apply(ctx) {
           { name: "task_timeline_link", persistence: "persistent", backupKey: "taskTimelineLinks" },
           { name: "task_workspace", persistence: "persistent", backupKey: "taskWorkspaces" },
           { name: "task_workspace_link", persistence: "persistent", backupKey: "taskWorkspaceLinks" },
+        ],
+        // 标签表属 wb-addon-tags：任务会新建标签、读写映射并在启动时登记来源，故显式共享（write 才允许写）。
+        sharedTables: [
+          { name: "tag", access: "write" },
+          { name: "tag_mapping", access: "write" },
+          { name: "tag_source", access: "write" },
         ],
         // 配置声明交给宿主：宿主据此建 host_config_scheme、渲染统一配置页并迁移旧 task_config_scheme。
         config: configDecl(),

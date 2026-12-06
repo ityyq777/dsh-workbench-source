@@ -69,25 +69,12 @@ export function ensureSchema(db, log) {
     report.droppedDependencyTable = true;
   }
 
-  // 旧库补列/删列必须先完成，再补建当前 schema 的索引。
+  // 旧库补列/删列必须先完成，再补建当前 schema 的索引（createSchema 内按声明幂等执行）。
   ensureTaskColumns(db, report);
   ensureNodeColumns(db, report);
   createSchema(db);
-  if (hasColumn(db, "task", "created_at")) {
-    try {
-      db.exec("CREATE INDEX IF NOT EXISTS idx_task_dedupe ON task(dedupe_key) WHERE dedupe_key IS NOT NULL");
-    } catch (e) {
-      if (log) log("[tasks] 索引补建失败：" + String((e && e.message) || e));
-    }
-  }
   seedDefaultTree(db);
-  if (hasColumn(db, "task", "priority") && hasColumn(db, "task", "status")) {
-    try {
-      normalizePriorities(db, report);
-    } catch (e) {
-      if (log) log("[tasks] 优先级回填失败：" + String((e && e.message) || e));
-    }
-  }
+  if (hasColumn(db, "task", "priority") && hasColumn(db, "task", "status")) normalizePriorities(db, report);
   metaSet(db, "task_schema_version", "6");
   metaSet(db, "task_migration_report", JSON.stringify(report));
   if (log) log("[tasks] migration", report);

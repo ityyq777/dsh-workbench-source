@@ -6674,7 +6674,7 @@ var GLYPHS = ICONSET.ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.7.42",
+    version: "0.7.43",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

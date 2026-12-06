@@ -251,7 +251,9 @@ assert(migrateLegacyForDomain(legacyCenter, legacyDb, MAIL) === null, "没有旧
 // ── 6. 同步与备份归属 ──
 const syncDomain = hostConfigSyncDomain(legacyCenter);
 assert(syncDomain.id === "wb-shell-config", "同步伪域 id 固定");
-assert(syncDomain.sync.tables[0].name === "host_config_scheme" && syncDomain.sync.tables[0].mode === "row", "按行同步统一表");
+assert(syncDomain.sync.tables[0].name === "host_config_scheme", "同步统一方案表");
+// 0.31.1 起策略 id 缺省即 row（见 sync-strategies.ts 的 "row" 默认），不再要求显式写 mode。
+assert((syncDomain.sync.tables[0].mode ?? "row") === "row", "按行同步统一表（缺省即 row）");
 const pokeEvents = legacyEvents.length;
 syncDomain.sync.tables[0].afterApply({ row: { domain: TASKS } });
 assert(legacyEvents.length === pokeEvents + 1, "远端应用后要广播一次让插件刷新");

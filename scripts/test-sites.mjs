@@ -372,7 +372,12 @@ for (const name of [
 }
 
 // 客户端契约：根节点行不再渲染、移动模式开关复用共享控件、根级放置区与拖拽语义存在。
-const clientSrc = readFileSync(new URL("../packages/addons/sites/client/client.src.cjs", import.meta.url), "utf8");
+// 客户端已按目录树/弹窗/主体拆分（client.src.cjs 只剩注册），断言按整包拼接读取，避免拆一次就误报。
+const clientSrc = ["client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]
+  .map(function (rel) {
+    return readFileSync(new URL("../packages/addons/sites/client/" + rel, import.meta.url), "utf8");
+  })
+  .join("\n");
 assert(!clientSrc.includes('className: "wbs-caret plain"'), "目录树不再渲染根节点行");
 assert(clientSrc.includes("wbs-rootdrop") && clientSrc.includes("onDropRoot"), "目录树有根级放置区");
 assert(clientSrc.includes("draggable: moveMode"), "仅移动模式开启时节点可拖");

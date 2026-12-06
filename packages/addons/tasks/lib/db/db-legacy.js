@@ -3,7 +3,7 @@
  *
  * 从 db.js 拆出，纯结构调整，行为不变（2026-11-09）。
  */
-import { quoteIdent, dropIndexesFor, now, newId, idOf, todayStr, dateText, timeMs, tableExists, columnsOf, hasColumn, metaGet, metaSet, tx, insertNode, createSchema, seedDefaultTree } from "./db-core.js";
+import { quoteIdent, dropIndexesFor, now, newId, idOf, todayStr, dateText, timeMs, tableExists, columnsOf, hasColumn, metaGet, metaSet, tx, insertNode, createSchema, seedDefaultTree, ensureColumns, TASK_TABLE_DEF, NODE_TABLE_DEF } from "./db-core.js";
 
 function legacyName(base, ts) {
   const d = new Date(ts);
@@ -380,12 +380,11 @@ function dropTaskTypeColumn(db, report) {
   report.droppedTypeColumn = true;
 }
 
-/** 旧库补 task_node.description（表描述）；新库由 NODE_DDL 直接建好。 */
+/** 旧库按声明补齐 task_node 缺列（表描述等）；新库由 NODE_DDL 直接建好。 */
 export function ensureNodeColumns(db, report) {
   if (!tableExists(db, "task_node")) return;
-  if (hasColumn(db, "task_node", "description")) return;
-  db.exec("ALTER TABLE task_node ADD COLUMN description TEXT NOT NULL DEFAULT ''");
-  if (report) report.nodeDescriptionAdded = true;
+  const result = ensureColumns(db, "task_node", NODE_TABLE_DEF.columns);
+  if (report && result.added.indexOf("description") >= 0) report.nodeDescriptionAdded = true;
 }
 
 /** 原子删除任务手动排序；失败时恢复索引与列，保留所有任务数据。 */
@@ -407,11 +406,7 @@ function dropTaskSortColumn(db, report) {
 export function ensureTaskColumns(db, report) {
   if (!tableExists(db, "task") || !hasColumn(db, "task", "created_at")) return;
   dropTaskSortColumn(db, report || {});
-  if (!hasColumn(db, "task", "dedupe_key")) db.exec("ALTER TABLE task ADD COLUMN dedupe_key TEXT");
-  if (!hasColumn(db, "task", "review")) db.exec("ALTER TABLE task ADD COLUMN review TEXT NOT NULL DEFAULT ''");
-  if (!hasColumn(db, "task", "owner")) db.exec("ALTER TABLE task ADD COLUMN owner TEXT");
-  if (!hasColumn(db, "task", "claimed_at")) db.exec("ALTER TABLE task ADD COLUMN claimed_at INTEGER");
-  if (!hasColumn(db, "task", "claim_token")) db.exec("ALTER TABLE task ADD COLUMN claim_token TEXT");
+  ensureColumns(db, "task", TASK_TABLE_DEF.columns);
   dropTaskTypeColumn(db, report || {});
 }
 

@@ -6,60 +6,79 @@
  * 标签本体与 tag_mapping 归 wb-addon-tags 所有；本插件只读写 item_type='site' 的映射。
  */
 
+import { createTableSql, defineTable, ensureTable, tableColumns } from "../../../lib/backend/schema.js";
+
 export const SITE_TABLE = "site";
 export const NODE_TABLE = "site_node";
 export const NODE_MAPPING_TABLE = "site_node_mapping";
 
-export const SITE_DDL = [
-  "CREATE TABLE IF NOT EXISTS site (" +
-    "id TEXT PRIMARY KEY," +
-    "site_name TEXT NOT NULL DEFAULT '未命名'," +
-    "description TEXT NOT NULL DEFAULT ''," +
-    "bindable INTEGER NOT NULL DEFAULT 1," +
-    "site_link TEXT," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE INDEX IF NOT EXISTS idx_site_updated_at ON site(updated_at);",
-  "CREATE INDEX IF NOT EXISTS idx_site_created_at ON site(created_at);",
-  "CREATE INDEX IF NOT EXISTS idx_site_name ON site(site_name);",
+const SITE_SCHEMA = [
+  defineTable({
+    name: SITE_TABLE,
+    columns: [
+      { name: "id", type: "TEXT", primaryKey: true },
+      { name: "site_name", type: "TEXT", notNull: true, default: "未命名" },
+      { name: "description", type: "TEXT", notNull: true, default: "" },
+      { name: "bindable", type: "INTEGER", notNull: true, default: 1 },
+      { name: "site_link", type: "TEXT" },
+      { name: "created_at", type: "INTEGER", notNull: true },
+      { name: "updated_at", type: "INTEGER", notNull: true },
+      { name: "deleted_at", type: "INTEGER" },
+      { name: "rev", type: "INTEGER", notNull: true, default: 1 },
+    ],
+    indexes: [
+      "CREATE INDEX IF NOT EXISTS idx_site_updated_at ON site(updated_at);",
+      "CREATE INDEX IF NOT EXISTS idx_site_created_at ON site(created_at);",
+      "CREATE INDEX IF NOT EXISTS idx_site_name ON site(site_name);",
+    ],
+  }),
+  defineTable({
+    name: NODE_TABLE,
+    columns: [
+      { name: "id", type: "TEXT", primaryKey: true },
+      { name: "name", type: "TEXT", notNull: true },
+      { name: "description", type: "TEXT", notNull: true, default: "" },
+      { name: "parent_id", type: "TEXT", notNull: true, default: "0" },
+      { name: "path", type: "TEXT", notNull: true },
+      { name: "sort", type: "INTEGER", notNull: true, default: 0 },
+      { name: "depth", type: "INTEGER", notNull: true, default: 0 },
+      { name: "created_at", type: "INTEGER", notNull: true },
+      { name: "updated_at", type: "INTEGER", notNull: true },
+      { name: "deleted_at", type: "INTEGER" },
+      { name: "rev", type: "INTEGER", notNull: true, default: 1 },
+    ],
+    indexes: [
+      "CREATE INDEX IF NOT EXISTS idx_site_node_parent ON site_node(parent_id);",
+      "CREATE INDEX IF NOT EXISTS idx_site_node_path ON site_node(path);",
+      "CREATE INDEX IF NOT EXISTS idx_site_node_sort ON site_node(parent_id, sort);",
+    ],
+  }),
+  defineTable({
+    name: NODE_MAPPING_TABLE,
+    columns: [
+      { name: "id", type: "TEXT", primaryKey: true },
+      { name: "site_id", type: "TEXT", notNull: true },
+      { name: "node_id", type: "TEXT", notNull: true },
+      { name: "created_at", type: "INTEGER", notNull: true },
+      { name: "updated_at", type: "INTEGER", notNull: true },
+      { name: "deleted_at", type: "INTEGER" },
+      { name: "rev", type: "INTEGER", notNull: true, default: 1 },
+    ],
+    indexes: [
+      "CREATE INDEX IF NOT EXISTS idx_site_node_mapping_site ON site_node_mapping(site_id);",
+      "CREATE INDEX IF NOT EXISTS idx_site_node_mapping_node ON site_node_mapping(node_id);",
+      "CREATE UNIQUE INDEX IF NOT EXISTS uk_site_node_mapping ON site_node_mapping(site_id, node_id) WHERE deleted_at IS NULL;",
+    ],
+  }),
 ];
 
-export const NODE_DDL = [
-  "CREATE TABLE IF NOT EXISTS site_node (" +
-    "id TEXT PRIMARY KEY," +
-    "name TEXT NOT NULL," +
-    "description TEXT NOT NULL DEFAULT ''," +
-    "parent_id TEXT NOT NULL DEFAULT '0'," +
-    "path TEXT NOT NULL," +
-    "sort INTEGER NOT NULL DEFAULT 0," +
-    "depth INTEGER NOT NULL DEFAULT 0," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE INDEX IF NOT EXISTS idx_site_node_parent ON site_node(parent_id);",
-  "CREATE INDEX IF NOT EXISTS idx_site_node_path ON site_node(path);",
-  "CREATE INDEX IF NOT EXISTS idx_site_node_sort ON site_node(parent_id, sort);",
-];
+/** 声明式表结构：建表、补列、索引都由此展开，供结构审计读取。 */
+export const SCHEMA_TABLES = SITE_SCHEMA;
 
-export const NODE_MAPPING_DDL = [
-  "CREATE TABLE IF NOT EXISTS site_node_mapping (" +
-    "id TEXT PRIMARY KEY," +
-    "site_id TEXT NOT NULL," +
-    "node_id TEXT NOT NULL," +
-    "created_at INTEGER NOT NULL," +
-    "updated_at INTEGER NOT NULL," +
-    "deleted_at INTEGER," +
-    "rev INTEGER NOT NULL DEFAULT 1" +
-    ");",
-  "CREATE INDEX IF NOT EXISTS idx_site_node_mapping_site ON site_node_mapping(site_id);",
-  "CREATE INDEX IF NOT EXISTS idx_site_node_mapping_node ON site_node_mapping(node_id);",
-  "CREATE UNIQUE INDEX IF NOT EXISTS uk_site_node_mapping ON site_node_mapping(site_id, node_id) WHERE deleted_at IS NULL;",
-];
+/** 兼容既有导出：由同一份声明生成。 */
+export const SITE_DDL = [createTableSql(SITE_SCHEMA[0])].concat(SITE_SCHEMA[0].indexes);
+export const NODE_DDL = [createTableSql(SITE_SCHEMA[1])].concat(SITE_SCHEMA[1].indexes);
+export const NODE_MAPPING_DDL = [createTableSql(SITE_SCHEMA[2])].concat(SITE_SCHEMA[2].indexes);
 
 let lastTs = 0;
 let clockNow = null;
@@ -114,14 +133,9 @@ function quoteIdent(name) {
 }
 
 export function columnsOf(db, name) {
-  if (!tableExists(db, name)) return [];
-  try {
-    return db.prepare("PRAGMA table_info(" + quoteIdent(name) + ")").all().map(function (r) {
-      return String(r.name);
-    });
-  } catch {
-    return [];
-  }
+  return tableColumns(db, name).map(function (item) {
+    return item.name;
+  });
 }
 
 export function tx(db, fn) {
@@ -285,13 +299,7 @@ export function ensureSchema(db, log) {
       throw new Error("检测到旧版 site_node（MPTT）表结构，当前迁移器尚未覆盖，请先备份 workbench.db");
     }
   }
-  for (const sql of SITE_DDL) db.exec(sql);
-  for (const sql of NODE_DDL) db.exec(sql);
-  // ALTER preserves every existing live/deleted row, timestamps, revisions and extra columns.
-  if (!columnsOf(db, NODE_TABLE).includes("description")) {
-    db.exec("ALTER TABLE site_node ADD COLUMN description TEXT NOT NULL DEFAULT ''");
-  }
-  for (const sql of NODE_MAPPING_DDL) db.exec(sql);
+  for (const table of SITE_SCHEMA) ensureTable(db, table);
   // 1.13.0 起站点不再维护账号实体：账号与外联两张表直接下线，历史数据不迁移。
   // 账号、登录名与凭据统一放在保险箱的分组/集合里，映射表 vault_binding 也归 vault 所有。
   for (const name of ["site_account", "site_account_external"]) {

@@ -1,6 +1,6 @@
 /**
  * 储物业务插件：记录物品、库存文本、存放位置、图片 URL 与可选标签。
- * 当前版本：1.7.4（以 package.json 为准）。
+ * 当前版本：1.7.5（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -44,6 +44,12 @@ export function apply(ctx) {
         // 物品记录随同步/备份走。
         tables: [
           { name: "storage", persistence: "persistent" },
+        ],
+        // 标签表属 wb-addon-tags：物品只读标签名，读写物品-标签映射并在启动/备份时登记来源。
+        sharedTables: [
+          { name: "tag", access: "read" },
+          { name: "tag_mapping", access: "write" },
+          { name: "tag_source", access: "write" },
         ],
         sync: storageSync,
         backupAfter: ["wb-addon-tags"],

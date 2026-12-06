@@ -1,6 +1,6 @@
 /**
  * 邮箱、文件夹、本地邮件、SMTP 发信与 IMAP 抓信。
- * 当前版本：0.12.8（以 package.json 为准）。
+ * 当前版本：0.12.9（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -70,6 +70,9 @@ export function apply(ctx) {
       { name: "mail_mailbox", persistence: "persistent", backupKey: "mailboxes" },
       { name: "mail_message", persistence: "persistent", backupKey: "messages" },
       { name: "mail_attachment", persistence: "persistent", backupKey: null },
+      // 本地草稿与投递队列只在本机：不参与云同步，也不进备份。
+      { name: "mail_draft", persistence: "ephemeral" },
+      { name: "mail_delivery", persistence: "ephemeral" },
     ],
     // 事件授权清单：没在这里声明的类型既推不出去也订不上（宿主「事件队列」页按它对账）。
     events: {

@@ -4,7 +4,7 @@
  * 节奏只由宿主调度器决定（lib/player.js）：界面走 SSE domain-event，桌面走 helper stdin。
  * 配置由宿主统一配置中心维护，本插件只声明 configDecl() 并通过 api.config 读生效值。
  * 与其他插件弱耦合：不 import 任何业务插件，agent 通过 danmaku.* action 操作弹幕库。
- * 当前版本：0.4.5（以 package.json 为准）。
+ * 当前版本：0.4.6（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 

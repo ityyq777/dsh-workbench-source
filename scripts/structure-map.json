@@ -69,6 +69,7 @@
         "tagging.js": "tagging/tagging.js",
         "tag-options.js": "tagging/tag-options.js",
         "backup.js": "infra/backup.js",
+        "backup-hooks.js": "infra/backup-hooks.js",
         "sync.js": "infra/sync.js",
         "config.js": "infra/config.js",
         "stats/difficulty-bins.js": "stats/difficulty-bins.js",
@@ -161,6 +162,7 @@
         "stats.js": "stats/stats.js",
         "overview.js": "stats/overview.js",
         "backup.js": "infra/backup.js",
+        "backup-hooks.js": "infra/backup-hooks.js",
         "config.js": "infra/config.js",
         "sync.js": "infra/sync.js",
         "infra/vault-link.js": "infra/vault-link.js",
@@ -203,6 +205,8 @@
         "tags.js": "domain/tags.js",
         "stats.js": "stats/stats.js",
         "backup.js": "infra/backup.js",
+        "backup-hooks.js": "infra/backup-hooks.js",
+        "backup-names.js": "infra/backup-names.js",
         "config.js": "infra/config.js",
         "sync.js": "infra/sync.js",
         "domain/sources.js": "domain/sources.js"
@@ -239,6 +243,7 @@
         "deletion.js": "domain/deletion.js",
         "tags.js": "domain/tags.js",
         "backup.js": "infra/backup.js",
+        "backup-hooks.js": "infra/backup-hooks.js",
         "config.js": "infra/config.js",
         "tagging/source.js": "tagging/source.js"
       }

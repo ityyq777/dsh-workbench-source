@@ -1,7 +1,7 @@
 /**
  * 站点业务插件（DSH 原生插件）。
  * 业务全部本地；云端只备份数据。标签能力通过 host.hasDomain 探测。
- * 当前版本：1.18.7（以 package.json 为准）。
+ * 当前版本：1.18.8（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -79,6 +79,12 @@ export function apply(ctx) {
           { name: "site", persistence: "persistent", backupKey: "sites" },
           { name: "site_node", persistence: "persistent", backupKey: "nodes" },
           { name: "site_node_mapping", persistence: "persistent", backupKey: "nodeMappings" },
+        ],
+        // 标签表属 wb-addon-tags：站点只读标签名，读写站点-标签映射并在启动时登记来源。
+        sharedTables: [
+          { name: "tag", access: "read" },
+          { name: "tag_mapping", access: "write" },
+          { name: "tag_source", access: "write" },
         ],
         // 配置项声明给宿主统一配置中心；旧 site_config_scheme 由其登记时自动迁移。
         config: configDecl(),

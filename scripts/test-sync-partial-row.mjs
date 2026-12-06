@@ -22,7 +22,8 @@ function hostDb() {
 function run(db, cloud) {
   return new SyncEngine({
     db,
-    domains: [{ id: "tags", sync: { tables: [{ name: "tag_mapping", mode: "row" }] } }],
+    // 未声明 persistence 的表不进同步清单，这里显式声明 persistent。
+    domains: [{ id: "tags", tables: [{ name: "tag_mapping", persistence: "persistent" }], sync: { tables: [{ name: "tag_mapping", mode: "row" }] } }],
     transport: cloud.transport,
     clock: new SyncClock(),
     userId: "owner",

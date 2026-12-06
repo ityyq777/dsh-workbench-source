@@ -28,6 +28,7 @@ import {
   syncModeOf,
 } from "./sync/sync.js";
 import { AuditLog } from "./infra/audit.js";
+import { createGuardedDb } from "./infra/db-guard/index.js";
 import {
   type BackupDomain,
 } from "./infra/backup.js";
@@ -75,7 +76,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.31.1";
+export const SHELL_VERSION = "0.32.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -443,7 +444,9 @@ export function apply(ctx: any): void {
 
     const setupApi: DomainSetupApi = {
       addon: { id: def.id, version: def.version, dir: "" },
-      db: state.db,
+      // 插件拿到的不是裸句柄：跨域读写在这里按 tables / sharedTables 白名单过一遍，
+      // 未声明先告警留痕，WB_DB_GUARD=enforce 时直接抛 CROSS_DOMAIN_TABLE。
+      db: createGuardedDb(state.db, def, { audit, actor: "plugin" }),
       shellVersion: SHELL_VERSION,
       hasDomain: (id: string) => domains.has(id),
       hasAddon: (id: string) => domains.has(id),

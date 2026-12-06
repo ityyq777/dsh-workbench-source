@@ -1,7 +1,7 @@
 /**
  * 标签业务插件（DSH 原生插件）。
  * 所有业务逻辑都在本地 SQLite 完成；云端只负责备份。
- * 当前版本：1.10.5（以 package.json 为准）。
+ * 当前版本：1.10.6（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -66,6 +66,8 @@ export function apply(ctx) {
         tables: [
           { name: "tag", persistence: "persistent", backupKey: "tags" },
           { name: "tag_mapping", persistence: "persistent", backupKey: "mappings" },
+          // 来源注册表只在本机 meta 库，不参与同步与备份；声明为 ephemeral 是给 db 白名单代理看的。
+          { name: "tag_source", persistence: "ephemeral" },
         ],
         sync: tagSync,
         // 配置项交给宿主配置中心：宿主负责表、方案、迁移与客户端配置视图。

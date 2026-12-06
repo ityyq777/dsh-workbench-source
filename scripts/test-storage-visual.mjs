@@ -152,7 +152,8 @@ for(const selector of ['.wbi-btn','.wbi-image']){
   assert.match(rule(selector+':enabled:active'),/background:var\(--wb-btn-active-bg\)/);
   assert.match(rule(selector+':focus-visible'),/outline:var\(--wb-btn-focus\);outline-offset:var\(--wb-btn-focus-offset\)/);
 }
-assert.match(rule('.wbi-btn.wbi-primary'),/color:var\(--dsw-alias-label-primary-inverted,#fff\)/);
+// 0.7.40 起样式不再写死色兜底：token 必须直接引用，缺变量时由主题层兜（见 AGENTS 界面红线 3）。
+assert.match(rule('.wbi-btn.wbi-primary'),/color:var\(--dsw-alias-label-primary-inverted\)/);
 assert.match(rule('.wbi-btn.wbi-primary:enabled:hover'),/var\(--wb-btn-primary-bg\)/);
 assert.match(rule('.wbi-btn.wbi-danger:enabled:hover'),/color:var\(--wb-btn-danger-fg\)/);
 assert.equal(rule('.wbi-danger'),'','danger does not color idle buttons red');

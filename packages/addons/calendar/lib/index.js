@@ -1,6 +1,6 @@
 /**
  * wb-addon-calendar：本地日历、事件、参与人与提醒。
- * 当前版本：0.1.23（以 package.json 为准）。
+ * 当前版本：0.1.24（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
