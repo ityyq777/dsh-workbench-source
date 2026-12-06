@@ -133,7 +133,10 @@ var CSS = [
   ".wb-immersive-main:has(.wb-fill)>.wb-inner{height:100%}",
   ".wb-inner>div:has(>.wb-fill){display:flex;flex-direction:column;height:100%;min-height:0}",
   ".wb-fill{flex:1 1 auto;min-height:0}",
-  "@media (max-width:760px){.wb-root{padding:16px}.wb-home-grid{grid-template-columns:1fr}.wb-home-cats{gap:16px}.wb-page-title h2{font-size:17px}.wb-immersive-bar{padding:calc(8px + var(--dsh-frame-top-clearance,0px)) 14px 8px}.wb-immersive-main{padding:10px 10px 18px}.wb-inner{gap:12px}.wb-immersive-title span:not(.wb-home-icon):not(.wb-badge){display:none}}",
+  // 窄屏把工作台页的内边距收到 16px；但全屏工作台（.wb-immersive）自己已经 inset:0 铺满，
+  // 这里必须排除它，否则窄屏会再套一圈 16px 内缩——顶栏背景与内容都离开窗口边缘，
+  // 两侧留出一条用不上的底色带。全屏视图的留白只由顶栏/主区内部 padding 提供。
+  "@media (max-width:760px){.wb-root{padding:16px}.wb-root.wb-immersive{padding:0}.wb-home-grid{grid-template-columns:1fr}.wb-home-cats{gap:16px}.wb-page-title h2{font-size:17px}.wb-immersive-bar{padding:calc(8px + var(--dsh-frame-top-clearance,0px)) 14px 8px}.wb-immersive-main{padding:10px 10px 18px}.wb-inner{gap:12px}.wb-immersive-title span:not(.wb-home-icon):not(.wb-badge){display:none}}",
   ".wb-backup{display:flex;flex-direction:column;gap:14px}",
   ".wb-backup-overview{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,color-mix(in oklab,var(--wb-accent) 7%,var(--wb-card)),var(--wb-card) 65%)}",
   ".wb-backup-overview-main{min-width:0;display:flex;flex-direction:column;gap:3px}",

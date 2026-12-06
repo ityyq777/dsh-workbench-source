@@ -1,7 +1,14 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.9 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.10 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.10 — 2026-12-06
+
+- 修窄屏全屏页两侧多出一圈内缩：`@media (max-width:760px)` 里的 `.wb-root{padding:16px}`
+  连 `.wb-root.wb-immersive` 一起命中，同优先级覆盖了 `.wb-immersive` 原本的 `padding:0`，
+  于是整块全屏工作台（含顶栏背景）在窗口里缩进 16px，两侧露出宿主底色、顶栏也不贴边。
+  现在窄屏分支显式排除全屏根，全屏视图的留白只由顶栏与主区内部 padding 提供。
 
 ## 0.35.9 — 2026-12-06
 

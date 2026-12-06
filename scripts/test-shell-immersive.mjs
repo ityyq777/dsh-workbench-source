@@ -62,6 +62,16 @@ assert.match(
 );
 assert.doesNotMatch(styles, /\.wb-immersive\{padding:var\(--dsh-frame-top-clearance/, "不得退回顶栏留白的旧形态");
 
+// 4b. 窄屏分支不得把 16px 页面内边距套到全屏根上：.wb-immersive 是 position:fixed;inset:0，
+//     一旦被窄屏的 .wb-root{padding:16px} 命中，整块全屏页（含顶栏背景）就会缩进窗口，
+//     两侧露出底色带 —— 用户看到的「两侧留白 + 顶栏两侧留白」就是这个。全屏视图的留白
+//     只能由 .wb-immersive-bar / .wb-immersive-main 的内部 padding 提供。
+assert.match(
+  styles,
+  /@media \(max-width:760px\)\{\.wb-root\{padding:16px\}\.wb-root\.wb-immersive\{padding:0\}/,
+  "全屏根必须排除窄屏 16px 内边距，否则整页缩进窗口、两侧留白",
+);
+
 // 5. 构建产物要带上同样的规则，避免源码改了、安装的 client.js 还是旧的。
 for (const marker of ["-webkit-app-region:no-drag", ".wb-immersive{position:fixed;inset:0"]) {
   assert.ok(bundle.includes(marker), `client.js 缺少标记 ${marker}，请先 pnpm build:clients`);
