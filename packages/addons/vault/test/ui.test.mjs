@@ -544,7 +544,7 @@ test("保存成功后弹窗关闭、列表出现新凭据；失败时保留弹�
 });
 
 // ── 站点「凭据集组」插槽贡献 ───────────────────────────────────────────────
-// 站点只放落点（host.Slot），入口与弹窗由保险箱贡献；这里锁住两件事：
+// 站点只放落点（kit.Slot 包一层宿主 Slot，宿主没提供时降级为空），入口与弹窗由保险箱贡献；这里锁住两件事：
 // 组件只认 kind=site（装在邮件等落点上要渲染成 null），以及关联只写 vault.bind/unbind。
 const SlotBindSiteGroups = require("../client/views/slot-bind-site-groups.cjs")({
   React: React,
@@ -611,7 +611,7 @@ test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边�
   const sitesClient = ["client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]
     .map((f) => fs.readFileSync(path.join(sitesClientDir, f), "utf8"))
     .join("\n");
-  assert.match(sitesClient, /h\(host\.Slot, \{\s*slot: "item\.actions",\s*item: \{ kind: "site", id: s\.id, title: s\.siteName \}/);
+  assert.match(sitesClient, /h\(Slot, \{\s*slot: "item\.actions",\s*item: \{ kind: "site", id: s\.id, title: s\.siteName \}/);
   // 站点不再有自己那套只读弹窗与按钮
   assert.doesNotMatch(sitesClient, /VaultGroupsModal/);
   assert.equal(fs.existsSync(path.join(process.cwd(), "packages/addons/sites/client/ui/vault-groups-modal.cjs")), false);

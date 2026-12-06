@@ -92,4 +92,18 @@ assert.equal(mounted.activeSchemeId, 's1');
 assert.equal(JSON.stringify(mounted.schemes), JSON.stringify([{ id: 's1', name: '本机配置', active: true }]));
 assert.equal(mounted.error, '');
 
+// 域 id 归一：视图习惯写短名，宿主配置中心只认完整 id；曾经短名直接 500 并一直用 fallback。
+configClient.invalidateConfig('wb-addon-sites');
+reply = () => Promise.resolve({ result: { values: { 'list.pageSize': 20 } } });
+calls = [];
+const shortValues = await configClient.readConfig(api, 'sites', { 'list.pageSize': 16 }, 0);
+assert.deepEqual(calls[0].args, { domain: 'wb-addon-sites' }, '短名应补成完整域 id 再请求');
+assert.equal(shortValues['list.pageSize'], 20, '短名也能读到宿主配置');
+configClient.invalidateConfig('sites');
+const beforeShort = calls.length;
+await configClient.readConfig(api, 'wb-addon-sites', { 'list.pageSize': 16 }, 30000);
+assert.equal(calls.length, beforeShort + 1, '短名失效应清掉同一份缓存（缓存键按归一后的域 id）');
+assert.equal(configClient.domainId('wb-addon-tasks'), 'wb-addon-tasks', '完整 id 原样透传');
+assert.equal(configClient.domainId('wb-shell'), 'wb-shell', '宿主域 id 原样透传');
+
 console.log('CONFIG CLIENT PASS: readConfig TTL/fallback, writeConfig cache, useConfig shape');

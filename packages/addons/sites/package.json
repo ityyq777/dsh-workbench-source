@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbench-sites",
-  "version": "1.18.9",
+  "version": "1.18.10",
   "private": true,
   "type": "module",
   "description": "个人工作台站点插件：目录树、链接与标签",
@@ -10,7 +10,7 @@
       "id": "wb-addon-sites",
       "title": "站点",
       "description": "站点 + 统计/记录两个视图：目录树、链接与标签；配置项由宿主统一配置中心渲染",
-      "version": "1.18.9",
+      "version": "1.18.10",
       "minShell": "0.21.0",
       "tables": [
         "site",

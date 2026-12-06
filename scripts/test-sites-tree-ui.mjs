@@ -270,6 +270,68 @@ rt.rerender();
 assert(byClass(rt.tree, "wbs-tree").length === 1, "展开后左树回来");
 assert(walk(byClass(rt.tree, "wbs-crumbs")[0], []).some(function (n) { return n === "工作"; }), "折叠不丢选中目录");
 
+// 回归：列表里有记录时才会渲染表格行。拆分后插槽曾写成裸 host.Slot，
+// 变量不在作用域就整页抛 ReferenceError，把记录页打崩；这里用全新沙箱首屏就带记录。
+const rowApi = {
+  call(action, args) {
+    if (action === "sites.list")
+      return Promise.resolve({
+        ok: true,
+        result: {
+          total: 1,
+          records: [
+            {
+              id: "s-row-1",
+              siteName: "示例站点",
+              defaultLink: "https://example.com/",
+              dirIds: [],
+              siteLinks: [],
+              dirs: [],
+              tags: [],
+              createTime: "2026-01-01 00:00:00",
+              updateTime: "2026-01-02 00:00:00",
+            },
+          ],
+        },
+      });
+    return api.call(action, args);
+  },
+  subscribe() {
+    return function () {};
+  },
+};
+const rt2 = createReact();
+let registered2 = null;
+loadCjs(
+  new URL("../packages/addons/sites/client/client.src.cjs", import.meta.url).pathname,
+  { react: rt2.React },
+  {
+    window: {
+      __WB_HOST__: {
+        registerAddon(def) {
+          registered2 = def;
+        },
+      },
+    },
+    document: documentStub,
+    __ADDON_VERSION__: "1.0.0-test",
+    fetch: undefined,
+    setTimeout,
+    clearTimeout,
+  },
+);
+const view2 = registered2.views.find(function (v) { return v.id === "sites"; });
+rt2.mount(view2.component, { api: rowApi, lang: "zh" });
+for (let i = 0; i < 4; i++) {
+  await flush();
+  rt2.rerender();
+}
+const rowNodes = walk(rt2.tree, []);
+assert(rowNodes.some(function (n) { return n === "示例站点"; }), "有记录时渲染出站点行");
+const actions2 = byClass(rt2.tree, "wbs-actions");
+assert(actions2.length === 1, "行的操作区渲染出来");
+assert(actions2[0].children.length === 5, "宿主没提供 Slot 时插槽降级为空，不吞掉其它按钮");
+
 // 样式契约：表头 sticky、分页贴底、树内独立滚动、窄屏分栏转纵向、旧页头规则已删
 const { createRequire } = await import("node:module");
 const stylesText = createRequire(import.meta.url)("../packages/addons/sites/client/ui/styles.cjs");

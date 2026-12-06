@@ -29,6 +29,17 @@ var listeners = new Map();
 var events = null;
 var eventRefs = 0;
 
+/**
+ * 域 id 归一：视图里习惯写短名（"sites"、"tasks"），宿主配置中心只认完整域 id
+ * （"wb-addon-sites"）。归一位于入口，缓存键与订阅键也因此统一，避免同一域读两次。
+ */
+function domainId(raw) {
+  var id = String(raw == null ? "" : raw).trim();
+  if (!id) return id;
+  if (id.indexOf("wb-addon-") === 0 || id === "wb-shell" || id.indexOf("wb-shell") === 0) return id;
+  return "wb-addon-" + id;
+}
+
 function mergeValues(fallback, values) {
   var out = {};
   var base = fallback && typeof fallback === "object" ? fallback : {};
@@ -114,6 +125,7 @@ function loadSnapshot(api, domain) {
  * 命中 TTL 缓存直接返回；失败时用 fallback 合并上次缓存，绝不因此抛错挡住界面。
  */
 function readConfig(api, domain, fallback, ttlMs) {
+  domain = domainId(domain);
   var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
   var hit = cache.get(domain);
   if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
@@ -139,6 +151,7 @@ function readConfig(api, domain, fallback, ttlMs) {
 
 /** 写入配置（悬浮球拖动后保存位置这类单点写入），成功后同步本地缓存。 */
 function writeConfig(api, domain, values) {
+  domain = domainId(domain);
   return callHost(api, "wb.configCenterSet", { domain: domain, values: values || {} }).then(function (body) {
     var snapshot = toSnapshot(body);
     storeSnapshot(domain, snapshot);
@@ -149,6 +162,7 @@ function writeConfig(api, domain, values) {
 
 /** 手动作废某域缓存：外部已有事件通道时调它，下次读取自然回到宿主。 */
 function invalidateConfig(domain) {
+  domain = domainId(domain);
   cache.delete(domain);
 }
 
@@ -157,6 +171,7 @@ function invalidateConfig(domain) {
  * 浏览器没有 EventSource 时不建立连接，仅保留 TTL 兜底；返回退订函数。
  */
 function subscribeConfigChange(api, domain, cb) {
+  domain = domainId(domain);
   if (typeof window === "undefined" || typeof window.EventSource !== "function") return function () {};
   var set = listeners.get(domain);
   if (!set) {
@@ -205,6 +220,7 @@ function subscribeConfigChange(api, domain, cb) {
  */
 function useConfig(api, domain, fallback, ReactImpl) {
   var R = ReactImpl || React;
+  domain = domainId(domain);
   // 首帧形状：不依赖 useMemo，隔离渲染环境只实现 useState/useEffect 也能工作。
   var initial = {
     ready: false,
@@ -260,6 +276,7 @@ function useConfig(api, domain, fallback, ReactImpl) {
 }
 
 module.exports = {
+  domainId: domainId,
   useConfig: useConfig,
   readConfig: readConfig,
   writeConfig: writeConfig,

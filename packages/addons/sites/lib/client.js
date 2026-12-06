@@ -3616,6 +3616,12 @@ var require_config_client = __commonJS({
     var listeners = /* @__PURE__ */ new Map();
     var events = null;
     var eventRefs = 0;
+    function domainId(raw) {
+      var id = String(raw == null ? "" : raw).trim();
+      if (!id) return id;
+      if (id.indexOf("wb-addon-") === 0 || id === "wb-shell" || id.indexOf("wb-shell") === 0) return id;
+      return "wb-addon-" + id;
+    }
     function mergeValues(fallback, values) {
       var out = {};
       var base = fallback && typeof fallback === "object" ? fallback : {};
@@ -3685,6 +3691,7 @@ var require_config_client = __commonJS({
       return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
     }
     function readConfig(api, domain, fallback, ttlMs) {
+      domain = domainId(domain);
       var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
       var hit = cache.get(domain);
       if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
@@ -3718,6 +3725,7 @@ var require_config_client = __commonJS({
       );
     }
     function writeConfig(api, domain, values) {
+      domain = domainId(domain);
       return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
         var snapshot = toSnapshot(body);
         storeSnapshot(domain, snapshot);
@@ -3726,9 +3734,11 @@ var require_config_client = __commonJS({
       });
     }
     function invalidateConfig(domain) {
+      domain = domainId(domain);
       cache.delete(domain);
     }
     function subscribeConfigChange(api, domain, cb) {
+      domain = domainId(domain);
       if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
       };
       var set = listeners.get(domain);
@@ -3776,6 +3786,7 @@ var require_config_client = __commonJS({
     }
     function useConfig(api, domain, fallback, ReactImpl) {
       var R = ReactImpl || React2;
+      domain = domainId(domain);
       var initial = {
         ready: false,
         values: mergeValues(fallback, null),
@@ -3829,6 +3840,7 @@ var require_config_client = __commonJS({
       return current;
     }
     module2.exports = {
+      domainId,
       useConfig,
       readConfig,
       writeConfig,
@@ -4509,12 +4521,20 @@ var require_kit = __commonJS({
       return value;
     }
     function hostHasAddon(id) {
-      var host2 = typeof window !== "undefined" ? window.__WB_HOST__ : null;
-      var list = host2 && host2.addons;
+      var host = typeof window !== "undefined" ? window.__WB_HOST__ : null;
+      var list = host && host.addons;
       if (!Array.isArray(list)) return true;
       return list.some(function(a) {
         return a && a.id === id && a.enabled !== false;
       });
+    }
+    function hostNow() {
+      return typeof window !== "undefined" ? window.__WB_HOST__ || null : null;
+    }
+    function Slot(props) {
+      var host = hostNow();
+      if (!host || typeof host.Slot !== "function") return null;
+      return h2(host.Slot, props);
     }
     function errText(e) {
       if (!e) return "\u672A\u77E5\u9519\u8BEF";
@@ -4577,6 +4597,8 @@ var require_kit = __commonJS({
       icons,
       COPY,
       text,
+      hostNow,
+      Slot,
       hostHasAddon,
       errText,
       callApi,
@@ -5074,6 +5096,7 @@ var require_sites_body = __commonJS({
     var Icon2 = kit.Icon;
     var text = kit.text;
     var hostHasAddon = kit.hostHasAddon;
+    var Slot = kit.Slot;
     var errText = kit.errText;
     var callApi = kit.callApi;
     var pathLabel = kit.pathLabel;
@@ -5715,7 +5738,7 @@ var require_sites_body = __commonJS({
                       h2("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " \xB7 " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function() {
                         setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" });
                       } }, h2(Icon2, { name: "folder", size: 12 })),
-                      h2(host.Slot, {
+                      h2(Slot, {
                         slot: "item.actions",
                         item: { kind: "site", id: s.id, title: s.siteName },
                         lang,
@@ -6160,8 +6183,8 @@ var SP = require_split_panel();
 var createOverlay = require_overlay();
 var staged = require_staged_dialog();
 (function() {
-  var host2 = window.__WB_HOST__;
-  if (!host2) {
+  var host = window.__WB_HOST__;
+  if (!host) {
     console.error("[wb-addon-sites] \u7F3A\u5C11 window.__WB_HOST__\uFF0C\u65E0\u6CD5\u6CE8\u518C\u7AD9\u70B9\u89C6\u56FE");
     module.exports = { name: "dsh-workbench-sites", inject: [], apply: function() {
     } };
@@ -6198,9 +6221,9 @@ var staged = require_staged_dialog();
     return h2(SitesViewBody, Object.assign({}, props, { cfg: cfg.values }));
   }
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
-  host2.registerAddon({
+  host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.18.9",
+    version: "1.18.10",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },

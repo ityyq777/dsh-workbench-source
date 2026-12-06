@@ -30,6 +30,18 @@ function hostHasAddon(id) {
   return list.some(function (a) { return a && a.id === id && a.enabled !== false; });
 }
 
+// 宿主桥延迟读取：模块加载时 window.__WB_HOST__ 可能还没挂上（预览页、测试桩同理）。
+function hostNow() {
+  return typeof window !== "undefined" ? window.__WB_HOST__ || null : null;
+}
+
+// 插槽落点：宿主没提供 Slot 时渲染空，而不是让整页在 rows.map 里抛 ReferenceError。
+function Slot(props) {
+  var host = hostNow();
+  if (!host || typeof host.Slot !== "function") return null;
+  return h(host.Slot, props);
+}
+
 function errText(e) {
   if (!e) return "未知错误";
   return String(e.message || e);
@@ -92,6 +104,8 @@ module.exports = {
   icons: icons,
   COPY: COPY,
   text: text,
+  hostNow: hostNow,
+  Slot: Slot,
   hostHasAddon: hostHasAddon,
   errText: errText,
   callApi: callApi,

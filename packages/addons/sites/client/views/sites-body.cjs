@@ -13,6 +13,7 @@ var kit = require("../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
 var hostHasAddon = kit.hostHasAddon;
+var Slot = kit.Slot;
 var errText = kit.errText;
 var callApi = kit.callApi;
 var pathLabel = kit.pathLabel;
@@ -497,7 +498,7 @@ function SitesViewBody(props) {
                     h("div", { className: "wbs-actions" },
                       h("button", { className: "wbs-btn sm", title: text(lang, "links") + " · " + String(s.siteLinks ? s.siteLinks.length : 0), "aria-label": text(lang, "links"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" }); } }, h(Icon, { name: "link", size: 12 })),
                       h("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " · " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" }); } }, h(Icon, { name: "folder", size: 12 })),
-                      h(host.Slot, {
+                      h(Slot, {
                         slot: "item.actions",
                         item: { kind: "site", id: s.id, title: s.siteName },
                         lang: lang,

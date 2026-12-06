@@ -1145,6 +1145,12 @@ var require_config_client = __commonJS({
     var listeners = /* @__PURE__ */ new Map();
     var events = null;
     var eventRefs = 0;
+    function domainId(raw) {
+      var id = String(raw == null ? "" : raw).trim();
+      if (!id) return id;
+      if (id.indexOf("wb-addon-") === 0 || id === "wb-shell" || id.indexOf("wb-shell") === 0) return id;
+      return "wb-addon-" + id;
+    }
     function mergeValues(fallback, values) {
       var out = {};
       var base = fallback && typeof fallback === "object" ? fallback : {};
@@ -1214,6 +1220,7 @@ var require_config_client = __commonJS({
       return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
     }
     function readConfig(api, domain, fallback, ttlMs) {
+      domain = domainId(domain);
       var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
       var hit = cache.get(domain);
       if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
@@ -1247,6 +1254,7 @@ var require_config_client = __commonJS({
       );
     }
     function writeConfig(api, domain, values) {
+      domain = domainId(domain);
       return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
         var snapshot = toSnapshot(body);
         storeSnapshot(domain, snapshot);
@@ -1255,9 +1263,11 @@ var require_config_client = __commonJS({
       });
     }
     function invalidateConfig(domain) {
+      domain = domainId(domain);
       cache.delete(domain);
     }
     function subscribeConfigChange(api, domain, cb) {
+      domain = domainId(domain);
       if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
       };
       var set = listeners.get(domain);
@@ -1305,6 +1315,7 @@ var require_config_client = __commonJS({
     }
     function useConfig(api, domain, fallback, ReactImpl) {
       var R = ReactImpl || React2;
+      domain = domainId(domain);
       var initial = {
         ready: false,
         values: mergeValues(fallback, null),
@@ -1358,6 +1369,7 @@ var require_config_client = __commonJS({
       return current;
     }
     module2.exports = {
+      domainId,
       useConfig,
       readConfig,
       writeConfig,
@@ -3285,7 +3297,7 @@ var h = React.createElement;
   }
   host.registerAddon({
     id: "wb-addon-tags",
-    version: "1.10.7",
+    version: "1.10.8",
     icon: ICONS.tag,
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.TagsStatsView },
