@@ -12,6 +12,7 @@ const root = join(import.meta.dirname, "..");
 const tests = [
   "scripts/test-structure.mjs",
   "scripts/audit-structure.mjs",
+  "scripts/audit-display-variants.mjs",
   "scripts/test-native.mjs",
   "scripts/test-meta-domains.mjs",
   "scripts/test-config-compat-removed.mjs",

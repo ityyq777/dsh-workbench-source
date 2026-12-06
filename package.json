@@ -130,6 +130,7 @@
     "audit:lines": "node scripts/audit-lines.mjs",
     "audit:cycles": "node scripts/audit-cycles.mjs",
     "audit:narrow": "node scripts/audit-narrow-ui.mjs",
+    "audit:variants": "node scripts/audit-display-variants.mjs",
     "audit:profile": "node scripts/check-profile-sync.mjs",
     "audit:structure": "node scripts/audit-structure.mjs",
     "test:structure": "node scripts/test-structure.mjs",
