@@ -1762,14 +1762,14 @@ var require_switch = __commonJS({
   "packages/addons/lib/switch.cjs"(exports2, module2) {
     "use strict";
     var SWITCH_STYLES = [
-      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted,#6b7280);cursor:pointer;user-select:none;border-radius:999px}",
+      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted);cursor:pointer;user-select:none;border-radius:999px}",
       ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
-      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
-      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent,#2563eb)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent,#2563eb)}",
+      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
+      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent)}",
+      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent)}",
       ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
-      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent,#2563eb)}",
-      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
+      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent)}",
+      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
       ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
       ".wbctl-switch-text{white-space:nowrap}",
       "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
@@ -1987,13 +1987,13 @@ var require_number_field = __commonJS({
       ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
       ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
       ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
-      ".wbctl-num-input:focus{outline:2px solid color-mix(in oklab,var(--wb-accent,#2563eb) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent,#2563eb)}",
-      ".wbctl-num-input.is-invalid{border-color:var(--wb-danger,#dc2626)}",
-      ".wbctl-num-input.is-invalid:focus{outline-color:color-mix(in oklab,var(--wb-danger,#dc2626) 55%,transparent)}",
+      ".wbctl-num-input:focus{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
+      ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
+      ".wbctl-num-input.is-invalid:focus{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
       ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
       ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
       ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
-      ".wbctl-num-err{color:var(--wb-danger,#dc2626);font-size:11px;line-height:1.4}",
+      ".wbctl-num-err{color:var(--wb-danger);font-size:11px;line-height:1.4}",
       "@media (prefers-reduced-motion:reduce){.wbctl-num-input{transition:none}}"
     ];
     module2.exports = {
@@ -2177,9 +2177,9 @@ var require_client_base_styles = __commonJS({
     var SECRET_FIELD = [
       ".wb-secret-field{position:relative;display:flex;align-items:center;min-width:0}",
       ".wb-secret-field input{flex:1 1 auto;min-width:0;padding-right:34px}",
-      ".wb-eye{position:absolute;right:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;padding:4px;color:var(--wb-muted,#6b7280);cursor:pointer}",
-      ".wb-eye:hover:not(:disabled){color:var(--wb-accent,#2563eb);background:color-mix(in srgb, var(--wb-accent,#2563eb) 12%, transparent)}",
-      ".wb-eye:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:1px}",
+      ".wb-eye{position:absolute;right:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;padding:4px;color:var(--wb-muted);cursor:pointer}",
+      ".wb-eye:hover:not(:disabled){color:var(--wb-accent);background:color-mix(in srgb, var(--wb-accent) 12%, transparent)}",
+      ".wb-eye:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wb-eye:disabled{opacity:.45;cursor:not-allowed}"
     ];
     module2.exports = function baseStyles(prefix) {
@@ -2189,26 +2189,26 @@ var require_client_base_styles = __commonJS({
         s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
         s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
         s + "-title{font-size:16px;font-weight:650;margin:0}",
-        s + "-sub{font-size:12px;color:var(--wb-muted,#6b7280);margin:2px 0 0}",
+        s + "-sub{font-size:12px;color:var(--wb-muted);margin:2px 0 0}",
         s + "-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}",
-        s + "-card{border:1px solid var(--wb-border,#e5e7eb);border-radius:10px;background:var(--wb-surface,#fff);padding:12px}",
+        s + "-card{border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:12px}",
         s + "-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}",
-        s + "-kpi{font-size:22px;font-weight:700;line-height:1.2}" + s + "-kpi-label{font-size:12px;color:var(--wb-muted,#6b7280)}",
-        s + "-table{width:100%;border-collapse:collapse;font-size:12px}" + s + "-table th," + s + "-table td{padding:7px 8px;border-bottom:1px solid var(--wb-border,#eef0f3);text-align:left;vertical-align:top}",
-        s + "-table th{font-weight:600;color:var(--wb-muted,#6b7280);white-space:nowrap}",
-        s + "-btn{border:1px solid var(--wb-border,#d1d5db);background:var(--wb-surface,#fff);color:inherit;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer}",
-        s + "-btn:hover:not(:disabled){border-color:var(--wb-accent,#2563eb)}" + s + "-btn:disabled{opacity:.5;cursor:default}",
-        s + "-btn.primary{background:var(--wb-accent,#2563eb);border-color:var(--wb-accent,#2563eb);color:var(--dsw-alias-label-primary-inverted,#fff)}",
-        s + "-btn.danger{color:var(--wb-danger,#b91c1c);border-color:color-mix(in oklab,var(--wb-danger,#b91c1c) 35%,transparent)}",
+        s + "-kpi{font-size:22px;font-weight:700;line-height:1.2}" + s + "-kpi-label{font-size:12px;color:var(--wb-muted)}",
+        s + "-table{width:100%;border-collapse:collapse;font-size:12px}" + s + "-table th," + s + "-table td{padding:7px 8px;border-bottom:1px solid var(--wb-border);text-align:left;vertical-align:top}",
+        s + "-table th{font-weight:600;color:var(--wb-muted);white-space:nowrap}",
+        s + "-btn{border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer}",
+        s + "-btn:hover:not(:disabled){border-color:var(--wb-accent)}" + s + "-btn:disabled{opacity:.5;cursor:default}",
+        s + "-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted)}",
+        s + "-btn.danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 35%,transparent)}",
         s + "-field{display:flex;flex-direction:column;gap:4px;font-size:12px}" + s + "-label{font-weight:600}",
-        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border,#d1d5db);border-radius:7px;padding:6px 8px;font:inherit;background:var(--wb-surface,#fff);color:inherit;min-width:0}",
-        s + "-hint{color:var(--wb-muted,#6b7280);font-size:11px}" + s + "-notice{padding:8px 10px;border-radius:8px;font-size:12px;background:color-mix(in oklab,var(--wb-accent,#2563eb) 9%,transparent);color:var(--dsw-alias-label-primary,inherit)}",
-        s + "-notice.error{background:color-mix(in oklab,var(--wb-danger,#b91c1c) 10%,transparent);color:var(--wb-danger,#b91c1c)}" + s + "-notice.ok{background:color-mix(in oklab,var(--wb-ok,#047857) 10%,transparent);color:var(--wb-ok,#047857)}",
-        s + "-empty{padding:18px;text-align:center;color:var(--wb-muted,#6b7280);font-size:12px;border:1px dashed var(--wb-border,#e5e7eb);border-radius:8px}",
+        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border);border-radius:7px;padding:6px 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:0}",
+        s + "-hint{color:var(--wb-muted);font-size:11px}" + s + "-notice{padding:8px 10px;border-radius:8px;font-size:12px;background:color-mix(in oklab,var(--wb-accent) 9%,transparent);color:var(--dsw-alias-label-primary,inherit)}",
+        s + "-notice.error{background:color-mix(in oklab,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}" + s + "-notice.ok{background:color-mix(in oklab,var(--wb-ok) 10%,transparent);color:var(--wb-ok)}",
+        s + "-empty{padding:18px;text-align:center;color:var(--wb-muted);font-size:12px;border:1px dashed var(--wb-border);border-radius:8px}",
         s + "-pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;background:color-mix(in oklab,currentColor 7%,transparent);color:inherit}",
-        s + "-pill.ok{background:color-mix(in oklab,var(--wb-ok,#047857) 12%,transparent);color:var(--wb-ok,#047857)}" + s + "-pill.error{background:color-mix(in oklab,var(--wb-danger,#b91c1c) 12%,transparent);color:var(--wb-danger,#b91c1c)}" + s + "-pill.warn{background:color-mix(in oklab,var(--wb-warn,#b45309) 14%,transparent);color:var(--wb-warn,#b45309)}",
+        s + "-pill.ok{background:color-mix(in oklab,var(--wb-ok) 12%,transparent);color:var(--wb-ok)}" + s + "-pill.error{background:color-mix(in oklab,var(--wb-danger) 12%,transparent);color:var(--wb-danger)}" + s + "-pill.warn{background:color-mix(in oklab,var(--wb-warn) 14%,transparent);color:var(--wb-warn)}",
         s + "-json{margin:0;padding:8px;background:color-mix(in oklab,currentColor 4%,transparent);border-radius:8px;font-size:11px;max-height:240px;overflow:auto}",
-        s + "-muted{color:var(--wb-muted,#6b7280)}" + s + "-link{color:var(--wb-accent,#2563eb);cursor:pointer;text-decoration:none}",
+        s + "-muted{color:var(--wb-muted)}" + s + "-link{color:var(--wb-accent);cursor:pointer;text-decoration:none}",
         s + "-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}",
         // 窄屏：页面容器不再自带左右内边距（宿主的 .wb-immersive-main 已经给过），
         // 卡片与栅格收紧，把宽度尽量留给内容——窄屏下两侧留白比桌面更影响可读性。
@@ -2281,15 +2281,15 @@ var require_stepper = __commonJS({
       ".wbctl-step-item{display:flex;flex:1 1 0;min-width:0}",
       ".wbctl-step{display:flex;align-items:center;gap:7px;flex:1 1 auto;min-width:0;padding:7px 9px;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;background:transparent;color:var(--wb-muted,inherit);font:inherit;font-size:12px;line-height:1.35;text-align:left;cursor:default;transition:background .14s ease,border-color .14s ease,color .14s ease}",
       ".wbctl-step[data-state=done],.wbctl-step[data-state=visited]{color:inherit;cursor:pointer}",
-      ".wbctl-step[data-state=done]{border-color:color-mix(in oklab,var(--wb-ok,var(--wb-accent,#2563eb)) 36%,var(--wb-border))}",
-      ".wbctl-step[data-state=current]{border-color:color-mix(in oklab,var(--wb-accent,#2563eb) 58%,var(--wb-border));background:color-mix(in oklab,var(--wb-accent,#2563eb) 8%,transparent);color:inherit;font-weight:600}",
+      ".wbctl-step[data-state=done]{border-color:color-mix(in oklab,var(--wb-ok,var(--wb-accent)) 36%,var(--wb-border))}",
+      ".wbctl-step[data-state=current]{border-color:color-mix(in oklab,var(--wb-accent) 58%,var(--wb-border));background:color-mix(in oklab,var(--wb-accent) 8%,transparent);color:inherit;font-weight:600}",
       ".wbctl-step[data-state=visited]:hover,.wbctl-step[data-state=done]:hover{background:color-mix(in oklab,currentColor 7%,transparent)}",
-      ".wbctl-step[data-invalid=true]{border-color:var(--wb-danger,#d33)}",
-      ".wbctl-step:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
+      ".wbctl-step[data-invalid=true]{border-color:var(--wb-danger)}",
+      ".wbctl-step:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
       ".wbctl-step:disabled{cursor:default;opacity:.72}",
       ".wbctl-step-index{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;font-size:11px;font-variant-numeric:tabular-nums;background:color-mix(in oklab,currentColor 15%,transparent)}",
-      ".wbctl-step[data-state=current] .wbctl-step-index{background:var(--wb-accent,#2563eb);color:var(--wb-on-accent,#fff)}",
-      ".wbctl-step[data-state=done] .wbctl-step-index{background:color-mix(in oklab,var(--wb-ok,var(--wb-accent,#2563eb)) 20%,transparent);color:var(--wb-ok,var(--wb-accent,#2563eb))}",
+      ".wbctl-step[data-state=current] .wbctl-step-index{background:var(--wb-accent);color:var(--wb-on-accent)}",
+      ".wbctl-step[data-state=done] .wbctl-step-index{background:color-mix(in oklab,var(--wb-ok,var(--wb-accent)) 20%,transparent);color:var(--wb-ok,var(--wb-accent))}",
       // 标题优先可读：label 不收缩、不省略，宽度不够时让 hint 先让位（截断或整体隐藏），
       // 不再出现「关联凭…」这种把步骤标题截掉的结果。
       ".wbctl-step-label{flex:0 0 auto;min-width:0;white-space:nowrap}",
@@ -2308,8 +2308,8 @@ var require_stepper = __commonJS({
 var require_body_styles = __commonJS({
   "packages/addons/lib/body-styles.cjs"(exports2, module2) {
     module2.exports = `
-.wb-body-label{float:left;position:relative;z-index:1;margin:1px 6px 0 0;padding:1px 4px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1.6;color:#234783;background:color-mix(in srgb,#5b7fd6 8%,#fff);white-space:nowrap}
-.wb-body-label.wb-review-label{color:#154d43;background:color-mix(in srgb,var(--wbt-accent,#11a89b) 8%,#fff)}
+.wb-body-label{float:left;position:relative;z-index:1;margin:1px 6px 0 0;padding:1px 4px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1.6;color:color-mix(in srgb,var(--dsw-alias-brand-primary) 56%,var(--wb-text));background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,var(--wb-card));white-space:nowrap}
+.wb-body-label.wb-review-label{color:color-mix(in srgb,var(--wb-ok) 58%,var(--wb-text));background:color-mix(in srgb,var(--wb-ok) 10%,var(--wb-card))}
 .wb-markdown{white-space:normal;min-width:0;overflow-wrap:anywhere}.wb-markdown:after{content:'';display:table;clear:both}
 .wb-markdown p{margin:0 0 6px;white-space:pre-wrap}.wb-markdown>:last-child{margin-bottom:0}
 .wb-markdown h1,.wb-markdown h2,.wb-markdown h3,.wb-markdown h4,.wb-markdown h5,.wb-markdown h6{margin:6px 0;font-weight:650;line-height:1.6}
@@ -2325,7 +2325,7 @@ var require_body_styles = __commonJS({
 .wb-body-heading .wb-body-label{float:none;margin:0;padding:0;border-radius:0;background:none;color:inherit;font-size:11.5px;font-weight:600;letter-spacing:.06em;opacity:.72}
 .wb-body-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border:0;background:transparent;color:inherit;padding:0;border-radius:4px;cursor:pointer;opacity:.7}
 .wb-body-toggle:hover{opacity:1;background:color-mix(in srgb,currentColor 5%,transparent)}
-.wb-body-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#2563eb);outline-offset:2px}
+.wb-body-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
 .wb-body-toggle-icon{display:flex;animation:wb-body-icon-in 140ms ease-out}
 @keyframes wb-body-icon-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.wb-body-toggle-icon{animation:none}}
@@ -2892,7 +2892,14 @@ var require_staged_dialog = __commonJS({
       ".wbctl-btn:disabled{opacity:.55;cursor:default}",
       ".wbctl-btn.wbctl-btn-p{background:var(--wb-accent,#2563eb);border-color:transparent;color:var(--wb-on-accent,#fff)}",
       ".wbctl-btn.wbctl-btn-p:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 86%,#000)}",
-      // 确认步：键值对清单，各插件共用，避免再各写一套只读摘要。\n  ".wbctl-review{display:flex;flex-direction:column;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;overflow:hidden}",\n  ".wbctl-review-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:12.5px;background:var(--wb-surface,transparent)}",\n  ".wbctl-review-row+.wbctl-review-row{border-top:1px solid var(--wb-line,var(--wb-border))}",\n  ".wbctl-review-k{color:var(--wb-muted,inherit);font-size:11.5px;line-height:1.6}",\n  ".wbctl-review-v{min-width:0;word-break:break-word;line-height:1.6}",\n  ".wbctl-note{margin:10px 0 0;font-size:11.5px;color:var(--wb-muted,inherit)}",\n  // 两列字段布局：内容多的弹窗不再单列拉长，窄屏回落单列。
+      // 确认步：键值对清单，各插件共用，避免再各写一套只读摘要。
+      ".wbctl-review{display:flex;flex-direction:column;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;overflow:hidden}",
+      ".wbctl-review-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:12.5px;background:var(--wb-surface,transparent)}",
+      ".wbctl-review-row+.wbctl-review-row{border-top:1px solid var(--wb-line,var(--wb-border))}",
+      ".wbctl-review-k{color:var(--wb-muted,inherit);font-size:11.5px;line-height:1.6}",
+      ".wbctl-review-v{min-width:0;word-break:break-word;line-height:1.6}",
+      ".wbctl-note{margin:10px 0 0;font-size:11.5px;color:var(--wb-muted,inherit)}",
+      // 两列字段布局：内容多的弹窗不再单列拉长，窄屏回落单列。
       ".wbctl-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}",
       ".wbctl-form>.full{grid-column:1/-1}",
       "@media (max-width:760px){.wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}.wbctl-form{grid-template-columns:1fr}.wbctl-form>.full{grid-column:auto}}",
@@ -5686,6 +5693,353 @@ var require_data_copy = __commonJS({
   }
 });
 
+// packages/addons/lib/data-panels.cjs
+var require_data_panels = __commonJS({
+  "packages/addons/lib/data-panels.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createPanels(ctx) {
+      var h2 = ctx.h, icon = ctx.icon, P = ctx.P, lang = ctx.lang, t = ctx.t, options = ctx.options;
+      var api = ctx.api, DOMAIN = ctx.DOMAIN, fmt = ctx.fmt, unwrap = ctx.unwrap;
+      var active = ctx.active, current = ctx.current, index = ctx.index, indexBusy = ctx.indexBusy;
+      var loadingTables = ctx.loadingTables, tables = ctx.tables, tableQuery = ctx.tableQuery, groupOpen = ctx.groupOpen;
+      var setView = ctx.setView, setError = ctx.setError, setIndex = ctx.setIndex, setIndexBusy = ctx.setIndexBusy;
+      var setTableQuery = ctx.setTableQuery, setGroupOpen = ctx.setGroupOpen;
+      var indexReqRef = ctx.indexReqRef, reqRef = ctx.reqRef;
+      var tableColumns = ctx.tableColumns, tableLabel = ctx.tableLabel, colLabel = ctx.colLabel, loadTables = ctx.loadTables;
+      var defaultGroupId = ctx.defaultGroupId, groupIsOpen = ctx.groupIsOpen;
+      function showRows() {
+        indexReqRef.current++;
+        setIndex(null);
+        setIndexBusy(false);
+        setError("");
+        setView("rows");
+      }
+      function showFields() {
+        indexReqRef.current++;
+        setIndex(null);
+        setIndexBusy(false);
+        setError("");
+        setView("fields");
+      }
+      function showIndex() {
+        setView("index");
+        loadIndex();
+      }
+      function loadIndex() {
+        reqRef.current++;
+        setError("");
+        var req = ++indexReqRef.current;
+        setIndex([]);
+        setIndexBusy(true);
+        Promise.resolve(api.call(DOMAIN + ".dataTables", { stats: true })).then(function(r) {
+          if (req !== indexReqRef.current) return;
+          if (r && r.ok === false) throw new Error(r.error || t.loadFail);
+          var payload = unwrap(r) || {};
+          var rows = (payload.tables || []).map(function(tb) {
+            return { table: tb, stats: tb.stats || null };
+          });
+          setIndex(rows);
+          setError("");
+          setIndexBusy(false);
+        }).catch(function(e) {
+          if (req !== indexReqRef.current) return;
+          setError(String(e.message || e));
+          setIndex([]);
+          setIndexBusy(false);
+        });
+      }
+      function renderIndex() {
+        var row = (index || []).filter(function(r) {
+          return r.table.name === active;
+        })[0];
+        var tb = row ? row.table : current;
+        var st = row && row.stats;
+        var indexes = st ? st.indexes || [] : [];
+        var hasExtra = indexes.some(function(ix) {
+          return ix.origin !== "pk";
+        });
+        var count = st && st.rows !== void 0 ? st.rows : tb && tb.count;
+        return h2(
+          "div",
+          { className: P + "-idx" },
+          h2(
+            "div",
+            { className: P + "-head" },
+            h2(
+              "div",
+              { className: P + "-headmain" },
+              h2("h2", null, icon("database"), tableLabel(tb), h2("span", { className: P + "-code" }, active)),
+              h2("div", { className: P + "-idxsub" }, t.indexSub)
+            ),
+            h2("button", {
+              type: "button",
+              className: P + "-btn",
+              "aria-label": t.refresh,
+              title: t.refresh,
+              "aria-busy": indexBusy ? "true" : "false",
+              onClick: function() {
+                loadIndex();
+              }
+            }, icon("refresh"), h2("span", { className: P + "-btnlabel" }, t.refresh))
+          ),
+          st ? h2(
+            "div",
+            { className: P + "-idxsum" },
+            h2("span", null, t.idxRows, " ", h2("b", null, String(count))),
+            h2("span", null, t.idxCols, " ", h2("b", null, String(st.columnCount === void 0 ? (tb.columns || []).length : st.columnCount))),
+            h2("span", null, fmt(t.idxCount, { n: indexes.length }))
+          ) : null,
+          indexBusy ? options.Skeleton ? h2(options.Skeleton, { lang, label: t.loading }) : h2("div", { className: P + "-empty", role: "status", "aria-busy": "true" }, t.loading) : !st ? h2("div", { className: P + "-empty" }, t.idxEmpty) : !hasExtra ? h2("div", { className: P + "-empty" }, t.idxNoExtra) : h2(
+            "div",
+            { className: P + "-tablewrap" },
+            h2(
+              "table",
+              { className: P + "-table " + P + "-idxtable" },
+              h2("thead", null, h2(
+                "tr",
+                null,
+                [t.idxName, t.idxColumns, t.idxType, t.idxSource, t.idxRows].map(function(label) {
+                  return h2("th", { scope: "col", key: label }, h2("span", { className: P + "-thbtn" }, label));
+                })
+              )),
+              h2("tbody", null, indexes.map(function(ix) {
+                return h2(
+                  "tr",
+                  { className: P + "-tr", key: ix.name },
+                  h2("td", { className: P + "-cell mono" }, ix.name),
+                  h2("td", { className: P + "-cell mono" }, (ix.columns || []).join(", ") || t.idxNone),
+                  h2("td", { className: P + "-cell" }, ix.origin === "pk" ? t.idxKey : ix.unique ? t.idxUnique : t.idxNormal),
+                  h2("td", { className: P + "-cell" }, /^sqlite_autoindex_/.test(ix.name) ? t.idxAuto : t.idxCreated),
+                  h2("td", { className: P + "-cell num", title: t.idxRowsHelp }, String(count))
+                );
+              }))
+            )
+          )
+        );
+      }
+      function renderFields() {
+        var cols = tableColumns();
+        var hasNullable = cols.some(function(c) {
+          return c.notnull === 0 || c.notnull === 1;
+        });
+        var hasDefault = cols.some(function(c) {
+          return Object.prototype.hasOwnProperty.call(c, "defaultValue") && c.defaultValue !== null;
+        });
+        var headers = [t.fieldName, t.fieldLabel, t.fieldType];
+        if (hasNullable) headers.push(t.fieldNullable);
+        if (hasDefault) headers.push(t.fieldDefault);
+        headers.push(t.fieldPrimary, t.fieldSystem);
+        function dashOr(value) {
+          return value === null || value === void 0 || value === "" ? t.fieldDash : String(value);
+        }
+        return h2(
+          "div",
+          { className: P + "-idx" },
+          h2(
+            "div",
+            { className: P + "-head" },
+            h2(
+              "div",
+              { className: P + "-headmain" },
+              h2("h2", null, icon("table"), tableLabel(current), h2("span", { className: P + "-code" }, active)),
+              h2("div", { className: P + "-idxsub" }, fmt(t.fieldsCount, { n: cols.length }) + " \xB7 " + t.fieldsSub)
+            ),
+            h2("button", {
+              type: "button",
+              className: P + "-btn",
+              "aria-label": t.refresh,
+              title: t.refresh,
+              "aria-busy": loadingTables ? "true" : "false",
+              onClick: function() {
+                loadTables();
+              }
+            }, icon("refresh"), h2("span", { className: P + "-btnlabel" }, t.refresh))
+          ),
+          loadingTables ? options.Skeleton ? h2(options.Skeleton, { lang, label: t.loading }) : h2("div", { className: P + "-empty", role: "status", "aria-busy": "true" }, t.loading) : !cols.length ? h2("div", { className: P + "-empty" }, t.fieldsEmpty) : h2(
+            "div",
+            null,
+            h2(
+              "div",
+              { className: P + "-tablewrap" },
+              h2(
+                "table",
+                { className: P + "-table " + P + "-idxtable" },
+                h2("thead", null, h2("tr", null, headers.map(function(label) {
+                  return h2("th", { scope: "col", key: label }, h2("span", { className: P + "-thbtn" }, label));
+                }))),
+                h2("tbody", null, cols.map(function(col) {
+                  var cells = [
+                    h2("td", { key: "name", className: P + "-cell mono" }, col.name),
+                    h2("td", { key: "label", className: P + "-cell" }, col.label ? colLabel(col) : t.fieldDash),
+                    h2("td", { key: "type", className: P + "-cell mono" }, dashOr(col.type && String(col.type).toLowerCase()))
+                  ];
+                  if (hasNullable) cells.push(h2("td", { key: "null", className: P + "-cell" }, col.notnull === 0 ? t.yes : col.notnull === 1 ? t.no : t.fieldDash));
+                  if (hasDefault) cells.push(h2("td", { key: "default", className: P + "-cell mono" }, dashOr(col.defaultValue)));
+                  cells.push(h2("td", { key: "pk", className: P + "-cell" }, col.pk ? t.yes : t.fieldDash));
+                  cells.push(h2("td", { key: "system", className: P + "-cell" }, col.system ? t.yes : t.no));
+                  return h2("tr", { className: P + "-tr", key: col.name }, cells);
+                }))
+              )
+            ),
+            h2("div", { className: P + "-idxsub" }, t.fieldsHint)
+          )
+        );
+      }
+      function isGrouped() {
+        return (tables || []).some(function(tb) {
+          return !!tb.group;
+        });
+      }
+      function sideGroups() {
+        var kw = tableQuery.trim().toLowerCase();
+        var out = [];
+        var index2 = {};
+        for (var i = 0; i < tables.length; i++) {
+          var tb = tables[i];
+          if (kw) {
+            var hay = (String(tb.name) + " " + tableLabel(tb) + " " + (tb.groupTitle || "")).toLowerCase();
+            if (hay.indexOf(kw) < 0) continue;
+          }
+          var key = tb.group || "";
+          if (!index2[key]) {
+            index2[key] = { id: key, title: tb.groupTitle || key, tables: [] };
+            out.push(index2[key]);
+          }
+          index2[key].tables.push(tb);
+        }
+        return out;
+      }
+      function renderTableButton(tb) {
+        var label = tableLabel(tb);
+        var count = tb.count === void 0 || tb.count === null || tb.count === "" ? "" : String(tb.count);
+        return h2(
+          "button",
+          {
+            key: (tb.group || "") + "/" + tb.name,
+            type: "button",
+            className: P + "-stab" + (tb.name === active ? " on" : ""),
+            "aria-pressed": tb.name === active,
+            title: (label && label !== tb.name ? label + " \xB7 " + tb.name : tb.name) + " \xB7 " + persistenceText(persistenceOf(tb)),
+            onClick: function() {
+              selectTable(tb.name);
+            }
+          },
+          h2(
+            "span",
+            { className: P + "-stabname" },
+            h2("span", { className: P + "-stablabel" }, label || tb.name),
+            persistenceBadge(tb),
+            count ? h2("span", { className: P + "-sidecount" }, count) : null
+          )
+        );
+      }
+      function renderSideList() {
+        if (!isGrouped()) return tables.map(renderTableButton);
+        var groups = sideGroups();
+        if (!groups.length) return h2("div", { className: P + "-sideempty" }, t.tableSearchEmpty);
+        var nodes = [];
+        for (var i = 0; i < groups.length; i++) {
+          var g = groups[i];
+          var open = groupIsOpen(g.id);
+          nodes.push(h2(
+            "div",
+            {
+              key: "g:" + g.id,
+              className: P + "-sidegroupblock " + (open ? "on" : "off")
+            },
+            h2(
+              "button",
+              {
+                type: "button",
+                className: P + "-sidetoggle",
+                "aria-expanded": open,
+                "aria-label": (g.title || t.groupToggle) + " \xB7 " + t.groupToggle,
+                onClick: /* @__PURE__ */ (function(id, fallback) {
+                  return function() {
+                    setGroupOpen(function(prev) {
+                      var current2 = Object.prototype.hasOwnProperty.call(prev, id) ? prev[id] === true : !tableQuery.trim() && id === fallback;
+                      var next = Object.assign({}, prev);
+                      next[id] = !current2;
+                      return next;
+                    });
+                  };
+                })(g.id, defaultGroupId())
+              },
+              h2("span", { className: P + "-sidechev", "aria-hidden": "true" }),
+              h2("span", { className: P + "-sidegroup" }, g.title || g.id),
+              h2("span", { className: P + "-sidecount" }, String(g.tables.length))
+            ),
+            open ? h2("div", { className: P + "-sideitems" }, g.tables.map(renderTableButton)) : null
+          ));
+        }
+        return nodes;
+      }
+      return {
+        showRows,
+        showFields,
+        showIndex,
+        renderIndex,
+        renderFields,
+        isGrouped,
+        renderSideList
+      };
+    };
+  }
+});
+
+// packages/addons/lib/data-format.cjs
+var require_data_format = __commonJS({
+  "packages/addons/lib/data-format.cjs"(exports2, module2) {
+    "use strict";
+    function fmt(template, vars) {
+      return String(template).replace(/\{(\w+)\}/g, function(m, key) {
+        return vars[key] === void 0 ? m : String(vars[key]);
+      });
+    }
+    function pad2(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+    function timeText(ms) {
+      var d = new Date(Number(ms));
+      if (!Number.isFinite(d.getTime())) return String(ms);
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    }
+    function looksJson(value) {
+      var text = String(value).trim();
+      if (!text || text[0] !== "{" && text[0] !== "[") return false;
+      try {
+        JSON.parse(text);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function rawText(value, col) {
+      if (value === null || value === void 0) return "";
+      return String(value);
+    }
+    function drawerText(value) {
+      if (value === null || value === void 0) return "NULL";
+      if (typeof value === "string" && looksJson(value)) {
+        try {
+          return JSON.stringify(JSON.parse(value), null, 2);
+        } catch (e) {
+          return value;
+        }
+      }
+      if (typeof value === "object") {
+        try {
+          return JSON.stringify(value, null, 2);
+        } catch (e) {
+          return String(value);
+        }
+      }
+      return String(value);
+    }
+    module2.exports = { fmt, pad2, timeText, looksJson, rawText, drawerText };
+  }
+});
+
 // packages/addons/lib/data-style.cjs
 var require_data_style = __commonJS({
   "packages/addons/lib/data-style.cjs"(exports2, module2) {
@@ -5850,6 +6204,13 @@ var require_data_view = __commonJS({
     var h2 = React.createElement;
     var COPY = require_data_copy();
     var SW = require_switch();
+    var createPanels = require_data_panels();
+    var DF = require_data_format();
+    var fmt = DF.fmt;
+    var timeText = DF.timeText;
+    var looksJson = DF.looksJson;
+    var rawText = DF.rawText;
+    var drawerText = DF.drawerText;
     module2.exports = function createDataView(options) {
       var DOMAIN = options.domain;
       function icon(name) {
@@ -5867,33 +6228,6 @@ var require_data_view = __commonJS({
       var PAGE_SIZES = [10, 25, 50, 100, 200];
       function unwrap(r) {
         return r && r.result !== void 0 ? r.result : r;
-      }
-      function fmt(template, vars) {
-        return String(template).replace(/\{(\w+)\}/g, function(m, key) {
-          return vars[key] === void 0 ? m : String(vars[key]);
-        });
-      }
-      function pad2(n) {
-        return n < 10 ? "0" + n : String(n);
-      }
-      function timeText(ms) {
-        var d = new Date(Number(ms));
-        if (!Number.isFinite(d.getTime())) return String(ms);
-        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
-      }
-      function looksJson(value) {
-        var text = String(value).trim();
-        if (!text || text[0] !== "{" && text[0] !== "[") return false;
-        try {
-          JSON.parse(text);
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
-      function rawText(value, col) {
-        if (value === null || value === void 0) return "";
-        return String(value);
       }
       function DataView(props) {
         var api = props.api;
@@ -6024,7 +6358,7 @@ var require_data_view = __commonJS({
             if (toastTimer.current) clearTimeout(toastTimer.current);
           };
         }, []);
-        function selectTable(name) {
+        function selectTable2(name) {
           if (name === active) return;
           reqRef.current++;
           setActive(name);
@@ -6109,189 +6443,11 @@ var require_data_view = __commonJS({
         if (tables) {
           for (var i = 0; i < tables.length; i++) if (tables[i].name === active) current = tables[i];
         }
-        function showRows() {
-          indexReqRef.current++;
-          setIndex(null);
-          setIndexBusy(false);
-          setError("");
-          setView("rows");
-        }
-        function showFields() {
-          indexReqRef.current++;
-          setIndex(null);
-          setIndexBusy(false);
-          setError("");
-          setView("fields");
-        }
-        function showIndex() {
-          setView("index");
-          loadIndex();
-        }
-        function loadIndex() {
-          reqRef.current++;
-          setError("");
-          var req = ++indexReqRef.current;
-          setIndex([]);
-          setIndexBusy(true);
-          Promise.resolve(api.call(DOMAIN + ".dataTables", { stats: true })).then(function(r) {
-            if (req !== indexReqRef.current) return;
-            if (r && r.ok === false) throw new Error(r.error || t.loadFail);
-            var payload = unwrap(r) || {};
-            var rows = (payload.tables || []).map(function(tb) {
-              return { table: tb, stats: tb.stats || null };
-            });
-            setIndex(rows);
-            setError("");
-            setIndexBusy(false);
-          }).catch(function(e) {
-            if (req !== indexReqRef.current) return;
-            setError(String(e.message || e));
-            setIndex([]);
-            setIndexBusy(false);
-          });
-        }
-        function renderIndex() {
-          var row = (index || []).filter(function(r) {
-            return r.table.name === active;
-          })[0];
-          var tb = row ? row.table : current;
-          var st = row && row.stats;
-          var indexes = st ? st.indexes || [] : [];
-          var hasExtra = indexes.some(function(ix) {
-            return ix.origin !== "pk";
-          });
-          var count = st && st.rows !== void 0 ? st.rows : tb && tb.count;
-          return h2(
-            "div",
-            { className: P + "-idx" },
-            h2(
-              "div",
-              { className: P + "-head" },
-              h2(
-                "div",
-                { className: P + "-headmain" },
-                h2("h2", null, icon("database"), tableLabel(tb), h2("span", { className: P + "-code" }, active)),
-                h2("div", { className: P + "-idxsub" }, t.indexSub)
-              ),
-              h2("button", {
-                type: "button",
-                className: P + "-btn",
-                "aria-label": t.refresh,
-                title: t.refresh,
-                "aria-busy": indexBusy ? "true" : "false",
-                onClick: function() {
-                  loadIndex();
-                }
-              }, icon("refresh"), h2("span", { className: P + "-btnlabel" }, t.refresh))
-            ),
-            st ? h2(
-              "div",
-              { className: P + "-idxsum" },
-              h2("span", null, t.idxRows, " ", h2("b", null, String(count))),
-              h2("span", null, t.idxCols, " ", h2("b", null, String(st.columnCount === void 0 ? (tb.columns || []).length : st.columnCount))),
-              h2("span", null, fmt(t.idxCount, { n: indexes.length }))
-            ) : null,
-            indexBusy ? options.Skeleton ? h2(options.Skeleton, { lang, label: t.loading }) : h2("div", { className: P + "-empty", role: "status", "aria-busy": "true" }, t.loading) : !st ? h2("div", { className: P + "-empty" }, t.idxEmpty) : !hasExtra ? h2("div", { className: P + "-empty" }, t.idxNoExtra) : h2(
-              "div",
-              { className: P + "-tablewrap" },
-              h2(
-                "table",
-                { className: P + "-table " + P + "-idxtable" },
-                h2("thead", null, h2(
-                  "tr",
-                  null,
-                  [t.idxName, t.idxColumns, t.idxType, t.idxSource, t.idxRows].map(function(label) {
-                    return h2("th", { scope: "col", key: label }, h2("span", { className: P + "-thbtn" }, label));
-                  })
-                )),
-                h2("tbody", null, indexes.map(function(ix) {
-                  return h2(
-                    "tr",
-                    { className: P + "-tr", key: ix.name },
-                    h2("td", { className: P + "-cell mono" }, ix.name),
-                    h2("td", { className: P + "-cell mono" }, (ix.columns || []).join(", ") || t.idxNone),
-                    h2("td", { className: P + "-cell" }, ix.origin === "pk" ? t.idxKey : ix.unique ? t.idxUnique : t.idxNormal),
-                    h2("td", { className: P + "-cell" }, /^sqlite_autoindex_/.test(ix.name) ? t.idxAuto : t.idxCreated),
-                    h2("td", { className: P + "-cell num", title: t.idxRowsHelp }, String(count))
-                  );
-                }))
-              )
-            )
-          );
-        }
-        function renderFields() {
-          var cols = tableColumns();
-          var hasNullable = cols.some(function(c) {
-            return c.notnull === 0 || c.notnull === 1;
-          });
-          var hasDefault = cols.some(function(c) {
-            return Object.prototype.hasOwnProperty.call(c, "defaultValue") && c.defaultValue !== null;
-          });
-          var headers = [t.fieldName, t.fieldLabel, t.fieldType];
-          if (hasNullable) headers.push(t.fieldNullable);
-          if (hasDefault) headers.push(t.fieldDefault);
-          headers.push(t.fieldPrimary, t.fieldSystem);
-          function dashOr(value) {
-            return value === null || value === void 0 || value === "" ? t.fieldDash : String(value);
-          }
-          return h2(
-            "div",
-            { className: P + "-idx" },
-            h2(
-              "div",
-              { className: P + "-head" },
-              h2(
-                "div",
-                { className: P + "-headmain" },
-                h2("h2", null, icon("table"), tableLabel(current), h2("span", { className: P + "-code" }, active)),
-                h2("div", { className: P + "-idxsub" }, fmt(t.fieldsCount, { n: cols.length }) + " \xB7 " + t.fieldsSub)
-              ),
-              h2("button", {
-                type: "button",
-                className: P + "-btn",
-                "aria-label": t.refresh,
-                title: t.refresh,
-                "aria-busy": loadingTables ? "true" : "false",
-                onClick: function() {
-                  loadTables();
-                }
-              }, icon("refresh"), h2("span", { className: P + "-btnlabel" }, t.refresh))
-            ),
-            loadingTables ? options.Skeleton ? h2(options.Skeleton, { lang, label: t.loading }) : h2("div", { className: P + "-empty", role: "status", "aria-busy": "true" }, t.loading) : !cols.length ? h2("div", { className: P + "-empty" }, t.fieldsEmpty) : h2(
-              "div",
-              null,
-              h2(
-                "div",
-                { className: P + "-tablewrap" },
-                h2(
-                  "table",
-                  { className: P + "-table " + P + "-idxtable" },
-                  h2("thead", null, h2("tr", null, headers.map(function(label) {
-                    return h2("th", { scope: "col", key: label }, h2("span", { className: P + "-thbtn" }, label));
-                  }))),
-                  h2("tbody", null, cols.map(function(col) {
-                    var cells = [
-                      h2("td", { key: "name", className: P + "-cell mono" }, col.name),
-                      h2("td", { key: "label", className: P + "-cell" }, col.label ? colLabel(col) : t.fieldDash),
-                      h2("td", { key: "type", className: P + "-cell mono" }, dashOr(col.type && String(col.type).toLowerCase()))
-                    ];
-                    if (hasNullable) cells.push(h2("td", { key: "null", className: P + "-cell" }, col.notnull === 0 ? t.yes : col.notnull === 1 ? t.no : t.fieldDash));
-                    if (hasDefault) cells.push(h2("td", { key: "default", className: P + "-cell mono" }, dashOr(col.defaultValue)));
-                    cells.push(h2("td", { key: "pk", className: P + "-cell" }, col.pk ? t.yes : t.fieldDash));
-                    cells.push(h2("td", { key: "system", className: P + "-cell" }, col.system ? t.yes : t.no));
-                    return h2("tr", { className: P + "-tr", key: col.name }, cells);
-                  }))
-                )
-              ),
-              h2("div", { className: P + "-idxsub" }, t.fieldsHint)
-            )
-          );
-        }
-        function persistenceOf(tb) {
+        function persistenceOf2(tb) {
           var p = tb && tb.persistence;
           return p === "persistent" || p === "ephemeral" ? p : "undeclared";
         }
-        function persistenceText(p) {
+        function persistenceText2(p) {
           if (p === "persistent") return t.persistPersistent;
           if (p === "ephemeral") return t.persistEphemeral;
           return t.persistUndeclared;
@@ -6301,13 +6457,13 @@ var require_data_view = __commonJS({
           if (p === "ephemeral") return t.persistEphemeralNote;
           return t.persistUndeclaredNote;
         }
-        function persistenceBadge(tb) {
-          var p = persistenceOf(tb);
+        function persistenceBadge2(tb) {
+          var p = persistenceOf2(tb);
           return h2("span", {
             key: "persist",
             className: P + "-persist is-" + p,
             title: fmt(t.persistHint, { note: persistenceNote(p) })
-          }, persistenceText(p));
+          }, persistenceText2(p));
         }
         function tableLabel(tb) {
           var label = tb && tb.label;
@@ -6583,95 +6739,43 @@ var require_data_view = __commonJS({
             data && data.queryMs !== void 0 ? h2("span", null, fmt(t.queryTime, { n: data.queryMs })) : null
           );
         }
-        function isGrouped() {
-          return (tables || []).some(function(tb) {
-            return !!tb.group;
-          });
-        }
-        function sideGroups() {
-          var kw = tableQuery.trim().toLowerCase();
-          var out = [];
-          var index2 = {};
-          for (var i2 = 0; i2 < tables.length; i2++) {
-            var tb = tables[i2];
-            if (kw) {
-              var hay = (String(tb.name) + " " + tableLabel(tb) + " " + (tb.groupTitle || "")).toLowerCase();
-              if (hay.indexOf(kw) < 0) continue;
-            }
-            var key = tb.group || "";
-            if (!index2[key]) {
-              index2[key] = { id: key, title: tb.groupTitle || key, tables: [] };
-              out.push(index2[key]);
-            }
-            index2[key].tables.push(tb);
-          }
-          return out;
-        }
-        function renderTableButton(tb) {
-          var label = tableLabel(tb);
-          var count = tb.count === void 0 || tb.count === null || tb.count === "" ? "" : String(tb.count);
-          return h2(
-            "button",
-            {
-              key: (tb.group || "") + "/" + tb.name,
-              type: "button",
-              className: P + "-stab" + (tb.name === active ? " on" : ""),
-              "aria-pressed": tb.name === active,
-              title: (label && label !== tb.name ? label + " \xB7 " + tb.name : tb.name) + " \xB7 " + persistenceText(persistenceOf(tb)),
-              onClick: function() {
-                selectTable(tb.name);
-              }
-            },
-            h2(
-              "span",
-              { className: P + "-stabname" },
-              h2("span", { className: P + "-stablabel" }, label || tb.name),
-              persistenceBadge(tb),
-              count ? h2("span", { className: P + "-sidecount" }, count) : null
-            )
-          );
-        }
-        function renderSideList() {
-          if (!isGrouped()) return tables.map(renderTableButton);
-          var groups = sideGroups();
-          if (!groups.length) return h2("div", { className: P + "-sideempty" }, t.tableSearchEmpty);
-          var nodes = [];
-          for (var i2 = 0; i2 < groups.length; i2++) {
-            var g = groups[i2];
-            var open = groupIsOpen(g.id);
-            nodes.push(h2(
-              "div",
-              {
-                key: "g:" + g.id,
-                className: P + "-sidegroupblock " + (open ? "on" : "off")
-              },
-              h2(
-                "button",
-                {
-                  type: "button",
-                  className: P + "-sidetoggle",
-                  "aria-expanded": open,
-                  "aria-label": (g.title || t.groupToggle) + " \xB7 " + t.groupToggle,
-                  onClick: /* @__PURE__ */ (function(id, fallback) {
-                    return function() {
-                      setGroupOpen(function(prev) {
-                        var current2 = Object.prototype.hasOwnProperty.call(prev, id) ? prev[id] === true : !tableQuery.trim() && id === fallback;
-                        var next = Object.assign({}, prev);
-                        next[id] = !current2;
-                        return next;
-                      });
-                    };
-                  })(g.id, defaultGroupId())
-                },
-                h2("span", { className: P + "-sidechev", "aria-hidden": "true" }),
-                h2("span", { className: P + "-sidegroup" }, g.title || g.id),
-                h2("span", { className: P + "-sidecount" }, String(g.tables.length))
-              ),
-              open ? h2("div", { className: P + "-sideitems" }, g.tables.map(renderTableButton)) : null
-            ));
-          }
-          return nodes;
-        }
+        var panels = createPanels({
+          h: h2,
+          icon,
+          P,
+          lang,
+          t,
+          options,
+          api,
+          DOMAIN,
+          fmt,
+          unwrap,
+          active,
+          current,
+          index,
+          indexBusy,
+          loadingTables,
+          tables,
+          tableQuery,
+          groupOpen,
+          setView,
+          setError,
+          setIndex,
+          setIndexBusy,
+          setTableQuery,
+          setGroupOpen,
+          indexReqRef,
+          reqRef,
+          tableColumns,
+          tableLabel,
+          colLabel,
+          loadTables,
+          defaultGroupId,
+          groupIsOpen
+        });
+        var showRows = panels.showRows, showFields = panels.showFields, showIndex = panels.showIndex;
+        var renderIndex = panels.renderIndex, renderFields = panels.renderFields;
+        var isGrouped = panels.isGrouped, renderSideList = panels.renderSideList;
         if (!tables && loadingTables && options.Skeleton) return h2(options.Skeleton, { lang, label: t.loading });
         if (!tables && loadingTables) {
           return h2("div", { className: P + "-skwrap", "aria-busy": "true" }, h2("span", { className: P + "-sr" }, t.loading), [0, 1, 2, 3].map(function(i2) {
@@ -6723,7 +6827,7 @@ var require_data_view = __commonJS({
                 h2(
                   "div",
                   { className: P + "-headmain" },
-                  h2("h2", null, icon("database"), tableLabel(current), h2("span", { className: P + "-code" }, active), current ? persistenceBadge(current) : null),
+                  h2("h2", null, icon("database"), tableLabel(current), h2("span", { className: P + "-code" }, active), current ? persistenceBadge2(current) : null),
                   h2(
                     "div",
                     { className: P + "-sub" },
@@ -6731,7 +6835,7 @@ var require_data_view = __commonJS({
                     current && current.deletedCount ? " \xB7 " + fmt(t.deletedCount, { n: current.deletedCount }) : "",
                     " \xB7 " + t.subtitle
                   ),
-                  current && persistenceOf(current) === "undeclared" ? h2("div", { className: P + "-persisttip" }, t.persistUndeclaredTip) : null
+                  current && persistenceOf2(current) === "undeclared" ? h2("div", { className: P + "-persisttip" }, t.persistUndeclaredTip) : null
                 ),
                 h2("button", {
                   type: "button",
@@ -6822,24 +6926,6 @@ var require_data_view = __commonJS({
           ) : null,
           toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
         );
-      }
-      function drawerText(value) {
-        if (value === null || value === void 0) return "NULL";
-        if (typeof value === "string" && looksJson(value)) {
-          try {
-            return JSON.stringify(JSON.parse(value), null, 2);
-          } catch (e) {
-            return value;
-          }
-        }
-        if (typeof value === "object") {
-          try {
-            return JSON.stringify(value, null, 2);
-          } catch (e) {
-            return String(value);
-          }
-        }
-        return String(value);
       }
       return { DataView, DOMAIN };
     };
@@ -7458,11 +7544,11 @@ var require_icon_toggle = __commonJS({
   "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
     "use strict";
     var ICON_TOGGLE_STYLES = [
-      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted,#6b7280);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
-      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 12%,transparent);color:var(--wb-accent,#2563eb)}",
-      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#2563eb) 46%,transparent);color:var(--wb-accent,#2563eb)}",
-      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 24%,transparent)}",
-      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:1px}",
+      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
+      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
+      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 46%,transparent);color:var(--wb-accent)}",
+      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 24%,transparent)}",
+      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
       "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
     ];
@@ -16745,11 +16831,13 @@ var listeners = /* @__PURE__ */ new Set();
 var apiCache = /* @__PURE__ */ new Map();
 var addonState = { addons: [], categories: null, loaded: false, shellVersion: "" };
 var storeListeners = /* @__PURE__ */ new Set();
+var storeVersion = 0;
 var cloudStatusListeners = /* @__PURE__ */ new Set();
 var sessionRole = require_session_role();
 var stream = null;
 var lastAddonError = null;
 function notifyStore() {
+  storeVersion += 1;
   storeListeners.forEach(function(fn) {
     try {
       fn();
@@ -16758,10 +16846,19 @@ function notifyStore() {
     }
   });
 }
-function notifyCloudStatus() {
+function subscribeStore(fn) {
+  storeListeners.add(fn);
+  return function() {
+    storeListeners.delete(fn);
+  };
+}
+function getStoreSnapshot() {
+  return storeVersion;
+}
+function notifyCloudStatus(patch) {
   cloudStatusListeners.forEach(function(fn) {
     try {
-      fn();
+      fn(patch || null);
     } catch (e) {
       console.error(e);
     }
@@ -16825,12 +16922,7 @@ var slotOutlet = require_slot_outlet()(react, {
   navigate: function(addonId, viewId, params) {
     return addonNav.navigate(NS, addonId, viewId, params);
   },
-  subscribe: function(fn) {
-    storeListeners.add(fn);
-    return function() {
-      storeListeners.delete(fn);
-    };
-  }
+  subscribe: subscribeStore
 });
 function registerAddon(mod) {
   if (!mod || typeof mod.id !== "string" || !Array.isArray(mod.views)) {
@@ -16870,9 +16962,31 @@ function refreshAddons() {
     return null;
   });
 }
+var streamState = { connected: false, listeners: /* @__PURE__ */ new Set() };
+function setStreamConnected(ok) {
+  if (streamState.connected === ok) return;
+  streamState.connected = ok;
+  streamState.listeners.forEach(function(fn) {
+    try {
+      fn(ok);
+    } catch (e) {
+      console.error(e);
+    }
+  });
+}
 function ensureStream() {
   if (stream) return;
   stream = new EventSource("/workbench/api/events");
+  stream.addEventListener("open", function() {
+    var was = streamState.connected;
+    setStreamConnected(true);
+    if (was) return;
+    refreshAddons();
+    notifyCloudStatus();
+  });
+  stream.addEventListener("error", function() {
+    setStreamConnected(false);
+  });
   stream.addEventListener("domains-changed", function(e) {
     try {
       setAddons(JSON.parse(e.data));
@@ -16888,25 +17002,27 @@ function ensureStream() {
     }
   });
   sessionRole.attachStream(stream);
-  stream.addEventListener("sync-done", notifyCloudStatus);
-  stream.addEventListener("sync-status", notifyCloudStatus);
-  stream.addEventListener("account-changed", notifyCloudStatus);
+  stream.addEventListener("sync-done", function() {
+    notifyCloudStatus();
+  });
+  stream.addEventListener("sync-status", function(e) {
+    var patch = null;
+    try {
+      patch = JSON.parse(e.data);
+    } catch (err) {
+      console.warn(err);
+    }
+    notifyCloudStatus(patch);
+  });
+  stream.addEventListener("account-changed", function() {
+    notifyCloudStatus();
+  });
 }
 function useAddonStore() {
-  var st = react.useState(0);
-  var bump = st[1];
+  react.useSyncExternalStore(subscribeStore, getStoreSnapshot);
   react.useEffect(function() {
     ensureStream();
-    var fn = function() {
-      bump(function(x) {
-        return x + 1;
-      });
-    };
-    storeListeners.add(fn);
     if (!addonState.loaded) refreshAddons();
-    return function() {
-      storeListeners.delete(fn);
-    };
   }, []);
   return addonState;
 }
@@ -16969,24 +17085,54 @@ function useCloudStatus() {
   var setStatus = st[1];
   react.useEffect(function() {
     var alive = true;
+    var pending = false;
+    var timer = null;
     function load() {
+      if (pending) return;
+      pending = true;
       api.get("/sync/status").then(function(r) {
         if (alive && r && r.ok) setStatus(r);
       }).catch(function() {
+      }).then(function() {
+        pending = false;
       });
     }
+    function syncPolling() {
+      if (!streamState.connected && !timer) timer = setInterval(load, 15e3);
+      else if (streamState.connected && timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+    function onStatus(patch) {
+      if (!patch) {
+        load();
+        return;
+      }
+      setStatus(function(prev) {
+        if (!prev) return prev;
+        var progress = Object.assign({}, prev.progress || {}, patch);
+        return Object.assign({}, prev, patch, { progress });
+      });
+    }
+    function onConn() {
+      syncPolling();
+    }
     load();
-    var timer = setInterval(load, 15e3);
+    ensureStream();
+    syncPolling();
+    streamState.listeners.add(onConn);
+    cloudStatusListeners.add(onStatus);
     function onVisible() {
       if (typeof document !== "undefined" && document.visibilityState === "visible") load();
     }
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisible);
-    cloudStatusListeners.add(load);
     return function() {
       alive = false;
-      clearInterval(timer);
+      if (timer) clearInterval(timer);
       if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
-      cloudStatusListeners.delete(load);
+      streamState.listeners.delete(onConn);
+      cloudStatusListeners.delete(onStatus);
     };
   }, [api]);
   return status;

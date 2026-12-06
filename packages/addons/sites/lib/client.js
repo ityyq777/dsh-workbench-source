@@ -677,11 +677,11 @@ var require_icon_toggle = __commonJS({
   "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
     "use strict";
     var ICON_TOGGLE_STYLES = [
-      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted,#6b7280);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
-      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 12%,transparent);color:var(--wb-accent,#2563eb)}",
-      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent,#2563eb) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#2563eb) 46%,transparent);color:var(--wb-accent,#2563eb)}",
-      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 24%,transparent)}",
-      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:1px}",
+      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
+      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
+      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 46%,transparent);color:var(--wb-accent)}",
+      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 24%,transparent)}",
+      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
       "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
     ];
@@ -966,15 +966,15 @@ var require_stepper = __commonJS({
       ".wbctl-step-item{display:flex;flex:1 1 0;min-width:0}",
       ".wbctl-step{display:flex;align-items:center;gap:7px;flex:1 1 auto;min-width:0;padding:7px 9px;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;background:transparent;color:var(--wb-muted,inherit);font:inherit;font-size:12px;line-height:1.35;text-align:left;cursor:default;transition:background .14s ease,border-color .14s ease,color .14s ease}",
       ".wbctl-step[data-state=done],.wbctl-step[data-state=visited]{color:inherit;cursor:pointer}",
-      ".wbctl-step[data-state=done]{border-color:color-mix(in oklab,var(--wb-ok,var(--wb-accent,#2563eb)) 36%,var(--wb-border))}",
-      ".wbctl-step[data-state=current]{border-color:color-mix(in oklab,var(--wb-accent,#2563eb) 58%,var(--wb-border));background:color-mix(in oklab,var(--wb-accent,#2563eb) 8%,transparent);color:inherit;font-weight:600}",
+      ".wbctl-step[data-state=done]{border-color:color-mix(in oklab,var(--wb-ok,var(--wb-accent)) 36%,var(--wb-border))}",
+      ".wbctl-step[data-state=current]{border-color:color-mix(in oklab,var(--wb-accent) 58%,var(--wb-border));background:color-mix(in oklab,var(--wb-accent) 8%,transparent);color:inherit;font-weight:600}",
       ".wbctl-step[data-state=visited]:hover,.wbctl-step[data-state=done]:hover{background:color-mix(in oklab,currentColor 7%,transparent)}",
-      ".wbctl-step[data-invalid=true]{border-color:var(--wb-danger,#d33)}",
-      ".wbctl-step:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
+      ".wbctl-step[data-invalid=true]{border-color:var(--wb-danger)}",
+      ".wbctl-step:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
       ".wbctl-step:disabled{cursor:default;opacity:.72}",
       ".wbctl-step-index{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;font-size:11px;font-variant-numeric:tabular-nums;background:color-mix(in oklab,currentColor 15%,transparent)}",
-      ".wbctl-step[data-state=current] .wbctl-step-index{background:var(--wb-accent,#2563eb);color:var(--wb-on-accent,#fff)}",
-      ".wbctl-step[data-state=done] .wbctl-step-index{background:color-mix(in oklab,var(--wb-ok,var(--wb-accent,#2563eb)) 20%,transparent);color:var(--wb-ok,var(--wb-accent,#2563eb))}",
+      ".wbctl-step[data-state=current] .wbctl-step-index{background:var(--wb-accent);color:var(--wb-on-accent)}",
+      ".wbctl-step[data-state=done] .wbctl-step-index{background:color-mix(in oklab,var(--wb-ok,var(--wb-accent)) 20%,transparent);color:var(--wb-ok,var(--wb-accent))}",
       // 标题优先可读：label 不收缩、不省略，宽度不够时让 hint 先让位（截断或整体隐藏），
       // 不再出现「关联凭…」这种把步骤标题截掉的结果。
       ".wbctl-step-label{flex:0 0 auto;min-width:0;white-space:nowrap}",
@@ -1261,7 +1261,14 @@ var require_staged_dialog = __commonJS({
       ".wbctl-btn:disabled{opacity:.55;cursor:default}",
       ".wbctl-btn.wbctl-btn-p{background:var(--wb-accent,#2563eb);border-color:transparent;color:var(--wb-on-accent,#fff)}",
       ".wbctl-btn.wbctl-btn-p:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 86%,#000)}",
-      // 确认步：键值对清单，各插件共用，避免再各写一套只读摘要。\n  ".wbctl-review{display:flex;flex-direction:column;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;overflow:hidden}",\n  ".wbctl-review-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:12.5px;background:var(--wb-surface,transparent)}",\n  ".wbctl-review-row+.wbctl-review-row{border-top:1px solid var(--wb-line,var(--wb-border))}",\n  ".wbctl-review-k{color:var(--wb-muted,inherit);font-size:11.5px;line-height:1.6}",\n  ".wbctl-review-v{min-width:0;word-break:break-word;line-height:1.6}",\n  ".wbctl-note{margin:10px 0 0;font-size:11.5px;color:var(--wb-muted,inherit)}",\n  // 两列字段布局：内容多的弹窗不再单列拉长，窄屏回落单列。
+      // 确认步：键值对清单，各插件共用，避免再各写一套只读摘要。
+      ".wbctl-review{display:flex;flex-direction:column;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;overflow:hidden}",
+      ".wbctl-review-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:12.5px;background:var(--wb-surface,transparent)}",
+      ".wbctl-review-row+.wbctl-review-row{border-top:1px solid var(--wb-line,var(--wb-border))}",
+      ".wbctl-review-k{color:var(--wb-muted,inherit);font-size:11.5px;line-height:1.6}",
+      ".wbctl-review-v{min-width:0;word-break:break-word;line-height:1.6}",
+      ".wbctl-note{margin:10px 0 0;font-size:11.5px;color:var(--wb-muted,inherit)}",
+      // 两列字段布局：内容多的弹窗不再单列拉长，窄屏回落单列。
       ".wbctl-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}",
       ".wbctl-form>.full{grid-column:1/-1}",
       "@media (max-width:760px){.wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}.wbctl-form{grid-template-columns:1fr}.wbctl-form>.full{grid-column:auto}}",
@@ -1748,89 +1755,89 @@ var require_stats_charts = __commonJS({
     var h2 = React2.createElement;
     var DP = require_date_picker();
     var COLORS = [
-      "var(--dsw-alias-state-business-primary, #4f6ef7)",
-      "var(--dsw-alias-state-success-primary, #2f9e6e)",
-      "var(--dsw-alias-state-warn-primary, #d99100)",
-      "var(--dsw-alias-state-error-primary, #d9534f)",
-      "var(--dsw-alias-state-done-primary, #7c5cff)",
-      "var(--dsw-alias-state-idle-primary, #8f959e)"
+      "var(--dsw-alias-state-business-primary)",
+      "var(--dsw-alias-state-success-primary)",
+      "var(--dsw-alias-state-warn-primary)",
+      "var(--dsw-alias-state-error-primary)",
+      "var(--dsw-alias-state-done-primary)",
+      "var(--dsw-alias-state-idle-primary)"
     ];
     function css(prefix, extra) {
       return [
-        ".@-stats{display:flex;flex-direction:column;gap:14px;padding:4px 2px 24px;color:var(--dsw-alias-label-primary,#1f2329)}",
+        ".@-stats{display:flex;flex-direction:column;gap:14px;padding:4px 2px 24px;color:var(--dsw-alias-label-primary)}",
         ".@-stoolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-        ".@-seg{display:inline-flex;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-layer-1,#fff)}",
-        ".@-seg button{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary,#646a73);font-size:12px;padding:6px 10px;cursor:pointer;white-space:nowrap}",
-        ".@-seg button.@-on{background:var(--dsw-alias-brand-primary,#4f6ef7);color:var(--dsw-alias-label-primary-inverted,#fff)}",
+        ".@-seg{display:inline-flex;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-layer-1)}",
+        ".@-seg button{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:6px 10px;cursor:pointer;white-space:nowrap}",
+        ".@-seg button.@-on{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary-inverted)}",
         ".@-range{display:inline-flex;align-items:center;gap:4px}",
-        ".@-date{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary,#646a73);font-family:inherit;font-size:12px;padding:4px 2px;width:116px;outline:none}",
+        ".@-date{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-family:inherit;font-size:12px;padding:4px 2px;width:116px;outline:none}",
         ".@-date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}",
-        ".@-dash{color:var(--dsw-alias-label-tertiary,#8f959e);font-size:12px}",
-        ".@-clear{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-tertiary,#8f959e);font-size:14px;line-height:1;padding:2px 4px;cursor:pointer;border-radius:4px}",
-        ".@-clear:hover{color:var(--dsw-alias-state-error-primary,#d9534f);background:var(--dsw-alias-bg-skeleton,#f2f3f5)}",
-        ".@-hint{font-size:11px;color:var(--dsw-alias-state-error-primary,#d9534f);white-space:nowrap}",
-        ".@-ghost{appearance:none;border:1px solid var(--dsw-alias-border-l2,#e5e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-secondary,#646a73);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit}",
+        ".@-dash{color:var(--dsw-alias-label-tertiary);font-size:12px}",
+        ".@-clear{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-tertiary);font-size:14px;line-height:1;padding:2px 4px;cursor:pointer;border-radius:4px}",
+        ".@-clear:hover{color:var(--dsw-alias-state-error-primary);background:var(--dsw-alias-bg-skeleton)}",
+        ".@-hint{font-size:11px;color:var(--dsw-alias-state-error-primary);white-space:nowrap}",
+        ".@-ghost{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit}",
         ".@-ghost:disabled{opacity:.6;cursor:progress}",
         ".@-ico{display:block;flex:none}",
         ".@-kpi-l .@-ico{opacity:.7}",
-        ".@-ghost:hover{border-color:var(--dsw-alias-brand-primary,#4f6ef7);color:var(--dsw-alias-brand-primary,#4f6ef7)}",
-        ".@-muted{color:var(--dsw-alias-label-tertiary,#8f959e);font-size:12px}",
+        ".@-ghost:hover{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary)}",
+        ".@-muted{color:var(--dsw-alias-label-tertiary);font-size:12px}",
         ".@-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
-        ".@-scard{grid-column:span 6;min-width:0;background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e6eb);border-radius:12px;padding:14px 16px}",
+        ".@-scard{grid-column:span 6;min-width:0;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;padding:14px 16px}",
         ".@-span-3{grid-column:span 3}.@-span-4{grid-column:span 4}.@-span-6{grid-column:span 6}.@-span-8{grid-column:span 8}.@-span-12{grid-column:span 12}",
         ".@-chead{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}",
-        ".@-ctitle{font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary,#1f2329)}",
-        ".@-cnote{font-size:11px;color:var(--dsw-alias-label-tertiary,#8f959e)}",
+        ".@-ctitle{font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary)}",
+        ".@-cnote{font-size:11px;color:var(--dsw-alias-label-tertiary)}",
         ".@-kpis{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}",
-        ".@-kpi{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e6eb);border-radius:12px;padding:12px 14px;min-width:0}",
-        ".@-kpi-l{font-size:12px;color:var(--dsw-alias-label-tertiary,#8f959e);display:flex;align-items:center;gap:6px}",
+        ".@-kpi{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;padding:12px 14px;min-width:0}",
+        ".@-kpi-l{font-size:12px;color:var(--dsw-alias-label-tertiary);display:flex;align-items:center;gap:6px}",
         ".@-kpi-v{font-size:26px;line-height:1.25;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}",
-        ".@-kpi-u{font-size:12px;font-weight:400;color:var(--dsw-alias-label-tertiary,#8f959e);margin-left:3px}",
-        ".@-kpi-h{font-size:11px;color:var(--dsw-alias-label-tertiary,#8f959e);margin-top:3px}",
-        ".@-kpi.@-danger .@-kpi-v{color:var(--dsw-alias-state-error-primary,#d9534f)}",
-        ".@-kpi.@-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary,#d99100)}",
-        ".@-kpi.@-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary,#2f9e6e)}",
+        ".@-kpi-u{font-size:12px;font-weight:400;color:var(--dsw-alias-label-tertiary);margin-left:3px}",
+        ".@-kpi-h{font-size:11px;color:var(--dsw-alias-label-tertiary);margin-top:3px}",
+        ".@-kpi.@-danger .@-kpi-v{color:var(--dsw-alias-state-error-primary)}",
+        ".@-kpi.@-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
+        ".@-kpi.@-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
         ".@-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}",
         ".@-donut svg{flex:0 0 auto}",
         ".@-legend{display:flex;flex-direction:column;gap:7px;min-width:120px;flex:1}",
-        ".@-leg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dsw-alias-label-secondary,#646a73)}",
+        ".@-leg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dsw-alias-label-secondary)}",
         ".@-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}",
-        ".@-leg b{margin-left:auto;font-weight:600;color:var(--dsw-alias-label-primary,#1f2329);font-variant-numeric:tabular-nums}",
+        ".@-leg b{margin-left:auto;font-weight:600;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
         ".@-bars{display:flex;flex-direction:column;gap:9px}",
         ".@-bar{display:grid;grid-template-columns:minmax(72px,1.2fr) 3fr auto;gap:8px;align-items:center;font-size:12px}",
-        ".@-bar-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary,#646a73)}",
-        ".@-bar-t{display:block;height:8px;border-radius:6px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);overflow:hidden}",
-        ".@-bar-f{display:block;height:100%;border-radius:6px;background:var(--dsw-alias-state-business-primary,#4f6ef7);min-width:2px}",
-        ".@-bar-v{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary,#1f2329);font-weight:600;min-width:34px;text-align:right}",
+        ".@-bar-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary)}",
+        ".@-bar-t{display:block;height:8px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);overflow:hidden}",
+        ".@-bar-f{display:block;height:100%;border-radius:6px;background:var(--dsw-alias-state-business-primary);min-width:2px}",
+        ".@-bar-v{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary);font-weight:600;min-width:34px;text-align:right}",
         ".@-stack{display:flex;flex-direction:column;gap:10px}",
-        ".@-srow-l{font-size:12px;color:var(--dsw-alias-label-secondary,#646a73);margin-bottom:4px;display:flex}",
-        ".@-srow-l b{margin-left:auto;color:var(--dsw-alias-label-primary,#1f2329);font-variant-numeric:tabular-nums}",
-        ".@-strack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--dsw-alias-bg-skeleton,#f2f3f5)}",
+        ".@-srow-l{font-size:12px;color:var(--dsw-alias-label-secondary);margin-bottom:4px;display:flex}",
+        ".@-srow-l b{margin-left:auto;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
+        ".@-strack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--dsw-alias-bg-skeleton)}",
         ".@-seg-f{height:100%}",
         ".@-hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:16px}",
         ".@-hbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0;height:100%}",
-        ".@-hbar-v{font-size:11px;color:var(--dsw-alias-label-secondary,#646a73);font-variant-numeric:tabular-nums}",
-        ".@-hbar-f{width:100%;max-width:44px;border-radius:5px 5px 0 0;background:var(--dsw-alias-state-business-primary,#4f6ef7);min-height:2px}",
-        ".@-hbar-l{font-size:11px;color:var(--dsw-alias-label-tertiary,#8f959e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}",
+        ".@-hbar-v{font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}",
+        ".@-hbar-f{width:100%;max-width:44px;border-radius:5px 5px 0 0;background:var(--dsw-alias-state-business-primary);min-height:2px}",
+        ".@-hbar-l{font-size:11px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}",
         ".@-trend{width:100%;height:auto;display:block}",
-        ".@-tlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary,#8f959e)}",
+        ".@-tlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
         ".@-trend-wrap{position:relative}",
         ".@-trend-hit{fill:transparent}",
         ".@-trend-slot{fill:transparent;cursor:crosshair}",
-        ".@-trend-cross{stroke:var(--dsw-alias-border-l2,#e5e6eb);stroke-width:1;stroke-dasharray:3 3}",
-        ".@-tlegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary,#8f959e)}",
+        ".@-trend-cross{stroke:var(--dsw-alias-border-l2);stroke-width:1;stroke-dasharray:3 3}",
+        ".@-tlegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
         ".@-tleg-item{appearance:none;border:0;background:transparent;color:inherit;font:inherit;display:inline-flex;align-items:center;gap:5px;padding:2px 4px;border-radius:5px;cursor:pointer}",
         ".@-tleg-item.off{opacity:.45;text-decoration:line-through}",
-        ".@-tleg-item:hover{background:var(--dsw-alias-bg-skeleton,#f2f3f5)}",
+        ".@-tleg-item:hover{background:var(--dsw-alias-bg-skeleton)}",
         ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
-        ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary,#8f959e);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2,#e5e6eb);white-space:nowrap}",
-        ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1,#f2f3f5);color:var(--dsw-alias-label-secondary,#646a73);vertical-align:top}",
+        ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
+        ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
         ".@-table tr:last-child td{border-bottom:0}",
         ".@-table th.@-num,.@-table td.@-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}",
-        ".@-empty{padding:26px 8px;text-align:center;color:var(--dsw-alias-label-tertiary,#8f959e);font-size:12px}",
-        ".@-err{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#d9534f) 8%,transparent);border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary,#d9534f) 30%,transparent);color:var(--dsw-alias-state-error-primary,#d9534f);border-radius:10px;padding:10px 12px;font-size:12px}",
-        ".@-warn{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary,#d99100);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary,#d99100);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#d99100) 6%,transparent)}",
-        ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
+        ".@-empty{padding:26px 8px;text-align:center;color:var(--dsw-alias-label-tertiary);font-size:12px}",
+        ".@-err{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 8%,transparent);border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary) 30%,transparent);color:var(--dsw-alias-state-error-primary);border-radius:10px;padding:10px 12px;font-size:12px}",
+        ".@-warn{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 6%,transparent)}",
+        ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
         "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
         "@media (max-width:900px){.@-scard{grid-column:span 12}.@-span-3,.@-span-4,.@-span-6,.@-span-8{grid-column:span 12}.@-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}",
         "@media (max-width:600px){.@-stats{padding-bottom:16px}.@-hist{height:130px}.@-kpi-v{font-size:22px}}",
@@ -1923,7 +1930,7 @@ var require_stats_charts = __commonJS({
           h2(
             "svg",
             { width: size, height: size, viewBox: "0 0 " + size + " " + size, role: "img", "aria-label": aria },
-            h2("circle", { cx: size / 2, cy: size / 2, r, fill: "none", stroke: "var(--dsw-alias-bg-skeleton,#f2f3f5)", strokeWidth: 18 }),
+            h2("circle", { cx: size / 2, cy: size / 2, r, fill: "none", stroke: "var(--dsw-alias-bg-skeleton)", strokeWidth: 18 }),
             total > 0 ? data.map(function(d, i) {
               var len = Number(d.count) / total * c;
               var seg = h2("circle", {
@@ -1942,8 +1949,8 @@ var require_stats_charts = __commonJS({
               offset += len;
               return seg;
             }) : null,
-            h2("text", { x: size / 2, y: size / 2 - 2, textAnchor: "middle", fill: "var(--dsw-alias-label-primary,#1f2329)", fontSize: 24, fontWeight: 650 }, num(props.lang, total)),
-            h2("text", { x: size / 2, y: size / 2 + 18, textAnchor: "middle", fill: "var(--dsw-alias-label-tertiary,#8f959e)", fontSize: 11 }, props.centerLabel || "")
+            h2("text", { x: size / 2, y: size / 2 - 2, textAnchor: "middle", fill: "var(--dsw-alias-label-primary)", fontSize: 24, fontWeight: 650 }, num(props.lang, total)),
+            h2("text", { x: size / 2, y: size / 2 + 18, textAnchor: "middle", fill: "var(--dsw-alias-label-tertiary)", fontSize: 11 }, props.centerLabel || "")
           ),
           h2("div", { className: prefix + "-legend" }, (props.data || []).map(function(d, i) {
             return h2(
@@ -2096,8 +2103,8 @@ var require_stats_charts = __commonJS({
           children.push(h2(
             "g",
             { key: "t" + ti },
-            h2("line", { x1: left, x2: width - right, y1: y(v), y2: y(v), stroke: "var(--dsw-alias-border-l1,#f2f3f5)", strokeWidth: 1 }),
-            h2("text", { x: left - 8, y: y(v) + 3, textAnchor: "end", fontSize: 11, fill: "var(--dsw-alias-label-tertiary,#8f959e)" }, fmt(v))
+            h2("line", { x1: left, x2: width - right, y1: y(v), y2: y(v), stroke: "var(--dsw-alias-border-l1)", strokeWidth: 1 }),
+            h2("text", { x: left - 8, y: y(v) + 3, textAnchor: "end", fontSize: 11, fill: "var(--dsw-alias-label-tertiary)" }, fmt(v))
           ));
         });
         if (active !== null && data[active]) {
@@ -2144,7 +2151,7 @@ var require_stats_charts = __commonJS({
           return String(d.bucket === void 0 ? di + 1 : d.bucket).slice(5);
         }
         labelIdx.forEach(function(di) {
-          children.push(h2("text", { key: "x" + di, x: x(di), y: height - 8, textAnchor: "middle", fontSize: 11, fill: "var(--dsw-alias-label-tertiary,#8f959e)" }, labelOf(data[di], di)));
+          children.push(h2("text", { key: "x" + di, x: x(di), y: height - 8, textAnchor: "middle", fontSize: 11, fill: "var(--dsw-alias-label-tertiary)" }, labelOf(data[di], di)));
         });
         var legend = props.showLegend === false ? null : h2("div", { className: prefix + "-tlegend" }, series.map(function(s, si) {
           var off = !!(visible && visible[s.key] === false);
@@ -4480,6 +4487,1386 @@ var require_copy = __commonJS({
   }
 });
 
+// packages/addons/sites/client/kit.cjs
+var require_kit = __commonJS({
+  "packages/addons/sites/client/kit.cjs"(exports2, module2) {
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var icons = require_icons2();
+    var createOverlay2 = require_overlay();
+    var staged2 = require_staged_dialog();
+    var COPY = require_copy();
+    var Icon2 = icons.Icon;
+    var tabIcon = icons.tabIcon;
+    function text(lang, key, vars) {
+      var dict = COPY[lang] || COPY.zh;
+      var value = dict[key] !== void 0 ? dict[key] : COPY.zh[key] || key;
+      if (vars) {
+        Object.keys(vars).forEach(function(k) {
+          value = value.split("{" + k + "}").join(String(vars[k]));
+        });
+      }
+      return value;
+    }
+    function hostHasAddon(id) {
+      var host2 = typeof window !== "undefined" ? window.__WB_HOST__ : null;
+      var list = host2 && host2.addons;
+      if (!Array.isArray(list)) return true;
+      return list.some(function(a) {
+        return a && a.id === id && a.enabled !== false;
+      });
+    }
+    function errText(e) {
+      if (!e) return "\u672A\u77E5\u9519\u8BEF";
+      return String(e.message || e);
+    }
+    function callApi(api, name, args) {
+      return api.call(name, args || {}).then(function(r) {
+        if (!r || r.ok !== true) throw new Error(r && r.error || "\u8BF7\u6C42\u5931\u8D25");
+        return r.result;
+      });
+    }
+    function pathLabel(path) {
+      return (path || []).map(function(p) {
+        return p.name;
+      }).join(" / ");
+    }
+    function flattenTree(nodes, depth, out) {
+      out = out || [];
+      (nodes || []).forEach(function(node) {
+        out.push({ node, depth: depth || 0 });
+        if (node.children && node.children.length) flattenTree(node.children, (depth || 0) + 1, out);
+      });
+      return out;
+    }
+    var Modal = createOverlay2({
+      tag: "div",
+      maskClass: "wbs-mask",
+      dialogClass: "wbs-modal",
+      dialogClassOf: function(props) {
+        return props.small ? " small" : "";
+      }
+    });
+    var SiteFormDialog = staged2.createStagedDialog({
+      React: React2,
+      tag: "div",
+      displayName: "SiteFormDialog",
+      maskClass: "wbs-mask",
+      dialogClass: "wbs-modal",
+      header: function(p) {
+        return h2(
+          "div",
+          { className: "wbs-modal-title" },
+          h2(Icon2, { name: p.mode === "edit" ? "edit" : "plus", size: 15 }),
+          p.title,
+          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: p.cancelLabel, disabled: !!p.submitting, onClick: p.onClose }, h2(Icon2, { name: "x", size: 15 }))
+        );
+      },
+      closeOnEscape: function(p) {
+        return !p.submitting;
+      },
+      closeOnMask: function(p) {
+        return !p.submitting;
+      }
+    });
+    module2.exports = {
+      React: React2,
+      h: h2,
+      Icon: Icon2,
+      tabIcon,
+      icons,
+      COPY,
+      text,
+      hostHasAddon,
+      errText,
+      callApi,
+      pathLabel,
+      flattenTree,
+      Modal,
+      SiteFormDialog
+    };
+  }
+});
+
+// packages/addons/sites/client/views/modals.cjs
+var require_modals = __commonJS({
+  "packages/addons/sites/client/views/modals.cjs"(exports2, module2) {
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var useState = React2.useState;
+    var useEffect = React2.useEffect;
+    var useMemo2 = React2.useMemo;
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var errText = kit.errText;
+    var callApi = kit.callApi;
+    var flattenTree = kit.flattenTree;
+    var Modal = kit.Modal;
+    var SiteFormDialog = kit.SiteFormDialog;
+    var TagFilter2 = require_tagfilter();
+    function SiteFormModal(props) {
+      var api = props.api;
+      var lang = props.lang || "zh";
+      var mode = props.mode;
+      var site = props.site;
+      var current = props.current || { id: "0", path: [] };
+      var tagOn = !!props.tagOn;
+      var [name, setName] = useState(site ? site.siteName : "");
+      var [desc, setDesc] = useState(site ? site.description : "");
+      var [links, setLinks] = useState(function() {
+        if (site && site.siteLinks && site.siteLinks.length) {
+          return site.siteLinks.map(function(l) {
+            return { description: l.description || "", link: l.link || "" };
+          });
+        }
+        return [{ description: "", link: "" }];
+      });
+      var [defaultIdx, setDefaultIdx] = useState(function() {
+        if (site && site.siteLinks) {
+          var idx = site.siteLinks.findIndex(function(l) {
+            return l.isDefault;
+          });
+          if (idx >= 0) return idx;
+        }
+        return 0;
+      });
+      var [dirTree, setDirTree] = useState([]);
+      var [dirIds, setDirIds] = useState(function() {
+        if (site && site.dirs && site.dirs.length) return site.dirs.map(function(d) {
+          return d.id;
+        });
+        return current.id !== "0" ? [current.id] : [];
+      });
+      var [tags, setTags] = useState(site && site.tags ? site.tags.slice() : []);
+      var [tagQuery, setTagQuery] = useState("");
+      var [tagResults, setTagResults] = useState([]);
+      var [error, setError] = useState("");
+      var [saving, setSaving] = useState(false);
+      useEffect(function() {
+        callApi(api, "siteNodes.tree").then(function(rows) {
+          setDirTree(rows || []);
+        }).catch(function(e) {
+          setError(errText(e));
+        });
+      }, []);
+      useEffect(function() {
+        if (!tagOn) {
+          setTagResults([]);
+          return;
+        }
+        var alive = true;
+        var timer = setTimeout(function() {
+          callApi(api, "siteTags.search", { text: tagQuery, pageSize: 50 }).then(function(r) {
+            if (alive) setTagResults(r.records || []);
+          }).catch(function() {
+            if (alive) setTagResults([]);
+          });
+        }, 220);
+        return function() {
+          alive = false;
+          clearTimeout(timer);
+        };
+      }, [tagQuery, tagOn]);
+      var flatDirs = useMemo2(function() {
+        return flattenTree(dirTree, 0);
+      }, [dirTree]);
+      function toggleDir(id) {
+        setDirIds(function(prev) {
+          if (prev.indexOf(id) >= 0) return prev.filter(function(x) {
+            return x !== id;
+          });
+          return prev.concat([id]);
+        });
+      }
+      function toggleTag(tag) {
+        setTags(function(prev) {
+          if (prev.some(function(x) {
+            return x.id === tag.id;
+          })) {
+            return prev.filter(function(x) {
+              return x.id !== tag.id;
+            });
+          }
+          return prev.concat([tag]);
+        });
+      }
+      function updateLink(index, key, value) {
+        setLinks(function(prev) {
+          return prev.map(function(l, i) {
+            return i === index ? Object.assign({}, l, { [key]: value }) : l;
+          });
+        });
+      }
+      function addLink() {
+        setLinks(function(prev) {
+          return prev.concat([{ description: "", link: "" }]);
+        });
+      }
+      function removeLink(index) {
+        setLinks(function(prev) {
+          var next = prev.filter(function(_, i) {
+            return i !== index;
+          });
+          return next.length ? next : [{ description: "", link: "" }];
+        });
+        if (defaultIdx === index) setDefaultIdx(0);
+        else if (defaultIdx > index) setDefaultIdx(defaultIdx - 1);
+      }
+      function save() {
+        if (!String(name).trim()) {
+          setError(text(lang, "requiredName"));
+          return;
+        }
+        if (!dirIds.length) {
+          setError(text(lang, "requiredDirs"));
+          return;
+        }
+        setSaving(true);
+        setError("");
+        var siteLinks = links.filter(function(l) {
+          return String(l.link || "").trim() || String(l.description || "").trim();
+        }).map(function(l, i) {
+          return { description: String(l.description || "").trim(), link: String(l.link || "").trim(), isDefault: i === defaultIdx };
+        });
+        var payload = {
+          siteName: String(name).trim(),
+          description: String(desc || "").trim(),
+          siteLinks,
+          dirIds
+        };
+        if (tagOn) payload.tagIds = tags.map(function(t) {
+          return t.id;
+        });
+        var p;
+        if (mode === "edit" && site) {
+          p = callApi(api, "sites.update", Object.assign({ id: site.id }, payload));
+        } else {
+          p = callApi(api, "sites.create", payload);
+        }
+        p.then(function() {
+          setSaving(false);
+          props.onSaved();
+        }).catch(function(e) {
+          setSaving(false);
+          setError(errText(e));
+        });
+      }
+      var title = mode === "edit" ? text(lang, "editTitle") : text(lang, "createTitle");
+      var steps = [
+        {
+          key: "basic",
+          label: text(lang, "step1"),
+          render: function(hh) {
+            return hh(
+              "div",
+              { className: "wbctl-form" },
+              hh(
+                "div",
+                { className: "wbs-field" },
+                hh("label", { className: "wbs-label" }, text(lang, "siteName")),
+                hh("input", {
+                  className: "wbs-input",
+                  value: name,
+                  placeholder: text(lang, "siteNamePh"),
+                  onChange: function(e) {
+                    setName(e.target.value);
+                  }
+                })
+              ),
+              hh(
+                "div",
+                { className: "wbs-field" },
+                hh("label", { className: "wbs-label" }, text(lang, "desc")),
+                hh("textarea", {
+                  className: "wbs-textarea",
+                  // 与左侧单行输入框放在同一行，行数收成 2 行，避免右列比左列高出半截。
+                  rows: 2,
+                  value: desc,
+                  placeholder: text(lang, "descPh"),
+                  onChange: function(e) {
+                    setDesc(e.target.value);
+                  }
+                })
+              ),
+              hh(
+                "div",
+                { className: "wbs-field full" },
+                hh("label", { className: "wbs-label" }, text(lang, "linkList")),
+                links.map(function(l, i) {
+                  return hh(
+                    "div",
+                    { className: "wbs-linkrow", key: i },
+                    hh("input", {
+                      className: "wbs-input",
+                      value: l.description,
+                      placeholder: text(lang, "linkDesc"),
+                      onChange: function(e) {
+                        updateLink(i, "description", e.target.value);
+                      }
+                    }),
+                    hh("input", {
+                      className: "wbs-input",
+                      value: l.link,
+                      placeholder: text(lang, "linkUrl"),
+                      onChange: function(e) {
+                        updateLink(i, "link", e.target.value);
+                      }
+                    }),
+                    hh(
+                      "label",
+                      { className: "wbs-radio", title: text(lang, "setDefault") },
+                      hh("input", {
+                        type: "radio",
+                        name: "wbs-default-link",
+                        checked: defaultIdx === i,
+                        onChange: function() {
+                          setDefaultIdx(i);
+                        }
+                      }),
+                      text(lang, "default")
+                    ),
+                    hh("button", { type: "button", className: "wbs-mini", title: text(lang, "removeLink"), onClick: function() {
+                      removeLink(i);
+                    } }, hh(Icon2, { name: "x", size: 13 }))
+                  );
+                }),
+                hh("button", { type: "button", className: "wbs-btn sm", onClick: addLink }, hh(Icon2, { name: "plus", size: 13 }), text(lang, "addLink"))
+              )
+            );
+          },
+          validate: function() {
+            return String(name).trim() ? "" : text(lang, "requiredName");
+          }
+        },
+        {
+          key: "dirs",
+          label: text(lang, "step2"),
+          render: function(hh) {
+            return hh(
+              "div",
+              { className: "wbs-field" },
+              hh("div", { className: "wbs-label" }, text(lang, "chooseDirs")),
+              !flatDirs.length ? hh("div", { className: "wbs-note" }, text(lang, "noDirs")) : hh(
+                "div",
+                { className: "wbs-dirlist" },
+                flatDirs.map(function(item) {
+                  var id = String(item.node.id);
+                  return hh(
+                    "label",
+                    {
+                      key: id,
+                      className: "wbs-dircheck",
+                      style: { paddingLeft: 6 + item.depth * 16 }
+                    },
+                    hh("input", {
+                      type: "checkbox",
+                      checked: dirIds.indexOf(id) >= 0,
+                      onChange: function() {
+                        toggleDir(id);
+                      }
+                    }),
+                    hh("span", null, item.node.name)
+                  );
+                })
+              ),
+              hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "\u7AD9\u70B9\u53EF\u540C\u65F6\u6302\u5728\u591A\u4E2A\u76EE\u5F55\u4E0B\uFF1B\u5217\u8868\u53EA\u663E\u793A\u76F4\u63A5\u6302\u5728\u8BE5\u76EE\u5F55\u7684\u7AD9\u70B9\uFF0C\u4E0D\u542B\u5B50\u76EE\u5F55\u3002")
+            );
+          },
+          validate: function() {
+            return dirIds.length ? "" : text(lang, "requiredDirs");
+          }
+        },
+        tagOn ? {
+          key: "tags",
+          label: text(lang, "step3"),
+          optional: true,
+          render: function(hh) {
+            return hh(
+              "div",
+              { className: "wbs-field" },
+              hh("div", { className: "wbs-label" }, text(lang, "chooseTags")),
+              tags.length ? hh("div", { className: "wbs-chips" }, tags.map(function(t) {
+                return hh(
+                  "span",
+                  { className: "wbs-chip", key: t.id },
+                  t.name,
+                  hh("button", { type: "button", onClick: function() {
+                    toggleTag(t);
+                  }, title: "\u79FB\u9664" }, hh(Icon2, { name: "x", size: 12 }))
+                );
+              })) : hh("div", { className: "wbs-note" }, "\u6682\u672A\u9009\u62E9\u6807\u7B7E"),
+              hh(
+                "div",
+                { className: "wbs-tagsearch", style: { marginTop: 10 } },
+                hh("input", {
+                  className: "wbs-input",
+                  value: tagQuery,
+                  placeholder: text(lang, "tagSearch"),
+                  onChange: function(e) {
+                    setTagQuery(e.target.value);
+                  }
+                })
+              ),
+              hh("div", { className: "wbs-tagresults" }, tagResults.length ? tagResults.map(function(t) {
+                var on = tags.some(function(x) {
+                  return x.id === t.id;
+                });
+                return hh(
+                  "button",
+                  {
+                    key: t.id,
+                    type: "button",
+                    className: "wbs-tagresult" + (on ? " on" : ""),
+                    onClick: function() {
+                      toggleTag(t);
+                    }
+                  },
+                  hh(Icon2, { name: on ? "check" : "plus", size: 12 }),
+                  hh("span", null, t.name)
+                );
+              }) : hh("div", { className: "wbs-note", style: { padding: 6 } }, text(lang, "noTags"))),
+              hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "\u6807\u7B7E\u7531\u6807\u7B7E\u5B50\u63D2\u4EF6\u63D0\u4F9B\uFF0C\u53EF\u591A\u9009\u3002")
+            );
+          }
+        } : null
+      ].filter(Boolean);
+      return h2(SiteFormDialog, {
+        title,
+        mode,
+        cancelLabel: text(lang, "cancel"),
+        steps,
+        submitting: saving,
+        error,
+        onClose: props.onClose,
+        onSubmit: save,
+        submitText: text(lang, "save"),
+        cancelText: text(lang, "cancel"),
+        nextText: text(lang, "nextStep"),
+        backText: text(lang, "back"),
+        stepsLabel: text(lang, "createTitle")
+      });
+    }
+    function DirModal(props) {
+      var api = props.api;
+      var lang = props.lang || "zh";
+      var dlg = props.dlg;
+      var [name, setName] = useState(dlg.name || "");
+      var [error, setError] = useState("");
+      var [saving, setSaving] = useState(false);
+      var isDelete = dlg.mode === "delete";
+      var title = isDelete ? text(lang, "removeDirTitle") : dlg.mode === "rename" ? text(lang, "renameTitle") : text(lang, "addDir");
+      function submit() {
+        if (!isDelete && !String(name).trim()) {
+          setError(text(lang, "requiredName"));
+          return;
+        }
+        setSaving(true);
+        setError("");
+        var p;
+        if (isDelete) p = callApi(api, "siteNodes.delete", { id: dlg.id });
+        else if (dlg.mode === "rename") p = callApi(api, "siteNodes.rename", { id: dlg.id, name: String(name).trim() });
+        else p = callApi(api, "siteNodes.create", { parentId: dlg.parentId || "0", name: String(name).trim() });
+        p.then(function() {
+          setSaving(false);
+          props.onDone();
+        }).catch(function(e) {
+          setSaving(false);
+          setError(errText(e));
+        });
+      }
+      return h2(
+        Modal,
+        { small: true, "aria-label": title, onClose: saving ? null : props.onClose },
+        h2(
+          "div",
+          { className: "wbs-modal-title" },
+          h2(Icon2, { name: isDelete ? "trash" : dlg.mode === "rename" ? "edit" : "folder-plus", size: 15 }),
+          title,
+          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: text(lang, "cancel"), onClick: props.onClose }, h2(Icon2, { name: "x", size: 15 }))
+        ),
+        isDelete ? h2("div", { className: "wbs-modal-sub" }, text(lang, "removeDirText", { name: dlg.name || "" })) : h2(
+          "div",
+          null,
+          h2("label", { className: "wbs-label" }, text(lang, "dirName")),
+          h2("input", {
+            className: "wbs-input",
+            value: name,
+            autoFocus: true,
+            placeholder: "\u672A\u547D\u540D",
+            onChange: function(e) {
+              setName(e.target.value);
+            },
+            onKeyDown: function(e) {
+              if (e.key === "Enter") submit();
+            }
+          })
+        ),
+        h2(
+          "div",
+          { className: "wbs-formfoot" },
+          h2("div", { className: "wbs-formerr" }, error || ""),
+          h2("button", { className: "wbs-btn", disabled: saving, onClick: props.onClose }, text(lang, "cancel")),
+          h2(
+            "button",
+            { className: "wbs-btn primary" + (isDelete ? " danger" : ""), disabled: saving, onClick: submit },
+            h2(Icon2, { name: isDelete ? "trash" : dlg.mode === "rename" ? "check" : "plus", size: 13 }),
+            saving ? "\u2026" : isDelete ? text(lang, "confirm") : dlg.mode === "rename" ? text(lang, "save") : text(lang, "create")
+          )
+        )
+      );
+    }
+    function DeleteSiteModal(props) {
+      var api = props.api;
+      var lang = props.lang || "zh";
+      var site = props.site;
+      var [saving, setSaving] = useState(false);
+      var [error, setError] = useState("");
+      function submit() {
+        setSaving(true);
+        setError("");
+        callApi(api, "sites.delete", { id: site.id }).then(function() {
+          setSaving(false);
+          props.onDone();
+        }).catch(function(e) {
+          setSaving(false);
+          setError(errText(e));
+        });
+      }
+      return h2(
+        Modal,
+        { small: true, "aria-label": text(lang, "deleteTitle"), onClose: saving ? null : props.onClose },
+        h2(
+          "div",
+          { className: "wbs-modal-title" },
+          h2(Icon2, { name: "trash", size: 15 }),
+          text(lang, "deleteTitle"),
+          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: text(lang, "cancel"), onClick: props.onClose }, h2(Icon2, { name: "x", size: 15 }))
+        ),
+        h2("div", { className: "wbs-modal-sub" }, text(lang, "deleteText", { name: site.siteName })),
+        error ? h2("div", { className: "wbs-error" }, error) : null,
+        h2(
+          "div",
+          { className: "wbs-formfoot" },
+          h2("div", { className: "wbs-grow" }),
+          h2("button", { className: "wbs-btn", disabled: saving, onClick: props.onClose }, text(lang, "cancel")),
+          h2("button", { className: "wbs-btn danger", disabled: saving, onClick: submit }, h2(Icon2, { name: "trash", size: 13 }), saving ? "\u2026" : text(lang, "confirm"))
+        )
+      );
+    }
+    module2.exports = { SiteFormModal, DirModal, DeleteSiteModal };
+  }
+});
+
+// packages/addons/sites/client/views/sites-body.cjs
+var require_sites_body = __commonJS({
+  "packages/addons/sites/client/views/sites-body.cjs"(exports2, module2) {
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var useState = React2.useState;
+    var useEffect = React2.useEffect;
+    var useRef = React2.useRef;
+    var useMemo2 = React2.useMemo;
+    var TagFilter2 = require_tagfilter();
+    var IT2 = require_icon_toggle();
+    var SP2 = require_split_panel();
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var hostHasAddon = kit.hostHasAddon;
+    var errText = kit.errText;
+    var callApi = kit.callApi;
+    var pathLabel = kit.pathLabel;
+    var modals = require_modals();
+    var SiteFormModal = modals.SiteFormModal;
+    var DirModal = modals.DirModal;
+    var DeleteSiteModal = modals.DeleteSiteModal;
+    function SitesViewBody(props) {
+      var api = props.api;
+      var lang = props.lang || "zh";
+      var cfg = props.cfg || {};
+      var cfgSize = Math.floor(Number(cfg["list.pageSize"]));
+      if (!(cfgSize > 0)) cfgSize = 16;
+      var cfgSortCol = ["update_time", "create_time", "site_name"].indexOf(cfg["list.sortColumn"]) >= 0 ? cfg["list.sortColumn"] : "update_time";
+      var cfgSortOrder = cfg["list.sortOrder"] === "asc" ? "asc" : "desc";
+      var cfgConfirm = cfg["ui.confirmDelete"] !== false;
+      var cfgToast = Math.floor(Number(cfg["ui.toastDuration"]));
+      if (!(cfgToast >= 800)) cfgToast = 2600;
+      var [kids, setKids] = useState({});
+      var kidsRef = useRef({});
+      var [expanded, setExpanded] = useState({});
+      var [moveMode, setMoveMode] = useState(false);
+      var [rootOver, setRootOver] = useState(false);
+      var [treeWidth, setTreeWidth] = useState(236);
+      var [treeCollapsed, setTreeCollapsed] = useState(false);
+      var [current, setCurrent] = useState({ id: "0", path: [] });
+      var [sites, setSites] = useState([]);
+      var [total, setTotal] = useState(0);
+      var [page, setPage] = useState(1);
+      var [pageSize, setPageSize] = useState(cfgSize);
+      var [textQuery, setTextQuery] = useState("");
+      var [searchInput, setSearchInput] = useState("");
+      var [tagFilter, setTagFilter] = useState([]);
+      var [tagReload, setTagReload] = useState(0);
+      var [tagOn, setTagOn] = useState(false);
+      var tagOnRef = useRef(false);
+      var [sortCol, setSortCol] = useState(cfgSortCol);
+      var [sortOrder, setSortOrder] = useState(cfgSortOrder);
+      var [loading, setLoading] = useState(false);
+      var [error, setError] = useState("");
+      var [tick, setTick] = useState(0);
+      var [expandedRow, setExpandedRow] = useState(null);
+      var [selected, setSelected] = useState({});
+      var [editing, setEditing] = useState(null);
+      var [dirDlg, setDirDlg] = useState(null);
+      var [deleting, setDeleting] = useState(null);
+      var [toast, setToast] = useState(null);
+      var dragRef = useRef("");
+      var crumbsRef = useRef(null);
+      var tagKey = tagFilter.slice().sort().join(",");
+      function showToast(msg, kind) {
+        setToast({ msg, kind: kind || "" });
+      }
+      useEffect(function() {
+        if (!toast) return;
+        var timer = setTimeout(function() {
+          setToast(null);
+        }, cfgToast);
+        return function() {
+          clearTimeout(timer);
+        };
+      }, [toast, cfgToast]);
+      useEffect(function() {
+        var box = crumbsRef.current;
+        if (box) box.scrollLeft = box.scrollWidth;
+      }, [current.id, (current.path || []).length]);
+      function refreshTree() {
+        return callApi(api, "siteNodes.children", { id: 0 }).then(function(root) {
+          var map = { "0": root || [] };
+          var ids = Object.keys(kidsRef.current).filter(function(id) {
+            return id !== "0";
+          });
+          return Promise.all(ids.map(function(id) {
+            return callApi(api, "siteNodes.children", { id }).then(function(rows) {
+              map[id] = rows || [];
+            }).catch(function() {
+            });
+          })).then(function() {
+            kidsRef.current = map;
+            setKids(map);
+          });
+        }).catch(function(e) {
+          showToast(text(lang, "loadFail", { msg: errText(e) }), "err");
+        });
+      }
+      function loadChildren(id) {
+        return callApi(api, "siteNodes.children", { id }).then(function(rows) {
+          var map = Object.assign({}, kidsRef.current);
+          map[id] = rows || [];
+          kidsRef.current = map;
+          setKids(map);
+        });
+      }
+      useEffect(function() {
+        refreshTree();
+        callApi(api, "sites.capabilities").then(function(r) {
+          var on = !!(r && r.tags) && hostHasAddon("wb-addon-tags");
+          tagOnRef.current = on;
+          setTagOn(on);
+          if (!on) setTagFilter([]);
+        }).catch(function() {
+          tagOnRef.current = false;
+          setTagOn(false);
+        });
+      }, []);
+      useEffect(function() {
+        var off = api.subscribe(function(msg) {
+          if (!msg) return;
+          if (msg.event === "sites-changed") setTick(function(x) {
+            return x + 1;
+          });
+          if (msg.event === "tags-changed") setTagReload(function(x) {
+            return x + 1;
+          });
+          if (msg.event === "site-nodes-changed") {
+            setTick(function(x) {
+              return x + 1;
+            });
+            refreshTree();
+          }
+        });
+        return function() {
+          if (typeof off === "function") off();
+        };
+      }, []);
+      useEffect(function() {
+        var alive = true;
+        setLoading(true);
+        setError("");
+        callApi(api, "sites.list", {
+          nodeId: current.id,
+          text: textQuery,
+          tagIds: tagFilter,
+          pageNumber: page,
+          pageSize,
+          sortColumn: sortCol,
+          sortOrder
+        }).then(function(r) {
+          if (!alive) return;
+          setSites(r.records || []);
+          setTotal(Number(r.total || 0));
+        }).catch(function(e) {
+          if (!alive) return;
+          setSites([]);
+          setTotal(0);
+          setError(text(lang, "loadFail", { msg: errText(e) }));
+        }).finally(function() {
+          if (alive) setLoading(false);
+        });
+        return function() {
+          alive = false;
+        };
+      }, [current.id, textQuery, tagKey, page, pageSize, sortCol, sortOrder, tick]);
+      useEffect(function() {
+        if (current.id === "0") return;
+        var alive = true;
+        callApi(api, "siteNodes.path", { id: current.id }).then(function(rows) {
+          if (!alive) return;
+          if (!rows || !rows.length) {
+            setCurrent({ id: "0", path: [] });
+            return;
+          }
+          setCurrent({ id: current.id, path: rows });
+        }).catch(function() {
+        });
+        return function() {
+          alive = false;
+        };
+      }, [current.id, tick]);
+      function selectDir(id) {
+        if (id === "0") {
+          setCurrent({ id: "0", path: [] });
+          setPage(1);
+          return;
+        }
+        callApi(api, "siteNodes.path", { id }).then(function(rows) {
+          if (!rows || !rows.length) return;
+          setCurrent({ id, path: rows });
+          setPage(1);
+        }).catch(function(e) {
+          showToast(text(lang, "opFail", { msg: errText(e) }), "err");
+        });
+      }
+      function toggleNode(node) {
+        var open = !!expanded[node.id];
+        if (!open && !Object.prototype.hasOwnProperty.call(kidsRef.current, node.id)) {
+          loadChildren(node.id).catch(function(e) {
+            showToast(errText(e), "err");
+          });
+        }
+        setExpanded(function(prev) {
+          var next = Object.assign({}, prev);
+          if (open) delete next[node.id];
+          else next[node.id] = true;
+          return next;
+        });
+      }
+      function applyMove(sourceId, targetId, moveType) {
+        callApi(api, "siteNodes.move", { sourceId, targetId, moveType }).then(function() {
+          showToast(text(lang, "moved"));
+          refreshTree();
+          setTick(function(x) {
+            return x + 1;
+          });
+        }).catch(function(e) {
+          showToast(text(lang, "opFail", { msg: errText(e) }), "err");
+        });
+      }
+      function onDropNode(e, target) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!moveMode) return;
+        var sourceId = dragRef.current;
+        dragRef.current = "";
+        if (!sourceId || sourceId === String(target.id)) return;
+        applyMove(sourceId, target.id, expanded[target.id] ? 2 : 0);
+      }
+      function onDropRoot(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        setRootOver(false);
+        if (!moveMode) return;
+        var sourceId = dragRef.current;
+        dragRef.current = "";
+        if (!sourceId) return;
+        var roots = (kids["0"] || []).filter(function(n) {
+          return String(n.id) !== String(sourceId);
+        });
+        var last = roots[roots.length - 1];
+        if (!last) {
+          showToast(text(lang, "rootDropEmpty"), "err");
+          return;
+        }
+        applyMove(sourceId, last.id, 2);
+      }
+      function renderNode(node, depth) {
+        var open = !!expanded[node.id];
+        var list = kids[node.id] || [];
+        return h2(
+          "div",
+          { key: node.id },
+          h2(
+            "div",
+            {
+              className: "wbs-node" + (current.id === String(node.id) ? " active" : ""),
+              style: { paddingLeft: 4 + depth * 14 },
+              draggable: moveMode,
+              onDragStart: function(e) {
+                if (!moveMode) return;
+                dragRef.current = String(node.id);
+                e.dataTransfer.effectAllowed = "move";
+              },
+              onDragOver: function(e) {
+                e.preventDefault();
+              },
+              onDrop: function(e) {
+                onDropNode(e, node);
+              }
+            },
+            h2("span", { className: "wbs-caret" + (open ? " open" : ""), onClick: function(e) {
+              e.stopPropagation();
+              toggleNode(node);
+            } }, h2(Icon2, { name: "chevron-right", size: 13 })),
+            h2("span", { className: "wbs-node-ico" }, h2(Icon2, { name: open ? "folder-open" : "folder", size: 13 })),
+            h2("span", { className: "wbs-node-name", onClick: function() {
+              selectDir(String(node.id));
+            }, title: node.name }, node.name),
+            h2(
+              "span",
+              { className: "wbs-node-actions" },
+              h2("button", { className: "wbs-mini", title: text(lang, "addChild"), onClick: function(e) {
+                e.stopPropagation();
+                setDirDlg({ mode: "create", parentId: String(node.id), name: "" });
+              } }, h2(Icon2, { name: "plus", size: 13 })),
+              h2("button", { className: "wbs-mini", title: text(lang, "rename"), onClick: function(e) {
+                e.stopPropagation();
+                setDirDlg({ mode: "rename", id: String(node.id), name: node.name });
+              } }, h2(Icon2, { name: "edit", size: 13 })),
+              h2("button", { className: "wbs-mini", title: text(lang, "remove"), onClick: function(e) {
+                e.stopPropagation();
+                setDirDlg({ mode: "delete", id: String(node.id), name: node.name });
+              } }, h2(Icon2, { name: "trash", size: 13 }))
+            )
+          ),
+          open ? list.map(function(child) {
+            return renderNode(child, depth + 1);
+          }) : null
+        );
+      }
+      function openCreate() {
+        setEditing({ mode: "create", site: null });
+      }
+      function openEdit(site) {
+        setEditing({ mode: "edit", site });
+      }
+      function onSaved() {
+        setEditing(null);
+        showToast(text(lang, "saved"));
+        setTick(function(x) {
+          return x + 1;
+        });
+      }
+      function onDirDone() {
+        var dlg = dirDlg;
+        setDirDlg(null);
+        setTick(function(x) {
+          return x + 1;
+        });
+        refreshTree();
+        if (dlg && dlg.mode === "create") {
+          var parentId = String(dlg.parentId || "0");
+          setExpanded(function(prev) {
+            var next = Object.assign({}, prev);
+            next[parentId] = true;
+            return next;
+          });
+          loadChildren(parentId).catch(function() {
+          });
+        }
+        if (dlg && dlg.mode === "delete" && current.path.some(function(p) {
+          return String(p.id) === String(dlg.id);
+        })) {
+          setCurrent({ id: "0", path: [] });
+        }
+      }
+      function onSiteDeleted() {
+        setDeleting(null);
+        showToast(text(lang, "deleted"));
+        setTick(function(x) {
+          return x + 1;
+        });
+        refreshTree();
+      }
+      function toggleSelected(id) {
+        setSelected(function(prev) {
+          var next = Object.assign({}, prev);
+          if (next[id]) delete next[id];
+          else next[id] = true;
+          return next;
+        });
+      }
+      var selectedIds = Object.keys(selected).filter(function(id) {
+        return selected[id];
+      });
+      var allSelected = sites.length > 0 && sites.every(function(s) {
+        return selected[s.id];
+      });
+      function toggleAll() {
+        if (allSelected) {
+          setSelected(function(prev) {
+            var next = Object.assign({}, prev);
+            sites.forEach(function(s) {
+              delete next[s.id];
+            });
+            return next;
+          });
+          return;
+        }
+        setSelected(function(prev) {
+          var next = Object.assign({}, prev);
+          sites.forEach(function(s) {
+            next[s.id] = true;
+          });
+          return next;
+        });
+      }
+      function removeSite(site) {
+        callApi(api, "sites.delete", { id: site.id }).then(function() {
+          onSiteDeleted();
+        }).catch(function(e) {
+          showToast(text(lang, "opFail", { msg: errText(e) }), "err");
+        });
+      }
+      function deleteSelected() {
+        if (!selectedIds.length) return;
+        if (cfgConfirm && !window.confirm(text(lang, "bulkConfirm", { n: selectedIds.length }))) return;
+        var chain = Promise.resolve();
+        selectedIds.forEach(function(id) {
+          chain = chain.then(function() {
+            return callApi(api, "sites.delete", { id });
+          });
+        });
+        chain.then(function() {
+          setSelected({});
+          setTick(function(x) {
+            return x + 1;
+          });
+          refreshTree();
+          showToast(text(lang, "deleted"));
+        }).catch(function(e) {
+          showToast(text(lang, "opFail", { msg: errText(e) }), "err");
+        });
+      }
+      function sortBy(col) {
+        if (sortCol === col) setSortOrder(function(o) {
+          return o === "asc" ? "desc" : "asc";
+        });
+        else {
+          setSortCol(col);
+          setSortOrder("desc");
+        }
+        setPage(1);
+      }
+      function sortIcon(col) {
+        var on = sortCol === col;
+        var name = !on ? "arrow-up-down" : sortOrder === "asc" ? "arrow-up" : "arrow-down";
+        return h2(Icon2, { name, size: 12, className: "wbs-sort-ico" });
+      }
+      var pages = Math.max(1, Math.ceil(total / pageSize));
+      var tagsVisible = tagOn && hostHasAddon("wb-addon-tags");
+      var colCount = tagsVisible ? 6 : 5;
+      var treePane = h2(
+        "aside",
+        { className: "wbs-tree" },
+        h2(
+          "div",
+          { className: "wbs-tree-top" },
+          h2("span", { className: "wbs-tree-title" }, h2(Icon2, { name: "folder-tree", size: 13 }), text(lang, "directory")),
+          h2("span", { className: "wbs-grow" }),
+          h2(IT2.IconToggle, {
+            h: h2,
+            on: moveMode,
+            icon: h2(Icon2, { name: "move", size: 14 }),
+            label: text(lang, "moveMode"),
+            title: text(lang, "moveModeTip"),
+            onClick: function(next) {
+              setMoveMode(next);
+              dragRef.current = "";
+            }
+          }),
+          h2("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function() {
+            setDirDlg({ mode: "create", parentId: "0", name: "" });
+          } }, h2(Icon2, { name: "folder-plus", size: 13 })),
+          h2("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h2(Icon2, { name: "refresh", size: 13 })),
+          h2("button", { className: "wbs-mini", title: text(lang, "collapseTree"), onClick: function() {
+            setTreeCollapsed(true);
+          } }, h2(Icon2, { name: "chevron-left", size: 13 }))
+        ),
+        h2(
+          "div",
+          { className: "wbs-tree-scroll" },
+          (kids["0"] || []).map(function(node) {
+            return renderNode(node, 1);
+          }),
+          moveMode ? h2("div", {
+            className: "wbs-rootdrop" + (rootOver ? " over" : ""),
+            onDragOver: function(e) {
+              e.preventDefault();
+              setRootOver(true);
+            },
+            onDragLeave: function() {
+              setRootOver(false);
+            },
+            onDrop: onDropRoot
+          }, text(lang, "rootDrop")) : null
+        )
+      );
+      var mainPane = h2(
+        "section",
+        { className: "wbs-main" },
+        h2(
+          "div",
+          { className: "wbs-topbar" },
+          h2(
+            "div",
+            {
+              className: "wbs-crumbs",
+              ref: crumbsRef,
+              onWheel: function(e) {
+                var box = e.currentTarget;
+                if (box.scrollWidth > box.clientWidth) {
+                  box.scrollLeft += e.deltaY;
+                  e.stopPropagation();
+                }
+              }
+            },
+            h2("button", {
+              className: "wbs-crumb home" + (current.id === "0" ? " cur" : ""),
+              title: text(lang, "all"),
+              "aria-label": text(lang, "all"),
+              onClick: function() {
+                selectDir("0");
+              }
+            }, h2(Icon2, { name: "house", size: 13 })),
+            (current.path || []).map(function(p, i) {
+              var last = i === current.path.length - 1;
+              return h2(
+                React2.Fragment,
+                { key: String(p.id) },
+                h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon2, { name: "chevron-right", size: 11 })),
+                h2("button", {
+                  className: "wbs-crumb" + (last ? " cur" : ""),
+                  title: p.name,
+                  onClick: function() {
+                    setCurrent({ id: String(p.id), path: current.path.slice(0, i + 1) });
+                    setPage(1);
+                  }
+                }, h2(Icon2, { name: last ? "folder-open" : "folder", size: 12 }), h2("span", null, p.name))
+              );
+            })
+          ),
+          h2(
+            "div",
+            { className: "wbs-topactions" },
+            treeCollapsed ? h2("button", { className: "wbs-btn sm", title: text(lang, "showTree"), onClick: function() {
+              setTreeCollapsed(false);
+            } }, h2(Icon2, { name: "chevron-right", size: 13 }), text(lang, "directory")) : null,
+            h2(
+              "div",
+              { className: "wbs-search" },
+              h2("input", {
+                value: searchInput,
+                placeholder: text(lang, "search"),
+                onChange: function(e) {
+                  setSearchInput(e.target.value);
+                },
+                onKeyDown: function(e) {
+                  if (e.key === "Enter") {
+                    setTextQuery(searchInput.trim());
+                    setPage(1);
+                  }
+                }
+              }),
+              h2("button", { title: "\u641C\u7D22", onClick: function() {
+                setTextQuery(searchInput.trim());
+                setPage(1);
+              } }, h2(Icon2, { name: "search", size: 14 })),
+              searchInput ? h2("button", { title: "\u6E05\u7A7A", onClick: function() {
+                setSearchInput("");
+                setTextQuery("");
+                setPage(1);
+              } }, h2(Icon2, { name: "x", size: 14 })) : null
+            ),
+            h2(TagFilter2, {
+              api,
+              text: function(k) {
+                return text(lang, k);
+              },
+              Icon: Icon2,
+              visible: tagsVisible,
+              ids: tagFilter,
+              reloadKey: tagReload,
+              onChange: function(next) {
+                setTagFilter(next);
+                setPage(1);
+              }
+            }),
+            h2("div", { className: "wbs-grow" }),
+            selectedIds.length ? h2("button", { className: "wbs-btn danger", onClick: deleteSelected }, h2(Icon2, { name: "trash", size: 13 }), text(lang, "deleteSelected") + " (" + selectedIds.length + ")") : null,
+            h2("button", { className: "wbs-btn primary", onClick: openCreate }, h2(Icon2, { name: "plus", size: 14 }), text(lang, "newSite"))
+          )
+        ),
+        error ? h2("div", { className: "wbs-error" }, error) : null,
+        h2(
+          "div",
+          { className: "wbs-tablewrap" },
+          h2(
+            "table",
+            { className: "wbs-table" },
+            h2(
+              "colgroup",
+              null,
+              h2("col", { style: { width: 34 } }),
+              h2("col", null),
+              tagsVisible ? h2("col", { style: { width: 200 } }) : null,
+              h2("col", { style: { width: 96 } }),
+              h2("col", { style: { width: 96 } }),
+              h2("col", { style: { width: 252 } })
+            ),
+            h2(
+              "thead",
+              null,
+              h2(
+                "tr",
+                null,
+                h2("th", null, h2("input", { type: "checkbox", checked: allSelected, onChange: toggleAll, "aria-label": "\u5168\u9009" })),
+                h2("th", null, text(lang, "siteCol")),
+                tagsVisible ? h2("th", { className: "wbs-c-tags" }, text(lang, "tagCol")) : null,
+                h2("th", { className: "wbs-th-sort wbs-c-create" + (sortCol === "create_time" ? " on" : ""), onClick: function() {
+                  sortBy("create_time");
+                } }, h2("span", { className: "wbs-th-label" }, text(lang, "createTime"), sortIcon("create_time"))),
+                h2("th", { className: "wbs-th-sort wbs-c-update" + (sortCol === "update_time" ? " on" : ""), onClick: function() {
+                  sortBy("update_time");
+                } }, h2("span", { className: "wbs-th-label" }, text(lang, "updateTime"), sortIcon("update_time"))),
+                h2("th", null, text(lang, "actions"))
+              )
+            ),
+            h2(
+              "tbody",
+              null,
+              loading ? h2("tr", null, h2("td", { colSpan: colCount }, h2("div", { className: "wbs-loading" }, text(lang, "loading")))) : null,
+              !loading && !sites.length ? h2("tr", null, h2(
+                "td",
+                { colSpan: colCount },
+                h2(
+                  "div",
+                  { className: "wbs-empty" },
+                  h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: "folder-open", size: 24 })),
+                  h2("b", null, text(lang, "empty")),
+                  h2("span", null, text(lang, "emptyHint"))
+                )
+              )) : null,
+              !loading ? sites.map(function(s) {
+                var row = h2(
+                  "tr",
+                  { key: s.id },
+                  h2("td", null, h2("input", { type: "checkbox", checked: !!selected[s.id], onChange: function() {
+                    toggleSelected(s.id);
+                  }, "aria-label": "\u9009\u62E9" })),
+                  h2(
+                    "td",
+                    null,
+                    s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
+                    s.description ? h2("div", { className: "wbs-site-desc", title: s.description }, s.description) : null,
+                    null
+                  ),
+                  tagsVisible ? h2("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? h2("div", {
+                    className: "wbs-tagstrip",
+                    onWheel: function(e) {
+                      if (e.currentTarget.scrollWidth > e.currentTarget.clientWidth) {
+                        e.currentTarget.scrollLeft += e.deltaY;
+                        e.stopPropagation();
+                      }
+                    }
+                  }, s.tags.map(function(t) {
+                    return h2("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
+                  })) : h2("span", { className: "wbs-muted" }, "\u2014")) : null,
+                  h2("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "\u2014"),
+                  h2("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "\u2014"),
+                  h2(
+                    "td",
+                    null,
+                    h2(
+                      "div",
+                      { className: "wbs-actions" },
+                      h2("button", { className: "wbs-btn sm", title: text(lang, "links") + " \xB7 " + String(s.siteLinks ? s.siteLinks.length : 0), "aria-label": text(lang, "links"), onClick: function() {
+                        setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" });
+                      } }, h2(Icon2, { name: "link", size: 12 })),
+                      h2("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " \xB7 " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function() {
+                        setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" });
+                      } }, h2(Icon2, { name: "folder", size: 12 })),
+                      h2(host.Slot, {
+                        slot: "item.actions",
+                        item: { kind: "site", id: s.id, title: s.siteName },
+                        lang,
+                        ownerId: "wb-addon-sites"
+                      }),
+                      h2("button", { className: "wbs-btn sm icononly", title: text(lang, "edit"), onClick: function() {
+                        openEdit(s);
+                      } }, h2(Icon2, { name: "edit", size: 13 })),
+                      h2("button", { className: "wbs-btn sm danger icononly", title: text(lang, "del"), onClick: function() {
+                        if (cfgConfirm) setDeleting(s);
+                        else removeSite(s);
+                      } }, h2(Icon2, { name: "trash", size: 13 }))
+                    )
+                  )
+                );
+                if (!expandedRow || expandedRow.id !== s.id) return row;
+                var detail = expandedRow.type === "links" ? s.siteLinks && s.siteLinks.length ? h2(
+                  "table",
+                  { className: "wbs-subtable" },
+                  h2("thead", null, h2("tr", null, h2("th", null, "\u63CF\u8FF0"), h2("th", null, "\u7F51\u5740"))),
+                  h2("tbody", null, s.siteLinks.map(function(l, i) {
+                    return h2(
+                      "tr",
+                      { key: i },
+                      h2("td", null, l.isDefault ? h2("span", { className: "wbs-def", title: text(lang, "default") }, h2(Icon2, { name: "star", size: 11 })) : null, l.description || "\u2014"),
+                      h2("td", null, l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "\u2014")
+                    );
+                  }))
+                ) : h2("div", { className: "wbs-muted" }, text(lang, "noLink")) : s.dirs && s.dirs.length ? h2("div", { className: "wbs-dirpath" }, s.dirs.map(function(d) {
+                  return h2("div", { key: d.id }, h2(Icon2, { name: "folder", size: 12 }), (d.path || []).map(function(p) {
+                    return p.name;
+                  }).join(" / "));
+                })) : h2("div", { className: "wbs-muted" }, "\u672A\u5173\u8054\u76EE\u5F55");
+                return h2(
+                  React2.Fragment,
+                  { key: s.id + ":detail" },
+                  row,
+                  h2("tr", { className: "wbs-expand" }, h2("td", { colSpan: colCount }, detail))
+                );
+              }) : null
+            )
+          )
+        ),
+        h2(
+          "div",
+          { className: "wbs-pager" },
+          h2("span", null, "\u5171 " + total + " \u6761"),
+          h2("button", { className: "wbs-btn sm icononly", title: text(lang, "prev"), "aria-label": text(lang, "prev"), disabled: page <= 1, onClick: function() {
+            setPage(Math.max(1, page - 1));
+          } }, h2(Icon2, { name: "chevron-left", size: 14 })),
+          h2("span", { className: "wbs-pager-pos" }, page + " / " + pages),
+          h2("button", { className: "wbs-btn sm icononly", title: text(lang, "next"), "aria-label": text(lang, "next"), disabled: page >= pages, onClick: function() {
+            setPage(Math.min(pages, page + 1));
+          } }, h2(Icon2, { name: "chevron-right", size: 14 })),
+          h2("select", {
+            value: pageSize,
+            onChange: function(e) {
+              setPageSize(Number(e.target.value));
+              setPage(1);
+            }
+          }, [16, 30, 50].map(function(n) {
+            return h2("option", { key: n, value: n }, n + " / \u9875");
+          }))
+        )
+      );
+      return h2(
+        "div",
+        { className: "wbs-root wb-fill" },
+        h2(
+          "div",
+          { className: "wbs-body" },
+          h2(SP2.SplitPanel, {
+            h: h2,
+            width: treeWidth,
+            minWidth: 200,
+            maxWidth: 520,
+            collapsed: treeCollapsed,
+            onWidth: setTreeWidth,
+            label: text(lang, "splitTip"),
+            left: treePane,
+            right: mainPane
+          })
+        ),
+        editing ? h2(SiteFormModal, {
+          api,
+          lang,
+          mode: editing.mode,
+          site: editing.site,
+          current,
+          tagOn: tagsVisible,
+          onClose: function() {
+            setEditing(null);
+          },
+          onSaved
+        }) : null,
+        dirDlg ? h2(DirModal, {
+          api,
+          lang,
+          dlg: dirDlg,
+          onClose: function() {
+            setDirDlg(null);
+          },
+          onDone: onDirDone
+        }) : null,
+        deleting ? h2(DeleteSiteModal, {
+          api,
+          lang,
+          site: deleting,
+          onClose: function() {
+            setDeleting(null);
+          },
+          onDone: onSiteDeleted
+        }) : null,
+        toast ? h2("div", { className: "wbs-toast" + (toast.kind === "err" ? " err" : "") }, toast.msg) : null
+      );
+    }
+    module2.exports = { SitesViewBody };
+  }
+});
+
+// packages/addons/lib/inject-styles.cjs
+var require_inject_styles = __commonJS({
+  "packages/addons/lib/inject-styles.cjs"(exports2, module2) {
+    "use strict";
+    function toCss(value) {
+      var v = typeof value === "function" ? value() : value;
+      if (Array.isArray(v)) return v.filter(Boolean).join("\n");
+      if (v === null || v === void 0) return "";
+      return String(v);
+    }
+    module2.exports = function injectStyles(options) {
+      var opts = options || {};
+      var css = toCss(opts.css);
+      if (typeof document === "undefined" || !document.head) return "";
+      var id = opts.id;
+      var old = id ? document.getElementById(id) : null;
+      if (old) {
+        if (old.textContent !== css) old.textContent = css;
+        return css;
+      }
+      var style = document.createElement("style");
+      if (id) style.id = id;
+      if (opts.addon) style.setAttribute("data-wb-addon", opts.addon);
+      style.textContent = css;
+      document.head.appendChild(style);
+      return css;
+    };
+    module2.exports.toCss = toCss;
+  }
+});
+
 // packages/addons/lib/filter-checklist-styles.cjs
 var require_filter_checklist_styles = __commonJS({
   "packages/addons/lib/filter-checklist-styles.cjs"(exports2, module2) {
@@ -4528,9 +5915,9 @@ var require_client_base_styles = __commonJS({
     var SECRET_FIELD = [
       ".wb-secret-field{position:relative;display:flex;align-items:center;min-width:0}",
       ".wb-secret-field input{flex:1 1 auto;min-width:0;padding-right:34px}",
-      ".wb-eye{position:absolute;right:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;padding:4px;color:var(--wb-muted,#6b7280);cursor:pointer}",
-      ".wb-eye:hover:not(:disabled){color:var(--wb-accent,#2563eb);background:color-mix(in srgb, var(--wb-accent,#2563eb) 12%, transparent)}",
-      ".wb-eye:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:1px}",
+      ".wb-eye{position:absolute;right:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;padding:4px;color:var(--wb-muted);cursor:pointer}",
+      ".wb-eye:hover:not(:disabled){color:var(--wb-accent);background:color-mix(in srgb, var(--wb-accent) 12%, transparent)}",
+      ".wb-eye:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wb-eye:disabled{opacity:.45;cursor:not-allowed}"
     ];
     module2.exports = function baseStyles(prefix) {
@@ -4540,26 +5927,26 @@ var require_client_base_styles = __commonJS({
         s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
         s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
         s + "-title{font-size:16px;font-weight:650;margin:0}",
-        s + "-sub{font-size:12px;color:var(--wb-muted,#6b7280);margin:2px 0 0}",
+        s + "-sub{font-size:12px;color:var(--wb-muted);margin:2px 0 0}",
         s + "-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}",
-        s + "-card{border:1px solid var(--wb-border,#e5e7eb);border-radius:10px;background:var(--wb-surface,#fff);padding:12px}",
+        s + "-card{border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:12px}",
         s + "-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}",
-        s + "-kpi{font-size:22px;font-weight:700;line-height:1.2}" + s + "-kpi-label{font-size:12px;color:var(--wb-muted,#6b7280)}",
-        s + "-table{width:100%;border-collapse:collapse;font-size:12px}" + s + "-table th," + s + "-table td{padding:7px 8px;border-bottom:1px solid var(--wb-border,#eef0f3);text-align:left;vertical-align:top}",
-        s + "-table th{font-weight:600;color:var(--wb-muted,#6b7280);white-space:nowrap}",
-        s + "-btn{border:1px solid var(--wb-border,#d1d5db);background:var(--wb-surface,#fff);color:inherit;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer}",
-        s + "-btn:hover:not(:disabled){border-color:var(--wb-accent,#2563eb)}" + s + "-btn:disabled{opacity:.5;cursor:default}",
-        s + "-btn.primary{background:var(--wb-accent,#2563eb);border-color:var(--wb-accent,#2563eb);color:var(--dsw-alias-label-primary-inverted,#fff)}",
-        s + "-btn.danger{color:var(--wb-danger,#b91c1c);border-color:color-mix(in oklab,var(--wb-danger,#b91c1c) 35%,transparent)}",
+        s + "-kpi{font-size:22px;font-weight:700;line-height:1.2}" + s + "-kpi-label{font-size:12px;color:var(--wb-muted)}",
+        s + "-table{width:100%;border-collapse:collapse;font-size:12px}" + s + "-table th," + s + "-table td{padding:7px 8px;border-bottom:1px solid var(--wb-border);text-align:left;vertical-align:top}",
+        s + "-table th{font-weight:600;color:var(--wb-muted);white-space:nowrap}",
+        s + "-btn{border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer}",
+        s + "-btn:hover:not(:disabled){border-color:var(--wb-accent)}" + s + "-btn:disabled{opacity:.5;cursor:default}",
+        s + "-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted)}",
+        s + "-btn.danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 35%,transparent)}",
         s + "-field{display:flex;flex-direction:column;gap:4px;font-size:12px}" + s + "-label{font-weight:600}",
-        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border,#d1d5db);border-radius:7px;padding:6px 8px;font:inherit;background:var(--wb-surface,#fff);color:inherit;min-width:0}",
-        s + "-hint{color:var(--wb-muted,#6b7280);font-size:11px}" + s + "-notice{padding:8px 10px;border-radius:8px;font-size:12px;background:color-mix(in oklab,var(--wb-accent,#2563eb) 9%,transparent);color:var(--dsw-alias-label-primary,inherit)}",
-        s + "-notice.error{background:color-mix(in oklab,var(--wb-danger,#b91c1c) 10%,transparent);color:var(--wb-danger,#b91c1c)}" + s + "-notice.ok{background:color-mix(in oklab,var(--wb-ok,#047857) 10%,transparent);color:var(--wb-ok,#047857)}",
-        s + "-empty{padding:18px;text-align:center;color:var(--wb-muted,#6b7280);font-size:12px;border:1px dashed var(--wb-border,#e5e7eb);border-radius:8px}",
+        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border);border-radius:7px;padding:6px 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:0}",
+        s + "-hint{color:var(--wb-muted);font-size:11px}" + s + "-notice{padding:8px 10px;border-radius:8px;font-size:12px;background:color-mix(in oklab,var(--wb-accent) 9%,transparent);color:var(--dsw-alias-label-primary,inherit)}",
+        s + "-notice.error{background:color-mix(in oklab,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}" + s + "-notice.ok{background:color-mix(in oklab,var(--wb-ok) 10%,transparent);color:var(--wb-ok)}",
+        s + "-empty{padding:18px;text-align:center;color:var(--wb-muted);font-size:12px;border:1px dashed var(--wb-border);border-radius:8px}",
         s + "-pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;background:color-mix(in oklab,currentColor 7%,transparent);color:inherit}",
-        s + "-pill.ok{background:color-mix(in oklab,var(--wb-ok,#047857) 12%,transparent);color:var(--wb-ok,#047857)}" + s + "-pill.error{background:color-mix(in oklab,var(--wb-danger,#b91c1c) 12%,transparent);color:var(--wb-danger,#b91c1c)}" + s + "-pill.warn{background:color-mix(in oklab,var(--wb-warn,#b45309) 14%,transparent);color:var(--wb-warn,#b45309)}",
+        s + "-pill.ok{background:color-mix(in oklab,var(--wb-ok) 12%,transparent);color:var(--wb-ok)}" + s + "-pill.error{background:color-mix(in oklab,var(--wb-danger) 12%,transparent);color:var(--wb-danger)}" + s + "-pill.warn{background:color-mix(in oklab,var(--wb-warn) 14%,transparent);color:var(--wb-warn)}",
         s + "-json{margin:0;padding:8px;background:color-mix(in oklab,currentColor 4%,transparent);border-radius:8px;font-size:11px;max-height:240px;overflow:auto}",
-        s + "-muted{color:var(--wb-muted,#6b7280)}" + s + "-link{color:var(--wb-accent,#2563eb);cursor:pointer;text-decoration:none}",
+        s + "-muted{color:var(--wb-muted)}" + s + "-link{color:var(--wb-accent);cursor:pointer;text-decoration:none}",
         s + "-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}",
         // 窄屏：页面容器不再自带左右内边距（宿主的 .wb-immersive-main 已经给过），
         // 卡片与栅格收紧，把宽度尽量留给内容——窄屏下两侧留白比桌面更影响可读性。
@@ -4575,7 +5962,7 @@ var require_styles = __commonJS({
   "packages/addons/sites/client/ui/styles.cjs"(exports2, module2) {
     "use strict";
     module2.exports = [
-      ".wbs-root{--wbs-line:var(--dsw-alias-border-l2, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 13%, transparent));--wbs-soft:var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 4.5%, transparent));--wbs-accent:var(--dsw-alias-brand-primary,#0a8f7d);--wbs-muted:var(--dsw-alias-label-secondary, color-mix(in srgb, var(--dsw-alias-label-primary,#1f2328) 58%, transparent));display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;color:var(--dsw-alias-label-primary,#1f2328);font-size:13px}",
+      ".wbs-root{--wbs-line:var(--dsw-alias-border-l2, color-mix(in srgb, var(--dsw-alias-label-primary) 13%, transparent));--wbs-soft:var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, var(--dsw-alias-label-primary) 4.5%, transparent));--wbs-accent:var(--dsw-alias-brand-primary);--wbs-muted:var(--dsw-alias-label-secondary, color-mix(in srgb, var(--dsw-alias-label-primary) 58%, transparent));display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;color:var(--dsw-alias-label-primary);font-size:13px}",
       ".wbs-body{display:flex;align-items:stretch;flex:1 1 auto;min-height:0;min-width:0}",
       ".wbs-grow{flex:1;min-width:0}",
       ".wbs-btn{appearance:none;border:1px solid var(--wbs-line);background:transparent;color:inherit;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;line-height:1.35;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:background .12s ease,border-color .12s ease,color .12s ease}",
@@ -4583,13 +5970,13 @@ var require_styles = __commonJS({
       ".wbs-btn.on{border-color:color-mix(in srgb,var(--wbs-accent) 45%,transparent);color:var(--wbs-accent);background:color-mix(in srgb,var(--wbs-accent) 8%,transparent)}",
       ".wbs-btn.icononly{padding:4px;gap:0}",
       ".wbs-btn:focus-visible,.wbs-mini:focus-visible,.wbs-caret:focus-visible,.wbs-crumb:focus-visible,.wbs-search input:focus-visible,.wbs-th-sort:focus-visible{outline:2px solid color-mix(in srgb,var(--wbs-accent) 55%,transparent);outline-offset:1px}",
-      ".wbs-btn.primary{background:var(--wbs-accent);color:var(--dsw-alias-label-primary-inverted,#fff);border-color:transparent}",
+      ".wbs-btn.primary{background:var(--wbs-accent);color:var(--dsw-alias-label-primary-inverted);border-color:transparent}",
       ".wbs-btn.primary:hover{filter:brightness(1.06)}",
-      ".wbs-btn.danger{color:var(--dsw-alias-state-error-primary,#bd3b32);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#bd3b32) 34%,transparent)}",
-      ".wbs-btn.danger:hover{background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#bd3b32) 8%,transparent)}",
+      ".wbs-btn.danger{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 34%,transparent)}",
+      ".wbs-btn.danger:hover{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 8%,transparent)}",
       ".wbs-btn.sm{padding:3px 7px;font-size:11px;border-radius:6px}",
       ".wbs-btn:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbs-tree{width:100%;height:100%;min-height:0;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 62%,transparent);padding:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden}",
+      ".wbs-tree{width:100%;height:100%;min-height:0;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 62%,transparent);padding:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden}",
       ".wbs-tree-scroll{flex:1;min-height:0;overflow:auto;margin:0 -2px;padding:0 2px}",
       ".wbs-tree-top{display:flex;align-items:center;gap:6px;padding:2px 4px 6px}",
       ".wbs-tree-title{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--wbs-muted);flex:none;white-space:nowrap}",
@@ -4622,21 +6009,21 @@ var require_styles = __commonJS({
       ".wbs-crumbs::-webkit-scrollbar{width:0;height:0;display:none}",
       ".wbs-crumb{appearance:none;border:0;background:transparent;color:var(--wbs-muted);padding:3px 5px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:12px;display:inline-flex;align-items:center;gap:4px;max-width:220px;white-space:nowrap;flex:none}",
       ".wbs-crumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbs-crumb:hover{background:color-mix(in srgb,var(--wbs-accent) 10%,transparent);color:var(--dsw-alias-label-primary,#1f2328)}",
+      ".wbs-crumb:hover{background:color-mix(in srgb,var(--wbs-accent) 10%,transparent);color:var(--dsw-alias-label-primary)}",
       ".wbs-crumb.cur{color:var(--wbs-accent);font-weight:600;background:transparent}",
       ".wbs-crumb.home{padding:2px 5px}",
       ".wbs-sep{display:inline-flex;align-items:center;color:var(--wbs-muted);opacity:.45}",
-      ".wbs-search{display:flex;align-items:center;gap:6px;border:1px solid var(--wbs-line);border-radius:8px;padding:0 8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 58%,transparent);width:230px;min-width:0;flex:none}",
+      ".wbs-search{display:flex;align-items:center;gap:6px;border:1px solid var(--wbs-line);border-radius:8px;padding:0 8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 58%,transparent);width:230px;min-width:0;flex:none}",
       ".wbs-search input{border:0;outline:0;background:transparent;color:inherit;font:inherit;padding:7px 0;flex:1;min-width:0}",
       ".wbs-search button{border:0;background:transparent;color:var(--wbs-muted);cursor:pointer;font-size:12px;padding:3px}",
       ".wbs-tagfilter{position:relative}",
-      ".wbs-tagmenu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:230px;max-height:300px;overflow:auto;background:var(--dsw-alias-bg-layer-1,#fffdf7);border:1px solid var(--wbs-line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:8px}",
+      ".wbs-tagmenu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:230px;max-height:300px;overflow:auto;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--wbs-line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:8px}",
       ".wbs-tagmenu-head{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--wbs-muted);padding:2px 4px 7px}",
       ".wbs-tagopt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;cursor:pointer;font-size:12px}",
       ".wbs-tagopt:hover{background:var(--wbs-soft)}",
-      ".wbs-tablewrap{flex:1;min-height:0;min-width:0;border:1px solid var(--wbs-line);border-radius:12px;overflow:auto;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 55%,transparent)}",
+      ".wbs-tablewrap{flex:1;min-height:0;min-width:0;border:1px solid var(--wbs-line);border-radius:12px;overflow:auto;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 55%,transparent)}",
       ".wbs-table{width:100%;border-collapse:collapse;table-layout:fixed}",
-      ".wbs-table th{position:sticky;top:0;z-index:2;font-size:11px;font-weight:600;color:var(--wbs-muted);text-align:left;padding:8px 9px;border-bottom:1px solid var(--wbs-line);white-space:nowrap;background:var(--dsw-alias-bg-layer-1,#fff)}",
+      ".wbs-table th{position:sticky;top:0;z-index:2;font-size:11px;font-weight:600;color:var(--wbs-muted);text-align:left;padding:8px 9px;border-bottom:1px solid var(--wbs-line);white-space:nowrap;background:var(--dsw-alias-bg-layer-1)}",
       ".wbs-table td{padding:7px 9px;border-bottom:1px solid color-mix(in srgb,var(--wbs-line) 68%,transparent);vertical-align:top}",
       ".wbs-table tr:last-child td{border-bottom:0}",
       ".wbs-table tbody tr:hover td{background:color-mix(in srgb,var(--wbs-accent) 3.5%,transparent)}",
@@ -4662,7 +6049,7 @@ var require_styles = __commonJS({
       ".wbs-vault-hint{font-size:11.5px;color:var(--wbs-muted);flex:1 1 220px;line-height:1.6}",
       ".wbs-vault-form{display:flex;gap:6px;align-items:center;flex:0 1 320px}",
       ".wbs-vault-form .wbs-input{font-size:12px;padding:5px 8px}",
-      ".wbs-accrow{border:1px solid var(--wbs-line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 40%,transparent)}",
+      ".wbs-accrow{border:1px solid var(--wbs-line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 40%,transparent)}",
       ".wbs-accrow-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
       ".wbs-accrow-head b{font-size:13px}",
       ".wbs-acc-login{font-size:12px;color:var(--wbs-muted)}",
@@ -4685,7 +6072,7 @@ var require_styles = __commonJS({
       ".wbs-chip button{border:0;background:transparent;color:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;opacity:.6}",
       ".wbs-chip button:hover{opacity:1}",
       ".wbs-actions{display:flex;gap:3px;flex-wrap:wrap;align-items:center}",
-      ".wbs-expand td{background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#f4f1e4) 52%,transparent);padding:10px 12px}",
+      ".wbs-expand td{background:color-mix(in srgb,var(--dsw-alias-bg-layer-2) 52%,transparent);padding:10px 12px}",
       ".wbs-subtable{width:100%;border-collapse:collapse;font-size:12px}",
       ".wbs-subtable th{font-size:10px;color:var(--wbs-muted);text-align:left;padding:3px 6px;border-bottom:1px solid var(--wbs-line)}",
       ".wbs-subtable td{padding:5px 6px;border-bottom:1px solid color-mix(in srgb,var(--wbs-line) 45%,transparent);word-break:break-all}",
@@ -4700,25 +6087,47 @@ var require_styles = __commonJS({
       ".wbs-pager-pos{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}",
       ".wbs-pager select{border:1px solid var(--wbs-line);border-radius:6px;background:transparent;color:inherit;font:inherit;padding:4px 6px}",
       ".wbs-loading{padding:24px;text-align:center;color:var(--wbs-muted);font-size:12px}",
-      ".wbs-error{padding:10px 12px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary,#bd3b32) 30%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#bd3b32) 6%,transparent);border-radius:8px;color:var(--dsw-alias-state-error-primary,#a4312a);font-size:12px}",
-      ".wbs-toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);z-index:1200;background:var(--dsw-alias-toast-bg,#26302d);color:var(--dsw-alias-toast-label,#fff);border-radius:8px;padding:8px 14px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:80vw}",
-      ".wbs-toast.err{background:var(--dsw-alias-state-error-primary,#9d332b)}",
+      ".wbs-error{padding:10px 12px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary) 30%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 6%,transparent);border-radius:8px;color:var(--dsw-alias-state-error-primary);font-size:12px}",
+      ".wbs-toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);z-index:1200;background:var(--dsw-alias-toast-bg);color:var(--dsw-alias-toast-label);border-radius:8px;padding:8px 14px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:80vw}",
+      ".wbs-toast.err{background:var(--dsw-alias-state-error-primary)}",
       ".wbs-mask{position:fixed;inset:0;z-index:900;background:rgba(24,28,26,.34);display:flex;align-items:center;justify-content:center;padding:22px}",
-      // 分步表单的字段容器：两列排布，窄屏回落单列（宽度与步骤条来自 lib/staged-dialog.cjs）。\n    ".wbs-field{display:flex;flex-direction:column;gap:5px;min-width:0}",\n    ".wbs-field.full{grid-column:1 / -1}",\n    ".wbs-field .wbs-label{margin:0}",\n    ".wbs-modal{width:min(700px,96vw);max-height:88vh;overflow:auto;background:var(--dsw-alias-bg-layer-1,#fffdf7);border:1px solid var(--wbs-line);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.24);padding:18px}",
+      // 分步表单的字段容器：两列排布，窄屏回落单列（宽度与步骤条来自 lib/staged-dialog.cjs）。
+      ".wbs-field{display:flex;flex-direction:column;gap:5px;min-width:0}",
+      ".wbs-field.full{grid-column:1 / -1}",
+      ".wbs-field .wbs-label{margin:0}",
+      ".wbs-modal{width:min(700px,96vw);max-height:88vh;overflow:auto;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--wbs-line);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.24);padding:18px}",
       ".wbs-modal.small{width:min(430px,94vw)}",
-      ".wbs-modal-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;margin-bottom:4px}",
-      ".wbs-modal-title .wbs-svg{color:var(--wbs-accent);opacity:.85;flex:none}",
-      ".wbs-modal-x{margin-left:auto;color:var(--wbs-muted);flex:none}",
+      // 分步弹窗与共享外壳（lib/staged-dialog.cjs）挂在同一个 div 上：宽度、滚动与内边距
+      // 只在这里定一套，站点皮肤只负责底色、描边、圆角与投影，两侧不再各写一份尺寸。
+      ".wbs-modal.wbctl-dialog{width:min(880px,calc(100vw - 32px));max-height:min(92vh,760px);overflow:hidden;display:flex;flex-direction:column;padding:20px 20px 16px}",
+      ".wbs-modal.wbctl-dialog .wbctl-dialog-body{padding:0}",
+      // 步骤条：三张等宽卡片在 880px 里显得又空又重，改成左对齐的紧凑步骤点 + 连接线，
+      // 起始位置仍与字段、底栏共用同一条左边界。
+      ".wbs-modal.wbctl-dialog .wbctl-steps{margin:12px 0 0}",
+      ".wbs-modal.wbctl-dialog .wbctl-step-list{align-items:center;gap:0;margin:0 0 18px}",
+      ".wbs-modal.wbctl-dialog .wbctl-step-item{flex:0 0 auto}",
+      ".wbs-modal.wbctl-dialog .wbctl-step-item+.wbctl-step-item::before{content:'';align-self:center;flex:none;width:26px;height:1px;margin:0 9px;background:var(--wbs-line)}",
+      ".wbs-modal.wbctl-dialog .wbctl-step{padding:0;border:0;border-radius:0;background:transparent;gap:7px;color:var(--wbs-muted)}",
+      ".wbs-modal.wbctl-dialog .wbctl-step[data-state=current]{background:transparent;color:inherit;font-weight:600}",
+      ".wbs-modal.wbctl-dialog .wbctl-step-hint{display:none}",
+      ".wbs-modal.wbctl-dialog .wbctl-step-index{width:22px;height:22px;border:1px solid var(--wbs-line);background:transparent;font-size:11px;color:var(--wbs-muted)}",
+      ".wbs-modal.wbctl-dialog .wbctl-step[data-state=current] .wbctl-step-index{border-color:transparent;background:var(--wbs-accent);color:var(--dsw-alias-label-primary-inverted)}",
+      ".wbs-modal.wbctl-dialog .wbctl-step[data-state=done] .wbctl-step-index{border-color:transparent;background:color-mix(in srgb,var(--wbs-ok,var(--wbs-accent)) 16%,transparent);color:var(--wbs-accent)}",
+      ".wbs-modal.wbctl-dialog .wbctl-dialog-foot{margin-top:14px;padding-top:12px}",
+      ".wbs-modal-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;line-height:1.4;margin-bottom:4px}",
+      ".wbs-modal-title .wbs-svg{color:var(--wbs-accent);opacity:.85;flex:none;display:block}",
+      ".wbs-modal-x{margin-left:auto;flex:none;width:26px;height:26px;padding:0;border-radius:7px;align-items:center;justify-content:center}",
       ".wbs-modal-x:hover{background:var(--wbs-soft);color:inherit}",
       ".wbs-modal-sub{font-size:12px;color:var(--wbs-muted);margin-bottom:14px;line-height:1.6}",
       ".wbs-steps{display:flex;gap:6px;margin:2px 0 16px;flex-wrap:wrap}",
       ".wbs-step{font-size:11px;color:var(--wbs-muted);padding:4px 8px;border-radius:999px;border:1px solid transparent}",
       ".wbs-step.on{color:var(--wbs-accent);border-color:color-mix(in srgb,var(--wbs-accent) 30%,transparent);background:color-mix(in srgb,var(--wbs-accent) 8%,transparent);font-weight:600}",
       ".wbs-label{font-size:12px;font-weight:600;margin:12px 0 5px;display:block}",
-      ".wbs-input,.wbs-textarea,.wbs-select{width:100%;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 55%,transparent);color:inherit;font:inherit;font-size:13px;padding:8px 9px;outline:0}",
+      ".wbs-input,.wbs-textarea,.wbs-select{width:100%;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 55%,transparent);color:inherit;font:inherit;font-size:13px;padding:8px 9px;outline:0}",
       ".wbs-input:focus,.wbs-textarea:focus{border-color:var(--wbs-accent)}",
       ".wbs-textarea{min-height:70px;resize:vertical;line-height:1.6}",
-      ".wbs-linkrow{display:grid;grid-template-columns:1fr 1.5fr auto auto;gap:6px;align-items:center;margin-bottom:6px}",
+      // 链接行沿用上方字段网格的 14px 列间距，描述:网址 维持 1:1.5，右端两个控件不再挤压输入框。
+      ".wbs-linkrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto auto;gap:10px 14px;align-items:center;margin-bottom:10px}",
       ".wbs-linkrow .wbs-input{font-size:12px;padding:6px 8px}",
       ".wbs-radio{display:flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap;color:var(--wbs-muted);cursor:pointer}",
       ".wbs-dirlist{border:1px solid var(--wbs-line);border-radius:9px;max-height:300px;overflow:auto;padding:5px}",
@@ -4732,7 +6141,7 @@ var require_styles = __commonJS({
       ".wbs-tagresult.on{background:color-mix(in srgb,var(--wbs-accent) 10%,transparent);color:var(--wbs-accent)}",
       ".wbs-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-height:10px}",
       ".wbs-formfoot{display:flex;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--wbs-line)}",
-      ".wbs-formerr{color:var(--dsw-alias-state-error-primary,#b5392f);font-size:12px;flex:1;min-width:0}",
+      ".wbs-formerr{color:var(--dsw-alias-state-error-primary);font-size:12px;flex:1;min-width:0}",
       ".wbs-note{font-size:11px;color:var(--wbs-muted);line-height:1.6}",
       /* 窄屏：站点表只留勾选、站点、操作三列，标签与创建/更新时间下放到展开行。 */
       "@media(max-width:600px){.wbs-table{min-width:0;table-layout:auto}.wbs-table colgroup{display:none}.wbs-c-tags,.wbs-c-create,.wbs-c-update{display:none}.wbs-table th,.wbs-table td{padding-left:8px;padding-right:8px}.wbs-site-desc{white-space:normal;overflow-wrap:anywhere}.wbs-actions{flex-wrap:wrap;gap:4px}}",
@@ -4751,8 +6160,8 @@ var SP = require_split_panel();
 var createOverlay = require_overlay();
 var staged = require_staged_dialog();
 (function() {
-  var host = window.__WB_HOST__;
-  if (!host) {
+  var host2 = window.__WB_HOST__;
+  if (!host2) {
     console.error("[wb-addon-sites] \u7F3A\u5C11 window.__WB_HOST__\uFF0C\u65E0\u6CD5\u6CE8\u518C\u7AD9\u70B9\u89C6\u56FE");
     module.exports = { name: "dsh-workbench-sites", inject: [], apply: function() {
     } };
@@ -4762,541 +6171,13 @@ var staged = require_staged_dialog();
   var h2 = React2.createElement;
   var statsView = require_stats();
   var configClient = require_config_client();
-  var icons = require_icons2(), Icon2 = icons.Icon, tabIcon = icons.tabIcon;
-  var useState = React2.useState;
-  var useEffect = React2.useEffect;
-  var useRef = React2.useRef;
-  var useMemo2 = React2.useMemo;
-  var COPY = require_copy();
-  function text(lang, key, vars) {
-    var dict = COPY[lang] || COPY.zh;
-    var value = dict[key] !== void 0 ? dict[key] : COPY.zh[key] || key;
-    if (vars) {
-      Object.keys(vars).forEach(function(k) {
-        value = value.split("{" + k + "}").join(String(vars[k]));
-      });
-    }
-    return value;
-  }
-  function hostHasAddon(id) {
-    var list = host.addons;
-    if (!Array.isArray(list)) return true;
-    return list.some(function(a) {
-      return a && a.id === id && a.enabled !== false;
-    });
-  }
+  var kit = require_kit();
+  var icons = kit.icons, Icon2 = kit.Icon, tabIcon = kit.tabIcon;
+  var modals = require_modals();
+  var SiteFormModal = modals.SiteFormModal, DirModal = modals.DirModal, DeleteSiteModal = modals.DeleteSiteModal;
+  var SitesViewBody = require_sites_body().SitesViewBody;
+  var injectStyles = require_inject_styles();
   var cssText = require_styles();
-  function injectCss() {
-    var id = "wb-addon-sites-css";
-    var el = document.getElementById(id);
-    if (!el) {
-      el = document.createElement("style");
-      el.id = id;
-      document.head.appendChild(el);
-    }
-    if (el.textContent !== cssText) el.textContent = cssText;
-  }
-  function errText(e) {
-    if (!e) return "\u672A\u77E5\u9519\u8BEF";
-    return String(e.message || e);
-  }
-  function callApi(api, name, args) {
-    return api.call(name, args || {}).then(function(r) {
-      if (!r || r.ok !== true) throw new Error(r && r.error || "\u8BF7\u6C42\u5931\u8D25");
-      return r.result;
-    });
-  }
-  function pathLabel(path) {
-    return (path || []).map(function(p) {
-      return p.name;
-    }).join(" / ");
-  }
-  function flattenTree(nodes, depth, out) {
-    out = out || [];
-    (nodes || []).forEach(function(node) {
-      out.push({ node, depth: depth || 0 });
-      if (node.children && node.children.length) flattenTree(node.children, (depth || 0) + 1, out);
-    });
-    return out;
-  }
-  var Modal = createOverlay({
-    tag: "div",
-    maskClass: "wbs-mask",
-    dialogClass: "wbs-modal",
-    dialogClassOf: function(props) {
-      return props.small ? " small" : "";
-    }
-  });
-  var SiteFormDialog = staged.createStagedDialog({
-    React: React2,
-    tag: "div",
-    displayName: "SiteFormDialog",
-    maskClass: "wbs-mask",
-    dialogClass: "wbs-modal",
-    header: function(p) {
-      return h2(
-        "div",
-        { className: "wbs-modal-title" },
-        h2(Icon2, { name: p.mode === "edit" ? "edit" : "plus", size: 15 }),
-        p.title,
-        h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: p.cancelLabel, disabled: !!p.submitting, onClick: p.onClose }, h2(Icon2, { name: "x", size: 15 }))
-      );
-    },
-    closeOnEscape: function(p) {
-      return !p.submitting;
-    },
-    closeOnMask: function(p) {
-      return !p.submitting;
-    }
-  });
-  function SiteFormModal(props) {
-    var api = props.api;
-    var lang = props.lang || "zh";
-    var mode = props.mode;
-    var site = props.site;
-    var current = props.current || { id: "0", path: [] };
-    var tagOn = !!props.tagOn;
-    var [name, setName] = useState(site ? site.siteName : "");
-    var [desc, setDesc] = useState(site ? site.description : "");
-    var [links, setLinks] = useState(function() {
-      if (site && site.siteLinks && site.siteLinks.length) {
-        return site.siteLinks.map(function(l) {
-          return { description: l.description || "", link: l.link || "" };
-        });
-      }
-      return [{ description: "", link: "" }];
-    });
-    var [defaultIdx, setDefaultIdx] = useState(function() {
-      if (site && site.siteLinks) {
-        var idx = site.siteLinks.findIndex(function(l) {
-          return l.isDefault;
-        });
-        if (idx >= 0) return idx;
-      }
-      return 0;
-    });
-    var [dirTree, setDirTree] = useState([]);
-    var [dirIds, setDirIds] = useState(function() {
-      if (site && site.dirs && site.dirs.length) return site.dirs.map(function(d) {
-        return d.id;
-      });
-      return current.id !== "0" ? [current.id] : [];
-    });
-    var [tags, setTags] = useState(site && site.tags ? site.tags.slice() : []);
-    var [tagQuery, setTagQuery] = useState("");
-    var [tagResults, setTagResults] = useState([]);
-    var [error, setError] = useState("");
-    var [saving, setSaving] = useState(false);
-    useEffect(function() {
-      callApi(api, "siteNodes.tree").then(function(rows) {
-        setDirTree(rows || []);
-      }).catch(function(e) {
-        setError(errText(e));
-      });
-    }, []);
-    useEffect(function() {
-      if (!tagOn) {
-        setTagResults([]);
-        return;
-      }
-      var alive = true;
-      var timer = setTimeout(function() {
-        callApi(api, "siteTags.search", { text: tagQuery, pageSize: 50 }).then(function(r) {
-          if (alive) setTagResults(r.records || []);
-        }).catch(function() {
-          if (alive) setTagResults([]);
-        });
-      }, 220);
-      return function() {
-        alive = false;
-        clearTimeout(timer);
-      };
-    }, [tagQuery, tagOn]);
-    var flatDirs = useMemo2(function() {
-      return flattenTree(dirTree, 0);
-    }, [dirTree]);
-    function toggleDir(id) {
-      setDirIds(function(prev) {
-        if (prev.indexOf(id) >= 0) return prev.filter(function(x) {
-          return x !== id;
-        });
-        return prev.concat([id]);
-      });
-    }
-    function toggleTag(tag) {
-      setTags(function(prev) {
-        if (prev.some(function(x) {
-          return x.id === tag.id;
-        })) {
-          return prev.filter(function(x) {
-            return x.id !== tag.id;
-          });
-        }
-        return prev.concat([tag]);
-      });
-    }
-    function updateLink(index, key, value) {
-      setLinks(function(prev) {
-        return prev.map(function(l, i) {
-          return i === index ? Object.assign({}, l, { [key]: value }) : l;
-        });
-      });
-    }
-    function addLink() {
-      setLinks(function(prev) {
-        return prev.concat([{ description: "", link: "" }]);
-      });
-    }
-    function removeLink(index) {
-      setLinks(function(prev) {
-        var next = prev.filter(function(_, i) {
-          return i !== index;
-        });
-        return next.length ? next : [{ description: "", link: "" }];
-      });
-      if (defaultIdx === index) setDefaultIdx(0);
-      else if (defaultIdx > index) setDefaultIdx(defaultIdx - 1);
-    }
-    function save() {
-      if (!String(name).trim()) {
-        setError(text(lang, "requiredName"));
-        return;
-      }
-      if (!dirIds.length) {
-        setError(text(lang, "requiredDirs"));
-        return;
-      }
-      setSaving(true);
-      setError("");
-      var siteLinks = links.filter(function(l) {
-        return String(l.link || "").trim() || String(l.description || "").trim();
-      }).map(function(l, i) {
-        return { description: String(l.description || "").trim(), link: String(l.link || "").trim(), isDefault: i === defaultIdx };
-      });
-      var payload = {
-        siteName: String(name).trim(),
-        description: String(desc || "").trim(),
-        siteLinks,
-        dirIds
-      };
-      if (tagOn) payload.tagIds = tags.map(function(t) {
-        return t.id;
-      });
-      var p;
-      if (mode === "edit" && site) {
-        p = callApi(api, "sites.update", Object.assign({ id: site.id }, payload));
-      } else {
-        p = callApi(api, "sites.create", payload);
-      }
-      p.then(function() {
-        setSaving(false);
-        props.onSaved();
-      }).catch(function(e) {
-        setSaving(false);
-        setError(errText(e));
-      });
-    }
-    var title = mode === "edit" ? text(lang, "editTitle") : text(lang, "createTitle");
-    var steps = [
-      {
-        key: "basic",
-        label: text(lang, "step1"),
-        render: function(hh) {
-          return hh(
-            "div",
-            { className: "wbctl-form" },
-            hh(
-              "div",
-              { className: "wbs-field" },
-              hh("label", { className: "wbs-label" }, text(lang, "siteName")),
-              hh("input", {
-                className: "wbs-input",
-                value: name,
-                placeholder: text(lang, "siteNamePh"),
-                onChange: function(e) {
-                  setName(e.target.value);
-                }
-              })
-            ),
-            hh(
-              "div",
-              { className: "wbs-field" },
-              hh("label", { className: "wbs-label" }, text(lang, "desc")),
-              hh("textarea", {
-                className: "wbs-textarea",
-                rows: 3,
-                value: desc,
-                placeholder: text(lang, "descPh"),
-                onChange: function(e) {
-                  setDesc(e.target.value);
-                }
-              })
-            ),
-            hh(
-              "div",
-              { className: "wbs-field full" },
-              hh("label", { className: "wbs-label" }, text(lang, "linkList")),
-              links.map(function(l, i) {
-                return hh(
-                  "div",
-                  { className: "wbs-linkrow", key: i },
-                  hh("input", {
-                    className: "wbs-input",
-                    value: l.description,
-                    placeholder: text(lang, "linkDesc"),
-                    onChange: function(e) {
-                      updateLink(i, "description", e.target.value);
-                    }
-                  }),
-                  hh("input", {
-                    className: "wbs-input",
-                    value: l.link,
-                    placeholder: text(lang, "linkUrl"),
-                    onChange: function(e) {
-                      updateLink(i, "link", e.target.value);
-                    }
-                  }),
-                  hh(
-                    "label",
-                    { className: "wbs-radio", title: text(lang, "setDefault") },
-                    hh("input", {
-                      type: "radio",
-                      name: "wbs-default-link",
-                      checked: defaultIdx === i,
-                      onChange: function() {
-                        setDefaultIdx(i);
-                      }
-                    }),
-                    text(lang, "default")
-                  ),
-                  hh("button", { type: "button", className: "wbs-mini", title: text(lang, "removeLink"), onClick: function() {
-                    removeLink(i);
-                  } }, hh(Icon2, { name: "x", size: 13 }))
-                );
-              }),
-              hh("button", { type: "button", className: "wbs-btn sm", onClick: addLink }, hh(Icon2, { name: "plus", size: 13 }), text(lang, "addLink"))
-            )
-          );
-        },
-        validate: function() {
-          return String(name).trim() ? "" : text(lang, "requiredName");
-        }
-      },
-      {
-        key: "dirs",
-        label: text(lang, "step2"),
-        render: function(hh) {
-          return hh(
-            "div",
-            { className: "wbs-field" },
-            hh("div", { className: "wbs-label" }, text(lang, "chooseDirs")),
-            !flatDirs.length ? hh("div", { className: "wbs-note" }, text(lang, "noDirs")) : hh(
-              "div",
-              { className: "wbs-dirlist" },
-              flatDirs.map(function(item) {
-                var id = String(item.node.id);
-                return hh(
-                  "label",
-                  {
-                    key: id,
-                    className: "wbs-dircheck",
-                    style: { paddingLeft: 6 + item.depth * 16 }
-                  },
-                  hh("input", {
-                    type: "checkbox",
-                    checked: dirIds.indexOf(id) >= 0,
-                    onChange: function() {
-                      toggleDir(id);
-                    }
-                  }),
-                  hh("span", null, item.node.name)
-                );
-              })
-            ),
-            hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "\u7AD9\u70B9\u53EF\u540C\u65F6\u6302\u5728\u591A\u4E2A\u76EE\u5F55\u4E0B\uFF1B\u5217\u8868\u53EA\u663E\u793A\u76F4\u63A5\u6302\u5728\u8BE5\u76EE\u5F55\u7684\u7AD9\u70B9\uFF0C\u4E0D\u542B\u5B50\u76EE\u5F55\u3002")
-          );
-        },
-        validate: function() {
-          return dirIds.length ? "" : text(lang, "requiredDirs");
-        }
-      },
-      tagOn ? {
-        key: "tags",
-        label: text(lang, "step3"),
-        optional: true,
-        render: function(hh) {
-          return hh(
-            "div",
-            { className: "wbs-field" },
-            hh("div", { className: "wbs-label" }, text(lang, "chooseTags")),
-            tags.length ? hh("div", { className: "wbs-chips" }, tags.map(function(t) {
-              return hh(
-                "span",
-                { className: "wbs-chip", key: t.id },
-                t.name,
-                hh("button", { type: "button", onClick: function() {
-                  toggleTag(t);
-                }, title: "\u79FB\u9664" }, hh(Icon2, { name: "x", size: 12 }))
-              );
-            })) : hh("div", { className: "wbs-note" }, "\u6682\u672A\u9009\u62E9\u6807\u7B7E"),
-            hh(
-              "div",
-              { className: "wbs-tagsearch", style: { marginTop: 10 } },
-              hh("input", {
-                className: "wbs-input",
-                value: tagQuery,
-                placeholder: text(lang, "tagSearch"),
-                onChange: function(e) {
-                  setTagQuery(e.target.value);
-                }
-              })
-            ),
-            hh("div", { className: "wbs-tagresults" }, tagResults.length ? tagResults.map(function(t) {
-              var on = tags.some(function(x) {
-                return x.id === t.id;
-              });
-              return hh(
-                "button",
-                {
-                  key: t.id,
-                  type: "button",
-                  className: "wbs-tagresult" + (on ? " on" : ""),
-                  onClick: function() {
-                    toggleTag(t);
-                  }
-                },
-                hh(Icon2, { name: on ? "check" : "plus", size: 12 }),
-                hh("span", null, t.name)
-              );
-            }) : hh("div", { className: "wbs-note", style: { padding: 6 } }, text(lang, "noTags"))),
-            hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "\u6807\u7B7E\u7531\u6807\u7B7E\u5B50\u63D2\u4EF6\u63D0\u4F9B\uFF0C\u53EF\u591A\u9009\u3002")
-          );
-        }
-      } : null
-    ].filter(Boolean);
-    return h2(SiteFormDialog, {
-      title,
-      mode,
-      cancelLabel: text(lang, "cancel"),
-      steps,
-      submitting: saving,
-      error,
-      onClose: props.onClose,
-      onSubmit: save,
-      submitText: text(lang, "save"),
-      cancelText: text(lang, "cancel"),
-      nextText: text(lang, "nextStep"),
-      backText: text(lang, "back"),
-      stepsLabel: text(lang, "createTitle")
-    });
-  }
-  function DirModal(props) {
-    var api = props.api;
-    var lang = props.lang || "zh";
-    var dlg = props.dlg;
-    var [name, setName] = useState(dlg.name || "");
-    var [error, setError] = useState("");
-    var [saving, setSaving] = useState(false);
-    var isDelete = dlg.mode === "delete";
-    var title = isDelete ? text(lang, "removeDirTitle") : dlg.mode === "rename" ? text(lang, "renameTitle") : text(lang, "addDir");
-    function submit() {
-      if (!isDelete && !String(name).trim()) {
-        setError(text(lang, "requiredName"));
-        return;
-      }
-      setSaving(true);
-      setError("");
-      var p;
-      if (isDelete) p = callApi(api, "siteNodes.delete", { id: dlg.id });
-      else if (dlg.mode === "rename") p = callApi(api, "siteNodes.rename", { id: dlg.id, name: String(name).trim() });
-      else p = callApi(api, "siteNodes.create", { parentId: dlg.parentId || "0", name: String(name).trim() });
-      p.then(function() {
-        setSaving(false);
-        props.onDone();
-      }).catch(function(e) {
-        setSaving(false);
-        setError(errText(e));
-      });
-    }
-    return h2(
-      Modal,
-      { small: true, "aria-label": title, onClose: saving ? null : props.onClose },
-      h2(
-        "div",
-        { className: "wbs-modal-title" },
-        h2(Icon2, { name: isDelete ? "trash" : dlg.mode === "rename" ? "edit" : "folder-plus", size: 15 }),
-        title,
-        h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: text(lang, "cancel"), onClick: props.onClose }, h2(Icon2, { name: "x", size: 15 }))
-      ),
-      isDelete ? h2("div", { className: "wbs-modal-sub" }, text(lang, "removeDirText", { name: dlg.name || "" })) : h2(
-        "div",
-        null,
-        h2("label", { className: "wbs-label" }, text(lang, "dirName")),
-        h2("input", {
-          className: "wbs-input",
-          value: name,
-          autoFocus: true,
-          placeholder: "\u672A\u547D\u540D",
-          onChange: function(e) {
-            setName(e.target.value);
-          },
-          onKeyDown: function(e) {
-            if (e.key === "Enter") submit();
-          }
-        })
-      ),
-      h2(
-        "div",
-        { className: "wbs-formfoot" },
-        h2("div", { className: "wbs-formerr" }, error || ""),
-        h2("button", { className: "wbs-btn", disabled: saving, onClick: props.onClose }, text(lang, "cancel")),
-        h2(
-          "button",
-          { className: "wbs-btn primary" + (isDelete ? " danger" : ""), disabled: saving, onClick: submit },
-          h2(Icon2, { name: isDelete ? "trash" : dlg.mode === "rename" ? "check" : "plus", size: 13 }),
-          saving ? "\u2026" : isDelete ? text(lang, "confirm") : dlg.mode === "rename" ? text(lang, "save") : text(lang, "create")
-        )
-      )
-    );
-  }
-  function DeleteSiteModal(props) {
-    var api = props.api;
-    var lang = props.lang || "zh";
-    var site = props.site;
-    var [saving, setSaving] = useState(false);
-    var [error, setError] = useState("");
-    function submit() {
-      setSaving(true);
-      setError("");
-      callApi(api, "sites.delete", { id: site.id }).then(function() {
-        setSaving(false);
-        props.onDone();
-      }).catch(function(e) {
-        setSaving(false);
-        setError(errText(e));
-      });
-    }
-    return h2(
-      Modal,
-      { small: true, "aria-label": text(lang, "deleteTitle"), onClose: saving ? null : props.onClose },
-      h2(
-        "div",
-        { className: "wbs-modal-title" },
-        h2(Icon2, { name: "trash", size: 15 }),
-        text(lang, "deleteTitle"),
-        h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: text(lang, "cancel"), onClick: props.onClose }, h2(Icon2, { name: "x", size: 15 }))
-      ),
-      h2("div", { className: "wbs-modal-sub" }, text(lang, "deleteText", { name: site.siteName })),
-      error ? h2("div", { className: "wbs-error" }, error) : null,
-      h2(
-        "div",
-        { className: "wbs-formfoot" },
-        h2("div", { className: "wbs-grow" }),
-        h2("button", { className: "wbs-btn", disabled: saving, onClick: props.onClose }, text(lang, "cancel")),
-        h2("button", { className: "wbs-btn danger", disabled: saving, onClick: submit }, h2(Icon2, { name: "trash", size: 13 }), saving ? "\u2026" : text(lang, "confirm"))
-      )
-    );
-  }
   var CFG_FALLBACK = {
     "list.pageSize": 16,
     "list.sortColumn": "update_time",
@@ -5316,761 +6197,10 @@ var staged = require_staged_dialog();
     }
     return h2(SitesViewBody, Object.assign({}, props, { cfg: cfg.values }));
   }
-  function SitesViewBody(props) {
-    var api = props.api;
-    var lang = props.lang || "zh";
-    var cfg = props.cfg || {};
-    var cfgSize = Math.floor(Number(cfg["list.pageSize"]));
-    if (!(cfgSize > 0)) cfgSize = 16;
-    var cfgSortCol = ["update_time", "create_time", "site_name"].indexOf(cfg["list.sortColumn"]) >= 0 ? cfg["list.sortColumn"] : "update_time";
-    var cfgSortOrder = cfg["list.sortOrder"] === "asc" ? "asc" : "desc";
-    var cfgConfirm = cfg["ui.confirmDelete"] !== false;
-    var cfgToast = Math.floor(Number(cfg["ui.toastDuration"]));
-    if (!(cfgToast >= 800)) cfgToast = 2600;
-    var [kids, setKids] = useState({});
-    var kidsRef = useRef({});
-    var [expanded, setExpanded] = useState({});
-    var [moveMode, setMoveMode] = useState(false);
-    var [rootOver, setRootOver] = useState(false);
-    var [treeWidth, setTreeWidth] = useState(236);
-    var [treeCollapsed, setTreeCollapsed] = useState(false);
-    var [current, setCurrent] = useState({ id: "0", path: [] });
-    var [sites, setSites] = useState([]);
-    var [total, setTotal] = useState(0);
-    var [page, setPage] = useState(1);
-    var [pageSize, setPageSize] = useState(cfgSize);
-    var [textQuery, setTextQuery] = useState("");
-    var [searchInput, setSearchInput] = useState("");
-    var [tagFilter, setTagFilter] = useState([]);
-    var [tagReload, setTagReload] = useState(0);
-    var [tagOn, setTagOn] = useState(false);
-    var tagOnRef = useRef(false);
-    var [sortCol, setSortCol] = useState(cfgSortCol);
-    var [sortOrder, setSortOrder] = useState(cfgSortOrder);
-    var [loading, setLoading] = useState(false);
-    var [error, setError] = useState("");
-    var [tick, setTick] = useState(0);
-    var [expandedRow, setExpandedRow] = useState(null);
-    var [selected, setSelected] = useState({});
-    var [editing, setEditing] = useState(null);
-    var [dirDlg, setDirDlg] = useState(null);
-    var [deleting, setDeleting] = useState(null);
-    var [toast, setToast] = useState(null);
-    var dragRef = useRef("");
-    var crumbsRef = useRef(null);
-    var tagKey = tagFilter.slice().sort().join(",");
-    function showToast(msg, kind) {
-      setToast({ msg, kind: kind || "" });
-    }
-    useEffect(function() {
-      if (!toast) return;
-      var timer = setTimeout(function() {
-        setToast(null);
-      }, cfgToast);
-      return function() {
-        clearTimeout(timer);
-      };
-    }, [toast, cfgToast]);
-    useEffect(function() {
-      var box = crumbsRef.current;
-      if (box) box.scrollLeft = box.scrollWidth;
-    }, [current.id, (current.path || []).length]);
-    function refreshTree() {
-      return callApi(api, "siteNodes.children", { id: 0 }).then(function(root) {
-        var map = { "0": root || [] };
-        var ids = Object.keys(kidsRef.current).filter(function(id) {
-          return id !== "0";
-        });
-        return Promise.all(ids.map(function(id) {
-          return callApi(api, "siteNodes.children", { id }).then(function(rows) {
-            map[id] = rows || [];
-          }).catch(function() {
-          });
-        })).then(function() {
-          kidsRef.current = map;
-          setKids(map);
-        });
-      }).catch(function(e) {
-        showToast(text(lang, "loadFail", { msg: errText(e) }), "err");
-      });
-    }
-    function loadChildren(id) {
-      return callApi(api, "siteNodes.children", { id }).then(function(rows) {
-        var map = Object.assign({}, kidsRef.current);
-        map[id] = rows || [];
-        kidsRef.current = map;
-        setKids(map);
-      });
-    }
-    useEffect(function() {
-      refreshTree();
-      callApi(api, "sites.capabilities").then(function(r) {
-        var on = !!(r && r.tags) && hostHasAddon("wb-addon-tags");
-        tagOnRef.current = on;
-        setTagOn(on);
-        if (!on) setTagFilter([]);
-      }).catch(function() {
-        tagOnRef.current = false;
-        setTagOn(false);
-      });
-    }, []);
-    useEffect(function() {
-      var off = api.subscribe(function(msg) {
-        if (!msg) return;
-        if (msg.event === "sites-changed") setTick(function(x) {
-          return x + 1;
-        });
-        if (msg.event === "tags-changed") setTagReload(function(x) {
-          return x + 1;
-        });
-        if (msg.event === "site-nodes-changed") {
-          setTick(function(x) {
-            return x + 1;
-          });
-          refreshTree();
-        }
-      });
-      return function() {
-        if (typeof off === "function") off();
-      };
-    }, []);
-    useEffect(function() {
-      var alive = true;
-      setLoading(true);
-      setError("");
-      callApi(api, "sites.list", {
-        nodeId: current.id,
-        text: textQuery,
-        tagIds: tagFilter,
-        pageNumber: page,
-        pageSize,
-        sortColumn: sortCol,
-        sortOrder
-      }).then(function(r) {
-        if (!alive) return;
-        setSites(r.records || []);
-        setTotal(Number(r.total || 0));
-      }).catch(function(e) {
-        if (!alive) return;
-        setSites([]);
-        setTotal(0);
-        setError(text(lang, "loadFail", { msg: errText(e) }));
-      }).finally(function() {
-        if (alive) setLoading(false);
-      });
-      return function() {
-        alive = false;
-      };
-    }, [current.id, textQuery, tagKey, page, pageSize, sortCol, sortOrder, tick]);
-    useEffect(function() {
-      if (current.id === "0") return;
-      var alive = true;
-      callApi(api, "siteNodes.path", { id: current.id }).then(function(rows) {
-        if (!alive) return;
-        if (!rows || !rows.length) {
-          setCurrent({ id: "0", path: [] });
-          return;
-        }
-        setCurrent({ id: current.id, path: rows });
-      }).catch(function() {
-      });
-      return function() {
-        alive = false;
-      };
-    }, [current.id, tick]);
-    function selectDir(id) {
-      if (id === "0") {
-        setCurrent({ id: "0", path: [] });
-        setPage(1);
-        return;
-      }
-      callApi(api, "siteNodes.path", { id }).then(function(rows) {
-        if (!rows || !rows.length) return;
-        setCurrent({ id, path: rows });
-        setPage(1);
-      }).catch(function(e) {
-        showToast(text(lang, "opFail", { msg: errText(e) }), "err");
-      });
-    }
-    function toggleNode(node) {
-      var open = !!expanded[node.id];
-      if (!open && !Object.prototype.hasOwnProperty.call(kidsRef.current, node.id)) {
-        loadChildren(node.id).catch(function(e) {
-          showToast(errText(e), "err");
-        });
-      }
-      setExpanded(function(prev) {
-        var next = Object.assign({}, prev);
-        if (open) delete next[node.id];
-        else next[node.id] = true;
-        return next;
-      });
-    }
-    function applyMove(sourceId, targetId, moveType) {
-      callApi(api, "siteNodes.move", { sourceId, targetId, moveType }).then(function() {
-        showToast(text(lang, "moved"));
-        refreshTree();
-        setTick(function(x) {
-          return x + 1;
-        });
-      }).catch(function(e) {
-        showToast(text(lang, "opFail", { msg: errText(e) }), "err");
-      });
-    }
-    function onDropNode(e, target) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (!moveMode) return;
-      var sourceId = dragRef.current;
-      dragRef.current = "";
-      if (!sourceId || sourceId === String(target.id)) return;
-      applyMove(sourceId, target.id, expanded[target.id] ? 2 : 0);
-    }
-    function onDropRoot(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      setRootOver(false);
-      if (!moveMode) return;
-      var sourceId = dragRef.current;
-      dragRef.current = "";
-      if (!sourceId) return;
-      var roots = (kids["0"] || []).filter(function(n) {
-        return String(n.id) !== String(sourceId);
-      });
-      var last = roots[roots.length - 1];
-      if (!last) {
-        showToast(text(lang, "rootDropEmpty"), "err");
-        return;
-      }
-      applyMove(sourceId, last.id, 2);
-    }
-    function renderNode(node, depth) {
-      var open = !!expanded[node.id];
-      var list = kids[node.id] || [];
-      return h2(
-        "div",
-        { key: node.id },
-        h2(
-          "div",
-          {
-            className: "wbs-node" + (current.id === String(node.id) ? " active" : ""),
-            style: { paddingLeft: 4 + depth * 14 },
-            draggable: moveMode,
-            onDragStart: function(e) {
-              if (!moveMode) return;
-              dragRef.current = String(node.id);
-              e.dataTransfer.effectAllowed = "move";
-            },
-            onDragOver: function(e) {
-              e.preventDefault();
-            },
-            onDrop: function(e) {
-              onDropNode(e, node);
-            }
-          },
-          h2("span", { className: "wbs-caret" + (open ? " open" : ""), onClick: function(e) {
-            e.stopPropagation();
-            toggleNode(node);
-          } }, h2(Icon2, { name: "chevron-right", size: 13 })),
-          h2("span", { className: "wbs-node-ico" }, h2(Icon2, { name: open ? "folder-open" : "folder", size: 13 })),
-          h2("span", { className: "wbs-node-name", onClick: function() {
-            selectDir(String(node.id));
-          }, title: node.name }, node.name),
-          h2(
-            "span",
-            { className: "wbs-node-actions" },
-            h2("button", { className: "wbs-mini", title: text(lang, "addChild"), onClick: function(e) {
-              e.stopPropagation();
-              setDirDlg({ mode: "create", parentId: String(node.id), name: "" });
-            } }, h2(Icon2, { name: "plus", size: 13 })),
-            h2("button", { className: "wbs-mini", title: text(lang, "rename"), onClick: function(e) {
-              e.stopPropagation();
-              setDirDlg({ mode: "rename", id: String(node.id), name: node.name });
-            } }, h2(Icon2, { name: "edit", size: 13 })),
-            h2("button", { className: "wbs-mini", title: text(lang, "remove"), onClick: function(e) {
-              e.stopPropagation();
-              setDirDlg({ mode: "delete", id: String(node.id), name: node.name });
-            } }, h2(Icon2, { name: "trash", size: 13 }))
-          )
-        ),
-        open ? list.map(function(child) {
-          return renderNode(child, depth + 1);
-        }) : null
-      );
-    }
-    function openCreate() {
-      setEditing({ mode: "create", site: null });
-    }
-    function openEdit(site) {
-      setEditing({ mode: "edit", site });
-    }
-    function onSaved() {
-      setEditing(null);
-      showToast(text(lang, "saved"));
-      setTick(function(x) {
-        return x + 1;
-      });
-    }
-    function onDirDone() {
-      var dlg = dirDlg;
-      setDirDlg(null);
-      setTick(function(x) {
-        return x + 1;
-      });
-      refreshTree();
-      if (dlg && dlg.mode === "create") {
-        var parentId = String(dlg.parentId || "0");
-        setExpanded(function(prev) {
-          var next = Object.assign({}, prev);
-          next[parentId] = true;
-          return next;
-        });
-        loadChildren(parentId).catch(function() {
-        });
-      }
-      if (dlg && dlg.mode === "delete" && current.path.some(function(p) {
-        return String(p.id) === String(dlg.id);
-      })) {
-        setCurrent({ id: "0", path: [] });
-      }
-    }
-    function onSiteDeleted() {
-      setDeleting(null);
-      showToast(text(lang, "deleted"));
-      setTick(function(x) {
-        return x + 1;
-      });
-      refreshTree();
-    }
-    function toggleSelected(id) {
-      setSelected(function(prev) {
-        var next = Object.assign({}, prev);
-        if (next[id]) delete next[id];
-        else next[id] = true;
-        return next;
-      });
-    }
-    var selectedIds = Object.keys(selected).filter(function(id) {
-      return selected[id];
-    });
-    var allSelected = sites.length > 0 && sites.every(function(s) {
-      return selected[s.id];
-    });
-    function toggleAll() {
-      if (allSelected) {
-        setSelected(function(prev) {
-          var next = Object.assign({}, prev);
-          sites.forEach(function(s) {
-            delete next[s.id];
-          });
-          return next;
-        });
-        return;
-      }
-      setSelected(function(prev) {
-        var next = Object.assign({}, prev);
-        sites.forEach(function(s) {
-          next[s.id] = true;
-        });
-        return next;
-      });
-    }
-    function removeSite(site) {
-      callApi(api, "sites.delete", { id: site.id }).then(function() {
-        onSiteDeleted();
-      }).catch(function(e) {
-        showToast(text(lang, "opFail", { msg: errText(e) }), "err");
-      });
-    }
-    function deleteSelected() {
-      if (!selectedIds.length) return;
-      if (cfgConfirm && !window.confirm(text(lang, "bulkConfirm", { n: selectedIds.length }))) return;
-      var chain = Promise.resolve();
-      selectedIds.forEach(function(id) {
-        chain = chain.then(function() {
-          return callApi(api, "sites.delete", { id });
-        });
-      });
-      chain.then(function() {
-        setSelected({});
-        setTick(function(x) {
-          return x + 1;
-        });
-        refreshTree();
-        showToast(text(lang, "deleted"));
-      }).catch(function(e) {
-        showToast(text(lang, "opFail", { msg: errText(e) }), "err");
-      });
-    }
-    function sortBy(col) {
-      if (sortCol === col) setSortOrder(function(o) {
-        return o === "asc" ? "desc" : "asc";
-      });
-      else {
-        setSortCol(col);
-        setSortOrder("desc");
-      }
-      setPage(1);
-    }
-    function sortIcon(col) {
-      var on = sortCol === col;
-      var name = !on ? "arrow-up-down" : sortOrder === "asc" ? "arrow-up" : "arrow-down";
-      return h2(Icon2, { name, size: 12, className: "wbs-sort-ico" });
-    }
-    var pages = Math.max(1, Math.ceil(total / pageSize));
-    var tagsVisible = tagOn && hostHasAddon("wb-addon-tags");
-    var colCount = tagsVisible ? 6 : 5;
-    var treePane = h2(
-      "aside",
-      { className: "wbs-tree" },
-      h2(
-        "div",
-        { className: "wbs-tree-top" },
-        h2("span", { className: "wbs-tree-title" }, h2(Icon2, { name: "folder-tree", size: 13 }), text(lang, "directory")),
-        h2("span", { className: "wbs-grow" }),
-        h2(IT.IconToggle, {
-          h: h2,
-          on: moveMode,
-          icon: h2(Icon2, { name: "move", size: 14 }),
-          label: text(lang, "moveMode"),
-          title: text(lang, "moveModeTip"),
-          onClick: function(next) {
-            setMoveMode(next);
-            dragRef.current = "";
-          }
-        }),
-        h2("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function() {
-          setDirDlg({ mode: "create", parentId: "0", name: "" });
-        } }, h2(Icon2, { name: "folder-plus", size: 13 })),
-        h2("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h2(Icon2, { name: "refresh", size: 13 })),
-        h2("button", { className: "wbs-mini", title: text(lang, "collapseTree"), onClick: function() {
-          setTreeCollapsed(true);
-        } }, h2(Icon2, { name: "chevron-left", size: 13 }))
-      ),
-      h2(
-        "div",
-        { className: "wbs-tree-scroll" },
-        (kids["0"] || []).map(function(node) {
-          return renderNode(node, 1);
-        }),
-        moveMode ? h2("div", {
-          className: "wbs-rootdrop" + (rootOver ? " over" : ""),
-          onDragOver: function(e) {
-            e.preventDefault();
-            setRootOver(true);
-          },
-          onDragLeave: function() {
-            setRootOver(false);
-          },
-          onDrop: onDropRoot
-        }, text(lang, "rootDrop")) : null
-      )
-    );
-    var mainPane = h2(
-      "section",
-      { className: "wbs-main" },
-      h2(
-        "div",
-        { className: "wbs-topbar" },
-        h2(
-          "div",
-          {
-            className: "wbs-crumbs",
-            ref: crumbsRef,
-            onWheel: function(e) {
-              var box = e.currentTarget;
-              if (box.scrollWidth > box.clientWidth) {
-                box.scrollLeft += e.deltaY;
-                e.stopPropagation();
-              }
-            }
-          },
-          h2("button", {
-            className: "wbs-crumb home" + (current.id === "0" ? " cur" : ""),
-            title: text(lang, "all"),
-            "aria-label": text(lang, "all"),
-            onClick: function() {
-              selectDir("0");
-            }
-          }, h2(Icon2, { name: "house", size: 13 })),
-          (current.path || []).map(function(p, i) {
-            var last = i === current.path.length - 1;
-            return h2(
-              React2.Fragment,
-              { key: String(p.id) },
-              h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon2, { name: "chevron-right", size: 11 })),
-              h2("button", {
-                className: "wbs-crumb" + (last ? " cur" : ""),
-                title: p.name,
-                onClick: function() {
-                  setCurrent({ id: String(p.id), path: current.path.slice(0, i + 1) });
-                  setPage(1);
-                }
-              }, h2(Icon2, { name: last ? "folder-open" : "folder", size: 12 }), h2("span", null, p.name))
-            );
-          })
-        ),
-        h2(
-          "div",
-          { className: "wbs-topactions" },
-          treeCollapsed ? h2("button", { className: "wbs-btn sm", title: text(lang, "showTree"), onClick: function() {
-            setTreeCollapsed(false);
-          } }, h2(Icon2, { name: "chevron-right", size: 13 }), text(lang, "directory")) : null,
-          h2(
-            "div",
-            { className: "wbs-search" },
-            h2("input", {
-              value: searchInput,
-              placeholder: text(lang, "search"),
-              onChange: function(e) {
-                setSearchInput(e.target.value);
-              },
-              onKeyDown: function(e) {
-                if (e.key === "Enter") {
-                  setTextQuery(searchInput.trim());
-                  setPage(1);
-                }
-              }
-            }),
-            h2("button", { title: "\u641C\u7D22", onClick: function() {
-              setTextQuery(searchInput.trim());
-              setPage(1);
-            } }, h2(Icon2, { name: "search", size: 14 })),
-            searchInput ? h2("button", { title: "\u6E05\u7A7A", onClick: function() {
-              setSearchInput("");
-              setTextQuery("");
-              setPage(1);
-            } }, h2(Icon2, { name: "x", size: 14 })) : null
-          ),
-          h2(TagFilter, {
-            api,
-            text: function(k) {
-              return text(lang, k);
-            },
-            Icon: Icon2,
-            visible: tagsVisible,
-            ids: tagFilter,
-            reloadKey: tagReload,
-            onChange: function(next) {
-              setTagFilter(next);
-              setPage(1);
-            }
-          }),
-          h2("div", { className: "wbs-grow" }),
-          selectedIds.length ? h2("button", { className: "wbs-btn danger", onClick: deleteSelected }, h2(Icon2, { name: "trash", size: 13 }), text(lang, "deleteSelected") + " (" + selectedIds.length + ")") : null,
-          h2("button", { className: "wbs-btn primary", onClick: openCreate }, h2(Icon2, { name: "plus", size: 14 }), text(lang, "newSite"))
-        )
-      ),
-      error ? h2("div", { className: "wbs-error" }, error) : null,
-      h2(
-        "div",
-        { className: "wbs-tablewrap" },
-        h2(
-          "table",
-          { className: "wbs-table" },
-          h2(
-            "colgroup",
-            null,
-            h2("col", { style: { width: 34 } }),
-            h2("col", null),
-            tagsVisible ? h2("col", { style: { width: 200 } }) : null,
-            h2("col", { style: { width: 96 } }),
-            h2("col", { style: { width: 96 } }),
-            h2("col", { style: { width: 252 } })
-          ),
-          h2(
-            "thead",
-            null,
-            h2(
-              "tr",
-              null,
-              h2("th", null, h2("input", { type: "checkbox", checked: allSelected, onChange: toggleAll, "aria-label": "\u5168\u9009" })),
-              h2("th", null, text(lang, "siteCol")),
-              tagsVisible ? h2("th", { className: "wbs-c-tags" }, text(lang, "tagCol")) : null,
-              h2("th", { className: "wbs-th-sort wbs-c-create" + (sortCol === "create_time" ? " on" : ""), onClick: function() {
-                sortBy("create_time");
-              } }, h2("span", { className: "wbs-th-label" }, text(lang, "createTime"), sortIcon("create_time"))),
-              h2("th", { className: "wbs-th-sort wbs-c-update" + (sortCol === "update_time" ? " on" : ""), onClick: function() {
-                sortBy("update_time");
-              } }, h2("span", { className: "wbs-th-label" }, text(lang, "updateTime"), sortIcon("update_time"))),
-              h2("th", null, text(lang, "actions"))
-            )
-          ),
-          h2(
-            "tbody",
-            null,
-            loading ? h2("tr", null, h2("td", { colSpan: colCount }, h2("div", { className: "wbs-loading" }, text(lang, "loading")))) : null,
-            !loading && !sites.length ? h2("tr", null, h2(
-              "td",
-              { colSpan: colCount },
-              h2(
-                "div",
-                { className: "wbs-empty" },
-                h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: "folder-open", size: 24 })),
-                h2("b", null, text(lang, "empty")),
-                h2("span", null, text(lang, "emptyHint"))
-              )
-            )) : null,
-            !loading ? sites.map(function(s) {
-              var row = h2(
-                "tr",
-                { key: s.id },
-                h2("td", null, h2("input", { type: "checkbox", checked: !!selected[s.id], onChange: function() {
-                  toggleSelected(s.id);
-                }, "aria-label": "\u9009\u62E9" })),
-                h2(
-                  "td",
-                  null,
-                  s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
-                  s.description ? h2("div", { className: "wbs-site-desc", title: s.description }, s.description) : null,
-                  null
-                ),
-                tagsVisible ? h2("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? h2("div", {
-                  className: "wbs-tagstrip",
-                  onWheel: function(e) {
-                    if (e.currentTarget.scrollWidth > e.currentTarget.clientWidth) {
-                      e.currentTarget.scrollLeft += e.deltaY;
-                      e.stopPropagation();
-                    }
-                  }
-                }, s.tags.map(function(t) {
-                  return h2("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
-                })) : h2("span", { className: "wbs-muted" }, "\u2014")) : null,
-                h2("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "\u2014"),
-                h2("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "\u2014"),
-                h2(
-                  "td",
-                  null,
-                  h2(
-                    "div",
-                    { className: "wbs-actions" },
-                    h2("button", { className: "wbs-btn sm", title: text(lang, "links") + " \xB7 " + String(s.siteLinks ? s.siteLinks.length : 0), "aria-label": text(lang, "links"), onClick: function() {
-                      setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" });
-                    } }, h2(Icon2, { name: "link", size: 12 })),
-                    h2("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " \xB7 " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function() {
-                      setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" });
-                    } }, h2(Icon2, { name: "folder", size: 12 })),
-                    h2(host.Slot, {
-                      slot: "item.actions",
-                      item: { kind: "site", id: s.id, title: s.siteName },
-                      lang,
-                      ownerId: "wb-addon-sites"
-                    }),
-                    h2("button", { className: "wbs-btn sm icononly", title: text(lang, "edit"), onClick: function() {
-                      openEdit(s);
-                    } }, h2(Icon2, { name: "edit", size: 13 })),
-                    h2("button", { className: "wbs-btn sm danger icononly", title: text(lang, "del"), onClick: function() {
-                      if (cfgConfirm) setDeleting(s);
-                      else removeSite(s);
-                    } }, h2(Icon2, { name: "trash", size: 13 }))
-                  )
-                )
-              );
-              if (!expandedRow || expandedRow.id !== s.id) return row;
-              var detail = expandedRow.type === "links" ? s.siteLinks && s.siteLinks.length ? h2(
-                "table",
-                { className: "wbs-subtable" },
-                h2("thead", null, h2("tr", null, h2("th", null, "\u63CF\u8FF0"), h2("th", null, "\u7F51\u5740"))),
-                h2("tbody", null, s.siteLinks.map(function(l, i) {
-                  return h2(
-                    "tr",
-                    { key: i },
-                    h2("td", null, l.isDefault ? h2("span", { className: "wbs-def", title: text(lang, "default") }, h2(Icon2, { name: "star", size: 11 })) : null, l.description || "\u2014"),
-                    h2("td", null, l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "\u2014")
-                  );
-                }))
-              ) : h2("div", { className: "wbs-muted" }, text(lang, "noLink")) : s.dirs && s.dirs.length ? h2("div", { className: "wbs-dirpath" }, s.dirs.map(function(d) {
-                return h2("div", { key: d.id }, h2(Icon2, { name: "folder", size: 12 }), (d.path || []).map(function(p) {
-                  return p.name;
-                }).join(" / "));
-              })) : h2("div", { className: "wbs-muted" }, "\u672A\u5173\u8054\u76EE\u5F55");
-              return h2(
-                React2.Fragment,
-                { key: s.id + ":detail" },
-                row,
-                h2("tr", { className: "wbs-expand" }, h2("td", { colSpan: colCount }, detail))
-              );
-            }) : null
-          )
-        )
-      ),
-      h2(
-        "div",
-        { className: "wbs-pager" },
-        h2("span", null, "\u5171 " + total + " \u6761"),
-        h2("button", { className: "wbs-btn sm icononly", title: text(lang, "prev"), "aria-label": text(lang, "prev"), disabled: page <= 1, onClick: function() {
-          setPage(Math.max(1, page - 1));
-        } }, h2(Icon2, { name: "chevron-left", size: 14 })),
-        h2("span", { className: "wbs-pager-pos" }, page + " / " + pages),
-        h2("button", { className: "wbs-btn sm icononly", title: text(lang, "next"), "aria-label": text(lang, "next"), disabled: page >= pages, onClick: function() {
-          setPage(Math.min(pages, page + 1));
-        } }, h2(Icon2, { name: "chevron-right", size: 14 })),
-        h2("select", {
-          value: pageSize,
-          onChange: function(e) {
-            setPageSize(Number(e.target.value));
-            setPage(1);
-          }
-        }, [16, 30, 50].map(function(n) {
-          return h2("option", { key: n, value: n }, n + " / \u9875");
-        }))
-      )
-    );
-    return h2(
-      "div",
-      { className: "wbs-root wb-fill" },
-      h2(
-        "div",
-        { className: "wbs-body" },
-        h2(SP.SplitPanel, {
-          h: h2,
-          width: treeWidth,
-          minWidth: 200,
-          maxWidth: 520,
-          collapsed: treeCollapsed,
-          onWidth: setTreeWidth,
-          label: text(lang, "splitTip"),
-          left: treePane,
-          right: mainPane
-        })
-      ),
-      editing ? h2(SiteFormModal, {
-        api,
-        lang,
-        mode: editing.mode,
-        site: editing.site,
-        current,
-        tagOn: tagsVisible,
-        onClose: function() {
-          setEditing(null);
-        },
-        onSaved
-      }) : null,
-      dirDlg ? h2(DirModal, {
-        api,
-        lang,
-        dlg: dirDlg,
-        onClose: function() {
-          setDirDlg(null);
-        },
-        onDone: onDirDone
-      }) : null,
-      deleting ? h2(DeleteSiteModal, {
-        api,
-        lang,
-        site: deleting,
-        onClose: function() {
-          setDeleting(null);
-        },
-        onDone: onSiteDeleted
-      }) : null,
-      toast ? h2("div", { className: "wbs-toast" + (toast.kind === "err" ? " err" : "") }, toast.msg) : null
-    );
-  }
-  injectCss();
-  host.registerAddon({
+  injectStyles({ id: "wb-addon-sites-css", css: cssText });
+  host2.registerAddon({
     id: "wb-addon-sites",
-    version: "1.18.4",
+    version: "1.18.5",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },
