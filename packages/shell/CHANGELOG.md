@@ -1,7 +1,12 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.10 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.11 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.11 — 2026-12-06
+
+- 同步共享层修完后的宿主客户端产物：面板栈定位/焦点与下拖关闭、sheet 选择器权重、
+  底条 inline 模式；视图注册页的窄档预览随之正确。
 
 ## 0.35.10 — 2026-12-06
 
