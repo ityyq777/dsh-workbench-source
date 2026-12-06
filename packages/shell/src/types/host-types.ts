@@ -1,5 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { DomainDef, DomainActionDef, DomainHookHandler } from "@wb/sdk";
+import type { DomainDef, DomainActionDef, DomainHookHandler, DomainSetupApi } from "@wb/sdk";
+import type { MigrationResult } from "../infra/migration/guard.js";
 import type { CloudConfig } from "../infra/cloud-config.js";
 /** 同步凭据：共享云端来自登录令牌，私人云端由访问密钥合成。 */
 export interface CloudCreds {
@@ -24,5 +25,9 @@ export interface RegisteredDomain {
   hooks: Map<string, DomainHookHandler>;
   error: string | null;
   dispose: (() => void) | null;
+  /** 注册时构造的初始化上下文；界面「重试」用它重跑同一个 setup（不重复注册 action） */
+  setupApi?: DomainSetupApi;
+  /** 最近一次迁移结果（宿主 meta 里的同一份数据，内存态给 publicInfo 直接用） */
+  migration?: MigrationResult | null;
 }
 export type Subscriber = (event: string, data: unknown) => void;

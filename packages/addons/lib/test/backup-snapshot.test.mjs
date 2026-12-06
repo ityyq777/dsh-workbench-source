@@ -3,7 +3,13 @@
  *
  * 本文件在共享 backup-core 落地之前编写：固定数据库与固定输入，逐字节记录
  * tasks / sites / tags / storage 四份手写实现的导出形状、导入回执、二次导入结果。
- * 迁移后只允许对照本基线，不允许重新生成（生成命令仅保留给迁移前取证）：
+ *
+ * 基线共修订过一次：共享 backup-core 增加「按本机结构做列对齐」后，成功回执
+ * 恒定带上 skippedColumns / filledColumns / rejectedRows 三个数组（迁移前的基线
+ * 里没有这三个字段），版本过低的拒绝文案也从「版本不兼容：需要 1 到 6」改成
+ * 「版本 0 过低（本机支持 1–6），请用当前版本重新导出后再导入」。除此以外
+ * 导出形状、导入计数、二次导入结果逐字节未变，diff 只有新增字段与上述文案。
+ * 之后再改回执形状必须重新说明理由；生成命令：
  *
  *   node packages/addons/lib/test/backup-snapshot.test.mjs --write
  *   node packages/addons/lib/test/backup-snapshot.test.mjs

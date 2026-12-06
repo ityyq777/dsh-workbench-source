@@ -18,6 +18,8 @@ var Search = GLYPHS["search"];
 var messageRows = require("./message-rows.cjs");
 var Reader = require("./reader-context.cjs");
 var detailTools = require("./detail-tools.cjs");
+// 共享客户端查询层：loading / error / 卸载 abort / mail.synced 事件失效统一由它处理。
+var Query = require("../../../lib/client/query.cjs");
 var detailPane = require("./detail-pane.cjs");
 var Mail = GLYPHS["mail"];
 var MailOpen = GLYPHS["mail-open"];
@@ -47,11 +49,10 @@ function Inbox(props) {
     unseen = React.useState(false);
   var page = React.useState([]),
     tokens = page[0];
-  var list = C.useLoad(
-    React,
-    api,
-    "mail.messageList",
-    {
+  // 列表查询：参数化缓存键，翻页/搜索自然是不同键；重取时保留上一页数据，不闪空。
+  var list = Query.useQuery(React, api, {
+    action: "mail.messageList",
+    args: {
       accountId: accountId[0] || undefined,
       mailbox: folder[0] || undefined,
       unifiedInbox: !accountId[0] && unified[0],
@@ -60,8 +61,18 @@ function Inbox(props) {
       limit: pageSize,
       cursor: tokens.at(-1),
     },
-    [folder[0], q[0], unseen[0], tokens, unified[0], pageSize],
-  );
+    // 后台同步抓到新信只失效「当前账户 + 当前文件夹」这一条，不整页重取。
+    invalidateOn: [{
+      event: "mail.synced",
+      match: function (data, args) {
+        var evt = data || {};
+        if (evt.accountId && args.accountId && evt.accountId !== args.accountId) return false;
+        var box = String(args.mailbox || "INBOX").toUpperCase();
+        if (!args.unifiedInbox && evt.mailbox && String(evt.mailbox).toUpperCase() !== box) return false;
+        return true;
+      },
+    }],
+  });
   var sel = React.useState(null),
     msg = React.useState(null),
     target = React.useState("");
@@ -78,24 +89,7 @@ function Inbox(props) {
       searchRev.current++;
     };
   }, []);
-  // 后台自动同步抓到新信时刷新列表：当前文件夹/账户匹配才刷，别打断正在读别的账户的人。
-  React.useEffect(
-    function () {
-      if (!api || typeof api.subscribe !== "function") return undefined;
-      var off = api.subscribe(function (payload) {
-        if (!payload || payload.event !== "mail.synced") return;
-        var data = payload.data || {};
-        if (data.accountId && accountId[0] && data.accountId !== accountId[0]) return;
-        var box = String(folder[0] || "INBOX").toUpperCase();
-        if (!unified[0] && data.mailbox && String(data.mailbox).toUpperCase() !== box) return;
-        list.refresh();
-      });
-      return function () {
-        if (typeof off === "function") off();
-      };
-    },
-    [api, accountId[0], folder[0], unified[0]],
-  );
+  // 新信到达的刷新已交给查询层的 invalidateOn（见上方 mail.synced 规则），这里不再手写订阅。
   var pane = React.useRef(null), reading = React.useRef(null), returning = React.useRef(null);
   var attachmentUpdates = React.useRef(new Map());
   function back() {

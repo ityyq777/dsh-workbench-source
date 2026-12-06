@@ -5,7 +5,7 @@
  * 两张表的列映射与来源门禁见 ./backup-hooks.js。
  */
 import { tx } from "../db/db.js";
-import { exportBackup, importBackup } from "../../../lib/backend/backup-core.js";
+import { assertBackupVersion, exportBackup, importBackup } from "../../../lib/backend/backup-core.js";
 import { TABLES, beforeTx, prepare, tagReferencesOf } from "./backup-hooks.js";
 
 export const SCHEMA_VERSION = 2;
@@ -31,13 +31,8 @@ const spec = {
   parse: (raw) => JSON.parse(String(raw)),
   validate(ctx) {
     const data = ctx.data;
-    if (
-      !data ||
-      (data.schemaVersion !== 1 && data.schemaVersion !== SCHEMA_VERSION) ||
-      !Array.isArray(data.storage) ||
-      !Array.isArray(data.tagMappings)
-    )
-      throw new Error("物品备份版本或结构不兼容");
+    if (!data || !Array.isArray(data.storage) || !Array.isArray(data.tagMappings)) throw new Error("物品备份版本或结构不兼容");
+    assertBackupVersion(data.schemaVersion, { min: 1, max: SCHEMA_VERSION, label: "物品" });
   },
   prepare,
   beforeTx,
@@ -46,7 +41,7 @@ const spec = {
     return { ok: false, imported: 0, skipped: ctx.skipped, failed: 1, message };
   },
   success(ctx) {
-    return { ok: true, imported: ctx.imported, skipped: ctx.skipped, failed: 0 };
+    return { ok: ctx.failed === 0, imported: ctx.imported, skipped: ctx.skipped, failed: ctx.failed };
   },
   emit(api) {
     api.emit?.("storage-changed", { source: "import" });

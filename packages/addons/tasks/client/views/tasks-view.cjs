@@ -4,6 +4,8 @@ module.exports = function createTasksView(deps) {
   var h = React.createElement, filters = require("./task-filter-model.cjs"), renderFilters = require("./task-filter-panel.cjs"), claimBatch = require("./claim-batch.cjs"), renderSelectionBar = require("./selection-bar.cjs");
   var TaskPreview = require("../modals/task-preview.cjs")(React, TaskItem);
   var SW = require("../../../lib/switch.cjs");
+  // 共享客户端查询层：loading / error / 卸载 abort / 事件失效统一由它处理。
+  var Query = require("../../../lib/client/query.cjs");
   var IT = require("../../../lib/icon-toggle.cjs");
   function TasksView(props) {
     var lang = props.lang === "en" ? "en" : "zh";
@@ -79,12 +81,26 @@ module.exports = function createTasksView(deps) {
     var pageNumber = pageS[0], setPageNumber = pageS[1];
     var sizeS = React.useState(cfgSize);
     var pageSize = sizeS[0], setPageSize = sizeS[1];
-    var dataS = React.useState({ records: [], total: 0, current: 1, size: 0, pageable: false });
-    var data = dataS[0], setData = dataS[1];
-    var loadingS = React.useState(true);
-    var loading = loadingS[0], setLoading = loadingS[1];
-    var errorS = React.useState("");
-    var error = errorS[0], setError = errorS[1];
+    // 列表查询：缓存键 = tasks.list + 全部筛选/分页参数。tasks-changed 只失效这一条，
+    // 不重取树、标签与路径；重取时保留上一页数据，避免整页闪空。
+    var listQ = Query.useQuery(React, api, {
+      action: "tasks.list",
+      args: Object.assign({
+        titleKey: titleKey,
+        tableId: target.tableId, groupId: target.tableId ? null : target.groupId,
+        pageNumber: pageNumber, pageSize: pageSize,
+        tagIds: filterTagIds, difficultyMissing: difficultyMissing,
+        sort: nodeNavigation || cfgSort === "auto" ? undefined : cfgSort,
+      }, filters.args(filterValue)),
+      invalidateOn: [{ event: "tasks-changed" }, { event: "task-workspaces-changed" }],
+    });
+    var data = listQ.data || { records: [], total: 0, current: 1, size: 0, pageable: false };
+    var loading = listQ.loading;
+    // 树/路径仍是手写请求，失败沿用同一个 error 位提示；列表错误优先展示查询层的。
+    var treeErrorS = React.useState("");
+    var error = listQ.error || treeErrorS[0];
+    var setError = treeErrorS[1];
+    var refreshList = function () { return listQ.refetch(); };
     var drawerS = React.useState(false);
     var drawer = drawerS[0], setDrawer = drawerS[1];
     var managerS = React.useState(false);
@@ -183,25 +199,6 @@ module.exports = function createTasksView(deps) {
       }).catch(function () {});
     }, [api]);
 
-    var refreshList = React.useCallback(function () {
-      setLoading(true);
-      return api.call("tasks.list", Object.assign({
-        titleKey: titleKey,
-        tableId: target.tableId, groupId: target.tableId ? null : target.groupId,
-        pageNumber: pageNumber, pageSize: pageSize,
-        tagIds: filterTagIds, difficultyMissing: difficultyMissing,
-        sort: nodeNavigation || cfgSort === "auto" ? undefined : cfgSort,
-      }, filters.args(filterValue))).then(function (r) {
-        setLoading(false);
-        if (r && r.ok) {
-          setData(r.result || { records: [], total: 0, current: 1, size: 0, pageable: false });
-          setError("");
-        } else {
-          setError((r && r.error) || "list load failed");
-        }
-      }).catch(function (e) { setLoading(false); setError(String(e && e.message || e)); });
-    }, [api, titleKey, target.tableId, target.groupId, pageNumber, pageSize, filterTagIds, difficultyMissing, cfgSort, filterValue]);
-
     refreshRef.current = { tree: refreshTree, list: refreshList, path: refreshPath, tags: refreshTagNav };
 
     React.useEffect(function () {
@@ -212,22 +209,15 @@ module.exports = function createTasksView(deps) {
     }, [refreshTree, refreshTagNav, refreshPath]);
 
     React.useEffect(function () {
-      refreshList();
-    }, [refreshList]);
-
-    React.useEffect(function () {
+      // 任务列表由查询层的 invalidateOn 接管（tasks-changed / task-workspaces-changed）；
+      // 这里只保留树、路径与标签这些还没迁移到查询层的部分。
       var off = api.subscribe(function (p) {
         if (!p) return;
-        if (p.event === "tasks-changed") {
-          refreshRef.current.list();
-          refreshRef.current.tags();
-        }
+        if (p.event === "tasks-changed") refreshRef.current.tags();
         if (p.event === "task-nodes-changed") {
           refreshRef.current.tree();
           refreshRef.current.path(target.tableId || target.groupId);
         }
-        // 工作区改名/删除后，任务行上的工作区 chip 也要跟着换标题或消失。
-        if (p.event === "task-workspaces-changed") refreshRef.current.list();
       });
       return off;
     }, [api, target.tableId, target.groupId]);

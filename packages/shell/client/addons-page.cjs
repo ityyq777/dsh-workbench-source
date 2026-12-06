@@ -31,6 +31,27 @@ module.exports = function addonsPage(deps) {
     return Promise.reject(new Error("clipboard unavailable"));
   }
 
+  /** 导出本域库：下载整库快照；迁移失败时至少先把数据拿出去。 */
+  function downloadDomainDb(id) {
+    return fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(id))
+      .then(function (r) {
+        if (!r.ok) return r.json().then(function (j) { throw new Error((j && j.error) || ("HTTP " + r.status)); });
+        var name = id + ".db";
+        var hit = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "");
+        if (hit) name = hit[1];
+        return r.blob().then(function (blob) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+      });
+  }
+
   /** 更新来源：有声明显示包名，没声明/有问题分别给短说明，都不占到正文以外的地方。 */
   function SourceCell(props) {
     var row = props.row;
@@ -115,6 +136,36 @@ module.exports = function addonsPage(deps) {
           }
         })
         .catch(function (e) { setRow(row.id, { busy: "", text: errText(e), tone: "error" }); });
+    }
+
+    /** 重试迁移失败的域：宿主重跑 setup，成功后重新读列表；失败原因写回该行。 */
+    function retryMigrationOne(row) {
+      setRow(row.id, { busy: "migrating", text: "", tone: "" });
+      call(api, "host.addons.retryMigration", { id: row.id })
+        .then(function (data) {
+          if (data && data.ok) {
+            setNotice({ kind: "ok", text: row.title + "：" + t("migration_retry_ok") });
+            load();
+          } else {
+            var text = (data && data.error) || t("migration_retry_failed");
+            setRow(row.id, { busy: "", text: text, tone: "error" });
+            setNotice({ kind: "error", text: row.title + "：" + text });
+          }
+        })
+        .catch(function (e) {
+          setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+          setNotice({ kind: "error", text: row.title + "：" + errText(e) });
+        });
+    }
+
+    function exportDomainOne(row) {
+      setRow(row.id, { busy: "exporting" });
+      downloadDomainDb(row.id)
+        .then(function () { setRow(row.id, { busy: "" }); })
+        .catch(function (e) {
+          setRow(row.id, { busy: "" });
+          setNotice({ kind: "error", text: t("migration_export_failed") + "：" + errText(e) });
+        });
     }
 
     function installOne(row, version) {
@@ -219,8 +270,21 @@ module.exports = function addonsPage(deps) {
           ] }) }),
           jsx.jsx("tbody", { children: list.map(function (row) {
             var live = rows[row.id] || {};
-            var busy = live.busy === "checking" || live.busy === "installing";
+            var busy = live.busy === "checking" || live.busy === "installing" || live.busy === "migrating" || live.busy === "exporting";
             var actions = [];
+            // 迁移失败的域优先给「重试 / 导出本域库」：其它操作都建立在这个域能正常打开的前提上。
+            if (row.error || (row.migration && row.migration.ok === false)) {
+              actions.push(jsx.jsx(Btn, {
+                h: jsx.jsx, key: "migrate-retry", kind: "primary", disabled: busy,
+                children: live.busy === "migrating" ? t("migration_retrying") : t("plugins_retry"),
+                onClick: function () { retryMigrationOne(row); },
+              }));
+              actions.push(jsx.jsx(Btn, {
+                h: jsx.jsx, key: "migrate-export", kind: "ghost", disabled: busy,
+                children: live.busy === "exporting" ? t("migration_exporting") : t("migration_export"),
+                onClick: function () { exportDomainOne(row); },
+              }));
+            }
             if (row.update && supported) {
               actions.push(jsx.jsx(Btn, {
                 h: jsx.jsx, key: "check", kind: "ghost", disabled: busy,
@@ -268,8 +332,10 @@ module.exports = function addonsPage(deps) {
                 },
               }));
             }
-            var statusText = live.text || (row.local ? t("plugins_local") : "");
-            var tone = live.tone || (row.local ? "muted" : "");
+            var failed = Boolean(row.error) || Boolean(row.migration && row.migration.ok === false);
+            var failText = row.error || (row.migration && row.migration.error) || "";
+            var statusText = live.text || (failed ? t("migration_failed") + "：" + failText : (row.local ? t("plugins_local") : ""));
+            var tone = live.tone || (failed ? "error" : (row.local ? "muted" : ""));
             return jsx.jsxs("tr", { "data-addon-row": row.id, children: [
               jsx.jsxs("td", { children: [
                 jsx.jsx("div", { className: "wb-addons-name", children: row.title }),
@@ -278,7 +344,7 @@ module.exports = function addonsPage(deps) {
               jsx.jsx("td", { children: jsx.jsx(VersionCell, { row: row }) }),
               jsx.jsx("td", { children: jsx.jsx(SourceCell, { row: row }) }),
               jsx.jsx("td", { children: statusText
-                ? jsx.jsx("span", { className: "wb-addons-status" + (tone ? " " + tone : ""), title: live.detail || "", "data-addon-status": row.id, children: statusText })
+                ? jsx.jsx("span", { className: "wb-addons-status" + (tone ? " " + tone : ""), title: live.detail || failText || "", "data-addon-status": row.id, children: statusText })
                 : jsx.jsx("span", { className: "wb-addons-dim", "data-addon-status": row.id, children: "—" }) }),
               jsx.jsx("td", { className: "wb-addons-col-actions", children: jsx.jsx("div", { className: "wb-actions", children: actions }) }),
             ] }, row.id);

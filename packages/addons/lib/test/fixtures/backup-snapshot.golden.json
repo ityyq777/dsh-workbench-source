@@ -113,10 +113,13 @@
       },
       "report": {
         "failed": 1,
+        "filledColumns": [],
         "imported": 7,
         "message": "部分站点行导入失败：tag_mapping 字段不完整：tm2",
         "ok": false,
-        "skipped": 1
+        "rejectedRows": [],
+        "skipped": 1,
+        "skippedColumns": []
       }
     },
     "invalidVersion": {
@@ -211,7 +214,7 @@
       "report": {
         "failed": 0,
         "imported": 0,
-        "message": "站点备份版本不兼容：支持 1–2",
+        "message": "站点备份版本 9 高于本机支持的 2，请先升级插件后再导入（未写入任何数据）",
         "ok": false,
         "skipped": 0
       }
@@ -307,10 +310,13 @@
       },
       "report": {
         "failed": 1,
+        "filledColumns": [],
         "imported": 0,
         "message": "部分站点行导入失败：tag_mapping 字段不完整：tm2",
         "ok": false,
-        "skipped": 8
+        "rejectedRows": [],
+        "skipped": 8,
+        "skippedColumns": []
       }
     }
   },
@@ -411,9 +417,12 @@
       },
       "report": {
         "failed": 0,
+        "filledColumns": [],
         "imported": 3,
         "ok": true,
-        "skipped": 2
+        "rejectedRows": [],
+        "skipped": 2,
+        "skippedColumns": []
       }
     },
     "invalidVersion": {
@@ -552,9 +561,12 @@
       },
       "report": {
         "failed": 0,
+        "filledColumns": [],
         "imported": 0,
         "ok": true,
-        "skipped": 5
+        "rejectedRows": [],
+        "skipped": 5,
+        "skippedColumns": []
       }
     },
     "undefinedDeletedAt": {
@@ -636,11 +648,14 @@
       },
       "report": {
         "failed": 1,
+        "filledColumns": [],
         "imported": 4,
         "merged": 1,
         "message": "部分标签行导入失败：tag_mapping 字段不完整：map-4",
         "ok": false,
-        "skipped": 3
+        "rejectedRows": [],
+        "skipped": 3,
+        "skippedColumns": []
       }
     },
     "invalidVersion": {
@@ -691,7 +706,7 @@
       "report": {
         "failed": 0,
         "imported": 0,
-        "message": "标签备份版本不兼容：支持 1–2",
+        "message": "标签备份版本 9 高于本机支持的 2，请先升级插件后再导入（未写入任何数据）",
         "ok": false,
         "skipped": 0
       }
@@ -743,11 +758,14 @@
       },
       "report": {
         "failed": 1,
+        "filledColumns": [],
         "imported": 0,
         "merged": 1,
         "message": "部分标签行导入失败：tag_mapping 字段不完整：map-4",
         "ok": false,
-        "skipped": 7
+        "rejectedRows": [],
+        "skipped": 7,
+        "skippedColumns": []
       }
     }
   },
@@ -1010,10 +1028,13 @@
           }
         ],
         "failed": 0,
+        "filledColumns": [],
         "imported": 13,
         "message": "5.0.0 起任务依赖已移除，备份中的 1 条 taskDeps 已忽略",
         "ok": true,
+        "rejectedRows": [],
         "skipped": 0,
+        "skippedColumns": [],
         "tables": {
           "task": {
             "imported": 4,
@@ -1260,11 +1281,11 @@
       },
       "report": {
         "errors": [
-          "任务备份版本不兼容：需要 1 到 6"
+          "任务备份版本 0 过低（本机支持 1–6），请用当前版本重新导出后再导入"
         ],
         "failed": 1,
         "imported": 0,
-        "message": "任务备份版本不兼容：需要 1 到 6",
+        "message": "任务备份版本 0 过低（本机支持 1–6），请用当前版本重新导出后再导入",
         "ok": false,
         "skipped": 0
       }
@@ -1495,10 +1516,13 @@
           }
         ],
         "failed": 0,
+        "filledColumns": [],
         "imported": 0,
         "message": "5.0.0 起任务依赖已移除，备份中的 1 条 taskDeps 已忽略",
         "ok": true,
+        "rejectedRows": [],
         "skipped": 13,
+        "skippedColumns": [],
         "tables": {
           "task": {
             "imported": 0,
@@ -1746,10 +1770,13 @@
       "report": {
         "claimWarnings": [],
         "failed": 0,
+        "filledColumns": [],
         "imported": 0,
         "message": "5.0.0 起任务依赖已移除，备份中的 1 条 taskDeps 已忽略",
         "ok": true,
+        "rejectedRows": [],
         "skipped": 13,
+        "skippedColumns": [],
         "tables": {
           "task": {
             "imported": 0,

@@ -163,6 +163,23 @@ test("消息页：真实控件事件调用、三栏结构、切换和正文竞�
       return {};
     },
   };
+  const Query = require(path.join(root, "packages/addons/lib/client/query.cjs"));
+  const prevQuery = Query.useQuery;
+  Query.useQuery = (_R, _api, opts) => {
+    const n = opts.action;
+    const a = opts.args || {};
+    calls.push([n, a]);
+    return {
+      refresh() {},
+      loading: false,
+      fetching: false,
+      data: {
+        items,
+        hasMore: !a.cursor,
+        nextCursor: "next",
+      },
+    };
+  };
   const prev = common.useLoad;
   common.useLoad = (_R, _api, n, a) => {
     calls.push([n, a]);
@@ -265,6 +282,7 @@ test("消息页：真实控件事件调用、三栏结构、切换和正文竞�
     assert.doesNotMatch(view, /dangerouslySetInnerHTML|innerHTML/);
   } finally {
     common.useLoad = prev;
+    Query.useQuery = prevQuery;
   }
 });
 

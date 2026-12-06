@@ -250,7 +250,30 @@ export function metaSetIfAbsent(db, key, value) {
   return true;
 }
 
+let savepointSeq = 0;
+
+/**
+ * 事务：顶层用 BEGIN IMMEDIATE；宿主迁移守卫已经在事务里时退到 SAVEPOINT。
+ * 迁移期 setup 被宿主单事务包住，内层再 BEGIN 会直接报
+ * 「cannot start a transaction within a transaction」，而运行期 action 仍需要真事务。
+ */
 export function tx(db, fn) {
+  if (db.isTransaction) {
+    const name = "wb_tasks_tx_" + ++savepointSeq;
+    db.exec("SAVEPOINT " + name);
+    try {
+      const result = fn();
+      db.exec("RELEASE " + name);
+      return result;
+    } catch (e) {
+      try {
+        db.exec("ROLLBACK TO " + name + "; RELEASE " + name);
+      } catch {
+        /* ignore rollback failure */
+      }
+      throw e;
+    }
+  }
   db.exec("BEGIN IMMEDIATE");
   try {
     const result = fn();

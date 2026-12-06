@@ -15,6 +15,8 @@ var P = require("../ui/page.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
 var SecretField = require("../../../lib/secret-field.cjs");
 var ResetGuide = require("../ui/reset-guide.cjs");
+// 共享客户端查询层：loading / error / 卸载 abort / 事件失效统一由它处理。
+var Query = require("../../../lib/client/query.cjs");
 
 var Lock = GLYPHS["lock"];
 var Unlock = GLYPHS["lock-open"];
@@ -26,9 +28,10 @@ module.exports = function StatusView(props) {
   var lang = props.lang || "zh";
   var React = props.React;
 
-  var st = React.useState({ loading: true, data: null, error: "" });
-  var status = st[0].data;
-  var error = st[0].error;
+  // 状态查询：首帧即 loading，重取时保留上一份数据（不会闪回空态），卸载自动 abort。
+  var statusQ = Query.useQuery(React, api, { action: "vault.status", args: {} }, {});
+  var status = statusQ.data;
+  var error = statusQ.error;
   var busy = React.useState(false);
   var pass = React.useState("");
   var pass2 = React.useState("");
@@ -37,22 +40,8 @@ module.exports = function StatusView(props) {
   var showConfirmS = React.useState(false);
   var showUnlockS = React.useState(false);
   var setupBoxS = React.useRef(null); // 初始化分支两个口令框的容器，用来把焦点从主口令送到确认框
-  var refreshTick = React.useState(0);
-  var refresh = function () {
-    refreshTick[1](refreshTick[0] + 1);
-  };
-
-  React.useEffect(function () {
-    var alive = true;
-    C.call(api, "vault.status").then(function (data) {
-      if (alive) st[1]({ loading: false, data: data, error: "" });
-    }).catch(function (e) {
-      if (alive) st[1]({ loading: false, data: null, error: C.errText(e) });
-    });
-    return function () {
-      alive = false;
-    };
-  }, [refreshTick[0]]);
+  // 动作成功后重取一次状态（服务端没有 vault.* 的 domain 事件，这里显式失效）。
+  var refresh = function () { return statusQ.refetch(); };
 
   function run(fn) {
     busy[1](true);
@@ -95,7 +84,7 @@ module.exports = function StatusView(props) {
     return h(P.PageHead, { h: h, title: title, sub: sub, actions: extra });
   }
 
-  if (st[0].loading) {
+  if (statusQ.loading) {
     return h("div", { className: "wbv" },
       pageHead(null, "正在读取保险箱状态…"),
       h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));

@@ -37,6 +37,16 @@ export interface AddonRow {
   problem?: string;
   /** 该插件是否已装进当前 profile（DSH 的 managed 记录里有它） */
   managed: boolean;
+  /** 初始化（含结构迁移）失败原因；正常时为 null */
+  error?: string | null;
+  /** 最近一次结构迁移结果：阶段、错误、快照路径，界面据此显示「迁移失败」并给重试入口 */
+  migration?: {
+    phase: string;
+    ok: boolean;
+    error: string | null;
+    at: number;
+    backup: string | null;
+  } | null;
 }
 
 export interface AddonContext {
@@ -44,6 +54,8 @@ export interface AddonContext {
   domains: Map<string, any>;
   /** 取当前插件上下文（用来读 pluginManager 服务）；拿不到服务也允许返回 undefined */
   ctx?: () => any;
+  /** 宿主侧重跑某个域的 setup（插件页「重试」用）；不传则 action 明确说不支持 */
+  retry?: (id: string) => unknown;
 }
 
 /** 归一化 registry：去掉尾部斜杠，小写主机名比较。 */
@@ -172,6 +184,8 @@ function rowsOf(ctx: AddonContext): AddonRow[] {
       update: read.update ?? null,
       ...(read.problem ? { problem: read.problem } : {}),
       managed: false,
+      error: rec?.error ?? null,
+      migration: rec?.migration ?? null,
     });
   }
   rows.sort((a, b) => a.id.localeCompare(b.id));
@@ -484,7 +498,38 @@ export function createHostAddonActions(ctx: AddonContext) {
     },
   };
 
-  return { "host.addons.list": list, "host.addons.versions": versions, "host.addons.checkUpdates": check, "host.addons.install": install };
+  /**
+   * 重试一个迁移失败的域：只重跑 setup，不重新注册 action/配置。
+   * 成功或失败都把最新状态原样返回，界面据此刷新「迁移失败」提示。
+   */
+  const retryMigration = {
+    description: "重试某个插件的前置初始化（结构迁移）失败项：宿主会用注册时保存的上下文重跑 setup，返回最新状态。",
+    input: {
+      type: "object",
+      properties: { id: { type: "string", description: "业务域 id，例如 wb-addon-tasks" } },
+      required: ["id"],
+      additionalProperties: false,
+    },
+    examples: [{ id: "wb-addon-tasks" }],
+    execute: async (args: any) => {
+      const id = String(args?.id ?? "").trim();
+      if (!id) throw new Error("需要 id");
+      if (!ctx.domains.has(id)) throw new Error("没有这个插件域：" + id);
+      if (typeof ctx.retry !== "function") {
+        return { id, supported: false, ok: false, error: "当前宿主不支持重试（缺少宿主侧重跑入口，需要重启 DSH）" };
+      }
+      return { supported: true, ...(ctx.retry(id) as Record<string, unknown>) };
+    },
+    render: (result: any) => (result.ok ? "重试成功，插件已恢复正常" : "重试失败：" + (result.error || "原因未知")),
+  };
+
+  return {
+    "host.addons.list": list,
+    "host.addons.versions": versions,
+    "host.addons.checkUpdates": check,
+    "host.addons.install": install,
+    "host.addons.retryMigration": retryMigration,
+  };
 }
 
 /** 解析要操作的包：优先按域 id 查声明，其次用调用方直接给的包名（同样只允许官方源）。 */

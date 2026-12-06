@@ -10,6 +10,7 @@ import { normalizeUrl } from "./cloud-config.js";
 import { buildDeviceInfo } from "./device/info.js";
 import { hostname } from "node:os";
 import { CLEAR_CONFIRM } from "./data-clear.js";
+import { shortDomain, stampOf } from "./migration/guard.js";
 export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged, dbPath, dataDir }: any) {
   /** 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。 */
   async function cloudFetch(path: string, init?: RequestInit & { json?: unknown }, retry = true): Promise<any> {
@@ -343,6 +344,30 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                   return send(500, { ok: false, error: String((e && e.message) || e) });
                 }
               }
+              if (p === "/backup/domain-db" && m === "GET") {
+                // 「导出本域库」：迁移失败的域不能用 modules 导出（backup 会挡 enabled=false），
+                // 这里直接给整库快照文件，保证用户在任何失败形态下都能把数据拿出去。
+                const domainId = String(url.searchParams.get("domain") ?? "").trim();
+                if (!domainId) return send(400, { ok: false, error: "需要 domain" });
+                if (!domains.has(domainId)) return send(404, { ok: false, error: "没有这个业务域：" + domainId });
+                try {
+                  const raw = (state.db as any).serialize();
+                  const buffer = Buffer.from(raw);
+                  const filename = "workbench-" + shortDomain(domainId) + "-" + stampOf(clock.now()) + ".db";
+                  res.writeHead(200, {
+                    "content-type": "application/vnd.sqlite3",
+                    "content-disposition": "attachment; filename=\"" + filename + "\"",
+                    "content-length": buffer.length,
+                    "cache-control": "no-store",
+                  });
+                  res.end(buffer);
+                  return;
+                } catch (e) {
+                  log("业务域整库导出失败", domainId, e);
+                  return send(500, { ok: false, code: "export", error: String((e && (e as Error).message) || e) });
+                }
+              }
+
               if (p === "/backup/export" && m === "GET") {
                 const raw = url.searchParams.get("modules");
                 const ids = raw && raw !== "all" ? raw.split(",").map((x) => x.trim()).filter(Boolean) : null;

@@ -734,6 +734,23 @@ export interface DomainCategoryInfo {
   fallback: boolean;
 }
 
+/**
+ * 单域最近一次结构迁移的结果：宿主在 setup 外层用事务包住，失败回滚并把原因记在这里，
+ * 插件页据此显示「迁移失败：原因」并给「重试 / 导出本域库」两个入口。
+ */
+export interface DomainMigrationInfo {
+  domain: string;
+  /** 迁移阶段（宿主固定为 "setup"；异步 setup 失败记 "setup-async"） */
+  phase: string;
+  ok: boolean;
+  error: string | null;
+  /** 毫秒时间戳 */
+  at: number;
+  /** 破坏性步骤前留下的整库快照路径；没有破坏性步骤时为 null */
+  backup: string | null;
+  durationMs: number;
+}
+
 export interface DomainPublicInfo {
   id: string;
   title: string;
@@ -761,6 +778,8 @@ export interface DomainPublicInfo {
    * 为真时客户端隐藏插件自带的「配置」视图，改由宿主配置页按声明渲染。
    */
   hostConfig?: { declared: boolean; groups: number; items: number; localOnly: boolean };
+  /** 最近一次结构迁移结果；宿主还没跑过该域时为 null */
+  migration?: DomainMigrationInfo | null;
 }
 
 /** 宿主声明的界面插槽 id；插件只能往这些槽贡献组件。 */

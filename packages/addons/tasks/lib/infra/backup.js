@@ -5,7 +5,7 @@
  * 时间线归属重算与旧类型标签见 ./backup-hooks.js。
  */
 import { metaListPrefix, tx } from "../db/db.js";
-import { exportBackup, importBackup } from "../../../lib/backend/backup-core.js";
+import { assertBackupVersion, exportBackup, importBackup } from "../../../lib/backend/backup-core.js";
 import { TABLES, afterWrite, checkMigrationRecords, legacySkip, optionalTable, prepareImport, successOf } from "./backup-hooks.js";
 
 const SCHEMA_VERSION = 6;
@@ -14,9 +14,9 @@ const spec = {
   schemaVersion: SCHEMA_VERSION,
   mode: "atomic",
   transaction: tx,
-  invalidMessage: "任务备份版本不兼容：需要 1 到 6",
+  invalidMessage: "任务备份内容不是对象，请确认导出文件完整",
   validate(ctx) {
-    if (![1, 2, 3, 4, 5, 6].includes(Number(ctx.data.schemaVersion))) throw new Error("任务备份版本不兼容：需要 1 到 6");
+    assertBackupVersion(ctx.data.schemaVersion, { min: 1, max: SCHEMA_VERSION, label: "任务" });
   },
   structureMessage: (key) => "任务备份结构不完整：" + key,
   prepare: prepareImport,

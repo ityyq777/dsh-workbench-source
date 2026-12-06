@@ -25,6 +25,7 @@ export function createActions({
   builtinAutomations,
   queueRef, sessionRoles,
   pluginCtx,
+  retryDomain,
   onHostPreferencesChanged,
 }: any) {
   /** 宿主内置的元 action 归属域（不参与备份，也不是业务插件）。 */
@@ -540,7 +541,7 @@ function schemaSnapshot(domain?: string) {
   // 本机 meta 记忆层：唯一的外部读写入口（读给 ui+agent，写只给 ui）。
   for (const [name, def] of createHostMetaActions(db)) META_ACTIONS.set(name, def);
   // 宿主「插件」页：按插件自己声明的 npm 更新来源查版本、装版本（服务缺失时降级为命令）。
-  for (const [name, def] of Object.entries(createHostAddonActions({ domains, ctx: pluginCtx })) as Array<[string, DomainActionDef]>) META_ACTIONS.set(name, def);
+  for (const [name, def] of Object.entries(createHostAddonActions({ domains, ctx: pluginCtx, retry: retryDomain })) as Array<[string, DomainActionDef]>) META_ACTIONS.set(name, def);
   // 宿主「事件队列」页：读队列三张表 + 插件事件授权清单 + 重投/清理，重投后踢一次 drain。
   for (const [name, def] of createHostEventActions(db, queueRef || { value: null }, domains)) {
     META_ACTIONS.set(name, def);

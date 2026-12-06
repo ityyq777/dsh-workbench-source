@@ -68,7 +68,30 @@ export function ensureSchema(db) {
   for (const table of SCHEMA_TABLES) ensureTable(db, table);
 }
 
+let savepointSeq = 0;
+
+/**
+ * 事务：顶层用 BEGIN IMMEDIATE；宿主迁移守卫已经在事务里时退到 SAVEPOINT。
+ * 迁移期 setup 被宿主单事务包住，内层再 BEGIN 会直接报
+ * 「cannot start a transaction within a transaction」，而运行期 action 仍需要真事务。
+ */
 export function tx(db, fn) {
+  if (db.isTransaction) {
+    const name = "wb_danmaku_tx_" + ++savepointSeq;
+    db.exec("SAVEPOINT " + name);
+    try {
+      const value = fn();
+      db.exec("RELEASE " + name);
+      return value;
+    } catch (error) {
+      try {
+        db.exec("ROLLBACK TO " + name + "; RELEASE " + name);
+      } catch (rollbackError) {
+        /* 事务可能已结束 */
+      }
+      throw error;
+    }
+  }
   db.exec("BEGIN IMMEDIATE");
   try {
     const value = fn();

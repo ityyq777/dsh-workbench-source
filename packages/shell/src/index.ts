@@ -11,7 +11,7 @@
 import { homedir } from "node:os";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { createMetaHandle, openDb, setSyncStateText } from "@wb/core";
+import { createMetaHandle, metaSet, openDb, setSyncStateText } from "@wb/core";
 import { parseDomainRoles } from "@wb/sdk";
 import { createSessionRoles } from "./session/roles.js";
 import { ensureRolesSyncTable, rolesBackupDomain, rolesSyncDomain, seedRolesSync } from "./infra/roles/sync.js";
@@ -29,6 +29,7 @@ import {
 } from "./sync/sync.js";
 import { AuditLog } from "./infra/audit.js";
 import { createGuardedDb } from "./infra/db-guard/index.js";
+import { createMigrationGuard, type MigrationResult } from "./infra/migration/guard.js";
 import {
   type BackupDomain,
 } from "./infra/backup.js";
@@ -76,7 +77,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.32.0";
+export const SHELL_VERSION = "0.33.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -127,6 +128,20 @@ export function apply(ctx: any): void {
   const subscribers = new Set<Subscriber>();
   const domains = new Map<string, RegisteredDomain>();
   const clock = new SyncClock();
+  // 迁移守卫：每个业务域的 setup 单事务执行，失败整域回滚；最近一次结果写进宿主 meta 供界面读取。
+  // 只包单域、不跨域——一个域迁移失败不能把已经成功的域也回滚掉。
+  const migrationGuard = createMigrationGuard({
+    db: state.db,
+    dir: WB_HOME,
+    log: (...args: unknown[]) => bootLogs.push(args.map(String).join(" ")),
+    onRecord: (record: MigrationResult) => {
+      try {
+        metaSet(state.db, "wb-shell", "migration:" + record.domain, JSON.stringify(record));
+      } catch (e) {
+        bootLogs.push("迁移结果持久化失败 " + record.domain + " " + String(e));
+      }
+    },
+  });
 
   const eventListeners = new Map<string, Set<(data: unknown) => void>>();
   const emit = (event: string, data: unknown) => {
@@ -210,6 +225,8 @@ export function apply(ctx: any): void {
         export: typeof rec.def.exportData === "function",
         import: typeof rec.def.importData === "function",
       },
+      // 迁移失败/成功的最近一次结果：插件页与插件列表据此显示原因、给「重试」入口。
+      migration: migrationGuard.status(rec.def.id),
       // 配置已被宿主接管：客户端据此隐藏插件自带的配置视图（宿主配置页统一渲染）。
       hostConfig: configCenter.has(rec.def.id)
         ? {
@@ -300,6 +317,8 @@ export function apply(ctx: any): void {
     onHostPreferencesChanged: () => reconfigureSyncSchedule(),
     // 插件更新要读 DSH 的 pluginManager 服务，只能从插件上下文里取；这里只传取值回调。
     pluginCtx: () => ctx,
+    // 插件页「重试」：宿主侧负责重跑 setup，action 层只做转发与结果整形。
+    retryDomain: (id: string) => retryDomainSetup(id),
     queueRef,
   });
 
@@ -369,6 +388,52 @@ export function apply(ctx: any): void {
     log,
   });
 
+  /**
+   * 在一个事务里跑业务域 setup（结构迁移都发生在这一步）。
+   * - 同步失败：整域回滚、rec.error 记原因，异常不外抛——其它域照常启动。
+   * - 异步 setup：同步段在事务内提交；异步段失败只补记状态，明确「已提交的结构无法回滚」。
+   */
+  function runDomainSetup(rec: RegisteredDomain): void {
+    const api = rec.setupApi;
+    if (!api) return;
+    rec.error = null;
+    try {
+      const result = migrationGuard.run(rec.def.id, "setup", () => rec.def.setup?.(api));
+      if (result && typeof (result as Promise<unknown>).then === "function") {
+        // 异步 setup 也是「还没装完」：就绪窗口要等它落定，兜底窗口照旧计时。
+        hostReady.setupStarted();
+        void (result as Promise<void | (() => void)>)
+          .then((dispose) => {
+            if (typeof dispose === "function") rec.dispose = dispose;
+            hostReady.setupSettled();
+            emit("domains-changed", listDomains());
+          })
+          .catch((e) => {
+            rec.error = String((e && (e as Error).message) || e);
+            migrationGuard.recordFailure(rec.def.id, "setup-async", e);
+            log("业务域异步初始化失败", rec.def.id, e);
+            hostReady.setupSettled();
+            emit("domains-changed", listDomains());
+          });
+      } else if (typeof result === "function") {
+        rec.dispose = result;
+      }
+    } catch (e) {
+      rec.error = String((e && (e as Error).message) || e);
+      log("业务域初始化失败（本域迁移已回滚）", rec.def.id, e);
+    }
+  }
+
+  /** 插件页「重试」：用同一个 setupApi 重跑 setup，返回最新错误供界面立刻刷新。 */
+  function retryDomainSetup(id: string) {
+    const rec = domains.get(String(id));
+    if (!rec) throw new Error("业务域未注册：" + id);
+    if (!rec.setupApi) throw new Error("该业务域没有可重试的初始化上下文：" + id);
+    runDomainSetup(rec);
+    emit("domains-changed", listDomains());
+    return { id: rec.def.id, ok: rec.error === null, error: rec.error, migration: migrationGuard.status(rec.def.id) };
+  }
+
   function registerAction(rec: RegisteredDomain, action: string, def: DomainActionDef): void {
     if (!ACTION_RE.test(action)) {
       throw new Error("非法 action 名（应形如 tasks.list）：" + action);
@@ -400,7 +465,7 @@ export function apply(ctx: any): void {
       log("业务域声明了未知栏目 id，已归入兜底栏目", def.id, category.declared, "→", FALLBACK_CATEGORY_ID);
     }
     def = { ...def, roles: parseDomainRoles(def.id, def.roles) };
-    const rec: RegisteredDomain = { def, category: category.id, actions: new Map(), hooks: new Map(), error: null, dispose: null };
+    const rec: RegisteredDomain = { def, category: category.id, actions: new Map(), hooks: new Map(), error: null, dispose: null, migration: null };
     domains.set(def.id, rec);
     // 有域注册就把就绪窗口往后推：连续注册的插件算一批，晚到的也能等上。
     hostReady.touch();
@@ -444,9 +509,9 @@ export function apply(ctx: any): void {
 
     const setupApi: DomainSetupApi = {
       addon: { id: def.id, version: def.version, dir: "" },
-      // 插件拿到的不是裸句柄：跨域读写在这里按 tables / sharedTables 白名单过一遍，
-      // 未声明先告警留痕，WB_DB_GUARD=enforce 时直接抛 CROSS_DOMAIN_TABLE。
-      db: createGuardedDb(state.db, def, { audit, actor: "plugin" }),
+      // 插件拿到的不是裸句柄：内层按 tables / sharedTables 白名单过滤跨域读写（db-guard），
+      // 外层是迁移守卫——破坏性 SQL 首次出现前留快照，事务内的 VACUUM INTO 改写为 serialize。
+      db: migrationGuard.wrap(def.id, createGuardedDb(state.db, def, { audit, actor: "plugin" })),
       shellVersion: SHELL_VERSION,
       hasDomain: (id: string) => domains.has(id),
       hasAddon: (id: string) => domains.has(id),
@@ -492,30 +557,9 @@ export function apply(ctx: any): void {
       log: (...args: unknown[]) => log("[" + def.id + "]", ...args),
     };
 
-    try {
-      const result = def.setup?.(setupApi);
-      if (result && typeof (result as Promise<unknown>).then === "function") {
-        // 异步 setup 也是「还没装完」：就绪窗口要等它落定，兜底窗口照旧计时。
-        hostReady.setupStarted();
-        void (result as Promise<void | (() => void)>)
-          .then((dispose) => {
-            if (typeof dispose === "function") rec.dispose = dispose;
-            hostReady.setupSettled();
-            emit("domains-changed", listDomains());
-          })
-          .catch((e) => {
-            rec.error = String((e && (e as Error).message) || e);
-            log("业务域异步初始化失败", def.id, e);
-            hostReady.setupSettled();
-            emit("domains-changed", listDomains());
-          });
-      } else if (typeof result === "function") {
-        rec.dispose = result;
-      }
-    } catch (e) {
-      rec.error = String((e && (e as Error).message) || e);
-      log("业务域初始化失败", def.id, e);
-    }
+    // 「重试」要能重跑同一个 setup，但不重复注册 action / 配置，所以把上下文留在 rec 上。
+    rec.setupApi = setupApi;
+    runDomainSetup(rec);
 
     emit("domains-changed", listDomains());
     return () => {

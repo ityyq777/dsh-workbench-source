@@ -126,6 +126,8 @@ const tasksView = src('client/views/tasks-view.cjs');
 assert.match(tasksView, /onOpen: openTimelinePreview/, '记录页成员点击走预览');
 assert.match(tasksView, /refreshKey: timelineReload/, '记录页把刷新令牌接到弹窗');
 assert.doesNotMatch(tasksView, /setTimelineTask\(null\); setEditTask/, '记录页不再点成员直接进编辑面板');
+// 这是代码形态约束（两个弹窗在同一个 children 数组里的先后），不渲染整页也能判定：
+// 真渲染需要宿主 api 全链路，成本远高于收益；顺序写反会让 Esc 只关最上层这个交互失效。
 assert.ok(
   tasksView.indexOf('h(TimelineModal, {') < tasksView.indexOf('h(TaskPreview, {'),
   '预览渲染在时间线弹窗之后，才叠在它上面（Esc 只关最上层）',

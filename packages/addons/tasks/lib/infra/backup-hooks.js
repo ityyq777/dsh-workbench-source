@@ -232,10 +232,10 @@ export function successOf(ctx) {
     if (!stored.owner || !stored.claim_token) claimBroken.push(String(stored.id));
   }
   return {
-    ok: true,
+    ok: ctx.failed === 0,
     imported: ctx.imported,
     skipped: ctx.skipped,
-    failed: 0,
+    failed: ctx.failed,
     tables: ctx.counts,
     claimWarnings: claimBroken.length
       ? [{

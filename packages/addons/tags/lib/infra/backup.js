@@ -4,7 +4,7 @@
  * 通用骨架在 packages/addons/lib/backend/backup-core.js；
  * 这里只保留标签域的版本、回执形状与导出白名单。
  */
-import { exportBackup, importBackup } from "../../../lib/backend/backup-core.js";
+import { assertBackupVersion, exportBackup, importBackup } from "../../../lib/backend/backup-core.js";
 import { MAPPING_TABLE, TABLES, TAG_TABLE, prepare } from "./backup-hooks.js";
 
 export const SCHEMA_VERSION = 2;
@@ -14,8 +14,7 @@ const spec = {
   mode: "rows",
   parse: (raw) => JSON.parse(String(raw || "{}")),
   validate(ctx) {
-    const version = Number(ctx.data.schemaVersion);
-    if (version !== 1 && version !== 2) throw new Error("标签备份版本不兼容：支持 1–2");
+    assertBackupVersion(ctx.data.schemaVersion, { min: 1, max: SCHEMA_VERSION, label: "标签" });
     if (!Array.isArray(ctx.data.tags) || !Array.isArray(ctx.data.mappings)) throw new Error("标签备份结构不完整");
   },
   structureMessage: () => "标签备份结构不完整",

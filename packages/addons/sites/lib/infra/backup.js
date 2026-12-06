@@ -4,7 +4,7 @@
  * 去重、策略与错误聚合在 packages/addons/lib/backend/backup-core.js；
  * 四张表的列映射与标签来源门禁见 ./backup-hooks.js。
  */
-import { exportBackup, importBackup } from "../../../lib/backend/backup-core.js";
+import { assertBackupVersion, exportBackup, importBackup } from "../../../lib/backend/backup-core.js";
 import { NODE_MAPPING_TABLE, NODE_TABLE, SITE_TABLE, TABLES, TAG_MAPPING_TABLE, guard } from "./backup-hooks.js";
 
 export const SCHEMA_VERSION = 2;
@@ -14,8 +14,7 @@ const spec = {
   mode: "rows",
   parse: (raw) => JSON.parse(String(raw || "{}")),
   validate(ctx) {
-    const version = Number(ctx.data.schemaVersion);
-    if (version !== 1 && version !== 2) throw new Error("站点备份版本不兼容：支持 1–2");
+    assertBackupVersion(ctx.data.schemaVersion, { min: 1, max: SCHEMA_VERSION, label: "站点" });
     const data = ctx.data;
     if (!Array.isArray(data.sites) || !Array.isArray(data.nodes) || !Array.isArray(data.nodeMappings) || !Array.isArray(data.tagMappings))
       throw new Error("站点备份结构不完整");
