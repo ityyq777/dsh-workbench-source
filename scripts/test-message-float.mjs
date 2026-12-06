@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { createReact } from "./shared/react-shim.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -304,11 +305,77 @@ async function main() {
     assert.equal(body5.children[0].children[0].getAttribute("data-lift"), null, "没有输入框时保持贴底");
   }
 
-  // 8. 客户端入口接线：浮层在 notifier.start() 之后启动且被 try/catch 保护
-  const client = readFileSync(new URL("../packages/addons/message/client/client.src.cjs", import.meta.url), "utf8");
-  assert.ok(client.includes('require("./float/mount.cjs")'), "客户端入口应引入浮层模块");
-  assert.ok(client.indexOf("notifier.start()") < client.indexOf("floatMount.createMount"), "浮层在提示音之后启动");
-  assert.ok(/try \{\s*floatMount\.createMount[\s\S]*?catch/.test(client), "浮层启动失败不能拖垮插件注册");
+  // 8. 客户端入口接线：真跑一遍入口模块，按启动顺序记录调用，并验证浮层失败可降级。
+  {
+    const entry = new URL("../packages/addons/message/client/client.src.cjs", import.meta.url);
+    const source = readFileSync(entry, "utf8");
+    const React = createReact().React;
+
+    function bootClient(options) {
+      const events = [];
+      const warnings = [];
+      const host = {
+        addons: [],
+        registerAddon: () => {},
+        Slot: () => null,
+        on: () => () => {},
+        emit: () => {},
+      };
+      const sandbox = {
+        window: { __WB_HOST__: host },
+        document: {},
+        console: {
+          error: () => {},
+          warn: (...args) => warnings.push(args.join(" ")),
+          log: () => {},
+        },
+        __ADDON_VERSION__: "0.0.0-test",
+        __events: events,
+        __options: options || {},
+      };
+      const loader = (() => {
+        const names = ["./notify/notifier.cjs", "./float/mount.cjs", "./ui/icons.cjs", "./ui/copy.cjs", "./ui/styles.cjs", "./views/inbox.cjs", "./views/stats.cjs"];
+        const cache = new Map();
+        return function load(name) {
+          if (cache.has(name)) return cache.get(name);
+          let mod;
+          if (name === "react") mod = React;
+          else if (name === "./notify/notifier.cjs") {
+            mod = { start: () => sandbox.__events.push("notifier") };
+          } else if (name === "./float/mount.cjs") {
+            mod = {
+              createMount: () => {
+                if (sandbox.__options.floatThrows) throw new Error("浮层挂了");
+                sandbox.__events.push("mount");
+                return { mount: () => {} };
+              },
+            };
+          } else if (name === "./views/inbox.cjs" || name === "./views/stats.cjs") {
+            mod = () => () => null;
+          } else if (name === "./ui/styles.cjs") mod = "";
+          else if (name === "../../lib/inject-styles.cjs") mod = () => {};
+          else if (name === "./ui/copy.cjs") mod = { t: (k) => k };
+          else if (name === "./ui/icons.cjs") {
+            mod = { ICONS: { "message-square": () => null }, Icon: () => null, tabIcon: () => () => null };
+          } else throw new Error("未预期的模块：" + name);
+          cache.set(name, mod);
+          return mod;
+        };
+      })();
+
+      sandbox.require = loader;
+      sandbox.module = { exports: {} };
+      const fn = new Function("window", "document", "console", "__ADDON_VERSION__", "require", "module", source);
+      fn(sandbox.window, sandbox.document, sandbox.console, sandbox.__ADDON_VERSION__, loader, sandbox.module);
+      return { events, warnings };
+    }
+
+    const okRun = bootClient();
+    assert.deepEqual(okRun.events, ["notifier", "mount"], "浮层必须在提示音监听启动之后挂载");
+    const badRun = bootClient({ floatThrows: true });
+    assert.deepEqual(badRun.events, ["notifier"], "浮层抛错时提示音仍要启动");
+    assert.ok(badRun.warnings.some((line) => line.includes("悬浮入口启动失败")), "浮层启动失败只告警，不能拖垮注册");
+  }
 
   // 9. 几何：归一化坐标解析、边缘判定、半隐点位
   {
