@@ -482,11 +482,10 @@ const { capabilityListMeta, renderCapabilityList, capabilityGetMeta, renderCapab
     for (const rec of domains.values()) {
       const def = rec.actions.get(action);
       if (!def) continue;
-      const raw = await def.execute(args, {
+      const result = await def.execute(args, {
         origin,
         emit: (event: string, data?: unknown) => emit("domain-event", { domainId: rec.def.id, event, data: data ?? null }),
       });
-      const result = decorateSchemaResult(action, raw, origin);
       return {
         result,
         text: def.render ? def.render(result) : JSON.stringify(result),
@@ -498,37 +497,6 @@ const { capabilityListMeta, renderCapabilityList, capabilityGetMeta, renderCapab
     throw new Error("没有业务插件注册 action：" + action);
   }
 
-  /**
-   * 插件自己的 `<域>.actionSchema` 结果由宿主补齐来源权限：
-   * ui 看全量并带 origins（Action 页据此渲染多选），agent 只看到自己仍能调用的。
-   */
-  function decorateSchemaResult(action: string, result: any, origin: ActionOrigin) {
-    if (!/\.actionSchema$/.test(action)) return result;
-    if (!result || typeof result !== "object" || !Array.isArray(result.actions)) return result;
-    const found = findActionDef(action);
-    const rec = found && found.domainId !== META_DOMAIN ? domains.get(found.domainId) : null;
-    const actions = result.actions.map((entry: any) => {
-      const name = entry && typeof entry.name === "string" ? entry.name : "";
-      const def = name && rec ? (rec.actions.get(name) ?? META_ACTIONS.get(name)) : name ? META_ACTIONS.get(name) : null;
-      if (!name || !def) return entry;
-      return { ...entry, ...actionOrigins(name, def) };
-    });
-    // 插件自己列的 schema 常常漏掉 actionSchema 自身等条目：宿主补全，UI 才能逐个配置开关。
-    if (origin !== "agent" && rec) {
-      const domainId = found ? found.domainId : rec.def.id;
-      const listed = new Set(actions.map((entry: any) => entry?.name));
-      for (const [name, def] of rec.actions) {
-        if (!listed.has(name)) actions.push(actionEntry(name, domainId, def));
-      }
-    }
-    return {
-      ...result,
-      actions:
-        origin === "agent"
-          ? actions.filter((entry: any) => policy.allows(entry.name) && Array.isArray(entry.origins) && entry.origins.includes("agent"))
-          : actions,
-    };
-  }
 /**
  * 只读 schema 快照：给 /workbench/api/schema 的 Action 页调试用。
  * 与 actions.list(detail=true) 同源（同一份 actionEntry + 注册表），额外带上每个 action 的示例；

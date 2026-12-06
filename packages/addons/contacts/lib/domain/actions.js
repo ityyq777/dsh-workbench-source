@@ -2,11 +2,8 @@
 function deny(origin) { if (origin !== "ui" && origin !== "agent") { const e = new Error("该操作只允许在界面中执行"); e.status = 403; throw e; } }
 
 export function registerContactActions(api, engine) {
-  const defs = [];
-  const action = (name, def) => {
-    defs.push({ name, domain: "wb-addon-contacts", description: def.description || "", input: def.input || { type: "object", properties: {} }, examples: def.examples || [] });
-    api.action(name, def);
-  };
+  // 2026-12 起不再收集自证清单：宿主「Action 权限」页直接读注册表（actions.list）。
+  const action = (name, def) => api.action(name, def);
   action("contacts.status", { description: "联系人统计", input: { type: "object", properties: {} }, execute: () => engine.stats() });
   action("contacts.list", {
     description: "联系人列表，可按关键词或分组过滤",
@@ -39,5 +36,4 @@ export function registerContactActions(api, engine) {
   action("contacts.importVcf", { origins: ["ui", "agent"],
     originsDefault: ["ui"], description: "导入 vCard 文本；仅 UI", input: { type: "object", properties: { text: { type: "string" } }, required: ["text"] }, execute: (args, ctx) => { deny(ctx.origin); return engine.importVcf(args.text); } });
   action("contacts.exportVcf", { description: "导出 vCard 文本，可指定 id 列表", input: { type: "object", properties: { ids: { type: "array" } } }, execute: (args) => engine.exportVcf(args.ids) });
-  action("contacts.actionSchema", { description: "本域 action 清单与输入 schema", input: { type: "object", properties: {} }, execute: () => ({ shellVersion: api.shellVersion || "", domains: [{ id: "wb-addon-contacts", version: (api.addon && api.addon.version) || "0.1.0" }], actions: defs }) });
 }

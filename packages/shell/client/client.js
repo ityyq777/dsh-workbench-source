@@ -4968,8 +4968,7 @@ var require_action_schema_view = __commonJS({
     module2.exports = function createActionSchemaView(options) {
       var raw = String(options.domain || "");
       var MULTI = options.multiDomain === true;
-      var SOURCE = MULTI || options.source === "actions.list" ? "actions.list" : "actionSchema";
-      var DOMAIN = MULTI ? raw || "wb-shell" : SOURCE === "actions.list" ? raw : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
+      var DOMAIN = MULTI ? raw || "wb-shell" : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
       var LIST_DOMAIN = MULTI ? "" : options.listDomain ? String(options.listDomain) : DOMAIN;
       var prefix = options.prefix;
       var P = prefix + "-as";
@@ -5031,8 +5030,8 @@ var require_action_schema_view = __commonJS({
           setLoading(true);
           setErr("");
           var pending;
-          var actionName = SOURCE === "actions.list" ? "actions.list" : DOMAIN.replace(/^wb-addon-/, "") + ".actionSchema";
-          var callArgs = SOURCE === "actions.list" ? LIST_DOMAIN ? { detail: true, domain: LIST_DOMAIN } : { detail: true } : void 0;
+          var actionName = "actions.list";
+          var callArgs = LIST_DOMAIN ? { detail: true, domain: LIST_DOMAIN } : { detail: true };
           if (api && typeof api.call === "function") {
             pending = Promise.resolve(api.call(actionName, callArgs)).then(function(r) {
               if (r && r.ok === false) return r;
@@ -5358,7 +5357,7 @@ var require_action_schema_view = __commonJS({
           h2("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
           h2("span", { className: P + "-none" }, t.hint)
         );
-        var hintline = h2("p", { className: P + "-hintline" }, SOURCE === "actions.list" ? t.hostHint : t.switchHint);
+        var hintline = h2("p", { className: P + "-hintline" }, MULTI ? t.hostHint : t.switchHint);
         var toolbar = h2(
           "div",
           { className: P + "-toolbar" },

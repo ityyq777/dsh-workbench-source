@@ -177,21 +177,26 @@ pnpm test:native && pnpm test:tags && pnpm test:sites && pnpm test:action-valida
 业务页面归各业务插件自己，取数也只能用**本插件注册的 action**：
 
 1. 需要运行时信息（清单、统计、配置快照等）时，在插件 `setup(api)` 里注册自己的只读
-   action，例如 `tasks.actionSchema`、`tags.actionSchema`、`sites.actionSchema`、
-   `storage.actionSchema`；页面用 `api.call("<域>.xxx")` 调用本域 action，
-   不要 `api.schema()` 或直连宿主路由。
+   action，例如 `tasks.stats`、`tags.list`、`sites.tree`；页面用 `api.call("<域>.xxx")`
+   调用本域 action，不要 `api.schema()` 或直连宿主路由。
 2. 统一接口只服务宿主场景，不要求每个插件都提供某个页面；插件没加载时，页面按错误态
    降级，不伪造空数据、也不回退去问宿主。
 3. 新增这类 action 同样是 agent 可见的 schema 变更：同步五处版本号、`docs/插件功能清单.md`
    与对应测试（参照 `test:action-schema`）。
 4. 判据很简单：**这个页面删掉宿主对应路由后还能不能用**。不能，就是踩了这条线。
-5. 唯一例外是**数据浏览**：2026-11 起各业务插件不再自带「数据」页，也不再注册
+5. 两个例外。其一是**数据浏览**：2026-11 起各业务插件不再自带「数据」页，也不再注册
    `<域>.dataTables` / `<域>.dataQuery`，只读浏览统一走宿主「数据」页（`wb.dataTables` /
    `wb.dataQuery`）。这条不违反上面的原则——表由插件在 `registerDomain({ tables })` 里声明，
    **表声明就是契约**，宿主只按声明做白名单式只读浏览，不碰任何业务写入路径。
    回归：`pnpm test:data`（断言 12 个插件不再有数据页 action/视图）。
+   其二是**宿主自有的 Action 权限页**：它不属于任何业务插件，数据直接读宿主注册表
+   （`actions.list(detail=true)`）。2026-12 起各插件不再注册 `<域>.actionSchema` 自证清单，
+   宿主的 `decorateSchemaResult()` 装饰也已删除；插件只需照常 `api.action(name, def)` 声明
+   `input` 与 `origins`，清单义务交给注册表。回归：`pnpm test:addon-action-schema-actions`、
+   `pnpm test:agent-access`。
 
 历史教训：`Action 清单` 页最初读宿主 `GET /workbench/api/schema`，升级后宿主缺路由时
-整页报 `no schema api`；后改为各插件注册 `<域>.actionSchema` 自证清单，宿主接口保留但
-不再是这些页面的数据源。设计见 `docs/specs/41-插件自证Action清单.md`。
+整页报 `no schema api`；后来改为各插件注册 `<域>.actionSchema` 自证清单（多 10 份要同步的
+副本，装饰逻辑还会替插件补全漏列项）。2026-12 再收敛回「页面读注册表」：Action 页是宿主
+自己的页面，注册表就是唯一数据源，既不再依赖宿主 schema 路由，也不需要插件自证。
 

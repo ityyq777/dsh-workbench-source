@@ -91,7 +91,6 @@ const RESPONSES = {
   "salary.stats": salaryStats,
   "salary.recordList": { items: records, total: records.length, year: 2026, from: "", to: "" },
   "salary.recordGet": records[0],
-  "salary.actionSchema": { actions: [] },
 };
 
 class Hooks {

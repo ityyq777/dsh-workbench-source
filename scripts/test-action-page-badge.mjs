@@ -1,6 +1,7 @@
 // 「Action」共享视图的信息层级回归：每个 action 卡片只保留「参数数 / 必填」两个 badge，
 // 域名只在页头出现一次（历史问题：card() 里逐条重复渲染 domain badge，39 条就重复 39 次）。
-// 这里用三个真实域的 actionSchema 输出（任务 / 站点 / 保险箱）跑同一份共享视图。
+// 清单统一来自宿主 actions.list（2026-12 起插件不再注册 <域>.actionSchema 副本），
+// 这里用三个真实域注册出来的 action 表拼出同样形状的清单，再跑同一份共享视图。
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createReact } from "./data-ui-harness.mjs";
@@ -49,13 +50,30 @@ const text = (n) => {
 const hasClass = (n, cls) => String((n.props && n.props.className) || "").split(/\s+/).includes(cls);
 const findAll = (tree, fn) => walk(tree).filter(fn);
 
+// 把插件注册表投影成 actions.list(detail=true) 的结果形状（视图只依赖这个形状）。
+function snapshotOf(actions, domain, version) {
+  return {
+    shellVersion: "0.7.0",
+    domains: [{ id: domain, version }],
+    actions: Array.from(actions, ([name, def]) => ({
+      name,
+      domain,
+      description: typeof def.description === "string" ? def.description : "",
+      input: def.input && typeof def.input === "object" ? def.input : { type: "object", properties: {} },
+      examples: Array.isArray(def.examples) ? def.examples : [],
+      origins: Array.isArray(def.origins) ? def.origins : ["ui", "plugin", "agent"],
+    })),
+  };
+}
+
 async function renderSchema(schema) {
   const rt = createReact();
   const view = loadView(rt.React)({ domain: schema.domains[0].id, prefix: "wbt" });
   const api = {
-    call: (name) => {
-      const short = schema.domains[0].id.replace(/^wb-addon-/, "");
-      assert.equal(name, short + ".actionSchema", "只读本域 actionSchema");
+    call: (name, args) => {
+      assert.equal(name, "actions.list", "只读宿主注册表");
+      assert.equal(args.detail, true);
+      assert.equal(args.domain, schema.domains[0].id, "只回本域");
       return Promise.resolve({ ok: true, result: schema });
     },
   };
@@ -90,7 +108,7 @@ function assertCards(tree, domain) {
     action: (n, def) => actions.set(n, def),
     addon: { version: "0.3.4" }, shellVersion: "0.7.0",
   });
-  const schema = actions.get("vault.actionSchema").execute({}, { origin: "agent" });
+  const schema = snapshotOf(actions, "wb-addon-vault", "0.3.4");
   assert.equal(schema.domains[0].version, "0.3.4");
   // 只要求「足够多」：具体条数随功能增长，写死数字会在每次加 action 时误报。
   assert.ok(schema.actions.length > 20, "保险箱应返回完整 action 清单");
@@ -109,7 +127,7 @@ for (const [mod, version] of [["tasks", "5.2.17"], ["sites", "1.12.1"]]) {
     addon: { version }, shellVersion: "0.7.0",
   });
   const domainId = "wb-addon-" + mod;
-  const schema = actions.get(mod + ".actionSchema").execute({}, { origin: "agent" });
+  const schema = snapshotOf(actions, domainId, version);
   assert.equal(schema.domains[0].id, domainId);
   assertCards(await renderSchema(schema), domainId);
 }

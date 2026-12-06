@@ -232,20 +232,10 @@ export function createDomain(host) {
       bindClock(() => api.now());
       vault = createVault({ db: api.db, log: api.log });
       groups = createGroups({ db: api.db });
-      const register = api.action.bind(api);
-      api.action = (actionName, def) => {
-        schemas.push({ name: actionName, domain: "wb-addon-vault", description: def.description, input: def.input, examples: def.examples });
-        register(actionName, def);
-      };
+      // 2026-12 起不再自证 Action 清单：宿主「Action 权限」页直接读注册表（actions.list）。
       registerVaultActions(api, vault, groups);
-      api.action = register;
       const origTool = api.tool.bind(api);
       api.tool = (toolName, def) => origTool(toolName, def);
-      api.action("vault.actionSchema", {
-        description: "只读：本域 action 清单与输入 schema（插件自证，不读宿主统一接口）。",
-        input: { type: "object", properties: {}, additionalProperties: false },
-        execute: () => ({ shellVersion: api.shellVersion || "", domains: [{ id: "wb-addon-vault", version: (api.addon && api.addon.version) || "0.3.6" }], actions: schemas }),
-      });
       void host;
     },
     exportData() {

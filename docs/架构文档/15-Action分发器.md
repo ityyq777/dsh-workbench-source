@@ -123,22 +123,25 @@ action 分支只有一条正则（[`network.ts:419-435`](../../packages/shell/sr
 
 ## 4. schema：声明不是校验
 
-**宿主从不校验参数**。全仓 grep `ajv`、`validateArgs`、`validateInput`、`JSONSchema` 均无命中；
-`def.input` 只被当数据搬运：`actionParams` 从 `input.properties` 与 `input.required` 摘出
-`props/required`（[`actions.ts:250-258`](../../packages/shell/src/actions/actions.ts#L250-L258)），
-供 `actions.list/help` 与 agent 工具描述使用。真正的校验在插件 `execute` 里。
+**宿主在分发口做 schema 校验（0.31.0 起）**。`validate-args.ts` 手写实现 JSON Schema 子集
+（type/anyOf/oneOf/enum/const/items/properties/required/additionalProperties/minimum/maximum/
+minLength/pattern），`validate-hook.ts` 在来源校验之后、`execute` 之前调用：默认 **warn-only**
+（`console.warn` + 审计记一条 `【入参告警，未拦截】`，调用照常执行），设
+`WB_ACTION_VALIDATE=enforce` 才抛 `code=INVALID_ARGS`。`actionParams` 仍负责从
+`input.properties` / `input.required` 摘出 `props/required`（
+[`actions.ts:250-258`](../../packages/shell/src/actions/actions.ts#L250-L258)）供 `actions.list/help`
+与 agent 工具描述使用。schema 校验不替代业务校验，`execute` 里的语义判断照旧。
 
-Action 页的 schema 也不经过宿主接口，而是插件注册 `<前缀>.actionSchema` 自己返回
-（示例 [`packages/addons/tasks/lib/index.js:61-79`](../../packages/addons/tasks/lib/index.js#L61-L79)）；
-宿主只在它被调用时补来源字段（`decorateSchemaResult`，
-[`actions.ts:497-523`](../../packages/shell/src/actions/actions.ts#L497-L523)）：给每条补
-`actionOrigins`，ui 视图补全插件漏列的条目，agent 视图只留仍可调的。
+Action 页的 schema 直接读宿主注册表：共享视图调用 `actions.list(detail=true)`，一次拿到
+全部域与来源字段（`origins` / `originsDeclared` / `originsDefault` / `originsSource`）。
+2026-12 起插件不再注册 `<前缀>.actionSchema`，宿主的 `decorateSchemaResult()` 也已删除
+（原先它给每域清单补来源字段、替插件补全漏列项）。
 
 | 问题 | 答案 | 证据 |
 | --- | --- | --- |
-| 参数类型错返回什么？ | 插件自己抛的业务异常，经 HTTP 变 500；**不存在 schema 校验失败这一分支** | [`network.ts:611`](../../packages/shell/src/infra/network.ts#L611) |
+| 参数类型错返回什么？ | 默认照常进 `execute`（另记审计告警）；`WB_ACTION_VALIDATE=enforce` 时返回 `INVALID_ARGS` + 首个失败路径 | [`network.ts:611`](../../packages/shell/src/infra/network.ts#L611) |
 | `input` 写错会怎样？ | 不影响执行，只影响 help 与 Action 页显示 | [`actions.ts:250-258`](../../packages/shell/src/actions/actions.ts#L250-L258) |
-| schema 从哪读？ | `actions.list/help`、工具描述、插件 `.actionSchema`、`GET /workbench/api/schema` | [`actions.ts:287-380`](../../packages/shell/src/actions/actions.ts#L287-L380)、[`network.ts:333-341`](../../packages/shell/src/infra/network.ts#L333-L341) |
+| schema 从哪读？ | `actions.list/help`、工具描述、`GET /workbench/api/schema` | [`actions.ts:287-380`](../../packages/shell/src/actions/actions.ts#L287-L380)、[`network.ts:333-341`](../../packages/shell/src/infra/network.ts#L333-L341) |
 
 `GET /workbench/api/schema` 走 `schemaSnapshot`（[`actions.ts:529-542`](../../packages/shell/src/actions/actions.ts#L529-L542)），
 与 `actions.list(detail=true, origin="ui")` 同源并补 `examples`；**只读快照**，不执行、不写库、不审计。
@@ -186,8 +189,7 @@ hook 是 `/workbench/hooks/*` 的 HTTP 入口（[`network.ts:161-225`](../../pac
 
 agent 的可见面是两条与运算：`policy.allows(name)` 且 `effective()` 含 `agent`
 （`agentVisible`，[`actions.ts:70-72`](../../packages/shell/src/actions/actions.ts#L70-L72)），
-`actions.list`（[`:294-295`](../../packages/shell/src/actions/actions.ts#L294-L295)）与
-`.actionSchema` 的 agent 视图都据此过滤（[`:519-521`](../../packages/shell/src/actions/actions.ts#L519-L521)）。
+`actions.list` 的 agent 视图据此过滤（[`:294-295`](../../packages/shell/src/actions/actions.ts#L294-L295)）。
 
 一处描述与实现的偏差：`Workbench` 工具描述写着「直接调用返回 `ACTION_AGENT_DISABLED`」
 （[`tool.ts:15`](../../packages/shell/src/session/tool.ts#L15)），但该 code 只出现在

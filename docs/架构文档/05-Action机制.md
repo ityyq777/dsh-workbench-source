@@ -86,15 +86,17 @@ flowchart LR
 | --- | --- | --- |
 | `actions.list` | [`actions.ts:263`](../../packages/shell/src/actions/actions.ts#L263) | agent 自举、宿主「Action 权限」页（一次取全部域） |
 | `actions.help` | [`actions.ts:330`](../../packages/shell/src/actions/actions.ts#L330) | agent 查真实字段与示例 |
-| 业务插件 `<域>.actionSchema` | 各插件自己注册，例如 [`message/lib/index.js:45`](../../packages/addons/message/lib/index.js#L45) | 宿主「Action 权限」页按域取数（插件自证数据源），agent 也可查 |
 | `GET /workbench/api/schema` | [`network.ts:323`](../../packages/shell/src/infra/network.ts#L323) → [`actions.ts:584`](../../packages/shell/src/actions/actions.ts#L584) | 调试用只读快照，不执行、不写库、不记审计 |
 
-三者共享同一个 `actionEntry()`（[`actions.ts:248`](../../packages/shell/src/actions/actions.ts#L248)），
-所以「一个 action 长什么样」不会因为入口不同而漂移。`actionSchema` 的结果还会经过
-`decorateSchemaResult()`（[`actions.ts:470`](../../packages/shell/src/actions/actions.ts#L470)）
-补上来源权限字段，并补全插件漏列的 action——Action 权限页那一排开关就来自这里。
+三条入口共享同一个 `actionEntry()`（[`actions.ts:248`](../../packages/shell/src/actions/actions.ts#L248)），
+所以「一个 action 长什么样」不会因为入口不同而漂移。来源权限字段（`origins` /
+`originsDeclared` / `originsDefault` / `originsSource`）由 `actionEntry()` 一并给出，Action
+权限页那一排开关就来自这里。
 
-四条入口都只读同一份注册表，差别只在「谁在用」与「是否过装饰」：
+> 2026-12 起插件不再注册 `<域>.actionSchema` 自证清单，宿主的 `decorateSchemaResult()`
+> 装饰也一并删除：Action 权限页直接读 `actions.list(detail=true)`，少一层要同步的副本。
+
+三条入口都只读同一份注册表，差别只在「谁在用」：
 
 ```mermaid
 flowchart LR
@@ -102,11 +104,9 @@ flowchart LR
     META["元 action 表 + 内置 action 表"] --> ENT
     ENT --> LIST["actions.list（actions.ts:263）"]
     ENT --> HELP["actions.help（actions.ts:330）"]
-    ENT --> PS["各域 actionSchema → decorateSchemaResult（actions.ts:470）"]
     ENT --> HTTP["GET /workbench/api/schema（network.ts:323）"]
     LIST --> USER["agent 自举 / Action 权限页"]
     HELP --> USER
-    PS --> USER
     HTTP --> DEBUG["调试只读快照：不执行、不写库、不记审计"]
 ```
 

@@ -9,7 +9,7 @@ const deny = (origin) => { if (origin && origin !== "ui" && origin !== "agent") 
 // 保险箱锁定门禁：本地缓存里的发件人、主题、正文同样是隐私数据，锁定期间读写一律拒绝。
 // 只有不含邮件内容的动作（服务商预设表、本域 action 清单）放行。
 const VAULT_LOCKED = "VAULT_LOCKED";
-const PUBLIC_ACTIONS = new Set(["mail.providerList", "mail.actionSchema"]);
+const PUBLIC_ACTIONS = new Set(["mail.providerList"]);
 const lockedError = () => {
   const e = new Error("保险箱已锁定，邮件内容不可查看；请先在「保险箱」页解锁后重试");
   e.code = VAULT_LOCKED;
@@ -19,7 +19,6 @@ const lockedError = () => {
 const providerTable = () => ({ schema: PROVIDER_SCHEMA, providers: PROVIDERS });
 
 export function registerMailActions(api, mail) {
-  const defs = [];
   // 保险箱未安装、状态读不到或明确 locked，都按锁定处理（fail-closed）。
   async function requireVaultUnlocked() {
     let st;
@@ -64,7 +63,6 @@ export function registerMailActions(api, mail) {
   const action = (name, def) => {
     const run = def.execute;
     const execute = PUBLIC_ACTIONS.has(name) ? run : (args, ctx) => requireVaultUnlocked().then(() => run(args, ctx));
-    defs.push({ name, description: def.description, input: def.input });
     api.action(name, { ...def, execute });
   };
   // 原有动作保留宿主的本机访问开关；草稿与附件使用不可解锁的策略。
@@ -134,5 +132,4 @@ export function registerMailActions(api, mail) {
     originsDefault: ["ui"], description: "将邮件移入废纸篓，不执行永久删除（默认仅 UI）；单封传 id，批量传 ids，一次连接批量移动并返回 done/failed", input: { ...obj({ id: S("邮件 id"), ids: A("批量邮件 id") }), anyOf: [{ required: ["id"] }, { required: ["ids"] }] }, execute: (args, ctx) => { deny(ctx.origin); return Array.isArray(args.ids) ? mail.remove({ ids: args.ids }) : mail.remove({ id: args.id }); } });
   action("mail.sync", { origins: ["ui", "agent"],
     originsDefault: ["ui"], description: "从 IMAP 抓一页邮件头和状态（默认仅 UI）；续页时须一起传入上一页的 nextBeforeUid 与 uidValidity，nextBeforeUid 为 0 表示到底。", input: { ...obj({ id: S("账户 id"), mailbox: S("文件夹，默认 INBOX"), limit: N("1–50，默认 20"), beforeUid: { type: "integer", minimum: 1, description: "上一页的 nextBeforeUid（不含）" }, uidValidity: { type: "integer", minimum: 1, description: "上一页的 uidValidity，防止跨代误读" } }, ["id"]), dependentRequired: { beforeUid: ["uidValidity"], uidValidity: ["beforeUid"] } }, execute: (args, ctx) => { deny(ctx.origin); return mail.sync(args.id, { mailbox: args.mailbox, limit: args.limit, beforeUid: args.beforeUid, uidValidity: args.uidValidity }); } });
-  action("mail.actionSchema", { description: "只读：本域 action 清单与输入 schema", input: obj({}), execute: () => ({ shellVersion: api.shellVersion || "", domains: [{ id: "wb-addon-mail", version: (api.addon && api.addon.version) || "0.4.2" }], actions: defs.filter((d) => d.name !== "mail.actionSchema").map((d) => ({ ...d, domain: "wb-addon-mail", examples: d.examples || [] })) }) });
 }

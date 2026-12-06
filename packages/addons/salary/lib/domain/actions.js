@@ -43,11 +43,7 @@ function amountsFrom(args) {
 const MONEY_SCHEMA = moneyProps(ALL_GROUPS);
 
 export function registerSalaryActions(api, salary) {
-  const defs = [];
-  const action = (name, def) => {
-    defs.push({ name, description: def.description, input: def.input });
-    api.action(name, def);
-  };
+  const action = (name, def) => api.action(name, def);
 
   action("salary.status", {
     description: "只读：工资记录数、最近一笔日期与实发、今年累计实发",
@@ -109,15 +105,4 @@ export function registerSalaryActions(api, salary) {
     input: obj({ id: str("工资记录 id") }, ["id"]),
     execute: (args) => salary.remove({ id: args.id }),
   });
-  action("salary.actionSchema", {
-    description: "只读：本插件注册的 action 清单",
-    input: obj({}),
-    execute: () => ({
-      shellVersion: api.shellVersion || "",
-      domains: [{ id: "wb-addon-salary", version: (api.addon && api.addon.version) || "0.4.0" }],
-      actions: defs.filter((d) => d.name !== "salary.actionSchema").map((d) => ({ ...d, domain: "wb-addon-salary", examples: [] })),
-    }),
-  });
-
-  return defs;
 }

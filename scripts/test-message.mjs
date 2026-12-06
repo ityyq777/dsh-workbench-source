@@ -233,12 +233,13 @@ try {
   await expectFail("message.dataTables", {}, "没有业务插件注册 action");
   await expectFail("message.dataQuery", { table: "message" }, "没有业务插件注册 action");
 
-  // 11. Action 清单自证：旧配置 action 已下线，业务 action 仍能被快照读到。
-  const schema = (await call("message.actionSchema", {})).result;
+  // 11. Action 清单来自宿主注册表（插件不再自带 actionSchema 副本）；旧配置 action 已下线。
+  const schema = (await host.invoke("actions.list", { detail: true, domain: "wb-addon-message" }, "ui")).result;
   const names = (schema.actions || []).map((a) => a.name);
-  for (const name of ["message.send", "message.list", "message.unreadCount", "message.markRead", "message.stats", "message.actionSchema"]) {
-    assert(names.indexOf(name) >= 0 || name === "message.actionSchema", "actionSchema 应包含 " + name);
+  for (const name of ["message.send", "message.list", "message.unreadCount", "message.markRead", "message.stats"]) {
+    assert(names.indexOf(name) >= 0, "actions.list 应包含 " + name);
   }
+  assert(names.indexOf("message.actionSchema") < 0, "插件不应再注册 actionSchema 副本");
   for (const name of ["message.configGet", "message.configSet", "message.configReset", "message.configSchemeCreate", "message.configSchemeRename", "message.configSchemeDelete", "message.configSchemeActivate"]) {
     assert(names.indexOf(name) < 0, "旧配置兼容 action 应已下线：" + name);
   }

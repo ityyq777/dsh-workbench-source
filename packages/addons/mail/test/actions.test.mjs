@@ -77,8 +77,8 @@ test('保险箱锁定时读接口一律 VAULT_LOCKED，无隐私的动作仍放�
       name,
     );
   }
-  // 服务商预设表与本域 action 清单不含邮件内容，锁定态下照常可用。
-  for (const name of ['mail.providerList', 'mail.actionSchema']) {
+  // 服务商预设表不含邮件内容，锁定态下照常可用（本域 action 清单自 2026-12 起由宿主注册表提供，不再走插件 action）。
+  for (const name of ['mail.providerList']) {
     const def = locked.get(name);
     const out = await def.execute({}, { origin: 'ui' });
     assert.ok(out && typeof out === 'object', name);

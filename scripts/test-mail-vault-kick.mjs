@@ -66,7 +66,7 @@ try {
   assert(vaultApi, "测试替身域应拿到 setup api");
 
   // 1. 消费 action 存在、只允许插件来源。
-  const schema = (await host.invoke("mail.actionSchema", {})).result;
+  const schema = (await host.invoke("actions.list", { detail: true, domain: "wb-addon-mail" }, "ui")).result;
   const entry = schema.actions.find((a) => a.name === "mail.onEvent");
   assert(entry, "邮件应注册统一事件入口 mail.onEvent");
   assert(!schema.actions.some((a) => a.name === "mail.onVaultUnlocked"), "不应再为解锁事件保留专用 action");

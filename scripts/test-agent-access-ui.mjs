@@ -67,7 +67,8 @@ const roster = {
       if (name === "actions.setActionOrigins") {
         return Promise.resolve({ ok: true, result: { action: args.action, origins: args.origins, source: "meta" } });
       }
-      assert.equal(name, "vault.actionSchema", "业务插件页只能读本域 actionSchema");
+      assert.equal(name, "actions.list", "Action 页只读宿主注册表");
+      assert.equal(args.domain, "wb-addon-vault", "单域模式只回本域");
       return Promise.resolve({ ok: true, result: roster });
     },
     schema() { throw new Error("Action 页不得走宿主统一 schema 接口"); },
@@ -161,7 +162,7 @@ const roster = {
   const fixture = { ok: true, shellVersion: "0.8.0", domains: [], actions: [{ name: "vault.status", domain: "wb-addon-vault", input: { type: "object", properties: {} }, origins: ["ui"], originsDeclared: ["ui", "agent"], originsSource: "declared" }] };
   const api = {
     call(name) {
-      if (name === "vault.actionSchema") return Promise.resolve({ ok: true, result: fixture });
+      if (name === "actions.list") return Promise.resolve({ ok: true, result: fixture });
       return Promise.resolve({ ok: false, error: "本机 meta 写失败" });
     },
   };
@@ -328,12 +329,13 @@ const roster = {
     contacts: { ui: 0, agentOff: 6 },
     mail: { ui: 2, agentOff: 11 },
     salary: { ui: 0, agentOff: 0 },
-    vault: { ui: 10, agentOff: 0 },
+    // vault.repairAad 支持 agent 且默认开放（agentOn），不走 originsDefault 降级，所以单独计。
+    vault: { ui: 11, agentOff: 0, agentOn: 1 },
   };
   for (const [id, want] of Object.entries(expected)) {
     const src = readFileSync(pluginFile(id), "utf8");
     assert.equal((src.match(/origins: \["ui"\]/g) || []).length, want.ui, id + " 的 origins:[\"ui\"] 声明数量");
-    assert.equal((src.match(/origins: \["ui", "agent"\]/g) || []).length, want.agentOff, id + " 的 origins:[\"ui\", \"agent\"] 声明数量");
+    assert.equal((src.match(/origins: \["ui", "agent"\]/g) || []).length, want.agentOff + (want.agentOn || 0), id + " 的 origins:[\"ui\", \"agent\"] 声明数量");
     assert.equal((src.match(/originsDefault: \["ui"\]/g) || []).length, want.agentOff, id + " 的 originsDefault:[\"ui\"] 数量应与「支持但默认关闭」一致");
     assert.ok(!/agentEnabled|agentLocked/.test(src), id + " 不得残留 agentEnabled / agentLocked（权限只用来源数组）");
   }
@@ -342,7 +344,7 @@ const roster = {
   const contacts = readFileSync(pluginFile("contacts"), "utf8");
   assert.match(contacts, /origin !== "ui" && origin !== "agent"/, "contacts 的 origin guard 应放行 agent、继续拒绝 plugin/sync");
   const vault = readFileSync(pluginFile("vault"), "utf8");
-  assert.equal((vault.match(/only\(ctx, \["ui", "agent"/g) || []).length, 6, "原本就允许 agent 的读类保持原样");
+  assert.equal((vault.match(/only\(ctx, \["ui", "agent"/g) || []).length, 7, "原本就允许 agent 的读类保持原样");
   // 只给插件的后台动作必须声明 plugin，否则邮件同步这类跨插件调用会被来源闸门拦下
   // （2026-11-21 的教训：vault.lease 写成 ["ui"] 后邮件同步报「不允许 plugin 来源调用」）。
   assert.equal((vault.match(/origins: \["plugin"\]/g) || []).length, 4, "后台专用动作应声明只给 plugin");

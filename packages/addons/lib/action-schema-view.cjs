@@ -1,8 +1,8 @@
 "use strict";
-// 共享「Action」页视图：数据来自各插件自己注册的 <域>.actionSchema（插件自证清单，
-// 与 actions.list(detail=true) 同源同义），按当前插件域过滤后结构化渲染。本页不提供 action 执行入口；
+// 共享「Action」页视图：数据统一来自宿主 actions.list(detail=true)，按当前插件域过滤后结构化渲染。
+// 2026-12 起插件不再各自注册 <域>.actionSchema 副本：清单从注册表直读，少一份要同步的代码，
+// 也避免「插件清单与宿主注册表各说各话」。本页不提供 action 执行入口；
 // 唯一写操作是「允许来源」多选（actions.setActionOrigins），落本机 meta，不进云同步。
-// source:"actions.list" 是给宿主自己的页面用的：宿主 action 不属于任何业务域，只能从 actions.list 取。
 // 跨域 action（如任务页偶尔调用 tags.*）不算本域清单，也不改真实 schema。
 // 搜索采用「过滤 + 高亮同口径」：命中范围与过滤 haystack 完全一致（名称 / 描述 / 参数名 / 类型 / 说明），
 // 示例与原始 JSON Schema 只展示不高亮，避免在代码块里插标签破坏可复制性。
@@ -146,15 +146,12 @@ var COPY = {
 
 module.exports = function createActionSchemaView(options) {
   var raw = String(options.domain || "");
-  // source=actions.list 给宿主自己的页面用：宿主 action 归在 wb-shell 下，没有业务插件注册 <域>.actionSchema；
-  // 业务插件页面一律走默认的 actionSchema（插件自证数据源）。
   // multiDomain 是宿主「Action 权限」页：一次取全部域，左侧勾选哪些域就展示哪些域的 action。
   var MULTI = options.multiDomain === true;
-  var SOURCE = MULTI || options.source === "actions.list" ? "actions.list" : "actionSchema";
   // 多域模式下 DOMAIN 变成默认选中的域（宿主页传 wb-shell）；单域模式仍是页面所属域。
   var DOMAIN = MULTI
     ? raw || "wb-shell"
-    : SOURCE === "actions.list" ? raw : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
+    : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
   // 多域模式不带 domain 调 actions.list：宿主一次回全量域清单与全量 action，左侧才有的可勾。
   var LIST_DOMAIN = MULTI ? "" : options.listDomain ? String(options.listDomain) : DOMAIN;
   var prefix = options.prefix;
@@ -222,12 +219,9 @@ module.exports = function createActionSchemaView(options) {
       setLoading(true);
       setErr("");
       var pending;
-      // 业务插件页只读本插件自己注册的 <域>.actionSchema（页面归属插件，不经过宿主 schema 接口）；
-      // 宿主页没有归属插件，才走宿主自己的 actions.list。
-      var actionName = SOURCE === "actions.list" ? "actions.list" : DOMAIN.replace(/^wb-addon-/, "") + ".actionSchema";
-      var callArgs = SOURCE === "actions.list"
-        ? LIST_DOMAIN ? { detail: true, domain: LIST_DOMAIN } : { detail: true }
-        : undefined;
+      // 统一读宿主注册表：单域模式只回本域，多域模式一次回全量。
+      var actionName = "actions.list";
+      var callArgs = LIST_DOMAIN ? { detail: true, domain: LIST_DOMAIN } : { detail: true };
       if (api && typeof api.call === "function") {
         pending = Promise.resolve(api.call(actionName, callArgs)).then(function (r) {
           if (r && r.ok === false) return r;
@@ -519,7 +513,7 @@ module.exports = function createActionSchemaView(options) {
       snap && snap.shellVersion ? h("span", { className: P + "-badge" }, t.shell + " v" + snap.shellVersion) : null,
       h("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
       h("span", { className: P + "-none" }, t.hint));
-    var hintline = h("p", { className: P + "-hintline" }, SOURCE === "actions.list" ? t.hostHint : t.switchHint);
+    var hintline = h("p", { className: P + "-hintline" }, MULTI ? t.hostHint : t.switchHint);
     var toolbar = h("div", { className: P + "-toolbar" },
         h("label", { className: P + "-search" },
           icon("search", 14),

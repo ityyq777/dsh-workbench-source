@@ -75,7 +75,7 @@ try {
   assert(Number(stats.queryDomains) >= 1, "消息插件应声明订阅查询入口");
   assert(!("subscriptions" in stats), "统计不应再有登记表口径的 subscriptions");
 
-  const schema = (await host.invoke("message.actionSchema", {})).result;
+  const schema = (await host.invoke("actions.list", { detail: true, domain: "wb-addon-message" }, "ui")).result;
   const entry = schema.actions.find((a) => a.name === "message.onEvent");
   assert(entry, "消费入口 message.onEvent 应出现在 Action 清单里");
   assert(!schema.actions.some((a) => a.name === "message.onMailSynced"), "不应再为单一事件保留专用 action");

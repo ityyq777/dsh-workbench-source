@@ -43,7 +43,7 @@ const payload = {
   domains: snap.domains || [],
   actions: snap.actions || [],
 };
-// 可选：用一份真实 actionSchema 快照替换某个域的数据（例如保险箱未解锁时预览真实清单）。
+// 可选：用一份真实 actions.list(detail=true) 快照替换某个域的数据（例如保险箱未解锁时预览真实清单）。
 // 用法：WB_ACTION_FIXTURE=/tmp/vault-action-schema.json node scripts/actions-ui-preview.mjs
 if (process.env.WB_ACTION_FIXTURE) {
   const fixture = JSON.parse(readFileSync(process.env.WB_ACTION_FIXTURE, "utf8"));

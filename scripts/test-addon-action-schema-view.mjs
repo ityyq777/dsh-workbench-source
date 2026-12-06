@@ -1,4 +1,4 @@
-// 「Action」共享视图回归：清单数据来自本插件自己注册的 <域>.actionSchema（插件自证），
+// 「Action」共享视图回归：清单数据统一来自宿主 actions.list(detail=true)（2026-12 起不再有插件副本），
 // 覆盖字段渲染、搜索/筛选、搜索高亮、示例复制、原始 schema 展开、错误与空态，
 // 并确认不走宿主统一 schema 接口。
 import assert from "node:assert/strict";
@@ -137,7 +137,7 @@ const settle = async () => { await new Promise((r) => setImmediate(r)); };
 // ── 加载态 → 数据态 ────────────────────────────────────────────────
 let calls = 0;
 const api = {
-  call: (name) => { calls++; assert.equal(name, "tasks.actionSchema"); return Promise.resolve({ ok: true, result: fixture }); },
+  call: (name, args) => { calls++; assert.equal(name, "actions.list"); assert.equal(args.detail, true); return Promise.resolve({ ok: true, result: fixture }); },
   schema: () => { throw new Error("Action 页不得走宿主统一 schema 接口"); },
 };
 const m = mountView(api);
@@ -145,7 +145,7 @@ assert.match(text(m.tree()), /载入中/);
 await settle();
 let tree = m.rerender();
 const body = text(tree);
-assert.equal(calls, 1, "只应调用一次本域 actionSchema");
+assert.equal(calls, 1, "只应调用一次宿主 actions.list");
 assert.match(body, /Action/);
 assert.equal(body.includes("Action 清单"), false, "页签/页内标题不再叫「Action 清单」：页内标题直接是 Action");
 assert.equal(text(find(tree, (n) => hasClass(n, "wbt-as-title"))), "Action");
@@ -296,7 +296,7 @@ assert.ok(retry, "错误态应提供重试按钮");
 retry.props.onClick();
 m2.rerender();
 await settle();
-assert.equal(attempts, 2, "重试应重新调用本域 actionSchema");
+assert.equal(attempts, 2, "重试应重新调用宿主 actions.list");
 
 // ── 本域没有注册 action 时的空态 ───────────────────────────────────
 const empty = { call: () => Promise.resolve({ ok: true, result: { shellVersion: "0.6.5", domains: [], actions: [] } }) };

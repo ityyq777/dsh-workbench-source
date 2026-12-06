@@ -54,10 +54,17 @@ function ratio(a, b) {
   return (l1 + 0.05) / (l2 + 0.05);
 }
 const frameDoc = (tree) => walk(tree).find((n) => n.props && n.props.className === 'wbml-htmlframe').props.srcDoc;
-const bodyColor = (doc) => ({
-  background: /body\{[^}]*background:(#[0-9a-f]{6})/i.exec(doc)[1],
-  color: /body\{[^}]*color:(#[0-9a-f]{6})/i.exec(doc)[1],
-});
+// 纸面与正文色允许写成命名色（mail-html 里白纸用 "white"，避免再引入写死色值）。
+const NAMED_COLOR = { white: '#ffffff', black: '#000000' };
+const bodyColor = (doc) => {
+  const pick = (prop) => {
+    const m = new RegExp('body\\{[^}]*' + prop + ':\\s*(#[0-9a-f]{6}|white|black)', 'i').exec(doc);
+    assert.ok(m, '正文样式里应有 ' + prop);
+    const v = m[1].toLowerCase();
+    return NAMED_COLOR[v] || v;
+  };
+  return { background: pick('background'), color: pick('color') };
+};
 
 // A. 纸面判定：认得出浅底、深底与「没声明」三种，rgb()/简写也要认。
 assert.equal(detectPaper('<table bgcolor="#ffffff"><tr><td>x</td></tr></table>', LIGHT).kind, 'light');
@@ -111,7 +118,7 @@ assert.ok(ratio(DARK.ink, DARK.paper) >= 4.5);
 
 // 主题没传时按老默认兜底，不能崩。
 const fallback = buildDoc(lightMail, {});
-assert.match(fallback, /background:#ffffff/, '没有主题也得给出纸面色');
+assert.match(fallback, /background:(#ffffff|white)/, '没有主题也得给出纸面色');
 
 // D. 页头切换：默认按原信配色，点一下跟随界面主题，重开同一封还记得上次选择。
 const calls = [];
@@ -124,7 +131,7 @@ function mount(lang, mailId, extra = {}) {
 let page = mount('zh', 'm-1');
 let tree = await settle(page);
 assert.match(text(tree), /跟随界面主题/, '默认按原信配色，按钮提示可以切换到跟随界面主题');
-assert.match(frameDoc(tree), /background:#ffffff/);
+assert.match(frameDoc(tree), /background:(#ffffff|white)/);
 
 const toggle = walk(tree).find((n) => n.props && n.props.onClick && text(n).includes('跟随界面主题'));
 toggle.props.onClick();
@@ -132,7 +139,7 @@ tree = await settle(page);
 assert.match(text(tree), /按原信配色/, '切到跟随界面主题后按钮变成切回原信配色');
 // vm 沙箱里没有 document，themeVars() 退到默认浅纸面，因此这里只验证模式切换本身
 // （纸面差异由上面 buildDoc 的用例覆盖）。
-assert.match(frameDoc(tree), /background:#ffffff/);
+assert.match(frameDoc(tree), /background:(#ffffff|white)/);
 
 // 同一封重开：沿用上次选择（按钮仍显示「按原信配色」= 当前是跟随界面主题）。
 page = mount('zh', 'm-1');

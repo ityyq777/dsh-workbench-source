@@ -79,7 +79,7 @@ for (const [name, mod, prefixes] of [
     assert(!mod.has(prefix + ".dataQuery"), name + " 运行时仍在注册 " + prefix + ".dataQuery");
   }
   // 业务 action 仍在（避免把整段注册一起删掉）
-  assert(mod.has(prefixes[0] + ".stats") || mod.has(prefixes[0] + ".list") || mod.has(prefixes[0] + ".actionSchema"), name + " 业务 action 缺失");
+  assert(mod.has(prefixes[0] + ".stats") || mod.has(prefixes[0] + ".list"), name + " 业务 action 缺失");
 }
 
 rmSync(dir, { recursive: true, force: true });

@@ -26,7 +26,6 @@ import { createPlayer } from "./player.js";
 import { createSupervisor } from "./desktop/supervisor.js";
 import { registerManageActions } from "./actions/manage.js";
 import { registerOverlayActions } from "./actions/config.js";
-import { registerSchemaAction, trackActions } from "./actions/schema.js";
 
 export const inject = ["workbench"];
 
@@ -78,10 +77,8 @@ export function setup(api) {
   }
 
   const deps = { db: api.db, player, desktop, log, changed };
-  const actionDefs = trackActions(api);
   registerManageActions(api, deps);
   registerOverlayActions(api, deps);
-  registerSchemaAction(api, actionDefs, DOMAIN);
 
   // 按当前配置启动调度器；桌面层只在 surface 需要时起步，失败也不影响界面层。
   try {

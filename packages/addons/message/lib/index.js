@@ -30,36 +30,6 @@ function requireApi() {
 }
 
 /** 只读「Action」页的数据源由插件自己维护，不经过宿主 schema 接口。 */
-function trackActions(api) {
-  const defs = new Map();
-  const rawAction = typeof api.action === "function" ? api.action.bind(api) : null;
-  if (rawAction) {
-    api.action = function (name, def) {
-      defs.set(name, def || {});
-      return rawAction(name, def);
-    };
-  }
-  return defs;
-}
-
-function registerActionSchemaAction(api, defs, domain) {
-  const prefix = domain.replace(/^wb-addon-/, "");
-  api.action(prefix + ".actionSchema", {
-    description: "只读：返回本插件运行时注册的 action schema（供「Action」页渲染；不执行任何 action、不写库、不产生审计）",
-    input: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => ({
-      shellVersion: api.shellVersion || "",
-      domains: [{ id: domain, version: api.addon && api.addon.version ? api.addon.version : "" }],
-      actions: Array.from(defs, ([name, def]) => ({
-        name: name,
-        domain: domain,
-        description: typeof def.description === "string" ? def.description : "",
-        input: def.input && typeof def.input === "object" ? def.input : { type: "object", properties: {} },
-        examples: Array.isArray(def.examples) ? def.examples : [],
-      })),
-    }),
-  });
-}
 
 export function setup(api) {
   domainApi = api;
@@ -67,9 +37,7 @@ export function setup(api) {
   ensureSchema(api.db, api.log);
   // 先接宿主配置中心：下面注册 action、清理旧消息都要读当前生效值。
   bindHostConfig(api);
-  const actionDefs = trackActions(api);
   registerMessageActions(api);
-  registerActionSchemaAction(api, actionDefs, "wb-addon-message");
   // 邮件新信提醒不再由邮件插件直调 message.send，改成订阅宿主事件队列。
   registerEventConsumers(api);
   // 启动时先按保留策略清一次，避免长期不开工作台后积压。
