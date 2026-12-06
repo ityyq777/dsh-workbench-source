@@ -162,4 +162,20 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
     + ".wbml-search .wbml-field{grid-column:1/-1;min-width:0}"
     + ".wbml-search .wbml-input{width:100%}"
     + ".wbml-search>.wbml-btn{width:100%;justify-content:center}}",
-]).concat(SW.styles).concat(NF.styles).concat(require("../../../lib/icon-label.cjs").styles).concat(require("../../../lib/disclosure-styles.cjs")).join("\n");
+  // 窄档（屏 + 面板栈）：一屏只放一件事，列表与详情靠返回键切换。
+  // 这些类只在 messages.cjs 的窄档分支出现，宽档像素不变。
+  ".wbmlc-screen{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+  ".wbmlc-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);flex:none;background:var(--wb-surface)}",
+  ".wbmlc-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}",
+  ".wbmlc-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:var(--wb-btn-toolbar,32px);padding:0 10px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-card);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+  ".wbmlc-chip.is-on{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-accent-text,#fff)}",
+  ".wbmlc-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--wb-btn-icon,32px);height:var(--wb-btn-icon,32px);border:0;border-radius:8px;background:transparent;color:var(--wb-text);cursor:pointer}",
+  ".wbmlc-icon:hover,.wbmlc-icon:focus-visible{background:var(--wb-surface)}",
+  ".wbmlc-search{flex:1;min-width:0}",
+  ".wbmlc-search .wbml-input{width:100%;min-height:var(--wb-field-h,32px)}",
+  ".wbmlc-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+  ".wbmlc-sheet{padding:10px 12px calc(12px + var(--wb-safe-bottom,0px))}",
+  // 左栏在 sheet 里不再占固定宽度，也不再自带边框。
+  ".wbmlc-sheet .wbml-rail{display:block;width:auto;flex:none;border:0;padding:0;background:transparent}",
+]).concat(SW.styles).concat(NF.styles).concat(require("../../../lib/icon-label.cjs").styles).concat(require("../../../lib/disclosure-styles.cjs"))
+  .concat(require("../../../lib/panel-host.cjs").styles).join("\n");

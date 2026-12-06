@@ -21,6 +21,10 @@ var detailTools = require("./detail-tools.cjs");
 // 共享客户端查询层：loading / error / 卸载 abort / mail.synced 事件失效统一由它处理。
 var Query = require("../../../lib/client/query.cjs");
 var detailPane = require("./detail-pane.cjs");
+// 窄档的屏与面板栈由共享件提供（后进先出、遮罩、焦点归还、滚动锁都在里面）。
+var PS = require("../../../lib/panel-host.cjs");
+// 左栏与窄档共用的筛选器只有一份实现。
+var Rail = require("./mail-rail.cjs");
 var Mail = GLYPHS["mail"];
 var MailOpen = GLYPHS["mail-open"];
 var Move = GLYPHS["folder-input"];
@@ -413,205 +417,171 @@ function Inbox(props) {
             ),
           ),
         );
-  return h(
-    "div",
-    { className: "wbml-page is-split wb-fill" },
-    // 页内不再重复渲染「邮件」大标题：宿主顶栏已有视图名，这里只保留一个可访问名。
-    h("h2", { className: "wbml-sr-only" }, "邮件"),
-    h(C.Notice, { h: h, kind: "error", text: props.accounts.error || boxes.error }),
-    h(C.Notice, { h: h, kind: msg[0] && msg[0].kind, text: msg[0] && msg[0].text }),
+  // 窄档把「左栏 + 列表 + 详情」压成一串屏：一屏只放一件事，靠共享面板栈逐层返回。
+  // 这里用组件内切换（L1）而不是声明两套变体（L0）：邮件视图的锁屏 gate、列表查询、
+  // 已选中邮件与正文缓存都在本次渲染之上，换变体会重挂整棵树——横竖屏一转让用户丢位置。
+  var compact = isCompactMode(props.display);
+  var panels = React.useRef(null);
+  if (!panels.current) panels.current = PS.createStore();
+
+  function railNode() {
+    return Rail({
+      h: h, C: C, ML: ML, iconLabel: iconLabel, SW: SW, button: button,
+      accountId: accountId, accs: accs, canSync: canSync, unified: unified, reset: reset,
+      folders: folders, folder: folder, changeFolder: changeFolder, names: names,
+      busy: busy, sync: sync, canRemote: canRemote, remote: remote, localOnly: localOnly,
+      search: search, q: q, unseen: unseen, clearServer: clearServer, close: close,
+      searchServer: searchServer, server: server, Folder: Folder, Search: Search, Download: Download,
+    });
+  }
+
+  var listSection =   h(
+    "section",
+    { className: "wbml-pane wbml-listpane", ref: pane, tabIndex: -1 },
     h(
       "div",
-      { className: "wbml-layout" + (current ? " has-detail" : "") },
+      { className: "wbml-pane-head" },
       h(
-        "aside",
-        { className: "wbml-rail" },
+        "div",
+        { className: "wbml-pane-title" },
+        h("strong", null, iconLabel(h,
+          server[0] ? Search : folder[0] && folder[0] !== "INBOX" ? Folder : folder[0] || unified[0] ? InboxIcon : Mail,
+          server[0] ? "服务器搜索 · " + folder[0] : folder[0] || (unified[0] ? "统一收件箱" : "全部邮件"))),
         h(
-          "div",
-          { className: "wbml-rail-card" },
-          h(
-            C.Field,
-            { h: h, label: "收件账户" },
-            h(
-              "select",
-              {
-                className: "wbml-input",
-                value: accountId[0],
-                onChange: function (e) {
-                  accountId[1](e.target.value);
-                },
-              },
-              h("option", { value: "" }, "全部账户"),
-              accs.map(function (a) {
-                return h("option", { key: a.id, value: a.id }, a.name);
-              }),
-            ),
-          ),
-          !canSync && h(C.Field, { h: h, label: "邮件范围" }, h("select", {
-            className: "wbml-input", value: unified[0] ? "inbox" : "all",
-            onChange: function (e) { unified[1](e.target.value === "inbox"); reset(); },
-          }, h("option", { value: "inbox" }, "统一收件箱"), h("option", { value: "all" }, "全部邮件"))),
-          canSync && h(require("./folder-shortcuts.cjs"), {
-            h, folders, accountId: accountId[0], selected: folder[0], onChange: changeFolder,
-          }),
-          canSync && h(
-            C.Field,
-            { h: h, label: iconLabel(h, Folder, "文件夹") },
-            h(
-              "select",
-              {
-                className: "wbml-input",
-                value: folder[0],
-                disabled: !canSync,
-                onChange: function (e) {
-                  changeFolder(e.target.value);
-                },
-              },
-              !canSync ? h("option", { value: "" }, "全部文件夹") : null,
-              names.map(function (n) {
-                return h("option", { key: n, value: n }, n);
-              }),
-            ),
-          ),
-          h(
-            "div",
-            { className: "wbml-body-tools" },
-            button(
-              "更新文件夹",
-              function () {
-                sync(false, true);
-              },
-              !canSync || busy[0],
-              undefined,
-              Folder,
-            ),
-            button(
-              "同步最新邮件",
-              function () {
-                sync(false, false);
-              },
-              !canRemote || busy[0],
-              "primary",
-              Download,
-            ),
-          ),
-          canRemote && remote[0]
-            ? button(
-                remote[0].nextBeforeUid ? "从服务器加载更早邮件" : "已到服务器最早邮件",
-                function () {
-                  sync(true, false);
-                },
-                !remote[0].nextBeforeUid || busy[0],
-              )
-            : null,
-          localOnly
-            ? h("small", { className: "wbml-muted" }, "此文件夹仅保留本地副本")
-            : !canSync
-              ? h("small", { className: "wbml-muted" }, "选择具体账户后可同步")
-              : null,
-          h(
-            "form",
-            {
-              className: "wbml-search",
-              onSubmit: function (e) {
-                e.preventDefault();
-                q[1](search[0].trim());
-                reset();
-              },
-            },
-            h(
-              C.Field,
-              { h: h, label: "搜索本地副本", hint: "仅匹配已下载信头的主题和发件地址" },
-              h("input", {
-                className: "wbml-input",
-                type: "search",
-                value: search[0],
-                onChange: function (e) {
-                  clearServer();
-                  close();
-                  search[1](e.target.value);
-                },
-              }),
-            ),
-            h(C.Btn, { h: h, type: "submit" }, iconLabel(h, Search, "搜索", { short: true })),
-            h(C.Btn, { h: h, title: "在服务器搜索", "aria-label": "在服务器搜索", disabled: !canRemote || !folder[0] || !search[0].trim() || !!server[0]?.loading, onClick: searchServer }, ML.label("server", "在服务器搜索")),
-            server[0] && h(C.Btn, { h: h, title: "返回本地列表", "aria-label": "返回本地列表", onClick: function () { clearServer(); close(); } }, ML.label("arrow-left", "返回", { short: true })),
-          ),
-          h(SW.Switch, {
-            h: h,
-            checked: unseen[0],
-            label: "未读",
-            onChange: function (next) {
-              unseen[1](next);
-              reset();
-            },
-          }),
+          "span",
+          { className: "wbml-muted" },
+          result.error || result.loading ? null : (server[0] ? "显示 " : "本页 ") + items.length + " 封 · " + items.filter(isUnread).length + " 未读" + (server[0]?.data?.truncated ? " · 仅显示最近 50 封" : ""),
         ),
       ),
       h(
-        "section",
-        { className: "wbml-pane wbml-listpane", ref: pane, tabIndex: -1 },
-        h(
-          "div",
-          { className: "wbml-pane-head" },
-          h(
-            "div",
-            { className: "wbml-pane-title" },
-            h("strong", null, iconLabel(h,
-              server[0] ? Search : folder[0] && folder[0] !== "INBOX" ? Folder : folder[0] || unified[0] ? InboxIcon : Mail,
-              server[0] ? "服务器搜索 · " + folder[0] : folder[0] || (unified[0] ? "统一收件箱" : "全部邮件"))),
-            h(
-              "span",
-              { className: "wbml-muted" },
-              result.error || result.loading ? null : (server[0] ? "显示 " : "本页 ") + items.length + " 封 · " + items.filter(isUnread).length + " 未读" + (server[0]?.data?.truncated ? " · 仅显示最近 50 封" : ""),
-            ),
-          ),
-          h(
-            "div",
-            { className: "wbml-pane-tools" },
-            !current ? bulk.tools : null,
-            button("刷新本地列表", function () {
-              reset();
-              list.refresh();
-            }, undefined, undefined, Refresh),
-          ),
-        ),
-        !current && bulk.toolbar,
-        h("div", { className: "wbml-state-box" }, body),
+        "div",
+        { className: "wbml-pane-tools" },
+        !current ? bulk.tools : null,
+        button("刷新本地列表", function () {
+          reset();
+          list.refresh();
+        }, undefined, undefined, Refresh),
       ),
-      current
-        ? detailPane(h, {
-            current, accountLabel: Reader.accountLabel(accs, current), time: C.fmtTime(current.dateAt, props.lang),
-            back, expanded: expanded[0], toggle: () => expanded[1](!expanded[0]),
-            previous: previous && !busy[0] ? () => open(previous, true) : null,
-            next: next && !busy[0] ? () => open(next, true) : null,
-          },
-            current.uid > 0
-              ? detailTools({
-                  h, button, current, unread: isUnread(current), busy: busy[0],
-                  target: target[0], setTarget: function (v) { target[1](v); },
-                  folders: folders, mutate: mutate, selected: selected.current,
-                  lang: props.lang, senderDetail: senderDetail, Slot: props.Slot,
-                  Mail: Mail, MailOpen: MailOpen, Move: Move, Trash: Trash,
-                })
-              : null,
-            h(
-              "div",
-              { className: "wbml-detail-content", key: current.id },
-              bodyNode(),
-              h(
-                ReplyTools,
-                Object.assign({}, props, {
-                  key: current.id,
-                  message: current,
-                  body: data.body || current.body || "",
-                  bodyReady: !!state.data,
-                   originalAttachments: data.attachments || current.attachments || [],
-                }),
-              ),
-            ),
-          )
-        : null,
     ),
+    !current && bulk.toolbar,
+    h("div", { className: "wbml-state-box" }, body),
   );
+
+  var detailNode = current ? detailPane(h, {
+        current, accountLabel: Reader.accountLabel(accs, current), time: C.fmtTime(current.dateAt, props.lang),
+        back, expanded: expanded[0], toggle: () => expanded[1](!expanded[0]),
+        previous: previous && !busy[0] ? () => open(previous, true) : null,
+        next: next && !busy[0] ? () => open(next, true) : null,
+      },
+        current.uid > 0
+          ? detailTools({
+              h, button, current, unread: isUnread(current), busy: busy[0],
+              target: target[0], setTarget: function (v) { target[1](v); },
+              folders: folders, mutate: mutate, selected: selected.current,
+              lang: props.lang, senderDetail: senderDetail, Slot: props.Slot,
+              Mail: Mail, MailOpen: MailOpen, Move: Move, Trash: Trash,
+            })
+          : null,
+        h(
+          "div",
+          { className: "wbml-detail-content", key: current.id },
+          bodyNode(),
+          h(
+            ReplyTools,
+            Object.assign({}, props, {
+              key: current.id,
+              message: current,
+              body: data.body || current.body || "",
+              bodyReady: !!state.data,
+               originalAttachments: data.attachments || current.attachments || [],
+            }),
+          ),
+        ),
+      ) : null;
+
+  var notices = [
+    h(C.Notice, { h: h, key: "e1", kind: "error", text: props.accounts.error || boxes.error }),
+    h(C.Notice, { h: h, key: "e2", kind: msg[0] && msg[0].kind, text: msg[0] && msg[0].text }),
+  ];
+
+  // 窄档顶栏：文件夹入口 + 搜索 + 未读，其余筛选（账户、范围、同步、服务器搜索）进底部 sheet。
+  function compactBar() {
+    return h("div", { className: "wbmlc-bar" }, [
+      h("button", {
+        key: "folders",
+        className: "wbmlc-chip",
+        onClick: function () {
+          panels.current.push({
+            id: "mail-folders",
+            kind: "bottom",
+            title: "文件夹与筛选",
+            render: function () { return h("div", { className: "wbmlc-sheet" }, railNode()); },
+          });
+        },
+      }, iconLabel(h, folder[0] && folder[0] !== "INBOX" ? Folder : InboxIcon, server[0] ? "服务器搜索" : folder[0] || "统一收件箱", { short: true })),
+      h("form", {
+        key: "search",
+        className: "wbmlc-search",
+        onSubmit: function (e) { e.preventDefault(); q[1](search[0].trim()); reset(); },
+      }, h("input", {
+        className: "wbml-input",
+        type: "search",
+        placeholder: "搜索邮件",
+        value: search[0],
+        onChange: function (e) { clearServer(); close(); search[1](e.target.value); },
+      })),
+      h("button", {
+        key: "unread",
+        className: "wbmlc-chip" + (unseen[0] ? " is-on" : ""),
+        "aria-pressed": unseen[0] ? "true" : "false",
+        onClick: function () { unseen[1](!unseen[0]); reset(); },
+      }, "未读"),
+      h("button", {
+        key: "refresh",
+        className: "wbmlc-icon",
+        "aria-label": "刷新本地列表",
+        onClick: function () { reset(); list.refresh(); },
+      }, iconLabel(h, Refresh, "刷新", { short: true })),
+    ]);
+  }
+
+  if (!compact) {
+    return h(
+      "div",
+      { className: "wbml-page is-split wb-fill", "data-wb-layout": "wide" },
+      // 页内不再重复渲染「邮件」大标题：宿主顶栏已有视图名，这里只保留一个可访问名。
+      h("h2", { className: "wbml-sr-only" }, "邮件"),
+      notices,
+      h(
+        "div",
+        { className: "wbml-layout" + (current ? " has-detail" : "") },
+        railNode(),
+        listSection,
+        detailNode,
+      ),
+    );
+  }
+
+  var screen = current
+    ? h("div", { className: "wbmlc-screen", key: "detail", "data-wb-layout": "compact" }, [
+        h("div", { className: "wbmlc-bar", key: "bar" }, [
+          h("button", {
+            key: "back",
+            className: "wbmlc-icon",
+            "aria-label": "返回列表",
+            onClick: back,
+          }, iconLabel(h, GLYPHS["arrow-left"], "返回", { short: true })),
+          h("strong", { className: "wbmlc-title", key: "t" }, current.subject || "无主题"),
+        ]),
+        h("div", { className: "wbmlc-body", key: "body" }, h("div", { className: "wbml-state-box" }, detailNode)),
+      ])
+    : h("div", { className: "wbmlc-screen", key: "list", "data-wb-layout": "compact" }, [notices, compactBar(), listSection]);
+
+  return h(PS.PanelHost, { h: h, React: React, store: panels.current }, screen);
 }
+
+/** 没有声明变体时的兜底判断：触控优先或容器窄就是窄档。导出给自检用。 */
+function isCompactMode(display) {
+  return !!display && (display.pointer === "coarse" || Number(display.width) < 760);
+}
+module.exports.isCompactMode = isCompactMode;
