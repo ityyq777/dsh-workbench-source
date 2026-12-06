@@ -75,7 +75,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.31.0";
+export const SHELL_VERSION = "0.31.1";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -376,8 +376,15 @@ export function apply(ctx: any): void {
   }
 
   function registerDomain(def: DomainDef): () => void {
-    if (!def || !DOMAIN_ID_RE.test(String(def.id || ""))) {
+    const domainId = String((def && def.id) || "");
+    if (!def || !DOMAIN_ID_RE.test(domainId)) {
       log("registerDomain 非法 id", def && def.id);
+      return () => {};
+    }
+    // 业务域 id 一律 wb-addon-<name>：声明含糊会让 action 归属、插槽归属与跨插件探测都失去锚点，
+    // 因此显式告警一次；但保持原有的静默忽略行为（返回 noop），不打断插件加载。
+    if (!domainId.startsWith("wb-addon-")) {
+      log("registerDomain 非法 id（业务域 id 必须以 wb-addon- 开头）", domainId);
       return () => {};
     }
     if (domains.has(def.id)) {

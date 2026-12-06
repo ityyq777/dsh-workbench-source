@@ -1,14 +1,7 @@
 /**
  * @wb/sdk：DSH 原生业务插件与工作台宿主之间的契约。
- *
- * 四个包：
- *  - dsh-workbench：宿主，提供 workbench 服务与页面；
- *  - dsh-workbench-tasks / tags / sites：业务插件，依赖宿主并用
- *    ctx.workbench.registerDomain() 注册自己的 action / view / 表。
- *
- * 业务插件仍然是普通的 DSH cordis 插件：
- *   export const inject = ["workbench"];
- *   export function apply(ctx) { ctx.workbench.registerDomain({...}); }
+ * dsh-workbench 是宿主；各业务插件是普通 cordis 插件，inject ["workbench"] 后在 apply 里调
+ * ctx.workbench.registerDomain({...}) 注册自己的 action / view / 表。
  */
 
 import type { DomainRoleDef } from "./roles.js";
@@ -127,14 +120,10 @@ export interface DomainEventSubscriptionSnapshot {
 }
 
 /**
- * 事件声明：插件在 DomainDef.events 里主动告诉宿主「我会发布 / 我会监听哪些事件」。
- * 这是授权清单而不是展示文案——没声明的类型推不出去、也订阅不上。
- *
- * 两种投递语义（一个类型只能选一种，避免同一事件既走订阅又走定向造成双投）：
- *  - broadcast（缺省）：收件人 = 各域「此刻」的订阅集合（每轮 drain 调用各域的
- *    subscriptionAction 查询）；没订阅就收不到。
- *  - targeted：收件人 = push 时 options.targets 指定的域，逐个调用其 onEvent，
- *    即便对方从未订阅该类型；targets 是发布方声明的收件人白名单，push 只能取子集。
+ * 事件声明：DomainDef.events 里的授权清单（不是展示文案），没声明的类型推不出去、也订阅不上。
+ * 一个类型只能选一种投递语义，避免既走订阅又走定向造成双投：
+ *  - broadcast（缺省）：收件人 = 各域此刻的订阅集合（每轮 drain 调各域 subscriptionAction 查询）；
+ *  - targeted：收件人 = push 时 options.targets 指定的域，逐个调其 onEvent，targets 是白名单，push 只能取子集。
  */
 export interface DomainEventDecl {
   /** 事件类型，如 mail.messages-synced */
@@ -149,9 +138,7 @@ export interface DomainEventDecl {
 
 /**
  * 内置自动化规则的触发声明（声明即授权，与 events.publishes 同构）：
- *  - interval：每 everyMinutes 分钟一次，或用 everySeconds 指定秒级间隔；
- *  - dailyAt：每天 time（HH:MM，按 tz）触发，weekdays 缺省周一到周日；
- *  - event：本域事件触发。事件类型由本域的运行时订阅集合判定，注册期不做静态白名单拦截。
+ * interval（everyMinutes / everySeconds）、dailyAt（time + tz + weekdays）、event（本域事件）。
  */
 export interface BuiltinAutomationTrigger {
   kind: "interval" | "dailyAt" | "event";
@@ -170,11 +157,9 @@ export interface BuiltinAutomationTrigger {
 }
 
 /**
- * 子插件声明的内置自动化规则。
- *
- * 红线：内置规则只允许调用**声明方本域**的 action（跨域调用可绕过用户白名单，
- * 等于任何插件都能点燃别的插件），宿主在注册阶段直接报错。
- * 用户可启用/停用、查看运行记录、手动运行；不能删除，也不能改 trigger/action/condition。
+ * 子插件声明的内置自动化规则。红线：只允许调用**声明方本域**的 action（跨域调用可绕过用户白名单，
+ * 等于任何插件都能点燃别的插件），宿主在注册阶段直接报错；用户可启停但不能删，也不能改
+ * trigger/action/condition。
  */
 export interface BuiltinAutomationDecl {
   /** 域内唯一键，跨版本对齐用；规则 id 由 `auto:{domainId}:{key}` 推导 */
@@ -335,9 +320,8 @@ export interface DomainSyncDef {
 }
 
 /**
- * 配置项控件类型：宿主配置页按它渲染控件，复用 packages/addons/lib 里的共享组件。
- * switch→switch.cjs、slider/number→number-field.cjs、input/textarea→原生输入框、
- * select/multiselect→共享下拉与清单、modules→备份模块多选。
+ * 配置项控件类型：宿主配置页按它渲染控件，复用 packages/addons/lib 的共享组件
+ * （switch→switch.cjs、slider/number→number-field.cjs、select/multiselect→共享下拉与清单等）。
  */
 export type DomainConfigUiType = "switch" | "slider" | "input" | "textarea" | "select" | "multiselect" | "modules";
 
@@ -431,10 +415,8 @@ export interface DomainConfigApi {
 }
 
 /**
- * 插件拿到的本机 meta 句柄：读写「重启不丢」的小状态（schema 版本、迁移标记、当前方案等）。
- *
- * domain 由宿主在构造句柄时固化成本插件的完整包名，调用方没有任何入口改它，
- * 所以跨域读写在这层结构上就不可能；插件也拿不到这张表本身。
+ * 本机 meta 句柄：读写「重启不丢」的小状态（schema 版本、迁移标记、当前方案等）。
+ * domain 由宿主固化成本插件完整包名，调用方没有入口改它，跨域读写结构上不可能；
  * 与 `wb.metaDataGet` / `wb.metaDataSet` 共用宿主实现，插件侧不许再写 meta SQL。
  */
 export interface DomainMetaApi {
@@ -649,17 +631,14 @@ export interface DomainDef {
    */
   tables?: Array<string | DomainTableDecl>;
   /**
-   * npm 更新来源：声明本插件发布在哪个 registry 的哪个包上，宿主「插件」页据此
-   * 检查新版本并给出一键安装入口。不声明就只能在插件市场里手装。
-   * 只接受官方 npm registry（必要时显式写 registry），其它源一律视为不支持。
+   * npm 更新来源：宿主「插件」页据此检查新版本并给一键安装入口；只接受官方 npm registry。
+   * 不声明就只能在插件市场里手装。
    */
   update?: DomainUpdateSource;
   /**
    * 事件授权清单：`publishes` 里的类型才允许 api.events.push。
-   *
-   * 订阅只有一个入口：`subscriptionAction` 指向本域一个无入参、`origins: ["plugin"]`
-   * 的 action，宿主每轮 drain 调用它，按返回的完整类型集合决定投递。
-   * 没有静态订阅数组，也不存在登记表回退；不声明 `subscriptionAction` 视为不订阅。
+   * 订阅只有一个入口：`subscriptionAction` 指向本域一个无入参、`origins: ["plugin"]` 的 action，
+   * 宿主每轮 drain 调用它并按返回的完整类型集合投递；没有静态订阅数组，也不存在登记表回退。
    */
   events?: {
     publishes?: DomainEventDecl[];
@@ -667,10 +646,9 @@ export interface DomainDef {
     subscriptionAction?: string;
   };
   /**
-   * 内置自动化规则：注册即建规则（声明即授权），用户可以启停但删不掉。
-   * 只允许调用本域 action；event 触发要求该域声明 subscriptionAction，
-   * 事件类型交给运行时订阅集合判定；声明被删除时规则停用并标记「插件已不再声明」，
-   * 运行记录保留。
+   * 内置自动化规则：注册即建规则（声明即授权），用户可启停但不能删。
+   * 只允许调用本域 action；event 触发要求该域声明 subscriptionAction。声明被删除时规则停用并标记
+   * 「插件已不再声明」，运行记录保留。
    */
   automations?: BuiltinAutomationDecl[];
   /** 同步声明：tables 为 [] 表示本域不同步（不回退）；表只写策略 id（缺省 row，whole 需 reconcile）；省略 sync 回退同步全部持久表，已 deprecated */
@@ -678,27 +656,21 @@ export interface DomainDef {
   /** UI 视图贡献点：客户端模块注册同名 view 后出现在工作台首页 */
   views?: DomainViewDecl[];
   /**
-   * 声明本插件会往哪些界面插槽贡献组件（宿主白名单内的 id，见 WbSlotCatalogEntry）。
-   * 只用于能力清单说明缺口：声明了贡献但落点属主没装时，capabilities 会明确写出"无落点"。
-   * 真正的渲染由客户端插槽注册表负责，这里不承载组件。
+   * 本插件往哪些界面插槽贡献组件（宿主白名单 id，见 WbSlotCatalogEntry）。只用于能力清单说明缺口：
+   * 声明了贡献但落点属主没装时 capabilities 会写出"无落点"；渲染由客户端插槽注册表负责，这里不承载组件。
    */
   slots?: string[];
   /**
-   * 声明本插件的界面**渲染**哪些插槽（即它会放 <Slot> 落点）。
-   * 与 slots 合起来才能回答「谁贡献、谁提供落点」：贡献方声明了但没有任何已启用域提供落点，
-   * capabilities 会明确写出"暂无落点，该贡献不会显示"。
+   * 本插件的界面**渲染**哪些插槽（即它会放 <Slot> 落点）。与 slots 合起来才能回答「谁贡献、谁提供落点」。
    */
   slotHosts?: string[];
-  /**
-   * 首页栏目 id（宿主定义的枚举，见 /workbench/api/domains 返回的 categories）。
-   * 未声明、空串或未知 id 一律落兜底栏目「其他」，宿主打一条日志，不影响注册。
-   */
+  /** 首页栏目 id（宿主枚举，见 /workbench/api/domains 的 categories）；缺省/空串/未知一律落「其他」。 */
   category?: string;
   /** 能力清单：声明本域记录什么、首选 action；缺省时宿主回退到 description + action 列表 */
   capability?: DomainCapability;
   /**
-   * 配置声明：本域有哪些配置项、分组与默认值。声明之后宿主「配置」页负责渲染与写入，
-   * 插件只读内存缓存（见 DomainSetupApi.config），不再维护自己的配置方案表。
+   * 配置声明：本域有哪些配置项、分组与默认值。声明后宿主「配置」页负责渲染与写入，
+   * 插件只读内存缓存（DomainSetupApi.config），不再维护自己的配置方案表。
    */
   config?: DomainConfigDecl;
   /** 可选的会话角色清单，完整标识由域 id 和本地角色 id 组成。 */
@@ -711,6 +683,33 @@ export interface DomainDef {
   backupAfter?: string[];
   /** 导入本插件负责的数据；raw 是压缩包里的原始文本，插件自行 JSON.parse/校验。 */
   importData?(raw: string, ctx: DomainDataContext, options?: DomainImportOptions): DomainImportReport | Promise<DomainImportReport>;
+}
+
+/**
+ * 声明形状自检：dev（NODE_ENV !== "production"）只 warn 并返回 false，production 直接抛错，
+ * 免得带病声明上线。返回是否合法；宿主 registerDomain 另有一层同类校验。
+ */
+export function assertDomainDef(def: DomainDef): boolean {
+  const d = (def || {}) as any;
+  const bad: string[] = [];
+  const fail = (msg: string) => bad.push(msg);
+  const badTable = (t: any) => (typeof t === "string" ? !t : !t || typeof t.name !== "string");
+  const records = d.capability && d.capability.records;
+  const id = String(d.id || "");
+  if (!/^wb-addon-[a-z0-9][a-z0-9_-]*$/.test(id)) fail("id 必须以 wb-addon- 开头，如 wb-addon-tasks");
+  if (!String(d.title ?? "").trim()) fail("title 不能为空");
+  if (!String(d.version ?? "").trim()) fail("version 不能为空");
+  if (!Array.isArray(d.tables) || d.tables.length === 0) fail("tables 必须是非空数组");
+  else if (d.tables.some(badTable)) fail("tables 每项须是表名或带 name 的对象");
+  if (d.actions !== undefined && !Array.isArray(d.actions)) fail("actions 必须是数组");
+  if (d.sync !== undefined && !Array.isArray(d.sync && d.sync.tables)) fail("sync.tables 必须是数组");
+  if (records !== undefined && !Array.isArray(records)) fail("capability.records 必须是数组");
+  if (!bad.length) return true;
+  const msg = "DomainDef " + String(d.id || "(缺 id)") + " 形状有问题：" + bad.join("；");
+  const env = (globalThis as any).process?.env?.NODE_ENV;
+  if (env === "production") throw new Error(msg);
+  console.warn("[wb-sdk]", msg);
+  return false;
 }
 
 /**
