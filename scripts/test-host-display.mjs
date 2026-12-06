@@ -114,14 +114,15 @@ check("paint 写变量与 data 属性，只碰 wb 前缀", () => {
   assert.equal(el.dataset.wbOrient, "portrait");
 });
 
-check("densityOf：粗指针/窄/矮都是 compact，超宽才是 spacious", () => {
+check("densityOf：触控端一律 comfortable，只有够宽够高的桌面窗口才收紧", () => {
   const { display } = loadShell(makeEnv());
-  assert.equal(display.densityOf(null), "comfortable");
-  assert.equal(display.densityOf({ pointer: "coarse", width: 1280, height: 800 }), "compact");
-  assert.equal(display.densityOf({ pointer: "fine", width: 700, height: 900 }), "compact");
-  assert.equal(display.densityOf({ pointer: "fine", width: 1280, height: 520 }), "compact");
-  assert.equal(display.densityOf({ pointer: "fine", width: 1280, height: 800 }), "comfortable");
-  assert.equal(display.densityOf({ pointer: "fine", width: 1600, height: 900 }), "spacious");
+  assert.equal(display.densityOf(null), "comfortable", "没有描述符时用缺省档");
+  assert.equal(display.densityOf({ pointer: "coarse", width: 1280, height: 800 }), "comfortable", "触控优先于尺寸：手指需要更大的点按目标");
+  assert.equal(display.densityOf({ pointer: "coarse", width: 390, height: 844 }), "comfortable");
+  assert.equal(display.densityOf({ pointer: "fine", width: 700, height: 900 }), "comfortable", "窗口不够宽就不收紧");
+  assert.equal(display.densityOf({ pointer: "fine", width: 1280, height: 520 }), "comfortable", "矮窗也不收紧");
+  assert.equal(display.densityOf({ pointer: "fine", width: 1280, height: 800 }), "compact");
+  assert.equal(display.densityOf({ pointer: "fine", width: 2560, height: 1080 }), "compact");
 });
 
 console.log("host-display: 视图出口");
@@ -157,7 +158,7 @@ check("手机容器 → 命中 compact，并写出变体与密度属性", () => 
   const { ref } = boxRef(390, 844);
   const slot = slotOf(rt.mount(outlet, { view: viewOf, hostRef: ref, viewProps: { lang: "zh" } }), "tasks");
   assert.equal(slot.props["data-wb-variant"], "tasks.compact");
-  assert.equal(slot.props["data-wb-density"], "compact");
+  assert.equal(slot.props["data-wb-density"], "comfortable");
 });
 
 check("桌面容器 → 无命中回落视图自身组件", () => {
@@ -165,7 +166,7 @@ check("桌面容器 → 无命中回落视图自身组件", () => {
   const { ref } = boxRef(1280, 800);
   const slot = slotOf(rt.mount(outlet, { view: viewOf, hostRef: ref, viewProps: { lang: "zh" } }), "tasks");
   assert.equal(slot.props["data-wb-variant"], "tasks.default");
-  assert.equal(slot.props["data-wb-density"], "comfortable");
+  assert.equal(slot.props["data-wb-density"], "compact");
 });
 
 check("矮窗 → 命中 short（宽度够也按高度判）", () => {
@@ -183,7 +184,7 @@ check("下发给插件的是 display/density/variant 三个事实，不含布局
   const view = { id: "probe", component: Probe, display: [{ id: "tight", when: { maxWidth: 480 }, component: Probe }] };
   rt.mount(outlet, { view: view, hostRef: ref, viewProps: { lang: "zh", addonId: "wb-addon-tasks" } });
   assert.equal(seen.variant, "tight");
-  assert.equal(seen.density, "compact");
+  assert.equal(seen.density, "comfortable");
   assert.equal(seen.display.width, 390);
   assert.equal(seen.display.pointer, "coarse");
   assert.equal(seen.addonId, "wb-addon-tasks", "原有 viewProps 必须原样透传");

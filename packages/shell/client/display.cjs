@@ -108,20 +108,32 @@ function boxOf(element) {
  */
 function paint(element, display) {
   if (!element || !display) return;
+  var density = densityOf(display);
   try {
     element.style.setProperty("--wb-vw", display.width + "px");
     element.style.setProperty("--wb-vh", display.height + "px");
     element.style.setProperty("--wb-ar", String(display.aspect));
     element.style.setProperty("--wb-safe-top", display.safe.top + "px");
     element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
-    var data = element.dataset || (element.dataset = {});
-    data.wbPointer = display.pointer;
-    data.wbHover = display.hover ? "hover" : "none";
-    data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
-    data.wbW = String(display.width);
+    writeFacts(element, display, density);
+    // 同一组事实也写到 <html>：弹层经由 Portal 挂到 body，顶栏也在测量区域之外，
+    // 它们只有从根节点读到 data-wb-*，触控底线与密度映射才能一致生效。
+    if (typeof document !== "undefined" && document.documentElement && document.documentElement !== element) {
+      writeFacts(document.documentElement, display, density);
+    }
   } catch (e) {
     /* 写失败不影响渲染，只是插件拿不到 CSS 上下文 */
   }
+}
+
+/** 把事实写成一个节点的 data 属性；只写自己前缀的键，不碰主题 token。 */
+function writeFacts(element, display, density) {
+  var data = element.dataset || (element.dataset = {});
+  data.wbPointer = display.pointer;
+  data.wbHover = display.hover ? "hover" : "none";
+  data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
+  data.wbW = String(display.width);
+  data.wbDensity = density;
 }
 
 /**
@@ -207,10 +219,10 @@ function snapshot() {
 /** 密度：只影响控件尺寸，不改结构。插件显式声明优先于这里的推导。 */
 function densityOf(display) {
   var d = display || {};
-  if (d.pointer === "coarse") return "compact";
-  if (typeof d.width === "number" && d.width < 760) return "compact";
-  if (typeof d.height === "number" && d.height < 560) return "compact";
-  if (typeof d.width === "number" && d.width >= 1440) return "spacious";
+  // 触控端一律 comfortable：手指需要更大的点按目标（§5.3），「窄」不等于「该变小」。
+  if (d.pointer === "coarse") return "comfortable";
+  // 桌面大窗口才收紧：既够宽也够高，减少滚动与视觉噪音。
+  if (typeof d.width === "number" && d.width >= 1024 && typeof d.height === "number" && d.height >= 700) return "compact";
   return "comfortable";
 }
 

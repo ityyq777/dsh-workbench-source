@@ -761,4 +761,6 @@ var CSS = [
 var AUTO_CSS = require("./automation/styles.cjs");
 // 折叠面板样式（.wb-disc）来自共享层，宿主此前没有用到；配置页分组折叠要它，故一并注入。
 var DISC_CSS = require("../../addons/lib/disclosure-styles.cjs");
-module.exports = CSS + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS;
+// 密度层 token（控件基线与语义尺寸）：宿主注入一次，插件与弹层共用同一套映射。
+var DENSITY_CSS = require("../../addons/lib/density-tokens.cjs");
+module.exports = CSS + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS;

@@ -165,6 +165,7 @@
     "test:config-client": "node scripts/test-config-client.mjs",
     "test:devtools": "node --test packages/addons/devtools/test/*.test.mjs",
     "test:audit-domains": "node scripts/test-audit-domains.mjs",
+    "test:density-tokens": "node scripts/test-density-tokens.mjs",
     "test:display-variants": "node scripts/test-display-variants.mjs",
     "test:host-display": "node scripts/test-host-display.mjs",
     "test:views-inventory": "node scripts/test-views-inventory.mjs"
