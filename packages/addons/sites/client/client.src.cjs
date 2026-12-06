@@ -259,7 +259,8 @@ var staged = require("../../lib/staged-dialog.cjs");
               hh("label", { className: "wbs-label" }, text(lang, "desc")),
               hh("textarea", {
                 className: "wbs-textarea",
-                rows: 3,
+                // 与左侧单行输入框放在同一行，行数收成 2 行，避免右列比左列高出半截。
+                rows: 2,
                 value: desc,
                 placeholder: text(lang, "descPh"),
                 onChange: function (e) { setDesc(e.target.value); },
