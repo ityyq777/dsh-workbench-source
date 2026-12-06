@@ -1,7 +1,8 @@
 # 05 Action 机制
 
 > 本章回答：一个「业务动作」怎样被定义、注册、发现和调用；`execute` 拿到的 `ctx` 有什么；
-> 返回值怎样变成界面上的一块内容；界面、agent、插件三条入口为什么最终都落在同一个分发函数上。
+> 返回值怎样变成界面上的一块内容；界面、agent、插件三条入口为什么最终都落在同一个分发函数上，
+> 而失败时又分别是谁抛的错。
 > 权限判定与审计留痕的细节在[09 权限、审计与安全](09-权限审计与安全.md)，本章只讲机制。
 
 ## 1. 一个 action 是什么
@@ -28,8 +29,7 @@ api.action("tags.create", {
 });
 ```
 
-类型契约在 [`packages/sdk/src/index.ts:129`](../../packages/sdk/src/index.ts#L129) 的
-`DomainActionDef`，执行上下文在[同文件 `:32`](../../packages/sdk/src/index.ts#L32)：
+类型契约是 `packages/sdk/src/index.ts` 的 `DomainActionDef`，执行上下文是同文件的 `DomainActionContext`：
 
 | 字段 | 作用 | 省略时 |
 | --- | --- | --- |
@@ -44,9 +44,47 @@ api.action("tags.create", {
 
 - **`result` 与 `text` 是两个通道**。界面 RPC 返回 `{ ok, result, text }`，视图用 `result`
   做渲染；agent 工具只把 `text` 贴回对话。所以业务结果要可序列化，而 `text` 是给人读的摘要。
-- **`input` 是契约，不是建议**。宿主不替你校验（校验在 `execute` 里），但 agent 的
-  `actions.help`、Action 权限页的参数表、`scripts/audit-actions.mjs` 都会读它；
-  声明了却从不读的字段会被审计脚本当成缺陷抓出来（见[规范 02](../AGENTS规范/02-ActionSchema与页面数据.md)）。
+- **`input` 是契约，但宿主的校验只是「兜底告警」**。分发口每次调用都会按 `input` 跑一遍
+  白名单子集校验（`packages/shell/src/actions/validate-hook.ts` 的 `assertArgsValid`），
+  默认只 `console.warn` 并写一条审计，**不拦调用**；设 `WB_ACTION_VALIDATE=enforce` 才抛
+  `INVALID_ARGS`。业务语义校验仍在 `execute` 里。此外 `actions.help`、Action 权限页的参数表、
+  `scripts/audit-actions.mjs` 也都读它；声明了却从不读的字段会被审计脚本当成缺陷抓出来
+  （见[规范 02](../AGENTS规范/02-ActionSchema与页面数据.md)）。
+
+### 1.1 一个 action 定义由哪几块构成
+
+字段不是平铺的属性，而是三条职责线：**声明**（description/input/examples）、**执行**
+（execute + ctx）、**回执**（result 经 render 变成 text）。下面这张类图按职责分组，不按声明顺序：
+
+```mermaid
+classDiagram
+    class 动作定义 {
+        +string description 人与 agent 共读的说明
+        +object input 入参 Schema 契约
+        +array examples 自举示例
+        +function execute 唯一执行体
+        +function render 结果转文本
+        +array origins 支持来源上界
+        +array originsDefault 默认启用子集
+    }
+    class 执行上下文 {
+        +ActionOrigin origin 调用来源
+        +function emit 广播本域事件
+    }
+    class 分发回执 {
+        +unknown result 结构化结果
+        +string text 给 agent 的文本
+        +string domainId 归属域
+    }
+    动作定义 --> 执行上下文 : execute 的第二个入参，由分发器注入
+    动作定义 --> 分发回执 : result 原样返回，render 决定 text
+```
+
+**怎么读**：左边一列只有 `execute` 是必填（`packages/sdk/src/index.ts` 的 `DomainActionDef`），
+其余字段都能省；省略后的默认值决定了很多“看起来没配却有效果”的行为。中间的 `执行上下文`
+是分发器在调用前现场构造的，插件**不能**通过它改写来源——`origin` 只读，`emit` 的落点是
+本域 domainId。右边的 `分发回执` 是 `invokeAction` 的返回值，也是界面 RPC 那三个字段的来源
+（`packages/shell/src/actions/actions.ts` 的 `invokeAction`）。
 
 ## 2. 注册：三种 action 同表
 
@@ -63,32 +101,40 @@ api.action("tags.create", {
 
 ```mermaid
 flowchart LR
-    P["插件 apply(ctx)"] -->|ctx.effect 包住| R["host.registerDomain(def)"]
+    P["插件 apply(ctx)"] -->|"ctx.effect 包住"| R["host.registerDomain(def)"]
     R --> S["def.setup(api)"]
-    S -->|注册 action 定义| M["rec.actions.set(name, def)"]
+    S -->|"注册 action 定义"| M["rec.actions.set(name, def)"]
     M --> L["actions.list / actions.help / Action 权限页"]
     L --> D["invoke(action, args, origin)"]
 ```
 
-- `registerDomain` 在 [`packages/shell/src/index.ts:263`](../../packages/shell/src/index.ts#L263)，
-  `registerAction` 在[同文件 `:256`](../../packages/shell/src/index.ts#L256)；
-  非法名字（不满足 `ACTION_RE`）直接抛错，setup 失败会让整个域进入错误态。
+**怎么读**：`registerDomain` 与 `registerAction` 都在 `packages/shell/src/index.ts`；非法名字（不满足
+`ACTION_RE`）直接抛错，setup 失败会让整个域进入错误态（`rec.error` 非空，`publicInfo` 的 `enabled`
+随之为 false）。
+`ctx.effect` 是反注册的锚点：插件被卸载时整个 `rec` 从 `domains` 删掉，action 也随之消失
+（`packages/shell/src/index.ts` 的 `registerDomain`）。
+
 - 同名 action 后注册的覆盖先注册的（`Map.set` 语义），但**跨域不允许重名**：
-  分发时按 `findActionDef` 的固定顺序取第一个命中（内置 → 元 action → 各业务域），
+  分发时按 `findActionDef` 的固定顺序取第一个命中（内置 → 元 action → 各业务域，
+  `packages/shell/src/actions/actions.ts` 的 `findActionDef`），
   所以业务域名里带域前缀是硬要求（`tasks.*`、`mail.*`）。
-- 插件卸载时 `ctx.effect` 触发的反注册会把整个 `rec` 从 `domains` 删掉，action 随之消失。
+- `BUILTIN_ACTIONS` 里的 `execute` 一律抛「内置 action 由宿主特殊分发」
+  （`packages/shell/src/actions/builtin-actions.ts` 的 `BUILTIN_ACTIONS`）：
+  它们不能进 `META_ACTIONS`，否则会被元 action 的通用分支吃掉，而又必须出现在
+  `actions.list({ domain: "wb-shell" })` 里。
 
 ## 3. 发现：四条入口，同一份 schema
 
 发现入口不执行业务逻辑，只读注册表：
 
-| 入口 | 实现 | 谁用 |
-| --- | --- | --- |
-| `actions.list` | [`actions.ts:263`](../../packages/shell/src/actions/actions.ts#L263) | agent 自举、宿主「Action 权限」页（一次取全部域） |
-| `actions.help` | [`actions.ts:330`](../../packages/shell/src/actions/actions.ts#L330) | agent 查真实字段与示例 |
-| `GET /workbench/api/schema` | [`network.ts:323`](../../packages/shell/src/infra/network.ts#L323) → [`actions.ts:584`](../../packages/shell/src/actions/actions.ts#L584) | 调试用只读快照，不执行、不写库、不记审计 |
+| 入口 | 实现 | 谁用 | 差异 |
+| --- | --- | --- | --- |
+| `actions.list` | `packages/shell/src/actions/actions.ts` 的 `listActionsMeta` | Action 权限页、数据页、agent 自举 | `origin=agent` 时按可见性过滤；`detail:true` 才返回 `params`/`origins*` 全量 |
+| `actions.help` | `packages/shell/src/actions/actions.ts` 的 `helpActionMeta` | agent 查真实字段与示例 | agent 调一个对自己不可见的 action 会直接抛 `ACTION_ORIGIN_DENIED` |
+| `GET /workbench/api/schema` | `packages/shell/src/infra/network.ts` 的 `installNetwork` → `packages/shell/src/actions/actions.ts` 的 `schemaSnapshot` | 调试、快照测试 | 只读、不收参数、不写库、不记审计 |
+| Workbench 工具 | `packages/shell/src/session/tool.ts` 的 `installWorkbenchTools` | agent 真正调用 | 参数先剔除 `TRAP_FIELDS`，字段说明来自 `actions.help` |
 
-三条入口共享同一个 `actionEntry()`（[`actions.ts:248`](../../packages/shell/src/actions/actions.ts#L248)），
+四条入口共享同一个 `actionEntry()`（`packages/shell/src/actions/actions.ts` 的 `actionEntry`），
 所以「一个 action 长什么样」不会因为入口不同而漂移。来源权限字段（`origins` /
 `originsDeclared` / `originsDefault` / `originsSource`）由 `actionEntry()` 一并给出，Action
 权限页那一排开关就来自这里。
@@ -96,23 +142,37 @@ flowchart LR
 > 2026-12 起插件不再注册 `<域>.actionSchema` 自证清单，宿主的 `decorateSchemaResult()`
 > 装饰也一并删除：Action 权限页直接读 `actions.list(detail=true)`，少一层要同步的副本。
 
-三条入口都只读同一份注册表，差别只在「谁在用」：
+### 3.1 同一份 schema，四种消费面
+
+入口只有两个（`actions.list` / `actions.help`）加一个只读快照，但**消费面**有四个：
+页面、agent 自举、agent 调用、调试快照。差别全部在「过滤」和「取多少字段」上，数据源是同一份：
 
 ```mermaid
 flowchart LR
-    BIZ["业务域 registerAction：schema + handler + origins"] --> ENT["actionEntry()（actions.ts:248）"]
-    META["元 action 表 + 内置 action 表"] --> ENT
-    ENT --> LIST["actions.list（actions.ts:263）"]
-    ENT --> HELP["actions.help（actions.ts:330）"]
-    ENT --> HTTP["GET /workbench/api/schema（network.ts:323）"]
-    LIST --> USER["agent 自举 / Action 权限页"]
-    HELP --> USER
-    HTTP --> DEBUG["调试只读快照：不执行、不写库、不记审计"]
+    REG["注册表：domains Map 下的 rec.actions Map"] --> ENT["actionEntry：name/description/params/input/origins*"]
+    ENT --> LV1["actions.list：origin=ui 全量视图"]
+    ENT --> LV2["actions.list：origin=agent 过滤视图"]
+    ENT --> HP["actions.help：单个 action 的字段与示例"]
+    ENT --> SC["schemaSnapshot：detail 全量补 examples"]
+    LV1 --> PAGE["Action 权限页 / 数据页"]
+    LV2 --> BOOT["agent 自举：先看有哪些 action"]
+    HP --> CALL["agent 调用：确认真实字段"]
+    SC --> DBG["GET /workbench/api/schema 只读快照"]
+    LV2 --> FILTER["过滤条件：policy.allows 且 effective 含 agent"]
+    FILTER --> LV2
 ```
+
+**怎么读**：`FILTER` 是唯一会改变结果集的环节，其余三个出口都是「原样投影」
+（`packages/shell/src/actions/actions.ts` 的 `listActionsMeta` 算 `agentHidden`，
+`origin === "agent"` 时跳过隐藏项）。
+注意 `detail` 的默认值是 `false`：页面第一屏拿精简字段，点进某个 action 才要全量
+（`packages/shell/src/actions/actions.ts` 的 `listActionsMeta`）。`schemaSnapshot` 走的是
+`detail:true` + `ui` 视图（`packages/shell/src/actions/actions.ts` 的 `schemaSnapshot`），
+所以快照里一定能看到 `origins`，但永远看不到“对 agent 隐藏”这一层——它是给调试用的静态视图。
 
 ## 4. 分发：一条 invoke 管所有来源
 
-所有调用最终都进 `invoke(action, args, origin)`（[`actions.ts:377`](../../packages/shell/src/actions/actions.ts#L377)），
+所有调用最终都进 `invoke(action, args, origin)`（`packages/shell/src/actions/actions.ts` 的 `invoke`），
 它的外层只做两件事：**来源拦截**与**审计留痕**；真正的分发在 `invokeAction`。
 
 ```mermaid
@@ -135,27 +195,40 @@ sequenceDiagram
     I-->>V: { ok, result, text }
 ```
 
+**怎么读**：这张图是**时序**视角，只画成功路径的骨架；`invoke` 与 `invokeAction` 之间其实还夹着
+`policy.check`（仅 agent）与 `assertArgsValid` 两道门，失败时在 `A->>A` 位置就返回、不会走到
+`execute`（见 [§5.1](#51-一次调用可能在哪一步失败) 的错误分类图与 [15 章](15-Action分发器.md) 的
+严格顺序图）。`origin` 在第 2 步就已经是常量字面量，不是从参数里读的——这是整套来源模型的基石。
+
 三个入口怎样确定 `origin`：
 
-- **界面**：`POST /workbench/api/domains/:id/actions/:action`，`network.ts:409` 固定传 `"ui"`；
-  只允许调本域注册的 action（先核对 `actionNames()` 里的归属，不属于该域直接 404）。
-- **agent**：Workbench 工具的 `execute`（[`actions.ts:497`](../../packages/shell/src/actions/actions.ts#L497)）
+- **界面**：`POST /workbench/api/domains/:id/actions/:action`，`packages/shell/src/infra/network.ts` 的 `installNetwork`
+  固定传 `"ui"`；只允许调本域注册的 action（先核对 `actionNames()` 里的归属，不属于该域直接 404）。
+- **agent**：Workbench 工具的 `execute`（`packages/shell/src/session/tool.ts` 的 `installWorkbenchTools`）
   固定传 `"agent"`；没有命名空间的旧调用会被映射成 `tasks.*`，并提示被忽略的顶层字段。
 - **插件**：`api.call(...)`、`host.call(...)`、`host.invoke(...)` 全部固定 `"plugin"`
-  （[`index.ts:288`](../../packages/shell/src/index.ts#L288) 与[`:388`](../../packages/shell/src/index.ts#L388)）。
+  （`packages/shell/src/index.ts` 的 `setupApi` 与 `host`）。
   插件无法把自己伪装成 ui 或 agent。
 
-分发顺序（`invokeAction`）：
+分发顺序（`invokeAction`，与源码行顺序一致）：
 
-1. `assertOriginAllowed()` 先按生效来源集合拦一次（细节见 09 章）；
-2. 四个内置 action 由特殊分支处理：`capabilities.list/get`、`actions.list/help`；
-3. 元 action 从 `META_ACTIONS` 里取 `execute`，`ctx.emit` 的 domainId 是 `wb-shell`；
-4. 业务 action 遍历 `domains`，取第一个命中域的 `def.execute`；
-5. 都没有则抛「没有业务插件注册 action」。
+1. `origin === "agent"` 时先过 `policy.check()`：角色版本失效、计划模式只读都会在这里被拒
+   （`packages/shell/src/actions/actions.ts` 的 `invokeAction`）；
+2. `assertOriginAllowed()` 按**生效**来源集合拦一次；
+3. `assertArgsValid()` 按 `input` 跑兜底校验（`packages/shell/src/actions/validate-hook.ts` 的 `assertArgsValid`）；
+4. 四个内置 action 由特殊分支处理：`capabilities.list/get`、`actions.list/help`；
+5. 元 action 从 `META_ACTIONS` 里取 `execute`，`ctx.emit` 的 domainId 是 `wb-shell`；
+6. 业务 action 遍历 `domains`，取第一个命中域的 `def.execute`；
+7. 别名表兜底一次递归（`automation.*` 从 `host.automation.*` 建别名），
+   都没有则抛「没有业务插件注册 action」。
 
-**参数不在这里做 schema 校验**。宿主只做一件事：Workbench 工具会剔除一批旧版“看起来通用、
-实际没人接”的字段（`TRAP_FIELDS`，[`actions.ts:210`](../../packages/shell/src/actions/actions.ts#L210)），
-并在返回文本顶部列出被忽略项，避免静默丢参。真实校验由插件在 `execute` 里完成——这也是
+**入参校验只做“兜底告警”，不做业务校验**。第 3 步的子集（type/enum/required/items/…
+`packages/shell/src/actions/validate-args.ts` 的 `validateArgs`）是为了让
+“schema 与实际调用漂移”留下可查的痕迹：默认 `warn` 模式先 `console.warn` 再写一条
+`ok:false` 的审计（`packages/shell/src/actions/validate-hook.ts` 的 `assertArgsValid`），
+`WB_ACTION_VALIDATE=enforce` 才抛 `INVALID_ARGS`。另有一层与 schema 无关的清理：Workbench 工具会剔除
+一批旧版“看起来通用、实际没人接”的字段（`TRAP_FIELDS`，写在 `packages/shell/src/session/tool.ts` 里），
+并在返回文本顶部列出被忽略项，避免静默丢参。业务语义校验仍由插件在 `execute` 里完成——这也是
 `actions.help` 必须准确的原因。
 
 HTTP 入口、审计写入时机、来源校验与注册表覆盖语义的逐行取证见 [专题 15：Action 分发器](15-Action分发器.md)。
@@ -174,8 +247,64 @@ HTTP 入口、审计写入时机、来源校验与注册表覆盖语义的逐行
 | 界面渲染 | 拿 `result`；`text` 只用于日志或纯文本场景 |
 | agent 输出 | 用 `render(result)`；缺省 `JSON.stringify` 一行 |
 | 业务校验失败 | `execute` 里 `throw new Error("可读原因")`；界面 RPC 返回 `{ ok:false, error }` |
-| agent 可见的错误 | `actionErrorText()`（[`action-output.ts:1`](../../packages/shell/src/actions/action-output.ts#L1)）会保留 `code` 与 `details` 字段，便于区分“参数错”和“被权限挡下” |
+| agent 可见的错误 | `actionErrorText()`（`packages/shell/src/actions/action-output.ts`）会保留 `code` 与 `details` 字段，便于区分“参数错”和“被权限挡下” |
 | 权限类错误 | `code = ACTION_ORIGIN_DENIED / ACTION_UI_ONLY`，并带 `details`（action、origin、allowed），见 09 章 |
+
+### 5.1 一次调用可能在哪一步失败
+
+错误来源有六处，**只有第一处在 HTTP 路由层，其余五处都在 `invoke` 的 try 里**，所以界面看到的
+状态码只有 404 与 500 两种，真正的区分靠 `error` 文本里的 `code`：
+
+```mermaid
+flowchart TD
+    H["POST /workbench/api/domains/:id/actions/:name"] --> R1{"域存在且 action 属于该域"}
+    R1 -->|"否"| E404["HTTP 404：业务插件未注册该 action"]
+    R1 -->|"是"| INV["invoke 开始，进入 try"]
+    INV --> A1{"action 在注册表里存在"}
+    A1 -->|"否"| E500A["HTTP 500：没有业务插件注册 action"]
+    A1 -->|"是"| A2{"agent 且 policy.allows 通过"}
+    A2 -->|"否"| E500B["HTTP 500：ACTION_ROLE_STALE 或 ACTION_PLAN_READ_ONLY"]
+    A2 -->|"是"| A3{"effective 含本次 origin"}
+    A3 -->|"否"| E500C["HTTP 500：ACTION_ORIGIN_DENIED"]
+    A3 -->|"是"| A4{"input 校验有 issue"}
+    A4 -->|"否"| RUN["execute 执行"]
+    A4 -->|"warn 模式"| WARN["console.warn 并写 ok:false 审计，继续执行"]
+    A4 -->|"enforce 模式"| E500D["HTTP 500：INVALID_ARGS"]
+    WARN --> RUN
+    RUN -->|"抛错"| E500E["HTTP 500：原始 Error 文本"]
+    RUN -->|"返回 result"| RND{"render 抛错"}
+    RND -->|"是"| E500F["HTTP 500：渲染错误同上抛"]
+    RND -->|"否"| OK["HTTP 200：ok/result/text"]
+```
+
+**怎么读**：菱形 `R1` 在 `packages/shell/src/infra/network.ts` 的 `installNetwork`，
+它用的是 `actionNames()` 的归属而不是 `findActionDef`，所以“域对不对”和“action 存不存在”是两次
+独立判断：一个真实存在但属于别的域的 action，从这里进也会 404。菱形 `A1` 之后才轮到
+`invokeAction` 的三道门（`packages/shell/src/actions/actions.ts`）；
+`A1` 判否时那三道门**全部提前放行**（`findActionDef` 找不到就 return），错误留到最后的分发失败分支
+（`invokeAction` 末尾的 `throw`）。`A4` 有两条出边，是这套模型里唯一
+“失败但继续执行”的分支。
+
+### 5.2 错误码表
+
+`code` 只出现在 `Error` 对象上，HTTP 层统一转成 `{ ok:false, error }` 文本
+（`packages/shell/src/infra/network.ts` 的 `installNetwork`）；`actionErrorText()`
+会把 `code` 与 `details` 拼进文本，所以 agent 侧能直接读到。审计列表示“这条失败会不会落 `audit_log`”：
+
+| code | 谁抛 | 触发条件 | HTTP | 审计 |
+| --- | --- | --- | --- | --- |
+| 无（纯错误文本） | `installNetwork` | 域不存在，或 action 不属于该域 | 404 | 不写（没进 `invoke`） |
+| 无（纯错误文本） | `invokeAction` | 名字在注册表里完全不存在 | 500 | 写（`audited` 为真时） |
+| `ACTION_ROLE_STALE` / `ACTION_PLAN_READ_ONLY` | `packages/shell/src/session/tool-policy.ts` 的 `rejection` | agent 角色版本失效、计划模式调非只读 action | 500 | 写（`isPolicyDenied` 命中，`force:true`） |
+| `ACTION_ORIGIN_DENIED` | `packages/shell/src/actions/actions.ts` 的 `originDeniedError` | 生效来源集合不含本次 `origin` | 500 | 写（同上） |
+| `ACTION_UI_ONLY` | `packages/shell/src/actions/actions.ts` 的 `uiOnlyError` | action 内又做了一次“只许界面”的判断 | 500 | 写（同上） |
+| `INVALID_ARGS` | `packages/shell/src/actions/validate-hook.ts` 的 `assertArgsValid` | `WB_ACTION_VALIDATE=enforce` 且入参不合 `input` | 500 | 写（普通失败路径） |
+| 无（`【入参告警，未拦截】` 前缀） | `packages/shell/src/actions/validate-hook.ts` 的 `assertArgsValid` | `warn` 模式入参不合 schema，调用继续 | 200 | 额外写一条 `ok:false`（`force:true`） |
+
+表里没有 `ACTION_ROLE_DENIED` 与 `ACTION_AGENT_DISABLED`：两者都只出现在
+`packages/shell/src/actions/actions.ts` 的 `isPolicyDenied` 白名单里
+（前者是角色按动作拦截的历史兼容，后者已被 `ACTION_ORIGIN_DENIED` 取代），源码里**没有任何抛出点**，
+`packages/shell/src/session/tool.ts` 的工具描述（`installWorkbenchTools`）也还留着旧说法，读到不必去找。
 
 分页类 action 一律返回 `{ items, total, page, pageSize, pageable: true }` 这类显式结构，
 不要只回数组——Action 权限页与数据页按字段名取值，数组会被当成空列表。
@@ -193,6 +322,48 @@ HTTP 入口、审计写入时机、来源校验与注册表覆盖语义的逐行
    `scripts/test-origin-decls.mjs` 会比对两者；声明少了会让 guard 里写着的来源永远调不通。
 3. **`sync` 必须显式声明**。默认集合里没有 sync，避免旧版本客户端替别的设备改数据。
 
+### 6.1 为什么「同一个 action 不能自己声明来源」
+
+因为来源不是 action 的属性，而是**调用点的字面量**：`invoke(action, args, origin)` 的第三个参数
+由调用方写死。action 只能声明「我最多接受哪些来源」，最终放不放行由「声明上界 ∩ 本机开关」算出来的
+**生效集合**与被写死的那个字面量比较决定，两者在图上永远不会相交：
+
+```mermaid
+flowchart LR
+    subgraph DECL["声明面：跟着代码走，进备份与云同步"]
+        O1["origins：支持来源上界"]
+        O2["originsDefault：默认启用子集"]
+    end
+    subgraph LOCAL["本机面：meta 表，不进备份"]
+        M1["config.wb-shell.actionOrigins.域.动作"]
+        M2["pinned：如 actions.setActionOrigins 固定 ui"]
+    end
+    subgraph CALL["代码面：调用点写死的字面量"]
+        C1["installNetwork 传 ui"]
+        C2["installWorkbenchTools 传 agent"]
+        C3["setupApi 传 plugin"]
+        C4["queryDomain 传 plugin"]
+    end
+    O1 --> EFF["effective：上界 与 本机覆盖 求交"]
+    O2 --> EFF
+    M1 --> EFF
+    M2 --> EFF
+    EFF --> GATE{"effective 含调用点 origin"}
+    C1 --> GATE
+    C2 --> GATE
+    C3 --> GATE
+    C4 --> GATE
+    GATE -->|"含"| PASS["放行，进入 execute"]
+    GATE -->|"不含"| DENY["ACTION_ORIGIN_DENIED"]
+```
+
+**怎么读**：三个 subgraph 之间**没有一条边从代码面指向声明面**——这正是设计要点。`DECL` 与
+`LOCAL` 只在 `packages/shell/src/actions/origin-access.ts` 的 `effective()` 里汇合，`CALL` 只在 `assertOriginAllowed` 的最后一步参与比较
+（`packages/shell/src/actions/actions.ts` 的 `assertOriginAllowed`）。如果让 action 自己
+“声明本次来源”，等于让被调用方给自己发通行证：审计里的 `actor`、agent 只读策略、UI-only 这些
+**依赖来源的判定**会全部失真。所以 `ctx.origin` 只读，插件要更严只能再收窄
+（`ACTION_UI_ONLY` 那条路），不能放宽。
+
 ## 7. 常见失败与定位
 
 | 现象 | 原因 | 去哪儿看 |
@@ -201,6 +372,7 @@ HTTP 入口、审计写入时机、来源校验与注册表覆盖语义的逐行
 | 「不允许 agent 来源调用」 | 生效来源集合里没有 agent（声明没写或用户关了） | Action 权限页看来源开关（支持/默认/生效）；`audit.list` 看被拒记录 |
 | agent 看不到但界面能用 | 同一原因，`actions.list` 对 agent 会隐藏不可调的 action | 09 章第 3 节 |
 | 参数“传了没生效” | 字段不在 schema 里，被当成旧版通用字段忽略 | Workbench 工具返回顶部的「已忽略」提示 |
+| 入参明明不合 schema 却成功了 | 默认 `warn` 模式只告警不拦 | `audit.list` 搜「入参告警，未拦截」 |
 | 界面白屏或空列表 | 把 `{ ok, result }` 整包当数据，或把工厂当组件渲染 | 见[07 章第 6 节](07-视图与跨插件界面.md)与宿主页面实现 |
 | 声明的参数从不被读 | schema 与实现漂移 | `node scripts/audit-actions.mjs` 会直接指出 |
 
@@ -218,4 +390,4 @@ pnpm test:audit                       # 审计采集与脱敏
 
 ---
 
-[SDK 契约](../../packages/sdk/src/index.ts) · [分发实现](../../packages/shell/src/actions/actions.ts) · [共享 Action 视图](../../packages/addons/lib/action-schema-view.cjs) · [回到架构入口](../ARCHITECTURE.md)
+[SDK 契约](../../packages/sdk/src/index.ts) · [分发实现](../../packages/shell/src/actions/actions.ts) · [入参校验](../../packages/shell/src/actions/validate-args.ts) · [共享 Action 视图](../../packages/addons/lib/action-schema-view.cjs) · [回到架构入口](../ARCHITECTURE.md)
