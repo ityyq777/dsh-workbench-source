@@ -153,6 +153,8 @@ module.exports = baseStyles(PREFIX).concat([
   ".wbdt-pwd-meta .wbdt-pill-weak{color:var(--wb-danger);border-color:var(--wb-danger)}",
   ".wbdt-pwd-meta .wbdt-pill-medium{color:var(--wb-warn);border-color:var(--wb-warn)}",
   ".wbdt-pwd-meta .wbdt-pill-strong{color:var(--wb-ok);border-color:var(--wb-ok)}",
+  ".wbdt-delim-input{width:74px;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:5px 8px;font-family:" + MONO + ";font-size:12px;outline:none}",
+  ".wbdt-delim-input:focus-visible{border-color:var(--wb-accent)}",
 
   "@media(max-width:640px){.wbdt-btn-text{display:none}.wbdt-btn{padding:5px 8px}.wbdt-editor-foot{font-size:10px}.wbdt-toolbar-sep{display:none}}",
 ].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []));

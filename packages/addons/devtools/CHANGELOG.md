@@ -1,7 +1,13 @@
 # 开发者工具插件 CHANGELOG
 
-> 包名：`dsh-workbench-devtools`；当前版本：0.2.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-devtools`；当前版本：0.3.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.3.0 — 2026-12-06
+- 新增 CSV ↔ JSON、TSV ↔ JSON / CSV、TXT ↔ JSON 三个表格互转单元，共用 `units/shared/table.cjs` 内核。
+- 表格内核支持 RFC 4180 引号（含换行单元格）、多字符分隔符、首行表头开关与单元格类型还原（数字/布尔/null/嵌套 JSON）。
+- TXT 单元支持预设分隔符与自定义分隔符（最多 3 个字符，默认英文逗号），符合「每行一条 JSON 对象、字段可指定分隔符」的口径。
+- 新增 `test/table.test.mjs` 7 个用例，覆盖引号往返、TSV⇄CSV、键并集、类型还原与异常输入。
 
 ## 0.2.0 — 2026-12-06
 - 新增加密工具分组：哈希 / HMAC、AES/DES 加解密、RSA 密钥对、bcrypt 哈希、密码生成器五个单元。

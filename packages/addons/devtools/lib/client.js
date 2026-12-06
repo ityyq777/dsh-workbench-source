@@ -1147,17 +1147,98 @@ var init_dice_5 = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table.mjs
+var table_exports = {};
+__export(table_exports, {
+  __iconData: () => __iconData28,
+  default: () => Table
+});
+var __iconData28, Table;
+var init_table = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table.mjs"() {
+    init_createLucideIcon();
+    __iconData28 = {
+      name: "table",
+      size: 24,
+      node: [
+        ["path", { d: "M12 3v18", key: "108xh3" }],
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
+        ["path", { d: "M3 9h18", key: "1pudct" }],
+        ["path", { d: "M3 15h18", key: "5xshup" }]
+      ]
+    };
+    __iconData28.node;
+    Table = createLucideIcon(__iconData28);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file-text.mjs
+var file_text_exports = {};
+__export(file_text_exports, {
+  __iconData: () => __iconData29,
+  default: () => FileText
+});
+var __iconData29, FileText;
+var init_file_text = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file-text.mjs"() {
+    init_createLucideIcon();
+    __iconData29 = {
+      name: "file-text",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
+            key: "1oefj6"
+          }
+        ],
+        ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }],
+        ["path", { d: "M10 9H8", key: "b1mrlr" }],
+        ["path", { d: "M16 13H8", key: "t4e002" }],
+        ["path", { d: "M16 17H8", key: "z1uh3a" }]
+      ]
+    };
+    __iconData29.node;
+    FileText = createLucideIcon(__iconData29);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table-2.mjs
+var table_2_exports = {};
+__export(table_2_exports, {
+  __iconData: () => __iconData30,
+  default: () => Table2
+});
+var __iconData30, Table2;
+var init_table_2 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table-2.mjs"() {
+    init_createLucideIcon();
+    __iconData30 = {
+      name: "table-2",
+      size: 24,
+      node: [
+        ["path", { d: "M3 9h18", key: "1pudct" }],
+        ["path", { d: "M9 3v18", key: "fh3hqa" }],
+        ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", key: "h1oib" }]
+      ]
+    };
+    __iconData30.node;
+    Table2 = createLucideIcon(__iconData30);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/lock.mjs
 var lock_exports = {};
 __export(lock_exports, {
-  __iconData: () => __iconData28,
+  __iconData: () => __iconData31,
   default: () => Lock
 });
-var __iconData28, Lock;
+var __iconData31, Lock;
 var init_lock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/lock.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData31 = {
       name: "lock",
       size: 24,
       node: [
@@ -1165,22 +1246,22 @@ var init_lock = __esm({
         ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
       ]
     };
-    __iconData28.node;
-    Lock = createLucideIcon(__iconData28);
+    __iconData31.node;
+    Lock = createLucideIcon(__iconData31);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/key-round.mjs
 var key_round_exports = {};
 __export(key_round_exports, {
-  __iconData: () => __iconData29,
+  __iconData: () => __iconData32,
   default: () => KeyRound
 });
-var __iconData29, KeyRound;
+var __iconData32, KeyRound;
 var init_key_round = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/key-round.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData32 = {
       name: "key-round",
       size: 24,
       node: [
@@ -1194,8 +1275,8 @@ var init_key_round = __esm({
         ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor", key: "w0ekpg" }]
       ]
     };
-    __iconData29.node;
-    KeyRound = createLucideIcon(__iconData29);
+    __iconData32.node;
+    KeyRound = createLucideIcon(__iconData32);
   }
 });
 
@@ -1234,6 +1315,9 @@ var require_icons2 = __commonJS({
         code: (init_code(), __toCommonJS(code_exports)).default,
         hash: (init_hash(), __toCommonJS(hash_exports)).default,
         dice: (init_dice_5(), __toCommonJS(dice_5_exports)).default,
+        table: (init_table(), __toCommonJS(table_exports)).default,
+        "file-text": (init_file_text(), __toCommonJS(file_text_exports)).default,
+        "table-2": (init_table_2(), __toCommonJS(table_2_exports)).default,
         lock: (init_lock(), __toCommonJS(lock_exports)).default,
         key: (init_key_round(), __toCommonJS(key_round_exports)).default
       },
@@ -1855,6 +1939,8 @@ var require_styles = __commonJS({
       ".wbdt-pwd-meta .wbdt-pill-weak{color:var(--wb-danger);border-color:var(--wb-danger)}",
       ".wbdt-pwd-meta .wbdt-pill-medium{color:var(--wb-warn);border-color:var(--wb-warn)}",
       ".wbdt-pwd-meta .wbdt-pill-strong{color:var(--wb-ok);border-color:var(--wb-ok)}",
+      ".wbdt-delim-input{width:74px;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:5px 8px;font-family:" + MONO + ";font-size:12px;outline:none}",
+      ".wbdt-delim-input:focus-visible{border-color:var(--wb-accent)}",
       "@media(max-width:640px){.wbdt-btn-text{display:none}.wbdt-btn{padding:5px 8px}.wbdt-editor-foot{font-size:10px}.wbdt-toolbar-sep{display:none}}"
     ].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []));
   }
@@ -1972,6 +2058,55 @@ var require_i18n = __commonJS({
       pwdEntropy: "\u7EA6 %s bit \u71B5",
       pwdAlphabet: "\u5B57\u7B26\u96C6 %s \u4E2A",
       pwdNote: "\u4F7F\u7528 crypto.getRandomValues \u751F\u6210\uFF0C\u7ED3\u679C\u4E0D\u4E0A\u4F20\u3001\u4E0D\u4FDD\u5B58\uFF1B\u5173\u95ED\u6700\u540E\u4E00\u4E2A\u5B57\u7B26\u96C6\u65F6\u4F1A\u4FDD\u7559\u81F3\u5C11\u4E00\u4E2A\u3002",
+      unitCsv: "CSV \u2194 JSON",
+      unitCsvDesc: "\u9017\u53F7\u5206\u9694\u8868\u683C\u4E0E JSON \u5BF9\u8C61\u6570\u7EC4\u4E92\u8F6C",
+      csvToCsv: "JSON \u2192 CSV",
+      csvToJson: "CSV \u2192 JSON",
+      csvHeader: "\u9996\u884C\u4E3A\u5B57\u6BB5\u540D",
+      csvInputJson: "JSON \u8F93\u5165",
+      csvInputCsv: "CSV \u8F93\u5165",
+      csvOutput: "\u7ED3\u679C",
+      csvEmptyOutput: "\u7ED3\u679C\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
+      csvBad: "\u8F6C\u6362\u5931\u8D25\uFF1A",
+      csvEmpty: "\u6CA1\u6709\u53EF\u8F6C\u6362\u7684\u6570\u636E",
+      csvNeedArray: "\u9700\u8981\u4E00\u4E2A\u5BF9\u8C61\u6216\u5BF9\u8C61\u6570\u7EC4",
+      csvNeedObjects: "\u6570\u7EC4\u91CC\u6BCF\u4E00\u9879\u90FD\u5FC5\u987B\u662F\u5BF9\u8C61",
+      csvNoDelimiter: "\u5206\u9694\u7B26\u4E0D\u80FD\u4E3A\u7A7A",
+      csvNote: "\u6309 RFC 4180 \u5904\u7406\u5F15\u53F7\uFF1B\u5D4C\u5957\u5BF9\u8C61/\u6570\u7EC4\u5199\u6210 JSON \u6587\u672C\uFF0C\u53EF\u539F\u6837\u8F6C\u56DE\u3002",
+      csvJsonPlaceholder: '[{"name":"\u5F20\u4E09","age":18,"city":"\u676D\u5DDE"}]',
+      csvCsvPlaceholder: "name,age,city\n\u5F20\u4E09,18,\u676D\u5DDE",
+      unitTxt: "TXT \u2194 JSON",
+      unitTxtDesc: "\u6BCF\u884C\u4E00\u6761\u8BB0\u5F55\u3001\u5206\u9694\u7B26\u53EF\u6307\u5B9A\u7684\u6587\u672C\u4E0E JSON \u4E92\u8F6C",
+      txtToTxt: "JSON \u2192 TXT",
+      txtToJson: "TXT \u2192 JSON",
+      txtDelimiter: "\u5206\u9694\u7B26",
+      txtComma: "\u9017\u53F7 ,",
+      txtTab: "\u5236\u8868\u7B26 Tab",
+      txtPipe: "\u7AD6\u7EBF |",
+      txtSemicolon: "\u5206\u53F7 ;",
+      txtCustom: "\u81EA\u5B9A\u4E49",
+      txtCustomPlaceholder: "\u6700\u591A 3 \u4E2A\u5B57\u7B26",
+      txtHeader: "\u9996\u884C\u4E3A\u5B57\u6BB5\u540D",
+      txtInputJson: "JSON \u8F93\u5165",
+      txtInputTxt: "\u6587\u672C\u8F93\u5165",
+      txtOutput: "\u7ED3\u679C",
+      txtEmptyOutput: "\u7ED3\u679C\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
+      txtBad: "\u8F6C\u6362\u5931\u8D25\uFF1A",
+      txtEmpty: "\u6CA1\u6709\u53EF\u8F6C\u6362\u7684\u6570\u636E",
+      txtNote: "\u6BCF\u884C\u4E00\u6761\u8BB0\u5F55\uFF0C\u5B57\u6BB5\u7528\u4E0A\u9762\u7684\u5206\u9694\u7B26\uFF1B\u542B\u5206\u9694\u7B26/\u5F15\u53F7/\u6362\u884C\u7684\u5355\u5143\u683C\u4F1A\u81EA\u52A8\u52A0\u5F15\u53F7\u3002",
+      txtJsonPlaceholder: '[{"name":"\u5F20\u4E09","age":18}]',
+      txtTextPlaceholder: "name,age\n\u5F20\u4E09,18",
+      unitTsv: "TSV \u2194 JSON / CSV",
+      unitTsvDesc: "\u5236\u8868\u7B26\u8868\u683C\u4E0E JSON\u3001CSV \u4E92\u8F6C",
+      tsvInputTsv: "TSV \u8F93\u5165",
+      tsvInputJson: "JSON \u8F93\u5165",
+      tsvInputCsv: "CSV \u8F93\u5165",
+      tsvOutput: "\u7ED3\u679C",
+      tsvBad: "\u8F6C\u6362\u5931\u8D25\uFF1A",
+      tsvNote: "TSV \u7528\u5236\u8868\u7B26\u5206\u9694\uFF1B\u4E0E CSV \u4E92\u8F6C\u65F6\u53EA\u66FF\u6362\u5206\u9694\u7B26\uFF0C\u5355\u5143\u683C\u5185\u5BB9\u4E0D\u53D8\u3002",
+      tsvTsvPlaceholder: "name	age\n\u5F20\u4E09	18",
+      tsvCsvPlaceholder: "name,age\n\u5F20\u4E09,18",
+      tsvJsonPlaceholder: '[{"name":"\u5F20\u4E09","age":18}]',
       placeholderUnit: "\u8BE5\u5DE5\u5177\u8FD8\u5728\u5F00\u53D1\u4E2D",
       copy: "\u590D\u5236",
       copied: "\u5DF2\u590D\u5236",
@@ -2160,6 +2295,55 @@ var require_i18n = __commonJS({
       pwdEntropy: "~%s bits of entropy",
       pwdAlphabet: "%s characters",
       pwdNote: "Generated with crypto.getRandomValues, never uploaded or stored; at least one charset stays on.",
+      unitCsv: "CSV \u2194 JSON",
+      unitCsvDesc: "Convert comma-separated tables to and from JSON object arrays",
+      csvToCsv: "JSON \u2192 CSV",
+      csvToJson: "CSV \u2192 JSON",
+      csvHeader: "First row is header",
+      csvInputJson: "JSON input",
+      csvInputCsv: "CSV input",
+      csvOutput: "Result",
+      csvEmptyOutput: "Result appears here",
+      csvBad: "Conversion failed: ",
+      csvEmpty: "Nothing to convert",
+      csvNeedArray: "Expect an object or an array of objects",
+      csvNeedObjects: "Every array item must be an object",
+      csvNoDelimiter: "Delimiter must not be empty",
+      csvNote: "Quotes follow RFC 4180; nested objects/arrays are written as JSON text and round-trip back.",
+      csvJsonPlaceholder: '[{"name":"Ada","age":36,"city":"Hangzhou"}]',
+      csvCsvPlaceholder: "name,age,city\nAda,36,Hangzhou",
+      unitTxt: "TXT \u2194 JSON",
+      unitTxtDesc: "One record per line with a configurable delimiter",
+      txtToTxt: "JSON \u2192 TXT",
+      txtToJson: "TXT \u2192 JSON",
+      txtDelimiter: "Delimiter",
+      txtComma: "Comma ,",
+      txtTab: "Tab",
+      txtPipe: "Pipe |",
+      txtSemicolon: "Semicolon ;",
+      txtCustom: "Custom",
+      txtCustomPlaceholder: "Up to 3 chars",
+      txtHeader: "First row is header",
+      txtInputJson: "JSON input",
+      txtInputTxt: "Text input",
+      txtOutput: "Result",
+      txtEmptyOutput: "Result appears here",
+      txtBad: "Conversion failed: ",
+      txtEmpty: "Nothing to convert",
+      txtNote: "One record per line; cells containing the delimiter, quotes or newlines are quoted automatically.",
+      txtJsonPlaceholder: '[{"name":"Ada","age":36}]',
+      txtTextPlaceholder: "name,age\nAda,36",
+      unitTsv: "TSV \u2194 JSON / CSV",
+      unitTsvDesc: "Convert tab-separated tables to and from JSON and CSV",
+      tsvInputTsv: "TSV input",
+      tsvInputJson: "JSON input",
+      tsvInputCsv: "CSV input",
+      tsvOutput: "Result",
+      tsvBad: "Conversion failed: ",
+      tsvNote: "TSV uses tabs; CSV conversion only swaps the separator, cell content is untouched.",
+      tsvTsvPlaceholder: "name	age\nAda	36",
+      tsvCsvPlaceholder: "name,age\nAda,36",
+      tsvJsonPlaceholder: '[{"name":"Ada","age":36}]',
       placeholderUnit: "This tool is not ready yet",
       copy: "Copy",
       copied: "Copied",
@@ -3721,6 +3905,813 @@ var require_json = __commonJS({
             })
           )
         )
+      );
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/shared/table.cjs
+var require_table = __commonJS({
+  "packages/addons/devtools/client/units/shared/table.cjs"(exports2, module2) {
+    "use strict";
+    function coerce(word) {
+      if (word === "") return null;
+      if (word === "null") return null;
+      if (word === "true") return true;
+      if (word === "false") return false;
+      if (/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(word)) return Number(word);
+      var first = word.charAt(0);
+      if (first === "{" || first === "[") {
+        try {
+          return JSON.parse(word);
+        } catch (err) {
+          return word;
+        }
+      }
+      return word;
+    }
+    function cell(value) {
+      if (value === null || value === void 0) return "";
+      if (typeof value === "string") return value;
+      if (typeof value === "number" || typeof value === "boolean") return String(value);
+      try {
+        return JSON.stringify(value);
+      } catch (err) {
+        return String(value);
+      }
+    }
+    function parseDelimited(text, opts) {
+      var options = opts || {};
+      var delimiter = options.delimiter === void 0 ? "," : options.delimiter;
+      var quote = options.quote === void 0 ? '"' : options.quote;
+      var header = options.header !== false;
+      var body = String(text === void 0 || text === null ? "" : text);
+      if (!body.trim()) return { ok: false, error: { message: "empty", line: 0 } };
+      if (!delimiter) return { ok: false, error: { message: "no-delimiter", line: 0 } };
+      var records = [];
+      var record = [];
+      var field = "";
+      var line = 1;
+      var i = 0;
+      while (i < body.length) {
+        var ch = body.charAt(i);
+        if (ch === quote) {
+          i += 1;
+          while (i < body.length) {
+            var c = body.charAt(i);
+            if (c === quote) {
+              if (body.charAt(i + 1) === quote) {
+                field += quote;
+                i += 2;
+                continue;
+              }
+              i += 1;
+              break;
+            }
+            if (c === "\n") line += 1;
+            field += c;
+            i += 1;
+          }
+          continue;
+        }
+        if (body.startsWith(delimiter, i)) {
+          record.push(field);
+          field = "";
+          i += delimiter.length;
+          continue;
+        }
+        if (ch === "\r" && body.charAt(i + 1) === "\n") {
+          record.push(field);
+          records.push(record);
+          record = [];
+          field = "";
+          line += 1;
+          i += 2;
+          continue;
+        }
+        if (ch === "\n") {
+          record.push(field);
+          records.push(record);
+          record = [];
+          field = "";
+          line += 1;
+          i += 1;
+          continue;
+        }
+        field += ch;
+        i += 1;
+      }
+      if (field !== "" || record.length > 0) {
+        record.push(field);
+        records.push(record);
+      }
+      records = records.filter(function(row) {
+        return row.some(function(word) {
+          return word !== "";
+        });
+      });
+      if (records.length === 0) return { ok: false, error: { message: "empty", line: 0 } };
+      var keys;
+      var rows;
+      if (header) {
+        keys = records[0];
+        rows = records.slice(1);
+      } else {
+        keys = records[0].map(function(_, index) {
+          return "col" + (index + 1);
+        });
+        rows = records;
+      }
+      return { ok: true, keys, rows };
+    }
+    function formatDelimited(keys, rows, opts) {
+      var options = opts || {};
+      var delimiter = options.delimiter === void 0 ? "," : options.delimiter;
+      var quote = options.quote === void 0 ? '"' : options.quote;
+      var header = options.header !== false;
+      var lines = [];
+      var needToQuote = function(text) {
+        if (!quote) return false;
+        if (text.indexOf(delimiter) >= 0) return true;
+        if (text.indexOf(quote) >= 0) return true;
+        if (text.indexOf("\n") >= 0 || text.indexOf("\r") >= 0) return true;
+        return text !== text.trim();
+      };
+      var encode = function(value) {
+        var text = cell(value);
+        if (!needToQuote(text)) return text;
+        return quote + text.split(quote).join(quote + quote) + quote;
+      };
+      if (header) {
+        lines.push(
+          keys.map(encode).join(delimiter)
+        );
+      }
+      (rows || []).forEach(function(row) {
+        lines.push(
+          (row || []).map(encode).join(delimiter)
+        );
+      });
+      return lines.join("\n") + "\n";
+    }
+    function rowsFromJson(value) {
+      var list;
+      if (Array.isArray(value)) list = value;
+      else if (value && typeof value === "object") list = [value];
+      else return { ok: false, error: { message: "need-array" } };
+      if (list.length === 0) return { ok: false, error: { message: "empty-array" } };
+      if (!list.every(function(item) {
+        return item && typeof item === "object" && !Array.isArray(item);
+      })) {
+        return { ok: false, error: { message: "need-objects" } };
+      }
+      var keys = [];
+      var seen = /* @__PURE__ */ Object.create(null);
+      list.forEach(function(item) {
+        Object.keys(item).forEach(function(key) {
+          if (!seen[key]) {
+            seen[key] = true;
+            keys.push(key);
+          }
+        });
+      });
+      var rows = list.map(function(item) {
+        return keys.map(function(key) {
+          return cell(item[key]);
+        });
+      });
+      return { ok: true, keys, rows };
+    }
+    function jsonFromRows(keys, rows) {
+      return (rows || []).map(function(row) {
+        var out = {};
+        keys.forEach(function(key, index) {
+          var word = row[index] === void 0 ? "" : row[index];
+          if (word === "" && index >= row.length) return;
+          Object.defineProperty(out, key, {
+            value: coerce(word),
+            enumerable: true,
+            writable: true,
+            configurable: true
+          });
+        });
+        return out;
+      });
+    }
+    module2.exports = {
+      coerce,
+      cell,
+      parseDelimited,
+      formatDelimited,
+      rowsFromJson,
+      jsonFromRows
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/csv/index.cjs
+var require_csv = __commonJS({
+  "packages/addons/devtools/client/units/csv/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var table = require_table();
+    var C = require_common();
+    var i18n = require_i18n();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var DIRECTIONS = ["json2csv", "csv2json"];
+    var INVERSE = { json2csv: "csv2json", csv2json: "json2csv" };
+    function reasonOf(code, T) {
+      if (code === "need-array") return T.csvNeedArray;
+      if (code === "need-objects") return T.csvNeedObjects;
+      if (code === "empty-array") return T.csvEmpty;
+      if (code === "empty") return T.csvEmpty;
+      if (code === "no-delimiter") return T.csvNoDelimiter;
+      return code;
+    }
+    function convert(direction, text, header) {
+      if (!text.trim()) return { ok: true, value: "" };
+      if (direction === "json2csv") {
+        var parsed;
+        try {
+          parsed = { ok: true, value: JSON.parse(text) };
+        } catch (error) {
+          return { ok: false, error: { message: error.message } };
+        }
+        var rows = table.rowsFromJson(parsed.value);
+        if (!rows.ok) return { ok: false, error: rows.error };
+        return { ok: true, value: table.formatDelimited(rows.keys, rows.rows, { delimiter: ",", header }) };
+      }
+      var sheet = table.parseDelimited(text, { delimiter: ",", header });
+      if (!sheet.ok) return { ok: false, error: sheet.error };
+      var list = table.jsonFromRows(sheet.keys, sheet.rows);
+      return { ok: true, value: JSON.stringify(list, null, 2) };
+    }
+    module2.exports = function CsvUnit(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var T = i18n.pick(lang);
+      var Icon2 = ui2.Icon;
+      var [direction, setDirection] = React2.useState("json2csv");
+      var [text, setText] = React2.useState("");
+      var [header, setHeader] = React2.useState(true);
+      var [copied, setCopied] = React2.useState("");
+      var result = React2.useMemo(
+        function() {
+          return convert(direction, text, header);
+        },
+        [direction, text, header]
+      );
+      var output = result.ok ? result.value : "";
+      var errorText = result.ok ? "" : reasonOf(result.error.message, T);
+      var placeholder = direction === "json2csv" ? T.csvJsonPlaceholder : T.csvCsvPlaceholder;
+      function copyResult() {
+        if (!output) return;
+        copyText(output).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      return h(
+        "div",
+        { className: "wbdt-conv wbdt-csv" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "div",
+            { className: "wbdt-seg-group", role: "group", "aria-label": T.unitCsv },
+            DIRECTIONS.map(function(id) {
+              return h(
+                "button",
+                {
+                  key: id,
+                  type: "button",
+                  className: "wbdt-seg" + (direction === id ? " is-on" : ""),
+                  "aria-pressed": direction === id,
+                  onClick: function() {
+                    setDirection(id);
+                  }
+                },
+                id === "json2csv" ? T.csvToCsv : T.csvToJson
+              );
+            })
+          ),
+          h(C.Switch, {
+            h,
+            checked: header,
+            label: T.csvHeader,
+            onChange: function(next) {
+              setHeader(next);
+            }
+          }),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !output,
+              title: T.convSwap,
+              onClick: function() {
+                setText(output);
+                setDirection(INVERSE[direction]);
+              }
+            },
+            h(Icon2, { name: "arrow-right-left", size: 13 }),
+            T.convSwap
+          ),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !text,
+              title: T.clear,
+              onClick: function() {
+                setText("");
+              }
+            },
+            h(Icon2, { name: "eraser", size: 13 }),
+            T.clear
+          ),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
+        ),
+        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.csvBad + errorText }),
+        h(
+          "div",
+          { className: "wbdt-enc-grid" },
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, direction === "json2csv" ? T.csvInputJson : T.csvInputCsv)),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: text,
+              placeholder,
+              spellCheck: false,
+              "aria-label": direction === "json2csv" ? T.csvInputJson : T.csvInputCsv,
+              onChange: function(event) {
+                setText(event.target.value);
+              }
+            })
+          ),
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h(
+              "header",
+              { className: "wbdt-enc-head" },
+              h("span", null, T.csvOutput),
+              h(
+                C.Btn,
+                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
+                h(Icon2, { name: "copy", size: 13 }),
+                T.copy
+              )
+            ),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: output,
+              readOnly: true,
+              placeholder: T.csvEmptyOutput,
+              spellCheck: false,
+              "aria-label": T.csvOutput
+            })
+          )
+        ),
+        h("div", { className: "wbdt-hash-note" }, T.csvNote)
+      );
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/tsv/index.cjs
+var require_tsv = __commonJS({
+  "packages/addons/devtools/client/units/tsv/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var table = require_table();
+    var C = require_common();
+    var i18n = require_i18n();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var TAB = "	";
+    var COMMA = ",";
+    var DIRECTIONS = ["tsv2json", "json2tsv", "tsv2csv", "csv2tsv"];
+    var INVERSE = { tsv2json: "json2tsv", json2tsv: "tsv2json", tsv2csv: "csv2tsv", csv2tsv: "tsv2csv" };
+    function reasonOf(code, T) {
+      if (code === "need-array") return T.csvNeedArray;
+      if (code === "need-objects") return T.csvNeedObjects;
+      if (code === "empty-array" || code === "empty") return T.csvEmpty;
+      if (code === "no-delimiter") return T.csvNoDelimiter;
+      return code;
+    }
+    function convert(direction, text, header) {
+      if (!text.trim()) return { ok: true, value: "" };
+      var sheet;
+      if (direction === "tsv2json") {
+        sheet = table.parseDelimited(text, { delimiter: TAB, header });
+        if (!sheet.ok) return { ok: false, error: sheet.error };
+        return { ok: true, value: JSON.stringify(table.jsonFromRows(sheet.keys, sheet.rows), null, 2) };
+      }
+      if (direction === "tsv2csv" || direction === "csv2tsv") {
+        var from = direction === "tsv2csv" ? TAB : COMMA;
+        var to = direction === "tsv2csv" ? COMMA : TAB;
+        sheet = table.parseDelimited(text, { delimiter: from, header: true });
+        if (!sheet.ok) return { ok: false, error: sheet.error };
+        return { ok: true, value: table.formatDelimited(sheet.keys, sheet.rows, { delimiter: to, header }) };
+      }
+      var parsed;
+      try {
+        parsed = { ok: true, value: JSON.parse(text) };
+      } catch (error) {
+        return { ok: false, error: { message: error.message } };
+      }
+      var rows = table.rowsFromJson(parsed.value);
+      if (!rows.ok) return { ok: false, error: rows.error };
+      return {
+        ok: true,
+        value: table.formatDelimited(rows.keys, rows.rows, { delimiter: direction === "json2tsv" ? TAB : COMMA, header })
+      };
+    }
+    var LABELS = {
+      tsv2json: "TSV \u2192 JSON",
+      json2tsv: "JSON \u2192 TSV",
+      tsv2csv: "TSV \u2192 CSV",
+      csv2tsv: "CSV \u2192 TSV"
+    };
+    var INPUT_LABEL = {
+      tsv2json: "tsvInputTsv",
+      json2tsv: "tsvInputJson",
+      tsv2csv: "tsvInputTsv",
+      csv2tsv: "tsvInputCsv"
+    };
+    var PLACEHOLDER = {
+      tsv2json: "tsvTsvPlaceholder",
+      json2tsv: "tsvJsonPlaceholder",
+      tsv2csv: "tsvTsvPlaceholder",
+      csv2tsv: "tsvCsvPlaceholder"
+    };
+    module2.exports = function TsvUnit(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var T = i18n.pick(lang);
+      var Icon2 = ui2.Icon;
+      var [direction, setDirection] = React2.useState("tsv2json");
+      var [text, setText] = React2.useState("");
+      var [header, setHeader] = React2.useState(true);
+      var [copied, setCopied] = React2.useState("");
+      var result = React2.useMemo(
+        function() {
+          return convert(direction, text, header);
+        },
+        [direction, text, header]
+      );
+      var output = result.ok ? result.value : "";
+      var errorText = result.ok ? "" : reasonOf(result.error.message, T);
+      function copyResult() {
+        if (!output) return;
+        copyText(output).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      return h(
+        "div",
+        { className: "wbdt-conv wbdt-tsv" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "div",
+            { className: "wbdt-seg-group", role: "group", "aria-label": T.unitTsv },
+            DIRECTIONS.map(function(id) {
+              return h(
+                "button",
+                {
+                  key: id,
+                  type: "button",
+                  className: "wbdt-seg" + (direction === id ? " is-on" : ""),
+                  "aria-pressed": direction === id,
+                  onClick: function() {
+                    setDirection(id);
+                  }
+                },
+                LABELS[id]
+              );
+            })
+          ),
+          h(C.Switch, {
+            h,
+            checked: header,
+            label: T.csvHeader,
+            onChange: function(next) {
+              setHeader(next);
+            }
+          }),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !output,
+              title: T.convSwap,
+              onClick: function() {
+                setText(output);
+                setDirection(INVERSE[direction]);
+              }
+            },
+            h(Icon2, { name: "arrow-right-left", size: 13 }),
+            T.convSwap
+          ),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !text,
+              title: T.clear,
+              onClick: function() {
+                setText("");
+              }
+            },
+            h(Icon2, { name: "eraser", size: 13 }),
+            T.clear
+          ),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
+        ),
+        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.tsvBad + errorText }),
+        h(
+          "div",
+          { className: "wbdt-enc-grid" },
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, T[INPUT_LABEL[direction]])),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: text,
+              placeholder: T[PLACEHOLDER[direction]],
+              spellCheck: false,
+              "aria-label": T[INPUT_LABEL[direction]],
+              onChange: function(event) {
+                setText(event.target.value);
+              }
+            })
+          ),
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h(
+              "header",
+              { className: "wbdt-enc-head" },
+              h("span", null, T.tsvOutput),
+              h(
+                C.Btn,
+                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
+                h(Icon2, { name: "copy", size: 13 }),
+                T.copy
+              )
+            ),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: output,
+              readOnly: true,
+              placeholder: T.txtEmptyOutput,
+              spellCheck: false,
+              "aria-label": T.tsvOutput
+            })
+          )
+        ),
+        h("div", { className: "wbdt-hash-note" }, T.tsvNote)
+      );
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/txt/index.cjs
+var require_txt = __commonJS({
+  "packages/addons/devtools/client/units/txt/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var table = require_table();
+    var C = require_common();
+    var i18n = require_i18n();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var DIRECTIONS = ["json2txt", "txt2json"];
+    var INVERSE = { json2txt: "txt2json", txt2json: "json2txt" };
+    var PRESETS = [
+      { id: ",", labelKey: "txtComma" },
+      { id: "	", labelKey: "txtTab" },
+      { id: "|", labelKey: "txtPipe" },
+      { id: ";", labelKey: "txtSemicolon" },
+      { id: "custom", labelKey: "txtCustom" }
+    ];
+    function reasonOf(code, T) {
+      if (code === "need-array") return T.csvNeedArray;
+      if (code === "need-objects") return T.csvNeedObjects;
+      if (code === "empty-array") return T.csvEmpty;
+      if (code === "empty") return T.txtEmpty;
+      if (code === "no-delimiter") return T.csvNoDelimiter;
+      return code;
+    }
+    function delimiterOf(presetId, custom) {
+      if (presetId !== "custom") return presetId;
+      var text = String(custom || "").slice(0, 3);
+      return text || ",";
+    }
+    function convert(direction, text, delimiter, header) {
+      if (!text.trim()) return { ok: true, value: "" };
+      if (direction === "json2txt") {
+        var parsed;
+        try {
+          parsed = { ok: true, value: JSON.parse(text) };
+        } catch (error) {
+          return { ok: false, error: { message: error.message } };
+        }
+        var rows = table.rowsFromJson(parsed.value);
+        if (!rows.ok) return { ok: false, error: rows.error };
+        return { ok: true, value: table.formatDelimited(rows.keys, rows.rows, { delimiter, header }) };
+      }
+      var sheet = table.parseDelimited(text, { delimiter, header });
+      if (!sheet.ok) return { ok: false, error: sheet.error };
+      var list = table.jsonFromRows(sheet.keys, sheet.rows);
+      return { ok: true, value: JSON.stringify(list, null, 2) };
+    }
+    module2.exports = function TxtUnit(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var T = i18n.pick(lang);
+      var Icon2 = ui2.Icon;
+      var [direction, setDirection] = React2.useState("json2txt");
+      var [text, setText] = React2.useState("");
+      var [preset, setPreset] = React2.useState(",");
+      var [custom, setCustom] = React2.useState("");
+      var [header, setHeader] = React2.useState(true);
+      var [copied, setCopied] = React2.useState("");
+      var delimiter = delimiterOf(preset, custom);
+      var result = React2.useMemo(
+        function() {
+          return convert(direction, text, delimiter, header);
+        },
+        [direction, text, delimiter, header]
+      );
+      var output = result.ok ? result.value : "";
+      var errorText = result.ok ? "" : reasonOf(result.error.message, T);
+      function copyResult() {
+        if (!output) return;
+        copyText(output).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      return h(
+        "div",
+        { className: "wbdt-conv wbdt-txt" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "div",
+            { className: "wbdt-seg-group", role: "group", "aria-label": T.unitTxt },
+            DIRECTIONS.map(function(id) {
+              return h(
+                "button",
+                {
+                  key: id,
+                  type: "button",
+                  className: "wbdt-seg" + (direction === id ? " is-on" : ""),
+                  "aria-pressed": direction === id,
+                  onClick: function() {
+                    setDirection(id);
+                  }
+                },
+                id === "json2txt" ? T.txtToTxt : T.txtToJson
+              );
+            })
+          ),
+          h(
+            "label",
+            { className: "wbdt-inline-field" },
+            T.txtDelimiter,
+            h(
+              "select",
+              {
+                className: "wbdt-select",
+                value: preset,
+                onChange: function(event) {
+                  setPreset(event.target.value);
+                }
+              },
+              PRESETS.map(function(item) {
+                return h("option", { key: item.id, value: item.id }, T[item.labelKey]);
+              })
+            )
+          ),
+          preset === "custom" ? h("input", {
+            className: "wbdt-delim-input",
+            type: "text",
+            value: custom,
+            maxLength: 3,
+            placeholder: T.txtCustomPlaceholder,
+            "aria-label": T.txtCustom,
+            onChange: function(event) {
+              setCustom(event.target.value);
+            }
+          }) : null,
+          h(C.Switch, {
+            h,
+            checked: header,
+            label: T.txtHeader,
+            onChange: function(next) {
+              setHeader(next);
+            }
+          }),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !output,
+              title: T.convSwap,
+              onClick: function() {
+                setText(output);
+                setDirection(INVERSE[direction]);
+              }
+            },
+            h(Icon2, { name: "arrow-right-left", size: 13 }),
+            T.convSwap
+          ),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !text,
+              title: T.clear,
+              onClick: function() {
+                setText("");
+              }
+            },
+            h(Icon2, { name: "eraser", size: 13 }),
+            T.clear
+          ),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
+        ),
+        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.txtBad + errorText }),
+        h(
+          "div",
+          { className: "wbdt-enc-grid" },
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, direction === "json2txt" ? T.txtInputJson : T.txtInputTxt)),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: text,
+              placeholder: direction === "json2txt" ? T.txtJsonPlaceholder : T.txtTextPlaceholder,
+              spellCheck: false,
+              "aria-label": direction === "json2txt" ? T.txtInputJson : T.txtInputTxt,
+              onChange: function(event) {
+                setText(event.target.value);
+              }
+            })
+          ),
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h(
+              "header",
+              { className: "wbdt-enc-head" },
+              h("span", null, T.txtOutput),
+              h(
+                C.Btn,
+                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
+                h(Icon2, { name: "copy", size: 13 }),
+                T.copy
+              )
+            ),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: output,
+              readOnly: true,
+              placeholder: T.txtEmptyOutput,
+              spellCheck: false,
+              "aria-label": T.txtOutput
+            })
+          )
+        ),
+        h("div", { className: "wbdt-hash-note" }, T.txtNote)
       );
     };
   }
@@ -10465,6 +11456,30 @@ var require_registry = __commonJS({
         component: require_json()
       },
       {
+        id: "csv",
+        group: "json",
+        titleKey: "unitCsv",
+        descKey: "unitCsvDesc",
+        icon: "table",
+        component: require_csv()
+      },
+      {
+        id: "tsv",
+        group: "json",
+        titleKey: "unitTsv",
+        descKey: "unitTsvDesc",
+        icon: "table-2",
+        component: require_tsv()
+      },
+      {
+        id: "txt",
+        group: "json",
+        titleKey: "unitTxt",
+        descKey: "unitTxtDesc",
+        icon: "file-text",
+        component: require_txt()
+      },
+      {
         id: "xml",
         group: "json",
         titleKey: "unitXml",
@@ -10713,7 +11728,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.2.0",
+    version: "0.3.0",
     icon: ui.ICONS["braces"],
     views: [
       {

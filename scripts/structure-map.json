@@ -350,7 +350,8 @@
         "sync/sync-skip.ts": "sync/sync-skip.ts",
         "sync/sync-strategies.ts": "sync/sync-strategies.ts",
         "task-targets.ts": "actions/task-targets.ts",
-        "zip.ts": "infra/zip.ts"
+        "zip.ts": "infra/zip.ts",
+        "infra/migration/guard.ts": "infra/migration/guard.ts"
       }
     },
     "message/lib": {
@@ -422,6 +423,7 @@
         "units/bcrypt/index.cjs": "units/bcrypt/index.cjs",
         "units/convert/index.cjs": "units/convert/index.cjs",
         "units/convert/yaml.cjs": "units/convert/yaml.cjs",
+        "units/csv/index.cjs": "units/csv/index.cjs",
         "units/encoding/codec.cjs": "units/encoding/codec.cjs",
         "units/encoding/index.cjs": "units/encoding/index.cjs",
         "units/hash/digests.cjs": "units/hash/digests.cjs",
@@ -445,8 +447,11 @@
         "units/registry.cjs": "units/registry.cjs",
         "units/rsa/index.cjs": "units/rsa/index.cjs",
         "units/rsa/keys.cjs": "units/rsa/keys.cjs",
+        "units/shared/table.cjs": "units/shared/table.cjs",
         "units/timestamp/index.cjs": "units/timestamp/index.cjs",
         "units/timestamp/ts.cjs": "units/timestamp/ts.cjs",
+        "units/tsv/index.cjs": "units/tsv/index.cjs",
+        "units/txt/index.cjs": "units/txt/index.cjs",
         "units/xml/index.cjs": "units/xml/index.cjs",
         "units/xml/xml.cjs": "units/xml/xml.cjs",
         "views/tools.cjs": "views/tools.cjs"
