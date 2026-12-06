@@ -365,7 +365,9 @@
   };
 
   // 列表视图与它的窄档壳共用同一份依赖：两个壳都要用到卡片、路径面包屑与七个弹窗。
-  var tasksViewDeps = { React: React, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, COPY: COPY, injectCss: injectCss, allTables: allTables, findFirstTable: findFirstTable, treeWalk: treeWalk, treeFlat: treeFlat, cx: cx, Icon: Icon, TaskItem: TaskItem, PathCrumbs: PathCrumbs, TagFilter: TagFilter, WorkspaceFilter: WorkspaceFilter, TreeNode: TreeNode, CreateModal: CreateModal, TimelineModal: TimelineModal, NodeModal: NodeModal, EditModal: EditModal, DoneModal: DoneModal, BatchModal: BatchModal };
+  // 窄档卡片要自己排版（标题两行、摘要两行、元信息一行），所以状态/星级/配色这几个
+// 纯展示助手也要一并注入；它们都不取数，只是把同一份数据换个密度呈现。
+var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass: pClass, daysBetween: daysBetween, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, COPY: COPY, injectCss: injectCss, allTables: allTables, findFirstTable: findFirstTable, treeWalk: treeWalk, treeFlat: treeFlat, cx: cx, Icon: Icon, TaskItem: TaskItem, PathCrumbs: PathCrumbs, TagFilter: TagFilter, WorkspaceFilter: WorkspaceFilter, TreeNode: TreeNode, CreateModal: CreateModal, TimelineModal: TimelineModal, NodeModal: NodeModal, EditModal: EditModal, DoneModal: DoneModal, BatchModal: BatchModal };
   var TasksView = require("./views/tasks-view.cjs")(tasksViewDeps);
   var TimelineView = require("./views/timeline-view.cjs")({ React: React, COPY: COPY, injectCss: injectCss, statusInfo: statusInfo, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, TaskItem: TaskItem, EditModal: EditModal, DoneModal: DoneModal, TimelineModal: TimelineModal, CreateModal: CreateModal });
 

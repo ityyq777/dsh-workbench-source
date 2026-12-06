@@ -7953,14 +7953,30 @@ var require_panel_host = __commonJS({
   "packages/addons/lib/panel-host.cjs"(exports2, module2) {
     "use strict";
     var STYLES = [
-      ".wbpanel{position:fixed;inset:0;z-index:900;display:flex}",
+      // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
+      // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
+      // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
+      ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      ".wbpanel-base[hidden]{display:none}",
+      // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
+      // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
+      // 这里的默认值只用于没量到盒子时的兜底。
+      ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
       ".wbpanel[data-kind=bottom]{align-items:flex-end}",
       ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
       ".wbpanel[data-kind=full]{align-items:stretch}",
       ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
       ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
       ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
-      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;max-height:92dvh;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px)}",
+      // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
+      // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
+      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,62%);max-height:92%;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
+      ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
+      // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
+      ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
+      '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
+      ".wbpanel-grab:active{cursor:grabbing}",
+      "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
       ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
       ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
       ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
@@ -8092,6 +8108,31 @@ var require_panel_host = __commonJS({
       var doc = typeof document !== "undefined" ? document : null;
       var lastFocus = React.useRef ? React.useRef(null) : { current: null };
       var locked = React.useRef ? React.useRef(false) : { current: false };
+      var baseRef = React.useRef ? React.useRef(null) : { current: null };
+      var boxState = React.useState(null);
+      var box = boxState[0], setBox = boxState[1];
+      React.useEffect(function() {
+        if (!list.length || !doc || typeof window === "undefined") return void 0;
+        function measure() {
+          var target = baseRef.current;
+          if (target) target = target.parentElement;
+          while (target && typeof target.getBoundingClientRect === "function") {
+            var box2 = target.getBoundingClientRect();
+            if (box2.width >= 1 && box2.height >= 1) {
+              setBox({ left: Math.round(box2.left), top: Math.round(box2.top), width: Math.round(box2.width), height: Math.round(box2.height) });
+              return;
+            }
+            target = target.parentElement;
+          }
+        }
+        measure();
+        window.addEventListener("resize", measure);
+        window.addEventListener("orientationchange", measure);
+        return function() {
+          window.removeEventListener("resize", measure);
+          window.removeEventListener("orientationchange", measure);
+        };
+      }, [list.length]);
       React.useEffect(function() {
         if (!list.length || !doc) return void 0;
         function onKey(event) {
@@ -8131,10 +8172,54 @@ var require_panel_host = __commonJS({
         }
         return void 0;
       }, [list.length]);
+      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
+      function grabProps(panel) {
+        return {
+          className: "wbpanel-grab",
+          role: "separator",
+          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
+          onPointerDown: function(event) {
+            var surface = event.currentTarget.parentElement;
+            var layer = surface && surface.parentElement;
+            if (!surface || !layer) return;
+            var box2 = layer.getBoundingClientRect();
+            if (box2.height < 1) return;
+            var saved = dragHeights.current[panel.id];
+            var startH = saved ? saved : box2.height * 0.62;
+            var startY = event.clientY;
+            if (event.currentTarget.setPointerCapture) {
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+            layer.setAttribute("data-resizing", "1");
+            function move(moveEvent) {
+              var next = startH + (startY - moveEvent.clientY);
+              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
+              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
+              dragHeights.current[panel.id] = Math.round(next / box2.height * 100) + "%";
+            }
+            function end() {
+              layer.removeAttribute("data-resizing");
+              window.removeEventListener("pointermove", move);
+              window.removeEventListener("pointerup", end);
+              window.removeEventListener("pointercancel", end);
+            }
+            window.addEventListener("pointermove", move);
+            window.addEventListener("pointerup", end);
+            window.addEventListener("pointercancel", end);
+            event.preventDefault();
+          }
+        };
+      }
       function renderPanel(panel) {
         var kind = panel.kind || "bottom";
         var dismissible = panel.dismissible !== false;
-        return h("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id }, [
+        var place = box ? { left: box.left + "px", top: box.top + "px", width: box.width + "px", height: box.height + "px" } : null;
+        var savedH = dragHeights.current[panel.id];
+        if (place && kind === "bottom" && savedH) place["--wbpanel-h"] = savedH;
+        return h("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id, style: place || void 0 }, [
           dismissible && panel.mask !== false ? h("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
             store.pop(panel.id);
           } }) : h("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
@@ -8145,6 +8230,7 @@ var require_panel_host = __commonJS({
             "aria-modal": "true",
             "aria-label": typeof panel.title === "string" ? panel.title : void 0
           }, [
+            kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
             panel.title || dismissible ? h("div", { className: "wbpanel-head", key: "head" }, [
               h("div", { className: "wbpanel-title", key: "title" }, panel.title || ""),
               panel.headExtra || null,
@@ -8159,7 +8245,7 @@ var require_panel_host = __commonJS({
         ]);
       }
       return h("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-        h("div", { className: "wbpanel-base", key: "base", hidden: list.some(function(panel) {
+        h("div", { className: "wbpanel-base", key: "base", ref: baseRef, hidden: list.some(function(panel) {
           return panel.kind === "full" || panel.hideBase;
         }) }, props.children)
       ].concat(list.map(renderPanel)));
@@ -8792,7 +8878,17 @@ var require_styles = __commonJS({
       ".wbtc-foot-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}",
       ".wbtc-detail{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto}",
       ".wbtc-pagerinfo{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
-      ".wbtc-card{cursor:pointer}"
+      ".wbtc-card{cursor:pointer;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);padding:10px 10px 9px}",
+      ".wbtc-card:hover{border-color:var(--wb-border)}",
+      ".wbtc-card-inner{display:flex;align-items:flex-start;gap:8px}",
+      ".wbtc-card-body{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}",
+      ".wbtc-card-top{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbtc-card-title{min-width:0;flex:1;font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+      ".wbtc-card-desc{font-size:12px;color:var(--wb-muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+      ".wbtc-card-tags{display:flex;flex-wrap:wrap;gap:4px}",
+      ".wbtc-card-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--wb-muted)}",
+      ".wbtc-card-ws{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbtc-card-go{flex:none;display:flex;align-items:center;color:var(--wb-muted);padding-top:2px}"
     ].concat(require_filter_checklist_styles(), require_date_picker_styles()("wbt"), require_switch().styles, require_icon_toggle().styles, require_number_field().styles, require_stepper().styles, require_staged_dialog().styles, require_disclosure_styles(), require_panel_host().styles, require_sheet().styles, require_card_list().styles, require_sticky_bar().styles).join("\n");
   }
 });
@@ -13480,6 +13576,90 @@ var require_tasks_wide_layout = __commonJS({
   }
 });
 
+// packages/addons/tasks/client/item/task-card-compact.cjs
+var require_task_card_compact = __commonJS({
+  "packages/addons/tasks/client/item/task-card-compact.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createTaskCardCompact(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var Highlight = require_highlight2()(React);
+      var statusInfo = deps.statusInfo;
+      var stars = deps.stars;
+      var pClass = deps.pClass;
+      var daysBetween = deps.daysBetween;
+      var Icon2 = deps.Icon;
+      function preview(text) {
+        return String(text || "").replace(/```[\s\S]*?```/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[#>*`_~|-]{1,}/g, " ").replace(/\s+/g, " ").trim();
+      }
+      return function TaskCardCompact(props) {
+        var t = props.t;
+        var task = props.task;
+        var st = statusInfo(task.status);
+        var stName = props.lang === "en" ? st.en : st.zh;
+        var openLike = String(task.status) === "0" || String(task.status) === "4";
+        var myTags = Array.isArray(task.tags) ? task.tags : [];
+        var shown = myTags.slice(0, 3);
+        var rest = myTags.length - shown.length;
+        var meta = [];
+        if (task.publishDate) meta.push(h("span", { key: "p" }, t.publish + " " + task.publishDate));
+        if (task.targetDate) {
+          var cd = openLike ? daysBetween(task.targetDate) : null;
+          meta.push(h("span", { key: "g" }, t.target + " " + task.targetDate + (cd == null ? "" : " \xB7 " + cd + "d")));
+        } else if (task.doneDate) {
+          meta.push(h("span", { key: "d" }, t.done + " " + task.doneDate));
+        }
+        if (Number(task.difficulty) > 0) {
+          meta.push(h("span", { key: "s", className: "wbt-stars" }, stars(task.difficulty)));
+        }
+        var ws = Array.isArray(task.workspaces) && task.workspaces.length ? task.workspaces[0] : null;
+        if (ws) meta.push(h("span", { key: "w", className: "wbtc-card-ws", title: ws.dir || "" }, ws.title || ws.id));
+        var desc = preview(task.description);
+        return h(
+          "div",
+          { className: "wbtc-card-inner" },
+          props.selectionMode ? h("input", {
+            type: "checkbox",
+            className: "wbt-check",
+            checked: !!props.checked,
+            onChange: function() {
+              props.onCheck(task.id);
+            },
+            onClick: function(e) {
+              e.stopPropagation();
+            }
+          }) : null,
+          h(
+            "div",
+            { className: "wbtc-card-body" },
+            h(
+              "div",
+              { className: "wbtc-card-top" },
+              openLike ? h("span", { className: "wbt-prio " + pClass(task.priority) }, "P" + task.priority) : h("span", { className: "wbt-prio low" }, "\u2014"),
+              h("span", { className: "wbt-badge " + st.cls }, stName),
+              h("div", { className: "wbtc-card-title" }, h(Highlight, { text: task.title, keyword: props.keyword }))
+            ),
+            desc ? h("div", { className: "wbtc-card-desc" }, desc) : null,
+            shown.length ? h("div", { className: "wbt-tags wbtc-card-tags" }, shown.map(function(tag) {
+              return h("span", {
+                key: "tag-" + String(tag.id),
+                className: "wbt-tag",
+                title: tag.name,
+                onClick: props.onTagPick ? function(e) {
+                  e.stopPropagation();
+                  props.onTagPick(String(tag.id));
+                } : null
+              }, "#" + tag.name);
+            }).concat(rest > 0 ? [h("span", { key: "more", className: "wbt-tag" }, "+" + rest)] : [])) : null,
+            meta.length ? h("div", { className: "wbtc-card-meta" }, meta) : null
+          ),
+          h("span", { className: "wbtc-card-go", "aria-hidden": "true" }, h(Icon2, { name: "right", size: 15 }))
+        );
+      };
+    };
+  }
+});
+
 // packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs
 var require_tasks_compact_view = __commonJS({
   "packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs"(exports2, module2) {
@@ -13490,6 +13670,7 @@ var require_tasks_compact_view = __commonJS({
       var CL = require_card_list();
       var SB = require_sticky_bar();
       var TaskItem = deps.TaskItem;
+      var TaskCardCompact = require_task_card_compact()(deps);
       var Icon2 = deps.Icon;
       var renderOverlays = require_tasks_overlays()(deps);
       function CompactView(props) {
@@ -13654,10 +13835,10 @@ var require_tasks_compact_view = __commonJS({
             return h(
               "div",
               { className: "wbtc-card", onClick: function(e) {
-                if (e.target.closest(".wbt-ops,.wbt-item-id,input,button,select")) return;
+                if (e.target.closest("input,button,select,.wbt-tag")) return;
                 openDetail(task);
               } },
-              h(TaskItem, cardProps(task))
+              h(TaskCardCompact, cardProps(task))
             );
           }
         });
@@ -14909,7 +15090,7 @@ var require_timeline_view = __commonJS({
     "stats.recentClaimedLimit": 10,
     "stats.sections": ["eventTrend", "trend", "status", "priority", "difficulty", "aging", "overdue", "tables", "groups", "workspaces", "recent"]
   };
-  var tasksViewDeps = { React, configClient, CFG_FALLBACK, COPY, injectCss, allTables, findFirstTable, treeWalk, treeFlat, cx, Icon: Icon2, TaskItem, PathCrumbs, TagFilter, WorkspaceFilter, TreeNode, CreateModal, TimelineModal, NodeModal, EditModal, DoneModal, BatchModal };
+  var tasksViewDeps = { React, statusInfo, stars, pClass, daysBetween, configClient, CFG_FALLBACK, COPY, injectCss, allTables, findFirstTable, treeWalk, treeFlat, cx, Icon: Icon2, TaskItem, PathCrumbs, TagFilter, WorkspaceFilter, TreeNode, CreateModal, TimelineModal, NodeModal, EditModal, DoneModal, BatchModal };
   var TasksView = require_tasks_view()(tasksViewDeps);
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({

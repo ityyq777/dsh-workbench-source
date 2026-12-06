@@ -60,6 +60,11 @@ const Compact = loadCjs(join(TASKS, 'views/layouts/tasks-compact-view.cjs'), { r
   React: rt.React,
   TaskItem: function TaskItem(props) { return h('div', { className: 'wbt-item' }, props.task.title); },
   Icon: function Icon() { return h('i', null); },
+  // 窄档卡片用到的纯展示助手：状态文案、星级、优先级配色、日期差。
+  statusInfo: () => ({ zh: '已完成', en: 'Done', cls: 'done' }),
+  stars: (n) => '★'.repeat(Math.round(n)),
+  pClass: () => 'p-high',
+  daysBetween: () => 3,
   PathCrumbs: function PathCrumbs() { return h('div', { className: 'wbt-pathcrumbs' }); },
   CreateModal: () => null, TimelineModal: () => null, NodeModal: () => null,
   EditModal: () => null, DoneModal: () => null, BatchModal: () => null,
@@ -96,8 +101,16 @@ assert.ok(cardList, '常驻屏应渲染卡片列表');
 assert.equal(cardList.props.items.length, 2, '两条记录都交给卡片列表');
 const row = cardList.props.renderItem(cardList.props.items[0]);
 assert.ok(classes(row).includes('wbtc-card'), '行外层是窄档卡片容器（点开进详情面板）');
-const rowInner = [].concat(row.props.children)[0];
-assert.equal(rowInner.props.task.id, 'a', '行内复用现有 task-item，不另造卡片');
+// 行内必须是窄屏摘要卡片：标题 + 状态 + 摘要，且不带操作按钮
+// （操作全在详情面板里，窄屏列表不该出现一排按钮）。
+// 行内是组件元素，findAll 不会展开函数组件，这里显式调一次拿到真实输出。
+const innerEl = [].concat(row.props.children)[0];
+assert.equal(typeof innerEl.type, 'function', '行内应是窄屏摘要卡片组件');
+const innerTree = innerEl.type(innerEl.props);
+assert.ok(classes(innerTree).includes('wbtc-card-inner'), '行内应是窄屏摘要卡片');
+assert.equal(findAll(innerTree, (n) => hasClass(n, 'wbtc-card-title')).length, 1, '卡片要有标题区');
+assert.equal(findAll(innerTree, (n) => hasClass(n, 'wbt-ops')).length, 0, '窄屏卡片不放操作按钮');
+assert.equal(findAll(innerTree, (n) => n.type === 'input').length, 0, '非选择模式不出现勾选框');
 
 // 目录按钮应把面板推进栈里；面板渲染后才出现树内容。
 const treeButton = findAll(compactTree, (n) => n.type === 'button' && n.props && n.props['aria-label'] === t.tree)[0];

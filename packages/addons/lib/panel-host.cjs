@@ -22,14 +22,30 @@
  */
 
 var STYLES = [
-  ".wbpanel{position:fixed;inset:0;z-index:900;display:flex}",
+  // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
+  // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
+  // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
+  ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+  ".wbpanel-base[hidden]{display:none}",
+  // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
+  // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
+  // 这里的默认值只用于没量到盒子时的兜底。
+  ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
   ".wbpanel[data-kind=bottom]{align-items:flex-end}",
   ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
   ".wbpanel[data-kind=full]{align-items:stretch}",
   ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
   ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
   ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
-  ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;max-height:92dvh;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px)}",
+  // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
+  // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
+  ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,62%);max-height:92%;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
+  ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
+  // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
+  ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
+  ".wbpanel-grab::before{content:\"\";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}",
+  ".wbpanel-grab:active{cursor:grabbing}",
+  "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
   ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
   ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
   ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
@@ -171,6 +187,35 @@ function PanelHost(props) {
   var doc = typeof document !== "undefined" ? document : null;
   var lastFocus = React.useRef ? React.useRef(null) : { current: null };
   var locked = React.useRef ? React.useRef(false) : { current: false };
+  var baseRef = React.useRef ? React.useRef(null) : { current: null };
+  // 面板层覆盖的范围 = 宿主视图盒（基础层的父元素）。display:contents 让基础层的父元素
+  // 正好是插件视图根节点，量它就能得到「该由面板盖住」的那块矩形。
+  var boxState = React.useState(null);
+  var box = boxState[0], setBox = boxState[1];
+  React.useEffect(function () {
+    if (!list.length || !doc || typeof window === "undefined") return undefined;
+    function measure() {
+      // 从基础层往上找第一个「真有盒子」的祖先：本层与基础层都可能 display:contents /
+      // display:none（全屏层打开时基础层是隐藏的），直接量它们只会得到 0×0。
+      var target = baseRef.current;
+      if (target) target = target.parentElement;
+      while (target && typeof target.getBoundingClientRect === "function") {
+        var box = target.getBoundingClientRect();
+        if (box.width >= 1 && box.height >= 1) {
+          setBox({ left: Math.round(box.left), top: Math.round(box.top), width: Math.round(box.width), height: Math.round(box.height) });
+          return;
+        }
+        target = target.parentElement;
+      }
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("orientationchange", measure);
+    return function () {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("orientationchange", measure);
+    };
+  }, [list.length]);
 
   // Escape 关栈顶：手机外接键盘、桌面缩窄窗口都会用同一个退出语义。
   React.useEffect(function () {
@@ -210,10 +255,57 @@ function PanelHost(props) {
     return undefined;
   }, [list.length]);
 
+  // 底部 sheet 的拖拽：只改 CSS 变量、不走 React 状态，拖动过程不掉帧；
+  // 松手时把最终高度写回 ref，面板被关掉重开仍记得上次高度。
+  var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
+  function grabProps(panel) {
+    return {
+      className: "wbpanel-grab",
+      role: "separator",
+      "aria-label": "拖动调整高度",
+      onPointerDown: function (event) {
+        var surface = event.currentTarget.parentElement;
+        var layer = surface && surface.parentElement;
+        if (!surface || !layer) return;
+        var box = layer.getBoundingClientRect();
+        if (box.height < 1) return;
+        var saved = dragHeights.current[panel.id];
+        var startH = saved ? saved : box.height * 0.62;
+        var startY = event.clientY;
+        if (event.currentTarget.setPointerCapture) {
+          try { event.currentTarget.setPointerCapture(event.pointerId); } catch (error) { /* 老浏览器不支持，忽略 */ }
+        }
+        layer.setAttribute("data-resizing", "1");
+        function move(moveEvent) {
+          // 往上拖变高：可用区间 30%–92%，两端留出遮罩与标题栏的呼吸位。
+          var next = startH + (startY - moveEvent.clientY);
+          next = Math.max(box.height * 0.3, Math.min(box.height * 0.92, next));
+          surface.style.setProperty("--wbpanel-h", Math.round((next / box.height) * 100) + "%");
+          dragHeights.current[panel.id] = Math.round((next / box.height) * 100) + "%";
+        }
+        function end() {
+          layer.removeAttribute("data-resizing");
+          window.removeEventListener("pointermove", move);
+          window.removeEventListener("pointerup", end);
+          window.removeEventListener("pointercancel", end);
+        }
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", end);
+        window.addEventListener("pointercancel", end);
+        event.preventDefault();
+      },
+    };
+  }
+
   function renderPanel(panel) {
     var kind = panel.kind || "bottom";
     var dismissible = panel.dismissible !== false;
-    return h("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id }, [
+    var place = box
+      ? { left: box.left + "px", top: box.top + "px", width: box.width + "px", height: box.height + "px" }
+      : null;
+    var savedH = dragHeights.current[panel.id];
+    if (place && kind === "bottom" && savedH) place["--wbpanel-h"] = savedH;
+    return h("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id, style: place || undefined }, [
       dismissible && panel.mask !== false
         ? h("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "关闭", onClick: function () { store.pop(panel.id); } })
         : h("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
@@ -224,6 +316,7 @@ function PanelHost(props) {
         "aria-modal": "true",
         "aria-label": typeof panel.title === "string" ? panel.title : undefined,
       }, [
+        kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
         panel.title || dismissible
           ? h("div", { className: "wbpanel-head", key: "head" }, [
             h("div", { className: "wbpanel-title", key: "title" }, panel.title || ""),
@@ -241,7 +334,7 @@ function PanelHost(props) {
   }
 
   return h("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-    h("div", { className: "wbpanel-base", key: "base", hidden: list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) }, props.children),
+    h("div", { className: "wbpanel-base", key: "base", ref: baseRef, hidden: list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) }, props.children),
   ].concat(list.map(renderPanel)));
 }
 

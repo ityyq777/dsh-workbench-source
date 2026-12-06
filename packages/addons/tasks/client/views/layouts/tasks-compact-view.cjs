@@ -10,6 +10,8 @@ module.exports = function createCompactView(deps) {
   var CL = require("../../../../lib/card-list.cjs");
   var SB = require("../../../../lib/sticky-bar.cjs");
   var TaskItem = deps.TaskItem;
+  // 列表用窄屏卡片（信息密度低、操作全在详情里），详情面板仍用完整 TaskItem。
+  var TaskCardCompact = require("../../item/task-card-compact.cjs")(deps);
   var Icon = deps.Icon;
   var renderOverlays = require("./tasks-overlays.cjs")(deps);
 
@@ -93,9 +95,9 @@ module.exports = function createCompactView(deps) {
       h: h, React: React, items: m.data.records || [], loading: m.loading, error: m.error, onRetry: m.refreshList,
       empty: t.empty, keyOf: function (task) { return task.id; },
       renderItem: function (task) {
-        // 列表里只放卡片本体：点标题进详情面板，避免窄屏卡片堆一排快捷按钮。
-        return h("div", { className: "wbtc-card", onClick: function (e) { if (e.target.closest(".wbt-ops,.wbt-item-id,input,button,select")) return; openDetail(task); } },
-          h(TaskItem, cardProps(task)));
+        // 列表里只放摘要卡片：操作按钮一律进详情面板，窄屏才不会变成「按钮之间的缝隙」。
+        return h("div", { className: "wbtc-card", onClick: function (e) { if (e.target.closest("input,button,select,.wbt-tag")) return; openDetail(task); } },
+          h(TaskCardCompact, cardProps(task)));
       },
     });
 
