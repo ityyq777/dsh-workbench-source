@@ -37,7 +37,10 @@ await build({
   entryPoints: [join(shellDir, "client/client.src.cjs")],
   outfile: join(shellDir, "client/client.js"),
   bundle: true, format: "cjs", platform: "browser", target: ["es2020"],
-  external: ["react"], legalComments: "none", logLevel: "warning",
+  // react-dom 与 react-dom/client 由 DSH 共享模块表提供（18.3.1），不能打进产物：
+  // 否则会内联一整份 development 构建，既白占体积又与宿主运行时版本错配。
+  external: ["react", "react/jsx-runtime", "react-dom", "react-dom/client"],
+  legalComments: "none", logLevel: "warning",
   ...wrapper("dsh-workbench"),
 });
 results.push({ package: "dsh-workbench", version: require(join(shellDir, "package.json")).version });
@@ -55,7 +58,8 @@ for (const name of ADDONS) {
     format: "cjs",
     platform: "browser",
     target: ["es2020"],
-    external: ["react"],
+    // 同一份宿主共享模块表，插件客户端也走外置 react / react-dom。
+    external: ["react", "react/jsx-runtime", "react-dom", "react-dom/client"],
     legalComments: "none",
     logLevel: "warning",
     // 版本号由构建注入，客户端注册、服务端注册都只认 package.json，不再手写字面量。

@@ -51,6 +51,11 @@ function load(file, id) {
 try {
   const hostMod = load("packages/shell/client/client.js", "dsh-workbench");
   if (!hostMod || hostMod.name !== "workbench") throw new Error("bad host module");
+  // 宿主客户端必须把 react-dom 留给运行时共享表（DSH 18.3.1）：
+  // 内联会把 development 版带进产物、并与宿主那份互不兼容，这里守住这条边界。
+  const hostSource = readFileSync("packages/shell/client/client.js", "utf8");
+  if (/react-dom\.(development|production)\.js/.test(hostSource)) throw new Error("host client inlined react-dom");
+  if (hostSource.indexOf('require("react-dom")') < 0) throw new Error('host client must require("react-dom") from host table');
   let mainSlot;
   const ctx = {
     effect: (fn) => { const d = fn(); if (typeof d === "function") return d; },
