@@ -238,7 +238,17 @@ function describeFromBox(box, env) {
   };
 }
 
+/**
+ * 没有声明变体时的兜底判据：触控优先或容器窄，就按「一屏一件事」渲染。
+ * 声明了 display 变体的插件以声明为准，这里只服务于「还没声明」的平滑迁移。
+ */
+function isCompact(display) {
+  if (!display) return false;
+  return display.pointer === "coarse" || Number(display.width) < 760;
+}
+
 module.exports = {
+  isCompact: isCompact,
   LEAF_KEYS: LEAF_KEYS,
   matchWhen: matchWhen,
   specificityOf: specificityOf,

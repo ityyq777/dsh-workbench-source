@@ -9,6 +9,9 @@ var useMemo = React.useMemo;
 var TagFilter = require("../ui/tagfilter.cjs");
 var IT = require("../../../lib/icon-toggle.cjs");
 var SP = require("../../../lib/split-panel.cjs");
+// 窄档的屏 + 面板栈与窄档判据都走共享层，插件不自己量视口。
+var PS = require("../../../lib/panel-host.cjs");
+var DV = require("../../../lib/display-variants.cjs");
 var kit = require("../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
@@ -371,6 +374,52 @@ function SitesViewBody(props) {
   var tagsVisible = tagOn && hostHasAddon("wb-addon-tags");
   var colCount = tagsVisible ? 6 : 5;
 
+  // 窄档：目录进面板栈、表格换卡片——手机上横向滚动一张六列表格没法用。
+  var compact = DV.isCompact(props.display);
+  var panels = useRef(null);
+  if (!panels.current) panels.current = PS.createStore();
+  function openTree() {
+    panels.current.push({
+      id: "sites-tree",
+      kind: "bottom",
+      title: text(lang, "directory"),
+      render: function () { return h("div", { className: "wbs-tree-sheet" }, treePane); },
+    });
+  }
+
+  // 行内操作只写一份：宽档表格与窄档卡片共用同一组按钮。
+  function actionsOf(s) {
+    return h("div", { className: "wbs-actions" },
+    h("button", { className: "wbs-btn sm", title: text(lang, "links") + " · " + String(s.siteLinks ? s.siteLinks.length : 0), "aria-label": text(lang, "links"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" }); } }, h(Icon, { name: "link", size: 12 })),
+    h("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " · " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" }); } }, h(Icon, { name: "folder", size: 12 })),
+    h(Slot, {
+      slot: "item.actions",
+      item: { kind: "site", id: s.id, title: s.siteName },
+      lang: lang,
+      ownerId: "wb-addon-sites",
+    }),
+    h("button", { className: "wbs-btn sm icononly", title: text(lang, "edit"), onClick: function () { openEdit(s); } }, h(Icon, { name: "edit", size: 13 })),
+    h("button", { className: "wbs-btn sm danger icononly", title: text(lang, "del"), onClick: function () { if (cfgConfirm) setDeleting(s); else removeSite(s); } }, h(Icon, { name: "trash", size: 13 })),
+  );
+  }
+
+  // 展开详情（链接表 / 目录路径）：宽档塞在表格下一行，窄档塞在卡片里，内容同一份。
+  function renderExpanded(s) {
+    return expandedRow.type === "links"
+    ? (s.siteLinks && s.siteLinks.length ? h("table", { className: "wbs-subtable" },
+      h("thead", null, h("tr", null, h("th", null, "描述"), h("th", null, "网址"))),
+      h("tbody", null, s.siteLinks.map(function (l, i) {
+        return h("tr", { key: i },
+          h("td", null, l.isDefault ? h("span", { className: "wbs-def", title: text(lang, "default") }, h(Icon, { name: "star", size: 11 })) : null, l.description || "—"),
+          h("td", null, l.link ? h("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "—"),
+        );
+      })),
+    ) : h("div", { className: "wbs-muted" }, text(lang, "noLink")))
+    : (s.dirs && s.dirs.length ? h("div", { className: "wbs-dirpath" }, s.dirs.map(function (d) {
+      return h("div", { key: d.id }, h(Icon, { name: "folder", size: 12 }), (d.path || []).map(function (p) { return p.name; }).join(" / "));
+    })) : h("div", { className: "wbs-muted" }, "未关联目录"));
+  }
+
   var treePane = h("aside", { className: "wbs-tree" },
         h("div", { className: "wbs-tree-top" },
           h("span", { className: "wbs-tree-title" }, h(Icon, { name: "folder-tree", size: 13 }), text(lang, "directory")),
@@ -423,7 +472,8 @@ function SitesViewBody(props) {
           }),
         ),
         h("div", { className: "wbs-topactions" },
-          treeCollapsed ? h("button", { className: "wbs-btn sm", title: text(lang, "showTree"), onClick: function () { setTreeCollapsed(false); } }, h(Icon, { name: "chevron-right", size: 13 }), text(lang, "directory")) : null,
+          compact ? h("button", { className: "wbs-btn sm", title: text(lang, "directory"), onClick: openTree }, h(Icon, { name: "folder", size: 13 }), text(lang, "directory")) : null,
+          !compact && treeCollapsed ? h("button", { className: "wbs-btn sm", title: text(lang, "showTree"), onClick: function () { setTreeCollapsed(false); } }, h(Icon, { name: "chevron-right", size: 13 }), text(lang, "directory")) : null,
           h("div", { className: "wbs-search" },
             h("input", {
               value: searchInput,
@@ -447,7 +497,36 @@ function SitesViewBody(props) {
         ),
       ),
         error ? h("div", { className: "wbs-error" }, error) : null,
-        h("div", { className: "wbs-tablewrap" },
+        compact ? h("div", { className: "wbs-cards" },
+          loading ? h("div", { className: "wbs-loading" }, text(lang, "loading")) : null,
+          !loading && !sites.length ? h("div", { className: "wbs-empty" },
+            h("span", { className: "wbs-empty-ico" }, h(Icon, { name: "folder-open", size: 24 })),
+            h("b", null, text(lang, "empty")),
+            h("span", null, text(lang, "emptyHint")),
+          ) : null,
+          !loading ? sites.map(function (s) {
+            var open = expandedRow && expandedRow.id === s.id;
+            return h("div", { className: "wbs-card", key: s.id, "data-expanded": open ? "1" : "0" },
+              h("div", { className: "wbs-card-head" },
+                h("input", { type: "checkbox", checked: !!selected[s.id], onChange: function () { toggleSelected(s.id); }, "aria-label": "选择" }),
+                s.defaultLink
+                  ? h("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName)
+                  : h("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
+              ),
+              s.description ? h("div", { className: "wbs-site-desc" }, s.description) : null,
+              s.tags && s.tags.length ? h("div", { className: "wbs-tagstrip" },
+                s.tags.map(function (t) { return h("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name); }),
+              ) : null,
+              h("div", { className: "wbs-card-meta" },
+                h("span", null, s.updateTime || s.createTime || "—"),
+                s.siteLinks && s.siteLinks.length ? h("span", null, s.siteLinks.length + " 个链接") : null,
+                s.dirs && s.dirs.length ? h("span", null, s.dirs.length + " 个目录") : null,
+              ),
+              h("div", { className: "wbs-card-actions" }, actionsOf(s)),
+              open ? h("div", { className: "wbs-card-detail" }, renderExpanded(s)) : null,
+            );
+          }) : null,
+        ) : h("div", { className: "wbs-tablewrap" },
           h("table", { className: "wbs-table" },
             h("colgroup", null,
               h("col", { style: { width: 34 } }),
@@ -495,37 +574,13 @@ function SitesViewBody(props) {
                   h("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "—"),
                   h("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "—"),
                   h("td", null,
-                    h("div", { className: "wbs-actions" },
-                      h("button", { className: "wbs-btn sm", title: text(lang, "links") + " · " + String(s.siteLinks ? s.siteLinks.length : 0), "aria-label": text(lang, "links"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" }); } }, h(Icon, { name: "link", size: 12 })),
-                      h("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " · " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function () { setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" }); } }, h(Icon, { name: "folder", size: 12 })),
-                      h(Slot, {
-                        slot: "item.actions",
-                        item: { kind: "site", id: s.id, title: s.siteName },
-                        lang: lang,
-                        ownerId: "wb-addon-sites",
-                      }),
-                      h("button", { className: "wbs-btn sm icononly", title: text(lang, "edit"), onClick: function () { openEdit(s); } }, h(Icon, { name: "edit", size: 13 })),
-                      h("button", { className: "wbs-btn sm danger icononly", title: text(lang, "del"), onClick: function () { if (cfgConfirm) setDeleting(s); else removeSite(s); } }, h(Icon, { name: "trash", size: 13 })),
-                    ),
+                    actionsOf(s),
                   ),
                 );
                 if (!expandedRow || expandedRow.id !== s.id) return row;
-                var detail = expandedRow.type === "links"
-                  ? (s.siteLinks && s.siteLinks.length ? h("table", { className: "wbs-subtable" },
-                    h("thead", null, h("tr", null, h("th", null, "描述"), h("th", null, "网址"))),
-                    h("tbody", null, s.siteLinks.map(function (l, i) {
-                      return h("tr", { key: i },
-                        h("td", null, l.isDefault ? h("span", { className: "wbs-def", title: text(lang, "default") }, h(Icon, { name: "star", size: 11 })) : null, l.description || "—"),
-                        h("td", null, l.link ? h("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "—"),
-                      );
-                    })),
-                  ) : h("div", { className: "wbs-muted" }, text(lang, "noLink")))
-                  : (s.dirs && s.dirs.length ? h("div", { className: "wbs-dirpath" }, s.dirs.map(function (d) {
-                    return h("div", { key: d.id }, h(Icon, { name: "folder", size: 12 }), (d.path || []).map(function (p) { return p.name; }).join(" / "));
-                  })) : h("div", { className: "wbs-muted" }, "未关联目录"));
                 return h(React.Fragment, { key: s.id + ":detail" },
                   row,
-                  h("tr", { className: "wbs-expand" }, h("td", { colSpan: colCount }, detail)),
+                  h("tr", { className: "wbs-expand" }, h("td", { colSpan: colCount }, renderExpanded(s))),
                 );
               }) : null,
             ),
@@ -543,8 +598,10 @@ function SitesViewBody(props) {
         ),
       );
 
-  return h("div", { className: "wbs-root wb-fill" },
-    h("div", { className: "wbs-body" },
+  // 窄档把目录收进面板栈，主区独占整屏；宽档仍是可拖拽的左右分栏。
+  var bodyNode = compact
+    ? h(PS.PanelHost, { h: h, React: React, store: panels.current }, mainPane)
+    : h("div", { className: "wbs-body" },
       h(SP.SplitPanel, {
         h: h,
         width: treeWidth,
@@ -556,7 +613,10 @@ function SitesViewBody(props) {
         left: treePane,
         right: mainPane,
       }),
-    ),
+    );
+
+  return h("div", { className: "wbs-root wb-fill" + (compact ? " wbs-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
+    bodyNode,
 
     editing ? h(SiteFormModal, {
       api: api,

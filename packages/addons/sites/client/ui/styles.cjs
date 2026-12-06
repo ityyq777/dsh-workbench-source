@@ -183,6 +183,18 @@ module.exports = [
     ".wbs-formfoot{display:flex;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--wbs-line)}",
     ".wbs-formerr{color:var(--dsw-alias-state-error-primary);font-size:12px;flex:1;min-width:0}",
     ".wbs-note{font-size:11px;color:var(--wbs-muted);line-height:1.6}",
+    /* 窄档：目录收进面板栈，表格换卡片，一屏只放一件事。 */
+    ".wbs-compact{display:flex;flex-direction:column;height:100%;min-height:0}",
+    ".wbs-compact .wbs-main{height:100%;min-height:0}",
+    ".wbs-cards{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px}",
+    ".wbs-card{border:1px solid var(--wbs-line);border-radius:12px;background:var(--wbs-card);padding:12px;display:flex;flex-direction:column;gap:8px}",
+    ".wbs-card-head{display:flex;align-items:center;gap:8px;min-width:0}",
+    ".wbs-card-head .wbs-site-name{min-width:0;overflow-wrap:anywhere}",
+    ".wbs-card-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--wbs-muted)}",
+    ".wbs-card-actions{display:flex;gap:6px;flex-wrap:wrap}",
+    ".wbs-card-actions .wbs-btn{min-height:var(--wb-btn-toolbar,32px);padding:0 10px}",
+    ".wbs-card-detail{border-top:1px solid var(--wbs-line);padding-top:8px;overflow-x:auto}",
+    ".wbs-tree-sheet .wbs-tree{width:auto;height:auto;max-height:none;border:0;background:transparent}",
     /* 窄屏：站点表只留勾选、站点、操作三列，标签与创建/更新时间下放到展开行。 */
     "@media(max-width:600px){.wbs-table{min-width:0;table-layout:auto}.wbs-table colgroup{display:none}"
       + ".wbs-c-tags,.wbs-c-create,.wbs-c-update{display:none}"
@@ -191,4 +203,4 @@ module.exports = [
       + ".wbs-actions{flex-wrap:wrap;gap:4px}}",
     "@media(max-width:860px){.wbs-body{height:auto;min-height:0}.wbsplit{flex-direction:column}.wbsplit-handle{display:none}.wbs-tree{width:100%;height:auto;max-height:220px}.wbs-main{min-width:0;width:100%}.wbs-root{min-height:0}}",
     "@media(max-width:600px){.wbs-linkrow{grid-template-columns:1fr 1fr}.wbs-modal{padding:14px}}",
-].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/filter-checklist-styles.cjs")).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles).concat([require("../../../lib/date-picker-styles.cjs")("wbs")]).concat(require("../../../lib/icon-toggle.cjs").styles).concat(require("../../../lib/split-panel.cjs").styles).join("\n");
+].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/filter-checklist-styles.cjs")).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles).concat([require("../../../lib/date-picker-styles.cjs")("wbs")]).concat(require("../../../lib/icon-toggle.cjs").styles).concat(require("../../../lib/split-panel.cjs").styles).concat(require("../../../lib/panel-host.cjs").styles).join("\n");

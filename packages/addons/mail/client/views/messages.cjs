@@ -23,6 +23,8 @@ var Query = require("../../../lib/client/query.cjs");
 var detailPane = require("./detail-pane.cjs");
 // 窄档的屏与面板栈由共享件提供（后进先出、遮罩、焦点归还、滚动锁都在里面）。
 var PS = require("../../../lib/panel-host.cjs");
+// 窄档判据走共享层，邮件不再自己写阈值。
+var DV = require("../../../lib/display-variants.cjs");
 // 左栏与窄档共用的筛选器只有一份实现。
 var Rail = require("./mail-rail.cjs");
 var Mail = GLYPHS["mail"];
@@ -581,7 +583,6 @@ function Inbox(props) {
 }
 
 /** 没有声明变体时的兜底判断：触控优先或容器窄就是窄档。导出给自检用。 */
-function isCompactMode(display) {
-  return !!display && (display.pointer === "coarse" || Number(display.width) < 760);
-}
+// 窄档判据走共享层，邮件不再自己写阈值。
+var isCompactMode = DV.isCompact;
 module.exports.isCompactMode = isCompactMode;
