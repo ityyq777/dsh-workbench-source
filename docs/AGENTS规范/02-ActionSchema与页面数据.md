@@ -28,6 +28,25 @@
 6. **能力清单（capabilities）要跟着走**。新增记录域或桌面卡片时，
    `records[].primaryAction` 必须指向真实存在的 action，`warnings` 必须为空。
 
+### 运行时入参校验（0.31.0 起）
+
+schema 不只是给 agent 看的说明书，现在由宿主在分发口执行。`packages/shell/src/actions/validate-args.ts`
+实现了 JSON Schema 的一个子集：`type`（含 `integer`）、`required`、`properties`、
+`additionalProperties`（`false` 或子 schema）、`items`、`enum`、`const`、`oneOf`、`anyOf`、
+`minLength`、`pattern`、`minimum`、`maximum`。未识别的关键字一律跳过，不引入 ajv。
+
+- **位置**：`invokeAction` 在来源校验之后、业务 `execute` 之前调用 `assertArgsValid`；
+  找不到 action 时不做校验，仍走原来的「没有业务插件注册」错误。
+- **模式**：默认 warn-only——打印告警并写一条审计（`error` 以「【入参告警，未拦截】」开头，
+  `force: true` 保证只读 action 也留痕），调用照常放行。设 `WB_ACTION_VALIDATE=enforce`
+  改为硬失败，抛 `INVALID_ARGS`，错误信息形如
+  `tasks.create 入参不合法 → args.due_at: expected string, got integer`，插件 `execute` 不会被执行。
+- **过渡理由**：历史上不少调用方传参比较宽松（测试桩、内部互调），一次性硬失败会大面积炸；
+  先收集告警、逐个修 schema 或调用方，再切 enforce。
+- **它不替代业务校验**：类型/必填之外的范围、联动、权限仍由插件 `execute` 自己判断，
+  宿主只保证「声明与入参对得上」。
+- 回归：`pnpm test:action-validate`（校验器单测 + 分发器接线，含「非法时 execute 未被调用」）。
+
 ### 调用来源（origins）：唯一的权限字段
 
 每个 action 可以声明 `origins`，决定哪些来源能调用它：`ui`（界面）/ `plugin`（同进程插件）/
@@ -51,7 +70,7 @@
 pnpm build:clients              # lib/client.js 是产物，版本号要跟 client.src.cjs 一致
 node scripts/audit-actions.mjs  # schema ↔ 实现 ↔ 版本号 ↔ 文档 四向核对，必须零问题
 node scripts/audit-lines.mjs    # 手写源行数：>600 告警、>900 阻断（生成物不计）
-pnpm test:native && pnpm test:tags && pnpm test:sites
+pnpm test:native && pnpm test:tags && pnpm test:sites && pnpm test:action-validate
 ```
 
 `scripts/audit-actions.mjs` 无头加载宿主与三个插件，直接拿真实注册的 schema 做比对：

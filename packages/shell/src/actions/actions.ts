@@ -11,6 +11,7 @@ import { createHostMetaActions } from "./host/host-meta.js";
 import { createHostAddonActions } from "./host/host-addons.js";
 import { createHostEventActions } from "./host/host-events.js";
 import { createHostRoleActions } from "./host/host-roles.js";
+import { createArgsValidator } from "./validate-hook.js";
 export function createActions({
   domains,
   SHELL_VERSION,
@@ -440,12 +441,16 @@ const { capabilityListMeta, renderCapabilityList, capabilityGetMeta, renderCapab
     }
   }
 
+  // 入参校验：声明了 schema 的 action 在执行前过一遍（默认只告警，见 validate-args.ts）。
+  const assertArgsValid = createArgsValidator({ findActionDef, record: (entry: Record<string, unknown>) => audit.record(entry as any) });
+
   async function invokeAction(action: string, args: Record<string, unknown>, origin: ActionOrigin) {
     // 入口一处拦截：agent 调不到被本机关闭的 action（含永久锁死的开关自身）；
     // ui/sync/plugin 的语义完全不变。拦截失败同样会进 invoke() 的审计。
     // 来源白名单：只有 origins 里列出的来源能调（agent 的来源同时决定它能否看见该 action）。
     if (origin === "agent") policy.check(action);
     assertOriginAllowed(action, origin);
+    assertArgsValid(action, args, origin);
     if (action === "capabilities.list") {
       const result = await capabilityListMeta(args, origin);
       return { result, text: renderCapabilityList(result), domainId: META_DOMAIN };
