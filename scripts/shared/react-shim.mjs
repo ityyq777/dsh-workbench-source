@@ -93,6 +93,9 @@ export function createReact() {
     },
   };
 
+  // 布局副作用与普通副作用在桩里等价：视图出口要用它恢复滚动位置、写 CSS 上下文。
+  React.useLayoutEffect = React.useEffect;
+
   // 错误边界（packages/shell/client/slot-outlet.cjs）用 react.Component 派生子类，
   // 迷你 React 必须提供最小实现，否则插槽落点在测试里直接抛 TypeError。
   React.Component = class Component {

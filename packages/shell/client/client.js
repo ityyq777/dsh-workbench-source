@@ -15857,12 +15857,402 @@ var require_view_tabs = __commonJS({
   }
 });
 
+// packages/addons/lib/display-variants.cjs
+var require_display_variants = __commonJS({
+  "packages/addons/lib/display-variants.cjs"(exports2, module2) {
+    "use strict";
+    var LEAF_KEYS = [
+      "minWidth",
+      "maxWidth",
+      "minHeight",
+      "maxHeight",
+      "minAspect",
+      "maxAspect",
+      "orientation",
+      "pointer",
+      "hover",
+      "platform"
+    ];
+    var NUMERIC_KEYS = { minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1, minAspect: 1, maxAspect: 1 };
+    var warned = /* @__PURE__ */ Object.create(null);
+    function warnOnce(label, message) {
+      if (warned[label]) return;
+      warned[label] = true;
+      try {
+        if (typeof console !== "undefined" && console && typeof console.warn === "function") console.warn("[display] " + message);
+      } catch (e) {
+      }
+    }
+    function isPlainObject(value) {
+      return value !== null && typeof value === "object" && !Array.isArray(value);
+    }
+    function matchLeaf(key, expected, display) {
+      if (NUMERIC_KEYS[key]) {
+        if (typeof expected !== "number" || !isFinite(expected)) {
+          warnOnce("num:" + key, key + " \u5FC5\u987B\u662F\u6709\u9650\u6570\u5B57\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        var actual;
+        if (key === "minAspect" || key === "maxAspect") actual = display.aspect;
+        else if (key === "minHeight" || key === "maxHeight") actual = display.height;
+        else actual = display.width;
+        if (typeof actual !== "number" || !isFinite(actual)) return null;
+        if (key.indexOf("min") === 0) return actual >= expected;
+        return actual <= expected;
+      }
+      if (key === "hover") {
+        if (typeof expected !== "boolean") {
+          warnOnce("hover", "hover \u53EA\u80FD\u662F\u5E03\u5C14\u503C\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        return display.hover === expected;
+      }
+      if (key === "platform") {
+        if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
+        if (typeof expected === "string") return display.platform === expected;
+        warnOnce("platform", "platform \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\u6216\u5B57\u7B26\u4E32\u6570\u7EC4\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+        return null;
+      }
+      if (typeof expected === "string") return display[key] === expected;
+      warnOnce(key, key + " \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+      return null;
+    }
+    function specificityOnPath(when, display) {
+      if (when === void 0 || when === null) return 0;
+      if (!isPlainObject(when)) {
+        warnOnce("shape", "when \u5FC5\u987B\u662F\u5BF9\u8C61");
+        return null;
+      }
+      var keys = Object.keys(when);
+      var total = 0;
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (key === "all" || key === "any") continue;
+        if (LEAF_KEYS.indexOf(key) < 0) {
+          warnOnce("key:" + key, "\u672A\u77E5\u8C13\u8BCD\u952E " + key + "\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        var hit = matchLeaf(key, when[key], display || {});
+        if (hit === null) return null;
+        if (!hit) return null;
+        total += 1;
+      }
+      if ("all" in when) {
+        if (!Array.isArray(when.all)) {
+          warnOnce("all", "all \u5FC5\u987B\u662F\u6570\u7EC4");
+          return null;
+        }
+        for (var a = 0; a < when.all.length; a++) {
+          var sub = specificityOnPath(when.all[a], display);
+          if (sub === null) return null;
+          total += sub;
+        }
+      }
+      if ("any" in when) {
+        if (!Array.isArray(when.any)) {
+          warnOnce("any", "any \u5FC5\u987B\u662F\u6570\u7EC4");
+          return null;
+        }
+        var best = -1;
+        for (var b = 0; b < when.any.length; b++) {
+          var branch = specificityOnPath(when.any[b], display);
+          if (branch !== null && branch > best) best = branch;
+        }
+        if (best < 0) return null;
+        total += best;
+      }
+      return total;
+    }
+    function matchWhen(when, display) {
+      return specificityOnPath(when, display) !== null;
+    }
+    function specificityOf(when, display) {
+      var score = specificityOnPath(when, display);
+      return score === null ? -1 : score;
+    }
+    function resolveVariant(view, display) {
+      var source = view || {};
+      var component = source.component;
+      var variants = Array.isArray(source.display) ? source.display : null;
+      if (!variants || !variants.length) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-variants" };
+      }
+      if (!display) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-display" };
+      }
+      var best = null;
+      for (var i = 0; i < variants.length; i++) {
+        var variant = variants[i];
+        if (!isPlainObject(variant)) {
+          warnOnce("variant:" + i, "\u53D8\u4F53\u5FC5\u987B\u662F\u5BF9\u8C61\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          continue;
+        }
+        if (!variant.id) {
+          warnOnce("variant-id:" + i, "\u53D8\u4F53\u7F3A\u5C11 id\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          continue;
+        }
+        if (typeof variant.component !== "function") {
+          warnOnce("variant-comp:" + i, "\u53D8\u4F53 " + variant.id + " \u6CA1\u6709 component\uFF0C\u5DF2\u8DF3\u8FC7");
+          continue;
+        }
+        var score = specificityOnPath(variant.when, display);
+        if (score === null) continue;
+        if (!best || score >= best.specificity) best = { variant, specificity: score, index: i };
+      }
+      if (!best) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-match" };
+      }
+      return {
+        id: best.variant.id,
+        component: best.variant.component,
+        variant: best.variant,
+        specificity: best.specificity,
+        index: best.index,
+        unsupported: Boolean(best.variant.unsupported),
+        reason: "matched"
+      };
+    }
+    function whenText(when) {
+      if (when === void 0 || when === null) return "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+      if (!isPlainObject(when)) return "\u975E\u6CD5\u8C13\u8BCD";
+      var parts = [];
+      var label = {
+        minWidth: "\u5BBD\u5EA6 \u2265",
+        maxWidth: "\u5BBD\u5EA6 \u2264",
+        minHeight: "\u9AD8\u5EA6 \u2265",
+        maxHeight: "\u9AD8\u5EA6 \u2264",
+        minAspect: "\u5BBD\u9AD8\u6BD4 \u2265",
+        maxAspect: "\u5BBD\u9AD8\u6BD4 \u2264",
+        orientation: "\u65B9\u5411 =",
+        pointer: "\u6307\u9488 =",
+        hover: "\u53EF\u60AC\u505C =",
+        platform: "\u5E73\u53F0 ="
+      };
+      Object.keys(when).forEach(function(key) {
+        if (key === "all" || key === "any") return;
+        var value = when[key];
+        if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
+        else parts.push((label[key] || key) + " " + String(value));
+      });
+      if (Array.isArray(when.all) && when.all.length) parts.push("\u5168\u90E8\u6EE1\u8DB3\uFF08" + when.all.map(whenText).join("\uFF1B") + "\uFF09");
+      if (Array.isArray(when.any) && when.any.length) parts.push("\u4EFB\u4E00\u6EE1\u8DB3\uFF08" + when.any.map(whenText).join("\uFF1B") + "\uFF09");
+      return parts.length ? parts.join(" \u4E14 ") : "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+    }
+    function displayCacheKey(display) {
+      if (!display) return "";
+      var w = Math.round(Number(display.width) || 0);
+      var h2 = Math.round(Number(display.height) || 0);
+      return w + "x" + h2 + "|" + (display.pointer || "-") + "|" + (display.hover === true ? "hover" : "nohover") + "|" + (display.platform || "-");
+    }
+    function hasVariants(view) {
+      return Boolean(view && Array.isArray(view.display) && view.display.some(function(v) {
+        return v && typeof v.component === "function";
+      }));
+    }
+    function describeFromBox(box, env) {
+      var width = Math.max(0, Math.round(Number(box && box.width || 0)));
+      var height = Math.max(0, Math.round(Number(box && box.height || 0)));
+      var e = env || {};
+      var aspect = height > 0 ? Math.round(width / height * 100) / 100 : 0;
+      var orientation = width > height ? "landscape" : width < height ? "portrait" : "square";
+      return {
+        width,
+        height,
+        aspect,
+        orientation,
+        pointer: e.pointer === "coarse" ? "coarse" : e.pointer === "none" ? "none" : "fine",
+        hover: e.hover === true,
+        platform: typeof e.platform === "string" && e.platform ? e.platform : "web",
+        safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
+      };
+    }
+    module2.exports = {
+      LEAF_KEYS,
+      matchWhen,
+      specificityOf,
+      resolveVariant,
+      whenText,
+      displayCacheKey,
+      hasVariants,
+      describeFromBox
+    };
+  }
+});
+
+// packages/shell/client/display.cjs
+var require_display = __commonJS({
+  "packages/shell/client/display.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var variants = require_display_variants();
+    var latest = null;
+    var QUERIES = null;
+    function queries() {
+      if (QUERIES) return QUERIES;
+      var create = function(text) {
+        try {
+          return typeof window.matchMedia === "function" ? window.matchMedia(text) : null;
+        } catch (e) {
+          return null;
+        }
+      };
+      QUERIES = {
+        coarse: create("(pointer: coarse)"),
+        none: create("(pointer: none)"),
+        hover: create("(hover: hover)")
+      };
+      return QUERIES;
+    }
+    function platformOf() {
+      try {
+        var marked = document.documentElement && document.documentElement.dataset && document.documentElement.dataset.platform;
+        if (marked) return marked;
+      } catch (e) {
+      }
+      var ua = "";
+      try {
+        ua = String(navigator && navigator.userAgent || "");
+      } catch (e) {
+        return "web";
+      }
+      if (/Android/i.test(ua)) return "android";
+      if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+      if (/Macintosh/i.test(ua)) return "darwin";
+      if (/Windows/i.test(ua)) return "win32";
+      if (/Linux/i.test(ua)) return "linux";
+      return "web";
+    }
+    var safeProbe = null;
+    function readSafeArea() {
+      var zero = { top: 0, right: 0, bottom: 0, left: 0 };
+      try {
+        if (!safeProbe) {
+          safeProbe = document.createElement("div");
+          safeProbe.setAttribute("aria-hidden", "true");
+          safeProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+          document.body.appendChild(safeProbe);
+        }
+        var style = window.getComputedStyle(safeProbe);
+        var pick = function(name) {
+          return Math.round(parseFloat(style[name]) || 0);
+        };
+        return { top: pick("paddingTop"), right: pick("paddingRight"), bottom: pick("paddingBottom"), left: pick("paddingLeft") };
+      } catch (e) {
+        return zero;
+      }
+    }
+    function envFacts() {
+      var q = queries();
+      var pointer = q.coarse && q.coarse.matches ? "coarse" : q.none && q.none.matches ? "none" : "fine";
+      return {
+        pointer,
+        hover: Boolean(q.hover && q.hover.matches),
+        platform: platformOf(),
+        safe: readSafeArea()
+      };
+    }
+    function boxOf(element) {
+      if (!element) {
+        var doc = document.documentElement;
+        return { width: doc ? doc.clientWidth : 0, height: doc ? doc.clientHeight : 0 };
+      }
+      if (typeof element.getBoundingClientRect === "function") {
+        var rect = element.getBoundingClientRect();
+        if (rect.width || rect.height) return { width: rect.width, height: rect.height };
+      }
+      return { width: element.clientWidth || 0, height: element.clientHeight || 0 };
+    }
+    function paint(element, display) {
+      if (!element || !display) return;
+      try {
+        element.style.setProperty("--wb-vw", display.width + "px");
+        element.style.setProperty("--wb-vh", display.height + "px");
+        element.style.setProperty("--wb-ar", String(display.aspect));
+        element.style.setProperty("--wb-safe-top", display.safe.top + "px");
+        element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
+        var data = element.dataset || (element.dataset = {});
+        data.wbPointer = display.pointer;
+        data.wbHover = display.hover ? "hover" : "none";
+        data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
+        data.wbW = String(display.width);
+      } catch (e) {
+      }
+    }
+    function useDisplay(elementRef) {
+      var initial = React.useState(function() {
+        return variants.describeFromBox(boxOf(elementRef && elementRef.current), envFacts());
+      });
+      var display = initial[0], setDisplay = initial[1];
+      React.useEffect(function() {
+        var element = elementRef && elementRef.current;
+        var pending = null;
+        function remeasure() {
+          var next = variants.describeFromBox(boxOf(element), envFacts());
+          var changed = !latest || variants.displayCacheKey(latest) !== variants.displayCacheKey(next);
+          latest = next;
+          paint(element, next);
+          if (changed) setDisplay(next);
+        }
+        function schedule() {
+          if (pending !== null) return;
+          pending = typeof requestAnimationFrame === "function" ? requestAnimationFrame(function() {
+            pending = null;
+            remeasure();
+          }) : setTimeout(function() {
+            pending = null;
+            remeasure();
+          }, 16);
+        }
+        remeasure();
+        var observer = null;
+        if (element && typeof ResizeObserver === "function") {
+          observer = new ResizeObserver(schedule);
+          observer.observe(element);
+        }
+        var list = queries();
+        var media = [list.coarse, list.none, list.hover].filter(Boolean);
+        media.forEach(function(mq) {
+          if (mq.addEventListener) mq.addEventListener("change", schedule);
+          else if (mq.addListener) mq.addListener(schedule);
+        });
+        window.addEventListener("resize", schedule);
+        window.addEventListener("orientationchange", schedule);
+        return function() {
+          if (observer) observer.disconnect();
+          media.forEach(function(mq) {
+            if (mq.removeEventListener) mq.removeEventListener("change", schedule);
+            else if (mq.removeListener) mq.removeListener(schedule);
+          });
+          window.removeEventListener("resize", schedule);
+          window.removeEventListener("orientationchange", schedule);
+        };
+      }, [elementRef]);
+      React.useLayoutEffect(function() {
+        paint(elementRef && elementRef.current, display);
+      }, [display, elementRef]);
+      return display;
+    }
+    function snapshot() {
+      return latest ? Object.assign({}, latest, { safe: Object.assign({}, latest.safe) }) : null;
+    }
+    function densityOf(display) {
+      if (!display) return "comfortable";
+      if (display.pointer === "coarse" || display.width < 760 || display.height < 560) return "compact";
+      if (display.width >= 1440) return "spacious";
+      return "comfortable";
+    }
+    module2.exports = { useDisplay, snapshot, densityOf, envFacts, boxOf, paint };
+  }
+});
+
 // packages/shell/client/view-outlet.cjs
 var require_view_outlet = __commonJS({
   "packages/shell/client/view-outlet.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
+    var variants = require_display_variants();
+    var displayFacts2 = require_display();
     function Slot(props) {
       var root = React.useRef(null), scroll = React.useRef([]);
       React.useLayoutEffect(function() {
@@ -15890,13 +16280,26 @@ var require_view_outlet = __commonJS({
           document.removeEventListener("scroll", remember, true);
         };
       }, [props.active]);
-      return h2(
-        "div",
-        { ref: root, hidden: !props.active, "data-view-id": props.view.id },
-        h2(props.view.component, Object.assign({}, props.viewProps, { active: props.active }))
-      );
+      var resolved = props.resolved || { id: "default", component: props.view.component };
+      var component = typeof resolved.component === "function" ? resolved.component : props.view.component;
+      var density = props.view.density || displayFacts2.densityOf(props.display);
+      var payload = Object.assign({}, props.viewProps, {
+        active: props.active,
+        display: props.display,
+        density,
+        variant: resolved.id
+      });
+      return h2("div", {
+        ref: root,
+        hidden: !props.active,
+        "data-view-id": props.view.id,
+        // 总览页的验收断言读这个属性：模拟器算出的结果必须与它一致。
+        "data-wb-variant": props.view.id + "." + resolved.id,
+        "data-wb-density": density
+      }, h2(component, payload));
     }
     module2.exports = function ViewOutlet2(props) {
+      var display = displayFacts2.useDisplay(props.hostRef);
       var kept = React.useRef({});
       if (props.view.keepAlive) kept.current[props.view.id] = props;
       var entries = Object.keys(kept.current).map(function(id) {
@@ -15904,7 +16307,15 @@ var require_view_outlet = __commonJS({
       });
       if (!props.view.keepAlive) entries.push(props);
       return h2(React.Fragment, null, entries.map(function(entry) {
-        return h2(Slot, { key: entry.view.id, view: entry.view, viewProps: entry.viewProps, active: entry.view.id === props.view.id });
+        var resolved = variants.resolveVariant(entry.view, display);
+        return h2(Slot, {
+          key: entry.view.id,
+          view: entry.view,
+          viewProps: entry.viewProps,
+          active: entry.view.id === props.view.id,
+          resolved,
+          display
+        });
       }));
     };
   }
@@ -17360,6 +17771,10 @@ window.__WB_HOST__ = {
   // 诊断快照（可 JSON 化）：[{slot,id,addonId,order,title,ok,error}]
   slotContributions: function(slotId) {
     return slotRegistry.describe(slotId);
+  },
+  // 当前设备能力描述符快照；总览页用它对照「模拟器结果 == 真实 data-wb-variant」。
+  display: function() {
+    return displayFacts.snapshot();
   }
 };
 function useApi() {
@@ -17517,6 +17932,8 @@ var AuditTab = systemTabs.AuditTab;
 var homeCategory = require_home_categories();
 var ViewTabs = require_view_tabs()(react, pickTitle);
 var ViewOutlet = require_view_outlet();
+var displayFacts = require_display();
+var hostBoxRef = { current: null };
 function ensureCss() {
   if (typeof document === "undefined") return;
   if (document.getElementById("wb-css")) return;
@@ -17846,9 +18263,11 @@ function WorkbenchPage(props) {
           jsx.jsx("span", { className: "wb-badge", children: "v" + (currentAddon.version || "?") })
         ] })
       ] }),
-      jsx.jsxs("div", { className: "wb-immersive-main", children: [
+      jsx.jsxs("div", { className: "wb-immersive-main", ref: function(node) {
+        hostBoxRef.current = node;
+      }, children: [
         jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
-          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, viewProps: { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
+          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
         ] })
       ] })
     ] });

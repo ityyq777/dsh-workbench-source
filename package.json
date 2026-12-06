@@ -161,7 +161,8 @@
     "test:config-client": "node scripts/test-config-client.mjs",
     "test:devtools": "node --test packages/addons/devtools/test/*.test.mjs",
     "test:audit-domains": "node scripts/test-audit-domains.mjs",
-    "test:display-variants": "node scripts/test-display-variants.mjs"
+    "test:display-variants": "node scripts/test-display-variants.mjs",
+    "test:host-display": "node scripts/test-host-display.mjs"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.72.1",

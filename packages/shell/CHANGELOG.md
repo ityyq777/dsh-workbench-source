@@ -1,7 +1,14 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.33.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.34.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.34.0 — 2026-12-06
+
+- 新增 `client/display.cjs`：把宿主可用区域（`.wb-immersive-main` 的盒子）与指针、悬停、平台、安全区量成设备能力描述符，写 `--wb-vw/--wb-vh/--wb-ar/--wb-safe-*` 与 `data-wb-pointer/wb-hover/wb-orient/wb-w`；只用 ResizeObserver 与环境媒体查询，不读 `innerWidth` 猜布局。
+- `client/view-outlet.cjs` 改为按 `views[].display` 声明调 `resolveVariant` 挑形态壳，并把 `display`、`density`、`variant` 三个事实透传给视图；渲染层写出 `data-wb-variant="<viewId>.<variantId>"` 与 `data-wb-density`，供总览页与验收断言核对。
+- `window.__WB_HOST__` 新增 `display()` 快照，总览页的解析模拟器据此对照「模拟器结果 == 真实 data-wb-variant」。
+- `SHELL_VERSION` 升到 0.34.0。
 
 ## 0.33.0 — 2026-12-06
 

@@ -307,6 +307,8 @@ window.__WB_HOST__ = {
   },
   // 诊断快照（可 JSON 化）：[{slot,id,addonId,order,title,ok,error}]
   slotContributions: function (slotId) { return slotRegistry.describe(slotId); },
+  // 当前设备能力描述符快照；总览页用它对照「模拟器结果 == 真实 data-wb-variant」。
+  display: function () { return displayFacts.snapshot(); },
 };
 
 function useApi() {
@@ -452,6 +454,10 @@ var AuditTab = systemTabs.AuditTab;
 var homeCategory = require("./home-categories.cjs");
 var ViewTabs = require("./view-tabs.cjs")(react, pickTitle);
 var ViewOutlet = require("./view-outlet.cjs");
+// 设备能力描述符：量可用区域并写 CSS 上下文（见 display.cjs 与 61 方案 §5.1）。
+var displayFacts = require("./display.cjs");
+// 视图容器盒的落点：view-outlet 通过它量宽高，宿主不猜视口。
+var hostBoxRef = { current: null };
 
 function ensureCss() {
   if (typeof document === "undefined") return;
@@ -728,12 +734,12 @@ function WorkbenchPage(props) {
           jsx.jsx("span", { className: "wb-badge", children: "v" + (currentAddon.version || "?") }),
         ] }),
       ] }),
-      jsx.jsxs("div", { className: "wb-immersive-main", children: [
+      jsx.jsxs("div", { className: "wb-immersive-main", ref: function (node) { hostBoxRef.current = node; }, children: [
         jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
           currentAddon.error
             ? jsx.jsx(AddonErrorPanel, { api: api, addon: currentAddon, t: t })
             : canRender
-              ? jsx.jsx(ViewOutlet, { view: activeView, viewProps: { api: apiFor(currentAddon.id), lang: lang, addonId: currentAddon.id, t: t, viewParams: viewParams, onNavigate: navigateView } }, currentAddon.id)
+              ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: { api: apiFor(currentAddon.id), lang: lang, addonId: currentAddon.id, t: t, viewParams: viewParams, onNavigate: navigateView } }, currentAddon.id)
               : !viewList.length
                 ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) })
                 : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " · " + lastAddonError : t("addon_loading") }) }) }),

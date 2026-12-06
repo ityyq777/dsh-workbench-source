@@ -1,0 +1,197 @@
+// 设备能力描述符：宿主把「可用区域」量成一个事实对象，下发给视图与插件。
+//
+// 为什么量容器而不是视口：宿主可以把视图放进分屏、侧栏、iframe 预览里，屏幕宽度
+// 早就不是视图实际能用的宽度。量容器盒、把结果写进 CSS 变量与 data 属性，插件与
+// 共享件才有可靠的判定依据（见 docs/specs/61-多端布局与交互适配方案.md §5.1）。
+//
+// 这里只产事实，不做裁决：选哪个形态由 view-outlet 调 display-variants.resolveVariant，
+// 规则写在插件自己的视图声明里。宿主不认识「手机」「平板」这类业务含义。
+var React = require("react");
+var variants = require("../../addons/lib/display-variants.cjs");
+
+// 最近一次实测结果。__WB_HOST__.display() 与总览页的解析模拟器读它。
+var latest = null;
+
+// 媒体查询只建一次，句柄常驻；监听器按订阅者挂。
+var QUERIES = null;
+function queries() {
+  if (QUERIES) return QUERIES;
+  var create = function (text) {
+    try {
+      return typeof window.matchMedia === "function" ? window.matchMedia(text) : null;
+    } catch (e) {
+      return null; // 老环境不支持就当作不命中，不能让整页崩掉
+    }
+  };
+  QUERIES = {
+    coarse: create("(pointer: coarse)"),
+    none: create("(pointer: none)"),
+    hover: create("(hover: hover)"),
+  };
+  return QUERIES;
+}
+
+/** 平台标识取宿主已经写在 <html> 上的 data-platform，缺失时按 UA 粗判。 */
+function platformOf() {
+  try {
+    var marked = document.documentElement && document.documentElement.dataset && document.documentElement.dataset.platform;
+    if (marked) return marked;
+  } catch (e) {
+    /* 忽略：没有 document 时走下面的兜底 */
+  }
+  var ua = "";
+  try {
+    ua = String((navigator && navigator.userAgent) || "");
+  } catch (e) {
+    return "web";
+  }
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+  if (/Macintosh/i.test(ua)) return "darwin";
+  if (/Windows/i.test(ua)) return "win32";
+  if (/Linux/i.test(ua)) return "linux";
+  return "web";
+}
+
+var safeProbe = null;
+/**
+ * 安全区由浏览器通过 env() 给，只能用探针元素量出来。
+ * 探针固定挂 body、不可见、不吃事件；量完常驻复用，避免每次重扫样式。
+ */
+function readSafeArea() {
+  var zero = { top: 0, right: 0, bottom: 0, left: 0 };
+  try {
+    if (!safeProbe) {
+      safeProbe = document.createElement("div");
+      safeProbe.setAttribute("aria-hidden", "true");
+      safeProbe.style.cssText =
+        "position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;" +
+        "padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+      document.body.appendChild(safeProbe);
+    }
+    var style = window.getComputedStyle(safeProbe);
+    var pick = function (name) { return Math.round(parseFloat(style[name]) || 0); };
+    return { top: pick("paddingTop"), right: pick("paddingRight"), bottom: pick("paddingBottom"), left: pick("paddingLeft") };
+  } catch (e) {
+    return zero;
+  }
+}
+
+/** 采集一遍环境事实（指针、悬停、平台、安全区）。 */
+function envFacts() {
+  var q = queries();
+  var pointer = q.coarse && q.coarse.matches ? "coarse" : q.none && q.none.matches ? "none" : "fine";
+  return {
+    pointer: pointer,
+    hover: Boolean(q.hover && q.hover.matches),
+    platform: platformOf(),
+    safe: readSafeArea(),
+  };
+}
+
+/** 量一个元素的可用区域（内容盒），读不到时退化为 0。 */
+function boxOf(element) {
+  if (!element) {
+    var doc = document.documentElement;
+    return { width: doc ? doc.clientWidth : 0, height: doc ? doc.clientHeight : 0 };
+  }
+  if (typeof element.getBoundingClientRect === "function") {
+    var rect = element.getBoundingClientRect();
+    if (rect.width || rect.height) return { width: rect.width, height: rect.height };
+  }
+  return { width: element.clientWidth || 0, height: element.clientHeight || 0 };
+}
+
+/**
+ * 把事实写进 CSS 上下文：变量给尺寸、data 属性给能力判定。
+ * 只写自己前缀的属性，不碰主题 token，避免和 DSH 主题变量打架。
+ */
+function paint(element, display) {
+  if (!element || !display) return;
+  try {
+    element.style.setProperty("--wb-vw", display.width + "px");
+    element.style.setProperty("--wb-vh", display.height + "px");
+    element.style.setProperty("--wb-ar", String(display.aspect));
+    element.style.setProperty("--wb-safe-top", display.safe.top + "px");
+    element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
+    var data = element.dataset || (element.dataset = {});
+    data.wbPointer = display.pointer;
+    data.wbHover = display.hover ? "hover" : "none";
+    data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
+    data.wbW = String(display.width);
+  } catch (e) {
+    /* 写失败不影响渲染，只是插件拿不到 CSS 上下文 */
+  }
+}
+
+/**
+ * 订阅元素尺寸与环境变化，返回描述符。首次渲染就有值（同步量一次），
+ * 避免先给 null 再换壳导致视图闪一次。
+ */
+function useDisplay(elementRef) {
+  var initial = React.useState(function () {
+    return variants.describeFromBox(boxOf(elementRef && elementRef.current), envFacts());
+  });
+  var display = initial[0], setDisplay = initial[1];
+  React.useEffect(function () {
+    var element = elementRef && elementRef.current;
+    var pending = null;
+    function remeasure() {
+      var next = variants.describeFromBox(boxOf(element), envFacts());
+      // 判定事实没变就只重绘 CSS 上下文（安全区、宽高微调都不该触发换壳）。
+      var changed = !latest || variants.displayCacheKey(latest) !== variants.displayCacheKey(next);
+      latest = next;
+      paint(element, next);
+      if (changed) setDisplay(next);
+    }
+    function schedule() {
+      if (pending !== null) return;
+      pending = typeof requestAnimationFrame === "function"
+        ? requestAnimationFrame(function () { pending = null; remeasure(); })
+        : setTimeout(function () { pending = null; remeasure(); }, 16);
+    }
+    remeasure();
+    var observer = null;
+    if (element && typeof ResizeObserver === "function") {
+      observer = new ResizeObserver(schedule);
+      observer.observe(element);
+    }
+    var list = queries();
+    var media = [list.coarse, list.none, list.hover].filter(Boolean);
+    media.forEach(function (mq) {
+      if (mq.addEventListener) mq.addEventListener("change", schedule);
+      else if (mq.addListener) mq.addListener(schedule);
+    });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("orientationchange", schedule);
+    return function () {
+      if (observer) observer.disconnect();
+      media.forEach(function (mq) {
+        if (mq.removeEventListener) mq.removeEventListener("change", schedule);
+        else if (mq.removeListener) mq.removeListener(schedule);
+      });
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("orientationchange", schedule);
+    };
+    // elementRef 在挂载后才指向真实节点，所以依赖它本身而不是 current。
+  }, [elementRef]);
+  React.useLayoutEffect(function () {
+    paint(elementRef && elementRef.current, display);
+  }, [display, elementRef]);
+  return display;
+}
+
+/** 当前描述符快照（__WB_HOST__.display() 用）。 */
+function snapshot() {
+  return latest ? Object.assign({}, latest, { safe: Object.assign({}, latest.safe) }) : null;
+}
+
+/** 密度档推导：粗指针或很窄就是紧凑档。插件显式声明 density 时优先用它的。 */
+function densityOf(display) {
+  if (!display) return "comfortable";
+  if (display.pointer === "coarse" || display.width < 760 || display.height < 560) return "compact";
+  if (display.width >= 1440) return "spacious";
+  return "comfortable";
+}
+
+module.exports = { useDisplay: useDisplay, snapshot: snapshot, densityOf: densityOf, envFacts: envFacts, boxOf: boxOf, paint: paint };
