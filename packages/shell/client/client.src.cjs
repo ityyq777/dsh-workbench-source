@@ -156,10 +156,9 @@ function useAddonStore() {
 
 // 跨插件跳转（页面内路由 / 切面板后补跳）统一在 addon-nav.cjs：路由是局部 state，没有深链锚点。
 
+// 插件取 React 一律走 require("react")（构建 external，运行时由 factory(require) 查共享模块表）；
+// 宿主桥这里只留注册、路由、插槽这些宿主能力，不再代发 React，避免两套取法并存。
 window.__WB_HOST__ = {
-  react: react,
-  jsx: jsx,
-  h: h,
   registerAddon: registerAddon,
   get addons() { return addonState.addons; },
   error: function () { return lastAddonError; },

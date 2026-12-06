@@ -1445,14 +1445,14 @@ var GLYPHS = require_icons2().ICONS;
 (function() {
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
-  if (!host || !host.react) {
+  if (!host) {
     if (typeof console !== "undefined") console.error("[dsh-workbench-contacts] \u5BBF\u4E3B\u524D\u7AEF\u672A\u5C31\u7EEA");
     module.exports = { name: "dsh-workbench-contacts", inject: [], apply: function() {
     } };
     return;
   }
-  var React = host.react;
-  var h = host.h;
+  var React = require("react");
+  var h = React.createElement;
   var CSS = require_styles();
   var ICONS = {
     users: GLYPHS["users"],
@@ -1482,7 +1482,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-contacts",
-    version: "0.1.20",
+    version: "0.1.21",
     icon: GLYPHS["users"],
     views: [
       { id: "contacts", icon: tabIcon("users"), title: { zh: "\u8054\u7CFB\u4EBA", en: "Contacts" }, component: withProps(require_contacts(), "\u8054\u7CFB\u4EBA") },

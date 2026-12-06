@@ -4,8 +4,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
 (function () {
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
-  if (!host || !host.react) { module.exports = { name: "dsh-workbench-mail", inject: [], apply: function () {} }; return; }
-  var React = host.react; var h = host.h; var CSS = require("./ui/styles.cjs");
+  if (!host) { module.exports = { name: "dsh-workbench-mail", inject: [], apply: function () {} }; return; }
+  // React 从宿主共享模块表取：构建 external 掉 react，运行时由 factory(require) 解析。
+  var React = require("react"); var h = React.createElement; var CSS = require("./ui/styles.cjs");
   var I = { mail: GLYPHS["mail"], send: GLYPHS["send"], users: GLYPHS["users"], list: GLYPHS["list"], sliders: GLYPHS["sliders"] };
   function Icon(p) { var C = I[p.name] || I.mail; return h(C, { size: 14, strokeWidth: 2, className: "wbg-svg" }); }
   function tab(n) { return function () { return h(Icon, { name: n }); }; }

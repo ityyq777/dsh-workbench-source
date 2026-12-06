@@ -3,8 +3,9 @@
 // 源码在 client/client.src.cjs（CommonJS 风格，require("react") 由 DSH 模块加载器提供），
 // 产物 lib/client.js 是包在 window.__ModuleLoader__.load({ factory }) 里的单文件。
 import { build } from "esbuild";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -31,6 +32,16 @@ function wrapper(id) {
   };
 }
 
+
+// 统一约束：react 只能以 require("react") 的形式留给运行时。产物里一旦出现内联的 react
+// 模块（node_modules/.pnpm/react@…），说明 external 名单被改坏或漏配，直接让构建失败。
+function assertReactExternal(file) {
+  const text = readFileSync(file, "utf8");
+  const inlined = text.match(/node_modules\/\.pnpm\/react@[^/]*\/node_modules\/react\//);
+  if (inlined) throw new Error(relative(ROOT, file) + " 内联了 react：" + inlined[0]);
+  if (text.indexOf('require("react")') < 0) throw new Error(relative(ROOT, file) + ' 没有通过 require("react") 取 React');
+}
+
 const results = [];
 const shellDir = join(ROOT, "packages/shell");
 await build({
@@ -43,6 +54,7 @@ await build({
   legalComments: "none", logLevel: "warning",
   ...wrapper("dsh-workbench"),
 });
+assertReactExternal(join(shellDir, "client/client.js"));
 results.push({ package: "dsh-workbench", version: require(join(shellDir, "package.json")).version });
 for (const name of ADDONS) {
   const dir = join(ROOT, "packages/addons", name);
@@ -69,6 +81,7 @@ for (const name of ADDONS) {
   });
   const errors = out.errors?.length ?? 0;
   if (errors) throw new Error(name + " build failed");
+  assertReactExternal(outfile);
   results.push({ addon: name, package: pkg.name, version: pkg.wb?.addon?.version, outfile });
 }
 

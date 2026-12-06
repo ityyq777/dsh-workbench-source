@@ -5945,13 +5945,13 @@ var GLYPHS = require_icons2().ICONS;
 (function() {
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
-  if (!host || !host.react) {
+  if (!host) {
     module.exports = { name: "dsh-workbench-mail", inject: [], apply: function() {
     } };
     return;
   }
-  var React = host.react;
-  var h = host.h;
+  var React = require("react");
+  var h = React.createElement;
   var CSS = require_styles();
   var I = { mail: GLYPHS["mail"], send: GLYPHS["send"], users: GLYPHS["users"], list: GLYPHS["list"], sliders: GLYPHS["sliders"] };
   function Icon2(p) {
@@ -5977,7 +5977,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.12.5",
+    version: "0.12.6",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

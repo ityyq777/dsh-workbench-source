@@ -4329,14 +4329,14 @@ var GLYPHS = require_icons2().ICONS;
 (function() {
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
-  if (!host || !host.react) {
+  if (!host) {
     if (typeof console !== "undefined") console.error("[dsh-workbench-salary] \u5BBF\u4E3B\u524D\u7AEF\u672A\u5C31\u7EEA");
     module.exports = { name: "dsh-workbench-salary", inject: [], apply: function() {
     } };
     return;
   }
-  var React = host.react;
-  var h = host.h;
+  var React = require("react");
+  var h = React.createElement;
   var CSS = require_styles();
   var ICONS = {
     records: GLYPHS["wallet"],
@@ -4364,7 +4364,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-salary",
-    version: "0.4.19",
+    version: "0.4.20",
     icon: GLYPHS["wallet"],
     views: [
       { id: "stats", icon: tabIcon("stats"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: withProps(require_stats(), "\u7EDF\u8BA1") },

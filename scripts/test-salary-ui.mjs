@@ -16,6 +16,13 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const origLoad = Module._load;
 Module._load = function (request, parent, isMain) {
   if (request.startsWith("lucide-react/icons/")) return { default: function StubIcon() { return { type: "svg", props: {}, children: [] }; } };
+  // 插件统一用 require("react") 取宿主共享 React 之后，这里要把那份换成迷你运行时，
+  // 否则会加载真实 React，在无 DOM 的 Node 环境里走到另一套调度。
+  if (request === "react") return HOST.react;
+  if (request === "react/jsx-runtime") {
+    const jsx = (type, props) => HOST.h(type, props, props && props.children);
+    return { Fragment: "Fragment", jsx, jsxs: jsx };
+  }
   return origLoad.call(this, request, parent, isMain);
 };
 

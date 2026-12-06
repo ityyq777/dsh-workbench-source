@@ -4,13 +4,14 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
 (function () {
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
-  if (!host || !host.react) {
+  if (!host) {
     if (typeof console !== "undefined") console.error("[dsh-workbench-salary] 宿主前端未就绪");
     module.exports = { name: "dsh-workbench-salary", inject: [], apply: function () {} };
     return;
   }
-  var React = host.react;
-  var h = host.h;
+  // React 从宿主共享模块表取：构建 external 掉 react，运行时由 factory(require) 解析。
+  var React = require("react");
+  var h = React.createElement;
   var CSS = require("./ui/styles.cjs");
   var ICONS = {
     records: GLYPHS["wallet"],

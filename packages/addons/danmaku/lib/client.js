@@ -931,7 +931,7 @@ var require_switch = __commonJS({
 var require_number_field = __commonJS({
   "packages/addons/lib/number-field.cjs"(exports2, module2) {
     "use strict";
-    var React = require("react");
+    var React2 = require("react");
     var NUM = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
     var TEXT = {
       zh: {
@@ -1007,22 +1007,22 @@ var require_number_field = __commonJS({
       return parts.join(en ? ", " : "\uFF0C");
     }
     function NumberField(props) {
-      var h = props.h || React.createElement;
+      var h = props.h || React2.createElement;
       var lang = props.lang;
       var M = messages(lang);
       var text = props.value === null || props.value === void 0 ? "" : String(props.value);
-      var draftS = React.useState(text);
+      var draftS = React2.useState(text);
       var draft = draftS[0];
       var setDraft = draftS[1];
-      var focusS = React.useState(false);
+      var focusS = React2.useState(false);
       var focused = focusS[0];
       var setFocused = focusS[1];
-      var errS = React.useState("");
+      var errS = React2.useState("");
       var err = errS[0];
       var setErr = errS[1];
-      var lastRef = React.useRef(text);
-      var skipBlurRef = React.useRef(false);
-      React.useEffect(
+      var lastRef = React2.useRef(text);
+      var skipBlurRef = React2.useRef(false);
+      React2.useEffect(
         function() {
           if (focused) return;
           if (lastRef.current === text) return;
@@ -1546,7 +1546,7 @@ var require_layer = __commonJS({
 var require_config_client = __commonJS({
   "packages/addons/lib/config-client.cjs"(exports2, module2) {
     "use strict";
-    var React = require("react");
+    var React2 = require("react");
     var BASE = "/workbench/api";
     var HOST_DOMAIN = "wb-shell";
     var DEFAULT_TTL = 3e4;
@@ -1714,7 +1714,7 @@ var require_config_client = __commonJS({
       };
     }
     function useConfig(api, domain, fallback, ReactImpl) {
-      var R = ReactImpl || React;
+      var R = ReactImpl || React2;
       var initial = {
         ready: false,
         values: mergeValues(fallback, null),
@@ -2232,8 +2232,8 @@ var require_overlay = __commonJS({
     var FOCUSABLE = "button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]";
     module2.exports = function createOverlay(options) {
       var opts = options || {};
-      var React = opts.React || defaultReact;
-      var h = React.createElement;
+      var React2 = opts.React || defaultReact;
+      var h = React2.createElement;
       var tag = opts.tag || "section";
       var maskClass = opts.maskClass;
       var dialogClass = opts.dialogClass;
@@ -2257,7 +2257,7 @@ var require_overlay = __commonJS({
       var autoFocusDialog = opts.autoFocusDialog !== false;
       var focusableSelector = opts.focusableSelector || FOCUSABLE;
       function Modal(props) {
-        var R = props.React || React;
+        var R = props.React || React2;
         var ref = R.useRef(null);
         R.useEffect(function() {
           var previous = typeof document !== "undefined" ? document.activeElement : null;
@@ -2330,8 +2330,8 @@ var require_detail = __commonJS({
   "packages/addons/danmaku/client/views/detail.cjs"(exports2, module2) {
     "use strict";
     var GLYPHS2 = require_icons2().ICONS;
-    var React = require("react");
-    var h = React.createElement;
+    var React2 = require("react");
+    var h = React2.createElement;
     var chipStyle = require_chip_style();
     var createOverlay = require_overlay();
     var SW = require_switch();
@@ -2354,11 +2354,11 @@ var require_detail = __commonJS({
       return value === null || value === void 0 ? "" : String(value);
     }
     function PreviewStage(props) {
-      var stageRef = React.useRef(null);
+      var stageRef = React2.useRef(null);
       var detail = props.detail;
       var hint = props.hint;
       var placeholder = props.placeholder || "";
-      React.useEffect(
+      React2.useEffect(
         function() {
           var stage = stageRef.current;
           if (!stage) return void 0;
@@ -2698,8 +2698,8 @@ var require_library = __commonJS({
   "packages/addons/danmaku/client/views/library.cjs"(exports2, module2) {
     "use strict";
     var GLYPHS2 = require_icons2().ICONS;
-    var React = require("react");
-    var h = React.createElement;
+    var React2 = require("react");
+    var h = React2.createElement;
     var copy = require_copy();
     var SW = require_switch();
     var ICONS = {
@@ -2753,29 +2753,29 @@ var require_library = __commonJS({
       var api = props.api;
       var lang = props.lang;
       var C = copy.pick(lang);
-      var listS = React.useState({ loading: true, error: "", items: [], total: 0, paused: 0 });
+      var listS = React2.useState({ loading: true, error: "", items: [], total: 0, paused: 0 });
       var list = listS[0];
       var setList = listS[1];
-      var createS = React.useState(null);
+      var createS = React2.useState(null);
       var creating = createS[0];
       var setCreating = createS[1];
-      var busyS = React.useState("");
+      var busyS = React2.useState("");
       var busy = busyS[0];
       var setBusy = busyS[1];
-      var detailS = React.useState(null);
+      var detailS = React2.useState(null);
       var detail = detailS[0];
       var setDetail = detailS[1];
-      var sayS = React.useState("");
+      var sayS = React2.useState("");
       var say = sayS[0];
       var setSay = sayS[1];
-      var aliveRef = React.useRef(true);
+      var aliveRef = React2.useRef(true);
       function notify(text) {
         setSay(text);
         window.setTimeout(function() {
           if (aliveRef.current) setSay("");
         }, 2400);
       }
-      var refresh = React.useCallback(function() {
+      var refresh = React2.useCallback(function() {
         return api.call("danmaku.list", {}).then(payloadOf).then(function(body) {
           if (!aliveRef.current) return;
           setList({
@@ -2792,7 +2792,7 @@ var require_library = __commonJS({
           });
         });
       }, [api]);
-      React.useEffect(function() {
+      React2.useEffect(function() {
         aliveRef.current = true;
         refresh();
         var off = null;
@@ -3176,6 +3176,7 @@ var require_library = __commonJS({
 
 // packages/addons/danmaku/client/client.src.cjs
 var GLYPHS = require_icons2().ICONS;
+var React = require("react");
 var styles = require_styles();
 var overlay = require_mount();
 var STYLE_ID = "wbdm-styles";
@@ -3209,19 +3210,19 @@ var icons = {
   settings: GLYPHS["settings"],
   play: GLYPHS["play"]
 };
-function makeTab(React) {
+function makeTab(React2) {
   return function tab(name) {
     var Icon2 = icons[name];
     return function TabIcon(props) {
-      return React.createElement(Icon2, props);
+      return React2.createElement(Icon2, props);
     };
   };
 }
-function definition(host) {
-  var tab = makeTab(host.react);
+function definition() {
+  var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.2",
+    version: "0.4.3",
     icon: tab("megaphone"),
     views: [
       {
@@ -3236,7 +3237,7 @@ function definition(host) {
 var tries = 0;
 function boot() {
   var host = window.__WB_HOST__;
-  if (!host || typeof host.registerAddon !== "function" || !host.react) {
+  if (!host || typeof host.registerAddon !== "function") {
     if (tries < 120) {
       tries += 1;
       window.setTimeout(boot, 150);
@@ -3244,11 +3245,11 @@ function boot() {
     return;
   }
   if (hasAddon(host)) return;
-  host.registerAddon(definition(host));
+  host.registerAddon(definition());
   [300, 900, 1800, 3600].forEach(function(delay) {
     window.setTimeout(function() {
       var h = window.__WB_HOST__;
-      if (h && typeof h.registerAddon === "function" && !hasAddon(h)) h.registerAddon(definition(h));
+      if (h && typeof h.registerAddon === "function" && !hasAddon(h)) h.registerAddon(definition());
     }, delay);
   });
 }

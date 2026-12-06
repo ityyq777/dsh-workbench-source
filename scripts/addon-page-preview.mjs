@@ -159,10 +159,8 @@ ${width ? `#stage{width:${width}px;margin:0 auto;border-left:1px solid var(--wb-
 <body><div id="stage"></div>
 <script src="/react.js"></script>
 <script>
-// 假宿主：插件 bundle 在加载时就要求 host.react / host.h / registerAddon（部分插件还要 Slot/ addons）。
+// 假宿主：插件 bundle 只找 registerAddon / Slot / addons；React 由下面的 require("react") 桩提供。
 window.__WB_HOST__ = {
-  react: window.React,
-  h: window.React.createElement,
   registerAddon: function (cfg) { window.__ADDON__ = cfg; },
   addons: {},
   Slot: function () { return null; },

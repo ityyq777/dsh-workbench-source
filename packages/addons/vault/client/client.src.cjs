@@ -8,13 +8,14 @@ var GLYPHS = ICONSET.ICONS;
   // 版本号只认 package.json，避免 package.json / 客户端注册 / 服务端注册三处漂移。
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
-  if (!host || !host.react) {
+  if (!host) {
     if (typeof console !== "undefined") console.error("[dsh-workbench-vault] 宿主前端未就绪，无法注册插件界面");
     module.exports = { name: "dsh-workbench-vault", inject: [], apply: function () {} };
     return;
   }
-  var React = host.react;
-  var h = host.h;
+  // React 从宿主共享模块表取：构建 external 掉 react，运行时由 factory(require) 解析。
+  var React = require("react");
+  var h = React.createElement;
   var CSS_ARR = require("./ui/styles.cjs");
   var CSS = Array.isArray(CSS_ARR) ? CSS_ARR.join("\n") : String(CSS_ARR || "");
 

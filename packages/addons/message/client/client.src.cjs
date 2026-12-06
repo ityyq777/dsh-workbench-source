@@ -4,13 +4,14 @@
 (function () {
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
-  if (!host || !host.react) {
+  if (!host) {
     if (typeof console !== "undefined") console.error("[dsh-workbench-message] 宿主前端未就绪，无法注册插件界面");
     module.exports = { name: "dsh-workbench-message", inject: [], apply: function () {} };
     return;
   }
-  var React = host.react;
-  var h = host.h;
+  // React 从宿主共享模块表取：构建 external 掉 react，运行时由 factory(require) 解析。
+  var React = require("react");
+  var h = React.createElement;
 
   // 图标与视图标签图标统一收在 ui/icons.cjs，与其它插件共用 lib/icons.cjs 的映射。
   var icons = require("./ui/icons.cjs"), ICONS = icons.ICONS, Icon = icons.Icon, tabIcon = icons.tabIcon;

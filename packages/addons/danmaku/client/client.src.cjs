@@ -1,5 +1,7 @@
 "use strict";
 var GLYPHS = require("./ui/icons.cjs").ICONS;
+// React 从宿主共享模块表取：构建 external 掉 react，运行时由 factory(require) 解析。
+var React = require("react");
 
 /**
  * 弹幕插件客户端入口：
@@ -59,8 +61,8 @@ function makeTab(React) {
   };
 }
 
-function definition(host) {
-  var tab = makeTab(host.react);
+function definition() {
+  var tab = makeTab(React);
   return {
     id: ADDON_ID,
     version: __ADDON_VERSION__,
@@ -79,7 +81,7 @@ function definition(host) {
 var tries = 0;
 function boot() {
   var host = window.__WB_HOST__;
-  if (!host || typeof host.registerAddon !== "function" || !host.react) {
+  if (!host || typeof host.registerAddon !== "function") {
     if (tries < 120) {
       tries += 1;
       window.setTimeout(boot, 150);
@@ -87,12 +89,12 @@ function boot() {
     return;
   }
   if (hasAddon(host)) return;
-  host.registerAddon(definition(host));
+  host.registerAddon(definition());
   // 工作台壳热更新或重新挂载时会清空注册表，隔一会儿再补一次，避免视图又回到“正在加载”。
   [300, 900, 1800, 3600].forEach(function (delay) {
     window.setTimeout(function () {
       var h = window.__WB_HOST__;
-      if (h && typeof h.registerAddon === "function" && !hasAddon(h)) h.registerAddon(definition(h));
+      if (h && typeof h.registerAddon === "function" && !hasAddon(h)) h.registerAddon(definition());
     }, delay);
   });
 }

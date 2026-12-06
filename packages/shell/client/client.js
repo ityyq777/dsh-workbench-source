@@ -16911,9 +16911,6 @@ function useAddonStore() {
   return addonState;
 }
 window.__WB_HOST__ = {
-  react,
-  jsx,
-  h,
   registerAddon,
   get addons() {
     return addonState.addons;
