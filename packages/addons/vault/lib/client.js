@@ -3074,7 +3074,7 @@ var require_dialog = __commonJS({
               disabled: props.busy,
               onClick: props.onClose
             },
-            Close ? h(Close, { size: 15, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "\xD7"
+            Close ? h(Close, { size: Icons.SIZES.inline, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "\xD7"
           ) : null
         );
       }
@@ -3147,7 +3147,7 @@ var require_dialog = __commonJS({
               disabled: !!props.submitting,
               onClick: props.onClose
             },
-            Close ? h(Close, { size: 15, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "\xD7"
+            Close ? h(Close, { size: Icons.SIZES.inline, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "\xD7"
           ) : null
         );
       },
@@ -3331,6 +3331,7 @@ var require_slot_bind_site_groups = __commonJS({
     "use strict";
     var C = require_common();
     var N = require_notice();
+    var IconsSizes = require_icons2().SIZES;
     var Page = require_page();
     var Dialog = require_dialog().Dialog;
     var FilterChecklist = require_filter_checklist();
@@ -3459,7 +3460,7 @@ var require_slot_bind_site_groups = __commonJS({
               className: "wbv-slot-icon",
               onClick: openDialog
             },
-            Key ? h(Key, { size: 13, strokeWidth: 2, "aria-hidden": "true" }) : null
+            Key ? h(Key, { size: IconsSizes.inline, strokeWidth: 2, "aria-hidden": "true" }) : null
           ),
           openS[0] ? h(
             Dialog,
