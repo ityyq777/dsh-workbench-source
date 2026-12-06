@@ -25,11 +25,15 @@ function parseGroups(input) {
 function escapeLike(q) { return String(q).replace(/[\\%_]/g, "\\$&"); }
 
 export function createContacts({ db, host, log = () => {} }) {
+  /** 多值字段的自然键：内容相同就是同一行，替换时原地改字段而不是换 id。 */
+  function fieldKey(kind, label, value) {
+    return String(kind) + "|" + String(label || "") + "|" + String(value);
+  }
   function loadFields(id) {
-    return db.prepare("SELECT id,kind,label,value,primary_flag,sort FROM contact_field WHERE contact_id=? ORDER BY sort,rowid").all(id).map((r) => ({ id: r.id, kind: r.kind, label: r.label, value: r.value, primary: !!r.primary_flag }));
+    return db.prepare("SELECT id,kind,label,value,primary_flag,sort FROM contact_field WHERE contact_id=? AND deleted_at IS NULL ORDER BY sort,rowid").all(id).map((r) => ({ id: r.id, kind: r.kind, label: r.label, value: r.value, primary: !!r.primary_flag }));
   }
   function loadGroups(id) {
-    return db.prepare("SELECT g.id,g.name,g.color FROM contact_group_member m JOIN contact_group g ON g.id=m.group_id WHERE m.contact_id=? AND g.deleted_at IS NULL ORDER BY g.name").all(id).map(groupRow);
+    return db.prepare("SELECT g.id,g.name,g.color FROM contact_group_member m JOIN contact_group g ON g.id=m.group_id WHERE m.contact_id=? AND m.deleted_at IS NULL AND g.deleted_at IS NULL ORDER BY g.name").all(id).map(groupRow);
   }
   function one(id) {
     const row = db.prepare("SELECT * FROM contact WHERE id=? AND deleted_at IS NULL").get(String(id || ""));
@@ -42,7 +46,7 @@ export function createContacts({ db, host, log = () => {} }) {
     const offset = Math.max(0, Number(input.offset) || 0);
     let rows;
     if (input.groupId) {
-      rows = db.prepare("SELECT c.* FROM contact c JOIN contact_group_member m ON m.contact_id=c.id WHERE c.deleted_at IS NULL AND m.group_id=? ORDER BY c.name LIMIT ? OFFSET ?").all(String(input.groupId), limit, offset);
+      rows = db.prepare("SELECT c.* FROM contact c JOIN contact_group_member m ON m.contact_id=c.id WHERE c.deleted_at IS NULL AND m.deleted_at IS NULL AND m.group_id=? ORDER BY c.name LIMIT ? OFFSET ?").all(String(input.groupId), limit, offset);
     } else if (q) {
       const like = "%" + escapeLike(q) + "%";
       rows = db.prepare("SELECT DISTINCT c.* FROM contact c LEFT JOIN contact_field f ON f.contact_id=c.id WHERE c.deleted_at IS NULL AND (c.name LIKE ? ESCAPE '\\' OR c.org LIKE ? ESCAPE '\\' OR f.value LIKE ? ESCAPE '\\') ORDER BY c.name LIMIT ? OFFSET ?").all(like, like, like, limit, offset);
@@ -52,14 +56,43 @@ export function createContacts({ db, host, log = () => {} }) {
     return { items: rows.map((r) => Object.assign(contactRow(r), { fields: loadFields(r.id), groups: loadGroups(r.id) })) };
   }
   function writeFields(id, fields) {
-    db.prepare("DELETE FROM contact_field WHERE contact_id=?").run(id);
-    const stmt = db.prepare("INSERT INTO contact_field(id,contact_id,kind,label,value,primary_flag,sort) VALUES(?,?,?,?,?,?,?)");
-    for (const f of fields) stmt.run(newId("cf"), id, f.kind, f.label, f.value, f.primary, f.sort);
+    const ts = now();
+    const before = db.prepare("SELECT * FROM contact_field WHERE contact_id=? AND deleted_at IS NULL").all(id);
+    const byKey = new Map(before.map((r) => [fieldKey(r.kind, r.label, r.value), r]));
+    const seen = new Set();
+    const insert = db.prepare("INSERT INTO contact_field(id,contact_id,kind,label,value,primary_flag,sort,updated_at) VALUES(?,?,?,?,?,?,?,?)");
+    const update = db.prepare("UPDATE contact_field SET label=?,value=?,primary_flag=?,sort=?,updated_at=?,rev=rev+1 WHERE id=?");
+    const bury = db.prepare("UPDATE contact_field SET deleted_at=?,updated_at=?,rev=rev+1 WHERE id=?");
+    for (const f of fields) {
+      const key = fieldKey(f.kind, f.label, f.value);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const local = byKey.get(key);
+      if (!local) insert.run(newId("cf"), id, f.kind, f.label, f.value, f.primary, f.sort, ts);
+      else if (local.primary_flag !== f.primary || local.sort !== f.sort) update.run(f.label, f.value, f.primary, f.sort, ts, local.id);
+    }
+    for (const r of before) if (!seen.has(fieldKey(r.kind, r.label, r.value))) bury.run(ts, ts, r.id);
   }
   function writeGroups(id, groupIds) {
-    db.prepare("DELETE FROM contact_group_member WHERE contact_id=?").run(id);
-    const stmt = db.prepare("INSERT OR IGNORE INTO contact_group_member(id,group_id,contact_id,created_at) VALUES(?,?,?,?)");
-    for (const g of groupIds) if (db.prepare("SELECT id FROM contact_group WHERE id=? AND deleted_at IS NULL").get(g)) stmt.run(newId("cgm"), g, id, now());
+    const ts = now();
+    // 墓碑行仍占 UNIQUE(group_id, contact_id)：重新加组时唤醒旧行，不能再插一条同样的键。
+    const byGroup = new Map(db.prepare("SELECT * FROM contact_group_member WHERE contact_id=?").all(id).map((r) => [r.group_id, r]));
+    const wanted = new Set();
+    const insert = db.prepare("INSERT INTO contact_group_member(id,group_id,contact_id,created_at,updated_at) VALUES(?,?,?,?,?)");
+    const revive = db.prepare("UPDATE contact_group_member SET deleted_at=NULL,updated_at=?,rev=rev+1 WHERE id=?");
+    const bury = db.prepare("UPDATE contact_group_member SET deleted_at=?,updated_at=?,rev=rev+1 WHERE id=?");
+    for (const g of groupIds) {
+      if (!db.prepare("SELECT id FROM contact_group WHERE id=? AND deleted_at IS NULL").get(g)) continue;
+      const local = byGroup.get(g);
+      wanted.add(g);
+      if (!local) insert.run(newId("cgm"), g, id, ts, ts);
+      else if (local.deleted_at !== null && local.deleted_at !== undefined) revive.run(ts, local.id);
+    }
+    for (const [groupId, row] of byGroup) {
+      if (wanted.has(groupId)) continue;
+      if (row.deleted_at !== null && row.deleted_at !== undefined) continue;
+      bury.run(ts, ts, row.id);
+    }
   }
   function create(input) {
     const data = plain(input) ? input : {};
@@ -108,7 +141,7 @@ export function createContacts({ db, host, log = () => {} }) {
   }
   function groups() {
     const rows = db.prepare("SELECT * FROM contact_group WHERE deleted_at IS NULL ORDER BY name").all();
-    return rows.map((r) => Object.assign(groupRow(r), { count: db.prepare("SELECT COUNT(*) AS n FROM contact_group_member m JOIN contact c ON c.id=m.contact_id WHERE m.group_id=? AND c.deleted_at IS NULL").get(r.id).n }));
+    return rows.map((r) => Object.assign(groupRow(r), { count: db.prepare("SELECT COUNT(*) AS n FROM contact_group_member m JOIN contact c ON c.id=m.contact_id WHERE m.group_id=? AND m.deleted_at IS NULL AND c.deleted_at IS NULL").get(r.id).n }));
   }
   function createGroup(input) {
     const name = str(input && input.name, 80);
@@ -125,7 +158,7 @@ export function createContacts({ db, host, log = () => {} }) {
     return { id: row.id, deleted: true };
   }
   function stats() {
-    return { contacts: db.prepare("SELECT COUNT(*) AS n FROM contact WHERE deleted_at IS NULL").get().n, groups: groups().length, fields: db.prepare("SELECT COUNT(*) AS n FROM contact_field").get().n };
+    return { contacts: db.prepare("SELECT COUNT(*) AS n FROM contact WHERE deleted_at IS NULL").get().n, groups: groups().length, fields: db.prepare("SELECT COUNT(*) AS n FROM contact_field WHERE deleted_at IS NULL").get().n };
   }
   function search(q, { limit = 20 } = {}) {
     const text = str(q, 100);

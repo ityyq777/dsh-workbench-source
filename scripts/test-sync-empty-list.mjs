@@ -6,7 +6,8 @@
  *   2. 省略 `sync` 仍回退同步全部持久表，但只告警一次，并在状态里标出回退来源；
  *   3. 行级表缺 `updated_at` 列时不进清单（推送注定被云端拒收），并给出原因；
  *   4. `whole` 策略不受这条限制（整表覆盖不依赖行时间戳）。
- * 另外静态确认 mail 等五个域仍显式写着空清单：改回「省略」会让它们重新开始上传。
+ * 另外静态确认 mail 与 message 仍显式写着空清单：改回「省略」会让它们重新开始上传。
+ * calendar / contacts / salary 已经补了持久表清单，不再属于这一组。
  */
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -154,10 +155,10 @@ db.prepare("INSERT INTO bare(id,name) VALUES('b1','本机独有')").run();
   assert.ok(cloud.row("bare", "b1"), "整体策略应把行整表推上去");
 }
 
-// ── 5) 五个只在发地保存的域仍显式声明空清单，别改回「省略」 ──
-for (const addon of ["mail", "calendar", "contacts", "message", "salary"]) {
+// ── 5) 仍只在发地保存的域必须显式声明空清单，别改回「省略」 ──
+for (const addon of ["mail", "message"]) {
   const src = readFileSync(join(ROOT, "packages/addons", addon, "lib/index.js"), "utf8");
   assert.match(src, /sync:\s*\{\s*tables:\s*\[\s*\]\s*\}/, addon + " 必须显式声明空 sync 清单（本域不同步）");
 }
 
-console.log("SYNC EMPTY LIST TEST PASS：空清单不同步、省略回退并只告警一次、缺 updated_at 不进清单、整体策略豁免、五个域仍显式空清单");
+console.log("SYNC EMPTY LIST TEST PASS：空清单不同步、省略回退并只告警一次、缺 updated_at 不进清单、整体策略豁免、mail/message 仍显式空清单");

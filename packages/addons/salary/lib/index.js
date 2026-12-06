@@ -38,11 +38,11 @@ export function apply(ctx) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-salary" },
     category: "finance",
-    // 工资记录随备份迁移（同步清单为空：不上云）。
+    // 工资记录随备份迁移，也参与云同步（软删除行按墓碑同步到其它设备）。
     tables: [
       { name: "salary_record", persistence: "persistent", backupKey: "records" },
     ],
-    sync: { tables: [] },
+    sync: { tables: [{ name: "salary_record" }] },
     views: VIEWS,
     capability: {
       summary: "记录每一笔工资的日期、用工类型（实习/试用/正式等）、结算方式与全部金额明细，按年/按月统计实发、应发、个税与社保；不做报销与支出流水。",
@@ -69,7 +69,7 @@ export function apply(ctx) {
       notFor: ["不做工资条 OCR", "不做多公司并行核算", "不存姓名等身份信息"],
       notes: [
         "同日允许多笔；统计可按到账月或所属月聚合，未归属的旧记录仅纳入到账口径。",
-        "金额在本机 SQLite 保存，随宿主备份；不参与云同步。",
+        "金额在本机 SQLite 保存，随宿主备份并参与云同步；删除按墓碑同步到其它设备。",
         "agent 可新增、修改、软删除工资记录；删除后不再出现在列表与统计。",
       ],
     },

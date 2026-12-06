@@ -94,7 +94,7 @@ const ADDON_META = {
     marketCategory: "tools",
     marketEn: "Contacts for DSH: local address book with groups, multi-value fields, search and vCard import/export.",
     marketZh: "DSH 联系人：本地通讯录，支持分组、多值字段、搜索与 vCard 导入导出。",
-    marketExtra: "联系人只存本机 SQLite；vCard 导入导出按文件和文本处理，不上传。",
+    marketExtra: "联系人与分组关系随宿主备份、云同步在多台设备间收敛；vCard 导入导出按文件和文本处理，不上传。",
   },
   calendar: {
     description: "个人工作台日历插件：本地日历、事件、参与人与提醒",
@@ -102,7 +102,7 @@ const ADDON_META = {
     marketCategory: "tools",
     marketEn: "Calendar for DSH: local calendars, events, participants and reminders, searchable from the workbench agent.",
     marketZh: "DSH 日历：本地日历、事件、参与人与提醒，工作台 agent 可搜索。",
-    marketExtra: "事件与提醒存本机；不订阅外部日历协议。",
+    marketExtra: "日历、事件、参与人与提醒随宿主备份、云同步在多台设备间收敛；不订阅外部日历协议。",
   },
   salary: {
     description: "个人工作台工资插件：按发薪日期记录工资构成、扣款与实发",
@@ -110,7 +110,7 @@ const ADDON_META = {
     marketCategory: "tools",
     marketEn: "Salary records for DSH: track pay components, deductions and net pay by pay date, with monthly stats and a full-width records view.",
     marketZh: "DSH 工资记录：按发薪日期记录工资构成、社保与个税扣款、实发金额，支持年度统计与按月聚合。",
-    marketExtra: "只存本机 SQLite，不存姓名与工号，不参与云同步；不限月结，日结多笔也可按日期记录。",
+    marketExtra: "存本机 SQLite 并随宿主备份、云同步在多台设备间收敛，不存姓名与工号；不限月结，日结多笔也可按日期记录。",
   },
   mail: {
     description: "个人工作台邮件插件：安全 IMAP 收信、文件夹与已读同步、附件按需下载、草稿与 SMTP 回复转发",

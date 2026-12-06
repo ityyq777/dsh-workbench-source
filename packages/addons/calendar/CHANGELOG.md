@@ -1,7 +1,17 @@
 # 日历插件 CHANGELOG
 
-> 包名：`dsh-workbench-calendar`；当前版本：0.1.25（以 `package.json` 为准）。
+> 包名：`dsh-workbench-calendar`；当前版本：0.1.26（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.1.26 — 2026-12-06
+
+- 日历域不再注册空同步清单：`calendar`、`calendar_event`、`calendar_attendee`、`calendar_reminder`
+  四张持久表都进云同步，多台设备上的日历、事件与参与人才会收敛。
+- 参与人与提醒表补 `updated_at` / `deleted_at` / `rev`（新列带默认值，老库 `ensureSchema` 按
+  `PRAGMA` 形状补齐），行级同步才有时间戳可比、删除才有墓碑可推。
+- 整组替换由「先 `DELETE` 再 `INSERT`」改为按自然键（参与人 `email|name`、提醒 `分钟数|渠道`）
+  原地更新，消失的行改墓碑：内容没变的参与人保住原 id，别的设备拉到墓碑才知道人已经被移除。
+- 查询侧全部过滤 `deleted_at`，墓碑行不会再出现在事件详情、列表与统计里。
 
 ## 0.1.25 — 2026-12-06
 

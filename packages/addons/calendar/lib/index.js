@@ -36,14 +36,21 @@ export function apply(ctx) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-calendar" },
     category: "work",
-    // 四张日历表随备份迁移（同步清单为空：不上云）。
+    // 四张日历表随备份迁移，也参与云同步：参与人/提醒是事件的行级子表，删改靠墓碑传播。
     tables: [
       { name: "calendar", persistence: "persistent", backupKey: "calendars" },
       { name: "calendar_event", persistence: "persistent", backupKey: "events" },
       { name: "calendar_attendee", persistence: "persistent", backupKey: null },
       { name: "calendar_reminder", persistence: "persistent", backupKey: null },
     ],
-    sync: { tables: [] },
+    sync: {
+      tables: [
+        { name: "calendar" },
+        { name: "calendar_event" },
+        { name: "calendar_attendee" },
+        { name: "calendar_reminder" },
+      ],
+    },
     views: [
       { id: "events", title: { zh: "日程", en: "Agenda" } },
       { id: "calendars", title: { zh: "日历", en: "Calendars" } },
@@ -60,7 +67,7 @@ export function apply(ctx) {
         { name: "tz", type: "string", description: "IANA 时区" },
       ],
       notFor: ["不做 CalDAV 同步", "不展开 RRULE"],
-      notes: ["只在本机保存，不参与云同步；备份包含日历与事件。", "提醒通过 message.send 发送，不新建通知通道。"],
+      notes: ["日历、事件与参与人会随云同步在多台设备间收敛；备份同样包含日历与事件。", "提醒通过 message.send 发送，不新建通知通道。"],
     },
     exportData: () => ({ calendars: engine.listCalendars().items, events: engine.eventsBetween({ from: 0, to: Number.MAX_SAFE_INTEGER, limit: 500 }).items }),
     importData: (payload, _ctx, options) => {

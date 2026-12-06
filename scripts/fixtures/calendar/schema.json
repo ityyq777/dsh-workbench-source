@@ -107,9 +107,32 @@
           "notNull": true,
           "default": "'needs-action'",
           "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
         }
       ],
-      "indexes": []
+      "indexes": [
+        "CREATE INDEX idx_attendee_event ON calendar_attendee(event_id)"
+      ]
     },
     {
       "name": "calendar_event",
@@ -269,9 +292,32 @@
           "notNull": true,
           "default": null,
           "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
         }
       ],
-      "indexes": []
+      "indexes": [
+        "CREATE INDEX idx_reminder_event ON calendar_reminder(event_id)"
+      ]
     }
   ]
 }

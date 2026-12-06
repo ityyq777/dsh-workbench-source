@@ -36,14 +36,22 @@ export function apply(ctx) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-contacts" },
     category: "comm",
-    // 联系人数据是本机主数据：随宿主备份导出（exportData 里带 contacts/groups），算持久表。
+    // 联系人数据是本机主数据：随宿主备份导出，也参与云同步（字段与分组成员按行、靠墓碑传播删除）。
     tables: [
       { name: "contact", persistence: "persistent", label: "联系人", backupKey: "contacts" },
       { name: "contact_group", persistence: "persistent", label: "联系人群组", backupKey: "groups" },
       { name: "contact_field", persistence: "persistent", label: "联系人字段", backupKey: null },
       { name: "contact_group_member", persistence: "persistent", label: "群组成员", backupKey: null },
     ],
-    sync: { tables: [] },
+    sync: {
+      tables: [
+        { name: "contact" },
+        { name: "contact_group" },
+        { name: "contact_field" },
+        // 分组成员有 UNIQUE(group_id, contact_id)：同一个「人-组」两端各插一条时按唯一键收敛。
+        { name: "contact_group_member", uniqueKeys: [["group_id", "contact_id"]], uniquePolicy: "lww-tombstone" },
+      ],
+    },
     views: [
       { id: "contacts", title: { zh: "联系人", en: "Contacts" } },
       { id: "groups", title: { zh: "分组", en: "Groups" } },
@@ -60,7 +68,7 @@ export function apply(ctx) {
         { name: "groups", type: "array", description: "分组 id 列表" },
       ],
       notFor: ["不做 CardDAV 同步", "不做邮件发送"],
-      notes: ["只在本机保存，不参与云同步；备份包含联系人与分组。", "vCard 导入最多 500 条，导出默认最多 200 条。"],
+      notes: ["联系人、分组与多值字段会随云同步在多台设备间收敛；备份同样包含联系人与分组。", "vCard 导入最多 500 条，导出默认最多 200 条。"],
     },
     exportData: () => ({ contacts: engine.list({ limit: 200 }).items, groups: engine.groups() }),
     importData: (payload, _ctx, options) => {

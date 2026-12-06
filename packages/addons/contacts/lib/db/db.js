@@ -39,6 +39,11 @@ const GROUP_TABLE = defineTable({
   ],
 });
 
+/**
+ * 多值字段与分组成员的形状要和行级同步对得上：updated_at 用来比新旧，deleted_at 存墓碑。
+ * 「先 DELETE 再 INSERT」的整组替换必须改成墓碑，否则别的设备下一轮拉取会把旧行拉回来。
+ * 分组成员有 UNIQUE(group_id, contact_id)，墓碑行仍占这个唯一键，重新加组时要唤醒旧行而不是再插一条。
+ */
 const FIELD_TABLE = defineTable({
   name: "contact_field",
   columns: [
@@ -49,6 +54,9 @@ const FIELD_TABLE = defineTable({
     { name: "value", type: "TEXT", notNull: true },
     { name: "primary_flag", type: "INTEGER", notNull: true, default: 0 },
     { name: "sort", type: "INTEGER", notNull: true, default: 0 },
+    { name: "updated_at", type: "INTEGER", notNull: true, default: 0 },
+    { name: "deleted_at", type: "INTEGER" },
+    { name: "rev", type: "INTEGER", notNull: true, default: 1 },
   ],
   indexes: ["CREATE INDEX IF NOT EXISTS idx_contact_field ON contact_field(contact_id)"],
 });
@@ -60,6 +68,9 @@ const MEMBER_TABLE = defineTable({
     { name: "group_id", type: "TEXT", notNull: true },
     { name: "contact_id", type: "TEXT", notNull: true },
     { name: "created_at", type: "INTEGER", notNull: true },
+    { name: "updated_at", type: "INTEGER", notNull: true, default: 0 },
+    { name: "deleted_at", type: "INTEGER" },
+    { name: "rev", type: "INTEGER", notNull: true, default: 1 },
   ],
   constraints: ["UNIQUE(group_id, contact_id)"],
   indexes: ["CREATE INDEX IF NOT EXISTS idx_contact_group_member ON contact_group_member(contact_id)"],
