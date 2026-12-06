@@ -25,6 +25,7 @@
     "test:task-difficulty": "node scripts/test-task-difficulty-backend.mjs && node scripts/test-tasks-difficulty-ui.mjs && node scripts/test-tasks-create-difficulty-ui.mjs && node scripts/test-tasks-create-tags-ui.mjs",
     "test:task-presets": "node scripts/test-task-presets.mjs",
     "test:tasks-search": "node scripts/test-tasks-search.mjs",
+    "test:tasks-compact": "node scripts/test-tasks-compact.mjs",
     "test:task-multi-keyword": "node scripts/test-task-multi-keyword.mjs",
     "test:task-stats-task-link": "node scripts/test-task-stats-task-link.mjs",
     "test:task-event-trend": "node scripts/test-task-event-trend.mjs && node scripts/test-task-trend-interaction.mjs",

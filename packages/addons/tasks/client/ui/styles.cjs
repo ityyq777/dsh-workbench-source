@@ -289,4 +289,19 @@ module.exports = [
     ".wbtx-slot-note{color:var(--wbt-muted,var(--wb-muted))}",
     ".wbtx-slot-link{border:0;background:transparent;padding:0;font:inherit;font-size:12px;color:var(--wbt-accent,var(--wb-accent));cursor:pointer;text-decoration:underline}",
     ".wbt-mailback{font-size:11.5px;padding:2px 7px}",
-].concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/date-picker-styles.cjs")("wbt"), require("../../../lib/switch.cjs").styles, require("../../../lib/icon-toggle.cjs").styles, require("../../../lib/number-field.cjs").styles, require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles, require("../../../lib/disclosure-styles.cjs")).join("\n");
+    // 窄档：一屏一件事 + 面板栈；底条留白由 sticky-bar 的 spacerStyle 提供。
+    ".wbtc{display:flex;flex-direction:column;min-height:0;flex:1;position:relative}",
+    ".wbtc-screen{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;padding-bottom:calc(64px + var(--wb-safe-bottom,0px))}",
+    ".wbtc-head{display:flex;align-items:center;gap:6px;min-width:0}",
+    ".wbtc-sum{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
+    ".wbtc-crumbs{display:flex;min-width:0;flex:1;overflow:hidden}",
+    ".wbtc-desc{font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbtc-list{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}",
+    ".wbtc-sheet{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow:auto}",
+    ".wbtc-sheet .wbt-filter-panel{width:100%;max-height:none;flex:1;border:0;padding:0}",
+    ".wbtc-sheet .wbt-filter-toggle{display:none}",
+    ".wbtc-foot-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}",
+    ".wbtc-detail{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto}",
+    ".wbtc-pagerinfo{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
+    ".wbtc-card{cursor:pointer}",
+].concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/date-picker-styles.cjs")("wbt"), require("../../../lib/switch.cjs").styles, require("../../../lib/icon-toggle.cjs").styles, require("../../../lib/number-field.cjs").styles, require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles, require("../../../lib/disclosure-styles.cjs"), require("../../../lib/panel-host.cjs").styles, require("../../../lib/sheet.cjs").styles, require("../../../lib/card-list.cjs").styles, require("../../../lib/sticky-bar.cjs").styles).join("\n");

@@ -51,7 +51,7 @@ const HOST_ONLY = {
 // 允许保留自研对话框的四处，理由写在 docs/AGENTS规范/04-UI规范.md「控件复用审计」里。
 const DIALOG_EXCEPTIONS = new Map([
   ['packages/addons/tasks/client/timeline/task-timeline-modal.cjs', '嵌套子弹窗时 Tab 只在最上层循环'],
-  ['packages/addons/tasks/client/views/tasks-view.cjs', '右侧抽屉，不是居中遮罩对话框'],
+  ['packages/addons/tasks/client/views/layouts/tasks-wide-layout.cjs', '宽档右侧目录抽屉，不是居中遮罩对话框；窄档同功能已改用共享面板栈'],
   ['packages/addons/mail/client/ui/secret-picker.cjs', '锚定弹层（popover），不是遮罩对话框'],
 ]);
 

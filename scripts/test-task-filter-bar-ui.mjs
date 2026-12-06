@@ -2,11 +2,13 @@ import {build} from 'esbuild';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const view=readFileSync('packages/addons/tasks/client/views/tasks-view.cjs','utf8');
+// 记录页拆成入口 + 状态 + 宽档壳后，筛选面板的组装落在 tasks-state；形态约束对整组文件生效。
+const viewFiles=['tasks-view.cjs','layouts/tasks-state.cjs','layouts/tasks-wide-layout.cjs','layouts/tasks-compact-view.cjs'];
+const view=viewFiles.map(f=>readFileSync('packages/addons/tasks/client/views/'+f,'utf8')).join('\n');
 assert.ok(!/shownCount|wbt-hint|data.truncated/.test(view));
 assert.ok(view.includes('renderFilters(React,'));
 assert.ok(!view.includes('h("nav"'));
-const viewLines=view.split('\n').length;assert.ok(viewLines<=900,'tasks-view 单文件超过 900 行硬上限');if(viewLines>600) console.warn('WARN tasks-view 单文件 '+viewLines+' 行，已超过 600 行目标');
+for (const f of viewFiles){const lines=readFileSync('packages/addons/tasks/client/views/'+f,'utf8').split('\n').length;assert.ok(lines<=900,f+' 超过 900 行硬上限');if(lines>600) console.warn('WARN '+f+' '+lines+' 行，已超过 600 行目标');}
 const bundle=await build({entryPoints:['scripts/filter-bar-ui-fixture.cjs'],bundle:true,write:false,format:'iife',platform:'browser',logLevel:'silent'});
 console.log('Filter bar source and browser bundle PASS');
 if(process.argv.includes('--serve')){

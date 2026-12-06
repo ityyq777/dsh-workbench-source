@@ -1,7 +1,13 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.13.10（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.14.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.14.0 — 2026-12-06
+
+- 记录页按形态声明拆成「入口 + 状态 + 宽档壳 + 窄档壳 + 弹层」：`views/tasks-view.cjs` 只做形态分派，数据与副作用提到 `views/tasks-state.cjs`，宽档结构原样搬到 `views/tasks-wide-layout.cjs`（逐像素不变），弹层集中到 `views/tasks-overlays.cjs`。
+- 新增窄档壳 `views/tasks-compact-view.cjs`：一屏一件事，目录与筛选进共享面板栈（`lib/panel-host.cjs`），列表用 `lib/card-list.cjs`，底条用 `lib/sticky-bar.cjs`，不再把左右分栏压成上下堆叠。
+- 视图新增 `display` 声明：触摸设备 / 矮窗 / 窄宽三种成因共用同一个窄档壳（`org-compact`、`short`、`compact`），宽档不声明即保持原样。
 
 ## 5.13.10 — 2026-12-06
 

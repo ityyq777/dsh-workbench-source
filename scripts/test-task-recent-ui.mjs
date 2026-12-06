@@ -32,7 +32,9 @@ const nodes=walkNode(rendered);
 assert.ok(!nodes.some(n=>n.props&&/wbt-grid|wbt-card/.test(String(n.props.className||''))),'不应再渲染卡片/网格容器');
 assert.equal(copy.zh.card,undefined,'zh 文案不应再有 card');
 assert.equal(copy.zh.list,undefined,'zh 文案不应再有 list');
-const viewSrc=readFileSync('packages/addons/tasks/client/views/tasks-view.cjs','utf8');
+// 记录页已拆成「入口 + 状态 + 宽档/窄档壳」，形态约束对整组文件生效。
+const viewSrc=['tasks-view.cjs','layouts/tasks-state.cjs','layouts/tasks-wide-layout.cjs','layouts/tasks-compact-view.cjs']
+  .map(f=>readFileSync('packages/addons/tasks/client/views/'+f,'utf8')).join('\n');
 assert.ok(!/wbt-grid|wbt-card|ui\.listView|setView|props\.card/.test(viewSrc),'记录页不应残留卡片模式代码');
 const itemSrc=readFileSync('packages/addons/tasks/client/item/task-item.cjs','utf8');
 assert.ok(!/wbt-grid|wbt-card|wbt-ops-block|props\.card/.test(itemSrc),'任务条不应残留卡片分支');

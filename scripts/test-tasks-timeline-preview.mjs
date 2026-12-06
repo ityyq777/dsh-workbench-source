@@ -123,18 +123,21 @@ assert.match(modal, /refreshKey/, '弹窗接受刷新令牌，预览里改完任
 assert.match(modal, /按发布时间正序排列，点击任务打开预览/, '分页文案与时间线页一致');
 assert.match(modal, /if \(p\.refreshKey\) setRevision/, '刷新令牌只递增 revision，不重挂弹窗');
 
+// 记录页已拆成「入口 + 状态 + 宽档壳 + 弹层」，这里的断言跟着接线所在文件走。
 const tasksView = src('client/views/tasks-view.cjs');
-assert.match(tasksView, /onOpen: openTimelinePreview/, '记录页成员点击走预览');
-assert.match(tasksView, /refreshKey: timelineReload/, '记录页把刷新令牌接到弹窗');
-assert.doesNotMatch(tasksView, /setTimelineTask\(null\); setEditTask/, '记录页不再点成员直接进编辑面板');
+const overlays = src('client/views/layouts/tasks-overlays.cjs');
+const stateSrc = src('client/views/layouts/tasks-state.cjs');
+assert.match(overlays, /onOpen: m\.openTimelinePreview/, '记录页成员点击走预览');
+assert.match(overlays, /refreshKey: m\.timelineReload/, '记录页把刷新令牌接到弹窗');
+assert.doesNotMatch(overlays, /setTimelineTask\(null\); setEditTask/, '记录页不再点成员直接进编辑面板');
 assertSiblingsInOrder(
-  tasksView,
+  overlays,
   ['TimelineModal', 'TaskPreview'],
   '预览渲染在时间线弹窗之后，才叠在它上面（Esc 只关最上层）',
 );
-assert.match(tasksView, /trigger\.focus\(\{ preventScroll: true \}\)/, '关闭预览后焦点回到被点的成员行');
-for (const key of ['onEdit:', 'onDone:', 'onRestart:', 'onTimeline:', 'onDelete: deletePreviewTask']) {
-  assert.ok(tasksView.includes(key), '预览动作已接线：' + key);
+assert.match(stateSrc, /trigger\.focus\(\{ preventScroll: true \}\)/, '关闭预览后焦点回到被点的成员行');
+for (const key of ['onEdit:', 'onDone:', 'onRestart:', 'onTimeline:', 'onDelete: m.deletePreviewTask']) {
+  assert.ok(overlays.includes(key), '预览动作已接线：' + key);
 }
 
 assert.doesNotMatch(view, /setTimelineTask\(null\); setEditTask/, '时间线页弹窗同样不再直接进编辑面板');
