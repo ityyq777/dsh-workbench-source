@@ -7,16 +7,16 @@
 
 // 与 styles.cjs 里的 .wbsal-series i.s* / .wbsal-line.s* 同色，避免图例与折线不同色。
 var TONE_COLOR = {
-  s1: "var(--wb-accent,#2563eb)",
-  s2: "var(--wb-ok,#16a34a)",
-  s3: "var(--wb-warn,#d97706)",
-  s4: "color-mix(in oklab,var(--wb-accent,#2563eb) 45%,var(--wb-danger,#dc2626))",
-  s5: "color-mix(in oklab,var(--wb-ok,#16a34a) 55%,var(--wb-accent,#2563eb))",
-  s6: "color-mix(in oklab,var(--wb-warn,#d97706) 60%,var(--wb-danger,#dc2626))",
-  sum: "color-mix(in oklab,var(--wb-muted,#8b94a6) 45%,var(--wb-accent,#2563eb))",
-  t1: "var(--wb-accent,#2563eb)",
-  t2: "color-mix(in oklab,var(--wb-ok,#16a34a) 60%,var(--wb-muted,#8b94a6))",
-  t3: "color-mix(in oklab,var(--wb-warn,#d97706) 55%,var(--wb-muted,#8b94a6))",
+  s1: "var(--wb-accent)",
+  s2: "var(--wb-ok)",
+  s3: "var(--wb-warn)",
+  s4: "color-mix(in oklab,var(--wb-accent) 45%,var(--wb-danger))",
+  s5: "color-mix(in oklab,var(--wb-ok) 55%,var(--wb-accent))",
+  s6: "color-mix(in oklab,var(--wb-warn) 60%,var(--wb-danger))",
+  sum: "color-mix(in oklab,var(--wb-muted) 45%,var(--wb-accent))",
+  t1: "var(--wb-accent)",
+  t2: "color-mix(in oklab,var(--wb-ok) 60%,var(--wb-muted))",
+  t3: "color-mix(in oklab,var(--wb-warn) 55%,var(--wb-muted))",
 };
 
 /** 分段式小开关：口径 / 金额口径 / 年份切换共用。 */

@@ -222,13 +222,13 @@ var NUMBER_STYLES = [
   ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
   ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
   ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
-  ".wbctl-num-input:focus{outline:2px solid color-mix(in oklab,var(--wb-accent,#2563eb) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent,#2563eb)}",
-  ".wbctl-num-input.is-invalid{border-color:var(--wb-danger,#dc2626)}",
-  ".wbctl-num-input.is-invalid:focus{outline-color:color-mix(in oklab,var(--wb-danger,#dc2626) 55%,transparent)}",
+  ".wbctl-num-input:focus{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
+  ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
+  ".wbctl-num-input.is-invalid:focus{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
   ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
   ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
   ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
-  ".wbctl-num-err{color:var(--wb-danger,#dc2626);font-size:11px;line-height:1.4}",
+  ".wbctl-num-err{color:var(--wb-danger);font-size:11px;line-height:1.4}",
   "@media (prefers-reduced-motion:reduce){.wbctl-num-input{transition:none}}",
 ];
 

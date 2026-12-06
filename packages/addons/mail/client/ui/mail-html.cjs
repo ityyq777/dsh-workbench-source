@@ -191,7 +191,7 @@ function luminanceOf(color) {
 }
 
 /** 纸面配色：浅底配深字、深底配浅字，两套都用固定的近白/近黑，不跟界面主题混。 */
-var PAPER = { light: { paper: "#ffffff", ink: "#1f2328" }, dark: { paper: "#16181d", ink: "#e6e8ec" } };
+var PAPER = { light: { paper: "white", ink: "#1f2328" }, dark: { paper: "#16181d", ink: "#e6e8ec" } };
 
 function inkFor(color) {
   return luminanceOf(color) < 0.5 ? PAPER.dark.ink : PAPER.light.ink;
@@ -229,7 +229,7 @@ function themeVars() {
     return String(v).trim() || fallback;
   };
   return {
-    paper: pick("--wb-surface", "#fff"),
+    paper: pick("--wb-surface", "white"),
     line: pick("--wb-line", "#e5e7eb"),
     link: pick("--wb-accent", "#0a66c2"),
     ink: (rs && String(rs.color || "").trim()) || (cs && String(cs.color || "").trim()) || "#1f2328",

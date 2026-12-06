@@ -25,10 +25,10 @@ module.exports = function floatStyles() {
     ".wbm-float-root{position:fixed;left:0;top:0;width:0;height:0;z-index:860;pointer-events:none;-webkit-app-region:no-drag}",
     ".wbm-float-root .wbm-float-btn{position:absolute;left:0;top:0;right:auto;bottom:auto;display:inline-flex;align-items:center;justify-content:center;",
     "box-sizing:border-box;width:46px;height:46px;padding:0;flex:0 0 auto;border-radius:50%;",
-    "--wbm-float-bg:var(--dsw-alias-button-floating-fill,var(--wb-card,#2c2c2e));",
+    "--wbm-float-bg:var(--dsw-alias-button-floating-fill,var(--wb-card));",
     "--wbm-float-ink:var(--dsw-alias-label-primary,var(--wb-muted,currentColor));",
     "--wbm-float-line:var(--dsw-alias-border-l2,var(--wb-border,rgba(255,255,255,.14)));",
-    "--wbm-float-danger:var(--dsw-alias-state-error-primary,var(--wb-danger,#dc2626));",
+    "--wbm-float-danger:var(--dsw-alias-state-error-primary,var(--wb-danger));",
     "border:1px solid var(--wbm-float-line);background:var(--wbm-float-bg);color:var(--wbm-float-ink);",
     "cursor:grab;pointer-events:auto;-webkit-app-region:no-drag;overflow:visible;",
     // 触屏拖动时不要被页面滚动抢走指针，文字也不要被选中。
@@ -45,11 +45,11 @@ module.exports = function floatStyles() {
     ".wbm-float-root .wbm-float-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.2);",
     "background:var(--dsw-alias-button-floating-hover,var(--wbm-float-bg))}",
     ".wbm-float-root .wbm-float-btn:active{transform:translateY(0)}",
-    ".wbm-float-root .wbm-float-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,var(--wb-accent,#2563eb));outline-offset:2px}",
+    ".wbm-float-root .wbm-float-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,var(--wb-accent));outline-offset:2px}",
     ".wbm-float-root .wbm-float-btn svg{display:block;width:21px;height:21px;flex:0 0 auto}",
     ".wbm-float-root .wbm-float-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;",
     "box-sizing:border-box;border-radius:999px;display:none;align-items:center;justify-content:center;",
-    "background:var(--wbm-float-danger,#dc2626);color:var(--dsw-alias-label-on-color,#fff);",
+    "background:var(--wbm-float-danger);color:var(--dsw-alias-label-on-color);",
     "font-size:11px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums;",
     "box-shadow:0 0 0 2px var(--wbm-float-bg)}",
     ".wbm-float-root .wbm-float-btn[data-unread] .wbm-float-badge{display:inline-flex}",
@@ -61,7 +61,7 @@ module.exports = function floatStyles() {
     ".wbm-float-root .wbm-float-btn svg{width:18px;height:18px}}",
     // 降低动态偏好：不做位移，只让描边闪一次颜色。
     "@media (prefers-reduced-motion: reduce){.wbm-float-root .wbm-float-btn[data-pulse=1]{animation:none;",
-    "border-color:var(--dsw-alias-brand-primary,var(--wb-accent,#2563eb))}",
+    "border-color:var(--dsw-alias-brand-primary,var(--wb-accent))}",
     ".wbm-float-root .wbm-float-btn{transition:none}}",
   ];
 };
