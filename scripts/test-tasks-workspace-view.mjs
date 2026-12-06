@@ -114,7 +114,11 @@ function loadView(React) {
   });
   const mod = { exports: {} };
   runInContext("(function (module, exports, require) {" + viewSource + "\n})", sandbox)(
-    mod, mod.exports, () => { throw new Error("view should not require anything"); },
+    // 视图只应 require 共享层的窄档判据，其余依赖全部由外壳工厂注入。
+    mod, mod.exports, (name) => {
+      if (name === "../../../lib/display-variants.cjs") return require("../packages/addons/lib/display-variants.cjs");
+      throw new Error("view should not require anything else: " + name);
+    },
   );
   const createOverlay = require('../packages/addons/lib/overlay.cjs');
   return mod.exports({ React, createOverlay }).WorkspaceView;

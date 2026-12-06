@@ -93,6 +93,7 @@ let cfgValues = {};
 runInNewContext(readFileSync('packages/addons/tasks/client/views/stats.cjs', 'utf8'), {
   module: mod, Date,
   require: (n) => n === 'react' ? React : n === '../../../lib/config-client.cjs' ? { useConfig: () => ({ ready: true, values: cfgValues }) }
+    : n === '../../../lib/display-variants.cjs' ? { isCompact: () => false }
     : n === '../item/ranking-name.cjs' ? require(dir + 'item/ranking-name.cjs')
     : n === '../item/recent-columns.cjs' ? require(dir + 'item/recent-columns.cjs')
     : n === '../stats/list-state.cjs' ? require(dir + 'stats/list-state.cjs')

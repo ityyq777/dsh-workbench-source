@@ -12,6 +12,14 @@ var defaultReact = require("react");
 // 参与焦点循环的可聚焦元素，与浏览器默认 Tab 顺序一致。
 var FOCUSABLE = "button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]";
 
+// 窄档把一次性表单铺成整屏 sheet：遮罩变页面背景、对话框占满可用高度。
+// 只有调用方显式传 sheet 时才生效，宽档仍是居中对话框。
+var SHEET_STYLES = [
+  ".wbov-mask.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
+  ".wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
+  ".wbov-sheet>*{max-width:100%}",
+].join("\n");
+
 module.exports = function createOverlay(options) {
   var opts = options || {};
   // React 实例可由调用方注入：插件视图里用宿主给的同一份 React（测试的迷你渲染器
@@ -78,10 +86,12 @@ module.exports = function createOverlay(options) {
     }
 
     var labelledBy = ariaLabelledByOf(props);
+    // 窄档：一次性表单铺满整屏，避免小屏居中对话框只露出两个字段。
+    var sheet = props.sheet === true;
     return h(
       "div",
       {
-        className: maskClass,
+        className: maskClass + (sheet ? " is-sheet" : ""),
         onMouseDown: function (e) {
           var allowed = props.closeOnMask !== undefined ? props.closeOnMask : closeOnMask(props);
           if (e.target === e.currentTarget && props.onClose && allowed) props.onClose();
@@ -90,7 +100,7 @@ module.exports = function createOverlay(options) {
       h(
         tag,
         {
-          className: dialogClass + dialogClassOf(props),
+          className: dialogClass + dialogClassOf(props) + (sheet ? " wbov-sheet" : ""),
           role: "dialog",
           "aria-modal": true,
           "aria-label": labelledBy ? null : ariaLabelOf(props),
@@ -107,3 +117,6 @@ module.exports = function createOverlay(options) {
 
   return Modal;
 };
+
+// 共享外壳的窄档样式，由各插件在拼样式表时一并注入。
+module.exports.sheetStyles = SHEET_STYLES;

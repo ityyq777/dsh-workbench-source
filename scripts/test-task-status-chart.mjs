@@ -41,6 +41,8 @@ const charts = load('../packages/addons/tasks/client/stats/charts.cjs', {
 });
 const view = load('../packages/addons/tasks/client/views/stats.cjs', {
   react:React, '../stats/charts.cjs':charts, '../../../lib/config-client.cjs':{useConfig:()=>({ready:true,values:{}})},
+  // 窄档判据来自共享层；本测试跑的是宽档渲染。
+  '../../../lib/display-variants.cjs':{isCompact:()=>false},
   '../item/recent-columns.cjs':()=>[], '../item/ranking-name.cjs':()=>({key:'title'}), '../stats/heatmap.cjs':()=>null, '../stats/today.cjs':()=>null, '../stats/timeline-section.cjs':{TimelineSection:()=>null},
   '../stats/task-link.cjs':()=>null,
   '../stats/node-scope-picker.cjs':()=>null,

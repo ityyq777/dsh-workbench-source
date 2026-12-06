@@ -166,6 +166,7 @@
     "test:devtools": "node --test packages/addons/devtools/test/*.test.mjs",
     "test:audit-domains": "node scripts/test-audit-domains.mjs",
     "test:density-tokens": "node scripts/test-density-tokens.mjs",
+    "test:tasks-compact-surfaces": "node scripts/test-tasks-compact-surfaces.mjs",
     "test:sites-compact": "node scripts/test-sites-compact.mjs",
     "test:mail-compact": "node scripts/test-mail-compact.mjs",
     "test:gestures": "node scripts/test-gestures.mjs",

@@ -1,5 +1,7 @@
 // 任务统计视图：一次拉取 tasks.statsReport，区块化渲染。
 var React = require("react");
+// 窄档判据走共享层，视图不自己量视口。
+var DV = require("../../../lib/display-variants.cjs");
 var h = React.createElement;
 var charts = require("../stats/charts.cjs");
 // 配置走宿主配置中心共享模块，插件不再保留自己的配置视图。
@@ -164,6 +166,8 @@ function TasksStatsView(props) {
 
 function TasksStatsBody(props) {
   var lang = props.lang === "en" ? "en" : "zh";
+  // 窄档：12 列栅格收成单列，KPI 两块一行，宽表在卡片内横向滚。
+  var compactDisplay = props.display;
   var t = COPY[lang];
   var api = props.api;
   var cfg = props.cfg || {};
@@ -497,7 +501,8 @@ function TasksStatsBody(props) {
 
   if (data) children.push(h(ch.Warnings, { key: "warn", items: data.warnings || [] }));
 
-  return h("div", { className: "wbt-stats" },
+  var compact = DV.isCompact(compactDisplay);
+  return h("div", { className: "wbt-stats" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
     h(ch.RangeSwitch, {
       options: options, value: customFrom || customTo ? null : range,
       onChange: function (key) { setCustom(null); setRange(key); },

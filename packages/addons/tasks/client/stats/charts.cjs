@@ -112,6 +112,10 @@ function css(prefix) {
     ".@-dims button[aria-selected=true]{border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-skeleton);font-weight:600;opacity:1}",
     ".@-dims button:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}",
     ".@-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
+    /* 窄档：12 列栅格收成单列，图表与宽表在卡片内横向滚，不再挤压。 */
+    ".wbt-compact .@-sgrid{display:flex;flex-direction:column;gap:12px}",
+    ".wbt-compact .@-sgrid>*{grid-column:auto;min-width:0}",
+    ".wbt-compact .@-card{overflow-x:auto}",
     // 分区容器：把 12 栅格切成「一眼看清 → 结构 → 风险 → 排行 → 明细」几段，
     // 每段自己一条标题带，卡片之间仍按 span 排；段与段之间用更大的间距制造阅读停顿。
     ".@-sect{grid-column:span 12;display:flex;flex-direction:column;gap:8px;min-width:0}",
@@ -199,7 +203,9 @@ function css(prefix) {
     ".@-warnbar{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 6%,transparent)}",
     ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
     "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
-    "@media (max-width:900px){.@-scard{grid-column:span 12}.@-span-3,.@-span-4,.@-span-6,.@-span-8{grid-column:span 12}.@-kpis,.@-kpis-main,.@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+    /* 卡片跨列与 KPI 排布由窄档声明承担（.wbt-compact），媒体查询只留字号与高度这类像素细节。 */
+    ".wbt-compact .@-scard,.wbt-compact .@-span-3,.wbt-compact .@-span-4,.wbt-compact .@-span-6,.wbt-compact .@-span-8{grid-column:auto}",
+    ".wbt-compact .@-kpis,.wbt-compact .@-kpis-main,.wbt-compact .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
     "@media (max-width:600px){.@-stats{padding-bottom:16px;gap:14px}.@-hist{height:130px}.@-kpi-v{font-size:22px}.@-kpi-lg .@-kpi-v{font-size:24px}.@-kpi-sm .@-kpi-v{font-size:18px}}",
     "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}",
     require("../../../lib/date-picker-styles.cjs")(prefix),
@@ -499,4 +505,4 @@ function makeCharts(prefix) {
   };
 }
 
-module.exports = { makeCharts: makeCharts };
+module.exports = { makeCharts: makeCharts, stylesFor: css };

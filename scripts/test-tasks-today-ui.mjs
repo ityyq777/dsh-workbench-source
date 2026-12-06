@@ -44,6 +44,8 @@ const mod = {exports: {}};
 const stubs = {
   react: fakeReact,
   '../../../lib/config-client.cjs': config,
+  // 窄档判据来自共享层；本测试只跑宽档渲染路径。
+  '../../../lib/display-variants.cjs': {isCompact: () => false},
   '../stats/charts.cjs': charts,
   '../stats/today.cjs': Today,
   '../stats/heatmap.cjs': 'Heatmap',

@@ -24,6 +24,8 @@ module.exports = function useTasksState(ctx) {
   var cfg = ctx.cfg || {};
   var viewParams = ctx.viewParams;
   var lang = ctx.lang === "en" ? "en" : "zh";
+  // 是否窄档：一次性弹窗据此决定铺成整屏 sheet（宽窄共用同一份弹窗接线）。
+  var compact = ctx.compact === true;
   var t = ctx.t;
   var allTables = ctx.allTables;
   var treeWalk = ctx.treeWalk;
@@ -483,7 +485,7 @@ module.exports = function useTasksState(ctx) {
         onChange: function (next) { setDifficultyMissing(next); if (next) setFilterValue(filters.clearDifficulty(filterValue)); setPageNumber(1); } }),
     });
   return {
-    t: t, api: api, lang: lang, cfg: cfg, cfgConfirm: cfgConfirm,
+    t: t, api: api, lang: lang, cfg: cfg, cfgConfirm: cfgConfirm, compact: compact,
     tree: tree, expanded: expanded, target: target, currentPath: currentPath,
     difficultyMissing: difficultyMissing, filterValue: filterValue, panelOpen: panelOpen,
     filterHint: filterHint, panelId: panelId, searchDraft: searchDraft, treeQuery: treeQuery,

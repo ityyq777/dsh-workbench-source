@@ -22,13 +22,14 @@ module.exports = function createTasksView(deps) {
   function TasksViewBody(props) {
     var lang = props.lang === "en" ? "en" : "zh";
     var t = COPY[lang];
+    // 变体 id 由宿主按插件声明解析；三种窄档声明共用同一个壳，所以只要不是 default 就走窄屏。
+    var compact = !!COMPACT_VARIANTS[String(props.variant || "")];
     var model = useTasksState({
       React: React, api: props.api, cfg: props.cfg || {}, viewParams: props.viewParams,
       lang: lang, t: t, allTables: deps.allTables, treeWalk: deps.treeWalk, cx: deps.cx,
       Icon: deps.Icon, TreeNode: deps.TreeNode, TagFilter: deps.TagFilter, injectCss: deps.injectCss,
+      compact: compact,
     });
-    // 变体 id 由宿主按插件声明解析；三种窄档声明共用同一个壳，所以只要不是 default 就走窄屏。
-    var compact = !!COMPACT_VARIANTS[String(props.variant || "")];
     // 宽档壳是纯函数（不持有 hook），直接调用拿到元素树；窄档壳要栈与滚动锁，必须作为组件挂载。
     return compact ? h(TasksCompactView, { model: model, h: h, variant: props.variant }) : TasksWideLayout({ model: model, h: h });
   }

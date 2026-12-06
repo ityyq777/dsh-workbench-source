@@ -5,6 +5,8 @@
 "use strict";
 module.exports = function (deps) {
   var React = deps.React, h = React.createElement;
+  // 窄档判据走共享层，视图不自己量视口。
+  var DV = require("../../../lib/display-variants.cjs");
   // 视图不自己 require：外壳工厂由入口注入，测试沙箱里也能只注入依赖。
   var createOverlay = deps.createOverlay;
   var FormOverlay = createOverlay({
@@ -61,6 +63,10 @@ module.exports = function (deps) {
 
   // 只补共享样式没覆盖到的结构间距；容器、行卡片、按钮、输入框、空态与错误态都复用 styles.cjs。
   var CSS = [
+    /* 窄档：卡片单列铺满，操作按钮整行靠右，长标题换行不截断。 */
+    ".wbt-compact .wbt-ws-row{flex-direction:column;align-items:stretch;gap:10px}",
+    ".wbt-compact .wbt-ws-titleline{flex-wrap:wrap}",
+    ".wbt-compact .wbt-ws-ops{justify-content:flex-end;width:100%;flex-wrap:wrap}",
     ".wbt-ws-heading{display:flex;flex-direction:column;gap:2px;min-width:0}",
     ".wbt-ws-h2{margin:0;font-size:17px;line-height:1.3;font-weight:600}",
     ".wbt-ws-hint{font-size:12px;line-height:1.4;color:var(--dsw-alias-label-secondary,inherit);overflow-wrap:anywhere}",
@@ -137,6 +143,8 @@ module.exports = function (deps) {
 
   function WorkspaceView(props) {
     var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang];
+    // 窄档：工作区卡片单列铺满，操作按钮整行靠右。
+    var compact = DV.isCompact(props.display);
     var api = props.api;
     var listS = React.useState(null), records = listS[0], setRecords = listS[1];
     var busyS = React.useState(true), busy = busyS[0], setBusy = busyS[1];
@@ -235,7 +243,7 @@ module.exports = function (deps) {
     else if (!shown.length) body = h("p", { className: "wbt-empty", role: "status" }, t.noMatch);
     else body = shown.map(row);
 
-    return h("div", { className: "wbt-root wbt-ws" },
+    return h("div", { className: "wbt-root wbt-ws" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
       h("style", null, CSS),
       h("div", { className: "wbt-pathrow" },
         h("div", { className: "wbt-ws-heading" },
