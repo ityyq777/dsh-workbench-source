@@ -119,6 +119,14 @@ const ADDON_META = {
     marketZh: "DSH 邮件：通过加密 IMAP 浏览文件夹与历史邮件，同步已读、移动和废纸篓；按需下载附件，从本地草稿回复或转发。",
     marketExtra: "保险箱随邮件安装；首次使用仍需初始化、解锁并绑定邮箱授权码。邮件账户仅保存 secretId。",
   },
+  devtools: {
+    description: "个人工作台开发者工具插件：JSON 校验格式化、编码转换与时间戳换算",
+    keywords: ["json", "formatter", "base64", "timestamp", "developer"],
+    marketCategory: "tools",
+    marketEn: "Dev tools for DSH: a Monaco-free JSON formatter with strict/JSONC/lenient modes, tree and table views, plus encoding and timestamp converters.",
+    marketZh: "DSH 开发者工具：JSON 校验与格式化（严格/JSONC/宽容三种模式、树形与表格视图），以及编码转换与时间戳换算。",
+    marketExtra: "全部在本机浏览器内计算，不上传内容，不写历史记录，也不参与云同步。",
+  },
   danmaku: {
     description: "个人工作台弹幕插件：把自建弹幕轮播在整个 DSH 界面，并可叠加到整个桌面",
     keywords: ["danmaku", "overlay", "desktop", "electron", "fun"],

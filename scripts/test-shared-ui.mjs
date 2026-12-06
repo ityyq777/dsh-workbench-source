@@ -17,7 +17,7 @@ const PLUGINS = readdirSync(ADDONS)
   .filter((name) => existsSync(join(ADDONS, name, 'client')))
   .sort();
 
-assert.equal(PLUGINS.length, 12, '插件数量变了（现在 ' + PLUGINS.length + ' 个），请同步本测试与文档矩阵');
+assert.equal(PLUGINS.length, 13, '插件数量变了（现在 ' + PLUGINS.length + ' 个），请同步本测试与文档矩阵');
 
 // 共享入口 → 语义。插件至少要接一个，且图标必须走 lib/icons.cjs 工厂。
 const SHARED = {

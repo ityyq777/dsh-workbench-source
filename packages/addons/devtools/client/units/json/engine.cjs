@@ -20,7 +20,9 @@ var LIMITS = {
 };
 
 var NUMBER_STRICT = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
-var NUMBER_LOOSE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+// 从文本流里截取一个数字时不能要求「一直到结尾」，所以另有一份前缀版本。
+var NUMBER_STRICT_PREFIX = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/;
+var NUMBER_LOOSE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/;
 
 function ParseError(message, offset) {
   this.name = "ParseError";
@@ -113,9 +115,9 @@ Parser.prototype.parseValue = function (depth) {
   if (ch === "-" || ch === "+" || (ch >= "0" && ch <= "9") || ch === ".") return this.parseNumber();
   if (ch === "t" || ch === "f" || ch === "n") {
     var word = this.readWord();
-    if (word === "true") return { type: "bool", value: true, start: word.start, end: word.end };
-    if (word === "false") return { type: "bool", value: false, start: word.start, end: word.end };
-    if (word === "null") return { type: "null", value: null, start: word.start, end: word.end };
+    if (word.text === "true") return { type: "bool", value: true, start: word.start, end: word.end };
+    if (word.text === "false") return { type: "bool", value: false, start: word.start, end: word.end };
+    if (word.text === "null") return { type: "null", value: null, start: word.start, end: word.end };
     if (this.lenient) {
       this.repair("bare-word", word.start, word.end, "未加引号的文本按字符串处理");
       return { type: "string", value: word.text, raw: word.text, start: word.start, end: word.end };
@@ -146,7 +148,7 @@ Parser.prototype.readWord = function () {
 Parser.prototype.parseNumber = function () {
   var start = this.i;
   var rest = this.t.slice(start);
-  var strict = NUMBER_STRICT.exec(rest);
+  var strict = NUMBER_STRICT_PREFIX.exec(rest);
   var loose = strict ? strict : NUMBER_LOOSE.exec(rest);
   if (!loose) this.error("数字格式不正确");
   this.i = start + loose[0].length;
@@ -327,6 +329,8 @@ function toValue(node) {
 }
 
 function quoteString(node) {
+  // 拦截「整段纯文本」镜像：raw 为 null 表示它不是 JSON 字符串，原样输出。
+  if (node.raw === null) return String(node.value);
   if (node.raw && node.raw[0] === '"') {
     try {
       if (JSON.parse(node.raw) === node.value) return node.raw;
@@ -403,8 +407,16 @@ function parse(text, options) {
     if (parser.i < parser.len) {
       var trailingFrom = parser.i;
       if (!parser.lenient) parser.error("根节点之后还有多余内容");
-      // 宽容模式：顶层多个值 → 数组（json.site 的 {a:1},b:[1,2] 行为）
-      var looksLikeMore = /[{\["']/.test(parser.t[trailingFrom] || "") || /^-?\d/.test(parser.t.slice(trailingFrom));
+      // 宽容模式：顶层多个值 → 数组（json.site 的 {a:1},b:[1,2] 行为）；
+      // 值之间可能用逗号分隔，先跳过逗号再判断后面是不是又一个值。
+      parser.skipSpace();
+      if (parser.t[parser.i] === ",") {
+        parser.i += 1;
+        parser.skipSpace();
+      }
+      var rest = parser.t.slice(parser.i);
+      var looksLikeMore =
+        /^[{\["']/.test(rest) || /^-?\d/.test(rest) || /^(?:true|false|null)\b/.test(rest) || /^[A-Za-z_$][\w$]*\s*:/.test(rest);
       if (!looksLikeMore) {
         // 不是结构化片段（例如 `true story`、`hello world`），整段按字符串镜像。
         return StringResult(source, parser.repairs, parser.stats);
@@ -412,7 +424,17 @@ function parse(text, options) {
       var items = [root];
       while (parser.i < parser.len) {
         parser.skipSpace();
+        if (parser.t[parser.i] === ",") {
+          parser.i += 1;
+          parser.skipSpace();
+        }
         if (parser.i >= parser.len) break;
+        // `b:[1,2]` 这种「裸键:值」片段：跳过键名与冒号，只把值并入数组。
+        var keyPrefix = /^[A-Za-z_$][\w$]*\s*:/.exec(parser.t.slice(parser.i));
+        if (keyPrefix) {
+          parser.i += keyPrefix[0].length;
+          parser.skipSpace();
+        }
         items.push(parser.parseValue(1));
         parser.skipSpace();
       }

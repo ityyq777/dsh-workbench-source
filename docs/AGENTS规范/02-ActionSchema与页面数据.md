@@ -188,7 +188,7 @@ pnpm test:native && pnpm test:tags && pnpm test:sites && pnpm test:action-valida
    `<域>.dataTables` / `<域>.dataQuery`，只读浏览统一走宿主「数据」页（`wb.dataTables` /
    `wb.dataQuery`）。这条不违反上面的原则——表由插件在 `registerDomain({ tables })` 里声明，
    **表声明就是契约**，宿主只按声明做白名单式只读浏览，不碰任何业务写入路径。
-   回归：`pnpm test:data`（断言 12 个插件不再有数据页 action/视图）。
+   回归：`pnpm test:data`（断言 13 个插件不再有数据页 action/视图）。
    其二是**宿主自有的 Action 权限页**：它不属于任何业务插件，数据直接读宿主注册表
    （`actions.list(detail=true)`）。2026-12 起各插件不再注册 `<域>.actionSchema` 自证清单，
    宿主的 `decorateSchemaResult()` 装饰也已删除；插件只需照常 `api.action(name, def)` 声明

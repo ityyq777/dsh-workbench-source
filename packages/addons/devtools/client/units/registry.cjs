@@ -1,0 +1,31 @@
+"use strict";
+/**
+ * 单元注册表：id / 分组 / 文案键 / 图标 / 组件。
+ * 顺序即侧栏顺序；分组顺序在 views/tools.cjs 里声明。
+ */
+module.exports = [
+  {
+    id: "json",
+    group: "json",
+    titleKey: "unitJson",
+    descKey: "unitJsonDesc",
+    icon: "braces",
+    component: require("./json/index.cjs"),
+  },
+  {
+    id: "encoding",
+    group: "enc",
+    titleKey: "unitEnc",
+    descKey: "unitEncDesc",
+    icon: "binary",
+    component: require("./encoding/index.cjs"),
+  },
+  {
+    id: "timestamp",
+    group: "time",
+    titleKey: "unitTs",
+    descKey: "unitTsDesc",
+    icon: "clock",
+    component: require("./timestamp/index.cjs"),
+  },
+];
