@@ -7,6 +7,7 @@
 
 import { ownershipError } from '../task/model/task-ownership-path.js';
 import { normalizeTimelineTask, normalizeTimelineLink, afterTimelineTask, afterTimelineLink, afterTimelineEntity } from '../timeline/timeline-sync.js';
+import { mergeRows, stableTs } from '../../../lib/backend/lww.js';
 
 // 多设备同名不同 id 不自动合并；阻断同步收敛并交给用户用 id 消歧。
 function checkSiblingConflicts(rows) {
@@ -24,29 +25,11 @@ function checkSiblingConflicts(rows) {
   }
 }
 
-function stableTs(rows) {
-  let max = 0;
-  for (const row of rows) max = Math.max(max, Number(row.updated_at) || 0);
-  return max;
-}
-
-function mergeRows(remoteRows, localRows) {
-  const map = new Map();
-  for (const row of localRows || []) if (row && row.id) map.set(String(row.id), row);
-  for (const row of remoteRows || []) {
-    if (!row || !row.id) continue;
-    const id = String(row.id);
-    const cur = map.get(id);
-    if (!cur || (Number(row.updated_at) || 0) >= (Number(cur.updated_at) || 0)) map.set(id, row);
-  }
-  return [...map.values()];
-}
-
 export function reconcileTaskTree(remoteRows, localRows) {
-  const all = mergeRows(remoteRows, localRows);
+  // 合并与同级同名冲突检测走共享骨架；tasks 只把冲突策略作为 hook 注入。
+  const all = mergeRows(remoteRows, localRows, { checkSiblingConflicts });
   const baseTs = stableTs(all);
   const live = all.filter((row) => row.deleted_at === null || row.deleted_at === undefined);
-  checkSiblingConflicts(live);
   if (!live.length) return { rows: all.sort((a, b) => String(a.id).localeCompare(String(b.id))), dirtyRowTables: [] };
 
   const byId = new Map(live.map((row) => [String(row.id), Object.assign({}, row)]));

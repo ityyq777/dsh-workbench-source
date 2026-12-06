@@ -6,30 +6,24 @@
  * 站点与保险箱分组的映射（vault_binding）由 vault 域自己同步。
  */
 
-function stableTs(rows) {
-  let max = 0;
-  for (const row of rows) max = Math.max(max, Number(row.updated_at) || 0);
-  return max;
+import { mergeRows, stableTs } from "../../../lib/backend/lww.js";
+
+// 缺列保护：旧端不认识 description 列，整行省略该列；远端胜出时沿用本地全文，
+// 否则一次旧端推送就会把所有已升级端的描述清空，且本地再也无法恢复。
+function keepDescription(row, local) {
+  return { ...row, description: row.description === undefined ? local?.description ?? "" : row.description };
 }
 
-function mergeRows(remoteRows, localRows) {
-  const map = new Map();
-  for (const row of localRows || []) if (row && row.id) map.set(String(row.id), row);
-  for (const row of remoteRows || []) {
-    if (!row || !row.id) continue;
-    const id = String(row.id);
-    const cur = map.get(id);
-    if (!cur || (Number(row.updated_at) || 0) >= (Number(cur.updated_at) || 0)) {
-      // Older clients omit this column. Preserve the local description when available.
-      // They cannot display/edit descriptions, or restore one once all upgraded copies lose it.
-      map.set(id, { ...row, description: row.description === undefined ? cur?.description ?? "" : row.description });
-    }
-  }
-  return [...map.values()].map((row) => ({ ...row, description: row.description == null ? "" : String(row.description) }));
+// 行归一：快照列结构固定为字符串，null/缺列统一成空串（含只在本地存在的行）。
+function normalizeDescription(row) {
+  return { ...row, description: row.description == null ? "" : String(row.description) };
 }
+
+export const siteMergeHooks = { missingColumn: keepDescription, normalizeRow: normalizeDescription };
 
 export function reconcileSiteTree(remoteRows, localRows) {
-  const all = mergeRows(remoteRows, localRows);
+  // 合并沿用共享 LWW 骨架，站点域只注入缺列保护与行归一两个 hook。
+  const all = mergeRows(remoteRows, localRows, siteMergeHooks);
   const baseTs = stableTs(all);
   const live = all.filter((row) => row.deleted_at === null || row.deleted_at === undefined);
   if (!live.length) return { rows: all.sort((a, b) => String(a.id).localeCompare(String(b.id))), dirtyRowTables: [] };

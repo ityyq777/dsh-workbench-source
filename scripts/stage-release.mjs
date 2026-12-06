@@ -182,6 +182,17 @@ function readJson(file) {
 function writeJson(file, value) {
   writeFileSync(file, JSON.stringify(value, null, 2) + "\n");
 }
+/** 递归列出目录里的 .js/.mjs（发布树里只有 lib 需要处理共享路径）。 */
+function walkJs(dir) {
+  if (!existsSync(dir)) return [];
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkJs(full));
+    else if (/\.(?:js|mjs)$/u.test(entry.name)) out.push(full);
+  }
+  return out;
+}
 function copyDir(src, dest) {
   cpSync(src, dest, {
     recursive: true,
@@ -286,6 +297,19 @@ const built = {};
 for (const [key, meta] of Object.entries(ADDON_META)) {
   const dir = join(out, "packages", key);
   copyDir(pkgDirs[key], dir);
+  // 服务端共享代码（packages/addons/lib/backend/*）不在单个插件目录里，npm 包安装后
+  // ../../../lib/backend 会指到 node_modules/lib 而解析失败。发布时复制进 <插件>/lib/backend，
+  // 并把源码里的相对路径改写为包内路径；只有真正引用了共享代码的插件才复制。
+  const sharedBackend = join(addonsRoot, "lib", "backend");
+  if (existsSync(sharedBackend)) {
+    let usesShared = false;
+    for (const file of walkJs(join(dir, "lib"))) {
+      const src = readFileSync(file, "utf8");
+      const next = src.replace(/\.\.\/\.\.\/\.\.\/lib\/backend\//g, "../../lib/backend/");
+      if (next !== src) { writeFileSync(file, next); usesShared = true; }
+    }
+    if (usesShared) copyDir(sharedBackend, join(dir, "lib", "backend"));
+  }
   const pkg = commonMeta(
     readJson(join(dir, "package.json")),
     `packages/${key}`,
