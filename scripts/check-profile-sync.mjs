@@ -153,6 +153,45 @@ function collectSource(sourceRoot) {
   return { packages, errors };
 }
 
+/**
+ * 核对宿主 bundle 是否重复。
+ *
+ * 背景（2026-12-06 事故）：发布树里的 host 包名是 `dsh-workbench-host`，而 `packages/shell-dist`
+ * 的包名是 `dsh-workbench`；两者都用 `dsh.bundle.patch` 往 patch 里 insert 同一行
+ * `id: workbench`。DSH 的 loader 把重复 id 折叠成「后者胜」，一旦 `dsh-workbench` 排在
+ * bundles 末尾就会顶掉 `dsh-workbench-host`：它的前端模块 id 与各子插件
+ * `dsh.client.inject: ["dsh-workbench-host"]` 对不上，全部插件报「`window.__WB_HOST__`
+ * 不存在」，工作台前端整块不渲染，而服务端一切正常。这里把它变成退出码 1 的硬错误。
+ */
+function auditHostBundles(profileDir) {
+  const errors = [];
+  const manifestPath = join(profileDir, "package.json");
+  if (!existsSync(manifestPath)) return errors;
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  } catch (error) {
+    return [
+      {
+        code: "PROFILE_MANIFEST_UNREADABLE",
+        message: `profile 的 package.json 无法解析：${error.message}`,
+      },
+    ];
+  }
+  const bundles = Array.isArray(manifest?.dsh?.profile?.bundles) ? manifest.dsh.profile.bundles : [];
+  if (bundles.includes("dsh-workbench")) {
+    const index = bundles.lastIndexOf("dsh-workbench");
+    errors.push({
+      code: "DUPLICATE_HOST_BUNDLE",
+      message:
+        `profile 的 dsh.profile.bundles 含重复宿主：dsh-workbench（第 ${index + 1}/${bundles.length} 项）` +
+        " 与 dsh-workbench-host 争同一个 `id: workbench` 行，后者胜会把宿主前端顶掉。" +
+        " 删掉 bundles 里的 dsh-workbench 再重启；安装宿主请用发布树的 packages/host。",
+    });
+  }
+  return errors;
+}
+
 async function main() {
   let opts;
   try {
@@ -185,6 +224,8 @@ async function main() {
     errors.push({ code: "PROFILE_NODE_MODULES_MISSING", message: `profile 缺少 node_modules：${modulesDir}` });
     return finish({ opts, profile, profileDir, source, rows, errors, warnings });
   }
+
+  errors.push(...auditHostBundles(profileDir));
 
   for (const pkg of sourceResult.packages) {
     const row = {

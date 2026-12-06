@@ -1,7 +1,7 @@
 /** check-profile-sync.mjs 验收：临时目录造「一致 / 版本落后 / 缺包 / 入口 import 失败」等 profile，断言输出与退出码。 */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -161,7 +161,23 @@ try {
     assert.ok(payload.errors.some((error) => error.code === "SOURCE_MANIFEST_INCONSISTENT"));
   }
 
-  console.log("✓ check-profile-sync：7 个场景通过（一致 / 版本落后 / 缺包 / 冒烟失败 / 目录缺失 / 发布名宿主 / 源码清单自洽）");
+  // 8) 重复宿主 bundle：dsh-workbench 与 dsh-workbench-host 同时进 bundles，退出码 2
+  {
+    const fixture = makeFixture("duplicate-host", {}, { publishedHostName: true });
+    const manifestPath = join(fixture.profile, "package.json");
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    manifest.dsh = { profile: { bundles: ["dsh-workbench-host", "dsh-workbench"] } };
+    writeJson(manifestPath, manifest);
+    const { status, payload } = run(fixture, ["--skip-import"]);
+    assert.equal(status, 2, "重复宿主 bundle 应退出 2");
+    assert.equal(payload.ok, false);
+    assert.ok(
+      payload.errors.some((error) => error.code === "DUPLICATE_HOST_BUNDLE"),
+      "应报 DUPLICATE_HOST_BUNDLE",
+    );
+  }
+
+  console.log("✓ check-profile-sync：8 个场景通过（一致 / 版本落后 / 缺包 / 冒烟失败 / 目录缺失 / 发布名宿主 / 源码清单自洽 / 重复宿主）");
 } finally {
   for (const dir of FIXTURES) rmSync(dir, { recursive: true, force: true });
 }

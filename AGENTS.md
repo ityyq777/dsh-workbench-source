@@ -52,6 +52,12 @@
 - **交付必须核对 profile**：改插件后先 `pnpm build && pnpm dist:shell`，用带版本标识的完整
   安装源装进目标 profile，再跑 `pnpm audit:profile`；安装命令成功不等于已生效，进程未重载
   时必须明确写“仍需重启”。见 [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)。
+- **profile 里只能有一个宿主 bundle**：`dsh.profile.bundles` 里同时出现 `dsh-workbench` 与
+  `dsh-workbench-host` 时，两者抢同一个 `id: workbench` patch 行，后者胜会顶掉宿主前端——
+  所有子插件报「`window.__WB_HOST__` 不存在」，工作台前端整块不渲染，而服务端完全正常。
+  装宿主只装发布树的 `packages/host`，`packages/shell-dist` 不要单独加进 bundles；
+  `pnpm audit:profile` 已把这种情况判为 `DUPLICATE_HOST_BUNDLE`。
+  见 [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)。
 - **schema 是契约**：声明了就必须真读，读到了就必须声明；agent 可见的 schema 变化要同步
   五处版本号、能力清单、文档与测试。见
   [`02-ActionSchema与页面数据.md`](docs/AGENTS规范/02-ActionSchema与页面数据.md)。
