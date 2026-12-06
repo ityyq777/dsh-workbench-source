@@ -59,6 +59,7 @@ function manageCards(deps) {
     card("queue", "队", t("tab_queue"), t("queue_desc")),
     card("automation", "自", t("tab_automation"), t("automation_desc")),
     card("addons", "件", t("tab_addons"), t("addons_desc")),
+    card("views", "视", t("tab_views"), t("views_desc")),
     // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
     card("data", "数", t("tab_data"), t("data_desc")),
     card("config", "配", t("tab_config"), t("config_desc")),

@@ -12,6 +12,7 @@ var ICONS = {
   queue: require("lucide-react/icons/inbox").default,
   automation: require("lucide-react/icons/zap").default,
   addons: require("lucide-react/icons/package").default,
+  views: require("lucide-react/icons/layout-grid").default,
   data: require("lucide-react/icons/database").default,
   config: require("lucide-react/icons/sliders-horizontal").default,
   audit: require("lucide-react/icons/scroll-text").default,

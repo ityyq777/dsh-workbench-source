@@ -1,7 +1,18 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.34.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.0 — 2026-12-06
+
+- 新增宿主「视图注册」页（路由 `views`，首页管理卡片「视」）：只读诊断每个插件注册了哪些视图、
+  每个视图声明了几套形态、按什么条件挑、当前设备会解析成哪一套，以及插槽落点与贡献矩阵。
+- 聚合逻辑下沉到 `client/views-inventory.cjs` 的纯函数 `buildInventory`，页面 `client/inventory-page.cjs`
+  只负责渲染；一致性检查 E1–E6/W1–W3/I1–I3 覆盖「服务端有视图客户端没组件」「变体 id 重复」
+  「插槽不在目录」「变体在设备矩阵内从未命中」等典型注册错误。
+- 解析模拟器与运行时共用 `resolveVariant`，设备预设与 `scripts/fixtures/device-matrix.json` 逐条对齐
+  （`scripts/test-views-inventory.mjs` 断言两边一致）。
+- `SHELL_VERSION` 升到 0.35.0。
 
 ## 0.34.0 — 2026-12-06
 

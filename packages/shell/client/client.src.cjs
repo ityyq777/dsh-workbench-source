@@ -458,6 +458,26 @@ var ViewOutlet = require("./view-outlet.cjs");
 var displayFacts = require("./display.cjs");
 // 视图容器盒的落点：view-outlet 通过它量宽高，宿主不猜视口。
 var hostBoxRef = { current: null };
+/**
+ * 视图注册总览页的数据快照：把四处来源拼成一份可直接渲染的对象。
+ * 这里只读注册表与当前设备事实，不挂载任何插件视图——挂载会打真实请求，
+ * 诊断页必须保证「看的时候不影响被看的东西」。
+ */
+function inventorySnapshot() {
+  var contributions = [];
+  slotCatalog.slots.forEach(function (slot) {
+    (slotRegistry.describe(slot.id) || []).forEach(function (item) { contributions.push(item); });
+  });
+  var clientAddons = [];
+  registry.forEach(function (mod) { if (mod) clientAddons.push(mod); });
+  return {
+    domains: addonState.addons || [],
+    addons: clientAddons,
+    slots: slotCatalog.slots,
+    contributions: contributions,
+    display: displayFacts.snapshot(),
+  };
+}
 
 function ensureCss() {
   if (typeof document === "undefined") return;
@@ -710,6 +730,16 @@ function WorkbenchPage(props) {
       jsx: jsx, React: react, api: HostPages.hostApi(api), t: t, lang: lang, head: pageHead,
       openBackup: function () { go("data", { tab: "backup" }); },
     });
+  }
+  if (route === "views") {
+    // 总览页只读，不经过 hostApi：它读的是宿主内存里的注册表快照，不是业务 action。
+    var InventoryPage = require("./inventory-page.cjs");
+    return jsx.jsxs("div", { className: "wb-root", children: [
+      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
+        pageHead(t("tab_views"), t("views_desc")),
+        jsx.jsx(InventoryPage, { jsx: jsx, React: react, h: h, t: t, lang: lang, snapshot: inventorySnapshot }),
+      ] }),
+    ] });
   }
   if (route === "config") {
     return jsx.jsx(HostPages.ConfigView, { addons: addons, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });

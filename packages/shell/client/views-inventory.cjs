@@ -1,0 +1,346 @@
+"use strict";
+/**
+ * 视图注册总览的聚合层（纯函数，可直接在 node 里测）。
+ *
+ * 为什么单独一层：总览页要做的事是「把四处来源拼一张表并挑毛病」，与 React 渲染无关。
+ * 拼装逻辑写成纯函数后，`scripts/test-views-inventory.mjs` 能用假数据覆盖全部一致性检查，
+ * 页面只负责把结果画出来——探针本身不会因为画错而骗人。
+ *
+ * 四处来源：
+ * 1. 服务端 `publicInfo`（`/workbench/api/domains`）：插件声明了哪些视图、哪些表、哪些插槽。
+ * 2. 客户端 `WbClientModule`（`window.__WB_HOST__.registerAddon`）：视图的组件与变体声明。
+ * 3. 插槽目录 `slotCatalog.slots` + 贡献快照 `slotContributions(slotId)`：谁能挂到哪。
+ * 4. 设备能力描述符：当前实测值，用于对照「模拟器结果 == 真实渲染结果」。
+ *
+ * 一致性检查编号（与 `docs/specs/64-视图注册总览页设计.md` 对齐）：
+ *   E1 服务端声明了视图、客户端没有组件 → 点进去空白
+ *   E2 客户端注册了视图、服务端没声明 → 首页没有卡片，只能靠跨插件跳转进入
+ *   E3 同一视图里变体 id 重复 → 后写覆盖先写，声明被静默吞掉
+ *   E4 变体缺 id 或 component → 解析器直接跳过
+ *   E5 视图没有任何可渲染变体 → 只能回落 `view.component`
+ *   E6 贡献声明的插槽不在宿主目录 → 永不显示
+ *   W1 插槽在目录里，但没有任何属主声明 slotHosts → 贡献无处落脚
+ *   W2 变体在设备矩阵内从未命中 → 大概率是写错的阈值
+ *   W3 插件声明了 slotHosts，却没有任何插件向这些插槽贡献 → 落点是空的
+ *   I1 服务端域 id 与客户端插件 id 对不上
+ *   I2 同一插件内视图 id 重复
+ *   I3 插件没有注册任何视图
+ */
+var engine = require("../../addons/lib/display-variants.cjs");
+
+/**
+ * 设备矩阵预设：与 `scripts/fixtures/device-matrix.json` 保持一致。
+ * 之所以复制一份而不是 require 那个 JSON：浏览器产物里不能 require 仓库脚本目录，
+ * 而同步性靠 `scripts/test-views-inventory.mjs` 断言两边逐条相等来保证——抄错了测试会红。
+ */
+var DEVICE_PRESETS = [
+  { id: "phone-portrait", label: "手机竖屏", width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" },
+  { id: "phone-landscape", label: "手机横屏", width: 844, height: 390, pointer: "coarse", hover: false, platform: "web" },
+  { id: "phone-small", label: "小屏手机", width: 320, height: 568, pointer: "coarse", hover: false, platform: "web" },
+  { id: "tablet-small-portrait", label: "小平板竖屏", width: 673, height: 841, pointer: "coarse", hover: false, platform: "web" },
+  { id: "tablet-portrait", label: "平板竖屏", width: 834, height: 1112, pointer: "coarse", hover: false, platform: "web" },
+  { id: "tablet-landscape", label: "平板横屏", width: 1112, height: 834, pointer: "coarse", hover: false, platform: "web" },
+  { id: "split-half", label: "分屏窄条", width: 500, height: 1200, pointer: "fine", hover: true, platform: "web" },
+  { id: "desktop", label: "桌面", width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" },
+  { id: "desktop-ultrawide", label: "超宽屏", width: 2560, height: 1080, pointer: "fine", hover: true, platform: "web" },
+  { id: "desktop-short", label: "矮窗", width: 1280, height: 520, pointer: "fine", hover: true, platform: "web" },
+];
+
+var SEVERITY_ORDER = { error: 0, warn: 1, info: 2 };
+
+/** 域 id（`wb-addon-tasks`）与客户端插件 id（`tasks`）的对应关系。 */
+function pluginKey(domainId, addonId) {
+  var fromDomain = String(domainId || "").replace(/^wb-addon-/, "");
+  return fromDomain || String(addonId || "");
+}
+
+/** 视图的可渲染变体：不声明 `display` 时视作单个兜底壳。 */
+function variantsOf(view) {
+  var decl = view && view.display;
+  if (Array.isArray(decl) && decl.length) return decl;
+  return [{ id: "default", when: { all: [] }, component: view && view.component }];
+}
+
+/** 把装配好的设备事实补成完整描述符（宽高必须有，其余缺省按桌面处理）。 */
+function normalizeDisplay(display) {
+  if (!display || typeof display !== "object") return null;
+  var width = Number(display.width);
+  var height = Number(display.height);
+  if (!isFinite(width) || !isFinite(height) || width <= 0 || height <= 0) return null;
+  var out = {
+    width: Math.round(width),
+    height: Math.round(height),
+    aspect: typeof display.aspect === "number" ? display.aspect : Math.round((width / height) * 100) / 100,
+    orientation: display.orientation || (width > height ? "landscape" : width < height ? "portrait" : "square"),
+    pointer: display.pointer || "fine",
+    hover: typeof display.hover === "boolean" ? display.hover : true,
+    platform: display.platform || "web",
+    safe: display.safe || { top: 0, right: 0, bottom: 0, left: 0 },
+  };
+  // id 与 label 只是给人看的名字，透传后命中列表才能显示「分屏窄条」而不是「500x1200」。
+  if (display.id) out.id = String(display.id);
+  if (display.label) out.label = String(display.label);
+  return out;
+}
+
+function issue(code, severity, extra) {
+  var item = { code: code, severity: severity };
+  if (extra) Object.keys(extra).forEach(function (key) { item[key] = extra[key]; });
+  return item;
+}
+
+/**
+ * 一份视图声明的体检：变体 id 重复、缺组件、无可用变体、矩阵内从未命中。
+ * 返回 `{issues, variants}`，`variants` 带上 `parts` 便于页面画命中详情。
+ */
+function inspectVariants(view, devices) {
+  var issues = [];
+  var list = variantsOf(view);
+  var seen = {};
+  var usable = 0;
+  var hitSet = {};
+  list.forEach(function (variant, index) {
+    var id = variant && variant.id ? String(variant.id) : "";
+    if (!id || typeof variant.component !== "function") {
+      issues.push(issue("E4", "error", { detail: "第 " + (index + 1) + " 条变体缺 id 或 component，解析时会被跳过" }));
+      return;
+    }
+    if (seen[id]) {
+      issues.push(issue("E3", "error", { detail: "变体 id `" + id + "` 重复，后写的会覆盖先写的" }));
+      return;
+    }
+    seen[id] = true;
+    usable += 1;
+    (devices || []).forEach(function (device) {
+      var resolved = engine.resolveVariant(view, device);
+      if (resolved && resolved.id === id) hitSet[id] = true;
+    });
+  });
+  if (!usable) issues.push(issue("E5", "error", { detail: "没有任何可渲染的变体，只能回落 view.component" }));
+  list.forEach(function (variant) {
+    var id = variant && variant.id ? String(variant.id) : "";
+    if (id && seen[id] && !hitSet[id]) {
+      issues.push(issue("W2", "warn", { detail: "变体 `" + id + "` 在设备矩阵内从未命中" }));
+    }
+  });
+  return { issues: issues, variants: list, usable: usable, hits: hitSet };
+}
+
+/**
+ * 聚合全部来源。
+ *
+ * `input`：
+ *   domains       服务端 publicInfo 数组（含 id/title/version/enabled/error/views/slots/slotHosts）
+ *   addons        客户端 WbClientModule 数组
+ *   slots         宿主插槽目录（`{id, title?, owner?}`）
+ *   contributions 全部插槽贡献快照（`{slot, id, addonId, order?, ok?, error?}`）
+ *   display       当前设备描述符（可空）
+ *   devices       模拟用的设备列表（缺省用 DEVICE_PRESETS）
+ */
+function buildInventory(input) {
+  var source = input || {};
+  var domains = Array.isArray(source.domains) ? source.domains : [];
+  var addons = Array.isArray(source.addons) ? source.addons : [];
+  var slots = Array.isArray(source.slots) ? source.slots : [];
+  var contributions = Array.isArray(source.contributions) ? source.contributions : [];
+  var devices = (Array.isArray(source.devices) && source.devices.length ? source.devices : DEVICE_PRESETS).map(normalizeDisplay).filter(Boolean);
+  var current = normalizeDisplay(source.display);
+
+  var slotIds = {};
+  slots.forEach(function (slot) { if (slot && slot.id) slotIds[String(slot.id)] = slot; });
+  var hostsBySlot = {};
+  domains.forEach(function (domain) {
+    (domain && Array.isArray(domain.slotHosts) ? domain.slotHosts : []).forEach(function (slotId) {
+      hostsBySlot[String(slotId)] = (hostsBySlot[String(slotId)] || []).concat([pluginKey(domain.id)]);
+    });
+  });
+  var contribsBySlot = {};
+  contributions.forEach(function (item) {
+    if (!item || !item.slot) return;
+    var key = String(item.slot);
+    contribsBySlot[key] = (contribsBySlot[key] || []).concat([item]);
+  });
+
+  var addonByKey = {};
+  addons.forEach(function (addon) {
+    if (addon && addon.id) addonByKey[String(addon.id)] = addon;
+  });
+
+  var plugins = domains.map(function (domain) {
+    var key = pluginKey(domain.id);
+    var addon = addonByKey[key] || null;
+    var issues = [];
+    if (!addon) issues.push(issue("I1", "error", { detail: "服务端声明了域，但客户端没有注册同名插件" }));
+
+    var serverViews = Array.isArray(domain.views) ? domain.views : [];
+    var clientViews = addon && Array.isArray(addon.views) ? addon.views : [];
+    var clientById = {};
+    clientViews.forEach(function (view) { if (view && view.id) clientById[String(view.id)] = view; });
+    var serverById = {};
+    serverViews.forEach(function (view) {
+      if (!view || !view.id) return;
+      if (serverById[String(view.id)]) issues.push(issue("I2", "error", { detail: "服务端视图 id `" + view.id + "` 重复" }));
+      serverById[String(view.id)] = view;
+    });
+
+    var views = serverViews.map(function (serverView) {
+      var id = String(serverView.id);
+      var clientView = clientById[id] || null;
+      var viewIssues = [];
+      if (!clientView || typeof clientView.component !== "function") {
+        viewIssues.push(issue("E1", "error", { detail: "服务端声明了视图，客户端没有对应组件，点进去是空白" }));
+      }
+      var variants = clientView ? variantsOf(clientView) : [];
+      var inspected = clientView ? inspectVariants(clientView, devices) : { issues: [], variants: [], usable: 0, hits: {} };
+      viewIssues = viewIssues.concat(inspected.issues);
+      var resolvedCurrent = clientView && current ? engine.resolveVariant(clientView, current) : null;
+      return {
+        id: id,
+        title: (serverView && serverView.title) || (clientView && clientView.title) || id,
+        // 原始声明原样带出来：模拟器与矩阵要用真正的 component 跑解析器，不能只拿文本重造
+        raw: clientView || null,
+        hasComponent: !!(clientView && typeof clientView.component === "function"),
+        density: clientView && clientView.density ? clientView.density : null,
+        declared: !!clientView,
+        variants: variants.map(function (variant) {
+          var variantId = variant && variant.id ? String(variant.id) : "(无 id)";
+          return {
+            id: variantId,
+            when: (variant && variant.when) || null,
+            whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "兜底",
+            unsupported: !!(variant && variant.unsupported),
+            ok: !!(variant && variant.id && typeof variant.component === "function"),
+            hits: (function () {
+              var acc = [];
+              devices.forEach(function (device) {
+                var resolved = clientView ? engine.resolveVariant(clientView, device) : null;
+                if (resolved && resolved.id === variantId) acc.push(device.id || (device.width + "x" + device.height));
+              });
+              return acc;
+            })(),
+          };
+        }),
+        current: resolvedCurrent ? resolvedCurrent.id : null,
+        issues: viewIssues,
+      };
+    });
+
+    clientViews.forEach(function (clientView) {
+      if (!clientView || !clientView.id) return;
+      if (!serverById[String(clientView.id)]) {
+        issues.push(issue("E2", "warn", { detail: "客户端注册了视图 `" + clientView.id + "`，服务端没有声明：首页不会有卡片" }));
+      }
+    });
+    if (!serverViews.length && !clientViews.length) issues.push(issue("I3", "info", { detail: "插件没有注册任何视图" }));
+
+    var declaredSlots = Array.isArray(domain.slots) ? domain.slots.map(String) : [];
+    var slotHosts = Array.isArray(domain.slotHosts) ? domain.slotHosts.map(String) : [];
+    declaredSlots.forEach(function (slotId) {
+      if (!slotIds[slotId]) issues.push(issue("E6", "error", { detail: "贡献的插槽 `" + slotId + "` 不在宿主目录，永不显示" }));
+      var full = slotIds[slotId] && slotIds[slotId].full ? String(slotIds[slotId].full) : slotId;
+      if (slotIds[slotId] && !hostsBySlot[full] && !hostsBySlot[slotId]) {
+        issues.push(issue("W1", "warn", { detail: "插槽 `" + slotId + "` 没有属主声明 slotHosts，贡献无处落脚" }));
+      }
+    });
+    slotHosts.forEach(function (slotId) {
+      if (slotIds[slotId] && !(contribsBySlot[slotId] || []).length) {
+        issues.push(issue("W3", "info", { detail: "声明了落点 `" + slotId + "`，但目前没有任何插件向它贡献" }));
+      }
+    });
+
+    var viewIssues = views.reduce(function (acc, view) { return acc.concat(view.issues); }, []);
+    return {
+      key: key,
+      domainId: domain.id || "",
+      title: (domain && domain.title) || (addon && addon.title) || key,
+      version: (domain && domain.version) || (addon && addon.version) || "",
+      enabled: domain.enabled !== false,
+      error: domain.error || "",
+      views: views,
+      serverViews: serverViews.length,
+      clientViews: clientViews.length,
+      slots: declaredSlots,
+      slotHosts: slotHosts,
+      contributions: []
+        .concat.apply([], declaredSlots.map(function (slotId) { return contribsBySlot[slotId] || []; }))
+        .map(function (item) { return { slot: item.slot, id: item.id, addonId: item.addonId, order: item.order, ok: item.ok !== false, error: item.error || "" }; }),
+      issues: issues.concat(viewIssues),
+    };
+  });
+
+  var totals = { plugins: plugins.length, views: 0, variants: 0, error: 0, warn: 0, info: 0 };
+  plugins.forEach(function (plugin) {
+    totals.views += plugin.views.length;
+    plugin.views.forEach(function (view) { totals.variants += view.variants.length; });
+    plugin.issues.forEach(function (item) { totals[item.severity] += 1; });
+    if (!plugin.enabled) totals.disabled = (totals.disabled || 0) + 1;
+  });
+  return {
+    plugins: plugins,
+    slots: slots.map(function (slot) {
+      var id = slot && slot.id ? String(slot.id) : "";
+      return {
+        id: id,
+        title: (slot && slot.title) || id,
+        hosts: hostsBySlot[id] || [],
+        contributions: (contribsBySlot[id] || []).map(function (item) {
+          return { slot: item.slot, id: item.id, addonId: item.addonId, ok: item.ok !== false, error: item.error || "" };
+        }),
+      };
+    }),
+    devices: devices,
+    current: current,
+    totals: totals,
+  };
+}
+
+/** 单个视图在指定设备上的裁决结果：模拟器与运行时共用同一个解析器。 */
+function simulateView(view, display) {
+  var fact = normalizeDisplay(display);
+  if (!fact) return { id: "default", specificity: -1, reason: "no-display", unsupported: false, whenText: "" };
+  var resolved = engine.resolveVariant(view, fact);
+  var variant = resolved && resolved.variant ? resolved.variant : null;
+  return {
+    id: resolved ? resolved.id : "default",
+    specificity: resolved ? resolved.specificity : -1,
+    reason: resolved ? resolved.reason : "no-match",
+    unsupported: !!(resolved && resolved.unsupported),
+    whenText: variant && variant.when ? engine.whenText(variant.when) : "兜底",
+    display: fact,
+  };
+}
+
+/** 摘出问题清单（页面「仅看问题」开关用）。 */
+function collectIssues(inventory, severity) {
+  var out = [];
+  (inventory && inventory.plugins ? inventory.plugins : []).forEach(function (plugin) {
+    plugin.issues.forEach(function (item) {
+      if (severity && item.severity !== severity) return;
+      out.push(Object.assign({ plugin: plugin.key, title: plugin.title }, item));
+    });
+  });
+  out.sort(function (a, b) {
+    var sa = SEVERITY_ORDER[a.severity] === undefined ? 9 : SEVERITY_ORDER[a.severity];
+    var sb = SEVERITY_ORDER[b.severity] === undefined ? 9 : SEVERITY_ORDER[b.severity];
+    return sa !== sb ? sa - sb : String(a.plugin).localeCompare(String(b.plugin));
+  });
+  return out;
+}
+
+/** 页面摘要用的短文本：`<error>/<warn>/<info>`。 */
+function summaryText(totals) {
+  var t = totals || {};
+  return (t.error || 0) + " 错误 / " + (t.warn || 0) + " 警告 / " + (t.info || 0) + " 提示";
+}
+
+module.exports = {
+  DEVICE_PRESETS: DEVICE_PRESETS,
+  pluginKey: pluginKey,
+  variantsOf: variantsOf,
+  normalizeDisplay: normalizeDisplay,
+  inspectVariants: inspectVariants,
+  buildInventory: buildInventory,
+  simulateView: simulateView,
+  collectIssues: collectIssues,
+  summaryText: summaryText,
+};

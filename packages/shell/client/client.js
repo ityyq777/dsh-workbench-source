@@ -1009,6 +1009,47 @@ var require_locale2 = __commonJS({
         account_desc: "\u767B\u5F55\u4E91\u7AEF\u8D26\u53F7\uFF0C\u5907\u4EFD\u4E0E\u540C\u6B65\u6570\u636E",
         tab_actions: "Action \u6743\u9650",
         actions_desc: "\u6309\u57DF\u67E5\u770B\u5DF2\u6CE8\u518C\u7684 action\uFF0C\u9010\u4E2A\u9009\u62E9\u5141\u8BB8\u7684\u8C03\u7528\u6765\u6E90\uFF08\u754C\u9762 / \u63D2\u4EF6 / agent / \u540C\u6B65\uFF09\uFF1B\u8BBE\u7F6E\u53EA\u5B58\u672C\u673A\u3001\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u8FDB\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
+        tab_views: "\u89C6\u56FE\u6CE8\u518C",
+        views_desc: "\u5BBF\u4E3B\u89C6\u89D2\u7684\u53EA\u8BFB\u8BCA\u65AD\uFF1A\u6BCF\u4E2A\u63D2\u4EF6\u6CE8\u518C\u4E86\u54EA\u4E9B\u89C6\u56FE\u3001\u58F0\u660E\u4E86\u51E0\u5957\u5F62\u6001\u3001\u6309\u4EC0\u4E48\u6761\u4EF6\u6311\uFF0C\u4EE5\u53CA\u5F53\u524D\u8BBE\u5907\u4F1A\u88AB\u89E3\u6790\u6210\u54EA\u4E00\u5957",
+        views_pane_plugins: "\u63D2\u4EF6",
+        views_col_view: "\u89C6\u56FE id",
+        views_col_title: "\u6807\u9898",
+        views_col_variants: "\u53D8\u4F53",
+        views_col_result: "\u5F53\u524D\u8BBE\u5907",
+        views_col_issues: "\u95EE\u9898",
+        views_col_device: "\u8BBE\u5907",
+        views_col_size: "\u5C3A\u5BF8",
+        views_tab_variants: "\u53D8\u4F53",
+        views_tab_simulate: "\u6A21\u62DF\u5668",
+        views_tab_slots: "\u63D2\u69FD",
+        views_tab_issues: "\u95EE\u9898",
+        views_stat_error: "\u9519\u8BEF",
+        views_stat_warn: "\u8B66\u544A",
+        views_stat_plugins: "\u63D2\u4EF6",
+        views_stat_views: "\u89C6\u56FE",
+        views_stat_variants: "\u53D8\u4F53",
+        views_enabled: "\u5DF2\u542F\u7528",
+        views_disabled: "\u5DF2\u505C\u7528",
+        views_no_views: "\u8FD9\u4E2A\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u89C6\u56FE",
+        views_pick_plugin: "\u5148\u9009\u5DE6\u8FB9\u4E00\u4E2A\u63D2\u4EF6",
+        views_pick_view: "\u5148\u9009\u4E00\u4E2A\u89C6\u56FE",
+        views_errors_only: "\u53EA\u770B\u9519\u8BEF\u4E0E\u8B66\u544A",
+        views_no_issues: "\u6CA1\u6709\u53D1\u73B0\u95EE\u9898",
+        views_slot_hosts: "\u843D\u70B9\u7531",
+        views_slot_contribs: "\u8D21\u732E\u6765\u81EA",
+        views_never_hit: "\u77E9\u9635\u5185\u4ECE\u672A\u547D\u4E2D",
+        views_unsupported: "\u5360\u4F4D\u5C4F",
+        views_current: "\u5F53\u524D",
+        views_matrix: "\u8BBE\u5907\u77E9\u9635\uFF08\u6BCF\u53F0\u8BBE\u5907\u7684\u88C1\u51B3\u7ED3\u679C\uFF09",
+        views_current_device: "\u5F53\u524D\u8BBE\u5907",
+        views_no_display: "\u5C1A\u672A\u91CF\u5230\u89C6\u56FE\u5BB9\u5668",
+        views_sim_device: "\u6A21\u62DF\u8BBE\u5907",
+        views_use_current: "\u4F7F\u7528\u5F53\u524D\u771F\u5B9E\u8BBE\u5907",
+        views_sim_result: "\u547D\u4E2D\u53D8\u4F53",
+        views_sim_specificity: "\u5177\u4F53\u5EA6",
+        views_sim_reason: "\u88C1\u51B3\u539F\u56E0",
+        views_sim_when: "\u547D\u4E2D\u8C13\u8BCD",
+        views_sim_note: "\u6A21\u62DF\u5668\u4E0E\u8FD0\u884C\u65F6\u5171\u7528\u540C\u4E00\u4E2A resolveVariant\uFF0C\u8FD9\u91CC\u7684\u7ED3\u8BBA\u5E94\u4E0E\u6E32\u67D3\u65F6\u5199\u5728 data-wb-variant \u4E0A\u7684\u503C\u4E00\u81F4\u3002",
         tab_audit: "\u5BA1\u8BA1\u65E5\u5FD7",
         audit_desc: "\u672C\u673A\u884C\u4E3A\u8D26\u672C\uFF1A\u8C01\u5728\u4F55\u65F6\u8C03\u7528\u4E86\u54EA\u4E2A action\u3001\u6210\u529F\u4E0E\u5426\uFF1B\u5BC6\u7801\u4E0E token \u7B49\u53C2\u6570\u5DF2\u8131\u654F",
         audit_filters: "\u7B5B\u9009",
@@ -1587,6 +1628,47 @@ var require_locale2 = __commonJS({
         account_desc: "Sign in to back up and sync your data",
         tab_actions: "Action permissions",
         actions_desc: "Browse actions by domain and pick which origins may call each one (UI / plugin / agent / sync); settings stay on this machine, apply immediately, and are never backed up or synced",
+        tab_views: "View registry",
+        views_desc: "A read-only host-side diagnostic: which views each addon registered, which variants it declared, how they are selected, and what the current device resolves to",
+        views_pane_plugins: "Addons",
+        views_col_view: "View id",
+        views_col_title: "Title",
+        views_col_variants: "Variants",
+        views_col_result: "Current device",
+        views_col_issues: "Issues",
+        views_col_device: "Device",
+        views_col_size: "Size",
+        views_tab_variants: "Variants",
+        views_tab_simulate: "Simulator",
+        views_tab_slots: "Slots",
+        views_tab_issues: "Issues",
+        views_stat_error: "errors",
+        views_stat_warn: "warnings",
+        views_stat_plugins: "addons",
+        views_stat_views: "views",
+        views_stat_variants: "variants",
+        views_enabled: "enabled",
+        views_disabled: "disabled",
+        views_no_views: "This addon registered no views",
+        views_pick_plugin: "Pick an addon on the left",
+        views_pick_view: "Pick a view first",
+        views_errors_only: "Errors and warnings only",
+        views_no_issues: "Nothing to report",
+        views_slot_hosts: "Hosted by",
+        views_slot_contribs: "Contributions",
+        views_never_hit: "never matched",
+        views_unsupported: "placeholder",
+        views_current: "current",
+        views_matrix: "Device matrix (verdict per device)",
+        views_current_device: "Current device",
+        views_no_display: "View container not measured yet",
+        views_sim_device: "Simulated device",
+        views_use_current: "Use the real current device",
+        views_sim_result: "Resolved variant",
+        views_sim_specificity: "Specificity",
+        views_sim_reason: "Reason",
+        views_sim_when: "Matched predicate",
+        views_sim_note: "The simulator and the runtime share one resolveVariant, so this verdict must equal the data-wb-variant written at render time.",
         tab_audit: "Audit log",
         audit_desc: "A local ledger of who called which action and how it went; passwords and tokens are redacted",
         audit_filters: "Filters",
@@ -4292,17 +4374,42 @@ var init_package = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
+var layout_grid_exports = {};
+__export(layout_grid_exports, {
+  __iconData: () => __iconData6,
+  default: () => LayoutGrid
+});
+var __iconData6, LayoutGrid;
+var init_layout_grid = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
+    init_createLucideIcon();
+    __iconData6 = {
+      name: "layout-grid",
+      size: 24,
+      node: [
+        ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1", key: "1g98yp" }],
+        ["rect", { width: "7", height: "7", x: "14", y: "3", rx: "1", key: "6d4xhi" }],
+        ["rect", { width: "7", height: "7", x: "14", y: "14", rx: "1", key: "nxv5o0" }],
+        ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
+      ]
+    };
+    __iconData6.node;
+    LayoutGrid = createLucideIcon(__iconData6);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs
 var database_exports = {};
 __export(database_exports, {
-  __iconData: () => __iconData6,
+  __iconData: () => __iconData7,
   default: () => Database
 });
-var __iconData6, Database;
+var __iconData7, Database;
 var init_database = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
     init_createLucideIcon();
-    __iconData6 = {
+    __iconData7 = {
       name: "database",
       size: 24,
       node: [
@@ -4311,22 +4418,22 @@ var init_database = __esm({
         ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
       ]
     };
-    __iconData6.node;
-    Database = createLucideIcon(__iconData6);
+    __iconData7.node;
+    Database = createLucideIcon(__iconData7);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 var sliders_horizontal_exports = {};
 __export(sliders_horizontal_exports, {
-  __iconData: () => __iconData7,
+  __iconData: () => __iconData8,
   default: () => SlidersHorizontal
 });
-var __iconData7, SlidersHorizontal;
+var __iconData8, SlidersHorizontal;
 var init_sliders_horizontal = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
     init_createLucideIcon();
-    __iconData7 = {
+    __iconData8 = {
       name: "sliders-horizontal",
       size: 24,
       node: [
@@ -4341,22 +4448,22 @@ var init_sliders_horizontal = __esm({
         ["path", { d: "M8 12H3", key: "a7s4jb" }]
       ]
     };
-    __iconData7.node;
-    SlidersHorizontal = createLucideIcon(__iconData7);
+    __iconData8.node;
+    SlidersHorizontal = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs
 var scroll_text_exports = {};
 __export(scroll_text_exports, {
-  __iconData: () => __iconData8,
+  __iconData: () => __iconData9,
   default: () => ScrollText
 });
-var __iconData8, ScrollText;
+var __iconData9, ScrollText;
 var init_scroll_text = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
+    __iconData9 = {
       name: "scroll-text",
       size: 24,
       node: [
@@ -4372,22 +4479,22 @@ var init_scroll_text = __esm({
         ]
       ]
     };
-    __iconData8.node;
-    ScrollText = createLucideIcon(__iconData8);
+    __iconData9.node;
+    ScrollText = createLucideIcon(__iconData9);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData10,
   default: () => RefreshCw
 });
-var __iconData9, RefreshCw;
+var __iconData10, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData10 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -4397,8 +4504,8 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData9.node;
-    RefreshCw = createLucideIcon(__iconData9);
+    __iconData10.node;
+    RefreshCw = createLucideIcon(__iconData10);
   }
 });
 
@@ -4412,6 +4519,7 @@ var require_host_icons = __commonJS({
       queue: (init_inbox(), __toCommonJS(inbox_exports)).default,
       automation: (init_zap(), __toCommonJS(zap_exports)).default,
       addons: (init_package(), __toCommonJS(package_exports)).default,
+      views: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
       data: (init_database(), __toCommonJS(database_exports)).default,
       config: (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
       audit: (init_scroll_text(), __toCommonJS(scroll_text_exports)).default,
@@ -4540,20 +4648,20 @@ var require_highlight = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 var chevron_right_exports = {};
 __export(chevron_right_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData11,
   default: () => ChevronRight
 });
-var __iconData10, ChevronRight;
+var __iconData11, ChevronRight;
 var init_chevron_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData11 = {
       name: "chevron-right",
       size: 24,
       node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
     };
-    __iconData10.node;
-    ChevronRight = createLucideIcon(__iconData10);
+    __iconData11.node;
+    ChevronRight = createLucideIcon(__iconData11);
   }
 });
 
@@ -5525,6 +5633,7 @@ var require_system_pages = __commonJS({
         card("queue", "\u961F", t("tab_queue"), t("queue_desc")),
         card("automation", "\u81EA", t("tab_automation"), t("automation_desc")),
         card("addons", "\u4EF6", t("tab_addons"), t("addons_desc")),
+        card("views", "\u89C6", t("tab_views"), t("views_desc")),
         // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
         card("data", "\u6570", t("tab_data"), t("data_desc")),
         card("config", "\u914D", t("tab_config"), t("config_desc")),
@@ -9133,31 +9242,6 @@ var require_data_pages = __commonJS({
       return dataPages(props);
     }
     module2.exports = { dataPages, DataPagesView, TABS };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
-var layout_grid_exports = {};
-__export(layout_grid_exports, {
-  __iconData: () => __iconData11,
-  default: () => LayoutGrid
-});
-var __iconData11, LayoutGrid;
-var init_layout_grid = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
-    init_createLucideIcon();
-    __iconData11 = {
-      name: "layout-grid",
-      size: 24,
-      node: [
-        ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1", key: "1g98yp" }],
-        ["rect", { width: "7", height: "7", x: "14", y: "3", rx: "1", key: "6d4xhi" }],
-        ["rect", { width: "7", height: "7", x: "14", y: "14", rx: "1", key: "nxv5o0" }],
-        ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
-      ]
-    };
-    __iconData11.node;
-    LayoutGrid = createLucideIcon(__iconData11);
   }
 });
 
@@ -17433,6 +17517,628 @@ var require_addons_page = __commonJS({
   }
 });
 
+// packages/shell/client/views-inventory.cjs
+var require_views_inventory = __commonJS({
+  "packages/shell/client/views-inventory.cjs"(exports2, module2) {
+    "use strict";
+    var engine = require_display_variants();
+    var DEVICE_PRESETS = [
+      { id: "phone-portrait", label: "\u624B\u673A\u7AD6\u5C4F", width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" },
+      { id: "phone-landscape", label: "\u624B\u673A\u6A2A\u5C4F", width: 844, height: 390, pointer: "coarse", hover: false, platform: "web" },
+      { id: "phone-small", label: "\u5C0F\u5C4F\u624B\u673A", width: 320, height: 568, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-small-portrait", label: "\u5C0F\u5E73\u677F\u7AD6\u5C4F", width: 673, height: 841, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-portrait", label: "\u5E73\u677F\u7AD6\u5C4F", width: 834, height: 1112, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-landscape", label: "\u5E73\u677F\u6A2A\u5C4F", width: 1112, height: 834, pointer: "coarse", hover: false, platform: "web" },
+      { id: "split-half", label: "\u5206\u5C4F\u7A84\u6761", width: 500, height: 1200, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop", label: "\u684C\u9762", width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop-ultrawide", label: "\u8D85\u5BBD\u5C4F", width: 2560, height: 1080, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop-short", label: "\u77EE\u7A97", width: 1280, height: 520, pointer: "fine", hover: true, platform: "web" }
+    ];
+    var SEVERITY_ORDER = { error: 0, warn: 1, info: 2 };
+    function pluginKey(domainId, addonId) {
+      var fromDomain = String(domainId || "").replace(/^wb-addon-/, "");
+      return fromDomain || String(addonId || "");
+    }
+    function variantsOf(view) {
+      var decl = view && view.display;
+      if (Array.isArray(decl) && decl.length) return decl;
+      return [{ id: "default", when: { all: [] }, component: view && view.component }];
+    }
+    function normalizeDisplay(display) {
+      if (!display || typeof display !== "object") return null;
+      var width = Number(display.width);
+      var height = Number(display.height);
+      if (!isFinite(width) || !isFinite(height) || width <= 0 || height <= 0) return null;
+      var out = {
+        width: Math.round(width),
+        height: Math.round(height),
+        aspect: typeof display.aspect === "number" ? display.aspect : Math.round(width / height * 100) / 100,
+        orientation: display.orientation || (width > height ? "landscape" : width < height ? "portrait" : "square"),
+        pointer: display.pointer || "fine",
+        hover: typeof display.hover === "boolean" ? display.hover : true,
+        platform: display.platform || "web",
+        safe: display.safe || { top: 0, right: 0, bottom: 0, left: 0 }
+      };
+      if (display.id) out.id = String(display.id);
+      if (display.label) out.label = String(display.label);
+      return out;
+    }
+    function issue(code, severity, extra) {
+      var item = { code, severity };
+      if (extra) Object.keys(extra).forEach(function(key) {
+        item[key] = extra[key];
+      });
+      return item;
+    }
+    function inspectVariants(view, devices) {
+      var issues = [];
+      var list = variantsOf(view);
+      var seen = {};
+      var usable = 0;
+      var hitSet = {};
+      list.forEach(function(variant, index) {
+        var id = variant && variant.id ? String(variant.id) : "";
+        if (!id || typeof variant.component !== "function") {
+          issues.push(issue("E4", "error", { detail: "\u7B2C " + (index + 1) + " \u6761\u53D8\u4F53\u7F3A id \u6216 component\uFF0C\u89E3\u6790\u65F6\u4F1A\u88AB\u8DF3\u8FC7" }));
+          return;
+        }
+        if (seen[id]) {
+          issues.push(issue("E3", "error", { detail: "\u53D8\u4F53 id `" + id + "` \u91CD\u590D\uFF0C\u540E\u5199\u7684\u4F1A\u8986\u76D6\u5148\u5199\u7684" }));
+          return;
+        }
+        seen[id] = true;
+        usable += 1;
+        (devices || []).forEach(function(device) {
+          var resolved = engine.resolveVariant(view, device);
+          if (resolved && resolved.id === id) hitSet[id] = true;
+        });
+      });
+      if (!usable) issues.push(issue("E5", "error", { detail: "\u6CA1\u6709\u4EFB\u4F55\u53EF\u6E32\u67D3\u7684\u53D8\u4F53\uFF0C\u53EA\u80FD\u56DE\u843D view.component" }));
+      list.forEach(function(variant) {
+        var id = variant && variant.id ? String(variant.id) : "";
+        if (id && seen[id] && !hitSet[id]) {
+          issues.push(issue("W2", "warn", { detail: "\u53D8\u4F53 `" + id + "` \u5728\u8BBE\u5907\u77E9\u9635\u5185\u4ECE\u672A\u547D\u4E2D" }));
+        }
+      });
+      return { issues, variants: list, usable, hits: hitSet };
+    }
+    function buildInventory(input) {
+      var source = input || {};
+      var domains = Array.isArray(source.domains) ? source.domains : [];
+      var addons = Array.isArray(source.addons) ? source.addons : [];
+      var slots = Array.isArray(source.slots) ? source.slots : [];
+      var contributions = Array.isArray(source.contributions) ? source.contributions : [];
+      var devices = (Array.isArray(source.devices) && source.devices.length ? source.devices : DEVICE_PRESETS).map(normalizeDisplay).filter(Boolean);
+      var current = normalizeDisplay(source.display);
+      var slotIds = {};
+      slots.forEach(function(slot) {
+        if (slot && slot.id) slotIds[String(slot.id)] = slot;
+      });
+      var hostsBySlot = {};
+      domains.forEach(function(domain) {
+        (domain && Array.isArray(domain.slotHosts) ? domain.slotHosts : []).forEach(function(slotId) {
+          hostsBySlot[String(slotId)] = (hostsBySlot[String(slotId)] || []).concat([pluginKey(domain.id)]);
+        });
+      });
+      var contribsBySlot = {};
+      contributions.forEach(function(item) {
+        if (!item || !item.slot) return;
+        var key = String(item.slot);
+        contribsBySlot[key] = (contribsBySlot[key] || []).concat([item]);
+      });
+      var addonByKey = {};
+      addons.forEach(function(addon) {
+        if (addon && addon.id) addonByKey[String(addon.id)] = addon;
+      });
+      var plugins = domains.map(function(domain) {
+        var key = pluginKey(domain.id);
+        var addon = addonByKey[key] || null;
+        var issues = [];
+        if (!addon) issues.push(issue("I1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u57DF\uFF0C\u4F46\u5BA2\u6237\u7AEF\u6CA1\u6709\u6CE8\u518C\u540C\u540D\u63D2\u4EF6" }));
+        var serverViews = Array.isArray(domain.views) ? domain.views : [];
+        var clientViews = addon && Array.isArray(addon.views) ? addon.views : [];
+        var clientById = {};
+        clientViews.forEach(function(view) {
+          if (view && view.id) clientById[String(view.id)] = view;
+        });
+        var serverById = {};
+        serverViews.forEach(function(view) {
+          if (!view || !view.id) return;
+          if (serverById[String(view.id)]) issues.push(issue("I2", "error", { detail: "\u670D\u52A1\u7AEF\u89C6\u56FE id `" + view.id + "` \u91CD\u590D" }));
+          serverById[String(view.id)] = view;
+        });
+        var views = serverViews.map(function(serverView) {
+          var id = String(serverView.id);
+          var clientView = clientById[id] || null;
+          var viewIssues2 = [];
+          if (!clientView || typeof clientView.component !== "function") {
+            viewIssues2.push(issue("E1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u89C6\u56FE\uFF0C\u5BA2\u6237\u7AEF\u6CA1\u6709\u5BF9\u5E94\u7EC4\u4EF6\uFF0C\u70B9\u8FDB\u53BB\u662F\u7A7A\u767D" }));
+          }
+          var variants = clientView ? variantsOf(clientView) : [];
+          var inspected = clientView ? inspectVariants(clientView, devices) : { issues: [], variants: [], usable: 0, hits: {} };
+          viewIssues2 = viewIssues2.concat(inspected.issues);
+          var resolvedCurrent = clientView && current ? engine.resolveVariant(clientView, current) : null;
+          return {
+            id,
+            title: serverView && serverView.title || clientView && clientView.title || id,
+            // 原始声明原样带出来：模拟器与矩阵要用真正的 component 跑解析器，不能只拿文本重造
+            raw: clientView || null,
+            hasComponent: !!(clientView && typeof clientView.component === "function"),
+            density: clientView && clientView.density ? clientView.density : null,
+            declared: !!clientView,
+            variants: variants.map(function(variant) {
+              var variantId = variant && variant.id ? String(variant.id) : "(\u65E0 id)";
+              return {
+                id: variantId,
+                when: variant && variant.when || null,
+                whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
+                unsupported: !!(variant && variant.unsupported),
+                ok: !!(variant && variant.id && typeof variant.component === "function"),
+                hits: (function() {
+                  var acc = [];
+                  devices.forEach(function(device) {
+                    var resolved = clientView ? engine.resolveVariant(clientView, device) : null;
+                    if (resolved && resolved.id === variantId) acc.push(device.id || device.width + "x" + device.height);
+                  });
+                  return acc;
+                })()
+              };
+            }),
+            current: resolvedCurrent ? resolvedCurrent.id : null,
+            issues: viewIssues2
+          };
+        });
+        clientViews.forEach(function(clientView) {
+          if (!clientView || !clientView.id) return;
+          if (!serverById[String(clientView.id)]) {
+            issues.push(issue("E2", "warn", { detail: "\u5BA2\u6237\u7AEF\u6CE8\u518C\u4E86\u89C6\u56FE `" + clientView.id + "`\uFF0C\u670D\u52A1\u7AEF\u6CA1\u6709\u58F0\u660E\uFF1A\u9996\u9875\u4E0D\u4F1A\u6709\u5361\u7247" }));
+          }
+        });
+        if (!serverViews.length && !clientViews.length) issues.push(issue("I3", "info", { detail: "\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u4EFB\u4F55\u89C6\u56FE" }));
+        var declaredSlots = Array.isArray(domain.slots) ? domain.slots.map(String) : [];
+        var slotHosts = Array.isArray(domain.slotHosts) ? domain.slotHosts.map(String) : [];
+        declaredSlots.forEach(function(slotId) {
+          if (!slotIds[slotId]) issues.push(issue("E6", "error", { detail: "\u8D21\u732E\u7684\u63D2\u69FD `" + slotId + "` \u4E0D\u5728\u5BBF\u4E3B\u76EE\u5F55\uFF0C\u6C38\u4E0D\u663E\u793A" }));
+          var full = slotIds[slotId] && slotIds[slotId].full ? String(slotIds[slotId].full) : slotId;
+          if (slotIds[slotId] && !hostsBySlot[full] && !hostsBySlot[slotId]) {
+            issues.push(issue("W1", "warn", { detail: "\u63D2\u69FD `" + slotId + "` \u6CA1\u6709\u5C5E\u4E3B\u58F0\u660E slotHosts\uFF0C\u8D21\u732E\u65E0\u5904\u843D\u811A" }));
+          }
+        });
+        slotHosts.forEach(function(slotId) {
+          if (slotIds[slotId] && !(contribsBySlot[slotId] || []).length) {
+            issues.push(issue("W3", "info", { detail: "\u58F0\u660E\u4E86\u843D\u70B9 `" + slotId + "`\uFF0C\u4F46\u76EE\u524D\u6CA1\u6709\u4EFB\u4F55\u63D2\u4EF6\u5411\u5B83\u8D21\u732E" }));
+          }
+        });
+        var viewIssues = views.reduce(function(acc, view) {
+          return acc.concat(view.issues);
+        }, []);
+        return {
+          key,
+          domainId: domain.id || "",
+          title: domain && domain.title || addon && addon.title || key,
+          version: domain && domain.version || addon && addon.version || "",
+          enabled: domain.enabled !== false,
+          error: domain.error || "",
+          views,
+          serverViews: serverViews.length,
+          clientViews: clientViews.length,
+          slots: declaredSlots,
+          slotHosts,
+          contributions: [].concat.apply([], declaredSlots.map(function(slotId) {
+            return contribsBySlot[slotId] || [];
+          })).map(function(item) {
+            return { slot: item.slot, id: item.id, addonId: item.addonId, order: item.order, ok: item.ok !== false, error: item.error || "" };
+          }),
+          issues: issues.concat(viewIssues)
+        };
+      });
+      var totals = { plugins: plugins.length, views: 0, variants: 0, error: 0, warn: 0, info: 0 };
+      plugins.forEach(function(plugin) {
+        totals.views += plugin.views.length;
+        plugin.views.forEach(function(view) {
+          totals.variants += view.variants.length;
+        });
+        plugin.issues.forEach(function(item) {
+          totals[item.severity] += 1;
+        });
+        if (!plugin.enabled) totals.disabled = (totals.disabled || 0) + 1;
+      });
+      return {
+        plugins,
+        slots: slots.map(function(slot) {
+          var id = slot && slot.id ? String(slot.id) : "";
+          return {
+            id,
+            title: slot && slot.title || id,
+            hosts: hostsBySlot[id] || [],
+            contributions: (contribsBySlot[id] || []).map(function(item) {
+              return { slot: item.slot, id: item.id, addonId: item.addonId, ok: item.ok !== false, error: item.error || "" };
+            })
+          };
+        }),
+        devices,
+        current,
+        totals
+      };
+    }
+    function simulateView(view, display) {
+      var fact = normalizeDisplay(display);
+      if (!fact) return { id: "default", specificity: -1, reason: "no-display", unsupported: false, whenText: "" };
+      var resolved = engine.resolveVariant(view, fact);
+      var variant = resolved && resolved.variant ? resolved.variant : null;
+      return {
+        id: resolved ? resolved.id : "default",
+        specificity: resolved ? resolved.specificity : -1,
+        reason: resolved ? resolved.reason : "no-match",
+        unsupported: !!(resolved && resolved.unsupported),
+        whenText: variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
+        display: fact
+      };
+    }
+    function collectIssues(inventory, severity) {
+      var out = [];
+      (inventory && inventory.plugins ? inventory.plugins : []).forEach(function(plugin) {
+        plugin.issues.forEach(function(item) {
+          if (severity && item.severity !== severity) return;
+          out.push(Object.assign({ plugin: plugin.key, title: plugin.title }, item));
+        });
+      });
+      out.sort(function(a, b) {
+        var sa = SEVERITY_ORDER[a.severity] === void 0 ? 9 : SEVERITY_ORDER[a.severity];
+        var sb = SEVERITY_ORDER[b.severity] === void 0 ? 9 : SEVERITY_ORDER[b.severity];
+        return sa !== sb ? sa - sb : String(a.plugin).localeCompare(String(b.plugin));
+      });
+      return out;
+    }
+    function summaryText(totals) {
+      var t = totals || {};
+      return (t.error || 0) + " \u9519\u8BEF / " + (t.warn || 0) + " \u8B66\u544A / " + (t.info || 0) + " \u63D0\u793A";
+    }
+    module2.exports = {
+      DEVICE_PRESETS,
+      pluginKey,
+      variantsOf,
+      normalizeDisplay,
+      inspectVariants,
+      buildInventory,
+      simulateView,
+      collectIssues,
+      summaryText
+    };
+  }
+});
+
+// packages/addons/lib/inject-styles.cjs
+var require_inject_styles = __commonJS({
+  "packages/addons/lib/inject-styles.cjs"(exports2, module2) {
+    "use strict";
+    function toCss(value) {
+      var v = typeof value === "function" ? value() : value;
+      if (Array.isArray(v)) return v.filter(Boolean).join("\n");
+      if (v === null || v === void 0) return "";
+      return String(v);
+    }
+    module2.exports = function injectStyles(options) {
+      var opts = options || {};
+      var css = toCss(opts.css);
+      if (typeof document === "undefined" || !document.head) return "";
+      var id = opts.id;
+      var old = id ? document.getElementById(id) : null;
+      if (old) {
+        if (old.textContent !== css) old.textContent = css;
+        return css;
+      }
+      var style = document.createElement("style");
+      if (id) style.id = id;
+      if (opts.addon) style.setAttribute("data-wb-addon", opts.addon);
+      style.textContent = css;
+      document.head.appendChild(style);
+      return css;
+    };
+    module2.exports.toCss = toCss;
+  }
+});
+
+// packages/shell/client/inventory-page.cjs
+var require_inventory_page = __commonJS({
+  "packages/shell/client/inventory-page.cjs"(exports2, module2) {
+    "use strict";
+    var h2 = require("react").createElement;
+    var React = require("react");
+    var engine = require_display_variants();
+    var inventory = require_views_inventory();
+    var injectStyles = require_inject_styles();
+    var STYLE_ID = "wb-inventory-style";
+    var STYLE = [
+      ".wbvi{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}",
+      ".wbvi-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}",
+      ".wbvi-chip{border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);border-radius:999px;padding:3px 10px;font-size:12px}",
+      ".wbvi-chip[aria-pressed=true]{border-color:var(--wb-accent);color:var(--wb-accent)}",
+      ".wbvi-chip.err{color:var(--wb-danger)} .wbvi-chip.warn{color:var(--wb-warn)}",
+      ".wbvi-body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1.1fr);gap:12px;min-height:0;flex:1}",
+      ".wbvi-pane{border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);display:flex;flex-direction:column;min-height:0;overflow:hidden}",
+      ".wbvi-pane-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);font-size:12px;color:var(--wb-muted)}",
+      ".wbvi-pane-b{overflow:auto;padding:6px;display:flex;flex-direction:column;gap:4px;min-height:0}",
+      ".wbvi-item{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid transparent;background:transparent;color:var(--wb-text);border-radius:8px;padding:6px 8px;font-size:13px;cursor:pointer}",
+      ".wbvi-item:hover{background:var(--wb-surface)} .wbvi-item[aria-current=true]{border-color:var(--wb-accent);background:var(--wb-surface)}",
+      ".wbvi-item small{color:var(--wb-muted);font-size:11px}",
+      ".wbvi-grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbvi-dot{width:7px;height:7px;border-radius:50%;background:var(--wb-line);flex:0 0 auto}",
+      ".wbvi-dot.err{background:var(--wb-danger)} .wbvi-dot.warn{background:var(--wb-warn)} .wbvi-dot.ok{background:var(--wb-ok)}",
+      ".wbvi-table{width:100%;border-collapse:collapse;font-size:12px}",
+      ".wbvi-table th,.wbvi-table td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--wb-line);vertical-align:top}",
+      ".wbvi-table th{color:var(--wb-muted);font-weight:500;position:sticky;top:0;background:var(--wb-card)}",
+      ".wbvi-row{cursor:pointer} .wbvi-row[aria-current=true] td{background:var(--wb-surface)}",
+      ".wbvi-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--wb-muted)}",
+      ".wbvi-tag{display:inline-block;border:1px solid var(--wb-line);border-radius:6px;padding:0 5px;font-size:11px;color:var(--wb-muted);margin-right:4px}",
+      ".wbvi-tag.err{border-color:var(--wb-danger);color:var(--wb-danger)} .wbvi-tag.warn{border-color:var(--wb-warn);color:var(--wb-warn)}",
+      ".wbvi-tabs{display:flex;gap:4px}",
+      ".wbvi-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--wb-muted);padding:8px 10px}",
+      ".wbvi-field select,.wbvi-field input{background:var(--wb-card);color:var(--wb-text);border:1px solid var(--wb-line);border-radius:8px;padding:5px 8px;font-size:12px}",
+      ".wbvi-variant{border:1px solid var(--wb-line);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:4px;font-size:12px}",
+      ".wbvi-variant[data-hit=true]{border-color:var(--wb-accent)}",
+      ".wbvi-variant[data-ok=false]{border-color:var(--wb-danger)}",
+      ".wbvi-empty{padding:18px 10px;color:var(--wb-muted);font-size:12px;text-align:center}",
+      ".wbvi-issue{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:5px 6px;border-radius:6px}",
+      ".wbvi-issue:hover{background:var(--wb-surface)}",
+      ".wbvi-matrix{border:1px solid var(--wb-line);border-radius:8px;overflow:auto}",
+      ".wbvi-matrix table{border-collapse:collapse;font-size:11px;min-width:520px}",
+      ".wbvi-matrix th,.wbvi-matrix td{padding:4px 6px;border-bottom:1px solid var(--wb-line);white-space:nowrap;text-align:center}",
+      ".wbvi-matrix td.mono{text-align:left;font-family:ui-monospace,Menlo,monospace}",
+      ".wbvi-matrix .hit{color:var(--wb-accent);font-weight:600}",
+      "@container wbvi (max-width:1080px){.wbvi-body{grid-template-columns:200px minmax(0,1fr)}.wbvi-pane.side{grid-column:1/-1;max-height:340px}}",
+      "@container wbvi (max-width:760px){.wbvi-body{grid-template-columns:minmax(0,1fr)}.wbvi-pane.side{max-height:none}}"
+    ].join("\n");
+    function label(value) {
+      if (!value) return "";
+      if (typeof value === "string") return value;
+      return value.zh || value.en || "";
+    }
+    function severityOf(issue) {
+      return issue && issue.severity ? issue.severity : "info";
+    }
+    function countBy(issues, severity) {
+      return (issues || []).filter(function(item) {
+        return severityOf(item) === severity;
+      }).length;
+    }
+    module2.exports = function InventoryPage(deps) {
+      injectStyles({ id: STYLE_ID, css: STYLE });
+      var t = deps.t;
+      var snapshot = deps.snapshot;
+      var raw = React.useMemo(function() {
+        return snapshot ? snapshot() : {};
+      }, [snapshot]);
+      var model = React.useMemo(function() {
+        return inventory.buildInventory(raw);
+      }, [raw]);
+      var plugins = model.plugins;
+      var state = React.useState({ plugin: plugins.length ? plugins[0].key : "", view: "", device: "", tab: "variants", issuesOnly: false });
+      var view = state[0];
+      var setView = state[1];
+      var selectedPlugin = null;
+      plugins.forEach(function(plugin) {
+        if (plugin.key === view.plugin) selectedPlugin = plugin;
+      });
+      var selectedView = null;
+      if (selectedPlugin) {
+        selectedPlugin.views.forEach(function(item) {
+          if (item.id === view.view) selectedView = item;
+        });
+      }
+      var device = null;
+      if (view.device) model.devices.forEach(function(item) {
+        if (item.id === view.device) device = item;
+      });
+      var fact = device || model.current;
+      var issues = inventory.collectIssues(model);
+      var shownIssues = view.issuesOnly ? issues.filter(function(item) {
+        return severityOf(item) !== "info";
+      }) : issues;
+      function pick(pluginKey, viewId) {
+        setView(Object.assign({}, view, { plugin: pluginKey, view: viewId || "", tab: "variants" }));
+      }
+      var list = h2("div", { className: "wbvi-pane" }, [
+        h2("div", { className: "wbvi-pane-h", key: "h" }, [h2("span", { key: "t" }, t("views_pane_plugins")), h2("span", { className: "wbvi-mono", key: "c" }, String(plugins.length))]),
+        h2("div", { className: "wbvi-pane-b", key: "b" }, plugins.map(function(plugin) {
+          var errs = countBy(plugin.issues, "error");
+          var warns = countBy(plugin.issues, "warn");
+          var tone = errs ? "err" : warns ? "warn" : "ok";
+          return h2("button", {
+            key: plugin.key,
+            type: "button",
+            className: "wbvi-item",
+            "aria-current": plugin.key === view.plugin,
+            onClick: function() {
+              pick(plugin.key, "");
+            },
+            title: plugin.domainId + " \xB7 " + plugin.version
+          }, [
+            h2("span", { className: "wbvi-dot " + tone, key: "d" }),
+            h2("span", { className: "wbvi-grow", key: "n" }, plugin.title),
+            h2("small", { key: "v" }, plugin.views.length + " \u89C6\u56FE")
+          ]);
+        }))
+      ]);
+      var middle = null;
+      if (selectedPlugin) {
+        middle = h2("div", { className: "wbvi-pane" }, [
+          h2("div", { className: "wbvi-pane-h", key: "h" }, [
+            h2("span", { key: "t" }, selectedPlugin.title + " \xB7 " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
+            h2("span", { className: "wbvi-mono", key: "v" }, selectedPlugin.domainId + " " + selectedPlugin.version)
+          ]),
+          h2("div", { className: "wbvi-pane-b", key: "b", style: { padding: 0 } }, [
+            h2("table", { className: "wbvi-table", key: "tb" }, [
+              h2("thead", { key: "th" }, h2("tr", null, [
+                h2("th", { key: "id" }, t("views_col_view")),
+                h2("th", { key: "t" }, t("views_col_title")),
+                h2("th", { key: "n" }, t("views_col_variants")),
+                h2("th", { key: "r" }, t("views_col_result")),
+                h2("th", { key: "i" }, t("views_col_issues"))
+              ])),
+              h2("tbody", { key: "tbody" }, selectedPlugin.views.map(function(item) {
+                var errs = countBy(item.issues, "error");
+                var warns = countBy(item.issues, "warn");
+                return h2("tr", { key: item.id, className: "wbvi-row", "aria-current": item.id === view.view, onClick: function() {
+                  pick(selectedPlugin.key, item.id);
+                } }, [
+                  h2("td", { key: "id" }, h2("span", { className: "wbvi-mono" }, item.id)),
+                  h2("td", { key: "t" }, item.title),
+                  h2("td", { key: "n" }, [
+                    h2("span", { className: "wbvi-tag", key: "c" }, String(item.variants.length)),
+                    item.density ? h2("span", { className: "wbvi-tag", key: "d" }, item.density) : null
+                  ]),
+                  h2("td", { key: "r" }, item.current ? h2("span", { className: "wbvi-mono" }, item.current) : h2("span", { className: "wbvi-mono" }, "\u2014")),
+                  h2("td", { key: "i" }, [errs ? h2("span", { className: "wbvi-tag err", key: "e" }, String(errs)) : null, warns ? h2("span", { className: "wbvi-tag warn", key: "w" }, String(warns)) : null])
+                ]);
+              }))
+            ]),
+            !selectedPlugin.views.length ? h2("div", { className: "wbvi-empty", key: "empty" }, t("views_no_views")) : null
+          ])
+        ]);
+      } else {
+        middle = h2("div", { className: "wbvi-pane" }, h2("div", { className: "wbvi-empty" }, t("views_pick_plugin")));
+      }
+      var side = h2("div", { className: "wbvi-pane side" }, [
+        h2("div", { className: "wbvi-pane-h", key: "h" }, [
+          h2("div", { className: "wbvi-tabs", key: "tabs" }, ["variants", "simulate", "slots", "issues"].map(function(id) {
+            return h2("button", {
+              key: id,
+              type: "button",
+              className: "wbvi-item",
+              style: { padding: "2px 8px", fontSize: 12 },
+              "aria-current": view.tab === id,
+              onClick: function() {
+                setView(Object.assign({}, view, { tab: id }));
+              }
+            }, t("views_tab_" + id));
+          })),
+          h2("span", { className: "wbvi-mono", key: "s" }, inventory.summaryText(model.totals))
+        ]),
+        h2("div", { className: "wbvi-pane-b", key: "b", style: { padding: "8px 10px" } }, renderSide())
+      ]);
+      function renderSide() {
+        if (view.tab === "issues") {
+          return [
+            h2("label", { key: "f", className: "wbvi-field", style: { flexDirection: "row", alignItems: "center", gap: 6, padding: "0 0 6px" } }, [
+              h2("input", { type: "checkbox", key: "c", checked: view.issuesOnly, onChange: function(event) {
+                setView(Object.assign({}, view, { issuesOnly: event.target.checked }));
+              } }),
+              h2("span", { key: "l" }, t("views_errors_only"))
+            ]),
+            shownIssues.length ? h2("div", { key: "list", style: { display: "flex", flexDirection: "column", gap: 2 } }, shownIssues.map(function(item, index) {
+              return h2("div", { key: item.code + index, className: "wbvi-issue", title: item.detail || "" }, [
+                h2("span", { className: "wbvi-tag " + (severityOf(item) === "error" ? "err" : severityOf(item) === "warn" ? "warn" : ""), key: "c" }, item.code),
+                h2("span", { className: "wbvi-grow", key: "d", style: { whiteSpace: "normal" } }, (item.title || item.plugin) + "\uFF1A" + (item.detail || ""))
+              ]);
+            })) : h2("div", { key: "empty", className: "wbvi-empty" }, t("views_no_issues"))
+          ];
+        }
+        if (view.tab === "slots") {
+          return [
+            h2("div", { key: "list", style: { display: "flex", flexDirection: "column", gap: 6 } }, model.slots.map(function(slot) {
+              var declared = selectedPlugin && (selectedPlugin.slots.indexOf(slot.id) >= 0 || selectedPlugin.slotHosts.indexOf(slot.id) >= 0);
+              return h2("div", { key: slot.id, className: "wbvi-variant", "data-ok": declared ? "true" : "false" }, [
+                h2("div", { key: "t", style: { display: "flex", gap: 6, alignItems: "center" } }, [
+                  h2("span", { className: "wbvi-mono", key: "id" }, slot.id),
+                  h2("span", { className: "wbvi-grow", key: "n" }, label(slot.title))
+                ]),
+                h2("div", { key: "m", className: "wbvi-mono", style: { whiteSpace: "normal" } }, t("views_slot_hosts") + "\uFF1A" + (slot.hosts.join("\u3001") || "\u2014")),
+                h2("div", { key: "c", className: "wbvi-mono", style: { whiteSpace: "normal" } }, t("views_slot_contribs") + "\uFF1A" + (slot.contributions.map(function(item) {
+                  return item.addonId + "/" + item.id;
+                }).join("\u3001") || "\u2014"))
+              ]);
+            }))
+          ];
+        }
+        if (!selectedView) return h2("div", { className: "wbvi-empty" }, t("views_pick_view"));
+        if (view.tab === "simulate") return renderSimulator();
+        return renderVariants();
+      }
+      function renderVariants() {
+        return [
+          h2("div", { key: "head", style: { display: "flex", gap: 6, alignItems: "center", paddingBottom: 6 } }, [
+            h2("span", { key: "t", className: "wbvi-grow", style: { fontWeight: 600 } }, selectedView.id),
+            selectedView.current ? h2("span", { key: "c", className: "wbvi-tag" }, t("views_current") + " " + selectedView.current) : null
+          ]),
+          h2("div", { key: "list", style: { display: "flex", flexDirection: "column", gap: 6 } }, selectedView.variants.map(function(variant) {
+            return h2("div", { key: variant.id, className: "wbvi-variant", "data-hit": String(variant.id === selectedView.current), "data-ok": String(variant.ok) }, [
+              h2("div", { key: "id", style: { display: "flex", gap: 6, alignItems: "center" } }, [
+                h2("span", { key: "i", style: { fontWeight: 600 } }, variant.id),
+                variant.unsupported ? h2("span", { key: "u", className: "wbvi-tag warn" }, t("views_unsupported")) : null,
+                h2("span", { className: "wbvi-grow", key: "g" }),
+                variant.hits.length ? h2("span", { key: "h", className: "wbvi-tag", title: variant.hits.join("\u3001") }, variant.hits.length + " \u547D\u4E2D") : h2("span", { key: "h2", className: "wbvi-tag warn" }, t("views_never_hit"))
+              ]),
+              h2("div", { key: "w", className: "wbvi-mono", style: { whiteSpace: "normal" } }, variant.whenText)
+            ]);
+          })),
+          h2("div", { key: "matrix", style: { paddingTop: 10 } }, h2("div", { className: "wbvi-mono", style: { paddingBottom: 4 } }, t("views_matrix"))),
+          h2("div", { key: "mx", className: "wbvi-matrix" }, h2("table", null, [
+            h2("thead", { key: "th" }, h2("tr", null, [h2("th", { key: "d" }, t("views_col_device")), h2("th", { key: "s" }, t("views_col_size")), h2("th", { key: "r" }, t("views_col_result"))])),
+            h2("tbody", { key: "tb" }, model.devices.map(function(item) {
+              var resolved = selectedView.raw ? engine.resolveVariant(selectedView.raw, item) : null;
+              return h2("tr", { key: item.id }, [
+                h2("td", { key: "d", className: "mono" }, item.label || item.id),
+                h2("td", { key: "s", className: "mono" }, item.width + "\xD7" + item.height),
+                h2("td", { key: "r", className: "mono " + (resolved && resolved.id !== "default" ? "hit" : "") }, resolved ? resolved.id : "\u2014")
+              ]);
+            }))
+          ]))
+        ];
+      }
+      function renderSimulator() {
+        var options = [{ id: "", label: t("views_use_current") }].concat(model.devices.map(function(item) {
+          return { id: item.id, label: (item.label || item.id) + " \xB7 " + item.width + "\xD7" + item.height };
+        }));
+        var result = inventory.simulateView(selectedView.raw, fact);
+        var rows = [
+          ["display.width \xD7 height", fact ? fact.width + " \xD7 " + fact.height : "\u2014"],
+          ["orientation", fact ? fact.orientation : "\u2014"],
+          ["pointer / hover", fact ? fact.pointer + " / " + String(fact.hover) : "\u2014"],
+          ["platform", fact ? fact.platform : "\u2014"],
+          [t("views_sim_result"), result.id],
+          [t("views_sim_specificity"), String(result.specificity)],
+          [t("views_sim_reason"), result.reason],
+          [t("views_sim_when"), result.whenText]
+        ];
+        return [
+          h2("label", { key: "dev", className: "wbvi-field" }, [
+            h2("span", { key: "l" }, t("views_sim_device")),
+            h2("select", {
+              key: "s",
+              value: view.device,
+              onChange: function(event) {
+                setView(Object.assign({}, view, { device: event.target.value }));
+              }
+            }, options.map(function(item) {
+              return h2("option", { key: item.id, value: item.id }, item.label);
+            }))
+          ]),
+          h2("div", { key: "rows", style: { display: "flex", flexDirection: "column", gap: 2 } }, rows.map(function(row) {
+            return h2("div", { key: row[0], style: { display: "flex", gap: 8, fontSize: 12 } }, [
+              h2("span", { key: "k", style: { color: "var(--wb-muted)", flex: "0 0 46%" } }, row[0]),
+              h2("span", { key: "v", className: "wbvi-mono", style: { whiteSpace: "normal" } }, row[1])
+            ]);
+          })),
+          h2("div", { key: "note", className: "wbvi-mono", style: { paddingTop: 8, whiteSpace: "normal" } }, t("views_sim_note"))
+        ];
+      }
+      return h2("div", { className: "wbvi", style: { containerType: "inline-size", containerName: "wbvi" } }, [
+        h2("div", { className: "wbvi-bar", key: "bar" }, [
+          h2("span", { className: "wbvi-chip err", key: "e" }, t("views_stat_error") + " " + countBy(issues, "error")),
+          h2("span", { className: "wbvi-chip warn", key: "w" }, t("views_stat_warn") + " " + countBy(issues, "warn")),
+          h2("span", { className: "wbvi-chip", key: "p" }, t("views_stat_plugins") + " " + model.totals.plugins),
+          h2("span", { className: "wbvi-chip", key: "v" }, t("views_stat_views") + " " + model.totals.views),
+          h2("span", { className: "wbvi-chip", key: "n" }, t("views_stat_variants") + " " + model.totals.variants),
+          h2("span", { className: "wbvi-grow", key: "g" }),
+          model.current ? h2("span", { className: "wbvi-chip", key: "c" }, t("views_current_device") + " " + model.current.width + "\xD7" + model.current.height) : h2("span", { className: "wbvi-chip warn", key: "c2" }, t("views_no_display"))
+        ]),
+        h2("div", { className: "wbvi-body", key: "body" }, [list, middle, side])
+      ]);
+    };
+  }
+});
+
 // packages/shell/client/client.src.cjs
 var react = require("react");
 var jsx = require("react/jsx-runtime");
@@ -17934,6 +18640,25 @@ var ViewTabs = require_view_tabs()(react, pickTitle);
 var ViewOutlet = require_view_outlet();
 var displayFacts = require_display();
 var hostBoxRef = { current: null };
+function inventorySnapshot() {
+  var contributions = [];
+  slotCatalog.slots.forEach(function(slot) {
+    (slotRegistry.describe(slot.id) || []).forEach(function(item) {
+      contributions.push(item);
+    });
+  });
+  var clientAddons = [];
+  registry.forEach(function(mod) {
+    if (mod) clientAddons.push(mod);
+  });
+  return {
+    domains: addonState.addons || [],
+    addons: clientAddons,
+    slots: slotCatalog.slots,
+    contributions,
+    display: displayFacts.snapshot()
+  };
+}
 function ensureCss() {
   if (typeof document === "undefined") return;
   if (document.getElementById("wb-css")) return;
@@ -18235,6 +18960,15 @@ function WorkbenchPage(props) {
         go("data", { tab: "backup" });
       }
     });
+  }
+  if (route === "views") {
+    var InventoryPage = require_inventory_page();
+    return jsx.jsxs("div", { className: "wb-root", children: [
+      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
+        pageHead(t("tab_views"), t("views_desc")),
+        jsx.jsx(InventoryPage, { jsx, React: react, h, t, lang, snapshot: inventorySnapshot })
+      ] })
+    ] });
   }
   if (route === "config") {
     return jsx.jsx(HostPages.ConfigView, { addons, jsx, React: react, api, lang, t, head: pageHead });
