@@ -7,7 +7,7 @@
  * 页面参数：view=picker|wizard，theme=light|dark，lang=zh|en，width=wide|mobile。
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "node:http";
 import { build } from "esbuild";
@@ -190,7 +190,16 @@ body{margin:0;background:var(--wb-surface)}
 </div>
 <iframe id="frame"></iframe>
 <script>
-var qs = { theme: "light", lang: "zh", width: "wide", view: new URLSearchParams(location.search).get("view") || "picker" };
+var qs = (function () {
+  // 主题/语言/宽度都要能从地址栏读：截图脚本靠 ?theme=dark 这类参数一次拍完，页面按钮只做微调。
+  var params = new URLSearchParams(location.search);
+  return {
+    theme: params.get("theme") === "dark" ? "dark" : "light",
+    lang: params.get("lang") === "en" ? "en" : "zh",
+    width: params.get("width") === "mobile" ? "mobile" : "wide",
+    view: params.get("view") === "wizard" ? "wizard" : "picker",
+  };
+})();
 function paint() {
   document.documentElement.setAttribute("data-theme", qs.theme);
   document.getElementById("frame").src = "frame.html?" + new URLSearchParams(qs).toString();
@@ -224,6 +233,17 @@ const MIME = { html: "text/html; charset=utf-8", js: "text/javascript; charset=u
 createServer((req, res) => {
   const name = (req.url || "/").split("?")[0].replace(/^\//, "") || "index.html";
   const file = join(OUT, name);
+  // 浏览器还会顺手请求 favicon.ico 之类的资源；文件缺失一律回 404，
+  // 不能因为 readFileSync 抛错把整个预览服务带崩（截图脚本会因此连不上）。
+  let body;
+  try {
+    if (!file.startsWith(OUT + sep)) throw new Error("outside preview dir");
+    body = readFileSync(file);
+  } catch {
+    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    res.end("not found");
+    return;
+  }
   res.writeHead(200, { "content-type": MIME[name.split(".").pop()] || "application/octet-stream" });
-  res.end(readFileSync(file));
+  res.end(body);
 }).listen(PORT, "127.0.0.1", () => console.log("role preview: http://127.0.0.1:" + PORT + "/"));
