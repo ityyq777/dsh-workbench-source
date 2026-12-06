@@ -1,4 +1,6 @@
 "use strict";
+// 域标题可能是本地化对象（{zh,en}），渲染前统一过 pickTitle。
+var pickTitle = require("./title-text.cjs").pickTitle;
 /**
  * 宿主的「事件队列」一级视图。
  *
@@ -466,7 +468,7 @@ function queuePage(deps) {
           var lis = d.listens || [];
           return jsx.jsxs("article", { key: d.domain, className: "wbq-domain" + (d.error ? " has-error" : "") + (d.host ? " is-host" : ""), children: [
             jsx.jsxs("header", { className: "wbq-domain-head", children: [
-              jsx.jsx("b", { className: "wbq-domain-title", children: d.title }),
+              jsx.jsx("b", { className: "wbq-domain-title", children: pickTitle(d.title, lang) }),
               jsx.jsx("code", { className: "wbq-domain-id", children: d.domain }),
               d.host ? jsx.jsx("span", { className: "wbq-domain-host", children: t("queue_domain_host") }) : null,
               d.error ? jsx.jsx("span", { className: "wbq-badge s-dead", children: t("queue_domain_error") }) : null,

@@ -1,7 +1,17 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.1（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.1 — 2026-12-06
+
+- 修首页整块白屏：插件可以声明本地化标题 `title: { zh, en }`（工资记录、日程这类域），宿主首页插件卡、
+  插件列表、搜索命中、事件队列域列表、数据备份回执与视图注册页都直接把它塞进 React children，
+  触发 `Minified React error #31: object with keys {zh, en}`，`main` 插槽整块 crash。
+- 新增 `packages/shell/client/title-text.cjs` 的 `pickTitle`，上述六处改为先归一；`client.src.cjs`
+  与 `home-categories.cjs` 里各自的同名实现收敛到这一份。
+- 新增 `scripts/test-title-text.mjs`：既测 `pickTitle` 语义，也静态守卫宿主渲染层不许出现
+  `children: xxx.title` 这类直塞写法（`pnpm test:title-text`）。
 
 ## 0.35.0 — 2026-12-06
 

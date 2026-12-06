@@ -13,6 +13,7 @@
 var h = require("react").createElement;
 var React = require("react");
 var engine = require("../../addons/lib/display-variants.cjs");
+var pickTitle = require("./title-text.cjs").pickTitle;
 var inventory = require("./views-inventory.cjs");
 var injectStyles = require("../../addons/lib/inject-styles.cjs");
 
@@ -80,6 +81,7 @@ function countBy(issues, severity) {
 module.exports = function InventoryPage(deps) {
   injectStyles({ id: STYLE_ID, css: STYLE });
   var t = deps.t;
+  var lang = deps.lang || "zh";
   var snapshot = deps.snapshot;
   var raw = React.useMemo(function () { return snapshot ? snapshot() : {}; }, [snapshot]);
   var model = React.useMemo(function () { return inventory.buildInventory(raw); }, [raw]);
@@ -129,7 +131,7 @@ module.exports = function InventoryPage(deps) {
   if (selectedPlugin) {
     middle = h("div", { className: "wbvi-pane" }, [
       h("div", { className: "wbvi-pane-h", key: "h" }, [
-        h("span", { key: "t" }, selectedPlugin.title + " · " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
+        h("span", { key: "t" }, pickTitle(selectedPlugin.title, lang) + " · " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
         h("span", { className: "wbvi-mono", key: "v" }, selectedPlugin.domainId + " " + selectedPlugin.version),
       ]),
       h("div", { className: "wbvi-pane-b", key: "b", style: { padding: 0 } }, [

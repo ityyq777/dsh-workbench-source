@@ -2,6 +2,7 @@
 // 勾选单位是表：临时表、未声明表与内嵌表列出但置灰，说明为什么不能备份。
 // 组件独立成文件，避免 system-tabs.cjs 继续膨胀；依赖由 createSystemTabs 注入。
 module.exports = function createBackupTab(react, jsx) {
+  var pickTitle = require("./title-text.cjs").pickTitle;
   var FORMATS = [
     { value: "zip", name: "backup_fmt_zip", hint: "backup_fmt_zip_hint" },
     { value: "json", name: "backup_fmt_json", hint: "backup_fmt_json_hint" },
@@ -467,7 +468,7 @@ module.exports = function createBackupTab(react, jsx) {
           jsx.jsxs("tbody", { children: (report.results || []).map(function (r) {
             return jsx.jsxs("tr", { children: [
               jsx.jsxs("td", { children: [
-                jsx.jsx("div", { children: r.title || r.id }),
+                jsx.jsx("div", { children: pickTitle(r.title, (props && props.lang) || "zh") || r.id }),
                 r.message ? jsx.jsx("div", { className: "wb-backup-meta", children: r.message }) : null,
               ] }),
               jsx.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" · ") || "—" }),

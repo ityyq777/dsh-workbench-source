@@ -111,7 +111,8 @@ function addonCard(props, a) {
   var jsx = props.jsx;
   var m = props.registry.get(a.id);
   var v = (m && m.views && m.views[0]) || (a.views && a.views[0]) || null;
-  var title = a.title || props.pickTitle(v && v.title, props.lang) || a.id;
+  // 域标题可能是本地化对象（如工资记录 {zh,en}），必须过 pickTitle，否则 React 拿对象当子节点直接 crash
+  var title = props.pickTitle(a.title, props.lang) || props.pickTitle(v && v.title, props.lang) || a.id;
   return jsx.jsxs("button", {
     type: "button",
     key: a.id,
@@ -121,7 +122,7 @@ function addonCard(props, a) {
     onClick: function () { props.openAddon(a); },
     children: [
       jsx.jsxs("div", { className: "wb-home-top", children: [
-        jsx.jsx("span", { className: "wb-home-icon", children: props.cardIcon(a.id, a.title || title) }),
+        jsx.jsx("span", { className: "wb-home-icon", children: props.cardIcon(a.id, props.pickTitle(a.title, props.lang) || title) }),
         props.dense ? null : jsx.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") }),
       ] }),
       jsx.jsx("div", { className: "wb-home-title", children: title }),

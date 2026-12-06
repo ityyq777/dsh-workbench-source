@@ -5,11 +5,8 @@
 // 插件未声明或写了未知栏目 id 时归入兜底栏目，不丢卡片。
 
 /** 取 {zh,en} 文案；与 client.src.cjs 的 pickTitle 一致。 */
-function pickTitle(title, lang) {
-  if (!title) return "";
-  if (typeof title === "string") return title;
-  return title[lang] || title.zh || title.en || "";
-}
+// 本地化标题归一统一走 title-text.cjs。
+var pickTitle = require("./title-text.cjs").pickTitle;
 
 /**
  * 栏目名：优先页面文案表（t 返回 key 本身表示缺该键），再退回宿主下发的 {zh,en}。
@@ -75,7 +72,7 @@ function homeSection(jsx, categories, list, opts) {
           jsx.jsxs("div", {
             className: "wb-home-cat-head",
             children: [
-              jsx.jsx("h3", { children: g.title }),
+              jsx.jsx("h3", { children: pickTitle(g.title, opts.lang) }),
               jsx.jsx("span", { className: "wb-home-cat-count", children: g.count }),
             ],
           }),

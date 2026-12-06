@@ -13,7 +13,10 @@
  */
 var common = require("../../addons/lib/client-common.cjs")("wb");
 
+// 域标题可能是本地化对象（{zh,en}），渲染前统一过 pickTitle。
+var pickTitle = require("./title-text.cjs").pickTitle;
 module.exports = function addonsPage(deps) {
+  var lang = deps.lang || "zh";
   var jsx = deps.jsx;
   var React = deps.React;
   var api = deps.api;
@@ -144,17 +147,17 @@ module.exports = function addonsPage(deps) {
       call(api, "host.addons.retryMigration", { id: row.id })
         .then(function (data) {
           if (data && data.ok) {
-            setNotice({ kind: "ok", text: row.title + "：" + t("migration_retry_ok") });
+            setNotice({ kind: "ok", text: pickTitle(row.title, lang) + "：" + t("migration_retry_ok") });
             load();
           } else {
             var text = (data && data.error) || t("migration_retry_failed");
             setRow(row.id, { busy: "", text: text, tone: "error" });
-            setNotice({ kind: "error", text: row.title + "：" + text });
+            setNotice({ kind: "error", text: pickTitle(row.title, lang) + "：" + text });
           }
         })
         .catch(function (e) {
           setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-          setNotice({ kind: "error", text: row.title + "：" + errText(e) });
+          setNotice({ kind: "error", text: pickTitle(row.title, lang) + "：" + errText(e) });
         });
     }
 
@@ -175,7 +178,7 @@ module.exports = function addonsPage(deps) {
           var text = (data && data.nextStep) || t("plugins_failed");
           var tone = data && data.restartRequired ? "warn" : data && data.changed ? "ok" : "error";
           setRow(row.id, { busy: "", text: text, tone: tone, latest: "" });
-          setNotice({ kind: tone, text: row.title + "：" + text });
+          setNotice({ kind: tone, text: pickTitle(row.title, lang) + "：" + text });
           // 装完重新读一次列表：已装版本与 managed 状态都变了。
           call(api, "host.addons.list", {})
             .then(function (fresh) { setSnap({ loading: false, error: "", data: fresh }); })
@@ -183,7 +186,7 @@ module.exports = function addonsPage(deps) {
         })
         .catch(function (e) {
           setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-          setNotice({ kind: "error", text: row.title + "：" + errText(e) });
+          setNotice({ kind: "error", text: pickTitle(row.title, lang) + "：" + errText(e) });
         });
     }
 
@@ -338,7 +341,7 @@ module.exports = function addonsPage(deps) {
             var tone = live.tone || (failed ? "error" : (row.local ? "muted" : ""));
             return jsx.jsxs("tr", { "data-addon-row": row.id, children: [
               jsx.jsxs("td", { children: [
-                jsx.jsx("div", { className: "wb-addons-name", children: row.title }),
+                jsx.jsx("div", { className: "wb-addons-name", children: pickTitle(row.title, lang) }),
                 jsx.jsx("div", { className: "wb-addons-id", children: row.id }),
               ] }),
               jsx.jsx("td", { children: jsx.jsx(VersionCell, { row: row }) }),

@@ -437,11 +437,8 @@ function CloudStatusPill(props) {
   });
 }
 
-function pickTitle(title, lang) {
-  if (!title) return "";
-  if (typeof title === "string") return title;
-  return title[lang] || title.zh || title.en || "";
-}
+// 本地化标题归一（`title: {zh,en}`）统一由 title-text.cjs 实现，宿主各处共用一份。
+var pickTitle = require("./title-text.cjs").pickTitle;
 function currentLang() {
   var raw = (document && document.documentElement && document.documentElement.lang) || (typeof navigator !== "undefined" && navigator.language) || "zh";
   return String(raw).toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
@@ -503,6 +500,7 @@ function SearchPanel(props) {
   var error = es[0];
   var open = os[0];
   var t = props.t;
+  var lang = props.lang || "zh";
 
   react.useEffect(function () {
     function onKey(e) {
@@ -568,11 +566,11 @@ function SearchPanel(props) {
         !loading && !error && results.length === 0 ? jsx.jsx("div", { className: "wb-search-empty", children: t("search_none") }) : null,
         results.map(function (hit) {
           var addon = (props.addons || []).filter(function (a) { return a.id === hit.domainId; })[0];
-          var title = addon ? (addon.title || addon.id) : hit.domainId;
+          var title = addon ? (pickTitle(addon.title, lang) || addon.id) : hit.domainId;
           return jsx.jsxs("button", { type: "button", className: "wb-search-hit", onClick: function () { pick(hit); }, children: [
             jsx.jsx("span", { className: "wb-search-domain", children: title }),
             jsx.jsxs("span", { className: "wb-search-hit-main", children: [
-              jsx.jsx("span", { className: "wb-search-hit-title", children: hit.title }),
+              jsx.jsx("span", { className: "wb-search-hit-title", children: pickTitle(hit.title, lang) }),
               hit.snippet ? jsx.jsx("span", { className: "wb-search-hit-snippet", children: hit.snippet }) : null,
             ] }),
           ] }, hit.domainId + ":" + hit.id);
