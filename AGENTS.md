@@ -32,8 +32,8 @@
    禁止写死 `#fff`、`#000`、`#2563eb` 一类固定色，禁止为单个模块另建色板。
    新增组件必须同时验证浅色、深色下的背景、文字、边框与 hover/focus/disabled。
 4. **先复用共享组件，不要复制**。新增或改造插件视图前，先查 `packages/addons/lib/`：
-   数据页用 `data-view.cjs`，Action 页用 `action-schema-view.cjs`，按钮/字段/提示/空态/
-   加载用 `client-common.cjs`，基础样式用 `client-base-styles.cjs`，标签筛选用
+   按钮/字段/提示/空态/加载用 `client-common.cjs`（`data-view.cjs` 与 `action-schema-view.cjs`
+   是宿主专用，插件端两个页签已下线，不在必选名单里），基础样式用 `client-base-styles.cjs`，标签筛选用
    `tag-filter.cjs`，统计图表用 `stats-charts.cjs`，图标用 `icons.cjs`，对话框外壳用
    `overlay.cjs`，图标按钮与骨架屏用 `button.cjs`/`skeleton.cjs`，布尔开关用
    `switch.cjs`（多选清单仍用原生 checkbox），数字输入用 `number-field.cjs`（范围只作

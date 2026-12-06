@@ -37,6 +37,14 @@ module.exports = [
     component: require("./encoding/index.cjs"),
   },
   {
+    id: "hash",
+    group: "crypto",
+    titleKey: "unitHash",
+    descKey: "unitHashDesc",
+    icon: "hash",
+    component: require("./hash/index.cjs"),
+  },
+  {
     id: "timestamp",
     group: "time",
     titleKey: "unitTs",

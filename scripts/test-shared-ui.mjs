@@ -34,13 +34,18 @@ const SHARED = {
   'lib/date-picker-styles.cjs': '日期控件样式',
   'lib/switch.cjs': '布尔开关',
   'lib/number-field.cjs': '数字输入',
-  'lib/data-view.cjs': '数据页',
-  'lib/action-schema-view.cjs': 'Action 页',
   'lib/stepper.cjs': '步骤条',
   'lib/staged-dialog.cjs': '分阶段对话框外壳',
   'lib/inject-styles.cjs': '样式注入（数组/字符串规范化）',
   'lib/disclosure.cjs': '折叠面板',
   'lib/disclosure-styles.cjs': '折叠面板样式',
+};
+
+// 宿主专用共享件：插件端「数据」页签与「Action」页签已下线，只由宿主客户端引用。
+// 它们不在插件必选名单里，但必须真的有人用——否则就是死代码，同样失败。
+const HOST_ONLY = {
+  'lib/data-view.cjs': '数据页（宿主「数据」入口）',
+  'lib/action-schema-view.cjs': 'Action 权限页（宿主多域模式）',
 };
 
 // 允许保留自研对话框的四处，理由写在 docs/AGENTS规范/04-UI规范.md「控件复用审计」里。
@@ -122,7 +127,24 @@ for (const plugin of PLUGINS) {
     }
   }
 
-  rows.push({ plugin, files: files.length, shared: used });
+  rows.push({ plugin, files: files.length, shared: used, usedEntries: used });
+}
+
+// 名单不能是空的承诺：每个必选共享入口至少要被一个业务插件引用，
+// 否则说明它其实只服务宿主（应挪进 HOST_ONLY）或已经废弃。
+const entryUsers = new Map(Object.keys(SHARED).map((entry) => [entry, []]));
+for (const row of rows) {
+  for (const entry of row.usedEntries) entryUsers.get(entry).push(row.plugin);
+}
+for (const [entry, users] of entryUsers) {
+  if (users.length === 0) problems.push('共享入口 ' + entry + '（' + SHARED[entry] + '）没有任何业务插件引用：要么迁进 HOST_ONLY，要么从名单撤下');
+}
+
+// 宿主专用的两项必须真的被宿主客户端引用，避免名单与实况再次分叉。
+const shellClient = join(ROOT, 'packages/shell/client');
+const shellSources = filesOf(shellClient).map((file) => readFileSync(file, 'utf8')).join('\n');
+for (const [entry, label] of Object.entries(HOST_ONLY)) {
+  if (!shellSources.includes(entry)) problems.push('宿主专用共享件 ' + entry + '（' + label + '）在宿主客户端里没有引用');
 }
 
 const report = rows.map((r) => r.plugin.padEnd(11) + String(r.files).padStart(3) + ' 个文件  ' + r.shared.join(', '));
@@ -134,4 +156,4 @@ if (problems.length) {
   for (const p of problems) console.error('  - ' + p);
   process.exit(1);
 }
-console.log('\nSHARED UI COVERAGE PASS: ' + PLUGINS.length + ' 个插件全部接入共享控件');
+console.log('\nSHARED UI COVERAGE PASS: ' + PLUGINS.length + ' 个插件全部接入共享控件；宿主专用入口 ' + Object.keys(HOST_ONLY).length + ' 项已核对引用');

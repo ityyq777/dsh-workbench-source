@@ -33,6 +33,7 @@ var set = icons.create(
     file: require("lucide-react/icons/file-json").default,
     "file-down": require("lucide-react/icons/file-down").default,
     code: require("lucide-react/icons/code").default,
+    hash: require("lucide-react/icons/hash").default,
   },
   { fallback: "braces", classNameAppend: true, tabIcon: true },
 );

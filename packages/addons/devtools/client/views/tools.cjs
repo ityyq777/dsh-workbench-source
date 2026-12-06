@@ -13,6 +13,7 @@ var units = require("../units/registry.cjs");
 var GROUPS = [
   { id: "json", labelKey: "groupJson" },
   { id: "enc", labelKey: "groupEnc" },
+  { id: "crypto", labelKey: "groupCrypto" },
   { id: "time", labelKey: "groupTime" },
 ];
 
