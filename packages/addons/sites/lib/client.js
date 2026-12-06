@@ -5938,6 +5938,8 @@ var require_client_base_styles = __commonJS({
     var SECRET_FIELD = [
       ".wb-secret-field{position:relative;display:flex;align-items:center;min-width:0}",
       ".wb-secret-field input{flex:1 1 auto;min-width:0;padding-right:34px}",
+      // 多行（textarea）：眼睛仍然贴右侧居中，右侧留出 34px 让每一行都不压到按钮；高度可纵向拖。
+      ".wb-secret-field textarea{flex:1 1 auto;min-width:0;padding-right:34px;resize:vertical;min-height:76px;line-height:1.5;white-space:pre-wrap}",
       ".wb-eye{position:absolute;right:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;padding:4px;color:var(--wb-muted);cursor:pointer}",
       ".wb-eye:hover:not(:disabled){color:var(--wb-accent);background:color-mix(in srgb, var(--wb-accent) 12%, transparent)}",
       ".wb-eye:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",

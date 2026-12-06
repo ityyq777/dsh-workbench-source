@@ -23,6 +23,7 @@ var KIND_LABEL = {
     id_card: "身份证号",
     token: "Token | Key",
     app_password: "授权码",
+    text: "文本",
     other: "其它",
 };
 var KIND_LABEL_EN = {
@@ -31,6 +32,7 @@ var KIND_LABEL_EN = {
     id_card: "ID card",
     token: "Token | Key",
     app_password: "App password",
+    text: "Text",
     other: "Other",
 };
 

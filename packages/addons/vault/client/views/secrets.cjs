@@ -19,6 +19,7 @@ var Dialog = require("../ui/dialog.cjs").Dialog;
 var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var iconLabel = require("../../../lib/icon-label.cjs");
 var SecretField = require("../../../lib/secret-field.cjs");
+var Switch = require("../../../lib/switch.cjs").Switch;
 var Lock = require("../ui/lock.cjs");
 var Reveal = require("../ui/reveal.cjs");
 
@@ -134,6 +135,7 @@ module.exports = function SecretsView(props) {
       kinds: K.kindsOf(row),
       secret: "",
       note: noteOf(meta),
+      multiline: meta.multiline === true,
     });
     editingS[1](true);
     msgS[1]("");
@@ -152,7 +154,10 @@ module.exports = function SecretsView(props) {
       // 只回填还没被改过的那一版，避免迟到的响应盖掉用户已经输入的明文。
       formS[1](function (old) {
         if (!old || old.id !== row.id || old.secret) return old;
-        return Object.assign({}, old, { secret: (r && r.secret) || "" });
+        var filled = (r && r.secret) || "";
+        // 老数据没有 meta.multiline：内容里已经带换行时按多行回填，否则保存会把换行压掉。
+        var multi = old.multiline || /[\r\n]/.test(filled);
+        return Object.assign({}, old, { secret: filled, multiline: multi });
       });
     }).catch(function (e) {
       fillS[1](false);
@@ -220,6 +225,8 @@ module.exports = function SecretsView(props) {
     var meta = {};
     var note = (f.note || "").trim();
     if (note) meta.note = note;
+    // 多行只是内容格式标记，只有「文本」类型才写，避免其它类型被误标
+    if (f.multiline && (f.kinds || []).indexOf("text") >= 0) meta.multiline = true;
     // create 的 payload 里不能出现 id 键：schema 是 additionalProperties:false，多带一个键就会被拒。
     var payload = {
       name: f.name.trim(),
@@ -437,7 +444,12 @@ module.exports = function SecretsView(props) {
                 })),
               hh(C.Field, { h: hh, label: "类型（可多选）", hint: "至少一个；同一条凭据可同时是账号与密码" },
                 K.kindChecks(hh, formS[0].kinds, function (kind) {
-                  formS[1](Object.assign({}, formS[0], { kinds: K.toggleKind(formS[0].kinds, kind) }));
+                  var next = K.toggleKind(formS[0].kinds, kind);
+                  // 勾上「文本」默认切成多行（整段文本多数是多行）；取消时收回，避免残留标记
+                  formS[1](Object.assign({}, formS[0], {
+                    kinds: next,
+                    multiline: next.indexOf("text") >= 0,
+                  }));
                 })));
           },
           validate: function () {
@@ -449,6 +461,18 @@ module.exports = function SecretsView(props) {
           key: "secret", label: "明文与备注", hint: "必填",
           render: function (hh) {
             return hh("div", { className: "wbctl-form" },
+              (formS[0].kinds || []).indexOf("text") >= 0
+                ? hh("div", { className: "full" },
+                    hh(C.Field, { h: hh, label: "内容格式", hint: "多行会原样保存换行与空行，适合备用码、说明、路由信息" },
+                      hh(Switch, {
+                        h: hh,
+                        checked: formS[0].multiline === true,
+                        label: formS[0].multiline ? "多行" : "单行",
+                        onChange: function () {
+                          formS[1](Object.assign({}, formS[0], { multiline: formS[0].multiline !== true }));
+                        },
+                      })))
+                : null,
               hh("div", { className: "full" },
                 hh(C.Field, {
                   h: hh,
@@ -461,7 +485,10 @@ module.exports = function SecretsView(props) {
                     h: hh,
                     show: showSecretS[0],
                     value: formS[0].secret,
-                    placeholder: formS[0].id ? (fillS[0] ? "正在读取当前明文…" : "当前明文") : "密码 / 手机号 / 证件号 / token",
+                    multiline: formS[0].multiline === true,
+                    placeholder: formS[0].id
+                      ? (fillS[0] ? "正在读取当前明文…" : "当前明文")
+                      : (formS[0].multiline ? "整段文本，可换行" : "密码 / 手机号 / 证件号 / token"),
                     onChange: function (v) { formS[1](Object.assign({}, formS[0], { secret: v })); },
                     onToggle: function () { showSecretS[1](!showSecretS[0]); },
                   }))),
@@ -538,7 +565,7 @@ function noteOf(meta) {
 }
 
 function emptyForm() {
-  return { id: "", name: "", kinds: ["password"], secret: "", note: "" };
+  return { id: "", name: "", kinds: ["password"], secret: "", note: "", multiline: false };
 }
 
 module.exports.noteOf = noteOf;

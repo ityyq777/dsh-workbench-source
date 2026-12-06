@@ -11,7 +11,9 @@
  *   placeholder
  *   show / onToggle()         是否显示明文、切换回调
  *   id / name / autoComplete / autoFocus / disabled
- *   inputClassName            透传给 input（站点用 wbs-input 保持既有尺寸）
+ *   multiline                 渲染 textarea（「文本」凭据存整段多行内容用）；眼睛切换与单行一致
+ *   rows                      多行时的可见行数，默认 6（只是初始高度，可纵向拖拽）
+ *   inputClassName            透传给输入控件（站点用 wbs-input 保持既有尺寸）
  *   className                 透传给外层容器
  *   ariaLabel                 输入框的无障碍名
  *   onKeyDown                 透传给 input（口令弹层用它接回车确认）
@@ -33,7 +35,7 @@ function SecretField(props) {
     e.stopPropagation();
     var box = e.currentTarget && e.currentTarget.parentNode;
     if (props.onToggle) props.onToggle();
-    var input = box && box.querySelector ? box.querySelector("input") : null;
+    var input = box && box.querySelector ? box.querySelector("input, textarea") : null;
     if (!input || !input.focus) return;
     // 切换后把焦点与光标送回输入框，用户可以直接接着打字。
     input.focus();
@@ -43,23 +45,29 @@ function SecretField(props) {
     }
   }
 
+  var shared = {
+    className: props.inputClassName || undefined,
+    id: props.id || undefined,
+    name: props.name || undefined,
+    autoComplete: props.autoComplete || "new-password",
+    autoFocus: props.autoFocus ? true : undefined,
+    spellCheck: false,
+    disabled: props.disabled ? true : undefined,
+    readOnly: props.readOnly ? true : undefined,
+    "aria-label": props.ariaLabel || undefined,
+    value: props.value == null ? "" : props.value,
+    placeholder: props.placeholder || undefined,
+    onChange: function (e) { if (props.onChange) props.onChange(e.target.value); },
+    onKeyDown: props.onKeyDown || undefined,
+  };
+
+  // 多行：textarea 原生保留换行；单行沿用 input + type 切换（password 只在单行语境下有意义）。
+  var control = props.multiline
+    ? h("textarea", Object.assign({ rows: props.rows || 6 }, shared))
+    : h("input", Object.assign({ type: show ? "text" : "password" }, shared));
+
   return h("div", { className: "wb-secret-field" + (props.className ? " " + props.className : "") },
-    h("input", {
-      type: show ? "text" : "password",
-      className: props.inputClassName || undefined,
-      id: props.id || undefined,
-      name: props.name || undefined,
-      autoComplete: props.autoComplete || "new-password",
-      autoFocus: props.autoFocus ? true : undefined,
-      spellCheck: false,
-      disabled: props.disabled ? true : undefined,
-      readOnly: props.readOnly ? true : undefined,
-      "aria-label": props.ariaLabel || undefined,
-      value: props.value == null ? "" : props.value,
-      placeholder: props.placeholder || undefined,
-      onChange: function (e) { if (props.onChange) props.onChange(e.target.value); },
-      onKeyDown: props.onKeyDown || undefined,
-    }),
+    control,
     h("button", {
       type: "button",
       className: "wb-eye",

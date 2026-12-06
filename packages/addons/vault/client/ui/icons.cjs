@@ -43,6 +43,7 @@ var set = icons.create(
     "id-card": require("lucide-react/icons/id-card").default,
     "ticket": require("lucide-react/icons/ticket").default,
     "tag": require("lucide-react/icons/tag").default,
+    "align-left": require("lucide-react/icons/align-left").default,
     // 容器与集合
     "database": require("lucide-react/icons/database").default,
     "folder": require("lucide-react/icons/folder").default,

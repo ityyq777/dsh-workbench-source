@@ -1,7 +1,7 @@
 /**
  * wb-addon-vault：独立凭据保险箱域。
  * 明文只在 UI reveal 或 plugin lease 时短暂出现；agent 永远拿不到。
- * 当前版本：0.7.44（以 package.json 为准）。
+ * 当前版本：0.8.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { ensureSchema, bindClock, SCHEMA_VERSION } from "./db/db.js";
@@ -179,7 +179,7 @@ export function createDomain(host) {
         {
           name: "kinds",
           type: "string[]",
-          description: "凭据类型，至少一个，可多选：password/account/phone/id_card/token/app_password/other（七类；account=账号/登录名，token 覆盖 Token 与 API Key，旧值 api_key 按 token 处理）",
+          description: "凭据类型，至少一个，可多选：password/account/phone/id_card/token/app_password/text/other（八类；account=账号/登录名，token 覆盖 Token 与 API Key，旧值 api_key 按 token 处理，text=整段文本，可含换行与空行）",
         },
         { name: "groupId", type: "string", description: "所属凭据集组，可空；写入时自动挂到该组的默认凭据集" },
         { name: "setId", type: "string", description: "直接指定所属凭据集，优先于 groupId" },
@@ -193,6 +193,7 @@ export function createDomain(host) {
         "备份仍不导出密文，换机靠同步或重新录入。",
         "旧版分组的直属凭据在首次解锁时迁移进「<组名> · 默认」集合；站点专属类型收口为通用类型。",
         "0.5.0 起集合账号曾用 DEK 加密在 vault_set.account；0.6.0 起该列取消，存量账号在解锁后转成 kind=account 的凭据。",
+        "0.8.0 起新增 text 类型（整段文本），只有它能开「多行」内容格式；多行标记存 vault_secret.meta.multiline，只是界面提示，换行由密文本身保留，改它不重加密。",
         "0.6.0 起类型存在 vault_secret_kind 关联表，一条凭据可多类型；AAD 只绑 id 与名称，改类型/归属不重加密，改名称才重加密；schema_version 升到 6 时在解锁后自动迁移，两端插件都升到 0.6.0 才能正确读写。",
         "0.6.1 起界面上标签页只叫「集合」；「集合」与「数据」页在保险箱未解锁时不显示任何集合、凭据或表数据，只显示锁定提示卡。",
         "0.7.36 起界面术语改为「凭据集」与「凭据集组」（一个容器装凭据 / 一组凭据集）；标识符、action 名与表名不变，本条之前的旧叫法都是当时的记录。",

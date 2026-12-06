@@ -1,6 +1,6 @@
 /**
  * 邮箱、文件夹、本地邮件、SMTP 发信与 IMAP 抓信。
- * 当前版本：0.12.10（以 package.json 为准）。
+ * 当前版本：0.12.12（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";

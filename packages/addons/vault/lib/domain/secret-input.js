@@ -2,7 +2,7 @@
  * 凭据输入的通用校验：类型、名称、非敏感元数据。
  * 抽出来是为了让 vault.js 保持在 600 行预算内，也是 schema 与实现同口径的单一来源。
  */
-export const KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "other"];
+export const KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "text", "other"];
 export const KIND_SET = new Set(KINDS);
 
 /**

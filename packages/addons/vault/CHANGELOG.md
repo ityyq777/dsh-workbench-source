@@ -1,7 +1,15 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.7.44（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.8.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.8.0 — 2026-12-06
+
+- 新增第八类凭据「文本」（kind=text）：可存整段中文多行内容（备用码、说明、路由信息等），录入、编辑回填、明文查看与复制逐字一致。
+- 共享明文控件 lib/secret-field.cjs 增加 multiline 选项（渲染 textarea，眼睛切换与单行路径不变）；凭据表单在勾选「文本」后出现「内容格式：单行 / 多行」开关，多行标记写 meta.multiline（不改表结构、不进 AAD、不重加密）。
+- 编辑回填按已存内容自动识别多行（老数据没有 meta.multiline 但含换行时按多行回填），不再把多行压成单行后覆盖。
+- 明文弹层 .wbv-secret 改 white-space:pre-wrap 并限高滚动；类型胶囊新增 k-text 色相（主题 token 混色），图标用 align-left。
+- agent 可见 schema：kind / kinds 枚举与能力清单的描述串同步为八类。
 
 ## 0.7.44 — 2026-12-06
 

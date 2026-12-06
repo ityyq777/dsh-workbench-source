@@ -512,10 +512,10 @@ test("0.1.0 的 vault_meta 迁移到 header/device/usage", () => {
   assert.equal(run("vault.secretReveal", { id: "sec_old" }).secret, "old-secret");
 });
 
-const KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "other"];
+const KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "text", "other"];
 const clientKinds = createRequire(import.meta.url)("../client/ui/kinds.cjs");
 
-test("kinds 契约：schema、能力清单与界面标签三处同口径 7 种", async () => {
+test("kinds 契约：schema、能力清单与界面标签三处同口径 8 种", async () => {
   const { createDomain } = await import("../lib/index.js");
   const field = createDomain().capability.fields.find((f) => f.name === "kinds");
   assert.match(field.type + " " + field.description, /\baccount\b/);
@@ -932,6 +932,36 @@ test("凭据多类型：一条凭据可属于多个类型，改类型不重加�
 
   assert.throws(() => run("vault.secretCreate", { name: "空类型", kinds: [], secret: "x" }), /至少要有一个类型/);
   assert.throws(() => run("vault.secretCreate", { name: "坏类型", kinds: ["site-account"], secret: "x" }), /kinds 只能是/);
+});
+
+test("文本类型：中文多行内容原样往返，meta.multiline 只是格式标记、不参与加密", () => {
+  const { db, run } = makeVault();
+  run("vault.setup", { passphrase: PASS });
+
+  const body = "第一行中文\n第二行：路由 A→B\n\n最后一段（末尾带换行）\n";
+  const created = run("vault.secretCreate", {
+    name: "备用码",
+    kinds: ["text"],
+    secret: body,
+    meta: { multiline: true, note: "整段文本" },
+  });
+  assert.deepEqual(created.kinds, ["text"]);
+  const cipher = db.prepare("SELECT ciphertext FROM vault_secret WHERE id = ?").get(created.id).ciphertext;
+
+  // 读回逐字一致（含空行与末尾换行）
+  assert.equal(run("vault.secretReveal", { id: created.id }).secret, body);
+  // 列表按 kind=text 能筛到
+  assert.equal(run("vault.secretList", { kind: "text" }).items.length, 1);
+  // 改内容（仍多行）能完整覆盖
+  const next = "改过的一行\n改过的二行\n";
+  run("vault.secretUpdate", { id: created.id, secret: next, meta: { multiline: true } });
+  assert.equal(run("vault.secretReveal", { id: created.id }).secret, next);
+  // 只改 meta 不重加密：多行标记不参与 AAD
+  const afterMeta = db.prepare("SELECT ciphertext FROM vault_secret WHERE id = ?").get(created.id).ciphertext;
+  run("vault.secretUpdate", { id: created.id, meta: { multiline: false } });
+  assert.equal(db.prepare("SELECT ciphertext FROM vault_secret WHERE id = ?").get(created.id).ciphertext, afterMeta);
+  assert.equal(run("vault.secretReveal", { id: created.id }).secret, next, "换行由密文本身保留，不依赖 meta");
+  assert.notEqual(afterMeta, cipher, "内容变了就该重加密");
 });
 
 test("5.x → 6.0 迁移：单值类型拆表、旧 AAD 重封装、集合账号转成账号凭据", () => {

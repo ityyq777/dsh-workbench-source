@@ -1,6 +1,6 @@
 "use strict";
 /**
- * 凭据类型口径：后端七种（packages/addons/vault/lib/domain/secret-input.js 的 KINDS），
+ * 凭据类型口径：后端八种（packages/addons/vault/lib/domain/secret-input.js 的 KINDS），
  * 0.6.0 起一条凭据可同时有多种类型。旧缓存里可能只有单值 kind，展示与编辑时统一走 kindsOf 兜底；
  * 0.8.2 起 API Key 并入 Token，读到旧值 api_key 一律按 token 展示（与后端迁移同一口径）。
  */
@@ -13,6 +13,7 @@ var KIND_LABEL = {
   id_card: "身份证号",
   token: "Token | Key",
   app_password: "授权码",
+  text: "文本",
   other: "其它",
 };
 
@@ -24,10 +25,11 @@ var KIND_ICON = {
   id_card: "id-card",
   token: "ticket",
   app_password: "book-key",
+  text: "align-left",
   other: "tag",
 };
 
-var CREATABLE_KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "other"];
+var CREATABLE_KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "text", "other"];
 
 /** 旧值 → 现值：老库/旧缓存里的 api_key 归一到 token，与后端 migrateV10 同一口径。 */
 var KIND_ALIAS = { api_key: "token" };
@@ -80,7 +82,7 @@ function kindsText(list) {
 /**
  * 一值一标签渲染：每种类型一颗 pill，外层复用「所属凭据集」那套 .wbv-chips 容器
  * （flex + wrap，窄屏不会把标签截断）。凭据库列表与凭据集详情共用这一处，别再各写 map。
- * 颜色由 k-<类型> 类决定（styles.cjs 里用主题 token 混出七种色相），类型越多越容易区分。
+ * 颜色由 k-<类型> 类决定（styles.cjs 里用主题 token 混出八种色相），类型越多越容易区分。
  */
 function kindPills(hh, kinds) {
   return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function (entry) {

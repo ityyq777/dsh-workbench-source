@@ -46,6 +46,22 @@ test("明文框默认 password，点击后切 text 且 aria-pressed 同步", () 
   assert.match(shown, /aria-label="隐藏明文"/);
 });
 
+test("多行明文走 textarea，换行原样进 DOM；单行仍是 input", () => {
+  const multi = render(SecretField, { multiline: true, value: "第一行\n第二行\n\n末尾空行\n" });
+  assert.match(multi, /<textarea/, "多行必须渲染 textarea，input 会吞掉换行");
+  assert.doesNotMatch(multi, /<input[^>]*type="(password|text)"/);
+  assert.match(multi, /第一行\n第二行\n\n末尾空行\n/, "换行与空行要逐字保留");
+  assert.match(multi, /rows="6"/);
+  assert.match(multi, /class="wb-eye"/, "眼睛按钮在多行下仍然可用");
+  // 眼睛切换时要能找到 textarea（querySelector 必须带 textarea）
+  const src = fs.readFileSync(path.join(process.cwd(), "packages/addons/lib/secret-field.cjs"), "utf8");
+  assert.match(src, /querySelector\("input, textarea"\)/);
+
+  const single = render(SecretField, { value: "p@ss" });
+  assert.match(single, /<input/);
+  assert.doesNotMatch(single, /<textarea/);
+});
+
 test("切换明文只改 type，value 原样保留", () => {
   const hidden = render(SecretField, { value: "p@ss<&>ok" });
   const shown = render(SecretField, { show: true, value: "p@ss<&>ok" });
@@ -774,9 +790,9 @@ test("凭据类型一类一色：每种类型带自己的 k-<类型> 类，颜�
     assert.match(html, new RegExp('class="wbv-pill k-' + kind + '"'), "缺 " + kind + " 的专属色类");
   }
   const classes = new Set((html.match(/class="wbv-pill k-([a-z_]+)"/g) || []));
-  assert.equal(classes.size, K.CREATABLE_KINDS.length, "七种类型的类名必须互不相同");
+  assert.equal(classes.size, K.CREATABLE_KINDS.length, "八种类型的类名必须互不相同");
 
-  // 样式侧：七种类型各一个色相变量，且只用主题 token（不许出现写死色值）。
+  // 样式侧：八种类型各一个色相变量，且只用主题 token（不许出现写死色值）。
   const styles = fs.readFileSync(new URL("../client/ui/styles.cjs", import.meta.url), "utf8");
   for (const kind of K.CREATABLE_KINDS) {
     assert.match(styles, new RegExp("\\.wb-root \\.wbv-pill\\.k-" + kind + "\\{--wb-kind:"), "缺少 k-" + kind + " 的色相定义");

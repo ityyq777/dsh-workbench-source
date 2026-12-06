@@ -1279,6 +1279,8 @@ var require_client_base_styles = __commonJS({
     var SECRET_FIELD = [
       ".wb-secret-field{position:relative;display:flex;align-items:center;min-width:0}",
       ".wb-secret-field input{flex:1 1 auto;min-width:0;padding-right:34px}",
+      // 多行（textarea）：眼睛仍然贴右侧居中，右侧留出 34px 让每一行都不压到按钮；高度可纵向拖。
+      ".wb-secret-field textarea{flex:1 1 auto;min-width:0;padding-right:34px;resize:vertical;min-height:76px;line-height:1.5;white-space:pre-wrap}",
       ".wb-eye{position:absolute;right:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;padding:4px;color:var(--wb-muted);cursor:pointer}",
       ".wb-eye:hover:not(:disabled){color:var(--wb-accent);background:color-mix(in srgb, var(--wb-accent) 12%, transparent)}",
       ".wb-eye:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
@@ -5329,6 +5331,7 @@ var require_secret_picker = __commonJS({
       id_card: "\u8EAB\u4EFD\u8BC1\u53F7",
       token: "Token | Key",
       app_password: "\u6388\u6743\u7801",
+      text: "\u6587\u672C",
       other: "\u5176\u5B83"
     };
     var KIND_LABEL_EN = {
@@ -5337,6 +5340,7 @@ var require_secret_picker = __commonJS({
       id_card: "ID card",
       token: "Token | Key",
       app_password: "App password",
+      text: "Text",
       other: "Other"
     };
     function t(lang, zh, en) {
@@ -6319,7 +6323,7 @@ var require_secret_field = __commonJS({
         e.stopPropagation();
         var box = e.currentTarget && e.currentTarget.parentNode;
         if (props.onToggle) props.onToggle();
-        var input = box && box.querySelector ? box.querySelector("input") : null;
+        var input = box && box.querySelector ? box.querySelector("input, textarea") : null;
         if (!input || !input.focus) return;
         input.focus();
         var end = String(input.value == null ? "" : input.value).length;
@@ -6330,27 +6334,28 @@ var require_secret_field = __commonJS({
           }
         }
       }
+      var shared = {
+        className: props.inputClassName || void 0,
+        id: props.id || void 0,
+        name: props.name || void 0,
+        autoComplete: props.autoComplete || "new-password",
+        autoFocus: props.autoFocus ? true : void 0,
+        spellCheck: false,
+        disabled: props.disabled ? true : void 0,
+        readOnly: props.readOnly ? true : void 0,
+        "aria-label": props.ariaLabel || void 0,
+        value: props.value == null ? "" : props.value,
+        placeholder: props.placeholder || void 0,
+        onChange: function(e) {
+          if (props.onChange) props.onChange(e.target.value);
+        },
+        onKeyDown: props.onKeyDown || void 0
+      };
+      var control = props.multiline ? h("textarea", Object.assign({ rows: props.rows || 6 }, shared)) : h("input", Object.assign({ type: show ? "text" : "password" }, shared));
       return h(
         "div",
         { className: "wb-secret-field" + (props.className ? " " + props.className : "") },
-        h("input", {
-          type: show ? "text" : "password",
-          className: props.inputClassName || void 0,
-          id: props.id || void 0,
-          name: props.name || void 0,
-          autoComplete: props.autoComplete || "new-password",
-          autoFocus: props.autoFocus ? true : void 0,
-          spellCheck: false,
-          disabled: props.disabled ? true : void 0,
-          readOnly: props.readOnly ? true : void 0,
-          "aria-label": props.ariaLabel || void 0,
-          value: props.value == null ? "" : props.value,
-          placeholder: props.placeholder || void 0,
-          onChange: function(e) {
-            if (props.onChange) props.onChange(e.target.value);
-          },
-          onKeyDown: props.onKeyDown || void 0
-        }),
+        control,
         h("button", {
           type: "button",
           className: "wb-eye",
@@ -6530,7 +6535,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.12.11",
+    version: "0.12.12",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [
