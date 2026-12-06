@@ -33,7 +33,7 @@ module.exports = function createBackupTab(react, jsx) {
   }
 
   /** 把插件公开的表声明归一成备份条目：只认持久且有独立导出键的表。 */
-  function tableEntriesOf(addon) {
+  function tableEntriesOf(addon, lang) {
     var defs = addon.tableDefs || [];
     var declared = defs.length ? defs : (addon.tables || []).map(function (name) { return { name: name }; });
     return declared.map(function (def) {
@@ -42,7 +42,7 @@ module.exports = function createBackupTab(react, jsx) {
       return {
         ref: addon.id + "." + def.name,
         domain: addon.id,
-        moduleTitle: addon.title || addon.id,
+        moduleTitle: pickTitle(addon.title, lang) || addon.id,
         moduleVersion: addon.version,
         name: def.name,
         label: def.label || def.name,
@@ -59,7 +59,7 @@ module.exports = function createBackupTab(react, jsx) {
     var addons = props.addons || [];
     var exportable = addons.filter(function (a) { return a && a.backup && a.backup.export; });
     var groups = exportable.map(function (a) {
-      var entries = tableEntriesOf(a);
+      var entries = tableEntriesOf(a, props.lang);
       return { addon: a, entries: entries, backupable: entries.filter(function (x) { return x.backupable; }) };
     });
     var allTables = [];
@@ -306,7 +306,7 @@ module.exports = function createBackupTab(react, jsx) {
                         onChange: function () { selectModule(g, sel !== true); },
                       }),
                       jsx.jsxs("span", { className: "wb-backup-main", children: [
-                        jsx.jsxs("span", { className: "wb-backup-name", children: [a.title || a.id, jsx.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
+                        jsx.jsxs("span", { className: "wb-backup-name", children: [pickTitle(a.title, props.lang) || a.id, jsx.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
                         jsx.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
                         jsx.jsx("span", { className: "wb-backup-meta", children: t("backup_table_count").replace("{n}", String(g.entries.length)).replace("{m}", String(picked)) }),
                       ] }),

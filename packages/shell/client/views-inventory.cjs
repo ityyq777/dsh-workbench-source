@@ -1,4 +1,8 @@
 "use strict";
+
+// 插件与视图标题可能是本地化对象（`{zh,en}`），聚合时统一归一成字符串，
+// 页面里任何位置直接渲染都不会触发 React「object with keys {zh,en}」。
+var pickTitle = require("./title-text.cjs").pickTitle;
 /**
  * 视图注册总览的聚合层（纯函数，可直接在 node 里测）。
  *
@@ -139,6 +143,8 @@ function inspectVariants(view, devices) {
  */
 function buildInventory(input) {
   var source = input || {};
+  // 标题归一要按当前语言取，缺省中文。
+  var lang = source.lang === "en" ? "en" : "zh";
   var domains = Array.isArray(source.domains) ? source.domains : [];
   var addons = Array.isArray(source.addons) ? source.addons : [];
   var slots = Array.isArray(source.slots) ? source.slots : [];
@@ -196,7 +202,7 @@ function buildInventory(input) {
       var resolvedCurrent = clientView && current ? engine.resolveVariant(clientView, current) : null;
       return {
         id: id,
-        title: (serverView && serverView.title) || (clientView && clientView.title) || id,
+        title: pickTitle((serverView && serverView.title) || (clientView && clientView.title), lang) || id,
         // 原始声明原样带出来：模拟器与矩阵要用真正的 component 跑解析器，不能只拿文本重造
         raw: clientView || null,
         hasComponent: !!(clientView && typeof clientView.component === "function"),
@@ -252,7 +258,7 @@ function buildInventory(input) {
     return {
       key: key,
       domainId: domain.id || "",
-      title: (domain && domain.title) || (addon && addon.title) || key,
+      title: pickTitle((domain && domain.title) || (addon && addon.title), lang) || key,
       version: (domain && domain.version) || (addon && addon.version) || "",
       enabled: domain.enabled !== false,
       error: domain.error || "",
@@ -281,7 +287,7 @@ function buildInventory(input) {
       var id = slot && slot.id ? String(slot.id) : "";
       return {
         id: id,
-        title: (slot && slot.title) || id,
+        title: pickTitle(slot && slot.title, lang) || id,
         hosts: hostsBySlot[id] || [],
         contributions: (contribsBySlot[id] || []).map(function (item) {
           return { slot: item.slot, id: item.id, addonId: item.addonId, ok: item.ok !== false, error: item.error || "" };

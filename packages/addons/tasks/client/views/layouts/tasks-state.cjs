@@ -3,6 +3,21 @@
 // 为什么要单独抽出来：窄屏换的是「壳」，不是数据。若把数据层写在壳里，窗口跨过阈值时
 // 旧壳卸载会重发 tasks.list；抽到壳之上后，换壳只是换渲染，请求与已选状态都不动。
 // 本文件只做状态、请求与派生（含树/筛选面板这些两边都要用的元素），不含布局判断。
+
+// 按展开层级算出默认展开的节点集合：改造前它定义在视图工厂里，拆状态层时漏带过来，
+// 导致 refreshTree 抛 `expandedByDepth is not defined`（目录树一直报「操作失败」）。
+function expandedByDepth(nodes, depth) {
+  var out = new Set();
+  (function walk(list, d) {
+    (list || []).forEach(function (n) {
+      if (d >= depth || !n.children || !n.children.length) return;
+      out.add(String(n.id));
+      walk(n.children, d + 1);
+    });
+  })(nodes, 0);
+  return out;
+}
+
 module.exports = function useTasksState(ctx) {
   var React = ctx.React;
   var api = ctx.api;

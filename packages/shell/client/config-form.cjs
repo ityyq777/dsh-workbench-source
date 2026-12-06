@@ -1,4 +1,6 @@
 "use strict";
+// 分组/条目标题可能声明成本地化对象，渲染前统一归一。
+var pickTitle = require("./title-text.cjs").pickTitle;
 /**
  * 声明驱动的配置表单：只看配置声明就能画出表单。
  *
@@ -214,7 +216,7 @@ function moduleControl(props, items, legendKey, allKey) {
             props.onCommit(event.target.checked ? selected.concat(entry.id) : selected.filter(function (id) { return id !== entry.id; }));
           },
         }),
-        entry.title || entry.id);
+        pickTitle(entry.title, props.lang) || entry.id);
     }));
 }
 
@@ -291,7 +293,7 @@ function ConfigForm(props) {
   var titles = {};
   declared.forEach(function (group, index) {
     rank[group.key] = index;
-    titles[group.key] = group.title || group.label || group.key;
+    titles[group.key] = pickTitle(group.title, props.lang) || pickTitle(group.label, props.lang) || group.key;
   });
   var entries = groupOf(visibleItems(props));
   entries.sort(function (a, b) {

@@ -5645,6 +5645,20 @@ var require_system_pages = __commonJS({
   }
 });
 
+// packages/shell/client/title-text.cjs
+var require_title_text = __commonJS({
+  "packages/shell/client/title-text.cjs"(exports2, module2) {
+    "use strict";
+    function pickTitle2(title, lang) {
+      if (!title) return "";
+      if (typeof title === "string") return title;
+      if (typeof title !== "object") return "";
+      return title[lang] || title.zh || title.en || "";
+    }
+    module2.exports = { pickTitle: pickTitle2 };
+  }
+});
+
 // packages/addons/lib/data-copy.cjs
 var require_data_copy = __commonJS({
   "packages/addons/lib/data-copy.cjs"(exports2, module2) {
@@ -7326,6 +7340,7 @@ var require_config_condition = __commonJS({
 var require_config_form = __commonJS({
   "packages/shell/client/config-form.cjs"(exports2, module2) {
     "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
     var React = require("react");
     var h2 = React.createElement;
     var Condition = require_config_condition();
@@ -7562,7 +7577,7 @@ var require_config_form = __commonJS({
                 }));
               }
             }),
-            entry.title || entry.id
+            pickTitle2(entry.title, props.lang) || entry.id
           );
         })
       );
@@ -7644,7 +7659,7 @@ var require_config_form = __commonJS({
       var titles = {};
       declared.forEach(function(group, index) {
         rank[group.key] = index;
-        titles[group.key] = group.title || group.label || group.key;
+        titles[group.key] = pickTitle2(group.title, props.lang) || pickTitle2(group.label, props.lang) || group.key;
       });
       var entries = groupOf(visibleItems(props));
       entries.sort(function(a, b) {
@@ -7858,6 +7873,7 @@ var require_client_common = __commonJS({
 var require_host_config_domains = __commonJS({
   "packages/shell/client/host-config-domains.cjs"(exports2, module2) {
     "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
     var React = require("react");
     var h2 = React.createElement;
     var createCommon = require_client_common();
@@ -7930,7 +7946,7 @@ var require_host_config_domains = __commonJS({
           return h2(Disc, {
             key: group.key,
             className: "wbh-config-group",
-            title: group.title,
+            title: pickTitle2(group.title, props.lang) || group.key,
             meta: t.groupMeta.replace("{n}", String(group.items.length)),
             defaultOpen: true
           }, groupRows);
@@ -8199,6 +8215,7 @@ var require_host_config_domains = __commonJS({
 var require_host_pages = __commonJS({
   "packages/shell/client/host-pages.cjs"(exports2, module2) {
     "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
     var React = require("react");
     var createDataView = require_data_view();
     var CloudSettings = require_cloud_settings();
@@ -8217,7 +8234,7 @@ var require_host_pages = __commonJS({
         });
         defs.forEach(function(def) {
           if (def.persistence !== "persistent" || def.backupKey === null) return;
-          out.push({ id: a.id + "." + def.name, title: (a.title || a.id) + " \xB7 " + (def.label || def.name) });
+          out.push({ id: a.id + "." + def.name, title: (pickTitle2(a.title, deps.lang) || a.id) + " \xB7 " + (def.label || def.name) });
         });
       });
       return out;
@@ -8343,7 +8360,7 @@ var require_host_pages = __commonJS({
       function groupBlock(group, groupRows) {
         return jsx2.jsx(Disc, {
           className: "wbh-config-group",
-          title: group.title,
+          title: pickTitle2(group.title, deps.lang) || group.key,
           meta: t("config_group_meta").replace("{n}", String(group.items.length)),
           defaultOpen: true,
           children: groupRows
@@ -8522,20 +8539,6 @@ var require_host_pages = __commonJS({
   }
 });
 
-// packages/shell/client/title-text.cjs
-var require_title_text = __commonJS({
-  "packages/shell/client/title-text.cjs"(exports2, module2) {
-    "use strict";
-    function pickTitle2(title, lang) {
-      if (!title) return "";
-      if (typeof title === "string") return title;
-      if (typeof title !== "object") return "";
-      return title[lang] || title.zh || title.en || "";
-    }
-    module2.exports = { pickTitle: pickTitle2 };
-  }
-});
-
 // packages/shell/client/backup-tab.cjs
 var require_backup_tab = __commonJS({
   "packages/shell/client/backup-tab.cjs"(exports2, module2) {
@@ -8568,7 +8571,7 @@ var require_backup_tab = __commonJS({
           children: jsx2.jsx("path", { d: paths[name] || paths.gear })
         });
       }
-      function tableEntriesOf(addon) {
+      function tableEntriesOf(addon, lang) {
         var defs = addon.tableDefs || [];
         var declared = defs.length ? defs : (addon.tables || []).map(function(name) {
           return { name };
@@ -8579,7 +8582,7 @@ var require_backup_tab = __commonJS({
           return {
             ref: addon.id + "." + def.name,
             domain: addon.id,
-            moduleTitle: addon.title || addon.id,
+            moduleTitle: pickTitle2(addon.title, lang) || addon.id,
             moduleVersion: addon.version,
             name: def.name,
             label: def.label || def.name,
@@ -8597,7 +8600,7 @@ var require_backup_tab = __commonJS({
           return a && a.backup && a.backup.export;
         });
         var groups = exportable.map(function(a) {
-          var entries = tableEntriesOf(a);
+          var entries = tableEntriesOf(a, props.lang);
           return { addon: a, entries, backupable: entries.filter(function(x) {
             return x.backupable;
           }) };
@@ -8917,7 +8920,7 @@ var require_backup_tab = __commonJS({
                         }
                       }),
                       jsx2.jsxs("span", { className: "wb-backup-main", children: [
-                        jsx2.jsxs("span", { className: "wb-backup-name", children: [a.title || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
+                        jsx2.jsxs("span", { className: "wb-backup-name", children: [pickTitle2(a.title, props.lang) || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
                         jsx2.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
                         jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_table_count").replace("{n}", String(g.entries.length)).replace("{m}", String(picked)) })
                       ] })
@@ -17535,6 +17538,7 @@ var require_addons_page = __commonJS({
 var require_views_inventory = __commonJS({
   "packages/shell/client/views-inventory.cjs"(exports2, module2) {
     "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
     var engine = require_display_variants();
     var DEVICE_PRESETS = [
       { id: "phone-portrait", label: "\u624B\u673A\u7AD6\u5C4F", width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" },
@@ -17618,6 +17622,7 @@ var require_views_inventory = __commonJS({
     }
     function buildInventory(input) {
       var source = input || {};
+      var lang = source.lang === "en" ? "en" : "zh";
       var domains = Array.isArray(source.domains) ? source.domains : [];
       var addons = Array.isArray(source.addons) ? source.addons : [];
       var slots = Array.isArray(source.slots) ? source.slots : [];
@@ -17674,7 +17679,7 @@ var require_views_inventory = __commonJS({
           var resolvedCurrent = clientView && current ? engine.resolveVariant(clientView, current) : null;
           return {
             id,
-            title: serverView && serverView.title || clientView && clientView.title || id,
+            title: pickTitle2(serverView && serverView.title || clientView && clientView.title, lang) || id,
             // 原始声明原样带出来：模拟器与矩阵要用真正的 component 跑解析器，不能只拿文本重造
             raw: clientView || null,
             hasComponent: !!(clientView && typeof clientView.component === "function"),
@@ -17729,7 +17734,7 @@ var require_views_inventory = __commonJS({
         return {
           key,
           domainId: domain.id || "",
-          title: domain && domain.title || addon && addon.title || key,
+          title: pickTitle2(domain && domain.title || addon && addon.title, lang) || key,
           version: domain && domain.version || addon && addon.version || "",
           enabled: domain.enabled !== false,
           error: domain.error || "",
@@ -17763,7 +17768,7 @@ var require_views_inventory = __commonJS({
           var id = slot && slot.id ? String(slot.id) : "";
           return {
             id,
-            title: slot && slot.title || id,
+            title: pickTitle2(slot && slot.title, lang) || id,
             hosts: hostsBySlot[id] || [],
             contributions: (contribsBySlot[id] || []).map(function(item) {
               return { slot: item.slot, id: item.id, addonId: item.addonId, ok: item.ok !== false, error: item.error || "" };
@@ -17926,7 +17931,7 @@ var require_inventory_page = __commonJS({
         return snapshot ? snapshot() : {};
       }, [snapshot]);
       var model = React.useMemo(function() {
-        return inventory.buildInventory(raw);
+        return inventory.buildInventory(Object.assign({ lang }, raw));
       }, [raw]);
       var plugins = model.plugins;
       var state = React.useState({ plugin: plugins.length ? plugins[0].key : "", view: "", device: "", tab: "variants", issuesOnly: false });
@@ -18045,7 +18050,7 @@ var require_inventory_page = __commonJS({
             shownIssues.length ? h2("div", { key: "list", style: { display: "flex", flexDirection: "column", gap: 2 } }, shownIssues.map(function(item, index) {
               return h2("div", { key: item.code + index, className: "wbvi-issue", title: item.detail || "" }, [
                 h2("span", { className: "wbvi-tag " + (severityOf(item) === "error" ? "err" : severityOf(item) === "warn" ? "warn" : ""), key: "c" }, item.code),
-                h2("span", { className: "wbvi-grow", key: "d", style: { whiteSpace: "normal" } }, (item.title || item.plugin) + "\uFF1A" + (item.detail || ""))
+                h2("span", { className: "wbvi-grow", key: "d", style: { whiteSpace: "normal" } }, (pickTitle2(item.title, lang) || item.plugin) + "\uFF1A" + (item.detail || ""))
               ]);
             })) : h2("div", { key: "empty", className: "wbvi-empty" }, t("views_no_issues"))
           ];
@@ -18995,7 +19000,7 @@ function WorkbenchPage(props) {
   }
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";
-    var addonTitle = currentAddon.title || pickTitle(activeView && activeView.title, lang) || currentAddon.id;
+    var addonTitle = pickTitle(currentAddon.title, lang) || pickTitle(activeView && activeView.title, lang) || currentAddon.id;
     return jsx.jsxs("div", { className: "wb-root wb-immersive", children: [
       jsx.jsxs("div", { className: "wb-immersive-bar", children: [
         jsx.jsxs("div", { className: "wb-immersive-left", children: [

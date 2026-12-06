@@ -1,4 +1,6 @@
 "use strict";
+// 配置分组标题可能是本地化对象（{zh,en}），交给 Disclosure 前统一归一。
+var pickTitle = require("./title-text.cjs").pickTitle;
 /**
  * 宿主配置页的主从面板：左侧目录（宿主 + 各业务域），右侧单域配置。
  *
@@ -99,7 +101,7 @@ function domainPane(props) {
       return h(Disc, {
         key: group.key,
         className: "wbh-config-group",
-        title: group.title,
+        title: pickTitle(group.title, props.lang) || group.key,
         meta: t.groupMeta.replace("{n}", String(group.items.length)),
         defaultOpen: true,
       }, groupRows);

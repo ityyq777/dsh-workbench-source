@@ -12302,6 +12302,17 @@ var require_query = __commonJS({
 // packages/addons/tasks/client/views/layouts/tasks-state.cjs
 var require_tasks_state = __commonJS({
   "packages/addons/tasks/client/views/layouts/tasks-state.cjs"(exports2, module2) {
+    function expandedByDepth(nodes, depth) {
+      var out = /* @__PURE__ */ new Set();
+      (function walk(list, d) {
+        (list || []).forEach(function(n) {
+          if (d >= depth || !n.children || !n.children.length) return;
+          out.add(String(n.id));
+          walk(n.children, d + 1);
+        });
+      })(nodes, 0);
+      return out;
+    }
     module2.exports = function useTasksState(ctx) {
       var React = ctx.React;
       var api = ctx.api;
@@ -14903,7 +14914,7 @@ var require_timeline_view = __commonJS({
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.14.1",
+    version: "5.14.2",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

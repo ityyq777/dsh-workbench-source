@@ -749,7 +749,7 @@ function WorkbenchPage(props) {
   }
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";
-    var addonTitle = currentAddon.title || pickTitle(activeView && activeView.title, lang) || currentAddon.id;
+    var addonTitle = pickTitle(currentAddon.title, lang) || pickTitle(activeView && activeView.title, lang) || currentAddon.id;
     return jsx.jsxs("div", { className: "wb-root wb-immersive", children: [
       jsx.jsxs("div", { className: "wb-immersive-bar", children: [
         jsx.jsxs("div", { className: "wb-immersive-left", children: [

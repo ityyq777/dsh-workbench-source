@@ -50,9 +50,13 @@ for (const file of walk(join(ROOT, "packages/shell/client"), [])) {
     if (line.trim().startsWith("//")) return;
     if (line.includes("pickTitle")) return;
     // 直接把某个 xxx.title 交给 JSX children，或把它拼进用户可见文案
+    // 四种踩过的写法：直接当子节点、放进 children 数组、被 `|| 默认值` 兜底、拼进字符串。
+    const titleExpr = /[A-Za-z_$][\w.$]*\.title\b/;
     const risky =
       /children:\s*[A-Za-z_$][\w.$]*\.title\s*[,}]/.test(line) ||
-      /["'`]\s*[^"'`]*["'`]\s*\+\s*[A-Za-z_$][\w.$]*\.title\b/.test(line) ||
+      /children:\s*\[[^\]]*[A-Za-z_$][\w.$]*\.title\b/.test(line) ||
+      (titleExpr.test(line) && /\|\(/.test(line.replace(/\|\|/g, "|("))) ||
+      /"\s*[^"'`]*["'`]\s*\+\s*[A-Za-z_$][\w.$]*\.title\b/.test(line) ||
       /\b[A-Za-z_$][\w.$]*\.title\s*\+\s*["'`]/.test(line);
     if (risky) offenders.push(`${rel}:${index + 1} ${line.trim()}`);
   });

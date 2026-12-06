@@ -84,7 +84,7 @@ module.exports = function InventoryPage(deps) {
   var lang = deps.lang || "zh";
   var snapshot = deps.snapshot;
   var raw = React.useMemo(function () { return snapshot ? snapshot() : {}; }, [snapshot]);
-  var model = React.useMemo(function () { return inventory.buildInventory(raw); }, [raw]);
+  var model = React.useMemo(function () { return inventory.buildInventory(Object.assign({ lang: lang }, raw)); }, [raw]);
   var plugins = model.plugins;
   var state = React.useState({ plugin: plugins.length ? plugins[0].key : "", view: "", device: "", tab: "variants", issuesOnly: false });
   var view = state[0];
@@ -193,7 +193,7 @@ module.exports = function InventoryPage(deps) {
           ? h("div", { key: "list", style: { display: "flex", flexDirection: "column", gap: 2 } }, shownIssues.map(function (item, index) {
             return h("div", { key: item.code + index, className: "wbvi-issue", title: item.detail || "" }, [
               h("span", { className: "wbvi-tag " + (severityOf(item) === "error" ? "err" : severityOf(item) === "warn" ? "warn" : ""), key: "c" }, item.code),
-              h("span", { className: "wbvi-grow", key: "d", style: { whiteSpace: "normal" } }, (item.title || item.plugin) + "：" + (item.detail || "")),
+              h("span", { className: "wbvi-grow", key: "d", style: { whiteSpace: "normal" } }, (pickTitle(item.title, lang) || item.plugin) + "：" + (item.detail || "")),
             ]);
           }))
           : h("div", { key: "empty", className: "wbvi-empty" }, t("views_no_issues")),

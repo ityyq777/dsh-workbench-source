@@ -1,4 +1,6 @@
 "use strict";
+// 域标题可能是本地化对象，拼接与渲染前统一归一。
+var pickTitle = require("./title-text.cjs").pickTitle;
 /**
  * 宿主的「数据」与「配置」两个一级视图。
  *
@@ -29,7 +31,7 @@ function backupTablesOf(deps) {
     var defs = a.tableDefs || (a.tables || []).map(function (name) { return { name: name }; });
     defs.forEach(function (def) {
       if (def.persistence !== "persistent" || def.backupKey === null) return;
-      out.push({ id: a.id + "." + def.name, title: (a.title || a.id) + " · " + (def.label || def.name) });
+      out.push({ id: a.id + "." + def.name, title: (pickTitle(a.title, deps.lang) || a.id) + " · " + (def.label || def.name) });
     });
   });
   return out;
@@ -178,7 +180,7 @@ function hostConfigPane(deps, view) {
   function groupBlock(group, groupRows) {
     return jsx.jsx(Disc, {
       className: "wbh-config-group",
-      title: group.title,
+      title: pickTitle(group.title, deps.lang) || group.key,
       meta: t("config_group_meta").replace("{n}", String(group.items.length)),
       defaultOpen: true,
       children: groupRows,

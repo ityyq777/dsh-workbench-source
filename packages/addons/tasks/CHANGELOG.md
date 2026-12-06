@@ -1,7 +1,12 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.14.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.14.2（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.14.2 — 2026-12-06
+
+- 修任务页目录树报「操作失败: expandedByDepth is not defined」：拆状态层时漏带了这个按层级
+  算默认展开集合的辅助函数，`refreshTree` 首次刷新即抛错。已补回并注明原因。
 
 ## 5.14.1 — 2026-12-06
 
