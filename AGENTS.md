@@ -71,7 +71,8 @@
 - **结构迁移不依赖同步版本号**：`schema_version` 会被云同步写高，拿它门控「补列/建表」必然
   在某台设备上永不执行（保险箱缺 `vault_set_secret.note` 事故）。结构补齐靠 `PRAGMA` 形状探测、
   事务内幂等执行；入站更高版本用 `normalizeIncoming` 收口、只记录不采纳；`migrateV*` 只搬数据。
-  新增结构迁移必须带老库 fixture 测试（模板 `pnpm test:migrate-vault`）。见
+  新增结构迁移必须带老库 fixture 测试（模板 `pnpm test:migrate-vault`）；改表/列声明要同步
+  `scripts/fixtures/<插件>/schema.json` 并跑 `pnpm audit:migrations`（少一列会直接报插件与列名）。见
   [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
 - **单文件与目录**：手写源单文件目标 ≤600 行（>600 告警、>900 失败），每目录 ≤12 个文件、
   深度 ≤3，数据库基础层不得反向依赖业务层。新增源码文件要登记 `scripts/structure-map.json`，

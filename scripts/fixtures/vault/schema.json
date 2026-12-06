@@ -1,0 +1,709 @@
+{
+  "plugin": "vault",
+  "tables": [
+    {
+      "name": "vault_binding",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "subject_type",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "subject_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_vault_binding_group ON vault_binding(group_id)",
+        "CREATE INDEX idx_vault_binding_subject ON vault_binding(subject_type, subject_id)",
+        "CREATE UNIQUE INDEX uk_vault_binding ON vault_binding(subject_type, subject_id, group_id) WHERE deleted_at IS NULL"
+      ]
+    },
+    {
+      "name": "vault_device",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "idle_timeout_sec",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "900",
+          "primaryKey": false
+        },
+        {
+          "name": "last_unlock_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "passphrase_rev_seen",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "vault_group",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "color",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX uk_vault_group_name ON vault_group(name) WHERE deleted_at IS NULL"
+      ]
+    },
+    {
+      "name": "vault_group_set",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "set_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_vault_group_set_group ON vault_group_set(group_id)",
+        "CREATE INDEX idx_vault_group_set_set ON vault_group_set(set_id)",
+        "CREATE UNIQUE INDEX uk_vault_group_set ON vault_group_set(group_id, set_id) WHERE deleted_at IS NULL"
+      ]
+    },
+    {
+      "name": "vault_header",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "schema_version",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "3",
+          "primaryKey": false
+        },
+        {
+          "name": "salt",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "kdf",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "wrapped_dek",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "passphrase_fp",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "passphrase_rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "vault_header_legacy",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "salt",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "kdf",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "wrapped_dek",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "passphrase_fp",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "passphrase_rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "vault_secret",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "meta",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'{}'",
+          "primaryKey": false
+        },
+        {
+          "name": "ciphertext",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX uk_vault_secret_name ON vault_secret(name) WHERE deleted_at IS NULL"
+      ]
+    },
+    {
+      "name": "vault_secret_kind",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "secret_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_vault_secret_kind_secret ON vault_secret_kind(secret_id)",
+        "CREATE UNIQUE INDEX uk_vault_secret_kind ON vault_secret_kind(secret_id, kind) WHERE deleted_at IS NULL"
+      ]
+    },
+    {
+      "name": "vault_secret_usage",
+      "columns": [
+        {
+          "name": "secret_id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "last_used_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "vault_set",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX uk_vault_set_name ON vault_set(name) WHERE deleted_at IS NULL"
+      ]
+    },
+    {
+      "name": "vault_set_secret",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "set_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "secret_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "note",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_vault_set_secret_secret ON vault_set_secret(secret_id)",
+        "CREATE INDEX idx_vault_set_secret_set ON vault_set_secret(set_id)",
+        "CREATE UNIQUE INDEX uk_vault_set_secret ON vault_set_secret(set_id, secret_id) WHERE deleted_at IS NULL"
+      ]
+    },
+    {
+      "name": "vault_subject_type",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "type",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX uk_vault_subject_type ON vault_subject_type(type)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "plugin": "calendar",
+  "tables": [
+    {
+      "name": "calendar",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "color",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "tz",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'Asia/Shanghai'",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "calendar_attendee",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "event_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "role",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'required'",
+          "primaryKey": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'needs-action'",
+          "primaryKey": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "calendar_event",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "calendar_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "location",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "start_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "end_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "all_day",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "tz",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'Asia/Shanghai'",
+          "primaryKey": false
+        },
+        {
+          "name": "rrule",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'confirmed'",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_event_calendar ON calendar_event(calendar_id)",
+        "CREATE INDEX idx_event_start ON calendar_event(start_at)"
+      ]
+    },
+    {
+      "name": "calendar_reminder",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "event_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "minutes_before",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "15",
+          "primaryKey": false
+        },
+        {
+          "name": "channel",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'message'",
+          "primaryKey": false
+        },
+        {
+          "name": "enabled",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": []
+    }
+  ]
+}

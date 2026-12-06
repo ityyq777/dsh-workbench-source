@@ -1,0 +1,366 @@
+{
+  "plugin": "connector",
+  "tables": [
+    {
+      "name": "connector_item",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "source_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "external_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "url",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "author",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "published_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "fetched_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "hash",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "raw",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_connector_item_time ON connector_item(source_id, published_at DESC, fetched_at DESC)",
+        "CREATE UNIQUE INDEX uk_connector_item_ext ON connector_item(source_id, external_id)"
+      ]
+    },
+    {
+      "name": "connector_run",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "source_id",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "trigger",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'manual'",
+          "primaryKey": false
+        },
+        {
+          "name": "started_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "finished_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'running'",
+          "primaryKey": false
+        },
+        {
+          "name": "fetched",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "inserted",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "updated",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "skipped",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "error",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_connector_run_source ON connector_run(source_id, started_at DESC)"
+      ]
+    },
+    {
+      "name": "connector_source",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "driver",
+          "type": "TEXT",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "config",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'{}'",
+          "primaryKey": false
+        },
+        {
+          "name": "enabled",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        },
+        {
+          "name": "schedule_sec",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "900",
+          "primaryKey": false
+        },
+        {
+          "name": "sink",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'none'",
+          "primaryKey": false
+        },
+        {
+          "name": "sink_config",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'{}'",
+          "primaryKey": false
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "rev",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "1",
+          "primaryKey": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_connector_source_due ON connector_source(deleted_at, enabled)",
+        "CREATE UNIQUE INDEX uk_connector_source_name ON connector_source(name) WHERE deleted_at IS NULL"
+      ]
+    },
+    {
+      "name": "connector_source_state",
+      "columns": [
+        {
+          "name": "source_id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": true
+        },
+        {
+          "name": "secret_id",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "cursor",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "''",
+          "primaryKey": false
+        },
+        {
+          "name": "next_run_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "last_run_at",
+          "type": "INTEGER",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "last_status",
+          "type": "TEXT",
+          "notNull": true,
+          "default": "'idle'",
+          "primaryKey": false
+        },
+        {
+          "name": "last_error",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "fail_count",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "delivery_enabled",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": "0",
+          "primaryKey": false
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "notNull": true,
+          "default": null,
+          "primaryKey": false
+        }
+      ],
+      "indexes": []
+    }
+  ]
+}
