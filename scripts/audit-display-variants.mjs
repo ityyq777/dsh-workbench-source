@@ -9,7 +9,7 @@
  * 用法：node scripts/audit-display-variants.mjs [--json] [--root <仓库根>]
  * 退出码：1 表示存在必须处理的问题。
  */
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -165,15 +165,58 @@ for (const name of addonNames()) {
     }
   }
 
-  // 报表：布局型窄屏媒体查询还剩几处（迁移目标，不是本次立刻拦下）
+  // 阈值不得散落（续）：按视口宽度改布局的媒体查询一律拦下——窄档收口只能写
+  // `[data-wb-ltN]`（宿主下发的宽度阶梯）或 `@container`。
   let layoutMedia = 0;
   for (const file of sources) {
     const text = readFileSync(file, "utf8");
+    const rel = path.relative(ROOT, file);
     for (const block of text.matchAll(/@media[^{]*max-width:\s*(\d+)px[^{]*\{([\s\S]*?)\n\}/g)) {
-      if (/grid-template-columns|flex-direction\s*:\s*column|display:\s*none/.test(block[2])) layoutMedia += 1;
+      if (/grid-template-columns|flex-direction\s*:\s*column|display:\s*none/.test(block[2])) {
+        layoutMedia += 1;
+        problems.push(`${rel}：@media(max-width:${block[1]}px) 里改布局；改用 [data-wb-lt${block[1]}] 或 @container`);
+      }
     }
   }
-  if (layoutMedia > 0) notes.push(`${name}：仍有 ${layoutMedia} 处按宽度改布局的媒体查询（声明变体后应逐步换成壳切换）`);
+}
+
+// 设备矩阵回归：把「每台设备上每个声明视图会挑到哪个变体」固定成基线，
+// 谁改了谓词或设备矩阵，这里的差异会立刻显形——不用等真机才发现形态串了。
+{
+  const matrixPath = path.join(ROOT, "scripts/fixtures/device-matrix.json");
+  const baselinePath = path.join(ROOT, "scripts/fixtures/display-baseline.json");
+  const devices = JSON.parse(readFileSync(matrixPath, "utf8")).devices;
+  const snapshot = {};
+  for (const name of addonNames()) {
+    const file = path.join(ADDONS, name, "client/client.src.cjs");
+    if (!existsSync(file)) continue;
+    for (const decl of readDeclarations(readFileSync(file, "utf8"))) {
+      const usable = decl.variants.filter((variant) => variant.ok);
+      if (!usable.length) continue;
+      const view = { display: usable.map((variant) => ({ id: variant.id, when: variant.when, component: function () { return null; } })) };
+      snapshot[name + "/" + decl.viewId] = devices.map((device) => ({
+        device: device.id,
+        variant: engine.resolveVariant(view, engine.describeFromBox(
+          { width: device.width, height: device.height },
+          { pointer: device.pointer, hover: device.hover, platform: device.platform },
+        )).id,
+      }));
+    }
+  }
+  if (process.argv.includes("--update-baseline")) {
+    writeFileSync(baselinePath, JSON.stringify(snapshot, null, 2) + "\n");
+    notes.push("已更新设备矩阵基线 scripts/fixtures/display-baseline.json");
+  } else if (!existsSync(baselinePath)) {
+    problems.push("缺少 scripts/fixtures/display-baseline.json；先跑 node scripts/audit-display-variants.mjs --update-baseline");
+  } else {
+    const baseline = JSON.parse(readFileSync(baselinePath, "utf8"));
+    const keys = new Set([...Object.keys(baseline), ...Object.keys(snapshot)]);
+    for (const key of keys) {
+      const want = JSON.stringify(baseline[key] || null);
+      const got = JSON.stringify(snapshot[key] || null);
+      if (want !== got) problems.push(`${key}：设备矩阵裁决与基线不一致（改了谓词或矩阵就 --update-baseline 并说明原因）`);
+    }
+  }
 }
 
 const payload = { problems, notes, declarations: addonNames().reduce((acc, name) => {

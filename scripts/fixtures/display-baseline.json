@@ -1,0 +1,44 @@
+{
+  "tasks/tasks": [
+    {
+      "device": "phone-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "short"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "org-compact"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "org-compact"
+    },
+    {
+      "device": "split-half",
+      "variant": "compact"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "short"
+    },
+    {
+      "device": "phone-small",
+      "variant": "compact"
+    }
+  ]
+}

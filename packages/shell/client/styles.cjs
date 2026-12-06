@@ -124,6 +124,7 @@ var CSS = [
   ".wb-immersive-main>.wb-inner{height:100%;min-height:0;overflow:auto}",
   // 插件视图页由视图自己管滚动，.wb-inner 这一层不再插一手（否则又变成两层都能滚）。
   ".wb-immersive-main>.wb-inner.wb-view{overflow:hidden}",
+  ".wb-view-outlet{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
   ".wb-view-host{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
   ".wb-view-host[hidden]{display:none}",
   ".wb-view-host>*{flex:1;min-height:0;max-width:100%}",

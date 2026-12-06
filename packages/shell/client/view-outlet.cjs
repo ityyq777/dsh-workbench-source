@@ -49,13 +49,15 @@ function Slot(props) {
 }
 
 module.exports = function ViewOutlet(props) {
-  // 先量事实：hostRef 指向宿主的可用区域（.wb-immersive-main），不是视口。
-  var display = displayFacts.useDisplay(props.hostRef);
+  // 先量事实：优先量「视图出口自己的盒子」，拿不到才退到宿主可用区域，最后才是视口。
+  // 只认宿主类名会让 web 内嵌（没有 .wb-immersive-main）退化成按窗口宽度判定。
+  var boxRef = React.useRef(null);
+  var display = displayFacts.useDisplay(boxRef, props.hostRef);
   var kept = React.useRef({});
   if (props.view.keepAlive) kept.current[props.view.id] = props;
   var entries = Object.keys(kept.current).map(function (id) { return kept.current[id]; });
   if (!props.view.keepAlive) entries.push(props);
-  return h(React.Fragment, null, entries.map(function (entry) {
+  return h("div", { ref: boxRef, className: "wb-view-outlet" }, entries.map(function (entry) {
     var resolved = variants.resolveVariant(entry.view, display);
     return h(Slot, {
       key: entry.view.id,

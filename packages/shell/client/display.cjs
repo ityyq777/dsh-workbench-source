@@ -107,15 +107,19 @@ function boxOf(element) {
  * 只写自己前缀的属性，不碰主题 token，避免和 DSH 主题变量打架。
  */
 function paint(element, display) {
-  if (!element || !display) return;
+  if (!display) return;
   var density = densityOf(display);
   try {
-    element.style.setProperty("--wb-vw", display.width + "px");
-    element.style.setProperty("--wb-vh", display.height + "px");
-    element.style.setProperty("--wb-ar", String(display.aspect));
-    element.style.setProperty("--wb-safe-top", display.safe.top + "px");
-    element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
-    writeFacts(element, display, density);
+    // element 可能还没挂上（宿主自己的页面、web 内嵌里没有 .wb-immersive-main），
+    // 这时仍然要把阶梯与密度写到 <html>，否则这些页面一条窄档规则都取不到。
+    if (element) {
+      element.style.setProperty("--wb-vw", display.width + "px");
+      element.style.setProperty("--wb-vh", display.height + "px");
+      element.style.setProperty("--wb-ar", String(display.aspect));
+      element.style.setProperty("--wb-safe-top", display.safe.top + "px");
+      element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
+      writeFacts(element, display, density);
+    }
     // 同一组事实也写到 <html>：弹层经由 Portal 挂到 body，顶栏也在测量区域之外，
     // 它们只有从根节点读到 data-wb-*，触控底线与密度映射才能一致生效。
     if (typeof document !== "undefined" && document.documentElement && document.documentElement !== element) {
@@ -155,9 +159,16 @@ function writeFacts(element, display, density) {
  * 订阅元素尺寸与环境变化，返回描述符。首次渲染就有值（同步量一次），
  * 避免先给 null 再换壳导致视图闪一次。
  */
-function useDisplay(elementRef) {
+function useDisplay(elementRef, fallbackRef) {
   var initial = React.useState(function () {
-    return variants.describeFromBox(boxOf(elementRef && elementRef.current), envFacts());
+    return variants.describeFromBox(
+      boxOf(
+        (elementRef && elementRef.current) ||
+          (fallbackRef && fallbackRef.current) ||
+          (typeof document !== "undefined" && document.querySelector ? document.querySelector(".wb-root") : null)
+      ),
+      envFacts()
+    );
   });
   var display = initial[0], setDisplay = initial[1];
   React.useEffect(function () {
@@ -169,7 +180,16 @@ function useDisplay(elementRef) {
     var pending = null;
     var tries = 0;
     var MAX_TRIES = 120; // 约 2s；再拿不到就只按窗口量，不再空转
-    function current() { return (elementRef && elementRef.current) || null; }
+    // 依次退让：视图出口自己的盒子 → 宿主可用区域 → 视口。第一顺位永远是
+    // 「这个视图真正拿到的宽度」，因为同一个宿主可以把视图放进分屏、侧栏或 web 内嵌面板。
+    function current() {
+      return (
+        (elementRef && elementRef.current) ||
+        (fallbackRef && fallbackRef.current) ||
+        (typeof document !== "undefined" && document.querySelector ? document.querySelector(".wb-root") : null) ||
+        null
+      );
+    }
     function remeasure() {
       var element = current();
       var next = variants.describeFromBox(boxOf(element), envFacts());

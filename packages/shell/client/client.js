@@ -3343,6 +3343,7 @@ var require_styles3 = __commonJS({
       ".wb-immersive-main>.wb-inner{height:100%;min-height:0;overflow:auto}",
       // 插件视图页由视图自己管滚动，.wb-inner 这一层不再插一手（否则又变成两层都能滚）。
       ".wb-immersive-main>.wb-inner.wb-view{overflow:hidden}",
+      ".wb-view-outlet{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
       ".wb-view-host{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
       ".wb-view-host[hidden]{display:none}",
       ".wb-view-host>*{flex:1;min-height:0;max-width:100%}",
@@ -16313,15 +16314,17 @@ var require_display = __commonJS({
       return { width: element.clientWidth || 0, height: element.clientHeight || 0 };
     }
     function paint(element, display) {
-      if (!element || !display) return;
+      if (!display) return;
       var density = densityOf(display);
       try {
-        element.style.setProperty("--wb-vw", display.width + "px");
-        element.style.setProperty("--wb-vh", display.height + "px");
-        element.style.setProperty("--wb-ar", String(display.aspect));
-        element.style.setProperty("--wb-safe-top", display.safe.top + "px");
-        element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
-        writeFacts(element, display, density);
+        if (element) {
+          element.style.setProperty("--wb-vw", display.width + "px");
+          element.style.setProperty("--wb-vh", display.height + "px");
+          element.style.setProperty("--wb-ar", String(display.aspect));
+          element.style.setProperty("--wb-safe-top", display.safe.top + "px");
+          element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
+          writeFacts(element, display, density);
+        }
         if (typeof document !== "undefined" && document.documentElement && document.documentElement !== element) {
           writeFacts(document.documentElement, display, density);
         }
@@ -16344,9 +16347,14 @@ var require_display = __commonJS({
         else delete data["wbLt" + br];
       }
     }
-    function useDisplay(elementRef) {
+    function useDisplay(elementRef, fallbackRef) {
       var initial = React.useState(function() {
-        return variants.describeFromBox(boxOf(elementRef && elementRef.current), envFacts());
+        return variants.describeFromBox(
+          boxOf(
+            elementRef && elementRef.current || fallbackRef && fallbackRef.current || (typeof document !== "undefined" && document.querySelector ? document.querySelector(".wb-root") : null)
+          ),
+          envFacts()
+        );
       });
       var display = initial[0], setDisplay = initial[1];
       React.useEffect(function() {
@@ -16356,7 +16364,7 @@ var require_display = __commonJS({
         var tries = 0;
         var MAX_TRIES = 120;
         function current() {
-          return elementRef && elementRef.current || null;
+          return elementRef && elementRef.current || fallbackRef && fallbackRef.current || (typeof document !== "undefined" && document.querySelector ? document.querySelector(".wb-root") : null) || null;
         }
         function remeasure() {
           var element = current();
@@ -16492,14 +16500,15 @@ var require_view_outlet = __commonJS({
       }, h2(component, payload));
     }
     module2.exports = function ViewOutlet2(props) {
-      var display = displayFacts2.useDisplay(props.hostRef);
+      var boxRef = React.useRef(null);
+      var display = displayFacts2.useDisplay(boxRef, props.hostRef);
       var kept = React.useRef({});
       if (props.view.keepAlive) kept.current[props.view.id] = props;
       var entries = Object.keys(kept.current).map(function(id) {
         return kept.current[id];
       });
       if (!props.view.keepAlive) entries.push(props);
-      return h2(React.Fragment, null, entries.map(function(entry) {
+      return h2("div", { ref: boxRef, className: "wb-view-outlet" }, entries.map(function(entry) {
         var resolved = variants.resolveVariant(entry.view, display);
         return h2(Slot, {
           key: entry.view.id,
@@ -19593,6 +19602,7 @@ function SearchPanel(props) {
 }
 function WorkbenchPage(props) {
   var t = props.t;
+  displayFacts.useDisplay(hostBoxRef);
   var store = useAddonStore();
   var rs = react.useState("home");
   var route = rs[0];

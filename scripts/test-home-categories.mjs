@@ -152,6 +152,16 @@ async function renderHome({ domains, categories, lang, storage, config }) {
     },
     EventSource: function () { this.addEventListener = () => {}; this.close = () => {}; },
     navigator: { language: lang || "zh-CN" },
+    // 外壳要订阅设备描述符：真实浏览器有这些监听口，桩里补上最小实现。
+    addEventListener() {},
+    removeEventListener() {},
+    matchMedia: () => null,
+    innerWidth: 1400,
+    innerHeight: 900,
+    getComputedStyle: () => ({ getPropertyValue: () => "", paddingTop: "0px", paddingRight: "0px", paddingBottom: "0px", paddingLeft: "0px" }),
+    requestAnimationFrame: () => 0,
+    cancelAnimationFrame() {},
+    ResizeObserver: function () { this.observe = () => {}; this.disconnect = () => {}; },
     document,
     // 首页卡片三态要读/写本机偏好；不传时模拟「没有 localStorage 的环境」。
     localStorage: storage || { getItem: () => null, setItem: () => {} },

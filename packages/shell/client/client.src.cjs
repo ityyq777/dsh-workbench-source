@@ -585,6 +585,10 @@ function SearchPanel(props) {
 
 function WorkbenchPage(props) {
   var t = props.t;
+  // 外壳也订阅一次描述符：宿主自己的页面（首页、插件、审计……）不经过视图出口，
+  // 但它们的窄档样式同样靠 data-wb-lt*/data-wb-compact 生效，所以阶梯属性必须
+  // 在进入工作台时就写好，不能等某个插件视图挂载。返回值这里不用。
+  displayFacts.useDisplay(hostBoxRef);
   var store = useAddonStore();
   var rs = react.useState("home"); var route = rs[0]; var setRoute = rs[1];
   var navigation = react.useState({}); var viewParams = navigation[0];
