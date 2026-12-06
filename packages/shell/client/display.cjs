@@ -126,6 +126,12 @@ function paint(element, display) {
   }
 }
 
+// 宽度阶梯：宿主编译期就固定，插件只能用这些档位表达「窄到什么程度」。
+// 之所以给布尔属性而不是一个区间名，是因为 CSS 没有数值比较——写成
+// data-wb-lt600="1" 之后，原来 @media(max-width:600px) 的规则可以一比一搬过来，
+// 阈值只在宿主这里出现一次，插件不再自己写视口断点。
+var LT_BREAKS = [420, 480, 600, 640, 720, 760, 860, 900, 1024, 1100, 1180, 1440];
+
 /** 把事实写成一个节点的 data 属性；只写自己前缀的键，不碰主题 token。 */
 function writeFacts(element, display, density) {
   var data = element.dataset || (element.dataset = {});
@@ -134,6 +140,15 @@ function writeFacts(element, display, density) {
   data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
   data.wbW = String(display.width);
   data.wbDensity = density;
+  // 阶梯写「存在即窄」而不是 "1"/"0"：属性选择器可以省掉引号，
+  // 插件里的 CSS 片段才不会因为外层 JS 引号类型不同而断掉。
+  if (variants.isCompact(display)) data.wbCompact = "";
+  else delete data.wbCompact;
+  for (var i = 0; i < LT_BREAKS.length; i++) {
+    var br = LT_BREAKS[i];
+    if (display.width < br) data["wbLt" + br] = "";
+    else delete data["wbLt" + br];
+  }
 }
 
 /**
@@ -226,4 +241,5 @@ function densityOf(display) {
   return "comfortable";
 }
 
-module.exports = { useDisplay: useDisplay, snapshot: snapshot, densityOf: densityOf, envFacts: envFacts, boxOf: boxOf, paint: paint };
+module.exports = {
+  LT_BREAKS: LT_BREAKS, useDisplay: useDisplay, snapshot: snapshot, densityOf: densityOf, envFacts: envFacts, boxOf: boxOf, paint: paint };

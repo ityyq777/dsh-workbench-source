@@ -148,20 +148,20 @@ function pageStyles() {
     "@media (prefers-color-scheme:dark){.wbdm-kpi,.wbdm-card,.wbdm-status-cell{background:var(--wb-surface)}}",
 
     /* 窄屏：配置行从「标签 + 控件」两列改成上下单列，输入框不再固定 280px 宽。 */
-    "@media (max-width:600px){.wbdm-crow{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0}"
-      + ".wbdm-ctl{flex-wrap:wrap}.wbdm-input,.wbdm-select{max-width:none;width:100%}"
-      + ".wbdm-crow .wbctl-num .wbctl-num-input{width:100%}"
-      + ".wbdm-preview{margin:10px 12px 0}.wbdm-page-title{font-size:16px}"
+    ":where([data-wb-lt600]) .wbdm-crow{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0}:where([data-wb-lt600]) "
+      + ".wbdm-ctl{flex-wrap:wrap}:where([data-wb-lt600]) .wbdm-input, :where([data-wb-lt600]) .wbdm-select{max-width:none;width:100%}:where([data-wb-lt600]) "
+      + ".wbdm-crow .wbctl-num .wbctl-num-input{width:100%}:where([data-wb-lt600]) "
+      + ".wbdm-preview{margin:10px 12px 0}:where([data-wb-lt600]) .wbdm-page-title{font-size:16px}:where([data-wb-lt600]) "
       // 卡片头：标题与按钮都不再被压成竖排 / 两行
-      + ".wbdm-card-h{flex-direction:column;align-items:stretch;gap:6px}"
-      + ".wbdm-card-t,.wbdm-card-s{white-space:nowrap}"
-      + ".wbdm-card-action{width:100%;white-space:nowrap;padding-left:10px;padding-right:10px}"
+      + ".wbdm-card-h{flex-direction:column;align-items:stretch;gap:6px}:where([data-wb-lt600]) "
+      + ".wbdm-card-t, :where([data-wb-lt600]) .wbdm-card-s{white-space:nowrap}:where([data-wb-lt600]) "
+      + ".wbdm-card-action{width:100%;white-space:nowrap;padding-left:10px;padding-right:10px}:where([data-wb-lt600]) "
       // KPI 三张卡排一行，避免 2+1 的参差
-      + ".wbdm-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}"
-      + ".wbdm-kpi{min-width:0;padding:7px 8px}"
-      + ".wbdm-kpi-n{font-size:17px}"
-      + ".wbdm-status{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}"
-      + ".wbdm-status-cell{padding:7px 8px}.wbdm-status-k{font-size:10px}}",
+      + ".wbdm-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}:where([data-wb-lt600]) "
+      + ".wbdm-kpi{min-width:0;padding:7px 8px}:where([data-wb-lt600]) "
+      + ".wbdm-kpi-n{font-size:17px}:where([data-wb-lt600]) "
+      + ".wbdm-status{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}:where([data-wb-lt600]) "
+      + ".wbdm-status-cell{padding:7px 8px}:where([data-wb-lt600]) .wbdm-status-k{font-size:10px}",
   ];
 }
 

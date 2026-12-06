@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbench-devtools",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "description": "个人工作台开发者工具插件：本地 JSON 格式化、JSON/YAML/XML/CSV/TSV/TXT 互转、编码与时间戳、加密小工具",
@@ -10,7 +10,7 @@
       "id": "wb-addon-devtools",
       "title": "开发者工具",
       "description": "本地纯前端的开发者小工具：JSON 校验与格式化、六种数据格式互转、编码与时间戳、哈希与加解密；不联网、不存储、无历史",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "minShell": "0.31.0",
       "tables": [],
       "views": [

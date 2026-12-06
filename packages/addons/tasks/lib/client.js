@@ -837,6 +837,233 @@ var require_workspacefilter = __commonJS({
   }
 });
 
+// packages/addons/lib/display-variants.cjs
+var require_display_variants = __commonJS({
+  "packages/addons/lib/display-variants.cjs"(exports2, module2) {
+    "use strict";
+    var LEAF_KEYS = [
+      "minWidth",
+      "maxWidth",
+      "minHeight",
+      "maxHeight",
+      "minAspect",
+      "maxAspect",
+      "orientation",
+      "pointer",
+      "hover",
+      "platform"
+    ];
+    var NUMERIC_KEYS = { minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1, minAspect: 1, maxAspect: 1 };
+    var warned = /* @__PURE__ */ Object.create(null);
+    function warnOnce(label, message) {
+      if (warned[label]) return;
+      warned[label] = true;
+      try {
+        if (typeof console !== "undefined" && console && typeof console.warn === "function") console.warn("[display] " + message);
+      } catch (e) {
+      }
+    }
+    function isPlainObject(value) {
+      return value !== null && typeof value === "object" && !Array.isArray(value);
+    }
+    function matchLeaf(key, expected, display) {
+      if (NUMERIC_KEYS[key]) {
+        if (typeof expected !== "number" || !isFinite(expected)) {
+          warnOnce("num:" + key, key + " \u5FC5\u987B\u662F\u6709\u9650\u6570\u5B57\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        var actual;
+        if (key === "minAspect" || key === "maxAspect") actual = display.aspect;
+        else if (key === "minHeight" || key === "maxHeight") actual = display.height;
+        else actual = display.width;
+        if (typeof actual !== "number" || !isFinite(actual)) return null;
+        if (key.indexOf("min") === 0) return actual >= expected;
+        return actual <= expected;
+      }
+      if (key === "hover") {
+        if (typeof expected !== "boolean") {
+          warnOnce("hover", "hover \u53EA\u80FD\u662F\u5E03\u5C14\u503C\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        return display.hover === expected;
+      }
+      if (key === "platform") {
+        if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
+        if (typeof expected === "string") return display.platform === expected;
+        warnOnce("platform", "platform \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\u6216\u5B57\u7B26\u4E32\u6570\u7EC4\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+        return null;
+      }
+      if (typeof expected === "string") return display[key] === expected;
+      warnOnce(key, key + " \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+      return null;
+    }
+    function specificityOnPath(when, display) {
+      if (when === void 0 || when === null) return 0;
+      if (!isPlainObject(when)) {
+        warnOnce("shape", "when \u5FC5\u987B\u662F\u5BF9\u8C61");
+        return null;
+      }
+      var keys = Object.keys(when);
+      var total = 0;
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (key === "all" || key === "any") continue;
+        if (LEAF_KEYS.indexOf(key) < 0) {
+          warnOnce("key:" + key, "\u672A\u77E5\u8C13\u8BCD\u952E " + key + "\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        var hit = matchLeaf(key, when[key], display || {});
+        if (hit === null) return null;
+        if (!hit) return null;
+        total += 1;
+      }
+      if ("all" in when) {
+        if (!Array.isArray(when.all)) {
+          warnOnce("all", "all \u5FC5\u987B\u662F\u6570\u7EC4");
+          return null;
+        }
+        for (var a = 0; a < when.all.length; a++) {
+          var sub = specificityOnPath(when.all[a], display);
+          if (sub === null) return null;
+          total += sub;
+        }
+      }
+      if ("any" in when) {
+        if (!Array.isArray(when.any)) {
+          warnOnce("any", "any \u5FC5\u987B\u662F\u6570\u7EC4");
+          return null;
+        }
+        var best = -1;
+        for (var b = 0; b < when.any.length; b++) {
+          var branch = specificityOnPath(when.any[b], display);
+          if (branch !== null && branch > best) best = branch;
+        }
+        if (best < 0) return null;
+        total += best;
+      }
+      return total;
+    }
+    function matchWhen(when, display) {
+      return specificityOnPath(when, display) !== null;
+    }
+    function specificityOf(when, display) {
+      var score = specificityOnPath(when, display);
+      return score === null ? -1 : score;
+    }
+    function resolveVariant(view, display) {
+      var source = view || {};
+      var component = source.component;
+      var variants = Array.isArray(source.display) ? source.display : null;
+      if (!variants || !variants.length) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-variants" };
+      }
+      if (!display) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-display" };
+      }
+      var best = null;
+      for (var i = 0; i < variants.length; i++) {
+        var variant = variants[i];
+        if (!isPlainObject(variant)) {
+          warnOnce("variant:" + i, "\u53D8\u4F53\u5FC5\u987B\u662F\u5BF9\u8C61\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          continue;
+        }
+        if (!variant.id) {
+          warnOnce("variant-id:" + i, "\u53D8\u4F53\u7F3A\u5C11 id\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          continue;
+        }
+        if (typeof variant.component !== "function") {
+          warnOnce("variant-comp:" + i, "\u53D8\u4F53 " + variant.id + " \u6CA1\u6709 component\uFF0C\u5DF2\u8DF3\u8FC7");
+          continue;
+        }
+        var score = specificityOnPath(variant.when, display);
+        if (score === null) continue;
+        if (!best || score >= best.specificity) best = { variant, specificity: score, index: i };
+      }
+      if (!best) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-match" };
+      }
+      return {
+        id: best.variant.id,
+        component: best.variant.component,
+        variant: best.variant,
+        specificity: best.specificity,
+        index: best.index,
+        unsupported: Boolean(best.variant.unsupported),
+        reason: "matched"
+      };
+    }
+    function whenText(when) {
+      if (when === void 0 || when === null) return "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+      if (!isPlainObject(when)) return "\u975E\u6CD5\u8C13\u8BCD";
+      var parts = [];
+      var label = {
+        minWidth: "\u5BBD\u5EA6 \u2265",
+        maxWidth: "\u5BBD\u5EA6 \u2264",
+        minHeight: "\u9AD8\u5EA6 \u2265",
+        maxHeight: "\u9AD8\u5EA6 \u2264",
+        minAspect: "\u5BBD\u9AD8\u6BD4 \u2265",
+        maxAspect: "\u5BBD\u9AD8\u6BD4 \u2264",
+        orientation: "\u65B9\u5411 =",
+        pointer: "\u6307\u9488 =",
+        hover: "\u53EF\u60AC\u505C =",
+        platform: "\u5E73\u53F0 ="
+      };
+      Object.keys(when).forEach(function(key) {
+        if (key === "all" || key === "any") return;
+        var value = when[key];
+        if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
+        else parts.push((label[key] || key) + " " + String(value));
+      });
+      if (Array.isArray(when.all) && when.all.length) parts.push("\u5168\u90E8\u6EE1\u8DB3\uFF08" + when.all.map(whenText).join("\uFF1B") + "\uFF09");
+      if (Array.isArray(when.any) && when.any.length) parts.push("\u4EFB\u4E00\u6EE1\u8DB3\uFF08" + when.any.map(whenText).join("\uFF1B") + "\uFF09");
+      return parts.length ? parts.join(" \u4E14 ") : "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+    }
+    function displayCacheKey(display) {
+      if (!display) return "";
+      var w = Math.round(Number(display.width) || 0);
+      var h = Math.round(Number(display.height) || 0);
+      return w + "x" + h + "|" + (display.pointer || "-") + "|" + (display.hover === true ? "hover" : "nohover") + "|" + (display.platform || "-");
+    }
+    function hasVariants(view) {
+      return Boolean(view && Array.isArray(view.display) && view.display.some(function(v) {
+        return v && typeof v.component === "function";
+      }));
+    }
+    function describeFromBox(box, env) {
+      var width = Math.max(0, Math.round(Number(box && box.width || 0)));
+      var height = Math.max(0, Math.round(Number(box && box.height || 0)));
+      var e = env || {};
+      var aspect = height > 0 ? Math.round(width / height * 100) / 100 : 0;
+      var orientation = width > height ? "landscape" : width < height ? "portrait" : "square";
+      return {
+        width,
+        height,
+        aspect,
+        orientation,
+        pointer: e.pointer === "coarse" ? "coarse" : e.pointer === "none" ? "none" : "fine",
+        hover: e.hover === true,
+        platform: typeof e.platform === "string" && e.platform ? e.platform : "web",
+        safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
+      };
+    }
+    function isCompact(display) {
+      if (!display) return false;
+      return display.pointer === "coarse" || Number(display.width) < 760;
+    }
+    module2.exports = {
+      isCompact,
+      LEAF_KEYS,
+      matchWhen,
+      specificityOf,
+      resolveVariant,
+      whenText,
+      displayCacheKey,
+      hasVariants,
+      describeFromBox
+    };
+  }
+});
+
 // packages/addons/lib/date-picker.cjs
 var require_date_picker = __commonJS({
   "packages/addons/lib/date-picker.cjs"(exports2, module2) {
@@ -1390,8 +1617,8 @@ var require_stats_charts = __commonJS({
         ".@-warn{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 6%,transparent)}",
         ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
         "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
-        "@media (max-width:900px){.@-scard{grid-column:span 12}.@-span-3,.@-span-4,.@-span-6,.@-span-8{grid-column:span 12}.@-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-        "@media (max-width:600px){.@-stats{padding-bottom:16px}.@-hist{height:130px}.@-kpi-v{font-size:22px}}",
+        ":where([data-wb-lt900]) .@-scard{grid-column:span 12}:where([data-wb-lt900]) .@-span-3, :where([data-wb-lt900]) .@-span-4, :where([data-wb-lt900]) .@-span-6, :where([data-wb-lt900]) .@-span-8{grid-column:span 12}:where([data-wb-lt900]) .@-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}",
+        ":where([data-wb-lt600]) .@-stats{padding-bottom:16px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}",
         "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}"
       ].concat(extra || []).concat([require_date_picker_styles()(prefix)]).join("\n").replace(/@-/g, prefix + "-");
     }
@@ -2061,7 +2288,7 @@ var require_charts = __commonJS({
         ".@-tl-chip{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11.5px}",
         ".@-tl-mem-more{color:var(--dsw-alias-label-tertiary);font-size:11.5px}",
         ".@-tl-mem-hint{color:var(--dsw-alias-label-tertiary)}",
-        "@media (max-width:760px){.@-tl-table{min-width:620px}.@-tl-name{min-width:170px;max-width:240px}.@-tl-rate-cell{width:104px}.@-tl-limit-l{display:none}.@-tl-act{display:none}.@-tl-th-act{display:none}}",
+        ":where([data-wb-lt760]) .@-tl-table{min-width:620px}:where([data-wb-lt760]) .@-tl-name{min-width:170px;max-width:240px}:where([data-wb-lt760]) .@-tl-rate-cell{width:104px}:where([data-wb-lt760]) .@-tl-limit-l{display:none}:where([data-wb-lt760]) .@-tl-act{display:none}:where([data-wb-lt760]) .@-tl-th-act{display:none}",
         // 「任务节点」全局范围选择器：按钮 + 可搜索树形浮层，颜色全部来自主题 token。
         ".@-nsp{position:relative;display:inline-flex}",
         ".@-nsp-trigger{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:240px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}",
@@ -2086,7 +2313,7 @@ var require_charts = __commonJS({
         ".@-nsp-check{display:inline-flex;align-items:center;color:var(--dsw-alias-brand-primary);flex:none}",
         ".@-nsp-empty{padding:10px 8px;color:var(--dsw-alias-label-tertiary);font-size:12px;text-align:center}",
         ".@-nsp-scope{padding:2px 2px 0;color:var(--dsw-alias-label-tertiary);font-size:11.5px;overflow-wrap:anywhere}",
-        "@media (max-width:760px){.@-nsp-trigger{max-width:170px}.@-nsp-trigger-value{max-width:96px}.@-nsp-pop{width:min(84vw,300px)}}",
+        ":where([data-wb-lt760]) .@-nsp-trigger{max-width:170px}:where([data-wb-lt760]) .@-nsp-trigger-value{max-width:96px}:where([data-wb-lt760]) .@-nsp-pop{width:min(84vw,300px)}",
         // 难度分布的口径切换：轻量 tablist，视觉上与页首时间范围分段保持一致。
         ".@-dims{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}",
         ".@-dims button{appearance:none;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:3px 8px;border-radius:6px;cursor:pointer;opacity:.7;white-space:nowrap}",
@@ -2094,6 +2321,10 @@ var require_charts = __commonJS({
         ".@-dims button[aria-selected=true]{border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-skeleton);font-weight:600;opacity:1}",
         ".@-dims button:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}",
         ".@-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
+        /* 窄档：12 列栅格收成单列，图表与宽表在卡片内横向滚，不再挤压。 */
+        ".wbt-compact .@-sgrid{display:flex;flex-direction:column;gap:12px}",
+        ".wbt-compact .@-sgrid>*{grid-column:auto;min-width:0}",
+        ".wbt-compact .@-card{overflow-x:auto}",
         // 分区容器：把 12 栅格切成「一眼看清 → 结构 → 风险 → 排行 → 明细」几段，
         // 每段自己一条标题带，卡片之间仍按 span 排；段与段之间用更大的间距制造阅读停顿。
         ".@-sect{grid-column:span 12;display:flex;flex-direction:column;gap:8px;min-width:0}",
@@ -2169,7 +2400,7 @@ var require_charts = __commonJS({
         ".@-dot-off{width:8px;height:8px;border-radius:50%;border:1px solid;flex:0 0 auto}",
         ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
         // 窄屏按列裁剪：统计页的两张排行/明细表在 390px 只保留主列与关键数值列。
-        "@media (max-width:600px){.@-table .wbt-c-total,.@-table .wbt-c-open,.@-table .wbt-c-difficulty,.@-table .wbt-c-tabletitle{display:none}.@-table th,.@-table td{padding-left:6px;padding-right:6px}.@-table .wbt-table-link{white-space:normal;text-align:left}}",
+        ":where([data-wb-lt600]) .@-table .wbt-c-total, :where([data-wb-lt600]) .@-table .wbt-c-open, :where([data-wb-lt600]) .@-table .wbt-c-difficulty, :where([data-wb-lt600]) .@-table .wbt-c-tabletitle{display:none}:where([data-wb-lt600]) .@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) .@-table .wbt-table-link{white-space:normal;text-align:left}",
         ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
         ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
         ".@-table tr:last-child td{border-bottom:0}",
@@ -2179,8 +2410,10 @@ var require_charts = __commonJS({
         ".@-warnbar{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 6%,transparent)}",
         ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
         "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
-        "@media (max-width:900px){.@-scard{grid-column:span 12}.@-span-3,.@-span-4,.@-span-6,.@-span-8{grid-column:span 12}.@-kpis,.@-kpis-main,.@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-        "@media (max-width:600px){.@-stats{padding-bottom:16px;gap:14px}.@-hist{height:130px}.@-kpi-v{font-size:22px}.@-kpi-lg .@-kpi-v{font-size:24px}.@-kpi-sm .@-kpi-v{font-size:18px}}",
+        /* 卡片跨列与 KPI 排布由窄档声明承担（.wbt-compact），媒体查询只留字号与高度这类像素细节。 */
+        ".wbt-compact .@-scard,.wbt-compact .@-span-3,.wbt-compact .@-span-4,.wbt-compact .@-span-6,.wbt-compact .@-span-8{grid-column:auto}",
+        ".wbt-compact .@-kpis,.wbt-compact .@-kpis-main,.wbt-compact .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
+        ":where([data-wb-lt600]) .@-stats{padding-bottom:16px;gap:14px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-lg .@-kpi-v{font-size:24px}:where([data-wb-lt600]) .@-kpi-sm .@-kpi-v{font-size:18px}",
         "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}",
         require_date_picker_styles()(prefix)
       ].join("\n").replace(/@-/g, prefix + "-");
@@ -2562,7 +2795,7 @@ var require_charts = __commonJS({
         statusColors: STATUS_COLORS
       };
     }
-    module2.exports = { makeCharts };
+    module2.exports = { makeCharts, stylesFor: css };
   }
 });
 
@@ -5204,6 +5437,7 @@ var require_node_scope_picker = __commonJS({
 var require_stats = __commonJS({
   "packages/addons/tasks/client/views/stats.cjs"(exports2, module2) {
     var React = require("react");
+    var DV = require_display_variants();
     var h = React.createElement;
     var charts = require_charts();
     var configClient = require_config_client();
@@ -5513,6 +5747,7 @@ var require_stats = __commonJS({
     }
     function TasksStatsBody(props) {
       var lang = props.lang === "en" ? "en" : "zh";
+      var compactDisplay = props.display;
       var t = COPY[lang];
       var api = props.api;
       var cfg = props.cfg || {};
@@ -5918,9 +6153,10 @@ var require_stats = __commonJS({
         }
       }
       if (data) children.push(h(ch.Warnings, { key: "warn", items: data.warnings || [] }));
+      var compact = DV.isCompact(compactDisplay);
       return h(
         "div",
-        { className: "wbt-stats" },
+        { className: "wbt-stats" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
         h(ch.RangeSwitch, {
           options,
           value: customFrom || customTo ? null : range,
@@ -6139,6 +6375,8 @@ var require_copy = __commonJS({
         restart: "\u91CD\u542F",
         complete: "\u5B8C\u6210",
         shutdownOp: "\u5173\u95ED",
+        refreshing: "\u5237\u65B0\u4E2D\u2026",
+        releaseRefresh: "\u677E\u5F00\u5237\u65B0",
         selected: "\u5DF2\u9009",
         selectedTasks: "\u9009\u4E2D\u4EFB\u52A1",
         batchTimeline: "\u5F52\u5E76\u65F6\u95F4\u7EBF",
@@ -6333,6 +6571,8 @@ var require_copy = __commonJS({
         restart: "Restart",
         complete: "Complete",
         shutdownOp: "Close",
+        refreshing: "Refreshing\u2026",
+        releaseRefresh: "Release to refresh",
         selected: "Selected",
         selectedTasks: "Selected tasks",
         batchTimeline: "Merge timeline",
@@ -6391,6 +6631,11 @@ var require_overlay = __commonJS({
     "use strict";
     var defaultReact = require("react");
     var FOCUSABLE = "button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]";
+    var SHEET_STYLES = [
+      ".wbov-mask.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
+      ".wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
+      ".wbov-sheet>*{max-width:100%}"
+    ].join("\n");
     module2.exports = function createOverlay(options) {
       var opts = options || {};
       var React = opts.React || defaultReact;
@@ -6455,10 +6700,11 @@ var require_overlay = __commonJS({
           }
         }
         var labelledBy = ariaLabelledByOf(props);
+        var sheet = props.sheet === true;
         return h(
           "div",
           {
-            className: maskClass,
+            className: maskClass + (sheet ? " is-sheet" : ""),
             onMouseDown: function(e) {
               var allowed = props.closeOnMask !== void 0 ? props.closeOnMask : closeOnMask(props);
               if (e.target === e.currentTarget && props.onClose && allowed) props.onClose();
@@ -6467,7 +6713,7 @@ var require_overlay = __commonJS({
           h(
             tag,
             {
-              className: dialogClass + dialogClassOf(props),
+              className: dialogClass + dialogClassOf(props) + (sheet ? " wbov-sheet" : ""),
               role: "dialog",
               "aria-modal": true,
               "aria-label": labelledBy ? null : ariaLabelOf(props),
@@ -6483,6 +6729,7 @@ var require_overlay = __commonJS({
       }
       return Modal;
     };
+    module2.exports.sheetStyles = SHEET_STYLES;
   }
 });
 
@@ -6492,6 +6739,7 @@ var require_workspace_view = __commonJS({
     "use strict";
     module2.exports = function(deps) {
       var React = deps.React, h = React.createElement;
+      var DV = require_display_variants();
       var createOverlay = deps.createOverlay;
       var FormOverlay = createOverlay({
         React,
@@ -6599,6 +6847,10 @@ var require_workspace_view = __commonJS({
         }
       };
       var CSS = [
+        /* 窄档：卡片单列铺满，操作按钮整行靠右，长标题换行不截断。 */
+        ".wbt-compact .wbt-ws-row{flex-direction:column;align-items:stretch;gap:10px}",
+        ".wbt-compact .wbt-ws-titleline{flex-wrap:wrap}",
+        ".wbt-compact .wbt-ws-ops{justify-content:flex-end;width:100%;flex-wrap:wrap}",
         ".wbt-ws-heading{display:flex;flex-direction:column;gap:2px;min-width:0}",
         ".wbt-ws-h2{margin:0;font-size:17px;line-height:1.3;font-weight:600}",
         ".wbt-ws-hint{font-size:12px;line-height:1.4;color:var(--dsw-alias-label-secondary,inherit);overflow-wrap:anywhere}",
@@ -6699,6 +6951,7 @@ var require_workspace_view = __commonJS({
       }
       function WorkspaceView(props) {
         var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang];
+        var compact = DV.isCompact(props.display);
         var api = props.api;
         var listS = React.useState(null), records = listS[0], setRecords = listS[1];
         var busyS = React.useState(true), busy = busyS[0], setBusy = busyS[1];
@@ -6845,7 +7098,7 @@ var require_workspace_view = __commonJS({
         else body = shown.map(row);
         return h(
           "div",
-          { className: "wbt-root wbt-ws" },
+          { className: "wbt-root wbt-ws" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
           h("style", null, CSS),
           h(
             "div",
@@ -7195,10 +7448,32 @@ var require_description = __commonJS({
   }
 });
 
+// packages/addons/lib/density-tokens.cjs
+var require_density_tokens = __commonJS({
+  "packages/addons/lib/density-tokens.cjs"(exports2, module2) {
+    "use strict";
+    var CSS = [
+      // 基础尺寸：全仓唯一允许出现控件高度像素的地方。
+      ":root{--wb-ctl-h-xs:22px;--wb-ctl-h-sm:26px;--wb-ctl-h-md:32px;--wb-ctl-h-lg:40px;--wb-ctl-h-xl:46px;--wb-ctl-px-xs:6px;--wb-ctl-px-sm:10px;--wb-ctl-px-md:14px;--wb-ctl-px-lg:18px;--wb-ctl-font-sm:11px;--wb-ctl-font-md:12px;--wb-ctl-font-lg:13px}",
+      // 缺省密度 = comfortable：没有 [data-wb-density] 时（独立预览页、老宿主）也有一组合法映射。
+      ':root,[data-wb-density="comfortable"]{--wb-btn-primary:var(--wb-ctl-h-lg);--wb-btn-toolbar:var(--wb-ctl-h-md);--wb-btn-row:var(--wb-ctl-h-sm);--wb-btn-icon:var(--wb-ctl-h-md);--wb-field-h:var(--wb-ctl-h-md);--wb-gap-block:14px;--wb-font-body:var(--wb-ctl-font-md)}',
+      // 桌面大屏：更紧的间距，控件高度下降一档。
+      '[data-wb-density="compact"]{--wb-btn-primary:var(--wb-ctl-h-md);--wb-btn-toolbar:var(--wb-ctl-h-sm);--wb-btn-row:var(--wb-ctl-h-xs);--wb-btn-icon:var(--wb-ctl-h-sm);--wb-field-h:var(--wb-ctl-h-sm);--wb-gap-block:10px;--wb-font-body:var(--wb-ctl-font-md)}',
+      // 显式声明的宽松档：只放大尺寸与间距，不引入第三套结构。
+      '[data-wb-density="spacious"]{--wb-btn-primary:var(--wb-ctl-h-xl);--wb-btn-toolbar:var(--wb-ctl-h-lg);--wb-btn-row:var(--wb-ctl-h-md);--wb-btn-icon:var(--wb-ctl-h-lg);--wb-field-h:var(--wb-ctl-h-lg);--wb-gap-block:18px;--wb-font-body:var(--wb-ctl-font-lg)}',
+      // 触控底线：粗指针设备上把按钮撑到 32px，宽档（fine pointer）像素不变。
+      '[data-wb-pointer="coarse"] :is(button,[role="button"],input[type="button"],input[type="submit"],select){min-height:var(--wb-ctl-h-md);min-width:var(--wb-ctl-h-sm)}',
+      // 触控端表单控件同样不能低于 32px，否则点按会漏。
+      '[data-wb-pointer="coarse"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){min-height:var(--wb-ctl-h-md)}'
+    ].join("\n");
+    module2.exports = CSS;
+  }
+});
+
 // packages/addons/lib/visual-tokens.cjs
 var require_visual_tokens = __commonJS({
   "packages/addons/lib/visual-tokens.cjs"(exports2, module2) {
-    module2.exports = `
+    module2.exports = require_density_tokens() + `
 :where(.wbt-root,.wbi-root,.wbi-cfg,.wbt-data,.wbs-data,.wbg-data,.wbi-data,.wb-desc){--wb-radius-sm:8px;--wb-radius-card:12px;--wb-space-sm:8px;--wb-space-md:14px;--wb-border:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-description-bg:color-mix(in oklab,var(--dsw-alias-brand-primary,#5b7fd6) 7%,transparent);--wb-description-line:color-mix(in oklab,var(--dsw-alias-brand-primary,#5b7fd6) 34%,transparent);--wb-motion:140ms;--wb-btn-bg:transparent;--wb-btn-hover-bg:color-mix(in oklab,currentColor 6%,transparent);--wb-btn-active-bg:color-mix(in oklab,currentColor 11%,transparent);--wb-btn-primary-bg:var(--dsw-alias-brand-primary,#2563eb);--wb-btn-primary-fg:var(--dsw-alias-label-primary-inverted,#fff);--wb-btn-danger-fg:var(--dsw-alias-state-error-primary,#b91c1c);--wb-btn-size-sm:32px;--wb-btn-focus:2px solid var(--dsw-alias-brand-primary,#2563eb);--wb-btn-focus-offset:2px}
 .wb-desc{background:var(--wb-description-bg);border-left-color:var(--wb-description-line);border-radius:0 var(--wb-radius-sm) var(--wb-radius-sm) 0}
 `;
@@ -7241,7 +7516,7 @@ var require_filter_checklist_styles = __commonJS({
       ".wbck-meta{margin-left:auto;flex:none;font-size:11.5px;color:var(--wb-muted)}",
       ".wbck-note{font-size:12px;color:var(--wb-muted);padding:8px 6px}",
       ".wbck-more{font-size:11px;color:var(--wb-muted);text-align:center;padding:6px 0 2px;opacity:.8}",
-      "@media (max-width:760px){.wbck-list{max-height:200px}}"
+      ":where([data-wb-lt760]) .wbck-list{max-height:200px}"
     ];
   }
 });
@@ -7620,8 +7895,8 @@ var require_stepper = __commonJS({
       ".wbctl-step-hint{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:400;opacity:.62}",
       ".wbctl-step-opt{flex:none;font-size:10px;font-weight:400;opacity:.55}",
       // 窄屏先藏提示，标题仍占满整行；再窄就把标题折行，宁可变高也不截字。
-      "@media (max-width:760px){.wbctl-step-list{flex-wrap:wrap}.wbctl-step{padding:6px 7px;font-size:11.5px}.wbctl-step-hint,.wbctl-step-opt{display:none}.wbctl-step-index{width:18px;height:18px;font-size:10px}}",
-      "@media (max-width:520px){.wbctl-step-list{gap:4px}.wbctl-step-label{white-space:normal;overflow-wrap:anywhere}.wbctl-step{gap:5px}}",
+      ":where([data-wb-lt760]) .wbctl-step-list{flex-wrap:wrap}:where([data-wb-lt760]) .wbctl-step{padding:6px 7px;font-size:11.5px}:where([data-wb-lt760]) .wbctl-step-hint, :where([data-wb-lt760]) .wbctl-step-opt{display:none}:where([data-wb-lt760]) .wbctl-step-index{width:18px;height:18px;font-size:10px}",
+      ":where([data-wb-lt520]) .wbctl-step-list{gap:4px}:where([data-wb-lt520]) .wbctl-step-label{white-space:normal;overflow-wrap:anywhere}:where([data-wb-lt520]) .wbctl-step{gap:5px}",
       "@media (prefers-reduced-motion:reduce){.wbctl-step{transition:none}}"
     ];
     module2.exports = { Steps, stepState, styles: STYLES };
@@ -7910,7 +8185,7 @@ var require_staged_dialog = __commonJS({
       // 两列字段布局：内容多的弹窗不再单列拉长，窄屏回落单列。
       ".wbctl-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}",
       ".wbctl-form>.full{grid-column:1/-1}",
-      "@media (max-width:760px){.wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}.wbctl-form{grid-template-columns:1fr}.wbctl-form>.full{grid-column:auto}}",
+      ":where([data-wb-lt760]) .wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}:where([data-wb-lt760]) .wbctl-form{grid-template-columns:1fr}:where([data-wb-lt760]) .wbctl-form>.full{grid-column:auto}",
       "@media (prefers-reduced-motion:reduce){.wbctl-btn{transition:none}}"
     ];
     module2.exports = {
@@ -7948,10 +8223,245 @@ var require_disclosure_styles = __commonJS({
   }
 });
 
+// packages/addons/lib/gestures.cjs
+var require_gestures = __commonJS({
+  "packages/addons/lib/gestures.cjs"(exports2, module2) {
+    "use strict";
+    var LONG_PRESS_MS = 500;
+    var LONG_PRESS_TOLERANCE = 10;
+    var PULL_THRESHOLD = 60;
+    var PULL_MAX = 120;
+    var PULL_RESISTANCE = 0.55;
+    var SWIPE_BACK_DISTANCE = 80;
+    var SWIPE_BACK_VELOCITY = 0.5;
+    var SWIPE_BACK_EDGE = 48;
+    function longPressDecision(input) {
+      var elapsed = Number(input && input.elapsed) || 0;
+      var moved = Number(input && input.moved) || 0;
+      var ms = Number(input && input.ms) > 0 ? Number(input.ms) : LONG_PRESS_MS;
+      var tolerance = Number(input && input.tolerance) > 0 ? Number(input.tolerance) : LONG_PRESS_TOLERANCE;
+      return elapsed >= ms && moved <= tolerance;
+    }
+    function pullDecision(input) {
+      var dy = Number(input && input.dy) || 0;
+      var atTop = !(input && input.atTop === false);
+      var threshold = Number(input && input.threshold) > 0 ? Number(input.threshold) : PULL_THRESHOLD;
+      var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
+      if (!atTop || dy <= 0) return { distance: 0, trigger: false };
+      var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
+      return { distance, trigger: distance >= threshold };
+    }
+    function swipeBackDecision(input) {
+      var dx = Number(input && input.dx) || 0;
+      var dy = Number(input && input.dy) || 0;
+      var velocity = Number(input && input.velocity) || 0;
+      var distance = Number(input && input.distance) > 0 ? Number(input.distance) : SWIPE_BACK_DISTANCE;
+      var minVelocity = Number(input && input.velocityThreshold) > 0 ? Number(input.velocityThreshold) : SWIPE_BACK_VELOCITY;
+      if (dx <= 0) return false;
+      if (Math.abs(dy) > dx) return false;
+      return dx >= distance || velocity >= minVelocity;
+    }
+    function followOffset(dx, width) {
+      var limit = Math.max(80, (Number(width) || 360) / 3);
+      return Math.max(0, Math.min(limit, Math.round(Number(dx) || 0)));
+    }
+    function useLongPress(React, options) {
+      var opts = options || {};
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var firedRef = React.useRef ? React.useRef(false) : { current: false };
+      var state = React.useState(false);
+      var pressing = state[0], setPressing = state[1];
+      function clear() {
+        var st = ref.current;
+        if (st && st.timer) {
+          clearTimeout(st.timer);
+          st.timer = null;
+        }
+        ref.current = null;
+        if (pressing) setPressing(false);
+      }
+      React.useEffect(function() {
+        return clear;
+      }, []);
+      function onPointerDown(event) {
+        if (opts.disabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        firedRef.current = false;
+        var timer = setTimeout(function() {
+          var st = ref.current;
+          if (!st) return;
+          firedRef.current = true;
+          setPressing(true);
+          st.timer = null;
+          if (typeof opts.onLongPress === "function") opts.onLongPress({ clientX: st.x, clientY: st.y, target: st.target });
+        }, Number(opts.ms) > 0 ? Number(opts.ms) : LONG_PRESS_MS);
+        ref.current = { x: event.clientX, y: event.clientY, target: event.currentTarget, timer };
+      }
+      function onPointerMove(event) {
+        var st = ref.current;
+        if (!st) return;
+        var moved = Math.abs(event.clientX - st.x) + Math.abs(event.clientY - st.y);
+        var tolerance = Number(opts.tolerance) > 0 ? Number(opts.tolerance) : LONG_PRESS_TOLERANCE;
+        if (moved <= tolerance) return;
+        if (st.timer) clearTimeout(st.timer);
+        ref.current = null;
+      }
+      function onPointerUp() {
+        clear();
+      }
+      function onPointerCancel() {
+        clear();
+      }
+      return {
+        pressing,
+        /** 取一次「刚刚发生过长按」并复位：用于在 onClick 里吞掉长按之后紧跟的点击。 */
+        consume: function() {
+          var fired = firedRef.current;
+          firedRef.current = false;
+          return fired;
+        },
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel,
+          onPointerLeave: onPointerUp
+        }
+      };
+    }
+    function usePullToRefresh(React, options) {
+      var opts = options || {};
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var pullState = React.useState(0);
+      var pull = pullState[0], setPull = pullState[1];
+      var refreshState = React.useState(false);
+      var refreshing = refreshState[0], setRefreshing = refreshState[1];
+      function containerOf(event) {
+        return opts.containerRef && opts.containerRef.current || event.currentTarget;
+      }
+      function onPointerDown(event) {
+        if (opts.disabled || refreshing) return;
+        var node = containerOf(event);
+        var atTop = !node || node.scrollTop <= 0;
+        startRef.current = { y: event.clientY, x: event.clientX, atTop };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var dy = event.clientY - st.y;
+        var dx = event.clientX - st.x;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          startRef.current = null;
+          setPull(0);
+          return;
+        }
+        var verdict = pullDecision({ dy, atTop: st.atTop, threshold: opts.threshold, max: opts.max });
+        setPull(verdict.distance);
+        st.trigger = verdict.trigger;
+      }
+      function onPointerUp() {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st || !st.trigger) {
+          setPull(0);
+          return;
+        }
+        setRefreshing(true);
+        setPull(Number(opts.threshold) > 0 ? Number(opts.threshold) : PULL_THRESHOLD);
+        var result = null;
+        try {
+          result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
+        } catch (error) {
+          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
+        }
+        var done = function() {
+          setRefreshing(false);
+          setPull(0);
+        };
+        if (result && typeof result.then === "function") result.then(done, done);
+        else done();
+      }
+      return {
+        pull,
+        refreshing,
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel: onPointerUp
+        }
+      };
+    }
+    function useEdgeSwipeBack(React, options) {
+      var opts = options || {};
+      var enabled = opts.enabled !== false;
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var offsetState = React.useState(0);
+      var offset = offsetState[0], setOffset = offsetState[1];
+      function onPointerDown(event) {
+        if (!enabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
+        var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
+        if (event.clientX - rect.left > edge) return;
+        startRef.current = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var now = Date.now();
+        var dt = now - st.lastAt;
+        if (dt > 0) st.velocity = (event.clientX - st.lastX) / dt;
+        st.lastX = event.clientX;
+        st.lastAt = now;
+        var dx = event.clientX - st.x;
+        if (dx <= 0) {
+          setOffset(0);
+          return;
+        }
+        setOffset(followOffset(dx, st.width));
+      }
+      function onPointerUp(event) {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st) return;
+        var dx = event && typeof event.clientX === "number" ? event.clientX - st.x : 0;
+        var dy = event && typeof event.clientY === "number" ? event.clientY - st.y : 0;
+        var verdict = swipeBackDecision({ dx, dy, velocity: st.velocity, distance: opts.distance, velocityThreshold: opts.velocityThreshold });
+        setOffset(0);
+        if (verdict && typeof opts.onBack === "function") opts.onBack();
+      }
+      return {
+        offset,
+        handlers: enabled ? { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: function() {
+          startRef.current = null;
+          setOffset(0);
+        } } : {}
+      };
+    }
+    module2.exports = {
+      LONG_PRESS_MS,
+      LONG_PRESS_TOLERANCE,
+      PULL_THRESHOLD,
+      PULL_MAX,
+      SWIPE_BACK_DISTANCE,
+      SWIPE_BACK_EDGE,
+      longPressDecision,
+      pullDecision,
+      swipeBackDecision,
+      followOffset,
+      useLongPress,
+      usePullToRefresh,
+      useEdgeSwipeBack
+    };
+  }
+});
+
 // packages/addons/lib/panel-host.cjs
 var require_panel_host = __commonJS({
   "packages/addons/lib/panel-host.cjs"(exports2, module2) {
     "use strict";
+    var gestures = require_gestures();
     var STYLES = [
       // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
       // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
@@ -7985,6 +8495,9 @@ var require_panel_host = __commonJS({
       ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
       ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
       ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+      // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
+      ".wbpanel-body{transition:transform .16s ease-out}",
+      ".wbpanel-body[data-swiping=1]{transition:none}",
       "@media (prefers-reduced-motion: no-preference){.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
     ].join("\n");
     function createStore(initial) {
@@ -8213,6 +8726,53 @@ var require_panel_host = __commonJS({
           }
         };
       }
+      function swipeBackProps(panel) {
+        if (panel.kind !== "full" && panel.kind !== "right") return {};
+        if (panel.dismissible === false) return {};
+        var start = null;
+        return {
+          onPointerDown: function(event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            var body = event.currentTarget;
+            var rect = body.getBoundingClientRect();
+            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
+            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+            body.setAttribute("data-swiping", "1");
+            if (body.setPointerCapture) {
+              try {
+                body.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+          },
+          onPointerMove: function(event) {
+            if (!start) return;
+            var now = Date.now();
+            var dt = now - start.lastAt;
+            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
+            start.lastX = event.clientX;
+            start.lastAt = now;
+            var dx = event.clientX - start.x;
+            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
+          },
+          onPointerUp: function(event) {
+            if (!start) return;
+            var body = event.currentTarget;
+            var dx = event.clientX - start.x;
+            var dy = event.clientY - start.y;
+            var velocity = start.velocity;
+            start = null;
+            body.removeAttribute("data-swiping");
+            body.style.transform = "none";
+            if (gestures.swipeBackDecision({ dx, dy, velocity })) store.pop(panel.id);
+          },
+          onPointerCancel: function(event) {
+            start = null;
+            event.currentTarget.removeAttribute("data-swiping");
+            event.currentTarget.style.transform = "none";
+          }
+        };
+      }
       function renderPanel(panel) {
         var kind = panel.kind || "bottom";
         var dismissible = panel.dismissible !== false;
@@ -8223,13 +8783,13 @@ var require_panel_host = __commonJS({
           dismissible && panel.mask !== false ? h("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
             store.pop(panel.id);
           } }) : h("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
-          h("section", {
+          h("section", Object.assign({
             className: "wbpanel-body",
             key: "body",
             role: kind === "dialog" ? "dialog" : "region",
             "aria-modal": "true",
             "aria-label": typeof panel.title === "string" ? panel.title : void 0
-          }, [
+          }, swipeBackProps(panel)), [
             kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
             panel.title || dismissible ? h("div", { className: "wbpanel-head", key: "head" }, [
               h("div", { className: "wbpanel-title", key: "title" }, panel.title || ""),
@@ -8398,8 +8958,14 @@ var require_sheet = __commonJS({
 var require_card_list = __commonJS({
   "packages/addons/lib/card-list.cjs"(exports2, module2) {
     "use strict";
+    var gestures = require_gestures();
     var STYLES = [
       ".wbcard-list{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      // 下拉刷新：滚动容器由共享件提供，插件不再各自建一个 overflow:auto 再配一套指示条。
+      ".wbcard-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column}",
+      ".wbcard-pull{flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--wb-muted);font-size:12px;transition:height .12s ease}",
+      ".wbcard-pull[data-refreshing=1] .wbcard-pull-text{color:var(--wb-accent)}",
+      ".wbcard-item[data-pressing=1]{opacity:.72}",
       ".wbcard-list-bar{display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 0;color:var(--wb-muted);font-size:12px}",
       ".wbcard{border:1px solid var(--wb-line);border-radius:var(--wb-radius-card,10px);background:var(--wb-card);color:var(--wb-text);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:border-color .12s ease,background .12s ease}",
       ".wbcard:hover{border-color:var(--wb-border)}",
@@ -8469,6 +9035,25 @@ var require_card_list = __commonJS({
         props.actions ? h("div", { className: "wbcard-actions", key: "a" }, props.actions) : null
       ]);
     }
+    function CardRow(props) {
+      var h = props.h;
+      var React = props.React;
+      var longPress = gestures.useLongPress(React, {
+        disabled: !props.onLongPress,
+        onLongPress: props.onLongPress ? function(point) {
+          props.onLongPress(point);
+        } : void 0
+      });
+      var handlers = props.onLongPress ? longPress.handlers : {};
+      return h("div", Object.assign({
+        className: "wbcard-item",
+        "data-pressing": longPress.pressing ? "1" : "0",
+        onClick: props.onLongPress ? function(event) {
+          if (longPress.consume()) return;
+          if (typeof props.onClick === "function") props.onClick(event);
+        } : props.onClick
+      }, handlers), props.children);
+    }
     function CardList(props) {
       var h = props.h;
       var React = props.React;
@@ -8514,7 +9099,17 @@ var require_card_list = __commonJS({
         children.push(h("div", { className: "wbcard-empty", key: "empty" }, props.empty || "\u6CA1\u6709\u6570\u636E"));
       } else {
         items.forEach(function(item, index) {
-          children.push(typeof props.renderItem === "function" ? React.createElement("div", { key: keyOf(item, index), className: "wbcard-item" }, props.renderItem(item, index)) : h(Card, { h, title: String(item && item.title), key: keyOf(item, index) }));
+          children.push(h(CardRow, {
+            key: keyOf(item, index),
+            h,
+            React,
+            onClick: props.onItemClick ? function(event) {
+              props.onItemClick(item, event);
+            } : void 0,
+            onLongPress: props.onItemLongPress ? function(point) {
+              props.onItemLongPress(item, point);
+            } : void 0
+          }, typeof props.renderItem === "function" ? props.renderItem(item, index) : h(Card, { h, title: String(item && item.title) })));
         });
       }
       if (items.length && state === "more") {
@@ -8528,12 +9123,37 @@ var require_card_list = __commonJS({
       }
       return h("div", { className: "wbcard-list" + (props.className ? " " + props.className : "") }, children);
     }
+    function PullRefresh(props) {
+      var h = props.h;
+      var React = props.React;
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var pull = gestures.usePullToRefresh(React, {
+        containerRef: ref,
+        onRefresh: props.onRefresh,
+        disabled: props.disabled,
+        threshold: props.threshold,
+        max: props.max
+      });
+      var label = pull.refreshing ? props.refreshingLabel || "\u5237\u65B0\u4E2D\u2026" : pull.pull > 0 ? props.releaseLabel || "\u677E\u5F00\u5237\u65B0" : "";
+      return h("div", Object.assign({ className: "wbcard-scroll" + (props.className ? " " + props.className : ""), ref }, pull.handlers), [
+        h("div", {
+          className: "wbcard-pull",
+          key: "pull",
+          "data-refreshing": pull.refreshing ? "1" : "0",
+          style: { height: pull.pull ? pull.pull + "px" : "0px" },
+          "aria-hidden": pull.pull || pull.refreshing ? "false" : "true"
+        }, h("span", { className: "wbcard-pull-text" }, label)),
+        h("div", { className: "wbcard-list-body", key: "body" }, props.children)
+      ]);
+    }
     module2.exports = {
       styles: STYLES,
       pageState,
       skeletonRows,
       Card,
-      CardList
+      CardList,
+      CardRow,
+      PullRefresh
     };
   }
 });
@@ -8765,6 +9385,11 @@ var require_styles = __commonJS({
       ".wbt-tacts button.wbt-danger:hover{color:var(--dsw-alias-state-error-primary);background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 12%,transparent)}",
       "@keyframes wbt-fade{from{opacity:0}to{opacity:1}}",
       "@keyframes wbt-slide{from{transform:translateX(-14px);opacity:.5}to{transform:none;opacity:1}}",
+      /* 窄档整屏 sheet：遮罩变页面背景，表单占满可用高度，指纹区固定为内边距。 */
+      ".wbt-modal-mask.is-sheet{align-items:stretch;justify-content:stretch;padding:0;background:var(--wbt-bg)}",
+      ".wbt-modal.wbov-sheet{width:auto;max-width:none;max-height:none;height:100%;border:0;border-radius:0;box-shadow:none;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}",
+      ".wbt-modal.wbov-sheet .wbt-form{grid-template-columns:1fr}",
+      ".wbt-modal.wbov-sheet .wbt-modal-foot,.wbt-modal.wbov-sheet .wbt-formfoot{position:sticky;bottom:0;background:var(--wbt-bg);padding-top:10px}",
       ".wbt-modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}",
       ".wbt-modal{width:560px;max-width:96vw;max-height:90vh;overflow:auto;background-color:var(--wbt-bg);background-image:linear-gradient(var(--wbt-bg),var(--wbt-bg)),linear-gradient(var(--wbt-bg),var(--wbt-bg)),linear-gradient(var(--wbt-bg),var(--wbt-bg));-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);border:1px solid var(--wbt-line);border-radius:14px;box-shadow:0 20px 60px rgba(26,20,12,.3);padding:15px 17px;display:flex;flex-direction:column;gap:11px}",
       ".wbt-modal.wide{width:820px}",
@@ -8846,9 +9471,9 @@ var require_styles = __commonJS({
       '.wbt-countdown .wbt-cd-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}',
       ".wbt-countdown.soon{background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 14%,transparent);border-color:color-mix(in oklab,var(--dsw-alias-state-error-primary) 32%,transparent)}",
       ".wbt-countdown.overdue{color:var(--dsw-alias-label-primary-inverted);background:var(--dsw-alias-state-error-primary);border-color:transparent}",
-      "@media (max-width:760px){.wbt-body{flex-direction:column;gap:8px}.wbt-nav{flex-direction:row;width:100%;flex:0 0 auto;overflow-x:auto;border-right:none;border-bottom:1px solid var(--wbt-line);padding:0 0 6px}.wbt-tab{width:auto;white-space:nowrap;padding:6px 9px}.wbt-tab.on{box-shadow:inset 0 -2px 0 var(--wbt-accent)}.wbt-nav-sep{width:1px;height:18px;flex:none;margin:auto 4px}.wbt-tree-slot{flex:0 0 auto;width:auto;margin-right:0}.wbt-pathrow .wbt-search{flex:1 1 160px;max-width:none}}",
-      "@media (max-width:760px){.wbt-filter-panel{width:100%;flex:0 0 auto;padding:8px;max-height:40%}.wbt-filter-toggle{display:inline-flex}.wbt-filter-panel:not(.expanded) .wbt-filter-content{display:none}.wbt-filter-panel.expanded .wbt-filter-content{padding-top:10px}.wbt-content{width:100%;box-sizing:border-box}}",
-      "@media (max-width:640px){.wbt-form{grid-template-columns:1fr}.wbt-drawer{width:94vw}.wbt-search{width:100%}.wbt-item{padding:9px}.wbt-ops{width:100%;justify-content:flex-end}}",
+      ":where([data-wb-lt760]) .wbt-body{flex-direction:column;gap:8px}:where([data-wb-lt760]) .wbt-nav{flex-direction:row;width:100%;flex:0 0 auto;overflow-x:auto;border-right:none;border-bottom:1px solid var(--wbt-line);padding:0 0 6px}:where([data-wb-lt760]) .wbt-tab{width:auto;white-space:nowrap;padding:6px 9px}:where([data-wb-lt760]) .wbt-tab.on{box-shadow:inset 0 -2px 0 var(--wbt-accent)}:where([data-wb-lt760]) .wbt-nav-sep{width:1px;height:18px;flex:none;margin:auto 4px}:where([data-wb-lt760]) .wbt-tree-slot{flex:0 0 auto;width:auto;margin-right:0}:where([data-wb-lt760]) .wbt-pathrow .wbt-search{flex:1 1 160px;max-width:none}",
+      ":where([data-wb-lt760]) .wbt-filter-panel{width:100%;flex:0 0 auto;padding:8px;max-height:40%}:where([data-wb-lt760]) .wbt-filter-toggle{display:inline-flex}:where([data-wb-lt760]) .wbt-filter-panel:not(.expanded) .wbt-filter-content{display:none}:where([data-wb-lt760]) .wbt-filter-panel.expanded .wbt-filter-content{padding-top:10px}:where([data-wb-lt760]) .wbt-content{width:100%;box-sizing:border-box}",
+      ":where([data-wb-lt640]) .wbt-form{grid-template-columns:1fr}:where([data-wb-lt640]) .wbt-drawer{width:94vw}:where([data-wb-lt640]) .wbt-search{width:100%}:where([data-wb-lt640]) .wbt-item{padding:9px}:where([data-wb-lt640]) .wbt-ops{width:100%;justify-content:flex-end}",
       // ── 插槽贡献：渲染在别的插件的界面里（如邮件详情动作条） ──
       // 那里没有 .wbt-root，--wbt-* 变量不存在，所以每个变量都带主题变量兜底。
       ".wbt-metazone:empty{display:none}",
@@ -8879,6 +9504,9 @@ var require_styles = __commonJS({
       ".wbtc-detail{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto}",
       ".wbtc-pagerinfo{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
       ".wbtc-card{cursor:pointer;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);padding:10px 10px 9px}",
+      // 长按快捷菜单：一列整行按钮，触屏上比网格好点。
+      ".wbtc-actions{display:flex;flex-direction:column;gap:8px;padding:4px 0 calc(8px + var(--wb-safe-bottom,0px))}",
+      ".wbtc-actions .wbt-btn{min-height:var(--wb-btn-toolbar,32px);justify-content:flex-start;padding:0 12px;font-size:14px}",
       ".wbtc-card:hover{border-color:var(--wb-border)}",
       ".wbtc-card-inner{display:flex;align-items:flex-start;gap:8px}",
       ".wbtc-card-body{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}",
@@ -8888,7 +9516,9 @@ var require_styles = __commonJS({
       ".wbtc-card-tags{display:flex;flex-wrap:wrap;gap:4px}",
       ".wbtc-card-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--wb-muted)}",
       ".wbtc-card-ws{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbtc-card-go{flex:none;display:flex;align-items:center;color:var(--wb-muted);padding-top:2px}"
+      ".wbtc-card-go{flex:none;display:flex;align-items:center;color:var(--wb-muted);padding-top:2px}",
+      ,
+      require_overlay().sheetStyles
     ].concat(require_filter_checklist_styles(), require_date_picker_styles()("wbt"), require_switch().styles, require_icon_toggle().styles, require_number_field().styles, require_stepper().styles, require_staged_dialog().styles, require_disclosure_styles(), require_panel_host().styles, require_sheet().styles, require_card_list().styles, require_sticky_bar().styles).join("\n");
   }
 });
@@ -8905,6 +9535,10 @@ var require_timeline_styles = __commonJS({
       ".wbt-timeline-toolbar-main .wbt-timeline-search{flex:1 1 220px;min-width:0}",
       ".wbt-timeline-toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}",
       ".wbt-timeline-columns{display:grid;grid-template-columns:minmax(240px,32%) minmax(0,1fr);gap:12px;align-items:start}",
+      /* 窄档：两列改上下，列表按内容高度、成员占剩余空间，各自滚动。 */
+      ".wbt-compact .wbt-timeline-columns{display:flex;flex-direction:column;gap:12px}",
+      ".wbt-compact .wbt-timeline-left,.wbt-compact .wbt-timeline-right{width:100%;padding:12px}",
+      ".wbt-compact .wbt-timeline-list{max-height:45vh}",
       ".wbt-timeline-left,.wbt-timeline-right{min-width:0;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-card,10px);padding:12px}",
       ".wbt-timeline-search input{min-width:0;flex:1}",
       ".wbt-timeline-list{max-height:840px;overflow:auto;overscroll-behavior:contain}.wbt-timeline-left>.wbt-timeline-list,.wbt-timeline-left>.wbt-err{margin-top:2px}.wbt-timeline-view .wbt-timeline-option{position:relative;box-sizing:border-box;min-height:56px;padding:10px 12px;border:0;border-bottom:1px solid var(--wbt-line);border-radius:var(--wb-radius-sm,6px);display:flex;flex-direction:column;gap:4px;cursor:pointer;color:inherit;background:transparent;background-image:none}",
@@ -8925,8 +9559,8 @@ var require_timeline_styles = __commonJS({
       ".wbt-modal.wide.wbt-timeline-modal{display:flex;flex-direction:column;max-height:90vh;overflow:hidden}.wbt-timeline-modal-body{min-height:0;overflow:auto;flex:1;padding:12px}.wbt-timeline-member-section{min-width:0;margin-top:12px}.wbt-timeline-member-scroll{max-height:40vh;overflow:auto;overscroll-behavior:contain}.wbt-timeline-pick{border-top:1px solid var(--wbt-line);padding-top:12px;margin-top:12px}.wbt-timeline-empty{padding:12px 0}.wbt-picker-selected{font-size:12px;margin:6px 0;min-height:16px}.wbt-picker-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-sm,6px);padding:4px;background:var(--wbt-surface)}.wbt-picker-note{margin:6px;font-size:12px;opacity:.7}.wbt-picker-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:6px 8px;border:0;border-radius:var(--wb-radius-sm,6px);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}.wbt-picker-opt:hover,.wbt-picker-opt:focus-visible{background:color-mix(in oklab,var(--wbt-accent) 12%,transparent)}.wbt-picker-opt:focus-visible{outline:2px solid var(--wbt-accent);outline-offset:-2px}.wbt-picker-opt.selected{background:color-mix(in oklab,var(--wbt-accent) 16%,transparent);font-weight:600}.wbt-picker-opt-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbt-picker-opt-count{font-size:11px;opacity:.6;white-space:nowrap}.wbt-timeline-confirm{padding:12px;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-card,10px);margin:8px 0;line-height:1.6;background:var(--wbt-surface)}.wbt-timeline-confirm .wbt-btn{margin:8px 8px 0 0}",
       ".wbt-timeline-desc.expanded{max-height:none}.wbt-timeline-selected{min-width:0;overflow-wrap:anywhere;flex:1}.wbt-modal-foot.wbt-timeline-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}.wbt-timeline-modal .wbt-empty{padding:12px;margin:8px 0;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-card,10px);background:var(--wbt-surface);line-height:1.6}",
       // 窄屏：搜索独占一行，操作按钮靠左并允许换行，避免「刷新」被推出屏幕。
-      "@media(max-width:600px){.wbt-timeline-toolbar{flex-direction:column;align-items:stretch}.wbt-timeline-toolbar-main{flex:1 1 100%}.wbt-timeline-toolbar-main .wbt-timeline-search{flex:1 1 100%}.wbt-timeline-toolbar-actions{margin-left:0;justify-content:flex-start;gap:6px}.wbt-timeline-toolbar-actions .wbt-btn{padding-left:10px;padding-right:10px}}",
-      "@media(max-width:720px){.wbt-timeline-selected{flex:1 1 100%}.wbt-picker-list{max-height:180px}.wbt-timeline-columns{grid-template-columns:1fr}.wbt-timeline-toolbar-main{flex:1 1 100%}.wbt-timeline-toolbar-actions{flex:1 1 100%;justify-content:flex-end;margin-left:0}.wbt-timeline-list{max-height:320px}.wbt-timeline-toolbar{flex-wrap:wrap}.wbt-timeline-member-row{grid-template-columns:76px 8px minmax(0,1fr) auto 28px;gap:4px}.wbt-timeline-left,.wbt-timeline-right{padding:12px}.wbt-timeline-date{font-size:10.5px}.wbt-timeline-member-row>.wbt-badge{font-size:10.5px;padding:2px 4px}.wbt-timeline-actions>.wbt-act-del{margin-left:0}.wbt-timeline-id{max-width:140px}}"
+      ":where([data-wb-lt600]) .wbt-timeline-toolbar{flex-direction:column;align-items:stretch}:where([data-wb-lt600]) .wbt-timeline-toolbar-main{flex:1 1 100%}:where([data-wb-lt600]) .wbt-timeline-toolbar-main .wbt-timeline-search{flex:1 1 100%}:where([data-wb-lt600]) .wbt-timeline-toolbar-actions{margin-left:0;justify-content:flex-start;gap:6px}:where([data-wb-lt600]) .wbt-timeline-toolbar-actions .wbt-btn{padding-left:10px;padding-right:10px}",
+      ":where([data-wb-lt720]) .wbt-timeline-selected{flex:1 1 100%}:where([data-wb-lt720]) .wbt-picker-list{max-height:180px}:where([data-wb-lt720]) wbt-timeline-toolbar-main{flex:1 1 100%}:where([data-wb-lt720]) .wbt-timeline-toolbar-actions{flex:1 1 100%;justify-content:flex-end;margin-left:0}:where([data-wb-lt720]) .wbt-timeline-list{max-height:320px}:where([data-wb-lt720]) .wbt-timeline-toolbar{flex-wrap:wrap}:where([data-wb-lt720]) .wbt-timeline-member-row{grid-template-columns:76px 8px minmax(0,1fr) auto 28px;gap:4px}:where([data-wb-lt720]) .wbt-timeline-left, :where([data-wb-lt720]) .wbt-timeline-right{padding:12px}:where([data-wb-lt720]) .wbt-timeline-date{font-size:10.5px}:where([data-wb-lt720]) .wbt-timeline-member-row>.wbt-badge{font-size:10.5px;padding:2px 4px}:where([data-wb-lt720]) .wbt-timeline-actions>.wbt-act-del{margin-left:0}:where([data-wb-lt720]) .wbt-timeline-id{max-width:140px}"
     ].join("\n");
   }
 });
@@ -12415,6 +13049,7 @@ var require_tasks_state = __commonJS({
       var cfg = ctx.cfg || {};
       var viewParams = ctx.viewParams;
       var lang = ctx.lang === "en" ? "en" : "zh";
+      var compact = ctx.compact === true;
       var t = ctx.t;
       var allTables = ctx.allTables;
       var treeWalk = ctx.treeWalk;
@@ -12998,6 +13633,7 @@ var require_tasks_state = __commonJS({
         lang,
         cfg,
         cfgConfirm,
+        compact,
         tree,
         expanded,
         target,
@@ -13189,10 +13825,12 @@ var require_tasks_overlays = __commonJS({
       var ownership = require_ownership();
       return function renderOverlays(m) {
         var t = m.t;
+        var sheet = m.compact === true;
         var api = m.api;
         var lang = m.lang;
         return h("div", { className: "wbt-overlays", style: { display: "contents" } }, [
           m.createState ? h(CreateModal, {
+            sheet,
             key: (m.createState.source || "0") + "-" + (m.createState.originTask && m.createState.originTask.id || ""),
             t,
             api,
@@ -13217,6 +13855,7 @@ var require_tasks_overlays = __commonJS({
             }
           }) : null,
           m.timelineTask ? h(TimelineModal, {
+            sheet,
             key: m.timelineTask.id,
             t,
             api,
@@ -13281,6 +13920,7 @@ var require_tasks_overlays = __commonJS({
             }
           }) : null,
           m.nodeModal ? h(NodeModal, {
+            sheet,
             key: "node-" + (m.nodeModal.node ? m.nodeModal.node.id : "new"),
             t,
             api,
@@ -13293,6 +13933,7 @@ var require_tasks_overlays = __commonJS({
             onSaved: m.nodeSaved
           }) : null,
           m.editTask ? h(EditModal, {
+            sheet,
             key: "edit-" + m.editTask.id,
             t,
             api,
@@ -13310,6 +13951,7 @@ var require_tasks_overlays = __commonJS({
             }
           }) : null,
           m.doneTask ? h(DoneModal, {
+            sheet,
             key: m.doneTask.id,
             t,
             api,
@@ -13330,6 +13972,7 @@ var require_tasks_overlays = __commonJS({
             }
           }) : null,
           m.selectedOpen && m.batchMode ? h(BatchModal, {
+            sheet,
             key: m.batchMode,
             t,
             api,
@@ -13778,6 +14421,44 @@ var require_tasks_compact_view = __commonJS({
             return h("div", { className: "wbtc-sheet" }, m.filterPanel);
           } });
         }
+        function openActions(task) {
+          var active = task.status === 0 || task.status === 4;
+          var actions = [
+            { key: "edit", label: t.edit, run: function() {
+              m.setEditTask(task);
+            } },
+            active ? { key: "done", label: t.complete, run: function() {
+              m.setDoneTask(task);
+            } } : null,
+            { key: "timeline", label: t.timeline, run: function() {
+              m.setTimelineTask(task);
+            } },
+            { key: "select", label: t.select, run: function() {
+              m.setSelectionMode(true);
+              m.toggleSelect(task);
+            } },
+            { key: "del", label: t.del, run: function() {
+              m.deleteTask(task);
+            }, danger: true }
+          ].filter(Boolean);
+          store.push({
+            id: "actions-" + task.id,
+            kind: "bottom",
+            title: task.title || t.editTitle,
+            render: function(panel) {
+              return h("div", { className: "wbtc-actions" }, actions.map(function(item) {
+                return h("button", {
+                  key: item.key,
+                  className: "wbt-btn" + (item.danger ? " danger" : ""),
+                  onClick: function() {
+                    panel.close();
+                    item.run();
+                  }
+                }, item.label);
+              }));
+            }
+          });
+        }
         function openDetail(task) {
           store.push({
             id: "detail-" + task.id,
@@ -13820,7 +14501,17 @@ var require_tasks_compact_view = __commonJS({
             }
           }, h(Icon2, { name: "refresh", size: 16 }))
         );
-        var list = h(CL.CardList, {
+        var list = h(CL.PullRefresh, {
+          h,
+          React,
+          // 下拉刷新同时刷列表与标签导航：窄屏没有刷新按钮的位置感，手势就是主入口。
+          onRefresh: function() {
+            m.refreshList();
+            m.refreshTagNav();
+          },
+          refreshingLabel: t.refreshing,
+          releaseLabel: t.releaseRefresh
+        }, h(CL.CardList, {
           h,
           React,
           items: m.data.records || [],
@@ -13831,17 +14522,17 @@ var require_tasks_compact_view = __commonJS({
           keyOf: function(task) {
             return task.id;
           },
+          onItemClick: function(task, event) {
+            if (event && event.target && event.target.closest && event.target.closest("input,button,select,.wbt-tag")) return;
+            openDetail(task);
+          },
+          onItemLongPress: function(task) {
+            openActions(task);
+          },
           renderItem: function(task) {
-            return h(
-              "div",
-              { className: "wbtc-card", onClick: function(e) {
-                if (e.target.closest("input,button,select,.wbt-tag")) return;
-                openDetail(task);
-              } },
-              h(TaskCardCompact, cardProps(task))
-            );
+            return h("div", { className: "wbtc-card" }, h(TaskCardCompact, cardProps(task)));
           }
-        });
+        }));
         var sticky = m.selectionMode ? h(SB.StickyBar, {
           h,
           tone: "accent",
@@ -13940,6 +14631,7 @@ var require_tasks_view = __commonJS({
       function TasksViewBody(props) {
         var lang = props.lang === "en" ? "en" : "zh";
         var t = COPY[lang];
+        var compact = !!COMPACT_VARIANTS[String(props.variant || "")];
         var model = useTasksState({
           React,
           api: props.api,
@@ -13953,9 +14645,9 @@ var require_tasks_view = __commonJS({
           Icon: deps.Icon,
           TreeNode: deps.TreeNode,
           TagFilter: deps.TagFilter,
-          injectCss: deps.injectCss
+          injectCss: deps.injectCss,
+          compact
         });
-        var compact = !!COMPACT_VARIANTS[String(props.variant || "")];
         return compact ? h(TasksCompactView, { model, h, variant: props.variant }) : TasksWideLayout({ model, h });
       }
       return TasksView;
@@ -14115,6 +14807,7 @@ var require_timeline_view = __commonJS({
     module2.exports = function(deps) {
       var React = deps.React, h = React.createElement, COPY = deps.COPY;
       var controls = require_timeline_controls()(React), AddMembers = require_timeline_add_members()(React);
+      var DV = require_display_variants();
       var Merge = require_timeline_merge()(React);
       var MemberRows = require_timeline_member_rows()(React, deps.statusInfo);
       var TaskPreview = require_task_preview()(React, deps.TaskItem);
@@ -14144,6 +14837,7 @@ var require_timeline_view = __commonJS({
       }
       function TimelineView(props) {
         var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang], api = props.api;
+        var compact = DV.isCompact(props.display);
         var tr = require_timeline_copy()(t);
         var queryS = React.useState(""), query = queryS[0], setQuery = queryS[1];
         var draftS = React.useState(""), draft = draftS[0], setDraft = draftS[1];
@@ -14341,7 +15035,7 @@ var require_timeline_view = __commonJS({
         }
         return h(
           "div",
-          { className: "wbt-root wbt-timeline-view" },
+          { className: "wbt-root wbt-timeline-view" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
           h(
             "div",
             { className: "wbt-timeline-toolbar" },
@@ -15095,7 +15789,7 @@ var require_timeline_view = __commonJS({
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.14.4",
+    version: "5.15.1",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

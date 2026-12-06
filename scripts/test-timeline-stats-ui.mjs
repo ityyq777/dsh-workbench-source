@@ -133,7 +133,8 @@ const base = {
   assert.ok(source.includes(".@-tl-table thead th{position:sticky"), "表头要粘顶");
   assert.ok(source.includes(".@-tl-row.alt td"), "需要斑马纹");
   assert.ok(source.includes(".@-tl-rate.full .@-tl-rate-fill"), "完成率要有满档颜色");
-  assert.ok(source.includes("@media (max-width:760px){.@-tl-table{min-width:620px}"), "窄屏要横向可滚");
+  assert.ok(source.includes(":where([data-wb-lt760]) .@-tl-table{min-width:620px}"), "窄屏要横向可滚（走宿主阶梯属性）");
+  assert.ok(!/@media\s*\(\s*max-width/.test(source), "插件样式不得再写视口断点");
   // 新增的 -tl- 规则里不允许出现裸色值（十六进制只准出现在 var() 的兜底里）。
   const block = source.slice(source.indexOf('".@-tl-limit{'), source.indexOf('".@-tl-limit{') + 6000);
   const bare = block.replace(/var\(--[^)]*\)/g, "TOKEN").match(/#[0-9a-fA-F]{3,8}/g) || [];

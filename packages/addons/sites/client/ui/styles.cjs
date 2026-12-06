@@ -196,11 +196,11 @@ module.exports = [
     ".wbs-card-detail{border-top:1px solid var(--wbs-line);padding-top:8px;overflow-x:auto}",
     ".wbs-tree-sheet .wbs-tree{width:auto;height:auto;max-height:none;border:0;background:transparent}",
     /* 窄屏：站点表只留勾选、站点、操作三列，标签与创建/更新时间下放到展开行。 */
-    "@media(max-width:600px){.wbs-table{min-width:0;table-layout:auto}.wbs-table colgroup{display:none}"
-      + ".wbs-c-tags,.wbs-c-create,.wbs-c-update{display:none}"
-      + ".wbs-table th,.wbs-table td{padding-left:8px;padding-right:8px}"
-      + ".wbs-site-desc{white-space:normal;overflow-wrap:anywhere}"
-      + ".wbs-actions{flex-wrap:wrap;gap:4px}}",
-    "@media(max-width:860px){.wbs-body{height:auto;min-height:0}.wbsplit{flex-direction:column}.wbsplit-handle{display:none}.wbs-tree{width:100%;height:auto;max-height:220px}.wbs-main{min-width:0;width:100%}.wbs-root{min-height:0}}",
-    "@media(max-width:600px){.wbs-linkrow{grid-template-columns:1fr 1fr}.wbs-modal{padding:14px}}",
+    ":where([data-wb-lt600]) .wbs-table{min-width:0;table-layout:auto}:where([data-wb-lt600]) .wbs-table colgroup{display:none}:where([data-wb-lt600]) "
+      + ".wbs-c-tags, :where([data-wb-lt600]) .wbs-c-create, :where([data-wb-lt600]) .wbs-c-update{display:none}:where([data-wb-lt600]) "
+      + ".wbs-table th, :where([data-wb-lt600]) .wbs-table td{padding-left:8px;padding-right:8px}:where([data-wb-lt600]) "
+      + ".wbs-site-desc{white-space:normal;overflow-wrap:anywhere}:where([data-wb-lt600]) "
+      + ".wbs-actions{flex-wrap:wrap;gap:4px}",
+    ":where([data-wb-lt860]) .wbs-body{height:auto;min-height:0}:where([data-wb-lt860]) .wbsplit{flex-direction:column}:where([data-wb-lt860]) .wbsplit-handle{display:none}:where([data-wb-lt860]) .wbs-tree{width:100%;height:auto;max-height:220px}:where([data-wb-lt860]) .wbs-main{min-width:0;width:100%}:where([data-wb-lt860]) .wbs-root{min-height:0}",
+    ":where([data-wb-lt600]) .wbs-linkrow{grid-template-columns:1fr 1fr}:where([data-wb-lt600]) .wbs-modal{padding:14px}",
 ].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/filter-checklist-styles.cjs")).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles).concat([require("../../../lib/date-picker-styles.cjs")("wbs")]).concat(require("../../../lib/icon-toggle.cjs").styles).concat(require("../../../lib/split-panel.cjs").styles).concat(require("../../../lib/panel-host.cjs").styles).join("\n");

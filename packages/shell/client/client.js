@@ -2268,10 +2268,33 @@ var require_config_scheme_bar = __commonJS({
   }
 });
 
+// packages/addons/lib/density-tokens.cjs
+var require_density_tokens = __commonJS({
+  "packages/addons/lib/density-tokens.cjs"(exports2, module2) {
+    "use strict";
+    var CSS2 = [
+      // 基础尺寸：全仓唯一允许出现控件高度像素的地方。
+      ":root{--wb-ctl-h-xs:22px;--wb-ctl-h-sm:26px;--wb-ctl-h-md:32px;--wb-ctl-h-lg:40px;--wb-ctl-h-xl:46px;--wb-ctl-px-xs:6px;--wb-ctl-px-sm:10px;--wb-ctl-px-md:14px;--wb-ctl-px-lg:18px;--wb-ctl-font-sm:11px;--wb-ctl-font-md:12px;--wb-ctl-font-lg:13px}",
+      // 缺省密度 = comfortable：没有 [data-wb-density] 时（独立预览页、老宿主）也有一组合法映射。
+      ':root,[data-wb-density="comfortable"]{--wb-btn-primary:var(--wb-ctl-h-lg);--wb-btn-toolbar:var(--wb-ctl-h-md);--wb-btn-row:var(--wb-ctl-h-sm);--wb-btn-icon:var(--wb-ctl-h-md);--wb-field-h:var(--wb-ctl-h-md);--wb-gap-block:14px;--wb-font-body:var(--wb-ctl-font-md)}',
+      // 桌面大屏：更紧的间距，控件高度下降一档。
+      '[data-wb-density="compact"]{--wb-btn-primary:var(--wb-ctl-h-md);--wb-btn-toolbar:var(--wb-ctl-h-sm);--wb-btn-row:var(--wb-ctl-h-xs);--wb-btn-icon:var(--wb-ctl-h-sm);--wb-field-h:var(--wb-ctl-h-sm);--wb-gap-block:10px;--wb-font-body:var(--wb-ctl-font-md)}',
+      // 显式声明的宽松档：只放大尺寸与间距，不引入第三套结构。
+      '[data-wb-density="spacious"]{--wb-btn-primary:var(--wb-ctl-h-xl);--wb-btn-toolbar:var(--wb-ctl-h-lg);--wb-btn-row:var(--wb-ctl-h-md);--wb-btn-icon:var(--wb-ctl-h-lg);--wb-field-h:var(--wb-ctl-h-lg);--wb-gap-block:18px;--wb-font-body:var(--wb-ctl-font-lg)}',
+      // 触控底线：粗指针设备上把按钮撑到 32px，宽档（fine pointer）像素不变。
+      '[data-wb-pointer="coarse"] :is(button,[role="button"],input[type="button"],input[type="submit"],select){min-height:var(--wb-ctl-h-md);min-width:var(--wb-ctl-h-sm)}',
+      // 触控端表单控件同样不能低于 32px，否则点按会漏。
+      '[data-wb-pointer="coarse"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){min-height:var(--wb-ctl-h-md)}'
+    ].join("\n");
+    module2.exports = CSS2;
+  }
+});
+
 // packages/addons/lib/client-base-styles.cjs
 var require_client_base_styles = __commonJS({
   "packages/addons/lib/client-base-styles.cjs"(exports2, module2) {
     "use strict";
+    var DENSITY = require_density_tokens();
     var SECRET_FIELD = [
       ".wb-secret-field{position:relative;display:flex;align-items:center;min-width:0}",
       ".wb-secret-field input{flex:1 1 auto;min-width:0;padding-right:34px}",
@@ -2285,8 +2308,10 @@ var require_client_base_styles = __commonJS({
     module2.exports = function baseStyles(prefix) {
       var p = String(prefix || "wb");
       var s = "." + p;
-      return SECRET_FIELD.concat(STATE_STYLES(p), [
-        s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
+      return [DENSITY].concat(SECRET_FIELD, STATE_STYLES(p), [
+        // 视图根容器：填满 wb-view-host 的剩余高度，自己可以有滚动能力（页面里没有内部滚动槽时它就是唯一滚动层）。
+        // 不再写 height:100%：父级是 flex 列时 flex:1 才能正确解析，写死 100% 在 auto 高度父级里会被忽略。
+        s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;flex:1;min-height:0;box-sizing:border-box}",
         s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
         s + "-title{font-size:16px;font-weight:650;margin:0}",
         s + "-sub{font-size:12px;color:var(--wb-muted);margin:2px 0 0}",
@@ -2296,12 +2321,13 @@ var require_client_base_styles = __commonJS({
         s + "-kpi{font-size:22px;font-weight:700;line-height:1.2}" + s + "-kpi-label{font-size:12px;color:var(--wb-muted)}",
         s + "-table{width:100%;border-collapse:collapse;font-size:12px}" + s + "-table th," + s + "-table td{padding:7px 8px;border-bottom:1px solid var(--wb-border);text-align:left;vertical-align:top}",
         s + "-table th{font-weight:600;color:var(--wb-muted);white-space:nowrap}",
-        s + "-btn{border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer}",
+        // 按钮尺寸只引用语义 token：具体多大由密度层决定，插件不再各写一遍 padding。
+        s + "-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:7px;min-height:var(--wb-btn-toolbar,26px);padding:0 var(--wb-ctl-px-sm,10px);font-size:var(--wb-ctl-font-md,12px);line-height:1.1;cursor:pointer}",
         s + "-btn:hover:not(:disabled){border-color:var(--wb-accent)}" + s + "-btn:disabled{opacity:.5;cursor:default}",
         s + "-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted)}",
         s + "-btn.danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 35%,transparent)}",
         s + "-field{display:flex;flex-direction:column;gap:4px;font-size:12px}" + s + "-label{font-weight:600}",
-        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border);border-radius:7px;padding:6px 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:0}",
+        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border);border-radius:7px;min-height:var(--wb-field-h,26px);padding:0 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:0}",
         s + "-hint{color:var(--wb-muted);font-size:11px}" + s + "-notice{padding:8px 10px;border-radius:8px;font-size:12px;background:color-mix(in oklab,var(--wb-accent) 9%,transparent);color:var(--dsw-alias-label-primary,inherit)}",
         s + "-notice.error{background:color-mix(in oklab,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}" + s + "-notice.ok{background:color-mix(in oklab,var(--wb-ok) 10%,transparent);color:var(--wb-ok)}",
         s + "-empty{padding:18px;text-align:center;color:var(--wb-muted);font-size:12px;border:1px dashed var(--wb-border);border-radius:8px}",
@@ -2312,7 +2338,9 @@ var require_client_base_styles = __commonJS({
         s + "-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}",
         // 窄屏：页面容器不再自带左右内边距（宿主的 .wb-immersive-main 已经给过），
         // 卡片与栅格收紧，把宽度尽量留给内容——窄屏下两侧留白比桌面更影响可读性。
-        "@media(max-width:760px){" + s + "-wrap{padding:0 0 8px;gap:10px}" + s + "-card{padding:12px;border-radius:10px}" + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}" + s + "-form{grid-template-columns:minmax(0,1fr)}" + s + "-title{font-size:15px}" + s + "-btn." + s + "-icon-text ." + s + "-btn-label{display:none}" + s + "-btn." + s + "-icon-text{padding-left:8px;padding-right:8px}" + s + "-table-wrap{overflow-x:auto;max-width:100%}" + s + "-table{width:max-content;min-width:100%}}button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}@media(max-width:420px){" + s + "-wrap{padding:0 0 6px}" + s + "-card{padding:10px}" + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}"
+        // 窄档不加整段媒体查询：宿主编译出的 data-wb-lt* 属性就是「可用宽度 < N」的布尔事实，
+        // 这样阈值只出现在宿主一处，插件与共享层都只表达「窄到什么程度」。
+        ":where([data-wb-lt760]) " + s + "-wrap{padding:0 0 8px;gap:10px}:where([data-wb-lt760]) " + s + "-card{padding:12px;border-radius:10px}:where([data-wb-lt760]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}:where([data-wb-lt760]) " + s + "-form{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) " + s + "-title{font-size:15px}:where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text ." + s + "-btn-label{display:none}:where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text{padding-left:8px;padding-right:8px}:where([data-wb-lt760]) " + s + "-table-wrap{overflow-x:auto;max-width:100%}:where([data-wb-lt760]) " + s + "-table{width:max-content;min-width:100%}button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}:where([data-wb-lt420]) " + s + "-wrap{padding:0 0 6px}:where([data-wb-lt420]) " + s + "-card{padding:10px}:where([data-wb-lt420]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}"
       ]);
     };
     module2.exports.secretFieldStyles = SECRET_FIELD;
@@ -2406,8 +2434,8 @@ var require_stepper = __commonJS({
       ".wbctl-step-hint{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:400;opacity:.62}",
       ".wbctl-step-opt{flex:none;font-size:10px;font-weight:400;opacity:.55}",
       // 窄屏先藏提示，标题仍占满整行；再窄就把标题折行，宁可变高也不截字。
-      "@media (max-width:760px){.wbctl-step-list{flex-wrap:wrap}.wbctl-step{padding:6px 7px;font-size:11.5px}.wbctl-step-hint,.wbctl-step-opt{display:none}.wbctl-step-index{width:18px;height:18px;font-size:10px}}",
-      "@media (max-width:520px){.wbctl-step-list{gap:4px}.wbctl-step-label{white-space:normal;overflow-wrap:anywhere}.wbctl-step{gap:5px}}",
+      ":where([data-wb-lt760]) .wbctl-step-list{flex-wrap:wrap}:where([data-wb-lt760]) .wbctl-step{padding:6px 7px;font-size:11.5px}:where([data-wb-lt760]) .wbctl-step-hint, :where([data-wb-lt760]) .wbctl-step-opt{display:none}:where([data-wb-lt760]) .wbctl-step-index{width:18px;height:18px;font-size:10px}",
+      ":where([data-wb-lt520]) .wbctl-step-list{gap:4px}:where([data-wb-lt520]) .wbctl-step-label{white-space:normal;overflow-wrap:anywhere}:where([data-wb-lt520]) .wbctl-step{gap:5px}",
       "@media (prefers-reduced-motion:reduce){.wbctl-step{transition:none}}"
     ];
     module2.exports = { Steps, stepState, styles: STYLES };
@@ -2447,7 +2475,7 @@ var require_body_styles = __commonJS({
 // packages/addons/lib/visual-tokens.cjs
 var require_visual_tokens = __commonJS({
   "packages/addons/lib/visual-tokens.cjs"(exports2, module2) {
-    module2.exports = `
+    module2.exports = require_density_tokens() + `
 :where(.wbt-root,.wbi-root,.wbi-cfg,.wbt-data,.wbs-data,.wbg-data,.wbi-data,.wb-desc){--wb-radius-sm:8px;--wb-radius-card:12px;--wb-space-sm:8px;--wb-space-md:14px;--wb-border:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-description-bg:color-mix(in oklab,var(--dsw-alias-brand-primary,#5b7fd6) 7%,transparent);--wb-description-line:color-mix(in oklab,var(--dsw-alias-brand-primary,#5b7fd6) 34%,transparent);--wb-motion:140ms;--wb-btn-bg:transparent;--wb-btn-hover-bg:color-mix(in oklab,currentColor 6%,transparent);--wb-btn-active-bg:color-mix(in oklab,currentColor 11%,transparent);--wb-btn-primary-bg:var(--dsw-alias-brand-primary,#2563eb);--wb-btn-primary-fg:var(--dsw-alias-label-primary-inverted,#fff);--wb-btn-danger-fg:var(--dsw-alias-state-error-primary,#b91c1c);--wb-btn-size-sm:32px;--wb-btn-focus:2px solid var(--dsw-alias-brand-primary,#2563eb);--wb-btn-focus-offset:2px}
 .wb-desc{background:var(--wb-description-bg);border-left-color:var(--wb-description-line);border-radius:0 var(--wb-radius-sm) var(--wb-radius-sm) 0}
 `;
@@ -2635,6 +2663,11 @@ var require_overlay = __commonJS({
     "use strict";
     var defaultReact = require("react");
     var FOCUSABLE = "button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]";
+    var SHEET_STYLES = [
+      ".wbov-mask.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
+      ".wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
+      ".wbov-sheet>*{max-width:100%}"
+    ].join("\n");
     module2.exports = function createOverlay(options) {
       var opts = options || {};
       var React = opts.React || defaultReact;
@@ -2699,10 +2732,11 @@ var require_overlay = __commonJS({
           }
         }
         var labelledBy = ariaLabelledByOf(props);
+        var sheet = props.sheet === true;
         return h2(
           "div",
           {
-            className: maskClass,
+            className: maskClass + (sheet ? " is-sheet" : ""),
             onMouseDown: function(e) {
               var allowed = props.closeOnMask !== void 0 ? props.closeOnMask : closeOnMask(props);
               if (e.target === e.currentTarget && props.onClose && allowed) props.onClose();
@@ -2711,7 +2745,7 @@ var require_overlay = __commonJS({
           h2(
             tag,
             {
-              className: dialogClass + dialogClassOf(props),
+              className: dialogClass + dialogClassOf(props) + (sheet ? " wbov-sheet" : ""),
               role: "dialog",
               "aria-modal": true,
               "aria-label": labelledBy ? null : ariaLabelOf(props),
@@ -2727,6 +2761,7 @@ var require_overlay = __commonJS({
       }
       return Modal;
     };
+    module2.exports.sheetStyles = SHEET_STYLES;
   }
 });
 
@@ -3012,7 +3047,7 @@ var require_staged_dialog = __commonJS({
       // 两列字段布局：内容多的弹窗不再单列拉长，窄屏回落单列。
       ".wbctl-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}",
       ".wbctl-form>.full{grid-column:1/-1}",
-      "@media (max-width:760px){.wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}.wbctl-form{grid-template-columns:1fr}.wbctl-form>.full{grid-column:auto}}",
+      ":where([data-wb-lt760]) .wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}:where([data-wb-lt760]) .wbctl-form{grid-template-columns:1fr}:where([data-wb-lt760]) .wbctl-form>.full{grid-column:auto}",
       "@media (prefers-reduced-motion:reduce){.wbctl-btn{transition:none}}"
     ];
     module2.exports = {
@@ -3294,13 +3329,21 @@ var require_styles3 = __commonJS({
       // macOS 的宿主 chrome 把顶部条带标成 drag 区，Electron 按图层几何计算拖拽区，
       // 覆盖在 drag 区上的元素若不声明 no-drag，点击会被当成拖窗口，
       // 「返回首页」按钮就永远收不到 click。工具栏空白段再恢复 drag（按钮另有 no-drag 规则）。
-      ".wb-immersive{position:fixed;inset:0;z-index:700;height:100vh;box-sizing:border-box;padding:0;background:var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,#faf7ea));backdrop-filter:saturate(1.05) blur(10px);overflow:hidden;-webkit-app-region:no-drag}",
+      // 页面范围链的唯一高度定义点：移动端浏览器地址栏收放会让 100vh 溢出，先给 vh 兜底再覆盖 dvh。
+      ".wb-immersive{position:fixed;inset:0;z-index:700;height:100vh;height:100dvh;box-sizing:border-box;padding:0;background:var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,#faf7ea));backdrop-filter:saturate(1.05) blur(10px);overflow:hidden;-webkit-app-region:no-drag}",
       ".wb-immersive-bar{position:relative;display:flex;align-items:center;gap:10px;padding:calc(9px + var(--dsh-frame-top-clearance,0px)) 22px 9px;border-bottom:1px solid var(--wb-line);flex:none;background:transparent;-webkit-app-region:no-drag}",
       ".wb-immersive-bar .wb-immersive-title{cursor:default;user-select:none}",
       ".wb-immersive-bar button,.wb-immersive-bar a,.wb-immersive-bar input,.wb-immersive-bar select,.wb-immersive-bar textarea,.wb-immersive-bar [role=button]{-webkit-app-region:no-drag}",
       ".wb-immersive-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;opacity:.85}",
       ".wb-immersive-title .wb-home-icon{width:24px;height:24px;border-radius:7px;font-size:12px}",
-      ".wb-immersive-main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 24px 24px}",
+      // 中间层只传递剩余空间、自己不滚；滚动落在一个叶子槽位上（宿主页是 .wb-inner，插件页是视图内部的列表槽位）。
+      ".wb-immersive-main{flex:1;min-height:0;overflow:hidden;overscroll-behavior:contain;padding:18px 24px 24px;display:flex;flex-direction:column}",
+      ".wb-immersive-main>.wb-inner{height:100%;min-height:0;overflow:auto}",
+      // 插件视图页由视图自己管滚动，.wb-inner 这一层不再插一手（否则又变成两层都能滚）。
+      ".wb-immersive-main>.wb-inner.wb-view{overflow:hidden}",
+      ".wb-view-host{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
+      ".wb-view-host[hidden]{display:none}",
+      ".wb-view-host>*{flex:1;min-height:0;max-width:100%}",
       ".wb-immersive-main>.wb-inner{max-width:none}",
       // .wb-fill：页面根节点声明“我自己管滚动，请把整块可用高度给我”（三栏/双栏工作区这类应用式布局用）
       ".wb-immersive-main:has(.wb-fill)>.wb-inner{height:100%}",
@@ -3570,7 +3613,7 @@ var require_styles3 = __commonJS({
       ".wb-root .wbm-rail-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--wb-muted)}",
       ".wb-root .wbm-rail-stats b{font-size:15px;color:inherit;font-variant-numeric:tabular-nums;margin-right:2px}",
       ".wb-root .wbm-rail-tip{font-size:11.5px;line-height:1.55;color:var(--wb-muted);opacity:.8;padding:0 4px}",
-      ".wb-root .wbm-pane{border:1px solid var(--wb-border);border-radius:var(--wb-radius-card);background:var(--wb-card);min-width:0;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 250px)}",
+      ".wb-root .wbm-pane{border:1px solid var(--wb-border);border-radius:var(--wb-radius-card);background:var(--wb-card);min-width:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}",
       ".wb-root .wbm-pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--wb-border);font-size:12px;background:color-mix(in oklab,currentColor 2%,transparent)}",
       ".wb-root .wbm-list{display:flex;flex-direction:column;overflow:auto;min-height:0}",
       ".wb-root .wbm-list-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;text-align:left;border:0;border-bottom:1px solid color-mix(in oklab,var(--wb-border) 65%,transparent);background:transparent;color:inherit;font:inherit;padding:11px 14px;cursor:pointer;transition:background .12s ease}",
@@ -3641,7 +3684,7 @@ var require_styles3 = __commonJS({
       // 宿主统一配置中心：主从布局——左侧域目录（sticky、可滚动），右侧只放当前域，页面高度不随域数增长。
       ".wbh-domains-config{display:flex;flex-direction:column;gap:12px}",
       ".wbh-domains-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:12px;align-items:start}",
-      ".wbh-domain-list{display:flex;flex-direction:column;gap:2px;position:sticky;top:8px;max-height:calc(100vh - 220px);overflow:auto;padding:5px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
+      ".wbh-domain-list{display:flex;flex-direction:column;gap:2px;position:sticky;top:8px;overflow:auto;padding:5px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
       ".wbh-domain-item{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;padding:7px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s ease,border-color .12s ease}",
       ".wbh-domain-item:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
       ".wbh-domain-item[aria-selected=true]{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 32%,var(--wb-line))}",
@@ -3933,7 +3976,8 @@ var require_styles3 = __commonJS({
     ].join("\n");
     var AUTO_CSS = require_styles2();
     var DISC_CSS = require_disclosure_styles();
-    module2.exports = CSS2 + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS;
+    var DENSITY_CSS = require_density_tokens();
+    module2.exports = CSS2 + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS;
   }
 });
 
@@ -4878,7 +4922,7 @@ var require_action_schema_style = __commonJS({
         // 多域布局（宿主「Action 权限」页）：左侧域清单 + 右侧所选域的 action 清单。
         "." + P + "-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:14px;align-items:start;width:100%;min-width:0}",
         "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0}",
-        "." + P + "-domains{display:flex;flex-direction:column;gap:1px;border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));padding:6px;min-width:0;max-height:calc(100vh - 220px);overflow:auto;position:sticky;top:12px}",
+        "." + P + "-domains{display:flex;flex-direction:column;gap:1px;border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));padding:6px;min-width:0;position:sticky;top:12px}",
         "." + P + "-domains-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}",
         "." + P + "-domains-title{font-size:11px;font-weight:620;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit)}",
         "." + P + "-domain{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;font-size:12.5px;color:inherit;cursor:pointer;min-width:0}",
@@ -4924,10 +4968,10 @@ var require_action_schema_style = __commonJS({
         "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
         // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
         // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
-        "@media(max-width:760px){." + P + "-split{grid-template-columns:minmax(0,1fr)}." + P + "-domains{position:static;max-height:180px}." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}." + P + "-search{grid-column:1/-1}." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}." + P + "-toolbar select{width:100%;min-width:0}." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}." + P + "-origins{justify-content:flex-start}." + P + "-table{display:block}." + P + "-table thead{display:none}." + P + "-table tbody{display:block}." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}." + P + "-table tr:first-child{border-top:0;padding-top:2px}." + P + "-table tr:last-child{padding-bottom:2px}." + P + "-table td{display:block;border:0;padding:0;min-width:0}." + P + "-table td:empty{display:none}." + P + "-pname{grid-area:name;font-weight:640}." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}}",
+        ":where([data-wb-lt760]) ." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) ." + P + "-domains{position:static;max-height:180px}:where([data-wb-lt760]) ." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) ." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) ." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) ." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) ." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) ." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) ." + P + "-table{display:block}:where([data-wb-lt760]) ." + P + "-table thead{display:none}:where([data-wb-lt760]) ." + P + "-table tbody{display:block}:where([data-wb-lt760]) ." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}:where([data-wb-lt760]) ." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) ." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) ." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) ." + P + "-table td:empty{display:none}:where([data-wb-lt760]) ." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) ." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) ." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) ." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) ." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}",
         // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
-        "@media(min-width:521px) and (max-width:760px){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
-        "@media(max-width:420px){." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}." + P + "-card{padding:10px}." + P + "-table tr{padding:8px 0}}"
+        ":where([data-wb-lt760]:not([data-wb-lt480])){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
+        ":where([data-wb-lt420]) ." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}:where([data-wb-lt420]) ." + P + "-card{padding:10px}:where([data-wb-lt420]) ." + P + "-table tr{padding:8px 0}"
       ].join("\n") + "\n" + require_disclosure_styles();
       return function injectCss() {
         if (typeof document === "undefined") return;
@@ -6202,9 +6246,9 @@ var require_data_style = __commonJS({
         require_visual_tokens(),
         "." + P + "-search:has(.wbi-svg) input{padding-left:30px}." + P + "-search>.wbi-svg{position:absolute;left:10px;top:50%;transform:translateY(-50%)}",
         "." + P + "-btn{transition:background var(--wb-motion),border-color var(--wb-motion)}",
-        "@media(max-width:480px){." + P + "-head>." + P + "-btn:has(.wbi-svg){width:32px;height:32px;padding:0;justify-content:center}." + P + "-head>." + P + "-btn:has(.wbi-svg) ." + P + "-btnlabel{display:none}}",
+        ":where([data-wb-lt480]) ." + P + "-head>." + P + "-btn:has(.wbi-svg){width:32px;height:32px;padding:0;justify-content:center}:where([data-wb-lt480]) ." + P + "-head>." + P + "-btn:has(.wbi-svg) ." + P + "-btnlabel{display:none}",
         "." + P + "{--cfg-line:var(--wb-border);--cfg-surface:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));--cfg-muted:var(--dsw-alias-label-secondary,color-mix(in oklab,currentColor 62%,transparent));--cfg-faint:var(--dsw-alias-label-tertiary,color-mix(in oklab,currentColor 42%,transparent));--cfg-hover:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent));display:grid;grid-template-columns:216px minmax(0,1fr);gap:16px;width:100%;min-width:0;color:inherit;font-size:13px;align-items:start}",
-        "." + P + "-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--cfg-line);border-radius:var(--wb-radius-card);background:var(--cfg-surface);padding:8px 8px 10px;box-shadow:0 1px 2px color-mix(in oklab,currentColor 3%,transparent);max-height:calc(100vh - 140px);overflow:auto}",
+        "." + P + "-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--cfg-line);border-radius:var(--wb-radius-card);background:var(--cfg-surface);padding:8px 8px 10px;box-shadow:0 1px 2px color-mix(in oklab,currentColor 3%,transparent);}",
         "." + P + "-sidelist{display:flex;flex-direction:column;gap:2px;min-width:0}",
         "." + P + "-stablabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
         "." + P + "-stab ." + P + "-sidecount:empty{display:none}",
@@ -6259,7 +6303,7 @@ var require_data_style = __commonJS({
         "." + P + "-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,currentColor);outline-offset:2px}",
         "." + P + "-btn:disabled{opacity:.45;cursor:not-allowed}",
         "." + P + "-btn[aria-busy='true']{opacity:.6}",
-        "." + P + "-tablewrap{overflow:auto;max-height:calc(100vh - 300px);border:1px solid var(--cfg-line);border-radius:11px;background:var(--dsw-alias-bg-base,transparent)}",
+        "." + P + "-tablewrap{overflow:auto;border:1px solid var(--cfg-line);border-radius:11px;background:var(--dsw-alias-bg-base,transparent)}",
         "." + P + "-table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:12.5px}",
         "." + P + "-table th{position:sticky;top:0;z-index:2;background:var(--cfg-surface);border-bottom:1px solid var(--cfg-line);padding:0;text-align:left;font-weight:600;white-space:nowrap}",
         "." + P + "-thbtn{display:flex;align-items:baseline;gap:6px;width:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:660;letter-spacing:.2px;padding:9px 12px;cursor:pointer;text-align:left;white-space:nowrap}",
@@ -6296,7 +6340,7 @@ var require_data_style = __commonJS({
         "." + P + "-drawer pre{margin:0;flex:1;overflow:auto;border:1px solid var(--cfg-line);border-radius:10px;background:var(--dsw-alias-bg-base,transparent);padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word}",
         "." + P + "-drawerfoot{display:flex;gap:8px;justify-content:flex-end}",
         "." + P + "-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
-        "@media (max-width:900px){." + P + "{grid-template-columns:minmax(0,1fr)}." + P + "-side{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;padding:6px}." + P + "-sidetitle{display:none}." + P + "-sidegroupblock,." + P + "-sideitems{display:contents}." + P + "-stab{padding:6px 10px;flex:none}." + P + "-sidecount{display:none}." + P + "-tablewrap{max-height:calc(100vh - 260px)}}",
+        ":where([data-wb-lt900]) ." + P + "{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt900]) ." + P + "-side{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;padding:6px}:where([data-wb-lt900]) ." + P + "-sidetitle{display:none}:where([data-wb-lt900]) ." + P + "-sidegroupblock, :where([data-wb-lt900]) ." + P + "-sideitems{display:contents}:where([data-wb-lt900]) ." + P + "-stab{padding:6px 10px;flex:none}:where([data-wb-lt900]) ." + P + "-sidecount{display:none}",
         "@media (prefers-reduced-motion:reduce){." + P + " *,." + P + "-track,." + P + "-track::after,." + P + "-sk,." + P + "-drawer{transition:none;animation:none}}",
         "." + P + "-idxsub{font-size:11.5px;color:var(--cfg-muted);line-height:1.55}",
         "." + P + "-idxsum{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--cfg-muted)}",
@@ -16165,7 +16209,12 @@ var require_display_variants = __commonJS({
         safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
       };
     }
+    function isCompact(display) {
+      if (!display) return false;
+      return display.pointer === "coarse" || Number(display.width) < 760;
+    }
     module2.exports = {
+      isCompact,
       LEAF_KEYS,
       matchWhen,
       specificityOf,
@@ -16263,18 +16312,34 @@ var require_display = __commonJS({
     }
     function paint(element, display) {
       if (!element || !display) return;
+      var density = densityOf(display);
       try {
         element.style.setProperty("--wb-vw", display.width + "px");
         element.style.setProperty("--wb-vh", display.height + "px");
         element.style.setProperty("--wb-ar", String(display.aspect));
         element.style.setProperty("--wb-safe-top", display.safe.top + "px");
         element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
-        var data = element.dataset || (element.dataset = {});
-        data.wbPointer = display.pointer;
-        data.wbHover = display.hover ? "hover" : "none";
-        data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
-        data.wbW = String(display.width);
+        writeFacts(element, display, density);
+        if (typeof document !== "undefined" && document.documentElement && document.documentElement !== element) {
+          writeFacts(document.documentElement, display, density);
+        }
       } catch (e) {
+      }
+    }
+    var LT_BREAKS = [420, 480, 600, 640, 720, 760, 860, 900, 1024, 1100, 1180, 1440];
+    function writeFacts(element, display, density) {
+      var data = element.dataset || (element.dataset = {});
+      data.wbPointer = display.pointer;
+      data.wbHover = display.hover ? "hover" : "none";
+      data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
+      data.wbW = String(display.width);
+      data.wbDensity = density;
+      if (variants.isCompact(display)) data.wbCompact = "";
+      else delete data.wbCompact;
+      for (var i = 0; i < LT_BREAKS.length; i++) {
+        var br = LT_BREAKS[i];
+        if (display.width < br) data["wbLt" + br] = "";
+        else delete data["wbLt" + br];
       }
     }
     function useDisplay(elementRef) {
@@ -16352,13 +16417,19 @@ var require_display = __commonJS({
     }
     function densityOf(display) {
       var d = display || {};
-      if (d.pointer === "coarse") return "compact";
-      if (typeof d.width === "number" && d.width < 760) return "compact";
-      if (typeof d.height === "number" && d.height < 560) return "compact";
-      if (typeof d.width === "number" && d.width >= 1440) return "spacious";
+      if (d.pointer === "coarse") return "comfortable";
+      if (typeof d.width === "number" && d.width >= 1024 && typeof d.height === "number" && d.height >= 700) return "compact";
       return "comfortable";
     }
-    module2.exports = { useDisplay, snapshot, densityOf, envFacts, boxOf, paint };
+    module2.exports = {
+      LT_BREAKS,
+      useDisplay,
+      snapshot,
+      densityOf,
+      envFacts,
+      boxOf,
+      paint
+    };
   }
 });
 
@@ -16409,6 +16480,9 @@ var require_view_outlet = __commonJS({
       return h2("div", {
         ref: root,
         hidden: !props.active,
+        // wb-view-host：只做「填满剩余高度、不滚动」的测量与定位层，
+        // 滚动交给视图内部的叶子槽位（见 docs/specs/61 的 §5.1 页面范围链）。
+        className: "wb-view-host",
         "data-view-id": props.view.id,
         // 总览页的验收断言读这个属性：模拟器算出的结果必须与它一致。
         "data-wb-variant": props.view.id + "." + resolved.id,
@@ -19042,7 +19116,7 @@ function WorkbenchPage(props) {
       jsx.jsxs("div", { className: "wb-immersive-main", ref: function(node) {
         hostBoxRef.current = node;
       }, children: [
-        jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
+        jsx.jsxs("div", { className: "wb-inner wb-wide wb-view", children: [
           currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
         ] })
       ] })

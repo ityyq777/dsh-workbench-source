@@ -33,5 +33,5 @@ module.exports = [
     ".wbck-meta{margin-left:auto;flex:none;font-size:11.5px;color:var(--wb-muted)}",
     ".wbck-note{font-size:12px;color:var(--wb-muted);padding:8px 6px}",
     ".wbck-more{font-size:11px;color:var(--wb-muted);text-align:center;padding:6px 0 2px;opacity:.8}",
-    "@media (max-width:760px){.wbck-list{max-height:200px}}",
+    ":where([data-wb-lt760]) .wbck-list{max-height:200px}",
 ];

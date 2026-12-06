@@ -241,12 +241,12 @@ var PAGE = [
   ".wbsal-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}",
 
   /* 响应式 */
-  "@media (max-width:1100px){.wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-  "@media (max-width:900px){.wbsal-table th.hide-md,.wbsal-table td.hide-md{display:none}}",
-  "@media (max-width:760px){.wbsal-detail{grid-template-columns:minmax(0,1fr)}.wbsal-page{padding:0 0 32px}.wbsal-table th,.wbsal-table td{padding:9px 10px}.wbsal-opt,.wbsal-table th.opt{display:none}.wbsal-comp-row{grid-template-columns:80px minmax(50px,1fr) 112px}.wbsal-chart{height:170px}.wbsal-month{flex-wrap:wrap;gap:2px}.wbsal-toolbar{padding:10px 12px}}",
+  ":where([data-wb-lt1100]) .wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}",
+  ":where([data-wb-lt900]) .wbsal-table th.hide-md, :where([data-wb-lt900]) .wbsal-table td.hide-md{display:none}",
+  ":where([data-wb-lt760]) .wbsal-detail{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) .wbsal-page{padding:0 0 32px}:where([data-wb-lt760]) .wbsal-table th, :where([data-wb-lt760]) .wbsal-table td{padding:9px 10px}:where([data-wb-lt760]) .wbsal-opt, :where([data-wb-lt760]) .wbsal-table th.opt{display:none}:where([data-wb-lt760]) .wbsal-comp-row{grid-template-columns:80px minmax(50px,1fr) 112px}:where([data-wb-lt760]) .wbsal-chart{height:170px}:where([data-wb-lt760]) .wbsal-month{flex-wrap:wrap;gap:2px}:where([data-wb-lt760]) .wbsal-toolbar{padding:10px 12px}",
   // 手机宽度：记录表只留「发薪日 / 实发 / 展开」三列。结算方式与用工类型在展开详情里已有，
   // 不再和金额抢宽度；表格外层允许横向滚动兜底，避免列被直接裁掉。
-  "@media (max-width:600px){.wbsal-c-cycle,.wbsal-c-emp{display:none}.wbsal-table-wrap{overflow-x:auto}.wbsal-toolbar{flex-direction:column;align-items:stretch;gap:10px}.wbsal-toolbar .wbsal-field{width:100%}.wbsal-toolbar .wbsal-input{width:100%;box-sizing:border-box}.wbsal-toolbar-end{margin-left:0;justify-content:space-between}.wbsal-month-total{font-size:11.5px}.wbsal-record-row td{padding-top:8px;padding-bottom:8px}}",
+  ":where([data-wb-lt600]) .wbsal-c-cycle, :where([data-wb-lt600]) .wbsal-c-emp{display:none}:where([data-wb-lt600]) .wbsal-table-wrap{overflow-x:auto}:where([data-wb-lt600]) .wbsal-toolbar{flex-direction:column;align-items:stretch;gap:10px}:where([data-wb-lt600]) .wbsal-toolbar .wbsal-field{width:100%}:where([data-wb-lt600]) .wbsal-toolbar .wbsal-input{width:100%;box-sizing:border-box}:where([data-wb-lt600]) .wbsal-toolbar-end{margin-left:0;justify-content:space-between}:where([data-wb-lt600]) .wbsal-month-total{font-size:11.5px}:where([data-wb-lt600]) .wbsal-record-row td{padding-top:8px;padding-bottom:8px}",
 ];
 
 var DATE = require("../../../lib/date-picker-styles.cjs")("wbsal");

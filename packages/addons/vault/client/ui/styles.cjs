@@ -210,13 +210,13 @@ module.exports = [
   ".wbv-scroll{max-height:220px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:9px}",
 
   /* ---------- 窄屏 ---------- */
-  "@media (max-width:900px){.wbv-split{grid-template-columns:1fr}.wbv-list{position:static;max-height:none}.wbv-list-body{overflow:visible}.wbv-head{flex-direction:column;align-items:stretch}.wbv-head-actions{justify-content:flex-start}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}}",
+  ":where([data-wb-lt900]) .wbv-split{grid-template-columns:1fr}:where([data-wb-lt900]) .wbv-list{position:static;max-height:none}:where([data-wb-lt900]) .wbv-list-body{overflow:visible}:where([data-wb-lt900]) .wbv-head{flex-direction:column;align-items:stretch}:where([data-wb-lt900]) .wbv-head-actions{justify-content:flex-start}:where([data-wb-lt900]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}",
   /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属凭据集改在操作按钮的弹窗里看。 */
-  "@media (max-width:600px){.wbv-c-kind,.wbv-c-used{display:none}"
-    + ".wbv-table th,.wbv-table td{padding:8px 9px}"
-    + ".wbv-table td{overflow-wrap:anywhere}"
-    + ".wbv-table .wbv-actions{flex-wrap:nowrap;gap:0}.wbv-table .wbv-actions .wbv-btn{padding-left:6px;padding-right:6px;white-space:nowrap;font-size:12px}/* 名称列可以换行，但不要因为操作列变宽被挤成竖排 */.wbv-cell-main{overflow-wrap:anywhere;min-width:88px}"
-    + ".wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}"
-    + ".wbv-form-grid{grid-template-columns:minmax(0,1fr)}"
-    + ".wbv-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}",
+  ":where([data-wb-lt600]) .wbv-c-kind, :where([data-wb-lt600]) .wbv-c-used{display:none}:where([data-wb-lt600]) "
+    + ".wbv-table th, :where([data-wb-lt600]) .wbv-table td{padding:8px 9px}:where([data-wb-lt600]) "
+    + ".wbv-table td{overflow-wrap:anywhere}:where([data-wb-lt600]) "
+    + ".wbv-table .wbv-actions{flex-wrap:nowrap;gap:0}:where([data-wb-lt600]) .wbv-table .wbv-actions .wbv-btn{padding-left:6px;padding-right:6px;white-space:nowrap;font-size:12px}:where([data-wb-lt600]) /* 名称列可以换行，但不要因为操作列变宽被挤成竖排 */.wbv-cell-main{overflow-wrap:anywhere;min-width:88px}:where([data-wb-lt600]) "
+    + ".wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}:where([data-wb-lt600]) "
+    + ".wbv-form-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt600]) "
+    + ".wbv-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}",
 ].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles);

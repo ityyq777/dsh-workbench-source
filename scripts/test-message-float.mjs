@@ -120,7 +120,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const hex = (bare.match(/#[0-9a-f]{3,8}\b/gi) || []).map((x) => x.toLowerCase());
   assert.deepEqual(hex, [], "除 var() 兜底外不允许写死颜色，实际：" + hex.join(" "));
   assert.ok(css.includes("border-radius:50%"), "按钮是圆形，不能退化成圆角方块");
-  assert.ok(css.includes("@media (max-width:640px)"), "窄屏要缩尺寸");
+  assert.ok(css.includes(":where([data-wb-lt640])"), "窄屏要缩尺寸（走宿主阶梯属性，不写视口断点）");
   assert.ok(/prefers-reduced-motion: reduce[\s\S]*animation:none/.test(css), "reduced-motion 下不做位移");
 }
 

@@ -67,39 +67,39 @@ module.exports = function (PREFIX, DOMAIN) {
     "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
     // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
     // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
-    "@media(max-width:760px){"
+    ":where([data-wb-lt760]) "
       // 窄屏单列：域清单折到清单上方并限高，别把 action 清单挤到屏幕外。
-      + "." + P + "-split{grid-template-columns:minmax(0,1fr)}"
-      + "." + P + "-domains{position:static;max-height:180px}"
-      + "." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}"
-      + "." + P + "-search{grid-column:1/-1}"
-      + "." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}"
-      + "." + P + "-toolbar select{width:100%;min-width:0}"
-      + "." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}"
-      + "." + P + "-origins{justify-content:flex-start}"
-      + "." + P + "-table{display:block}"
-      + "." + P + "-table thead{display:none}"
-      + "." + P + "-table tbody{display:block}"
-      + "." + P + "-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:\"name type need\" \"extra extra extra\" \"desc desc desc\";column-gap:8px;padding:9px 0;border-top:" + hairline + "}"
-      + "." + P + "-table tr:first-child{border-top:0;padding-top:2px}"
-      + "." + P + "-table tr:last-child{padding-bottom:2px}"
-      + "." + P + "-table td{display:block;border:0;padding:0;min-width:0}"
-      + "." + P + "-table td:empty{display:none}"
-      + "." + P + "-pname{grid-area:name;font-weight:640}"
-      + "." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}"
-      + "." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}"
-      + "." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}"
+      + "." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) "
+      + "." + P + "-domains{position:static;max-height:180px}:where([data-wb-lt760]) "
+      + "." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) "
+      + "." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) "
+      + "." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) "
+      + "." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) "
+      + "." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) "
+      + "." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) "
+      + "." + P + "-table{display:block}:where([data-wb-lt760]) "
+      + "." + P + "-table thead{display:none}:where([data-wb-lt760]) "
+      + "." + P + "-table tbody{display:block}:where([data-wb-lt760]) "
+      + "." + P + "-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:\"name type need\" \"extra extra extra\" \"desc desc desc\";column-gap:8px;padding:9px 0;border-top:" + hairline + "}:where([data-wb-lt760]) "
+      + "." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) "
+      + "." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) "
+      + "." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) "
+      + "." + P + "-table td:empty{display:none}:where([data-wb-lt760]) "
+      + "." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) "
+      + "." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) "
+      + "." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) "
+      + "." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) "
       + "." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}"
-      + "}",
+      + "",
     // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
-    "@media(min-width:521px) and (max-width:760px){"
+    ":where([data-wb-lt760]:not([data-wb-lt480])){"
       + "." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}"
       + "}",
-    "@media(max-width:420px){"
-      + "." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}"
-      + "." + P + "-card{padding:10px}"
+    ":where([data-wb-lt420]) "
+      + "." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}:where([data-wb-lt420]) "
+      + "." + P + "-card{padding:10px}:where([data-wb-lt420]) "
       + "." + P + "-table tr{padding:8px 0}"
-      + "}",
+      + "",
   ].join("\n") + "\n" + require("./disclosure-styles.cjs");
   return function injectCss() {
     if (typeof document === "undefined") return;

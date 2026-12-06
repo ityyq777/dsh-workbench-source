@@ -1272,10 +1272,33 @@ var require_number_field = __commonJS({
   }
 });
 
+// packages/addons/lib/density-tokens.cjs
+var require_density_tokens = __commonJS({
+  "packages/addons/lib/density-tokens.cjs"(exports2, module2) {
+    "use strict";
+    var CSS = [
+      // 基础尺寸：全仓唯一允许出现控件高度像素的地方。
+      ":root{--wb-ctl-h-xs:22px;--wb-ctl-h-sm:26px;--wb-ctl-h-md:32px;--wb-ctl-h-lg:40px;--wb-ctl-h-xl:46px;--wb-ctl-px-xs:6px;--wb-ctl-px-sm:10px;--wb-ctl-px-md:14px;--wb-ctl-px-lg:18px;--wb-ctl-font-sm:11px;--wb-ctl-font-md:12px;--wb-ctl-font-lg:13px}",
+      // 缺省密度 = comfortable：没有 [data-wb-density] 时（独立预览页、老宿主）也有一组合法映射。
+      ':root,[data-wb-density="comfortable"]{--wb-btn-primary:var(--wb-ctl-h-lg);--wb-btn-toolbar:var(--wb-ctl-h-md);--wb-btn-row:var(--wb-ctl-h-sm);--wb-btn-icon:var(--wb-ctl-h-md);--wb-field-h:var(--wb-ctl-h-md);--wb-gap-block:14px;--wb-font-body:var(--wb-ctl-font-md)}',
+      // 桌面大屏：更紧的间距，控件高度下降一档。
+      '[data-wb-density="compact"]{--wb-btn-primary:var(--wb-ctl-h-md);--wb-btn-toolbar:var(--wb-ctl-h-sm);--wb-btn-row:var(--wb-ctl-h-xs);--wb-btn-icon:var(--wb-ctl-h-sm);--wb-field-h:var(--wb-ctl-h-sm);--wb-gap-block:10px;--wb-font-body:var(--wb-ctl-font-md)}',
+      // 显式声明的宽松档：只放大尺寸与间距，不引入第三套结构。
+      '[data-wb-density="spacious"]{--wb-btn-primary:var(--wb-ctl-h-xl);--wb-btn-toolbar:var(--wb-ctl-h-lg);--wb-btn-row:var(--wb-ctl-h-md);--wb-btn-icon:var(--wb-ctl-h-lg);--wb-field-h:var(--wb-ctl-h-lg);--wb-gap-block:18px;--wb-font-body:var(--wb-ctl-font-lg)}',
+      // 触控底线：粗指针设备上把按钮撑到 32px，宽档（fine pointer）像素不变。
+      '[data-wb-pointer="coarse"] :is(button,[role="button"],input[type="button"],input[type="submit"],select){min-height:var(--wb-ctl-h-md);min-width:var(--wb-ctl-h-sm)}',
+      // 触控端表单控件同样不能低于 32px，否则点按会漏。
+      '[data-wb-pointer="coarse"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){min-height:var(--wb-ctl-h-md)}'
+    ].join("\n");
+    module2.exports = CSS;
+  }
+});
+
 // packages/addons/lib/client-base-styles.cjs
 var require_client_base_styles = __commonJS({
   "packages/addons/lib/client-base-styles.cjs"(exports2, module2) {
     "use strict";
+    var DENSITY = require_density_tokens();
     var SECRET_FIELD = [
       ".wb-secret-field{position:relative;display:flex;align-items:center;min-width:0}",
       ".wb-secret-field input{flex:1 1 auto;min-width:0;padding-right:34px}",
@@ -1289,8 +1312,10 @@ var require_client_base_styles = __commonJS({
     module2.exports = function baseStyles(prefix) {
       var p = String(prefix || "wb");
       var s = "." + p;
-      return SECRET_FIELD.concat(STATE_STYLES(p), [
-        s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;height:100%;box-sizing:border-box}",
+      return [DENSITY].concat(SECRET_FIELD, STATE_STYLES(p), [
+        // 视图根容器：填满 wb-view-host 的剩余高度，自己可以有滚动能力（页面里没有内部滚动槽时它就是唯一滚动层）。
+        // 不再写 height:100%：父级是 flex 列时 flex:1 才能正确解析，写死 100% 在 auto 高度父级里会被忽略。
+        s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;flex:1;min-height:0;box-sizing:border-box}",
         s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
         s + "-title{font-size:16px;font-weight:650;margin:0}",
         s + "-sub{font-size:12px;color:var(--wb-muted);margin:2px 0 0}",
@@ -1300,12 +1325,13 @@ var require_client_base_styles = __commonJS({
         s + "-kpi{font-size:22px;font-weight:700;line-height:1.2}" + s + "-kpi-label{font-size:12px;color:var(--wb-muted)}",
         s + "-table{width:100%;border-collapse:collapse;font-size:12px}" + s + "-table th," + s + "-table td{padding:7px 8px;border-bottom:1px solid var(--wb-border);text-align:left;vertical-align:top}",
         s + "-table th{font-weight:600;color:var(--wb-muted);white-space:nowrap}",
-        s + "-btn{border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer}",
+        // 按钮尺寸只引用语义 token：具体多大由密度层决定，插件不再各写一遍 padding。
+        s + "-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:7px;min-height:var(--wb-btn-toolbar,26px);padding:0 var(--wb-ctl-px-sm,10px);font-size:var(--wb-ctl-font-md,12px);line-height:1.1;cursor:pointer}",
         s + "-btn:hover:not(:disabled){border-color:var(--wb-accent)}" + s + "-btn:disabled{opacity:.5;cursor:default}",
         s + "-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted)}",
         s + "-btn.danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 35%,transparent)}",
         s + "-field{display:flex;flex-direction:column;gap:4px;font-size:12px}" + s + "-label{font-weight:600}",
-        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border);border-radius:7px;padding:6px 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:0}",
+        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border);border-radius:7px;min-height:var(--wb-field-h,26px);padding:0 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:0}",
         s + "-hint{color:var(--wb-muted);font-size:11px}" + s + "-notice{padding:8px 10px;border-radius:8px;font-size:12px;background:color-mix(in oklab,var(--wb-accent) 9%,transparent);color:var(--dsw-alias-label-primary,inherit)}",
         s + "-notice.error{background:color-mix(in oklab,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}" + s + "-notice.ok{background:color-mix(in oklab,var(--wb-ok) 10%,transparent);color:var(--wb-ok)}",
         s + "-empty{padding:18px;text-align:center;color:var(--wb-muted);font-size:12px;border:1px dashed var(--wb-border);border-radius:8px}",
@@ -1316,7 +1342,9 @@ var require_client_base_styles = __commonJS({
         s + "-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}",
         // 窄屏：页面容器不再自带左右内边距（宿主的 .wb-immersive-main 已经给过），
         // 卡片与栅格收紧，把宽度尽量留给内容——窄屏下两侧留白比桌面更影响可读性。
-        "@media(max-width:760px){" + s + "-wrap{padding:0 0 8px;gap:10px}" + s + "-card{padding:12px;border-radius:10px}" + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}" + s + "-form{grid-template-columns:minmax(0,1fr)}" + s + "-title{font-size:15px}" + s + "-btn." + s + "-icon-text ." + s + "-btn-label{display:none}" + s + "-btn." + s + "-icon-text{padding-left:8px;padding-right:8px}" + s + "-table-wrap{overflow-x:auto;max-width:100%}" + s + "-table{width:max-content;min-width:100%}}button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}@media(max-width:420px){" + s + "-wrap{padding:0 0 6px}" + s + "-card{padding:10px}" + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}"
+        // 窄档不加整段媒体查询：宿主编译出的 data-wb-lt* 属性就是「可用宽度 < N」的布尔事实，
+        // 这样阈值只出现在宿主一处，插件与共享层都只表达「窄到什么程度」。
+        ":where([data-wb-lt760]) " + s + "-wrap{padding:0 0 8px;gap:10px}:where([data-wb-lt760]) " + s + "-card{padding:12px;border-radius:10px}:where([data-wb-lt760]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}:where([data-wb-lt760]) " + s + "-form{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) " + s + "-title{font-size:15px}:where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text ." + s + "-btn-label{display:none}:where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text{padding-left:8px;padding-right:8px}:where([data-wb-lt760]) " + s + "-table-wrap{overflow-x:auto;max-width:100%}:where([data-wb-lt760]) " + s + "-table{width:max-content;min-width:100%}button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}:where([data-wb-lt420]) " + s + "-wrap{padding:0 0 6px}:where([data-wb-lt420]) " + s + "-card{padding:10px}:where([data-wb-lt420]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}"
       ]);
     };
     module2.exports.secretFieldStyles = SECRET_FIELD;
@@ -1457,6 +1485,602 @@ var require_disclosure_styles = __commonJS({
   }
 });
 
+// packages/addons/lib/gestures.cjs
+var require_gestures = __commonJS({
+  "packages/addons/lib/gestures.cjs"(exports2, module2) {
+    "use strict";
+    var LONG_PRESS_MS = 500;
+    var LONG_PRESS_TOLERANCE = 10;
+    var PULL_THRESHOLD = 60;
+    var PULL_MAX = 120;
+    var PULL_RESISTANCE = 0.55;
+    var SWIPE_BACK_DISTANCE = 80;
+    var SWIPE_BACK_VELOCITY = 0.5;
+    var SWIPE_BACK_EDGE = 48;
+    function longPressDecision(input) {
+      var elapsed = Number(input && input.elapsed) || 0;
+      var moved = Number(input && input.moved) || 0;
+      var ms = Number(input && input.ms) > 0 ? Number(input.ms) : LONG_PRESS_MS;
+      var tolerance = Number(input && input.tolerance) > 0 ? Number(input.tolerance) : LONG_PRESS_TOLERANCE;
+      return elapsed >= ms && moved <= tolerance;
+    }
+    function pullDecision(input) {
+      var dy = Number(input && input.dy) || 0;
+      var atTop = !(input && input.atTop === false);
+      var threshold = Number(input && input.threshold) > 0 ? Number(input.threshold) : PULL_THRESHOLD;
+      var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
+      if (!atTop || dy <= 0) return { distance: 0, trigger: false };
+      var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
+      return { distance, trigger: distance >= threshold };
+    }
+    function swipeBackDecision(input) {
+      var dx = Number(input && input.dx) || 0;
+      var dy = Number(input && input.dy) || 0;
+      var velocity = Number(input && input.velocity) || 0;
+      var distance = Number(input && input.distance) > 0 ? Number(input.distance) : SWIPE_BACK_DISTANCE;
+      var minVelocity = Number(input && input.velocityThreshold) > 0 ? Number(input.velocityThreshold) : SWIPE_BACK_VELOCITY;
+      if (dx <= 0) return false;
+      if (Math.abs(dy) > dx) return false;
+      return dx >= distance || velocity >= minVelocity;
+    }
+    function followOffset(dx, width) {
+      var limit = Math.max(80, (Number(width) || 360) / 3);
+      return Math.max(0, Math.min(limit, Math.round(Number(dx) || 0)));
+    }
+    function useLongPress(React, options) {
+      var opts = options || {};
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var firedRef = React.useRef ? React.useRef(false) : { current: false };
+      var state = React.useState(false);
+      var pressing = state[0], setPressing = state[1];
+      function clear() {
+        var st = ref.current;
+        if (st && st.timer) {
+          clearTimeout(st.timer);
+          st.timer = null;
+        }
+        ref.current = null;
+        if (pressing) setPressing(false);
+      }
+      React.useEffect(function() {
+        return clear;
+      }, []);
+      function onPointerDown(event) {
+        if (opts.disabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        firedRef.current = false;
+        var timer = setTimeout(function() {
+          var st = ref.current;
+          if (!st) return;
+          firedRef.current = true;
+          setPressing(true);
+          st.timer = null;
+          if (typeof opts.onLongPress === "function") opts.onLongPress({ clientX: st.x, clientY: st.y, target: st.target });
+        }, Number(opts.ms) > 0 ? Number(opts.ms) : LONG_PRESS_MS);
+        ref.current = { x: event.clientX, y: event.clientY, target: event.currentTarget, timer };
+      }
+      function onPointerMove(event) {
+        var st = ref.current;
+        if (!st) return;
+        var moved = Math.abs(event.clientX - st.x) + Math.abs(event.clientY - st.y);
+        var tolerance = Number(opts.tolerance) > 0 ? Number(opts.tolerance) : LONG_PRESS_TOLERANCE;
+        if (moved <= tolerance) return;
+        if (st.timer) clearTimeout(st.timer);
+        ref.current = null;
+      }
+      function onPointerUp() {
+        clear();
+      }
+      function onPointerCancel() {
+        clear();
+      }
+      return {
+        pressing,
+        /** 取一次「刚刚发生过长按」并复位：用于在 onClick 里吞掉长按之后紧跟的点击。 */
+        consume: function() {
+          var fired = firedRef.current;
+          firedRef.current = false;
+          return fired;
+        },
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel,
+          onPointerLeave: onPointerUp
+        }
+      };
+    }
+    function usePullToRefresh(React, options) {
+      var opts = options || {};
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var pullState = React.useState(0);
+      var pull = pullState[0], setPull = pullState[1];
+      var refreshState = React.useState(false);
+      var refreshing = refreshState[0], setRefreshing = refreshState[1];
+      function containerOf(event) {
+        return opts.containerRef && opts.containerRef.current || event.currentTarget;
+      }
+      function onPointerDown(event) {
+        if (opts.disabled || refreshing) return;
+        var node = containerOf(event);
+        var atTop = !node || node.scrollTop <= 0;
+        startRef.current = { y: event.clientY, x: event.clientX, atTop };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var dy = event.clientY - st.y;
+        var dx = event.clientX - st.x;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          startRef.current = null;
+          setPull(0);
+          return;
+        }
+        var verdict = pullDecision({ dy, atTop: st.atTop, threshold: opts.threshold, max: opts.max });
+        setPull(verdict.distance);
+        st.trigger = verdict.trigger;
+      }
+      function onPointerUp() {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st || !st.trigger) {
+          setPull(0);
+          return;
+        }
+        setRefreshing(true);
+        setPull(Number(opts.threshold) > 0 ? Number(opts.threshold) : PULL_THRESHOLD);
+        var result = null;
+        try {
+          result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
+        } catch (error) {
+          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
+        }
+        var done = function() {
+          setRefreshing(false);
+          setPull(0);
+        };
+        if (result && typeof result.then === "function") result.then(done, done);
+        else done();
+      }
+      return {
+        pull,
+        refreshing,
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel: onPointerUp
+        }
+      };
+    }
+    function useEdgeSwipeBack(React, options) {
+      var opts = options || {};
+      var enabled = opts.enabled !== false;
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var offsetState = React.useState(0);
+      var offset = offsetState[0], setOffset = offsetState[1];
+      function onPointerDown(event) {
+        if (!enabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
+        var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
+        if (event.clientX - rect.left > edge) return;
+        startRef.current = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var now = Date.now();
+        var dt = now - st.lastAt;
+        if (dt > 0) st.velocity = (event.clientX - st.lastX) / dt;
+        st.lastX = event.clientX;
+        st.lastAt = now;
+        var dx = event.clientX - st.x;
+        if (dx <= 0) {
+          setOffset(0);
+          return;
+        }
+        setOffset(followOffset(dx, st.width));
+      }
+      function onPointerUp(event) {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st) return;
+        var dx = event && typeof event.clientX === "number" ? event.clientX - st.x : 0;
+        var dy = event && typeof event.clientY === "number" ? event.clientY - st.y : 0;
+        var verdict = swipeBackDecision({ dx, dy, velocity: st.velocity, distance: opts.distance, velocityThreshold: opts.velocityThreshold });
+        setOffset(0);
+        if (verdict && typeof opts.onBack === "function") opts.onBack();
+      }
+      return {
+        offset,
+        handlers: enabled ? { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: function() {
+          startRef.current = null;
+          setOffset(0);
+        } } : {}
+      };
+    }
+    module2.exports = {
+      LONG_PRESS_MS,
+      LONG_PRESS_TOLERANCE,
+      PULL_THRESHOLD,
+      PULL_MAX,
+      SWIPE_BACK_DISTANCE,
+      SWIPE_BACK_EDGE,
+      longPressDecision,
+      pullDecision,
+      swipeBackDecision,
+      followOffset,
+      useLongPress,
+      usePullToRefresh,
+      useEdgeSwipeBack
+    };
+  }
+});
+
+// packages/addons/lib/panel-host.cjs
+var require_panel_host = __commonJS({
+  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
+    "use strict";
+    var gestures = require_gestures();
+    var STYLES = [
+      // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
+      // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
+      // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
+      ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      ".wbpanel-base[hidden]{display:none}",
+      // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
+      // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
+      // 这里的默认值只用于没量到盒子时的兜底。
+      ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
+      ".wbpanel[data-kind=bottom]{align-items:flex-end}",
+      ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
+      ".wbpanel[data-kind=full]{align-items:stretch}",
+      ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
+      ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
+      ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
+      // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
+      // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
+      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,62%);max-height:92%;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
+      ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
+      // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
+      ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
+      '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
+      ".wbpanel-grab:active{cursor:grabbing}",
+      "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
+      ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
+      ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
+      ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
+      ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
+      ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
+      ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
+      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+      // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
+      ".wbpanel-body{transition:transform .16s ease-out}",
+      ".wbpanel-body[data-swiping=1]{transition:none}",
+      "@media (prefers-reduced-motion: no-preference){.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
+    ].join("\n");
+    function createStore(initial) {
+      var panels = Array.isArray(initial) ? initial.slice() : [];
+      var listeners = [];
+      var seq = 0;
+      function snapshot() {
+        return panels;
+      }
+      function emit() {
+        var list = listeners.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i](panels);
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[panel-stack] \u8BA2\u9605\u8005\u629B\u9519", error);
+          }
+        }
+      }
+      var store = {
+        /** 当前栈（自底向上）。 */
+        get list() {
+          return panels;
+        },
+        depth: function() {
+          return panels.length;
+        },
+        top: function() {
+          return panels.length ? panels[panels.length - 1] : null;
+        },
+        subscribe: function(fn) {
+          listeners.push(fn);
+          return function() {
+            var index = listeners.indexOf(fn);
+            if (index >= 0) listeners.splice(index, 1);
+          };
+        },
+        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
+        push: function(panel) {
+          if (!panel) return null;
+          var item = panel;
+          if (!item.id) {
+            seq += 1;
+            item = Object.assign({}, panel, { id: "panel-" + seq });
+          }
+          panels = panels.concat([item]);
+          emit();
+          return item;
+        },
+        /**
+         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
+         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
+         */
+        pop: function(id) {
+          if (!panels.length) return null;
+          var index = panels.length - 1;
+          if (id !== void 0 && id !== null) {
+            for (var i = panels.length - 1; i >= 0; i -= 1) {
+              if (panels[i] && panels[i].id === id) {
+                index = i;
+                break;
+              }
+            }
+            if (!panels[index] || panels[index].id !== id) return null;
+          }
+          var removed = panels[index];
+          if (removed && typeof removed.onClose === "function") {
+            try {
+              removed.onClose();
+            } catch (error) {
+              if (typeof console !== "undefined") console.error("[panel-stack] onClose \u629B\u9519", error);
+            }
+          }
+          panels = panels.slice(0, index).concat(panels.slice(index + 1));
+          emit();
+          return removed;
+        },
+        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
+        closeAll: function() {
+          while (panels.length) store.pop();
+        },
+        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
+        replace: function(panel) {
+          if (!panels.length) return store.push(panel);
+          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
+          panels = panels.slice(0, panels.length - 1).concat([item]);
+          emit();
+          return item;
+        },
+        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
+        find: function(id) {
+          for (var i = panels.length - 1; i >= 0; i -= 1) {
+            if (panels[i] && panels[i].id === id) return panels[i];
+          }
+          return null;
+        }
+      };
+      return store;
+    }
+    function usePanels(React, store) {
+      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
+      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
+        return store.list;
+      }) : (function() {
+        var state = React.useState(store.list);
+        React.useEffect(function() {
+          return store.subscribe(function(next) {
+            state[1](next);
+          });
+        }, [store]);
+        return state[0];
+      })();
+      return { list: list || [], depth: (list || []).length };
+    }
+    function PanelHost(props) {
+      var h = props.h;
+      var React = props.React;
+      var store = props.store;
+      var state = usePanels(React, store);
+      var list = state.list || [];
+      var doc = typeof document !== "undefined" ? document : null;
+      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
+      var locked = React.useRef ? React.useRef(false) : { current: false };
+      var baseRef = React.useRef ? React.useRef(null) : { current: null };
+      var boxState = React.useState(null);
+      var box = boxState[0], setBox = boxState[1];
+      React.useEffect(function() {
+        if (!list.length || !doc || typeof window === "undefined") return void 0;
+        function measure() {
+          var target = baseRef.current;
+          if (target) target = target.parentElement;
+          while (target && typeof target.getBoundingClientRect === "function") {
+            var box2 = target.getBoundingClientRect();
+            if (box2.width >= 1 && box2.height >= 1) {
+              setBox({ left: Math.round(box2.left), top: Math.round(box2.top), width: Math.round(box2.width), height: Math.round(box2.height) });
+              return;
+            }
+            target = target.parentElement;
+          }
+        }
+        measure();
+        window.addEventListener("resize", measure);
+        window.addEventListener("orientationchange", measure);
+        return function() {
+          window.removeEventListener("resize", measure);
+          window.removeEventListener("orientationchange", measure);
+        };
+      }, [list.length]);
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        function onKey(event) {
+          if (event.key !== "Escape") return;
+          var top = store.top();
+          if (!top) return;
+          if (top.dismissible === false) return;
+          event.stopPropagation();
+          store.pop();
+        }
+        doc.addEventListener("keydown", onKey, true);
+        return function() {
+          doc.removeEventListener("keydown", onKey, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!doc || !doc.body) return void 0;
+        if (list.length && !locked.current) {
+          locked.current = true;
+          lastFocus.current = doc.activeElement || null;
+          doc.body.setAttribute("data-wb-panel-lock", "1");
+          var prev = doc.body.style.overflow;
+          doc.body.style.overflow = "hidden";
+          return function() {
+            doc.body.style.overflow = prev;
+            doc.body.removeAttribute("data-wb-panel-lock");
+            locked.current = false;
+            var back = lastFocus.current;
+            if (back && typeof back.focus === "function") {
+              try {
+                back.focus();
+              } catch (error) {
+              }
+            }
+            lastFocus.current = null;
+          };
+        }
+        return void 0;
+      }, [list.length]);
+      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
+      function grabProps(panel) {
+        return {
+          className: "wbpanel-grab",
+          role: "separator",
+          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
+          onPointerDown: function(event) {
+            var surface = event.currentTarget.parentElement;
+            var layer = surface && surface.parentElement;
+            if (!surface || !layer) return;
+            var box2 = layer.getBoundingClientRect();
+            if (box2.height < 1) return;
+            var saved = dragHeights.current[panel.id];
+            var startH = saved ? saved : box2.height * 0.62;
+            var startY = event.clientY;
+            if (event.currentTarget.setPointerCapture) {
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+            layer.setAttribute("data-resizing", "1");
+            function move(moveEvent) {
+              var next = startH + (startY - moveEvent.clientY);
+              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
+              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
+              dragHeights.current[panel.id] = Math.round(next / box2.height * 100) + "%";
+            }
+            function end() {
+              layer.removeAttribute("data-resizing");
+              window.removeEventListener("pointermove", move);
+              window.removeEventListener("pointerup", end);
+              window.removeEventListener("pointercancel", end);
+            }
+            window.addEventListener("pointermove", move);
+            window.addEventListener("pointerup", end);
+            window.addEventListener("pointercancel", end);
+            event.preventDefault();
+          }
+        };
+      }
+      function swipeBackProps(panel) {
+        if (panel.kind !== "full" && panel.kind !== "right") return {};
+        if (panel.dismissible === false) return {};
+        var start = null;
+        return {
+          onPointerDown: function(event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            var body = event.currentTarget;
+            var rect = body.getBoundingClientRect();
+            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
+            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+            body.setAttribute("data-swiping", "1");
+            if (body.setPointerCapture) {
+              try {
+                body.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+          },
+          onPointerMove: function(event) {
+            if (!start) return;
+            var now = Date.now();
+            var dt = now - start.lastAt;
+            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
+            start.lastX = event.clientX;
+            start.lastAt = now;
+            var dx = event.clientX - start.x;
+            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
+          },
+          onPointerUp: function(event) {
+            if (!start) return;
+            var body = event.currentTarget;
+            var dx = event.clientX - start.x;
+            var dy = event.clientY - start.y;
+            var velocity = start.velocity;
+            start = null;
+            body.removeAttribute("data-swiping");
+            body.style.transform = "none";
+            if (gestures.swipeBackDecision({ dx, dy, velocity })) store.pop(panel.id);
+          },
+          onPointerCancel: function(event) {
+            start = null;
+            event.currentTarget.removeAttribute("data-swiping");
+            event.currentTarget.style.transform = "none";
+          }
+        };
+      }
+      function renderPanel(panel) {
+        var kind = panel.kind || "bottom";
+        var dismissible = panel.dismissible !== false;
+        var place = box ? { left: box.left + "px", top: box.top + "px", width: box.width + "px", height: box.height + "px" } : null;
+        var savedH = dragHeights.current[panel.id];
+        if (place && kind === "bottom" && savedH) place["--wbpanel-h"] = savedH;
+        return h("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id, style: place || void 0 }, [
+          dismissible && panel.mask !== false ? h("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
+            store.pop(panel.id);
+          } }) : h("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
+          h("section", Object.assign({
+            className: "wbpanel-body",
+            key: "body",
+            role: kind === "dialog" ? "dialog" : "region",
+            "aria-modal": "true",
+            "aria-label": typeof panel.title === "string" ? panel.title : void 0
+          }, swipeBackProps(panel)), [
+            kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
+            panel.title || dismissible ? h("div", { className: "wbpanel-head", key: "head" }, [
+              h("div", { className: "wbpanel-title", key: "title" }, panel.title || ""),
+              panel.headExtra || null,
+              dismissible ? h("button", { type: "button", className: "wbpanel-close", key: "close", "aria-label": "\u5173\u95ED", onClick: function() {
+                store.pop(panel.id);
+              } }, "\xD7") : null
+            ]) : null,
+            h("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
+              store.pop(panel.id);
+            }, store, panel }) : panel.children || null)
+          ])
+        ]);
+      }
+      return h("div", { className: "wbpanel-host", style: { display: "contents" } }, [
+        h("div", { className: "wbpanel-base", key: "base", ref: baseRef, hidden: list.some(function(panel) {
+          return panel.kind === "full" || panel.hideBase;
+        }) }, props.children)
+      ].concat(list.map(renderPanel)));
+    }
+    module2.exports = {
+      styles: STYLES,
+      createStore,
+      usePanels,
+      PanelHost
+    };
+  }
+});
+
 // packages/addons/mail/client/ui/styles.cjs
 var require_styles = __commonJS({
   "packages/addons/mail/client/ui/styles.cjs"(exports2, module2) {
@@ -1517,7 +2141,7 @@ var require_styles = __commonJS({
       ".wbml-detailpane{min-height:0}",
       ".wbml-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--wb-border);background:var(--wb-surface)}",
       ".wbml-detail-head{flex-direction:column}.wbml-reader-nav{display:flex;gap:6px;flex-wrap:wrap}.wbml-detail-meta{overflow-wrap:anywhere}",
-      "@media (max-width:900px){.wbml-layout.has-detail>.wbml-listpane,.wbml-layout.has-detail>.wbml-rail{display:none}}",
+      ":where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-listpane, :where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-rail{display:none}",
       ".wbml-detail-title{display:flex;flex-direction:column;gap:4px;min-width:0}",
       ".wbml-detail-title strong{font-size:14px;line-height:1.45;overflow-wrap:anywhere}",
       ".wbml-muted{font-size:12px;color:var(--wb-muted);overflow-wrap:anywhere}",
@@ -1535,8 +2159,8 @@ var require_styles = __commonJS({
       ".wbml-attach-title{font-size:12px;color:var(--wb-muted)}",
       ".wbml-attach-list{display:flex;flex-wrap:wrap;gap:6px}",
       ".wbml-attach-item{font-size:12px;line-height:1.5;padding:2px 8px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-border);color:inherit;overflow-wrap:anywhere}",
-      "@media (max-width:1180px){.wbml-layout.has-detail{grid-template-columns:256px minmax(0,1fr) minmax(320px,420px)}}",
-      "@media (max-width:900px){.wbml-page.is-split{height:auto;overflow:visible}.wbml-layout,.wbml-layout.has-detail{display:flex;flex-direction:column;gap:12px;align-items:stretch;flex:0 0 auto}.wbml-rail{flex-direction:row;align-items:stretch;overflow:visible;flex:0 0 auto}.wbml-rail-card{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}.wbml-rail-card .wbml-rail-title{flex-basis:100%}.wbml-rail-tip{display:none}.wbml-rail-stats{flex:1 0 auto}.wbml-pane{flex:0 0 auto;max-height:none}.wbml-listpane{max-height:62vh}.wbml-detailpane{max-height:70vh}}",
+      ":where([data-wb-lt1180]) .wbml-layout.has-detail{grid-template-columns:256px minmax(0,1fr) minmax(320px,420px)}",
+      ":where([data-wb-lt900]) .wbml-page.is-split{height:auto;overflow:visible}:where([data-wb-lt900]) .wbml-layout, :where([data-wb-lt900]) .wbml-layout.has-detail{display:flex;flex-direction:column;gap:12px;align-items:stretch;flex:0 0 auto}:where([data-wb-lt900]) .wbml-rail{flex-direction:row;align-items:stretch;overflow:visible;flex:0 0 auto}:where([data-wb-lt900]) .wbml-rail-card{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}:where([data-wb-lt900]) .wbml-rail-card .wbml-rail-title{flex-basis:100%}:where([data-wb-lt900]) .wbml-rail-tip{display:none}:where([data-wb-lt900]) .wbml-rail-stats{flex:1 0 auto}:where([data-wb-lt900]) .wbml-pane{flex:0 0 auto;max-height:none}:where([data-wb-lt900]) .wbml-listpane{max-height:62vh}:where([data-wb-lt900]) .wbml-detailpane{max-height:70vh}",
       ".wbml-icon-btn{border:0;background:transparent;color:var(--wb-muted);font-size:16px;cursor:pointer;padding:2px 6px}",
       /* 插槽贡献：渲染在任务详情里，不能假设外层有 .wbml-tools 的间距 */
       ".wbml-slot-back{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}",
@@ -1612,10 +2236,25 @@ var require_styles = __commonJS({
       ".wbml-cfg-hint{font-size:11px;line-height:1.55;color:var(--wb-muted)}",
       ".wbml-cfg-ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px}",
       ".wbml-toast{position:sticky;bottom:8px;justify-self:start;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-card);box-shadow:0 6px 18px rgba(0,0,0,.08)}",
-      "@media(max-width:760px){.wbml-cfg-row{grid-template-columns:1fr}.wbml-cfg-ctl{justify-content:flex-start}.wbml-cfg-group{padding:4px 10px}}",
+      ":where([data-wb-lt760]) .wbml-cfg-row{grid-template-columns:1fr}:where([data-wb-lt760]) .wbml-cfg-ctl{justify-content:flex-start}:where([data-wb-lt760]) .wbml-cfg-group{padding:4px 10px}",
       // 窄屏：同步按钮与搜索各自成行，提示文字单独一行，避免按钮被挤成半截。
-      "@media (max-width:600px){.wbml-body-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}.wbml-body-tools>.wbml-muted{grid-column:1/-1;font-size:12px;line-height:1.5}.wbml-body-tools>.wbml-btn{width:100%;justify-content:center}.wbml-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}.wbml-search .wbml-field{grid-column:1/-1;min-width:0}.wbml-search .wbml-input{width:100%}.wbml-search>.wbml-btn{width:100%;justify-content:center}}"
-    ]).concat(SW.styles).concat(NF.styles).concat(require_icon_label().styles).concat(require_disclosure_styles()).join("\n");
+      ":where([data-wb-lt600]) .wbml-body-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}:where([data-wb-lt600]) .wbml-body-tools>.wbml-muted{grid-column:1/-1;font-size:12px;line-height:1.5}:where([data-wb-lt600]) .wbml-body-tools>.wbml-btn{width:100%;justify-content:center}:where([data-wb-lt600]) .wbml-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt600]) .wbml-search .wbml-field{grid-column:1/-1;min-width:0}:where([data-wb-lt600]) .wbml-search .wbml-input{width:100%}:where([data-wb-lt600]) .wbml-search>.wbml-btn{width:100%;justify-content:center}",
+      // 窄档（屏 + 面板栈）：一屏只放一件事，列表与详情靠返回键切换。
+      // 这些类只在 messages.cjs 的窄档分支出现，宽档像素不变。
+      ".wbmlc-screen{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      ".wbmlc-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);flex:none;background:var(--wb-surface)}",
+      ".wbmlc-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}",
+      ".wbmlc-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:var(--wb-btn-toolbar,32px);padding:0 10px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-card);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbmlc-chip.is-on{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-accent-text,#fff)}",
+      ".wbmlc-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--wb-btn-icon,32px);height:var(--wb-btn-icon,32px);border:0;border-radius:8px;background:transparent;color:var(--wb-text);cursor:pointer}",
+      ".wbmlc-icon:hover,.wbmlc-icon:focus-visible{background:var(--wb-surface)}",
+      ".wbmlc-search{flex:1;min-width:0}",
+      ".wbmlc-search .wbml-input{width:100%;min-height:var(--wb-field-h,32px)}",
+      ".wbmlc-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
+      ".wbmlc-sheet{padding:10px 12px calc(12px + var(--wb-safe-bottom,0px))}",
+      // 左栏在 sheet 里不再占固定宽度，也不再自带边框。
+      ".wbmlc-sheet .wbml-rail{display:block;width:auto;flex:none;border:0;padding:0;background:transparent}"
+    ]).concat(SW.styles).concat(NF.styles).concat(require_icon_label().styles).concat(require_disclosure_styles()).concat(require_panel_host().styles).join("\n");
   }
 });
 
@@ -3774,7 +4413,7 @@ var require_reader_styles = __commonJS({
 .wbml-htmlbar .wbml-muted{flex:1 1 220px;min-width:0}
 .wbml-htmlpad{padding:12px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card)}
 .wbml-htmlframe{display:block;width:100%;min-height:120px;border:0;border-radius:8px;background:var(--wb-card)}
-@media (max-width:760px){.wbml-htmlpad{padding:8px;border-radius:8px}.wbml-htmlframe{border-radius:6px}}
+:where([data-wb-lt760]) .wbml-htmlpad{padding:8px;border-radius:8px}:where([data-wb-lt760]) .wbml-htmlframe{border-radius:6px}
 .wbml-read-bar{display:flex;flex:none;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--wb-line)}
 .wbml-read-bar .wbml-reader-nav{margin-inline-start:auto}
 .wbml-read-scroll{min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -3785,8 +4424,8 @@ var require_reader_styles = __commonJS({
 .wbml-read-header summary{cursor:pointer;color:var(--wb-accent);width:fit-content}
 .wbml-read-header summary:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}
 .wbml-read-header details>div{padding-block:3px}
-@media (min-width:901px){.wbml-layout.has-detail:has(>.wbml-detailpane.is-expanded){grid-template-columns:clamp(200px,21%,300px) minmax(0,1fr)}.wbml-layout:has(>.wbml-detailpane.is-expanded)>.wbml-listpane{display:none}}
-@media (max-width:900px){.wbml-read-bar .wbml-expand{display:none}.wbml-layout.has-detail>.wbml-detailpane{max-height:none}.wbml-read-scroll{overflow:visible}.wbml-read-bar{position:sticky;top:0;z-index:1;background:var(--wb-surface)}}
+:where(html:not([data-wb-lt900])) .wbml-layout.has-detail:has(>.wbml-detailpane.is-expanded){grid-template-columns:clamp(200px,21%,300px) minmax(0,1fr)}.wbml-layout:has(>.wbml-detailpane.is-expanded)>.wbml-listpane{display:none}}
+:where([data-wb-lt900]) .wbml-read-bar .wbml-expand{display:none}:where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-detailpane{max-height:none}:where([data-wb-lt900]) .wbml-read-scroll{overflow:visible}:where([data-wb-lt900]) .wbml-read-bar{position:sticky;top:0;z-index:1;background:var(--wb-surface)}
 `;
   }
 });
@@ -3839,6 +4478,433 @@ var require_detail_pane = __commonJS({
           ),
           tools,
           content
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/lib/display-variants.cjs
+var require_display_variants = __commonJS({
+  "packages/addons/lib/display-variants.cjs"(exports2, module2) {
+    "use strict";
+    var LEAF_KEYS = [
+      "minWidth",
+      "maxWidth",
+      "minHeight",
+      "maxHeight",
+      "minAspect",
+      "maxAspect",
+      "orientation",
+      "pointer",
+      "hover",
+      "platform"
+    ];
+    var NUMERIC_KEYS = { minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1, minAspect: 1, maxAspect: 1 };
+    var warned = /* @__PURE__ */ Object.create(null);
+    function warnOnce(label, message) {
+      if (warned[label]) return;
+      warned[label] = true;
+      try {
+        if (typeof console !== "undefined" && console && typeof console.warn === "function") console.warn("[display] " + message);
+      } catch (e) {
+      }
+    }
+    function isPlainObject(value) {
+      return value !== null && typeof value === "object" && !Array.isArray(value);
+    }
+    function matchLeaf(key, expected, display) {
+      if (NUMERIC_KEYS[key]) {
+        if (typeof expected !== "number" || !isFinite(expected)) {
+          warnOnce("num:" + key, key + " \u5FC5\u987B\u662F\u6709\u9650\u6570\u5B57\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        var actual;
+        if (key === "minAspect" || key === "maxAspect") actual = display.aspect;
+        else if (key === "minHeight" || key === "maxHeight") actual = display.height;
+        else actual = display.width;
+        if (typeof actual !== "number" || !isFinite(actual)) return null;
+        if (key.indexOf("min") === 0) return actual >= expected;
+        return actual <= expected;
+      }
+      if (key === "hover") {
+        if (typeof expected !== "boolean") {
+          warnOnce("hover", "hover \u53EA\u80FD\u662F\u5E03\u5C14\u503C\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        return display.hover === expected;
+      }
+      if (key === "platform") {
+        if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
+        if (typeof expected === "string") return display.platform === expected;
+        warnOnce("platform", "platform \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\u6216\u5B57\u7B26\u4E32\u6570\u7EC4\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+        return null;
+      }
+      if (typeof expected === "string") return display[key] === expected;
+      warnOnce(key, key + " \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+      return null;
+    }
+    function specificityOnPath(when, display) {
+      if (when === void 0 || when === null) return 0;
+      if (!isPlainObject(when)) {
+        warnOnce("shape", "when \u5FC5\u987B\u662F\u5BF9\u8C61");
+        return null;
+      }
+      var keys = Object.keys(when);
+      var total = 0;
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (key === "all" || key === "any") continue;
+        if (LEAF_KEYS.indexOf(key) < 0) {
+          warnOnce("key:" + key, "\u672A\u77E5\u8C13\u8BCD\u952E " + key + "\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        var hit = matchLeaf(key, when[key], display || {});
+        if (hit === null) return null;
+        if (!hit) return null;
+        total += 1;
+      }
+      if ("all" in when) {
+        if (!Array.isArray(when.all)) {
+          warnOnce("all", "all \u5FC5\u987B\u662F\u6570\u7EC4");
+          return null;
+        }
+        for (var a = 0; a < when.all.length; a++) {
+          var sub = specificityOnPath(when.all[a], display);
+          if (sub === null) return null;
+          total += sub;
+        }
+      }
+      if ("any" in when) {
+        if (!Array.isArray(when.any)) {
+          warnOnce("any", "any \u5FC5\u987B\u662F\u6570\u7EC4");
+          return null;
+        }
+        var best = -1;
+        for (var b = 0; b < when.any.length; b++) {
+          var branch = specificityOnPath(when.any[b], display);
+          if (branch !== null && branch > best) best = branch;
+        }
+        if (best < 0) return null;
+        total += best;
+      }
+      return total;
+    }
+    function matchWhen(when, display) {
+      return specificityOnPath(when, display) !== null;
+    }
+    function specificityOf(when, display) {
+      var score = specificityOnPath(when, display);
+      return score === null ? -1 : score;
+    }
+    function resolveVariant(view, display) {
+      var source = view || {};
+      var component = source.component;
+      var variants = Array.isArray(source.display) ? source.display : null;
+      if (!variants || !variants.length) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-variants" };
+      }
+      if (!display) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-display" };
+      }
+      var best = null;
+      for (var i = 0; i < variants.length; i++) {
+        var variant = variants[i];
+        if (!isPlainObject(variant)) {
+          warnOnce("variant:" + i, "\u53D8\u4F53\u5FC5\u987B\u662F\u5BF9\u8C61\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          continue;
+        }
+        if (!variant.id) {
+          warnOnce("variant-id:" + i, "\u53D8\u4F53\u7F3A\u5C11 id\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          continue;
+        }
+        if (typeof variant.component !== "function") {
+          warnOnce("variant-comp:" + i, "\u53D8\u4F53 " + variant.id + " \u6CA1\u6709 component\uFF0C\u5DF2\u8DF3\u8FC7");
+          continue;
+        }
+        var score = specificityOnPath(variant.when, display);
+        if (score === null) continue;
+        if (!best || score >= best.specificity) best = { variant, specificity: score, index: i };
+      }
+      if (!best) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-match" };
+      }
+      return {
+        id: best.variant.id,
+        component: best.variant.component,
+        variant: best.variant,
+        specificity: best.specificity,
+        index: best.index,
+        unsupported: Boolean(best.variant.unsupported),
+        reason: "matched"
+      };
+    }
+    function whenText(when) {
+      if (when === void 0 || when === null) return "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+      if (!isPlainObject(when)) return "\u975E\u6CD5\u8C13\u8BCD";
+      var parts = [];
+      var label = {
+        minWidth: "\u5BBD\u5EA6 \u2265",
+        maxWidth: "\u5BBD\u5EA6 \u2264",
+        minHeight: "\u9AD8\u5EA6 \u2265",
+        maxHeight: "\u9AD8\u5EA6 \u2264",
+        minAspect: "\u5BBD\u9AD8\u6BD4 \u2265",
+        maxAspect: "\u5BBD\u9AD8\u6BD4 \u2264",
+        orientation: "\u65B9\u5411 =",
+        pointer: "\u6307\u9488 =",
+        hover: "\u53EF\u60AC\u505C =",
+        platform: "\u5E73\u53F0 ="
+      };
+      Object.keys(when).forEach(function(key) {
+        if (key === "all" || key === "any") return;
+        var value = when[key];
+        if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
+        else parts.push((label[key] || key) + " " + String(value));
+      });
+      if (Array.isArray(when.all) && when.all.length) parts.push("\u5168\u90E8\u6EE1\u8DB3\uFF08" + when.all.map(whenText).join("\uFF1B") + "\uFF09");
+      if (Array.isArray(when.any) && when.any.length) parts.push("\u4EFB\u4E00\u6EE1\u8DB3\uFF08" + when.any.map(whenText).join("\uFF1B") + "\uFF09");
+      return parts.length ? parts.join(" \u4E14 ") : "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+    }
+    function displayCacheKey(display) {
+      if (!display) return "";
+      var w = Math.round(Number(display.width) || 0);
+      var h = Math.round(Number(display.height) || 0);
+      return w + "x" + h + "|" + (display.pointer || "-") + "|" + (display.hover === true ? "hover" : "nohover") + "|" + (display.platform || "-");
+    }
+    function hasVariants(view) {
+      return Boolean(view && Array.isArray(view.display) && view.display.some(function(v) {
+        return v && typeof v.component === "function";
+      }));
+    }
+    function describeFromBox(box, env) {
+      var width = Math.max(0, Math.round(Number(box && box.width || 0)));
+      var height = Math.max(0, Math.round(Number(box && box.height || 0)));
+      var e = env || {};
+      var aspect = height > 0 ? Math.round(width / height * 100) / 100 : 0;
+      var orientation = width > height ? "landscape" : width < height ? "portrait" : "square";
+      return {
+        width,
+        height,
+        aspect,
+        orientation,
+        pointer: e.pointer === "coarse" ? "coarse" : e.pointer === "none" ? "none" : "fine",
+        hover: e.hover === true,
+        platform: typeof e.platform === "string" && e.platform ? e.platform : "web",
+        safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
+      };
+    }
+    function isCompact(display) {
+      if (!display) return false;
+      return display.pointer === "coarse" || Number(display.width) < 760;
+    }
+    module2.exports = {
+      isCompact,
+      LEAF_KEYS,
+      matchWhen,
+      specificityOf,
+      resolveVariant,
+      whenText,
+      displayCacheKey,
+      hasVariants,
+      describeFromBox
+    };
+  }
+});
+
+// packages/addons/mail/client/views/folder-shortcuts.cjs
+var require_folder_shortcuts = __commonJS({
+  "packages/addons/mail/client/views/folder-shortcuts.cjs"(exports2, module2) {
+    "use strict";
+    var roleLabels = { inbox: "\u6536\u4EF6\u7BB1", drafts: "\u8349\u7A3F\u7BB1", sent: "\u5DF2\u53D1\u9001", trash: "\u5E9F\u7EB8\u7BD3" };
+    module2.exports = function FolderShortcuts({ h, folders, accountId, selected, onChange }) {
+      const entries = [];
+      for (const role of Object.keys(roleLabels)) {
+        const boxes = folders.filter((box) => box.account_id === accountId && box.name && (box.role === role || role === "sent" && box.localOnly && box.name === "Sent"));
+        for (const box of boxes) {
+          let label = roleLabels[role];
+          if (boxes.length > 1) label += " \xB7 " + box.name;
+          if (box.localOnly) label += "\uFF08\u4EC5\u672C\u5730\uFF09";
+          const active = box.name === selected;
+          entries.push(h("button", {
+            type: "button",
+            key: box.name,
+            title: box.name,
+            className: "wbml-btn" + (active ? " primary" : ""),
+            "aria-current": active ? "page" : void 0,
+            onClick: () => {
+              if (!active) onChange(box.name);
+            }
+          }, label));
+        }
+      }
+      return entries.length ? h("nav", { className: "wbml-body-tools", "aria-label": "\u5E38\u7528\u6587\u4EF6\u5939" }, entries) : null;
+    };
+  }
+});
+
+// packages/addons/mail/client/views/mail-rail.cjs
+var require_mail_rail = __commonJS({
+  "packages/addons/mail/client/views/mail-rail.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function MailRail(c) {
+      var h = c.h;
+      var C = c.C;
+      var ML = c.ML;
+      var iconLabel = c.iconLabel;
+      var SW = c.SW;
+      var button = c.button;
+      var accountId = c.accountId;
+      var accs = c.accs;
+      var canSync = c.canSync;
+      var unified = c.unified;
+      var reset = c.reset;
+      var folders = c.folders;
+      var folder = c.folder;
+      var changeFolder = c.changeFolder;
+      var names = c.names;
+      var busy = c.busy;
+      var sync = c.sync;
+      var canRemote = c.canRemote;
+      var remote = c.remote;
+      var localOnly = c.localOnly;
+      var search = c.search;
+      var q = c.q;
+      var unseen = c.unseen;
+      var clearServer = c.clearServer;
+      var close = c.close;
+      var searchServer = c.searchServer;
+      var server = c.server;
+      var Folder2 = c.Folder;
+      var Download2 = c.Download;
+      var Search2 = c.Search;
+      return h(
+        "aside",
+        { className: "wbml-rail" },
+        h(
+          "div",
+          { className: "wbml-rail-card" },
+          h(
+            C.Field,
+            { h, label: "\u6536\u4EF6\u8D26\u6237" },
+            h(
+              "select",
+              {
+                className: "wbml-input",
+                value: accountId[0],
+                onChange: function(e) {
+                  accountId[1](e.target.value);
+                }
+              },
+              h("option", { value: "" }, "\u5168\u90E8\u8D26\u6237"),
+              accs.map(function(a) {
+                return h("option", { key: a.id, value: a.id }, a.name);
+              })
+            )
+          ),
+          !canSync && h(C.Field, { h, label: "\u90AE\u4EF6\u8303\u56F4" }, h("select", {
+            className: "wbml-input",
+            value: unified[0] ? "inbox" : "all",
+            onChange: function(e) {
+              unified[1](e.target.value === "inbox");
+              reset();
+            }
+          }, h("option", { value: "inbox" }, "\u7EDF\u4E00\u6536\u4EF6\u7BB1"), h("option", { value: "all" }, "\u5168\u90E8\u90AE\u4EF6"))),
+          canSync && h(require_folder_shortcuts(), {
+            h,
+            folders,
+            accountId: accountId[0],
+            selected: folder[0],
+            onChange: changeFolder
+          }),
+          canSync && h(
+            C.Field,
+            { h, label: iconLabel(h, Folder2, "\u6587\u4EF6\u5939") },
+            h(
+              "select",
+              {
+                className: "wbml-input",
+                value: folder[0],
+                disabled: !canSync,
+                onChange: function(e) {
+                  changeFolder(e.target.value);
+                }
+              },
+              !canSync ? h("option", { value: "" }, "\u5168\u90E8\u6587\u4EF6\u5939") : null,
+              names.map(function(n) {
+                return h("option", { key: n, value: n }, n);
+              })
+            )
+          ),
+          h(
+            "div",
+            { className: "wbml-body-tools" },
+            button(
+              "\u66F4\u65B0\u6587\u4EF6\u5939",
+              function() {
+                sync(false, true);
+              },
+              !canSync || busy[0],
+              void 0,
+              Folder2
+            ),
+            button(
+              "\u540C\u6B65\u6700\u65B0\u90AE\u4EF6",
+              function() {
+                sync(false, false);
+              },
+              !canRemote || busy[0],
+              "primary",
+              Download2
+            )
+          ),
+          canRemote && remote[0] ? button(
+            remote[0].nextBeforeUid ? "\u4ECE\u670D\u52A1\u5668\u52A0\u8F7D\u66F4\u65E9\u90AE\u4EF6" : "\u5DF2\u5230\u670D\u52A1\u5668\u6700\u65E9\u90AE\u4EF6",
+            function() {
+              sync(true, false);
+            },
+            !remote[0].nextBeforeUid || busy[0]
+          ) : null,
+          localOnly ? h("small", { className: "wbml-muted" }, "\u6B64\u6587\u4EF6\u5939\u4EC5\u4FDD\u7559\u672C\u5730\u526F\u672C") : !canSync ? h("small", { className: "wbml-muted" }, "\u9009\u62E9\u5177\u4F53\u8D26\u6237\u540E\u53EF\u540C\u6B65") : null,
+          h(
+            "form",
+            {
+              className: "wbml-search",
+              onSubmit: function(e) {
+                e.preventDefault();
+                q[1](search[0].trim());
+                reset();
+              }
+            },
+            h(
+              C.Field,
+              { h, label: "\u641C\u7D22\u672C\u5730\u526F\u672C", hint: "\u4EC5\u5339\u914D\u5DF2\u4E0B\u8F7D\u4FE1\u5934\u7684\u4E3B\u9898\u548C\u53D1\u4EF6\u5730\u5740" },
+              h("input", {
+                className: "wbml-input",
+                type: "search",
+                value: search[0],
+                onChange: function(e) {
+                  clearServer();
+                  close();
+                  search[1](e.target.value);
+                }
+              })
+            ),
+            h(C.Btn, { h, type: "submit" }, iconLabel(h, Search2, "\u641C\u7D22", { short: true })),
+            h(C.Btn, { h, title: "\u5728\u670D\u52A1\u5668\u641C\u7D22", "aria-label": "\u5728\u670D\u52A1\u5668\u641C\u7D22", disabled: !canRemote || !folder[0] || !search[0].trim() || !!server[0]?.loading, onClick: searchServer }, ML.label("server", "\u5728\u670D\u52A1\u5668\u641C\u7D22")),
+            server[0] && h(C.Btn, { h, title: "\u8FD4\u56DE\u672C\u5730\u5217\u8868", "aria-label": "\u8FD4\u56DE\u672C\u5730\u5217\u8868", onClick: function() {
+              clearServer();
+              close();
+            } }, ML.label("arrow-left", "\u8FD4\u56DE", { short: true }))
+          ),
+          h(SW.Switch, {
+            h,
+            checked: unseen[0],
+            label: "\u672A\u8BFB",
+            onChange: function(next) {
+              unseen[1](next);
+              reset();
+            }
+          })
         )
       );
     };
@@ -4128,37 +5194,6 @@ var require_bulk = __commonJS({
   }
 });
 
-// packages/addons/mail/client/views/folder-shortcuts.cjs
-var require_folder_shortcuts = __commonJS({
-  "packages/addons/mail/client/views/folder-shortcuts.cjs"(exports2, module2) {
-    "use strict";
-    var roleLabels = { inbox: "\u6536\u4EF6\u7BB1", drafts: "\u8349\u7A3F\u7BB1", sent: "\u5DF2\u53D1\u9001", trash: "\u5E9F\u7EB8\u7BD3" };
-    module2.exports = function FolderShortcuts({ h, folders, accountId, selected, onChange }) {
-      const entries = [];
-      for (const role of Object.keys(roleLabels)) {
-        const boxes = folders.filter((box) => box.account_id === accountId && box.name && (box.role === role || role === "sent" && box.localOnly && box.name === "Sent"));
-        for (const box of boxes) {
-          let label = roleLabels[role];
-          if (boxes.length > 1) label += " \xB7 " + box.name;
-          if (box.localOnly) label += "\uFF08\u4EC5\u672C\u5730\uFF09";
-          const active = box.name === selected;
-          entries.push(h("button", {
-            type: "button",
-            key: box.name,
-            title: box.name,
-            className: "wbml-btn" + (active ? " primary" : ""),
-            "aria-current": active ? "page" : void 0,
-            onClick: () => {
-              if (!active) onChange(box.name);
-            }
-          }, label));
-        }
-      }
-      return entries.length ? h("nav", { className: "wbml-body-tools", "aria-label": "\u5E38\u7528\u6587\u4EF6\u5939" }, entries) : null;
-    };
-  }
-});
-
 // packages/addons/mail/client/views/messages.cjs
 var require_messages = __commonJS({
   "packages/addons/mail/client/views/messages.cjs"(exports2, module2) {
@@ -4182,6 +5217,9 @@ var require_messages = __commonJS({
     var detailTools = require_detail_tools();
     var Query = require_query();
     var detailPane = require_detail_pane();
+    var PS = require_panel_host();
+    var DV = require_display_variants();
+    var Rail = require_mail_rail();
     var Mail2 = GLYPHS2["mail"];
     var MailOpen2 = GLYPHS2["mail-open"];
     var Move = GLYPHS2["folder-input"];
@@ -4561,231 +5599,216 @@ var require_messages = __commonJS({
           )
         )
       );
-      return h(
-        "div",
-        { className: "wbml-page is-split wb-fill" },
-        // 页内不再重复渲染「邮件」大标题：宿主顶栏已有视图名，这里只保留一个可访问名。
-        h("h2", { className: "wbml-sr-only" }, "\u90AE\u4EF6"),
-        h(C.Notice, { h, kind: "error", text: props.accounts.error || boxes.error }),
-        h(C.Notice, { h, kind: msg[0] && msg[0].kind, text: msg[0] && msg[0].text }),
+      var compact = isCompactMode(props.display);
+      var panels = React.useRef(null);
+      if (!panels.current) panels.current = PS.createStore();
+      function railNode() {
+        return Rail({
+          h,
+          C,
+          ML,
+          iconLabel,
+          SW,
+          button,
+          accountId,
+          accs,
+          canSync,
+          unified,
+          reset,
+          folders,
+          folder,
+          changeFolder,
+          names,
+          busy,
+          sync,
+          canRemote,
+          remote,
+          localOnly,
+          search,
+          q,
+          unseen,
+          clearServer,
+          close,
+          searchServer,
+          server,
+          Folder: Folder2,
+          Search: Search2,
+          Download: Download2
+        });
+      }
+      var listSection = h(
+        "section",
+        { className: "wbml-pane wbml-listpane", ref: pane, tabIndex: -1 },
         h(
           "div",
-          { className: "wbml-layout" + (current ? " has-detail" : "") },
+          { className: "wbml-pane-head" },
           h(
-            "aside",
-            { className: "wbml-rail" },
-            h(
-              "div",
-              { className: "wbml-rail-card" },
-              h(
-                C.Field,
-                { h, label: "\u6536\u4EF6\u8D26\u6237" },
-                h(
-                  "select",
-                  {
-                    className: "wbml-input",
-                    value: accountId[0],
-                    onChange: function(e) {
-                      accountId[1](e.target.value);
-                    }
-                  },
-                  h("option", { value: "" }, "\u5168\u90E8\u8D26\u6237"),
-                  accs.map(function(a) {
-                    return h("option", { key: a.id, value: a.id }, a.name);
-                  })
-                )
-              ),
-              !canSync && h(C.Field, { h, label: "\u90AE\u4EF6\u8303\u56F4" }, h("select", {
-                className: "wbml-input",
-                value: unified[0] ? "inbox" : "all",
-                onChange: function(e) {
-                  unified[1](e.target.value === "inbox");
-                  reset();
-                }
-              }, h("option", { value: "inbox" }, "\u7EDF\u4E00\u6536\u4EF6\u7BB1"), h("option", { value: "all" }, "\u5168\u90E8\u90AE\u4EF6"))),
-              canSync && h(require_folder_shortcuts(), {
-                h,
-                folders,
-                accountId: accountId[0],
-                selected: folder[0],
-                onChange: changeFolder
-              }),
-              canSync && h(
-                C.Field,
-                { h, label: iconLabel(h, Folder2, "\u6587\u4EF6\u5939") },
-                h(
-                  "select",
-                  {
-                    className: "wbml-input",
-                    value: folder[0],
-                    disabled: !canSync,
-                    onChange: function(e) {
-                      changeFolder(e.target.value);
-                    }
-                  },
-                  !canSync ? h("option", { value: "" }, "\u5168\u90E8\u6587\u4EF6\u5939") : null,
-                  names.map(function(n) {
-                    return h("option", { key: n, value: n }, n);
-                  })
-                )
-              ),
-              h(
-                "div",
-                { className: "wbml-body-tools" },
-                button(
-                  "\u66F4\u65B0\u6587\u4EF6\u5939",
-                  function() {
-                    sync(false, true);
-                  },
-                  !canSync || busy[0],
-                  void 0,
-                  Folder2
-                ),
-                button(
-                  "\u540C\u6B65\u6700\u65B0\u90AE\u4EF6",
-                  function() {
-                    sync(false, false);
-                  },
-                  !canRemote || busy[0],
-                  "primary",
-                  Download2
-                )
-              ),
-              canRemote && remote[0] ? button(
-                remote[0].nextBeforeUid ? "\u4ECE\u670D\u52A1\u5668\u52A0\u8F7D\u66F4\u65E9\u90AE\u4EF6" : "\u5DF2\u5230\u670D\u52A1\u5668\u6700\u65E9\u90AE\u4EF6",
-                function() {
-                  sync(true, false);
-                },
-                !remote[0].nextBeforeUid || busy[0]
-              ) : null,
-              localOnly ? h("small", { className: "wbml-muted" }, "\u6B64\u6587\u4EF6\u5939\u4EC5\u4FDD\u7559\u672C\u5730\u526F\u672C") : !canSync ? h("small", { className: "wbml-muted" }, "\u9009\u62E9\u5177\u4F53\u8D26\u6237\u540E\u53EF\u540C\u6B65") : null,
-              h(
-                "form",
-                {
-                  className: "wbml-search",
-                  onSubmit: function(e) {
-                    e.preventDefault();
-                    q[1](search[0].trim());
-                    reset();
-                  }
-                },
-                h(
-                  C.Field,
-                  { h, label: "\u641C\u7D22\u672C\u5730\u526F\u672C", hint: "\u4EC5\u5339\u914D\u5DF2\u4E0B\u8F7D\u4FE1\u5934\u7684\u4E3B\u9898\u548C\u53D1\u4EF6\u5730\u5740" },
-                  h("input", {
-                    className: "wbml-input",
-                    type: "search",
-                    value: search[0],
-                    onChange: function(e) {
-                      clearServer();
-                      close();
-                      search[1](e.target.value);
-                    }
-                  })
-                ),
-                h(C.Btn, { h, type: "submit" }, iconLabel(h, Search2, "\u641C\u7D22", { short: true })),
-                h(C.Btn, { h, title: "\u5728\u670D\u52A1\u5668\u641C\u7D22", "aria-label": "\u5728\u670D\u52A1\u5668\u641C\u7D22", disabled: !canRemote || !folder[0] || !search[0].trim() || !!server[0]?.loading, onClick: searchServer }, ML.label("server", "\u5728\u670D\u52A1\u5668\u641C\u7D22")),
-                server[0] && h(C.Btn, { h, title: "\u8FD4\u56DE\u672C\u5730\u5217\u8868", "aria-label": "\u8FD4\u56DE\u672C\u5730\u5217\u8868", onClick: function() {
-                  clearServer();
-                  close();
-                } }, ML.label("arrow-left", "\u8FD4\u56DE", { short: true }))
-              ),
-              h(SW.Switch, {
-                h,
-                checked: unseen[0],
-                label: "\u672A\u8BFB",
-                onChange: function(next2) {
-                  unseen[1](next2);
-                  reset();
-                }
-              })
-            )
-          ),
-          h(
-            "section",
-            { className: "wbml-pane wbml-listpane", ref: pane, tabIndex: -1 },
-            h(
-              "div",
-              { className: "wbml-pane-head" },
-              h(
-                "div",
-                { className: "wbml-pane-title" },
-                h("strong", null, iconLabel(
-                  h,
-                  server[0] ? Search2 : folder[0] && folder[0] !== "INBOX" ? Folder2 : folder[0] || unified[0] ? InboxIcon : Mail2,
-                  server[0] ? "\u670D\u52A1\u5668\u641C\u7D22 \xB7 " + folder[0] : folder[0] || (unified[0] ? "\u7EDF\u4E00\u6536\u4EF6\u7BB1" : "\u5168\u90E8\u90AE\u4EF6")
-                )),
-                h(
-                  "span",
-                  { className: "wbml-muted" },
-                  result.error || result.loading ? null : (server[0] ? "\u663E\u793A " : "\u672C\u9875 ") + items.length + " \u5C01 \xB7 " + items.filter(isUnread).length + " \u672A\u8BFB" + (server[0]?.data?.truncated ? " \xB7 \u4EC5\u663E\u793A\u6700\u8FD1 50 \u5C01" : "")
-                )
-              ),
-              h(
-                "div",
-                { className: "wbml-pane-tools" },
-                !current ? bulk.tools : null,
-                button("\u5237\u65B0\u672C\u5730\u5217\u8868", function() {
-                  reset();
-                  list.refresh();
-                }, void 0, void 0, Refresh)
-              )
-            ),
-            !current && bulk.toolbar,
-            h("div", { className: "wbml-state-box" }, body)
-          ),
-          current ? detailPane(
-            h,
-            {
-              current,
-              accountLabel: Reader.accountLabel(accs, current),
-              time: C.fmtTime(current.dateAt, props.lang),
-              back,
-              expanded: expanded[0],
-              toggle: () => expanded[1](!expanded[0]),
-              previous: previous && !busy[0] ? () => open(previous, true) : null,
-              next: next && !busy[0] ? () => open(next, true) : null
-            },
-            current.uid > 0 ? detailTools({
+            "div",
+            { className: "wbml-pane-title" },
+            h("strong", null, iconLabel(
               h,
-              button,
-              current,
-              unread: isUnread(current),
-              busy: busy[0],
-              target: target[0],
-              setTarget: function(v) {
-                target[1](v);
-              },
-              folders,
-              mutate,
-              selected: selected.current,
-              lang: props.lang,
-              senderDetail,
-              Slot: props.Slot,
-              Mail: Mail2,
-              MailOpen: MailOpen2,
-              Move,
-              Trash: Trash2
-            }) : null,
+              server[0] ? Search2 : folder[0] && folder[0] !== "INBOX" ? Folder2 : folder[0] || unified[0] ? InboxIcon : Mail2,
+              server[0] ? "\u670D\u52A1\u5668\u641C\u7D22 \xB7 " + folder[0] : folder[0] || (unified[0] ? "\u7EDF\u4E00\u6536\u4EF6\u7BB1" : "\u5168\u90E8\u90AE\u4EF6")
+            )),
             h(
-              "div",
-              { className: "wbml-detail-content", key: current.id },
-              bodyNode(),
-              h(
-                ReplyTools,
-                Object.assign({}, props, {
-                  key: current.id,
-                  message: current,
-                  body: data.body || current.body || "",
-                  bodyReady: !!state.data,
-                  originalAttachments: data.attachments || current.attachments || []
-                })
-              )
+              "span",
+              { className: "wbml-muted" },
+              result.error || result.loading ? null : (server[0] ? "\u663E\u793A " : "\u672C\u9875 ") + items.length + " \u5C01 \xB7 " + items.filter(isUnread).length + " \u672A\u8BFB" + (server[0]?.data?.truncated ? " \xB7 \u4EC5\u663E\u793A\u6700\u8FD1 50 \u5C01" : "")
             )
-          ) : null
-        )
+          ),
+          h(
+            "div",
+            { className: "wbml-pane-tools" },
+            !current ? bulk.tools : null,
+            button("\u5237\u65B0\u672C\u5730\u5217\u8868", function() {
+              reset();
+              list.refresh();
+            }, void 0, void 0, Refresh)
+          )
+        ),
+        !current && bulk.toolbar,
+        h("div", { className: "wbml-state-box" }, body)
       );
+      var detailNode = current ? detailPane(
+        h,
+        {
+          current,
+          accountLabel: Reader.accountLabel(accs, current),
+          time: C.fmtTime(current.dateAt, props.lang),
+          back,
+          expanded: expanded[0],
+          toggle: () => expanded[1](!expanded[0]),
+          previous: previous && !busy[0] ? () => open(previous, true) : null,
+          next: next && !busy[0] ? () => open(next, true) : null
+        },
+        current.uid > 0 ? detailTools({
+          h,
+          button,
+          current,
+          unread: isUnread(current),
+          busy: busy[0],
+          target: target[0],
+          setTarget: function(v) {
+            target[1](v);
+          },
+          folders,
+          mutate,
+          selected: selected.current,
+          lang: props.lang,
+          senderDetail,
+          Slot: props.Slot,
+          Mail: Mail2,
+          MailOpen: MailOpen2,
+          Move,
+          Trash: Trash2
+        }) : null,
+        h(
+          "div",
+          { className: "wbml-detail-content", key: current.id },
+          bodyNode(),
+          h(
+            ReplyTools,
+            Object.assign({}, props, {
+              key: current.id,
+              message: current,
+              body: data.body || current.body || "",
+              bodyReady: !!state.data,
+              originalAttachments: data.attachments || current.attachments || []
+            })
+          )
+        )
+      ) : null;
+      var notices = [
+        h(C.Notice, { h, key: "e1", kind: "error", text: props.accounts.error || boxes.error }),
+        h(C.Notice, { h, key: "e2", kind: msg[0] && msg[0].kind, text: msg[0] && msg[0].text })
+      ];
+      function compactBar() {
+        return h("div", { className: "wbmlc-bar" }, [
+          h("button", {
+            key: "folders",
+            className: "wbmlc-chip",
+            onClick: function() {
+              panels.current.push({
+                id: "mail-folders",
+                kind: "bottom",
+                title: "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
+                render: function() {
+                  return h("div", { className: "wbmlc-sheet" }, railNode());
+                }
+              });
+            }
+          }, iconLabel(h, folder[0] && folder[0] !== "INBOX" ? Folder2 : InboxIcon, server[0] ? "\u670D\u52A1\u5668\u641C\u7D22" : folder[0] || "\u7EDF\u4E00\u6536\u4EF6\u7BB1", { short: true })),
+          h("form", {
+            key: "search",
+            className: "wbmlc-search",
+            onSubmit: function(e) {
+              e.preventDefault();
+              q[1](search[0].trim());
+              reset();
+            }
+          }, h("input", {
+            className: "wbml-input",
+            type: "search",
+            placeholder: "\u641C\u7D22\u90AE\u4EF6",
+            value: search[0],
+            onChange: function(e) {
+              clearServer();
+              close();
+              search[1](e.target.value);
+            }
+          })),
+          h("button", {
+            key: "unread",
+            className: "wbmlc-chip" + (unseen[0] ? " is-on" : ""),
+            "aria-pressed": unseen[0] ? "true" : "false",
+            onClick: function() {
+              unseen[1](!unseen[0]);
+              reset();
+            }
+          }, "\u672A\u8BFB"),
+          h("button", {
+            key: "refresh",
+            className: "wbmlc-icon",
+            "aria-label": "\u5237\u65B0\u672C\u5730\u5217\u8868",
+            onClick: function() {
+              reset();
+              list.refresh();
+            }
+          }, iconLabel(h, Refresh, "\u5237\u65B0", { short: true }))
+        ]);
+      }
+      if (!compact) {
+        return h(
+          "div",
+          { className: "wbml-page is-split wb-fill", "data-wb-layout": "wide" },
+          // 页内不再重复渲染「邮件」大标题：宿主顶栏已有视图名，这里只保留一个可访问名。
+          h("h2", { className: "wbml-sr-only" }, "\u90AE\u4EF6"),
+          notices,
+          h(
+            "div",
+            { className: "wbml-layout" + (current ? " has-detail" : "") },
+            railNode(),
+            listSection,
+            detailNode
+          )
+        );
+      }
+      var screen = current ? h("div", { className: "wbmlc-screen", key: "detail", "data-wb-layout": "compact" }, [
+        h("div", { className: "wbmlc-bar", key: "bar" }, [
+          h("button", {
+            key: "back",
+            className: "wbmlc-icon",
+            "aria-label": "\u8FD4\u56DE\u5217\u8868",
+            onClick: back
+          }, iconLabel(h, GLYPHS2["arrow-left"], "\u8FD4\u56DE", { short: true })),
+          h("strong", { className: "wbmlc-title", key: "t" }, current.subject || "\u65E0\u4E3B\u9898")
+        ]),
+        h("div", { className: "wbmlc-body", key: "body" }, h("div", { className: "wbml-state-box" }, detailNode))
+      ]) : h("div", { className: "wbmlc-screen", key: "list", "data-wb-layout": "compact" }, [notices, compactBar(), listSection]);
+      return h(PS.PanelHost, { h, React, store: panels.current }, screen);
     }
+    var isCompactMode = DV.isCompact;
+    module2.exports.isCompactMode = isCompactMode;
   }
 });
 
@@ -6545,7 +7568,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.12.12",
+    version: "0.12.14",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

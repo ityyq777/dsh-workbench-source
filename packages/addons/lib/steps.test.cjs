@@ -172,9 +172,9 @@ test("步骤条样式：标题不收缩不省略，提示让位并单独省略�
   assert.match(label, /flex:0 0 auto/);
   assert.doesNotMatch(label, /text-overflow:ellipsis/);
   assert.match(hint, /text-overflow:ellipsis/);
-  assert.match(css, /@media \(max-width:760px\)\{\.wbctl-step-list\{flex-wrap:wrap\}/);
-  assert.ok(css.includes(".wbctl-step-hint,.wbctl-step-opt{display:none}"));
-  assert.match(css, /@media \(max-width:520px\)\{[^@]*\.wbctl-step-label\{white-space:normal/);
+  assert.match(css, /\[data-wb-lt760\]\) \.wbctl-step-list\{flex-wrap:wrap\}/);
+  assert.ok(css.includes(".wbctl-step-hint, :where([data-wb-lt760]) .wbctl-step-opt{display:none}"));
+  assert.match(css, /\[data-wb-lt520\]\)[^@]*\.wbctl-step-label\{white-space:normal/);
 });
 
 test("Enter 归属：只有单行输入推进步骤，多行/按钮/选择器/清单搜索保留自己的回车", () => {

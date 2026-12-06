@@ -1529,9 +1529,9 @@ var require_styles = __commonJS({
       ".wbm-note{font-size:11.5px;opacity:.62;line-height:1.5}",
       ".wbm-time{width:86px;border:1px solid var(--wbm-line);border-radius:7px;background:transparent;color:inherit;padding:4px 6px;font-size:12px}",
       ".wbm-multis{display:flex;gap:6px;flex-wrap:wrap}",
-      "@media (max-width:760px){.wbm-toolbar{gap:6px}.wbm-input{max-width:none}.wbm-bar{grid-template-columns:70px 1fr 38px}}",
+      ":where([data-wb-lt760]) .wbm-toolbar{gap:6px}:where([data-wb-lt760]) .wbm-input{max-width:none}:where([data-wb-lt760]) .wbm-bar{grid-template-columns:70px 1fr 38px}",
       // 窄屏：搜索框独占一行、统计与批量按钮分两段，避免缩成一条窄缝。
-      "@media (max-width:600px){.wbm-toolbar{gap:6px 8px}.wbm-toolbar .wbm-input{flex:1 1 100%;width:100%}.wbm-toolbar .wbm-select{flex:1 1 auto;min-width:0}.wbm-sumbox{flex:1 1 100%;font-size:12px}.wbm-toolbar .wbm-grow{display:none}/* \u6536\u4EF6\u7BB1\u7B5B\u9009\u6761\uFF1A\u7A84\u5C4F\u4E24\u5217\u6805\u683C\uFF0C\u641C\u7D22/\u7EDF\u8BA1\u5404\u5360\u6574\u884C\uFF0C\u4E24\u4E2A\u6309\u94AE\u5404\u5360\u4E00\u5217 */.wbm-toolbar-inbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px}.wbm-toolbar-inbox .wbm-input,.wbm-toolbar-inbox .wbm-sumbox{grid-column:1/-1;flex:none;width:100%}.wbm-toolbar-inbox .wbm-select{width:100%}.wbm-toolbar-inbox .wbm-btn{width:100%;justify-content:center}.wbm-btn{white-space:nowrap}}"
+      ":where([data-wb-lt600]) .wbm-toolbar{gap:6px 8px}:where([data-wb-lt600]) .wbm-toolbar .wbm-input{flex:1 1 100%;width:100%}:where([data-wb-lt600]) .wbm-toolbar .wbm-select{flex:1 1 auto;min-width:0}:where([data-wb-lt600]) .wbm-sumbox{flex:1 1 100%;font-size:12px}:where([data-wb-lt600]) .wbm-toolbar .wbm-grow{display:none}:where([data-wb-lt600]) /* \u6536\u4EF6\u7BB1\u7B5B\u9009\u6761\uFF1A\u7A84\u5C4F\u4E24\u5217\u6805\u683C\uFF0C\u641C\u7D22/\u7EDF\u8BA1\u5404\u5360\u6574\u884C\uFF0C\u4E24\u4E2A\u6309\u94AE\u5404\u5360\u4E00\u5217 */.wbm-toolbar-inbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px}:where([data-wb-lt600]) .wbm-toolbar-inbox .wbm-input, :where([data-wb-lt600]) .wbm-toolbar-inbox .wbm-sumbox{grid-column:1/-1;flex:none;width:100%}:where([data-wb-lt600]) .wbm-toolbar-inbox .wbm-select{width:100%}:where([data-wb-lt600]) .wbm-toolbar-inbox .wbm-btn{width:100%;justify-content:center}:where([data-wb-lt600]) .wbm-btn{white-space:nowrap}"
     ].concat(SW.styles).concat(NF.styles).join("");
   }
 });
@@ -2410,8 +2410,8 @@ var require_style = __commonJS({
         ".wbm-float-root .wbm-float-btn[data-collapsed=1] .wbm-float-badge{display:none}",
         ".wbm-float-root .wbm-float-btn[data-pulse=1]{animation:wbm-float-bounce .6s cubic-bezier(.34,1.56,.64,1)}",
         "@keyframes wbm-float-bounce{0%{transform:translateY(0)}35%{transform:translateY(-7px)}70%{transform:translateY(0)}100%{transform:translateY(0)}}",
-        "@media (max-width:640px){.wbm-float-root .wbm-float-btn{width:40px;height:40px}",
-        ".wbm-float-root .wbm-float-btn svg{width:18px;height:18px}}",
+        ":where([data-wb-lt640]) .wbm-float-root .wbm-float-btn{width:40px;height:40px}",
+        ":where([data-wb-lt640]) .wbm-float-root .wbm-float-btn svg{width:18px;height:18px}",
         // 降低动态偏好：不做位移，只让描边闪一次颜色。
         "@media (prefers-reduced-motion: reduce){.wbm-float-root .wbm-float-btn[data-pulse=1]{animation:none;",
         "border-color:var(--dsw-alias-brand-primary,var(--wb-accent))}",
@@ -3273,7 +3273,7 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.5.7",
+    version: "0.5.8",
     icon: ICONS["message-square"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: Stats },

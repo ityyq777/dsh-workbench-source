@@ -112,6 +112,18 @@ check("paint 写变量与 data 属性，只碰 wb 前缀", () => {
   assert.equal(el.dataset.wbPointer, "coarse");
   assert.equal(el.dataset.wbHover, "none");
   assert.equal(el.dataset.wbOrient, "portrait");
+  // 宽度阶梯：存在即「可用宽度 < N」，CSS 侧只用 [data-wb-lt760] 这种存在式选择器，
+  // 阈值只出现在宿主，插件与共享层不再写 @media(max-width)。
+  assert.equal(el.dataset.wbLt420, "", "390px 满足 <420");
+  assert.equal(el.dataset.wbLt480, "", "390px 满足 <480");
+  assert.equal(el.dataset.wbLt760, "", "390px 满足 <760");
+  assert.equal(el.dataset.wbLt1440, "", "390px 满足 <1440");
+  assert.equal(el.dataset.wbCompact, "", "触控端必须标 compact");
+  const wide = { style: { setProperty() {} }, dataset: {} };
+  display.paint(wide, { width: 1280, height: 800, aspect: 1.6, orientation: "landscape", pointer: "fine", hover: true, platform: "web", safe: { top: 0, right: 0, bottom: 0, left: 0 } });
+  assert.equal(wide.dataset.wbLt1180, undefined, "1280px 不满足 <1180");
+  assert.equal(wide.dataset.wbLt1440, "", "1280px 满足 <1440");
+  assert.equal(wide.dataset.wbCompact, undefined, "宽屏鼠标不标 compact");
 });
 
 check("densityOf：触控端一律 comfortable，只有够宽够高的桌面窗口才收紧", () => {

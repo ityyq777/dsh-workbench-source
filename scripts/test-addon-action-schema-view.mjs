@@ -338,7 +338,8 @@ globalThis.document = {
 styleFactory("wbt", "wb-addon-tasks")();
 delete globalThis.document;
 const css = styleEls[0].textContent;
-assert.match(css, /@media\(max-width:760px\)/, "应有窄屏断点");
+assert.match(css, /\[data-wb-lt760\]/, "窄档收口要挂在宿主阶梯属性上，不能自带视口断点");
+assert.doesNotMatch(css, /@media\(max-width/, "插件样式不得再写视口断点");
 assert.match(css, /grid-template-areas:"name type need"/, "窄屏参数行应按名称/类型/必填排成一行");
 assert.ok(css.includes(".wb-disc[open]>summary .wb-disc-chev{"), "折叠头观感应来自共享控件 disclosure-styles.cjs");
 assert.ok(!/\.wbt-as-table td\{display:block;border-top:0/.test(css), "不能退回丢掉列名的纯竖向堆叠");

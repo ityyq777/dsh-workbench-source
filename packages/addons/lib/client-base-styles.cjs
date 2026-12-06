@@ -54,29 +54,29 @@ module.exports = function baseStyles(prefix) {
     s + "-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}",
     // 窄屏：页面容器不再自带左右内边距（宿主的 .wb-immersive-main 已经给过），
     // 卡片与栅格收紧，把宽度尽量留给内容——窄屏下两侧留白比桌面更影响可读性。
-    "@media(max-width:760px){" + s + "-wrap{padding:0 0 8px;gap:10px}"
-      + s + "-card{padding:12px;border-radius:10px}"
-      + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}"
-      + s + "-form{grid-template-columns:minmax(0,1fr)}"
-      + s + "-title{font-size:15px}"
+    // 窄档不加整段媒体查询：宿主编译出的 data-wb-lt* 属性就是「可用宽度 < N」的布尔事实，
+    // 这样阈值只出现在宿主一处，插件与共享层都只表达「窄到什么程度」。
+    ":where([data-wb-lt760]) " + s + "-wrap{padding:0 0 8px;gap:10px}"
+      + ":where([data-wb-lt760]) " + s + "-card{padding:12px;border-radius:10px}"
+      + ":where([data-wb-lt760]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}"
+      + ":where([data-wb-lt760]) " + s + "-form{grid-template-columns:minmax(0,1fr)}"
+      + ":where([data-wb-lt760]) " + s + "-title{font-size:15px}"
       // 图标 + 文字按钮在窄屏收成图标按钮：中文标签很容易被挤成两行（「返回首页」「同步最新邮件」）。
       // Button 组件（lib/button.cjs）已经给这类按钮加了 aria-label/title，去掉文字不失可访问性。
-      + s + "-btn." + s + "-icon-text ." + s + "-btn-label{display:none}"
-      + s + "-btn." + s + "-icon-text{padding-left:8px;padding-right:8px}"
+      + ":where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text ." + s + "-btn-label{display:none}"
+      + ":where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text{padding-left:8px;padding-right:8px}"
       // 基础表格在窄屏改成「按内容宽度 + 外层横向滚动」，避免多列表格被压成一列两个字。
-      + s + "-table-wrap{overflow-x:auto;max-width:100%}"
-      + s + "-table{width:max-content;min-width:100%}"
-      + "}"
+      + ":where([data-wb-lt760]) " + s + "-table-wrap{overflow-x:auto;max-width:100%}"
+      + ":where([data-wb-lt760]) " + s + "-table{width:max-content;min-width:100%}"
       // 图标按钮只留图标：iconLabel 塞进按钮的「图标 + 长文案」在桌面端同样会把按钮撑成两行，
       // 图标已经表达含义；要保留文字就用 {short:true} 把标签缩到一两个字。
       // 图标别名漏配时的 wb-icon-label-fallback（只剩文字）不受影响，否则按钮会变空。
       + "button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}"
       + "button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}"
       // 手机宽度：再压一档内边距，横向零浪费。
-      + "@media(max-width:420px){" + s + "-wrap{padding:0 0 6px}"
-      + s + "-card{padding:10px}"
-      + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}"
-      + "}",
+      + ":where([data-wb-lt420]) " + s + "-wrap{padding:0 0 6px}"
+      + ":where([data-wb-lt420]) " + s + "-card{padding:10px}"
+      + ":where([data-wb-lt420]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}",
   ]);
 };
 

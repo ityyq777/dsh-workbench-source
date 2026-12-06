@@ -93,6 +93,15 @@ function auditFile(file) {
       for (const c of classesIn(b.body)) narrowClasses.add(c);
     }
   }
+  // 窄档收口现在主要写在宿主阶梯属性上（`:where([data-wb-lt760]) .x{…}`）与
+  // 形态标记类上（`.wbt-compact .x{…}`），两者都算「这个类有窄档收口」。
+  for (const m of css.matchAll(/:where\(\[data-wb-lt(\d+)\]\)([^{}]*)\{/g)) {
+    if (Number(m[1]) > COVER_LIMIT) continue;
+    for (const c of classesIn(m[2])) narrowClasses.add(c);
+  }
+  for (const m of css.matchAll(/([^{}]*\[class\*?="-?compact"\][^{}]*|[^{}]*\.\w*-compact[^{}]*)\{/g)) {
+    for (const c of classesIn(m[1])) narrowClasses.add(c);
+  }
   // 规则本身（不在 media 里）也要看：media 外的固定宽度才是窄屏溢出的元凶。
   const outside = css.replace(/@media[^{]*\{/g, "@media-disabled{");
   const issues = [];
@@ -178,6 +187,24 @@ function auditViewportGuess(file) {
   return out;
 }
 
+/**
+ * 视口断点只准出现在宿主：插件与共享层用宿主写下的 `[data-wb-ltN]`（可用宽度 < N）表达窄档。
+ * 两边都写断点，就会出现「宿主按 760 压单列、插件按 900 又展开」这种互相打架的样式。
+ */
+function auditViewportMedia(file) {
+  const out = [];
+  const css = cssText(file);
+  const re = /@media([^{]*)\{/g;
+  let m;
+  while ((m = re.exec(css))) {
+    const head = m[1];
+    if (/prefers-/.test(head)) continue;
+    if (!/(max|min)-width\s*:\s*\d+px/.test(head)) continue;
+    out.push({ file: path.relative(ROOT, file), selector: "@media" + head.trim(), value: 0, kind: "viewport-media" });
+  }
+  return out;
+}
+
 const files = [];
 for (const plugin of readdirSync(ADDONS)) {
   const dir = path.join(ADDONS, plugin, "client");
@@ -197,7 +224,10 @@ try {
   /* 没有宿主客户端目录（例如只装了插件） */
 }
 
-const issues = files.flatMap(auditFile).concat(files.concat(shellFiles).flatMap(auditViewportGuess));
+const issues = files
+  .flatMap(auditFile)
+  .concat(files.flatMap(auditViewportMedia))
+  .concat(files.concat(shellFiles).flatMap(auditViewportGuess));
 const byPlugin = new Map();
 for (const it of issues) {
   const plugin = it.file.split("/")[2] || "-";

@@ -145,7 +145,7 @@ module.exports = baseStyles(PREFIX).concat([
   ".wbdt-ts-input:focus-visible{border-color:var(--wb-accent)}",
 
   // ---- 窄屏：侧栏收成顶部一条，双栏回落单列 ----
-  "@media(max-width:860px){.wbdt-root{flex-direction:column}.wbdt-rail{width:100%;flex:0 0 auto;max-height:190px;border-right:0;border-bottom:1px solid var(--wb-border)}.wbdt-rail-head{padding:10px 12px 6px}.wbdt-rail-sub{display:none}.wbdt-panes{grid-template-columns:minmax(0,1fr)}.wbdt-enc-grid{grid-template-columns:minmax(0,1fr)}.wbdt-rsa-grid{grid-template-columns:minmax(0,1fr)}.wbdt-unit{padding:8px 10px 10px}}",
+  ":where([data-wb-lt860]) .wbdt-root{flex-direction:column}:where([data-wb-lt860]) .wbdt-rail{width:100%;flex:0 0 auto;max-height:190px;border-right:0;border-bottom:1px solid var(--wb-border)}:where([data-wb-lt860]) .wbdt-rail-head{padding:10px 12px 6px}:where([data-wb-lt860]) .wbdt-rail-sub{display:none}:where([data-wb-lt860]) .wbdt-panes{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-enc-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-rsa-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-unit{padding:8px 10px 10px}",
   // ---- bcrypt / 密码生成器 ----
   ".wbdt-bcrypt-check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:2px}",
   ".wbdt-bcrypt-input{flex:1 1 220px;min-width:0;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:6px 9px;font-family:" + MONO + ";font-size:12px;outline:none}",
@@ -161,5 +161,5 @@ module.exports = baseStyles(PREFIX).concat([
   ".wbdt-delim-input{width:74px;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:5px 8px;font-family:" + MONO + ";font-size:12px;outline:none}",
   ".wbdt-delim-input:focus-visible{border-color:var(--wb-accent)}",
 
-  "@media(max-width:640px){.wbdt-btn-text{display:none}.wbdt-btn{padding:5px 8px}.wbdt-editor-foot{font-size:10px}.wbdt-toolbar-sep{display:none}}",
+  ":where([data-wb-lt640]) .wbdt-btn-text{display:none}:where([data-wb-lt640]) .wbdt-btn{padding:5px 8px}:where([data-wb-lt640]) .wbdt-editor-foot{font-size:10px}:where([data-wb-lt640]) .wbdt-toolbar-sep{display:none}",
 ].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []));

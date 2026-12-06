@@ -79,7 +79,7 @@ function css(prefix) {
     ".@-tl-chip{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11.5px}",
     ".@-tl-mem-more{color:var(--dsw-alias-label-tertiary);font-size:11.5px}",
     ".@-tl-mem-hint{color:var(--dsw-alias-label-tertiary)}",
-    "@media (max-width:760px){.@-tl-table{min-width:620px}.@-tl-name{min-width:170px;max-width:240px}.@-tl-rate-cell{width:104px}.@-tl-limit-l{display:none}.@-tl-act{display:none}.@-tl-th-act{display:none}}",
+    ":where([data-wb-lt760]) .@-tl-table{min-width:620px}:where([data-wb-lt760]) .@-tl-name{min-width:170px;max-width:240px}:where([data-wb-lt760]) .@-tl-rate-cell{width:104px}:where([data-wb-lt760]) .@-tl-limit-l{display:none}:where([data-wb-lt760]) .@-tl-act{display:none}:where([data-wb-lt760]) .@-tl-th-act{display:none}",
     // 「任务节点」全局范围选择器：按钮 + 可搜索树形浮层，颜色全部来自主题 token。
     ".@-nsp{position:relative;display:inline-flex}",
     ".@-nsp-trigger{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:240px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}",
@@ -104,7 +104,7 @@ function css(prefix) {
     ".@-nsp-check{display:inline-flex;align-items:center;color:var(--dsw-alias-brand-primary);flex:none}",
     ".@-nsp-empty{padding:10px 8px;color:var(--dsw-alias-label-tertiary);font-size:12px;text-align:center}",
     ".@-nsp-scope{padding:2px 2px 0;color:var(--dsw-alias-label-tertiary);font-size:11.5px;overflow-wrap:anywhere}",
-    "@media (max-width:760px){.@-nsp-trigger{max-width:170px}.@-nsp-trigger-value{max-width:96px}.@-nsp-pop{width:min(84vw,300px)}}",
+    ":where([data-wb-lt760]) .@-nsp-trigger{max-width:170px}:where([data-wb-lt760]) .@-nsp-trigger-value{max-width:96px}:where([data-wb-lt760]) .@-nsp-pop{width:min(84vw,300px)}",
     // 难度分布的口径切换：轻量 tablist，视觉上与页首时间范围分段保持一致。
     ".@-dims{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}",
     ".@-dims button{appearance:none;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:3px 8px;border-radius:6px;cursor:pointer;opacity:.7;white-space:nowrap}",
@@ -191,9 +191,9 @@ function css(prefix) {
     ".@-dot-off{width:8px;height:8px;border-radius:50%;border:1px solid;flex:0 0 auto}",
     ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
     // 窄屏按列裁剪：统计页的两张排行/明细表在 390px 只保留主列与关键数值列。
-    "@media (max-width:600px){.@-table .wbt-c-total,.@-table .wbt-c-open,.@-table .wbt-c-difficulty,.@-table .wbt-c-tabletitle{display:none}"
-      + ".@-table th,.@-table td{padding-left:6px;padding-right:6px}"
-      + ".@-table .wbt-table-link{white-space:normal;text-align:left}}",
+    ":where([data-wb-lt600]) .@-table .wbt-c-total, :where([data-wb-lt600]) .@-table .wbt-c-open, :where([data-wb-lt600]) .@-table .wbt-c-difficulty, :where([data-wb-lt600]) .@-table .wbt-c-tabletitle{display:none}:where([data-wb-lt600]) "
+      + ".@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) "
+      + ".@-table .wbt-table-link{white-space:normal;text-align:left}",
     ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
     ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
     ".@-table tr:last-child td{border-bottom:0}",
@@ -206,7 +206,7 @@ function css(prefix) {
     /* 卡片跨列与 KPI 排布由窄档声明承担（.wbt-compact），媒体查询只留字号与高度这类像素细节。 */
     ".wbt-compact .@-scard,.wbt-compact .@-span-3,.wbt-compact .@-span-4,.wbt-compact .@-span-6,.wbt-compact .@-span-8{grid-column:auto}",
     ".wbt-compact .@-kpis,.wbt-compact .@-kpis-main,.wbt-compact .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
-    "@media (max-width:600px){.@-stats{padding-bottom:16px;gap:14px}.@-hist{height:130px}.@-kpi-v{font-size:22px}.@-kpi-lg .@-kpi-v{font-size:24px}.@-kpi-sm .@-kpi-v{font-size:18px}}",
+    ":where([data-wb-lt600]) .@-stats{padding-bottom:16px;gap:14px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-lg .@-kpi-v{font-size:24px}:where([data-wb-lt600]) .@-kpi-sm .@-kpi-v{font-size:18px}",
     "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}",
     require("../../../lib/date-picker-styles.cjs")(prefix),
   ].join("\n").replace(/@-/g, prefix + "-");

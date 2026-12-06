@@ -58,7 +58,7 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-detailpane{min-height:0}",
   ".wbml-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--wb-border);background:var(--wb-surface)}",
   ".wbml-detail-head{flex-direction:column}.wbml-reader-nav{display:flex;gap:6px;flex-wrap:wrap}.wbml-detail-meta{overflow-wrap:anywhere}",
-  "@media (max-width:900px){.wbml-layout.has-detail>.wbml-listpane,.wbml-layout.has-detail>.wbml-rail{display:none}}",
+  ":where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-listpane, :where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-rail{display:none}",
   ".wbml-detail-title{display:flex;flex-direction:column;gap:4px;min-width:0}",
   ".wbml-detail-title strong{font-size:14px;line-height:1.45;overflow-wrap:anywhere}",
   ".wbml-muted{font-size:12px;color:var(--wb-muted);overflow-wrap:anywhere}",
@@ -76,8 +76,8 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-attach-title{font-size:12px;color:var(--wb-muted)}",
   ".wbml-attach-list{display:flex;flex-wrap:wrap;gap:6px}",
   ".wbml-attach-item{font-size:12px;line-height:1.5;padding:2px 8px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-border);color:inherit;overflow-wrap:anywhere}",
-  "@media (max-width:1180px){.wbml-layout.has-detail{grid-template-columns:256px minmax(0,1fr) minmax(320px,420px)}}",
-  "@media (max-width:900px){.wbml-page.is-split{height:auto;overflow:visible}.wbml-layout,.wbml-layout.has-detail{display:flex;flex-direction:column;gap:12px;align-items:stretch;flex:0 0 auto}.wbml-rail{flex-direction:row;align-items:stretch;overflow:visible;flex:0 0 auto}.wbml-rail-card{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}.wbml-rail-card .wbml-rail-title{flex-basis:100%}.wbml-rail-tip{display:none}.wbml-rail-stats{flex:1 0 auto}.wbml-pane{flex:0 0 auto;max-height:none}.wbml-listpane{max-height:62vh}.wbml-detailpane{max-height:70vh}}",
+  ":where([data-wb-lt1180]) .wbml-layout.has-detail{grid-template-columns:256px minmax(0,1fr) minmax(320px,420px)}",
+  ":where([data-wb-lt900]) .wbml-page.is-split{height:auto;overflow:visible}:where([data-wb-lt900]) .wbml-layout, :where([data-wb-lt900]) .wbml-layout.has-detail{display:flex;flex-direction:column;gap:12px;align-items:stretch;flex:0 0 auto}:where([data-wb-lt900]) .wbml-rail{flex-direction:row;align-items:stretch;overflow:visible;flex:0 0 auto}:where([data-wb-lt900]) .wbml-rail-card{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}:where([data-wb-lt900]) .wbml-rail-card .wbml-rail-title{flex-basis:100%}:where([data-wb-lt900]) .wbml-rail-tip{display:none}:where([data-wb-lt900]) .wbml-rail-stats{flex:1 0 auto}:where([data-wb-lt900]) .wbml-pane{flex:0 0 auto;max-height:none}:where([data-wb-lt900]) .wbml-listpane{max-height:62vh}:where([data-wb-lt900]) .wbml-detailpane{max-height:70vh}",
   ".wbml-icon-btn{border:0;background:transparent;color:var(--wb-muted);font-size:16px;cursor:pointer;padding:2px 6px}",
   /* 插槽贡献：渲染在任务详情里，不能假设外层有 .wbml-tools 的间距 */
   ".wbml-slot-back{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}",
@@ -153,15 +153,15 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-cfg-hint{font-size:11px;line-height:1.55;color:var(--wb-muted)}",
   ".wbml-cfg-ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px}",
   ".wbml-toast{position:sticky;bottom:8px;justify-self:start;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-card);box-shadow:0 6px 18px rgba(0,0,0,.08)}",
-  "@media(max-width:760px){.wbml-cfg-row{grid-template-columns:1fr}.wbml-cfg-ctl{justify-content:flex-start}.wbml-cfg-group{padding:4px 10px}}",
+  ":where([data-wb-lt760]) .wbml-cfg-row{grid-template-columns:1fr}:where([data-wb-lt760]) .wbml-cfg-ctl{justify-content:flex-start}:where([data-wb-lt760]) .wbml-cfg-group{padding:4px 10px}",
   // 窄屏：同步按钮与搜索各自成行，提示文字单独一行，避免按钮被挤成半截。
-  "@media (max-width:600px){.wbml-body-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}"
-    + ".wbml-body-tools>.wbml-muted{grid-column:1/-1;font-size:12px;line-height:1.5}"
-    + ".wbml-body-tools>.wbml-btn{width:100%;justify-content:center}"
-    + ".wbml-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}"
-    + ".wbml-search .wbml-field{grid-column:1/-1;min-width:0}"
-    + ".wbml-search .wbml-input{width:100%}"
-    + ".wbml-search>.wbml-btn{width:100%;justify-content:center}}",
+  ":where([data-wb-lt600]) .wbml-body-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}:where([data-wb-lt600]) "
+    + ".wbml-body-tools>.wbml-muted{grid-column:1/-1;font-size:12px;line-height:1.5}:where([data-wb-lt600]) "
+    + ".wbml-body-tools>.wbml-btn{width:100%;justify-content:center}:where([data-wb-lt600]) "
+    + ".wbml-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt600]) "
+    + ".wbml-search .wbml-field{grid-column:1/-1;min-width:0}:where([data-wb-lt600]) "
+    + ".wbml-search .wbml-input{width:100%}:where([data-wb-lt600]) "
+    + ".wbml-search>.wbml-btn{width:100%;justify-content:center}",
   // 窄档（屏 + 面板栈）：一屏只放一件事，列表与详情靠返回键切换。
   // 这些类只在 messages.cjs 的窄档分支出现，宽档像素不变。
   ".wbmlc-screen{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",

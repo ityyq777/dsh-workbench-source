@@ -79,7 +79,7 @@ assert.ok(heatmap.includes("[props.api,props.active,year,key,scopeKey,cache,refr
 // 6) 样式只走主题 token：新增的 .wbt-nsp-* 规则不允许出现裸色值。
 const charts = readFileSync(new URL("../packages/addons/tasks/client/stats/charts.cjs", import.meta.url), "utf8");
 const cssStart = charts.indexOf('".@-nsp{');
-const cssEnd = charts.indexOf('"@media (max-width:760px){.@-nsp-trigger');
+const cssEnd = charts.indexOf('":where([data-wb-lt760]) .@-nsp-trigger');
 assert.ok(cssStart > 0 && cssEnd > cssStart, "picker styles exist");
 const cssBlock = charts.slice(cssStart, cssEnd);
 for (const token of ["--dsw-alias-brand-primary", "--dsw-alias-bg-layer-1", "--dsw-alias-border-l2", "--dsw-alias-label-primary"]) {

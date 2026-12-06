@@ -346,7 +346,7 @@ var STYLES = [
   // 两列字段布局：内容多的弹窗不再单列拉长，窄屏回落单列。
   ".wbctl-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}",
   ".wbctl-form>.full{grid-column:1/-1}",
-  "@media (max-width:760px){.wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}.wbctl-form{grid-template-columns:1fr}.wbctl-form>.full{grid-column:auto}}",
+  ":where([data-wb-lt760]) .wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}:where([data-wb-lt760]) .wbctl-form{grid-template-columns:1fr}:where([data-wb-lt760]) .wbctl-form>.full{grid-column:auto}",
   "@media (prefers-reduced-motion:reduce){.wbctl-btn{transition:none}}",
 ];
 
