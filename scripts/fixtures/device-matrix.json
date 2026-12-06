@@ -1,0 +1,15 @@
+{
+  "note": "多端形态判定的设备矩阵。width/height 是「视图容器盒」而不是屏幕尺寸——宿主可嵌分屏、侧栏、iframe 预览，所以拿容器量出来的盒子才是可判定事实。新增设备只加一条，插件声明与解析器都不用改。",
+  "devices": [
+    { "id": "phone-portrait", "label": "手机竖屏", "width": 390, "height": 844, "pointer": "coarse", "hover": false, "platform": "web", "note": "iPhone 12–15 逻辑像素，最常见的窄屏基准" },
+    { "id": "phone-landscape", "label": "手机横屏", "width": 844, "height": 390, "pointer": "coarse", "hover": false, "platform": "web", "note": "宽度 844 会被纯按宽度的断点判成桌面，高度才是差异所在" },
+    { "id": "tablet-small-portrait", "label": "小平板竖屏", "width": 673, "height": 841, "pointer": "coarse", "hover": false, "platform": "web", "note": "iPad mini 分屏一半，宽度落在手机与桌面之间" },
+    { "id": "tablet-portrait", "label": "平板竖屏", "width": 834, "height": 1112, "pointer": "coarse", "hover": false, "platform": "web", "note": "iPad Air 竖屏" },
+    { "id": "tablet-landscape", "label": "平板横屏", "width": 1112, "height": 834, "pointer": "coarse", "hover": false, "platform": "web", "note": "iPad Air 横屏；指针仍是粗指针，交互要按触控走" },
+    { "id": "split-half", "label": "分屏窄条", "width": 500, "height": 1200, "pointer": "fine", "hover": true, "platform": "web", "note": "桌面分屏一半：窄但用鼠标，和手机不是同一类设备" },
+    { "id": "desktop", "label": "桌面", "width": 1280, "height": 800, "pointer": "fine", "hover": true, "platform": "web", "note": "默认桌面基准，窄档改造后必须逐像素不变" },
+    { "id": "desktop-ultrawide", "label": "超宽屏", "width": 2560, "height": 1080, "pointer": "fine", "hover": true, "platform": "web", "note": "验证宽档不会因为变宽而错判" },
+    { "id": "desktop-short", "label": "矮窗", "width": 1280, "height": 520, "pointer": "fine", "hover": true, "platform": "web", "note": "宽度够宽但高度不够，纯宽度断点会给桌面布局并顶出滚动条" },
+    { "id": "phone-small", "label": "小屏手机", "width": 320, "height": 568, "pointer": "coarse", "hover": false, "platform": "web", "note": "iPhone SE 一代；320 是窄屏预算下限" }
+  ]
+}

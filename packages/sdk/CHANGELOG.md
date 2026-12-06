@@ -1,7 +1,12 @@
 # SDK CHANGELOG
 
-> 包名：`@wb/sdk`；当前版本：0.11.3（以 `package.json` 为准）。
+> 包名：`@wb/sdk`；当前版本：0.12.0（以 `package.json` 为准）。
 > 本文件自 0.11.1 起维护；更早的版本史见 git 提交，不回填。
+
+## 0.12.0 — 2026-12-06
+
+- 新增 `src/display.ts` 多端形态契约：`DisplayDescriptor`（宿主下发的设备能力事实）、`DisplayWhen`（变体命中谓词）、`ViewVariantDecl`（视图形态声明）、`ViewDensity`、`DisplayResolveReason`、`DisplayResolveResult`。
+- `WbClientModule.views[]` 新增可选字段 `display`（有序变体集合，省略即单壳视图）与 `density`（密度档）。运行时实现不在本包：CJS 客户端无法同步 require ESM，单实现放在 `packages/addons/lib/display-variants.cjs`，两边共用这里的字段名。
 
 ## 0.11.3 — 2026-12-06
 

@@ -160,7 +160,8 @@
     "test:danmaku-config": "node scripts/test-danmaku-config.mjs",
     "test:config-client": "node scripts/test-config-client.mjs",
     "test:devtools": "node --test packages/addons/devtools/test/*.test.mjs",
-    "test:audit-domains": "node scripts/test-audit-domains.mjs"
+    "test:audit-domains": "node scripts/test-audit-domains.mjs",
+    "test:display-variants": "node scripts/test-display-variants.mjs"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.72.1",

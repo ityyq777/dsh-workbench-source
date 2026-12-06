@@ -8,6 +8,8 @@ import type { DomainRoleDef } from "./roles.js";
 export { parseDomainRoles, type DomainRoleDef } from "./roles.js";
 import { validateSharedTables, type DomainSharedTableDecl, type DomainTableDecl } from "./domain-tables.js";
 export * from "./domain-tables.js";
+import type { ViewDensity, ViewVariantDecl } from "./display.js";
+export * from "./display.js";
 
 export interface DomainViewTitle {
   zh: string;
@@ -876,7 +878,16 @@ export interface WbClientModule {
     component: any;
     /** 可选函数组件；宿主传 size=14、strokeWidth=2、aria-hidden=true。非函数忽略；lucide forwardRef 请包函数。 */
     icon?: any;
+    /**
+     * 多形态声明：有序变体集合，宿主按设备能力描述符挑一个 component 渲染。
+     * 省略表示「单壳视图」，宿主直接渲染上面的 component，不参与形态裁决。
+     * 一条都不命中时同样回落到 component，不会白屏。
+     */
+    display?: readonly ViewVariantDecl[];
+    /** 密度档：只影响控件尺寸映射，不改变结构。省略时由宿主按描述符推导。 */
+    density?: ViewDensity;
   }[];
   /** 往别的插件界面贡献的组件；声明在这里才能随插件卸载一起撤销。 */
   slots?: WbSlotContribution[];
 }
+
