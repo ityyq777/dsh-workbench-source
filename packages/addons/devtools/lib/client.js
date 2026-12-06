@@ -1849,6 +1849,11 @@ var require_styles = __commonJS({
       ".wbdt-inline-field{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted)}",
       ".wbdt-select{border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;font-size:12px;padding:3px 6px;outline:none}",
       ".wbdt-select:focus-visible{border-color:var(--wb-accent)}",
+      ".wbdt-targets{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 10px;border-bottom:1px solid var(--wb-line)}",
+      ".wbdt-target{border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-card);color:inherit;font-size:11px;padding:2px 9px;cursor:pointer}",
+      ".wbdt-target:hover{border-color:var(--wb-accent)}",
+      ".wbdt-target.is-on{background:color-mix(in oklab,var(--wb-accent) 14%,transparent);border-color:var(--wb-accent);color:var(--wb-accent);font-weight:600}",
+      ".wbdt-target:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbdt-json-unit{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0}",
       ".wbdt-json-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--wb-muted);min-height:18px}",
       ".wbdt-status-hint{margin-left:auto}",
@@ -2058,27 +2063,11 @@ var require_i18n = __commonJS({
       pwdEntropy: "\u7EA6 %s bit \u71B5",
       pwdAlphabet: "\u5B57\u7B26\u96C6 %s \u4E2A",
       pwdNote: "\u4F7F\u7528 crypto.getRandomValues \u751F\u6210\uFF0C\u7ED3\u679C\u4E0D\u4E0A\u4F20\u3001\u4E0D\u4FDD\u5B58\uFF1B\u5173\u95ED\u6700\u540E\u4E00\u4E2A\u5B57\u7B26\u96C6\u65F6\u4F1A\u4FDD\u7559\u81F3\u5C11\u4E00\u4E2A\u3002",
-      unitCsv: "CSV \u2194 JSON",
-      unitCsvDesc: "\u9017\u53F7\u5206\u9694\u8868\u683C\u4E0E JSON \u5BF9\u8C61\u6570\u7EC4\u4E92\u8F6C",
-      csvToCsv: "JSON \u2192 CSV",
-      csvToJson: "CSV \u2192 JSON",
       csvHeader: "\u9996\u884C\u4E3A\u5B57\u6BB5\u540D",
-      csvInputJson: "JSON \u8F93\u5165",
-      csvInputCsv: "CSV \u8F93\u5165",
-      csvOutput: "\u7ED3\u679C",
-      csvEmptyOutput: "\u7ED3\u679C\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
-      csvBad: "\u8F6C\u6362\u5931\u8D25\uFF1A",
       csvEmpty: "\u6CA1\u6709\u53EF\u8F6C\u6362\u7684\u6570\u636E",
       csvNeedArray: "\u9700\u8981\u4E00\u4E2A\u5BF9\u8C61\u6216\u5BF9\u8C61\u6570\u7EC4",
       csvNeedObjects: "\u6570\u7EC4\u91CC\u6BCF\u4E00\u9879\u90FD\u5FC5\u987B\u662F\u5BF9\u8C61",
       csvNoDelimiter: "\u5206\u9694\u7B26\u4E0D\u80FD\u4E3A\u7A7A",
-      csvNote: "\u6309 RFC 4180 \u5904\u7406\u5F15\u53F7\uFF1B\u5D4C\u5957\u5BF9\u8C61/\u6570\u7EC4\u5199\u6210 JSON \u6587\u672C\uFF0C\u53EF\u539F\u6837\u8F6C\u56DE\u3002",
-      csvJsonPlaceholder: '[{"name":"\u5F20\u4E09","age":18,"city":"\u676D\u5DDE"}]',
-      csvCsvPlaceholder: "name,age,city\n\u5F20\u4E09,18,\u676D\u5DDE",
-      unitTxt: "TXT \u2194 JSON",
-      unitTxtDesc: "\u6BCF\u884C\u4E00\u6761\u8BB0\u5F55\u3001\u5206\u9694\u7B26\u53EF\u6307\u5B9A\u7684\u6587\u672C\u4E0E JSON \u4E92\u8F6C",
-      txtToTxt: "JSON \u2192 TXT",
-      txtToJson: "TXT \u2192 JSON",
       txtDelimiter: "\u5206\u9694\u7B26",
       txtComma: "\u9017\u53F7 ,",
       txtTab: "\u5236\u8868\u7B26 Tab",
@@ -2086,27 +2075,6 @@ var require_i18n = __commonJS({
       txtSemicolon: "\u5206\u53F7 ;",
       txtCustom: "\u81EA\u5B9A\u4E49",
       txtCustomPlaceholder: "\u6700\u591A 3 \u4E2A\u5B57\u7B26",
-      txtHeader: "\u9996\u884C\u4E3A\u5B57\u6BB5\u540D",
-      txtInputJson: "JSON \u8F93\u5165",
-      txtInputTxt: "\u6587\u672C\u8F93\u5165",
-      txtOutput: "\u7ED3\u679C",
-      txtEmptyOutput: "\u7ED3\u679C\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
-      txtBad: "\u8F6C\u6362\u5931\u8D25\uFF1A",
-      txtEmpty: "\u6CA1\u6709\u53EF\u8F6C\u6362\u7684\u6570\u636E",
-      txtNote: "\u6BCF\u884C\u4E00\u6761\u8BB0\u5F55\uFF0C\u5B57\u6BB5\u7528\u4E0A\u9762\u7684\u5206\u9694\u7B26\uFF1B\u542B\u5206\u9694\u7B26/\u5F15\u53F7/\u6362\u884C\u7684\u5355\u5143\u683C\u4F1A\u81EA\u52A8\u52A0\u5F15\u53F7\u3002",
-      txtJsonPlaceholder: '[{"name":"\u5F20\u4E09","age":18}]',
-      txtTextPlaceholder: "name,age\n\u5F20\u4E09,18",
-      unitTsv: "TSV \u2194 JSON / CSV",
-      unitTsvDesc: "\u5236\u8868\u7B26\u8868\u683C\u4E0E JSON\u3001CSV \u4E92\u8F6C",
-      tsvInputTsv: "TSV \u8F93\u5165",
-      tsvInputJson: "JSON \u8F93\u5165",
-      tsvInputCsv: "CSV \u8F93\u5165",
-      tsvOutput: "\u7ED3\u679C",
-      tsvBad: "\u8F6C\u6362\u5931\u8D25\uFF1A",
-      tsvNote: "TSV \u7528\u5236\u8868\u7B26\u5206\u9694\uFF1B\u4E0E CSV \u4E92\u8F6C\u65F6\u53EA\u66FF\u6362\u5206\u9694\u7B26\uFF0C\u5355\u5143\u683C\u5185\u5BB9\u4E0D\u53D8\u3002",
-      tsvTsvPlaceholder: "name	age\n\u5F20\u4E09	18",
-      tsvCsvPlaceholder: "name,age\n\u5F20\u4E09,18",
-      tsvJsonPlaceholder: '[{"name":"\u5F20\u4E09","age":18}]',
       placeholderUnit: "\u8BE5\u5DE5\u5177\u8FD8\u5728\u5F00\u53D1\u4E2D",
       copy: "\u590D\u5236",
       copied: "\u5DF2\u590D\u5236",
@@ -2195,7 +2163,7 @@ var require_i18n = __commonJS({
       unitXml: "XML \u683C\u5F0F\u5316",
       unitXmlDesc: "\u7F29\u8FDB\u91CD\u6392\u6216\u538B\u7F29 XML\uFF0C\u62A5\u9519\u5B9A\u4F4D\u5230\u884C\u5217",
       unitConvert: "\u683C\u5F0F\u4E92\u8F6C",
-      unitConvertDesc: "YAML \u21C4 JSON\u3001XML \u21C4 JSON \u53CC\u5411\u8F6C\u6362",
+      unitConvertDesc: "JSON\u3001YAML\u3001XML\u3001CSV\u3001TSV\u3001TXT \u4E24\u4E24\u4E92\u8F6C",
       xmlMode: "XML \u5904\u7406\u65B9\u5F0F",
       xmlFormat: "\u683C\u5F0F\u5316",
       xmlMinify: "\u538B\u7F29",
@@ -2216,7 +2184,11 @@ var require_i18n = __commonJS({
       convSwap: "\u7ED3\u679C\u8F6C\u56DE\u5DE6\u4FA7",
       convYamlPlaceholder: "name: demo\nlist:\n  - a\n  - b",
       convJsonPlaceholder: '{\n  "name": "demo"\n}',
-      convXmlPlaceholder: "<root><name>demo</name></root>"
+      convXmlPlaceholder: "<root><name>demo</name></root>",
+      convSource: "\u6E90\u683C\u5F0F",
+      convSourceText: "\u6E90\u6587\u672C",
+      convTargets: "\u53EF\u8F6C\u6362\u4E3A",
+      convNote: "\u516D\u79CD\u683C\u5F0F\u5171\u7528\u540C\u4E00\u4E2A\u8F6C\u6362\u5185\u6838\uFF1A\u5DE6\u4FA7\u9009\u6E90\u683C\u5F0F\uFF0C\u53F3\u4FA7\u70B9\u76EE\u6807\u683C\u5F0F\u5C31\u80FD\u770B\u5230\u7ED3\u679C\uFF1B\u8868\u683C\u7C7B\u683C\u5F0F\u53EF\u5207\u6362\u9996\u884C\u8868\u5934\u4E0E\u5206\u9694\u7B26\u3002"
     };
     var EN = {
       addonTitle: "Dev Tools",
@@ -2295,27 +2267,11 @@ var require_i18n = __commonJS({
       pwdEntropy: "~%s bits of entropy",
       pwdAlphabet: "%s characters",
       pwdNote: "Generated with crypto.getRandomValues, never uploaded or stored; at least one charset stays on.",
-      unitCsv: "CSV \u2194 JSON",
-      unitCsvDesc: "Convert comma-separated tables to and from JSON object arrays",
-      csvToCsv: "JSON \u2192 CSV",
-      csvToJson: "CSV \u2192 JSON",
       csvHeader: "First row is header",
-      csvInputJson: "JSON input",
-      csvInputCsv: "CSV input",
-      csvOutput: "Result",
-      csvEmptyOutput: "Result appears here",
-      csvBad: "Conversion failed: ",
       csvEmpty: "Nothing to convert",
       csvNeedArray: "Expect an object or an array of objects",
       csvNeedObjects: "Every array item must be an object",
       csvNoDelimiter: "Delimiter must not be empty",
-      csvNote: "Quotes follow RFC 4180; nested objects/arrays are written as JSON text and round-trip back.",
-      csvJsonPlaceholder: '[{"name":"Ada","age":36,"city":"Hangzhou"}]',
-      csvCsvPlaceholder: "name,age,city\nAda,36,Hangzhou",
-      unitTxt: "TXT \u2194 JSON",
-      unitTxtDesc: "One record per line with a configurable delimiter",
-      txtToTxt: "JSON \u2192 TXT",
-      txtToJson: "TXT \u2192 JSON",
       txtDelimiter: "Delimiter",
       txtComma: "Comma ,",
       txtTab: "Tab",
@@ -2323,27 +2279,6 @@ var require_i18n = __commonJS({
       txtSemicolon: "Semicolon ;",
       txtCustom: "Custom",
       txtCustomPlaceholder: "Up to 3 chars",
-      txtHeader: "First row is header",
-      txtInputJson: "JSON input",
-      txtInputTxt: "Text input",
-      txtOutput: "Result",
-      txtEmptyOutput: "Result appears here",
-      txtBad: "Conversion failed: ",
-      txtEmpty: "Nothing to convert",
-      txtNote: "One record per line; cells containing the delimiter, quotes or newlines are quoted automatically.",
-      txtJsonPlaceholder: '[{"name":"Ada","age":36}]',
-      txtTextPlaceholder: "name,age\nAda,36",
-      unitTsv: "TSV \u2194 JSON / CSV",
-      unitTsvDesc: "Convert tab-separated tables to and from JSON and CSV",
-      tsvInputTsv: "TSV input",
-      tsvInputJson: "JSON input",
-      tsvInputCsv: "CSV input",
-      tsvOutput: "Result",
-      tsvBad: "Conversion failed: ",
-      tsvNote: "TSV uses tabs; CSV conversion only swaps the separator, cell content is untouched.",
-      tsvTsvPlaceholder: "name	age\nAda	36",
-      tsvCsvPlaceholder: "name,age\nAda,36",
-      tsvJsonPlaceholder: '[{"name":"Ada","age":36}]',
       placeholderUnit: "This tool is not ready yet",
       copy: "Copy",
       copied: "Copied",
@@ -2432,7 +2367,7 @@ var require_i18n = __commonJS({
       unitXml: "XML formatter",
       unitXmlDesc: "Re-indent or minify XML, with line and column errors",
       unitConvert: "Format convert",
-      unitConvertDesc: "YAML \u21C4 JSON and XML \u21C4 JSON, both ways",
+      unitConvertDesc: "Convert between JSON, YAML, XML, CSV, TSV and TXT",
       xmlMode: "XML mode",
       xmlFormat: "Format",
       xmlMinify: "Minify",
@@ -2453,7 +2388,11 @@ var require_i18n = __commonJS({
       convSwap: "Move result to input",
       convYamlPlaceholder: "name: demo\nlist:\n  - a\n  - b",
       convJsonPlaceholder: '{\n  "name": "demo"\n}',
-      convXmlPlaceholder: "<root><name>demo</name></root>"
+      convXmlPlaceholder: "<root><name>demo</name></root>",
+      convSource: "Source",
+      convSourceText: "Source text",
+      convTargets: "Convert to",
+      convNote: "All six formats share one conversion core. Pick a source format on the left, then click a target format on the right; table formats support header and delimiter options."
     };
     function pick(lang) {
       return lang === "en" ? EN : ZH;
@@ -3910,1385 +3849,6 @@ var require_json = __commonJS({
   }
 });
 
-// packages/addons/devtools/client/units/shared/table.cjs
-var require_table = __commonJS({
-  "packages/addons/devtools/client/units/shared/table.cjs"(exports2, module2) {
-    "use strict";
-    function coerce(word) {
-      if (word === "") return null;
-      if (word === "null") return null;
-      if (word === "true") return true;
-      if (word === "false") return false;
-      if (/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(word)) return Number(word);
-      var first = word.charAt(0);
-      if (first === "{" || first === "[") {
-        try {
-          return JSON.parse(word);
-        } catch (err) {
-          return word;
-        }
-      }
-      return word;
-    }
-    function cell(value) {
-      if (value === null || value === void 0) return "";
-      if (typeof value === "string") return value;
-      if (typeof value === "number" || typeof value === "boolean") return String(value);
-      try {
-        return JSON.stringify(value);
-      } catch (err) {
-        return String(value);
-      }
-    }
-    function parseDelimited(text, opts) {
-      var options = opts || {};
-      var delimiter = options.delimiter === void 0 ? "," : options.delimiter;
-      var quote = options.quote === void 0 ? '"' : options.quote;
-      var header = options.header !== false;
-      var body = String(text === void 0 || text === null ? "" : text);
-      if (!body.trim()) return { ok: false, error: { message: "empty", line: 0 } };
-      if (!delimiter) return { ok: false, error: { message: "no-delimiter", line: 0 } };
-      var records = [];
-      var record = [];
-      var field = "";
-      var line = 1;
-      var i = 0;
-      while (i < body.length) {
-        var ch = body.charAt(i);
-        if (ch === quote) {
-          i += 1;
-          while (i < body.length) {
-            var c = body.charAt(i);
-            if (c === quote) {
-              if (body.charAt(i + 1) === quote) {
-                field += quote;
-                i += 2;
-                continue;
-              }
-              i += 1;
-              break;
-            }
-            if (c === "\n") line += 1;
-            field += c;
-            i += 1;
-          }
-          continue;
-        }
-        if (body.startsWith(delimiter, i)) {
-          record.push(field);
-          field = "";
-          i += delimiter.length;
-          continue;
-        }
-        if (ch === "\r" && body.charAt(i + 1) === "\n") {
-          record.push(field);
-          records.push(record);
-          record = [];
-          field = "";
-          line += 1;
-          i += 2;
-          continue;
-        }
-        if (ch === "\n") {
-          record.push(field);
-          records.push(record);
-          record = [];
-          field = "";
-          line += 1;
-          i += 1;
-          continue;
-        }
-        field += ch;
-        i += 1;
-      }
-      if (field !== "" || record.length > 0) {
-        record.push(field);
-        records.push(record);
-      }
-      records = records.filter(function(row) {
-        return row.some(function(word) {
-          return word !== "";
-        });
-      });
-      if (records.length === 0) return { ok: false, error: { message: "empty", line: 0 } };
-      var keys;
-      var rows;
-      if (header) {
-        keys = records[0];
-        rows = records.slice(1);
-      } else {
-        keys = records[0].map(function(_, index) {
-          return "col" + (index + 1);
-        });
-        rows = records;
-      }
-      return { ok: true, keys, rows };
-    }
-    function formatDelimited(keys, rows, opts) {
-      var options = opts || {};
-      var delimiter = options.delimiter === void 0 ? "," : options.delimiter;
-      var quote = options.quote === void 0 ? '"' : options.quote;
-      var header = options.header !== false;
-      var lines = [];
-      var needToQuote = function(text) {
-        if (!quote) return false;
-        if (text.indexOf(delimiter) >= 0) return true;
-        if (text.indexOf(quote) >= 0) return true;
-        if (text.indexOf("\n") >= 0 || text.indexOf("\r") >= 0) return true;
-        return text !== text.trim();
-      };
-      var encode = function(value) {
-        var text = cell(value);
-        if (!needToQuote(text)) return text;
-        return quote + text.split(quote).join(quote + quote) + quote;
-      };
-      if (header) {
-        lines.push(
-          keys.map(encode).join(delimiter)
-        );
-      }
-      (rows || []).forEach(function(row) {
-        lines.push(
-          (row || []).map(encode).join(delimiter)
-        );
-      });
-      return lines.join("\n") + "\n";
-    }
-    function rowsFromJson(value) {
-      var list;
-      if (Array.isArray(value)) list = value;
-      else if (value && typeof value === "object") list = [value];
-      else return { ok: false, error: { message: "need-array" } };
-      if (list.length === 0) return { ok: false, error: { message: "empty-array" } };
-      if (!list.every(function(item) {
-        return item && typeof item === "object" && !Array.isArray(item);
-      })) {
-        return { ok: false, error: { message: "need-objects" } };
-      }
-      var keys = [];
-      var seen = /* @__PURE__ */ Object.create(null);
-      list.forEach(function(item) {
-        Object.keys(item).forEach(function(key) {
-          if (!seen[key]) {
-            seen[key] = true;
-            keys.push(key);
-          }
-        });
-      });
-      var rows = list.map(function(item) {
-        return keys.map(function(key) {
-          return cell(item[key]);
-        });
-      });
-      return { ok: true, keys, rows };
-    }
-    function jsonFromRows(keys, rows) {
-      return (rows || []).map(function(row) {
-        var out = {};
-        keys.forEach(function(key, index) {
-          var word = row[index] === void 0 ? "" : row[index];
-          if (word === "" && index >= row.length) return;
-          Object.defineProperty(out, key, {
-            value: coerce(word),
-            enumerable: true,
-            writable: true,
-            configurable: true
-          });
-        });
-        return out;
-      });
-    }
-    module2.exports = {
-      coerce,
-      cell,
-      parseDelimited,
-      formatDelimited,
-      rowsFromJson,
-      jsonFromRows
-    };
-  }
-});
-
-// packages/addons/devtools/client/units/csv/index.cjs
-var require_csv = __commonJS({
-  "packages/addons/devtools/client/units/csv/index.cjs"(exports2, module2) {
-    "use strict";
-    var React2 = require("react");
-    var table = require_table();
-    var C = require_common();
-    var i18n = require_i18n();
-    var ui2 = require_icons2();
-    var copyText = require_clipboard().copyText;
-    var DIRECTIONS = ["json2csv", "csv2json"];
-    var INVERSE = { json2csv: "csv2json", csv2json: "json2csv" };
-    function reasonOf(code, T) {
-      if (code === "need-array") return T.csvNeedArray;
-      if (code === "need-objects") return T.csvNeedObjects;
-      if (code === "empty-array") return T.csvEmpty;
-      if (code === "empty") return T.csvEmpty;
-      if (code === "no-delimiter") return T.csvNoDelimiter;
-      return code;
-    }
-    function convert(direction, text, header) {
-      if (!text.trim()) return { ok: true, value: "" };
-      if (direction === "json2csv") {
-        var parsed;
-        try {
-          parsed = { ok: true, value: JSON.parse(text) };
-        } catch (error) {
-          return { ok: false, error: { message: error.message } };
-        }
-        var rows = table.rowsFromJson(parsed.value);
-        if (!rows.ok) return { ok: false, error: rows.error };
-        return { ok: true, value: table.formatDelimited(rows.keys, rows.rows, { delimiter: ",", header }) };
-      }
-      var sheet = table.parseDelimited(text, { delimiter: ",", header });
-      if (!sheet.ok) return { ok: false, error: sheet.error };
-      var list = table.jsonFromRows(sheet.keys, sheet.rows);
-      return { ok: true, value: JSON.stringify(list, null, 2) };
-    }
-    module2.exports = function CsvUnit(props) {
-      var h = props.h || React2.createElement;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var T = i18n.pick(lang);
-      var Icon2 = ui2.Icon;
-      var [direction, setDirection] = React2.useState("json2csv");
-      var [text, setText] = React2.useState("");
-      var [header, setHeader] = React2.useState(true);
-      var [copied, setCopied] = React2.useState("");
-      var result = React2.useMemo(
-        function() {
-          return convert(direction, text, header);
-        },
-        [direction, text, header]
-      );
-      var output = result.ok ? result.value : "";
-      var errorText = result.ok ? "" : reasonOf(result.error.message, T);
-      var placeholder = direction === "json2csv" ? T.csvJsonPlaceholder : T.csvCsvPlaceholder;
-      function copyResult() {
-        if (!output) return;
-        copyText(output).then(function(ok) {
-          setCopied(ok ? T.copied : T.copyFail);
-          setTimeout(function() {
-            setCopied("");
-          }, 1600);
-        });
-      }
-      return h(
-        "div",
-        { className: "wbdt-conv wbdt-csv" },
-        h(
-          "div",
-          { className: "wbdt-toolbar" },
-          h(
-            "div",
-            { className: "wbdt-seg-group", role: "group", "aria-label": T.unitCsv },
-            DIRECTIONS.map(function(id) {
-              return h(
-                "button",
-                {
-                  key: id,
-                  type: "button",
-                  className: "wbdt-seg" + (direction === id ? " is-on" : ""),
-                  "aria-pressed": direction === id,
-                  onClick: function() {
-                    setDirection(id);
-                  }
-                },
-                id === "json2csv" ? T.csvToCsv : T.csvToJson
-              );
-            })
-          ),
-          h(C.Switch, {
-            h,
-            checked: header,
-            label: T.csvHeader,
-            onChange: function(next) {
-              setHeader(next);
-            }
-          }),
-          h("div", { className: "wbdt-toolbar-grow" }),
-          h(
-            C.Btn,
-            {
-              h,
-              kind: "ghost",
-              disabled: !output,
-              title: T.convSwap,
-              onClick: function() {
-                setText(output);
-                setDirection(INVERSE[direction]);
-              }
-            },
-            h(Icon2, { name: "arrow-right-left", size: 13 }),
-            T.convSwap
-          ),
-          h(
-            C.Btn,
-            {
-              h,
-              kind: "ghost",
-              disabled: !text,
-              title: T.clear,
-              onClick: function() {
-                setText("");
-              }
-            },
-            h(Icon2, { name: "eraser", size: 13 }),
-            T.clear
-          ),
-          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
-        ),
-        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.csvBad + errorText }),
-        h(
-          "div",
-          { className: "wbdt-enc-grid" },
-          h(
-            "section",
-            { className: "wbdt-enc-panel" },
-            h("header", { className: "wbdt-enc-head" }, h("span", null, direction === "json2csv" ? T.csvInputJson : T.csvInputCsv)),
-            h("textarea", {
-              className: "wbdt-textarea",
-              value: text,
-              placeholder,
-              spellCheck: false,
-              "aria-label": direction === "json2csv" ? T.csvInputJson : T.csvInputCsv,
-              onChange: function(event) {
-                setText(event.target.value);
-              }
-            })
-          ),
-          h(
-            "section",
-            { className: "wbdt-enc-panel" },
-            h(
-              "header",
-              { className: "wbdt-enc-head" },
-              h("span", null, T.csvOutput),
-              h(
-                C.Btn,
-                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
-                h(Icon2, { name: "copy", size: 13 }),
-                T.copy
-              )
-            ),
-            h("textarea", {
-              className: "wbdt-textarea",
-              value: output,
-              readOnly: true,
-              placeholder: T.csvEmptyOutput,
-              spellCheck: false,
-              "aria-label": T.csvOutput
-            })
-          )
-        ),
-        h("div", { className: "wbdt-hash-note" }, T.csvNote)
-      );
-    };
-  }
-});
-
-// packages/addons/devtools/client/units/tsv/index.cjs
-var require_tsv = __commonJS({
-  "packages/addons/devtools/client/units/tsv/index.cjs"(exports2, module2) {
-    "use strict";
-    var React2 = require("react");
-    var table = require_table();
-    var C = require_common();
-    var i18n = require_i18n();
-    var ui2 = require_icons2();
-    var copyText = require_clipboard().copyText;
-    var TAB = "	";
-    var COMMA = ",";
-    var DIRECTIONS = ["tsv2json", "json2tsv", "tsv2csv", "csv2tsv"];
-    var INVERSE = { tsv2json: "json2tsv", json2tsv: "tsv2json", tsv2csv: "csv2tsv", csv2tsv: "tsv2csv" };
-    function reasonOf(code, T) {
-      if (code === "need-array") return T.csvNeedArray;
-      if (code === "need-objects") return T.csvNeedObjects;
-      if (code === "empty-array" || code === "empty") return T.csvEmpty;
-      if (code === "no-delimiter") return T.csvNoDelimiter;
-      return code;
-    }
-    function convert(direction, text, header) {
-      if (!text.trim()) return { ok: true, value: "" };
-      var sheet;
-      if (direction === "tsv2json") {
-        sheet = table.parseDelimited(text, { delimiter: TAB, header });
-        if (!sheet.ok) return { ok: false, error: sheet.error };
-        return { ok: true, value: JSON.stringify(table.jsonFromRows(sheet.keys, sheet.rows), null, 2) };
-      }
-      if (direction === "tsv2csv" || direction === "csv2tsv") {
-        var from = direction === "tsv2csv" ? TAB : COMMA;
-        var to = direction === "tsv2csv" ? COMMA : TAB;
-        sheet = table.parseDelimited(text, { delimiter: from, header: true });
-        if (!sheet.ok) return { ok: false, error: sheet.error };
-        return { ok: true, value: table.formatDelimited(sheet.keys, sheet.rows, { delimiter: to, header }) };
-      }
-      var parsed;
-      try {
-        parsed = { ok: true, value: JSON.parse(text) };
-      } catch (error) {
-        return { ok: false, error: { message: error.message } };
-      }
-      var rows = table.rowsFromJson(parsed.value);
-      if (!rows.ok) return { ok: false, error: rows.error };
-      return {
-        ok: true,
-        value: table.formatDelimited(rows.keys, rows.rows, { delimiter: direction === "json2tsv" ? TAB : COMMA, header })
-      };
-    }
-    var LABELS = {
-      tsv2json: "TSV \u2192 JSON",
-      json2tsv: "JSON \u2192 TSV",
-      tsv2csv: "TSV \u2192 CSV",
-      csv2tsv: "CSV \u2192 TSV"
-    };
-    var INPUT_LABEL = {
-      tsv2json: "tsvInputTsv",
-      json2tsv: "tsvInputJson",
-      tsv2csv: "tsvInputTsv",
-      csv2tsv: "tsvInputCsv"
-    };
-    var PLACEHOLDER = {
-      tsv2json: "tsvTsvPlaceholder",
-      json2tsv: "tsvJsonPlaceholder",
-      tsv2csv: "tsvTsvPlaceholder",
-      csv2tsv: "tsvCsvPlaceholder"
-    };
-    module2.exports = function TsvUnit(props) {
-      var h = props.h || React2.createElement;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var T = i18n.pick(lang);
-      var Icon2 = ui2.Icon;
-      var [direction, setDirection] = React2.useState("tsv2json");
-      var [text, setText] = React2.useState("");
-      var [header, setHeader] = React2.useState(true);
-      var [copied, setCopied] = React2.useState("");
-      var result = React2.useMemo(
-        function() {
-          return convert(direction, text, header);
-        },
-        [direction, text, header]
-      );
-      var output = result.ok ? result.value : "";
-      var errorText = result.ok ? "" : reasonOf(result.error.message, T);
-      function copyResult() {
-        if (!output) return;
-        copyText(output).then(function(ok) {
-          setCopied(ok ? T.copied : T.copyFail);
-          setTimeout(function() {
-            setCopied("");
-          }, 1600);
-        });
-      }
-      return h(
-        "div",
-        { className: "wbdt-conv wbdt-tsv" },
-        h(
-          "div",
-          { className: "wbdt-toolbar" },
-          h(
-            "div",
-            { className: "wbdt-seg-group", role: "group", "aria-label": T.unitTsv },
-            DIRECTIONS.map(function(id) {
-              return h(
-                "button",
-                {
-                  key: id,
-                  type: "button",
-                  className: "wbdt-seg" + (direction === id ? " is-on" : ""),
-                  "aria-pressed": direction === id,
-                  onClick: function() {
-                    setDirection(id);
-                  }
-                },
-                LABELS[id]
-              );
-            })
-          ),
-          h(C.Switch, {
-            h,
-            checked: header,
-            label: T.csvHeader,
-            onChange: function(next) {
-              setHeader(next);
-            }
-          }),
-          h("div", { className: "wbdt-toolbar-grow" }),
-          h(
-            C.Btn,
-            {
-              h,
-              kind: "ghost",
-              disabled: !output,
-              title: T.convSwap,
-              onClick: function() {
-                setText(output);
-                setDirection(INVERSE[direction]);
-              }
-            },
-            h(Icon2, { name: "arrow-right-left", size: 13 }),
-            T.convSwap
-          ),
-          h(
-            C.Btn,
-            {
-              h,
-              kind: "ghost",
-              disabled: !text,
-              title: T.clear,
-              onClick: function() {
-                setText("");
-              }
-            },
-            h(Icon2, { name: "eraser", size: 13 }),
-            T.clear
-          ),
-          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
-        ),
-        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.tsvBad + errorText }),
-        h(
-          "div",
-          { className: "wbdt-enc-grid" },
-          h(
-            "section",
-            { className: "wbdt-enc-panel" },
-            h("header", { className: "wbdt-enc-head" }, h("span", null, T[INPUT_LABEL[direction]])),
-            h("textarea", {
-              className: "wbdt-textarea",
-              value: text,
-              placeholder: T[PLACEHOLDER[direction]],
-              spellCheck: false,
-              "aria-label": T[INPUT_LABEL[direction]],
-              onChange: function(event) {
-                setText(event.target.value);
-              }
-            })
-          ),
-          h(
-            "section",
-            { className: "wbdt-enc-panel" },
-            h(
-              "header",
-              { className: "wbdt-enc-head" },
-              h("span", null, T.tsvOutput),
-              h(
-                C.Btn,
-                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
-                h(Icon2, { name: "copy", size: 13 }),
-                T.copy
-              )
-            ),
-            h("textarea", {
-              className: "wbdt-textarea",
-              value: output,
-              readOnly: true,
-              placeholder: T.txtEmptyOutput,
-              spellCheck: false,
-              "aria-label": T.tsvOutput
-            })
-          )
-        ),
-        h("div", { className: "wbdt-hash-note" }, T.tsvNote)
-      );
-    };
-  }
-});
-
-// packages/addons/devtools/client/units/txt/index.cjs
-var require_txt = __commonJS({
-  "packages/addons/devtools/client/units/txt/index.cjs"(exports2, module2) {
-    "use strict";
-    var React2 = require("react");
-    var table = require_table();
-    var C = require_common();
-    var i18n = require_i18n();
-    var ui2 = require_icons2();
-    var copyText = require_clipboard().copyText;
-    var DIRECTIONS = ["json2txt", "txt2json"];
-    var INVERSE = { json2txt: "txt2json", txt2json: "json2txt" };
-    var PRESETS = [
-      { id: ",", labelKey: "txtComma" },
-      { id: "	", labelKey: "txtTab" },
-      { id: "|", labelKey: "txtPipe" },
-      { id: ";", labelKey: "txtSemicolon" },
-      { id: "custom", labelKey: "txtCustom" }
-    ];
-    function reasonOf(code, T) {
-      if (code === "need-array") return T.csvNeedArray;
-      if (code === "need-objects") return T.csvNeedObjects;
-      if (code === "empty-array") return T.csvEmpty;
-      if (code === "empty") return T.txtEmpty;
-      if (code === "no-delimiter") return T.csvNoDelimiter;
-      return code;
-    }
-    function delimiterOf(presetId, custom) {
-      if (presetId !== "custom") return presetId;
-      var text = String(custom || "").slice(0, 3);
-      return text || ",";
-    }
-    function convert(direction, text, delimiter, header) {
-      if (!text.trim()) return { ok: true, value: "" };
-      if (direction === "json2txt") {
-        var parsed;
-        try {
-          parsed = { ok: true, value: JSON.parse(text) };
-        } catch (error) {
-          return { ok: false, error: { message: error.message } };
-        }
-        var rows = table.rowsFromJson(parsed.value);
-        if (!rows.ok) return { ok: false, error: rows.error };
-        return { ok: true, value: table.formatDelimited(rows.keys, rows.rows, { delimiter, header }) };
-      }
-      var sheet = table.parseDelimited(text, { delimiter, header });
-      if (!sheet.ok) return { ok: false, error: sheet.error };
-      var list = table.jsonFromRows(sheet.keys, sheet.rows);
-      return { ok: true, value: JSON.stringify(list, null, 2) };
-    }
-    module2.exports = function TxtUnit(props) {
-      var h = props.h || React2.createElement;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var T = i18n.pick(lang);
-      var Icon2 = ui2.Icon;
-      var [direction, setDirection] = React2.useState("json2txt");
-      var [text, setText] = React2.useState("");
-      var [preset, setPreset] = React2.useState(",");
-      var [custom, setCustom] = React2.useState("");
-      var [header, setHeader] = React2.useState(true);
-      var [copied, setCopied] = React2.useState("");
-      var delimiter = delimiterOf(preset, custom);
-      var result = React2.useMemo(
-        function() {
-          return convert(direction, text, delimiter, header);
-        },
-        [direction, text, delimiter, header]
-      );
-      var output = result.ok ? result.value : "";
-      var errorText = result.ok ? "" : reasonOf(result.error.message, T);
-      function copyResult() {
-        if (!output) return;
-        copyText(output).then(function(ok) {
-          setCopied(ok ? T.copied : T.copyFail);
-          setTimeout(function() {
-            setCopied("");
-          }, 1600);
-        });
-      }
-      return h(
-        "div",
-        { className: "wbdt-conv wbdt-txt" },
-        h(
-          "div",
-          { className: "wbdt-toolbar" },
-          h(
-            "div",
-            { className: "wbdt-seg-group", role: "group", "aria-label": T.unitTxt },
-            DIRECTIONS.map(function(id) {
-              return h(
-                "button",
-                {
-                  key: id,
-                  type: "button",
-                  className: "wbdt-seg" + (direction === id ? " is-on" : ""),
-                  "aria-pressed": direction === id,
-                  onClick: function() {
-                    setDirection(id);
-                  }
-                },
-                id === "json2txt" ? T.txtToTxt : T.txtToJson
-              );
-            })
-          ),
-          h(
-            "label",
-            { className: "wbdt-inline-field" },
-            T.txtDelimiter,
-            h(
-              "select",
-              {
-                className: "wbdt-select",
-                value: preset,
-                onChange: function(event) {
-                  setPreset(event.target.value);
-                }
-              },
-              PRESETS.map(function(item) {
-                return h("option", { key: item.id, value: item.id }, T[item.labelKey]);
-              })
-            )
-          ),
-          preset === "custom" ? h("input", {
-            className: "wbdt-delim-input",
-            type: "text",
-            value: custom,
-            maxLength: 3,
-            placeholder: T.txtCustomPlaceholder,
-            "aria-label": T.txtCustom,
-            onChange: function(event) {
-              setCustom(event.target.value);
-            }
-          }) : null,
-          h(C.Switch, {
-            h,
-            checked: header,
-            label: T.txtHeader,
-            onChange: function(next) {
-              setHeader(next);
-            }
-          }),
-          h("div", { className: "wbdt-toolbar-grow" }),
-          h(
-            C.Btn,
-            {
-              h,
-              kind: "ghost",
-              disabled: !output,
-              title: T.convSwap,
-              onClick: function() {
-                setText(output);
-                setDirection(INVERSE[direction]);
-              }
-            },
-            h(Icon2, { name: "arrow-right-left", size: 13 }),
-            T.convSwap
-          ),
-          h(
-            C.Btn,
-            {
-              h,
-              kind: "ghost",
-              disabled: !text,
-              title: T.clear,
-              onClick: function() {
-                setText("");
-              }
-            },
-            h(Icon2, { name: "eraser", size: 13 }),
-            T.clear
-          ),
-          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
-        ),
-        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.txtBad + errorText }),
-        h(
-          "div",
-          { className: "wbdt-enc-grid" },
-          h(
-            "section",
-            { className: "wbdt-enc-panel" },
-            h("header", { className: "wbdt-enc-head" }, h("span", null, direction === "json2txt" ? T.txtInputJson : T.txtInputTxt)),
-            h("textarea", {
-              className: "wbdt-textarea",
-              value: text,
-              placeholder: direction === "json2txt" ? T.txtJsonPlaceholder : T.txtTextPlaceholder,
-              spellCheck: false,
-              "aria-label": direction === "json2txt" ? T.txtInputJson : T.txtInputTxt,
-              onChange: function(event) {
-                setText(event.target.value);
-              }
-            })
-          ),
-          h(
-            "section",
-            { className: "wbdt-enc-panel" },
-            h(
-              "header",
-              { className: "wbdt-enc-head" },
-              h("span", null, T.txtOutput),
-              h(
-                C.Btn,
-                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
-                h(Icon2, { name: "copy", size: 13 }),
-                T.copy
-              )
-            ),
-            h("textarea", {
-              className: "wbdt-textarea",
-              value: output,
-              readOnly: true,
-              placeholder: T.txtEmptyOutput,
-              spellCheck: false,
-              "aria-label": T.txtOutput
-            })
-          )
-        ),
-        h("div", { className: "wbdt-hash-note" }, T.txtNote)
-      );
-    };
-  }
-});
-
-// packages/addons/devtools/client/units/xml/xml.cjs
-var require_xml = __commonJS({
-  "packages/addons/devtools/client/units/xml/xml.cjs"(exports2, module2) {
-    "use strict";
-    var NAME_RE = /^[A-Za-z_:][-A-Za-z0-9_:.]*/;
-    var NAME_FULL_RE = /^[A-Za-z_:][-A-Za-z0-9_:.]*$/;
-    var NAMED_ENTITIES = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" };
-    function lineColumn(text, offset) {
-      var before = text.slice(0, offset);
-      var last = before.lastIndexOf("\n");
-      return { line: before.split("\n").length, column: offset - last };
-    }
-    function XmlError(message, offset) {
-      this.name = "XmlError";
-      this.message = message;
-      this.offset = offset;
-    }
-    XmlError.prototype = Object.create(Error.prototype);
-    function decodeEntities(raw) {
-      if (raw.indexOf("&") < 0) return raw;
-      return raw.replace(/&(#x?[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);/g, function(whole, body) {
-        if (NAMED_ENTITIES[body]) return NAMED_ENTITIES[body];
-        if (body[0] === "#") {
-          var code = body[1] === "x" || body[1] === "X" ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
-          if (isFinite(code) && code >= 0 && code <= 1114111) return String.fromCodePoint(code);
-        }
-        return whole;
-      });
-    }
-    function escapeText(value) {
-      return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-    function escapeAttr(value) {
-      return escapeText(value).replace(/"/g, "&quot;");
-    }
-    function parse(text) {
-      var src = String(text == null ? "" : text).replace(/^\uFEFF/, "");
-      var len = src.length;
-      var i = 0;
-      function place(offset) {
-        return lineColumn(src, offset);
-      }
-      function fail(message, offset) {
-        throw new XmlError(message, offset);
-      }
-      function skipSpace() {
-        while (i < len && (src[i] === " " || src[i] === "\n" || src[i] === "	" || src[i] === "\r")) i += 1;
-      }
-      function readText() {
-        var start = i;
-        while (i < len && src[i] !== "<") i += 1;
-        return { type: "text", value: decodeEntities(src.slice(start, i)), start, end: i };
-      }
-      function readComment() {
-        var start = i;
-        var end = src.indexOf("-->", i + 4);
-        if (end < 0) fail("\u6CE8\u91CA\u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 -->\uFF09", start);
-        var node = { type: "comment", value: src.slice(i + 4, end), start, end: end + 3 };
-        i = end + 3;
-        return node;
-      }
-      function readCdata() {
-        var start = i;
-        var end = src.indexOf("]]>", i + 9);
-        if (end < 0) fail("CDATA \u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 ]]>\uFF09", start);
-        var node = { type: "cdata", value: src.slice(i + 9, end), start, end: end + 3 };
-        i = end + 3;
-        return node;
-      }
-      function readProcessing() {
-        var start = i;
-        var end = src.indexOf("?>", i + 2);
-        if (end < 0) fail("\u5904\u7406\u6307\u4EE4\u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 ?>\uFF09", start);
-        var body = src.slice(i + 2, end);
-        var node = { type: "pi", value: body, start, end: end + 2 };
-        i = end + 2;
-        return node;
-      }
-      function readDoctype() {
-        var start = i;
-        var depth = 0;
-        while (i < len) {
-          if (src[i] === "[") depth += 1;
-          else if (src[i] === "]") depth -= 1;
-          else if (src[i] === ">" && depth <= 0) {
-            i += 1;
-            return { type: "doctype", value: src.slice(start + 9, i - 1).trim(), start, end: i };
-          }
-          i += 1;
-        }
-        fail("DOCTYPE \u6CA1\u6709\u95ED\u5408", start);
-      }
-      function readName() {
-        var match = NAME_RE.exec(src.slice(i));
-        if (!match) fail("\u8FD9\u91CC\u9700\u8981\u6807\u7B7E\u540D", i);
-        i += match[0].length;
-        return match[0];
-      }
-      function readAttrValue() {
-        var quote = src[i];
-        if (quote !== '"' && quote !== "'") fail("\u5C5E\u6027\u503C\u5FC5\u987B\u7528\u5F15\u53F7\u5305\u8D77\u6765", i);
-        var start = i + 1;
-        var end = src.indexOf(quote, start);
-        if (end < 0) fail("\u5C5E\u6027\u503C\u6CA1\u6709\u95ED\u5408", i);
-        var raw = src.slice(start, end);
-        i = end + 1;
-        return decodeEntities(raw);
-      }
-      function readElement() {
-        var start = i;
-        i += 1;
-        var name = readName();
-        var attrs = [];
-        var seen = {};
-        while (i < len) {
-          skipSpace();
-          if (src[i] === "/" && src[i + 1] === ">") {
-            i += 2;
-            return { type: "element", name, attrs, children: [], selfClosed: true, start, end: i };
-          }
-          if (src[i] === ">") {
-            i += 1;
-            break;
-          }
-          var attrName = readName();
-          if (Object.prototype.hasOwnProperty.call(seen, attrName)) fail("\u5C5E\u6027\u91CD\u590D\uFF1A" + attrName, i);
-          seen[attrName] = true;
-          skipSpace();
-          if (src[i] !== "=") fail("\u5C5E\u6027 " + attrName + " \u7F3A\u5C11 =", i);
-          i += 1;
-          skipSpace();
-          attrs.push({ name: attrName, value: readAttrValue() });
-        }
-        var children = [];
-        while (i < len) {
-          if (src[i] !== "<") {
-            children.push(readText());
-            continue;
-          }
-          if (src.startsWith("</", i)) {
-            var closeStart = i;
-            i += 2;
-            var closeName = readName();
-            skipSpace();
-            if (src[i] !== ">") fail("\u7ED3\u675F\u6807\u7B7E\u6CA1\u6709\u95ED\u5408", i);
-            i += 1;
-            if (closeName !== name) fail("\u7ED3\u675F\u6807\u7B7E </" + closeName + "> \u4E0E\u5F00\u59CB\u6807\u7B7E <" + name + "> \u4E0D\u5339\u914D", closeStart);
-            return { type: "element", name, attrs, children, selfClosed: false, start, end: i };
-          }
-          if (src.startsWith("<!--", i)) {
-            children.push(readComment());
-            continue;
-          }
-          if (src.startsWith("<![CDATA[", i)) {
-            children.push(readCdata());
-            continue;
-          }
-          if (src.startsWith("<?", i)) {
-            children.push(readProcessing());
-            continue;
-          }
-          if (src.startsWith("<!", i)) {
-            children.push(readDoctype());
-            continue;
-          }
-          children.push(readElement());
-        }
-        fail("\u5143\u7D20 <" + name + "> \u6CA1\u6709\u95ED\u5408", start);
-      }
-      var doc = { prolog: "", nodes: [] };
-      try {
-        if (src.startsWith("<?xml", 0)) doc.prolog = readProcessing().value;
-        while (i < len) {
-          if (src[i] !== "<") {
-            var text = readText();
-            if (text.value.trim()) fail("\u6839\u5143\u7D20\u4E4B\u5916\u4E0D\u80FD\u6709\u6587\u672C", text.start);
-            continue;
-          }
-          if (src.startsWith("<!--", i)) {
-            doc.nodes.push(readComment());
-            continue;
-          }
-          if (src.startsWith("<?", i)) {
-            doc.nodes.push(readProcessing());
-            continue;
-          }
-          if (src.startsWith("<!DOCTYPE", i)) {
-            doc.nodes.push(readDoctype());
-            continue;
-          }
-          if (src.startsWith("</", i)) fail("\u591A\u4F59\u7684\u7ED3\u675F\u6807\u7B7E", i);
-          doc.nodes.push(readElement());
-        }
-        var roots = doc.nodes.filter(function(node) {
-          return node.type === "element";
-        });
-        if (!roots.length) fail("\u6CA1\u6709\u627E\u5230\u6839\u5143\u7D20", 0);
-        return { ok: true, doc, root: roots[0] };
-      } catch (error) {
-        if (!(error instanceof XmlError)) throw error;
-        var at = typeof error.offset === "number" ? error.offset : 0;
-        var pos = place(at);
-        return { ok: false, error: { message: error.message, offset: at, line: pos.line, column: pos.column } };
-      }
-    }
-    function isTextOnly(node) {
-      if (!node.children.length) return false;
-      return node.children.every(function(child) {
-        return child.type === "text";
-      });
-    }
-    function textOf(node) {
-      return node.children.map(function(child) {
-        return child.type === "text" ? child.value : "";
-      }).join("");
-    }
-    function openTag(node, indentText) {
-      var tag = "<" + node.name;
-      node.attrs.forEach(function(attr) {
-        tag += " " + attr.name + '="' + escapeAttr(attr.value) + '"';
-      });
-      return tag;
-    }
-    function render(nodes, indentUnit, level, minify, out) {
-      nodes.forEach(function(node) {
-        if (node.type === "comment") {
-          if (!minify) out.push(indentUnit.repeat(level) + "<!--" + node.value + "-->");
-          else out.push("<!--" + node.value + "-->");
-          return;
-        }
-        if (node.type === "cdata") {
-          if (!minify) out.push(indentUnit.repeat(level) + "<![CDATA[" + node.value + "]]>");
-          else out.push("<![CDATA[" + node.value + "]]>");
-          return;
-        }
-        if (node.type === "pi") {
-          if (!minify) out.push(indentUnit.repeat(level) + "<?" + node.value + "?>");
-          else out.push("<?" + node.value + "?>");
-          return;
-        }
-        if (node.type === "doctype") {
-          if (!minify) out.push(indentUnit.repeat(level) + "<!DOCTYPE " + node.value + ">");
-          else out.push("<!DOCTYPE " + node.value + ">");
-          return;
-        }
-        if (node.type === "text") {
-          var text = node.value;
-          if (minify) {
-            if (text.trim()) out.push(text);
-          } else if (text.trim()) out.push(indentUnit.repeat(level) + text.trim());
-          return;
-        }
-        var open = openTag(node);
-        if (node.selfClosed || !node.children.length) {
-          out.push((minify ? "" : indentUnit.repeat(level)) + open + (node.selfClosed ? "/>" : "></" + node.name + ">"));
-          return;
-        }
-        if (isTextOnly(node)) {
-          out.push((minify ? "" : indentUnit.repeat(level)) + open + ">" + escapeText(textOf(node)) + "</" + node.name + ">");
-          return;
-        }
-        out.push((minify ? "" : indentUnit.repeat(level)) + open + ">");
-        if (!minify) {
-          render(node.children, indentUnit, level + 1, minify, out);
-          out.push(indentUnit.repeat(level) + "</" + node.name + ">");
-        } else {
-          render(node.children, indentUnit, level + 1, minify, out);
-          out.push("</" + node.name + ">");
-        }
-      });
-    }
-    function format(text, options) {
-      var parsed = parse(text);
-      if (!parsed.ok) return parsed;
-      var opts = options || {};
-      var indentUnit = opts.indent === "	" ? "	" : " ".repeat(Math.max(1, Math.min(8, Number(opts.indent) || 2)));
-      var minify = Boolean(opts.minify);
-      var out = [];
-      if (parsed.doc.prolog) out.push("<?" + parsed.doc.prolog + "?>");
-      parsed.doc.nodes.forEach(function(node) {
-        if (node.type === "element") render([node], indentUnit, 0, minify, out);
-        else if (node.type === "comment" || node.type === "doctype") render([node], indentUnit, 0, minify, out);
-      });
-      return { ok: true, text: out.join(minify ? "" : "\n") };
-    }
-    function elementToValue(node) {
-      var attrs = node.attrs || [];
-      var children = (node.children || []).filter(function(child) {
-        return child.type === "element" || child.type === "text" && child.value.trim();
-      });
-      if (!attrs.length && !children.length) return null;
-      if (!attrs.length && children.length === 1 && children[0].type === "text") return children[0].value.trim();
-      var obj = {};
-      attrs.forEach(function(attr) {
-        if (Object.prototype.hasOwnProperty.call(obj, "@" + attr.name)) return;
-        obj["@" + attr.name] = attr.value;
-      });
-      var text = node.children.filter(function(child) {
-        return child.type === "text";
-      }).map(function(child) {
-        return child.value;
-      }).join("").trim();
-      if (text && !children.some(function(child) {
-        return child.type === "element";
-      })) obj["#text"] = text;
-      children.forEach(function(child) {
-        if (child.type !== "element") return;
-        var value = elementToValue(child);
-        if (Object.prototype.hasOwnProperty.call(obj, child.name)) {
-          if (!Array.isArray(obj[child.name])) obj[child.name] = [obj[child.name]];
-          obj[child.name].push(value);
-        } else {
-          obj[child.name] = value;
-        }
-      });
-      if (text && children.some(function(child) {
-        return child.type === "element";
-      })) obj["#text"] = text;
-      return obj;
-    }
-    function xmlToJson(text, options) {
-      var parsed = parse(text);
-      if (!parsed.ok) return parsed;
-      var roots = parsed.doc.nodes.filter(function(node) {
-        return node.type === "element";
-      });
-      if (roots.length !== 1) {
-        return { ok: false, error: { message: "\u9700\u8981\u4E14\u53EA\u80FD\u6709\u4E00\u4E2A\u6839\u5143\u7D20\uFF0C\u5F53\u524D\u6709 " + roots.length + " \u4E2A", offset: 0, line: 1, column: 1 } };
-      }
-      var value = {};
-      value[roots[0].name] = elementToValue(roots[0]);
-      var indent = Math.max(1, Math.min(8, Number(options && options.indent) || 2));
-      return { ok: true, value: JSON.stringify(value, null, indent) };
-    }
-    function scalarText(value) {
-      if (value === null || value === void 0) return "";
-      if (typeof value === "object") return "";
-      return String(value);
-    }
-    function buildElement(name, value, indentUnit, level, out) {
-      var pad = indentUnit.repeat(level);
-      if (Array.isArray(value)) {
-        value.forEach(function(item) {
-          buildElement(name, item, indentUnit, level, out);
-        });
-        return;
-      }
-      if (value === null || value === void 0) {
-        out.push(pad + "<" + name + "/>");
-        return;
-      }
-      if (typeof value !== "object") {
-        out.push(pad + "<" + name + ">" + escapeText(scalarText(value)) + "</" + name + ">");
-        return;
-      }
-      var attrs = "";
-      var inner = [];
-      Object.keys(value).forEach(function(key) {
-        if (key === "#text") {
-          inner.push({ text: scalarText(value[key]) });
-        } else if (key[0] === "@") {
-          attrs += " " + key.slice(1) + '="' + escapeAttr(scalarText(value[key])) + '"';
-        } else if (!NAME_FULL_RE.test(key)) {
-          throw new Error("\u5B50\u6807\u7B7E\u540D\u4E0D\u5408\u6CD5\uFF1A" + key);
-        } else {
-          inner.push({ name: key, value: value[key] });
-        }
-      });
-      if (!inner.length) {
-        out.push(pad + "<" + name + attrs + "/>");
-        return;
-      }
-      var onlyText = inner.length === 1 && inner[0].text !== void 0;
-      if (onlyText) {
-        out.push(pad + "<" + name + attrs + ">" + escapeText(inner[0].text) + "</" + name + ">");
-        return;
-      }
-      out.push(pad + "<" + name + attrs + ">");
-      inner.forEach(function(item) {
-        if (item.text !== void 0) {
-          if (item.text) out.push(pad + indentUnit + escapeText(item.text));
-        } else {
-          buildElement(item.name, item.value, indentUnit, level + 1, out);
-        }
-      });
-      out.push(pad + "</" + name + ">");
-    }
-    function jsonToXml(value, options) {
-      var indentUnit = (options && options.indent) === "	" ? "	" : " ".repeat(Math.max(1, Math.min(8, Number(options && options.indent) || 2)));
-      var keys = value && typeof value === "object" && !Array.isArray(value) ? Object.keys(value) : [];
-      if (keys.length !== 1 || keys[0][0] === "@" || keys[0] === "#text") {
-        return { ok: false, error: { message: 'JSON \u9876\u5C42\u9700\u8981\u4E00\u4E2A\u6839\u5143\u7D20\u540D\uFF0C\u4F8B\u5982 {"root": {...}}', offset: 0, line: 1, column: 1 } };
-      }
-      try {
-        var out = [];
-        buildElement(keys[0], value[keys[0]], indentUnit, 0, out);
-        return { ok: true, value: out.join("\n") };
-      } catch (error) {
-        return { ok: false, error: { message: error.message, offset: 0, line: 1, column: 1 } };
-      }
-    }
-    module2.exports = {
-      parse,
-      format,
-      xmlToJson,
-      jsonToXml,
-      elementToValue,
-      decodeEntities,
-      escapeText,
-      escapeAttr,
-      lineColumn
-    };
-  }
-});
-
-// packages/addons/devtools/client/units/xml/index.cjs
-var require_xml2 = __commonJS({
-  "packages/addons/devtools/client/units/xml/index.cjs"(exports2, module2) {
-    "use strict";
-    var React2 = require("react");
-    var xml = require_xml();
-    var C = require_common();
-    var i18n = require_i18n();
-    var ui2 = require_icons2();
-    var copyText = require_clipboard().copyText;
-    var INDENTS = ["2", "4", "tab"];
-    module2.exports = function XmlUnit(props) {
-      var h = props.h || React2.createElement;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var T = i18n.pick(lang);
-      var Icon2 = ui2.Icon;
-      var [text, setText] = React2.useState("");
-      var [mode, setMode] = React2.useState("format");
-      var [indent, setIndent] = React2.useState("2");
-      var [copied, setCopied] = React2.useState("");
-      var result = React2.useMemo(
-        function() {
-          if (!text.trim()) return { ok: true, text: "" };
-          return xml.format(text, {
-            indent: indent === "tab" ? "	" : Number(indent),
-            minify: mode === "minify"
-          });
-        },
-        [text, mode, indent]
-      );
-      var output = result.ok ? result.text : "";
-      var errorText = result.ok ? "" : result.error.message + (result.error.line ? "\uFF08" + T.errAt.replace("%s", result.error.line).replace("%s", result.error.column) + "\uFF09" : "");
-      function copyResult() {
-        if (!output) return;
-        copyText(output).then(function(ok) {
-          setCopied(ok ? T.copied : T.copyFail);
-          setTimeout(function() {
-            setCopied("");
-          }, 1600);
-        });
-      }
-      return h(
-        "div",
-        { className: "wbdt-xml" },
-        h(
-          "div",
-          { className: "wbdt-toolbar" },
-          h(
-            "div",
-            { className: "wbdt-seg-group", role: "group", "aria-label": T.xmlMode },
-            [
-              { id: "format", label: T.xmlFormat },
-              { id: "minify", label: T.xmlMinify }
-            ].map(function(item) {
-              return h(
-                "button",
-                {
-                  key: item.id,
-                  type: "button",
-                  className: "wbdt-seg" + (mode === item.id ? " is-on" : ""),
-                  "aria-pressed": mode === item.id,
-                  onClick: function() {
-                    setMode(item.id);
-                  }
-                },
-                item.label
-              );
-            })
-          ),
-          h(
-            "label",
-            { className: "wbdt-inline-field", title: T.indent },
-            h("span", null, T.indent),
-            h(
-              "select",
-              {
-                className: "wbdt-select",
-                value: indent,
-                "aria-label": T.indent,
-                onChange: function(event) {
-                  setIndent(event.target.value);
-                }
-              },
-              INDENTS.map(function(value) {
-                return h(
-                  "option",
-                  { key: value, value },
-                  value === "tab" ? T.indentTab : value + T.indentSpaces
-                );
-              })
-            )
-          ),
-          h("div", { className: "wbdt-toolbar-grow" }),
-          h(
-            C.Btn,
-            {
-              h,
-              kind: "ghost",
-              onClick: function() {
-                setText("");
-              },
-              disabled: !text,
-              title: T.clear
-            },
-            h(Icon2, { name: "eraser", size: 13 }),
-            T.clear
-          ),
-          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
-        ),
-        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.xmlBad + errorText }),
-        h(
-          "div",
-          { className: "wbdt-enc-grid" },
-          h(
-            "section",
-            { className: "wbdt-enc-panel" },
-            h("header", { className: "wbdt-enc-head" }, h("span", null, T.xmlInput)),
-            h("textarea", {
-              className: "wbdt-textarea",
-              value: text,
-              placeholder: T.xmlPlaceholder,
-              spellCheck: false,
-              "aria-label": T.xmlInput,
-              onChange: function(event) {
-                setText(event.target.value);
-              }
-            })
-          ),
-          h(
-            "section",
-            { className: "wbdt-enc-panel" },
-            h(
-              "header",
-              { className: "wbdt-enc-head" },
-              h("span", null, T.xmlOutput),
-              h(
-                C.Btn,
-                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
-                h(Icon2, { name: "copy", size: 13 }),
-                T.copy
-              )
-            ),
-            h("textarea", {
-              className: "wbdt-textarea",
-              value: output,
-              readOnly: true,
-              placeholder: T.xmlEmpty,
-              spellCheck: false,
-              "aria-label": T.xmlOutput
-            })
-          )
-        )
-      );
-    };
-  }
-});
-
 // packages/addons/devtools/client/units/convert/yaml.cjs
 var require_yaml = __commonJS({
   "packages/addons/devtools/client/units/convert/yaml.cjs"(exports2, module2) {
@@ -5713,84 +4273,1035 @@ var require_yaml = __commonJS({
   }
 });
 
+// packages/addons/devtools/client/units/xml/xml.cjs
+var require_xml = __commonJS({
+  "packages/addons/devtools/client/units/xml/xml.cjs"(exports2, module2) {
+    "use strict";
+    var NAME_RE = /^[A-Za-z_:][-A-Za-z0-9_:.]*/;
+    var NAME_FULL_RE = /^[A-Za-z_:][-A-Za-z0-9_:.]*$/;
+    var NAMED_ENTITIES = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" };
+    function lineColumn(text, offset) {
+      var before = text.slice(0, offset);
+      var last = before.lastIndexOf("\n");
+      return { line: before.split("\n").length, column: offset - last };
+    }
+    function XmlError(message, offset) {
+      this.name = "XmlError";
+      this.message = message;
+      this.offset = offset;
+    }
+    XmlError.prototype = Object.create(Error.prototype);
+    function decodeEntities(raw) {
+      if (raw.indexOf("&") < 0) return raw;
+      return raw.replace(/&(#x?[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);/g, function(whole, body) {
+        if (NAMED_ENTITIES[body]) return NAMED_ENTITIES[body];
+        if (body[0] === "#") {
+          var code = body[1] === "x" || body[1] === "X" ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+          if (isFinite(code) && code >= 0 && code <= 1114111) return String.fromCodePoint(code);
+        }
+        return whole;
+      });
+    }
+    function escapeText(value) {
+      return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escapeAttr(value) {
+      return escapeText(value).replace(/"/g, "&quot;");
+    }
+    function parse(text) {
+      var src = String(text == null ? "" : text).replace(/^\uFEFF/, "");
+      var len = src.length;
+      var i = 0;
+      function place(offset) {
+        return lineColumn(src, offset);
+      }
+      function fail(message, offset) {
+        throw new XmlError(message, offset);
+      }
+      function skipSpace() {
+        while (i < len && (src[i] === " " || src[i] === "\n" || src[i] === "	" || src[i] === "\r")) i += 1;
+      }
+      function readText() {
+        var start = i;
+        while (i < len && src[i] !== "<") i += 1;
+        return { type: "text", value: decodeEntities(src.slice(start, i)), start, end: i };
+      }
+      function readComment() {
+        var start = i;
+        var end = src.indexOf("-->", i + 4);
+        if (end < 0) fail("\u6CE8\u91CA\u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 -->\uFF09", start);
+        var node = { type: "comment", value: src.slice(i + 4, end), start, end: end + 3 };
+        i = end + 3;
+        return node;
+      }
+      function readCdata() {
+        var start = i;
+        var end = src.indexOf("]]>", i + 9);
+        if (end < 0) fail("CDATA \u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 ]]>\uFF09", start);
+        var node = { type: "cdata", value: src.slice(i + 9, end), start, end: end + 3 };
+        i = end + 3;
+        return node;
+      }
+      function readProcessing() {
+        var start = i;
+        var end = src.indexOf("?>", i + 2);
+        if (end < 0) fail("\u5904\u7406\u6307\u4EE4\u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 ?>\uFF09", start);
+        var body = src.slice(i + 2, end);
+        var node = { type: "pi", value: body, start, end: end + 2 };
+        i = end + 2;
+        return node;
+      }
+      function readDoctype() {
+        var start = i;
+        var depth = 0;
+        while (i < len) {
+          if (src[i] === "[") depth += 1;
+          else if (src[i] === "]") depth -= 1;
+          else if (src[i] === ">" && depth <= 0) {
+            i += 1;
+            return { type: "doctype", value: src.slice(start + 9, i - 1).trim(), start, end: i };
+          }
+          i += 1;
+        }
+        fail("DOCTYPE \u6CA1\u6709\u95ED\u5408", start);
+      }
+      function readName() {
+        var match = NAME_RE.exec(src.slice(i));
+        if (!match) fail("\u8FD9\u91CC\u9700\u8981\u6807\u7B7E\u540D", i);
+        i += match[0].length;
+        return match[0];
+      }
+      function readAttrValue() {
+        var quote = src[i];
+        if (quote !== '"' && quote !== "'") fail("\u5C5E\u6027\u503C\u5FC5\u987B\u7528\u5F15\u53F7\u5305\u8D77\u6765", i);
+        var start = i + 1;
+        var end = src.indexOf(quote, start);
+        if (end < 0) fail("\u5C5E\u6027\u503C\u6CA1\u6709\u95ED\u5408", i);
+        var raw = src.slice(start, end);
+        i = end + 1;
+        return decodeEntities(raw);
+      }
+      function readElement() {
+        var start = i;
+        i += 1;
+        var name = readName();
+        var attrs = [];
+        var seen = {};
+        while (i < len) {
+          skipSpace();
+          if (src[i] === "/" && src[i + 1] === ">") {
+            i += 2;
+            return { type: "element", name, attrs, children: [], selfClosed: true, start, end: i };
+          }
+          if (src[i] === ">") {
+            i += 1;
+            break;
+          }
+          var attrName = readName();
+          if (Object.prototype.hasOwnProperty.call(seen, attrName)) fail("\u5C5E\u6027\u91CD\u590D\uFF1A" + attrName, i);
+          seen[attrName] = true;
+          skipSpace();
+          if (src[i] !== "=") fail("\u5C5E\u6027 " + attrName + " \u7F3A\u5C11 =", i);
+          i += 1;
+          skipSpace();
+          attrs.push({ name: attrName, value: readAttrValue() });
+        }
+        var children = [];
+        while (i < len) {
+          if (src[i] !== "<") {
+            children.push(readText());
+            continue;
+          }
+          if (src.startsWith("</", i)) {
+            var closeStart = i;
+            i += 2;
+            var closeName = readName();
+            skipSpace();
+            if (src[i] !== ">") fail("\u7ED3\u675F\u6807\u7B7E\u6CA1\u6709\u95ED\u5408", i);
+            i += 1;
+            if (closeName !== name) fail("\u7ED3\u675F\u6807\u7B7E </" + closeName + "> \u4E0E\u5F00\u59CB\u6807\u7B7E <" + name + "> \u4E0D\u5339\u914D", closeStart);
+            return { type: "element", name, attrs, children, selfClosed: false, start, end: i };
+          }
+          if (src.startsWith("<!--", i)) {
+            children.push(readComment());
+            continue;
+          }
+          if (src.startsWith("<![CDATA[", i)) {
+            children.push(readCdata());
+            continue;
+          }
+          if (src.startsWith("<?", i)) {
+            children.push(readProcessing());
+            continue;
+          }
+          if (src.startsWith("<!", i)) {
+            children.push(readDoctype());
+            continue;
+          }
+          children.push(readElement());
+        }
+        fail("\u5143\u7D20 <" + name + "> \u6CA1\u6709\u95ED\u5408", start);
+      }
+      var doc = { prolog: "", nodes: [] };
+      try {
+        if (src.startsWith("<?xml", 0)) doc.prolog = readProcessing().value;
+        while (i < len) {
+          if (src[i] !== "<") {
+            var text = readText();
+            if (text.value.trim()) fail("\u6839\u5143\u7D20\u4E4B\u5916\u4E0D\u80FD\u6709\u6587\u672C", text.start);
+            continue;
+          }
+          if (src.startsWith("<!--", i)) {
+            doc.nodes.push(readComment());
+            continue;
+          }
+          if (src.startsWith("<?", i)) {
+            doc.nodes.push(readProcessing());
+            continue;
+          }
+          if (src.startsWith("<!DOCTYPE", i)) {
+            doc.nodes.push(readDoctype());
+            continue;
+          }
+          if (src.startsWith("</", i)) fail("\u591A\u4F59\u7684\u7ED3\u675F\u6807\u7B7E", i);
+          doc.nodes.push(readElement());
+        }
+        var roots = doc.nodes.filter(function(node) {
+          return node.type === "element";
+        });
+        if (!roots.length) fail("\u6CA1\u6709\u627E\u5230\u6839\u5143\u7D20", 0);
+        return { ok: true, doc, root: roots[0] };
+      } catch (error) {
+        if (!(error instanceof XmlError)) throw error;
+        var at = typeof error.offset === "number" ? error.offset : 0;
+        var pos = place(at);
+        return { ok: false, error: { message: error.message, offset: at, line: pos.line, column: pos.column } };
+      }
+    }
+    function isTextOnly(node) {
+      if (!node.children.length) return false;
+      return node.children.every(function(child) {
+        return child.type === "text";
+      });
+    }
+    function textOf(node) {
+      return node.children.map(function(child) {
+        return child.type === "text" ? child.value : "";
+      }).join("");
+    }
+    function openTag(node, indentText) {
+      var tag = "<" + node.name;
+      node.attrs.forEach(function(attr) {
+        tag += " " + attr.name + '="' + escapeAttr(attr.value) + '"';
+      });
+      return tag;
+    }
+    function render(nodes, indentUnit, level, minify, out) {
+      nodes.forEach(function(node) {
+        if (node.type === "comment") {
+          if (!minify) out.push(indentUnit.repeat(level) + "<!--" + node.value + "-->");
+          else out.push("<!--" + node.value + "-->");
+          return;
+        }
+        if (node.type === "cdata") {
+          if (!minify) out.push(indentUnit.repeat(level) + "<![CDATA[" + node.value + "]]>");
+          else out.push("<![CDATA[" + node.value + "]]>");
+          return;
+        }
+        if (node.type === "pi") {
+          if (!minify) out.push(indentUnit.repeat(level) + "<?" + node.value + "?>");
+          else out.push("<?" + node.value + "?>");
+          return;
+        }
+        if (node.type === "doctype") {
+          if (!minify) out.push(indentUnit.repeat(level) + "<!DOCTYPE " + node.value + ">");
+          else out.push("<!DOCTYPE " + node.value + ">");
+          return;
+        }
+        if (node.type === "text") {
+          var text = node.value;
+          if (minify) {
+            if (text.trim()) out.push(text);
+          } else if (text.trim()) out.push(indentUnit.repeat(level) + text.trim());
+          return;
+        }
+        var open = openTag(node);
+        if (node.selfClosed || !node.children.length) {
+          out.push((minify ? "" : indentUnit.repeat(level)) + open + (node.selfClosed ? "/>" : "></" + node.name + ">"));
+          return;
+        }
+        if (isTextOnly(node)) {
+          out.push((minify ? "" : indentUnit.repeat(level)) + open + ">" + escapeText(textOf(node)) + "</" + node.name + ">");
+          return;
+        }
+        out.push((minify ? "" : indentUnit.repeat(level)) + open + ">");
+        if (!minify) {
+          render(node.children, indentUnit, level + 1, minify, out);
+          out.push(indentUnit.repeat(level) + "</" + node.name + ">");
+        } else {
+          render(node.children, indentUnit, level + 1, minify, out);
+          out.push("</" + node.name + ">");
+        }
+      });
+    }
+    function format(text, options) {
+      var parsed = parse(text);
+      if (!parsed.ok) return parsed;
+      var opts = options || {};
+      var indentUnit = opts.indent === "	" ? "	" : " ".repeat(Math.max(1, Math.min(8, Number(opts.indent) || 2)));
+      var minify = Boolean(opts.minify);
+      var out = [];
+      if (parsed.doc.prolog) out.push("<?" + parsed.doc.prolog + "?>");
+      parsed.doc.nodes.forEach(function(node) {
+        if (node.type === "element") render([node], indentUnit, 0, minify, out);
+        else if (node.type === "comment" || node.type === "doctype") render([node], indentUnit, 0, minify, out);
+      });
+      return { ok: true, text: out.join(minify ? "" : "\n") };
+    }
+    function elementToValue(node) {
+      var attrs = node.attrs || [];
+      var children = (node.children || []).filter(function(child) {
+        return child.type === "element" || child.type === "text" && child.value.trim();
+      });
+      if (!attrs.length && !children.length) return null;
+      if (!attrs.length && children.length === 1 && children[0].type === "text") return children[0].value.trim();
+      var obj = {};
+      attrs.forEach(function(attr) {
+        if (Object.prototype.hasOwnProperty.call(obj, "@" + attr.name)) return;
+        obj["@" + attr.name] = attr.value;
+      });
+      var text = node.children.filter(function(child) {
+        return child.type === "text";
+      }).map(function(child) {
+        return child.value;
+      }).join("").trim();
+      if (text && !children.some(function(child) {
+        return child.type === "element";
+      })) obj["#text"] = text;
+      children.forEach(function(child) {
+        if (child.type !== "element") return;
+        var value = elementToValue(child);
+        if (Object.prototype.hasOwnProperty.call(obj, child.name)) {
+          if (!Array.isArray(obj[child.name])) obj[child.name] = [obj[child.name]];
+          obj[child.name].push(value);
+        } else {
+          obj[child.name] = value;
+        }
+      });
+      if (text && children.some(function(child) {
+        return child.type === "element";
+      })) obj["#text"] = text;
+      return obj;
+    }
+    function xmlToJson(text, options) {
+      var parsed = parse(text);
+      if (!parsed.ok) return parsed;
+      var roots = parsed.doc.nodes.filter(function(node) {
+        return node.type === "element";
+      });
+      if (roots.length !== 1) {
+        return { ok: false, error: { message: "\u9700\u8981\u4E14\u53EA\u80FD\u6709\u4E00\u4E2A\u6839\u5143\u7D20\uFF0C\u5F53\u524D\u6709 " + roots.length + " \u4E2A", offset: 0, line: 1, column: 1 } };
+      }
+      var value = {};
+      value[roots[0].name] = elementToValue(roots[0]);
+      var indent = Math.max(1, Math.min(8, Number(options && options.indent) || 2));
+      return { ok: true, value: JSON.stringify(value, null, indent) };
+    }
+    function scalarText(value) {
+      if (value === null || value === void 0) return "";
+      if (typeof value === "object") return "";
+      return String(value);
+    }
+    function buildElement(name, value, indentUnit, level, out) {
+      var pad = indentUnit.repeat(level);
+      if (Array.isArray(value)) {
+        value.forEach(function(item) {
+          buildElement(name, item, indentUnit, level, out);
+        });
+        return;
+      }
+      if (value === null || value === void 0) {
+        out.push(pad + "<" + name + "/>");
+        return;
+      }
+      if (typeof value !== "object") {
+        out.push(pad + "<" + name + ">" + escapeText(scalarText(value)) + "</" + name + ">");
+        return;
+      }
+      var attrs = "";
+      var inner = [];
+      Object.keys(value).forEach(function(key) {
+        if (key === "#text") {
+          inner.push({ text: scalarText(value[key]) });
+        } else if (key[0] === "@") {
+          attrs += " " + key.slice(1) + '="' + escapeAttr(scalarText(value[key])) + '"';
+        } else if (!NAME_FULL_RE.test(key)) {
+          throw new Error("\u5B50\u6807\u7B7E\u540D\u4E0D\u5408\u6CD5\uFF1A" + key);
+        } else {
+          inner.push({ name: key, value: value[key] });
+        }
+      });
+      if (!inner.length) {
+        out.push(pad + "<" + name + attrs + "/>");
+        return;
+      }
+      var onlyText = inner.length === 1 && inner[0].text !== void 0;
+      if (onlyText) {
+        out.push(pad + "<" + name + attrs + ">" + escapeText(inner[0].text) + "</" + name + ">");
+        return;
+      }
+      out.push(pad + "<" + name + attrs + ">");
+      inner.forEach(function(item) {
+        if (item.text !== void 0) {
+          if (item.text) out.push(pad + indentUnit + escapeText(item.text));
+        } else {
+          buildElement(item.name, item.value, indentUnit, level + 1, out);
+        }
+      });
+      out.push(pad + "</" + name + ">");
+    }
+    function jsonToXml(value, options) {
+      var indentUnit = (options && options.indent) === "	" ? "	" : " ".repeat(Math.max(1, Math.min(8, Number(options && options.indent) || 2)));
+      var keys = value && typeof value === "object" && !Array.isArray(value) ? Object.keys(value) : [];
+      if (keys.length !== 1 || keys[0][0] === "@" || keys[0] === "#text") {
+        return { ok: false, error: { message: 'JSON \u9876\u5C42\u9700\u8981\u4E00\u4E2A\u6839\u5143\u7D20\u540D\uFF0C\u4F8B\u5982 {"root": {...}}', offset: 0, line: 1, column: 1 } };
+      }
+      try {
+        var out = [];
+        buildElement(keys[0], value[keys[0]], indentUnit, 0, out);
+        return { ok: true, value: out.join("\n") };
+      } catch (error) {
+        return { ok: false, error: { message: error.message, offset: 0, line: 1, column: 1 } };
+      }
+    }
+    module2.exports = {
+      parse,
+      format,
+      xmlToJson,
+      jsonToXml,
+      elementToValue,
+      decodeEntities,
+      escapeText,
+      escapeAttr,
+      lineColumn
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/shared/table.cjs
+var require_table = __commonJS({
+  "packages/addons/devtools/client/units/shared/table.cjs"(exports2, module2) {
+    "use strict";
+    function coerce(word) {
+      if (word === "") return null;
+      if (word === "null") return null;
+      if (word === "true") return true;
+      if (word === "false") return false;
+      if (/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(word)) return Number(word);
+      var first = word.charAt(0);
+      if (first === "{" || first === "[") {
+        try {
+          return JSON.parse(word);
+        } catch (err) {
+          return word;
+        }
+      }
+      return word;
+    }
+    function cell(value) {
+      if (value === null || value === void 0) return "";
+      if (typeof value === "string") return value;
+      if (typeof value === "number" || typeof value === "boolean") return String(value);
+      try {
+        return JSON.stringify(value);
+      } catch (err) {
+        return String(value);
+      }
+    }
+    function parseDelimited(text, opts) {
+      var options = opts || {};
+      var delimiter = options.delimiter === void 0 ? "," : options.delimiter;
+      var quote = options.quote === void 0 ? '"' : options.quote;
+      var header = options.header !== false;
+      var body = String(text === void 0 || text === null ? "" : text);
+      if (!body.trim()) return { ok: false, error: { message: "empty", line: 0 } };
+      if (!delimiter) return { ok: false, error: { message: "no-delimiter", line: 0 } };
+      var records = [];
+      var record = [];
+      var field = "";
+      var line = 1;
+      var i = 0;
+      while (i < body.length) {
+        var ch = body.charAt(i);
+        if (ch === quote) {
+          i += 1;
+          while (i < body.length) {
+            var c = body.charAt(i);
+            if (c === quote) {
+              if (body.charAt(i + 1) === quote) {
+                field += quote;
+                i += 2;
+                continue;
+              }
+              i += 1;
+              break;
+            }
+            if (c === "\n") line += 1;
+            field += c;
+            i += 1;
+          }
+          continue;
+        }
+        if (body.startsWith(delimiter, i)) {
+          record.push(field);
+          field = "";
+          i += delimiter.length;
+          continue;
+        }
+        if (ch === "\r" && body.charAt(i + 1) === "\n") {
+          record.push(field);
+          records.push(record);
+          record = [];
+          field = "";
+          line += 1;
+          i += 2;
+          continue;
+        }
+        if (ch === "\n") {
+          record.push(field);
+          records.push(record);
+          record = [];
+          field = "";
+          line += 1;
+          i += 1;
+          continue;
+        }
+        field += ch;
+        i += 1;
+      }
+      if (field !== "" || record.length > 0) {
+        record.push(field);
+        records.push(record);
+      }
+      records = records.filter(function(row) {
+        return row.some(function(word) {
+          return word !== "";
+        });
+      });
+      if (records.length === 0) return { ok: false, error: { message: "empty", line: 0 } };
+      var keys;
+      var rows;
+      if (header) {
+        keys = records[0];
+        rows = records.slice(1);
+      } else {
+        keys = records[0].map(function(_, index) {
+          return "col" + (index + 1);
+        });
+        rows = records;
+      }
+      return { ok: true, keys, rows };
+    }
+    function formatDelimited(keys, rows, opts) {
+      var options = opts || {};
+      var delimiter = options.delimiter === void 0 ? "," : options.delimiter;
+      var quote = options.quote === void 0 ? '"' : options.quote;
+      var header = options.header !== false;
+      var lines = [];
+      var needToQuote = function(text) {
+        if (!quote) return false;
+        if (text.indexOf(delimiter) >= 0) return true;
+        if (text.indexOf(quote) >= 0) return true;
+        if (text.indexOf("\n") >= 0 || text.indexOf("\r") >= 0) return true;
+        return text !== text.trim();
+      };
+      var encode = function(value) {
+        var text = cell(value);
+        if (!needToQuote(text)) return text;
+        return quote + text.split(quote).join(quote + quote) + quote;
+      };
+      if (header) {
+        lines.push(
+          keys.map(encode).join(delimiter)
+        );
+      }
+      (rows || []).forEach(function(row) {
+        lines.push(
+          (row || []).map(encode).join(delimiter)
+        );
+      });
+      return lines.join("\n") + "\n";
+    }
+    function rowsFromJson(value) {
+      var list;
+      if (Array.isArray(value)) list = value;
+      else if (value && typeof value === "object") list = [value];
+      else return { ok: false, error: { message: "need-array" } };
+      if (list.length === 0) return { ok: false, error: { message: "empty-array" } };
+      if (!list.every(function(item) {
+        return item && typeof item === "object" && !Array.isArray(item);
+      })) {
+        return { ok: false, error: { message: "need-objects" } };
+      }
+      var keys = [];
+      var seen = /* @__PURE__ */ Object.create(null);
+      list.forEach(function(item) {
+        Object.keys(item).forEach(function(key) {
+          if (!seen[key]) {
+            seen[key] = true;
+            keys.push(key);
+          }
+        });
+      });
+      var rows = list.map(function(item) {
+        return keys.map(function(key) {
+          return cell(item[key]);
+        });
+      });
+      return { ok: true, keys, rows };
+    }
+    function jsonFromRows(keys, rows) {
+      return (rows || []).map(function(row) {
+        var out = {};
+        keys.forEach(function(key, index) {
+          var word = row[index] === void 0 ? "" : row[index];
+          if (word === "" && index >= row.length) return;
+          Object.defineProperty(out, key, {
+            value: coerce(word),
+            enumerable: true,
+            writable: true,
+            configurable: true
+          });
+        });
+        return out;
+      });
+    }
+    module2.exports = {
+      coerce,
+      cell,
+      parseDelimited,
+      formatDelimited,
+      rowsFromJson,
+      jsonFromRows
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/convert/model.cjs
+var require_model = __commonJS({
+  "packages/addons/devtools/client/units/convert/model.cjs"(exports2, module2) {
+    "use strict";
+    var yaml = require_yaml();
+    var xml = require_xml();
+    var table = require_table();
+    var FORMATS = [
+      { id: "json", label: "JSON", kind: "value" },
+      { id: "yaml", label: "YAML", kind: "value" },
+      { id: "xml", label: "XML", kind: "value" },
+      { id: "csv", label: "CSV", kind: "table", delimiter: "," },
+      { id: "tsv", label: "TSV", kind: "table", delimiter: "	" },
+      { id: "txt", label: "TXT", kind: "table", delimiter: null }
+    ];
+    function byId(id) {
+      for (var i = 0; i < FORMATS.length; i += 1) {
+        if (FORMATS[i].id === id) return FORMATS[i];
+      }
+      return null;
+    }
+    function tableOptions(format, opts) {
+      var options = opts || {};
+      var delimiter = format.delimiter;
+      if (delimiter === null) delimiter = trimmed(options.delimiter) || ",";
+      return { delimiter, quote: '"', header: options.header !== false };
+    }
+    function trimmed(value) {
+      return typeof value === "string" ? value.slice(0, 3) : "";
+    }
+    function xmlModel(text) {
+      var parsed = xml.parse(text);
+      if (!parsed.ok) return parsed;
+      var roots = parsed.doc.nodes.filter(function(node) {
+        return node.type === "element";
+      });
+      if (roots.length !== 1) {
+        return {
+          ok: false,
+          error: { message: "\u9700\u8981\u4E14\u53EA\u80FD\u6709\u4E00\u4E2A\u6839\u5143\u7D20\uFF0C\u5F53\u524D\u6709 " + roots.length + " \u4E2A", line: 1, column: 1 }
+        };
+      }
+      var value = {};
+      value[roots[0].name] = xml.elementToValue(roots[0]);
+      return { ok: true, value };
+    }
+    function parseModel(formatId, text, opts) {
+      var format = byId(formatId);
+      if (!format) return { ok: false, error: { message: "unknown-format" } };
+      var body = String(text === void 0 || text === null ? "" : text);
+      if (!body.trim()) return { ok: false, error: { message: "empty" } };
+      if (format.kind === "table") {
+        var sheet = table.parseDelimited(body, tableOptions(format, opts));
+        if (!sheet.ok) return sheet;
+        return { ok: true, model: { kind: "table", keys: sheet.keys, rows: sheet.rows } };
+      }
+      if (format.id === "json") {
+        var value;
+        try {
+          value = JSON.parse(body);
+        } catch (error) {
+          return { ok: false, error: { message: error.message } };
+        }
+        return { ok: true, model: { kind: "value", value } };
+      }
+      if (format.id === "yaml") {
+        var parsedYaml = yaml.parse(body);
+        if (!parsedYaml.ok) return parsedYaml;
+        return { ok: true, model: { kind: "value", value: parsedYaml.value } };
+      }
+      var parsedXml = xmlModel(body);
+      if (!parsedXml.ok) return parsedXml;
+      return { ok: true, model: { kind: "value", value: parsedXml.value } };
+    }
+    function serializeModel(formatId, model, opts) {
+      var format = byId(formatId);
+      if (!format) return { ok: false, error: { message: "unknown-format" } };
+      var value = model.kind === "value" ? model.value : table.jsonFromRows(model.keys, model.rows);
+      if (format.kind === "table") {
+        var sheet = model.kind === "table" ? { ok: true, keys: model.keys, rows: model.rows } : table.rowsFromJson(value);
+        if (!sheet.ok) return sheet;
+        return {
+          ok: true,
+          text: table.formatDelimited(sheet.keys, sheet.rows, tableOptions(format, opts))
+        };
+      }
+      if (format.id === "json") return { ok: true, text: JSON.stringify(value, null, 2) };
+      if (format.id === "yaml") return { ok: true, text: yaml.stringify(value) };
+      var out = xml.jsonToXml(value, { indent: 2 });
+      if (!out.ok && value && typeof value === "object" && !isWrapped(value)) {
+        var wrapped = {};
+        wrapped.root = value;
+        out = xml.jsonToXml(wrapped, { indent: 2 });
+      }
+      if (!out.ok) return out;
+      return { ok: true, text: out.value };
+    }
+    function convert(fromId, toId, text, opts) {
+      var parsed = parseModel(fromId, text, opts);
+      if (!parsed.ok) return parsed;
+      return serializeModel(toId, parsed.model, opts);
+    }
+    function targetsOf(formatId) {
+      return FORMATS.filter(function(format) {
+        return format.id !== formatId;
+      });
+    }
+    function isWrapped(value) {
+      if (Array.isArray(value)) return false;
+      var keys = Object.keys(value);
+      return keys.length === 1 && keys[0][0] !== "@" && keys[0] !== "#text";
+    }
+    module2.exports = {
+      FORMATS,
+      byId,
+      targetsOf,
+      parseModel,
+      serializeModel,
+      convert
+    };
+  }
+});
+
 // packages/addons/devtools/client/units/convert/index.cjs
 var require_convert = __commonJS({
   "packages/addons/devtools/client/units/convert/index.cjs"(exports2, module2) {
     "use strict";
     var React2 = require("react");
-    var yaml = require_yaml();
-    var xml = require_xml();
+    var model = require_model();
     var C = require_common();
     var i18n = require_i18n();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
-    var DIRECTIONS = ["yaml2json", "json2yaml", "xml2json", "json2xml"];
-    var INVERSE = {
-      yaml2json: "json2yaml",
-      json2yaml: "yaml2json",
-      xml2json: "json2xml",
-      json2xml: "xml2json"
-    };
-    function jsonParse(text) {
-      try {
-        return { ok: true, value: JSON.parse(text) };
-      } catch (error) {
-        return { ok: false, error: { message: error.message } };
-      }
+    var PRESETS = [
+      { id: ",", labelKey: "txtComma" },
+      { id: "	", labelKey: "txtTab" },
+      { id: "|", labelKey: "txtPipe" },
+      { id: ";", labelKey: "txtSemicolon" },
+      { id: "custom", labelKey: "txtCustom" }
+    ];
+    function delimiterOf(preset, custom) {
+      if (preset !== "custom") return preset;
+      return String(custom || "").slice(0, 3) || ",";
     }
-    function convert(direction, text) {
-      var parsed;
-      if (direction === "yaml2json") {
-        parsed = yaml.parse(text);
-        if (!parsed.ok) return parsed;
-        return { ok: true, value: JSON.stringify(parsed.value, null, 2) };
-      }
-      if (direction === "json2yaml") {
-        parsed = jsonParse(text);
-        if (!parsed.ok) return parsed;
-        return { ok: true, value: yaml.stringify(parsed.value) };
-      }
-      if (direction === "xml2json") {
-        return xml.xmlToJson(text, { indent: 2 });
-      }
-      parsed = jsonParse(text);
-      if (!parsed.ok) return parsed;
-      return xml.jsonToXml(parsed.value, { indent: 2 });
+    function reasonOf(code, T) {
+      if (code === "need-array" || code === "need-objects") return T.csvNeedObjects;
+      if (code === "empty-array") return T.csvEmpty;
+      if (code === "no-delimiter") return T.csvNoDelimiter;
+      return T.convBad + code;
+    }
+    function errorText(error, T) {
+      if (!error) return "";
+      var known = { "need-array": 1, "need-objects": 1, "empty-array": 1, "no-delimiter": 1 };
+      if (known[error.message]) return reasonOf(error.message, T);
+      var text = T.convBad + error.message;
+      if (error.line) text += "\uFF08" + T.errAt.replace("%s", error.line).replace("%s", error.column || 1) + "\uFF09";
+      return text;
     }
     module2.exports = function ConvertUnit(props) {
       var h = props.h || React2.createElement;
       var lang = props.lang === "en" ? "en" : "zh";
       var T = i18n.pick(lang);
       var Icon2 = ui2.Icon;
-      var [direction, setDirection] = React2.useState("yaml2json");
+      var [source, setSource] = React2.useState("json");
+      var [target, setTarget] = React2.useState("yaml");
       var [text, setText] = React2.useState("");
+      var [deferred, setDeferred] = React2.useState("");
+      var [header, setHeader] = React2.useState(true);
+      var [preset, setPreset] = React2.useState(",");
+      var [custom, setCustom] = React2.useState("");
       var [copied, setCopied] = React2.useState("");
-      var labels = {
-        yaml2json: "YAML \u2192 JSON",
-        json2yaml: "JSON \u2192 YAML",
-        xml2json: "XML \u2192 JSON",
-        json2xml: "JSON \u2192 XML"
-      };
-      var placeholder = {
-        yaml2json: T.convYamlPlaceholder,
-        json2yaml: T.convJsonPlaceholder,
-        xml2json: T.convXmlPlaceholder,
-        json2xml: T.convJsonPlaceholder
-      };
-      var inputLabel = {
-        yaml2json: T.convYamlInput,
-        json2yaml: T.convJsonInput,
-        xml2json: T.convXmlInput,
-        json2xml: T.convJsonInput
-      };
+      React2.useEffect(
+        function() {
+          var timer = setTimeout(function() {
+            setDeferred(text);
+          }, 180);
+          return function() {
+            clearTimeout(timer);
+          };
+        },
+        [text]
+      );
+      var delimiter = delimiterOf(preset, custom);
       var result = React2.useMemo(
         function() {
-          if (!text.trim()) return { ok: true, value: "" };
-          return convert(direction, text);
+          if (!deferred.trim()) return { ok: true, text: "" };
+          return model.convert(source, target, deferred, { delimiter, header });
         },
-        [direction, text]
+        [source, target, deferred, delimiter, header]
       );
-      var output = result.ok ? result.value : "";
+      var sourceFormat = model.byId(source);
+      var targetFormat = model.byId(target);
+      var output = result.ok ? result.text : "";
+      var needsTable = sourceFormat.kind === "table" || targetFormat.kind === "table";
+      var needsDelimiter = source === "txt" || target === "txt";
+      var errorTextValue = result.ok ? "" : errorText(result.error, T);
+      function changeSource(next) {
+        setSource(next);
+        if (next === target) {
+          var first = model.targetsOf(next)[0];
+          if (first) setTarget(first.id);
+        }
+      }
+      function copyResult() {
+        if (!output) return;
+        copyText(output).then(function(ok) {
+          setCopied(ok ? T.copied : T.copyFail);
+          setTimeout(function() {
+            setCopied("");
+          }, 1600);
+        });
+      }
+      return h(
+        "div",
+        { className: "wbdt-conv" },
+        h(
+          "div",
+          { className: "wbdt-toolbar" },
+          h(
+            "label",
+            { className: "wbdt-inline-field" },
+            T.convSource,
+            h(
+              "select",
+              {
+                className: "wbdt-select",
+                value: source,
+                "aria-label": T.convSource,
+                onChange: function(event) {
+                  changeSource(event.target.value);
+                }
+              },
+              model.FORMATS.map(function(format) {
+                return h("option", { key: format.id, value: format.id }, format.label);
+              })
+            )
+          ),
+          needsDelimiter ? h(
+            "label",
+            { className: "wbdt-inline-field" },
+            T.txtDelimiter,
+            h(
+              "select",
+              {
+                className: "wbdt-select",
+                value: preset,
+                onChange: function(event) {
+                  setPreset(event.target.value);
+                }
+              },
+              PRESETS.map(function(item) {
+                return h("option", { key: item.id, value: item.id }, T[item.labelKey]);
+              })
+            )
+          ) : null,
+          needsDelimiter && preset === "custom" ? h("input", {
+            className: "wbdt-delim-input",
+            type: "text",
+            value: custom,
+            maxLength: 3,
+            placeholder: T.txtCustomPlaceholder,
+            "aria-label": T.txtCustom,
+            onChange: function(event) {
+              setCustom(event.target.value);
+            }
+          }) : null,
+          needsTable ? h(C.Switch, {
+            h,
+            checked: header,
+            label: T.csvHeader,
+            onChange: function(next) {
+              setHeader(next);
+            }
+          }) : null,
+          h("div", { className: "wbdt-toolbar-grow" }),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !output,
+              title: T.convSwap,
+              onClick: function() {
+                setText(output);
+                setSource(target);
+                setTarget(source);
+              }
+            },
+            h(Icon2, { name: "arrow-right-left", size: 13 }),
+            T.convSwap
+          ),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              disabled: !text,
+              title: T.clear,
+              onClick: function() {
+                setText("");
+              }
+            },
+            h(Icon2, { name: "eraser", size: 13 }),
+            T.clear
+          ),
+          copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
+        ),
+        errorTextValue ? h(C.Notice, { h, kind: "error", text: errorTextValue }) : null,
+        h(
+          "div",
+          { className: "wbdt-enc-grid" },
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h("header", { className: "wbdt-enc-head" }, h("span", null, T.convSourceText + " \xB7 " + sourceFormat.label)),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: text,
+              placeholder: placeholderOf(source, T),
+              spellCheck: false,
+              "aria-label": T.convSourceText,
+              onChange: function(event) {
+                setText(event.target.value);
+              }
+            })
+          ),
+          h(
+            "section",
+            { className: "wbdt-enc-panel" },
+            h(
+              "header",
+              { className: "wbdt-enc-head" },
+              h("span", null, T.convTargets + " \xB7 " + targetFormat.label),
+              h(
+                C.Btn,
+                { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
+                h(Icon2, { name: "copy", size: 13 }),
+                T.copy
+              )
+            ),
+            h(
+              "div",
+              { className: "wbdt-targets", role: "group", "aria-label": T.convTargets },
+              model.targetsOf(source).map(function(format) {
+                var active = format.id === target;
+                return h(
+                  "button",
+                  {
+                    key: format.id,
+                    type: "button",
+                    className: "wbdt-target" + (active ? " is-on" : ""),
+                    "aria-pressed": active,
+                    onClick: function() {
+                      setTarget(format.id);
+                    }
+                  },
+                  format.label
+                );
+              })
+            ),
+            h("textarea", {
+              className: "wbdt-textarea",
+              value: output,
+              readOnly: true,
+              placeholder: T.convEmpty,
+              spellCheck: false,
+              "aria-label": T.convOutput
+            })
+          )
+        ),
+        h("div", { className: "wbdt-hash-note" }, T.convNote)
+      );
+    };
+    function placeholderOf(formatId, T) {
+      if (formatId === "yaml") return T.convYamlPlaceholder;
+      if (formatId === "xml") return T.convXmlPlaceholder;
+      if (formatId === "csv") return "name,age\ndemo,18";
+      if (formatId === "tsv") return "name	age\ndemo	18";
+      if (formatId === "txt") return "demo,18\nother,20";
+      return T.convJsonPlaceholder;
+    }
+  }
+});
+
+// packages/addons/devtools/client/units/xml/index.cjs
+var require_xml2 = __commonJS({
+  "packages/addons/devtools/client/units/xml/index.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var xml = require_xml();
+    var C = require_common();
+    var i18n = require_i18n();
+    var ui2 = require_icons2();
+    var copyText = require_clipboard().copyText;
+    var INDENTS = ["2", "4", "tab"];
+    module2.exports = function XmlUnit(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var T = i18n.pick(lang);
+      var Icon2 = ui2.Icon;
+      var [text, setText] = React2.useState("");
+      var [mode, setMode] = React2.useState("format");
+      var [indent, setIndent] = React2.useState("2");
+      var [copied, setCopied] = React2.useState("");
+      var result = React2.useMemo(
+        function() {
+          if (!text.trim()) return { ok: true, text: "" };
+          return xml.format(text, {
+            indent: indent === "tab" ? "	" : Number(indent),
+            minify: mode === "minify"
+          });
+        },
+        [text, mode, indent]
+      );
+      var output = result.ok ? result.text : "";
       var errorText = result.ok ? "" : result.error.message + (result.error.line ? "\uFF08" + T.errAt.replace("%s", result.error.line).replace("%s", result.error.column) + "\uFF09" : "");
       function copyResult() {
         if (!output) return;
@@ -5801,43 +5312,58 @@ var require_convert = __commonJS({
           }, 1600);
         });
       }
-      function swapResult() {
-        if (!output) return;
-        setText(output);
-        setDirection(INVERSE[direction]);
-      }
       return h(
         "div",
-        { className: "wbdt-conv" },
+        { className: "wbdt-xml" },
         h(
           "div",
           { className: "wbdt-toolbar" },
           h(
             "div",
-            { className: "wbdt-seg-group", role: "group", "aria-label": T.unitConvert },
-            DIRECTIONS.map(function(id) {
+            { className: "wbdt-seg-group", role: "group", "aria-label": T.xmlMode },
+            [
+              { id: "format", label: T.xmlFormat },
+              { id: "minify", label: T.xmlMinify }
+            ].map(function(item) {
               return h(
                 "button",
                 {
-                  key: id,
+                  key: item.id,
                   type: "button",
-                  className: "wbdt-seg" + (direction === id ? " is-on" : ""),
-                  "aria-pressed": direction === id,
+                  className: "wbdt-seg" + (mode === item.id ? " is-on" : ""),
+                  "aria-pressed": mode === item.id,
                   onClick: function() {
-                    setDirection(id);
+                    setMode(item.id);
                   }
                 },
-                labels[id]
+                item.label
               );
             })
           ),
-          h("div", { className: "wbdt-toolbar-grow" }),
           h(
-            C.Btn,
-            { h, kind: "ghost", onClick: swapResult, disabled: !output, title: T.convSwap },
-            h(Icon2, { name: "arrow-right-left", size: 13 }),
-            T.convSwap
+            "label",
+            { className: "wbdt-inline-field", title: T.indent },
+            h("span", null, T.indent),
+            h(
+              "select",
+              {
+                className: "wbdt-select",
+                value: indent,
+                "aria-label": T.indent,
+                onChange: function(event) {
+                  setIndent(event.target.value);
+                }
+              },
+              INDENTS.map(function(value) {
+                return h(
+                  "option",
+                  { key: value, value },
+                  value === "tab" ? T.indentTab : value + T.indentSpaces
+                );
+              })
+            )
           ),
+          h("div", { className: "wbdt-toolbar-grow" }),
           h(
             C.Btn,
             {
@@ -5854,20 +5380,20 @@ var require_convert = __commonJS({
           ),
           copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
         ),
-        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.convBad + errorText }),
+        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.xmlBad + errorText }),
         h(
           "div",
           { className: "wbdt-enc-grid" },
           h(
             "section",
             { className: "wbdt-enc-panel" },
-            h("header", { className: "wbdt-enc-head" }, h("span", null, inputLabel[direction])),
+            h("header", { className: "wbdt-enc-head" }, h("span", null, T.xmlInput)),
             h("textarea", {
               className: "wbdt-textarea",
               value: text,
-              placeholder: placeholder[direction],
+              placeholder: T.xmlPlaceholder,
               spellCheck: false,
-              "aria-label": inputLabel[direction],
+              "aria-label": T.xmlInput,
               onChange: function(event) {
                 setText(event.target.value);
               }
@@ -5879,7 +5405,7 @@ var require_convert = __commonJS({
             h(
               "header",
               { className: "wbdt-enc-head" },
-              h("span", null, T.convOutput),
+              h("span", null, T.xmlOutput),
               h(
                 C.Btn,
                 { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
@@ -5891,9 +5417,9 @@ var require_convert = __commonJS({
               className: "wbdt-textarea",
               value: output,
               readOnly: true,
-              placeholder: T.convEmpty,
+              placeholder: T.xmlEmpty,
               spellCheck: false,
-              "aria-label": T.convOutput
+              "aria-label": T.xmlOutput
             })
           )
         )
@@ -11456,28 +10982,12 @@ var require_registry = __commonJS({
         component: require_json()
       },
       {
-        id: "csv",
+        id: "convert",
         group: "json",
-        titleKey: "unitCsv",
-        descKey: "unitCsvDesc",
-        icon: "table",
-        component: require_csv()
-      },
-      {
-        id: "tsv",
-        group: "json",
-        titleKey: "unitTsv",
-        descKey: "unitTsvDesc",
-        icon: "table-2",
-        component: require_tsv()
-      },
-      {
-        id: "txt",
-        group: "json",
-        titleKey: "unitTxt",
-        descKey: "unitTxtDesc",
-        icon: "file-text",
-        component: require_txt()
+        titleKey: "unitConvert",
+        descKey: "unitConvertDesc",
+        icon: "arrow-right-left",
+        component: require_convert()
       },
       {
         id: "xml",
@@ -11486,14 +10996,6 @@ var require_registry = __commonJS({
         descKey: "unitXmlDesc",
         icon: "code",
         component: require_xml2()
-      },
-      {
-        id: "convert",
-        group: "json",
-        titleKey: "unitConvert",
-        descKey: "unitConvertDesc",
-        icon: "arrow-right-left",
-        component: require_convert()
       },
       {
         id: "encoding",
@@ -11728,7 +11230,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.3.0",
+    version: "0.4.0",
     icon: ui.ICONS["braces"],
     views: [
       {

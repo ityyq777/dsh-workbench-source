@@ -1,50 +1,43 @@
 "use strict";
 /**
- * 格式互转单元：YAML ⇄ JSON 与 XML ⇄ JSON。
- * 四个方向共用一套「左源右果」布局；「换回」会把结果填进左侧并翻转方向，方便来回核对。
+ * 格式互转单元：左侧选源格式、右侧列出所有可转换到的格式，点选即出结果。
+ * 六种格式共用一套模型层（见 model.cjs），不再为每对格式单独做菜单。
  */
 var React = require("react");
-var yaml = require("./yaml.cjs");
-var xml = require("../xml/xml.cjs");
+var model = require("./model.cjs");
 var C = require("../../ui/common.cjs");
 var i18n = require("../../ui/i18n.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
 
-var DIRECTIONS = ["yaml2json", "json2yaml", "xml2json", "json2xml"];
-var INVERSE = {
-  yaml2json: "json2yaml",
-  json2yaml: "yaml2json",
-  xml2json: "json2xml",
-  json2xml: "xml2json",
-};
+var PRESETS = [
+  { id: ",", labelKey: "txtComma" },
+  { id: "\t", labelKey: "txtTab" },
+  { id: "|", labelKey: "txtPipe" },
+  { id: ";", labelKey: "txtSemicolon" },
+  { id: "custom", labelKey: "txtCustom" },
+];
 
-function jsonParse(text) {
-  try {
-    return { ok: true, value: JSON.parse(text) };
-  } catch (error) {
-    return { ok: false, error: { message: error.message } };
-  }
+/** 预设直接返回分隔符，自定义取输入框（最多 3 个字符，空则回退逗号）。 */
+function delimiterOf(preset, custom) {
+  if (preset !== "custom") return preset;
+  return String(custom || "").slice(0, 3) || ",";
 }
 
-function convert(direction, text) {
-  var parsed;
-  if (direction === "yaml2json") {
-    parsed = yaml.parse(text);
-    if (!parsed.ok) return parsed;
-    return { ok: true, value: JSON.stringify(parsed.value, null, 2) };
-  }
-  if (direction === "json2yaml") {
-    parsed = jsonParse(text);
-    if (!parsed.ok) return parsed;
-    return { ok: true, value: yaml.stringify(parsed.value) };
-  }
-  if (direction === "xml2json") {
-    return xml.xmlToJson(text, { indent: 2 });
-  }
-  parsed = jsonParse(text);
-  if (!parsed.ok) return parsed;
-  return xml.jsonToXml(parsed.value, { indent: 2 });
+function reasonOf(code, T) {
+  if (code === "need-array" || code === "need-objects") return T.csvNeedObjects;
+  if (code === "empty-array") return T.csvEmpty;
+  if (code === "no-delimiter") return T.csvNoDelimiter;
+  return T.convBad + code;
+}
+
+function errorText(error, T) {
+  if (!error) return "";
+  var known = { "need-array": 1, "need-objects": 1, "empty-array": 1, "no-delimiter": 1 };
+  if (known[error.message]) return reasonOf(error.message, T);
+  var text = T.convBad + error.message;
+  if (error.line) text += "（" + T.errAt.replace("%s", error.line).replace("%s", error.column || 1) + "）";
+  return text;
 }
 
 module.exports = function ConvertUnit(props) {
@@ -53,46 +46,50 @@ module.exports = function ConvertUnit(props) {
   var T = i18n.pick(lang);
   var Icon = ui.Icon;
 
-  var [direction, setDirection] = React.useState("yaml2json");
+  var [source, setSource] = React.useState("json");
+  var [target, setTarget] = React.useState("yaml");
   var [text, setText] = React.useState("");
+  var [deferred, setDeferred] = React.useState("");
+  var [header, setHeader] = React.useState(true);
+  var [preset, setPreset] = React.useState(",");
+  var [custom, setCustom] = React.useState("");
   var [copied, setCopied] = React.useState("");
 
-  var labels = {
-    yaml2json: "YAML → JSON",
-    json2yaml: "JSON → YAML",
-    xml2json: "XML → JSON",
-    json2xml: "JSON → XML",
-  };
-
-  var placeholder = {
-    yaml2json: T.convYamlPlaceholder,
-    json2yaml: T.convJsonPlaceholder,
-    xml2json: T.convXmlPlaceholder,
-    json2xml: T.convJsonPlaceholder,
-  };
-
-  var inputLabel = {
-    yaml2json: T.convYamlInput,
-    json2yaml: T.convJsonInput,
-    xml2json: T.convXmlInput,
-    json2xml: T.convJsonInput,
-  };
-
-  var result = React.useMemo(
+  React.useEffect(
     function () {
-      if (!text.trim()) return { ok: true, value: "" };
-      return convert(direction, text);
+      var timer = setTimeout(function () {
+        setDeferred(text);
+      }, 180);
+      return function () {
+        clearTimeout(timer);
+      };
     },
-    [direction, text],
+    [text],
   );
 
-  var output = result.ok ? result.value : "";
-  var errorText = result.ok
-    ? ""
-    : result.error.message +
-      (result.error.line
-        ? "（" + T.errAt.replace("%s", result.error.line).replace("%s", result.error.column) + "）"
-        : "");
+  var delimiter = delimiterOf(preset, custom);
+  var result = React.useMemo(
+    function () {
+      if (!deferred.trim()) return { ok: true, text: "" };
+      return model.convert(source, target, deferred, { delimiter: delimiter, header: header });
+    },
+    [source, target, deferred, delimiter, header],
+  );
+
+  var sourceFormat = model.byId(source);
+  var targetFormat = model.byId(target);
+  var output = result.ok ? result.text : "";
+  var needsTable = sourceFormat.kind === "table" || targetFormat.kind === "table";
+  var needsDelimiter = source === "txt" || target === "txt";
+  var errorTextValue = result.ok ? "" : errorText(result.error, T);
+
+  function changeSource(next) {
+    setSource(next);
+    if (next === target) {
+      var first = model.targetsOf(next)[0];
+      if (first) setTarget(first.id);
+    }
+  }
 
   function copyResult() {
     if (!output) return;
@@ -104,12 +101,6 @@ module.exports = function ConvertUnit(props) {
     });
   }
 
-  function swapResult() {
-    if (!output) return;
-    setText(output);
-    setDirection(INVERSE[direction]);
-  }
-
   return h(
     "div",
     { className: "wbdt-conv" },
@@ -117,28 +108,81 @@ module.exports = function ConvertUnit(props) {
       "div",
       { className: "wbdt-toolbar" },
       h(
-        "div",
-        { className: "wbdt-seg-group", role: "group", "aria-label": T.unitConvert },
-        DIRECTIONS.map(function (id) {
-          return h(
-            "button",
-            {
-              key: id,
-              type: "button",
-              className: "wbdt-seg" + (direction === id ? " is-on" : ""),
-              "aria-pressed": direction === id,
-              onClick: function () {
-                setDirection(id);
-              },
+        "label",
+        { className: "wbdt-inline-field" },
+        T.convSource,
+        h(
+          "select",
+          {
+            className: "wbdt-select",
+            value: source,
+            "aria-label": T.convSource,
+            onChange: function (event) {
+              changeSource(event.target.value);
             },
-            labels[id],
-          );
-        }),
+          },
+          model.FORMATS.map(function (format) {
+            return h("option", { key: format.id, value: format.id }, format.label);
+          }),
+        ),
       ),
+      needsDelimiter
+        ? h(
+            "label",
+            { className: "wbdt-inline-field" },
+            T.txtDelimiter,
+            h(
+              "select",
+              {
+                className: "wbdt-select",
+                value: preset,
+                onChange: function (event) {
+                  setPreset(event.target.value);
+                },
+              },
+              PRESETS.map(function (item) {
+                return h("option", { key: item.id, value: item.id }, T[item.labelKey]);
+              }),
+            ),
+          )
+        : null,
+      needsDelimiter && preset === "custom"
+        ? h("input", {
+            className: "wbdt-delim-input",
+            type: "text",
+            value: custom,
+            maxLength: 3,
+            placeholder: T.txtCustomPlaceholder,
+            "aria-label": T.txtCustom,
+            onChange: function (event) {
+              setCustom(event.target.value);
+            },
+          })
+        : null,
+      needsTable
+        ? h(C.Switch, {
+            h: h,
+            checked: header,
+            label: T.csvHeader,
+            onChange: function (next) {
+              setHeader(next);
+            },
+          })
+        : null,
       h("div", { className: "wbdt-toolbar-grow" }),
       h(
         C.Btn,
-        { h: h, kind: "ghost", onClick: swapResult, disabled: !output, title: T.convSwap },
+        {
+          h: h,
+          kind: "ghost",
+          disabled: !output,
+          title: T.convSwap,
+          onClick: function () {
+            setText(output);
+            setSource(target);
+            setTarget(source);
+          },
+        },
         h(Icon, { name: "arrow-right-left", size: 13 }),
         T.convSwap,
       ),
@@ -147,31 +191,31 @@ module.exports = function ConvertUnit(props) {
         {
           h: h,
           kind: "ghost",
+          disabled: !text,
+          title: T.clear,
           onClick: function () {
             setText("");
           },
-          disabled: !text,
-          title: T.clear,
         },
         h(Icon, { name: "eraser", size: 13 }),
         T.clear,
       ),
       copied ? h("span", { className: "wbdt-status-copied" }, copied) : null,
     ),
-    result.ok ? null : h(C.Notice, { h: h, kind: "error", text: T.convBad + errorText }),
+    errorTextValue ? h(C.Notice, { h: h, kind: "error", text: errorTextValue }) : null,
     h(
       "div",
       { className: "wbdt-enc-grid" },
       h(
         "section",
         { className: "wbdt-enc-panel" },
-        h("header", { className: "wbdt-enc-head" }, h("span", null, inputLabel[direction])),
+        h("header", { className: "wbdt-enc-head" }, h("span", null, T.convSourceText + " · " + sourceFormat.label)),
         h("textarea", {
           className: "wbdt-textarea",
           value: text,
-          placeholder: placeholder[direction],
+          placeholder: placeholderOf(source, T),
           spellCheck: false,
-          "aria-label": inputLabel[direction],
+          "aria-label": T.convSourceText,
           onChange: function (event) {
             setText(event.target.value);
           },
@@ -183,13 +227,33 @@ module.exports = function ConvertUnit(props) {
         h(
           "header",
           { className: "wbdt-enc-head" },
-          h("span", null, T.convOutput),
+          h("span", null, T.convTargets + " · " + targetFormat.label),
           h(
             C.Btn,
             { h: h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
             h(Icon, { name: "copy", size: 13 }),
             T.copy,
           ),
+        ),
+        h(
+          "div",
+          { className: "wbdt-targets", role: "group", "aria-label": T.convTargets },
+          model.targetsOf(source).map(function (format) {
+            var active = format.id === target;
+            return h(
+              "button",
+              {
+                key: format.id,
+                type: "button",
+                className: "wbdt-target" + (active ? " is-on" : ""),
+                "aria-pressed": active,
+                onClick: function () {
+                  setTarget(format.id);
+                },
+              },
+              format.label,
+            );
+          }),
         ),
         h("textarea", {
           className: "wbdt-textarea",
@@ -201,5 +265,16 @@ module.exports = function ConvertUnit(props) {
         }),
       ),
     ),
+    h("div", { className: "wbdt-hash-note" }, T.convNote),
   );
 };
+
+/** 各源格式的输入占位提示。 */
+function placeholderOf(formatId, T) {
+  if (formatId === "yaml") return T.convYamlPlaceholder;
+  if (formatId === "xml") return T.convXmlPlaceholder;
+  if (formatId === "csv") return "name,age\ndemo,18";
+  if (formatId === "tsv") return "name\tage\ndemo\t18";
+  if (formatId === "txt") return "demo,18\nother,20";
+  return T.convJsonPlaceholder;
+}

@@ -422,8 +422,8 @@
         "units/aes/openssl.cjs": "units/aes/openssl.cjs",
         "units/bcrypt/index.cjs": "units/bcrypt/index.cjs",
         "units/convert/index.cjs": "units/convert/index.cjs",
+        "units/convert/model.cjs": "units/convert/model.cjs",
         "units/convert/yaml.cjs": "units/convert/yaml.cjs",
-        "units/csv/index.cjs": "units/csv/index.cjs",
         "units/encoding/codec.cjs": "units/encoding/codec.cjs",
         "units/encoding/index.cjs": "units/encoding/index.cjs",
         "units/hash/digests.cjs": "units/hash/digests.cjs",
@@ -450,8 +450,6 @@
         "units/shared/table.cjs": "units/shared/table.cjs",
         "units/timestamp/index.cjs": "units/timestamp/index.cjs",
         "units/timestamp/ts.cjs": "units/timestamp/ts.cjs",
-        "units/tsv/index.cjs": "units/tsv/index.cjs",
-        "units/txt/index.cjs": "units/txt/index.cjs",
         "units/xml/index.cjs": "units/xml/index.cjs",
         "units/xml/xml.cjs": "units/xml/xml.cjs",
         "views/tools.cjs": "views/tools.cjs"

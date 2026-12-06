@@ -1,7 +1,14 @@
 # 开发者工具插件 CHANGELOG
 
-> 包名：`dsh-workbench-devtools`；当前版本：0.3.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-devtools`；当前版本：0.4.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.0 — 2026-12-06
+- 把 CSV、TSV、TXT 三个独立单元与「格式互转」合并成一个「格式互转」单元：左侧选源格式，右侧列出全部可转换目标，点选即出结果。
+- 新增 `units/convert/model.cjs` 统一模型层（value / table 两种模型），六种格式两两可达；TXT 分隔符、首行表头等选项在合并后仍然保留。
+- 删除 `units/csv`、`units/tsv`、`units/txt` 三个菜单，侧栏顺序调整为 JSON、格式互转、XML 格式化、编码转换、加密工具、时间戳。
+- JSON → XML 在顶层不是单键对象时自动套 `<root>` 元素，避免常见对象无法转换。
+- 新增 `test/convert.test.mjs` 8 个用例，覆盖六格式两两、往返、自动套根、表格选项与错误分支。
 
 ## 0.3.0 — 2026-12-06
 - 新增 CSV ↔ JSON、TSV ↔ JSON / CSV、TXT ↔ JSON 三个表格互转单元，共用 `units/shared/table.cjs` 内核。
