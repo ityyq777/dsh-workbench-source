@@ -213,7 +213,7 @@ test("凭据集组页：详情只读预览凭据集，改挂载走「编辑」�
   // 右栏不再直写库：checkbox 与 toggleSet 整段删掉，挂载凭据集按名称排序只读渲染
   assert.doesNotMatch(src, /toggleSet/, "详情里不再有直写库的勾选");
   assert.doesNotMatch(src, /type: "checkbox"[\s\S]{0,200}vault\.groupAttachSet/);
-  assert.match(src, /未挂载凭据集/);
+  assert.match(src, /还没挂凭据集/, "空组要提示去「编辑」里挂凭据集");
   assert.match(src, /String\(a\.name\)\.localeCompare\(String\(b\.name\), "zh-Hans-CN"\)/);
   // 卡片头「编辑」在「关联对象」之前，回填名称/描述/已挂凭据集
   const editIdx = src.indexOf('key: "edit", onClick: function () { openEdit(active); }');
@@ -834,11 +834,18 @@ test("凭据集组页：左右分栏，明文件走操作列小眼睛弹层，�
   const closes = (src.match(/reveal\.close\(\);/g) || []).length;
   assert.ok(closes >= 4, "切组、刷新、锁定、删组都要关闭明文弹层，当前只有 " + closes + " 处");
 
-  // 左栏分页：与凭据集页共用 list-pager，每页 10 个凭据集组。
+  // 左栏分页：与凭据集页共用 list-pager，每页 20 个凭据集组，且分页条对过滤结果收敛。
   assert.match(src, /var ListPager = require\("\.\.\/\.\.\/\.\.\/lib\/list-pager\.cjs"\)/);
-  assert.match(src, /var GROUP_PAGE_SIZE = 10;/);
+  assert.match(src, /var GROUP_PAGE_SIZE = 20;/);
   assert.match(src, /ListPager\.pageSlice\(rows, groupPage, GROUP_PAGE_SIZE\)/);
-  assert.match(src, /ListPager\.pageCount\(rows\.length, GROUP_PAGE_SIZE\) > 1/);
+  assert.match(src, /var groupPages = ListPager\.pageCount\(rows\.length, GROUP_PAGE_SIZE\)/);
+  assert.match(src, /groupPages > 1/, "只有多页才出分页条");
+
+  // 左栏：顶部按组名过滤 + 列表体独立滚动 + 分页条固定在外层底部（分页不随列表滚走）。
+  assert.match(src, /"aria-label": "按名称过滤凭据集组"/, "左栏要能按组名过滤");
+  assert.match(src, /className: "wbv-list-body"/, "列表体单独滚动，左栏下方不会留白");
+  assert.doesNotMatch(src, /wbv-chips/, "挂载凭据集胶囊与下方明细表重复，整块删除");
+  assert.match(src, /filterGroups\(allRows, keyword\)/, "过滤走纯函数，便于单测");
   // 组件靠 props.h 渲染：漏了它会直接白屏（0.7.37 的真实事故），这里锁死。
   assert.match(src, /h\(ListPager, \{\s*h: h,/, "渲染 ListPager 必须把 h 传进去");
 
@@ -937,7 +944,7 @@ test("页头不重复标签页名：只留计数/状态/操作", () => {
   // 三张列表页把条数挪进页头，工具条尾部不再重复。
   assert.match(fs.readFileSync(new URL("secrets.cjs", dir), "utf8"), /count: listS\[0\]\.loading \? "" : visibleRows\.length \+ " 条凭据"/);
   assert.match(fs.readFileSync(new URL("sets.cjs", dir), "utf8"), /count: listS\[0\]\.loading \? "" : items\.length \+ " 个凭据集"/);
-  assert.match(fs.readFileSync(new URL("groups.cjs", dir), "utf8"), /count: listS\[0\]\.loading \? "" : rows\.length \+ " 个凭据集组"/);
+  assert.match(fs.readFileSync(new URL("groups.cjs", dir), "utf8"), /keyword\s*\? rows\.length \+ " \/ " \+ allRows\.length \+ " 个凭据集组"/, "过滤时计数写成 匹配 \/ 总数，避免被误读成只剩这么多");
 });
 
 test("提示条四态带语义图标，样式复用主题 token", () => {

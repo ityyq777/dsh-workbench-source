@@ -1,6 +1,7 @@
 "use strict";
 /**
- * 凭据集组：左侧凭据集组（分页）、右侧看组内凭据集与凭据；明文只在操作列的小眼睛里出现。
+ * 凭据集组：左侧凭据集组（按名称过滤 + 分页，列表体独立滚动）、右侧看组内凭据集与凭据；
+ * 明文只在操作列的小眼睛里出现。右栏不再重复罗列「挂载凭据集」胶囊，分段明细本身就是那份清单。
  *
  * 明文交给共享 Reveal 弹层：与凭据页、凭据集页同一份逻辑，切换凭据集组、刷新、锁定即关闭。
  */
@@ -22,10 +23,20 @@ var Plus = GLYPHS["plus"];
 var Refresh = GLYPHS["refresh-cw"];
 var Eye = GLYPHS["eye"];
 var Folder = GLYPHS["folder"];
-var LinkIcon = GLYPHS["link-2"];
-var Trash = GLYPHS["trash-2"];
-var Pencil = GLYPHS["pencil"];
-var GROUP_PAGE_SIZE = 10;
+var GROUP_PAGE_SIZE = 20;
+
+/**
+ * 左栏按名称过滤：只匹配凭据集组名称，忽略大小写与首尾空格；空关键词原样返回。
+ * 纯函数，视图与测试共用同一份口径，避免测试里再抄一遍 includes 判断。
+ */
+function filterGroups(rows, keyword) {
+  var q = String(keyword || "").trim().toLowerCase();
+  var list = rows || [];
+  if (!q) return list;
+  return list.filter(function (row) {
+    return String(row.name || "").toLowerCase().indexOf(q) >= 0;
+  });
+}
 
 module.exports = function GroupsView(props) {
   var h = props.h;
@@ -43,6 +54,7 @@ module.exports = function GroupsView(props) {
   var activeS = React.useState(null);
   var detailS = React.useState({ id: null, rows: [], loading: false, error: "" });
   var groupPageS = React.useState(1);
+  var qS = React.useState(""); // 左栏按名称过滤，纯客户端，不落库
   // 明文只在共享弹层里出现：与凭据页、凭据集页同一份 Reveal 逻辑。
   var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
   var subjectsS = React.useState(null); // 模块关联对象的只读弹层
@@ -252,7 +264,10 @@ module.exports = function GroupsView(props) {
 
   // 右侧详情：选中凭据集组后按组内凭据集逐个取凭据（setGet 已带类型与关联备注）。
   var active = activeS[0];
-  var activeSets = active ? setsOfGroup(active) : [];
+  // 按名称排序：删掉胶囊行之后，排序职责从胶囊挪到分段明细本身。
+  var activeSets = active
+    ? setsOfGroup(active).slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "zh-Hans-CN"); })
+    : [];
   var activeSetKey = activeSets.map(function (set) { return set.id; }).join(",");
   var activeId = active ? active.id : "";
   React.useEffect(function () {
@@ -341,9 +356,18 @@ module.exports = function GroupsView(props) {
     }));
   }
 
-  var rows = listS[0].rows;
+  var allRows = listS[0].rows;
+  var keyword = qS[0].trim();
+  var rows = filterGroups(allRows, keyword);
   var groupPage = ListPager.clampPage(groupPageS[0], rows.length, GROUP_PAGE_SIZE);
   var pagedGroups = ListPager.pageSlice(rows, groupPage, GROUP_PAGE_SIZE);
+  var groupPages = ListPager.pageCount(rows.length, GROUP_PAGE_SIZE);
+
+  // 过滤条件一变就回到第 1 页：否则停在第 3 页又只剩 2 条，页码会被 clampPage 悄悄收敛。
+  function setKeyword(v) {
+    qS[1](v);
+    groupPageS[1](1);
+  }
 
   function renderItem(row) {
     var on = active && active.id === row.id;
@@ -370,7 +394,11 @@ module.exports = function GroupsView(props) {
   return h("div", { className: "wbv" },
     h(P.PageHead, {
       h: h,
-      count: listS[0].loading ? "" : rows.length + " 个凭据集组",
+      count: listS[0].loading
+        ? ""
+        : keyword
+          ? rows.length + " / " + allRows.length + " 个凭据集组"
+          : rows.length + " 个凭据集组",
       actions: [
         h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新", { short: true })),
         h(C.Btn, { h: h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus, "新建凭据集组", { short: true })),
@@ -380,28 +408,45 @@ module.exports = function GroupsView(props) {
 
     h("div", { className: "wbv-split" },
       h("div", { className: "wbv-list" },
-        listS[0].loading
-          ? h(C.Empty, { h: h, text: "读取凭据集组…" })
-          : rows.length === 0
-            ? h(P.EmptyState, {
-                h: h,
-                icon: Folder,
-                title: "还没有凭据集组",
-                hint: "建一个组，把凭据集挂进来，再把模块对象关联到组。",
-              }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate },
-                h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集组"))
-            : pagedGroups.map(renderItem).concat(
-                ListPager.pageCount(rows.length, GROUP_PAGE_SIZE) > 1
-                  ? [h(ListPager, {
-                      h: h,
-                      page: groupPage,
-                      pageSize: GROUP_PAGE_SIZE,
-                      total: rows.length,
-                      label: "凭据集组",
-                      key: "group-pager",
-                      onChange: function (next) { groupPageS[1](next); },
-                    })]
-                  : [])),
+        // 左栏自成一区：搜索框固定顶部、列表内部滚动、分页条固定底部，不再让页面底部空一片。
+        h(P.Input, {
+          h: h,
+          className: "wbv-search",
+          placeholder: "按名称过滤凭据集组",
+          "aria-label": "按名称过滤凭据集组",
+          value: qS[0],
+          onChange: function (e) { setKeyword(e.target.value); },
+        }),
+        h("div", { className: "wbv-list-body" },
+          listS[0].loading
+            ? h(C.Empty, { h: h, text: "读取凭据集组…" })
+            : allRows.length === 0
+              ? h(P.EmptyState, {
+                  h: h,
+                  icon: Folder,
+                  title: "还没有凭据集组",
+                  hint: "建一个组，把凭据集挂进来，再把模块对象关联到组。",
+                }, h(C.Btn, { h: h, kind: "primary", onClick: openCreate },
+                  h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集组"))
+              : rows.length === 0
+                ? h(P.EmptyState, {
+                    h: h,
+                    icon: GLYPHS["search"],
+                    title: "没有匹配的凭据集组",
+                    hint: "换个关键词试试。",
+                  }, h(C.Btn, { h: h, onClick: function () { setKeyword(""); } }, "清空过滤"))
+                : pagedGroups.map(renderItem)),
+        groupPages > 1
+          ? h(ListPager, {
+              h: h,
+              page: groupPage,
+              pageSize: GROUP_PAGE_SIZE,
+              total: rows.length,
+              label: "凭据集组",
+              key: "group-pager",
+              onChange: function (next) { groupPageS[1](next); },
+            })
+          : null),
       h(P.Card, {
         h: h,
         title: active ? active.name : null,
@@ -423,20 +468,8 @@ module.exports = function GroupsView(props) {
               h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "未填写描述"),
 
-              h("div", { className: "wbv-section-title" },
-                h(Icon, { name: "layers", size: "section", "aria-hidden": true }), "挂载凭据集"),
-              // 只读预览：改挂载统一走「编辑」，避免在详情里误点一下就改库。
-              activeSets.length === 0
-                ? h("div", { className: "wbv-muted" }, "未挂载凭据集")
-                : h("div", { className: "wbv-chips" }, activeSets
-                    .slice()
-                    .sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "zh-Hans-CN"); })
-                    .map(function (set) {
-                      return h("span", { key: set.id, className: "wbv-chip" },
-                        h("span", null, set.name),
-                        h("span", { className: "wbv-muted" }, " · " + (set.secretCount || 0) + " 条"));
-                    })),
-
+              // 挂载凭据集不再单独列一排胶囊：下面每段明细表的标题已经写着「集合名 · N 条」，
+              // 同一份信息展示两遍只是噪音。改挂载仍统一走「编辑」。
               renderGroupSets()))),
 
     formS[0] ? h(Dialog, {
@@ -522,7 +555,7 @@ module.exports = function GroupsView(props) {
           onChange: function (e) { delS[1]({ row: delS[0].row, moveTo: e.target.value }); },
         },
           h("option", { value: "" }, "不转移（移出凭据集组）"),
-          rows.filter(function (g) { return g.id !== delS[0].row.id; }).map(function (g) {
+          allRows.filter(function (g) { return g.id !== delS[0].row.id; }).map(function (g) {
             return h("option", { key: g.id, value: g.id }, g.name);
           })))) : null,
 
@@ -555,3 +588,6 @@ module.exports = function GroupsView(props) {
 
     reveal.view);
 };
+
+// 过滤口径单独导出，测试直接调它，不用再抄一份 includes 判断。
+module.exports.filterGroups = filterGroups;

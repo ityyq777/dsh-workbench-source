@@ -163,7 +163,10 @@ module.exports = [
 
   /* ---------- 分栏、列表、标签 ---------- */
   ".wbv-split{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.6fr);gap:12px;align-items:start}",
-  ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0}",
+  ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 190px)}",
+  ".wbv-list>.wbv-search{flex:none;width:100%}",
+  ".wbv-list-body{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto;padding-right:4px;flex:1 1 auto}",
+  ".wbv-list>.wbp-pager{flex:none;margin-top:auto}",
   ".wbv-item{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);cursor:pointer;text-align:left;color:inherit;font:inherit}",
   ".wbv-item:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 5%,var(--wb-card))}",
   ".wbv-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
@@ -207,7 +210,7 @@ module.exports = [
   ".wbv-scroll{max-height:220px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:9px}",
 
   /* ---------- 窄屏 ---------- */
-  "@media (max-width:900px){.wbv-split{grid-template-columns:1fr}.wbv-head{flex-direction:column;align-items:stretch}.wbv-head-actions{justify-content:flex-start}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}}",
+  "@media (max-width:900px){.wbv-split{grid-template-columns:1fr}.wbv-list{position:static;max-height:none}.wbv-list-body{overflow:visible}.wbv-head{flex-direction:column;align-items:stretch}.wbv-head-actions{justify-content:flex-start}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}}",
   /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属凭据集改在操作按钮的弹窗里看。 */
   "@media (max-width:600px){.wbv-c-kind,.wbv-c-used{display:none}"
     + ".wbv-table th,.wbv-table td{padding:8px 9px}"

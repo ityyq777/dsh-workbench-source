@@ -2449,7 +2449,10 @@ var require_styles = __commonJS({
       ".wbv-modal-foot .wbv-grow{flex:1 1 auto}",
       /* ---------- 分栏、列表、标签 ---------- */
       ".wbv-split{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.6fr);gap:12px;align-items:start}",
-      ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 190px)}",
+      ".wbv-list>.wbv-search{flex:none;width:100%}",
+      ".wbv-list-body{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto;padding-right:4px;flex:1 1 auto}",
+      ".wbv-list>.wbp-pager{flex:none;margin-top:auto}",
       ".wbv-item{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);cursor:pointer;text-align:left;color:inherit;font:inherit}",
       ".wbv-item:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 5%,var(--wb-card))}",
       ".wbv-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
@@ -2491,7 +2494,7 @@ var require_styles = __commonJS({
       ".wbv-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;padding:10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);max-height:320px;overflow:auto}",
       ".wbv-scroll{max-height:220px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:9px}",
       /* ---------- 窄屏 ---------- */
-      "@media (max-width:900px){.wbv-split{grid-template-columns:1fr}.wbv-head{flex-direction:column;align-items:stretch}.wbv-head-actions{justify-content:flex-start}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}}",
+      "@media (max-width:900px){.wbv-split{grid-template-columns:1fr}.wbv-list{position:static;max-height:none}.wbv-list-body{overflow:visible}.wbv-head{flex-direction:column;align-items:stretch}.wbv-head-actions{justify-content:flex-start}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}}",
       /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属凭据集改在操作按钮的弹窗里看。 */
       "@media (max-width:600px){.wbv-c-kind,.wbv-c-used{display:none}.wbv-table th,.wbv-table td{padding:8px 9px}.wbv-table td{overflow-wrap:anywhere}.wbv-table .wbv-actions{flex-wrap:nowrap;gap:0}.wbv-table .wbv-actions .wbv-btn{padding-left:6px;padding-right:6px;white-space:nowrap;font-size:12px}/* \u540D\u79F0\u5217\u53EF\u4EE5\u6362\u884C\uFF0C\u4F46\u4E0D\u8981\u56E0\u4E3A\u64CD\u4F5C\u5217\u53D8\u5BBD\u88AB\u6324\u6210\u7AD6\u6392 */.wbv-cell-main{overflow-wrap:anywhere;min-width:88px}.wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}.wbv-form-grid{grid-template-columns:minmax(0,1fr)}.wbv-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}"
     ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label().styles, require_switch().styles);
@@ -6401,10 +6404,15 @@ var require_groups = __commonJS({
     var Refresh = GLYPHS2["refresh-cw"];
     var Eye2 = GLYPHS2["eye"];
     var Folder2 = GLYPHS2["folder"];
-    var LinkIcon = GLYPHS2["link-2"];
-    var Trash2 = GLYPHS2["trash-2"];
-    var Pencil2 = GLYPHS2["pencil"];
-    var GROUP_PAGE_SIZE = 10;
+    var GROUP_PAGE_SIZE = 20;
+    function filterGroups(rows, keyword) {
+      var q = String(keyword || "").trim().toLowerCase();
+      var list = rows || [];
+      if (!q) return list;
+      return list.filter(function(row) {
+        return String(row.name || "").toLowerCase().indexOf(q) >= 0;
+      });
+    }
     module2.exports = function GroupsView(props) {
       var h = props.h;
       var api = props.api;
@@ -6417,6 +6425,7 @@ var require_groups = __commonJS({
       var activeS = React.useState(null);
       var detailS = React.useState({ id: null, rows: [], loading: false, error: "" });
       var groupPageS = React.useState(1);
+      var qS = React.useState("");
       var reveal = Reveal({ api, C, React, h, onError: function(text) {
         msgS[1](text);
       } });
@@ -6660,7 +6669,9 @@ var require_groups = __commonJS({
         });
       }
       var active = activeS[0];
-      var activeSets = active ? setsOfGroup(active) : [];
+      var activeSets = active ? setsOfGroup(active).slice().sort(function(a, b) {
+        return String(a.name).localeCompare(String(b.name), "zh-Hans-CN");
+      }) : [];
       var activeSetKey = activeSets.map(function(set) {
         return set.id;
       }).join(",");
@@ -6767,9 +6778,16 @@ var require_groups = __commonJS({
           );
         }));
       }
-      var rows = listS[0].rows;
+      var allRows = listS[0].rows;
+      var keyword = qS[0].trim();
+      var rows = filterGroups(allRows, keyword);
       var groupPage = ListPager.clampPage(groupPageS[0], rows.length, GROUP_PAGE_SIZE);
       var pagedGroups = ListPager.pageSlice(rows, groupPage, GROUP_PAGE_SIZE);
+      var groupPages = ListPager.pageCount(rows.length, GROUP_PAGE_SIZE);
+      function setKeyword(v) {
+        qS[1](v);
+        groupPageS[1](1);
+      }
       function renderItem(row) {
         var on = active && active.id === row.id;
         var sets = setsOfGroup(row);
@@ -6806,7 +6824,7 @@ var require_groups = __commonJS({
         { className: "wbv" },
         h(P.PageHead, {
           h,
-          count: listS[0].loading ? "" : rows.length + " \u4E2A\u51ED\u636E\u96C6\u7EC4",
+          count: listS[0].loading ? "" : keyword ? rows.length + " / " + allRows.length + " \u4E2A\u51ED\u636E\u96C6\u7EC4" : rows.length + " \u4E2A\u51ED\u636E\u96C6\u7EC4",
           actions: [
             h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0", { short: true })),
             h(C.Btn, { h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus2, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4", { short: true }))
@@ -6819,29 +6837,50 @@ var require_groups = __commonJS({
           h(
             "div",
             { className: "wbv-list" },
-            listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u7EC4\u2026" }) : rows.length === 0 ? h(P.EmptyState, {
+            // 左栏自成一区：搜索框固定顶部、列表内部滚动、分页条固定底部，不再让页面底部空一片。
+            h(P.Input, {
               h,
-              icon: Folder2,
-              title: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
-              hint: "\u5EFA\u4E00\u4E2A\u7EC4\uFF0C\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u518D\u628A\u6A21\u5757\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002"
-            }, h(
-              C.Btn,
-              { h, kind: "primary", onClick: openCreate },
-              h(Icon2, { name: "plus", size: "inline", "aria-hidden": true }),
-              "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4"
-            )) : pagedGroups.map(renderItem).concat(
-              ListPager.pageCount(rows.length, GROUP_PAGE_SIZE) > 1 ? [h(ListPager, {
+              className: "wbv-search",
+              placeholder: "\u6309\u540D\u79F0\u8FC7\u6EE4\u51ED\u636E\u96C6\u7EC4",
+              "aria-label": "\u6309\u540D\u79F0\u8FC7\u6EE4\u51ED\u636E\u96C6\u7EC4",
+              value: qS[0],
+              onChange: function(e) {
+                setKeyword(e.target.value);
+              }
+            }),
+            h(
+              "div",
+              { className: "wbv-list-body" },
+              listS[0].loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u7EC4\u2026" }) : allRows.length === 0 ? h(P.EmptyState, {
                 h,
-                page: groupPage,
-                pageSize: GROUP_PAGE_SIZE,
-                total: rows.length,
-                label: "\u51ED\u636E\u96C6\u7EC4",
-                key: "group-pager",
-                onChange: function(next) {
-                  groupPageS[1](next);
-                }
-              })] : []
-            )
+                icon: Folder2,
+                title: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
+                hint: "\u5EFA\u4E00\u4E2A\u7EC4\uFF0C\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u518D\u628A\u6A21\u5757\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002"
+              }, h(
+                C.Btn,
+                { h, kind: "primary", onClick: openCreate },
+                h(Icon2, { name: "plus", size: "inline", "aria-hidden": true }),
+                "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4"
+              )) : rows.length === 0 ? h(P.EmptyState, {
+                h,
+                icon: GLYPHS2["search"],
+                title: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6\u7EC4",
+                hint: "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\u3002"
+              }, h(C.Btn, { h, onClick: function() {
+                setKeyword("");
+              } }, "\u6E05\u7A7A\u8FC7\u6EE4")) : pagedGroups.map(renderItem)
+            ),
+            groupPages > 1 ? h(ListPager, {
+              h,
+              page: groupPage,
+              pageSize: GROUP_PAGE_SIZE,
+              total: rows.length,
+              label: "\u51ED\u636E\u96C6\u7EC4",
+              key: "group-pager",
+              onChange: function(next) {
+                groupPageS[1](next);
+              }
+            }) : null
           ),
           h(
             P.Card,
@@ -6884,23 +6923,8 @@ var require_groups = __commonJS({
                 { className: "wbv-muted", style: { marginBottom: "10px" } },
                 active.description || "\u672A\u586B\u5199\u63CF\u8FF0"
               ),
-              h(
-                "div",
-                { className: "wbv-section-title" },
-                h(Icon2, { name: "layers", size: "section", "aria-hidden": true }),
-                "\u6302\u8F7D\u51ED\u636E\u96C6"
-              ),
-              // 只读预览：改挂载统一走「编辑」，避免在详情里误点一下就改库。
-              activeSets.length === 0 ? h("div", { className: "wbv-muted" }, "\u672A\u6302\u8F7D\u51ED\u636E\u96C6") : h("div", { className: "wbv-chips" }, activeSets.slice().sort(function(a, b) {
-                return String(a.name).localeCompare(String(b.name), "zh-Hans-CN");
-              }).map(function(set) {
-                return h(
-                  "span",
-                  { key: set.id, className: "wbv-chip" },
-                  h("span", null, set.name),
-                  h("span", { className: "wbv-muted" }, " \xB7 " + (set.secretCount || 0) + " \u6761")
-                );
-              })),
+              // 挂载凭据集不再单独列一排胶囊：下面每段明细表的标题已经写着「集合名 · N 条」，
+              // 同一份信息展示两遍只是噪音。改挂载仍统一走「编辑」。
               renderGroupSets()
             )
           )
@@ -7020,7 +7044,7 @@ var require_groups = __commonJS({
                 }
               },
               h("option", { value: "" }, "\u4E0D\u8F6C\u79FB\uFF08\u79FB\u51FA\u51ED\u636E\u96C6\u7EC4\uFF09"),
-              rows.filter(function(g) {
+              allRows.filter(function(g) {
                 return g.id !== delS[0].row.id;
               }).map(function(g) {
                 return h("option", { key: g.id, value: g.id }, g.name);
@@ -7070,6 +7094,7 @@ var require_groups = __commonJS({
         reveal.view
       );
     };
+    module2.exports.filterGroups = filterGroups;
   }
 });
 
@@ -7279,7 +7304,7 @@ var GLYPHS = ICONSET.ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.8.0",
+    version: "0.8.1",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
