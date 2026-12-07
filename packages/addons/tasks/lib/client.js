@@ -8031,6 +8031,9 @@ var require_compact_styles = __commonJS({
       // ── 屏骨架：屏自己是一列，中间那段是唯一滚动区，底条由 flex 压到底 ─────────────
       ".wbtc{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}",
       ".wbtc-screen{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;background:var(--wb-surface)}",
+      // 右滑返回的容器：屏本身仍是 .wbtc-screen，这层只负责跟手位移与松手回弹。
+      ".wbtc-swipe{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;transition:transform .16s ease-out}",
+      ".wbtc-swipe[data-swiping=true]{transition:none}",
       // ── 顶栏：一层装下返回、标题、动作；搜索展开时整行让给输入框 ─────────────────
       ".wbtc-top{display:flex;align-items:center;gap:6px;flex:none;padding:6px 10px 6px 6px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
       ".wbtc-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--wb-text,currentColor);cursor:pointer}",
@@ -8928,7 +8931,7 @@ var require_gestures = __commonJS({
       var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
       if (!atTop || dy <= 0) return { distance: 0, trigger: false };
       var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
-      return { distance, trigger: distance >= threshold };
+      return { distance, trigger: dy >= threshold };
     }
     function swipeBackDecision(input) {
       var dx = Number(input && input.dx) || 0;
@@ -9080,6 +9083,9 @@ var require_gestures = __commonJS({
       function onPointerDown(event) {
         if (!enabled) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (opts.ignoreSelector && event.target && typeof event.target.closest === "function") {
+          if (event.target.closest(opts.ignoreSelector)) return;
+        }
         var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
         var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
         if (event.clientX - rect.left > edge) return;
@@ -9917,6 +9923,13 @@ var require_card_list = __commonJS({
       var h = props.h;
       var React = props.React;
       var ref = React.useRef ? React.useRef(null) : { current: null };
+      var external = props.scrollRef;
+      function attach(node) {
+        ref.current = node;
+        if (!external) return;
+        if (typeof external === "object" && "current" in external) external.current = node;
+        else if (typeof external === "function") external(node);
+      }
       var pull = gestures.usePullToRefresh(React, {
         containerRef: ref,
         onRefresh: props.onRefresh,
@@ -9925,7 +9938,11 @@ var require_card_list = __commonJS({
         max: props.max
       });
       var label = pull.refreshing ? props.refreshingLabel || "\u5237\u65B0\u4E2D\u2026" : pull.pull > 0 ? props.releaseLabel || "\u677E\u5F00\u5237\u65B0" : "";
-      return h("div", Object.assign({ className: "wbcard-scroll" + (props.className ? " " + props.className : ""), ref }, pull.handlers), [
+      return h("div", Object.assign({
+        className: "wbcard-scroll" + (props.className ? " " + props.className : ""),
+        ref: attach,
+        onScroll: props.onScroll
+      }, pull.handlers), [
         h("div", {
           className: "wbcard-pull",
           key: "pull",
@@ -15512,6 +15529,231 @@ var require_panels = __commonJS({
   }
 });
 
+// packages/addons/lib/quick-menu.cjs
+var require_quick_menu = __commonJS({
+  "packages/addons/lib/quick-menu.cjs"(exports2, module2) {
+    "use strict";
+    var STYLE_ID = "wb-quick-menu-css";
+    var VIEWPORT_MARGIN = 8;
+    var ROW_HEIGHT = 38;
+    var styles = [
+      ".wbqm{position:fixed;z-index:70;box-sizing:border-box;min-width:160px;max-width:240px;padding:4px;",
+      "border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);",
+      "box-shadow:0 12px 32px color-mix(in oklab,var(--wb-line) 55%,transparent);",
+      "display:flex;flex-direction:column;gap:2px;animation:wbqm-in .12s ease-out}",
+      "@keyframes wbqm-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}",
+      ".wbqm-item{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:36px;",
+      "padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-size:13px;",
+      "text-align:left;cursor:pointer}",
+      ".wbqm-item:hover,.wbqm-item:focus-visible{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);outline:none}",
+      ".wbqm-item[data-tone=danger]{color:var(--wb-danger)}",
+      ".wbqm-item[data-tone=danger]:hover,.wbqm-item[data-tone=danger]:focus-visible{background:color-mix(in oklab,var(--wb-danger) 14%,transparent)}",
+      ".wbqm-item svg{flex:none}",
+      ".wbqm-note{padding:8px 10px 4px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
+      ".wbqm-sep{height:1px;margin:2px 6px;background:var(--wb-line)}"
+    ].join("");
+    function ensureStyles(doc) {
+      var d = doc || (typeof document === "undefined" ? null : document);
+      if (!d || !d.head) return false;
+      if (d.getElementById(STYLE_ID)) return true;
+      var node = d.createElement("style");
+      node.id = STYLE_ID;
+      node.textContent = styles;
+      d.head.appendChild(node);
+      return true;
+    }
+    function positionOf(input) {
+      var viewport = input && input.viewport || {};
+      var vw = Number(viewport.width) > 0 ? Number(viewport.width) : 360;
+      var vh = Number(viewport.height) > 0 ? Number(viewport.height) : 640;
+      var width = Number(input && input.width) > 0 ? Number(input.width) : 200;
+      var height = Number(input && input.height) > 0 ? Number(input.height) : ROW_HEIGHT;
+      var margin = Number(input && input.margin) >= 0 ? Number(input.margin) : VIEWPORT_MARGIN;
+      var rect = input && input.anchorRect;
+      var left;
+      var top;
+      var placement = "below";
+      if (rect && Number(rect.width) >= 0) {
+        left = Number(rect.left) || 0;
+        top = (Number(rect.bottom) || 0) + 2;
+        if (top + height > vh - margin) {
+          var above = (Number(rect.top) || 0) - height - 2;
+          if (above >= margin) {
+            top = above;
+            placement = "above";
+          }
+        }
+      } else {
+        left = (Number(input && input.x) || 0) - 8;
+        top = (Number(input && input.y) || 0) + 4;
+      }
+      left = Math.max(margin, Math.min(left, vw - width - margin));
+      top = Math.max(margin, Math.min(top, vh - height - margin));
+      return { left: Math.round(left), top: Math.round(top), placement };
+    }
+    function QuickMenu(props) {
+      var h = props.h;
+      var React = props.React;
+      var items = (Array.isArray(props.items) ? props.items : []).filter(Boolean);
+      var confirmState = React.useState("");
+      var confirmKey = confirmState[0];
+      var setConfirmKey = confirmState[1];
+      var rootRef = React.useRef ? React.useRef(null) : { current: null };
+      var restoreRef = React.useRef ? React.useRef(null) : { current: null };
+      ensureStyles(props.document);
+      React.useEffect(function() {
+        restoreRef.current = typeof document !== "undefined" ? document.activeElement : null;
+        var node = rootRef.current;
+        var first = node && node.querySelector ? node.querySelector(".wbqm-item") : null;
+        if (first && typeof first.focus === "function") first.focus();
+        function onDown(event) {
+          var target = event.target;
+          if (rootRef.current && target && rootRef.current.contains && rootRef.current.contains(target)) return;
+          if (typeof props.onClose === "function") props.onClose();
+        }
+        function onKey(event) {
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            if (typeof props.onClose === "function") props.onClose();
+          }
+        }
+        if (typeof document !== "undefined" && document.addEventListener) {
+          document.addEventListener("pointerdown", onDown, true);
+          document.addEventListener("keydown", onKey, true);
+        }
+        return function() {
+          if (typeof document !== "undefined" && document.removeEventListener) {
+            document.removeEventListener("pointerdown", onDown, true);
+            document.removeEventListener("keydown", onKey, true);
+          }
+          var restore = restoreRef.current;
+          if (restore && typeof restore.focus === "function" && document.contains && document.contains(restore)) {
+            restore.focus();
+          }
+        };
+      }, []);
+      function onKeyDown(event) {
+        var node = rootRef.current;
+        if (!node || !node.querySelectorAll) return;
+        var rows2 = [].slice.call(node.querySelectorAll(".wbqm-item"));
+        if (!rows2.length) return;
+        var index = rows2.indexOf(document.activeElement);
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          rows2[(index + 1 + rows2.length) % rows2.length].focus();
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          rows2[(index - 1 + rows2.length) % rows2.length].focus();
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          rows2[0].focus();
+        } else if (event.key === "End") {
+          event.preventDefault();
+          rows2[rows2.length - 1].focus();
+        }
+      }
+      var width = Number(props.width) > 0 ? Number(props.width) : 200;
+      var rows = confirmKey ? 2 : items.length;
+      var height = rows * ROW_HEIGHT + 12;
+      var box = positionOf({
+        x: props.x,
+        y: props.y,
+        anchorRect: props.anchorRect,
+        width,
+        height,
+        margin: props.margin
+      });
+      function row(item, index) {
+        return h(
+          "button",
+          {
+            key: item.key || String(index),
+            type: "button",
+            role: "menuitem",
+            className: "wbqm-item",
+            "data-tone": item.tone === "danger" ? "danger" : void 0,
+            "data-action": item.key || void 0,
+            onClick: function() {
+              if (item.confirm) {
+                setConfirmKey(item.key || String(index));
+                return;
+              }
+              if (typeof props.onClose === "function") props.onClose();
+              if (typeof item.onSelect === "function") item.onSelect();
+            }
+          },
+          typeof item.icon === "function" ? item.icon() : null,
+          h("span", null, item.label)
+        );
+      }
+      var confirming = null;
+      for (var i = 0; i < items.length; i += 1) {
+        if (items[i] && (items[i].key || String(i)) === confirmKey) confirming = items[i];
+      }
+      var body;
+      if (confirming) {
+        body = [
+          h("div", { className: "wbqm-note", key: "note", role: "alert" }, confirming.confirm && confirming.confirm.text || "\u786E\u5B9A\u8981\u8FD9\u6837\u505A\u5417\uFF1F"),
+          h(
+            "button",
+            {
+              key: "ok",
+              type: "button",
+              role: "menuitem",
+              className: "wbqm-item",
+              "data-tone": "danger",
+              "data-action": "confirm",
+              onClick: function() {
+                if (typeof props.onClose === "function") props.onClose();
+                if (typeof confirming.onSelect === "function") confirming.onSelect();
+              }
+            },
+            confirming.confirm && confirming.confirm.label || "\u786E\u8BA4"
+          ),
+          h(
+            "button",
+            {
+              key: "cancel",
+              type: "button",
+              role: "menuitem",
+              className: "wbqm-item",
+              "data-action": "cancel",
+              onClick: function() {
+                setConfirmKey("");
+              }
+            },
+            "\u53D6\u6D88"
+          )
+        ];
+      } else {
+        body = items.map(row);
+      }
+      return h(
+        "div",
+        {
+          className: "wbqm",
+          role: "menu",
+          ref: rootRef,
+          tabIndex: -1,
+          "aria-label": props.label || "\u5FEB\u6377\u64CD\u4F5C",
+          "data-placement": box.placement,
+          style: { left: box.left + "px", top: box.top + "px", width: width + "px" },
+          onKeyDown
+        },
+        body
+      );
+    }
+    module2.exports = {
+      STYLE_ID,
+      ROW_HEIGHT,
+      styles,
+      ensureStyles,
+      positionOf,
+      QuickMenu
+    };
+  }
+});
+
 // packages/addons/tasks/client/item/task-card-compact.cjs
 var require_task_card_compact = __commonJS({
   "packages/addons/tasks/client/item/task-card-compact.cjs"(exports2, module2) {
@@ -15632,6 +15874,7 @@ var require_list_screen = __commonJS({
     "use strict";
     var DS = require_dropdown_select();
     var CL = require_card_list();
+    var QM = require_quick_menu();
     var SB = require_sticky_bar();
     module2.exports = function createListScreen(deps) {
       var React = deps.React, h = React.createElement;
@@ -15729,6 +15972,54 @@ var require_list_screen = __commonJS({
           }, h(Icon2, { name: "plus", size: 17 }), h("span", { className: "wbtc-primary-label" }, t.newTask))
         );
       }
+      function rectOf(target) {
+        if (!target || typeof target.getBoundingClientRect !== "function") return void 0;
+        var rect = target.getBoundingClientRect();
+        return rect && rect.width >= 0 ? rect : void 0;
+      }
+      function quickItems(model, viewProps, task) {
+        var m = model;
+        var t = m.t;
+        var openLike = String(task.status) === "0" || String(task.status) === "4";
+        var items = [
+          { key: "edit", label: t.edit, icon: icon("pencil"), onSelect: function() {
+            viewProps.onEdit(task);
+          } },
+          openLike ? { key: "done", label: t.complete, icon: icon("check"), onSelect: function() {
+            viewProps.onDone(task);
+          } } : { key: "restart", label: t.restart, icon: icon("restart"), onSelect: function() {
+            viewProps.onRestart(task);
+          } },
+          { key: "timeline", label: t.timeline, icon: icon("timeline"), onSelect: function() {
+            viewProps.onTimeline(task);
+          } },
+          {
+            key: "select",
+            label: t.select,
+            icon: icon("select"),
+            onSelect: function() {
+              m.setSelectionMode(true);
+              m.toggleSelect(task.id);
+            }
+          },
+          {
+            key: "delete",
+            label: t.del,
+            tone: "danger",
+            icon: icon("trash"),
+            confirm: { text: t.deleteTaskConfirm, label: t.del },
+            onSelect: function() {
+              m.deleteTask(task);
+            }
+          }
+        ];
+        return items;
+      }
+      function icon(name) {
+        return function render() {
+          return h(Icon2, { name, size: 15 });
+        };
+      }
       function ListScreen(props) {
         var m = props.m, t = m.t, bars = props.bars, view = props.view;
         var dense = props.dense === true;
@@ -15737,6 +16028,7 @@ var require_list_screen = __commonJS({
         var path = m.currentPath || [];
         var nodeName = path.length ? String(path[path.length - 1].name || "") : "";
         var listRef = React.useRef ? React.useRef(null) : { current: null };
+        var menuS = React.useState(null), menu = menuS[0], setMenu = menuS[1];
         React.useEffect(function() {
           if (!view.needRestore || !view.needRestore.current) return void 0;
           if (!listRef.current || !records.length) return void 0;
@@ -15836,14 +16128,21 @@ var require_list_screen = __commonJS({
           )
         );
         var list = h(
-          "div",
+          CL.PullRefresh,
           {
+            h,
+            React,
             className: "wbtc-list",
-            ref: listRef,
+            scrollRef: listRef,
             onScroll: function(e) {
               view.scrollPos.current = e.currentTarget.scrollTop;
             },
-            "aria-busy": m.loading && !records.length ? "true" : void 0
+            onRefresh: function() {
+              return m.refreshList();
+            },
+            refreshingLabel: t.refreshing,
+            releaseLabel: t.releaseRefresh,
+            disabled: m.selectionMode || m.loading
           },
           h(CL.CardList, {
             h,
@@ -15867,10 +16166,10 @@ var require_list_screen = __commonJS({
               }
               props.onDetail(item, listRef.current ? listRef.current.scrollTop : 0);
             },
-            // 长按进选择模式并选中这一条（§4.6/§12 的双入口之一）。单条的动作菜单挂在
-            // 详情屏右上角与选择模式底条上——卡片里不放按钮，长按也就不该再分叉出第二套语义。
-            onItemLongPress: function(item) {
-              props.onSelect(item);
+            // 长按就地弹快捷面板（贴着卡片，与手指位置同处）：编辑/完成/时间线/选择/删除一次到位，
+            // 不用先进详情屏。单击仍由 CardRow 的 consume() 与长按分开，两者不互抢。
+            onItemLongPress: function(item, point) {
+              setMenu({ task: item, point: point || {} });
             },
             renderItem: function(item) {
               return h(TaskCardCompact, {
@@ -15937,7 +16236,21 @@ var require_list_screen = __commonJS({
             }
           }),
           list,
-          h(BottomBar, { m, onNew: props.onNew })
+          h(BottomBar, { m, onNew: props.onNew }),
+          menu ? h(QM.QuickMenu, {
+            h,
+            React,
+            x: menu.point.clientX || 0,
+            y: menu.point.clientY || 0,
+            // 有卡片矩形就贴卡片下沿（与卡片同位置）；拿不到时退回按下坐标。
+            anchorRect: rectOf(menu.point.target),
+            label: t.actions,
+            width: 196,
+            items: quickItems(m, props, menu.task),
+            onClose: function() {
+              setMenu(null);
+            }
+          }) : null
         );
       }
       return { ListScreen, BottomBar, activeCount, PER_PAGE };
@@ -16055,6 +16368,7 @@ var require_tasks_compact_view = __commonJS({
       var React = deps.React;
       var h = React.createElement;
       var PS = require_panel_host();
+      var G = require_gestures();
       var bars = require_bars()(deps);
       var panels = require_panels()(deps);
       var listScreen = require_list_screen()(deps);
@@ -16120,11 +16434,11 @@ var require_tasks_compact_view = __commonJS({
           setScreens(screens.concat([{ kind: "detail", id: String(task2.id) }]));
         }
         function currentTask() {
-          var screen = topScreen();
-          if (!screen || screen.kind !== "detail") return null;
+          var screen2 = topScreen();
+          if (!screen2 || screen2.kind !== "detail") return null;
           var records = m.data && m.data.records || [];
           for (var i = 0; i < records.length; i += 1) {
-            if (String(records[i].id) === screen.id) return records[i];
+            if (String(records[i].id) === screen2.id) return records[i];
           }
           return null;
         }
@@ -16201,6 +16515,12 @@ var require_tasks_compact_view = __commonJS({
           }
         };
         var task = currentTask();
+        var swipe = G.useEdgeSwipeBack(React, {
+          enabled: !!task,
+          onBack: goBack,
+          ignoreSelector: "[data-no-swipe-back],.wbtc-chips,.wbt-nav,.wbtc-scroll-x"
+        });
+        var swipeStyle = swipe.offset > 0 ? { transform: "translateX(" + swipe.offset + "px)" } : void 0;
         var base = task ? h(detailScreen.DetailScreen, {
           m,
           task,
@@ -16218,6 +16538,10 @@ var require_tasks_compact_view = __commonJS({
           onBack: goBack,
           onNew: actions.newTask,
           onDetail: openDetail,
+          onEdit: actions.edit,
+          onDone: actions.done,
+          onRestart: actions.restart,
+          onTimeline: actions.timeline,
           onSelect: function(item) {
             var next = new Set(m.selectedIds);
             next.add(String(item.id));
@@ -16225,10 +16549,15 @@ var require_tasks_compact_view = __commonJS({
             m.setSelectionMode(true);
           }
         });
+        var screen = h("div", Object.assign({
+          className: "wbtc-swipe",
+          "data-swiping": swipe.offset > 0 ? "true" : void 0,
+          style: swipeStyle
+        }, swipe.handlers), base);
         return h(
           "div",
           { className: "wbt-root wbtc" },
-          h(PS.PanelHost, { h, React, store }, base),
+          h(PS.PanelHost, { h, React, store }, screen),
           renderOverlays(m)
         );
       }
@@ -17417,7 +17746,7 @@ var require_timeline_view = __commonJS({
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.16.1",
+    version: "5.17.0",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

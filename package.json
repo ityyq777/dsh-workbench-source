@@ -86,6 +86,8 @@
     "test:picker": "node --test scripts/test-search-picker.mjs",
     "test:pager": "node --test scripts/test-list-pager.mjs",
     "test:number-field": "node --test packages/addons/lib/number-field.test.cjs",
+    "test:dropdown": "node --test packages/addons/lib/dropdown-select.test.cjs",
+    "test:quick-menu": "node --test packages/addons/lib/quick-menu.test.mjs",
     "test:config": "node scripts/test-config.mjs",
     "test:host-config": "node scripts/test-host-config.mjs",
     "test:cloud": "node scripts/test-host-cloud-default.mjs && node scripts/test-host-account-offline.mjs",

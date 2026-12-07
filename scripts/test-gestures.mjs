@@ -36,7 +36,10 @@ await check("下拉裁决：不在顶部、反向、未到阈值都不触发", (
   assert.deepEqual(G.pullDecision({ dy: 100, atTop: false }), { distance: 0, trigger: false });
   assert.deepEqual(G.pullDecision({ dy: -30 }), { distance: 0, trigger: false });
   assert.equal(G.pullDecision({ dy: 50 }).trigger, false, "未到 60px 不触发");
+  assert.equal(G.pullDecision({ dy: 59 }).trigger, false);
+  assert.equal(G.pullDecision({ dy: 60 }).trigger, true, "刚好 60px 就触发");
   assert.equal(G.pullDecision({ dy: 200 }).trigger, true);
+  assert.equal(G.pullDecision({ dy: 100 }).distance, 55, "显示高度仍按阻尼折算");
   assert.equal(G.pullDecision({ dy: 400 }).distance, G.PULL_MAX, "显示距离封顶");
   assert.ok(G.pullDecision({ dy: 200 }).distance < 200, "要换算阻尼，不能一比一跟手");
 });
@@ -146,6 +149,37 @@ await check("useEdgeSwipeBack：左边缘起手右滑够远才返回，内部起
   assert.equal(backs, 1, "边缘右滑 90px 应返回");
 });
 
+await check("useEdgeSwipeBack 的 ignoreSelector：横滑区里起手完全不接管", () => {
+  const rt = createReact();
+  const target = { getBoundingClientRect: () => ({ left: 0, width: 360 }) };
+  // 手指落在自己的横滑条里：target.closest 命中忽略选择器，边缘判定都不该启动。
+  const strip = { closest: (sel) => (sel === ".wbtc-chips" ? { className: "wbtc-chips" } : null) };
+  let backs = 0;
+  let tree = null;
+  function Probe() {
+    const swipe = G.useEdgeSwipeBack(rt.React, {
+      enabled: true,
+      onBack: () => { backs += 1; },
+      ignoreSelector: ".wbtc-chips",
+    });
+    tree = rt.React.createElement("div", Object.assign({ id: "edge" }, swipe.handlers));
+    return tree;
+  }
+  rt.mount(Probe, {});
+  const node = findNode(tree, "edge");
+  node.props.onPointerDown(pointer(6, 20, { currentTarget: target, target: strip }));
+  node.props.onPointerMove(pointer(200, 20, { currentTarget: target, target: strip }));
+  node.props.onPointerUp(pointer(200, 20, { currentTarget: target, target: strip }));
+  assert.equal(backs, 0, "横滑区里的边缘右滑不该触发返回");
+
+  // 同一个 hook，落在普通位置（closest 不命中）：边缘右滑照旧返回。
+  const plain = { closest: () => null };
+  node.props.onPointerDown(pointer(6, 20, { currentTarget: target, target: plain }));
+  node.props.onPointerMove(pointer(200, 20, { currentTarget: target, target: plain }));
+  node.props.onPointerUp(pointer(200, 20, { currentTarget: target, target: plain }));
+  assert.equal(backs, 1);
+});
+
 await check("card-list / panel-host 都已接上共享手势（源码形态守卫）", () => {
   const fs = require("node:fs");
   const cards = fs.readFileSync("packages/addons/lib/card-list.cjs", "utf8");
@@ -153,14 +187,20 @@ await check("card-list / panel-host 都已接上共享手势（源码形态守�
   assert.match(cards, /PullRefresh/);
   const panel = fs.readFileSync("packages/addons/lib/panel-host.cjs", "utf8");
   assert.match(panel, /swipeBackDecision/);
-  // 窄屏列表的点击/长按归 card-list 的 CardRow 管（500ms + 长按吞掉那次 click），
-  // 视图只负责把 onItemLongPress 接成「进选择模式」。下拉刷新按 62 规格 §11 不做，
-  // 所以这里不再要求窄屏出现 PullRefresh。
+  // 窄屏列表：点击/长按归 card-list 的 CardRow 管（500ms + 长按吞掉那次 click），
+  // 长按由视图接成就地弹出的快捷面板；下拉刷新走共享 PullRefresh（阈值 60px、未到阈值回弹）。
   const list = fs.readFileSync("packages/addons/tasks/client/views/compact/list-screen.cjs", "utf8");
   assert.match(list, /require\("\.\.\/\.\.\/\.\.\/\.\.\/lib\/card-list\.cjs"\)/);
   assert.match(list, /onItemLongPress/);
+  assert.match(list, /CL\.PullRefresh/, "窄屏列表要接下拉刷新");
+  assert.match(list, /QM\.QuickMenu/, "长按要弹快捷面板");
+  assert.match(list, /anchorRect/, "快捷面板要贴卡片/触摸点");
+  // 详情屏右滑返回：屏栈非空时才启用，横滑区用 ignoreSelector 排除。
   const compact = fs.readFileSync("packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs", "utf8");
   assert.match(compact, /onSelect:/);
+  assert.match(compact, /useEdgeSwipeBack/);
+  assert.match(compact, /enabled: !!task/);
+  assert.match(compact, /ignoreSelector/);
 });
 
 /** 在渲染树里按 id 找节点。 */

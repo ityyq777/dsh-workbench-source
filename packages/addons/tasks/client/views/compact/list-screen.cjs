@@ -6,6 +6,7 @@
 var DS = require("../../../../lib/dropdown-select.cjs");
 
 var CL = require("../../../../lib/card-list.cjs");
+var QM = require("../../../../lib/quick-menu.cjs");
 var SB = require("../../../../lib/sticky-bar.cjs");
 
 module.exports = function createListScreen(deps) {
@@ -82,6 +83,44 @@ module.exports = function createListScreen(deps) {
     );
   }
 
+  /** 长按目标元素的矩形；拿不到（测试里的事件对象）时返回 undefined，由坐标兜底。 */
+  function rectOf(target) {
+    if (!target || typeof target.getBoundingClientRect !== "function") return undefined;
+    var rect = target.getBoundingClientRect();
+    return rect && rect.width >= 0 ? rect : undefined;
+  }
+
+  /**
+   * 快捷面板的动作表：与详情屏「更多」、动作底 sheet 同一套语义，只是就地弹出。
+   * 删除走面板内的二次确认（`confirm`），不用 window.confirm——窄屏系统弹窗会压住底条。
+   */
+  function quickItems(model, viewProps, task) {
+    var m = model;
+    var t = m.t;
+    var openLike = String(task.status) === "0" || String(task.status) === "4";
+    var items = [
+      { key: "edit", label: t.edit, icon: icon("pencil"), onSelect: function () { viewProps.onEdit(task); } },
+      openLike
+        ? { key: "done", label: t.complete, icon: icon("check"), onSelect: function () { viewProps.onDone(task); } }
+        : { key: "restart", label: t.restart, icon: icon("restart"), onSelect: function () { viewProps.onRestart(task); } },
+      { key: "timeline", label: t.timeline, icon: icon("timeline"), onSelect: function () { viewProps.onTimeline(task); } },
+      {
+        key: "select", label: t.select, icon: icon("select"),
+        onSelect: function () { m.setSelectionMode(true); m.toggleSelect(task.id); },
+      },
+      {
+        key: "delete", label: t.del, tone: "danger", icon: icon("trash"),
+        confirm: { text: t.deleteTaskConfirm, label: t.del },
+        onSelect: function () { m.deleteTask(task); },
+      },
+    ];
+    return items;
+  }
+
+  function icon(name) {
+    return function render() { return h(Icon, { name: name, size: 15 }); };
+  }
+
   function ListScreen(props) {
     var m = props.m, t = m.t, bars = props.bars, view = props.view;
     // 矮窗（横向手机，390 高）时纵向预算被顶栏/作用域行/chips/底条吃光，先砍预设 chips：
@@ -92,6 +131,8 @@ module.exports = function createListScreen(deps) {
     var path = m.currentPath || [];
     var nodeName = path.length ? String(path[path.length - 1].name || "") : "";
     var listRef = React.useRef ? React.useRef(null) : { current: null };
+    // 长按快捷面板：记住被按住的那条任务与按下的位置（贴卡片弹，不跳到屏幕底部）。
+    var menuS = React.useState(null), menu = menuS[0], setMenu = menuS[1];
 
     // 返回恢复：滚动位置从容器上回填，焦点回到被点开的那张卡（§4.4）。
     // 返回时列表会重新挂载、数据也会重新拉一次，卡片先按骨架渲一轮再按真实高度重排，
@@ -170,11 +211,17 @@ module.exports = function createListScreen(deps) {
         : h("button", { type: "button", className: "wbtc-btn", onClick: props.onNew },
           h(Icon, { name: "plus", size: 15 }), t.newTask));
 
-    var list = h("div", {
+    // 列表容器兼下拉刷新：拖动由共享 PullRefresh 接管（阈值 60px，未到阈值松手回弹到 0），
+    // 滚动位置仍旧记在 view.scrollPos 上，切详情返回时按原样落回。
+    var list = h(CL.PullRefresh, {
+      h: h, React: React,
       className: "wbtc-list",
-      ref: listRef,
+      scrollRef: listRef,
       onScroll: function (e) { view.scrollPos.current = e.currentTarget.scrollTop; },
-      "aria-busy": m.loading && !records.length ? "true" : undefined,
+      onRefresh: function () { return m.refreshList(); },
+      refreshingLabel: t.refreshing,
+      releaseLabel: t.releaseRefresh,
+      disabled: m.selectionMode || m.loading,
     },
       h(CL.CardList, {
         h: h, React: React,
@@ -192,9 +239,9 @@ module.exports = function createListScreen(deps) {
           // 惯性滚动，返回时就会跳回顶部。
           props.onDetail(item, listRef.current ? listRef.current.scrollTop : 0);
         },
-        // 长按进选择模式并选中这一条（§4.6/§12 的双入口之一）。单条的动作菜单挂在
-        // 详情屏右上角与选择模式底条上——卡片里不放按钮，长按也就不该再分叉出第二套语义。
-        onItemLongPress: function (item) { props.onSelect(item); },
+        // 长按就地弹快捷面板（贴着卡片，与手指位置同处）：编辑/完成/时间线/选择/删除一次到位，
+        // 不用先进详情屏。单击仍由 CardRow 的 consume() 与长按分开，两者不互抢。
+        onItemLongPress: function (item, point) { setMenu({ task: item, point: point || {} }); },
         renderItem: function (item) {
           return h(TaskCardCompact, {
             t: t, lang: m.lang, task: item, keyword: m.titleKey,
@@ -232,7 +279,18 @@ module.exports = function createListScreen(deps) {
         onChange: function (next) { m.setFilterValue(next); m.setPageNumber(1); },
       }),
       list,
-      h(BottomBar, { m: m, onNew: props.onNew })
+      h(BottomBar, { m: m, onNew: props.onNew }),
+      menu ? h(QM.QuickMenu, {
+        h: h, React: React,
+        x: menu.point.clientX || 0,
+        y: menu.point.clientY || 0,
+        // 有卡片矩形就贴卡片下沿（与卡片同位置）；拿不到时退回按下坐标。
+        anchorRect: rectOf(menu.point.target),
+        label: t.actions,
+        width: 196,
+        items: quickItems(m, props, menu.task),
+        onClose: function () { setMenu(null); },
+      }) : null
     );
   }
 

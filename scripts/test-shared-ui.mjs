@@ -40,6 +40,7 @@ const SHARED = {
   'lib/disclosure.cjs': '折叠面板',
   'lib/disclosure-styles.cjs': '折叠面板样式',
   'lib/dropdown-select.cjs': '下拉选择',
+  'lib/quick-menu.cjs': '长按快捷面板',
 };
 
 // 宿主专用共享件：插件端「数据」页签与「Action」页签已下线，只由宿主客户端引用。

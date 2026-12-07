@@ -9,6 +9,7 @@ module.exports = function createCompactView(deps) {
   var React = deps.React;
   var h = React.createElement;
   var PS = require("../../../../lib/panel-host.cjs");
+  var G = require("../../../../lib/gestures.cjs");
   var bars = require("../compact/bars.cjs")(deps);
   var panels = require("../compact/panels.cjs")(deps);
   var listScreen = require("../compact/list-screen.cjs")(deps);
@@ -137,6 +138,17 @@ module.exports = function createCompactView(deps) {
     };
 
     var task = currentTask();
+
+    // 详情屏右滑返回：只认左边缘 48px 起手，滑过 80px（或达到速度）才真的退屏，
+    // 跟手位移由 gestures 封顶在容器宽的 1/3。标签条、时间线这类自己的横滑区用
+    // ignoreSelector 排除，免得两个方向打架。列表屏（task 为空）不挂。
+    var swipe = G.useEdgeSwipeBack(React, {
+      enabled: !!task,
+      onBack: goBack,
+      ignoreSelector: "[data-no-swipe-back],.wbtc-chips,.wbt-nav,.wbtc-scroll-x",
+    });
+    var swipeStyle = swipe.offset > 0 ? { transform: "translateX(" + swipe.offset + "px)" } : undefined;
+
     var base = task
       ? h(detailScreen.DetailScreen, {
         m: m, task: task, bars: bars, view: view,
@@ -151,6 +163,10 @@ module.exports = function createCompactView(deps) {
         onBack: goBack,
         onNew: actions.newTask,
         onDetail: openDetail,
+        onEdit: actions.edit,
+        onDone: actions.done,
+        onRestart: actions.restart,
+        onTimeline: actions.timeline,
         onSelect: function (item) {
           var next = new Set(m.selectedIds);
           next.add(String(item.id));
@@ -159,8 +175,16 @@ module.exports = function createCompactView(deps) {
         },
       });
 
+    // 右滑时给容器一个明确的视觉反馈：跟手位移 + 松手回弹（CSS 里 .wbtc-swipe 带过渡，
+    // 拖动中打 data-swiping 关掉过渡，否则会拖出一个 160ms 的粘滞感）。
+    var screen = h("div", Object.assign({
+      className: "wbtc-swipe",
+      "data-swiping": swipe.offset > 0 ? "true" : undefined,
+      style: swipeStyle,
+    }, swipe.handlers), base);
+
     return h("div", { className: "wbt-root wbtc" },
-      h(PS.PanelHost, { h: h, React: React, store: store }, base),
+      h(PS.PanelHost, { h: h, React: React, store: store }, screen),
       renderOverlays(m)
     );
   }

@@ -51,7 +51,9 @@ function pullDecision(input) {
   var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
   if (!atTop || dy <= 0) return { distance: 0, trigger: false };
   var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
-  return { distance: distance, trigger: distance >= threshold };
+  // 阈值比的是「手指下拉了多少」，不是阻尼后的显示高度：显示高度被 0.55 折过，
+  // 拿它跟 60 比就变成要拖 110px 才刷新，和「下拉 60px 触发」的说法对不上。
+  return { distance: distance, trigger: dy >= threshold };
 }
 
 /** 右滑返回裁决：水平位移要远大于垂直位移，避免和纵向滚动抢。 */
@@ -214,9 +216,17 @@ function useEdgeSwipeBack(React, options) {
   var offsetState = React.useState(0);
   var offset = offsetState[0], setOffset = offsetState[1];
 
+  /**
+   * 起手点落在「自己的横向滚动区」里就不接管：面板里有标签条、时间线这类可以左右滑的
+   * 元素，边缘右滑会跟它们抢方向。调用方用 `ignoreSelector` 声明这些区域的 CSS 选择器，
+   * 命中就完全不动（连跟手位移都不给），横滑照旧。
+   */
   function onPointerDown(event) {
     if (!enabled) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (opts.ignoreSelector && event.target && typeof event.target.closest === "function") {
+      if (event.target.closest(opts.ignoreSelector)) return;
+    }
     var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function"
       ? event.currentTarget.getBoundingClientRect()
       : { left: 0, width: 360 };

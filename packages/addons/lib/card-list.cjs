@@ -202,6 +202,14 @@ function PullRefresh(props) {
   var h = props.h;
   var React = props.React;
   var ref = React.useRef ? React.useRef(null) : { current: null };
+  // 调用方要把滚动位置记下来（切屏返回时恢复）时，用它自己的 ref：共享层不替业务存状态。
+  var external = props.scrollRef;
+  function attach(node) {
+    ref.current = node;
+    if (!external) return;
+    if (typeof external === "object" && "current" in external) external.current = node;
+    else if (typeof external === "function") external(node);
+  }
   var pull = gestures.usePullToRefresh(React, {
     containerRef: ref,
     onRefresh: props.onRefresh,
@@ -210,7 +218,11 @@ function PullRefresh(props) {
     max: props.max,
   });
   var label = pull.refreshing ? (props.refreshingLabel || "刷新中…") : pull.pull > 0 ? (props.releaseLabel || "松开刷新") : "";
-  return h("div", Object.assign({ className: "wbcard-scroll" + (props.className ? " " + props.className : ""), ref: ref }, pull.handlers), [
+  return h("div", Object.assign({
+    className: "wbcard-scroll" + (props.className ? " " + props.className : ""),
+    ref: attach,
+    onScroll: props.onScroll,
+  }, pull.handlers), [
     h("div", {
       className: "wbcard-pull",
       key: "pull",

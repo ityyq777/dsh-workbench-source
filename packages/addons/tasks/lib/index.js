@@ -2,7 +2,7 @@
  * 任务记录业务插件（DSH 原生插件）。
  * 所有业务逻辑都在本地 SQLite 完成；云端只负责备份。
  * 宿主由 dsh-workbench 提供，通过 ctx.workbench.registerDomain 注册。
- * 当前版本：5.13.8（以 package.json 为准）。
+ * 当前版本：5.17.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 

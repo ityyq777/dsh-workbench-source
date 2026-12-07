@@ -5427,7 +5427,7 @@ var require_gestures = __commonJS({
       var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
       if (!atTop || dy <= 0) return { distance: 0, trigger: false };
       var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
-      return { distance, trigger: distance >= threshold };
+      return { distance, trigger: dy >= threshold };
     }
     function swipeBackDecision(input) {
       var dx = Number(input && input.dx) || 0;
@@ -5579,6 +5579,9 @@ var require_gestures = __commonJS({
       function onPointerDown(event) {
         if (!enabled) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (opts.ignoreSelector && event.target && typeof event.target.closest === "function") {
+          if (event.target.closest(opts.ignoreSelector)) return;
+        }
         var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
         var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
         if (event.clientX - rect.left > edge) return;

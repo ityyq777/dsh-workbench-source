@@ -12,6 +12,9 @@ module.exports = [
   // ── 屏骨架：屏自己是一列，中间那段是唯一滚动区，底条由 flex 压到底 ─────────────
   ".wbtc{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}",
   ".wbtc-screen{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;background:var(--wb-surface)}",
+  // 右滑返回的容器：屏本身仍是 .wbtc-screen，这层只负责跟手位移与松手回弹。
+  ".wbtc-swipe{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;transition:transform .16s ease-out}",
+  ".wbtc-swipe[data-swiping=true]{transition:none}",
 
   // ── 顶栏：一层装下返回、标题、动作；搜索展开时整行让给输入框 ─────────────────
   ".wbtc-top{display:flex;align-items:center;gap:6px;flex:none;padding:6px 10px 6px 6px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
