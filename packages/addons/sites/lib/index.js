@@ -1,7 +1,7 @@
 /**
  * 站点业务插件（DSH 原生插件）。
  * 业务全部本地；云端只备份数据。标签能力通过 host.hasDomain 探测。
- * 当前版本：1.18.9（以 package.json 为准）。
+ * 当前版本：1.19.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -16,6 +16,7 @@ import { siteSync } from "./infra/sync.js";
 import { registerSiteTreeActions } from "./tree/tree.js";
 import { registerOverviewAction } from "./stats/overview.js";
 import { registerSiteActions } from "./domain/sites.js";
+import { registerSiteBulkActions } from "./domain/sites-bulk.js";
 import { registerVaultGroupActions } from "./domain/vault-groups.js";
 import { bindHostConfig, configDecl } from "./infra/config.js";
 import { bindVault, registerSiteSubject } from "./infra/vault-link.js";
@@ -44,6 +45,7 @@ export function setup(api) {
   registerSiteTreeActions(api);
   registerOverviewAction(api);
   registerSiteActions(api);
+  registerSiteBulkActions(api);
   registerVaultGroupActions(api);
   if (typeof api.registerSearchProvider === "function") {
     api.registerSearchProvider({

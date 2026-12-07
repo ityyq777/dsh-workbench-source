@@ -371,6 +371,67 @@ for (const name of [
   assert(!defs[name], "旧配置兼容 action 应已删除：" + name);
 }
 
+// 批量创建：整批单事务、全成或全不成、dryRun 零写入、标签门禁整批生效。
+const siteCountNow = function () { return Number(db.prepare("SELECT COUNT(*) AS n FROM site").get().n); };
+const bulkBefore = siteCountNow();
+const bulkEventsBefore = events.length;
+
+// 1) 全部合法：一次写入 3 条，回执带上 id/dirIds/tagIds，事件只发一次聚合形态。
+let bulk = call("sites.bulkCreate", {
+  records: [
+    { siteName: "批量一", description: "第一条", siteLinks: [{ description: "主站", link: "https://a.example.com", isDefault: true }], dirIds: [backendId], tagIds: ["tag-work"] },
+    { siteName: "批量二", dirIds: [backendId, lifeId] },
+    { siteName: "批量三", dirIds: [lifeId], tagIds: ["tag-life"], bindable: false },
+  ],
+});
+assert(bulk.created === 3 && bulk.sites.length === 3, "bulkCreate 创建 3 条，实际 " + bulk.created);
+assert(bulk.sites.every(function (x) { return typeof x.id === "string" && x.id.length > 0; }), "回执每条都带 id");
+assert(bulk.sites[0].dirIds.join(",") === backendId, "回执带目录 id");
+assert(bulk.sites[0].tagIds.join(",") === "tag-work", "回执带标签 id");
+assert(bulk.sites[1].dirIds.length === 2, "回执支持多目录");
+assert(siteCountNow() === bulkBefore + 3, "库内新增 3 条");
+assert(call("sites.get", { id: bulk.sites[2].id }).bindable === 0, "bindable 透传");
+assert(call("sites.list", { nodeId: lifeId }).total >= 2, "批量站点按目录可查");
+const bulkEvents = events.slice(bulkEventsBefore).filter(function (e) { return e.event === "sites-changed"; });
+assert(bulkEvents.length === 1, "批量创建只发一次 sites-changed，实际 " + bulkEvents.length);
+assert(bulkEvents[0].data.op === "bulkCreate" && bulkEvents[0].data.count === 3 && bulkEvents[0].data.ids.length === 3, "聚合事件载荷正确");
+
+// 2) 第 2 条非法：整批拒绝且零写入（校验在写入前完成，不依赖回滚）。
+let bulkError = null;
+try {
+  call("sites.bulkCreate", { records: [{ siteName: "合法", dirIds: [backendId] }, { siteName: "", dirIds: [backendId] }, { siteName: "也被拒", dirIds: [backendId] }] });
+} catch (e) { bulkError = e; }
+assert(bulkError && /第 2 条/.test(bulkError.message), "错误必须带「第 2 条」下标：" + (bulkError && bulkError.message));
+assert(/站点名称/.test(bulkError.message), "错误保留原字段原因：" + bulkError.message);
+assert(siteCountNow() === bulkBefore + 3, "非法批次零写入");
+
+// 3) dryRun：只预演，库内不变、不发事件。
+const dryEventsBefore = events.filter(function (e) { return e.event === "sites-changed"; }).length;
+bulk = call("sites.bulkCreate", { records: [{ siteName: "预演一", dirIds: [backendId] }, { siteName: "预演二", dirIds: [lifeId], tagIds: ["tag-work"] }], dryRun: true });
+assert(bulk.dryRun === true && bulk.created === 0 && bulk.wouldCreate === 2, "dryRun 回执");
+assert(bulk.sites.every(function (x) { return !x.id && x.dryRun === true; }), "dryRun 不返回真实 id");
+assert(siteCountNow() === bulkBefore + 3, "dryRun 零写入");
+assert(events.filter(function (e) { return e.event === "sites-changed"; }).length === dryEventsBefore, "dryRun 不发事件");
+
+// 4) 标签域不可用但带了 tagIds：整批拒绝（不是静默丢标签）。
+tagAddon = false;
+bulkError = null;
+try {
+  call("sites.bulkCreate", { records: [{ siteName: "无标签域", dirIds: [backendId], tagIds: ["tag-work"] }] });
+} catch (e) { bulkError = e; }
+tagAddon = true;
+assert(bulkError && /标签/.test(bulkError.message), "标签域不可用时整批拒绝：" + (bulkError && bulkError.message));
+assert(siteCountNow() === bulkBefore + 3, "标签域拒绝时零写入");
+
+// 5) 入参与上限守卫。
+bulkError = null;
+try { call("sites.bulkCreate", { records: [] }); } catch (e) { bulkError = e; }
+assert(bulkError && /records/.test(bulkError.message), "空批次报错");
+bulkError = null;
+try { call("sites.bulkCreate", { records: [{ siteName: "x", dirIds: [backendId] }].concat(new Array(200).fill({ siteName: "y", dirIds: [backendId] })) }); } catch (e) { bulkError = e; }
+assert(bulkError && /200/.test(bulkError.message), "超过 200 条拒绝：" + (bulkError && bulkError.message));
+assert(defs["sites.bulkCreate"], "sites.bulkCreate 已注册");
+
 // 客户端契约：根节点行不再渲染、移动模式开关复用共享控件、根级放置区与拖拽语义存在。
 // 客户端已按目录树/弹窗/主体拆分（client.src.cjs 只剩注册），断言按整包拼接读取，避免拆一次就误报。
 const clientSrc = ["client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]

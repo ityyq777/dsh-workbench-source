@@ -86,7 +86,7 @@ function tagRow(row) {
   };
 }
 
-function tagsOn(api, db) {
+export function tagsOn(api, db) {
   if (!hasTagDomain(db)) return false;
   if (api && typeof api.hasAddon === "function") return api.hasAddon("wb-addon-tags") === true;
   // 旧壳没有 hasAddon 时退回表探测；客户端还会用 host.addons 再判一次。
@@ -233,35 +233,43 @@ function validateTagIds(db, tagIds, tagsAvailable) {
   return rows;
 }
 
-function createSite(db, args, origin, api, tagsAvailable) {
+/**
+ * 校验一条站点入参并给出「可直接落库的计划」。
+ * 批量创建复用它，保证批量与单条走同一套校验与默认值口径。
+ */
+export function planSiteRecord(db, args, tagsAvailable) {
   const siteName = validateSiteName(args.siteName !== undefined ? args.siteName : args.name);
   const description = validateDescription(args.description);
   const links = checkLinkLimit(db, normalizeLinks(args.siteLinks !== undefined ? args.siteLinks : args.links));
-  const nodes = normalizeDirIds(db, args.dirIds !== undefined ? args.dirIds : args.dirIds);
+  const nodes = normalizeDirIds(db, args.dirIds);
   const tags = validateTagIds(db, normalizeTagIds(args.tagIds), tagsAvailable);
   const bindableDefault = Number(configValues(db)["form.defaultBindable"]) === 0 ? 0 : 1;
   const bindable = args.bindable === undefined
     ? bindableDefault
     : (args.bindable === 0 || args.bindable === "0" || args.bindable === false ? 0 : 1);
-  const ts = now();
+  return { siteName: siteName, description: description, links: links, nodes: nodes, tags: tags, bindable: bindable };
+}
+
+/**
+ * 把一条已校验的计划写进库（调用方负责事务边界），返回新站点 id。
+ * `options.insideSource` 原样传给标签映射层：批量时整批只判一次来源门禁。
+ */
+export function insertSiteRow(db, plan, ts, origin, tagsAvailable, options) {
   const id = newId();
-  const row = {
-    id: id,
-    site_name: siteName,
-    description: description,
-    bindable: bindable,
-    site_link: encodeLinks(links),
-    created_at: ts,
-    updated_at: ts,
-    deleted_at: null,
-    rev: 1,
-  };
+  db.prepare(
+    "INSERT INTO " + SITE_TABLE + "(id,site_name,description,bindable,site_link,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?,?,?)",
+  ).run(id, plan.siteName, plan.description, plan.bindable, encodeLinks(plan.links), ts, ts, null, 1);
+  replaceDirMappings(db, id, plan.nodes, ts, origin);
+  replaceTagMappings(db, id, plan.tags, ts, origin, tagsAvailable, options);
+  return id;
+}
+
+function createSite(db, args, origin, api, tagsAvailable) {
+  const plan = planSiteRecord(db, args, tagsAvailable);
+  const ts = now();
+  let id = "";
   tx(db, function () {
-    db.prepare(
-      "INSERT INTO " + SITE_TABLE + "(id,site_name,description,bindable,site_link,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?,?,?)",
-    ).run(id, row.site_name, row.description, row.bindable, row.site_link, ts, ts, null, 1);
-    replaceDirMappings(db, id, nodes, ts, origin);
-    replaceTagMappings(db, id, tags, ts, origin, tagsAvailable);
+    id = insertSiteRow(db, plan, ts, origin, tagsAvailable);
   });
   api.emit("sites-changed", { id: id, op: "create" });
   return { site: enrichSite(db, db.prepare("SELECT * FROM " + SITE_TABLE + " WHERE id=?").get(id), tagsAvailable) };

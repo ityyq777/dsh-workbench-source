@@ -177,7 +177,8 @@
         "sync.js": "infra/sync.js",
         "infra/vault-link.js": "infra/vault-link.js",
         "tagging/source.js": "tagging/source.js",
-        "domain/vault-groups.js": "domain/vault-groups.js"
+        "domain/vault-groups.js": "domain/vault-groups.js",
+        "sites-bulk.js": "domain/sites-bulk.js"
       }
     },
     "sites/client": {

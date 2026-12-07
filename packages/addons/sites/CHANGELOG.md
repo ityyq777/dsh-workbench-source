@@ -1,7 +1,19 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.18.14 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.19.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.19.0 — 2026-12-07
+
+- 新增 `sites.bulkCreate`：一次事务批量创建站点，整批全成或全不成。入参
+  `records[{ siteName, description?, siteLinks?, dirIds, tagIds?, bindable? }]` 复用
+  `sites.create` 的校验与默认值口径（`planSiteRecord` / `insertSiteRow`），`dryRun` 只预演不写库。
+- 批量语义：单批上限 200 条；先整批校验再写入，任意一条不合法即整批拒绝、库内零写入，错误带
+  「第 N 条记录不合法」下标与原字段原因；标签来源门禁整批只判一次（`withTagSource` 包住整批），
+  带 `tagIds` 而标签域不可用时整批拒绝而非静默丢标签；提交后只发一次
+  `sites-changed { op: "bulkCreate", ids, count }`，回执 `{ created, sites: [{ id, siteName, dirIds, tagIds }] }`。
+- 单条 `sites.create` 行为不变，只是内部拆成「校验计划 + 写入」两步供批量复用；新增源码
+  `lib/domain/sites-bulk.js` 并登记 `scripts/structure-map.json`。
 
 ## 1.18.14 — 2026-12-06
 

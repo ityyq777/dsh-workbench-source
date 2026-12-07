@@ -62,9 +62,15 @@ export function ensureSiteTagSource(db, log) {
   }
 }
 
-/** 全量替换某个站点的标签（写入门禁：来源必须恰好注册一次）。 */
-export function replaceTagMappings(db, siteId, tags, ts, origin, tagsAvailable) {
+/**
+ * 全量替换某个站点的标签（写入门禁：来源必须恰好注册一次）。
+ *
+ * `options.insideSource` 供批量写入使用：外层已经整批走过一次 `withTagSource`，
+ * 这里不再逐条重复判门禁（判据一样，但整批只查一次注册表，也避免逐条报错口径不一）。
+ */
+export function replaceTagMappings(db, siteId, tags, ts, origin, tagsAvailable, options) {
   if (!tagsAvailable || !hasTagDomain(db)) return;
+  if (options && options.insideSource) return writeTagMappings(db, siteId, tags, ts, origin);
   return withTagSource(db, TAG_SOURCE, function () {
     return writeTagMappings(db, siteId, tags, ts, origin);
   });
