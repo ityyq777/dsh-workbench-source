@@ -4,6 +4,7 @@
  * 用法：node scripts/test-tags-ui.mjs（需先 pnpm build:clients）
  */
 import { readFileSync } from "node:fs";
+import { installSharedTable } from "./shared/shared-table.mjs";
 import { join } from "node:path";
 import { createContext, runInContext } from "node:vm";
 
@@ -133,6 +134,8 @@ const sandbox = {
 };
 sandbox.window = sandbox;
 createContext(sandbox);
+// 插件产物里的共享控件走 window.__WB_SHARED__，Node 里没有宿主，这里挂同一份实现。
+installSharedTable(sandbox, { react: React, "react/jsx-runtime": { jsx: React.createElement, jsxs: React.createElement, Fragment: "Fragment" } }, { document });
 
 // —— 假的宿主桥：记录 registerAddon ——
 sandbox.__WB_HOST__ = { registerAddon: (mod) => { sandbox.__registered = mod; }, slots: {}, api: {} };

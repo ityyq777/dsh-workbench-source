@@ -4,6 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
+import { installSharedTable } from "./shared/shared-table.mjs";
 
 function reactStub() {
   const createElement = (type, props, ...children) => ({ type, props: props || {}, children });
@@ -39,6 +40,8 @@ const sandbox = {
 };
 sandbox.window = sandbox;
 createContext(sandbox);
+// 插件产物里的共享控件走 window.__WB_SHARED__，Node 里没有宿主，挂同一份实现。
+installSharedTable(sandbox, { react, "react/jsx-runtime": jsx }, { document });
 const errors = [];
 const origError = console.error;
 console.error = (...a) => { errors.push(a.join(" ")); origError(...a); };

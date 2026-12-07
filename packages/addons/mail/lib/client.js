@@ -1023,1175 +1023,115 @@ var require_icons2 = __commonJS({
   }
 });
 
-// packages/addons/lib/switch.cjs
+// wb-shared:switch
 var require_switch = __commonJS({
-  "packages/addons/lib/switch.cjs"(exports2, module2) {
-    "use strict";
-    var SWITCH_STYLES = [
-      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted);cursor:pointer;user-select:none;border-radius:999px}",
-      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
-      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
-      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
-      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent)}",
-      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
-      ".wbctl-switch-text{white-space:nowrap}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
-    ];
-    function Switch(props) {
-      var h = props.h;
-      var on = props.checked === true || props.checked === "true";
-      var disabled = !!props.disabled;
-      var text = props.label;
-      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
-      return h(
-        "button",
-        {
-          type: "button",
-          role: "switch",
-          "aria-checked": on ? "true" : "false",
-          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title,
-          "aria-label": text ? void 0 : props.ariaLabel,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onChange === "function") props.onChange(!on);
-          }
-        },
-        h(
-          "span",
-          { className: "wbctl-switch-track", "aria-hidden": "true" },
-          h("span", { className: "wbctl-switch-knob" })
-        ),
-        text ? h("span", { className: "wbctl-switch-text" }, text) : null
-      );
+  "wb-shared:switch"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = { Switch, styles: SWITCH_STYLES };
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["switch"];
   }
 });
 
-// packages/addons/lib/number-field.cjs
+// wb-shared:number-field
 var require_number_field = __commonJS({
-  "packages/addons/lib/number-field.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var NUM = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
-    var TEXT = {
-      zh: {
-        required: "\u8BF7\u586B\u5199\u6570\u5B57",
-        invalid: "\u8BF7\u8F93\u5165\u6570\u5B57",
-        integer: "\u9700\u8981\u662F\u6574\u6570",
-        min: "\u4E0D\u80FD\u5C0F\u4E8E {min}",
-        max: "\u4E0D\u80FD\u5927\u4E8E {max}",
-        range: "\u9700\u8981\u5728 {min}\u2013{max} \u4E4B\u95F4",
-        step: "\u9700\u8981\u662F {step} \u7684\u500D\u6570",
-        unit: "\u5355\u4F4D"
-      },
-      en: {
-        required: "Please enter a number",
-        invalid: "Please enter a number",
-        integer: "Must be a whole number",
-        min: "Must be at least {min}",
-        max: "Must be at most {max}",
-        range: "Must be between {min} and {max}",
-        step: "Must be a multiple of {step}",
-        unit: "unit"
-      }
-    };
-    function messages(lang) {
-      return lang === "en" ? TEXT.en : TEXT.zh;
+  "wb-shared:number-field"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function fill(text, vars) {
-      return String(text).replace(/\{(\w+)\}/g, function(m, key) {
-        return vars && vars[key] !== void 0 ? String(vars[key]) : m;
-      });
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function validateNumber(raw, opts) {
-      var o = opts || {};
-      var M = messages(o.lang);
-      var text = raw === null || raw === void 0 ? "" : String(raw).trim();
-      if (text === "") {
-        return o.allowEmpty ? { ok: true, value: null, error: "" } : { ok: false, value: null, error: M.required };
-      }
-      if (!NUM.test(text)) return { ok: false, value: null, error: M.invalid };
-      var n = Number(text);
-      if (!isFinite(n)) return { ok: false, value: null, error: M.invalid };
-      if (o.integer && Math.round(n) !== n) return { ok: false, value: null, error: M.integer };
-      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
-      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
-      if (hasMin && hasMax && n >= o.min && n <= o.max) {
-      } else if (hasMin && hasMax) {
-        return { ok: false, value: null, error: fill(M.range, { min: o.min, max: o.max }) };
-      } else if (hasMin && n < o.min) {
-        return { ok: false, value: null, error: fill(M.min, { min: o.min }) };
-      } else if (hasMax && n > o.max) {
-        return { ok: false, value: null, error: fill(M.max, { max: o.max }) };
-      }
-      if (o.step && Number(o.step) > 0) {
-        var q = n / Number(o.step);
-        if (Math.abs(q - Math.round(q)) > 1e-9) {
-          return { ok: false, value: null, error: fill(M.step, { step: o.step }) };
-        }
-      }
-      return { ok: true, value: n, error: "" };
-    }
-    function rangeHint(opts, lang) {
-      var o = opts || {};
-      var M = messages(lang);
-      var en = lang === "en";
-      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
-      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
-      var parts = [];
-      if (hasMin && hasMax) parts.push(String(o.min) + "\u2013" + String(o.max));
-      else if (hasMin) parts.push((en ? "\u2265 " : "\u2265 ") + String(o.min));
-      else if (hasMax) parts.push((en ? "\u2264 " : "\u2264 ") + String(o.max));
-      if (o.integer) parts.push(en ? "whole numbers" : "\u6574\u6570");
-      else if (o.step && Number(o.step) > 0) parts.push((en ? "step " : "\u6B65\u957F ") + String(o.step));
-      return parts.join(en ? ", " : "\uFF0C");
-    }
-    function NumberField(props) {
-      var h = props.h || React.createElement;
-      var lang = props.lang;
-      var M = messages(lang);
-      var text = props.value === null || props.value === void 0 ? "" : String(props.value);
-      var draftS = React.useState(text);
-      var draft = draftS[0];
-      var setDraft = draftS[1];
-      var focusS = React.useState(false);
-      var focused = focusS[0];
-      var setFocused = focusS[1];
-      var errS = React.useState("");
-      var err = errS[0];
-      var setErr = errS[1];
-      var lastRef = React.useRef(text);
-      var skipBlurRef = React.useRef(false);
-      React.useEffect(
-        function() {
-          if (focused) return;
-          if (lastRef.current === text) return;
-          lastRef.current = text;
-          setDraft(text);
-          setErr("");
-        },
-        [text, focused]
-      );
-      function commit(raw) {
-        var r = validateNumber(raw, props);
-        if (!r.ok) {
-          setErr(r.error);
-          if (typeof props.onValidChange === "function") props.onValidChange(false, r.error);
-          return false;
-        }
-        setErr("");
-        if (typeof props.onValidChange === "function") props.onValidChange(true, "");
-        var cur = props.value === null || props.value === void 0 ? null : Number(props.value);
-        if (r.value !== cur) {
-          lastRef.current = r.value === null ? "" : String(r.value);
-          if (typeof props.onCommit === "function") props.onCommit(r.value);
-        }
-        return true;
-      }
-      var hint = props.hint !== void 0 ? props.hint : rangeHint(props, lang);
-      var shown = props.hint === false ? "" : hint;
-      return h(
-        "span",
-        { className: "wbctl-num" + (props.wide ? " is-wide" : "") + (props.className ? " " + props.className : "") },
-        h(
-          "span",
-          { className: "wbctl-num-box" },
-          h("input", {
-            className: "wbctl-num-input" + (err ? " is-invalid" : ""),
-            type: "text",
-            inputMode: props.integer || Number(props.step) === 1 ? "numeric" : "decimal",
-            value: draft,
-            disabled: !!props.disabled,
-            placeholder: props.placeholder,
-            title: props.title,
-            "aria-label": props.ariaLabel,
-            "aria-invalid": err ? "true" : void 0,
-            onFocus: function() {
-              setFocused(true);
-            },
-            onChange: function(e) {
-              setDraft(e.target.value);
-              if (err) setErr("");
-              if (typeof props.onDraft === "function") props.onDraft(e.target.value);
-            },
-            onBlur: function() {
-              setFocused(false);
-              if (skipBlurRef.current) {
-                skipBlurRef.current = false;
-                return;
-              }
-              commit(draft);
-            },
-            onKeyDown: function(e) {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                if (e.target && e.target.blur) e.target.blur();
-              } else if (e.key === "Escape") {
-                e.preventDefault();
-                skipBlurRef.current = true;
-                setDraft(text);
-                setErr("");
-                if (e.target && e.target.blur) e.target.blur();
-              }
-            }
-          }),
-          props.unit ? h("span", { className: "wbctl-num-unit" }, props.unit) : null
-        ),
-        err ? h("span", { className: "wbctl-num-err", role: "alert" }, err) : shown ? h("span", { className: "wbctl-num-hint" }, shown) : null
-      );
-    }
-    var NUMBER_STYLES = [
-      ".wbctl-num{display:inline-flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}",
-      ".wbctl-num.is-wide{display:flex;width:100%}",
-      ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
-      ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
-      ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
-      ".wbctl-num-input:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
-      ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
-      ".wbctl-num-input.is-invalid:focus-visible{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
-      ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
-      ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
-      ".wbctl-num-err{color:var(--wb-danger);font-size:11px;line-height:1.4}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-num-input{transition:none}}"
-    ];
-    module2.exports = {
-      NumberField,
-      validateNumber,
-      rangeHint,
-      messages,
-      styles: NUMBER_STYLES
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["number-field"];
   }
 });
 
-// packages/addons/lib/density-tokens.cjs
-var require_density_tokens = __commonJS({
-  "packages/addons/lib/density-tokens.cjs"(exports2, module2) {
-    "use strict";
-    var CSS = [
-      // 基础尺寸：全仓唯一允许出现控件高度像素的地方。
-      ":root{--wb-ctl-h-xs:22px;--wb-ctl-h-sm:26px;--wb-ctl-h-md:32px;--wb-ctl-h-lg:40px;--wb-ctl-h-xl:46px;--wb-ctl-px-xs:6px;--wb-ctl-px-sm:10px;--wb-ctl-px-md:14px;--wb-ctl-px-lg:18px;--wb-ctl-font-sm:11px;--wb-ctl-font-md:12px;--wb-ctl-font-lg:13px}",
-      // 缺省密度 = comfortable：没有 [data-wb-density] 时（独立预览页、老宿主）也有一组合法映射。
-      ':root,[data-wb-density="comfortable"]{--wb-btn-primary:var(--wb-ctl-h-lg);--wb-btn-toolbar:var(--wb-ctl-h-md);--wb-btn-row:var(--wb-ctl-h-sm);--wb-btn-icon:var(--wb-ctl-h-md);--wb-field-h:var(--wb-ctl-h-md);--wb-gap-block:14px;--wb-font-body:var(--wb-ctl-font-md)}',
-      // 桌面大屏：更紧的间距，控件高度下降一档。
-      '[data-wb-density="compact"]{--wb-btn-primary:var(--wb-ctl-h-md);--wb-btn-toolbar:var(--wb-ctl-h-sm);--wb-btn-row:var(--wb-ctl-h-xs);--wb-btn-icon:var(--wb-ctl-h-sm);--wb-field-h:var(--wb-ctl-h-sm);--wb-gap-block:10px;--wb-font-body:var(--wb-ctl-font-md)}',
-      // 显式声明的宽松档：只放大尺寸与间距，不引入第三套结构。
-      '[data-wb-density="spacious"]{--wb-btn-primary:var(--wb-ctl-h-xl);--wb-btn-toolbar:var(--wb-ctl-h-lg);--wb-btn-row:var(--wb-ctl-h-md);--wb-btn-icon:var(--wb-ctl-h-lg);--wb-field-h:var(--wb-ctl-h-lg);--wb-gap-block:18px;--wb-font-body:var(--wb-ctl-font-lg)}',
-      // 触控底线：粗指针设备上把按钮撑到 32px，宽档（fine pointer）像素不变。
-      '[data-wb-pointer="coarse"] :is(button,[role="button"],input[type="button"],input[type="submit"],select){min-height:var(--wb-ctl-h-md);min-width:var(--wb-ctl-h-sm)}',
-      // 触控端表单控件同样不能低于 32px，否则点按会漏。
-      '[data-wb-pointer="coarse"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){min-height:var(--wb-ctl-h-md)}'
-    ].join("\n");
-    module2.exports = CSS;
-  }
-});
-
-// packages/addons/lib/client-base-styles.cjs
+// wb-shared:client-base-styles
 var require_client_base_styles = __commonJS({
-  "packages/addons/lib/client-base-styles.cjs"(exports2, module2) {
-    "use strict";
-    var DENSITY = require_density_tokens();
-    var SECRET_FIELD = [
-      ".wb-secret-field{position:relative;display:flex;align-items:center;min-width:0}",
-      ".wb-secret-field input{flex:1 1 auto;min-width:0;padding-right:34px}",
-      // 多行（textarea）：眼睛仍然贴右侧居中，右侧留出 34px 让每一行都不压到按钮；高度可纵向拖。
-      ".wb-secret-field textarea{flex:1 1 auto;min-width:0;padding-right:34px;resize:vertical;min-height:76px;line-height:1.5;white-space:pre-wrap}",
-      ".wb-eye{position:absolute;right:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;padding:4px;color:var(--wb-muted);cursor:pointer}",
-      ".wb-eye:hover:not(:disabled){color:var(--wb-accent);background:color-mix(in srgb, var(--wb-accent) 12%, transparent)}",
-      ".wb-eye:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wb-eye:disabled{opacity:.45;cursor:not-allowed}"
-    ];
-    module2.exports = function baseStyles(prefix) {
-      var p = String(prefix || "wb");
-      var s = "." + p;
-      return [DENSITY].concat(SECRET_FIELD, STATE_STYLES(p), [
-        // 视图根容器：填满 wb-view-host 的剩余高度，自己可以有滚动能力（页面里没有内部滚动槽时它就是唯一滚动层）。
-        // 不再写 height:100%：父级是 flex 列时 flex:1 才能正确解析，写死 100% 在 auto 高度父级里会被忽略。
-        s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;flex:1;min-height:0;box-sizing:border-box}",
-        s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
-        s + "-title{font-size:16px;font-weight:650;margin:0}",
-        s + "-sub{font-size:12px;color:var(--wb-muted);margin:2px 0 0}",
-        s + "-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}",
-        s + "-card{border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:12px}",
-        s + "-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}",
-        s + "-kpi{font-size:22px;font-weight:700;line-height:1.2}" + s + "-kpi-label{font-size:12px;color:var(--wb-muted)}",
-        s + "-table{width:100%;border-collapse:collapse;font-size:12px}" + s + "-table th," + s + "-table td{padding:7px 8px;border-bottom:1px solid var(--wb-border);text-align:left;vertical-align:top}",
-        s + "-table th{font-weight:600;color:var(--wb-muted);white-space:nowrap}",
-        // 按钮尺寸只引用语义 token：具体多大由密度层决定，插件不再各写一遍 padding。
-        s + "-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:7px;min-height:var(--wb-btn-toolbar,26px);padding:0 var(--wb-ctl-px-sm,10px);font-size:var(--wb-ctl-font-md,12px);line-height:1.1;cursor:pointer}",
-        s + "-btn:hover:not(:disabled){border-color:var(--wb-accent)}" + s + "-btn:disabled{opacity:.5;cursor:default}",
-        s + "-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted)}",
-        s + "-btn.danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 35%,transparent)}",
-        s + "-field{display:flex;flex-direction:column;gap:4px;font-size:12px}" + s + "-label{font-weight:600}",
-        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border);border-radius:7px;min-height:var(--wb-field-h,26px);padding:0 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:0}",
-        s + "-hint{color:var(--wb-muted);font-size:11px}" + s + "-notice{padding:8px 10px;border-radius:8px;font-size:12px;background:color-mix(in oklab,var(--wb-accent) 9%,transparent);color:var(--dsw-alias-label-primary,inherit)}",
-        s + "-notice.error{background:color-mix(in oklab,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}" + s + "-notice.ok{background:color-mix(in oklab,var(--wb-ok) 10%,transparent);color:var(--wb-ok)}",
-        s + "-empty{padding:18px;text-align:center;color:var(--wb-muted);font-size:12px;border:1px dashed var(--wb-border);border-radius:8px}",
-        s + "-pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;background:color-mix(in oklab,currentColor 7%,transparent);color:inherit}",
-        s + "-pill.ok{background:color-mix(in oklab,var(--wb-ok) 12%,transparent);color:var(--wb-ok)}" + s + "-pill.error{background:color-mix(in oklab,var(--wb-danger) 12%,transparent);color:var(--wb-danger)}" + s + "-pill.warn{background:color-mix(in oklab,var(--wb-warn) 14%,transparent);color:var(--wb-warn)}",
-        s + "-json{margin:0;padding:8px;background:color-mix(in oklab,currentColor 4%,transparent);border-radius:8px;font-size:11px;max-height:240px;overflow:auto}",
-        s + "-muted{color:var(--wb-muted)}" + s + "-link{color:var(--wb-accent);cursor:pointer;text-decoration:none}",
-        s + "-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}",
-        // 窄屏：页面容器不再自带左右内边距（宿主的 .wb-immersive-main 已经给过），
-        // 卡片与栅格收紧，把宽度尽量留给内容——窄屏下两侧留白比桌面更影响可读性。
-        // 窄档不加整段媒体查询：宿主编译出的 data-wb-lt* 属性就是「可用宽度 < N」的布尔事实，
-        // 这样阈值只出现在宿主一处，插件与共享层都只表达「窄到什么程度」。
-        ":where([data-wb-lt760]) " + s + "-wrap{padding:0 0 8px;gap:10px}:where([data-wb-lt760]) " + s + "-card{padding:12px;border-radius:10px}:where([data-wb-lt760]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}:where([data-wb-lt760]) " + s + "-form{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) " + s + "-title{font-size:15px}:where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text ." + s + "-btn-label{display:none}:where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text{padding-left:8px;padding-right:8px}:where([data-wb-lt760]) " + s + "-table-wrap{overflow-x:auto;max-width:100%}:where([data-wb-lt760]) " + s + "-table{width:max-content;min-width:100%}button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}:where([data-wb-lt420]) " + s + "-wrap{padding:0 0 6px}:where([data-wb-lt420]) " + s + "-card{padding:10px}:where([data-wb-lt420]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}"
-      ]);
-    };
-    module2.exports.secretFieldStyles = SECRET_FIELD;
-    function STATE_STYLES(p) {
-      var s = "." + p;
-      return [
-        s + "-table tbody tr{transition:background .14s ease}",
-        s + "-table tbody tr:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
-        s + "-list-row:hover," + s + "-row-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
-        s + "-list-row:focus-visible," + s + "-row-item:focus-visible," + s + "-item:focus-visible," + s + "-btn:focus-visible," + s + "-icon-btn:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-        s + "-input:focus-visible," + s + "-select:focus-visible," + s + "-textarea:focus-visible," + s + "-field input:focus-visible," + s + "-field select:focus-visible," + s + "-field textarea:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 18%,transparent)}"
-      ];
+  "wb-shared:client-base-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["client-base-styles"];
   }
 });
 
-// packages/addons/lib/vault-lock.cjs
+// wb-shared:vault-lock
 var require_vault_lock = __commonJS({
-  "packages/addons/lib/vault-lock.cjs"(exports2, module2) {
-    "use strict";
-    var POLL_MS = 4e3;
-    function create(options) {
-      var cfg = options || {};
-      var prefix = String(cfg.prefix || "wb");
-      var wrapClass = String(cfg.wrapClass || prefix);
-      var lock = {
-        POLL_MS: Number(cfg.pollMs) > 0 ? Number(cfg.pollMs) : POLL_MS,
-        prefix,
-        use,
-        Panel,
-        styles
-      };
-      function use(opts) {
-        var React = opts.React;
-        var api = opts.api;
-        var C = opts.C;
-        var every = Number(opts.pollMs) > 0 ? Number(opts.pollMs) : Number(lock.POLL_MS) || POLL_MS;
-        var action = opts.action || "vault.status";
-        var st = React.useState({ ready: false, locked: true, initialized: false, error: "" });
-        var tick = React.useState(0);
-        function read() {
-          return C.call(api, action).then(function(data) {
-            st[1](function(old) {
-              var next = {
-                ready: true,
-                locked: !(data && data.locked === false),
-                initialized: !!(data && data.initialized),
-                error: ""
-              };
-              if (old.ready === next.ready && old.locked === next.locked && old.initialized === next.initialized && !old.error) return old;
-              return next;
-            });
-          }).catch(function(e) {
-            st[1](function(old) {
-              return Object.assign({}, old, { ready: true, locked: true, error: C.errText(e) });
-            });
-          });
-        }
-        React.useEffect(function() {
-          var alive = true;
-          function poll() {
-            if (alive) read();
-          }
-          poll();
-          var timer = setInterval(poll, every);
-          if (timer && typeof timer.unref === "function") timer.unref();
-          return function() {
-            alive = false;
-            clearInterval(timer);
-          };
-        }, [tick[0]]);
-        return {
-          ready: st[0].ready,
-          locked: st[0].locked,
-          initialized: st[0].initialized,
-          error: st[0].error,
-          refresh: function() {
-            tick[1](tick[0] + 1);
-          }
-        };
-      }
-      function Panel(props) {
-        var h = props.h;
-        var C = props.C;
-        var lang = props.lang === "en" ? "en" : "zh";
-        var Icon2 = props.Icon || cfg.Icon || null;
-        function pick(custom, fallback) {
-          var v = custom !== void 0 ? custom : fallback;
-          if (v && typeof v === "object") return v[lang] || v.zh || v.en || "";
-          return v || "";
-        }
-        return h(
-          "div",
-          { className: props.wrapClass || wrapClass },
-          h(
-            "div",
-            { className: prefix + "-lock-card", role: "status", "aria-live": "polite" },
-            Icon2 ? h(Icon2, { size: 22, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-lock-ico" }) : null,
-            h("div", { className: prefix + "-lock-title" }, pick(props.title, cfg.title)),
-            h("div", { className: prefix + "-muted" }, pick(props.hint, cfg.hint)),
-            props.error ? h(C.Notice, { h, kind: "error", text: props.error }) : null
-          )
-        );
-      }
-      function styles() {
-        return [
-          "." + prefix + "-lock-card{max-width:560px;margin:28px auto;padding:26px 24px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
-          "." + prefix + "-lock-ico{color:var(--wb-muted)}",
-          "." + prefix + "-lock-title{font-size:15px;font-weight:600}"
-        ];
-      }
-      return lock;
+  "wb-shared:vault-lock"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Avault-lock \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = { create, POLL_MS };
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "vault-lock")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 vault-lock\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["vault-lock"];
   }
 });
 
-// packages/addons/lib/disclosure-styles.cjs
+// wb-shared:icon-label
+var require_icon_label2 = __commonJS({
+  "wb-shared:icon-label"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aicon-label \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "icon-label")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 icon-label\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["icon-label"];
+  }
+});
+
+// wb-shared:disclosure-styles
 var require_disclosure_styles = __commonJS({
-  "packages/addons/lib/disclosure-styles.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = [
-      ".wb-disc{min-width:0;border:0;padding:0;margin:0}",
-      // 原生 details/summary 保留键盘与无障碍语义，这里只接管观感：去掉默认三角并铺满整行。
-      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px;border-radius:7px}",
-      ".wb-disc>summary::-webkit-details-marker{display:none}",
-      '.wb-disc>summary::marker{content:""}',
-      ".wb-disc>summary:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
-      ".wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent,var(--dsw-alias-brand-primary,Highlight));outline-offset:2px}",
-      ".wb-disc-chev{flex:0 0 auto;width:14px;height:14px;transition:transform 160ms ease}",
-      ".wb-disc[open]>summary .wb-disc-chev{transform:rotate(90deg)}",
-      ".wb-disc-title{min-width:0;overflow-wrap:anywhere}",
-      ".wb-disc-meta{font-weight:400;font-size:12px;color:var(--wb-muted,var(--dsw-alias-label-tertiary,GrayText))}",
-      ".wb-disc-body{margin-top:8px;min-width:0;animation:wb-disc-in 160ms ease}",
-      "@keyframes wb-disc-in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}",
-      "@media(prefers-reduced-motion:reduce){.wb-disc-chev{transition:none}.wb-disc-body{animation:none}}"
-    ].join("\n");
+  "wb-shared:disclosure-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["disclosure-styles"];
   }
 });
 
-// packages/addons/lib/gestures.cjs
-var require_gestures = __commonJS({
-  "packages/addons/lib/gestures.cjs"(exports2, module2) {
-    "use strict";
-    var LONG_PRESS_MS = 500;
-    var LONG_PRESS_TOLERANCE = 10;
-    var PULL_THRESHOLD = 60;
-    var PULL_MAX = 120;
-    var PULL_RESISTANCE = 0.55;
-    var SWIPE_BACK_DISTANCE = 80;
-    var SWIPE_BACK_VELOCITY = 0.5;
-    var SWIPE_BACK_EDGE = 48;
-    function longPressDecision(input) {
-      var elapsed = Number(input && input.elapsed) || 0;
-      var moved = Number(input && input.moved) || 0;
-      var ms = Number(input && input.ms) > 0 ? Number(input.ms) : LONG_PRESS_MS;
-      var tolerance = Number(input && input.tolerance) > 0 ? Number(input.tolerance) : LONG_PRESS_TOLERANCE;
-      return elapsed >= ms && moved <= tolerance;
-    }
-    function pullDecision(input) {
-      var dy = Number(input && input.dy) || 0;
-      var atTop = !(input && input.atTop === false);
-      var threshold = Number(input && input.threshold) > 0 ? Number(input.threshold) : PULL_THRESHOLD;
-      var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
-      if (!atTop || dy <= 0) return { distance: 0, trigger: false };
-      var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
-      return { distance, trigger: dy >= threshold };
-    }
-    function swipeBackDecision(input) {
-      var dx = Number(input && input.dx) || 0;
-      var dy = Number(input && input.dy) || 0;
-      var velocity = Number(input && input.velocity) || 0;
-      var distance = Number(input && input.distance) > 0 ? Number(input.distance) : SWIPE_BACK_DISTANCE;
-      var minVelocity = Number(input && input.velocityThreshold) > 0 ? Number(input.velocityThreshold) : SWIPE_BACK_VELOCITY;
-      if (dx <= 0) return false;
-      if (Math.abs(dy) > dx) return false;
-      return dx >= distance || velocity >= minVelocity;
-    }
-    function followOffset(dx, width) {
-      var limit = Math.max(80, (Number(width) || 360) / 3);
-      return Math.max(0, Math.min(limit, Math.round(Number(dx) || 0)));
-    }
-    function useLongPress(React, options) {
-      var opts = options || {};
-      var ref = React.useRef ? React.useRef(null) : { current: null };
-      var firedRef = React.useRef ? React.useRef(false) : { current: false };
-      var state = React.useState(false);
-      var pressing = state[0], setPressing = state[1];
-      function clear() {
-        var st = ref.current;
-        if (st && st.timer) {
-          clearTimeout(st.timer);
-          st.timer = null;
-        }
-        ref.current = null;
-        if (pressing) setPressing(false);
-      }
-      React.useEffect(function() {
-        return clear;
-      }, []);
-      function onPointerDown(event) {
-        if (opts.disabled) return;
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        firedRef.current = false;
-        var timer = setTimeout(function() {
-          var st = ref.current;
-          if (!st) return;
-          firedRef.current = true;
-          setPressing(true);
-          st.timer = null;
-          if (typeof opts.onLongPress === "function") opts.onLongPress({ clientX: st.x, clientY: st.y, target: st.target });
-        }, Number(opts.ms) > 0 ? Number(opts.ms) : LONG_PRESS_MS);
-        ref.current = { x: event.clientX, y: event.clientY, target: event.currentTarget, timer };
-      }
-      function onPointerMove(event) {
-        var st = ref.current;
-        if (!st) return;
-        var moved = Math.abs(event.clientX - st.x) + Math.abs(event.clientY - st.y);
-        var tolerance = Number(opts.tolerance) > 0 ? Number(opts.tolerance) : LONG_PRESS_TOLERANCE;
-        if (moved <= tolerance) return;
-        if (st.timer) clearTimeout(st.timer);
-        ref.current = null;
-      }
-      function onPointerUp() {
-        clear();
-      }
-      function onPointerCancel() {
-        clear();
-      }
-      return {
-        pressing,
-        /** 取一次「刚刚发生过长按」并复位：用于在 onClick 里吞掉长按之后紧跟的点击。 */
-        consume: function() {
-          var fired = firedRef.current;
-          firedRef.current = false;
-          return fired;
-        },
-        handlers: {
-          onPointerDown,
-          onPointerMove,
-          onPointerUp,
-          onPointerCancel,
-          onPointerLeave: onPointerUp
-        }
-      };
-    }
-    function usePullToRefresh(React, options) {
-      var opts = options || {};
-      var startRef = React.useRef ? React.useRef(null) : { current: null };
-      var pullState = React.useState(0);
-      var pull = pullState[0], setPull = pullState[1];
-      var refreshState = React.useState(false);
-      var refreshing = refreshState[0], setRefreshing = refreshState[1];
-      function containerOf(event) {
-        return opts.containerRef && opts.containerRef.current || event.currentTarget;
-      }
-      function onPointerDown(event) {
-        if (opts.disabled || refreshing) return;
-        var node = containerOf(event);
-        var atTop = !node || node.scrollTop <= 0;
-        startRef.current = { y: event.clientY, x: event.clientX, atTop };
-      }
-      function onPointerMove(event) {
-        var st = startRef.current;
-        if (!st) return;
-        var dy = event.clientY - st.y;
-        var dx = event.clientX - st.x;
-        if (Math.abs(dx) > Math.abs(dy)) {
-          startRef.current = null;
-          setPull(0);
-          return;
-        }
-        var verdict = pullDecision({ dy, atTop: st.atTop, threshold: opts.threshold, max: opts.max });
-        setPull(verdict.distance);
-        st.trigger = verdict.trigger;
-      }
-      function onPointerUp() {
-        var st = startRef.current;
-        startRef.current = null;
-        if (!st || !st.trigger) {
-          setPull(0);
-          return;
-        }
-        setRefreshing(true);
-        setPull(Number(opts.threshold) > 0 ? Number(opts.threshold) : PULL_THRESHOLD);
-        var result = null;
-        try {
-          result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
-        } catch (error) {
-          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
-        }
-        var done = function() {
-          setRefreshing(false);
-          setPull(0);
-        };
-        if (result && typeof result.then === "function") result.then(done, done);
-        else done();
-      }
-      return {
-        pull,
-        refreshing,
-        handlers: {
-          onPointerDown,
-          onPointerMove,
-          onPointerUp,
-          onPointerCancel: onPointerUp
-        }
-      };
-    }
-    function useEdgeSwipeBack(React, options) {
-      var opts = options || {};
-      var enabled = opts.enabled !== false;
-      var startRef = React.useRef ? React.useRef(null) : { current: null };
-      var offsetState = React.useState(0);
-      var offset = offsetState[0], setOffset = offsetState[1];
-      function onPointerDown(event) {
-        if (!enabled) return;
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        if (opts.ignoreSelector && event.target && typeof event.target.closest === "function") {
-          if (event.target.closest(opts.ignoreSelector)) return;
-        }
-        var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
-        var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
-        if (event.clientX - rect.left > edge) return;
-        startRef.current = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
-      }
-      function onPointerMove(event) {
-        var st = startRef.current;
-        if (!st) return;
-        var now = Date.now();
-        var dt = now - st.lastAt;
-        if (dt > 0) st.velocity = (event.clientX - st.lastX) / dt;
-        st.lastX = event.clientX;
-        st.lastAt = now;
-        var dx = event.clientX - st.x;
-        if (dx <= 0) {
-          setOffset(0);
-          return;
-        }
-        setOffset(followOffset(dx, st.width));
-      }
-      function onPointerUp(event) {
-        var st = startRef.current;
-        startRef.current = null;
-        if (!st) return;
-        var dx = event && typeof event.clientX === "number" ? event.clientX - st.x : 0;
-        var dy = event && typeof event.clientY === "number" ? event.clientY - st.y : 0;
-        var verdict = swipeBackDecision({ dx, dy, velocity: st.velocity, distance: opts.distance, velocityThreshold: opts.velocityThreshold });
-        setOffset(0);
-        if (verdict && typeof opts.onBack === "function") opts.onBack();
-      }
-      return {
-        offset,
-        handlers: enabled ? { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: function() {
-          startRef.current = null;
-          setOffset(0);
-        } } : {}
-      };
-    }
-    module2.exports = {
-      LONG_PRESS_MS,
-      LONG_PRESS_TOLERANCE,
-      PULL_THRESHOLD,
-      PULL_MAX,
-      SWIPE_BACK_DISTANCE,
-      SWIPE_BACK_EDGE,
-      longPressDecision,
-      pullDecision,
-      swipeBackDecision,
-      followOffset,
-      useLongPress,
-      usePullToRefresh,
-      useEdgeSwipeBack
-    };
-  }
-});
-
-// packages/addons/lib/panel-host.cjs
+// wb-shared:panel-host
 var require_panel_host = __commonJS({
-  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
-    "use strict";
-    var gestures = require_gestures();
-    var PANEL_CLOSE_DISTANCE = 96;
-    var PANEL_CLOSE_VELOCITY = 0.5;
-    var STYLES = [
-      // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
-      // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
-      // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
-      ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
-      // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
-      // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
-      ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
-      // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
-      // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
-      // 这里的默认值只用于没量到盒子时的兜底。
-      ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
-      ".wbpanel[data-kind=bottom]{align-items:flex-end}",
-      ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
-      ".wbpanel[data-kind=full]{align-items:stretch}",
-      ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
-      ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
-      ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
-      // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
-      // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
-      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,62%);max-height:92%;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
-      ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
-      // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
-      ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
-      '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
-      ".wbpanel-grab:active{cursor:grabbing}",
-      "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
-      ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
-      ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
-      ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
-      ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
-      ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
-      ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
-      // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
-      // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
-      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
-      // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
-      // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
-      // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
-      ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
-      // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
-      ".wbpanel-body{transition:transform .16s ease-out}",
-      ".wbpanel-body[data-swiping=1]{transition:none}",
-      "@media (prefers-reduced-motion: no-preference){.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
-    ].join("\n");
-    function createStore(initial) {
-      var panels = Array.isArray(initial) ? initial.slice() : [];
-      var listeners = [];
-      var seq = 0;
-      function snapshot() {
-        return panels;
-      }
-      function emit() {
-        var list = listeners.slice();
-        for (var i = 0; i < list.length; i += 1) {
-          try {
-            list[i](panels);
-          } catch (error) {
-            if (typeof console !== "undefined") console.error("[panel-stack] \u8BA2\u9605\u8005\u629B\u9519", error);
-          }
-        }
-      }
-      var store = {
-        /** 当前栈（自底向上）。 */
-        get list() {
-          return panels;
-        },
-        depth: function() {
-          return panels.length;
-        },
-        top: function() {
-          return panels.length ? panels[panels.length - 1] : null;
-        },
-        subscribe: function(fn) {
-          listeners.push(fn);
-          return function() {
-            var index = listeners.indexOf(fn);
-            if (index >= 0) listeners.splice(index, 1);
-          };
-        },
-        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
-        push: function(panel) {
-          if (!panel) return null;
-          var item = panel;
-          if (!item.id) {
-            seq += 1;
-            item = Object.assign({}, panel, { id: "panel-" + seq });
-          }
-          panels = panels.concat([item]);
-          emit();
-          return item;
-        },
-        /**
-         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
-         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
-         */
-        pop: function(id) {
-          if (!panels.length) return null;
-          var index = panels.length - 1;
-          if (id !== void 0 && id !== null) {
-            for (var i = panels.length - 1; i >= 0; i -= 1) {
-              if (panels[i] && panels[i].id === id) {
-                index = i;
-                break;
-              }
-            }
-            if (!panels[index] || panels[index].id !== id) return null;
-          }
-          var removed = panels[index];
-          if (removed && typeof removed.onClose === "function") {
-            try {
-              removed.onClose();
-            } catch (error) {
-              if (typeof console !== "undefined") console.error("[panel-stack] onClose \u629B\u9519", error);
-            }
-          }
-          panels = panels.slice(0, index).concat(panels.slice(index + 1));
-          emit();
-          return removed;
-        },
-        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
-        closeAll: function() {
-          while (panels.length) store.pop();
-        },
-        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
-        replace: function(panel) {
-          if (!panels.length) return store.push(panel);
-          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
-          panels = panels.slice(0, panels.length - 1).concat([item]);
-          emit();
-          return item;
-        },
-        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
-        find: function(id) {
-          for (var i = panels.length - 1; i >= 0; i -= 1) {
-            if (panels[i] && panels[i].id === id) return panels[i];
-          }
-          return null;
-        }
-      };
-      return store;
+  "wb-shared:panel-host"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function usePanels(React, store) {
-      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
-      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
-        return store.list;
-      }) : (function() {
-        var state = React.useState(store.list);
-        React.useEffect(function() {
-          return store.subscribe(function(next) {
-            state[1](next);
-          });
-        }, [store]);
-        return state[0];
-      })();
-      return { list: list || [], depth: (list || []).length };
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function PanelHost(props) {
-      var h = props.h;
-      var React = props.React;
-      var store = props.store;
-      var state = usePanels(React, store);
-      var list = state.list || [];
-      var doc = typeof document !== "undefined" ? document : null;
-      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
-      var locked = React.useRef ? React.useRef(false) : { current: false };
-      var baseRef = React.useRef ? React.useRef(null) : { current: null };
-      var boxState = React.useState(null);
-      var box = boxState[0], setBox = boxState[1];
-      React.useEffect(function() {
-        if (!doc || typeof window === "undefined") return void 0;
-        function containingBlock(el) {
-          var node = el && el.parentElement;
-          while (node && node !== doc.documentElement) {
-            var cs = window.getComputedStyle(node);
-            var will = cs.willChange || "";
-            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
-              return node;
-            }
-            node = node.parentElement;
-          }
-          return null;
-        }
-        function measure() {
-          var base = baseRef.current;
-          if (!base) return;
-          var frame = base.closest ? base.closest(".wb-immersive") : null;
-          var rect = frame ? frame.getBoundingClientRect() : null;
-          if (!rect || rect.width < 1 || rect.height < 1) {
-            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
-          }
-          var block = containingBlock(base);
-          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
-          setBox({
-            left: Math.round(rect.left - origin.left),
-            top: Math.round(rect.top - origin.top),
-            width: Math.round(rect.width),
-            height: Math.round(rect.height)
-          });
-        }
-        measure();
-        window.addEventListener("resize", measure);
-        window.addEventListener("orientationchange", measure);
-        return function() {
-          window.removeEventListener("resize", measure);
-          window.removeEventListener("orientationchange", measure);
-        };
-      }, [doc]);
-      React.useEffect(function() {
-        if (!list.length || !doc) return void 0;
-        function onKey(event) {
-          if (event.key !== "Escape") return;
-          var top = store.top();
-          if (!top) return;
-          if (top.dismissible === false) return;
-          event.stopPropagation();
-          store.pop();
-        }
-        doc.addEventListener("keydown", onKey, true);
-        return function() {
-          doc.removeEventListener("keydown", onKey, true);
-        };
-      }, [list.length, store]);
-      React.useEffect(function() {
-        if (!list.length || !doc) return void 0;
-        var top = store.top();
-        if (!top) return void 0;
-        function surfaceOf() {
-          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
-        }
-        function items() {
-          var surface = surfaceOf();
-          if (!surface) return [];
-          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
-          return Array.prototype.slice.call(list2).filter(function(el) {
-            return el.offsetParent !== null;
-          });
-        }
-        var timer = setTimeout(function() {
-          var surface = surfaceOf();
-          if (!surface) return;
-          if (doc.activeElement && surface.contains(doc.activeElement)) return;
-          var wanted = surface.querySelector("[data-autofocus]");
-          var first = wanted || items()[0];
-          if (first && first.focus) {
-            first.focus();
-            return;
-          }
-          if (surface.focus) {
-            surface.setAttribute("tabindex", "-1");
-            surface.focus();
-          }
-        }, 0);
-        function onTab(event) {
-          if (event.key !== "Tab") return;
-          var surface = surfaceOf();
-          if (!surface) return;
-          var focusables = items();
-          if (!focusables.length) return;
-          var first = focusables[0];
-          var last = focusables[focusables.length - 1];
-          if (!surface.contains(doc.activeElement)) {
-            event.preventDefault();
-            first.focus();
-            return;
-          }
-          if (event.shiftKey && doc.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-            return;
-          }
-          if (!event.shiftKey && doc.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-        doc.addEventListener("keydown", onTab, true);
-        return function() {
-          clearTimeout(timer);
-          doc.removeEventListener("keydown", onTab, true);
-        };
-      }, [list.length, store]);
-      React.useEffect(function() {
-        if (!doc || !doc.body) return void 0;
-        if (list.length && !locked.current) {
-          locked.current = true;
-          lastFocus.current = doc.activeElement || null;
-          doc.body.setAttribute("data-wb-panel-lock", "1");
-          var prev = doc.body.style.overflow;
-          doc.body.style.overflow = "hidden";
-          return function() {
-            doc.body.style.overflow = prev;
-            doc.body.removeAttribute("data-wb-panel-lock");
-            locked.current = false;
-            var back = lastFocus.current;
-            if (back && typeof back.focus === "function") {
-              try {
-                back.focus();
-              } catch (error) {
-              }
-            }
-            lastFocus.current = null;
-          };
-        }
-        return void 0;
-      }, [list.length]);
-      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
-      function grabProps(panel) {
-        return {
-          className: "wbpanel-grab",
-          role: "separator",
-          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
-          onPointerDown: function(event) {
-            var surface = event.currentTarget.parentElement;
-            var layer = surface && surface.parentElement;
-            if (!surface || !layer) return;
-            var box2 = layer.getBoundingClientRect();
-            if (box2.height < 1) return;
-            var saved = dragHeights.current[panel.id];
-            var startH = saved ? saved : box2.height * 0.62;
-            var startY = event.clientY;
-            if (event.currentTarget.setPointerCapture) {
-              try {
-                event.currentTarget.setPointerCapture(event.pointerId);
-              } catch (error) {
-              }
-            }
-            layer.setAttribute("data-resizing", "1");
-            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
-            function move(moveEvent) {
-              var now = Date.now();
-              var dt = now - drag.lastAt;
-              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
-              drag.dy = moveEvent.clientY - startY;
-              drag.lastY = moveEvent.clientY;
-              drag.lastAt = now;
-              var next = startH + (startY - moveEvent.clientY);
-              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
-              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
-            }
-            function end() {
-              layer.removeAttribute("data-resizing");
-              window.removeEventListener("pointermove", move);
-              window.removeEventListener("pointerup", end);
-              window.removeEventListener("pointercancel", end);
-              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
-              if (closed && panel.dismissible !== false) {
-                store.pop(panel.id);
-                return;
-              }
-              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
-            }
-            window.addEventListener("pointermove", move);
-            window.addEventListener("pointerup", end);
-            window.addEventListener("pointercancel", end);
-            event.preventDefault();
-          }
-        };
-      }
-      function swipeBackProps(panel) {
-        if (panel.kind !== "full" && panel.kind !== "right") return {};
-        if (panel.dismissible === false) return {};
-        var start = null;
-        return {
-          onPointerDown: function(event) {
-            if (event.pointerType === "mouse" && event.button !== 0) return;
-            var body = event.currentTarget;
-            var rect = body.getBoundingClientRect();
-            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
-            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
-            body.setAttribute("data-swiping", "1");
-            if (body.setPointerCapture) {
-              try {
-                body.setPointerCapture(event.pointerId);
-              } catch (error) {
-              }
-            }
-          },
-          onPointerMove: function(event) {
-            if (!start) return;
-            var now = Date.now();
-            var dt = now - start.lastAt;
-            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
-            start.lastX = event.clientX;
-            start.lastAt = now;
-            var dx = event.clientX - start.x;
-            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
-          },
-          onPointerUp: function(event) {
-            if (!start) return;
-            var body = event.currentTarget;
-            var dx = event.clientX - start.x;
-            var dy = event.clientY - start.y;
-            var velocity = start.velocity;
-            start = null;
-            body.removeAttribute("data-swiping");
-            body.style.transform = "none";
-            if (gestures.swipeBackDecision({ dx, dy, velocity })) store.pop(panel.id);
-          },
-          onPointerCancel: function(event) {
-            start = null;
-            event.currentTarget.removeAttribute("data-swiping");
-            event.currentTarget.style.transform = "none";
-          }
-        };
-      }
-      function renderPanel(panel) {
-        var kind = panel.kind || "bottom";
-        var dismissible = panel.dismissible !== false;
-        var place = box ? { left: box.left + "px", top: box.top + "px", width: box.width + "px", height: box.height + "px" } : null;
-        var savedH = dragHeights.current[panel.id];
-        if (place && kind === "bottom" && savedH) place["--wbpanel-h"] = savedH;
-        return h("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id, style: place || void 0 }, [
-          dismissible && panel.mask !== false ? h("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
-            store.pop(panel.id);
-          } }) : h("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
-          h("section", Object.assign({
-            className: "wbpanel-body",
-            key: "body",
-            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
-            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
-            role: dismissible && panel.mask !== false ? "dialog" : "region",
-            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
-            "aria-label": typeof panel.title === "string" ? panel.title : void 0
-          }, swipeBackProps(panel)), [
-            kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
-            panel.title || dismissible ? h("div", { className: "wbpanel-head", key: "head" }, [
-              h("div", { className: "wbpanel-title", key: "title" }, panel.title || ""),
-              panel.headExtra || null,
-              dismissible ? h("button", { type: "button", className: "wbpanel-close", key: "close", "aria-label": "\u5173\u95ED", onClick: function() {
-                store.pop(panel.id);
-              } }, "\xD7") : null
-            ]) : null,
-            h("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
-              store.pop(panel.id);
-            }, store, panel }) : panel.children || null),
-            panel.footer ? h("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
-              store.pop(panel.id);
-            }, store, panel }) : panel.footer) : null
-          ])
-        ]);
-      }
-      return h("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-        h("div", {
-          className: "wbpanel-base",
-          key: "base",
-          ref: baseRef,
-          "data-veiled": list.some(function(panel) {
-            return panel.kind === "full" || panel.hideBase;
-          }) ? "true" : void 0,
-          "aria-hidden": list.some(function(panel) {
-            return panel.kind === "full" || panel.hideBase;
-          }) ? "true" : void 0
-        }, props.children)
-      ].concat(list.map(renderPanel)));
-    }
-    module2.exports = {
-      styles: STYLES,
-      createStore,
-      usePanels,
-      PanelHost
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["panel-host"];
   }
 });
 
@@ -2368,179 +1308,23 @@ var require_styles = __commonJS({
       ".wbmlc-sheet{padding:10px 12px calc(12px + var(--wb-safe-bottom,0px))}",
       // 左栏在 sheet 里不再占固定宽度，也不再自带边框。
       ".wbmlc-sheet .wbml-rail{display:block;width:auto;flex:none;border:0;padding:0;background:transparent}"
-    ]).concat(SW.styles).concat(NF.styles).concat(require_icon_label().styles).concat(require_disclosure_styles()).concat(require_panel_host().styles).join("\n");
+    ]).concat(SW.styles).concat(NF.styles).concat(require_icon_label2().styles).concat(require_disclosure_styles()).concat(require_panel_host().styles).join("\n");
   }
 });
 
-// packages/addons/lib/icon-toggle.cjs
-var require_icon_toggle = __commonJS({
-  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
-    "use strict";
-    var ICON_TOGGLE_STYLES = [
-      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
-      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
-      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 46%,transparent);color:var(--wb-accent)}",
-      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 24%,transparent)}",
-      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
-    ];
-    function pickIcon(props) {
-      if (props.icon) return props.icon;
-      if (typeof props.Icon === "function" && props.name) {
-        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
-      }
-      return null;
-    }
-    function IconToggle(props) {
-      var h = props.h;
-      var on = props.on === true || props.on === "true";
-      var disabled = !!props.disabled;
-      var label = props.label || props.title || "";
-      return h(
-        "button",
-        {
-          type: "button",
-          role: "button",
-          "aria-pressed": on ? "true" : "false",
-          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title || label || void 0,
-          "aria-label": label || void 0,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onClick === "function") props.onClick(!on);
-          }
-        },
-        pickIcon(props)
-      );
-    }
-    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
-  }
-});
-
-// packages/addons/lib/client-common.cjs
+// wb-shared:client-common
 var require_client_common = __commonJS({
-  "packages/addons/lib/client-common.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createCommon(prefix) {
-      var p = String(prefix || "wb");
-      function unwrap(r) {
-        if (r && r.ok === false) {
-          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
-          if (r.code !== void 0) error.code = r.code;
-          error.payload = r;
-          throw error;
-        }
-        return r && r.result !== void 0 ? r.result : r;
-      }
-      function call(api, action, args) {
-        return Promise.resolve(api.call(action, args || {})).then(unwrap);
-      }
-      function errText(e) {
-        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
-      function fmtTime(ts, lang) {
-        if (!ts) return "\u2014";
-        try {
-          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
-        } catch (e) {
-          return String(ts);
-        }
-      }
-      function Btn(props) {
-        var h = props.h;
-        return h("button", {
-          type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
-          disabled: props.disabled,
-          onClick: props.onClick,
-          title: props.title,
-          "aria-label": props["aria-label"],
-          children: props.children
-        });
-      }
-      function Field(props) {
-        var h = props.h;
-        return h("label", {
-          className: p + "-field",
-          children: [
-            h("span", { key: "label", className: p + "-label", children: props.label }),
-            props.children,
-            props.hint ? h("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
-          ]
-        });
-      }
-      function Notice(props) {
-        var h = props.h;
-        if (!props.text) return null;
-        return h("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
-      }
-      function Empty(props) {
-        var h = props.h;
-        return h("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
-      }
-      function Pill(props) {
-        var h = props.h;
-        return h("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
-      }
-      function Json(props) {
-        var h = props.h;
-        var text;
-        try {
-          text = JSON.stringify(props.value, null, 2);
-        } catch (e) {
-          text = String(props.value);
-        }
-        return h("pre", { className: p + "-json", children: text });
-      }
-      function useLoad(React, api, action, args, deps) {
-        var s = React.useState({ loading: true, data: null, error: "" });
-        var tick = React.useState(0);
-        var refresh = function() {
-          tick[1](tick[0] + 1);
-        };
-        React.useEffect(
-          function() {
-            var alive = true;
-            s[1]({ loading: true, data: null, error: "" });
-            call(api, action, args).then(function(data) {
-              if (alive) s[1]({ loading: false, data, error: "" });
-            }).catch(function(e) {
-              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
-            });
-            return function() {
-              alive = false;
-            };
-          },
-          (deps || []).concat([tick[0]])
-        );
-        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
-      }
-      return {
-        unwrap,
-        call,
-        errText,
-        fmtTime,
-        Switch: require_switch().Switch,
-        switchStyles: require_switch().styles,
-        IconToggle: require_icon_toggle().IconToggle,
-        iconToggleStyles: require_icon_toggle().styles,
-        NumberField: require_number_field().NumberField,
-        numberFieldStyles: require_number_field().styles,
-        validateNumber: require_number_field().validateNumber,
-        Btn,
-        Field,
-        Notice,
-        Empty,
-        Pill,
-        Json,
-        useLoad
-      };
-    };
+  "wb-shared:client-common"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["client-common"];
   }
 });
 
@@ -2577,34 +1361,19 @@ var require_lock_gate = __commonJS({
   }
 });
 
-// packages/addons/lib/inject-styles.cjs
+// wb-shared:inject-styles
 var require_inject_styles = __commonJS({
-  "packages/addons/lib/inject-styles.cjs"(exports2, module2) {
-    "use strict";
-    function toCss(value) {
-      var v = typeof value === "function" ? value() : value;
-      if (Array.isArray(v)) return v.filter(Boolean).join("\n");
-      if (v === null || v === void 0) return "";
-      return String(v);
+  "wb-shared:inject-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = function injectStyles(options) {
-      var opts = options || {};
-      var css = toCss(opts.css);
-      if (typeof document === "undefined" || !document.head) return "";
-      var id = opts.id;
-      var old = id ? document.getElementById(id) : null;
-      if (old) {
-        if (old.textContent !== css) old.textContent = css;
-        return css;
-      }
-      var style = document.createElement("style");
-      if (id) style.id = id;
-      if (opts.addon) style.setAttribute("data-wb-addon", opts.addon);
-      style.textContent = css;
-      document.head.appendChild(style);
-      return css;
-    };
-    module2.exports.toCss = toCss;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["inject-styles"];
   }
 });
 
@@ -2783,317 +1552,19 @@ var require_compose_model = __commonJS({
   }
 });
 
-// packages/addons/lib/dropdown-select.cjs
+// wb-shared:dropdown-select
 var require_dropdown_select = __commonJS({
-  "packages/addons/lib/dropdown-select.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var UID = 0;
-    var MENU_MAX_HEIGHT = 280;
-    var OPTION_HEIGHT = 29;
-    var STYLES = [
-      ".wbdd{display:contents}",
-      ".wbdd-trigger{box-sizing:border-box;min-height:28px;padding:4px 22px 4px 8px;border:1px solid var(--wb-border);border-radius:6px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;line-height:1.4;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".wbdd-trigger:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbdd-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbdd-trigger--empty{color:var(--wb-muted)}",
-      ".wbdd-trigger--open{border-color:color-mix(in srgb,var(--wb-accent) 60%,var(--wb-border))}",
-      ".wbdd-chev{position:absolute;right:9px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .15s ease,margin .15s ease;pointer-events:none}",
-      ".wbdd-trigger[aria-expanded=true] .wbdd-chev{margin-top:-2px;transform:rotate(-135deg)}",
-      ".wbdd-menu{position:fixed;z-index:60;box-sizing:border-box;padding:4px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in srgb,var(--wb-line) 30%,transparent)}",
-      ".wbdd-opt{padding:6px 8px;border-radius:5px;font-size:12px;line-height:1.4;color:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".wbdd-opt--active{background:color-mix(in srgb,var(--wb-accent) 14%,transparent)}",
-      ".wbdd-opt--selected{font-weight:600;color:var(--wb-accent)}",
-      ".wbdd-opt--disabled{opacity:.45;cursor:not-allowed}",
-      ".wbdd-empty{padding:8px;color:var(--wb-muted);font-size:12px;text-align:center}",
-      "@media (prefers-reduced-motion:reduce){.wbdd-chev{transition:none}}"
-    ];
-    var STYLE_ID = "wb-dropdown-select-css";
-    function ensureStyles() {
-      if (typeof document === "undefined" || !document.head) return;
-      var css = STYLES.join("\n");
-      var el = document.getElementById(STYLE_ID);
-      if (el) {
-        if (el.textContent !== css) el.textContent = css;
-        return;
-      }
-      el = document.createElement("style");
-      el.id = STYLE_ID;
-      el.textContent = css;
-      document.head.appendChild(el);
+  "wb-shared:dropdown-select"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function textOf(node) {
-      if (node == null || node === false || node === true) return "";
-      if (Array.isArray(node)) return node.map(textOf).join("");
-      if (typeof node === "string" || typeof node === "number") return String(node);
-      if (node.props) return textOf(node.props.children);
-      return "";
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function collectOptions(children, out) {
-      var list = Array.isArray(children) ? children : [children];
-      for (var i = 0; i < list.length; i++) {
-        var node = list[i];
-        if (node == null || node === false) continue;
-        if (Array.isArray(node)) {
-          collectOptions(node, out);
-          continue;
-        }
-        if (typeof node === "string" || typeof node === "number") {
-          out.push({ value: String(node), label: String(node), disabled: false });
-          continue;
-        }
-        if (node.props && (node.type === "option" || node.type === "optgroup")) {
-          if (node.type === "optgroup") {
-            collectOptions(node.props.children, out);
-            continue;
-          }
-          var raw = node.props.value === void 0 ? textOf(node.props.children) : node.props.value;
-          out.push({
-            value: String(raw == null ? "" : raw),
-            label: node.props.label == null ? textOf(node.props.children) : String(node.props.label),
-            disabled: node.props.disabled === true || node.props.disabled === "true"
-          });
-        }
-      }
-      return out;
-    }
-    function normalize(options) {
-      return (Array.isArray(options) ? options : []).map(function(option) {
-        if (option == null) return { value: "", label: "", disabled: false };
-        if (typeof option !== "object") return { value: String(option), label: String(option), disabled: false };
-        return {
-          value: String(option.value == null ? "" : option.value),
-          label: String(option.label == null ? option.value : option.label),
-          disabled: !!option.disabled
-        };
-      });
-    }
-    function Select(props) {
-      ensureStyles();
-      var options = props.options !== void 0 ? normalize(props.options) : collectOptions(props.children, []);
-      var disabled = !!props.disabled;
-      var value = props.value == null ? "" : String(props.value);
-      var selectedIndex = -1;
-      for (var i = 0; i < options.length; i++) if (options[i].value === value) selectedIndex = i;
-      var selectedLabel = selectedIndex >= 0 ? options[selectedIndex].label : "";
-      var placeholder = props.placeholder == null ? "\u8BF7\u9009\u62E9" : String(props.placeholder);
-      var idRef = React.useRef(null);
-      if (!idRef.current) idRef.current = "wbdd-" + ++UID;
-      var openState = React.useState(false);
-      var open = openState[0];
-      var setOpen = openState[1];
-      var activeState = React.useState(-1);
-      var active = activeState[0];
-      var setActive = activeState[1];
-      var rectState = React.useState(null);
-      var rect = rectState[0];
-      var setRect = rectState[1];
-      var triggerRef = React.useRef(null);
-      var menuRef = React.useRef(null);
-      var typeaheadRef = React.useRef({ text: "", at: 0 });
-      function firstEnabled(from, step) {
-        for (var n = 0; n < options.length; n++) {
-          var probe = from + step * n;
-          if (probe < 0 || probe >= options.length) break;
-          if (!options[probe].disabled) return probe;
-        }
-        for (var m = 0; m < options.length; m++) if (!options[m].disabled) return m;
-        return -1;
-      }
-      var place = React.useCallback(function() {
-        if (typeof window === "undefined") return;
-        var el = triggerRef.current;
-        if (!el || !el.getBoundingClientRect) return;
-        var box = el.getBoundingClientRect();
-        var width = Math.max(box.width, props.menuMinWidth || 140);
-        var height = Math.min(options.length * OPTION_HEIGHT + 10, MENU_MAX_HEIGHT);
-        var gap = 4;
-        var below = (window.innerHeight || 0) - box.bottom - gap - 8;
-        var above = box.top - gap - 8;
-        var up = below < Math.min(height, 120) && above > below;
-        var top = up ? Math.max(8, box.top - gap - height) : Math.min(box.bottom + gap, (window.innerHeight || 0) - height - 8);
-        var left = Math.min(Math.max(8, box.left), Math.max(8, (window.innerWidth || 0) - width - 8));
-        setRect({ top, left, width, maxHeight: height });
-      }, [options.length, props.menuMinWidth]);
-      function openMenu(startIndex) {
-        if (disabled) return;
-        setActive(startIndex >= 0 ? startIndex : firstEnabled(0, 1));
-        setOpen(true);
-      }
-      function closeMenu(restoreFocus) {
-        setOpen(false);
-        if (restoreFocus && triggerRef.current && triggerRef.current.focus) triggerRef.current.focus();
-      }
-      function choose(index) {
-        var option = options[index];
-        if (!option || option.disabled) return;
-        closeMenu(true);
-        if (typeof props.onChange !== "function") return;
-        props.onChange({ target: { value: option.value } }, option);
-      }
-      React.useEffect(function() {
-        if (!open) {
-          setRect(null);
-          return void 0;
-        }
-        place();
-        if (typeof window === "undefined" || typeof document === "undefined") return void 0;
-        function onMove() {
-          if (!triggerRef.current || trimConnected(triggerRef.current) === false) closeMenu(false);
-          else place();
-        }
-        function onDown(event) {
-          var el = triggerRef.current;
-          var menu = menuRef.current;
-          var target = event.target;
-          if (el && el.contains && el.contains(target)) return;
-          if (menu && menu.contains && menu.contains(target)) return;
-          closeMenu(false);
-        }
-        window.addEventListener("resize", onMove);
-        window.addEventListener("scroll", onMove, true);
-        document.addEventListener("mousedown", onDown);
-        return function() {
-          window.removeEventListener("resize", onMove);
-          window.removeEventListener("scroll", onMove, true);
-          document.removeEventListener("mousedown", onDown);
-        };
-      }, [open, place]);
-      function trimConnected(el) {
-        return el && el.isConnected === false ? false : true;
-      }
-      function onKeyDown(event) {
-        var key2 = event.key;
-        if (disabled) return;
-        if (!open) {
-          if (key2 === "ArrowDown" || key2 === "ArrowUp" || key2 === "Enter" || key2 === " ") {
-            event.preventDefault();
-            openMenu(key2 === "ArrowUp" ? options.length - 1 : selectedIndex);
-            return;
-          }
-          return;
-        }
-        if (key2 === "Escape") {
-          event.preventDefault();
-          closeMenu(true);
-          return;
-        }
-        if (key2 === "Tab") {
-          closeMenu(false);
-          return;
-        }
-        if (key2 === "Enter" || key2 === " ") {
-          event.preventDefault();
-          choose(active);
-          return;
-        }
-        if (key2 === "ArrowDown" || key2 === "ArrowUp") {
-          event.preventDefault();
-          var step = key2 === "ArrowDown" ? 1 : -1;
-          var from = active < 0 ? step > 0 ? -1 : options.length : active;
-          for (var n = from + step; n >= 0 && n < options.length; n += step) {
-            if (!options[n].disabled) {
-              setActive(n);
-              break;
-            }
-          }
-          return;
-        }
-        if (key2 === "Home" || key2 === "End") {
-          event.preventDefault();
-          setActive(firstEnabled(key2 === "Home" ? 0 : options.length - 1, key2 === "Home" ? 1 : -1));
-          return;
-        }
-        if (key2.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
-          var now = Date.now();
-          var buf = typeaheadRef.current;
-          buf.text = now - buf.at > 600 ? key2.toLowerCase() : buf.text + key2.toLowerCase();
-          buf.at = now;
-          for (var k = 0; k < options.length; k++) {
-            var probe2 = (active + 1 + k) % options.length;
-            if (!options[probe2].disabled && options[probe2].label.toLowerCase().indexOf(buf.text) === 0) {
-              setActive(probe2);
-              break;
-            }
-          }
-        }
-      }
-      var className = "wbdd-trigger" + (props.className ? " " + props.className : "") + (selectedLabel ? "" : " wbdd-trigger--empty") + (open ? " wbdd-trigger--open" : "");
-      var triggerStyle = Object.assign({ position: "relative" }, props.style || {});
-      var passthrough = {};
-      for (var key in props) {
-        if (key.indexOf("data-") === 0 || key.indexOf("aria-") === 0) passthrough[key] = props[key];
-      }
-      var menuStyle = rect ? { top: rect.top + "px", left: rect.left + "px", width: rect.width + "px", maxHeight: rect.maxHeight + "px" } : { top: 0, left: -9999, width: 0, maxHeight: MENU_MAX_HEIGHT };
-      return h(
-        "span",
-        { className: "wbdd" },
-        h(
-          "button",
-          Object.assign({
-            ref: triggerRef,
-            type: "button",
-            className,
-            style: triggerStyle,
-            id: props.id,
-            name: props.name,
-            disabled,
-            title: props.title || selectedLabel || placeholder,
-            "aria-label": props.ariaLabel || props.label || void 0,
-            "aria-haspopup": "listbox",
-            // 当前值也挂在触发器上：调用方/测试要按「哪个下拉当前选中 x」定位时不用摸内部状态。
-            "data-value": value,
-            "aria-expanded": open ? "true" : "false",
-            "aria-controls": open ? idRef.current + "-list" : void 0,
-            "aria-activedescendant": open && active >= 0 ? idRef.current + "-" + active : void 0,
-            onClick: function() {
-              if (open) closeMenu(true);
-              else openMenu(selectedIndex);
-            },
-            onKeyDown
-          }, passthrough),
-          selectedLabel || placeholder,
-          h("span", { className: "wbdd-chev", "aria-hidden": "true" })
-        ),
-        open ? h(
-          "div",
-          {
-            ref: menuRef,
-            className: "wbdd-menu",
-            role: "listbox",
-            id: idRef.current + "-list",
-            "aria-label": props.ariaLabel || props.label || void 0,
-            style: menuStyle
-          },
-          options.length === 0 ? h("div", { className: "wbdd-empty" }, props.emptyText || "\u6CA1\u6709\u53EF\u9009\u9879") : options.map(function(option, index) {
-            return h(
-              "div",
-              {
-                key: idRef.current + "-" + index,
-                id: idRef.current + "-" + index,
-                role: "option",
-                "data-value": option.value,
-                "aria-selected": option.value === value ? "true" : "false",
-                "aria-disabled": option.disabled ? "true" : void 0,
-                className: "wbdd-opt" + (index === active ? " wbdd-opt--active" : "") + (option.value === value ? " wbdd-opt--selected" : "") + (option.disabled ? " wbdd-opt--disabled" : ""),
-                onMouseDown: function(event) {
-                  event.preventDefault();
-                },
-                onMouseEnter: function() {
-                  setActive(index);
-                },
-                onClick: function() {
-                  choose(index);
-                }
-              },
-              option.label
-            );
-          })
-        ) : null
-      );
-    }
-    module2.exports = { Select, styles: STYLES, ensureStyles, normalize, collectOptions };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["dropdown-select"];
   }
 });
 
@@ -3389,7 +1860,7 @@ var require_reply_tools = __commonJS({
     var C = require_common();
     var M = require_compose_model();
     var Editor = require_compose().Editor;
-    var iconLabel = require_icon_label();
+    var iconLabel = require_icon_label2();
     var GLYPHS2 = require_icons2().ICONS;
     var icons = { reply: GLYPHS2.reply, replyAll: GLYPHS2["reply-all"], forward: GLYPHS2.forward };
     module2.exports = function ReplyTools(p) {
@@ -3774,250 +2245,19 @@ var require_mail_html = __commonJS({
   }
 });
 
-// packages/addons/lib/config-client.cjs
+// wb-shared:config-client
 var require_config_client = __commonJS({
-  "packages/addons/lib/config-client.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var BASE = "/workbench/api";
-    var HOST_DOMAIN = "wb-shell";
-    var DEFAULT_TTL = 3e4;
-    var cache = /* @__PURE__ */ new Map();
-    var inflight = /* @__PURE__ */ new Map();
-    var listeners = /* @__PURE__ */ new Map();
-    var events = null;
-    var eventRefs = 0;
-    function domainId(raw) {
-      var id = String(raw == null ? "" : raw).trim();
-      if (!id) return id;
-      if (id.indexOf("wb-addon-") === 0 || id === "wb-shell" || id.indexOf("wb-shell") === 0) return id;
-      return "wb-addon-" + id;
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function mergeValues(fallback, values) {
-      var out = {};
-      var base = fallback && typeof fallback === "object" ? fallback : {};
-      var key;
-      for (key in base) {
-        if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
-      }
-      if (values && typeof values === "object") {
-        for (key in values) {
-          if (Object.prototype.hasOwnProperty.call(values, key)) out[key] = values[key];
-        }
-      }
-      return out;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function unwrap(reply) {
-      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
-      return reply;
-    }
-    function fetchHost(action, args) {
-      return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(args || {})
-      }).then(function(res) {
-        return res.json().catch(function() {
-          return { ok: false, error: "HTTP " + res.status };
-        });
-      });
-    }
-    function callHost(api, action, args) {
-      if (api && typeof api.call === "function") {
-        return Promise.resolve(api.call(action, args)).catch(function(error) {
-          return { ok: false, error: String(error && error.message || error) };
-        });
-      }
-      if (typeof fetch !== "function") return Promise.reject(new Error("\u5F53\u524D\u73AF\u5883\u6CA1\u6709 fetch\uFF0C\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3"));
-      return fetchHost(action, args);
-    }
-    function toSnapshot(body) {
-      var reply = unwrap(body);
-      if (!reply || typeof reply !== "object") throw new Error("\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3\u6CA1\u6709\u8FD4\u56DE\u5FEB\u7167");
-      if (reply.error) throw new Error(String(reply.error));
-      var declared = reply.declared && typeof reply.declared === "object" ? reply.declared : {};
-      return {
-        values: reply.values && typeof reply.values === "object" ? reply.values : {},
-        items: Array.isArray(declared.items) ? declared.items : [],
-        groups: Array.isArray(declared.groups) ? declared.groups : [],
-        overrides: reply.overrides && typeof reply.overrides === "object" ? reply.overrides : {},
-        schemes: Array.isArray(reply.schemes) ? reply.schemes : [],
-        activeSchemeId: reply.activeSchemeId || null
-      };
-    }
-    function notify(domain, payload) {
-      var set = listeners.get(domain);
-      if (!set) return;
-      set.forEach(function(fn) {
-        try {
-          fn(payload);
-        } catch (error) {
-        }
-      });
-    }
-    function storeSnapshot(domain, snapshot) {
-      cache.set(domain, { at: Date.now(), values: snapshot.values, snapshot });
-    }
-    function loadSnapshot(api, domain) {
-      return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
-    }
-    function readConfig(api, domain, fallback, ttlMs) {
-      domain = domainId(domain);
-      var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
-      var hit = cache.get(domain);
-      if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
-      if (inflight.has(domain)) {
-        return inflight.get(domain).then(
-          function(values) {
-            return mergeValues(fallback, values);
-          },
-          function() {
-            return mergeValues(fallback, hit ? hit.values : null);
-          }
-        );
-      }
-      var pending = loadSnapshot(api, domain).then(function(snapshot) {
-        storeSnapshot(domain, snapshot);
-        notify(domain, { reason: "read", values: snapshot.values });
-        return snapshot.values;
-      });
-      inflight.set(domain, pending);
-      var clear = function() {
-        inflight.delete(domain);
-      };
-      pending.then(clear, clear);
-      return pending.then(
-        function(values) {
-          return mergeValues(fallback, values);
-        },
-        function() {
-          return mergeValues(fallback, hit ? hit.values : null);
-        }
-      );
-    }
-    function writeConfig(api, domain, values) {
-      domain = domainId(domain);
-      return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
-        var snapshot = toSnapshot(body);
-        storeSnapshot(domain, snapshot);
-        notify(domain, { reason: "set", values: snapshot.values });
-        return snapshot.values;
-      });
-    }
-    function invalidateConfig(domain) {
-      domain = domainId(domain);
-      cache.delete(domain);
-    }
-    function subscribeConfigChange(api, domain, cb) {
-      domain = domainId(domain);
-      if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
-      };
-      var set = listeners.get(domain);
-      if (!set) {
-        set = /* @__PURE__ */ new Set();
-        listeners.set(domain, set);
-      }
-      var handler = typeof cb === "function" ? cb : function() {
-      };
-      set.add(handler);
-      if (!events) {
-        events = new window.EventSource(BASE + "/events");
-        events.addEventListener("domain-event", function(event) {
-          var payload;
-          try {
-            payload = JSON.parse(event.data);
-          } catch (error) {
-            return;
-          }
-          if (!payload || payload.event !== "host.config-changed") return;
-          var data = payload.data || {};
-          var target = data.domain || payload.domainId;
-          if (!target) return;
-          invalidateConfig(target);
-          notify(target, data);
-        });
-      }
-      eventRefs += 1;
-      var closed = false;
-      return function() {
-        if (closed) return;
-        closed = true;
-        set.delete(handler);
-        if (!set.size) listeners.delete(domain);
-        eventRefs -= 1;
-        if (eventRefs <= 0 && events) {
-          try {
-            events.close();
-          } catch (error) {
-          }
-          events = null;
-          eventRefs = 0;
-        }
-      };
-    }
-    function useConfig(api, domain, fallback, ReactImpl) {
-      var R = ReactImpl || React;
-      domain = domainId(domain);
-      var initial = {
-        ready: false,
-        values: mergeValues(fallback, null),
-        items: [],
-        groups: [],
-        overrides: {},
-        schemes: [],
-        activeSchemeId: null,
-        error: ""
-      };
-      var state = R.useState(initial);
-      var current = state[0];
-      var set = state[1];
-      R.useEffect(function() {
-        var alive = true;
-        loadSnapshot(api, domain).then(
-          function(snapshot) {
-            if (!alive) return;
-            storeSnapshot(domain, snapshot);
-            set({
-              ready: true,
-              values: mergeValues(fallback, snapshot.values),
-              items: snapshot.items,
-              groups: snapshot.groups,
-              overrides: snapshot.overrides,
-              schemes: snapshot.schemes,
-              activeSchemeId: snapshot.activeSchemeId,
-              error: ""
-            });
-          },
-          function(error) {
-            if (!alive) return;
-            set(function(prev) {
-              return {
-                ready: true,
-                values: prev.values,
-                items: prev.items,
-                groups: prev.groups,
-                overrides: prev.overrides,
-                schemes: prev.schemes,
-                activeSchemeId: prev.activeSchemeId,
-                error: String(error && error.message || error)
-              };
-            });
-          }
-        );
-        return function() {
-          alive = false;
-        };
-      }, [api, domain]);
-      return current;
-    }
-    module2.exports = {
-      domainId,
-      useConfig,
-      readConfig,
-      writeConfig,
-      invalidateConfig,
-      subscribeConfigChange
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
   }
 });
 
@@ -4782,54 +3022,19 @@ var require_query = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-var chevron_right_exports = {};
-__export(chevron_right_exports, {
-  __iconData: () => __iconData24,
-  default: () => ChevronRight
-});
-var __iconData24, ChevronRight;
-var init_chevron_right = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
-    init_createLucideIcon();
-    __iconData24 = {
-      name: "chevron-right",
-      size: 24,
-      node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
-    };
-    __iconData24.node;
-    ChevronRight = createLucideIcon(__iconData24);
-  }
-});
-
-// packages/addons/lib/disclosure.cjs
+// wb-shared:disclosure
 var require_disclosure = __commonJS({
-  "packages/addons/lib/disclosure.cjs"(exports2, module2) {
-    "use strict";
-    var ChevronRight2 = (init_chevron_right(), __toCommonJS(chevron_right_exports)).default;
-    function createDisclosure(React) {
-      var h = React.createElement;
-      function Disclosure(props) {
-        var attrs = Object.assign({ className: ("wb-disc " + (props.className || "")).trim() }, props.attrs || {});
-        if (props.open !== void 0) attrs.open = !!props.open;
-        else if (props.defaultOpen !== void 0) attrs.open = !!props.defaultOpen;
-        if (props.onToggle) attrs.onToggle = props.onToggle;
-        return h(
-          "details",
-          attrs,
-          h(
-            "summary",
-            null,
-            h(ChevronRight2, { className: "wb-disc-chev", "aria-hidden": true, focusable: false }),
-            h("span", { className: "wb-disc-title" }, props.title),
-            props.meta != null && props.meta !== "" ? h("span", { className: "wb-disc-meta" }, props.meta) : null
-          ),
-          h("div", { className: "wb-disc-body" }, props.children)
-        );
-      }
-      return { Disclosure, css: require_disclosure_styles() };
+  "wb-shared:disclosure"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = { createDisclosure, css: require_disclosure_styles() };
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["disclosure"];
   }
 });
 
@@ -4914,230 +3119,19 @@ var require_detail_pane = __commonJS({
   }
 });
 
-// packages/addons/lib/display-variants.cjs
+// wb-shared:display-variants
 var require_display_variants = __commonJS({
-  "packages/addons/lib/display-variants.cjs"(exports2, module2) {
-    "use strict";
-    var LEAF_KEYS = [
-      "minWidth",
-      "maxWidth",
-      "minHeight",
-      "maxHeight",
-      "minAspect",
-      "maxAspect",
-      "orientation",
-      "pointer",
-      "hover",
-      "platform"
-    ];
-    var NUMERIC_KEYS = { minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1, minAspect: 1, maxAspect: 1 };
-    var warned = /* @__PURE__ */ Object.create(null);
-    function warnOnce(label, message) {
-      if (warned[label]) return;
-      warned[label] = true;
-      try {
-        if (typeof console !== "undefined" && console && typeof console.warn === "function") console.warn("[display] " + message);
-      } catch (e) {
-      }
+  "wb-shared:display-variants"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function isPlainObject(value) {
-      return value !== null && typeof value === "object" && !Array.isArray(value);
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function matchLeaf(key, expected, display) {
-      if (NUMERIC_KEYS[key]) {
-        if (typeof expected !== "number" || !isFinite(expected)) {
-          warnOnce("num:" + key, key + " \u5FC5\u987B\u662F\u6709\u9650\u6570\u5B57\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-          return null;
-        }
-        var actual;
-        if (key === "minAspect" || key === "maxAspect") actual = display.aspect;
-        else if (key === "minHeight" || key === "maxHeight") actual = display.height;
-        else actual = display.width;
-        if (typeof actual !== "number" || !isFinite(actual)) return null;
-        if (key.indexOf("min") === 0) return actual >= expected;
-        return actual <= expected;
-      }
-      if (key === "hover") {
-        if (typeof expected !== "boolean") {
-          warnOnce("hover", "hover \u53EA\u80FD\u662F\u5E03\u5C14\u503C\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-          return null;
-        }
-        return display.hover === expected;
-      }
-      if (key === "platform") {
-        if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
-        if (typeof expected === "string") return display.platform === expected;
-        warnOnce("platform", "platform \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\u6216\u5B57\u7B26\u4E32\u6570\u7EC4\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-        return null;
-      }
-      if (typeof expected === "string") return display[key] === expected;
-      warnOnce(key, key + " \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-      return null;
-    }
-    function specificityOnPath(when, display) {
-      if (when === void 0 || when === null) return 0;
-      if (!isPlainObject(when)) {
-        warnOnce("shape", "when \u5FC5\u987B\u662F\u5BF9\u8C61");
-        return null;
-      }
-      var keys = Object.keys(when);
-      var total = 0;
-      for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
-        if (key === "all" || key === "any") continue;
-        if (LEAF_KEYS.indexOf(key) < 0) {
-          warnOnce("key:" + key, "\u672A\u77E5\u8C13\u8BCD\u952E " + key + "\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-          return null;
-        }
-        var hit = matchLeaf(key, when[key], display || {});
-        if (hit === null) return null;
-        if (!hit) return null;
-        total += 1;
-      }
-      if ("all" in when) {
-        if (!Array.isArray(when.all)) {
-          warnOnce("all", "all \u5FC5\u987B\u662F\u6570\u7EC4");
-          return null;
-        }
-        for (var a = 0; a < when.all.length; a++) {
-          var sub = specificityOnPath(when.all[a], display);
-          if (sub === null) return null;
-          total += sub;
-        }
-      }
-      if ("any" in when) {
-        if (!Array.isArray(when.any)) {
-          warnOnce("any", "any \u5FC5\u987B\u662F\u6570\u7EC4");
-          return null;
-        }
-        var best = -1;
-        for (var b = 0; b < when.any.length; b++) {
-          var branch = specificityOnPath(when.any[b], display);
-          if (branch !== null && branch > best) best = branch;
-        }
-        if (best < 0) return null;
-        total += best;
-      }
-      return total;
-    }
-    function matchWhen(when, display) {
-      return specificityOnPath(when, display) !== null;
-    }
-    function specificityOf(when, display) {
-      var score = specificityOnPath(when, display);
-      return score === null ? -1 : score;
-    }
-    function resolveVariant(view, display) {
-      var source = view || {};
-      var component = source.component;
-      var variants = Array.isArray(source.display) ? source.display : null;
-      if (!variants || !variants.length) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-variants" };
-      }
-      if (!display) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-display" };
-      }
-      var best = null;
-      for (var i = 0; i < variants.length; i++) {
-        var variant = variants[i];
-        if (!isPlainObject(variant)) {
-          warnOnce("variant:" + i, "\u53D8\u4F53\u5FC5\u987B\u662F\u5BF9\u8C61\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
-          continue;
-        }
-        if (!variant.id) {
-          warnOnce("variant-id:" + i, "\u53D8\u4F53\u7F3A\u5C11 id\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
-          continue;
-        }
-        if (typeof variant.component !== "function") {
-          warnOnce("variant-comp:" + i, "\u53D8\u4F53 " + variant.id + " \u6CA1\u6709 component\uFF0C\u5DF2\u8DF3\u8FC7");
-          continue;
-        }
-        var score = specificityOnPath(variant.when, display);
-        if (score === null) continue;
-        if (!best || score >= best.specificity) best = { variant, specificity: score, index: i };
-      }
-      if (!best) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-match" };
-      }
-      return {
-        id: best.variant.id,
-        component: best.variant.component,
-        variant: best.variant,
-        specificity: best.specificity,
-        index: best.index,
-        unsupported: Boolean(best.variant.unsupported),
-        reason: "matched"
-      };
-    }
-    function whenText(when) {
-      if (when === void 0 || when === null) return "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
-      if (!isPlainObject(when)) return "\u975E\u6CD5\u8C13\u8BCD";
-      var parts = [];
-      var label = {
-        minWidth: "\u5BBD\u5EA6 \u2265",
-        maxWidth: "\u5BBD\u5EA6 \u2264",
-        minHeight: "\u9AD8\u5EA6 \u2265",
-        maxHeight: "\u9AD8\u5EA6 \u2264",
-        minAspect: "\u5BBD\u9AD8\u6BD4 \u2265",
-        maxAspect: "\u5BBD\u9AD8\u6BD4 \u2264",
-        orientation: "\u65B9\u5411 =",
-        pointer: "\u6307\u9488 =",
-        hover: "\u53EF\u60AC\u505C =",
-        platform: "\u5E73\u53F0 ="
-      };
-      Object.keys(when).forEach(function(key) {
-        if (key === "all" || key === "any") return;
-        var value = when[key];
-        if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
-        else parts.push((label[key] || key) + " " + String(value));
-      });
-      if (Array.isArray(when.all) && when.all.length) parts.push("\u5168\u90E8\u6EE1\u8DB3\uFF08" + when.all.map(whenText).join("\uFF1B") + "\uFF09");
-      if (Array.isArray(when.any) && when.any.length) parts.push("\u4EFB\u4E00\u6EE1\u8DB3\uFF08" + when.any.map(whenText).join("\uFF1B") + "\uFF09");
-      return parts.length ? parts.join(" \u4E14 ") : "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
-    }
-    function displayCacheKey(display) {
-      if (!display) return "";
-      var w = Math.round(Number(display.width) || 0);
-      var h = Math.round(Number(display.height) || 0);
-      return w + "x" + h + "|" + (display.pointer || "-") + "|" + (display.hover === true ? "hover" : "nohover") + "|" + (display.platform || "-");
-    }
-    function hasVariants(view) {
-      return Boolean(view && Array.isArray(view.display) && view.display.some(function(v) {
-        return v && typeof v.component === "function";
-      }));
-    }
-    function describeFromBox(box, env) {
-      var width = Math.max(0, Math.round(Number(box && box.width || 0)));
-      var height = Math.max(0, Math.round(Number(box && box.height || 0)));
-      var e = env || {};
-      var aspect = height > 0 ? Math.round(width / height * 100) / 100 : 0;
-      var orientation = width > height ? "landscape" : width < height ? "portrait" : "square";
-      return {
-        width,
-        height,
-        aspect,
-        orientation,
-        pointer: e.pointer === "coarse" ? "coarse" : e.pointer === "none" ? "none" : "fine",
-        hover: e.hover === true,
-        platform: typeof e.platform === "string" && e.platform ? e.platform : "web",
-        safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
-      };
-    }
-    function isCompact(display) {
-      if (!display) return false;
-      return display.pointer === "coarse" || Number(display.width) < 760;
-    }
-    module2.exports = {
-      isCompact,
-      LEAF_KEYS,
-      matchWhen,
-      specificityOf,
-      resolveVariant,
-      whenText,
-      displayCacheKey,
-      hasVariants,
-      describeFromBox
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["display-variants"];
   }
 });
 
@@ -5636,7 +3630,7 @@ var require_messages = __commonJS({
     var ReplyTools = require_reply_tools();
     var MailHtml = require_mail_html();
     var prefsApi = require_prefs();
-    var iconLabel = require_icon_label();
+    var iconLabel = require_icon_label2();
     var SW = require_switch();
     var Folder2 = GLYPHS2["folder"];
     var InboxIcon = GLYPHS2["inbox"];
@@ -6412,166 +4406,19 @@ var require_vault_gate = __commonJS({
   }
 });
 
-// packages/addons/lib/filter-checklist.cjs
+// wb-shared:filter-checklist
 var require_filter_checklist = __commonJS({
-  "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var NEAR = 24;
-    function nearBottom(el, threshold) {
-      if (!el) return false;
-      var gap = Number(threshold);
-      if (!isFinite(gap) || gap < 0) gap = NEAR;
-      return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
+  "wb-shared:filter-checklist"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function FilterChecklist(props) {
-      var items = props.items || [];
-      var selected = props.selected || [];
-      var disabled = props.disabled === true;
-      var loading = props.loading === true;
-      var hasMore = props.hasMore === true;
-      var query = props.query || "";
-      var total = typeof props.total === "number" ? props.total : items.length;
-      var title = props.title || "\u5168\u90E8";
-      var selectedText = props.selectedText || "\u5DF2\u9009";
-      var clearText = props.clearText || "\u6E05\u7A7A";
-      var searchPlaceholder = props.searchPlaceholder || "\u641C\u7D22";
-      var emptyText = props.emptyText || "\u6682\u65E0\u6570\u636E";
-      var noMatchText = props.noMatchText || "\u6CA1\u6709\u5339\u914D\u9879";
-      var loadingText = props.loadingText || "\u52A0\u8F7D\u4E2D\u2026";
-      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "\u6CA1\u6709\u66F4\u591A";
-      var onToggle = props.onToggle || function() {
-      };
-      var onQuery = props.onQuery || function() {
-      };
-      var onLoadMore = props.onLoadMore;
-      var onClear = props.onClear || function() {
-      };
-      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
-      var selectAllText = props.selectAllText || "\u5168\u9009";
-      var single = props.mode === "single";
-      var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
-      var hideClear = props.hideClear === true;
-      var selectedSuffix = props.selectedSuffix || "";
-      var rowDisabled = function(id) {
-        return disabled || disabledIds.indexOf(String(id)) >= 0;
-      };
-      var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
-      function toggle(id) {
-        if (disabled) return;
-        onToggle(id);
-      }
-      function scroll(e) {
-        if (disabled || loading || !hasMore || !onLoadMore) return;
-        if (nearBottom(e.currentTarget)) onLoadMore();
-      }
-      var head = h(
-        "div",
-        { className: "wbck-head" },
-        h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
-        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
-        !single && onSelectAll ? h("button", {
-          type: "button",
-          className: "wbck-all",
-          title: selectAllText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onSelectAll();
-          }
-        }, selectAllText) : null,
-        !single && !hideClear && (selected.length || query) ? h("button", {
-          type: "button",
-          className: "wbck-clear",
-          title: clearText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onClear();
-          }
-        }, clearText) : null
-      );
-      var body;
-      if (!items.length) {
-        body = h("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
-      } else {
-        body = items.map(function(x) {
-          var on = selected.indexOf(String(x.id)) >= 0;
-          if (single) {
-            return h(
-              "button",
-              {
-                key: x.id,
-                type: "button",
-                role: "radio",
-                "aria-checked": on ? "true" : "false",
-                className: "wbck-opt" + (on ? " is-on" : ""),
-                disabled,
-                onClick: function() {
-                  if (disabled) return;
-                  onPick(x.id);
-                }
-              },
-              h("span", { className: "wbck-nm", title: x.name }, x.name),
-              x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
-            );
-          }
-          return h(
-            "label",
-            { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
-            h("input", {
-              type: "checkbox",
-              checked: on,
-              disabled: rowDisabled(x.id),
-              onChange: function() {
-                toggle(x.id);
-              }
-            }),
-            x.dot ? h("span", {
-              className: "wbck-dot",
-              style: { background: x.dot },
-              "aria-hidden": "true"
-            }) : null,
-            h("span", { className: "wbck-nm", title: x.name }, x.name),
-            x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
-          );
-        });
-        var more = loading ? loadingText : hasMore ? "" : noMoreText;
-        if (more) body = body.concat([h("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
-      }
-      return h(
-        "div",
-        { className: "wbck", "data-role": "checklist" },
-        h(
-          "div",
-          { className: "wbck-search" },
-          h("input", {
-            type: "search",
-            autoFocus: props.autoFocus !== false,
-            className: "wbck-input",
-            placeholder: searchPlaceholder,
-            "aria-label": searchPlaceholder,
-            value: query,
-            disabled,
-            onChange: function(e) {
-              onQuery(e.target.value);
-            }
-          })
-        ),
-        props.beforeHead || null,
-        head,
-        h("div", {
-          className: "wbck-list",
-          onScroll: scroll,
-          role: single ? "radiogroup" : void 0,
-          "aria-label": single ? props.groupLabel || searchPlaceholder : void 0,
-          "aria-busy": loading ? "true" : "false"
-        }, body)
-      );
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    module2.exports = FilterChecklist;
-    module2.exports.nearBottom = nearBottom;
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["filter-checklist"];
   }
 });
 
@@ -7705,133 +5552,19 @@ var require_account_card = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
-var eye_exports = {};
-__export(eye_exports, {
-  __iconData: () => __iconData25,
-  default: () => Eye
-});
-var __iconData25, Eye;
-var init_eye = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
-    init_createLucideIcon();
-    __iconData25 = {
-      name: "eye",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
-            key: "1nclc0"
-          }
-        ],
-        ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
-      ]
-    };
-    __iconData25.node;
-    Eye = createLucideIcon(__iconData25);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
-var eye_off_exports = {};
-__export(eye_off_exports, {
-  __iconData: () => __iconData26,
-  default: () => EyeOff
-});
-var __iconData26, EyeOff;
-var init_eye_off = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
-    init_createLucideIcon();
-    __iconData26 = {
-      name: "eye-off",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
-            key: "ct8e1f"
-          }
-        ],
-        ["path", { d: "M14.084 14.158a3 3 0 0 1-4.242-4.242", key: "151rxh" }],
-        [
-          "path",
-          {
-            d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
-            key: "13bj9a"
-          }
-        ],
-        ["path", { d: "m2 2 20 20", key: "1ooewy" }]
-      ]
-    };
-    __iconData26.node;
-    EyeOff = createLucideIcon(__iconData26);
-  }
-});
-
-// packages/addons/lib/secret-field.cjs
+// wb-shared:secret-field
 var require_secret_field = __commonJS({
-  "packages/addons/lib/secret-field.cjs"(exports2, module2) {
-    "use strict";
-    var Eye2 = (init_eye(), __toCommonJS(eye_exports)).default;
-    var EyeOff2 = (init_eye_off(), __toCommonJS(eye_off_exports)).default;
-    function SecretField(props) {
-      var h = props.h;
-      var show = Boolean(props.show);
-      var label = show ? props.hideLabel || "\u9690\u85CF\u660E\u6587" : props.showLabel || "\u663E\u793A\u660E\u6587";
-      var Ico = show ? EyeOff2 : Eye2;
-      function toggle(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var box = e.currentTarget && e.currentTarget.parentNode;
-        if (props.onToggle) props.onToggle();
-        var input = box && box.querySelector ? box.querySelector("input, textarea") : null;
-        if (!input || !input.focus) return;
-        input.focus();
-        var end = String(input.value == null ? "" : input.value).length;
-        if (input.setSelectionRange) {
-          try {
-            input.setSelectionRange(end, end);
-          } catch (err) {
-          }
-        }
-      }
-      var shared = {
-        className: props.inputClassName || void 0,
-        id: props.id || void 0,
-        name: props.name || void 0,
-        autoComplete: props.autoComplete || "new-password",
-        autoFocus: props.autoFocus ? true : void 0,
-        spellCheck: false,
-        disabled: props.disabled ? true : void 0,
-        readOnly: props.readOnly ? true : void 0,
-        "aria-label": props.ariaLabel || void 0,
-        value: props.value == null ? "" : props.value,
-        placeholder: props.placeholder || void 0,
-        onChange: function(e) {
-          if (props.onChange) props.onChange(e.target.value);
-        },
-        onKeyDown: props.onKeyDown || void 0
-      };
-      var control = props.multiline ? h("textarea", Object.assign({ rows: props.rows || 6 }, shared)) : h("input", Object.assign({ type: show ? "text" : "password" }, shared));
-      return h(
-        "div",
-        { className: "wb-secret-field" + (props.className ? " " + props.className : "") },
-        control,
-        h("button", {
-          type: "button",
-          className: "wb-eye",
-          title: label,
-          "aria-label": label,
-          "aria-pressed": show ? "true" : "false",
-          tabIndex: props.disabled ? -1 : void 0,
-          onClick: toggle
-        }, h(Ico, { size: 15, strokeWidth: 2, "aria-hidden": "true" }))
-      );
+  "wb-shared:secret-field"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asecret-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = SecretField;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 secret-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["secret-field"];
   }
 });
 
@@ -7999,7 +5732,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.12.16",
+    version: "0.12.17",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

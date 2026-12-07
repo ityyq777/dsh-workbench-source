@@ -1,8 +1,13 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.8.4 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.8.5 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
 
+## 0.8.5 — 2026-12-07
+
+- 客户端产物改用宿主共享层：保险箱页面 import 的共享控件（`packages/addons/lib/*.cjs`）不再
+  各打一份，构建期换成读 `window.__WB_SHARED__` 的小壳（缺表/缺模块/版本不匹配都显式报错）。
+  行为不变，体积明显下降；本轮改动只发生在产物侧，源码视图没有语义变化。
 ## 0.8.4 — 2026-12-07
 
 - 下拉控件收口：页面 `Select` 封装改为共享下拉 `lib/dropdown-select.cjs`，保留原有 `h` 传参签名。

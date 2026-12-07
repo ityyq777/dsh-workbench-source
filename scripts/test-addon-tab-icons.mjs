@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 import { createContext, runInContext } from "node:vm";
 import { fileURLToPath } from "node:url";
 import { createReact } from "./data-ui-harness.mjs";
+import { installSharedTable } from "./shared/shared-table.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const ADDONS = [
@@ -30,6 +31,9 @@ function loadAddon(dir) {
     },
   });
   sandbox.window = sandbox;
+  // 插件产物里的共享控件走 window.__WB_SHARED__（构建期 shim），Node 里没有宿主，
+  // 这里挂同一份实现，避免测试另写一套桩。
+  installSharedTable(sandbox, { react: React, "react/jsx-runtime": { jsx: (t, p) => React.createElement(t, p), jsxs: (t, p) => React.createElement(t, p), Fragment: "Fragment" } }, { document: sandbox.document });
   sandbox.__WB_HOST__ = undefined;
   const host = sandbox.__WB_HOST__ = { addons: [], registerAddon: (addon) => { sandbox.__REGISTERED__ = addon; } };
   void host;

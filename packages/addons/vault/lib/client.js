@@ -1506,844 +1506,131 @@ var require_icons2 = __commonJS({
   }
 });
 
-// packages/addons/lib/stepper.cjs
+// wb-shared:stepper
 var require_stepper = __commonJS({
-  "packages/addons/lib/stepper.cjs"(exports2, module2) {
-    "use strict";
-    function stepState(index, current, maxVisited) {
-      if (index === current) return "current";
-      if (index < current) return "done";
-      if (index <= maxVisited) return "visited";
-      return "todo";
+  "wb-shared:stepper"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astepper \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function Steps(props) {
-      var h = props.h;
-      var steps = props.steps || [];
-      var current = props.current || 0;
-      var maxVisited = props.maxVisited === void 0 ? current : props.maxVisited;
-      var invalid = props.invalid || {};
-      var disabled = !!props.disabled;
-      var label = props.label || "\u6B65\u9AA4";
-      return h(
-        "nav",
-        { className: "wbctl-steps" + (props.className ? " " + props.className : ""), "aria-label": label },
-        h(
-          "ol",
-          { className: "wbctl-step-list" },
-          steps.map(function(step, index) {
-            var state = stepState(index, current, maxVisited);
-            var canJump = !disabled && typeof props.onJump === "function" && state !== "current" && state !== "todo";
-            var isInvalid = !!invalid[index] || !!invalid[step.key];
-            return h(
-              "li",
-              { key: step.key || index, className: "wbctl-step-item" },
-              h(
-                "button",
-                {
-                  type: "button",
-                  className: "wbctl-step",
-                  "data-state": state,
-                  "data-invalid": isInvalid ? "true" : null,
-                  "aria-current": state === "current" ? "step" : void 0,
-                  "aria-label": index + 1 + " \xB7 " + step.label + (state === "done" ? "\uFF08\u5DF2\u5B8C\u6210\uFF09" : ""),
-                  disabled: disabled || state === "todo",
-                  title: step.hint || "",
-                  onClick: function() {
-                    if (canJump) props.onJump(index);
-                  }
-                },
-                h("span", { className: "wbctl-step-index", "aria-hidden": "true" }, state === "done" ? "\u2713" : String(index + 1)),
-                h("span", { className: "wbctl-step-label" }, step.label),
-                step.hint ? h("span", { className: "wbctl-step-hint" }, step.hint) : null,
-                step.optional ? h("span", { className: "wbctl-step-opt" }, "\u53EF\u9009") : null
-              )
-            );
-          })
-        )
-      );
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stepper\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    var STYLES = [
-      ".wbctl-steps{display:block;min-width:0}",
-      ".wbctl-step-list{display:flex;align-items:stretch;gap:6px;list-style:none;margin:0 0 14px;padding:0;min-width:0}",
-      ".wbctl-step-item{display:flex;flex:1 1 0;min-width:0}",
-      ".wbctl-step{display:flex;align-items:center;gap:7px;flex:1 1 auto;min-width:0;padding:7px 9px;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;background:transparent;color:var(--wb-muted,inherit);font:inherit;font-size:12px;line-height:1.35;text-align:left;cursor:default;transition:background .14s ease,border-color .14s ease,color .14s ease}",
-      ".wbctl-step[data-state=done],.wbctl-step[data-state=visited]{color:inherit;cursor:pointer}",
-      ".wbctl-step[data-state=done]{border-color:color-mix(in oklab,var(--wb-ok,var(--wb-accent)) 36%,var(--wb-border))}",
-      ".wbctl-step[data-state=current]{border-color:color-mix(in oklab,var(--wb-accent) 58%,var(--wb-border));background:color-mix(in oklab,var(--wb-accent) 8%,transparent);color:inherit;font-weight:600}",
-      ".wbctl-step[data-state=visited]:hover,.wbctl-step[data-state=done]:hover{background:color-mix(in oklab,currentColor 7%,transparent)}",
-      ".wbctl-step[data-invalid=true]{border-color:var(--wb-danger)}",
-      ".wbctl-step:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      ".wbctl-step:disabled{cursor:default;opacity:.72}",
-      ".wbctl-step-index{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;font-size:11px;font-variant-numeric:tabular-nums;background:color-mix(in oklab,currentColor 15%,transparent)}",
-      ".wbctl-step[data-state=current] .wbctl-step-index{background:var(--wb-accent);color:var(--wb-on-accent)}",
-      ".wbctl-step[data-state=done] .wbctl-step-index{background:color-mix(in oklab,var(--wb-ok,var(--wb-accent)) 20%,transparent);color:var(--wb-ok,var(--wb-accent))}",
-      // 标题优先可读：label 不收缩、不省略，宽度不够时让 hint 先让位（截断或整体隐藏），
-      // 不再出现「关联凭…」这种把步骤标题截掉的结果。
-      ".wbctl-step-label{flex:0 0 auto;min-width:0;white-space:nowrap}",
-      ".wbctl-step-hint{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:400;opacity:.62}",
-      ".wbctl-step-opt{flex:none;font-size:10px;font-weight:400;opacity:.55}",
-      // 窄屏先藏提示，标题仍占满整行；再窄就把标题折行，宁可变高也不截字。
-      ":where([data-wb-lt760]) .wbctl-step-list{flex-wrap:wrap}:where([data-wb-lt760]) .wbctl-step{padding:6px 7px;font-size:11.5px}:where([data-wb-lt760]) .wbctl-step-hint, :where([data-wb-lt760]) .wbctl-step-opt{display:none}:where([data-wb-lt760]) .wbctl-step-index{width:18px;height:18px;font-size:10px}",
-      ":where([data-wb-lt520]) .wbctl-step-list{gap:4px}:where([data-wb-lt520]) .wbctl-step-label{white-space:normal;overflow-wrap:anywhere}:where([data-wb-lt520]) .wbctl-step{gap:5px}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-step{transition:none}}"
-    ];
-    module2.exports = { Steps, stepState, styles: STYLES };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["stepper"];
   }
 });
 
-// packages/addons/lib/overlay.cjs
-var require_overlay = __commonJS({
-  "packages/addons/lib/overlay.cjs"(exports2, module2) {
-    "use strict";
-    var defaultReact = require("react");
-    var FOCUSABLE = "button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]";
-    var SHEET_STYLES = [
-      ".wbov-mask.is-sheet.is-sheet{display:block;padding:0;background:var(--wb-card,#141414)}",
-      ".wbov-sheet.wbov-sheet{position:static;inset:auto;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}",
-      ".wbov-sheet.wbov-sheet>*{max-width:100%}"
-    ].join("\n");
-    module2.exports = function createOverlay(options) {
-      var opts = options || {};
-      var React = opts.React || defaultReact;
-      var h = React.createElement;
-      var tag = opts.tag || "section";
-      var maskClass = opts.maskClass;
-      var dialogClass = opts.dialogClass;
-      var dialogClassOf = opts.dialogClassOf || function() {
-        return "";
-      };
-      var ariaLabelOf = opts.ariaLabelOf || function(props) {
-        return props["aria-label"] || props.title;
-      };
-      var ariaLabelledByOf = opts.ariaLabelledByOf || function() {
-        return null;
-      };
-      var header = opts.header || null;
-      var closeOnEscape = opts.closeOnEscape || function() {
-        return true;
-      };
-      var closeOnMask = opts.closeOnMask || function() {
-        return true;
-      };
-      var extraKeyDown = opts.onKeyDown || null;
-      var autoFocusDialog = opts.autoFocusDialog !== false;
-      var focusableSelector = opts.focusableSelector || FOCUSABLE;
-      function Modal(props) {
-        var R = props.React || React;
-        var ref = R.useRef(null);
-        R.useEffect(function() {
-          var previous = typeof document !== "undefined" ? document.activeElement : null;
-          var focusIt = props.autoFocus !== void 0 ? props.autoFocus : autoFocusDialog;
-          if (focusIt && ref.current) ref.current.focus();
-          return function() {
-            if (previous && previous.isConnected) previous.focus();
-          };
-        }, []);
-        function onKeyDown(e) {
-          if (extraKeyDown && extraKeyDown(e, props, ref)) return;
-          if (e.key === "Escape") {
-            if (!(props.closeOnEscape !== void 0 ? props.closeOnEscape : closeOnEscape(props))) return;
-            e.preventDefault();
-            e.stopPropagation();
-            if (props.onClose) props.onClose();
-            return;
-          }
-          if (e.key !== "Tab" || !ref.current) return;
-          var els = ref.current.querySelectorAll(focusableSelector);
-          if (!els.length) {
-            e.preventDefault();
-            return;
-          }
-          var first = els[0];
-          var last = els[els.length - 1];
-          if (e.shiftKey && (document.activeElement === first || document.activeElement === ref.current)) {
-            e.preventDefault();
-            last.focus();
-          }
-          if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
-        var labelledBy = ariaLabelledByOf(props);
-        var sheet = props.sheet === true;
-        return h(
-          "div",
-          {
-            className: maskClass + (sheet ? " is-sheet" : ""),
-            onMouseDown: function(e) {
-              var allowed = props.closeOnMask !== void 0 ? props.closeOnMask : closeOnMask(props);
-              if (e.target === e.currentTarget && props.onClose && allowed) props.onClose();
-            }
-          },
-          h(
-            tag,
-            {
-              className: dialogClass + dialogClassOf(props) + (sheet ? " wbov-sheet" : ""),
-              role: "dialog",
-              "aria-modal": true,
-              "aria-label": labelledBy ? null : ariaLabelOf(props),
-              "aria-labelledby": labelledBy || null,
-              ref,
-              tabIndex: -1,
-              onKeyDown
-            },
-            header ? header(props) : null,
-            props.children
-          )
-        );
-      }
-      return Modal;
-    };
-    module2.exports.sheetStyles = SHEET_STYLES;
-  }
-});
-
-// packages/addons/lib/staged-dialog.cjs
+// wb-shared:staged-dialog
 var require_staged_dialog = __commonJS({
-  "packages/addons/lib/staged-dialog.cjs"(exports2, module2) {
-    "use strict";
-    var defaultReact = require("react");
-    var overlayFactory = require_overlay();
-    var stepper = require_stepper();
-    function validateStep(step) {
-      if (!step || typeof step.validate !== "function") return "";
-      var message = step.validate();
-      return message ? String(message) : "";
+  "wb-shared:staged-dialog"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astaged-dialog \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function firstFailing(steps) {
-      var list = steps || [];
-      for (var i = 0; i < list.length; i += 1) {
-        var message = validateStep(list[i]);
-        if (message) return { index: i, key: list[i] && list[i].key, message };
-      }
-      return null;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 staged-dialog\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    var ENTER_OWN_SELECTOR = [
-      "[data-role=checklist]",
-      "[data-role=datepicker]",
-      "[role=combobox]",
-      "[role=listbox]",
-      "[role=menu]",
-      "[aria-haspopup]",
-      ".wbctl-step"
-    ].join(",");
-    var INPUT_TYPES_OWN_ENTER = [
-      "checkbox",
-      "radio",
-      "file",
-      "range",
-      "color",
-      "button",
-      "submit",
-      "reset",
-      "search"
-    ];
-    function isEnterTarget(target) {
-      if (!target || typeof target.tagName !== "string") return false;
-      if (target.isContentEditable) return false;
-      if (target.tagName.toUpperCase() !== "INPUT") return false;
-      var type = String(target.type || "text").toLowerCase();
-      if (INPUT_TYPES_OWN_ENTER.indexOf(type) >= 0) return false;
-      if (target.disabled || target.readOnly) return false;
-      if (typeof target.closest === "function" && target.closest(ENTER_OWN_SELECTOR)) return false;
-      return true;
-    }
-    var STEP_FIELD_SELECTOR = [
-      "input:not([type=hidden]):not([disabled]):not([readonly])",
-      "textarea:not([disabled]):not([readonly])",
-      "select:not([disabled])",
-      "[contenteditable=true]"
-    ].join(",");
-    function createStagedDialog(options) {
-      var opts = options || {};
-      var React = opts.React || defaultReact;
-      var h = React.createElement;
-      var dialogClass = ((opts.dialogClass || "") + " wbctl-dialog").trim();
-      var maskClass = ((opts.maskClass || "") + " wbctl-mask").trim();
-      var Overlay = overlayFactory(
-        Object.assign({}, opts, {
-          React,
-          dialogClass,
-          maskClass,
-          // 首焦点由外壳送进对话框，字段由 focusStep 负责，避免打开瞬间落进第一个输入框。
-          autoFocusDialog: opts.autoFocusDialog !== false
-        })
-      );
-      function StagedDialog(props) {
-        var R = props.React || React;
-        var steps = props.steps || [];
-        var count = steps.length;
-        var busy = !!props.submitting || !!props.busy;
-        var indexState = R.useState(props.initialStep || 0);
-        var rawIndex = indexState[0];
-        var setIndex = indexState[1];
-        var index = count === 0 ? 0 : Math.min(Math.max(rawIndex, 0), count - 1);
-        var visitedState = R.useState(props.initialStep || 0);
-        var maxVisited = count === 0 ? 0 : Math.min(Math.max(visitedState[0], index), count - 1);
-        var setMaxVisited = visitedState[1];
-        var errorState = R.useState("");
-        var stepError = errorState[0];
-        var setStepError = errorState[1];
-        var invalidState = R.useState({});
-        var invalid = invalidState[0];
-        var setInvalid = invalidState[1];
-        var bodyRef = R.useRef(null);
-        var mounted = R.useRef(true);
-        function runValidate(step) {
-          return validateStep(step);
-        }
-        function markInvalid(i, bad) {
-          setInvalid(function(prev) {
-            var next2 = Object.assign({}, prev);
-            if (bad) next2[i] = true;
-            else delete next2[i];
-            return next2;
-          });
-        }
-        function focusBody() {
-          var el = bodyRef.current;
-          if (el && typeof el.focus === "function") el.focus();
-        }
-        function focusFirstField() {
-          var el = bodyRef.current;
-          if (!el || typeof el.querySelector !== "function") {
-            focusBody();
-            return;
-          }
-          var field = el.querySelector(STEP_FIELD_SELECTOR);
-          if (field && typeof field.focus === "function") field.focus();
-          else focusBody();
-        }
-        var firstStep = R.useRef(true);
-        R.useEffect(
-          function() {
-            if (!mounted.current) return;
-            if (firstStep.current) {
-              firstStep.current = false;
-              focusBody();
-              return;
-            }
-            focusFirstField();
-          },
-          [index]
-        );
-        R.useEffect(function() {
-          mounted.current = true;
-          return function() {
-            mounted.current = false;
-          };
-        }, []);
-        function goTo(i) {
-          if (busy || i < 0 || i >= count) return;
-          setIndex(i);
-          if (i > maxVisited) setMaxVisited(i);
-          setStepError("");
-        }
-        function fail(i, message) {
-          markInvalid(i, true);
-          goTo(i);
-          setStepError(message);
-          focusBody();
-        }
-        function next() {
-          if (busy) return;
-          var message = runValidate(steps[index]);
-          if (message) {
-            fail(index, message);
-            return;
-          }
-          markInvalid(index, false);
-          goTo(Math.min(index + 1, count - 1));
-        }
-        function back() {
-          if (busy || index === 0) return;
-          goTo(index - 1);
-        }
-        function jump(i) {
-          if (busy || i > maxVisited) return;
-          goTo(i);
-        }
-        function submit() {
-          if (busy) return;
-          var bad = firstFailing(steps);
-          if (bad) {
-            fail(bad.index, bad.message);
-            return;
-          }
-          for (var i = 0; i < count; i++) markInvalid(i, false);
-          setStepError("");
-          if (typeof props.onSubmit === "function") props.onSubmit();
-        }
-        function cancel() {
-          if (busy) return;
-          if (typeof props.onClose === "function") props.onClose();
-        }
-        var current = steps[index];
-        var isLast = index >= count - 1;
-        var saveText = props.submitText || "\u4FDD\u5B58";
-        var shownError = stepError || props.error || "";
-        return h(
-          Overlay,
-          props,
-          count > 1 ? h(stepper.Steps, {
-            h,
-            steps: steps.map(function(step) {
-              return { key: step.key, label: step.label, hint: step.hint, optional: step.optional };
-            }),
-            current: index,
-            maxVisited,
-            onJump: jump,
-            invalid,
-            disabled: busy,
-            label: props.stepsLabel || "\u521B\u5EFA\u6B65\u9AA4"
-          }) : null,
-          h(
-            "div",
-            {
-              className: "wbctl-dialog-body" + (props.bodyClassName ? " " + props.bodyClassName : ""),
-              ref: bodyRef,
-              tabIndex: -1,
-              // Enter 在当前步的单个输入框里等于「下一步 / 保存」：连续回车能一路走完表单。
-              onKeyDown: function(e) {
-                if (e.key !== "Enter") return;
-                if (e.isComposing || e.keyCode === 229) return;
-                if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
-                if (busy || !isEnterTarget(e.target)) return;
-                e.preventDefault();
-                if (isLast) submit();
-                else next();
-              }
-            },
-            current ? current.render(h, props) : null
-          ),
-          props.footerExtra || null,
-          shownError ? h("div", { className: "wbctl-dialog-err", role: "alert" }, shownError) : null,
-          h(
-            "div",
-            { className: "wbctl-dialog-foot" },
-            count > 1 ? h("span", { className: "wbctl-dialog-progress" }, index + 1 + " / " + count) : null,
-            props.footerNote ? h("span", { className: "wbctl-dialog-note" }, props.footerNote) : null,
-            h("span", { className: "wbctl-dialog-spacer" }),
-            index > 0 ? h(
-              "button",
-              { type: "button", className: "wbctl-btn", onClick: back, disabled: busy },
-              props.backText || "\u4E0A\u4E00\u6B65"
-            ) : null,
-            h("button", { type: "button", className: "wbctl-btn", onClick: cancel, disabled: busy }, props.cancelText || "\u53D6\u6D88"),
-            h(
-              "button",
-              {
-                type: "button",
-                className: "wbctl-btn wbctl-btn-p",
-                onClick: isLast ? submit : next,
-                // submitDisabled 只作用于末步的保存：插件据此把「结构性不合法」（JSON 语法、无可选 action）
-                // 提前反映成禁用态，避免用户点到保存才被弹回第一步。
-                disabled: busy || isLast && !!props.submitDisabled
-              },
-              busy ? saveText + "\u4E2D\u2026" : isLast ? saveText : props.nextText || "\u4E0B\u4E00\u6B65"
-            )
-          )
-        );
-      }
-      StagedDialog.displayName = opts.displayName || "StagedDialog";
-      return StagedDialog;
-    }
-    var STYLES = [
-      // 遮罩：比各插件原来的 45% 更深，并模糊背后内容——自定义主题把底色写成半透明时，
-      // 背后的表格文字也不会透出来（用双类名压过插件自己的 .xxx-modal 单类规则，不依赖拼接顺序）。
-      ".wbctl-mask.wbctl-mask{background:color-mix(in oklab,var(--wb-muted,var(--wb-border,currentColor)) 58%,transparent);backdrop-filter:blur(4px)}",
-      // 弹窗底板：先铺主题的页面底色（一般是实色），再把可能带透明的卡片色叠上去，
-      // 最后模糊背后内容；任何主题下弹窗本体都可读，不再依赖各插件自己写背景。
-      ".wbctl-dialog.wbctl-dialog{background-color:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,var(--wb-card,transparent)));background-image:linear-gradient(var(--wb-card,transparent),var(--wb-card,transparent));backdrop-filter:blur(12px) saturate(1.04)}",
-      // 宽表单：内容多时给足横向空间，窄屏留 16px 边距后铺满。
-      ".wbctl-dialog{width:min(880px,calc(100vw - 32px));max-height:min(92vh,760px);display:flex;flex-direction:column;overflow:hidden}",
-      ".wbctl-dialog-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 2px 10px;outline:none}",
-      ".wbctl-dialog-body:focus-visible{outline:none}",
-      ".wbctl-dialog-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;margin-top:10px;border-top:1px solid var(--wb-line,var(--wb-border))}",
-      ".wbctl-dialog-progress{font-size:11.5px;color:var(--wb-muted,#666);font-variant-numeric:tabular-nums}",
-      ".wbctl-dialog-note{font-size:11.5px;color:var(--wb-muted,#666);min-width:0}",
-      ".wbctl-dialog-spacer{flex:1 1 auto}",
-      ".wbctl-dialog-err{margin-top:8px;padding:7px 10px;border-radius:8px;border:1px solid color-mix(in oklab,var(--wb-danger,#d33) 45%,transparent);background:color-mix(in oklab,var(--wb-danger,#d33) 8%,transparent);color:var(--wb-danger,#d33);font-size:12px}",
-      ".wbctl-btn{padding:6px 14px;border:1px solid var(--wb-border,#d0d5dd);border-radius:8px;background:var(--wb-card,#fff);color:inherit;font:inherit;font-size:12.5px;cursor:pointer}",
-      ".wbctl-btn:hover:not(:disabled){background:color-mix(in oklab,currentColor 7%,transparent)}",
-      ".wbctl-btn:focus-visible{outline:2px solid var(--wb-accent,#2563eb);outline-offset:2px}",
-      ".wbctl-btn:disabled{opacity:.55;cursor:default}",
-      ".wbctl-btn.wbctl-btn-p{background:var(--wb-accent,#2563eb);border-color:transparent;color:var(--wb-on-accent,#fff)}",
-      ".wbctl-btn.wbctl-btn-p:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent,#2563eb) 88%,transparent)}",
-      // 确认步：键值对清单，各插件共用，避免再各写一套只读摘要。
-      ".wbctl-review{display:flex;flex-direction:column;border:1px solid var(--wb-line,var(--wb-border));border-radius:10px;overflow:hidden}",
-      ".wbctl-review-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:12.5px;background:var(--wb-surface,transparent)}",
-      ".wbctl-review-row+.wbctl-review-row{border-top:1px solid var(--wb-line,var(--wb-border))}",
-      ".wbctl-review-k{color:var(--wb-muted,inherit);font-size:11.5px;line-height:1.6}",
-      ".wbctl-review-v{min-width:0;word-break:break-word;line-height:1.6}",
-      ".wbctl-note{margin:10px 0 0;font-size:11.5px;color:var(--wb-muted,inherit)}",
-      // 两列字段布局：内容多的弹窗不再单列拉长，窄屏回落单列。
-      ".wbctl-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}",
-      ".wbctl-form>.full{grid-column:1/-1}",
-      ":where([data-wb-lt760]) .wbctl-dialog{width:calc(100vw - 16px);max-height:94vh}:where([data-wb-lt760]) .wbctl-form{grid-template-columns:1fr}:where([data-wb-lt760]) .wbctl-form>.full{grid-column:auto}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-btn{transition:none}}"
-    ];
-    module2.exports = {
-      createStagedDialog,
-      validateStep,
-      firstFailing,
-      isEnterTarget,
-      enterOwnSelector: ENTER_OWN_SELECTOR,
-      stepFieldSelector: STEP_FIELD_SELECTOR,
-      styles: STYLES
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["staged-dialog"];
   }
 });
 
-// packages/addons/lib/vault-lock.cjs
+// wb-shared:vault-lock
 var require_vault_lock = __commonJS({
-  "packages/addons/lib/vault-lock.cjs"(exports2, module2) {
-    "use strict";
-    var POLL_MS = 4e3;
-    function create(options) {
-      var cfg = options || {};
-      var prefix = String(cfg.prefix || "wb");
-      var wrapClass = String(cfg.wrapClass || prefix);
-      var lock = {
-        POLL_MS: Number(cfg.pollMs) > 0 ? Number(cfg.pollMs) : POLL_MS,
-        prefix,
-        use,
-        Panel,
-        styles
-      };
-      function use(opts) {
-        var React = opts.React;
-        var api = opts.api;
-        var C = opts.C;
-        var every = Number(opts.pollMs) > 0 ? Number(opts.pollMs) : Number(lock.POLL_MS) || POLL_MS;
-        var action = opts.action || "vault.status";
-        var st = React.useState({ ready: false, locked: true, initialized: false, error: "" });
-        var tick = React.useState(0);
-        function read() {
-          return C.call(api, action).then(function(data) {
-            st[1](function(old) {
-              var next = {
-                ready: true,
-                locked: !(data && data.locked === false),
-                initialized: !!(data && data.initialized),
-                error: ""
-              };
-              if (old.ready === next.ready && old.locked === next.locked && old.initialized === next.initialized && !old.error) return old;
-              return next;
-            });
-          }).catch(function(e) {
-            st[1](function(old) {
-              return Object.assign({}, old, { ready: true, locked: true, error: C.errText(e) });
-            });
-          });
-        }
-        React.useEffect(function() {
-          var alive = true;
-          function poll() {
-            if (alive) read();
-          }
-          poll();
-          var timer = setInterval(poll, every);
-          if (timer && typeof timer.unref === "function") timer.unref();
-          return function() {
-            alive = false;
-            clearInterval(timer);
-          };
-        }, [tick[0]]);
-        return {
-          ready: st[0].ready,
-          locked: st[0].locked,
-          initialized: st[0].initialized,
-          error: st[0].error,
-          refresh: function() {
-            tick[1](tick[0] + 1);
-          }
-        };
-      }
-      function Panel(props) {
-        var h = props.h;
-        var C = props.C;
-        var lang = props.lang === "en" ? "en" : "zh";
-        var Icon2 = props.Icon || cfg.Icon || null;
-        function pick(custom, fallback) {
-          var v = custom !== void 0 ? custom : fallback;
-          if (v && typeof v === "object") return v[lang] || v.zh || v.en || "";
-          return v || "";
-        }
-        return h(
-          "div",
-          { className: props.wrapClass || wrapClass },
-          h(
-            "div",
-            { className: prefix + "-lock-card", role: "status", "aria-live": "polite" },
-            Icon2 ? h(Icon2, { size: 22, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-lock-ico" }) : null,
-            h("div", { className: prefix + "-lock-title" }, pick(props.title, cfg.title)),
-            h("div", { className: prefix + "-muted" }, pick(props.hint, cfg.hint)),
-            props.error ? h(C.Notice, { h, kind: "error", text: props.error }) : null
-          )
-        );
-      }
-      function styles() {
-        return [
-          "." + prefix + "-lock-card{max-width:560px;margin:28px auto;padding:26px 24px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
-          "." + prefix + "-lock-ico{color:var(--wb-muted)}",
-          "." + prefix + "-lock-title{font-size:15px;font-weight:600}"
-        ];
-      }
-      return lock;
+  "wb-shared:vault-lock"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Avault-lock \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = { create, POLL_MS };
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "vault-lock")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 vault-lock\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["vault-lock"];
   }
 });
 
-// packages/addons/lib/filter-checklist-styles.cjs
+// wb-shared:filter-checklist-styles
 var require_filter_checklist_styles = __commonJS({
-  "packages/addons/lib/filter-checklist-styles.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = [
-      ".wbck{display:flex;flex-direction:column;min-width:0}",
-      ".wbck-search{padding:0 0 6px}",
-      ".wbck-input{width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;padding:6px 9px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit}",
-      ".wbck-input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbck-input:disabled{opacity:.6;cursor:not-allowed}",
-      ".wbck-head{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--wb-muted);padding:2px 4px 7px}",
-      ".wbck-grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbck-sel{flex:none;color:var(--wb-accent)}",
-      ".wbck-clear{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
-      ".wbck-clear:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
-      ".wbck-clear:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbck-clear:disabled{opacity:.4;cursor:not-allowed}",
-      // 「全选」与「清空」同一外形：两者都是头部的小号文字按钮，只靠位置区分。
-      ".wbck-all{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
-      ".wbck-all:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
-      ".wbck-all:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbck-all:disabled{opacity:.4;cursor:not-allowed}",
-      ".wbck-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:10px;padding:2px}",
-      ".wbck-opt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;font-size:12.5px;cursor:pointer}",
-      ".wbck-opt:hover{background:color-mix(in srgb, currentColor 7%, transparent)}",
-      ".wbck-opt.is-on{background:color-mix(in srgb, var(--wb-accent) 10%, transparent)}",
-      ".wbck-opt input{margin:0;flex:none;accent-color:var(--wb-accent)}",
-      // 单选变体用 button 渲染（role="radio"），这里把浏览器默认按钮样式清掉，视觉与多选行一致。
-      '.wbck-opt[role="radio"]{appearance:none;width:100%;box-sizing:border-box;border:0;background:transparent;color:inherit;font:inherit;text-align:left}',
-      '.wbck-opt[role="radio"]:disabled{opacity:.55;cursor:not-allowed}',
-      '.wbck-opt[role="radio"]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}',
-      ".wbck-dot{flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent)}",
-      ".wbck-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbck-meta{margin-left:auto;flex:none;font-size:11.5px;color:var(--wb-muted)}",
-      ".wbck-note{font-size:12px;color:var(--wb-muted);padding:8px 6px}",
-      ".wbck-more{font-size:11px;color:var(--wb-muted);text-align:center;padding:6px 0 2px;opacity:.8}",
-      ":where([data-wb-lt760]) .wbck-list{max-height:200px}"
-    ];
+  "wb-shared:filter-checklist-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["filter-checklist-styles"];
   }
 });
 
-// packages/addons/lib/list-pager.cjs
+// wb-shared:list-pager
 var require_list_pager = __commonJS({
-  "packages/addons/lib/list-pager.cjs"(exports2, module2) {
-    "use strict";
-    function pageCount(total, pageSize) {
-      var size = Math.max(1, Number(pageSize) || 1);
-      var rest = Math.max(0, Number(total) || 0);
-      return Math.max(1, Math.ceil(rest / size));
+  "wb-shared:list-pager"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Alist-pager \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function clampPage(page, total, pageSize) {
-      var pages = pageCount(total, pageSize);
-      var n = Number(page) || 1;
-      if (n < 1) return 1;
-      if (n > pages) return pages;
-      return n;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 list-pager\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function pageSlice(list, page, pageSize) {
-      var rows = list || [];
-      var size = Math.max(1, Number(pageSize) || 1);
-      var p = clampPage(page, rows.length, size);
-      return rows.slice((p - 1) * size, p * size);
-    }
-    function ListPager(props) {
-      var h = props.h;
-      var prefix = props.prefix || "wbp";
-      var total = Math.max(0, Number(props.total) || 0);
-      var size = Math.max(1, Number(props.pageSize) || 10);
-      var page = clampPage(props.page, total, size);
-      var pages = pageCount(total, size);
-      var from = total ? (page - 1) * size + 1 : 0;
-      var to = Math.min(total, page * size);
-      var label = props.label || "\u5217\u8868";
-      var info = "\u7B2C " + page + "/" + pages + " \u9875" + (total ? " \xB7 " + from + "\u2013" + to + " / " + total : "");
-      function go(next) {
-        var p = clampPage(next, total, size);
-        if (p !== page && props.onChange) props.onChange(p);
-      }
-      return h(
-        "div",
-        { className: prefix + "-pager" + (props.className ? " " + props.className : "") },
-        h("button", {
-          type: "button",
-          className: prefix + "-pager-btn",
-          disabled: page <= 1,
-          "aria-label": "\u4E0A\u4E00\u9875",
-          onClick: function() {
-            go(page - 1);
-          }
-        }, props.prevText || "\u2039 \u4E0A\u4E00\u9875"),
-        h("span", { className: prefix + "-pager-info", "aria-live": "polite", "aria-label": label + "\u5206\u9875" }, info),
-        h("button", {
-          type: "button",
-          className: prefix + "-pager-btn",
-          disabled: page >= pages,
-          "aria-label": "\u4E0B\u4E00\u9875",
-          onClick: function() {
-            go(page + 1);
-          }
-        }, props.nextText || "\u4E0B\u4E00\u9875 \u203A")
-      );
-    }
-    module2.exports = ListPager;
-    module2.exports.pageCount = pageCount;
-    module2.exports.clampPage = clampPage;
-    module2.exports.pageSlice = pageSlice;
-    module2.exports.styles = ".wbp-pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--wb-line)}.wbp-pager-btn{appearance:none;border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;line-height:1.4;padding:4px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}.wbp-pager-btn:hover:not(:disabled){border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 6%,var(--wb-surface))}.wbp-pager-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}.wbp-pager-btn:disabled{opacity:.45;cursor:not-allowed}.wbp-pager-info{font-size:11.5px;color:var(--wb-muted);white-space:nowrap}";
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["list-pager"];
   }
 });
 
-// packages/addons/lib/density-tokens.cjs
-var require_density_tokens = __commonJS({
-  "packages/addons/lib/density-tokens.cjs"(exports2, module2) {
-    "use strict";
-    var CSS = [
-      // 基础尺寸：全仓唯一允许出现控件高度像素的地方。
-      ":root{--wb-ctl-h-xs:22px;--wb-ctl-h-sm:26px;--wb-ctl-h-md:32px;--wb-ctl-h-lg:40px;--wb-ctl-h-xl:46px;--wb-ctl-px-xs:6px;--wb-ctl-px-sm:10px;--wb-ctl-px-md:14px;--wb-ctl-px-lg:18px;--wb-ctl-font-sm:11px;--wb-ctl-font-md:12px;--wb-ctl-font-lg:13px}",
-      // 缺省密度 = comfortable：没有 [data-wb-density] 时（独立预览页、老宿主）也有一组合法映射。
-      ':root,[data-wb-density="comfortable"]{--wb-btn-primary:var(--wb-ctl-h-lg);--wb-btn-toolbar:var(--wb-ctl-h-md);--wb-btn-row:var(--wb-ctl-h-sm);--wb-btn-icon:var(--wb-ctl-h-md);--wb-field-h:var(--wb-ctl-h-md);--wb-gap-block:14px;--wb-font-body:var(--wb-ctl-font-md)}',
-      // 桌面大屏：更紧的间距，控件高度下降一档。
-      '[data-wb-density="compact"]{--wb-btn-primary:var(--wb-ctl-h-md);--wb-btn-toolbar:var(--wb-ctl-h-sm);--wb-btn-row:var(--wb-ctl-h-xs);--wb-btn-icon:var(--wb-ctl-h-sm);--wb-field-h:var(--wb-ctl-h-sm);--wb-gap-block:10px;--wb-font-body:var(--wb-ctl-font-md)}',
-      // 显式声明的宽松档：只放大尺寸与间距，不引入第三套结构。
-      '[data-wb-density="spacious"]{--wb-btn-primary:var(--wb-ctl-h-xl);--wb-btn-toolbar:var(--wb-ctl-h-lg);--wb-btn-row:var(--wb-ctl-h-md);--wb-btn-icon:var(--wb-ctl-h-lg);--wb-field-h:var(--wb-ctl-h-lg);--wb-gap-block:18px;--wb-font-body:var(--wb-ctl-font-lg)}',
-      // 触控底线：粗指针设备上把按钮撑到 32px，宽档（fine pointer）像素不变。
-      '[data-wb-pointer="coarse"] :is(button,[role="button"],input[type="button"],input[type="submit"],select){min-height:var(--wb-ctl-h-md);min-width:var(--wb-ctl-h-sm)}',
-      // 触控端表单控件同样不能低于 32px，否则点按会漏。
-      '[data-wb-pointer="coarse"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){min-height:var(--wb-ctl-h-md)}'
-    ].join("\n");
-    module2.exports = CSS;
-  }
-});
-
-// packages/addons/lib/client-base-styles.cjs
+// wb-shared:client-base-styles
 var require_client_base_styles = __commonJS({
-  "packages/addons/lib/client-base-styles.cjs"(exports2, module2) {
-    "use strict";
-    var DENSITY = require_density_tokens();
-    var SECRET_FIELD = [
-      ".wb-secret-field{position:relative;display:flex;align-items:center;min-width:0}",
-      ".wb-secret-field input{flex:1 1 auto;min-width:0;padding-right:34px}",
-      // 多行（textarea）：眼睛仍然贴右侧居中，右侧留出 34px 让每一行都不压到按钮；高度可纵向拖。
-      ".wb-secret-field textarea{flex:1 1 auto;min-width:0;padding-right:34px;resize:vertical;min-height:76px;line-height:1.5;white-space:pre-wrap}",
-      ".wb-eye{position:absolute;right:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:6px;padding:4px;color:var(--wb-muted);cursor:pointer}",
-      ".wb-eye:hover:not(:disabled){color:var(--wb-accent);background:color-mix(in srgb, var(--wb-accent) 12%, transparent)}",
-      ".wb-eye:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wb-eye:disabled{opacity:.45;cursor:not-allowed}"
-    ];
-    module2.exports = function baseStyles(prefix) {
-      var p = String(prefix || "wb");
-      var s = "." + p;
-      return [DENSITY].concat(SECRET_FIELD, STATE_STYLES(p), [
-        // 视图根容器：填满 wb-view-host 的剩余高度，自己可以有滚动能力（页面里没有内部滚动槽时它就是唯一滚动层）。
-        // 不再写 height:100%：父级是 flex 列时 flex:1 才能正确解析，写死 100% 在 auto 高度父级里会被忽略。
-        s + "-wrap{display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto;flex:1;min-height:0;box-sizing:border-box}",
-        s + "-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
-        s + "-title{font-size:16px;font-weight:650;margin:0}",
-        s + "-sub{font-size:12px;color:var(--wb-muted);margin:2px 0 0}",
-        s + "-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}",
-        s + "-card{border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:12px}",
-        s + "-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}",
-        s + "-kpi{font-size:22px;font-weight:700;line-height:1.2}" + s + "-kpi-label{font-size:12px;color:var(--wb-muted)}",
-        s + "-table{width:100%;border-collapse:collapse;font-size:12px}" + s + "-table th," + s + "-table td{padding:7px 8px;border-bottom:1px solid var(--wb-border);text-align:left;vertical-align:top}",
-        s + "-table th{font-weight:600;color:var(--wb-muted);white-space:nowrap}",
-        // 按钮尺寸只引用语义 token：具体多大由密度层决定，插件不再各写一遍 padding。
-        s + "-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:7px;min-height:var(--wb-btn-toolbar,26px);padding:0 var(--wb-ctl-px-sm,10px);font-size:var(--wb-ctl-font-md,12px);line-height:1.1;cursor:pointer}",
-        s + "-btn:hover:not(:disabled){border-color:var(--wb-accent)}" + s + "-btn:disabled{opacity:.5;cursor:default}",
-        s + "-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted)}",
-        s + "-btn.danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 35%,transparent)}",
-        s + "-field{display:flex;flex-direction:column;gap:4px;font-size:12px}" + s + "-label{font-weight:600}",
-        s + "-field input," + s + "-field select," + s + "-field textarea{border:1px solid var(--wb-border);border-radius:7px;min-height:var(--wb-field-h,26px);padding:0 8px;font:inherit;background:var(--wb-surface);color:inherit;min-width:0}",
-        s + "-hint{color:var(--wb-muted);font-size:11px}" + s + "-notice{padding:8px 10px;border-radius:8px;font-size:12px;background:color-mix(in oklab,var(--wb-accent) 9%,transparent);color:var(--dsw-alias-label-primary,inherit)}",
-        s + "-notice.error{background:color-mix(in oklab,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}" + s + "-notice.ok{background:color-mix(in oklab,var(--wb-ok) 10%,transparent);color:var(--wb-ok)}",
-        s + "-empty{padding:18px;text-align:center;color:var(--wb-muted);font-size:12px;border:1px dashed var(--wb-border);border-radius:8px}",
-        s + "-pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;background:color-mix(in oklab,currentColor 7%,transparent);color:inherit}",
-        s + "-pill.ok{background:color-mix(in oklab,var(--wb-ok) 12%,transparent);color:var(--wb-ok)}" + s + "-pill.error{background:color-mix(in oklab,var(--wb-danger) 12%,transparent);color:var(--wb-danger)}" + s + "-pill.warn{background:color-mix(in oklab,var(--wb-warn) 14%,transparent);color:var(--wb-warn)}",
-        s + "-json{margin:0;padding:8px;background:color-mix(in oklab,currentColor 4%,transparent);border-radius:8px;font-size:11px;max-height:240px;overflow:auto}",
-        s + "-muted{color:var(--wb-muted)}" + s + "-link{color:var(--wb-accent);cursor:pointer;text-decoration:none}",
-        s + "-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}",
-        // 窄屏：页面容器不再自带左右内边距（宿主的 .wb-immersive-main 已经给过），
-        // 卡片与栅格收紧，把宽度尽量留给内容——窄屏下两侧留白比桌面更影响可读性。
-        // 窄档不加整段媒体查询：宿主编译出的 data-wb-lt* 属性就是「可用宽度 < N」的布尔事实，
-        // 这样阈值只出现在宿主一处，插件与共享层都只表达「窄到什么程度」。
-        ":where([data-wb-lt760]) " + s + "-wrap{padding:0 0 8px;gap:10px}:where([data-wb-lt760]) " + s + "-card{padding:12px;border-radius:10px}:where([data-wb-lt760]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}:where([data-wb-lt760]) " + s + "-form{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) " + s + "-title{font-size:15px}:where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text ." + s + "-btn-label{display:none}:where([data-wb-lt760]) " + s + "-btn." + s + "-icon-text{padding-left:8px;padding-right:8px}:where([data-wb-lt760]) " + s + "-table-wrap{overflow-x:auto;max-width:100%}:where([data-wb-lt760]) " + s + "-table{width:max-content;min-width:100%}button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}:where([data-wb-lt420]) " + s + "-wrap{padding:0 0 6px}:where([data-wb-lt420]) " + s + "-card{padding:10px}:where([data-wb-lt420]) " + s + "-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}"
-      ]);
-    };
-    module2.exports.secretFieldStyles = SECRET_FIELD;
-    function STATE_STYLES(p) {
-      var s = "." + p;
-      return [
-        s + "-table tbody tr{transition:background .14s ease}",
-        s + "-table tbody tr:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
-        s + "-list-row:hover," + s + "-row-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
-        s + "-list-row:focus-visible," + s + "-row-item:focus-visible," + s + "-item:focus-visible," + s + "-btn:focus-visible," + s + "-icon-btn:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-        s + "-input:focus-visible," + s + "-select:focus-visible," + s + "-textarea:focus-visible," + s + "-field input:focus-visible," + s + "-field select:focus-visible," + s + "-field textarea:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 18%,transparent)}"
-      ];
+  "wb-shared:client-base-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["client-base-styles"];
   }
 });
 
-// packages/addons/lib/switch.cjs
-var require_switch = __commonJS({
-  "packages/addons/lib/switch.cjs"(exports2, module2) {
-    "use strict";
-    var SWITCH_STYLES = [
-      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted);cursor:pointer;user-select:none;border-radius:999px}",
-      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
-      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
-      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
-      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent)}",
-      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
-      ".wbctl-switch-text{white-space:nowrap}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
-    ];
-    function Switch(props) {
-      var h = props.h;
-      var on = props.checked === true || props.checked === "true";
-      var disabled = !!props.disabled;
-      var text = props.label;
-      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
-      return h(
-        "button",
-        {
-          type: "button",
-          role: "switch",
-          "aria-checked": on ? "true" : "false",
-          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title,
-          "aria-label": text ? void 0 : props.ariaLabel,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onChange === "function") props.onChange(!on);
-          }
-        },
-        h(
-          "span",
-          { className: "wbctl-switch-track", "aria-hidden": "true" },
-          h("span", { className: "wbctl-switch-knob" })
-        ),
-        text ? h("span", { className: "wbctl-switch-text" }, text) : null
-      );
+// wb-shared:icon-label
+var require_icon_label2 = __commonJS({
+  "wb-shared:icon-label"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aicon-label \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = { Switch, styles: SWITCH_STYLES };
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "icon-label")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 icon-label\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["icon-label"];
+  }
+});
+
+// wb-shared:switch
+var require_switch = __commonJS({
+  "wb-shared:switch"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["switch"];
   }
 });
 
@@ -2542,408 +1829,39 @@ var require_styles = __commonJS({
       ":where([data-wb-lt900]) .wbv-split{grid-template-columns:1fr}:where([data-wb-lt900]) .wbv-list{position:static;max-height:none}:where([data-wb-lt900]) .wbv-list-body{overflow:visible}:where([data-wb-lt900]) .wbv-head{flex-direction:column;align-items:stretch}:where([data-wb-lt900]) .wbv-head-actions{justify-content:flex-start}:where([data-wb-lt900]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}",
       /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属凭据集改在操作按钮的弹窗里看。 */
       ":where([data-wb-lt600]) .wbv-c-kind, :where([data-wb-lt600]) .wbv-c-used{display:none}:where([data-wb-lt600]) .wbv-table th, :where([data-wb-lt600]) .wbv-table td{padding:8px 9px}:where([data-wb-lt600]) .wbv-table td{overflow-wrap:anywhere}:where([data-wb-lt600]) .wbv-table .wbv-actions{flex-wrap:nowrap;gap:0}:where([data-wb-lt600]) .wbv-table .wbv-actions .wbv-btn{padding-left:6px;padding-right:6px;white-space:nowrap;font-size:12px}:where([data-wb-lt600]) /* \u540D\u79F0\u5217\u53EF\u4EE5\u6362\u884C\uFF0C\u4F46\u4E0D\u8981\u56E0\u4E3A\u64CD\u4F5C\u5217\u53D8\u5BBD\u88AB\u6324\u6210\u7AD6\u6392 */.wbv-cell-main{overflow-wrap:anywhere;min-width:88px}:where([data-wb-lt600]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}:where([data-wb-lt600]) .wbv-form-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt600]) .wbv-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}"
-    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label().styles, require_switch().styles);
+    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label2().styles, require_switch().styles);
   }
 });
 
-// packages/addons/lib/inject-styles.cjs
+// wb-shared:inject-styles
 var require_inject_styles = __commonJS({
-  "packages/addons/lib/inject-styles.cjs"(exports2, module2) {
-    "use strict";
-    function toCss(value) {
-      var v = typeof value === "function" ? value() : value;
-      if (Array.isArray(v)) return v.filter(Boolean).join("\n");
-      if (v === null || v === void 0) return "";
-      return String(v);
+  "wb-shared:inject-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = function injectStyles(options) {
-      var opts = options || {};
-      var css = toCss(opts.css);
-      if (typeof document === "undefined" || !document.head) return "";
-      var id = opts.id;
-      var old = id ? document.getElementById(id) : null;
-      if (old) {
-        if (old.textContent !== css) old.textContent = css;
-        return css;
-      }
-      var style = document.createElement("style");
-      if (id) style.id = id;
-      if (opts.addon) style.setAttribute("data-wb-addon", opts.addon);
-      style.textContent = css;
-      document.head.appendChild(style);
-      return css;
-    };
-    module2.exports.toCss = toCss;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["inject-styles"];
   }
 });
 
-// packages/addons/lib/icon-toggle.cjs
-var require_icon_toggle = __commonJS({
-  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
-    "use strict";
-    var ICON_TOGGLE_STYLES = [
-      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
-      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
-      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 46%,transparent);color:var(--wb-accent)}",
-      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 24%,transparent)}",
-      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
-    ];
-    function pickIcon(props) {
-      if (props.icon) return props.icon;
-      if (typeof props.Icon === "function" && props.name) {
-        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
-      }
-      return null;
-    }
-    function IconToggle(props) {
-      var h = props.h;
-      var on = props.on === true || props.on === "true";
-      var disabled = !!props.disabled;
-      var label = props.label || props.title || "";
-      return h(
-        "button",
-        {
-          type: "button",
-          role: "button",
-          "aria-pressed": on ? "true" : "false",
-          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title || label || void 0,
-          "aria-label": label || void 0,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onClick === "function") props.onClick(!on);
-          }
-        },
-        pickIcon(props)
-      );
-    }
-    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
-  }
-});
-
-// packages/addons/lib/number-field.cjs
-var require_number_field = __commonJS({
-  "packages/addons/lib/number-field.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var NUM = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
-    var TEXT = {
-      zh: {
-        required: "\u8BF7\u586B\u5199\u6570\u5B57",
-        invalid: "\u8BF7\u8F93\u5165\u6570\u5B57",
-        integer: "\u9700\u8981\u662F\u6574\u6570",
-        min: "\u4E0D\u80FD\u5C0F\u4E8E {min}",
-        max: "\u4E0D\u80FD\u5927\u4E8E {max}",
-        range: "\u9700\u8981\u5728 {min}\u2013{max} \u4E4B\u95F4",
-        step: "\u9700\u8981\u662F {step} \u7684\u500D\u6570",
-        unit: "\u5355\u4F4D"
-      },
-      en: {
-        required: "Please enter a number",
-        invalid: "Please enter a number",
-        integer: "Must be a whole number",
-        min: "Must be at least {min}",
-        max: "Must be at most {max}",
-        range: "Must be between {min} and {max}",
-        step: "Must be a multiple of {step}",
-        unit: "unit"
-      }
-    };
-    function messages(lang) {
-      return lang === "en" ? TEXT.en : TEXT.zh;
-    }
-    function fill(text, vars) {
-      return String(text).replace(/\{(\w+)\}/g, function(m, key) {
-        return vars && vars[key] !== void 0 ? String(vars[key]) : m;
-      });
-    }
-    function validateNumber(raw, opts) {
-      var o = opts || {};
-      var M = messages(o.lang);
-      var text = raw === null || raw === void 0 ? "" : String(raw).trim();
-      if (text === "") {
-        return o.allowEmpty ? { ok: true, value: null, error: "" } : { ok: false, value: null, error: M.required };
-      }
-      if (!NUM.test(text)) return { ok: false, value: null, error: M.invalid };
-      var n = Number(text);
-      if (!isFinite(n)) return { ok: false, value: null, error: M.invalid };
-      if (o.integer && Math.round(n) !== n) return { ok: false, value: null, error: M.integer };
-      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
-      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
-      if (hasMin && hasMax && n >= o.min && n <= o.max) {
-      } else if (hasMin && hasMax) {
-        return { ok: false, value: null, error: fill(M.range, { min: o.min, max: o.max }) };
-      } else if (hasMin && n < o.min) {
-        return { ok: false, value: null, error: fill(M.min, { min: o.min }) };
-      } else if (hasMax && n > o.max) {
-        return { ok: false, value: null, error: fill(M.max, { max: o.max }) };
-      }
-      if (o.step && Number(o.step) > 0) {
-        var q = n / Number(o.step);
-        if (Math.abs(q - Math.round(q)) > 1e-9) {
-          return { ok: false, value: null, error: fill(M.step, { step: o.step }) };
-        }
-      }
-      return { ok: true, value: n, error: "" };
-    }
-    function rangeHint(opts, lang) {
-      var o = opts || {};
-      var M = messages(lang);
-      var en = lang === "en";
-      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
-      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
-      var parts = [];
-      if (hasMin && hasMax) parts.push(String(o.min) + "\u2013" + String(o.max));
-      else if (hasMin) parts.push((en ? "\u2265 " : "\u2265 ") + String(o.min));
-      else if (hasMax) parts.push((en ? "\u2264 " : "\u2264 ") + String(o.max));
-      if (o.integer) parts.push(en ? "whole numbers" : "\u6574\u6570");
-      else if (o.step && Number(o.step) > 0) parts.push((en ? "step " : "\u6B65\u957F ") + String(o.step));
-      return parts.join(en ? ", " : "\uFF0C");
-    }
-    function NumberField(props) {
-      var h = props.h || React.createElement;
-      var lang = props.lang;
-      var M = messages(lang);
-      var text = props.value === null || props.value === void 0 ? "" : String(props.value);
-      var draftS = React.useState(text);
-      var draft = draftS[0];
-      var setDraft = draftS[1];
-      var focusS = React.useState(false);
-      var focused = focusS[0];
-      var setFocused = focusS[1];
-      var errS = React.useState("");
-      var err = errS[0];
-      var setErr = errS[1];
-      var lastRef = React.useRef(text);
-      var skipBlurRef = React.useRef(false);
-      React.useEffect(
-        function() {
-          if (focused) return;
-          if (lastRef.current === text) return;
-          lastRef.current = text;
-          setDraft(text);
-          setErr("");
-        },
-        [text, focused]
-      );
-      function commit(raw) {
-        var r = validateNumber(raw, props);
-        if (!r.ok) {
-          setErr(r.error);
-          if (typeof props.onValidChange === "function") props.onValidChange(false, r.error);
-          return false;
-        }
-        setErr("");
-        if (typeof props.onValidChange === "function") props.onValidChange(true, "");
-        var cur = props.value === null || props.value === void 0 ? null : Number(props.value);
-        if (r.value !== cur) {
-          lastRef.current = r.value === null ? "" : String(r.value);
-          if (typeof props.onCommit === "function") props.onCommit(r.value);
-        }
-        return true;
-      }
-      var hint = props.hint !== void 0 ? props.hint : rangeHint(props, lang);
-      var shown = props.hint === false ? "" : hint;
-      return h(
-        "span",
-        { className: "wbctl-num" + (props.wide ? " is-wide" : "") + (props.className ? " " + props.className : "") },
-        h(
-          "span",
-          { className: "wbctl-num-box" },
-          h("input", {
-            className: "wbctl-num-input" + (err ? " is-invalid" : ""),
-            type: "text",
-            inputMode: props.integer || Number(props.step) === 1 ? "numeric" : "decimal",
-            value: draft,
-            disabled: !!props.disabled,
-            placeholder: props.placeholder,
-            title: props.title,
-            "aria-label": props.ariaLabel,
-            "aria-invalid": err ? "true" : void 0,
-            onFocus: function() {
-              setFocused(true);
-            },
-            onChange: function(e) {
-              setDraft(e.target.value);
-              if (err) setErr("");
-              if (typeof props.onDraft === "function") props.onDraft(e.target.value);
-            },
-            onBlur: function() {
-              setFocused(false);
-              if (skipBlurRef.current) {
-                skipBlurRef.current = false;
-                return;
-              }
-              commit(draft);
-            },
-            onKeyDown: function(e) {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                if (e.target && e.target.blur) e.target.blur();
-              } else if (e.key === "Escape") {
-                e.preventDefault();
-                skipBlurRef.current = true;
-                setDraft(text);
-                setErr("");
-                if (e.target && e.target.blur) e.target.blur();
-              }
-            }
-          }),
-          props.unit ? h("span", { className: "wbctl-num-unit" }, props.unit) : null
-        ),
-        err ? h("span", { className: "wbctl-num-err", role: "alert" }, err) : shown ? h("span", { className: "wbctl-num-hint" }, shown) : null
-      );
-    }
-    var NUMBER_STYLES = [
-      ".wbctl-num{display:inline-flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}",
-      ".wbctl-num.is-wide{display:flex;width:100%}",
-      ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
-      ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
-      ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
-      ".wbctl-num-input:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
-      ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
-      ".wbctl-num-input.is-invalid:focus-visible{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
-      ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
-      ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
-      ".wbctl-num-err{color:var(--wb-danger);font-size:11px;line-height:1.4}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-num-input{transition:none}}"
-    ];
-    module2.exports = {
-      NumberField,
-      validateNumber,
-      rangeHint,
-      messages,
-      styles: NUMBER_STYLES
-    };
-  }
-});
-
-// packages/addons/lib/client-common.cjs
+// wb-shared:client-common
 var require_client_common = __commonJS({
-  "packages/addons/lib/client-common.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createCommon(prefix) {
-      var p = String(prefix || "wb");
-      function unwrap(r) {
-        if (r && r.ok === false) {
-          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
-          if (r.code !== void 0) error.code = r.code;
-          error.payload = r;
-          throw error;
-        }
-        return r && r.result !== void 0 ? r.result : r;
-      }
-      function call(api, action, args) {
-        return Promise.resolve(api.call(action, args || {})).then(unwrap);
-      }
-      function errText(e) {
-        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
-      function fmtTime(ts, lang) {
-        if (!ts) return "\u2014";
-        try {
-          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
-        } catch (e) {
-          return String(ts);
-        }
-      }
-      function Btn(props) {
-        var h = props.h;
-        return h("button", {
-          type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
-          disabled: props.disabled,
-          onClick: props.onClick,
-          title: props.title,
-          "aria-label": props["aria-label"],
-          children: props.children
-        });
-      }
-      function Field(props) {
-        var h = props.h;
-        return h("label", {
-          className: p + "-field",
-          children: [
-            h("span", { key: "label", className: p + "-label", children: props.label }),
-            props.children,
-            props.hint ? h("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
-          ]
-        });
-      }
-      function Notice(props) {
-        var h = props.h;
-        if (!props.text) return null;
-        return h("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
-      }
-      function Empty(props) {
-        var h = props.h;
-        return h("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
-      }
-      function Pill(props) {
-        var h = props.h;
-        return h("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
-      }
-      function Json(props) {
-        var h = props.h;
-        var text;
-        try {
-          text = JSON.stringify(props.value, null, 2);
-        } catch (e) {
-          text = String(props.value);
-        }
-        return h("pre", { className: p + "-json", children: text });
-      }
-      function useLoad(React, api, action, args, deps) {
-        var s = React.useState({ loading: true, data: null, error: "" });
-        var tick = React.useState(0);
-        var refresh = function() {
-          tick[1](tick[0] + 1);
-        };
-        React.useEffect(
-          function() {
-            var alive = true;
-            s[1]({ loading: true, data: null, error: "" });
-            call(api, action, args).then(function(data) {
-              if (alive) s[1]({ loading: false, data, error: "" });
-            }).catch(function(e) {
-              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
-            });
-            return function() {
-              alive = false;
-            };
-          },
-          (deps || []).concat([tick[0]])
-        );
-        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
-      }
-      return {
-        unwrap,
-        call,
-        errText,
-        fmtTime,
-        Switch: require_switch().Switch,
-        switchStyles: require_switch().styles,
-        IconToggle: require_icon_toggle().IconToggle,
-        iconToggleStyles: require_icon_toggle().styles,
-        NumberField: require_number_field().NumberField,
-        numberFieldStyles: require_number_field().styles,
-        validateNumber: require_number_field().validateNumber,
-        Btn,
-        Field,
-        Notice,
-        Empty,
-        Pill,
-        Json,
-        useLoad
-      };
-    };
+  "wb-shared:client-common"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["client-common"];
   }
 });
 
@@ -2984,317 +1902,19 @@ var require_notice = __commonJS({
   }
 });
 
-// packages/addons/lib/dropdown-select.cjs
+// wb-shared:dropdown-select
 var require_dropdown_select = __commonJS({
-  "packages/addons/lib/dropdown-select.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var UID = 0;
-    var MENU_MAX_HEIGHT = 280;
-    var OPTION_HEIGHT = 29;
-    var STYLES = [
-      ".wbdd{display:contents}",
-      ".wbdd-trigger{box-sizing:border-box;min-height:28px;padding:4px 22px 4px 8px;border:1px solid var(--wb-border);border-radius:6px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;line-height:1.4;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".wbdd-trigger:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbdd-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbdd-trigger--empty{color:var(--wb-muted)}",
-      ".wbdd-trigger--open{border-color:color-mix(in srgb,var(--wb-accent) 60%,var(--wb-border))}",
-      ".wbdd-chev{position:absolute;right:9px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .15s ease,margin .15s ease;pointer-events:none}",
-      ".wbdd-trigger[aria-expanded=true] .wbdd-chev{margin-top:-2px;transform:rotate(-135deg)}",
-      ".wbdd-menu{position:fixed;z-index:60;box-sizing:border-box;padding:4px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in srgb,var(--wb-line) 30%,transparent)}",
-      ".wbdd-opt{padding:6px 8px;border-radius:5px;font-size:12px;line-height:1.4;color:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".wbdd-opt--active{background:color-mix(in srgb,var(--wb-accent) 14%,transparent)}",
-      ".wbdd-opt--selected{font-weight:600;color:var(--wb-accent)}",
-      ".wbdd-opt--disabled{opacity:.45;cursor:not-allowed}",
-      ".wbdd-empty{padding:8px;color:var(--wb-muted);font-size:12px;text-align:center}",
-      "@media (prefers-reduced-motion:reduce){.wbdd-chev{transition:none}}"
-    ];
-    var STYLE_ID = "wb-dropdown-select-css";
-    function ensureStyles() {
-      if (typeof document === "undefined" || !document.head) return;
-      var css = STYLES.join("\n");
-      var el = document.getElementById(STYLE_ID);
-      if (el) {
-        if (el.textContent !== css) el.textContent = css;
-        return;
-      }
-      el = document.createElement("style");
-      el.id = STYLE_ID;
-      el.textContent = css;
-      document.head.appendChild(el);
+  "wb-shared:dropdown-select"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function textOf(node) {
-      if (node == null || node === false || node === true) return "";
-      if (Array.isArray(node)) return node.map(textOf).join("");
-      if (typeof node === "string" || typeof node === "number") return String(node);
-      if (node.props) return textOf(node.props.children);
-      return "";
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function collectOptions(children, out) {
-      var list = Array.isArray(children) ? children : [children];
-      for (var i = 0; i < list.length; i++) {
-        var node = list[i];
-        if (node == null || node === false) continue;
-        if (Array.isArray(node)) {
-          collectOptions(node, out);
-          continue;
-        }
-        if (typeof node === "string" || typeof node === "number") {
-          out.push({ value: String(node), label: String(node), disabled: false });
-          continue;
-        }
-        if (node.props && (node.type === "option" || node.type === "optgroup")) {
-          if (node.type === "optgroup") {
-            collectOptions(node.props.children, out);
-            continue;
-          }
-          var raw = node.props.value === void 0 ? textOf(node.props.children) : node.props.value;
-          out.push({
-            value: String(raw == null ? "" : raw),
-            label: node.props.label == null ? textOf(node.props.children) : String(node.props.label),
-            disabled: node.props.disabled === true || node.props.disabled === "true"
-          });
-        }
-      }
-      return out;
-    }
-    function normalize(options) {
-      return (Array.isArray(options) ? options : []).map(function(option) {
-        if (option == null) return { value: "", label: "", disabled: false };
-        if (typeof option !== "object") return { value: String(option), label: String(option), disabled: false };
-        return {
-          value: String(option.value == null ? "" : option.value),
-          label: String(option.label == null ? option.value : option.label),
-          disabled: !!option.disabled
-        };
-      });
-    }
-    function Select(props) {
-      ensureStyles();
-      var options = props.options !== void 0 ? normalize(props.options) : collectOptions(props.children, []);
-      var disabled = !!props.disabled;
-      var value = props.value == null ? "" : String(props.value);
-      var selectedIndex = -1;
-      for (var i = 0; i < options.length; i++) if (options[i].value === value) selectedIndex = i;
-      var selectedLabel = selectedIndex >= 0 ? options[selectedIndex].label : "";
-      var placeholder = props.placeholder == null ? "\u8BF7\u9009\u62E9" : String(props.placeholder);
-      var idRef = React.useRef(null);
-      if (!idRef.current) idRef.current = "wbdd-" + ++UID;
-      var openState = React.useState(false);
-      var open = openState[0];
-      var setOpen = openState[1];
-      var activeState = React.useState(-1);
-      var active = activeState[0];
-      var setActive = activeState[1];
-      var rectState = React.useState(null);
-      var rect = rectState[0];
-      var setRect = rectState[1];
-      var triggerRef = React.useRef(null);
-      var menuRef = React.useRef(null);
-      var typeaheadRef = React.useRef({ text: "", at: 0 });
-      function firstEnabled(from, step) {
-        for (var n = 0; n < options.length; n++) {
-          var probe = from + step * n;
-          if (probe < 0 || probe >= options.length) break;
-          if (!options[probe].disabled) return probe;
-        }
-        for (var m = 0; m < options.length; m++) if (!options[m].disabled) return m;
-        return -1;
-      }
-      var place = React.useCallback(function() {
-        if (typeof window === "undefined") return;
-        var el = triggerRef.current;
-        if (!el || !el.getBoundingClientRect) return;
-        var box = el.getBoundingClientRect();
-        var width = Math.max(box.width, props.menuMinWidth || 140);
-        var height = Math.min(options.length * OPTION_HEIGHT + 10, MENU_MAX_HEIGHT);
-        var gap = 4;
-        var below = (window.innerHeight || 0) - box.bottom - gap - 8;
-        var above = box.top - gap - 8;
-        var up = below < Math.min(height, 120) && above > below;
-        var top = up ? Math.max(8, box.top - gap - height) : Math.min(box.bottom + gap, (window.innerHeight || 0) - height - 8);
-        var left = Math.min(Math.max(8, box.left), Math.max(8, (window.innerWidth || 0) - width - 8));
-        setRect({ top, left, width, maxHeight: height });
-      }, [options.length, props.menuMinWidth]);
-      function openMenu(startIndex) {
-        if (disabled) return;
-        setActive(startIndex >= 0 ? startIndex : firstEnabled(0, 1));
-        setOpen(true);
-      }
-      function closeMenu(restoreFocus) {
-        setOpen(false);
-        if (restoreFocus && triggerRef.current && triggerRef.current.focus) triggerRef.current.focus();
-      }
-      function choose(index) {
-        var option = options[index];
-        if (!option || option.disabled) return;
-        closeMenu(true);
-        if (typeof props.onChange !== "function") return;
-        props.onChange({ target: { value: option.value } }, option);
-      }
-      React.useEffect(function() {
-        if (!open) {
-          setRect(null);
-          return void 0;
-        }
-        place();
-        if (typeof window === "undefined" || typeof document === "undefined") return void 0;
-        function onMove() {
-          if (!triggerRef.current || trimConnected(triggerRef.current) === false) closeMenu(false);
-          else place();
-        }
-        function onDown(event) {
-          var el = triggerRef.current;
-          var menu = menuRef.current;
-          var target = event.target;
-          if (el && el.contains && el.contains(target)) return;
-          if (menu && menu.contains && menu.contains(target)) return;
-          closeMenu(false);
-        }
-        window.addEventListener("resize", onMove);
-        window.addEventListener("scroll", onMove, true);
-        document.addEventListener("mousedown", onDown);
-        return function() {
-          window.removeEventListener("resize", onMove);
-          window.removeEventListener("scroll", onMove, true);
-          document.removeEventListener("mousedown", onDown);
-        };
-      }, [open, place]);
-      function trimConnected(el) {
-        return el && el.isConnected === false ? false : true;
-      }
-      function onKeyDown(event) {
-        var key2 = event.key;
-        if (disabled) return;
-        if (!open) {
-          if (key2 === "ArrowDown" || key2 === "ArrowUp" || key2 === "Enter" || key2 === " ") {
-            event.preventDefault();
-            openMenu(key2 === "ArrowUp" ? options.length - 1 : selectedIndex);
-            return;
-          }
-          return;
-        }
-        if (key2 === "Escape") {
-          event.preventDefault();
-          closeMenu(true);
-          return;
-        }
-        if (key2 === "Tab") {
-          closeMenu(false);
-          return;
-        }
-        if (key2 === "Enter" || key2 === " ") {
-          event.preventDefault();
-          choose(active);
-          return;
-        }
-        if (key2 === "ArrowDown" || key2 === "ArrowUp") {
-          event.preventDefault();
-          var step = key2 === "ArrowDown" ? 1 : -1;
-          var from = active < 0 ? step > 0 ? -1 : options.length : active;
-          for (var n = from + step; n >= 0 && n < options.length; n += step) {
-            if (!options[n].disabled) {
-              setActive(n);
-              break;
-            }
-          }
-          return;
-        }
-        if (key2 === "Home" || key2 === "End") {
-          event.preventDefault();
-          setActive(firstEnabled(key2 === "Home" ? 0 : options.length - 1, key2 === "Home" ? 1 : -1));
-          return;
-        }
-        if (key2.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
-          var now = Date.now();
-          var buf = typeaheadRef.current;
-          buf.text = now - buf.at > 600 ? key2.toLowerCase() : buf.text + key2.toLowerCase();
-          buf.at = now;
-          for (var k = 0; k < options.length; k++) {
-            var probe2 = (active + 1 + k) % options.length;
-            if (!options[probe2].disabled && options[probe2].label.toLowerCase().indexOf(buf.text) === 0) {
-              setActive(probe2);
-              break;
-            }
-          }
-        }
-      }
-      var className = "wbdd-trigger" + (props.className ? " " + props.className : "") + (selectedLabel ? "" : " wbdd-trigger--empty") + (open ? " wbdd-trigger--open" : "");
-      var triggerStyle = Object.assign({ position: "relative" }, props.style || {});
-      var passthrough = {};
-      for (var key in props) {
-        if (key.indexOf("data-") === 0 || key.indexOf("aria-") === 0) passthrough[key] = props[key];
-      }
-      var menuStyle = rect ? { top: rect.top + "px", left: rect.left + "px", width: rect.width + "px", maxHeight: rect.maxHeight + "px" } : { top: 0, left: -9999, width: 0, maxHeight: MENU_MAX_HEIGHT };
-      return h(
-        "span",
-        { className: "wbdd" },
-        h(
-          "button",
-          Object.assign({
-            ref: triggerRef,
-            type: "button",
-            className,
-            style: triggerStyle,
-            id: props.id,
-            name: props.name,
-            disabled,
-            title: props.title || selectedLabel || placeholder,
-            "aria-label": props.ariaLabel || props.label || void 0,
-            "aria-haspopup": "listbox",
-            // 当前值也挂在触发器上：调用方/测试要按「哪个下拉当前选中 x」定位时不用摸内部状态。
-            "data-value": value,
-            "aria-expanded": open ? "true" : "false",
-            "aria-controls": open ? idRef.current + "-list" : void 0,
-            "aria-activedescendant": open && active >= 0 ? idRef.current + "-" + active : void 0,
-            onClick: function() {
-              if (open) closeMenu(true);
-              else openMenu(selectedIndex);
-            },
-            onKeyDown
-          }, passthrough),
-          selectedLabel || placeholder,
-          h("span", { className: "wbdd-chev", "aria-hidden": "true" })
-        ),
-        open ? h(
-          "div",
-          {
-            ref: menuRef,
-            className: "wbdd-menu",
-            role: "listbox",
-            id: idRef.current + "-list",
-            "aria-label": props.ariaLabel || props.label || void 0,
-            style: menuStyle
-          },
-          options.length === 0 ? h("div", { className: "wbdd-empty" }, props.emptyText || "\u6CA1\u6709\u53EF\u9009\u9879") : options.map(function(option, index) {
-            return h(
-              "div",
-              {
-                key: idRef.current + "-" + index,
-                id: idRef.current + "-" + index,
-                role: "option",
-                "data-value": option.value,
-                "aria-selected": option.value === value ? "true" : "false",
-                "aria-disabled": option.disabled ? "true" : void 0,
-                className: "wbdd-opt" + (index === active ? " wbdd-opt--active" : "") + (option.value === value ? " wbdd-opt--selected" : "") + (option.disabled ? " wbdd-opt--disabled" : ""),
-                onMouseDown: function(event) {
-                  event.preventDefault();
-                },
-                onMouseEnter: function() {
-                  setActive(index);
-                },
-                onClick: function() {
-                  choose(index);
-                }
-              },
-              option.label
-            );
-          })
-        ) : null
-      );
-    }
-    module2.exports = { Select, styles: STYLES, ensureStyles, normalize, collectOptions };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["dropdown-select"];
   }
 });
 
@@ -3445,6 +2065,22 @@ var require_page = __commonJS({
   }
 });
 
+// wb-shared:overlay
+var require_overlay = __commonJS({
+  "wb-shared:overlay"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aoverlay \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 overlay\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["overlay"];
+  }
+});
+
 // packages/addons/vault/client/ui/dialog.cjs
 var require_dialog = __commonJS({
   "packages/addons/vault/client/ui/dialog.cjs"(exports2, module2) {
@@ -3574,166 +2210,19 @@ var require_dialog = __commonJS({
   }
 });
 
-// packages/addons/lib/filter-checklist.cjs
+// wb-shared:filter-checklist
 var require_filter_checklist = __commonJS({
-  "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var NEAR = 24;
-    function nearBottom(el, threshold) {
-      if (!el) return false;
-      var gap = Number(threshold);
-      if (!isFinite(gap) || gap < 0) gap = NEAR;
-      return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
+  "wb-shared:filter-checklist"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function FilterChecklist(props) {
-      var items = props.items || [];
-      var selected = props.selected || [];
-      var disabled = props.disabled === true;
-      var loading = props.loading === true;
-      var hasMore = props.hasMore === true;
-      var query = props.query || "";
-      var total = typeof props.total === "number" ? props.total : items.length;
-      var title = props.title || "\u5168\u90E8";
-      var selectedText = props.selectedText || "\u5DF2\u9009";
-      var clearText = props.clearText || "\u6E05\u7A7A";
-      var searchPlaceholder = props.searchPlaceholder || "\u641C\u7D22";
-      var emptyText = props.emptyText || "\u6682\u65E0\u6570\u636E";
-      var noMatchText = props.noMatchText || "\u6CA1\u6709\u5339\u914D\u9879";
-      var loadingText = props.loadingText || "\u52A0\u8F7D\u4E2D\u2026";
-      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "\u6CA1\u6709\u66F4\u591A";
-      var onToggle = props.onToggle || function() {
-      };
-      var onQuery = props.onQuery || function() {
-      };
-      var onLoadMore = props.onLoadMore;
-      var onClear = props.onClear || function() {
-      };
-      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
-      var selectAllText = props.selectAllText || "\u5168\u9009";
-      var single = props.mode === "single";
-      var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
-      var hideClear = props.hideClear === true;
-      var selectedSuffix = props.selectedSuffix || "";
-      var rowDisabled = function(id) {
-        return disabled || disabledIds.indexOf(String(id)) >= 0;
-      };
-      var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
-      function toggle(id) {
-        if (disabled) return;
-        onToggle(id);
-      }
-      function scroll(e) {
-        if (disabled || loading || !hasMore || !onLoadMore) return;
-        if (nearBottom(e.currentTarget)) onLoadMore();
-      }
-      var head = h(
-        "div",
-        { className: "wbck-head" },
-        h("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
-        !single && selected.length ? h("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
-        !single && onSelectAll ? h("button", {
-          type: "button",
-          className: "wbck-all",
-          title: selectAllText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onSelectAll();
-          }
-        }, selectAllText) : null,
-        !single && !hideClear && (selected.length || query) ? h("button", {
-          type: "button",
-          className: "wbck-clear",
-          title: clearText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onClear();
-          }
-        }, clearText) : null
-      );
-      var body;
-      if (!items.length) {
-        body = h("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
-      } else {
-        body = items.map(function(x) {
-          var on = selected.indexOf(String(x.id)) >= 0;
-          if (single) {
-            return h(
-              "button",
-              {
-                key: x.id,
-                type: "button",
-                role: "radio",
-                "aria-checked": on ? "true" : "false",
-                className: "wbck-opt" + (on ? " is-on" : ""),
-                disabled,
-                onClick: function() {
-                  if (disabled) return;
-                  onPick(x.id);
-                }
-              },
-              h("span", { className: "wbck-nm", title: x.name }, x.name),
-              x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
-            );
-          }
-          return h(
-            "label",
-            { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
-            h("input", {
-              type: "checkbox",
-              checked: on,
-              disabled: rowDisabled(x.id),
-              onChange: function() {
-                toggle(x.id);
-              }
-            }),
-            x.dot ? h("span", {
-              className: "wbck-dot",
-              style: { background: x.dot },
-              "aria-hidden": "true"
-            }) : null,
-            h("span", { className: "wbck-nm", title: x.name }, x.name),
-            x.meta ? h("span", { className: "wbck-meta" }, x.meta) : null
-          );
-        });
-        var more = loading ? loadingText : hasMore ? "" : noMoreText;
-        if (more) body = body.concat([h("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
-      }
-      return h(
-        "div",
-        { className: "wbck", "data-role": "checklist" },
-        h(
-          "div",
-          { className: "wbck-search" },
-          h("input", {
-            type: "search",
-            autoFocus: props.autoFocus !== false,
-            className: "wbck-input",
-            placeholder: searchPlaceholder,
-            "aria-label": searchPlaceholder,
-            value: query,
-            disabled,
-            onChange: function(e) {
-              onQuery(e.target.value);
-            }
-          })
-        ),
-        props.beforeHead || null,
-        head,
-        h("div", {
-          className: "wbck-list",
-          onScroll: scroll,
-          role: single ? "radiogroup" : void 0,
-          "aria-label": single ? props.groupLabel || searchPlaceholder : void 0,
-          "aria-busy": loading ? "true" : "false"
-        }, body)
-      );
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    module2.exports = FilterChecklist;
-    module2.exports.nearBottom = nearBottom;
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["filter-checklist"];
   }
 });
 
@@ -3915,104 +2404,19 @@ var require_slot_bind_site_groups = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
-var eye_off_exports = {};
-__export(eye_off_exports, {
-  __iconData: () => __iconData38,
-  default: () => EyeOff
-});
-var __iconData38, EyeOff;
-var init_eye_off = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
-    init_createLucideIcon();
-    __iconData38 = {
-      name: "eye-off",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
-            key: "ct8e1f"
-          }
-        ],
-        ["path", { d: "M14.084 14.158a3 3 0 0 1-4.242-4.242", key: "151rxh" }],
-        [
-          "path",
-          {
-            d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
-            key: "13bj9a"
-          }
-        ],
-        ["path", { d: "m2 2 20 20", key: "1ooewy" }]
-      ]
-    };
-    __iconData38.node;
-    EyeOff = createLucideIcon(__iconData38);
-  }
-});
-
-// packages/addons/lib/secret-field.cjs
+// wb-shared:secret-field
 var require_secret_field = __commonJS({
-  "packages/addons/lib/secret-field.cjs"(exports2, module2) {
-    "use strict";
-    var Eye2 = (init_eye(), __toCommonJS(eye_exports)).default;
-    var EyeOff2 = (init_eye_off(), __toCommonJS(eye_off_exports)).default;
-    function SecretField(props) {
-      var h = props.h;
-      var show = Boolean(props.show);
-      var label = show ? props.hideLabel || "\u9690\u85CF\u660E\u6587" : props.showLabel || "\u663E\u793A\u660E\u6587";
-      var Ico = show ? EyeOff2 : Eye2;
-      function toggle(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var box = e.currentTarget && e.currentTarget.parentNode;
-        if (props.onToggle) props.onToggle();
-        var input = box && box.querySelector ? box.querySelector("input, textarea") : null;
-        if (!input || !input.focus) return;
-        input.focus();
-        var end = String(input.value == null ? "" : input.value).length;
-        if (input.setSelectionRange) {
-          try {
-            input.setSelectionRange(end, end);
-          } catch (err) {
-          }
-        }
-      }
-      var shared = {
-        className: props.inputClassName || void 0,
-        id: props.id || void 0,
-        name: props.name || void 0,
-        autoComplete: props.autoComplete || "new-password",
-        autoFocus: props.autoFocus ? true : void 0,
-        spellCheck: false,
-        disabled: props.disabled ? true : void 0,
-        readOnly: props.readOnly ? true : void 0,
-        "aria-label": props.ariaLabel || void 0,
-        value: props.value == null ? "" : props.value,
-        placeholder: props.placeholder || void 0,
-        onChange: function(e) {
-          if (props.onChange) props.onChange(e.target.value);
-        },
-        onKeyDown: props.onKeyDown || void 0
-      };
-      var control = props.multiline ? h("textarea", Object.assign({ rows: props.rows || 6 }, shared)) : h("input", Object.assign({ type: show ? "text" : "password" }, shared));
-      return h(
-        "div",
-        { className: "wb-secret-field" + (props.className ? " " + props.className : "") },
-        control,
-        h("button", {
-          type: "button",
-          className: "wb-eye",
-          title: label,
-          "aria-label": label,
-          "aria-pressed": show ? "true" : "false",
-          tabIndex: props.disabled ? -1 : void 0,
-          onClick: toggle
-        }, h(Ico, { size: 15, strokeWidth: 2, "aria-hidden": "true" }))
-      );
+  "wb-shared:secret-field"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asecret-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = SecretField;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 secret-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["secret-field"];
   }
 });
 
@@ -4748,7 +3152,7 @@ var require_status = __commonJS({
     var C = require_common();
     var N = require_notice();
     var P = require_page();
-    var iconLabel = require_icon_label();
+    var iconLabel = require_icon_label2();
     var SecretField = require_secret_field();
     var ResetGuide = require_reset_guide();
     var Query = require_query();
@@ -5313,264 +3717,19 @@ var require_kinds = __commonJS({
   }
 });
 
-// packages/addons/lib/search-picker.cjs
+// wb-shared:search-picker
 var require_search_picker = __commonJS({
-  "packages/addons/lib/search-picker.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var FilterChecklist = require_filter_checklist();
-    var DEFAULT_TEXTS = {
-      all: "\u5168\u90E8",
-      selected: "\u5DF2\u9009",
-      clear: "\u6E05\u7A7A",
-      searchPlaceholder: "\u641C\u7D22",
-      empty: "\u6682\u65E0\u6570\u636E",
-      noMatch: "\u6CA1\u6709\u5339\u914D\u9879",
-      loading: "\u52A0\u8F7D\u4E2D\u2026",
-      noMore: "\u6CA1\u6709\u66F4\u591A",
-      selectAll: "\u5168\u9009"
-    };
-    function asText(x) {
-      return String(x == null ? "" : x).toLowerCase();
+  "wb-shared:search-picker"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asearch-picker \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function filterLocal(items, query) {
-      var q = String(query || "").trim();
-      if (!q) return items;
-      var needle = asText(q);
-      return items.filter(function(x) {
-        return asText(x.name).indexOf(needle) >= 0 || asText(x.meta).indexOf(needle) >= 0;
-      });
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "search-picker")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 search-picker\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function useRemoteSource(conf) {
-      var RT = conf.React || React;
-      var open = conf.open;
-      var query = conf.query;
-      var fetchPage = conf.fetchPage;
-      var pageSize = conf.pageSize;
-      var debounce = conf.debounce;
-      var dedupe = conf.dedupe;
-      var mapPage = conf.mapPage;
-      var reloadKey = conf.reloadKey;
-      var rowsS = RT.useState([]);
-      var totalS = RT.useState(0);
-      var pageS = RT.useState(0);
-      var moreS = RT.useState(false);
-      var loadS = RT.useState(false);
-      var seq = RT.useRef ? RT.useRef(0) : { current: 0 };
-      function load(q, pageNumber, append) {
-        var mine = ++seq.current;
-        loadS[1](true);
-        return Promise.resolve(fetchPage(q, pageNumber)).then(function(raw) {
-          if (mine !== seq.current) return;
-          loadS[1](false);
-          var next = mapPage ? mapPage(raw, pageNumber) : raw || {};
-          var list = next.rows || [];
-          rowsS[1](function(prev) {
-            if (!append) return list;
-            var joined = dedupe === false ? prev.concat(list) : prev.concat(list);
-            if (dedupe === false) return joined;
-            var seen = {};
-            return joined.filter(function(x) {
-              var key = String(x.id);
-              if (seen[key]) return false;
-              seen[key] = true;
-              return true;
-            });
-          });
-          totalS[1](typeof next.total === "number" ? next.total : list.length);
-          pageS[1](next.page || pageNumber);
-          moreS[1](!!next.hasMore);
-        }).catch(function() {
-          if (mine === seq.current) loadS[1](false);
-        });
-      }
-      RT.useEffect(
-        function() {
-          if (!open) return void 0;
-          var timer = setTimeout(
-            function() {
-              load(query, 1, false);
-            },
-            query ? debounce : 0
-          );
-          return function() {
-            clearTimeout(timer);
-          };
-        },
-        [open, query, reloadKey]
-      );
-      return {
-        rows: rowsS[0],
-        total: totalS[0],
-        page: pageS[0],
-        hasMore: moreS[0],
-        loading: loadS[0],
-        loadQuery: load,
-        reset: function() {
-          seq.current += 1;
-          rowsS[1]([]);
-          totalS[1](0);
-          pageS[1](0);
-          moreS[1](false);
-          loadS[1](false);
-        }
-      };
-    }
-    function SearchPicker(props) {
-      var RT = props.React || React;
-      var texts = Object.assign({}, DEFAULT_TEXTS, props.texts || {});
-      var classes = props.classes || {};
-      var mode = props.mode === "single" ? "single" : "multi";
-      var disabled = props.disabled === true;
-      var selected = (props.selected || []).map(String);
-      var items = props.items || null;
-      var fetchPage = props.fetchPage || null;
-      var pageSize = props.pageSize || 20;
-      var debounce = props.debounce === void 0 ? 200 : props.debounce;
-      var allItems = items || [];
-      var openS = RT.useState(false);
-      var open = openS[0];
-      var queryS = RT.useState("");
-      var query = queryS[0];
-      var boxRef = RT.useRef ? RT.useRef(null) : { current: null };
-      var remote = fetchPage ? useRemoteSource({
-        React: RT,
-        open,
-        query,
-        fetchPage,
-        pageSize,
-        debounce,
-        dedupe: props.dedupe,
-        mapPage: props.mapPage,
-        reloadKey: props.reloadKey
-      }) : null;
-      var rows = remote ? remote.rows : filterLocal(allItems, query);
-      var loading = remote ? remote.loading : false;
-      var total = remote ? remote.total : rows.length;
-      var hasMore = remote ? remote.hasMore : false;
-      RT.useEffect(function() {
-        if (!open || typeof document === "undefined") return void 0;
-        function onDown(e) {
-          var box = boxRef.current;
-          if (box && !box.contains(e.target)) openS[1](false);
-        }
-        function onKey(e) {
-          if (e.key === "Escape") openS[1](false);
-        }
-        document.addEventListener("mousedown", onDown);
-        document.addEventListener("keydown", onKey);
-        return function() {
-          document.removeEventListener("mousedown", onDown);
-          document.removeEventListener("keydown", onKey);
-        };
-      }, [open]);
-      function commit(next) {
-        if (props.onChange) props.onChange(next);
-      }
-      function toggle(id) {
-        if (disabled) return;
-        var key = String(id);
-        if (mode === "single") {
-          openS[1](false);
-          if (props.onPick) props.onPick(key, rowOf(key));
-          commit([key]);
-          return;
-        }
-        var next = selected.slice();
-        var i = next.indexOf(key);
-        if (i >= 0) next.splice(i, 1);
-        else next.push(key);
-        commit(next);
-      }
-      function rowOf(id) {
-        var hit = rows.filter(function(x) {
-          return String(x.id) === String(id);
-        })[0];
-        if (hit) return hit;
-        return (allItems || []).filter(function(x) {
-          return String(x.id) === String(id);
-        })[0] || null;
-      }
-      var label = props.label || texts.all;
-      var caret = props.caret === void 0 ? "\u25BE" : props.caret;
-      var count = selected.length;
-      var chips = props.renderSelected ? props.renderSelected({ ids: selected, toggle, nameOf: props.nameOf || rowOf, texts }) : null;
-      return h(
-        "div",
-        { className: classes.root, ref: boxRef },
-        h(
-          "button",
-          {
-            type: "button",
-            className: classes.btn + (count ? " " + (classes.btnOn || "is-on") : ""),
-            "aria-haspopup": "dialog",
-            "aria-expanded": open ? "true" : "false",
-            disabled,
-            onClick: function(e) {
-              if (props.stopPropagation) e.stopPropagation();
-              openS[1](!open);
-            }
-          },
-          props.icon ? props.icon : null,
-          label + (count ? " \xB7 " + count : ""),
-          typeof caret === "function" ? caret : caret
-        ),
-        chips,
-        open ? h(
-          "div",
-          {
-            className: classes.menu,
-            role: props.menuRole,
-            style: props.menuStyle,
-            onClick: props.stopPropagation ? function(e) {
-              e.stopPropagation();
-            } : void 0
-          },
-          h(FilterChecklist, {
-            mode,
-            items: rows,
-            selected,
-            onToggle: toggle,
-            onPick: toggle,
-            query,
-            onQuery: queryS[1],
-            title: props.title || label,
-            total,
-            selectedText: texts.selected,
-            clearText: texts.clear,
-            onClear: function() {
-              commit([]);
-              queryS[1]("");
-            },
-            onSelectAll: props.selectAll ? function() {
-              var pool = remote ? rows : allItems;
-              commit(pool.map(function(x) {
-                return String(x.id);
-              }));
-            } : null,
-            selectAllText: texts.selectAll,
-            searchPlaceholder: texts.searchPlaceholder,
-            loading,
-            hasMore,
-            onLoadMore: remote ? function() {
-              remote.loadQuery(query, (remote.page || 1) + 1, true);
-            } : void 0,
-            emptyText: texts.empty,
-            noMatchText: texts.noMatch,
-            loadingText: texts.loading,
-            noMoreText: texts.noMore,
-            groupLabel: props.title || label,
-            autoFocus: props.autoFocus,
-            beforeHead: props.beforeHead || null
-          }),
-          props.footer || null
-        ) : null
-      );
-    }
-    module2.exports = SearchPicker;
-    module2.exports.filterLocal = filterLocal;
-    module2.exports.DEFAULT_TEXTS = DEFAULT_TEXTS;
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["search-picker"];
   }
 });
 
@@ -5586,7 +3745,7 @@ var require_secrets = __commonJS({
     var ConfirmDialog = require_dialog().ConfirmDialog;
     var Dialog = require_dialog().Dialog;
     var FormDialog = require_dialog().FormDialog;
-    var iconLabel = require_icon_label();
+    var iconLabel = require_icon_label2();
     var SecretField = require_secret_field();
     var Switch = require_switch().Switch;
     var Lock2 = require_lock();
@@ -6196,7 +4355,7 @@ var require_sets = __commonJS({
     var Icon2 = require_icons2().Icon;
     var FilterChecklist = require_filter_checklist();
     var Reveal = require_reveal();
-    var iconLabel = require_icon_label();
+    var iconLabel = require_icon_label2();
     var ListPager = require_list_pager();
     var Layers2 = GLYPHS2["layers"];
     var Eye2 = GLYPHS2["eye"];
@@ -6764,7 +4923,7 @@ var require_groups = __commonJS({
     var ConfirmDialog = require_dialog().ConfirmDialog;
     var Lock2 = require_lock();
     var Reveal = require_reveal();
-    var iconLabel = require_icon_label();
+    var iconLabel = require_icon_label2();
     var GLYPHS2 = require_icons2().ICONS;
     var Icon2 = require_icons2().Icon;
     var Plus2 = GLYPHS2["plus"];
@@ -7671,7 +5830,7 @@ var GLYPHS = ICONSET.ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.8.4",
+    version: "0.8.5",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

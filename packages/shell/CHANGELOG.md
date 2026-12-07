@@ -1,8 +1,19 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.14 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.15 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
 
+## 0.35.15 — 2026-12-07
+
+- 共享表铺到全部共享控件：`packages/shell/client/shared-runtime.cjs` 的 `MODULES` 从 1 个
+  （client-common）扩到 42 个，覆盖 13 个插件会 import 的全部客户端共享件（`icons.cjs`
+  按红线排除，图标表仍由各插件自己 require）。表版本升到 2，插件 shim 带上期望版本，
+  不匹配时显式抛错。
+- `pnpm build` 默认全量外置：13 个插件客户端合计 3288.2KB → 2305.7KB（省 982.5KB，29.9%），
+  共享控件的重复实现归零。构建期新增体积预算（`WB_CLIENT_BUDGET_KB`，默认 2400KB），
+  某个产物重新内联共享控件会直接判红。
+- 新增 `scripts/measure-clients.mjs`（体积账与内联对照）、`scripts/shared/shared-table.mjs`
+  （Node 测试垫片：按同一份清单加载共享控件，供加载 `lib/client.js` 产物的测试使用）。
 ## 0.35.14 — 2026-12-07
 
 - 宿主客户端挂 `window.__WB_SHARED__`：`packages/shell/client/shared-runtime.cjs` 在

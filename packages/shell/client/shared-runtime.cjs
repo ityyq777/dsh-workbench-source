@@ -17,13 +17,56 @@
 
 // 参与外置的共享模块：短名 → 模块导出。短名就是构建期 shim 认的名字（文件名去扩展名）。
 // 新增一项必须同时加进 build-addon-clients.mjs 的 SHARED_MODULES，否则插件侧会拿不到。
+// 清单与 scripts/build-addon-clients.mjs 的 SHARED_MODULES 必须完全一致（构建脚本会核对）。
+// 例外：icons.cjs 不在表里——图标表按插件保留，合成一张总表会让每个包都打进所有插件的图标。
 var MODULES = {
-  "client-common": require("../../addons/lib/client-common.cjs"),
+  "body-copy":                 require("../../addons/lib/body-copy.cjs"),
+  "body-id":                   require("../../addons/lib/body-id.cjs"),
+  "body-toggle":               require("../../addons/lib/body-toggle.cjs"),
+  "button":                    require("../../addons/lib/button.cjs"),
+  "card-list":                 require("../../addons/lib/card-list.cjs"),
+  "client-base-styles":        require("../../addons/lib/client-base-styles.cjs"),
+  "client-common":             require("../../addons/lib/client-common.cjs"),
+  "clipboard":                 require("../../addons/lib/clipboard.cjs"),
+  "config-client":             require("../../addons/lib/config-client.cjs"),
+  "date-picker":               require("../../addons/lib/date-picker.cjs"),
+  "date-picker-styles":        require("../../addons/lib/date-picker-styles.cjs"),
+  "description":               require("../../addons/lib/description.cjs"),
+  "disclosure":                require("../../addons/lib/disclosure.cjs"),
+  "disclosure-styles":         require("../../addons/lib/disclosure-styles.cjs"),
+  "display-variants":          require("../../addons/lib/display-variants.cjs"),
+  "dropdown-select":           require("../../addons/lib/dropdown-select.cjs"),
+  "filter-checklist":          require("../../addons/lib/filter-checklist.cjs"),
+  "filter-checklist-styles":   require("../../addons/lib/filter-checklist-styles.cjs"),
+  "gestures":                  require("../../addons/lib/gestures.cjs"),
+  "icon-label":                require("../../addons/lib/icon-label.cjs"),
+  "icon-toggle":               require("../../addons/lib/icon-toggle.cjs"),
+  "inject-styles":             require("../../addons/lib/inject-styles.cjs"),
+  "list-pager":                require("../../addons/lib/list-pager.cjs"),
+  "markdown":                  require("../../addons/lib/markdown.cjs"),
+  "number-field":              require("../../addons/lib/number-field.cjs"),
+  "overlay":                   require("../../addons/lib/overlay.cjs"),
+  "panel-host":                require("../../addons/lib/panel-host.cjs"),
+  "quick-menu":                require("../../addons/lib/quick-menu.cjs"),
+  "scroll-strip":              require("../../addons/lib/scroll-strip.cjs"),
+  "search-picker":             require("../../addons/lib/search-picker.cjs"),
+  "secret-field":              require("../../addons/lib/secret-field.cjs"),
+  "sheet":                     require("../../addons/lib/sheet.cjs"),
+  "skeleton":                  require("../../addons/lib/skeleton.cjs"),
+  "split-panel":               require("../../addons/lib/split-panel.cjs"),
+  "staged-dialog":             require("../../addons/lib/staged-dialog.cjs"),
+  "stats-charts":              require("../../addons/lib/stats-charts.cjs"),
+  "stepper":                   require("../../addons/lib/stepper.cjs"),
+  "sticky-bar":                require("../../addons/lib/sticky-bar.cjs"),
+  "switch":                    require("../../addons/lib/switch.cjs"),
+  "tag-filter":                require("../../addons/lib/tag-filter.cjs"),
+  "vault-lock":                require("../../addons/lib/vault-lock.cjs"),
+  "visual-tokens":             require("../../addons/lib/visual-tokens.cjs"),
 };
 
 // 表版本：以后某个共享模块改了导出形状（不是加字段，是换形状），就在这里 +1，
 // 老的插件产物拿到不匹配的版本时显式报错，而不是在某个视图里悄悄崩。
-var VERSION = 1;
+var VERSION = 2;
 
 function install() {
   var modules = {};

@@ -429,6 +429,24 @@ const server = createServer(async (req, res) => {
       format: "iife",
       platform: "browser",
       define: { "process.env.NODE_ENV": '"development"' },
+      // 共享控件里的 require("react") 必须落到预览页那份 React 上：真宿主走 DSH 共享模块表，
+      // 预览页把 react 放在 window 上。这里不能让它各自打包一份，否则共享组件与插件视图
+      // 拿到两个 React 实例，hooks 直接抛错、页面空白。
+      plugins: [{
+        name: "preview-react-global",
+        setup(b) {
+          b.onResolve({ filter: /^react(-dom)?(\/.*)?$/ }, (a) => ({ path: a.path, namespace: "preview-react" }));
+          b.onLoad({ filter: /.*/, namespace: "preview-react" }, (a) => {
+            const src =
+              a.path === "react" ? "module.exports = window.React;"
+              : a.path === "react-dom" ? "module.exports = window.ReactDOM;"
+              : a.path === "react-dom/client" ? "module.exports = window.ReactDOMClient || window.ReactDOM;"
+              : a.path === "react/jsx-runtime" ? "module.exports = { jsx: window.React.createElement, jsxs: window.React.createElement, Fragment: window.React.Fragment };"
+              : "module.exports = {};";
+            return { contents: src, loader: "js" };
+          });
+        },
+      }],
     });
     res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
     res.end(out.outputFiles[0].text);

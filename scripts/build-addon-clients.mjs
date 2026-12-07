@@ -3,7 +3,7 @@
 // 源码在 client/client.src.cjs（CommonJS 风格，require("react") 由 DSH 模块加载器提供），
 // 产物 lib/client.js 是包在 window.__ModuleLoader__.load({ factory }) 里的单文件。
 import { build } from "esbuild";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,21 +54,26 @@ if (ONLY) {
   if (unknown.length) throw new Error("未知插件：" + unknown.join("，") + "；可选：" + ADDONS.join("，"));
 }
 
-// 外置成功后插件产物里不该再内联共享控件的实现。指纹用 client-common 工厂里的代码字面量
-// （注释会被 esbuild 抹掉，样式类名各插件不一定用到，代码字面量最稳）。
-const FINGERPRINT = "function createCommon(prefix)";
-// 同时在产物里必须看到查表的 shim——两头都断言，改坏任一端构建就红。
+// 外置成功后插件产物里不该再内联共享控件：既不许残留相对 lib 的 require，也必须出现查表 shim。
+// 两个方向都断言，改坏任一端构建就红。
+const LEFTOVER_REQUIRE = /require\("\.\.?\/[^"]*lib\/[a-z0-9-]+\.cjs"\)/;
 function assertSharedExternal(file, name) {
   const text = readFileSync(file, "utf8");
   if (text.indexOf("window.__WB_SHARED__") < 0) {
     throw new Error(relative(ROOT, file) + " 没有读 window.__WB_SHARED__，共享层外置没生效");
   }
-  if (text.indexOf(FINGERPRINT) >= 0) {
-    throw new Error(relative(ROOT, file) + " 仍内联了 client-common（出现工厂实现 " + FINGERPRINT + "）");
+  const leftover = text.match(LEFTOVER_REQUIRE);
+  if (leftover) {
+    throw new Error(relative(ROOT, file) + " 仍有相对共享控件引用：" + leftover[0] + "（该模块没进 SHARED_MODULES？）");
   }
   const host = readFileSync(join(ROOT, "packages/shell/client/client.js"), "utf8");
   if (host.indexOf("window.__WB_SHARED__") < 0) {
     throw new Error("宿主 client.js 没有挂 window.__WB_SHARED__，" + name + " 会拿不到共享控件");
+  }
+  for (const mod of SHARED_MODULES) {
+    if (host.indexOf(JSON.stringify(mod) + ":") < 0) {
+      throw new Error("宿主共享表缺少模块 " + mod + "（" + name + " 可能用到）");
+    }
   }
 }
 
@@ -77,15 +82,75 @@ function assertSharedExternal(file, name) {
 // 不能加 workbench 自己的模块名，所以由宿主挂 window.__WB_SHARED__
 // （packages/shell/client/shared-runtime.cjs），这里用 onResolve/onLoad 把插件的相对导入
 // 换成「查表」的小壳。缺模块一律显式抛错：宁可红屏并说清缺哪个，也不要静默白屏。
-const SHARED_MODULES = ["client-common"];
+// 参与外置的共享模块短名（= 文件名去 .cjs）。必须与 packages/shell/client/shared-runtime.cjs
+// 的 MODULES 完全一致：少一个插件侧 shim 会在运行期抛「表里缺模块」，多一个宿主白挂。
+// icons.cjs 故意不在名单里——图标表按插件保留，合成总表会把所有插件图标打进每个包。
+const SHARED_MODULES = [
+  "body-copy",
+  "body-id",
+  "body-toggle",
+  "button",
+  "card-list",
+  "client-base-styles",
+  "client-common",
+  "clipboard",
+  "config-client",
+  "date-picker",
+  "date-picker-styles",
+  "description",
+  "disclosure",
+  "disclosure-styles",
+  "display-variants",
+  "dropdown-select",
+  "filter-checklist",
+  "filter-checklist-styles",
+  "gestures",
+  "icon-label",
+  "icon-toggle",
+  "inject-styles",
+  "list-pager",
+  "markdown",
+  "number-field",
+  "overlay",
+  "panel-host",
+  "quick-menu",
+  "scroll-strip",
+  "search-picker",
+  "secret-field",
+  "sheet",
+  "skeleton",
+  "split-panel",
+  "staged-dialog",
+  "stats-charts",
+  "stepper",
+  "sticky-bar",
+  "switch",
+  "tag-filter",
+  "vault-lock",
+  "visual-tokens",
+];
 
-// 哪些插件走外置：--shared=tasks,mail 或 WB_SHARED_ADDONS=tasks,mail。不给就全部内联，
-// 等价于旧行为——分批迁移时才好逐个对比体积，也方便回退。
+// 表版本：与 shared-runtime.cjs 的 VERSION 比对，防止宿主更新了共享层而插件产物是老的。
+function sharedTableVersion() {
+  const src = readFileSync(join(ROOT, "packages/shell/client/shared-runtime.cjs"), "utf8");
+  const m = src.match(/var VERSION = (\d+);/);
+  if (!m) throw new Error("shared-runtime.cjs 里找不到 VERSION");
+  return Number(m[1]);
+}
+
+// 哪些插件走外置。默认全走（第 9 条任务之后的新常态）；--shared=tasks,mail 只让列出的走，
+// --shared=none 全内联（排查用）；--inline=a,b 把个别插件退回内联。
 const sharedArg = argv.find((a) => a.startsWith("--shared="));
+const SHARED_ONLY = sharedArg ? sharedArg.slice("--shared=".length) : process.env.WB_SHARED_ADDONS || "";
+const inlineArg = argv.find((a) => a.startsWith("--inline="));
+const INLINE_ONLY = new Set((inlineArg ? inlineArg.slice("--inline=".length) : "").split(",").map((s) => s.trim()).filter(Boolean));
 const SHARED_ADDONS = new Set(
-  (sharedArg ? sharedArg.slice("--shared=".length) : process.env.WB_SHARED_ADDONS || "")
-    .split(",").map((s) => s.trim()).filter(Boolean),
+  SHARED_ONLY === "none" ? [] : SHARED_ONLY === "all" || SHARED_ONLY === ""
+    ? ADDONS.filter((n) => !INLINE_ONLY.has(n))
+    : SHARED_ONLY.split(",").map((s) => s.trim()).filter((n) => n && !INLINE_ONLY.has(n)),
 );
+
+const TABLE_VERSION = sharedTableVersion();
 
 function sharedShimSource(name) {
   const missTable = JSON.stringify("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：" + name + " 无法加载");
@@ -94,6 +159,9 @@ function sharedShimSource(name) {
     "// 构建期 shim：共享控件由宿主 window.__WB_SHARED__ 提供，不在插件产物里内联。",
     "var t = window.__WB_SHARED__;",
     "if (!t || !t.modules) throw new Error(" + missTable + ");",
+    "if (t.version !== " + TABLE_VERSION + ") {",
+    "  throw new Error(" + JSON.stringify("[wb-shared] 共享表版本不匹配：插件需要 v") + " + " + TABLE_VERSION + " + " + JSON.stringify("，宿主是 v") + " + t.version);",
+    "}",
     "if (!Object.prototype.hasOwnProperty.call(t.modules, " + JSON.stringify(name) + ")) {",
     "  throw new Error(" + missModule + " + (t.version || \"?\"));",
     "}",
@@ -164,6 +232,29 @@ for (const name of names) {
   assertReactExternal(outfile);
   if (SHARED_ADDONS.has(name)) assertSharedExternal(outfile, name);
   results.push({ addon: name, package: pkg.name, version: pkg.wb?.addon?.version, outfile, shared: SHARED_ADDONS.has(name) });
+}
+
+// ── 体积预算：拦住「悄悄退回内联」────────────────────────────────────────────
+// 13 个插件客户端合计的体积是这条任务的核心指标：共享层外置后从 3.29MB 降到 2.25MB。
+// 一旦某个插件的产物重新内联共享控件，体积会立刻弹回 3.2MB 以上，这里直接把构建判红，
+// 而不是等人去看体积表。预算用 env 可调（WB_CLIENT_BUDGET_KB），默认 2400KB 留出增长余量。
+const BUDGET_KB = Number(process.env.WB_CLIENT_BUDGET_KB || 2400);
+{
+  const sizes = [];
+  for (const r of results) {
+    if (!r.outfile) continue;
+    sizes.push([r.addon, statSync(r.outfile).size]);
+  }
+  const totalKb = Math.round(sizes.reduce((a, [, n]) => a + n, 0) / 1024);
+  // 只有「全量外置」的默认构建才卡预算：--shared=none / --inline= 是排查用的对照形态，
+  // 本来就该是内联的大体积，卡住反而没法复现对照。
+  if (SHARED_ADDONS.size === ADDONS.length && totalKb > BUDGET_KB) {
+    const worst = sizes.sort((a, b) => b[1] - a[1]).slice(0, 3)
+      .map(([n, b]) => n + " " + Math.round(b / 1024) + "KB").join("，");
+    throw new Error("插件客户端合计 " + totalKb + "KB，超过预算 " + BUDGET_KB + "KB（最大：" + worst +
+      "）：检查是不是有产物又内联了共享控件（SHARED_MODULES / sharedShimPlugin）。");
+  }
+  console.log("[size] 插件客户端合计 " + totalKb + "KB（预算 " + BUDGET_KB + "KB）");
 }
 
 console.log(JSON.stringify({ ok: true, clients: results }, null, 2));

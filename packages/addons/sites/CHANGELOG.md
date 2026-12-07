@@ -1,8 +1,13 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.20.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.20.2（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
 
+## 1.20.2 — 2026-12-07
+
+- 客户端产物改用宿主共享层：站点视图 import 的共享控件（`packages/addons/lib/*.cjs`）不再
+  各打一份，构建期换成读 `window.__WB_SHARED__` 的小壳（缺表/缺模块/版本不匹配都显式报错）。
+  行为不变，体积明显下降；本轮改动只发生在产物侧，源码视图没有语义变化。
 ## 1.20.1 — 2026-12-07
 
 - 下拉控件收口：站点页筛选下拉改用共享下拉 `lib/dropdown-select.cjs`。

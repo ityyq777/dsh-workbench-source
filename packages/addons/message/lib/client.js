@@ -1215,252 +1215,35 @@ var require_copy = __commonJS({
   }
 });
 
-// packages/addons/lib/switch.cjs
+// wb-shared:switch
 var require_switch = __commonJS({
-  "packages/addons/lib/switch.cjs"(exports2, module2) {
-    "use strict";
-    var SWITCH_STYLES = [
-      ".wbctl-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:24px;padding:2px;border:0;background:transparent;font:inherit;font-size:12px;color:var(--wb-muted);cursor:pointer;user-select:none;border-radius:999px}",
-      ".wbctl-switch-track{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;width:34px;height:20px;padding:2px;border-radius:999px;background:color-mix(in oklab,currentColor 22%,transparent);transition:background .16s ease;flex:none}",
-      ".wbctl-switch-knob{display:block;width:16px;height:16px;border-radius:50%;background:var(--wb-card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .16s ease}",
-      ".wbctl-switch[aria-checked=true]{color:var(--wb-accent)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-track{background:var(--wb-accent)}",
-      ".wbctl-switch[aria-checked=true] .wbctl-switch-knob{transform:translateX(14px)}",
-      ".wbctl-switch:hover:not(:disabled) .wbctl-switch-track{outline:1px solid var(--wb-accent)}",
-      ".wbctl-switch:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      ".wbctl-switch:disabled{opacity:.45;cursor:not-allowed}",
-      ".wbctl-switch-text{white-space:nowrap}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-switch-track,.wbctl-switch-knob{transition:none}}"
-    ];
-    function Switch(props) {
-      var h = props.h;
-      var on = props.checked === true || props.checked === "true";
-      var disabled = !!props.disabled;
-      var text = props.label;
-      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
-      return h(
-        "button",
-        {
-          type: "button",
-          role: "switch",
-          "aria-checked": on ? "true" : "false",
-          className: "wbctl-switch" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title,
-          "aria-label": text ? void 0 : props.ariaLabel,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onChange === "function") props.onChange(!on);
-          }
-        },
-        h(
-          "span",
-          { className: "wbctl-switch-track", "aria-hidden": "true" },
-          h("span", { className: "wbctl-switch-knob" })
-        ),
-        text ? h("span", { className: "wbctl-switch-text" }, text) : null
-      );
+  "wb-shared:switch"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = { Switch, styles: SWITCH_STYLES };
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["switch"];
   }
 });
 
-// packages/addons/lib/number-field.cjs
+// wb-shared:number-field
 var require_number_field = __commonJS({
-  "packages/addons/lib/number-field.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var NUM = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
-    var TEXT = {
-      zh: {
-        required: "\u8BF7\u586B\u5199\u6570\u5B57",
-        invalid: "\u8BF7\u8F93\u5165\u6570\u5B57",
-        integer: "\u9700\u8981\u662F\u6574\u6570",
-        min: "\u4E0D\u80FD\u5C0F\u4E8E {min}",
-        max: "\u4E0D\u80FD\u5927\u4E8E {max}",
-        range: "\u9700\u8981\u5728 {min}\u2013{max} \u4E4B\u95F4",
-        step: "\u9700\u8981\u662F {step} \u7684\u500D\u6570",
-        unit: "\u5355\u4F4D"
-      },
-      en: {
-        required: "Please enter a number",
-        invalid: "Please enter a number",
-        integer: "Must be a whole number",
-        min: "Must be at least {min}",
-        max: "Must be at most {max}",
-        range: "Must be between {min} and {max}",
-        step: "Must be a multiple of {step}",
-        unit: "unit"
-      }
-    };
-    function messages(lang) {
-      return lang === "en" ? TEXT.en : TEXT.zh;
+  "wb-shared:number-field"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function fill(text, vars) {
-      return String(text).replace(/\{(\w+)\}/g, function(m, key) {
-        return vars && vars[key] !== void 0 ? String(vars[key]) : m;
-      });
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function validateNumber(raw, opts) {
-      var o = opts || {};
-      var M = messages(o.lang);
-      var text = raw === null || raw === void 0 ? "" : String(raw).trim();
-      if (text === "") {
-        return o.allowEmpty ? { ok: true, value: null, error: "" } : { ok: false, value: null, error: M.required };
-      }
-      if (!NUM.test(text)) return { ok: false, value: null, error: M.invalid };
-      var n = Number(text);
-      if (!isFinite(n)) return { ok: false, value: null, error: M.invalid };
-      if (o.integer && Math.round(n) !== n) return { ok: false, value: null, error: M.integer };
-      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
-      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
-      if (hasMin && hasMax && n >= o.min && n <= o.max) {
-      } else if (hasMin && hasMax) {
-        return { ok: false, value: null, error: fill(M.range, { min: o.min, max: o.max }) };
-      } else if (hasMin && n < o.min) {
-        return { ok: false, value: null, error: fill(M.min, { min: o.min }) };
-      } else if (hasMax && n > o.max) {
-        return { ok: false, value: null, error: fill(M.max, { max: o.max }) };
-      }
-      if (o.step && Number(o.step) > 0) {
-        var q = n / Number(o.step);
-        if (Math.abs(q - Math.round(q)) > 1e-9) {
-          return { ok: false, value: null, error: fill(M.step, { step: o.step }) };
-        }
-      }
-      return { ok: true, value: n, error: "" };
-    }
-    function rangeHint(opts, lang) {
-      var o = opts || {};
-      var M = messages(lang);
-      var en = lang === "en";
-      var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
-      var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
-      var parts = [];
-      if (hasMin && hasMax) parts.push(String(o.min) + "\u2013" + String(o.max));
-      else if (hasMin) parts.push((en ? "\u2265 " : "\u2265 ") + String(o.min));
-      else if (hasMax) parts.push((en ? "\u2264 " : "\u2264 ") + String(o.max));
-      if (o.integer) parts.push(en ? "whole numbers" : "\u6574\u6570");
-      else if (o.step && Number(o.step) > 0) parts.push((en ? "step " : "\u6B65\u957F ") + String(o.step));
-      return parts.join(en ? ", " : "\uFF0C");
-    }
-    function NumberField(props) {
-      var h = props.h || React.createElement;
-      var lang = props.lang;
-      var M = messages(lang);
-      var text = props.value === null || props.value === void 0 ? "" : String(props.value);
-      var draftS = React.useState(text);
-      var draft = draftS[0];
-      var setDraft = draftS[1];
-      var focusS = React.useState(false);
-      var focused = focusS[0];
-      var setFocused = focusS[1];
-      var errS = React.useState("");
-      var err = errS[0];
-      var setErr = errS[1];
-      var lastRef = React.useRef(text);
-      var skipBlurRef = React.useRef(false);
-      React.useEffect(
-        function() {
-          if (focused) return;
-          if (lastRef.current === text) return;
-          lastRef.current = text;
-          setDraft(text);
-          setErr("");
-        },
-        [text, focused]
-      );
-      function commit(raw) {
-        var r = validateNumber(raw, props);
-        if (!r.ok) {
-          setErr(r.error);
-          if (typeof props.onValidChange === "function") props.onValidChange(false, r.error);
-          return false;
-        }
-        setErr("");
-        if (typeof props.onValidChange === "function") props.onValidChange(true, "");
-        var cur = props.value === null || props.value === void 0 ? null : Number(props.value);
-        if (r.value !== cur) {
-          lastRef.current = r.value === null ? "" : String(r.value);
-          if (typeof props.onCommit === "function") props.onCommit(r.value);
-        }
-        return true;
-      }
-      var hint = props.hint !== void 0 ? props.hint : rangeHint(props, lang);
-      var shown = props.hint === false ? "" : hint;
-      return h(
-        "span",
-        { className: "wbctl-num" + (props.wide ? " is-wide" : "") + (props.className ? " " + props.className : "") },
-        h(
-          "span",
-          { className: "wbctl-num-box" },
-          h("input", {
-            className: "wbctl-num-input" + (err ? " is-invalid" : ""),
-            type: "text",
-            inputMode: props.integer || Number(props.step) === 1 ? "numeric" : "decimal",
-            value: draft,
-            disabled: !!props.disabled,
-            placeholder: props.placeholder,
-            title: props.title,
-            "aria-label": props.ariaLabel,
-            "aria-invalid": err ? "true" : void 0,
-            onFocus: function() {
-              setFocused(true);
-            },
-            onChange: function(e) {
-              setDraft(e.target.value);
-              if (err) setErr("");
-              if (typeof props.onDraft === "function") props.onDraft(e.target.value);
-            },
-            onBlur: function() {
-              setFocused(false);
-              if (skipBlurRef.current) {
-                skipBlurRef.current = false;
-                return;
-              }
-              commit(draft);
-            },
-            onKeyDown: function(e) {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                if (e.target && e.target.blur) e.target.blur();
-              } else if (e.key === "Escape") {
-                e.preventDefault();
-                skipBlurRef.current = true;
-                setDraft(text);
-                setErr("");
-                if (e.target && e.target.blur) e.target.blur();
-              }
-            }
-          }),
-          props.unit ? h("span", { className: "wbctl-num-unit" }, props.unit) : null
-        ),
-        err ? h("span", { className: "wbctl-num-err", role: "alert" }, err) : shown ? h("span", { className: "wbctl-num-hint" }, shown) : null
-      );
-    }
-    var NUMBER_STYLES = [
-      ".wbctl-num{display:inline-flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}",
-      ".wbctl-num.is-wide{display:flex;width:100%}",
-      ".wbctl-num-box{display:inline-flex;align-items:center;gap:6px;min-width:0}",
-      ".wbctl-num-input{box-sizing:border-box;width:96px;min-width:0;padding:6px 9px;border:1px solid var(--wb-line,rgba(127,127,127,.35));border-radius:6px;background:var(--wb-surface,var(--wb-card,transparent));color:inherit;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;transition:border-color .14s ease,outline-color .14s ease}",
-      ".wbctl-num-input:hover:not(:disabled){border-color:var(--wb-border,var(--wb-line))}",
-      ".wbctl-num-input:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px;border-color:var(--wb-accent)}",
-      ".wbctl-num-input.is-invalid{border-color:var(--wb-danger)}",
-      ".wbctl-num-input.is-invalid:focus-visible{outline-color:color-mix(in oklab,var(--wb-danger) 55%,transparent)}",
-      ".wbctl-num-input:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbctl-num-unit{color:var(--wb-muted,inherit);font-size:12px;white-space:nowrap}",
-      ".wbctl-num-hint{color:var(--wb-muted,inherit);font-size:11px;line-height:1.4}",
-      ".wbctl-num-err{color:var(--wb-danger);font-size:11px;line-height:1.4}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-num-input{transition:none}}"
-    ];
-    module2.exports = {
-      NumberField,
-      validateNumber,
-      rangeHint,
-      messages,
-      styles: NUMBER_STYLES
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["number-field"];
   }
 });
 
@@ -1536,317 +1319,19 @@ var require_styles = __commonJS({
   }
 });
 
-// packages/addons/lib/dropdown-select.cjs
+// wb-shared:dropdown-select
 var require_dropdown_select = __commonJS({
-  "packages/addons/lib/dropdown-select.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h = React.createElement;
-    var UID = 0;
-    var MENU_MAX_HEIGHT = 280;
-    var OPTION_HEIGHT = 29;
-    var STYLES = [
-      ".wbdd{display:contents}",
-      ".wbdd-trigger{box-sizing:border-box;min-height:28px;padding:4px 22px 4px 8px;border:1px solid var(--wb-border);border-radius:6px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;line-height:1.4;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".wbdd-trigger:disabled{opacity:.5;cursor:not-allowed}",
-      ".wbdd-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbdd-trigger--empty{color:var(--wb-muted)}",
-      ".wbdd-trigger--open{border-color:color-mix(in srgb,var(--wb-accent) 60%,var(--wb-border))}",
-      ".wbdd-chev{position:absolute;right:9px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .15s ease,margin .15s ease;pointer-events:none}",
-      ".wbdd-trigger[aria-expanded=true] .wbdd-chev{margin-top:-2px;transform:rotate(-135deg)}",
-      ".wbdd-menu{position:fixed;z-index:60;box-sizing:border-box;padding:4px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in srgb,var(--wb-line) 30%,transparent)}",
-      ".wbdd-opt{padding:6px 8px;border-radius:5px;font-size:12px;line-height:1.4;color:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".wbdd-opt--active{background:color-mix(in srgb,var(--wb-accent) 14%,transparent)}",
-      ".wbdd-opt--selected{font-weight:600;color:var(--wb-accent)}",
-      ".wbdd-opt--disabled{opacity:.45;cursor:not-allowed}",
-      ".wbdd-empty{padding:8px;color:var(--wb-muted);font-size:12px;text-align:center}",
-      "@media (prefers-reduced-motion:reduce){.wbdd-chev{transition:none}}"
-    ];
-    var STYLE_ID = "wb-dropdown-select-css";
-    function ensureStyles() {
-      if (typeof document === "undefined" || !document.head) return;
-      var css = STYLES.join("\n");
-      var el = document.getElementById(STYLE_ID);
-      if (el) {
-        if (el.textContent !== css) el.textContent = css;
-        return;
-      }
-      el = document.createElement("style");
-      el.id = STYLE_ID;
-      el.textContent = css;
-      document.head.appendChild(el);
+  "wb-shared:dropdown-select"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function textOf(node) {
-      if (node == null || node === false || node === true) return "";
-      if (Array.isArray(node)) return node.map(textOf).join("");
-      if (typeof node === "string" || typeof node === "number") return String(node);
-      if (node.props) return textOf(node.props.children);
-      return "";
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function collectOptions(children, out) {
-      var list = Array.isArray(children) ? children : [children];
-      for (var i = 0; i < list.length; i++) {
-        var node = list[i];
-        if (node == null || node === false) continue;
-        if (Array.isArray(node)) {
-          collectOptions(node, out);
-          continue;
-        }
-        if (typeof node === "string" || typeof node === "number") {
-          out.push({ value: String(node), label: String(node), disabled: false });
-          continue;
-        }
-        if (node.props && (node.type === "option" || node.type === "optgroup")) {
-          if (node.type === "optgroup") {
-            collectOptions(node.props.children, out);
-            continue;
-          }
-          var raw = node.props.value === void 0 ? textOf(node.props.children) : node.props.value;
-          out.push({
-            value: String(raw == null ? "" : raw),
-            label: node.props.label == null ? textOf(node.props.children) : String(node.props.label),
-            disabled: node.props.disabled === true || node.props.disabled === "true"
-          });
-        }
-      }
-      return out;
-    }
-    function normalize(options) {
-      return (Array.isArray(options) ? options : []).map(function(option) {
-        if (option == null) return { value: "", label: "", disabled: false };
-        if (typeof option !== "object") return { value: String(option), label: String(option), disabled: false };
-        return {
-          value: String(option.value == null ? "" : option.value),
-          label: String(option.label == null ? option.value : option.label),
-          disabled: !!option.disabled
-        };
-      });
-    }
-    function Select(props) {
-      ensureStyles();
-      var options = props.options !== void 0 ? normalize(props.options) : collectOptions(props.children, []);
-      var disabled = !!props.disabled;
-      var value = props.value == null ? "" : String(props.value);
-      var selectedIndex = -1;
-      for (var i = 0; i < options.length; i++) if (options[i].value === value) selectedIndex = i;
-      var selectedLabel = selectedIndex >= 0 ? options[selectedIndex].label : "";
-      var placeholder = props.placeholder == null ? "\u8BF7\u9009\u62E9" : String(props.placeholder);
-      var idRef = React.useRef(null);
-      if (!idRef.current) idRef.current = "wbdd-" + ++UID;
-      var openState = React.useState(false);
-      var open = openState[0];
-      var setOpen = openState[1];
-      var activeState = React.useState(-1);
-      var active = activeState[0];
-      var setActive = activeState[1];
-      var rectState = React.useState(null);
-      var rect = rectState[0];
-      var setRect = rectState[1];
-      var triggerRef = React.useRef(null);
-      var menuRef = React.useRef(null);
-      var typeaheadRef = React.useRef({ text: "", at: 0 });
-      function firstEnabled(from, step) {
-        for (var n = 0; n < options.length; n++) {
-          var probe = from + step * n;
-          if (probe < 0 || probe >= options.length) break;
-          if (!options[probe].disabled) return probe;
-        }
-        for (var m = 0; m < options.length; m++) if (!options[m].disabled) return m;
-        return -1;
-      }
-      var place = React.useCallback(function() {
-        if (typeof window === "undefined") return;
-        var el = triggerRef.current;
-        if (!el || !el.getBoundingClientRect) return;
-        var box = el.getBoundingClientRect();
-        var width = Math.max(box.width, props.menuMinWidth || 140);
-        var height = Math.min(options.length * OPTION_HEIGHT + 10, MENU_MAX_HEIGHT);
-        var gap = 4;
-        var below = (window.innerHeight || 0) - box.bottom - gap - 8;
-        var above = box.top - gap - 8;
-        var up = below < Math.min(height, 120) && above > below;
-        var top = up ? Math.max(8, box.top - gap - height) : Math.min(box.bottom + gap, (window.innerHeight || 0) - height - 8);
-        var left = Math.min(Math.max(8, box.left), Math.max(8, (window.innerWidth || 0) - width - 8));
-        setRect({ top, left, width, maxHeight: height });
-      }, [options.length, props.menuMinWidth]);
-      function openMenu(startIndex) {
-        if (disabled) return;
-        setActive(startIndex >= 0 ? startIndex : firstEnabled(0, 1));
-        setOpen(true);
-      }
-      function closeMenu(restoreFocus) {
-        setOpen(false);
-        if (restoreFocus && triggerRef.current && triggerRef.current.focus) triggerRef.current.focus();
-      }
-      function choose(index) {
-        var option = options[index];
-        if (!option || option.disabled) return;
-        closeMenu(true);
-        if (typeof props.onChange !== "function") return;
-        props.onChange({ target: { value: option.value } }, option);
-      }
-      React.useEffect(function() {
-        if (!open) {
-          setRect(null);
-          return void 0;
-        }
-        place();
-        if (typeof window === "undefined" || typeof document === "undefined") return void 0;
-        function onMove() {
-          if (!triggerRef.current || trimConnected(triggerRef.current) === false) closeMenu(false);
-          else place();
-        }
-        function onDown(event) {
-          var el = triggerRef.current;
-          var menu = menuRef.current;
-          var target = event.target;
-          if (el && el.contains && el.contains(target)) return;
-          if (menu && menu.contains && menu.contains(target)) return;
-          closeMenu(false);
-        }
-        window.addEventListener("resize", onMove);
-        window.addEventListener("scroll", onMove, true);
-        document.addEventListener("mousedown", onDown);
-        return function() {
-          window.removeEventListener("resize", onMove);
-          window.removeEventListener("scroll", onMove, true);
-          document.removeEventListener("mousedown", onDown);
-        };
-      }, [open, place]);
-      function trimConnected(el) {
-        return el && el.isConnected === false ? false : true;
-      }
-      function onKeyDown(event) {
-        var key2 = event.key;
-        if (disabled) return;
-        if (!open) {
-          if (key2 === "ArrowDown" || key2 === "ArrowUp" || key2 === "Enter" || key2 === " ") {
-            event.preventDefault();
-            openMenu(key2 === "ArrowUp" ? options.length - 1 : selectedIndex);
-            return;
-          }
-          return;
-        }
-        if (key2 === "Escape") {
-          event.preventDefault();
-          closeMenu(true);
-          return;
-        }
-        if (key2 === "Tab") {
-          closeMenu(false);
-          return;
-        }
-        if (key2 === "Enter" || key2 === " ") {
-          event.preventDefault();
-          choose(active);
-          return;
-        }
-        if (key2 === "ArrowDown" || key2 === "ArrowUp") {
-          event.preventDefault();
-          var step = key2 === "ArrowDown" ? 1 : -1;
-          var from = active < 0 ? step > 0 ? -1 : options.length : active;
-          for (var n = from + step; n >= 0 && n < options.length; n += step) {
-            if (!options[n].disabled) {
-              setActive(n);
-              break;
-            }
-          }
-          return;
-        }
-        if (key2 === "Home" || key2 === "End") {
-          event.preventDefault();
-          setActive(firstEnabled(key2 === "Home" ? 0 : options.length - 1, key2 === "Home" ? 1 : -1));
-          return;
-        }
-        if (key2.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
-          var now = Date.now();
-          var buf = typeaheadRef.current;
-          buf.text = now - buf.at > 600 ? key2.toLowerCase() : buf.text + key2.toLowerCase();
-          buf.at = now;
-          for (var k = 0; k < options.length; k++) {
-            var probe2 = (active + 1 + k) % options.length;
-            if (!options[probe2].disabled && options[probe2].label.toLowerCase().indexOf(buf.text) === 0) {
-              setActive(probe2);
-              break;
-            }
-          }
-        }
-      }
-      var className = "wbdd-trigger" + (props.className ? " " + props.className : "") + (selectedLabel ? "" : " wbdd-trigger--empty") + (open ? " wbdd-trigger--open" : "");
-      var triggerStyle = Object.assign({ position: "relative" }, props.style || {});
-      var passthrough = {};
-      for (var key in props) {
-        if (key.indexOf("data-") === 0 || key.indexOf("aria-") === 0) passthrough[key] = props[key];
-      }
-      var menuStyle = rect ? { top: rect.top + "px", left: rect.left + "px", width: rect.width + "px", maxHeight: rect.maxHeight + "px" } : { top: 0, left: -9999, width: 0, maxHeight: MENU_MAX_HEIGHT };
-      return h(
-        "span",
-        { className: "wbdd" },
-        h(
-          "button",
-          Object.assign({
-            ref: triggerRef,
-            type: "button",
-            className,
-            style: triggerStyle,
-            id: props.id,
-            name: props.name,
-            disabled,
-            title: props.title || selectedLabel || placeholder,
-            "aria-label": props.ariaLabel || props.label || void 0,
-            "aria-haspopup": "listbox",
-            // 当前值也挂在触发器上：调用方/测试要按「哪个下拉当前选中 x」定位时不用摸内部状态。
-            "data-value": value,
-            "aria-expanded": open ? "true" : "false",
-            "aria-controls": open ? idRef.current + "-list" : void 0,
-            "aria-activedescendant": open && active >= 0 ? idRef.current + "-" + active : void 0,
-            onClick: function() {
-              if (open) closeMenu(true);
-              else openMenu(selectedIndex);
-            },
-            onKeyDown
-          }, passthrough),
-          selectedLabel || placeholder,
-          h("span", { className: "wbdd-chev", "aria-hidden": "true" })
-        ),
-        open ? h(
-          "div",
-          {
-            ref: menuRef,
-            className: "wbdd-menu",
-            role: "listbox",
-            id: idRef.current + "-list",
-            "aria-label": props.ariaLabel || props.label || void 0,
-            style: menuStyle
-          },
-          options.length === 0 ? h("div", { className: "wbdd-empty" }, props.emptyText || "\u6CA1\u6709\u53EF\u9009\u9879") : options.map(function(option, index) {
-            return h(
-              "div",
-              {
-                key: idRef.current + "-" + index,
-                id: idRef.current + "-" + index,
-                role: "option",
-                "data-value": option.value,
-                "aria-selected": option.value === value ? "true" : "false",
-                "aria-disabled": option.disabled ? "true" : void 0,
-                className: "wbdd-opt" + (index === active ? " wbdd-opt--active" : "") + (option.value === value ? " wbdd-opt--selected" : "") + (option.disabled ? " wbdd-opt--disabled" : ""),
-                onMouseDown: function(event) {
-                  event.preventDefault();
-                },
-                onMouseEnter: function() {
-                  setActive(index);
-                },
-                onClick: function() {
-                  choose(index);
-                }
-              },
-              option.label
-            );
-          })
-        ) : null
-      );
-    }
-    module2.exports = { Select, styles: STYLES, ensureStyles, normalize, collectOptions };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["dropdown-select"];
   }
 });
 
@@ -2245,250 +1730,19 @@ var require_stats = __commonJS({
   }
 });
 
-// packages/addons/lib/config-client.cjs
+// wb-shared:config-client
 var require_config_client = __commonJS({
-  "packages/addons/lib/config-client.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var BASE = "/workbench/api";
-    var HOST_DOMAIN = "wb-shell";
-    var DEFAULT_TTL = 3e4;
-    var cache = /* @__PURE__ */ new Map();
-    var inflight = /* @__PURE__ */ new Map();
-    var listeners = /* @__PURE__ */ new Map();
-    var events = null;
-    var eventRefs = 0;
-    function domainId(raw) {
-      var id = String(raw == null ? "" : raw).trim();
-      if (!id) return id;
-      if (id.indexOf("wb-addon-") === 0 || id === "wb-shell" || id.indexOf("wb-shell") === 0) return id;
-      return "wb-addon-" + id;
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    function mergeValues(fallback, values) {
-      var out = {};
-      var base = fallback && typeof fallback === "object" ? fallback : {};
-      var key;
-      for (key in base) {
-        if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
-      }
-      if (values && typeof values === "object") {
-        for (key in values) {
-          if (Object.prototype.hasOwnProperty.call(values, key)) out[key] = values[key];
-        }
-      }
-      return out;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
-    function unwrap(reply) {
-      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
-      return reply;
-    }
-    function fetchHost(action, args) {
-      return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(args || {})
-      }).then(function(res) {
-        return res.json().catch(function() {
-          return { ok: false, error: "HTTP " + res.status };
-        });
-      });
-    }
-    function callHost(api, action, args) {
-      if (api && typeof api.call === "function") {
-        return Promise.resolve(api.call(action, args)).catch(function(error) {
-          return { ok: false, error: String(error && error.message || error) };
-        });
-      }
-      if (typeof fetch !== "function") return Promise.reject(new Error("\u5F53\u524D\u73AF\u5883\u6CA1\u6709 fetch\uFF0C\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3"));
-      return fetchHost(action, args);
-    }
-    function toSnapshot(body) {
-      var reply = unwrap(body);
-      if (!reply || typeof reply !== "object") throw new Error("\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3\u6CA1\u6709\u8FD4\u56DE\u5FEB\u7167");
-      if (reply.error) throw new Error(String(reply.error));
-      var declared = reply.declared && typeof reply.declared === "object" ? reply.declared : {};
-      return {
-        values: reply.values && typeof reply.values === "object" ? reply.values : {},
-        items: Array.isArray(declared.items) ? declared.items : [],
-        groups: Array.isArray(declared.groups) ? declared.groups : [],
-        overrides: reply.overrides && typeof reply.overrides === "object" ? reply.overrides : {},
-        schemes: Array.isArray(reply.schemes) ? reply.schemes : [],
-        activeSchemeId: reply.activeSchemeId || null
-      };
-    }
-    function notify(domain, payload) {
-      var set = listeners.get(domain);
-      if (!set) return;
-      set.forEach(function(fn) {
-        try {
-          fn(payload);
-        } catch (error) {
-        }
-      });
-    }
-    function storeSnapshot(domain, snapshot) {
-      cache.set(domain, { at: Date.now(), values: snapshot.values, snapshot });
-    }
-    function loadSnapshot(api, domain) {
-      return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
-    }
-    function readConfig(api, domain, fallback, ttlMs) {
-      domain = domainId(domain);
-      var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
-      var hit = cache.get(domain);
-      if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
-      if (inflight.has(domain)) {
-        return inflight.get(domain).then(
-          function(values) {
-            return mergeValues(fallback, values);
-          },
-          function() {
-            return mergeValues(fallback, hit ? hit.values : null);
-          }
-        );
-      }
-      var pending = loadSnapshot(api, domain).then(function(snapshot) {
-        storeSnapshot(domain, snapshot);
-        notify(domain, { reason: "read", values: snapshot.values });
-        return snapshot.values;
-      });
-      inflight.set(domain, pending);
-      var clear = function() {
-        inflight.delete(domain);
-      };
-      pending.then(clear, clear);
-      return pending.then(
-        function(values) {
-          return mergeValues(fallback, values);
-        },
-        function() {
-          return mergeValues(fallback, hit ? hit.values : null);
-        }
-      );
-    }
-    function writeConfig(api, domain, values) {
-      domain = domainId(domain);
-      return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
-        var snapshot = toSnapshot(body);
-        storeSnapshot(domain, snapshot);
-        notify(domain, { reason: "set", values: snapshot.values });
-        return snapshot.values;
-      });
-    }
-    function invalidateConfig(domain) {
-      domain = domainId(domain);
-      cache.delete(domain);
-    }
-    function subscribeConfigChange(api, domain, cb) {
-      domain = domainId(domain);
-      if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
-      };
-      var set = listeners.get(domain);
-      if (!set) {
-        set = /* @__PURE__ */ new Set();
-        listeners.set(domain, set);
-      }
-      var handler = typeof cb === "function" ? cb : function() {
-      };
-      set.add(handler);
-      if (!events) {
-        events = new window.EventSource(BASE + "/events");
-        events.addEventListener("domain-event", function(event) {
-          var payload;
-          try {
-            payload = JSON.parse(event.data);
-          } catch (error) {
-            return;
-          }
-          if (!payload || payload.event !== "host.config-changed") return;
-          var data = payload.data || {};
-          var target = data.domain || payload.domainId;
-          if (!target) return;
-          invalidateConfig(target);
-          notify(target, data);
-        });
-      }
-      eventRefs += 1;
-      var closed = false;
-      return function() {
-        if (closed) return;
-        closed = true;
-        set.delete(handler);
-        if (!set.size) listeners.delete(domain);
-        eventRefs -= 1;
-        if (eventRefs <= 0 && events) {
-          try {
-            events.close();
-          } catch (error) {
-          }
-          events = null;
-          eventRefs = 0;
-        }
-      };
-    }
-    function useConfig(api, domain, fallback, ReactImpl) {
-      var R = ReactImpl || React;
-      domain = domainId(domain);
-      var initial = {
-        ready: false,
-        values: mergeValues(fallback, null),
-        items: [],
-        groups: [],
-        overrides: {},
-        schemes: [],
-        activeSchemeId: null,
-        error: ""
-      };
-      var state = R.useState(initial);
-      var current = state[0];
-      var set = state[1];
-      R.useEffect(function() {
-        var alive = true;
-        loadSnapshot(api, domain).then(
-          function(snapshot) {
-            if (!alive) return;
-            storeSnapshot(domain, snapshot);
-            set({
-              ready: true,
-              values: mergeValues(fallback, snapshot.values),
-              items: snapshot.items,
-              groups: snapshot.groups,
-              overrides: snapshot.overrides,
-              schemes: snapshot.schemes,
-              activeSchemeId: snapshot.activeSchemeId,
-              error: ""
-            });
-          },
-          function(error) {
-            if (!alive) return;
-            set(function(prev) {
-              return {
-                ready: true,
-                values: prev.values,
-                items: prev.items,
-                groups: prev.groups,
-                overrides: prev.overrides,
-                schemes: prev.schemes,
-                activeSchemeId: prev.activeSchemeId,
-                error: String(error && error.message || error)
-              };
-            });
-          }
-        );
-        return function() {
-          alive = false;
-        };
-      }, [api, domain]);
-      return current;
-    }
-    module2.exports = {
-      domainId,
-      useConfig,
-      readConfig,
-      writeConfig,
-      invalidateConfig,
-      subscribeConfigChange
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
   }
 });
 
@@ -3514,34 +2768,19 @@ var require_mount = __commonJS({
   }
 });
 
-// packages/addons/lib/inject-styles.cjs
+// wb-shared:inject-styles
 var require_inject_styles = __commonJS({
-  "packages/addons/lib/inject-styles.cjs"(exports2, module2) {
-    "use strict";
-    function toCss(value) {
-      var v = typeof value === "function" ? value() : value;
-      if (Array.isArray(v)) return v.filter(Boolean).join("\n");
-      if (v === null || v === void 0) return "";
-      return String(v);
+  "wb-shared:inject-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    module2.exports = function injectStyles(options) {
-      var opts = options || {};
-      var css = toCss(opts.css);
-      if (typeof document === "undefined" || !document.head) return "";
-      var id = opts.id;
-      var old = id ? document.getElementById(id) : null;
-      if (old) {
-        if (old.textContent !== css) old.textContent = css;
-        return css;
-      }
-      var style = document.createElement("style");
-      if (id) style.id = id;
-      if (opts.addon) style.setAttribute("data-wb-addon", opts.addon);
-      style.textContent = css;
-      document.head.appendChild(style);
-      return css;
-    };
-    module2.exports.toCss = toCss;
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["inject-styles"];
   }
 });
 
@@ -3588,7 +2827,7 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.5.9",
+    version: "0.5.10",
     icon: ICONS["message-square"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: Stats },
