@@ -7281,7 +7281,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.19.0",
+    version: "1.20.0",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },

@@ -1,7 +1,7 @@
 /**
  * 站点业务插件（DSH 原生插件）。
  * 业务全部本地；云端只备份数据。标签能力通过 host.hasDomain 探测。
- * 当前版本：1.19.0（以 package.json 为准）。
+ * 当前版本：1.20.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -18,6 +18,7 @@ import { registerOverviewAction } from "./stats/overview.js";
 import { registerSiteActions } from "./domain/sites.js";
 import { registerSiteBulkActions } from "./domain/sites-bulk.js";
 import { registerVaultGroupActions } from "./domain/vault-groups.js";
+import { SITE_ROLES } from "./session/roles.js";
 import { bindHostConfig, configDecl } from "./infra/config.js";
 import { bindVault, registerSiteSubject } from "./infra/vault-link.js";
 
@@ -74,6 +75,8 @@ export function apply(ctx) {
         version: ADDON_VERSION,
         // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
         update: { source: "npm", package: "dsh-workbench-sites" },
+        // 会话角色：站点收录者（只写 instructions 做边界约束，actions 仅供展示检索）。
+        roles: SITE_ROLES,
         category: "assets",
         // 只声明本域自建的表：tag_mapping 归标签域（tags）独占，站点仅读写 item_type='site' 的行。
         // 站点、节点映射与节点树都随同步/备份走。

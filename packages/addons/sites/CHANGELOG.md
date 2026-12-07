@@ -1,7 +1,18 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.19.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.20.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.20.0 — 2026-12-07
+
+- 新增会话角色「站点收录者」`collector`（v1.0.0，`lib/session/roles.js`）：用 instructions 写成
+  五步 SOP（查重 → 定目录 → 建站点 → 打标签 → 回执）与四条边界（不擅自改动、不臆造链接、
+  标签域缺失时不得盲目重试、动作清单不等于权限）。`actions` 仅供角色页展示与按动作名检索，
+  覆盖 `sites.capabilities/list/get/stats/create/update/bulkCreate`、`siteNodes.overview/tree/
+  pathChildren/path/create`、`tags.list/search/create`、`siteTags.search`。
+- 角色在 `registerDomain({ roles })` 中声明，宿主按域派生完整角色标识；改规则正文必须升
+  `version`，否则旧会话继续用旧规则。同步 `scripts/structure-map.json` 与 `scripts/test-sites.mjs`
+  的角色声明面用例（id/名称/版本、动作清单不含未注册的本域 action、instructions 行数与体积上限）。
 
 ## 1.19.0 — 2026-12-07
 

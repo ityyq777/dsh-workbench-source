@@ -432,6 +432,27 @@ try { call("sites.bulkCreate", { records: [{ siteName: "x", dirIds: [backendId] 
 assert(bulkError && /200/.test(bulkError.message), "超过 200 条拒绝：" + (bulkError && bulkError.message));
 assert(defs["sites.bulkCreate"], "sites.bulkCreate 已注册");
 
+// 会话角色：站点收录者。声明面只做边界约束，actions 只用于展示与检索。
+const roles = domainDefs[0].roles;
+assert(Array.isArray(roles) && roles.length === 1, "声明 1 个会话角色，实际 " + (roles ? roles.length : roles));
+const collector = roles[0];
+assert(collector.id === "collector" && collector.name === "站点收录者", "角色 id/名称：" + collector.id);
+assert(collector.version === "1.0.0", "角色版本 " + collector.version);
+assert(collector.description && collector.description.length > 8, "角色描述非空");
+assert(collector.instructions.indexOf("查重") >= 0 && collector.instructions.indexOf("目录") >= 0, "instructions 覆盖查重与定目录步骤");
+assert(collector.instructions.indexOf("3–8") >= 0, "instructions 写明每站点标签数量");
+assert(collector.instructions.split("\n").length <= 200, "instructions 行数 ≤200");
+assert(Buffer.byteLength(collector.instructions, "utf8") <= 6 * 1024, "instructions 体积 ≤6KB");
+// 本域动作只能写真实存在的 action（tags.* 属标签域，本测试没装标签插件，跳过）。
+for (const name of collector.actions) {
+  if (name.indexOf("tags.") === 0) continue;
+  assert(defs[name], "角色引用了未注册的 action：" + name);
+}
+for (const name of ["sites.capabilities", "sites.list", "sites.get", "sites.create", "sites.update", "sites.bulkCreate", "siteNodes.create", "tags.create"]) {
+  assert(collector.actions.indexOf(name) >= 0, "角色动作清单缺 " + name);
+}
+assert(new Set(collector.actions).size === collector.actions.length, "角色动作清单无重复");
+
 // 客户端契约：根节点行不再渲染、移动模式开关复用共享控件、根级放置区与拖拽语义存在。
 // 客户端已按目录树/弹窗/主体拆分（client.src.cjs 只剩注册），断言按整包拼接读取，避免拆一次就误报。
 const clientSrc = ["client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]
