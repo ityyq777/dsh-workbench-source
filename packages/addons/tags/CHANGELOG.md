@@ -1,7 +1,11 @@
 # 标签插件 CHANGELOG
 
-> 包名：`dsh-workbench-tags`；当前版本：1.10.11 `package.json` 为准）。
+> 包名：`dsh-workbench-tags`；当前版本：1.10.12 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.10.12 — 2026-12-07
+
+- 标签页（`.wbg-root`）根节点补 `flex:1` 与 `overflow:auto`，恢复页面上下滚动。
 
 ## 1.10.11 — 2026-12-07
 

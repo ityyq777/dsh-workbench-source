@@ -122,7 +122,7 @@ var require_filter_checklist_styles = __commonJS({
 var require_styles = __commonJS({
   "packages/addons/storage/client/ui/styles.cjs"(exports2, module2) {
     module2.exports = require_description().css + require_visual_tokens() + `
-.wbi-root{--wbi-hit-bg:color-mix(in oklab,var(--wb-hit-bg-base,var(--dsw-alias-brand-primary)) 18%,transparent);--wbi-hit-fg:inherit;--line:var(--wb-line,var(--dsw-alias-border-l2));--surface:var(--wb-surface,var(--dsw-alias-bg-layer-1));--muted:var(--dsw-alias-label-secondary);--accent:var(--dsw-alias-brand-primary);font-size:13px;color:inherit;min-width:0;container-type:inline-size;container-name:storage}
+.wbi-root{--wbi-hit-bg:color-mix(in oklab,var(--wb-hit-bg-base,var(--dsw-alias-brand-primary)) 18%,transparent);--wbi-hit-fg:inherit;--line:var(--wb-line,var(--dsw-alias-border-l2));--surface:var(--wb-surface,var(--dsw-alias-bg-layer-1));--muted:var(--dsw-alias-label-secondary);--accent:var(--dsw-alias-brand-primary);font-size:13px;color:inherit;min-width:0;flex:1;min-height:0;overflow:auto;container-type:inline-size;container-name:storage}
 .wbi-root *{box-sizing:border-box}.wbi-root h2{font-size:18px;margin:0}.wbi-root h3{font-size:15px;margin:0}.wbi-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wbi-grow{flex:1;min-width:0}.wbi-muted{color:var(--muted);font-size:12px}mark.wbi-hit{background:var(--wbi-hit-bg);color:var(--wbi-hit-fg);border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.wbi-root input,.wbi-root textarea,.wbi-root select{background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;max-width:100%}.wbi-root textarea{resize:vertical;min-height:80px}.wbi-root :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wbi-btn,.wbi-image,.wbi-root .wb-desc-toggle{border:none;background:var(--wb-btn-bg);color:inherit;min-height:var(--wb-btn-size-sm);min-width:var(--wb-btn-size-sm);border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit}
 .wbi-btn:enabled:hover,.wbi-image:enabled:hover,.wbi-root .wb-desc-toggle:enabled:hover{background:var(--wb-btn-hover-bg)}
@@ -2587,7 +2587,7 @@ if (host) {
   h = require("react").createElement, icons = require_icons2(), Icon2 = icons.Icon, GLYPHS = icons.ICONS;
   host.registerAddon({
     id: "wb-addon-storage",
-    version: "1.7.10",
+    version: "1.7.11",
     icon: GLYPHS["stock"],
     views: [
       { id: "stats", icon: tabIcon2("chart"), title: { zh: "\u7EDF\u8BA1", en: "Statistics" }, component: require_stats().Stats },

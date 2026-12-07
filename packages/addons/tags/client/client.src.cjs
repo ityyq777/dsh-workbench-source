@@ -54,7 +54,7 @@ var h = React.createElement;
   var PALETTE = ["#5B8FF9", "#5AD8A6", "#F6BD16", "#E8684A", "#6DC8EC", "#9270CA", "#FF9D4D", "#269A99"];
 
   var CSS = [
-    ".wbg-root{--wbg-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wbg-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));--wbg-accent:var(--dsw-alias-brand-primary);display:flex;flex-direction:column;gap:12px;min-height:0;color:inherit;font-size:13px}",
+    ".wbg-root{--wbg-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wbg-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));--wbg-accent:var(--dsw-alias-brand-primary);display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:auto;color:inherit;font-size:13px}",
     ".wbg-top{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}",
     ".wbg-top h2{margin:0;font-size:16px;font-weight:680;letter-spacing:.2px}",
     ".wbg-sub{font-size:12px;opacity:.58;line-height:1.6;margin-top:3px}",

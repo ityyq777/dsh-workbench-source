@@ -1641,7 +1641,7 @@ var require_styles = __commonJS({
     module2.exports = [
       /* ---------- 根容器与文字 ---------- */
       // 间距刻度：页面/卡片/行三级，视图只引用变量，避免每处各写 14px、10px、6px 这类魔法数。
-      ".wbv{display:flex;flex-direction:column;gap:var(--wbv-gap-page,14px);min-height:100%;padding:2px;font-size:13px;line-height:1.5;color:inherit;--wbv-gap-page:14px;--wbv-gap-card:10px;--wbv-gap-row:6px}",
+      ".wbv{display:flex;flex-direction:column;gap:var(--wbv-gap-page,14px);flex:1;min-height:100%;overflow:auto;padding:2px;font-size:13px;line-height:1.5;color:inherit;--wbv-gap-page:14px;--wbv-gap-card:10px;--wbv-gap-row:6px}",
       ".wbv h2,.wbv h3{margin:0}",
       ".wbv-muted{color:var(--wb-muted)}",
       ".wbv-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
@@ -5830,7 +5830,7 @@ var GLYPHS = ICONSET.ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.8.5",
+    version: "0.8.6",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

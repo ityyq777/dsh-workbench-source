@@ -1,7 +1,11 @@
 # 储物插件 CHANGELOG
 
-> 包名：`dsh-workbench-storage`；当前版本：1.7.10 `package.json` 为准）。
+> 包名：`dsh-workbench-storage`；当前版本：1.7.11 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.7.11 — 2026-12-07
+
+- 储物页（`.wbi-root`）根节点补 `flex:1`、`min-height:0` 与 `overflow:auto`，恢复页面上下滚动。
 
 ## 1.7.10 — 2026-12-07
 

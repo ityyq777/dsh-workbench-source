@@ -3347,6 +3347,10 @@ var require_styles3 = __commonJS({
       ".wb-view-host{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
       ".wb-view-host[hidden]{display:none}",
       ".wb-view-host>*{flex:1;min-height:0;max-width:100%}",
+      // 视图根的滚动兜底：插件视图自己不管滚动时，这里给它的根节点一个能滚的槽位。
+      // 用 :where() 把权重降到 0，自带内层滚动槽的视图（.wbt-root{overflow:hidden} 一类）
+      // 或自带 -wrap（overflow:auto）的视图都能按自己的声明覆盖，不会出现双层滚动条。
+      ".wb-view-host>:where(*){overflow:auto;overscroll-behavior:contain}",
       ".wb-immersive-main>.wb-inner{max-width:none}",
       // .wb-fill：页面根节点声明“我自己管滚动，请把整块可用高度给我”（三栏/双栏工作区这类应用式布局用）
       ".wb-immersive-main:has(.wb-fill)>.wb-inner{height:100%}",

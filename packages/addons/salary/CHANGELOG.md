@@ -1,7 +1,11 @@
 # 工资插件 CHANGELOG
 
-> 包名：`dsh-workbench-salary`；当前版本：0.4.28 `package.json` 为准）。
+> 包名：`dsh-workbench-salary`；当前版本：0.4.29 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.29 — 2026-12-07
+
+- 记录/统计页（`.wbsal-page`）根节点补 `overflow:auto`，恢复页面上下滚动。
 
 ## 0.4.28 — 2026-12-07
 

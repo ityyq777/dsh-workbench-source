@@ -8,7 +8,7 @@ var BASE = require("../../../lib/client-base-styles.cjs")("wbsal");
 
 var PAGE = [
   /* 页面骨架 */
-  ".wbsal-page{display:flex;flex-direction:column;gap:18px;padding:22px 24px 48px;box-sizing:border-box;width:100%;min-height:100%}",
+  ".wbsal-page{display:flex;flex-direction:column;gap:18px;padding:22px 24px 48px;box-sizing:border-box;width:100%;min-height:100%;overflow:auto}",
   ".wbsal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}",
   ".wbsal-head-main{display:flex;flex-direction:column;gap:4px;min-width:0}",
   ".wbsal-eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--wb-muted)}",

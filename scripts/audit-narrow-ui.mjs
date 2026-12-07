@@ -205,6 +205,52 @@ function auditViewportMedia(file) {
   return out;
 }
 
+/**
+ * 「唯一滚动层」契约的两半，静态核对：
+ *
+ * A. 宿主必须给视图根留滚动兜底。范围链把 `.wb-view-host` 与各层容器压成 `overflow:hidden`，
+ *    滚动权下放给视图内部；若宿主没给视图根兜底，以裸根节点渲染的视图（既没有 overflow:auto、
+ *    内部也没有滚动元素）内容一超出就被裁掉且滚不动——2026-12-06 那批回归就是这么来的。
+ * B. 自称管滚动的视图根（`.<x>-root` / `.<x>-page` 这类根类声明 `overflow:hidden`）必须另有
+ *    滚动槽（插件里某个类声明 `overflow:auto`），否则内容同样滚不动。
+ *
+ * 只做形状检查，不判断「滚得对不对」：真实观感仍靠预览页 + 无头浏览器截图。
+ */
+const ROOT_CLASS = /^\.([a-z][a-z0-9-]*)-(root|page|stats|wrap)$/i;
+const SHELL_FALLBACK = /\.wb-view-host>:where\(\*\)\{[^}]*overflow\s*:\s*(?:auto|scroll)/;
+
+/** A：宿主视图宿主容器必须给视图根留一个能滚的槽位。 */
+function auditViewRootFallback(file) {
+  if (!file.endsWith(path.join("shell", "client", "styles.cjs"))) return [];
+  const css = cssText(file);
+  if (SHELL_FALLBACK.test(css)) return [];
+  return [{ file: path.relative(ROOT, file), selector: ".wb-view-host>*", value: 0, kind: "view-root-fallback" }];
+}
+
+/** B：声明 overflow:hidden 的视图根，插件里必须真有一个滚动槽。 */
+function auditPluginScroll(file, pluginCss) {
+  // 「滚动槽」不只是出现 overflow:auto：它还得是个被限高的盒子（flex:1 / min-height:0 / height），
+  // 否则可能只是横向滚动的表格外框，竖向照样滚不动。
+  const hasSlot = /\{[^}]*(?:flex\s*:\s*1|min-height\s*:\s*0|height\s*:\s*(?:100%|auto|100vh|100dvh))[^}]*overflow(?:-y)?\s*:\s*(?:auto|scroll)|\{[^}]*overflow(?:-y)?\s*:\s*(?:auto|scroll)[^}]*(?:flex\s*:\s*1|min-height\s*:\s*0|height\s*:\s*(?:100%|auto|100vh|100dvh))/i.test(
+    pluginCss,
+  );
+  const out = [];
+  for (const m of cssText(file).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const selector = m[1].trim();
+    const body = m[2];
+    if (selector.startsWith("@") || /[,>+~\s:[\]]/.test(selector)) continue;
+    if (!ROOT_CLASS.test(selector)) continue;
+    if (!/overflow\s*:\s*hidden/.test(body)) continue;
+    out.push({
+      file: path.relative(ROOT, file),
+      selector,
+      value: 0,
+      kind: hasSlot ? null : "root-clips-scroll",
+    });
+  }
+  return out.filter((it) => it.kind);
+}
+
 const files = [];
 for (const plugin of readdirSync(ADDONS)) {
   const dir = path.join(ADDONS, plugin, "client");
@@ -224,10 +270,19 @@ try {
   /* 没有宿主客户端目录（例如只装了插件） */
 }
 
+// 每个插件的整包 CSS：视图根的滚动槽可能写在另一个文件里（styles.cjs / client.src.cjs）。
+const pluginCss = new Map();
+for (const file of files) {
+  const plugin = file.split(path.sep).slice(-3)[0];
+  pluginCss.set(plugin, (pluginCss.get(plugin) || "") + "\n" + cssText(file));
+}
+
 const issues = files
   .flatMap(auditFile)
   .concat(files.flatMap(auditViewportMedia))
-  .concat(files.concat(shellFiles).flatMap(auditViewportGuess));
+  .concat(files.concat(shellFiles).flatMap(auditViewportGuess))
+  .concat(files.flatMap((file) => auditPluginScroll(file, pluginCss.get(file.split(path.sep).slice(-3)[0]) || "")))
+  .concat(shellFiles.flatMap(auditViewRootFallback));
 const byPlugin = new Map();
 for (const it of issues) {
   const plugin = it.file.split("/")[2] || "-";

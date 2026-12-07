@@ -1,7 +1,14 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.15 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.16 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.16 — 2026-12-07
+
+- 视图根的滚动兜底：`.wb-view-host>:where(*){overflow:auto;overscroll-behavior:contain}`。范围链把
+  滚动权下放到视图内部后，以裸根节点渲染的视图（统计/工资/保险箱/标签/消息/储物）既没有
+  `overflow:auto`、内部也没有滚动元素，内容一超出就被裁掉且滚不动。`:where()` 权重为 0，
+  自带内层滚动槽（`.wbt-root{overflow:hidden}`）或自带 `-wrap` 的视图仍按自己的声明走，不会出现双层滚动条。
 
 ## 0.35.15 — 2026-12-07
 
