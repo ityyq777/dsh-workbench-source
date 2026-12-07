@@ -124,8 +124,8 @@
 - **版本史只写 CHANGELOG**：宿主、SDK 与每个插件都要在自己的 `CHANGELOG.md` 顶部追加
   `## x.y.z — YYYY-MM-DD` 条目，并与 `package.json` 的 `version`、`wb.addon.version`、客户端
   `registerAddon` 的 `version` 同一次提交；只追加不改历史，源码注释不再写版本史。交付前跑
-  `pnpm audit:changelog`，`stage-release` 也会先跑同一份审计。见
-  [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)。
+  `pnpm audit:changelog`，`stage-release` 也会先跑同一份审计。文件头与条目格式、审计报错与
+  常见事故见 [`10-CHANGELOG维护.md`](docs/AGENTS规范/10-CHANGELOG维护.md)。
 - **文档引用不写行号**：架构文档、规范与长注释引用源码或别的文档时，只写到路径加符号名
   （如 `packages/shell/src/index.ts` 的 `registerDomain`、`packages/sdk/src/index.ts` 的
   `DomainEventDecl`），不要写 `:123`、`:123-130` 这类行号。行号会随重构漂移，改了没人同步，
@@ -143,8 +143,9 @@
 | [`02-ActionSchema与页面数据.md`](docs/AGENTS规范/02-ActionSchema与页面数据.md) | Action schema 硬规则、改完必跑、文档同步、插件页面自证数据源    | 增删改 action、写插件页面时        |
 | [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)                   | profile 版本核对、本地重装、桌面端 CLI、测试 profile 验收、避免手工拷一半 | 交付插件、改客户端、准备重启前   |
 | [`04-UI规范.md`](docs/AGENTS规范/04-UI规范.md)                           | 全宽、桌面端顶栏、主题跟随、共享组件复用、跨插件插槽、响应式与实机验证 | 改布局、样式、图标、主题、写插件视图、加跨插件入口时 |
-| [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)           | 版本升级、CHANGELOG 维护、构建发布树、npm 发布、GitHub 镜像、市场收录 | 发版、更新市场条目时               |
+| [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)           | 版本升级、构建发布树、npm 发布、GitHub 镜像、市场收录 | 发版、更新市场条目时               |
 | [`06-仓库结构与cloud子模块.md`](docs/AGENTS规范/06-仓库结构与cloud子模块.md) | 宿主与 cloud 子模块的提交、构建、部署关系                        | 改云端代码、更新子模块时           |
 | [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) | React 取法与 external、构建断言、测试桩、共享层外置的可行边界、客户端查询层、预览与截图验证 | 改客户端构建、插件入口、查询层、预览脚本时 |
 | [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)         | 注册表/kernel 边界、循环审计、共享后端发布复制、结构迁移形状探测与迁移守卫、备份导入列对齐、domain 自检、断言防漂移 | 拆后端模块、加共享后端、改结构迁移或备份导入时 |
 | [`09-内置浏览器调试.md`](docs/AGENTS规范/09-内置浏览器调试.md)             | 测试 profile 的 token 入口、console/network/DOM 取证、截图限制与常见故障排查 | 起测试服务、进真宿主自测、抓浏览器报错时 |
+| [`10-CHANGELOG维护.md`](docs/AGENTS规范/10-CHANGELOG维护.md)              | 版本史的唯一去处、文件头与条目格式、三处版本同步、审计报错与事故 | 升版、发版、补版本史时 |
