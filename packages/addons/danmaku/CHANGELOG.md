@@ -1,7 +1,15 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.12 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.13（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.13 — 2026-12-07
+
+- 新增批量 action：`danmaku.bulkCreate`、`danmaku.bulkUpdate`、`danmaku.bulkRemove`。
+  逐条复用单条的校验链（内容折叠与查重、tone/字号/速度/权重取值范围、「不存在或已删除」判定），
+  整批一个事务：全部成功才提交，任一条失败整批回滚并按「第 N 条」列出全部原因；逐条回执
+  `{ index, id, ok, error }`，`dryRun` 预演真校验真查重但整体回滚；批量删除沿用软删，
+  已删 id 再删会明确报错。`rev` 策略与单条一致：每条成功写入一次 +1，同一 id 一批只允许出现一次。
 
 ## 0.4.12 — 2026-12-07
 

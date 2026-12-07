@@ -4,7 +4,7 @@
  * 节奏只由宿主调度器决定（lib/player.js）：界面走 SSE domain-event，桌面走 helper stdin。
  * 配置由宿主统一配置中心维护，本插件只声明 configDecl() 并通过 api.config 读生效值。
  * 与其他插件弱耦合：不 import 任何业务插件，agent 通过 danmaku.* action 操作弹幕库。
- * 当前版本：0.4.7（以 package.json 为准）。
+ * 当前版本：0.4.13（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -18,6 +18,7 @@ import { DOMAIN, bindHostConfig, configDecl, loadConfig } from "./config.js";
 import { createPlayer } from "./player.js";
 import { createSupervisor } from "./desktop/supervisor.js";
 import { registerManageActions } from "./actions/manage.js";
+import { registerBulkActions } from "./actions/bulk.js";
 import { registerOverlayActions } from "./actions/config.js";
 
 export const inject = ["workbench"];
@@ -71,6 +72,7 @@ export function setup(api) {
 
   const deps = { db: api.db, player, desktop, log, changed };
   registerManageActions(api, deps);
+  registerBulkActions(api, deps);
   registerOverlayActions(api, deps);
 
   // 按当前配置启动调度器；桌面层只在 surface 需要时起步，失败也不影响界面层。
@@ -155,7 +157,10 @@ export function apply(ctx) {
             { name: "enabled", type: "boolean", description: "是否参与轮播" },
           ],
           notFor: ["不要在弹幕里放长文或链接，弹幕只适合一句话"],
-          notes: ["轮播节奏与是否显示桌面层由配置决定；配置项在宿主统一配置中心里改；预览不会写库。"],
+          notes: [
+            "轮播节奏与是否显示桌面层由配置决定；配置项在宿主统一配置中心里改；预览不会写库。",
+            "成批整理弹幕用 danmaku.bulkCreate / bulkUpdate / bulkRemove：整批单事务、任一条失败整批回滚，dryRun 可预演。",
+          ],
         },
         setup,
       });
