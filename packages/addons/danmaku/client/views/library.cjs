@@ -11,7 +11,6 @@ var copy = require("../copy.cjs");
 // 布尔项统一走共享开关控件（lib/switch.cjs）。
 var SW = require("../../../lib/switch.cjs");
 
-var TONES = ["normal", "accent", "success", "warn", "danger"];
 var MAX_LEN = 100;
 
 var ICONS = {
@@ -160,10 +159,6 @@ function LibraryView(props) {
     act("update", { id: item.id, enabled: !item.enabled });
   }
 
-  function toggleCard(item) {
-    act("update", { id: item.id, card: !item.card });
-  }
-
   function preview(item) {
     act("preview", { id: item.id });
   }
@@ -194,7 +189,7 @@ function LibraryView(props) {
       id: "",
       body: "",
       tone: "normal",
-      card: false,
+      card: true,
       enabled: true,
       fontSize: "",
       speed: "",
@@ -368,11 +363,6 @@ function LibraryView(props) {
       ),
     ];
 
-    var meta = [];
-    if (item.fontSize) meta.push(item.fontSize + C.unitPx);
-    if (item.speed) meta.push(item.speed + C.unitSpeed);
-    if (item.chance > 1) meta.push("×" + item.chance);
-
     return h(
       "div",
       { key: item.id, className: "wbdm-item" + (item.enabled ? "" : " off") },
@@ -388,24 +378,6 @@ function LibraryView(props) {
         },
       }),
       h(
-        "span",
-        { className: "wbdm-tag" },
-        h("span", { className: "wbdm-dot " + (item.tone || "normal") }),
-        C.tones[item.tone] || item.tone,
-      ),
-      h(
-        "button",
-        {
-          type: "button",
-          className: "wbdm-cardtag" + (item.card === false ? " plain" : ""),
-          title: item.card === false ? C.cardOn : C.cardOff,
-          onClick: function () {
-            toggleCard(item);
-          },
-        },
-        item.card === false ? C.cardOff : C.cardOn,
-      ),
-      h(
         "button",
         {
           type: "button",
@@ -418,7 +390,6 @@ function LibraryView(props) {
         item.prefix ? item.prefix + " " : "",
         item.body,
       ),
-      h("span", { className: "wbdm-meta" }, meta.join(" · ")),
       h("div", { className: "wbdm-ops" }, ops),
     );
   });

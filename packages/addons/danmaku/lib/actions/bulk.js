@@ -165,7 +165,7 @@ export function bulkRemoveItems(db, args) {
 const CREATE_PROPS = {
   body: { type: "string", description: "弹幕内容，空白折叠，最长 100 字" },
   tone: { type: "string", description: "颜色主题：normal/accent/success/warn/danger" },
-  card: { type: "boolean", description: "是否带卡片背景，默认 true" },
+  card: { type: "boolean", description: "背景开关：是否带卡片背景，默认 true" },
   fontSize: { type: "integer", minimum: 10, maximum: 48, description: "字号像素；省略或 null = 跟随全局" },
   speed: { type: "integer", minimum: 30, maximum: 800, description: "滚动速度 px/s；省略或 null = 跟随全局" },
   opacity: { type: "number", minimum: 0.15, maximum: 1, description: "不透明度；省略或 null = 跟随全局" },

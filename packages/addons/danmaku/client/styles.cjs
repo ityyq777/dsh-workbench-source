@@ -61,7 +61,6 @@ function pageStyles() {
     ".wbdm-order{flex:none;width:18px;text-align:right;font-size:11px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
     ".wbdm-body{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}",
     ".wbdm-item.off .wbdm-body{color:var(--wb-muted);text-decoration:line-through}",
-    ".wbdm-tag{display:inline-flex;align-items:center;gap:4px;flex:none;padding:1px 8px;border:1px solid var(--wb-border);border-radius:999px;font-size:11px;color:var(--wb-muted)}",
     ".wbdm-item-edit{flex:1 1 auto;min-width:0;padding:4px 8px;border:1px solid var(--wb-accent);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px}",
     ".wbdm-item-edit:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
     ".wbdm-ops{display:flex;align-items:center;gap:2px;flex:none;opacity:.55;transition:opacity .15s}",
@@ -74,11 +73,7 @@ function pageStyles() {
     /* 开关外观统一由 lib/switch.cjs 的 wbctl-* 规则提供，见文件末尾追加 */
     // 行内小开关（添加卡里的「卡片背景」）
     ".wbdm-inline-label{white-space:nowrap}",
-    // 行内「卡片/纯文字」标签：点一下切换该条弹幕是否有底
-    ".wbdm-cardtag{flex:none;padding:1px 8px;border:1px solid var(--wb-border);border-radius:999px;background:none;",
-    "font:inherit;font-size:11px;color:var(--wb-muted);cursor:pointer;transition:color .12s,border-color .12s,background .12s}",
-    ".wbdm-cardtag:hover{color:var(--wb-accent);border-color:var(--wb-accent)}",
-    ".wbdm-cardtag.plain{color:var(--wb-muted);border-style:dashed}",
+    ".wbdm-sw-state{flex:none;font-size:12px;color:var(--wb-muted)}",
 
     /* 空态与提示 */
     ".wbdm-empty-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 16px;border:1px dashed var(--wb-border);border-radius:10px;color:var(--wb-muted);font-size:12px;text-align:center}",
@@ -121,7 +116,6 @@ function pageStyles() {
     "button.wbdm-body{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}",
     "button.wbdm-body:hover{color:var(--wb-accent)}",
     "button.wbdm-body:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;border-radius:6px}",
-    ".wbdm-meta{flex:none;font-size:10px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
 
     /* 详情面板 */
     ".wbdm-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in oklab,var(--dsw-alias-bg-base,#000) 52%,transparent)}",

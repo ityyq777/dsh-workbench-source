@@ -301,6 +301,10 @@ module.exports = function renderDetail(props) {
             h("span", { className: "wbdm-crow-label" }, h("span", { className: "wbdm-crow-t" }, C.tone)),
             h("div", { className: "wbdm-tones" }, TONES.map(toneChip)),
           ),
+          numField("fontSize", C.fontSize, C.unitPx + " · " + C.followGlobal, 1, 10, 48),
+          selectField("fontWeight", C.weight, weights),
+          selectField("fontFamily", C.family, families),
+          numField("opacity", C.opacity, C.followGlobal, 0.02, 0.15, 1),
           h(
             "div",
             { className: "wbdm-crow" },
@@ -310,19 +314,24 @@ module.exports = function renderDetail(props) {
               h("span", { className: "wbdm-crow-t" }, C.card),
               h("span", { className: "wbdm-crow-h" }, C.cardHint),
             ),
-            h(SW.Switch, {
-              h: h,
-              checked: Boolean(detail.card),
-              ariaLabel: C.card,
-              onChange: function (next) {
-                set("card", next);
-              },
-            }),
+            h(
+              "div",
+              { className: "wbdm-ctl" },
+              h(
+                "span",
+                { className: "wbdm-sw-state" },
+                Boolean(detail.card) ? C.cardOn : C.cardOff,
+              ),
+              h(SW.Switch, {
+                h: h,
+                checked: Boolean(detail.card),
+                ariaLabel: C.card,
+                onChange: function (next) {
+                  set("card", next);
+                },
+              }),
+            ),
           ),
-          numField("fontSize", C.fontSize, C.unitPx + " · " + C.followGlobal, 1, 10, 48),
-          selectField("fontWeight", C.weight, weights),
-          selectField("fontFamily", C.family, families),
-          numField("opacity", C.opacity, C.followGlobal, 0.02, 0.15, 1),
         ),
         h(
           "section",

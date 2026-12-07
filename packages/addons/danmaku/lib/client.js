@@ -1218,7 +1218,6 @@ var require_styles = __commonJS({
         ".wbdm-order{flex:none;width:18px;text-align:right;font-size:11px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
         ".wbdm-body{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}",
         ".wbdm-item.off .wbdm-body{color:var(--wb-muted);text-decoration:line-through}",
-        ".wbdm-tag{display:inline-flex;align-items:center;gap:4px;flex:none;padding:1px 8px;border:1px solid var(--wb-border);border-radius:999px;font-size:11px;color:var(--wb-muted)}",
         ".wbdm-item-edit{flex:1 1 auto;min-width:0;padding:4px 8px;border:1px solid var(--wb-accent);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px}",
         ".wbdm-item-edit:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
         ".wbdm-ops{display:flex;align-items:center;gap:2px;flex:none;opacity:.55;transition:opacity .15s}",
@@ -1230,11 +1229,7 @@ var require_styles = __commonJS({
         /* 开关外观统一由 lib/switch.cjs 的 wbctl-* 规则提供，见文件末尾追加 */
         // 行内小开关（添加卡里的「卡片背景」）
         ".wbdm-inline-label{white-space:nowrap}",
-        // 行内「卡片/纯文字」标签：点一下切换该条弹幕是否有底
-        ".wbdm-cardtag{flex:none;padding:1px 8px;border:1px solid var(--wb-border);border-radius:999px;background:none;",
-        "font:inherit;font-size:11px;color:var(--wb-muted);cursor:pointer;transition:color .12s,border-color .12s,background .12s}",
-        ".wbdm-cardtag:hover{color:var(--wb-accent);border-color:var(--wb-accent)}",
-        ".wbdm-cardtag.plain{color:var(--wb-muted);border-style:dashed}",
+        ".wbdm-sw-state{flex:none;font-size:12px;color:var(--wb-muted)}",
         /* 空态与提示 */
         ".wbdm-empty-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 16px;border:1px dashed var(--wb-border);border-radius:10px;color:var(--wb-muted);font-size:12px;text-align:center}",
         ".wbdm-empty-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
@@ -1271,7 +1266,6 @@ var require_styles = __commonJS({
         "button.wbdm-body{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}",
         "button.wbdm-body:hover{color:var(--wb-accent)}",
         "button.wbdm-body:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;border-radius:6px}",
-        ".wbdm-meta{flex:none;font-size:10px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
         /* 详情面板 */
         ".wbdm-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in oklab,var(--dsw-alias-bg-base,#000) 52%,transparent)}",
         ".wbdm-modal-card{display:flex;flex-direction:column;width:min(620px,100%);max-height:min(86vh,820px);border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 18px 60px color-mix(in oklab,currentColor 18%,transparent);overflow:hidden}",
@@ -2093,7 +2087,7 @@ var require_copy = __commonJS({
       moveDown: "\u4E0B\u79FB",
       tone: "\u989C\u8272",
       tones: { normal: "\u5E38\u89C4", accent: "\u4E3B\u9898\u8272", success: "\u6210\u529F", warn: "\u63D0\u9192", danger: "\u8B66\u793A" },
-      card: "\u5361\u7247\u80CC\u666F",
+      card: "\u80CC\u666F",
       createTitle: "\u65B0\u5EFA\u5F39\u5E55",
       createHint: "\u65B0\u5EFA\u4E00\u6761\u5F39\u5E55\uFF0C\u53EF\u9009\u914D\u7F6E\u5916\u89C2\uFF1B\u4FDD\u5B58\u540E\u7ACB\u5373\u8FDB\u5165\u8F6E\u64AD\u3002",
       createSave: "\u6DFB\u52A0",
@@ -2128,7 +2122,7 @@ var require_copy = __commonJS({
       deleteLine: "\u5220\u9664\u8FD9\u6761",
       cardOn: "\u5361\u7247",
       cardOff: "\u7EAF\u6587\u5B57",
-      cardHint: "\u5E26\u80CC\u666F\u5361\u7247\uFF0C\u6216\u53EA\u4FDD\u7559\u6587\u5B57\uFF08\u9002\u5408\u538B\u5728\u56FE\u4E0A\u770B\uFF09",
+      cardHint: "\u53EA\u662F\u4E2A\u80CC\u666F\u5F00\u5173\uFF1A\u5173\u6389\u53EA\u7559\u6587\u5B57\uFF0C\u538B\u5728\u56FE\u4E0A\u66F4\u5E72\u51C0\uFF1B\u5F00\u4E0E\u5173\u90FD\u4E0D\u662F\u300C\u7C7B\u578B\u300D\uFF0C\u5176\u4F59\u5916\u89C2\u53C2\u6570\u7167\u6837\u81EA\u7531\u7EC4\u5408",
       stats: "\u5171 {total} \u6761 \xB7 \u542F\u7528 {enabled} \u6761 \xB7 \u505C\u7528 {paused} \u6761",
       kpiTotal: "\u5168\u90E8",
       kpiEnabled: "\u542F\u7528",
@@ -2194,7 +2188,7 @@ var require_copy = __commonJS({
       moveDown: "Down",
       tone: "Tone",
       tones: { normal: "Normal", accent: "Accent", success: "Success", warn: "Warn", danger: "Danger" },
-      card: "Card background",
+      card: "Background",
       createTitle: "New danmaku",
       createHint: "Create a danmaku with its own look; it joins the rotation right away.",
       createSave: "Add",
@@ -2229,7 +2223,7 @@ var require_copy = __commonJS({
       deleteLine: "Delete this line",
       cardOn: "Card",
       cardOff: "Text only",
-      cardHint: "Show a background card, or keep the text only",
+      cardHint: 'Just a background switch: off keeps the text only, which reads cleaner over a picture. Neither state is a "type"; the other appearance options compose freely',
       stats: "{total} total \xB7 {enabled} on \xB7 {paused} off",
       kpiTotal: "Total",
       kpiEnabled: "Live",
@@ -2967,6 +2961,10 @@ var require_detail = __commonJS({
               h("span", { className: "wbdm-crow-label" }, h("span", { className: "wbdm-crow-t" }, C.tone)),
               h("div", { className: "wbdm-tones" }, TONES.map(toneChip))
             ),
+            numField("fontSize", C.fontSize, C.unitPx + " \xB7 " + C.followGlobal, 1, 10, 48),
+            selectField("fontWeight", C.weight, weights),
+            selectField("fontFamily", C.family, families),
+            numField("opacity", C.opacity, C.followGlobal, 0.02, 0.15, 1),
             h(
               "div",
               { className: "wbdm-crow" },
@@ -2976,19 +2974,24 @@ var require_detail = __commonJS({
                 h("span", { className: "wbdm-crow-t" }, C.card),
                 h("span", { className: "wbdm-crow-h" }, C.cardHint)
               ),
-              h(SW.Switch, {
-                h,
-                checked: Boolean(detail.card),
-                ariaLabel: C.card,
-                onChange: function(next) {
-                  set("card", next);
-                }
-              })
-            ),
-            numField("fontSize", C.fontSize, C.unitPx + " \xB7 " + C.followGlobal, 1, 10, 48),
-            selectField("fontWeight", C.weight, weights),
-            selectField("fontFamily", C.family, families),
-            numField("opacity", C.opacity, C.followGlobal, 0.02, 0.15, 1)
+              h(
+                "div",
+                { className: "wbdm-ctl" },
+                h(
+                  "span",
+                  { className: "wbdm-sw-state" },
+                  Boolean(detail.card) ? C.cardOn : C.cardOff
+                ),
+                h(SW.Switch, {
+                  h,
+                  checked: Boolean(detail.card),
+                  ariaLabel: C.card,
+                  onChange: function(next) {
+                    set("card", next);
+                  }
+                })
+              )
+            )
           ),
           h(
             "section",
@@ -3195,9 +3198,6 @@ var require_library = __commonJS({
       function toggle(item) {
         act("update", { id: item.id, enabled: !item.enabled });
       }
-      function toggleCard(item) {
-        act("update", { id: item.id, card: !item.card });
-      }
       function preview(item) {
         act("preview", { id: item.id });
       }
@@ -3225,7 +3225,7 @@ var require_library = __commonJS({
           id: "",
           body: "",
           tone: "normal",
-          card: false,
+          card: true,
           enabled: true,
           fontSize: "",
           speed: "",
@@ -3388,10 +3388,6 @@ var require_library = __commonJS({
             glyph(ICONS.trash)
           )
         ];
-        var meta = [];
-        if (item.fontSize) meta.push(item.fontSize + C.unitPx);
-        if (item.speed) meta.push(item.speed + C.unitSpeed);
-        if (item.chance > 1) meta.push("\xD7" + item.chance);
         return h(
           "div",
           { key: item.id, className: "wbdm-item" + (item.enabled ? "" : " off") },
@@ -3407,24 +3403,6 @@ var require_library = __commonJS({
             }
           }),
           h(
-            "span",
-            { className: "wbdm-tag" },
-            h("span", { className: "wbdm-dot " + (item.tone || "normal") }),
-            C.tones[item.tone] || item.tone
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbdm-cardtag" + (item.card === false ? " plain" : ""),
-              title: item.card === false ? C.cardOn : C.cardOff,
-              onClick: function() {
-                toggleCard(item);
-              }
-            },
-            item.card === false ? C.cardOff : C.cardOn
-          ),
-          h(
             "button",
             {
               type: "button",
@@ -3437,7 +3415,6 @@ var require_library = __commonJS({
             item.prefix ? item.prefix + " " : "",
             item.body
           ),
-          h("span", { className: "wbdm-meta" }, meta.join(" \xB7 ")),
           h("div", { className: "wbdm-ops" }, ops)
         );
       });
@@ -3597,7 +3574,7 @@ function definition() {
   var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.13",
+    version: "0.4.14",
     icon: tab("megaphone"),
     views: [
       {
