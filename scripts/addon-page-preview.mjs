@@ -272,6 +272,7 @@ ${width && height ? `#stage{position:relative;height:${height}px;min-height:0;ov
 </style></head>
 <body><div id="stage"></div>
 <script src="/react.js"></script>
+<script src="/shared.js"></script>
 <script>
 // 假宿主：插件 bundle 只找 registerAddon / Slot / addons；React 由下面的 require("react") 桩提供。
 window.__WB_HOST__ = {
@@ -412,6 +413,25 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/plugin.js") {
     res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
     res.end(bundle);
+    return;
+  }
+  if (url.pathname === "/shared.js") {
+    // 共享层垫片：真宿主的 window.__WB_SHARED__ 由 packages/shell/client/shared-runtime.cjs 挂，
+    // 预览这里直接把它 bundle 成 IIFE 跑一遍——两边同一份清单，不会出现「预览能跑真宿主缺模块」。
+    const out = await build({
+      stdin: {
+        contents: 'import runtime from "./packages/shell/client/shared-runtime.cjs"; runtime.install();',
+        resolveDir: ROOT,
+        loader: "js",
+      },
+      bundle: true,
+      write: false,
+      format: "iife",
+      platform: "browser",
+      define: { "process.env.NODE_ENV": '"development"' },
+    });
+    res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
+    res.end(out.outputFiles[0].text);
     return;
   }
   if (url.pathname === "/react.js") {

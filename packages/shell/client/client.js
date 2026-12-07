@@ -15124,6 +15124,32 @@ var require_slot_outlet = __commonJS({
   }
 });
 
+// packages/shell/client/shared-runtime.cjs
+var require_shared_runtime = __commonJS({
+  "packages/shell/client/shared-runtime.cjs"(exports2, module2) {
+    "use strict";
+    var MODULES = {
+      "client-common": require_client_common()
+    };
+    var VERSION = 1;
+    function install() {
+      var modules = {};
+      Object.keys(MODULES).forEach(function(name) {
+        modules[name] = MODULES[name];
+      });
+      window.__WB_SHARED__ = {
+        version: VERSION,
+        host: "dsh-workbench",
+        modules,
+        // 排查用：什么时候挂上的。插件侧 shim 缺表时会把这个时间一起打出来对照。
+        installedAt: typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()
+      };
+      return window.__WB_SHARED__;
+    }
+    module2.exports = { install, VERSION, MODULES };
+  }
+});
+
 // packages/addons/lib/clipboard.cjs
 var require_clipboard = __commonJS({
   "packages/addons/lib/clipboard.cjs"(exports2, module2) {
@@ -19717,6 +19743,7 @@ function useAddonStore() {
   }, []);
   return addonState;
 }
+require_shared_runtime().install();
 window.__WB_HOST__ = {
   registerAddon,
   get addons() {

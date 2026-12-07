@@ -54,6 +54,70 @@ if (ONLY) {
   if (unknown.length) throw new Error("未知插件：" + unknown.join("，") + "；可选：" + ADDONS.join("，"));
 }
 
+// 外置成功后插件产物里不该再内联共享控件的实现。指纹用 client-common 工厂里的代码字面量
+// （注释会被 esbuild 抹掉，样式类名各插件不一定用到，代码字面量最稳）。
+const FINGERPRINT = "function createCommon(prefix)";
+// 同时在产物里必须看到查表的 shim——两头都断言，改坏任一端构建就红。
+function assertSharedExternal(file, name) {
+  const text = readFileSync(file, "utf8");
+  if (text.indexOf("window.__WB_SHARED__") < 0) {
+    throw new Error(relative(ROOT, file) + " 没有读 window.__WB_SHARED__，共享层外置没生效");
+  }
+  if (text.indexOf(FINGERPRINT) >= 0) {
+    throw new Error(relative(ROOT, file) + " 仍内联了 client-common（出现工厂实现 " + FINGERPRINT + "）");
+  }
+  const host = readFileSync(join(ROOT, "packages/shell/client/client.js"), "utf8");
+  if (host.indexOf("window.__WB_SHARED__") < 0) {
+    throw new Error("宿主 client.js 没有挂 window.__WB_SHARED__，" + name + " 会拿不到共享控件");
+  }
+}
+
+// ── 共享层外置（window.__WB_SHARED__）────────────────────────────────────────
+// packages/addons/lib 的共享控件原来被每个插件各打一份。DSH 给插件的 require 是固定表，
+// 不能加 workbench 自己的模块名，所以由宿主挂 window.__WB_SHARED__
+// （packages/shell/client/shared-runtime.cjs），这里用 onResolve/onLoad 把插件的相对导入
+// 换成「查表」的小壳。缺模块一律显式抛错：宁可红屏并说清缺哪个，也不要静默白屏。
+const SHARED_MODULES = ["client-common"];
+
+// 哪些插件走外置：--shared=tasks,mail 或 WB_SHARED_ADDONS=tasks,mail。不给就全部内联，
+// 等价于旧行为——分批迁移时才好逐个对比体积，也方便回退。
+const sharedArg = argv.find((a) => a.startsWith("--shared="));
+const SHARED_ADDONS = new Set(
+  (sharedArg ? sharedArg.slice("--shared=".length) : process.env.WB_SHARED_ADDONS || "")
+    .split(",").map((s) => s.trim()).filter(Boolean),
+);
+
+function sharedShimSource(name) {
+  const missTable = JSON.stringify("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：" + name + " 无法加载");
+  const missModule = JSON.stringify("[wb-shared] 宿主共享表缺少模块 " + name + "，表版本 ");
+  return [
+    "// 构建期 shim：共享控件由宿主 window.__WB_SHARED__ 提供，不在插件产物里内联。",
+    "var t = window.__WB_SHARED__;",
+    "if (!t || !t.modules) throw new Error(" + missTable + ");",
+    "if (!Object.prototype.hasOwnProperty.call(t.modules, " + JSON.stringify(name) + ")) {",
+    "  throw new Error(" + missModule + " + (t.version || \"?\"));",
+    "}",
+    "if (!t.firstUseAt) t.firstUseAt = (typeof performance !== \"undefined\" && performance.now ? performance.now() : Date.now());",
+    "module.exports = t.modules[" + JSON.stringify(name) + "];",
+  ].join("\n");
+}
+
+const sharedShimPlugin = {
+  name: "wb-shared-modules",
+  setup(build) {
+    build.onResolve({ filter: /(^|\/)lib\/[a-z0-9-]+\.cjs$/ }, (args) => {
+      if (args.path.indexOf("../") !== 0 && args.path.indexOf("./") !== 0) return null;
+      const name = args.path.split("/").pop().replace(/\.cjs$/, "");
+      if (SHARED_MODULES.indexOf(name) < 0) return null;
+      return { path: name, namespace: "wb-shared" };
+    });
+    build.onLoad({ filter: /.*/, namespace: "wb-shared" }, (args) => ({
+      contents: sharedShimSource(args.path),
+      loader: "js",
+    }));
+  },
+};
+
 const results = [];
 const shellDir = join(ROOT, "packages/shell");
 if (withShell) {
@@ -90,13 +154,16 @@ for (const name of names) {
     logLevel: "warning",
     // 版本号由构建注入，客户端注册、服务端注册都只认 package.json，不再手写字面量。
     define: { __ADDON_VERSION__: JSON.stringify(pkg.version) },
+    // 走外置的插件：相对导入被换成读 window.__WB_SHARED__ 的小壳。
+    plugins: SHARED_ADDONS.has(name) ? [sharedShimPlugin] : undefined,
     banner: { js: banner.js },
     footer: { js: footer.js },
   });
   const errors = out.errors?.length ?? 0;
   if (errors) throw new Error(name + " build failed");
   assertReactExternal(outfile);
-  results.push({ addon: name, package: pkg.name, version: pkg.wb?.addon?.version, outfile });
+  if (SHARED_ADDONS.has(name)) assertSharedExternal(outfile, name);
+  results.push({ addon: name, package: pkg.name, version: pkg.wb?.addon?.version, outfile, shared: SHARED_ADDONS.has(name) });
 }
 
 console.log(JSON.stringify({ ok: true, clients: results }, null, 2));

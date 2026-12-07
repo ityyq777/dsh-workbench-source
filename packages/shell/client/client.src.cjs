@@ -287,6 +287,11 @@ function useAddonStore() {
 
 // 跨插件跳转（页面内路由 / 切面板后补跳）统一在 addon-nav.cjs：路由是局部 state，没有深链锚点。
 
+// 共享控件表：必须在任何插件客户端注册之前挂好——插件在模块体里就会取这些控件，
+// 晚一步就是「window.__WB_SHARED__ 不存在」而不是降级。表里放的是 packages/addons/lib
+// 的原始导出，插件侧的构建期 shim 只负责查表，不包装语义。
+require("./shared-runtime.cjs").install();
+
 // 插件取 React 一律走 require("react")（构建 external，运行时由 factory(require) 查共享模块表）；
 // 宿主桥这里只留注册、路由、插槽这些宿主能力，不再代发 React，避免两套取法并存。
 window.__WB_HOST__ = {

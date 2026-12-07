@@ -1,8 +1,17 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.13 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.14 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
 
+## 0.35.14 — 2026-12-07
+
+- 宿主客户端挂 `window.__WB_SHARED__`：`packages/shell/client/shared-runtime.cjs` 在
+  `window.__WB_HOST__` 赋值之前把 `packages/addons/lib` 的共享控件注册成一张带版本号的表，
+  供插件产物在构建期换成「查表」的小壳后共用同一份实现。插件原来的 `require("../../lib/x.cjs")`
+  会被各打一份（13 个客户端合计多出约 749KB），而 DSH 给插件的 `require` 是固定表、不能加
+  workbench 自己的模块名，所以只能这样由宿主提供。缺表或缺模块时插件侧显式抛错，不静默降级。
+- `scripts/addon-page-preview.mjs` 增加 `/shared.js`，直接 bundle 同一份 `shared-runtime.cjs`，
+  预览与真宿主不出现两套清单。
 ## 0.35.13 — 2026-12-07
 
 - 宿主客户端的下拉统一收口到共享控件 `packages/addons/lib/dropdown-select.cjs`：系统管理页的
