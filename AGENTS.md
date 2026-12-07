@@ -61,7 +61,8 @@
 - **交付前自己先跑一遍真宿主**：版本核对只证明「装的是新文件」，不证明「跑得起来」。改过宿主或
   插件客户端，必须用 `dsh --profile <临时> --from-default-profile web --dump-config` 建干净 profile，
   装上 `stage-release` 的完整安装源，`dsh --profile <临时> --no-open --port <端口>` 起服务，
-  再用内置浏览器带 token 打开、点进工作台，确认 console 无新增报错、关键状态有 DOM 证据
+  再用内置浏览器带 token 打开（token 只在启动输出的 `dsh web:` 那一行）、点进工作台，
+  确认 console 无新增报错、关键状态有 DOM 证据
   （截图在后台标签页会返回上一帧，不能当唯一证据），改过布局还要压窄容器验窄档与宽档两种形态。
   测试 profile 跑通不等于交付，目标 profile 仍要单独安装并写明「仍需重启」。
   见 [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)。
