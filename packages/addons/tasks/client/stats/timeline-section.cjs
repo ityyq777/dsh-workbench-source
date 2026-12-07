@@ -1,3 +1,4 @@
+var DS = require("../../../lib/dropdown-select.cjs");
 // 时间线统计区块：一次拉取 tasks.timelineStats，排行、分布与逾期独立成卡。
 // 成员明细按需调用 tasks.timeline，不在排行里逐条预取。
 var React = require("react");
@@ -110,7 +111,7 @@ function buildSection(data, ctx) {
     key: "tl", span: 12, title: t.title, note: t.note,
     right: h("label", { className: "wbt-tl-limit" },
       h("span", { className: "wbt-tl-limit-l" }, t.limitLabel),
-      h("select", {
+      h(DS.Select, {
         className: "wbt-select wbt-tl-select", value: String(limit), "aria-label": t.limitAria,
         onChange: function (e) { onLimit(Number(e.target.value)); },
       }, LIMIT_OPTIONS.map(function (n) { return h("option", { key: n, value: String(n) }, n + " " + t.limitUnit); }))),

@@ -47,7 +47,16 @@ function mount(priority, fallback = 1, source = '2', lang = 'zh', timelineId = '
         }
         next();
       }
-    }, change(test, value) { find(render(), test).props.onChange({ target: { value } }); } };
+    }, change(test, value) {
+      // 下拉已换成共享控件：展开触发器再点选项；普通输入仍然直接派发 change。
+      const node = find(render(), test);
+      if (node.props && node.props['aria-haspopup'] === 'listbox') {
+        node.props.onClick();
+        find(render(), n => n.props && n.props.role === 'option' && n.props['data-value'] === value, 'option ' + value).props.onClick();
+        return;
+      }
+      node.props.onChange({ target: { value } });
+    } };
 }
 for (const [original, fallback, expected] of [[7, 1, 7], [0, 1, 1], [0, 6, 6], [0, 0, 1], [0, 99, 10], [0, 'bad', 1]]) {
   const ui = mount(original, fallback);
@@ -93,7 +102,7 @@ for (const value of ['99', '-4', '0.5', '6.8']) {
 }
 for (const status of ['1', '2']) {
   const ui = mount(7, 1, '0'); ui.toPlan(); ui.type('');
-  ui.change(n => n.type === 'select' && n.props.value === '0', status);
+  ui.change(n => n.props && n.props['aria-haspopup'] === 'listbox' && n.props['data-value'] === '0', status);
   ui.toConfirm();
   assert.equal(ui.submit(ui.render()).props.disabled, false);
   ui.submit(ui.render()).props.onClick(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); assert.equal(ui.calls[0].args.priority, 0); cases++;

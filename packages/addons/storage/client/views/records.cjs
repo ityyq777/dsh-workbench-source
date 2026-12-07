@@ -1,3 +1,4 @@
+var DS = require("../../../lib/dropdown-select.cjs");
 var React = require("react"),
   ui = require("../ui/ui.cjs"),
   Editor = require("../modals/editor.cjs").Editor;
@@ -167,7 +168,7 @@ function Records(props) {
         },
       }),
       h(
-        "select",
+        DS.Select,
         {
           "aria-label": tr(lang, "排序字段", "Sort field"),
           value: sort[0],
@@ -272,7 +273,7 @@ function Records(props) {
             tr(lang, "下一页", "Next"),
           ),
           h(
-            "select",
+            DS.Select,
             {
               "aria-label": tr(lang, "每页条数", "Page size"),
               value: size[0],

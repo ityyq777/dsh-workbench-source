@@ -1,7 +1,14 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.16.0 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.16.1 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.16.1 — 2026-12-07
+
+- 下拉控件收口：创建/编辑弹窗、窄档列表、宽档目录、消息插槽、时间线合并与统计时间线的下拉全部改用
+  共享下拉 `lib/dropdown-select.cjs`。
+  选项列表统一由 `packages/addons/lib/dropdown-select.cjs` 绘制（主题 token、键盘可达、
+  窄档弹层不溢出），`onChange` 仍收原生形状事件，调用方无需改读值方式。
 
 ## 5.16.0 — 2026-12-06
 

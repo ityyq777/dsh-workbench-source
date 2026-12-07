@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../../lib/dropdown-select.cjs");
 /**
  * XML 格式化单元：左边原文、右边结果。
  * 「格式化」按缩进重排并保留 XML 声明与注释，「压缩」去掉标签之间的空白，便于塞进配置或日志。
@@ -85,7 +86,7 @@ module.exports = function XmlUnit(props) {
         { className: "wbdt-inline-field", title: T.indent },
         h("span", null, T.indent),
         h(
-          "select",
+          DS.Select,
           {
             className: "wbdt-select",
             value: indent,

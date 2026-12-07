@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../addons/lib/dropdown-select.cjs");
 /**
  * 角色管理页（宿主 route "roles"）。
  *
@@ -135,7 +136,7 @@ function RoleCatalog(props) {
         "aria-label": tr("搜索角色", "Search roles"),
         onChange: function (e) { setFilter(Object.assign({}, filter, { q: e.target.value })); },
       }),
-      h("select", {
+      h(DS.Select, {
         name: "source",
         className: "wbr-input wbr-filter",
         value: filter.source,
@@ -145,7 +146,7 @@ function RoleCatalog(props) {
         h("option", { value: "" }, tr("全部来源", "All sources")),
         h("option", { value: "plugin" }, tr("插件角色", "Plugin roles")),
         h("option", { value: "user" }, tr("自定义角色", "Custom roles"))),
-      h("select", {
+      h(DS.Select, {
         name: "domain",
         className: "wbr-input wbr-filter",
         value: filter.domain,

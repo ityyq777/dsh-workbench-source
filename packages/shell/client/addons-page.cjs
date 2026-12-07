@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../addons/lib/dropdown-select.cjs");
 /**
  * 宿主「插件」页：每个工作台插件一行，显示自报版本、DSH 记录的已装版本与声明的 npm 更新来源，
  * 并提供「检查更新」「升级」。所有动作都走宿主 action（host.addons.*），页面只做展示与触发：
@@ -295,7 +296,7 @@ module.exports = function addonsPage(deps) {
                 onClick: function () { checkOne(row); },
               }));
               if (live.versions && live.versions.length) {
-                actions.push(jsx.jsx("select", {
+                actions.push(jsx.jsx(DS.Select, {
                   className: "wb-addons-vsel",
                   key: "vsel",
                   "aria-label": t("plugins_versions"),

@@ -125,16 +125,30 @@ const roster = {
   const m = mount({ api }, { domain: "vault", prefix: "wbv" });
   await settle();
   let tree = m.rerender();
+  // 来源筛选已是共享下拉：先在工具栏上找到它的触发按钮（data-origin-filter 透传在按钮上），
+  // 点开展开后浮层里才是 role="option" 的选项——断言点开这一下真的能看到四个来源 + 全部。
   const filter = find(tree, (n) => n.props && Object.prototype.hasOwnProperty.call(n.props, "data-origin-filter"));
   assert.ok(filter, "工具栏应有一个来源筛选下拉");
-  assert.deepEqual(findAll(filter, (n) => n.type === "option").map((n) => n.props.value), ["", "ui", "plugin", "agent", "sync"], "筛选选项覆盖四个来源 + 全部");
+  assert.equal(filter.props["data-value"], "", "默认应为「全部来源」");
+  filter.props.onClick();
+  const options = findAll(m.rerender(), (n) => n.props && n.props.role === "option").map((n) => n.props["data-value"]);
+  assert.deepEqual(options, ["", "ui", "plugin", "agent", "sync"], "筛选选项覆盖四个来源 + 全部");
   const names = () => findAll(m.tree(), (n) => n.type === "code" && String(n.props.children || "").startsWith("vault.")).map((n) => String(n.props.children));
   assert.equal(names().length, 4, "不筛选时四条都在");
-  filter.props.onChange({ target: { value: "agent" } });
+  // 切来源同样只能通过界面：点开触发器 → 点选项。
+  const originTrigger = () => find(m.rerender(), (n) => n.props && Object.prototype.hasOwnProperty.call(n.props, "data-origin-filter"));
+  const originOption = (value) => find(m.rerender(), (n) => n.props && n.props.role === "option" && n.props["data-value"] === value);
+  const pickOrigin = (value) => {
+    if (!originOption(value)) originTrigger().props.onClick();
+    const option = originOption(value);
+    assert.ok(option, "找不到来源选项 " + value);
+    option.props.onClick();
+  };
+  pickOrigin("agent");
   await settle();
   tree = m.rerender();
   assert.deepEqual(names(), ["vault.status"], "按 agent 筛只剩允许 agent 的那条（未注入来源的不算）");
-  find(tree, (n) => n.props && Object.prototype.hasOwnProperty.call(n.props, "data-origin-filter")).props.onChange({ target: { value: "plugin" } });
+  pickOrigin("plugin");
   await settle();
   tree = m.rerender();
   assert.deepEqual(names().sort(), ["vault.noAgent", "vault.status"], "按 plugin 筛得两条");

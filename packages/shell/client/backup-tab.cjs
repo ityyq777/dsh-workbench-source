@@ -1,3 +1,4 @@
+var DS = require("../../addons/lib/dropdown-select.cjs");
 // 数据备份页：表勾选（模块折叠分组）+ 导出格式（zip/json/csv/txt）+ 拖拽导入 + 结果回执。
 // 勾选单位是表：临时表、未声明表与内嵌表列出但置灰，说明为什么不能备份。
 // 组件独立成文件，避免 system-tabs.cjs 继续膨胀；依赖由 createSystemTabs 注入。
@@ -323,7 +324,7 @@ module.exports = function createBackupTab(react, jsx) {
                   ] }),
                   open ? jsx.jsxs("div", { className: "wb-backup-config", children: [
                     jsx.jsx("span", { className: "wb-backup-config-label", children: t("backup_dup_policy") }),
-                    jsx.jsx("select", {
+                    jsx.jsx(DS.Select, {
                       className: "wb-select",
                       "aria-label": t("backup_dup_policy"),
                       value: policyOf(g.backupable.length ? g.backupable[0].ref : a.id),

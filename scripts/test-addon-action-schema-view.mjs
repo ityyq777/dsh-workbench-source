@@ -23,6 +23,7 @@ const DISCLOSURE_SRC = resolve(ROOT, "packages/addons/lib/disclosure.cjs");
 const DISCLOSURE_STYLE_SRC = resolve(ROOT, "packages/addons/lib/disclosure-styles.cjs");
 const PARAMS_SRC = resolve(ROOT, "packages/addons/lib/action-schema-params.cjs");
 const PICKER_SRC = resolve(ROOT, "packages/addons/lib/action-domain-picker.cjs");
+const DROPDOWN_SRC = resolve(ROOT, "packages/addons/lib/dropdown-select.cjs");
 
 function loadFactory(React) {
   const sandbox = createContext({ console, Promise, Set, Map, JSON, Object, Array, String, Number, Error, RegExp, Date });
@@ -35,6 +36,7 @@ function loadFactory(React) {
     if (name === "./disclosure-styles.cjs") return loadOnce(DISCLOSURE_STYLE_SRC);
     if (name === "./action-schema-params.cjs") return loadOnce(PARAMS_SRC);
     if (name === "./action-domain-picker.cjs") return loadOnce(PICKER_SRC);
+    if (name === "./dropdown-select.cjs") return loadOnce(DROPDOWN_SRC);
     // 共享折叠面板只用一个 chevron 图标，这里给个空组件顶替。
     if (name === "lucide-react/icons/chevron-right") return { default: function Chevron() { return null; } };
     throw new Error("Unexpected runtime dependency: " + name);
@@ -252,34 +254,50 @@ input.props.onChange({ target: { value: "" } });
 tree = m.rerender();
 assert.equal(findAll(tree, (n) => n.type === "mark").length, 0, "清空搜索后不应残留 mark");
 assert.equal(foldOf(tree).props.open, false, "清空搜索后参数区回到默认收起");
-const selects = findAll(tree, (n) => n.type === "select");
+// 下拉已换成共享控件：按钮负责展开浮层，选项是浮层里的 role=option。测试按用户操作驱动，
+// 不直接改 props —— 这样「点开才看得到选项」这件事也被回归到。
+const dropdowns = () => findAll(tree, (n) => n.props && n.props["aria-haspopup"] === "listbox");
+function openDropdown(trigger) {
+  trigger.props.onClick();
+  tree = m.rerender();
+}
+function optionValues() {
+  return findAll(tree, (n) => n.props && n.props.role === "option").map((o) => o.props["data-value"]);
+}
+function pickOption(trigger, value) {
+  openDropdown(trigger);
+  const option = findAll(tree, (n) => n.props && n.props.role === "option" && n.props["data-value"] === value)[0];
+  assert.ok(option, "找不到选项：" + value);
+  option.props.onClick();
+  tree = m.rerender();
+}
 // 工具栏三个下拉：必填筛选、参数类型、允许来源（来源筛选靠 actions.setActionOrigins 的 origins 生效）。
-assert.equal(selects.length, 3, "应有必填筛选、参数类型与允许来源三个下拉");
-assert.ok(
-  findAll(tree, (n) => n.type === "select" && n.props["data-origin-filter"] !== undefined).length === 1,
+assert.equal(dropdowns().length, 3, "应有必填筛选、参数类型与允许来源三个下拉");
+assert.equal(
+  findAll(tree, (n) => n.props && n.props["aria-haspopup"] === "listbox" && n.props["data-origin-filter"] !== undefined).length,
+  1,
   "来源筛选下拉应带 data-origin-filter 标记",
 );
-selects[0].props.onChange({ target: { value: "required" } });
-tree = m.rerender();
+pickOption(dropdowns()[0], "required");
 assert.match(text(tree), /1 \/ 2 个 action/, "仅必填筛选命中 tasks.list");
 assert.equal(foldOf(tree).props.open, true, "必填筛选生效时参数区自动展开");
-selects[0].props.onChange({ target: { value: "optional" } });
-tree = m.rerender();
+pickOption(dropdowns()[0], "optional");
 assert.match(text(tree), /1 \/ 2 个 action/, "无必填筛选命中 tasks.create");
-selects[0].props.onChange({ target: { value: "all" } });
-tree = m.rerender();
+pickOption(dropdowns()[0], "all");
 
 // 类型筛选的选项来自真实 schema，筛选按参数真实类型命中
-const typeSelect = findAll(tree, (n) => n.type === "select")[1];
-const typeOptions = findAll(tree, (n) => n.type === "option").map((o) => o.props.value);
+openDropdown(dropdowns()[1]);
+const typeOptions = optionValues();
 assert.ok(typeOptions.includes("number") && typeOptions.includes("string"), "类型下拉应包含 schema 中真实类型");
-typeSelect.props.onChange({ target: { value: "string" } });
+const typeOption = findAll(tree, (n) => n.props && n.props.role === "option" && n.props["data-value"] === "string")[0];
+typeOption.props.onClick();
 tree = m.rerender();
 assert.match(text(tree), /1 \/ 2 个 action/, "只命中带 string 参数的 tasks.list");
 assert.equal(foldOf(tree).props.open, true, "类型筛选生效时参数区自动展开");
-typeSelect.props.onChange({ target: { value: "boolean" } });
-tree = m.rerender();
-assert.match(text(tree), /没有匹配的 action/);
+// 下拉只能选中真实存在的选项，所以「没有匹配」的极端值留给搜索框覆盖（上面 "/(" 那步）。
+pickOption(dropdowns()[1], "number");
+assert.match(text(tree), /1 \/ 2 个 action/, "number 类型同样只命中 tasks.list");
+pickOption(dropdowns()[1], "");
 
 // ── 错误态可重试，且不会退回伪造数据 ──────────────────────────────
 let attempts = 0;

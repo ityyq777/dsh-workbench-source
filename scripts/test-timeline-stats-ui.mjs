@@ -51,11 +51,11 @@ const base = {
   assert.equal(buttons.every((b) => b.props["aria-expanded"] === false), true);
   assert.ok(String(buttons[0].props["aria-label"]).startsWith("展开成员"), "按钮要有展开语义");
   // 条数选择器：defaultValue 与选项固定，供「数量需要限制」验收。
-  const selects = nodes.filter((n) => n.type === "select");
+  // 条数选择器已换成共享下拉：当前值与选项都以 props 形式交给控件，展开后的浮层由控件自己画。
+  const selects = nodes.filter((n) => n.props && n.props["aria-label"] === "排行显示条数");
   assert.equal(selects.length, 1, "排行卡头部只有一个条数选择器");
-  assert.equal(selects[0].props.value, "20");
-  assert.deepEqual(selects[0].props.children.map((o) => o.props.value), ["10", "20", "50", "100"]);
-  assert.equal(selects[0].props["aria-label"], "排行显示条数");
+  assert.equal(String(selects[0].props.value), "20");
+  assert.deepEqual(walk(selects[0].props.children).filter((n) => n.type === "option").map((o) => o.props.value), ["10", "20", "50", "100"]);
   // 总量回显：默认未截断时只说共多少条，不出现「显示前」。
   const count = byClass(nodes, "wbt-tl-count")[0];
   assert.ok(count, "需要一行总量回显");

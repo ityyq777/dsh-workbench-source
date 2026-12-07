@@ -1,4 +1,5 @@
 'use strict';
+const DS = require("../../../lib/dropdown-select.cjs");
 const C = require('../ui/common.cjs');
 const M = require('../ui/compose-model.cjs');
 const useAttachments = require("../ui/send-attachments.cjs");
@@ -72,7 +73,7 @@ function Editor(p) {
   const field = (name,label,area) => h(C.Field,{h,label},h(area?'textarea':'input',{className:'wbml-input',value:value[name],rows:area?8:undefined,disabled:busy,onChange:e=>change(name,e.target.value)}));
   if (!value) return h('p',{role:'status'},notice || '正在读取草稿…');
   return h('div',{className:'wbml-card'},h('strong',null,M.labels[value.mode]),
-    h(C.Field,{h,label:'发件账户'},h('select',{className:'wbml-input',value:value.accountId,disabled:busy||value.mode!=='new',onChange:e=>change('accountId',e.target.value)},h('option',{value:''},'请选择'),accounts.map(a=>h('option',{key:a.id,value:a.id},a.name+' <'+a.email+'>')))),
+    h(C.Field,{h,label:'发件账户'},h(DS.Select,{className:'wbml-input',value:value.accountId,disabled:busy||value.mode!=='new',onChange:e=>change('accountId',e.target.value)},h('option',{value:''},'请选择'),accounts.map(a=>h('option',{key:a.id,value:a.id},a.name+' <'+a.email+'>')))),
     field('to','收件人'),field('cc','抄送'),field('subject','主题'),field('text','正文',true),
     attachments.render(h,busy),
     h(C.Notice,{h,kind:'error',text:notice}),h('div',{className:'wbml-actions'},h(C.Btn,{h,kind:'primary',disabled:busy,onClick:send},busy?'处理中…':'发送'),
@@ -84,7 +85,7 @@ function Compose(p) {
   const [deliveryRev,refreshDelivery] = R.useState(0);
   const [key,setKey] = R.useState('new'), [reset,setReset] = R.useState(0), [message,setMessage] = R.useState('');
   return h('div',{className:'wbml-page'},h('h2',null,'写信'),h(C.Notice,{h,kind:'ok',text:message}),h(DeliveryLog,{h,React:R,api,refreshKey:deliveryRev}),h(C.Notice,{h,kind:'error',text:accounts.error||drafts.error}),
-    h(C.Field,{h,label:'本地草稿'},h('select',{className:'wbml-input',value:key,onChange:e=>{setKey(e.target.value);setMessage('');}},h('option',{value:'new'},'新邮件草稿'),((drafts.data&&drafts.data.items)||[]).filter(d=>d.key!=='new').map(d=>h('option',{key:d.key,value:d.key},M.labels[d.mode]+' · '+(d.subject||'(无主题)'))))),
+    h(C.Field,{h,label:'本地草稿'},h(DS.Select,{className:'wbml-input',value:key,onChange:e=>{setKey(e.target.value);setMessage('');}},h('option',{value:'new'},'新邮件草稿'),((drafts.data&&drafts.data.items)||[]).filter(d=>d.key!=='new').map(d=>h('option',{key:d.key,value:d.key},M.labels[d.mode]+' · '+(d.subject||'(无主题)'))))),
     h(Editor,Object.assign({},p,{key:key+':'+reset,draftKey:key,initial:key==='new'?M.initial():null,accounts:(accounts.data&&accounts.data.items)||[],onDelivery:()=>refreshDelivery(n=>n+1),onSent:(outcome)=>{setMessage(outcome);setKey('new');setReset(n=>n+1);drafts.refresh();}})));
 }
 module.exports = Compose;

@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../lib/dropdown-select.cjs");
 /**
  * 收件箱视图：分页列表 + 未读过滤 + 级别/关键词筛选 + 单条/全部标记已读。
  * 只通过本插件注册的 message.list / message.markRead 取数与写库。
@@ -179,7 +180,7 @@ module.exports = function (deps) {
           onChange: function (next) { setUnreadOnly(next); setPage(1); },
         }),
         h(
-          "select",
+          DS.Select,
           { className: "wbm-select", value: level, "aria-label": t.levelAll, onChange: function (e) { setLevel(e.target.value); setPage(1); } },
           h("option", { value: "" }, t.levelAll),
           ["info", "success", "warning", "error"].map(function (lv) { return h("option", { key: lv, value: lv }, t.level[lv]); }),

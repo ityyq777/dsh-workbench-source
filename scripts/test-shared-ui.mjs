@@ -39,6 +39,7 @@ const SHARED = {
   'lib/inject-styles.cjs': '样式注入（数组/字符串规范化）',
   'lib/disclosure.cjs': '折叠面板',
   'lib/disclosure-styles.cjs': '折叠面板样式',
+  'lib/dropdown-select.cjs': '下拉选择',
 };
 
 // 宿主专用共享件：插件端「数据」页签与「Action」页签已下线，只由宿主客户端引用。
@@ -93,6 +94,10 @@ for (const plugin of PLUGINS) {
     if (/h\(\s*"details"/.test(s.text)) {
       problems.push(s.rel + '：手写 <details> 折叠面板，应改用 lib/disclosure.cjs');
     }
+    // 下拉只能走共享控件：原生 <select> 的弹出层由系统绘制，配色不跟主题、窄档还会溢出。
+    if (/(?:\bh2?|\bhh|jsx\.jsxs?|\bjsxs?)\(\s*["']select["']/.test(s.text) || /<select[\s>]/.test(s.text)) {
+      problems.push(s.rel + '：还在用原生 <select>，应改用 lib/dropdown-select.cjs');
+    }
     if (/role:\s*"dialog"/.test(s.text) && !DIALOG_EXCEPTIONS.has(s.rel)) {
       problems.push(s.rel + '：自写 role="dialog" 外壳，应改用 lib/overlay.cjs（确属特例请写进例外表与文档）');
     }
@@ -145,6 +150,13 @@ const shellClient = join(ROOT, 'packages/shell/client');
 const shellSources = filesOf(shellClient).map((file) => readFileSync(file, 'utf8')).join('\n');
 for (const [entry, label] of Object.entries(HOST_ONLY)) {
   if (!shellSources.includes(entry)) problems.push('宿主专用共享件 ' + entry + '（' + label + '）在宿主客户端里没有引用');
+}
+// 宿主自己的页面同样不许留原生 <select>：它比插件更容易被漏掉（设置表单、审计筛选、自动化表单）。
+for (const file of filesOf(shellClient)) {
+  const text = readFileSync(file, 'utf8');
+  if (/(?:\bh2?|\bhh|jsx\.jsxs?|\bjsxs?)\(\s*["']select["']/.test(text) || /<select[\s>]/.test(text)) {
+    problems.push(relative(ROOT, file) + '：还在用原生 <select>，应改用 lib/dropdown-select.cjs');
+  }
 }
 
 const report = rows.map((r) => r.plugin.padEnd(11) + String(r.files).padStart(3) + ' 个文件  ' + r.shared.join(', '));

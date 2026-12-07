@@ -50,6 +50,7 @@ for (const mod of [
   '../packages/addons/lib/date-picker.cjs', '../packages/addons/lib/client-common.cjs',
   '../packages/addons/lib/button.cjs', '../packages/addons/lib/icons.cjs',
   '../packages/addons/lib/filter-checklist.cjs', '../packages/addons/lib/skeleton.cjs',
+  '../packages/addons/lib/dropdown-select.cjs',
 ]) {
   const exports = require(mod);
   (function collect(value) {

@@ -18,7 +18,9 @@ assert.equal(typeof AccountTab, 'function'); assert.equal(typeof BackupTab, 'fun
 const render = () => { cursor = 0; return AuditTab({ t: key => locale[key] || key }); };
 const walk = node => Array.isArray(node) ? node.flatMap(walk) : node && typeof node === 'object' ? [node, ...walk(node.props.children)] : [];
 const text = node => Array.isArray(node) ? node.map(text).join('') : node && typeof node === 'object' ? text(node.props.children) : String(node ?? '');
-const field = (tree, label) => walk(walk(tree).find(n => n.type === 'label' && text(n).startsWith(label))).find(n => n.type === 'input' || n.type === 'select');
+// 共享下拉是函数组件：树里看到的是它自己（props 带 value/options/onChange），不是内部按钮。
+const field = (tree, label) => walk(walk(tree).find(n => n.type === 'label' && text(n).startsWith(label)))
+  .find(n => n.type === 'input' || n.type === 'select' || typeof n.type === 'function');
 const change = (label, value) => field(render(), label).props.onChange({ target: { value } });
 const button = label => walk(render()).find(n => n.type === 'button' && text(n) === label);
 const settle = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };

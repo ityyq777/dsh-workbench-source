@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../lib/dropdown-select.cjs");
 /**
  * 邮件左栏（账户 / 范围 / 文件夹 / 同步 / 搜索 / 未读）。
  *
@@ -47,7 +48,7 @@ module.exports = function MailRail(c) {
       C.Field,
       { h: h, label: "收件账户" },
       h(
-        "select",
+        DS.Select,
         {
           className: "wbml-input",
           value: accountId[0],
@@ -61,7 +62,7 @@ module.exports = function MailRail(c) {
         }),
       ),
     ),
-    !canSync && h(C.Field, { h: h, label: "邮件范围" }, h("select", {
+    !canSync && h(C.Field, { h: h, label: "邮件范围" }, h(DS.Select, {
       className: "wbml-input", value: unified[0] ? "inbox" : "all",
       onChange: function (e) { unified[1](e.target.value === "inbox"); reset(); },
     }, h("option", { value: "inbox" }, "统一收件箱"), h("option", { value: "all" }, "全部邮件"))),
@@ -72,7 +73,7 @@ module.exports = function MailRail(c) {
       C.Field,
       { h: h, label: iconLabel(h, Folder, "文件夹") },
       h(
-        "select",
+        DS.Select,
         {
           className: "wbml-input",
           value: folder[0],

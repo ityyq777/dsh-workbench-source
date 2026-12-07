@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../../lib/dropdown-select.cjs");
 /**
  * 格式互转单元：左侧选源格式、右侧列出所有可转换到的格式，点选即出结果。
  * 六种格式共用一套模型层（见 model.cjs），不再为每对格式单独做菜单。
@@ -112,7 +113,7 @@ module.exports = function ConvertUnit(props) {
         { className: "wbdt-inline-field" },
         T.convSource,
         h(
-          "select",
+          DS.Select,
           {
             className: "wbdt-select",
             value: source,
@@ -132,7 +133,7 @@ module.exports = function ConvertUnit(props) {
             { className: "wbdt-inline-field" },
             T.txtDelimiter,
             h(
-              "select",
+              DS.Select,
               {
                 className: "wbdt-select",
                 value: preset,

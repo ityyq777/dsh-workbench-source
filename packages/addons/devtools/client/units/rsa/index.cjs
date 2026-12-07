@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../../lib/dropdown-select.cjs");
 /**
  * RSA 密钥对生成单元：选位数 → 生成 → 复制公钥/私钥 PEM。
  * 生成在浏览器本地完成，密钥不会离开页面；不做加解密（与原站一致）。
@@ -106,7 +107,7 @@ module.exports = function Rsa(props) {
         { className: "wbdt-inline-field" },
         T.rsaBits,
         h(
-          "select",
+          DS.Select,
           {
             className: "wbdt-select",
             value: bits,

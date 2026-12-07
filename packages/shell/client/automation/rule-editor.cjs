@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../addons/lib/dropdown-select.cjs");
 var staged = require("../../../addons/lib/staged-dialog.cjs");
 // 布尔项统一走共享开关控件（lib/switch.cjs）。
 var SW = require("../../../addons/lib/switch.cjs");
@@ -289,7 +290,7 @@ function RuleEditor(props) {
       hh("div", { className: "wba-grid-3" },
         hh("label", { className: "wba-field" },
           hh("span", { className: "wba-label" }, t("editor.target")),
-          hh("select", {
+          hh(DS.Select, {
             className: "wba-input",
             value: form.targetKind || "new_once",
             onChange: function (e) { set("targetKind", e.target.value); },
@@ -333,7 +334,7 @@ function RuleEditor(props) {
       hh("div", { className: "wba-inline" },
         hh("label", { className: "wba-field" },
           hh("span", { className: "wba-label" }, t("editor.action")),
-          hh("select", {
+          hh(DS.Select, {
             className: "wba-input",
             value: form.actionName,
             disabled: !hasActions,

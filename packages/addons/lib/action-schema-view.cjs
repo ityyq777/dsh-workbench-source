@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("./dropdown-select.cjs");
 // 共享「Action」页视图：数据统一来自宿主 actions.list(detail=true)，按当前插件域过滤后结构化渲染。
 // 2026-12 起插件不再各自注册 <域>.actionSchema 副本：清单从注册表直读，少一份要同步的代码，
 // 也避免「插件清单与宿主注册表各说各话」。本页不提供 action 执行入口；
@@ -526,18 +527,18 @@ module.exports = function createActionSchemaView(options) {
           })),
         h("label", { className: P + "-none" },
           t.filterReq + " ",
-          h("select", { value: reqMode, "aria-label": t.filterReq, onChange: function (e) { setReqMode(e.target.value); resetFolds(); } },
+          h(DS.Select, { value: reqMode, "aria-label": t.filterReq, onChange: function (e) { setReqMode(e.target.value); resetFolds(); } },
             h("option", { value: "all" }, t.all),
             h("option", { value: "required" }, t.onlyRequired),
             h("option", { value: "optional" }, t.onlyOptional))),
         h("label", { className: P + "-none" },
           t.filterType + " ",
-          h("select", { value: typePick, "aria-label": t.filterType, onChange: function (e) { setTypePick(e.target.value); resetFolds(); } },
+          h(DS.Select, { value: typePick, "aria-label": t.filterType, onChange: function (e) { setTypePick(e.target.value); resetFolds(); } },
             h("option", { value: "" }, t.allTypes),
             typeOptions.map(function (name) { return h("option", { value: name, key: name }, name); }))),
         h("label", { className: P + "-none" },
           t.filterOrigin + " ",
-          h("select", { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function (e) { setOriginPick(e.target.value); } },
+          h(DS.Select, { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function (e) { setOriginPick(e.target.value); } },
             h("option", { value: "" }, t.allOrigins),
             ORIGINS.map(function (origin) { return h("option", { value: origin, key: origin }, originText[origin]); }))));
     // 插件页固定单域：保持「页头 + 工具栏 + 清单」的单列结构，不塞一个只有一行的左栏。

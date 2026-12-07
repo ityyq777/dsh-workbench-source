@@ -1,7 +1,15 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.12 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.13 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.13 — 2026-12-07
+
+- 宿主客户端的下拉统一收口到共享控件 `packages/addons/lib/dropdown-select.cjs`：系统管理页的
+  审计筛选与页大小、备份、插件页、清单页、自动化（运行记录、规则列表、触发器字段、规则编辑、
+  耗时）、角色页筛选与设置表单全部换掉原生 `<select>`。原生下拉的弹出层由系统绘制，深浅色不跟
+  主题、窄档会溢出窗口；换后按钮 + `role="listbox"` 浮层自己画，配色只取 `--wb-*` token，
+  键盘可上下移动/Enter 选中/Esc 关闭归焦，`onChange` 仍是原生形状事件，调用方读值方式不变。
 
 ## 0.35.12 — 2026-12-07
 

@@ -1,3 +1,4 @@
+var DS = require("../../../../lib/dropdown-select.cjs");
 // 宽档布局：左筛选 + 列表 + 分页，保持改造前的结构与像素不变。
 //
 // 这里刻意只做「把模型字段绑回局部名」这一件事，渲染树与改造前逐行一致——窄屏改造
@@ -67,7 +68,7 @@ module.exports = function createWideLayout(deps) {
           pageable ? h("div", { className: "wbt-pager" },
             h("button", { className: "wbt-btn ghost", disabled: pageNumber <= 1, onClick: function () { setPageNumber(Math.max(1, pageNumber - 1)); } }, h(Icon, { name: "left", size: 14 })),
             h("span", null, t.page + " " + pageNumber + " / " + totalPages),
-            h("select", { className: "wbt-select", value: pageSize, onChange: function (e) { setPageSize(Number(e.target.value)); setPageNumber(1); } },
+            h(DS.Select, { className: "wbt-select", value: pageSize, onChange: function (e) { setPageSize(Number(e.target.value)); setPageNumber(1); } },
               [6, 12, 24].map(function (n) { return h("option", { key: n, value: n }, n + " / " + t.page); })),
             h("button", { className: "wbt-btn ghost", disabled: pageNumber >= totalPages, onClick: function () { setPageNumber(Math.min(totalPages, pageNumber + 1)); } }, h(Icon, { name: "right", size: 14 }))
           ) : null

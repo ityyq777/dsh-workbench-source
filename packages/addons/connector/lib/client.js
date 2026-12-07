@@ -1193,10 +1193,325 @@ var require_stats = __commonJS({
   }
 });
 
+// packages/addons/lib/dropdown-select.cjs
+var require_dropdown_select = __commonJS({
+  "packages/addons/lib/dropdown-select.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    var UID = 0;
+    var MENU_MAX_HEIGHT = 280;
+    var OPTION_HEIGHT = 29;
+    var STYLES = [
+      ".wbdd{display:contents}",
+      ".wbdd-trigger{box-sizing:border-box;min-height:28px;padding:4px 22px 4px 8px;border:1px solid var(--wb-border);border-radius:6px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;line-height:1.4;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbdd-trigger:disabled{opacity:.5;cursor:not-allowed}",
+      ".wbdd-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbdd-trigger--empty{color:var(--wb-muted)}",
+      ".wbdd-trigger--open{border-color:color-mix(in srgb,var(--wb-accent) 60%,var(--wb-border))}",
+      ".wbdd-chev{position:absolute;right:9px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .15s ease,margin .15s ease;pointer-events:none}",
+      ".wbdd-trigger[aria-expanded=true] .wbdd-chev{margin-top:-2px;transform:rotate(-135deg)}",
+      ".wbdd-menu{position:fixed;z-index:60;box-sizing:border-box;padding:4px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in srgb,var(--wb-line) 30%,transparent)}",
+      ".wbdd-opt{padding:6px 8px;border-radius:5px;font-size:12px;line-height:1.4;color:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbdd-opt--active{background:color-mix(in srgb,var(--wb-accent) 14%,transparent)}",
+      ".wbdd-opt--selected{font-weight:600;color:var(--wb-accent)}",
+      ".wbdd-opt--disabled{opacity:.45;cursor:not-allowed}",
+      ".wbdd-empty{padding:8px;color:var(--wb-muted);font-size:12px;text-align:center}",
+      "@media (prefers-reduced-motion:reduce){.wbdd-chev{transition:none}}"
+    ];
+    var STYLE_ID = "wb-dropdown-select-css";
+    function ensureStyles() {
+      if (typeof document === "undefined" || !document.head) return;
+      var css = STYLES.join("\n");
+      var el = document.getElementById(STYLE_ID);
+      if (el) {
+        if (el.textContent !== css) el.textContent = css;
+        return;
+      }
+      el = document.createElement("style");
+      el.id = STYLE_ID;
+      el.textContent = css;
+      document.head.appendChild(el);
+    }
+    function textOf(node) {
+      if (node == null || node === false || node === true) return "";
+      if (Array.isArray(node)) return node.map(textOf).join("");
+      if (typeof node === "string" || typeof node === "number") return String(node);
+      if (node.props) return textOf(node.props.children);
+      return "";
+    }
+    function collectOptions(children, out) {
+      var list = Array.isArray(children) ? children : [children];
+      for (var i = 0; i < list.length; i++) {
+        var node = list[i];
+        if (node == null || node === false) continue;
+        if (Array.isArray(node)) {
+          collectOptions(node, out);
+          continue;
+        }
+        if (typeof node === "string" || typeof node === "number") {
+          out.push({ value: String(node), label: String(node), disabled: false });
+          continue;
+        }
+        if (node.props && (node.type === "option" || node.type === "optgroup")) {
+          if (node.type === "optgroup") {
+            collectOptions(node.props.children, out);
+            continue;
+          }
+          var raw = node.props.value === void 0 ? textOf(node.props.children) : node.props.value;
+          out.push({
+            value: String(raw == null ? "" : raw),
+            label: node.props.label == null ? textOf(node.props.children) : String(node.props.label),
+            disabled: node.props.disabled === true || node.props.disabled === "true"
+          });
+        }
+      }
+      return out;
+    }
+    function normalize(options) {
+      return (Array.isArray(options) ? options : []).map(function(option) {
+        if (option == null) return { value: "", label: "", disabled: false };
+        if (typeof option !== "object") return { value: String(option), label: String(option), disabled: false };
+        return {
+          value: String(option.value == null ? "" : option.value),
+          label: String(option.label == null ? option.value : option.label),
+          disabled: !!option.disabled
+        };
+      });
+    }
+    function Select(props) {
+      ensureStyles();
+      var options = props.options !== void 0 ? normalize(props.options) : collectOptions(props.children, []);
+      var disabled = !!props.disabled;
+      var value = props.value == null ? "" : String(props.value);
+      var selectedIndex = -1;
+      for (var i = 0; i < options.length; i++) if (options[i].value === value) selectedIndex = i;
+      var selectedLabel = selectedIndex >= 0 ? options[selectedIndex].label : "";
+      var placeholder = props.placeholder == null ? "\u8BF7\u9009\u62E9" : String(props.placeholder);
+      var idRef = React.useRef(null);
+      if (!idRef.current) idRef.current = "wbdd-" + ++UID;
+      var openState = React.useState(false);
+      var open = openState[0];
+      var setOpen = openState[1];
+      var activeState = React.useState(-1);
+      var active = activeState[0];
+      var setActive = activeState[1];
+      var rectState = React.useState(null);
+      var rect = rectState[0];
+      var setRect = rectState[1];
+      var triggerRef = React.useRef(null);
+      var menuRef = React.useRef(null);
+      var typeaheadRef = React.useRef({ text: "", at: 0 });
+      function firstEnabled(from, step) {
+        for (var n = 0; n < options.length; n++) {
+          var probe = from + step * n;
+          if (probe < 0 || probe >= options.length) break;
+          if (!options[probe].disabled) return probe;
+        }
+        for (var m = 0; m < options.length; m++) if (!options[m].disabled) return m;
+        return -1;
+      }
+      var place = React.useCallback(function() {
+        if (typeof window === "undefined") return;
+        var el = triggerRef.current;
+        if (!el || !el.getBoundingClientRect) return;
+        var box = el.getBoundingClientRect();
+        var width = Math.max(box.width, props.menuMinWidth || 140);
+        var height = Math.min(options.length * OPTION_HEIGHT + 10, MENU_MAX_HEIGHT);
+        var gap = 4;
+        var below = (window.innerHeight || 0) - box.bottom - gap - 8;
+        var above = box.top - gap - 8;
+        var up = below < Math.min(height, 120) && above > below;
+        var top = up ? Math.max(8, box.top - gap - height) : Math.min(box.bottom + gap, (window.innerHeight || 0) - height - 8);
+        var left = Math.min(Math.max(8, box.left), Math.max(8, (window.innerWidth || 0) - width - 8));
+        setRect({ top, left, width, maxHeight: height });
+      }, [options.length, props.menuMinWidth]);
+      function openMenu(startIndex) {
+        if (disabled) return;
+        setActive(startIndex >= 0 ? startIndex : firstEnabled(0, 1));
+        setOpen(true);
+      }
+      function closeMenu(restoreFocus) {
+        setOpen(false);
+        if (restoreFocus && triggerRef.current && triggerRef.current.focus) triggerRef.current.focus();
+      }
+      function choose(index) {
+        var option = options[index];
+        if (!option || option.disabled) return;
+        closeMenu(true);
+        if (typeof props.onChange !== "function") return;
+        props.onChange({ target: { value: option.value } }, option);
+      }
+      React.useEffect(function() {
+        if (!open) {
+          setRect(null);
+          return void 0;
+        }
+        place();
+        if (typeof window === "undefined" || typeof document === "undefined") return void 0;
+        function onMove() {
+          if (!triggerRef.current || trimConnected(triggerRef.current) === false) closeMenu(false);
+          else place();
+        }
+        function onDown(event) {
+          var el = triggerRef.current;
+          var menu = menuRef.current;
+          var target = event.target;
+          if (el && el.contains && el.contains(target)) return;
+          if (menu && menu.contains && menu.contains(target)) return;
+          closeMenu(false);
+        }
+        window.addEventListener("resize", onMove);
+        window.addEventListener("scroll", onMove, true);
+        document.addEventListener("mousedown", onDown);
+        return function() {
+          window.removeEventListener("resize", onMove);
+          window.removeEventListener("scroll", onMove, true);
+          document.removeEventListener("mousedown", onDown);
+        };
+      }, [open, place]);
+      function trimConnected(el) {
+        return el && el.isConnected === false ? false : true;
+      }
+      function onKeyDown(event) {
+        var key2 = event.key;
+        if (disabled) return;
+        if (!open) {
+          if (key2 === "ArrowDown" || key2 === "ArrowUp" || key2 === "Enter" || key2 === " ") {
+            event.preventDefault();
+            openMenu(key2 === "ArrowUp" ? options.length - 1 : selectedIndex);
+            return;
+          }
+          return;
+        }
+        if (key2 === "Escape") {
+          event.preventDefault();
+          closeMenu(true);
+          return;
+        }
+        if (key2 === "Tab") {
+          closeMenu(false);
+          return;
+        }
+        if (key2 === "Enter" || key2 === " ") {
+          event.preventDefault();
+          choose(active);
+          return;
+        }
+        if (key2 === "ArrowDown" || key2 === "ArrowUp") {
+          event.preventDefault();
+          var step = key2 === "ArrowDown" ? 1 : -1;
+          var from = active < 0 ? step > 0 ? -1 : options.length : active;
+          for (var n = from + step; n >= 0 && n < options.length; n += step) {
+            if (!options[n].disabled) {
+              setActive(n);
+              break;
+            }
+          }
+          return;
+        }
+        if (key2 === "Home" || key2 === "End") {
+          event.preventDefault();
+          setActive(firstEnabled(key2 === "Home" ? 0 : options.length - 1, key2 === "Home" ? 1 : -1));
+          return;
+        }
+        if (key2.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+          var now = Date.now();
+          var buf = typeaheadRef.current;
+          buf.text = now - buf.at > 600 ? key2.toLowerCase() : buf.text + key2.toLowerCase();
+          buf.at = now;
+          for (var k = 0; k < options.length; k++) {
+            var probe2 = (active + 1 + k) % options.length;
+            if (!options[probe2].disabled && options[probe2].label.toLowerCase().indexOf(buf.text) === 0) {
+              setActive(probe2);
+              break;
+            }
+          }
+        }
+      }
+      var className = "wbdd-trigger" + (props.className ? " " + props.className : "") + (selectedLabel ? "" : " wbdd-trigger--empty") + (open ? " wbdd-trigger--open" : "");
+      var triggerStyle = Object.assign({ position: "relative" }, props.style || {});
+      var passthrough = {};
+      for (var key in props) {
+        if (key.indexOf("data-") === 0 || key.indexOf("aria-") === 0) passthrough[key] = props[key];
+      }
+      var menuStyle = rect ? { top: rect.top + "px", left: rect.left + "px", width: rect.width + "px", maxHeight: rect.maxHeight + "px" } : { top: 0, left: -9999, width: 0, maxHeight: MENU_MAX_HEIGHT };
+      return h(
+        "span",
+        { className: "wbdd" },
+        h(
+          "button",
+          Object.assign({
+            ref: triggerRef,
+            type: "button",
+            className,
+            style: triggerStyle,
+            id: props.id,
+            name: props.name,
+            disabled,
+            title: props.title || selectedLabel || placeholder,
+            "aria-label": props.ariaLabel || props.label || void 0,
+            "aria-haspopup": "listbox",
+            // 当前值也挂在触发器上：调用方/测试要按「哪个下拉当前选中 x」定位时不用摸内部状态。
+            "data-value": value,
+            "aria-expanded": open ? "true" : "false",
+            "aria-controls": open ? idRef.current + "-list" : void 0,
+            "aria-activedescendant": open && active >= 0 ? idRef.current + "-" + active : void 0,
+            onClick: function() {
+              if (open) closeMenu(true);
+              else openMenu(selectedIndex);
+            },
+            onKeyDown
+          }, passthrough),
+          selectedLabel || placeholder,
+          h("span", { className: "wbdd-chev", "aria-hidden": "true" })
+        ),
+        open ? h(
+          "div",
+          {
+            ref: menuRef,
+            className: "wbdd-menu",
+            role: "listbox",
+            id: idRef.current + "-list",
+            "aria-label": props.ariaLabel || props.label || void 0,
+            style: menuStyle
+          },
+          options.length === 0 ? h("div", { className: "wbdd-empty" }, props.emptyText || "\u6CA1\u6709\u53EF\u9009\u9879") : options.map(function(option, index) {
+            return h(
+              "div",
+              {
+                key: idRef.current + "-" + index,
+                id: idRef.current + "-" + index,
+                role: "option",
+                "data-value": option.value,
+                "aria-selected": option.value === value ? "true" : "false",
+                "aria-disabled": option.disabled ? "true" : void 0,
+                className: "wbdd-opt" + (index === active ? " wbdd-opt--active" : "") + (option.value === value ? " wbdd-opt--selected" : "") + (option.disabled ? " wbdd-opt--disabled" : ""),
+                onMouseDown: function(event) {
+                  event.preventDefault();
+                },
+                onMouseEnter: function() {
+                  setActive(index);
+                },
+                onClick: function() {
+                  choose(index);
+                }
+              },
+              option.label
+            );
+          })
+        ) : null
+      );
+    }
+    module2.exports = { Select, styles: STYLES, ensureStyles, normalize, collectOptions };
+  }
+});
+
 // packages/addons/connector/client/views/sources.cjs
 var require_sources = __commonJS({
   "packages/addons/connector/client/views/sources.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var React = require("react");
     var C = require_common();
     var NF = require_number_field();
@@ -1265,7 +1580,7 @@ var require_sources = __commonJS({
           h(C2.Field, { h, label: "\u540D\u79F0" }, h("input", { value: f.name, maxLength: 80, onChange: function(e) {
             setField("name", e.target.value);
           }, placeholder: "\u4F8B\u5982\uFF1A\u5C11\u6570\u6D3E RSS" })),
-          h(C2.Field, { h, label: "\u7C7B\u578B" }, h("select", { value: f.driver, onChange: function(e) {
+          h(C2.Field, { h, label: "\u7C7B\u578B" }, h(DS.Select, { value: f.driver, onChange: function(e) {
             var nd = driver(e.target.value);
             setField("driver", e.target.value);
             setField("config", defaults(nd));
@@ -1288,13 +1603,13 @@ var require_sources = __commonJS({
             onDraft: markBad("scheduleSec"),
             onValidChange: markBad("scheduleSec")
           })),
-          h(C2.Field, { h, label: "\u65B0\u5185\u5BB9\u6295\u9012" }, h("select", { value: f.sink, onChange: function(e) {
+          h(C2.Field, { h, label: "\u65B0\u5185\u5BB9\u6295\u9012" }, h(DS.Select, { value: f.sink, onChange: function(e) {
             setField("sink", e.target.value);
           } }, h("option", { value: "message" }, "\u6D88\u606F\u57DF"), h("option", { value: "none" }, "\u53EA\u5165\u5E93\u4E0D\u6295\u9012"))),
-          h(C2.Field, { h, label: "\u542F\u7528" }, h("select", { value: f.enabled ? "1" : "0", onChange: function(e) {
+          h(C2.Field, { h, label: "\u542F\u7528" }, h(DS.Select, { value: f.enabled ? "1" : "0", onChange: function(e) {
             setField("enabled", e.target.value === "1");
           } }, h("option", { value: "1" }, "\u542F\u7528"), h("option", { value: "0" }, "\u505C\u7528"))),
-          h(C2.Field, { h, label: "\u51ED\u636E" }, h("select", { value: f.secretId || "", onChange: function(e) {
+          h(C2.Field, { h, label: "\u51ED\u636E" }, h(DS.Select, { value: f.secretId || "", onChange: function(e) {
             setField("secretId", e.target.value);
           } }, h("option", { value: "" }, "\u4E0D\u7ED1\u5B9A"), secrets.map(function(x) {
             return h("option", { key: x.id, value: x.id }, x.name + " (" + x.kind + ")");
@@ -1302,12 +1617,12 @@ var require_sources = __commonJS({
         ),
         d ? h("div", { className: "wbc-form", style: { marginTop: "10px" } }, (d.configFields || []).map(function(cf) {
           var val = f.config[cf.name] === void 0 ? "" : f.config[cf.name];
-          if (cf.type === "select") return h(C2.Field, { h, key: cf.name, label: cf.label || cf.name, hint: cf.placeholder || "" }, h("select", { value: val || (cf.default || ""), onChange: function(e) {
+          if (cf.type === "select") return h(C2.Field, { h, key: cf.name, label: cf.label || cf.name, hint: cf.placeholder || "" }, h(DS.Select, { value: val || (cf.default || ""), onChange: function(e) {
             setConfig(cf.name, e.target.value);
           } }, (cf.options || []).map(function(op) {
             return h("option", { key: op, value: op }, op);
           })));
-          if (cf.type === "boolean") return h(C2.Field, { h, key: cf.name, label: cf.label || cf.name }, h("select", { value: val ? "1" : "0", onChange: function(e) {
+          if (cf.type === "boolean") return h(C2.Field, { h, key: cf.name, label: cf.label || cf.name }, h(DS.Select, { value: val ? "1" : "0", onChange: function(e) {
             setConfig(cf.name, e.target.value === "1", "boolean");
           } }, h("option", { value: "1" }, "\u662F"), h("option", { value: "0" }, "\u5426")));
           if (cf.type === "number") return h(C2.Field, { h, key: cf.name, label: cf.label || cf.name, hint: cf.placeholder || "" }, h(NF.NumberField, {
@@ -1485,7 +1800,7 @@ var require_sources = __commonJS({
               h("div", { className: "wbc-sub" }, "\u5931\u8D25\u6B21\u6570\uFF1A", st.failCount || 0),
               st.lastError ? h("div", { className: "wbc-sub" }, "\u9519\u8BEF\uFF1A", st.lastError) : null
             ),
-            h("div", { className: "wbc-row", style: { marginTop: "8px" } }, h("span", { className: "wbc-sub" }, "\u51ED\u636E"), h("select", { value: bindS[0][src.id] !== void 0 ? bindS[0][src.id] : st.secretId || "", onChange: function(e) {
+            h("div", { className: "wbc-row", style: { marginTop: "8px" } }, h("span", { className: "wbc-sub" }, "\u51ED\u636E"), h(DS.Select, { value: bindS[0][src.id] !== void 0 ? bindS[0][src.id] : st.secretId || "", onChange: function(e) {
               var n = Object.assign({}, bindS[0]);
               n[src.id] = e.target.value;
               bindS[1](n);
@@ -1507,6 +1822,7 @@ var require_sources = __commonJS({
 var require_items = __commonJS({
   "packages/addons/connector/client/views/items.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var C = require_common();
     module2.exports = function ItemsView(props) {
       var h = props.h, api = props.api, React = props.React, lang = props.lang || "zh";
@@ -1525,7 +1841,7 @@ var require_items = __commonJS({
           h(C.Field, { h, label: "\u641C\u7D22" }, h("input", { value: qS[0], onChange: function(e) {
             qS[1](e.target.value);
           }, placeholder: "\u6807\u9898 / \u6458\u8981 / \u4F5C\u8005" })),
-          h(C.Field, { h, label: "\u6765\u6E90" }, h("select", { value: srcS[0], onChange: function(e) {
+          h(C.Field, { h, label: "\u6765\u6E90" }, h(DS.Select, { value: srcS[0], onChange: function(e) {
             srcS[1](e.target.value);
           } }, h("option", { value: "" }, "\u5168\u90E8\u6765\u6E90"), sources.map(function(x) {
             return h("option", { key: x.id, value: x.id }, x.name);
@@ -1650,7 +1966,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-connector",
-    version: "0.1.24",
+    version: "0.1.25",
     icon: GLYPHS["rss"],
     views: [
       { id: "stats", icon: tabIcon("activity"), title: { zh: "\u6982\u89C8", en: "Overview" }, component: withProps(require_stats(), "\u6982\u89C8") },

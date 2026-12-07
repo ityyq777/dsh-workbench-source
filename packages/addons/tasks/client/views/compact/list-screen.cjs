@@ -3,6 +3,7 @@
 // 屏本身不持有数据：状态在 tasks-state.cjs，面板栈与导航在 compact-view.cjs。
 // 这里只负责把「当前状态」翻译成「顶栏 + 作用域行 + 两排 chips + 卡片列表 + 底条」。
 "use strict";
+var DS = require("../../../../lib/dropdown-select.cjs");
 
 var CL = require("../../../../lib/card-list.cjs");
 var SB = require("../../../../lib/sticky-bar.cjs");
@@ -64,7 +65,7 @@ module.exports = function createListScreen(deps) {
           onClick: function () { m.setPageNumber(Math.min(pages, m.pageNumber + 1)); },
         }, h(Icon, { name: "right", size: 17 }))
       ),
-      h("select", {
+      h(DS.Select, {
         className: "wbtc-perpage",
         "aria-label": t.perPage,
         value: String(m.pageSize),

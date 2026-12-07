@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../addons/lib/dropdown-select.cjs");
 /** 运行记录：规则/状态过滤、表格、行内展开详情、空态与骨架。 */
 var C = require("./common.cjs");
 
@@ -41,12 +42,12 @@ function RunsBody(props) {
     h("div", { className: "wba-toolbar" },
       h("label", { className: "wba-field" },
         h("span", { className: "wba-label" }, t("runs.filterRule")),
-        h("select", { className: "wba-input", value: props.ruleId || "", onChange: function (e) { props.onRule(e.target.value); } },
+        h(DS.Select, { className: "wba-input", value: props.ruleId || "", onChange: function (e) { props.onRule(e.target.value); } },
           h("option", { value: "" }, t("common.all")),
           (props.rules || []).map(function (r) { return h("option", { key: r.id, value: r.id }, r.name); }))),
       h("label", { className: "wba-field" },
         h("span", { className: "wba-label" }, t("runs.filterStatus")),
-        h("select", { className: "wba-input", value: props.status || "", onChange: function (e) { props.onStatus(e.target.value); } },
+        h(DS.Select, { className: "wba-input", value: props.status || "", onChange: function (e) { props.onStatus(e.target.value); } },
           h("option", { value: "" }, t("common.all")),
           ["ok", "error", "skipped"].map(function (k) { return h("option", { key: k, value: k }, k); }))),
       h("span", { className: "wba-grow" }),

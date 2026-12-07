@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../lib/dropdown-select.cjs");
 /**
  * 凭据保险箱的页面骨架件：页头、工具条、卡片、指标、表格、空态与表单控件。
  *
@@ -166,6 +167,13 @@ module.exports = {
   EmptyState: EmptyState,
   DataTable: DataTable,
   Input: control("input"),
-  Select: control("select"),
+  // 下拉一律走共享控件；这里保留「h 由调用方传入」的既有签名，只把弹层换成主题内绘制。
+  Select: function VaultSelect(props) {
+    var h = props.h;
+    var rest = {};
+    for (var k in props) if (k !== "h" && k !== "className") rest[k] = props[k];
+    rest.className = "wbdd-trigger wbv-select" + (props.className ? " " + props.className : "");
+    return h(DS.Select, rest);
+  },
   Textarea: control("textarea"),
 };

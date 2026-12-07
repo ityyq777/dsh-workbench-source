@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../../lib/dropdown-select.cjs");
 /**
  * JSON 格式化单元：左输入、右输出，输入即格式化（换算在 120ms 防抖后执行）。
  *
@@ -325,7 +326,7 @@ module.exports = function JsonUnit(props) {
         { className: "wbdt-inline-field" },
         h("span", null, T.indent),
         h(
-          "select",
+          DS.Select,
           {
             value: String(indent),
             className: "wbdt-select",

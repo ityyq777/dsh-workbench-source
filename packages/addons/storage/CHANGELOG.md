@@ -1,7 +1,13 @@
 # 储物插件 CHANGELOG
 
-> 包名：`dsh-workbench-storage`；当前版本：1.7.8 `package.json` 为准）。
+> 包名：`dsh-workbench-storage`；当前版本：1.7.9 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.7.9 — 2026-12-07
+
+- 下拉控件收口：记录页筛选与表单下拉（2 处）改用共享下拉 `lib/dropdown-select.cjs`。
+  选项列表统一由 `packages/addons/lib/dropdown-select.cjs` 绘制（主题 token、键盘可达、
+  窄档弹层不溢出），`onChange` 仍收原生形状事件，调用方无需改读值方式。
 
 ## 1.7.8 — 2026-12-06
 

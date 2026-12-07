@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("./dropdown-select.cjs");
 // Shared read-only data browser. Adapters supply only domain, config and column hooks.
 var React = require("react");
 // 数字输入统一走共享控件：分页跳转也不再是 type="number"。
@@ -567,7 +568,7 @@ function DataView(props) {
         h("span", { className: P + "-grow" }),
         h("label", { style: { display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11.5px", color: "var(--cfg-muted)" } },
           h("span", null, t.pageSize),
-          h("select", {
+          h(DS.Select, {
             className: P + "-select", value: size,
             onChange: function (e) { setPageSize(Number(e.target.value)); setPage(1); },
           }, PAGE_SIZES.map(function (n) { return h("option", { key: n, value: n }, String(n)); })))),

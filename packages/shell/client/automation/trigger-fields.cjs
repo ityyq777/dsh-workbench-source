@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../addons/lib/dropdown-select.cjs");
 /** 触发类型分段器与四类触发字段；切换类型只改 form.kind，四组字段值各自保留。 */
 // 数字项统一使用共享数字输入控件（输入自由、失焦校验、非法红字不提交）。
 var NF = require("../../../addons/lib/number-field.cjs");
@@ -108,7 +109,7 @@ function TriggerFields(props) {
             onDraft: reportDraft,
             onValidChange: function (ok) { reportValid(ok); },
           }),
-          h("select", {
+          h(DS.Select, {
             className: "wba-input wba-w-96",
             value: unit,
             "aria-label": t("trigger.minutes"),
@@ -124,7 +125,7 @@ function TriggerFields(props) {
         errs.time ? h("span", { className: "wba-err-text" }, errs.time) : null),
       h("label", { className: "wba-field" },
         h("span", { className: "wba-label" }, t("trigger.tz")),
-        h("select", { className: "wba-input", value: form.tz, onChange: function (e) { set("tz", e.target.value); } },
+        h(DS.Select, { className: "wba-input", value: form.tz, onChange: function (e) { set("tz", e.target.value); } },
           (TZ_LIST.indexOf(form.tz) === -1 ? [form.tz].concat(TZ_LIST) : TZ_LIST).map(function (z) {
             return h("option", { key: z, value: z }, z);
           }))),

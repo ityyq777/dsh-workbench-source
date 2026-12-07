@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../lib/dropdown-select.cjs");
 var GLYPHS = require("../ui/icons.cjs").ICONS;
 
 /**
@@ -198,7 +199,7 @@ module.exports = function renderDetail(props) {
         hint ? h("span", { className: "wbdm-crow-h" }, hint) : null,
       ),
       h(
-        "select",
+        DS.Select,
         {
           className: "wbdm-select",
           value: detail[key],

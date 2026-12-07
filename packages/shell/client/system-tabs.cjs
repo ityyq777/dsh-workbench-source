@@ -1,3 +1,4 @@
+var DS = require("../../addons/lib/dropdown-select.cjs");
 // 布尔开关走共享控件（wbctl-*），样式由 shell/client/styles.cjs 统一注入。
 var SW = require("../../addons/lib/switch.cjs");
 
@@ -258,13 +259,13 @@ function AuditTab(props) {
       ] }),
       jsx.jsxs("form", { className: "wb-audit-filters", onSubmit: function (e) { e.preventDefault(); search(); }, children: [
         labeled("action", jsx.jsx("input", { className: "wb-input", placeholder: t("audit_action_prefix"), value: filters.action, onChange: function (e) { field("action", e.target.value); } })),
-        labeled("actor", jsx.jsx("select", { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function (e) { field("actor", e.target.value); }, children: [
+        labeled("actor", jsx.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function (e) { field("actor", e.target.value); }, children: [
           jsx.jsx("option", { value: "", children: t("audit_all") + " · " + t("audit_actor") }),
           jsx.jsx("option", { value: "agent", children: "agent" }),
           jsx.jsx("option", { value: "ui", children: "ui" }),
           jsx.jsx("option", { value: "sync", children: "sync" }),
         ] })),
-        labeled("ok", jsx.jsx("select", { className: "wb-select", "aria-label": t("audit_ok"), value: filters.ok, onChange: function (e) { field("ok", e.target.value); }, children: [
+        labeled("ok", jsx.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_ok"), value: filters.ok, onChange: function (e) { field("ok", e.target.value); }, children: [
           jsx.jsx("option", { value: "", children: t("audit_all") + " · " + t("audit_ok") }),
           jsx.jsx("option", { value: "true", children: t("audit_ok_only") }),
           jsx.jsx("option", { value: "false", children: t("audit_fail_only") }),
@@ -319,7 +320,7 @@ function AuditTab(props) {
       jsx.jsxs("div", { className: "wb-audit-pager", children: [
         jsx.jsx("button", { className: "wb-btn ghost", disabled: busy || page <= 1, onClick: function () { load(page - 1); }, children: t("audit_prev") }),
         jsx.jsx("button", { className: "wb-btn ghost", disabled: busy || page >= totalPages, onClick: function () { load(page + 1); }, children: t("audit_next") }),
-        jsx.jsx("select", { className: "wb-select", "aria-label": t("audit_page_size"), value: String(pageSize), onChange: function (e) { setSize(e.target.value); }, children: [20, 50, 100, 200].map(function (n) { return jsx.jsx("option", { value: String(n), children: n + " / " + t("audit_page") }, n); }) }),
+        jsx.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_page_size"), value: String(pageSize), onChange: function (e) { setSize(e.target.value); }, children: [20, 50, 100, 200].map(function (n) { return jsx.jsx("option", { value: String(n), children: n + " / " + t("audit_page") }, n); }) }),
       ] }),
     ] }),
   ] });

@@ -18,6 +18,7 @@ var h = React.createElement;
 var Condition = require("./config-condition.cjs");
 var SW = require("../../addons/lib/switch.cjs");
 var NF = require("../../addons/lib/number-field.cjs");
+var DS = require("../../addons/lib/dropdown-select.cjs");
 
 /** 宿主偏好用 `type` 描述值类型，插件声明用 `uiType`；这里把旧字段映射成控件类型。 */
 var UI_ALIAS = {
@@ -92,11 +93,12 @@ function itemControl(props) {
     });
   }
   if (ui === "select") {
-    return h("select", {
+    return h(DS.Select, {
       className: "wb-input",
       value: value === undefined || value === null ? "" : String(value),
       disabled: busy,
-      "aria-label": labelOf(item),
+      ariaLabel: labelOf(item),
+      placeholder: "请选择",
       onChange: function (event) { save(event.target.value); },
     }, optionsOf(item).map(function (option) {
       var optionVal = optionValue(option);

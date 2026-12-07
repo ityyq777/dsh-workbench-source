@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../lib/dropdown-select.cjs");
 /**
  * 工资记录页：KPI、筛选、按月分组、表格行展开详情、内联表单。
  * 只调本插件 action；金额格式与汇总口径统一走 ui/fields.cjs。
@@ -291,10 +292,10 @@ module.exports = function Records(props) {
               hh(C.Field, { h: hh, label: "到账日" },
                 hh(DP.DatePicker, { React: React, h: hh, prefix: "wbsal", lang: lang, label: "到账日", value: form.payDate, onChange: function (next) { setField("payDate", next); } })),
               hh(C.Field, { h: hh, label: "结算方式" },
-                hh("select", { className: "wbsal-input", value: form.cycle, onChange: function (e) { setField("cycle", e.target.value); } },
+                hh(DS.Select, { className: "wbsal-input", value: form.cycle, onChange: function (e) { setField("cycle", e.target.value); } },
                   hh("option", { value: "monthly" }, "月结"), hh("option", { value: "daily" }, "日结"))),
               hh(C.Field, { h: hh, label: "用工类型" },
-                hh("select", { className: "wbsal-input", value: form.employmentType, onChange: function (e) { setField("employmentType", e.target.value); } },
+                hh(DS.Select, { className: "wbsal-input", value: form.employmentType, onChange: function (e) { setField("employmentType", e.target.value); } },
                   F.EMPLOYMENT_TYPES.map(function (t) { return hh("option", { key: t.value || "none", value: t.value }, t.label); }))),
               hh(C.Field, { h: hh, label: "工资所属期" },
                 hh((form.incomePeriod ? form.incomePeriod.length === 10 : form.cycle === "daily") ? DP.DatePicker : DP.MonthPicker, {
@@ -435,11 +436,11 @@ module.exports = function Records(props) {
 
   return h("div", { className: "wbsal-page" },
     h("div", { className: "wbsal-toolbar" },
-      h(C.Field, { h: h, label: "年份" }, h("select", { className: "wbsal-input", value: filter.year, onChange: function (e) { setFilter(Object.assign({}, filter, { year: e.target.value })); } },
+      h(C.Field, { h: h, label: "年份" }, h(DS.Select, { className: "wbsal-input", value: filter.year, onChange: function (e) { setFilter(Object.assign({}, filter, { year: e.target.value })); } },
         yearOptions.map(function (value) { return h("option", { key: value || "all", value: value }, value ? value + " 年" : "全部年份"); }))),
-      h(C.Field, { h: h, label: "结算方式" }, h("select", { className: "wbsal-input", value: filter.cycle, onChange: function (e) { setFilter(Object.assign({}, filter, { cycle: e.target.value })); } },
+      h(C.Field, { h: h, label: "结算方式" }, h(DS.Select, { className: "wbsal-input", value: filter.cycle, onChange: function (e) { setFilter(Object.assign({}, filter, { cycle: e.target.value })); } },
         h("option", { value: "" }, "全部"), h("option", { value: "monthly" }, "月结"), h("option", { value: "daily" }, "日结"))),
-      h(C.Field, { h: h, label: "用工类型" }, h("select", { className: "wbsal-input", value: filter.employmentType, onChange: function (e) { setFilter(Object.assign({}, filter, { employmentType: e.target.value })); } },
+      h(C.Field, { h: h, label: "用工类型" }, h(DS.Select, { className: "wbsal-input", value: filter.employmentType, onChange: function (e) { setFilter(Object.assign({}, filter, { employmentType: e.target.value })); } },
         h("option", { value: "" }, "全部"), F.EMPLOYMENT_TYPES.slice(1).map(function (t) { return h("option", { key: t.value, value: t.value }, t.label); }))),
       h("div", { className: "wbsal-toolbar-end" },
         h("span", { className: "wbsal-toolbar-count" }, "共 ", h("b", null, total), " 笔"),

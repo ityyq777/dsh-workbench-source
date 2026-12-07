@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../addons/lib/dropdown-select.cjs");
 /**
  * 宿主「视图注册总览」页：只读诊断仪表盘。
  *
@@ -285,7 +286,7 @@ module.exports = function InventoryPage(deps) {
     return [
       h("label", { key: "dev", className: "wbvi-field" }, [
         h("span", { key: "l" }, t("views_sim_device")),
-        h("select", {
+        h(DS.Select, {
           key: "s",
           value: view.device,
           onChange: function (event) { setView(Object.assign({}, view, { device: event.target.value })); },

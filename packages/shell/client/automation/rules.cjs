@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../addons/lib/dropdown-select.cjs");
 /** 规则页：页头、过滤条、空态卡、表格与编辑器接线。 */
 var C = require("./common.cjs");
 var icons = require("./common.cjs").icons;
@@ -261,13 +262,13 @@ function RulesBody(props) {
         })),
       h("label", { className: "wba-field" },
         h("span", { className: "wba-label" }, t("rules.filterStatus")),
-        h("select", { className: "wba-input", value: filters.status || "", onChange: function (e) { props.onFilter({ status: e.target.value }); } },
+        h(DS.Select, { className: "wba-input", value: filters.status || "", onChange: function (e) { props.onFilter({ status: e.target.value }); } },
           h("option", { value: "" }, t("common.all")),
           h("option", { value: "on" }, t("rules.status.on")),
           h("option", { value: "off" }, t("rules.status.off")))),
       h("label", { className: "wba-field" },
         h("span", { className: "wba-label" }, t("rules.filterTrigger")),
-        h("select", { className: "wba-input", value: filters.trigger || "", onChange: function (e) { props.onFilter({ trigger: e.target.value }); } },
+        h(DS.Select, { className: "wba-input", value: filters.trigger || "", onChange: function (e) { props.onFilter({ trigger: e.target.value }); } },
           h("option", { value: "" }, t("common.all")),
           ["interval", "dailyAt", "event", "manual"].map(function (k) {
             return h("option", { key: k, value: k }, t("trigger." + k));
@@ -275,13 +276,13 @@ function RulesBody(props) {
           h("option", { value: "agent" }, t("rules.agentAction")))),
       h("label", { className: "wba-field" },
         h("span", { className: "wba-label" }, t("rules.filterOrigin")),
-        h("select", { className: "wba-input", value: filters.origin || "", onChange: function (e) { props.onFilter({ origin: e.target.value }); } },
+        h(DS.Select, { className: "wba-input", value: filters.origin || "", onChange: function (e) { props.onFilter({ origin: e.target.value }); } },
           h("option", { value: "" }, t("common.all")),
           h("option", { value: "user" }, t("rules.origin.user")),
           h("option", { value: "plugin" }, t("rules.origin.plugin")))),
       h("label", { className: "wba-field" },
         h("span", { className: "wba-label" }, t("rules.exec.mode")),
-        h("select", { className: "wba-input", value: filters.mode || "", onChange: function (e) { props.onFilter({ mode: e.target.value }); } },
+        h(DS.Select, { className: "wba-input", value: filters.mode || "", onChange: function (e) { props.onFilter({ mode: e.target.value }); } },
           h("option", { value: "" }, t("common.all")),
           h("option", { value: "action" }, t("editor.mode.action")),
           h("option", { value: "agent" }, t("editor.mode.agent")))),

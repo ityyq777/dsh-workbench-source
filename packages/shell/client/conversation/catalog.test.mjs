@@ -47,7 +47,18 @@ const props = { api, lang: "zh", head: () => null };
 const tree = () => all(paint(View, props));
 const settle = async () => { for (let i = 0; i < 3; i += 1) await new Promise((resolve) => setImmediate(resolve)); };
 const byName = (name) => tree().find((node) => node.props?.name === name);
-const setField = (name, value) => byName(name).props.onChange({ target: { value } });
+// 下拉换成共享控件后，值只能通过「点开触发器再点选项」改；普通输入框仍然直接派发 change。
+const setField = (name, value) => {
+  const node = byName(name);
+  if (node.props["aria-haspopup"] === "listbox") {
+    node.props.onClick();
+    const option = tree().find((n) => n.props?.role === "option" && n.props["data-value"] === value);
+    assert.ok(option, "找不到选项：" + name + "=" + value);
+    option.props.onClick();
+    return;
+  }
+  node.props.onChange({ target: { value } });
+};
 const buttons = (label) => tree().filter((node) => node.type === "button" && textOf(node) === label);
 const click = async (label, index = 0) => {
   const target = buttons(label)[index];

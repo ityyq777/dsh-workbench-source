@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../../lib/dropdown-select.cjs");
 /**
  * bcrypt 单元：生成哈希与校验。运行时不联网，哈希在本页面用 bcryptjs 计算。
  *
@@ -99,7 +100,7 @@ module.exports = function Bcrypt(props) {
         { className: "wbdt-inline-field" },
         T.bcCost,
         h(
-          "select",
+          DS.Select,
           {
             className: "wbdt-select",
             value: cost,

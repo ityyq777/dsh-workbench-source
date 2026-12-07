@@ -1,7 +1,13 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.8.3 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.8.4 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.8.4 — 2026-12-07
+
+- 下拉控件收口：页面 `Select` 封装改为共享下拉 `lib/dropdown-select.cjs`，保留原有 `h` 传参签名。
+  选项列表统一由 `packages/addons/lib/dropdown-select.cjs` 绘制（主题 token、键盘可达、
+  窄档弹层不溢出），`onChange` 仍收原生形状事件，调用方无需改读值方式。
 
 ## 0.8.3 — 2026-12-06
 

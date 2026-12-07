@@ -4651,6 +4651,320 @@ var require_addon_nav = __commonJS({
   }
 });
 
+// packages/addons/lib/dropdown-select.cjs
+var require_dropdown_select = __commonJS({
+  "packages/addons/lib/dropdown-select.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var UID = 0;
+    var MENU_MAX_HEIGHT = 280;
+    var OPTION_HEIGHT = 29;
+    var STYLES = [
+      ".wbdd{display:contents}",
+      ".wbdd-trigger{box-sizing:border-box;min-height:28px;padding:4px 22px 4px 8px;border:1px solid var(--wb-border);border-radius:6px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;line-height:1.4;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbdd-trigger:disabled{opacity:.5;cursor:not-allowed}",
+      ".wbdd-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbdd-trigger--empty{color:var(--wb-muted)}",
+      ".wbdd-trigger--open{border-color:color-mix(in srgb,var(--wb-accent) 60%,var(--wb-border))}",
+      ".wbdd-chev{position:absolute;right:9px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .15s ease,margin .15s ease;pointer-events:none}",
+      ".wbdd-trigger[aria-expanded=true] .wbdd-chev{margin-top:-2px;transform:rotate(-135deg)}",
+      ".wbdd-menu{position:fixed;z-index:60;box-sizing:border-box;padding:4px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in srgb,var(--wb-line) 30%,transparent)}",
+      ".wbdd-opt{padding:6px 8px;border-radius:5px;font-size:12px;line-height:1.4;color:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbdd-opt--active{background:color-mix(in srgb,var(--wb-accent) 14%,transparent)}",
+      ".wbdd-opt--selected{font-weight:600;color:var(--wb-accent)}",
+      ".wbdd-opt--disabled{opacity:.45;cursor:not-allowed}",
+      ".wbdd-empty{padding:8px;color:var(--wb-muted);font-size:12px;text-align:center}",
+      "@media (prefers-reduced-motion:reduce){.wbdd-chev{transition:none}}"
+    ];
+    var STYLE_ID = "wb-dropdown-select-css";
+    function ensureStyles() {
+      if (typeof document === "undefined" || !document.head) return;
+      var css = STYLES.join("\n");
+      var el = document.getElementById(STYLE_ID);
+      if (el) {
+        if (el.textContent !== css) el.textContent = css;
+        return;
+      }
+      el = document.createElement("style");
+      el.id = STYLE_ID;
+      el.textContent = css;
+      document.head.appendChild(el);
+    }
+    function textOf(node) {
+      if (node == null || node === false || node === true) return "";
+      if (Array.isArray(node)) return node.map(textOf).join("");
+      if (typeof node === "string" || typeof node === "number") return String(node);
+      if (node.props) return textOf(node.props.children);
+      return "";
+    }
+    function collectOptions(children, out) {
+      var list = Array.isArray(children) ? children : [children];
+      for (var i = 0; i < list.length; i++) {
+        var node = list[i];
+        if (node == null || node === false) continue;
+        if (Array.isArray(node)) {
+          collectOptions(node, out);
+          continue;
+        }
+        if (typeof node === "string" || typeof node === "number") {
+          out.push({ value: String(node), label: String(node), disabled: false });
+          continue;
+        }
+        if (node.props && (node.type === "option" || node.type === "optgroup")) {
+          if (node.type === "optgroup") {
+            collectOptions(node.props.children, out);
+            continue;
+          }
+          var raw = node.props.value === void 0 ? textOf(node.props.children) : node.props.value;
+          out.push({
+            value: String(raw == null ? "" : raw),
+            label: node.props.label == null ? textOf(node.props.children) : String(node.props.label),
+            disabled: node.props.disabled === true || node.props.disabled === "true"
+          });
+        }
+      }
+      return out;
+    }
+    function normalize(options) {
+      return (Array.isArray(options) ? options : []).map(function(option) {
+        if (option == null) return { value: "", label: "", disabled: false };
+        if (typeof option !== "object") return { value: String(option), label: String(option), disabled: false };
+        return {
+          value: String(option.value == null ? "" : option.value),
+          label: String(option.label == null ? option.value : option.label),
+          disabled: !!option.disabled
+        };
+      });
+    }
+    function Select(props) {
+      ensureStyles();
+      var options = props.options !== void 0 ? normalize(props.options) : collectOptions(props.children, []);
+      var disabled = !!props.disabled;
+      var value = props.value == null ? "" : String(props.value);
+      var selectedIndex = -1;
+      for (var i = 0; i < options.length; i++) if (options[i].value === value) selectedIndex = i;
+      var selectedLabel = selectedIndex >= 0 ? options[selectedIndex].label : "";
+      var placeholder = props.placeholder == null ? "\u8BF7\u9009\u62E9" : String(props.placeholder);
+      var idRef = React.useRef(null);
+      if (!idRef.current) idRef.current = "wbdd-" + ++UID;
+      var openState = React.useState(false);
+      var open = openState[0];
+      var setOpen = openState[1];
+      var activeState = React.useState(-1);
+      var active = activeState[0];
+      var setActive = activeState[1];
+      var rectState = React.useState(null);
+      var rect = rectState[0];
+      var setRect = rectState[1];
+      var triggerRef = React.useRef(null);
+      var menuRef = React.useRef(null);
+      var typeaheadRef = React.useRef({ text: "", at: 0 });
+      function firstEnabled(from, step) {
+        for (var n = 0; n < options.length; n++) {
+          var probe = from + step * n;
+          if (probe < 0 || probe >= options.length) break;
+          if (!options[probe].disabled) return probe;
+        }
+        for (var m = 0; m < options.length; m++) if (!options[m].disabled) return m;
+        return -1;
+      }
+      var place = React.useCallback(function() {
+        if (typeof window === "undefined") return;
+        var el = triggerRef.current;
+        if (!el || !el.getBoundingClientRect) return;
+        var box = el.getBoundingClientRect();
+        var width = Math.max(box.width, props.menuMinWidth || 140);
+        var height = Math.min(options.length * OPTION_HEIGHT + 10, MENU_MAX_HEIGHT);
+        var gap = 4;
+        var below = (window.innerHeight || 0) - box.bottom - gap - 8;
+        var above = box.top - gap - 8;
+        var up = below < Math.min(height, 120) && above > below;
+        var top = up ? Math.max(8, box.top - gap - height) : Math.min(box.bottom + gap, (window.innerHeight || 0) - height - 8);
+        var left = Math.min(Math.max(8, box.left), Math.max(8, (window.innerWidth || 0) - width - 8));
+        setRect({ top, left, width, maxHeight: height });
+      }, [options.length, props.menuMinWidth]);
+      function openMenu(startIndex) {
+        if (disabled) return;
+        setActive(startIndex >= 0 ? startIndex : firstEnabled(0, 1));
+        setOpen(true);
+      }
+      function closeMenu(restoreFocus) {
+        setOpen(false);
+        if (restoreFocus && triggerRef.current && triggerRef.current.focus) triggerRef.current.focus();
+      }
+      function choose(index) {
+        var option = options[index];
+        if (!option || option.disabled) return;
+        closeMenu(true);
+        if (typeof props.onChange !== "function") return;
+        props.onChange({ target: { value: option.value } }, option);
+      }
+      React.useEffect(function() {
+        if (!open) {
+          setRect(null);
+          return void 0;
+        }
+        place();
+        if (typeof window === "undefined" || typeof document === "undefined") return void 0;
+        function onMove() {
+          if (!triggerRef.current || trimConnected(triggerRef.current) === false) closeMenu(false);
+          else place();
+        }
+        function onDown(event) {
+          var el = triggerRef.current;
+          var menu = menuRef.current;
+          var target = event.target;
+          if (el && el.contains && el.contains(target)) return;
+          if (menu && menu.contains && menu.contains(target)) return;
+          closeMenu(false);
+        }
+        window.addEventListener("resize", onMove);
+        window.addEventListener("scroll", onMove, true);
+        document.addEventListener("mousedown", onDown);
+        return function() {
+          window.removeEventListener("resize", onMove);
+          window.removeEventListener("scroll", onMove, true);
+          document.removeEventListener("mousedown", onDown);
+        };
+      }, [open, place]);
+      function trimConnected(el) {
+        return el && el.isConnected === false ? false : true;
+      }
+      function onKeyDown(event) {
+        var key2 = event.key;
+        if (disabled) return;
+        if (!open) {
+          if (key2 === "ArrowDown" || key2 === "ArrowUp" || key2 === "Enter" || key2 === " ") {
+            event.preventDefault();
+            openMenu(key2 === "ArrowUp" ? options.length - 1 : selectedIndex);
+            return;
+          }
+          return;
+        }
+        if (key2 === "Escape") {
+          event.preventDefault();
+          closeMenu(true);
+          return;
+        }
+        if (key2 === "Tab") {
+          closeMenu(false);
+          return;
+        }
+        if (key2 === "Enter" || key2 === " ") {
+          event.preventDefault();
+          choose(active);
+          return;
+        }
+        if (key2 === "ArrowDown" || key2 === "ArrowUp") {
+          event.preventDefault();
+          var step = key2 === "ArrowDown" ? 1 : -1;
+          var from = active < 0 ? step > 0 ? -1 : options.length : active;
+          for (var n = from + step; n >= 0 && n < options.length; n += step) {
+            if (!options[n].disabled) {
+              setActive(n);
+              break;
+            }
+          }
+          return;
+        }
+        if (key2 === "Home" || key2 === "End") {
+          event.preventDefault();
+          setActive(firstEnabled(key2 === "Home" ? 0 : options.length - 1, key2 === "Home" ? 1 : -1));
+          return;
+        }
+        if (key2.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+          var now = Date.now();
+          var buf = typeaheadRef.current;
+          buf.text = now - buf.at > 600 ? key2.toLowerCase() : buf.text + key2.toLowerCase();
+          buf.at = now;
+          for (var k = 0; k < options.length; k++) {
+            var probe2 = (active + 1 + k) % options.length;
+            if (!options[probe2].disabled && options[probe2].label.toLowerCase().indexOf(buf.text) === 0) {
+              setActive(probe2);
+              break;
+            }
+          }
+        }
+      }
+      var className = "wbdd-trigger" + (props.className ? " " + props.className : "") + (selectedLabel ? "" : " wbdd-trigger--empty") + (open ? " wbdd-trigger--open" : "");
+      var triggerStyle = Object.assign({ position: "relative" }, props.style || {});
+      var passthrough = {};
+      for (var key in props) {
+        if (key.indexOf("data-") === 0 || key.indexOf("aria-") === 0) passthrough[key] = props[key];
+      }
+      var menuStyle = rect ? { top: rect.top + "px", left: rect.left + "px", width: rect.width + "px", maxHeight: rect.maxHeight + "px" } : { top: 0, left: -9999, width: 0, maxHeight: MENU_MAX_HEIGHT };
+      return h2(
+        "span",
+        { className: "wbdd" },
+        h2(
+          "button",
+          Object.assign({
+            ref: triggerRef,
+            type: "button",
+            className,
+            style: triggerStyle,
+            id: props.id,
+            name: props.name,
+            disabled,
+            title: props.title || selectedLabel || placeholder,
+            "aria-label": props.ariaLabel || props.label || void 0,
+            "aria-haspopup": "listbox",
+            // 当前值也挂在触发器上：调用方/测试要按「哪个下拉当前选中 x」定位时不用摸内部状态。
+            "data-value": value,
+            "aria-expanded": open ? "true" : "false",
+            "aria-controls": open ? idRef.current + "-list" : void 0,
+            "aria-activedescendant": open && active >= 0 ? idRef.current + "-" + active : void 0,
+            onClick: function() {
+              if (open) closeMenu(true);
+              else openMenu(selectedIndex);
+            },
+            onKeyDown
+          }, passthrough),
+          selectedLabel || placeholder,
+          h2("span", { className: "wbdd-chev", "aria-hidden": "true" })
+        ),
+        open ? h2(
+          "div",
+          {
+            ref: menuRef,
+            className: "wbdd-menu",
+            role: "listbox",
+            id: idRef.current + "-list",
+            "aria-label": props.ariaLabel || props.label || void 0,
+            style: menuStyle
+          },
+          options.length === 0 ? h2("div", { className: "wbdd-empty" }, props.emptyText || "\u6CA1\u6709\u53EF\u9009\u9879") : options.map(function(option, index) {
+            return h2(
+              "div",
+              {
+                key: idRef.current + "-" + index,
+                id: idRef.current + "-" + index,
+                role: "option",
+                "data-value": option.value,
+                "aria-selected": option.value === value ? "true" : "false",
+                "aria-disabled": option.disabled ? "true" : void 0,
+                className: "wbdd-opt" + (index === active ? " wbdd-opt--active" : "") + (option.value === value ? " wbdd-opt--selected" : "") + (option.disabled ? " wbdd-opt--disabled" : ""),
+                onMouseDown: function(event) {
+                  event.preventDefault();
+                },
+                onMouseEnter: function() {
+                  setActive(index);
+                },
+                onClick: function() {
+                  choose(index);
+                }
+              },
+              option.label
+            );
+          })
+        ) : null
+      );
+    }
+    module2.exports = { Select, styles: STYLES, ensureStyles, normalize, collectOptions };
+  }
+});
+
 // packages/addons/lib/highlight.cjs
 var require_highlight = __commonJS({
   "packages/addons/lib/highlight.cjs"(exports2, module2) {
@@ -5001,6 +5315,7 @@ var require_action_schema_style = __commonJS({
 var require_action_schema_view = __commonJS({
   "packages/addons/lib/action-schema-view.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var React = require("react");
     var createHighlight = require_highlight()(React);
     var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
@@ -5567,7 +5882,7 @@ var require_action_schema_view = __commonJS({
             { className: P + "-none" },
             t.filterReq + " ",
             h2(
-              "select",
+              DS.Select,
               { value: reqMode, "aria-label": t.filterReq, onChange: function(e) {
                 setReqMode(e.target.value);
                 resetFolds();
@@ -5582,7 +5897,7 @@ var require_action_schema_view = __commonJS({
             { className: P + "-none" },
             t.filterType + " ",
             h2(
-              "select",
+              DS.Select,
               { value: typePick, "aria-label": t.filterType, onChange: function(e) {
                 setTypePick(e.target.value);
                 resetFolds();
@@ -5598,7 +5913,7 @@ var require_action_schema_view = __commonJS({
             { className: P + "-none" },
             t.filterOrigin + " ",
             h2(
-              "select",
+              DS.Select,
               { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function(e) {
                 setOriginPick(e.target.value);
               } },
@@ -6401,6 +6716,7 @@ var require_data_style = __commonJS({
 var require_data_view = __commonJS({
   "packages/addons/lib/data-view.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var React = require("react");
     var NF = require_number_field();
     var h2 = React.createElement;
@@ -7092,7 +7408,7 @@ var require_data_view = __commonJS({
                   "label",
                   { style: { display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11.5px", color: "var(--cfg-muted)" } },
                   h2("span", null, t.pageSize),
-                  h2("select", {
+                  h2(DS.Select, {
                     className: P + "-select",
                     value: size,
                     onChange: function(e) {
@@ -7396,6 +7712,7 @@ var require_config_form = __commonJS({
     var Condition = require_config_condition();
     var SW = require_switch();
     var NF = require_number_field();
+    var DS = require_dropdown_select();
     var UI_ALIAS = {
       boolean: "switch",
       number: "slider",
@@ -7462,11 +7779,12 @@ var require_config_form = __commonJS({
         });
       }
       if (ui === "select") {
-        return h2("select", {
+        return h2(DS.Select, {
           className: "wb-input",
           value: value === void 0 || value === null ? "" : String(value),
           disabled: busy,
-          "aria-label": labelOf(item),
+          ariaLabel: labelOf(item),
+          placeholder: "\u8BF7\u9009\u62E9",
           onChange: function(event) {
             save(event.target.value);
           }
@@ -8593,6 +8911,7 @@ var require_host_pages = __commonJS({
 var require_backup_tab = __commonJS({
   "packages/shell/client/backup-tab.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     module2.exports = function createBackupTab(react2, jsx2) {
       var pickTitle2 = require_title_text().pickTitle;
       var FORMATS = [
@@ -8989,7 +9308,7 @@ var require_backup_tab = __commonJS({
                   ] }),
                   open ? jsx2.jsxs("div", { className: "wb-backup-config", children: [
                     jsx2.jsx("span", { className: "wb-backup-config-label", children: t("backup_dup_policy") }),
-                    jsx2.jsx("select", {
+                    jsx2.jsx(DS.Select, {
                       className: "wb-select",
                       "aria-label": t("backup_dup_policy"),
                       value: policyOf(g.backupable.length ? g.backupable[0].ref : a.id),
@@ -11273,6 +11592,7 @@ var require_stats = __commonJS({
 var require_trigger_fields = __commonJS({
   "packages/shell/client/automation/trigger-fields.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var NF = require_number_field();
     var INTERVAL = { min: 1, max: 10080, integer: true };
     var WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
@@ -11389,7 +11709,7 @@ var require_trigger_fields = __commonJS({
                 }
               }),
               h2(
-                "select",
+                DS.Select,
                 {
                   className: "wba-input wba-w-96",
                   value: unit,
@@ -11422,7 +11742,7 @@ var require_trigger_fields = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("trigger.tz")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: form.tz, onChange: function(e) {
                 set("tz", e.target.value);
               } },
@@ -11504,6 +11824,7 @@ var require_trigger_fields = __commonJS({
 var require_agent_timing = __commonJS({
   "packages/shell/client/automation/agent-timing.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var NF = require_number_field();
     var trig = require_trigger_fields();
     var EVERY = { min: 1, max: 43200, integer: true };
@@ -11711,7 +12032,7 @@ var require_agent_timing = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("trigger.tz")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: form.pTz, onChange: function(e) {
                 set("pTz", e.target.value);
               } },
@@ -11765,7 +12086,7 @@ var require_agent_timing = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("trigger.tz")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: form.pTz, onChange: function(e) {
                 set("pTz", e.target.value);
               } },
@@ -11903,6 +12224,7 @@ var require_json_editor = __commonJS({
 var require_rule_editor = __commonJS({
   "packages/shell/client/automation/rule-editor.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var staged = require_staged_dialog();
     var SW = require_switch();
     var EditorDialog = staged.createStagedDialog({
@@ -12219,7 +12541,7 @@ var require_rule_editor = __commonJS({
               { className: "wba-field" },
               hh("span", { className: "wba-label" }, t("editor.target")),
               hh(
-                "select",
+                DS.Select,
                 {
                   className: "wba-input",
                   value: form.targetKind || "new_once",
@@ -12289,7 +12611,7 @@ var require_rule_editor = __commonJS({
               { className: "wba-field" },
               hh("span", { className: "wba-label" }, t("editor.action")),
               hh(
-                "select",
+                DS.Select,
                 {
                   className: "wba-input",
                   value: form.actionName,
@@ -12449,6 +12771,7 @@ var require_rule_editor = __commonJS({
 var require_rules = __commonJS({
   "packages/shell/client/automation/rules.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var C = require_common();
     var icons = require_common().icons;
     var trig = require_trigger_fields();
@@ -12734,7 +13057,7 @@ var require_rules = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("rules.filterStatus")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: filters.status || "", onChange: function(e) {
                 props.onFilter({ status: e.target.value });
               } },
@@ -12748,7 +13071,7 @@ var require_rules = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("rules.filterTrigger")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: filters.trigger || "", onChange: function(e) {
                 props.onFilter({ trigger: e.target.value });
               } },
@@ -12764,7 +13087,7 @@ var require_rules = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("rules.filterOrigin")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: filters.origin || "", onChange: function(e) {
                 props.onFilter({ origin: e.target.value });
               } },
@@ -12778,7 +13101,7 @@ var require_rules = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("rules.exec.mode")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: filters.mode || "", onChange: function(e) {
                 props.onFilter({ mode: e.target.value });
               } },
@@ -13105,6 +13428,7 @@ var require_rules = __commonJS({
 var require_runs = __commonJS({
   "packages/shell/client/automation/runs.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var C = require_common();
     var LIMIT = 200;
     function cost(run) {
@@ -13147,7 +13471,7 @@ var require_runs = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("runs.filterRule")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: props.ruleId || "", onChange: function(e) {
                 props.onRule(e.target.value);
               } },
@@ -13162,7 +13486,7 @@ var require_runs = __commonJS({
             { className: "wba-field" },
             h2("span", { className: "wba-label" }, t("runs.filterStatus")),
             h2(
-              "select",
+              DS.Select,
               { className: "wba-input", value: props.status || "", onChange: function(e) {
                 props.onStatus(e.target.value);
               } },
@@ -15489,6 +15813,7 @@ var require_sync_panel = __commonJS({
 var require_system_tabs = __commonJS({
   "packages/shell/client/system-tabs.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var SW = require_switch();
     module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
       var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
@@ -15811,7 +16136,7 @@ var require_system_tabs = __commonJS({
               labeled("action", jsx2.jsx("input", { className: "wb-input", placeholder: t("audit_action_prefix"), value: filters.action, onChange: function(e) {
                 field("action", e.target.value);
               } })),
-              labeled("actor", jsx2.jsx("select", { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function(e) {
+              labeled("actor", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function(e) {
                 field("actor", e.target.value);
               }, children: [
                 jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_actor") }),
@@ -15819,7 +16144,7 @@ var require_system_tabs = __commonJS({
                 jsx2.jsx("option", { value: "ui", children: "ui" }),
                 jsx2.jsx("option", { value: "sync", children: "sync" })
               ] })),
-              labeled("ok", jsx2.jsx("select", { className: "wb-select", "aria-label": t("audit_ok"), value: filters.ok, onChange: function(e) {
+              labeled("ok", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_ok"), value: filters.ok, onChange: function(e) {
                 field("ok", e.target.value);
               }, children: [
                 jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_ok") }),
@@ -15893,7 +16218,7 @@ var require_system_tabs = __commonJS({
               jsx2.jsx("button", { className: "wb-btn ghost", disabled: busy || page >= totalPages, onClick: function() {
                 load(page + 1);
               }, children: t("audit_next") }),
-              jsx2.jsx("select", { className: "wb-select", "aria-label": t("audit_page_size"), value: String(pageSize), onChange: function(e) {
+              jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_page_size"), value: String(pageSize), onChange: function(e) {
                 setSize(e.target.value);
               }, children: [20, 50, 100, 200].map(function(n) {
                 return jsx2.jsx("option", { value: String(n), children: n + " / " + t("audit_page") }, n);
@@ -16968,6 +17293,7 @@ var require_catalog_editor = __commonJS({
 var require_catalog = __commonJS({
   "packages/shell/client/conversation/catalog.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var React = require("react");
     var h2 = React.createElement;
     var common2 = require_client_common()("wbr");
@@ -17089,7 +17415,7 @@ var require_catalog = __commonJS({
             }
           }),
           h2(
-            "select",
+            DS.Select,
             {
               name: "source",
               className: "wbr-input wbr-filter",
@@ -17104,7 +17430,7 @@ var require_catalog = __commonJS({
             h2("option", { value: "user" }, tr("\u81EA\u5B9A\u4E49\u89D2\u8272", "Custom roles"))
           ),
           h2(
-            "select",
+            DS.Select,
             {
               name: "domain",
               className: "wbr-input wbr-filter",
@@ -17271,6 +17597,7 @@ var require_catalog = __commonJS({
 var require_addons_page = __commonJS({
   "packages/shell/client/addons-page.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var common2 = require_client_common()("wb");
     var pickTitle2 = require_title_text().pickTitle;
     module2.exports = function addonsPage(deps) {
@@ -17554,7 +17881,7 @@ var require_addons_page = __commonJS({
                     }
                   }));
                   if (live.versions && live.versions.length) {
-                    actions.push(jsx2.jsx("select", {
+                    actions.push(jsx2.jsx(DS.Select, {
                       className: "wb-addons-vsel",
                       key: "vsel",
                       "aria-label": t("plugins_versions"),
@@ -18677,6 +19004,7 @@ var require_panel_host = __commonJS({
 var require_inventory_page = __commonJS({
   "packages/shell/client/inventory-page.cjs"(exports2, module2) {
     "use strict";
+    var DS = require_dropdown_select();
     var h2 = require("react").createElement;
     var React = require("react");
     var engine = require_display_variants();
@@ -18957,7 +19285,7 @@ var require_inventory_page = __commonJS({
         return [
           h2("label", { key: "dev", className: "wbvi-field" }, [
             h2("span", { key: "l" }, t("views_sim_device")),
-            h2("select", {
+            h2(DS.Select, {
               key: "s",
               value: view.device,
               onChange: function(event) {

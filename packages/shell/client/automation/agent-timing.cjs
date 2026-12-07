@@ -1,4 +1,5 @@
 "use strict";
+var DS = require("../../../addons/lib/dropdown-select.cjs");
 /**
  * 「交给 AI」的时间字段：7 种由宿主调度的时间类型。
  *
@@ -194,7 +195,7 @@ function TimingFields(props) {
             errs.pTime ? h("span", { className: "wba-err-text" }, errs.pTime) : null),
           h("label", { className: "wba-field" },
             h("span", { className: "wba-label" }, t("trigger.tz")),
-            h("select", { className: "wba-input", value: form.pTz, onChange: function (e) { set("pTz", e.target.value); } },
+            h(DS.Select, { className: "wba-input", value: form.pTz, onChange: function (e) { set("pTz", e.target.value); } },
               tzOptions.map(function (z) { return h("option", { key: z, value: z }, z); }))),
           kind === "weekly" ? h("div", { className: "wba-field wba-span-2" },
             h("span", { className: "wba-label" }, t("trigger.weekdays")),
@@ -223,7 +224,7 @@ function TimingFields(props) {
         errs.pCron ? h("span", { className: "wba-err-text" }, errs.pCron) : h("span", { className: "wba-hint" }, t("agent.cronHint"))),
       h("label", { className: "wba-field" },
         h("span", { className: "wba-label" }, t("trigger.tz")),
-        h("select", { className: "wba-input", value: form.pTz, onChange: function (e) { set("pTz", e.target.value); } },
+        h(DS.Select, { className: "wba-input", value: form.pTz, onChange: function (e) { set("pTz", e.target.value); } },
           tzOptions.map(function (z) { return h("option", { key: z, value: z }, z); })))) : null,
     kind === "rrule" ? h("label", { className: "wba-field" },
       h("span", { className: "wba-label" }, t("agent.rrule")),

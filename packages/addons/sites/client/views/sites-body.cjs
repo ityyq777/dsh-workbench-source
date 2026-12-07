@@ -1,3 +1,4 @@
+var DS = require("../../../lib/dropdown-select.cjs");
 // 站点记录页主体：目录树 + 搜索/筛选工具条 + 分页表格 + 弹窗装配。
 // 只为把 client.src.cjs 收到 600 行内而拆；行为与拆分前一致。
 var React = require("react");
@@ -591,7 +592,7 @@ function SitesViewBody(props) {
           h("button", { className: "wbs-btn sm icononly", title: text(lang, "prev"), "aria-label": text(lang, "prev"), disabled: page <= 1, onClick: function () { setPage(Math.max(1, page - 1)); } }, h(Icon, { name: "chevron-left", size: 14 })),
           h("span", { className: "wbs-pager-pos" }, page + " / " + pages),
           h("button", { className: "wbs-btn sm icononly", title: text(lang, "next"), "aria-label": text(lang, "next"), disabled: page >= pages, onClick: function () { setPage(Math.min(pages, page + 1)); } }, h(Icon, { name: "chevron-right", size: 14 })),
-          h("select", {
+          h(DS.Select, {
             value: pageSize,
             onChange: function (e) { setPageSize(Number(e.target.value)); setPage(1); },
           }, [16, 30, 50].map(function (n) { return h("option", { key: n, value: n }, n + " / 页"); })),

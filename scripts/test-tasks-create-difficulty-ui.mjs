@@ -38,7 +38,9 @@ for (const lang of ['zh', 'en']) for (const source of ['0', '1', '2']) for (cons
   // 重启来源会锁死状态为「待开始」，其余来源可改。
   const wantStatus = source === '2' ? '0' : status || '0';
   if (source !== '2' && status) {
-    find(render(), n => n.type === 'select' && n.props.value === '0', '状态').props.onChange({ target: { value: status } });
+    // 下拉已换成共享控件：先点触发器展开，再点选项（与用户操作一致）。
+    find(render(), n => n.props && n.props['aria-haspopup'] === 'listbox' && n.props['data-value'] === '0', '状态').props.onClick();
+    find(render(), n => n.props && n.props.role === 'option' && n.props['data-value'] === status, '状态选项').props.onClick();
   }
   difficulty().props.onChange({ target: { value: '3' } });
   // 一路点「下一步」：遇到任务表选择器就选一次表，走到确认步再点创建。
