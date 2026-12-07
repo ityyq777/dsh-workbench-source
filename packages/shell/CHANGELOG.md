@@ -1,7 +1,12 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.11 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.12 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.12 — 2026-12-07
+
+- 「视图注册」统一更名为「视图」：视图标签、页头标题、首页管理入口卡片都取 `tab_views`，
+  英文由「View registry」改为「Views」；规范文档同步改名为 `docs/specs/64-视图总览页设计.md`。
 
 ## 0.35.11 — 2026-12-06
 

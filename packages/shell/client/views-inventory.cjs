@@ -16,7 +16,7 @@ var pickTitle = require("./title-text.cjs").pickTitle;
  * 3. 插槽目录 `slotCatalog.slots` + 贡献快照 `slotContributions(slotId)`：谁能挂到哪。
  * 4. 设备能力描述符：当前实测值，用于对照「模拟器结果 == 真实渲染结果」。
  *
- * 一致性检查编号（与 `docs/specs/64-视图注册总览页设计.md` 对齐）：
+ * 一致性检查编号（与 `docs/specs/64-视图总览页设计.md` 对齐）：
  *   E1 服务端声明了视图、客户端没有组件 → 点进去空白
  *   E2 客户端注册了视图、服务端没声明 → 首页没有卡片，只能靠跨插件跳转进入
  *   E3 同一视图里变体 id 重复 → 后写覆盖先写，声明被静默吞掉
