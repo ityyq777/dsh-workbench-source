@@ -1,10 +1,12 @@
 /**
  * 形态声明审计：把「谁在什么时候换整棵树」从口头约定变成可执行检查。
  *
- * 只看三件事，都能静态判定，不需要渲染页面：
+ * 只看四件事，都能静态判定，不需要渲染页面：
  * ①声明本身自洽——变体 id 唯一、谓词非空、组件真的定义了、被声明的视图 id 真的注册了；
  * ②声明可达——用设备矩阵里的每一台设备跑一遍引擎，至少要有一台命中（否则就是写了永不生效的规则）；
- * ③阈值不散落——插件源码里不许再出现「按视口宽度做布局判断」的写法，宽度阈值只准出现在声明里一次。
+ * ③阈值不散落——插件源码里不许再出现「按视口宽度做布局判断」的写法，宽度阈值只准出现在声明里一次；
+ * ④一个尺寸段一个壳——同一视图里多条变体不许指向同一个组件，且 `[data-wb-ltN]` / `@container`
+ *   里不许再按宽度改结构（藏元素、改方向、改列数）；壳内分档说明该拆的没拆。
  *
  * 用法：node scripts/audit-display-variants.mjs [--json] [--root <仓库根>]
  * 退出码：1 表示存在必须处理的问题。
@@ -38,6 +40,58 @@ function walk(dir, out = []) {
 
 function addonNames() {
   return readdirSync(ADDONS).filter((name) => existsSync(path.join(ADDONS, name, "package.json")));
+}
+
+/** 壳内分档的结构属性：出现即说明这条宽度规则在改结构，不只是改像素。 */
+const STRUCTURAL_RULES = [
+  { re: /grid-template-columns\s*:/, label: "改列数" },
+  { re: /flex-direction\s*:/, label: "改主轴方向" },
+  { re: /flex-wrap\s*:\s*wrap/, label: "折行" },
+  { re: /display\s*:\s*none/, label: "隐藏元素" },
+];
+
+/**
+ * 这一轮承诺整改的插件：它们的壳内分档直接判红。
+ * 其余插件的同类写法属于历史欠账，只报「待整改」并在收口时按同一口径继续拆，
+ * 免得门禁一上线就全仓飘红、谁都不看。
+ */
+const SHELL_SPLIT_TARGETS = new Set(["sites", "mail", "vault", "salary", "tasks"]);
+
+/** 把注释内容抹成空格、把字符串拼接拼回一行，保持长度不变，方便按下标定位。 */
+function flattenSource(text) {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//g, (block) => block.replace(/[^\n]/g, " "))
+    .replace(/(["'])\s*\+\s*\1/g, (join) => " ".repeat(join.length));
+}
+
+/**
+ * 扫 `[data-wb-ltN]` 与 `@container` 规则体，找出里面改结构的属性。
+ * 只做单层规则体解析（够用且不会误伤嵌套 media），返回 { selector, label, at }。
+ */
+function scanStructuralBlocks(text) {
+  const out = [];
+  const flat = flattenSource(text);
+  const patterns = [
+    /:where\(\s*\[data-wb-lt\d+[^\]]*\]\s*\)[^{}]*/g,
+    /@container[^{}]*/g,
+  ];
+  for (const pattern of patterns) {
+    for (const head of flat.matchAll(pattern)) {
+      const openAt = flat.indexOf("{", head.index + head[0].length - 1);
+      if (openAt < 0) continue;
+      const closeAt = matchBracket(flat, openAt);
+      if (closeAt < 0) continue;
+      const body = flat.slice(openAt, closeAt + 1);
+      for (const rule of STRUCTURAL_RULES) {
+        if (rule.re.test(body)) {
+          const selector = (flat.slice(head.index, openAt).replace(/\s+/g, " ").trim() || "@container").slice(0, 90);
+          out.push({ selector, label: rule.label, at: head.index });
+          break;
+        }
+      }
+    }
+  }
+  return out;
 }
 
 /** 从 position 处的 `[` 或 `{` 起做配对，返回闭合处的下标（跳过字符串里的括号）。 */
@@ -116,6 +170,7 @@ function parseVariants(arrayText) {
 
 const problems = [];
 const notes = [];
+const pendingShellSplit = [];
 const matrix = JSON.parse(readFileSync(path.join(ROOT, "scripts/fixtures/device-matrix.json"), "utf8")).devices;
 
 for (const name of addonNames()) {
@@ -146,6 +201,19 @@ for (const name of addonNames()) {
       if (!hit) problems.push(`${name}/${decl.viewId}/${variant.id}：设备矩阵里没有任何一台命中，声明永不生效`);
     }
     if (decl.variants.length === 0) problems.push(`${name}/${decl.viewId}：display 数组为空，等于没声明`);
+    // 一个尺寸段一个壳：多条变体指向同一个组件，等于让一个壳自己去适配多个尺寸段。
+    const componentOwner = new Map();
+    for (const variant of decl.variants) {
+      if (!variant.ok) continue;
+      if (componentOwner.has(variant.component)) {
+        problems.push(
+          `${name}/${decl.viewId}：变体 "${componentOwner.get(variant.component)}" 与 "${variant.id}" 指向同一个组件 ${variant.component}；` +
+            "一个尺寸段必须一个独立壳（VIEW_VARIANT_SHARED_COMPONENT）",
+        );
+      } else {
+        componentOwner.set(variant.component, variant.id);
+      }
+    }
     // 声明的视图必须在 views 里注册（同一份 client.src 里出现该 id）
     if (!new RegExp(`id:\\s*"${decl.viewId}"`).test(source)) problems.push(`${name}：声明的视图 ${decl.viewId} 不在 views 列表里`);
   }
@@ -195,6 +263,27 @@ for (const name of addonNames()) {
       }
     }
   }
+
+  // 壳内不许分档：`[data-wb-ltN]` 与 `@container` 只准改像素（内边距/字号/图标/圆角/间距），
+  // 出现改列数、改方向、折行、藏元素就说明该拆的壳没拆。确属控件级可见性（按钮/图标/caret）
+  // 时在同一行写 `/* variant-audit-allow: 理由 */` 显式豁免，理由会被带进审计输出。
+  for (const file of sources) {
+    const text = readFileSync(file, "utf8");
+    const rel = path.relative(ROOT, file);
+    let deferred = 0;
+    for (const hit of scanStructuralBlocks(text)) {
+      const line = text.slice(Math.max(0, hit.at - 240), hit.at + 240);
+      if (/variant-audit-allow/.test(line)) continue;
+      if (!SHELL_SPLIT_TARGETS.has(name)) {
+        deferred += 1;
+        continue;
+      }
+      problems.push(
+        `${rel}：${hit.selector} 里 ${hit.label}——这是壳内按宽度分档，应拆成独立变体与独立壳（VARIANT_SHELL_STRUCTURAL_RULE）`,
+      );
+    }
+    if (deferred) pendingShellSplit.push(`${name}（${deferred} 处）`);
+  }
 }
 
 // 设备矩阵回归：把「每台设备上每个声明视图会挑到哪个变体」固定成基线，
@@ -236,7 +325,7 @@ for (const name of addonNames()) {
   }
 }
 
-const payload = { problems, notes, declarations: addonNames().reduce((acc, name) => {
+const payload = { problems, notes, pendingShellSplit, declarations: addonNames().reduce((acc, name) => {
   const file = path.join(ADDONS, name, "client/client.src.cjs");
   if (existsSync(file)) {
     const decls = readDeclarations(readFileSync(file, "utf8"));
@@ -250,6 +339,9 @@ if (asJson) {
 } else {
   for (const note of notes) console.log("[提示] " + note);
   for (const problem of problems) console.log("[问题] " + problem);
+  if (pendingShellSplit.length) {
+    console.log(`[待整改] 以下插件仍有壳内分档写法（历史欠账，按同一口径陆续拆壳）：${pendingShellSplit.join("、")}`);
+  }
   const declared = Object.keys(payload.declarations);
   console.log(`[audit-display-variants] 已声明变体的插件：${declared.length ? declared.join("、") : "（暂无）"}`);
 }
