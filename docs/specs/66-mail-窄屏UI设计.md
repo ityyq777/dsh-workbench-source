@@ -21,17 +21,23 @@
 
 ## 结论先行
 
+> **判定口径修订（2026-12 第二批）**：本文原先「保留 L1、不要声明变体」的结论**已废止**（见下方第 2 条）。
+> 现行规范要求所有变体指向**同一个入口组件**（`docs/AGENTS规范/04-UI规范.md` 窄屏红线第 6 条，
+> 样板 `packages/addons/tasks/client/client.src.cjs`）：宿主解析出 `variant` 只是换 `props.variant`
+> 这个值，组件类型与 `key` 都不变，`Inbox` 不会重挂，门禁/查询/已选/正文缓存/滚动快照都不会丢；
+> 同时宿主与总览页能回答「这台设备渲染成哪个壳」。因此 mail 现在在 `views[]` 里声明 `compact` 变体
+> （`when: { maxWidth: 899 }`，与 `[data-wb-lt900]` 同档），组件内只读 `props.variant`。
+
 1. **mail 的窄屏问题不是「没有设计」，是「设计接不上」。** `packages/addons/mail/client/views/messages.cjs`
-   里已经有一版完整的 L1 窄档——`isCompactMode`（`DV.isCompact` 的别名）、`compactBar()`、
+   里已经有一版完整的窄档——`isCompactMode`（`DV.isCompact` 的别名）、`compactBar()`、
    `wbmlc-screen` / `wbmlc-bar` / `wbmlc-body` / `wbmlc-sheet`、`PS.PanelHost` 出口——但插件入口
    `packages/addons/mail/client/client.src.cjs` 的 `withProps` 只往下传七个字段，**把 `display` 丢了**，
    而 `packages/addons/lib/display-variants.cjs` 的 `isCompact` 首行是 `if (!display) return false`。
-   于是这套窄档在生产里恒不生效：它是活着的死代码。**修一条管道（约 8 行）就能点亮 588 行已有的窄档**，
-   比按 61 §6.2 新声明一套变体便宜一个数量级。
-2. **mail 应该保留 L1 组件内切换，不要声明变体。** 邮件的状态（保险箱门禁、三份查询、已选邮件、
-   正文缓存、滚动快照）全部挂在 `Inbox` 之上；声明变体会在 `view-outlet` 处换组件，等于重挂整棵树，
-   横竖屏一转让用户丢位置、丢草稿、重发列表请求。因此本文**建议把 61 §6.2 的 mail 变体草案
-   标注为「已弃用，改 L1」**，并在 61 里补一句「宿主透传 `display` 不等于插件透传」（见 §2.2）。
+   于是这套窄档在生产里恒不生效：它是活着的死代码。（`display` 透传已由
+   `packages/addons/lib/view-props.cjs` 统一修好；该别名随后被 `props.variant` 取代。）
+2. ~~**mail 应该保留 L1 组件内切换，不要声明变体。**~~（已废止，理由见上方口径修订：变体指向同一个
+   入口组件时不会重挂，不存在「丢位置、丢草稿、重发列表请求」。）
+   原论证：邮件的状态全部挂在 `Inbox` 之上，声明变体会在 `view-outlet` 处换组件、重挂整棵树。
 3. **窄档要正面解决的是三件事：写、读、选。** 写 = `compose.cjs` 的 `Editor` 推进 `kind:"full"` 面板，
    发送条放 `.wbpanel-foot`（不是 `sticky-bar`，理由见 §6.4）；读 = 整屏详情 + 正文溢出可切换 +
    去掉重复的读条（`detail-pane.cjs` 自带的 `wbml-read-bar` 与 `wbmlc-bar` 现在会叠两个返回按钮）；
@@ -859,7 +865,7 @@ pnpm test:mail
 - iOS Safari 上 `a.download` 与 iframe `min-width` 横滑的真实表现需实机；某 WebView 上报
   `pointer:"fine"` + 宽度 980 时 `isCompact` 会错进宽档，这属于 61 §5.2 的描述符层，不是 mail 的补丁。
 
-## 落地状态（2026-12，mail 0.14.0）
+## 落地状态（2026-12，mail 0.14.1）
 
 - **已实现**：`withProps` 改走共享 `view-props.cjs`，`display` 恢复透传到视图
   （本稿 §2 指出的断链是这轮的第一件事）；窄档顶栏一行，只有当前文件夹、搜索、
@@ -868,6 +874,13 @@ pnpm test:mail
   报告进「更多」抽屉；列表行收成状态、发件人、主题、时间四项。
 - **与本稿原方案的差异**：本稿 §5 的「顶栏两行 + `is-searching` 第二行输入框」按新红线
   作废，改由搜索图标打开同一抽屉并把焦点放进输入框。
+- **形态判定（0.14.1 补）**：`client.src.cjs` 为 `messages` 与 `compose` 各声明一条
+  `{ id: "compact", when: { maxWidth: 899 }, component: <同一入口组件> }`，899 只在声明里出现
+  一次、与 `[data-wb-lt900]` 同档；视图内 `var compact = props.variant === "compact"`，
+  `DV.isCompact` 与 `isCompactMode` 导出、`ui/styles.cjs` 里把三栏压成一栏的
+  `[data-wb-lt900] .wbml-layout{flex-direction:column}` 一并删除。变体仍指回同一个入口，
+  `Inbox` 不重挂，草稿与已选邮件都在。
 - **闸门**：`packages/addons/mail/test/narrow-shell.test.mjs`（真注册 + 真渲染）与
   `scripts/test-mail-compact.mjs`（顶栏一行三件、chip 与搜索框为 0、未读在抽屉里）
-  都已串进 `pnpm test:mail`。
+  都已串进 `pnpm test:mail`；前者另有两条反证——`display` 给 1280 宽也不许判回宽档、
+  variant 缺省时仍渲染三栏。

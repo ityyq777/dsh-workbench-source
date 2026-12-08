@@ -21,11 +21,17 @@
 
 ## 结论先行
 
-1. **vault 不声明 `display` 变体，保持 L1 组件内切换。** 理由：已选凭据、详情滚动位置、
-   前端面板栈、锁定态都活在视图实例里，宿主按变体换壳会整棵卸载，这三样会一起丢；保险箱丢了
-   「选中哪条凭据」和「刚才看到哪一屏」，用户下一步就是重新搜索并重新看一次明文——这比多写
-   两百行布局代价大得多。阈值只有一处：**900**，与宿主 `packages/shell/client/display.cjs` 的
-   `LT_BREAKS` 和现有 `[data-wb-lt900]` 收口对齐。
+> **判定口径修订（2026-12 第二批）**：原先「vault 不声明 `display` 变体」的结论**已废止**。
+> 它担心的是「换变体 = 换组件 = 整棵卸载」，但现行规范要求所有变体指向**同一个入口组件**
+> （`docs/AGENTS规范/04-UI规范.md` 窄屏红线第 6 条，样板 `packages/addons/tasks/client/client.src.cjs`）：
+> 宿主解析出的 `variant` 只是换 `props.variant` 这个值，组件类型与 `key` 不变，选中项、滚动位置、
+> 面板栈、锁定态都留在同一个实例里。阈值仍然只有一处 **900**，但现在写在声明里
+> （`when: { maxWidth: 899 }`，与 `[data-wb-lt900]` 同档），组件内只读 `props.variant`；
+> `ui/page.cjs` 里自造的 `NARROW_MAX` / `narrowOf`（宽度缺失时按窄档）已删除。
+
+1. ~~**vault 不声明 `display` 变体，保持 L1 组件内切换。**~~（已废止，见上方口径修订。）
+   原论证：已选凭据、详情滚动位置、面板栈、锁定态都活在视图实例里，宿主按变体换壳会整棵卸载；
+   该论证只对「每个变体指向不同壳」成立，而我们声明的是同一个入口组件。
 2. **列表 → 详情改成「屏 + 面板栈」**：窄档点开凭据集 / 凭据集组，详情进
    `packages/addons/lib/panel-host.cjs` 的 `kind: "full"`；390 上不用 `"right"`——`right` 的
    `width: min(420px, 92vw)` 在 390 只剩约 359px，还会留一条左缘缝给返回手势，而详情里要放
@@ -863,7 +869,7 @@ pnpm test:vault-lock   # 锁定判定与 fail-closed 行为
 | 7 | 组详情「关联对象」用全屏面板还是折叠在段内 | **全屏面板**：三列表格在 390 必然溢出，折叠在段内会让组长到需要二次滚动 |
 | 8 | 站点插槽在窄档是否需要在 sites 的「更多」里 | **跟随 sites 的决定**，vault 不新增入口、不改 sites（属主侧不解析来源） |
 
-## 落地状态（2026-12，vault 0.9.1）
+## 落地状态（2026-12，vault 0.9.2）
 
 - **P0 安全前置：已完成**。`ui/reveal.cjs` 重写为 30 秒自动隐藏 + 可见倒计时 +
   「继续显示」续期；复制后提供清空剪贴板；`visibilitychange` 隐藏后立即收回；
@@ -873,9 +879,14 @@ pnpm test:vault-lock   # 锁定判定与 fail-closed 行为
 - **顶栏与筛选（0.9.1 补）**：窄档页头收回一行——标题在左，右侧只有「搜索与筛选」入口与
   「新增凭据」主操作；搜索框与类型多选不再占主平面一行，改走共享面板栈的底部抽屉，
   刷新/清空搜索/应用收在抽屉 footer。宽档仍保留工具栏与表格。
-- **P1–P3：已完成**。`.wbv` 不再自滚动，`.wbv-body` 是唯一滚动叶子；阈值统一 900
-  （`ui/page.cjs` 的 `narrowOf`）；secrets/sets/groups 三个列表窄档改整行卡片，
-  点整块进 full 详情抽屉，动作收 footer，锁定时自动收掉抽屉。
+- **P1–P3：已完成**。`.wbv` 不再自滚动，`.wbv-body` 是唯一滚动叶子；secrets/sets/groups
+  三个列表窄档改整行卡片，点整块进 full 详情抽屉，动作收 footer，锁定时自动收掉抽屉。
+- **形态判定（0.9.2 补）**：`client.src.cjs` 为 status/secrets/sets/groups 四个视图各声明
+  `{ id: "compact", when: { maxWidth: 899 }, component: <同一入口组件> }`；`ui/page.cjs` 里
+  自造的 `NARROW_MAX` 与 `narrowOf`（宽度缺失时按窄档）删除，改导出
+  `isCompactVariant(variant)`——缺事实按宽档。`ui/styles.cjs` 里
+  `[data-wb-lt900] .wbv-split{grid-template-columns:minmax(0,1fr)}` 这条把两栏压成一栏的
+  规则删除，列表改按 DOM 位置（`.wbv-body>.wbv-list`）布局，不再用宽度阈值选结构。
 - **P4 部分完成**：层级、`dvh` 高度、面板 dialog 已改；`staged-dialog` 的表单弹窗仍在
   overlay 层（属共享件，插件内改会变成第二份实现），软键盘遮挡底栏未做真机验证。
 - **P5 部分完成**：状态页长文已折进 `Disclosure`；设置页只靠全局单列规则，没有独立窄档线框。

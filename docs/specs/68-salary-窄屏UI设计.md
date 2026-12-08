@@ -33,6 +33,16 @@
 
 ## 结论先行
 
+> **判定口径修订（2026-12 第二批）**：本文原先「不声明 `display` 变体、靠一次实测宽度分档」的
+> 结论**已废止**。实测宽度是插件自己拿 `getBoundingClientRect` + `ResizeObserver` 量容器，
+> 与宿主 `packages/shell/client/display.cjs` 的事实采集重复，后台标签页的节流还会让判定失真；
+> 而「变体 = 换组件 = 丢状态」这个顾虑只对「每个变体指向不同壳」成立。现行规范要求所有变体指向
+> **同一个入口组件**（`docs/AGENTS规范/04-UI规范.md` 窄屏红线第 6 条，样板
+> `packages/addons/tasks/client/client.src.cjs`）：宿主解析出 `variant` 只是换 `props.variant`
+> 这个值，组件类型与 `key` 都不变，筛选、展开行、三步表单的状态都还在。因此 `records` / `stats`
+> 各声明 `compact`（`maxWidth: 759`）与 `narrow`（`maxWidth: 519`），组件内读 `props.variant` 得到三档；
+> 同一组数字不再出现在 `ui/common.cjs` 或 `@container wbsal` 的结构性规则里。
+
 1. **窄档不渲染表格，三列也算压扁。** 390px 下「发薪日 / 实发 / 展开」确实塞得下，
    但它要求用户在一个平面里横向对齐读两种口径，还要和月头、工具条、合计抢纵向空间。
    窄档改为「月分区头 + 一笔一条卡」：卡上只留实发金额（`tabular-nums`、右对齐）与一行
@@ -44,10 +54,13 @@
    实现，插件不自己写弹层。
 3. **顶栏一行。** 标题 + 一个主操作（记账）+ 一个「⋯」。原来的「三列裁列 + 月头吸顶 +
    四档压缩」这一整套补丁随表格一起删除，不要再保留「万一」。
-4. **不声明 `display` 变体。** records 的筛选、展开行与三步表单状态都在组件里，变体换组件
-   ＝卸载重挂＝用户填到一半的金额消失；stats 虽然是纯展示、够格，但窄档差异只有三个数值
-   （KPI 列数、默认线数、图表左轴宽），一次实测宽度就够，不值当 `withProps` 丢 `display`、
-   审计基线、设备矩阵三处成本。见 §6。
+4. ~~**不声明 `display` 变体。**~~（已废止，见上方口径修订。）原论证：records 的筛选、展开行与
+   三步表单状态都在组件里，变体换组件＝卸载重挂＝用户填到一半的金额消失；stats 窄档差异只有
+   三个数值，一次实测宽度就够。**但「变体指向同一个入口组件」时组件根本不会换**，状态不会丢，
+   而且一次实测宽度正是本轮被否掉的做法（插件自己 `ResizeObserver` 量容器）。现行做法：
+   `records` / `stats` 各声明 `compact`（`maxWidth: 759`）与 `narrow`（`maxWidth: 519`）两条变体，
+   都指向同一个入口组件，组件内读 `props.variant` 得到三档；`ui/common.cjs` 的 `useBoxWidth`
+   与 `NARROW` / `MIDDLE` 常量已删除。
 
 ---
 
@@ -868,7 +881,7 @@ T1/T2 也建议单独提交——它们会同时改变宽档的滚动行为，�
 | 5 | 月头吸顶 | **吸顶**（`sticky top:0`，列头不吸顶） | 都不吸顶 | **A**。一屏 14 行跨 3–4 个月，不吸顶就永远不知道当前是哪个月；两层吸顶会固定吃掉 48px（占 844 的 5.7%），所以只吸月头 |
 | 6 | 分档机制 | **迁到 `@container wbsal`**（覆盖桌面窄面板） | 保留 `[data-wb-lt*]`（只管 viewport） | **A**。工资最常坏的场景就是窄面板；`data-wb-lt*` 由 viewport 派生，面板挤窄不响应，7 列会被直接裁掉。若采纳 A，`ui/styles.cjs` 里现有四档要一次性迁完，不留两套 |
 
-## 落地状态（2026-12，salary 0.4.31）
+## 落地状态（2026-12，salary 0.4.32）
 
 - **已实现**：`display/variant/density/active` 经共享 `view-props.cjs` 透传；`.wbsal-shell`
   承担 `@container wbsal`，`.wbsal-page` 是唯一滚动叶子；阶梯迁到 1100/760/520 三档，
@@ -879,5 +892,16 @@ T1/T2 也建议单独提交——它们会同时改变宽档的滚动行为，�
 - **与本稿原方案的差异**：本稿「窄档按列裁剪的表格 + 月头吸顶」整套按新红线**废止**——
   容器 ≤760 不再渲染表格，改「月份分区头 + 一笔一条卡片」，点卡进 full 明细抽屉；
   `table-layout:fixed` 与列头压缩只保留在宽档。
+- **形态判定（0.4.32 补）**：`client.src.cjs` 为 `records`/`stats` 声明变体，变体都指回同一个
+  入口组件——`records` 是 `short`(maxHeight 560) / `compact`(maxWidth 759) / `narrow`(maxWidth 519)
+  三条，`stats` 是后两条；顺序上宽度类写在矮屏之后，同分时后写者胜，≤519 落 `narrow`。
+  `ui/common.cjs` 的 `useBoxWidth`（`getBoundingClientRect` + `ResizeObserver`）与
+  `NARROW`/`MIDDLE` 常量删除，改 `levelOf(variant)`（`short` 与 `compact` 同档）；
+  `@container wbsal` 只留像素细节，KPI 列数改由 `.wbsal-kpis-2` 类名驱动。
+  矮屏那条是本轮新增的口径：手机横屏 844×390、矮窗 1280×520 宽度越过 759 但高度只剩三百来像素，
+  三列表格连着月头只看得见两行，因此同样走卡片流；统计页不跟——趋势图在矮屏仍可用。
 - **已知残留**：窄档不做虚拟滚动（记录量级下无必要）；预览 mock 没有 `salary.stats`，
-  统计页窄档由 `packages/addons/salary/test/salary-narrow.test.mjs` 用假数据断言。
+  统计页窄档由 `packages/addons/salary/test/salary-narrow.test.mjs` 用假数据断言；
+  统计页 `views/stats.cjs` 与 `stats-parts.cjs` 各留一处 `getBoundingClientRect()`，
+  只用于把触屏 `pointerdown` 的 `clientX` 换算成图表 x 坐标（取事件目标的 rect），
+  不是量容器定形态，形态审计不拦。
