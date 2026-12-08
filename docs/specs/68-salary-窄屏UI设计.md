@@ -867,3 +867,17 @@ T1/T2 也建议单独提交——它们会同时改变宽档的滚动行为，�
 | 4 | iOS 键盘遮底栏 | **接受**：靠 Enter 契约推进，底栏被遮时用户自行收键盘 | 引入 `visualViewport` 监听或改宿主 viewport meta（`interactive-widget=resizes-content`） | **A**（本期）。B 属于宿主级改动，收益是所有 13 个插件的弹窗，代价是新增运行时依赖与宿主改造；若要做，应单独立项并写进 61 §5.1 |
 | 5 | 月头吸顶 | **吸顶**（`sticky top:0`，列头不吸顶） | 都不吸顶 | **A**。一屏 14 行跨 3–4 个月，不吸顶就永远不知道当前是哪个月；两层吸顶会固定吃掉 48px（占 844 的 5.7%），所以只吸月头 |
 | 6 | 分档机制 | **迁到 `@container wbsal`**（覆盖桌面窄面板） | 保留 `[data-wb-lt*]`（只管 viewport） | **A**。工资最常坏的场景就是窄面板；`data-wb-lt*` 由 viewport 派生，面板挤窄不响应，7 列会被直接裁掉。若采纳 A，`ui/styles.cjs` 里现有四档要一次性迁完，不留两套 |
+
+## 落地状态（2026-12，salary 0.4.31）
+
+- **已实现**：`display/variant/density/active` 经共享 `view-props.cjs` 透传；`.wbsal-shell`
+  承担 `@container wbsal`，`.wbsal-page` 是唯一滚动叶子；阶梯迁到 1100/760/520 三档，
+  全仓 0 条 `@media (max-width…)`；窄档顶栏一行（工资记录 + 年份 + 「⋯」），年份、
+  筛选、更多进面板栈；弹窗窄档 `sheet:isNarrow`，遮罩 `padding:0`、对话框宽 100%，
+  修掉原先 20px 横向溢出；三层滚动收敛为 `.wbctl-dialog-body` 单一滚动区，底栏常驻；
+  统计页 KPI 两列、图表 `left:44`、默认只开应发/实发两条线、触屏点选、tip 钳位。
+- **与本稿原方案的差异**：本稿「窄档按列裁剪的表格 + 月头吸顶」整套按新红线**废止**——
+  容器 ≤760 不再渲染表格，改「月份分区头 + 一笔一条卡片」，点卡进 full 明细抽屉；
+  `table-layout:fixed` 与列头压缩只保留在宽档。
+- **已知残留**：窄档不做虚拟滚动（记录量级下无必要）；预览 mock 没有 `salary.stats`，
+  统计页窄档由 `packages/addons/salary/test/salary-narrow.test.mjs` 用假数据断言。

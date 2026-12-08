@@ -858,3 +858,16 @@ pnpm test:mail
   与 `sheet.cjs` 的 `SheetSurface` 不必在同一插件里混用，mail 只用前者。
 - iOS Safari 上 `a.download` 与 iframe `min-width` 横滑的真实表现需实机；某 WebView 上报
   `pointer:"fine"` + 宽度 980 时 `isCompact` 会错进宽档，这属于 61 §5.2 的描述符层，不是 mail 的补丁。
+
+## 落地状态（2026-12，mail 0.14.0）
+
+- **已实现**：`withProps` 改走共享 `view-props.cjs`，`display` 恢复透传到视图
+  （本稿 §2 指出的断链是这轮的第一件事）；窄档顶栏一行，只有当前文件夹、搜索、
+  「⋯」三个控件，`.wbmlc-chip` 横滑带、常驻搜索框与 `wbmlc-bulkbar` 全部删除；
+  文件夹/账号/范围/未读/服务器搜索整块推进「文件夹与筛选」抽屉；批量动作与确认/失败
+  报告进「更多」抽屉；列表行收成状态、发件人、主题、时间四项。
+- **与本稿原方案的差异**：本稿 §5 的「顶栏两行 + `is-searching` 第二行输入框」按新红线
+  作废，改由搜索图标打开同一抽屉并把焦点放进输入框。
+- **闸门**：`packages/addons/mail/test/narrow-shell.test.mjs`（真注册 + 真渲染）与
+  `scripts/test-mail-compact.mjs`（顶栏一行三件、chip 与搜索框为 0、未读在抽屉里）
+  都已串进 `pnpm test:mail`。
