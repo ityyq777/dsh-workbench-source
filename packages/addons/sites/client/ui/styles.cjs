@@ -193,8 +193,8 @@ module.exports = [
     ".wbs-card-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--wbs-muted)}",
     ".wbs-card-detail{border-top:1px solid var(--wbs-line);padding-top:8px;overflow-x:auto}",
     ".wbs-tree-sheet .wbs-tree{width:auto;height:auto;max-height:none;border:0;background:transparent}",
-    // 窄档不摆分栏：分栏容器转纵向、拖拽把手隐藏（抽屉里才会出现树）。
-    ":where([data-wb-lt900]) .wbsplit{flex-direction:column}:where([data-wb-lt900]) .wbsplit-handle{display:none}",
+    // 形态由 client.src.cjs 的 display 变体裁决：窄档根本不渲染 .wbsplit，所以这里不再写
+    // 「把两栏压成一栏」的兜底规则，只留像素细节。
     /* 窄屏不摆表格，也不把目录树压在列表上方：二级信息一律进抽屉（panel-host）。 */
     ":where([data-wb-lt600]) .wbs-linkrow{grid-template-columns:1fr 1fr}:where([data-wb-lt600]) .wbs-modal{padding:14px}",
     /* 窄屏二期：顶栏两行、卡片操作收敛、面板内行、筛选、多选、整屏表单、统计压高。 */
@@ -316,8 +316,8 @@ module.exports = [
     ":where([data-wb-lt600]) .wbs-empty{padding:24px 12px}",
     // 窄档整屏表单：字段单列、链接行收成一列、保存条贴底并吃安全区。
     ":where([data-wb-lt600]) .wbs-form-body{padding:0 2px 8px}",
-    // 整屏表单是单列任务流：共享分步对话框的两列栅格只服务居中弹窗，这里一律压成一列。
-    ":where([data-wb-lt900]) .wbs-form-panel .wbctl-form{grid-template-columns:1fr}",
-    ":where([data-wb-lt900]) .wbs-form-panel .wbctl-form>.full{grid-column:auto}",
+    // 整屏表单是单列任务流：这张壳只在 compact 变体里挂载，不用再拿宽度阶梯重复裁决一次。
+    ".wbs-form-panel .wbctl-form{grid-template-columns:1fr}",
+    ".wbs-form-panel .wbctl-form>.full{grid-column:auto}",
     ":where([data-wb-lt600]) .wbs-form-foot{padding:10px 2px calc(6px + var(--wb-safe-bottom,0px))}",
   ].concat(require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/scroll-strip.cjs").styles).concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/filter-checklist-styles.cjs")).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles).concat([require("../../../lib/date-picker-styles.cjs")("wbs")]).concat(require("../../../lib/icon-toggle.cjs").styles).concat(require("../../../lib/split-panel.cjs").styles).concat(require("../../../lib/panel-host.cjs").styles).join("\n");

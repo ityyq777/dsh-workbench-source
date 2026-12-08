@@ -33,8 +33,12 @@ const sites = [
   },
 ];
 
-/** 最小渲染环境：够跑一遍 SitesViewBody 的渲染分支。 */
-function harness(display) {
+/**
+ * 最小渲染环境：够跑一遍 SitesViewBody 的渲染分支。
+ * 只收 variant：形态由宿主按 client.src.cjs 的 display 声明裁决，组件不再读 display；
+ * 这里故意固定传一份「宽档、细指针」描述符，用来证明判定确实只看 variant。
+ */
+function harness(variant) {
   const h = (type, props, ...kids) => ({ type, props: props || {}, kids: kids.flat(Infinity).filter((x) => x != null) });
   let idx = 0;
   const slots = [];
@@ -59,7 +63,12 @@ function harness(display) {
     },
   };
   // 一轮渲染 = 渲染 + 跑副作用 + 等异步数据回来，最多四轮。
-  const render = () => { idx = 0; effects = []; return SitesViewBody({ h, React, api, display, lang: "zh", cfg: {} }); };
+  const render = () => {
+    idx = 0;
+    effects = [];
+    const display = { width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" };
+    return SitesViewBody({ h, React, api, variant, display, lang: "zh", cfg: {} });
+  };
   const paint = async () => {
     let tree = render();
     for (let round = 0; round < 4; round += 1) {
@@ -80,11 +89,24 @@ const byClass = (tree, cls) => walk(tree).filter((n) => String(n.props?.classNam
 const textOf = (n) => (typeof n === "string" || typeof n === "number" ? String(n) : kidsOf(n).map(textOf).join(""));
 const panelStore = (tree) => walk(tree).find((n) => n.props && n.props.store && typeof n.props.store.push === "function").props.store;
 
-test("窄档主平面不放目录树，目录只在抽屉里出现", async () => {
-  const tree = await harness({ pointer: "coarse", width: 390, height: 844 }).paint();
+test("variant 缺省或为 default 时保持宽档：目录树 + 表格两栏", async () => {
+  for (const variant of [undefined, "default"]) {
+    const tree = await harness(variant).paint();
+    assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-layout"], "wide", "缺省变体不能回落到窄档");
+    const split = walk(tree).find((n) => n.props && n.props.left && n.props.right);
+    assert.ok(split, "宽档由共享分栏壳承载左右两栏");
+    assert.equal(byClass(split.props.left, "wbs-tree").length, 1, "左栏是目录树");
+    assert.equal(byClass(split.props.right, "wbs-table").length, 1, "右栏是表格");
+    assert.equal(byClass(tree, "wbs-card").length, 0, "宽档不渲染卡片流");
+  }
+});
+
+test("compact 变体：主平面不放目录树与表格，目录只在抽屉里出现", async () => {
+  const tree = await harness("compact").paint();
   assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-layout"], "compact");
   assert.equal(byClass(tree, "wbs-tree").length, 0, "主平面不得摆目录树");
-  assert.equal(byClass(tree, "wbsplit").length, 0, "窄档不摆分栏");
+  assert.equal(byClass(tree, "wbs-table").length, 0, "窄档不渲染表格");
+  assert.equal(walk(tree).filter((n) => n.props && n.props.left && n.props.right).length, 0, "窄档不挂共享分栏");
   // 抽屉里才有树：从「⋯」菜单打开目录时，左树被整棵推入面板栈。
   const store = panelStore(tree);
   const menuRow = byClass(tree, "wbs-panelrow");
@@ -93,7 +115,7 @@ test("窄档主平面不放目录树，目录只在抽屉里出现", async () =>
 });
 
 test("窄档顶栏只有一行：路径 + 搜索 + 更多", async () => {
-  const tree = await harness({ pointer: "coarse", width: 390, height: 844 }).paint();
+  const tree = await harness("compact").paint();
   const topbar = byClass(tree, "wbs-topbar");
   assert.equal(topbar.length, 1, "顶栏只渲染一条");
   assert.ok(String(topbar[0].props.className).includes("wbs-topbar-slim"), "窄档用单行顶栏");
@@ -106,7 +128,7 @@ test("窄档顶栏只有一行：路径 + 搜索 + 更多", async () => {
 });
 
 test("窄档卡片只有一个操作入口，点整卡进整屏抽屉", async () => {
-  const env = harness({ pointer: "coarse", width: 390, height: 844 });
+  const env = harness("compact");
   const tree = await env.paint();
   const cards = byClass(tree, "wbs-card");
   assert.equal(cards.length, 2, "每条站点一张卡片");
@@ -127,7 +149,7 @@ test("窄档卡片只有一个操作入口，点整卡进整屏抽屉", async ()
 });
 
 test("「⋯」抽屉是底部半屏，逐行一个动作", async () => {
-  const env = harness({ pointer: "coarse", width: 390, height: 844 });
+  const env = harness("compact");
   const tree = await env.paint();
   const store = panelStore(tree);
   const moreBtn = byClass(tree, "wbs-topbar-slim").flatMap((n) => walk(n))
@@ -144,7 +166,7 @@ test("「⋯」抽屉是底部半屏，逐行一个动作", async () => {
 });
 
 test("目录抽屉里选中即关，并把「全部站点」摆成第一行", async () => {
-  const env = harness({ pointer: "coarse", width: 390, height: 844 });
+  const env = harness("compact");
   const tree = await env.paint();
   const store = panelStore(tree);
   const moreBtn = byClass(tree, "wbs-topbar-slim").flatMap((n) => walk(n))

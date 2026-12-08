@@ -1,7 +1,22 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.21.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.21.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.21.1 — 2026-12-08
+
+- 窄屏形态判定改走宿主声明式变体（视觉与交互结果不变，仍是窄档「一行顶栏 + 卡片流 + 二级信息
+  进抽屉」、宽档「目录树 + 表格」）：
+  - `client.src.cjs` 给「记录」「统计」两个视图声明
+    `display: [{ id: "compact", when: { maxWidth: 899 }, component: 入口 }]`，两条变体都指向各自
+    的入口组件（`SitesView` 与新增的 `var SitesStatsView`），由宿主 `view-outlet` 调
+    `resolveVariant` 决定换哪棵树；899 与宿主宽度阶梯 `[data-wb-lt900]` 同档，阈值只写这一次。
+  - `views/sites-body.cjs` 与 `views/stats.cjs` 的窄档判据从 `DV.isCompact(props.display)` 改为
+    `props.variant === "compact"`，组件不再自己量宽度或按指针类型推断形态；共享判据的 require 一并去掉。
+  - `ui/styles.cjs` 删掉 `:where([data-wb-lt900]) .wbsplit{flex-direction:column}` 与
+    `.wbsplit-handle{display:none}` 这类「把宽档两栏压平」的规则：窄档由变体裁决、根本不渲染分栏。
+    整屏表单本就在 compact 壳里挂载，其两列栅格的压平规则改成无条件，不再重复一次宽度阈值。
+  - 其余 `[data-wb-lt*]` 只保留间距、字号、点击区、卡片折行这类像素细节。
 
 ## 1.21.0 — 2026-12-08
 

@@ -1,6 +1,6 @@
 // 站点记录页主体：目录树 + 顶栏 + 列表 + 面板栈 + 弹窗装配。
-// 窄档（display-variants 判出来的那一档，样式用 :where([data-wb-lt600])）把目录与筛选收进
-// 面板栈、表格换卡片；宽档仍是可拖拽的左右分栏 + 六列表格。两侧共用同一份取数与操作。
+// 窄档（宿主按 client.src.cjs 的 display 声明裁决出 variant:"compact"，样式用 :where([data-wb-lt600])）
+// 把目录与筛选收进面板栈、表格换卡片；宽档仍是可拖拽的左右分栏 + 六列表格。两侧共用同一份取数与操作。
 var React = require("react");
 var h = React.createElement;
 var useState = React.useState;
@@ -8,9 +8,8 @@ var useEffect = React.useEffect;
 var useRef = React.useRef;
 var IT = require("../../../lib/icon-toggle.cjs");
 var SP = require("../../../lib/split-panel.cjs");
-// 窄档的屏 + 面板栈与窄档判据都走共享层，插件不自己量视口。
+// 窄档的屏 + 面板栈走共享层；形态由宿主 view-outlet 按声明裁决，插件不自己量视口。
 var PS = require("../../../lib/panel-host.cjs");
-var DV = require("../../../lib/display-variants.cjs");
 var kit = require("../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
@@ -238,7 +237,8 @@ function SitesViewBody(props) {
   }
 
   // 窄档只有整屏表单（面板自带 footer 保存条）；宽档仍弹居中分步对话框。
-  var compact = DV.isCompact(props.display);
+  // 判据只读宿主解析出的变体 id：宽度阈值只写在 client.src.cjs 的 display 声明里一次。
+  var compact = props.variant === "compact";
   var panels = useRef(null);
   if (!panels.current) panels.current = PS.createStore();
   var tagsVisible = tagOn && hostHasAddon("wb-addon-tags");

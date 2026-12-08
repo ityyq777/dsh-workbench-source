@@ -1588,22 +1588,6 @@ var require_config_client = __commonJS({
   }
 });
 
-// wb-shared:display-variants
-var require_display_variants = __commonJS({
-  "wb-shared:display-variants"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["display-variants"];
-  }
-});
-
 // wb-shared:scroll-strip
 var require_scroll_strip = __commonJS({
   "wb-shared:scroll-strip"(exports2, module2) {
@@ -1627,7 +1611,6 @@ var require_stats = __commonJS({
     var h2 = React2.createElement;
     var charts = require_charts();
     var configClient = require_config_client();
-    var DV = require_display_variants();
     var ScrollStrip = require_scroll_strip().ScrollStrip;
     var COPY = {
       zh: {
@@ -1783,7 +1766,7 @@ var require_stats = __commonJS({
       var ch = React2.useMemo(function() {
         return charts.makeCharts("wbs");
       }, []);
-      var compact = DV.isCompact(props.display);
+      var compact = props.variant === "compact";
       function pick(all, keep) {
         if (!compact) return all;
         return all.filter(function(c) {
@@ -4765,7 +4748,6 @@ var require_sites_body = __commonJS({
     var IT2 = require_icon_toggle();
     var SP2 = require_split_panel();
     var PS = require_panel_host();
-    var DV = require_display_variants();
     var kit = require_kit();
     var Icon2 = kit.Icon;
     var text = kit.text;
@@ -5030,7 +5012,7 @@ var require_sites_body = __commonJS({
           }) : null
         );
       }
-      var compact = DV.isCompact(props.display);
+      var compact = props.variant === "compact";
       var panels = useRef(null);
       if (!panels.current) panels.current = PS.createStore();
       var tagsVisible = tagOn && hostHasAddon("wb-addon-tags");
@@ -5790,8 +5772,8 @@ var require_styles = __commonJS({
       ".wbs-card-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--wbs-muted)}",
       ".wbs-card-detail{border-top:1px solid var(--wbs-line);padding-top:8px;overflow-x:auto}",
       ".wbs-tree-sheet .wbs-tree{width:auto;height:auto;max-height:none;border:0;background:transparent}",
-      // 窄档不摆分栏：分栏容器转纵向、拖拽把手隐藏（抽屉里才会出现树）。
-      ":where([data-wb-lt900]) .wbsplit{flex-direction:column}:where([data-wb-lt900]) .wbsplit-handle{display:none}",
+      // 形态由 client.src.cjs 的 display 变体裁决：窄档根本不渲染 .wbsplit，所以这里不再写
+      // 「把两栏压成一栏」的兜底规则，只留像素细节。
       /* 窄屏不摆表格，也不把目录树压在列表上方：二级信息一律进抽屉（panel-host）。 */
       ":where([data-wb-lt600]) .wbs-linkrow{grid-template-columns:1fr 1fr}:where([data-wb-lt600]) .wbs-modal{padding:14px}",
       /* 窄屏二期：顶栏两行、卡片操作收敛、面板内行、筛选、多选、整屏表单、统计压高。 */
@@ -5913,9 +5895,9 @@ var require_styles = __commonJS({
       ":where([data-wb-lt600]) .wbs-empty{padding:24px 12px}",
       // 窄档整屏表单：字段单列、链接行收成一列、保存条贴底并吃安全区。
       ":where([data-wb-lt600]) .wbs-form-body{padding:0 2px 8px}",
-      // 整屏表单是单列任务流：共享分步对话框的两列栅格只服务居中弹窗，这里一律压成一列。
-      ":where([data-wb-lt900]) .wbs-form-panel .wbctl-form{grid-template-columns:1fr}",
-      ":where([data-wb-lt900]) .wbs-form-panel .wbctl-form>.full{grid-column:auto}",
+      // 整屏表单是单列任务流：这张壳只在 compact 变体里挂载，不用再拿宽度阶梯重复裁决一次。
+      ".wbs-form-panel .wbctl-form{grid-template-columns:1fr}",
+      ".wbs-form-panel .wbctl-form>.full{grid-column:auto}",
       ":where([data-wb-lt600]) .wbs-form-foot{padding:10px 2px calc(6px + var(--wb-safe-bottom,0px))}"
     ].concat(require_sticky_bar().styles, require_scroll_strip().styles).concat(require_stepper().styles, require_staged_dialog().styles).concat(require_filter_checklist_styles()).concat(require_client_base_styles().secretFieldStyles).concat([require_date_picker_styles()("wbs")]).concat(require_icon_toggle().styles).concat(require_split_panel().styles).concat(require_panel_host().styles).join("\n");
   }
@@ -5940,6 +5922,7 @@ var staged = require_staged_dialog();
   var React2 = require("react");
   var h2 = React2.createElement;
   var statsView = require_stats();
+  var SitesStatsView = statsView.SitesStatsView;
   var configClient = require_config_client();
   var kit = require_kit();
   var icons = kit.icons, Icon2 = kit.Icon, tabIcon = kit.tabIcon;
@@ -5970,11 +5953,28 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.21.0",
+    version: "1.21.1",
     icon: icons.ICONS["globe"],
     views: [
-      { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },
-      { id: "sites", icon: tabIcon("globe"), title: { zh: "\u8BB0\u5F55", en: "Records" }, component: SitesView }
+      // 形态声明：两个视图都会换整棵树（记录页宽档两栏 → 窄档卡片流；统计表宽档全列 → 窄档两列），
+      // 所以交给宿主的 view-outlet 调 resolveVariant 裁决，入口组件只读 props.variant 挑壳。
+      // 两条变体都指向同一个入口组件（记录页是 SitesView、统计页是 SitesStatsView）——把窄档壳本身
+      // 当 component 会让宿主只透传 viewProps、拿不到视图自己的数据层，直接白屏。
+      // 899 对应宿主宽度阶梯 [data-wb-lt900]（宽度 <900 时存在），阈值只在声明里出现这一次。
+      {
+        id: "stats",
+        icon: tabIcon("chart"),
+        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        component: SitesStatsView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: SitesStatsView }]
+      },
+      {
+        id: "sites",
+        icon: tabIcon("globe"),
+        title: { zh: "\u8BB0\u5F55", en: "Records" },
+        component: SitesView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: SitesView }]
+      }
     ]
   });
   module.exports = { name: "dsh-workbench-sites", inject: [], apply: function() {

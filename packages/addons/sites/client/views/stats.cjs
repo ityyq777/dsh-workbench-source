@@ -5,7 +5,6 @@ var charts = require("../stats/charts.cjs");
 // 配置走宿主配置中心共享模块，插件不再保留自己的配置视图。
 var configClient = require("../../../lib/config-client.cjs");
 // 窄屏排行表在视图内筛列：共享 DataTable 不认「紧凑」参数，列集合由调用方决定。
-var DV = require("../../../lib/display-variants.cjs");
 var ScrollStrip = require("../../../lib/scroll-strip.cjs").ScrollStrip;
 
 var COPY = {
@@ -86,7 +85,8 @@ function SitesStatsBody(props) {
   var cfgSections = Array.isArray(cfg["stats.sections"]) ? cfg["stats.sections"] : null;
   function sectionOn(key) { return !cfgSections || cfgSections.indexOf(key) >= 0; }
   var ch = React.useMemo(function () { return charts.makeCharts("wbs"); }, []);
-  var compact = DV.isCompact(props.display);
+  // 形态由宿主按 client.src.cjs 的 display 声明裁决，这里只认变体 id，不再自己按宽度判断。
+  var compact = props.variant === "compact";
   // 窄档屏宽只够两列：名称列 + 一个能说明问题的数字/时间列，其余下放到宽档看。
   function pick(all, keep) {
     if (!compact) return all;
