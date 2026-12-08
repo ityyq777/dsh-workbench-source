@@ -81,7 +81,8 @@ test("明文框的眼睛是 type=button，不会提交表单", () => {
 
 test("小眼睛只有一份实现：vault 私有版本已删除，凭据页与主口令框都引用共享控件", () => {
   assert.equal(fs.existsSync(path.join(dir, "ui/secret-field.cjs")), false);
-  const vaultFiles = ["views/secrets.cjs", "views/status.cjs", "ui/ask-passphrase.cjs"];
+  // 凭据页的密码框在抽出的表单弹层里（views/secrets-form.cjs），扫这份而不是列表页。
+  const vaultFiles = ["views/secrets-form.cjs", "views/status.cjs", "ui/ask-passphrase.cjs"];
   for (const f of vaultFiles) {
     const src = fs.readFileSync(path.join(dir, f), "utf8");
     assert.match(src, /lib\/secret-field\.cjs/, `${f} 未引用共享控件`);
@@ -140,7 +141,9 @@ test("保存路径只写 meta.note，不再写 username/url", () => {
 });
 
 test("凭据弹窗不再兼任凭据集归属：两步、无勾选、保存不碰挂载", () => {
-  const src = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  // 表单弹层单独一份（views/secrets-form.cjs）：两步校验的断言要扫这两个文件。
+  const src = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8")
+    + fs.readFileSync(path.join(dir, "views/secrets-form.cjs"), "utf8");
   // 凭据集归属只在凭据集页完成（vault.setAttachSecret / setDetachSecret 由凭据集页与详情页调用）
   assert.doesNotMatch(src, /所属凭据集（可多选）/, "弹窗里不再有凭据集勾选");
   assert.doesNotMatch(src, /wbv-check-list/, "勾选清单的渲染一并删掉");
@@ -239,7 +242,8 @@ test("凭据集页：不再选凭据集类型/填账号；凭据弹窗的类型�
   assert.doesNotMatch(sets, /K\.kindChecks/, "凭据集弹窗不再有类型多选");
   assert.doesNotMatch(sets, /kinds: \["password"\]/, "不再有新建凭据的默认类型");
 
-  const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8")
+    + fs.readFileSync(path.join(dir, "views/secrets-form.cjs"), "utf8");
   assert.match(secrets, /类型（可多选）/);
   assert.match(secrets, /K\.kindChecks/);
   assert.match(secrets, /类型至少要选一个/);
@@ -623,8 +627,11 @@ test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边�
   assert.match(vaultLib, /slots: \["item\.actions"\]/);
 
   // 站点客户端按行数规范拆成入口 + kit + views，插槽贡献搬到了 views/sites-body.cjs：断言扫整个目录。
+  // 插槽落点会随站点页的拆分在 client 目录里搬家，所以扫整个目录，不列死文件名。
   const sitesClientDir = path.join(process.cwd(), "packages/addons/sites/client");
-  const sitesClient = ["client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]
+  const sitesClient = fs.readdirSync(sitesClientDir, { recursive: true })
+    .map(String)
+    .filter((f) => f.endsWith(".cjs"))
     .map((f) => fs.readFileSync(path.join(sitesClientDir, f), "utf8"))
     .join("\n");
   assert.match(sitesClient, /h\(Slot, \{\s*slot: "item\.actions",\s*item: \{ kind: "site", id: s\.id, title: s\.siteName \}/);
@@ -691,6 +698,9 @@ test("编辑凭据：回填当前明文、清空被拦下、关闭即清除", as
   await flush();
   tree = view.paint();
 
+  rowButton(tree).props.onClick();
+  await flush();
+  tree = view.paint();
   button(tree, "编辑").props.onClick();
   await flush(); // 回填是异步的
   tree = view.paint();
@@ -897,7 +907,7 @@ test("图标体系四档：14/16/20/28 只在 ui/icons.cjs 定义，别名缺省
 
   // 视图里不写死像素：vault 客户端只允许传档位名或 SIZES 里的值。
   const dir = new URL("../client/", import.meta.url);
-  for (const rel of ["views/secrets.cjs", "views/sets.cjs", "views/groups.cjs", "views/status.cjs", "views/config.cjs", "ui/page.cjs", "ui/dialog.cjs", "ui/notice.cjs", "ui/kinds.cjs"]) {
+  for (const rel of ["views/secrets.cjs", "views/secrets-form.cjs", "views/sets.cjs", "views/groups.cjs", "views/status.cjs", "views/config.cjs", "ui/page.cjs", "ui/dialog.cjs", "ui/notice.cjs", "ui/kinds.cjs"]) {
     const src = fs.readFileSync(new URL(rel, dir), "utf8");
     assert.doesNotMatch(src, /size: \d/, rel + " 里出现了写死的图标像素");
   }
@@ -970,4 +980,154 @@ test("提示条四态带语义图标，样式复用主题 token", () => {
   assert.match(styles, /\.wbv-item:hover\{/, "列表项要有 hover 反馈");
   assert.match(styles, /\.wbv-item:focus-visible\{/, "列表项要有键盘焦点环");
   assert.match(styles, /\.wbv-item:disabled\{/, "不可用的列表项要有禁用态");
+});
+
+/** 安全测试用的最小 document：面板栈会注册 keydown / visibilitychange，并读 body 做滚动锁。 */
+function installFakeDocument() {
+  const listeners = new Map();
+  const doc = {
+    hidden: false,
+    activeElement: null,
+    documentElement: {},
+    body: {
+      style: {},
+      attrs: {},
+      setAttribute(name, value) { this.attrs[name] = value; },
+      removeAttribute(name) { delete this.attrs[name]; },
+    },
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push(fn);
+    },
+    removeEventListener(type, fn) {
+      const list = listeners.get(type) || [];
+      const at = list.indexOf(fn);
+      if (at >= 0) list.splice(at, 1);
+    },
+    querySelector() { return null; },
+    emit(type) { (listeners.get(type) || []).slice().forEach((fn) => fn({ type: type })); },
+  };
+  const prev = Object.getOwnPropertyDescriptor(globalThis, "document");
+  Object.defineProperty(globalThis, "document", { value: doc, configurable: true, writable: true });
+  return {
+    doc: doc,
+    restore() {
+      if (prev) Object.defineProperty(globalThis, "document", prev);
+      else delete globalThis.document;
+    },
+  };
+}
+
+function installClipboard(writeText) {
+  const prev = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "navigator", {
+    value: { clipboard: { writeText: writeText } },
+    configurable: true,
+    writable: true,
+  });
+  return {
+    restore() {
+      if (prev) Object.defineProperty(globalThis, "navigator", prev);
+      else delete globalThis.navigator;
+    },
+  };
+}
+
+/** 窄档列表里的可点整行（一条凭据一张卡），用来进入详情抽屉。 */
+function rowButton(tree) {
+  return walk(tree, []).filter(function (n) {
+    return n.type === "button" && String(n.props.className || "").split(/\s+/).indexOf("wbv-card-btn") >= 0;
+  })[0] || null;
+}
+
+/** 挂一个解锁态、有一条凭据的凭据页，供三条安全行为测试共用。 */
+async function mountRevealable() {
+  const row = { id: "sec_1", name: "工作邮箱", kinds: ["password"], meta: "{}", updatedAt: 1700000000000 };
+  const api = {
+    call(action) {
+      if (action === "vault.secretList") return Promise.resolve({ ok: true, result: { items: [row] } });
+      if (action === "vault.status") return Promise.resolve({ ok: true, result: { locked: false } });
+      if (action === "vault.secretReveal") return Promise.resolve({ ok: true, result: { secret: "p@ss" } });
+      return Promise.resolve({ ok: true, result: { items: [] } });
+    },
+  };
+  const view = mountSecrets(api);
+  view.paint();
+  await flush();
+  view.paint();
+  await flush();
+  let tree = view.paint();
+  // 窄档：点整行进详情抽屉，再在 footer 点「查看明文」开明文抽屉。
+  rowButton(tree).props.onClick();
+  await flush();
+  tree = view.paint();
+  button(tree, "查看明文").props.onClick();
+  await flush();
+  return { view: view, row: row };
+}
+
+test("明文 30 秒自动隐藏：倒计时逐秒可见，到点收回并提示", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "setInterval"] });
+  const { view } = await mountRevealable();
+  let tree = view.paint();
+  assert.match(texts(tree), /p@ss/, "弹层里先看得到明文");
+  assert.match(texts(tree), /明文将在 30 秒后自动隐藏/, "倒计时一开始是 30 秒");
+
+  t.mock.timers.tick(1000);
+  tree = view.paint();
+  assert.match(texts(tree), /明文将在 29 秒后自动隐藏/, "倒计时每秒刷新");
+
+  t.mock.timers.tick(29000);
+  tree = view.paint();
+  assert.doesNotMatch(texts(tree), /p@ss/, "30 秒到点必须收回明文");
+  assert.match(texts(tree), /明文已自动隐藏/, "收回后要留一句提示");
+
+  // 再点开一次，仍然从 30 秒重新计：自动隐藏不是一次性的。
+  button(tree, "查看").props.onClick();
+  await flush();
+  tree = view.paint();
+  assert.match(texts(tree), /明文将在 30 秒后自动隐藏/, "重新打开重新计满 30 秒");
+});
+
+test("切到后台立即收回明文，不等倒计时", async () => {
+  const fake = installFakeDocument();
+  try {
+    const { view } = await mountRevealable();
+    let tree = view.paint();
+    assert.match(texts(tree), /p@ss/, "打开时看得到明文");
+
+    fake.doc.hidden = true;
+    fake.doc.emit("visibilitychange");
+    await flush();
+    tree = view.paint();
+    assert.doesNotMatch(texts(tree), /p@ss/, "切后台必须立即收回明文");
+    assert.match(texts(tree), /切换到后台，明文已收回/, "要说明为什么收回了");
+  } finally {
+    fake.restore();
+  }
+});
+
+test("复制写剪贴板，「清空剪贴板」写空串", async () => {
+  const written = [];
+  const clip = installClipboard(function (text) {
+    written.push(text);
+    return Promise.resolve();
+  });
+  try {
+    const { view } = await mountRevealable();
+    let tree = view.paint();
+    button(tree, "复制").props.onClick();
+    await flush();
+    tree = view.paint();
+    assert.deepEqual(written, ["p@ss"], "复制要真的写入明文");
+    assert.match(texts(tree), /已复制/, "复制成功要有提示");
+
+    button(tree, "清空剪贴板").props.onClick();
+    await flush();
+    tree = view.paint();
+    assert.equal(written[written.length - 1], "", "清空按钮要写空串");
+    assert.match(texts(tree), /剪贴板已清空/, "清空成功要有提示");
+  } finally {
+    clip.restore();
+  }
 });

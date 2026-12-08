@@ -45,10 +45,12 @@ test("messages.cjs 与 message-rows.cjs 用到的 wbml-* 类都有样式规则",
   assert.deepEqual(missing, [], "缺样式的类：" + missing.join(", "));
 });
 
-test("样式表是三栏栅格 + 900px 单列降级", () => {
+test("样式表是三栏栅格 + 窄档单列降级", () => {
   assert.match(styleText, /\.wbml-layout\{[^}]*grid-template-columns:300px minmax\(0,1fr\)/);
   assert.match(styleText, /\.wbml-layout\.has-detail\{[^}]*minmax\(360px,520px\)/);
-  assert.match(styleText, /@media \(max-width:900px\)\{[\s\S]{0,600}?\.wbml-layout/);
+  // 降级不再用 @media，改由宿主下发的 :where([data-wb-lt900]) 属性选择器触发
+  assert.match(styleText, /:where\(\[data-wb-lt900\]\) \.wbml-layout/);
+  assert.match(styleText, /:where\(\[data-wb-lt900\]\) \.wbml-layout(?:\.has-detail)?\{[^}]*flex-direction:column/);
   assert.match(styleText, /\.wbml-pane-head\{[^}]*position:sticky/);
   // 未读/已读不再靠左侧色条，改由状态图标 + 字重 + 颜色三重线索区分
   assert.match(styleText, /\.wbml-st\{[^}]*color:var\(--wb-accent/);
@@ -60,7 +62,7 @@ test("样式表是三栏栅格 + 900px 单列降级", () => {
   assert.equal(grids.length, 3, "三套行栅格都要有 st 图标区");
   // 新增的布局块只走 --wb-* token：掐出这一段，去掉 var() 的兜底色后不应再有硬编码色
   const start = styleText.indexOf(".wbml-layout{");
-  const end = styleText.indexOf("@media (max-width:1180px)");
+  const end = styleText.indexOf(":where([data-wb-lt900]) .wbml-layout");
   assert.ok(start > 0 && end > start, "布局样式块定位失败");
   const block = styleText.slice(start, end).replace(/var\([^)]*\)/g, "");
   assert.deepEqual(block.match(/#[0-9a-fA-F]{3,8}/g) || [], []);

@@ -13,6 +13,13 @@ module.exports = function Stats(props) {
   // 图表基件按自己的前缀注入样式：.wbsalc-*，与页面外壳的 .wbsal-* 互不干扰。
   var ch = React.useMemo(function () { return charts.makeCharts("wbsalc"); }, []);
 
+  // 分档按容器实测宽度（0 表示还没量到，保持宽档默认，测试环境没有 ResizeObserver 也不会翻转）。
+  var shellRef = React.useRef ? React.useRef(null) : { current: null };
+  var boxWidth = C.useBoxWidth(React, shellRef);
+  var narrow = boxWidth > 0 && boxWidth <= C.NARROW;
+  // 折线左边距：窄档 44 就够放下「1.2万」这类四位刻度，宽档保持 60。
+  var axisLeft = narrow ? 44 : 60;
+
   var yearState = React.useState(props.initialYear || new Date().getFullYear());
   var year = yearState[0], setYear = yearState[1];
   var basisState = React.useState(props.initialBasis || "arrival");
@@ -52,6 +59,14 @@ module.exports = function Stats(props) {
   ];
   var visibleState = React.useState(Object.assign({ netPay: true, grossPay: true, basePay: true, performancePay: true, allowance: true, performanceBonus: true }, props.initialVisible || {}));
   var visible = visibleState[0];
+  // 窄档六条线挤在一起读不出数：首次量到窄容器时默认只留实发/应发两条。
+  // 用户手动开关过就不再自动改（autoNarrow 只置一次）；测试传 initialVisible 时也不动。
+  var autoNarrowRef = React.useRef ? React.useRef(false) : { current: false };
+  React.useEffect(function () {
+    if (!narrow || autoNarrowRef.current || props.initialVisible) return;
+    autoNarrowRef.current = true;
+    visibleState[1]({ netPay: true, grossPay: true, basePay: false, performancePay: false, allowance: false, performanceBonus: false });
+  }, [narrow]);
   function toggleIn(state, series) {
     return function (key) {
       var next = {};
@@ -98,6 +113,20 @@ module.exports = function Stats(props) {
   function monthOfIndex(index) {
     if (index === null || index === undefined || !recordedMonths[index]) return null;
     return recordedMonths[index].month;
+  }
+
+  // 共享 Trend 只认鼠标悬停（onMouseEnter/onMouseLeave）；触屏要在外层补一次点选：
+  // 按 x 换算成最近的点的下标，落在绘图区外就清除提示。
+  function pointerPick(rows, left, onHover) {
+    return function (event) {
+      if (event.pointerType === "mouse" || !onHover || !rows.length) return;
+      var host = event.currentTarget.getBoundingClientRect();
+      var usable = host.width - left - 12;
+      if (usable <= 0) return;
+      var ratio = (event.clientX - host.left - left) / usable;
+      if (ratio < -0.05 || ratio > 1.05) { onHover(null); return; }
+      onHover(Math.round(Math.max(0, Math.min(1, ratio)) * (rows.length - 1)));
+    };
   }
 
   function sumSeries() {
@@ -188,7 +217,7 @@ module.exports = function Stats(props) {
 
     // ① 年度趋势：跨全部有记录的年份，不随顶部年份切换而变。
     sections.push(P.trendCard({
-      h: h, CH: ch, lang: props.lang, title: "年度趋势",
+      h: h, CH: ch, lang: props.lang, left: axisLeft, title: "年度趋势",
       note: "全部年份 · 三条线均按" + amountLabel,
       series: SUM_SERIES, rows: yearlyRows, visible: yearVisibleState[0],
       onToggle: toggleIn(yearVisibleState, SUM_SERIES),
@@ -214,7 +243,7 @@ module.exports = function Stats(props) {
 
     // ② 季度趋势：只画真实有记录的季度，未过完的季度不补 0。
     sections.push(P.trendCard({
-      h: h, CH: ch, lang: props.lang, title: "季度趋势",
+      h: h, CH: ch, lang: props.lang, left: axisLeft, title: "季度趋势",
       note: "最近 8 个有记录的季度",
       series: SUM_SERIES, rows: quarterRows, visible: quarterVisibleState[0],
       onToggle: toggleIn(quarterVisibleState, SUM_SERIES),
@@ -262,7 +291,7 @@ module.exports = function Stats(props) {
 
       // ⑤ 月度六线：六条线可单独开关。
       sections.push(P.trendCard({
-        h: h, CH: ch, lang: props.lang, title: "月度趋势对比",
+        h: h, CH: ch, lang: props.lang, left: axisLeft, title: "月度趋势对比",
         note: "六条口径线",
         series: LINE_SERIES, rows: recordedMonths, visible: visible,
         onToggle: toggleIn(visibleState, LINE_SERIES),
@@ -298,9 +327,9 @@ module.exports = function Stats(props) {
             h("b", null, money(amount)),
             h("em", null, "占社保与个税 " + share + "%"));
         })),
-        h("div", { className: "wbsal-linechart" }, h(ch.Trend, {
+        h("div", { className: "wbsal-linechart", onPointerDown: pointerPick(recordedMonths, axisLeft, function (index) { socialHoverState[1](monthOfIndex(index)); }) }, h(ch.Trend, {
           data: recordedMonths, series: DEDUCT_SERIES.map(function (m) { return { key: m.key, label: m.label, className: m.tone, color: P.TONE_COLOR[m.tone] }; }),
-          lang: props.lang, height: 200, showLegend: false,
+          lang: props.lang, height: 200, left: axisLeft, showLegend: false,
           visible: socialVisible, active: monthIndexOf(socialHoverState[0]),
           onHover: function (index) { socialHoverState[1](monthOfIndex(index)); },
           format: money,
@@ -317,7 +346,7 @@ module.exports = function Stats(props) {
 
       // ⑦ 同比：今年 vs 去年同月，按实发/应发口径。
       sections.push(P.trendCard({
-        h: h, CH: ch, lang: props.lang, title: "同比对照",
+        h: h, CH: ch, lang: props.lang, left: axisLeft, title: "同比对照",
         note: year + " 年 vs " + (year - 1) + " 年",
         series: YOY_SERIES, rows: yoyRows, visible: yoyVisibleState[0],
         onToggle: toggleIn(yoyVisibleState, YOY_SERIES),
@@ -376,8 +405,9 @@ module.exports = function Stats(props) {
     body = h("div", { className: "wbsal-stack" }, sections);
   }
 
-  return h("div", { className: "wbsal-page" },
-    h("div", { className: "wbsal-toolbar wbsal-toolbar-plain" },
+  return h("div", { className: "wbsal-shell", ref: shellRef },
+    h("div", { className: "wbsal-page" },
+      h("div", { className: "wbsal-toolbar wbsal-toolbar-plain" },
       h("div", { className: "wbsal-toolbar-end" },
         h("div", { className: "wbsal-metric", role: "group", "aria-label": "工资归月口径" },
           [["arrival", "按到账月"], ["income", "按所属月"]].map(function (option) {
@@ -396,5 +426,5 @@ module.exports = function Stats(props) {
       ? h(C.Notice, { h: h, text: "全部年份共 " + data.unassignedRecords + " 笔工资未填写所属期，未计入所属月统计。" })
       : null,
     data && (data.year !== year || data.basis !== basis) ? null : body,
-    load.error ? h(C.Notice, { h: h, kind: "error", text: load.error }) : null);
+    load.error ? h(C.Notice, { h: h, kind: "error", text: load.error }) : null));
 };

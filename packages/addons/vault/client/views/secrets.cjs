@@ -16,12 +16,11 @@ var P = require("../ui/page.cjs");
 var AskPassphrase = require("../ui/ask-passphrase.cjs");
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var Dialog = require("../ui/dialog.cjs").Dialog;
-var FormDialog = require("../ui/dialog.cjs").FormDialog;
 var iconLabel = require("../../../lib/icon-label.cjs");
-var SecretField = require("../../../lib/secret-field.cjs");
-var Switch = require("../../../lib/switch.cjs").Switch;
 var Lock = require("../ui/lock.cjs");
+var Panel = require("../ui/panel.cjs");
 var Reveal = require("../ui/reveal.cjs");
+var renderSecretForm = require("./secrets-form.cjs").renderSecretForm;
 
 var Refresh = GLYPHS["refresh-cw"];
 var Unlock = GLYPHS["lock-open"];
@@ -66,8 +65,24 @@ module.exports = function SecretsView(props) {
   // 未解锁守卫：锁定期间不请求列表；在途请求用序号作废，返回时若已锁定/已重载就丢弃。
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
+  // 窄档判定与面板栈：窄档的明文、详情、锁层都走共享面板栈（宿主同一套焦点与返回键契约）。
+  var narrow = P.narrowOf(props.display);
+  var stage = Panel.useStage(React, h);
+  // 详情抽屉的 render 闭包在 push 那一帧定型，行数据要读最新的这份引用。
+  var activeRowRef = React.useRef(null);
   // 明文弹层与解锁重试都在共享模块里：凭据集详情页用的是同一份。
-  var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
+  var reveal = Reveal({
+    api: api,
+    C: C,
+    React: React,
+    h: h,
+    stage: stage,
+    narrow: narrow,
+    onError: function (text) { msgS[1](text); },
+    onNotice: function (text) { msgS[1](text); },
+    // 取明文时才撞上锁定：交给锁层（它固定在栈顶，任何弹层都盖不过去）。
+    onLocked: function () { guard.refresh(); },
+  });
 
   var rows = listS[0].rows;
 
@@ -117,6 +132,35 @@ module.exports = function SecretsView(props) {
     }
     load();
   }, [guard.ready, guard.locked]);
+
+  // 锁定态在窄档压一层不可关闭的全屏锁层：面板栈顶、Esc/遮罩/右滑都关不掉。
+  // 宽档仍内联在视图里（overlay 在面板之上，不会被盖住）。
+  React.useEffect(function () {
+    if (!guard.ready) return;
+    if (guard.locked && narrow) {
+      if (!stage.has("vault-gate")) {
+        stage.open({
+          id: "vault-gate",
+          kind: "full",
+          title: "保险箱已锁定",
+          dismissible: false,
+          mask: false,
+          render: function () {
+            return h(Lock.Gate, {
+              h: h,
+              React: React,
+              C: C,
+              api: api,
+              error: guard.error,
+              onUnlocked: function () { guard.refresh(); load(); },
+            });
+          },
+        });
+      }
+    } else {
+      stage.close("vault-gate");
+    }
+  }, [guard.ready, guard.locked, narrow]);
 
   function startCreate() {
     formS[1](emptyForm());
@@ -310,7 +354,18 @@ module.exports = function SecretsView(props) {
   setsS[0].forEach(function (s) { setIndex[s.id] = { name: s.name, count: Number(s.secretCount || 0) }; });
 
   if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
-  if (guard.locked) return h(Lock.Panel, { h: h, C: C, lang: lang, error: guard.error });
+  if (guard.locked) {
+    var gate = h("div", { className: "wbv wbv-gate-base" },
+      h(Lock.Gate, {
+        h: h,
+        React: React,
+        C: C,
+        api: api,
+        error: guard.error,
+        onUnlocked: function () { guard.refresh(); load(); },
+      }));
+    return narrow ? stage.host(gate) : gate;
+  }
 
   var locked = statusS[0] && statusS[0].locked;
   var pickedKinds = kindsS[0] || [];
@@ -351,7 +406,72 @@ module.exports = function SecretsView(props) {
         h(C.Btn, { h: h, kind: "ghost wbv-delete", onClick: function () { remove(row); } }, iconLabel(h, Trash, "删除")))));
   }
 
-  return h("div", { className: "wbv" },
+
+  /**
+   * 窄档：一行一条凭据，点整行进入详情抽屉（full），动作条放抽屉 footer。
+   * 行内不再并排四个图标——那正是「主平面挤满多个入口」的老毛病。
+   */
+  function openRow(row) {
+    activeRowRef.current = row;
+    stage.open({
+      id: "vault-secret-detail",
+      kind: "full",
+      title: "凭据详情",
+      dismissible: true,
+      maskLabel: "返回凭据列表",
+      render: function () { return renderRowDetail(); },
+      footer: function () { return renderRowFoot(); },
+    });
+  }
+
+  function renderRowDetail() {
+    var row = activeRowRef.current;
+    if (!row) return null;
+    var meta = {};
+    try { meta = JSON.parse(row.meta || "{}"); } catch (e) { meta = {}; }
+    return h(React.Fragment, null,
+      h("div", { className: "wbv-detail-title" }, row.name),
+      h("div", { className: "wbv-detail-meta" }, K.kindPills(h, K.kindsOf(row))),
+      h("div", { className: "wbv-field" },
+        h("span", { className: "wbv-field-label" }, "备注"),
+        h("div", { className: "wbv-field-value" }, noteOf(meta) || "未填写")),
+      h("div", { className: "wbv-field" },
+        h("span", { className: "wbv-field-label" }, "最近使用"),
+        h("div", { className: "wbv-field-value" },
+          row.lastUsedAt ? C.fmtTime(row.lastUsedAt, lang) : "从未使用")),
+      h("div", { className: "wbv-muted" },
+        "明文不在这里铺开：点下方「查看明文」在独立抽屉里看，30 秒后自动隐藏。"));
+  }
+
+  function renderRowFoot() {
+    var row = activeRowRef.current;
+    if (!row) return null;
+    return h("div", { className: "wbv-modal-foot" },
+      h(C.Btn, { h: h, kind: "primary", onClick: function () { revealRow(row); } }, iconLabel(h, Eye, "查看明文")),
+      h(C.Btn, { h: h, onClick: function () { startEdit(row); } }, iconLabel(h, Pencil, "编辑")),
+      h(C.Btn, { h: h, onClick: function () { openSets(row); } }, iconLabel(h, Folders, "所属凭据集")),
+      h(C.Btn, { h: h, kind: "danger", onClick: function () { remove(row); } }, iconLabel(h, Trash, "删除")));
+  }
+
+  /** 窄档卡片行：名称 + 一行副信息，点整行进详情抽屉。 */
+  function renderCards(rowsToShow) {
+    return h("div", { className: "wbv-cards" }, rowsToShow.map(function (row) {
+      return h("button", {
+        key: row.id,
+        type: "button",
+        className: "wbv-card-btn",
+        onClick: function () { openRow(row); },
+      }, h(P.CardRow, {
+        h: h,
+        rowId: row.id,
+        title: row.name,
+        badges: K.kindPills(h, K.kindsOf(row)),
+        meta: "最近使用 " + (row.lastUsedAt ? C.fmtTime(row.lastUsedAt, lang) : "从未使用"),
+      }));
+    }));
+  }
+
+  return stage.host(h("div", { className: "wbv" },
     reveal.view,
     h(P.PageHead, {
       h: h,
@@ -421,100 +541,20 @@ module.exports = function SecretsView(props) {
                 : "新增一条后，把它加入凭据集；站点账号会自动用账号 id 作为凭据集名，并把登录名写进账号。",
             },
               filtered ? null : h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据", { short: true })))
-          : h(P.DataTable, { h: h, label: "凭据列表", columns: columns, rows: visibleRows, renderRow: renderRow }),
+          : narrow
+            ? renderCards(visibleRows)
+            : h(P.DataTable, { h: h, label: "凭据列表", columns: columns, rows: visibleRows, renderRow: renderRow }),
 
-    editingS[0] ? h(FormDialog, {
+    editingS[0] ? renderSecretForm({
       h: h,
       React: React,
-      title: formS[0].id ? "编辑凭据" : "新增凭据",
-      titleId: "wbv-secret-form-title",
-      icon: formS[0].id ? "pencil" : "plus",
-      bodyClassName: "wbv-modal-body",
-      steps: [
-        {
-          key: "basic", label: "基本信息", hint: "名称与类型",
-          render: function (hh) {
-            return hh("div", { className: "wbctl-form" },
-              hh(C.Field, { h: hh, label: "名称" },
-                hh(P.Input, {
-                  h: hh,
-                  value: formS[0].name,
-                  placeholder: "如 工作邮箱 / GitHub",
-                  onChange: function (e) { formS[1](Object.assign({}, formS[0], { name: e.target.value })); },
-                })),
-              hh(C.Field, { h: hh, label: "类型（可多选）", hint: "至少一个；同一条凭据可同时是账号与密码" },
-                K.kindChecks(hh, formS[0].kinds, function (kind) {
-                  var next = K.toggleKind(formS[0].kinds, kind);
-                  // 勾上「文本」默认切成多行（整段文本多数是多行）；取消时收回，避免残留标记
-                  formS[1](Object.assign({}, formS[0], {
-                    kinds: next,
-                    multiline: next.indexOf("text") >= 0,
-                  }));
-                })));
-          },
-          validate: function () {
-            if (!formS[0].name.trim()) return "名称不能为空";
-            return (formS[0].kinds || []).length ? "" : "类型至少要选一个";
-          },
-        },
-        {
-          key: "secret", label: "明文与备注", hint: "必填",
-          render: function (hh) {
-            return hh("div", { className: "wbctl-form" },
-              (formS[0].kinds || []).indexOf("text") >= 0
-                ? hh("div", { className: "full" },
-                    hh(C.Field, { h: hh, label: "内容格式", hint: "多行会原样保存换行与空行，适合备用码、说明、路由信息" },
-                      hh(Switch, {
-                        h: hh,
-                        checked: formS[0].multiline === true,
-                        label: formS[0].multiline ? "多行" : "单行",
-                        onChange: function () {
-                          formS[1](Object.assign({}, formS[0], { multiline: formS[0].multiline !== true }));
-                        },
-                      })))
-                : null,
-              hh("div", { className: "full" },
-                hh(C.Field, {
-                  h: hh,
-                  label: "明文",
-                  hint: formS[0].id
-                    ? "已回填当前明文（默认遮蔽，点右侧眼睛查看）；保存后覆盖原值"
-                    : "明文只在本机加密保存，不会进日志",
-                },
-                  hh(SecretField, {
-                    h: hh,
-                    show: showSecretS[0],
-                    value: formS[0].secret,
-                    multiline: formS[0].multiline === true,
-                    placeholder: formS[0].id
-                      ? (fillS[0] ? "正在读取当前明文…" : "当前明文")
-                      : (formS[0].multiline ? "整段文本，可换行" : "密码 / 手机号 / 证件号 / token"),
-                    onChange: function (v) { formS[1](Object.assign({}, formS[0], { secret: v })); },
-                    onToggle: function () { showSecretS[1](!showSecretS[0]); },
-                  }))),
-              hh("div", { className: "full" },
-                hh(C.Field, { h: hh, label: "备注", hint: "非敏感信息（用户名、URL、过期提醒）" },
-                  hh(P.Input, {
-                    h: hh,
-                    value: formS[0].note || "",
-                    placeholder: "例如：用户名、URL、过期提醒",
-                    onChange: function (e) { formS[1](Object.assign({}, formS[0], { note: e.target.value })); },
-                  }))));
-          },
-          validate: function () {
-            if (fillS[0]) return "正在读取当前明文，请稍候";
-            return formS[0].secret ? "" : "请填写明文";
-          },
-        },
-      ],
-      submitting: busyS[0] || fillS[0],
-      error: msgS[0],
-      onClose: busyS[0] ? null : closeForm,
-      onSubmit: function () { save(false); },
-      submitText: "保存",
-      cancelText: "取消",
-      nextText: "下一步",
-      backText: "上一步",
+      formS: formS,
+      showSecretS: showSecretS,
+      fillS: fillS,
+      busyS: busyS,
+      msgS: msgS,
+      save: save,
+      closeForm: closeForm,
     }) : null,
 
     unlockS[0] ? h(AskPassphrase, {
@@ -554,7 +594,7 @@ module.exports = function SecretsView(props) {
       busy: busyS[0],
       onCancel: function () { if (!busyS[0]) delS[1](null); },
       onConfirm: confirmRemove,
-    }) : null);
+    }) : null));
 };
 
 /** 备注：新数据统一用 meta.note；旧数据回退「用户名 · URL」。 */

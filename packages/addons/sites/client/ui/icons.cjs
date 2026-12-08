@@ -35,6 +35,10 @@ var set = icons.create("wbs", {
   globe: require("lucide-react/icons/globe").default,
   copy: require("lucide-react/icons/copy").default,
   move: require("lucide-react/icons/move").default,
+  filter: require("lucide-react/icons/list-filter").default,
+  "more-horizontal": require("lucide-react/icons/more-horizontal").default,
+  "check-square": require("lucide-react/icons/square-check").default,
+  external: require("lucide-react/icons/external-link").default,
 }, { classNameAppend: true, tabIcon: true });
 
 module.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label, tabIcon: set.tabIcon };

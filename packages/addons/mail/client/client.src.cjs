@@ -10,8 +10,12 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
   var I = { mail: GLYPHS["mail"], send: GLYPHS["send"], users: GLYPHS["users"], list: GLYPHS["list"], sliders: GLYPHS["sliders"] };
   function Icon(p) { var C = I[p.name] || I.mail; return h(C, { size: 14, strokeWidth: 2, className: "wbg-svg" }); }
   function tab(n) { return function () { return h(Icon, { name: n }); }; }
-  // Slot：宿主插槽落点（别的插件往邮件界面挂的按钮）；viewParams：跨插件跳转带来的视图参数（如回链的原信 id）。
-  function withProps(Inner, title) { return function (p) { return h(Inner, { api: p.api, lang: p.lang === "en" ? "en" : "zh", h: h, React: React, title: title, Slot: host.Slot, viewParams: p.viewParams }); }; }
+  // 视图 props 整体透传，不再手工挑字段：宿主下发的 display/density/variant 是窄档判断的唯一依据，
+  // 旧的白名单只捞 api/lang/h/React/title/Slot/viewParams，把 display 吃掉，于是手机与窄容器下
+  // isCompact() 首行 `if (!display) return false` 恒为宽档，588 行窄档逻辑在生产里从不生效。
+  // 共享助手只覆盖 h/React/title/lang/Slot（Slot 是宿主插槽落点，见 views/slot-back-to-message.cjs），
+  // 其余字段原样转发给视图。
+  var withProps = require("../../lib/view-props.cjs")(h, React, host.Slot);
   // 邮件数据视图统一过保险箱门禁：锁定期间不挂载视图，切页与轮询都拿不到任何邮件字段。
   var C = require("./ui/common.cjs"); var Gate = require("./ui/lock-gate.cjs");
   function gated(Inner, title) { return Gate.gate(withProps(Inner, title), h, React, C); }

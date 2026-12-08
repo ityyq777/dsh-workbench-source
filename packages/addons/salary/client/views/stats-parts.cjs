@@ -59,8 +59,10 @@ function tipCard(h, ctx) {
   if (ctx.note) kids.push(h("em", { key: "n" }, ctx.note));
   var length = ctx.length || 1;
   var ratio = length > 1 ? ctx.index / (length - 1) : 0;
+  // 380px 级别下提示卡本身就有 148px 宽，靠边时再按中心定位会溢出卡片，左右两档都钳住。
+  var side = ratio > 0.62 ? " is-right" : ratio < 0.14 ? " is-left" : "";
   return h("div", {
-    className: "wbsal-tip" + (ratio > 0.62 ? " is-right" : ""),
+    className: "wbsal-tip" + side,
     style: { left: (ratio * 100) + "%" },
   }, kids);
 }
@@ -81,6 +83,19 @@ function trendCard(opts) {
   // 悬停下标只在合法范围内生效，tipTitle/tipRows 传回调时也要防越界取到 undefined。
   var idx = typeof opts.hover === "number" && opts.hover >= 0 && opts.hover < rows.length ? opts.hover : null;
   var row = idx === null ? null : rows[idx];
+  // 共享 Trend 只认鼠标（onMouseEnter/onMouseLeave）；触屏要靠外层补一次点选：
+  // 按下落在折线区域内就定位到最近的点，落在绘图区外则清除提示。
+  function pickByPointer(event) {
+    if (!opts.onHover || !rows.length) return;
+    if (event.pointerType === "mouse") return;
+    var host = event.currentTarget.getBoundingClientRect();
+    var left = opts.left || 60;
+    var usable = host.width - left - 12;
+    if (usable <= 0) return;
+    var ratio = (event.clientX - host.left - left) / usable;
+    if (ratio < -0.05 || ratio > 1.05) { opts.onHover(null); return; }
+    opts.onHover(Math.round(Math.max(0, Math.min(1, ratio)) * (rows.length - 1)));
+  }
   return h("div", { className: "wbsal-card wbsal-section" },
     h("div", { className: "wbsal-section-head" },
       h("h3", null, opts.title),
@@ -89,12 +104,15 @@ function trendCard(opts) {
         seriesSwitch(h, opts.series || [], shown, opts.onToggle, (opts.title || "折线") + "显示开关"))),
     empty
       ? h(CH.Empty, { text: opts.emptyText || "还没有可画的记录" })
-      : h("div", { className: "wbsal-linechart" },
+      : h("div", { className: "wbsal-linechart", onPointerDown: pickByPointer },
         h(CH.Trend, {
           data: rows.map(function (row) { return row; }),
           series: series,
           lang: opts.lang,
           height: opts.height || 210,
+          // 窄档左右留白各留 44/12，画布不会被刻度吃掉一半。
+          left: opts.left || 60,
+          right: 12,
           showLegend: false,
           visible: shown,
           active: idx,

@@ -21,7 +21,7 @@ const C = require(path.join(root, "packages/addons/lib/client-common.cjs"))("wbv
 const SetsView = require(path.join(root, "packages/addons/vault/client/views/sets.cjs"));
 
 /** 极简 hook 宿主：按「组件在树里的路径」隔离槽位，让视图能被反复调用重绘。 */
-function mountSets(api) {
+function mountSets(api, display) {
   const frames = new Map();
   let frame = null;
   let epoch = 0;
@@ -87,7 +87,8 @@ function mountSets(api) {
     f.idx = 0;
     frame = f;
     let tree;
-    try { tree = SetsView({ h, api, lang: "zh", React: FakeReact }); } finally { frame = prev; }
+    // 默认按桌面宽档渲染：宽窄两条路径各有自己的断言，避免一个 mount 混着测两档。
+    try { tree = SetsView({ h, api, lang: "zh", React: FakeReact, display: display || { width: 1200, height: 800 } }); } finally { frame = prev; }
     const out = expand(tree, "root");
     for (const [key, slot] of frames) if (slot.epoch !== epoch) frames.delete(key);
     return out;

@@ -195,8 +195,17 @@ function useBulk(opts) {
   const noticeNode = state.notice ? h("span", { key: "notice", className: "wbml-muted", role: "status" }, state.notice) : null;
   const checkedUnread = selected.filter(unread).length;
   const readTargets = state.selecting ? selected.filter(unread) : snapshot(items, "read", state.checked);
+  // 进出选择模式只有一条实现：窄档顶栏的「选择邮件」与「×」都调它，
+  // 与工具条里那颗按钮完全等价，避免两处状态各自改写 state.selecting。
+  function toggleSelect() {
+    if (blocked) return;
+    state.selecting = !state.selecting;
+    state.checked.clear();
+    state.notice = "";
+    redraw();
+  }
   const tools = plan ? null : [
-    h(C.Btn, { key: "pick", h: h, disabled: blocked || !available.length, onClick: () => { state.selecting = !state.selecting; state.checked.clear(); state.notice = ""; redraw(); } },
+    h(C.Btn, { key: "pick", h: h, disabled: blocked || !available.length, onClick: toggleSelect },
       icons.label("square-check", state.selecting ? "退出选择" : "选择邮件")),
     state.selecting && button(pageAll ? "清除选择" : "本页全选", togglePage, blocked || !available.length),
     state.selecting && fetchAll && h(C.Btn, { key: "all", h: h, disabled: blocked || !canFetchAll || state.filling, onClick: selectAllFiltered },
@@ -225,7 +234,18 @@ function useBulk(opts) {
       h("input", { type: "checkbox", "aria-label": "选择邮件：" + (m.subject || "(无主题)"), checked: state.checked.has(m.id),
         disabled: blocked || !remote(m) || !!plan, onChange: e => toggle(m, e.target.checked) }), row);
   }
-  return { wrapRow, locked: () => !!state.plan, tools, toolbar };
+  // 窄档顶栏要知道当前是否在选择、选了几封、其中几封不在本页，以及如何进出选择模式；
+  // 这些值全部从同一份 state 读，顶栏与列表行的勾选不会出现两个真相。
+  return {
+    wrapRow,
+    locked: () => !!state.plan,
+    tools,
+    toolbar,
+    selecting: !!state.selecting,
+    count: selected.length,
+    offPage,
+    toggleSelect,
+  };
 }
 function updateSearch(server, kind, ids, unreadOnly) {
   const done = new Set(ids);

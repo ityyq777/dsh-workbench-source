@@ -14,6 +14,8 @@ function queued(key, operation) {
 }
 function Editor(p) {
   const { h, React:R, api, draftKey:key, accounts } = p;
+  // 面板里由 footer 承担主操作，普通写信页仍用正文下方的按钮行。
+  const footerStore = p.footerStore || null;
   const [value, setValue] = R.useState(null), [notice, setNotice] = R.useState('');
   const [busy, setBusy] = R.useState(false), [status, setStatus] = R.useState('');
   const attachments = useAttachments(R, api, value, p.originalAttachments);
@@ -70,13 +72,26 @@ function Editor(p) {
     } catch (e) { if (alive.current) setNotice((terminal ? '本次投递请勿重发，但未能清理草稿：' : '') + C.errText(e)); }
     finally { if (!terminal) {locked.current=false; if (alive.current) setBusy(false);} }
   }
-  const field = (name,label,area) => h(C.Field,{h,label},h(area?'textarea':'input',{className:'wbml-input',value:value[name],rows:area?8:undefined,disabled:busy,onChange:e=>change(name,e.target.value)}));
+  // 窄档把「发送 / 保存草稿」搬到面板 footer，这里只登记句柄，不再在正文下方重复一套按钮。
+  // 每次渲染都 publish，busy 与 status 变化才会同步到 footer 那颗发送键。
+  R.useEffect(() => {
+    if (!footerStore) return;
+    footerStore.publish({
+      busy,
+      status,
+      send: () => { send().catch(() => {}); },
+      save: () => { flush().catch(() => {}); },
+    });
+  });
+  const fieldName = name => name === 'to' ? ' wbml-compose-to' : name === 'cc' ? ' wbml-compose-cc' : name === 'text' ? ' wbml-compose-body' : '';
+  const field = (name,label,area) => h(C.Field,{h,label},h(area?'textarea':'input',{className:'wbml-input'+fieldName(name),value:value[name],rows:area?8:undefined,disabled:busy,onChange:e=>change(name,e.target.value)}));
   if (!value) return h('p',{role:'status'},notice || '正在读取草稿…');
-  return h('div',{className:'wbml-card'},h('strong',null,M.labels[value.mode]),
+  return h('div',{className:'wbml-card wbml-compose'+(p.hideActions?' is-panel':'')},h('strong',null,M.labels[value.mode]),
     h(C.Field,{h,label:'发件账户'},h(DS.Select,{className:'wbml-input',value:value.accountId,disabled:busy||value.mode!=='new',onChange:e=>change('accountId',e.target.value)},h('option',{value:''},'请选择'),accounts.map(a=>h('option',{key:a.id,value:a.id},a.name+' <'+a.email+'>')))),
     field('to','收件人'),field('cc','抄送'),field('subject','主题'),field('text','正文',true),
     attachments.render(h,busy),
-    h(C.Notice,{h,kind:'error',text:notice}),h('div',{className:'wbml-actions'},h(C.Btn,{h,kind:'primary',disabled:busy,onClick:send},busy?'处理中…':'发送'),
+    h(C.Notice,{h,kind:'error',text:notice}),
+    p.hideActions ? null : h('div',{className:'wbml-actions'},h(C.Btn,{h,kind:'primary',disabled:busy,onClick:send},busy?'处理中…':'发送'),
     h(C.Btn,{h,disabled:busy||!pending.current,onClick:()=>flush().catch(()=>{})},'保存草稿'),h('span',{role:'status'},status)));
 }
 function Compose(p) {

@@ -32,12 +32,48 @@ var MailOpen = GLYPHS["mail-open"];
 var Move = GLYPHS["folder-input"];
 var Trash = GLYPHS["trash-2"];
 
+// 位置快照只记 id 与数字：窄档一屏一件事，用户切到写信再回来时不该丢筛选与选中。
+// 放 sessionStorage 而不是本地库：关掉标签页就没了，换设备更不会带上任何邮件线索。
+var POSITION_KEY = "wbml.pos";
+function positionStorage() {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage || null; // 隐私模式下连取这个属性都可能抛
+  } catch (e) {
+    return null;
+  }
+}
+function readPosition() {
+  var store = positionStorage();
+  if (!store) return null;
+  try {
+    var value = JSON.parse(store.getItem(POSITION_KEY) || "null");
+    if (!value || typeof value !== "object") return null;
+    if (!value.at || Date.now() - Number(value.at) > 3600 * 1000) return null; // 超过一小时就当没记
+    return value;
+  } catch (e) {
+    return null;
+  }
+}
+function writePosition(value) {
+  var store = positionStorage();
+  if (!store) return;
+  try {
+    store.setItem(POSITION_KEY, JSON.stringify(Object.assign({}, value, { at: Date.now() })));
+  } catch (e) {
+    // 写不进去不影响收发，静默跳过。
+  }
+}
+
 module.exports = function Messages(props) {
   var h = props.h,
     React = props.React;
   var accounts = C.useLoad(React, props.api, "mail.accountList", {}, []);
-  var account = React.useState("");
-  return h(Inbox, Object.assign({}, props, { key: account[0], accountId: account, accounts: accounts }));
+  var restored = React.useRef(undefined);
+  if (restored.current === undefined) restored.current = readPosition() || false;
+  var snapshot = restored.current || null;
+  var account = React.useState(snapshot && snapshot.accountId ? snapshot.accountId : "");
+  return h(Inbox, Object.assign({}, props, { key: account[0], accountId: account, accounts: accounts, restore: snapshot }));
 };
 function Inbox(props) {
   var h = props.h,
@@ -97,6 +133,9 @@ function Inbox(props) {
   }, []);
   // 新信到达的刷新已交给查询层的 invalidateOn（见上方 mail.synced 规则），这里不再手写订阅。
   var pane = React.useRef(null), reading = React.useRef(null), returning = React.useRef(null);
+  // 列表滚动位置：窄档的滚动容器是屏内 .wbmlc-body，宽档是 .wbml-list，两处都记进同一个 ref。
+  var listScroll = React.useRef(0), listBody = React.useRef(null), scrollDone = React.useRef(false);
+  function rememberScroll(e) { listScroll.current = e.target.scrollTop; }
   var attachmentUpdates = React.useRef(new Map());
   function back() {
     var saved = reading.current;
@@ -303,6 +342,37 @@ function Inbox(props) {
       return changed ? next : prev;
     });
   }, [result.data]);
+  // 首次挂载把快照里的筛选还回去；只还一次，之后用户怎么改都不再让快照反向覆盖。
+  // 分页游标是服务端不透明字符串，快照只存页数，所以页码不恢复——记在汇报里，不假装能还。
+  var positionDone = React.useRef(false);
+  React.useEffect(function () {
+    if (positionDone.current) return;
+    positionDone.current = true;
+    var saved = props.restore;
+    if (!saved) return;
+    if (saved.folder) folder[1](saved.folder);
+    if (saved.unified) unified[1](true);
+    if (saved.q) {
+      search[1](saved.q);
+      q[1](saved.q);
+    }
+    if (saved.unseen) unseen[1](true);
+  }, []);
+  // 选中邮件要等列表真的回来再打开：直接打开会把「展开那封」变成一次远程 messageGet 空跑。
+  var selectionDone = React.useRef(false);
+  React.useEffect(function () {
+    if (selectionDone.current) return;
+    var saved = props.restore;
+    if (!saved || !saved.selId) {
+      selectionDone.current = true;
+      return;
+    }
+    if (result.loading || !items.length) return;
+    selectionDone.current = true;
+    var hit = items.filter(function (m) { return m.id === saved.selId; })[0];
+    if (hit) open(hit, false);
+  }, [result.loading, items.length]);
+
   var bulkScope = require("./bulk.cjs").createBulkScope({ call: function (a, x) { return C.call(api, a, x); },
     accountId: accountId[0], folder: folder[0], unified: !accountId[0] && unified[0], q: q[0], unread: unseen[0], serverActive: !!server[0] });
   var bulk = require("./bulk.cjs").useBulk({ React, h, api, accounts: accs, items,
@@ -380,6 +450,51 @@ function Inbox(props) {
         : null,
     );
   }
+  // 筛选、翻页、选中变化各写一次快照；滚动位置由列表自己的 onScroll 记进 ref，
+  // 免得滚动每移动一像素就写一次 sessionStorage。
+  React.useEffect(function () {
+    if (scrollDone.current || !items.length || !listBody.current) return;
+    scrollDone.current = true;
+    var saved = Number(props.restore && props.restore.listScroll);
+    if (saved > 0) listBody.current.scrollTop = saved;
+  }, [items.length]);
+  React.useEffect(function () {
+    writePosition({
+      accountId: accountId[0] || "",
+      folder: folder[0] || "",
+      unified: !!unified[0],
+      q: q[0] || "",
+      unseen: !!unseen[0],
+      page: tokens.length,
+      selId: current && current.id ? current.id : "",
+      listScroll: listScroll.current,
+    });
+  }, [accountId[0], folder[0], unified[0], q[0], unseen[0], tokens.length, current && current.id]);
+
+  // 窄档判据必须先于 body：窄档下分页条要从列表内部挪到屏底独立动作条，
+  // 否则它会跟着列表一起滚走，翻页按钮永远停在最后一屏之外。
+  var compact = isCompactMode(props.display);
+  var pagingNode = !server[0]
+    ? h(
+        "div",
+        { className: "wbml-paging" },
+        button(
+          "上一页",
+          function () {
+            changePage(tokens.slice(0, -1));
+          },
+          !tokens.length,
+        ),
+        h("span", null, "第 " + (tokens.length + 1) + " 页"),
+        button(
+          "下一页",
+          function () {
+            changePage(tokens.concat(list.data.nextCursor));
+          },
+          !list.data || !list.data.hasMore,
+        ),
+      )
+    : null;
   var body = result.loading
     ? h("div", { className: "wbml-state" }, "加载中…")
     : result.error
@@ -395,34 +510,15 @@ function Inbox(props) {
             : null,
           h(
             "div",
-            { className: "wbml-list" },
+            { className: "wbml-list", onScroll: compact ? undefined : rememberScroll },
             messageRows(h, items, { current, wrapRow: bulk.wrapRow, showSource: !accountId[0], lang: props.lang,
               attachmentUpdates: attachmentUpdates.current, open, sender, senderDetail, isUnread }),
           ),
-          !server[0] && h(
-            "div",
-            { className: "wbml-paging" },
-            button(
-              "上一页",
-              function () {
-                changePage(tokens.slice(0, -1));
-              },
-              !tokens.length,
-            ),
-            h("span", null, "第 " + (tokens.length + 1) + " 页"),
-            button(
-              "下一页",
-              function () {
-                changePage(tokens.concat(list.data.nextCursor));
-              },
-              !list.data || !list.data.hasMore,
-            ),
-          ),
+          compact ? null : pagingNode,
         );
   // 窄档把「左栏 + 列表 + 详情」压成一串屏：一屏只放一件事，靠共享面板栈逐层返回。
   // 这里用组件内切换（L1）而不是声明两套变体（L0）：邮件视图的锁屏 gate、列表查询、
   // 已选中邮件与正文缓存都在本次渲染之上，换变体会重挂整棵树——横竖屏一转让用户丢位置。
-  var compact = isCompactMode(props.display);
   var panels = React.useRef(null);
   if (!panels.current) panels.current = PS.createStore();
 
@@ -455,7 +551,8 @@ function Inbox(props) {
           result.error || result.loading ? null : (server[0] ? "显示 " : "本页 ") + items.length + " 封 · " + items.filter(isUnread).length + " 未读" + (server[0]?.data?.truncated ? " · 仅显示最近 50 封" : ""),
         ),
       ),
-      h(
+      // 窄档的批量入口与刷新都在屏顶栏，不在列表头重复一份。
+      compact ? null : h(
         "div",
         { className: "wbml-pane-tools" },
         !current ? bulk.tools : null,
@@ -465,12 +562,12 @@ function Inbox(props) {
         }, undefined, undefined, Refresh),
       ),
     ),
-    !current && bulk.toolbar,
+    !current && !compact && bulk.toolbar,
     h("div", { className: "wbml-state-box" }, body),
   );
 
   var detailNode = current ? detailPane(h, {
-        current, accountLabel: Reader.accountLabel(accs, current), time: C.fmtTime(current.dateAt, props.lang),
+        current, compact, accountLabel: Reader.accountLabel(accs, current), time: C.fmtTime(current.dateAt, props.lang),
         back, expanded: expanded[0], toggle: () => expanded[1](!expanded[0]),
         previous: previous && !busy[0] ? () => open(previous, true) : null,
         next: next && !busy[0] ? () => open(next, true) : null,
@@ -492,6 +589,8 @@ function Inbox(props) {
             ReplyTools,
             Object.assign({}, props, {
               key: current.id,
+              // 面板栈交给回复工具：窄档点「回复」要把写信当成一层整屏面板推上去。
+              panels: compact ? panels.current : null,
               message: current,
               body: data.body || current.body || "",
               bodyReady: !!state.data,
@@ -506,8 +605,24 @@ function Inbox(props) {
     h(C.Notice, { h: h, key: "e2", kind: msg[0] && msg[0].kind, text: msg[0] && msg[0].text }),
   ];
 
-  // 窄档顶栏：文件夹入口 + 搜索 + 未读，其余筛选（账户、范围、同步、服务器搜索）进底部 sheet。
+  // 窄档顶栏两行：第一行入口与开关，第二行搜索或批量动作。
+  // 390 宽下六七个批量按钮折行会把首屏挤掉半屏，所以选择模式把它们整体搬到第二行横滑；
+  // 搜索也放第二行（CSS 在 ≤760 时让它独占一行），一行塞不下时不靠缩小字号硬挤。
   function compactBar() {
+    if (bulk.selecting) {
+      return h("div", { className: "wbmlc-bar is-selecting" }, [
+        h("button", {
+          key: "exit",
+          className: "wbmlc-icon",
+          "aria-label": "退出选择",
+          onClick: bulk.toggleSelect,
+        }, "×"),
+        h("strong", { className: "wbmlc-title", key: "count" }, bulk.count ? "已选 " + bulk.count + " 封" : "选择邮件"),
+        bulk.tools
+          ? h("div", { className: "wbmlc-bulkbar", key: "tools", role: "toolbar", "aria-label": "批量操作" }, bulk.tools)
+          : null,
+      ]);
+    }
     return h("div", { className: "wbmlc-bar" }, [
       h("button", {
         key: "folders",
@@ -521,6 +636,24 @@ function Inbox(props) {
           });
         },
       }, iconLabel(h, folder[0] && folder[0] !== "INBOX" ? Folder : InboxIcon, server[0] ? "服务器搜索" : folder[0] || "统一收件箱", { short: true })),
+      h("button", {
+        key: "unread",
+        className: "wbmlc-chip" + (unseen[0] ? " is-on" : ""),
+        "aria-pressed": unseen[0] ? "true" : "false",
+        onClick: function () { unseen[1](!unseen[0]); reset(); },
+      }, "未读"),
+      h("button", {
+        key: "pick",
+        className: "wbmlc-chip",
+        "aria-label": "选择邮件",
+        onClick: bulk.toggleSelect,
+      }, iconLabel(h, GLYPHS["square-check"], "选择", { short: true })),
+      h("button", {
+        key: "refresh",
+        className: "wbmlc-icon",
+        "aria-label": "刷新本地列表",
+        onClick: function () { reset(); list.refresh(); },
+      }, iconLabel(h, Refresh, "刷新", { short: true })),
       h("form", {
         key: "search",
         className: "wbmlc-search",
@@ -532,18 +665,6 @@ function Inbox(props) {
         value: search[0],
         onChange: function (e) { clearServer(); close(); search[1](e.target.value); },
       })),
-      h("button", {
-        key: "unread",
-        className: "wbmlc-chip" + (unseen[0] ? " is-on" : ""),
-        "aria-pressed": unseen[0] ? "true" : "false",
-        onClick: function () { unseen[1](!unseen[0]); reset(); },
-      }, "未读"),
-      h("button", {
-        key: "refresh",
-        className: "wbmlc-icon",
-        "aria-label": "刷新本地列表",
-        onClick: function () { reset(); list.refresh(); },
-      }, iconLabel(h, Refresh, "刷新", { short: true })),
     ]);
   }
 
@@ -564,8 +685,11 @@ function Inbox(props) {
     );
   }
 
+  // 窄档屏内动作条：列表页放批量确认与分页，详情页放上一封/下一封。
+  // 都是屏的 flex:none 兄弟，不随内容滚走；不用 sticky 是因为列表内 sticky 会被面板层盖住。
+  var listFoot = [bulk.toolbar, pagingNode].filter(Boolean);
   var screen = current
-    ? h("div", { className: "wbmlc-screen", key: "detail", "data-wb-layout": "compact" }, [
+    ? h("div", { className: "wbmlc-screen is-detail", key: "detail", "data-wb-layout": "compact" }, [
         h("div", { className: "wbmlc-bar", key: "bar" }, [
           h("button", {
             key: "back",
@@ -576,8 +700,19 @@ function Inbox(props) {
           h("strong", { className: "wbmlc-title", key: "t" }, current.subject || "无主题"),
         ]),
         h("div", { className: "wbmlc-body", key: "body" }, h("div", { className: "wbml-state-box" }, detailNode)),
+        previous || next
+          ? h("div", { className: "wbmlc-foot", key: "foot" }, [
+              button("上一封", previous && !busy[0] ? function () { open(previous, true); } : null),
+              button("下一封", next && !busy[0] ? function () { open(next, true); } : null),
+            ])
+          : null,
       ])
-    : h("div", { className: "wbmlc-screen", key: "list", "data-wb-layout": "compact" }, [notices, compactBar(), listSection]);
+    : h("div", { className: "wbmlc-screen", key: "list", "data-wb-layout": "compact" }, [
+        notices,
+        compactBar(),
+        h("div", { className: "wbmlc-body", key: "body", ref: listBody, onScroll: rememberScroll }, listSection),
+        listFoot.length ? h("div", { className: "wbmlc-foot", key: "foot" }, listFoot) : null,
+      ]);
 
   return h(PS.PanelHost, { h: h, React: React, store: panels.current }, screen);
 }

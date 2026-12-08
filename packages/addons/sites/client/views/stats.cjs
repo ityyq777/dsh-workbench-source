@@ -4,6 +4,9 @@ var h = React.createElement;
 var charts = require("../stats/charts.cjs");
 // 配置走宿主配置中心共享模块，插件不再保留自己的配置视图。
 var configClient = require("../../../lib/config-client.cjs");
+// 窄屏排行表在视图内筛列：共享 DataTable 不认「紧凑」参数，列集合由调用方决定。
+var DV = require("../../../lib/display-variants.cjs");
+var ScrollStrip = require("../../../lib/scroll-strip.cjs").ScrollStrip;
 
 var COPY = {
   zh: {
@@ -83,6 +86,12 @@ function SitesStatsBody(props) {
   var cfgSections = Array.isArray(cfg["stats.sections"]) ? cfg["stats.sections"] : null;
   function sectionOn(key) { return !cfgSections || cfgSections.indexOf(key) >= 0; }
   var ch = React.useMemo(function () { return charts.makeCharts("wbs"); }, []);
+  var compact = DV.isCompact(props.display);
+  // 窄档屏宽只够两列：名称列 + 一个能说明问题的数字/时间列，其余下放到宽档看。
+  function pick(all, keep) {
+    if (!compact) return all;
+    return all.filter(function (c) { return keep.indexOf(c.key) >= 0; });
+  }
   var rangePair = React.useState(cfgRange);
   var range = rangePair[0], setRange = rangePair[1];
   var dataPair = React.useState(null);
@@ -210,19 +219,19 @@ function SitesStatsBody(props) {
       children.push(h(ch.Card, { key: "stale", span: 6, title: t.stale, note: t.staleNote },
         h(ch.DataTable, {
           rows: (data.lists && data.lists.stale) || [], lang: lang, empty: t.noStale,
-          columns: [
+          columns: pick([
             { key: "name", label: t.colName },
             { key: "ageDays", label: t.colAge, num: true },
             { key: "updatedAt", label: t.colUpdated, render: function (r) { return ch.dateText(r.updatedAt); } },
-          ],
+          ], ["name", "ageDays"]),
         })));
       children.push(h(ch.Card, { key: "dup", span: 6, title: t.duplicates, note: t.duplicatesNote },
         h(ch.DataTable, {
           rows: (data.lists && data.lists.duplicates) || [], lang: lang, empty: t.noDup,
-          columns: [
+          columns: pick([
             { key: "url", label: t.colUrl, render: function (r) { return h("span", { title: r.url }, String(r.url).slice(0, 46) + (String(r.url).length > 46 ? "…" : "")); } },
             { key: "sites", label: t.colSites, render: function (r) { return (r.sites || []).map(function (s) { return s.name; }).join("、"); } },
-          ],
+          ], ["url"]),
         })));
       children.push(h(ch.Card, { key: "orphan", span: 6, title: t.orphans, note: t.orphansNote },
         h(ch.DataTable, {
@@ -232,10 +241,10 @@ function SitesStatsBody(props) {
       children.push(h(ch.Card, { key: "emptyNodes", span: 6, title: t.emptyNodes, note: t.emptyNodesNote },
         h(ch.DataTable, {
           rows: (data.lists && data.lists.emptyNodes) || [], lang: lang, empty: t.noEmpty,
-          columns: [
+          columns: pick([
             { key: "name", label: t.colName },
             { key: "depth", label: t.colDepth, num: true },
-          ],
+          ], ["name"]),
         })));
     }
     children.push(h(ch.Warnings, { key: "warn", items: data.warnings || [] }));
@@ -249,7 +258,7 @@ function SitesStatsBody(props) {
   });
 
   return h("div", { className: "wbs-stats" },
-    h(ch.RangeSwitch, {
+    h("div", { className: "wbs-strip" }, h(ScrollStrip, { h: h, React: React, label: t.rangeCustom }, h(ch.RangeSwitch, {
       options: options, value: customFrom || customTo ? null : range,
       onChange: function (key) { setCustom(null); setRange(key); },
       custom: { from: customFrom, to: customTo },
@@ -259,7 +268,7 @@ function SitesStatsBody(props) {
       fromLabel: t.rangeFrom, toLabel: t.rangeTo, clearLabel: t.rangeClear, customAria: t.rangeCustom,
       onRefresh: function () { load(false); },
       loading: loading, generatedAt: data && data.generatedAt, refreshLabel: t.refresh, timeLabel: t.asOf,
-    }),
+    }))),
     err && data ? h(ch.ErrorBar, { message: err, onRetry: function () { load(false); }, retryLabel: t.retry }) : null,
     h("div", { className: "wbs-sgrid" }, children),
   );

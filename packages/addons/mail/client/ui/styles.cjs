@@ -152,7 +152,7 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-cfg-badge{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-accent)}",
   ".wbml-cfg-hint{font-size:11px;line-height:1.55;color:var(--wb-muted)}",
   ".wbml-cfg-ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px}",
-  ".wbml-toast{position:sticky;bottom:8px;justify-self:start;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-card);box-shadow:0 6px 18px rgba(0,0,0,.08)}",
+  ".wbml-toast{position:sticky;bottom:8px;justify-self:start;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-card);box-shadow:0 6px 18px color-mix(in oklab,var(--wb-line) 55%,transparent)}",
   ":where([data-wb-lt760]) .wbml-cfg-row{grid-template-columns:1fr}:where([data-wb-lt760]) .wbml-cfg-ctl{justify-content:flex-start}:where([data-wb-lt760]) .wbml-cfg-group{padding:4px 10px}",
   // 窄屏：同步按钮与搜索各自成行，提示文字单独一行，避免按钮被挤成半截。
   ":where([data-wb-lt600]) .wbml-body-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}:where([data-wb-lt600]) "
@@ -168,7 +168,8 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbmlc-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);flex:none;background:var(--wb-surface)}",
   ".wbmlc-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}",
   ".wbmlc-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:var(--wb-btn-toolbar,32px);padding:0 10px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-card);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
-  ".wbmlc-chip.is-on{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-accent-text,#fff)}",
+  // 选中态文字只走主题 token：浅色/深色下都要与 accent 底色有对比，不再兜底固定白。
+  ".wbmlc-chip.is-on{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted)}",
   ".wbmlc-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--wb-btn-icon,32px);height:var(--wb-btn-icon,32px);border:0;border-radius:8px;background:transparent;color:var(--wb-text);cursor:pointer}",
   ".wbmlc-icon:hover,.wbmlc-icon:focus-visible{background:var(--wb-surface)}",
   ".wbmlc-search{flex:1;min-width:0}",
@@ -177,5 +178,57 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbmlc-sheet{padding:10px 12px calc(12px + var(--wb-safe-bottom,0px))}",
   // 左栏在 sheet 里不再占固定宽度，也不再自带边框。
   ".wbmlc-sheet .wbml-rail{display:block;width:auto;flex:none;border:0;padding:0;background:transparent}",
+  // 窄档二期：顶栏允许折成两行，批量动作与分页固定在屏底动作条里，不随内容滚走。
+  ":where([data-wb-lt760]) .wbmlc-bar{flex-wrap:wrap;row-gap:6px}",
+  // 搜索与顶栏同行放不下时独占第二行，输入框不再被压成几十像素宽。
+  ".wbmlc-search{flex:1 1 140px}",
+  ":where([data-wb-lt760]) .wbmlc-search{flex:1 1 100%;order:9}",
+  ":where([data-wb-lt600]) .wbmlc-bar{padding:8px}",
+  ":where([data-wb-lt600]) .wbmlc-chip{padding:0 8px;font-size:12px}",
+  ":where([data-wb-lt600]) .wbmlc-icon{width:var(--wb-btn-toolbar,32px);height:var(--wb-btn-toolbar,32px)}",
+  // 批量动作行：选中的筛选提示与按钮一起横滑，一行放不下就左右拖，不折成三行。
+  ".wbmlc-bulkbar{flex:1 1 100%;display:flex;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:2px}",
+  ".wbmlc-bulkbar>*{flex:none}",
+  ".wbmlc-bulkbar .wbml-muted{white-space:nowrap;font-size:12px}",
+  // 屏底动作条：分页、批量确认、上一封/下一封都挂在这里；安全区留白只加一次。
+  ".wbmlc-foot{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wb-line);background:var(--wb-card)}",
+  ".wbmlc-foot .wbml-paging{border-top:0;padding:0;flex:1 1 100%}",
+  ".wbmlc-foot .wbml-btn{flex:1 1 84px;justify-content:center}",
+  ".wbmlc-foot .wbml-bulk{flex:1 1 100%;border:0;padding:0;background:transparent}",
+  // 整屏写信面板：卡片壳在整屏里多余（面板自己就是一张纸），字段拉满高度。
+  ".wbml-compose.is-panel{border:0;background:transparent;padding:0;border-radius:0;gap:10px}",
+  ".wbml-compose.is-panel .wbml-compose-body{flex:1 1 auto;min-height:8rem}",
+  // 收件人/抄送最多铺三行，再多就在框内滚，别把正文挤出屏幕。
+  ".wbml-compose-to,.wbml-compose-cc{max-height:7.5rem;overflow:auto}",
+  // 顶栏 chip 里可能塞着很长的文件夹名：允许收缩并省略，不要把顶栏撑出横向滚动。
+  ".wbmlc-bar .wbmlc-chip{max-width:100%;min-width:0;overflow:hidden}",
+  ".wbmlc-bar .wbmlc-chip .wb-icon-label-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  // 屏内只保留 .wbmlc-body 这一层滚动：列表、状态框、pane 都不再自己滚，
+  // 否则手机上会出现两层滚动条，滚到尽头还要再滚外层才能翻页。
+  ".wbmlc-screen .wbml-state-box{overflow:visible}",
+  ".wbmlc-screen .wbml-list{overflow:visible}",
+  ".wbmlc-screen .wbml-listpane{max-height:none;border:0;border-radius:0;background:transparent}",
+  ".wbmlc-screen .wbml-pane-head{position:static}",
+  // 详情屏：正文自己滚（.wbml-read-scroll），屏体不再套第二层滚动容器。
+  ".wbmlc-screen.is-detail .wbmlc-body{overflow:hidden;display:flex}",
+  ".wbmlc-screen.is-detail .wbml-state-box{flex:1;min-height:0;overflow:hidden}",
+  ".wbml-detailpane.is-compact{border:0;border-radius:0;padding:0;height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}",
+  ".wbml-detailpane.is-compact .wbml-read-scroll{flex:1;min-height:0;overflow:auto}",
+  ".wbml-detailpane.is-compact .wbml-read-header{padding:12px}",
+  ".wbml-detailpane.is-compact .wbml-tools{position:sticky;top:0;z-index:1;background:var(--wb-card);padding-top:6px;padding-bottom:8px}",
+  // 详情动作条横滑：一行放不下时左右滑，不折行把正文挤走；末位的插槽按钮同样在行内。
+  ".wbmlc-screen .wbml-tools{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}",
+  ".wbmlc-screen .wbml-tools>*{flex:none}",
+  // 附件：窄档按钮占满一行，文件名允许任意位置折行，长文件名不再撑出横向滚动。
+  ":where([data-wb-lt600]) .wbml-attach-list{flex-direction:column;align-items:stretch}",
+  ":where([data-wb-lt600]) .wbml-attach-list .wbml-row{display:flex;flex-direction:column;align-items:stretch;gap:6px}",
+  ":where([data-wb-lt600]) .wbml-attach-list .wbml-btn{flex:1 1 100%;justify-content:center}",
+  // 账户卡片：窄档标题与按钮竖排、按钮全宽，三个按钮不再挤成两行各半截。
+  ":where([data-wb-lt600]) .wbml-cards .wbml-card{flex-direction:column;align-items:stretch}",
+  ":where([data-wb-lt600]) .wbml-card-actions{flex-direction:column}",
+  ":where([data-wb-lt600]) .wbml-card-actions .wbml-btn{width:100%;justify-content:center}",
+  ":where([data-wb-lt600]) .wbml-acct-form .wb-secret-field{min-width:0}",
+  // 锁定卡是保险箱共享组件生成的，窄档只把 28px 外边距收到 12px 级，不再改它的其它形状。
+  ":where([data-wb-lt760]) .wbml-lock-card{margin:12px auto;padding:20px 16px;max-width:100%}",
 ]).concat(SW.styles).concat(NF.styles).concat(require("../../../lib/icon-label.cjs").styles).concat(require("../../../lib/disclosure-styles.cjs"))
   .concat(require("../../../lib/panel-host.cjs").styles).join("\n");

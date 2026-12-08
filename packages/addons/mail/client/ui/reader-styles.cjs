@@ -5,6 +5,8 @@ module.exports = `
 .wbml-htmlbar .wbml-muted{flex:1 1 220px;min-width:0}
 .wbml-htmlpad{padding:12px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card)}
 .wbml-htmlframe{display:block;width:100%;min-height:120px;border:0;border-radius:8px;background:var(--wb-card)}
+.wbml-htmlpad.is-wide{overflow-x:auto;overscroll-behavior-x:contain}
+.wbml-htmlpad.is-wide .wbml-htmlframe{min-width:720px}
 :where([data-wb-lt760]) .wbml-htmlpad{padding:8px;border-radius:8px}:where([data-wb-lt760]) .wbml-htmlframe{border-radius:6px}
 .wbml-read-bar{display:flex;flex:none;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--wb-line)}
 .wbml-read-bar .wbml-reader-nav{margin-inline-start:auto}

@@ -1396,6 +1396,78 @@ var init_move = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs
+var list_filter_exports = {};
+__export(list_filter_exports, {
+  __iconData: () => __iconData33,
+  default: () => ListFilter
+});
+var __iconData33, ListFilter;
+var init_list_filter = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs"() {
+    init_createLucideIcon();
+    __iconData33 = {
+      name: "list-filter",
+      size: 24,
+      node: [
+        ["path", { d: "M2 5h20", key: "1fs1ex" }],
+        ["path", { d: "M6 12h12", key: "8npq4p" }],
+        ["path", { d: "M9 19h6", key: "456am0" }]
+      ]
+    };
+    __iconData33.node;
+    ListFilter = createLucideIcon(__iconData33);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/square-check.mjs
+var square_check_exports = {};
+__export(square_check_exports, {
+  __iconData: () => __iconData34,
+  default: () => SquareCheck
+});
+var __iconData34, SquareCheck;
+var init_square_check = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/square-check.mjs"() {
+    init_createLucideIcon();
+    __iconData34 = {
+      name: "square-check",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
+        ["path", { d: "m16 9-5.5 5.5L8 12", key: "xofnsj" }]
+      ],
+      aliases: ["check-square-2"]
+    };
+    __iconData34.node;
+    SquareCheck = createLucideIcon(__iconData34);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/external-link.mjs
+var external_link_exports = {};
+__export(external_link_exports, {
+  __iconData: () => __iconData35,
+  default: () => ExternalLink
+});
+var __iconData35, ExternalLink;
+var init_external_link = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/external-link.mjs"() {
+    init_createLucideIcon();
+    __iconData35 = {
+      name: "external-link",
+      size: 24,
+      node: [
+        ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+        ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+        ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
+      ]
+    };
+    __iconData35.node;
+    ExternalLink = createLucideIcon(__iconData35);
+  }
+});
+
 // packages/addons/sites/client/ui/icons.cjs
 var require_icons2 = __commonJS({
   "packages/addons/sites/client/ui/icons.cjs"(exports2, module2) {
@@ -1433,7 +1505,10 @@ var require_icons2 = __commonJS({
       "code-2": (init_code_xml(), __toCommonJS(code_xml_exports)).default,
       globe: (init_globe(), __toCommonJS(globe_exports)).default,
       copy: (init_copy(), __toCommonJS(copy_exports)).default,
-      move: (init_move(), __toCommonJS(move_exports)).default
+      move: (init_move(), __toCommonJS(move_exports)).default,
+      filter: (init_list_filter(), __toCommonJS(list_filter_exports)).default,
+      "check-square": (init_square_check(), __toCommonJS(square_check_exports)).default,
+      external: (init_external_link(), __toCommonJS(external_link_exports)).default
     }, { classNameAppend: true, tabIcon: true });
     module2.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label, tabIcon: set.tabIcon };
   }
@@ -1481,6 +1556,38 @@ var require_config_client = __commonJS({
   }
 });
 
+// wb-shared:display-variants
+var require_display_variants = __commonJS({
+  "wb-shared:display-variants"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["display-variants"];
+  }
+});
+
+// wb-shared:scroll-strip
+var require_scroll_strip = __commonJS({
+  "wb-shared:scroll-strip"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ascroll-strip \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 scroll-strip\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["scroll-strip"];
+  }
+});
+
 // packages/addons/sites/client/views/stats.cjs
 var require_stats = __commonJS({
   "packages/addons/sites/client/views/stats.cjs"(exports2, module2) {
@@ -1488,6 +1595,8 @@ var require_stats = __commonJS({
     var h2 = React2.createElement;
     var charts = require_charts();
     var configClient = require_config_client();
+    var DV = require_display_variants();
+    var ScrollStrip = require_scroll_strip().ScrollStrip;
     var COPY = {
       zh: {
         range7: "\u8FD1 7 \u5929",
@@ -1642,6 +1751,13 @@ var require_stats = __commonJS({
       var ch = React2.useMemo(function() {
         return charts.makeCharts("wbs");
       }, []);
+      var compact = DV.isCompact(props.display);
+      function pick(all, keep) {
+        if (!compact) return all;
+        return all.filter(function(c) {
+          return keep.indexOf(c.key) >= 0;
+        });
+      }
       var rangePair = React2.useState(cfgRange);
       var range = rangePair[0], setRange = rangePair[1];
       var dataPair = React2.useState(null);
@@ -1810,13 +1926,13 @@ var require_stats = __commonJS({
               rows: data.lists && data.lists.stale || [],
               lang,
               empty: t.noStale,
-              columns: [
+              columns: pick([
                 { key: "name", label: t.colName },
                 { key: "ageDays", label: t.colAge, num: true },
                 { key: "updatedAt", label: t.colUpdated, render: function(r) {
                   return ch.dateText(r.updatedAt);
                 } }
-              ]
+              ], ["name", "ageDays"])
             })
           ));
           children.push(h2(
@@ -1826,7 +1942,7 @@ var require_stats = __commonJS({
               rows: data.lists && data.lists.duplicates || [],
               lang,
               empty: t.noDup,
-              columns: [
+              columns: pick([
                 { key: "url", label: t.colUrl, render: function(r) {
                   return h2("span", { title: r.url }, String(r.url).slice(0, 46) + (String(r.url).length > 46 ? "\u2026" : ""));
                 } },
@@ -1835,7 +1951,7 @@ var require_stats = __commonJS({
                     return s.name;
                   }).join("\u3001");
                 } }
-              ]
+              ], ["url"])
             })
           ));
           children.push(h2(
@@ -1855,10 +1971,10 @@ var require_stats = __commonJS({
               rows: data.lists && data.lists.emptyNodes || [],
               lang,
               empty: t.noEmpty,
-              columns: [
+              columns: pick([
                 { key: "name", label: t.colName },
                 { key: "depth", label: t.colDepth, num: true }
-              ]
+              ], ["name"])
             })
           ));
         }
@@ -1873,7 +1989,7 @@ var require_stats = __commonJS({
       return h2(
         "div",
         { className: "wbs-stats" },
-        h2(ch.RangeSwitch, {
+        h2("div", { className: "wbs-strip" }, h2(ScrollStrip, { h: h2, React: React2, label: t.rangeCustom }, h2(ch.RangeSwitch, {
           options,
           value: customFrom || customTo ? null : range,
           onChange: function(key) {
@@ -1900,7 +2016,7 @@ var require_stats = __commonJS({
           generatedAt: data && data.generatedAt,
           refreshLabel: t.refresh,
           timeLabel: t.asOf
-        }),
+        }))),
         err && data ? h2(ch.ErrorBar, { message: err, onRetry: function() {
           load(false);
         }, retryLabel: t.retry }) : null,
@@ -2019,7 +2135,43 @@ var require_copy = __commonJS({
         passTooShort: "\u53E3\u4EE4\u81F3\u5C11 8 \u4F4D",
         passMismatch: "\u4E24\u6B21\u53E3\u4EE4\u4E0D\u4E00\u81F4",
         showPlain: "\u663E\u793A\u660E\u6587",
-        hidePlain: "\u9690\u85CF\u660E\u6587"
+        hidePlain: "\u9690\u85CF\u660E\u6587",
+        // 窄屏二期：卡片操作收敛、筛选面板、多选、整屏表单与链接明细。
+        more: "\u66F4\u591A",
+        openLink: "\u6253\u5F00\u9ED8\u8BA4\u94FE\u63A5",
+        pick: "\u9009\u62E9",
+        selectTitle: "\u5DF2\u9009 {n} \u6761",
+        selectAll: "\u5168\u9009",
+        exitSelect: "\u53D6\u6D88\u9009\u62E9",
+        moveTo: "\u79FB\u52A8\u5230\u2026",
+        movePickTitle: "\u79FB\u52A8\u5230\u2026",
+        movePickHint: "\u9009\u4E00\u4E2A\u76EE\u6807\u76EE\u5F55\uFF0C\u786E\u8BA4\u540E\u9010\u6761\u79FB\u52A8\uFF1B\u5F53\u524D\u76EE\u5F55\u4E0E\u81EA\u8EAB\u5B50\u76EE\u5F55\u4E0D\u53EF\u9009\u3002",
+        movePicked: "\u5DF2\u79FB\u52A8 {n} \u6761",
+        filter: "\u7B5B\u9009",
+        filterTitle: "\u7B5B\u9009\u4E0E\u6392\u5E8F",
+        sortLabel: "\u6392\u5E8F",
+        perPage: "\u6BCF\u9875",
+        reset: "\u91CD\u7F6E",
+        apply: "\u5E94\u7528",
+        applyN: "\u5E94\u7528\uFF08{n}\uFF09",
+        sortUpdate: "\u6700\u8FD1\u66F4\u65B0",
+        sortCreate: "\u521B\u5EFA\u65F6\u95F4",
+        sortName: "\u540D\u79F0",
+        viewAllLinks: "\u67E5\u770B\u5168\u90E8 {n} \u6761",
+        linkListTitle: "\u5168\u90E8\u94FE\u63A5",
+        dirsTitle: "\u6240\u5C5E\u76EE\u5F55",
+        filteredEmpty: "\u6CA1\u6709\u5339\u914D\u7684\u7AD9\u70B9",
+        clearFilter: "\u6E05\u9664\u7B5B\u9009",
+        unsavedTitle: "\u653E\u5F03\u4FEE\u6539\uFF1F",
+        unsavedText: "\u8868\u5355\u8FD8\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\uFF0C\u5173\u95ED\u540E\u4F1A\u4E22\u5931\u3002",
+        discard: "\u653E\u5F03\u4FEE\u6539",
+        keepEditing: "\u7EE7\u7EED\u7F16\u8F91",
+        noLinkYet: "\u8BE5\u7AD9\u70B9\u8FD8\u6CA1\u6709\u94FE\u63A5",
+        copyLink: "\u590D\u5236\u7F51\u5740",
+        copied: "\u5DF2\u590D\u5236",
+        moreDirs: "\u8FD8\u6709 {n} \u4E2A\u76EE\u5F55",
+        linkCount: "{n} \u4E2A\u94FE\u63A5",
+        dirCount: "{n} \u4E2A\u76EE\u5F55"
       },
       en: {
         title: "Sites",
@@ -2124,7 +2276,42 @@ var require_copy = __commonJS({
         passTooShort: "Passphrase must be at least 8 characters",
         passMismatch: "Passphrases do not match",
         showPlain: "Show plain text",
-        hidePlain: "Hide plain text"
+        hidePlain: "Hide plain text",
+        more: "More",
+        openLink: "Open default link",
+        pick: "Select",
+        selectTitle: "{n} selected",
+        selectAll: "Select all",
+        exitSelect: "Exit selection",
+        moveTo: "Move to\u2026",
+        movePickTitle: "Move to\u2026",
+        movePickHint: "Pick a target folder; items move one by one. The current folder and its subtree are unavailable.",
+        movePicked: "Moved {n}",
+        filter: "Filter",
+        filterTitle: "Filter and sort",
+        sortLabel: "Sort",
+        perPage: "Per page",
+        reset: "Reset",
+        apply: "Apply",
+        applyN: "Apply ({n})",
+        sortUpdate: "Recently updated",
+        sortCreate: "Created",
+        sortName: "Name",
+        viewAllLinks: "View all {n}",
+        linkListTitle: "All links",
+        dirsTitle: "Folders",
+        filteredEmpty: "No matching sites",
+        clearFilter: "Clear filter",
+        unsavedTitle: "Discard changes?",
+        unsavedText: "The form has unsaved changes that will be lost if you close it.",
+        discard: "Discard",
+        keepEditing: "Keep editing",
+        noLinkYet: "No links yet",
+        copyLink: "Copy URL",
+        copied: "Copied",
+        moreDirs: "{n} more folders",
+        linkCount: "{n} links",
+        dirCount: "{n} folders"
       }
     };
   }
@@ -2190,6 +2377,40 @@ var require_kit = __commonJS({
       });
       return out;
     }
+    function pickFirstError(steps) {
+      var list = steps || [];
+      for (var i = 0; i < list.length; i += 1) {
+        var step = list[i];
+        if (!step || typeof step.validate !== "function") continue;
+        var message = String(step.validate() || "");
+        if (!message) continue;
+        var raw = typeof step.field === "function" ? step.field() : step.field;
+        return {
+          index: i,
+          key: step.key || "",
+          message,
+          field: raw ? String(raw) : ""
+        };
+      }
+      return null;
+    }
+    var CARD_LINK_LIMIT = 5;
+    function cardVisibleLinks(site) {
+      var all = site && site.siteLinks || [];
+      var shown = all.slice(0, CARD_LINK_LIMIT);
+      return { links: shown, total: all.length, more: Math.max(0, all.length - shown.length) };
+    }
+    function canMoveTarget(source, target) {
+      if (!source || !target) return false;
+      var sid = String(source.id || "");
+      var tid = String(target.id || "");
+      if (!sid || !tid || sid === tid) return false;
+      var ancestors = (source.path || []).map(String);
+      if (ancestors.indexOf(tid) >= 0) return false;
+      var descendants = (source.descendants || []).map(String);
+      if (descendants.indexOf(tid) >= 0) return false;
+      return true;
+    }
     var Modal = createOverlay2({
       tag: "div",
       maskClass: "wbs-mask",
@@ -2235,181 +2456,96 @@ var require_kit = __commonJS({
       callApi,
       pathLabel,
       flattenTree,
+      pickFirstError,
+      CARD_LINK_LIMIT,
+      cardVisibleLinks,
+      canMoveTarget,
       Modal,
       SiteFormDialog
     };
   }
 });
 
-// packages/addons/sites/client/views/modals.cjs
-var require_modals = __commonJS({
-  "packages/addons/sites/client/views/modals.cjs"(exports2, module2) {
+// packages/addons/sites/client/views/form-steps.cjs
+var require_form_steps = __commonJS({
+  "packages/addons/sites/client/views/form-steps.cjs"(exports2, module2) {
+    "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var useState = React2.useState;
-    var useEffect = React2.useEffect;
-    var useMemo2 = React2.useMemo;
     var kit = require_kit();
     var Icon2 = kit.Icon;
     var text = kit.text;
     var errText = kit.errText;
     var callApi = kit.callApi;
     var flattenTree = kit.flattenTree;
-    var Modal = kit.Modal;
-    var SiteFormDialog = kit.SiteFormDialog;
-    var TagFilter2 = require_tagfilter();
-    function SiteFormModal(props) {
+    var pickFirstError = kit.pickFirstError;
+    function str(v) {
+      return String(v === void 0 || v === null ? "" : v);
+    }
+    function createFormModel(props) {
       var api = props.api;
       var lang = props.lang || "zh";
-      var mode = props.mode;
-      var site = props.site;
+      var mode = props.mode === "edit" ? "edit" : "create";
+      var site = props.site || null;
       var current = props.current || { id: "0", path: [] };
       var tagOn = !!props.tagOn;
-      var [name, setName] = useState(site ? site.siteName : "");
-      var [desc, setDesc] = useState(site ? site.description : "");
-      var [links, setLinks] = useState(function() {
-        if (site && site.siteLinks && site.siteLinks.length) {
-          return site.siteLinks.map(function(l) {
-            return { description: l.description || "", link: l.link || "" };
-          });
-        }
-        return [{ description: "", link: "" }];
-      });
-      var [defaultIdx, setDefaultIdx] = useState(function() {
-        if (site && site.siteLinks) {
-          var idx = site.siteLinks.findIndex(function(l) {
-            return l.isDefault;
-          });
-          if (idx >= 0) return idx;
-        }
-        return 0;
-      });
-      var [dirTree, setDirTree] = useState([]);
-      var [dirIds, setDirIds] = useState(function() {
-        if (site && site.dirs && site.dirs.length) return site.dirs.map(function(d) {
-          return d.id;
-        });
-        return current.id !== "0" ? [current.id] : [];
-      });
-      var [tags, setTags] = useState(site && site.tags ? site.tags.slice() : []);
-      var [tagQuery, setTagQuery] = useState("");
-      var [tagResults, setTagResults] = useState([]);
-      var [error, setError] = useState("");
-      var [saving, setSaving] = useState(false);
-      useEffect(function() {
-        callApi(api, "siteNodes.tree").then(function(rows) {
-          setDirTree(rows || []);
-        }).catch(function(e) {
-          setError(errText(e));
-        });
-      }, []);
-      useEffect(function() {
-        if (!tagOn) {
-          setTagResults([]);
-          return;
-        }
-        var alive = true;
-        var timer = setTimeout(function() {
-          callApi(api, "siteTags.search", { text: tagQuery, pageSize: 50 }).then(function(r) {
-            if (alive) setTagResults(r.records || []);
-          }).catch(function() {
-            if (alive) setTagResults([]);
-          });
-        }, 220);
-        return function() {
-          alive = false;
-          clearTimeout(timer);
-        };
-      }, [tagQuery, tagOn]);
-      var flatDirs = useMemo2(function() {
-        return flattenTree(dirTree, 0);
-      }, [dirTree]);
-      function toggleDir(id) {
-        setDirIds(function(prev) {
-          if (prev.indexOf(id) >= 0) return prev.filter(function(x) {
-            return x !== id;
-          });
-          return prev.concat([id]);
-        });
-      }
-      function toggleTag(tag) {
-        setTags(function(prev) {
-          if (prev.some(function(x) {
-            return x.id === tag.id;
-          })) {
-            return prev.filter(function(x) {
-              return x.id !== tag.id;
+      var listeners = [];
+      var timer = null;
+      var m = {
+        api,
+        lang,
+        mode,
+        site,
+        tagOn,
+        title: mode === "edit" ? text(lang, "editTitle") : text(lang, "createTitle"),
+        name: site ? str(site.siteName) : "",
+        desc: site ? str(site.description) : "",
+        links: site && site.siteLinks && site.siteLinks.length ? site.siteLinks.map(function(l) {
+          return { description: str(l.description), link: str(l.link) };
+        }) : [{ description: "", link: "" }],
+        defaultIdx: (function() {
+          if (site && site.siteLinks) {
+            var i = site.siteLinks.findIndex(function(l) {
+              return l.isDefault;
             });
+            if (i >= 0) return i;
           }
-          return prev.concat([tag]);
-        });
-      }
-      function updateLink(index, key, value) {
-        setLinks(function(prev) {
-          return prev.map(function(l, i) {
-            return i === index ? Object.assign({}, l, { [key]: value }) : l;
+          return 0;
+        })(),
+        dirTree: [],
+        dirIds: site && site.dirs && site.dirs.length ? site.dirs.map(function(d) {
+          return str(d.id);
+        }) : current.id !== "0" ? [str(current.id)] : [],
+        tags: site && site.tags ? site.tags.slice() : [],
+        tagQuery: "",
+        tagResults: [],
+        error: "",
+        saving: false,
+        idx: 0,
+        maxVisited: 0
+      };
+      m.flatDirs = [];
+      m.subscribe = function(fn) {
+        listeners.push(fn);
+        return function() {
+          listeners = listeners.filter(function(x) {
+            return x !== fn;
           });
-        });
-      }
-      function addLink() {
-        setLinks(function(prev) {
-          return prev.concat([{ description: "", link: "" }]);
-        });
-      }
-      function removeLink(index) {
-        setLinks(function(prev) {
-          var next = prev.filter(function(_, i) {
-            return i !== index;
-          });
-          return next.length ? next : [{ description: "", link: "" }];
-        });
-        if (defaultIdx === index) setDefaultIdx(0);
-        else if (defaultIdx > index) setDefaultIdx(defaultIdx - 1);
-      }
-      function save() {
-        if (!String(name).trim()) {
-          setError(text(lang, "requiredName"));
-          return;
-        }
-        if (!dirIds.length) {
-          setError(text(lang, "requiredDirs"));
-          return;
-        }
-        setSaving(true);
-        setError("");
-        var siteLinks = links.filter(function(l) {
-          return String(l.link || "").trim() || String(l.description || "").trim();
-        }).map(function(l, i) {
-          return { description: String(l.description || "").trim(), link: String(l.link || "").trim(), isDefault: i === defaultIdx };
-        });
-        var payload = {
-          siteName: String(name).trim(),
-          description: String(desc || "").trim(),
-          siteLinks,
-          dirIds
         };
-        if (tagOn) payload.tagIds = tags.map(function(t) {
-          return t.id;
+      };
+      m.emit = function() {
+        listeners.slice().forEach(function(fn) {
+          try {
+            fn();
+          } catch (e) {
+          }
         });
-        var p;
-        if (mode === "edit" && site) {
-          p = callApi(api, "sites.update", Object.assign({ id: site.id }, payload));
-        } else {
-          p = callApi(api, "sites.create", payload);
-        }
-        p.then(function() {
-          setSaving(false);
-          props.onSaved();
-        }).catch(function(e) {
-          setSaving(false);
-          setError(errText(e));
-        });
-      }
-      var title = mode === "edit" ? text(lang, "editTitle") : text(lang, "createTitle");
-      var steps = [
+      };
+      m.steps = [
         {
           key: "basic",
           label: text(lang, "step1"),
+          field: "site-name",
           render: function(hh) {
             return hh(
               "div",
@@ -2420,10 +2556,12 @@ var require_modals = __commonJS({
                 hh("label", { className: "wbs-label" }, text(lang, "siteName")),
                 hh("input", {
                   className: "wbs-input",
-                  value: name,
+                  "data-field": "site-name",
+                  value: m.name,
                   placeholder: text(lang, "siteNamePh"),
                   onChange: function(e) {
-                    setName(e.target.value);
+                    m.name = e.target.value;
+                    m.emit();
                   }
                 })
               ),
@@ -2433,12 +2571,12 @@ var require_modals = __commonJS({
                 hh("label", { className: "wbs-label" }, text(lang, "desc")),
                 hh("textarea", {
                   className: "wbs-textarea",
-                  // 与左侧单行输入框放在同一行，行数收成 2 行，避免右列比左列高出半截。
                   rows: 2,
-                  value: desc,
+                  value: m.desc,
                   placeholder: text(lang, "descPh"),
                   onChange: function(e) {
-                    setDesc(e.target.value);
+                    m.desc = e.target.value;
+                    m.emit();
                   }
                 })
               ),
@@ -2446,24 +2584,28 @@ var require_modals = __commonJS({
                 "div",
                 { className: "wbs-field full" },
                 hh("label", { className: "wbs-label" }, text(lang, "linkList")),
-                links.map(function(l, i) {
+                m.links.map(function(l, i) {
                   return hh(
                     "div",
                     { className: "wbs-linkrow", key: i },
                     hh("input", {
                       className: "wbs-input",
+                      "data-field": "link-desc-" + i,
                       value: l.description,
                       placeholder: text(lang, "linkDesc"),
                       onChange: function(e) {
-                        updateLink(i, "description", e.target.value);
+                        m.links[i].description = e.target.value;
+                        m.emit();
                       }
                     }),
                     hh("input", {
                       className: "wbs-input",
+                      "data-field": "link-url-" + i,
                       value: l.link,
                       placeholder: text(lang, "linkUrl"),
                       onChange: function(e) {
-                        updateLink(i, "link", e.target.value);
+                        m.links[i].link = e.target.value;
+                        m.emit();
                       }
                     }),
                     hh(
@@ -2472,53 +2614,49 @@ var require_modals = __commonJS({
                       hh("input", {
                         type: "radio",
                         name: "wbs-default-link",
-                        checked: defaultIdx === i,
+                        checked: m.defaultIdx === i,
                         onChange: function() {
-                          setDefaultIdx(i);
+                          m.defaultIdx = i;
+                          m.emit();
                         }
                       }),
                       text(lang, "default")
                     ),
                     hh("button", { type: "button", className: "wbs-mini", title: text(lang, "removeLink"), onClick: function() {
-                      removeLink(i);
+                      m.removeLink(i);
                     } }, hh(Icon2, { name: "x", size: 13 }))
                   );
                 }),
-                hh("button", { type: "button", className: "wbs-btn sm", onClick: addLink }, hh(Icon2, { name: "plus", size: 13 }), text(lang, "addLink"))
+                hh("button", { type: "button", className: "wbs-btn sm", onClick: function() {
+                  m.addLink();
+                } }, hh(Icon2, { name: "plus", size: 13 }), text(lang, "addLink"))
               )
             );
           },
           validate: function() {
-            return String(name).trim() ? "" : text(lang, "requiredName");
+            return str(m.name).trim() ? "" : text(lang, "requiredName");
           }
         },
         {
           key: "dirs",
           label: text(lang, "step2"),
+          field: "dir-list",
           render: function(hh) {
             return hh(
               "div",
               { className: "wbs-field" },
               hh("div", { className: "wbs-label" }, text(lang, "chooseDirs")),
-              !flatDirs.length ? hh("div", { className: "wbs-note" }, text(lang, "noDirs")) : hh(
+              !m.flatDirs.length ? hh("div", { className: "wbs-note" }, text(lang, "noDirs")) : hh(
                 "div",
-                { className: "wbs-dirlist" },
-                flatDirs.map(function(item) {
-                  var id = String(item.node.id);
+                { className: "wbs-dirlist", "data-field": "dir-list" },
+                m.flatDirs.map(function(item) {
+                  var id = str(item.node.id);
                   return hh(
                     "label",
-                    {
-                      key: id,
-                      className: "wbs-dircheck",
-                      style: { paddingLeft: 6 + item.depth * 16 }
-                    },
-                    hh("input", {
-                      type: "checkbox",
-                      checked: dirIds.indexOf(id) >= 0,
-                      onChange: function() {
-                        toggleDir(id);
-                      }
-                    }),
+                    { key: id, className: "wbs-dircheck", style: { paddingLeft: 6 + item.depth * 16 } },
+                    hh("input", { type: "checkbox", checked: m.dirIds.indexOf(id) >= 0, onChange: function() {
+                      m.toggleDir(id);
+                    } }),
                     hh("span", null, item.node.name)
                   );
                 })
@@ -2527,26 +2665,27 @@ var require_modals = __commonJS({
             );
           },
           validate: function() {
-            return dirIds.length ? "" : text(lang, "requiredDirs");
+            return m.dirIds.length ? "" : text(lang, "requiredDirs");
           }
         },
         tagOn ? {
           key: "tags",
           label: text(lang, "step3"),
           optional: true,
+          field: "tag-search",
           render: function(hh) {
             return hh(
               "div",
               { className: "wbs-field" },
               hh("div", { className: "wbs-label" }, text(lang, "chooseTags")),
-              tags.length ? hh("div", { className: "wbs-chips" }, tags.map(function(t) {
+              m.tags.length ? hh("div", { className: "wbs-chips" }, m.tags.map(function(t) {
                 return hh(
                   "span",
                   { className: "wbs-chip", key: t.id },
                   t.name,
                   hh("button", { type: "button", onClick: function() {
-                    toggleTag(t);
-                  }, title: "\u79FB\u9664" }, hh(Icon2, { name: "x", size: 12 }))
+                    m.toggleTag(t);
+                  }, title: text(lang, "remove") }, hh(Icon2, { name: "x", size: 12 }))
                 );
               })) : hh("div", { className: "wbs-note" }, "\u6682\u672A\u9009\u62E9\u6807\u7B7E"),
               hh(
@@ -2554,50 +2693,247 @@ var require_modals = __commonJS({
                 { className: "wbs-tagsearch", style: { marginTop: 10 } },
                 hh("input", {
                   className: "wbs-input",
-                  value: tagQuery,
+                  "data-field": "tag-search",
+                  value: m.tagQuery,
                   placeholder: text(lang, "tagSearch"),
                   onChange: function(e) {
-                    setTagQuery(e.target.value);
+                    m.setTagQuery(e.target.value);
                   }
                 })
               ),
-              hh("div", { className: "wbs-tagresults" }, tagResults.length ? tagResults.map(function(t) {
-                var on = tags.some(function(x) {
+              hh("div", { className: "wbs-tagresults" }, m.tagResults.length ? m.tagResults.map(function(t) {
+                var on = m.tags.some(function(x) {
                   return x.id === t.id;
                 });
                 return hh(
                   "button",
-                  {
-                    key: t.id,
-                    type: "button",
-                    className: "wbs-tagresult" + (on ? " on" : ""),
-                    onClick: function() {
-                      toggleTag(t);
-                    }
-                  },
+                  { key: t.id, type: "button", className: "wbs-tagresult" + (on ? " on" : ""), onClick: function() {
+                    m.toggleTag(t);
+                  } },
                   hh(Icon2, { name: on ? "check" : "plus", size: 12 }),
                   hh("span", null, t.name)
                 );
               }) : hh("div", { className: "wbs-note", style: { padding: 6 } }, text(lang, "noTags"))),
               hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "\u6807\u7B7E\u7531\u6807\u7B7E\u5B50\u63D2\u4EF6\u63D0\u4F9B\uFF0C\u53EF\u591A\u9009\u3002")
             );
+          },
+          validate: function() {
+            return "";
           }
         } : null
       ].filter(Boolean);
+      m.toggleDir = function(id) {
+        if (m.dirIds.indexOf(id) >= 0) m.dirIds = m.dirIds.filter(function(x) {
+          return x !== id;
+        });
+        else m.dirIds = m.dirIds.concat([id]);
+        m.emit();
+      };
+      m.toggleTag = function(tag) {
+        if (m.tags.some(function(x) {
+          return x.id === tag.id;
+        })) m.tags = m.tags.filter(function(x) {
+          return x.id !== tag.id;
+        });
+        else m.tags = m.tags.concat([tag]);
+        m.emit();
+      };
+      m.addLink = function() {
+        m.links = m.links.concat([{ description: "", link: "" }]);
+        m.emit();
+      };
+      m.removeLink = function(index) {
+        var next = m.links.filter(function(_, i) {
+          return i !== index;
+        });
+        m.links = next.length ? next : [{ description: "", link: "" }];
+        if (m.defaultIdx === index) m.defaultIdx = 0;
+        else if (m.defaultIdx > index) m.defaultIdx = m.defaultIdx - 1;
+        m.emit();
+      };
+      m.setTagQuery = function(v) {
+        m.tagQuery = v;
+        m.emit();
+        if (timer) clearTimeout(timer);
+        if (!tagOn) return;
+        timer = setTimeout(function() {
+          timer = null;
+          callApi(api, "siteTags.search", { text: m.tagQuery, pageSize: 50 }).then(function(r) {
+            m.tagResults = r && r.records || [];
+            m.emit();
+          }).catch(function() {
+            m.tagResults = [];
+            m.emit();
+          });
+        }, 220);
+      };
+      function snapshot() {
+        return JSON.stringify({
+          n: m.name,
+          d: m.desc,
+          l: m.links.map(function(l) {
+            return [str(l.description), str(l.link)];
+          }),
+          def: m.defaultIdx,
+          dirs: m.dirIds.slice().sort(),
+          tags: m.tags.map(function(t) {
+            return str(t.id);
+          }).sort()
+        });
+      }
+      var initial = snapshot();
+      m.dirty = function() {
+        return snapshot() !== initial;
+      };
+      m.payload = function() {
+        var siteLinks = m.links.filter(function(l) {
+          return str(l.link).trim() || str(l.description).trim();
+        }).map(function(l, i) {
+          return { description: str(l.description).trim(), link: str(l.link).trim(), isDefault: i === m.defaultIdx };
+        });
+        var body = {
+          siteName: str(m.name).trim(),
+          description: str(m.desc).trim(),
+          siteLinks,
+          dirIds: m.dirIds
+        };
+        if (tagOn) body.tagIds = m.tags.map(function(t) {
+          return t.id;
+        });
+        return body;
+      };
+      m.firstError = function() {
+        return pickFirstError(m.steps);
+      };
+      m.goTo = function(i) {
+        var max = Math.max(m.maxVisited, i);
+        m.idx = Math.max(0, Math.min(m.steps.length - 1, i));
+        m.maxVisited = Math.max(0, Math.min(m.steps.length - 1, max));
+        m.emit();
+      };
+      m.next = function() {
+        var step = m.steps[m.idx];
+        var bad = step && step.validate ? step.validate() : "";
+        if (bad) {
+          m.error = bad;
+          m.emit();
+          return;
+        }
+        m.error = "";
+        if (m.idx < m.steps.length - 1) {
+          m.goTo(m.idx + 1);
+          return;
+        }
+        m.save();
+      };
+      m.save = function() {
+        var bad = m.firstError();
+        if (bad) {
+          m.idx = bad.index;
+          m.maxVisited = Math.max(m.maxVisited, bad.index);
+          m.error = bad.message;
+          m.emit();
+          if (props.onLocate) props.onLocate(bad);
+          return Promise.resolve(false);
+        }
+        m.saving = true;
+        m.error = "";
+        m.emit();
+        var body = m.payload();
+        var p = mode === "edit" && site ? callApi(api, "sites.update", Object.assign({ id: site.id }, body)) : callApi(api, "sites.create", body);
+        return p.then(function() {
+          m.saving = false;
+          m.emit();
+          if (props.onSaved) props.onSaved();
+          return true;
+        }).catch(function(e) {
+          m.saving = false;
+          m.error = errText(e);
+          m.emit();
+          return false;
+        });
+      };
+      m.destroy = function() {
+        if (timer) clearTimeout(timer);
+        listeners = [];
+      };
+      callApi(api, "siteNodes.tree").then(function(rows) {
+        m.dirTree = rows || [];
+        m.flatDirs = flattenTree(m.dirTree, 0);
+        m.emit();
+      }).catch(function(e) {
+        m.error = errText(e);
+        m.emit();
+      });
+      if (tagOn) m.setTagQuery("");
+      return m;
+    }
+    function useWatch(model) {
+      var st = React2.useState(0);
+      var bump = st[1];
+      React2.useEffect(function() {
+        return model.subscribe(function() {
+          bump(function(n) {
+            return n + 1;
+          });
+        });
+      }, []);
+      return model;
+    }
+    module2.exports = { createFormModel, useWatch };
+  }
+});
+
+// packages/addons/sites/client/views/modals.cjs
+var require_modals = __commonJS({
+  "packages/addons/sites/client/views/modals.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var useState = React2.useState;
+    var useEffect = React2.useEffect;
+    var useMemo2 = React2.useMemo;
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var errText = kit.errText;
+    var callApi = kit.callApi;
+    var Modal = kit.Modal;
+    var SiteFormDialog = kit.SiteFormDialog;
+    var createFormModel = require_form_steps().createFormModel;
+    function SiteFormModal(props) {
+      var model = useMemo2(function() {
+        return createFormModel(props);
+      }, []);
+      var st = useState(0);
+      var bump = st[1];
+      useEffect(function() {
+        return model.subscribe(function() {
+          bump(function(n) {
+            return n + 1;
+          });
+        });
+      }, []);
+      function close() {
+        model.destroy();
+        props.onClose();
+      }
       return h2(SiteFormDialog, {
-        title,
-        mode,
-        cancelLabel: text(lang, "cancel"),
-        steps,
-        submitting: saving,
-        error,
-        onClose: props.onClose,
-        onSubmit: save,
-        submitText: text(lang, "save"),
-        cancelText: text(lang, "cancel"),
-        nextText: text(lang, "nextStep"),
-        backText: text(lang, "back"),
-        stepsLabel: text(lang, "createTitle")
+        title: model.title,
+        mode: model.mode,
+        cancelLabel: text(model.lang, "cancel"),
+        steps: model.steps,
+        submitting: model.saving,
+        error: model.error,
+        onClose: close,
+        onSubmit: function() {
+          model.save();
+        },
+        submitText: text(model.lang, "save"),
+        cancelText: text(model.lang, "cancel"),
+        nextText: text(model.lang, "nextStep"),
+        backText: text(model.lang, "back"),
+        stepsLabel: model.title
       });
     }
     function DirModal(props) {
@@ -2707,23 +3043,45 @@ var require_modals = __commonJS({
         )
       );
     }
-    module2.exports = { SiteFormModal, DirModal, DeleteSiteModal };
-  }
-});
-
-// wb-shared:dropdown-select
-var require_dropdown_select = __commonJS({
-  "wb-shared:dropdown-select"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    function Overlays(p) {
+      var api = p.api;
+      var lang = p.lang;
+      return h2(
+        React2.Fragment,
+        null,
+        p.editing ? h2(modals.SiteFormModal, {
+          api,
+          lang,
+          mode: p.editing.mode,
+          site: p.editing.site,
+          current: p.current,
+          tagOn: p.tagOn,
+          onClose: p.onCloseForm,
+          onSaved: p.onSaved
+        }) : null,
+        p.dirDlg ? h2(modals.DirModal, {
+          api,
+          lang,
+          dlg: p.dirDlg,
+          onClose: p.onCloseDir,
+          onDone: p.onDirDone
+        }) : null,
+        p.deleting ? h2(modals.DeleteSiteModal, {
+          api,
+          lang,
+          site: p.deleting,
+          onClose: p.onCloseDelete,
+          onDone: p.onSiteDeleted
+        }) : null,
+        p.toast ? h2("div", { className: "wbs-toast" + (p.toast.kind === "err" ? " err" : "") }, p.toast.msg) : null
+      );
     }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["dropdown-select"];
+    module2.exports = {
+      SiteFormModal,
+      DirModal,
+      DeleteSiteModal,
+      Overlays
+    };
   }
 });
 
@@ -2743,33 +3101,1522 @@ var require_panel_host = __commonJS({
   }
 });
 
-// wb-shared:display-variants
-var require_display_variants = __commonJS({
-  "wb-shared:display-variants"(exports2, module2) {
+// packages/addons/sites/client/views/topbar.cjs
+var require_topbar = __commonJS({
+  "packages/addons/sites/client/views/topbar.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var TagFilter2 = require_tagfilter();
+    function Crumbs(p) {
+      var lang = p.lang;
+      var current = p.current || { id: "0", path: [] };
+      var path = current.path || [];
+      return h2(
+        "div",
+        {
+          className: "wbs-crumbs",
+          ref: p.crumbsRef,
+          onWheel: function(e) {
+            var box = e.currentTarget;
+            if (box.scrollWidth > box.clientWidth) {
+              box.scrollLeft += e.deltaY;
+              e.stopPropagation();
+            }
+          }
+        },
+        h2("button", {
+          className: "wbs-crumb home" + (current.id === "0" ? " cur" : ""),
+          title: text(lang, "all"),
+          "aria-label": text(lang, "all"),
+          onClick: function() {
+            p.onHome();
+          }
+        }, h2(Icon2, { name: "house", size: 13 })),
+        path.map(function(node, i) {
+          var last = i === path.length - 1;
+          return h2(
+            React2.Fragment,
+            { key: String(node.id) },
+            h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon2, { name: "chevron-right", size: 11 })),
+            h2("button", {
+              className: "wbs-crumb" + (last ? " cur" : ""),
+              title: node.name,
+              onClick: function() {
+                p.onCrumb(node, i);
+              }
+            }, h2(Icon2, { name: last ? "folder-open" : "folder", size: 12 }), h2("span", null, node.name))
+          );
+        })
+      );
+    }
+    function Search2(p) {
+      var lang = p.lang;
+      return h2(
+        "div",
+        { className: "wbs-search" },
+        h2("input", {
+          value: p.value,
+          placeholder: text(lang, "search"),
+          "aria-label": text(lang, "search"),
+          onChange: function(e) {
+            p.onInput(e.target.value);
+          },
+          onKeyDown: function(e) {
+            if (e.key === "Enter") p.onSubmit();
+          }
+        }),
+        h2("button", { type: "button", title: text(lang, "search"), "aria-label": text(lang, "search"), onClick: p.onSubmit }, h2(Icon2, { name: "search", size: 14 })),
+        p.value ? h2("button", { type: "button", title: text(lang, "close"), "aria-label": text(lang, "close"), onClick: p.onClear }, h2(Icon2, { name: "x", size: 14 })) : null
+      );
+    }
+    function IconAction(p) {
+      return h2(
+        "button",
+        {
+          type: "button",
+          className: "wbs-iconbtn" + (p.on ? " on" : "") + (p.primary ? " primary" : ""),
+          title: p.label,
+          "aria-label": p.label,
+          "aria-pressed": p.pressed === void 0 ? void 0 : p.pressed ? "true" : "false",
+          onClick: p.onClick,
+          ref: p.btnRef
+        },
+        h2(Icon2, { name: p.icon, size: 16 }),
+        h2("span", { className: "wbs-sr" }, p.label),
+        p.badge ? h2("span", { className: "wbs-badge", "aria-hidden": "true" }, p.badge) : null
+      );
+    }
+    function SelectBar(p) {
+      var lang = p.lang;
+      return h2(
+        "div",
+        { className: "wbs-topbar wbs-selbar" },
+        h2(
+          "button",
+          { type: "button", className: "wbs-iconbtn", title: text(lang, "exitSelect"), "aria-label": text(lang, "exitSelect"), onClick: p.onExit },
+          h2(Icon2, { name: "x", size: 16 }),
+          h2("span", { className: "wbs-sr" }, text(lang, "exitSelect"))
+        ),
+        h2("span", { className: "wbs-selcount", "aria-live": "polite" }, text(lang, "selectTitle", { n: p.count })),
+        h2("div", { className: "wbs-grow" }),
+        h2(
+          "button",
+          { type: "button", className: "wbs-btn sm", onClick: p.onToggleAll },
+          h2(Icon2, { name: p.allSelected ? "check" : "check-square", size: 13 }),
+          text(lang, "selectAll")
+        )
+      );
+    }
+    function Topbar(p) {
+      var lang = p.lang;
+      var compact = !!p.compact;
+      if (compact && p.selectOn) {
+        return SelectBar({
+          lang,
+          count: p.selectedCount,
+          allSelected: p.allSelected,
+          onToggleAll: p.onToggleAll,
+          onExit: p.onExit
+        });
+      }
+      var filterBtn = compact ? IconAction({
+        icon: "filter",
+        label: text(lang, "filter"),
+        badge: p.filterCount || 0,
+        on: (p.filterCount || 0) > 0,
+        onClick: p.onOpenFilter
+      }) : null;
+      var treeBtn = compact ? IconAction({ icon: "folder-tree", label: text(lang, "directory"), onClick: p.onOpenTree, btnRef: p.treeBtnRef }) : !p.treeCollapsed ? null : h2(
+        "button",
+        { type: "button", className: "wbs-btn sm", title: text(lang, "showTree"), onClick: p.onShowTree },
+        h2(Icon2, { name: "chevron-right", size: 13 }),
+        text(lang, "directory")
+      );
+      var actions = h2(
+        "div",
+        { className: "wbs-topactions" },
+        treeBtn,
+        Search2({
+          lang,
+          value: p.searchInput,
+          onInput: p.onSearchInput,
+          onSubmit: p.onSearch,
+          onClear: p.onClearSearch
+        }),
+        compact ? filterBtn : h2(TagFilter2, {
+          api: p.api,
+          text: function(k) {
+            return text(lang, k);
+          },
+          Icon: Icon2,
+          visible: p.tagsVisible,
+          ids: p.tagFilter,
+          reloadKey: p.tagReload,
+          onChange: p.onTags
+        }),
+        h2("div", { className: "wbs-grow" }),
+        !compact && p.selectedCount ? h2(
+          "button",
+          { type: "button", className: "wbs-btn danger", onClick: p.onDeleteSelected },
+          h2(Icon2, { name: "trash", size: 13 }),
+          text(lang, "deleteSelected") + " (" + p.selectedCount + ")"
+        ) : null,
+        compact ? IconAction({ icon: "plus", label: text(lang, "newSite"), primary: true, onClick: p.onCreate }) : h2("button", { type: "button", className: "wbs-btn primary", onClick: p.onCreate }, h2(Icon2, { name: "plus", size: 14 }), text(lang, "newSite"))
+      );
+      return h2(
+        "div",
+        { className: "wbs-topbar" + (compact ? " two" : "") },
+        compact ? h2("div", { className: "wbs-crumbs-row" }, Crumbs(p)) : Crumbs(p),
+        actions
+      );
+    }
+    function FilterBar(p) {
+      var lang = p.lang;
+      return h2(
+        "div",
+        { className: "wbs-filterbar" },
+        p.textQuery ? h2(
+          "span",
+          { className: "wbs-chip" },
+          text(lang, "search") + "\uFF1A" + p.textQuery,
+          h2("button", { type: "button", "aria-label": text(lang, "clearFilter"), onClick: p.onClearText }, h2(Icon2, { name: "x", size: 12 }))
+        ) : null,
+        p.tagCount ? h2(
+          "span",
+          { className: "wbs-chip" },
+          text(lang, "filter") + " \xB7 " + p.tagCount,
+          h2("button", { type: "button", "aria-label": text(lang, "clearFilter"), onClick: p.onClearTags }, h2(Icon2, { name: "x", size: 12 }))
+        ) : null,
+        h2("button", { type: "button", className: "wbs-btn sm", onClick: p.onClearAll }, text(lang, "clearFilter"))
+      );
+    }
+    module2.exports = { Topbar, Crumbs, IconAction, FilterBar };
+  }
+});
+
+// wb-shared:dropdown-select
+var require_dropdown_select = __commonJS({
+  "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
     if (t.version !== 2) {
       throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["display-variants"];
+    module2.exports = t.modules["dropdown-select"];
+  }
+});
+
+// packages/addons/sites/client/views/list-view.cjs
+var require_list_view = __commonJS({
+  "packages/addons/sites/client/views/list-view.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var DS = require_dropdown_select();
+    function TableView(p) {
+      var lang = p.lang;
+      var sites = p.sites || [];
+      var tagsVisible = !!p.tagsVisible;
+      var colCount = tagsVisible ? 6 : 5;
+      return h2(
+        "div",
+        { className: "wbs-tablewrap" },
+        h2(
+          "table",
+          { className: "wbs-table" },
+          h2(
+            "colgroup",
+            null,
+            h2("col", { style: { width: 34 } }),
+            h2("col", null),
+            tagsVisible ? h2("col", { style: { width: 200 } }) : null,
+            h2("col", { style: { width: 96 } }),
+            h2("col", { style: { width: 96 } }),
+            h2("col", { style: { width: 252 } })
+          ),
+          h2(
+            "thead",
+            null,
+            h2(
+              "tr",
+              null,
+              h2("th", null, h2("input", { type: "checkbox", checked: p.allSelected, onChange: p.onToggleAll, "aria-label": text(lang, "selectAll") })),
+              h2("th", null, text(lang, "siteCol")),
+              tagsVisible ? h2("th", { className: "wbs-c-tags" }, text(lang, "tagCol")) : null,
+              h2(
+                "th",
+                { className: "wbs-th-sort wbs-c-create" + (p.sortCol === "create_time" ? " on" : ""), onClick: function() {
+                  p.onSort("create_time");
+                } },
+                h2("span", { className: "wbs-th-label" }, text(lang, "createTime"), p.sortIcon("create_time"))
+              ),
+              h2(
+                "th",
+                { className: "wbs-th-sort wbs-c-update" + (p.sortCol === "update_time" ? " on" : ""), onClick: function() {
+                  p.onSort("update_time");
+                } },
+                h2("span", { className: "wbs-th-label" }, text(lang, "updateTime"), p.sortIcon("update_time"))
+              ),
+              h2("th", null, text(lang, "actions"))
+            )
+          ),
+          h2(
+            "tbody",
+            null,
+            p.loading ? h2("tr", null, h2("td", { colSpan: colCount }, h2("div", { className: "wbs-loading" }, text(lang, "loading")))) : null,
+            !p.loading && !sites.length ? h2("tr", null, h2(
+              "td",
+              { colSpan: colCount },
+              h2(
+                "div",
+                { className: "wbs-empty" },
+                h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: p.filtered ? "filter" : "folder-open", size: 24 })),
+                h2("b", null, p.filtered ? text(lang, "filteredEmpty") : text(lang, "empty")),
+                p.filtered ? h2("button", { type: "button", className: "wbs-btn sm", onClick: p.onClearFilter }, text(lang, "clearFilter")) : h2("span", null, text(lang, "emptyHint"))
+              )
+            )) : null,
+            !p.loading ? sites.map(function(s) {
+              var row = h2(
+                "tr",
+                { key: s.id },
+                h2("td", null, h2("input", { type: "checkbox", checked: !!p.selected[s.id], onChange: function() {
+                  p.onToggleSelect(s);
+                }, "aria-label": text(lang, "selectTitle", { n: 1 }) })),
+                h2(
+                  "td",
+                  null,
+                  s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
+                  s.description ? h2("div", { className: "wbs-site-desc", title: s.description }, s.description) : null
+                ),
+                tagsVisible ? h2("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? h2("div", {
+                  className: "wbs-tagstrip",
+                  onWheel: function(e) {
+                    if (e.currentTarget.scrollWidth > e.currentTarget.clientWidth) {
+                      e.currentTarget.scrollLeft += e.deltaY;
+                      e.stopPropagation();
+                    }
+                  }
+                }, s.tags.map(function(t) {
+                  return h2("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
+                })) : h2("span", { className: "wbs-muted" }, "\u2014")) : null,
+                h2("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "\u2014"),
+                h2("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "\u2014"),
+                h2("td", null, p.renderActions(s))
+              );
+              if (p.expandedId !== s.id) return row;
+              return h2(
+                React2.Fragment,
+                { key: s.id + ":detail" },
+                row,
+                h2("tr", { className: "wbs-expand" }, h2("td", { colSpan: colCount }, p.renderDetail(s)))
+              );
+            }) : null
+          )
+        )
+      );
+    }
+    function Pager(p) {
+      var lang = p.lang;
+      return h2(
+        "div",
+        { className: "wbs-pager" },
+        h2("span", null, text(lang, "total", { n: p.total })),
+        h2("button", {
+          type: "button",
+          className: "wbs-btn sm icononly",
+          title: text(lang, "prev"),
+          "aria-label": text(lang, "prev"),
+          disabled: p.page <= 1,
+          onClick: function() {
+            p.onPage(Math.max(1, p.page - 1));
+          }
+        }, h2(Icon2, { name: "chevron-left", size: 14 })),
+        h2("span", { className: "wbs-pager-pos" }, p.page + " / " + p.pages),
+        h2("button", {
+          type: "button",
+          className: "wbs-btn sm icononly",
+          title: text(lang, "next"),
+          "aria-label": text(lang, "next"),
+          disabled: p.page >= p.pages,
+          onClick: function() {
+            p.onPage(Math.min(p.pages, p.page + 1));
+          }
+        }, h2(Icon2, { name: "chevron-right", size: 14 })),
+        p.showPageSize === false ? null : h2(DS.Select, {
+          value: p.pageSize,
+          "aria-label": text(lang, "perPage"),
+          onChange: function(e) {
+            p.onPageSize(Number(e.target.value));
+          }
+        }, [16, 30, 50].map(function(n) {
+          return h2("option", { key: n, value: n }, n + " / \u9875");
+        }))
+      );
+    }
+    module2.exports = { TableView, Pager };
+  }
+});
+
+// wb-shared:gestures
+var require_gestures = __commonJS({
+  "wb-shared:gestures"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["gestures"];
+  }
+});
+
+// packages/addons/sites/client/views/cards-view.cjs
+var require_cards_view = __commonJS({
+  "packages/addons/sites/client/views/cards-view.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var gestures = require_gestures();
+    function SiteCard(p) {
+      var s = p.site;
+      var lang = p.lang;
+      var open = !!p.open;
+      var linkCount = (s.siteLinks || []).length;
+      var dirCount = (s.dirs || []).length;
+      return h2(
+        "div",
+        {
+          className: "wbs-card" + (p.selected ? " sel" : "") + (p.selectOn ? " selecting" : ""),
+          "data-expanded": open ? "1" : "0",
+          onPointerDown: p.press.onPointerDown,
+          onPointerMove: p.press.onPointerMove,
+          onPointerUp: p.press.onPointerUp,
+          onPointerCancel: p.press.onPointerCancel,
+          onPointerLeave: p.press.onPointerLeave,
+          onClick: function(e) {
+            if (p.press.consume()) {
+              if (e && e.preventDefault) e.preventDefault();
+              return;
+            }
+            if (p.selectOn) p.onToggleSelect(s);
+          }
+        },
+        h2(
+          "div",
+          { className: "wbs-card-head" },
+          p.selectOn ? h2("input", {
+            type: "checkbox",
+            checked: !!p.selected,
+            onChange: function() {
+              p.onToggleSelect(s);
+            },
+            "aria-label": text(lang, "selectTitle", { n: 1 }),
+            onClick: function(e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+            }
+          }) : null,
+          s.defaultLink ? h2("a", {
+            className: "wbs-site-name",
+            href: s.defaultLink,
+            target: "_blank",
+            rel: "noreferrer noopener",
+            title: s.defaultLink,
+            onClick: function(e) {
+              if (p.selectOn && e && e.preventDefault) e.preventDefault();
+            }
+          }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName)
+        ),
+        s.description ? h2("div", { className: "wbs-site-desc" }, s.description) : null,
+        s.tags && s.tags.length ? h2(
+          "div",
+          { className: "wbs-tagstrip" },
+          s.tags.map(function(t) {
+            return h2("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
+          })
+        ) : null,
+        h2(
+          "div",
+          { className: "wbs-card-meta" },
+          h2("span", null, s.updateTime || s.createTime || "\u2014"),
+          linkCount ? h2("span", null, text(lang, "linkCount", { n: linkCount })) : null,
+          dirCount ? h2("span", null, text(lang, "dirCount", { n: dirCount })) : null
+        ),
+        h2(
+          "div",
+          { className: "wbs-card-actions" },
+          h2("button", {
+            type: "button",
+            className: "wbs-btn sm",
+            title: text(lang, "links"),
+            "aria-label": text(lang, "links"),
+            onClick: function(e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              p.onToggleDetail(s);
+            }
+          }, h2(Icon2, { name: "link", size: 13 }), h2("span", { className: "wbs-sr" }, text(lang, "links"))),
+          h2("button", {
+            type: "button",
+            className: "wbs-btn sm",
+            title: text(lang, "more"),
+            "aria-label": text(lang, "more"),
+            onClick: function(e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              p.onMore(s);
+            }
+          }, h2(Icon2, { name: "chevron-down", size: 14 }), h2("span", { className: "wbs-sr" }, text(lang, "more")))
+        ),
+        open ? h2("div", { className: "wbs-card-detail" }, p.renderDetail(s)) : null
+      );
+    }
+    function CardsView(p) {
+      var lang = p.lang;
+      var pressed = React2.useRef(null);
+      var lp = gestures.useLongPress(React2, {
+        disabled: !!p.selectOn,
+        onLongPress: function() {
+          var site = pressed.current;
+          if (site) p.onLongPress(site);
+        }
+      });
+      function pressOf(site) {
+        return {
+          onPointerDown: function(e) {
+            pressed.current = site;
+            lp.handlers.onPointerDown(e);
+          },
+          onPointerMove: function(e) {
+            if (pressed.current !== site) return;
+            lp.handlers.onPointerMove(e);
+          },
+          onPointerUp: function(e) {
+            lp.handlers.onPointerUp(e);
+            if (!e || e.type !== "pointerup") pressed.current = null;
+          },
+          onPointerCancel: lp.handlers.onPointerCancel,
+          onPointerLeave: function(e) {
+            lp.handlers.onPointerLeave(e);
+            pressed.current = null;
+          },
+          consume: lp.consume
+        };
+      }
+      return h2(
+        "div",
+        { className: "wbs-cards" },
+        p.loading ? h2("div", { className: "wbs-loading" }, text(lang, "loading")) : null,
+        !p.loading && !p.sites.length ? h2(
+          "div",
+          { className: "wbs-empty" },
+          h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: p.filtered ? "filter" : "folder-open", size: 24 })),
+          h2("b", null, p.filtered ? text(lang, "filteredEmpty") : text(lang, "empty")),
+          p.filtered ? h2("button", { type: "button", className: "wbs-btn sm", onClick: p.onClearFilter }, text(lang, "clearFilter")) : h2("span", null, text(lang, "emptyHint"))
+        ) : null,
+        !p.loading ? p.sites.map(function(s) {
+          var card = SiteCard({
+            site: s,
+            press: pressOf(s),
+            lang,
+            selectOn: p.selectOn,
+            selected: !!p.selected[s.id],
+            open: p.expandedId === s.id,
+            onToggleSelect: p.onToggleSelect,
+            onLongPress: p.onLongPress,
+            onToggleDetail: p.onToggleDetail,
+            onMore: p.onMore,
+            renderDetail: p.renderDetail
+          });
+          card.key = s.id;
+          return card;
+        }) : null
+      );
+    }
+    module2.exports = { CardsView, SiteCard };
+  }
+});
+
+// wb-shared:sticky-bar
+var require_sticky_bar = __commonJS({
+  "wb-shared:sticky-bar"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["sticky-bar"];
+  }
+});
+
+// wb-shared:filter-checklist
+var require_filter_checklist = __commonJS({
+  "wb-shared:filter-checklist"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["filter-checklist"];
+  }
+});
+
+// wb-shared:clipboard
+var require_clipboard = __commonJS({
+  "wb-shared:clipboard"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclipboard \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "clipboard")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 clipboard\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["clipboard"];
+  }
+});
+
+// packages/addons/sites/client/views/more-panel.cjs
+var require_more_panel = __commonJS({
+  "packages/addons/sites/client/views/more-panel.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var Slot = kit.Slot;
+    var cardVisibleLinks = kit.cardVisibleLinks;
+    var clipboard = require_clipboard();
+    function Row(p) {
+      return h2(
+        "button",
+        {
+          type: "button",
+          className: "wbs-panelrow" + (p.danger ? " danger" : "") + (p.disabled ? " is-disabled" : ""),
+          disabled: !!p.disabled,
+          onClick: p.onClick
+        },
+        h2("span", { className: "wbs-panelrow-ico" }, h2(Icon2, { name: p.icon, size: 16 })),
+        h2("span", { className: "wbs-panelrow-label" }, p.label),
+        p.meta ? h2("span", { className: "wbs-panelrow-meta" }, p.meta) : null
+      );
+    }
+    function LinkRow(p) {
+      return h2(
+        "a",
+        {
+          className: "wbs-panelrow",
+          href: p.href,
+          target: "_blank",
+          rel: "noreferrer noopener",
+          title: p.href,
+          onClick: function() {
+            if (p.onAfter) p.onAfter();
+          }
+        },
+        h2("span", { className: "wbs-panelrow-ico" }, h2(Icon2, { name: "external", size: 16 })),
+        h2("span", { className: "wbs-panelrow-label" }, p.label),
+        h2("span", { className: "wbs-panelrow-meta" }, p.meta || "")
+      );
+    }
+    function openSiteMore(p) {
+      var lang = p.lang || "zh";
+      var s = p.site;
+      var linkCount = (s.siteLinks || []).length;
+      function close() {
+        p.store.pop("sites-more");
+      }
+      function run(fn) {
+        return function() {
+          close();
+          fn(s);
+        };
+      }
+      p.store.push({
+        id: "sites-more",
+        kind: "bottom",
+        title: s.siteName,
+        render: function() {
+          return h2(
+            "div",
+            { className: "wbs-sheet" },
+            s.defaultLink ? h2(LinkRow, { href: s.defaultLink, label: text(lang, "openLink"), meta: s.defaultLink, onAfter: close }) : h2(Row, { icon: "external", label: text(lang, "noLinkYet"), disabled: true }),
+            h2(Row, { icon: "link", label: text(lang, "links"), meta: String(linkCount), onClick: run(p.onShowLinks) }),
+            h2(Row, { icon: "folder", label: text(lang, "dirs"), meta: String((s.dirs || []).length), onClick: run(p.onShowDirs) }),
+            h2(Slot, {
+              slot: "item.actions",
+              item: { kind: "site", id: s.id, title: s.siteName },
+              lang,
+              ownerId: "wb-addon-sites"
+            }),
+            h2(Row, { icon: "edit", label: text(lang, "edit"), onClick: run(p.onEdit) }),
+            h2(Row, { icon: "trash", label: text(lang, "del"), danger: true, onClick: run(p.onDelete) }),
+            h2(Row, { icon: "check-square", label: text(lang, "pick"), onClick: run(p.onSelect) })
+          );
+        }
+      });
+    }
+    function openAllLinks(p) {
+      var lang = p.lang || "zh";
+      var s = p.site;
+      var info = cardVisibleLinks(s);
+      p.store.push({
+        id: "sites-links",
+        kind: "full",
+        title: text(lang, "linkListTitle"),
+        render: function(rr) {
+          return h2(
+            "div",
+            { className: "wbs-sheet wbs-linklist" },
+            h2(
+              "div",
+              { className: "wbs-linklist-head" },
+              h2("div", { className: "wbs-linklist-name", title: s.siteName }, s.siteName),
+              h2("div", { className: "wbs-muted" }, text(lang, "linkCount", { n: info.total }))
+            ),
+            (s.siteLinks || []).map(function(l, i) {
+              return h2(
+                "div",
+                { className: "wbs-linkrow-line" + (l.isDefault ? " def" : ""), key: i },
+                h2(
+                  "div",
+                  { className: "wbs-linkrow-desc" },
+                  l.isDefault ? h2(Icon2, { name: "star", size: 12 }) : null,
+                  h2("span", null, l.description || "\u2014")
+                ),
+                h2(
+                  "div",
+                  { className: "wbs-linkrow-url" },
+                  l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : h2("span", { className: "wbs-muted" }, "\u2014"),
+                  l.link ? h2("button", {
+                    type: "button",
+                    className: "wbs-btn sm",
+                    title: text(lang, "copyLink"),
+                    "aria-label": text(lang, "copyLink"),
+                    onClick: function() {
+                      clipboard.copyText(l.link).then(function(ok) {
+                        if (p.showToast) p.showToast(ok ? text(lang, "copied") : text(lang, "opFail", { msg: "" }));
+                      }).catch(function() {
+                      });
+                    }
+                  }, h2(Icon2, { name: "copy", size: 13 })) : null
+                )
+              );
+            }),
+            null
+          );
+        },
+        footer: function(rr) {
+          return h2(
+            "div",
+            { className: "wbs-form-foot" },
+            h2("div", { className: "wbs-grow" }),
+            h2("button", { type: "button", className: "wbs-btn", onClick: function() {
+              rr.close();
+            } }, text(lang, "close"))
+          );
+        }
+      });
+    }
+    function openAllDirs(p) {
+      var lang = p.lang || "zh";
+      var s = p.site;
+      var dirs = s.dirs || [];
+      p.store.push({
+        id: "sites-dirs",
+        kind: "full",
+        title: text(lang, "dirsTitle"),
+        render: function() {
+          return h2(
+            "div",
+            { className: "wbs-sheet wbs-dirlist" },
+            h2(
+              "div",
+              { className: "wbs-linklist-head" },
+              h2("div", { className: "wbs-linklist-name", title: s.siteName }, s.siteName),
+              h2("div", { className: "wbs-muted" }, text(lang, "dirCount", { n: dirs.length }))
+            ),
+            dirs.map(function(d) {
+              var label = (d.path || []).map(function(x) {
+                return x.name;
+              }).join(" / ");
+              return h2(
+                "div",
+                { className: "wbs-linkrow-line", key: d.id },
+                h2("div", { className: "wbs-linkrow-desc" }, h2(Icon2, { name: "folder", size: 12 }), h2("span", null, label || d.name || "\u2014"))
+              );
+            })
+          );
+        },
+        footer: function(rr) {
+          return h2(
+            "div",
+            { className: "wbs-form-foot" },
+            h2("div", { className: "wbs-grow" }),
+            h2("button", { type: "button", className: "wbs-btn", onClick: function() {
+              rr.close();
+            } }, text(lang, "close"))
+          );
+        }
+      });
+    }
+    module2.exports = { openSiteMore, openAllLinks, openAllDirs, Row };
+  }
+});
+
+// packages/addons/sites/client/views/main-parts.cjs
+var require_main_parts = __commonJS({
+  "packages/addons/sites/client/views/main-parts.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var Slot = kit.Slot;
+    var flattenTree = kit.flattenTree;
+    var cardVisibleLinks = kit.cardVisibleLinks;
+    var errText = kit.errText;
+    var callApi = kit.callApi;
+    var SB = require_sticky_bar();
+    var FC = require_filter_checklist();
+    var morePanel = require_more_panel();
+    function Actions(p) {
+      var lang = p.lang;
+      var s = p.site;
+      var row = p.expandedRow || null;
+      function toggle(type) {
+        p.onToggle(row && row.id === s.id && row.type === type ? null : { id: s.id, type });
+      }
+      return h2(
+        "div",
+        { className: "wbs-actions" },
+        h2("button", {
+          className: "wbs-btn sm",
+          title: text(lang, "links") + " \xB7 " + String((s.siteLinks || []).length),
+          "aria-label": text(lang, "links"),
+          onClick: function() {
+            toggle("links");
+          }
+        }, h2(Icon2, { name: "link", size: 12 })),
+        h2("button", {
+          className: "wbs-btn sm",
+          title: text(lang, "dirs") + " \xB7 " + String((s.dirs || []).length),
+          "aria-label": text(lang, "dirs"),
+          onClick: function() {
+            toggle("dirs");
+          }
+        }, h2(Icon2, { name: "folder", size: 12 })),
+        h2(Slot, {
+          slot: "item.actions",
+          item: { kind: "site", id: s.id, title: s.siteName },
+          lang,
+          ownerId: "wb-addon-sites"
+        }),
+        h2("button", {
+          className: "wbs-btn sm icononly",
+          title: text(lang, "edit"),
+          "aria-label": text(lang, "edit"),
+          onClick: function() {
+            p.onEdit(s);
+          }
+        }, h2(Icon2, { name: "edit", size: 13 })),
+        h2("button", {
+          className: "wbs-btn sm danger icononly",
+          title: text(lang, "del"),
+          "aria-label": text(lang, "del"),
+          onClick: function() {
+            p.onDelete(s);
+          }
+        }, h2(Icon2, { name: "trash", size: 13 }))
+      );
+    }
+    function Detail(p) {
+      var lang = p.lang;
+      var s = p.site;
+      var type = p.expandedRow ? p.expandedRow.type : "links";
+      if (type === "links") {
+        var info = cardVisibleLinks(s);
+        var rows = p.compact ? info.links : s.siteLinks || [];
+        if (!rows.length) return h2("div", { className: "wbs-muted" }, text(lang, "noLink"));
+        return h2(
+          "div",
+          null,
+          h2(
+            "table",
+            { className: "wbs-subtable" },
+            h2("thead", null, h2(
+              "tr",
+              null,
+              h2("th", null, text(lang, "linkDesc")),
+              h2("th", null, text(lang, "linkUrl"))
+            )),
+            h2("tbody", null, rows.map(function(l, i) {
+              return h2(
+                "tr",
+                { key: i },
+                h2(
+                  "td",
+                  null,
+                  l.isDefault ? h2("span", { className: "wbs-def", title: text(lang, "default") }, h2(Icon2, { name: "star", size: 11 })) : null,
+                  l.description || "\u2014"
+                ),
+                h2("td", null, l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "\u2014")
+              );
+            }))
+          ),
+          p.compact && info.more ? h2("button", {
+            type: "button",
+            className: "wbs-btn sm",
+            style: { marginTop: 6 },
+            onClick: function() {
+              morePanel.openAllLinks({ store: p.store, lang, site: s, showToast: p.showToast });
+            }
+          }, text(lang, "viewAllLinks", { n: info.total })) : null
+        );
+      }
+      var dirs = s.dirs || [];
+      if (!dirs.length) return h2("div", { className: "wbs-muted" }, text(lang, "noDirs"));
+      var shown = p.compact ? dirs.slice(0, 3) : dirs;
+      return h2(
+        "div",
+        null,
+        h2("div", { className: "wbs-dirpath" }, shown.map(function(d) {
+          var label = (d.path || []).map(function(x) {
+            return x.name;
+          }).join(" / ");
+          return h2("div", { key: d.id }, h2(Icon2, { name: "folder", size: 12 }), label || d.name);
+        })),
+        p.compact && dirs.length > shown.length ? h2("button", {
+          type: "button",
+          className: "wbs-btn sm",
+          style: { marginTop: 6 },
+          onClick: function() {
+            morePanel.openAllDirs({ store: p.store, lang, site: s });
+          }
+        }, text(lang, "moreDirs", { n: dirs.length - shown.length })) : null
+      );
+    }
+    function BatchBar(p) {
+      var lang = p.lang;
+      var off = !p.count;
+      return h2(SB.StickyBar, { h: h2, flow: "inline", tone: "accent", label: text(lang, "selectTitle", { n: p.count }) }, [
+        h2("button", {
+          key: "move",
+          type: "button",
+          className: "wbs-btn",
+          disabled: off,
+          onClick: p.onMove
+        }, h2(Icon2, { name: "move", size: 14 }), text(lang, "moveTo")),
+        h2("div", { key: "grow", className: "wbs-grow" }),
+        h2("button", {
+          key: "del",
+          type: "button",
+          className: "wbs-btn danger",
+          disabled: off,
+          onClick: p.onDelete
+        }, h2(Icon2, { name: "trash", size: 14 }), text(lang, "deleteSelected"))
+      ]);
+    }
+    function openMoveTo(d, ids) {
+      callApi(d.api, "siteNodes.tree").then(function(rows) {
+        var items = flattenTree(rows || [], 0).map(function(it) {
+          return { id: String(it.node.id), name: it.node.name };
+        });
+        d.store.push({
+          id: "sites-move",
+          kind: "bottom",
+          title: text(d.lang, "movePickTitle"),
+          render: function(rr) {
+            return h2(
+              "div",
+              { className: "wbs-sheet" },
+              h2("div", { className: "wbs-note" }, text(d.lang, "movePickHint")),
+              h2(FC.FilterChecklist, {
+                items,
+                selected: [],
+                mode: "single",
+                hideClear: true,
+                disabledIds: [String(d.current.id)],
+                searchPlaceholder: text(d.lang, "search"),
+                emptyText: text(d.lang, "noDirs"),
+                noMatchText: text(d.lang, "tagNoMatch"),
+                title: text(d.lang, "directory"),
+                groupLabel: text(d.lang, "movePickTitle"),
+                onPick: function(id) {
+                  rr.close();
+                  moveInto(d, ids, String(id));
+                }
+              })
+            );
+          }
+        });
+      }).catch(function(e) {
+        d.showToast(text(d.lang, "opFail", { msg: errText(e) }), "err");
+      });
+    }
+    function moveInto(d, ids, targetId) {
+      var chain = Promise.resolve();
+      var done = 0;
+      ids.forEach(function(id) {
+        chain = chain.then(function() {
+          var site = null;
+          for (var i = 0; i < d.sites.length; i += 1) if (d.sites[i].id === id) site = d.sites[i];
+          var dirs = site && site.dirs ? site.dirs.map(function(x) {
+            return String(x.id);
+          }) : [];
+          if (dirs.indexOf(targetId) < 0) dirs = dirs.concat([targetId]);
+          return callApi(d.api, "sites.update", { id, dirIds: dirs }).then(function() {
+            done += 1;
+          });
+        });
+      });
+      chain.then(function() {
+        d.showToast(text(d.lang, "movePicked", { n: done }));
+        d.onDone();
+      }).catch(function(e) {
+        d.showToast(text(d.lang, "opFail", { msg: errText(e) }), "err");
+      });
+    }
+    module2.exports = {
+      Actions,
+      Detail,
+      BatchBar,
+      openMoveTo,
+      moveInto
+    };
+  }
+});
+
+// packages/addons/sites/client/views/tree-data.cjs
+var require_tree_data = __commonJS({
+  "packages/addons/sites/client/views/tree-data.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var useState = React2.useState;
+    var useRef = React2.useRef;
+    var kit = require_kit();
+    var text = kit.text;
+    var errText = kit.errText;
+    var callApi = kit.callApi;
+    function useTree(d) {
+      var api = d.api;
+      var lang = d.lang;
+      var [kids, setKids] = useState({});
+      var kidsRef = useRef({});
+      var [expanded, setExpanded] = useState({});
+      function refreshTree() {
+        return callApi(api, "siteNodes.children", { id: 0 }).then(function(root) {
+          var map = { "0": root || [] };
+          var ids = Object.keys(kidsRef.current).filter(function(id) {
+            return id !== "0";
+          });
+          return Promise.all(ids.map(function(id) {
+            return callApi(api, "siteNodes.children", { id }).then(function(rows) {
+              map[id] = rows || [];
+            }).catch(function() {
+            });
+          })).then(function() {
+            kidsRef.current = map;
+            setKids(map);
+          });
+        }).catch(function(e) {
+          d.showToast(text(lang, "loadFail", { msg: errText(e) }), "err");
+        });
+      }
+      function loadChildren(id) {
+        return callApi(api, "siteNodes.children", { id }).then(function(rows) {
+          var map = Object.assign({}, kidsRef.current);
+          map[id] = rows || [];
+          kidsRef.current = map;
+          setKids(map);
+        });
+      }
+      function toggleNode(node) {
+        var open = !!expanded[node.id];
+        if (!open && !Object.prototype.hasOwnProperty.call(kidsRef.current, node.id)) {
+          loadChildren(node.id).catch(function(e) {
+            d.showToast(errText(e), "err");
+          });
+        }
+        setExpanded(function(prev) {
+          var next = Object.assign({}, prev);
+          if (open) delete next[node.id];
+          else next[node.id] = true;
+          return next;
+        });
+      }
+      function expandNode(id) {
+        setExpanded(function(prev) {
+          var next = Object.assign({}, prev);
+          next[String(id)] = true;
+          return next;
+        });
+      }
+      return {
+        kids,
+        kidsRef,
+        expanded,
+        setExpanded,
+        refreshTree,
+        loadChildren,
+        toggleNode,
+        expandNode
+      };
+    }
+    module2.exports = { useTree };
+  }
+});
+
+// packages/addons/sites/client/views/filter-panel.cjs
+var require_filter_panel = __commonJS({
+  "packages/addons/sites/client/views/filter-panel.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var kit = require_kit();
+    var Icon2 = kit.Icon;
+    var text = kit.text;
+    var callApi = kit.callApi;
+    var FilterChecklist = require_filter_checklist().FilterChecklist;
+    var SORTS = [
+      { key: "update_time", label: "sortUpdate" },
+      { key: "create_time", label: "sortCreate" },
+      { key: "site_name", label: "sortName" }
+    ];
+    var SIZES = [16, 30, 50];
+    function makeDraft(init) {
+      var listeners = [];
+      var d = {
+        tags: (init.tags || []).slice(),
+        sortCol: init.sortCol,
+        sortOrder: init.sortOrder,
+        pageSize: init.pageSize,
+        items: [],
+        query: "",
+        loading: true
+      };
+      d.subscribe = function(fn) {
+        listeners.push(fn);
+        return function() {
+          listeners = listeners.filter(function(x) {
+            return x !== fn;
+          });
+        };
+      };
+      d.emit = function() {
+        listeners.slice().forEach(function(fn) {
+          fn();
+        });
+      };
+      return d;
+    }
+    function useWatch(draft) {
+      var st = React2.useState(0);
+      var bump = st[1];
+      React2.useEffect(function() {
+        return draft.subscribe(function() {
+          bump(function(n) {
+            return n + 1;
+          });
+        });
+      }, []);
+      return draft;
+    }
+    function FilterBody(p) {
+      var draft = useWatch(p.draft);
+      var lang = p.lang;
+      return h2(
+        "div",
+        { className: "wbs-filter" },
+        h2(
+          "div",
+          { className: "wbs-filter-sec" },
+          h2("div", { className: "wbs-filter-title" }, h2(Icon2, { name: "tag", size: 13 }), text(lang, "tagFilter")),
+          h2(FilterChecklist, {
+            items: draft.items,
+            selected: draft.tags,
+            loading: draft.loading,
+            query: draft.query,
+            onQuery: p.onQuery,
+            onToggle: p.onToggleTag,
+            onClear: p.onClearTags,
+            searchPlaceholder: text(lang, "tagSearchPlaceholder"),
+            emptyText: text(lang, "noTags"),
+            noMatchText: text(lang, "tagNoMatch"),
+            title: text(lang, "allTags"),
+            selectedText: text(lang, "tagSelected"),
+            clearText: text(lang, "clear"),
+            loadingText: text(lang, "loading")
+          })
+        ),
+        h2(
+          "div",
+          { className: "wbs-filter-sec" },
+          h2("div", { className: "wbs-filter-title" }, h2(Icon2, { name: "arrow-up-down", size: 13 }), text(lang, "sortLabel")),
+          h2(
+            "div",
+            { className: "wbs-seg", role: "group", "aria-label": text(lang, "sortLabel") },
+            SORTS.map(function(o) {
+              var on = draft.sortCol === o.key;
+              return h2("button", {
+                key: o.key,
+                type: "button",
+                className: "wbs-segbtn" + (on ? " on" : ""),
+                "aria-pressed": on ? "true" : "false",
+                onClick: function() {
+                  p.setSort(o.key);
+                }
+              }, text(lang, o.label), on ? h2(Icon2, { name: draft.sortOrder === "asc" ? "arrow-up" : "arrow-down", size: 11 }) : null);
+            })
+          ),
+          h2(
+            "button",
+            {
+              type: "button",
+              className: "wbs-btn sm",
+              style: { marginTop: 8 },
+              onClick: function() {
+                p.setOrder(draft.sortOrder === "asc" ? "desc" : "asc");
+              }
+            },
+            h2(Icon2, { name: draft.sortOrder === "asc" ? "arrow-up" : "arrow-down", size: 12 }),
+            draft.sortOrder === "asc" ? "\u5347\u5E8F" : "\u964D\u5E8F"
+          )
+        ),
+        h2(
+          "div",
+          { className: "wbs-filter-sec" },
+          h2("div", { className: "wbs-filter-title" }, h2(Icon2, { name: "arrow-up-down", size: 13 }), text(lang, "perPage")),
+          h2(
+            "div",
+            { className: "wbs-seg", role: "group", "aria-label": text(lang, "perPage") },
+            SIZES.map(function(n) {
+              var on = Number(draft.pageSize) === n;
+              return h2("button", {
+                key: n,
+                type: "button",
+                className: "wbs-segbtn" + (on ? " on" : ""),
+                "aria-pressed": on ? "true" : "false",
+                onClick: function() {
+                  p.setPageSize(n);
+                }
+              }, String(n));
+            })
+          )
+        )
+      );
+    }
+    function FilterFoot(p) {
+      var draft = useWatch(p.draft);
+      return h2(
+        "div",
+        { className: "wbs-form-foot" },
+        h2("button", { type: "button", className: "wbs-btn", onClick: p.onReset }, text(p.lang, "reset")),
+        h2("div", { className: "wbs-grow" }),
+        h2("button", { type: "button", className: "wbs-btn primary", onClick: p.onApply }, text(p.lang, "applyN", { n: draft.tags.length }))
+      );
+    }
+    function openFilterPanel(p) {
+      var lang = p.lang || "zh";
+      var draft = makeDraft(p.value || {});
+      var queryTimer = null;
+      function loadTags(query) {
+        draft.loading = true;
+        draft.emit();
+        callApi(p.api, "siteTags.search", { text: query || "", pageSize: 200 }).then(function(r) {
+          draft.items = (r && r.records || []).map(function(t) {
+            return { id: String(t.id), name: t.name, meta: t.refCount };
+          });
+          draft.loading = false;
+          draft.emit();
+        }).catch(function() {
+          draft.items = [];
+          draft.loading = false;
+          draft.emit();
+        });
+      }
+      loadTags("");
+      p.store.push({
+        id: "sites-filter",
+        kind: "bottom",
+        title: text(lang, "filterTitle"),
+        render: function() {
+          return h2(FilterBody, {
+            draft,
+            lang,
+            onQuery: function(q) {
+              draft.query = q;
+              draft.emit();
+              if (queryTimer) clearTimeout(queryTimer);
+              queryTimer = setTimeout(function() {
+                loadTags(q);
+              }, 220);
+            },
+            onToggleTag: function(id) {
+              var key = String(id);
+              if (draft.tags.indexOf(key) >= 0) draft.tags = draft.tags.filter(function(x) {
+                return x !== key;
+              });
+              else draft.tags = draft.tags.concat([key]);
+              draft.emit();
+            },
+            onClearTags: function() {
+              draft.tags = [];
+              draft.emit();
+            },
+            setSort: function(col) {
+              draft.sortCol = col;
+              draft.emit();
+            },
+            setOrder: function(o) {
+              draft.sortOrder = o;
+              draft.emit();
+            },
+            setPageSize: function(n) {
+              draft.pageSize = n;
+              draft.emit();
+            }
+          });
+        },
+        footer: function(rr) {
+          return h2(FilterFoot, {
+            draft,
+            lang,
+            onReset: function() {
+              p.store.pop("sites-filter");
+              if (p.onReset) p.onReset();
+            },
+            onApply: function() {
+              p.store.pop("sites-filter");
+              if (p.onApply) p.onApply({
+                tags: draft.tags.slice(),
+                sortCol: draft.sortCol,
+                sortOrder: draft.sortOrder,
+                pageSize: draft.pageSize
+              });
+            }
+          });
+        }
+      });
+    }
+    module2.exports = { openFilterPanel };
+  }
+});
+
+// wb-shared:stepper
+var require_stepper = __commonJS({
+  "wb-shared:stepper"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astepper \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stepper\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["stepper"];
+  }
+});
+
+// packages/addons/sites/client/views/form-panel.cjs
+var require_form_panel = __commonJS({
+  "packages/addons/sites/client/views/form-panel.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    var kit = require_kit();
+    var text = kit.text;
+    var Steps = require_stepper().Steps;
+    var formSteps = require_form_steps();
+    var createFormModel = formSteps.createFormModel;
+    var useWatch = formSteps.useWatch;
+    function FormBody(p) {
+      var m = useWatch(p.m);
+      var step = m.steps[m.idx];
+      return h2(
+        "div",
+        { className: "wbs-form-panel" },
+        m.steps.length > 1 ? h2("div", { className: "wbs-form-steps" }, h2(Steps, {
+          h: h2,
+          label: text(m.lang, "step1"),
+          steps: m.steps.map(function(s) {
+            return { key: s.key, label: s.label };
+          }),
+          current: m.idx,
+          maxVisited: Math.max(m.maxVisited, m.idx),
+          onJump: function(i) {
+            m.goTo(i);
+          }
+        })) : null,
+        h2("div", {
+          className: "wbs-form-body",
+          // 单行输入上按回车等于「下一步 / 保存」；多行文本框保持换行。
+          onKeyDown: function(e) {
+            if (e.key !== "Enter") return;
+            var tag = e.target && e.target.tagName;
+            if (tag !== "INPUT") return;
+            e.preventDefault();
+            if (m.idx < m.steps.length - 1) m.next();
+            else m.save();
+          }
+        }, step ? step.render(h2) : null)
+      );
+    }
+    function FormFoot(p) {
+      var m = useWatch(p.m);
+      var last = m.idx >= m.steps.length - 1;
+      return h2(
+        "div",
+        { className: "wbs-form-foot" },
+        h2("button", {
+          className: "wbs-btn",
+          type: "button",
+          disabled: m.saving,
+          onClick: function() {
+            if (m.idx > 0) m.goTo(m.idx - 1);
+            else p.onCancel();
+          }
+        }, m.idx > 0 ? text(m.lang, "back") : text(m.lang, "cancel")),
+        h2("div", { className: "wbs-form-err", role: "alert" }, m.error || ""),
+        h2("button", {
+          className: "wbs-btn primary",
+          type: "button",
+          disabled: m.saving,
+          "aria-busy": m.saving ? "true" : void 0,
+          onClick: function() {
+            if (last) m.save();
+            else m.next();
+          }
+        }, last ? m.saving ? text(m.lang, "saving") : text(m.lang, "save") : text(m.lang, "nextStep"))
+      );
+    }
+    function locateField(bad) {
+      if (typeof document === "undefined") return;
+      setTimeout(function() {
+        var node = document.querySelector('.wbs-form-body [data-field="' + bad.field + '"]');
+        if (!node) return;
+        if (node.scrollIntoView) node.scrollIntoView({ block: "center" });
+        var focusable = node.tagName === "INPUT" || node.tagName === "TEXTAREA" ? node : node.querySelector && node.querySelector("input");
+        if (focusable && focusable.focus) focusable.focus({ preventScroll: true });
+      }, 0);
+    }
+    function openSiteForm(p) {
+      var lang = p.lang || "zh";
+      var model;
+      var closed = false;
+      function close() {
+        if (closed) return;
+        closed = true;
+        model.destroy();
+        p.store.pop("sites-form");
+      }
+      model = createFormModel({
+        api: p.api,
+        lang,
+        mode: p.mode,
+        site: p.site,
+        current: p.current,
+        tagOn: p.tagOn,
+        onLocate: locateField,
+        onSaved: function() {
+          close();
+          if (p.onSaved) p.onSaved();
+        }
+      });
+      function requestClose() {
+        if (model.saving) return;
+        if (!model.dirty()) {
+          close();
+          return;
+        }
+        p.store.push({
+          id: "sites-form-confirm",
+          kind: "dialog",
+          title: text(lang, "unsavedTitle"),
+          render: function(rr) {
+            return h2(
+              "div",
+              { className: "wbs-sheet" },
+              h2("div", { className: "wbs-note", style: { padding: "2px 10px 10px" } }, text(lang, "unsavedText")),
+              h2(
+                "div",
+                { className: "wbs-form-foot" },
+                h2("button", { className: "wbs-btn", type: "button", onClick: function() {
+                  rr.close();
+                } }, text(lang, "keepEditing")),
+                h2("div", { className: "wbs-grow" }),
+                h2("button", {
+                  className: "wbs-btn danger",
+                  type: "button",
+                  onClick: function() {
+                    rr.close();
+                    close();
+                  }
+                }, text(lang, "discard"))
+              )
+            );
+          }
+        });
+      }
+      p.store.push({
+        id: "sites-form",
+        kind: "full",
+        title: model.title,
+        dismissible: false,
+        headExtra: h2("button", {
+          className: "wbs-mini",
+          type: "button",
+          title: text(lang, "cancel"),
+          "aria-label": text(lang, "cancel"),
+          onClick: requestClose
+        }, h2(kit.Icon, { name: "x", size: 16 })),
+        render: function() {
+          return h2(FormBody, { m: model });
+        },
+        footer: function() {
+          return h2(FormFoot, { m: model, onCancel: requestClose });
+        }
+      });
+      return model;
+    }
+    module2.exports = { openSiteForm, FormBody, FormFoot };
   }
 });
 
 // packages/addons/sites/client/views/sites-body.cjs
 var require_sites_body = __commonJS({
   "packages/addons/sites/client/views/sites-body.cjs"(exports2, module2) {
-    var DS = require_dropdown_select();
     var React2 = require("react");
     var h2 = React2.createElement;
     var useState = React2.useState;
     var useEffect = React2.useEffect;
     var useRef = React2.useRef;
-    var useMemo2 = React2.useMemo;
-    var TagFilter2 = require_tagfilter();
     var IT2 = require_icon_toggle();
     var SP2 = require_split_panel();
     var PS = require_panel_host();
@@ -2778,14 +4625,19 @@ var require_sites_body = __commonJS({
     var Icon2 = kit.Icon;
     var text = kit.text;
     var hostHasAddon = kit.hostHasAddon;
-    var Slot = kit.Slot;
     var errText = kit.errText;
     var callApi = kit.callApi;
-    var pathLabel = kit.pathLabel;
-    var modals = require_modals();
-    var SiteFormModal = modals.SiteFormModal;
-    var DirModal = modals.DirModal;
-    var DeleteSiteModal = modals.DeleteSiteModal;
+    var Overlays = require_modals().Overlays;
+    var Topbar = require_topbar().Topbar;
+    var FilterBar = require_topbar().FilterBar;
+    var TableView = require_list_view().TableView;
+    var Pager = require_list_view().Pager;
+    var CardsView = require_cards_view().CardsView;
+    var MP = require_main_parts();
+    var morePanel = require_more_panel();
+    var useTree = require_tree_data().useTree;
+    var filterPanel = require_filter_panel();
+    var formPanel = require_form_panel();
     function SitesViewBody(props) {
       var api = props.api;
       var lang = props.lang || "zh";
@@ -2797,9 +4649,12 @@ var require_sites_body = __commonJS({
       var cfgConfirm = cfg["ui.confirmDelete"] !== false;
       var cfgToast = Math.floor(Number(cfg["ui.toastDuration"]));
       if (!(cfgToast >= 800)) cfgToast = 2600;
-      var [kids, setKids] = useState({});
-      var kidsRef = useRef({});
-      var [expanded, setExpanded] = useState({});
+      var tree = useTree({ api, lang, showToast });
+      var kids = tree.kids;
+      var expanded = tree.expanded;
+      var refreshTree = tree.refreshTree;
+      var loadChildren = tree.loadChildren;
+      var toggleNode = tree.toggleNode;
       var [moveMode, setMoveMode] = useState(false);
       var [rootOver, setRootOver] = useState(false);
       var [treeWidth, setTreeWidth] = useState(236);
@@ -2814,7 +4669,6 @@ var require_sites_body = __commonJS({
       var [tagFilter, setTagFilter] = useState([]);
       var [tagReload, setTagReload] = useState(0);
       var [tagOn, setTagOn] = useState(false);
-      var tagOnRef = useRef(false);
       var [sortCol, setSortCol] = useState(cfgSortCol);
       var [sortOrder, setSortOrder] = useState(cfgSortOrder);
       var [loading, setLoading] = useState(false);
@@ -2822,12 +4676,14 @@ var require_sites_body = __commonJS({
       var [tick, setTick] = useState(0);
       var [expandedRow, setExpandedRow] = useState(null);
       var [selected, setSelected] = useState({});
+      var [selectOn, setSelectOn] = useState(false);
       var [editing, setEditing] = useState(null);
       var [dirDlg, setDirDlg] = useState(null);
       var [deleting, setDeleting] = useState(null);
       var [toast, setToast] = useState(null);
       var dragRef = useRef("");
       var crumbsRef = useRef(null);
+      var treeBtnRef = useRef(null);
       var tagKey = tagFilter.slice().sort().join(",");
       function showToast(msg, kind) {
         setToast({ msg, kind: kind || "" });
@@ -2845,42 +4701,13 @@ var require_sites_body = __commonJS({
         var box = crumbsRef.current;
         if (box) box.scrollLeft = box.scrollWidth;
       }, [current.id, (current.path || []).length]);
-      function refreshTree() {
-        return callApi(api, "siteNodes.children", { id: 0 }).then(function(root) {
-          var map = { "0": root || [] };
-          var ids = Object.keys(kidsRef.current).filter(function(id) {
-            return id !== "0";
-          });
-          return Promise.all(ids.map(function(id) {
-            return callApi(api, "siteNodes.children", { id }).then(function(rows) {
-              map[id] = rows || [];
-            }).catch(function() {
-            });
-          })).then(function() {
-            kidsRef.current = map;
-            setKids(map);
-          });
-        }).catch(function(e) {
-          showToast(text(lang, "loadFail", { msg: errText(e) }), "err");
-        });
-      }
-      function loadChildren(id) {
-        return callApi(api, "siteNodes.children", { id }).then(function(rows) {
-          var map = Object.assign({}, kidsRef.current);
-          map[id] = rows || [];
-          kidsRef.current = map;
-          setKids(map);
-        });
-      }
       useEffect(function() {
         refreshTree();
         callApi(api, "sites.capabilities").then(function(r) {
           var on = !!(r && r.tags) && hostHasAddon("wb-addon-tags");
-          tagOnRef.current = on;
           setTagOn(on);
           if (!on) setTagFilter([]);
         }).catch(function() {
-          tagOnRef.current = false;
           setTagOn(false);
         });
       }, []);
@@ -2962,20 +4789,6 @@ var require_sites_body = __commonJS({
           showToast(text(lang, "opFail", { msg: errText(e) }), "err");
         });
       }
-      function toggleNode(node) {
-        var open = !!expanded[node.id];
-        if (!open && !Object.prototype.hasOwnProperty.call(kidsRef.current, node.id)) {
-          loadChildren(node.id).catch(function(e) {
-            showToast(errText(e), "err");
-          });
-        }
-        setExpanded(function(prev) {
-          var next = Object.assign({}, prev);
-          if (open) delete next[node.id];
-          else next[node.id] = true;
-          return next;
-        });
-      }
       function applyMove(sourceId, targetId, moveType) {
         callApi(api, "siteNodes.move", { sourceId, targetId, moveType }).then(function() {
           showToast(text(lang, "moved"));
@@ -3049,15 +4862,15 @@ var require_sites_body = __commonJS({
             h2(
               "span",
               { className: "wbs-node-actions" },
-              h2("button", { className: "wbs-mini", title: text(lang, "addChild"), onClick: function(e) {
+              h2("button", { className: "wbs-mini", title: text(lang, "addChild"), "aria-label": text(lang, "addChild"), onClick: function(e) {
                 e.stopPropagation();
                 setDirDlg({ mode: "create", parentId: String(node.id), name: "" });
               } }, h2(Icon2, { name: "plus", size: 13 })),
-              h2("button", { className: "wbs-mini", title: text(lang, "rename"), onClick: function(e) {
+              h2("button", { className: "wbs-mini", title: text(lang, "rename"), "aria-label": text(lang, "rename"), onClick: function(e) {
                 e.stopPropagation();
                 setDirDlg({ mode: "rename", id: String(node.id), name: node.name });
               } }, h2(Icon2, { name: "edit", size: 13 })),
-              h2("button", { className: "wbs-mini", title: text(lang, "remove"), onClick: function(e) {
+              h2("button", { className: "wbs-mini", title: text(lang, "remove"), "aria-label": text(lang, "remove"), onClick: function(e) {
                 e.stopPropagation();
                 setDirDlg({ mode: "delete", id: String(node.id), name: node.name });
               } }, h2(Icon2, { name: "trash", size: 13 }))
@@ -3068,10 +4881,40 @@ var require_sites_body = __commonJS({
           }) : null
         );
       }
+      var compact = DV.isCompact(props.display);
+      var panels = useRef(null);
+      if (!panels.current) panels.current = PS.createStore();
+      var tagsVisible = tagOn && hostHasAddon("wb-addon-tags");
       function openCreate() {
+        if (compact) {
+          formPanel.openSiteForm({
+            store: panels.current,
+            api,
+            lang,
+            mode: "create",
+            site: null,
+            current,
+            tagOn: tagsVisible,
+            onSaved
+          });
+          return;
+        }
         setEditing({ mode: "create", site: null });
       }
       function openEdit(site) {
+        if (compact) {
+          formPanel.openSiteForm({
+            store: panels.current,
+            api,
+            lang,
+            mode: "edit",
+            site,
+            current,
+            tagOn: tagsVisible,
+            onSaved
+          });
+          return;
+        }
         setEditing({ mode: "edit", site });
       }
       function onSaved() {
@@ -3090,11 +4933,7 @@ var require_sites_body = __commonJS({
         refreshTree();
         if (dlg && dlg.mode === "create") {
           var parentId = String(dlg.parentId || "0");
-          setExpanded(function(prev) {
-            var next = Object.assign({}, prev);
-            next[parentId] = true;
-            return next;
-          });
+          tree.expandNode(parentId);
           loadChildren(parentId).catch(function() {
           });
         }
@@ -3112,45 +4951,16 @@ var require_sites_body = __commonJS({
         });
         refreshTree();
       }
-      function toggleSelected(id) {
-        setSelected(function(prev) {
-          var next = Object.assign({}, prev);
-          if (next[id]) delete next[id];
-          else next[id] = true;
-          return next;
-        });
-      }
-      var selectedIds = Object.keys(selected).filter(function(id) {
-        return selected[id];
-      });
-      var allSelected = sites.length > 0 && sites.every(function(s) {
-        return selected[s.id];
-      });
-      function toggleAll() {
-        if (allSelected) {
-          setSelected(function(prev) {
-            var next = Object.assign({}, prev);
-            sites.forEach(function(s) {
-              delete next[s.id];
-            });
-            return next;
-          });
-          return;
-        }
-        setSelected(function(prev) {
-          var next = Object.assign({}, prev);
-          sites.forEach(function(s) {
-            next[s.id] = true;
-          });
-          return next;
-        });
-      }
       function removeSite(site) {
         callApi(api, "sites.delete", { id: site.id }).then(function() {
           onSiteDeleted();
         }).catch(function(e) {
           showToast(text(lang, "opFail", { msg: errText(e) }), "err");
         });
+      }
+      function onDeleteSite(site) {
+        if (cfgConfirm) setDeleting(site);
+        else removeSite(site);
       }
       function deleteSelected() {
         if (!selectedIds.length) return;
@@ -3163,6 +4973,7 @@ var require_sites_body = __commonJS({
         });
         chain.then(function() {
           setSelected({});
+          setSelectOn(false);
           setTick(function(x) {
             return x + 1;
           });
@@ -3188,64 +4999,118 @@ var require_sites_body = __commonJS({
         return h2(Icon2, { name, size: 12, className: "wbs-sort-ico" });
       }
       var pages = Math.max(1, Math.ceil(total / pageSize));
-      var tagsVisible = tagOn && hostHasAddon("wb-addon-tags");
-      var colCount = tagsVisible ? 6 : 5;
-      var compact = DV.isCompact(props.display);
-      var panels = useRef(null);
-      if (!panels.current) panels.current = PS.createStore();
+      var selectedIds = Object.keys(selected).filter(function(id) {
+        return selected[id];
+      });
+      var allSelected = sites.length > 0 && sites.every(function(s) {
+        return selected[s.id];
+      });
+      var filtered = !!textQuery || tagFilter.length > 0;
+      function toggleSelected(site) {
+        setSelected(function(prev) {
+          var next = Object.assign({}, prev);
+          if (next[site.id]) delete next[site.id];
+          else next[site.id] = true;
+          return next;
+        });
+      }
+      function toggleAll() {
+        if (allSelected) {
+          setSelected({});
+          return;
+        }
+        var next = {};
+        sites.forEach(function(s) {
+          next[s.id] = true;
+        });
+        setSelected(next);
+      }
+      function startSelect(site) {
+        setSelectOn(true);
+        setSelected(function(prev) {
+          var next = Object.assign({}, prev);
+          next[site.id] = true;
+          return next;
+        });
+      }
+      function exitSelect() {
+        setSelectOn(false);
+        setSelected({});
+      }
+      function clearFilter() {
+        setSearchInput("");
+        setTextQuery("");
+        setTagFilter([]);
+        setPage(1);
+      }
+      var moveDeps = {
+        api,
+        lang,
+        store: panels.current,
+        current,
+        sites,
+        showToast,
+        onDone: function() {
+          exitSelect();
+          setTick(function(x) {
+            return x + 1;
+          });
+          refreshTree();
+        }
+      };
       function openTree() {
         panels.current.push({
           id: "sites-tree",
           kind: "bottom",
           title: text(lang, "directory"),
+          onClose: function() {
+            if (treeBtnRef.current && treeBtnRef.current.focus) treeBtnRef.current.focus();
+          },
           render: function() {
             return h2("div", { className: "wbs-tree-sheet" }, treePane);
           }
         });
       }
-      function actionsOf(s) {
-        return h2(
-          "div",
-          { className: "wbs-actions" },
-          h2("button", { className: "wbs-btn sm", title: text(lang, "links") + " \xB7 " + String(s.siteLinks ? s.siteLinks.length : 0), "aria-label": text(lang, "links"), onClick: function() {
-            setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "links" ? null : { id: s.id, type: "links" });
-          } }, h2(Icon2, { name: "link", size: 12 })),
-          h2("button", { className: "wbs-btn sm", title: text(lang, "dirs") + " \xB7 " + String(s.dirs ? s.dirs.length : 0), "aria-label": text(lang, "dirs"), onClick: function() {
-            setExpandedRow(expandedRow && expandedRow.id === s.id && expandedRow.type === "dirs" ? null : { id: s.id, type: "dirs" });
-          } }, h2(Icon2, { name: "folder", size: 12 })),
-          h2(Slot, {
-            slot: "item.actions",
-            item: { kind: "site", id: s.id, title: s.siteName },
-            lang,
-            ownerId: "wb-addon-sites"
-          }),
-          h2("button", { className: "wbs-btn sm icononly", title: text(lang, "edit"), onClick: function() {
-            openEdit(s);
-          } }, h2(Icon2, { name: "edit", size: 13 })),
-          h2("button", { className: "wbs-btn sm danger icononly", title: text(lang, "del"), onClick: function() {
-            if (cfgConfirm) setDeleting(s);
-            else removeSite(s);
-          } }, h2(Icon2, { name: "trash", size: 13 }))
-        );
+      function applyFilter(next) {
+        setTagFilter(next.tags);
+        setSortCol(next.sortCol);
+        setSortOrder(next.sortOrder);
+        setPageSize(next.pageSize);
+        setPage(1);
       }
-      function renderExpanded(s) {
-        return expandedRow.type === "links" ? s.siteLinks && s.siteLinks.length ? h2(
-          "table",
-          { className: "wbs-subtable" },
-          h2("thead", null, h2("tr", null, h2("th", null, "\u63CF\u8FF0"), h2("th", null, "\u7F51\u5740"))),
-          h2("tbody", null, s.siteLinks.map(function(l, i) {
-            return h2(
-              "tr",
-              { key: i },
-              h2("td", null, l.isDefault ? h2("span", { className: "wbs-def", title: text(lang, "default") }, h2(Icon2, { name: "star", size: 11 })) : null, l.description || "\u2014"),
-              h2("td", null, l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "\u2014")
-            );
-          }))
-        ) : h2("div", { className: "wbs-muted" }, text(lang, "noLink")) : s.dirs && s.dirs.length ? h2("div", { className: "wbs-dirpath" }, s.dirs.map(function(d) {
-          return h2("div", { key: d.id }, h2(Icon2, { name: "folder", size: 12 }), (d.path || []).map(function(p) {
-            return p.name;
-          }).join(" / "));
-        })) : h2("div", { className: "wbs-muted" }, "\u672A\u5173\u8054\u76EE\u5F55");
+      function openFilter() {
+        filterPanel.openFilterPanel({
+          store: panels.current,
+          api,
+          lang,
+          value: { tags: tagFilter, sortCol, sortOrder, pageSize },
+          onApply: applyFilter,
+          onReset: function() {
+            applyFilter({ tags: [], sortCol: cfgSortCol, sortOrder: cfgSortOrder, pageSize: cfgSize });
+          }
+        });
+      }
+      function openMore(s) {
+        morePanel.openSiteMore({
+          store: panels.current,
+          lang,
+          site: s,
+          onShowLinks: function(site) {
+            setExpandedRow({ id: site.id, type: "links" });
+          },
+          onShowDirs: function(site) {
+            setExpandedRow({ id: site.id, type: "dirs" });
+          },
+          onEdit: function(site) {
+            openEdit(site);
+          },
+          onDelete: function(site) {
+            onDeleteSite(site);
+          },
+          onSelect: function(site) {
+            startSelect(site);
+          }
+        });
       }
       var treePane = h2(
         "aside",
@@ -3266,11 +5131,11 @@ var require_sites_body = __commonJS({
               dragRef.current = "";
             }
           }),
-          h2("button", { className: "wbs-mini", title: text(lang, "addDir"), onClick: function() {
+          h2("button", { className: "wbs-mini", title: text(lang, "addDir"), "aria-label": text(lang, "addDir"), onClick: function() {
             setDirDlg({ mode: "create", parentId: "0", name: "" });
           } }, h2(Icon2, { name: "folder-plus", size: 13 })),
-          h2("button", { className: "wbs-mini", title: text(lang, "refresh"), onClick: refreshTree }, h2(Icon2, { name: "refresh", size: 13 })),
-          h2("button", { className: "wbs-mini", title: text(lang, "collapseTree"), onClick: function() {
+          h2("button", { className: "wbs-mini", title: text(lang, "refresh"), "aria-label": text(lang, "refresh"), onClick: refreshTree }, h2(Icon2, { name: "refresh", size: 13 })),
+          compact ? null : h2("button", { className: "wbs-mini", title: text(lang, "collapseTree"), "aria-label": text(lang, "collapseTree"), onClick: function() {
             setTreeCollapsed(true);
           } }, h2(Icon2, { name: "chevron-left", size: 13 }))
         ),
@@ -3293,261 +5158,148 @@ var require_sites_body = __commonJS({
           }, text(lang, "rootDrop")) : null
         )
       );
-      var mainPane = h2(
-        "section",
-        { className: "wbs-main" },
-        h2(
-          "div",
-          { className: "wbs-topbar" },
-          h2(
-            "div",
-            {
-              className: "wbs-crumbs",
-              ref: crumbsRef,
-              onWheel: function(e) {
-                var box = e.currentTarget;
-                if (box.scrollWidth > box.clientWidth) {
-                  box.scrollLeft += e.deltaY;
-                  e.stopPropagation();
-                }
-              }
-            },
-            h2("button", {
-              className: "wbs-crumb home" + (current.id === "0" ? " cur" : ""),
-              title: text(lang, "all"),
-              "aria-label": text(lang, "all"),
-              onClick: function() {
-                selectDir("0");
-              }
-            }, h2(Icon2, { name: "house", size: 13 })),
-            (current.path || []).map(function(p, i) {
-              var last = i === current.path.length - 1;
-              return h2(
-                React2.Fragment,
-                { key: String(p.id) },
-                h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon2, { name: "chevron-right", size: 11 })),
-                h2("button", {
-                  className: "wbs-crumb" + (last ? " cur" : ""),
-                  title: p.name,
-                  onClick: function() {
-                    setCurrent({ id: String(p.id), path: current.path.slice(0, i + 1) });
-                    setPage(1);
-                  }
-                }, h2(Icon2, { name: last ? "folder-open" : "folder", size: 12 }), h2("span", null, p.name))
-              );
-            })
-          ),
-          h2(
-            "div",
-            { className: "wbs-topactions" },
-            compact ? h2("button", { className: "wbs-btn sm", title: text(lang, "directory"), onClick: openTree }, h2(Icon2, { name: "folder", size: 13 }), text(lang, "directory")) : null,
-            !compact && treeCollapsed ? h2("button", { className: "wbs-btn sm", title: text(lang, "showTree"), onClick: function() {
-              setTreeCollapsed(false);
-            } }, h2(Icon2, { name: "chevron-right", size: 13 }), text(lang, "directory")) : null,
-            h2(
-              "div",
-              { className: "wbs-search" },
-              h2("input", {
-                value: searchInput,
-                placeholder: text(lang, "search"),
-                onChange: function(e) {
-                  setSearchInput(e.target.value);
-                },
-                onKeyDown: function(e) {
-                  if (e.key === "Enter") {
-                    setTextQuery(searchInput.trim());
-                    setPage(1);
-                  }
-                }
-              }),
-              h2("button", { title: "\u641C\u7D22", onClick: function() {
-                setTextQuery(searchInput.trim());
-                setPage(1);
-              } }, h2(Icon2, { name: "search", size: 14 })),
-              searchInput ? h2("button", { title: "\u6E05\u7A7A", onClick: function() {
-                setSearchInput("");
-                setTextQuery("");
-                setPage(1);
-              } }, h2(Icon2, { name: "x", size: 14 })) : null
-            ),
-            h2(TagFilter2, {
-              api,
-              text: function(k) {
-                return text(lang, k);
-              },
-              Icon: Icon2,
-              visible: tagsVisible,
-              ids: tagFilter,
-              reloadKey: tagReload,
-              onChange: function(next) {
-                setTagFilter(next);
-                setPage(1);
-              }
-            }),
-            h2("div", { className: "wbs-grow" }),
-            selectedIds.length ? h2("button", { className: "wbs-btn danger", onClick: deleteSelected }, h2(Icon2, { name: "trash", size: 13 }), text(lang, "deleteSelected") + " (" + selectedIds.length + ")") : null,
-            h2("button", { className: "wbs-btn primary", onClick: openCreate }, h2(Icon2, { name: "plus", size: 14 }), text(lang, "newSite"))
-          )
-        ),
+      var mainNodes = [
+        Topbar({
+          lang,
+          compact,
+          api,
+          tagsVisible,
+          current,
+          crumbsRef,
+          onHome: function() {
+            selectDir("0");
+          },
+          onCrumb: function(node, i) {
+            setCurrent({ id: String(node.id), path: current.path.slice(0, i + 1) });
+            setPage(1);
+          },
+          searchInput,
+          onSearchInput: setSearchInput,
+          onSearch: function() {
+            setTextQuery(searchInput.trim());
+            setPage(1);
+          },
+          onClearSearch: function() {
+            setSearchInput("");
+            setTextQuery("");
+            setPage(1);
+          },
+          tagFilter,
+          tagReload,
+          tagOn,
+          onTags: function(next) {
+            setTagFilter(next);
+            setPage(1);
+          },
+          filterCount: tagFilter.length,
+          onOpenFilter: openFilter,
+          onOpenTree: openTree,
+          treeBtnRef,
+          treeCollapsed,
+          onShowTree: function() {
+            setTreeCollapsed(false);
+          },
+          onCreate: openCreate,
+          selectedCount: selectedIds.length,
+          onDeleteSelected: deleteSelected,
+          selectOn,
+          allSelected,
+          onToggleAll: toggleAll,
+          onExit: exitSelect
+        }),
+        compact && filtered ? FilterBar({
+          lang,
+          textQuery,
+          tagCount: tagFilter.length,
+          onClearText: function() {
+            setSearchInput("");
+            setTextQuery("");
+            setPage(1);
+          },
+          onClearTags: function() {
+            setTagFilter([]);
+            setPage(1);
+          },
+          onClearAll: clearFilter
+        }) : null,
         error ? h2("div", { className: "wbs-error" }, error) : null,
-        compact ? h2(
-          "div",
-          { className: "wbs-cards" },
-          loading ? h2("div", { className: "wbs-loading" }, text(lang, "loading")) : null,
-          !loading && !sites.length ? h2(
-            "div",
-            { className: "wbs-empty" },
-            h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: "folder-open", size: 24 })),
-            h2("b", null, text(lang, "empty")),
-            h2("span", null, text(lang, "emptyHint"))
-          ) : null,
-          !loading ? sites.map(function(s) {
-            var open = expandedRow && expandedRow.id === s.id;
-            return h2(
-              "div",
-              { className: "wbs-card", key: s.id, "data-expanded": open ? "1" : "0" },
-              h2(
-                "div",
-                { className: "wbs-card-head" },
-                h2("input", { type: "checkbox", checked: !!selected[s.id], onChange: function() {
-                  toggleSelected(s.id);
-                }, "aria-label": "\u9009\u62E9" }),
-                s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName)
-              ),
-              s.description ? h2("div", { className: "wbs-site-desc" }, s.description) : null,
-              s.tags && s.tags.length ? h2(
-                "div",
-                { className: "wbs-tagstrip" },
-                s.tags.map(function(t) {
-                  return h2("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
-                })
-              ) : null,
-              h2(
-                "div",
-                { className: "wbs-card-meta" },
-                h2("span", null, s.updateTime || s.createTime || "\u2014"),
-                s.siteLinks && s.siteLinks.length ? h2("span", null, s.siteLinks.length + " \u4E2A\u94FE\u63A5") : null,
-                s.dirs && s.dirs.length ? h2("span", null, s.dirs.length + " \u4E2A\u76EE\u5F55") : null
-              ),
-              h2("div", { className: "wbs-card-actions" }, actionsOf(s)),
-              open ? h2("div", { className: "wbs-card-detail" }, renderExpanded(s)) : null
-            );
-          }) : null
-        ) : h2(
-          "div",
-          { className: "wbs-tablewrap" },
-          h2(
-            "table",
-            { className: "wbs-table" },
-            h2(
-              "colgroup",
-              null,
-              h2("col", { style: { width: 34 } }),
-              h2("col", null),
-              tagsVisible ? h2("col", { style: { width: 200 } }) : null,
-              h2("col", { style: { width: 96 } }),
-              h2("col", { style: { width: 96 } }),
-              h2("col", { style: { width: 252 } })
-            ),
-            h2(
-              "thead",
-              null,
-              h2(
-                "tr",
-                null,
-                h2("th", null, h2("input", { type: "checkbox", checked: allSelected, onChange: toggleAll, "aria-label": "\u5168\u9009" })),
-                h2("th", null, text(lang, "siteCol")),
-                tagsVisible ? h2("th", { className: "wbs-c-tags" }, text(lang, "tagCol")) : null,
-                h2("th", { className: "wbs-th-sort wbs-c-create" + (sortCol === "create_time" ? " on" : ""), onClick: function() {
-                  sortBy("create_time");
-                } }, h2("span", { className: "wbs-th-label" }, text(lang, "createTime"), sortIcon("create_time"))),
-                h2("th", { className: "wbs-th-sort wbs-c-update" + (sortCol === "update_time" ? " on" : ""), onClick: function() {
-                  sortBy("update_time");
-                } }, h2("span", { className: "wbs-th-label" }, text(lang, "updateTime"), sortIcon("update_time"))),
-                h2("th", null, text(lang, "actions"))
-              )
-            ),
-            h2(
-              "tbody",
-              null,
-              loading ? h2("tr", null, h2("td", { colSpan: colCount }, h2("div", { className: "wbs-loading" }, text(lang, "loading")))) : null,
-              !loading && !sites.length ? h2("tr", null, h2(
-                "td",
-                { colSpan: colCount },
-                h2(
-                  "div",
-                  { className: "wbs-empty" },
-                  h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: "folder-open", size: 24 })),
-                  h2("b", null, text(lang, "empty")),
-                  h2("span", null, text(lang, "emptyHint"))
-                )
-              )) : null,
-              !loading ? sites.map(function(s) {
-                var row = h2(
-                  "tr",
-                  { key: s.id },
-                  h2("td", null, h2("input", { type: "checkbox", checked: !!selected[s.id], onChange: function() {
-                    toggleSelected(s.id);
-                  }, "aria-label": "\u9009\u62E9" })),
-                  h2(
-                    "td",
-                    null,
-                    s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
-                    s.description ? h2("div", { className: "wbs-site-desc", title: s.description }, s.description) : null,
-                    null
-                  ),
-                  tagsVisible ? h2("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? h2("div", {
-                    className: "wbs-tagstrip",
-                    onWheel: function(e) {
-                      if (e.currentTarget.scrollWidth > e.currentTarget.clientWidth) {
-                        e.currentTarget.scrollLeft += e.deltaY;
-                        e.stopPropagation();
-                      }
-                    }
-                  }, s.tags.map(function(t) {
-                    return h2("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
-                  })) : h2("span", { className: "wbs-muted" }, "\u2014")) : null,
-                  h2("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "\u2014"),
-                  h2("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "\u2014"),
-                  h2(
-                    "td",
-                    null,
-                    actionsOf(s)
-                  )
-                );
-                if (!expandedRow || expandedRow.id !== s.id) return row;
-                return h2(
-                  React2.Fragment,
-                  { key: s.id + ":detail" },
-                  row,
-                  h2("tr", { className: "wbs-expand" }, h2("td", { colSpan: colCount }, renderExpanded(s)))
-                );
-              }) : null
-            )
-          )
-        ),
-        h2(
-          "div",
-          { className: "wbs-pager" },
-          h2("span", null, "\u5171 " + total + " \u6761"),
-          h2("button", { className: "wbs-btn sm icononly", title: text(lang, "prev"), "aria-label": text(lang, "prev"), disabled: page <= 1, onClick: function() {
-            setPage(Math.max(1, page - 1));
-          } }, h2(Icon2, { name: "chevron-left", size: 14 })),
-          h2("span", { className: "wbs-pager-pos" }, page + " / " + pages),
-          h2("button", { className: "wbs-btn sm icononly", title: text(lang, "next"), "aria-label": text(lang, "next"), disabled: page >= pages, onClick: function() {
-            setPage(Math.min(pages, page + 1));
-          } }, h2(Icon2, { name: "chevron-right", size: 14 })),
-          h2(DS.Select, {
-            value: pageSize,
-            onChange: function(e) {
-              setPageSize(Number(e.target.value));
-              setPage(1);
-            }
-          }, [16, 30, 50].map(function(n) {
-            return h2("option", { key: n, value: n }, n + " / \u9875");
-          }))
-        )
-      );
+        compact ? CardsView({
+          lang,
+          sites,
+          loading,
+          filtered,
+          selectOn,
+          selected,
+          expandedId: expandedRow ? expandedRow.id : "",
+          onToggleSelect: toggleSelected,
+          onLongPress: startSelect,
+          onToggleDetail: function(s) {
+            setExpandedRow(expandedRow && expandedRow.id === s.id ? null : { id: s.id, type: "links" });
+          },
+          onMore: openMore,
+          renderDetail,
+          onClearFilter: clearFilter
+        }) : TableView({
+          lang,
+          sites,
+          loading,
+          filtered,
+          tagsVisible,
+          sortCol,
+          sortIcon,
+          onSort: sortBy,
+          allSelected,
+          onToggleAll: toggleAll,
+          selected,
+          onToggleSelect: toggleSelected,
+          expandedId: expandedRow ? expandedRow.id : "",
+          renderActions,
+          renderDetail,
+          onClearFilter: clearFilter
+        }),
+        Pager({
+          lang,
+          total,
+          page,
+          pages,
+          onPage: setPage,
+          pageSize,
+          onPageSize: function(n) {
+            setPageSize(n);
+            setPage(1);
+          },
+          showPageSize: !compact
+        }),
+        compact && selectOn ? MP.BatchBar({
+          lang,
+          count: selectedIds.length,
+          onMove: function() {
+            MP.openMoveTo(moveDeps, selectedIds);
+          },
+          onDelete: deleteSelected
+        }) : null
+      ].filter(Boolean);
+      var mainPane = h2.apply(null, ["section", { className: "wbs-main" }].concat(mainNodes));
+      function renderActions(s) {
+        return MP.Actions({
+          lang,
+          site: s,
+          expandedRow,
+          onToggle: setExpandedRow,
+          onEdit: openEdit,
+          onDelete: onDeleteSite
+        });
+      }
+      function renderDetail(s) {
+        return MP.Detail({
+          lang,
+          compact,
+          site: s,
+          expandedRow,
+          store: panels.current,
+          showToast
+        });
+      }
       var bodyNode = compact ? h2(PS.PanelHost, { h: h2, React: React2, store: panels.current }, mainPane) : h2(
         "div",
         { className: "wbs-body" },
@@ -3567,37 +5319,28 @@ var require_sites_body = __commonJS({
         "div",
         { className: "wbs-root wb-fill" + (compact ? " wbs-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
         bodyNode,
-        editing ? h2(SiteFormModal, {
+        h2(Overlays, {
           api,
           lang,
-          mode: editing.mode,
-          site: editing.site,
           current,
           tagOn: tagsVisible,
-          onClose: function() {
+          editing,
+          dirDlg,
+          deleting,
+          toast,
+          onCloseForm: function() {
             setEditing(null);
           },
-          onSaved
-        }) : null,
-        dirDlg ? h2(DirModal, {
-          api,
-          lang,
-          dlg: dirDlg,
-          onClose: function() {
+          onSaved,
+          onCloseDir: function() {
             setDirDlg(null);
           },
-          onDone: onDirDone
-        }) : null,
-        deleting ? h2(DeleteSiteModal, {
-          api,
-          lang,
-          site: deleting,
-          onClose: function() {
+          onDirDone,
+          onCloseDelete: function() {
             setDeleting(null);
           },
-          onDone: onSiteDeleted
-        }) : null,
-        toast ? h2("div", { className: "wbs-toast" + (toast.kind === "err" ? " err" : "") }, toast.msg) : null
+          onSiteDeleted
+        })
       );
     }
     module2.exports = { SitesViewBody };
@@ -3617,22 +5360,6 @@ var require_inject_styles = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
-  }
-});
-
-// wb-shared:stepper
-var require_stepper = __commonJS({
-  "wb-shared:stepper"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astepper \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stepper\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["stepper"];
   }
 });
 
@@ -3744,7 +5471,7 @@ var require_styles = __commonJS({
       ".wbs-search input{border:0;outline:0;background:transparent;color:inherit;font:inherit;padding:7px 0;flex:1;min-width:0}",
       ".wbs-search button{border:0;background:transparent;color:var(--wbs-muted);cursor:pointer;font-size:12px;padding:3px}",
       ".wbs-tagfilter{position:relative}",
-      ".wbs-tagmenu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:230px;max-height:300px;overflow:auto;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--wbs-line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:8px}",
+      ".wbs-tagmenu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:230px;max-height:300px;overflow:auto;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--wbs-line);border-radius:10px;box-shadow:0 12px 30px color-mix(in oklab,var(--wb-text,currentColor) 16%,transparent);padding:8px}",
       ".wbs-tagmenu-head{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--wbs-muted);padding:2px 4px 7px}",
       ".wbs-tagopt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;cursor:pointer;font-size:12px}",
       ".wbs-tagopt:hover{background:var(--wbs-soft)}",
@@ -3815,14 +5542,14 @@ var require_styles = __commonJS({
       ".wbs-pager select{border:1px solid var(--wbs-line);border-radius:6px;background:transparent;color:inherit;font:inherit;padding:4px 6px}",
       ".wbs-loading{padding:24px;text-align:center;color:var(--wbs-muted);font-size:12px}",
       ".wbs-error{padding:10px 12px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary) 30%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 6%,transparent);border-radius:8px;color:var(--dsw-alias-state-error-primary);font-size:12px}",
-      ".wbs-toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);z-index:1200;background:var(--dsw-alias-toast-bg);color:var(--dsw-alias-toast-label);border-radius:8px;padding:8px 14px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:80vw}",
+      ".wbs-toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);z-index:1200;background:var(--dsw-alias-toast-bg);color:var(--dsw-alias-toast-label);border-radius:8px;padding:8px 14px;font-size:12px;box-shadow:0 8px 24px color-mix(in oklab,var(--wb-text,currentColor) 22%,transparent);max-width:80vw}",
       ".wbs-toast.err{background:var(--dsw-alias-state-error-primary)}",
-      ".wbs-mask{position:fixed;inset:0;z-index:900;background:rgba(24,28,26,.34);display:flex;align-items:center;justify-content:center;padding:22px}",
+      ".wbs-mask{position:fixed;inset:0;z-index:900;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);display:flex;align-items:center;justify-content:center;padding:22px}",
       // 分步表单的字段容器：两列排布，窄屏回落单列（宽度与步骤条来自 lib/staged-dialog.cjs）。
       ".wbs-field{display:flex;flex-direction:column;gap:5px;min-width:0}",
       ".wbs-field.full{grid-column:1 / -1}",
       ".wbs-field .wbs-label{margin:0}",
-      ".wbs-modal{width:min(700px,96vw);max-height:88vh;overflow:auto;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--wbs-line);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.24);padding:18px}",
+      ".wbs-modal{width:min(700px,96vw);max-height:88vh;overflow:auto;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--wbs-line);border-radius:14px;box-shadow:0 24px 70px color-mix(in oklab,var(--wb-text,currentColor) 26%,transparent);padding:18px}",
       ".wbs-modal.small{width:min(430px,94vw)}",
       // 分步弹窗与共享外壳（lib/staged-dialog.cjs）挂在同一个 div 上：宽度、滚动与内边距
       // 只在这里定一套，站点皮肤只负责底色、描边、圆角与投影，两侧不再各写一份尺寸。
@@ -3885,8 +5612,115 @@ var require_styles = __commonJS({
       /* 窄屏：站点表只留勾选、站点、操作三列，标签与创建/更新时间下放到展开行。 */
       ":where([data-wb-lt600]) .wbs-table{min-width:0;table-layout:auto}:where([data-wb-lt600]) .wbs-table colgroup{display:none}:where([data-wb-lt600]) .wbs-c-tags, :where([data-wb-lt600]) .wbs-c-create, :where([data-wb-lt600]) .wbs-c-update{display:none}:where([data-wb-lt600]) .wbs-table th, :where([data-wb-lt600]) .wbs-table td{padding-left:8px;padding-right:8px}:where([data-wb-lt600]) .wbs-site-desc{white-space:normal;overflow-wrap:anywhere}:where([data-wb-lt600]) .wbs-actions{flex-wrap:wrap;gap:4px}",
       ":where([data-wb-lt860]) .wbs-body{height:auto;min-height:0}:where([data-wb-lt860]) .wbsplit{flex-direction:column}:where([data-wb-lt860]) .wbsplit-handle{display:none}:where([data-wb-lt860]) .wbs-tree{width:100%;height:auto;max-height:220px}:where([data-wb-lt860]) .wbs-main{min-width:0;width:100%}:where([data-wb-lt860]) .wbs-root{min-height:0}",
-      ":where([data-wb-lt600]) .wbs-linkrow{grid-template-columns:1fr 1fr}:where([data-wb-lt600]) .wbs-modal{padding:14px}"
-    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_filter_checklist_styles()).concat(require_client_base_styles().secretFieldStyles).concat([require_date_picker_styles()("wbs")]).concat(require_icon_toggle().styles).concat(require_split_panel().styles).concat(require_panel_host().styles).join("\n");
+      ":where([data-wb-lt600]) .wbs-linkrow{grid-template-columns:1fr 1fr}:where([data-wb-lt600]) .wbs-modal{padding:14px}",
+      /* 窄屏二期：顶栏两行、卡片操作收敛、面板内行、筛选、多选、整屏表单、统计压高。 */
+      // 只给读屏用的文字：图标按钮在 390 宽里没有放字的位置，但按钮名不能丢。
+      ".wbs-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
+      ".wbs-iconbtn{width:32px;height:32px;min-height:32px;padding:0;flex:none;position:relative;border-radius:8px}",
+      ".wbs-badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted);font-size:10px;line-height:16px;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}",
+      ":where([data-wb-lt600]) .wbs-topbar{flex-direction:column;align-items:stretch;gap:6px;min-height:0}",
+      ":where([data-wb-lt600]) .wbs-crumbs{width:100%;min-height:30px}",
+      ":where([data-wb-lt600]) .wbs-topactions{margin-left:0;width:100%;gap:6px}",
+      ":where([data-wb-lt600]) .wbs-search{flex:1 1 auto;width:auto;min-width:0}",
+      ":where([data-wb-lt600]) .wbs-card{padding:10px}",
+      ":where([data-wb-lt600]) .wbs-card-actions{gap:8px;flex-wrap:nowrap}",
+      // 常显的两枚按钮吃满卡片宽度的一半，拇指不用瞄准；命中区 40px 已超过 32px 下限。
+      ".wbs-card-actions .wbs-btn{min-height:40px;flex:1 1 0;padding:0 8px}",
+      ".wbs-card-actions .wbs-btn.more{flex:0 0 auto;min-width:64px}",
+      ":where([data-wb-lt600]) .wbs-site-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden}",
+      // 分页是 .wbs-cards 的 flex:none 兄弟，只差安全区；不换成 sticky-bar。
+      ":where([data-wb-lt600]) .wbs-pager{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}",
+      ".wbs-sheet{display:flex;flex-direction:column;padding:2px 4px 8px;min-height:0}",
+      ".wbs-sheet-row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}",
+      ".wbs-sheet-row:hover{background:var(--wbs-soft)}",
+      ".wbs-sheet-row:focus-visible{outline:2px solid color-mix(in srgb,var(--wbs-accent) 55%,transparent);outline-offset:1px}",
+      ".wbs-sheet-row.danger{color:var(--wb-danger)}",
+      ".wbs-sheet-row small{margin-left:auto;color:var(--wbs-muted);font-size:11px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbs-sheet-title{padding:10px 10px 4px;font-size:11px;color:var(--wbs-muted)}",
+      // 触摸没有 hover：面板里的树行把「＋ ✎ 🗑」常显，并且各给 32×32 的命中区。
+      ".wbs-sheet .wbs-node{min-height:40px}",
+      ".wbs-sheet .wbs-node-actions{display:flex;gap:2px}",
+      ".wbs-sheet .wbs-mini{width:32px;height:32px;justify-content:center}",
+      ".wbs-sheet .wbs-node[aria-disabled=true]{opacity:.42;cursor:not-allowed;background:transparent}",
+      ".wbs-filter-block{padding:8px 2px 4px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 60%,transparent)}",
+      ".wbs-filter-block:last-child{border-bottom:0}",
+      ".wbs-radios{display:flex;flex-direction:column;gap:2px}",
+      ".wbs-radio-row{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 10px;border-radius:8px;font-size:13px;cursor:pointer}",
+      ".wbs-radio-row:hover{background:var(--wbs-soft)}",
+      ".wbs-selectbar{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;font-size:13px}",
+      ".wbs-bulkbar{padding:8px 12px}",
+      ".wbs-card.is-picked{border-color:color-mix(in oklab,var(--wb-accent) 55%,transparent);background:color-mix(in oklab,var(--wb-accent) 7%,var(--wb-card))}",
+      ".wbs-form-panel{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}",
+      ".wbs-form-steps{flex:none;padding:2px 2px 0}",
+      ".wbs-form-body{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 2px 10px}",
+      ".wbs-form-body .wbs-field{margin-bottom:12px}",
+      ".wbs-form-body .wbs-dirlist{max-height:none}",
+      ".wbs-form-foot{display:flex;align-items:center;gap:8px;padding:10px 2px 4px}",
+      ".wbs-form-err{flex:1;min-width:0;color:var(--wb-danger);font-size:12px}",
+      ".wbs-linklist{display:flex;flex-direction:column;padding:0 4px}",
+      ".wbs-linkitem{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 55%,transparent)}",
+      ".wbs-linkitem:last-child{border-bottom:0}",
+      ".wbs-linkitem-main{flex:1;min-width:0}",
+      ".wbs-linkitem-desc{font-size:12px;color:var(--wbs-muted)}",
+      ".wbs-linkitem-url{font-size:13px;color:var(--wb-accent);text-decoration:none;overflow-wrap:anywhere}",
+      // 统计窄档：两列 KPI 行数不变，压掉内边距与字号，hint 单行省略（见设计稿 §4.8）。
+      ":where([data-wb-lt600]) .wbs-stats{padding:10px 0 0}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-kpi{padding:10px 12px}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-kpi-v{font-size:20px;margin-top:2px}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-kpi-l{font-size:11px;gap:4px}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-kpi-h{margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbs-strip{min-width:0}",
+      // 顶栏两行：面包屑单独成行（可横滚），工具行不换行。
+      ".wbs-crumbs-row{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}",
+      // 已选筛选 chip 行：横滚，不折行、不抢走列表高度。
+      ".wbs-filterbar{display:flex;align-items:center;gap:6px;flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:1px 0}",
+      ".wbs-filterbar .wbs-chip{flex:none;max-width:62%}",
+      ".wbs-filterbar .wbs-chip button{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:999px;background:color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);color:inherit;cursor:pointer}",
+      // 选择模式的顶栏与批量条。
+      ".wbs-selbar{min-height:34px}",
+      ".wbs-selcount{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}",
+      // 卡片头（勾选 + 标题）与选择态描边。
+      ".wbs-card-head{display:flex;align-items:center;gap:8px;min-width:0}",
+      ".wbs-card.sel{border-color:color-mix(in oklab,var(--wb-accent) 55%,transparent);background:color-mix(in oklab,var(--wb-accent) 7%,var(--wbs-card))}",
+      // 底部面板里的操作行：44px 命中区，图标 + 文案 + 右侧补充信息。
+      ".wbs-panelrow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;box-sizing:border-box;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;text-decoration:none;cursor:pointer}",
+      ".wbs-panelrow:hover{background:var(--wbs-soft)}",
+      ".wbs-panelrow:focus-visible{outline:2px solid color-mix(in srgb,var(--wbs-accent) 55%,transparent);outline-offset:1px}",
+      ".wbs-panelrow.danger{color:var(--wb-danger)}",
+      ".wbs-panelrow.is-disabled,.wbs-panelrow[disabled]{opacity:.45;cursor:not-allowed;background:transparent}",
+      ".wbs-panelrow-ico{display:flex;align-items:center;flex:none;color:var(--wbs-muted)}",
+      ".wbs-panelrow.danger .wbs-panelrow-ico{color:var(--wb-danger)}",
+      ".wbs-panelrow-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbs-panelrow-meta{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--wbs-muted);font-size:11px}",
+      // 只读链接清单面板（「查看全部 N 条」）。
+      ".wbs-linklist-head{padding:4px 10px 10px}",
+      ".wbs-linklist-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbs-linkrow-line{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 55%,transparent)}",
+      ".wbs-linkrow-line:last-child{border-bottom:0}",
+      ".wbs-linkrow-desc{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px}",
+      ".wbs-linkrow-desc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbs-linkrow-desc small{flex:none;color:var(--wb-accent);font-size:10px;border:1px solid color-mix(in oklab,var(--wb-accent) 40%,transparent);border-radius:999px;padding:0 5px}",
+      ".wbs-linkrow-url{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px}",
+      ".wbs-linkrow-url a{flex:1;min-width:0;color:var(--wb-accent);text-decoration:none;overflow-wrap:anywhere}",
+      // 筛选面板：标签清单 + 排序分段 + 每页分段。
+      ".wbs-filter{display:flex;flex-direction:column;gap:2px}",
+      ".wbs-filter-sec{padding:6px 2px 10px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 60%,transparent)}",
+      ".wbs-filter-sec:last-child{border-bottom:0}",
+      ".wbs-filter-title{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--wbs-muted)}",
+      ".wbs-seg{display:flex;flex-wrap:wrap;gap:6px}",
+      ".wbs-segbtn{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border:1px solid var(--wbs-line);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}",
+      ".wbs-segbtn:hover{background:var(--wbs-soft)}",
+      ".wbs-segbtn.on{border-color:color-mix(in srgb,var(--wbs-accent) 45%,transparent);background:color-mix(in srgb,var(--wbs-accent) 8%,transparent);color:var(--wbs-accent)}",
+      ".wbs-segbtn:focus-visible{outline:2px solid color-mix(in srgb,var(--wbs-accent) 55%,transparent);outline-offset:1px}",
+      // 窄档主区：单列、卡片区是唯一滚动层，顶栏/筛选行/底条都不滚。
+      ":where([data-wb-lt600]) .wbs-main{padding:8px;gap:6px}",
+      ":where([data-wb-lt600]) .wbs-cards{padding:0 0 8px;gap:8px}",
+      ":where([data-wb-lt600]) .wbs-pager{min-height:34px}",
+      ":where([data-wb-lt600]) .wbs-empty{padding:24px 12px}",
+      // 窄档整屏表单：字段单列、链接行收成一列、保存条贴底并吃安全区。
+      ":where([data-wb-lt600]) .wbs-form-body{padding:0 2px 8px}",
+      ":where([data-wb-lt600]) .wbs-form-foot{padding:10px 2px calc(6px + var(--wb-safe-bottom,0px))}"
+    ].concat(require_sticky_bar().styles, require_scroll_strip().styles).concat(require_stepper().styles, require_staged_dialog().styles).concat(require_filter_checklist_styles()).concat(require_client_base_styles().secretFieldStyles).concat([require_date_picker_styles()("wbs")]).concat(require_icon_toggle().styles).concat(require_split_panel().styles).concat(require_panel_host().styles).join("\n");
   }
 });
 
@@ -3912,8 +5746,8 @@ var staged = require_staged_dialog();
   var configClient = require_config_client();
   var kit = require_kit();
   var icons = kit.icons, Icon2 = kit.Icon, tabIcon = kit.tabIcon;
-  var modals = require_modals();
-  var SiteFormModal = modals.SiteFormModal, DirModal = modals.DirModal, DeleteSiteModal = modals.DeleteSiteModal;
+  var modals2 = require_modals();
+  var SiteFormModal = modals2.SiteFormModal, DirModal = modals2.DirModal, DeleteSiteModal = modals2.DeleteSiteModal;
   var SitesViewBody = require_sites_body().SitesViewBody;
   var injectStyles = require_inject_styles();
   var cssText = require_styles();
@@ -3939,7 +5773,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.20.2",
+    version: "1.21.0",
     icon: icons.ICONS["globe"],
     views: [
       { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.SitesStatsView },

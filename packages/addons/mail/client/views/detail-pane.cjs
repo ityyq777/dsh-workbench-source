@@ -5,13 +5,18 @@ const Disclosure = require("../../../lib/disclosure.cjs").createDisclosure(React
 const styles = require("../ui/reader-styles.cjs");
 
 module.exports = function detailPane(h, options, tools, content) {
-  const { current, back, toggle, previous, next, expanded, accountLabel, time } = options;
+  const { current, compact, back, toggle, previous, next, expanded, accountLabel, time } = options;
   const subject = current.subject || "(无主题)";
   const sender = current.fromName || current.from || "未知发件人";
   const action = (label, onClick) => h(C.Btn, { h, onClick, disabled: !onClick }, label);
-  return h("section", { className: "wbml-pane wbml-detailpane" + (expanded ? " is-expanded" : ""), "aria-label": "邮件详情" },
+  return h("section", {
+    className: "wbml-pane wbml-detailpane" + (expanded ? " is-expanded" : "") + (compact ? " is-compact" : ""),
+    "aria-label": "邮件详情",
+  },
     h("style", null, styles),
-    h("nav", { className: "wbml-read-bar", "aria-label": "阅读导航" },
+    // 窄档不渲染这条阅读导航：返回在屏顶栏、上一封/下一封在屏底动作条，
+    // 这里再放一份只会把正文往下压一行，还多出两个重复的可聚焦按钮。
+    compact ? null : h("nav", { className: "wbml-read-bar", "aria-label": "阅读导航" },
       action("返回列表", back),
       h("button", { className: "wbml-btn wbml-expand", type: "button", onClick: toggle, "aria-pressed": expanded }, expanded ? "收起阅读" : "展开阅读"),
       h("div", { className: "wbml-reader-nav" }, action("上一封", previous), action("下一封", next))),

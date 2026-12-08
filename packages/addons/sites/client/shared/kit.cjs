@@ -67,6 +67,61 @@ function flattenTree(nodes, depth, out) {
   return out;
 }
 
+// ---------------------------------------------------------------------------
+// 窄屏用到的三个纯函数：表单首错定位、卡片链接收敛、移动目标判定。
+// 都无副作用、只吃普通对象，放在这里是因为 sites-body.cjs 与表单外壳都要用同一份，
+// 另开一个 shared/rules.cjs 得同步登记结构映射，为三个小函数不值。
+// ---------------------------------------------------------------------------
+
+/**
+ * 首次校验不通过的位置：返回 { index, key, message, field }，全通过返回 null。
+ * 每一步提供 `validate()`（返回错误文案，空串即通过），并给出出错的字段名——整屏面板
+ * 据此把焦点送到那一格，居中弹窗忽略它。字段名允许写死字符串，也允许写成函数。
+ */
+function pickFirstError(steps) {
+  var list = steps || [];
+  for (var i = 0; i < list.length; i += 1) {
+    var step = list[i];
+    if (!step || typeof step.validate !== "function") continue;
+    var message = String(step.validate() || "");
+    if (!message) continue;
+    var raw = typeof step.field === "function" ? step.field() : step.field;
+    return {
+      index: i,
+      key: step.key || "",
+      message: message,
+      field: raw ? String(raw) : "",
+    };
+  }
+  return null;
+}
+
+// 卡片里内联展示的链接：最多 5 条，多的走「查看全部」；5 是设计稿 §4.7 定的阈值
+// （8 条 ≈ 360px，一张卡片就吃掉半屏）。
+var CARD_LINK_LIMIT = 5;
+
+function cardVisibleLinks(site) {
+  var all = (site && site.siteLinks) || [];
+  var shown = all.slice(0, CARD_LINK_LIMIT);
+  return { links: shown, total: all.length, more: Math.max(0, all.length - shown.length) };
+}
+
+/**
+ * 移动目标是否可用：自己、自己的祖先链（等于「当前父目录」）、自己的子树都不能当目标。
+ * source 传 { id, path: 祖先 id 数组, descendants: 子树 id 数组 }，都按字符串比较。
+ */
+function canMoveTarget(source, target) {
+  if (!source || !target) return false;
+  var sid = String(source.id || "");
+  var tid = String(target.id || "");
+  if (!sid || !tid || sid === tid) return false;
+  var ancestors = (source.path || []).map(String);
+  if (ancestors.indexOf(tid) >= 0) return false;
+  var descendants = (source.descendants || []).map(String);
+  if (descendants.indexOf(tid) >= 0) return false;
+  return true;
+}
+
 // 对话框外壳（遮罩点击关闭、Esc、Tab 焦点循环、关闭后焦点归位）来自 lib/overlay.cjs。
 var Modal = createOverlay({
   tag: "div",
@@ -111,6 +166,10 @@ module.exports = {
   callApi: callApi,
   pathLabel: pathLabel,
   flattenTree: flattenTree,
+  pickFirstError: pickFirstError,
+  CARD_LINK_LIMIT: CARD_LINK_LIMIT,
+  cardVisibleLinks: cardVisibleLinks,
+  canMoveTarget: canMoveTarget,
   Modal: Modal,
   SiteFormDialog: SiteFormDialog,
 };

@@ -7,8 +7,10 @@
 var BASE = require("../../../lib/client-base-styles.cjs")("wbsal");
 
 var PAGE = [
-  /* 页面骨架 */
-  ".wbsal-page{display:flex;flex-direction:column;gap:18px;padding:22px 24px 48px;box-sizing:border-box;width:100%;min-height:100%;overflow:auto}",
+  /* 页面骨架：外层壳只做容器查询的容器与裁切，页面自己是唯一的滚动叶子。
+     容器查询不能选中容器自身，所以 @container 写在 .wbsal-shell 上、规则作用于 .wbsal-page 及其子节点。 */
+  ".wbsal-shell{container-type:inline-size;container-name:wbsal;display:flex;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}",
+  ".wbsal-page{display:flex;flex-direction:column;gap:18px;padding:22px 24px calc(48px + var(--wb-safe-bottom,0px));box-sizing:border-box;width:100%;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}",
   ".wbsal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}",
   ".wbsal-head-main{display:flex;flex-direction:column;gap:4px;min-width:0}",
   ".wbsal-eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--wb-muted)}",
@@ -22,6 +24,17 @@ var PAGE = [
   ".wbsal-toolbar-plain{background:transparent;border:0;padding:0;justify-content:flex-end}",
   ".wbsal-toolbar-end{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
   ".wbsal-toolbar-end .wbsal-toolbar-count{margin-left:0}",
+  /* 窄档工具条：年度常驻 + 筛选按钮（带角标）+ 记账一行；两个筛选下拉在宽档直接露出。 */
+  ".wbsal-filter-open{display:none;align-items:center;gap:6px;white-space:nowrap}",
+  ".wbsal-filter-count{font-variant-numeric:tabular-nums;font-weight:600}",
+  ".wbsal-year{width:96px;flex:0 0 auto}",
+  ".wbsal-year .wbsal-field{width:100%}",
+  ".wbsal-year .wbsal-input{width:100%;min-width:0}",
+  ".wbsal-chips{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:0 2px}",
+  ".wbsal-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 9px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-surface);font-size:11.5px;line-height:1.6;color:inherit}",
+  ".wbsal-chip-x{appearance:none;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:13px;line-height:1;padding:2px 5px;border-radius:999px;cursor:pointer}",
+  ".wbsal-chip-x:hover{background:color-mix(in srgb,var(--wb-danger) 12%,transparent);color:var(--wb-danger)}",
+  ".wbsal-chip-x:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
 
   /* KPI */
   ".wbsal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:12px}",
@@ -94,12 +107,21 @@ var PAGE = [
 
   /* 表单 */
   ".wbsal-form{display:flex;flex-direction:column;gap:16px}",
-  ".wbsal-mask{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:38px 18px;overflow:auto;background:transparent;backdrop-filter:brightness(.62) blur(3px);-webkit-backdrop-filter:brightness(.62) blur(3px)}",
+  // 遮罩不滚：对话框高度由共享外壳限制、内层 .wbctl-dialog-body 是唯一滚动区，
+  // 这里再 overflow:auto 就会出现「遮罩滚 + 卡片滚 + body 滚」三层互相卷走底栏。
+  ".wbsal-mask{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:38px 18px;overflow:hidden;overscroll-behavior:contain;background:transparent;backdrop-filter:brightness(.62) blur(3px);-webkit-backdrop-filter:brightness(.62) blur(3px)}",
   "@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.wbsal-mask{background:color-mix(in oklab,currentColor 34%,transparent)}}",
   ".wbsal-modal{width:min(960px,100%);margin:auto 0;animation:wbsal-pop .16s ease-out}",
   "@keyframes wbsal-pop{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}",
-  ".wbsal-form-modal{margin-top:0;max-height:calc(100dvh - 76px);overflow:auto;box-shadow:0 24px 64px color-mix(in oklab,currentColor 22%,transparent)}",
-  ".wbsal-form-modal .wbsal-form-head{position:sticky;top:-14px;z-index:1;margin:-14px -16px 0;padding:14px 16px;background:var(--wb-card);border-bottom:1px solid var(--wb-line)}",
+  // 高度与滚动交给共享外壳：.wbctl-dialog 是 flex 列、.wbctl-dialog-body 是唯一滚动区、
+  // .wbctl-dialog-foot 在 body 之外。插件再写 max-height/overflow/sticky 头就会变成三层滚动打架。
+  ".wbsal-form-modal{margin-top:0;box-shadow:0 24px 64px color-mix(in oklab,currentColor 22%,transparent)}",
+  ".wbsal-form-modal .wbsal-form-head{padding:14px 16px 10px}",
+  ".wbsal-form-modal .wbctl-step-list{margin:0 16px 12px}",
+  ".wbsal-form-modal .wbctl-dialog-body{padding:0 16px 12px}",
+  ".wbsal-form-modal .wbctl-dialog-foot{padding:10px 16px 6px;background:var(--wb-card);border-top:1px solid var(--wb-line)}",
+  ".wbsal-close-confirm{font-size:12px;padding:6px 10px}",
+  ".wbsal-close-confirm .wbsal-confirm-text{color:var(--wb-danger);font-weight:600}",
   ".wbsal-form-head{display:flex;align-items:center;justify-content:space-between;gap:10px}",
   ".wbsal-form-head h3{font-size:14px;font-weight:650;margin:0}",
   ".wbsal-form-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}",
@@ -164,6 +186,7 @@ var PAGE = [
   ".wbsal-line-dot.is-hot{stroke:var(--wb-card);stroke-width:2}",
   ".wbsal-tip{position:absolute;top:6px;transform:translateX(-50%);z-index:3;pointer-events:none;min-width:170px;padding:9px 11px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 8px 22px rgba(15,23,42,.16)}",
   ".wbsal-tip.is-right{transform:translateX(-100%)}",
+  ".wbsal-tip.is-left{transform:none}",
   ".wbsal-tip strong{display:block;font-size:12px;color:var(--wb-muted);font-weight:600;margin-bottom:6px}",
   ".wbsal-tip-row{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.7}",
   ".wbsal-tip-row i{width:14px;height:3px;border-radius:2px;background:var(--wb-muted);flex:0 0 auto}",
@@ -214,9 +237,18 @@ var PAGE = [
   ".wbsal-table tbody tr:hover td{background:color-mix(in srgb,var(--wb-accent) 4%,transparent)}",
 
   /* 空态 */
-  ".wbsal-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:44px 16px;border:1px dashed var(--wb-border);border-radius:12px;color:var(--wb-muted);font-size:12.5px;text-align:center}",
+  ".wbsal-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;padding:44px 16px;border:1px dashed var(--wb-border);border-radius:12px;color:var(--wb-muted);font-size:12.5px;text-align:center}",
+  ".wbsal-empty strong{font-size:13px;font-weight:650;color:var(--wb-text,inherit)}",
   ".wbsal-empty-actions{display:flex;gap:8px;justify-content:center;margin-top:2px}",
   ".wbsal-inline-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}",
+  /* 加载骨架：三行记录高度（44px），占位尺寸与真实行一致，切到数据时不跳。 */
+  ".wbsal-skeleton{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card)}",
+  ".wbsal-skeleton-row{height:44px;border-radius:8px;background:color-mix(in srgb,var(--wb-muted) 12%,transparent);animation:wbsal-pulse 1.4s ease-in-out infinite}",
+  "@keyframes wbsal-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
+  "@media (prefers-reduced-motion:reduce){.wbsal-skeleton-row{animation:none}}",
+  /* 骨架保留一句给读屏的加载提示，但不上屏（不用 C.Empty 的「加载中…」文本块）。 */
+  ".wbsal-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}",
+  ".wbsal-error{display:flex;flex-direction:column;align-items:flex-start;gap:8px}",
 
   /* 五险一金 */
   ".wbsal-social{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}",
@@ -240,13 +272,76 @@ var PAGE = [
   ".wbsal-page > .wbsal-card + .wbsal-card{margin-top:14px}",
   ".wbsal-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}",
 
-  /* 响应式 */
-  ":where([data-wb-lt1100]) .wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}",
-  ":where([data-wb-lt900]) .wbsal-table th.hide-md, :where([data-wb-lt900]) .wbsal-table td.hide-md{display:none}",
-  ":where([data-wb-lt760]) .wbsal-detail{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) .wbsal-page{padding:0 0 32px}:where([data-wb-lt760]) .wbsal-table th, :where([data-wb-lt760]) .wbsal-table td{padding:9px 10px}:where([data-wb-lt760]) .wbsal-opt, :where([data-wb-lt760]) .wbsal-table th.opt{display:none}:where([data-wb-lt760]) .wbsal-comp-row{grid-template-columns:80px minmax(50px,1fr) 112px}:where([data-wb-lt760]) .wbsal-chart{height:170px}:where([data-wb-lt760]) .wbsal-month{flex-wrap:wrap;gap:2px}:where([data-wb-lt760]) .wbsal-toolbar{padding:10px 12px}",
-  // 手机宽度：记录表只留「发薪日 / 实发 / 展开」三列。结算方式与用工类型在展开详情里已有，
-  // 不再和金额抢宽度；表格外层允许横向滚动兜底，避免列被直接裁掉。
-  ":where([data-wb-lt600]) .wbsal-c-cycle, :where([data-wb-lt600]) .wbsal-c-emp{display:none}:where([data-wb-lt600]) .wbsal-table-wrap{overflow-x:auto}:where([data-wb-lt600]) .wbsal-toolbar{flex-direction:column;align-items:stretch;gap:10px}:where([data-wb-lt600]) .wbsal-toolbar .wbsal-field{width:100%}:where([data-wb-lt600]) .wbsal-toolbar .wbsal-input{width:100%;box-sizing:border-box}:where([data-wb-lt600]) .wbsal-toolbar-end{margin-left:0;justify-content:space-between}:where([data-wb-lt600]) .wbsal-month-total{font-size:11.5px}:where([data-wb-lt600]) .wbsal-record-row td{padding-top:8px;padding-bottom:8px}",
+  /* 筛选 sheet：底部抽屉外壳来自 lib/sheet.cjs，这里只做遮罩、分组与底栏。 */
+  ".wbsal-sheet-mask{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:color-mix(in oklab,var(--wb-muted) 52%,transparent);backdrop-filter:blur(2px)}",
+  ".wbsal-sheet-mask .wbsheet{width:100%;max-width:560px}",
+  ".wbsal-sheet-group{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}",
+  ".wbsal-sheet-label{font-size:11.5px;font-weight:600;color:var(--wb-muted)}",
+  ".wbsal-sheet-note{margin:0;font-size:11.5px;color:var(--wb-muted)}",
+  ".wbsal-metric-wrap{flex-wrap:wrap;gap:4px;max-width:100%}",
+  ".wbsal-sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}",
+  ".wbsal-sheet-foot .wbsal-btn{min-height:40px}",
+  ".wbsal-sheet-foot .wbsal-btn.primary{flex:1}",
+
+  /* 窄档顶栏：一行只放「标题 + 年度入口 + ⋯」，搜索/筛选/口径都进抽屉。 */
+  ".wbsal-topbar{display:flex;align-items:center;gap:8px;padding:10px 12px 4px}",
+  ".wbsal-topbar-title{flex:1;min-width:0;font-size:15px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbsal-topbar-year{white-space:nowrap;font-variant-numeric:tabular-nums}",
+  ".wbsal-topbar-more{flex:none;width:34px;height:34px;justify-content:center;font-size:16px;line-height:1}",
+  /* 卡片流：一张卡只讲一件事（这一笔实发多少），点整张卡进抽屉看全部字段。 */
+  ".wbsal-cards{display:flex;flex-direction:column;gap:8px;padding:6px 12px 0}",
+  ".wbsal-card-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);color:inherit;font:inherit;text-align:left;cursor:pointer}",
+  ".wbsal-card-item:hover{background:var(--wb-surface)}",
+  ".wbsal-card-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+  ".wbsal-card-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-end;text-align:right}",
+  ".wbsal-card-net{font-size:16px;font-weight:680;font-variant-numeric:tabular-nums;color:var(--wb-text,inherit)}",
+  ".wbsal-card-sub{font-size:11.5px;color:var(--wb-muted)}",
+  ".wbsal-card-arrow{flex:none;color:var(--wb-muted);font-size:16px;line-height:1}",
+  /* 抽屉里的单列选项列表（年度、口径）。 */
+  ".wbsal-pick-list{display:flex;flex-direction:column}",
+  ".wbsal-pick-item{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 16px;border:0;border-bottom:1px solid var(--wb-line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+  ".wbsal-pick-item:last-child{border-bottom:0}",
+  ".wbsal-pick-item:hover{background:var(--wb-surface)}",
+  ".wbsal-pick-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
+  ".wbsal-pick-item.on{color:var(--wb-accent);font-weight:600}",
+  ".wbsal-pick-flag{margin-left:auto;font-size:12px;color:var(--wb-muted)}",
+  /* 整屏明细抽屉：单列、一次只看一条记录，动作条固定在 footer。 */
+  ".wbsal-drawer-body{display:flex;flex-direction:column;gap:14px;padding:14px 16px}",
+  ".wbsal-drawer-info{font-size:12px;line-height:1.6;color:var(--wb-muted)}",
+  ".wbsal-drawer-actions{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + var(--wb-safe-bottom,0px))}",
+  ".wbsal-drawer-actions .wbsal-btn{flex:1;min-height:44px;justify-content:center}",
+  /* 分档：只跟容器宽度走（@container wbsal，容器是 .wbsal-shell）。
+     桌面窄面板（viewport 1280、面板被侧栏挤到 390）与手机得到同一分档结论，
+     不再依赖宿主按 viewport 写的 [data-wb-lt*]。阈值与 ui/common.cjs 的 NARROW/MIDDLE 一致。
+     窄档（≤760）不再是「把表格压成三列」，而是整个列表换成卡片流：一块列表一件事，
+     点卡片推整屏抽屉看明细，筛选/年度/更多操作走底部抽屉（见 views/records.cjs）。 */
+  "@container wbsal (max-width:1100px){.wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+  "@container wbsal (max-width:760px){"
+    + ".wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}"
+    + ".wbsal-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}"
+    + ".wbsal-chart{height:170px}"
+    + ".wbsal-detail-foot{flex-direction:column;align-items:flex-start}"
+    + ".wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}"
+    + ".wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}"
+    + ".wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}"
+    // 遮罩不再自己滚（第三层滚动），也不再吃水平内边距：18px×2 加上共享窄档
+    // calc(100vw-16px) 的对话框，在 390 视口正好多出 20px，这是一期实测到的横向溢出。
+    + ".wbsal-mask{padding:0;overflow:hidden;align-items:center}"
+    + ".wbsal-modal.wbsal-modal{width:100%;max-width:none;margin:0}"
+    + ".wbsal-form-modal .wbctl-dialog-foot{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}"
+    + ".wbsal-section-head{flex-wrap:wrap}"
+    + ".wbsal-metric-wrap,.wbsal-chips{flex-wrap:wrap}"
+    + ".wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}"
+    + "}",
+  // ≤520：提示卡收窄并做左右钳制；卡片金额保持 tabular-nums 右对齐。
+  "@container wbsal (max-width:520px){"
+    + ".wbsal-card{padding:12px 14px}"
+    + ".wbsal-kpi strong{font-size:20px}"
+    + ".wbsal-section-head h3{font-size:13px}"
+    + ".wbsal-tip{min-width:148px}"
+    + ".wbsal-tip.is-left{transform:none}"
+    + ".wbsal-card-net{font-size:17px}"
+    + "}",
 ];
 
 var DATE = require("../../../lib/date-picker-styles.cjs")("wbsal");
@@ -260,4 +355,14 @@ var AMOUNT = [
   ".wbsal-steps-groups{display:flex;flex-direction:column;gap:16px}",
 ];
 
-module.exports = BASE.concat(PAGE, [DATE], AMOUNT, require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles, require("../../../lib/number-field.cjs").styles).join("\n");
+module.exports = BASE.concat(
+  PAGE,
+  [DATE],
+  AMOUNT,
+  require("../../../lib/stepper.cjs").styles,
+  require("../../../lib/staged-dialog.cjs").styles,
+  require("../../../lib/number-field.cjs").styles,
+  // 窄档整屏弹窗（overlay 的 sheet 模式）与筛选面板底部抽屉的共享样式，必须一并注入，
+  // 否则「铺满整屏」只剩九成高度、抽屉抓手与安全区也丢失。
+  [require("../../../lib/overlay.cjs").sheetStyles, require("../../../lib/sheet.cjs").styles, require("../../../lib/panel-host.cjs").styles],
+).join("\n");

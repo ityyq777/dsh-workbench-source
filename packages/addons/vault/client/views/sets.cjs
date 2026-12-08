@@ -24,6 +24,7 @@ var FilterChecklist = require("../../../lib/filter-checklist.cjs");
 var Reveal = require("../ui/reveal.cjs");
 var iconLabel = require("../../../lib/icon-label.cjs");
 var ListPager = require("../../../lib/list-pager.cjs");
+var Panel = require("../ui/panel.cjs");
 
 var Layers = GLYPHS["layers"];
 var Eye = GLYPHS["eye"];
@@ -57,6 +58,11 @@ module.exports = function SetsView(props) {
   var inflight = React.useState({ seq: 0 })[0];
   // 明文查看复用凭据页那一份（弹层、复制、锁定后重新解锁都在 ui/reveal.cjs 里）。
   var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
+  // 窄档：列表是一屏，详情推进面板栈（返回由栈负责）；宽档仍是左右分栏。
+  var narrow = P.narrowOf(props.display);
+  var stage = Panel.useStage(React, h);
+  // 面板的 render 闭包在 push 那一帧定型，详情数据要读最新值，所以用 ref 透进去。
+  var activeRef = React.useRef(null);
 
   function load() {
     // 只在解锁态调用：锁定后不再请求凭据集/凭据/凭据集组列表。
@@ -99,8 +105,22 @@ module.exports = function SetsView(props) {
     load();
   }, [guard.ready, guard.locked]);
 
+  /** 窄档：把详情推进共享面板栈（栈顶 full，返回键/关闭按钮都归栈管）。 */
+  function openDetailPanel() {
+    stage.open({
+      id: "vault-set-detail",
+      kind: "full",
+      title: "凭据集详情",
+      dismissible: true,
+      maskLabel: "返回凭据集列表",
+      render: function () { return renderDetailBody(); },
+    });
+  }
+
   function open(row) {
     activeS[1](row);
+    activeRef.current = row;
+    if (narrow) openDetailPanel();
     detailS[1]({ setId: row.id, secrets: [], groups: [], error: "" });
     var seq = (inflight.seq += 1);
     return C.call(api, "vault.setGet", { id: row.id }).then(function (r) {
@@ -228,43 +248,8 @@ module.exports = function SetsView(props) {
     { key: "ops", label: "操作", align: "right" },
   ];
 
-  return h("div", { className: "wbv" },
-    reveal.view,
-    h(P.PageHead, {
-      h: h,
-      count: listS[0].loading ? "" : items.length + " 个凭据集",
-      actions: [
-        h(C.Btn, { h: h, key: "refresh", onClick: load },
-          h(Icon, { name: "refresh-cw", size: "inline", "aria-hidden": true }), "刷新"),
-        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate },
-          h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集"),
-      ],
-    }),
-    h(P.Toolbar, { h: h },
-      h(P.Input, {
-        h: h,
-        className: "wbv-search",
-        placeholder: "搜索凭据集名或描述",
-        "aria-label": "搜索凭据集",
-        value: qS[0],
-        onChange: function (e) { qS[1](e.target.value); pageS[1](1); },
-      }),
-      h("span", { className: "wbv-toolbar-tail" })),
-    h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
-
-    h("div", { className: "wbv-split" },
-      h("div", { className: "wbv-list" },
-        listS[0].loading
-          ? h(C.Empty, { h: h, text: "读取凭据集…" })
-          : items.length === 0
-            ? h(P.EmptyState, {
-                h: h,
-                icon: qS[0] ? GLYPHS["search"] : Layers,
-                title: qS[0] ? "没有匹配的凭据集" : "还没有凭据集",
-                hint: qS[0] ? "换个关键词试试。" : "新建一个后，可以把凭据和凭据集组都挂进来。",
-              }, h(C.Btn, { h: h, kind: "primary", onClick: startCreate },
-                h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集"))
-            : pagedItems.map(function (set) {
+  function renderItemList() {
+    return pagedItems.map(function (set) {
                 var on = active && active.id === set.id;
                 return h("button", {
                   key: set.id,
@@ -292,64 +277,153 @@ module.exports = function SetsView(props) {
                     label: "凭据集",
                     onChange: function (next) { pageS[1](next); },
                   })]
-                : [])),
+                : []);
+  }
 
-      h(P.Card, {
+  /** 窄档列表：一行一个凭据集，整行可点进详情屏。 */
+  function renderCards() {
+    var cards = h("div", { className: "wbv-cards" }, pagedItems.map(function (set) {
+      var on = active && active.id === set.id;
+      return h("button", {
+        key: set.id,
+        type: "button",
+        className: "wbv-card-btn" + (on ? " on" : ""),
+        onClick: function () { open(set); },
+      }, h(P.CardRow, {
         h: h,
-        title: active ? active.name : null,
-        icon: active ? Layers : null,
-        actions: active
-          ? [
+        title: set.name,
+        badges: h("span", { className: "wbv-pill" }, (set.secretCount || 0) + " 条"),
+        note: set.description || "未填写描述",
+        meta: (set.groupIds || []).length + " 个凭据集组",
+      }));
+    }));
+    return ListPager.pageCount(items.length, SET_PAGE_SIZE) > 1
+      ? [cards, h(ListPager, {
+          h: h,
+          key: "__pager",
+          page: page,
+          pageSize: SET_PAGE_SIZE,
+          total: items.length,
+          label: "凭据集",
+          onChange: function (next) { pageS[1](next); },
+        })]
+      : [cards];
+  }
+
+  /**
+   * 详情内容：宽档挂在右栏 Card 里，窄档挂在 full 面板里，两档共用这一份结构。
+   * inPanel 时自己带上标题行与「编辑 / 删除」——面板只有关闭按钮，不能把操作藏进标题栏。
+   */
+  function renderDetailBody(inPanel) {
+    var detail = detailS[0];
+    if (!active) return h(C.Empty, { h: h, text: "左侧选一个凭据集，查看凭据与凭据集组。" });
+    return h(React.Fragment, null,
+      inPanel
+        ? h("div", { className: "wbv-detail-head" },
+            h("div", { className: "wbv-detail-title" }, active.name),
+            h("div", { className: "wbv-head-actions" },
               h(C.Btn, { h: h, key: "edit", onClick: function () { startEdit(active); } },
                 h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
               h(C.Btn, { h: h, key: "del", kind: "danger", onClick: function () { removeSet(active); } },
-                h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集"),
-            ]
-          : null,
-      },
-        !active
-          ? h(C.Empty, { h: h, text: "左侧选一个凭据集，查看凭据与凭据集组。" })
-          : h(React.Fragment, null,
-              h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
-                active.description || "未填写描述"),
-              detail.error ? h(N.Notice, { h: h, kind: "error", text: detail.error }) : null,
-              h("div", { className: "wbv-section-title" },
-                h(Icon, { name: "key-round", size: "section", "aria-hidden": true }), "凭据集内凭据"),
-              detail.secrets.length === 0
-                ? h("div", { className: "wbv-muted" }, "还没有凭据。点右上角「编辑」，在面板里勾选要挂入的凭据。")
-                : h(P.DataTable, {
+                h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集")))
+        : null,
+      h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
+        active.description || "未填写描述"),
+      detail.error ? h(N.Notice, { h: h, kind: "error", text: detail.error }) : null,
+      h("div", { className: "wbv-section-title" },
+        h(Icon, { name: "key-round", size: "section", "aria-hidden": true }), "凭据集内凭据"),
+      detail.secrets.length === 0
+        ? h("div", { className: "wbv-muted" }, "还没有凭据。点右上角「编辑」，在面板里勾选要挂入的凭据。")
+        : h(P.DataTable, {
+            h: h,
+            label: "凭据集内凭据",
+            columns: secretColumns,
+            rows: detail.secrets,
+            renderRow: function (s) {
+              return h("tr", { key: s.id },
+                h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
+                h("td", { title: K.kindsText(K.kindsOf(s)) }, K.kindPills(h, K.kindsOf(s))),
+                h("td", { className: "wbv-note-cell" },
+                  s.note ? s.note : h("span", { className: "wbv-muted" }, "未填备注")),
+                h("td", null, C.fmtTime(s.updatedAt, lang)),
+                h("td", null, h("div", { className: "wbv-actions" },
+                  h(C.Btn, {
                     h: h,
-                    label: "凭据集内凭据",
-                    columns: secretColumns,
-                    rows: detail.secrets,
-                    renderRow: function (s) {
-                      return h("tr", { key: s.id },
-                        h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
-                        h("td", { title: K.kindsText(K.kindsOf(s)) }, K.kindPills(h, K.kindsOf(s))),
-                        h("td", { className: "wbv-note-cell" },
-                          s.note ? s.note : h("span", { className: "wbv-muted" }, "未填备注")),
-                        h("td", null, C.fmtTime(s.updatedAt, lang)),
-                        h("td", null, h("div", { className: "wbv-actions" },
-                          h(C.Btn, {
-                            h: h,
-                            kind: "ghost",
-                            disabled: reveal.busy,
-                            title: "查看明文",
-                            "aria-label": "查看明文",
-                            onClick: function () { reveal.show(s); },
-                          }, iconLabel(h, Eye, "查看明文")))));
-                    },
-                  }),
-              h("div", { className: "wbv-section-title", style: { marginTop: "14px" } },
-                h(Icon, { name: "folder-tree", size: "card", "aria-hidden": true }), "挂靠凭据集组"),
-              h("div", { className: "wbv-chips" },
-                groupsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "还没有凭据集组。") :
-                  groupsS[0].map(function (g) {
-                    var on = detail.groups.indexOf(g.id) >= 0;
-                    return h("label", { key: g.id, className: "wbv-chip", style: { cursor: "pointer" } },
-                      h("input", { type: "checkbox", checked: on, disabled: busyS[0], onChange: function (e) { toggleGroup(g.id, e.target.checked); } }),
-                      h("span", null, g.name));
-                  }))))),
+                    kind: "ghost",
+                    disabled: reveal.busy,
+                    title: "查看明文",
+                    "aria-label": "查看明文",
+                    onClick: function () { reveal.show(s); },
+                  }, iconLabel(h, Eye, "查看明文")))));
+            },
+          }),
+      h("div", { className: "wbv-section-title", style: { marginTop: "14px" } },
+        h(Icon, { name: "folder-tree", size: "card", "aria-hidden": true }), "挂靠凭据集组"),
+      h("div", { className: "wbv-chips" },
+        groupsS[0].length === 0 ? h("span", { className: "wbv-muted" }, "还没有凭据集组。") :
+          groupsS[0].map(function (g) {
+            var on = detail.groups.indexOf(g.id) >= 0;
+            return h("label", { key: g.id, className: "wbv-chip", style: { cursor: "pointer" } },
+              h("input", { type: "checkbox", checked: on, disabled: busyS[0], onChange: function (e) { toggleGroup(g.id, e.target.checked); } }),
+              h("span", null, g.name));
+          })));
+  }
+
+  var listPane = h("div", { className: "wbv-list" },
+    listS[0].loading
+      ? h(C.Empty, { h: h, text: "读取凭据集…" })
+      : items.length === 0
+        ? h(P.EmptyState, {
+            h: h,
+            icon: qS[0] ? GLYPHS["search"] : Layers,
+            title: qS[0] ? "没有匹配的凭据集" : "还没有凭据集",
+            hint: qS[0] ? "换个关键词试试。" : "新建一个后，可以把凭据和凭据集组都挂进来。",
+          }, h(C.Btn, { h: h, kind: "primary", onClick: startCreate },
+            h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集"))
+        : (narrow ? renderCards() : renderItemList()));
+
+  var screen = h("div", { className: "wbv" },
+    reveal.view,
+    h(P.PageHead, {
+      h: h,
+      count: listS[0].loading ? "" : items.length + " 个凭据集",
+      actions: [
+        h(C.Btn, { h: h, key: "refresh", onClick: load },
+          h(Icon, { name: "refresh-cw", size: "inline", "aria-hidden": true }), "刷新"),
+        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate },
+          h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集"),
+      ],
+    }),
+    h(P.Toolbar, { h: h },
+      h(P.Input, {
+        h: h,
+        className: "wbv-search",
+        placeholder: "搜索凭据集名或描述",
+        "aria-label": "搜索凭据集",
+        value: qS[0],
+        onChange: function (e) { qS[1](e.target.value); pageS[1](1); },
+      }),
+      h("span", { className: "wbv-toolbar-tail" })),
+    h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
+
+    narrow
+      // 窄档：一屏列表；详情在共享面板栈的 full 层，列表保持在底下的 DOM 里，返回时位置不丢。
+      ? h("div", { className: "wbv-body" }, listPane)
+      : h("div", { className: "wbv-split" },
+          listPane,
+          h(P.Card, {
+            h: h,
+            title: active ? active.name : null,
+            icon: active ? Layers : null,
+            actions: active
+              ? [
+                  h(C.Btn, { h: h, key: "edit", onClick: function () { startEdit(active); } },
+                    h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
+                  h(C.Btn, { h: h, key: "del", kind: "danger", onClick: function () { removeSet(active); } },
+                    h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集"),
+                ]
+              : null,
+          }, renderDetailBody(false))),
 
     draftS[0] ? h(FormDialog, {
       h: h,
@@ -481,4 +555,6 @@ module.exports = function SetsView(props) {
       onCancel: function () { if (!busyS[0]) delS[1](null); },
       onConfirm: confirmRemoveSet,
     }) : null);
+
+  return stage.host(screen);
 };

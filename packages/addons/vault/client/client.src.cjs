@@ -24,17 +24,9 @@ var GLYPHS = ICONSET.ICONS;
     return function () { return h(ICONSET.Icon, { name: name, size: "inline" }); };
   }
 
-  function withProps(Inner, title) {
-    return function Wrapped(props) {
-      return h(Inner, {
-        api: props.api,
-        lang: props.lang === "en" ? "en" : "zh",
-        h: h,
-        React: React,
-        title: title,
-      });
-    };
-  }
+  // 注册壳只补自己负责的上下文，宿主下发的 display / density / variant 原样透传给视图。
+  // 以前这里手写白名单只挑 api/lang/h/React/title，display 被吃掉，视图的窄档判定就永远拿不到宽度。
+  var withProps = require("../../lib/view-props.cjs")(h, React, host.Slot);
 
   // 样式模块可能返回数组（基础样式层），统一交给共享注入器规范化，避免逗号拼接成非法 CSS。
   var injectStyles = require("../../lib/inject-styles.cjs");

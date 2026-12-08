@@ -11,6 +11,18 @@ var DS = require("../../../lib/dropdown-select.cjs");
 var Icons = require("./icons.cjs");
 
 /**
+ * 窄档判定：阈值与宿主 display 事实层的 LT_BREAKS（900）是同一个数字。
+ * 宽度拿不到（宿主没下发 display、或首帧还没量到）时按窄档处理——手机上宁可先给单栏，
+ * 也不要把两栏硬塞进 390px。视图内只准调用这里，不要再写第二处宽度数字或 matchMedia。
+ */
+var NARROW_MAX = 900;
+
+function narrowOf(display) {
+  var w = display && Number(display.width);
+  return !isFinite(w) || w <= 0 ? true : w < NARROW_MAX;
+}
+
+/**
  * 页头：标题可选，因为视图标签（tab）已经写着页面名，页头再重复一遍就是噪音。
  * 该页需要说明「现在是什么状态」时传 sub（一句话），需要计数时传 count，需要状态标记时传 pill。
  * 四样都没有、也没有操作时返回 null，不留一条空白页头。
@@ -159,7 +171,49 @@ function control(tag) {
   };
 }
 
+
+/**
+ * 窄档卡片行：名称 / badge / 备注 / meta / 动作。列表页（凭据、凭据集、凭据集组）共用一份，
+ * 三个页面各自只传数据与动作，不再各写一套卡片 DOM。
+ */
+function CardRow(props) {
+  var h = props.h;
+  return h("div", { className: "wbv-card-row" + (props.className ? " " + props.className : ""), "data-row-id": props.rowId },
+    h("div", { className: "wbv-card-row-top" },
+      h("div", { className: "wbv-card-row-main" },
+        h("div", { className: "wbv-card-row-title" }, props.title),
+        props.badges ? h("div", { className: "wbv-card-row-badges" }, props.badges) : null),
+      props.actions && props.actions.length ? h("div", { className: "wbv-card-row-actions" }, props.actions) : null),
+    props.note ? h("div", { className: "wbv-card-row-note" }, props.note) : null,
+    props.meta ? h("div", { className: "wbv-card-row-meta" }, props.meta) : null,
+    props.children);
+}
+
+/**
+ * 卡片行里的图标动作：视觉只有图标，可读名称放 aria-label 与视觉隐藏文本（读屏与单测都靠它）。
+ * 命中区由 .wbv-icon-btn 在窄档/粗指针下放大到 40px。
+ */
+function IconAction(props) {
+  var h = props.h;
+  var Icon = props.Icon;
+  var label = props.label;
+  return h("button", {
+    type: "button",
+    className: "wbv-icon-btn" + (props.kind ? " " + props.kind : ""),
+    title: label,
+    "aria-label": label,
+    disabled: props.disabled,
+    onClick: props.onClick,
+  },
+    Icon ? h(Icon, { size: Icons.SIZES.inline, "aria-hidden": "true" }) : null,
+    h("span", { className: "wbv-sr-only" }, props.text || label));
+}
+
 module.exports = {
+  CardRow: CardRow,
+  IconAction: IconAction,
+  NARROW_MAX: NARROW_MAX,
+  narrowOf: narrowOf,
   PageHead: PageHead,
   Toolbar: Toolbar,
   Card: Card,

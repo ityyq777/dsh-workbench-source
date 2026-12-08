@@ -92,6 +92,183 @@ const TASK_ROWS = [
           tags: [{ id: "g6", name: "后端" }] })
 ];
 
+/**
+ * sites 的目录树与站点行。
+ *
+ * 与 tasks 同一个理由：函数过不了 JSON.stringify（会被静默丢掉），所以数据结构放这里，
+ * 「按目录过滤 / 按标签筛 / 排序 / 分页」的模拟写在页面侧。`parent` 与 `nodeIds` 是预览
+ * 内部字段（真后端用 site_node_mapping），导航与筛选用，页面不会读它们。
+ */
+const SITE_NODES = [
+  { id: "1", parent: "0", name: "设计资源" },
+  { id: "2", parent: "0", name: "团队协作" },
+  { id: "3", parent: "1", name: "配色" },
+  { id: "4", parent: "1", name: "字体" },
+  { id: "5", parent: "2", name: "项目管理" },
+  { id: "6", parent: "2", name: "例会纪要" },
+];
+
+const SITE_TAGS = [
+  { id: "g1", name: "设计", count: 4 },
+  { id: "g2", name: "参考", count: 4 },
+  { id: "g3", name: "工作", count: 2 },
+  { id: "g4", name: "长期收藏", count: 1 },
+];
+
+/** 站点行：窄屏卡片读的字段就是这些，缺一个都会让截图上看不出对应形态。 */
+function siteRow(over) {
+  var row = {
+    id: "s0", siteName: "", description: "", defaultLink: "",
+    siteLinks: [], dirs: [], tags: [], nodeIds: [],
+    createTime: dayOffset(-30), updateTime: dayOffset(-2),
+  };
+  Object.keys(over || {}).forEach(function (key) { row[key] = over[key]; });
+  if (!row.defaultLink && row.siteLinks.length) {
+    var def = row.siteLinks.filter(function (l) { return l.isDefault; })[0] || row.siteLinks[0];
+    row.defaultLink = def.link;
+  }
+  return row;
+}
+
+// 9 条站点：覆盖「无描述 / 多标签 / 9 条链接（触发 T6 降级）/ 无链接 / 多目录」。
+const SITE_ROWS = [
+  siteRow({
+    id: "s1", siteName: "Figma 设计系统社区", updateTime: dayOffset(-3), createTime: dayOffset(-42),
+    description: "做组件规范时查资料，顺带收藏高质量的设计系统案例；每周扫一次新上架的团队库。",
+    siteLinks: [{ description: "社区首页", link: "https://www.figma.com/community", isDefault: true }],
+    dirs: [{ id: "3", path: [{ id: "1", name: "设计资源" }, { id: "3", name: "配色" }] }],
+    tags: [SITE_TAGS[0], SITE_TAGS[1]], nodeIds: ["3", "4"],
+  }),
+  siteRow({
+    id: "s2", siteName: "Notion 模板库", updateTime: dayOffset(-10),
+    siteLinks: [{ description: "模板市场", link: "https://www.notion.com/templates", isDefault: true }],
+    dirs: [{ id: "5", path: [{ id: "2", name: "团队协作" }, { id: "5", name: "项目管理" }] }],
+    tags: [SITE_TAGS[2]], nodeIds: ["5"],
+  }),
+  siteRow({
+    id: "s3", siteName: "Type Scale 与字号换算", updateTime: dayOffset(-1),
+    description: "字号阶梯、行高与栅格换算，一套能直接抄进项目的对照表。",
+    siteLinks: [
+      { description: "Type Scale 生成器", link: "https://typescale.com", isDefault: true },
+      { description: "Modular Scale", link: "https://www.modularscale.com" },
+      { description: "Fluid 字号", link: "https://utopia.fyi" },
+      { description: "行高参考", link: "https://practicaltypography.com" },
+      { description: "字号阶梯笔记", link: "https://example.com/type-scale-note" },
+      { description: "栅格换算", link: "https://example.com/grid" },
+      { description: "中文排版", link: "https://example.com/cn-type" },
+      { description: "字重对照", link: "https://example.com/weights" },
+      { description: "阅读体验", link: "https://example.com/reading" },
+    ],
+    dirs: [{ id: "4", path: [{ id: "1", name: "设计资源" }, { id: "4", name: "字体" }] }],
+    tags: [SITE_TAGS[0], SITE_TAGS[1], SITE_TAGS[3]], nodeIds: ["4"],
+  }),
+  siteRow({
+    id: "s4", siteName: "Lottie 动效库", updateTime: dayOffset(-6),
+    description: "常用微交互动效，导出 json 直接给前端。",
+    siteLinks: [
+      { description: "LottieFiles", link: "https://lottiefiles.com", isDefault: true },
+      { description: "动效参考", link: "https://example.com/motion" },
+      { description: "缓动曲线", link: "https://cubic-bezier.com" },
+    ],
+    dirs: [
+      { id: "3", path: [{ id: "1", name: "设计资源" }, { id: "3", name: "配色" }] },
+      { id: "4", path: [{ id: "1", name: "设计资源" }, { id: "4", name: "字体" }] },
+    ],
+    tags: [SITE_TAGS[0]], nodeIds: ["3", "4"],
+  }),
+  siteRow({
+    id: "s5", siteName: "团队周报看板", updateTime: dayOffset(-2),
+    description: "每周五同步进度用，历史归档在飞书。",
+    siteLinks: [
+      { description: "看板", link: "https://example.com/board", isDefault: true },
+      { description: "历史归档", link: "https://example.com/board/archive" },
+    ],
+    dirs: [{ id: "5", path: [{ id: "2", name: "团队协作" }, { id: "5", name: "项目管理" }] }],
+    tags: [SITE_TAGS[2]], nodeIds: ["5"],
+  }),
+  siteRow({
+    id: "s6", siteName: "GitHub Trending", updateTime: dayOffset(-4),
+    siteLinks: [{ description: "每日趋势", link: "https://github.com/trending", isDefault: true }],
+    dirs: [{ id: "6", path: [{ id: "2", name: "团队协作" }, { id: "6", name: "例会纪要" }] }],
+    tags: [SITE_TAGS[1], SITE_TAGS[3]], nodeIds: ["6"],
+  }),
+  siteRow({
+    id: "s7", siteName: "Dribbble 灵感墙", updateTime: dayOffset(-8), createTime: dayOffset(-60),
+    siteLinks: [{ description: "首页", link: "https://dribbble.com", isDefault: true }],
+    tags: [SITE_TAGS[1]], nodeIds: ["3"],
+  }),
+  siteRow({
+    id: "s8", siteName: "MDN Web Docs", updateTime: dayOffset(-9),
+    description: "查 API 兼容性与示例代码。",
+    siteLinks: [{ description: "文档", link: "https://developer.mozilla.org", isDefault: true }],
+    tags: [SITE_TAGS[1]], nodeIds: ["4"],
+  }),
+  siteRow({
+    id: "s9", siteName: "自建书签服务（待补链接）", updateTime: dayOffset(-20), createTime: dayOffset(-5),
+    description: "想自己搭一个，先把部署方案记下来，链接还没填。",
+    tags: [], nodeIds: [],
+  }),
+];
+
+/** 站点统计：形状与 sites.statsReport 一致，缺字段的区块会直接空掉，所以给全。 */
+const SITE_STATS = {
+  generatedAt: Date.now(),
+  totals: { sites: 9, bindable: 8, tagged: 7, noLink: 1, multiLink: 3, nodes: 6, newSites: 2 },
+  rates: { tagCoverage: 0.78, bindableRatio: 0.89, linkCoverage: 0.89 },
+  breakdowns: {
+    links: [
+      { key: "none", label: "0 个", count: 1 },
+      { key: "one", label: "1 个", count: 4 },
+      { key: "few", label: "2-3 个", count: 3 },
+      { key: "many", label: "4 个以上", count: 1 },
+    ],
+    freshness: [
+      { key: "7d", label: "7 天内", count: 4 },
+      { key: "30d", label: "30 天内", count: 3 },
+      { key: "90d", label: "90 天内", count: 1 },
+      { key: "old", label: "更久", count: 1 },
+    ],
+  },
+  trend: [
+    { bucket: dayOffset(-21), sites: 1, nodes: 0 },
+    { bucket: dayOffset(-18), sites: 0, nodes: 1 },
+    { bucket: dayOffset(-15), sites: 2, nodes: 0 },
+    { bucket: dayOffset(-12), sites: 1, nodes: 2 },
+    { bucket: dayOffset(-9), sites: 0, nodes: 0 },
+    { bucket: dayOffset(-6), sites: 2, nodes: 1 },
+    { bucket: dayOffset(-3), sites: 1, nodes: 0 },
+    { bucket: dayOffset(0), sites: 2, nodes: 1 },
+  ],
+  rankings: {
+    topNodes: [
+      { id: "1", name: "设计资源", subtree: 3 },
+      { id: "2", name: "团队协作", subtree: 3 },
+      { id: "3", name: "配色", subtree: 2 },
+      { id: "4", name: "字体", subtree: 3 },
+      { id: "5", name: "项目管理", subtree: 2 },
+    ],
+    topTags: [
+      { id: "g1", name: "设计", count: 3 },
+      { id: "g2", name: "参考", count: 4 },
+      { id: "g3", name: "工作", count: 2 },
+      { id: "g4", name: "长期收藏", count: 1 },
+    ],
+  },
+  lists: {
+    stale: [
+      { id: "s9", name: "自建书签服务（待补链接）", ageDays: 20, updatedAt: dayOffset(-20) },
+      { id: "s2", name: "Notion 模板库", ageDays: 10, updatedAt: dayOffset(-10) },
+      { id: "s8", name: "MDN Web Docs", ageDays: 9, updatedAt: dayOffset(-9) },
+    ],
+    duplicates: [
+      { url: "https://example.com/board", sites: [{ name: "团队周报看板" }, { name: "团队周报看板（旧）" }] },
+    ],
+    orphanSites: [{ id: "s9", name: "自建书签服务（待补链接）" }],
+    emptyNodes: [{ id: "6", name: "例会纪要", depth: 2 }],
+  },
+  warnings: [],
+};
+
 /** 各插件的假数据：key 为 action 名，值是返回数据或函数。 */
 const FIXTURES = {
   contacts: {
@@ -200,6 +377,16 @@ const FIXTURES = {
     },
     "tasks.status": { total: 6 },
   },
+  // sites 是窄屏二期的对象（docs/specs/65-sites-窄屏UI设计.md）：目录树、卡片列表、
+  // 更多面板、筛选面板与统计页全靠上面那几组数据，页面侧只做过滤与分页的模拟。
+  sites: {
+    "__sites.nodes": SITE_NODES,
+    "__sites.rows": SITE_ROWS,
+    "__sites.tags": SITE_TAGS,
+    "sites.capabilities": { tags: true },
+    "sites.statsReport": SITE_STATS,
+    "wb.configCenterGet": { values: {} },
+  },
   calendar: {
     "calendar.list": { items: [{ id: "e1", title: "周会", startAt: 1795300000000, endAt: 1795303600000, allDay: false, location: "会议室 A" }, { id: "e2", title: "体检", startAt: 1795386400000, endAt: 1795386400000, allDay: true }] },
   },
@@ -207,8 +394,8 @@ const FIXTURES = {
 
 // 邮件等页面会先查保险箱状态；默认给“已解锁”，各插件自带同名 fixture 时以自带为准。
 const fixtures = Object.assign({ "vault.status": { locked: false, initialized: true } }, FIXTURES[plugin] || {});
-// storage 等插件的 ui.call 走 {ok, result} 信封，预览按插件名决定是否补外壳。
-const envelope = new Set(["storage", "tasks"]).has(plugin);
+// storage / tasks / sites 的 ui.call 走 {ok, result} 信封，预览按插件名决定是否补外壳。
+const envelope = new Set(["storage", "tasks", "sites"]).has(plugin);
 
 const css = path.join(ROOT, "packages/shell/client/styles.cjs");
 const shellCss = (() => {
@@ -309,8 +496,96 @@ window.__WB_HOST__ = {
       total: hit.length, current: cur, size: size, pageable: hit.length > size,
     };
   }
+  // sites 的目录树：children 只返回直接子节点，tree 返回整棵（表单里的目录勾选要用）。
+  function siteNodesOf() { return hostApi["__sites.nodes"] || []; }
+  function siteChildrenOf(id) {
+    return siteNodesOf().filter(function (n) { return String(n.parent) === String(id); })
+      .map(function (n) { return { id: n.id, parent: n.parent, type: "0", name: n.name }; });
+  }
+  function siteTreeOf(parent) {
+    return siteNodesOf().filter(function (n) { return String(n.parent) === String(parent || "0"); })
+      .map(function (n) {
+        return { id: n.id, parent: n.parent, type: "0", name: n.name, children: siteTreeOf(n.id) };
+      });
+  }
+  // 面包屑：从当前目录沿 parent 往上爬，返回根 → 当前的顺序。
+  function sitePathOf(id) {
+    var byId = {};
+    siteNodesOf().forEach(function (n) { byId[String(n.id)] = n; });
+    var out = [], cur = byId[String(id || "0")], guard = 0;
+    while (cur && guard < 32) {
+      out.unshift({ id: cur.id, type: "0", name: cur.name });
+      cur = byId[String(cur.parent)];
+      guard += 1;
+    }
+    return out;
+  }
+  // 站点列表：目录（含子树）/ 文本 / 标签三种过滤 + 三种排序 + 分页，与后端参数同名。
+  function filterSiteRows(rows, args) {
+    var a = args || {};
+    var nodeId = String(a.nodeId || "0");
+    var key = String(a.text || "").trim().toLowerCase();
+    var tagIds = Array.isArray(a.tagIds) ? a.tagIds.map(String) : [];
+    var subtree = {};
+    (function collect(id) {
+      subtree[String(id)] = true;
+      siteChildrenOf(id).forEach(function (child) { collect(child.id); });
+    })(nodeId);
+    var hit = (rows || []).filter(function (r) {
+      if (nodeId !== "0") {
+        var own = (r.nodeIds || []).some(function (id) { return subtree[String(id)]; });
+        if (!own) return false;
+      }
+      if (key && (String(r.siteName).toLowerCase().indexOf(key) < 0 && String(r.description || "").toLowerCase().indexOf(key) < 0)) return false;
+      if (tagIds.length && !(r.tags || []).some(function (g) { return tagIds.indexOf(String(g.id)) >= 0; })) return false;
+      return true;
+    });
+    var col = a.sortColumn === "create_time" || a.sortColumn === "site_name" ? a.sortColumn : "update_time";
+    var dir = a.sortOrder === "asc" ? 1 : -1;
+    hit = hit.slice().sort(function (x, y) {
+      var xv = col === "site_name" ? String(x.siteName) : String(x[col] || "");
+      var yv = col === "site_name" ? String(y.siteName) : String(y[col] || "");
+      return xv === yv ? 0 : (xv > yv ? 1 : -1) * dir;
+    });
+    var size = Number(a.pageSize) || 16, cur = Number(a.pageNumber) || 1;
+    return {
+      records: hit.slice((cur - 1) * size, cur * size),
+      total: hit.length, pageNumber: cur, pageSize: size,
+    };
+  }
+  // 标签候选：与 siteTags.search 同形（records / total / current / hasNext）。
+  function filterSiteTags(list, args) {
+    var a = args || {};
+    var key = String(a.text || "").trim().toLowerCase();
+    var hit = (list || []).filter(function (t) { return !key || String(t.name).toLowerCase().indexOf(key) >= 0; });
+    var size = Number(a.pageSize) || 20, cur = Number(a.pageNumber) || 1;
+    return {
+      records: hit.slice((cur - 1) * size, cur * size),
+      total: hit.length, current: cur, hasNext: cur * size < hit.length,
+    };
+  }
+  // 预览的 ui.call 信封：插件统一读 { ok:true, result }，缺了外壳就变成「加载失败」。
+  function envelope(action, args) {
+    var v;
+    if (action === "siteNodes.children") v = siteChildrenOf(args && args.id);
+    else if (action === "siteNodes.tree") v = siteTreeOf("0");
+    else if (action === "siteNodes.path") v = sitePathOf(args && args.id);
+    else if (action === "sites.list" && hostApi["__sites.rows"]) v = filterSiteRows(hostApi["__sites.rows"], args);
+    else if (action === "siteTags.search" && hostApi["__sites.tags"]) v = filterSiteTags(hostApi["__sites.tags"], args);
+    else {
+      v = hostApi[action];
+      if (typeof v === "function") v = v(args);
+      if (v === undefined) {
+        // 预览缺数据时记一行日志，便于用 err.mjs 查出这个视图到底要哪些 action。
+        console.log("[fixture-missing] " + action + " " + JSON.stringify(args || null));
+        v = {};
+      }
+    }
+    return wrap(v);
+  }
+  var wrap = function (v) { return envelopeFlag ? { ok: true, result: v } : v; };
   // 少数插件的 ui.call 走 {ok, result} 信封（如 storage 的 wbi），预览按插件名补齐外壳。
-  var envelope = ${JSON.stringify(envelope)};
+  var envelopeFlag = ${JSON.stringify(envelope)};
   var api = {
     // 有的视图会订阅宿主事件（api.subscribe），预览里给个不触发的空实现。
     subscribe: function () { return function () {}; },
@@ -323,8 +598,12 @@ window.__WB_HOST__ = {
       if (window.__previewCalls.length > 20) window.__previewCalls.shift();
       // 列表按参数真过滤 + 真分页，否则筛选/搜索/翻页在预览里永远「没反应」。
       if (action === "tasks.list" && hostApi["__tasks.rows"]) {
-        return Promise.resolve(envelope ? { ok: true, result: filterTaskRows(hostApi["__tasks.rows"], args) } : filterTaskRows(hostApi["__tasks.rows"], args));
+        return Promise.resolve(envelopeFlag ? { ok: true, result: filterTaskRows(hostApi["__tasks.rows"], args) } : filterTaskRows(hostApi["__tasks.rows"], args));
       }
+      // sites 的目录树 / 列表 / 标签候选都由页面侧按参数现算（同属「函数过不了 JSON」的绕法）。
+      if (hostApi["__sites.nodes"] && (action === "siteNodes.children" || action === "siteNodes.tree" || action === "siteNodes.path")) return Promise.resolve(envelope(action, args));
+      if (hostApi["__sites.rows"] && action === "sites.list") return Promise.resolve(envelope(action, args));
+      if (hostApi["__sites.tags"] && action === "siteTags.search") return Promise.resolve(envelope(action, args));
       var v = hostApi[action];
       if (typeof v === "function") v = v(args);
       if (v === undefined) {
@@ -332,7 +611,7 @@ window.__WB_HOST__ = {
         console.log("[fixture-missing] " + action + " " + JSON.stringify(args || null));
         v = {};
       }
-      return Promise.resolve(envelope ? { ok: true, result: v } : v);
+      return Promise.resolve(envelopeFlag ? { ok: true, result: v } : v);
     },
   };
   var loader = window.__ModuleLoader__;

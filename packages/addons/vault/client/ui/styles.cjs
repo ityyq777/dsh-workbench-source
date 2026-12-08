@@ -13,7 +13,10 @@
 module.exports = [
   /* ---------- 根容器与文字 ---------- */
   // 间距刻度：页面/卡片/行三级，视图只引用变量，避免每处各写 14px、10px、6px 这类魔法数。
-  ".wbv{display:flex;flex-direction:column;gap:var(--wbv-gap-page,14px);flex:1;min-height:100%;overflow:auto;padding:2px;font-size:13px;line-height:1.5;color:inherit;--wbv-gap-page:14px;--wbv-gap-card:10px;--wbv-gap-row:6px}",
+  // 视图壳只负责排版，不自己做滚动容器：宿主把视图盒高度交给我们，滚动交给每屏唯一的滚动叶子
+  // （.wbv-list-body / .wbv-detail-body / .wbpanel-content）。以前这里是 overflow:auto + min-height:100%，
+  // 窄屏上列表和详情会各自再滚一次，页头也被一起卷走。
+  ".wbv{display:flex;flex-direction:column;gap:var(--wbv-gap-page,14px);flex:1;height:100%;min-height:0;overflow:hidden;padding:2px;font-size:13px;line-height:1.5;color:inherit;--wbv-gap-page:14px;--wbv-gap-card:10px;--wbv-gap-row:6px}",
   ".wbv h2,.wbv h3{margin:0}",
   ".wbv-muted{color:var(--wb-muted)}",
   ".wbv-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
@@ -151,8 +154,10 @@ module.exports = [
   /* ---------- 弹层 ---------- */
   // 遮罩比之前更深并模糊背后内容：半透明主题下，背后凭据列表的文字不应可辨认。
   // 分阶段弹窗另有共享层 .wbctl-mask 兜底（见 lib/staged-dialog.cjs），这里让普通确认弹窗同一观感。
-  ".wbv-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:color-mix(in srgb,var(--wb-muted) 55%,transparent);backdrop-filter:blur(4px)}",
-  ".wbv-modal-box{display:flex;flex-direction:column;gap:12px;width:min(540px,100%);max-height:88vh;padding:16px;border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 18px 50px color-mix(in srgb,var(--wb-muted) 32%,transparent);outline:none}",
+  // 层级：面板栈（.wbpanel）是 900，普通弹层必须压在它上面，否则从面板里点开的表单会被遮罩盖住。
+  // 高度：88vh 在移动端会被地址栏吞掉底栏，统一按 --wb-vh（宿主每帧写入的可见高度）与 dvh 取小。
+  ".wbv-modal{position:fixed;inset:0;z-index:960;display:flex;align-items:center;justify-content:center;padding:18px;background:color-mix(in srgb,var(--wb-muted) 55%,transparent);backdrop-filter:blur(4px)}",
+  ".wbv-modal-box{display:flex;flex-direction:column;gap:12px;width:min(540px,100%);max-height:min(88dvh,calc(var(--wb-vh,100dvh) - 24px));padding:16px;border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 18px 50px color-mix(in srgb,var(--wb-muted) 32%,transparent);outline:none;padding-bottom:calc(16px + var(--wb-safe-bottom,0px))}",
   ".wbv-modal-box:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
   ".wbv-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}",
   ".wbv-modal-title{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;font-weight:650;line-height:1.3}",
@@ -162,11 +167,52 @@ module.exports = [
   ".wbv-modal-foot .wbv-grow{flex:1 1 auto}",
 
   /* ---------- 分栏、列表、标签 ---------- */
-  ".wbv-split{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.6fr);gap:12px;align-items:start}",
-  ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0;align-self:start;position:sticky;top:12px}",
+  // 单屏滚动叶子：页头与工具条固定，只有 .wbv-body 滚。宽档两栏时左右各一个叶子。
+  // 只给读屏和单测看的文本：视觉隐藏但仍参与可读名称。
+  // 整行可点的卡片：外层是按钮，视觉交给里面的 .wbv-card-row。
+  ".wbv-card-btn{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:12px}",
+  ".wbv-card-btn.on .wbv-card-row{border-color:var(--wb-accent);box-shadow:0 0 0 1px var(--wb-accent) inset}",
+  ".wbv-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
+  ".wbv-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--wbv-gap-page,14px);padding-right:2px;-webkit-overflow-scrolling:touch}",
+  ".wbv-split{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.6fr);gap:12px;align-items:stretch;flex:1 1 auto;min-height:0}",
+  ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;align-self:stretch;position:sticky;top:0;max-height:100%}",
   ".wbv-list>.wbv-search{flex:none;width:100%}",
-  ".wbv-list-body{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto;padding-right:4px;flex:1 1 auto}",
+  ".wbv-list-body{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:4px;flex:1 1 auto}",
   ".wbv-list>.wbp-pager{flex:none;margin-top:auto}",
+  // 详情屏（宽档右栏 / 窄档整屏面板）共用同一份结构：渲染函数只写一次，宽窄只换壳。
+  ".wbv-detail{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;flex:1 1 auto}",
+  ".wbv-detail-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
+  ".wbv-detail-title{display:flex;align-items:center;gap:6px;min-width:0;font-size:15px;font-weight:650;line-height:1.3}",
+  // 抽屉里的键值行：一行一个信息点，不并排。
+  ".wbv-field-label{font-size:11.5px;color:var(--wb-muted);letter-spacing:.02em}",
+  ".wbv-field-value{font-size:13px;line-height:1.55;word-break:break-word}",
+  ".wbv-detail-meta{display:flex;flex-wrap:wrap;gap:6px}",
+  ".wbv-detail-body{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding-right:2px}",
+  ".wbv-back{display:inline-flex;align-items:center;gap:4px;flex:none}",
+  // 窄档卡片行：一条记录一张卡，字段竖排；宽档不渲染这类行（走表格）。
+  ".wbv-card-row{display:flex;flex-direction:column;gap:6px;padding:10px 11px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0}",
+  ".wbv-card-row-top{display:flex;align-items:flex-start;gap:8px;min-width:0}",
+  ".wbv-card-row-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}",
+  ".wbv-card-row-title{font-weight:600;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}",
+  ".wbv-card-row-sub{font-size:11.5px;color:var(--wb-muted);line-height:1.45;overflow-wrap:anywhere}",
+  ".wbv-card-row-note{font-size:12px;line-height:1.5;overflow-wrap:anywhere}",
+  ".wbv-card-row-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:11.5px;color:var(--wb-muted);min-width:0}",
+  ".wbv-card-row-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}",
+  ".wbv-card-row-actions .wbv-icon-btn{width:40px;height:40px;border-radius:10px;border-color:var(--wb-line);background:var(--wb-surface);color:inherit}",
+  ".wbv-card-row-actions .wbv-icon-btn:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-surface))}",
+  ".wbv-card-row-actions .wbv-icon-btn.wbv-delete{color:var(--wb-danger)}",
+  ".wbv-card-row-actions .wbv-icon-btn.wbv-delete:hover:enabled{background:color-mix(in srgb,var(--wb-danger) 10%,var(--wb-surface));color:var(--wb-danger)}",
+  // 锁层：面板整屏铺满，锁卡不再 max-width + auto margin 居中收窄（界面红线一）。
+  ".wbv-gate{display:flex;flex-direction:column;gap:14px;padding:16px;min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain}",
+  ".wbv-lock-card{max-width:none;margin:0;padding:20px 18px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface)}",
+  ".wbv-gate-form{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);max-width:none}",
+  ".wbv-gate-form .wbv-input{min-height:36px}",
+  // 明文面板：倒计时贴顶，明文区可滚，按钮固定在脚部（面板 foot 自带 --wb-safe-bottom）。
+  ".wbv-reveal{display:flex;flex-direction:column;gap:10px;min-height:0;padding:12px 14px 2px}",
+  ".wbv-reveal-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
+  ".wbv-reveal-count{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--wb-warn);font-variant-numeric:tabular-nums}",
+  ".wbv-reveal-note{font-size:12px;color:var(--wb-muted);line-height:1.5;min-width:0}",
+  ".wbv-reveal .wbv-secret{max-height:none}",
   ".wbv-item{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);cursor:pointer;text-align:left;color:inherit;font:inherit}",
   ".wbv-item:hover{border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 5%,var(--wb-card))}",
   ".wbv-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
@@ -209,14 +255,31 @@ module.exports = [
   ".wbv-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;padding:10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);max-height:320px;overflow:auto}",
   ".wbv-scroll{max-height:220px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:9px}",
 
-  /* ---------- 窄屏 ---------- */
-  ":where([data-wb-lt900]) .wbv-split{grid-template-columns:1fr}:where([data-wb-lt900]) .wbv-list{position:static;max-height:none}:where([data-wb-lt900]) .wbv-list-body{overflow:visible}:where([data-wb-lt900]) .wbv-head{flex-direction:column;align-items:stretch}:where([data-wb-lt900]) .wbv-head-actions{justify-content:flex-start}:where([data-wb-lt900]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}",
-  /* 窄屏：凭据表只保留主列与操作列，类型、最近使用下放到详情；所属凭据集改在操作按钮的弹窗里看。 */
-  ":where([data-wb-lt600]) .wbv-c-kind, :where([data-wb-lt600]) .wbv-c-used{display:none}:where([data-wb-lt600]) "
-    + ".wbv-table th, :where([data-wb-lt600]) .wbv-table td{padding:8px 9px}:where([data-wb-lt600]) "
-    + ".wbv-table td{overflow-wrap:anywhere}:where([data-wb-lt600]) "
-    + ".wbv-table .wbv-actions{flex-wrap:nowrap;gap:0}:where([data-wb-lt600]) .wbv-table .wbv-actions .wbv-btn{padding-left:6px;padding-right:6px;white-space:nowrap;font-size:12px}:where([data-wb-lt600]) /* 名称列可以换行，但不要因为操作列变宽被挤成竖排 */.wbv-cell-main{overflow-wrap:anywhere;min-width:88px}:where([data-wb-lt600]) "
-    + ".wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}:where([data-wb-lt600]) "
-    + ".wbv-form-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt600]) "
-    + ".wbv-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}",
-].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles);
+  /* ---------- 窄屏（宿主 display 事实层：data-wb-lt*，存在即窄，不用 @media） ---------- */
+  ":where([data-wb-lt900]) .wbv-split{grid-template-columns:minmax(0,1fr)}",
+  ":where([data-wb-lt900]) .wbv-list{position:static;max-height:none;flex:1 1 auto}",
+  ":where([data-wb-lt900]) .wbv-head{flex-direction:column;align-items:stretch}",
+  ":where([data-wb-lt900]) .wbv-head-actions{justify-content:flex-start}",
+  ":where([data-wb-lt900]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}",
+  /* 窄档详情是一个整屏面板：内容自己滚，返回键与标题固定在面板头。 */
+  ":where([data-wb-lt900]) .wbv-detail{padding:12px 14px 4px}",
+  ":where([data-wb-lt600]) .wbv-sub{display:none}",
+  ":where([data-wb-lt600]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}",
+  ":where([data-wb-lt600]) .wbv-form-grid{grid-template-columns:minmax(0,1fr)}",
+  // 指标固定 2×2：auto-fit 在 390px 会变成一列四张，扫一眼看不出对比。
+  ":where([data-wb-lt600]) .wbv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}",
+  // 手指：按钮与图标命中区不小于 36/40px（规范：40px 命中区，相邻按钮之间留 2px 以上间隔）。
+  ":where([data-wb-pointer='coarse']) .wbv-btn{min-height:36px}",
+  ":where([data-wb-pointer='coarse']) .wbv-icon-btn{width:36px;height:36px}",
+  ":where([data-wb-pointer='coarse']) .wbv-btn.wbv-slot-icon{width:36px;min-height:36px}",
+  ":where([data-wb-lt600]) .wbv-btn.wbv-slot-icon{width:36px;min-height:36px}",
+  // 窄档表格兜底（凭据/凭据集列表在窄档已换成卡片行，这里只保详情里的只读小表不横向撑破）。
+  ":where([data-wb-lt600]) .wbv-table th,:where([data-wb-lt600]) .wbv-table td{padding:8px 9px}",
+  ":where([data-wb-lt600]) .wbv-table td{overflow-wrap:anywhere}",
+  ":where([data-wb-lt600]) .wbv-c-kind,:where([data-wb-lt600]) .wbv-c-used{display:none}",
+  // 面板：dialog 形态高度跟可见视口；看明文 bottom 面板固定 92%。
+  ".wbpanel[data-kind=dialog] .wbpanel-body{max-height:calc(var(--wb-vh,100dvh) - 24px)}",
+  ".wbpanel[data-panel-id='vault-reveal'] .wbpanel-body{height:92%;max-height:92%}",
+  ".wbpanel[data-panel-id='vault-reveal'] .wbpanel-content{overflow:hidden}",
+  ".wbpanel[data-panel-id='vault-gate'] .wbpanel-content{padding:0}",
+].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles, require("../../../lib/panel-host.cjs").styles, require("../../../lib/disclosure-styles.cjs"));
