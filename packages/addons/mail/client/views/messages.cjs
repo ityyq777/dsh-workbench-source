@@ -512,7 +512,7 @@ function Inbox(props) {
             "div",
             { className: "wbml-list", onScroll: compact ? undefined : rememberScroll },
             messageRows(h, items, { current, wrapRow: bulk.wrapRow, showSource: !accountId[0], lang: props.lang,
-              attachmentUpdates: attachmentUpdates.current, open, sender, senderDetail, isUnread }),
+              narrow: compact, attachmentUpdates: attachmentUpdates.current, open, sender, senderDetail, isUnread }),
           ),
           compact ? null : pagingNode,
         );
@@ -522,7 +522,10 @@ function Inbox(props) {
   var panels = React.useRef(null);
   if (!panels.current) panels.current = PS.createStore();
 
-  function railNode() {
+  // extra 只在窄档抽屉里传：onApplied 让抽屉点完筛选就自己收起，
+  // focusSearch 让搜索入口点开抽屉时直接把焦点放进输入框（不再常驻顶栏输入框）。
+  function railNode(extra) {
+    extra = extra || {};
     return Rail({
       h: h, C: C, ML: ML, iconLabel: iconLabel, SW: SW, button: button,
       accountId: accountId, accs: accs, canSync: canSync, unified: unified, reset: reset,
@@ -530,7 +533,55 @@ function Inbox(props) {
       busy: busy, sync: sync, canRemote: canRemote, remote: remote, localOnly: localOnly,
       search: search, q: q, unseen: unseen, clearServer: clearServer, close: close,
       searchServer: searchServer, server: server, Folder: Folder, Search: Search, Download: Download,
+      onApplied: extra.onApplied, focusSearch: !!extra.focusSearch,
     });
+  }
+
+  // 抽屉入口：文件夹/未读/账号/排序/服务器搜索全在左栏这一份实现里，
+  // 窄档把它整块推进面板栈，顶栏只留一个入口和两个图标。
+  function openFolders(focusSearch) {
+    panels.current.push({
+      id: "mail-folders",
+      kind: "bottom",
+      title: "文件夹与筛选",
+      render: function (ctx) {
+        return h("div", { className: "wbmlc-sheet" }, railNode({
+          onApplied: function () { if (ctx && ctx.close) ctx.close(); },
+          focusSearch: focusSearch,
+        }));
+      },
+    });
+  }
+
+  // 「⋯」抽屉：普通态放选择/刷新这类低频入口，选择态放批量动作与确认/失败报告。
+  function openMenu() {
+    panels.current.push({
+      id: "mail-menu",
+      kind: "bottom",
+      title: bulk.selecting ? "批量操作" : "更多",
+      render: function () { return menuNode(); },
+    });
+  }
+
+  function menuNode() {
+    var rows = [];
+    if (bulk.toolbar) rows.push(h("div", { className: "wbmlc-menu-block", key: "bulk" }, bulk.toolbar));
+    if (bulk.selecting) {
+      // 批量工具条里已经带了「退出选择」，这里不再重复；确认条由 bulk.toolbar 提供。
+      if (bulk.tools) rows.push(h("div", { className: "wbmlc-menu-list", key: "tools" }, bulk.tools));
+    } else {
+      rows.push(h("div", { className: "wbmlc-menu-list", key: "more" }, [
+        h(C.Btn, {
+          key: "pick", h: h,
+          onClick: function () { panels.current.pop("mail-menu"); bulk.toggleSelect(); },
+        }, iconLabel(h, GLYPHS["square-check"], "选择邮件")),
+        h(C.Btn, {
+          key: "refresh", h: h,
+          onClick: function () { panels.current.pop("mail-menu"); reset(); list.refresh(); },
+        }, iconLabel(h, Refresh, "刷新本地列表")),
+      ]));
+    }
+    return h("div", { className: "wbmlc-sheet wbmlc-menu" }, rows);
   }
 
   var listSection =   h(
@@ -605,9 +656,10 @@ function Inbox(props) {
     h(C.Notice, { h: h, key: "e2", kind: msg[0] && msg[0].kind, text: msg[0] && msg[0].text }),
   ];
 
-  // 窄档顶栏两行：第一行入口与开关，第二行搜索或批量动作。
-  // 390 宽下六七个批量按钮折行会把首屏挤掉半屏，所以选择模式把它们整体搬到第二行横滑；
-  // 搜索也放第二行（CSS 在 ≤760 时让它独占一行），一行塞不下时不靠缩小字号硬挤。
+  // 窄档顶栏只有一行：左边是当前文件夹（点开就是「文件夹与筛选」抽屉），
+  // 右边一个搜索图标和一个「⋯」。筛选、未读、账号、排序、服务器搜索全在抽屉里，
+  // 顶栏不再常驻输入框、也不再折出第二行 chip 横滑带——主平面一次只做一件事。
+  // 选择模式同样一行：×、已选计数、⋯（批量动作与确认/报告都在 ⋯ 抽屉里）。
   function compactBar() {
     if (bulk.selecting) {
       return h("div", { className: "wbmlc-bar is-selecting" }, [
@@ -617,54 +669,41 @@ function Inbox(props) {
           "aria-label": "退出选择",
           onClick: bulk.toggleSelect,
         }, "×"),
-        h("strong", { className: "wbmlc-title", key: "count" }, bulk.count ? "已选 " + bulk.count + " 封" : "选择邮件"),
-        bulk.tools
-          ? h("div", { className: "wbmlc-bulkbar", key: "tools", role: "toolbar", "aria-label": "批量操作" }, bulk.tools)
-          : null,
+        h("strong", { className: "wbmlc-title", key: "count" },
+          "已选 " + bulk.count + " 封" + (bulk.offPage ? "（" + bulk.offPage + " 封在其他页）" : "")),
+        h("button", {
+          key: "more",
+          className: "wbmlc-icon",
+          "aria-label": "批量操作",
+          onClick: openMenu,
+        }, "⋯"),
       ]);
     }
+    var folderLabel = server[0]
+      ? "服务器搜索"
+      : folder[0] || (unified[0] ? "统一收件箱" : "全部邮件");
     return h("div", { className: "wbmlc-bar" }, [
       h("button", {
         key: "folders",
-        className: "wbmlc-chip",
-        onClick: function () {
-          panels.current.push({
-            id: "mail-folders",
-            kind: "bottom",
-            title: "文件夹与筛选",
-            render: function () { return h("div", { className: "wbmlc-sheet" }, railNode()); },
-          });
-        },
-      }, iconLabel(h, folder[0] && folder[0] !== "INBOX" ? Folder : InboxIcon, server[0] ? "服务器搜索" : folder[0] || "统一收件箱", { short: true })),
+        className: "wbmlc-folder",
+        title: "文件夹与筛选",
+        "aria-label": "文件夹与筛选",
+        onClick: function () { openFolders(false); },
+      }, iconLabel(h, folder[0] && folder[0] !== "INBOX" ? Folder : InboxIcon, folderLabel, { short: true })),
       h("button", {
-        key: "unread",
-        className: "wbmlc-chip" + (unseen[0] ? " is-on" : ""),
-        "aria-pressed": unseen[0] ? "true" : "false",
-        onClick: function () { unseen[1](!unseen[0]); reset(); },
-      }, "未读"),
-      h("button", {
-        key: "pick",
-        className: "wbmlc-chip",
-        "aria-label": "选择邮件",
-        onClick: bulk.toggleSelect,
-      }, iconLabel(h, GLYPHS["square-check"], "选择", { short: true })),
-      h("button", {
-        key: "refresh",
-        className: "wbmlc-icon",
-        "aria-label": "刷新本地列表",
-        onClick: function () { reset(); list.refresh(); },
-      }, iconLabel(h, Refresh, "刷新", { short: true })),
-      h("form", {
         key: "search",
-        className: "wbmlc-search",
-        onSubmit: function (e) { e.preventDefault(); q[1](search[0].trim()); reset(); },
-      }, h("input", {
-        className: "wbml-input",
-        type: "search",
-        placeholder: "搜索邮件",
-        value: search[0],
-        onChange: function (e) { clearServer(); close(); search[1](e.target.value); },
-      })),
+        className: "wbmlc-icon",
+        "aria-label": "搜索邮件",
+        title: "搜索邮件",
+        onClick: function () { openFolders(true); },
+      }, iconLabel(h, Search, "搜索", { short: true })),
+      h("button", {
+        key: "more",
+        className: "wbmlc-icon",
+        "aria-label": "更多操作",
+        title: "更多",
+        onClick: openMenu,
+      }, "⋯"),
     ]);
   }
 
@@ -685,9 +724,9 @@ function Inbox(props) {
     );
   }
 
-  // 窄档屏内动作条：列表页放批量确认与分页，详情页放上一封/下一封。
+  // 窄档屏内动作条只留分页：批量确认与失败报告进了 ⋯ 抽屉，不再占屏底。
   // 都是屏的 flex:none 兄弟，不随内容滚走；不用 sticky 是因为列表内 sticky 会被面板层盖住。
-  var listFoot = [bulk.toolbar, pagingNode].filter(Boolean);
+  var listFoot = [pagingNode].filter(Boolean);
   var screen = current
     ? h("div", { className: "wbmlc-screen is-detail", key: "detail", "data-wb-layout": "compact" }, [
         h("div", { className: "wbmlc-bar", key: "bar" }, [

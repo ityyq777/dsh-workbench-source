@@ -45,7 +45,6 @@ function harness(display) {
 
 const kidsOf = (n) => (Array.isArray(n?.kids) ? n.kids : Array.isArray(n?.props?.children) ? n.props.children : n?.props?.children != null ? [n.props.children] : []);
 const walk = (n, out = []) => { if (typeof n === "object" && n) { out.push(n); kidsOf(n).forEach((c) => walk(c, out)); } return out; };
-const text = (n) => (typeof n === "string" ? n : (n?.kids || n?.props?.children || []).map ? (Array.isArray(n.kids) ? n.kids : [n.props?.children]).flat().map(text).join("") : "");
 // 按类名 token 精确匹配：wbml-rail 不能把 wbml-rail-card 也算进来。
 const byClass = (tree, cls) => walk(tree).filter((n) => String(n.props?.className || "").split(/\s+/).includes(cls));
 
@@ -68,7 +67,7 @@ test("宽档仍是三栏：左栏 + 列表 + 详情容器都在", () => {
   }
 });
 
-test("窄档列表屏：没有左栏，换成文件夹入口 + 搜索 + 未读的顶栏", () => {
+test("窄档列表屏：顶栏只有一行，左栏与筛选都收进抽屉", () => {
   const env = harness({ pointer: "coarse", width: 390, height: 844 });
   try {
     const tree = env.render();
@@ -77,9 +76,19 @@ test("窄档列表屏：没有左栏，换成文件夹入口 + 搜索 + 未读�
     assert.equal(byClass(tree, "wbml-rail").length, 0, "左栏必须收进面板，不能继续挤压列表");
     const bar = byClass(tree, "wbmlc-bar")[0];
     assert.ok(bar, "窄档要有顶栏");
-    const chips = byClass(bar, "wbmlc-chip");
-    assert.ok(chips.some((c) => text(c).includes("未读")), "未读筛选留在顶栏");
-    assert.ok(byClass(bar, "wbmlc-search").length, "搜索框留在顶栏");
+    // 顶栏一行三件：文件夹入口 + 搜索 + 更多。不再有 chip 横滑带，也不再有常驻输入框。
+    assert.equal(byClass(bar, "wbmlc-chip").length, 0, "顶栏不该再有 chip 横滑带");
+    assert.equal(byClass(bar, "wbmlc-search").length, 0, "搜索框不该常驻顶栏，进抽屉");
+    assert.equal(byClass(bar, "wbmlc-folder").length, 1, "顶栏左侧只有一个文件夹入口");
+    assert.equal(byClass(bar, "wbmlc-icon").length, 2, "顶栏右侧只有搜索与更多两个图标");
+    // 未读筛选仍在，只是搬进了「文件夹与筛选」抽屉里。
+    const store = tree.props.store;
+    assert.ok(store && typeof store.push === "function", "窄档出口是共享面板宿主");
+    byClass(bar, "wbmlc-folder")[0].props.onClick();
+    const top = store.top();
+    assert.equal(top.title, "文件夹与筛选");
+    const sheet = top.render({ close() {} });
+    assert.ok(walk(sheet).some((n) => n.props?.label === "未读"), "未读筛选在抽屉里");
   } finally {
     env.restore();
   }
@@ -89,8 +98,9 @@ test("窄档文件夹入口把左栏推进面板栈，而不是另写一套筛�
   const env = harness({ pointer: "coarse", width: 390, height: 844 });
   try {
     const tree = env.render();
-    const chip = byClass(tree, "wbmlc-chip").find((c) => c.props?.onClick);
-    chip.props.onClick();
+    const entry = byClass(tree, "wbmlc-folder")[0];
+    assert.ok(entry && entry.props.onClick, "顶栏左侧要是可点的文件夹入口");
+    entry.props.onClick();
     const host = walk(tree).find((n) => n.props && n.props.store && typeof n.props.store.push === "function");
     assert.ok(host, "窄档出口必须是共享面板宿主");
     assert.equal(host.props.store.depth(), 1, "点文件夹入口应压入一个面板");

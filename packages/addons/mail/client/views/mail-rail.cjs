@@ -37,6 +37,17 @@ module.exports = function MailRail(c) {
   var Folder = c.Folder;
   var Download = c.Download;
   var Search = c.Search;
+  // 窄档抽屉上下文：onApplied 表示「筛选已生效，请把抽屉收起」，focusSearch 让搜索入口
+  // 点开抽屉时焦点直接落在输入框（顶栏不再常驻输入框）。宽档两者都不传，行为不变。
+  var onApplied = c.onApplied;
+  var focusSearch = !!c.focusSearch;
+  function applied() {
+    if (onApplied) onApplied();
+  }
+  function pickFolder(value) {
+    changeFolder(value);
+    applied();
+  }
 
   return h(
   "aside",
@@ -54,6 +65,7 @@ module.exports = function MailRail(c) {
           value: accountId[0],
           onChange: function (e) {
             accountId[1](e.target.value);
+            applied();
           },
         },
         h("option", { value: "" }, "全部账户"),
@@ -64,10 +76,10 @@ module.exports = function MailRail(c) {
     ),
     !canSync && h(C.Field, { h: h, label: "邮件范围" }, h(DS.Select, {
       className: "wbml-input", value: unified[0] ? "inbox" : "all",
-      onChange: function (e) { unified[1](e.target.value === "inbox"); reset(); },
+      onChange: function (e) { unified[1](e.target.value === "inbox"); reset(); applied(); },
     }, h("option", { value: "inbox" }, "统一收件箱"), h("option", { value: "all" }, "全部邮件"))),
     canSync && h(require("./folder-shortcuts.cjs"), {
-      h, folders, accountId: accountId[0], selected: folder[0], onChange: changeFolder,
+      h, folders, accountId: accountId[0], selected: folder[0], onChange: pickFolder,
     }),
     canSync && h(
       C.Field,
@@ -79,7 +91,7 @@ module.exports = function MailRail(c) {
           value: folder[0],
           disabled: !canSync,
           onChange: function (e) {
-            changeFolder(e.target.value);
+            pickFolder(e.target.value);
           },
         },
         !canSync ? h("option", { value: "" }, "全部文件夹") : null,
@@ -132,6 +144,7 @@ module.exports = function MailRail(c) {
           e.preventDefault();
           q[1](search[0].trim());
           reset();
+          applied();
         },
       },
       h(
@@ -140,6 +153,7 @@ module.exports = function MailRail(c) {
         h("input", {
           className: "wbml-input",
           type: "search",
+          "data-autofocus": focusSearch ? "" : undefined,
           value: search[0],
           onChange: function (e) {
             clearServer();
@@ -159,6 +173,7 @@ module.exports = function MailRail(c) {
       onChange: function (next) {
         unseen[1](next);
         reset();
+        applied();
       },
     }),
   ),
