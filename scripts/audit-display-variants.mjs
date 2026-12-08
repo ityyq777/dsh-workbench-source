@@ -165,6 +165,23 @@ for (const name of addonNames()) {
     }
   }
 
+  // 阈值不得散落（续）：形态判断只准读宿主解析出的 variant。
+  // 插件侧自己量容器（ResizeObserver / 比较 display.width）等于把「事实」与「决策」混在一处，
+  // 后台标签页的节流还会让判定失真；兜底 isCompact() 只服务于「还没声明变体」的迁移态。
+  for (const file of sources) {
+    const text = readFileSync(file, "utf8");
+    const rel = path.relative(ROOT, file);
+    if (/new\s+ResizeObserver\b/.test(text)) {
+      problem: problems.push(`${rel}：插件侧 new ResizeObserver 是在自己量容器；宽度由宿主写进 display 与 [data-wb-*] 属性`);
+    }
+    if (/display\s*\.\s*width\s*[<>]=?/.test(text)) {
+      problems.push(`${rel}：直接比较 display.width 做形态判断；在 views[].display 里声明变体，组件内读 props.variant`);
+    }
+  }
+  if (!declarations.length && sources.some((file) => /isCompact\(|narrowOf\(/.test(readFileSync(file, "utf8")))) {
+    problems.push(`${name}：还在用 isCompact()/narrowOf() 兜底判断形态却没有声明 views[].display 变体（结构切换必须由宿主裁决）`);
+  }
+
   // 阈值不得散落（续）：按视口宽度改布局的媒体查询一律拦下——窄档收口只能写
   // `[data-wb-ltN]`（宿主下发的宽度阶梯）或 `@container`。
   let layoutMedia = 0;
