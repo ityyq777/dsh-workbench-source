@@ -1289,26 +1289,110 @@ var require_styles = __commonJS({
       ".wbml-cfg-badge{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-accent)}",
       ".wbml-cfg-hint{font-size:11px;line-height:1.55;color:var(--wb-muted)}",
       ".wbml-cfg-ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px}",
-      ".wbml-toast{position:sticky;bottom:8px;justify-self:start;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-card);box-shadow:0 6px 18px rgba(0,0,0,.08)}",
+      ".wbml-toast{position:sticky;bottom:8px;justify-self:start;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-card);box-shadow:0 6px 18px color-mix(in oklab,var(--wb-line) 55%,transparent)}",
       ":where([data-wb-lt760]) .wbml-cfg-row{grid-template-columns:1fr}:where([data-wb-lt760]) .wbml-cfg-ctl{justify-content:flex-start}:where([data-wb-lt760]) .wbml-cfg-group{padding:4px 10px}",
       // 窄屏：同步按钮与搜索各自成行，提示文字单独一行，避免按钮被挤成半截。
       ":where([data-wb-lt600]) .wbml-body-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}:where([data-wb-lt600]) .wbml-body-tools>.wbml-muted{grid-column:1/-1;font-size:12px;line-height:1.5}:where([data-wb-lt600]) .wbml-body-tools>.wbml-btn{width:100%;justify-content:center}:where([data-wb-lt600]) .wbml-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt600]) .wbml-search .wbml-field{grid-column:1/-1;min-width:0}:where([data-wb-lt600]) .wbml-search .wbml-input{width:100%}:where([data-wb-lt600]) .wbml-search>.wbml-btn{width:100%;justify-content:center}",
       // 窄档（屏 + 面板栈）：一屏只放一件事，列表与详情靠返回键切换。
       // 这些类只在 messages.cjs 的窄档分支出现，宽档像素不变。
       ".wbmlc-screen{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
-      ".wbmlc-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);flex:none;background:var(--wb-surface)}",
+      // 顶栏永远一行：左侧一个入口（当前文件夹名），右侧两个图标。不折行、不横滑，
+      // 放不下的筛选与批量动作一律进面板抽屉，主平面不靠缩小字号硬挤。
+      ".wbmlc-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);flex:none;flex-wrap:nowrap;background:var(--wb-surface)}",
       ".wbmlc-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}",
-      ".wbmlc-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:var(--wb-btn-toolbar,32px);padding:0 10px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-card);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
-      ".wbmlc-chip.is-on{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-accent-text,#fff)}",
+      // 文件夹入口长得像标题而不是 chip：它是本屏的主入口，右侧只挂图标按钮。
+      ".wbmlc-folder{flex:1;min-width:0;display:inline-flex;align-items:center;gap:6px;min-height:var(--wb-btn-toolbar,32px);padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--wb-text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}",
+      ".wbmlc-folder:hover,.wbmlc-folder:focus-visible{background:var(--wb-surface);border-color:var(--wb-line);outline:0}",
+      ".wbmlc-folder .wb-icon-label-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbmlc-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--wb-btn-icon,32px);height:var(--wb-btn-icon,32px);border:0;border-radius:8px;background:transparent;color:var(--wb-text);cursor:pointer}",
       ".wbmlc-icon:hover,.wbmlc-icon:focus-visible{background:var(--wb-surface)}",
-      ".wbmlc-search{flex:1;min-width:0}",
-      ".wbmlc-search .wbml-input{width:100%;min-height:var(--wb-field-h,32px)}",
+      ":where([data-wb-lt600]) .wbmlc-bar{padding:8px}",
+      ":where([data-wb-lt600]) .wbmlc-folder{padding:0 6px;font-size:13px}",
+      ":where([data-wb-lt600]) .wbmlc-icon{width:var(--wb-btn-toolbar,32px);height:var(--wb-btn-toolbar,32px)}",
       ".wbmlc-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
       ".wbmlc-sheet{padding:10px 12px calc(12px + var(--wb-safe-bottom,0px))}",
       // 左栏在 sheet 里不再占固定宽度，也不再自带边框。
-      ".wbmlc-sheet .wbml-rail{display:block;width:auto;flex:none;border:0;padding:0;background:transparent}"
+      ".wbmlc-sheet .wbml-rail{display:block;width:auto;flex:none;border:0;padding:0;background:transparent}",
+      // 「⋯」抽屉：单列铺满，批量动作与确认/失败报告都在这里，不占主平面。
+      ".wbmlc-menu{display:flex;flex-direction:column;gap:10px}",
+      ".wbmlc-menu-list{display:flex;flex-direction:column;gap:8px}",
+      ".wbmlc-menu .wbml-btn{width:100%;justify-content:flex-start}",
+      ".wbmlc-menu-block>.wbml-bulk{border:0;padding:0;background:transparent}",
+      // 窄档列表行：一行一封，只有发件人、主题、时间与状态图标；标签、附件、摘要不进行内。
+      ".wbml-list-row.wbml-row-slim{display:flex;grid-template-columns:none;grid-template-areas:none;gap:8px;align-items:center;min-height:44px;padding:8px 12px}",
+      ".wbml-row-slim .wbml-st{flex:none;justify-self:auto}",
+      ".wbml-row-slim .wbml-who{flex:0 1 34%;max-width:34%;min-width:0;font-size:13px}",
+      ".wbml-row-slim .wbml-subject{flex:1 1 auto;min-width:0;font-size:13px}",
+      ".wbml-row-slim .wbml-time{flex:none}",
+      // 屏底动作条：分页与上一封/下一封挂在这里（批量确认已移进 ⋯ 抽屉）；安全区留白只加一次。
+      ".wbmlc-foot{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wb-line);background:var(--wb-card)}",
+      ".wbmlc-foot .wbml-paging{border-top:0;padding:0;flex:1 1 100%}",
+      ".wbmlc-foot .wbml-btn{flex:1 1 84px;justify-content:center}",
+      ".wbmlc-foot .wbml-bulk{flex:1 1 100%;border:0;padding:0;background:transparent}",
+      // 整屏写信面板：卡片壳在整屏里多余（面板自己就是一张纸），字段拉满高度。
+      ".wbml-compose.is-panel{border:0;background:transparent;padding:0;border-radius:0;gap:10px}",
+      ".wbml-compose.is-panel .wbml-compose-body{flex:1 1 auto;min-height:8rem}",
+      // 收件人/抄送最多铺三行，再多就在框内滚，别把正文挤出屏幕。
+      ".wbml-compose-to,.wbml-compose-cc{max-height:7.5rem;overflow:auto}",
+      // 屏内只保留 .wbmlc-body 这一层滚动：列表、状态框、pane 都不再自己滚，
+      // 否则手机上会出现两层滚动条，滚到尽头还要再滚外层才能翻页。
+      ".wbmlc-screen .wbml-state-box{overflow:visible}",
+      ".wbmlc-screen .wbml-list{overflow:visible}",
+      ".wbmlc-screen .wbml-listpane{max-height:none;border:0;border-radius:0;background:transparent}",
+      ".wbmlc-screen .wbml-pane-head{position:static}",
+      // 详情屏：正文自己滚（.wbml-read-scroll），屏体不再套第二层滚动容器。
+      ".wbmlc-screen.is-detail .wbmlc-body{overflow:hidden;display:flex}",
+      ".wbmlc-screen.is-detail .wbml-state-box{flex:1;min-height:0;overflow:hidden}",
+      ".wbml-detailpane.is-compact{border:0;border-radius:0;padding:0;height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}",
+      ".wbml-detailpane.is-compact .wbml-read-scroll{flex:1;min-height:0;overflow:auto}",
+      ".wbml-detailpane.is-compact .wbml-read-header{padding:12px}",
+      ".wbml-detailpane.is-compact .wbml-tools{position:sticky;top:0;z-index:1;background:var(--wb-card);padding-top:6px;padding-bottom:8px}",
+      // 详情动作条横滑：一行放不下时左右滑，不折行把正文挤走；末位的插槽按钮同样在行内。
+      ".wbmlc-screen .wbml-tools{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}",
+      ".wbmlc-screen .wbml-tools>*{flex:none}",
+      // 附件：窄档按钮占满一行，文件名允许任意位置折行，长文件名不再撑出横向滚动。
+      ":where([data-wb-lt600]) .wbml-attach-list{flex-direction:column;align-items:stretch}",
+      ":where([data-wb-lt600]) .wbml-attach-list .wbml-row{display:flex;flex-direction:column;align-items:stretch;gap:6px}",
+      ":where([data-wb-lt600]) .wbml-attach-list .wbml-btn{flex:1 1 100%;justify-content:center}",
+      // 账户卡片：窄档标题与按钮竖排、按钮全宽，三个按钮不再挤成两行各半截。
+      ":where([data-wb-lt600]) .wbml-cards .wbml-card{flex-direction:column;align-items:stretch}",
+      ":where([data-wb-lt600]) .wbml-card-actions{flex-direction:column}",
+      ":where([data-wb-lt600]) .wbml-card-actions .wbml-btn{width:100%;justify-content:center}",
+      ":where([data-wb-lt600]) .wbml-acct-form .wb-secret-field{min-width:0}",
+      // 锁定卡是保险箱共享组件生成的，窄档只把 28px 外边距收到 12px 级，不再改它的其它形状。
+      ":where([data-wb-lt760]) .wbml-lock-card{margin:12px auto;padding:20px 16px;max-width:100%}"
     ]).concat(SW.styles).concat(NF.styles).concat(require_icon_label2().styles).concat(require_disclosure_styles()).concat(require_panel_host().styles).join("\n");
+  }
+});
+
+// packages/addons/lib/view-props.cjs
+var require_view_props = __commonJS({
+  "packages/addons/lib/view-props.cjs"(exports2, module2) {
+    "use strict";
+    var LANG_FALLBACK = "zh";
+    function normalizeLang(lang) {
+      return lang === "en" ? "en" : LANG_FALLBACK;
+    }
+    module2.exports = function createWithProps(h, React, Slot) {
+      if (typeof h !== "function") throw new TypeError("view-props: h \u5FC5\u987B\u662F\u51FD\u6570\uFF0C\u6CE8\u518C\u58F3\u5E94\u4F20\u5404\u81EA\u7684 h");
+      return function withProps(Inner, title) {
+        if (typeof Inner !== "function") throw new TypeError("view-props: Inner \u5FC5\u987B\u662F\u7EC4\u4EF6\u51FD\u6570");
+        function Wrapped(props) {
+          var p = props || {};
+          var next = Object.assign({}, p, {
+            h,
+            React,
+            title,
+            lang: normalizeLang(p.lang)
+          });
+          if (typeof Slot === "function") next.Slot = Slot;
+          return h(Inner, next);
+        }
+        Wrapped.displayName = "wbViewProps(" + (Inner.displayName || Inner.name || "View") + ")";
+        return Wrapped;
+      };
+    };
+    module2.exports.normalizeLang = normalizeLang;
   }
 });
 
@@ -1712,6 +1796,7 @@ var require_compose = __commonJS({
     }
     function Editor(p) {
       const { h, React: R, api, draftKey: key, accounts } = p;
+      const footerStore = p.footerStore || null;
       const [value, setValue] = R.useState(null), [notice, setNotice] = R.useState("");
       const [busy, setBusy] = R.useState(false), [status, setStatus] = R.useState("");
       const attachments = useAttachments(R, api, value, p.originalAttachments);
@@ -1801,11 +1886,27 @@ var require_compose = __commonJS({
           }
         }
       }
-      const field = (name, label, area) => h(C.Field, { h, label }, h(area ? "textarea" : "input", { className: "wbml-input", value: value[name], rows: area ? 8 : void 0, disabled: busy, onChange: (e) => change(name, e.target.value) }));
+      R.useEffect(() => {
+        if (!footerStore) return;
+        footerStore.publish({
+          busy,
+          status,
+          send: () => {
+            send().catch(() => {
+            });
+          },
+          save: () => {
+            flush().catch(() => {
+            });
+          }
+        });
+      });
+      const fieldName = (name) => name === "to" ? " wbml-compose-to" : name === "cc" ? " wbml-compose-cc" : name === "text" ? " wbml-compose-body" : "";
+      const field = (name, label, area) => h(C.Field, { h, label }, h(area ? "textarea" : "input", { className: "wbml-input" + fieldName(name), value: value[name], rows: area ? 8 : void 0, disabled: busy, onChange: (e) => change(name, e.target.value) }));
       if (!value) return h("p", { role: "status" }, notice || "\u6B63\u5728\u8BFB\u53D6\u8349\u7A3F\u2026");
       return h(
         "div",
-        { className: "wbml-card" },
+        { className: "wbml-card wbml-compose" + (p.hideActions ? " is-panel" : "") },
         h("strong", null, M.labels[value.mode]),
         h(C.Field, { h, label: "\u53D1\u4EF6\u8D26\u6237" }, h(DS.Select, { className: "wbml-input", value: value.accountId, disabled: busy || value.mode !== "new", onChange: (e) => change("accountId", e.target.value) }, h("option", { value: "" }, "\u8BF7\u9009\u62E9"), accounts.map((a) => h("option", { key: a.id, value: a.id }, a.name + " <" + a.email + ">")))),
         field("to", "\u6536\u4EF6\u4EBA"),
@@ -1814,7 +1915,7 @@ var require_compose = __commonJS({
         field("text", "\u6B63\u6587", true),
         attachments.render(h, busy),
         h(C.Notice, { h, kind: "error", text: notice }),
-        h(
+        p.hideActions ? null : h(
           "div",
           { className: "wbml-actions" },
           h(C.Btn, { h, kind: "primary", disabled: busy, onClick: send }, busy ? "\u5904\u7406\u4E2D\u2026" : "\u53D1\u9001"),
@@ -1853,6 +1954,22 @@ var require_compose = __commonJS({
   }
 });
 
+// wb-shared:display-variants
+var require_display_variants = __commonJS({
+  "wb-shared:display-variants"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["display-variants"];
+  }
+});
+
 // packages/addons/mail/client/ui/reply-tools.cjs
 var require_reply_tools = __commonJS({
   "packages/addons/mail/client/ui/reply-tools.cjs"(exports2, module2) {
@@ -1861,30 +1978,102 @@ var require_reply_tools = __commonJS({
     var M = require_compose_model();
     var Editor = require_compose().Editor;
     var iconLabel = require_icon_label2();
+    var DV = require_display_variants();
     var GLYPHS2 = require_icons2().ICONS;
     var icons = { reply: GLYPHS2.reply, replyAll: GLYPHS2["reply-all"], forward: GLYPHS2.forward };
+    function createFooterStore() {
+      let value = { busy: false, status: "", send: () => {
+      }, save: () => {
+      } };
+      const listeners = /* @__PURE__ */ new Set();
+      return {
+        get: () => value,
+        subscribe: (fn) => {
+          listeners.add(fn);
+          return () => {
+            listeners.delete(fn);
+          };
+        },
+        publish: (next) => {
+          value = Object.assign({}, value, next);
+          listeners.forEach((fn) => fn());
+        }
+      };
+    }
+    function ComposeFooter(p) {
+      const { h, React: R, store } = p;
+      const state = R.useSyncExternalStore(store.subscribe, store.get);
+      return h(
+        "div",
+        { className: "wbml-compose-foot" },
+        h("span", { className: "wbml-muted", role: "status" }, state.status || ""),
+        h(C.Btn, { h, disabled: state.busy, onClick: state.save }, "\u4FDD\u5B58\u8349\u7A3F"),
+        h(C.Btn, { h, kind: "primary", disabled: state.busy, onClick: state.send }, state.busy ? "\u5904\u7406\u4E2D\u2026" : "\u53D1\u9001")
+      );
+    }
     module2.exports = function ReplyTools(p) {
-      const { React: R, h, api, message: m } = p;
+      const { React: R, h, api, message: m, display, panels } = p;
       const accounts = C.useLoad(R, api, "mail.accountList", {}, []);
       const [mode, setMode] = R.useState(""), [sent, setSent] = R.useState("");
       const rows = accounts.data && accounts.data.items || [];
       const owner = rows.some((a) => a.id === m.accountId);
+      const compact = DV.isCompact(display);
       const initial = mode && M.initial(mode, m, p.body || "", rows);
+      function start(v) {
+        setSent("");
+        if (!compact || !panels) {
+          setMode(v);
+          return;
+        }
+        const draft = M.initial(v, m, p.body || "", rows);
+        const store = createFooterStore();
+        panels.push({
+          id: "mail-compose-" + v,
+          kind: "full",
+          title: M.labels[v],
+          render: () => h(Editor, Object.assign({}, p, {
+            key: draft.key,
+            draftKey: draft.key,
+            initial: draft,
+            accounts: rows,
+            footerStore: store,
+            hideActions: true,
+            onSent: (outcome) => {
+              setSent(outcome);
+              panels.pop();
+            }
+          })),
+          footer: () => h(ComposeFooter, { h, React: R, store })
+        });
+      }
       return h(
         "section",
         null,
-        h("div", { className: "wbml-actions" }, Object.keys(icons).map((v) => h(C.Btn, { key: v, h, disabled: !owner || v === "forward" && !p.bodyReady, onClick: () => {
-          setSent("");
-          setMode(v);
-        } }, iconLabel(h, icons[v], M.labels[v]))), mode ? h(C.Btn, { h, onClick: () => setMode("") }, "\u6536\u8D77\u8349\u7A3F") : null),
+        h(
+          "div",
+          { className: "wbml-actions" },
+          Object.keys(icons).map((v) => h(
+            C.Btn,
+            { key: v, h, disabled: !owner || v === "forward" && !p.bodyReady, onClick: () => start(v) },
+            iconLabel(h, icons[v], M.labels[v])
+          )),
+          mode ? h(C.Btn, { h, onClick: () => setMode("") }, "\u6536\u8D77\u8349\u7A3F") : null
+        ),
         h(C.Notice, { h, kind: "error", text: accounts.error }),
         h(C.Notice, { h, kind: "ok", text: sent }),
-        initial ? h(Editor, Object.assign({}, p, { key: initial.key, draftKey: initial.key, initial, accounts: rows, onSent: (outcome) => {
-          setMode("");
-          setSent(outcome);
-        } })) : null
+        initial ? h(Editor, Object.assign({}, p, {
+          key: initial.key,
+          draftKey: initial.key,
+          initial,
+          accounts: rows,
+          onSent: (outcome) => {
+            setMode("");
+            setSent(outcome);
+          }
+        })) : null
       );
     };
+    module2.exports.createFooterStore = createFooterStore;
   }
 });
 
@@ -2146,6 +2335,7 @@ var require_mail_html = __commonJS({
       var mode = React.useState(function() {
         return initialMode(props);
       });
+      var wide = React.useState(false);
       var meta = React.useMemo(function() {
         return sanitize(props.html, { allowRemote: expanded[0], scheme });
       }, [props.html, expanded[0], scheme]);
@@ -2216,6 +2406,9 @@ var require_mail_html = __commonJS({
           { className: "wbml-htmlbar" },
           h("span", { className: "wbml-muted" }, expanded[0] ? hasRemote ? "\u5DF2\u52A0\u8F7D\u8FDC\u7A0B\u56FE\u7247\uFF0C\u5185\u5BB9\u7531\u53D1\u4EF6\u65B9\u670D\u52A1\u5668\u63D0\u4F9B\u3002" : "\u5DF2\u6309\u539F\u4FE1\u6392\u7248\u663E\u793A\uFF0C\u56FE\u7247\u6765\u81EA\u672C\u5730\u9644\u4EF6\u3002" : "\u6B64\u90AE\u4EF6\u542B " + hasRemote + " \u4E2A\u8FDC\u7A0B\u56FE\u7247\uFF0C\u5DF2\u6309\u8BBE\u7F6E\u62E6\u622A\u3002"),
           h(C.Btn, { h, onClick: toggleMode }, mode[0] === "app" ? "\u6309\u539F\u4FE1\u914D\u8272" : "\u8DDF\u968F\u754C\u9762\u4E3B\u9898"),
+          h(C.Btn, { h, onClick: function() {
+            wide[1](!wide[0]);
+          }, "aria-pressed": wide[0] ? "true" : "false" }, wide[0] ? "\u9002\u5E94\u5BBD\u5EA6" : "\u539F\u4FE1\u5BBD\u5EA6"),
           hasRemote ? h(C.Btn, { h, onClick: function() {
             expanded[1](!expanded[0]);
           } }, expanded[0] ? "\u672C\u6B21\u4E0D\u52A0\u8F7D" : "\u663E\u793A\u56FE\u7247") : null
@@ -2223,7 +2416,7 @@ var require_mail_html = __commonJS({
         // 纸面与界面主题不同色时，外面这层 --wb-card 内边距把白块/暗块与边框隔开，避免贴边。
         h(
           "div",
-          { className: "wbml-htmlpad" },
+          { className: "wbml-htmlpad" + (wide[0] ? " is-wide" : "") },
           h("iframe", {
             ref: frame,
             className: "wbml-htmlframe",
@@ -2328,7 +2521,28 @@ var require_message_rows = __commonJS({
         const unread = isUnread(m);
         const statusText = unread ? lang === "en" ? "Unread" : "\u672A\u8BFB" : lang === "en" ? "Read" : "\u5DF2\u8BFB";
         const { hasAttachment, attachmentName } = attachmentUpdates.get(m.id) ?? m;
-        const row = h(
+        const statusNode = h(
+          "span",
+          { className: "wbml-st", role: "img", "aria-label": statusText, title: statusText },
+          h(unread ? MailNew : MailSeen, { size: 14, "aria-hidden": true })
+        );
+        const timeNode = h("time", { className: "wbml-time", title: valid ? date.toLocaleString(locale) : day, dateTime: valid ? date.toISOString() : void 0 }, shortDate);
+        const row = options.narrow ? h(
+          "button",
+          {
+            type: "button",
+            key: m.id,
+            "data-mail-id": m.id,
+            "aria-current": active || void 0,
+            title: senderDetail(m) + " \xB7 " + (m.subject || "(\u65E0\u4E3B\u9898)"),
+            className: "wbml-list-row wbml-row-slim" + (active ? " on" : "") + (unread ? " unread" : " read"),
+            onClick: () => open(m)
+          },
+          statusNode,
+          h("span", { className: "wbml-who" }, h("span", { className: "wbml-sender", title: senderDetail(m) }, sender(m))),
+          h("span", { className: "wbml-subject" }, m.subject || "(\u65E0\u4E3B\u9898)"),
+          timeNode
+        ) : h(
           "button",
           {
             type: "button",
@@ -2339,11 +2553,7 @@ var require_message_rows = __commonJS({
             className: "wbml-list-row" + (active ? " on" : "") + (unread ? " unread" : " read"),
             onClick: () => open(m)
           },
-          h(
-            "span",
-            { className: "wbml-st", role: "img", "aria-label": statusText, title: statusText },
-            h(unread ? MailNew : MailSeen, { size: 14, "aria-hidden": true })
-          ),
+          statusNode,
           h("span", { className: "wbml-who" }, h("span", { className: "wbml-sender", title: senderDetail(m) }, sender(m)), showSource && m.accountName ? h("span", { className: "wbml-source", title: m.accountName }, m.accountName) : null),
           h("span", { className: "wbml-line" }, h("span", { className: "wbml-subject" }, m.subject || "(\u65E0\u4E3B\u9898)"), h("span", { className: "wbml-snippet" }, m.preview)),
           hasAttachment === true ? h(
@@ -2352,7 +2562,7 @@ var require_message_rows = __commonJS({
             h(Paperclip2, { size: 14, "aria-hidden": true }),
             attachmentName ? h("span", { className: "wbml-attachment-name" }, attachmentName) : null
           ) : null,
-          h("time", { className: "wbml-time", title: valid ? date.toLocaleString(locale) : day, dateTime: valid ? date.toISOString() : void 0 }, shortDate)
+          timeNode
         );
         rows.push(options.wrapRow ? options.wrapRow(m, row) : row);
       }
@@ -3048,6 +3258,8 @@ var require_reader_styles = __commonJS({
 .wbml-htmlbar .wbml-muted{flex:1 1 220px;min-width:0}
 .wbml-htmlpad{padding:12px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card)}
 .wbml-htmlframe{display:block;width:100%;min-height:120px;border:0;border-radius:8px;background:var(--wb-card)}
+.wbml-htmlpad.is-wide{overflow-x:auto;overscroll-behavior-x:contain}
+.wbml-htmlpad.is-wide .wbml-htmlframe{min-width:720px}
 :where([data-wb-lt760]) .wbml-htmlpad{padding:8px;border-radius:8px}:where([data-wb-lt760]) .wbml-htmlframe{border-radius:6px}
 .wbml-read-bar{display:flex;flex:none;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--wb-line)}
 .wbml-read-bar .wbml-reader-nav{margin-inline-start:auto}
@@ -3074,15 +3286,20 @@ var require_detail_pane = __commonJS({
     var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
     var styles = require_reader_styles();
     module2.exports = function detailPane(h, options, tools, content) {
-      const { current, back, toggle, previous, next, expanded, accountLabel, time } = options;
+      const { current, compact, back, toggle, previous, next, expanded, accountLabel, time } = options;
       const subject = current.subject || "(\u65E0\u4E3B\u9898)";
       const sender = current.fromName || current.from || "\u672A\u77E5\u53D1\u4EF6\u4EBA";
       const action = (label, onClick) => h(C.Btn, { h, onClick, disabled: !onClick }, label);
       return h(
         "section",
-        { className: "wbml-pane wbml-detailpane" + (expanded ? " is-expanded" : ""), "aria-label": "\u90AE\u4EF6\u8BE6\u60C5" },
+        {
+          className: "wbml-pane wbml-detailpane" + (expanded ? " is-expanded" : "") + (compact ? " is-compact" : ""),
+          "aria-label": "\u90AE\u4EF6\u8BE6\u60C5"
+        },
         h("style", null, styles),
-        h(
+        // 窄档不渲染这条阅读导航：返回在屏顶栏、上一封/下一封在屏底动作条，
+        // 这里再放一份只会把正文往下压一行，还多出两个重复的可聚焦按钮。
+        compact ? null : h(
           "nav",
           { className: "wbml-read-bar", "aria-label": "\u9605\u8BFB\u5BFC\u822A" },
           action("\u8FD4\u56DE\u5217\u8868", back),
@@ -3116,22 +3333,6 @@ var require_detail_pane = __commonJS({
         )
       );
     };
-  }
-});
-
-// wb-shared:display-variants
-var require_display_variants = __commonJS({
-  "wb-shared:display-variants"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["display-variants"];
   }
 });
 
@@ -3202,6 +3403,15 @@ var require_mail_rail = __commonJS({
       var Folder2 = c.Folder;
       var Download2 = c.Download;
       var Search2 = c.Search;
+      var onApplied = c.onApplied;
+      var focusSearch = !!c.focusSearch;
+      function applied() {
+        if (onApplied) onApplied();
+      }
+      function pickFolder(value) {
+        changeFolder(value);
+        applied();
+      }
       return h(
         "aside",
         { className: "wbml-rail" },
@@ -3218,6 +3428,7 @@ var require_mail_rail = __commonJS({
                 value: accountId[0],
                 onChange: function(e) {
                   accountId[1](e.target.value);
+                  applied();
                 }
               },
               h("option", { value: "" }, "\u5168\u90E8\u8D26\u6237"),
@@ -3232,6 +3443,7 @@ var require_mail_rail = __commonJS({
             onChange: function(e) {
               unified[1](e.target.value === "inbox");
               reset();
+              applied();
             }
           }, h("option", { value: "inbox" }, "\u7EDF\u4E00\u6536\u4EF6\u7BB1"), h("option", { value: "all" }, "\u5168\u90E8\u90AE\u4EF6"))),
           canSync && h(require_folder_shortcuts(), {
@@ -3239,7 +3451,7 @@ var require_mail_rail = __commonJS({
             folders,
             accountId: accountId[0],
             selected: folder[0],
-            onChange: changeFolder
+            onChange: pickFolder
           }),
           canSync && h(
             C.Field,
@@ -3251,7 +3463,7 @@ var require_mail_rail = __commonJS({
                 value: folder[0],
                 disabled: !canSync,
                 onChange: function(e) {
-                  changeFolder(e.target.value);
+                  pickFolder(e.target.value);
                 }
               },
               !canSync ? h("option", { value: "" }, "\u5168\u90E8\u6587\u4EF6\u5939") : null,
@@ -3298,6 +3510,7 @@ var require_mail_rail = __commonJS({
                 e.preventDefault();
                 q[1](search[0].trim());
                 reset();
+                applied();
               }
             },
             h(
@@ -3306,6 +3519,7 @@ var require_mail_rail = __commonJS({
               h("input", {
                 className: "wbml-input",
                 type: "search",
+                "data-autofocus": focusSearch ? "" : void 0,
                 value: search[0],
                 onChange: function(e) {
                   clearServer();
@@ -3328,6 +3542,7 @@ var require_mail_rail = __commonJS({
             onChange: function(next) {
               unseen[1](next);
               reset();
+              applied();
             }
           })
         )
@@ -3538,15 +3753,17 @@ var require_bulk = __commonJS({
       const noticeNode = state.notice ? h("span", { key: "notice", className: "wbml-muted", role: "status" }, state.notice) : null;
       const checkedUnread = selected.filter(unread).length;
       const readTargets = state.selecting ? selected.filter(unread) : snapshot(items, "read", state.checked);
+      function toggleSelect() {
+        if (blocked) return;
+        state.selecting = !state.selecting;
+        state.checked.clear();
+        state.notice = "";
+        redraw();
+      }
       const tools = plan ? null : [
         h(
           C.Btn,
-          { key: "pick", h, disabled: blocked || !available.length, onClick: () => {
-            state.selecting = !state.selecting;
-            state.checked.clear();
-            state.notice = "";
-            redraw();
-          } },
+          { key: "pick", h, disabled: blocked || !available.length, onClick: toggleSelect },
           icons.label("square-check", state.selecting ? "\u9000\u51FA\u9009\u62E9" : "\u9009\u62E9\u90AE\u4EF6")
         ),
         state.selecting && button(pageAll ? "\u6E05\u9664\u9009\u62E9" : "\u672C\u9875\u5168\u9009", togglePage, blocked || !available.length),
@@ -3604,7 +3821,16 @@ var require_bulk = __commonJS({
           row
         );
       }
-      return { wrapRow, locked: () => !!state.plan, tools, toolbar };
+      return {
+        wrapRow,
+        locked: () => !!state.plan,
+        tools,
+        toolbar,
+        selecting: !!state.selecting,
+        count: selected.length,
+        offPage,
+        toggleSelect
+      };
     }
     function updateSearch(server, kind, ids, unreadOnly) {
       const done = new Set(ids);
@@ -3649,11 +3875,43 @@ var require_messages = __commonJS({
     var MailOpen2 = GLYPHS2["mail-open"];
     var Move = GLYPHS2["folder-input"];
     var Trash2 = GLYPHS2["trash-2"];
+    var POSITION_KEY = "wbml.pos";
+    function positionStorage() {
+      if (typeof window === "undefined") return null;
+      try {
+        return window.sessionStorage || null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function readPosition() {
+      var store = positionStorage();
+      if (!store) return null;
+      try {
+        var value = JSON.parse(store.getItem(POSITION_KEY) || "null");
+        if (!value || typeof value !== "object") return null;
+        if (!value.at || Date.now() - Number(value.at) > 3600 * 1e3) return null;
+        return value;
+      } catch (e) {
+        return null;
+      }
+    }
+    function writePosition(value) {
+      var store = positionStorage();
+      if (!store) return;
+      try {
+        store.setItem(POSITION_KEY, JSON.stringify(Object.assign({}, value, { at: Date.now() })));
+      } catch (e) {
+      }
+    }
     module2.exports = function Messages(props) {
       var h = props.h, React = props.React;
       var accounts = C.useLoad(React, props.api, "mail.accountList", {}, []);
-      var account = React.useState("");
-      return h(Inbox2, Object.assign({}, props, { key: account[0], accountId: account, accounts }));
+      var restored = React.useRef(void 0);
+      if (restored.current === void 0) restored.current = readPosition() || false;
+      var snapshot = restored.current || null;
+      var account = React.useState(snapshot && snapshot.accountId ? snapshot.accountId : "");
+      return h(Inbox2, Object.assign({}, props, { key: account[0], accountId: account, accounts, restore: snapshot }));
     };
     function Inbox2(props) {
       var h = props.h, React = props.React, api = props.api, accountId = props.accountId;
@@ -3699,6 +3957,10 @@ var require_messages = __commonJS({
         };
       }, []);
       var pane = React.useRef(null), reading = React.useRef(null), returning = React.useRef(null);
+      var listScroll = React.useRef(0), listBody = React.useRef(null), scrollDone = React.useRef(false);
+      function rememberScroll(e) {
+        listScroll.current = e.target.scrollTop;
+      }
       var attachmentUpdates = React.useRef(/* @__PURE__ */ new Map());
       function back() {
         var saved = reading.current;
@@ -3893,6 +4155,35 @@ var require_messages = __commonJS({
           return changed ? next2 : prev;
         });
       }, [result.data]);
+      var positionDone = React.useRef(false);
+      React.useEffect(function() {
+        if (positionDone.current) return;
+        positionDone.current = true;
+        var saved = props.restore;
+        if (!saved) return;
+        if (saved.folder) folder[1](saved.folder);
+        if (saved.unified) unified[1](true);
+        if (saved.q) {
+          search[1](saved.q);
+          q[1](saved.q);
+        }
+        if (saved.unseen) unseen[1](true);
+      }, []);
+      var selectionDone = React.useRef(false);
+      React.useEffect(function() {
+        if (selectionDone.current) return;
+        var saved = props.restore;
+        if (!saved || !saved.selId) {
+          selectionDone.current = true;
+          return;
+        }
+        if (result.loading || !items.length) return;
+        selectionDone.current = true;
+        var hit = items.filter(function(m) {
+          return m.id === saved.selId;
+        })[0];
+        if (hit) open(hit, false);
+      }, [result.loading, items.length]);
       var bulkScope = require_bulk().createBulkScope({
         call: function(a, x) {
           return C.call(api, a, x);
@@ -3982,6 +4273,44 @@ var require_messages = __commonJS({
           }) : null
         );
       }
+      React.useEffect(function() {
+        if (scrollDone.current || !items.length || !listBody.current) return;
+        scrollDone.current = true;
+        var saved = Number(props.restore && props.restore.listScroll);
+        if (saved > 0) listBody.current.scrollTop = saved;
+      }, [items.length]);
+      React.useEffect(function() {
+        writePosition({
+          accountId: accountId[0] || "",
+          folder: folder[0] || "",
+          unified: !!unified[0],
+          q: q[0] || "",
+          unseen: !!unseen[0],
+          page: tokens.length,
+          selId: current && current.id ? current.id : "",
+          listScroll: listScroll.current
+        });
+      }, [accountId[0], folder[0], unified[0], q[0], unseen[0], tokens.length, current && current.id]);
+      var compact = isCompactMode(props.display);
+      var pagingNode = !server[0] ? h(
+        "div",
+        { className: "wbml-paging" },
+        button(
+          "\u4E0A\u4E00\u9875",
+          function() {
+            changePage(tokens.slice(0, -1));
+          },
+          !tokens.length
+        ),
+        h("span", null, "\u7B2C " + (tokens.length + 1) + " \u9875"),
+        button(
+          "\u4E0B\u4E00\u9875",
+          function() {
+            changePage(tokens.concat(list.data.nextCursor));
+          },
+          !list.data || !list.data.hasMore
+        )
+      ) : null;
       var body = result.loading ? h("div", { className: "wbml-state" }, "\u52A0\u8F7D\u4E2D\u2026") : result.error ? h(C.Notice, { h, kind: "error", text: result.error }) : h(
         React.Fragment,
         null,
@@ -3991,12 +4320,13 @@ var require_messages = __commonJS({
         }) : null,
         h(
           "div",
-          { className: "wbml-list" },
+          { className: "wbml-list", onScroll: compact ? void 0 : rememberScroll },
           messageRows(h, items, {
             current,
             wrapRow: bulk.wrapRow,
             showSource: !accountId[0],
             lang: props.lang,
+            narrow: compact,
             attachmentUpdates: attachmentUpdates.current,
             open,
             sender,
@@ -4004,30 +4334,12 @@ var require_messages = __commonJS({
             isUnread
           })
         ),
-        !server[0] && h(
-          "div",
-          { className: "wbml-paging" },
-          button(
-            "\u4E0A\u4E00\u9875",
-            function() {
-              changePage(tokens.slice(0, -1));
-            },
-            !tokens.length
-          ),
-          h("span", null, "\u7B2C " + (tokens.length + 1) + " \u9875"),
-          button(
-            "\u4E0B\u4E00\u9875",
-            function() {
-              changePage(tokens.concat(list.data.nextCursor));
-            },
-            !list.data || !list.data.hasMore
-          )
-        )
+        compact ? null : pagingNode
       );
-      var compact = isCompactMode(props.display);
       var panels = React.useRef(null);
       if (!panels.current) panels.current = PS.createStore();
-      function railNode() {
+      function railNode(extra) {
+        extra = extra || {};
         return Rail({
           h,
           C,
@@ -4058,8 +4370,63 @@ var require_messages = __commonJS({
           server,
           Folder: Folder2,
           Search: Search2,
-          Download: Download2
+          Download: Download2,
+          onApplied: extra.onApplied,
+          focusSearch: !!extra.focusSearch
         });
+      }
+      function openFolders(focusSearch) {
+        panels.current.push({
+          id: "mail-folders",
+          kind: "bottom",
+          title: "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
+          render: function(ctx) {
+            return h("div", { className: "wbmlc-sheet" }, railNode({
+              onApplied: function() {
+                if (ctx && ctx.close) ctx.close();
+              },
+              focusSearch
+            }));
+          }
+        });
+      }
+      function openMenu() {
+        panels.current.push({
+          id: "mail-menu",
+          kind: "bottom",
+          title: bulk.selecting ? "\u6279\u91CF\u64CD\u4F5C" : "\u66F4\u591A",
+          render: function() {
+            return menuNode();
+          }
+        });
+      }
+      function menuNode() {
+        var rows = [];
+        if (bulk.toolbar) rows.push(h("div", { className: "wbmlc-menu-block", key: "bulk" }, bulk.toolbar));
+        if (bulk.selecting) {
+          if (bulk.tools) rows.push(h("div", { className: "wbmlc-menu-list", key: "tools" }, bulk.tools));
+        } else {
+          rows.push(h("div", { className: "wbmlc-menu-list", key: "more" }, [
+            h(C.Btn, {
+              key: "pick",
+              h,
+              onClick: function() {
+                panels.current.pop("mail-menu");
+                bulk.toggleSelect();
+              }
+            }, iconLabel(h, GLYPHS2["square-check"], "\u9009\u62E9\u90AE\u4EF6")),
+            h(C.Btn, {
+              key: "refresh",
+              h,
+              onClick: function() {
+                panels.current.pop("mail-menu");
+                reset();
+                list.refresh();
+              }
+            }, iconLabel(h, Refresh, "\u5237\u65B0\u672C\u5730\u5217\u8868"))
+          ]));
+        }
+        return h("div", { className: "wbmlc-sheet wbmlc-menu" }, rows);
       }
       var listSection = h(
         "section",
@@ -4081,7 +4448,8 @@ var require_messages = __commonJS({
               result.error || result.loading ? null : (server[0] ? "\u663E\u793A " : "\u672C\u9875 ") + items.length + " \u5C01 \xB7 " + items.filter(isUnread).length + " \u672A\u8BFB" + (server[0]?.data?.truncated ? " \xB7 \u4EC5\u663E\u793A\u6700\u8FD1 50 \u5C01" : "")
             )
           ),
-          h(
+          // 窄档的批量入口与刷新都在屏顶栏，不在列表头重复一份。
+          compact ? null : h(
             "div",
             { className: "wbml-pane-tools" },
             !current ? bulk.tools : null,
@@ -4091,13 +4459,14 @@ var require_messages = __commonJS({
             }, void 0, void 0, Refresh)
           )
         ),
-        !current && bulk.toolbar,
+        !current && !compact && bulk.toolbar,
         h("div", { className: "wbml-state-box" }, body)
       );
       var detailNode = current ? detailPane(
         h,
         {
           current,
+          compact,
           accountLabel: Reader.accountLabel(accs, current),
           time: C.fmtTime(current.dateAt, props.lang),
           back,
@@ -4135,6 +4504,8 @@ var require_messages = __commonJS({
             ReplyTools,
             Object.assign({}, props, {
               key: current.id,
+              // 面板栈交给回复工具：窄档点「回复」要把写信当成一层整屏面板推上去。
+              panels: compact ? panels.current : null,
               message: current,
               body: data.body || current.body || "",
               bodyReady: !!state.data,
@@ -4148,58 +4519,54 @@ var require_messages = __commonJS({
         h(C.Notice, { h, key: "e2", kind: msg[0] && msg[0].kind, text: msg[0] && msg[0].text })
       ];
       function compactBar() {
+        if (bulk.selecting) {
+          return h("div", { className: "wbmlc-bar is-selecting" }, [
+            h("button", {
+              key: "exit",
+              className: "wbmlc-icon",
+              "aria-label": "\u9000\u51FA\u9009\u62E9",
+              onClick: bulk.toggleSelect
+            }, "\xD7"),
+            h(
+              "strong",
+              { className: "wbmlc-title", key: "count" },
+              "\u5DF2\u9009 " + bulk.count + " \u5C01" + (bulk.offPage ? "\uFF08" + bulk.offPage + " \u5C01\u5728\u5176\u4ED6\u9875\uFF09" : "")
+            ),
+            h("button", {
+              key: "more",
+              className: "wbmlc-icon",
+              "aria-label": "\u6279\u91CF\u64CD\u4F5C",
+              onClick: openMenu
+            }, "\u22EF")
+          ]);
+        }
+        var folderLabel = server[0] ? "\u670D\u52A1\u5668\u641C\u7D22" : folder[0] || (unified[0] ? "\u7EDF\u4E00\u6536\u4EF6\u7BB1" : "\u5168\u90E8\u90AE\u4EF6");
         return h("div", { className: "wbmlc-bar" }, [
           h("button", {
             key: "folders",
-            className: "wbmlc-chip",
+            className: "wbmlc-folder",
+            title: "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
+            "aria-label": "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
             onClick: function() {
-              panels.current.push({
-                id: "mail-folders",
-                kind: "bottom",
-                title: "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
-                render: function() {
-                  return h("div", { className: "wbmlc-sheet" }, railNode());
-                }
-              });
+              openFolders(false);
             }
-          }, iconLabel(h, folder[0] && folder[0] !== "INBOX" ? Folder2 : InboxIcon, server[0] ? "\u670D\u52A1\u5668\u641C\u7D22" : folder[0] || "\u7EDF\u4E00\u6536\u4EF6\u7BB1", { short: true })),
-          h("form", {
+          }, iconLabel(h, folder[0] && folder[0] !== "INBOX" ? Folder2 : InboxIcon, folderLabel, { short: true })),
+          h("button", {
             key: "search",
-            className: "wbmlc-search",
-            onSubmit: function(e) {
-              e.preventDefault();
-              q[1](search[0].trim());
-              reset();
-            }
-          }, h("input", {
-            className: "wbml-input",
-            type: "search",
-            placeholder: "\u641C\u7D22\u90AE\u4EF6",
-            value: search[0],
-            onChange: function(e) {
-              clearServer();
-              close();
-              search[1](e.target.value);
-            }
-          })),
-          h("button", {
-            key: "unread",
-            className: "wbmlc-chip" + (unseen[0] ? " is-on" : ""),
-            "aria-pressed": unseen[0] ? "true" : "false",
-            onClick: function() {
-              unseen[1](!unseen[0]);
-              reset();
-            }
-          }, "\u672A\u8BFB"),
-          h("button", {
-            key: "refresh",
             className: "wbmlc-icon",
-            "aria-label": "\u5237\u65B0\u672C\u5730\u5217\u8868",
+            "aria-label": "\u641C\u7D22\u90AE\u4EF6",
+            title: "\u641C\u7D22\u90AE\u4EF6",
             onClick: function() {
-              reset();
-              list.refresh();
+              openFolders(true);
             }
-          }, iconLabel(h, Refresh, "\u5237\u65B0", { short: true }))
+          }, iconLabel(h, Search2, "\u641C\u7D22", { short: true })),
+          h("button", {
+            key: "more",
+            className: "wbmlc-icon",
+            "aria-label": "\u66F4\u591A\u64CD\u4F5C",
+            title: "\u66F4\u591A",
+            onClick: openMenu
+          }, "\u22EF")
         ]);
       }
       if (!compact) {
@@ -4218,7 +4585,8 @@ var require_messages = __commonJS({
           )
         );
       }
-      var screen = current ? h("div", { className: "wbmlc-screen", key: "detail", "data-wb-layout": "compact" }, [
+      var listFoot = [pagingNode].filter(Boolean);
+      var screen = current ? h("div", { className: "wbmlc-screen is-detail", key: "detail", "data-wb-layout": "compact" }, [
         h("div", { className: "wbmlc-bar", key: "bar" }, [
           h("button", {
             key: "back",
@@ -4228,8 +4596,21 @@ var require_messages = __commonJS({
           }, iconLabel(h, GLYPHS2["arrow-left"], "\u8FD4\u56DE", { short: true })),
           h("strong", { className: "wbmlc-title", key: "t" }, current.subject || "\u65E0\u4E3B\u9898")
         ]),
-        h("div", { className: "wbmlc-body", key: "body" }, h("div", { className: "wbml-state-box" }, detailNode))
-      ]) : h("div", { className: "wbmlc-screen", key: "list", "data-wb-layout": "compact" }, [notices, compactBar(), listSection]);
+        h("div", { className: "wbmlc-body", key: "body" }, h("div", { className: "wbml-state-box" }, detailNode)),
+        previous || next ? h("div", { className: "wbmlc-foot", key: "foot" }, [
+          button("\u4E0A\u4E00\u5C01", previous && !busy[0] ? function() {
+            open(previous, true);
+          } : null),
+          button("\u4E0B\u4E00\u5C01", next && !busy[0] ? function() {
+            open(next, true);
+          } : null)
+        ]) : null
+      ]) : h("div", { className: "wbmlc-screen", key: "list", "data-wb-layout": "compact" }, [
+        notices,
+        compactBar(),
+        h("div", { className: "wbmlc-body", key: "body", ref: listBody, onScroll: rememberScroll }, listSection),
+        listFoot.length ? h("div", { className: "wbmlc-foot", key: "foot" }, listFoot) : null
+      ]);
       return h(PS.PanelHost, { h, React, store: panels.current }, screen);
     }
     var isCompactMode = DV.isCompact;
@@ -5718,11 +6099,7 @@ var GLYPHS = require_icons2().ICONS;
       return h(Icon2, { name: n });
     };
   }
-  function withProps(Inner, title) {
-    return function(p) {
-      return h(Inner, { api: p.api, lang: p.lang === "en" ? "en" : "zh", h, React, title, Slot: host.Slot, viewParams: p.viewParams });
-    };
-  }
+  var withProps = require_view_props()(h, React, host.Slot);
   var C = require_common();
   var Gate = require_lock_gate();
   function gated(Inner, title) {
@@ -5732,7 +6109,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.12.17",
+    version: "0.14.0",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

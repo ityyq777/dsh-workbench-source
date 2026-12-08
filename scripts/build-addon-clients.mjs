@@ -237,8 +237,10 @@ for (const name of names) {
 // ── 体积预算：拦住「悄悄退回内联」────────────────────────────────────────────
 // 13 个插件客户端合计的体积是这条任务的核心指标：共享层外置后从 3.29MB 降到 2.25MB。
 // 一旦某个插件的产物重新内联共享控件，体积会立刻弹回 3.2MB 以上，这里直接把构建判红，
-// 而不是等人去看体积表。预算用 env 可调（WB_CLIENT_BUDGET_KB），默认 2400KB 留出增长余量。
-const BUDGET_KB = Number(process.env.WB_CLIENT_BUDGET_KB || 2400);
+// 而不是等人去看体积表。预算用 env 可调（WB_CLIENT_BUDGET_KB），默认 2600KB 留出增长余量。
+// 0.35.x 窄屏二期给 sites/mail/vault/salary 各加了抽屉式视图，合计涨到约 2.47MB；
+// 判红的界线放在 2.6MB 仍然远低于「内联共享控件」的 3.2MB 形态，所以照旧只拦回退。
+const BUDGET_KB = Number(process.env.WB_CLIENT_BUDGET_KB || 2600);
 {
   const sizes = [];
   for (const r of results) {

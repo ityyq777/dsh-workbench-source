@@ -5172,6 +5172,7 @@ var require_sets = __commonJS({
           qS[1]("");
           draftS[1](null);
           delS[1](null);
+          stage.close("vault-set-detail");
           reveal.close();
           msgS[1]("");
           return;
@@ -5954,6 +5955,7 @@ var require_groups = __commonJS({
           formS[1](null);
           delS[1](null);
           subjectsS[1](null);
+          stage.close("vault-group-detail");
           reveal.close();
           pickS[1]({ q: "", rows: [], page: 1, loading: false });
           msgS[1]("");
