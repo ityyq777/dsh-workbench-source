@@ -12,11 +12,18 @@ module.exports = function Stats(props) {
   var charts = require("../../../lib/stats-charts.cjs");
   // 图表基件按自己的前缀注入样式：.wbsalc-*，与页面外壳的 .wbsal-* 互不干扰。
   var ch = React.useMemo(function () { return charts.makeCharts("wbsalc"); }, []);
+  // 口径与年度在窄档收进抽屉，主平面只剩标题、一张图表接一张图表。
+  var panelHost = require("../../../lib/panel-host.cjs");
 
   // 分档按容器实测宽度（0 表示还没量到，保持宽档默认，测试环境没有 ResizeObserver 也不会翻转）。
   var shellRef = React.useRef ? React.useRef(null) : { current: null };
   var boxWidth = C.useBoxWidth(React, shellRef);
-  var narrow = boxWidth > 0 && boxWidth <= C.NARROW;
+  var displayWidth = (props.display && Number(props.display.width)) || 0;
+  var measured = boxWidth || displayWidth;
+  var narrow = measured > 0 && measured <= C.NARROW;
+  var storeRef = React.useRef ? React.useRef(null) : { current: null };
+  if (!storeRef.current) storeRef.current = panelHost.createStore();
+  var panels = storeRef.current;
   // 折线左边距：窄档 44 就够放下「1.2万」这类四位刻度，宽档保持 60。
   var axisLeft = narrow ? 44 : 60;
 
@@ -405,9 +412,64 @@ module.exports = function Stats(props) {
     body = h("div", { className: "wbsal-stack" }, sections);
   }
 
-  return h("div", { className: "wbsal-shell", ref: shellRef },
-    h("div", { className: "wbsal-page" },
-      h("div", { className: "wbsal-toolbar wbsal-toolbar-plain" },
+  var yearChoices = [year - 2, year - 1, year, year + 1];
+  var basisChoices = [["arrival", "按到账月"], ["income", "按所属月"]];
+  var amountChoices = [["net", "实发"], ["gross", "应发"]];
+
+  function openYearPanel() {
+    panels.push({
+      id: "stats-year",
+      kind: "bottom",
+      title: "年份",
+      render: function (ctx) {
+        return h("div", { className: "wbsal-pick-list" }, yearChoices.map(function (value) {
+          return h("button", {
+            key: value, type: "button",
+            className: "wbsal-pick-item" + (value === year ? " on" : ""),
+            onClick: function () { setYear(value); ctx.close(); },
+          }, value + " 年", value === year ? h("span", { className: "wbsal-pick-flag" }, "当前") : null);
+        }));
+      },
+    });
+  }
+
+  function openCaliberPanel() {
+    panels.push({
+      id: "stats-caliber",
+      kind: "bottom",
+      title: "统计口径",
+      render: function (ctx) {
+        return h("div", { className: "wbsal-drawer-body" },
+          h("div", { className: "wbsal-sheet-label" }, "工资归月"),
+          h("div", { className: "wbsal-pick-list" }, basisChoices.map(function (option) {
+            return h("button", {
+              key: option[0], type: "button",
+              className: "wbsal-pick-item" + (basis === option[0] ? " on" : ""),
+              onClick: function () { setBasis(option[0]); hoverState[1](null); socialHoverState[1](null); },
+            }, option[1], basis === option[0] ? h("span", { className: "wbsal-pick-flag" }, "当前") : null);
+          })),
+          h("div", { className: "wbsal-sheet-label" }, "趋势金额"),
+          h("div", { className: "wbsal-pick-list" }, amountChoices.map(function (option) {
+            return h("button", {
+              key: option[0], type: "button",
+              className: "wbsal-pick-item" + (amount === option[0] ? " on" : ""),
+              onClick: function () { setAmount(option[0]); },
+            }, option[1], amount === option[0] ? h("span", { className: "wbsal-pick-flag" }, "当前") : null);
+          })));
+      },
+      footer: function (ctx) {
+        return h("div", { className: "wbsal-drawer-actions" },
+          h(C.Btn, { h: h, kind: "primary", onClick: function () { ctx.close(); } }, "完成"));
+      },
+    });
+  }
+
+  var toolbar = narrow
+    ? h("div", { className: "wbsal-topbar" },
+      h("div", { className: "wbsal-topbar-title" }, "工资统计"),
+      h(C.Btn, { h: h, className: "wbsal-topbar-year", onClick: openYearPanel, "aria-label": "选择年份" }, year + " 年 ▾"),
+      h(C.Btn, { h: h, className: "wbsal-topbar-more", onClick: openCaliberPanel, "aria-label": "统计口径" }, "⋯"))
+    : h("div", { className: "wbsal-toolbar wbsal-toolbar-plain" },
       h("div", { className: "wbsal-toolbar-end" },
         h("div", { className: "wbsal-metric", role: "group", "aria-label": "工资归月口径" },
           [["arrival", "按到账月"], ["income", "按所属月"]].map(function (option) {
@@ -421,10 +483,15 @@ module.exports = function Stats(props) {
         h("div", { className: "wbsal-seg" },
           h(C.Btn, { h: h, kind: "ghost", onClick: function () { setYear(Math.max(2000, year - 1)); } }, "‹"),
           h("span", { className: "wbsal-seg-year" }, year + " 年"),
-          h(C.Btn, { h: h, kind: "ghost", onClick: function () { setYear(Math.min(2100, year + 1)); } }, "›")))),
-    basis === "income" && data && data.year === year && data.basis === basis && data.unassignedRecords > 0
-      ? h(C.Notice, { h: h, text: "全部年份共 " + data.unassignedRecords + " 笔工资未填写所属期，未计入所属月统计。" })
-      : null,
-    data && (data.year !== year || data.basis !== basis) ? null : body,
-    load.error ? h(C.Notice, { h: h, kind: "error", text: load.error }) : null));
+          h(C.Btn, { h: h, kind: "ghost", onClick: function () { setYear(Math.min(2100, year + 1)); } }, "›"))));
+
+  return h("div", { className: "wbsal-shell", ref: shellRef },
+    h(panelHost.PanelHost, { h: h, React: React, store: panels },
+      h("div", { className: "wbsal-page" },
+        toolbar,
+        basis === "income" && data && data.year === year && data.basis === basis && data.unassignedRecords > 0
+          ? h(C.Notice, { h: h, text: "全部年份共 " + data.unassignedRecords + " 笔工资未填写所属期，未计入所属月统计。" })
+          : null,
+        data && (data.year !== year || data.basis !== basis) ? null : body,
+        load.error ? h(C.Notice, { h: h, kind: "error", text: load.error }) : null)));
 };

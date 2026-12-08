@@ -5,6 +5,10 @@ var DS = require("../../../lib/dropdown-select.cjs");
  * 只调本插件 action；金额格式与汇总口径统一走 ui/fields.cjs。
  */
 var staged = require("../../../lib/staged-dialog.cjs");
+// 窄档的明细、年度、更多操作都走共享抽屉（panel-host），主平面一次只做一件事。
+var panelHost = require("../../../lib/panel-host.cjs");
+// 窄档的卡片流与抽屉（年度/更多/明细）单独成文件，记录页本体只负责宽档表格与表单。
+var createNarrowView = require("./records-narrow.cjs");
 // 结算方式/用工类型两个筛选窄档收进底部抽屉，宽档仍直接露在工具条上。
 var filterSheet = require("./records-filter.cjs");
 var salaryCommon = require("../ui/common.cjs");
@@ -76,7 +80,14 @@ module.exports = function Records(props) {
   // 维持宽档默认，与 CSS 的默认档一致，不会因为首帧无宽度闪一下窄档。
   var shellRef = React.useRef ? React.useRef(null) : { current: null };
   var boxWidth = C.useBoxWidth(React, shellRef);
-  var narrow = boxWidth > 0 && boxWidth <= C.MIDDLE;
+  // 兜底取宿主下发的 display.width：脚本渲染测试没有 ResizeObserver 时也能判出窄档。
+  var displayWidth = (props.display && Number(props.display.width)) || 0;
+  var measured = boxWidth || displayWidth;
+  var narrow = measured > 0 && measured <= C.MIDDLE;
+  // 抽屉栈：明细/年度/更多操作都推到这里，Esc、焦点陷阱与滚动锁由 panel-host 统一处理。
+  var storeRef = React.useRef ? React.useRef(null) : { current: null };
+  if (!storeRef.current) storeRef.current = panelHost.createStore();
+  var panels = storeRef.current;
   var filterOpenState = React.useState(false);
   var filterOpen = filterOpenState[0], setFilterOpen = filterOpenState[1];
   var draftState = React.useState({ cycle: "", employmentType: "" });
@@ -290,8 +301,6 @@ module.exports = function Records(props) {
   var currentYear = new Date().getFullYear();
   var yearOptions = ["", String(currentYear + 1), String(currentYear), String(currentYear - 1), String(currentYear - 2)];
   var latest = status.data || {};
-
-
   // 绩效奖惩允许负数，其余金额不能为负（与后端校验口径一致）；空值表示不填。
   function amountRules(key) {
     return { min: key === "performanceBonus" ? undefined : 0, step: 0.01, allowEmpty: true, lang: lang };
@@ -411,7 +420,7 @@ module.exports = function Records(props) {
     });
   }
 
-  function renderDetail(item) {
+  function detailBlocks(item) {
     var blocks = F.GROUPS.map(function (group) {
       return h("div", { key: group.id, className: "wbsal-detail-block" },
         h("div", { className: "wbsal-group-title" }, group.title),
@@ -426,8 +435,12 @@ module.exports = function Records(props) {
         h("div", { className: "wbsal-field-sum" }, h("span", null, "社保公积金"), h("b", null, F.money(F.sumValues(item, F.SOCIAL_KEYS)))),
         h("div", { className: "wbsal-field-sum" }, h("span", null, "个税+税后"), h("b", null, F.money(F.sumValues(item, F.TAX_KEYS)))),
         h("div", { className: "wbsal-field-sum" }, h("span", null, "实发工资"), h("b", null, F.money(item.netPay))))));
+    return blocks;
+  }
+
+  function renderDetail(item) {
     return h("div", { className: "wbsal-detail" },
-      blocks,
+      detailBlocks(item),
       h("div", { className: "wbsal-detail-foot" },
         h("div", { className: "wbsal-muted" },
           "用工类型：" + F.employmentLabel(item.employmentType) + " · 结算方式：" + (item.cycle === "daily" ? "日结" : "月结") + " · 工资所属期：" + (item.incomePeriod ? F.monthLabel(item.incomePeriod) : "未归属") + " · " +
@@ -481,6 +494,9 @@ module.exports = function Records(props) {
           ? h(C.Btn, { h: h, onClick: function () { setFilter({ year: "", cycle: "", employmentType: "" }); } }, "清除筛选")
           : null,
         h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "记账", { short: true }))));
+  } else if (narrow) {
+    // 窄档卡片流要用分组后的数据，等下面建好窄档视图再补，避免这里提前引用。
+    body = null;
   } else {
     body = h("div", { className: "wbsal-months" }, periods.map(function (period) {
       var rows = groups[period];
@@ -512,36 +528,64 @@ module.exports = function Records(props) {
   // 抽屉按钮文案：draft 与已生效筛选一致时是「看 N 笔」（不重发请求），改过就是「应用筛选」。
   var filterChanged = draftFilter.cycle !== filter.cycle || draftFilter.employmentType !== filter.employmentType;
 
+  var narrowView = createNarrowView({
+    h: h, C: C, F: F, panels: panels,
+    groups: groups, periods: periods,
+    detailBlocks: detailBlocks,
+    openEdit: openEdit, remove: remove,
+    openFilters: openFilters, openCreate: openCreate,
+    filter: filter, setFilter: setFilter,
+    yearOptions: yearOptions, activeFilters: activeFilters,
+  });
+  if (narrow && !list.loading && !list.error && items.length > 0) body = narrowView.renderCards();
+
+  // 宽档保留一行工具条；窄档只留「标题 + 年度 + ⋯」，其余都收进抽屉。
+  var wideToolbar = h("div", { className: "wbsal-toolbar" },
+    h("div", { className: "wbsal-year" }, h(C.Field, { h: h, label: "年份" }, h(DS.Select, { className: "wbsal-input", value: filter.year, onChange: function (e) { setFilter(Object.assign({}, filter, { year: e.target.value })); } },
+      yearOptions.map(function (value) { return h("option", { key: value || "all", value: value }, value ? value + " 年" : "全部年份"); })))),
+    h("div", { className: "wbsal-filter-field" }, h(C.Field, { h: h, label: "结算方式" }, h(DS.Select, { className: "wbsal-input", value: filter.cycle, onChange: function (e) { setFilter(Object.assign({}, filter, { cycle: e.target.value })); } },
+      h("option", { value: "" }, "全部"), h("option", { value: "monthly" }, "月结"), h("option", { value: "daily" }, "日结")))),
+    h("div", { className: "wbsal-filter-field" }, h(C.Field, { h: h, label: "用工类型" }, h(DS.Select, { className: "wbsal-input", value: filter.employmentType, onChange: function (e) { setFilter(Object.assign({}, filter, { employmentType: e.target.value })); } },
+      h("option", { value: "" }, "全部"), F.EMPLOYMENT_TYPES.slice(1).map(function (t) { return h("option", { key: t.value, value: t.value }, t.label); })))),
+    h("div", { className: "wbsal-toolbar-end" },
+      h("span", { className: "wbsal-toolbar-count" }, "共 ", h("b", null, total), " 笔"),
+      h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "记账", { short: true }))));
+
+  var toolbar = narrow
+    ? h("div", { className: "wbsal-topbar" },
+      h("div", { className: "wbsal-topbar-title" }, "工资记录"),
+      h(C.Btn, {
+        h: h,
+        className: "wbsal-topbar-year",
+        onClick: narrowView.openYearPanel,
+        "aria-label": "选择年份",
+      }, (filter.year ? filter.year + " 年" : "全部年份") + " ▾"),
+      h(C.Btn, {
+        h: h,
+        className: "wbsal-topbar-more",
+        onClick: narrowView.openMorePanel,
+        "aria-label": "更多操作",
+      }, "⋯"))
+    : wideToolbar;
+
+  var page = h("div", { className: "wbsal-page" },
+    toolbar,
+    // 筛选态 chip：点 × 立即移除并重取，超过两个自动换行，不横滑。
+    activeFilters.length
+      ? h("div", { className: "wbsal-chips" }, activeFilters.map(function (item) {
+        return h("span", { key: item.key, className: "wbsal-chip" }, item.label,
+          h("button", {
+            type: "button", className: "wbsal-chip-x", "aria-label": "移除筛选：" + item.label,
+            onClick: function () { clearFilter(item.key); },
+          }, "×"));
+      }))
+      : null,
+    h(C.Notice, { h: h, kind: msg && msg.kind, text: msg && !form ? msg.text : "" }),
+    body,
+    form ? renderModal() : null);
+
   return h("div", { className: "wbsal-shell", ref: shellRef },
-    h("div", { className: "wbsal-page" },
-      h("div", { className: "wbsal-toolbar" },
-        h("div", { className: "wbsal-year" }, h(C.Field, { h: h, label: "年份" }, h(DS.Select, { className: "wbsal-input", value: filter.year, onChange: function (e) { setFilter(Object.assign({}, filter, { year: e.target.value })); } },
-          yearOptions.map(function (value) { return h("option", { key: value || "all", value: value }, value ? value + " 年" : "全部年份"); })))),
-        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h: h, label: "结算方式" }, h(DS.Select, { className: "wbsal-input", value: filter.cycle, onChange: function (e) { setFilter(Object.assign({}, filter, { cycle: e.target.value })); } },
-          h("option", { value: "" }, "全部"), h("option", { value: "monthly" }, "月结"), h("option", { value: "daily" }, "日结")))),
-        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h: h, label: "用工类型" }, h(DS.Select, { className: "wbsal-input", value: filter.employmentType, onChange: function (e) { setFilter(Object.assign({}, filter, { employmentType: e.target.value })); } },
-          h("option", { value: "" }, "全部"), F.EMPLOYMENT_TYPES.slice(1).map(function (t) { return h("option", { key: t.value, value: t.value }, t.label); })))),
-        h("div", { className: "wbsal-toolbar-end" },
-          h("span", { className: "wbsal-toolbar-count" }, "共 ", h("b", null, total), " 笔"),
-          // 窄档用这个按钮替掉两个筛选下拉，宽度不跟着选项数变。
-          h(C.Btn, {
-            h: h, className: "wbsal-filter-open", onClick: openFilters,
-            "aria-label": activeFilters.length ? "筛选，已启用 " + activeFilters.length + " 项" : "筛选",
-          }, "筛选", activeFilters.length ? h("span", { className: "wbsal-filter-count" }, " · " + activeFilters.length) : null),
-          h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "记账", { short: true })))),
-      // 筛选态 chip：点 × 立即移除并重取，超过两个自动换行，不横滑。
-      activeFilters.length
-        ? h("div", { className: "wbsal-chips" }, activeFilters.map(function (item) {
-          return h("span", { key: item.key, className: "wbsal-chip" }, item.label,
-            h("button", {
-              type: "button", className: "wbsal-chip-x", "aria-label": "移除筛选：" + item.label,
-              onClick: function () { clearFilter(item.key); },
-            }, "×"));
-        }))
-        : null,
-      h(C.Notice, { h: h, kind: msg && msg.kind, text: msg && !form ? msg.text : "" }),
-      body,
-      form ? renderModal() : null),
+    h(panelHost.PanelHost, { h: h, React: React, store: panels }, page),
     // 筛选抽屉挂在外层壳上：它是 fixed 遮罩，不跟记录列表一起滚。
     filterSheet.renderFilterSheet({
       h: h, React: React, C: C,

@@ -644,6 +644,22 @@ var require_sheet = __commonJS({
   }
 });
 
+// wb-shared:panel-host
+var require_panel_host = __commonJS({
+  "wb-shared:panel-host"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["panel-host"];
+  }
+});
+
 // packages/addons/salary/client/ui/styles.cjs
 var require_styles = __commonJS({
   "packages/addons/salary/client/ui/styles.cjs"(exports2, module2) {
@@ -715,11 +731,7 @@ var require_styles = __commonJS({
       ".wbsal-month-total{font-size:12px;color:var(--wb-muted)}",
       ".wbsal-month-total b{font-size:13px;color:var(--wb-text,inherit);font-variant-numeric:tabular-nums;margin-left:4px}",
       ".wbsal-table-wrap{border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);overflow:hidden}",
-      ".wbsal-table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}",
-      // 固定布局 + 定宽列：发薪日吃掉剩余宽度，实发固定、箭头固定，月份之间不会 1–2px 抖动。
-      ".wbsal-table th.wbsal-c-net,.wbsal-table td.wbsal-c-net{width:104px}",
-      ".wbsal-table th:last-child,.wbsal-table td:last-child{width:34px;padding-left:0;padding-right:8px;text-align:center}",
-      ".wbsal-record-row td{height:44px}",
+      ".wbsal-table{width:100%;border-collapse:collapse;font-size:12.5px}",
       ".wbsal-table th,.wbsal-table td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--wb-line);font-variant-numeric:tabular-nums;white-space:nowrap}",
       ".wbsal-table th{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--wb-muted);background:var(--wb-surface);padding-top:9px;padding-bottom:9px}",
       ".wbsal-table th:first-child,.wbsal-table td:first-child,.wbsal-table th.left,.wbsal-table td.left{text-align:left}",
@@ -917,19 +929,42 @@ var require_styles = __commonJS({
       ".wbsal-sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}",
       ".wbsal-sheet-foot .wbsal-btn{min-height:40px}",
       ".wbsal-sheet-foot .wbsal-btn.primary{flex:1}",
+      /* 窄档顶栏：一行只放「标题 + 年度入口 + ⋯」，搜索/筛选/口径都进抽屉。 */
+      ".wbsal-topbar{display:flex;align-items:center;gap:8px;padding:10px 12px 4px}",
+      ".wbsal-topbar-title{flex:1;min-width:0;font-size:15px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbsal-topbar-year{white-space:nowrap;font-variant-numeric:tabular-nums}",
+      ".wbsal-topbar-more{flex:none;width:34px;height:34px;justify-content:center;font-size:16px;line-height:1}",
+      /* 卡片流：一张卡只讲一件事（这一笔实发多少），点整张卡进抽屉看全部字段。 */
+      ".wbsal-cards{display:flex;flex-direction:column;gap:8px;padding:6px 12px 0}",
+      ".wbsal-card-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbsal-card-item:hover{background:var(--wb-surface)}",
+      ".wbsal-card-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbsal-card-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-end;text-align:right}",
+      ".wbsal-card-net{font-size:16px;font-weight:680;font-variant-numeric:tabular-nums;color:var(--wb-text,inherit)}",
+      ".wbsal-card-sub{font-size:11.5px;color:var(--wb-muted)}",
+      ".wbsal-card-arrow{flex:none;color:var(--wb-muted);font-size:16px;line-height:1}",
+      /* 抽屉里的单列选项列表（年度、口径）。 */
+      ".wbsal-pick-list{display:flex;flex-direction:column}",
+      ".wbsal-pick-item{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 16px;border:0;border-bottom:1px solid var(--wb-line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbsal-pick-item:last-child{border-bottom:0}",
+      ".wbsal-pick-item:hover{background:var(--wb-surface)}",
+      ".wbsal-pick-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
+      ".wbsal-pick-item.on{color:var(--wb-accent);font-weight:600}",
+      ".wbsal-pick-flag{margin-left:auto;font-size:12px;color:var(--wb-muted)}",
+      /* 整屏明细抽屉：单列、一次只看一条记录，动作条固定在 footer。 */
+      ".wbsal-drawer-body{display:flex;flex-direction:column;gap:14px;padding:14px 16px}",
+      ".wbsal-drawer-info{font-size:12px;line-height:1.6;color:var(--wb-muted)}",
+      ".wbsal-drawer-actions{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + var(--wb-safe-bottom,0px))}",
+      ".wbsal-drawer-actions .wbsal-btn{flex:1;min-height:44px;justify-content:center}",
       /* 分档：只跟容器宽度走（@container wbsal，容器是 .wbsal-shell）。
          桌面窄面板（viewport 1280、面板被侧栏挤到 390）与手机得到同一分档结论，
-         不再依赖宿主按 viewport 写的 [data-wb-lt*]。阈值与 ui/common.cjs 的 NARROW/MIDDLE 一致。 */
+         不再依赖宿主按 viewport 写的 [data-wb-lt*]。阈值与 ui/common.cjs 的 NARROW/MIDDLE 一致。
+         窄档（≤760）不再是「把表格压成三列」，而是整个列表换成卡片流：一块列表一件事，
+         点卡片推整屏抽屉看明细，筛选/年度/更多操作走底部抽屉（见 views/records.cjs）。 */
       "@container wbsal (max-width:1100px){.wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      "@container wbsal (max-width:900px){.wbsal-table th.hide-md,.wbsal-table td.hide-md{display:none}}",
-      // ≤760：表格收成三列（发薪日/实发/箭头），月头吸顶，弹窗改整屏，工具条收成一行。
-      "@container wbsal (max-width:760px){.wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}.wbsal-toolbar{padding:10px 12px;gap:8px;align-items:center;flex-wrap:wrap}.wbsal-toolbar .wbsal-field{gap:2px;flex:0 0 auto}.wbsal-toolbar .wbsal-input{height:30px;padding:4px 8px}.wbsal-filter-field{display:none}.wbsal-filter-open{display:inline-flex}.wbsal-toolbar-count{display:none}.wbsal-chips{display:flex}.wbsal-opt{display:none}.wbsal-month{position:sticky;top:0;z-index:2;flex-wrap:wrap;gap:2px;padding:6px 10px;background:var(--wb-card);border-bottom:1px solid var(--wb-line)}.wbsal-table-wrap{border-radius:10px}.wbsal-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wbsal-chart{height:170px}.wbsal-detail-foot{flex-direction:column;align-items:flex-start}.wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}.wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}.wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}.wbsal-mask{padding:0;overflow:hidden;align-items:center}.wbsal-modal.wbsal-modal{width:100%;max-width:none;margin:0}.wbsal-form-modal .wbctl-dialog-foot{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}.wbsal-toolbar-plain{padding:0;justify-content:flex-end}.wbsal-toolbar-plain .wbsal-toolbar-end{width:100%;justify-content:flex-end;gap:8px}.wbsal-section-head{flex-wrap:wrap}.wbsal-metric-wrap,.wbsal-chips{flex-wrap:wrap}.wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}}",
-      // ≤640：结算/用工类型两列让位给金额；列头压缩但保留 th 语义。
-      "@container wbsal (max-width:640px){.wbsal-c-cycle,.wbsal-c-emp{display:none}.wbsal-table thead th{padding:6px 10px;font-size:11px}.wbsal-table td{padding:10px}.wbsal-table th:first-child,.wbsal-table td:first-child{padding-left:10px}.wbsal-toolbar{flex-direction:row;align-items:center;gap:8px}.wbsal-toolbar .wbsal-field{width:auto}.wbsal-month-total{font-size:11.5px}}",
-      // ≤520：展开明细两列、提示卡收窄并做左右钳制、金额仍右对齐 tabular-nums。
-      "@container wbsal (max-width:520px){.wbsal-detail{grid-template-columns:minmax(0,1fr);gap:14px 18px}.wbsal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}.wbsal-fields div{padding-bottom:3px}.wbsal-card{padding:12px 14px}.wbsal-kpi strong{font-size:20px}.wbsal-section-head h3{font-size:13px}.wbsal-tip{min-width:148px}.wbsal-tip.is-left{transform:none}.wbsal-net{font-size:14px}.wbsal-toolbar .wbsal-input{width:88px}.wbsal-month-total b{font-size:12.5px}}",
-      // ≤420：320 小屏再收一档，工具条与表格都以「放得下」为准。
-      "@container wbsal (max-width:420px){.wbsal-page{gap:10px}.wbsal-toolbar{padding:8px 10px}.wbsal-toolbar .wbsal-input{width:80px}.wbsal-btn{padding:6px 9px}.wbsal-table th.wbsal-c-net,.wbsal-table td.wbsal-c-net{width:96px}.wbsal-month-title strong{font-size:12.5px}.wbsal-kpi strong{font-size:18px}}"
+      "@container wbsal (max-width:760px){.wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}.wbsal-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wbsal-chart{height:170px}.wbsal-detail-foot{flex-direction:column;align-items:flex-start}.wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}.wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}.wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}.wbsal-mask{padding:0;overflow:hidden;align-items:center}.wbsal-modal.wbsal-modal{width:100%;max-width:none;margin:0}.wbsal-form-modal .wbctl-dialog-foot{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}.wbsal-section-head{flex-wrap:wrap}.wbsal-metric-wrap,.wbsal-chips{flex-wrap:wrap}.wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}}",
+      // ≤520：提示卡收窄并做左右钳制；卡片金额保持 tabular-nums 右对齐。
+      "@container wbsal (max-width:520px){.wbsal-card{padding:12px 14px}.wbsal-kpi strong{font-size:20px}.wbsal-section-head h3{font-size:13px}.wbsal-tip{min-width:148px}.wbsal-tip.is-left{transform:none}.wbsal-card-net{font-size:17px}}"
     ];
     var DATE = require_date_picker_styles()("wbsal");
     var AMOUNT = [
@@ -948,7 +983,7 @@ var require_styles = __commonJS({
       require_number_field().styles,
       // 窄档整屏弹窗（overlay 的 sheet 模式）与筛选面板底部抽屉的共享样式，必须一并注入，
       // 否则「铺满整屏」只剩九成高度、抽屉抓手与安全区也丢失。
-      [require_overlay().sheetStyles, require_sheet().styles]
+      [require_overlay().sheetStyles, require_sheet().styles, require_panel_host().styles]
     ).join("\n");
   }
 });
@@ -1445,9 +1480,15 @@ var require_stats = __commonJS({
       var ch = React.useMemo(function() {
         return charts.makeCharts("wbsalc");
       }, []);
+      var panelHost = require_panel_host();
       var shellRef = React.useRef ? React.useRef(null) : { current: null };
       var boxWidth = C.useBoxWidth(React, shellRef);
-      var narrow = boxWidth > 0 && boxWidth <= C.NARROW;
+      var displayWidth = props.display && Number(props.display.width) || 0;
+      var measured = boxWidth || displayWidth;
+      var narrow = measured > 0 && measured <= C.NARROW;
+      var storeRef = React.useRef ? React.useRef(null) : { current: null };
+      if (!storeRef.current) storeRef.current = panelHost.createStore();
+      var panels = storeRef.current;
       var axisLeft = narrow ? 44 : 60;
       var yearState = React.useState(props.initialYear || (/* @__PURE__ */ new Date()).getFullYear());
       var year = yearState[0], setYear = yearState[1];
@@ -1948,52 +1989,132 @@ var require_stats = __commonJS({
         }
         body = h("div", { className: "wbsal-stack" }, sections);
       }
+      var yearChoices = [year - 2, year - 1, year, year + 1];
+      var basisChoices = [["arrival", "\u6309\u5230\u8D26\u6708"], ["income", "\u6309\u6240\u5C5E\u6708"]];
+      var amountChoices = [["net", "\u5B9E\u53D1"], ["gross", "\u5E94\u53D1"]];
+      function openYearPanel() {
+        panels.push({
+          id: "stats-year",
+          kind: "bottom",
+          title: "\u5E74\u4EFD",
+          render: function(ctx) {
+            return h("div", { className: "wbsal-pick-list" }, yearChoices.map(function(value) {
+              return h("button", {
+                key: value,
+                type: "button",
+                className: "wbsal-pick-item" + (value === year ? " on" : ""),
+                onClick: function() {
+                  setYear(value);
+                  ctx.close();
+                }
+              }, value + " \u5E74", value === year ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
+            }));
+          }
+        });
+      }
+      function openCaliberPanel() {
+        panels.push({
+          id: "stats-caliber",
+          kind: "bottom",
+          title: "\u7EDF\u8BA1\u53E3\u5F84",
+          render: function(ctx) {
+            return h(
+              "div",
+              { className: "wbsal-drawer-body" },
+              h("div", { className: "wbsal-sheet-label" }, "\u5DE5\u8D44\u5F52\u6708"),
+              h("div", { className: "wbsal-pick-list" }, basisChoices.map(function(option) {
+                return h("button", {
+                  key: option[0],
+                  type: "button",
+                  className: "wbsal-pick-item" + (basis === option[0] ? " on" : ""),
+                  onClick: function() {
+                    setBasis(option[0]);
+                    hoverState[1](null);
+                    socialHoverState[1](null);
+                  }
+                }, option[1], basis === option[0] ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
+              })),
+              h("div", { className: "wbsal-sheet-label" }, "\u8D8B\u52BF\u91D1\u989D"),
+              h("div", { className: "wbsal-pick-list" }, amountChoices.map(function(option) {
+                return h("button", {
+                  key: option[0],
+                  type: "button",
+                  className: "wbsal-pick-item" + (amount === option[0] ? " on" : ""),
+                  onClick: function() {
+                    setAmount(option[0]);
+                  }
+                }, option[1], amount === option[0] ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
+              }))
+            );
+          },
+          footer: function(ctx) {
+            return h(
+              "div",
+              { className: "wbsal-drawer-actions" },
+              h(C.Btn, { h, kind: "primary", onClick: function() {
+                ctx.close();
+              } }, "\u5B8C\u6210")
+            );
+          }
+        });
+      }
+      var toolbar = narrow ? h(
+        "div",
+        { className: "wbsal-topbar" },
+        h("div", { className: "wbsal-topbar-title" }, "\u5DE5\u8D44\u7EDF\u8BA1"),
+        h(C.Btn, { h, className: "wbsal-topbar-year", onClick: openYearPanel, "aria-label": "\u9009\u62E9\u5E74\u4EFD" }, year + " \u5E74 \u25BE"),
+        h(C.Btn, { h, className: "wbsal-topbar-more", onClick: openCaliberPanel, "aria-label": "\u7EDF\u8BA1\u53E3\u5F84" }, "\u22EF")
+      ) : h(
+        "div",
+        { className: "wbsal-toolbar wbsal-toolbar-plain" },
+        h(
+          "div",
+          { className: "wbsal-toolbar-end" },
+          h(
+            "div",
+            { className: "wbsal-metric", role: "group", "aria-label": "\u5DE5\u8D44\u5F52\u6708\u53E3\u5F84" },
+            [["arrival", "\u6309\u5230\u8D26\u6708"], ["income", "\u6309\u6240\u5C5E\u6708"]].map(function(option) {
+              return h("button", {
+                key: option[0],
+                type: "button",
+                "aria-pressed": basis === option[0],
+                className: basis === option[0] ? "on" : "",
+                onClick: function() {
+                  setBasis(option[0]);
+                  hoverState[1](null);
+                  socialHoverState[1](null);
+                }
+              }, option[1]);
+            })
+          ),
+          P.segGroup(h, [["net", "\u5B9E\u53D1"], ["gross", "\u5E94\u53D1"]], amount, setAmount, "\u8D8B\u52BF\u91D1\u989D\u53E3\u5F84"),
+          h(
+            "div",
+            { className: "wbsal-seg" },
+            h(C.Btn, { h, kind: "ghost", onClick: function() {
+              setYear(Math.max(2e3, year - 1));
+            } }, "\u2039"),
+            h("span", { className: "wbsal-seg-year" }, year + " \u5E74"),
+            h(C.Btn, { h, kind: "ghost", onClick: function() {
+              setYear(Math.min(2100, year + 1));
+            } }, "\u203A")
+          )
+        )
+      );
       return h(
         "div",
         { className: "wbsal-shell", ref: shellRef },
         h(
-          "div",
-          { className: "wbsal-page" },
+          panelHost.PanelHost,
+          { h, React, store: panels },
           h(
             "div",
-            { className: "wbsal-toolbar wbsal-toolbar-plain" },
-            h(
-              "div",
-              { className: "wbsal-toolbar-end" },
-              h(
-                "div",
-                { className: "wbsal-metric", role: "group", "aria-label": "\u5DE5\u8D44\u5F52\u6708\u53E3\u5F84" },
-                [["arrival", "\u6309\u5230\u8D26\u6708"], ["income", "\u6309\u6240\u5C5E\u6708"]].map(function(option) {
-                  return h("button", {
-                    key: option[0],
-                    type: "button",
-                    "aria-pressed": basis === option[0],
-                    className: basis === option[0] ? "on" : "",
-                    onClick: function() {
-                      setBasis(option[0]);
-                      hoverState[1](null);
-                      socialHoverState[1](null);
-                    }
-                  }, option[1]);
-                })
-              ),
-              P.segGroup(h, [["net", "\u5B9E\u53D1"], ["gross", "\u5E94\u53D1"]], amount, setAmount, "\u8D8B\u52BF\u91D1\u989D\u53E3\u5F84"),
-              h(
-                "div",
-                { className: "wbsal-seg" },
-                h(C.Btn, { h, kind: "ghost", onClick: function() {
-                  setYear(Math.max(2e3, year - 1));
-                } }, "\u2039"),
-                h("span", { className: "wbsal-seg-year" }, year + " \u5E74"),
-                h(C.Btn, { h, kind: "ghost", onClick: function() {
-                  setYear(Math.min(2100, year + 1));
-                } }, "\u203A")
-              )
-            )
-          ),
-          basis === "income" && data && data.year === year && data.basis === basis && data.unassignedRecords > 0 ? h(C.Notice, { h, text: "\u5168\u90E8\u5E74\u4EFD\u5171 " + data.unassignedRecords + " \u7B14\u5DE5\u8D44\u672A\u586B\u5199\u6240\u5C5E\u671F\uFF0C\u672A\u8BA1\u5165\u6240\u5C5E\u6708\u7EDF\u8BA1\u3002" }) : null,
-          data && (data.year !== year || data.basis !== basis) ? null : body,
-          load.error ? h(C.Notice, { h, kind: "error", text: load.error }) : null
+            { className: "wbsal-page" },
+            toolbar,
+            basis === "income" && data && data.year === year && data.basis === basis && data.unassignedRecords > 0 ? h(C.Notice, { h, text: "\u5168\u90E8\u5E74\u4EFD\u5171 " + data.unassignedRecords + " \u7B14\u5DE5\u8D44\u672A\u586B\u5199\u6240\u5C5E\u671F\uFF0C\u672A\u8BA1\u5165\u6240\u5C5E\u6708\u7EDF\u8BA1\u3002" }) : null,
+            data && (data.year !== year || data.basis !== basis) ? null : body,
+            load.error ? h(C.Notice, { h, kind: "error", text: load.error }) : null
+          )
         )
       );
     };
@@ -2013,6 +2134,205 @@ var require_dropdown_select = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
+  }
+});
+
+// packages/addons/salary/client/views/records-narrow.cjs
+var require_records_narrow = __commonJS({
+  "packages/addons/salary/client/views/records-narrow.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createNarrow(source) {
+      var h = source.h, C = source.C, F = source.F, panels = source.panels;
+      function pickList(options, active, onPick) {
+        return h("div", { className: "wbsal-pick-list" }, options.map(function(option) {
+          return h(
+            "button",
+            {
+              key: option.value || "all",
+              type: "button",
+              className: "wbsal-pick-item" + (option.value === active ? " on" : ""),
+              onClick: function() {
+                onPick(option.value);
+              }
+            },
+            option.label,
+            option.value === active ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null
+          );
+        }));
+      }
+      function openYearPanel() {
+        panels.push({
+          id: "year",
+          kind: "bottom",
+          title: "\u5E74\u4EFD",
+          render: function(ctx) {
+            return pickList(source.yearOptions.map(function(value) {
+              return { value, label: value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD" };
+            }), source.filter.year, function(value) {
+              source.setFilter(Object.assign({}, source.filter, { year: value }));
+              ctx.close();
+            });
+          }
+        });
+      }
+      function openMorePanel() {
+        panels.push({
+          id: "more",
+          kind: "bottom",
+          title: "\u66F4\u591A\u64CD\u4F5C",
+          render: function(ctx) {
+            return h(
+              "div",
+              { className: "wbsal-pick-list" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "wbsal-pick-item",
+                  onClick: function() {
+                    ctx.close();
+                    source.openFilters();
+                  }
+                },
+                "\u7B5B\u9009",
+                source.activeFilters.length ? h("span", { className: "wbsal-pick-flag" }, "\u5DF2\u542F\u7528 " + source.activeFilters.length + " \u9879") : null
+              ),
+              source.activeFilters.length ? h("button", {
+                type: "button",
+                className: "wbsal-pick-item",
+                onClick: function() {
+                  ctx.close();
+                  source.setFilter(Object.assign({}, source.filter, { cycle: "", employmentType: "" }));
+                }
+              }, "\u6E05\u9664\u7B5B\u9009") : null,
+              h("button", {
+                type: "button",
+                className: "wbsal-pick-item",
+                onClick: function() {
+                  ctx.close();
+                  source.openCreate();
+                }
+              }, "\u8BB0\u4E00\u7B14\u5DE5\u8D44")
+            );
+          }
+        });
+      }
+      function openDetailPanel(item) {
+        var panelId = "detail-" + item.id;
+        panels.push({
+          id: panelId,
+          kind: "full",
+          title: F.monthLabel(item.payDate) + " \xB7 " + F.money(item.netPay),
+          // 删除二次确认记在面板自己身上：点「删除」时替换面板即可重渲染，不依赖组件层 state。
+          confirm: false,
+          render: function() {
+            return h(
+              "div",
+              { className: "wbsal-drawer-body" },
+              h(
+                "div",
+                { className: "wbsal-drawer-info" },
+                "\u5230\u8D26\u65E5 " + item.payDate + "\uFF08" + F.weekday(item.payDate) + "\uFF09 \xB7 " + (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 " + F.employmentLabel(item.employmentType) + (item.incomePeriod ? " \xB7 \u6240\u5C5E\u671F " + F.monthLabel(item.incomePeriod) : "") + (item.note ? " \xB7 \u5907\u6CE8 " + item.note : "")
+              ),
+              source.detailBlocks(item)
+            );
+          },
+          footer: function(ctx) {
+            var panel = ctx.panel;
+            return h(
+              "div",
+              { className: "wbsal-drawer-actions" },
+              panel.confirm ? [
+                h(C.Btn, {
+                  key: "confirm",
+                  h,
+                  kind: "danger",
+                  onClick: function() {
+                    panels.pop(panelId);
+                    source.remove(item.id);
+                  }
+                }, "\u786E\u8BA4\u5220\u9664"),
+                h(C.Btn, {
+                  key: "cancel",
+                  h,
+                  kind: "ghost",
+                  onClick: function() {
+                    panel.confirm = false;
+                    panels.replace(panel);
+                  }
+                }, "\u53D6\u6D88")
+              ] : [
+                h(C.Btn, {
+                  key: "edit",
+                  h,
+                  onClick: function() {
+                    panels.pop(panelId);
+                    source.openEdit(item);
+                  }
+                }, "\u7F16\u8F91"),
+                h(C.Btn, {
+                  key: "remove",
+                  h,
+                  kind: "danger",
+                  onClick: function() {
+                    panel.confirm = true;
+                    panels.replace(panel);
+                  }
+                }, "\u5220\u9664"),
+                h(C.Btn, { key: "close", h, kind: "ghost", onClick: function() {
+                  ctx.close();
+                } }, "\u5173\u95ED")
+              ]
+            );
+          }
+        });
+      }
+      function renderCards() {
+        return h("div", { className: "wbsal-months" }, source.periods.map(function(period) {
+          var rows = source.groups[period];
+          var sum = rows.reduce(function(acc, item) {
+            return acc + (Number(item.netPay) || 0);
+          }, 0);
+          return h(
+            "section",
+            { key: period },
+            h(
+              "div",
+              { className: "wbsal-month" },
+              h(
+                "div",
+                { className: "wbsal-month-title" },
+                h("strong", null, F.monthLabel(period)),
+                h("span", null, rows.length + " \u7B14")
+              ),
+              h("div", { className: "wbsal-month-total" }, "\u5B9E\u53D1\u5408\u8BA1", h("b", null, F.money(sum)))
+            ),
+            h("div", { className: "wbsal-cards" }, rows.map(function(item) {
+              return h(
+                "button",
+                {
+                  key: item.id,
+                  type: "button",
+                  className: "wbsal-card-item",
+                  "aria-label": item.payDate + " " + F.money(item.netPay) + "\uFF0C\u67E5\u770B\u660E\u7EC6",
+                  onClick: function() {
+                    openDetailPanel(item);
+                  }
+                },
+                h(
+                  "span",
+                  { className: "wbsal-card-main" },
+                  h("span", { className: "wbsal-card-net" }, F.money(item.netPay)),
+                  h("span", { className: "wbsal-card-sub" }, (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 " + F.employmentLabel(item.employmentType))
+                ),
+                h("span", { className: "wbsal-card-arrow", "aria-hidden": "true" }, "\u203A")
+              );
+            }))
+          );
+        }));
+      }
+      return { openYearPanel, openMorePanel, openDetailPanel, renderCards };
+    };
   }
 });
 
@@ -2128,6 +2448,8 @@ var require_records = __commonJS({
     "use strict";
     var DS = require_dropdown_select();
     var staged = require_staged_dialog();
+    var panelHost = require_panel_host();
+    var createNarrowView = require_records_narrow();
     var filterSheet = require_records_filter();
     var salaryCommon = require_common();
     var salaryIcons = require_icons2();
@@ -2194,7 +2516,12 @@ var require_records = __commonJS({
       var moneyInvalid = Object.keys(badKeys).length > 0;
       var shellRef = React.useRef ? React.useRef(null) : { current: null };
       var boxWidth = C.useBoxWidth(React, shellRef);
-      var narrow = boxWidth > 0 && boxWidth <= C.MIDDLE;
+      var displayWidth = props.display && Number(props.display.width) || 0;
+      var measured = boxWidth || displayWidth;
+      var narrow = measured > 0 && measured <= C.MIDDLE;
+      var storeRef = React.useRef ? React.useRef(null) : { current: null };
+      if (!storeRef.current) storeRef.current = panelHost.createStore();
+      var panels = storeRef.current;
       var filterOpenState = React.useState(false);
       var filterOpen = filterOpenState[0], setFilterOpen = filterOpenState[1];
       var draftState = React.useState({ cycle: "", employmentType: "" });
@@ -2599,7 +2926,7 @@ var require_records = __commonJS({
           ]
         });
       }
-      function renderDetail(item) {
+      function detailBlocks(item) {
         var blocks = F.GROUPS.map(function(group) {
           return h(
             "div",
@@ -2623,10 +2950,13 @@ var require_records = __commonJS({
             h("div", { className: "wbsal-field-sum" }, h("span", null, "\u5B9E\u53D1\u5DE5\u8D44"), h("b", null, F.money(item.netPay)))
           )
         ));
+        return blocks;
+      }
+      function renderDetail(item) {
         return h(
           "div",
           { className: "wbsal-detail" },
-          blocks,
+          detailBlocks(item),
           h(
             "div",
             { className: "wbsal-detail-foot" },
@@ -2720,6 +3050,8 @@ var require_records = __commonJS({
             h(C.Btn, { h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "\u8BB0\u8D26", { short: true }))
           )
         );
+      } else if (narrow) {
+        body = null;
       } else {
         body = h("div", { className: "wbsal-months" }, periods.map(function(period) {
           var rows = groups[period];
@@ -2768,77 +3100,107 @@ var require_records = __commonJS({
       if (filter.cycle) activeFilters.push({ key: "cycle", label: filter.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3" });
       if (filter.employmentType) activeFilters.push({ key: "employmentType", label: F.employmentLabel(filter.employmentType) });
       var filterChanged = draftFilter.cycle !== filter.cycle || draftFilter.employmentType !== filter.employmentType;
+      var narrowView = createNarrowView({
+        h,
+        C,
+        F,
+        panels,
+        groups,
+        periods,
+        detailBlocks,
+        openEdit,
+        remove,
+        openFilters,
+        openCreate,
+        filter,
+        setFilter,
+        yearOptions,
+        activeFilters
+      });
+      if (narrow && !list.loading && !list.error && items.length > 0) body = narrowView.renderCards();
+      var wideToolbar = h(
+        "div",
+        { className: "wbsal-toolbar" },
+        h("div", { className: "wbsal-year" }, h(C.Field, { h, label: "\u5E74\u4EFD" }, h(
+          DS.Select,
+          { className: "wbsal-input", value: filter.year, onChange: function(e) {
+            setFilter(Object.assign({}, filter, { year: e.target.value }));
+          } },
+          yearOptions.map(function(value) {
+            return h("option", { key: value || "all", value }, value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD");
+          })
+        ))),
+        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7ED3\u7B97\u65B9\u5F0F" }, h(
+          DS.Select,
+          { className: "wbsal-input", value: filter.cycle, onChange: function(e) {
+            setFilter(Object.assign({}, filter, { cycle: e.target.value }));
+          } },
+          h("option", { value: "" }, "\u5168\u90E8"),
+          h("option", { value: "monthly" }, "\u6708\u7ED3"),
+          h("option", { value: "daily" }, "\u65E5\u7ED3")
+        ))),
+        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7528\u5DE5\u7C7B\u578B" }, h(
+          DS.Select,
+          { className: "wbsal-input", value: filter.employmentType, onChange: function(e) {
+            setFilter(Object.assign({}, filter, { employmentType: e.target.value }));
+          } },
+          h("option", { value: "" }, "\u5168\u90E8"),
+          F.EMPLOYMENT_TYPES.slice(1).map(function(t) {
+            return h("option", { key: t.value, value: t.value }, t.label);
+          })
+        ))),
+        h(
+          "div",
+          { className: "wbsal-toolbar-end" },
+          h("span", { className: "wbsal-toolbar-count" }, "\u5171 ", h("b", null, total), " \u7B14"),
+          h(C.Btn, { h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "\u8BB0\u8D26", { short: true }))
+        )
+      );
+      var toolbar = narrow ? h(
+        "div",
+        { className: "wbsal-topbar" },
+        h("div", { className: "wbsal-topbar-title" }, "\u5DE5\u8D44\u8BB0\u5F55"),
+        h(C.Btn, {
+          h,
+          className: "wbsal-topbar-year",
+          onClick: narrowView.openYearPanel,
+          "aria-label": "\u9009\u62E9\u5E74\u4EFD"
+        }, (filter.year ? filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD") + " \u25BE"),
+        h(C.Btn, {
+          h,
+          className: "wbsal-topbar-more",
+          onClick: narrowView.openMorePanel,
+          "aria-label": "\u66F4\u591A\u64CD\u4F5C"
+        }, "\u22EF")
+      ) : wideToolbar;
+      var page = h(
+        "div",
+        { className: "wbsal-page" },
+        toolbar,
+        // 筛选态 chip：点 × 立即移除并重取，超过两个自动换行，不横滑。
+        activeFilters.length ? h("div", { className: "wbsal-chips" }, activeFilters.map(function(item) {
+          return h(
+            "span",
+            { key: item.key, className: "wbsal-chip" },
+            item.label,
+            h("button", {
+              type: "button",
+              className: "wbsal-chip-x",
+              "aria-label": "\u79FB\u9664\u7B5B\u9009\uFF1A" + item.label,
+              onClick: function() {
+                clearFilter(item.key);
+              }
+            }, "\xD7")
+          );
+        })) : null,
+        h(C.Notice, { h, kind: msg && msg.kind, text: msg && !form ? msg.text : "" }),
+        body,
+        form ? renderModal() : null
+      );
       return h(
         "div",
         { className: "wbsal-shell", ref: shellRef },
-        h(
-          "div",
-          { className: "wbsal-page" },
-          h(
-            "div",
-            { className: "wbsal-toolbar" },
-            h("div", { className: "wbsal-year" }, h(C.Field, { h, label: "\u5E74\u4EFD" }, h(
-              DS.Select,
-              { className: "wbsal-input", value: filter.year, onChange: function(e) {
-                setFilter(Object.assign({}, filter, { year: e.target.value }));
-              } },
-              yearOptions.map(function(value) {
-                return h("option", { key: value || "all", value }, value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD");
-              })
-            ))),
-            h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7ED3\u7B97\u65B9\u5F0F" }, h(
-              DS.Select,
-              { className: "wbsal-input", value: filter.cycle, onChange: function(e) {
-                setFilter(Object.assign({}, filter, { cycle: e.target.value }));
-              } },
-              h("option", { value: "" }, "\u5168\u90E8"),
-              h("option", { value: "monthly" }, "\u6708\u7ED3"),
-              h("option", { value: "daily" }, "\u65E5\u7ED3")
-            ))),
-            h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7528\u5DE5\u7C7B\u578B" }, h(
-              DS.Select,
-              { className: "wbsal-input", value: filter.employmentType, onChange: function(e) {
-                setFilter(Object.assign({}, filter, { employmentType: e.target.value }));
-              } },
-              h("option", { value: "" }, "\u5168\u90E8"),
-              F.EMPLOYMENT_TYPES.slice(1).map(function(t) {
-                return h("option", { key: t.value, value: t.value }, t.label);
-              })
-            ))),
-            h(
-              "div",
-              { className: "wbsal-toolbar-end" },
-              h("span", { className: "wbsal-toolbar-count" }, "\u5171 ", h("b", null, total), " \u7B14"),
-              // 窄档用这个按钮替掉两个筛选下拉，宽度不跟着选项数变。
-              h(C.Btn, {
-                h,
-                className: "wbsal-filter-open",
-                onClick: openFilters,
-                "aria-label": activeFilters.length ? "\u7B5B\u9009\uFF0C\u5DF2\u542F\u7528 " + activeFilters.length + " \u9879" : "\u7B5B\u9009"
-              }, "\u7B5B\u9009", activeFilters.length ? h("span", { className: "wbsal-filter-count" }, " \xB7 " + activeFilters.length) : null),
-              h(C.Btn, { h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "\u8BB0\u8D26", { short: true }))
-            )
-          ),
-          // 筛选态 chip：点 × 立即移除并重取，超过两个自动换行，不横滑。
-          activeFilters.length ? h("div", { className: "wbsal-chips" }, activeFilters.map(function(item) {
-            return h(
-              "span",
-              { key: item.key, className: "wbsal-chip" },
-              item.label,
-              h("button", {
-                type: "button",
-                className: "wbsal-chip-x",
-                "aria-label": "\u79FB\u9664\u7B5B\u9009\uFF1A" + item.label,
-                onClick: function() {
-                  clearFilter(item.key);
-                }
-              }, "\xD7")
-            );
-          })) : null,
-          h(C.Notice, { h, kind: msg && msg.kind, text: msg && !form ? msg.text : "" }),
-          body,
-          form ? renderModal() : null
-        ),
+        h(panelHost.PanelHost, { h, React, store: panels }, page),
         // 筛选抽屉挂在外层壳上：它是 fixed 遮罩，不跟记录列表一起滚。
         filterSheet.renderFilterSheet({
           h,
@@ -2895,7 +3257,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-salary",
-    version: "0.4.30",
+    version: "0.4.31",
     icon: GLYPHS["wallet"],
     views: [
       { id: "stats", icon: tabIcon("stats"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: withProps(require_stats(), "\u7EDF\u8BA1") },
