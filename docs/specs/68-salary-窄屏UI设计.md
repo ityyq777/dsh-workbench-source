@@ -881,7 +881,7 @@ T1/T2 也建议单独提交——它们会同时改变宽档的滚动行为，�
 | 5 | 月头吸顶 | **吸顶**（`sticky top:0`，列头不吸顶） | 都不吸顶 | **A**。一屏 14 行跨 3–4 个月，不吸顶就永远不知道当前是哪个月；两层吸顶会固定吃掉 48px（占 844 的 5.7%），所以只吸月头 |
 | 6 | 分档机制 | **迁到 `@container wbsal`**（覆盖桌面窄面板） | 保留 `[data-wb-lt*]`（只管 viewport） | **A**。工资最常坏的场景就是窄面板；`data-wb-lt*` 由 viewport 派生，面板挤窄不响应，7 列会被直接裁掉。若采纳 A，`ui/styles.cjs` 里现有四档要一次性迁完，不留两套 |
 
-## 落地状态（2026-12，salary 0.4.32）
+## 落地状态（2026-12，salary 0.4.33）
 
 - **已实现**：`display/variant/density/active` 经共享 `view-props.cjs` 透传；`.wbsal-shell`
   承担 `@container wbsal`，`.wbsal-page` 是唯一滚动叶子；阶梯迁到 1100/760/520 三档，
@@ -905,3 +905,13 @@ T1/T2 也建议单独提交——它们会同时改变宽档的滚动行为，�
   统计页 `views/stats.cjs` 与 `stats-parts.cjs` 各留一处 `getBoundingClientRect()`，
   只用于把触屏 `pointerdown` 的 `clientX` 换算成图表 x 坐标（取事件目标的 rect），
   不是量容器定形态，形态审计不拦。
+- **拆壳（0.4.33 补，取代上一条的形态判定）**：0.4.32 那版三条变体全指同一个 `RecordsView`，
+  靠 `levelOf(variant)` 在壳里分叉，`@container wbsal` 再改列数。本轮改成一段一壳：
+  `records` 是宽档（8 列表格）+ `mid`(≤899，6 列) + `short`(maxHeight 560 且 minWidth 760，
+  5 列 + 紧凑顶栏) + `compact`(≤759，两列卡片 + 底部抽屉) + `narrow`(≤519，单列卡片 + 整屏
+  抽屉)；`stats` 同样四档（KPI 4/3/2 列），`narrow` 的年份与口径走底部抽屉。`short` 用两个叶子
+  拿更高分，手机横屏 844×390 与矮窗 1280×520 命它，纯窄屏仍落 `narrow`。
+  金额列右对齐与 `tabular-nums` 有断言守住。状态（年份、筛选、选中、表单、滚动、抽屉栈、
+  图表开关）进模块级 store，换壳不重发请求。`@container wbsal` 与 `[data-wb-lt*]` 只剩像素
+  细节，改列数的活交给 `.wbsal-shell-*`/`.wbsal-detail-2/4`/`.wbsal-kpis-3`/`.wbsal-cards-2`
+  这些壳独有类名。

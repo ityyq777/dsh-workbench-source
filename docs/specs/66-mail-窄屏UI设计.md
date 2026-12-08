@@ -865,7 +865,7 @@ pnpm test:mail
 - iOS Safari 上 `a.download` 与 iframe `min-width` 横滑的真实表现需实机；某 WebView 上报
   `pointer:"fine"` + 宽度 980 时 `isCompact` 会错进宽档，这属于 61 §5.2 的描述符层，不是 mail 的补丁。
 
-## 落地状态（2026-12，mail 0.14.1）
+## 落地状态（2026-12，mail 0.15.0）
 
 - **已实现**：`withProps` 改走共享 `view-props.cjs`，`display` 恢复透传到视图
   （本稿 §2 指出的断链是这轮的第一件事）；窄档顶栏一行，只有当前文件夹、搜索、
@@ -878,9 +878,17 @@ pnpm test:mail
   `{ id: "compact", when: { maxWidth: 899 }, component: <同一入口组件> }`，899 只在声明里出现
   一次、与 `[data-wb-lt900]` 同档；视图内 `var compact = props.variant === "compact"`，
   `DV.isCompact` 与 `isCompactMode` 导出、`ui/styles.cjs` 里把三栏压成一栏的
-  `[data-wb-lt900] .wbml-layout{flex-direction:column}` 一并删除。变体仍指回同一个入口，
-  `Inbox` 不重挂，草稿与已选邮件都在。
-- **闸门**：`packages/addons/mail/test/narrow-shell.test.mjs`（真注册 + 真渲染）与
+  `[data-wb-lt900] .wbml-layout{flex-direction:column}` 一并删除。
+  ~~变体仍指回同一个入口，`Inbox` 不重挂~~（这条口径已废止，见下一条）。
+- **拆壳（0.15.0 补，取代上一条的形态判定）**：0.14.1 那版四条档位仍共用一个入口，壳里靠
+  `[data-wb-lt1180/900/760/600]` 与 `@container mail-list` 改结构，形态审计一次报出 10 条。
+  本轮改成四档四个独立壳：`MessagesView`（宽档，三栏 + 宽行五列）、`MessagesMid`（≤899，两栏、
+  详情单列满宽）、`MessagesCompact`（≤759，屏幕式）、`MessagesNarrow`（≤519，一行一封无摘要）；
+  写信同样四档（`ComposeView` 两栏 / `ComposeMid` 堆叠留标题 / `ComposeCompact` 堆叠去标题 /
+  `ComposeNarrow` 屏幕式带底栏）。数据入口收敛到 `views/shell/session.cjs`，状态（筛选、选中、
+  搜索、滚动、抽屉栈、草稿 key）挂在 `api` 上并经 `Query` 缓存，换壳从缓存出数不重发请求；
+  行、工具条、屏壳、阅读面板抽进 `views/shell/parts.cjs`，写信编辑器只此一份。
+  `[data-wb-lt*]` 与 `@container` 已无一条改结构的规则。- **闸门**：`packages/addons/mail/test/narrow-shell.test.mjs`（真注册 + 真渲染）与
   `scripts/test-mail-compact.mjs`（顶栏一行三件、chip 与搜索框为 0、未读在抽屉里）
   都已串进 `pnpm test:mail`；前者另有两条反证——`display` 给 1280 宽也不许判回宽档、
   variant 缺省时仍渲染三栏。
