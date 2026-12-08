@@ -869,7 +869,7 @@ pnpm test:vault-lock   # 锁定判定与 fail-closed 行为
 | 7 | 组详情「关联对象」用全屏面板还是折叠在段内 | **全屏面板**：三列表格在 390 必然溢出，折叠在段内会让组长到需要二次滚动 |
 | 8 | 站点插槽在窄档是否需要在 sites 的「更多」里 | **跟随 sites 的决定**，vault 不新增入口、不改 sites（属主侧不解析来源） |
 
-## 落地状态（2026-12，vault 0.9.3）
+## 落地状态（2026-12，vault 0.9.4）
 
 - **P0 安全前置：已完成**。`ui/reveal.cjs` 重写为 30 秒自动隐藏 + 可见倒计时 +
   「继续显示」续期；复制后提供清空剪贴板；`visibilitychange` 隐藏后立即收回；
@@ -890,6 +890,13 @@ pnpm test:vault-lock   # 锁定判定与 fail-closed 行为
 - **P4 部分完成**：层级、`dvh` 高度、面板 dialog 已改；`staged-dialog` 的表单弹窗仍在
   overlay 层（属共享件，插件内改会变成第二份实现），软键盘遮挡底栏未做真机验证。
 - **P5 部分完成**：状态页长文已折进 `Disclosure`；设置页只靠全局单列规则，没有独立窄档线框。
+- **0.9.4 修窄档裁决**：0.9.3 的变体按 `narrow → compact → mid` 写，而宿主
+  `packages/addons/lib/display-variants.cjs` 的 `resolveVariant` 对同分变体是「后写者胜」，
+  三档共用 `maxWidth` 一个谓词，最宽的 `mid` 反而最后命中——390px 真机渲染的是 `SecretsMidView`。
+  改成 `mid(899) → compact(759) → narrow(519)` 后，真宿主 390 为 `secrets.narrow`、
+  700 为 `secrets.compact`、850 为 `secrets.mid`、900 为 `secrets.default`。
+  这条口径对所有插件都成立：**同一组谓词键下，最窄的一档必须写在最后**，
+  `pnpm audit:variants` 的 `VARIANT_ORDER_INVERTED` 会拦住反序写法。
 - **拆壳（0.9.3 补，取代上一条的形态判定）**：0.9.2 那版四个视图仍各是一个壳、靠
   `isCompactVariant(variant)` 在内部改结构，`[data-wb-lt900/600]` 里还有改页头主轴、藏说明行、
   改表单与统计列数的规则。本轮改成一段一壳：`status` 只声明 `narrow`（≤519），
