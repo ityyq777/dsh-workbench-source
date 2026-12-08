@@ -106,6 +106,7 @@ java -jar target/workbench-cloud.jar
 | [66-mail-窄屏UI设计](./66-mail-窄屏UI设计.md) | 邮件模块窄屏：列表屏 / 详情屏切换、写信全屏面板、`withProps` 丢 `display` 的病灶与注册层断言 |
 | [67-vault-窄屏UI设计](./67-vault-窄屏UI设计.md) | 保险箱窄屏：两栏拆屏、看明文的安全时序（定时隐藏列入 P0）、锁层置顶与弹层统一进面板栈 |
 | [68-salary-窄屏UI设计](./68-salary-窄屏UI设计.md) | 薪资模块窄屏：三列预算与按月分组、工具条筛选 sheet、三步弹窗全屏化、`@container` 四档 |
+| [69-统计页-窄屏UI设计](./69-统计页-窄屏UI设计.md) | 四插件统计页窄屏统一口径：tasks 假变体拆壳、tags 补声明拆三壳、sites 沿用 mid+容器查询、salary 对账基准与 lib 裁列缺口 |
 
 ## 已验证的宿主事实（方案地基，非猜测）
 
