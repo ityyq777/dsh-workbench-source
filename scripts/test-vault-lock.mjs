@@ -88,7 +88,10 @@ tree = await settle(secrets);
 assert.match(text(tree), /保险箱已锁定/, '锁定后显示提示卡');
 assert.equal(text(tree).includes('p1'), false, '锁定后不再渲染任何凭据行');
 assert.equal(classes(tree).some(c => c.includes('wbv-table')), false, '锁定后不渲染表格');
-assert.match(text(tree), /请先在「保险箱」页解锁/);
+// 锁层里就地给解锁入口（Gate）：有主口令输入框和「解锁」按钮，不用跳出页面。
+assert.match(text(tree), /主口令/, '锁层里要说明用什么解锁');
+assert.match(text(tree), /解锁/, '锁层里要有解锁按钮');
+assert.equal(classes(tree).some(c => c.includes('wbv-gate')), true, '锁层是就地解锁表单');
 
 // C. 未解锁就打开分组页：直接是提示卡，不发列表请求。
 let listedWhileLocked = 0;
@@ -159,14 +162,16 @@ for (const file of ['secrets', 'groups', 'sets']) {
   const code = readFileSync(resolve(root, 'packages/addons/vault/client/views/' + file + '.cjs'), 'utf8');
   assert.match(code, /require\("\.\.\/ui\/lock\.cjs"\)/, file + ' 必须接入 ui/lock.cjs');
   assert.match(code, /if \(!guard\.ready\)/, file + ' 状态未就绪先给占位');
-  assert.match(code, /if \(guard\.locked\) return h\(Lock\.Panel/, file + ' 锁定只渲染提示卡');
+  // 凭据页的锁层要就地给解锁入口（Gate）；集合/分组页沿用共享提示卡（Panel）。
+  assert.match(code, file === 'secrets' ? /h\(Lock\.Gate/ : /h\(Lock\.Panel/, file + ' 锁定只留解锁/提示卡');
   assert.match(code, /inflight\.seq !== seq/, file + ' 在途响应必须能作废');
 }
 const setsCode = readFileSync(resolve(root, 'packages/addons/vault/client/views/sets.cjs'), 'utf8');
 assert.doesNotMatch(setsCode, /var readOnly = guard\.locked;/, '集合页不再保留只读列表分支');
 assert.match(setsCode, /load\(\);\n  \}, \[guard\.ready, guard\.locked\]\);/, '集合页解锁后才加载列表');
 // 0.7.40 起勾选态拆成 secretsS/groupsS 两份（原 pickS 已删），锁定时两份都要清空。
-for (const clear of ['listS[1]({ loading: false, items: [], error: "" })', 'detailS[1]({ setId: "", secrets: [], groups: [], error: "" })', 'draftS[1](null)', 'secretsS[1]([])', 'groupsS[1]([])', 'delS[1](null)']) {
+// 详情现在经 setDetail() 收口（含抽屉里那份），清空同样走它；抽屉本身要显式 close。
+for (const clear of ['listS[1]({ loading: false, items: [], error: "" })', 'setDetail({ setId: "", secrets: [], groups: [], error: "" })', 'draftS[1](null)', 'secretsS[1]([])', 'groupsS[1]([])', 'delS[1](null)', 'stage.close("vault-set-detail")']) {
   assert.ok(setsCode.includes(clear), '集合页锁定时必须清空：' + clear);
 }
 const secretsCode = readFileSync(resolve(root, 'packages/addons/vault/client/views/secrets.cjs'), 'utf8');

@@ -3673,14 +3673,17 @@ var require_lock = __commonJS({
         )
       );
     }
-    module2.exports = {
+    var API = {
       POLL_MS: L.POLL_MS,
       prefix: L.prefix,
-      use: L.use,
+      use: function(opts) {
+        return L.use(Object.assign({ pollMs: API.POLL_MS }, opts));
+      },
       Panel: L.Panel,
       Gate,
       styles: L.styles
     };
+    module2.exports = API;
   }
 });
 

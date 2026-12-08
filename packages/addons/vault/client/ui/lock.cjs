@@ -75,11 +75,16 @@ function Gate(props) {
         h(C.Btn, { h: h, kind: "primary", type: "submit" }, busyS[0] ? "解锁中…" : "解锁"))));
 }
 
-module.exports = {
+// POLL_MS 是这把锁的轮询间隔，测试会在加载后把它压到几十毫秒来验证「锁定会传播」。
+// 注意不能只导出数字快照：调用方改的是 module.exports.POLL_MS，use() 必须现读这一份，
+// 否则改的是副本、真实间隔永远停在默认值（曾导致 test:vault-lock 里锁定后页面不刷新）。
+var API = {
   POLL_MS: L.POLL_MS,
   prefix: L.prefix,
-  use: L.use,
+  use: function (opts) { return L.use(Object.assign({ pollMs: API.POLL_MS }, opts)); },
   Panel: L.Panel,
   Gate: Gate,
   styles: L.styles,
 };
+
+module.exports = API;
