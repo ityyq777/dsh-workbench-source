@@ -16,44 +16,23 @@ var staged = require("../../lib/staged-dialog.cjs");
   }
   var React = require("react");
   var h = React.createElement;
-  var statsView = require("./views/stats.cjs");
-  // 变体声明只能指向本文件里声明的组件：统计视图先抽成本文件的 var，审计脚本才认得出它。
-  var SitesStatsView = statsView.SitesStatsView;
-  // 配置统一从宿主配置中心读取，不再有插件自带的配置视图。
-  var configClient = require("../../lib/config-client.cjs");
-
-  // 图标、文案、请求助手与对话框外壳都收在 client/shared/kit.cjs：本文件只留注册与三处装配。
+  // 图标、文案、请求助手、配置注入与对话框外壳都收在 client/shared/kit.cjs。
   var kit = require("./shared/kit.cjs");
-  var icons = kit.icons, Icon = kit.Icon, tabIcon = kit.tabIcon;
-  var modals = require("./views/modals.cjs");
-  var SiteFormModal = modals.SiteFormModal, DirModal = modals.DirModal, DeleteSiteModal = modals.DeleteSiteModal;
-  var SitesViewBody = require("./views/sites-body.cjs").SitesViewBody;
+  var icons = kit.icons, tabIcon = kit.tabIcon;
+  var statsView = require("./views/stats.cjs");
+  var sitesView = require("./views/sites-body.cjs");
 
-
+  // 变体声明只能指向本文件里出现过的标识符：先把各档的壳抽成本文件的 var，审计脚本才认得出它们。
+  var SitesStatsWide = statsView.SitesStatsView;
+  var SitesStatsMid = statsView.SitesStatsMid;
+  var SitesWide = sitesView.SitesView;
+  var SitesMid = sitesView.SitesMid;
+  var SitesCompact = sitesView.SitesCompact;
+  var SitesNarrow = sitesView.SitesNarrow;
 
   // 样式注入统一走 lib/inject-styles.cjs：样式模块可能返回数组，直接赋给 textContent 会拼成非法 CSS。
   var injectStyles = require("../../lib/inject-styles.cjs");
   var cssText = require("./ui/styles.cjs");
-
-
-
-
-
-  var CFG_FALLBACK = {
-    "list.pageSize": 16, "list.sortColumn": "update_time", "list.sortOrder": "desc",
-    "ui.confirmDelete": true, "ui.toastDuration": 2600,
-    "stats.range": "30d", "stats.top": 10, "stats.showKpi": true,
-    "stats.sections": ["links", "fresh", "nodes", "trend", "topTags", "stale", "dup", "orphan", "emptyNodes"],
-  };
-
-  function SitesView(props) {
-    var lang = props.lang === "en" ? "en" : "zh";
-    var cfg = configClient.useConfig(props.api, "sites", CFG_FALLBACK);
-    if (!cfg.ready) {
-      return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: .6 } }, lang === "en" ? "Loading…" : "载入中…");
-    }
-    return h(SitesViewBody, Object.assign({}, props, { cfg: cfg.values }));
-  }
 
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
 
@@ -62,18 +41,21 @@ var staged = require("../../lib/staged-dialog.cjs");
     version: __ADDON_VERSION__,
     icon: icons.ICONS["globe"],
     views: [
-      // 形态声明：两个视图都会换整棵树（记录页宽档两栏 → 窄档卡片流；统计表宽档全列 → 窄档两列），
-      // 所以交给宿主的 view-outlet 调 resolveVariant 裁决，入口组件只读 props.variant 挑壳。
-      // 两条变体都指向同一个入口组件（记录页是 SitesView、统计页是 SitesStatsView）——把窄档壳本身
-      // 当 component 会让宿主只透传 viewProps、拿不到视图自己的数据层，直接白屏。
-      // 899 对应宿主宽度阶梯 [data-wb-lt900]（宽度 <900 时存在），阈值只在声明里出现这一次。
+      // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。
+      // 阈值只在这里出现一次；宽档（不声明）回落 component。
       {
-        id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: SitesStatsView,
-        display: [{ id: "compact", when: { maxWidth: 899 }, component: SitesStatsView }],
+        id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: SitesStatsWide,
+        // 统计页只有宽/中两种真实结构差异，再窄的屏继续用中档，不额外声明变体。
+        display: [{ id: "mid", when: { maxWidth: 899 }, component: SitesStatsMid }],
       },
       {
-        id: "sites", icon: tabIcon("globe"), title: { zh: "记录", en: "Records" }, component: SitesView,
-        display: [{ id: "compact", when: { maxWidth: 899 }, component: SitesView }],
+        id: "sites", icon: tabIcon("globe"), title: { zh: "记录", en: "Records" }, component: SitesWide,
+        display: [
+          // 声明按宽度降序：同分时后写者胜，narrow 必须放最后，390 宽才会选到它。
+          { id: "mid", when: { maxWidth: 899 }, component: SitesMid },
+          { id: "compact", when: { maxWidth: 759 }, component: SitesCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: SitesNarrow },
+        ],
       },
     ],
   });

@@ -4,12 +4,12 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../shared/kit.cjs");
+var kit = require("../../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
 var Slot = kit.Slot;
 var cardVisibleLinks = kit.cardVisibleLinks;
-var clipboard = require("../../../lib/clipboard.cjs");
+var clipboard = require("../../../../lib/clipboard.cjs");
 
 function Row(p) {
   return h("button", {

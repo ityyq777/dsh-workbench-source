@@ -1,36 +1,40 @@
-// 宽档列表：六列（有标签时）表格 + 常规五枚行内操作；展开详情塞在下一行。
-// 窄档不用这里（见 cards-view.cjs），但两侧共用同一份「行内操作」与「展开详情」渲染。
+// 表格与分页零件：宽档六列、中档五列（去掉创建时间列，详情走面板），窄档不用表格。
+// 两种列集合都从这里出，避免把同一张表的 JSX 复制两份；差异由调用方传 columns 表达，
+// 不是靠宽度规则去藏列。
 "use strict";
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../shared/kit.cjs");
+var kit = require("../../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
-var DS = require("../../../lib/dropdown-select.cjs");
+var DS = require("../../../../lib/dropdown-select.cjs");
 
+// p.columns = "wide"（全选 + 站点 + 标签 + 创建 + 更新 + 操作）| "mid"（无创建列）
+// p.expandable 为 true 时行下可展开详情行（只有宽档这么做）。
 function TableView(p) {
   var lang = p.lang;
   var sites = p.sites || [];
   var tagsVisible = !!p.tagsVisible;
-  var colCount = tagsVisible ? 6 : 5;
+  var full = p.columns !== "mid";
+  var colCount = (tagsVisible ? 1 : 0) + (full ? 5 : 4) + 1;
   return h("div", { className: "wbs-tablewrap" },
-    h("table", { className: "wbs-table" },
+    h("table", { className: "wbs-table" + (full ? "" : " wbs-table-mid") },
       h("colgroup", null,
         h("col", { style: { width: 34 } }),
         h("col", null),
         tagsVisible ? h("col", { style: { width: 200 } }) : null,
+        full ? h("col", { style: { width: 96 } }) : null,
         h("col", { style: { width: 96 } }),
-        h("col", { style: { width: 96 } }),
-        h("col", { style: { width: 252 } }),
+        h("col", { style: { width: full ? 252 : 148 } }),
       ),
       h("thead", null,
         h("tr", null,
           h("th", null, h("input", { type: "checkbox", checked: p.allSelected, onChange: p.onToggleAll, "aria-label": text(lang, "selectAll") })),
           h("th", null, text(lang, "siteCol")),
           tagsVisible ? h("th", { className: "wbs-c-tags" }, text(lang, "tagCol")) : null,
-          h("th", { className: "wbs-th-sort wbs-c-create" + (p.sortCol === "create_time" ? " on" : ""), onClick: function () { p.onSort("create_time"); } },
-            h("span", { className: "wbs-th-label" }, text(lang, "createTime"), p.sortIcon("create_time"))),
+          full ? h("th", { className: "wbs-th-sort wbs-c-create" + (p.sortCol === "create_time" ? " on" : ""), onClick: function () { p.onSort("create_time"); } },
+            h("span", { className: "wbs-th-label" }, text(lang, "createTime"), p.sortIcon("create_time"))) : null,
           h("th", { className: "wbs-th-sort wbs-c-update" + (p.sortCol === "update_time" ? " on" : ""), onClick: function () { p.onSort("update_time"); } },
             h("span", { className: "wbs-th-label" }, text(lang, "updateTime"), p.sortIcon("update_time"))),
           h("th", null, text(lang, "actions")),
@@ -51,7 +55,9 @@ function TableView(p) {
           var row = h("tr", { key: s.id },
             h("td", null, h("input", { type: "checkbox", checked: !!p.selected[s.id], onChange: function () { p.onToggleSelect(s); }, "aria-label": text(lang, "pick") })),
             h("td", null,
-              s.defaultLink
+              p.onOpenName
+                ? h("button", { type: "button", className: "wbs-site-name as-link", title: s.siteName, onClick: function () { p.onOpenName(s); } }, s.siteName)
+                : s.defaultLink
                 ? h("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName)
                 : h("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
               s.description ? h("div", { className: "wbs-site-desc", title: s.description }, s.description) : null,
@@ -64,11 +70,11 @@ function TableView(p) {
             }, s.tags.map(function (t) {
               return h("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
             })) : h("span", { className: "wbs-muted" }, "—")) : null,
-            h("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "—"),
+            full ? h("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "—") : null,
             h("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "—"),
             h("td", null, p.renderActions(s)),
           );
-          if (p.expandedId !== s.id) return row;
+          if (!p.expandable || p.expandedId !== s.id) return row;
           return h(React.Fragment, { key: s.id + ":detail" },
             row,
             h("tr", { className: "wbs-expand" }, h("td", { colSpan: colCount }, p.renderDetail(s))),
@@ -79,6 +85,7 @@ function TableView(p) {
   );
 }
 
+// 翻页条：宽档带每页条数，其它档只翻页。
 function Pager(p) {
   var lang = p.lang;
   return h("div", { className: "wbs-pager" },
@@ -100,4 +107,16 @@ function Pager(p) {
   );
 }
 
-module.exports = { TableView: TableView, Pager: Pager };
+// 追加式底条：最窄一档没有页码概念，只有「已显示 N / M」与一个加载更多。
+function LoadMore(p) {
+  var lang = p.lang;
+  return h("div", { className: "wbs-loadmore" },
+    h("span", { className: "wbs-muted" }, text(lang, "shownItems", { n: (p.sites || []).length, m: p.total })),
+    p.hasMore
+      ? h("button", { type: "button", className: "wbs-btn sm", disabled: !!p.loading, onClick: p.onLoadMore },
+        h(Icon, { name: p.loading ? "loader" : "chevron-down", size: 13 }), text(lang, "loadMore"))
+      : null,
+  );
+}
+
+module.exports = { TableView: TableView, Pager: Pager, LoadMore: LoadMore };

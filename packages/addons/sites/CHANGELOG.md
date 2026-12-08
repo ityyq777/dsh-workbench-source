@@ -1,7 +1,32 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.21.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.22.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.22.0 — 2026-12-08
+
+- 窄屏形态从「一个壳按宽度改结构」改成「一个尺寸段一个独立壳」，四个档位各自一套组件：
+  - `client.src.cjs` 的「记录」视图声明 `mid`（`maxWidth: 899`）/`compact`（`maxWidth: 759`）/
+    `narrow`（`maxWidth: 519`）三条变体，分别指向 `SitesMid`/`SitesCompact`/`SitesNarrow`；宽档不声明，
+    回落 `component: SitesWide`。「统计」视图声明 `mid`（899）与 `compact`（759）。
+    三条变体的组件互不相同，阈值只在声明里写一次；同分时后写者胜，所以按宽度降序声明。
+  - 新增 `views/layouts/`：`sites-state.cjs` 把数据请求、当前目录、分页、排序、筛选、选中、展开态、
+    滚动位置与抽屉栈收成一份跨壳存活的状态（模块级 WeakMap 按 `api` 分桶缓存，换档重挂不重发请求）；
+    `shell-wide.cjs`（左树 + 表格 + 分页 + 分栏把手）、`shell-mid.cjs`（表格去掉创建时间列、目录进抽屉）、
+    `shell-compact.cjs`（卡片流 + 单行顶栏 + 底部抽屉）、`shell-narrow.cjs`（一行一个站点 + 追加式加载 +
+    顶栏只留新建与更多）各自一个壳，壳内不读宽度、不量容器、不写 `if (宽度)`。
+  - `views/parts/` 放与档位无关的展示零件（顶栏零件、表格与分页、卡片与行、目录树、行内动作），
+    `views/panels/` 放面板栈里的界面（筛选、表单、详情、弹窗），四个壳共用同一份，不再复制 JSX。
+  - `views/sites-body.cjs` 只剩配置注入：用 `shared/kit.cjs` 新增的 `withConfig` 把四个壳各包一层，
+    配置读取与「载入中…」占位只此一份。
+  - 统计页按同样方式拆成 `StatsWide`/`StatsMid` 两个壳（中档指标两列、图表与明细表整宽、
+    明细表按档裁列），数据与图表组装收在 `views/stats-parts.cjs`；再窄的屏不再单独声明变体，
+    直接沿用中档——统计只有这两种真实结构差异。
+  - `ui/styles.cjs` 把改列数、改方向这类结构规则从 `:where([data-wb-ltN])` 里搬进各壳自己的类名
+    （`.wbs-mid`/`.wbs-narrow`/`.wbs-scroll`/`.wbs-rows`/`.wbs-loadmore`/`.wbs-kpis-2` 等），
+    宽度规则只剩内边距、字号、圆角、图标尺寸这类像素细节。
+- 测试改为直接渲染各个壳：`test/narrow-render.test.mjs`、`scripts/test-sites-compact.mjs` 断言四个档位
+  真渲染出来的容器、卡片数、行数、抽屉层与详情内容；`scripts/test-sites-tree-ui.mjs` 继续覆盖宽档目录树。
 
 ## 1.21.1 — 2026-12-08
 

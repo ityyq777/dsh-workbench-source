@@ -5,7 +5,7 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../shared/kit.cjs");
+var kit = require("../../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
 var Slot = kit.Slot;
@@ -13,16 +13,18 @@ var flattenTree = kit.flattenTree;
 var cardVisibleLinks = kit.cardVisibleLinks;
 var errText = kit.errText;
 var callApi = kit.callApi;
-var SB = require("../../../lib/sticky-bar.cjs");
-var FC = require("../../../lib/filter-checklist.cjs");
-var morePanel = require("./more-panel.cjs");
+var SB = require("../../../../lib/sticky-bar.cjs");
+var FC = require("../../../../lib/filter-checklist.cjs");
+var morePanel = require("../panels/more-panel.cjs");
 
 // 宽档表格的行内操作：五枚常显按钮，顺序与旧版一致（链接 / 目录 / 插槽 / 编辑 / 删除）。
 function Actions(p) {
   var lang = p.lang;
   var s = p.site;
   var row = p.expandedRow || null;
+  // dense（中档表格）没有行内展开区，两枚按钮直接把站点详情推到面板栈上。
   function toggle(type) {
+    if (p.dense) { p.onOpenDetail(s); return; }
     p.onToggle(row && row.id === s.id && row.type === type ? null : { id: s.id, type: type });
   }
   return h("div", { className: "wbs-actions" },

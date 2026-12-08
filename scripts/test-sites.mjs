@@ -455,16 +455,20 @@ assert(new Set(collector.actions).size === collector.actions.length, "角色动�
 
 // 客户端契约：根节点行不再渲染、移动模式开关复用共享控件、根级放置区与拖拽语义存在。
 // 客户端已按目录树/弹窗/主体拆分（client.src.cjs 只剩注册），断言按整包拼接读取，避免拆一次就误报。
-const clientSrc = ["client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs", "views/modals.cjs"]
+const clientSrc = [
+  "client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs",
+  "views/layouts/sites-state.cjs", "views/parts/tree-pane.cjs",
+  "views/parts/main-parts.cjs", "views/panels/modals.cjs",
+]
   .map(function (rel) {
     return readFileSync(new URL("../packages/addons/sites/client/" + rel, import.meta.url), "utf8");
   })
   .join("\n");
 assert(!clientSrc.includes('className: "wbs-caret plain"'), "目录树不再渲染根节点行");
 assert(clientSrc.includes("wbs-rootdrop") && clientSrc.includes("onDropRoot"), "目录树有根级放置区");
-assert(clientSrc.includes("draggable: moveMode"), "仅移动模式开启时节点可拖");
-assert(clientSrc.includes("expanded[target.id] ? 2 : 0"), "折叠目录落子目录、展开目录落同级");
-assert(clientSrc.includes('require("../../lib/icon-toggle.cjs")') && clientSrc.includes('text(lang, "moveMode")'), "移动模式复用共享纯图标模式按钮");
+assert(clientSrc.includes("draggable: moveModeOn"), "仅移动模式开启时节点可拖");
+assert(clientSrc.includes("tree.expanded[node.id] ? 2 : 0"), "折叠目录落子目录、展开目录落同级");
+assert(clientSrc.includes('require("../../../../lib/icon-toggle.cjs")') && clientSrc.includes('text(lang, "moveMode")'), "移动模式复用共享纯图标模式按钮");
 assert(!clientSrc.includes("SW.Switch"), "移动模式不再用布尔开关");
 assert(clientSrc.includes("rootDropEmpty"), "根级无参照时给出可读提示");
 

@@ -108,6 +108,8 @@ module.exports = {
       hidePlain: "隐藏明文",
       // 窄屏二期：卡片操作收敛、筛选面板、多选、整屏表单与链接明细。
       more: "更多",
+      loadMore: "加载更多",
+      shownItems: "已显示 {n} / {m}",
       openLink: "打开默认链接",
       pick: "选择",
       selectTitle: "已选 {n} 条",
@@ -252,6 +254,8 @@ module.exports = {
       showPlain: "Show plain text",
       hidePlain: "Hide plain text",
       more: "More",
+      loadMore: "Load more",
+      shownItems: "Showing {n} of {m}",
       openLink: "Open default link",
       pick: "Select",
       selectTitle: "{n} selected",

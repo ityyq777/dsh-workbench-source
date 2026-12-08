@@ -4,10 +4,10 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../shared/kit.cjs");
+var kit = require("../../shared/kit.cjs");
 var text = kit.text;
-var Steps = require("../../../lib/stepper.cjs").Steps;
-var formSteps = require("./form-steps.cjs");
+var Steps = require("../../../../lib/stepper.cjs").Steps;
+var formSteps = require("../panels/form-steps.cjs");
 var createFormModel = formSteps.createFormModel;
 var useWatch = formSteps.useWatch;
 

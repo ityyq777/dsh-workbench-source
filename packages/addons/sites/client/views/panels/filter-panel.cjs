@@ -5,12 +5,12 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../shared/kit.cjs");
+var kit = require("../../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
 var callApi = kit.callApi;
 // 共享件默认导出就是组件本体（另挂了 nearBottom），不是具名导出。
-var FilterChecklist = require("../../../lib/filter-checklist.cjs");
+var FilterChecklist = require("../../../../lib/filter-checklist.cjs");
 
 var SORTS = [
   { key: "update_time", label: "sortUpdate" },

@@ -9,14 +9,14 @@ var h = React.createElement;
 var useState = React.useState;
 var useEffect = React.useEffect;
 var useMemo = React.useMemo;
-var kit = require("../shared/kit.cjs");
+var kit = require("../../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
 var errText = kit.errText;
 var callApi = kit.callApi;
 var Modal = kit.Modal;
 var SiteFormDialog = kit.SiteFormDialog;
-var createFormModel = require("./form-steps.cjs").createFormModel;
+var createFormModel = require("../panels/form-steps.cjs").createFormModel;
 
 function SiteFormModal(props) {
   // 表单模型只建一次：props 变化不该把用户已经填好的字段冲掉。

@@ -196,7 +196,7 @@ module.exports = [
     // 形态由 client.src.cjs 的 display 变体裁决：窄档根本不渲染 .wbsplit，所以这里不再写
     // 「把两栏压成一栏」的兜底规则，只留像素细节。
     /* 窄屏不摆表格，也不把目录树压在列表上方：二级信息一律进抽屉（panel-host）。 */
-    ":where([data-wb-lt600]) .wbs-linkrow{grid-template-columns:1fr 1fr}:where([data-wb-lt600]) .wbs-modal{padding:14px}",
+    ":where([data-wb-lt600]) .wbs-modal{padding:14px}",
     /* 窄屏二期：顶栏两行、卡片操作收敛、面板内行、筛选、多选、整屏表单、统计压高。 */
     // 只给读屏用的文字：图标按钮在 390 宽里没有放字的位置，但按钮名不能丢。
     ".wbs-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
@@ -320,4 +320,27 @@ module.exports = [
     ".wbs-form-panel .wbctl-form{grid-template-columns:1fr}",
     ".wbs-form-panel .wbctl-form>.full{grid-column:auto}",
     ":where([data-wb-lt600]) .wbs-form-foot{padding:10px 2px calc(6px + var(--wb-safe-bottom,0px))}",
+    /* 一档一壳之后：每档的根节点自带档位类，结构差异写在各自的类下，而不是宽度阶梯里。 */
+    ".wbs-mid,.wbs-narrow{display:flex;flex-direction:column;height:100%;min-height:0}",
+    ".wbs-mid .wbs-main,.wbs-narrow .wbs-main{height:100%;min-height:0}",
+    // 列表是唯一滚动层：外壳只负责撑开高度，滚动交给里面的表格/卡片流/行列表。
+    ".wbs-scroll{flex:1 1 auto;min-height:0;min-width:0;display:flex;flex-direction:column}",
+    ".wbs-scroll>.wbs-cards,.wbs-scroll>.wbs-rows{flex:1 1 auto;min-height:0;overflow:auto}",
+    // 最窄档：一行一个站点，行尾只有一个入口，整行都是长按/打开的热区。
+    ".wbs-rows{display:flex;flex-direction:column;gap:0;padding:0 0 8px}",
+    ".wbs-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 10px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 55%,transparent);background:transparent;text-align:left;color:inherit;font:inherit}",
+    ".wbs-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;border:0;background:transparent;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer}",
+    ".wbs-row-name{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-row-meta{font-size:11px;color:var(--wbs-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    // 追加式加载：底条与分页同高，按安全区留白。
+    ".wbs-loadmore{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 2px calc(6px + var(--wb-safe-bottom,0px));font-size:12px;color:var(--wbs-muted)}",
+    // 最窄档顶栏：路径吃满，右侧一个主按钮加一个「⋯」。
+    ".wbs-topbar-narrow{gap:4px}",
+    // 站点名做成按钮时保留原字形，只是多一个可点热区。
+    ".wbs-site-name.as-link{border:0;background:transparent;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer}",
+    ".wbs-site-name.as-link:hover{color:var(--wbs-accent)}",
+    // 中档/紧凑档的指标区固定两列，不再依赖共享图表库的宽度规则。
+    ".wbs-kpis.wbs-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
+    // 链接行在窄档改成两列（结构差异跟着窄档的壳走，不挂在宽度阶梯上）。
+    ".wbs-compact .wbs-linkrow,.wbs-narrow .wbs-linkrow{grid-template-columns:1fr 1fr}",
   ].concat(require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/scroll-strip.cjs").styles).concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/filter-checklist-styles.cjs")).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles).concat([require("../../../lib/date-picker-styles.cjs")("wbs")]).concat(require("../../../lib/icon-toggle.cjs").styles).concat(require("../../../lib/split-panel.cjs").styles).concat(require("../../../lib/panel-host.cjs").styles).join("\n");

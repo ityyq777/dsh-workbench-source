@@ -1,13 +1,13 @@
-// 站点窄档自检：宽档仍是「左树 + 表格」，窄档把目录收进面板栈、表格换成卡片。
-// 只验结构接线（哪棵树、面板里放了什么），真实像素在预览页与真宿主里看。
+// 站点紧凑档自检：宽档是「左树 + 表格」，紧凑档把目录收进面板栈、表格换成卡片。
+// 形态由宿主按 client.src.cjs 的 display 声明裁决，所以这里直接渲染对应的壳，
+// 断言的是真渲染出来的容器与面板层，不读源码字串。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
-import { createRequire } from "node:module";
 
-const require = createRequire(import.meta.url);
 const root = process.cwd();
 const { loadCjs } = await import("./data-ui-harness.mjs");
+const { createReact } = await import("./shared/react-shim.mjs");
 
 const sites = [
   {
@@ -33,27 +33,11 @@ const sites = [
   },
 ];
 
-/**
- * 最小渲染环境：够跑一遍 SitesViewBody 的渲染分支。
- * 只收 variant：近/宽形态由宿主按 client.src.cjs 的 display 声明裁决，组件只认变体 id；
- * 这里固定传一份「宽档、细指针」描述符，验证组件不再自己按宽度或指针推断形态。
- */
-function harness(variant) {
-  const h = (type, props, ...kids) => ({ type, props: props || {}, kids: kids.flat(Infinity).filter((x) => x != null) });
-  let idx = 0;
-  const slots = [];
-  let effects = [];
-  const React = {
-    useState(v) { const i = idx++; if (!(i in slots)) slots[i] = v; return [slots[i], (x) => { slots[i] = typeof x === "function" ? x(slots[i]) : x; }]; },
-    useRef(v) { const i = idx++; if (!(i in slots)) slots[i] = { current: v }; return slots[i]; },
-    useEffect(fn) { effects.push(fn); },
-    useMemo(fn) { return fn(); },
-    Fragment: Symbol("Fragment"),
-    createElement: h,
-  };
-  // 模块内部的 require("react") 必须换成这份假 React，否则 hook 会打到真实 dispatcher（null）。
-  const widgets = loadCjs(path.join(root, "packages/addons/sites/client/views/sites-body.cjs"), { react: React });
-  const SitesViewBody = widgets.SitesViewBody;
+/** 渲染一个壳：迷你 React 垫片就地展开函数组件，异步数据跑四轮。 */
+async function harness(moduleFile, exportName) {
+  const rt = createReact();
+  const mod = loadCjs(path.join(root, "packages/addons/sites/client", moduleFile), { react: rt.React });
+  const Shell = mod[exportName];
   const api = {
     subscribe() { return function () {}; },
     call(name) {
@@ -63,56 +47,45 @@ function harness(variant) {
       return Promise.resolve({ ok: true, result: null });
     },
   };
-  // 一轮渲染 = 渲染 + 跑副作用 + 等异步数据回来，最多三轮。
-  const render = () => {
-    idx = 0;
-    effects = [];
-    const display = { width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" };
-    return SitesViewBody({ h, React, api, variant, display, lang: "zh", cfg: {} });
+  const props = { h: rt.React.createElement, React: rt.React, api, lang: "zh", cfg: {} };
+  const refresh = async () => {
+    await new Promise((r) => setTimeout(r, 0));
+    return rt.rerender();
   };
   const paint = async () => {
-    let tree = render();
-    for (let round = 0; round < 4; round += 1) {
-      const list = effects.slice();
-      effects = [];
-      list.forEach((fn) => { fn(); });
-      await new Promise((r) => setTimeout(r, 0));
-      tree = render();
-    }
+    let tree = rt.mount(Shell, props);
+    for (let round = 0; round < 4; round += 1) tree = await refresh();
     return tree;
   };
-  return { render, paint };
+  return { paint, refresh };
 }
 
-const kidsOf = (n) => (Array.isArray(n?.kids) ? n.kids : Array.isArray(n?.props?.children) ? n.props.children : n?.props?.children != null ? [n.props.children] : []);
-const walk = (n, out = []) => { if (typeof n === "object" && n) { out.push(n); kidsOf(n).forEach((c) => walk(c, out)); } return out; };
+// 垫片不摊平数组 children（真 React 会），遍历前先拍平。
+const flat = (list) => (Array.isArray(list) ? list.reduce((acc, x) => acc.concat(flat(x)), []) : [list]);
+const kidsOf = (n) => flat(Array.isArray(n?.children) ? n.children : n?.props?.children != null ? [n.props.children] : []);
+const walk = (n, out = []) => {
+  if (Array.isArray(n)) { n.forEach((c) => walk(c, out)); return out; }
+  if (typeof n === "object" && n) { out.push(n); kidsOf(n).forEach((c) => walk(c, out)); }
+  return out;
+};
 // 按类名 token 精确匹配：wbs-card 不能把 wbs-cards 也算进来。
 const byClass = (tree, cls) => walk(tree).filter((n) => String(n.props?.className || "").split(/\s+/).includes(cls));
 const textOf = (n) => (typeof n === "string" || typeof n === "number" ? String(n) : kidsOf(n).map(textOf).join(""));
 
-test("宽档保持左树 + 表格，不出现卡片与目录 sheet", async () => {
-  const env = harness("default");
-  const tree = await env.paint();
-  assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-layout"], "wide");
-  // 分栏是组件，左右两栏在 props 里，要进 props 才看得到。
-  const split = walk(tree).find((n) => n.props && n.props.left && n.props.right);
-  assert.ok(split, "宽档应由共享分栏壳承载左右两栏");
-  assert.equal(byClass(split.props.left, "wbs-tree").length, 1, "左栏是目录树");
-  assert.equal(byClass(split.props.right, "wbs-table").length, 1, "右栏是表格");
-  assert.equal(byClass(split.props.right, "wbs-cards").length, 0, "宽档不渲染卡片列表");
+test("宽档保持左树 + 表格，不出现卡片流", async () => {
+  const tree = await (await harness("views/layouts/shell-wide.cjs", "SitesWide")).paint();
+  assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-tier"], "wide");
+  assert.equal(byClass(tree, "wbs-tree").length, 1, "宽档左栏是目录树");
+  assert.equal(byClass(tree, "wbs-table").length, 1, "宽档右栏是表格");
+  assert.equal(byClass(tree, "wbs-cards").length, 0, "宽档不渲染卡片列表");
 });
 
-const panelStore = (tree) => walk(tree).find((n) => n.props && n.props.store && typeof n.props.store.push === "function").props.store;
-const moreEntry = (tree) => byClass(tree, "wbs-topbar-slim").flatMap((n) => walk(n))
-  .find((n) => n.type === "button" && n.props?.["aria-label"] === "更多");
-
-test("窄档主平面：不放目录树、不摆表格，一行一张卡片", async () => {
-  const env = harness("compact");
-  const tree = await env.paint();
-  assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-layout"], "compact");
-  assert.equal(byClass(tree, "wbs-table").length, 0, "窄档不能再出横向滚动的大表");
+test("紧凑档主平面：不放目录树、不摆表格，一行一张卡片", async () => {
+  const tree = await (await harness("views/layouts/shell-compact.cjs", "SitesCompact")).paint();
+  assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-tier"], "compact");
+  assert.equal(byClass(tree, "wbs-table").length, 0, "紧凑档不能再出横向滚动的大表");
   assert.equal(byClass(tree, "wbs-tree").length, 0, "目录树必须收进抽屉，不能压在列表上方");
-  assert.equal(byClass(tree, "wbsplit").length, 0, "窄档不摆分栏");
+  assert.equal(byClass(tree, "wbsplit").length, 0, "紧凑档不摆分栏");
   const cards = byClass(tree, "wbs-card");
   assert.equal(cards.length, 2, "每条站点一张卡片");
   cards.forEach((card) => {
@@ -122,9 +95,9 @@ test("窄档主平面：不放目录树、不摆表格，一行一张卡片", as
   });
 });
 
-test("窄档顶栏只有一行：路径 + 搜索 + 更多，目录在「⋯」抽屉里", async () => {
-  const env = harness("compact");
-  const tree = await env.paint();
+test("紧凑档顶栏只有一行：路径 + 搜索 + 更多，目录在「⋯」抽屉里", async () => {
+  const env = await harness("views/layouts/shell-compact.cjs", "SitesCompact");
+  let tree = await env.paint();
   const topbar = byClass(tree, "wbs-topbar");
   assert.equal(topbar.length, 1, "顶栏只渲染一条");
   assert.ok(String(topbar[0].props.className).includes("wbs-topbar-slim"));
@@ -132,29 +105,28 @@ test("窄档顶栏只有一行：路径 + 搜索 + 更多，目录在「⋯」�
   assert.equal(byClass(tree, "wbs-topactions").length, 0, "旧的横排操作条不该再出现");
   assert.equal(byClass(tree, "wbs-search").length, 0, "搜索框不再常驻顶栏");
   // 目录入口搬进「⋯」抽屉，点它把左树整棵推进面板栈（同一份实现）。
-  const store = panelStore(tree);
-  moreEntry(tree).props.onClick();
-  assert.equal(store.depth(), 1);
-  assert.equal(store.top().kind, "bottom");
-  const menuBody = store.top().render({ close() {}, store });
-  const dirRow = byClass(menuBody, "wbs-panelrow").find((r) => textOf(r).includes("目录"));
+  const more = byClass(tree, "wbs-iconbtn").find((n) => n.props["aria-label"] === "更多");
+  assert.ok(more, "顶栏有「更多」入口");
+  more.props.onClick();
+  tree = await env.refresh();
+  const menu = byClass(tree, "wbpanel")[0];
+  assert.equal(menu.props["data-kind"], "bottom", "菜单是底部半屏");
+  const dirRow = byClass(menu, "wbs-panelrow").find((r) => textOf(r).includes("目录"));
   assert.ok(dirRow, "「⋯」抽屉里要有目录入口");
   dirRow.props.onClick();
-  const dirBody = store.top().render({ close() {}, store });
-  assert.equal(byClass(dirBody, "wbs-tree").length, 1, "目录抽屉里是宽档那棵树");
+  tree = await env.refresh();
+  const layers = byClass(tree, "wbpanel");
+  assert.equal(byClass(layers[layers.length - 1], "wbs-tree").length, 1, "目录抽屉里是宽档那棵树");
 });
 
 test("点卡片进整屏抽屉，而不是把链接表塞进卡片里", async () => {
-  const env = harness("compact");
-  const tree = await env.paint();
-  const store = panelStore(tree);
-  const card = byClass(tree, "wbs-card")[0];
-  card.props.onClick({ preventDefault() {}, stopPropagation() {} });
-  assert.equal(store.depth(), 1);
-  assert.equal(store.top().kind, "full", "详情是整屏抽屉");
-  assert.equal(store.top().title, "示例站");
-  // 详情里仍是同一份链接表，标签只在抽屉里出现。
-  const detail = store.top().render({ close() {}, store });
-  assert.equal(byClass(detail, "wbs-sheet").length, 1, "详情是抽屉外壳，不是卡片内展开");
-  assert.ok(textOf(detail).includes("工具"), "标签跟描述一起收进详情抽屉");
+  const env = await harness("views/layouts/shell-compact.cjs", "SitesCompact");
+  let tree = await env.paint();
+  byClass(tree, "wbs-card-more")[0].props.onClick();
+  tree = await env.refresh();
+  const layer = byClass(tree, "wbpanel")[0];
+  assert.equal(layer.props["data-kind"], "full", "详情是整屏抽屉");
+  assert.ok(textOf(layer).includes("示例站"), "详情标题是站点名");
+  assert.equal(byClass(layer, "wbs-sheet").length, 1, "详情是抽屉外壳，不是卡片内展开");
+  assert.ok(textOf(layer).includes("工具"), "标签跟描述一起收进详情抽屉");
 });

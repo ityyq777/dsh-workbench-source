@@ -1,15 +1,13 @@
-// 站点列表的顶栏：宽档一行（面包屑 + 搜索 + 标签筛选 + 新建）。
-// 窄档同样只有一行：路径 + 搜索图标 + 一个「⋯」——搜索与筛选进抽屉，不在主平面
-// 常驻输入框；进入选择模式后整条被替换成「取消 / 已选 N 条 / 全选」。
-// 拆出来是为了让 sites-body.cjs 只留状态与取数。
+// 顶栏零件：面包屑、搜索框、图标按钮、选择条、已生效筛选 chip 行。
+// 每条顶栏由各自的形态壳自己拼（宽档一行并排工具、中档一行、紧凑档三个入口、窄档只留一个「⋯」），
+// 这里只提供与档位无关的零件——零件里没有宽度判断，也就没有「一个壳按宽度改结构」。
 "use strict";
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../shared/kit.cjs");
+var kit = require("../../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
-var TagFilter = require("../ui/tagfilter.cjs");
 
 function Crumbs(p) {
   var lang = p.lang;
@@ -44,7 +42,7 @@ function Crumbs(p) {
 }
 
 // 搜索框：回车与放大镜都提交，非空时右侧多一个清空按钮。
-function Search(p) {
+function SearchBox(p) {
   var lang = p.lang;
   return h("div", { className: "wbs-search" },
     h("input", {
@@ -67,8 +65,8 @@ function IconAction(p) {
     title: p.label,
     "aria-label": p.label,
     "aria-pressed": p.pressed === undefined ? undefined : (p.pressed ? "true" : "false"),
-    onClick: p.onClick,
     ref: p.btnRef,
+    onClick: p.onClick,
   },
     h(Icon, { name: p.icon, size: 16 }),
     h("span", { className: "wbs-sr" }, p.label),
@@ -76,7 +74,7 @@ function IconAction(p) {
   );
 }
 
-// 选择模式顶栏：整条替换掉搜索与筛选，避免误触其它动作。
+// 选择模式顶栏：整条替换掉编辑工具，避免误触其它动作。
 function SelectBar(p) {
   var lang = p.lang;
   return h("div", { className: "wbs-topbar wbs-selbar" },
@@ -89,69 +87,7 @@ function SelectBar(p) {
   );
 }
 
-function Topbar(p) {
-  var lang = p.lang;
-  var compact = !!p.compact;
-  if (compact && p.selectOn) {
-    return SelectBar({
-      lang: lang,
-      count: p.selectedCount,
-      allSelected: p.allSelected,
-      onToggleAll: p.onToggleAll,
-      onExit: p.onExit,
-    });
-  }
-
-  // 窄档：一行、三个入口。搜索与「⋯」都开抽屉，顶栏不再并排摆工具。
-  if (compact) {
-    return h("div", { className: "wbs-topbar wbs-topbar-slim" },
-      Crumbs(p),
-      IconAction({
-        icon: "search",
-        label: text(lang, "searchTitle"),
-        on: !!p.textQuery,
-        onClick: p.onOpenSearch,
-      }),
-      IconAction({
-        icon: "more-horizontal",
-        label: text(lang, "more"),
-        badge: (p.filterCount || 0) + (p.textQuery ? 1 : 0),
-        on: (p.filterCount || 0) > 0 || !!p.textQuery,
-        onClick: p.onOpenMenu,
-        btnRef: p.menuBtnRef,
-      }),
-    );
-  }
-
-  var treeBtn = !p.treeCollapsed ? null : h("button", { type: "button", className: "wbs-btn sm", title: text(lang, "showTree"), onClick: p.onShowTree },
-    h(Icon, { name: "chevron-right", size: 13 }), text(lang, "directory"));
-
-  var actions = h("div", { className: "wbs-topactions" },
-    treeBtn,
-    Search({
-      lang: lang,
-      value: p.searchInput,
-      onInput: p.onSearchInput,
-      onSubmit: p.onSearch,
-      onClear: p.onClearSearch,
-    }),
-    h(TagFilter, {
-      api: p.api, text: function (k) { return text(lang, k); }, Icon: Icon, visible: p.tagsVisible,
-      ids: p.tagFilter, reloadKey: p.tagReload,
-      onChange: p.onTags,
-    }),
-    h("div", { className: "wbs-grow" }),
-    p.selectedCount
-      ? h("button", { type: "button", className: "wbs-btn danger", onClick: p.onDeleteSelected },
-        h(Icon, { name: "trash", size: 13 }), text(lang, "deleteSelected") + " (" + p.selectedCount + ")")
-      : null,
-    h("button", { type: "button", className: "wbs-btn primary", onClick: p.onCreate }, h(Icon, { name: "plus", size: 14 }), text(lang, "newSite")),
-  );
-
-  return h("div", { className: "wbs-topbar" }, Crumbs(p), actions);
-}
-
-// 已生效的筛选：一条 chip 行，全部清掉后整行消失（窄档顶栏不再常驻标签下拉）。
+// 已生效的筛选：一条 chip 行，全部清掉后整行消失。
 function FilterBar(p) {
   var lang = p.lang;
   return h("div", { className: "wbs-filterbar" },
@@ -163,4 +99,4 @@ function FilterBar(p) {
   );
 }
 
-module.exports = { Topbar: Topbar, Crumbs: Crumbs, IconAction: IconAction, FilterBar: FilterBar };
+module.exports = { Crumbs: Crumbs, SearchBox: SearchBox, IconAction: IconAction, SelectBar: SelectBar, FilterBar: FilterBar };
