@@ -1195,7 +1195,6 @@ var require_styles = __commonJS({
       ".wbml-detailpane{min-height:0}",
       ".wbml-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--wb-border);background:var(--wb-surface)}",
       ".wbml-detail-head{flex-direction:column}.wbml-reader-nav{display:flex;gap:6px;flex-wrap:wrap}.wbml-detail-meta{overflow-wrap:anywhere}",
-      ":where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-listpane, :where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-rail{display:none}",
       ".wbml-detail-title{display:flex;flex-direction:column;gap:4px;min-width:0}",
       ".wbml-detail-title strong{font-size:14px;line-height:1.45;overflow-wrap:anywhere}",
       ".wbml-muted{font-size:12px;color:var(--wb-muted);overflow-wrap:anywhere}",
@@ -1214,7 +1213,6 @@ var require_styles = __commonJS({
       ".wbml-attach-list{display:flex;flex-wrap:wrap;gap:6px}",
       ".wbml-attach-item{font-size:12px;line-height:1.5;padding:2px 8px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-border);color:inherit;overflow-wrap:anywhere}",
       ":where([data-wb-lt1180]) .wbml-layout.has-detail{grid-template-columns:256px minmax(0,1fr) minmax(320px,420px)}",
-      ":where([data-wb-lt900]) .wbml-page.is-split{height:auto;overflow:visible}:where([data-wb-lt900]) .wbml-layout, :where([data-wb-lt900]) .wbml-layout.has-detail{display:flex;flex-direction:column;gap:12px;align-items:stretch;flex:0 0 auto}:where([data-wb-lt900]) .wbml-rail{flex-direction:row;align-items:stretch;overflow:visible;flex:0 0 auto}:where([data-wb-lt900]) .wbml-rail-card{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}:where([data-wb-lt900]) .wbml-rail-card .wbml-rail-title{flex-basis:100%}:where([data-wb-lt900]) .wbml-rail-tip{display:none}:where([data-wb-lt900]) .wbml-rail-stats{flex:1 0 auto}:where([data-wb-lt900]) .wbml-pane{flex:0 0 auto;max-height:none}:where([data-wb-lt900]) .wbml-listpane{max-height:62vh}:where([data-wb-lt900]) .wbml-detailpane{max-height:70vh}",
       ".wbml-icon-btn{border:0;background:transparent;color:var(--wb-muted);font-size:16px;cursor:pointer;padding:2px 6px}",
       /* 插槽贡献：渲染在任务详情里，不能假设外层有 .wbml-tools 的间距 */
       ".wbml-slot-back{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}",
@@ -1442,61 +1440,6 @@ var require_lock_gate = __commonJS({
       };
     }
     module2.exports = { lock: Lock2, gate };
-  }
-});
-
-// wb-shared:inject-styles
-var require_inject_styles = __commonJS({
-  "wb-shared:inject-styles"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["inject-styles"];
-  }
-});
-
-// packages/addons/mail/client/views/slot-back-to-message.cjs
-var require_slot_back_to_message = __commonJS({
-  "packages/addons/mail/client/views/slot-back-to-message.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function(deps) {
-      var React = deps.React;
-      var h = deps.h || React.createElement;
-      var C = deps.C;
-      var Icon2 = deps.Icon;
-      var REF = /wb-mail:([A-Za-z0-9_.:-]+)/;
-      return function MailBackToMessage(props) {
-        var item = props.item;
-        if (!item || item.kind !== "task") return null;
-        var m = REF.exec(String(item.description || ""));
-        if (!m) return null;
-        var messageId = m[1];
-        var en = props.lang === "en";
-        return h(
-          C.Btn,
-          {
-            h,
-            kind: "ghost",
-            onClick: function(e) {
-              if (e && e.stopPropagation) e.stopPropagation();
-              props.onNavigate("messages", { messageId });
-            }
-          },
-          h(
-            "span",
-            { className: "wbml-slot-back", title: en ? "Back to the message this task came from" : "\u56DE\u5230\u521B\u5EFA\u8FD9\u6761\u4EFB\u52A1\u7684\u90AE\u4EF6" },
-            h(Icon2, { name: "mail" }),
-            en ? "Original mail" : "\u539F\u90AE\u4EF6"
-          )
-        );
-      };
-    };
   }
 });
 
@@ -1954,22 +1897,6 @@ var require_compose = __commonJS({
   }
 });
 
-// wb-shared:display-variants
-var require_display_variants = __commonJS({
-  "wb-shared:display-variants"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["display-variants"];
-  }
-});
-
 // packages/addons/mail/client/ui/reply-tools.cjs
 var require_reply_tools = __commonJS({
   "packages/addons/mail/client/ui/reply-tools.cjs"(exports2, module2) {
@@ -1978,7 +1905,6 @@ var require_reply_tools = __commonJS({
     var M = require_compose_model();
     var Editor = require_compose().Editor;
     var iconLabel = require_icon_label2();
-    var DV = require_display_variants();
     var GLYPHS2 = require_icons2().ICONS;
     var icons = { reply: GLYPHS2.reply, replyAll: GLYPHS2["reply-all"], forward: GLYPHS2.forward };
     function createFooterStore() {
@@ -2012,12 +1938,12 @@ var require_reply_tools = __commonJS({
       );
     }
     module2.exports = function ReplyTools(p) {
-      const { React: R, h, api, message: m, display, panels } = p;
+      const { React: R, h, api, message: m, variant, panels } = p;
       const accounts = C.useLoad(R, api, "mail.accountList", {}, []);
       const [mode, setMode] = R.useState(""), [sent, setSent] = R.useState("");
       const rows = accounts.data && accounts.data.items || [];
       const owner = rows.some((a) => a.id === m.accountId);
-      const compact = DV.isCompact(display);
+      const compact = variant === "compact";
       const initial = mode && M.initial(mode, m, p.body || "", rows);
       function start(v) {
         setSent("");
@@ -3869,7 +3795,6 @@ var require_messages = __commonJS({
     var Query = require_query();
     var detailPane = require_detail_pane();
     var PS = require_panel_host();
-    var DV = require_display_variants();
     var Rail = require_mail_rail();
     var Mail2 = GLYPHS2["mail"];
     var MailOpen2 = GLYPHS2["mail-open"];
@@ -4291,7 +4216,7 @@ var require_messages = __commonJS({
           listScroll: listScroll.current
         });
       }, [accountId[0], folder[0], unified[0], q[0], unseen[0], tokens.length, current && current.id]);
-      var compact = isCompactMode(props.display);
+      var compact = props.variant === "compact";
       var pagingNode = !server[0] ? h(
         "div",
         { className: "wbml-paging" },
@@ -4613,8 +4538,61 @@ var require_messages = __commonJS({
       ]);
       return h(PS.PanelHost, { h, React, store: panels.current }, screen);
     }
-    var isCompactMode = DV.isCompact;
-    module2.exports.isCompactMode = isCompactMode;
+  }
+});
+
+// wb-shared:inject-styles
+var require_inject_styles = __commonJS({
+  "wb-shared:inject-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["inject-styles"];
+  }
+});
+
+// packages/addons/mail/client/views/slot-back-to-message.cjs
+var require_slot_back_to_message = __commonJS({
+  "packages/addons/mail/client/views/slot-back-to-message.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function(deps) {
+      var React = deps.React;
+      var h = deps.h || React.createElement;
+      var C = deps.C;
+      var Icon2 = deps.Icon;
+      var REF = /wb-mail:([A-Za-z0-9_.:-]+)/;
+      return function MailBackToMessage(props) {
+        var item = props.item;
+        if (!item || item.kind !== "task") return null;
+        var m = REF.exec(String(item.description || ""));
+        if (!m) return null;
+        var messageId = m[1];
+        var en = props.lang === "en";
+        return h(
+          C.Btn,
+          {
+            h,
+            kind: "ghost",
+            onClick: function(e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              props.onNavigate("messages", { messageId });
+            }
+          },
+          h(
+            "span",
+            { className: "wbml-slot-back", title: en ? "Back to the message this task came from" : "\u56DE\u5230\u521B\u5EFA\u8FD9\u6761\u4EFB\u52A1\u7684\u90AE\u4EF6" },
+            h(Icon2, { name: "mail" }),
+            en ? "Original mail" : "\u539F\u90AE\u4EF6"
+          )
+        );
+      };
+    };
   }
 });
 
@@ -6105,16 +6083,33 @@ var GLYPHS = require_icons2().ICONS;
   function gated(Inner, title) {
     return Gate.gate(withProps(Inner, title), h, React, C);
   }
+  var MessagesView = gated(require_messages(), "\u90AE\u4EF6");
+  var ComposeView = gated(require_compose(), "\u5199\u4FE1");
   require_inject_styles()({ id: "wb-mail-style", css: CSS, addon: "wb-addon-mail" });
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.14.0",
+    version: "0.14.1",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [
-      { id: "messages", icon: tab("mail"), title: { zh: "\u90AE\u4EF6", en: "Messages" }, component: gated(require_messages(), "\u90AE\u4EF6") },
-      { id: "compose", icon: tab("send"), title: { zh: "\u5199\u4FE1", en: "Compose" }, component: gated(require_compose(), "\u5199\u4FE1") },
+      // 形态声明：窄于 900 时换一棵树（三栏 → 屏 + 面板栈），阈值只在这里出现一次，
+      // 与样式侧 `[data-wb-lt900]` 同档；入口按 props.variant === "compact" 挑壳。
+      {
+        id: "messages",
+        icon: tab("mail"),
+        title: { zh: "\u90AE\u4EF6", en: "Messages" },
+        component: MessagesView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: MessagesView }]
+      },
+      // 写信窄档把编辑器推成整屏面板、主操作进 footer，同样是结构切换，一并交给变体裁决。
+      {
+        id: "compose",
+        icon: tab("send"),
+        title: { zh: "\u5199\u4FE1", en: "Compose" },
+        component: ComposeView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: ComposeView }]
+      },
       { id: "accounts", icon: tab("users"), title: { zh: "\u8D26\u6237", en: "Accounts" }, component: gated(require_accounts(), "\u8D26\u6237") }
     ]
   });

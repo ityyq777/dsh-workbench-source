@@ -23,8 +23,6 @@ var Query = require("../../../lib/client/query.cjs");
 var detailPane = require("./detail-pane.cjs");
 // 窄档的屏与面板栈由共享件提供（后进先出、遮罩、焦点归还、滚动锁都在里面）。
 var PS = require("../../../lib/panel-host.cjs");
-// 窄档判据走共享层，邮件不再自己写阈值。
-var DV = require("../../../lib/display-variants.cjs");
 // 左栏与窄档共用的筛选器只有一份实现。
 var Rail = require("./mail-rail.cjs");
 var Mail = GLYPHS["mail"];
@@ -473,7 +471,9 @@ function Inbox(props) {
 
   // 窄档判据必须先于 body：窄档下分页条要从列表内部挪到屏底独立动作条，
   // 否则它会跟着列表一起滚走，翻页按钮永远停在最后一屏之外。
-  var compact = isCompactMode(props.display);
+  // 形态由宿主变体裁决（client.src.cjs 的 views[].display 声明），入口只读 props.variant；
+  // 不再自己量宽度，也不再在缺描述符时猜窄档——缺省一律按宽档渲染。
+  var compact = props.variant === "compact";
   var pagingNode = !server[0]
     ? h(
         "div",
@@ -517,8 +517,8 @@ function Inbox(props) {
           compact ? null : pagingNode,
         );
   // 窄档把「左栏 + 列表 + 详情」压成一串屏：一屏只放一件事，靠共享面板栈逐层返回。
-  // 这里用组件内切换（L1）而不是声明两套变体（L0）：邮件视图的锁屏 gate、列表查询、
-  // 已选中邮件与正文缓存都在本次渲染之上，换变体会重挂整棵树——横竖屏一转让用户丢位置。
+  // 入口内部用组件内切换（L1）选列表屏/详情屏：宿主声明的两条变体都指向本入口组件，
+  // 跨 900 档只换 props.variant 这个值，组件类型与 key 都不变，Inbox 与其面板栈不重挂。
   var panels = React.useRef(null);
   if (!panels.current) panels.current = PS.createStore();
 
@@ -755,8 +755,3 @@ function Inbox(props) {
 
   return h(PS.PanelHost, { h: h, React: React, store: panels.current }, screen);
 }
-
-/** 没有声明变体时的兜底判断：触控优先或容器窄就是窄档。导出给自检用。 */
-// 窄档判据走共享层，邮件不再自己写阈值。
-var isCompactMode = DV.isCompact;
-module.exports.isCompactMode = isCompactMode;

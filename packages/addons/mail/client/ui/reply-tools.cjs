@@ -3,7 +3,6 @@ const C = require('./common.cjs');
 const M = require('./compose-model.cjs');
 const Editor = require('../views/compose.cjs').Editor;
 const iconLabel = require('../../../lib/icon-label.cjs');
-const DV = require('../../../lib/display-variants.cjs');
 const GLYPHS = require('./icons.cjs').ICONS;
 const icons = { reply: GLYPHS.reply, replyAll: GLYPHS['reply-all'], forward: GLYPHS.forward };
 
@@ -29,14 +28,15 @@ function ComposeFooter(p) {
 }
 
 module.exports = function ReplyTools(p) {
-  const { React: R, h, api, message: m, display, panels } = p;
+  const { React: R, h, api, message: m, variant, panels } = p;
   const accounts = C.useLoad(R, api, 'mail.accountList', {}, []);
   const [mode, setMode] = R.useState(''), [sent, setSent] = R.useState('');
   const rows = accounts.data && accounts.data.items || [];
   const owner = rows.some(a => a.id === m.accountId);
   // 窄档把回复/转发做成整屏面板：详情留在面板下面，返回时回到原文而不是列表。
-  // 面板栈不可用（单测或预览里没传）时退回内联编辑器，功能不因此消失。
-  const compact = DV.isCompact(display);
+  // 形态由宿主变体裁决（client.src.cjs 的 views[].display），这里只读调用方透传的 variant，
+  // 不再自己按 display 宽度判断。面板栈不可用（单测或预览里没传）时退回内联编辑器。
+  const compact = variant === 'compact';
   const initial = mode && M.initial(mode, m, p.body || '', rows);
   function start(v) {
     setSent('');

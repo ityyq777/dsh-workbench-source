@@ -58,7 +58,6 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-detailpane{min-height:0}",
   ".wbml-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--wb-border);background:var(--wb-surface)}",
   ".wbml-detail-head{flex-direction:column}.wbml-reader-nav{display:flex;gap:6px;flex-wrap:wrap}.wbml-detail-meta{overflow-wrap:anywhere}",
-  ":where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-listpane, :where([data-wb-lt900]) .wbml-layout.has-detail>.wbml-rail{display:none}",
   ".wbml-detail-title{display:flex;flex-direction:column;gap:4px;min-width:0}",
   ".wbml-detail-title strong{font-size:14px;line-height:1.45;overflow-wrap:anywhere}",
   ".wbml-muted{font-size:12px;color:var(--wb-muted);overflow-wrap:anywhere}",
@@ -77,7 +76,6 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-attach-list{display:flex;flex-wrap:wrap;gap:6px}",
   ".wbml-attach-item{font-size:12px;line-height:1.5;padding:2px 8px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-border);color:inherit;overflow-wrap:anywhere}",
   ":where([data-wb-lt1180]) .wbml-layout.has-detail{grid-template-columns:256px minmax(0,1fr) minmax(320px,420px)}",
-  ":where([data-wb-lt900]) .wbml-page.is-split{height:auto;overflow:visible}:where([data-wb-lt900]) .wbml-layout, :where([data-wb-lt900]) .wbml-layout.has-detail{display:flex;flex-direction:column;gap:12px;align-items:stretch;flex:0 0 auto}:where([data-wb-lt900]) .wbml-rail{flex-direction:row;align-items:stretch;overflow:visible;flex:0 0 auto}:where([data-wb-lt900]) .wbml-rail-card{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}:where([data-wb-lt900]) .wbml-rail-card .wbml-rail-title{flex-basis:100%}:where([data-wb-lt900]) .wbml-rail-tip{display:none}:where([data-wb-lt900]) .wbml-rail-stats{flex:1 0 auto}:where([data-wb-lt900]) .wbml-pane{flex:0 0 auto;max-height:none}:where([data-wb-lt900]) .wbml-listpane{max-height:62vh}:where([data-wb-lt900]) .wbml-detailpane{max-height:70vh}",
   ".wbml-icon-btn{border:0;background:transparent;color:var(--wb-muted);font-size:16px;cursor:pointer;padding:2px 6px}",
   /* 插槽贡献：渲染在任务详情里，不能假设外层有 .wbml-tools 的间距 */
   ".wbml-slot-back{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}",

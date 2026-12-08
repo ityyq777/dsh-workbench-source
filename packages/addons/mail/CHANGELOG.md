@@ -1,7 +1,21 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.14.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.14.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.14.1 — 2026-12-08
+
+- 窄档判定改由宿主的形态变体裁决：`messages` 与 `compose` 在 `views[].display` 声明
+  `compact` 变体（`maxWidth: 899`，与样式侧 `[data-wb-lt900]` 同档），变体与主 `component`
+  指向同一个入口组件；宽度阈值只出现在声明里一次，不再散在组件与样式表里。
+- `views/messages.cjs` 与 `ui/reply-tools.cjs` 改读宿主透传的 `props.variant === "compact"`，
+  删掉 `DV.isCompact(display)` 与 `Messages.isCompactMode` 导出；缺 `variant` 时按宽档渲染，
+  不会默认猜窄档。
+- 删除 `ui/styles.cjs` 里把三栏压成一栏的 `[data-wb-lt900]` 规则（`flex-direction:column`、
+  隐藏左栏/列表、`max-height` 折行）：窄档根本不渲染 `.wbml-layout` 宽档树，其余
+  `[data-wb-lt*]` / `@container` 只保留行高、列宽、时间宽度与点击区这类像素细节。
+- 视觉与交互不变：窄档仍是「顶栏一行 + 两层抽屉」、单行列表行，宽档仍是三栏；跨档重挂
+  由入口顶部的位置快照恢复筛选与选中，回复/转发的整屏面板由调用方透传的 `variant` 决定。
 
 ## 0.14.0 — 2026-12-08
 

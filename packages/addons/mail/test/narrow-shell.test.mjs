@@ -1,11 +1,11 @@
 // 注册壳的窄档接线自检：走真 client.src.cjs → registerAddon → 视图组件这条路，
-// 证明宿主下发的 display 能活着到视图里。
+// 证明「形态由宿主裁决、组件只读 variant」这条链是通的。
 //
 // 为什么单独写一条：scripts/test-mail-compact.mjs 直接调用 views/messages.cjs 并自己塞
-// props.display，绕过了注册壳，所以「壳把 display 吃掉」这个生产事故它抓不到
-// （display 缺失时 isCompact() 返回 false，整页按宽档渲染，宽屏看完全正常）。
-// 这里用假宿主录下 registerAddon 的入参，再用真组件渲染一次，只断言用户看得见的结果：
-// 窄档出现 wbmlc-screen 屏，宽档出现 wbml-page 三栏。
+// props.variant，绕过了注册壳，抓不到「声明写错/漏声明」这类问题。这里用假宿主录下
+// registerAddon 的入参，断言 messages/compose 真的声明了 compact 变体且变体与主组件是
+// 同一个入口，再用真组件渲染一次：variant 为 compact 出现 wbmlc-screen 屏，variant 缺省
+// 仍是 wbml-page 两列宽档。
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,7 +25,11 @@ require.cache[reactPath] = { id: reactPath, filename: reactPath, loaded: true, e
 // 假宿主：录下 addon 声明，Slot 给一个空组件（视图只在详情页的插槽落点里用到它）。
 let addon = null;
 globalThis.__ADDON_VERSION__ = '0.0.0-test';
-globalThis.window = { __WB_HOST__: { registerAddon: (def) => { addon = def; }, Slot: () => null } };
+globalThis.window = {
+  __WB_HOST__: { registerAddon: (def) => { addon = def; }, Slot: () => null },
+  // 写信编辑器会在 pagehide 时冲刷草稿；单测里没有真事件源，给一对空实现即可。
+  addEventListener() {}, removeEventListener() {},
+};
 
 const Query = require(path.join(root, 'packages/addons/lib/client/query.cjs'));
 const common = require(path.join(root, 'packages/addons/mail/client/ui/common.cjs'));
@@ -72,28 +76,43 @@ const walk = (n, out = []) => {
 const byClass = (tree, cls) =>
   walk(tree).filter((n) => String((n.props && n.props.className) || '').split(/\s+/).includes(cls));
 
-/** 每次渲染前清空 hook 槽位，两次渲染互不串状态。 */
-function render(display) {
+/** 每次渲染前清空 hook 槽位，两次渲染互不串状态。形态只由宿主下发的 variant 决定。 */
+function render(props) {
   rt.hooks.length = 0;
   rt.idx = 0;
   rt.effects.length = 0;
-  return rt.mount(messagesView, { api, lang: 'zh', viewParams: {}, display });
+  return rt.mount(messagesView, Object.assign({ api, lang: 'zh', viewParams: {} }, props));
 }
 
-test('注册壳把 display 交给视图：窄档渲染出窄档屏，而不是宽档三栏', () => {
-  const tree = render({ pointer: 'coarse', width: 390, height: 844 });
+test('注册壳声明形态变体：messages/compose 的 compact 变体与主组件指向同一个入口', () => {
+  for (const id of ['messages', 'compose']) {
+    const view = addon.views.find((v) => v.id === id);
+    assert.ok(view, id + ' 视图要注册');
+    assert.ok(Array.isArray(view.display), id + ' 换树的视图必须声明 display 变体');
+    assert.equal(view.display.length, 1, id + ' 只声明一条 compact 变体');
+    const variant = view.display[0];
+    assert.equal(variant.id, 'compact');
+    assert.deepEqual(variant.when, { maxWidth: 899 }, '阈值与样式侧 [data-wb-lt900] 同档');
+    assert.equal(variant.component, view.component,
+      '变体必须指向同一个入口组件：指向窄档壳会拿不到状态模型而白屏');
+  }
+});
+
+test('variant 为 compact 时渲染窄档屏，而不是宽档三栏', () => {
+  const tree = render({ variant: 'compact', display: { pointer: 'fine', width: 1280, height: 800 } });
   const screen = byClass(tree, 'wbmlc-screen')[0];
-  assert.ok(screen, '手机档必须渲染 wbmlc-screen；若这里是宽档三栏，说明注册壳又把 display 吃掉了');
+  assert.ok(screen, '宿主裁决出 compact 就必须渲染 wbmlc-screen，不能再看 display 宽度判回宽档');
   assert.equal(screen.props['data-wb-layout'], 'compact');
   assert.equal(byClass(tree, 'wbml-rail').length, 0, '窄档没有左栏：文件夹要收进面板');
   assert.equal(byClass(tree, 'wbml-page').length, 0, '窄档不该同时渲染宽档页容器');
 });
 
-test('同一份视图在宽档描述符下仍是三栏，窄档不是无条件生效', () => {
-  const tree = render({ pointer: 'fine', width: 1280, height: 800 });
+test('variant 缺省时仍是宽档：左栏 + 列表两列都在，窄档不是无条件生效', () => {
+  const tree = render({ display: { pointer: 'coarse', width: 390, height: 844 } });
   const page = byClass(tree, 'wbml-page')[0];
-  assert.ok(page, '桌面档必须渲染宽档三栏');
+  assert.ok(page, '没有变体时按宽档渲染，不能默认猜窄档');
   assert.equal(page.props['data-wb-layout'], 'wide');
+  assert.equal(byClass(tree, 'wbml-layout').length, 1, '宽档仍是两列栅格（左栏 + 列表）');
   assert.equal(byClass(tree, 'wbml-rail').length, 1);
   assert.equal(byClass(tree, 'wbmlc-screen').length, 0);
 });
@@ -108,7 +127,7 @@ const textOf = (n) => {
 const ariaOf = (n) => (n && n.props && n.props['aria-label']) || '';
 
 test('窄档顶栏只有一行：文件夹入口、搜索与「⋯」并排，不再有 chip 或常驻输入框', () => {
-  const tree = render({ pointer: 'coarse', width: 390, height: 844 });
+  const tree = render({ variant: 'compact' });
   const bars = byClass(tree, 'wbmlc-bar');
   assert.equal(bars.length, 1, '窄档顶栏只有一个行容器，不允许折成两行');
   const bar = bars[0];
@@ -129,7 +148,7 @@ test('窄档顶栏只有一行：文件夹入口、搜索与「⋯」并排，�
 });
 
 test('窄档点文件夹入口把「文件夹与筛选」推进面板栈，搜索框也在抽屉里', () => {
-  const tree = render({ pointer: 'coarse', width: 390, height: 844 });
+  const tree = render({ variant: 'compact' });
   const entry = walk(tree).find((n) => ariaOf(n) === '文件夹与筛选');
   assert.ok(entry, '顶栏要有文件夹入口');
   const store = lastStore;
@@ -148,7 +167,7 @@ test('窄档点文件夹入口把「文件夹与筛选」推进面板栈，搜�
 });
 
 test('窄档从「⋯」进入选择模式：顶栏一行是退出与已选，批量动作进抽屉而不是横滑条', () => {
-  const tree = render({ pointer: 'coarse', width: 390, height: 844 });
+  const tree = render({ variant: 'compact' });
   const more = walk(tree).find((n) => ariaOf(n) === '更多操作');
   assert.ok(more, '顶栏右侧要有「⋯」');
   const store = lastStore;
@@ -187,8 +206,7 @@ test('窄档点「回复」把写信推成整屏面板，发送与保存草稿�
   const tree = rt.mount(ReplyTools, {
     h: rt.React.createElement, React: rt.React, api, lang: 'zh',
     message: Object.assign({}, items[0], { from: 'a@test', to: 'me@test', replyTo: '' }),
-    body: '', bodyReady: true, panels: store,
-    display: { pointer: 'coarse', width: 390, height: 844 },
+    body: '', bodyReady: true, panels: store, variant: 'compact',
   });
   try {
   const reply = walk(tree).find((n) => n && n.type === 'button' && /回复/.test(textOf(n)));
@@ -205,6 +223,20 @@ test('窄档点「回复」把写信推成整屏面板，发送与保存草稿�
   const foot = rt.mount(footEl.type, footEl.props);
   assert.match(textOf(foot), /发送/, '主操作要进面板 footer');
   assert.match(textOf(foot), /保存草稿/, '草稿保存也要在 footer 里够得着');
+  // 宽档（variant 缺省）同一份工具退回内联编辑器：不推面板，功能不消失。
+  const wideStore = PS.createStore();
+  rt.hooks.length = 0;
+  rt.idx = 0;
+  rt.effects.length = 0;
+  const wideTree = rt.mount(ReplyTools, {
+    h: rt.React.createElement, React: rt.React, api, lang: 'zh',
+    message: Object.assign({}, items[0], { from: 'a@test', to: 'me@test', replyTo: '' }),
+    body: '', bodyReady: true, panels: wideStore,
+  });
+  const wideReply = walk(wideTree).find((n) => n && n.type === 'button' && /回复/.test(textOf(n)));
+  wideReply.props.onClick();
+  assert.equal(wideStore.depth(), 0, '宽档不推整屏面板，留在正文下方');
+  assert.match(textOf(rt.rerender()), /收起草稿/, '宽档退回内联编辑器');
   } finally {
     common.useLoad = originalLoad;
   }
