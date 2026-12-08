@@ -379,7 +379,7 @@ test("凭据页：锁定态有提示和解锁入口，失败时保留弹窗", ()
  * 分步弹窗把弹窗树拆成多个组件（外壳 + 步骤条 + 页脚），全局序号会随弹窗开合漂移，
  * 所以这里像 React 一样按组件实例隔离状态：同一路径的组件共享槽位，不同路径互不干扰。
  */
-function mountSecrets(api, display) {
+function mountSecrets(api, variant) {
   const frames = new Map();
   let frame = null;
   let epoch = 0;
@@ -449,7 +449,7 @@ function mountSecrets(api, display) {
     f.idx = 0;
     frame = f;
     let tree;
-    try { tree = SecretsView({ h, api, lang: "zh", display: display, React: FakeReact }); } finally { frame = prev; }
+    try { tree = SecretsView({ h, api, lang: "zh", variant: variant, React: FakeReact }); } finally { frame = prev; }
     const out = expand(tree, "root");
     // 真 React 里弹窗关闭就是卸载、状态清零；这一轮没出现的组件帧直接丢掉，模拟卸载。
     for (const [key, slot] of frames) if (slot.epoch !== epoch) frames.delete(key);
@@ -699,7 +699,8 @@ test("编辑凭据：回填当前明文、清空被拦下、关闭即清除", as
     },
   };
 
-  const view = mountSecrets(api);
+  // 编辑面板从窄档整行卡片进（宽档是表格行上的动作列），这里只测回填与校验。
+  const view = mountSecrets(api, "compact");
   let tree = view.paint();
   await flush();
   tree = view.paint();
@@ -753,7 +754,7 @@ test("编辑凭据：取明文被锁时拉主口令，取消则关掉面板", as
       return Promise.resolve({ ok: true, result: { items: [] } });
     },
   };
-  const view = mountSecrets(api);
+  const view = mountSecrets(api, "compact");
   view.paint(); await flush(); view.paint(); await flush();
   let tree = view.paint();
 
@@ -1064,7 +1065,7 @@ async function mountRevealable() {
       return Promise.resolve({ ok: true, result: { items: [] } });
     },
   };
-  const view = mountSecrets(api);
+  const view = mountSecrets(api, "compact");
   view.paint();
   await flush();
   view.paint();
@@ -1162,7 +1163,7 @@ test("窄档锁定：锁层压在面板栈顶，不可关闭", async () => {
       return Promise.resolve({ ok: true, result: { items: [] } });
     },
   };
-  const view = mountSecrets(api, { width: 390, height: 844 });
+  const view = mountSecrets(api, "compact");
   view.paint(); await flush(); view.paint(); await flush();
   const tree = view.paint();
 
@@ -1185,7 +1186,7 @@ test("窄档：主平面一条一行，点整行进面板栈，不并排、不�
       return Promise.resolve({ ok: true, result: { items: [] } });
     },
   };
-  const view = mountSecrets(api, { width: 390, height: 844 });
+  const view = mountSecrets(api, "compact");
   view.paint(); await flush(); view.paint(); await flush();
   let tree = view.paint();
 

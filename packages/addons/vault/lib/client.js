@@ -1826,6 +1826,9 @@ var require_styles = __commonJS({
       ".wbv-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--wbv-gap-page,14px);padding-right:2px;-webkit-overflow-scrolling:touch}",
       ".wbv-split{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.6fr);gap:12px;align-items:stretch;flex:1 1 auto;min-height:0}",
       ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;align-self:stretch;position:sticky;top:0;max-height:100%}",
+      // 窄档没有 `.wbv-split`，列表直接挂在 `.wbv-body` 里：不再用宽度阈值改结构，
+      // 只按 DOM 位置把「宽档左栏的 sticky 列表」还原成一屏滚动叶子。
+      ".wbv-body>.wbv-list{position:static;max-height:none;flex:1 1 auto}",
       ".wbv-list>.wbv-search{flex:none;width:100%}",
       ".wbv-list-body{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:4px;flex:1 1 auto}",
       ".wbv-list>.wbp-pager{flex:none;margin-top:auto}",
@@ -1903,9 +1906,9 @@ var require_styles = __commonJS({
       ".wbv-secret{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;word-break:break-word;padding:10px 12px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);max-height:280px;overflow:auto}",
       ".wbv-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;padding:10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);max-height:320px;overflow:auto}",
       ".wbv-scroll{max-height:220px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:9px}",
-      /* ---------- 窄屏（宿主 display 事实层：data-wb-lt*，存在即窄，不用 @media） ---------- */
-      ":where([data-wb-lt900]) .wbv-split{grid-template-columns:minmax(0,1fr)}",
-      ":where([data-wb-lt900]) .wbv-list{position:static;max-height:none;flex:1 1 auto}",
+      /* ---------- 窄屏像素细节（结构由宿主 display 变体裁决，这里只调间距/字号/命中区，不用 @media） ---------- */
+      // 两栏只属于宽档；窄档由 `views[].display` 的 compact 变体直接不渲染 `.wbv-split`，
+      // 所以这里不再写「把两栏压成一栏」的规则。
       // 窄档页头必须是一行：标题在左、一个入口加一个主操作在右。原来这里改 column，
       // 屏幕上方会多出一条只放按钮的空行，正是「桌面布局压扁」的老毛病。
       ":where([data-wb-lt900]) .wbv-head{flex-direction:row;align-items:center;gap:8px;flex-wrap:nowrap}",
@@ -2065,10 +2068,8 @@ var require_page = __commonJS({
     "use strict";
     var DS = require_dropdown_select();
     var Icons = require_icons2();
-    var NARROW_MAX = 900;
-    function narrowOf(display) {
-      var w = display && Number(display.width);
-      return !isFinite(w) || w <= 0 ? true : w < NARROW_MAX;
+    function isCompactVariant(variant) {
+      return variant === "compact";
     }
     function PageHead(props) {
       var h = props.h;
@@ -2232,8 +2233,7 @@ var require_page = __commonJS({
     module2.exports = {
       CardRow,
       IconAction,
-      NARROW_MAX,
-      narrowOf,
+      isCompactVariant,
       PageHead,
       Toolbar,
       Card,
@@ -3562,7 +3562,7 @@ var require_status = __commonJS({
         );
       }
       var D = createDisclosure(React && React.createElement ? React : { createElement: h });
-      var narrow = P.narrowOf(props.display);
+      var compact = P.isCompactVariant(props.variant);
       return h(
         "div",
         { className: "wbv" },
@@ -3583,7 +3583,7 @@ var require_status = __commonJS({
           h(P.Stat, { h, icon: GLYPHS2["history"], label: "\u4E0A\u6B21\u89E3\u9501", value: C.fmtTime(status.lastUnlockAt, lang) })
         ),
         // 宽档一行够用；窄档折起来，别让说明文字吃掉半屏。
-        narrow ? h(
+        compact ? h(
           D.Disclosure,
           { title: "\u4E3B\u53E3\u4EE4\u6307\u7EB9\u8BF4\u660E", meta: status.passphraseHint || "" },
           h(
@@ -4578,7 +4578,7 @@ var require_secrets = __commonJS({
       var setsOfS = React.useState(null);
       var guard = Lock2.use({ api, C, React });
       var inflight = React.useState({ seq: 0 })[0];
-      var narrow = P.narrowOf(props.display);
+      var compact = P.isCompactVariant(props.variant);
       var stage = Panel.useStage(React, h);
       var activeRowRef = React.useRef(null);
       var reveal = Reveal({
@@ -4587,7 +4587,7 @@ var require_secrets = __commonJS({
         React,
         h,
         stage,
-        narrow,
+        narrow: compact,
         onError: function(text) {
           msgS[1](text);
         },
@@ -4731,7 +4731,7 @@ var require_secrets = __commonJS({
       }, [guard.ready, guard.locked]);
       React.useEffect(function() {
         if (!guard.ready) return;
-        if (guard.locked && narrow) {
+        if (guard.locked && compact) {
           if (!stage.has("vault-gate")) {
             stage.open({
               id: "vault-gate",
@@ -4757,7 +4757,7 @@ var require_secrets = __commonJS({
         } else {
           stage.close("vault-gate");
         }
-      }, [guard.ready, guard.locked, narrow]);
+      }, [guard.ready, guard.locked, compact]);
       function startCreate() {
         formS[1](emptyForm());
         showSecretS[1](false);
@@ -4916,7 +4916,7 @@ var require_secrets = __commonJS({
             }
           })
         );
-        return narrow ? stage.host(gate) : gate;
+        return compact ? stage.host(gate) : gate;
       }
       var locked = statusS[0] && statusS[0].locked;
       var pickedKinds = kindsS[0] || [];
@@ -5072,7 +5072,7 @@ var require_secrets = __commonJS({
           count: listS[0].loading ? "" : visibleRows.length + " \u6761\u51ED\u636E",
           // 窄档页头只留「一个入口 + 一个主操作」：搜索与类型筛选进底部抽屉，
           // 刷新也一并收进去——主平面上不许再出现第二行工具条。
-          actions: narrow ? [
+          actions: compact ? [
             h(C.Btn, { h, key: "filter", onClick: openFilters }, iconLabel(h, SearchIcon, "\u641C\u7D22\u4E0E\u7B5B\u9009")),
             locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
               askUnlock("");
@@ -5086,7 +5086,7 @@ var require_secrets = __commonJS({
             h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E", { short: true }))
           ]
         }),
-        narrow ? null : h(
+        compact ? null : h(
           P.Toolbar,
           { h },
           h(P.Input, {
@@ -5145,7 +5145,7 @@ var require_secrets = __commonJS({
             hint: filtered ? "\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u8BD5\u8BD5\u3002" : "\u65B0\u589E\u4E00\u6761\u540E\uFF0C\u628A\u5B83\u52A0\u5165\u51ED\u636E\u96C6\uFF1B\u7AD9\u70B9\u8D26\u53F7\u4F1A\u81EA\u52A8\u7528\u8D26\u53F7 id \u4F5C\u4E3A\u51ED\u636E\u96C6\u540D\uFF0C\u5E76\u628A\u767B\u5F55\u540D\u5199\u8FDB\u8D26\u53F7\u3002"
           },
           filtered ? null : h(C.Btn, { h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E", { short: true }))
-        ) : narrow ? renderCards(visibleRows) : h(P.DataTable, { h, label: "\u51ED\u636E\u5217\u8868", columns, rows: visibleRows, renderRow }),
+        ) : compact ? renderCards(visibleRows) : h(P.DataTable, { h, label: "\u51ED\u636E\u5217\u8868", columns, rows: visibleRows, renderRow }),
         editingS[0] ? renderSecretForm({
           h,
           React,
@@ -5233,7 +5233,7 @@ var require_sets = __commonJS({
       var reveal = Reveal({ api, C, React, h, onError: function(text) {
         msgS[1](text);
       } });
-      var narrow = P.narrowOf(props.display);
+      var compact = P.isCompactVariant(props.variant);
       var stage = Panel.useStage(React, h);
       var activeRef = React.useRef(null);
       function setActive(v) {
@@ -5298,7 +5298,7 @@ var require_sets = __commonJS({
       function open(row) {
         setActive(row);
         activeRef.current = row;
-        if (narrow) openDetailPanel();
+        if (compact) openDetailPanel();
         setDetail({ setId: row.id, secrets: [], groups: [], error: "" });
         var seq = inflight.seq += 1;
         return C.call(api, "vault.setGet", { id: row.id }).then(function(r) {
@@ -5593,7 +5593,7 @@ var require_sets = __commonJS({
           { h, kind: "primary", onClick: startCreate },
           h(Icon2, { name: "plus", size: "inline", "aria-hidden": true }),
           "\u65B0\u5EFA\u51ED\u636E\u96C6"
-        )) : narrow ? renderCards() : renderItemList()
+        )) : compact ? renderCards() : renderItemList()
       );
       var screen = h(
         "div",
@@ -5634,7 +5634,7 @@ var require_sets = __commonJS({
           h("span", { className: "wbv-toolbar-tail" })
         ),
         h(N.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
-        narrow ? h("div", { className: "wbv-body" }, listPane) : h(
+        compact ? h("div", { className: "wbv-body" }, listPane) : h(
           "div",
           { className: "wbv-split" },
           listPane,
@@ -6000,7 +6000,7 @@ var require_groups = __commonJS({
       var reveal = Reveal({ api, C, React, h, onError: function(text) {
         msgS[1](text);
       } });
-      var narrow = P.narrowOf(props.display);
+      var compact = P.isCompactVariant(props.variant);
       var stage = Panel.useStage(React, h);
       var activeRef = React.useRef(null);
       function setActive(v) {
@@ -6242,7 +6242,7 @@ var require_groups = __commonJS({
         reveal.close();
         setActive(row);
         activeRef.current = row;
-        if (narrow) {
+        if (compact) {
           stage.open({
             id: "vault-group-detail",
             kind: "full",
@@ -6507,7 +6507,7 @@ var require_groups = __commonJS({
           ]
         }),
         h(N.Notice, { h, kind: "error", text: listS[0].error || msgS[0] }),
-        narrow ? h("div", { className: "wbv-body" }, renderListPane()) : h(
+        compact ? h("div", { className: "wbv-body" }, renderListPane()) : h(
           "div",
           { className: "wbv-split" },
           renderListPane(),
@@ -6835,17 +6835,46 @@ var GLYPHS = ICONSET.ICONS;
     h,
     injectCss: ensureStyles
   });
+  var StatusView = withProps(require_status(), "\u4FDD\u9669\u7BB1");
+  var SecretsView = withProps(require_secrets(), "\u51ED\u636E");
+  var SetsView = withProps(require_sets(), "\u51ED\u636E\u96C6");
+  var GroupsView = withProps(require_groups(), "\u51ED\u636E\u96C6\u7EC4");
+  var ConfigView = withProps(require_config(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.9.1",
+    version: "0.9.2",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
-      { id: "status", icon: tabIcon("shield"), title: { zh: "\u4FDD\u9669\u7BB1", en: "Vault" }, component: withProps(require_status(), "\u4FDD\u9669\u7BB1") },
-      { id: "secrets", icon: tabIcon("key-round"), title: { zh: "\u51ED\u636E", en: "Secrets" }, component: withProps(require_secrets(), "\u51ED\u636E") },
-      { id: "sets", icon: tabIcon("layers"), title: { zh: "\u51ED\u636E\u96C6", en: "Sets" }, component: withProps(require_sets(), "\u51ED\u636E\u96C6") },
-      { id: "groups", icon: tabIcon("folder"), title: { zh: "\u51ED\u636E\u96C6\u7EC4", en: "Groups" }, component: withProps(require_groups(), "\u51ED\u636E\u96C6\u7EC4") },
-      { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "\u8BBE\u7F6E", en: "Settings" }, component: withProps(require_config(), "\u8BBE\u7F6E") }
+      {
+        id: "status",
+        icon: tabIcon("shield"),
+        title: { zh: "\u4FDD\u9669\u7BB1", en: "Vault" },
+        component: StatusView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: StatusView }]
+      },
+      {
+        id: "secrets",
+        icon: tabIcon("key-round"),
+        title: { zh: "\u51ED\u636E", en: "Secrets" },
+        component: SecretsView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: SecretsView }]
+      },
+      {
+        id: "sets",
+        icon: tabIcon("layers"),
+        title: { zh: "\u51ED\u636E\u96C6", en: "Sets" },
+        component: SetsView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: SetsView }]
+      },
+      {
+        id: "groups",
+        icon: tabIcon("folder"),
+        title: { zh: "\u51ED\u636E\u96C6\u7EC4", en: "Groups" },
+        component: GroupsView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: GroupsView }]
+      },
+      { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "\u8BBE\u7F6E", en: "Settings" }, component: ConfigView }
     ]
   });
   module.exports = { name: "dsh-workbench-vault", inject: [], apply: function() {

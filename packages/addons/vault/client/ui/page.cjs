@@ -11,15 +11,15 @@ var DS = require("../../../lib/dropdown-select.cjs");
 var Icons = require("./icons.cjs");
 
 /**
- * 窄档判定：阈值与宿主 display 事实层的 LT_BREAKS（900）是同一个数字。
- * 宽度拿不到（宿主没下发 display、或首帧还没量到）时按窄档处理——手机上宁可先给单栏，
- * 也不要把两栏硬塞进 390px。视图内只准调用这里，不要再写第二处宽度数字或 matchMedia。
+ * 窄档判定：只看宿主解析出的变体 id，不碰宽度。
+ *
+ * 宽高阈值只写在 `client.src.cjs` 的 `views[].display` 声明里（与样式里的
+ * `[data-wb-lt900]` 同档），由宿主 `resolveVariant` 裁决后下发 `props.variant`。
+ * 视图读不到 display、或首帧还没量到宽度时宿主给的是默认变体，这里按宽档处理——
+ * 缺事实时不能把「不知道」当成手机（那会把桌面两栏压成一栏）。
  */
-var NARROW_MAX = 900;
-
-function narrowOf(display) {
-  var w = display && Number(display.width);
-  return !isFinite(w) || w <= 0 ? true : w < NARROW_MAX;
+function isCompactVariant(variant) {
+  return variant === "compact";
 }
 
 /**
@@ -212,8 +212,7 @@ function IconAction(props) {
 module.exports = {
   CardRow: CardRow,
   IconAction: IconAction,
-  NARROW_MAX: NARROW_MAX,
-  narrowOf: narrowOf,
+  isCompactVariant: isCompactVariant,
   PageHead: PageHead,
   Toolbar: Toolbar,
   Card: Card,

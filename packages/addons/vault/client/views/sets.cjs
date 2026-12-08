@@ -65,7 +65,8 @@ module.exports = function SetsView(props) {
   // 明文查看复用凭据页那一份（弹层、复制、锁定后重新解锁都在 ui/reveal.cjs 里）。
   var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
   // 窄档：列表是一屏，详情推进面板栈（返回由栈负责）；宽档仍是左右分栏。
-  var narrow = P.narrowOf(props.display);
+  // 形态由宿主按 views[].display 的 compact 变体裁决，这里只读 variant，不量宽度。
+  var compact = P.isCompactVariant(props.variant);
   var stage = Panel.useStage(React, h);
   // 面板的 render 闭包在 push 那一帧定型，详情数据要读最新值，所以用 ref 透进去。
   var activeRef = React.useRef(null);
@@ -135,7 +136,7 @@ module.exports = function SetsView(props) {
   function open(row) {
     setActive(row);
     activeRef.current = row;
-    if (narrow) openDetailPanel();
+    if (compact) openDetailPanel();
     setDetail({ setId: row.id, secrets: [], groups: [], error: "" });
     var seq = (inflight.seq += 1);
     return C.call(api, "vault.setGet", { id: row.id }).then(function (r) {
@@ -398,7 +399,7 @@ module.exports = function SetsView(props) {
             hint: qS[0] ? "换个关键词试试。" : "新建一个后，可以把凭据和凭据集组都挂进来。",
           }, h(C.Btn, { h: h, kind: "primary", onClick: startCreate },
             h(Icon, { name: "plus", size: "inline", "aria-hidden": true }), "新建凭据集"))
-        : (narrow ? renderCards() : renderItemList()));
+        : (compact ? renderCards() : renderItemList()));
 
   var screen = h("div", { className: "wbv" },
     reveal.view,
@@ -424,7 +425,7 @@ module.exports = function SetsView(props) {
       h("span", { className: "wbv-toolbar-tail" })),
     h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
 
-    narrow
+    compact
       // 窄档：一屏列表；详情在共享面板栈的 full 层，列表保持在底下的 DOM 里，返回时位置不丢。
       ? h("div", { className: "wbv-body" }, listPane)
       : h("div", { className: "wbv-split" },

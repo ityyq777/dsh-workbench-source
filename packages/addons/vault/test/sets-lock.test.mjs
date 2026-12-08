@@ -21,7 +21,7 @@ const C = require(path.join(root, "packages/addons/lib/client-common.cjs"))("wbv
 const SetsView = require(path.join(root, "packages/addons/vault/client/views/sets.cjs"));
 
 /** 极简 hook 宿主：按「组件在树里的路径」隔离槽位，让视图能被反复调用重绘。 */
-function mountSets(api, display) {
+function mountSets(api, variant) {
   const frames = new Map();
   let frame = null;
   let epoch = 0;
@@ -88,7 +88,7 @@ function mountSets(api, display) {
     frame = f;
     let tree;
     // 默认按桌面宽档渲染：宽窄两条路径各有自己的断言，避免一个 mount 混着测两档。
-    try { tree = SetsView({ h, api, lang: "zh", React: FakeReact, display: display || { width: 1200, height: 800 } }); } finally { frame = prev; }
+    try { tree = SetsView({ h, api, lang: "zh", React: FakeReact, variant: variant }); } finally { frame = prev; }
     const out = expand(tree, "root");
     for (const [key, slot] of frames) if (slot.epoch !== epoch) frames.delete(key);
     return out;
@@ -194,7 +194,7 @@ test("锁定态：整页让位，不渲染集合/凭据信息也不发列表请�
 
 test("窄档：凭据集列表一条一行，点整行进抽屉，不并排两栏", async () => {
   const api = makeApi(false);
-  const view = mountSets(api, { width: 390, height: 844 });
+  const view = mountSets(api, "compact");
   let tree = await settle(view);
 
   // 主平面只做主列表：没有左右分栏、没有表格、没有早开的面板
@@ -212,6 +212,21 @@ test("窄档：凭据集列表一条一行，点整行进抽屉，不并排两�
   assert.match(texts(tree), /邮箱密码/, "抽屉里是这一条凭据集的明细");
   assert.ok(buttonByText(tree, "编辑"), "编辑在抽屉 footer");
   assert.ok(buttonByText(tree, "删除凭据集"), "删除在抽屉 footer");
+});
+
+test("形态判定：variant=compact 是整行卡片，缺省 variant 走宽档两栏", async () => {
+  // 形态由宿主按 views[].display 裁决：视图只认 variant，不量宽度。
+  const wide = mountSets(makeApi(false));
+  const wideTree = await settle(wide);
+  assert.equal(byClass(wideTree, "wbv-split").length, 1, "缺省变体应走宽档：左右两栏");
+  assert.equal(byClass(wideTree, "wbv-item").length, 1, "宽档列表仍是左栏条目");
+  assert.equal(byClass(wideTree, "wbv-card-btn").length, 0, "宽档不渲染整行卡片");
+
+  const compact = mountSets(makeApi(false), "compact");
+  const compactTree = await settle(compact);
+  assert.equal(byClass(compactTree, "wbv-split").length, 0, "compact 不渲染两栏");
+  assert.equal(byClass(compactTree, "wbv-item").length, 0, "compact 不渲染宽档左栏条目");
+  assert.equal(byClass(compactTree, "wbv-card-btn").length, 1, "compact 列表是一行一个的整行卡片");
 });
 
 test("解锁态：详情页只读，加入/移出只在编辑面板里做", async () => {

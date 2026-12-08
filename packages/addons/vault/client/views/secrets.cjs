@@ -65,7 +65,8 @@ module.exports = function SecretsView(props) {
   var guard = Lock.use({ api: api, C: C, React: React });
   var inflight = React.useState({ seq: 0 })[0];
   // 窄档判定与面板栈：窄档的明文、详情、锁层都走共享面板栈（宿主同一套焦点与返回键契约）。
-  var narrow = P.narrowOf(props.display);
+  // 形态由宿主按 views[].display 的 compact 变体裁决，这里只读 variant，不量宽度。
+  var compact = P.isCompactVariant(props.variant);
   var stage = Panel.useStage(React, h);
   // 详情抽屉的 render 闭包在 push 那一帧定型，行数据要读最新的这份引用。
   var activeRowRef = React.useRef(null);
@@ -76,7 +77,7 @@ module.exports = function SecretsView(props) {
     React: React,
     h: h,
     stage: stage,
-    narrow: narrow,
+    narrow: compact,
     onError: function (text) { msgS[1](text); },
     onNotice: function (text) { msgS[1](text); },
     // 取明文时才撞上锁定：交给锁层（它固定在栈顶，任何弹层都盖不过去）。
@@ -198,7 +199,7 @@ module.exports = function SecretsView(props) {
   // 宽档仍内联在视图里（overlay 在面板之上，不会被盖住）。
   React.useEffect(function () {
     if (!guard.ready) return;
-    if (guard.locked && narrow) {
+    if (guard.locked && compact) {
       if (!stage.has("vault-gate")) {
         stage.open({
           id: "vault-gate",
@@ -221,7 +222,7 @@ module.exports = function SecretsView(props) {
     } else {
       stage.close("vault-gate");
     }
-  }, [guard.ready, guard.locked, narrow]);
+  }, [guard.ready, guard.locked, compact]);
 
   function startCreate() {
     formS[1](emptyForm());
@@ -398,7 +399,7 @@ module.exports = function SecretsView(props) {
         error: guard.error,
         onUnlocked: function () { guard.refresh(); load(); },
       }));
-    return narrow ? stage.host(gate) : gate;
+    return compact ? stage.host(gate) : gate;
   }
 
   var locked = statusS[0] && statusS[0].locked;
@@ -512,7 +513,7 @@ module.exports = function SecretsView(props) {
       count: listS[0].loading ? "" : visibleRows.length + " 条凭据",
       // 窄档页头只留「一个入口 + 一个主操作」：搜索与类型筛选进底部抽屉，
       // 刷新也一并收进去——主平面上不许再出现第二行工具条。
-      actions: narrow
+      actions: compact
         ? [
             h(C.Btn, { h: h, key: "filter", onClick: openFilters }, iconLabel(h, SearchIcon, "搜索与筛选")),
             locked ? h(C.Btn, { h: h, key: "unlock", kind: "primary", onClick: function () { askUnlock(""); } }, iconLabel(h, Unlock, "解锁", { short: true })) : null,
@@ -524,7 +525,7 @@ module.exports = function SecretsView(props) {
             h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据", { short: true })),
           ],
     }),
-    narrow
+    compact
       ? null
       : h(P.Toolbar, { h: h },
         h(P.Input, {
@@ -585,7 +586,7 @@ module.exports = function SecretsView(props) {
                 : "新增一条后，把它加入凭据集；站点账号会自动用账号 id 作为凭据集名，并把登录名写进账号。",
             },
               filtered ? null : h(C.Btn, { h: h, kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据", { short: true })))
-          : narrow
+          : compact
             ? renderCards(visibleRows)
             : h(P.DataTable, { h: h, label: "凭据列表", columns: columns, rows: visibleRows, renderRow: renderRow }),
 

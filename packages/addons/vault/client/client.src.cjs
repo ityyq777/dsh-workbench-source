@@ -44,17 +44,41 @@ var GLYPHS = ICONSET.ICONS;
     injectCss: ensureStyles,
   });
 
+  // 视图入口先抽成变量：display 变体必须指向同一个入口组件，不能指向窄档壳。
+  // 宿主只下发 viewProps（含 variant / display），壳本身拿状态模型会是 undefined，
+  // 所以变体只负责「什么时候用这套形态」，窄档壳仍由入口按 props.variant 自己挑。
+  var StatusView = withProps(require("./views/status.cjs"), "保险箱");
+  var SecretsView = withProps(require("./views/secrets.cjs"), "凭据");
+  var SetsView = withProps(require("./views/sets.cjs"), "凭据集");
+  var GroupsView = withProps(require("./views/groups.cjs"), "凭据集组");
+  var ConfigView = withProps(require("./views/config.cjs"), "设置");
+
+  // 阈值只出现在下面的声明里：899 与样式里的 `[data-wb-lt900]` 同一档（宽度 < 900），
+  // 视图与样式都不再写第二处宽度判断。结构切换（两栏 → 一屏列表 + 面板栈）
+  // 由宿主 resolveVariant 裁决并下发 variant。
   host.registerAddon({
     id: "wb-addon-vault",
     version: __ADDON_VERSION__,
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
-      { id: "status", icon: tabIcon("shield"), title: { zh: "保险箱", en: "Vault" }, component: withProps(require("./views/status.cjs"), "保险箱") },
-      { id: "secrets", icon: tabIcon("key-round"), title: { zh: "凭据", en: "Secrets" }, component: withProps(require("./views/secrets.cjs"), "凭据") },
-      { id: "sets", icon: tabIcon("layers"), title: { zh: "凭据集", en: "Sets" }, component: withProps(require("./views/sets.cjs"), "凭据集") },
-      { id: "groups", icon: tabIcon("folder"), title: { zh: "凭据集组", en: "Groups" }, component: withProps(require("./views/groups.cjs"), "凭据集组") },
-      { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "设置", en: "Settings" }, component: withProps(require("./views/config.cjs"), "设置") },
+      {
+        id: "status", icon: tabIcon("shield"), title: { zh: "保险箱", en: "Vault" }, component: StatusView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: StatusView }],
+      },
+      {
+        id: "secrets", icon: tabIcon("key-round"), title: { zh: "凭据", en: "Secrets" }, component: SecretsView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: SecretsView }],
+      },
+      {
+        id: "sets", icon: tabIcon("layers"), title: { zh: "凭据集", en: "Sets" }, component: SetsView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: SetsView }],
+      },
+      {
+        id: "groups", icon: tabIcon("folder"), title: { zh: "凭据集组", en: "Groups" }, component: GroupsView,
+        display: [{ id: "compact", when: { maxWidth: 899 }, component: GroupsView }],
+      },
+      { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "设置", en: "Settings" }, component: ConfigView },
     ],
   });
 

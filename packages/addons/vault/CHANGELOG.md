@@ -1,7 +1,16 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.9.1 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.9.2 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.9.2 — 2026-12-08
+
+- 窄档形态改由宿主按 `views[].display` 变体裁决：`status`、`secrets`、`sets`、`groups` 四个视图声明
+  `compact`（`maxWidth: 899`，与样式 `[data-wb-lt900]` 同档），变体都指向同一个入口组件，入口再按
+  `props.variant` 挑壳。删除插件自造的 `NARROW_MAX`/`narrowOf`，视图不再读 `display.width`，
+  宽度事实缺失时按宽档处理，不再把「不知道」当手机。
+- 样式只保留窄档像素细节，删掉 `[data-wb-lt900] .wbv-split` 这类把宽档两栏压平的规则；窄档不再
+  渲染 `.wbv-split`，列表按 DOM 位置还原成一屏滚动叶子。视觉与交互结果不变。
 
 ## 0.9.1 — 2026-12-08
 

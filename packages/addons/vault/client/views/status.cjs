@@ -186,7 +186,8 @@ module.exports = function StatusView(props) {
 
   // 测试桩里的假 React 没有 createElement（只有 useState 等），用视图自己的 h 兜一层。
   var D = createDisclosure(React && React.createElement ? React : { createElement: h });
-  var narrow = P.narrowOf(props.display);
+  // 形态由宿主按 views[].display 的 compact 变体裁决，这里只读 variant，不量宽度。
+  var compact = P.isCompactVariant(props.variant);
 
   return h("div", { className: "wbv" },
     pageHead(null, "明文只在本机解锁后可见；下方是概况与快捷操作。", [
@@ -199,7 +200,7 @@ module.exports = function StatusView(props) {
       h(P.Stat, { h: h, icon: GLYPHS["hash"], label: "主口令指纹", value: status.passphraseHint || "—", hint: "各设备显示一致即同一个主口令" }),
       h(P.Stat, { h: h, icon: GLYPHS["history"], label: "上次解锁", value: C.fmtTime(status.lastUnlockAt, lang) })),
     // 宽档一行够用；窄档折起来，别让说明文字吃掉半屏。
-    narrow
+    compact
       ? h(D.Disclosure, { title: "主口令指纹说明", meta: status.passphraseHint || "" },
           h("div", { className: "wbv-muted" },
             "由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。"))

@@ -176,6 +176,9 @@ module.exports = [
   ".wbv-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--wbv-gap-page,14px);padding-right:2px;-webkit-overflow-scrolling:touch}",
   ".wbv-split{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.6fr);gap:12px;align-items:stretch;flex:1 1 auto;min-height:0}",
   ".wbv-list{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;align-self:stretch;position:sticky;top:0;max-height:100%}",
+  // 窄档没有 `.wbv-split`，列表直接挂在 `.wbv-body` 里：不再用宽度阈值改结构，
+  // 只按 DOM 位置把「宽档左栏的 sticky 列表」还原成一屏滚动叶子。
+  ".wbv-body>.wbv-list{position:static;max-height:none;flex:1 1 auto}",
   ".wbv-list>.wbv-search{flex:none;width:100%}",
   ".wbv-list-body{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:4px;flex:1 1 auto}",
   ".wbv-list>.wbp-pager{flex:none;margin-top:auto}",
@@ -255,9 +258,9 @@ module.exports = [
   ".wbv-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;padding:10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);max-height:320px;overflow:auto}",
   ".wbv-scroll{max-height:220px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:9px}",
 
-  /* ---------- 窄屏（宿主 display 事实层：data-wb-lt*，存在即窄，不用 @media） ---------- */
-  ":where([data-wb-lt900]) .wbv-split{grid-template-columns:minmax(0,1fr)}",
-  ":where([data-wb-lt900]) .wbv-list{position:static;max-height:none;flex:1 1 auto}",
+  /* ---------- 窄屏像素细节（结构由宿主 display 变体裁决，这里只调间距/字号/命中区，不用 @media） ---------- */
+  // 两栏只属于宽档；窄档由 `views[].display` 的 compact 变体直接不渲染 `.wbv-split`，
+  // 所以这里不再写「把两栏压成一栏」的规则。
   // 窄档页头必须是一行：标题在左、一个入口加一个主操作在右。原来这里改 column，
   // 屏幕上方会多出一条只放按钮的空行，正是「桌面布局压扁」的老毛病。
   ":where([data-wb-lt900]) .wbv-head{flex-direction:row;align-items:center;gap:8px;flex-wrap:nowrap}",

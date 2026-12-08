@@ -66,7 +66,8 @@ module.exports = function GroupsView(props) {
   // 明文只在共享弹层里出现：与凭据页、凭据集页同一份 Reveal 逻辑。
   var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
   // 窄档：列表一屏，点组进 full 抽屉；宽档仍是左右分栏。
-  var narrow = P.narrowOf(props.display);
+  // 形态由宿主按 views[].display 的 compact 变体裁决，这里只读 variant，不量宽度。
+  var compact = P.isCompactVariant(props.variant);
   var stage = Panel.useStage(React, h);
   var activeRef = React.useRef(null);
   // 抽屉是面板栈里的独立渲染帧，闭包拿到的是压栈那一帧的 active 状态；
@@ -277,7 +278,7 @@ module.exports = function GroupsView(props) {
     reveal.close();
     setActive(row);
     activeRef.current = row;
-    if (narrow) {
+    if (compact) {
       stage.open({
         id: "vault-group-detail",
         kind: "full",
@@ -498,7 +499,7 @@ module.exports = function GroupsView(props) {
     }),
     h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
 
-    narrow
+    compact
       // 窄档：一屏列表，点组进 full 抽屉；列表留在底层，返回时位置不丢。
       ? h("div", { className: "wbv-body" }, renderListPane())
       : h("div", { className: "wbv-split" },
