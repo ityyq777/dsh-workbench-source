@@ -1,7 +1,21 @@
 # 工资插件 CHANGELOG
 
-> 包名：`dsh-workbench-salary`；当前版本：0.4.31（以 `package.json` 为准）。
+> 包名：`dsh-workbench-salary`；当前版本：0.4.32（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.32 — 2026-12-08
+
+- 窄屏形态判定交还宿主：`views[].display` 为 `records` 与 `stats` 声明 `compact`（≤759）与
+  `narrow`（≤519）两条变体，都指向同一个入口组件，由宿主 `view-outlet` 解析出 `props.variant`；
+  声明顺序 compact 在前、narrow 在后，同分时后写者胜，≤519 才落到 narrow。
+- 删掉插件自量容器：`ui/common.cjs` 的 `useBoxWidth`（`getBoundingClientRect` + `ResizeObserver`）
+  与 `NARROW/MIDDLE` 常量下线，改成 `levelOf(variant)`；`records.cjs`、`stats.cjs` 只读
+  `props.variant`，不再读 `display.width`。阈值只在声明里出现一次。
+- 样式只留像素细节：KPI 两列改由 `.wbsal-kpis-2` 类名驱动（金额型 KPI 在 compact/narrow 固定两列），
+  `@container wbsal` 去掉决定列数/隐藏表格的结构规则，阈值与声明对齐为 759/519。
+- 记录页补一条矮屏变体 `short`（`maxHeight: 560`）：手机横屏 844×390 与矮窗 1280×520 的宽度越过
+  759 却只剩三百来像素高，三列表格连月头只看得见两行，因此矮屏同样走卡片流；`levelOf` 把 `short`
+  与 `compact` 并成一档。统计页不跟这条——趋势图在矮屏仍可用，只压像素。
 
 ## 0.4.31 — 2026-12-08
 

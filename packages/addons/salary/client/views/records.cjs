@@ -76,14 +76,11 @@ module.exports = function Records(props) {
   var badKeys = badState[0], setBadKeys = badState[1];
   var moneyInvalid = Object.keys(badKeys).length > 0;
 
-  // 分档只看容器实测宽度（见 ui/common.cjs 的 useBoxWidth），0 表示还没量到：
-  // 维持宽档默认，与 CSS 的默认档一致，不会因为首帧无宽度闪一下窄档。
-  var shellRef = React.useRef ? React.useRef(null) : { current: null };
-  var boxWidth = C.useBoxWidth(React, shellRef);
-  // 兜底取宿主下发的 display.width：脚本渲染测试没有 ResizeObserver 时也能判出窄档。
-  var displayWidth = (props.display && Number(props.display.width)) || 0;
-  var measured = boxWidth || displayWidth;
-  var narrow = measured > 0 && measured <= C.MIDDLE;
+  // 形态只认宿主解析出的变体（views[].display 声明、view-outlet 量盒子裁决）：
+  // compact/narrow 都换成「卡片流 + 顶栏一行 + 抽屉」，宽档保持表格。
+  // 缺省变体（没声明命中的 "default"）按宽档渲染，不会首帧闪一下窄档。
+  var level = C.levelOf(props.variant);
+  var compact = level !== "wide";
   // 抽屉栈：明细/年度/更多操作都推到这里，Esc、焦点陷阱与滚动锁由 panel-host 统一处理。
   var storeRef = React.useRef ? React.useRef(null) : { current: null };
   if (!storeRef.current) storeRef.current = panelHost.createStore();
@@ -341,8 +338,8 @@ module.exports = function Records(props) {
       initialStep: props.initialStep,
       submitting: saving,
       error: msg && msg.kind === "error" ? msg.text : "",
-      // 容器 ≤760 铺整屏：遮罩变背景、头固定、body 唯一滚动、底栏常驻（共享外壳的 sheet 模式）。
-      sheet: narrow,
+      // 窄档（compact/narrow）铺整屏：遮罩变背景、头固定、body 唯一滚动、底栏常驻（共享外壳的 sheet 模式）。
+      sheet: compact,
       footerExtra: closeAsk
         ? h("div", { className: "wbsal-close-confirm" },
           h("span", { className: "wbsal-confirm-text" }, "还有未保存的改动"),
@@ -494,7 +491,7 @@ module.exports = function Records(props) {
           ? h(C.Btn, { h: h, onClick: function () { setFilter({ year: "", cycle: "", employmentType: "" }); } }, "清除筛选")
           : null,
         h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "记账", { short: true }))));
-  } else if (narrow) {
+  } else if (compact) {
     // 窄档卡片流要用分组后的数据，等下面建好窄档视图再补，避免这里提前引用。
     body = null;
   } else {
@@ -537,7 +534,7 @@ module.exports = function Records(props) {
     filter: filter, setFilter: setFilter,
     yearOptions: yearOptions, activeFilters: activeFilters,
   });
-  if (narrow && !list.loading && !list.error && items.length > 0) body = narrowView.renderCards();
+  if (compact && !list.loading && !list.error && items.length > 0) body = narrowView.renderCards();
 
   // 宽档保留一行工具条；窄档只留「标题 + 年度 + ⋯」，其余都收进抽屉。
   var wideToolbar = h("div", { className: "wbsal-toolbar" },
@@ -551,7 +548,7 @@ module.exports = function Records(props) {
       h("span", { className: "wbsal-toolbar-count" }, "共 ", h("b", null, total), " 笔"),
       h(C.Btn, { h: h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "记账", { short: true }))));
 
-  var toolbar = narrow
+  var toolbar = compact
     ? h("div", { className: "wbsal-topbar" },
       h("div", { className: "wbsal-topbar-title" }, "工资记录"),
       h(C.Btn, {
@@ -584,7 +581,7 @@ module.exports = function Records(props) {
     body,
     form ? renderModal() : null);
 
-  return h("div", { className: "wbsal-shell", ref: shellRef },
+  return h("div", { className: "wbsal-shell" },
     h(panelHost.PanelHost, { h: h, React: React, store: panels }, page),
     // 筛选抽屉挂在外层壳上：它是 fixed 遮罩，不跟记录列表一起滚。
     filterSheet.renderFilterSheet({

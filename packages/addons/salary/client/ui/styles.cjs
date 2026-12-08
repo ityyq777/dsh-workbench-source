@@ -38,6 +38,8 @@ var PAGE = [
 
   /* KPI */
   ".wbsal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:12px}",
+  // 金额型 KPI 在 compact/narrow 固定两列：档级由宿主变体给出（.wbsal-kpis-2），不再靠容器查询改列数。
+  ".wbsal-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
   ".wbsal-card{border:1px solid var(--wb-border);border-radius:12px;padding:14px 16px;background:var(--wb-card);box-sizing:border-box;min-width:0}",
   ".wbsal-kpi{display:flex;flex-direction:column;gap:2px}",
   ".wbsal-kpi-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}",
@@ -310,15 +312,13 @@ var PAGE = [
   ".wbsal-drawer-info{font-size:12px;line-height:1.6;color:var(--wb-muted)}",
   ".wbsal-drawer-actions{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + var(--wb-safe-bottom,0px))}",
   ".wbsal-drawer-actions .wbsal-btn{flex:1;min-height:44px;justify-content:center}",
-  /* 分档：只跟容器宽度走（@container wbsal，容器是 .wbsal-shell）。
-     桌面窄面板（viewport 1280、面板被侧栏挤到 390）与手机得到同一分档结论，
-     不再依赖宿主按 viewport 写的 [data-wb-lt*]。阈值与 ui/common.cjs 的 NARROW/MIDDLE 一致。
-     窄档（≤760）不再是「把表格压成三列」，而是整个列表换成卡片流：一块列表一件事，
-     点卡片推整屏抽屉看明细，筛选/年度/更多操作走底部抽屉（见 views/records.cjs）。 */
+  /* 结构不再由 CSS 决定：渲染哪棵树（宽档表格 / 窄档卡片流、顶栏一行）只看宿主解析出的
+     views[].display 变体，组件读 props.variant（见 client.src.cjs 与 views/records.cjs）。
+     下面这两段 @container 只留像素细节——留白、字号、间距、图表高度、点击区、
+     抽屉与弹窗的铺满方式；判定阈值与声明同档（759 / 519），不再另立第二套数字。 */
   "@container wbsal (max-width:1100px){.wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-  "@container wbsal (max-width:760px){"
+  "@container wbsal (max-width:759px){"
     + ".wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}"
-    + ".wbsal-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}"
     + ".wbsal-chart{height:170px}"
     + ".wbsal-detail-foot{flex-direction:column;align-items:flex-start}"
     + ".wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}"
@@ -333,8 +333,8 @@ var PAGE = [
     + ".wbsal-metric-wrap,.wbsal-chips{flex-wrap:wrap}"
     + ".wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}"
     + "}",
-  // ≤520：提示卡收窄并做左右钳制；卡片金额保持 tabular-nums 右对齐。
-  "@container wbsal (max-width:520px){"
+  // ≤519：提示卡收窄并做左右钳制；卡片金额保持 tabular-nums 右对齐。
+  "@container wbsal (max-width:519px){"
     + ".wbsal-card{padding:12px 14px}"
     + ".wbsal-kpi strong{font-size:20px}"
     + ".wbsal-section-head h3{font-size:13px}"

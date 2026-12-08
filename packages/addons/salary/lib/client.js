@@ -696,6 +696,8 @@ var require_styles = __commonJS({
       ".wbsal-chip-x:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       /* KPI */
       ".wbsal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:12px}",
+      // 金额型 KPI 在 compact/narrow 固定两列：档级由宿主变体给出（.wbsal-kpis-2），不再靠容器查询改列数。
+      ".wbsal-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
       ".wbsal-card{border:1px solid var(--wb-border);border-radius:12px;padding:14px 16px;background:var(--wb-card);box-sizing:border-box;min-width:0}",
       ".wbsal-kpi{display:flex;flex-direction:column;gap:2px}",
       ".wbsal-kpi-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}",
@@ -956,15 +958,14 @@ var require_styles = __commonJS({
       ".wbsal-drawer-info{font-size:12px;line-height:1.6;color:var(--wb-muted)}",
       ".wbsal-drawer-actions{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + var(--wb-safe-bottom,0px))}",
       ".wbsal-drawer-actions .wbsal-btn{flex:1;min-height:44px;justify-content:center}",
-      /* 分档：只跟容器宽度走（@container wbsal，容器是 .wbsal-shell）。
-         桌面窄面板（viewport 1280、面板被侧栏挤到 390）与手机得到同一分档结论，
-         不再依赖宿主按 viewport 写的 [data-wb-lt*]。阈值与 ui/common.cjs 的 NARROW/MIDDLE 一致。
-         窄档（≤760）不再是「把表格压成三列」，而是整个列表换成卡片流：一块列表一件事，
-         点卡片推整屏抽屉看明细，筛选/年度/更多操作走底部抽屉（见 views/records.cjs）。 */
+      /* 结构不再由 CSS 决定：渲染哪棵树（宽档表格 / 窄档卡片流、顶栏一行）只看宿主解析出的
+         views[].display 变体，组件读 props.variant（见 client.src.cjs 与 views/records.cjs）。
+         下面这两段 @container 只留像素细节——留白、字号、间距、图表高度、点击区、
+         抽屉与弹窗的铺满方式；判定阈值与声明同档（759 / 519），不再另立第二套数字。 */
       "@container wbsal (max-width:1100px){.wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      "@container wbsal (max-width:760px){.wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}.wbsal-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wbsal-chart{height:170px}.wbsal-detail-foot{flex-direction:column;align-items:flex-start}.wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}.wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}.wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}.wbsal-mask{padding:0;overflow:hidden;align-items:center}.wbsal-modal.wbsal-modal{width:100%;max-width:none;margin:0}.wbsal-form-modal .wbctl-dialog-foot{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}.wbsal-section-head{flex-wrap:wrap}.wbsal-metric-wrap,.wbsal-chips{flex-wrap:wrap}.wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}}",
-      // ≤520：提示卡收窄并做左右钳制；卡片金额保持 tabular-nums 右对齐。
-      "@container wbsal (max-width:520px){.wbsal-card{padding:12px 14px}.wbsal-kpi strong{font-size:20px}.wbsal-section-head h3{font-size:13px}.wbsal-tip{min-width:148px}.wbsal-tip.is-left{transform:none}.wbsal-card-net{font-size:17px}}"
+      "@container wbsal (max-width:759px){.wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}.wbsal-chart{height:170px}.wbsal-detail-foot{flex-direction:column;align-items:flex-start}.wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}.wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}.wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}.wbsal-mask{padding:0;overflow:hidden;align-items:center}.wbsal-modal.wbsal-modal{width:100%;max-width:none;margin:0}.wbsal-form-modal .wbctl-dialog-foot{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}.wbsal-section-head{flex-wrap:wrap}.wbsal-metric-wrap,.wbsal-chips{flex-wrap:wrap}.wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}}",
+      // ≤519：提示卡收窄并做左右钳制；卡片金额保持 tabular-nums 右对齐。
+      "@container wbsal (max-width:519px){.wbsal-card{padding:12px 14px}.wbsal-kpi strong{font-size:20px}.wbsal-section-head h3{font-size:13px}.wbsal-tip{min-width:148px}.wbsal-tip.is-left{transform:none}.wbsal-card-net{font-size:17px}}"
     ];
     var DATE = require_date_picker_styles()("wbsal");
     var AMOUNT = [
@@ -1019,22 +1020,6 @@ var require_view_props = __commonJS({
   }
 });
 
-// wb-shared:inject-styles
-var require_inject_styles = __commonJS({
-  "wb-shared:inject-styles"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["inject-styles"];
-  }
-});
-
 // wb-shared:client-common
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
@@ -1056,36 +1041,12 @@ var require_common = __commonJS({
   "packages/addons/salary/client/ui/common.cjs"(exports2, module2) {
     "use strict";
     var base = require_client_common()("wbsal");
-    var NARROW = 520;
-    var MIDDLE = 760;
-    function useBoxWidth(React, ref) {
-      var state = React.useState(0);
-      var width = state[0];
-      var setWidth = state[1];
-      React.useEffect(function() {
-        var el = ref && ref.current;
-        if (!el || typeof el.getBoundingClientRect !== "function") return void 0;
-        function measure(next) {
-          var value = typeof next === "number" ? next : el.getBoundingClientRect().width;
-          if (!value) return;
-          setWidth(function(prev) {
-            return Math.abs(prev - value) >= 0.5 ? value : prev;
-          });
-        }
-        measure();
-        if (typeof ResizeObserver !== "function") return void 0;
-        var observer = new ResizeObserver(function(list) {
-          var box = list[0] && list[0].contentRect;
-          if (box) measure(box.width);
-        });
-        observer.observe(el);
-        return function() {
-          observer.disconnect();
-        };
-      }, []);
-      return width;
+    function levelOf(variant) {
+      if (variant === "narrow") return "narrow";
+      if (variant === "compact" || variant === "short") return "compact";
+      return "wide";
     }
-    module2.exports = Object.assign({}, base, { NARROW, MIDDLE, useBoxWidth });
+    module2.exports = Object.assign({}, base, { levelOf });
   }
 });
 
@@ -1481,11 +1442,8 @@ var require_stats = __commonJS({
         return charts.makeCharts("wbsalc");
       }, []);
       var panelHost = require_panel_host();
-      var shellRef = React.useRef ? React.useRef(null) : { current: null };
-      var boxWidth = C.useBoxWidth(React, shellRef);
-      var displayWidth = props.display && Number(props.display.width) || 0;
-      var measured = boxWidth || displayWidth;
-      var narrow = measured > 0 && measured <= C.NARROW;
+      var level = C.levelOf(props.variant);
+      var narrow = level === "narrow";
       var storeRef = React.useRef ? React.useRef(null) : { current: null };
       if (!storeRef.current) storeRef.current = panelHost.createStore();
       var panels = storeRef.current;
@@ -1761,7 +1719,7 @@ var require_stats = __commonJS({
         if (hasYear) {
           sections.push(h(
             "div",
-            { key: "kpi", className: "wbsal-kpis" },
+            { key: "kpi", className: "wbsal-kpis" + (level === "wide" ? "" : " wbsal-kpis-2") },
             P.kpi(h, "\u5E74\u5EA6\u5B9E\u53D1\u5408\u8BA1", money(yearNet), data.records + " \u7B14 \xB7 \u8986\u76D6 " + data.months + " \u4E2A\u6708"),
             P.kpi(h, "\u5E74\u5EA6\u5E94\u53D1\u5408\u8BA1", money(yearGross), "\u4E2A\u7A0E " + money(yearTax) + " \xB7 \u4E94\u9669\u4E00\u91D1 " + money(yearSocial)),
             P.kpi(h, "\u6708\u5747\u5B9E\u53D1", money(data.avgNetPay), "\u5355\u7B14\u6700\u9AD8 " + money(yearMax)),
@@ -2103,7 +2061,7 @@ var require_stats = __commonJS({
       );
       return h(
         "div",
-        { className: "wbsal-shell", ref: shellRef },
+        { className: "wbsal-shell" },
         h(
           panelHost.PanelHost,
           { h, React, store: panels },
@@ -2514,11 +2472,8 @@ var require_records = __commonJS({
       var badState = React.useState({});
       var badKeys = badState[0], setBadKeys = badState[1];
       var moneyInvalid = Object.keys(badKeys).length > 0;
-      var shellRef = React.useRef ? React.useRef(null) : { current: null };
-      var boxWidth = C.useBoxWidth(React, shellRef);
-      var displayWidth = props.display && Number(props.display.width) || 0;
-      var measured = boxWidth || displayWidth;
-      var narrow = measured > 0 && measured <= C.MIDDLE;
+      var level = C.levelOf(props.variant);
+      var compact = level !== "wide";
       var storeRef = React.useRef ? React.useRef(null) : { current: null };
       if (!storeRef.current) storeRef.current = panelHost.createStore();
       var panels = storeRef.current;
@@ -2781,8 +2736,8 @@ var require_records = __commonJS({
           initialStep: props.initialStep,
           submitting: saving,
           error: msg && msg.kind === "error" ? msg.text : "",
-          // 容器 ≤760 铺整屏：遮罩变背景、头固定、body 唯一滚动、底栏常驻（共享外壳的 sheet 模式）。
-          sheet: narrow,
+          // 窄档（compact/narrow）铺整屏：遮罩变背景、头固定、body 唯一滚动、底栏常驻（共享外壳的 sheet 模式）。
+          sheet: compact,
           footerExtra: closeAsk ? h(
             "div",
             { className: "wbsal-close-confirm" },
@@ -3050,7 +3005,7 @@ var require_records = __commonJS({
             h(C.Btn, { h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "\u8BB0\u8D26", { short: true }))
           )
         );
-      } else if (narrow) {
+      } else if (compact) {
         body = null;
       } else {
         body = h("div", { className: "wbsal-months" }, periods.map(function(period) {
@@ -3117,7 +3072,7 @@ var require_records = __commonJS({
         yearOptions,
         activeFilters
       });
-      if (narrow && !list.loading && !list.error && items.length > 0) body = narrowView.renderCards();
+      if (compact && !list.loading && !list.error && items.length > 0) body = narrowView.renderCards();
       var wideToolbar = h(
         "div",
         { className: "wbsal-toolbar" },
@@ -3156,7 +3111,7 @@ var require_records = __commonJS({
           h(C.Btn, { h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "\u8BB0\u8D26", { short: true }))
         )
       );
-      var toolbar = narrow ? h(
+      var toolbar = compact ? h(
         "div",
         { className: "wbsal-topbar" },
         h("div", { className: "wbsal-topbar-title" }, "\u5DE5\u8D44\u8BB0\u5F55"),
@@ -3199,7 +3154,7 @@ var require_records = __commonJS({
       );
       return h(
         "div",
-        { className: "wbsal-shell", ref: shellRef },
+        { className: "wbsal-shell" },
         h(panelHost.PanelHost, { h, React, store: panels }, page),
         // 筛选抽屉挂在外层壳上：它是 fixed 遮罩，不跟记录列表一起滚。
         filterSheet.renderFilterSheet({
@@ -3218,6 +3173,22 @@ var require_records = __commonJS({
         })
       );
     };
+  }
+});
+
+// wb-shared:inject-styles
+var require_inject_styles = __commonJS({
+  "wb-shared:inject-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["inject-styles"];
   }
 });
 
@@ -3250,6 +3221,8 @@ var GLYPHS = require_icons2().ICONS;
     };
   }
   var withProps = require_view_props()(h, React, host.Slot);
+  var StatsView = withProps(require_stats(), "\u7EDF\u8BA1");
+  var RecordsView = withProps(require_records(), "\u8BB0\u5F55");
   var injectStyles = require_inject_styles();
   function ensureStyles() {
     injectStyles({ id: "wb-salary-style", css: CSS, addon: "wb-addon-salary" });
@@ -3257,11 +3230,35 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-salary",
-    version: "0.4.31",
+    version: "0.4.32",
     icon: GLYPHS["wallet"],
     views: [
-      { id: "stats", icon: tabIcon("stats"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: withProps(require_stats(), "\u7EDF\u8BA1") },
-      { id: "records", icon: tabIcon("records"), title: { zh: "\u8BB0\u5F55", en: "Records" }, component: withProps(require_records(), "\u8BB0\u5F55") }
+      {
+        id: "stats",
+        icon: tabIcon("stats"),
+        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        component: StatsView,
+        // 形态声明：两条谓词都是单叶 maxWidth，具体度相同，引擎同分取后写者。
+        // 所以 compact(759) 写在 narrow(519) 前面，≤519 才会落到 narrow；两个都指向同一个入口组件。
+        display: [
+          { id: "compact", when: { maxWidth: 759 }, component: StatsView },
+          { id: "narrow", when: { maxWidth: 519 }, component: StatsView }
+        ]
+      },
+      {
+        id: "records",
+        icon: tabIcon("records"),
+        title: { zh: "\u8BB0\u5F55", en: "Records" },
+        component: RecordsView,
+        // 同上：宽度 ≤519 时 compact 与 narrow 同时命中，靠声明顺序让 narrow 胜出。
+        // 另加一条 short（矮屏）：手机横屏 844×390、矮窗 1280×520 都只有三百来像素高，
+        // 三列表格连同月头只剩两行可见，因此矮屏同样走卡片流；参数上它落在 compact 档。
+        display: [
+          { id: "short", when: { maxHeight: 560 }, component: RecordsView },
+          { id: "compact", when: { maxWidth: 759 }, component: RecordsView },
+          { id: "narrow", when: { maxWidth: 519 }, component: RecordsView }
+        ]
+      }
     ]
   });
   module.exports = { name: "dsh-workbench-salary", inject: [], apply: function() {

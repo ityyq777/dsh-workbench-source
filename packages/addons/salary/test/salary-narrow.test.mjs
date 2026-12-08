@@ -1,6 +1,7 @@
 /**
- * 工资记录页窄档真渲染断言：容器 ≤760 时不再出现表格，改成「按月分区 + 卡片流」，
- * 明细/年度/更多操作都从抽屉入口进来。宽档仍保留表格形态。
+ * 工资记录页窄档真渲染断言：宿主解析出 compact/narrow 变体时不再出现表格，改成
+ * 「按月分区 + 卡片流」，明细/年度/更多操作都从抽屉入口进来；变体缺省（宽档）仍保留表格。
+ * 形态只由 props.variant 决定，用例不再伪造 display.width，也不依赖容器实测。
  * 用最小 React hooks 运行时渲染，不做像素比对。
  */
 import { createRequire } from "node:module";
@@ -109,6 +110,31 @@ require(ROOT + "packages/addons/salary/client/client.src.cjs");
 
 const recordsView = HOST.addon.views.find((view) => view.id === "records");
 assert.ok(recordsView, "记录视图已注册");
+
+// 形态声明是契约：所有变体都指回同一个入口组件，阈值只出现在声明里。
+// 顺序 compact 在 narrow 之前（引擎同分取后写者，≤519 才会落到 narrow）；
+// records 另有 short（矮屏），写在最前面，让宽度类变体在同分时优先。
+const variants = require(ROOT + "packages/addons/lib/display-variants.cjs");
+for (const view of HOST.addon.views) {
+  assert.ok(Array.isArray(view.display), view.id + " 声明了 views[].display 变体");
+  const ids = view.display.map((variant) => variant.id);
+  assert.deepEqual(ids, view.id === "records" ? ["short", "compact", "narrow"] : ["compact", "narrow"], view.id + " 变体顺序");
+  for (const variant of view.display) assert.equal(variant.component, view.component, view.id + " 的所有变体都指向同一个入口组件");
+  const at = (width) => variants.resolveVariant(view, { width: width, height: 844 }).id;
+  assert.equal(at(1280), "default", view.id + " 宽档不命中变体，回落 view.component");
+  assert.equal(at(760), "default", view.id + " 760 是宽档下界");
+  assert.equal(at(759), "compact", view.id + " ≤759 命中 compact");
+  assert.equal(at(520), "compact", view.id + " 520 仍是 compact");
+  assert.equal(at(519), "narrow", view.id + " ≤519 命中 narrow，不会被 compact 抢走");
+  // 手机横屏 844×390：宽度越过 759，但矮屏不该继续渲染三列表格。
+  const landscape = variants.resolveVariant(view, { width: 844, height: 390 }).id;
+  assert.equal(landscape, view.id === "records" ? "short" : "default", view.id + " 844×390 的裁决");
+}
+
+// 样式契约：容器查询只剩像素细节，KPI 两列由变体类名驱动，表格金额列仍是等宽数字。
+const css = styles.map((el) => el.textContent).join("\n");
+assert.ok(css.includes(".wbsal-kpis-2"), "KPI 两列有独立的档级类名");
+assert.ok(/\.wbsal-table th,\.wbsal-table td\{[^}]*font-variant-numeric:tabular-nums/.test(css), "宽档表格金额列用 tabular-nums 对齐");
 const Records = require(ROOT + "packages/addons/salary/client/views/records.cjs");
 const panelHost = require(ROOT + "packages/addons/lib/panel-host.cjs");
 const api = {
@@ -121,9 +147,9 @@ function findPanelHost(tree) {
   return hit;
 }
 
-// 窄档（容器 390）：没有表格、有卡片与抽屉入口，点卡推整屏抽屉。
+// 窄面板（compact，≤759）：没有表格、有卡片与抽屉入口，点卡推整屏抽屉。
 {
-  const tree = await render(Records, { api, lang: "zh", title: "工资记录", h: HOST.h, display: { width: 390, height: 844, pointer: "coarse", hover: false } }, api);
+  const tree = await render(Records, { api, lang: "zh", title: "工资记录", h: HOST.h, variant: "compact" }, api);
   const names = classNames(tree);
   assert.ok(!names.has("wbsal-table"), "窄档不渲染表格");
   assert.ok(!names.has("wbsal-record-row"), "窄档不渲染表格行");
@@ -176,9 +202,18 @@ function findPanelHost(tree) {
   assert.equal(bottom.kind, "bottom", "更多操作是半屏抽屉");
 }
 
-// 宽档（容器 1280）：仍然是表格形态，卡片与窄档顶栏都不出现。
+// 手机（narrow，≤519）：与 compact 同一棵卡片树，KPI 之外不再并排信息。
 {
-  const tree = await render(Records, { api, lang: "zh", title: "工资记录", h: HOST.h, display: { width: 1280, height: 900 } }, api);
+  const tree = await render(Records, { api, lang: "zh", title: "工资记录", h: HOST.h, variant: "narrow" }, api);
+  const names = classNames(tree);
+  assert.ok(!names.has("wbsal-table"), "narrow 不渲染表格");
+  assert.ok(names.has("wbsal-card-item"), "narrow 每笔一条卡片");
+  assert.ok(names.has("wbsal-topbar"), "narrow 顶栏一行");
+}
+
+// 宽档（变体缺省）：仍然是表格形态，卡片与窄档顶栏都不出现。
+{
+  const tree = await render(Records, { api, lang: "zh", title: "工资记录", h: HOST.h }, api);
   const names = classNames(tree);
   assert.ok(names.has("wbsal-table"), "宽档仍用表格");
   assert.ok(names.has("wbsal-toolbar"), "宽档保留一行工具条");
@@ -217,11 +252,12 @@ function findPanelHost(tree) {
   };
   const statsApi = { call: async (action) => ({ ok: true, result: action === "salary.stats" ? stats : {} }) };
 
-  const narrowTree = await render(Stats, { api: statsApi, lang: "zh", title: "工资统计", h: HOST.h, display: { width: 390, height: 844, pointer: "coarse", hover: false } }, statsApi);
+  const narrowTree = await render(Stats, { api: statsApi, lang: "zh", title: "工资统计", h: HOST.h, variant: "narrow" }, statsApi);
   const narrowNames = classNames(narrowTree);
   assert.ok(!narrowNames.has("wbsal-toolbar"), "统计页窄档不再用多行工具条");
   assert.ok(narrowNames.has("wbsal-topbar"), "统计页窄档顶栏一行");
   assert.ok(narrowNames.has("wbsal-kpis"), "统计页正文仍然渲染");
+  assert.ok(narrowNames.has("wbsal-kpis-2"), "统计页窄档 KPI 两列（档级类名）");
 
   const statsHost = findPanelHost(narrowTree);
   assert.ok(statsHost, "统计页挂上了共享抽屉宿主");
@@ -259,4 +295,14 @@ function findPanelHost(tree) {
   assert.ok(/工资归月/.test(caliberText), "口径抽屉有工资归月");
   assert.ok(/趋势金额/.test(caliberText), "口径抽屉有趋势金额");
   assert.ok(classNames(caliber.render({ close() {}, store: statsHost.props.store, panel: caliber })).has("wbsal-pick-item"), "口径抽屉是单列选项");
+
+  // compact（≤759，桌面窄面板）：保留宽档工具条与 KPI 两列，只把三列压成两列的事交给类名。
+  const compactTree = await render(Stats, { api: statsApi, lang: "zh", title: "工资统计", h: HOST.h, variant: "compact" }, statsApi);
+  const compactNames = classNames(compactTree);
+  assert.ok(compactNames.has("wbsal-toolbar"), "统计页 compact 仍用宽档工具条");
+  assert.ok(compactNames.has("wbsal-kpis-2"), "统计页 compact KPI 两列");
+
+  // 变体缺省（宽档）：KPI 交给 auto-fit，不套窄档两列。
+  const wideTree = await render(Stats, { api: statsApi, lang: "zh", title: "工资统计", h: HOST.h }, statsApi);
+  assert.ok(!classNames(wideTree).has("wbsal-kpis-2"), "统计页宽档 KPI 不套两列类名");
 }

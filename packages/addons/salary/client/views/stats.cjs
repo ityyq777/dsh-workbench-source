@@ -15,12 +15,10 @@ module.exports = function Stats(props) {
   // 口径与年度在窄档收进抽屉，主平面只剩标题、一张图表接一张图表。
   var panelHost = require("../../../lib/panel-host.cjs");
 
-  // 分档按容器实测宽度（0 表示还没量到，保持宽档默认，测试环境没有 ResizeObserver 也不会翻转）。
-  var shellRef = React.useRef ? React.useRef(null) : { current: null };
-  var boxWidth = C.useBoxWidth(React, shellRef);
-  var displayWidth = (props.display && Number(props.display.width)) || 0;
-  var measured = boxWidth || displayWidth;
-  var narrow = measured > 0 && measured <= C.NARROW;
+  // 形态只认宿主解析出的变体：narrow（≤519）收成「顶栏一行 + 抽屉」，compact 仍用宽档工具条。
+  // 金额型 KPI 在 compact/narrow 都固定两列，靠类名决定，渲染测试可以直接断言。
+  var level = C.levelOf(props.variant);
+  var narrow = level === "narrow";
   var storeRef = React.useRef ? React.useRef(null) : { current: null };
   if (!storeRef.current) storeRef.current = panelHost.createStore();
   var panels = storeRef.current;
@@ -66,7 +64,7 @@ module.exports = function Stats(props) {
   ];
   var visibleState = React.useState(Object.assign({ netPay: true, grossPay: true, basePay: true, performancePay: true, allowance: true, performanceBonus: true }, props.initialVisible || {}));
   var visible = visibleState[0];
-  // 窄档六条线挤在一起读不出数：首次量到窄容器时默认只留实发/应发两条。
+  // 窄档六条线挤在一起读不出数：首次进入 narrow 变体时默认只留实发/应发两条。
   // 用户手动开关过就不再自动改（autoNarrow 只置一次）；测试传 initialVisible 时也不动。
   var autoNarrowRef = React.useRef ? React.useRef(false) : { current: false };
   React.useEffect(function () {
@@ -275,8 +273,8 @@ module.exports = function Stats(props) {
     }));
 
     if (hasYear) {
-      // ③ KPI：年度四个口径 + 最高/最低单月。
-      sections.push(h("div", { key: "kpi", className: "wbsal-kpis" },
+      // ③ KPI：年度四个口径 + 最高/最低单月。金额型 KPI 窄屏只排两列（三列会让千分位对不齐）。
+      sections.push(h("div", { key: "kpi", className: "wbsal-kpis" + (level === "wide" ? "" : " wbsal-kpis-2") },
         P.kpi(h, "年度实发合计", money(yearNet), data.records + " 笔 · 覆盖 " + data.months + " 个月"),
         P.kpi(h, "年度应发合计", money(yearGross), "个税 " + money(yearTax) + " · 五险一金 " + money(yearSocial)),
         P.kpi(h, "月均实发", money(data.avgNetPay), "单笔最高 " + money(yearMax)),
@@ -485,7 +483,7 @@ module.exports = function Stats(props) {
           h("span", { className: "wbsal-seg-year" }, year + " 年"),
           h(C.Btn, { h: h, kind: "ghost", onClick: function () { setYear(Math.min(2100, year + 1)); } }, "›"))));
 
-  return h("div", { className: "wbsal-shell", ref: shellRef },
+  return h("div", { className: "wbsal-shell" },
     h(panelHost.PanelHost, { h: h, React: React, store: panels },
       h("div", { className: "wbsal-page" },
         toolbar,
