@@ -18,7 +18,13 @@ const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, "..", "..", "..", "..");
 const h = require("react").createElement;
 const C = require(path.join(root, "packages/addons/lib/client-common.cjs"))("wbv");
-const SetsView = require(path.join(root, "packages/addons/vault/client/views/sets.cjs"));
+// 宿主按 views[].display 的尺寸段裁决挂哪个壳；测试也按同一口径选壳，不在壳内部量宽度。
+const SetsShells = {
+  wide: require(path.join(root, "packages/addons/vault/client/views/sets.cjs")),
+  mid: require(path.join(root, "packages/addons/vault/client/views/sets/mid.cjs")),
+  compact: require(path.join(root, "packages/addons/vault/client/views/sets/compact.cjs")),
+  narrow: require(path.join(root, "packages/addons/vault/client/views/sets/narrow.cjs")),
+};
 
 /** 极简 hook 宿主：按「组件在树里的路径」隔离槽位，让视图能被反复调用重绘。 */
 function mountSets(api, variant) {
@@ -88,7 +94,8 @@ function mountSets(api, variant) {
     frame = f;
     let tree;
     // 默认按桌面宽档渲染：宽窄两条路径各有自己的断言，避免一个 mount 混着测两档。
-    try { tree = SetsView({ h, api, lang: "zh", React: FakeReact, variant: variant }); } finally { frame = prev; }
+    const View = SetsShells[variant] || SetsShells.wide;
+    try { tree = View({ h, api, lang: "zh", React: FakeReact, variant: variant }); } finally { frame = prev; }
     const out = expand(tree, "root");
     for (const [key, slot] of frames) if (slot.epoch !== epoch) frames.delete(key);
     return out;
@@ -274,13 +281,22 @@ test("解锁态：详情页只读，加入/移出只在编辑面板里做", asyn
   assert.deepEqual(detached.map((c) => c.args.secretId), ["sec_1"], "取消勾选的凭据在保存后摘除");
 
   // 反向断言挡住回流：外围写入口与其配套状态、辅助函数都不许再出现
-  const src = fs.readFileSync(path.join(root, "packages/addons/vault/client/views/sets.cjs"), "utf8");
+  const src = setsSrc();
   assert.doesNotMatch(src, /"加入凭据"/, "外围「加入凭据」标题不许回流");
   assert.doesNotMatch(src, /"移出"/, "移出按钮不许回流");
   assert.doesNotMatch(src, /attachPicked|pickS/, "外围「待加入」状态与按钮不许回流");
   assert.doesNotMatch(src, /function detach\(|onClick: function \(\) \{ detach/, "详情页不再直接调摘除");
   assert.match(src, /点右上角「编辑」/, "空态要引导用户去编辑面板");
 });
+
+/** 整棵 sets 视图树（壳 + 子模块）的源码，用于挡「已删除的入口回流」。 */
+function setsSrc() {
+  const dir = path.join(root, "packages/addons/vault/client/views");
+  const files = [path.join(dir, "sets.cjs")].concat(
+    fs.readdirSync(path.join(dir, "sets")).filter((f) => f.endsWith(".cjs")).map((f) => path.join(dir, "sets", f)),
+  );
+  return files.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+}
 
 function inputByPlaceholder(tree, ph) {
   return walk(tree, []).filter((n) => n.type === "input" && n.props?.placeholder === ph)[0] || null;

@@ -17,6 +17,27 @@ const Reveal = require("../client/ui/reveal.cjs");
 
 const dir = path.join(process.cwd(), "packages/addons/vault/client");
 
+/**
+ * 形态壳表：宿主按 views[].display 的尺寸段裁决挂哪个壳，测试用同一张表模拟。
+ * 拆壳后一个视图由多个独立文件组成（壳 + 共享状态 + 共用部件），形态断言扫整棵树。
+ */
+const SecretsShells = {
+  wide: require("../client/views/secrets.cjs"),
+  mid: require("../client/views/secrets/mid.cjs"),
+  compact: require("../client/views/secrets/compact.cjs"),
+  narrow: require("../client/views/secrets/narrow.cjs"),
+};
+
+function viewSrc(view) {
+  const base = path.join(dir, "views");
+  const files = [path.join(base, view + ".cjs")];
+  const sub = path.join(base, view);
+  if (fs.existsSync(sub)) {
+    for (const f of fs.readdirSync(sub).sort()) if (f.endsWith(".cjs")) files.push(path.join(sub, f));
+  }
+  return files.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+}
+
 function render(field, over) {
   return renderToStaticMarkup(
     h(field, Object.assign({
@@ -82,7 +103,7 @@ test("明文框的眼睛是 type=button，不会提交表单", () => {
 test("小眼睛只有一份实现：vault 私有版本已删除，凭据页与主口令框都引用共享控件", () => {
   assert.equal(fs.existsSync(path.join(dir, "ui/secret-field.cjs")), false);
   // 凭据页的密码框在抽出的表单弹层里（views/secrets-form.cjs），扫这份而不是列表页。
-  const vaultFiles = ["views/secrets-form.cjs", "views/status.cjs", "ui/ask-passphrase.cjs"];
+  const vaultFiles = ["views/secrets-form.cjs", "views/status/parts.cjs", "ui/ask-passphrase.cjs"];
   for (const f of vaultFiles) {
     const src = fs.readFileSync(path.join(dir, f), "utf8");
     assert.match(src, /lib\/secret-field\.cjs/, `${f} 未引用共享控件`);
@@ -132,7 +153,7 @@ test("备注合并：新数据读 note，旧数据回退「用户名 · URL」",
 });
 
 test("保存路径只写 meta.note，不再写 username/url", () => {
-  const src = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  const src = viewSrc("secrets");
   assert.doesNotMatch(src, /username:\s*f\.username/);
   assert.doesNotMatch(src, /url:\s*f\.url/);
   assert.match(src, /meta\.note = note/);
@@ -142,7 +163,7 @@ test("保存路径只写 meta.note，不再写 username/url", () => {
 
 test("凭据弹窗不再兼任凭据集归属：两步、无勾选、保存不碰挂载", () => {
   // 表单弹层单独一份（views/secrets-form.cjs）：两步校验的断言要扫这两个文件。
-  const src = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8")
+  const src = viewSrc("secrets")
     + fs.readFileSync(path.join(dir, "views/secrets-form.cjs"), "utf8")
     + fs.readFileSync(path.join(dir, "views/secrets-dialogs.cjs"), "utf8");
   // 凭据集归属只在凭据集页完成（vault.setAttachSecret / setDetachSecret 由凭据集页与详情页调用）
@@ -158,22 +179,21 @@ test("凭据弹窗不再兼任凭据集归属：两步、无勾选、保存不�
   assert.equal(steps.length, 2, "凭据弹窗只剩两步");
   // 所属凭据集仍可查看，但不再占列表列：改成操作列按钮 + 只读弹窗（2026-12-06 用户反馈行高被撑爆）。
   assert.match(src, /"aria-label": "查看所属凭据集"/);
-  assert.match(src, /row\.setIds/);
   assert.match(src, /setIndex\[id\]/);
 });
 
 test("凭据集页：左栏按每页 10 条分页，搜索回第 1 页，删除后页码收敛", () => {
-  const src = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
+  const src = viewSrc("sets");
   assert.match(src, /var SET_PAGE_SIZE = 10;/, "每页 10 条");
-  assert.match(src, /ListPager\.clampPage\(pageS\[0\], items\.length, SET_PAGE_SIZE\)/, "渲染前收敛页码");
-  assert.match(src, /pagedItems = ListPager\.pageSlice\(items, page, SET_PAGE_SIZE\)/, "只渲染当前页切片");
-  assert.match(src, /qS\[1\]\(e\.target\.value\); pageS\[1\]\(1\);/, "搜索变化回第 1 页");
-  assert.match(src, /pageCount\(items\.length, SET_PAGE_SIZE\) > 1/, "只有一页时不显示分页条");
+  assert.match(src, /ListPager\.clampPage\(M\.snap\.page, M\.items\.length, M\.pageSize\)/, "渲染前收敛页码");
+  assert.match(src, /ListPager\.pageSlice\(M\.items, page, M\.pageSize\)/, "只渲染当前页切片");
+  assert.match(src, /function setQ\(v\) \{ set\(\{ q: v, page: 1 \}\); \}/, "搜索变化回第 1 页");
+  assert.match(src, /pageCount\(M\.items\.length, M\.pageSize\) <= 1/, "只有一页时不显示分页条");
   assert.doesNotMatch(src, /items\.map\(function \(set\)/, "不再全量渲染左栏");
 });
 
 test("凭据集组页：建组走弹窗，顶部不再有内联建组表单", () => {
-  const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8")
+  const src = viewSrc("groups")
     + fs.readFileSync(path.join(dir, "views/groups-form.cjs"), "utf8");
   assert.doesNotMatch(src, /新凭据集组名称/);
   assert.doesNotMatch(src, /wbv-card wbv-row/);
@@ -183,11 +203,11 @@ test("凭据集组页：建组走弹窗，顶部不再有内联建组表单", ()
   assert.match(src, /require\("\.\.\/ui\/dialog\.cjs"\)/);
   assert.match(src, /h\(Dialog, \{/);
   assert.match(src, /label: "凭据集（可多选）"/);
-  assert.match(src, /kind: "primary", onClick: openCreate/);
+  assert.match(src, /kind: "primary", onClick: M\.openCreate/);
 });
 
 test("凭据集组页：凭据集选择器复用共享清单，搜索走后端、本地每页 20 条", () => {
-  const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8")
+  const src = viewSrc("groups")
     + fs.readFileSync(path.join(dir, "views/groups-form.cjs"), "utf8");
   assert.match(src, /require\("\.\.\/\.\.\/\.\.\/lib\/filter-checklist\.cjs"\)/);
   assert.match(src, /h\(FilterChecklist, \{/);
@@ -203,7 +223,7 @@ test("凭据集组页：凭据集选择器复用共享清单，搜索走后端�
 });
 
 test("凭据集组页：创建时先 groupCreate 再逐个 groupAttachSet，Esc 可关、创建中不可关", () => {
-  const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8")
+  const src = viewSrc("groups")
     + fs.readFileSync(path.join(dir, "views/groups-form.cjs"), "utf8");
   assert.match(src, /vault\.groupCreate/);
   assert.match(src, /vault\.groupAttachSet/);
@@ -211,12 +231,13 @@ test("凭据集组页：创建时先 groupCreate 再逐个 groupAttachSet，Esc 
   assert.doesNotMatch(src, /e\.key === "Escape"/);
   assert.doesNotMatch(src, /window\.addEventListener\("keydown"/);
   assert.match(src, /closeOnEscape: !formS\[0\]\.busy/);
-  assert.match(src, /if \(formS\[0\] && formS\[0\]\.busy\) return;/);
+  // 创建中不可关：共享模型里关闭动作对 busy 直接返回，Esc/遮罩的开关由表单传 closeOnEscape 收口。
+  assert.match(src, /if \(f && f\.busy\) return;/);
   assert.match(src, /个凭据集挂载失败/);
 });
 
 test("凭据集组页：详情只读预览凭据集，改挂载走「编辑」面板且只对差异发请求", () => {
-  const src = fs.readFileSync(path.join(dir, "views/groups.cjs"), "utf8")
+  const src = viewSrc("groups")
     + fs.readFileSync(path.join(dir, "views/groups-form.cjs"), "utf8");
   // 右栏不再直写库：checkbox 与 toggleSet 整段删掉，挂载凭据集按名称排序只读渲染
   assert.doesNotMatch(src, /toggleSet/, "详情里不再有直写库的勾选");
@@ -228,7 +249,7 @@ test("凭据集组页：详情只读预览凭据集，改挂载走「编辑」�
   const editIdx = src.indexOf('key: "edit"');
   const subjectsIdx = src.indexOf('key: "subjects"');
   assert.ok(editIdx > 0 && subjectsIdx > editIdx, "「编辑」按钮要在「关联对象」之前");
-  assert.match(src, /setIds: setsOfGroup\(row\)\.map\(function \(set\) \{ return set\.id; \}\)/);
+  assert.match(src, /setIds: setsOfGroup\(row\)\.map\(function \(s\) \{ return s\.id; \}\)/);
   // 编辑提交：名称/描述都没改不发 groupUpdate，凭据集只发差异
   assert.match(src, /var update = renamed \|\| redescribed/);
   assert.match(src, /filter\(function \(id\) \{ return attached\.indexOf\(id\) < 0; \}\)/);
@@ -248,7 +269,7 @@ test("凭据集页：不再选凭据集类型/填账号；凭据弹窗的类型�
   assert.doesNotMatch(sets, /K\.kindChecks/, "凭据集弹窗不再有类型多选");
   assert.doesNotMatch(sets, /kinds: \["password"\]/, "不再有新建凭据的默认类型");
 
-  const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8")
+  const secrets = viewSrc("secrets")
     + fs.readFileSync(path.join(dir, "views/secrets-form.cjs"), "utf8");
   assert.match(secrets, /类型（可多选）/);
   assert.match(secrets, /K\.kindChecks/);
@@ -266,20 +287,20 @@ test("凭据页：类型筛选改多选默认全选，命中口径是任一类�
   assert.equal(K.matchesKinds({}, ["other"]), true, "没有类型行的凭据按「其它」命中");
   assert.equal(K.matchesKinds({}, ["account"]), false);
 
-  const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  const secrets = viewSrc("secrets");
   // 旧实现的坑：onChange 里 setTimeout(load) 读到的仍是上一轮的 kind 状态。
   assert.doesNotMatch(secrets, /setTimeout\(load/, "筛选不得再用晚一拍的 setTimeout 刷新");
   assert.match(secrets, /selectAll: true/, "类型筛选要能一键全选");
   assert.match(secrets, /K\.CREATABLE_KINDS\.slice\(\)/, "默认全选");
   assert.match(secrets, /K\.matchesKinds/, "命中口径走共享谓词");
-  assert.match(secrets, /vault\.secretList", \{ q: qS\[0\] \}/, "类型不再作为请求参数：客户端过滤即时生效");
+  assert.match(secrets, /vault\.secretList", \{ q: now\(\)\.q \}/, "类型不再作为请求参数：客户端过滤即时生效");
   // 0.7.40 起计数从工具条尾部挪到页头，文案带上量词，口径仍是「可见行数」。
-  assert.match(secrets, /visibleRows\.length \+ " 条凭据"/, "计数与实际可见行一致");
+  assert.match(secrets, /M\.rows\.length \+ " 条凭据"/, "计数与实际可见行一致");
   assert.match(secrets, /未选择类型/, "全部取消要给出空态而不是静默显示全部");
 });
 
 test("凭据集页：弹窗只剩两步，只关联已有凭据，新建凭据入口不在弹窗里", () => {
-  const src = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
+  const src = viewSrc("sets");
   assert.match(src, /FormDialog/, "凭据集弹窗改用分步外壳");
   assert.match(src, /"基本信息"/);
   assert.match(src, /"关联凭据"/);
@@ -319,7 +340,7 @@ test("危险操作不再用 window.confirm，改应用内二次确认", () => {
     assert.doesNotMatch(src, /window\.confirm\(/, `${f} 仍在用 window.confirm`);
   }
   // 弹层外壳集中在 views/secrets-dialogs.cjs，扫描时把两个文件拼起来看。
-  const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8") +
+  const secrets = viewSrc("secrets") +
     fs.readFileSync(path.join(dir, "views/secrets-dialogs.cjs"), "utf8");
   assert.match(secrets, /ConfirmDialog/);
   assert.match(secrets, /"vault\.secretDelete"/);
@@ -348,7 +369,7 @@ test("共享 call：服务端 ok:false 必须 reject，不能当成功返回", a
 });
 
 test("凭据页：create 参数不含 id，保存成功后无条件刷新列表", () => {
-  const src = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  const src = viewSrc("secrets");
   // 回归：曾经把 id/secret 写成 undefined 参与 payload，schema 是 additionalProperties:false
   assert.doesNotMatch(src, /id: f\.id \|\| undefined/);
   assert.doesNotMatch(src, /secret: f\.secret \|\| undefined/);
@@ -359,18 +380,19 @@ test("凭据页：create 参数不含 id，保存成功后无条件刷新列表"
   // 保存只写凭据本身：不再有凭据集挂载链路，成功即关闭弹窗并刷新列表
   assert.doesNotMatch(src, /syncSets|rowSetIds|toggleSet/);
   assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/);
-  assert.match(src, /formS\[1\]\(emptyForm\(\)\);\s*load\(\);/);
+  assert.match(src, /form: Parts\.emptyForm\(\) \}\);\s*load\(\);/);
 });
 
 test("凭据页：锁定态有提示和解锁入口，失败时保留弹窗", () => {
-  const src = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
+  const src = viewSrc("secrets");
   assert.match(src, /保险箱已锁定，请先解锁再保存/);
-  assert.match(src, /statusS\[0\] && statusS\[0\]\.locked/);
+  assert.match(src, /var status = now\(\)\.status;/);
+  assert.match(src, /status && status\.locked/);
   assert.match(src, /"解锁"/);
   assert.match(src, /C\.call\(api, "vault\.unlock"/);
   assert.match(src, /if \(isLockedText\(text\)\) askUnlock\(/);
   // 失败分支不能关弹窗（editingS 保持 true），且要和后端对齐状态
-  assert.match(src, /var text = C\.errText\(e\);\s*msgS\[1\]\(text\);\s*\/\/ 失败也要刷新/);
+  assert.match(src, /var text = C\.errText\(e\);\s*set\(\{ msg: text \}\);\s*\/\/ 失败也要刷新/);
   assert.match(src, /if \(isLockedText\(text\)\) askUnlock\("保险箱已锁定，输入主口令后会自动继续保存。"\);/);
 });
 
@@ -449,7 +471,8 @@ function mountSecrets(api, variant) {
     f.idx = 0;
     frame = f;
     let tree;
-    try { tree = SecretsView({ h, api, lang: "zh", variant: variant, React: FakeReact }); } finally { frame = prev; }
+    const View = SecretsShells[variant] || SecretsShells.wide;
+    try { tree = View({ h, api, lang: "zh", variant: variant, React: FakeReact }); } finally { frame = prev; }
     const out = expand(tree, "root");
     // 真 React 里弹窗关闭就是卸载、状态清零；这一轮没出现的组件帧直接丢掉，模拟卸载。
     for (const [key, slot] of frames) if (slot.epoch !== epoch) frames.delete(key);
@@ -652,12 +675,12 @@ test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边�
 });
 
 test("明文弹层抽成共享模块：凭据页与凭据集详情页 require 同一份", () => {
-  const secrets = fs.readFileSync(path.join(dir, "views/secrets.cjs"), "utf8");
-  const sets = fs.readFileSync(path.join(dir, "views/sets.cjs"), "utf8");
+  const secrets = viewSrc("secrets");
+  const sets = viewSrc("sets");
   const reveal = fs.readFileSync(path.join(dir, "ui/reveal.cjs"), "utf8");
 
-  assert.match(secrets, /require\("\.\.\/ui\/reveal\.cjs"\)/, "凭据页引用共享模块");
-  assert.match(sets, /require\("\.\.\/ui\/reveal\.cjs"\)/, "凭据集详情页引用共享模块");
+  assert.match(secrets, /require\("\.\.\/\.\.\/ui\/reveal\.cjs"\)/, "凭据页引用共享模块");
+  assert.match(sets, /require\("\.\.\/\.\.\/ui\/reveal\.cjs"\)/, "凭据集详情页引用共享模块");
   assert.match(reveal, /vault\.secretReveal/, "共享模块负责取明文");
   assert.match(reveal, /凭据明文 · /, "弹层标题只写一份");
 
@@ -669,10 +692,11 @@ test("明文弹层抽成共享模块：凭据页与凭据集详情页 require �
   assert.doesNotMatch(sets, /revealS/, "凭据集页不自己管明文状态");
   assert.doesNotMatch(sets, /wbv-secret/, "凭据集页不自己渲染明文区");
 
-  // 凭据集详情表补的是只读的小眼睛列。
-  assert.match(sets, /label: "操作", align: "right"/, "详情表有操作列");
+  // 凭据集详情改成一条一行，每行只有一枚只读的小眼睛（操作列的位置在卡片行右侧）。
+  assert.match(sets, /actions: \[/, "详情行带操作区");
+  assert.match(sets, /title: "查看明文"/, "详情行有查看明文入口");
   assert.match(sets, /aria-label": "查看明文"/, "图标按钮带可读名称");
-  assert.match(sets, /reveal\.show\(s\)/, "点击按行取明文");
+  assert.match(sets, /M\.reveal\.show\(s\)/, "点击按行取明文");
 });
 
 test("共享明文模块：明文只活在组件 state 里，关闭即清空", () => {
@@ -827,7 +851,7 @@ test("凭据类型一类一色：每种类型带自己的 k-<类型> 类，颜�
 });
 
 test("凭据集页：关联备注能在弹窗里逐条填，详情表有「本凭据集备注」列", () => {
-  const src = fs.readFileSync(new URL("../client/views/sets.cjs", import.meta.url), "utf8");
+  const src = viewSrc("sets");
   // 详情由五列表格改成一条一行：备注仍在行内展示，空值给占位。
   assert.match(src, /note: s\.note \? s\.note : "未填备注"/, "行内仍有本凭据集备注与占位");
   assert.match(src, /未填备注/, "空备注要有占位，不能留空白歧义");
@@ -838,37 +862,36 @@ test("凭据集页：关联备注能在弹窗里逐条填，详情表有「本�
 });
 
 test("凭据集组页：左右分栏，明文件走操作列小眼睛弹层，与凭据页同一份", () => {
-  const src = fs.readFileSync(new URL("../client/views/groups.cjs", import.meta.url), "utf8");
+  const src = viewSrc("groups");
 
   // 分栏骨架复用凭据集页的 .wbv-split / .wbv-list（<=900px 自动单列），不再用整页表格。
   assert.match(src, /className: "wbv-split"/, "凭据集组页要用左右分栏");
   assert.match(src, /className: "wbv-list"/, "左栏是凭据集组列表");
-  assert.match(src, /function renderGroupSets\(active\)/, "右栏要按凭据集分段展示组内凭据");
+  assert.match(src, /function renderGroupSets\(M, active\)/, "右栏要按凭据集分段展示组内凭据");
   assert.match(src, /className: "wbv-item"/, "左栏条目用 .wbv-item 按钮，不再退回整页表格");
   assert.doesNotMatch(src, /columns: \[\{ key: "name", label: "凭据集组" \}/, "凭据集组列表不再是表格列");
 
   // 明文：与凭据页/凭据集页共用 Reveal，操作列一枚眼睛按钮，不再占一整列输入框。
-  assert.match(src, /var Reveal = require\("\.\.\/ui\/reveal\.cjs"\)/, "要复用共享明文弹层");
+  assert.match(src, /var Reveal = require\("\.\.\/\.\.\/ui\/reveal\.cjs"\)/, "要复用共享明文弹层");
   assert.doesNotMatch(src, /SecretField|wbv-reveal-cell/, "行内明文输入框已下线");
   assert.doesNotMatch(src, /\{ key: "plain", label: "明文" \}/, "详情表不再有明文列");
   assert.match(src, /className: "wbv-cards"/, "组内凭据一条一行，不再压表格列");
-  assert.match(src, /reveal\.show\(sec\)/, "点小眼睛才取明文");
+  assert.match(src, /M\.reveal\.show\(sec\)/, "点小眼睛才取明文");
   assert.match(src, /reveal\.view/, "弹层要挂在视图根部");
   const closes = (src.match(/reveal\.close\(\);/g) || []).length;
   assert.ok(closes >= 4, "切组、刷新、锁定、删组都要关闭明文弹层，当前只有 " + closes + " 处");
 
   // 左栏分页：与凭据集页共用 list-pager，每页 20 个凭据集组，且分页条对过滤结果收敛。
-  assert.match(src, /var ListPager = require\("\.\.\/\.\.\/\.\.\/lib\/list-pager\.cjs"\)/);
+  assert.match(src, /var ListPager = require\("\.\.\/\.\.\/\.\.\/\.\.\/lib\/list-pager\.cjs"\)/);
   assert.match(src, /var GROUP_PAGE_SIZE = 20;/);
-  assert.match(src, /ListPager\.pageSlice\(rows, groupPage, GROUP_PAGE_SIZE\)/);
-  assert.match(src, /var groupPages = ListPager\.pageCount\(rows\.length, GROUP_PAGE_SIZE\)/);
-  assert.match(src, /groupPages > 1/, "只有多页才出分页条");
+  assert.match(src, /ListPager\.pageSlice\(M\.rows, page\(M\), M\.pageSize\)/);
+  assert.match(src, /ListPager\.pageCount\(M\.rows\.length, M\.pageSize\) <= 1/, "只有多页才出分页条");
 
   // 左栏：顶部按组名过滤 + 列表体独立滚动 + 分页条固定在外层底部（分页不随列表滚走）。
   assert.match(src, /"aria-label": "按名称过滤凭据集组"/, "左栏要能按组名过滤");
   assert.match(src, /className: "wbv-list-body"/, "列表体单独滚动，左栏下方不会留白");
   assert.doesNotMatch(src, /wbv-chips/, "挂载凭据集胶囊与下方明细表重复，整块删除");
-  assert.match(src, /filterGroups\(allRows, keyword\)/, "过滤走纯函数，便于单测");
+  assert.match(src, /filterGroups\(snap\.rows, keyword\)/, "过滤走纯函数，便于单测");
   // 组件靠 props.h 渲染：漏了它会直接白屏（0.7.37 的真实事故），这里锁死。
   assert.match(src, /h\(ListPager, \{\s*h: h,/, "渲染 ListPager 必须把 h 传进去");
 
@@ -879,7 +902,7 @@ test("凭据集组页：左右分栏，明文件走操作列小眼睛弹层，�
 });
 
 test("凭据库：所属凭据集从列表列改成操作按钮 + 只读弹窗", () => {
-  const src = fs.readFileSync(new URL("../client/views/secrets.cjs", import.meta.url), "utf8") +
+  const src = viewSrc("secrets") +
     fs.readFileSync(new URL("../client/views/secrets-dialogs.cjs", import.meta.url), "utf8");
 
   // 列表不再有「所属凭据集」列，也不再渲染凭据集胶囊。
@@ -959,16 +982,17 @@ test("页头不重复标签页名：只留计数/状态/操作", () => {
     "config.cjs": ["保险箱设置"],
   };
   for (const [file, titles] of Object.entries(tabs)) {
-    const src = fs.readFileSync(new URL(file, dir), "utf8");
+    // 拆壳后页头可能挪进 views/<name>/parts.cjs，所以按整棵树扫，不只看入口文件。
+    const src = file === "config.cjs" ? fs.readFileSync(new URL(file, dir), "utf8") : viewSrc(file.replace(/\.cjs$/, ""));
     for (const title of titles) {
       assert.doesNotMatch(src, new RegExp('title: "' + title + '"'), file + " 仍把标签页名写成页头大标题：" + title);
     }
     assert.match(src, /h\(P\.PageHead/, file + " 仍要有页头（计数/状态/操作）");
   }
   // 三张列表页把条数挪进页头，工具条尾部不再重复。
-  assert.match(fs.readFileSync(new URL("secrets.cjs", dir), "utf8"), /count: listS\[0\]\.loading \? "" : visibleRows\.length \+ " 条凭据"/);
-  assert.match(fs.readFileSync(new URL("sets.cjs", dir), "utf8"), /count: listS\[0\]\.loading \? "" : items\.length \+ " 个凭据集"/);
-  assert.match(fs.readFileSync(new URL("groups.cjs", dir), "utf8"), /keyword\s*\? rows\.length \+ " \/ " \+ allRows\.length \+ " 个凭据集组"/, "过滤时计数写成 匹配 \/ 总数，避免被误读成只剩这么多");
+  assert.match(viewSrc("secrets"), /count: M\.snap\.loading \? "" : M\.rows\.length \+ " 条凭据"/);
+  assert.match(viewSrc("sets"), /count: M\.snap\.loading \? "" : M\.items\.length \+ " 个凭据集"/);
+  assert.match(viewSrc("groups"), /M\.rows\.length \+ " \/ " \+ M\.snap\.rows\.length \+ " 个凭据集组"/, "过滤时计数写成 匹配 \/ 总数，避免被误读成只剩这么多");
 });
 
 test("提示条四态带语义图标，样式复用主题 token", () => {

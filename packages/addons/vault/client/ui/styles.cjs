@@ -263,7 +263,8 @@ module.exports = [
   // 所以这里不再写「把两栏压成一栏」的规则。
   // 窄档页头必须是一行：标题在左、一个入口加一个主操作在右。原来这里改 column，
   // 屏幕上方会多出一条只放按钮的空行，正是「桌面布局压扁」的老毛病。
-  ":where([data-wb-lt900]) .wbv-head{flex-direction:row;align-items:center;gap:8px;flex-wrap:nowrap}",
+  // 页头在窄档仍是一行：主轴方向与换行都不改，只把标题行与动作在垂直方向对齐、收紧间距。
+  ":where([data-wb-lt900]) .wbv-head{align-items:center;gap:8px}",
   ":where([data-wb-lt900]) .wbv-head-main{min-width:0}",
   ":where([data-wb-lt900]) .wbv-title-row{flex-wrap:nowrap;min-width:0}",
   ":where([data-wb-lt900]) .wbv-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -275,11 +276,8 @@ module.exports = [
   ".wbv-sheet-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
   /* 窄档详情是一个整屏面板：内容自己滚，返回键与标题固定在面板头。 */
   ":where([data-wb-lt900]) .wbv-detail{padding:12px 14px 4px}",
-  ":where([data-wb-lt600]) .wbv-sub{display:none}",
-  ":where([data-wb-lt600]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}",
-  ":where([data-wb-lt600]) .wbv-form-grid{grid-template-columns:minmax(0,1fr)}",
-  // 指标固定 2×2：auto-fit 在 390px 会变成一列四张，扫一眼看不出对比。
-  ":where([data-wb-lt600]) .wbv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}",
+  // 指标固定 2×2 是窄档壳的选择（views/status/narrow.cjs 传 wbv-stats-half），不按宽度改列数。
+  ".wbv-stats-half{grid-template-columns:repeat(2,minmax(0,1fr))}",
   // 手指：按钮与图标命中区不小于 36/40px（规范：40px 命中区，相邻按钮之间留 2px 以上间隔）。
   ":where([data-wb-pointer='coarse']) .wbv-btn{min-height:36px}",
   ":where([data-wb-pointer='coarse']) .wbv-icon-btn{width:36px;height:36px}",
@@ -288,7 +286,6 @@ module.exports = [
   // 窄档表格兜底（凭据/凭据集列表在窄档已换成卡片行，这里只保详情里的只读小表不横向撑破）。
   ":where([data-wb-lt600]) .wbv-table th,:where([data-wb-lt600]) .wbv-table td{padding:8px 9px}",
   ":where([data-wb-lt600]) .wbv-table td{overflow-wrap:anywhere}",
-  ":where([data-wb-lt600]) .wbv-c-kind,:where([data-wb-lt600]) .wbv-c-used{display:none}",
   // 面板：dialog 形态高度跟可见视口；看明文 bottom 面板固定 92%。
   ".wbpanel[data-kind=dialog] .wbpanel-body{max-height:calc(var(--wb-vh,100dvh) - 24px)}",
   ".wbpanel[data-panel-id='vault-reveal'] .wbpanel-body{height:92%;max-height:92%}",
