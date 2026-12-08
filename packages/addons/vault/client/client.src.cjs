@@ -96,25 +96,25 @@ var GLYPHS = ICONSET.ICONS;
       {
         id: "secrets", icon: tabIcon("key-round"), title: { zh: "凭据", en: "Secrets" }, component: SecretsView,
         display: [
-          { id: "narrow", when: { maxWidth: 519 }, component: SecretsNarrowView },
-          { id: "compact", when: { maxWidth: 759 }, component: SecretsCompactView },
           { id: "mid", when: { maxWidth: 899 }, component: SecretsMidView },
+          { id: "compact", when: { maxWidth: 759 }, component: SecretsCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: SecretsNarrowView },
         ],
       },
       {
         id: "sets", icon: tabIcon("layers"), title: { zh: "凭据集", en: "Sets" }, component: SetsView,
         display: [
-          { id: "narrow", when: { maxWidth: 519 }, component: SetsNarrowView },
-          { id: "compact", when: { maxWidth: 759 }, component: SetsCompactView },
           { id: "mid", when: { maxWidth: 899 }, component: SetsMidView },
+          { id: "compact", when: { maxWidth: 759 }, component: SetsCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: SetsNarrowView },
         ],
       },
       {
         id: "groups", icon: tabIcon("folder"), title: { zh: "凭据集组", en: "Groups" }, component: GroupsView,
         display: [
-          { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrowView },
-          { id: "compact", when: { maxWidth: 759 }, component: GroupsCompactView },
           { id: "mid", when: { maxWidth: 899 }, component: GroupsMidView },
+          { id: "compact", when: { maxWidth: 759 }, component: GroupsCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrowView },
         ],
       },
       { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "设置", en: "Settings" }, component: ConfigView },

@@ -1,7 +1,18 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.9.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.9.4（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.9.4 — 2026-12-08
+
+- 修窄档裁决：`secrets`/`sets`/`groups` 的变体原先按 `narrow → compact → mid` 声明，而宿主
+  `display-variants.cjs` 的 `resolveVariant` 对同分变体是「后写者胜」，三档同为一个 `maxWidth`
+  谓词时最宽的那条反而最后命中，390px 下实际渲染 `SecretsMidView`。改为
+  `mid(899) → compact(759) → narrow(519)` 后，窄屏才真正落到对应的壳。
+  真宿主 390px 取证：`data-wb-variant` 从 `secrets.mid` 变为 `secrets.narrow`。
+- `scripts/audit-display-variants.mjs` 补 `VARIANT_ORDER_INVERTED`：同一组谓词键下
+  `maxWidth` 必须严格递减（最窄的一档写在最后），否则审计直接报错。这条是本次事故的守卫，
+  已用反序源码验证能拦住。
 
 ## 0.9.3 — 2026-12-08
 

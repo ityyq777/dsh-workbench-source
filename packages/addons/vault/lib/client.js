@@ -8110,7 +8110,7 @@ var GLYPHS = ICONSET.ICONS;
   var ConfigView = withProps(require_config(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.9.3",
+    version: "0.9.4",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
@@ -8129,9 +8129,9 @@ var GLYPHS = ICONSET.ICONS;
         title: { zh: "\u51ED\u636E", en: "Secrets" },
         component: SecretsView,
         display: [
-          { id: "narrow", when: { maxWidth: 519 }, component: SecretsNarrowView },
+          { id: "mid", when: { maxWidth: 899 }, component: SecretsMidView },
           { id: "compact", when: { maxWidth: 759 }, component: SecretsCompactView },
-          { id: "mid", when: { maxWidth: 899 }, component: SecretsMidView }
+          { id: "narrow", when: { maxWidth: 519 }, component: SecretsNarrowView }
         ]
       },
       {
@@ -8140,9 +8140,9 @@ var GLYPHS = ICONSET.ICONS;
         title: { zh: "\u51ED\u636E\u96C6", en: "Sets" },
         component: SetsView,
         display: [
-          { id: "narrow", when: { maxWidth: 519 }, component: SetsNarrowView },
+          { id: "mid", when: { maxWidth: 899 }, component: SetsMidView },
           { id: "compact", when: { maxWidth: 759 }, component: SetsCompactView },
-          { id: "mid", when: { maxWidth: 899 }, component: SetsMidView }
+          { id: "narrow", when: { maxWidth: 519 }, component: SetsNarrowView }
         ]
       },
       {
@@ -8151,9 +8151,9 @@ var GLYPHS = ICONSET.ICONS;
         title: { zh: "\u51ED\u636E\u96C6\u7EC4", en: "Groups" },
         component: GroupsView,
         display: [
-          { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrowView },
+          { id: "mid", when: { maxWidth: 899 }, component: GroupsMidView },
           { id: "compact", when: { maxWidth: 759 }, component: GroupsCompactView },
-          { id: "mid", when: { maxWidth: 899 }, component: GroupsMidView }
+          { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrowView }
         ]
       },
       { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "\u8BBE\u7F6E", en: "Settings" }, component: ConfigView }

@@ -214,6 +214,26 @@ for (const name of addonNames()) {
         componentOwner.set(variant.component, variant.id);
       }
     }
+    // 同分变体按声明顺序覆盖（宿主 resolveVariant 用 >=），所以「同一组谓词键」里窄的必须后写。
+    // 反着写不会报错，只会在窄屏上静默落回更宽的那一档——vault 0.9.3 就这么错过一次。
+    const byKeySet = new Map();
+    for (const variant of decl.variants) {
+      if (!variant.ok) continue;
+      const keys = Object.keys(variant.when).sort().join(",");
+      if (!byKeySet.has(keys)) byKeySet.set(keys, []);
+      byKeySet.get(keys).push(variant);
+    }
+    for (const [keys, group] of byKeySet) {
+      if (group.length < 2 || keys !== "maxWidth") continue;
+      const widths = group.map((variant) => variant.when.maxWidth);
+      const descending = widths.every((width, index) => index === 0 || widths[index - 1] > width);
+      if (!descending) {
+        problems.push(
+          `${name}/${decl.viewId}：变体 ${group.map((variant) => variant.id).join(" → ")} 的 maxWidth 顺序是 ` +
+            `${widths.join(" → ")}；同分变体后写者胜，最窄的一档必须写在最后（VARIANT_ORDER_INVERTED）`,
+        );
+      }
+    }
     // 声明的视图必须在 views 里注册（同一份 client.src 里出现该 id）
     if (!new RegExp(`id:\\s*"${decl.viewId}"`).test(source)) problems.push(`${name}：声明的视图 ${decl.viewId} 不在 views 列表里`);
   }

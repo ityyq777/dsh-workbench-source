@@ -464,7 +464,7 @@
   "vault/secrets": [
     {
       "device": "phone-portrait",
-      "variant": "mid"
+      "variant": "narrow"
     },
     {
       "device": "phone-landscape",
@@ -472,7 +472,7 @@
     },
     {
       "device": "tablet-small-portrait",
-      "variant": "mid"
+      "variant": "compact"
     },
     {
       "device": "tablet-portrait",
@@ -484,7 +484,7 @@
     },
     {
       "device": "split-half",
-      "variant": "mid"
+      "variant": "narrow"
     },
     {
       "device": "desktop",
@@ -500,13 +500,13 @@
     },
     {
       "device": "phone-small",
-      "variant": "mid"
+      "variant": "narrow"
     }
   ],
   "vault/sets": [
     {
       "device": "phone-portrait",
-      "variant": "mid"
+      "variant": "narrow"
     },
     {
       "device": "phone-landscape",
@@ -514,7 +514,7 @@
     },
     {
       "device": "tablet-small-portrait",
-      "variant": "mid"
+      "variant": "compact"
     },
     {
       "device": "tablet-portrait",
@@ -526,7 +526,7 @@
     },
     {
       "device": "split-half",
-      "variant": "mid"
+      "variant": "narrow"
     },
     {
       "device": "desktop",
@@ -542,13 +542,13 @@
     },
     {
       "device": "phone-small",
-      "variant": "mid"
+      "variant": "narrow"
     }
   ],
   "vault/groups": [
     {
       "device": "phone-portrait",
-      "variant": "mid"
+      "variant": "narrow"
     },
     {
       "device": "phone-landscape",
@@ -556,7 +556,7 @@
     },
     {
       "device": "tablet-small-portrait",
-      "variant": "mid"
+      "variant": "compact"
     },
     {
       "device": "tablet-portrait",
@@ -568,7 +568,7 @@
     },
     {
       "device": "split-half",
-      "variant": "mid"
+      "variant": "narrow"
     },
     {
       "device": "desktop",
@@ -584,7 +584,7 @@
     },
     {
       "device": "phone-small",
-      "variant": "mid"
+      "variant": "narrow"
     }
   ]
 }
