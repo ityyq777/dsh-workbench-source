@@ -45,12 +45,17 @@ test("messages.cjs 与 message-rows.cjs 用到的 wbml-* 类都有样式规则",
   assert.deepEqual(missing, [], "缺样式的类：" + missing.join(", "));
 });
 
-test("样式表是三栏栅格 + 窄档单列降级", () => {
+test("样式表是三栏栅格；窄档换树，不再用 CSS 把三栏压平", () => {
   assert.match(styleText, /\.wbml-layout\{[^}]*grid-template-columns:300px minmax\(0,1fr\)/);
   assert.match(styleText, /\.wbml-layout\.has-detail\{[^}]*minmax\(360px,520px\)/);
-  // 降级不再用 @media，改由宿主下发的 :where([data-wb-lt900]) 属性选择器触发
-  assert.match(styleText, /:where\(\[data-wb-lt900\]\) \.wbml-layout/);
-  assert.match(styleText, /:where\(\[data-wb-lt900\]\) \.wbml-layout(?:\.has-detail)?\{[^}]*flex-direction:column/);
+  // 形态切换交给 views[].display 变体：窄档不再渲染 .wbml-layout 宽档树，
+  // 所以样式里不许再有把两栏/三栏压成单列的 [data-wb-lt*] 规则（那是「压扁」不是适配）。
+  assert.doesNotMatch(styleText, /\[data-wb-lt\d+\][^{}]*\.wbml-layout[^{}]*\{[^}]*flex-direction:column/,
+    "窄档由变体换树，不能再靠 CSS 把三栏折成一行");
+  assert.doesNotMatch(styleText, /\[data-wb-lt\d+\][^{}]*\.wbml-(?:listpane|rail)[^{}]*\{[^}]*display:none/,
+    "宽档左栏/列表的显隐由变体决定，不该在窄档 CSS 里藏");
+  // 宽度阶梯只保留像素细节：四列宽度按容器收窄，结构不变。
+  assert.match(styleText, /:where\(\[data-wb-lt1180\]\) \.wbml-layout\.has-detail\{[^}]*grid-template-columns/);
   assert.match(styleText, /\.wbml-pane-head\{[^}]*position:sticky/);
   // 未读/已读不再靠左侧色条，改由状态图标 + 字重 + 颜色三重线索区分
   assert.match(styleText, /\.wbml-st\{[^}]*color:var\(--wb-accent/);
@@ -62,7 +67,7 @@ test("样式表是三栏栅格 + 窄档单列降级", () => {
   assert.equal(grids.length, 3, "三套行栅格都要有 st 图标区");
   // 新增的布局块只走 --wb-* token：掐出这一段，去掉 var() 的兜底色后不应再有硬编码色
   const start = styleText.indexOf(".wbml-layout{");
-  const end = styleText.indexOf(":where([data-wb-lt900]) .wbml-layout");
+  const end = styleText.indexOf(":where([data-wb-lt1180]) .wbml-layout");
   assert.ok(start > 0 && end > start, "布局样式块定位失败");
   const block = styleText.slice(start, end).replace(/var\([^)]*\)/g, "");
   assert.deepEqual(block.match(/#[0-9a-fA-F]{3,8}/g) || [], []);

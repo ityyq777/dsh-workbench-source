@@ -33,8 +33,12 @@ const sites = [
   },
 ];
 
-/** 最小渲染环境：够跑一遍 SitesViewBody 的渲染分支。 */
-function harness(display) {
+/**
+ * 最小渲染环境：够跑一遍 SitesViewBody 的渲染分支。
+ * 只收 variant：近/宽形态由宿主按 client.src.cjs 的 display 声明裁决，组件只认变体 id；
+ * 这里固定传一份「宽档、细指针」描述符，验证组件不再自己按宽度或指针推断形态。
+ */
+function harness(variant) {
   const h = (type, props, ...kids) => ({ type, props: props || {}, kids: kids.flat(Infinity).filter((x) => x != null) });
   let idx = 0;
   const slots = [];
@@ -60,7 +64,12 @@ function harness(display) {
     },
   };
   // 一轮渲染 = 渲染 + 跑副作用 + 等异步数据回来，最多三轮。
-  const render = () => { idx = 0; effects = []; return SitesViewBody({ h, React, api, display, lang: "zh", cfg: {} }); };
+  const render = () => {
+    idx = 0;
+    effects = [];
+    const display = { width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" };
+    return SitesViewBody({ h, React, api, variant, display, lang: "zh", cfg: {} });
+  };
   const paint = async () => {
     let tree = render();
     for (let round = 0; round < 4; round += 1) {
@@ -82,7 +91,7 @@ const byClass = (tree, cls) => walk(tree).filter((n) => String(n.props?.classNam
 const textOf = (n) => (typeof n === "string" || typeof n === "number" ? String(n) : kidsOf(n).map(textOf).join(""));
 
 test("宽档保持左树 + 表格，不出现卡片与目录 sheet", async () => {
-  const env = harness({ pointer: "fine", width: 1280, height: 800 });
+  const env = harness("default");
   const tree = await env.paint();
   assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-layout"], "wide");
   // 分栏是组件，左右两栏在 props 里，要进 props 才看得到。
@@ -98,7 +107,7 @@ const moreEntry = (tree) => byClass(tree, "wbs-topbar-slim").flatMap((n) => walk
   .find((n) => n.type === "button" && n.props?.["aria-label"] === "更多");
 
 test("窄档主平面：不放目录树、不摆表格，一行一张卡片", async () => {
-  const env = harness({ pointer: "coarse", width: 390, height: 844 });
+  const env = harness("compact");
   const tree = await env.paint();
   assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-layout"], "compact");
   assert.equal(byClass(tree, "wbs-table").length, 0, "窄档不能再出横向滚动的大表");
@@ -114,7 +123,7 @@ test("窄档主平面：不放目录树、不摆表格，一行一张卡片", as
 });
 
 test("窄档顶栏只有一行：路径 + 搜索 + 更多，目录在「⋯」抽屉里", async () => {
-  const env = harness({ pointer: "coarse", width: 390, height: 844 });
+  const env = harness("compact");
   const tree = await env.paint();
   const topbar = byClass(tree, "wbs-topbar");
   assert.equal(topbar.length, 1, "顶栏只渲染一条");
@@ -136,7 +145,7 @@ test("窄档顶栏只有一行：路径 + 搜索 + 更多，目录在「⋯」�
 });
 
 test("点卡片进整屏抽屉，而不是把链接表塞进卡片里", async () => {
-  const env = harness({ pointer: "coarse", width: 390, height: 844 });
+  const env = harness("compact");
   const tree = await env.paint();
   const store = panelStore(tree);
   const card = byClass(tree, "wbs-card")[0];

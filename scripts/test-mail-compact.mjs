@@ -1,4 +1,5 @@
 // 邮件窄档自检：宽档仍是三栏，窄档换成「一屏一件事」的屏 + 面板栈。
+// 形态由宿主变体裁决（views[].display），这里只给组件塞 props.variant，不再假装自己量宽度。
 // 这里只验结构接线（哪棵树、面板里放了什么），真实像素与手势在预览页与真宿主里看。
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,8 +14,8 @@ const Query = require(path.join(root, "packages/addons/lib/client/query.cjs"));
 
 const items = [1, 2].map((i) => ({ id: "m" + i, uid: i, subject: "S" + i, accountId: "a", mailbox: "INBOX", flags: "", fromName: "Alice", from: "a@test", accountName: "工作邮箱", dateAt: new Date(2026, 9, 20 - i, 9).getTime() }));
 
-/** 造一个最小渲染环境：只够跑一遍 Inbox 的渲染分支。 */
-function harness(display) {
+/** 造一个最小渲染环境：只够跑一遍 Inbox 的渲染分支。形态只由宿主下发的 variant 决定。 */
+function harness(props) {
   const h = (type, props, ...kids) => ({ type, props: props || {}, kids: kids.flat(Infinity).filter((x) => x != null) });
   let idx = 0;
   const slots = [];
@@ -36,7 +37,7 @@ function harness(display) {
   common.useLoad = (_R, _api, name) => ({ refresh() {}, data: { items: name === "mail.mailboxList" ? [{ id: "INBOX", name: "INBOX" }] : [{ id: "a", name: "工作邮箱" }] } });
   const render = () => {
     idx = 0;
-    const outer = Messages({ h, React, api, display: display, lang: "zh" });
+    const outer = Messages(Object.assign({ h, React, api, lang: "zh" }, props));
     return outer.type({ ...outer.props, accountId: ["", () => {}] });
   };
   const restore = () => { Query.useQuery = prevQuery; common.useLoad = prevLoad; };
@@ -48,15 +49,34 @@ const walk = (n, out = []) => { if (typeof n === "object" && n) { out.push(n); k
 // 按类名 token 精确匹配：wbml-rail 不能把 wbml-rail-card 也算进来。
 const byClass = (tree, cls) => walk(tree).filter((n) => String(n.props?.className || "").split(/\s+/).includes(cls));
 
-test("窄档判断：触控优先或容器窄都算窄档", () => {
-  assert.equal(Messages.isCompactMode({ pointer: "coarse", width: 1280, height: 800 }), true);
-  assert.equal(Messages.isCompactMode({ pointer: "fine", width: 390, height: 844 }), true);
-  assert.equal(Messages.isCompactMode({ pointer: "fine", width: 1280, height: 800 }), false);
-  assert.equal(Messages.isCompactMode(undefined), false, "拿不到描述符时按宽档渲染，不能白屏");
+test("形态由宿主变体裁决：variant=compact 走窄档，缺省走宽档，与 display 无关", () => {
+  // 窄档不是组件自己按 display.width 判出来的：宿主 resolveVariant 命中 views[].display
+  // 里的 compact 后把 variant 透传下来，组件只认这个字段。
+  const narrow = harness({ variant: "compact", display: { pointer: "fine", width: 1280, height: 800 } });
+  try {
+    const tree = narrow.render();
+    assert.equal(byClass(tree, "wbmlc-screen")[0]?.props?.["data-wb-layout"], "compact",
+      "宿主裁决出 compact 后，组件不该再按 display 宽度判回宽档");
+    assert.equal(byClass(tree, "wbml-page").length, 0, "窄档不渲染宽档页容器");
+  } finally {
+    narrow.restore();
+  }
+
+  const wide = harness({});
+  try {
+    const tree = wide.render();
+    assert.equal(byClass(tree, "wbml-page")[0]?.props?.["data-wb-layout"], "wide",
+      "variant 缺省时按宽档渲染，不能默认按窄档猜");
+    assert.equal(byClass(tree, "wbmlc-screen").length, 0, "宽档不该出现窄档屏");
+    assert.equal(byClass(tree, "wbml-layout").length, 1, "宽档仍是左栏 + 列表两列");
+    assert.equal(byClass(tree, "wbml-rail").length, 1, "宽档左栏常驻");
+  } finally {
+    wide.restore();
+  }
 });
 
 test("宽档仍是三栏：左栏 + 列表 + 详情容器都在", () => {
-  const env = harness({ pointer: "fine", width: 1280, height: 800 });
+  const env = harness({});
   try {
     const tree = env.render();
     assert.equal(byClass(tree, "wbml-page")[0].props["data-wb-layout"], "wide");
@@ -68,7 +88,7 @@ test("宽档仍是三栏：左栏 + 列表 + 详情容器都在", () => {
 });
 
 test("窄档列表屏：顶栏只有一行，左栏与筛选都收进抽屉", () => {
-  const env = harness({ pointer: "coarse", width: 390, height: 844 });
+  const env = harness({ variant: "compact" });
   try {
     const tree = env.render();
     const screen = byClass(tree, "wbmlc-screen")[0];
@@ -95,7 +115,7 @@ test("窄档列表屏：顶栏只有一行，左栏与筛选都收进抽屉", ()
 });
 
 test("窄档文件夹入口把左栏推进面板栈，而不是另写一套筛选器", () => {
-  const env = harness({ pointer: "coarse", width: 390, height: 844 });
+  const env = harness({ variant: "compact" });
   try {
     const tree = env.render();
     const entry = byClass(tree, "wbmlc-folder")[0];
