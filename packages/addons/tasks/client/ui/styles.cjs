@@ -276,9 +276,17 @@ module.exports = [
     ".wbt-countdown .wbt-cd-num{font-variant-numeric:tabular-nums;font-feature-settings:\"tnum\"}",
     ".wbt-countdown.soon{background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 14%,transparent);border-color:color-mix(in oklab,var(--dsw-alias-state-error-primary) 32%,transparent)}",
     ".wbt-countdown.overdue{color:var(--dsw-alias-label-primary-inverted);background:var(--dsw-alias-state-error-primary);border-color:transparent}",
-    ":where([data-wb-lt760]) .wbt-body{flex-direction:column;gap:8px}:where([data-wb-lt760]) .wbt-nav{flex-direction:row;width:100%;flex:0 0 auto;overflow-x:auto;border-right:none;border-bottom:1px solid var(--wbt-line);padding:0 0 6px}:where([data-wb-lt760]) .wbt-tab{width:auto;white-space:nowrap;padding:6px 9px}:where([data-wb-lt760]) .wbt-tab.on{box-shadow:inset 0 -2px 0 var(--wbt-accent)}:where([data-wb-lt760]) .wbt-nav-sep{width:1px;height:18px;flex:none;margin:auto 4px}:where([data-wb-lt760]) .wbt-tree-slot{flex:0 0 auto;width:auto;margin-right:0}:where([data-wb-lt760]) .wbt-pathrow .wbt-search{flex:1 1 160px;max-width:none}",
-    ":where([data-wb-lt760]) .wbt-filter-panel{width:100%;flex:0 0 auto;padding:8px;max-height:40%}:where([data-wb-lt760]) .wbt-filter-toggle{display:inline-flex}:where([data-wb-lt760]) .wbt-filter-panel:not(.expanded) .wbt-filter-content{display:none}:where([data-wb-lt760]) .wbt-filter-panel.expanded .wbt-filter-content{padding-top:10px}:where([data-wb-lt760]) .wbt-content{width:100%;box-sizing:border-box}",
-    ":where([data-wb-lt640]) .wbt-form{grid-template-columns:1fr}:where([data-wb-lt640]) .wbt-drawer{width:94vw}:where([data-wb-lt640]) .wbt-search{width:100%}:where([data-wb-lt640]) .wbt-item{padding:9px}:where([data-wb-lt640]) .wbt-ops{width:100%;justify-content:flex-end}",
+    // 结构差异都落在壳自己的类名上：`.wbt-body-stacked` 是中档主区单列，
+    // `.wbt-filterstrip` 是把筛选面板收成顶部一条的中档壳；尺寸查询只留纯像素调整。
+    ".wbt-body-stacked{flex-direction:column;gap:8px}",
+    ".wbt-filterstrip{flex:0 0 auto;border-bottom:1px solid var(--wbt-line);padding:6px 10px;background:var(--wbt-bg2)}",
+    ".wbt-filterstrip .wbt-filter-panel{width:100%;max-height:40%;padding:0;border:none;background:transparent}",
+    ".wbt-mid .wbt-filter-toggle{display:inline-flex}",
+    ".wbt-mid .wbt-filter-panel:not(.expanded) .wbt-filter-content{display:none}",
+    ".wbt-mid .wbt-filter-panel.expanded .wbt-filter-content{padding-top:10px}",
+    ":where([data-wb-lt760]) .wbt-tree-slot{flex:0 0 auto;width:auto;margin-right:0}:where([data-wb-lt760]) .wbt-pathrow .wbt-search{flex:1 1 160px;max-width:none}",
+    ":where([data-wb-lt760]) .wbt-content{width:100%;box-sizing:border-box}",
+    ":where([data-wb-lt640]) .wbt-drawer{width:94vw}:where([data-wb-lt640]) .wbt-search{width:100%}:where([data-wb-lt640]) .wbt-item{padding:9px}:where([data-wb-lt640]) .wbt-ops{width:100%;justify-content:flex-end}",
     // ── 插槽贡献：渲染在别的插件的界面里（如邮件详情动作条） ──
     // 那里没有 .wbt-root，--wbt-* 变量不存在，所以每个变量都带主题变量兜底。
     ".wbt-metazone:empty{display:none}",

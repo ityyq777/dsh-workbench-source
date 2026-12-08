@@ -1,4 +1,6 @@
-// 窄屏容器：一个视图 = 一个面板栈 + 一叠屏（§2）。
+// 窄档容器：一个视图 = 一个面板栈 + 一叠屏（§2）。窄档的几个尺寸段共用这份屏栈与
+// 面板栈实现，各档的形态差异（单列/双列/矮屏/主从分栏）由壳通过 props.options 传进来，
+// 这里只按「壳已经定好的形态」摆，不再按变体 id 或宽度自己判断。
 //
 // 这里只做四件事：①建一次面板栈（壳重建也不重置栈，否则筛选条件会丢）；②把「屏之间的
 // 导航」翻译成栈操作；③记住列表的滚动位置与被点开的卡片，返回时原样恢复；④把浮层内容
@@ -18,6 +20,11 @@ module.exports = function createCompactView(deps) {
 
   function CompactView(props) {
     var m = props.model;
+    // 形态由壳写死：columns 决定卡片列数，dense 给矮屏收掉预设行，pane=split 走主从分栏。
+    var opts = props.options || {};
+    var pane = opts.pane === "split" ? "split" : "stack";
+    var columns = opts.columns === 2 ? 2 : 1;
+    var dense = opts.dense === true;
     // 新建/编辑/完成/重启/时间线都只是「给状态层塞一张弹层」：窄屏不用另造一套入口，
     // 这样宽窄两壳打开的是同一份弹层实现，回归只需要测一处。
     var actions = {
@@ -40,9 +47,10 @@ module.exports = function createCompactView(deps) {
     // 屏栈：空栈 = 列表屏，栈顶 = 当前详情。每个元素是 { kind, id }。
     var screensS = React.useState([]), screens = screensS[0], setScreens = screensS[1];
     // 列表滚动位置与被点开的卡片 id：返回时恢复，否则详情一开一关就回到顶部。
-    var scrollPos = React.useRef(0);
-    // 「刚从详情返回、还没回填滚动」的标记：列表屏看到它才恢复，翻页时不会误触发。
-    var needRestore = React.useRef(false);
+    // 初值取状态层的模块级缓存：换档重挂后同样从离开时那一屏接着看，而不是跳回顶部。
+    var scrollPos = React.useRef(m.scrollTop || 0);
+    // 「还没回填滚动」的标记：列表屏看到它才恢复，翻页时不会误触发；换档重挂时同样为真。
+    var needRestore = React.useRef(!!(m.scrollTop && m.scrollTop > 0));
     var focusS = React.useState(""), focusId = focusS[0], setFocusId = focusS[1];
 
     function topScreen() { return screens.length ? screens[screens.length - 1] : null; }
@@ -143,13 +151,31 @@ module.exports = function createCompactView(deps) {
     // 跟手位移由 gestures 封顶在容器宽的 1/3。标签条、时间线这类自己的横滑区用
     // ignoreSelector 排除，免得两个方向打架。列表屏（task 为空）不挂。
     var swipe = G.useEdgeSwipeBack(React, {
-      enabled: !!task,
+      // 主从分栏下详情常驻右栏，不存在「退屏」，右滑手势会跟滚动打架，直接不挂。
+      enabled: !!task && pane !== "split",
       onBack: goBack,
       ignoreSelector: "[data-no-swipe-back],.wbtc-chips,.wbt-nav,.wbtc-scroll-x",
     });
     var swipeStyle = swipe.offset > 0 ? { transform: "translateX(" + swipe.offset + "px)" } : undefined;
 
-    var base = task
+    var listEl = h(listScreen.ListScreen, {
+      m: m, bars: bars, view: view,
+      dense: dense, columns: columns,
+      onBack: goBack,
+      onNew: actions.newTask,
+      onDetail: openDetail,
+      onEdit: actions.edit,
+      onDone: actions.done,
+      onRestart: actions.restart,
+      onTimeline: actions.timeline,
+      onSelect: function (item) {
+        var next = new Set(m.selectedIds);
+        next.add(String(item.id));
+        m.setSelectedIds(next);
+        m.setSelectionMode(true);
+      },
+    });
+    var detailEl = task
       ? h(detailScreen.DetailScreen, {
         m: m, task: task, bars: bars, view: view,
         onBack: goBack,
@@ -157,23 +183,14 @@ module.exports = function createCompactView(deps) {
         onDone: actions.done,
         onRestart: actions.restart,
       })
-      : h(listScreen.ListScreen, {
-        m: m, bars: bars, view: view,
-        dense: props.variant === "short",
-        onBack: goBack,
-        onNew: actions.newTask,
-        onDetail: openDetail,
-        onEdit: actions.edit,
-        onDone: actions.done,
-        onRestart: actions.restart,
-        onTimeline: actions.timeline,
-        onSelect: function (item) {
-          var next = new Set(m.selectedIds);
-          next.add(String(item.id));
-          m.setSelectedIds(next);
-          m.setSelectionMode(true);
-        },
-      });
+      : null;
+    // 主从分栏：列表常驻左栏，右栏放详情；没选任务时右栏给一句提示。
+    var base = pane === "split"
+      ? h("div", { className: "wbtc-split" },
+        h("div", { className: "wbtc-split-list" }, listEl),
+        h("div", { className: "wbtc-split-detail" }, detailEl || h("div", { className: "wbtc-split-empty" }, m.t.pickTask))
+      )
+      : (task ? detailEl : listEl);
 
     // 右滑时给容器一个明确的视觉反馈：跟手位移 + 松手回弹（CSS 里 .wbtc-swipe 带过渡，
     // 拖动中打 data-swiping 关掉过渡，否则会拖出一个 160ms 的粘滞感）。
@@ -183,7 +200,7 @@ module.exports = function createCompactView(deps) {
       style: swipeStyle,
     }, swipe.handlers), base);
 
-    return h("div", { className: "wbt-root wbtc" },
+    return h("div", { className: "wbt-root wbtc" + (pane === "split" ? " wbtc-split-root" : "") },
       h(PS.PanelHost, { h: h, React: React, store: store }, screen),
       renderOverlays(m)
     );

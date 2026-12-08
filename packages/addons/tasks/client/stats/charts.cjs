@@ -79,7 +79,9 @@ function css(prefix) {
     ".@-tl-chip{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11.5px}",
     ".@-tl-mem-more{color:var(--dsw-alias-label-tertiary);font-size:11.5px}",
     ".@-tl-mem-hint{color:var(--dsw-alias-label-tertiary)}",
-    ":where([data-wb-lt760]) .@-tl-table{min-width:620px}:where([data-wb-lt760]) .@-tl-name{min-width:170px;max-width:240px}:where([data-wb-lt760]) .@-tl-rate-cell{width:104px}:where([data-wb-lt760]) .@-tl-limit-l{display:none}:where([data-wb-lt760]) .@-tl-act{display:none}:where([data-wb-lt760]) .@-tl-th-act{display:none}",
+    ":where([data-wb-lt760]) .@-tl-table{min-width:620px}:where([data-wb-lt760]) .@-tl-name{min-width:170px;max-width:240px}:where([data-wb-lt760]) .@-tl-rate-cell{width:104px}",
+    // 窄档表格收起「限额 / 操作」这些次要列：结构差异跟着变体类名走，不再按宽度藏。
+    ".wbt-compact .@-tl-limit-l{display:none}.wbt-compact .@-tl-act{display:none}.wbt-compact .@-tl-th-act{display:none}",
     // 「任务节点」全局范围选择器：按钮 + 可搜索树形浮层，颜色全部来自主题 token。
     ".@-nsp{position:relative;display:inline-flex}",
     ".@-nsp-trigger{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:240px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}",
@@ -191,9 +193,10 @@ function css(prefix) {
     ".@-dot-off{width:8px;height:8px;border-radius:50%;border:1px solid;flex:0 0 auto}",
     ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
     // 窄屏按列裁剪：统计页的两张排行/明细表在 390px 只保留主列与关键数值列。
-    ":where([data-wb-lt600]) .@-table .wbt-c-total, :where([data-wb-lt600]) .@-table .wbt-c-open, :where([data-wb-lt600]) .@-table .wbt-c-difficulty, :where([data-wb-lt600]) .@-table .wbt-c-tabletitle{display:none}:where([data-wb-lt600]) "
-      + ".@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) "
-      + ".@-table .wbt-table-link{white-space:normal;text-align:left}",
+    // 窄档按列裁剪：统计页的两张排行/明细表在窄档只保留主列与关键数值列；
+    // 收哪些列属于结构差异，跟着变体类名走，剩下的纯像素收窄仍按宽度。
+    ".wbt-compact .@-table .wbt-c-total, .wbt-compact .@-table .wbt-c-open, .wbt-compact .@-table .wbt-c-difficulty, .wbt-compact .@-table .wbt-c-tabletitle{display:none}",
+    ":where([data-wb-lt600]) .@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) .@-table .wbt-table-link{white-space:normal;text-align:left}",
     ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
     ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
     ".@-table tr:last-child td{border-bottom:0}",

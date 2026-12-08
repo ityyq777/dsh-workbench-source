@@ -12,7 +12,7 @@ module.exports = {
       all: "全部", empty: "这个视图还没有任务", loading: "加载中…",
       // 窄屏（屏 + 面板栈）专用文案：顶栏、作用域行、底条与选择模式各占一组。
       records: "记录", dueToday: "今天到期", dueTomorrow: "明天到期", back: "返回", more: "更多", actions: "操作", catalog: "目录", perPage: "每页",
-      reset: "重置", results: "显示 {n} 条结果", emptyDir: "这个目录还没有任务", emptySearch: "没有匹配的任务",
+      reset: "重置", results: "显示 {n} 条结果", emptyDir: "这个目录还没有任务", emptySearch: "没有匹配的任务", pickTask: "从左侧选一条任务查看详情",
       daysLeft: "还剩 {n} 天", overdue: "已逾期 {n} 天", selectedCount: "已选 {n} 项",
       searchCount: "搜索 · {n} 条", viewAll: "查看全部", pageOf: "第 {n} / {total} 页",
       error: "操作失败：", save: "保存", cancel: "取消", create: "创建", close: "关闭", taskId: "任务 ID",
@@ -77,7 +77,7 @@ module.exports = {
       all: "All", empty: "No tasks in this view", loading: "Loading…",
       // Narrow (screen + panel stack) copy: top bar, scope row, bottom bar, selection mode.
       records: "Records", dueToday: "Due today", dueTomorrow: "Due tomorrow", back: "Back", more: "More", actions: "Actions", catalog: "Folders", perPage: "Per page",
-      reset: "Reset", results: "Show {n} results", emptyDir: "No tasks in this folder yet", emptySearch: "No matching tasks",
+      reset: "Reset", results: "Show {n} results", emptyDir: "No tasks in this folder yet", emptySearch: "No matching tasks", pickTask: "Pick a task on the left to see details",
       daysLeft: "{n} days left", overdue: "{n} days overdue", selectedCount: "{n} selected",
       searchCount: "Search · {n}", viewAll: "View all", pageOf: "Page {n} / {total}",
       error: "Failed: ", save: "Save", cancel: "Cancel", create: "Create", close: "Close", taskId: "Task ID",

@@ -521,7 +521,9 @@ var require_charts = __commonJS({
         ".@-tl-chip{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11.5px}",
         ".@-tl-mem-more{color:var(--dsw-alias-label-tertiary);font-size:11.5px}",
         ".@-tl-mem-hint{color:var(--dsw-alias-label-tertiary)}",
-        ":where([data-wb-lt760]) .@-tl-table{min-width:620px}:where([data-wb-lt760]) .@-tl-name{min-width:170px;max-width:240px}:where([data-wb-lt760]) .@-tl-rate-cell{width:104px}:where([data-wb-lt760]) .@-tl-limit-l{display:none}:where([data-wb-lt760]) .@-tl-act{display:none}:where([data-wb-lt760]) .@-tl-th-act{display:none}",
+        ":where([data-wb-lt760]) .@-tl-table{min-width:620px}:where([data-wb-lt760]) .@-tl-name{min-width:170px;max-width:240px}:where([data-wb-lt760]) .@-tl-rate-cell{width:104px}",
+        // 窄档表格收起「限额 / 操作」这些次要列：结构差异跟着变体类名走，不再按宽度藏。
+        ".wbt-compact .@-tl-limit-l{display:none}.wbt-compact .@-tl-act{display:none}.wbt-compact .@-tl-th-act{display:none}",
         // 「任务节点」全局范围选择器：按钮 + 可搜索树形浮层，颜色全部来自主题 token。
         ".@-nsp{position:relative;display:inline-flex}",
         ".@-nsp-trigger{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:240px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}",
@@ -633,7 +635,10 @@ var require_charts = __commonJS({
         ".@-dot-off{width:8px;height:8px;border-radius:50%;border:1px solid;flex:0 0 auto}",
         ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
         // 窄屏按列裁剪：统计页的两张排行/明细表在 390px 只保留主列与关键数值列。
-        ":where([data-wb-lt600]) .@-table .wbt-c-total, :where([data-wb-lt600]) .@-table .wbt-c-open, :where([data-wb-lt600]) .@-table .wbt-c-difficulty, :where([data-wb-lt600]) .@-table .wbt-c-tabletitle{display:none}:where([data-wb-lt600]) .@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) .@-table .wbt-table-link{white-space:normal;text-align:left}",
+        // 窄档按列裁剪：统计页的两张排行/明细表在窄档只保留主列与关键数值列；
+        // 收哪些列属于结构差异，跟着变体类名走，剩下的纯像素收窄仍按宽度。
+        ".wbt-compact .@-table .wbt-c-total, .wbt-compact .@-table .wbt-c-open, .wbt-compact .@-table .wbt-c-difficulty, .wbt-compact .@-table .wbt-c-tabletitle{display:none}",
+        ":where([data-wb-lt600]) .@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) .@-table .wbt-table-link{white-space:normal;text-align:left}",
         ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
         ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
         ".@-table tr:last-child td{border-bottom:0}",
@@ -4400,6 +4405,7 @@ var require_copy = __commonJS({
         results: "\u663E\u793A {n} \u6761\u7ED3\u679C",
         emptyDir: "\u8FD9\u4E2A\u76EE\u5F55\u8FD8\u6CA1\u6709\u4EFB\u52A1",
         emptySearch: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1",
+        pickTask: "\u4ECE\u5DE6\u4FA7\u9009\u4E00\u6761\u4EFB\u52A1\u67E5\u770B\u8BE6\u60C5",
         daysLeft: "\u8FD8\u5269 {n} \u5929",
         overdue: "\u5DF2\u903E\u671F {n} \u5929",
         selectedCount: "\u5DF2\u9009 {n} \u9879",
@@ -4615,6 +4621,7 @@ var require_copy = __commonJS({
         results: "Show {n} results",
         emptyDir: "No tasks in this folder yet",
         emptySearch: "No matching tasks",
+        pickTask: "Pick a task on the left to see details",
         daysLeft: "{n} days left",
         overdue: "{n} days overdue",
         selectedCount: "{n} selected",
@@ -5405,7 +5412,15 @@ var require_compact_styles = __commonJS({
       ".wbtc-tree-search{display:flex;gap:6px;flex:none}",
       ".wbtc-tree-adds{display:flex;gap:6px;flex-wrap:wrap;flex:none;padding-top:8px;border-top:1px solid var(--wb-line)}",
       ".wbtc-tree-adds:first-of-type{border-top:0}",
-      ".wbtc-crumb-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted)}"
+      ".wbtc-crumb-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted)}",
+      // ── 窄中档：两列卡片。列数由壳在 options 里写死，这里只按屏类名铺格子 ──────────
+      ".wbtc-screen-2col .wbtc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}",
+      ".wbtc-screen-2col .wbtc-list.is-empty{display:flex}",
+      // ── 粗指针档：主从分栏。列表常驻左栏，详情在右栏，点卡片不换屏 ────────────────
+      ".wbtc-split{display:flex;flex:1;min-height:0;min-width:0}",
+      ".wbtc-split-list{display:flex;flex:0 0 44%;min-width:0;border-right:1px solid var(--wb-line)}",
+      ".wbtc-split-detail{display:flex;flex:1;min-width:0;overflow:hidden}",
+      ".wbtc-split-empty{display:flex;flex:1;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:12.5px;color:var(--wb-muted)}"
     ].join("\n");
   }
 });
@@ -5862,9 +5877,17 @@ var require_styles = __commonJS({
       '.wbt-countdown .wbt-cd-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}',
       ".wbt-countdown.soon{background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 14%,transparent);border-color:color-mix(in oklab,var(--dsw-alias-state-error-primary) 32%,transparent)}",
       ".wbt-countdown.overdue{color:var(--dsw-alias-label-primary-inverted);background:var(--dsw-alias-state-error-primary);border-color:transparent}",
-      ":where([data-wb-lt760]) .wbt-body{flex-direction:column;gap:8px}:where([data-wb-lt760]) .wbt-nav{flex-direction:row;width:100%;flex:0 0 auto;overflow-x:auto;border-right:none;border-bottom:1px solid var(--wbt-line);padding:0 0 6px}:where([data-wb-lt760]) .wbt-tab{width:auto;white-space:nowrap;padding:6px 9px}:where([data-wb-lt760]) .wbt-tab.on{box-shadow:inset 0 -2px 0 var(--wbt-accent)}:where([data-wb-lt760]) .wbt-nav-sep{width:1px;height:18px;flex:none;margin:auto 4px}:where([data-wb-lt760]) .wbt-tree-slot{flex:0 0 auto;width:auto;margin-right:0}:where([data-wb-lt760]) .wbt-pathrow .wbt-search{flex:1 1 160px;max-width:none}",
-      ":where([data-wb-lt760]) .wbt-filter-panel{width:100%;flex:0 0 auto;padding:8px;max-height:40%}:where([data-wb-lt760]) .wbt-filter-toggle{display:inline-flex}:where([data-wb-lt760]) .wbt-filter-panel:not(.expanded) .wbt-filter-content{display:none}:where([data-wb-lt760]) .wbt-filter-panel.expanded .wbt-filter-content{padding-top:10px}:where([data-wb-lt760]) .wbt-content{width:100%;box-sizing:border-box}",
-      ":where([data-wb-lt640]) .wbt-form{grid-template-columns:1fr}:where([data-wb-lt640]) .wbt-drawer{width:94vw}:where([data-wb-lt640]) .wbt-search{width:100%}:where([data-wb-lt640]) .wbt-item{padding:9px}:where([data-wb-lt640]) .wbt-ops{width:100%;justify-content:flex-end}",
+      // 结构差异都落在壳自己的类名上：`.wbt-body-stacked` 是中档主区单列，
+      // `.wbt-filterstrip` 是把筛选面板收成顶部一条的中档壳；尺寸查询只留纯像素调整。
+      ".wbt-body-stacked{flex-direction:column;gap:8px}",
+      ".wbt-filterstrip{flex:0 0 auto;border-bottom:1px solid var(--wbt-line);padding:6px 10px;background:var(--wbt-bg2)}",
+      ".wbt-filterstrip .wbt-filter-panel{width:100%;max-height:40%;padding:0;border:none;background:transparent}",
+      ".wbt-mid .wbt-filter-toggle{display:inline-flex}",
+      ".wbt-mid .wbt-filter-panel:not(.expanded) .wbt-filter-content{display:none}",
+      ".wbt-mid .wbt-filter-panel.expanded .wbt-filter-content{padding-top:10px}",
+      ":where([data-wb-lt760]) .wbt-tree-slot{flex:0 0 auto;width:auto;margin-right:0}:where([data-wb-lt760]) .wbt-pathrow .wbt-search{flex:1 1 160px;max-width:none}",
+      ":where([data-wb-lt760]) .wbt-content{width:100%;box-sizing:border-box}",
+      ":where([data-wb-lt640]) .wbt-drawer{width:94vw}:where([data-wb-lt640]) .wbt-search{width:100%}:where([data-wb-lt640]) .wbt-item{padding:9px}:where([data-wb-lt640]) .wbt-ops{width:100%;justify-content:flex-end}",
       // ── 插槽贡献：渲染在别的插件的界面里（如邮件详情动作条） ──
       // 那里没有 .wbt-root，--wbt-* 变量不存在，所以每个变量都带主题变量兜底。
       ".wbt-metazone:empty{display:none}",
@@ -5923,9 +5946,11 @@ var require_timeline_styles = __commonJS({
       ".wbt-timeline-member-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--wbt-line);padding-top:8px}.wbt-timeline-member-footer>span{font-size:11.5px;opacity:.65}.wbt-timeline-member-footer .wbt-timeline-pager{margin:0}",
       ".wbt-modal.wide.wbt-timeline-modal{display:flex;flex-direction:column;max-height:90vh;overflow:hidden}.wbt-timeline-modal-body{min-height:0;overflow:auto;flex:1;padding:12px}.wbt-timeline-member-section{min-width:0;margin-top:12px}.wbt-timeline-member-scroll{max-height:40vh;overflow:auto;overscroll-behavior:contain}.wbt-timeline-pick{border-top:1px solid var(--wbt-line);padding-top:12px;margin-top:12px}.wbt-timeline-empty{padding:12px 0}.wbt-picker-selected{font-size:12px;margin:6px 0;min-height:16px}.wbt-picker-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-sm,6px);padding:4px;background:var(--wbt-surface)}.wbt-picker-note{margin:6px;font-size:12px;opacity:.7}.wbt-picker-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:6px 8px;border:0;border-radius:var(--wb-radius-sm,6px);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}.wbt-picker-opt:hover,.wbt-picker-opt:focus-visible{background:color-mix(in oklab,var(--wbt-accent) 12%,transparent)}.wbt-picker-opt:focus-visible{outline:2px solid var(--wbt-accent);outline-offset:-2px}.wbt-picker-opt.selected{background:color-mix(in oklab,var(--wbt-accent) 16%,transparent);font-weight:600}.wbt-picker-opt-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbt-picker-opt-count{font-size:11px;opacity:.6;white-space:nowrap}.wbt-timeline-confirm{padding:12px;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-card,10px);margin:8px 0;line-height:1.6;background:var(--wbt-surface)}.wbt-timeline-confirm .wbt-btn{margin:8px 8px 0 0}",
       ".wbt-timeline-desc.expanded{max-height:none}.wbt-timeline-selected{min-width:0;overflow-wrap:anywhere;flex:1}.wbt-modal-foot.wbt-timeline-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}.wbt-timeline-modal .wbt-empty{padding:12px;margin:8px 0;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-card,10px);background:var(--wbt-surface);line-height:1.6}",
-      // 窄屏：搜索独占一行，操作按钮靠左并允许换行，避免「刷新」被推出屏幕。
-      ":where([data-wb-lt600]) .wbt-timeline-toolbar{flex-direction:column;align-items:stretch}:where([data-wb-lt600]) .wbt-timeline-toolbar-main{flex:1 1 100%}:where([data-wb-lt600]) .wbt-timeline-toolbar-main .wbt-timeline-search{flex:1 1 100%}:where([data-wb-lt600]) .wbt-timeline-toolbar-actions{margin-left:0;justify-content:flex-start;gap:6px}:where([data-wb-lt600]) .wbt-timeline-toolbar-actions .wbt-btn{padding-left:10px;padding-right:10px}",
-      ":where([data-wb-lt720]) .wbt-timeline-selected{flex:1 1 100%}:where([data-wb-lt720]) .wbt-picker-list{max-height:180px}:where([data-wb-lt720]) wbt-timeline-toolbar-main{flex:1 1 100%}:where([data-wb-lt720]) .wbt-timeline-toolbar-actions{flex:1 1 100%;justify-content:flex-end;margin-left:0}:where([data-wb-lt720]) .wbt-timeline-list{max-height:320px}:where([data-wb-lt720]) .wbt-timeline-toolbar{flex-wrap:wrap}:where([data-wb-lt720]) .wbt-timeline-member-row{grid-template-columns:76px 8px minmax(0,1fr) auto 28px;gap:4px}:where([data-wb-lt720]) .wbt-timeline-left, :where([data-wb-lt720]) .wbt-timeline-right{padding:12px}:where([data-wb-lt720]) .wbt-timeline-date{font-size:10.5px}:where([data-wb-lt720]) .wbt-timeline-member-row>.wbt-badge{font-size:10.5px;padding:2px 4px}:where([data-wb-lt720]) .wbt-timeline-actions>.wbt-act-del{margin-left:0}:where([data-wb-lt720]) .wbt-timeline-id{max-width:140px}"
+      // 窄档：搜索独占一行、工具条改竖排、成员行改五列。方向与列数是结构差异，
+      // 跟着窄档变体类名走（stats/timeline 视图根节点由 DV.isCompact 加 .wbt-compact），
+      // 这里只剩纯像素收窄按宽度走。
+      ".wbt-compact .wbt-timeline-toolbar{flex-direction:column;align-items:stretch;flex-wrap:wrap}.wbt-compact .wbt-timeline-toolbar-main{flex:1 1 100%}.wbt-compact .wbt-timeline-toolbar-main .wbt-timeline-search{flex:1 1 100%}.wbt-compact .wbt-timeline-toolbar-actions{margin-left:0;justify-content:flex-start;gap:6px}.wbt-compact .wbt-timeline-toolbar-actions .wbt-btn{padding-left:10px;padding-right:10px}.wbt-compact .wbt-timeline-member-row{grid-template-columns:76px 8px minmax(0,1fr) auto 28px;gap:4px}",
+      ":where([data-wb-lt720]) .wbt-timeline-selected{flex:1 1 100%}:where([data-wb-lt720]) .wbt-picker-list{max-height:180px}:where([data-wb-lt720]) wbt-timeline-toolbar-main{flex:1 1 100%}:where([data-wb-lt720]) .wbt-timeline-toolbar-actions{flex:1 1 100%;justify-content:flex-end;margin-left:0}:where([data-wb-lt720]) .wbt-timeline-list{max-height:320px}:where([data-wb-lt720]) .wbt-timeline-left, :where([data-wb-lt720]) .wbt-timeline-right{padding:12px}:where([data-wb-lt720]) .wbt-timeline-date{font-size:10.5px}:where([data-wb-lt720]) .wbt-timeline-member-row>.wbt-badge{font-size:10.5px;padding:2px 4px}:where([data-wb-lt720]) .wbt-timeline-actions>.wbt-act-del{margin-left:0}:where([data-wb-lt720]) .wbt-timeline-id{max-width:140px}"
     ].join("\n");
   }
 });
@@ -9477,6 +9502,30 @@ var require_tasks_state = __commonJS({
       })(nodes, 0);
       return out;
     }
+    var STORES = /* @__PURE__ */ new WeakMap();
+    function stableKey(value) {
+      if (value === null || value === void 0) return "";
+      if (typeof value !== "object") return String(value);
+      var out = {};
+      Object.keys(value).sort().forEach(function(k) {
+        out[k] = value[k];
+      });
+      return JSON.stringify(out);
+    }
+    function storeFor(api, viewParams) {
+      var byApi = STORES.get(api);
+      if (!byApi) {
+        byApi = /* @__PURE__ */ new Map();
+        STORES.set(api, byApi);
+      }
+      var key = stableKey(viewParams);
+      var store = byApi.get(key);
+      if (!store) {
+        store = { values: /* @__PURE__ */ new Map() };
+        byApi.set(key, store);
+      }
+      return store;
+    }
     module2.exports = function useTasksState(ctx) {
       var React = ctx.React;
       var api = ctx.api;
@@ -9493,6 +9542,12 @@ var require_tasks_state = __commonJS({
       var TagFilter = ctx.TagFilter;
       var injectCss = ctx.injectCss;
       var h = React.createElement;
+      var store = storeFor(api, viewParams);
+      function useStored(name, initial) {
+        var pair = React.useState(store.values.has(name) ? store.values.get(name) : initial);
+        store.values.set(name, pair[0]);
+        return pair;
+      }
       var filters = require_task_filter_model();
       var renderFilters = require_task_filter_panel();
       var claimBatch = require_claim_batch();
@@ -9509,42 +9564,49 @@ var require_tasks_state = __commonJS({
       if (!(cfgDepth >= 0)) cfgDepth = 2;
       var cfgSort = typeof cfg["list.sort"] === "string" ? cfg["list.sort"] : "auto";
       var cfgConfirm = cfg["ui.confirmDelete"] !== false;
-      var treeS = React.useState([]);
+      var treeS = useStored("tree", []);
       var tree = treeS[0], setTree = treeS[1];
-      var expS = React.useState(/* @__PURE__ */ new Set());
+      var expS = useStored("expanded", /* @__PURE__ */ new Set());
       var expanded = expS[0], setExpanded = expS[1];
-      var expInitRef = React.useRef(false);
-      var targetS = React.useState(taskNavigation ? { groupId: "1", tableId: null } : tableNavigation ? { tableId: String(tableNavigation), groupId: viewParams.groupId } : { groupId: groupNavigation ? String(groupNavigation) : "1", tableId: null });
+      var expInitRef = { current: !!store.values.get("expInit") };
+      var targetS = useStored("target", taskNavigation ? { groupId: "1", tableId: null } : tableNavigation ? { tableId: String(tableNavigation), groupId: viewParams.groupId } : { groupId: groupNavigation ? String(groupNavigation) : "1", tableId: null });
       var target = targetS[0], setTarget = targetS[1];
-      var pathS = React.useState([]);
+      var pathS = useStored("path", []);
       var currentPath = pathS[0], setCurrentPath = pathS[1];
       var storedFilters = taskNavigation ? null : filters.load(viewParams);
       var initialMissing = taskNavigation ? false : storedFilters ? storedFilters.missing : !activityNavigation && !nodeNavigation && !!(viewParams && viewParams.difficultyMissing === true);
-      var missingS = React.useState(initialMissing);
+      var missingS = useStored("missing", initialMissing);
       var difficultyMissing = missingS[0], setDifficultyMissing = missingS[1];
       var defaultPreset = filters.presetValue(cfg["ui.defaultPreset"]);
-      var filterState = React.useState(taskNavigation ? filters.empty() : storedFilters && storedFilters.value || activityNavigation || defaultPreset || filters.empty());
+      var filterState = useStored("filter", taskNavigation ? filters.empty() : storedFilters && storedFilters.value || activityNavigation || defaultPreset || filters.empty());
       var filterValue = filterState[0], setFilterValue = filterState[1];
       React.useEffect(function() {
         filters.save(filterValue, difficultyMissing, viewParams);
       }, [filterValue, difficultyMissing, JSON.stringify(viewParams || {})]);
-      var panelState = React.useState(false), panelOpen = panelState[0], setPanelOpen = panelState[1];
+      var panelState = useStored("panelOpen", false), panelOpen = panelState[0], setPanelOpen = panelState[1];
       var hintState = React.useState(""), filterHint = hintState[0], setFilterHint = hintState[1];
       var panelId = React.useId();
-      var searchS = React.useState(taskNavigation || "");
+      var searchS = useStored("search", taskNavigation || "");
       var searchDraft = searchS[0], setSearchDraft = searchS[1];
-      var tqS = React.useState("");
+      var tqS = useStored("treeQuery", "");
       var treeQuery = tqS[0], setTreeQuery = tqS[1];
-      var titleS = React.useState(taskNavigation || "");
+      var titleS = useStored("titleKey", taskNavigation || "");
       var titleKey = titleS[0], setTitleKey = titleS[1];
-      var tagReloadS = React.useState(0);
+      var tagReloadS = useStored("tagReload", 0);
       var tagReload = tagReloadS[0], setTagReload = tagReloadS[1];
-      var filterTagIdsS = React.useState([]);
+      var filterTagIdsS = useStored("filterTagIds", []);
       var filterTagIds = filterTagIdsS[0], setFilterTagIds = filterTagIdsS[1];
-      var pageS = React.useState(1);
+      var pageS = useStored("page", 1);
       var pageNumber = pageS[0], setPageNumber = pageS[1];
-      var sizeS = React.useState(cfgSize);
+      var sizeS = useStored("pageSize", cfgSize);
       var pageSize = sizeS[0], setPageSize = sizeS[1];
+      var resumed = store.values.has("booted");
+      if (!resumed) store.values.set("booted", true);
+      var bootS = React.useState(resumed);
+      var booting = bootS[0];
+      React.useEffect(function() {
+        if (booting) bootS[1](false);
+      }, []);
       var listQ = Query.useQuery(React, api, {
         action: "tasks.list",
         args: Object.assign({
@@ -9558,7 +9620,7 @@ var require_tasks_state = __commonJS({
           sort: nodeNavigation || cfgSort === "auto" ? void 0 : cfgSort
         }, filters.args(filterValue)),
         invalidateOn: [{ event: "tasks-changed" }, { event: "task-workspaces-changed" }]
-      });
+      }, { staleTime: booting ? 3e4 : 0 });
       var data = listQ.data || { records: [], total: 0, current: 1, size: 0, pageable: false };
       var loading = listQ.loading;
       var treeErrorS = React.useState("");
@@ -9567,38 +9629,38 @@ var require_tasks_state = __commonJS({
       var refreshList = function() {
         return listQ.refetch();
       };
-      var drawerS = React.useState(false);
+      var drawerS = useStored("drawer", false);
       var drawer = drawerS[0], setDrawer = drawerS[1];
-      var managerS = React.useState(false);
+      var managerS = useStored("manager", false);
       var manager = managerS[0], setManager = managerS[1];
-      var selModeS = React.useState(false);
+      var selModeS = useStored("selectionMode", false);
       var selectionMode = selModeS[0], setSelectionMode = selModeS[1];
-      var selS = React.useState(/* @__PURE__ */ new Set());
+      var selS = useStored("selectedIds", /* @__PURE__ */ new Set());
       var selectedIds = selS[0], setSelectedIds = selS[1];
-      var selItemsS = React.useState([]);
+      var selItemsS = useStored("selectedItems", []);
       var selectedItems = selItemsS[0], setSelectedItems = selItemsS[1];
-      var selOpenS = React.useState(false);
+      var selOpenS = useStored("selectedOpen", false);
       var selectedOpen = selOpenS[0], setSelectedOpen = selOpenS[1];
-      var batchS = React.useState(null);
+      var batchS = useStored("batchMode", null);
       var batchMode = batchS[0], setBatchMode = batchS[1];
-      var createS = React.useState(null);
+      var createS = useStored("createState", null);
       var createState = createS[0], setCreateState = createS[1];
-      var timelineS = React.useState(null);
+      var timelineS = useStored("timelineTask", null);
       var timelineTask = timelineS[0], setTimelineTask = timelineS[1];
-      var doneS = React.useState(null);
+      var doneS = useStored("doneTask", null);
       var doneTask = doneS[0], setDoneTask = doneS[1];
-      var editTaskS = React.useState(null);
+      var editTaskS = useStored("editTask", null);
       var editTask = editTaskS[0], setEditTask = editTaskS[1];
-      var timelinePreviewS = React.useState(null);
+      var timelinePreviewS = useStored("timelinePreview", null);
       var timelinePreview = timelinePreviewS[0], setTimelinePreview = timelinePreviewS[1];
       var timelineTrigger = React.useRef(null);
-      var timelineReloadS = React.useState(0);
+      var timelineReloadS = useStored("timelineReload", 0);
       var timelineReload = timelineReloadS[0], setTimelineReload = timelineReloadS[1];
-      var editS = React.useState(null);
+      var editS = useStored("edit", null);
       var edit = editS[0], setEdit = editS[1];
-      var nodeModalS = React.useState(null);
+      var nodeModalS = useStored("nodeModal", null);
       var nodeModal = nodeModalS[0], setNodeModal = nodeModalS[1];
-      var editNameS = React.useState("");
+      var editNameS = useStored("editName", "");
       var editName = editNameS[0], setEditName = editNameS[1];
       var dragS = React.useState(null);
       var dragId = dragS[0], setDragId = dragS[1];
@@ -9606,12 +9668,11 @@ var require_tasks_state = __commonJS({
       var dropId = dropS[0], setDropId = dropS[1];
       var toastS = React.useState("");
       var toast = toastS[0], setToast = toastS[1];
-      var refreshRef = React.useRef({}), initialNavigation = React.useRef(true);
+      var refreshRef = React.useRef({});
       React.useEffect(function() {
-        if (initialNavigation.current) {
-          initialNavigation.current = false;
-          if (storedFilters || taskNavigation) return;
-        }
+        var paramsKey = stableKey(viewParams);
+        if (store.values.get("paramsKey") === paramsKey) return;
+        store.values.set("paramsKey", paramsKey);
         if (taskNavigation) {
           setSearchDraft(taskNavigation);
           setTitleKey(taskNavigation);
@@ -9680,6 +9741,7 @@ var require_tasks_state = __commonJS({
               };
               var reveal = reveal2;
               expInitRef.current = true;
+              store.values.set("expInit", true);
               var open = expandedByDepth(nodes, cfgDepth);
               if (nodeNavigation) reveal2(nodes, []);
               setExpanded(open);
@@ -9707,6 +9769,7 @@ var require_tasks_state = __commonJS({
       refreshRef.current = { tree: refreshTree, list: refreshList, path: refreshPath, tags: refreshTagNav };
       React.useEffect(function() {
         injectCss();
+        if (resumed) return;
         refreshTree();
         refreshTagNav();
         refreshPath("1");
@@ -9722,7 +9785,12 @@ var require_tasks_state = __commonJS({
         });
         return off;
       }, [api, target.tableId, target.groupId]);
+      var skipFirstPath = React.useRef(resumed);
       React.useEffect(function() {
+        if (skipFirstPath.current) {
+          skipFirstPath.current = false;
+          return;
+        }
         refreshPath(target.tableId || target.groupId);
       }, [target.tableId, target.groupId, refreshPath]);
       function update(task, patch) {
@@ -10080,6 +10148,12 @@ var require_tasks_state = __commonJS({
         cfg,
         cfgConfirm,
         compact,
+        store,
+        // 滚动位置也随壳走：换档重挂时列表能停在离开时那一屏，而不是弹回顶部。
+        scrollTop: store.values.get("scrollTop") || 0,
+        setScrollTop: function(top) {
+          store.values.set("scrollTop", Number(top) || 0);
+        },
         tree,
         expanded,
         target,
@@ -10195,6 +10269,50 @@ var require_tasks_state = __commonJS({
         flatTreeRow,
         treeHits
       };
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/shells/shell-base.cjs
+var require_shell_base = __commonJS({
+  "packages/addons/tasks/client/views/shells/shell-base.cjs"(exports2, module2) {
+    module2.exports = function createShellBase(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var COPY = deps.COPY;
+      var configClient = deps.configClient;
+      var CFG_FALLBACK = deps.CFG_FALLBACK;
+      var useTasksState = require_tasks_state();
+      function stateFor(props, opts) {
+        var lang = props.lang === "en" ? "en" : "zh";
+        return useTasksState({
+          React,
+          api: props.api,
+          cfg: props.cfg || {},
+          viewParams: props.viewParams,
+          lang,
+          t: COPY[lang],
+          allTables: deps.allTables,
+          treeWalk: deps.treeWalk,
+          cx: deps.cx,
+          Icon: deps.Icon,
+          TreeNode: deps.TreeNode,
+          TagFilter: deps.TagFilter,
+          injectCss: deps.injectCss,
+          compact: !!(opts && opts.compact)
+        });
+      }
+      function gate(Body) {
+        return function ShellGate(props) {
+          var lang = props.lang === "en" ? "en" : "zh";
+          var cfg = configClient.useConfig(props.api, "tasks", CFG_FALLBACK);
+          if (!cfg || !cfg.ready) {
+            return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
+          }
+          return h(Body, Object.assign({}, props, { cfg: cfg.values }));
+        };
+      }
+      return { React, h, stateFor, gate };
     };
   }
 });
@@ -10443,7 +10561,8 @@ var require_tasks_overlays = __commonJS({
 var require_tasks_wide_layout = __commonJS({
   "packages/addons/tasks/client/views/layouts/tasks-wide-layout.cjs"(exports2, module2) {
     var DS = require_dropdown_select();
-    module2.exports = function createWideLayout(deps) {
+    module2.exports = function createWideLayout(deps, options) {
+      var opts = options || {};
       var React = deps.React;
       var h = React.createElement;
       var IT = require_icon_toggle();
@@ -10452,6 +10571,24 @@ var require_tasks_wide_layout = __commonJS({
       var PathCrumbs = deps.PathCrumbs;
       var Icon2 = deps.Icon;
       var renderOverlays = require_tasks_overlays()(deps);
+      function ListScroll(props) {
+        var ref = React.useRef(null);
+        React.useEffect(function() {
+          var node = ref.current;
+          if (node && props.top) node.scrollTop = props.top;
+        }, [props.dep]);
+        return h("div", {
+          className: "wbt-list-scroll",
+          tabIndex: 0,
+          role: "region",
+          "aria-label": props.label,
+          key: props.dep,
+          ref,
+          onScroll: function(e) {
+            props.onScroll(e.currentTarget.scrollTop);
+          }
+        }, props.children);
+      }
       return function TasksWideLayout(props) {
         var m = props.model;
         var h2 = props.h || React.createElement;
@@ -10487,9 +10624,43 @@ var require_tasks_wide_layout = __commonJS({
             onTagPick: toggleTagId
           });
         }));
+        var contentPart = h2(
+          "div",
+          { className: "wbt-content" },
+          h2(ListScroll, {
+            h: h2,
+            label: lang === "en" ? "Task list" : "\u4EFB\u52A1\u5217\u8868",
+            top: m.scrollTop,
+            dep: pageNumber + ":" + pageSize,
+            onScroll: m.setScrollTop
+          }, listBody),
+          pageable ? h2(
+            "div",
+            { className: "wbt-pager" },
+            h2("button", { className: "wbt-btn ghost", disabled: pageNumber <= 1, onClick: function() {
+              setPageNumber(Math.max(1, pageNumber - 1));
+            } }, h2(Icon2, { name: "left", size: 14 })),
+            h2("span", null, t.page + " " + pageNumber + " / " + totalPages),
+            h2(
+              DS.Select,
+              { className: "wbt-select", value: pageSize, onChange: function(e) {
+                setPageSize(Number(e.target.value));
+                setPageNumber(1);
+              } },
+              [6, 12, 24].map(function(n) {
+                return h2("option", { key: n, value: n }, n + " / " + t.page);
+              })
+            ),
+            h2("button", { className: "wbt-btn ghost", disabled: pageNumber >= totalPages, onClick: function() {
+              setPageNumber(Math.min(totalPages, pageNumber + 1));
+            } }, h2(Icon2, { name: "right", size: 14 }))
+          ) : null
+        );
+        var filterStrip = opts.panel === "top" ? h2("div", { className: "wbt-filterstrip" }, filterPanel) : null;
+        var body = opts.panel === "top" ? h2("div", { className: "wbt-body wbt-body-stacked" }, contentPart) : h2("div", { className: "wbt-body" }, filterPanel, contentPart);
         return h2(
           "div",
-          { className: "wbt-root" },
+          { className: "wbt-root" + (opts.rootClass ? " " + opts.rootClass : "") },
           h2(
             "div",
             { className: "wbt-pathrow" },
@@ -10525,37 +10696,8 @@ var require_tasks_wide_layout = __commonJS({
             } }, h2(Icon2, { name: "plus", size: 14 }), t.newTask)
           ),
           curDesc ? h2("div", { className: "wbt-tabledesc", title: curDesc }, curDesc.length > 220 ? curDesc.slice(0, 220) + "\u2026" : curDesc) : null,
-          h2(
-            "div",
-            { className: "wbt-body" },
-            filterPanel,
-            h2(
-              "div",
-              { className: "wbt-content" },
-              h2("div", { className: "wbt-list-scroll", tabIndex: 0, role: "region", "aria-label": lang === "en" ? "Task list" : "\u4EFB\u52A1\u5217\u8868", key: pageNumber + ":" + pageSize }, listBody),
-              pageable ? h2(
-                "div",
-                { className: "wbt-pager" },
-                h2("button", { className: "wbt-btn ghost", disabled: pageNumber <= 1, onClick: function() {
-                  setPageNumber(Math.max(1, pageNumber - 1));
-                } }, h2(Icon2, { name: "left", size: 14 })),
-                h2("span", null, t.page + " " + pageNumber + " / " + totalPages),
-                h2(
-                  DS.Select,
-                  { className: "wbt-select", value: pageSize, onChange: function(e) {
-                    setPageSize(Number(e.target.value));
-                    setPageNumber(1);
-                  } },
-                  [6, 12, 24].map(function(n) {
-                    return h2("option", { key: n, value: n }, n + " / " + t.page);
-                  })
-                ),
-                h2("button", { className: "wbt-btn ghost", disabled: pageNumber >= totalPages, onClick: function() {
-                  setPageNumber(Math.min(totalPages, pageNumber + 1));
-                } }, h2(Icon2, { name: "right", size: 14 }))
-              ) : null
-            )
-          ),
+          filterStrip,
+          body,
           selectionMode && selectedIds.size ? renderSelectionBar(h2, Icon2, {
             t,
             count: selectedIds.size,
@@ -10663,6 +10805,36 @@ var require_tasks_wide_layout = __commonJS({
           renderOverlays(m)
         );
       };
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/tasks-view.cjs
+var require_tasks_view = __commonJS({
+  "packages/addons/tasks/client/views/tasks-view.cjs"(exports2, module2) {
+    module2.exports = function createTasksView(deps) {
+      var kit = require_shell_base()(deps);
+      var WideLayout = require_tasks_wide_layout()(deps);
+      function WideBody(props) {
+        var model = kit.stateFor(props, { compact: false });
+        return WideLayout({ model, h: kit.h });
+      }
+      return kit.gate(WideBody);
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/shells/mid-shell.cjs
+var require_mid_shell = __commonJS({
+  "packages/addons/tasks/client/views/shells/mid-shell.cjs"(exports2, module2) {
+    module2.exports = function createMidShell(deps) {
+      var kit = require_shell_base()(deps);
+      var MidLayout = require_tasks_wide_layout()(deps, { panel: "top", rootClass: "wbt-mid" });
+      function MidBody(props) {
+        var model = kit.stateFor(props, { compact: false });
+        return MidLayout({ model, h: kit.h });
+      }
+      return kit.gate(MidBody);
     };
   }
 });
@@ -11459,6 +11631,7 @@ var require_list_screen = __commonJS({
       function ListScreen(props) {
         var m = props.m, t = m.t, bars = props.bars, view = props.view;
         var dense = props.dense === true;
+        var twoCol = props.columns === 2;
         var records = m.data && m.data.records || [];
         var total = m.data && typeof m.data.total === "number" ? m.data.total : 0;
         var path = m.currentPath || [];
@@ -11572,6 +11745,7 @@ var require_list_screen = __commonJS({
             scrollRef: listRef,
             onScroll: function(e) {
               view.scrollPos.current = e.currentTarget.scrollTop;
+              if (typeof m.setScrollTop === "function") m.setScrollTop(e.currentTarget.scrollTop);
             },
             onRefresh: function() {
               return m.refreshList();
@@ -11631,7 +11805,7 @@ var require_list_screen = __commonJS({
         );
         return h(
           "div",
-          { className: "wbtc-screen", "data-dense": dense ? "true" : void 0 },
+          { className: "wbtc-screen" + (twoCol ? " wbtc-screen-2col" : ""), "data-dense": dense ? "true" : void 0 },
           h(bars.TopBar, headProps),
           m.selectionMode ? null : h(bars.ScopeRow, {
             t,
@@ -11812,6 +11986,10 @@ var require_tasks_compact_view = __commonJS({
       var renderOverlays = require_tasks_overlays()(deps);
       function CompactView(props) {
         var m = props.model;
+        var opts = props.options || {};
+        var pane = opts.pane === "split" ? "split" : "stack";
+        var columns = opts.columns === 2 ? 2 : 1;
+        var dense = opts.dense === true;
         var actions = {
           newTask: function() {
             m.setCreateState({ source: "0", originTask: null, defaultTableId: m.target ? m.target.tableId : "" });
@@ -11839,8 +12017,8 @@ var require_tasks_compact_view = __commonJS({
         }
         var searchS = React.useState(false), searchOpen = searchS[0], setSearchOpen = searchS[1];
         var screensS = React.useState([]), screens = screensS[0], setScreens = screensS[1];
-        var scrollPos = React.useRef(0);
-        var needRestore = React.useRef(false);
+        var scrollPos = React.useRef(m.scrollTop || 0);
+        var needRestore = React.useRef(!!(m.scrollTop && m.scrollTop > 0));
         var focusS = React.useState(""), focusId = focusS[0], setFocusId = focusS[1];
         function topScreen() {
           return screens.length ? screens[screens.length - 1] : null;
@@ -11952,25 +12130,18 @@ var require_tasks_compact_view = __commonJS({
         };
         var task = currentTask();
         var swipe = G.useEdgeSwipeBack(React, {
-          enabled: !!task,
+          // 主从分栏下详情常驻右栏，不存在「退屏」，右滑手势会跟滚动打架，直接不挂。
+          enabled: !!task && pane !== "split",
           onBack: goBack,
           ignoreSelector: "[data-no-swipe-back],.wbtc-chips,.wbt-nav,.wbtc-scroll-x"
         });
         var swipeStyle = swipe.offset > 0 ? { transform: "translateX(" + swipe.offset + "px)" } : void 0;
-        var base = task ? h(detailScreen.DetailScreen, {
-          m,
-          task,
-          bars,
-          view,
-          onBack: goBack,
-          onEdit: actions.edit,
-          onDone: actions.done,
-          onRestart: actions.restart
-        }) : h(listScreen.ListScreen, {
+        var listEl = h(listScreen.ListScreen, {
           m,
           bars,
           view,
-          dense: props.variant === "short",
+          dense,
+          columns,
           onBack: goBack,
           onNew: actions.newTask,
           onDetail: openDetail,
@@ -11985,6 +12156,22 @@ var require_tasks_compact_view = __commonJS({
             m.setSelectionMode(true);
           }
         });
+        var detailEl = task ? h(detailScreen.DetailScreen, {
+          m,
+          task,
+          bars,
+          view,
+          onBack: goBack,
+          onEdit: actions.edit,
+          onDone: actions.done,
+          onRestart: actions.restart
+        }) : null;
+        var base = pane === "split" ? h(
+          "div",
+          { className: "wbtc-split" },
+          h("div", { className: "wbtc-split-list" }, listEl),
+          h("div", { className: "wbtc-split-detail" }, detailEl || h("div", { className: "wbtc-split-empty" }, m.t.pickTask))
+        ) : task ? detailEl : listEl;
         var screen = h("div", Object.assign({
           className: "wbtc-swipe",
           "data-swiping": swipe.offset > 0 ? "true" : void 0,
@@ -11992,7 +12179,7 @@ var require_tasks_compact_view = __commonJS({
         }, swipe.handlers), base);
         return h(
           "div",
-          { className: "wbt-root wbtc" },
+          { className: "wbt-root wbtc" + (pane === "split" ? " wbtc-split-root" : "") },
           h(PS.PanelHost, { h, React, store }, screen),
           renderOverlays(m)
         );
@@ -12002,47 +12189,62 @@ var require_tasks_compact_view = __commonJS({
   }
 });
 
-// packages/addons/tasks/client/views/tasks-view.cjs
-var require_tasks_view = __commonJS({
-  "packages/addons/tasks/client/views/tasks-view.cjs"(exports2, module2) {
-    module2.exports = function createTasksView(deps) {
-      var React = deps.React, configClient = deps.configClient, CFG_FALLBACK = deps.CFG_FALLBACK, COPY = deps.COPY;
-      var h = React.createElement;
-      var useTasksState = require_tasks_state();
-      var TasksWideLayout = require_tasks_wide_layout()(deps);
-      var TasksCompactView = require_tasks_compact_view()(deps);
-      var COMPACT_VARIANTS = { compact: 1, short: 1, "org-compact": 1 };
-      function TasksView(props) {
-        var lang = props.lang === "en" ? "en" : "zh";
-        var cfg = configClient.useConfig(props.api, "tasks", CFG_FALLBACK);
-        if (!cfg.ready) {
-          return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
-        }
-        return h(TasksViewBody, Object.assign({}, props, { cfg: cfg.values }));
+// packages/addons/tasks/client/views/shells/compact-shell.cjs
+var require_compact_shell = __commonJS({
+  "packages/addons/tasks/client/views/shells/compact-shell.cjs"(exports2, module2) {
+    module2.exports = function createCompactShell(deps) {
+      var kit = require_shell_base()(deps);
+      var Frame = require_tasks_compact_view()(deps);
+      function CompactBody(props) {
+        var model = kit.stateFor(props, { compact: true });
+        return Frame({ model, h: kit.h, options: { columns: 2, pane: "stack" } });
       }
-      function TasksViewBody(props) {
-        var lang = props.lang === "en" ? "en" : "zh";
-        var t = COPY[lang];
-        var compact = !!COMPACT_VARIANTS[String(props.variant || "")];
-        var model = useTasksState({
-          React,
-          api: props.api,
-          cfg: props.cfg || {},
-          viewParams: props.viewParams,
-          lang,
-          t,
-          allTables: deps.allTables,
-          treeWalk: deps.treeWalk,
-          cx: deps.cx,
-          Icon: deps.Icon,
-          TreeNode: deps.TreeNode,
-          TagFilter: deps.TagFilter,
-          injectCss: deps.injectCss,
-          compact
-        });
-        return compact ? h(TasksCompactView, { model, h, variant: props.variant }) : TasksWideLayout({ model, h });
+      return kit.gate(CompactBody);
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/shells/narrow-shell.cjs
+var require_narrow_shell = __commonJS({
+  "packages/addons/tasks/client/views/shells/narrow-shell.cjs"(exports2, module2) {
+    module2.exports = function createNarrowShell(deps) {
+      var kit = require_shell_base()(deps);
+      var Frame = require_tasks_compact_view()(deps);
+      function NarrowBody(props) {
+        var model = kit.stateFor(props, { compact: true });
+        return Frame({ model, h: kit.h, options: { columns: 1, pane: "stack" } });
       }
-      return TasksView;
+      return kit.gate(NarrowBody);
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/shells/short-shell.cjs
+var require_short_shell = __commonJS({
+  "packages/addons/tasks/client/views/shells/short-shell.cjs"(exports2, module2) {
+    module2.exports = function createShortShell(deps) {
+      var kit = require_shell_base()(deps);
+      var Frame = require_tasks_compact_view()(deps);
+      function ShortBody(props) {
+        var model = kit.stateFor(props, { compact: true });
+        return Frame({ model, h: kit.h, options: { columns: 1, dense: true, pane: "stack" } });
+      }
+      return kit.gate(ShortBody);
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/shells/org-compact-shell.cjs
+var require_org_compact_shell = __commonJS({
+  "packages/addons/tasks/client/views/shells/org-compact-shell.cjs"(exports2, module2) {
+    module2.exports = function createOrgCompactShell(deps) {
+      var kit = require_shell_base()(deps);
+      var Frame = require_tasks_compact_view()(deps);
+      function OrgCompactBody(props) {
+        var model = kit.stateFor(props, { compact: true });
+        return Frame({ model, h: kit.h, options: { columns: 1, pane: "split" } });
+      }
+      return kit.gate(OrgCompactBody);
     };
   }
 });
@@ -13178,11 +13380,16 @@ var require_timeline_view = __commonJS({
     "stats.sections": ["eventTrend", "trend", "status", "priority", "difficulty", "aging", "overdue", "tables", "groups", "workspaces", "recent"]
   };
   var tasksViewDeps = { React, statusInfo, stars, pClass, daysBetween, configClient, CFG_FALLBACK, COPY, injectCss, allTables, findFirstTable, treeWalk, treeFlat, cx, Icon: Icon2, TaskItem, PathCrumbs, TagFilter, WorkspaceFilter, TreeNode, CreateModal, TimelineModal, NodeModal, EditModal, DoneModal, BatchModal };
-  var TasksView = require_tasks_view()(tasksViewDeps);
+  var TasksWideView = require_tasks_view()(tasksViewDeps);
+  var TasksMidView = require_mid_shell()(tasksViewDeps);
+  var TasksCompactView = require_compact_shell()(tasksViewDeps);
+  var TasksNarrowView = require_narrow_shell()(tasksViewDeps);
+  var TasksShortView = require_short_shell()(tasksViewDeps);
+  var TasksOrgCompactView = require_org_compact_shell()(tasksViewDeps);
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.17.2",
+    version: "5.18.0",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。
@@ -13200,16 +13407,19 @@ var require_timeline_view = __commonJS({
         id: "tasks",
         icon: tabIcon("list"),
         title: { zh: "\u8BB0\u5F55", en: "Records" },
-        component: TasksView,
-        // 形态声明：命中的变体用同一个窄档壳，靠谓词区分「手机/横屏矮窗/触摸设备」三种成因。
-        // 声明顺序即同分优先级（后写者胜），所以 maxWidth 放在最后，与设备矩阵的预期一致。
-        // 三条窄档声明都指向同一个入口组件：入口按宿主解析出的 variant 自行挑壳。
-        // 变体组件收到的是宿主透传的 viewProps（含 variant），拿不到状态模型，
-        // 所以不能把窄档壳本身当 component 声明（2026-12-06 白屏事故就是这么来的）。
+        component: TasksWideView,
+        // 形态声明：一个尺寸段一个独立壳，命中哪个就只挂哪个（宿主不会同时挂两个）。
+        // 声明顺序即同分优先级（后写者胜），所以宽度档按「宽 → 窄」写，最后才是矮屏档：
+        //   390/320/500 → narrow；673 → compact；834（竖持平板，coarse）→ mid；
+        //   1112×834（横持平板，coarse）→ org-compact；844×390 与 1280×520 → short；
+        //   1280 及以上 → 不声明，回落 TasksWideView。
+        // 阈值只在这里出现一次；各壳内不读宽度、不量容器，结构差异写在壳自己的类名上。
         display: [
-          { id: "org-compact", when: { pointer: "coarse" }, component: TasksView },
-          { id: "short", when: { maxHeight: 560 }, component: TasksView },
-          { id: "compact", when: { maxWidth: 759 }, component: TasksView }
+          { id: "org-compact", when: { pointer: "coarse" }, component: TasksOrgCompactView },
+          { id: "mid", when: { maxWidth: 899 }, component: TasksMidView },
+          { id: "compact", when: { maxWidth: 759 }, component: TasksCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: TasksNarrowView },
+          { id: "short", when: { maxHeight: 560 }, component: TasksShortView }
         ]
       },
       // 统计/时间线/工作区：组件内部早就按 DV.isCompact 准备了窄档分支，但此前一条变体都没声明，

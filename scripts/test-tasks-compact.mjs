@@ -33,27 +33,37 @@ const classes = (node) => String((node && node.props && node.props.className) ||
 const hasClass = (node, name) => classes(node).split(/\s+/).includes(name);
 
 // ---------- ① 形态声明：与设备矩阵的裁决表一致 ----------
+// 改造后每个尺寸段是独立壳（宿主只挂命中那一个），所以这里不再断言「三段共用一个入口」，
+// 而是断言：声明的档位与顺序、每条变体的组件名互不相同且真的在 client.src.cjs 里定义、
+// 设备矩阵每台设备裁决到的档位与预期一致、五条声明都至少被一台设备命中。
 const matrix = JSON.parse(readFileSync(join(ROOT, 'scripts/fixtures/device-matrix.json'), 'utf8'));
-const declared = readFileSync(join(TASKS, 'client.src.cjs'), 'utf8').match(/display:\s*\[([\s\S]*?)\n\s*\],/);
-assert.ok(declared, 'tasks 视图应声明 display 变体');
+const clientSrc = readFileSync(join(TASKS, 'client.src.cjs'), 'utf8');
+const tasksViewBlock = clientSrc.slice(clientSrc.indexOf('id: "tasks"'));
+const declared = tasksViewBlock.match(/display:\s*\[([\s\S]*?)\n\s*\],/);
+assert.ok(declared, '记录视图应声明 display 变体');
 const variants = [...declared[1].matchAll(/\{ id: "([^"]+)", when: (\{[^}]*\}), component: (\w+) \}/g)]
-  .map((m) => ({ id: m[1], when: eval("(" + m[2] + ")"), componentName: m[3], component: function TasksCompactView() {} }));
-assert.deepEqual(variants.map((v) => v.id), ['org-compact', 'short', 'compact']);
-// 变体组件只能是入口 TasksView：宿主给变体组件的是 viewProps（含 variant），拿不到状态模型，
-// 直接把窄档壳当 component 会 `props.model` 为 undefined 而白屏。
-assert.ok(variants.every((v) => v.componentName === 'TasksView'), '三种窄档成因共用一个入口壳，不为设备各写一套');
-assert.equal(new Set(variants.map((v) => JSON.stringify(v.when))).size, 3, '谓词必须各不相同');
+  .map((m) => ({ id: m[1], when: eval("(" + m[2] + ")"), componentName: m[3], component: function variantPlaceholder() {} }));
+assert.deepEqual(variants.map((v) => v.id), ['org-compact', 'mid', 'compact', 'narrow', 'short']);
+assert.equal(new Set(variants.map((v) => v.componentName)).size, variants.length, '每条变体必须有自己的壳组件，不能共用一个入口');
+for (const v of variants) {
+  assert.match(clientSrc, new RegExp("var " + v.componentName + " = require\\("), '变体组件要在入口里真的定义：' + v.componentName);
+}
+assert.equal(new Set(variants.map((v) => JSON.stringify(v.when))).size, variants.length, '谓词必须各不相同');
 
+// 设备矩阵 → 期望档位。390/320/500 最窄，673 两列，834 竖持平板走中档，
+// 1112×834 横持平板走粗指针主从档，844×390 与 1280×520 走矮屏档，1280 以上不声明。
 const expected = {
-  'phone-portrait': 'compact', 'phone-landscape': 'short', 'tablet-small-portrait': 'compact',
-  'tablet-portrait': 'org-compact', 'tablet-landscape': 'org-compact', 'split-half': 'compact',
-  'desktop': 'default', 'desktop-ultrawide': 'default', 'desktop-short': 'short', 'phone-small': 'compact',
+  'phone-portrait': 'narrow', 'phone-landscape': 'short', 'tablet-small-portrait': 'compact',
+  'tablet-portrait': 'mid', 'tablet-landscape': 'org-compact', 'split-half': 'narrow',
+  'desktop': 'default', 'desktop-ultrawide': 'default', 'desktop-short': 'short', 'phone-small': 'narrow',
 };
+const hit = new Set();
 for (const device of matrix.devices) {
   const resolved = engine.resolveVariant({ component: function Base() {}, display: variants }, device);
   assert.equal(resolved.id, expected[device.id], device.id + ' 的裁决应与设备矩阵一致');
+  hit.add(resolved.id);
 }
-assert.ok(!('display' in expected), '矩阵里的每一项都要有预期');
+for (const v of variants) assert.ok(hit.has(v.id), '每条声明都要有设备真的命中：' + v.id);
 
 // ---------- ② 窄档：列表是常驻屏，目录与筛选进面板栈 ----------
 const Compact = loadCjs(join(TASKS, 'views/layouts/tasks-compact-view.cjs'), { react: rt.React })({
@@ -171,5 +181,37 @@ assert.ok(findAll(wideTree, (n) => hasClass(n, 'wbt-body')).length === 1, '宽�
 assert.ok(findAll(wideTree, (n) => hasClass(n, 'wbt-list')).length === 1, '宽档列表容器仍是 wbt-list');
 assert.ok(findAll(wideTree, (n) => hasClass(n, 'wbt-pager')).length === 1, '宽档保留分页条');
 assert.ok(findAll(wideTree, (n) => classes(n).includes('wbtc')).length === 0, '宽档不应出现窄档类名');
+
+// ---------- ④ 换档续态：同一 api 实例重挂后状态还在、且不重发请求 ----------
+// 宿主换 display 时会卸载旧壳再挂新壳，壳里的 useState 会清零；状态在模块级缓存里按
+// api 实例分组，所以这里用同一个 api 连续挂两次，断言页码/搜索草稿续上、且没有新请求。
+const useTasksState = loadCjs(join(TASKS, 'views/layouts/tasks-state.cjs'), { react: rt.React });
+const continuityCalls = [];
+const continuityApi = {
+  call: (action) => { continuityCalls.push(action); return Promise.resolve({ ok: true, records: [], total: 0, nodes: [], tree: [], values: {} }); },
+  subscribe: () => () => {},
+};
+function mountState() {
+  const instance = createReact();
+  function Body() {
+    return useTasksState({
+      React: instance.React, api: continuityApi, cfg: {}, viewParams: {}, lang: 'zh', compact: false, t: copy.zh,
+      allTables: () => [], treeWalk: () => [], treeFlat: () => [], cx: (...args) => args.filter(Boolean).join(' '),
+      Icon: () => null, TreeNode: () => null, TagFilter: () => null, injectCss: () => {},
+    });
+  }
+  instance.mount(Body);
+  return { instance: instance, model: instance.tree };
+}
+const firstMount = mountState();
+firstMount.model.setPageNumber(3);
+firstMount.instance.rerender();
+firstMount.model.setSearchDraft('续态');
+firstMount.instance.rerender();
+const callsBefore = continuityCalls.length;
+const secondMount = mountState().model;
+assert.equal(secondMount.pageNumber, 3, '换壳后页码应续上');
+assert.equal(secondMount.searchDraft, '续态', '换壳后搜索草稿应续上');
+assert.equal(continuityCalls.length, callsBefore, '换壳重挂不应重发请求（树/路径/标签/列表都走缓存）');
 
 console.log('tasks compact view PASS');

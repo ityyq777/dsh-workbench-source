@@ -1,7 +1,22 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.17.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.18.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.18.0 — 2026-12-08
+
+- 记录视图拆成五个尺寸段独立壳：宿主只挂载命中的那一个，壳内不再按 `variant` 分叉。
+  - 声明（宽→窄，同分取靠后者）：`org-compact(pointer:coarse)`、`mid(maxWidth:899)`、
+    `compact(maxWidth:759)`、`narrow(maxWidth:519)`、`short(maxHeight:560)`，宽档不声明、
+    回落到视图自身的 `TasksWideView`。五条变体各自指向独立组件
+    （`TasksOrgCompactView` / `TasksMidView` / `TasksCompactView` / `TasksNarrowView` / `TasksShortView`）。
+  - 壳文件放 `client/views/shells/`；共用壳骨架 `shell-base.cjs` 只负责配置加载与
+    「载入中」态，状态钩子由各壳自己调用，状态放在模块级缓存里（按 `api` 与导航参数分组），
+    换档重挂不重发请求、不丢选中/展开/翻页/滚动。
+  - 结构差异搬出媒体查询：中档筛选收成顶部条、单列堆叠；两列卡片档；单列档；矮屏档
+    （隐藏预设标签行）；粗指针主从档（左列表右详情）。`[data-wb-ltN]` 只留像素调整。
+  - 统计图表与时间线的列隐藏/换向规则改挂 `.wbt-compact`（视图根由既有 `isCompact` 判定
+    加类），不再按视口宽度判结构。
 
 ## 5.17.2 — 2026-12-07
 

@@ -126,6 +126,8 @@ module.exports = function createListScreen(deps) {
     // 矮窗（横向手机，390 高）时纵向预算被顶栏/作用域行/chips/底条吃光，先砍预设 chips：
     // 状态 chips 保语义，预设只是快捷方式，可以从「更多」里进筛选面板再用（§3 允许收进面板）。
     var dense = props.dense === true;
+    // 列数也由壳定：双列档把卡片码成两列，单列档保持一条流水（这里只决定类名，不量宽度）。
+    var twoCol = props.columns === 2;
     var records = (m.data && m.data.records) || [];
     var total = m.data && typeof m.data.total === "number" ? m.data.total : 0;
     var path = m.currentPath || [];
@@ -217,7 +219,11 @@ module.exports = function createListScreen(deps) {
       h: h, React: React,
       className: "wbtc-list",
       scrollRef: listRef,
-      onScroll: function (e) { view.scrollPos.current = e.currentTarget.scrollTop; },
+      onScroll: function (e) {
+        view.scrollPos.current = e.currentTarget.scrollTop;
+        // 同时写回状态层：换档重挂时新壳从这里接着滚，而不是回到顶部。
+        if (typeof m.setScrollTop === "function") m.setScrollTop(e.currentTarget.scrollTop);
+      },
       onRefresh: function () { return m.refreshList(); },
       refreshingLabel: t.refreshing,
       releaseLabel: t.releaseRefresh,
@@ -257,7 +263,7 @@ module.exports = function createListScreen(deps) {
       })
     );
 
-    return h("div", { className: "wbtc-screen", "data-dense": dense ? "true" : undefined },
+    return h("div", { className: "wbtc-screen" + (twoCol ? " wbtc-screen-2col" : ""), "data-dense": dense ? "true" : undefined },
       h(bars.TopBar, headProps),
       m.selectionMode ? null : h(bars.ScopeRow, {
         t: t,

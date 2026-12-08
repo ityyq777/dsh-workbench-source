@@ -364,11 +364,19 @@
     "stats.sections": ["eventTrend", "trend", "status", "priority", "difficulty", "aging", "overdue", "tables", "groups", "workspaces", "recent"],
   };
 
-  // 列表视图与它的窄档壳共用同一份依赖：两个壳都要用到卡片、路径面包屑与七个弹窗。
-  // 窄档卡片要自己排版（标题两行、摘要两行、元信息一行），所以状态/星级/配色这几个
-// 纯展示助手也要一并注入；它们都不取数，只是把同一份数据换个密度呈现。
+  // 记录视图的六个壳共用同一份依赖：卡片、路径面包屑与七个弹窗。窄档卡片要自己排版
+// （标题两行、摘要两行、元信息一行），所以状态/星级/配色这几个纯展示助手也一并注入；
+// 它们都不取数，只是把同一份数据换个密度呈现。
 var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass: pClass, daysBetween: daysBetween, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, COPY: COPY, injectCss: injectCss, allTables: allTables, findFirstTable: findFirstTable, treeWalk: treeWalk, treeFlat: treeFlat, cx: cx, Icon: Icon, TaskItem: TaskItem, PathCrumbs: PathCrumbs, TagFilter: TagFilter, WorkspaceFilter: WorkspaceFilter, TreeNode: TreeNode, CreateModal: CreateModal, TimelineModal: TimelineModal, NodeModal: NodeModal, EditModal: EditModal, DoneModal: DoneModal, BatchModal: BatchModal };
-  var TasksView = require("./views/tasks-view.cjs")(tasksViewDeps);
+  // 六个壳各自独立成文件、各自组状态与布局：宿主只挂命中那一个，
+  // 所以不能像此前那样在入口里按 variant 再分叉挑壳（审计会判 VIEW_VARIANT_SHARED_COMPONENT）。
+  // 宽档（桌面）不声明变体，直接回落到 views[].component 的 TasksWideView。
+  var TasksWideView = require("./views/tasks-view.cjs")(tasksViewDeps);
+  var TasksMidView = require("./views/shells/mid-shell.cjs")(tasksViewDeps);
+  var TasksCompactView = require("./views/shells/compact-shell.cjs")(tasksViewDeps);
+  var TasksNarrowView = require("./views/shells/narrow-shell.cjs")(tasksViewDeps);
+  var TasksShortView = require("./views/shells/short-shell.cjs")(tasksViewDeps);
+  var TasksOrgCompactView = require("./views/shells/org-compact-shell.cjs")(tasksViewDeps);
   var TimelineView = require("./views/timeline-view.cjs")({ React: React, COPY: COPY, injectCss: injectCss, statusInfo: statusInfo, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, TaskItem: TaskItem, EditModal: EditModal, DoneModal: DoneModal, TimelineModal: TimelineModal, CreateModal: CreateModal });
 
   host.registerAddon({
@@ -384,16 +392,19 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
         display: [{ id: "compact", when: { maxWidth: 759 }, component: statsView.TasksStatsView }],
       },
       {
-        id: "tasks", icon: tabIcon("list"), title: { zh: "记录", en: "Records" }, component: TasksView,
-        // 形态声明：命中的变体用同一个窄档壳，靠谓词区分「手机/横屏矮窗/触摸设备」三种成因。
-        // 声明顺序即同分优先级（后写者胜），所以 maxWidth 放在最后，与设备矩阵的预期一致。
-        // 三条窄档声明都指向同一个入口组件：入口按宿主解析出的 variant 自行挑壳。
-        // 变体组件收到的是宿主透传的 viewProps（含 variant），拿不到状态模型，
-        // 所以不能把窄档壳本身当 component 声明（2026-12-06 白屏事故就是这么来的）。
+        id: "tasks", icon: tabIcon("list"), title: { zh: "记录", en: "Records" }, component: TasksWideView,
+        // 形态声明：一个尺寸段一个独立壳，命中哪个就只挂哪个（宿主不会同时挂两个）。
+        // 声明顺序即同分优先级（后写者胜），所以宽度档按「宽 → 窄」写，最后才是矮屏档：
+        //   390/320/500 → narrow；673 → compact；834（竖持平板，coarse）→ mid；
+        //   1112×834（横持平板，coarse）→ org-compact；844×390 与 1280×520 → short；
+        //   1280 及以上 → 不声明，回落 TasksWideView。
+        // 阈值只在这里出现一次；各壳内不读宽度、不量容器，结构差异写在壳自己的类名上。
         display: [
-          { id: "org-compact", when: { pointer: "coarse" }, component: TasksView },
-          { id: "short", when: { maxHeight: 560 }, component: TasksView },
-          { id: "compact", when: { maxWidth: 759 }, component: TasksView },
+          { id: "org-compact", when: { pointer: "coarse" }, component: TasksOrgCompactView },
+          { id: "mid", when: { maxWidth: 899 }, component: TasksMidView },
+          { id: "compact", when: { maxWidth: 759 }, component: TasksCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: TasksNarrowView },
+          { id: "short", when: { maxHeight: 560 }, component: TasksShortView },
         ],
       },
       // 统计/时间线/工作区：组件内部早就按 DV.isCompact 准备了窄档分支，但此前一条变体都没声明，

@@ -145,4 +145,14 @@ module.exports = [
   ".wbtc-tree-adds{display:flex;gap:6px;flex-wrap:wrap;flex:none;padding-top:8px;border-top:1px solid var(--wb-line)}",
   ".wbtc-tree-adds:first-of-type{border-top:0}",
   ".wbtc-crumb-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted)}",
+
+  // ── 窄中档：两列卡片。列数由壳在 options 里写死，这里只按屏类名铺格子 ──────────
+  ".wbtc-screen-2col .wbtc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}",
+  ".wbtc-screen-2col .wbtc-list.is-empty{display:flex}",
+
+  // ── 粗指针档：主从分栏。列表常驻左栏，详情在右栏，点卡片不换屏 ────────────────
+  ".wbtc-split{display:flex;flex:1;min-height:0;min-width:0}",
+  ".wbtc-split-list{display:flex;flex:0 0 44%;min-width:0;border-right:1px solid var(--wb-line)}",
+  ".wbtc-split-detail{display:flex;flex:1;min-width:0;overflow:hidden}",
+  ".wbtc-split-empty{display:flex;flex:1;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:12.5px;color:var(--wb-muted)}",
 ].join("\n");

@@ -1,8 +1,9 @@
-// 任务视图的状态与派生模型：宽档、窄档两个布局共用同一份状态。
+// 任务视图的状态与派生模型：每个尺寸段一个壳，各壳都调这一份 hook。
 //
-// 为什么要单独抽出来：窄屏换的是「壳」，不是数据。若把数据层写在壳里，窗口跨过阈值时
-// 旧壳卸载会重发 tasks.list；抽到壳之上后，换壳只是换渲染，请求与已选状态都不动。
-// 本文件只做状态、请求与派生（含树/筛选面板这些两边都要用的元素），不含布局判断。
+// 换壳只是换渲染，数据与交互状态都不动：宿主换 display 时会卸载旧壳再挂新壳，
+// 壳里的 useState 会清零，所以状态放在模块级缓存里（见 storeFor / useStored），
+// 由 api 实例与视图参数定键。壳自己只决定「怎么摆」，不决定「有什么」。
+// 本文件只做状态、请求与派生（含树/筛选面板这些各壳都要用的元素），不含布局判断。
 
 // 按展开层级算出默认展开的节点集合：改造前它定义在视图工厂里，拆状态层时漏带过来，
 // 导致 refreshTree 抛 `expandedByDepth is not defined`（目录树一直报「操作失败」）。
@@ -16,6 +17,28 @@ function expandedByDepth(nodes, depth) {
     });
   })(nodes, 0);
   return out;
+}
+
+// 模块级续态表：api 实例 -> 视图参数键 -> { values }。
+// 用 WeakMap 挂 api 是为了跟着连接走：连接重建（api 实例换了）就是新的一份，不串会话。
+var STORES = new WeakMap();
+
+/** 视图参数的稳定键：键序无关，同一次导航在换壳前后算出来必须是同一个键。 */
+function stableKey(value) {
+  if (value === null || value === undefined) return "";
+  if (typeof value !== "object") return String(value);
+  var out = {};
+  Object.keys(value).sort().forEach(function (k) { out[k] = value[k]; });
+  return JSON.stringify(out);
+}
+
+function storeFor(api, viewParams) {
+  var byApi = STORES.get(api);
+  if (!byApi) { byApi = new Map(); STORES.set(api, byApi); }
+  var key = stableKey(viewParams);
+  var store = byApi.get(key);
+  if (!store) { store = { values: new Map() }; byApi.set(key, store); }
+  return store;
 }
 
 module.exports = function useTasksState(ctx) {
@@ -35,6 +58,19 @@ module.exports = function useTasksState(ctx) {
   var TagFilter = ctx.TagFilter;
   var injectCss = ctx.injectCss;
   var h = React.createElement;
+  // 换壳续态：宿主按 display 换 component 类型，旧壳卸载、新壳挂载，useState 全部清零。
+  // 状态按「api 实例 + 视图参数」缓存在模块级，新壳挂上来原样读回——切档不重发请求，
+  // 选中、分页、展开、滚动这些用户刚做的动作都还在。壳仍各自调本 hook，只是共用同一份缓存。
+  var store = storeFor(api, viewParams);
+  // 导航只在参数真变时重放：参数键记在缓存里，换壳重挂（同参数）不会把用户刚改的筛选冲掉。
+
+  /** 模块级缓存版的 useState：初值取上次留下的那份，每次渲染回写最新值。
+   *  不做惰性初始化：垫片里的 useState 只接受值，传函数会被原样存成状态。 */
+  function useStored(name, initial) {
+    var pair = React.useState(store.values.has(name) ? store.values.get(name) : initial);
+    store.values.set(name, pair[0]);
+    return pair;
+  }
   var filters = require("../task-filter-model.cjs");
   var renderFilters = require("../task-filter-panel.cjs");
   var claimBatch = require("../claim-batch.cjs");
@@ -53,45 +89,53 @@ module.exports = function useTasksState(ctx) {
     var cfgSort = typeof cfg["list.sort"] === "string" ? cfg["list.sort"] : "auto";
     var cfgConfirm = cfg["ui.confirmDelete"] !== false;
 
-    var treeS = React.useState([]);
+    var treeS = useStored("tree", []);
     var tree = treeS[0], setTree = treeS[1];
-    var expS = React.useState(new Set());
+    var expS = useStored("expanded", new Set());
     var expanded = expS[0], setExpanded = expS[1];
-    var expInitRef = React.useRef(false);
-    var targetS = React.useState(taskNavigation ? { groupId: "1", tableId: null } : tableNavigation ? { tableId: String(tableNavigation), groupId: viewParams.groupId } : { groupId: groupNavigation ? String(groupNavigation) : "1", tableId: null });
+    // 默认展开只做一次：缓存里已经记过就不用再按层级重算，否则换壳会把用户手动折叠的分支又摊开。
+    var expInitRef = { current: !!store.values.get("expInit") };
+    var targetS = useStored("target", taskNavigation ? { groupId: "1", tableId: null } : tableNavigation ? { tableId: String(tableNavigation), groupId: viewParams.groupId } : { groupId: groupNavigation ? String(groupNavigation) : "1", tableId: null });
     var target = targetS[0], setTarget = targetS[1];
-    var pathS = React.useState([]);
+    var pathS = useStored("path", []);
     var currentPath = pathS[0], setCurrentPath = pathS[1];
     // 视图切走会卸载，用会话存储还原上次的筛选；显式导航（排行/热力图跳转）优先并覆盖它。
     var storedFilters = taskNavigation ? null : filters.load(viewParams);
     var initialMissing = taskNavigation ? false : storedFilters ? storedFilters.missing : !activityNavigation && !nodeNavigation && !!(viewParams && viewParams.difficultyMissing === true);
-    var missingS = React.useState(initialMissing);
+    var missingS = useStored("missing", initialMissing);
     var difficultyMissing = missingS[0], setDifficultyMissing = missingS[1];
     // 默认快捷预设（ui.defaultPreset）只在没有会话筛选记忆、也没有显式导航时套用一次。
     var defaultPreset = filters.presetValue(cfg["ui.defaultPreset"]);
-    var filterState = React.useState(taskNavigation ? filters.empty() : (storedFilters && storedFilters.value) || activityNavigation || defaultPreset || filters.empty());
+    var filterState = useStored("filter", taskNavigation ? filters.empty() : (storedFilters && storedFilters.value) || activityNavigation || defaultPreset || filters.empty());
     var filterValue = filterState[0], setFilterValue = filterState[1];
     React.useEffect(function () { filters.save(filterValue, difficultyMissing, viewParams); }, [filterValue, difficultyMissing, JSON.stringify(viewParams || {})]);
-    var panelState = React.useState(false), panelOpen = panelState[0], setPanelOpen = panelState[1];
+    var panelState = useStored("panelOpen", false), panelOpen = panelState[0], setPanelOpen = panelState[1];
     var hintState = React.useState(""), filterHint = hintState[0], setFilterHint = hintState[1];
     var panelId = React.useId();
-    var searchS = React.useState(taskNavigation || "");
+    var searchS = useStored("search", taskNavigation || "");
     var searchDraft = searchS[0], setSearchDraft = searchS[1];
-    var tqS = React.useState("");
+    var tqS = useStored("treeQuery", "");
     var treeQuery = tqS[0], setTreeQuery = tqS[1];
-    var titleS = React.useState(taskNavigation || "");
+    var titleS = useStored("titleKey", taskNavigation || "");
     var titleKey = titleS[0], setTitleKey = titleS[1];
-    var tagReloadS = React.useState(0);
+    var tagReloadS = useStored("tagReload", 0);
     var tagReload = tagReloadS[0], setTagReload = tagReloadS[1];
     // 筛选面板的工作区清单与任务列表分开拉，失败只让该分组降级为空。
-    var filterTagIdsS = React.useState([]);
+    var filterTagIdsS = useStored("filterTagIds", []);
     var filterTagIds = filterTagIdsS[0], setFilterTagIds = filterTagIdsS[1];
-    var pageS = React.useState(1);
+    var pageS = useStored("page", 1);
     var pageNumber = pageS[0], setPageNumber = pageS[1];
-    var sizeS = React.useState(cfgSize);
+    var sizeS = useStored("pageSize", cfgSize);
     var pageSize = sizeS[0], setPageSize = sizeS[1];
     // 列表查询：缓存键 = tasks.list + 全部筛选/分页参数。tasks-changed 只失效这一条，
     // 不重取树、标签与路径；重取时保留上一页数据，避免整页闪空。
+    // 换壳重挂的第一轮取数走缓存（staleTime 只在挂载首轮给 30s）：查询层默认「新订阅者一律补一条」，
+    // 换档时会多打一次 tasks.list。之后立刻回到默认值，筛选/翻页仍按原样重新取数。
+    var resumed = store.values.has("booted");
+    if (!resumed) store.values.set("booted", true);
+    var bootS = React.useState(resumed);
+    var booting = bootS[0];
+    React.useEffect(function () { if (booting) bootS[1](false); }, []);
     var listQ = Query.useQuery(React, api, {
       action: "tasks.list",
       args: Object.assign({
@@ -102,57 +146,62 @@ module.exports = function useTasksState(ctx) {
         sort: nodeNavigation || cfgSort === "auto" ? undefined : cfgSort,
       }, filters.args(filterValue)),
       invalidateOn: [{ event: "tasks-changed" }, { event: "task-workspaces-changed" }],
-    });
+    }, { staleTime: booting ? 30000 : 0 });
     var data = listQ.data || { records: [], total: 0, current: 1, size: 0, pageable: false };
     var loading = listQ.loading;
     // 树/路径仍是手写请求，失败沿用同一个 error 位提示；列表错误优先展示查询层的。
+    // error 不进模块级缓存：换壳后旧的报错还在屏幕上比丢了更糟。
     var treeErrorS = React.useState("");
     var error = listQ.error || treeErrorS[0];
     var setError = treeErrorS[1];
     var refreshList = function () { return listQ.refetch(); };
-    var drawerS = React.useState(false);
+    var drawerS = useStored("drawer", false);
     var drawer = drawerS[0], setDrawer = drawerS[1];
-    var managerS = React.useState(false);
+    var managerS = useStored("manager", false);
     var manager = managerS[0], setManager = managerS[1];
-    var selModeS = React.useState(false);
+    var selModeS = useStored("selectionMode", false);
     var selectionMode = selModeS[0], setSelectionMode = selModeS[1];
-    var selS = React.useState(new Set());
+    var selS = useStored("selectedIds", new Set());
     var selectedIds = selS[0], setSelectedIds = selS[1];
-    var selItemsS = React.useState([]);
+    var selItemsS = useStored("selectedItems", []);
     var selectedItems = selItemsS[0], setSelectedItems = selItemsS[1];
-    var selOpenS = React.useState(false);
+    var selOpenS = useStored("selectedOpen", false);
     var selectedOpen = selOpenS[0], setSelectedOpen = selOpenS[1];
-    var batchS = React.useState(null);
+    var batchS = useStored("batchMode", null);
     var batchMode = batchS[0], setBatchMode = batchS[1];
-    var createS = React.useState(null);
+    var createS = useStored("createState", null);
     var createState = createS[0], setCreateState = createS[1];
-    var timelineS = React.useState(null);
+    var timelineS = useStored("timelineTask", null);
     var timelineTask = timelineS[0], setTimelineTask = timelineS[1];
-    var doneS = React.useState(null);
+    var doneS = useStored("doneTask", null);
     var doneTask = doneS[0], setDoneTask = doneS[1];
-    var editTaskS = React.useState(null);
+    var editTaskS = useStored("editTask", null);
     var editTask = editTaskS[0], setEditTask = editTaskS[1];
     // 时间线弹窗里的成员预览：弹窗保持挂载（页码/滚动不丢），预览叠在它上面。
-    var timelinePreviewS = React.useState(null);
+    var timelinePreviewS = useStored("timelinePreview", null);
     var timelinePreview = timelinePreviewS[0], setTimelinePreview = timelinePreviewS[1];
     var timelineTrigger = React.useRef(null);
-    var timelineReloadS = React.useState(0);
+    var timelineReloadS = useStored("timelineReload", 0);
     var timelineReload = timelineReloadS[0], setTimelineReload = timelineReloadS[1];
-    var editS = React.useState(null);
+    var editS = useStored("edit", null);
     var edit = editS[0], setEdit = editS[1];
-    var nodeModalS = React.useState(null);
+    var nodeModalS = useStored("nodeModal", null);
     var nodeModal = nodeModalS[0], setNodeModal = nodeModalS[1];
-    var editNameS = React.useState("");
+    var editNameS = useStored("editName", "");
     var editName = editNameS[0], setEditName = editNameS[1];
+    // 拖拽与 toast 是瞬时的，不跨壳保留：换壳时还挂着一个高亮或一条提示反而像卡住了。
     var dragS = React.useState(null);
     var dragId = dragS[0], setDragId = dragS[1];
     var dropS = React.useState(null);
     var dropId = dropS[0], setDropId = dropS[1];
     var toastS = React.useState("");
     var toast = toastS[0], setToast = toastS[1];
-    var refreshRef = React.useRef({}), initialNavigation = React.useRef(true);
+    var refreshRef = React.useRef({});
     React.useEffect(function () {
-      if (initialNavigation.current) { initialNavigation.current = false; if (storedFilters || taskNavigation) return; }
+      var paramsKey = stableKey(viewParams);
+      // 同一份参数：状态已从模块级缓存续上，重放导航只会把用户刚改的筛选冲掉。
+      if (store.values.get("paramsKey") === paramsKey) return;
+      store.values.set("paramsKey", paramsKey);
       if (taskNavigation) { // 任务 ID 导航优先：预填搜索并清空残留筛选，落到全部任务组。
         setSearchDraft(taskNavigation); setTitleKey(taskNavigation); setFilterValue(filters.empty()); setTarget({ groupId: "1", tableId: null });
         setDifficultyMissing(false); setFilterHint(""); setFilterTagIds([]); setPageNumber(1); setSelectedIds(new Set()); setSelectionMode(false); return;
@@ -188,6 +237,7 @@ module.exports = function useTasksState(ctx) {
           setTree(nodes);
           if (!expInitRef.current) {
             expInitRef.current = true;
+            store.values.set("expInit", true);
             var open = expandedByDepth(nodes, cfgDepth);
             function reveal(list, parents) { (list || []).forEach(function (n) {
               if (String(n.id) === String(nodeNavigation)) parents.forEach(function (id) { open.add(id); });
@@ -212,6 +262,9 @@ module.exports = function useTasksState(ctx) {
 
     React.useEffect(function () {
       injectCss();
+      // 换档重挂（store 里已有数据）不重取：树、路径、筛选标签都在模块级缓存里，
+      // 重新拉一遍只会让用户看到同一份数据的第二次请求。
+      if (resumed) return;
       refreshTree();
       refreshTagNav();
       refreshPath("1");
@@ -231,7 +284,10 @@ module.exports = function useTasksState(ctx) {
       return off;
     }, [api, target.tableId, target.groupId]);
 
+    var skipFirstPath = React.useRef(resumed);
     React.useEffect(function () {
+      // 目标也来自缓存：重挂后的第一次不算「切换目录」，直接跳过。
+      if (skipFirstPath.current) { skipFirstPath.current = false; return; }
       refreshPath(target.tableId || target.groupId);
     }, [target.tableId, target.groupId, refreshPath]);
 
@@ -499,7 +555,10 @@ module.exports = function useTasksState(ctx) {
         onChange: function (next) { setDifficultyMissing(next); if (next) setFilterValue(filters.clearDifficulty(filterValue)); setPageNumber(1); } }),
     });
   return {
-    t: t, api: api, lang: lang, cfg: cfg, cfgConfirm: cfgConfirm, compact: compact,
+    t: t, api: api, lang: lang, cfg: cfg, cfgConfirm: cfgConfirm, compact: compact, store: store,
+    // 滚动位置也随壳走：换档重挂时列表能停在离开时那一屏，而不是弹回顶部。
+    scrollTop: store.values.get("scrollTop") || 0,
+    setScrollTop: function (top) { store.values.set("scrollTop", Number(top) || 0); },
     tree: tree, expanded: expanded, target: target, currentPath: currentPath,
     difficultyMissing: difficultyMissing, filterValue: filterValue, panelOpen: panelOpen,
     filterHint: filterHint, panelId: panelId, searchDraft: searchDraft, treeQuery: treeQuery,
