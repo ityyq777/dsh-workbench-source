@@ -64,7 +64,7 @@
     "test:tags": "node scripts/test-tags.mjs",
     "test:tag-source-registry": "node scripts/test-tag-source-registry.mjs",
     "test:tags-ui": "node scripts/test-tags-ui.mjs",
-    "test:sites": "node scripts/test-sites.mjs && node scripts/test-sites-tree-ui.mjs",
+    "test:sites": "node scripts/test-sites.mjs && node scripts/test-sites-tree-ui.mjs && node --test packages/addons/sites/test/narrow-render.test.mjs && node scripts/test-sites-compact.mjs",
     "test:sites-tree-ui": "node scripts/test-sites-tree-ui.mjs",
     "test:node-overview": "node scripts/test-node-overview.mjs",
     "test:site-node-description": "node scripts/test-site-node-description.mjs",

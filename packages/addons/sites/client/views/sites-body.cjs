@@ -75,6 +75,7 @@ function SitesViewBody(props) {
   var dragRef = useRef("");
   var crumbsRef = useRef(null);
   var treeBtnRef = useRef(null);
+  var menuBtnRef = useRef(null);
 
   var tagKey = tagFilter.slice().sort().join(",");
 
@@ -210,8 +211,9 @@ function SitesViewBody(props) {
     applyMove(sourceId, last.id, 2);
   }
 
-  function renderNode(node, depth) {
+  function renderNode(node, depth, pick) {
     var open = !!expanded[node.id];
+    var choose = pick || function (id) { selectDir(id); };
     var list = kids[node.id] || [];
     return h("div", { key: node.id },
       h("div", {
@@ -224,14 +226,14 @@ function SitesViewBody(props) {
       },
         h("span", { className: "wbs-caret" + (open ? " open" : ""), onClick: function (e) { e.stopPropagation(); toggleNode(node); } }, h(Icon, { name: "chevron-right", size: 13 })),
         h("span", { className: "wbs-node-ico" }, h(Icon, { name: open ? "folder-open" : "folder", size: 13 })),
-        h("span", { className: "wbs-node-name", onClick: function () { selectDir(String(node.id)); }, title: node.name }, node.name),
+        h("span", { className: "wbs-node-name", onClick: function () { choose(String(node.id)); }, title: node.name }, node.name),
         h("span", { className: "wbs-node-actions" },
           h("button", { className: "wbs-mini", title: text(lang, "addChild"), "aria-label": text(lang, "addChild"), onClick: function (e) { e.stopPropagation(); setDirDlg({ mode: "create", parentId: String(node.id), name: "" }); } }, h(Icon, { name: "plus", size: 13 })),
           h("button", { className: "wbs-mini", title: text(lang, "rename"), "aria-label": text(lang, "rename"), onClick: function (e) { e.stopPropagation(); setDirDlg({ mode: "rename", id: String(node.id), name: node.name }); } }, h(Icon, { name: "edit", size: 13 })),
           h("button", { className: "wbs-mini", title: text(lang, "remove"), "aria-label": text(lang, "remove"), onClick: function (e) { e.stopPropagation(); setDirDlg({ mode: "delete", id: String(node.id), name: node.name }); } }, h(Icon, { name: "trash", size: 13 })),
         ),
       ),
-      open ? list.map(function (child) { return renderNode(child, depth + 1); }) : null,
+      open ? list.map(function (child) { return renderNode(child, depth + 1, pick); }) : null,
     );
   }
 
@@ -398,11 +400,25 @@ function SitesViewBody(props) {
       onClose: function () {
         if (treeBtnRef.current && treeBtnRef.current.focus) treeBtnRef.current.focus();
       },
-      render: function () { return h("div", { className: "wbs-tree-sheet" }, treePane); },
+      // 抽屉里点目录就选中并立刻关掉抽屉：一次只占一个平面，不留在屏上。
+      render: function () {
+        function pick(id) { selectDir(id); panels.current.pop("sites-tree"); }
+        return h("div", { className: "wbs-tree-sheet" },
+          h("div", {
+            className: "wbs-node wbs-node-root" + (current.id === "0" ? " active" : ""),
+            onClick: function () { pick("0"); },
+          },
+            h("span", { className: "wbs-node-ico" }, h(Icon, { name: "house", size: 13 })),
+            h("span", { className: "wbs-node-name" }, text(lang, "all")),
+          ),
+          treePaneOf(pick));
+      },
     });
   }
 
   function applyFilter(next) {
+    setSearchInput(next.text || "");
+    setTextQuery((next.text || "").trim());
     setTagFilter(next.tags);
     setSortCol(next.sortCol);
     setSortOrder(next.sortOrder);
@@ -415,26 +431,42 @@ function SitesViewBody(props) {
       store: panels.current,
       api: api,
       lang: lang,
-      value: { tags: tagFilter, sortCol: sortCol, sortOrder: sortOrder, pageSize: pageSize },
+      value: { text: textQuery, tags: tagFilter, sortCol: sortCol, sortOrder: sortOrder, pageSize: pageSize },
       onApply: applyFilter,
-      onReset: function () { applyFilter({ tags: [], sortCol: cfgSortCol, sortOrder: cfgSortOrder, pageSize: cfgSize }); },
+      onReset: function () { applyFilter({ text: "", tags: [], sortCol: cfgSortCol, sortOrder: cfgSortOrder, pageSize: cfgSize }); },
     });
   }
 
-  function openMore(s) {
-    morePanel.openSiteMore({
+  // 窄档一个入口通到底：卡片点开就是详情抽屉，动作在抽屉底栏。
+  function openDetail(s) {
+    morePanel.openSiteDetail({
       store: panels.current,
       lang: lang,
       site: s,
-      onShowLinks: function (site) { setExpandedRow({ id: site.id, type: "links" }); },
-      onShowDirs: function (site) { setExpandedRow({ id: site.id, type: "dirs" }); },
+      showToast: showToast,
       onEdit: function (site) { openEdit(site); },
       onDelete: function (site) { onDeleteSite(site); },
       onSelect: function (site) { startSelect(site); },
     });
   }
 
-  var treePane = h("aside", { className: "wbs-tree" },
+  function openMenu() {
+    morePanel.openMenu({
+      store: panels.current,
+      lang: lang,
+      currentLabel: (current.path || []).length ? current.path[current.path.length - 1].name : text(lang, "all"),
+      filterLabel: [textQuery ? text(lang, "search") : "", tagFilter.length ? String(tagFilter.length) : ""].filter(Boolean).join(" · "),
+      selectedCount: selectedIds.length,
+      onCreate: openCreate,
+      onTree: openTree,
+      onFilter: openFilter,
+      onSelect: function () { setSelectOn(true); },
+      onDeleteSelected: deleteSelected,
+    });
+  }
+
+  // 树只构造一次，窄档放进抽屉、宽档放进分栏；pick 决定选中后是否顺手关抽屉。
+  function treePaneOf(pick) { return h("aside", { className: "wbs-tree" },
     h("div", { className: "wbs-tree-top" },
       h("span", { className: "wbs-tree-title" }, h(Icon, { name: "folder-tree", size: 13 }), text(lang, "directory")),
       h("span", { className: "wbs-grow" }),
@@ -448,7 +480,7 @@ function SitesViewBody(props) {
       compact ? null : h("button", { className: "wbs-mini", title: text(lang, "collapseTree"), "aria-label": text(lang, "collapseTree"), onClick: function () { setTreeCollapsed(true); } }, h(Icon, { name: "chevron-left", size: 13 })),
     ),
     h("div", { className: "wbs-tree-scroll" },
-      (kids["0"] || []).map(function (node) { return renderNode(node, 1); }),
+      (kids["0"] || []).map(function (node) { return renderNode(node, 1, pick); }),
       moveMode
         ? h("div", {
           className: "wbs-rootdrop" + (rootOver ? " over" : ""),
@@ -458,7 +490,7 @@ function SitesViewBody(props) {
         }, text(lang, "rootDrop"))
         : null,
     ),
-  );
+  ); }
 
   // 子节点先收进数组再滤掉空项：宽档末尾必须是分页（旧断言与「分页贴底」都依赖这一点）。
   var mainNodes = [
@@ -474,9 +506,13 @@ function SitesViewBody(props) {
       tagFilter: tagFilter, tagReload: tagReload, tagOn: tagOn,
       onTags: function (next) { setTagFilter(next); setPage(1); },
       filterCount: tagFilter.length,
+      textQuery: textQuery,
       onOpenFilter: openFilter,
+      onOpenSearch: openFilter,
+      onOpenMenu: openMenu,
       onOpenTree: openTree,
       treeBtnRef: treeBtnRef,
+      menuBtnRef: menuBtnRef,
       treeCollapsed: treeCollapsed,
       onShowTree: function () { setTreeCollapsed(false); },
       onCreate: openCreate,
@@ -498,14 +534,9 @@ function SitesViewBody(props) {
       ? CardsView({
         lang: lang, sites: sites, loading: loading, filtered: filtered,
         selectOn: selectOn, selected: selected,
-        expandedId: expandedRow ? expandedRow.id : "",
         onToggleSelect: toggleSelected,
         onLongPress: startSelect,
-        onToggleDetail: function (s) {
-          setExpandedRow(expandedRow && expandedRow.id === s.id ? null : { id: s.id, type: "links" });
-        },
-        onMore: openMore,
-        renderDetail: renderDetail,
+        onOpen: openDetail,
         onClearFilter: clearFilter,
       })
       : TableView({
@@ -562,7 +593,7 @@ function SitesViewBody(props) {
         collapsed: treeCollapsed,
         onWidth: setTreeWidth,
         label: text(lang, "splitTip"),
-        left: treePane,
+        left: treePaneOf(),
         right: mainPane,
       }),
     );

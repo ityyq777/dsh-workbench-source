@@ -93,43 +93,59 @@ test("宽档保持左树 + 表格，不出现卡片与目录 sheet", async () =>
   assert.equal(byClass(split.props.right, "wbs-cards").length, 0, "宽档不渲染卡片列表");
 });
 
-test("窄档：目录入口在顶栏，表格换成卡片，六列表格不再出现", async () => {
+const panelStore = (tree) => walk(tree).find((n) => n.props && n.props.store && typeof n.props.store.push === "function").props.store;
+const moreEntry = (tree) => byClass(tree, "wbs-topbar-slim").flatMap((n) => walk(n))
+  .find((n) => n.type === "button" && n.props?.["aria-label"] === "更多");
+
+test("窄档主平面：不放目录树、不摆表格，一行一张卡片", async () => {
   const env = harness({ pointer: "coarse", width: 390, height: 844 });
   const tree = await env.paint();
   assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-layout"], "compact");
   assert.equal(byClass(tree, "wbs-table").length, 0, "窄档不能再出横向滚动的大表");
+  assert.equal(byClass(tree, "wbs-tree").length, 0, "目录树必须收进抽屉，不能压在列表上方");
+  assert.equal(byClass(tree, "wbsplit").length, 0, "窄档不摆分栏");
   const cards = byClass(tree, "wbs-card");
   assert.equal(cards.length, 2, "每条站点一张卡片");
-  assert.ok(textOf(cards[0]).includes("示例站"));
-  assert.ok(textOf(cards[0]).includes("工具"), "标签保留在卡片上");
-  assert.ok(textOf(cards[0]).includes("1 个链接"), "卡片给出链接/目录数量，代替被裁掉的列");
-  const dirBtn = byClass(tree, "wbs-topactions").flatMap((n) => walk(n)).find((n) => n.type === "button" && textOf(n).includes("目录"));
-  assert.ok(dirBtn, "顶栏要有目录入口");
+  cards.forEach((card) => {
+    assert.ok(textOf(card), "卡片要有可读标题");
+    assert.equal(walk(card).filter((n) => n.type === "button").length, 1, "卡片上只留一个入口");
+    assert.equal(byClass(card, "wbs-tagstrip").length, 0, "标签收进抽屉，不再挤在卡片上");
+  });
 });
 
-test("目录入口把左树推进面板栈，而不是另写一套树", async () => {
+test("窄档顶栏只有一行：路径 + 搜索 + 更多，目录在「⋯」抽屉里", async () => {
   const env = harness({ pointer: "coarse", width: 390, height: 844 });
   const tree = await env.paint();
-  const dirBtn = byClass(tree, "wbs-topactions").flatMap((n) => walk(n)).find((n) => n.type === "button" && textOf(n).includes("目录"));
-  dirBtn.props.onClick();
-  const host = walk(tree).find((n) => n.props && n.props.store && typeof n.props.store.push === "function");
-  assert.ok(host, "窄档出口必须是共享面板宿主");
-  assert.equal(host.props.store.depth(), 1);
-  const top = host.props.store.top();
-  assert.equal(top.kind, "bottom");
-  const node = top.render({ close() {} });
-  assert.equal(byClass(node, "wbs-tree-sheet").length, 1);
+  const topbar = byClass(tree, "wbs-topbar");
+  assert.equal(topbar.length, 1, "顶栏只渲染一条");
+  assert.ok(String(topbar[0].props.className).includes("wbs-topbar-slim"));
+  assert.equal(kidsOf(topbar[0]).filter((x) => x).length, 3, "一行里只有路径、搜索、更多");
+  assert.equal(byClass(tree, "wbs-topactions").length, 0, "旧的横排操作条不该再出现");
+  assert.equal(byClass(tree, "wbs-search").length, 0, "搜索框不再常驻顶栏");
+  // 目录入口搬进「⋯」抽屉，点它把左树整棵推进面板栈（同一份实现）。
+  const store = panelStore(tree);
+  moreEntry(tree).props.onClick();
+  assert.equal(store.depth(), 1);
+  assert.equal(store.top().kind, "bottom");
+  const menuBody = store.top().render({ close() {}, store });
+  const dirRow = byClass(menuBody, "wbs-panelrow").find((r) => textOf(r).includes("目录"));
+  assert.ok(dirRow, "「⋯」抽屉里要有目录入口");
+  dirRow.props.onClick();
+  const dirBody = store.top().render({ close() {}, store });
+  assert.equal(byClass(dirBody, "wbs-tree").length, 1, "目录抽屉里是宽档那棵树");
 });
 
-test("展开链接表在窄档塞进卡片里，而不是另开一屏", async () => {
+test("点卡片进整屏抽屉，而不是把链接表塞进卡片里", async () => {
   const env = harness({ pointer: "coarse", width: 390, height: 844 });
   const tree = await env.paint();
-  const linkBtn = byClass(tree, "wbs-card").flatMap((n) => walk(n)).find((n) => n.type === "button" && n.props?.["aria-label"] === "链接");
-  assert.ok(linkBtn, "卡片上要有链接入口");
-  linkBtn.props.onClick();
-  const again = await env.paint();
-  const detail = byClass(again, "wbs-card-detail");
-  assert.equal(detail.length, 1);
-  const subtable = byClass(again, "wbs-subtable");
-  assert.equal(subtable.length, 1, "展开内容是同一份链接表");
+  const store = panelStore(tree);
+  const card = byClass(tree, "wbs-card")[0];
+  card.props.onClick({ preventDefault() {}, stopPropagation() {} });
+  assert.equal(store.depth(), 1);
+  assert.equal(store.top().kind, "full", "详情是整屏抽屉");
+  assert.equal(store.top().title, "示例站");
+  // 详情里仍是同一份链接表，标签只在抽屉里出现。
+  const detail = store.top().render({ close() {}, store });
+  assert.equal(byClass(detail, "wbs-sheet").length, 1, "详情是抽屉外壳，不是卡片内展开");
+  assert.ok(textOf(detail).includes("工具"), "标签跟描述一起收进详情抽屉");
 });

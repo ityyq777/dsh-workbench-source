@@ -191,33 +191,25 @@ module.exports = [
     ".wbs-card-head{display:flex;align-items:center;gap:8px;min-width:0}",
     ".wbs-card-head .wbs-site-name{min-width:0;overflow-wrap:anywhere}",
     ".wbs-card-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--wbs-muted)}",
-    ".wbs-card-actions{display:flex;gap:6px;flex-wrap:wrap}",
-    ".wbs-card-actions .wbs-btn{min-height:var(--wb-btn-toolbar,32px);padding:0 10px}",
     ".wbs-card-detail{border-top:1px solid var(--wbs-line);padding-top:8px;overflow-x:auto}",
     ".wbs-tree-sheet .wbs-tree{width:auto;height:auto;max-height:none;border:0;background:transparent}",
-    /* 窄屏：站点表只留勾选、站点、操作三列，标签与创建/更新时间下放到展开行。 */
-    ":where([data-wb-lt600]) .wbs-table{min-width:0;table-layout:auto}:where([data-wb-lt600]) .wbs-table colgroup{display:none}:where([data-wb-lt600]) "
-      + ".wbs-c-tags, :where([data-wb-lt600]) .wbs-c-create, :where([data-wb-lt600]) .wbs-c-update{display:none}:where([data-wb-lt600]) "
-      + ".wbs-table th, :where([data-wb-lt600]) .wbs-table td{padding-left:8px;padding-right:8px}:where([data-wb-lt600]) "
-      + ".wbs-site-desc{white-space:normal;overflow-wrap:anywhere}:where([data-wb-lt600]) "
-      + ".wbs-actions{flex-wrap:wrap;gap:4px}",
-    ":where([data-wb-lt860]) .wbs-body{height:auto;min-height:0}:where([data-wb-lt860]) .wbsplit{flex-direction:column}:where([data-wb-lt860]) .wbsplit-handle{display:none}:where([data-wb-lt860]) .wbs-tree{width:100%;height:auto;max-height:220px}:where([data-wb-lt860]) .wbs-main{min-width:0;width:100%}:where([data-wb-lt860]) .wbs-root{min-height:0}",
+    // 窄档不摆分栏：分栏容器转纵向、拖拽把手隐藏（抽屉里才会出现树）。
+    ":where([data-wb-lt900]) .wbsplit{flex-direction:column}:where([data-wb-lt900]) .wbsplit-handle{display:none}",
+    /* 窄屏不摆表格，也不把目录树压在列表上方：二级信息一律进抽屉（panel-host）。 */
     ":where([data-wb-lt600]) .wbs-linkrow{grid-template-columns:1fr 1fr}:where([data-wb-lt600]) .wbs-modal{padding:14px}",
     /* 窄屏二期：顶栏两行、卡片操作收敛、面板内行、筛选、多选、整屏表单、统计压高。 */
     // 只给读屏用的文字：图标按钮在 390 宽里没有放字的位置，但按钮名不能丢。
     ".wbs-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
     ".wbs-iconbtn{width:32px;height:32px;min-height:32px;padding:0;flex:none;position:relative;border-radius:8px}",
     ".wbs-badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted);font-size:10px;line-height:16px;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}",
-    ":where([data-wb-lt600]) .wbs-topbar{flex-direction:column;align-items:stretch;gap:6px;min-height:0}",
-    ":where([data-wb-lt600]) .wbs-crumbs{width:100%;min-height:30px}",
-    ":where([data-wb-lt600]) .wbs-topactions{margin-left:0;width:100%;gap:6px}",
-    ":where([data-wb-lt600]) .wbs-search{flex:1 1 auto;width:auto;min-width:0}",
-    ":where([data-wb-lt600]) .wbs-card{padding:10px}",
-    ":where([data-wb-lt600]) .wbs-card-actions{gap:8px;flex-wrap:nowrap}",
-    // 常显的两枚按钮吃满卡片宽度的一半，拇指不用瞄准；命中区 40px 已超过 32px 下限。
-    ".wbs-card-actions .wbs-btn{min-height:40px;flex:1 1 0;padding:0 8px}",
-    ".wbs-card-actions .wbs-btn.more{flex:0 0 auto;min-width:64px}",
-    ":where([data-wb-lt600]) .wbs-site-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden}",
+    // 窄档顶栏只有一行：路径吃满剩余宽度并省略，右侧两个 32×32 图标入口。
+    ".wbs-topbar-slim{align-items:center;gap:6px}",
+    ".wbs-topbar-slim .wbs-crumbs{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}",
+    ":where([data-wb-lt600]) .wbs-card{padding:10px;gap:4px}",
+    // 卡片右侧唯一入口：32×32 命中区，图标按钮不参与行的横向分配。
+    ".wbs-card-more{width:32px;height:32px;min-height:32px;margin-left:auto;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--wbs-muted);cursor:pointer}",
+    ".wbs-card-more:hover{background:var(--wbs-soft);color:inherit}",
+    ".wbs-card-more:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
     // 分页是 .wbs-cards 的 flex:none 兄弟，只差安全区；不换成 sticky-bar。
     ":where([data-wb-lt600]) .wbs-pager{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}",
     ".wbs-sheet{display:flex;flex-direction:column;padding:2px 4px 8px;min-height:0}",
@@ -228,9 +220,15 @@ module.exports = [
     ".wbs-sheet-row small{margin-left:auto;color:var(--wbs-muted);font-size:11px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".wbs-sheet-title{padding:10px 10px 4px;font-size:11px;color:var(--wbs-muted)}",
     // 触摸没有 hover：面板里的树行把「＋ ✎ 🗑」常显，并且各给 32×32 的命中区。
-    ".wbs-sheet .wbs-node{min-height:40px}",
-    ".wbs-sheet .wbs-node-actions{display:flex;gap:2px}",
-    ".wbs-sheet .wbs-mini{width:32px;height:32px;justify-content:center}",
+    ".wbs-tree-sheet .wbs-node{min-height:44px;padding-right:4px}",
+    ".wbs-tree-sheet .wbs-node-actions{display:flex;gap:2px}",
+    ".wbs-tree-sheet .wbs-node-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-tree-sheet .wbs-mini{width:32px;height:32px;justify-content:center}",
+    // 抽屉顶部「全部站点」根行：回到顶层目录，跟普通树行同高。
+    ".wbs-node-root{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:8px;cursor:pointer}",
+    ".wbs-node-root:hover{background:var(--wbs-soft)}",
+    ".wbs-node-root.active{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
+    ".wbs-node-root:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
     ".wbs-sheet .wbs-node[aria-disabled=true]{opacity:.42;cursor:not-allowed;background:transparent}",
     ".wbs-filter-block{padding:8px 2px 4px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 60%,transparent)}",
     ".wbs-filter-block:last-child{border-bottom:0}",
@@ -260,8 +258,13 @@ module.exports = [
     ":where([data-wb-lt600]) .wbs-stats .wbs-kpi-l{font-size:11px;gap:4px}",
     ":where([data-wb-lt600]) .wbs-stats .wbs-kpi-h{margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".wbs-strip{min-width:0}",
-    // 顶栏两行：面包屑单独成行（可横滚），工具行不换行。
-    ".wbs-crumbs-row{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}",
+    // 详情抽屉：一节一件事，节与节之间只留一条分隔线，不在行内并排塞信息。
+    ".wbs-detail-sec{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--wbs-line)}",
+    ".wbs-detail-sec:first-child{border-top:0;padding-top:0}",
+    ".wbs-detail-desc{font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--wbs-muted)}",
+    ".wbs-detail-sec .wbs-dirpath{gap:4px;flex-direction:column;align-items:flex-start}",
+    ".wbs-filter-input{width:100%;box-sizing:border-box;min-height:40px;padding:0 10px;border:1px solid var(--wbs-line);border-radius:8px;background:var(--wbs-card);color:inherit;font:inherit;font-size:13px}",
+    ".wbs-filter-input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
     // 已选筛选 chip 行：横滚，不折行、不抢走列表高度。
     ".wbs-filterbar{display:flex;align-items:center;gap:6px;flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:1px 0}",
     ".wbs-filterbar .wbs-chip{flex:none;max-width:62%}",
@@ -293,7 +296,11 @@ module.exports = [
     ".wbs-linkrow-url{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px}",
     ".wbs-linkrow-url a{flex:1;min-width:0;color:var(--wb-accent);text-decoration:none;overflow-wrap:anywhere}",
     // 筛选面板：标签清单 + 排序分段 + 每页分段。
-    ".wbs-filter{display:flex;flex-direction:column;gap:2px}",
+    // 抽屉正文自己滚：放不下时滚的是这一层，底栏永远留在原位。
+    ".wbs-filter{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}",
+    // 标签清单最多占一半高度，排序与每页不能被清单顶出屏幕。
+    ".wbs-filter .wbck{flex:0 0 auto}",
+    ".wbs-filter .wbck-list{max-height:34vh}",
     ".wbs-filter-sec{padding:6px 2px 10px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 60%,transparent)}",
     ".wbs-filter-sec:last-child{border-bottom:0}",
     ".wbs-filter-title{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--wbs-muted)}",
@@ -309,5 +316,8 @@ module.exports = [
     ":where([data-wb-lt600]) .wbs-empty{padding:24px 12px}",
     // 窄档整屏表单：字段单列、链接行收成一列、保存条贴底并吃安全区。
     ":where([data-wb-lt600]) .wbs-form-body{padding:0 2px 8px}",
+    // 整屏表单是单列任务流：共享分步对话框的两列栅格只服务居中弹窗，这里一律压成一列。
+    ":where([data-wb-lt900]) .wbs-form-panel .wbctl-form{grid-template-columns:1fr}",
+    ":where([data-wb-lt900]) .wbs-form-panel .wbctl-form>.full{grid-column:auto}",
     ":where([data-wb-lt600]) .wbs-form-foot{padding:10px 2px calc(6px + var(--wb-safe-bottom,0px))}",
   ].concat(require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/scroll-strip.cjs").styles).concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/filter-checklist-styles.cjs")).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles).concat([require("../../../lib/date-picker-styles.cjs")("wbs")]).concat(require("../../../lib/icon-toggle.cjs").styles).concat(require("../../../lib/split-panel.cjs").styles).concat(require("../../../lib/panel-host.cjs").styles).join("\n");

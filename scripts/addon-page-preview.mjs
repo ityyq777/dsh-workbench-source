@@ -447,7 +447,7 @@ ${width ? `#stage{width:${width}px;margin:0 auto;border-left:1px solid var(--wb-
    画布，不属于界面——没有边框时容易被误读成「面板左边留了空档」。 */
 /* 宿主外壳是 position:fixed + inset:0，直接放进窄 stage 会撑成视口宽；指定尺寸时改成
    跟着 stage 的绝对定位，窄档的 390×844 才是真的 390×844。 */
-${width && height ? `#stage{position:relative;height:${height}px;min-height:0;overflow:hidden;margin:24px auto;border-radius:16px;border:1px solid var(--wb-line);box-shadow:0 12px 36px rgba(15,23,42,.16)}
+${width && height ? `#stage{position:relative;height:${height}px;min-height:0;overflow:hidden;margin:24px auto;border-radius:16px;border:1px solid var(--wb-line);box-shadow:0 12px 36px rgba(15,23,42,.16);transform:translateZ(0)}
 .wb-immersive{position:absolute;inset:0;width:${width}px;height:${height}px;min-height:0}
 .wb-root{height:100%;box-sizing:border-box}
 /* 真宿主的纵向布局靠 .wb-immersive 的 flex 列 + .wb-immersive-main 的 flex:1 撑满，
@@ -640,6 +640,22 @@ window.__WB_HOST__ = {
   } : null;
   if (display) display.aspect = Math.round((display.width / (display.height || 1)) * 100) / 100;
   if (display) display.orientation = display.width > display.height ? "landscape" : display.width < display.height ? "portrait" : "square";
+  // 宽度阶梯：宿主把 data-wb-lt600 这类「存在即窄」的属性写到 <html> 与视图根上，
+  // 插件的窄档 CSS 全靠它们。预览也要写同一份，否则窄档样式在预览里整个不生效。
+  var LT_BREAKS = [420, 480, 600, 640, 720, 760, 860, 900, 1024, 1100, 1180, 1440];
+  function writeFacts(node) {
+    if (!node || !node.dataset) return;
+    if (!display) return;
+    node.dataset.wbPointer = display.pointer;
+    node.dataset.wbHover = display.hover ? "hover" : "none";
+    node.dataset.wbW = String(display.width);
+    node.dataset.wbOrient = display.orientation;
+    if (display.width < 760) node.dataset.wbCompact = ""; else delete node.dataset.wbCompact;
+    LT_BREAKS.forEach(function (br) {
+      if (display.width < br) node.dataset["wbLt" + br] = ""; else delete node.dataset["wbLt" + br];
+    });
+  }
+  writeFacts(document.documentElement);
   var props = {
     React: React, ReactDOM: ReactDOM, h: React.createElement, api: api, lang: ${JSON.stringify(lang)},
     active: true, theme: ${JSON.stringify(theme)},
@@ -672,7 +688,10 @@ window.__WB_HOST__ = {
       ),
     ),
   );
-  ReactDOM.createRoot(document.getElementById("stage")).render(frame);
+  var root = ReactDOM.createRoot(document.getElementById("stage"));
+  root.render(frame);
+  // 视图根也要带同一份事实：弹层之外的选择器常写到 .wb-root 上。
+  writeFacts(document.querySelector(".wb-root"));
   // ?click=<按钮文字>：挂载后自动点一次，方便无头截图核对弹窗/展开态（Chrome --screenshot 不能交互）。
   var wants = new URLSearchParams(location.search).get("click");
   if (wants) {
