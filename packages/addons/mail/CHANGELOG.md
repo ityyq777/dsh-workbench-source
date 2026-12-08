@@ -1,7 +1,33 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.14.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.15.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.15.0 — 2026-12-08
+
+- 按「一个尺寸段一个独立壳」重拆分形态：`messages` 与 `compose` 在 `views[].display` 声明三档
+  变体（`mid` `maxWidth: 899`、`compact` `maxWidth: 759`、`narrow` `maxWidth: 519`，宽档不声明、
+  回落主 `component`），每条变体指向各自独立的壳文件；同分取后写，所以声明顺序从宽到窄，
+  阈值全仓只出现在这一处。
+- 新增 `client/views/shell/`：`state.cjs` 是跨壳共享的会话状态（筛选、选中、搜索词、滚动位置、
+  抽屉栈、草稿偏移、竞态代号），按 `api` 弱引用在模块级保存；`session.cjs` 是唯一的数据入口
+  （查询、批量接线、跨壳恢复）；`parts.cjs` 是与档位无关的共用部件（行、工具条、屏壳、阅读面板），
+  四个壳只决定「放哪些部件、用哪套类名」，不复制部件实现。
+- 四个独立壳：`views/messages.cjs`（宽档）、`views/shell/mid.cjs`（左栏 + 主列，选中后详情顶替
+  主列）、`views/shell/compact.cjs`（屏 + 抽屉，行带摘要）、`views/shell/narrow.cjs`（屏 + 抽屉，
+  一行一封的瘦行）；`views/compose.cjs` 与 `views/shell/compose-{mid,compact,narrow}.cjs` 同构。
+  壳内不再出现 `if (宽度)`、`DV.isCompact`、`ResizeObserver`/`getBoundingClientRect` 或新增
+  `@media (max-width)`。
+- 结构差异全部搬进壳自己的类名：三栏归 `.wbml-shell-wide .wbml-layout.has-detail`、左栏+
+  主列归 `.wbml-shell-mid .wbml-layout-mid`、宽行归 `.wbml-rows-wide .wbml-list-row`、瘦行归
+  `.wbml-row-slim`、屏式阅读归 `.wbml-shell-compact/.wbml-shell-narrow`。`[data-wb-lt*]` 与
+  `@container` 只剩像素差异（内边距、字号、行高、圆角、图标尺寸、间距），`ui/reader-styles.cjs`
+  里那段多了一个右括号的非法规则也一并删除。
+- `ui/reply-tools.cjs` 不再按 `variant` 猜形态：调用方给了面板栈就推整屏写信面板，没给就退回
+  内联编辑器——形态由壳决定，工具只管一件事。
+- 测试：`test/narrow-shell.test.mjs` 改成断言四档组件互不相同、设备矩阵裁决与各档真渲染；
+  `scripts/test-mail-compact.mjs` 直接挂载三个壳；`scripts/test-mail-layout.mjs` 去掉对
+  `[data-wb-lt1180]` 改列数的期待，改成「尺寸阶梯里只剩像素」的正反断言。
 
 ## 0.14.1 — 2026-12-08
 

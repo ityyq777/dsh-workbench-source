@@ -5,7 +5,7 @@ const Disclosure = require("../../../lib/disclosure.cjs").createDisclosure(React
 const styles = require("../ui/reader-styles.cjs");
 
 module.exports = function detailPane(h, options, tools, content) {
-  const { current, compact, back, toggle, previous, next, expanded, accountLabel, time } = options;
+  const { current, compact, back, toggle, previous, next, expanded, accountLabel, time, expandable } = options;
   const subject = current.subject || "(无主题)";
   const sender = current.fromName || current.from || "未知发件人";
   const action = (label, onClick) => h(C.Btn, { h, onClick, disabled: !onClick }, label);
@@ -18,7 +18,10 @@ module.exports = function detailPane(h, options, tools, content) {
     // 这里再放一份只会把正文往下压一行，还多出两个重复的可聚焦按钮。
     compact ? null : h("nav", { className: "wbml-read-bar", "aria-label": "阅读导航" },
       action("返回列表", back),
-      h("button", { className: "wbml-btn wbml-expand", type: "button", onClick: toggle, "aria-pressed": expanded }, expanded ? "收起阅读" : "展开阅读"),
+      // 只有「列表与详情同屏」的壳才需要展开阅读；屏式壳与详情独占主列的壳传 expandable:false。
+      expandable === false
+        ? null
+        : h("button", { className: "wbml-btn wbml-expand", type: "button", onClick: toggle, "aria-pressed": expanded }, expanded ? "收起阅读" : "展开阅读"),
       h("div", { className: "wbml-reader-nav" }, action("上一封", previous), action("下一封", next))),
     h("div", { className: "wbml-read-scroll", key: current.id },
       h("header", { className: "wbml-read-header" },

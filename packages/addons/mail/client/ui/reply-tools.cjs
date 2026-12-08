@@ -28,19 +28,19 @@ function ComposeFooter(p) {
 }
 
 module.exports = function ReplyTools(p) {
-  const { React: R, h, api, message: m, variant, panels } = p;
+  const { React: R, h, api, message: m, panels } = p;
   const accounts = C.useLoad(R, api, 'mail.accountList', {}, []);
   const [mode, setMode] = R.useState(''), [sent, setSent] = R.useState('');
   const rows = accounts.data && accounts.data.items || [];
   const owner = rows.some(a => a.id === m.accountId);
-  // 窄档把回复/转发做成整屏面板：详情留在面板下面，返回时回到原文而不是列表。
-  // 形态由宿主变体裁决（client.src.cjs 的 views[].display），这里只读调用方透传的 variant，
-  // 不再自己按 display 宽度判断。面板栈不可用（单测或预览里没传）时退回内联编辑器。
-  const compact = variant === 'compact';
+  // 屏式壳（紧凑/窄档）把回复/转发做成整屏面板：详情留在面板下面，返回时回到原文而不是列表。
+  // 判定只看调用方有没有给面板栈——壳自己知道要不要屏式面板，这里不再读 variant，
+  // 也不按宽度推断。面板栈缺失（单测或预览里没传）时退回内联编辑器。
+
   const initial = mode && M.initial(mode, m, p.body || '', rows);
   function start(v) {
     setSent('');
-    if (!compact || !panels) { setMode(v); return; }
+    if (!panels) { setMode(v); return; }
     // 草稿 initial 只在推面板时求值一次：放渲染里会在面板每次重绘时重算主题与收件人。
     const draft = M.initial(v, m, p.body || '', rows);
     const store = createFooterStore();
