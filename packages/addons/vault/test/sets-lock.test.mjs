@@ -192,6 +192,28 @@ test("锁定态：整页让位，不渲染集合/凭据信息也不发列表请�
   assert.deepEqual(listCalls, [], "锁定时不应请求任何列表/详情接口");
 });
 
+test("窄档：凭据集列表一条一行，点整行进抽屉，不并排两栏", async () => {
+  const api = makeApi(false);
+  const view = mountSets(api, { width: 390, height: 844 });
+  let tree = await settle(view);
+
+  // 主平面只做主列表：没有左右分栏、没有表格、没有早开的面板
+  assert.equal(byClass(tree, "wbv-split").length, 0, "窄档不得出现并排两栏");
+  assert.equal(byClass(tree, "wbv-table-wrap").length, 0, "窄档不得把表格压成窄条");
+  assert.equal(byClass(tree, "wbv-card-btn").length, 1, "一条凭据集一行");
+  assert.equal(byClass(tree, "wbpanel").length, 0, "点行之前没有抽屉");
+
+  // 点整行：详情进面板栈，动作收在 footer
+  byClass(tree, "wbv-card-btn")[0].props.onClick();
+  await flush();
+  tree = view.paint();
+  assert.equal(byClass(tree, "wbpanel").length, 1, "点整行只压一层 full 抽屉");
+  assert.equal(byClass(tree, "wbpanel-base")[0].props["data-veiled"] !== undefined, true, "抽屉打开时主平面被藏起");
+  assert.match(texts(tree), /邮箱密码/, "抽屉里是这一条凭据集的明细");
+  assert.ok(buttonByText(tree, "编辑"), "编辑在抽屉 footer");
+  assert.ok(buttonByText(tree, "删除凭据集"), "删除在抽屉 footer");
+});
+
 test("解锁态：详情页只读，加入/移出只在编辑面板里做", async () => {
   const api = makeApi(false);
   const view = mountSets(api);
@@ -205,10 +227,10 @@ test("解锁态：详情页只读，加入/移出只在编辑面板里做", asyn
   assert.equal(byClass(tree, "wbck").length, 0, "详情页不再有凭据清单");
   assert.doesNotMatch(texts(tree), /加入凭据|加入 1/, "外围不再有加入入口");
   assert.equal(buttonByText(tree, "移出"), null, "每行不再有移出按钮");
-  assert.equal(byClass(tree, "wbv-actions").length, 1, "操作列只留一个只读入口");
-  assert.match(texts(tree), /名称/, "只读列仍在");
-  assert.match(texts(tree), /更新时间/, "只读列仍在");
-  assert.match(texts(tree), /操作/, "操作列仍在，但只有查看明文");
+  // 详情改成一条凭据一行（抽屉式），不再铺「名称/类型/备注/更新时间/操作」五列表格。
+  assert.ok(byClass(tree, "wbv-card-row").length >= 1, "详情要有凭据行");
+  assert.ok(buttonByText(tree, "查看明文"), "每行只留一个只读入口：查看明文");
+  assert.doesNotMatch(texts(tree), /更新时间.*操作/, "不再有表格列头");
   assert.match(texts(tree), /邮箱密码/, "集合内凭据仍要展示");
 
   // 增删都走编辑面板：取消已挂的、勾一条新的，保存后一个 setUpdate + 一个 setDetachSecret

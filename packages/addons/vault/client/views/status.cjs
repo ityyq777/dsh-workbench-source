@@ -17,6 +17,8 @@ var SecretField = require("../../../lib/secret-field.cjs");
 var ResetGuide = require("../ui/reset-guide.cjs");
 // 共享客户端查询层：loading / error / 卸载 abort / 事件失效统一由它处理。
 var Query = require("../../../lib/client/query.cjs");
+// 窄档长文案折叠：同一段说明在宽档是一行 Notice，窄档会占掉半屏，改成可展开的折叠块。
+var createDisclosure = require("../../../lib/disclosure.cjs").createDisclosure;
 
 var Lock = GLYPHS["lock"];
 var Unlock = GLYPHS["lock-open"];
@@ -182,6 +184,10 @@ module.exports = function StatusView(props) {
       );
   }
 
+  // 测试桩里的假 React 没有 createElement（只有 useState 等），用视图自己的 h 兜一层。
+  var D = createDisclosure(React && React.createElement ? React : { createElement: h });
+  var narrow = P.narrowOf(props.display);
+
   return h("div", { className: "wbv" },
     pageHead(null, "明文只在本机解锁后可见；下方是概况与快捷操作。", [
       h(C.Pill, { h: h, kind: "ok", key: "state" }, iconLabel(h, Unlock, "已解锁")),
@@ -192,7 +198,12 @@ module.exports = function StatusView(props) {
       h(P.Stat, { h: h, icon: GLYPHS["folder"], label: "凭据集组数量", value: status.groupCount || 0 }),
       h(P.Stat, { h: h, icon: GLYPHS["hash"], label: "主口令指纹", value: status.passphraseHint || "—", hint: "各设备显示一致即同一个主口令" }),
       h(P.Stat, { h: h, icon: GLYPHS["history"], label: "上次解锁", value: C.fmtTime(status.lastUnlockAt, lang) })),
-    h(N.Notice, { h: h, kind: "info", text: "主口令指纹 " + (status.passphraseHint || "—") + "：由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。" }),
+    // 宽档一行够用；窄档折起来，别让说明文字吃掉半屏。
+    narrow
+      ? h(D.Disclosure, { title: "主口令指纹说明", meta: status.passphraseHint || "" },
+          h("div", { className: "wbv-muted" },
+            "由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。"))
+      : h(N.Notice, { h: h, kind: "info", text: "主口令指纹 " + (status.passphraseHint || "—") + "：由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。" }),
     // 只有「保留了旧凭据、而且当前钥匙确实解不开」时才提示；能解开就照常显示，不要多嘴。
     status.legacy && status.legacy.unreadable === true
       ? h(N.Notice, {

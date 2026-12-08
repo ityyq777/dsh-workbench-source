@@ -11,7 +11,9 @@ var P = require("../ui/page.cjs");
 var K = require("../ui/kinds.cjs");
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
 var ListPager = require("../../../lib/list-pager.cjs");
+var Panel = require("../ui/panel.cjs");
 var Dialog = require("../ui/dialog.cjs").Dialog;
+var renderGroupForm = require("./groups-form.cjs").renderGroupForm;
 var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
 var Lock = require("../ui/lock.cjs");
 var Reveal = require("../ui/reveal.cjs");
@@ -53,10 +55,26 @@ module.exports = function GroupsView(props) {
   // 右侧详情：当前选中的凭据集组 + 组内每个凭据集的凭据；切组即重建，避免串数据。
   var activeS = React.useState(null);
   var detailS = React.useState({ id: null, rows: [], loading: false, error: "" });
+  // 抽屉是独立渲染帧：详情以 ref 为权威值，避免读到压栈那一帧的旧快照。
+  var detailRef = React.useRef({ id: null, rows: [], loading: false, error: "" });
+  function setDetail(v) {
+    detailRef.current = v;
+    detailS[1](v);
+  }
   var groupPageS = React.useState(1);
   var qS = React.useState(""); // 左栏按名称过滤，纯客户端，不落库
   // 明文只在共享弹层里出现：与凭据页、凭据集页同一份 Reveal 逻辑。
   var reveal = Reveal({ api: api, C: C, React: React, h: h, onError: function (text) { msgS[1](text); } });
+  // 窄档：列表一屏，点组进 full 抽屉；宽档仍是左右分栏。
+  var narrow = P.narrowOf(props.display);
+  var stage = Panel.useStage(React, h);
+  var activeRef = React.useRef(null);
+  // 抽屉是面板栈里的独立渲染帧，闭包拿到的是压栈那一帧的 active 状态；
+  // 统一用 ref 作权威值，删除/锁定/返回时一起清。
+  function setActive(v) {
+    activeS[1](v);
+    activeRef.current = v;
+  }
   var subjectsS = React.useState(null); // 模块关联对象的只读弹层
   var setsS = React.useState([]);
   var delS = React.useState(null); // { row, moveTo }
@@ -84,8 +102,8 @@ module.exports = function GroupsView(props) {
       var cur = activeS[0];
       if (cur) {
         var hit = ((r[0] && r[0].items) || []).filter(function (g) { return g.id === cur.id; })[0];
-        activeS[1](hit || null);
-        if (!hit) detailS[1]({ id: null, rows: [], loading: false, error: "" });
+        setActive(hit || null);
+        if (!hit) setDetail({ id: null, rows: [], loading: false, error: "" });
       }
     }).catch(function (e) {
       if (inflight.seq !== seq) return;
@@ -100,11 +118,13 @@ module.exports = function GroupsView(props) {
     if (guard.locked) {
       listS[1]({ loading: false, rows: [], error: "" });
       setsS[1]([]);
-      activeS[1](null);
-      detailS[1]({ id: null, rows: [], loading: false, error: "" });
+      setActive(null);
+      setDetail({ id: null, rows: [], loading: false, error: "" });
       formS[1](null);
       delS[1](null);
       subjectsS[1](null);
+      // 锁定时收掉详情抽屉，避免固定层盖住锁卡。
+      stage.close("vault-group-detail");
       reveal.close();
       pickS[1]({ q: "", rows: [], page: 1, loading: false });
       msgS[1]("");
@@ -243,8 +263,8 @@ module.exports = function GroupsView(props) {
     C.call(api, "vault.groupDelete", { id: d.row.id, moveTo: d.moveTo || undefined }).then(function () {
       busyS[1](false); delS[1](null);
       if (activeS[0] && activeS[0].id === d.row.id) {
-        activeS[1](null);
-        detailS[1]({ id: null, rows: [], loading: false, error: "" });
+        setActive(null);
+        setDetail({ id: null, rows: [], loading: false, error: "" });
         reveal.close();
       }
       load();
@@ -255,7 +275,19 @@ module.exports = function GroupsView(props) {
     if (guard.locked) return;
     if (activeS[0] && activeS[0].id === row.id) return;
     reveal.close();
-    activeS[1](row);
+    setActive(row);
+    activeRef.current = row;
+    if (narrow) {
+      stage.open({
+        id: "vault-group-detail",
+        kind: "full",
+        title: (activeRef.current && activeRef.current.name) || "凭据集组详情",
+        dismissible: true,
+        maskLabel: "返回凭据集组列表",
+        render: function () { return renderDetailBody(true); },
+        footer: function () { return renderDetailFoot(); },
+      });
+    }
   }
 
   function setsOfGroup(row) {
@@ -272,11 +304,11 @@ module.exports = function GroupsView(props) {
   var activeId = active ? active.id : "";
   React.useEffect(function () {
     if (!activeId || guard.locked) {
-      detailS[1]({ id: null, rows: [], loading: false, error: "" });
+      setDetail({ id: null, rows: [], loading: false, error: "" });
       return undefined;
     }
     var alive = true;
-    detailS[1]({ id: activeId, rows: [], loading: true, error: "" });
+    setDetail({ id: activeId, rows: [], loading: true, error: "" });
     var jobs = activeSets.map(function (set) {
       return C.call(api, "vault.setGet", { id: set.id }).then(function (r) {
         return { id: set.id, name: set.name, secrets: (r && r.secrets) || [], error: "" };
@@ -286,7 +318,7 @@ module.exports = function GroupsView(props) {
     });
     Promise.all(jobs).then(function (rows) {
       if (!alive) return;
-      detailS[1]({ id: activeId, rows: rows, loading: false, error: "" });
+      setDetail({ id: activeId, rows: rows, loading: false, error: "" });
     });
     return function () { alive = false; };
   }, [activeId, activeSetKey, guard.locked]);
@@ -303,52 +335,43 @@ module.exports = function GroupsView(props) {
     });
   }
 
-  function renderSecretRow(sec) {
-    return h("tr", { key: sec.id },
-      h("td", null, h("div", { className: "wbv-cell-main" }, sec.name)),
-      h("td", { title: K.kindsText(K.kindsOf(sec)) }, K.kindPills(h, K.kindsOf(sec))),
-      h("td", { className: "wbv-note-cell" },
-        sec.note ? sec.note : h("span", { className: "wbv-muted" }, "未填备注")),
-      h("td", null, C.fmtTime(sec.updatedAt, lang)),
-      h("td", { className: "wbv-ops" },
-        h(C.Btn, {
-          h: h,
-          kind: "ghost",
-          title: "查看 " + sec.name,
-          "aria-label": "查看 " + sec.name,
-          onClick: function () { reveal.show(sec); },
-        }, iconLabel(h, Eye, "查看"))));
-  }
-
-  var secretColumns = [
-    { key: "name", label: "名称" },
-    { key: "kind", label: "类型" },
-    { key: "note", label: "本凭据集备注" },
-    { key: "updated", label: "更新时间" },
-    { key: "ops", label: "操作", align: "right" },
-  ];
-
-  // 右栏主体：组内每个凭据集一段，段内是该凭据集的凭据（行内小眼睛看明文）。
-  function renderGroupSets() {
-    if (activeSets.length === 0) {
+  // 组内每个凭据集一段，段内一条凭据一行（卡片行），主入口只有「查看明文」。
+  function renderGroupSets(active) {
+    var groupSets = setsOfGroup(active);
+    if (groupSets.length === 0) {
       return h("div", { className: "wbv-muted", style: { marginTop: "10px" } },
         "这个凭据集组还没挂凭据集。点右上角「编辑」把凭据集挂进来，组里就会带上它们的凭据。");
     }
-    return h(React.Fragment, null, activeSets.map(function (set, i) {
-      var hit = detailS[0].id === active.id
-        ? (detailS[0].rows.filter(function (r) { return r.id === set.id; })[0] || null)
+    return h(React.Fragment, null, groupSets.map(function (set, i) {
+      var cur = detailRef.current;
+      var hit = cur.id === active.id
+        ? (cur.rows.filter(function (r) { return r.id === set.id; })[0] || null)
         : null;
       var body;
-      if (!hit || detailS[0].loading) body = h("div", { className: "wbv-muted" }, "读取中…");
+      if (!hit || cur.loading) body = h("div", { className: "wbv-muted" }, "读取中…");
       else if (hit.error) body = h(N.Notice, { h: h, kind: "error", text: hit.error });
       else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "这个凭据集还没有凭据。");
-      else body = h(P.DataTable, {
-        h: h,
-        label: set.name + " 的凭据",
-        columns: secretColumns,
-        rows: hit.secrets,
-        renderRow: renderSecretRow,
-      });
+      else body = h("div", { className: "wbv-cards" }, hit.secrets.map(function (sec) {
+        return h(P.CardRow, {
+          h: h,
+          key: sec.id,
+          rowId: sec.id,
+          title: sec.name,
+          badges: K.kindPills(h, K.kindsOf(sec)),
+          note: sec.note ? sec.note : "未填备注",
+          meta: C.fmtTime(sec.updatedAt, lang),
+          actions: [
+            h(C.Btn, {
+              h: h,
+              key: "eye",
+              kind: "ghost",
+              title: "查看明文",
+              "aria-label": "查看明文",
+              onClick: function () { reveal.show(sec); },
+            }, iconLabel(h, Eye, "查看明文")),
+          ],
+        });
+      }));
       return h("div", { key: set.id, className: "wbv-set-block" },
         h("div", { className: "wbv-label", style: { marginTop: i === 0 ? "14px" : "12px" } },
           set.name + " · " + ((set.secretCount || 0) + " 条")),
@@ -391,23 +414,34 @@ module.exports = function GroupsView(props) {
   if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
   if (guard.locked) return h(Lock.Panel, { h: h, C: C, lang: lang, error: guard.error });
 
-  return h("div", { className: "wbv" },
-    h(P.PageHead, {
-      h: h,
-      count: listS[0].loading
-        ? ""
-        : keyword
-          ? rows.length + " / " + allRows.length + " 个凭据集组"
-          : rows.length + " 个凭据集组",
-      actions: [
-        h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新", { short: true })),
-        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus, "新建凭据集组", { short: true })),
-      ],
-    }),
-    h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
+  function renderDetailBody(inPanel) {
+    var active = activeRef.current;
+    return !active
+          ? h(C.Empty, { h: h, text: "左侧选一个凭据集组，查看组内凭据集与凭据。" })
+          : h(React.Fragment, null,
+              h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
+                active.description || "未填写描述"),
 
-    h("div", { className: "wbv-split" },
-      h("div", { className: "wbv-list" },
+              // 挂载凭据集不再单独列一排胶囊：下面每段明细表的标题已经写着「集合名 · N 条」，
+              // 同一份信息展示两遍只是噪音。改挂载仍统一走「编辑」。
+              renderGroupSets(active));
+  }
+
+  /** 抽屉 footer：编辑 / 关联对象 / 删除，三个动作都收在底部一条。 */
+  function renderDetailFoot() {
+    var active = activeRef.current;
+    if (!active) return null;
+    return h("div", { className: "wbv-modal-foot" },
+      h(C.Btn, { h: h, key: "edit", onClick: function () { openEdit(active); } },
+        h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
+      h(C.Btn, { h: h, key: "subjects", onClick: function () { showSubjects(active); } },
+        h(Icon, { name: "link-2", size: "inline", "aria-hidden": true }), "关联对象"),
+      h(C.Btn, { h: h, key: "del", kind: "danger", onClick: function () { remove(active); } },
+        h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集组"));
+  }
+
+  function renderListPane() {
+    return       h("div", { className: "wbv-list" },
         // 左栏自成一区：搜索框固定顶部、列表内部滚动、分页条固定底部，不再让页面底部空一片。
         h(P.Input, {
           h: h,
@@ -446,95 +480,59 @@ module.exports = function GroupsView(props) {
               key: "group-pager",
               onChange: function (next) { groupPageS[1](next); },
             })
-          : null),
-      h(P.Card, {
-        h: h,
-        title: active ? active.name : null,
-        icon: active ? Folder : null,
-        actions: active
-          ? [
-              h(C.Btn, { h: h, key: "edit", onClick: function () { openEdit(active); } },
-                h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
-              h(C.Btn, { h: h, key: "subjects", onClick: function () { showSubjects(active); } },
-                h(Icon, { name: "link-2", size: "inline", "aria-hidden": true }), "关联对象"),
-              h(C.Btn, { h: h, key: "del", kind: "danger", onClick: function () { remove(active); } },
-                h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集组"),
-            ]
-          : null,
-      },
-        !active
-          ? h(C.Empty, { h: h, text: "左侧选一个凭据集组，查看组内凭据集与凭据。" })
-          : h(React.Fragment, null,
-              h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
-                active.description || "未填写描述"),
+          : null);
+  }
 
-              // 挂载凭据集不再单独列一排胶囊：下面每段明细表的标题已经写着「集合名 · N 条」，
-              // 同一份信息展示两遍只是噪音。改挂载仍统一走「编辑」。
-              renderGroupSets()))),
+  var screen = h("div", { className: "wbv" },
+    h(P.PageHead, {
+      h: h,
+      count: listS[0].loading
+        ? ""
+        : keyword
+          ? rows.length + " / " + allRows.length + " 个凭据集组"
+          : rows.length + " 个凭据集组",
+      actions: [
+        h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新", { short: true })),
+        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: openCreate }, iconLabel(h, Plus, "新建凭据集组", { short: true })),
+      ],
+    }),
+    h(N.Notice, { h: h, kind: "error", text: listS[0].error || msgS[0] }),
 
-    formS[0] ? h(Dialog, {
+    narrow
+      // 窄档：一屏列表，点组进 full 抽屉；列表留在底层，返回时位置不丢。
+      ? h("div", { className: "wbv-body" }, renderListPane())
+      : h("div", { className: "wbv-split" },
+          renderListPane(),
+          h(P.Card, {
+            h: h,
+            title: active ? active.name : null,
+            icon: active ? Folder : null,
+            actions: active
+              ? [
+                  h(C.Btn, { h: h, key: "edit", onClick: function () { openEdit(active); } },
+                    h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
+                  h(C.Btn, { h: h, key: "subjects", onClick: function () { showSubjects(active); } },
+                    h(Icon, { name: "link-2", size: "inline", "aria-hidden": true }), "关联对象"),
+                  h(C.Btn, { h: h, key: "del", kind: "danger", onClick: function () { remove(active); } },
+                    h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集组"),
+                ]
+              : null,
+          }, renderDetailBody(false))),
+
+    formS[0] ? renderGroupForm({
       h: h,
       React: React,
-      title: formS[0].mode === "edit" ? "编辑凭据集组" : "新建凭据集组",
-      titleId: "wbv-group-form-title",
-      icon: formS[0].mode === "edit" ? "pencil" : "plus",
-      busy: formS[0].busy,
-      onClose: closeForm,
-      closeOnEscape: !formS[0].busy,
-      closeOnMask: !formS[0].busy,
-      autoFocus: false,
-    },
-      h("div", { className: "wbv-modal-body" },
-        h(C.Field, { h: h, label: "凭据集组名称" },
-          h(P.Input, {
-            h: h,
-            value: formS[0].name,
-            placeholder: "如 少数派 / 工作邮箱",
-            disabled: formS[0].busy,
-            autoFocus: true,
-            onChange: function (e) { patchForm({ name: e.target.value }); },
-          })),
-        h(C.Field, { h: h, label: "描述" },
-          h(P.Input, {
-            h: h,
-            value: formS[0].description,
-            placeholder: "可选",
-            disabled: formS[0].busy,
-            onChange: function (e) { patchForm({ description: e.target.value }); },
-          })),
-        h(C.Field, { h: h, label: "凭据集（可多选）", hint: "勾选的凭据集会一并挂到这个凭据集组" },
-          h(FilterChecklist, {
-            items: pickS[0].rows.slice(0, pickS[0].page * PICK_PAGE).map(function (set) {
-              return { id: set.id, name: set.name, meta: (set.secretCount || 0) + " 条" };
-            }),
-            selected: formS[0].setIds || [],
-            onToggle: toggleFormSet,
-            query: pickS[0].q,
-            onQuery: pickQuery,
-            title: "全部凭据集",
-            total: pickS[0].rows.length,
-            selectedText: "已选",
-            clearText: "清空",
-            onClear: pickClear,
-            searchPlaceholder: "搜索凭据集名、账号或描述",
-            loading: pickS[0].loading,
-            hasMore: pickS[0].page * PICK_PAGE < pickS[0].rows.length,
-            onLoadMore: pickMore,
-            emptyText: "还没有凭据集，可先建组，再到「凭据集」页新建",
-            noMatchText: "没有匹配的凭据集",
-            noMoreText: pickS[0].rows.length > PICK_PAGE ? "没有更多" : "",
-            loadingText: "加载中…",
-            disabled: formS[0].busy,
-            autoFocus: false,
-          })),
-        h(N.Notice, { h: h, kind: "error", text: formS[0].error })),
-      h("div", { className: "wbv-modal-foot" },
-        h("span", { className: "wbv-grow" }),
-        h(C.Btn, { h: h, disabled: formS[0].busy, onClick: closeForm }, "取消"),
-        h(C.Btn, { h: h, kind: "primary", disabled: formS[0].busy, onClick: submitForm },
-          formS[0].busy
-            ? (formS[0].mode === "edit" ? "保存中…" : "创建中…")
-            : (formS[0].mode === "edit" ? "保存" : "创建")))) : null,
+      formS: formS,
+      pickS: pickS,
+      patchForm: patchForm,
+      toggleFormSet: toggleFormSet,
+      pickQuery: pickQuery,
+      pickClear: pickClear,
+      pickMore: pickMore,
+      closeForm: closeForm,
+      submitForm: submitForm,
+      PICK_PAGE: PICK_PAGE,
+    }) : null,
 
     delS[0] ? h(ConfirmDialog, {
       h: h,
@@ -587,6 +585,8 @@ module.exports = function GroupsView(props) {
         h(C.Btn, { h: h, onClick: function () { subjectsS[1](null); } }, "关闭"))) : null,
 
     reveal.view);
+
+  return stage.host(screen);
 };
 
 // 过滤口径单独导出，测试直接调它，不用再抄一份 includes 判断。

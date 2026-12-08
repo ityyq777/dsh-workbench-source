@@ -45,6 +45,12 @@ module.exports = function SetsView(props) {
   var groupsS = React.useState([]);
   var activeS = React.useState(null); // { set, loading }
   var detailS = React.useState({ setId: "", secrets: [], groups: [], error: "" });
+  // 面板栈里的抽屉是独立渲染帧，拿不到最新的 state 快照；详情同样以 ref 为准。
+  var detailRef = React.useRef({ setId: "", secrets: [], groups: [], error: "" });
+  function setDetail(v) {
+    detailRef.current = v;
+    detailS[1](v);
+  }
   var qS = React.useState("");
   // 左栏页码从 1 开始；渲染前用 clampPage 收敛（删除当前页最后一条不会留空白页）。
   var pageS = React.useState(1);
@@ -63,6 +69,12 @@ module.exports = function SetsView(props) {
   var stage = Panel.useStage(React, h);
   // 面板的 render 闭包在 push 那一帧定型，详情数据要读最新值，所以用 ref 透进去。
   var activeRef = React.useRef(null);
+  // 抽屉是面板栈里的独立渲染帧，闭包拿到的是压栈那一帧的 active 状态；
+  // 统一用 ref 作权威值，删除/锁定/返回时一起清。
+  function setActive(v) {
+    activeS[1](v);
+    activeRef.current = v;
+  }
 
   function load() {
     // 只在解锁态调用：锁定后不再请求凭据集/凭据/凭据集组列表。
@@ -93,11 +105,13 @@ module.exports = function SetsView(props) {
       listS[1]({ loading: false, items: [], error: "" });
       secretsS[1]([]);
       groupsS[1]([]);
-      activeS[1](null);
-      detailS[1]({ setId: "", secrets: [], groups: [], error: "" });
+      setActive(null);
+      setDetail({ setId: "", secrets: [], groups: [], error: "" });
       qS[1]("");
       draftS[1](null);
       delS[1](null);
+      // 锁定时把详情抽屉一并收掉：抽屉是 fixed 层，留着会盖住锁卡。
+      stage.close("vault-set-detail");
       reveal.close();
       msgS[1]("");
       return;
@@ -110,25 +124,26 @@ module.exports = function SetsView(props) {
     stage.open({
       id: "vault-set-detail",
       kind: "full",
-      title: "凭据集详情",
+      title: (activeRef.current && activeRef.current.name) || "凭据集详情",
       dismissible: true,
       maskLabel: "返回凭据集列表",
-      render: function () { return renderDetailBody(); },
+      render: function () { return renderDetailBody(true); },
+      footer: function () { return renderDetailFoot(); },
     });
   }
 
   function open(row) {
-    activeS[1](row);
+    setActive(row);
     activeRef.current = row;
     if (narrow) openDetailPanel();
-    detailS[1]({ setId: row.id, secrets: [], groups: [], error: "" });
+    setDetail({ setId: row.id, secrets: [], groups: [], error: "" });
     var seq = (inflight.seq += 1);
     return C.call(api, "vault.setGet", { id: row.id }).then(function (r) {
       if (inflight.seq !== seq) return;
-      detailS[1]({ setId: row.id, secrets: (r && r.secrets) || [], groups: (r && r.groupIds) || [], error: "" });
+      setDetail({ setId: row.id, secrets: (r && r.secrets) || [], groups: (r && r.groupIds) || [], error: "" });
     }).catch(function (e) {
       if (inflight.seq !== seq) return;
-      detailS[1]({ setId: row.id, secrets: [], groups: [], error: C.errText(e) });
+      setDetail({ setId: row.id, secrets: [], groups: [], error: C.errText(e) });
     });
   }
 
@@ -140,7 +155,7 @@ module.exports = function SetsView(props) {
 
   function startEdit(set) {
     // 已挂凭据回填到草稿：编辑面板既是唯一入口，就得先显示现状，否则「取消已选」无从操作。
-    var current = detailS[0].setId === set.id ? detailS[0].secrets : [];
+    var current = detailRef.current.setId === set.id ? detailRef.current.secrets : [];
     var ids = current.map(function (s) { return s.id; });
     // 关联备注随草稿回填：这是「这条凭据在本凭据集下」的备注，不是凭据本体的 meta。
     var notes = {};
@@ -206,7 +221,7 @@ module.exports = function SetsView(props) {
     if (!d) return;
     busyS[1](true); msgS[1]("");
     C.call(api, "vault.setDelete", { id: d.set.id }).then(function () {
-      busyS[1](false); delS[1](null); activeS[1](null); load();
+      busyS[1](false); delS[1](null); setActive(null); load();
     }).catch(function (e) {
       busyS[1](false);
       msgS[1](C.errText(e));
@@ -233,7 +248,7 @@ module.exports = function SetsView(props) {
   // 页码收敛：搜索词变化、删除凭据集后都靠这里兜底，状态里不额外存「是否越界」。
   var page = ListPager.clampPage(pageS[0], items.length, SET_PAGE_SIZE);
   var pagedItems = ListPager.pageSlice(items, page, SET_PAGE_SIZE);
-  var detail = detailS[0];
+  var detail = detailRef.current;
 
   if (!guard.ready) return h("div", { className: "wbv" }, h(C.Empty, { h: h, text: "正在读取保险箱状态…" }));
 
@@ -315,18 +330,10 @@ module.exports = function SetsView(props) {
    * inPanel 时自己带上标题行与「编辑 / 删除」——面板只有关闭按钮，不能把操作藏进标题栏。
    */
   function renderDetailBody(inPanel) {
-    var detail = detailS[0];
+    var active = activeRef.current;
+    var detail = detailRef.current;
     if (!active) return h(C.Empty, { h: h, text: "左侧选一个凭据集，查看凭据与凭据集组。" });
     return h(React.Fragment, null,
-      inPanel
-        ? h("div", { className: "wbv-detail-head" },
-            h("div", { className: "wbv-detail-title" }, active.name),
-            h("div", { className: "wbv-head-actions" },
-              h(C.Btn, { h: h, key: "edit", onClick: function () { startEdit(active); } },
-                h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
-              h(C.Btn, { h: h, key: "del", kind: "danger", onClick: function () { removeSet(active); } },
-                h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集")))
-        : null,
       h("div", { className: "wbv-muted", style: { marginBottom: "10px" } },
         active.description || "未填写描述"),
       detail.error ? h(N.Notice, { h: h, kind: "error", text: detail.error }) : null,
@@ -334,29 +341,29 @@ module.exports = function SetsView(props) {
         h(Icon, { name: "key-round", size: "section", "aria-hidden": true }), "凭据集内凭据"),
       detail.secrets.length === 0
         ? h("div", { className: "wbv-muted" }, "还没有凭据。点右上角「编辑」，在面板里勾选要挂入的凭据。")
-        : h(P.DataTable, {
-            h: h,
-            label: "凭据集内凭据",
-            columns: secretColumns,
-            rows: detail.secrets,
-            renderRow: function (s) {
-              return h("tr", { key: s.id },
-                h("td", null, h("div", { className: "wbv-cell-main" }, s.name)),
-                h("td", { title: K.kindsText(K.kindsOf(s)) }, K.kindPills(h, K.kindsOf(s))),
-                h("td", { className: "wbv-note-cell" },
-                  s.note ? s.note : h("span", { className: "wbv-muted" }, "未填备注")),
-                h("td", null, C.fmtTime(s.updatedAt, lang)),
-                h("td", null, h("div", { className: "wbv-actions" },
-                  h(C.Btn, {
-                    h: h,
-                    kind: "ghost",
-                    disabled: reveal.busy,
-                    title: "查看明文",
-                    "aria-label": "查看明文",
-                    onClick: function () { reveal.show(s); },
-                  }, iconLabel(h, Eye, "查看明文")))));
-            },
-          }),
+        // 一条凭据一行：名称 + 类型 + 一行副信息，主入口只有「查看明文」，不再铺四列表格。
+        : h("div", { className: "wbv-cards" }, detail.secrets.map(function (s) {
+            return h(P.CardRow, {
+              h: h,
+              key: s.id,
+              rowId: s.id,
+              title: s.name,
+              badges: K.kindPills(h, K.kindsOf(s)),
+              note: s.note ? s.note : "未填备注",
+              meta: C.fmtTime(s.updatedAt, lang),
+              actions: [
+                h(C.Btn, {
+                  h: h,
+                  key: "eye",
+                  kind: "ghost",
+                  disabled: reveal.busy,
+                  title: "查看明文",
+                  "aria-label": "查看明文",
+                  onClick: function () { reveal.show(s); },
+                }, iconLabel(h, Eye, "查看明文")),
+              ],
+            });
+          })),
       h("div", { className: "wbv-section-title", style: { marginTop: "14px" } },
         h(Icon, { name: "folder-tree", size: "card", "aria-hidden": true }), "挂靠凭据集组"),
       h("div", { className: "wbv-chips" },
@@ -367,6 +374,17 @@ module.exports = function SetsView(props) {
               h("input", { type: "checkbox", checked: on, disabled: busyS[0], onChange: function (e) { toggleGroup(g.id, e.target.checked); } }),
               h("span", null, g.name));
           })));
+  }
+
+  /** 抽屉 footer：一屏一件事，动作集中在底部。 */
+  function renderDetailFoot() {
+    var active = activeRef.current;
+    if (!active) return null;
+    return h("div", { className: "wbv-modal-foot" },
+      h(C.Btn, { h: h, onClick: function () { startEdit(active); } },
+        h(Icon, { name: "pencil", size: "inline", "aria-hidden": true }), "编辑"),
+      h(C.Btn, { h: h, kind: "danger", onClick: function () { removeSet(active); } },
+        h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集"));
   }
 
   var listPane = h("div", { className: "wbv-list" },

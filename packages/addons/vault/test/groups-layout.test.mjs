@@ -47,7 +47,14 @@ function makeApi(groups, sets) {
 /** 挂载视图并等异步状态落定：rerender + 让出事件循环，直到没有新的 setState。 */
 async function mount(api) {
   const rt = createReact();
-  rt.mount(GroupsView, { h: rt.React.createElement, api, lang: "zh", React: rt.React });
+  // 这几条测的是右栏（宽档两栏布局），显式给宽屏 display；窄档的抽屉形态由 ui.test.mjs 覆盖。
+  rt.mount(GroupsView, {
+    h: rt.React.createElement,
+    api,
+    lang: "zh",
+    display: { width: 1200, height: 800 },
+    React: rt.React,
+  });
   for (let i = 0; i < 10; i += 1) {
     await new Promise((resolve) => setTimeout(resolve, 0));
     rt.rerender();

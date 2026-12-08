@@ -13,14 +13,12 @@ var GLYPHS = require("../ui/icons.cjs").ICONS;
 var C = require("../ui/common.cjs");
 var N = require("../ui/notice.cjs");
 var P = require("../ui/page.cjs");
-var AskPassphrase = require("../ui/ask-passphrase.cjs");
-var ConfirmDialog = require("../ui/dialog.cjs").ConfirmDialog;
-var Dialog = require("../ui/dialog.cjs").Dialog;
 var iconLabel = require("../../../lib/icon-label.cjs");
 var Lock = require("../ui/lock.cjs");
 var Panel = require("../ui/panel.cjs");
 var Reveal = require("../ui/reveal.cjs");
 var renderSecretForm = require("./secrets-form.cjs").renderSecretForm;
+var D = require("./secrets-dialogs.cjs");
 
 var Refresh = GLYPHS["refresh-cw"];
 var Unlock = GLYPHS["lock-open"];
@@ -316,33 +314,6 @@ module.exports = function SecretsView(props) {
     setsOfS[1]({ row: row });
   }
 
-  function renderSetsDialog() {
-    var d = setsOfS[0];
-    if (!d) return null;
-    var items = (d.row.setIds || []).map(function (id) {
-      return { id: id, name: (setIndex[id] && setIndex[id].name) || id, count: setIndex[id] ? setIndex[id].count : 0 };
-    }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "zh-Hans-CN"); });
-    return h(Dialog, {
-      h: h,
-      React: React,
-      title: "所属凭据集",
-      titleId: "wbv-sets-of-title",
-      onClose: function () { setsOfS[1](null); },
-      closeLabel: "关闭",
-    },
-      h("p", { className: "wbv-modal-sub" }, "「" + d.row.name + "」共 " + items.length + " 个凭据集；凭据集归属在「凭据集」页修改。"),
-      items.length
-        ? h("div", { className: "wbv-chips wbv-sets-of" },
-            items.map(function (item) {
-              return h("span", { key: item.id, className: "wbv-chip", title: item.name + " · " + item.count + " 条" },
-                h("span", null, item.name),
-                h("span", { className: "wbv-muted" }, item.count + " 条"));
-            }))
-        : h(C.Empty, { h: h, text: "未加入任何凭据集" }),
-      h("div", { className: "wbv-modal-foot" },
-        h(C.Btn, { h: h, onClick: function () { setsOfS[1](null); } }, "关闭")));
-  }
-
   function revealRow(row) {
     // 0.7.0 起只有主口令一种解锁因子：已解锁即可直接查看明文，不再二次验证。
     msgS[1]("");
@@ -557,44 +528,19 @@ module.exports = function SecretsView(props) {
       closeForm: closeForm,
     }) : null,
 
-    unlockS[0] ? h(AskPassphrase, {
+    D.renderUnlock({
       h: h,
       React: React,
-      C: C,
-      title: "解锁保险箱",
-      hint: "解锁状态只保存在当前进程内存，空闲超时会自动锁定。",
-      label: "主口令",
-      value: unlockS[0].value,
-      busy: unlockS[0].busy,
-      error: unlockS[0].error,
-      show: unlockS[0].show,
-      onChange: function (v) { unlockS[1](Object.assign({}, unlockS[0], { value: v })); },
-      onToggle: function () { unlockS[1](Object.assign({}, unlockS[0], { show: !unlockS[0].show })); },
-      onCancel: function () {
-        if (unlockS[0].busy) return;
-        unlockS[1](null);
-        if (fillPendingS[0]) {
-          fillPendingS[1](null);
-          closeForm();
-          msgS[1]("已关闭编辑：查看当前明文需要先解锁。");
-        }
-      },
-      onConfirm: confirmUnlock,
-    }) : null,
+      unlockS: unlockS,
+      fillPendingS: fillPendingS,
+      closeForm: closeForm,
+      confirmUnlock: confirmUnlock,
+      msgS: msgS,
+    }),
 
-    renderSetsDialog(),
+    D.renderSetsOf({ h: h, React: React, setsOfS: setsOfS, setIndex: setIndex }),
 
-    delS[0] ? h(ConfirmDialog, {
-      h: h,
-      React: React,
-      title: "删除凭据「" + delS[0].row.name + "」？",
-      message: "绑定它的连接器会失效；删除后明文无法恢复。",
-      confirmText: "确认删除",
-      busyText: "删除中…",
-      busy: busyS[0],
-      onCancel: function () { if (!busyS[0]) delS[1](null); },
-      onConfirm: confirmRemove,
-    }) : null));
+    D.renderDelete({ h: h, React: React, delS: delS, busyS: busyS, confirmRemove: confirmRemove })));
 };
 
 /** 备注：新数据统一用 meta.note；旧数据回退「用户名 · URL」。 */
