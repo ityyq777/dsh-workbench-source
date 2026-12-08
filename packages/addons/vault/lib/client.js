@@ -1906,9 +1906,18 @@ var require_styles = __commonJS({
       /* ---------- 窄屏（宿主 display 事实层：data-wb-lt*，存在即窄，不用 @media） ---------- */
       ":where([data-wb-lt900]) .wbv-split{grid-template-columns:minmax(0,1fr)}",
       ":where([data-wb-lt900]) .wbv-list{position:static;max-height:none;flex:1 1 auto}",
-      ":where([data-wb-lt900]) .wbv-head{flex-direction:column;align-items:stretch}",
-      ":where([data-wb-lt900]) .wbv-head-actions{justify-content:flex-start}",
+      // 窄档页头必须是一行：标题在左、一个入口加一个主操作在右。原来这里改 column，
+      // 屏幕上方会多出一条只放按钮的空行，正是「桌面布局压扁」的老毛病。
+      ":where([data-wb-lt900]) .wbv-head{flex-direction:row;align-items:center;gap:8px;flex-wrap:nowrap}",
+      ":where([data-wb-lt900]) .wbv-head-main{min-width:0}",
+      ":where([data-wb-lt900]) .wbv-title-row{flex-wrap:nowrap;min-width:0}",
+      ":where([data-wb-lt900]) .wbv-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ":where([data-wb-lt900]) .wbv-head-actions{margin-inline-start:auto;flex-wrap:nowrap;justify-content:flex-end}",
       ":where([data-wb-lt900]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}",
+      // 搜索与筛选抽屉内部：单列、留出底部安全区，主操作交给面板 footer。
+      ".wbv-filter-sheet{display:flex;flex-direction:column;gap:10px;padding:4px 0 6px}",
+      ".wbv-filter-sheet-row{display:flex;flex-wrap:wrap;gap:8px}",
+      ".wbv-sheet-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
       /* 窄档详情是一个整屏面板：内容自己滚，返回键与标题固定在面板头。 */
       ":where([data-wb-lt900]) .wbv-detail{padding:12px 14px 4px}",
       ":where([data-wb-lt600]) .wbv-sub{display:none}",
@@ -4540,6 +4549,7 @@ var require_secrets = __commonJS({
     var Trash2 = GLYPHS2["trash-2"];
     var KeyIcon = GLYPHS2["key-round"];
     var Folders = GLYPHS2["folder"];
+    var SearchIcon = GLYPHS2["search"];
     var K = require_kinds();
     var KIND_LABEL = K.KIND_LABEL;
     var KIND_ITEMS = K.CREATABLE_KINDS.map(function(kind) {
@@ -4618,6 +4628,86 @@ var require_secrets = __commonJS({
         }).catch(function(e) {
           if (inflight.seq !== seq) return;
           listS[1]({ loading: false, rows: [], error: C.errText(e) });
+        });
+      }
+      function openFilters() {
+        stage.open({
+          id: "vault-secret-filter",
+          kind: "bottom",
+          title: "\u641C\u7D22\u4E0E\u7B5B\u9009",
+          dismissible: true,
+          maskLabel: "\u5173\u95ED\u641C\u7D22\u4E0E\u7B5B\u9009",
+          render: function() {
+            return h(
+              "div",
+              { className: "wbv-filter-sheet" },
+              h(P.Input, {
+                h,
+                className: "wbv-search",
+                placeholder: "\u641C\u7D22\u540D\u79F0\u3001\u5907\u6CE8\u6216\u51ED\u636E\u96C6",
+                "aria-label": "\u641C\u7D22\u51ED\u636E",
+                "data-autofocus": "",
+                value: qS[0],
+                onChange: function(e) {
+                  qS[1](e.target.value);
+                },
+                onKeyDown: function(e) {
+                  if (e.key === "Enter") {
+                    load();
+                    stage.close("vault-secret-filter");
+                  }
+                }
+              }),
+              h(
+                "div",
+                { className: "wbv-filter-sheet-row" },
+                h(SearchPicker, {
+                  h,
+                  React,
+                  mode: "multi",
+                  selectAll: true,
+                  label: "\u7C7B\u578B",
+                  title: "\u51ED\u636E\u7C7B\u578B",
+                  items: KIND_ITEMS,
+                  selected: pickedKinds,
+                  autoFocus: false,
+                  classes: { root: "wbv-filter", btn: "wbv-filter-btn", btnOn: "on", menu: "wbv-filter-menu" },
+                  texts: {
+                    all: "\u51ED\u636E\u7C7B\u578B",
+                    selected: "\u5DF2\u9009",
+                    clear: "\u6E05\u7A7A",
+                    selectAll: "\u5168\u9009",
+                    searchPlaceholder: "\u641C\u7D22\u7C7B\u578B",
+                    empty: "\u6CA1\u6709\u53EF\u9009\u7C7B\u578B",
+                    noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u7C7B\u578B",
+                    noMore: "\u5171 " + K.CREATABLE_KINDS.length + " \u79CD\u7C7B\u578B"
+                  },
+                  onChange: function(next) {
+                    kindsS[1](next);
+                  }
+                })
+              )
+            );
+          },
+          footer: function() {
+            return h(
+              "div",
+              { className: "wbv-sheet-foot" },
+              h(C.Btn, { h, onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0", { short: true })),
+              h(C.Btn, { h, onClick: function() {
+                qS[1]("");
+                load();
+              } }, "\u6E05\u7A7A\u641C\u7D22"),
+              h(C.Btn, {
+                h,
+                kind: "primary",
+                onClick: function() {
+                  load();
+                  stage.close("vault-secret-filter");
+                }
+              }, "\u5E94\u7528")
+            );
+          }
         });
       }
       React.useEffect(function() {
@@ -4980,7 +5070,15 @@ var require_secrets = __commonJS({
         h(P.PageHead, {
           h,
           count: listS[0].loading ? "" : visibleRows.length + " \u6761\u51ED\u636E",
-          actions: [
+          // 窄档页头只留「一个入口 + 一个主操作」：搜索与类型筛选进底部抽屉，
+          // 刷新也一并收进去——主平面上不许再出现第二行工具条。
+          actions: narrow ? [
+            h(C.Btn, { h, key: "filter", onClick: openFilters }, iconLabel(h, SearchIcon, "\u641C\u7D22\u4E0E\u7B5B\u9009")),
+            locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
+              askUnlock("");
+            } }, iconLabel(h, Unlock, "\u89E3\u9501", { short: true })) : null,
+            h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E", { short: true }))
+          ] : [
             h(C.Btn, { h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "\u5237\u65B0", { short: true })),
             locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
               askUnlock("");
@@ -4988,7 +5086,7 @@ var require_secrets = __commonJS({
             h(C.Btn, { h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus2, "\u65B0\u589E\u51ED\u636E", { short: true }))
           ]
         }),
-        h(
+        narrow ? null : h(
           P.Toolbar,
           { h },
           h(P.Input, {
@@ -6739,7 +6837,7 @@ var GLYPHS = ICONSET.ICONS;
   });
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.9.0",
+    version: "0.9.1",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

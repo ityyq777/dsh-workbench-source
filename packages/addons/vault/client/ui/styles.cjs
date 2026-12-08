@@ -258,9 +258,18 @@ module.exports = [
   /* ---------- 窄屏（宿主 display 事实层：data-wb-lt*，存在即窄，不用 @media） ---------- */
   ":where([data-wb-lt900]) .wbv-split{grid-template-columns:minmax(0,1fr)}",
   ":where([data-wb-lt900]) .wbv-list{position:static;max-height:none;flex:1 1 auto}",
-  ":where([data-wb-lt900]) .wbv-head{flex-direction:column;align-items:stretch}",
-  ":where([data-wb-lt900]) .wbv-head-actions{justify-content:flex-start}",
+  // 窄档页头必须是一行：标题在左、一个入口加一个主操作在右。原来这里改 column，
+  // 屏幕上方会多出一条只放按钮的空行，正是「桌面布局压扁」的老毛病。
+  ":where([data-wb-lt900]) .wbv-head{flex-direction:row;align-items:center;gap:8px;flex-wrap:nowrap}",
+  ":where([data-wb-lt900]) .wbv-head-main{min-width:0}",
+  ":where([data-wb-lt900]) .wbv-title-row{flex-wrap:nowrap;min-width:0}",
+  ":where([data-wb-lt900]) .wbv-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ":where([data-wb-lt900]) .wbv-head-actions{margin-inline-start:auto;flex-wrap:nowrap;justify-content:flex-end}",
   ":where([data-wb-lt900]) .wbv-toolbar>.wbv-search{flex:1 1 100%;width:100%}",
+  // 搜索与筛选抽屉内部：单列、留出底部安全区，主操作交给面板 footer。
+  ".wbv-filter-sheet{display:flex;flex-direction:column;gap:10px;padding:4px 0 6px}",
+  ".wbv-filter-sheet-row{display:flex;flex-wrap:wrap;gap:8px}",
+  ".wbv-sheet-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
   /* 窄档详情是一个整屏面板：内容自己滚，返回键与标题固定在面板头。 */
   ":where([data-wb-lt900]) .wbv-detail{padding:12px 14px 4px}",
   ":where([data-wb-lt600]) .wbv-sub{display:none}",

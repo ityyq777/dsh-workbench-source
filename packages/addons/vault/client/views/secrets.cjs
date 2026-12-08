@@ -28,6 +28,7 @@ var Pencil = GLYPHS["pencil"];
 var Trash = GLYPHS["trash-2"];
 var KeyIcon = GLYPHS["key-round"];
 var Folders = GLYPHS["folder"];
+var SearchIcon = GLYPHS["search"];
 
 var K = require("../ui/kinds.cjs");
 var KIND_LABEL = K.KIND_LABEL;
@@ -106,6 +107,68 @@ module.exports = function SecretsView(props) {
     }).catch(function (e) {
       if (inflight.seq !== seq) return;
       listS[1]({ loading: false, rows: [], error: C.errText(e) });
+    });
+  }
+
+  /**
+   * 窄档的搜索与类型筛选收进底部抽屉：主平面只留「一行标题 + 一个主操作」。
+   * 抽屉里的输入与多选直接写同一份状态，点「应用」只负责重新取数并收起，不另存草稿，
+   * 免得出现「抽屉关了筛选却没生效」的两套真值。
+   */
+  function openFilters() {
+    stage.open({
+      id: "vault-secret-filter",
+      kind: "bottom",
+      title: "搜索与筛选",
+      dismissible: true,
+      maskLabel: "关闭搜索与筛选",
+      render: function () {
+        return h("div", { className: "wbv-filter-sheet" },
+          h(P.Input, {
+            h: h,
+            className: "wbv-search",
+            placeholder: "搜索名称、备注或凭据集",
+            "aria-label": "搜索凭据",
+            "data-autofocus": "",
+            value: qS[0],
+            onChange: function (e) { qS[1](e.target.value); },
+            onKeyDown: function (e) { if (e.key === "Enter") { load(); stage.close("vault-secret-filter"); } },
+          }),
+          h("div", { className: "wbv-filter-sheet-row" },
+            h(SearchPicker, {
+              h: h,
+              React: React,
+              mode: "multi",
+              selectAll: true,
+              label: "类型",
+              title: "凭据类型",
+              items: KIND_ITEMS,
+              selected: pickedKinds,
+              autoFocus: false,
+              classes: { root: "wbv-filter", btn: "wbv-filter-btn", btnOn: "on", menu: "wbv-filter-menu" },
+              texts: {
+                all: "凭据类型",
+                selected: "已选",
+                clear: "清空",
+                selectAll: "全选",
+                searchPlaceholder: "搜索类型",
+                empty: "没有可选类型",
+                noMatch: "没有匹配的类型",
+                noMore: "共 " + K.CREATABLE_KINDS.length + " 种类型",
+              },
+              onChange: function (next) { kindsS[1](next); },
+            })));
+      },
+      footer: function () {
+        return h("div", { className: "wbv-sheet-foot" },
+          h(C.Btn, { h: h, onClick: load }, iconLabel(h, Refresh, "刷新", { short: true })),
+          h(C.Btn, { h: h, onClick: function () { qS[1](""); load(); } }, "清空搜索"),
+          h(C.Btn, {
+            h: h,
+            kind: "primary",
+            onClick: function () { load(); stage.close("vault-secret-filter"); },
+          }, "应用"));
+      },
     });
   }
 
@@ -447,46 +510,56 @@ module.exports = function SecretsView(props) {
     h(P.PageHead, {
       h: h,
       count: listS[0].loading ? "" : visibleRows.length + " 条凭据",
-      actions: [
-        h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新", { short: true })),
-        locked ? h(C.Btn, { h: h, key: "unlock", kind: "primary", onClick: function () { askUnlock(""); } }, iconLabel(h, Unlock, "解锁", { short: true })) : null,
-        h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据", { short: true })),
-      ],
+      // 窄档页头只留「一个入口 + 一个主操作」：搜索与类型筛选进底部抽屉，
+      // 刷新也一并收进去——主平面上不许再出现第二行工具条。
+      actions: narrow
+        ? [
+            h(C.Btn, { h: h, key: "filter", onClick: openFilters }, iconLabel(h, SearchIcon, "搜索与筛选")),
+            locked ? h(C.Btn, { h: h, key: "unlock", kind: "primary", onClick: function () { askUnlock(""); } }, iconLabel(h, Unlock, "解锁", { short: true })) : null,
+            h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据", { short: true })),
+          ]
+        : [
+            h(C.Btn, { h: h, key: "refresh", onClick: load }, iconLabel(h, Refresh, "刷新", { short: true })),
+            locked ? h(C.Btn, { h: h, key: "unlock", kind: "primary", onClick: function () { askUnlock(""); } }, iconLabel(h, Unlock, "解锁", { short: true })) : null,
+            h(C.Btn, { h: h, key: "create", kind: "primary", onClick: startCreate }, iconLabel(h, Plus, "新增凭据", { short: true })),
+          ],
     }),
-    h(P.Toolbar, { h: h },
-      h(P.Input, {
-        h: h,
-        className: "wbv-search",
-        placeholder: "搜索名称、备注或凭据集",
-        "aria-label": "搜索凭据",
-        value: qS[0],
-        onChange: function (e) { qS[1](e.target.value); },
-        onKeyDown: function (e) { if (e.key === "Enter") load(); },
-      }),
-      h(SearchPicker, {
-        h: h,
-        React: React,
-        mode: "multi",
-        selectAll: true,
-        label: "类型",
-        title: "凭据类型",
-        items: KIND_ITEMS,
-        selected: pickedKinds,
-        autoFocus: false,
-        classes: { root: "wbv-filter", btn: "wbv-filter-btn", btnOn: "on", menu: "wbv-filter-menu" },
-        texts: {
-          all: "凭据类型",
-          selected: "已选",
-          clear: "清空",
-          selectAll: "全选",
-          searchPlaceholder: "搜索类型",
-          empty: "没有可选类型",
-          noMatch: "没有匹配的类型",
-          noMore: "共 " + K.CREATABLE_KINDS.length + " 种类型",
-        },
-        onChange: function (next) { kindsS[1](next); },
-      }),
-      h("span", { className: "wbv-toolbar-tail" })),
+    narrow
+      ? null
+      : h(P.Toolbar, { h: h },
+        h(P.Input, {
+          h: h,
+          className: "wbv-search",
+          placeholder: "搜索名称、备注或凭据集",
+          "aria-label": "搜索凭据",
+          value: qS[0],
+          onChange: function (e) { qS[1](e.target.value); },
+          onKeyDown: function (e) { if (e.key === "Enter") load(); },
+        }),
+        h(SearchPicker, {
+          h: h,
+          React: React,
+          mode: "multi",
+          selectAll: true,
+          label: "类型",
+          title: "凭据类型",
+          items: KIND_ITEMS,
+          selected: pickedKinds,
+          autoFocus: false,
+          classes: { root: "wbv-filter", btn: "wbv-filter-btn", btnOn: "on", menu: "wbv-filter-menu" },
+          texts: {
+            all: "凭据类型",
+            selected: "已选",
+            clear: "清空",
+            selectAll: "全选",
+            searchPlaceholder: "搜索类型",
+            empty: "没有可选类型",
+            noMatch: "没有匹配的类型",
+            noMore: "共 " + K.CREATABLE_KINDS.length + " 种类型",
+          },
+          onChange: function (next) { kindsS[1](next); },
+        }),
+        h("span", { className: "wbv-toolbar-tail" })),
 
     locked
       ? h(N.Notice, { h: h, kind: "error", text: "保险箱已锁定：新增、编辑和查看明文都需要先用主口令解锁。点右上角「解锁」，或直接保存时按提示解锁。" })
