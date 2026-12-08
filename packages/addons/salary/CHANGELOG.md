@@ -1,7 +1,32 @@
 # 工资插件 CHANGELOG
 
-> 包名：`dsh-workbench-salary`；当前版本：0.4.32（以 `package.json` 为准）。
+> 包名：`dsh-workbench-salary`；当前版本：0.4.33（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.33 — 2026-12-08
+
+- 「一个壳按宽度改结构」改成「一个尺寸段一个变体一个独立壳」：`views[].display` 分四档宽度
+  `narrow`（≤519）/`compact`（≤759）/`mid`（≤899）/宽档不声明，另保留矮屏 `short`
+  （`maxHeight: 560` + `minWidth: 760`）。宽度档按从宽到窄书写，同分时后写者胜；
+  `short` 用两个叶子拿 2 分，可压过宽度档，而在 390 宽时自动让位窄壳。
+- `records` 拆成五个独立壳：`records.cjs`（八列表格）、`records/mid.cjs`（六列）、
+  `records/short.cjs`（五列 + 紧凑顶栏）、`records/compact.cjs`（两列卡片 + 底部抽屉）、
+  `records/narrow.cjs`（单列卡片 + 整屏抽屉）；`stats` 拆成四个：宽档 `stats.cjs`、
+  `stats/mid.cjs`（三列 KPI）、`stats/compact.cjs`（两列 KPI + 工具条）、
+  `stats/narrow.cjs`（顶栏 + 抽屉 + 两列 KPI）。所有变体的 `component` 互不相同。
+- 状态提到壳之上：`views/store.cjs` 提供模块级 store，`records/store.cjs` 与
+  `stats/store.cjs` 持有年份/筛选/选中/表单/滚动/抽屉栈/图表开关，壳只订阅；
+  换档不重发 `salary.status` / `salary.recordList` / `salary.stats`，不丢选中与筛选。
+- 共用部件抽出：记录页的表格、卡片流、工具条、顶栏、详情、空态、表单、筛选与抽屉分别放在
+  `records/parts.cjs`、`records/form.cjs`、`records/filter.cjs`、`records/drawers.cjs`、
+  `records/frame.cjs`；统计页的九段图表、工具条、抽屉与页面骨架放在 `stats/sections.cjs`、
+  `stats/toolbar.cjs`、`stats/panels.cjs`、`stats/frame.cjs`。各文件均 ≤600 行。
+- 样式只留像素差异：删掉 `@container wbsal (max-width:1100px)`，`@container` 内的
+  `grid-template-columns`/`flex-direction`/`flex-wrap`/`display:none` 全部搬进
+  `.wbsal-shell-*` 类名；新增 `.wbsal-detail-2/4`、`.wbsal-kpis-3`、`.wbsal-cards-2`。
+  表格与卡片金额仍为右对齐 + `tabular-nums`。
+- 回归测试重写为真渲染契约：变体互异与顺序、899/759/519 边界、844×390 落到 `short`、
+  390 两张卡片、1356 八列表格、抽屉形态与换壳不重发请求。
 
 ## 0.4.32 — 2026-12-08
 

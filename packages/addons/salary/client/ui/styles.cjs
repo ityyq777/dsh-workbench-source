@@ -25,12 +25,11 @@ var PAGE = [
   ".wbsal-toolbar-end{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
   ".wbsal-toolbar-end .wbsal-toolbar-count{margin-left:0}",
   /* 窄档工具条：年度常驻 + 筛选按钮（带角标）+ 记账一行；两个筛选下拉在宽档直接露出。 */
-  ".wbsal-filter-open{display:none;align-items:center;gap:6px;white-space:nowrap}",
   ".wbsal-filter-count{font-variant-numeric:tabular-nums;font-weight:600}",
   ".wbsal-year{width:96px;flex:0 0 auto}",
   ".wbsal-year .wbsal-field{width:100%}",
   ".wbsal-year .wbsal-input{width:100%;min-width:0}",
-  ".wbsal-chips{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:0 2px}",
+  ".wbsal-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 2px}",
   ".wbsal-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 9px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-surface);font-size:11.5px;line-height:1.6;color:inherit}",
   ".wbsal-chip-x{appearance:none;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:13px;line-height:1;padding:2px 5px;border-radius:999px;cursor:pointer}",
   ".wbsal-chip-x:hover{background:color-mix(in srgb,var(--wb-danger) 12%,transparent);color:var(--wb-danger)}",
@@ -40,6 +39,8 @@ var PAGE = [
   ".wbsal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:12px}",
   // 金额型 KPI 在 compact/narrow 固定两列：档级由宿主变体给出（.wbsal-kpis-2），不再靠容器查询改列数。
   ".wbsal-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
+  // 中档三列：列数由壳类名决定，不写进容器查询。
+  ".wbsal-kpis-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}",
   ".wbsal-card{border:1px solid var(--wb-border);border-radius:12px;padding:14px 16px;background:var(--wb-card);box-sizing:border-box;min-width:0}",
   ".wbsal-kpi{display:flex;flex-direction:column;gap:2px}",
   ".wbsal-kpi-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}",
@@ -94,7 +95,10 @@ var PAGE = [
   ".wbsal-caret{display:inline-block;width:14px;color:var(--wb-muted);transition:transform .15s}",
   ".wbsal-record-row.open .wbsal-caret{transform:rotate(90deg)}",
   ".wbsal-detail-cell{padding:0 14px 16px !important;background:color-mix(in srgb,var(--wb-accent) 4%,transparent)}",
-  ".wbsal-detail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}",
+  ".wbsal-detail{display:grid;gap:16px 24px}",
+  // 详情列数同样按壳给类名：宽档四列、中/矮档两列、抽屉单列。
+  ".wbsal-detail-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
+  ".wbsal-detail-4{grid-template-columns:repeat(4,minmax(0,1fr))}",
   ".wbsal-detail-block{display:flex;flex-direction:column;gap:6px;min-width:0}",
   ".wbsal-group-title{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--wb-muted);text-transform:uppercase}",
   ".wbsal-fields{display:flex;flex-direction:column;gap:5px;font-size:12px}",
@@ -291,7 +295,10 @@ var PAGE = [
   ".wbsal-topbar-year{white-space:nowrap;font-variant-numeric:tabular-nums}",
   ".wbsal-topbar-more{flex:none;width:34px;height:34px;justify-content:center;font-size:16px;line-height:1}",
   /* 卡片流：一张卡只讲一件事（这一笔实发多少），点整张卡进抽屉看全部字段。 */
-  ".wbsal-cards{display:flex;flex-direction:column;gap:8px;padding:6px 12px 0}",
+  ".wbsal-cards-wrap{display:flex;flex-direction:column;gap:12px;padding:6px 12px 0}",
+  ".wbsal-cards{display:flex;flex-direction:column;gap:8px}",
+  // 紧凑档两列卡片：结构差异挂在壳类名下，容器查询不再改列数。
+  ".wbsal-shell-compact .wbsal-cards-2 .wbsal-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}",
   ".wbsal-card-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);color:inherit;font:inherit;text-align:left;cursor:pointer}",
   ".wbsal-card-item:hover{background:var(--wb-surface)}",
   ".wbsal-card-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
@@ -312,26 +319,24 @@ var PAGE = [
   ".wbsal-drawer-info{font-size:12px;line-height:1.6;color:var(--wb-muted)}",
   ".wbsal-drawer-actions{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + var(--wb-safe-bottom,0px))}",
   ".wbsal-drawer-actions .wbsal-btn{flex:1;min-height:44px;justify-content:center}",
-  /* 结构不再由 CSS 决定：渲染哪棵树（宽档表格 / 窄档卡片流、顶栏一行）只看宿主解析出的
-     views[].display 变体，组件读 props.variant（见 client.src.cjs 与 views/records.cjs）。
-     下面这两段 @container 只留像素细节——留白、字号、间距、图表高度、点击区、
-     抽屉与弹窗的铺满方式；判定阈值与声明同档（759 / 519），不再另立第二套数字。 */
-  "@container wbsal (max-width:1100px){.wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+  /* 结构差异按壳落地：渲染哪棵树只看宿主解析出的 views[].display 变体（client.src.cjs），
+     这里只给命中同一个壳的类名补结构规则。@container 里只留像素差异——留白、字号、
+     间距、图表高度、点击区与弹窗铺满方式，不再改列数、主轴、折行或显隐。 */
+  ".wbsal-shell-narrow .wbsal-section-head,.wbsal-shell-compact .wbsal-section-head{flex-wrap:wrap}",
+  ".wbsal-shell-narrow .wbsal-detail-foot,.wbsal-shell-compact .wbsal-detail-foot{flex-direction:column;align-items:flex-start}",
+  ".wbsal-shell-narrow .wbsal-empty-actions,.wbsal-shell-compact .wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}",
+  ".wbsal-shell-narrow .wbsal-chips,.wbsal-shell-compact .wbsal-chips{flex-wrap:wrap}",
+  ".wbsal-shell-narrow .wbsal-comp-row,.wbsal-shell-compact .wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}",
   "@container wbsal (max-width:759px){"
     + ".wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}"
     + ".wbsal-chart{height:170px}"
-    + ".wbsal-detail-foot{flex-direction:column;align-items:flex-start}"
     + ".wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}"
-    + ".wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}"
     + ".wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}"
     // 遮罩不再自己滚（第三层滚动），也不再吃水平内边距：18px×2 加上共享窄档
     // calc(100vw-16px) 的对话框，在 390 视口正好多出 20px，这是一期实测到的横向溢出。
     + ".wbsal-mask{padding:0;overflow:hidden;align-items:center}"
     + ".wbsal-modal.wbsal-modal{width:100%;max-width:none;margin:0}"
     + ".wbsal-form-modal .wbctl-dialog-foot{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}"
-    + ".wbsal-section-head{flex-wrap:wrap}"
-    + ".wbsal-metric-wrap,.wbsal-chips{flex-wrap:wrap}"
-    + ".wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}"
     + "}",
   // ≤519：提示卡收窄并做左右钳制；卡片金额保持 tabular-nums 右对齐。
   "@container wbsal (max-width:519px){"

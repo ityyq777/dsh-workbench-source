@@ -13,12 +13,14 @@ var base = require("../../../lib/client-common.cjs")("wbsal");
  * 与 packages/addons/lib/display-variants.cjs）；插件侧只读宿主下发的 props.variant，
  * 不再自己 getBoundingClientRect + ResizeObserver 测宽，也不留第二套数字阈值。
  *
- * narrow（≤519）→ 手机单列；compact（≤759）→ 桌面窄面板；short（矮屏，maxHeight 560）→ 与 compact
- * 同档，纵向空间不够时不用表格；其余（含没命中变体的 "default"）→ 宽档。
+ * 一个尺寸段一个独立壳：narrow（≤519）、compact（≤759）、mid（≤899）、short（矮屏）
+ * 各有自己的壳文件与类名；其余（含没命中变体的 "default"）就是宽档。
  */
 function levelOf(variant) {
   if (variant === "narrow") return "narrow";
-  if (variant === "compact" || variant === "short") return "compact";
+  if (variant === "compact") return "compact";
+  if (variant === "mid") return "mid";
+  if (variant === "short") return "short";
   return "wide";
 }
 

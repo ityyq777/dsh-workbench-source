@@ -4,8 +4,8 @@
  * 改动只落本地 draft，点底栏按钮才提交——避免每点一次筛选就发一次请求；
  * 关掉面板不改筛选。宽档工具条上的下拉仍直接改筛选，两条路径共用同一个 setFilters。
  */
-var sheet = require("../../../lib/sheet.cjs");
-var F = require("../ui/fields.cjs");
+var sheet = require("../../../../lib/sheet.cjs");
+var F = require("../../ui/fields.cjs");
 
 var CYCLE_OPTIONS = [
   { value: "", label: "全部" },

@@ -24,10 +24,17 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
   // 注册壳只覆盖自己负责的 h / React / title / lang（见 packages/addons/lib/view-props.cjs）。
   // 手写白名单曾把 display 吃掉，导致窄面板里视图读不到形态、整条窄档断链。
   var withProps = require("../../lib/view-props.cjs")(h, React, host.Slot);
-  // 两个入口组件各只造一次：所有变体都指回同一个组件，组件内部按 props.variant 挑壳。
-  // 分别指向不同壳会把状态与数据一起清掉（tasks 的窄档白屏事故就是这么来的）。
-  var StatsView = withProps(require("./views/stats.cjs"), "统计");
-  var RecordsView = withProps(require("./views/records.cjs"), "记录");
+  // 一个尺寸段一个独立壳：每条变体指向自己的组件文件，状态在模块级 store 里跨壳共享。
+  // 所有壳都在同一个 views/<域>/ 目录下按壳拆文件，换档只换壳，不重取数据、不丢选中。
+  var StatsWide = withProps(require("./views/stats.cjs"), "统计");
+  var StatsMid = withProps(require("./views/stats/mid.cjs"), "统计");
+  var StatsCompact = withProps(require("./views/stats/compact.cjs"), "统计");
+  var StatsNarrow = withProps(require("./views/stats/narrow.cjs"), "统计");
+  var RecordsWide = withProps(require("./views/records.cjs"), "记录");
+  var RecordsMid = withProps(require("./views/records/mid.cjs"), "记录");
+  var RecordsCompact = withProps(require("./views/records/compact.cjs"), "记录");
+  var RecordsNarrow = withProps(require("./views/records/narrow.cjs"), "记录");
+  var RecordsShort = withProps(require("./views/records/short.cjs"), "记录");
   // 样式模块可能返回数组（基础样式层），统一交给共享注入器规范化，避免逗号拼接成非法 CSS。
   var injectStyles = require("../../lib/inject-styles.cjs");
   function ensureStyles() {
@@ -40,23 +47,26 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
     icon: GLYPHS["wallet"],
     views: [
       {
-        id: "stats", icon: tabIcon("stats"), title: { zh: "统计", en: "Stats" }, component: StatsView,
-        // 形态声明：两条谓词都是单叶 maxWidth，具体度相同，引擎同分取后写者。
-        // 所以 compact(759) 写在 narrow(519) 前面，≤519 才会落到 narrow；两个都指向同一个入口组件。
+        id: "stats", icon: tabIcon("stats"), title: { zh: "统计", en: "Stats" }, component: StatsWide,
+        // 宽度三档：谓词都是单叶 maxWidth，具体度相同，引擎同分取后写者。
+        // 因此从宽到窄依次书写，≤519 才会落到 narrow。
         display: [
-          { id: "compact", when: { maxWidth: 759 }, component: StatsView },
-          { id: "narrow", when: { maxWidth: 519 }, component: StatsView },
+          { id: "mid", when: { maxWidth: 899 }, component: StatsMid },
+          { id: "compact", when: { maxWidth: 759 }, component: StatsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: StatsNarrow },
         ],
       },
       {
-        id: "records", icon: tabIcon("records"), title: { zh: "记录", en: "Records" }, component: RecordsView,
-        // 同上：宽度 ≤519 时 compact 与 narrow 同时命中，靠声明顺序让 narrow 胜出。
-        // 另加一条 short（矮屏）：手机横屏 844×390、矮窗 1280×520 都只有三百来像素高，
-        // 三列表格连同月头只剩两行可见，因此矮屏同样走卡片流；参数上它落在 compact 档。
+        id: "records", icon: tabIcon("records"), title: { zh: "记录", en: "Records" }, component: RecordsWide,
+        // short 是「矮屏」而不是「窄屏」：手机横屏 844×390 与矮窗 1280×520 宽度都不小，
+        // 但高度只剩三百来像素，表格连同月头只能露出两行。用 maxHeight+minWidth 两叶拿到 2 分，
+        // 同分时压过宽度档；宽度不足 760 时 short 不命中，让位给 compact/narrow 的卡片流。
+        // 宽度档仍按从宽到窄书写，窄档最后写，保证 ≤519 命中 narrow。
         display: [
-          { id: "short", when: { maxHeight: 560 }, component: RecordsView },
-          { id: "compact", when: { maxWidth: 759 }, component: RecordsView },
-          { id: "narrow", when: { maxWidth: 519 }, component: RecordsView },
+          { id: "short", when: { maxHeight: 560, minWidth: 760 }, component: RecordsShort },
+          { id: "mid", when: { maxWidth: 899 }, component: RecordsMid },
+          { id: "compact", when: { maxWidth: 759 }, component: RecordsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: RecordsNarrow },
         ],
       },
     ],

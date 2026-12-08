@@ -176,8 +176,9 @@ const problems = [];
 // 记一笔/编辑工资的弹窗外壳由 lib/staged-dialog.cjs（内含 overlay.cjs）渲染（本测试的迷你 React
 // 不展开函数组件，所以改成对源码契约的断言：外壳工厂 + 插件自己的 mask/dialog 类名）。
 {
-  const recordsSrc = require("node:fs").readFileSync(ROOT + "packages/addons/salary/client/views/records.cjs", "utf8");
-  for (const needle of ['lib/staged-dialog.cjs', 'createStagedDialog({', 'maskClass: "wbsal-mask"', 'dialogClass: "wbsal-modal"', 'onClose: saving ? null : closeForm']) {
+  // 拆壳后弹窗外壳落在 records/form.cjs（纯部件），宽档壳只负责拼结构。
+  const recordsSrc = readFileSync(ROOT + "packages/addons/salary/client/views/records/form.cjs", "utf8");
+  for (const needle of ['lib/staged-dialog.cjs', 'createStagedDialog({', 'maskClass: "wbsal-mask"', 'dialogClass: "wbsal-modal"', 'onClose: state.saving ? null : actions.closeForm']) {
     if (!recordsSrc.includes(needle)) problems.push("records.cjs 没接入共享弹窗外壳：" + needle);
   }
 }
@@ -246,10 +247,12 @@ for (const [id, file, title, expected] of checks) {
       if (node.props.ariaLabel === F.LABELS.performanceBonus) assert.equal(node.props.min, undefined, "绩效奖惩允许负数");
       else assert.equal(node.props.min, 0, "其余金额不允许负数");
     }
-    const recordsSrc = readFileSync(ROOT + "packages/addons/salary/client/views/records.cjs", "utf8");
-    assert.ok(!/type:\s*"number"/.test(recordsSrc), "records.cjs 不再用原生 number 输入");
-    assert.ok(recordsSrc.includes("firstBadAmount"), "保存前逐项复核金额合法性");
-    assert.ok(recordsSrc.includes("moneyInvalid"), "存在非法金额时禁用保存");
+    const formSrc = readFileSync(ROOT + "packages/addons/salary/client/views/records/form.cjs", "utf8");
+    assert.ok(!/type:\s*"number"/.test(formSrc), "表单不再用原生 number 输入");
+    assert.ok(formSrc.includes("NumberField"), "金额项走共享数字控件");
+    const submitSrc = readFileSync(ROOT + "packages/addons/salary/client/views/records/store.cjs", "utf8");
+    assert.ok(submitSrc.includes("firstBadAmount"), "保存前逐项复核金额合法性");
+    assert.ok(formSrc.includes("validate:") && formSrc.includes("firstBadAmount"), "非法金额阻断保存（共享外壳按 validate 结果禁用）");
   }
   for (const klass of expected) if (!found.has(klass)) problems.push(id + " 没渲染出 ." + klass);
   if (JSON.stringify(tree).includes("undefined")) problems.push(id + " 渲染结果含 undefined 文本");

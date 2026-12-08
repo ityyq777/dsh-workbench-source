@@ -684,12 +684,11 @@ var require_styles = __commonJS({
       ".wbsal-toolbar-end{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
       ".wbsal-toolbar-end .wbsal-toolbar-count{margin-left:0}",
       /* 窄档工具条：年度常驻 + 筛选按钮（带角标）+ 记账一行；两个筛选下拉在宽档直接露出。 */
-      ".wbsal-filter-open{display:none;align-items:center;gap:6px;white-space:nowrap}",
       ".wbsal-filter-count{font-variant-numeric:tabular-nums;font-weight:600}",
       ".wbsal-year{width:96px;flex:0 0 auto}",
       ".wbsal-year .wbsal-field{width:100%}",
       ".wbsal-year .wbsal-input{width:100%;min-width:0}",
-      ".wbsal-chips{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:0 2px}",
+      ".wbsal-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 2px}",
       ".wbsal-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 9px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-surface);font-size:11.5px;line-height:1.6;color:inherit}",
       ".wbsal-chip-x{appearance:none;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:13px;line-height:1;padding:2px 5px;border-radius:999px;cursor:pointer}",
       ".wbsal-chip-x:hover{background:color-mix(in srgb,var(--wb-danger) 12%,transparent);color:var(--wb-danger)}",
@@ -698,6 +697,8 @@ var require_styles = __commonJS({
       ".wbsal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:12px}",
       // 金额型 KPI 在 compact/narrow 固定两列：档级由宿主变体给出（.wbsal-kpis-2），不再靠容器查询改列数。
       ".wbsal-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
+      // 中档三列：列数由壳类名决定，不写进容器查询。
+      ".wbsal-kpis-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}",
       ".wbsal-card{border:1px solid var(--wb-border);border-radius:12px;padding:14px 16px;background:var(--wb-card);box-sizing:border-box;min-width:0}",
       ".wbsal-kpi{display:flex;flex-direction:column;gap:2px}",
       ".wbsal-kpi-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}",
@@ -750,7 +751,10 @@ var require_styles = __commonJS({
       ".wbsal-caret{display:inline-block;width:14px;color:var(--wb-muted);transition:transform .15s}",
       ".wbsal-record-row.open .wbsal-caret{transform:rotate(90deg)}",
       ".wbsal-detail-cell{padding:0 14px 16px !important;background:color-mix(in srgb,var(--wb-accent) 4%,transparent)}",
-      ".wbsal-detail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}",
+      ".wbsal-detail{display:grid;gap:16px 24px}",
+      // 详情列数同样按壳给类名：宽档四列、中/矮档两列、抽屉单列。
+      ".wbsal-detail-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
+      ".wbsal-detail-4{grid-template-columns:repeat(4,minmax(0,1fr))}",
       ".wbsal-detail-block{display:flex;flex-direction:column;gap:6px;min-width:0}",
       ".wbsal-group-title{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--wb-muted);text-transform:uppercase}",
       ".wbsal-fields{display:flex;flex-direction:column;gap:5px;font-size:12px}",
@@ -937,7 +941,10 @@ var require_styles = __commonJS({
       ".wbsal-topbar-year{white-space:nowrap;font-variant-numeric:tabular-nums}",
       ".wbsal-topbar-more{flex:none;width:34px;height:34px;justify-content:center;font-size:16px;line-height:1}",
       /* 卡片流：一张卡只讲一件事（这一笔实发多少），点整张卡进抽屉看全部字段。 */
-      ".wbsal-cards{display:flex;flex-direction:column;gap:8px;padding:6px 12px 0}",
+      ".wbsal-cards-wrap{display:flex;flex-direction:column;gap:12px;padding:6px 12px 0}",
+      ".wbsal-cards{display:flex;flex-direction:column;gap:8px}",
+      // 紧凑档两列卡片：结构差异挂在壳类名下，容器查询不再改列数。
+      ".wbsal-shell-compact .wbsal-cards-2 .wbsal-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}",
       ".wbsal-card-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);color:inherit;font:inherit;text-align:left;cursor:pointer}",
       ".wbsal-card-item:hover{background:var(--wb-surface)}",
       ".wbsal-card-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
@@ -958,12 +965,15 @@ var require_styles = __commonJS({
       ".wbsal-drawer-info{font-size:12px;line-height:1.6;color:var(--wb-muted)}",
       ".wbsal-drawer-actions{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + var(--wb-safe-bottom,0px))}",
       ".wbsal-drawer-actions .wbsal-btn{flex:1;min-height:44px;justify-content:center}",
-      /* 结构不再由 CSS 决定：渲染哪棵树（宽档表格 / 窄档卡片流、顶栏一行）只看宿主解析出的
-         views[].display 变体，组件读 props.variant（见 client.src.cjs 与 views/records.cjs）。
-         下面这两段 @container 只留像素细节——留白、字号、间距、图表高度、点击区、
-         抽屉与弹窗的铺满方式；判定阈值与声明同档（759 / 519），不再另立第二套数字。 */
-      "@container wbsal (max-width:1100px){.wbsal-detail{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      "@container wbsal (max-width:759px){.wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}.wbsal-chart{height:170px}.wbsal-detail-foot{flex-direction:column;align-items:flex-start}.wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}.wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}.wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}.wbsal-mask{padding:0;overflow:hidden;align-items:center}.wbsal-modal.wbsal-modal{width:100%;max-width:none;margin:0}.wbsal-form-modal .wbctl-dialog-foot{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}.wbsal-section-head{flex-wrap:wrap}.wbsal-metric-wrap,.wbsal-chips{flex-wrap:wrap}.wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}}",
+      /* 结构差异按壳落地：渲染哪棵树只看宿主解析出的 views[].display 变体（client.src.cjs），
+         这里只给命中同一个壳的类名补结构规则。@container 里只留像素差异——留白、字号、
+         间距、图表高度、点击区与弹窗铺满方式，不再改列数、主轴、折行或显隐。 */
+      ".wbsal-shell-narrow .wbsal-section-head,.wbsal-shell-compact .wbsal-section-head{flex-wrap:wrap}",
+      ".wbsal-shell-narrow .wbsal-detail-foot,.wbsal-shell-compact .wbsal-detail-foot{flex-direction:column;align-items:flex-start}",
+      ".wbsal-shell-narrow .wbsal-empty-actions,.wbsal-shell-compact .wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}",
+      ".wbsal-shell-narrow .wbsal-chips,.wbsal-shell-compact .wbsal-chips{flex-wrap:wrap}",
+      ".wbsal-shell-narrow .wbsal-comp-row,.wbsal-shell-compact .wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}",
+      "@container wbsal (max-width:759px){.wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}.wbsal-chart{height:170px}.wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}.wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}.wbsal-mask{padding:0;overflow:hidden;align-items:center}.wbsal-modal.wbsal-modal{width:100%;max-width:none;margin:0}.wbsal-form-modal .wbctl-dialog-foot{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}}",
       // ≤519：提示卡收窄并做左右钳制；卡片金额保持 tabular-nums 右对齐。
       "@container wbsal (max-width:519px){.wbsal-card{padding:12px 14px}.wbsal-kpi strong{font-size:20px}.wbsal-section-head h3{font-size:13px}.wbsal-tip{min-width:148px}.wbsal-tip.is-left{transform:none}.wbsal-card-net{font-size:17px}}"
     ];
@@ -1020,6 +1030,54 @@ var require_view_props = __commonJS({
   }
 });
 
+// packages/addons/salary/client/views/store.cjs
+var require_store = __commonJS({
+  "packages/addons/salary/client/views/store.cjs"(exports2, module2) {
+    "use strict";
+    function create(initial) {
+      var state = initial;
+      var listeners = [];
+      function get() {
+        return state;
+      }
+      function set(patch) {
+        var next = typeof patch === "function" ? Object.assign({}, state, patch(state)) : Object.assign({}, state, patch);
+        if (next === state) return;
+        state = next;
+        var list = listeners.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i]();
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[salary-store] \u8BA2\u9605\u8005\u629B\u9519", error);
+          }
+        }
+      }
+      function subscribe(fn) {
+        listeners.push(fn);
+        return function() {
+          var index = listeners.indexOf(fn);
+          if (index >= 0) listeners.splice(index, 1);
+        };
+      }
+      return { get, set, subscribe };
+    }
+    function useSnapshot(React, store) {
+      var pair = React.useState(0);
+      var bump = pair[1];
+      React.useEffect(function() {
+        return store.subscribe(function() {
+          bump(function(n) {
+            return n + 1;
+          });
+        });
+      }, []);
+      return store.get();
+    }
+    module2.exports = { create, useSnapshot };
+  }
+});
+
 // wb-shared:client-common
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
@@ -1043,143 +1101,824 @@ var require_common = __commonJS({
     var base = require_client_common()("wbsal");
     function levelOf(variant) {
       if (variant === "narrow") return "narrow";
-      if (variant === "compact" || variant === "short") return "compact";
+      if (variant === "compact") return "compact";
+      if (variant === "mid") return "mid";
+      if (variant === "short") return "short";
       return "wide";
     }
     module2.exports = Object.assign({}, base, { levelOf });
   }
 });
 
-// packages/addons/salary/client/ui/fields.cjs
-var require_fields = __commonJS({
-  "packages/addons/salary/client/ui/fields.cjs"(exports2, module2) {
+// packages/addons/salary/client/views/stats/store.cjs
+var require_store2 = __commonJS({
+  "packages/addons/salary/client/views/stats/store.cjs"(exports2, module2) {
     "use strict";
-    var GROUPS = [
-      { id: "income", title: "\u6536\u5165\u9879", hint: "\u8BA1\u5165\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44", keys: ["basePay", "performancePay", "positionPay", "allowance", "performanceBonus", "otherPay", "holidayOvertime"] },
-      { id: "pretax", title: "\u7A0E\u524D\u6263\u6B3E", hint: "\u5148\u4ECE\u6536\u5165\u4E2D\u6263\u9664", keys: ["sickDeduction", "personalDeduction", "otherDeduction"] },
-      { id: "social", title: "\u793E\u4FDD\u4E0E\u4E2A\u7A0E", hint: "\u518D\u4ECE\u5E94\u53D1\u4E2D\u6263\u9664", keys: ["pension", "medical", "unemployment", "housingFund", "incomeTax", "postTaxDeduction"] }
-    ];
-    var EMPLOYMENT_TYPES = [
-      { value: "", label: "\u672A\u8BBE\u7F6E" },
-      { value: "temp", label: "\u4E34\u65F6" },
-      { value: "parttime", label: "\u517C\u804C" },
-      { value: "side", label: "\u5916\u5FEB" },
-      { value: "intern", label: "\u5B9E\u4E60" },
-      { value: "probation", label: "\u8BD5\u7528" },
-      { value: "regular", label: "\u6B63\u5F0F" }
-    ];
-    function employmentLabel(value) {
-      for (var i = 0; i < EMPLOYMENT_TYPES.length; i += 1) {
-        if (EMPLOYMENT_TYPES[i].value === value) return EMPLOYMENT_TYPES[i].label;
+    var storeLib = require_store();
+    var panelHost = require_panel_host();
+    var C = require_common();
+    var DEFAULT_VISIBLE = { netPay: true, grossPay: true, basePay: true, performancePay: true, allowance: true, performanceBonus: true };
+    var DEFAULT_SOCIAL = { pension: true, medical: true, unemployment: true, housingFund: true, incomeTax: true, deductTotal: true };
+    function seedKeyOf(props) {
+      props = props || {};
+      return JSON.stringify([
+        props.initialYear,
+        props.initialBasis,
+        props.initialAmount,
+        props.initialMetric,
+        props.initialVisible,
+        props.initialSocialVisible,
+        props.initialHover,
+        props.initialSocialHover
+      ]);
+    }
+    function seed(api, props) {
+      props = props || {};
+      return {
+        seedKey: seedKeyOf(props),
+        api: api || null,
+        loaded: false,
+        year: props.initialYear || (/* @__PURE__ */ new Date()).getFullYear(),
+        basis: props.initialBasis || "arrival",
+        amount: props.initialAmount || "net",
+        metric: props.initialMetric || "netPay",
+        visible: Object.assign({}, DEFAULT_VISIBLE, props.initialVisible || {}),
+        socialVisible: Object.assign({}, DEFAULT_SOCIAL, props.initialSocialVisible || {}),
+        yearVisible: { total: true, max: true, avg: true },
+        quarterVisible: { total: true, max: true, avg: true },
+        yoyVisible: { now: true, prior: true },
+        // 月度六线用「月份号」，社保与个税也用月份号；年度/季度/同比用行下标。
+        hover: typeof props.initialHover === "number" ? props.initialHover : null,
+        socialHover: typeof props.initialSocialHover === "number" ? props.initialSocialHover : null,
+        yearHover: null,
+        quarterHover: null,
+        yoyHover: null,
+        autoNarrow: false,
+        data: { loading: true, payload: null, error: "", key: "" }
+      };
+    }
+    var bus = storeLib.create(seed(null, null));
+    var panels = panelHost.createStore();
+    var seq = 0;
+    function get() {
+      return bus.get();
+    }
+    function set(patch) {
+      if (patch && typeof patch === "object" && Object.keys(patch).length === 0) return;
+      bus.set(patch);
+    }
+    function load() {
+      var state = get();
+      if (!state.api) return;
+      var key = state.year + "|" + state.basis;
+      var my = ++seq;
+      set({ data: { loading: true, payload: state.data.payload, error: "", key: state.data.key } });
+      C.call(state.api, "salary.stats", { year: state.year, basis: state.basis }).then(function(payload) {
+        if (my !== seq) return;
+        set({ data: { loading: false, payload, error: "", key } });
+      }).catch(function(e) {
+        if (my !== seq) return;
+        set({ data: { loading: false, payload: null, error: C.errText(e), key: "" } });
+      });
+    }
+    function ensure(api, props) {
+      var state = get();
+      if (state.api !== api || state.seedKey !== seedKeyOf(props)) {
+        panels.closeAll();
+        bus.set(seed(api, props));
+        state = get();
       }
-      return "\u672A\u8BBE\u7F6E";
+      if (state.loaded) return;
+      set({ loaded: true });
+      load();
     }
-    var LABELS = {
-      basePay: "\u57FA\u672C\u5DE5\u8D44",
-      performancePay: "\u7EE9\u6548\u5DE5\u8D44",
-      positionPay: "\u5C97\u4F4D\u5DE5\u8D44",
-      allowance: "\u8865\u8D34",
-      performanceBonus: "\u7EE9\u6548\u5956\u60E9",
-      otherPay: "\u5176\u4ED6\u6536\u5165",
-      holidayOvertime: "\u6CD5\u5B9A\u5047\u671F\u52A0\u73ED\u5DE5\u8D44",
-      sickDeduction: "\u75C5\u5047\u6263\u6B3E",
-      personalDeduction: "\u4E8B\u5047\u6263\u6B3E",
-      otherDeduction: "\u5176\u4ED6\u6263\u6B3E",
-      grossPay: "\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44",
-      pension: "\u517B\u8001",
-      medical: "\u533B\u7597",
-      unemployment: "\u5931\u4E1A",
-      housingFund: "\u516C\u79EF\u91D1",
-      incomeTax: "\u4E2A\u7A0E",
-      postTaxDeduction: "\u7A0E\u540E\u6263\u9664",
-      netPay: "\u5B9E\u53D1\u5DE5\u8D44"
-    };
-    var KEYS = ["basePay", "performancePay", "positionPay", "allowance", "performanceBonus", "otherPay", "holidayOvertime", "sickDeduction", "personalDeduction", "otherDeduction", "grossPay", "pension", "medical", "unemployment", "housingFund", "incomeTax", "postTaxDeduction", "netPay"];
-    var INCOME_KEYS = GROUPS[0].keys;
-    var PRETAX_KEYS = GROUPS[1].keys;
-    var SOCIAL_KEYS = ["pension", "medical", "unemployment", "housingFund"];
-    var TAX_KEYS = ["incomeTax", "postTaxDeduction"];
-    function num(value) {
-      var n = Number(String(value === void 0 || value === null ? "" : value).replace(/,/g, "").trim());
-      return Number.isFinite(n) ? n : 0;
+    function refresh() {
+      load();
     }
-    function fmtAmount(n) {
-      return (Math.round((Number(n) || 0) * 100) / 100).toFixed(2);
+    function clearHovers() {
+      set({ hover: null, socialHover: null, yearHover: null, quarterHover: null, yoyHover: null });
     }
-    function money(n) {
-      if (n === null || n === void 0 || n === "" || !Number.isFinite(Number(n))) return "\u2014";
-      return Number(n).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function setYear(year) {
+      set({ year });
+      clearHovers();
+      load();
     }
-    function sumValues(values, keys) {
-      var total = 0;
-      for (var i = 0; i < keys.length; i += 1) total += num(values[keys[i]]);
-      return Math.round((total + Number.EPSILON) * 100) / 100;
+    function setBasis(basis) {
+      set({ basis });
+      clearHovers();
+      load();
     }
-    function totals(values) {
-      var income = sumValues(values, INCOME_KEYS);
-      var preTax = sumValues(values, PRETAX_KEYS);
-      var social = sumValues(values, SOCIAL_KEYS);
-      var tax = sumValues(values, TAX_KEYS);
-      var gross = Math.max(Math.round((income - preTax) * 100) / 100, 0);
-      var net = Math.max(Math.round((gross - social - tax) * 100) / 100, 0);
-      return { income, preTax, social, tax, gross, net };
+    function setAmount(amount) {
+      set({ amount });
     }
-    function blankValues() {
-      var values = {};
-      for (var i = 0; i < KEYS.length; i += 1) values[KEYS[i]] = "";
-      return values;
+    function setMetric(metric) {
+      set({ metric });
     }
-    var WEEKDAYS = ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"];
-    function weekday(dateStr) {
-      var parts = String(dateStr || "").split("-").map(Number);
-      if (parts.length !== 3 || !parts[0]) return "";
-      return WEEKDAYS[new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).getUTCDay()] || "";
+    function toggle(key, series, prop) {
+      set(function(state) {
+        var current = state[prop];
+        var next = {};
+        series.forEach(function(item) {
+          next[item.key] = current[item.key] !== false;
+        });
+        next[key] = !next[key];
+        var patch = {};
+        patch[prop] = next;
+        return patch;
+      });
     }
-    function monthLabel(period) {
-      var parts = String(period || "").split("-");
-      return parts.length === 2 ? parts[0] + "\u5E74" + Number(parts[1]) + "\u6708" : period;
+    function setHover(value, which) {
+      var key = which === "social" ? "socialHover" : which === "year" ? "yearHover" : which === "quarter" ? "quarterHover" : which === "yoy" ? "yoyHover" : "hover";
+      var patch = {};
+      patch[key] = value;
+      set(patch);
     }
-    function incomePeriod(payDate) {
-      var parts = String(payDate || "").split("-").map(Number);
-      if (parts.length !== 3 || !parts[0] || !parts[1]) return "";
-      var year = parts[0];
-      var month = parts[1] - 1;
-      if (month === 0) {
-        month = 12;
-        year -= 1;
-      }
-      return year + "-" + String(month).padStart(2, "0");
+    function autoNarrowLines(props) {
+      if (props.initialVisible) return;
+      set(function(state) {
+        if (state.autoNarrow) return {};
+        return {
+          autoNarrow: true,
+          visible: { netPay: true, grossPay: true, basePay: false, performancePay: false, allowance: false, performanceBonus: false }
+        };
+      });
     }
-    function incomeLabel(payDate) {
-      return monthLabel(incomePeriod(payDate));
-    }
-    function defaultNote(payDate, cycle) {
-      if (!payDate || cycle === "daily") return "";
-      var label = incomeLabel(payDate);
-      return label ? label + "\u5DE5\u8D44" : "";
+    function reset() {
+      seq = 0;
+      panels.closeAll();
+      bus.set(seed(null, null));
     }
     module2.exports = {
-      GROUPS,
-      KEYS,
-      LABELS,
-      EMPLOYMENT_TYPES,
-      employmentLabel,
-      INCOME_KEYS,
-      PRETAX_KEYS,
-      SOCIAL_KEYS,
-      TAX_KEYS,
-      num,
-      money,
-      fmtAmount,
-      sumValues,
-      totals,
-      blankValues,
-      weekday,
-      monthLabel,
-      incomePeriod,
-      incomeLabel,
-      defaultNote
+      bus,
+      panels,
+      get,
+      set,
+      ensure,
+      refresh,
+      setYear,
+      setBasis,
+      setAmount,
+      setMetric,
+      toggle,
+      setHover,
+      autoNarrowLines,
+      reset
     };
+  }
+});
+
+// packages/addons/salary/client/views/stats/controller.cjs
+var require_controller = __commonJS({
+  "packages/addons/salary/client/views/stats/controller.cjs"(exports2, module2) {
+    "use strict";
+    var storeLib = require_store();
+    var store = require_store2();
+    function useStats(React, props, opts) {
+      var snapshot = storeLib.useSnapshot(React, store.bus);
+      var api = props.api;
+      var narrow = !!(opts && opts.narrow);
+      React.useEffect(function() {
+        store.ensure(api, props);
+      }, [api]);
+      React.useEffect(function() {
+        if (narrow) store.autoNarrowLines(props);
+      }, [narrow, api]);
+      var payload = snapshot.data.payload;
+      var recordedMonths = (payload && payload.monthly || []).filter(function(bucket) {
+        return bucket.records > 0;
+      });
+      function monthIndexOf(value) {
+        if (typeof value !== "number") return null;
+        for (var i = 0; i < recordedMonths.length; i += 1) {
+          if (recordedMonths[i].month === value) return i;
+        }
+        return null;
+      }
+      function monthOfIndex(index) {
+        if (index === null || index === void 0 || !recordedMonths[index]) return null;
+        return recordedMonths[index].month;
+      }
+      function hoverBind(which) {
+        if (which === "month") {
+          return {
+            hover: monthIndexOf(snapshot.hover),
+            onHover: function(index) {
+              store.setHover(monthOfIndex(index), "month");
+            }
+          };
+        }
+        var key = which === "year" ? "yearHover" : which === "quarter" ? "quarterHover" : "yoyHover";
+        return {
+          hover: snapshot[key],
+          onHover: function(index) {
+            store.setHover(index, which);
+          }
+        };
+      }
+      var actions = {
+        refresh: store.refresh,
+        setYear: store.setYear,
+        setBasis: store.setBasis,
+        setAmount: store.setAmount,
+        setMetric: store.setMetric,
+        toggle: store.toggle,
+        setHover: store.setHover,
+        autoNarrowLines: store.autoNarrowLines
+      };
+      return {
+        state: snapshot,
+        actions,
+        panels: store.panels,
+        recordedMonths,
+        monthIndexOf,
+        monthOfIndex,
+        hoverBind
+      };
+    }
+    module2.exports = { useStats };
+  }
+});
+
+// wb-shared:stats-charts
+var require_stats_charts = __commonJS({
+  "wb-shared:stats-charts"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["stats-charts"];
+  }
+});
+
+// packages/addons/salary/client/views/stats/sections.cjs
+var require_sections = __commonJS({
+  "packages/addons/salary/client/views/stats/sections.cjs"(exports2, module2) {
+    "use strict";
+    var chartsLib = require_stats_charts();
+    function build(h, C, F, P, props, ctrl, opts) {
+      var st = ctrl.state;
+      var actions = ctrl.actions;
+      var React = props.React;
+      var ch = React.useMemo(function() {
+        return chartsLib.makeCharts("wbsalc");
+      }, []);
+      var data = st.data.payload;
+      var year = st.year;
+      var basis = st.basis;
+      var amount = st.amount;
+      var basisLabel = basis === "income" ? "\u6309\u6240\u5C5E\u6708" : "\u6309\u5230\u8D26\u6708";
+      var amountLabel = amount === "gross" ? "\u5E94\u53D1" : "\u5B9E\u53D1";
+      var left = opts.left;
+      var kpiClass = "wbsal-kpis" + (opts.kpiClass ? " " + opts.kpiClass : "");
+      var METRICS = [
+        { key: "netPay", label: "\u5B9E\u53D1" },
+        { key: "basePay", label: "\u57FA\u672C" },
+        { key: "performancePay", label: "\u7EE9\u6548" },
+        { key: "allowance", label: "\u8865\u8D34" },
+        { key: "performanceBonus", label: "\u7EE9\u6548\u5956\u60E9" },
+        { key: "grossPay", label: "\u5E94\u53D1" }
+      ];
+      var metricLabel = "\u5B9E\u53D1";
+      METRICS.forEach(function(m) {
+        if (m.key === st.metric) metricLabel = m.label;
+      });
+      var monthly = data && data.monthly || [];
+      var recordedMonths = monthly.filter(function(bucket) {
+        return bucket.records > 0;
+      });
+      var LINE_SERIES = [
+        { key: "netPay", label: "\u5B9E\u53D1", tone: "s1" },
+        { key: "grossPay", label: "\u5E94\u53D1", tone: "s2" },
+        { key: "basePay", label: "\u57FA\u672C", tone: "s3" },
+        { key: "performancePay", label: "\u7EE9\u6548", tone: "s4" },
+        { key: "allowance", label: "\u8865\u8D34", tone: "s5" },
+        { key: "performanceBonus", label: "\u7EE9\u6548\u5956\u60E9", tone: "s6" }
+      ];
+      function round2(value) {
+        return Math.round((Number(value) || 0) * 100) / 100;
+      }
+      function deductOf(bucket) {
+        return round2((Number(bucket.pension) || 0) + (Number(bucket.medical) || 0) + (Number(bucket.unemployment) || 0) + (Number(bucket.housingFund) || 0) + (Number(bucket.incomeTax) || 0));
+      }
+      function seriesValue(m, bucket) {
+        if (typeof m.get === "function") return m.get(bucket);
+        return Number(bucket[m.key]) || 0;
+      }
+      var DEDUCT_TOTAL_ALL = round2((data && data.socialTotal || 0) + (data && data.incomeTaxTotal || 0));
+      var DEDUCT_SERIES = F.SOCIAL_KEYS.map(function(key, index) {
+        return { key, label: F.LABELS[key], tone: "s" + (index + 1) };
+      }).concat([
+        { key: "incomeTax", label: "\u4E2A\u7A0E", tone: "s5" },
+        { key: "deductTotal", label: "\u5408\u8BA1", tone: "sum", get: deductOf }
+      ]);
+      function monthIndexOf(value) {
+        if (typeof value !== "number") return null;
+        for (var i = 0; i < recordedMonths.length; i += 1) {
+          if (recordedMonths[i].month === value) return i;
+        }
+        return null;
+      }
+      function monthOfIndex(index) {
+        if (index === null || index === void 0 || !recordedMonths[index]) return null;
+        return recordedMonths[index].month;
+      }
+      function pointerPick(rows, onHover) {
+        return function(event) {
+          if (event.pointerType === "mouse" || !onHover || !rows.length) return;
+          var host = event.currentTarget.getBoundingClientRect();
+          var usable = host.width - left - 12;
+          if (usable <= 0) return;
+          var ratio = (event.clientX - host.left - left) / usable;
+          if (ratio < -0.05 || ratio > 1.05) {
+            onHover(null);
+            return;
+          }
+          onHover(Math.round(Math.max(0, Math.min(1, ratio)) * (rows.length - 1)));
+        };
+      }
+      var SUM_SERIES = [
+        { key: "total", label: "\u5408\u8BA1", tone: "s1" },
+        { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3" },
+        { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2" }
+      ];
+      var YOY_SERIES = [
+        { key: "now", label: year + " \u5E74", tone: "s1" },
+        { key: "prior", label: year - 1 + " \u5E74", tone: "s2" }
+      ];
+      function flatten(list, suffix) {
+        return (list || []).map(function(item) {
+          return {
+            bucket: item.bucket,
+            count: item.count || 0,
+            total: Number(item[amount + "Total"] !== void 0 ? item[amount + "Total"] : 0) || 0,
+            max: Number(item[amount + "Max"] !== void 0 ? item[amount + "Max"] : 0) || 0,
+            avg: Number(item[amount + "Avg"] !== void 0 ? item[amount + "Avg"] : 0) || 0,
+            suffix
+          };
+        });
+      }
+      var yearlyRows = flatten(data && data.yearly, "\u5E74");
+      var quarterRows = flatten(data && data.quarterly, "");
+      var priorByMonth = {};
+      (data && data.priorMonthly || []).forEach(function(item) {
+        priorByMonth[item.month] = item;
+      });
+      var yoyRows = (data && data.monthly || []).map(function(bucket) {
+        var prior = priorByMonth[bucket.month] || {};
+        return {
+          bucket: bucket.period || year + "-" + String(bucket.month).padStart(2, "0"),
+          month: bucket.month,
+          count: bucket.records || 0,
+          now: amount === "gross" ? Number(bucket.grossPay) || 0 : Number(bucket.netPay) || 0,
+          prior: amount === "gross" ? Number(prior.grossPay) || 0 : Number(prior.netPay) || 0,
+          priorRecords: prior.records || 0
+        };
+      }).filter(function(row) {
+        return row.count > 0 || row.prior > 0;
+      });
+      function money(v) {
+        return F.money(v);
+      }
+      function axisFmt(v) {
+        var n = Number(v) || 0;
+        if (Math.abs(n) >= 1e4) return Number((n / 1e4).toFixed(1)) + "\u4E07";
+        return String(Math.round(n));
+      }
+      function quarterLabel(bucket) {
+        return String(bucket).replace("-Q", " Q");
+      }
+      var yearNet = Number(data && data.netTotal) || 0;
+      var yearGross = Number(data && data.grossTotal) || 0;
+      var yearTax = Number(data && data.incomeTaxTotal) || 0;
+      var yearSocial = Number(data && data.socialTotal) || 0;
+      var yearMax = 0, yearMin = null;
+      recordedMonths.forEach(function(bucket) {
+        var value = Number(bucket.netPay) || 0;
+        if (value > yearMax) yearMax = value;
+        if (value > 0 && (yearMin === null || value < yearMin)) yearMin = value;
+      });
+      var mom = data && data.mom;
+      var momText = mom && mom.percent !== null && mom.percent !== void 0 ? (mom.percent >= 0 ? "+" : "") + mom.percent + "%" : "\u2014";
+      if (st.data.loading || data && (data.year !== year || data.basis !== basis)) {
+        return h("div", { className: "wbsal-card" }, h(ch.Skeleton, { text: "\u52A0\u8F7D\u4E2D\u2026" }));
+      }
+      if (!data) {
+        return h(
+          "div",
+          { className: "wbsal-card wbsal-empty" },
+          h("strong", null, "\u7EDF\u8BA1\u52A0\u8F7D\u5931\u8D25"),
+          h("span", null, st.data.error || "\u8BF7\u7A0D\u540E\u91CD\u8BD5"),
+          h("div", { className: "wbsal-empty-actions" }, h(C.Btn, { h, onClick: actions.refresh }, "\u91CD\u8BD5"))
+        );
+      }
+      function toggleIn(prop, series) {
+        return function(key) {
+          actions.toggle(key, series, prop);
+        };
+      }
+      var hasYear = data.records > 0;
+      var latest = data.latestMonth;
+      var latestBreakdown = latest && latest.breakdown ? latest.breakdown : null;
+      var deductionTotal = Number(data.deductionTotal) || 0;
+      var sections = [];
+      sections.push(P.trendCard(Object.assign({
+        h,
+        CH: ch,
+        lang: props.lang,
+        left,
+        title: "\u5E74\u5EA6\u8D8B\u52BF",
+        note: "\u5168\u90E8\u5E74\u4EFD \xB7 \u4E09\u6761\u7EBF\u5747\u6309" + amountLabel,
+        series: SUM_SERIES,
+        rows: yearlyRows,
+        visible: st.yearVisible,
+        onToggle: toggleIn("yearVisible", SUM_SERIES),
+        hover: null,
+        onHover: null,
+        fmt: money,
+        label: function(row) {
+          return row.bucket + " \u5E74";
+        },
+        tipTitle: function(row) {
+          return row.bucket + " \u5E74 \xB7 " + amountLabel;
+        },
+        tipRows: function(row) {
+          return [
+            { key: "total", label: "\u5408\u8BA1", tone: "s1", value: row.total },
+            { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3", value: row.max },
+            { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2", value: row.avg }
+          ];
+        },
+        tipNote: function(row) {
+          return "\u5171 " + row.count + " \u7B14";
+        },
+        ariaLabel: "\u5E74\u5EA6\u5408\u8BA1\u3001\u5355\u7B14\u6700\u9AD8\u4E0E\u5355\u7B14\u5747\u503C\u6298\u7EBF\u56FE",
+        emptyText: "\u8FD8\u6CA1\u6709\u8DE8\u5E74\u5EA6\u7684\u5DE5\u8D44\u8BB0\u5F55",
+        allOffHint: "\u4E09\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u5408\u8BA1 / \u5355\u7B14\u6700\u9AD8 / \u5355\u7B14\u5747\u503C\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
+        footLeft: "\u6BCF\u6761\u7EBF\u53EF\u70B9\u4E0A\u65B9\u6807\u7B7E\u5355\u72EC\u5F00\u5173 \xB7 \u9F20\u6807\u79FB\u5230\u67D0\u4E00\u5E74\u770B\u5408\u8BA1\u3001\u6700\u9AD8\u4E0E\u5747\u503C",
+        footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + basisLabel,
+        height: 200
+      }, ctrl.hoverBind("year"))));
+      sections.push(P.trendCard(Object.assign({
+        h,
+        CH: ch,
+        lang: props.lang,
+        left,
+        title: "\u5B63\u5EA6\u8D8B\u52BF",
+        note: "\u6700\u8FD1 8 \u4E2A\u6709\u8BB0\u5F55\u7684\u5B63\u5EA6",
+        series: SUM_SERIES,
+        rows: quarterRows,
+        visible: st.quarterVisible,
+        onToggle: toggleIn("quarterVisible", SUM_SERIES),
+        hover: null,
+        onHover: null,
+        fmt: money,
+        label: function(row) {
+          return quarterLabel(row.bucket);
+        },
+        tipTitle: function(row) {
+          return quarterLabel(row.bucket) + " \xB7 " + amountLabel;
+        },
+        tipRows: function(row) {
+          return [
+            { key: "total", label: "\u5408\u8BA1", tone: "s1", value: row.total },
+            { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3", value: row.max },
+            { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2", value: row.avg }
+          ];
+        },
+        tipNote: function(row) {
+          return "\u5171 " + row.count + " \u7B14";
+        },
+        ariaLabel: "\u5B63\u5EA6\u5408\u8BA1\u3001\u5355\u7B14\u6700\u9AD8\u4E0E\u5355\u7B14\u5747\u503C\u6298\u7EBF\u56FE",
+        emptyText: "\u8FD8\u6CA1\u6709\u5E26\u65E5\u671F\u7684\u5DE5\u8D44\u8BB0\u5F55",
+        allOffHint: "\u4E09\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u5408\u8BA1 / \u5355\u7B14\u6700\u9AD8 / \u5355\u7B14\u5747\u503C\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
+        footLeft: "\u5B63\u5EA6\u6309" + (basis === "income" ? "\u5DE5\u8D44\u6240\u5C5E\u671F" : "\u5230\u8D26\u65E5\u671F") + "\u5F52\u96C6 \xB7 \u672A\u6765\u5B63\u5EA6\u4E0D\u753B 0",
+        footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + amountLabel,
+        height: 200
+      }, ctrl.hoverBind("quarter"))));
+      if (!hasYear) {
+        sections.push(h(
+          "div",
+          { key: "empty", className: "wbsal-card wbsal-empty" },
+          h("strong", null, year + " \u5E74\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55"),
+          h("span", null, "\u4E0A\u9762\u4E24\u5F20\u8DE8\u5E74\u5EA6\u8D8B\u52BF\u4ECD\u6309\u5168\u90E8\u5386\u53F2\u6570\u636E\u5C55\u793A\uFF1B\u6362\u4E00\u4E2A\u5E74\u4EFD\u6216\u5148\u8BB0\u4E00\u7B14\u5DE5\u8D44\u3002")
+        ));
+        return h("div", { className: "wbsal-stack" }, sections);
+      }
+      sections.push(h(
+        "div",
+        { key: "kpi", className: kpiClass },
+        P.kpi(h, "\u5E74\u5EA6\u5B9E\u53D1\u5408\u8BA1", money(yearNet), data.records + " \u7B14 \xB7 \u8986\u76D6 " + data.months + " \u4E2A\u6708"),
+        P.kpi(h, "\u5E74\u5EA6\u5E94\u53D1\u5408\u8BA1", money(yearGross), "\u4E2A\u7A0E " + money(yearTax) + " \xB7 \u4E94\u9669\u4E00\u91D1 " + money(yearSocial)),
+        P.kpi(h, "\u6708\u5747\u5B9E\u53D1", money(data.avgNetPay), "\u5355\u7B14\u6700\u9AD8 " + money(yearMax)),
+        P.kpi(h, "\u793E\u4FDD\u4E0E\u4E2A\u7A0E", money(DEDUCT_TOTAL_ALL), yearGross ? "\u5360\u5E94\u53D1 " + Math.round(DEDUCT_TOTAL_ALL / yearGross * 100) + "%" : "\u65E0\u5E94\u53D1\u8BB0\u5F55"),
+        P.kpi(h, "\u73AF\u6BD4\u4E0A\u6708", momText, data.previousMonth ? F.monthLabel(data.previousMonth.period) + " \u2192 " + F.monthLabel((data.latestMonth || {}).period || "") : "\u6682\u65E0\u4E0A\u6708\u6570\u636E"),
+        P.kpi(h, "\u6700\u9AD8 / \u6700\u4F4E\u5355\u6708", money(yearMax) + " / " + money(yearMin === null ? 0 : yearMin), data.peakMonth ? "\u5CF0\u503C " + F.monthLabel(data.peakMonth.period) : "\u6682\u65E0\u8BB0\u5F55")
+      ));
+      sections.push(h(
+        "div",
+        { key: "bar", className: "wbsal-card wbsal-section" },
+        h(
+          "div",
+          { className: "wbsal-section-head" },
+          h("h3", null, "\u6708\u5EA6" + metricLabel + "\u5206\u5E03"),
+          h(
+            "div",
+            { className: "wbsal-section-tools" },
+            h("span", { className: "wbsal-section-note" }, "\u6700\u9AD8 " + (data.peakMonth ? F.monthLabel(data.peakMonth.period) : "\u2014")),
+            P.segGroup(h, METRICS.map(function(m) {
+              return [m.key, m.label];
+            }), st.metric, actions.setMetric, "\u67F1\u72B6\u56FE\u53E3\u5F84")
+          )
+        ),
+        P.barChart({
+          h,
+          F,
+          rows: monthly,
+          value: function(bucket) {
+            return Number(bucket[st.metric]) || 0;
+          },
+          metricLabel,
+          basisLabel: basisLabel + " \xB7 " + year + " \u5E74"
+        })
+      ));
+      sections.push(P.trendCard(Object.assign({
+        h,
+        CH: ch,
+        lang: props.lang,
+        left,
+        title: "\u6708\u5EA6\u8D8B\u52BF\u5BF9\u6BD4",
+        note: "\u516D\u6761\u53E3\u5F84\u7EBF",
+        series: LINE_SERIES,
+        rows: recordedMonths,
+        visible: st.visible,
+        onToggle: toggleIn("visible", LINE_SERIES),
+        fmt: money,
+        label: function(row) {
+          return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0"));
+        },
+        tipTitle: function(row) {
+          return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0")) + " \u6536\u5165\u9762";
+        },
+        tipRows: function(row) {
+          return LINE_SERIES.map(function(m) {
+            return { key: m.key, label: m.label, tone: m.tone, value: seriesValue(m, row) };
+          });
+        },
+        tipNote: function(row) {
+          return "\u5171 " + row.records + " \u7B14";
+        },
+        ariaLabel: "\u6708\u5EA6\u5B9E\u53D1/\u5E94\u53D1/\u57FA\u672C/\u7EE9\u6548/\u8865\u8D34/\u7EE9\u6548\u5956\u60E9\u6298\u7EBF\u56FE",
+        emptyText: year + " \u5E74\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55",
+        allOffHint: "\u516D\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u7684\u300C\u5B9E\u53D1 / \u5E94\u53D1 / \u57FA\u672C / \u7EE9\u6548 / \u8865\u8D34 / \u7EE9\u6548\u5956\u60E9\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
+        footLeft: "\u516D\u6761\u7EBF\u53EF\u5355\u72EC\u5F00\u5173 \xB7 \u9F20\u6807\u79FB\u5230\u67D0\u4E2A\u6708\u4EFD\u770B\u8BE5\u6708\u5168\u90E8\u7EF4\u5EA6",
+        footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 \u4EC5\u8FDE\u63A5\u6709\u8BB0\u5F55\u7684\u6708\u4EFD",
+        height: 220
+      }, ctrl.hoverBind("month"))));
+      sections.push(h(
+        "div",
+        { key: "social", className: "wbsal-card wbsal-section" },
+        h(
+          "div",
+          { className: "wbsal-section-head" },
+          h("h3", null, "\u793E\u4FDD\u4E0E\u4E2A\u7A0E"),
+          h(
+            "div",
+            { className: "wbsal-section-tools" },
+            h("span", { className: "wbsal-section-note" }, "\u5E74\u5EA6\u5408\u8BA1 " + money(DEDUCT_TOTAL_ALL)),
+            P.seriesSwitch(h, DEDUCT_SERIES, st.socialVisible, toggleIn("socialVisible", DEDUCT_SERIES), "\u793E\u4FDD\u4E0E\u4E2A\u7A0E\u6298\u7EBF\u663E\u793A\u5F00\u5173")
+          )
+        ),
+        h("div", { className: "wbsal-social" }, F.SOCIAL_KEYS.concat(["incomeTax"]).map(function(key) {
+          var value = key === "incomeTax" ? yearTax : Number((data.social || {})[key]) || 0;
+          var share = DEDUCT_TOTAL_ALL ? Math.round(value / DEDUCT_TOTAL_ALL * 100) : 0;
+          return h(
+            "div",
+            { key, className: "wbsal-social-item" },
+            h("span", null, F.LABELS[key]),
+            h("b", null, money(value)),
+            h("em", null, "\u5360\u793E\u4FDD\u4E0E\u4E2A\u7A0E " + share + "%")
+          );
+        })),
+        h("div", { className: "wbsal-linechart", onPointerDown: pointerPick(recordedMonths, function(index) {
+          actions.setHover(monthOfIndex(index), "social");
+        }) }, h(ch.Trend, {
+          data: recordedMonths,
+          series: DEDUCT_SERIES.map(function(m) {
+            return { key: m.key, label: m.label, className: m.tone, color: P.TONE_COLOR[m.tone] };
+          }),
+          lang: props.lang,
+          height: 200,
+          left,
+          showLegend: false,
+          visible: st.socialVisible,
+          active: monthIndexOf(st.socialHover),
+          onHover: function(index) {
+            actions.setHover(monthOfIndex(index), "social");
+          },
+          format: money,
+          label: function(row) {
+            return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0"));
+          },
+          note: function(row) {
+            return row.records + " \u7B14";
+          },
+          aria: "\u6708\u5EA6\u517B\u8001/\u533B\u7597/\u5931\u4E1A/\u516C\u79EF\u91D1/\u4E2A\u7A0E\u6298\u7EBF\u56FE",
+          emptyText: "\u8FD8\u6CA1\u6709\u793E\u4FDD\u4E0E\u4E2A\u7A0E\u8BB0\u5F55"
+        })),
+        P.anyShown(DEDUCT_SERIES, st.socialVisible) ? null : h("div", { className: "wbsal-chart-hint" }, "\u6240\u6709\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u517B\u8001 / \u533B\u7597 / \u5931\u4E1A / \u516C\u79EF\u91D1 / \u4E2A\u7A0E / \u5408\u8BA1\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A"),
+        h(
+          "div",
+          { className: "wbsal-chart-foot" },
+          h("span", null, "\u4E94\u6761\u5206\u9879\u7EBF + \u5408\u8BA1\u7EBF\u53EF\u5355\u72EC\u5F00\u5173 \xB7 \u5408\u8BA1\u4E3A\u4E94\u9879\u4E4B\u548C"),
+          h("span", null, "\u5355\u4F4D\uFF1A\u5143 \xB7 " + basisLabel)
+        )
+      ));
+      sections.push(P.trendCard(Object.assign({
+        h,
+        CH: ch,
+        lang: props.lang,
+        left,
+        title: "\u540C\u6BD4\u5BF9\u7167",
+        note: year + " \u5E74 vs " + (year - 1) + " \u5E74",
+        series: YOY_SERIES,
+        rows: yoyRows,
+        visible: st.yoyVisible,
+        onToggle: toggleIn("yoyVisible", YOY_SERIES),
+        fmt: money,
+        label: function(row) {
+          return row.month + " \u6708";
+        },
+        tipTitle: function(row) {
+          return row.month + " \u6708 \xB7 " + amountLabel + "\u540C\u6BD4";
+        },
+        tipRows: function(row) {
+          return [
+            { key: "now", label: year + " \u5E74", tone: "s1", value: row.now },
+            { key: "prior", label: year - 1 + " \u5E74", tone: "s2", value: row.prior }
+          ];
+        },
+        tipNote: function(row) {
+          return "\u4ECA\u5E74 " + row.count + " \u7B14 \xB7 \u53BB\u5E74 " + row.priorRecords + " \u7B14";
+        },
+        ariaLabel: "\u4ECA\u5E74\u4E0E\u53BB\u5E74\u540C\u6708\u5B9E\u53D1\u5BF9\u7167\u6298\u7EBF\u56FE",
+        emptyText: "\u8FD9\u4E24\u5E74\u90FD\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55",
+        allOffHint: "\u4E24\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u5E74\u4EFD\u6807\u7B7E\u6062\u590D\u663E\u793A",
+        footLeft: "\u53BB\u5E74\u540C\u6708\u6309\u540C\u53E3\u5F84\u6C47\u603B \xB7 \u53EA\u753B\u4E24\u5E74\u91CC\u81F3\u5C11\u6709\u4E00\u7B14\u7684\u6708\u4EFD",
+        footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + amountLabel,
+        height: 200
+      }, ctrl.hoverBind("yoy"))));
+      sections.push(h(
+        "div",
+        { key: "dist", className: "wbsal-card wbsal-section" },
+        h(
+          "div",
+          { className: "wbsal-section-head" },
+          h("h3", null, "\u5355\u7B14\u5B9E\u53D1\u5206\u5E03"),
+          h("span", { className: "wbsal-section-note" }, "\u5171 " + data.records + " \u7B14")
+        ),
+        h(ch.Histogram, {
+          data: (data.distribution || []).map(function(item) {
+            return { key: item.key, label: item.label, count: item.count || 0 };
+          }),
+          lang: props.lang,
+          aria: "\u5355\u7B14\u5B9E\u53D1\u91D1\u989D\u5206\u5E03\u76F4\u65B9\u56FE"
+        }),
+        h(
+          "div",
+          { className: "wbsal-chart-foot" },
+          h("span", null, "\u6309\u5355\u7B14\u5B9E\u53D1\u91D1\u989D\u5206\u4E94\u6863\uFF0C\u6863\u4F4D\u56FA\u5B9A\u4FBF\u4E8E\u8DE8\u5E74\u5BF9\u6BD4"),
+          h("span", null, "\u8BA1\u6570\u5355\u4F4D\uFF1A\u7B14")
+        )
+      ));
+      if (latest && latestBreakdown) {
+        sections.push(h(
+          "div",
+          { key: "comp", className: "wbsal-card wbsal-section" },
+          h(
+            "div",
+            { className: "wbsal-section-head" },
+            h("h3", null, F.monthLabel(latest.period) + " \u6536\u5165\u4E0E\u6263\u6B3E\u6784\u6210"),
+            h("span", { className: "wbsal-section-note" }, "\u5171 " + latest.records + " \u7B14")
+          ),
+          h(
+            "div",
+            { className: "wbsal-comp-grid" },
+            h(
+              "div",
+              null,
+              h("div", { className: "wbsal-group-title" }, "\u6536\u5165\u9879 \xB7 \u5408\u8BA1 " + money(latestBreakdown.income)),
+              P.compRows(h, F, latestBreakdown.fields, F.INCOME_KEYS, latestBreakdown.income, false)
+            ),
+            h(
+              "div",
+              null,
+              h("div", { className: "wbsal-group-title" }, "\u6263\u6B3E\u9879 \xB7 \u5408\u8BA1 " + money(deductionTotal)),
+              P.compRows(h, F, latestBreakdown.fields, F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal, true)
+            )
+          )
+        ));
+      }
+      return h("div", { className: "wbsal-stack" }, sections);
+    }
+    module2.exports = { build };
+  }
+});
+
+// packages/addons/salary/client/views/stats/toolbar.cjs
+var require_toolbar = __commonJS({
+  "packages/addons/salary/client/views/stats/toolbar.cjs"(exports2, module2) {
+    "use strict";
+    function render(h, C, P, ctrl) {
+      var st = ctrl.state;
+      var year = st.year;
+      function setBasis(value) {
+        ctrl.actions.setBasis(value);
+      }
+      function setYear(value) {
+        ctrl.actions.setYear(value);
+      }
+      return h(
+        "div",
+        { className: "wbsal-toolbar wbsal-toolbar-plain" },
+        h(
+          "div",
+          { className: "wbsal-toolbar-end" },
+          h(
+            "div",
+            { className: "wbsal-metric", role: "group", "aria-label": "\u5DE5\u8D44\u5F52\u6708\u53E3\u5F84" },
+            [["arrival", "\u6309\u5230\u8D26\u6708"], ["income", "\u6309\u6240\u5C5E\u6708"]].map(function(option) {
+              return h("button", {
+                key: option[0],
+                type: "button",
+                "aria-pressed": st.basis === option[0],
+                className: st.basis === option[0] ? "on" : "",
+                onClick: function() {
+                  setBasis(option[0]);
+                }
+              }, option[1]);
+            })
+          ),
+          P.segGroup(h, [["net", "\u5B9E\u53D1"], ["gross", "\u5E94\u53D1"]], st.amount, ctrl.actions.setAmount, "\u8D8B\u52BF\u91D1\u989D\u53E3\u5F84"),
+          h(
+            "div",
+            { className: "wbsal-seg" },
+            h(C.Btn, { h, kind: "ghost", onClick: function() {
+              setYear(Math.max(2e3, year - 1));
+            } }, "\u2039"),
+            h("span", { className: "wbsal-seg-year" }, year + " \u5E74"),
+            h(C.Btn, { h, kind: "ghost", onClick: function() {
+              setYear(Math.min(2100, year + 1));
+            } }, "\u203A")
+          )
+        )
+      );
+    }
+    function topbar(h, C, ctrl, drawers) {
+      var year = ctrl.state.year;
+      return h(
+        "div",
+        { className: "wbsal-topbar" },
+        h("div", { className: "wbsal-topbar-title" }, "\u5DE5\u8D44\u7EDF\u8BA1"),
+        h(C.Btn, { h, className: "wbsal-topbar-year", onClick: drawers.openYearPanel, "aria-label": "\u9009\u62E9\u5E74\u4EFD" }, year + " \u5E74 \u25BE"),
+        h(C.Btn, { h, className: "wbsal-topbar-more", onClick: drawers.openCaliberPanel, "aria-label": "\u7EDF\u8BA1\u53E3\u5F84" }, "\u22EF")
+      );
+    }
+    module2.exports = { render, topbar };
+  }
+});
+
+// packages/addons/salary/client/views/stats/frame.cjs
+var require_frame = __commonJS({
+  "packages/addons/salary/client/views/stats/frame.cjs"(exports2, module2) {
+    "use strict";
+    var panelHost = require_panel_host();
+    function render(h, React, C, ctrl, opts) {
+      var st = ctrl.state;
+      var data = st.data.payload;
+      var fresh = data && data.year === st.year && data.basis === st.basis;
+      return h(
+        "div",
+        { className: "wbsal-shell" + (opts.shellClass ? " " + opts.shellClass : "") },
+        h(
+          panelHost.PanelHost,
+          { h, React, store: ctrl.panels },
+          h(
+            "div",
+            { className: "wbsal-page" },
+            opts.toolbar,
+            st.basis === "income" && fresh && data.unassignedRecords > 0 ? h(C.Notice, { h, text: "\u5168\u90E8\u5E74\u4EFD\u5171 " + data.unassignedRecords + " \u7B14\u5DE5\u8D44\u672A\u586B\u5199\u6240\u5C5E\u671F\uFF0C\u672A\u8BA1\u5165\u6240\u5C5E\u6708\u7EDF\u8BA1\u3002" }) : null,
+            fresh ? opts.body : null,
+            st.data.error ? h(C.Notice, { h, kind: "error", text: st.data.error }) : null
+          )
+        )
+      );
+    }
+    module2.exports = { render };
   }
 });
 
@@ -1412,19 +2151,136 @@ var require_stats_parts = __commonJS({
   }
 });
 
-// wb-shared:stats-charts
-var require_stats_charts = __commonJS({
-  "wb-shared:stats-charts"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+// packages/addons/salary/client/ui/fields.cjs
+var require_fields = __commonJS({
+  "packages/addons/salary/client/ui/fields.cjs"(exports2, module2) {
+    "use strict";
+    var GROUPS = [
+      { id: "income", title: "\u6536\u5165\u9879", hint: "\u8BA1\u5165\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44", keys: ["basePay", "performancePay", "positionPay", "allowance", "performanceBonus", "otherPay", "holidayOvertime"] },
+      { id: "pretax", title: "\u7A0E\u524D\u6263\u6B3E", hint: "\u5148\u4ECE\u6536\u5165\u4E2D\u6263\u9664", keys: ["sickDeduction", "personalDeduction", "otherDeduction"] },
+      { id: "social", title: "\u793E\u4FDD\u4E0E\u4E2A\u7A0E", hint: "\u518D\u4ECE\u5E94\u53D1\u4E2D\u6263\u9664", keys: ["pension", "medical", "unemployment", "housingFund", "incomeTax", "postTaxDeduction"] }
+    ];
+    var EMPLOYMENT_TYPES = [
+      { value: "", label: "\u672A\u8BBE\u7F6E" },
+      { value: "temp", label: "\u4E34\u65F6" },
+      { value: "parttime", label: "\u517C\u804C" },
+      { value: "side", label: "\u5916\u5FEB" },
+      { value: "intern", label: "\u5B9E\u4E60" },
+      { value: "probation", label: "\u8BD5\u7528" },
+      { value: "regular", label: "\u6B63\u5F0F" }
+    ];
+    function employmentLabel(value) {
+      for (var i = 0; i < EMPLOYMENT_TYPES.length; i += 1) {
+        if (EMPLOYMENT_TYPES[i].value === value) return EMPLOYMENT_TYPES[i].label;
+      }
+      return "\u672A\u8BBE\u7F6E";
     }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    var LABELS = {
+      basePay: "\u57FA\u672C\u5DE5\u8D44",
+      performancePay: "\u7EE9\u6548\u5DE5\u8D44",
+      positionPay: "\u5C97\u4F4D\u5DE5\u8D44",
+      allowance: "\u8865\u8D34",
+      performanceBonus: "\u7EE9\u6548\u5956\u60E9",
+      otherPay: "\u5176\u4ED6\u6536\u5165",
+      holidayOvertime: "\u6CD5\u5B9A\u5047\u671F\u52A0\u73ED\u5DE5\u8D44",
+      sickDeduction: "\u75C5\u5047\u6263\u6B3E",
+      personalDeduction: "\u4E8B\u5047\u6263\u6B3E",
+      otherDeduction: "\u5176\u4ED6\u6263\u6B3E",
+      grossPay: "\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44",
+      pension: "\u517B\u8001",
+      medical: "\u533B\u7597",
+      unemployment: "\u5931\u4E1A",
+      housingFund: "\u516C\u79EF\u91D1",
+      incomeTax: "\u4E2A\u7A0E",
+      postTaxDeduction: "\u7A0E\u540E\u6263\u9664",
+      netPay: "\u5B9E\u53D1\u5DE5\u8D44"
+    };
+    var KEYS = ["basePay", "performancePay", "positionPay", "allowance", "performanceBonus", "otherPay", "holidayOvertime", "sickDeduction", "personalDeduction", "otherDeduction", "grossPay", "pension", "medical", "unemployment", "housingFund", "incomeTax", "postTaxDeduction", "netPay"];
+    var INCOME_KEYS = GROUPS[0].keys;
+    var PRETAX_KEYS = GROUPS[1].keys;
+    var SOCIAL_KEYS = ["pension", "medical", "unemployment", "housingFund"];
+    var TAX_KEYS = ["incomeTax", "postTaxDeduction"];
+    function num(value) {
+      var n = Number(String(value === void 0 || value === null ? "" : value).replace(/,/g, "").trim());
+      return Number.isFinite(n) ? n : 0;
     }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["stats-charts"];
+    function fmtAmount(n) {
+      return (Math.round((Number(n) || 0) * 100) / 100).toFixed(2);
+    }
+    function money(n) {
+      if (n === null || n === void 0 || n === "" || !Number.isFinite(Number(n))) return "\u2014";
+      return Number(n).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function sumValues(values, keys) {
+      var total = 0;
+      for (var i = 0; i < keys.length; i += 1) total += num(values[keys[i]]);
+      return Math.round((total + Number.EPSILON) * 100) / 100;
+    }
+    function totals(values) {
+      var income = sumValues(values, INCOME_KEYS);
+      var preTax = sumValues(values, PRETAX_KEYS);
+      var social = sumValues(values, SOCIAL_KEYS);
+      var tax = sumValues(values, TAX_KEYS);
+      var gross = Math.max(Math.round((income - preTax) * 100) / 100, 0);
+      var net = Math.max(Math.round((gross - social - tax) * 100) / 100, 0);
+      return { income, preTax, social, tax, gross, net };
+    }
+    function blankValues() {
+      var values = {};
+      for (var i = 0; i < KEYS.length; i += 1) values[KEYS[i]] = "";
+      return values;
+    }
+    var WEEKDAYS = ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"];
+    function weekday(dateStr) {
+      var parts = String(dateStr || "").split("-").map(Number);
+      if (parts.length !== 3 || !parts[0]) return "";
+      return WEEKDAYS[new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).getUTCDay()] || "";
+    }
+    function monthLabel(period) {
+      var parts = String(period || "").split("-");
+      return parts.length === 2 ? parts[0] + "\u5E74" + Number(parts[1]) + "\u6708" : period;
+    }
+    function incomePeriod(payDate) {
+      var parts = String(payDate || "").split("-").map(Number);
+      if (parts.length !== 3 || !parts[0] || !parts[1]) return "";
+      var year = parts[0];
+      var month = parts[1] - 1;
+      if (month === 0) {
+        month = 12;
+        year -= 1;
+      }
+      return year + "-" + String(month).padStart(2, "0");
+    }
+    function incomeLabel(payDate) {
+      return monthLabel(incomePeriod(payDate));
+    }
+    function defaultNote(payDate, cycle) {
+      if (!payDate || cycle === "daily") return "";
+      var label = incomeLabel(payDate);
+      return label ? label + "\u5DE5\u8D44" : "";
+    }
+    module2.exports = {
+      GROUPS,
+      KEYS,
+      LABELS,
+      EMPLOYMENT_TYPES,
+      employmentLabel,
+      INCOME_KEYS,
+      PRETAX_KEYS,
+      SOCIAL_KEYS,
+      TAX_KEYS,
+      num,
+      money,
+      fmtAmount,
+      sumValues,
+      totals,
+      blankValues,
+      weekday,
+      monthLabel,
+      incomePeriod,
+      incomeLabel,
+      defaultNote
+    };
   }
 });
 
@@ -1432,537 +2288,95 @@ var require_stats_charts = __commonJS({
 var require_stats = __commonJS({
   "packages/addons/salary/client/views/stats.cjs"(exports2, module2) {
     "use strict";
-    module2.exports = function Stats(props) {
-      var h = props.h, React = props.React, api = props.api;
+    var controller = require_controller();
+    var sections = require_sections();
+    var toolbar = require_toolbar();
+    var frame = require_frame();
+    var P = require_stats_parts();
+    module2.exports = function StatsWide(props) {
+      var h = props.h;
+      var React = props.React;
       var C = require_common();
       var F = require_fields();
-      var P = require_stats_parts();
-      var charts = require_stats_charts();
-      var ch = React.useMemo(function() {
-        return charts.makeCharts("wbsalc");
-      }, []);
-      var panelHost = require_panel_host();
-      var level = C.levelOf(props.variant);
-      var narrow = level === "narrow";
-      var storeRef = React.useRef ? React.useRef(null) : { current: null };
-      if (!storeRef.current) storeRef.current = panelHost.createStore();
-      var panels = storeRef.current;
-      var axisLeft = narrow ? 44 : 60;
-      var yearState = React.useState(props.initialYear || (/* @__PURE__ */ new Date()).getFullYear());
-      var year = yearState[0], setYear = yearState[1];
-      var basisState = React.useState(props.initialBasis || "arrival");
-      var basis = basisState[0], setBasis = basisState[1];
-      var basisLabel = basis === "income" ? "\u6309\u6240\u5C5E\u6708" : "\u6309\u5230\u8D26\u6708";
-      var amountState = React.useState(props.initialAmount || "net");
-      var amount = amountState[0], setAmount = amountState[1];
-      var amountLabel = amount === "gross" ? "\u5E94\u53D1" : "\u5B9E\u53D1";
-      var load = C.useLoad(React, api, "salary.stats", { year, basis }, [year, basis]);
-      var data = load.data;
-      var METRICS = [
-        { key: "netPay", label: "\u5B9E\u53D1" },
-        { key: "basePay", label: "\u57FA\u672C" },
-        { key: "performancePay", label: "\u7EE9\u6548" },
-        { key: "allowance", label: "\u8865\u8D34" },
-        { key: "performanceBonus", label: "\u7EE9\u6548\u5956\u60E9" },
-        { key: "grossPay", label: "\u5E94\u53D1" }
-      ];
-      var metricState = React.useState(props.initialMetric || "netPay");
-      var metric = metricState[0], setMetric = metricState[1];
-      var metricLabel = "\u5B9E\u53D1";
-      METRICS.forEach(function(m) {
-        if (m.key === metric) metricLabel = m.label;
+      var ctrl = controller.useStats(React, props);
+      return frame.render(h, React, C, ctrl, {
+        toolbar: toolbar.render(h, C, P, ctrl),
+        body: sections.build(h, C, F, P, props, ctrl, { left: 60, kpiClass: "" }),
+        shellClass: "wbsal-shell-wide"
       });
-      var monthly = data && data.monthly || [];
-      var recordedMonths = monthly.filter(function(bucket) {
-        return bucket.records > 0;
+    };
+  }
+});
+
+// packages/addons/salary/client/views/stats/mid.cjs
+var require_mid = __commonJS({
+  "packages/addons/salary/client/views/stats/mid.cjs"(exports2, module2) {
+    "use strict";
+    var controller = require_controller();
+    var sections = require_sections();
+    var toolbar = require_toolbar();
+    var frame = require_frame();
+    var P = require_stats_parts();
+    module2.exports = function StatsMid(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useStats(React, props);
+      return frame.render(h, React, C, ctrl, {
+        toolbar: toolbar.render(h, C, P, ctrl),
+        body: sections.build(h, C, F, P, props, ctrl, { left: 60, kpiClass: "wbsal-kpis-3" }),
+        shellClass: "wbsal-shell-mid"
       });
-      var LINE_SERIES = [
-        { key: "netPay", label: "\u5B9E\u53D1", tone: "s1" },
-        { key: "grossPay", label: "\u5E94\u53D1", tone: "s2" },
-        { key: "basePay", label: "\u57FA\u672C", tone: "s3" },
-        { key: "performancePay", label: "\u7EE9\u6548", tone: "s4" },
-        { key: "allowance", label: "\u8865\u8D34", tone: "s5" },
-        { key: "performanceBonus", label: "\u7EE9\u6548\u5956\u60E9", tone: "s6" }
-      ];
-      var visibleState = React.useState(Object.assign({ netPay: true, grossPay: true, basePay: true, performancePay: true, allowance: true, performanceBonus: true }, props.initialVisible || {}));
-      var visible = visibleState[0];
-      var autoNarrowRef = React.useRef ? React.useRef(false) : { current: false };
-      React.useEffect(function() {
-        if (!narrow || autoNarrowRef.current || props.initialVisible) return;
-        autoNarrowRef.current = true;
-        visibleState[1]({ netPay: true, grossPay: true, basePay: false, performancePay: false, allowance: false, performanceBonus: false });
-      }, [narrow]);
-      function toggleIn(state, series) {
-        return function(key) {
-          var next = {};
-          series.forEach(function(m) {
-            next[m.key] = state[0][m.key] !== false;
-          });
-          next[key] = !next[key];
-          state[1](next);
-        };
-      }
-      function round2(value) {
-        return Math.round((Number(value) || 0) * 100) / 100;
-      }
-      function deductOf(bucket) {
-        return round2((Number(bucket.pension) || 0) + (Number(bucket.medical) || 0) + (Number(bucket.unemployment) || 0) + (Number(bucket.housingFund) || 0) + (Number(bucket.incomeTax) || 0));
-      }
-      function seriesValue(m, bucket) {
-        if (typeof m.get === "function") return m.get(bucket);
-        return Number(bucket[m.key]) || 0;
-      }
-      var DEDUCT_TOTAL_ALL = round2((data && data.socialTotal || 0) + (data && data.incomeTaxTotal || 0));
-      var DEDUCT_SERIES = F.SOCIAL_KEYS.map(function(key, index) {
-        return { key, label: F.LABELS[key], tone: "s" + (index + 1) };
-      }).concat([
-        { key: "incomeTax", label: "\u4E2A\u7A0E", tone: "s5" },
-        { key: "deductTotal", label: "\u5408\u8BA1", tone: "sum", get: deductOf }
-      ]);
-      var socialState = React.useState(Object.assign({ pension: true, medical: true, unemployment: true, housingFund: true, incomeTax: true, deductTotal: true }, props.initialSocialVisible || {}));
-      var socialVisible = socialState[0];
-      var hoverState = React.useState(typeof props.initialHover === "number" ? props.initialHover : null);
-      var socialHoverState = React.useState(typeof props.initialSocialHover === "number" ? props.initialSocialHover : null);
-      var yearHoverState = React.useState(null);
-      var quarterHoverState = React.useState(null);
-      var yoyHoverState = React.useState(null);
-      function monthIndexOf(value) {
-        if (typeof value !== "number") return null;
-        for (var i = 0; i < recordedMonths.length; i += 1) {
-          if (recordedMonths[i].month === value) return i;
-        }
-        return null;
-      }
-      function monthOfIndex(index) {
-        if (index === null || index === void 0 || !recordedMonths[index]) return null;
-        return recordedMonths[index].month;
-      }
-      function pointerPick(rows, left, onHover) {
-        return function(event) {
-          if (event.pointerType === "mouse" || !onHover || !rows.length) return;
-          var host = event.currentTarget.getBoundingClientRect();
-          var usable = host.width - left - 12;
-          if (usable <= 0) return;
-          var ratio = (event.clientX - host.left - left) / usable;
-          if (ratio < -0.05 || ratio > 1.05) {
-            onHover(null);
-            return;
-          }
-          onHover(Math.round(Math.max(0, Math.min(1, ratio)) * (rows.length - 1)));
-        };
-      }
-      function sumSeries() {
-        return [
-          { key: "total", label: "\u5408\u8BA1", tone: "s1" },
-          { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3" },
-          { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2" }
-        ];
-      }
-      var SUM_SERIES = sumSeries();
-      var yearVisibleState = React.useState({ total: true, max: true, avg: true });
-      var quarterVisibleState = React.useState({ total: true, max: true, avg: true });
-      var yoyVisibleState = React.useState({ now: true, prior: true });
-      var YOY_SERIES = [
-        { key: "now", label: year + " \u5E74", tone: "s1" },
-        { key: "prior", label: year - 1 + " \u5E74", tone: "s2" }
-      ];
-      function flatten(list, suffix) {
-        return (list || []).map(function(item) {
-          return {
-            bucket: item.bucket,
-            count: item.count || 0,
-            total: Number(item[amount + "Total"] !== void 0 ? item[amount + "Total"] : 0) || 0,
-            max: Number(item[amount + "Max"] !== void 0 ? item[amount + "Max"] : 0) || 0,
-            avg: Number(item[amount + "Avg"] !== void 0 ? item[amount + "Avg"] : 0) || 0,
-            suffix
-          };
-        });
-      }
-      var yearlyRows = flatten(data && data.yearly, "\u5E74");
-      var quarterRows = flatten(data && data.quarterly, "");
-      var priorByMonth = {};
-      (data && data.priorMonthly || []).forEach(function(item) {
-        priorByMonth[item.month] = item;
+    };
+  }
+});
+
+// packages/addons/salary/client/views/stats/compact.cjs
+var require_compact = __commonJS({
+  "packages/addons/salary/client/views/stats/compact.cjs"(exports2, module2) {
+    "use strict";
+    var controller = require_controller();
+    var sections = require_sections();
+    var toolbar = require_toolbar();
+    var frame = require_frame();
+    var P = require_stats_parts();
+    module2.exports = function StatsCompact(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useStats(React, props);
+      return frame.render(h, React, C, ctrl, {
+        toolbar: toolbar.render(h, C, P, ctrl),
+        body: sections.build(h, C, F, P, props, ctrl, { left: 60, kpiClass: "wbsal-kpis-2" }),
+        shellClass: "wbsal-shell-compact"
       });
-      var yoyRows = (data && data.monthly || []).map(function(bucket) {
-        var prior = priorByMonth[bucket.month] || {};
-        return {
-          bucket: bucket.period || year + "-" + String(bucket.month).padStart(2, "0"),
-          month: bucket.month,
-          count: bucket.records || 0,
-          now: amount === "gross" ? Number(bucket.grossPay) || 0 : Number(bucket.netPay) || 0,
-          prior: amount === "gross" ? Number(prior.grossPay) || 0 : Number(prior.netPay) || 0,
-          priorRecords: prior.records || 0
-        };
-      }).filter(function(row) {
-        return row.count > 0 || row.prior > 0;
-      });
-      function money(v) {
-        return F.money(v);
-      }
-      function axisFmt(v) {
-        var n = Number(v) || 0;
-        if (Math.abs(n) >= 1e4) return Number((n / 1e4).toFixed(1)) + "\u4E07";
-        return String(Math.round(n));
-      }
-      function monthLabel(bucket) {
-        return String(bucket).slice(5) + " \u6708";
-      }
-      function quarterLabel(bucket) {
-        return String(bucket).replace("-Q", " Q");
-      }
-      var yearNet = Number(data && data.netTotal) || 0;
-      var yearGross = Number(data && data.grossTotal) || 0;
-      var yearTax = Number(data && data.incomeTaxTotal) || 0;
-      var yearSocial = Number(data && data.socialTotal) || 0;
-      var yearMax = 0, yearMin = null;
-      recordedMonths.forEach(function(bucket) {
-        var value = Number(bucket.netPay) || 0;
-        if (value > yearMax) yearMax = value;
-        if (value > 0 && (yearMin === null || value < yearMin)) yearMin = value;
-      });
-      var mom = data && data.mom;
-      var momText = mom && mom.percent !== null && mom.percent !== void 0 ? (mom.percent >= 0 ? "+" : "") + mom.percent + "%" : "\u2014";
-      var body;
-      if (load.loading || data && (data.year !== year || data.basis !== basis)) {
-        body = h("div", { className: "wbsal-card" }, h(ch.Skeleton, { text: "\u52A0\u8F7D\u4E2D\u2026" }));
-      } else if (!data) {
-        body = h(
-          "div",
-          { className: "wbsal-card wbsal-empty" },
-          h("strong", null, "\u7EDF\u8BA1\u52A0\u8F7D\u5931\u8D25"),
-          h("span", null, load.error || "\u8BF7\u7A0D\u540E\u91CD\u8BD5"),
-          h("div", { className: "wbsal-empty-actions" }, h(C.Btn, { h, onClick: function() {
-            load.refresh();
-          } }, "\u91CD\u8BD5"))
-        );
-      } else {
-        var hasYear = data.records > 0;
-        var latest = data.latestMonth;
-        var latestBreakdown = latest && latest.breakdown ? latest.breakdown : null;
-        var deductionTotal = Number(data.deductionTotal) || 0;
-        var sections = [];
-        sections.push(P.trendCard({
-          h,
-          CH: ch,
-          lang: props.lang,
-          left: axisLeft,
-          title: "\u5E74\u5EA6\u8D8B\u52BF",
-          note: "\u5168\u90E8\u5E74\u4EFD \xB7 \u4E09\u6761\u7EBF\u5747\u6309" + amountLabel,
-          series: SUM_SERIES,
-          rows: yearlyRows,
-          visible: yearVisibleState[0],
-          onToggle: toggleIn(yearVisibleState, SUM_SERIES),
-          hover: yearHoverState[0],
-          onHover: yearHoverState[1],
-          fmt: money,
-          label: function(row) {
-            return row.bucket + " \u5E74";
-          },
-          tipTitle: function(row) {
-            return row.bucket + " \u5E74 \xB7 " + amountLabel;
-          },
-          tipRows: function(row) {
-            return [
-              { key: "total", label: "\u5408\u8BA1", tone: "s1", value: row.total },
-              { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3", value: row.max },
-              { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2", value: row.avg }
-            ];
-          },
-          tipNote: function(row) {
-            return "\u5171 " + row.count + " \u7B14";
-          },
-          ariaLabel: "\u5E74\u5EA6\u5408\u8BA1\u3001\u5355\u7B14\u6700\u9AD8\u4E0E\u5355\u7B14\u5747\u503C\u6298\u7EBF\u56FE",
-          emptyText: "\u8FD8\u6CA1\u6709\u8DE8\u5E74\u5EA6\u7684\u5DE5\u8D44\u8BB0\u5F55",
-          allOffHint: "\u4E09\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u5408\u8BA1 / \u5355\u7B14\u6700\u9AD8 / \u5355\u7B14\u5747\u503C\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
-          footLeft: "\u6BCF\u6761\u7EBF\u53EF\u70B9\u4E0A\u65B9\u6807\u7B7E\u5355\u72EC\u5F00\u5173 \xB7 \u9F20\u6807\u79FB\u5230\u67D0\u4E00\u5E74\u770B\u5408\u8BA1\u3001\u6700\u9AD8\u4E0E\u5747\u503C",
-          footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + basisLabel,
-          height: 200
-        }));
-        sections.push(P.trendCard({
-          h,
-          CH: ch,
-          lang: props.lang,
-          left: axisLeft,
-          title: "\u5B63\u5EA6\u8D8B\u52BF",
-          note: "\u6700\u8FD1 8 \u4E2A\u6709\u8BB0\u5F55\u7684\u5B63\u5EA6",
-          series: SUM_SERIES,
-          rows: quarterRows,
-          visible: quarterVisibleState[0],
-          onToggle: toggleIn(quarterVisibleState, SUM_SERIES),
-          hover: quarterHoverState[0],
-          onHover: quarterHoverState[1],
-          fmt: money,
-          label: function(row) {
-            return quarterLabel(row.bucket);
-          },
-          tipTitle: function(row) {
-            return quarterLabel(row.bucket) + " \xB7 " + amountLabel;
-          },
-          tipRows: function(row) {
-            return [
-              { key: "total", label: "\u5408\u8BA1", tone: "s1", value: row.total },
-              { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3", value: row.max },
-              { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2", value: row.avg }
-            ];
-          },
-          tipNote: function(row) {
-            return "\u5171 " + row.count + " \u7B14";
-          },
-          ariaLabel: "\u5B63\u5EA6\u5408\u8BA1\u3001\u5355\u7B14\u6700\u9AD8\u4E0E\u5355\u7B14\u5747\u503C\u6298\u7EBF\u56FE",
-          emptyText: "\u8FD8\u6CA1\u6709\u5E26\u65E5\u671F\u7684\u5DE5\u8D44\u8BB0\u5F55",
-          allOffHint: "\u4E09\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u5408\u8BA1 / \u5355\u7B14\u6700\u9AD8 / \u5355\u7B14\u5747\u503C\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
-          footLeft: "\u5B63\u5EA6\u6309" + (basis === "income" ? "\u5DE5\u8D44\u6240\u5C5E\u671F" : "\u5230\u8D26\u65E5\u671F") + "\u5F52\u96C6 \xB7 \u672A\u6765\u5B63\u5EA6\u4E0D\u753B 0",
-          footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + amountLabel,
-          height: 200
-        }));
-        if (hasYear) {
-          sections.push(h(
-            "div",
-            { key: "kpi", className: "wbsal-kpis" + (level === "wide" ? "" : " wbsal-kpis-2") },
-            P.kpi(h, "\u5E74\u5EA6\u5B9E\u53D1\u5408\u8BA1", money(yearNet), data.records + " \u7B14 \xB7 \u8986\u76D6 " + data.months + " \u4E2A\u6708"),
-            P.kpi(h, "\u5E74\u5EA6\u5E94\u53D1\u5408\u8BA1", money(yearGross), "\u4E2A\u7A0E " + money(yearTax) + " \xB7 \u4E94\u9669\u4E00\u91D1 " + money(yearSocial)),
-            P.kpi(h, "\u6708\u5747\u5B9E\u53D1", money(data.avgNetPay), "\u5355\u7B14\u6700\u9AD8 " + money(yearMax)),
-            P.kpi(h, "\u793E\u4FDD\u4E0E\u4E2A\u7A0E", money(DEDUCT_TOTAL_ALL), yearGross ? "\u5360\u5E94\u53D1 " + Math.round(DEDUCT_TOTAL_ALL / yearGross * 100) + "%" : "\u65E0\u5E94\u53D1\u8BB0\u5F55"),
-            P.kpi(h, "\u73AF\u6BD4\u4E0A\u6708", momText, data.previousMonth ? F.monthLabel(data.previousMonth.period) + " \u2192 " + F.monthLabel((data.latestMonth || {}).period || "") : "\u6682\u65E0\u4E0A\u6708\u6570\u636E"),
-            P.kpi(h, "\u6700\u9AD8 / \u6700\u4F4E\u5355\u6708", money(yearMax) + " / " + money(yearMin === null ? 0 : yearMin), data.peakMonth ? "\u5CF0\u503C " + F.monthLabel(data.peakMonth.period) : "\u6682\u65E0\u8BB0\u5F55")
-          ));
-          sections.push(h(
-            "div",
-            { key: "bar", className: "wbsal-card wbsal-section" },
-            h(
-              "div",
-              { className: "wbsal-section-head" },
-              h("h3", null, "\u6708\u5EA6" + metricLabel + "\u5206\u5E03"),
-              h(
-                "div",
-                { className: "wbsal-section-tools" },
-                h("span", { className: "wbsal-section-note" }, "\u6700\u9AD8 " + (data.peakMonth ? F.monthLabel(data.peakMonth.period) : "\u2014")),
-                P.segGroup(h, METRICS.map(function(m) {
-                  return [m.key, m.label];
-                }), metric, setMetric, "\u67F1\u72B6\u56FE\u53E3\u5F84")
-              )
-            ),
-            P.barChart({
-              h,
-              F,
-              rows: monthly,
-              value: function(bucket) {
-                return Number(bucket[metric]) || 0;
-              },
-              metricLabel,
-              basisLabel: basisLabel + " \xB7 " + year + " \u5E74"
-            })
-          ));
-          sections.push(P.trendCard({
-            h,
-            CH: ch,
-            lang: props.lang,
-            left: axisLeft,
-            title: "\u6708\u5EA6\u8D8B\u52BF\u5BF9\u6BD4",
-            note: "\u516D\u6761\u53E3\u5F84\u7EBF",
-            series: LINE_SERIES,
-            rows: recordedMonths,
-            visible,
-            onToggle: toggleIn(visibleState, LINE_SERIES),
-            hover: monthIndexOf(hoverState[0]),
-            onHover: function(index) {
-              hoverState[1](monthOfIndex(index));
-            },
-            fmt: money,
-            label: function(row) {
-              return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0"));
-            },
-            tipTitle: function(row) {
-              return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0")) + " \u6536\u5165\u9762";
-            },
-            tipRows: function(row) {
-              return LINE_SERIES.map(function(m) {
-                return { key: m.key, label: m.label, tone: m.tone, value: seriesValue(m, row) };
-              });
-            },
-            tipNote: function(row) {
-              return "\u5171 " + row.records + " \u7B14";
-            },
-            ariaLabel: "\u6708\u5EA6\u5B9E\u53D1/\u5E94\u53D1/\u57FA\u672C/\u7EE9\u6548/\u8865\u8D34/\u7EE9\u6548\u5956\u60E9\u6298\u7EBF\u56FE",
-            emptyText: year + " \u5E74\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55",
-            allOffHint: "\u516D\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u7684\u300C\u5B9E\u53D1 / \u5E94\u53D1 / \u57FA\u672C / \u7EE9\u6548 / \u8865\u8D34 / \u7EE9\u6548\u5956\u60E9\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
-            footLeft: "\u516D\u6761\u7EBF\u53EF\u5355\u72EC\u5F00\u5173 \xB7 \u9F20\u6807\u79FB\u5230\u67D0\u4E2A\u6708\u4EFD\u770B\u8BE5\u6708\u5168\u90E8\u7EF4\u5EA6",
-            footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 \u4EC5\u8FDE\u63A5\u6709\u8BB0\u5F55\u7684\u6708\u4EFD",
-            height: 220
-          }));
-          sections.push(h(
-            "div",
-            { key: "social", className: "wbsal-card wbsal-section" },
-            h(
-              "div",
-              { className: "wbsal-section-head" },
-              h("h3", null, "\u793E\u4FDD\u4E0E\u4E2A\u7A0E"),
-              h(
-                "div",
-                { className: "wbsal-section-tools" },
-                h("span", { className: "wbsal-section-note" }, "\u5E74\u5EA6\u5408\u8BA1 " + money(DEDUCT_TOTAL_ALL)),
-                P.seriesSwitch(h, DEDUCT_SERIES, socialVisible, toggleIn(socialState, DEDUCT_SERIES), "\u793E\u4FDD\u4E0E\u4E2A\u7A0E\u6298\u7EBF\u663E\u793A\u5F00\u5173")
-              )
-            ),
-            h("div", { className: "wbsal-social" }, F.SOCIAL_KEYS.concat(["incomeTax"]).map(function(key) {
-              var amount2 = key === "incomeTax" ? yearTax : Number((data.social || {})[key]) || 0;
-              var share = DEDUCT_TOTAL_ALL ? Math.round(amount2 / DEDUCT_TOTAL_ALL * 100) : 0;
-              return h(
-                "div",
-                { key, className: "wbsal-social-item" },
-                h("span", null, F.LABELS[key]),
-                h("b", null, money(amount2)),
-                h("em", null, "\u5360\u793E\u4FDD\u4E0E\u4E2A\u7A0E " + share + "%")
-              );
-            })),
-            h("div", { className: "wbsal-linechart", onPointerDown: pointerPick(recordedMonths, axisLeft, function(index) {
-              socialHoverState[1](monthOfIndex(index));
-            }) }, h(ch.Trend, {
-              data: recordedMonths,
-              series: DEDUCT_SERIES.map(function(m) {
-                return { key: m.key, label: m.label, className: m.tone, color: P.TONE_COLOR[m.tone] };
-              }),
-              lang: props.lang,
-              height: 200,
-              left: axisLeft,
-              showLegend: false,
-              visible: socialVisible,
-              active: monthIndexOf(socialHoverState[0]),
-              onHover: function(index) {
-                socialHoverState[1](monthOfIndex(index));
-              },
-              format: money,
-              label: function(row) {
-                return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0"));
-              },
-              note: function(row) {
-                return row.records + " \u7B14";
-              },
-              aria: "\u6708\u5EA6\u517B\u8001/\u533B\u7597/\u5931\u4E1A/\u516C\u79EF\u91D1/\u4E2A\u7A0E\u6298\u7EBF\u56FE",
-              emptyText: "\u8FD8\u6CA1\u6709\u793E\u4FDD\u4E0E\u4E2A\u7A0E\u8BB0\u5F55"
-            })),
-            P.anyShown(DEDUCT_SERIES, socialVisible) ? null : h("div", { className: "wbsal-chart-hint" }, "\u6240\u6709\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u517B\u8001 / \u533B\u7597 / \u5931\u4E1A / \u516C\u79EF\u91D1 / \u4E2A\u7A0E / \u5408\u8BA1\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A"),
-            h(
-              "div",
-              { className: "wbsal-chart-foot" },
-              h("span", null, "\u4E94\u6761\u5206\u9879\u7EBF + \u5408\u8BA1\u7EBF\u53EF\u5355\u72EC\u5F00\u5173 \xB7 \u5408\u8BA1\u4E3A\u4E94\u9879\u4E4B\u548C"),
-              h("span", null, "\u5355\u4F4D\uFF1A\u5143 \xB7 " + basisLabel)
-            )
-          ));
-          sections.push(P.trendCard({
-            h,
-            CH: ch,
-            lang: props.lang,
-            left: axisLeft,
-            title: "\u540C\u6BD4\u5BF9\u7167",
-            note: year + " \u5E74 vs " + (year - 1) + " \u5E74",
-            series: YOY_SERIES,
-            rows: yoyRows,
-            visible: yoyVisibleState[0],
-            onToggle: toggleIn(yoyVisibleState, YOY_SERIES),
-            hover: yoyHoverState[0],
-            onHover: yoyHoverState[1],
-            fmt: money,
-            label: function(row) {
-              return row.month + " \u6708";
-            },
-            tipTitle: function(row) {
-              return row.month + " \u6708 \xB7 " + amountLabel + "\u540C\u6BD4";
-            },
-            tipRows: function(row) {
-              return [
-                { key: "now", label: year + " \u5E74", tone: "s1", value: row.now },
-                { key: "prior", label: year - 1 + " \u5E74", tone: "s2", value: row.prior }
-              ];
-            },
-            tipNote: function(row) {
-              return "\u4ECA\u5E74 " + row.count + " \u7B14 \xB7 \u53BB\u5E74 " + row.priorRecords + " \u7B14";
-            },
-            ariaLabel: "\u4ECA\u5E74\u4E0E\u53BB\u5E74\u540C\u6708\u5B9E\u53D1\u5BF9\u7167\u6298\u7EBF\u56FE",
-            emptyText: "\u8FD9\u4E24\u5E74\u90FD\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55",
-            allOffHint: "\u4E24\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u5E74\u4EFD\u6807\u7B7E\u6062\u590D\u663E\u793A",
-            footLeft: "\u53BB\u5E74\u540C\u6708\u6309\u540C\u53E3\u5F84\u6C47\u603B \xB7 \u53EA\u753B\u4E24\u5E74\u91CC\u81F3\u5C11\u6709\u4E00\u7B14\u7684\u6708\u4EFD",
-            footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + amountLabel,
-            height: 200
-          }));
-          sections.push(h(
-            "div",
-            { key: "dist", className: "wbsal-card wbsal-section" },
-            h(
-              "div",
-              { className: "wbsal-section-head" },
-              h("h3", null, "\u5355\u7B14\u5B9E\u53D1\u5206\u5E03"),
-              h("span", { className: "wbsal-section-note" }, "\u5171 " + data.records + " \u7B14")
-            ),
-            h(ch.Histogram, {
-              data: (data.distribution || []).map(function(item) {
-                return { key: item.key, label: item.label, count: item.count || 0 };
-              }),
-              lang: props.lang,
-              aria: "\u5355\u7B14\u5B9E\u53D1\u91D1\u989D\u5206\u5E03\u76F4\u65B9\u56FE"
-            }),
-            h(
-              "div",
-              { className: "wbsal-chart-foot" },
-              h("span", null, "\u6309\u5355\u7B14\u5B9E\u53D1\u91D1\u989D\u5206\u4E94\u6863\uFF0C\u6863\u4F4D\u56FA\u5B9A\u4FBF\u4E8E\u8DE8\u5E74\u5BF9\u6BD4"),
-              h("span", null, "\u8BA1\u6570\u5355\u4F4D\uFF1A\u7B14")
-            )
-          ));
-          if (latest && latestBreakdown) {
-            sections.push(h(
-              "div",
-              { key: "comp", className: "wbsal-card wbsal-section" },
-              h(
-                "div",
-                { className: "wbsal-section-head" },
-                h("h3", null, F.monthLabel(latest.period) + " \u6536\u5165\u4E0E\u6263\u6B3E\u6784\u6210"),
-                h("span", { className: "wbsal-section-note" }, "\u5171 " + latest.records + " \u7B14")
-              ),
-              h(
-                "div",
-                { className: "wbsal-comp-grid" },
-                h(
-                  "div",
-                  null,
-                  h("div", { className: "wbsal-group-title" }, "\u6536\u5165\u9879 \xB7 \u5408\u8BA1 " + money(latestBreakdown.income)),
-                  P.compRows(h, F, latestBreakdown.fields, F.INCOME_KEYS, latestBreakdown.income, false)
-                ),
-                h(
-                  "div",
-                  null,
-                  h("div", { className: "wbsal-group-title" }, "\u6263\u6B3E\u9879 \xB7 \u5408\u8BA1 " + money(deductionTotal)),
-                  P.compRows(h, F, latestBreakdown.fields, F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal, true)
-                )
-              )
-            ));
-          }
-        } else {
-          sections.push(h(
-            "div",
-            { key: "empty", className: "wbsal-card wbsal-empty" },
-            h("strong", null, year + " \u5E74\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55"),
-            h("span", null, "\u4E0A\u9762\u4E24\u5F20\u8DE8\u5E74\u5EA6\u8D8B\u52BF\u4ECD\u6309\u5168\u90E8\u5386\u53F2\u6570\u636E\u5C55\u793A\uFF1B\u6362\u4E00\u4E2A\u5E74\u4EFD\u6216\u5148\u8BB0\u4E00\u7B14\u5DE5\u8D44\u3002")
-          ));
-        }
-        body = h("div", { className: "wbsal-stack" }, sections);
-      }
-      var yearChoices = [year - 2, year - 1, year, year + 1];
-      var basisChoices = [["arrival", "\u6309\u5230\u8D26\u6708"], ["income", "\u6309\u6240\u5C5E\u6708"]];
-      var amountChoices = [["net", "\u5B9E\u53D1"], ["gross", "\u5E94\u53D1"]];
+    };
+  }
+});
+
+// packages/addons/salary/client/views/stats/panels.cjs
+var require_panels = __commonJS({
+  "packages/addons/salary/client/views/stats/panels.cjs"(exports2, module2) {
+    "use strict";
+    function createPanels(h, C, ctrl) {
+      var actions = ctrl.actions;
       function openYearPanel() {
-        panels.push({
+        var year = ctrl.state.year;
+        var choices = [year - 2, year - 1, year, year + 1];
+        ctrl.panels.push({
           id: "stats-year",
           kind: "bottom",
           title: "\u5E74\u4EFD",
           render: function(ctx) {
-            return h("div", { className: "wbsal-pick-list" }, yearChoices.map(function(value) {
+            return h("div", { className: "wbsal-pick-list" }, choices.map(function(value) {
               return h("button", {
                 key: value,
                 type: "button",
                 className: "wbsal-pick-item" + (value === year ? " on" : ""),
                 onClick: function() {
-                  setYear(value);
+                  actions.setYear(value);
                   ctx.close();
                 }
               }, value + " \u5E74", value === year ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
@@ -1970,39 +2384,49 @@ var require_stats = __commonJS({
           }
         });
       }
+      function basisRow(current) {
+        return h("div", { className: "wbsal-pick-list" }, [
+          ["arrival", "\u6309\u5230\u8D26\u6708"],
+          ["income", "\u6309\u6240\u5C5E\u6708"]
+        ].map(function(option) {
+          return h("button", {
+            key: option[0],
+            type: "button",
+            className: "wbsal-pick-item" + (option[0] === current ? " on" : ""),
+            onClick: function() {
+              actions.setBasis(option[0]);
+            }
+          }, option[1], option[0] === current ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
+        }));
+      }
+      function amountRow(current) {
+        return h("div", { className: "wbsal-pick-list" }, [
+          ["net", "\u5B9E\u53D1"],
+          ["gross", "\u5E94\u53D1"]
+        ].map(function(option) {
+          return h("button", {
+            key: option[0],
+            type: "button",
+            className: "wbsal-pick-item" + (option[0] === current ? " on" : ""),
+            onClick: function() {
+              actions.setAmount(option[0]);
+            }
+          }, option[1], option[0] === current ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
+        }));
+      }
       function openCaliberPanel() {
-        panels.push({
+        ctrl.panels.push({
           id: "stats-caliber",
           kind: "bottom",
           title: "\u7EDF\u8BA1\u53E3\u5F84",
-          render: function(ctx) {
+          render: function() {
             return h(
               "div",
               { className: "wbsal-drawer-body" },
               h("div", { className: "wbsal-sheet-label" }, "\u5DE5\u8D44\u5F52\u6708"),
-              h("div", { className: "wbsal-pick-list" }, basisChoices.map(function(option) {
-                return h("button", {
-                  key: option[0],
-                  type: "button",
-                  className: "wbsal-pick-item" + (basis === option[0] ? " on" : ""),
-                  onClick: function() {
-                    setBasis(option[0]);
-                    hoverState[1](null);
-                    socialHoverState[1](null);
-                  }
-                }, option[1], basis === option[0] ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
-              })),
+              basisRow(ctrl.state.basis),
               h("div", { className: "wbsal-sheet-label" }, "\u8D8B\u52BF\u91D1\u989D"),
-              h("div", { className: "wbsal-pick-list" }, amountChoices.map(function(option) {
-                return h("button", {
-                  key: option[0],
-                  type: "button",
-                  className: "wbsal-pick-item" + (amount === option[0] ? " on" : ""),
-                  onClick: function() {
-                    setAmount(option[0]);
-                  }
-                }, option[1], amount === option[0] ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
-              }))
+              amountRow(ctrl.state.amount)
             );
           },
           footer: function(ctx) {
@@ -2016,65 +2440,34 @@ var require_stats = __commonJS({
           }
         });
       }
-      var toolbar = narrow ? h(
-        "div",
-        { className: "wbsal-topbar" },
-        h("div", { className: "wbsal-topbar-title" }, "\u5DE5\u8D44\u7EDF\u8BA1"),
-        h(C.Btn, { h, className: "wbsal-topbar-year", onClick: openYearPanel, "aria-label": "\u9009\u62E9\u5E74\u4EFD" }, year + " \u5E74 \u25BE"),
-        h(C.Btn, { h, className: "wbsal-topbar-more", onClick: openCaliberPanel, "aria-label": "\u7EDF\u8BA1\u53E3\u5F84" }, "\u22EF")
-      ) : h(
-        "div",
-        { className: "wbsal-toolbar wbsal-toolbar-plain" },
-        h(
-          "div",
-          { className: "wbsal-toolbar-end" },
-          h(
-            "div",
-            { className: "wbsal-metric", role: "group", "aria-label": "\u5DE5\u8D44\u5F52\u6708\u53E3\u5F84" },
-            [["arrival", "\u6309\u5230\u8D26\u6708"], ["income", "\u6309\u6240\u5C5E\u6708"]].map(function(option) {
-              return h("button", {
-                key: option[0],
-                type: "button",
-                "aria-pressed": basis === option[0],
-                className: basis === option[0] ? "on" : "",
-                onClick: function() {
-                  setBasis(option[0]);
-                  hoverState[1](null);
-                  socialHoverState[1](null);
-                }
-              }, option[1]);
-            })
-          ),
-          P.segGroup(h, [["net", "\u5B9E\u53D1"], ["gross", "\u5E94\u53D1"]], amount, setAmount, "\u8D8B\u52BF\u91D1\u989D\u53E3\u5F84"),
-          h(
-            "div",
-            { className: "wbsal-seg" },
-            h(C.Btn, { h, kind: "ghost", onClick: function() {
-              setYear(Math.max(2e3, year - 1));
-            } }, "\u2039"),
-            h("span", { className: "wbsal-seg-year" }, year + " \u5E74"),
-            h(C.Btn, { h, kind: "ghost", onClick: function() {
-              setYear(Math.min(2100, year + 1));
-            } }, "\u203A")
-          )
-        )
-      );
-      return h(
-        "div",
-        { className: "wbsal-shell" },
-        h(
-          panelHost.PanelHost,
-          { h, React, store: panels },
-          h(
-            "div",
-            { className: "wbsal-page" },
-            toolbar,
-            basis === "income" && data && data.year === year && data.basis === basis && data.unassignedRecords > 0 ? h(C.Notice, { h, text: "\u5168\u90E8\u5E74\u4EFD\u5171 " + data.unassignedRecords + " \u7B14\u5DE5\u8D44\u672A\u586B\u5199\u6240\u5C5E\u671F\uFF0C\u672A\u8BA1\u5165\u6240\u5C5E\u6708\u7EDF\u8BA1\u3002" }) : null,
-            data && (data.year !== year || data.basis !== basis) ? null : body,
-            load.error ? h(C.Notice, { h, kind: "error", text: load.error }) : null
-          )
-        )
-      );
+      return { openYearPanel, openCaliberPanel };
+    }
+    module2.exports = { createPanels };
+  }
+});
+
+// packages/addons/salary/client/views/stats/narrow.cjs
+var require_narrow = __commonJS({
+  "packages/addons/salary/client/views/stats/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var controller = require_controller();
+    var sections = require_sections();
+    var toolbar = require_toolbar();
+    var frame = require_frame();
+    var panels = require_panels();
+    var P = require_stats_parts();
+    module2.exports = function StatsNarrow(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useStats(React, props, { narrow: true });
+      var drawers = panels.createPanels(h, C, ctrl);
+      return frame.render(h, React, C, ctrl, {
+        toolbar: toolbar.topbar(h, C, ctrl, drawers),
+        body: sections.build(h, C, F, P, props, ctrl, { left: 44, kpiClass: "wbsal-kpis-2" }),
+        shellClass: "wbsal-shell-narrow"
+      });
     };
   }
 });
@@ -2095,208 +2488,795 @@ var require_dropdown_select = __commonJS({
   }
 });
 
-// packages/addons/salary/client/views/records-narrow.cjs
-var require_records_narrow = __commonJS({
-  "packages/addons/salary/client/views/records-narrow.cjs"(exports2, module2) {
+// packages/addons/salary/client/views/records/store.cjs
+var require_store3 = __commonJS({
+  "packages/addons/salary/client/views/records/store.cjs"(exports2, module2) {
     "use strict";
-    module2.exports = function createNarrow(source) {
-      var h = source.h, C = source.C, F = source.F, panels = source.panels;
-      function pickList(options, active, onPick) {
-        return h("div", { className: "wbsal-pick-list" }, options.map(function(option) {
-          return h(
-            "button",
-            {
-              key: option.value || "all",
-              type: "button",
-              className: "wbsal-pick-item" + (option.value === active ? " on" : ""),
-              onClick: function() {
-                onPick(option.value);
-              }
-            },
-            option.label,
-            option.value === active ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null
-          );
-        }));
+    var storeLib = require_store();
+    var panelHost = require_panel_host();
+    var C = require_common();
+    var F = require_fields();
+    var NF = require_number_field();
+    function seed(api, props) {
+      props = props || {};
+      return {
+        api: api || null,
+        loaded: false,
+        filter: { year: String((/* @__PURE__ */ new Date()).getFullYear()), cycle: "", employmentType: "" },
+        openId: String(props.initialOpenId || ""),
+        confirmId: "",
+        form: props.initialForm || null,
+        formStep: props.initialStep || 1,
+        msg: null,
+        saving: false,
+        badKeys: {},
+        closeAsk: false,
+        filterOpen: false,
+        draftFilter: { cycle: "", employmentType: "" },
+        status: { loading: true, data: null, error: "" },
+        list: { loading: true, data: null, error: "" }
+      };
+    }
+    var bus = storeLib.create(seed(null, null));
+    var panels = panelHost.createStore();
+    var listSeq = 0;
+    var statusSeq = 0;
+    var scrollMemory = 0;
+    function get() {
+      return bus.get();
+    }
+    function set(patch) {
+      if (patch && typeof patch === "object" && Object.keys(patch).length === 0) return;
+      bus.set(patch);
+    }
+    function loadStatus() {
+      var state = get();
+      var api = state.api;
+      if (!api) return;
+      var my = ++statusSeq;
+      set({ status: { loading: true, data: state.status.data, error: "" } });
+      C.call(api, "salary.status", {}).then(function(data) {
+        if (my !== statusSeq) return;
+        set({ status: { loading: false, data, error: "" } });
+      }).catch(function(e) {
+        if (my !== statusSeq) return;
+        set({ status: { loading: false, data: null, error: C.errText(e) } });
+      });
+    }
+    function listArgs(filter) {
+      return {
+        year: filter.year ? Number(filter.year) : void 0,
+        cycle: filter.cycle || void 0,
+        employmentType: filter.employmentType || void 0,
+        limit: 400
+      };
+    }
+    function loadList() {
+      var state = get();
+      var api = state.api;
+      if (!api) return;
+      var my = ++listSeq;
+      set({ list: { loading: true, data: null, error: "" } });
+      C.call(api, "salary.recordList", listArgs(state.filter)).then(function(data) {
+        if (my !== listSeq) return;
+        set({ list: { loading: false, data, error: "" } });
+      }).catch(function(e) {
+        if (my !== listSeq) return;
+        set({ list: { loading: false, data: null, error: C.errText(e) } });
+      });
+    }
+    function ensure(api, props) {
+      var state = get();
+      if (state.api !== api) {
+        panels.closeAll();
+        bus.set(seed(api, props));
+        state = get();
       }
-      function openYearPanel() {
-        panels.push({
-          id: "year",
-          kind: "bottom",
-          title: "\u5E74\u4EFD",
-          render: function(ctx) {
-            return pickList(source.yearOptions.map(function(value) {
-              return { value, label: value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD" };
-            }), source.filter.year, function(value) {
-              source.setFilter(Object.assign({}, source.filter, { year: value }));
-              ctx.close();
-            });
+      if (state.loaded) return;
+      set({ loaded: true });
+      loadStatus();
+      loadList();
+    }
+    function refreshAll() {
+      loadStatus();
+      loadList();
+    }
+    function setFilter(next) {
+      var state = get();
+      var filter = Object.assign({}, state.filter, next);
+      if (filter.year === state.filter.year && filter.cycle === state.filter.cycle && filter.employmentType === state.filter.employmentType) return;
+      set({ filter, openId: "", confirmId: "" });
+      loadList();
+    }
+    function pickDate(cycle) {
+      var now = /* @__PURE__ */ new Date();
+      var year = now.getFullYear();
+      var month = String(now.getMonth() + 1).padStart(2, "0");
+      return cycle === "monthly" ? year + "-" + month + "-15" : year + "-" + month + "-" + String(now.getDate()).padStart(2, "0");
+    }
+    function defaultPeriod(payDate, cycle) {
+      if (cycle === "daily") return payDate;
+      if (payDate === "" || payDate.startsWith("2000-01-")) return "";
+      return F.incomePeriod(payDate);
+    }
+    function formSignature(form) {
+      var values = F.KEYS.map(function(key) {
+        return F.num(form.values[key]) || 0;
+      }).join(",");
+      return [form.payDate, form.cycle, form.employmentType, form.incomePeriod, form.note, values].join("|");
+    }
+    function formDirty() {
+      var form = get().form;
+      return !!(form && form.baseline && form.baseline !== formSignature(form));
+    }
+    function openCreate() {
+      set({ confirmId: "", openId: "", msg: null, badKeys: {}, closeAsk: false });
+      var payDate = pickDate("monthly");
+      var next = {
+        mode: "create",
+        id: "",
+        payDate,
+        incomePeriod: defaultPeriod(payDate, "monthly"),
+        cycle: "monthly",
+        employmentType: "",
+        note: F.defaultNote(payDate, "monthly"),
+        values: F.blankValues(),
+        lockGross: false
+      };
+      next.baseline = formSignature(next);
+      set({ form: next, formStep: 1 });
+    }
+    function openEdit(item) {
+      var values = F.blankValues();
+      F.KEYS.forEach(function(key) {
+        values[key] = key === "grossPay" || key === "netPay" ? F.fmtAmount(item[key]) : item[key] ? F.fmtAmount(item[key]) : "";
+      });
+      var incomeZero = F.INCOME_KEYS.every(function(key) {
+        return !F.num(item[key]);
+      });
+      set({ badKeys: {}, confirmId: "", openId: "", msg: null, closeAsk: false });
+      var next = {
+        mode: "edit",
+        id: item.id,
+        payDate: item.payDate,
+        incomePeriod: item.incomePeriod || "",
+        cycle: item.cycle || "monthly",
+        employmentType: item.employmentType || "",
+        note: item.note || "",
+        values,
+        original: item,
+        lockGross: incomeZero && F.num(item.grossPay) > 0
+      };
+      next.baseline = formSignature(next);
+      set({ form: next, formStep: 1 });
+    }
+    function closeForm(force) {
+      if (force !== true && formDirty()) {
+        set({ closeAsk: true });
+        return;
+      }
+      set({ closeAsk: false, form: null, msg: null, badKeys: {}, formStep: 1 });
+    }
+    function setFilterOpen(value) {
+      set({ filterOpen: !!value });
+    }
+    function openFilters() {
+      var filter = get().filter;
+      set({ draftFilter: { cycle: filter.cycle, employmentType: filter.employmentType }, filterOpen: true });
+    }
+    function applyFilters() {
+      var state = get();
+      var next = Object.assign({}, state.filter, state.draftFilter);
+      var changed = next.cycle !== state.filter.cycle || next.employmentType !== state.filter.employmentType;
+      set({ filter: next, filterOpen: false, openId: "", confirmId: "" });
+      if (changed) loadList();
+    }
+    function clearFilter(key) {
+      setFilter(key === "cycle" ? { cycle: "" } : { employmentType: "" });
+    }
+    function setDraftFilter(patch) {
+      set(function(state) {
+        return { draftFilter: Object.assign({}, state.draftFilter, typeof patch === "function" ? patch(state.draftFilter) : patch) };
+      });
+    }
+    function setField(key, value) {
+      set(function(state) {
+        var prev = state.form;
+        if (!prev) return {};
+        var next = Object.assign({}, prev);
+        next[key] = value;
+        if (key === "incomePeriod") next.periodTouched = true;
+        if (key === "note") next.noteTouched = true;
+        if (prev.mode === "create" && (key === "payDate" || key === "cycle")) {
+          if (!prev.periodTouched) next.incomePeriod = defaultPeriod(next.payDate, next.cycle);
+          else if (key === "cycle" && next.cycle !== prev.cycle && prev.incomePeriod) {
+            next.incomePeriod = next.cycle === "monthly" ? prev.incomePeriod.slice(0, 7) : "";
           }
-        });
+        }
+        if (prev.mode === "create" && !next.noteTouched) {
+          next.note = next.cycle === "monthly" && next.incomePeriod ? F.monthLabel(next.incomePeriod.slice(0, 7)) + "\u5DE5\u8D44" : "";
+        }
+        return { form: next };
+      });
+    }
+    function setValue(key, value) {
+      set(function(state) {
+        var prev = state.form;
+        if (!prev) return {};
+        var values = Object.assign({}, prev.values);
+        values[key] = value;
+        return { form: Object.assign({}, prev, { values }) };
+      });
+    }
+    function markAmount(key, ok) {
+      set(function(state) {
+        var known = !!state.badKeys[key];
+        if (known === !ok) return {};
+        var next = Object.assign({}, state.badKeys);
+        if (ok) delete next[key];
+        else next[key] = true;
+        return { badKeys: next };
+      });
+    }
+    function amountRules(key, lang) {
+      return { min: key === "performanceBonus" ? void 0 : 0, step: 0.01, allowEmpty: true, lang };
+    }
+    function firstBadAmount(lang) {
+      var form = get().form;
+      if (!form) return null;
+      var keys = F.KEYS;
+      for (var i = 0; i < keys.length; i += 1) {
+        var check = NF.validateNumber(form.values[keys[i]], amountRules(keys[i], lang));
+        if (!check.ok) return { key: keys[i], error: check.error };
       }
-      function openMorePanel() {
-        panels.push({
-          id: "more",
-          kind: "bottom",
-          title: "\u66F4\u591A\u64CD\u4F5C",
-          render: function(ctx) {
-            return h(
-              "div",
-              { className: "wbsal-pick-list" },
-              h(
-                "button",
-                {
-                  type: "button",
-                  className: "wbsal-pick-item",
-                  onClick: function() {
-                    ctx.close();
-                    source.openFilters();
-                  }
-                },
-                "\u7B5B\u9009",
-                source.activeFilters.length ? h("span", { className: "wbsal-pick-flag" }, "\u5DF2\u542F\u7528 " + source.activeFilters.length + " \u9879") : null
-              ),
-              source.activeFilters.length ? h("button", {
-                type: "button",
-                className: "wbsal-pick-item",
-                onClick: function() {
-                  ctx.close();
-                  source.setFilter(Object.assign({}, source.filter, { cycle: "", employmentType: "" }));
-                }
-              }, "\u6E05\u9664\u7B5B\u9009") : null,
-              h("button", {
-                type: "button",
-                className: "wbsal-pick-item",
-                onClick: function() {
-                  ctx.close();
-                  source.openCreate();
-                }
-              }, "\u8BB0\u4E00\u7B14\u5DE5\u8D44")
-            );
-          }
-        });
+      return null;
+    }
+    function recalcFromDetail() {
+      set(function(state) {
+        var prev = state.form;
+        if (!prev) return {};
+        var computed = F.totals(prev.values);
+        var values = Object.assign({}, prev.values, { grossPay: F.fmtAmount(computed.gross), netPay: F.fmtAmount(computed.net) });
+        return { form: Object.assign({}, prev, { values, lockGross: false }) };
+      });
+    }
+    function submit(lang, done) {
+      var state = get();
+      var form = state.form;
+      if (!form || state.saving) return;
+      var bad = firstBadAmount(lang);
+      if (bad) {
+        set({ msg: { kind: "error", text: F.LABELS[bad.key] + "\uFF1A" + bad.error } });
+        return;
       }
-      function openDetailPanel(item) {
-        var panelId = "detail-" + item.id;
-        panels.push({
-          id: panelId,
-          kind: "full",
-          title: F.monthLabel(item.payDate) + " \xB7 " + F.money(item.netPay),
-          // 删除二次确认记在面板自己身上：点「删除」时替换面板即可重渲染，不依赖组件层 state。
-          confirm: false,
-          render: function() {
-            return h(
-              "div",
-              { className: "wbsal-drawer-body" },
-              h(
-                "div",
-                { className: "wbsal-drawer-info" },
-                "\u5230\u8D26\u65E5 " + item.payDate + "\uFF08" + F.weekday(item.payDate) + "\uFF09 \xB7 " + (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 " + F.employmentLabel(item.employmentType) + (item.incomePeriod ? " \xB7 \u6240\u5C5E\u671F " + F.monthLabel(item.incomePeriod) : "") + (item.note ? " \xB7 \u5907\u6CE8 " + item.note : "")
-              ),
-              source.detailBlocks(item)
-            );
-          },
-          footer: function(ctx) {
-            var panel = ctx.panel;
-            return h(
-              "div",
-              { className: "wbsal-drawer-actions" },
-              panel.confirm ? [
-                h(C.Btn, {
-                  key: "confirm",
-                  h,
-                  kind: "danger",
-                  onClick: function() {
-                    panels.pop(panelId);
-                    source.remove(item.id);
-                  }
-                }, "\u786E\u8BA4\u5220\u9664"),
-                h(C.Btn, {
-                  key: "cancel",
-                  h,
-                  kind: "ghost",
-                  onClick: function() {
-                    panel.confirm = false;
-                    panels.replace(panel);
-                  }
-                }, "\u53D6\u6D88")
-              ] : [
-                h(C.Btn, {
-                  key: "edit",
-                  h,
-                  onClick: function() {
-                    panels.pop(panelId);
-                    source.openEdit(item);
-                  }
-                }, "\u7F16\u8F91"),
-                h(C.Btn, {
-                  key: "remove",
-                  h,
-                  kind: "danger",
-                  onClick: function() {
-                    panel.confirm = true;
-                    panels.replace(panel);
-                  }
-                }, "\u5220\u9664"),
-                h(C.Btn, { key: "close", h, kind: "ghost", onClick: function() {
-                  ctx.close();
-                } }, "\u5173\u95ED")
-              ]
-            );
-          }
-        });
-      }
-      function renderCards() {
-        return h("div", { className: "wbsal-months" }, source.periods.map(function(period) {
-          var rows = source.groups[period];
-          var sum = rows.reduce(function(acc, item) {
-            return acc + (Number(item.netPay) || 0);
-          }, 0);
-          return h(
-            "section",
-            { key: period },
-            h(
-              "div",
-              { className: "wbsal-month" },
-              h(
-                "div",
-                { className: "wbsal-month-title" },
-                h("strong", null, F.monthLabel(period)),
-                h("span", null, rows.length + " \u7B14")
-              ),
-              h("div", { className: "wbsal-month-total" }, "\u5B9E\u53D1\u5408\u8BA1", h("b", null, F.money(sum)))
-            ),
-            h("div", { className: "wbsal-cards" }, rows.map(function(item) {
-              return h(
-                "button",
-                {
-                  key: item.id,
-                  type: "button",
-                  className: "wbsal-card-item",
-                  "aria-label": item.payDate + " " + F.money(item.netPay) + "\uFF0C\u67E5\u770B\u660E\u7EC6",
-                  onClick: function() {
-                    openDetailPanel(item);
-                  }
-                },
-                h(
-                  "span",
-                  { className: "wbsal-card-main" },
-                  h("span", { className: "wbsal-card-net" }, F.money(item.netPay)),
-                  h("span", { className: "wbsal-card-sub" }, (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 " + F.employmentLabel(item.employmentType))
-                ),
-                h("span", { className: "wbsal-card-arrow", "aria-hidden": "true" }, "\u203A")
-              );
-            }))
-          );
-        }));
-      }
-      return { openYearPanel, openMorePanel, openDetailPanel, renderCards };
+      var computed = F.totals(form.values);
+      var payload = {
+        payDate: form.payDate,
+        cycle: form.cycle,
+        incomePeriod: form.incomePeriod || "",
+        employmentType: form.employmentType || "",
+        note: form.note || ""
+      };
+      var moneyChanged = !form.original || F.KEYS.some(function(key) {
+        return F.num(form.values[key]) !== F.num(form.original[key]);
+      });
+      if (moneyChanged) F.KEYS.forEach(function(key) {
+        if (key === "grossPay" && form.lockGross) {
+          payload.grossPay = F.num(form.values.grossPay);
+          return;
+        }
+        if (key === "grossPay" || key === "netPay") {
+          payload[key] = F.num(form.values[key]) || computed[key === "grossPay" ? "gross" : "net"];
+          return;
+        }
+        payload[key] = F.num(form.values[key]);
+      });
+      set({ saving: true });
+      var request = form.mode === "edit" ? C.call(state.api, "salary.recordUpdate", Object.assign({ id: form.id }, payload)) : C.call(state.api, "salary.recordCreate", payload);
+      request.then(function() {
+        set({ saving: false });
+        closeForm(true);
+        refreshAll();
+        set({ msg: { kind: "ok", text: "\u5DF2\u4FDD\u5B58" } });
+        if (done) done();
+      }).catch(function(e) {
+        set({ saving: false, msg: { kind: "error", text: C.errText(e) } });
+      });
+    }
+    function remove(id) {
+      var state = get();
+      C.call(state.api, "salary.recordDelete", { id }).then(function() {
+        set({ confirmId: "", msg: { kind: "ok", text: "\u5DF2\u5220\u9664" } });
+        refreshAll();
+        panels.pop("detail-" + id);
+      }).catch(function(e) {
+        set({ msg: { kind: "error", text: C.errText(e) } });
+      });
+    }
+    function toggleOpen(id) {
+      set(function(state) {
+        return { openId: state.openId === id ? "" : id, confirmId: "" };
+      });
+    }
+    function setConfirm(id) {
+      set({ confirmId: id });
+    }
+    function setScroll(top) {
+      if (typeof top === "number") scrollMemory = top;
+    }
+    function getScroll() {
+      return scrollMemory;
+    }
+    function reset() {
+      listSeq = 0;
+      statusSeq = 0;
+      scrollMemory = 0;
+      panels.closeAll();
+      bus.set(seed(null, null));
+    }
+    module2.exports = {
+      bus,
+      panels,
+      get,
+      set,
+      ensure,
+      refreshAll,
+      loadList,
+      setFilter,
+      setDraftFilter,
+      openCreate,
+      openEdit,
+      closeForm,
+      setFilterOpen,
+      openFilters,
+      applyFilters,
+      clearFilter,
+      setField,
+      setValue,
+      markAmount,
+      amountRules,
+      recalcFromDetail,
+      submit,
+      remove,
+      toggleOpen,
+      setConfirm,
+      setScroll,
+      getScroll,
+      reset,
+      defaultPeriod,
+      pickDate
     };
   }
 });
 
-// packages/addons/salary/client/views/records-filter.cjs
-var require_records_filter = __commonJS({
-  "packages/addons/salary/client/views/records-filter.cjs"(exports2, module2) {
+// packages/addons/salary/client/views/records/controller.cjs
+var require_controller2 = __commonJS({
+  "packages/addons/salary/client/views/records/controller.cjs"(exports2, module2) {
+    "use strict";
+    var storeLib = require_store();
+    var store = require_store3();
+    var F = require_fields();
+    function useRecords(React, props) {
+      var state = storeLib.useSnapshot(React, store.bus);
+      React.useEffect(function() {
+        store.ensure(props.api, props);
+      }, [props.api]);
+      var items = state.list.data && state.list.data.items || [];
+      var grouped = {};
+      items.forEach(function(item) {
+        var period = String(item.payDate).slice(0, 7);
+        (grouped[period] = grouped[period] || []).push(item);
+      });
+      var periods = Object.keys(grouped).sort().reverse();
+      var total = Number(state.list.data && state.list.data.total) || items.length;
+      var currentYear = (/* @__PURE__ */ new Date()).getFullYear();
+      var yearOptions = ["", String(currentYear + 1), String(currentYear), String(currentYear - 1), String(currentYear - 2)];
+      var activeFilters = [];
+      if (state.filter.cycle) activeFilters.push({ key: "cycle", label: state.filter.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3" });
+      if (state.filter.employmentType) activeFilters.push({ key: "employmentType", label: F.employmentLabel(state.filter.employmentType) });
+      var filterChanged = state.draftFilter.cycle !== state.filter.cycle || state.draftFilter.employmentType !== state.filter.employmentType;
+      var actions = {
+        ensure: store.ensure,
+        refreshAll: store.refreshAll,
+        loadList: store.loadList,
+        setFilter: store.setFilter,
+        setDraftFilter: store.setDraftFilter,
+        openCreate: store.openCreate,
+        openEdit: store.openEdit,
+        closeForm: store.closeForm,
+        setCloseAsk: function(value) {
+          store.set({ closeAsk: !!value });
+        },
+        setFilterOpen: store.setFilterOpen,
+        openFilters: store.openFilters,
+        applyFilters: store.applyFilters,
+        clearFilter: store.clearFilter,
+        setField: store.setField,
+        setValue: store.setValue,
+        markAmount: store.markAmount,
+        amountRules: store.amountRules,
+        recalcFromDetail: store.recalcFromDetail,
+        submit: store.submit,
+        remove: store.remove,
+        toggleOpen: store.toggleOpen,
+        setConfirm: store.setConfirm,
+        setScroll: store.setScroll,
+        getScroll: store.getScroll
+      };
+      return {
+        state,
+        actions,
+        panels: store.panels,
+        items,
+        total,
+        groups: grouped,
+        periods,
+        yearOptions,
+        activeFilters,
+        filterChanged,
+        hasFilter: !!(state.filter.year || state.filter.cycle || state.filter.employmentType)
+      };
+    }
+    function detailOptions(ctrl, lang, extra) {
+      return Object.assign({
+        lang,
+        confirmId: ctrl.state.confirmId,
+        onEdit: ctrl.actions.openEdit,
+        onRemove: ctrl.actions.remove,
+        onConfirm: ctrl.actions.setConfirm,
+        onCancelConfirm: function() {
+          ctrl.actions.setConfirm("");
+        }
+      }, extra || {});
+    }
+    module2.exports = { useRecords, detailOptions };
+  }
+});
+
+// packages/addons/salary/client/views/records/parts.cjs
+var require_parts = __commonJS({
+  "packages/addons/salary/client/views/records/parts.cjs"(exports2, module2) {
+    "use strict";
+    function monthGroups(items) {
+      var groups = {};
+      items.forEach(function(item) {
+        var period = String(item.payDate).slice(0, 7);
+        (groups[period] = groups[period] || []).push(item);
+      });
+      return { groups, periods: Object.keys(groups).sort().reverse() };
+    }
+    var COLUMNS = {
+      full: [
+        { key: "payDate", label: "\u53D1\u85AA\u65E5", className: "left", render: function(h, C, F, item) {
+          return h("span", { className: "wbsal-date" }, h("b", null, String(item.payDate).slice(5)), h("span", null, F.weekday(item.payDate)));
+        } },
+        { key: "cycle", label: "\u7ED3\u7B97", className: "left wbsal-c-cycle", render: function(h, C, F, item) {
+          return h("span", null, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3"), h("div", { className: "wbsal-muted" }, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E"));
+        } },
+        { key: "employmentType", label: "\u7528\u5DE5\u7C7B\u578B", className: "left wbsal-c-emp", render: function(h, C, F, item) {
+          return h(C.Pill, { h, kind: item.employmentType === "regular" ? "ok" : item.employmentType === "probation" ? "warn" : "" }, F.employmentLabel(item.employmentType));
+        } },
+        { key: "netPay", label: "\u5B9E\u53D1", className: "wbsal-c-net", render: function(h, C, F, item) {
+          return h("span", { className: "wbsal-net" }, F.money(item.netPay));
+        } },
+        { key: "grossPay", label: "\u5E94\u53D1", className: "wbsal-opt", render: function(h, C, F, item) {
+          return F.money(item.grossPay);
+        } },
+        { key: "social", label: "\u793E\u4FDD\u516C\u79EF\u91D1", className: "wbsal-opt hide-md", render: function(h, C, F, item) {
+          return F.money(F.sumValues(item, F.SOCIAL_KEYS));
+        } },
+        { key: "incomeTax", label: "\u4E2A\u7A0E", className: "hide-md", render: function(h, C, F, item) {
+          return F.money(item.incomeTax);
+        } },
+        { key: "caret", label: "", className: "", render: function(h) {
+          return h("span", { className: "wbsal-caret" }, "\u203A");
+        } }
+      ],
+      mid: [
+        { key: "payDate", label: "\u53D1\u85AA\u65E5", className: "left", render: function(h, C, F, item) {
+          return h("span", { className: "wbsal-date" }, h("b", null, String(item.payDate).slice(5)), h("span", null, F.weekday(item.payDate)));
+        } },
+        { key: "cycle", label: "\u7ED3\u7B97", className: "left wbsal-c-cycle", render: function(h, C, F, item) {
+          return h("span", null, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3"), h("div", { className: "wbsal-muted" }, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E"));
+        } },
+        { key: "employmentType", label: "\u7528\u5DE5\u7C7B\u578B", className: "left wbsal-c-emp", render: function(h, C, F, item) {
+          return h(C.Pill, { h, kind: item.employmentType === "regular" ? "ok" : item.employmentType === "probation" ? "warn" : "" }, F.employmentLabel(item.employmentType));
+        } },
+        { key: "netPay", label: "\u5B9E\u53D1", className: "wbsal-c-net", render: function(h, C, F, item) {
+          return h("span", { className: "wbsal-net" }, F.money(item.netPay));
+        } },
+        { key: "grossPay", label: "\u5E94\u53D1", className: "wbsal-opt", render: function(h, C, F, item) {
+          return F.money(item.grossPay);
+        } },
+        { key: "caret", label: "", className: "", render: function(h) {
+          return h("span", { className: "wbsal-caret" }, "\u203A");
+        } }
+      ],
+      short: [
+        { key: "payDate", label: "\u53D1\u85AA\u65E5", className: "left", render: function(h, C, F, item) {
+          return h("span", { className: "wbsal-date" }, h("b", null, String(item.payDate).slice(5)), h("span", null, F.weekday(item.payDate)));
+        } },
+        { key: "netPay", label: "\u5B9E\u53D1", className: "wbsal-c-net", render: function(h, C, F, item) {
+          return h("span", { className: "wbsal-net" }, F.money(item.netPay));
+        } },
+        { key: "grossPay", label: "\u5E94\u53D1", className: "wbsal-opt", render: function(h, C, F, item) {
+          return F.money(item.grossPay);
+        } },
+        { key: "incomeTax", label: "\u4E2A\u7A0E", className: "wbsal-opt", render: function(h, C, F, item) {
+          return F.money(item.incomeTax);
+        } },
+        { key: "caret", label: "", className: "", render: function(h) {
+          return h("span", { className: "wbsal-caret" }, "\u203A");
+        } }
+      ]
+    };
+    function table(h, C, F, opts) {
+      var cols = COLUMNS[opts.columns] || COLUMNS.full;
+      return h("div", { className: "wbsal-months" }, opts.periods.map(function(period) {
+        var rows = opts.groups[period];
+        var sum = rows.reduce(function(acc, item) {
+          return acc + (Number(item.netPay) || 0);
+        }, 0);
+        return h(
+          "section",
+          { key: period },
+          h(
+            "div",
+            { className: "wbsal-month" },
+            h(
+              "div",
+              { className: "wbsal-month-title" },
+              h("strong", null, F.monthLabel(period)),
+              h("span", null, "\u53D1\u85AA\u6708 \xB7 " + rows.length + " \u7B14")
+            ),
+            h("div", { className: "wbsal-month-total" }, "\u5B9E\u53D1\u5408\u8BA1", h("b", null, F.money(sum)))
+          ),
+          h(
+            "div",
+            { className: "wbsal-table-wrap" },
+            h(
+              "table",
+              { className: "wbsal-table" },
+              h("thead", null, h("tr", null, cols.map(function(col) {
+                return h("th", { key: col.key, className: col.className }, col.label);
+              }))),
+              h("tbody", null, rows.map(function(item) {
+                var expanded = opts.openId === item.id;
+                return [
+                  h("tr", {
+                    key: item.id,
+                    className: "wbsal-record-row" + (expanded ? " open" : ""),
+                    onClick: function() {
+                      opts.onToggle(item.id);
+                    }
+                  }, cols.map(function(col) {
+                    return h("td", { key: col.key, className: col.className }, col.render(h, C, F, item));
+                  })),
+                  expanded ? h("tr", { key: item.id + "-detail" }, h("td", { className: "wbsal-detail-cell", colSpan: cols.length }, detail(h, C, F, item, opts))) : null
+                ];
+              }))
+            )
+          )
+        );
+      }));
+    }
+    function cards(h, C, F, opts) {
+      return h("div", { className: "wbsal-cards-wrap" + (opts.className ? " " + opts.className : "") }, opts.periods.map(function(period) {
+        var rows = opts.groups[period];
+        var sum = rows.reduce(function(acc, item) {
+          return acc + (Number(item.netPay) || 0);
+        }, 0);
+        return h(
+          "section",
+          { key: period, className: "wbsal-card-section" },
+          h(
+            "div",
+            { className: "wbsal-month" },
+            h(
+              "div",
+              { className: "wbsal-month-title" },
+              h("strong", null, F.monthLabel(period)),
+              h("span", null, "\u53D1\u85AA\u6708 \xB7 " + rows.length + " \u7B14")
+            ),
+            h("div", { className: "wbsal-month-total" }, "\u5B9E\u53D1\u5408\u8BA1", h("b", null, F.money(sum)))
+          ),
+          h("div", { className: "wbsal-cards" }, rows.map(function(item) {
+            return h(
+              "button",
+              {
+                key: item.id,
+                type: "button",
+                className: "wbsal-card-item",
+                onClick: function() {
+                  opts.onOpen(item);
+                },
+                "aria-label": item.payDate + " " + F.money(item.netPay) + "\uFF0C\u67E5\u770B\u660E\u7EC6"
+              },
+              h(
+                "span",
+                { className: "wbsal-card-main" },
+                h("span", { className: "wbsal-card-net" }, F.money(item.netPay)),
+                h("span", { className: "wbsal-card-sub" }, (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 " + F.employmentLabel(item.employmentType))
+              ),
+              h("span", { className: "wbsal-card-arrow" }, "\u203A")
+            );
+          }))
+        );
+      }));
+    }
+    function wideToolbar(h, C, F, DS, opts) {
+      var filter = opts.filter;
+      function set(key, value) {
+        var patch = {};
+        patch[key] = value;
+        opts.onFilter(patch);
+      }
+      return h(
+        "div",
+        { className: "wbsal-toolbar" },
+        h("div", { className: "wbsal-year" }, h(C.Field, { h, label: "\u5E74\u4EFD" }, h(
+          DS.Select,
+          { className: "wbsal-input", value: filter.year, onChange: function(e) {
+            set("year", e.target.value);
+          } },
+          opts.yearOptions.map(function(value) {
+            return h("option", { key: value || "all", value }, value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD");
+          })
+        ))),
+        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7ED3\u7B97\u65B9\u5F0F" }, h(
+          DS.Select,
+          { className: "wbsal-input", value: filter.cycle, onChange: function(e) {
+            set("cycle", e.target.value);
+          } },
+          h("option", { value: "" }, "\u5168\u90E8"),
+          h("option", { value: "monthly" }, "\u6708\u7ED3"),
+          h("option", { value: "daily" }, "\u65E5\u7ED3")
+        ))),
+        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7528\u5DE5\u7C7B\u578B" }, h(
+          DS.Select,
+          { className: "wbsal-input", value: filter.employmentType, onChange: function(e) {
+            set("employmentType", e.target.value);
+          } },
+          h("option", { value: "" }, "\u5168\u90E8"),
+          F.EMPLOYMENT_TYPES.slice(1).map(function(t) {
+            return h("option", { key: t.value, value: t.value }, t.label);
+          })
+        ))),
+        h(
+          "div",
+          { className: "wbsal-toolbar-end" },
+          h("span", { className: "wbsal-toolbar-count" }, "\u5171 ", h("b", null, opts.total), " \u7B14"),
+          h(C.Btn, { h, kind: "primary", onClick: opts.onCreate }, opts.createLabel || "\u8BB0\u4E00\u7B14")
+        )
+      );
+    }
+    function topbar(h, C, opts) {
+      return h(
+        "div",
+        { className: "wbsal-topbar" },
+        h("div", { className: "wbsal-topbar-title" }, opts.title),
+        h(C.Btn, {
+          h,
+          className: "wbsal-topbar-year",
+          onClick: opts.onYear,
+          "aria-label": opts.yearAria || "\u9009\u62E9\u5E74\u4EFD"
+        }, (opts.yearLabel || "\u5168\u90E8\u5E74\u4EFD") + " \u25BE"),
+        h(C.Btn, {
+          h,
+          className: "wbsal-topbar-more",
+          onClick: opts.onMore,
+          "aria-label": "\u66F4\u591A\u64CD\u4F5C"
+        }, "\u22EF")
+      );
+    }
+    function detail(h, C, F, item, opts) {
+      var blocks = F.GROUPS.map(function(group) {
+        return h(
+          "div",
+          { key: group.id, className: "wbsal-detail-block" },
+          h("div", { className: "wbsal-group-title" }, group.title),
+          h("div", { className: "wbsal-fields" }, group.keys.map(function(key) {
+            return h("div", { key }, h("span", null, F.LABELS[key]), h("b", null, F.money(item[key])));
+          }))
+        );
+      });
+      blocks.push(h(
+        "div",
+        { key: "sum", className: "wbsal-detail-block" },
+        h("div", { className: "wbsal-group-title" }, "\u6C47\u603B"),
+        h(
+          "div",
+          { className: "wbsal-fields" },
+          h("div", { className: "wbsal-field-sum" }, h("span", null, "\u5E94\u53D1\u7A0E\u524D"), h("b", null, F.money(item.grossPay))),
+          h("div", { className: "wbsal-field-sum" }, h("span", null, "\u793E\u4FDD\u516C\u79EF\u91D1"), h("b", null, F.money(F.sumValues(item, F.SOCIAL_KEYS)))),
+          h("div", { className: "wbsal-field-sum" }, h("span", null, "\u4E2A\u7A0E+\u7A0E\u540E"), h("b", null, F.money(F.sumValues(item, F.TAX_KEYS)))),
+          h("div", { className: "wbsal-field-sum" }, h("span", null, "\u5B9E\u53D1\u5DE5\u8D44"), h("b", null, F.money(item.netPay)))
+        )
+      ));
+      return h(
+        "div",
+        { className: "wbsal-detail" + (opts && opts.detailClass ? " " + opts.detailClass : "") },
+        blocks,
+        h(
+          "div",
+          { className: "wbsal-detail-foot" },
+          h(
+            "div",
+            { className: "wbsal-muted" },
+            "\u7528\u5DE5\u7C7B\u578B\uFF1A" + F.employmentLabel(item.employmentType) + " \xB7 \u7ED3\u7B97\u65B9\u5F0F\uFF1A" + (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 \u5DE5\u8D44\u6240\u5C5E\u671F\uFF1A" + (item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E") + " \xB7 " + (item.note ? "\u5907\u6CE8\uFF1A" + item.note + " \xB7 " : "") + "\u66F4\u65B0\u4E8E " + C.fmtTime(item.updatedAt, opts && opts.lang)
+          ),
+          h(
+            "div",
+            { className: "wbsal-detail-actions" },
+            h(C.Btn, { h, onClick: function() {
+              opts.onEdit(item);
+            } }, "\u7F16\u8F91"),
+            opts.confirmId === item.id ? h(
+              "span",
+              { className: "wbsal-confirm" },
+              h("span", { className: "wbsal-danger" }, "\u786E\u8BA4\u5220\u9664\uFF1F"),
+              h(C.Btn, { h, kind: "danger", onClick: function() {
+                opts.onRemove(item.id);
+              } }, "\u5220\u9664"),
+              h(C.Btn, { h, kind: "ghost", onClick: function() {
+                opts.onCancelConfirm();
+              } }, "\u53D6\u6D88")
+            ) : h(C.Btn, { h, kind: "danger", onClick: function() {
+              opts.onConfirm(item.id);
+            } }, "\u5220\u9664")
+          )
+        )
+      );
+    }
+    function skeleton(h) {
+      return h(
+        "div",
+        { className: "wbsal-skeleton", role: "status", "aria-busy": "true" },
+        [0, 1, 2].map(function(index) {
+          return h("div", { key: index, className: "wbsal-skeleton-row" });
+        }),
+        h("span", { className: "wbsal-sr-only" }, "\u52A0\u8F7D\u4E2D\u2026")
+      );
+    }
+    function errorBlock(h, C, error, onRetry) {
+      return h(
+        "div",
+        { className: "wbsal-error" },
+        h(C.Notice, { h, kind: "error", text: error }),
+        h(C.Btn, { h, onClick: onRetry }, "\u91CD\u8BD5")
+      );
+    }
+    function emptyBlock(h, C, icons, opts) {
+      return h(
+        "div",
+        { className: "wbsal-empty" },
+        h("div", null, opts.hasFilter ? "\u8FD9\u4E2A\u7B5B\u9009\u6761\u4EF6\u4E0B\u6CA1\u6709\u8BB0\u5F55" : "\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55\uFF0C\u5148\u8BB0\u4E00\u7B14"),
+        h(
+          "div",
+          { className: "wbsal-empty-actions" },
+          opts.hasFilter ? h(C.Btn, { h, onClick: opts.onClear }, "\u6E05\u9664\u7B5B\u9009") : null,
+          h(C.Btn, { h, kind: "primary", onClick: opts.onCreate }, icons.label("plus", "\u8BB0\u8D26", { short: true }))
+        )
+      );
+    }
+    module2.exports = {
+      COLUMNS,
+      monthGroups,
+      table,
+      cards,
+      wideToolbar,
+      topbar,
+      detail,
+      skeleton,
+      errorBlock,
+      emptyBlock
+    };
+  }
+});
+
+// packages/addons/salary/client/views/records/filter.cjs
+var require_filter = __commonJS({
+  "packages/addons/salary/client/views/records/filter.cjs"(exports2, module2) {
     "use strict";
     var sheet = require_sheet();
     var F = require_fields();
@@ -2400,17 +3380,13 @@ var require_date_picker = __commonJS({
   }
 });
 
-// packages/addons/salary/client/views/records.cjs
-var require_records = __commonJS({
-  "packages/addons/salary/client/views/records.cjs"(exports2, module2) {
+// packages/addons/salary/client/views/records/form.cjs
+var require_form = __commonJS({
+  "packages/addons/salary/client/views/records/form.cjs"(exports2, module2) {
     "use strict";
-    var DS = require_dropdown_select();
     var staged = require_staged_dialog();
-    var panelHost = require_panel_host();
-    var createNarrowView = require_records_narrow();
-    var filterSheet = require_records_filter();
-    var salaryCommon = require_common();
-    var salaryIcons = require_icons2();
+    var DS = require_dropdown_select();
+    var DP = require_date_picker();
     var NF = require_number_field();
     var FormDialog = staged.createStagedDialog({
       maskClass: "wbsal-mask",
@@ -2421,7 +3397,7 @@ var require_records = __commonJS({
       },
       header: function(props) {
         var h = props.h;
-        var C = salaryCommon;
+        var C = props.C;
         return h(
           "div",
           { className: "wbsal-form-head" },
@@ -2445,240 +3421,18 @@ var require_records = __commonJS({
         return !props.submitting;
       }
     });
-    module2.exports = function Records(props) {
-      var h = props.h, React = props.React, api = props.api, lang = props.lang;
-      var C = require_common();
-      var DP = require_date_picker();
-      var F = require_fields();
-      var status = C.useLoad(React, api, "salary.status", {}, []);
-      var filterState = React.useState({ year: String((/* @__PURE__ */ new Date()).getFullYear()), cycle: "", employmentType: "" });
-      var filter = filterState[0], setFilter = filterState[1];
-      var list = C.useLoad(React, api, "salary.recordList", {
-        year: filter.year ? Number(filter.year) : void 0,
-        cycle: filter.cycle || void 0,
-        employmentType: filter.employmentType || void 0,
-        limit: 400
-      }, [filter.year, filter.cycle, filter.employmentType]);
-      var openState = React.useState(props.initialOpenId || "");
-      var openId = openState[0], setOpenId = openState[1];
-      var confirmState = React.useState("");
-      var confirmId = confirmState[0], setConfirmId = confirmState[1];
-      var formState = React.useState(props.initialForm || null);
-      var form = formState[0], setForm = formState[1];
-      var msgState = React.useState(null);
-      var msg = msgState[0], setMsg = msgState[1];
-      var savingState = React.useState(false);
-      var saving = savingState[0], setSaving = savingState[1];
-      var badState = React.useState({});
-      var badKeys = badState[0], setBadKeys = badState[1];
-      var moneyInvalid = Object.keys(badKeys).length > 0;
-      var level = C.levelOf(props.variant);
-      var compact = level !== "wide";
-      var storeRef = React.useRef ? React.useRef(null) : { current: null };
-      if (!storeRef.current) storeRef.current = panelHost.createStore();
-      var panels = storeRef.current;
-      var filterOpenState = React.useState(false);
-      var filterOpen = filterOpenState[0], setFilterOpen = filterOpenState[1];
-      var draftState = React.useState({ cycle: "", employmentType: "" });
-      var draftFilter = draftState[0], setDraftFilter = draftState[1];
-      var closeAskState = React.useState(false);
-      var closeAsk = closeAskState[0], setCloseAsk = closeAskState[1];
-      var overlayOpen = !!form || filterOpen;
-      React.useEffect(function() {
-        if (!overlayOpen || typeof document === "undefined" || typeof document.addEventListener !== "function" || !document.body) return void 0;
-        var previous = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        return function() {
-          document.body.style.overflow = previous;
-        };
-      }, [overlayOpen, form && form.mode, form && form.id]);
-      function reloadAll() {
-        status.refresh();
-        list.refresh();
-      }
-      function pickDate(cycle) {
-        var now = /* @__PURE__ */ new Date();
-        var year = now.getFullYear();
-        var month = String(now.getMonth() + 1).padStart(2, "0");
-        return cycle === "monthly" ? year + "-" + month + "-15" : year + "-" + month + "-" + String(now.getDate()).padStart(2, "0");
-      }
-      function openCreate() {
-        setConfirmId("");
-        setOpenId("");
-        setMsg(null);
-        setBadKeys({});
-        setCloseAsk(false);
-        var payDate = pickDate("monthly");
-        var next = { mode: "create", id: "", payDate, incomePeriod: defaultPeriod(payDate, "monthly"), cycle: "monthly", employmentType: "", note: F.defaultNote(payDate, "monthly"), values: F.blankValues(), lockGross: false };
-        next.baseline = formSignature(next);
-        setForm(next);
-      }
-      function openEdit(item) {
-        var values = F.blankValues();
-        F.KEYS.forEach(function(key) {
-          values[key] = key === "grossPay" || key === "netPay" ? F.fmtAmount(item[key]) : item[key] ? F.fmtAmount(item[key]) : "";
-        });
-        var incomeZero = F.INCOME_KEYS.every(function(key) {
-          return !F.num(item[key]);
-        });
-        setBadKeys({});
-        setConfirmId("");
-        setOpenId("");
-        setMsg(null);
-        setCloseAsk(false);
-        var next = { mode: "edit", id: item.id, payDate: item.payDate, incomePeriod: item.incomePeriod || "", cycle: item.cycle || "monthly", employmentType: item.employmentType || "", note: item.note || "", values, original: item, lockGross: incomeZero && F.num(item.grossPay) > 0 };
-        next.baseline = formSignature(next);
-        setForm(next);
-      }
-      function formSignature(next) {
-        var values = F.KEYS.map(function(key) {
-          return F.num(next.values[key]) || 0;
-        }).join(",");
-        return [next.payDate, next.cycle, next.employmentType, next.incomePeriod, next.note, values].join("|");
-      }
-      function formDirty() {
-        return !!(form && form.baseline && form.baseline !== formSignature(form));
-      }
-      function defaultPeriod(payDate, cycle) {
-        return cycle === "daily" ? payDate : payDate === "" || payDate.startsWith("2000-01-") ? "" : F.incomePeriod(payDate);
-      }
-      function closeForm(force) {
-        if (force !== true && formDirty()) {
-          setCloseAsk(true);
-          return;
-        }
-        setCloseAsk(false);
-        setForm(null);
-        setMsg(null);
-        setBadKeys({});
-      }
-      function openFilters() {
-        setDraftFilter({ cycle: filter.cycle, employmentType: filter.employmentType });
-        setFilterOpen(true);
-      }
-      function applyFilters() {
-        setFilter(Object.assign({}, filter, draftFilter));
-        setFilterOpen(false);
-        setOpenId("");
-        setConfirmId("");
-      }
-      function clearFilter(key) {
-        setFilter(Object.assign({}, filter, key === "cycle" ? { cycle: "" } : { employmentType: "" }));
-      }
-      function setField(key, value) {
-        setForm(function(prev) {
-          var next = Object.assign({}, prev);
-          next[key] = value;
-          if (key === "incomePeriod") next.periodTouched = true;
-          if (key === "note") next.noteTouched = true;
-          if (prev.mode === "create" && (key === "payDate" || key === "cycle")) {
-            if (!prev.periodTouched) next.incomePeriod = defaultPeriod(next.payDate, next.cycle);
-            else if (key === "cycle" && next.cycle !== prev.cycle && prev.incomePeriod) {
-              next.incomePeriod = next.cycle === "monthly" ? prev.incomePeriod.slice(0, 7) : "";
-            }
-          }
-          if (prev.mode === "create" && !next.noteTouched) {
-            next.note = next.cycle === "monthly" && next.incomePeriod ? F.monthLabel(next.incomePeriod.slice(0, 7)) + "\u5DE5\u8D44" : "";
-          }
-          return next;
-        });
-      }
-      function setValue(key, value) {
-        setForm(function(prev) {
-          var values = Object.assign({}, prev.values);
-          values[key] = value;
-          return Object.assign({}, prev, { values });
-        });
-      }
-      function markAmount(key, ok) {
-        setBadKeys(function(prev) {
-          var known = !!prev[key];
-          if (known === !ok) return prev;
-          var next = Object.assign({}, prev);
-          if (ok) delete next[key];
-          else next[key] = true;
-          return next;
-        });
-      }
-      function firstBadAmount() {
-        var keys = F.KEYS;
-        for (var i = 0; i < keys.length; i += 1) {
-          var check = NF.validateNumber(form.values[keys[i]], amountRules(keys[i]));
-          if (!check.ok) return { key: keys[i], error: check.error };
-        }
-        return null;
-      }
-      function recalcFromDetail() {
-        setForm(function(prev) {
-          var computed = F.totals(prev.values);
-          var values = Object.assign({}, prev.values, { grossPay: F.fmtAmount(computed.gross), netPay: F.fmtAmount(computed.net) });
-          return Object.assign({}, prev, { values, lockGross: false });
-        });
-      }
-      function submit() {
-        if (!form) return;
-        var bad = firstBadAmount();
-        if (bad) {
-          setMsg({ kind: "error", text: F.LABELS[bad.key] + "\uFF1A" + bad.error });
-          return;
-        }
-        var computed = F.totals(form.values);
-        var payload = {
-          payDate: form.payDate,
-          cycle: form.cycle,
-          incomePeriod: form.incomePeriod || "",
-          employmentType: form.employmentType || "",
-          note: form.note || ""
-        };
-        var moneyChanged = !form.original || F.KEYS.some(function(key) {
-          return F.num(form.values[key]) !== F.num(form.original[key]);
-        });
-        if (moneyChanged) F.KEYS.forEach(function(key) {
-          if (key === "grossPay" && form.lockGross) {
-            payload.grossPay = F.num(form.values.grossPay);
-            return;
-          }
-          if (key === "grossPay" || key === "netPay") {
-            payload[key] = F.num(form.values[key]) || computed[key === "grossPay" ? "gross" : "net"];
-            return;
-          }
-          payload[key] = F.num(form.values[key]);
-        });
-        setSaving(true);
-        var request = form.mode === "edit" ? C.call(api, "salary.recordUpdate", Object.assign({ id: form.id }, payload)) : C.call(api, "salary.recordCreate", payload);
-        request.then(function() {
-          setSaving(false);
-          closeForm(true);
-          reloadAll();
-          setMsg({ kind: "ok", text: "\u5DF2\u4FDD\u5B58" });
-        }).catch(function(e) {
-          setSaving(false);
-          setMsg({ kind: "error", text: C.errText(e) });
-        });
-      }
-      function remove(id) {
-        C.call(api, "salary.recordDelete", { id }).then(function() {
-          setConfirmId("");
-          if (openId === id) setOpenId("");
-          reloadAll();
-          setMsg({ kind: "ok", text: "\u5DF2\u5220\u9664" });
-        }).catch(function(e) {
-          setMsg({ kind: "error", text: C.errText(e) });
-        });
-      }
-      var items = list.data && list.data.items || [];
-      var groups = {};
-      items.forEach(function(item) {
-        var period = String(item.payDate).slice(0, 7);
-        (groups[period] = groups[period] || []).push(item);
-      });
-      var periods = Object.keys(groups).sort().reverse();
-      var total = Number(list.data && list.data.total) || items.length;
-      var currentYear = (/* @__PURE__ */ new Date()).getFullYear();
-      var yearOptions = ["", String(currentYear + 1), String(currentYear), String(currentYear - 1), String(currentYear - 2)];
-      var latest = status.data || {};
+    function renderModal(h, React, C, F, props, state, actions, opts) {
+      var form = state.form;
+      if (!form) return null;
+      var lang = props.lang;
+      var computed = F.totals(form.values);
+      var lockedGross = form.lockGross;
+      var items = opts.items || [];
+      var sameDayCount = items.filter(function(item) {
+        return item.payDate === form.payDate && item.id !== form.id;
+      }).length;
       function amountRules(key) {
-        return { min: key === "performanceBonus" ? void 0 : 0, step: 0.01, allowEmpty: true, lang };
+        return actions.amountRules(key, lang);
       }
       function amountInput(key, disabled) {
         return h(NF.NumberField, {
@@ -2694,484 +3448,677 @@ var require_records = __commonJS({
           allowEmpty: true,
           ariaLabel: F.LABELS[key],
           onDraft: function(raw) {
-            setValue(key, raw);
-            markAmount(key, NF.validateNumber(raw, amountRules(key)).ok);
+            actions.setValue(key, raw);
+            actions.markAmount(key, NF.validateNumber(raw, amountRules(key)).ok);
           },
           onCommit: function(next) {
-            setValue(key, next === null ? "" : String(next));
-            markAmount(key, true);
+            actions.setValue(key, next === null ? "" : String(next));
+            actions.markAmount(key, true);
           }
         });
       }
-      function renderModal() {
-        var label = form.mode === "edit" ? "\u7F16\u8F91\u5DE5\u8D44" : "\u8BB0\u4E00\u7B14\u5DE5\u8D44";
-        var computed = F.totals(form.values);
-        var lockedGross = form.lockGross;
-        var sameDayCount = items.filter(function(item) {
-          return item.payDate === form.payDate && item.id !== form.id;
-        }).length;
-        function groupsBlock(hh, groups2) {
-          return hh("div", { className: "wbsal-steps-groups" }, groups2.map(function(group) {
-            return hh(
+      function groupsBlock(hh, groups) {
+        return hh("div", { className: "wbsal-steps-groups" }, groups.map(function(group) {
+          return hh(
+            "div",
+            { key: group.id, className: "wbsal-form-group" },
+            hh(
               "div",
-              { key: group.id, className: "wbsal-form-group" },
-              hh(
-                "div",
-                { className: "wbsal-group-head" },
-                hh("div", { className: "wbsal-group-title" }, group.title),
-                hh("span", null, group.hint)
-              ),
-              hh("div", { className: "wbsal-form-grid" }, group.keys.map(function(key) {
-                return hh(C.Field, { key, h: hh, label: F.LABELS[key] }, amountInput(key, false));
-              }))
-            );
-          }));
-        }
-        return h(FormDialog, {
-          h,
-          React,
-          title: label,
-          eyebrow: form.mode === "edit" ? "EDIT RECORD" : "NEW RECORD",
-          // 测试按步渲染校验金额控件，正常打开仍从第一步开始。
-          initialStep: props.initialStep,
-          submitting: saving,
-          error: msg && msg.kind === "error" ? msg.text : "",
-          // 窄档（compact/narrow）铺整屏：遮罩变背景、头固定、body 唯一滚动、底栏常驻（共享外壳的 sheet 模式）。
-          sheet: compact,
-          footerExtra: closeAsk ? h(
-            "div",
-            { className: "wbsal-close-confirm" },
-            h("span", { className: "wbsal-confirm-text" }, "\u8FD8\u6709\u672A\u4FDD\u5B58\u7684\u6539\u52A8"),
-            h(C.Btn, { h, onClick: function() {
-              setCloseAsk(false);
-            } }, "\u7EE7\u7EED\u7F16\u8F91"),
-            h(C.Btn, { h, kind: "danger", onClick: function() {
-              closeForm(true);
-            } }, "\u653E\u5F03\u6539\u52A8")
-          ) : null,
-          onClose: saving ? null : closeForm,
-          onSubmit: submit,
-          submitText: form.mode === "edit" ? "\u4FDD\u5B58\u4FEE\u6539" : "\u4FDD\u5B58",
-          cancelText: "\u53D6\u6D88",
-          nextText: "\u4E0B\u4E00\u6B65",
-          backText: "\u4E0A\u4E00\u6B65",
-          steps: [
-            {
-              key: "basic",
-              label: "\u57FA\u7840\u4FE1\u606F",
-              hint: "\u65E5\u671F\u4E0E\u5F52\u5C5E",
-              render: function(hh) {
-                return hh(
-                  "div",
-                  { className: "wbsal-form-meta" },
-                  hh(
-                    C.Field,
-                    { h: hh, label: "\u5230\u8D26\u65E5" },
-                    hh(DP.DatePicker, { React, h: hh, prefix: "wbsal", lang, label: "\u5230\u8D26\u65E5", value: form.payDate, onChange: function(next) {
-                      setField("payDate", next);
-                    } })
-                  ),
-                  hh(
-                    C.Field,
-                    { h: hh, label: "\u7ED3\u7B97\u65B9\u5F0F" },
-                    hh(
-                      DS.Select,
-                      { className: "wbsal-input", value: form.cycle, onChange: function(e) {
-                        setField("cycle", e.target.value);
-                      } },
-                      hh("option", { value: "monthly" }, "\u6708\u7ED3"),
-                      hh("option", { value: "daily" }, "\u65E5\u7ED3")
-                    )
-                  ),
-                  hh(
-                    C.Field,
-                    { h: hh, label: "\u7528\u5DE5\u7C7B\u578B" },
-                    hh(
-                      DS.Select,
-                      { className: "wbsal-input", value: form.employmentType, onChange: function(e) {
-                        setField("employmentType", e.target.value);
-                      } },
-                      F.EMPLOYMENT_TYPES.map(function(t) {
-                        return hh("option", { key: t.value || "none", value: t.value }, t.label);
-                      })
-                    )
-                  ),
-                  hh(
-                    C.Field,
-                    { h: hh, label: "\u5DE5\u8D44\u6240\u5C5E\u671F" },
-                    hh((form.incomePeriod ? form.incomePeriod.length === 10 : form.cycle === "daily") ? DP.DatePicker : DP.MonthPicker, {
-                      React,
-                      h: hh,
-                      prefix: "wbsal",
-                      lang,
-                      label: "\u5DE5\u8D44\u6240\u5C5E\u671F",
-                      placeholder: "\u672A\u5F52\u5C5E",
-                      value: form.incomePeriod || "",
-                      onChange: function(next) {
-                        setField("incomePeriod", next);
-                      }
-                    })
-                  ),
-                  hh(
-                    C.Field,
-                    { h: hh, label: "\u5907\u6CE8" },
-                    hh("input", { className: "wbsal-input", value: form.note, onChange: function(e) {
-                      setField("note", e.target.value);
-                    } })
-                  )
-                );
-              }
-            },
-            {
-              key: "amount",
-              label: "\u91D1\u989D\u660E\u7EC6",
-              hint: "\u6309\u5206\u7EC4\u586B\u6536\u5165\u4E0E\u6263\u6B3E",
-              render: function(hh) {
-                return groupsBlock(hh, F.GROUPS);
-              },
-              validate: function() {
-                var bad = firstBadAmount();
-                return bad ? F.LABELS[bad.key] + "\uFF1A" + bad.error : "";
-              }
-            },
-            {
-              key: "summary",
-              label: "\u6C47\u603B\u786E\u8BA4",
-              hint: "\u9ED8\u8BA4\u6309\u660E\u7EC6\u5B9E\u65F6\u8BA1\u7B97",
-              render: function(hh) {
-                return hh(
-                  "div",
-                  { className: "wbsal-steps-groups" },
-                  hh(
-                    "div",
-                    { className: "wbsal-form-group" },
-                    hh(
-                      "div",
-                      { className: "wbsal-group-head" },
-                      hh("div", { className: "wbsal-group-title" }, "\u6C47\u603B"),
-                      hh("span", null, "\u9ED8\u8BA4\u6309\u660E\u7EC6\u5B9E\u65F6\u8BA1\u7B97\uFF0C\u4E5F\u53EF\u4EE5\u76F4\u63A5\u6539")
-                    ),
-                    hh(
-                      "div",
-                      { className: "wbsal-form-grid" },
-                      hh(C.Field, { h: hh, label: "\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44" }, amountInput("grossPay", lockedGross)),
-                      hh(C.Field, { h: hh, label: "\u5B9E\u53D1\u5DE5\u8D44" }, amountInput("netPay", false))
-                    )
-                  ),
-                  sameDayCount > 0 ? hh(C.Notice, { h: hh, text: "\u8BE5\u65E5\u5DF2\u6709 " + sameDayCount + " \u7B14\u8BB0\u5F55\uFF1B\u4FDD\u5B58\u4F1A\u65B0\u589E\u4E00\u6761\uFF0C\u4E0D\u4F1A\u8986\u76D6\u3002" }) : null,
-                  hh(
-                    "div",
-                    { className: "wbsal-summary" },
-                    hh("div", null, hh("span", null, "\u6536\u5165\u5408\u8BA1"), hh("b", null, F.money(computed.income))),
-                    hh("div", null, hh("span", null, "\u7A0E\u524D\u6263\u6B3E"), hh("b", null, F.money(computed.preTax))),
-                    hh("div", null, hh("span", null, "\u793E\u4FDD\u516C\u79EF\u91D1"), hh("b", null, F.money(computed.social))),
-                    hh("div", null, hh("span", null, "\u4E2A\u7A0E+\u7A0E\u540E"), hh("b", null, F.money(computed.tax))),
-                    hh("div", null, hh("span", null, "\u5E94\u53D1"), hh("b", null, F.money(F.num(form.values.grossPay)))),
-                    hh("div", null, hh("span", null, "\u5B9E\u53D1"), hh("b", null, F.money(F.num(form.values.netPay)))),
-                    lockedGross ? hh(
-                      "div",
-                      { className: "wbsal-lock" },
-                      hh("span", { className: "wbsal-muted" }, "\u8FD9\u6761\u5386\u53F2\u8BB0\u5F55\u53EA\u6709\u6C47\u603B\u503C\uFF0C\u5E94\u53D1\u5DF2\u9501\u5B9A\uFF0C\u907F\u514D\u88AB\u660E\u7EC6\u91CD\u7B97\u6E05\u96F6\u3002"),
-                      hh(C.Btn, { h: hh, onClick: recalcFromDetail }, "\u6309\u660E\u7EC6\u91CD\u7B97")
-                    ) : null
-                  )
-                );
-              }
-            }
-          ]
-        });
-      }
-      function detailBlocks(item) {
-        var blocks = F.GROUPS.map(function(group) {
-          return h(
-            "div",
-            { key: group.id, className: "wbsal-detail-block" },
-            h("div", { className: "wbsal-group-title" }, group.title),
-            h("div", { className: "wbsal-fields" }, group.keys.map(function(key) {
-              return h("div", { key }, h("span", null, F.LABELS[key]), h("b", null, F.money(item[key])));
+              { className: "wbsal-group-head" },
+              hh("div", { className: "wbsal-group-title" }, group.title),
+              hh("span", null, group.hint)
+            ),
+            hh("div", { className: "wbsal-form-grid" }, group.keys.map(function(key) {
+              return hh(C.Field, { key, h: hh, label: F.LABELS[key] }, amountInput(key, false));
             }))
-          );
-        });
-        blocks.push(h(
-          "div",
-          { key: "sum", className: "wbsal-detail-block" },
-          h("div", { className: "wbsal-group-title" }, "\u6C47\u603B"),
-          h(
-            "div",
-            { className: "wbsal-fields" },
-            h("div", { className: "wbsal-field-sum" }, h("span", null, "\u5E94\u53D1\u7A0E\u524D"), h("b", null, F.money(item.grossPay))),
-            h("div", { className: "wbsal-field-sum" }, h("span", null, "\u793E\u4FDD\u516C\u79EF\u91D1"), h("b", null, F.money(F.sumValues(item, F.SOCIAL_KEYS)))),
-            h("div", { className: "wbsal-field-sum" }, h("span", null, "\u4E2A\u7A0E+\u7A0E\u540E"), h("b", null, F.money(F.sumValues(item, F.TAX_KEYS)))),
-            h("div", { className: "wbsal-field-sum" }, h("span", null, "\u5B9E\u53D1\u5DE5\u8D44"), h("b", null, F.money(item.netPay)))
-          )
-        ));
-        return blocks;
-      }
-      function renderDetail(item) {
-        return h(
-          "div",
-          { className: "wbsal-detail" },
-          detailBlocks(item),
-          h(
-            "div",
-            { className: "wbsal-detail-foot" },
-            h(
-              "div",
-              { className: "wbsal-muted" },
-              "\u7528\u5DE5\u7C7B\u578B\uFF1A" + F.employmentLabel(item.employmentType) + " \xB7 \u7ED3\u7B97\u65B9\u5F0F\uFF1A" + (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 \u5DE5\u8D44\u6240\u5C5E\u671F\uFF1A" + (item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E") + " \xB7 " + (item.note ? "\u5907\u6CE8\uFF1A" + item.note + " \xB7 " : "") + "\u66F4\u65B0\u4E8E " + C.fmtTime(item.updatedAt, lang)
-            ),
-            h(
-              "div",
-              { className: "wbsal-detail-actions" },
-              h(C.Btn, { h, onClick: function() {
-                openEdit(item);
-              } }, "\u7F16\u8F91"),
-              confirmId === item.id ? h(
-                "span",
-                { className: "wbsal-confirm" },
-                h("span", { className: "wbsal-danger" }, "\u786E\u8BA4\u5220\u9664\uFF1F"),
-                h(C.Btn, { h, kind: "danger", onClick: function() {
-                  remove(item.id);
-                } }, "\u5220\u9664"),
-                h(C.Btn, { h, kind: "ghost", onClick: function() {
-                  setConfirmId("");
-                } }, "\u53D6\u6D88")
-              ) : h(C.Btn, { h, kind: "danger", onClick: function() {
-                setConfirmId(item.id);
-              } }, "\u5220\u9664")
-            )
-          )
-        );
-      }
-      function renderRow(item) {
-        var expanded = openId === item.id;
-        var rows = [
-          h(
-            "tr",
-            {
-              key: item.id,
-              className: "wbsal-record-row" + (expanded ? " open" : ""),
-              onClick: function() {
-                setOpenId(expanded ? "" : item.id);
-                setConfirmId("");
-              }
-            },
-            h("td", { className: "left" }, h("span", { className: "wbsal-date" }, h("b", null, String(item.payDate).slice(5)), h("span", null, F.weekday(item.payDate)))),
-            h(
-              "td",
-              { className: "left wbsal-c-cycle" },
-              h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3"),
-              h("div", { className: "wbsal-muted" }, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E")
-            ),
-            h("td", { className: "left wbsal-c-emp" }, h(C.Pill, { h, kind: item.employmentType === "regular" ? "ok" : item.employmentType === "probation" ? "warn" : "" }, F.employmentLabel(item.employmentType))),
-            h("td", { className: "wbsal-c-net" }, h("span", { className: "wbsal-net" }, F.money(item.netPay))),
-            h("td", { className: "wbsal-opt" }, F.money(item.grossPay)),
-            h("td", { className: "wbsal-opt hide-md" }, F.money(F.sumValues(item, F.SOCIAL_KEYS))),
-            h("td", { className: "wbsal-opt hide-md" }, F.money(item.incomeTax)),
-            h("td", null, h("span", { className: "wbsal-caret" }, "\u203A"))
-          ),
-          expanded ? h("tr", { key: item.id + "-detail" }, h("td", { className: "wbsal-detail-cell", colSpan: 8 }, renderDetail(item))) : null
-        ];
-        return rows;
-      }
-      var body;
-      if (list.loading) {
-        body = h(
-          "div",
-          { className: "wbsal-skeleton", role: "status", "aria-busy": "true" },
-          [0, 1, 2].map(function(index) {
-            return h("div", { key: index, className: "wbsal-skeleton-row" });
-          }),
-          h("span", { className: "wbsal-sr-only" }, "\u52A0\u8F7D\u4E2D\u2026")
-        );
-      } else if (list.error) {
-        body = h(
-          "div",
-          { className: "wbsal-error" },
-          h(C.Notice, { h, kind: "error", text: list.error }),
-          h(C.Btn, { h, onClick: list.refresh }, "\u91CD\u8BD5")
-        );
-      } else if (items.length === 0) {
-        body = h(
-          "div",
-          { className: "wbsal-empty" },
-          h("div", null, filter.year || filter.cycle || filter.employmentType ? "\u8FD9\u4E2A\u7B5B\u9009\u6761\u4EF6\u4E0B\u6CA1\u6709\u8BB0\u5F55" : "\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55\uFF0C\u5148\u8BB0\u4E00\u7B14"),
-          h(
-            "div",
-            { className: "wbsal-empty-actions" },
-            filter.year || filter.cycle || filter.employmentType ? h(C.Btn, { h, onClick: function() {
-              setFilter({ year: "", cycle: "", employmentType: "" });
-            } }, "\u6E05\u9664\u7B5B\u9009") : null,
-            h(C.Btn, { h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "\u8BB0\u8D26", { short: true }))
-          )
-        );
-      } else if (compact) {
-        body = null;
-      } else {
-        body = h("div", { className: "wbsal-months" }, periods.map(function(period) {
-          var rows = groups[period];
-          var sum = rows.reduce(function(acc, item) {
-            return acc + (Number(item.netPay) || 0);
-          }, 0);
-          return h(
-            "section",
-            { key: period },
-            h(
-              "div",
-              { className: "wbsal-month" },
-              h(
-                "div",
-                { className: "wbsal-month-title" },
-                h("strong", null, F.monthLabel(period)),
-                h("span", null, "\u53D1\u85AA\u6708 \xB7 " + rows.length + " \u7B14")
-              ),
-              h("div", { className: "wbsal-month-total" }, "\u5B9E\u53D1\u5408\u8BA1", h("b", null, F.money(sum)))
-            ),
-            h(
-              "div",
-              { className: "wbsal-table-wrap" },
-              h(
-                "table",
-                { className: "wbsal-table" },
-                h("thead", null, h(
-                  "tr",
-                  null,
-                  h("th", { className: "left" }, "\u53D1\u85AA\u65E5"),
-                  h("th", { className: "left wbsal-c-cycle" }, "\u7ED3\u7B97"),
-                  h("th", { className: "left wbsal-c-emp" }, "\u7528\u5DE5\u7C7B\u578B"),
-                  h("th", { className: "wbsal-c-net" }, "\u5B9E\u53D1"),
-                  h("th", { className: "wbsal-opt" }, "\u5E94\u53D1"),
-                  h("th", { className: "hide-md" }, "\u793E\u4FDD\u516C\u79EF\u91D1"),
-                  h("th", { className: "hide-md" }, "\u4E2A\u7A0E"),
-                  h("th", null, "")
-                )),
-                h("tbody", null, rows.map(renderRow))
-              )
-            )
           );
         }));
       }
-      var activeFilters = [];
-      if (filter.cycle) activeFilters.push({ key: "cycle", label: filter.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3" });
-      if (filter.employmentType) activeFilters.push({ key: "employmentType", label: F.employmentLabel(filter.employmentType) });
-      var filterChanged = draftFilter.cycle !== filter.cycle || draftFilter.employmentType !== filter.employmentType;
-      var narrowView = createNarrowView({
+      function firstBadAmount() {
+        var keys = F.KEYS;
+        for (var i = 0; i < keys.length; i += 1) {
+          var check = NF.validateNumber(form.values[keys[i]], amountRules(keys[i]));
+          if (!check.ok) return { key: keys[i], error: check.error };
+        }
+        return null;
+      }
+      return h(FormDialog, {
         h,
+        React,
         C,
-        F,
-        panels,
-        groups,
-        periods,
-        detailBlocks,
-        openEdit,
-        remove,
-        openFilters,
-        openCreate,
-        filter,
-        setFilter,
-        yearOptions,
-        activeFilters
-      });
-      if (compact && !list.loading && !list.error && items.length > 0) body = narrowView.renderCards();
-      var wideToolbar = h(
-        "div",
-        { className: "wbsal-toolbar" },
-        h("div", { className: "wbsal-year" }, h(C.Field, { h, label: "\u5E74\u4EFD" }, h(
-          DS.Select,
-          { className: "wbsal-input", value: filter.year, onChange: function(e) {
-            setFilter(Object.assign({}, filter, { year: e.target.value }));
-          } },
-          yearOptions.map(function(value) {
-            return h("option", { key: value || "all", value }, value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD");
-          })
-        ))),
-        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7ED3\u7B97\u65B9\u5F0F" }, h(
-          DS.Select,
-          { className: "wbsal-input", value: filter.cycle, onChange: function(e) {
-            setFilter(Object.assign({}, filter, { cycle: e.target.value }));
-          } },
-          h("option", { value: "" }, "\u5168\u90E8"),
-          h("option", { value: "monthly" }, "\u6708\u7ED3"),
-          h("option", { value: "daily" }, "\u65E5\u7ED3")
-        ))),
-        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7528\u5DE5\u7C7B\u578B" }, h(
-          DS.Select,
-          { className: "wbsal-input", value: filter.employmentType, onChange: function(e) {
-            setFilter(Object.assign({}, filter, { employmentType: e.target.value }));
-          } },
-          h("option", { value: "" }, "\u5168\u90E8"),
-          F.EMPLOYMENT_TYPES.slice(1).map(function(t) {
-            return h("option", { key: t.value, value: t.value }, t.label);
-          })
-        ))),
-        h(
+        title: form.mode === "edit" ? "\u7F16\u8F91\u5DE5\u8D44" : "\u8BB0\u4E00\u7B14\u5DE5\u8D44",
+        eyebrow: form.mode === "edit" ? "EDIT RECORD" : "NEW RECORD",
+        initialStep: props.initialStep,
+        submitting: state.saving,
+        error: state.msg && state.msg.kind === "error" ? state.msg.text : "",
+        // 紧凑/窄档铺整屏：遮罩变背景、头固定、body 唯一滚动、底栏常驻。
+        sheet: !!opts.sheet,
+        footerExtra: state.closeAsk ? h(
           "div",
-          { className: "wbsal-toolbar-end" },
-          h("span", { className: "wbsal-toolbar-count" }, "\u5171 ", h("b", null, total), " \u7B14"),
-          h(C.Btn, { h, kind: "primary", onClick: openCreate }, salaryIcons.label("plus", "\u8BB0\u8D26", { short: true }))
-        )
-      );
-      var toolbar = compact ? h(
-        "div",
-        { className: "wbsal-topbar" },
-        h("div", { className: "wbsal-topbar-title" }, "\u5DE5\u8D44\u8BB0\u5F55"),
-        h(C.Btn, {
-          h,
-          className: "wbsal-topbar-year",
-          onClick: narrowView.openYearPanel,
-          "aria-label": "\u9009\u62E9\u5E74\u4EFD"
-        }, (filter.year ? filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD") + " \u25BE"),
-        h(C.Btn, {
-          h,
-          className: "wbsal-topbar-more",
-          onClick: narrowView.openMorePanel,
-          "aria-label": "\u66F4\u591A\u64CD\u4F5C"
-        }, "\u22EF")
-      ) : wideToolbar;
+          { className: "wbsal-close-confirm" },
+          h("span", { className: "wbsal-confirm-text" }, "\u8FD8\u6709\u672A\u4FDD\u5B58\u7684\u6539\u52A8"),
+          h(C.Btn, { h, onClick: function() {
+            actions.setCloseAsk(false);
+          } }, "\u7EE7\u7EED\u7F16\u8F91"),
+          h(C.Btn, { h, kind: "danger", onClick: function() {
+            actions.closeForm(true);
+          } }, "\u653E\u5F03\u6539\u52A8")
+        ) : null,
+        onClose: state.saving ? null : actions.closeForm,
+        onSubmit: function() {
+          actions.submit(lang);
+        },
+        submitText: form.mode === "edit" ? "\u4FDD\u5B58\u4FEE\u6539" : "\u4FDD\u5B58",
+        cancelText: "\u53D6\u6D88",
+        nextText: "\u4E0B\u4E00\u6B65",
+        backText: "\u4E0A\u4E00\u6B65",
+        steps: [
+          {
+            key: "basic",
+            label: "\u57FA\u7840\u4FE1\u606F",
+            hint: "\u65E5\u671F\u4E0E\u5F52\u5C5E",
+            render: function(hh) {
+              return hh(
+                "div",
+                { className: "wbsal-form-meta" },
+                hh(
+                  C.Field,
+                  { h: hh, label: "\u5230\u8D26\u65E5" },
+                  hh(DP.DatePicker, { React, h: hh, prefix: "wbsal", lang, label: "\u5230\u8D26\u65E5", value: form.payDate, onChange: function(next) {
+                    actions.setField("payDate", next);
+                  } })
+                ),
+                hh(
+                  C.Field,
+                  { h: hh, label: "\u7ED3\u7B97\u65B9\u5F0F" },
+                  hh(
+                    DS.Select,
+                    { className: "wbsal-input", value: form.cycle, onChange: function(e) {
+                      actions.setField("cycle", e.target.value);
+                    } },
+                    hh("option", { value: "monthly" }, "\u6708\u7ED3"),
+                    hh("option", { value: "daily" }, "\u65E5\u7ED3")
+                  )
+                ),
+                hh(
+                  C.Field,
+                  { h: hh, label: "\u7528\u5DE5\u7C7B\u578B" },
+                  hh(
+                    DS.Select,
+                    { className: "wbsal-input", value: form.employmentType, onChange: function(e) {
+                      actions.setField("employmentType", e.target.value);
+                    } },
+                    F.EMPLOYMENT_TYPES.map(function(t) {
+                      return hh("option", { key: t.value || "none", value: t.value }, t.label);
+                    })
+                  )
+                ),
+                hh(
+                  C.Field,
+                  { h: hh, label: "\u5DE5\u8D44\u6240\u5C5E\u671F" },
+                  hh((form.incomePeriod ? form.incomePeriod.length === 10 : form.cycle === "daily") ? DP.DatePicker : DP.MonthPicker, {
+                    React,
+                    h: hh,
+                    prefix: "wbsal",
+                    lang,
+                    label: "\u5DE5\u8D44\u6240\u5C5E\u671F",
+                    placeholder: "\u672A\u5F52\u5C5E",
+                    value: form.incomePeriod || "",
+                    onChange: function(next) {
+                      actions.setField("incomePeriod", next);
+                    }
+                  })
+                ),
+                hh(
+                  C.Field,
+                  { h: hh, label: "\u5907\u6CE8" },
+                  hh("input", { className: "wbsal-input", value: form.note, onChange: function(e) {
+                    actions.setField("note", e.target.value);
+                  } })
+                )
+              );
+            }
+          },
+          {
+            key: "amount",
+            label: "\u91D1\u989D\u660E\u7EC6",
+            hint: "\u6309\u5206\u7EC4\u586B\u6536\u5165\u4E0E\u6263\u6B3E",
+            render: function(hh) {
+              return groupsBlock(hh, F.GROUPS);
+            },
+            validate: function() {
+              var bad = firstBadAmount();
+              return bad ? F.LABELS[bad.key] + "\uFF1A" + bad.error : "";
+            }
+          },
+          {
+            key: "summary",
+            label: "\u6C47\u603B\u786E\u8BA4",
+            hint: "\u9ED8\u8BA4\u6309\u660E\u7EC6\u5B9E\u65F6\u8BA1\u7B97",
+            render: function(hh) {
+              return hh(
+                "div",
+                { className: "wbsal-steps-groups" },
+                hh(
+                  "div",
+                  { className: "wbsal-form-group" },
+                  hh(
+                    "div",
+                    { className: "wbsal-group-head" },
+                    hh("div", { className: "wbsal-group-title" }, "\u6C47\u603B"),
+                    hh("span", null, "\u9ED8\u8BA4\u6309\u660E\u7EC6\u5B9E\u65F6\u8BA1\u7B97\uFF0C\u4E5F\u53EF\u4EE5\u76F4\u63A5\u6539")
+                  ),
+                  hh(
+                    "div",
+                    { className: "wbsal-form-grid" },
+                    hh(C.Field, { h: hh, label: "\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44" }, amountInput("grossPay", lockedGross)),
+                    hh(C.Field, { h: hh, label: "\u5B9E\u53D1\u5DE5\u8D44" }, amountInput("netPay", false))
+                  )
+                ),
+                sameDayCount > 0 ? hh(C.Notice, { h: hh, text: "\u8BE5\u65E5\u5DF2\u6709 " + sameDayCount + " \u7B14\u8BB0\u5F55\uFF1B\u4FDD\u5B58\u4F1A\u65B0\u589E\u4E00\u6761\uFF0C\u4E0D\u4F1A\u8986\u76D6\u3002" }) : null,
+                hh(
+                  "div",
+                  { className: "wbsal-summary" },
+                  hh("div", null, hh("span", null, "\u6536\u5165\u5408\u8BA1"), hh("b", null, F.money(computed.income))),
+                  hh("div", null, hh("span", null, "\u7A0E\u524D\u6263\u6B3E"), hh("b", null, F.money(computed.preTax))),
+                  hh("div", null, hh("span", null, "\u793E\u4FDD\u516C\u79EF\u91D1"), hh("b", null, F.money(computed.social))),
+                  hh("div", null, hh("span", null, "\u4E2A\u7A0E+\u7A0E\u540E"), hh("b", null, F.money(computed.tax))),
+                  hh("div", null, hh("span", null, "\u5E94\u53D1"), hh("b", null, F.money(F.num(form.values.grossPay)))),
+                  hh("div", null, hh("span", null, "\u5B9E\u53D1"), hh("b", null, F.money(F.num(form.values.netPay)))),
+                  lockedGross ? hh(
+                    "div",
+                    { className: "wbsal-lock" },
+                    hh("span", { className: "wbsal-muted" }, "\u8FD9\u6761\u5386\u53F2\u8BB0\u5F55\u53EA\u6709\u6C47\u603B\u503C\uFF0C\u5E94\u53D1\u5DF2\u9501\u5B9A\uFF0C\u907F\u514D\u88AB\u660E\u7EC6\u91CD\u7B97\u6E05\u96F6\u3002"),
+                    hh(C.Btn, { h: hh, onClick: actions.recalcFromDetail }, "\u6309\u660E\u7EC6\u91CD\u7B97")
+                  ) : null
+                )
+              );
+            }
+          }
+        ]
+      });
+    }
+    module2.exports = { renderModal };
+  }
+});
+
+// packages/addons/salary/client/views/records/frame.cjs
+var require_frame2 = __commonJS({
+  "packages/addons/salary/client/views/records/frame.cjs"(exports2, module2) {
+    "use strict";
+    var panelHost = require_panel_host();
+    var filterSheet = require_filter();
+    var form = require_form();
+    function frame(h, React, C, F, opts) {
+      var ctrl = opts.ctrl;
+      var props = opts.props;
+      var state = ctrl.state;
+      var actions = ctrl.actions;
+      var pageRef = React.useRef ? React.useRef(null) : { current: null };
+      React.useEffect(function() {
+        if (pageRef.current) pageRef.current.scrollTop = actions.getScroll();
+      }, []);
+      function onScroll(event) {
+        actions.setScroll(event.currentTarget.scrollTop);
+      }
+      var chips = opts.chips && ctrl.activeFilters.length ? h("div", { className: "wbsal-chips" }, ctrl.activeFilters.map(function(item) {
+        return h(
+          "span",
+          { key: item.key, className: "wbsal-chip" },
+          item.label,
+          h("button", {
+            type: "button",
+            className: "wbsal-chip-x",
+            "aria-label": "\u79FB\u9664\u7B5B\u9009\uFF1A" + item.label,
+            onClick: function() {
+              actions.clearFilter(item.key);
+            }
+          }, "\xD7")
+        );
+      })) : null;
       var page = h(
         "div",
-        { className: "wbsal-page" },
-        toolbar,
-        // 筛选态 chip：点 × 立即移除并重取，超过两个自动换行，不横滑。
-        activeFilters.length ? h("div", { className: "wbsal-chips" }, activeFilters.map(function(item) {
-          return h(
-            "span",
-            { key: item.key, className: "wbsal-chip" },
-            item.label,
-            h("button", {
-              type: "button",
-              className: "wbsal-chip-x",
-              "aria-label": "\u79FB\u9664\u7B5B\u9009\uFF1A" + item.label,
-              onClick: function() {
-                clearFilter(item.key);
-              }
-            }, "\xD7")
-          );
-        })) : null,
-        h(C.Notice, { h, kind: msg && msg.kind, text: msg && !form ? msg.text : "" }),
-        body,
-        form ? renderModal() : null
+        { className: "wbsal-page", ref: pageRef, onScroll },
+        opts.toolbar,
+        chips,
+        h(C.Notice, { h, kind: state.msg && state.msg.kind, text: state.msg && !state.form ? state.msg.text : "" }),
+        opts.body,
+        form.renderModal(h, React, C, F, props, state, actions, {
+          items: ctrl.items,
+          sheet: !!opts.sheetForm
+        })
       );
       return h(
         "div",
-        { className: "wbsal-shell" },
-        h(panelHost.PanelHost, { h, React, store: panels }, page),
-        // 筛选抽屉挂在外层壳上：它是 fixed 遮罩，不跟记录列表一起滚。
+        { className: "wbsal-shell" + (opts.shellClass ? " " + opts.shellClass : "") },
+        h(panelHost.PanelHost, { h, React, store: ctrl.panels }, page),
         filterSheet.renderFilterSheet({
           h,
           React,
           C,
-          open: filterOpen,
-          draft: draftFilter,
-          changed: filterChanged,
-          total,
-          setDraft: setDraftFilter,
+          open: state.filterOpen,
+          draft: state.draftFilter,
+          changed: ctrl.filterChanged,
+          total: ctrl.total,
+          setDraft: actions.setDraftFilter,
           onClose: function() {
-            setFilterOpen(false);
+            actions.setFilterOpen(false);
           },
-          onApply: applyFilters
+          onApply: actions.applyFilters
         })
       );
+    }
+    module2.exports = { frame };
+  }
+});
+
+// packages/addons/salary/client/views/records.cjs
+var require_records = __commonJS({
+  "packages/addons/salary/client/views/records.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var controller = require_controller2();
+    var parts = require_parts();
+    var frame = require_frame2();
+    var icons = require_icons2();
+    module2.exports = function RecordsWide(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useRecords(React, props);
+      var state = ctrl.state;
+      var actions = ctrl.actions;
+      var toolbar = parts.wideToolbar(h, C, F, DS, {
+        filter: state.filter,
+        yearOptions: ctrl.yearOptions,
+        total: ctrl.total,
+        onFilter: actions.setFilter,
+        onCreate: actions.openCreate
+      });
+      var body;
+      if (state.list.loading) body = parts.skeleton(h);
+      else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
+      else if (!ctrl.items.length) {
+        body = parts.emptyBlock(h, C, icons, {
+          hasFilter: ctrl.hasFilter,
+          onClear: function() {
+            actions.setFilter({ year: "", cycle: "", employmentType: "" });
+          },
+          onCreate: actions.openCreate
+        });
+      } else {
+        body = parts.table(h, C, F, Object.assign({
+          columns: "full",
+          groups: ctrl.groups,
+          periods: ctrl.periods,
+          openId: state.openId,
+          onToggle: actions.toggleOpen
+        }, controller.detailOptions(ctrl, props.lang, { detailClass: "wbsal-detail-4" })));
+      }
+      return frame.frame(h, React, C, F, {
+        ctrl,
+        props,
+        toolbar,
+        body,
+        shellClass: "wbsal-shell-wide"
+      });
+    };
+  }
+});
+
+// packages/addons/salary/client/views/records/mid.cjs
+var require_mid2 = __commonJS({
+  "packages/addons/salary/client/views/records/mid.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var controller = require_controller2();
+    var parts = require_parts();
+    var frame = require_frame2();
+    var icons = require_icons2();
+    module2.exports = function RecordsMid(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useRecords(React, props);
+      var state = ctrl.state;
+      var actions = ctrl.actions;
+      var toolbar = parts.wideToolbar(h, C, F, DS, {
+        filter: state.filter,
+        yearOptions: ctrl.yearOptions,
+        total: ctrl.total,
+        onFilter: actions.setFilter,
+        onCreate: actions.openCreate
+      });
+      var body;
+      if (state.list.loading) body = parts.skeleton(h);
+      else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
+      else if (!ctrl.items.length) {
+        body = parts.emptyBlock(h, C, icons, {
+          hasFilter: ctrl.hasFilter,
+          onClear: function() {
+            actions.setFilter({ year: "", cycle: "", employmentType: "" });
+          },
+          onCreate: actions.openCreate
+        });
+      } else {
+        body = parts.table(h, C, F, Object.assign({
+          columns: "mid",
+          groups: ctrl.groups,
+          periods: ctrl.periods,
+          openId: state.openId,
+          onToggle: actions.toggleOpen
+        }, controller.detailOptions(ctrl, props.lang, { detailClass: "wbsal-detail-2" })));
+      }
+      return frame.frame(h, React, C, F, {
+        ctrl,
+        props,
+        toolbar,
+        body,
+        shellClass: "wbsal-shell-mid"
+      });
+    };
+  }
+});
+
+// packages/addons/salary/client/views/records/drawers.cjs
+var require_drawers = __commonJS({
+  "packages/addons/salary/client/views/records/drawers.cjs"(exports2, module2) {
+    "use strict";
+    var parts = require_parts();
+    function pickList(h, C, items, current, onPick) {
+      return h("div", { className: "wbsal-pick-list" }, items.map(function(item) {
+        return h("button", {
+          key: item.value || "all",
+          type: "button",
+          className: "wbsal-pick-item" + (item.value === current ? " on" : ""),
+          "aria-pressed": item.value === current,
+          onClick: function() {
+            onPick(item.value);
+          }
+        }, item.label);
+      }));
+    }
+    function createDrawers(h, C, F, panels, opts) {
+      var state = opts.state;
+      var actions = opts.actions;
+      var yearOptions = opts.yearOptions;
+      function openYearPanel() {
+        panels.push({
+          id: "year",
+          kind: "bottom",
+          title: "\u5E74\u4EFD",
+          render: function(ctx) {
+            return pickList(h, C, yearOptions.map(function(value) {
+              return { value, label: value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD" };
+            }), state.filter.year, function(value) {
+              actions.setFilter({ year: value });
+              ctx.close();
+            });
+          }
+        });
+      }
+      function openMorePanel() {
+        panels.push({
+          id: "more",
+          kind: "bottom",
+          title: "\u66F4\u591A\u64CD\u4F5C",
+          render: function(ctx) {
+            return h(
+              "div",
+              { className: "wbsal-pick-list" },
+              h("button", { type: "button", className: "wbsal-pick-item", onClick: function() {
+                ctx.close();
+                actions.openFilters();
+              } }, "\u7B5B\u9009"),
+              h("button", {
+                type: "button",
+                className: "wbsal-pick-item",
+                disabled: !state.filter.cycle && !state.filter.employmentType,
+                onClick: function() {
+                  actions.setFilter({ cycle: "", employmentType: "" });
+                  ctx.close();
+                }
+              }, "\u6E05\u9664\u7B5B\u9009"),
+              h("button", { type: "button", className: "wbsal-pick-item", onClick: function() {
+                ctx.close();
+                actions.openCreate();
+              } }, "\u8BB0\u4E00\u7B14")
+            );
+          }
+        });
+      }
+      function drawerInfo(item) {
+        return h(
+          "div",
+          { className: "wbsal-drawer-info" },
+          h("div", null, h("span", { className: "wbsal-muted" }, "\u5230\u8D26\u65E5"), h("b", null, item.payDate + " \xB7 " + F.weekday(item.payDate))),
+          h("div", null, h("span", { className: "wbsal-muted" }, "\u7ED3\u7B97\u65B9\u5F0F"), h("b", null, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3")),
+          h("div", null, h("span", { className: "wbsal-muted" }, "\u7528\u5DE5\u7C7B\u578B"), h("b", null, F.employmentLabel(item.employmentType))),
+          h("div", null, h("span", { className: "wbsal-muted" }, "\u5DE5\u8D44\u6240\u5C5E\u671F"), h("b", null, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E")),
+          item.note ? h("div", null, h("span", { className: "wbsal-muted" }, "\u5907\u6CE8"), h("b", null, item.note)) : null
+        );
+      }
+      function openDetailPanel(item) {
+        panels.push({
+          id: "detail-" + item.id,
+          kind: opts.detailKind || "full",
+          title: F.monthLabel(item.payDate) + " \xB7 " + F.money(item.netPay),
+          render: function() {
+            return h(
+              "div",
+              { className: "wbsal-drawer-body" },
+              drawerInfo(item),
+              parts.detail(h, C, F, item, {
+                lang: opts.lang,
+                confirmId: state.confirmId,
+                detailClass: opts.detailClass,
+                onEdit: function(target) {
+                  panels.pop("detail-" + target.id);
+                  actions.openEdit(target);
+                },
+                onRemove: actions.remove,
+                onConfirm: actions.setConfirm,
+                onCancelConfirm: function() {
+                  actions.setConfirm("");
+                }
+              })
+            );
+          },
+          footer: function(ctx) {
+            return h(C.Btn, { h, kind: "ghost", onClick: ctx.close }, "\u5173\u95ED");
+          }
+        });
+      }
+      return { openYearPanel, openMorePanel, openDetailPanel };
+    }
+    module2.exports = { createDrawers };
+  }
+});
+
+// packages/addons/salary/client/views/records/compact.cjs
+var require_compact2 = __commonJS({
+  "packages/addons/salary/client/views/records/compact.cjs"(exports2, module2) {
+    "use strict";
+    var controller = require_controller2();
+    var parts = require_parts();
+    var frame = require_frame2();
+    var drawers = require_drawers();
+    var icons = require_icons2();
+    module2.exports = function RecordsCompact(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useRecords(React, props);
+      var state = ctrl.state;
+      var actions = ctrl.actions;
+      var drawer = drawers.createDrawers(h, C, F, ctrl.panels, {
+        state,
+        actions,
+        yearOptions: ctrl.yearOptions,
+        detailKind: "bottom",
+        lang: props.lang
+      });
+      var toolbar = parts.topbar(h, C, {
+        title: "\u5DE5\u8D44\u8BB0\u5F55",
+        yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+        onYear: drawer.openYearPanel,
+        onMore: drawer.openMorePanel
+      });
+      var body;
+      if (state.list.loading) body = parts.skeleton(h);
+      else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
+      else if (!ctrl.items.length) {
+        body = parts.emptyBlock(h, C, icons, {
+          hasFilter: ctrl.hasFilter,
+          onClear: function() {
+            actions.setFilter({ year: "", cycle: "", employmentType: "" });
+          },
+          onCreate: actions.openCreate
+        });
+      } else {
+        body = parts.cards(h, C, F, {
+          className: "wbsal-cards-2",
+          groups: ctrl.groups,
+          periods: ctrl.periods,
+          onOpen: drawer.openDetailPanel
+        });
+      }
+      return frame.frame(h, React, C, F, {
+        ctrl,
+        props,
+        toolbar,
+        body,
+        shellClass: "wbsal-shell-compact",
+        sheetForm: true,
+        chips: true
+      });
+    };
+  }
+});
+
+// packages/addons/salary/client/views/records/narrow.cjs
+var require_narrow2 = __commonJS({
+  "packages/addons/salary/client/views/records/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var controller = require_controller2();
+    var parts = require_parts();
+    var frame = require_frame2();
+    var drawers = require_drawers();
+    var icons = require_icons2();
+    module2.exports = function RecordsNarrow(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useRecords(React, props);
+      var state = ctrl.state;
+      var actions = ctrl.actions;
+      var drawer = drawers.createDrawers(h, C, F, ctrl.panels, {
+        state,
+        actions,
+        yearOptions: ctrl.yearOptions,
+        detailKind: "full",
+        lang: props.lang
+      });
+      var toolbar = parts.topbar(h, C, {
+        title: "\u5DE5\u8D44\u8BB0\u5F55",
+        yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+        onYear: drawer.openYearPanel,
+        onMore: drawer.openMorePanel
+      });
+      var body;
+      if (state.list.loading) body = parts.skeleton(h);
+      else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
+      else if (!ctrl.items.length) {
+        body = parts.emptyBlock(h, C, icons, {
+          hasFilter: ctrl.hasFilter,
+          onClear: function() {
+            actions.setFilter({ year: "", cycle: "", employmentType: "" });
+          },
+          onCreate: actions.openCreate
+        });
+      } else {
+        body = parts.cards(h, C, F, {
+          groups: ctrl.groups,
+          periods: ctrl.periods,
+          onOpen: drawer.openDetailPanel
+        });
+      }
+      return frame.frame(h, React, C, F, {
+        ctrl,
+        props,
+        toolbar,
+        body,
+        shellClass: "wbsal-shell-narrow",
+        sheetForm: true,
+        chips: true
+      });
+    };
+  }
+});
+
+// packages/addons/salary/client/views/records/short.cjs
+var require_short = __commonJS({
+  "packages/addons/salary/client/views/records/short.cjs"(exports2, module2) {
+    "use strict";
+    var controller = require_controller2();
+    var parts = require_parts();
+    var frame = require_frame2();
+    var drawers = require_drawers();
+    var icons = require_icons2();
+    module2.exports = function RecordsShort(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useRecords(React, props);
+      var state = ctrl.state;
+      var actions = ctrl.actions;
+      var drawer = drawers.createDrawers(h, C, F, ctrl.panels, {
+        state,
+        actions,
+        yearOptions: ctrl.yearOptions,
+        detailKind: "bottom",
+        lang: props.lang,
+        detailClass: "wbsal-detail-2"
+      });
+      var toolbar = parts.topbar(h, C, {
+        title: "\u5DE5\u8D44\u8BB0\u5F55",
+        yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+        onYear: drawer.openYearPanel,
+        onMore: drawer.openMorePanel
+      });
+      var body;
+      if (state.list.loading) body = parts.skeleton(h);
+      else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
+      else if (!ctrl.items.length) {
+        body = parts.emptyBlock(h, C, icons, {
+          hasFilter: ctrl.hasFilter,
+          onClear: function() {
+            actions.setFilter({ year: "", cycle: "", employmentType: "" });
+          },
+          onCreate: actions.openCreate
+        });
+      } else {
+        body = parts.table(h, C, F, Object.assign({
+          columns: "short",
+          groups: ctrl.groups,
+          periods: ctrl.periods,
+          openId: state.openId,
+          onToggle: actions.toggleOpen
+        }, controller.detailOptions(ctrl, props.lang, { detailClass: "wbsal-detail-2" })));
+      }
+      return frame.frame(h, React, C, F, {
+        ctrl,
+        props,
+        toolbar,
+        body,
+        shellClass: "wbsal-shell-short",
+        sheetForm: true
+      });
     };
   }
 });
@@ -3221,8 +4168,15 @@ var GLYPHS = require_icons2().ICONS;
     };
   }
   var withProps = require_view_props()(h, React, host.Slot);
-  var StatsView = withProps(require_stats(), "\u7EDF\u8BA1");
-  var RecordsView = withProps(require_records(), "\u8BB0\u5F55");
+  var StatsWide = withProps(require_stats(), "\u7EDF\u8BA1");
+  var StatsMid = withProps(require_mid(), "\u7EDF\u8BA1");
+  var StatsCompact = withProps(require_compact(), "\u7EDF\u8BA1");
+  var StatsNarrow = withProps(require_narrow(), "\u7EDF\u8BA1");
+  var RecordsWide = withProps(require_records(), "\u8BB0\u5F55");
+  var RecordsMid = withProps(require_mid2(), "\u8BB0\u5F55");
+  var RecordsCompact = withProps(require_compact2(), "\u8BB0\u5F55");
+  var RecordsNarrow = withProps(require_narrow2(), "\u8BB0\u5F55");
+  var RecordsShort = withProps(require_short(), "\u8BB0\u5F55");
   var injectStyles = require_inject_styles();
   function ensureStyles() {
     injectStyles({ id: "wb-salary-style", css: CSS, addon: "wb-addon-salary" });
@@ -3230,33 +4184,36 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-salary",
-    version: "0.4.32",
+    version: "0.4.33",
     icon: GLYPHS["wallet"],
     views: [
       {
         id: "stats",
         icon: tabIcon("stats"),
         title: { zh: "\u7EDF\u8BA1", en: "Stats" },
-        component: StatsView,
-        // 形态声明：两条谓词都是单叶 maxWidth，具体度相同，引擎同分取后写者。
-        // 所以 compact(759) 写在 narrow(519) 前面，≤519 才会落到 narrow；两个都指向同一个入口组件。
+        component: StatsWide,
+        // 宽度三档：谓词都是单叶 maxWidth，具体度相同，引擎同分取后写者。
+        // 因此从宽到窄依次书写，≤519 才会落到 narrow。
         display: [
-          { id: "compact", when: { maxWidth: 759 }, component: StatsView },
-          { id: "narrow", when: { maxWidth: 519 }, component: StatsView }
+          { id: "mid", when: { maxWidth: 899 }, component: StatsMid },
+          { id: "compact", when: { maxWidth: 759 }, component: StatsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: StatsNarrow }
         ]
       },
       {
         id: "records",
         icon: tabIcon("records"),
         title: { zh: "\u8BB0\u5F55", en: "Records" },
-        component: RecordsView,
-        // 同上：宽度 ≤519 时 compact 与 narrow 同时命中，靠声明顺序让 narrow 胜出。
-        // 另加一条 short（矮屏）：手机横屏 844×390、矮窗 1280×520 都只有三百来像素高，
-        // 三列表格连同月头只剩两行可见，因此矮屏同样走卡片流；参数上它落在 compact 档。
+        component: RecordsWide,
+        // short 是「矮屏」而不是「窄屏」：手机横屏 844×390 与矮窗 1280×520 宽度都不小，
+        // 但高度只剩三百来像素，表格连同月头只能露出两行。用 maxHeight+minWidth 两叶拿到 2 分，
+        // 同分时压过宽度档；宽度不足 760 时 short 不命中，让位给 compact/narrow 的卡片流。
+        // 宽度档仍按从宽到窄书写，窄档最后写，保证 ≤519 命中 narrow。
         display: [
-          { id: "short", when: { maxHeight: 560 }, component: RecordsView },
-          { id: "compact", when: { maxWidth: 759 }, component: RecordsView },
-          { id: "narrow", when: { maxWidth: 519 }, component: RecordsView }
+          { id: "short", when: { maxHeight: 560, minWidth: 760 }, component: RecordsShort },
+          { id: "mid", when: { maxWidth: 899 }, component: RecordsMid },
+          { id: "compact", when: { maxWidth: 759 }, component: RecordsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: RecordsNarrow }
         ]
       }
     ]
