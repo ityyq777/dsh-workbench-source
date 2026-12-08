@@ -88,6 +88,7 @@
     "test:number-field": "node --test packages/addons/lib/number-field.test.cjs",
     "test:dropdown": "node --test packages/addons/lib/dropdown-select.test.cjs",
     "test:quick-menu": "node --test packages/addons/lib/quick-menu.test.mjs",
+    "test:view-props": "node --test packages/addons/lib/view-props.test.cjs",
     "test:config": "node scripts/test-config.mjs",
     "test:host-config": "node scripts/test-host-config.mjs",
     "test:cloud": "node scripts/test-host-cloud-default.mjs && node scripts/test-host-account-offline.mjs",
