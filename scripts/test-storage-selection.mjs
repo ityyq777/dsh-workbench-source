@@ -1,91 +1,276 @@
-// Source-level UI integration: stable per-component hook frames, deterministic timers and API.
+// 储物记录页选择模式的回归测试：宽档/表格档从顶栏进选择模式，
+// 点卡片勾选、长按（contextmenu）进选择、批量删除确认与失败保留勾选。
+// 复用 data-ui-harness 的迷你 React，跑 client.src.cjs 的真注册组件。
 import assert from "node:assert/strict";
-import { loadLucideReact } from "./storage-visual-test-runtime.mjs";
-import { readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
-import { runInNewContext } from "node:vm";
-let active, dirty=false, effects=[], tree;
-const frames=new Map(), listeners=new Set(), timers=new Map(), cache=new Map();
-let timerId=0;
-const React={
-  createElement(type,props,...children){return {type,props:{...props,children},children};},
-  useState(initial){ const f=active,i=f.i++; if(!(i in f.slots)) f.slots[i]=initial; return [f.slots[i],v=>{f.slots[i]=typeof v==='function'?v(f.slots[i]):v;dirty=true;}]; },
-  useRef(initial){const f=active,i=f.i++;return f.slots[i] ||= {current:initial};},
-  useCallback(fn,deps){const f=active,i=f.i++,old=f.slots[i];if(!old||old.deps.length!==deps.length||deps.some((v,j)=>v!==old.deps[j]))f.slots[i]={deps,fn};return f.slots[i].fn;},
-  useEffect(fn,deps){const f=active,i=f.i++,old=f.slots[i];if(!old||deps.some((v,j)=>v!==old.deps[j]))effects.push(()=>{old?.cleanup?.();f.slots[i]={deps,cleanup:fn()};});}
-};
-const document={activeElement:null,addEventListener:(n,f)=>listeners.add(f),removeEventListener:(n,f)=>listeners.delete(f)};
-function load(file){file=resolve(file);if(cache.has(file))return cache.get(file).exports;const module={exports:{}};cache.set(file,module);runInNewContext(readFileSync(file,'utf8'),{module,URL,document,
-  setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),
-  require:n=>n==='react'?React:n.startsWith('lucide-react/icons/')?loadLucideReact(React,n):load(resolve(dirname(file),n))},{filename:file});return module.exports;}
-const {Records}=load('packages/addons/storage/client/views/records.cjs');
-let seen;
-function expand(n,path='root'){
- if(Array.isArray(n))return n.map((v,i)=>expand(v,path+'/'+(v?.props?.key??i)));
- if(!n||typeof n!=='object')return n;
- if(typeof n.type==='function') {const key=path+':'+n.type.name;seen.add(key);const f=frames.get(key)||{slots:[],i:0};frames.set(key,f);f.i=0;active=f;return expand(n.type(n.props),key);}
- return {...n,children:expand(n.children,path)};
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createReact, loadCjs } from "./data-ui-harness.mjs";
+
+const require = createRequire(import.meta.url);
+const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+const pkg = require(resolve(ROOT, "packages/addons/storage/package.json"));
+const clientFile = resolve(ROOT, "packages/addons/storage/client/client.src.cjs");
+
+const tick = () => new Promise((done) => setTimeout(done, 0));
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
+function boot() {
+  const rt = createReact();
+  let addon = null;
+  loadCjs(
+    clientFile,
+    { react: rt.React },
+    {
+      window: {
+        innerWidth: 1200,
+        addEventListener() {},
+        removeEventListener() {},
+        __WB_HOST__: { registerAddon(next) { addon = next; } },
+      },
+      document: {
+        getElementById() { return null; },
+        querySelector() { return null; },
+        createElement() { return { id: "", textContent: "", setAttribute() {} }; },
+        head: { appendChild() {} },
+        addEventListener() {},
+        removeEventListener() {},
+      },
+      __ADDON_VERSION__: pkg.version,
+    },
+  );
+  assert.ok(addon, "storage 客户端没有注册 addon");
+  return { rt, addon };
 }
-const calls=[];let rows=Array.from({length:13},(_,i)=>({id:'r'+i,name:'物品'+String(i).padStart(2,'0'),tags:[{id:'t',name:'标签'}]}));
-let fail=false, hold=false, resolveBulk, holdList=false;const pendingLists=[];
-const api={async call(name,args={}){
- calls.push({name,args:JSON.parse(JSON.stringify(args))});
- let result;
- if(name==='storage.configGet')result={values:{'list.pageSize':12,'ui.confirmDelete':false}};
- else if(name==='storage.capabilities')result={tags:true};
- else if(name==='storage.list') {const filtered=rows.filter(r=>r.name.includes(args.text||''));const pages=Math.max(1,Math.ceil(filtered.length/args.pageSize)),current=Math.min(args.pageNumber,pages);result={records:filtered.slice((current-1)*args.pageSize,current*args.pageSize),total:filtered.length,pages,current};}
- else if(name==='storage.bulkDelete') {if(hold)await new Promise(r=>resolveBulk=r);if(fail)return {ok:false,error:'injected deletion failure'};const ids=args.ids.filter(id=>rows.some(r=>r.id===id));rows=rows.filter(r=>!ids.includes(r.id));result={deleted:ids.length,skipped:args.ids.length-ids.length,ids};}
- else throw Error('Unexpected action '+name);
- if(name==='storage.list'&&holdList)return new Promise(resolve=>pendingLists.push(()=>resolve({ok:true,result})));
- return {ok:true,result};
-}};
-function render(){let guard=0;do{dirty=false;effects=[];seen=new Set();tree=expand(React.createElement(Records,{api,lang:'zh'}));for(const [k,f]of frames)if(!seen.has(k)){for(const slot of f.slots)slot?.cleanup?.();frames.delete(k);}for(const fn of effects)fn();}while(dirty&&++guard<30);assert.ok(guard<30);}
-async function settle(){for(let i=0;i<12;i++){await Promise.resolve();if(dirty||!tree)render();}}
-function all(n=tree,out=[]){if(Array.isArray(n)){n.forEach(v=>all(v,out));return out;}if(n&&typeof n==='object'){out.push(n);all(n.children,out);}return out;}
-function text(n){return Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.children):String(n??'');}
-function button(label){const n=all().find(n=>n.type==='button'&&text(n)===label);assert.ok(n,'button '+label);return n;}
-async function click(label){const n=button(label);assert.ok(!n.props.disabled,label+' enabled');n.props.onClick();await settle();}
-const checks=()=>all().filter(n=>n.type==='input'&&n.props.type==='checkbox');
-async function check(i,shift=false){checks()[i].props.onClick({stopPropagation(){},shiftKey:shift});await settle();}
-const bulkCalls=()=>calls.filter(c=>c.name==='storage.bulkDelete');
-function escapeEvent(){return {key:'Escape',defaultPrevented:false,stopped:false,
- preventDefault(){this.defaultPrevented=true;},stopPropagation(){this.stopped=true;}};}
-async function modalEscape(){
- const event=escapeEvent();all().find(n=>n.props.role==='dialog').props.onKeyDown(event);
- // Model a synchronous React flush before the native document phase.
- await settle();assert.ok(event.defaultPrevented,'modal prevents Escape default');assert.ok(event.stopped,'modal stops Escape propagation');
- // Even if another dispatcher forwards it, the new document listener must respect cancellation.
- for(const fn of [...listeners])fn(event);await settle();return event;
+
+async function render(booted, Component, props) {
+  const { rt } = booted;
+  rt.mount(Component, props);
+  for (let i = 0; i < 16; i += 1) {
+    await tick();
+    rt.rerender();
+  }
+  return rt;
 }
-await settle();assert.equal(checks().length,0);await click('选择');assert.equal(checks().length,12);assert.ok(button('删除').props.disabled);
-await check(0);await check(2,true);assert.equal(checks().filter(n=>n.props.checked).length,3);
-// Card-body capture changes selection and suppresses nested edit/image/tag behavior.
-const card=all().find(n=>n.type==='article');let stopped=false;
-card.props.onClickCapture({target:{},preventDefault(){},stopPropagation(){stopped=true;},shiftKey:false});await settle();assert.ok(stopped);assert.equal(checks().filter(n=>n.props.checked).length,2);
-await click('删除');assert.ok(all().some(n=>n.props.role==='dialog'));await modalEscape();
-assert.ok(!all().some(n=>n.props.role==='dialog'));assert.equal(checks().filter(n=>n.props.checked).length,2,'first Escape closes modal and preserves selection');assert.equal(bulkCalls().length,0);
-for(const fn of [...listeners])fn(escapeEvent());await settle();assert.equal(checks().length,0,'second Escape exits selection');
-await click('选择');await check(0);await check(2);await click('删除');await click('取消');assert.equal(bulkCalls().length,0);
-await click('全选本页');await click('删除');const dialog=all().find(n=>n.props.role==='dialog');assert.equal(all(dialog).filter(n=>n.type==='li').length,10);assert.match(text(dialog),/共 12 条/);await click('取消');
-await click('下一页');assert.equal(checks().length,1);assert.ok(button('删除').props.disabled);await check(0);await click('上一页');assert.equal(checks().filter(n=>n.props.checked).length,0);
-await check(0);const search=all().find(n=>n.props.type==='search');search.props.onChange({target:{value:'物品01'}});render();assert.ok(button('删除').props.disabled);for(const fn of [...timers.values()])fn();timers.clear();await settle();assert.equal(checks().length,1);await check(0);
-for(const fn of [...listeners])fn({key:'Escape'});await settle();assert.equal(checks().length,0);
-await click('选择');await click('全选本页');await click('刷新');assert.ok(button('删除').props.disabled);
-await click('全选本页');await click('删除');fail=true;await click('确认删除');assert.match(text(tree),/injected deletion failure/);assert.equal(checks().filter(n=>n.props.checked).length,1);
-fail=false;hold=true;const confirm=button('确认删除');confirm.props.onClick();confirm.props.onClick();await settle();assert.equal(bulkCalls().length,2,'one failed attempt, one pending retry');assert.ok(button('删除中…').props.disabled);assert.ok(button('取消').props.disabled);
-await modalEscape();assert.ok(all().some(n=>n.props.role==='dialog'),'busy Escape cannot close modal');assert.equal(checks().filter(n=>n.props.checked).length,1,'busy Escape preserves selection');assert.equal(bulkCalls().length,2);
-resolveBulk();await settle();assert.equal(checks().length,0);assert.match(text(tree),/已删除 1 条，跳过 0/);assert.equal(rows.length,12);
-// Race: old page response must not restore cards/selection after a newer filter response.
-const searchAgain=()=>all().find(n=>n.props.type==='search');
-async function searchFor(value){searchAgain().props.onChange({target:{value}});render();for(const fn of [...timers.values()])fn();timers.clear();await settle();}
-holdList=true;await searchFor('物品');assert.equal(pendingLists.length,1);
-holdList=false;await searchFor('物品02');await click('选择');await check(0);
-pendingLists.shift()();await settle();assert.equal(checks().length,1);assert.equal(checks().filter(n=>n.props.checked).length,1);assert.match(checks()[0].props['aria-label'],/物品02/);
-await searchFor('物品');assert.equal(checks().filter(n=>n.props.checked).length,0);
-await check(0);await check(1);await check(2);await click('删除');
-const snapshotNames=all(all().find(n=>n.props.role==='dialog')).filter(n=>n.type==='li').map(text);
-const removedId=rows[0].id;rows=rows.filter(r=>r.id!==removedId);
-// A background filter change does not replace the confirmation target snapshot.
-await searchFor('物品12');assert.deepEqual(all(all().find(n=>n.props.role==='dialog')).filter(n=>n.type==='li').map(text),snapshotNames);
-hold=false;await click('确认删除');assert.match(text(tree),/已删除 2 条，跳过 1/);assert.equal(bulkCalls().at(-1).args.ids.length,3);
-console.log('PASS storage selection UI: enter/exit/Esc, range, card capture, disabled states, cancel, first ten, page-only, immediate search reset, refresh, failure/retry, duplicate submit');
+
+async function settle(booted) {
+  for (let i = 0; i < 10; i += 1) {
+    await tick();
+    booted.rt.rerender();
+  }
+}
+
+const ROWS = [
+  { id: "s1", name: "抽纸", brand: "维达", unit: "包", location: "客厅柜子", stock: "3", remark: "", imgList: [], tagIds: [], createTime: "2026-11-01 10:00", updateTime: "2026-11-05 10:00" },
+  { id: "s2", name: "七号电池", brand: "", unit: "节", location: "书房抽屉", stock: "12", remark: "", imgList: [], tagIds: [], createTime: "2026-11-02 10:00", updateTime: "2026-11-03 10:00" },
+  { id: "s3", name: "胶带", brand: "", unit: "", location: "", stock: "1~2", remark: "", imgList: [], tagIds: [], createTime: "2026-11-02 10:00", updateTime: "2026-11-02 10:00" },
+];
+
+function makeApi(options) {
+  const opts = options || {};
+  const calls = [];
+  return {
+    calls,
+    subscribe() { return () => {}; },
+    call(action, params) {
+      calls.push({ action, params: JSON.parse(JSON.stringify(params || {})) });
+      if (action === "wb.configCenterGet") {
+        return Promise.resolve({ ok: true, result: { values: { "list.pageSize": 16, "ui.lowStockThreshold": 3 } } });
+      }
+      if (action === "storage.capabilities") return Promise.resolve({ ok: true, result: { tags: true } });
+      if (action === "storage.list") {
+        const rows = opts.rows || ROWS;
+        return Promise.resolve({ ok: true, result: { records: rows.slice(), total: rows.length, pages: 1, current: 1, pageSize: 16 } });
+      }
+      if (action === "storage.bulkDelete") {
+        if (opts.fail) return Promise.resolve({ ok: false, error: "删不掉" });
+        return Promise.resolve({ ok: true, result: { deleted: params.ids.length, skipped: 0, ids: params.ids } });
+      }
+      if (action === "storage.delete") return Promise.resolve({ ok: true, result: {} });
+      return Promise.resolve({ ok: true, result: {} });
+    },
+  };
+}
+
+function walk(node, out = []) {
+  if (!node) return out;
+  if (Array.isArray(node)) { for (const item of node) walk(item, out); return out; }
+  if (typeof node !== "object") return out;
+  out.push(node);
+  for (const child of node.children || []) walk(child, out);
+  return out;
+}
+function findAll(tree, pred) { return walk(tree).filter(pred); }
+function classes(node) {
+  const value = node && node.props && node.props.className;
+  return typeof value === "string" ? value.split(" ").filter(Boolean) : [];
+}
+function byClass(tree, cls) { return findAll(tree, (node) => classes(node).includes(cls)); }
+function textOf(node) {
+  if (node === null || node === undefined) return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (typeof node === "object") return textOf(node.children);
+  return "";
+}
+// 按可见文字找按钮（ui.Button 渲染成 <button>，文字在子节点里）。
+function buttonByText(tree, label) {
+  return findAll(tree, (node) => node.type === "button" && textOf(node).trim() === label)[0];
+}
+function buttonByLabel(tree, label) {
+  return findAll(tree, (node) => node.type === "button" && node.props && node.props["aria-label"] === label)[0];
+}
+function checkboxes(tree) { return findAll(tree, (node) => node.type === "input" && node.props && node.props.type === "checkbox"); }
+
+const failures = [];
+async function check(name, fn) {
+  try {
+    await fn();
+    console.log("  ✓ " + name);
+  } catch (error) {
+    failures.push({ name, error });
+    console.log("  ✗ " + name + "\n    " + (error && error.message));
+  }
+}
+
+console.log("storage 选择模式");
+
+function recordsOf(addon) { return addon.views.find((item) => item.id === "storage"); }
+
+async function mountWide(props) {
+  const booted = boot();
+  const rt = await render(booted, recordsOf(booted.addon).component, Object.assign({ lang: "zh" }, props));
+  return { tree: rt.tree, rt, booted };
+}
+
+await check("宽档默认不在选择模式；进选择后卡片变勾选框、出现选择操作条", async () => {
+  const api = makeApi();
+  const { tree, booted } = await mountWide({ api });
+  assert.equal(checkboxes(tree).length, 0, "默认不应有勾选框");
+  buttonByLabel(tree, "选择").props.onClick();
+  await settle(booted);
+  const after = booted.rt.tree;
+  assert.equal(checkboxes(after).length, 3, "选择模式应给每行一个勾选框");
+  assert.ok(byClass(after, "wbi-selbar").length === 1, "缺选择操作条");
+  assert.equal(buttonByText(after, "删除所选").props.disabled, true, "没勾选时删除应禁用");
+  // 勾选框顶替了步进器：选择模式下不该再就地改数量。
+  assert.equal(byClass(after, "wbi-qty").length, 0, "选择模式不该保留步进器");
+});
+
+await check("点卡片勾选/取消，计数跟着走；退出选择清空", async () => {
+  const api = makeApi();
+  const { booted } = await mountWide({ api });
+  buttonByLabel(booted.rt.tree, "选择").props.onClick();
+  await settle(booted);
+  const items = () => byClass(booted.rt.tree, "wbi-item");
+  items()[0].props.onClick();
+  await settle(booted);
+  items()[2].props.onClick();
+  await settle(booted);
+  assert.equal(checkboxes(booted.rt.tree).filter((node) => node.props.checked).length, 2);
+  assert.match(textOf(byClass(booted.rt.tree, "wbi-selbar-count")[0]), /2/);
+  buttonByText(booted.rt.tree, "退出选择").props.onClick();
+  await settle(booted);
+  assert.equal(checkboxes(booted.rt.tree).length, 0, "退出选择应清空勾选");
+});
+
+await check("长按（contextmenu）直接进选择并勾上那行", async () => {
+  const api = makeApi();
+  const { booted } = await mountWide({ api });
+  const row = byClass(booted.rt.tree, "wbi-item")[1];
+  let prevented = false;
+  row.props.onContextMenu({ preventDefault() { prevented = true; } });
+  await settle(booted);
+  assert.ok(prevented, "长按应阻止默认菜单");
+  const boxes = checkboxes(booted.rt.tree);
+  assert.equal(boxes.length, 3, "长按应进选择模式");
+  assert.deepEqual(boxes.map((node) => node.props.checked), [false, true, false]);
+});
+
+await check("勾两件删除：先确认（列出名字），取消不删；确认发 storage.bulkDelete 并退出选择", async () => {
+  const api = makeApi();
+  const { booted } = await mountWide({ api });
+  buttonByLabel(booted.rt.tree, "选择").props.onClick();
+  await settle(booted);
+  byClass(booted.rt.tree, "wbi-item")[0].props.onClick();
+  await settle(booted);
+  byClass(booted.rt.tree, "wbi-item")[1].props.onClick();
+  await settle(booted);
+  buttonByText(booted.rt.tree, "删除所选").props.onClick();
+  await settle(booted);
+  const dialog = findAll(booted.rt.tree, (node) => node.props && node.props.role === "dialog")[0];
+  assert.ok(dialog, "应弹删除确认");
+  assert.match(textOf(dialog), /2 件/, "确认里应写清件数");
+  assert.match(textOf(dialog), /抽纸/, "确认里应列出物品名");
+  buttonByText(dialog, "取消").props.onClick();
+  await settle(booted);
+  assert.equal(api.calls.filter((call) => call.action === "storage.bulkDelete").length, 0, "取消不应发删除");
+  assert.equal(checkboxes(booted.rt.tree).filter((node) => node.props.checked).length, 2, "取消应保留勾选");
+  buttonByText(booted.rt.tree, "删除所选").props.onClick();
+  await settle(booted);
+  const confirm = findAll(booted.rt.tree, (node) => node.props && node.props.role === "dialog")[0];
+  buttonByText(confirm, "删除所选").props.onClick();
+  await settle(booted);
+  const bulk = api.calls.filter((call) => call.action === "storage.bulkDelete");
+  assert.equal(bulk.length, 1);
+  assert.deepEqual(bulk[0].params.ids.sort(), ["s1", "s2"]);
+  assert.equal(checkboxes(booted.rt.tree).length, 0, "删完应退出选择模式");
+});
+
+await check("全选本页 + 空勾选点删除给提示", async () => {
+  const api = makeApi();
+  const { booted } = await mountWide({ api });
+  buttonByLabel(booted.rt.tree, "选择").props.onClick();
+  await settle(booted);
+  buttonByText(booted.rt.tree, "删除所选").props.onClick();
+  await settle(booted);
+  assert.ok(textOf(booted.rt.tree).includes("先勾选要删的物品"), "空勾选删除应提示");
+  buttonByText(booted.rt.tree, "全选本页").props.onClick();
+  await settle(booted);
+  assert.equal(checkboxes(booted.rt.tree).filter((node) => node.props.checked).length, 3, "全选本页应勾上本页全部");
+});
+
+await check("批量删除失败：勾选保留并给出原因", async () => {
+  const api = makeApi({ fail: true });
+  const { booted } = await mountWide({ api });
+  buttonByLabel(booted.rt.tree, "选择").props.onClick();
+  await settle(booted);
+  byClass(booted.rt.tree, "wbi-item")[0].props.onClick();
+  await settle(booted);
+  buttonByText(booted.rt.tree, "删除所选").props.onClick();
+  await settle(booted);
+  const dialog = findAll(booted.rt.tree, (node) => node.props && node.props.role === "dialog")[0];
+  buttonByText(dialog, "删除所选").props.onClick();
+  await settle(booted);
+  assert.equal(checkboxes(booted.rt.tree).filter((node) => node.props.checked).length, 1, "失败应保留勾选");
+  assert.match(textOf(booted.rt.tree), /删不掉/, "应给出失败原因");
+});
+
+await check("表格档同样有选择模式，行首是勾选框", async () => {
+  const api = makeApi();
+  const booted = boot();
+  const table = recordsOf(booted.addon).display.find((item) => item.id === "table").component;
+  await render(booted, table, { lang: "zh", api });
+  buttonByLabel(booted.rt.tree, "选择").props.onClick();
+  await settle(booted);
+  const boxes = checkboxes(booted.rt.tree);
+  assert.equal(boxes.length, 3, "表格档选择模式应每行一个勾选框");
+  byClass(booted.rt.tree, "wbi-trow")[2].props.onClick();
+  await settle(booted);
+  assert.equal(checkboxes(booted.rt.tree).filter((node) => node.props.checked).length, 1, "点行应勾选");
+  buttonByText(booted.rt.tree, "删除所选").props.onClick();
+  await settle(booted);
+  const dialog = findAll(booted.rt.tree, (node) => node.props && node.props.role === "dialog")[0];
+  buttonByText(dialog, "删除所选").props.onClick();
+  await settle(booted);
+  const bulk = api.calls.filter((call) => call.action === "storage.bulkDelete");
+  assert.equal(bulk.length, 1);
+  assert.deepEqual(bulk[0].params.ids, ["s3"]);
+});
+
+if (failures.length) {
+  console.log("\nstorage 选择模式 FAIL：" + failures.length + " 项");
+  for (const item of failures) console.error("- " + item.name + "\n  " + (item.error && item.error.stack));
+  process.exit(1);
+}
+console.log("\nstorage 选择模式 PASS");

@@ -11,6 +11,7 @@ function sizeOf(props) {
 var set = icons.create("wbi", {
   box: require("lucide-react/icons/box").default,
   plus: require("lucide-react/icons/plus").default,
+  minus: require("lucide-react/icons/minus").default,
   search: require("lucide-react/icons/search").default,
   refresh: require("lucide-react/icons/refresh-cw").default,
   pencil: require("lucide-react/icons/pencil").default,

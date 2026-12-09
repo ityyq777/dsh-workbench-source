@@ -80,6 +80,18 @@ const ITEMS = [
     hintEn: "When off, delete applies immediately without a second click",
   },
   {
+    id: "ui.lowStockThreshold",
+    group: "ui",
+    type: "int",
+    default: 3,
+    min: 0,
+    max: 99,
+    zh: "低库存阈值",
+    en: "Low-stock threshold",
+    hintZh: "数量低于该值时就地标为偏低；0 表示不提示。统计页的「偏低」计数同口径",
+    hintEn: "Quantities below this are flagged in place; 0 disables the hint. Same rule for the Low count in Stats",
+  },
+  {
     id: "data.pageSize",
     group: "data",
     type: "enum",

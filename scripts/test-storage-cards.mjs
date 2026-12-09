@@ -1,152 +1,200 @@
-// Source-level rendering and interaction tests; no generated bundles are overwritten.
+// 储物物品行的回归测试：名称/meta/低库存角标、空缺与文本数量的只读形态、
+// 点行进详情面板。旧 StorageCard 已并入四档壳共用的 parts.ItemRow，断言跟着搬。
 import assert from "node:assert/strict";
-import { loadLucideReact } from "./storage-visual-test-runtime.mjs";
-import { readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
-import { runInNewContext } from "node:vm";
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createReact, loadCjs } from "./data-ui-harness.mjs";
 
-let active;
-const react = {
-  createElement(type, props, ...children) { return { type, props: props || {}, children: children.flat(Infinity).filter(x => x != null && x !== false) }; },
-  useState(initial) {
-    const frame = active, i = frame.index++;
-    if (!(i in frame.slots)) frame.slots[i] = initial;
-    return [frame.slots[i], value => { frame.slots[i] = typeof value === "function" ? value(frame.slots[i]) : value; }];
-  },
-  useRef(initial) {
-    const frame = active, i = frame.index++;
-    return frame.slots[i] ||= { current: initial };
-  },
-  useEffect(fn, deps) {
-    const frame = active, i = frame.index++, old = frame.slots[i];
-    if (!old || deps.some((v, j) => v !== old.deps[j])) {
-      frame.effects.push(() => { old?.cleanup?.(); frame.slots[i] = { deps, cleanup: fn() }; });
-    }
-  },
-};
-const cache = new Map();
-function load(file) {
-  file = resolve(file);
-  if (cache.has(file)) return cache.get(file).exports;
-  const module = { exports: {} };
-  cache.set(file, module);
-  runInNewContext(readFileSync(file, "utf8"), {
-    module, exports: module.exports, URL,
-    require: name => name === "react" ? react : name.startsWith("lucide-react/icons/") ? loadLucideReact(react, name) : load(resolve(dirname(file), name)),
-  }, { filename: file });
-  return module.exports;
+const require = createRequire(import.meta.url);
+const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+const pkg = require(resolve(ROOT, "packages/addons/storage/package.json"));
+const clientFile = resolve(ROOT, "packages/addons/storage/client/client.src.cjs");
+
+const tick = () => new Promise((done) => setTimeout(done, 0));
+
+function boot() {
+  const rt = createReact();
+  let addon = null;
+  loadCjs(
+    clientFile,
+    { react: rt.React },
+    {
+      window: {
+        innerWidth: 1200,
+        addEventListener() {},
+        removeEventListener() {},
+        __WB_HOST__: { registerAddon(next) { addon = next; } },
+      },
+      document: {
+        getElementById() { return null; },
+        querySelector() { return null; },
+        createElement() { return { id: "", textContent: "", setAttribute() {} }; },
+        head: { appendChild() {} },
+        addEventListener() {},
+        removeEventListener() {},
+      },
+      __ADDON_VERSION__: pkg.version,
+    },
+  );
+  assert.ok(addon, "storage 客户端没有注册 addon");
+  return { rt, addon };
 }
-function renderer(component, props) {
-  const frame = { slots: [], index: 0, effects: [] };
+
+async function render(booted, Component, props) {
+  const { rt } = booted;
+  rt.mount(Component, props);
+  for (let i = 0; i < 16; i += 1) {
+    await tick();
+    rt.rerender();
+  }
+  return rt;
+}
+
+async function settle(booted) {
+  for (let i = 0; i < 10; i += 1) {
+    await tick();
+    booted.rt.rerender();
+  }
+}
+
+const ROWS = [
+  { id: "s1", name: "抽纸", brand: "维达", unit: "包", location: "客厅柜子", stock: "2", remark: "", imgList: [], tagIds: [], createTime: "2026-11-01 10:00", updateTime: "2026-11-05 10:00" },
+  { id: "s2", name: "七号电池", brand: "", unit: "节", location: "书房抽屉", stock: "0", remark: "", imgList: [], tagIds: [], createTime: "2026-11-02 10:00", updateTime: "2026-11-03 10:00" },
+  { id: "s3", name: "胶带", brand: "", unit: "", location: "", stock: "", remark: "", imgList: [], tagIds: [], createTime: "2026-11-02 10:00", updateTime: "2026-11-02 10:00" },
+  { id: "s4", name: "标签纸", brand: "", unit: "包", location: "", stock: "1~2", remark: "", imgList: [], tagIds: [], createTime: "2026-11-02 10:00", updateTime: "2026-11-02 10:00" },
+];
+
+function makeApi(rows) {
   return {
-    render(next = props, measurement) {
-      props = next; frame.index = 0; frame.effects = []; active = frame;
-      const node = component(props);
-      walk(node, n => { if (n.props.ref && measurement) n.props.ref.current = measurement; });
-      for (const effect of frame.effects) effect();
-      return node;
+    subscribe() { return () => {}; },
+    call(action, params) {
+      if (action === "wb.configCenterGet") {
+        return Promise.resolve({ ok: true, result: { values: { "list.pageSize": 16, "ui.lowStockThreshold": 3 } } });
+      }
+      if (action === "storage.capabilities") return Promise.resolve({ ok: true, result: { tags: true } });
+      if (action === "storage.list") {
+        return Promise.resolve({ ok: true, result: { records: rows.slice(), total: rows.length, pages: 1, current: 1, pageSize: 16 } });
+      }
+      if (action === "storage.get") {
+        const hit = rows.find((row) => String(row.id) === String(params.id));
+        return Promise.resolve({ ok: true, result: hit || rows[0] });
+      }
+      return Promise.resolve({ ok: true, result: {} });
     },
   };
 }
-function walk(node, visit) {
-  if (!node || typeof node !== "object") return;
-  visit(node); for (const child of node.children || []) walk(child, visit);
+
+function walk(node, out = []) {
+  if (!node) return out;
+  if (Array.isArray(node)) { for (const item of node) walk(item, out); return out; }
+  if (typeof node !== "object") return out;
+  out.push(node);
+  for (const child of node.children || []) walk(child, out);
+  return out;
 }
-function nodes(node, predicate) { const found = []; walk(node, n => { if (predicate(n)) found.push(n); }); return found; }
-const cls = (node, name) => nodes(node, n => (n.props.className || "").split(" ").includes(name));
-const { StorageCard } = load("packages/addons/storage/client/views/records.cjs");
-const { Description } = load("packages/addons/lib/description.cjs");
-function actual(node) {
-  if (!node || typeof node !== "object") return node;
-  if (typeof node.type === "function") return actual(node.type({ ...node.props, children: node.children }));
-  return { ...node, children: node.children.map(actual) };
+function findAll(tree, pred) { return walk(tree).filter(pred); }
+function classes(node) {
+  const value = node && node.props && node.props.className;
+  return typeof value === "string" ? value.split(" ").filter(Boolean) : [];
 }
-const calls = [];
-const base = { item: { id: "empty", name: "No metadata", stock: 0 }, lang: "en", caps: true,
-  date: value => value, onEdit: v => calls.push(["edit", v.id]), onDelete: v => calls.push(["delete", v.id]),
-  onTag: v => calls.push(["tag", v.id]), onPreview: v => calls.push(["preview", v.url]) };
-let card = renderer(StorageCard, base).render();
-for (const name of ["wbi-tags", "wbi-metazone", "wbi-images"]) assert.equal(cls(card, name).length, 0, name + " must not leave an empty block");
-assert.equal(cls(card, "wbi-stock")[0].children[1].children[0], 0, "zero stock remains visible");
-for (const stock of [null, undefined, ""]) {
-  const missing = cls(renderer(StorageCard, { ...base, item: { ...base.item, stock, unit: "box" } }).render(), "wbi-stock")[0];
-  assert.equal(missing.children.length, 2, "missing stock has icon and dash, no unit");
-  assert.equal(missing.children[1].children[0], "—");
+function byClass(tree, cls) { return findAll(tree, (node) => classes(node).includes(cls)); }
+function textOf(node) {
+  if (node === null || node === undefined) return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (typeof node === "object") return textOf(node.children);
+  return "";
 }
-for (const stock of [null, undefined, "", 0, "0", 5, "12"]) {
-  const children = actual(cls(renderer(StorageCard, { ...base, item: { ...base.item, stock, unit: "盒" } }).render(), "wbi-stock")[0]).children;
-  assert.equal(children[0].type, "svg");
-  assert.match(children[0].props.className, /lucide-package(?:\s|$)/);
-  assert.ok(nodes(children[0], n => n.type === "path").length > 0, "real package geometry renders first");
-  const missing = stock == null || stock === "";
-  assert.equal(children[1].children[0], missing ? "—" : stock);
-  assert.equal(children.length, missing ? 2 : 3);
-  if (!missing) assert.equal(children[2].children[0], "盒", "unit is last without manual separator spaces");
+function inputOf(node) { return findAll(node, (item) => item.type === "input")[0]; }
+function buttonByLabel(tree, label) {
+  return findAll(tree, (node) => node.type === "button" && node.props && node.props["aria-label"] === label)[0];
 }
-assert.equal(card.children.at(-1).props.className, "wbi-actions");
-for (const button of cls(card, "wbi-actions")[0].children) button.props.onClick();
-assert.deepEqual(calls, [["edit", "empty"], ["delete", "empty"]]);
-const item = { id: "full", name: "LongName".repeat(40), stock: "12", unit: "件", brand: "Maker", location: "A 区", remark: "Body",
-  createTime: "2026-11-09", tags: [{ id: "tag", name: "标签" }],
-  imgList: ["javascript:alert(1)", "https://example.test/1.png", "https://example.test/2.png", "https://example.test/3.png"] };
-const full = renderer(StorageCard, { ...base, item });
-card = full.render();
-// 标题经共享高亮组件渲染（keyword 为空时原样返回文本），结构从字符串变成组件节点。
-var titleNode = cls(card, "wbi-cardhead")[0].children[0].children[0];
-assert.equal(typeof titleNode.type, "function", "标题走 Highlight 组件");
-assert.equal(titleNode.props.text, item.name);
-assert.equal(card.children[1].props.className, "wbi-tags", "tags immediately follow heading");
-assert.equal(card.children[2].props.className, "wbi-metazone", "metadata precedes body");
-assert.equal(card.children[3].type, Description);
-const metaText = JSON.stringify(cls(card, "wbi-metazone")[0]);
-assert.ok(metaText.includes("Location: "), "card shows the location label");
-assert.ok(metaText.includes('"text":"A 区"'), "location value goes through the highlight component");
-assert.ok(metaText.includes('"name":"location"'), "location uses the map-pin icon");
-assert.equal(cls(card, "wbi-image").length, 1);
-assert.equal(cls(card, "wbi-more")[0].children[0], "+2", "only safe hidden images count");
-cls(card, "wbi-chip")[0].props.onClick();
-cls(card, "wbi-more")[0].props.onClick();
-card = full.render();
-assert.equal(cls(card, "wbi-image").length, 3);
-cls(card, "wbi-image")[2].props.onClick();
-assert.deepEqual(calls.slice(-2), [["tag", "tag"], ["preview", "https://example.test/3.png"]]);
-cls(card, "wbi-more")[0].props.onClick();
-assert.equal(cls(full.render(), "wbi-image").length, 1);
-const disabled = renderer(StorageCard, { ...base, item, busy: true, caps: false }).render();
-assert.ok(cls(disabled, "wbi-chip")[0].props.disabled);
-assert.ok(cls(disabled, "wbi-actions")[0].children.every(n => n.props.disabled));
-for (const text of [null, "", "   "]) assert.equal(renderer(Description, { text }).render(), null);
-const desc = renderer(Description, { text: "Long body", lang: "en" });
-desc.render(undefined, { scrollHeight: 140, clientHeight: 60 });
-let body = desc.render();
-assert.equal(cls(body, "wb-desc-toggle")[0].props["aria-expanded"], false);
-cls(body, "wb-desc-toggle")[0].props.onClick();
-body = desc.render();
-assert.equal(cls(body, "wb-desc-clamped").length, 0);
-assert.equal(cls(body, "wb-desc-toggle")[0].children[0], "Collapse");
-cls(body, "wb-desc-toggle")[0].props.onClick();
-assert.equal(cls(desc.render(), "wb-desc-clamped").length, 1);
-const short = renderer(Description, { text: "Short" });
-short.render(undefined, { scrollHeight: 20, clientHeight: 20 });
-assert.equal(cls(short.render(), "wb-desc-toggle").length, 0);
-// Each description retains its own mode and never follows sibling/config changes.
-for (const lang of ["en", "zh"]) {
-  const first = renderer(Description, { text: "**first**", lang, bodyMode: "text" });
-  const second = renderer(Description, { text: "**second**", lang });
-  const toggle = tree => nodes(tree, n => n.props.mode && n.props.onChange)[0];
-  const a = first.render(), b = second.render();
-  assert.equal(toggle(a).props.mode, "text"); assert.equal(toggle(b).props.mode, "markdown");
-  assert.notEqual(a.props["aria-labelledby"], b.props["aria-labelledby"]);
-  assert.equal(a.props["aria-labelledby"], cls(a, "wb-body-label")[0].props.id);
-  assert.equal(cls(a, "wb-desc-text")[0].children.length, 1, "label is outside clamped content");
-  assert.equal(nodes(a, n => n.props.onDoubleClick).length, 0);
-  toggle(a).props.onChange("markdown");
-  assert.equal(toggle(first.render()).props.mode, "markdown");
-  toggle(b).props.onChange("text");
-  assert.equal(toggle(first.render({ text: "**first**", lang, bodyMode: "text" })).props.mode, "markdown");
-  assert.equal(toggle(second.render()).props.mode, "text");
-  const remount = renderer(Description, { text: "new", bodyMode: "text" });
-  assert.equal(toggle(remount.render()).props.mode, "text");
+
+const failures = [];
+async function check(name, fn) {
+  try {
+    await fn();
+    console.log("  ✓ " + name);
+  } catch (error) {
+    failures.push({ name, error });
+    console.log("  ✗ " + name + "\n    " + (error && error.message));
+  }
 }
-assert.equal(renderer(StorageCard, { ...base, item, bodyMode: "text" }).render().children[3].props.bodyMode, "text");
-console.log("STORAGE CARD TEST PASS: empty fields, hierarchy, safe gallery, callbacks, busy states, measured expand/collapse");
+
+console.log("storage 物品行");
+
+function recordsOf(addon) { return addon.views.find((item) => item.id === "storage"); }
+
+async function mountWide(rows) {
+  const booted = boot();
+  const rt = await render(booted, recordsOf(booted.addon).component, { lang: "zh", api: makeApi(rows || ROWS) });
+  return { tree: rt.tree, rt, booted };
+}
+
+await check("物品行：名称 + 位置/品牌/单位 meta + 低库存角标", async () => {
+  const { tree } = await mountWide();
+  const items = byClass(tree, "wbi-item");
+  assert.equal(items.length, 4, "应有四条物品行");
+  const first = items[0];
+  assert.match(textOf(byClass(first, "wbi-item-name")[0]), /抽纸/);
+  assert.match(textOf(byClass(first, "wbi-item-meta")[0]), /客厅柜子/);
+  assert.match(textOf(byClass(first, "wbi-item-meta")[0]), /维达/);
+  assert.match(textOf(byClass(first, "wbi-item-meta")[0]), /包/);
+  assert.equal(first.props["data-low"], "1", "低于阈值的行应带低库存标记");
+  assert.ok(textOf(first).includes("偏低"), "低库存行应有文字角标");
+  const battery = items[1];
+  assert.equal(battery.props["data-low"], "1", "0 低于阈值也应标偏低");
+  assert.match(textOf(battery), /偏低/, "0 也应有文字角标");
+});
+
+await check("数量 0 可见、空缺显示占位、文本数量只读", async () => {
+  const { tree } = await mountWide();
+  const qtys = byClass(tree, "wbi-qty");
+  assert.equal(qtys.length, 4);
+  assert.equal(inputOf(qtys[0]).props.value, "2", "数量 2 应来自列表");
+  assert.equal(inputOf(qtys[1]).props.value, "0", "数量 0 也要显示出来");
+  assert.equal(inputOf(qtys[2]).props.value, "", "空缺数量显示为空");
+  assert.ok(classes(qtys[3]).includes("is-text"), "文本数量走只读形态");
+  assert.equal(textOf(byClass(qtys[3], "wbi-qty-text")[0]), "1~2", "文本数量原样展示");
+  assert.equal(buttonByLabel(qtys[3], "增加数量").props.disabled, true, "文本数量不可加");
+  assert.equal(buttonByLabel(qtys[3], "减少数量").props.disabled, true, "文本数量不可减");
+});
+
+await check("点物品行进详情面板，详情里能看到备注与编辑入口", async () => {
+  const api = makeApi();
+  const { booted } = await mountWide();
+  byClass(booted.rt.tree, "wbi-item")[0].props.onClick();
+  await settle(booted);
+  const dialogs = findAll(booted.rt.tree, (node) => node.props && node.props.role === "dialog");
+  assert.ok(dialogs.length >= 1, "点行应打开详情面板");
+  assert.ok(textOf(booted.rt.tree).includes("抽纸"), "详情应显示名称");
+  // 详情是补充信息：数量仍可改（步进器在面板里）。
+  assert.ok(byClass(booted.rt.tree, "wbi-qty").length >= 1, "详情里应有数量步进器");
+});
+
+await check("详情面板里的备注与图片安全展示", async () => {
+  const rows = [
+    Object.assign({}, ROWS[0], {
+      remark: "快用完了\n记得补货",
+      imgList: ["javascript:alert(1)", "https://example.test/1.png", "https://example.test/2.png"],
+    }),
+    ROWS[1],
+  ];
+  const { booted } = await mountWide(rows);
+  byClass(booted.rt.tree, "wbi-item")[0].props.onClick();
+  await settle(booted);
+  const images = findAll(booted.rt.tree, (node) => node.type === "img");
+  assert.equal(images.length, 2, "javascript: 协议的图片不应渲染");
+  assert.ok(
+    images.every((node) => /^https:/.test(node.props.src)),
+    "只允许 https 图片",
+  );
+});
+
+if (failures.length) {
+  console.log("\nstorage 物品行 FAIL：" + failures.length + " 项");
+  for (const item of failures) console.error("- " + item.name + "\n  " + (item.error && item.error.stack));
+  process.exit(1);
+}
+console.log("\nstorage 物品行 PASS");

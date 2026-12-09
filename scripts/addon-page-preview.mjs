@@ -434,19 +434,25 @@ const FIXTURES = {
     "mail.messageBody": { body: "附件是本周排期，麻烦周四前确认。\n\n周四评审，周五定稿。", preview: "附件是本周排期，麻烦周四前确认。", attachments: [] },
   },
   storage: {
-    // 统计页只用到计数与最近更新；库存是文字，不做求和。
-    "storage.stats": { total: 3, tagged: 2, withImages: 1, recent: [
+    // 新客户端口径：list 走 records/total/pages 分页；stats 带 countedStock/lowStock/locations；
+    // 行卡字段是 location/brand/unit，低库存角标按 ui.lowStockThreshold 判断。
+    "storage.stats": { total: 3, tagged: 1, countedStock: 505, lowStock: 2, lowStockThreshold: 3, locations: [
+      { name: "书房抽屉", count: 1 },
+      { name: "客厅柜子", count: 2 },
+    ], recent: [
       { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套" },
       { id: "i2", name: "A4 打印纸", stock: "500", unit: "张" },
       { id: "i3", name: "Type-C 数据线", stock: "3", unit: "根" },
     ] },
-    "storage.list": { items: [
-      { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套", tags: ["工具"], createTime: "2026-11-01" },
-      { id: "i2", name: "A4 打印纸", stock: "500", unit: "张", tags: ["耗材"], createTime: "2026-11-05" },
-      { id: "i3", name: "Type-C 数据线", stock: "3", unit: "根", tags: [], createTime: "2026-11-10" },
-    ] },
-    "storage.capabilities": { kinds: ["item", "tag"] },
-    "wb.configCenterGet": { values: {} },
+    "storage.list": { records: [
+      { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套", location: "书房抽屉", brand: "得力", remark: "梅花头齐", imgList: [], tagIds: [], tags: [], createTime: "2026-11-01 09:00", updateTime: "2026-11-05 09:00" },
+      { id: "i2", name: "A4 打印纸", stock: "500", unit: "张", location: "客厅柜子", brand: "", remark: "", imgList: [], tagIds: [], tags: [], createTime: "2026-11-05 09:00", updateTime: "2026-11-05 09:00" },
+      { id: "i3", name: "Type-C 数据线", stock: "0", unit: "根", location: "客厅柜子", brand: "", remark: "用完了，待补", imgList: [], tagIds: [], tags: [], createTime: "2026-11-10 09:00", updateTime: "2026-11-10 09:00" },
+    ], total: 3, pages: 1, current: 1, pageSize: 16 },
+    "storage.capabilities": { tags: true },
+    "storageTags.search": { records: [], total: 0, pages: 1, current: 1, pageable: true },
+    "storageTags.byIds": { records: [] },
+    "wb.configCenterGet": { values: { "list.pageSize": 16, "ui.lowStockThreshold": 3, "ui.confirmDelete": true } },
   },
   // tasks 是窄屏样板（docs/specs/62-tasks-窄屏UI设计.md）：目录树 + 多级筛选 + 卡片列表
   // 三样都在同一个视图里，假数据要给全，否则窄档的「作用域行 / chips / 底条」没有内容可看。

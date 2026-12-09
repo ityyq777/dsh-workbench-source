@@ -1,7 +1,14 @@
 # 储物插件 CHANGELOG
 
-> 包名：`dsh-workbench-storage`；当前版本：1.7.11 `package.json` 为准）。
+> 包名：`dsh-workbench-storage`；当前版本：1.8.0 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.8.0 — 2026-12-09
+
+- 窄屏 v2 重做：records/stats 各三档真实分化（narrow/mid/table），一尺寸段一独立壳，换壳不重发 storage.list。
+- records 主平面改为库存卡：数量步进器就地改（命中区 ≥44px、乐观回填、失败回滚提示），点卡进底面板看补充信息；筛选/详情/编辑/口径全部收进 panel-host 底面板，分类不建导航层。
+- stats 窄档 KPI 两列 + 低库存清单单列；选择模式只在宽/紧凑桌档，窄屏保持数量优先。
+- 删除 @container storage 里改结构的像素适配，结构切换只靠变体声明。
 
 ## 1.7.11 — 2026-12-07
 

@@ -1,5 +1,5 @@
-// 储物标签查询控件的源码级渲染/交互测试：首屏一页、滚动分页去重、200ms 防抖、
-// 多选清除、已选跨页保留、不可用时隐藏、编辑弹窗分页与保存口径。
+// 储物标签查询控件的渲染/交互测试：首屏一页、滚动分页去重、200ms 防抖、
+// 多选清除、已选跨页保留、不可用时隐藏、整屏编辑器与记录页筛选面板的保存口径。
 import assert from "node:assert/strict";
 import { loadLucideReact } from "./storage-visual-test-runtime.mjs";
 import { readFileSync } from "node:fs";
@@ -28,7 +28,7 @@ const React = {
     if (!old || deps.some((v, j) => v !== old.deps[j])) effects.push(() => { old?.cleanup?.(); f.slots[i] = { deps, cleanup: fn() }; });
   },
 };
-const document = { activeElement: null, addEventListener: (n, f) => listeners.add(f), removeEventListener: (n, f) => listeners.delete(f) };
+const document = { activeElement: null, addEventListener: (n, f) => listeners.add(f), removeEventListener: (n, f) => listeners.delete(f), querySelector: () => null };
 function load(file) {
   file = resolve(file);
   if (cache.has(file)) return cache.get(file).exports;
@@ -43,8 +43,9 @@ function load(file) {
   return module.exports;
 }
 const TagFilter = load("packages/addons/storage/client/ui/tagfilter.cjs");
-const Editor = load("packages/addons/storage/client/modals/editor.cjs").Editor;
-const Records = load("packages/addons/storage/client/views/records.cjs").Records;
+const Editor = load("packages/addons/storage/client/records/editor.cjs").Editor;
+const Copy = load("packages/addons/storage/client/records/copy.cjs");
+const Records = load("packages/addons/storage/client/views/records/wide.cjs").RecordsWide;
 
 const allTags = Array.from({ length: 45 }, (_, i) => ({ id: "g" + i, name: "标签" + i }));
 const calls = [];
@@ -69,6 +70,8 @@ const api = {
       result = { values: { "list.pageSize": 12, "ui.confirmDelete": true } };
     } else if (name === "storage.list") {
       result = { records: [{ id: "r1", name: "物品一", tags: [{ id: "g0", name: "标签0" }] }], total: 1, pages: 1, current: 1 };
+    } else if (name === "storage.stats") {
+      result = { locations: [], total: 1, countedStock: 0, lowStock: 0, lowStockThreshold: 3 };
     } else if (name === "storage.update" || name === "storage.create") {
       result = { ok: true };
     } else {
@@ -179,7 +182,7 @@ assert.equal(JSON.stringify(changes.at(-1)), "[]");
 
 // 6) Esc 关闭菜单（document 级监听）。
 assert.ok(nodesOf("wbi-tagmenu").length);
-for (const fn of [...listeners]) fn({ key: "Escape" });
+for (const fn of [...listeners]) fn({ key: "Escape", stopPropagation() {}, preventDefault() {} });
 await settle();
 assert.equal(nodesOf("wbi-tagmenu").length, 0, "Esc 关闭菜单");
 
@@ -198,61 +201,86 @@ assert.equal(searchCalls()[1].args.text, "不存在");
 assert.equal(searchCalls()[1].args.pageNumber, 1, "搜索回到第一页");
 assert.match(text(nodesOf("wbck-note")[0]), /没有匹配的标签/);
 
-// 8) 编辑弹窗：标签每页 20，已选置顶，搜索与翻页都不丢已选。
+// 8) 整屏编辑器：标签每页 20，已选置顶，搜索与翻页都不丢已选，保存口径不变。
 calls.length = 0;
-const item = { id: "s1", name: "物品一", tags: [{ id: "g0", name: "标签0" }], imgList: [] };
-// 弹窗已分阶段：标签是最后一步，直接落到该步再断言（等价于用户点两下「下一步」）。
-current = React.createElement(Editor, { api, lang: "zh", tagsEnabled: true, item, config: {}, initialStep: 2, onClose() {}, onSaved() {} });
+const item = { id: "s1", name: "物品一", stock: "3", location: "", brand: "", unit: "", remark: "", imgList: [], tagIds: ["g0"] };
+const editorStore = {
+  state: { t: Copy.copyFor("zh"), capabilities: { tags: true }, api, lang: "zh", locations: [] },
+  saveItem(id, values) {
+    return api.call(id ? "storage.update" : "storage.create", id ? { ...values, id } : values);
+  },
+};
+current = React.createElement(Editor, { store: editorStore, row: item, onClose() {}, onSaved() {} });
 render(current);
+await settle();
+// 编辑器里的标签下拉默认收起，点开再断言分页。
+const edTrigger = all().find(n => n.type === "button" && /^标签筛选/.test(text(n)));
+assert.ok(edTrigger, "编辑器里有标签筛选入口");
+edTrigger.props.onClick({ stopPropagation() {} });
+await settle();
 flushTimers();
 await settle();
 assert.equal(searchCalls()[0].args.pageSize, 20);
 assert.equal(searchCalls()[0].args.pageNumber, 1);
 const checkedNow = () => all().filter(n => n.type === "input" && n.props.type === "checkbox" && n.props.checked);
 assert.equal(checkedNow().length, 1, "已选标签默认勾选");
-nodesOf("wbi-tagoptions")[0].props.onScroll({ currentTarget: { scrollTop: 500, clientHeight: 200, scrollHeight: 700 } });
+nodesOf("wbck-list")[0].props.onScroll({ currentTarget: { scrollTop: 500, clientHeight: 200, scrollHeight: 700 } });
 await settle();
-assert.equal(searchCalls().at(-1).args.pageNumber, 2, "弹窗滚动加载下一页");
+assert.equal(searchCalls().at(-1).args.pageNumber, 2, "编辑器滚动加载下一页");
 assert.equal(checkedNow().length, 1, "翻页后已选仍在");
-const editorSearch = all().find(n => n.type === "input" && n.props.placeholder === "搜索已有标签");
+const editorSearch = all().find(n => n.type === "input" && n.props.placeholder === "搜索标签名称");
 editorSearch.props.onChange({ target: { value: "标签1" } });
 render(current);
 flushTimers();
 await settle();
 assert.equal(searchCalls().at(-1).args.pageNumber, 1, "搜索回第一页");
-assert.equal(checkedNow().length, 1, "搜索后已选仍保留");
-// 分阶段弹窗没有 form 元素，保存走页脚按钮（末步即「保存」）。
+assert.match(text(nodesOf("wbi-tagsel")[0]), /标签0/, "搜索后已选 chip（标签0）仍在置顶区");
 all().find(n => n.type === "button" && n.children.join("") === "保存").props.onClick();
 await settle();
 const saved = calls.filter(c => c.name === "storage.update").at(-1);
 assert.equal(JSON.stringify(saved.args.tagIds), JSON.stringify(["g0"]), "保存标签口径不变");
 
-// 9) 记录页：多选标签一起进 storage.list，清除后回到不筛。
+// 9) 记录页：标签筛选收进底面板，多选一起进 storage.list，清除后回到不筛。
 calls.length = 0; changes = [];
 current = React.createElement(Records, { api, lang: "zh" });
 render(current);
 await settle();
 assert.equal(listCalls().length > 0, true, "记录页加载列表");
-assert.equal(listCalls().every(c => c.args.tagIds === undefined), true, "默认不带标签条件");
-await openMenu();
+const noTags = (c) => c.args.tagIds === undefined || (Array.isArray(c.args.tagIds) && c.args.tagIds.length === 0);
+assert.equal(listCalls().every(noTags), true, "默认不带标签条件");
+// 打开筛选底面板，再点面板里的标签筛选触发钮。
+const filterBtn = all().find(n => n.type === "button" && n.props["aria-label"] === "筛选");
+assert.ok(filterBtn, "宽档顶栏有筛选按钮");
+filterBtn.props.onClick();
+await settle();
+const tagTrigger = all().find(n => n.type === "button" && /^标签筛选/.test(text(n)));
+assert.ok(tagTrigger, "底面板里有标签筛选");
+tagTrigger.props.onClick({ stopPropagation() {} });
+await settle();
+flushTimers();
+await settle();
+assert.ok(nodesOf("wbi-tagmenu").length, "下拉在底面板里展开");
 const recCheckboxes = nodesOf("wbck-opt").map(n => all(n).find(x => x.type === "input"));
 recCheckboxes[0].props.onChange();
 await settle();
 assert.equal(JSON.stringify(listCalls().at(-1).args.tagIds), JSON.stringify(["g0"]), "单选标签进请求");
-assert.match(text(nodesOf("wbi-tagon")), /标签筛选 · 1/, "已选数量回显在按钮上");
-render(current);
-await settle();
-assert.equal(nodesOf("wbi-tagmenu").length, 1, "选择后菜单保持展开");
 const recCheckboxes2 = nodesOf("wbck-opt").map(n => all(n).find(x => x.type === "input"));
 recCheckboxes2[1].props.onChange();
 await settle();
 assert.equal(JSON.stringify(listCalls().at(-1).args.tagIds), JSON.stringify(["g0", "g1"]), "多选标签一起进请求");
-const clearBtn = all().find(n => n.type === "button" && text(n).trim() === "清空");
-assert.ok(clearBtn, "下拉内清空按钮存在");
+// Esc 先关下拉（TagFilter 的 document 监听），再关面板（panel-host 的 document 监听）。
+for (const fn of [...listeners]) fn({ key: "Escape", stopPropagation() {}, preventDefault() {} });
+await settle();
+for (const fn of [...listeners]) fn({ key: "Escape", stopPropagation() {}, preventDefault() {} });
+await settle();
+assert.equal(nodesOf("wbi-tagmenu").length, 0, "Esc 关掉下拉");
+assert.ok(nodesOf("wbi-filtsum").length, "面板关掉后筛选摘要出现");
+assert.match(text(nodesOf("wbi-filtsum")[0]), /标签 2/, "摘要回显已选标签数");
+const clearBtn = nodesOf("wbi-filtsum-clear")[0];
+assert.ok(clearBtn, "摘要里有一键清除");
 clearBtn.props.onClick();
 await settle();
-assert.equal(listCalls().at(-1).args.tagIds, undefined, "清空后不再按标签筛");
-assert.equal(nodesOf("wbi-tagon").length, 0, "清空后按钮不再高亮");
-assert.ok(all().some(n => n.type === "button" && /^标签筛选/.test(text(n))), "按钮退回无计数形态");
+assert.ok(noTags(listCalls().at(-1)), "清除后不再按标签筛");
+assert.equal(nodesOf("wbi-filtsum").length, 0, "无筛选时摘要隐藏");
 
-console.log("PASS storage tag filter: 首屏一页/滚动去重/防抖/多选清除/已选跨页保留/不可用隐藏/编辑弹窗分页保存");
+console.log("PASS storage tag filter: 首屏一页/滚动去重/防抖/多选清除/已选跨页保留/不可用隐藏/编辑器分页保存/筛选在底面板");

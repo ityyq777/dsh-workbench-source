@@ -419,6 +419,90 @@
       "variant": "narrow"
     }
   ],
+  "storage/stats": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "storage/storage": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "table"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "table"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
   "tags/stats": [
     {
       "device": "phone-portrait",
@@ -897,48 +981,6 @@
     {
       "device": "tablet-portrait",
       "variant": "default"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "narrow"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "narrow"
-    }
-  ],
-  "danmaku/library": [
-    {
-      "device": "phone-portrait",
-      "variant": "narrow"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "pad"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "pad"
     },
     {
       "device": "tablet-landscape",

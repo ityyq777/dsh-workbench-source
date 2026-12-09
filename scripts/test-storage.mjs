@@ -115,7 +115,7 @@ db.exec("DROP TRIGGER reject_mapping_insert; DROP TRIGGER reject_mapping_update"
 const decl = configDecl();
 assert.equal(decl.groups.length, 3);
 assert.deepEqual(decl.groups.map((g) => g.key), ["ui", "list", "data"]);
-assert.equal(decl.items.length, 8);
+assert.equal(decl.items.length, 9);
 for (const item of decl.items) {
   assert.ok(decl.groups.some((g) => g.key === item.group), item.key + " 必须落在已声明分组");
   assert.ok(["switch", "slider", "input", "textarea", "select", "multiselect"].includes(item.uiType));
@@ -133,7 +133,7 @@ assert.ok(db.prepare("SELECT name FROM sqlite_master WHERE name='host_config_sch
 const hostCall = async (name, args = {}) => (await api.call(name, Object.assign({ domain: HOST_DOMAIN }, args))).result;
 let state = await hostCall("wb.configCenterGet");
 assert.equal(state.domain, HOST_DOMAIN);
-assert.equal(state.declared.items.length, 8);
+assert.equal(state.declared.items.length, 9);
 assert.equal(state.values["ui.bodyMode"], "markdown");
 assert.equal(state.overrides["ui.bodyMode"], undefined);
 await hostCall("wb.configCenterSet", {
