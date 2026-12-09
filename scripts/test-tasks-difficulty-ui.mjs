@@ -74,12 +74,16 @@ for(const status of ['0','1','2','3'])for(const card of [true,false])for(const d
 }
 const config={useConfig:()=>({ready:true,values:{}})};
 const charts={makeCharts:()=>new Proxy({colors:[],pct:n=>String(n)},{get:(o,k)=>k in o?o[k]:String(k)})};
+// 四壳拆分后 body 只从模块级总线取数：沙箱里加载真 store（依赖只有 bus.cjs），每轮 reset() 隔离。
+const loadCjs=(name,deps)=>{const m={exports:{}};runInNewContext(readFileSync('packages/addons/tasks/client/stats/'+name,'utf8'),{module:m,require:n=>{assert.ok(n in deps,'unexpected require: '+n);return deps[n];}});return m.exports;};
+const statsStore=loadCjs('store/index.cjs',{'./bus.cjs':loadCjs('store/bus.cjs',{})});
 const mod={exports:{}};
-runInNewContext(readFileSync('packages/addons/tasks/client/views/stats.cjs','utf8'),{module:mod,require:n=>n==='react'?React:n==='./config.cjs'?config:n==='../../../lib/config-client.cjs'?config:n==='../../../lib/display-variants.cjs'?{isCompact:()=>false}:n==='../stats/node-scope-picker.cjs'?(()=>null):n==='../item/ranking-name.cjs'?require(dir+'item/ranking-name.cjs'):n==='../item/recent-columns.cjs'?require(dir+'item/recent-columns.cjs'):n==='../stats/list-state.cjs'?require(dir+'stats/list-state.cjs'):n==='../stats/task-link.cjs'?require(dir+'stats/task-link.cjs'):charts});
+runInNewContext(readFileSync('packages/addons/tasks/client/views/stats.cjs','utf8'),{module:mod,require:n=>n==='react'?React:n==='./config.cjs'?config:n==='../../../lib/config-client.cjs'?config:n==='../../../lib/display-variants.cjs'?{isCompact:()=>false}:n==='../stats/node-scope-picker.cjs'?(()=>null):n==='../item/ranking-name.cjs'?require(dir+'item/ranking-name.cjs'):n==='../item/recent-columns.cjs'?require(dir+'item/recent-columns.cjs'):n==='../stats/list-state.cjs'?require(dir+'stats/list-state.cjs'):n==='../stats/task-link.cjs'?require(dir+'stats/task-link.cjs'):n==='../stats/store/index.cjs'?statsStore:charts});
 for(const lang of ['zh','en']) {
-  reset();let navigation;const props={lang,api:{call:async()=>({result:{totals:{total:5},breakdowns:{priority:[{key:'9',count:4,hidden:false},{key:'0',count:1,hidden:true}],difficulty:[{key:'unset',count:2,hidden:true},{key:'3',count:3}],aging:[{key:'1-7',count:2}]}}})},onNavigate:(...args)=>navigation=args};
-  const outer=mod.exports.TasksStatsView(props), Body=outer.type;
-  render(Body,outer.props);await flush();const rendered=render(Body,outer.props);
+  reset();statsStore.reset();let navigation;const props={lang,api:{call:async()=>({result:{totals:{total:5},breakdowns:{priority:[{key:'9',count:4,hidden:false},{key:'0',count:1,hidden:true}],difficulty:[{key:'unset',count:2,hidden:true},{key:'3',count:3}],aging:[{key:'1-7',count:2}]}}})},onNavigate:(...args)=>navigation=args};
+  // TasksStatsView 现在直接渲染 body（沙箱无真宿主壳），重渲染就是再调一次。
+  const drawView=()=>{cursor=0;return mod.exports.TasksStatsView(props);};
+  drawView();await flush();const rendered=drawView();
   assert.ok(text(rendered).includes(lang==='en'?'2 tasks without difficulty':'未填难度 2 条'));
   const histogram=walk(rendered).find(n=>n.type==='Histogram'&&n.props.data.some(x=>x.key==='unset'));assert.ok(histogram);assert.equal(histogram.props.data.find(x=>x.key==='unset').label,lang==='en'?'Unset':'未设置');
   find(rendered,n=>n.type==='button'&&text(n).includes(lang==='en'?'Review missing':'查看并补齐')).props.onClick();

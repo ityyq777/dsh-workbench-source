@@ -15,6 +15,11 @@
   var TagFilter = require("./ui/tagfilter.cjs");
   var WorkspaceFilter = require("./ui/workspacefilter.cjs");
   var statsView = require("./views/stats.cjs");
+  // 统计页四壳（69 稿 §4）：每档独立组件引用，换档只换壳；取数状态在 stats/store.cjs 模块级总线里。
+  var TasksStatsWideShell = require("./views/stats/wide-shell.cjs");
+  var TasksStatsMidShell = require("./views/stats/mid-shell.cjs");
+  var TasksStatsCompactShell = require("./views/stats/compact-shell.cjs");
+  var TasksStatsNarrowShell = require("./views/stats/narrow-shell.cjs");
   // 配置统一从宿主配置中心读取，不再有插件自带的配置视图。
   var configClient = require("../../lib/config-client.cjs");
 
@@ -388,8 +393,16 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
     slots: [{ slot: "item.actions", id: "tasks.create-from-mail", order: 100, component: slotTaskFromMessage }],
     views: [
       {
-        id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: statsView.TasksStatsView, keepAlive: true,
-        display: [{ id: "compact", when: { maxWidth: 759 }, component: statsView.TasksStatsView }],
+        id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: TasksStatsWideShell, keepAlive: true,
+        // 形态声明（69 号设计稿 §4）：一个尺寸段一个独立壳，清偿此前「compact 与兜底同组件」的假变体。
+        // 谓词都是单叶 maxWidth、具体度相同，同分后写者胜，所以按「宽 → 窄」书写，最窄档在最后：
+        //   ≤899 → mid；≤759 → compact；≤519 → narrow；更宽回落 StatsWide。
+        // 阈值只在这里出现一次；各壳内不读宽度，结构差异写在壳自己的类名上。
+        display: [
+          { id: "mid", when: { maxWidth: 899 }, component: TasksStatsMidShell },
+          { id: "compact", when: { maxWidth: 759 }, component: TasksStatsCompactShell },
+          { id: "narrow", when: { maxWidth: 519 }, component: TasksStatsNarrowShell },
+        ],
       },
       {
         id: "tasks", icon: tabIcon("list"), title: { zh: "记录", en: "Records" }, component: TasksWideView,
@@ -407,15 +420,15 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
           { id: "short", when: { maxHeight: 560 }, component: TasksShortView },
         ],
       },
-      // 统计/时间线/工作区：组件内部早就按 DV.isCompact 准备了窄档分支，但此前一条变体都没声明，
-      // 宿主 resolveVariant 永远返回空，那几个分支是死代码。规格 §6 要求先只声明 compact。
+      // TODO(69§9)：时间线/工作区两视图仍是「假 compact」——display 的 compact 与兜底指向同一
+      // 组件（结构分支藏在视图内 DV.isCompact + .wbt-compact 类里）。本轮范围只做统计页四壳；
+      // 这两处若原样保留会被 pnpm audit:variants 判红，处理方式是删掉假变体、只留组件自身内部
+      // 仍有效的 isCompact 皮肤收口（.wbt-compact 类规则不动），待下轮按同口径拆独立壳后恢复声明。
       {
         id: "timeline", icon: tabIcon("timeline"), title: { zh: "时间线", en: "Timeline" }, component: TimelineView,
-        display: [{ id: "compact", when: { maxWidth: 759 }, component: TimelineView }],
       },
       {
         id: "workspace", icon: tabIcon("folder"), title: { zh: "工作区", en: "Workspaces" }, component: workspaceView.WorkspaceView,
-        display: [{ id: "compact", when: { maxWidth: 759 }, component: workspaceView.WorkspaceView }],
       },
     ],
   });

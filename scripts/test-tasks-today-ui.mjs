@@ -41,8 +41,12 @@ const fakeReact = {
 const config = {useConfig: () => ({ready: true, values: {'stats.sections': [], 'stats.showKpi': false}})};
 const charts = {makeCharts: () => new Proxy({colors: [], pct: String}, {get: (o,k) => k in o ? o[k] : String(k)})};
 const mod = {exports: {}};
+// 四壳拆分后 body 只从模块级总线取数：加载真 store（依赖只有 bus.cjs），测试内先 reset() 隔离。
+const loadCjs = (name, deps) => {const m = {exports: {}}; runInNewContext(readFileSync('packages/addons/tasks/client/stats/' + name, 'utf8'), {module: m, require: n => {assert(n in deps, 'unexpected require: ' + n); return deps[n];}}); return m.exports;};
+const statsStore = loadCjs('store/index.cjs', {'./bus.cjs': loadCjs('store/bus.cjs', {})});
 const stubs = {
   react: fakeReact,
+  '../stats/store/index.cjs': statsStore,
   '../../../lib/config-client.cjs': config,
   // 窄档判据来自共享层；本测试只跑宽档渲染路径。
   '../../../lib/display-variants.cjs': {isCompact: () => false},
@@ -59,8 +63,9 @@ const stubs = {
 runInNewContext(readFileSync('packages/addons/tasks/client/views/stats.cjs', 'utf8'), {module: mod, require: name => { assert(name in stubs, 'unexpected require: ' + name); return stubs[name]; }});
 const calls = [];
 const api = {call: async (action, args) => {calls.push({action, args}); return {result: {today: snapshot, totals: {total: 1, active: 1, done: 0, overdue: 0}, rates: {}, breakdowns: {}, range: {from: '2000-01-01', to: '2000-01-31'}}};}};
-const outer = mod.exports.TasksStatsView({api, lang: 'zh'});
-const render = () => {cursor = 0; return outer.type(outer.props);};
+statsStore.reset();
+// TasksStatsView 现在直接渲染 body（沙箱无 document 退化路径），重渲染就是再调一次。
+const render = () => {cursor = 0; return mod.exports.TasksStatsView({api, lang: 'zh'});};
 const flush = async () => {const pending = effects; effects = []; pending.forEach(fn => fn()); for (let i=0;i<12;i++) await Promise.resolve();};
 render(); await flush();
 const walk = (n) => (n && typeof n === 'object' ? [n, ...(n.children || []).flatMap(walk)] : []);

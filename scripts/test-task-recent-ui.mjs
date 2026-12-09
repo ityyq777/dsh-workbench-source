@@ -58,17 +58,21 @@ state=[];cursor=0;effects=[];const node={scrollTop:450,scrollLeft:0,parentElemen
 cursor=0;Slot({active:false,view:stats,viewProps:{}});effects.splice(0).forEach(fn=>fn());node.scrollTop=0;cursor=0;Slot({active:true,view:stats,viewProps:{}});effects.splice(0).forEach(fn=>fn());assert.equal(node.scrollTop,450);
 // Actual stats component: one merged "recent" card with four tabs, limits passed through, legacy fallback.
 const statsPath='packages/addons/tasks/client/views/stats.cjs',statsRequire=createRequire(require.resolve('../'+statsPath));
+// body 的取数入口已提到模块级总线：直接拿真 store 实例做每轮隔离（与沙箱里 require 到的是同一份缓存）。
+const statsStore=statsRequire('../stats/store/index.cjs');
 for(const lang of ['zh','en']) for(const [configured,expected] of [[undefined,10],[7,7],[999,50],[-1,1]]) {
  state=[];cursor=0;effects=[];let fallback;const statsCalls=[];
  const cfg=configured===undefined?{}:{'stats.recentClaimedLimit':configured};
  const statsModule={exports:{}};
- runInNewContext(readFileSync(statsPath,'utf8'),{module:statsModule,require:n=>n==='react'?R:String(n).includes('config-client')?{useConfig:(_api,_domain,f)=>{fallback=f;return {ready:true,values:cfg};}}:statsRequire(n),Date,document:{addEventListener(){},removeEventListener(){}}});
+ runInNewContext(readFileSync(statsPath,'utf8'),{module:statsModule,globalThis:{require:n=>n==='react'?R:statsRequire(n)},require:n=>n==='react'?R:String(n).includes('config-client')?{useConfig:(_api,_domain,f)=>{fallback=f;return {ready:true,values:cfg};}}:statsRequire(n),Date,document:{addEventListener(){},removeEventListener(){}}});
  const rows={recentPublish:{id:'p1',title:'Published',date:'2026-11-13',daysAgo:0,tableTitle:'T',tableId:'t',groupId:'g',difficulty:1},recentDone:{id:'d1',title:'Done',date:'2026-11-12',daysAgo:1,tableTitle:'T',tableId:'t',groupId:'g',difficulty:2},recentShutdown:{id:'s1',title:'Closed',date:'2026-11-11',daysAgo:2,tableTitle:'T',tableId:'t',groupId:'g',difficulty:3},recentClaimed:{id:'c1',title:'Claimed',date:'2026-11-10',daysAgo:3,tableTitle:'T',tableId:'t',groupId:'g',difficulty:4}};
  const api={call:async(action,args)=>{statsCalls.push({action,args});return {result:{totals:{total:1},lists:{recentPublish:[rows.recentPublish],recentDone:[rows.recentDone],recentShutdown:[rows.recentShutdown],recentClaimed:[rows.recentClaimed]}}};}};
+ // 统计视图现在直渲 body 元素（沙箱无真宿主壳），重渲染就是再调一次 TasksStatsView。
  const root=statsModule.exports.TasksStatsView({lang,api});
+ assert.equal(root.type,'div','退化路径直接返回 body 根节点');
  assert.equal(fallback['stats.recentClaimedLimit'],10);
- const drawStats=()=>{cursor=0;return root.type(root.props);};
- drawStats();effects.splice(0).forEach(fn=>fn());for(let i=0;i<12;i++)await Promise.resolve();
+ const drawStats=()=>{cursor=0;return statsModule.exports.TasksStatsView({lang,api});};
+ statsStore.reset();drawStats();effects.splice(0).forEach(fn=>fn());for(let i=0;i<12;i++)await Promise.resolve();
  assert.equal(statsCalls[0].args.recentClaimedLimit,expected,'claim limit rides the same request');
  const walk=n=>n&&typeof n==='object'?[n,...n.children.flat(Infinity).flatMap(walk)]:[];
  const cards=walk(drawStats()).filter(n=>n&&['recent','recentPublish','recentDone','recentShutdown'].includes(n.key));

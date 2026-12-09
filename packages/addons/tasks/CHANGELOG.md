@@ -1,7 +1,18 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.18.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.19.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.19.0 — 2026-12-09
+
+- 统计页按 69 号设计稿拆成四档独立壳：`client/views/stats/{wide,mid,compact,narrow}-shell.cjs`
+  分别 13/13/16/46 行，`client/views/stats.cjs` 收敛到 562 行，legacyState 双路径删除，数据统一走
+  `store.useSnapshot`。
+- 状态与事件总线下沉到 `client/stats/store/{index,bus}.cjs`（132/61 行），满足「每目录 ≤12 文件」。
+- 修一个真实样式 bug：`client/stats/charts.cjs` 里 `".wbt-stats-compact .@-sgrid>,…"` 逗号切错，
+  使共享网格规则整条被浏览器丢弃，改为 `.wbt-stats-compact .@-sgrid>*,.wbt-stats-narrow .@-sgrid>*`。
+- 私有 Card / Histogram / DataTable / Missing 改回复用 `packages/addons/lib/stats-charts.cjs`，
+  `charts.cjs` 518→451 行。
 
 ## 5.18.0 — 2026-12-08
 

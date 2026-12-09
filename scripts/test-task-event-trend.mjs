@@ -88,11 +88,18 @@ const React = {
 const walk = (n) => (n && typeof n === 'object' ? [n, ...n.children.flatMap(walk)] : []);
 const text = (n) => (n && typeof n === 'object' ? n.children.map(text).join('') : String(n ?? ''));
 const reset = () => { state = []; cursor = 0; effects = []; };
+// 四壳拆分后 body 只从模块级总线取数：加载真 store（依赖只有 bus.cjs），每轮 reset() 隔离。
+const loadCjs = (name, deps) => {
+  const m = { exports: {} };
+  runInNewContext(readFileSync('packages/addons/tasks/client/stats/' + name, 'utf8'), { module: m, require: (n) => { assert.ok(n in deps, 'unexpected require: ' + n); return deps[n]; } });
+  return m.exports;
+};
+const statsStore = loadCjs('store/index.cjs', { './bus.cjs': loadCjs('store/bus.cjs', {}) });
 const mod = { exports: {} };
 let cfgValues = {};
 runInNewContext(readFileSync('packages/addons/tasks/client/views/stats.cjs', 'utf8'), {
   module: mod, Date,
-  require: (n) => n === 'react' ? React : n === '../../../lib/config-client.cjs' ? { useConfig: () => ({ ready: true, values: cfgValues }) }
+  require: (n) => n === '../stats/store/index.cjs' ? statsStore : n === 'react' ? React : n === '../../../lib/config-client.cjs' ? { useConfig: () => ({ ready: true, values: cfgValues }) }
     : n === '../../../lib/display-variants.cjs' ? { isCompact: () => false }
     : n === '../item/ranking-name.cjs' ? require(dir + 'item/ranking-name.cjs')
     : n === '../item/recent-columns.cjs' ? require(dir + 'item/recent-columns.cjs')
@@ -106,11 +113,14 @@ const trendRows = [
 ];
 for (const lang of ['zh', 'en']) {
   reset();
+  statsStore.reset();
   const api = { call: async () => ({ result: { totals: { total: 7 }, trend: trendRows, eventTrend: trendRows, range: { from: '2026-11-10', to: '2026-11-11' } } }) };
-  const outer = mod.exports.TasksStatsView({ lang, api, onNavigate() {} });
-  cursor = 0; outer.type(outer.props); const jobs = effects; effects = []; jobs.forEach((fn) => fn());
+  // TasksStatsView 现在直接渲染 body（无 props.React 退化路径），重渲染就是再调一次。
+  const props = { lang, api, onNavigate() {} };
+  const draw = () => { cursor = 0; return mod.exports.TasksStatsView(props); };
+  draw(); const jobs = effects; effects = []; jobs.forEach((fn) => fn());
   for (let i = 0; i < 12; i += 1) await Promise.resolve();
-  cursor = 0; const body = outer.type(outer.props);
+  const body = draw();
   const card = walk(body).find((n) => n && n.key === 'eventTrend');
   assert.ok(card, '事件趋势卡应渲染');
   assert.equal(card.props.span, 12);
@@ -132,10 +142,11 @@ for (const lang of ['zh', 'en']) {
   assert.equal(walk(body).filter((n) => n && Array.isArray(n.props.series)).length, 1, '整页只有一张折线图');
   // 配置里关掉该区块后整卡消失。
   cfgValues = { 'stats.sections': ['status'] };
-  reset(); const off = mod.exports.TasksStatsView({ lang, api, onNavigate() {} });
-  cursor = 0; off.type(off.props); const jobs2 = effects; effects = []; jobs2.forEach((fn) => fn());
+  reset();
+  const drawOff = () => { cursor = 0; return mod.exports.TasksStatsView({ lang, api, onNavigate() {} }); };
+  drawOff(); const jobs2 = effects; effects = []; jobs2.forEach((fn) => fn());
   for (let i = 0; i < 12; i += 1) await Promise.resolve();
-  cursor = 0; assert.equal(walk(off.type(off.props)).filter((n) => n && n.key === 'eventTrend').length, 0, '区块开关可隐藏事件趋势');
+  assert.equal(walk(drawOff()).filter((n) => n && n.key === 'eventTrend').length, 0, '区块开关可隐藏事件趋势');
   cfgValues = {};
 }
 console.log('EVENT TREND UI PASS: 五序列顺序/文案/配色、旧趋势卡已移除、区块开关可隐藏');

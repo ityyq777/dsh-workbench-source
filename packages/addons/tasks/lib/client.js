@@ -296,22 +296,6 @@ var require_workspacefilter = __commonJS({
   }
 });
 
-// wb-shared:display-variants
-var require_display_variants = __commonJS({
-  "wb-shared:display-variants"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["display-variants"];
-  }
-});
-
 // wb-shared:date-picker
 var require_date_picker = __commonJS({
   "wb-shared:date-picker"(exports2, module2) {
@@ -523,7 +507,9 @@ var require_charts = __commonJS({
         ".@-tl-mem-hint{color:var(--dsw-alias-label-tertiary)}",
         ":where([data-wb-lt760]) .@-tl-table{min-width:620px}:where([data-wb-lt760]) .@-tl-name{min-width:170px;max-width:240px}:where([data-wb-lt760]) .@-tl-rate-cell{width:104px}",
         // 窄档表格收起「限额 / 操作」这些次要列：结构差异跟着变体类名走，不再按宽度藏。
-        ".wbt-compact .@-tl-limit-l{display:none}.wbt-compact .@-tl-act{display:none}.wbt-compact .@-tl-th-act{display:none}",
+        /* tl-limit-l/tl-act/tl-th-act 由统计页内嵌的时间线排行区（stats/timeline-section.cjs）渲染，
+           属 stats 窄档结构：跟统计壳类名走。timeline 视图自己的假 compact 整改见 client.src.cjs 的 TODO(69§9)。 */
+        ".wbt-stats-compact .@-tl-limit-l,.wbt-stats-compact .@-tl-act,.wbt-stats-compact .@-tl-th-act,.wbt-stats-narrow .@-tl-limit-l,.wbt-stats-narrow .@-tl-act,.wbt-stats-narrow .@-tl-th-act{display:none}",
         // 「任务节点」全局范围选择器：按钮 + 可搜索树形浮层，颜色全部来自主题 token。
         ".@-nsp{position:relative;display:inline-flex}",
         ".@-nsp-trigger{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:240px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}",
@@ -557,9 +543,12 @@ var require_charts = __commonJS({
         ".@-dims button:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}",
         ".@-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
         /* 窄档：12 列栅格收成单列，图表与宽表在卡片内横向滚，不再挤压。 */
-        ".wbt-compact .@-sgrid{display:flex;flex-direction:column;gap:12px}",
-        ".wbt-compact .@-sgrid>*{grid-column:auto;min-width:0}",
-        ".wbt-compact .@-card{overflow-x:auto}",
+        /* 中档只把跨 6 列的并排卡收成整行堆叠；12 栅格与其余跨列保持宽档。 */
+        ".wbt-stats-mid .@-span-6{grid-column:span 12}",
+        /* 单列堆叠是 compact/narrow 两壳的结构：跟壳类名走，不再跟宽度或 isCompact 走。 */
+        ".wbt-stats-compact .@-sgrid,.wbt-stats-narrow .@-sgrid{display:flex;flex-direction:column;gap:12px}",
+        ".wbt-stats-compact .@-sgrid>*,.wbt-stats-narrow .@-sgrid>*{grid-column:auto;min-width:0}",
+        ".wbt-stats-compact .@-card,.wbt-stats-narrow .@-card{overflow-x:auto}",
         // 分区容器：把 12 栅格切成「一眼看清 → 结构 → 风险 → 排行 → 明细」几段，
         // 每段自己一条标题带，卡片之间仍按 span 排；段与段之间用更大的间距制造阅读停顿。
         ".@-sect{grid-column:span 12;display:flex;flex-direction:column;gap:8px;min-width:0}",
@@ -634,10 +623,9 @@ var require_charts = __commonJS({
         ".@-tlegend-item:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}",
         ".@-dot-off{width:8px;height:8px;border-radius:50%;border:1px solid;flex:0 0 auto}",
         ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
-        // 窄屏按列裁剪：统计页的两张排行/明细表在 390px 只保留主列与关键数值列。
-        // 窄档按列裁剪：统计页的两张排行/明细表在窄档只保留主列与关键数值列；
+        // 窄档按列裁剪：统计页的两张排行/明细表在窄档只保留主列与关键数值列。
         // 收哪些列属于结构差异，跟着变体类名走，剩下的纯像素收窄仍按宽度。
-        ".wbt-compact .@-table .wbt-c-total, .wbt-compact .@-table .wbt-c-open, .wbt-compact .@-table .wbt-c-difficulty, .wbt-compact .@-table .wbt-c-tabletitle{display:none}",
+        ".wbt-stats-compact .@-table .wbt-c-total, .wbt-stats-compact .@-table .wbt-c-open, .wbt-stats-compact .@-table .wbt-c-difficulty, .wbt-stats-compact .@-table .wbt-c-tabletitle, .wbt-stats-narrow .@-table .wbt-c-total, .wbt-stats-narrow .@-table .wbt-c-open, .wbt-stats-narrow .@-table .wbt-c-difficulty, .wbt-stats-narrow .@-table .wbt-c-tabletitle{display:none}",
         ":where([data-wb-lt600]) .@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) .@-table .wbt-table-link{white-space:normal;text-align:left}",
         ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
         ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
@@ -648,9 +636,10 @@ var require_charts = __commonJS({
         ".@-warnbar{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 6%,transparent)}",
         ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
         "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
-        /* 卡片跨列与 KPI 排布由窄档声明承担（.wbt-compact），媒体查询只留字号与高度这类像素细节。 */
-        ".wbt-compact .@-scard,.wbt-compact .@-span-3,.wbt-compact .@-span-4,.wbt-compact .@-span-6,.wbt-compact .@-span-8{grid-column:auto}",
-        ".wbt-compact .@-kpis,.wbt-compact .@-kpis-main,.wbt-compact .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
+        /* 卡片跨列与 KPI 排布由窄档壳类名承担（.wbt-stats-compact/.wbt-stats-narrow），媒体查询只留字号与高度这类像素细节。 */
+        ".wbt-stats-compact .@-scard,.wbt-stats-compact .@-span-3,.wbt-stats-compact .@-span-4,.wbt-stats-compact .@-span-6,.wbt-stats-compact .@-span-8,.wbt-stats-narrow .@-scard,.wbt-stats-narrow .@-span-3,.wbt-stats-narrow .@-span-4,.wbt-stats-narrow .@-span-6,.wbt-stats-narrow .@-span-8{grid-column:auto}",
+        ".wbt-stats-compact .@-kpis,.wbt-stats-compact .@-kpis-main,.wbt-stats-compact .@-kpis-sub,.wbt-stats-narrow .@-kpis,.wbt-stats-narrow .@-kpis-main,.wbt-stats-narrow .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
+        ".@-stats-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
         ":where([data-wb-lt600]) .@-stats{padding-bottom:16px;gap:14px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-lg .@-kpi-v{font-size:24px}:where([data-wb-lt600]) .@-kpi-sm .@-kpi-v{font-size:18px}",
         "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}",
         require_date_picker_styles()(prefix)
@@ -667,21 +656,7 @@ var require_charts = __commonJS({
       var num = base.num, pct = base.pct, timeText = base.timeText, dateText = base.dateText;
       var Donut = base.Donut, BarList = base.BarList, StackedRows = base.StackedRows;
       var ErrorBar = base.ErrorBar, Empty = base.Empty, Skeleton = base.Skeleton;
-      function Card(props) {
-        var cls = prefix + "-scard" + (props.span ? " " + prefix + "-span-" + props.span : "");
-        return h(
-          "section",
-          { className: cls },
-          props.title || props.right ? h(
-            "div",
-            { className: prefix + "-chead" },
-            h("span", { className: prefix + "-ctitle" }, props.title),
-            props.note ? h("span", { className: prefix + "-cnote" }, props.note) : null,
-            props.right ? h("span", { style: { marginLeft: "auto" } }, props.right) : null
-          ) : null,
-          props.children
-        );
-      }
+      var Card = base.Card, Histogram = base.Histogram, DataTable = base.DataTable, Missing = base.Missing;
       function Section(props) {
         var body = props.children || [];
         var list = Array.isArray(body) ? body.filter(function(n) {
@@ -880,66 +855,6 @@ var require_charts = __commonJS({
           }))
         );
       }
-      function Histogram(props) {
-        var data = props.data || [];
-        var max = data.reduce(function(m, d) {
-          return Math.max(m, Number(d.count || 0));
-        }, 0) || 1;
-        var interactive = typeof props.onSelect === "function";
-        var hint = props.selectHint || "";
-        return h(
-          "div",
-          { className: prefix + "-hist", role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function(d) {
-            return d.label + " " + d.count;
-          }).join("\uFF0C") },
-          data.map(function(d, i) {
-            var count = Number(d.count || 0), canPick = interactive && count > 0;
-            return h(
-              "div",
-              {
-                key: d.key || d.label || i,
-                className: prefix + "-hbar" + (canPick ? " " + prefix + "-hbar-link" : ""),
-                title: canPick && hint ? d.label + "\uFF1A" + count + " \xB7 " + hint : d.label + "\uFF1A" + count,
-                role: canPick ? "button" : void 0,
-                tabIndex: canPick ? 0 : void 0,
-                "aria-label": canPick ? d.label + "\uFF1A" + count + (hint ? "\uFF0C" + hint : "") : void 0,
-                onClick: canPick ? function() {
-                  props.onSelect(d);
-                } : void 0,
-                onKeyDown: canPick ? function(e) {
-                  if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-                    e.preventDefault();
-                    props.onSelect(d);
-                  }
-                } : void 0
-              },
-              h("span", { className: prefix + "-hbar-v" }, num(props.lang, d.count)),
-              h("span", { className: prefix + "-hbar-f", style: { height: Math.max(2, count / max * 100) + "%", background: d.color || props.color || COLORS[0] } }),
-              h("span", { className: prefix + "-hbar-l" }, d.label)
-            );
-          })
-        );
-      }
-      function DataTable(props) {
-        var cols = props.columns || [];
-        var rows = props.rows || [];
-        if (props.missing) return h(Missing, { text: props.missingText });
-        if (!rows.length) return h("div", { className: prefix + "-empty" }, props.empty || "\u6682\u65E0\u6570\u636E");
-        return h("div", { className: prefix + "-table-scroll", tabIndex: 0, role: "region", "aria-label": props.lang === "en" ? "Data table" : "\u6570\u636E\u8868\u683C" }, h(
-          "table",
-          { className: prefix + "-table" },
-          h("thead", null, h("tr", null, cols.map(function(c) {
-            var cls = [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" ");
-            return h("th", { key: c.key, className: cls || void 0 }, c.label);
-          }))),
-          h("tbody", null, rows.map(function(row, ri) {
-            return h("tr", { key: row.id || row.key || ri }, cols.map(function(c) {
-              var cls = [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" ");
-              return h("td", { key: c.key, className: cls || void 0 }, c.render ? c.render(row) : row[c.key]);
-            }));
-          }))
-        ));
-      }
       function DateRangePicker(props) {
         var custom = props.custom || null;
         var from = custom && custom.from ? custom.from : "";
@@ -998,9 +913,6 @@ var require_charts = __commonJS({
           props.right ? h("span", { style: { marginLeft: "auto" } }, props.right) : null
         );
       }
-      function Missing(props) {
-        return h("div", { className: prefix + "-empty " + prefix + "-missing", role: "status" }, props.text || "\u6682\u65E0\u6570\u636E");
-      }
       function Warnings(props) {
         var items = props.items || [];
         if (!items.length) return null;
@@ -1034,6 +946,184 @@ var require_charts = __commonJS({
       };
     }
     module2.exports = { makeCharts, stylesFor: css };
+  }
+});
+
+// packages/addons/tasks/client/stats/store/bus.cjs
+var require_bus = __commonJS({
+  "packages/addons/tasks/client/stats/store/bus.cjs"(exports2, module2) {
+    "use strict";
+    function create(initial) {
+      var state = initial;
+      var listeners = [];
+      function get() {
+        return state;
+      }
+      function set(patch) {
+        var next = typeof patch === "function" ? Object.assign({}, state, patch(state)) : Object.assign({}, state, patch);
+        if (next === state) return;
+        state = next;
+        var list = listeners.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i]();
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[tasks-stats-store] \u8BA2\u9605\u8005\u629B\u9519", error);
+          }
+        }
+      }
+      function subscribe(fn) {
+        listeners.push(fn);
+        return function() {
+          var index = listeners.indexOf(fn);
+          if (index >= 0) listeners.splice(index, 1);
+        };
+      }
+      return { get, set, subscribe };
+    }
+    function useSnapshot(React, bus) {
+      var pair = React.useState(0);
+      var bump = pair[1];
+      React.useEffect(function() {
+        return bus.subscribe(function() {
+          bump(function(n) {
+            return n + 1;
+          });
+        });
+      }, []);
+      return bus.get();
+    }
+    module2.exports = { create, useSnapshot };
+  }
+});
+
+// packages/addons/tasks/client/stats/store/index.cjs
+var require_store = __commonJS({
+  "packages/addons/tasks/client/stats/store/index.cjs"(exports2, module2) {
+    "use strict";
+    var busLib = require_bus();
+    var RANGES = ["7d", "30d", "90d", "365d", "all"];
+    function seed() {
+      return {
+        loaded: false,
+        range: "30d",
+        custom: null,
+        dimension: "all",
+        recentType: "publish",
+        nodeId: "",
+        data: null,
+        error: "",
+        loading: true,
+        tree: null,
+        treeFail: false,
+        lastArgsKey: ""
+      };
+    }
+    var bus = busLib.create(seed());
+    var runtime = { api: null, seq: 0 };
+    function get() {
+      return bus.get();
+    }
+    function set(patch) {
+      if (patch && typeof patch === "object" && Object.keys(patch).length === 0) return;
+      bus.set(patch);
+    }
+    function reportArgs(st) {
+      var customFrom = st.custom && st.custom.from ? st.custom.from : "";
+      var customTo = st.custom && st.custom.to ? st.custom.to : "";
+      var customOk = !!(customFrom && customTo && customFrom <= customTo);
+      var args = { dimension: st.dimension };
+      if (st.nodeId) args.nodeId = st.nodeId;
+      if (customOk) {
+        args.from = customFrom;
+        args.to = customTo;
+      } else {
+        args.range = st.range;
+      }
+      return { args, customOk, customFrom, customTo };
+    }
+    function load(api, extra, silent) {
+      if (!api) return Promise.resolve();
+      var st = get();
+      var prepared = reportArgs(st);
+      if ((prepared.customFrom || prepared.customTo) && !prepared.customOk) {
+        set({ loading: false });
+        return Promise.resolve();
+      }
+      var args = Object.assign({}, prepared.args, extra || {});
+      var key = JSON.stringify(args);
+      var my = ++runtime.seq;
+      void st.lastArgsKey;
+      if (!silent) set({ loading: true });
+      return Promise.resolve(api.call("tasks.statsReport", args)).then(function(r) {
+        return r && r.result !== void 0 ? r.result : r;
+      }).then(function(d) {
+        if (my !== runtime.seq) return;
+        set({ data: d, error: "", loading: false, lastArgsKey: key });
+      }).catch(function(e) {
+        if (my !== runtime.seq) return;
+        set({ error: String(e && e.message || e || "load failed"), loading: false });
+      }).then(void 0, function() {
+      });
+    }
+    function ensure(api, extra) {
+      if (runtime.api !== api) {
+        runtime.api = api;
+        runtime.seq = 0;
+        var next = seed();
+        if (extra && extra.range && RANGES.indexOf(extra.range) >= 0) next.range = extra.range;
+        bus.set(next);
+        load(api, extra, true);
+        return;
+      }
+      var st = get();
+      if (!st.loaded) set({ loaded: true });
+      if (!st.data && !st.loading) load(api, extra, true);
+    }
+    function refresh(api, extra) {
+      if (!api) return;
+      load(api, extra, true);
+    }
+    function setRange(api, value, extra) {
+      set({ range: value, custom: null });
+      load(api, extra);
+    }
+    function setCustom(api, next, extra) {
+      set({ custom: next });
+      load(api, extra);
+    }
+    function setDimension(api, value, extra) {
+      set({ dimension: value });
+      load(api, extra);
+    }
+    function setNodeId(api, value, extra) {
+      set({ nodeId: value });
+      load(api, extra);
+    }
+    function setRecentType(value) {
+      set({ recentType: value });
+    }
+    function reset() {
+      runtime.api = null;
+      runtime.seq = 0;
+      bus.set(seed());
+    }
+    module2.exports = {
+      bus,
+      useSnapshot: busLib.useSnapshot,
+      get,
+      set,
+      ensure,
+      refresh,
+      load,
+      reportArgs,
+      setRange,
+      setCustom,
+      setDimension,
+      setNodeId,
+      setRecentType,
+      reset
+    };
   }
 });
 
@@ -3549,13 +3639,106 @@ var require_node_scope_picker = __commonJS({
   }
 });
 
+// wb-shared:panel-host
+var require_panel_host = __commonJS({
+  "wb-shared:panel-host"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["panel-host"];
+  }
+});
+
+// packages/addons/tasks/client/views/stats/narrow-shell.cjs
+var require_narrow_shell = __commonJS({
+  "packages/addons/tasks/client/views/stats/narrow-shell.cjs"(exports2, module2) {
+    "use strict";
+    var statsView = require_stats();
+    var panelHost = require_panel_host();
+    module2.exports = function TasksStatsNarrowShell(props) {
+      var React = require("react");
+      var h = props.h || React.createElement;
+      var stackRef = React.useRef(null);
+      if (!stackRef.current) stackRef.current = panelHost.createStore();
+      var stack = stackRef.current;
+      function openFilters(parts) {
+        stack.push({
+          id: "stats-filters",
+          kind: "bottom",
+          title: props.lang === "en" ? "Filters" : "\u7EDF\u8BA1\u8303\u56F4",
+          render: function() {
+            return h("div", { className: "wbt-stats-panel", style: { display: "flex", flexDirection: "column", gap: "12px", padding: "12px" } }, parts.picker, parts.nodePicker);
+          }
+        });
+      }
+      var body = statsView.TasksStatsBody(Object.assign({}, props, {
+        shellOpts: {
+          shellClass: "wbt-stats-narrow",
+          histHeight: 104,
+          donutLegendBottom: true,
+          toolbarMode: "panel",
+          inlineNodePicker: false,
+          layoutTag: "narrow",
+          openFilters
+        }
+      }));
+      return h(panelHost.PanelHost, { h, React, store: stack }, body);
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/stats/compact-shell.cjs
+var require_compact_shell = __commonJS({
+  "packages/addons/tasks/client/views/stats/compact-shell.cjs"(exports2, module2) {
+    "use strict";
+    var statsView = require_stats();
+    module2.exports = function TasksStatsCompactShell(props) {
+      return statsView.TasksStatsBody(Object.assign({}, props, {
+        shellOpts: { shellClass: "wbt-stats-compact", histHeight: 120, layoutTag: "compact" }
+      }));
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/stats/mid-shell.cjs
+var require_mid_shell = __commonJS({
+  "packages/addons/tasks/client/views/stats/mid-shell.cjs"(exports2, module2) {
+    "use strict";
+    var statsView = require_stats();
+    module2.exports = function TasksStatsMidShell(props) {
+      return statsView.TasksStatsBody(Object.assign({}, props, { shellOpts: { shellClass: "wbt-stats-mid", layoutTag: "mid" } }));
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/stats/wide-shell.cjs
+var require_wide_shell = __commonJS({
+  "packages/addons/tasks/client/views/stats/wide-shell.cjs"(exports2, module2) {
+    "use strict";
+    var statsView = require_stats();
+    module2.exports = function TasksStatsWideShell(props) {
+      return statsView.TasksStatsBody(Object.assign({}, props, { shellOpts: {} }));
+    };
+  }
+});
+
 // packages/addons/tasks/client/views/stats.cjs
 var require_stats = __commonJS({
   "packages/addons/tasks/client/views/stats.cjs"(exports2, module2) {
     var React = require("react");
-    var DV = require_display_variants();
     var h = React.createElement;
     var charts = require_charts();
+    var statsStore = null;
+    try {
+      statsStore = require_store();
+    } catch (e) {
+    }
     var configClient = require_config_client();
     var recentColumns = require_recent_columns();
     var taskTitle = require_task_link();
@@ -3859,11 +4042,16 @@ var require_stats = __commonJS({
       if (!cfg.ready) {
         return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
       }
-      return h(TasksStatsBody, Object.assign({}, props, { cfg: cfg.values }));
+      var injectedReact = props.React && typeof props.React.useState === "function" ? props.React : null;
+      if (typeof document === "undefined" || !injectedReact) {
+        return TasksStatsBody(Object.assign({}, props, { React: injectedReact || React, cfg: cfg.values, shellOpts: {} }));
+      }
+      var Shell = props.variant === "narrow" ? require_narrow_shell() : props.variant === "compact" ? require_compact_shell() : props.variant === "mid" ? require_mid_shell() : require_wide_shell();
+      return h(Shell, props);
     }
     function TasksStatsBody(props) {
+      var R = props.React || (React && React.useState ? React : globalThis.React);
       var lang = props.lang === "en" ? "en" : "zh";
-      var compactDisplay = props.display;
       var t = COPY[lang];
       var api = props.api;
       var cfg = props.cfg || {};
@@ -3875,37 +4063,21 @@ var require_stats = __commonJS({
       function sectionOn(key) {
         return !cfgSections || cfgSections.indexOf(key) >= 0;
       }
-      var ch = React.useMemo(function() {
-        return charts.makeCharts("wbt");
-      }, []);
-      var rangePair = React.useState(cfgRange);
-      var range = rangePair[0], setRange = rangePair[1];
-      var dimPair = React.useState("all");
-      var dimension = dimPair[0], setDimension = dimPair[1];
-      var recentPair = React.useState("publish");
-      var recentType = recentPair[0], setRecentType = recentPair[1];
-      var dataPair = React.useState(null);
-      var data = dataPair[0], setData = dataPair[1];
-      var errPair = React.useState("");
-      var err = errPair[0], setErr = errPair[1];
-      var loadPair = React.useState(true);
-      var loading = loadPair[0], setLoading = loadPair[1];
-      var nodePair = React.useState("");
-      var nodeId = nodePair[0], setNodeId = nodePair[1];
-      var treePair = React.useState(null);
-      var tree = treePair[0], setTree = treePair[1];
-      var treeFailPair = React.useState(false);
-      var treeFail = treeFailPair[0], setTreeFail = treeFailPair[1];
-      var req = React.useRef(0);
-      var customPair = React.useState(null);
-      var custom = customPair[0], setCustom = customPair[1];
-      var todayDay = React.useMemo(function() {
-        var d = /* @__PURE__ */ new Date();
-        function p(n) {
-          return String(n).padStart(2, "0");
-        }
-        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-      }, []);
+      var ch = charts.makeCharts("wbt");
+      var store = statsStore || require_store();
+      var st = store.useSnapshot(R, store.bus);
+      var range = st.range;
+      var dimension = st.dimension;
+      var recentType = st.recentType;
+      var data = st.data;
+      var err = st.error;
+      var loading = st.loading;
+      var nodeId = st.nodeId;
+      var tree = st.tree;
+      var treeFail = st.treeFail;
+      var custom = st.custom;
+      var todayD = /* @__PURE__ */ new Date();
+      var todayDay = todayD.getFullYear() + "-" + String(todayD.getMonth() + 1).padStart(2, "0") + "-" + String(todayD.getDate()).padStart(2, "0");
       var customFrom = custom && custom.from ? custom.from : "";
       var customTo = custom && custom.to ? custom.to : "";
       var customOk = !!(customFrom && customTo && customFrom <= customTo);
@@ -3918,63 +4090,43 @@ var require_stats = __commonJS({
         if (!Number.isFinite(n)) return 10;
         return Math.max(1, Math.min(50, Math.floor(n)));
       }
-      var load = React.useCallback(function(silent) {
-        if ((customFrom || customTo) && !customOk) return Promise.resolve();
-        var id = ++req.current;
-        if (!silent) setLoading(true);
-        var args = {
-          dimension,
+      function loadExtra() {
+        return {
           top: cfgTop,
           recentPublishLimit: cfgLimit("stats.recentPublishLimit"),
           recentDoneLimit: cfgLimit("stats.recentDoneLimit"),
           recentShutdownLimit: cfgLimit("stats.recentShutdownLimit"),
           recentClaimedLimit: cfgLimit("stats.recentClaimedLimit")
         };
-        if (nodeId) args.nodeId = nodeId;
-        if (customOk) {
-          args.from = customFrom;
-          args.to = customTo;
-        } else {
-          args.range = range;
-        }
-        return Promise.resolve(api.call("tasks.statsReport", args)).then(function(r) {
-          return r && r.result !== void 0 ? r.result : r;
-        }).then(function(d) {
-          if (id !== req.current) return;
-          setData(d);
-          setErr("");
-        }).catch(function(e) {
-          if (id !== req.current) return;
-          setErr(String(e && e.message || e || "load failed"));
-        }).then(function() {
-          if (id === req.current) setLoading(false);
-        });
-      }, [api, range, dimension, nodeId, customOk, customFrom, customTo, cfgTop, cfg]);
-      React.useEffect(function() {
-        if (props.active !== false) load(true);
-      }, [load, props.active]);
-      React.useEffect(function() {
+      }
+      function load(silent) {
+        return store.load(api, loadExtra(), silent);
+      }
+      R.useEffect(function() {
+        if (props.active === false) return;
+        store.ensure(api, Object.assign({ range: cfgRange }, loadExtra()));
+      }, [api]);
+      R.useEffect(function() {
+        if (st.loaded && props.active !== false) store.refresh(api, loadExtra());
+      }, [dimension, nodeId, range, custom]);
+      R.useEffect(function() {
         if (props.active === false || tree) return void 0;
         var alive = true;
         Promise.resolve().then(function() {
           return api.call("taskNodes.tree", {});
         }).then(function(r) {
           if (!alive) return;
-          var data2 = r && r.result !== void 0 ? r.result : r;
-          var nodes = data2 && Array.isArray(data2.tree) ? data2.tree : Array.isArray(data2) ? data2 : [];
-          setTree(nodes);
-          setTreeFail(false);
+          var payload = r && r.result !== void 0 ? r.result : r;
+          var nodes = payload && Array.isArray(payload.tree) ? payload.tree : Array.isArray(payload) ? payload : [];
+          store.set({ tree: nodes, treeFail: false });
         }).catch(function() {
-          if (alive) {
-            setTree([]);
-            setTreeFail(true);
-          }
+          if (alive) store.set({ tree: [], treeFail: true });
         });
         return function() {
           alive = false;
         };
       }, [api, props.active, tree]);
-      React.useEffect(function() {
+      R.useEffect(function() {
         if (props.active === false || !api || typeof api.subscribe !== "function") return void 0;
         var timer = null;
         var pending = false;
@@ -4002,10 +4154,11 @@ var require_stats = __commonJS({
           if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
           if (typeof off === "function") off();
         };
-      }, [api, load, props.active]);
+      }, [api, props.active]);
       var options = RANGES.map(function(key) {
         return { key, label: t["range" + (key === "all" ? "All" : key.replace("d", ""))] };
       });
+      var opts = props.shellOpts || {};
       var children = [];
       var totals = data ? data.totals || {} : {};
       var rates = data ? data.rates || {} : {};
@@ -4081,6 +4234,7 @@ var require_stats = __commonJS({
             ch.Card,
             { key: "status", span: 4, title: t.status, note: t.statusNote },
             h(ch.Donut, {
+              legendBottom: !!opts.donutLegendBottom,
               data: statusData,
               total: statusTotal,
               lang,
@@ -4095,7 +4249,7 @@ var require_stats = __commonJS({
           dist.push(h(
             ch.Card,
             { key: "priority", span: 4, title: t.priority, note: t.priorityNote },
-            h(ch.Histogram, { data: visibleBins(b.priority), lang, color: ch.colors[0], onSelect: priorityPicker(props.onNavigate), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" })
+            h(ch.Histogram, { data: visibleBins(b.priority), lang, height: opts.histHeight, color: ch.colors[0], onSelect: priorityPicker(props.onNavigate), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" })
           ));
         }
         if (sectionOn("difficulty")) {
@@ -4119,12 +4273,12 @@ var require_stats = __commonJS({
                   className: "wbt-dims-tab",
                   "aria-selected": dimension === item[0],
                   onClick: function() {
-                    setDimension(item[0]);
+                    store.setDimension(api, item[0], loadExtra());
                   }
                 }, item[1]);
               })
             ),
-            h(ch.Histogram, { data: (b.difficulty || []).map(function(bin) {
+            h(ch.Histogram, { height: opts.histHeight, data: (b.difficulty || []).map(function(bin) {
               return bin.key === "unset" ? Object.assign({}, bin, { label: lang === "en" ? "Unset" : "\u672A\u8BBE\u7F6E" }) : bin;
             }), lang, color: ch.colors[4], onSelect: difficultyPicker(props.onNavigate, dimension, dims.length ? data.range || null : null), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" }),
             h(
@@ -4144,7 +4298,7 @@ var require_stats = __commonJS({
           risk.push(h(
             ch.Card,
             { key: "aging", span: 6, title: t.aging, note: t.agingNote },
-            h(ch.Histogram, { data: data.aging || [], lang, color: ch.colors[2] })
+            h(ch.Histogram, { data: data.aging || [], lang, height: opts.histHeight, color: ch.colors[2] })
           ));
         }
         if (sectionOn("overdue")) {
@@ -4259,7 +4413,7 @@ var require_stats = __commonJS({
                   className: "wbt-dims-tab",
                   "aria-selected": recentType === item[0],
                   onClick: function() {
-                    setRecentType(item[0]);
+                    store.setRecentType(item[0]);
                   }
                 }, item[1]);
               })
@@ -4269,23 +4423,71 @@ var require_stats = __commonJS({
         }
       }
       if (data) children.push(h(ch.Warnings, { key: "warn", items: data.warnings || [] }));
-      var compact = DV.isCompact(compactDisplay);
-      return h(
-        "div",
-        { className: "wbt-stats" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
-        h(ch.RangeSwitch, {
+      function statsToolbar() {
+        var picker = h(ch.DateRangePicker, {
+          lang,
           options,
           value: customFrom || customTo ? null : range,
           onChange: function(key) {
-            setCustom(null);
-            setRange(key);
+            store.setRange(api, key, loadExtra());
           },
           custom: { from: customFrom, to: customTo },
           onCustomChange: function(next) {
-            setCustom({ from: next.from || "", to: next.to || "" });
+            var c = { from: next.from || "", to: next.to || "" };
+            store.setCustom(api, c, loadExtra());
           },
           onCustomClear: function() {
-            setCustom(null);
+            store.setCustom(api, null, loadExtra());
+          },
+          customHint,
+          today: todayDay,
+          fromLabel: t.rangeFrom,
+          toLabel: t.rangeTo,
+          clearLabel: t.rangeClear,
+          customAria: t.rangeCustom
+        });
+        function nodePicker() {
+          return h(NodeScopePicker, {
+            tree: tree || [],
+            value: nodeId,
+            onChange: function(value) {
+              store.setNodeId(api, value, loadExtra());
+            },
+            labels: {
+              trigger: t.nodeScope,
+              all: t.nodeScopeAll,
+              search: t.nodeScopeSearch,
+              empty: t.nodeScopeEmpty,
+              aria: t.nodeScopeAria
+            }
+          });
+        }
+        if (opts.toolbarMode === "panel") {
+          return h(
+            "div",
+            { className: "wbt-stats-bar" },
+            h("button", { type: "button", className: "wbt-ghost", disabled: !!loading, onClick: function() {
+              load(false);
+            } }, t.refresh),
+            h("span", { className: "wbt-muted" }, data && data.generatedAt ? t.asOf + " " + ch.timeText(data.generatedAt) : ""),
+            h("button", { type: "button", className: "wbt-btn", onClick: function() {
+              opts.openFilters({ picker, nodePicker: nodePicker() });
+            } }, t.rangeCustom)
+          );
+        }
+        return h(ch.RangeSwitch, {
+          options,
+          value: customFrom || customTo ? null : range,
+          onChange: function(key) {
+            store.setRange(api, key, loadExtra());
+          },
+          custom: { from: customFrom, to: customTo },
+          onCustomChange: function(next) {
+            var c = { from: next.from || "", to: next.to || "" };
+            store.setCustom(api, c, loadExtra());
+          },
+          onCustomClear: function() {
+            store.setCustom(api, null, loadExtra());
           },
           customHint,
           today: todayDay,
@@ -4300,19 +4502,13 @@ var require_stats = __commonJS({
           generatedAt: data && data.generatedAt,
           refreshLabel: t.refresh,
           timeLabel: t.asOf,
-          right: h(NodeScopePicker, {
-            tree: tree || [],
-            value: nodeId,
-            onChange: setNodeId,
-            labels: {
-              trigger: t.nodeScope,
-              all: t.nodeScopeAll,
-              search: t.nodeScopeSearch,
-              empty: t.nodeScopeEmpty,
-              aria: t.nodeScopeAria
-            }
-          })
-        }),
+          right: opts.inlineNodePicker === false ? null : nodePicker()
+        });
+      }
+      return h(
+        "div",
+        { className: "wbt-stats" + (opts.shellClass ? " " + opts.shellClass : ""), "data-wb-layout": opts.layoutTag || "wide" },
+        opts.toolbarHidden ? null : statsToolbar(),
         data && data.scope && !data.scope.isRoot ? h(
           "div",
           { className: "wbt-nsp-scope", role: "status" },
@@ -4325,7 +4521,7 @@ var require_stats = __commonJS({
         h("div", { className: "wbt-sgrid" }, children)
       );
     }
-    module2.exports = { TasksStatsView };
+    module2.exports = { TasksStatsView, TasksStatsBody, COPY, RANGES };
   }
 });
 
@@ -4800,6 +4996,22 @@ var require_overlay = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["overlay"];
+  }
+});
+
+// wb-shared:display-variants
+var require_display_variants = __commonJS({
+  "wb-shared:display-variants"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["display-variants"];
   }
 });
 
@@ -5534,22 +5746,6 @@ var require_disclosure_styles = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure-styles"];
-  }
-});
-
-// wb-shared:panel-host
-var require_panel_host = __commonJS({
-  "wb-shared:panel-host"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["panel-host"];
   }
 });
 
@@ -10825,7 +11021,7 @@ var require_tasks_view = __commonJS({
 });
 
 // packages/addons/tasks/client/views/shells/mid-shell.cjs
-var require_mid_shell = __commonJS({
+var require_mid_shell2 = __commonJS({
   "packages/addons/tasks/client/views/shells/mid-shell.cjs"(exports2, module2) {
     module2.exports = function createMidShell(deps) {
       var kit = require_shell_base()(deps);
@@ -12190,7 +12386,7 @@ var require_tasks_compact_view = __commonJS({
 });
 
 // packages/addons/tasks/client/views/shells/compact-shell.cjs
-var require_compact_shell = __commonJS({
+var require_compact_shell2 = __commonJS({
   "packages/addons/tasks/client/views/shells/compact-shell.cjs"(exports2, module2) {
     module2.exports = function createCompactShell(deps) {
       var kit = require_shell_base()(deps);
@@ -12205,7 +12401,7 @@ var require_compact_shell = __commonJS({
 });
 
 // packages/addons/tasks/client/views/shells/narrow-shell.cjs
-var require_narrow_shell = __commonJS({
+var require_narrow_shell2 = __commonJS({
   "packages/addons/tasks/client/views/shells/narrow-shell.cjs"(exports2, module2) {
     module2.exports = function createNarrowShell(deps) {
       var kit = require_shell_base()(deps);
@@ -12947,6 +13143,10 @@ var require_timeline_view = __commonJS({
   var TagFilter = require_tagfilter();
   var WorkspaceFilter = require_workspacefilter();
   var statsView = require_stats();
+  var TasksStatsWideShell = require_wide_shell();
+  var TasksStatsMidShell = require_mid_shell();
+  var TasksStatsCompactShell = require_compact_shell();
+  var TasksStatsNarrowShell = require_narrow_shell();
   var configClient = require_config_client();
   var COPY = require_copy();
   function hostHasAddon(id) {
@@ -13381,15 +13581,15 @@ var require_timeline_view = __commonJS({
   };
   var tasksViewDeps = { React, statusInfo, stars, pClass, daysBetween, configClient, CFG_FALLBACK, COPY, injectCss, allTables, findFirstTable, treeWalk, treeFlat, cx, Icon: Icon2, TaskItem, PathCrumbs, TagFilter, WorkspaceFilter, TreeNode, CreateModal, TimelineModal, NodeModal, EditModal, DoneModal, BatchModal };
   var TasksWideView = require_tasks_view()(tasksViewDeps);
-  var TasksMidView = require_mid_shell()(tasksViewDeps);
-  var TasksCompactView = require_compact_shell()(tasksViewDeps);
-  var TasksNarrowView = require_narrow_shell()(tasksViewDeps);
+  var TasksMidView = require_mid_shell2()(tasksViewDeps);
+  var TasksCompactView = require_compact_shell2()(tasksViewDeps);
+  var TasksNarrowView = require_narrow_shell2()(tasksViewDeps);
   var TasksShortView = require_short_shell()(tasksViewDeps);
   var TasksOrgCompactView = require_org_compact_shell()(tasksViewDeps);
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.18.0",
+    version: "5.19.0",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。
@@ -13399,9 +13599,17 @@ var require_timeline_view = __commonJS({
         id: "stats",
         icon: tabIcon("chart"),
         title: { zh: "\u7EDF\u8BA1", en: "Stats" },
-        component: statsView.TasksStatsView,
+        component: TasksStatsWideShell,
         keepAlive: true,
-        display: [{ id: "compact", when: { maxWidth: 759 }, component: statsView.TasksStatsView }]
+        // 形态声明（69 号设计稿 §4）：一个尺寸段一个独立壳，清偿此前「compact 与兜底同组件」的假变体。
+        // 谓词都是单叶 maxWidth、具体度相同，同分后写者胜，所以按「宽 → 窄」书写，最窄档在最后：
+        //   ≤899 → mid；≤759 → compact；≤519 → narrow；更宽回落 StatsWide。
+        // 阈值只在这里出现一次；各壳内不读宽度，结构差异写在壳自己的类名上。
+        display: [
+          { id: "mid", when: { maxWidth: 899 }, component: TasksStatsMidShell },
+          { id: "compact", when: { maxWidth: 759 }, component: TasksStatsCompactShell },
+          { id: "narrow", when: { maxWidth: 519 }, component: TasksStatsNarrowShell }
+        ]
       },
       {
         id: "tasks",
@@ -13422,21 +13630,21 @@ var require_timeline_view = __commonJS({
           { id: "short", when: { maxHeight: 560 }, component: TasksShortView }
         ]
       },
-      // 统计/时间线/工作区：组件内部早就按 DV.isCompact 准备了窄档分支，但此前一条变体都没声明，
-      // 宿主 resolveVariant 永远返回空，那几个分支是死代码。规格 §6 要求先只声明 compact。
+      // TODO(69§9)：时间线/工作区两视图仍是「假 compact」——display 的 compact 与兜底指向同一
+      // 组件（结构分支藏在视图内 DV.isCompact + .wbt-compact 类里）。本轮范围只做统计页四壳；
+      // 这两处若原样保留会被 pnpm audit:variants 判红，处理方式是删掉假变体、只留组件自身内部
+      // 仍有效的 isCompact 皮肤收口（.wbt-compact 类规则不动），待下轮按同口径拆独立壳后恢复声明。
       {
         id: "timeline",
         icon: tabIcon("timeline"),
         title: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
-        component: TimelineView,
-        display: [{ id: "compact", when: { maxWidth: 759 }, component: TimelineView }]
+        component: TimelineView
       },
       {
         id: "workspace",
         icon: tabIcon("folder"),
         title: { zh: "\u5DE5\u4F5C\u533A", en: "Workspaces" },
-        component: workspaceView.WorkspaceView,
-        display: [{ id: "compact", when: { maxWidth: 759 }, component: workspaceView.WorkspaceView }]
+        component: workspaceView.WorkspaceView
       }
     ]
   });

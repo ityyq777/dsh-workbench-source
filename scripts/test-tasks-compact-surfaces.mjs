@@ -46,7 +46,7 @@ test("任务弹窗样式接上共享 sheet 规则，且表单在窄档单列", (
 });
 
 test("统计：窄档单列栅格，宽表在卡片内横向滚", () => {
-  assert.ok(statsCss.includes(".wbt-compact .wbt-sgrid{display:flex;flex-direction:column"), "12 列栅格窄档改单列");
+  assert.ok(statsCss.includes(".wbt-stats-compact .wbt-sgrid,.wbt-stats-narrow .wbt-sgrid{display:flex;flex-direction:column"), "12 列栅格窄档改单列");
 });
 
 test("时间线：窄档两列改上下，并清掉手写断点里的列切换", () => {

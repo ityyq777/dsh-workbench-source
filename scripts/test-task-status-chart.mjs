@@ -39,10 +39,12 @@ const charts = load('../packages/addons/tasks/client/stats/charts.cjs', {
   '../../../lib/date-picker-styles.cjs': () => '',
   './trend-interaction.cjs': { useTrendInteraction: () => ({}) },
 });
+// 四壳拆分后 body 订阅模块级总线；沙箱里加载真 store（其依赖只有 bus.cjs），
+// 每轮用例前 reset() 清掉上一 fixture 的状态。
+const statsStore = load('../packages/addons/tasks/client/stats/store/index.cjs', { './bus.cjs': load('../packages/addons/tasks/client/stats/store/bus.cjs', {}) });
 const view = load('../packages/addons/tasks/client/views/stats.cjs', {
   react:React, '../stats/charts.cjs':charts, '../../../lib/config-client.cjs':{useConfig:()=>({ready:true,values:{}})},
-  // 窄档判据来自共享层；本测试跑的是宽档渲染。
-  '../../../lib/display-variants.cjs':{isCompact:()=>false},
+  '../stats/store/index.cjs':statsStore,
   '../item/recent-columns.cjs':()=>[], '../item/ranking-name.cjs':()=>({key:'title'}), '../stats/heatmap.cjs':()=>null, '../stats/today.cjs':()=>null, '../stats/timeline-section.cjs':{TimelineSection:()=>null},
   '../stats/task-link.cjs':()=>null,
   '../stats/node-scope-picker.cjs':()=>null,
@@ -54,8 +56,11 @@ for (const lang of ['zh','en']) for (const counts of [{'0':0,'1':2,'2':3,'4':1},
   // Shuffled legacy payload proves colors follow keys, and restarted never leaks into the chart.
   fixture={totals:{total:99,restarted:94},breakdowns:{status:['2','3','4','0','1'].map(key=>({key,label:'legacy-'+key,count:key==='3'?94:counts[key]}))}};
   hook=0;
+  statsStore.reset();
+  statsStore.set({ loaded:true, data:fixture, loading:false });
+  // TasksStatsView 现在直接渲染 body（沙箱无 document 退化宽档），取 children 即可。
   const outer=view.TasksStatsView({lang,api:{}});
-  const body=outer.type(outer.props);
+  const body=outer;
   const card=nodes(body).find(n=>n.key==='status');
   assert(card);
   const donut=card.children[0];

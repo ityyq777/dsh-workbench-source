@@ -59,8 +59,24 @@ assert.equal(Picker.moveActive(all, "", "t2", 1), "t3", "movement starts from th
 // 4) 页面接线：nodeId 默认不发、选择器挂在工具栏右槽、热力图跟着节点走、空态与提示有文案。
 const stats = readFileSync(new URL("../packages/addons/tasks/client/views/stats.cjs", import.meta.url), "utf8");
 assert.ok(stats.includes('require("../stats/node-scope-picker.cjs")'), "stats page imports the picker");
-assert.ok(stats.includes("if (nodeId) args.nodeId = nodeId;"), "root keeps sending no nodeId (zero regression)");
-assert.ok(stats.includes("right: h(NodeScopePicker"), "picker sits in the toolbar right slot");
+// 取数状态已提到 stats/store/index.cjs：报告参数由 reportArgs 拼，断言语义不变（根节点必须不传 nodeId）。
+const store = require("../packages/addons/tasks/client/stats/store/index.cjs");
+const baseState = { range: "30d", custom: null, dimension: "all", nodeId: "" };
+assert.deepEqual(store.reportArgs(baseState).args, { dimension: "all", range: "30d" }, "root keeps sending no nodeId (zero regression)");
+assert.equal("nodeId" in store.reportArgs(baseState).args, false, "根节点连键都不出现，避免后端按空串过滤");
+assert.deepEqual(store.reportArgs({ ...baseState, nodeId: "t1" }).args, { dimension: "all", range: "30d", nodeId: "t1" }, "选中节点后 range 与 nodeId 同一请求");
+// 行为面：setNodeId 立即重取一次 statsReport，参数里带 nodeId；结束后 reset 不污染其它用例。
+store.reset();
+const nodeCalls = [];
+const nodeApi = { call: async (action, args) => { nodeCalls.push({ action, args }); return { result: { totals: {} } }; } };
+store.setNodeId(nodeApi, "t1", { top: 5 });
+for (let i = 0; i < 6; i += 1) await Promise.resolve();
+assert.equal(nodeCalls.length, 1, "选择节点只发一次请求");
+assert.equal(nodeCalls[0].action, "tasks.statsReport");
+assert.deepEqual(nodeCalls[0].args, { dimension: "all", range: "30d", nodeId: "t1", top: 5 });
+store.reset();
+assert.ok(stats.includes("right: opts.inlineNodePicker === false ? null : nodePicker()"), "picker sits in the toolbar right slot");
+assert.ok(stats.includes("h(NodeScopePicker, {"), "右槽渲染的就是任务节点选择器");
 assert.ok(stats.includes("nodeId: nodeId, onNavigate: props.onNavigate"), "heatmap receives the node scope");
 assert.ok(stats.includes('data.scope && !data.scope.isRoot'), "page echoes the active scope");
 assert.ok(stats.includes("t.nodeScopeTreeFail"), "tree failure degrades instead of blocking the range");
@@ -68,7 +84,8 @@ assert.ok(stats.includes("nodeId ? t.noDataScope : t.noData"), "scoped empty sta
 for (const key of ["nodeScope", "nodeScopeAll", "nodeScopeSearch", "nodeScopeEmpty", "nodeScopeTreeFail", "noDataScope"]) {
   assert.equal((stats.match(new RegExp("\\b" + key + ":\\s", "g")) || []).length, 2, "copy declared for zh and en: " + key);
 }
-assert.ok(stats.includes("[api, range, dimension, nodeId,"), "changing the node refetches the report");
+assert.ok(stats.includes("store.refresh(api, loadExtra())"), "changing the node refetches the report");
+assert.ok(stats.includes("[dimension, nodeId, range, custom]"), "重取依赖覆盖节点范围");
 
 // 5) 热力图缓存键必须带节点范围，否则「全部」与子树会互相污染。
 const heatmap = readFileSync(new URL("../packages/addons/tasks/client/stats/heatmap.cjs", import.meta.url), "utf8");

@@ -81,7 +81,9 @@ function css(prefix) {
     ".@-tl-mem-hint{color:var(--dsw-alias-label-tertiary)}",
     ":where([data-wb-lt760]) .@-tl-table{min-width:620px}:where([data-wb-lt760]) .@-tl-name{min-width:170px;max-width:240px}:where([data-wb-lt760]) .@-tl-rate-cell{width:104px}",
     // 窄档表格收起「限额 / 操作」这些次要列：结构差异跟着变体类名走，不再按宽度藏。
-    ".wbt-compact .@-tl-limit-l{display:none}.wbt-compact .@-tl-act{display:none}.wbt-compact .@-tl-th-act{display:none}",
+    /* tl-limit-l/tl-act/tl-th-act 由统计页内嵌的时间线排行区（stats/timeline-section.cjs）渲染，
+       属 stats 窄档结构：跟统计壳类名走。timeline 视图自己的假 compact 整改见 client.src.cjs 的 TODO(69§9)。 */
+    ".wbt-stats-compact .@-tl-limit-l,.wbt-stats-compact .@-tl-act,.wbt-stats-compact .@-tl-th-act,.wbt-stats-narrow .@-tl-limit-l,.wbt-stats-narrow .@-tl-act,.wbt-stats-narrow .@-tl-th-act{display:none}",
     // 「任务节点」全局范围选择器：按钮 + 可搜索树形浮层，颜色全部来自主题 token。
     ".@-nsp{position:relative;display:inline-flex}",
     ".@-nsp-trigger{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:240px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}",
@@ -115,9 +117,12 @@ function css(prefix) {
     ".@-dims button:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}",
     ".@-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
     /* 窄档：12 列栅格收成单列，图表与宽表在卡片内横向滚，不再挤压。 */
-    ".wbt-compact .@-sgrid{display:flex;flex-direction:column;gap:12px}",
-    ".wbt-compact .@-sgrid>*{grid-column:auto;min-width:0}",
-    ".wbt-compact .@-card{overflow-x:auto}",
+    /* 中档只把跨 6 列的并排卡收成整行堆叠；12 栅格与其余跨列保持宽档。 */
+    ".wbt-stats-mid .@-span-6{grid-column:span 12}",
+    /* 单列堆叠是 compact/narrow 两壳的结构：跟壳类名走，不再跟宽度或 isCompact 走。 */
+    ".wbt-stats-compact .@-sgrid,.wbt-stats-narrow .@-sgrid{display:flex;flex-direction:column;gap:12px}",
+    ".wbt-stats-compact .@-sgrid>*,.wbt-stats-narrow .@-sgrid>*{grid-column:auto;min-width:0}",
+    ".wbt-stats-compact .@-card,.wbt-stats-narrow .@-card{overflow-x:auto}",
     // 分区容器：把 12 栅格切成「一眼看清 → 结构 → 风险 → 排行 → 明细」几段，
     // 每段自己一条标题带，卡片之间仍按 span 排；段与段之间用更大的间距制造阅读停顿。
     ".@-sect{grid-column:span 12;display:flex;flex-direction:column;gap:8px;min-width:0}",
@@ -192,10 +197,9 @@ function css(prefix) {
     ".@-tlegend-item:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}",
     ".@-dot-off{width:8px;height:8px;border-radius:50%;border:1px solid;flex:0 0 auto}",
     ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
-    // 窄屏按列裁剪：统计页的两张排行/明细表在 390px 只保留主列与关键数值列。
-    // 窄档按列裁剪：统计页的两张排行/明细表在窄档只保留主列与关键数值列；
+    // 窄档按列裁剪：统计页的两张排行/明细表在窄档只保留主列与关键数值列。
     // 收哪些列属于结构差异，跟着变体类名走，剩下的纯像素收窄仍按宽度。
-    ".wbt-compact .@-table .wbt-c-total, .wbt-compact .@-table .wbt-c-open, .wbt-compact .@-table .wbt-c-difficulty, .wbt-compact .@-table .wbt-c-tabletitle{display:none}",
+    ".wbt-stats-compact .@-table .wbt-c-total, .wbt-stats-compact .@-table .wbt-c-open, .wbt-stats-compact .@-table .wbt-c-difficulty, .wbt-stats-compact .@-table .wbt-c-tabletitle, .wbt-stats-narrow .@-table .wbt-c-total, .wbt-stats-narrow .@-table .wbt-c-open, .wbt-stats-narrow .@-table .wbt-c-difficulty, .wbt-stats-narrow .@-table .wbt-c-tabletitle{display:none}",
     ":where([data-wb-lt600]) .@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) .@-table .wbt-table-link{white-space:normal;text-align:left}",
     ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
     ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
@@ -206,9 +210,10 @@ function css(prefix) {
     ".@-warnbar{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 6%,transparent)}",
     ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
     "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
-    /* 卡片跨列与 KPI 排布由窄档声明承担（.wbt-compact），媒体查询只留字号与高度这类像素细节。 */
-    ".wbt-compact .@-scard,.wbt-compact .@-span-3,.wbt-compact .@-span-4,.wbt-compact .@-span-6,.wbt-compact .@-span-8{grid-column:auto}",
-    ".wbt-compact .@-kpis,.wbt-compact .@-kpis-main,.wbt-compact .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
+    /* 卡片跨列与 KPI 排布由窄档壳类名承担（.wbt-stats-compact/.wbt-stats-narrow），媒体查询只留字号与高度这类像素细节。 */
+    ".wbt-stats-compact .@-scard,.wbt-stats-compact .@-span-3,.wbt-stats-compact .@-span-4,.wbt-stats-compact .@-span-6,.wbt-stats-compact .@-span-8,.wbt-stats-narrow .@-scard,.wbt-stats-narrow .@-span-3,.wbt-stats-narrow .@-span-4,.wbt-stats-narrow .@-span-6,.wbt-stats-narrow .@-span-8{grid-column:auto}",
+    ".wbt-stats-compact .@-kpis,.wbt-stats-compact .@-kpis-main,.wbt-stats-compact .@-kpis-sub,.wbt-stats-narrow .@-kpis,.wbt-stats-narrow .@-kpis-main,.wbt-stats-narrow .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
+    ".@-stats-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
     ":where([data-wb-lt600]) .@-stats{padding-bottom:16px;gap:14px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-lg .@-kpi-v{font-size:24px}:where([data-wb-lt600]) .@-kpi-sm .@-kpi-v{font-size:18px}",
     "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}",
     require("../../../lib/date-picker-styles.cjs")(prefix),
@@ -228,19 +233,9 @@ function makeCharts(prefix) {
   var num = base.num, pct = base.pct, timeText = base.timeText, dateText = base.dateText;
   var Donut = base.Donut, BarList = base.BarList, StackedRows = base.StackedRows;
   var ErrorBar = base.ErrorBar, Empty = base.Empty, Skeleton = base.Skeleton;
+  // 本页只用共享层那一份实现：卡片外壳、可下钻柱状图、表格（含缺键提示）都不再各自复制。
+  var Card = base.Card, Histogram = base.Histogram, DataTable = base.DataTable, Missing = base.Missing;
 
-
-  function Card(props) {
-    var cls = prefix + "-scard" + (props.span ? " " + prefix + "-span-" + props.span : "");
-    return h("section", { className: cls },
-      (props.title || props.right) ? h("div", { className: prefix + "-chead" },
-        h("span", { className: prefix + "-ctitle" }, props.title),
-        props.note ? h("span", { className: prefix + "-cnote" }, props.note) : null,
-        props.right ? h("span", { style: { marginLeft: "auto" } }, props.right) : null,
-      ) : null,
-      props.children,
-    );
-  }
 
   // 分区容器：一条标题带 + 一个 12 栅格主体。区块标题用 h2，保证读屏与键盘用户能按标题跳读整页。
   function Section(props) {
@@ -398,54 +393,6 @@ function makeCharts(prefix) {
 
   // 传 onSelect 才会变成可点击分桶（统计页优先级/难度分布用）；逾期账龄等图表不传，
   // 仍保持 role=img 的纯展示语义，键盘也不进入 tab 序列。
-  function Histogram(props) {
-    var data = props.data || [];
-    var max = data.reduce(function (m, d) { return Math.max(m, Number(d.count || 0)); }, 0) || 1;
-    var interactive = typeof props.onSelect === "function";
-    var hint = props.selectHint || "";
-    return h("div", { className: prefix + "-hist", role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function (d) { return d.label + " " + d.count; }).join("，") },
-      data.map(function (d, i) {
-        var count = Number(d.count || 0), canPick = interactive && count > 0;
-        return h("div", {
-          key: d.key || d.label || i,
-          className: prefix + "-hbar" + (canPick ? " " + prefix + "-hbar-link" : ""),
-          title: canPick && hint ? d.label + "：" + count + " · " + hint : d.label + "：" + count,
-          role: canPick ? "button" : undefined,
-          tabIndex: canPick ? 0 : undefined,
-          "aria-label": canPick ? d.label + "：" + count + (hint ? "，" + hint : "") : undefined,
-          onClick: canPick ? function () { props.onSelect(d); } : undefined,
-          onKeyDown: canPick ? function (e) {
-            if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); props.onSelect(d); }
-          } : undefined,
-        },
-          h("span", { className: prefix + "-hbar-v" }, num(props.lang, d.count)),
-          h("span", { className: prefix + "-hbar-f", style: { height: Math.max(2, (count / max) * 100) + "%", background: d.color || props.color || COLORS[0] } }),
-          h("span", { className: prefix + "-hbar-l" }, d.label),
-        );
-      }),
-    );
-  }
-
-  function DataTable(props) {
-    var cols = props.columns || [];
-    var rows = props.rows || [];
-    if (props.missing) return h(Missing, { text: props.missingText });
-    if (!rows.length) return h("div", { className: prefix + "-empty" }, props.empty || "暂无数据");
-    return h("div", { className: prefix + "-table-scroll", tabIndex: 0, role: "region", "aria-label": props.lang === "en" ? "Data table" : "数据表格" }, h("table", { className: prefix + "-table" },
-      h("thead", null, h("tr", null, cols.map(function (c) {
-        // 列级 className 供窄屏按列裁剪使用（与保险箱 DataTable 同一约定）。
-        var cls = [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" ");
-        return h("th", { key: c.key, className: cls || undefined }, c.label);
-      }))),
-      h("tbody", null, rows.map(function (row, ri) {
-        return h("tr", { key: row.id || row.key || ri }, cols.map(function (c) {
-          var cls = [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" ");
-          return h("td", { key: c.key, className: cls || undefined }, c.render ? c.render(row) : row[c.key]);
-        }));
-      })),
-    ));
-  }
-
   function DateRangePicker(props) {
     var custom = props.custom || null;
     var from = custom && custom.from ? custom.from : "";
@@ -486,13 +433,6 @@ function makeCharts(prefix) {
       props.right ? h("span", { style: { marginLeft: "auto" } }, props.right) : null,
     );
   }
-
-  function Missing(props) {
-    return h("div", { className: prefix + "-empty " + prefix + "-missing", role: "status" }, props.text || "暂无数据");
-  }
-
-
-
 
   function Warnings(props) {
     var items = props.items || [];

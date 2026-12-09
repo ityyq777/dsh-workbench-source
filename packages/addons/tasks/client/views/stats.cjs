@@ -1,9 +1,11 @@
 // 任务统计视图：一次拉取 tasks.statsReport，区块化渲染。
 var React = require("react");
-// 窄档判据走共享层，视图不自己量视口。
-var DV = require("../../../lib/display-variants.cjs");
 var h = React.createElement;
 var charts = require("../stats/charts.cjs");
+// 模块级状态总线：node 测试直接 require；打包图里走渲染体内的延迟 require（views/stats/*.cjs 会反向
+// require 本文件成环，esbuild 的 CJS interop 在求值期取半成品 exports 会踩空，函数体内取值才安全）。
+var statsStore = null;
+try { statsStore = require("../stats/store/index.cjs"); } catch (e) { /* 打包产物里可能成环，忽略 */ }
 // 配置走宿主配置中心共享模块，插件不再保留自己的配置视图。
 var configClient = require("../../../lib/config-client.cjs");
 var recentColumns = require("../item/recent-columns.cjs");
@@ -156,18 +158,37 @@ function difficultyPicker(onNavigate, dimension, range) {
 var CFG_FALLBACK = { "stats.range": "30d", "stats.top": 10, "stats.showKpi": true, "stats.recentPublishLimit": 10, "stats.recentDoneLimit": 10, "stats.recentShutdownLimit": 10, "stats.recentClaimedLimit": 10 };
 
 function TasksStatsView(props) {
+  // cfg 在入口取一次并透传：body 不再自挂 useConfig，保证「先 ready 再挂载 body」——
+  // 否则 body 首帧会多占一个 hook 槽位，测试垫片里后续 useState 全部错位。
   var lang = props.lang === "en" ? "en" : "zh";
   var cfg = configClient.useConfig(props.api, "tasks", CFG_FALLBACK);
   if (!cfg.ready) {
     return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: .6 } }, lang === "en" ? "Loading…" : "载入中…");
   }
-  return h(TasksStatsBody, Object.assign({}, props, { cfg: cfg.values }));
+  // 形态变体是「一个尺寸段一个独立壳」：按宿主下发的 props.variant 分发到四壳之一，
+  // 不读宽度、不量容器。取数与筛选状态在 stats/store.cjs 的模块级总线里，切壳重挂不重发请求。
+  // node 测试沙箱没有 document、也不会真加载薄壳文件（require 被桩顶替），退化直渲宽档 body。
+  // props.React 是渲染型测试垫片的显式注入标记：带它说明调用方要的是「就地展开渲染」，同样退化。
+  // props.React 由 withProps 注册助手注入宿主共享表里的 react（宿主加载插件时已把组件挂进
+  // reconciler 上下文）；沙箱里没有宿主、注入的是 null 或脚本垫片——两种情况都判「就地展开渲染」
+  // 兼容路径，body 退回本模块顶层 require("react")。
+  var injectedReact = props.React && typeof props.React.useState === "function" ? props.React : null;
+  if (typeof document === "undefined" || !injectedReact) {
+    return TasksStatsBody(Object.assign({}, props, { React: injectedReact || React, cfg: cfg.values, shellOpts: {} }));
+  }
+  // 真宿主浏览器：按 variant 挂对应薄壳（props.variant 缺失回落 wide——老宿主也走这条）。
+  var Shell = props.variant === "narrow" ? require("./stats/narrow-shell.cjs")
+    : props.variant === "compact" ? require("./stats/compact-shell.cjs")
+      : props.variant === "mid" ? require("./stats/mid-shell.cjs")
+        : require("./stats/wide-shell.cjs");
+  return h(Shell, props);
 }
 
 function TasksStatsBody(props) {
+  // 渲染型测试脚本注入 props.React 垫片；真宿主与老调用路径回落到模块顶 require("react")。
+  // hooks 一律走 R；require("react") 只在宿主运行时可用，脚本桩环境顶替不掉时会拿到 null。
+  var R = props.React || (React && React.useState ? React : globalThis.React);
   var lang = props.lang === "en" ? "en" : "zh";
-  // 窄档：12 列栅格收成单列，KPI 两块一行，宽表在卡片内横向滚。
-  var compactDisplay = props.display;
   var t = COPY[lang];
   var api = props.api;
   var cfg = props.cfg || {};
@@ -177,37 +198,28 @@ function TasksStatsBody(props) {
   if (cfgTop > 20) cfgTop = 20;
   var cfgSections = Array.isArray(cfg["stats.sections"]) ? cfg["stats.sections"] : null;
   function sectionOn(key) { return !cfgSections || cfgSections.indexOf(key) >= 0; }
-  var ch = React.useMemo(function () { return charts.makeCharts("wbt"); }, []);
-  var rangePair = React.useState(cfgRange);
-  var range = rangePair[0], setRange = rangePair[1];
-  // 难度分布口径：默认「全部」= 现有存量口径，删掉数据依赖，切换只重取一次 statsReport。
-  var dimPair = React.useState("all");
-  var dimension = dimPair[0], setDimension = dimPair[1];
+  // makeCharts 首次调用即把 charts.css（含新壳级结构类 .wbt-stats-mid/compact/narrow）注入
+  // #wbt-charts-css，无需再手动引 stylesFor。
+  var ch = charts.makeCharts("wbt");
+  // 取数与筛选状态订阅自模块级总线（stats/store/index.cjs）：四壳共享，切壳重挂不重置、不重发请求。
+  var store = statsStore || require("../stats/store/index.cjs");
+  // 只有一条状态路径：筛选状态与取数结果都在总线里，壳重挂零请求，测试用 store.reset() 隔离。
+  var st = store.useSnapshot(R, store.bus);
+  var range = st.range;
+  // 难度分布口径：默认「全部」= 现有存量口径，切换只重取一次 statsReport。
+  var dimension = st.dimension;
   // 「最近任务」卡的维度切换：只换行数据与空态，不写配置、不持久化。
-  var recentPair = React.useState("publish");
-  var recentType = recentPair[0], setRecentType = recentPair[1];
-  var dataPair = React.useState(null);
-  var data = dataPair[0], setData = dataPair[1];
-  var errPair = React.useState("");
-  var err = errPair[0], setErr = errPair[1];
-  var loadPair = React.useState(true);
-  var loading = loadPair[0], setLoading = loadPair[1];
+  var recentType = st.recentType;
+  var data = st.data;
+  var err = st.error;
+  var loading = st.loading;
   // 「任务节点」是作用于整页的全局范围：空串表示根节点「全部」，此时不传 nodeId，口径与旧版本完全一致。
-  // 放在 data/err/loading 之后声明，避免改变既有 data 槽位（前端渲染测试按槽位注入 fixture）。
-  var nodePair = React.useState("");
-  var nodeId = nodePair[0], setNodeId = nodePair[1];
-  var treePair = React.useState(null);
-  var tree = treePair[0], setTree = treePair[1];
-  var treeFailPair = React.useState(false);
-  var treeFail = treeFailPair[0], setTreeFail = treeFailPair[1];
-  var req = React.useRef(0);
-  var customPair = React.useState(null);
-  var custom = customPair[0], setCustom = customPair[1];
-  var todayDay = React.useMemo(function () {
-    var d = new Date();
-    function p(n) { return String(n).padStart(2, "0"); }
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-  }, []);
+  var nodeId = st.nodeId;
+  var tree = st.tree;
+  var treeFail = st.treeFail;
+  var custom = st.custom;
+  var todayD = new Date();
+  var todayDay = todayD.getFullYear() + "-" + String(todayD.getMonth() + 1).padStart(2, "0") + "-" + String(todayD.getDate()).padStart(2, "0");
   var customFrom = custom && custom.from ? custom.from : "";
   var customTo = custom && custom.to ? custom.to : "";
   var customOk = !!(customFrom && customTo && customFrom <= customTo);
@@ -222,54 +234,44 @@ function TasksStatsBody(props) {
     return Math.max(1, Math.min(50, Math.floor(n)));
   }
 
-  var load = React.useCallback(function (silent) {
-    // 起止日期只填了一半或顺序颠倒时先不发请求，保留上一份结果，避免闪回预设范围。
-    if ((customFrom || customTo) && !customOk) return Promise.resolve();
-    var id = ++req.current;
-    if (!silent) setLoading(true);
-    var args = {
-      dimension: dimension,
+  // cfg 派生参数每次现算：store 只持有用户可改的筛选，cfg 变化靠 extra 带进请求。
+  function loadExtra() {
+    return {
       top: cfgTop,
       recentPublishLimit: cfgLimit("stats.recentPublishLimit"),
       recentDoneLimit: cfgLimit("stats.recentDoneLimit"),
       recentShutdownLimit: cfgLimit("stats.recentShutdownLimit"),
       recentClaimedLimit: cfgLimit("stats.recentClaimedLimit"),
     };
-    if (nodeId) args.nodeId = nodeId;
-    if (customOk) { args.from = customFrom; args.to = customTo; } else { args.range = range; }
-    return Promise.resolve(api.call("tasks.statsReport", args))
-      .then(function (r) { return r && r.result !== undefined ? r.result : r; })
-      .then(function (d) {
-        if (id !== req.current) return;
-        setData(d); setErr("");
-      })
-      .catch(function (e) {
-        if (id !== req.current) return;
-        setErr(String((e && e.message) || e || "load failed"));
-      })
-      .then(function () { if (id === req.current) setLoading(false); });
-  }, [api, range, dimension, nodeId, customOk, customFrom, customTo, cfgTop, cfg]);
+  }
+  function load(silent) { return store.load(api, loadExtra(), silent); }
 
-  React.useEffect(function () { if (props.active !== false) load(true); }, [load, props.active]);
+  // 首次挂载取一次；后续切换（range/dimension/nodeId/custom）由 setter 直接触发重取。
+  R.useEffect(function () {
+    if (props.active === false) return;
+    store.ensure(api, Object.assign({ range: cfgRange }, loadExtra()));
+  }, [api]);
+  R.useEffect(function () {
+    if (st.loaded && props.active !== false) store.refresh(api, loadExtra());
+  }, [dimension, nodeId, range, custom]);
 
   // 节点树只取一次；失败时降级成只有「全部」的选择器，不阻塞时间范围与其它统计。
-  React.useEffect(function () {
+  R.useEffect(function () {
     if (props.active === false || tree) return undefined;
     var alive = true;
     Promise.resolve()
       .then(function () { return api.call("taskNodes.tree", {}); })
       .then(function (r) {
         if (!alive) return;
-        var data = r && r.result !== undefined ? r.result : r;
-        var nodes = data && Array.isArray(data.tree) ? data.tree : Array.isArray(data) ? data : [];
-        setTree(nodes);
-        setTreeFail(false);
+        var payload = r && r.result !== undefined ? r.result : r;
+        var nodes = payload && Array.isArray(payload.tree) ? payload.tree : Array.isArray(payload) ? payload : [];
+        store.set({ tree: nodes, treeFail: false });
       })
-      .catch(function () { if (alive) { setTree([]); setTreeFail(true); } });
+      .catch(function () { if (alive) store.set({ tree: [], treeFail: true }); });
     return function () { alive = false; };
   }, [api, props.active, tree]);
 
-  React.useEffect(function () {
+  R.useEffect(function () {
     if (props.active === false || !api || typeof api.subscribe !== "function") return undefined;
     var timer = null;
     var pending = false;
@@ -295,11 +297,13 @@ function TasksStatsBody(props) {
       if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
       if (typeof off === "function") off();
     };
-  }, [api, load, props.active]);
+  }, [api, props.active]);
 
   var options = RANGES.map(function (key) {
     return { key: key, label: t["range" + (key === "all" ? "All" : key.replace("d", ""))] };
   });
+  // 壳注入的结构差异白名单（见 views/stats/*.cjs）：body 里只按声明开关，不读宽度。
+  var opts = props.shellOpts || {};
 
   // 页面按「先结论后明细」分区：今日 → 健康度 → 活动 → 分布 → 风险 → 排行 → 明细。
   // 分区只承担视觉与读屏层级，区块开关仍是卡片粒度的 stats.sections。
@@ -371,6 +375,7 @@ function TasksStatsBody(props) {
       var statusTotal = statusData.reduce(function (sum, s) { return sum + Number(s.count || 0); }, 0);
       dist.push(h(ch.Card, { key: "status", span: 4, title: t.status, note: t.statusNote },
         h(ch.Donut, {
+          legendBottom: !!opts.donutLegendBottom,
           data: statusData,
           total: statusTotal, lang: lang, centerLabel: t.total,
           aria: t.total + " " + statusTotal + "; " + statusData.map(function (s) { return s.label + " " + s.count; }).join("; "),
@@ -378,7 +383,7 @@ function TasksStatsBody(props) {
     }
     if (sectionOn("priority")) {
       dist.push(h(ch.Card, { key: "priority", span: 4, title: t.priority, note: t.priorityNote },
-        h(ch.Histogram, { data: visibleBins(b.priority), lang: lang, color: ch.colors[0], onSelect: priorityPicker(props.onNavigate), selectHint: lang === "en" ? "click to list" : "点击查看任务" })));
+        h(ch.Histogram, { data: visibleBins(b.priority), lang: lang, height: opts.histHeight, color: ch.colors[0], onSelect: priorityPicker(props.onNavigate), selectHint: lang === "en" ? "click to list" : "点击查看任务" })));
     }
     if (sectionOn("difficulty")) {
       var missingBin = (b.difficulty || []).find(function (bin) { return bin.key === "unset"; });
@@ -392,10 +397,10 @@ function TasksStatsBody(props) {
             return h("button", {
               key: item[0], type: "button", role: "tab", className: "wbt-dims-tab",
               "aria-selected": dimension === item[0],
-              onClick: function () { setDimension(item[0]); },
+              onClick: function () { store.setDimension(api, item[0], loadExtra()); },
             }, item[1]);
           })),
-        h(ch.Histogram, { data: (b.difficulty || []).map(function (bin) { return bin.key === "unset" ? Object.assign({}, bin, { label: lang === "en" ? "Unset" : "未设置" }) : bin; }), lang: lang, color: ch.colors[4], onSelect: difficultyPicker(props.onNavigate, dimension, dims.length ? (data.range || null) : null), selectHint: lang === "en" ? "click to list" : "点击查看任务" }),
+        h(ch.Histogram, { height: opts.histHeight, data: (b.difficulty || []).map(function (bin) { return bin.key === "unset" ? Object.assign({}, bin, { label: lang === "en" ? "Unset" : "未设置" }) : bin; }), lang: lang, color: ch.colors[4], onSelect: difficultyPicker(props.onNavigate, dimension, dims.length ? (data.range || null) : null), selectHint: lang === "en" ? "click to list" : "点击查看任务" }),
         h("p", null, t.difficultyMissing.replace("{n}", String(missingBin ? missingBin.count : 0)), " ",
           typeof props.onNavigate === "function" ? h("button", { type: "button", className: "wbt-btn ghost", onClick: function () { props.onNavigate("tasks", { difficultyMissing: true }); } }, t.difficultyMissingLink) : null)));
     }
@@ -405,7 +410,7 @@ function TasksStatsBody(props) {
     var risk = [];
     if (sectionOn("aging")) {
       risk.push(h(ch.Card, { key: "aging", span: 6, title: t.aging, note: t.agingNote },
-        h(ch.Histogram, { data: data.aging || [], lang: lang, color: ch.colors[2] })));
+        h(ch.Histogram, { data: data.aging || [], lang: lang, height: opts.histHeight, color: ch.colors[2] })));
     }
     if (sectionOn("overdue")) {
       risk.push(h(ch.Card, { key: "overdue", span: 6, title: t.overdueList, note: t.overdueNote },
@@ -492,7 +497,7 @@ function TasksStatsBody(props) {
             return h("button", {
               key: item[0], type: "button", role: "tab", className: "wbt-dims-tab",
               "aria-selected": recentType === item[0],
-              onClick: function () { setRecentType(item[0]); },
+              onClick: function () { store.setRecentType(item[0]); },
             }, item[1]);
           })),
         h(ch.DataTable, listProps(data, recentTab[2], lang, { lang: lang, empty: recentTab[3], columns: recentCols }))));
@@ -501,26 +506,48 @@ function TasksStatsBody(props) {
 
   if (data) children.push(h(ch.Warnings, { key: "warn", items: data.warnings || [] }));
 
-  var compact = DV.isCompact(compactDisplay);
-  return h("div", { className: "wbt-stats" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
-    h(ch.RangeSwitch, {
-      options: options, value: customFrom || customTo ? null : range,
-      onChange: function (key) { setCustom(null); setRange(key); },
+  function statsToolbar() {
+    var picker = h(ch.DateRangePicker, {
+      lang: lang, options: options, value: customFrom || customTo ? null : range,
+      onChange: function (key) { store.setRange(api, key, loadExtra()); },
       custom: { from: customFrom, to: customTo },
-      onCustomChange: function (next) { setCustom({ from: next.from || "", to: next.to || "" }); },
-      onCustomClear: function () { setCustom(null); },
+      onCustomChange: function (next) { var c = { from: next.from || "", to: next.to || "" }; store.setCustom(api, c, loadExtra()); },
+      onCustomClear: function () { store.setCustom(api, null, loadExtra()); },
+      customHint: customHint, today: todayDay,
+      fromLabel: t.rangeFrom, toLabel: t.rangeTo, clearLabel: t.rangeClear, customAria: t.rangeCustom,
+    });
+    function nodePicker() {
+      return h(NodeScopePicker, {
+      tree: tree || [], value: nodeId, onChange: function (value) { store.setNodeId(api, value, loadExtra()); },
+      labels: {
+        trigger: t.nodeScope, all: t.nodeScopeAll, search: t.nodeScopeSearch,
+        empty: t.nodeScopeEmpty, aria: t.nodeScopeAria,
+      },
+      });
+    }
+    if (opts.toolbarMode === "panel") {
+      // narrow 壳：范围与节点选择收进底部面板（面板里纵向排），顶栏只留刷新一行。
+      return h("div", { className: "wbt-stats-bar" },
+        h("button", { type: "button", className: "wbt-ghost", disabled: !!loading, onClick: function () { load(false); } }, t.refresh),
+        h("span", { className: "wbt-muted" }, data && data.generatedAt ? t.asOf + " " + ch.timeText(data.generatedAt) : ""),
+        h("button", { type: "button", className: "wbt-btn", onClick: function () { opts.openFilters({ picker: picker, nodePicker: nodePicker() }); } }, t.rangeCustom));
+    }
+    return h(ch.RangeSwitch, {
+      options: options, value: customFrom || customTo ? null : range,
+      onChange: function (key) { store.setRange(api, key, loadExtra()); },
+      custom: { from: customFrom, to: customTo },
+      onCustomChange: function (next) { var c = { from: next.from || "", to: next.to || "" }; store.setCustom(api, c, loadExtra()); },
+      onCustomClear: function () { store.setCustom(api, null, loadExtra()); },
       customHint: customHint, today: todayDay,
       fromLabel: t.rangeFrom, toLabel: t.rangeTo, clearLabel: t.rangeClear, customAria: t.rangeCustom,
       onRefresh: function () { load(false); },
       loading: loading, generatedAt: data && data.generatedAt, refreshLabel: t.refresh, timeLabel: t.asOf,
-      right: h(NodeScopePicker, {
-        tree: tree || [], value: nodeId, onChange: setNodeId,
-        labels: {
-          trigger: t.nodeScope, all: t.nodeScopeAll, search: t.nodeScopeSearch,
-          empty: t.nodeScopeEmpty, aria: t.nodeScopeAria,
-        },
-      }),
-    }),
+      right: opts.inlineNodePicker === false ? null : nodePicker(),
+    });
+  }
+
+  return h("div", { className: "wbt-stats" + (opts.shellClass ? " " + opts.shellClass : ""), "data-wb-layout": opts.layoutTag || "wide" },
+    opts.toolbarHidden ? null : statsToolbar(),
     data && data.scope && !data.scope.isRoot
       ? h("div", { className: "wbt-nsp-scope", role: "status" },
         t.nodeScope + "：" + (data.scope.nodePath || data.scope.nodeTitle) + " · " +
@@ -532,4 +559,4 @@ function TasksStatsBody(props) {
   );
 }
 
-module.exports = { TasksStatsView: TasksStatsView };
+module.exports = { TasksStatsView: TasksStatsView, TasksStatsBody: TasksStatsBody, COPY: COPY, RANGES: RANGES };
