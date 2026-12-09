@@ -7,6 +7,7 @@ var React = require("react");
 var ts = require("./ts.cjs");
 var C = require("../../ui/common.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
 
 var RELATIVE_UNIT = { second: "tsSecond", minute: "tsMinute", hour: "tsHour", day: "tsDay" };
@@ -16,7 +17,7 @@ module.exports = function TimestampUnit(props) {
   var lang = props.lang === "en" ? "en" : "zh";
   var T = i18n.pick(lang);
 
-  var [text, setText] = React.useState("");
+  var [text, setText] = session.useStored(React, "timestamp.text", "");
   var [copied, setCopied] = React.useState("");
   var [tick, setTick] = React.useState(0);
 

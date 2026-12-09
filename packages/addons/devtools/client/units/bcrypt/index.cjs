@@ -8,6 +8,7 @@ var DS = require("../../../../lib/dropdown-select.cjs");
 var React = require("react");
 var bcrypt = require("bcryptjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var C = require("../../ui/common.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
@@ -17,17 +18,18 @@ var COSTS = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 module.exports = function Bcrypt(props) {
   var h = props.h || React.createElement;
   var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+  var stacked = !!props.stacked;
   var Icon = ui.Icon;
 
-  var textState = React.useState("");
+  var textState = session.useStored(React, "bcrypt.textState", "");
   var text = textState[0];
   var setText = textState[1];
 
-  var costState = React.useState(10);
+  var costState = session.useStored(React, "bcrypt.costState", 10);
   var cost = costState[0];
   var setCost = costState[1];
 
-  var hashState = React.useState("");
+  var hashState = session.useStored(React, "bcrypt.hashState", "");
   var hash = hashState[0];
   var setHash = hashState[1];
 
@@ -39,11 +41,11 @@ module.exports = function Bcrypt(props) {
   var error = errorState[0];
   var setError = errorState[1];
 
-  var checkTextState = React.useState("");
+  var checkTextState = session.useStored(React, "bcrypt.checkTextState", "");
   var checkText = checkTextState[0];
   var setCheckText = checkTextState[1];
 
-  var checkHashState = React.useState("");
+  var checkHashState = session.useStored(React, "bcrypt.checkHashState", "");
   var checkHash = checkHashState[0];
   var setCheckHash = checkHashState[1];
 
@@ -55,16 +57,25 @@ module.exports = function Bcrypt(props) {
   var copied = copiedState[0];
   var setCopied = copiedState[1];
 
+  // 执行状态上报给壳：窄档由壳用共享 state-panel 画「执行中 / 失败」，
+  // 单元自己的行内提示在底条模式（bar）下收起，避免同一句话出现两次。
+  function report(status) {
+    if (typeof props.onStatus === "function") props.onStatus(status);
+  }
+
   function run() {
     if (!text) return;
     setBusy(true);
     setError("");
     setVerify("");
+    report({ state: "running" });
     setTimeout(function () {
       try {
         setHash(bcrypt.hashSync(text, cost));
+        report(null);
       } catch (err) {
         setError(T.bcFail);
+        report({ state: "error", title: T.bcFail, description: T.bcBad });
       }
       setBusy(false);
     }, 30);
@@ -88,6 +99,9 @@ module.exports = function Bcrypt(props) {
       }, 1600);
     });
   }
+
+  // 底条按钮的执行入口：壳渲染完单元后从会话里取到它，点底条等同点这里。
+  session.setRunner("bcrypt", run, T.bcGenerate);
 
   return h(
     "div",
@@ -113,7 +127,7 @@ module.exports = function Bcrypt(props) {
           }),
         ),
       ),
-      h(C.Btn, { h: h, kind: "primary", disabled: busy || !text, onClick: run, title: T.bcGenerate }, busy ? T.bcBusy : T.bcGenerate),
+      props.bar ? null : h(C.Btn, { h: h, kind: "primary", disabled: busy || !text, onClick: run, title: T.bcGenerate }, busy ? T.bcBusy : T.bcGenerate),
       h("div", { className: "wbdt-toolbar-grow" }),
       copied ? h("span", { className: "wbdt-status-copied" }, copied) : null,
       h(
@@ -140,7 +154,7 @@ module.exports = function Bcrypt(props) {
     error ? h(C.Notice, { h: h, kind: "error", text: error }) : null,
     h(
       "div",
-      { className: "wbdt-enc-grid" },
+      { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
       h(
         "section",
         { className: "wbdt-enc-panel" },

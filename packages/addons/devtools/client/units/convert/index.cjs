@@ -8,6 +8,7 @@ var React = require("react");
 var model = require("./model.cjs");
 var C = require("../../ui/common.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
 
@@ -45,15 +46,16 @@ module.exports = function ConvertUnit(props) {
   var h = props.h || React.createElement;
   var lang = props.lang === "en" ? "en" : "zh";
   var T = i18n.pick(lang);
+  var stacked = !!props.stacked;
   var Icon = ui.Icon;
 
-  var [source, setSource] = React.useState("json");
-  var [target, setTarget] = React.useState("yaml");
-  var [text, setText] = React.useState("");
-  var [deferred, setDeferred] = React.useState("");
-  var [header, setHeader] = React.useState(true);
-  var [preset, setPreset] = React.useState(",");
-  var [custom, setCustom] = React.useState("");
+  var [source, setSource] = session.useStored(React, "convert.source", "json");
+  var [target, setTarget] = session.useStored(React, "convert.target", "yaml");
+  var [text, setText] = session.useStored(React, "convert.text", "");
+  var [deferred, setDeferred] = session.useStored(React, "convert.deferred", "");
+  var [header, setHeader] = session.useStored(React, "convert.header", true);
+  var [preset, setPreset] = session.useStored(React, "convert.preset", ",");
+  var [custom, setCustom] = session.useStored(React, "convert.custom", "");
   var [copied, setCopied] = React.useState("");
 
   React.useEffect(
@@ -206,7 +208,7 @@ module.exports = function ConvertUnit(props) {
     errorTextValue ? h(C.Notice, { h: h, kind: "error", text: errorTextValue }) : null,
     h(
       "div",
-      { className: "wbdt-enc-grid" },
+      { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
       h(
         "section",
         { className: "wbdt-enc-panel" },

@@ -144,8 +144,44 @@ module.exports = baseStyles(PREFIX).concat([
   ".wbdt-ts-input{width:100%;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;padding:7px 10px;font-family:" + MONO + ";font-size:13px;outline:none}",
   ".wbdt-ts-input:focus-visible{border-color:var(--wb-accent)}",
 
-  // ---- 窄屏：侧栏收成顶部一条，双栏回落单列 ----
-  ":where([data-wb-lt860]) .wbdt-root{flex-direction:column}:where([data-wb-lt860]) .wbdt-rail{width:100%;flex:0 0 auto;max-height:190px;border-right:0;border-bottom:1px solid var(--wb-border)}:where([data-wb-lt860]) .wbdt-rail-head{padding:10px 12px 6px}:where([data-wb-lt860]) .wbdt-rail-sub{display:none}:where([data-wb-lt860]) .wbdt-panes{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-enc-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-rsa-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-unit{padding:8px 10px 10px}",
+  // ---- 窄屏 v2：清单页 / 工具页 / 执行条 / 状态条 ----
+  // 结构差异只由壳的变体决定（这里没有一条媒体查询或容器查询改布局）。
+  ".wbdt-page{flex-direction:column;align-items:stretch;min-height:0}",
+  // rail 双栏壳（mid/wide）要横排：左 rail 右主区；清单/工具页仍是纵向。
+  ".wbdt-root.is-rail{flex-direction:row}",
+  ".wbdt-screen{display:flex;flex-direction:column;flex:1;min-height:0}",
+  ".wbdt-top{display:flex;align-items:center;gap:2px;padding:6px 6px 6px 2px;border-bottom:1px solid var(--wb-line);flex:none;min-height:48px}",
+  ".wbdt-top-titles{display:flex;flex-direction:column;gap:1px;min-width:0;padding-left:4px}",
+  ".wbdt-top-title{font-size:15px;font-weight:600;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbdt-top-sub{font-size:11.5px;color:var(--wb-muted);line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbdt-top-grow{flex:1;min-width:0}",
+  ".wbdt-list-scroll{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto;padding:8px 10px 16px}",
+  ".wbdt-list-search{width:100%;height:34px;flex:none;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;padding:0 10px;font:inherit;font-size:13px;outline:none}",
+  ".wbdt-list-search:focus-visible{border-color:var(--wb-accent)}",
+  ".wbdt-list{display:flex;flex-direction:column;gap:8px}",
+  ".wbdt-list.is-two .wbcard-group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}",
+  ".wbdt-list.is-two .wbcard-group-head{grid-column:1 / -1}",
+  ".wbdt-tcard{padding:8px 10px}",
+  ".wbdt-tcard.is-on{box-shadow:inset 0 0 0 1.5px var(--wb-accent)}",
+  ".wbdt-tcard-title{display:inline-flex;align-items:center;gap:6px;min-width:0}",
+  ".wbdt-tcard-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbdt-tcard-desc{display:block;font-size:12px;color:var(--wb-muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbdt-tool-scroll{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}",
+  ".wbdt-tool-holder{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 10px 10px}",
+  ".wbdt-status{flex:none;border-bottom:1px solid var(--wb-line)}",
+  ".wbdt-status .wbstate{padding:14px 12px;gap:2px}",
+  ".wbdt-about{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
+  ".wbdt-about-text{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);line-height:1.5}",
+  ".wbdt-runbar-top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
+  ".wbdt-runbar-hint{flex:1;min-width:0;font-size:12px;color:var(--wb-muted)}",
+  // 输入与结果上下堆叠（中档与两个窄档）：类由单元按 props.stacked 挂，不由查询改。
+  ".wbdt-panes.is-stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}",
+  ".wbdt-enc-grid.is-stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}",
+  ".wbdt-rsa-grid.is-stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}",
+  // 中档 rail 收窄；宽档保持原宽度。
+  ".wbdt-root.is-mid .wbdt-rail{width:196px;flex:0 0 196px}",
+  ".wbdt-root.is-mid .wbdt-rail-desc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbdt-root.is-mid .wbdt-main-head{padding:10px 14px 6px}",
   // ---- bcrypt / 密码生成器 ----
   ".wbdt-bcrypt-check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:2px}",
   ".wbdt-bcrypt-input{flex:1 1 220px;min-width:0;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:6px 9px;font-family:" + MONO + ";font-size:12px;outline:none}",
@@ -161,5 +197,4 @@ module.exports = baseStyles(PREFIX).concat([
   ".wbdt-delim-input{width:74px;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:5px 8px;font-family:" + MONO + ";font-size:12px;outline:none}",
   ".wbdt-delim-input:focus-visible{border-color:var(--wb-accent)}",
 
-  ":where([data-wb-lt640]) .wbdt-btn-text{display:none}:where([data-wb-lt640]) .wbdt-btn{padding:5px 8px}:where([data-wb-lt640]) .wbdt-editor-foot{font-size:10px}:where([data-wb-lt640]) .wbdt-toolbar-sep{display:none}",
-].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []));
+].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []).concat(require("../../../lib/card-list.cjs").styles).concat(require("../../../lib/state-panel.cjs").styles).concat(require("../../../lib/sticky-bar.cjs").styles));

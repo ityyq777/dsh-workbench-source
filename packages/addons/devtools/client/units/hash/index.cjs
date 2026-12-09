@@ -8,6 +8,7 @@
 var React = require("react");
 var digests = require("./digests.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var C = require("../../ui/common.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
@@ -22,23 +23,23 @@ module.exports = function Hash(props) {
   var T = i18n.pick(props.lang === "en" ? "en" : "zh");
   var Icon = ui.Icon;
 
-  var modeState = React.useState("hash");
+  var modeState = session.useStored(React, "hash.modeState", "hash");
   var mode = modeState[0];
   var setMode = modeState[1];
 
-  var textState = React.useState("");
+  var textState = session.useStored(React, "hash.textState", "");
   var text = textState[0];
   var setText = textState[1];
 
-  var keyState = React.useState("");
+  var keyState = session.useStored(React, "hash.keyState", "");
   var key = keyState[0];
   var setKey = keyState[1];
 
-  var encState = React.useState("hex");
+  var encState = session.useStored(React, "hash.encState", "hex");
   var encoding = encState[0];
   var setEncoding = encState[1];
 
-  var rowsState = React.useState([]);
+  var rowsState = session.useStored(React, "hash.rowsState", []);
   var rows = rowsState[0];
   var setRows = rowsState[1];
 

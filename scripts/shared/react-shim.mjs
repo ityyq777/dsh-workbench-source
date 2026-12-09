@@ -8,24 +8,61 @@
 // Deterministic element renderer with hook/effect cleanup and explicit event handlers.
 export function createReact() {
   const rt = {
-    hooks: [],
-    idx: 0,
+    frames: [],
+    frameIdx: 0,
+    cur: null,
     dirty: false,
     effects: [],
+
     pending: [],
     Component: null,
     props: null,
     tree: null,
   };
 
+  // 旧测试脚本（test-data-ui 等）按 rt.hooks 逐个跑 cleanup；新垫片把 effect 记录
+  // 存在各帧的 fx 里，这里拍平兼容，读作「当前所有 effect 记录」。
+  Object.defineProperty(rt, "hooks", {
+    get() {
+      const out = [];
+      for (const f of rt.frames) {
+        if (!f || !f.fx) continue;
+        for (const k of Object.keys(f.fx)) out.push(f.fx[k]);
+      }
+      return out;
+    },
+  });
+
+  // 每个函数组件实例一份 hook 槽：槽位按「组件调用顺序」定帧，兄弟组件之间不会互相覆盖。
+  // 之前所有组件共用一个槽数组，devtools 工具单元里的 useCallback 会读到别的组件的 useState 值。
+  function frameAt(n) {
+    if (!rt.frames[n]) rt.frames[n] = { hooks: [], idx: 0 };
+    return rt.frames[n];
+  }
+  // 测试里偶尔会在 mount 之外直接展开函数组件（如 sticky-bar.test 的 flat），
+  // 此时没有当前帧，兜底用 0 号帧，避免读 null 抛错；mount 路径不受影响。
+  function curFrame() {
+    return rt.cur || frameAt(0);
+  }
   function slot(init) {
-    const i = rt.idx++;
-    if (!(i in rt.hooks)) rt.hooks[i] = init;
+    const f = curFrame();
+    const i = f.idx++;
+    if (!(i in f.hooks)) f.hooks[i] = init;
     return i;
   }
 
   function schedule() {
     rt.dirty = true;
+  }
+
+  function hookSet(f, i) {
+    return (next) => {
+      const cur = f.hooks[i].v;
+      const val = typeof next === "function" ? next(cur) : next;
+      if (val === cur) return;
+      f.hooks[i].v = val;
+      schedule();
+    };
   }
 
   const React = {
@@ -54,42 +91,37 @@ export function createReact() {
     useContext: () => ({}),
     useId: () => "id",
     useState(initial) {
+      const f = curFrame();
       const i = slot({ v: typeof initial === "function" ? initial() : initial });
-      const set = (next) => {
-        const cur = rt.hooks[i].v;
-        const val = typeof next === "function" ? next(cur) : next;
-        if (val === cur) return;
-        rt.hooks[i].v = val;
-        schedule();
-      };
-      return [rt.hooks[i].v, set];
+      return [f.hooks[i].v, hookSet(f, i)];
     },
     useRef(initial) {
       const i = slot({ v: { current: initial } });
-      return rt.hooks[i].v;
+      return curFrame().hooks[i].v;
     },
     useMemo(fn) {
       const i = slot({ v: fn() });
-      return rt.hooks[i].v;
+      return curFrame().hooks[i].v;
     },
     useCallback(fn) {
       const i = slot({ v: fn });
-      return rt.hooks[i].v;
+      return curFrame().hooks[i].v;
     },
     // store 订阅改走 useSyncExternalStore：桩里直接取快照，订阅本身不驱动重渲染。
     useSyncExternalStore(_sub, get) {
       return get();
     },
     useEffect(fn, deps) {
-      const i = rt.idx++;
-      const prev = rt.hooks[i];
+      const f = curFrame();
+      const i = f.idx++;
+      const prev = f.fx && f.fx[i];
       const changed =
         !prev ||
         !deps ||
         !prev.deps ||
         deps.length !== prev.deps.length ||
         deps.some((d, k) => d !== prev.deps[k]);
-      rt.effects.push({ i, fn, deps: deps || null, run: changed });
+      rt.effects.push({ frame: f, i, fn, deps: deps || null, run: changed });
     },
   };
 
@@ -115,7 +147,17 @@ export function createReact() {
     if (Array.isArray(node)) return node.map(expand);
     if (node === null || node === undefined || typeof node !== "object") return node;
     if (typeof node.type === "function") {
-      return expand(node.type(Object.assign({}, node.props)));
+      // 每个函数组件占一帧 hook 槽；帧号按序遍历，树形稳定时跨渲染稳定。
+      const prev = rt.cur;
+      rt.cur = frameAt(rt.frameIdx++);
+      rt.cur.idx = 0;
+      let out;
+      try {
+        out = node.type(Object.assign({}, node.props));
+      } finally {
+        rt.cur = prev;
+      }
+      return expand(out);
     }
     const children = (node.children || []).map(expand);
     if (children.length === (node.children || []).length && children.every((c, i) => c === node.children[i])) return node;
@@ -128,15 +170,25 @@ export function createReact() {
     let guard = 0;
     do {
       rt.dirty = false;
-      rt.idx = 0;
+      rt.frameIdx = 0;
       rt.effects = [];
-      rt.tree = expand(Component(props));
+      const rootFrame = frameAt(rt.frameIdx++);
+      rootFrame.idx = 0;
+      rt.cur = rootFrame;
+      let rootTree = null;
+      try {
+        rootTree = Component(props);
+      } finally {
+        rt.cur = null;
+      }
+      rt.tree = expand(rootTree);
       // 先把 effect 挂起来，再统一执行变更过的
       const runNow = rt.effects.filter((e) => e.run);
       for (const e of runNow) {
-        const prev = rt.hooks[e.i];
+        e.frame.fx = e.frame.fx || {};
+        const prev = e.frame.fx[e.i];
         if (prev && typeof prev.cleanup === "function") prev.cleanup();
-        rt.hooks[e.i] = { deps: e.deps, cleanup: e.fn() };
+        e.frame.fx[e.i] = { deps: e.deps, cleanup: e.fn() };
       }
       // effect 里常见的 setState 已经通过 schedule 置 dirty
     } while (rt.dirty && ++guard < 60);

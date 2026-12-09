@@ -8,6 +8,7 @@
 var React = require("react");
 var api = require("./openssl.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var C = require("../../ui/common.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
@@ -20,25 +21,26 @@ var MODES = [
 module.exports = function Aes(props) {
   var h = props.h || React.createElement;
   var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+  var stacked = !!props.stacked;
   var Icon = ui.Icon;
 
-  var algoState = React.useState("aes-256-cbc");
+  var algoState = session.useStored(React, "aes.algoState", "aes-256-cbc");
   var algoId = algoState[0];
   var setAlgo = algoState[1];
 
-  var modeState = React.useState("encrypt");
+  var modeState = session.useStored(React, "aes.modeState", "encrypt");
   var mode = modeState[0];
   var setMode = modeState[1];
 
-  var pwState = React.useState("");
+  var pwState = session.useStored(React, "aes.pwState", "");
   var password = pwState[0];
   var setPassword = pwState[1];
 
-  var inputState = React.useState("");
+  var inputState = session.useStored(React, "aes.inputState", "");
   var input = inputState[0];
   var setInput = inputState[1];
 
-  var outState = React.useState("");
+  var outState = session.useStored(React, "aes.outState", "");
   var output = outState[0];
   var setOutput = outState[1];
 
@@ -65,6 +67,7 @@ module.exports = function Aes(props) {
         };
       }
       setBusy(true);
+      if (typeof props.onStatus === "function") props.onStatus({ state: "running" });
       var timer = setTimeout(function () {
         var pending = mode === "encrypt" ? api.encrypt(algoId, password, input) : api.decrypt(algoId, password, input);
         pending.then(function (result) {
@@ -73,9 +76,11 @@ module.exports = function Aes(props) {
           if (result.ok) {
             setOutput(result.text);
             setError("");
+            if (typeof props.onStatus === "function") props.onStatus(null);
           } else {
             setOutput("");
             setError(result.error === "empty-cipher" || result.error === "bad-padding" || result.error === "OperationError" ? T.aesBad : T.aesBad);
+            if (typeof props.onStatus === "function") props.onStatus({ state: "error", title: T.aesBad, description: T.aesNote });
           }
         });
       }, 250);
@@ -186,7 +191,7 @@ module.exports = function Aes(props) {
     error ? h(C.Notice, { h: h, kind: "error", text: error }) : null,
     h(
       "div",
-      { className: "wbdt-enc-grid" },
+      { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
       h(
         "section",
         { className: "wbdt-enc-panel" },

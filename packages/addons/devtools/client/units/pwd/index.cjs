@@ -5,6 +5,7 @@
 var React = require("react");
 var gen = require("./gen.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var C = require("../../ui/common.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
@@ -21,15 +22,15 @@ module.exports = function Pwd(props) {
   var T = i18n.pick(props.lang === "en" ? "en" : "zh");
   var Icon = ui.Icon;
 
-  var lengthState = React.useState(16);
+  var lengthState = session.useStored(React, "pwd.lengthState", 16);
   var length = lengthState[0];
   var setLength = lengthState[1];
 
-  var optsState = React.useState({ lower: true, upper: true, digits: true, symbols: false });
+  var optsState = session.useStored(React, "pwd.optsState", { lower: true, upper: true, digits: true, symbols: false });
   var opts = optsState[0];
   var setOpts = optsState[1];
 
-  var resultState = React.useState(null);
+  var resultState = session.useStored(React, "pwd.resultState", null);
   var result = resultState[0];
   var setResult = resultState[1];
 
@@ -83,6 +84,8 @@ module.exports = function Pwd(props) {
     );
   });
 
+  session.setRunner("pwd", make, T.pwdGenerate);
+
   return h(
     "div",
     { className: "wbdt-pwd" },
@@ -108,11 +111,10 @@ module.exports = function Pwd(props) {
       ),
       h("div", { className: "wbdt-pwd-switches" }, switches),
       h("div", { className: "wbdt-toolbar-grow" }),
-      h(
-        C.Btn,
-        { h: h, kind: "primary", onClick: make, title: T.pwdGenerate },
-        T.pwdGenerate,
-      ),
+      // 底条模式下由壳的底条出一个「执行」，单元不再画第二个主按钮。
+      props.bar
+        ? null
+        : h(C.Btn, { h: h, kind: "primary", onClick: make, title: T.pwdGenerate }, T.pwdGenerate),
       h(
         C.Btn,
         { h: h, kind: "ghost", disabled: !result || !result.ok, title: T.copy, onClick: copyResult },

@@ -14,6 +14,13 @@ injectStyles({ id: "wbdt-styles", css: styles, addon: "wb-addon-devtools" });
 
 var ADDON_ID = "wb-addon-devtools";
 
+// 四档壳：每档一个独立组件，壳里只读 props.variant 与 display 字段，不做宽度判断。
+// 声明顺序 = 从宽到窄，最窄的写最后（同组谓词下后写者胜，500 宽才会落到最窄档）。
+var ToolsWide = withHost(require("./views/tools/shell-wide.cjs").ToolsWide);
+var ToolsMid = withHost(require("./views/tools/shell-mid.cjs").ToolsMid);
+var ToolsCompact = withHost(require("./views/tools/shell-compact.cjs").ToolsCompact);
+var ToolsNarrow = withHost(require("./views/tools/shell-narrow.cjs").ToolsNarrow);
+
 /** 视图统一拿 h/React/lang，单元自己按需再取 props。 */
 function withHost(Inner) {
   return function Wrapped(props) {
@@ -23,6 +30,9 @@ function withHost(Inner) {
       t: props.t,
       viewParams: props.viewParams,
       onNavigate: props.onNavigate,
+      display: props.display,
+      variant: props.variant,
+      density: props.density,
       h: React.createElement,
       React: React,
     });
@@ -39,8 +49,13 @@ function definition() {
         id: "tools",
         icon: ui.tabIcon("braces"),
         title: { zh: "开发者工具", en: "Dev Tools" },
-        component: withHost(require("./views/tools.cjs")),
+        component: ToolsWide,
         keepAlive: true,
+        display: [
+          { id: "mid", when: { maxWidth: 899 }, component: ToolsMid },
+          { id: "compact", when: { maxWidth: 759 }, component: ToolsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: ToolsNarrow },
+        ],
       },
     ],
   };

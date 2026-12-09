@@ -8,6 +8,7 @@ var React = require("react");
 var xml = require("./xml.cjs");
 var C = require("../../ui/common.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
 
@@ -17,11 +18,12 @@ module.exports = function XmlUnit(props) {
   var h = props.h || React.createElement;
   var lang = props.lang === "en" ? "en" : "zh";
   var T = i18n.pick(lang);
+  var stacked = !!props.stacked;
   var Icon = ui.Icon;
 
-  var [text, setText] = React.useState("");
-  var [mode, setMode] = React.useState("format");
-  var [indent, setIndent] = React.useState("2");
+  var [text, setText] = session.useStored(React, "xml.text", "");
+  var [mode, setMode] = session.useStored(React, "xml.mode", "format");
+  var [indent, setIndent] = session.useStored(React, "xml.indent", "2");
   var [copied, setCopied] = React.useState("");
 
   var result = React.useMemo(
@@ -124,7 +126,7 @@ module.exports = function XmlUnit(props) {
     result.ok ? null : h(C.Notice, { h: h, kind: "error", text: T.xmlBad + errorText }),
     h(
       "div",
-      { className: "wbdt-enc-grid" },
+      { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
       h(
         "section",
         { className: "wbdt-enc-panel" },

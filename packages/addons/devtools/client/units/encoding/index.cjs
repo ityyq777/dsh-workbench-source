@@ -7,6 +7,7 @@ var React = require("react");
 var codec = require("./codec.cjs");
 var C = require("../../ui/common.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
 
@@ -16,11 +17,12 @@ module.exports = function EncodingUnit(props) {
   var h = props.h || React.createElement;
   var lang = props.lang === "en" ? "en" : "zh";
   var T = i18n.pick(lang);
+  var stacked = !!props.stacked;
   var Icon = ui.Icon;
 
-  var [codecId, setCodecId] = React.useState("url");
-  var [direction, setDirection] = React.useState("encode");
-  var [text, setText] = React.useState("");
+  var [codecId, setCodecId] = session.useStored(React, "encoding.codecId", "url");
+  var [direction, setDirection] = session.useStored(React, "encoding.direction", "encode");
+  var [text, setText] = session.useStored(React, "encoding.text", "");
   var [copied, setCopied] = React.useState("");
 
   var labelOf = {
@@ -107,7 +109,7 @@ module.exports = function EncodingUnit(props) {
       : h(C.Notice, { h: h, kind: "error", text: T.encBad + (result.error ? "（" + result.error + "）" : "") }),
     h(
       "div",
-      { className: "wbdt-enc-grid" },
+      { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
       h(
         "section",
         { className: "wbdt-enc-panel" },

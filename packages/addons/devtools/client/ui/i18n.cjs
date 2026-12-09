@@ -206,6 +206,26 @@ var ZH = {
   convSourceText: "源文本",
   convTargets: "可转换为",
   convNote: "六种格式共用同一个转换内核：左侧选源格式，右侧点目标格式就能看到结果；表格类格式可切换首行表头与分隔符。",
+  // 窄屏 v2：清单 / 工具页 / 执行条 / 状态条
+  listTitle: "工具清单",
+  listSub: "10 个本地小工具，点一个进入全屏",
+  listCount: "%s 个工具",
+  back: "返回",
+  backToList: "回到工具清单",
+  more: "更多",
+  run: "执行",
+  running: "正在计算…",
+  runFail: "执行失败",
+  retry: "重试",
+  about: "关于这些工具",
+  aboutText: "全部计算在本机浏览器内完成，不上传、不保存、不留历史。",
+  toolEmpty: "这个工具还没有内容",
+  toolError: "这个工具出错了",
+  unsupportedTitle: "这个工具需要更宽的窗口",
+  unsupportedText: "它要同时看两块实时内容，请在 900px 以上的窗口里使用。",
+  scrollHint: "输出区可上下滚动",
+  foldInput: "输入",
+  foldOutput: "结果",
 };
 
 var EN = {
@@ -411,6 +431,26 @@ var EN = {
   convSourceText: "Source text",
   convTargets: "Convert to",
   convNote: "All six formats share one conversion core. Pick a source format on the left, then click a target format on the right; table formats support header and delimiter options.",
+  // Narrow-screen v2: list / tool page / run bar / status strip
+  listTitle: "Tools",
+  listSub: "Ten local utilities — tap one to open it full screen",
+  listCount: "%s tools",
+  back: "Back",
+  backToList: "Back to tools",
+  more: "More",
+  run: "Run",
+  running: "Computing…",
+  runFail: "Run failed",
+  retry: "Retry",
+  about: "About these tools",
+  aboutText: "Everything is computed in this browser — nothing is uploaded, stored or logged.",
+  toolEmpty: "Nothing here yet",
+  toolError: "This tool failed",
+  unsupportedTitle: "This tool needs a wider window",
+  unsupportedText: "It shows two live panes side by side — use a window 900px or wider.",
+  scrollHint: "Output scrolls here",
+  foldInput: "Input",
+  foldOutput: "Result",
 };
 
 function pick(lang) {

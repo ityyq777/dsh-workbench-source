@@ -1120,17 +1120,117 @@ var init_hash = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
+var chevron_left_exports = {};
+__export(chevron_left_exports, {
+  __iconData: () => __iconData27,
+  default: () => ChevronLeft
+});
+var __iconData27, ChevronLeft;
+var init_chevron_left = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
+    init_createLucideIcon();
+    __iconData27 = {
+      name: "chevron-left",
+      size: 24,
+      node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
+    };
+    __iconData27.node;
+    ChevronLeft = createLucideIcon(__iconData27);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+var ellipsis_exports = {};
+__export(ellipsis_exports, {
+  __iconData: () => __iconData28,
+  default: () => Ellipsis
+});
+var __iconData28, Ellipsis;
+var init_ellipsis = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
+    init_createLucideIcon();
+    __iconData28 = {
+      name: "ellipsis",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
+        ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
+        ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
+      ],
+      aliases: ["more-horizontal"]
+    };
+    __iconData28.node;
+    Ellipsis = createLucideIcon(__iconData28);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
+var play_exports = {};
+__export(play_exports, {
+  __iconData: () => __iconData29,
+  default: () => Play
+});
+var __iconData29, Play;
+var init_play = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
+    init_createLucideIcon();
+    __iconData29 = {
+      name: "play",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
+            key: "10ikf1"
+          }
+        ]
+      ]
+    };
+    __iconData29.node;
+    Play = createLucideIcon(__iconData29);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
+var list_exports = {};
+__export(list_exports, {
+  __iconData: () => __iconData30,
+  default: () => List
+});
+var __iconData30, List;
+var init_list = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
+    init_createLucideIcon();
+    __iconData30 = {
+      name: "list",
+      size: 24,
+      node: [
+        ["path", { d: "M3 5h.01", key: "18ugdj" }],
+        ["path", { d: "M3 12h.01", key: "nlz23k" }],
+        ["path", { d: "M3 19h.01", key: "noohij" }],
+        ["path", { d: "M8 5h13", key: "1pao27" }],
+        ["path", { d: "M8 12h13", key: "1za7za" }],
+        ["path", { d: "M8 19h13", key: "m83p4d" }]
+      ]
+    };
+    __iconData30.node;
+    List = createLucideIcon(__iconData30);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/dice-5.mjs
 var dice_5_exports = {};
 __export(dice_5_exports, {
-  __iconData: () => __iconData27,
+  __iconData: () => __iconData31,
   default: () => Dice5
 });
-var __iconData27, Dice5;
+var __iconData31, Dice5;
 var init_dice_5 = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/dice-5.mjs"() {
     init_createLucideIcon();
-    __iconData27 = {
+    __iconData31 = {
       name: "dice-5",
       size: 24,
       node: [
@@ -1142,22 +1242,22 @@ var init_dice_5 = __esm({
         ["path", { d: "M12 12h.01", key: "1mp3jc" }]
       ]
     };
-    __iconData27.node;
-    Dice5 = createLucideIcon(__iconData27);
+    __iconData31.node;
+    Dice5 = createLucideIcon(__iconData31);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table.mjs
 var table_exports = {};
 __export(table_exports, {
-  __iconData: () => __iconData28,
+  __iconData: () => __iconData32,
   default: () => Table
 });
-var __iconData28, Table;
+var __iconData32, Table;
 var init_table = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData32 = {
       name: "table",
       size: 24,
       node: [
@@ -1167,22 +1267,22 @@ var init_table = __esm({
         ["path", { d: "M3 15h18", key: "5xshup" }]
       ]
     };
-    __iconData28.node;
-    Table = createLucideIcon(__iconData28);
+    __iconData32.node;
+    Table = createLucideIcon(__iconData32);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file-text.mjs
 var file_text_exports = {};
 __export(file_text_exports, {
-  __iconData: () => __iconData29,
+  __iconData: () => __iconData33,
   default: () => FileText
 });
-var __iconData29, FileText;
+var __iconData33, FileText;
 var init_file_text = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file-text.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData33 = {
       name: "file-text",
       size: 24,
       node: [
@@ -1199,22 +1299,22 @@ var init_file_text = __esm({
         ["path", { d: "M16 17H8", key: "z1uh3a" }]
       ]
     };
-    __iconData29.node;
-    FileText = createLucideIcon(__iconData29);
+    __iconData33.node;
+    FileText = createLucideIcon(__iconData33);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table-2.mjs
 var table_2_exports = {};
 __export(table_2_exports, {
-  __iconData: () => __iconData30,
+  __iconData: () => __iconData34,
   default: () => Table2
 });
-var __iconData30, Table2;
+var __iconData34, Table2;
 var init_table_2 = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table-2.mjs"() {
     init_createLucideIcon();
-    __iconData30 = {
+    __iconData34 = {
       name: "table-2",
       size: 24,
       node: [
@@ -1223,22 +1323,22 @@ var init_table_2 = __esm({
         ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", key: "h1oib" }]
       ]
     };
-    __iconData30.node;
-    Table2 = createLucideIcon(__iconData30);
+    __iconData34.node;
+    Table2 = createLucideIcon(__iconData34);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/lock.mjs
 var lock_exports = {};
 __export(lock_exports, {
-  __iconData: () => __iconData31,
+  __iconData: () => __iconData35,
   default: () => Lock
 });
-var __iconData31, Lock;
+var __iconData35, Lock;
 var init_lock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/lock.mjs"() {
     init_createLucideIcon();
-    __iconData31 = {
+    __iconData35 = {
       name: "lock",
       size: 24,
       node: [
@@ -1246,22 +1346,22 @@ var init_lock = __esm({
         ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
       ]
     };
-    __iconData31.node;
-    Lock = createLucideIcon(__iconData31);
+    __iconData35.node;
+    Lock = createLucideIcon(__iconData35);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/key-round.mjs
 var key_round_exports = {};
 __export(key_round_exports, {
-  __iconData: () => __iconData32,
+  __iconData: () => __iconData36,
   default: () => KeyRound
 });
-var __iconData32, KeyRound;
+var __iconData36, KeyRound;
 var init_key_round = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/key-round.mjs"() {
     init_createLucideIcon();
-    __iconData32 = {
+    __iconData36 = {
       name: "key-round",
       size: 24,
       node: [
@@ -1275,8 +1375,8 @@ var init_key_round = __esm({
         ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor", key: "w0ekpg" }]
       ]
     };
-    __iconData32.node;
-    KeyRound = createLucideIcon(__iconData32);
+    __iconData36.node;
+    KeyRound = createLucideIcon(__iconData36);
   }
 });
 
@@ -1314,6 +1414,10 @@ var require_icons2 = __commonJS({
         "file-down": (init_file_down(), __toCommonJS(file_down_exports)).default,
         code: (init_code(), __toCommonJS(code_exports)).default,
         hash: (init_hash(), __toCommonJS(hash_exports)).default,
+        "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default,
+        "more-horizontal": (init_ellipsis(), __toCommonJS(ellipsis_exports)).default,
+        play: (init_play(), __toCommonJS(play_exports)).default,
+        list: (init_list(), __toCommonJS(list_exports)).default,
         dice: (init_dice_5(), __toCommonJS(dice_5_exports)).default,
         table: (init_table(), __toCommonJS(table_exports)).default,
         "file-text": (init_file_text(), __toCommonJS(file_text_exports)).default,
@@ -1356,6 +1460,180 @@ var require_client_common = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
+  }
+});
+
+// wb-shared:card-list
+var require_card_list = __commonJS({
+  "wb-shared:card-list"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["card-list"];
+  }
+});
+
+// packages/addons/lib/skeleton.cjs
+var require_skeleton = __commonJS({
+  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    module2.exports = function createSkeleton(options) {
+      var opts = options || {};
+      var prefix = opts.prefix;
+      var text = opts.text || function(lang) {
+        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+      };
+      return function Skeleton(props) {
+        var label = props.label || text(props.lang);
+        return h(
+          "div",
+          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
+          h("span", { className: prefix + "-sr" }, label),
+          [0, 1, 2].map(function(i) {
+            return h(
+              "div",
+              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
+              h("div", { className: prefix + "-sk" }),
+              h("div", { className: prefix + "-sk" }),
+              h("div", { className: prefix + "-sk" })
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/state-panel.cjs
+var require_state_panel = __commonJS({
+  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
+    "use strict";
+    var createSkeleton = require_skeleton();
+    var STYLES = [
+      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
+      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
+      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
+      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
+      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
+      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
+      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
+      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
+      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
+      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
+    ].join("\n");
+    var TEXT = {
+      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
+      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
+      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+    };
+    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
+    var SKELETONS = {};
+    function skeletonFor(prefix) {
+      var name = prefix || "wbsp";
+      if (!SKELETONS[name]) {
+        SKELETONS[name] = createSkeleton({
+          prefix: name,
+          text: function(lang) {
+            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+          }
+        });
+      }
+      return SKELETONS[name];
+    }
+    function StatePanel(props) {
+      var h = props.h;
+      var kind = KINDS[props.kind] ? props.kind : "empty";
+      var lang = props.lang === "en" ? "en" : "zh";
+      var pack = TEXT[kind];
+      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
+      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
+      if (kind === "skeleton") {
+        var Skeleton = skeletonFor(props.prefix);
+        return h("div", {
+          className: "wbstate" + (props.className ? " " + props.className : ""),
+          "data-kind": "skeleton",
+          role: "status",
+          "aria-busy": true,
+          "aria-label": props.label || title
+        }, h(Skeleton, { lang, label: props.label || title }));
+      }
+      var actions = [];
+      if (kind === "error" || kind === "offline") {
+        var retry = props.onRetry || props.onAction;
+        if (typeof retry === "function") {
+          actions.push(h("button", {
+            key: "retry",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: retry
+          }, props.retryLabel || pack.action[lang]));
+        }
+      }
+      if (!actions.length) {
+        if (props.action) actions.push(props.action);
+        else if (typeof props.onAction === "function") {
+          actions.push(h("button", {
+            key: "act",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: props.onAction
+          }, props.actionLabel || pack.action[lang]));
+        }
+      }
+      return h("div", {
+        className: "wbstate" + (props.className ? " " + props.className : ""),
+        "data-kind": kind,
+        role: kind === "error" ? "alert" : "status"
+      }, [
+        h(
+          "div",
+          { className: "wbstate-title", key: "title" },
+          kind === "offline" || kind === "locked" ? [h("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
+        ),
+        description ? h("div", { className: "wbstate-desc", key: "desc" }, description) : null,
+        actions.length ? h("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
+        props.children || null
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      KINDS,
+      TEXT,
+      skeletonFor,
+      StatePanel
+    };
+  }
+});
+
+// wb-shared:sticky-bar
+var require_sticky_bar = __commonJS({
+  "wb-shared:sticky-bar"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["sticky-bar"];
   }
 });
 
@@ -1492,8 +1770,44 @@ var require_styles = __commonJS({
       ".wbdt-ts-value{font-family:" + MONO + ";font-size:13px;user-select:text;word-break:break-all}",
       ".wbdt-ts-input{width:100%;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;padding:7px 10px;font-family:" + MONO + ";font-size:13px;outline:none}",
       ".wbdt-ts-input:focus-visible{border-color:var(--wb-accent)}",
-      // ---- 窄屏：侧栏收成顶部一条，双栏回落单列 ----
-      ":where([data-wb-lt860]) .wbdt-root{flex-direction:column}:where([data-wb-lt860]) .wbdt-rail{width:100%;flex:0 0 auto;max-height:190px;border-right:0;border-bottom:1px solid var(--wb-border)}:where([data-wb-lt860]) .wbdt-rail-head{padding:10px 12px 6px}:where([data-wb-lt860]) .wbdt-rail-sub{display:none}:where([data-wb-lt860]) .wbdt-panes{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-enc-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-rsa-grid{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt860]) .wbdt-unit{padding:8px 10px 10px}",
+      // ---- 窄屏 v2：清单页 / 工具页 / 执行条 / 状态条 ----
+      // 结构差异只由壳的变体决定（这里没有一条媒体查询或容器查询改布局）。
+      ".wbdt-page{flex-direction:column;align-items:stretch;min-height:0}",
+      // rail 双栏壳（mid/wide）要横排：左 rail 右主区；清单/工具页仍是纵向。
+      ".wbdt-root.is-rail{flex-direction:row}",
+      ".wbdt-screen{display:flex;flex-direction:column;flex:1;min-height:0}",
+      ".wbdt-top{display:flex;align-items:center;gap:2px;padding:6px 6px 6px 2px;border-bottom:1px solid var(--wb-line);flex:none;min-height:48px}",
+      ".wbdt-top-titles{display:flex;flex-direction:column;gap:1px;min-width:0;padding-left:4px}",
+      ".wbdt-top-title{font-size:15px;font-weight:600;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbdt-top-sub{font-size:11.5px;color:var(--wb-muted);line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbdt-top-grow{flex:1;min-width:0}",
+      ".wbdt-list-scroll{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto;padding:8px 10px 16px}",
+      ".wbdt-list-search{width:100%;height:34px;flex:none;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;padding:0 10px;font:inherit;font-size:13px;outline:none}",
+      ".wbdt-list-search:focus-visible{border-color:var(--wb-accent)}",
+      ".wbdt-list{display:flex;flex-direction:column;gap:8px}",
+      ".wbdt-list.is-two .wbcard-group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}",
+      ".wbdt-list.is-two .wbcard-group-head{grid-column:1 / -1}",
+      ".wbdt-tcard{padding:8px 10px}",
+      ".wbdt-tcard.is-on{box-shadow:inset 0 0 0 1.5px var(--wb-accent)}",
+      ".wbdt-tcard-title{display:inline-flex;align-items:center;gap:6px;min-width:0}",
+      ".wbdt-tcard-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbdt-tcard-desc{display:block;font-size:12px;color:var(--wb-muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbdt-tool-scroll{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}",
+      ".wbdt-tool-holder{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 10px 10px}",
+      ".wbdt-status{flex:none;border-bottom:1px solid var(--wb-line)}",
+      ".wbdt-status .wbstate{padding:14px 12px;gap:2px}",
+      ".wbdt-about{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wbdt-about-text{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);line-height:1.5}",
+      ".wbdt-runbar-top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wbdt-runbar-hint{flex:1;min-width:0;font-size:12px;color:var(--wb-muted)}",
+      // 输入与结果上下堆叠（中档与两个窄档）：类由单元按 props.stacked 挂，不由查询改。
+      ".wbdt-panes.is-stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}",
+      ".wbdt-enc-grid.is-stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}",
+      ".wbdt-rsa-grid.is-stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}",
+      // 中档 rail 收窄；宽档保持原宽度。
+      ".wbdt-root.is-mid .wbdt-rail{width:196px;flex:0 0 196px}",
+      ".wbdt-root.is-mid .wbdt-rail-desc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbdt-root.is-mid .wbdt-main-head{padding:10px 14px 6px}",
       // ---- bcrypt / 密码生成器 ----
       ".wbdt-bcrypt-check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:2px}",
       ".wbdt-bcrypt-input{flex:1 1 220px;min-width:0;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:6px 9px;font-family:" + MONO + ";font-size:12px;outline:none}",
@@ -1507,9 +1821,8 @@ var require_styles = __commonJS({
       ".wbdt-pwd-meta .wbdt-pill-medium{color:var(--wb-warn);border-color:var(--wb-warn)}",
       ".wbdt-pwd-meta .wbdt-pill-strong{color:var(--wb-ok);border-color:var(--wb-ok)}",
       ".wbdt-delim-input{width:74px;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:5px 8px;font-family:" + MONO + ";font-size:12px;outline:none}",
-      ".wbdt-delim-input:focus-visible{border-color:var(--wb-accent)}",
-      ":where([data-wb-lt640]) .wbdt-btn-text{display:none}:where([data-wb-lt640]) .wbdt-btn{padding:5px 8px}:where([data-wb-lt640]) .wbdt-editor-foot{font-size:10px}:where([data-wb-lt640]) .wbdt-toolbar-sep{display:none}"
-    ].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []));
+      ".wbdt-delim-input:focus-visible{border-color:var(--wb-accent)}"
+    ].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []).concat(require_card_list().styles).concat(require_state_panel().styles).concat(require_sticky_bar().styles));
   }
 });
 
@@ -1526,6 +1839,163 @@ var require_inject_styles = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
+  }
+});
+
+// wb-shared:quick-menu
+var require_quick_menu = __commonJS({
+  "wb-shared:quick-menu"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["quick-menu"];
+  }
+});
+
+// packages/addons/devtools/client/ui/common.cjs
+var require_common = __commonJS({
+  "packages/addons/devtools/client/ui/common.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = require_client_common()("wbdt");
+  }
+});
+
+// packages/addons/devtools/client/ui/session.cjs
+var require_session = __commonJS({
+  "packages/addons/devtools/client/ui/session.cjs"(exports2, module2) {
+    "use strict";
+    var STATE = {
+      toolId: null,
+      query: "",
+      // 键 → 值：参数草稿、执行结果、执行中标记与错误文案，键形如 "bcrypt.text"。
+      values: /* @__PURE__ */ Object.create(null),
+      // 工具 id → 该工具注册的执行函数（单元渲染时写入，底条按钮调用）。
+      runners: /* @__PURE__ */ Object.create(null),
+      // 工具 id → 最近一次访问时间戳，用来决定哪些单元的实例要常驻。
+      visited: /* @__PURE__ */ Object.create(null),
+      // 工具 id → 执行状态 { state, title, description } ，null 表示无状态。
+      statuses: /* @__PURE__ */ Object.create(null)
+    };
+    var listeners = [];
+    function snapshot() {
+      return STATE;
+    }
+    function notify() {
+      listeners.slice().forEach(function(fn) {
+        if (typeof fn === "function") fn();
+      });
+    }
+    function subscribe(fn) {
+      listeners.push(fn);
+      return function() {
+        var index = listeners.indexOf(fn);
+        if (index >= 0) listeners.splice(index, 1);
+      };
+    }
+    function set(patch) {
+      if (!patch) return STATE;
+      Object.keys(patch).forEach(function(key) {
+        STATE[key] = patch[key];
+      });
+      notify();
+      return STATE;
+    }
+    function read(key, initial) {
+      return key in STATE.values ? STATE.values[key] : initial;
+    }
+    function write(key, value) {
+      STATE.values[key] = value;
+      return value;
+    }
+    function select(id) {
+      if (!id) return;
+      STATE.toolId = id;
+      STATE.visited[id] = Date.now();
+      notify();
+    }
+    function back() {
+      STATE.toolId = null;
+      notify();
+    }
+    function setQuery(query) {
+      STATE.query = String(query || "");
+      notify();
+    }
+    function setRunner(id, run, label) {
+      STATE.runners[id] = { run, label };
+    }
+    function runnerOf(id) {
+      return STATE.runners[id] || null;
+    }
+    function runTool(id) {
+      var runner = STATE.runners[id];
+      if (!runner || typeof runner.run !== "function") return false;
+      runner.run();
+      return true;
+    }
+    function setStatus(id, status) {
+      STATE.statuses[id] = status || null;
+      notify();
+    }
+    function statusOf(id) {
+      return STATE.statuses[id] || null;
+    }
+    function useStored(React2, key, initial) {
+      var pair = React2.useState(read(key, initial));
+      var value = pair[0];
+      var setValue = pair[1];
+      if (!(key in STATE.values)) write(key, value);
+      React2.useEffect(function() {
+        return subscribe(function() {
+          var next = read(key, value);
+          if (next !== value) setValue(next);
+        });
+      }, [key]);
+      return [
+        value,
+        function(next) {
+          var resolved = typeof next === "function" ? next(read(key, value)) : next;
+          write(key, resolved);
+          setValue(resolved);
+          notify();
+        }
+      ];
+    }
+    function useSession(React2) {
+      var tick = React2.useState(0);
+      var bump = tick[1];
+      React2.useEffect(function() {
+        return subscribe(function() {
+          bump(function(value) {
+            return value + 1;
+          });
+        });
+      }, []);
+      return STATE;
+    }
+    module2.exports = {
+      snapshot,
+      subscribe,
+      set,
+      read,
+      write,
+      select,
+      back,
+      setQuery,
+      setRunner,
+      runnerOf,
+      runTool,
+      setStatus,
+      statusOf,
+      useStored,
+      useSession
+    };
   }
 });
 
@@ -1735,7 +2205,27 @@ var require_i18n = __commonJS({
       convSource: "\u6E90\u683C\u5F0F",
       convSourceText: "\u6E90\u6587\u672C",
       convTargets: "\u53EF\u8F6C\u6362\u4E3A",
-      convNote: "\u516D\u79CD\u683C\u5F0F\u5171\u7528\u540C\u4E00\u4E2A\u8F6C\u6362\u5185\u6838\uFF1A\u5DE6\u4FA7\u9009\u6E90\u683C\u5F0F\uFF0C\u53F3\u4FA7\u70B9\u76EE\u6807\u683C\u5F0F\u5C31\u80FD\u770B\u5230\u7ED3\u679C\uFF1B\u8868\u683C\u7C7B\u683C\u5F0F\u53EF\u5207\u6362\u9996\u884C\u8868\u5934\u4E0E\u5206\u9694\u7B26\u3002"
+      convNote: "\u516D\u79CD\u683C\u5F0F\u5171\u7528\u540C\u4E00\u4E2A\u8F6C\u6362\u5185\u6838\uFF1A\u5DE6\u4FA7\u9009\u6E90\u683C\u5F0F\uFF0C\u53F3\u4FA7\u70B9\u76EE\u6807\u683C\u5F0F\u5C31\u80FD\u770B\u5230\u7ED3\u679C\uFF1B\u8868\u683C\u7C7B\u683C\u5F0F\u53EF\u5207\u6362\u9996\u884C\u8868\u5934\u4E0E\u5206\u9694\u7B26\u3002",
+      // 窄屏 v2：清单 / 工具页 / 执行条 / 状态条
+      listTitle: "\u5DE5\u5177\u6E05\u5355",
+      listSub: "10 \u4E2A\u672C\u5730\u5C0F\u5DE5\u5177\uFF0C\u70B9\u4E00\u4E2A\u8FDB\u5165\u5168\u5C4F",
+      listCount: "%s \u4E2A\u5DE5\u5177",
+      back: "\u8FD4\u56DE",
+      backToList: "\u56DE\u5230\u5DE5\u5177\u6E05\u5355",
+      more: "\u66F4\u591A",
+      run: "\u6267\u884C",
+      running: "\u6B63\u5728\u8BA1\u7B97\u2026",
+      runFail: "\u6267\u884C\u5931\u8D25",
+      retry: "\u91CD\u8BD5",
+      about: "\u5173\u4E8E\u8FD9\u4E9B\u5DE5\u5177",
+      aboutText: "\u5168\u90E8\u8BA1\u7B97\u5728\u672C\u673A\u6D4F\u89C8\u5668\u5185\u5B8C\u6210\uFF0C\u4E0D\u4E0A\u4F20\u3001\u4E0D\u4FDD\u5B58\u3001\u4E0D\u7559\u5386\u53F2\u3002",
+      toolEmpty: "\u8FD9\u4E2A\u5DE5\u5177\u8FD8\u6CA1\u6709\u5185\u5BB9",
+      toolError: "\u8FD9\u4E2A\u5DE5\u5177\u51FA\u9519\u4E86",
+      unsupportedTitle: "\u8FD9\u4E2A\u5DE5\u5177\u9700\u8981\u66F4\u5BBD\u7684\u7A97\u53E3",
+      unsupportedText: "\u5B83\u8981\u540C\u65F6\u770B\u4E24\u5757\u5B9E\u65F6\u5185\u5BB9\uFF0C\u8BF7\u5728 900px \u4EE5\u4E0A\u7684\u7A97\u53E3\u91CC\u4F7F\u7528\u3002",
+      scrollHint: "\u8F93\u51FA\u533A\u53EF\u4E0A\u4E0B\u6EDA\u52A8",
+      foldInput: "\u8F93\u5165",
+      foldOutput: "\u7ED3\u679C"
     };
     var EN = {
       addonTitle: "Dev Tools",
@@ -1939,7 +2429,27 @@ var require_i18n = __commonJS({
       convSource: "Source",
       convSourceText: "Source text",
       convTargets: "Convert to",
-      convNote: "All six formats share one conversion core. Pick a source format on the left, then click a target format on the right; table formats support header and delimiter options."
+      convNote: "All six formats share one conversion core. Pick a source format on the left, then click a target format on the right; table formats support header and delimiter options.",
+      // Narrow-screen v2: list / tool page / run bar / status strip
+      listTitle: "Tools",
+      listSub: "Ten local utilities \u2014 tap one to open it full screen",
+      listCount: "%s tools",
+      back: "Back",
+      backToList: "Back to tools",
+      more: "More",
+      run: "Run",
+      running: "Computing\u2026",
+      runFail: "Run failed",
+      retry: "Retry",
+      about: "About these tools",
+      aboutText: "Everything is computed in this browser \u2014 nothing is uploaded, stored or logged.",
+      toolEmpty: "Nothing here yet",
+      toolError: "This tool failed",
+      unsupportedTitle: "This tool needs a wider window",
+      unsupportedText: "It shows two live panes side by side \u2014 use a window 900px or wider.",
+      scrollHint: "Output scrolls here",
+      foldInput: "Input",
+      foldOutput: "Result"
     };
     function pick(lang) {
       return lang === "en" ? EN : ZH;
@@ -2935,14 +3445,6 @@ var require_editor = __commonJS({
   }
 });
 
-// packages/addons/devtools/client/ui/common.cjs
-var require_common = __commonJS({
-  "packages/addons/devtools/client/ui/common.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = require_client_common()("wbdt");
-  }
-});
-
 // wb-shared:clipboard
 var require_clipboard = __commonJS({
   "wb-shared:clipboard"(exports2, module2) {
@@ -2970,6 +3472,7 @@ var require_json = __commonJS({
     var Editor = require_editor();
     var C = require_common();
     var i18n = require_i18n();
+    var session = require_session();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
     function offsetToLine(text, offset) {
@@ -3001,20 +3504,21 @@ var require_json = __commonJS({
       var h = props.h || React2.createElement;
       var lang = props.lang === "en" ? "en" : "zh";
       var T = i18n.pick(lang);
+      var stacked = !!props.stacked;
       var Icon2 = ui2.Icon;
-      var textState = React2.useState("");
+      var textState = session.useStored(React2, "json.textState", "");
       var text = textState[0], setText = textState[1];
-      var modeState = React2.useState("lenient");
+      var modeState = session.useStored(React2, "json.modeState", "lenient");
       var mode = modeState[0], setMode = modeState[1];
-      var indentState = React2.useState(2);
+      var indentState = session.useStored(React2, "json.indentState", 2);
       var indent = indentState[0], setIndent = indentState[1];
-      var deferredState = React2.useState("");
+      var deferredState = session.useStored(React2, "json.deferredState", "");
       var deferred = deferredState[0], setDeferred = deferredState[1];
       var noticeState = React2.useState(null);
       var notice = noticeState[0], setNotice = noticeState[1];
       var repairOpenState = React2.useState(false);
       var repairOpen = repairOpenState[0], setRepairOpen = repairOpenState[1];
-      var copyState = React2.useState("");
+      var copyState = session.useStored(React2, "json.copyState", "");
       var copied = copyState[0], setCopied = copyState[1];
       var undoRef = React2.useRef([]);
       var redoRef = React2.useRef([]);
@@ -3341,7 +3845,7 @@ var require_json = __commonJS({
         repairPanel,
         h(
           "div",
-          { className: "wbdt-panes" },
+          { className: "wbdt-panes" + (stacked ? " is-stacked" : "") },
           h(
             "section",
             { className: "wbdt-pane" },
@@ -4563,6 +5067,7 @@ var require_convert = __commonJS({
     var model = require_model();
     var C = require_common();
     var i18n = require_i18n();
+    var session = require_session();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
     var PRESETS = [
@@ -4594,14 +5099,15 @@ var require_convert = __commonJS({
       var h = props.h || React2.createElement;
       var lang = props.lang === "en" ? "en" : "zh";
       var T = i18n.pick(lang);
+      var stacked = !!props.stacked;
       var Icon2 = ui2.Icon;
-      var [source, setSource] = React2.useState("json");
-      var [target, setTarget] = React2.useState("yaml");
-      var [text, setText] = React2.useState("");
-      var [deferred, setDeferred] = React2.useState("");
-      var [header, setHeader] = React2.useState(true);
-      var [preset, setPreset] = React2.useState(",");
-      var [custom, setCustom] = React2.useState("");
+      var [source, setSource] = session.useStored(React2, "convert.source", "json");
+      var [target, setTarget] = session.useStored(React2, "convert.target", "yaml");
+      var [text, setText] = session.useStored(React2, "convert.text", "");
+      var [deferred, setDeferred] = session.useStored(React2, "convert.deferred", "");
+      var [header, setHeader] = session.useStored(React2, "convert.header", true);
+      var [preset, setPreset] = session.useStored(React2, "convert.preset", ",");
+      var [custom, setCustom] = session.useStored(React2, "convert.custom", "");
       var [copied, setCopied] = React2.useState("");
       React2.useEffect(
         function() {
@@ -4742,7 +5248,7 @@ var require_convert = __commonJS({
         errorTextValue ? h(C.Notice, { h, kind: "error", text: errorTextValue }) : null,
         h(
           "div",
-          { className: "wbdt-enc-grid" },
+          { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
           h(
             "section",
             { className: "wbdt-enc-panel" },
@@ -4825,6 +5331,7 @@ var require_xml2 = __commonJS({
     var xml = require_xml();
     var C = require_common();
     var i18n = require_i18n();
+    var session = require_session();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
     var INDENTS = ["2", "4", "tab"];
@@ -4832,10 +5339,11 @@ var require_xml2 = __commonJS({
       var h = props.h || React2.createElement;
       var lang = props.lang === "en" ? "en" : "zh";
       var T = i18n.pick(lang);
+      var stacked = !!props.stacked;
       var Icon2 = ui2.Icon;
-      var [text, setText] = React2.useState("");
-      var [mode, setMode] = React2.useState("format");
-      var [indent, setIndent] = React2.useState("2");
+      var [text, setText] = session.useStored(React2, "xml.text", "");
+      var [mode, setMode] = session.useStored(React2, "xml.mode", "format");
+      var [indent, setIndent] = session.useStored(React2, "xml.indent", "2");
       var [copied, setCopied] = React2.useState("");
       var result = React2.useMemo(
         function() {
@@ -4929,7 +5437,7 @@ var require_xml2 = __commonJS({
         result.ok ? null : h(C.Notice, { h, kind: "error", text: T.xmlBad + errorText }),
         h(
           "div",
-          { className: "wbdt-enc-grid" },
+          { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
           h(
             "section",
             { className: "wbdt-enc-panel" },
@@ -5087,6 +5595,7 @@ var require_encoding = __commonJS({
     var codec = require_codec();
     var C = require_common();
     var i18n = require_i18n();
+    var session = require_session();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
     var CODECS = ["url", "base64", "base64url", "hex", "html"];
@@ -5094,10 +5603,11 @@ var require_encoding = __commonJS({
       var h = props.h || React2.createElement;
       var lang = props.lang === "en" ? "en" : "zh";
       var T = i18n.pick(lang);
+      var stacked = !!props.stacked;
       var Icon2 = ui2.Icon;
-      var [codecId, setCodecId] = React2.useState("url");
-      var [direction, setDirection] = React2.useState("encode");
-      var [text, setText] = React2.useState("");
+      var [codecId, setCodecId] = session.useStored(React2, "encoding.codecId", "url");
+      var [direction, setDirection] = session.useStored(React2, "encoding.direction", "encode");
+      var [text, setText] = session.useStored(React2, "encoding.text", "");
       var [copied, setCopied] = React2.useState("");
       var labelOf = {
         url: T.encUrl,
@@ -5179,7 +5689,7 @@ var require_encoding = __commonJS({
         result.ok ? null : h(C.Notice, { h, kind: "error", text: T.encBad + (result.error ? "\uFF08" + result.error + "\uFF09" : "") }),
         h(
           "div",
-          { className: "wbdt-enc-grid" },
+          { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
           h(
             "section",
             { className: "wbdt-enc-panel" },
@@ -6445,6 +6955,7 @@ var require_hash = __commonJS({
     var React2 = require("react");
     var digests = require_digests();
     var i18n = require_i18n();
+    var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -6456,19 +6967,19 @@ var require_hash = __commonJS({
       var h = props.h || React2.createElement;
       var T = i18n.pick(props.lang === "en" ? "en" : "zh");
       var Icon2 = ui2.Icon;
-      var modeState = React2.useState("hash");
+      var modeState = session.useStored(React2, "hash.modeState", "hash");
       var mode = modeState[0];
       var setMode = modeState[1];
-      var textState = React2.useState("");
+      var textState = session.useStored(React2, "hash.textState", "");
       var text = textState[0];
       var setText = textState[1];
-      var keyState = React2.useState("");
+      var keyState = session.useStored(React2, "hash.keyState", "");
       var key = keyState[0];
       var setKey = keyState[1];
-      var encState = React2.useState("hex");
+      var encState = session.useStored(React2, "hash.encState", "hex");
       var encoding = encState[0];
       var setEncoding = encState[1];
-      var rowsState = React2.useState([]);
+      var rowsState = session.useStored(React2, "hash.rowsState", []);
       var rows = rowsState[0];
       var setRows = rowsState[1];
       var copiedState = React2.useState("");
@@ -7722,6 +8233,7 @@ var require_aes = __commonJS({
     var React2 = require("react");
     var api = require_openssl();
     var i18n = require_i18n();
+    var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -7732,20 +8244,21 @@ var require_aes = __commonJS({
     module2.exports = function Aes(props) {
       var h = props.h || React2.createElement;
       var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+      var stacked = !!props.stacked;
       var Icon2 = ui2.Icon;
-      var algoState = React2.useState("aes-256-cbc");
+      var algoState = session.useStored(React2, "aes.algoState", "aes-256-cbc");
       var algoId = algoState[0];
       var setAlgo = algoState[1];
-      var modeState = React2.useState("encrypt");
+      var modeState = session.useStored(React2, "aes.modeState", "encrypt");
       var mode = modeState[0];
       var setMode = modeState[1];
-      var pwState = React2.useState("");
+      var pwState = session.useStored(React2, "aes.pwState", "");
       var password = pwState[0];
       var setPassword = pwState[1];
-      var inputState = React2.useState("");
+      var inputState = session.useStored(React2, "aes.inputState", "");
       var input = inputState[0];
       var setInput = inputState[1];
-      var outState = React2.useState("");
+      var outState = session.useStored(React2, "aes.outState", "");
       var output = outState[0];
       var setOutput = outState[1];
       var busyState = React2.useState(false);
@@ -7768,6 +8281,7 @@ var require_aes = __commonJS({
             };
           }
           setBusy(true);
+          if (typeof props.onStatus === "function") props.onStatus({ state: "running" });
           var timer = setTimeout(function() {
             var pending = mode === "encrypt" ? api.encrypt(algoId, password, input) : api.decrypt(algoId, password, input);
             pending.then(function(result) {
@@ -7776,9 +8290,11 @@ var require_aes = __commonJS({
               if (result.ok) {
                 setOutput(result.text);
                 setError("");
+                if (typeof props.onStatus === "function") props.onStatus(null);
               } else {
                 setOutput("");
                 setError(result.error === "empty-cipher" || result.error === "bad-padding" || result.error === "OperationError" ? T.aesBad : T.aesBad);
+                if (typeof props.onStatus === "function") props.onStatus({ state: "error", title: T.aesBad, description: T.aesNote });
               }
             });
           }, 250);
@@ -7885,7 +8401,7 @@ var require_aes = __commonJS({
         error ? h(C.Notice, { h, kind: "error", text: error }) : null,
         h(
           "div",
-          { className: "wbdt-enc-grid" },
+          { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
           h(
             "section",
             { className: "wbdt-enc-panel" },
@@ -8005,6 +8521,7 @@ var require_rsa = __commonJS({
     var React2 = require("react");
     var keys = require_keys();
     var i18n = require_i18n();
+    var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -8012,11 +8529,12 @@ var require_rsa = __commonJS({
     module2.exports = function Rsa(props) {
       var h = props.h || React2.createElement;
       var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+      var stacked = !!props.stacked;
       var Icon2 = ui2.Icon;
-      var bitsState = React2.useState(2048);
+      var bitsState = session.useStored(React2, "rsa.bitsState", 2048);
       var bits = bitsState[0];
       var setBits = bitsState[1];
-      var keyState = React2.useState(null);
+      var keyState = session.useStored(React2, "rsa.keyState", null);
       var pair = keyState[0];
       var setPair = keyState[1];
       var busyState = React2.useState(false);
@@ -8028,15 +8546,21 @@ var require_rsa = __commonJS({
       var copiedState = React2.useState("");
       var copied = copiedState[0];
       var setCopied = copiedState[1];
+      function report(status) {
+        if (typeof props.onStatus === "function") props.onStatus(status);
+      }
       function run() {
         setBusy(true);
         setError("");
+        report({ state: "running" });
         keys.generate(bits).then(function(result) {
           setPair(result);
           setBusy(false);
+          report(null);
         }).catch(function() {
           setBusy(false);
           setError(T.rsaFail);
+          report({ state: "error", title: T.rsaFail, description: T.rsaFail });
         });
       }
       function copy(label, text) {
@@ -8080,6 +8604,7 @@ var require_rsa = __commonJS({
           })
         );
       }
+      session.setRunner("rsa", run, T.rsaGenerate);
       return h(
         "div",
         { className: "wbdt-rsa" },
@@ -8104,11 +8629,7 @@ var require_rsa = __commonJS({
               })
             )
           ),
-          h(
-            C.Btn,
-            { h, kind: "primary", disabled: busy, onClick: run, title: T.rsaGenerate },
-            busy ? T.rsaBusy : T.rsaGenerate
-          ),
+          props.bar ? null : h(C.Btn, { h, kind: "primary", disabled: busy, onClick: run, title: T.rsaGenerate }, busy ? T.rsaBusy : T.rsaGenerate),
           h("div", { className: "wbdt-toolbar-grow" }),
           pair ? h("span", { className: "wbdt-status-hint" }, T.rsaDone.replace("%s", pair.ms)) : null,
           copied ? h("span", { className: "wbdt-status-copied" }, copied.slice(copied.indexOf(":") + 1)) : null
@@ -8116,7 +8637,7 @@ var require_rsa = __commonJS({
         error ? h(C.Notice, { h, kind: "error", text: error }) : null,
         h(
           "div",
-          { className: "wbdt-rsa-grid" },
+          { className: "wbdt-rsa-grid" + (stacked ? " is-stacked" : "") },
           panel(T.rsaPublic, pair ? pair.publicKey : "", "public"),
           panel(T.rsaPrivate, pair ? pair.privateKey : "", "private")
         ),
@@ -9926,6 +10447,7 @@ var require_bcrypt = __commonJS({
     var React2 = require("react");
     var bcrypt = require_umd();
     var i18n = require_i18n();
+    var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -9933,14 +10455,15 @@ var require_bcrypt = __commonJS({
     module2.exports = function Bcrypt(props) {
       var h = props.h || React2.createElement;
       var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+      var stacked = !!props.stacked;
       var Icon2 = ui2.Icon;
-      var textState = React2.useState("");
+      var textState = session.useStored(React2, "bcrypt.textState", "");
       var text = textState[0];
       var setText = textState[1];
-      var costState = React2.useState(10);
+      var costState = session.useStored(React2, "bcrypt.costState", 10);
       var cost = costState[0];
       var setCost = costState[1];
-      var hashState = React2.useState("");
+      var hashState = session.useStored(React2, "bcrypt.hashState", "");
       var hash = hashState[0];
       var setHash = hashState[1];
       var busyState = React2.useState(false);
@@ -9949,10 +10472,10 @@ var require_bcrypt = __commonJS({
       var errorState = React2.useState("");
       var error = errorState[0];
       var setError = errorState[1];
-      var checkTextState = React2.useState("");
+      var checkTextState = session.useStored(React2, "bcrypt.checkTextState", "");
       var checkText = checkTextState[0];
       var setCheckText = checkTextState[1];
-      var checkHashState = React2.useState("");
+      var checkHashState = session.useStored(React2, "bcrypt.checkHashState", "");
       var checkHash = checkHashState[0];
       var setCheckHash = checkHashState[1];
       var verifyState = React2.useState("");
@@ -9961,16 +10484,22 @@ var require_bcrypt = __commonJS({
       var copiedState = React2.useState("");
       var copied = copiedState[0];
       var setCopied = copiedState[1];
+      function report(status) {
+        if (typeof props.onStatus === "function") props.onStatus(status);
+      }
       function run() {
         if (!text) return;
         setBusy(true);
         setError("");
         setVerify("");
+        report({ state: "running" });
         setTimeout(function() {
           try {
             setHash(bcrypt.hashSync(text, cost));
+            report(null);
           } catch (err) {
             setError(T.bcFail);
+            report({ state: "error", title: T.bcFail, description: T.bcBad });
           }
           setBusy(false);
         }, 30);
@@ -9992,6 +10521,7 @@ var require_bcrypt = __commonJS({
           }, 1600);
         });
       }
+      session.setRunner("bcrypt", run, T.bcGenerate);
       return h(
         "div",
         { className: "wbdt-enc wbdt-bcrypt" },
@@ -10016,7 +10546,7 @@ var require_bcrypt = __commonJS({
               })
             )
           ),
-          h(C.Btn, { h, kind: "primary", disabled: busy || !text, onClick: run, title: T.bcGenerate }, busy ? T.bcBusy : T.bcGenerate),
+          props.bar ? null : h(C.Btn, { h, kind: "primary", disabled: busy || !text, onClick: run, title: T.bcGenerate }, busy ? T.bcBusy : T.bcGenerate),
           h("div", { className: "wbdt-toolbar-grow" }),
           copied ? h("span", { className: "wbdt-status-copied" }, copied) : null,
           h(
@@ -10043,7 +10573,7 @@ var require_bcrypt = __commonJS({
         error ? h(C.Notice, { h, kind: "error", text: error }) : null,
         h(
           "div",
-          { className: "wbdt-enc-grid" },
+          { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
           h(
             "section",
             { className: "wbdt-enc-panel" },
@@ -10177,6 +10707,7 @@ var require_pwd = __commonJS({
     var React2 = require("react");
     var gen = require_gen();
     var i18n = require_i18n();
+    var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -10190,13 +10721,13 @@ var require_pwd = __commonJS({
       var h = props.h || React2.createElement;
       var T = i18n.pick(props.lang === "en" ? "en" : "zh");
       var Icon2 = ui2.Icon;
-      var lengthState = React2.useState(16);
+      var lengthState = session.useStored(React2, "pwd.lengthState", 16);
       var length = lengthState[0];
       var setLength = lengthState[1];
-      var optsState = React2.useState({ lower: true, upper: true, digits: true, symbols: false });
+      var optsState = session.useStored(React2, "pwd.optsState", { lower: true, upper: true, digits: true, symbols: false });
       var opts = optsState[0];
       var setOpts = optsState[1];
-      var resultState = React2.useState(null);
+      var resultState = session.useStored(React2, "pwd.resultState", null);
       var result = resultState[0];
       var setResult = resultState[1];
       var copiedState = React2.useState("");
@@ -10243,6 +10774,7 @@ var require_pwd = __commonJS({
           }
         );
       });
+      session.setRunner("pwd", make, T.pwdGenerate);
       return h(
         "div",
         { className: "wbdt-pwd" },
@@ -10268,11 +10800,8 @@ var require_pwd = __commonJS({
           ),
           h("div", { className: "wbdt-pwd-switches" }, switches),
           h("div", { className: "wbdt-toolbar-grow" }),
-          h(
-            C.Btn,
-            { h, kind: "primary", onClick: make, title: T.pwdGenerate },
-            T.pwdGenerate
-          ),
+          // 底条模式下由壳的底条出一个「执行」，单元不再画第二个主按钮。
+          props.bar ? null : h(C.Btn, { h, kind: "primary", onClick: make, title: T.pwdGenerate }, T.pwdGenerate),
           h(
             C.Btn,
             { h, kind: "ghost", disabled: !result || !result.ok, title: T.copy, onClick: copyResult },
@@ -10394,13 +10923,14 @@ var require_timestamp = __commonJS({
     var ts = require_ts();
     var C = require_common();
     var i18n = require_i18n();
+    var session = require_session();
     var copyText = require_clipboard().copyText;
     var RELATIVE_UNIT = { second: "tsSecond", minute: "tsMinute", hour: "tsHour", day: "tsDay" };
     module2.exports = function TimestampUnit(props) {
       var h = props.h || React2.createElement;
       var lang = props.lang === "en" ? "en" : "zh";
       var T = i18n.pick(lang);
-      var [text, setText] = React2.useState("");
+      var [text, setText] = session.useStored(React2, "timestamp.text", "");
       var [copied, setCopied] = React2.useState("");
       var [tick, setTick] = React2.useState(0);
       React2.useEffect(
@@ -10605,153 +11135,583 @@ var require_registry = __commonJS({
   }
 });
 
-// packages/addons/devtools/client/views/tools.cjs
+// packages/addons/devtools/client/views/tools/index.cjs
 var require_tools = __commonJS({
-  "packages/addons/devtools/client/views/tools.cjs"(exports2, module2) {
+  "packages/addons/devtools/client/views/tools/index.cjs"(exports2, module2) {
     "use strict";
     var React2 = require("react");
     var i18n = require_i18n();
-    var ui2 = require_icons2();
-    var units = require_registry();
+    var registry = require_registry();
+    var session = require_session();
     var GROUPS = [
       { id: "json", labelKey: "groupJson" },
       { id: "enc", labelKey: "groupEnc" },
       { id: "crypto", labelKey: "groupCrypto" },
       { id: "time", labelKey: "groupTime" }
     ];
-    function findUnit(id) {
-      for (var i = 0; i < units.length; i += 1) if (units[i].id === id) return units[i];
+    var RUN_TOOLS = { bcrypt: true, rsa: true, pwd: true };
+    function unitById(id) {
+      for (var i = 0; i < registry.length; i += 1) {
+        if (registry[i].id === id) return registry[i];
+      }
       return null;
     }
-    module2.exports = function Tools(props) {
-      var h = props.h || React2.createElement;
-      var lang = props.lang === "en" ? "en" : "zh";
+    function titleOf(T, unit) {
+      return T[unit.titleKey] || unit.id;
+    }
+    function descOf(T, unit) {
+      return T[unit.descKey] || "";
+    }
+    function matchUnit(T, unit, keyword) {
+      if (!keyword) return true;
+      var haystack = (titleOf(T, unit) + " " + descOf(T, unit) + " " + unit.id).toLowerCase();
+      return haystack.indexOf(keyword) >= 0;
+    }
+    function buildModel(props) {
+      var lang = props.lang || "zh";
       var T = i18n.pick(lang);
-      var Icon2 = ui2.Icon;
-      var requested = props.viewParams && props.viewParams.unit ? String(props.viewParams.unit) : "";
-      var initial = findUnit(requested) ? requested : units[0].id;
-      var activeState = React2.useState(initial);
-      var active = activeState[0], setActive = activeState[1];
-      var queryState = React2.useState("");
-      var query = queryState[0], setQuery = queryState[1];
-      var visitedState = React2.useState(function() {
-        var map = {};
-        map[initial] = true;
-        return map;
-      });
-      var visited = visitedState[0], setVisited = visitedState[1];
-      var activeUnit = findUnit(active) || units[0];
-      function select(id) {
-        if (!findUnit(id)) return;
-        setActive(id);
-        setVisited(function(previous) {
-          if (previous[id]) return previous;
-          var next = Object.assign({}, previous);
-          next[id] = true;
-          return next;
+      var state = session.snapshot();
+      var toolId = unitById(state.toolId) ? state.toolId : registry[0].id;
+      var tool = unitById(toolId);
+      var keyword = String(state.query || "").trim().toLowerCase();
+      var groups = [];
+      var total = 0;
+      GROUPS.forEach(function(group) {
+        var items = registry.filter(function(unit) {
+          return unit.group === group.id && matchUnit(T, unit, keyword);
         });
-      }
-      React2.useEffect(
-        function() {
-          if (requested && findUnit(requested) && requested !== active) select(requested);
+        if (!items.length) return;
+        total += items.length;
+        groups.push({ key: group.id, title: T[group.labelKey] || group.id, count: items.length, items });
+      });
+      var runner = session.runnerOf(toolId);
+      return {
+        lang,
+        T,
+        toolId,
+        tool,
+        // 清单型壳（≤759）用 onList 区分「清单页」与「工具页」；双栏型壳一直是工具页。
+        onList: !state.toolId,
+        query: state.query || "",
+        groups,
+        total,
+        canRun: !!RUN_TOOLS[toolId],
+        runLabel: runner && runner.label || T.run,
+        status: session.statusOf(toolId),
+        visited: state.visited,
+        select: session.select,
+        back: session.back,
+        setQuery: session.setQuery,
+        run: function() {
+          session.runTool(toolId);
+        }
+      };
+    }
+    function useModel(props) {
+      session.useSession(React2);
+      return buildModel(props);
+    }
+    module2.exports = {
+      GROUPS,
+      RUN_TOOLS,
+      unitById,
+      titleOf,
+      descOf,
+      buildModel,
+      useModel
+    };
+  }
+});
+
+// packages/addons/devtools/client/views/tools/parts.cjs
+var require_parts = __commonJS({
+  "packages/addons/devtools/client/views/tools/parts.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var CL = require_card_list();
+    var SB = require_sticky_bar();
+    var SP = require_state_panel();
+    var QM = require_quick_menu();
+    var ui2 = require_icons2();
+    var C = require_common();
+    var session = require_session();
+    var tools = require_tools();
+    var Icon2 = ui2.Icon;
+    function IconBtn(props) {
+      return h(
+        C.Btn,
+        {
+          h,
+          kind: "ghost",
+          title: props.label,
+          "aria-label": props.label,
+          onClick: props.onClick
         },
-        [requested]
+        h(Icon2, { name: props.icon, size: 16 })
       );
-      var keyword = query.trim().toLowerCase();
-      var filtered = units.filter(function(unit) {
-        if (!keyword) return true;
-        var title = T[unit.titleKey].toLowerCase();
-        var desc = T[unit.descKey].toLowerCase();
-        return title.indexOf(keyword) >= 0 || desc.indexOf(keyword) >= 0 || unit.id.indexOf(keyword) >= 0;
+    }
+    function Root(props) {
+      return h(
+        "div",
+        {
+          className: "wbdt-root wbdt-page wb-fill" + (props.className ? " " + props.className : ""),
+          "data-wb-tier": props.tier,
+          "data-wb-layout": props.layout
+        },
+        props.children
+      );
+    }
+    function Topbar(props) {
+      var back = props.onBack ? h(IconBtn, { icon: "chevron-left", label: props.T.back, onClick: props.onBack }) : null;
+      var title = h(
+        "div",
+        { className: "wbdt-top-titles" },
+        h("div", { className: "wbdt-top-title" }, props.title),
+        props.sub ? h("div", { className: "wbdt-top-sub" }, props.sub) : null
+      );
+      return h("header", { className: "wbdt-top" }, [back, title, h("div", { className: "wbdt-top-grow" })].concat(props.actions || []));
+    }
+    function ToolList(props) {
+      var m = props.m;
+      var density = props.density || "D2";
+      var groups = m.groups.map(function(group) {
+        return { key: group.key, title: group.title, count: group.count, items: group.items };
       });
-      var railGroups = GROUPS.map(function(group) {
-        var items = filtered.filter(function(unit) {
-          return unit.group === group.id;
-        });
-        if (!items.length) return null;
+      return h(CL.CardList, {
+        h,
+        React: React2,
+        density,
+        groups,
+        className: "wbdt-list" + (props.cols === 2 ? " is-two" : ""),
+        countLabel: m.T.listTitle,
+        keyOf: function(unit) {
+          return unit.id;
+        },
+        onItemClick: function(unit) {
+          session.select(unit.id);
+        },
+        empty: m.T.noMatch,
+        renderItem: function(unit) {
+          return h(CL.Card, {
+            h,
+            density,
+            dot: unit.id === m.toolId ? "accent" : "muted",
+            className: "wbdt-tcard" + (unit.id === m.toolId ? " is-on" : ""),
+            title: h(
+              "span",
+              { className: "wbdt-tcard-title" },
+              h(Icon2, { name: unit.icon, size: 15 }),
+              h("span", { className: "wbdt-tcard-name" }, m.T[unit.titleKey] || unit.id)
+            ),
+            body: h("span", { className: "wbdt-tcard-desc" }, m.T[unit.descKey] || "")
+          });
+        }
+      });
+    }
+    function ListScreen(props) {
+      var m = props.m;
+      var search = h("input", {
+        type: "search",
+        className: "wbdt-list-search",
+        value: m.query,
+        placeholder: m.T.search,
+        "aria-label": m.T.search,
+        onChange: function(event) {
+          m.setQuery(event.target.value);
+        }
+      });
+      return h(
+        "section",
+        { className: "wbdt-screen wbdt-screen-list" },
+        h(Topbar, {
+          T: m.T,
+          title: m.T.listTitle,
+          sub: m.total ? m.T.listCount.replace("%s", String(m.total)) : m.T.listSub
+        }),
+        h("div", { className: "wbdt-list-scroll" }, search, h(ToolList, { m, cols: props.cols, density: props.density }))
+      );
+    }
+    function StatusStrip(props) {
+      var m = props.m;
+      var st = m.status;
+      if (!st) return null;
+      var failed = st.state === "error";
+      return h(
+        "div",
+        { className: "wbdt-status" },
+        h(SP.StatePanel, {
+          h,
+          React: React2,
+          prefix: "wbdt",
+          lang: m.lang,
+          kind: failed ? "error" : "skeleton",
+          label: failed ? m.T.runFail : m.T.running,
+          title: failed ? st.title || m.T.runFail : m.T.running,
+          description: failed ? st.description || "" : "",
+          onRetry: failed && m.canRun ? m.run : void 0,
+          retryLabel: m.T.retry
+        })
+      );
+    }
+    function UnitHost(props) {
+      var m = props.m;
+      var Unit = props.unit ? props.unit.component : m.tool.component;
+      return h(
+        "div",
+        { className: "wbdt-tool-holder" },
+        h(Unit, {
+          h,
+          React: React2,
+          lang: m.lang,
+          active: true,
+          stacked: props.stacked !== false,
+          bar: !!props.bar,
+          toolId: props.toolId || m.toolId,
+          onStatus: function(status) {
+            session.setStatus(m.toolId, status);
+          }
+        })
+      );
+    }
+    function RunBar(props) {
+      var m = props.m;
+      if (!m.canRun) return null;
+      if (props.placement === "top") {
         return h(
           "div",
-          { key: group.id, className: "wbdt-rail-group-wrap" },
-          h("div", { className: "wbdt-rail-group" }, T[group.labelKey]),
-          items.map(function(unit) {
-            var on = unit.id === active;
+          { className: "wbdt-runbar-top" },
+          h("div", { className: "wbdt-runbar-hint" }, m.T.run),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "primary",
+              onClick: m.run
+            },
+            m.runLabel
+          )
+        );
+      }
+      return h(SB.StickyBar, {
+        h,
+        React: React2,
+        actions: [
+          {
+            key: "run",
+            label: m.runLabel,
+            primary: true,
+            onClick: m.run
+          }
+        ]
+      });
+    }
+    function ToolScreen(props) {
+      var m = props.m;
+      var menuPair = React2.useState(null);
+      var aboutPair = React2.useState(false);
+      var scrollRef = React2.useRef ? React2.useRef(null) : { current: null };
+      var scrollKey = "scroll." + m.toolId;
+      function openMenu(event) {
+        var node = event && event.currentTarget;
+        var rect = node && node.getBoundingClientRect ? node.getBoundingClientRect() : null;
+        menuPair[1](rect ? { x: rect.right, y: rect.bottom } : { x: 16, y: 56 });
+      }
+      var items = [];
+      if (props.onBack) {
+        items.push({
+          key: "list",
+          label: m.T.backToList,
+          onSelect: function() {
+            menuPair[1](null);
+            props.onBack();
+          }
+        });
+      }
+      items.push({
+        key: "about",
+        label: m.T.about,
+        onSelect: function() {
+          menuPair[1](null);
+          aboutPair[1](true);
+        }
+      });
+      var actions = props.actions || [
+        h(IconBtn, { icon: "more-horizontal", label: m.T.more, onClick: openMenu })
+      ];
+      return h(
+        "section",
+        { className: "wbdt-screen wbdt-screen-tool" },
+        h(Topbar, {
+          T: m.T,
+          title: m.T[m.tool.titleKey] || m.tool.id,
+          sub: props.showSub === false ? "" : m.T[m.tool.descKey] || "",
+          onBack: props.onBack,
+          actions
+        }),
+        aboutPair[0] ? h(
+          "div",
+          { className: "wbdt-about" },
+          h("div", { className: "wbdt-about-text" }, m.T.aboutText),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              onClick: function() {
+                aboutPair[1](false);
+              }
+            },
+            m.T.back
+          )
+        ) : null,
+        h(StatusStrip, { m }),
+        h(
+          "div",
+          {
+            className: "wbdt-tool-scroll",
+            ref: function(node) {
+              scrollRef.current = node;
+              if (node) node.scrollTop = session.read(scrollKey, 0);
+            },
+            onScroll: function(event) {
+              session.write(scrollKey, event.target.scrollTop);
+            }
+          },
+          h(UnitHost, { m, stacked: props.stacked, bar: props.bar })
+        ),
+        props.bar ? h(RunBar, { m, placement: props.barPlacement }) : null,
+        menuPair[0] ? h(QM.QuickMenu, {
+          h,
+          React: React2,
+          x: menuPair[0].x,
+          y: menuPair[0].y,
+          items,
+          onClose: function() {
+            menuPair[1](null);
+          }
+        }) : null
+      );
+    }
+    function Rail(props) {
+      var m = props.m;
+      var list = m.groups.length ? m.groups.map(function(group) {
+        return h(
+          "div",
+          { className: "wbdt-rail-group-wrap", key: group.key },
+          h("div", { className: "wbdt-rail-group" }, group.title),
+          group.items.map(function(unit) {
             return h(
               "button",
               {
                 key: unit.id,
                 type: "button",
-                className: "wbdt-rail-item" + (on ? " is-on" : ""),
-                "aria-current": on ? "true" : void 0,
-                title: T[unit.descKey],
+                className: "wbdt-rail-item" + (unit.id === m.toolId ? " is-on" : ""),
+                "aria-current": unit.id === m.toolId ? "true" : void 0,
                 onClick: function() {
-                  select(unit.id);
+                  session.select(unit.id);
                 }
               },
               h("span", { className: "wbdt-rail-glyph" }, h(Icon2, { name: unit.icon, size: 15 })),
               h(
                 "span",
                 { className: "wbdt-rail-body" },
-                h("span", { className: "wbdt-rail-name" }, T[unit.titleKey]),
-                h("span", { className: "wbdt-rail-desc" }, T[unit.descKey])
+                h("span", { className: "wbdt-rail-name" }, m.T[unit.titleKey] || unit.id),
+                h("span", { className: "wbdt-rail-desc" }, m.T[unit.descKey] || "")
               )
             );
           })
         );
-      });
-      var panels = units.map(function(unit) {
-        if (!visited[unit.id] && unit.id !== active) return null;
-        var Unit = unit.component;
+      }) : [h("div", { className: "wbdt-rail-empty", key: "empty" }, m.T.noMatch)];
+      return h(
+        "aside",
+        { className: "wbdt-rail" },
+        h(
+          "div",
+          { className: "wbdt-rail-head" },
+          h("h2", { className: "wbdt-rail-title" }, m.T.addonTitle),
+          h("p", { className: "wbdt-rail-sub" }, m.T.addonSub)
+        ),
+        h(
+          "div",
+          { className: "wbdt-rail-search" },
+          h("input", {
+            type: "search",
+            value: m.query,
+            placeholder: m.T.search,
+            "aria-label": m.T.search,
+            onChange: function(event) {
+              m.setQuery(event.target.value);
+            }
+          })
+        ),
+        h("div", { className: "wbdt-rail-list" }, list)
+      );
+    }
+    function MainArea(props) {
+      var m = props.m;
+      var ids = Object.keys(m.visited || {});
+      if (ids.indexOf(m.toolId) < 0) ids = ids.concat([m.toolId]);
+      var panels = ids.map(function(id) {
+        var unit = tools.unitById(id);
+        if (!unit) return null;
         return h(
           "div",
           {
-            key: unit.id,
+            key: id,
             className: "wbdt-unit",
-            hidden: unit.id !== active,
-            "aria-label": T[unit.titleKey]
+            hidden: id !== m.toolId,
+            "aria-label": m.T[unit.titleKey] || id
           },
-          h(Unit, { h, React: React2, lang, active: unit.id === active })
+          h(UnitHost, { m, unit, toolId: id, stacked: props.stacked, bar: false })
         );
       });
       return h(
-        "div",
-        { className: "wbdt-root wb-fill" },
+        "main",
+        { className: "wbdt-main" },
         h(
-          "aside",
-          { className: "wbdt-rail" },
-          h(
-            "div",
-            { className: "wbdt-rail-head" },
-            h("h2", { className: "wbdt-rail-title" }, T.addonTitle),
-            h("p", { className: "wbdt-rail-sub" }, T.addonSub)
-          ),
-          h(
-            "div",
-            { className: "wbdt-rail-search" },
-            h("input", {
-              type: "search",
-              value: query,
-              placeholder: T.search,
-              "aria-label": T.search,
-              onChange: function(event) {
-                setQuery(event.target.value);
-              }
-            })
-          ),
-          h("div", { className: "wbdt-rail-list" }, filtered.length ? railGroups : h("div", { className: "wbdt-rail-empty" }, T.noMatch))
+          "header",
+          { className: "wbdt-main-head" },
+          h("h1", { className: "wbdt-main-title" }, m.T[m.tool.titleKey] || m.tool.id),
+          h("span", { className: "wbdt-main-desc" }, m.T[m.tool.descKey] || "")
         ),
-        h(
-          "main",
-          { className: "wbdt-main" },
-          h(
-            "header",
-            { className: "wbdt-main-head" },
-            h("h1", { className: "wbdt-main-title" }, T[activeUnit.titleKey]),
-            h("span", { className: "wbdt-main-desc" }, T[activeUnit.descKey])
-          ),
-          h("div", { className: "wbdt-units" }, panels)
-        )
+        h(StatusStrip, { m }),
+        h("div", { className: "wbdt-units" }, panels)
       );
+    }
+    module2.exports = {
+      Icon: Icon2,
+      IconBtn,
+      Root,
+      Topbar,
+      ToolList,
+      ListScreen,
+      StatusStrip,
+      UnitHost,
+      RunBar,
+      ToolScreen,
+      MainArea,
+      QM,
+      Rail,
+      CL,
+      SB,
+      SP
     };
+  }
+});
+
+// packages/addons/devtools/client/views/tools/shell-wide.cjs
+var require_shell_wide = __commonJS({
+  "packages/addons/devtools/client/views/tools/shell-wide.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var P = require_parts();
+    var tools = require_tools();
+    function ToolsWide2(props) {
+      var m = tools.useModel(props);
+      return h(
+        P.Root,
+        { tier: "wide", layout: "rail", className: "is-wide is-rail" },
+        h(P.Rail, { m }),
+        h(P.MainArea, { m, stacked: false })
+      );
+    }
+    module2.exports = { ToolsWide: ToolsWide2 };
+  }
+});
+
+// packages/addons/devtools/client/views/tools/shell-mid.cjs
+var require_shell_mid = __commonJS({
+  "packages/addons/devtools/client/views/tools/shell-mid.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var P = require_parts();
+    var tools = require_tools();
+    function ToolsMid2(props) {
+      var m = tools.useModel(props);
+      return h(
+        P.Root,
+        { tier: "mid", layout: "rail", className: "is-mid is-rail" },
+        h(P.Rail, { m }),
+        h(P.MainArea, { m, stacked: true })
+      );
+    }
+    module2.exports = { ToolsMid: ToolsMid2 };
+  }
+});
+
+// packages/addons/devtools/client/views/tools/shell-compact.cjs
+var require_shell_compact = __commonJS({
+  "packages/addons/devtools/client/views/tools/shell-compact.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var P = require_parts();
+    var tools = require_tools();
+    function ToolsCompact2(props) {
+      var m = tools.useModel(props);
+      function backTo() {
+        tools.session.back();
+      }
+      if (m.onList) {
+        return h(
+          P.Root,
+          { tier: "compact", layout: "list" },
+          h(P.ListScreen, { m, cols: 2, density: "D1" })
+        );
+      }
+      return h(
+        P.Root,
+        { tier: "compact", layout: "tool" },
+        h(P.ToolScreen, {
+          m,
+          showSub: true,
+          stacked: true,
+          bar: true,
+          barPlacement: "top",
+          onBack: backTo
+        })
+      );
+    }
+    module2.exports = { ToolsCompact: ToolsCompact2 };
+  }
+});
+
+// packages/addons/devtools/client/views/tools/shell-narrow.cjs
+var require_shell_narrow = __commonJS({
+  "packages/addons/devtools/client/views/tools/shell-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var P = require_parts();
+    var tools = require_tools();
+    function ToolsNarrow2(props) {
+      var m = tools.useModel(props);
+      function backTo() {
+        tools.session.back();
+      }
+      if (m.onList) {
+        return h(
+          P.Root,
+          { tier: "narrow", layout: "list" },
+          h(P.ListScreen, { m, cols: 1, density: "D2" })
+        );
+      }
+      return h(
+        P.Root,
+        { tier: "narrow", layout: "tool" },
+        h(P.ToolScreen, {
+          m,
+          showSub: false,
+          stacked: true,
+          bar: true,
+          onBack: backTo
+        })
+      );
+    }
+    module2.exports = { ToolsNarrow: ToolsNarrow2 };
   }
 });
 
@@ -10762,6 +11722,10 @@ var styles = require_styles();
 var injectStyles = require_inject_styles();
 injectStyles({ id: "wbdt-styles", css: styles, addon: "wb-addon-devtools" });
 var ADDON_ID = "wb-addon-devtools";
+var ToolsWide = withHost(require_shell_wide().ToolsWide);
+var ToolsMid = withHost(require_shell_mid().ToolsMid);
+var ToolsCompact = withHost(require_shell_compact().ToolsCompact);
+var ToolsNarrow = withHost(require_shell_narrow().ToolsNarrow);
 function withHost(Inner) {
   return function Wrapped(props) {
     return React.createElement(Inner, {
@@ -10770,6 +11734,9 @@ function withHost(Inner) {
       t: props.t,
       viewParams: props.viewParams,
       onNavigate: props.onNavigate,
+      display: props.display,
+      variant: props.variant,
+      density: props.density,
       h: React.createElement,
       React
     });
@@ -10778,15 +11745,20 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.4.4",
+    version: "0.5.0",
     icon: ui.ICONS["braces"],
     views: [
       {
         id: "tools",
         icon: ui.tabIcon("braces"),
         title: { zh: "\u5F00\u53D1\u8005\u5DE5\u5177", en: "Dev Tools" },
-        component: withHost(require_tools()),
-        keepAlive: true
+        component: ToolsWide,
+        keepAlive: true,
+        display: [
+          { id: "mid", when: { maxWidth: 899 }, component: ToolsMid },
+          { id: "compact", when: { maxWidth: 759 }, component: ToolsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: ToolsNarrow }
+        ]
       }
     ]
   };

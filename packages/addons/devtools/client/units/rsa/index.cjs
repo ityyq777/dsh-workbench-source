@@ -7,6 +7,7 @@ var DS = require("../../../../lib/dropdown-select.cjs");
 var React = require("react");
 var keys = require("./keys.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var C = require("../../ui/common.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
@@ -16,13 +17,14 @@ var SIZES = [1024, 2048, 3072, 4096];
 module.exports = function Rsa(props) {
   var h = props.h || React.createElement;
   var T = i18n.pick(props.lang === "en" ? "en" : "zh");
+  var stacked = !!props.stacked;
   var Icon = ui.Icon;
 
-  var bitsState = React.useState(2048);
+  var bitsState = session.useStored(React, "rsa.bitsState", 2048);
   var bits = bitsState[0];
   var setBits = bitsState[1];
 
-  var keyState = React.useState(null);
+  var keyState = session.useStored(React, "rsa.keyState", null);
   var pair = keyState[0];
   var setPair = keyState[1];
 
@@ -38,18 +40,25 @@ module.exports = function Rsa(props) {
   var copied = copiedState[0];
   var setCopied = copiedState[1];
 
+  function report(status) {
+    if (typeof props.onStatus === "function") props.onStatus(status);
+  }
+
   function run() {
     setBusy(true);
     setError("");
+    report({ state: "running" });
     keys
       .generate(bits)
       .then(function (result) {
         setPair(result);
         setBusy(false);
+        report(null);
       })
       .catch(function () {
         setBusy(false);
         setError(T.rsaFail);
+        report({ state: "error", title: T.rsaFail, description: T.rsaFail });
       });
   }
 
@@ -96,6 +105,8 @@ module.exports = function Rsa(props) {
     );
   }
 
+  session.setRunner("rsa", run, T.rsaGenerate);
+
   return h(
     "div",
     { className: "wbdt-rsa" },
@@ -120,11 +131,9 @@ module.exports = function Rsa(props) {
           }),
         ),
       ),
-      h(
-        C.Btn,
-        { h: h, kind: "primary", disabled: busy, onClick: run, title: T.rsaGenerate },
-        busy ? T.rsaBusy : T.rsaGenerate,
-      ),
+      props.bar
+        ? null
+        : h(C.Btn, { h: h, kind: "primary", disabled: busy, onClick: run, title: T.rsaGenerate }, busy ? T.rsaBusy : T.rsaGenerate),
       h("div", { className: "wbdt-toolbar-grow" }),
       pair ? h("span", { className: "wbdt-status-hint" }, T.rsaDone.replace("%s", pair.ms)) : null,
       copied ? h("span", { className: "wbdt-status-copied" }, copied.slice(copied.indexOf(":") + 1)) : null,
@@ -132,7 +141,7 @@ module.exports = function Rsa(props) {
     error ? h(C.Notice, { h: h, kind: "error", text: error }) : null,
     h(
       "div",
-      { className: "wbdt-rsa-grid" },
+      { className: "wbdt-rsa-grid" + (stacked ? " is-stacked" : "") },
       panel(T.rsaPublic, pair ? pair.publicKey : "", "public"),
       panel(T.rsaPrivate, pair ? pair.privateKey : "", "private"),
     ),

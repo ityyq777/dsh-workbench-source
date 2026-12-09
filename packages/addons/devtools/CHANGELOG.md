@@ -1,7 +1,21 @@
 # 开发者工具插件 CHANGELOG
 
-> 包名：`dsh-workbench-devtools`；当前版本：0.4.4 `package.json` 为准）。
+> 包名：`dsh-workbench-devtools`；当前版本：0.5.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.5.0 — 2026-12-09
+
+- 窄屏 v2 重做 tools 视图（按 `docs/specs/narrow/devtools.md`）：首屏改成工具清单（单列/两列
+  工具卡 + 顶栏搜索），点工具进单工具全屏（返回 + 工具名 +「⋯」更多菜单，不再桌面双栏硬压）。
+- 壳内宽度分档清零：拆成 wide/mid/compact/narrow 四个独立壳（`client/views/tools/shell-*.cjs`），
+  结构切换只靠 `display` 变体声明（最窄档写最后）；壳里不再出现任何视口判断，像素细节只用
+  `[data-wb-lt*]` 属性与容器查询。
+- ≤519 单列卡 + 贴底执行条；520–759 两列卡 + 贴顶执行条（分屏窄窗离底边远）；760–899 保留
+  rail 双栏但输入/结果改上下堆叠；≥900 桌面双栏并排。
+- 状态分层：当前工具、输入草稿、执行状态、滚动位置全在壳之上（`client/ui/session.cjs` 会话层），
+  换档不重发工具清单、不丢草稿；执行中/失败统一用共享 `state-panel` 表达（三件套文案 + 重试）。
+- 新增共享垫片改动配套的窄屏真渲染测试 `test/narrow-render.test.mjs`；四档截图存
+  `docs/验收截图/narrow/devtools/`。
 
 ## 0.4.4 — 2026-12-07
 

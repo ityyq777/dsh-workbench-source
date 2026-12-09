@@ -14,6 +14,7 @@ var io = require("./io.cjs");
 var Editor = require("./editor.cjs");
 var C = require("../../ui/common.cjs");
 var i18n = require("../../ui/i18n.cjs");
+var session = require("../../ui/session.cjs");
 var ui = require("../../ui/icons.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
 
@@ -48,21 +49,22 @@ module.exports = function JsonUnit(props) {
   var h = props.h || React.createElement;
   var lang = props.lang === "en" ? "en" : "zh";
   var T = i18n.pick(lang);
+  var stacked = !!props.stacked;
   var Icon = ui.Icon;
 
-  var textState = React.useState("");
+  var textState = session.useStored(React, "json.textState", "");
   var text = textState[0], setText = textState[1];
-  var modeState = React.useState("lenient");
+  var modeState = session.useStored(React, "json.modeState", "lenient");
   var mode = modeState[0], setMode = modeState[1];
-  var indentState = React.useState(2);
+  var indentState = session.useStored(React, "json.indentState", 2);
   var indent = indentState[0], setIndent = indentState[1];
-  var deferredState = React.useState("");
+  var deferredState = session.useStored(React, "json.deferredState", "");
   var deferred = deferredState[0], setDeferred = deferredState[1];
   var noticeState = React.useState(null);
   var notice = noticeState[0], setNotice = noticeState[1];
   var repairOpenState = React.useState(false);
   var repairOpen = repairOpenState[0], setRepairOpen = repairOpenState[1];
-  var copyState = React.useState("");
+  var copyState = session.useStored(React, "json.copyState", "");
   var copied = copyState[0], setCopied = copyState[1];
   var undoRef = React.useRef([]);
   var redoRef = React.useRef([]);
@@ -427,7 +429,7 @@ module.exports = function JsonUnit(props) {
     repairPanel,
     h(
       "div",
-      { className: "wbdt-panes" },
+      { className: "wbdt-panes" + (stacked ? " is-stacked" : "") },
       h(
         "section",
         { className: "wbdt-pane" },
