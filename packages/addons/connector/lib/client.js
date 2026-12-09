@@ -2861,7 +2861,7 @@ var require_mid = __commonJS({
             h("span", { key: "n", className: "wbc-src-row-name" }, src.name),
             h("span", { key: "s", className: "wbc-src-row-state" }, st.label),
             h("span", { key: "t", className: "wbc-src-row-time" }, P.shortTime(state.lastRunAt, lang)),
-            h("span", { key: "f", className: "wbc-src-row-fail" }, (state.failCount || 0) + " \u6B21"),
+            Number(state.failCount) > 0 ? h("span", { key: "f", className: "wbc-src-row-fail" }, state.failCount + " \u6B21") : null,
             h(C.Btn, {
               key: "r",
               h,
