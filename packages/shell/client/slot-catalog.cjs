@@ -1,7 +1,7 @@
 "use strict";
 // 宿主定义的界面插槽目录（白名单）。
 // 插件只能往这里列出的插槽贡献组件；未知 id 会被注册表拒绝并报错，避免"悄悄挂不上"。
-// 新增插槽必须同时更新 docs/跨插件界面插槽设计.md 与 docs/AGENTS规范/04-UI规范.md。
+// 新增插槽必须同时更新 docs/跨插件界面插槽设计.md 与 docs/AGENTS规范/UI/09-跨插件界面插槽.md。
 var SLOTS = [
   {
     id: "item.actions",

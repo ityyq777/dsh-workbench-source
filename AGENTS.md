@@ -45,7 +45,7 @@
    不要合成一张总表，否则每个包都会打进所有插件的图标。
 
 详细实现、验证步骤和常见错误见
-[`04-UI规范.md`](docs/AGENTS规范/04-UI规范.md)。
+[`UI 规范目录`](docs/AGENTS规范/UI/README.md)（按维度拆成 10 篇，原 `04-UI规范.md` 只保留索引）。
 
 ## 其他硬红线
 
@@ -74,7 +74,7 @@
 - **共享控件全覆盖**：12 个插件的图标、对话框外壳、按钮、骨架屏、标签筛选、统计图表基件
   必须走 `packages/addons/lib/`；图标表按插件保留（体积原因），但渲染逻辑只准一份。改控件后
   跑 `pnpm test:shared-ui`，它会拦住回退到自研 `Button`/`Skeleton`/`Modal` 或内联 lucide
-  require 的改动。见 [`04-UI规范.md`](docs/AGENTS规范/04-UI规范.md)。
+  require 的改动。见 [`UI/03-共享组件复用.md`](docs/AGENTS规范/UI/03-共享组件复用.md)。
 - **React 只有一条取法**：宿主与各插件的客户端一律 `require("react")`（构建时 external，
   运行时取 DSH 共享模块表）；禁止 `__WB_HOST__.react` / `host.h`，禁止把 react / react-dom
   打进产物——`pnpm build` 会逐个产物断言，内联即失败。测试桩与预览脚本要用同一份 require
@@ -114,7 +114,7 @@
   贡献到宿主白名单插槽（`item.actions` / `view.toolbar` / `settings.sections` / `home.card.footer`），
   禁止改对方代码或整页嵌套；属主**不得内建来源解析**（不许写 `MAIL_REF`/`SITE_REF` 这类分支，
   来源一方贡献自己的「回到原处」）；改完跑 `pnpm test:slots`（插槽 id 打错不会报错，只会永不显示）。
-  见 [`04-UI规范.md`](docs/AGENTS规范/04-UI规范.md) 与 [`跨插件界面插槽设计.md`](docs/跨插件界面插槽设计.md)。
+  见 [`UI/09-跨插件界面插槽.md`](docs/AGENTS规范/UI/09-跨插件界面插槽.md) 与 [`跨插件界面插槽设计.md`](docs/跨插件界面插槽设计.md)。
 - **子插件共享行必须流式**：`cordis.patch.yml` 里指向宿主/保险箱的共享行（`workbench`、
   `workbench-host`、`workbench-vault`）必须写成 `- { id: workbench, name: 'dsh-workbench' }`
   这种流式单行，不能写成块式、也不能删掉；块式会被插件市场算进该子插件的 insertedIds，
@@ -142,10 +142,10 @@
 | [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)           | ESLint/格式化、目录分层与纯路径迁移、单文件规模与拆分、测试闸门与断言写法 | 写代码、迁目录、拆文件、改测试前   |
 | [`02-ActionSchema与页面数据.md`](docs/AGENTS规范/02-ActionSchema与页面数据.md) | Action schema 硬规则、改完必跑、文档同步、插件页面自证数据源    | 增删改 action、写插件页面时        |
 | [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)                   | profile 版本核对、本地重装、桌面端 CLI、测试 profile 验收、避免手工拷一半 | 交付插件、改客户端、准备重启前   |
-| [`04-UI规范.md`](docs/AGENTS规范/04-UI规范.md)                           | 全宽、桌面端顶栏、主题跟随、共享组件复用、跨插件插槽、响应式与实机验证 | 改布局、样式、图标、主题、写插件视图、加跨插件入口时 |
+| [`UI/README.md`](docs/AGENTS规范/UI/README.md) | UI 十维索引：布局骨架、主题配色、共享组件、图标按钮、弹层、查询输入、列表展示、窄屏移动端、跨插件插槽、验证排错 | 改布局、样式、图标、主题、写插件视图、加跨插件入口时 |
 | [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)           | 版本升级、构建发布树、npm 发布、GitHub 镜像、市场收录 | 发版、更新市场条目时               |
 | [`06-仓库结构与cloud子模块.md`](docs/AGENTS规范/06-仓库结构与cloud子模块.md) | 宿主与 cloud 子模块的提交、构建、部署关系                        | 改云端代码、更新子模块时           |
-| [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) | React 取法与 external、构建断言、测试桩、共享层外置的可行边界、客户端查询层、预览与截图验证 | 改客户端构建、插件入口、查询层、预览脚本时 |
+| [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) | React 取法与 external、构建断言、测试桩、共享层外置的可行边界、客户端查询层 | 改客户端构建、插件入口、查询层时 |
 | [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)         | 注册表/kernel 边界、循环审计、共享后端发布复制、结构迁移形状探测与迁移守卫、备份导入列对齐、domain 自检、断言防漂移 | 拆后端模块、加共享后端、改结构迁移或备份导入时 |
 | [`09-内置浏览器调试.md`](docs/AGENTS规范/09-内置浏览器调试.md)             | 测试 profile 的 token 入口、console/network/DOM 取证、截图限制与常见故障排查 | 起测试服务、进真宿主自测、抓浏览器报错时 |
 | [`10-CHANGELOG维护.md`](docs/AGENTS规范/10-CHANGELOG维护.md)              | 版本史的唯一去处、文件头与条目格式、三处版本同步、审计报错与事故 | 升版、发版、补版本史时 |

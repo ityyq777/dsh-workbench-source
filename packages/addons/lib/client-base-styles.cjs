@@ -84,7 +84,7 @@ module.exports = function baseStyles(prefix) {
 module.exports.secretFieldStyles = SECRET_FIELD;
 
 /**
- * 悬停与焦点态的公共约定（见 docs/AGENTS规范/04-UI规范.md 的「悬停/焦点态」一节）。
+ * 悬停与焦点态的公共约定（见 docs/AGENTS规范/UI/02-主题与配色.md 的「悬停与焦点态」一节）。
  *
  * 之前每个插件各写一套：灰底 rgba(127,127,127,.06)、蓝环 rgba(37,99,235,.14)、
  * 浅红 #fef2f2。浅色主题下看着还行，深色主题下就是灰块、蓝环、亮白斑。

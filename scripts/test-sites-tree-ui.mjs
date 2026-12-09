@@ -342,7 +342,7 @@ assert(!stylesText.includes(".wbs-head{"), "旧页头样式已删除");
 assert(stylesText.includes(".wbsplit-main") && stylesText.includes(".wbs-root{") && stylesText.includes("height:100%"), "分栏与定高来自共享分栏样式与满高约定");
 assert(stylesText.includes(".wbs-tagstrip{display:flex"), "标签列单行横向滚动");
 assert(!/wbs-tone-/.test(stylesText) && stylesText.includes(".wbs-chip{") && stylesText.includes("var(--wbs-line)"), "标签统一跟随主题 token，不另建色板");
-// 形态由宿主按 views[].display 的变体裁决（见 04-UI规范 窄屏红线第 6 条），
+// 形态由宿主按 views[].display 的变体裁决（见 docs/AGENTS规范/UI/08-窄屏与移动端.md 窄屏红线第 6 条），
 // 样式里不再有把两栏压成一栏的规则：窄档根本不渲染 .wbsplit。
 assert(!stylesText.includes(".wbsplit{flex-direction:column}"), "分栏不再靠样式压平，形态交给变体");
 
