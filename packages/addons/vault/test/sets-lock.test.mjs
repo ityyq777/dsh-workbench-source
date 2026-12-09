@@ -199,26 +199,26 @@ test("锁定态：整页让位，不渲染集合/凭据信息也不发列表请�
   assert.deepEqual(listCalls, [], "锁定时不应请求任何列表/详情接口");
 });
 
-test("窄档：凭据集列表一条一行，点整行进抽屉，不并排两栏", async () => {
+test("两栏档：列表与详情并排，点行只选中、详情就地出现，不压面板栈", async () => {
   const api = makeApi(false);
   const view = mountSets(api, "compact");
   let tree = await settle(view);
 
-  // 主平面只做主列表：没有左右分栏、没有表格、没有早开的面板
-  assert.equal(byClass(tree, "wbv-split").length, 0, "窄档不得出现并排两栏");
-  assert.equal(byClass(tree, "wbv-table-wrap").length, 0, "窄档不得把表格压成窄条");
+  // 主平面：没有左右分栏外的第三块、没有表格、没有早开的面板
+  assert.equal(byClass(tree, "wbv-split").length, 0, "两栏档不用宽档的 wbv-split");
+  assert.equal(byClass(tree, "wbv-table-wrap").length, 0, "两栏档不得把表格压成窄条");
+  assert.equal(byClass(tree, "wbv-panes").length, 1, "两栏档是列表 + 详情");
   assert.equal(byClass(tree, "wbv-card-btn").length, 1, "一条凭据集一行");
   assert.equal(byClass(tree, "wbpanel").length, 0, "点行之前没有抽屉");
 
-  // 点整行：详情进面板栈，动作收在 footer
+  // 点整行：右边就地换成这条凭据集的详情，动作在详情底部
   byClass(tree, "wbv-card-btn")[0].props.onClick();
   await flush();
   tree = view.paint();
-  assert.equal(byClass(tree, "wbpanel").length, 1, "点整行只压一层 full 抽屉");
-  assert.equal(byClass(tree, "wbpanel-base")[0].props["data-veiled"] !== undefined, true, "抽屉打开时主平面被藏起");
-  assert.match(texts(tree), /邮箱密码/, "抽屉里是这一条凭据集的明细");
-  assert.ok(buttonByText(tree, "编辑"), "编辑在抽屉 footer");
-  assert.ok(buttonByText(tree, "删除凭据集"), "删除在抽屉 footer");
+  assert.equal(byClass(tree, "wbpanel").length, 0, "详情是就地展开，不再压面板栈");
+  assert.match(texts(tree), /邮箱密码/, "详情里是这一条凭据集的明细");
+  assert.ok(buttonByText(tree, "编辑"), "编辑在详情底部");
+  assert.ok(buttonByText(tree, "删除凭据集"), "删除在详情底部");
 });
 
 test("形态判定：variant=compact 是整行卡片，缺省 variant 走宽档两栏", async () => {

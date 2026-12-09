@@ -1,8 +1,9 @@
 "use strict";
 /**
- * 保险箱首页（手机竖屏档，≤519）：与宽档只差两处结构——
- * 指标固定 2×2（auto-fit 在 390px 会变成一列四张，扫一眼看不出对比），
- * 主口令指纹说明折成 disclosure（整段说明会吃掉半屏）。四个业务分支共用同一份部件。
+ * 保险箱首页 · 窄档（≤519）：锁定态是这一档的主形态，所以先给独立锁页。
+ *
+ * 三处与前两档不同的结构：锁定态换成整屏锁形 + 口令 + 生物入口；
+ * 指标固定 2×2（auto-fit 在 390px 会塌成一列四张）；指纹说明折成 disclosure（整段说明吃掉半屏）。
  */
 var State = require("./state.cjs");
 var Parts = require("./parts.cjs");
@@ -15,11 +16,12 @@ module.exports = function StatusNarrow(props) {
   if (M.loading) return Parts.renderLoading(M);
   if (M.error) return Parts.renderError(M);
   if (!M.status || !M.status.initialized) return Parts.renderSetup(M);
-  if (M.status.locked) return Parts.renderLocked(M);
 
   var h = M.h;
+  // 锁定态：本页就是全库的锁定屏，直接铺锁形 + 主口令表单（含忘记主口令入口）。
+  if (M.status.locked) return Parts.renderLocked(M);
+
   return h("div", { className: "wbv" },
-    // 窄档页头不要说明行：一行标题 + 两个动作就是全部，说明在下面的指纹说明里。
     Parts.renderHead(M, null, [
       h(C.Pill, { h: h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS["lock-open"], "已解锁")),
       h(C.Btn, { h: h, key: "lock", onClick: function () { M.run(function () { return C.call(M.api, "vault.lock"); }); } },

@@ -66,6 +66,11 @@ var set = icons.create(
     "triangle-alert": require("lucide-react/icons/triangle-alert").default,
     "circle-alert": require("lucide-react/icons/circle-alert").default,
     "history": require("lucide-react/icons/history").default,
+    "arrow-left": require("lucide-react/icons/arrow-left").default,
+    "more-horizontal": require("lucide-react/icons/more-horizontal").default,
+    "copy": require("lucide-react/icons/copy").default,
+    "check": require("lucide-react/icons/check").default,
+    "wand-sparkles": require("lucide-react/icons/wand-sparkles").default,
   },
   { fallback: "shield", sizeOf: sizeOf, classNameAppend: true },
 );

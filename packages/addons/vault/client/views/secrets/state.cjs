@@ -83,7 +83,9 @@ function init() {
     fillPending: null, // { row, retried } 锁定后要回填的那一条
     del: null, // { row } 删除确认弹层
     setsOf: null, // { row } 所属凭据集弹层
-    activeRow: null, // 详情面板当前行（面板闭包读它，换档不丢）
+    activeRow: null, // 当前详情行：宽/中档由面板读它，窄屏直接靠它切「详情屏」
+    setFilter: "", // 中档左栏的凭据集筛选（空串 = 全部）
+    step: 0, // 窄屏新增/编辑的分步索引（0 类型 / 1 字段 / 2 归属分组）
     guard: null, // 上一次壳记下的守卫快照，换档首帧直接沿用
   };
 }
@@ -185,6 +187,8 @@ function useModel(props, tier) {
       fillPending: null,
       msg: "",
       activeRow: null,
+      step: 0,
+      setFilter: "",
     });
   }
 
@@ -231,6 +235,32 @@ function useModel(props, tier) {
       h("div", { className: "wbv-filter-sheet-row" }, Parts.renderKindPicker(model)));
   }
 
+  /**
+   * 详情：窄屏三档直接换「屏」（状态驱动），宽档仍开整屏面板。
+   * 两条路读的是同一个 activeRow，所以换档后回到哪一屏由状态决定，不需要额外记忆。
+   */
+  function openDetail(row) {
+    set({ activeRow: row, msg: "" });
+  }
+
+  function closeDetail() {
+    set({ activeRow: null });
+  }
+
+  /** 中档左栏的集合筛选：只影响列表可见行，不重新取数。 */
+  function setSetFilter(id) {
+    set({ setFilter: id || "" });
+  }
+
+  /** 表单字段的通用改写：分步表单的每一步都写同一份草稿（草稿在壳之上）。 */
+  function patchForm(patch) {
+    set({ form: Object.assign({}, now().form, patch || {}), msg: "" });
+  }
+
+  function setStep(index) {
+    set({ step: Math.max(0, Math.min(2, Number(index) || 0)) });
+  }
+
   /** 详情面板：宽档没有抽屉（行内直接给动作），其余档位点了整行才进这里。 */
   function openRow(row) {
       set({ activeRow: row });
@@ -246,7 +276,7 @@ function useModel(props, tier) {
   }
 
   function startCreate() {
-    set({ form: Parts.emptyForm(), showSecret: false, editing: true, msg: "" });
+    set({ form: Parts.emptyForm(), showSecret: false, editing: true, msg: "", step: 0 });
   }
 
   function startEdit(row) {
@@ -255,6 +285,7 @@ function useModel(props, tier) {
       showSecret: false,
       editing: true,
       msg: "",
+      step: 0,
       form: {
         id: row.id,
         name: row.name,
@@ -262,6 +293,10 @@ function useModel(props, tier) {
         secret: "",
         note: Parts.noteOf(meta),
         multiline: meta.multiline === true,
+        // 编辑时归属已有集合；改用它走 set 的 secretIds 差量代价太大，改成「只能新增挂靠」：
+        // 已挂在某个集合上时把该集合预选上，保存时带 setId 表示「也挂到这里」。
+        setId: (row.setIds || [])[0] || "",
+        groupId: "",
       },
     });
     fillSecret(row, false);
@@ -347,6 +382,11 @@ function useModel(props, tier) {
     var payload = { name: f.name.trim(), kinds: f.kinds, meta: meta };
     payload.secret = f.secret; // 编辑也带明文：面板里就是当前值，保存即覆盖（重新加密写入）
     if (f.id) payload.id = f.id;
+    // 归属分组：schema 只收一个 setId 或 groupId（groupId 会落到该组的默认集合），不许多带键。
+    if (!f.id) {
+      if (f.setId) payload.setId = f.setId;
+      else if (f.groupId) payload.groupId = f.groupId;
+    }
     var p = f.id ? C.call(api, "vault.secretUpdate", payload) : C.call(api, "vault.secretCreate", payload);
     p.then(function () {
       set({ busy: false, editing: false, showSecret: false, form: Parts.emptyForm() });
@@ -404,32 +444,12 @@ function useModel(props, tier) {
     load();
   }, [guard.ready, guard.locked]);
 
-  // 卡片档把锁定态压成栈顶不可关闭的全屏锁层；宽/中档仍内联在视图里。
-  // 每次挂载都重开一次：面板闭包必须由当前壳提供，否则换档后解锁回调会打到已卸载的组件上。
+  // 锁定态不再压面板栈：三档壳都直接换成一整屏独立锁页（views/lock-screen.cjs）。
+  // 这里只把残留的锁层面板收干净，避免换档时旧壳的闭包留在栈上。
   React.useEffect(function () {
     if (!g.ready) return;
-    if (g.locked && cardList) {
-      stage.open({
-        id: GATE_ID,
-        kind: "full",
-        title: "保险箱已锁定",
-        dismissible: false,
-        mask: false,
-        render: function () {
-          return h(Lock.Gate, {
-            h: h,
-            React: React,
-            C: C,
-            api: api,
-            error: (slot.value.guard || g).error,
-            onUnlocked: function () { guard.refresh(); load(); },
-          });
-        },
-      });
-    } else if (stage.has(GATE_ID)) {
-      stage.close(GATE_ID);
-    }
-  }, [g.ready, g.locked, cardList]);
+    if (stage.has(GATE_ID)) stage.close(GATE_ID);
+  }, [g.ready, g.locked]);
 
   // 换档重建时把共享状态里仍在的详情面板换成当前壳的闭包（同 id 在栈顶会被原地替换）。
   React.useEffect(function () {
@@ -450,8 +470,11 @@ function useModel(props, tier) {
   var pickedKinds = snap.kinds || [];
   var allKindsPicked = pickedKinds.length >= K.CREATABLE_KINDS.length;
   // 多值凭据按「任一命中」：与后端 kind 筛选（EXISTS ... kind = ?）的口径一致。
+  var bySet = snap.setFilter
+    ? rows.filter(function (row) { return (row.setIds || []).indexOf(snap.setFilter) >= 0; })
+    : rows;
   var visibleRows = pickedKinds.length
-    ? rows.filter(function (row) { return K.matchesKinds(row, pickedKinds); })
+    ? bySet.filter(function (row) { return K.matchesKinds(row, pickedKinds); })
     : [];
   var setIndex = {};
   (snap.sets || []).forEach(function (s) { setIndex[s.id] = { name: s.name, count: Number(s.secretCount || 0) }; });
@@ -493,6 +516,11 @@ function useModel(props, tier) {
     refreshGuard: function () { guard.refresh(); },
     openFilters: openFilters,
     openRow: openRow,
+    openDetail: openDetail,
+    closeDetail: closeDetail,
+    patchForm: patchForm,
+    setStep: setStep,
+    setSetFilter: setSetFilter,
     startCreate: startCreate,
     startEdit: startEdit,
     closeForm: closeForm,
@@ -516,6 +544,7 @@ function useModel(props, tier) {
     setsOfS: field("setsOf"),
     kindsS: field("kinds"),
     qS: field("q"),
+    stepS: field("step"),
   };
   if (!models || !api || typeof api !== "object") return model;
   var live = models.get(api);

@@ -171,7 +171,9 @@ test("凭据弹窗不再兼任凭据集归属：两步、无勾选、保存不�
   assert.doesNotMatch(src, /wbv-check-list/, "勾选清单的渲染一并删掉");
   assert.doesNotMatch(src, /toggleSet|syncSets|rowSetIds/, "凭据集同步链路整段删净");
   assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/, "保存不再读写凭据集挂载");
-  assert.doesNotMatch(src, /payload\.setId/, "create 不再传 setId");
+  // 窄屏 v2：新增/编辑改走「类型 → 字段 → 归属分组」分步表单，归属凭据集在里面选。
+  assert.match(src, /payload\.setId/, "新增可在分步表单里选归属凭据集");
+  assert.doesNotMatch(src, /vault\.setAttachSecret|vault\.setDetachSecret/, "保存仍不碰凭据集挂载");
   // 备注并入第 2 步，弹窗回归两步；空壳的「凭据集与备注」步不存在
   assert.doesNotMatch(src, /凭据集与备注/);
   assert.match(src, /label: "明文与备注"/);
@@ -1071,10 +1073,12 @@ function installClipboard(writeText) {
   };
 }
 
-/** 窄档列表里的可点整行（一条凭据一张卡），用来进入详情抽屉。 */
+/** 列表里的可点整行：宽/中档是表格行按钮，窄屏 v2 是 role=button 的整行卡片。 */
 function rowButton(tree) {
   return walk(tree, []).filter(function (n) {
-    return n.type === "button" && String(n.props.className || "").split(/\s+/).indexOf("wbv-card-btn") >= 0;
+    var cls = String(n.props.className || "").split(/\s+/);
+    if (n.type === "button" && cls.indexOf("wbv-card-btn") >= 0) return true;
+    return n.props.role === "button" && cls.indexOf("wbv-sec") >= 0;
   })[0] || null;
 }
 
@@ -1095,7 +1099,7 @@ async function mountRevealable() {
   view.paint();
   await flush();
   let tree = view.paint();
-  // 窄档：点整行进详情抽屉，再在 footer 点「查看明文」开明文抽屉。
+  // 两栏档：点行只是选中，详情常驻右栏；再点详情的「查看明文」开明文抽屉。
   rowButton(tree).props.onClick();
   await flush();
   tree = view.paint();
@@ -1180,7 +1184,7 @@ function byClass(tree, cls) {
   });
 }
 
-test("窄档锁定：锁层压在面板栈顶，不可关闭", async () => {
+test("锁定态：独立整屏锁页，不压面板栈也不给关闭入口", async () => {
   const api = {
     call(action) {
       if (action === "vault.status") return Promise.resolve({ ok: true, result: { locked: true, initialized: true } });
@@ -1191,14 +1195,13 @@ test("窄档锁定：锁层压在面板栈顶，不可关闭", async () => {
   view.paint(); await flush(); view.paint(); await flush();
   const tree = view.paint();
 
-  const panels = byClass(tree, "wbpanel");
-  assert.equal(panels.length, 1, "锁层占面板栈一层");
-  assert.equal(panels[0].props["data-kind"], "full", "锁层是全屏层");
-  assert.equal(byClass(tree, "wbpanel-close").length, 0, "锁层不给关闭按钮，Esc/遮罩也关不掉");
+  assert.equal(byClass(tree, "wbv-lock-screen").length, 1, "锁定态是独立整屏锁页");
+  assert.equal(byClass(tree, "wbv-lock-shape").length, 1, "锁形占位在最上层");
+  assert.equal(byClass(tree, "wbpanel").length, 0, "锁页不压面板栈，Esc/遮罩关不掉");
   assert.match(texts(tree), /保险箱已锁定/);
 });
 
-test("窄档：主平面一条一行，点整行进面板栈，不并排、不压缩表格", async () => {
+test("窄档：主平面一条一行，点整行换详情屏，不并排、不压缩表格", async () => {
   const rows = [
     { id: "sec_1", name: "工作邮箱", kinds: ["password"], meta: "{}", updatedAt: 1 },
     { id: "sec_2", name: "GitHub", kinds: ["token"], meta: "{}", updatedAt: 2 },
@@ -1210,23 +1213,22 @@ test("窄档：主平面一条一行，点整行进面板栈，不并排、不�
       return Promise.resolve({ ok: true, result: { items: [] } });
     },
   };
-  const view = mountSecrets(api, "compact");
+  const view = mountSecrets(api, "narrow");
   view.paint(); await flush(); view.paint(); await flush();
   let tree = view.paint();
 
   // 主平面：没有两栏容器、没有表格、没有横向滚动条
-  assert.equal(byClass(tree, "wbv-split").length, 0, "窄档不得出现并排两栏");
+  assert.equal(byClass(tree, "wbv-panes").length, 0, "窄档不得出现并排两栏");
   assert.equal(byClass(tree, "wbv-table-wrap").length, 0, "窄档不得把表格压成窄条");
   assert.equal(byClass(tree, "wbv-card-row").length, 2, "两条凭据各一行");
   assert.equal(byClass(tree, "wbpanel").length, 0, "点行之前没有抽屉");
 
-  // 点整行进抽屉：内容进面板栈、主平面被 veil
+  // 点整行换详情屏：整屏 push、带返回键、密码默认遮蔽
   rowButton(tree).props.onClick();
   await flush();
   tree = view.paint();
-  assert.equal(byClass(tree, "wbpanel").length, 1, "点整行只压一层 full 抽屉");
-  const base = byClass(tree, "wbpanel-base")[0];
-  assert.equal(base.props["data-veiled"] !== undefined, true, "抽屉打开时主平面被藏起");
-  assert.match(texts(tree), /凭据详情/, "抽屉标题是凭据详情");
-  assert.ok(button(tree, "查看明文") && button(tree, "删除"), "动作都收在抽屉 footer");
+  assert.equal(byClass(tree, "wbpanel").length, 0, "详情是换屏，不再压面板栈");
+  assert.equal(byClass(tree, "wbv-screen-head").length, 1, "详情屏带返回键");
+  assert.equal(byClass(tree, "wbv-pass").length, 1, "密码区默认遮蔽");
+  assert.ok(button(tree, "查看明文") && button(tree, "删除"), "动作都在详情屏底部");
 });

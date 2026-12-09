@@ -63,6 +63,8 @@ var GLYPHS = ICONSET.ICONS;
    * 只有真有结构差异的档才声明——保险箱首页在 compact/mid 与宽档结构一致，就不声明。
    */
   var StatusView = withProps(require("./views/status.cjs"), "保险箱");
+  var StatusWideView = withProps(require("./views/status/wide.cjs"), "保险箱");
+  var StatusCompactView = withProps(require("./views/status/compact.cjs"), "保险箱");
   var StatusNarrowView = withProps(require("./views/status/narrow.cjs"), "保险箱");
 
   var SecretsView = withProps(require("./views/secrets.cjs"), "凭据");
@@ -77,7 +79,6 @@ var GLYPHS = ICONSET.ICONS;
 
   var GroupsView = withProps(require("./views/groups.cjs"), "凭据集组");
   var GroupsMidView = withProps(require("./views/groups/mid.cjs"), "凭据集组");
-  var GroupsCompactView = withProps(require("./views/groups/compact.cjs"), "凭据集组");
   var GroupsNarrowView = withProps(require("./views/groups/narrow.cjs"), "凭据集组");
 
   var ConfigView = withProps(require("./views/config.cjs"), "设置");
@@ -89,7 +90,11 @@ var GLYPHS = ICONSET.ICONS;
     views: [
       {
         id: "status", icon: tabIcon("shield"), title: { zh: "保险箱", en: "Vault" }, component: StatusView,
+        // 三档各自独立：≥900 四张指标横排；520–899 指标两列两行；≤519 独立锁页 + 2×2 + 折叠指纹。
+        // 锁定态在每一档都用同一份整屏锁页，但放在各壳自己的分支里（不是壳内按宽度判断）。
         display: [
+          { id: "wide", when: { minWidth: 900 }, component: StatusWideView },
+          { id: "compact", when: { maxWidth: 899 }, component: StatusCompactView },
           { id: "narrow", when: { maxWidth: 519 }, component: StatusNarrowView },
         ],
       },
@@ -112,8 +117,9 @@ var GLYPHS = ICONSET.ICONS;
       {
         id: "groups", icon: tabIcon("folder"), title: { zh: "凭据集组", en: "Groups" }, component: GroupsView,
         display: [
+          // 组页只有两块真内容（列表 / 组明细），所以 520–899 合成一档两栏：
+          // 再拆一档只是同一份版面换宽度，属于「为分档而分档」。
           { id: "mid", when: { maxWidth: 899 }, component: GroupsMidView },
-          { id: "compact", when: { maxWidth: 759 }, component: GroupsCompactView },
           { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrowView },
         ],
       },

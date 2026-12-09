@@ -1443,6 +1443,139 @@ var init_history = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+var arrow_left_exports = {};
+__export(arrow_left_exports, {
+  __iconData: () => __iconData38,
+  default: () => ArrowLeft
+});
+var __iconData38, ArrowLeft;
+var init_arrow_left = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
+    init_createLucideIcon();
+    __iconData38 = {
+      name: "arrow-left",
+      size: 24,
+      node: [
+        ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
+        ["path", { d: "M19 12H5", key: "x3x0zl" }]
+      ]
+    };
+    __iconData38.node;
+    ArrowLeft = createLucideIcon(__iconData38);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+var __iconData39, Ellipsis;
+var init_ellipsis = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
+    init_createLucideIcon();
+    __iconData39 = {
+      name: "ellipsis",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
+        ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
+        ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
+      ],
+      aliases: ["more-horizontal"]
+    };
+    __iconData39.node;
+    Ellipsis = createLucideIcon(__iconData39);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/more-horizontal.mjs
+var more_horizontal_exports = {};
+__export(more_horizontal_exports, {
+  default: () => Ellipsis
+});
+var init_more_horizontal = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/more-horizontal.mjs"() {
+    init_ellipsis();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
+var copy_exports = {};
+__export(copy_exports, {
+  __iconData: () => __iconData40,
+  default: () => Copy
+});
+var __iconData40, Copy;
+var init_copy = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
+    init_createLucideIcon();
+    __iconData40 = {
+      name: "copy",
+      size: 24,
+      node: [
+        ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
+        ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
+      ]
+    };
+    __iconData40.node;
+    Copy = createLucideIcon(__iconData40);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
+var check_exports = {};
+__export(check_exports, {
+  __iconData: () => __iconData41,
+  default: () => Check
+});
+var __iconData41, Check;
+var init_check = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
+    init_createLucideIcon();
+    __iconData41 = {
+      name: "check",
+      size: 24,
+      node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
+    };
+    __iconData41.node;
+    Check = createLucideIcon(__iconData41);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
+var wand_sparkles_exports = {};
+__export(wand_sparkles_exports, {
+  __iconData: () => __iconData42,
+  default: () => WandSparkles
+});
+var __iconData42, WandSparkles;
+var init_wand_sparkles = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
+    init_createLucideIcon();
+    __iconData42 = {
+      name: "wand-sparkles",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72",
+            key: "ul74o6"
+          }
+        ],
+        ["path", { d: "m14 7 3 3", key: "1r5n42" }],
+        ["path", { d: "M5 6v4", key: "ilb8ba" }],
+        ["path", { d: "M19 14v4", key: "blhpug" }],
+        ["path", { d: "M10 2v2", key: "7u0qdc" }],
+        ["path", { d: "M7 8H3", key: "zfb6yr" }],
+        ["path", { d: "M21 16h-4", key: "1cnmox" }],
+        ["path", { d: "M11 3H9", key: "1obp7u" }]
+      ],
+      aliases: ["wand-2"]
+    };
+    __iconData42.node;
+    WandSparkles = createLucideIcon(__iconData42);
+  }
+});
+
 // packages/addons/vault/client/ui/icons.cjs
 var require_icons2 = __commonJS({
   "packages/addons/vault/client/ui/icons.cjs"(exports2, module2) {
@@ -1498,7 +1631,12 @@ var require_icons2 = __commonJS({
         "circle-check": (init_circle_check(), __toCommonJS(circle_check_exports)).default,
         "triangle-alert": (init_triangle_alert(), __toCommonJS(triangle_alert_exports)).default,
         "circle-alert": (init_circle_alert(), __toCommonJS(circle_alert_exports)).default,
-        "history": (init_history(), __toCommonJS(history_exports)).default
+        "history": (init_history(), __toCommonJS(history_exports)).default,
+        "arrow-left": (init_arrow_left(), __toCommonJS(arrow_left_exports)).default,
+        "more-horizontal": (init_more_horizontal(), __toCommonJS(more_horizontal_exports)).default,
+        "copy": (init_copy(), __toCommonJS(copy_exports)).default,
+        "check": (init_check(), __toCommonJS(check_exports)).default,
+        "wand-sparkles": (init_wand_sparkles(), __toCommonJS(wand_sparkles_exports)).default
       },
       { fallback: "shield", sizeOf, classNameAppend: true }
     );
@@ -1663,6 +1801,38 @@ var require_disclosure_styles = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure-styles"];
+  }
+});
+
+// wb-shared:sticky-bar
+var require_sticky_bar = __commonJS({
+  "wb-shared:sticky-bar"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["sticky-bar"];
+  }
+});
+
+// wb-shared:quick-menu
+var require_quick_menu = __commonJS({
+  "wb-shared:quick-menu"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["quick-menu"];
   }
 });
 
@@ -1938,8 +2108,79 @@ var require_styles = __commonJS({
       ".wbpanel[data-kind=dialog] .wbpanel-body{max-height:calc(var(--wb-vh,100dvh) - 24px)}",
       ".wbpanel[data-panel-id='vault-reveal'] .wbpanel-body{height:92%;max-height:92%}",
       ".wbpanel[data-panel-id='vault-reveal'] .wbpanel-content{overflow:hidden}",
-      ".wbpanel[data-panel-id='vault-gate'] .wbpanel-content{padding:0}"
-    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label2().styles, require_switch().styles, require_panel_host().styles, require_disclosure_styles());
+      ".wbpanel[data-panel-id='vault-gate'] .wbpanel-content{padding:0}",
+      /* ---------- 窄屏 v2：屏间 push 的三块平面与独立锁定屏 ---------- */
+      // 锁定态整屏：居中锁形 + 口令表单，不继承列表壳。四视图共用。
+      ".wbv-lock-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;padding:18px 16px calc(18px + var(--wb-safe-bottom,0px));text-align:center}",
+      ".wbv-lock-shape{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:22px;color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 14%,var(--wb-surface));border:1px solid color-mix(in oklab,var(--wb-accent) 28%,var(--wb-border))}",
+      ".wbv-lock-title{margin:2px 0 0;font-size:17px;font-weight:600;color:var(--wb-text,currentColor)}",
+      ".wbv-lock-hint{margin:0;max-width:32ch;font-size:12px;line-height:1.55;color:var(--wb-muted)}",
+      ".wbv-lock-screen .wbv-gate-form{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);margin-top:6px;text-align:start}",
+      ".wbv-lock-foot{margin:0;max-width:34ch;font-size:11.5px;line-height:1.5;color:var(--wb-muted)}",
+      ".wbv-lock-bio{width:min(320px,100%)}",
+      ".wbv-gate-base{height:100%;display:flex;align-items:center;justify-content:center}",
+      // 屏头：窄屏「详情屏 / 表单屏」的返回键与标题固定在第一行。
+      ".wbv-screen-head{display:flex;align-items:center;gap:8px;flex:none;padding:2px 0}",
+      ".wbv-screen-title{font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 三块平面：中档三列（左导航 / 中列表 / 右详情），大屏手机两列（列表 / 详情）。
+      // 结构由壳决定（三档各自的文件），这里只给盒子尺寸，不做「按宽度改布局」。
+      ".wbv-panes{display:flex;gap:10px;flex:1;min-height:0;align-items:stretch}",
+      ".wbv-panes-3{display:grid;grid-template-columns:176px minmax(0,1fr) minmax(0,1.1fr)}",
+      ".wbv-pane-list{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}",
+      ".wbv-pane-detail{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1.1;border-inline-start:1px solid var(--wb-line);padding-inline-start:12px;overflow:auto}",
+      // 详情栏空态居中，别贴在左上角像一张多余的卡片
+      ".wbv-pane-detail>.wbv-empty,.wbv-pane-detail>.wbv-empty-card{margin:auto}",
+      ".wbv-rail{display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0;overflow:auto;padding-inline-end:4px;border-inline-end:1px solid var(--wb-line)}",
+      ".wbv-rail-title{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--wb-muted);padding:2px 8px 6px}",
+      ".wbv-rail-item{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}",
+      ".wbv-rail-item:hover{background:var(--wb-surface)}",
+      ".wbv-rail-item.on{background:color-mix(in oklab,var(--wb-accent) 14%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 34%,var(--wb-border))}",
+      ".wbv-rail-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}",
+      ".wbv-rail-count{font-size:11px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+      // 列表平面：搜索行 + 计数 + 行卡片。
+      ".wbv-sec-list{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow:auto}",
+      ".wbv-sec-search{display:flex;gap:8px;align-items:center}",
+      ".wbv-sec-search>.wbv-search{flex:1;min-width:0}",
+      ".wbv-sec-count{font-size:11.5px;color:var(--wb-muted);padding:0 2px}",
+      ".wbv-sec{display:block;border-radius:10px}",
+      ".wbv-sec:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbv-sec-user{display:block;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 详情平面：防截屏提示常驻顶部，密码默认遮蔽。
+      ".wbv-sec-detail{display:flex;flex-direction:column;gap:10px;min-height:0;padding:2px 2px 12px}",
+      ".wbv-capture-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;padding:8px 10px;border-radius:9px;color:var(--wb-warn);background:color-mix(in oklab,var(--wb-warn) 12%,transparent);border:1px solid color-mix(in oklab,var(--wb-warn) 30%,var(--wb-border))}",
+      ".wbv-pass{display:flex;flex-direction:column;gap:4px}",
+      ".wbv-pass-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);color:inherit;font:inherit;cursor:pointer;text-align:start}",
+      ".wbv-pass-btn:hover{border-color:color-mix(in oklab,var(--wb-accent) 40%,var(--wb-border))}",
+      ".wbv-pass-mask{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;letter-spacing:.12em}",
+      ".wbv-pass-hint{margin-inline-start:auto;font-size:11.5px;color:var(--wb-muted)}",
+      ".wbv-sec-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}",
+      // 窄屏分步表单：整屏 flex 列，正文自己滚，保存条在流内贴底（键盘弹起也不盖输入）。
+      ".wbv-form-screen{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
+      ".wbv-form-steps{flex:none}",
+      ".wbv-form-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px 2px 8px}",
+      ".wbv-step{display:flex;flex-direction:column;gap:10px}",
+      ".wbv-step-actions{display:flex;gap:8px;flex-wrap:wrap}",
+      ".wbv-choice-list{display:flex;flex-direction:column;gap:6px}",
+      ".wbv-choice-row{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
+      ".wbv-choice-row:has(input:checked){border-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+      ".wbv-choice-text{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 生成密码面板。
+      ".wbv-gen{display:flex;flex-direction:column;gap:12px}",
+      ".wbv-gen-preview{display:flex;align-items:center;min-height:56px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface)}",
+      ".wbv-gen-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;line-height:1.4;word-break:break-all}",
+      ".wbv-gen-preview[data-level=weak] .wbv-gen-code{color:var(--wb-danger)}",
+      ".wbv-gen-preview[data-level=strong] .wbv-gen-code{color:var(--wb-ok)}",
+      ".wbv-gen-row{display:flex;align-items:center;gap:10px}",
+      ".wbv-gen-len{display:flex;align-items:center;gap:6px}",
+      ".wbv-gen-value{min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}",
+      ".wbv-gen-flags{display:flex;flex-wrap:wrap;gap:10px 14px}",
+      ".wbv-gen-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
+      ".wbv-gen-meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--wb-muted)}",
+      /* 凭据集 / 分组页的窄屏分区：可折叠分区带计数（disclosure 的标题已带 meta）。 */
+      ".wbv-sec-group{display:flex;flex-direction:column;gap:6px}",
+      ".wbv-sec-group-head{display:flex;align-items:center;gap:8px;min-height:36px;font-size:12.5px;font-weight:600}",
+      ".wbv-sec-group-head>.wbv-muted{font-weight:400}"
+    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label2().styles, require_switch().styles, require_panel_host().styles, require_disclosure_styles(), require_sticky_bar().styles, require_quick_menu().styles);
   }
 });
 
@@ -3643,50 +3884,50 @@ var require_parts = __commonJS({
       var snap = M.snap;
       return h(
         "div",
-        { className: "wbv" },
-        renderHead(M, "\u8F93\u5165\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002", [
-          h(C.Pill, { h, kind: "bad", key: "state" }, "\u5DF2\u9501\u5B9A")
-        ]),
+        { className: "wbv wbv-lock-screen" },
+        h("div", { className: "wbv-lock-shape", "aria-hidden": true }, h(Unlock, { size: 28 })),
+        h("h2", { className: "wbv-lock-title" }, "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A"),
         h(
-          P.Card,
-          { h, title: "\u89E3\u9501", icon: Unlock },
+          "p",
+          { className: "wbv-lock-hint" },
+          "\u8F93\u5165\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002"
+        ),
+        h(
+          "div",
+          { className: "wbv-form-grid" },
           h(
-            "div",
-            { className: "wbv-form-grid" },
-            h(
-              C.Field,
-              { h, label: "\u4E3B\u53E3\u4EE4" },
-              h(SecretField, {
-                h,
-                autoComplete: "current-password",
-                ariaLabel: "\u4E3B\u53E3\u4EE4",
-                value: snap.pass,
-                show: snap.showUnlock,
-                onChange: M.setPass,
-                onToggle: function() {
-                  M.setShow("showUnlock", !snap.showUnlock);
-                },
-                autoFocus: true,
-                onKeyDown: function(e) {
-                  if (!M.enterPressed(e)) return;
-                  e.preventDefault();
-                  M.unlockNow();
-                }
-              })
-            )
-          ),
-          h(
-            "div",
-            { className: "wbv-form-actions" },
-            h("span", { className: "wbv-grow wbv-muted" }, "\u8FDE\u7EED\u5931\u8D25 5 \u6B21\u4F1A\u9501\u5B9A 5 \u5206\u949F\uFF1B\u4E3B\u53E3\u4EE4\u4E0E\u5176\u5B83\u8BBE\u5907\u4E0D\u4E00\u81F4\u65F6\u540C\u6837\u62A5\u300C\u53E3\u4EE4\u9519\u8BEF\u300D\u3002"),
-            h(
-              C.Btn,
-              { h, kind: "primary", disabled: snap.busy, onClick: M.unlockNow },
-              iconLabel(h, Unlock, snap.busy ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501", { short: true })
-            )
+            C.Field,
+            { h, label: "\u4E3B\u53E3\u4EE4" },
+            h(SecretField, {
+              h,
+              autoComplete: "current-password",
+              ariaLabel: "\u4E3B\u53E3\u4EE4",
+              value: snap.pass,
+              show: snap.showUnlock,
+              onChange: M.setPass,
+              onToggle: function() {
+                M.setShow("showUnlock", !snap.showUnlock);
+              },
+              autoFocus: true,
+              onKeyDown: function(e) {
+                if (!M.enterPressed(e)) return;
+                e.preventDefault();
+                M.unlockNow();
+              }
+            })
           )
         ),
         h(N.Notice, { h, kind: "error", text: snap.msg }),
+        h(
+          "div",
+          { className: "wbv-form-actions wbv-lock-foot" },
+          h("span", { className: "wbv-grow wbv-muted" }, "\u8FDE\u7EED\u5931\u8D25 5 \u6B21\u4F1A\u9501\u5B9A 5 \u5206\u949F\uFF1B\u4E3B\u53E3\u4EE4\u4E0E\u5176\u5B83\u8BBE\u5907\u4E0D\u4E00\u81F4\u65F6\u540C\u6837\u62A5\u300C\u53E3\u4EE4\u9519\u8BEF\u300D\u3002"),
+          h(
+            C.Btn,
+            { h, kind: "primary", disabled: snap.busy, onClick: M.unlockNow },
+            iconLabel(h, Unlock, snap.busy ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501", { short: true })
+          )
+        ),
         h(ResetGuide, { h, C, api: M.api, React: M.React, onDone: M.refresh })
       );
     }
@@ -3742,22 +3983,22 @@ var require_parts = __commonJS({
   }
 });
 
-// packages/addons/vault/client/views/status.cjs
-var require_status = __commonJS({
-  "packages/addons/vault/client/views/status.cjs"(exports2, module2) {
+// packages/addons/vault/client/views/status/wide.cjs
+var require_wide = __commonJS({
+  "packages/addons/vault/client/views/status/wide.cjs"(exports2, module2) {
     "use strict";
     var State = require_state();
     var Parts = require_parts();
     var GLYPHS2 = require_icons2().ICONS;
     var C = require_common();
     var iconLabel = require_icon_label2();
-    module2.exports = function StatusView(props) {
+    module2.exports = function StatusWide(props) {
       var M = State.useModel(props, "wide");
       if (M.loading) return Parts.renderLoading(M);
       if (M.error) return Parts.renderError(M);
       if (!M.status || !M.status.initialized) return Parts.renderSetup(M);
-      if (M.status.locked) return Parts.renderLocked(M);
       var h = M.h;
+      if (M.status.locked) return Parts.renderLocked(M);
       return h(
         "div",
         { className: "wbv" },
@@ -3782,6 +4023,54 @@ var require_status = __commonJS({
   }
 });
 
+// packages/addons/vault/client/views/status.cjs
+var require_status = __commonJS({
+  "packages/addons/vault/client/views/status.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = require_wide();
+  }
+});
+
+// packages/addons/vault/client/views/status/compact.cjs
+var require_compact = __commonJS({
+  "packages/addons/vault/client/views/status/compact.cjs"(exports2, module2) {
+    "use strict";
+    var State = require_state();
+    var Parts = require_parts();
+    var GLYPHS2 = require_icons2().ICONS;
+    var C = require_common();
+    var iconLabel = require_icon_label2();
+    module2.exports = function StatusCompact(props) {
+      var M = State.useModel(props, "compact");
+      if (M.loading) return Parts.renderLoading(M);
+      if (M.error) return Parts.renderError(M);
+      if (!M.status || !M.status.initialized) return Parts.renderSetup(M);
+      var h = M.h;
+      if (M.status.locked) return Parts.renderLocked(M);
+      return h(
+        "div",
+        { className: "wbv" },
+        Parts.renderHead(M, null, [
+          h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS2["lock-open"], "\u5DF2\u89E3\u9501")),
+          h(
+            C.Btn,
+            { h, key: "lock", onClick: function() {
+              M.run(function() {
+                return C.call(M.api, "vault.lock");
+              });
+            } },
+            iconLabel(h, GLYPHS2["lock"], "\u7ACB\u5373\u9501\u5B9A", { short: true })
+          )
+        ]),
+        Parts.renderStats(M, true),
+        Parts.renderFingerprint(M, false),
+        Parts.renderLegacy(M),
+        Parts.renderMsg(M)
+      );
+    };
+  }
+});
+
 // packages/addons/vault/client/views/status/narrow.cjs
 var require_narrow = __commonJS({
   "packages/addons/vault/client/views/status/narrow.cjs"(exports2, module2) {
@@ -3796,12 +4085,11 @@ var require_narrow = __commonJS({
       if (M.loading) return Parts.renderLoading(M);
       if (M.error) return Parts.renderError(M);
       if (!M.status || !M.status.initialized) return Parts.renderSetup(M);
-      if (M.status.locked) return Parts.renderLocked(M);
       var h = M.h;
+      if (M.status.locked) return Parts.renderLocked(M);
       return h(
         "div",
         { className: "wbv" },
-        // 窄档页头不要说明行：一行标题 + 两个动作就是全部，说明在下面的指纹说明里。
         Parts.renderHead(M, null, [
           h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS2["lock-open"], "\u5DF2\u89E3\u9501")),
           h(
@@ -4824,7 +5112,7 @@ var require_parts2 = __commonJS({
       return [meta.username, meta.url].filter(Boolean).join(" \xB7 ");
     }
     function emptyForm() {
-      return { id: "", name: "", kinds: ["password"], secret: "", note: "", multiline: false };
+      return { id: "", name: "", kinds: ["password"], secret: "", note: "", multiline: false, setId: "", groupId: "" };
     }
     function metaOf(row) {
       try {
@@ -4991,10 +5279,11 @@ var require_parts2 = __commonJS({
       }
       return M.cardList ? renderCards(M, rows, M.tier === "compact") : renderTable(M, rows);
     }
-    function renderOverlays(M) {
+    function renderOverlays(M, opts) {
       var h = M.h;
+      var skipForm = !!(opts && opts.skipForm);
       return [
-        M.snap.editing ? renderSecretForm({
+        M.snap.editing && !skipForm ? renderSecretForm({
           h,
           React: M.React,
           formS: M.formS,
@@ -5151,7 +5440,11 @@ var require_state2 = __commonJS({
         setsOf: null,
         // { row } 所属凭据集弹层
         activeRow: null,
-        // 详情面板当前行（面板闭包读它，换档不丢）
+        // 当前详情行：宽/中档由面板读它，窄屏直接靠它切「详情屏」
+        setFilter: "",
+        // 中档左栏的凭据集筛选（空串 = 全部）
+        step: 0,
+        // 窄屏新增/编辑的分步索引（0 类型 / 1 字段 / 2 归属分组）
         guard: null
         // 上一次壳记下的守卫快照，换档首帧直接沿用
       };
@@ -5245,7 +5538,9 @@ var require_state2 = __commonJS({
           showSecret: false,
           fillPending: null,
           msg: "",
-          activeRow: null
+          activeRow: null,
+          step: 0,
+          setFilter: ""
         });
       }
       function openFilters() {
@@ -5303,6 +5598,21 @@ var require_state2 = __commonJS({
           h("div", { className: "wbv-filter-sheet-row" }, Parts.renderKindPicker(model))
         );
       }
+      function openDetail(row) {
+        set({ activeRow: row, msg: "" });
+      }
+      function closeDetail() {
+        set({ activeRow: null });
+      }
+      function setSetFilter(id) {
+        set({ setFilter: id || "" });
+      }
+      function patchForm(patch) {
+        set({ form: Object.assign({}, now().form, patch || {}), msg: "" });
+      }
+      function setStep(index) {
+        set({ step: Math.max(0, Math.min(2, Number(index) || 0)) });
+      }
       function openRow(row) {
         set({ activeRow: row });
         stage.open({
@@ -5320,7 +5630,7 @@ var require_state2 = __commonJS({
         });
       }
       function startCreate() {
-        set({ form: Parts.emptyForm(), showSecret: false, editing: true, msg: "" });
+        set({ form: Parts.emptyForm(), showSecret: false, editing: true, msg: "", step: 0 });
       }
       function startEdit(row) {
         var meta = Parts.metaOf(row);
@@ -5328,13 +5638,18 @@ var require_state2 = __commonJS({
           showSecret: false,
           editing: true,
           msg: "",
+          step: 0,
           form: {
             id: row.id,
             name: row.name,
             kinds: K.kindsOf(row),
             secret: "",
             note: Parts.noteOf(meta),
-            multiline: meta.multiline === true
+            multiline: meta.multiline === true,
+            // 编辑时归属已有集合；改用它走 set 的 secretIds 差量代价太大，改成「只能新增挂靠」：
+            // 已挂在某个集合上时把该集合预选上，保存时带 setId 表示「也挂到这里」。
+            setId: (row.setIds || [])[0] || "",
+            groupId: ""
           }
         });
         fillSecret(row, false);
@@ -5397,6 +5712,10 @@ var require_state2 = __commonJS({
         var payload = { name: f.name.trim(), kinds: f.kinds, meta };
         payload.secret = f.secret;
         if (f.id) payload.id = f.id;
+        if (!f.id) {
+          if (f.setId) payload.setId = f.setId;
+          else if (f.groupId) payload.groupId = f.groupId;
+        }
         var p = f.id ? C.call(api, "vault.secretUpdate", payload) : C.call(api, "vault.secretCreate", payload);
         p.then(function() {
           set({ busy: false, editing: false, showSecret: false, form: Parts.emptyForm() });
@@ -5446,31 +5765,8 @@ var require_state2 = __commonJS({
       }, [guard.ready, guard.locked]);
       React.useEffect(function() {
         if (!g.ready) return;
-        if (g.locked && cardList) {
-          stage.open({
-            id: GATE_ID,
-            kind: "full",
-            title: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A",
-            dismissible: false,
-            mask: false,
-            render: function() {
-              return h(Lock2.Gate, {
-                h,
-                React,
-                C,
-                api,
-                error: (slot.value.guard || g).error,
-                onUnlocked: function() {
-                  guard.refresh();
-                  load();
-                }
-              });
-            }
-          });
-        } else if (stage.has(GATE_ID)) {
-          stage.close(GATE_ID);
-        }
-      }, [g.ready, g.locked, cardList]);
+        if (stage.has(GATE_ID)) stage.close(GATE_ID);
+      }, [g.ready, g.locked]);
       React.useEffect(function() {
         var row = slot.value.activeRow;
         if (row) openRow(row);
@@ -5485,7 +5781,10 @@ var require_state2 = __commonJS({
       var rows = snap.rows || [];
       var pickedKinds = snap.kinds || [];
       var allKindsPicked = pickedKinds.length >= K.CREATABLE_KINDS.length;
-      var visibleRows = pickedKinds.length ? rows.filter(function(row) {
+      var bySet = snap.setFilter ? rows.filter(function(row) {
+        return (row.setIds || []).indexOf(snap.setFilter) >= 0;
+      }) : rows;
+      var visibleRows = pickedKinds.length ? bySet.filter(function(row) {
         return K.matchesKinds(row, pickedKinds);
       }) : [];
       var setIndex = {};
@@ -5531,6 +5830,11 @@ var require_state2 = __commonJS({
         },
         openFilters,
         openRow,
+        openDetail,
+        closeDetail,
+        patchForm,
+        setStep,
+        setSetFilter,
         startCreate,
         startEdit,
         closeForm,
@@ -5557,7 +5861,8 @@ var require_state2 = __commonJS({
         delS: field("del"),
         setsOfS: field("setsOf"),
         kindsS: field("kinds"),
-        qS: field("q")
+        qS: field("q"),
+        stepS: field("step")
       };
       if (!models || !api || typeof api !== "object") return model;
       var live = models.get(api);
@@ -5616,6 +5921,588 @@ var require_secrets = __commonJS({
   }
 });
 
+// packages/addons/vault/client/views/lock-screen.cjs
+var require_lock_screen = __commonJS({
+  "packages/addons/vault/client/views/lock-screen.cjs"(exports2, module2) {
+    "use strict";
+    var SecretField = require_secret_field();
+    var C = require_common();
+    var GLYPHS2 = require_icons2().ICONS;
+    function biometricAvailable() {
+      if (typeof window === "undefined") return false;
+      var host = window.__WB_HOST__;
+      return !!(host && typeof host.biometricUnlock === "function");
+    }
+    module2.exports = function LockScreen(props) {
+      var h = props.h;
+      var React = props.React;
+      var api = props.api;
+      var title = props.title || "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A";
+      var hint = props.hint || "\u4E3B\u53E3\u4EE4\u53EA\u5728\u672C\u673A\u6821\u9A8C\uFF1B\u89E3\u9501\u72B6\u6001\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002";
+      var valueS = React.useState("");
+      var showS = React.useState(false);
+      var busyS = React.useState(false);
+      var errS = React.useState("");
+      var bioS = React.useState(false);
+      function submit() {
+        var value = String(valueS[0] || "");
+        if (busyS[0]) return;
+        if (!value) {
+          errS[1]("\u8BF7\u8F93\u5165\u4E3B\u53E3\u4EE4");
+          return;
+        }
+        busyS[1](true);
+        errS[1]("");
+        C.call(api, "vault.unlock", { passphrase: value }).then(function() {
+          busyS[1](false);
+          valueS[1]("");
+          if (typeof props.onUnlocked === "function") props.onUnlocked();
+        }).catch(function(e) {
+          busyS[1](false);
+          errS[1](C.errText(e));
+        });
+      }
+      function biometric() {
+        if (bioS[0]) return;
+        bioS[1](true);
+        errS[1]("");
+        var host = typeof window === "undefined" ? null : window.__WB_HOST__;
+        Promise.resolve(host && host.biometricUnlock()).then(function(ok) {
+          bioS[1](false);
+          if (ok === false) {
+            errS[1]("\u7CFB\u7EDF\u9A8C\u8BC1\u672A\u901A\u8FC7\uFF0C\u8BF7\u7528\u4E3B\u53E3\u4EE4\u89E3\u9501");
+            return;
+          }
+          if (typeof props.onUnlocked === "function") props.onUnlocked();
+        }).catch(function(e) {
+          bioS[1](false);
+          errS[1](C.errText(e));
+        });
+      }
+      var bio = biometricAvailable();
+      return h(
+        "div",
+        { className: "wbv wbv-lock-screen" + (props.className ? " " + props.className : "") },
+        h(
+          "div",
+          { className: "wbv-lock-shape", "aria-hidden": "true" },
+          h(GLYPHS2.lock, { size: 28, strokeWidth: 1.4, "aria-hidden": "true", className: "wbv-svg" })
+        ),
+        h("h2", { className: "wbv-lock-title" }, title),
+        h("p", { className: "wbv-lock-hint" }, hint),
+        h(
+          "form",
+          {
+            className: "wbv-gate-form",
+            onSubmit: function(e) {
+              e.preventDefault();
+              submit();
+            }
+          },
+          h(
+            C.Field,
+            { h, label: "\u4E3B\u53E3\u4EE4" },
+            h(SecretField, {
+              h,
+              value: valueS[0],
+              show: showS[0],
+              onToggle: function() {
+                showS[1](!showS[0]);
+              },
+              onChange: function(v) {
+                valueS[1](v);
+              },
+              autoFocus: true,
+              autoComplete: "current-password",
+              placeholder: "\u8F93\u5165\u4E3B\u53E3\u4EE4",
+              disabled: busyS[0],
+              onKeyDown: function(e) {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  submit();
+                }
+              }
+            })
+          ),
+          errS[0] ? h(C.Notice, { h, kind: "error", text: errS[0] }) : null,
+          h(
+            "div",
+            { className: "wbv-gate-foot" },
+            h(
+              C.Btn,
+              { h, kind: "primary", type: "submit", disabled: busyS[0] },
+              busyS[0] ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501"
+            )
+          ),
+          bio ? h(
+            "div",
+            { className: "wbv-lock-bio" },
+            h(
+              C.Btn,
+              { h, kind: "ghost", onClick: biometric, disabled: bioS[0] || busyS[0] },
+              bioS[0] ? "\u7B49\u5F85\u7CFB\u7EDF\u9A8C\u8BC1\u2026" : "\u7528\u9762\u5BB9 / \u6307\u7EB9\u89E3\u9501"
+            )
+          ) : null
+        ),
+        h("p", { className: "wbv-lock-foot" }, "\u660E\u6587\u53D6\u7528\u6C38\u8FDC\u9700\u8981\u8FD9\u4E00\u6B21\u89E3\u9501\uFF1B\u89E3\u9501\u540E 30 \u79D2\u4E0D\u64CD\u4F5C\u4F1A\u81EA\u52A8\u6536\u56DE\u660E\u6587\u3002")
+      );
+    };
+    module2.exports.biometricAvailable = biometricAvailable;
+  }
+});
+
+// wb-shared:gestures
+var require_gestures = __commonJS({
+  "wb-shared:gestures"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["gestures"];
+  }
+});
+
+// packages/addons/vault/client/ui/clip.cjs
+var require_clip = __commonJS({
+  "packages/addons/vault/client/ui/clip.cjs"(exports2, module2) {
+    "use strict";
+    var CLEAR_AFTER_MS = 3e4;
+    var timer = null;
+    function clipboard() {
+      if (typeof navigator === "undefined" || !navigator.clipboard) return null;
+      var clip = navigator.clipboard;
+      return typeof clip.writeText === "function" ? clip : null;
+    }
+    function clearLater(text) {
+      var clip = clipboard();
+      if (!clip) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function() {
+        timer = null;
+        Promise.resolve(clip.writeText("")).catch(function() {
+        });
+      }, CLEAR_AFTER_MS);
+      if (typeof text !== "string") return;
+    }
+    function copy(text) {
+      var clip = clipboard();
+      if (!clip) return Promise.resolve({ ok: false, reason: "\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u526A\u8D34\u677F\u6743\u9650\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236\u3002" });
+      var value = String(text === null || text === void 0 ? "" : text);
+      if (!value) return Promise.resolve({ ok: false, reason: "\u8FD9\u4E00\u9879\u662F\u7A7A\u7684\uFF0C\u6CA1\u6709\u53EF\u590D\u5236\u7684\u5185\u5BB9\u3002" });
+      return Promise.resolve(clip.writeText(value)).then(function() {
+        clearLater(value);
+        return { ok: true, reason: "" };
+      }, function() {
+        return { ok: false, reason: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236\u3002" };
+      });
+    }
+    function clearNow() {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      var clip = clipboard();
+      if (!clip) return Promise.resolve(false);
+      return Promise.resolve(clip.writeText("")).then(function() {
+        return true;
+      }, function() {
+        return false;
+      });
+    }
+    module2.exports = { copy, clearNow, CLEAR_AFTER_MS };
+  }
+});
+
+// packages/addons/vault/client/views/secrets/quick.cjs
+var require_quick = __commonJS({
+  "packages/addons/vault/client/views/secrets/quick.cjs"(exports2, module2) {
+    "use strict";
+    var C = require_common();
+    var clip = require_clip();
+    var Parts = require_parts2();
+    var LOCKED_TEXT = /保险箱已锁定|请先解锁/;
+    function note(M, text) {
+      if (M && M.msgS) M.msgS[1](text);
+    }
+    function metaOf(row) {
+      try {
+        return Parts.metaOf(row);
+      } catch (e) {
+        return {};
+      }
+    }
+    function copyUsername(M, row) {
+      var name = String(metaOf(row).username || "");
+      if (!name) {
+        note(M, "\u8FD9\u6761\u51ED\u636E\u6CA1\u6709\u586B\u7528\u6237\u540D\u3002");
+        return Promise.resolve(false);
+      }
+      return clip.copy(name).then(function(r) {
+        note(M, r.ok ? "\u5DF2\u590D\u5236\u7528\u6237\u540D\uFF08\u526A\u8D34\u677F 30 \u79D2\u540E\u81EA\u52A8\u6E05\u7A7A\uFF09\u3002" : r.reason);
+        return r.ok;
+      });
+    }
+    function copySecret(M, row) {
+      return C.call(M.api, "vault.secretReveal", { id: row.id }).then(function(r) {
+        var secret = r && r.secret || "";
+        if (!secret) {
+          note(M, "\u8FD9\u4E00\u6761\u6CA1\u6709\u53EF\u590D\u5236\u7684\u660E\u6587\u3002");
+          return false;
+        }
+        return clip.copy(secret).then(function(res) {
+          note(M, res.ok ? "\u5DF2\u590D\u5236\u5BC6\u7801\uFF08\u526A\u8D34\u677F 30 \u79D2\u540E\u81EA\u52A8\u6E05\u7A7A\uFF09\u3002" : res.reason);
+          return res.ok;
+        });
+      }, function(e) {
+        var text = C.errText(e);
+        if (LOCKED_TEXT.test(text)) {
+          note(M, "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8BF7\u5148\u89E3\u9501\u518D\u590D\u5236\u5BC6\u7801\u3002");
+          if (typeof M.askUnlock === "function") M.askUnlock("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u5373\u53EF\u590D\u5236\u5BC6\u7801\u3002");
+          return false;
+        }
+        note(M, text);
+        return false;
+      });
+    }
+    function menuItems(M, row, opts) {
+      var o = opts || {};
+      var revealed = typeof M.reveal.isOpen === "function" && M.reveal.isOpen();
+      return [
+        revealed ? { key: "hide", label: "\u9690\u85CF\u660E\u6587", icon: "eye", onSelect: function() {
+          M.reveal.close();
+          if (o.onClose) o.onClose();
+        } } : { key: "show", label: "\u663E\u793A\u660E\u6587", icon: "eye", onSelect: function() {
+          M.reveal.show(row);
+          if (o.onClose) o.onClose();
+        } },
+        { key: "copy-secret", label: "\u590D\u5236\u5BC6\u7801", icon: "key-round", onSelect: function() {
+          copySecret(M, row);
+          if (o.onClose) o.onClose();
+        } },
+        { key: "copy-user", label: "\u590D\u5236\u7528\u6237\u540D", icon: "user-round", onSelect: function() {
+          copyUsername(M, row);
+          if (o.onClose) o.onClose();
+        } },
+        { key: "edit", label: "\u7F16\u8F91", icon: "pencil", onSelect: function() {
+          if (o.onEdit) o.onEdit(row);
+          if (o.onClose) o.onClose();
+        } }
+      ];
+    }
+    module2.exports = {
+      copyUsername,
+      copySecret,
+      menuItems,
+      metaOf
+    };
+  }
+});
+
+// packages/addons/vault/client/views/secrets/screen.cjs
+var require_screen = __commonJS({
+  "packages/addons/vault/client/views/secrets/screen.cjs"(exports2, module2) {
+    "use strict";
+    var C = require_common();
+    var N = require_notice();
+    var P = require_page();
+    var K = require_kinds();
+    var GLYPHS2 = require_icons2().ICONS;
+    var iconLabel = require_icon_label2();
+    var gestures = require_gestures();
+    var QuickMenu = require_quick_menu();
+    var Quick = require_quick();
+    var Parts = require_parts2();
+    var CAPTURE_NOTE = "\u9632\u622A\u5C4F\u63D0\u9192\uFF1A\u7CFB\u7EDF\u7EA7\u622A\u5C4F/\u5F55\u5C4F\u65E0\u6CD5\u88AB\u7F51\u9875\u7981\u6B62\u3002\u660E\u6587\u53EA\u5728\u72EC\u7ACB\u5F39\u5C42\u51FA\u73B0\uFF0C30 \u79D2\u540E\u81EA\u52A8\u9690\u85CF\uFF0C\u79BB\u5F00\u9875\u9762\u7ACB\u5373\u6536\u56DE\u3002";
+    function metaOf(row) {
+      return Parts.metaOf(row);
+    }
+    function SecretRow(props) {
+      var M = props.M;
+      var row = props.row;
+      var h = M.h;
+      var React = M.React;
+      var meta = metaOf(row);
+      var press = gestures.useLongPress(React, {
+        onLongPress: function(point) {
+          props.onMenu(row, point);
+        }
+      });
+      function activate(fn) {
+        return function() {
+          if (press.consume()) return;
+          fn();
+        };
+      }
+      return h(
+        "div",
+        Object.assign({
+          className: "wbv-sec",
+          "data-row-id": row.id,
+          role: "button",
+          tabIndex: 0,
+          onClick: activate(function() {
+            M.openDetail(row);
+          }),
+          onKeyDown: function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              M.openDetail(row);
+            }
+          }
+        }, press.handlers),
+        h(P.CardRow, {
+          h,
+          rowId: row.id,
+          title: row.name,
+          badges: K.kindPills(h, K.kindsOf(row)),
+          note: meta.username ? h("span", { className: "wbv-sec-user" }, meta.username) : null,
+          meta: Parts.noteOf(meta) && Parts.noteOf(meta) !== meta.username ? Parts.noteOf(meta) : "",
+          actions: [
+            h(P.IconAction, {
+              h,
+              Icon: GLYPHS2["user-round"],
+              label: "\u590D\u5236\u7528\u6237\u540D",
+              onClick: function(e) {
+                if (e && e.stopPropagation) e.stopPropagation();
+                Quick.copyUsername(M, row);
+              }
+            }),
+            h(P.IconAction, {
+              h,
+              Icon: GLYPHS2["key-round"],
+              label: "\u590D\u5236\u5BC6\u7801",
+              onClick: function(e) {
+                if (e && e.stopPropagation) e.stopPropagation();
+                Quick.copySecret(M, row);
+              }
+            }),
+            h(P.IconAction, {
+              h,
+              Icon: GLYPHS2["more-horizontal"],
+              label: "\u66F4\u591A\u64CD\u4F5C",
+              onClick: function(e) {
+                if (e && e.stopPropagation) e.stopPropagation();
+                var rect = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null;
+                props.onMenu(row, rect ? { clientX: rect.left, clientY: rect.bottom } : { clientX: 0, clientY: 0 });
+              }
+            })
+          ]
+        })
+      );
+    }
+    function SecretList(props) {
+      var M = props.M;
+      var h = M.h;
+      var React = M.React;
+      var menuS = React.useState(null);
+      function openMenu(row, point) {
+        menuS[1]({ row, x: point && point.clientX, y: point && point.clientY });
+      }
+      var menu = menuS[0];
+      return h(
+        "div",
+        { className: "wbv-sec-list" },
+        props.search ? h(
+          "div",
+          { className: "wbv-sec-search" },
+          h(P.Input, {
+            h,
+            className: "wbv-search",
+            placeholder: "\u641C\u7D22\u540D\u79F0\u3001\u5907\u6CE8\u6216\u51ED\u636E\u96C6",
+            "aria-label": "\u641C\u7D22\u51ED\u636E",
+            value: M.snap.q,
+            onChange: function(e) {
+              M.setQ(e.target.value);
+            },
+            onKeyDown: function(e) {
+              if (e.key === "Enter") M.load();
+            }
+          }),
+          h(C.Btn, { h, kind: "ghost", onClick: M.openFilters }, "\u7B5B\u9009")
+        ) : null,
+        M.filtered ? h("div", { className: "wbv-sec-count" }, M.rows.length + " / " + (M.snap.rows || []).length + " \u6761") : null,
+        M.snap.loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : M.rows.length ? M.rows.map(function(row) {
+          return h(SecretRow, { key: row.id, M, row, onMenu: openMenu });
+        }) : h(P.EmptyState, {
+          h,
+          icon: M.filtered ? GLYPHS2["search"] : GLYPHS2["key-round"],
+          title: M.filtered ? "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E" : "\u8FD8\u6CA1\u6709\u51ED\u636E",
+          hint: M.filtered ? "\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u8BD5\u8BD5\u3002" : "\u65B0\u589E\u4E00\u6761\u540E\uFF0C\u628A\u5B83\u52A0\u5165\u51ED\u636E\u96C6\u3002"
+        }, M.filtered ? null : Parts.renderCreateButton(M, "\u65B0\u589E\u51ED\u636E")),
+        menu ? h(QuickMenu.QuickMenu, {
+          h,
+          React,
+          x: menu.x,
+          y: menu.y,
+          label: "\u51ED\u636E\u64CD\u4F5C",
+          items: Quick.menuItems(M, menu.row, {
+            onEdit: function(row) {
+              M.startEdit(row);
+            },
+            onClose: function() {
+              menuS[1](null);
+            }
+          }),
+          onClose: function() {
+            menuS[1](null);
+          }
+        }) : null
+      );
+    }
+    function passField(M, row) {
+      var h = M.h;
+      return h(
+        "div",
+        { className: "wbv-pass" },
+        h("span", { className: "wbv-field-label" }, "\u5BC6\u7801"),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "wbv-pass-btn",
+            "aria-label": "\u67E5\u770B\u660E\u6587",
+            onClick: function() {
+              M.revealRow(row);
+            }
+          },
+          h("code", { className: "wbv-pass-mask" }, "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"),
+          h("span", { className: "wbv-pass-hint" }, "\u70B9\u6309\u663E\u793A")
+        ),
+        h("p", { className: "wbv-hint" }, "\u660E\u6587\u5728\u72EC\u7ACB\u5F39\u5C42\u91CC\u663E\u793A\uFF0C30 \u79D2\u540E\u81EA\u52A8\u9690\u85CF\uFF1B\u590D\u5236\u540E\u526A\u8D34\u677F\u4E5F\u5728 30 \u79D2\u540E\u6E05\u7A7A\u3002")
+      );
+    }
+    function renderDetailPane(M, opts) {
+      var h = M.h;
+      var o = opts || {};
+      var row = M.snap.activeRow;
+      if (!row) {
+        return h(P.EmptyState, {
+          h,
+          icon: GLYPHS2["key-round"],
+          title: "\u9009\u4E00\u6761\u51ED\u636E",
+          hint: "\u5DE6\u8FB9\u70B9\u4E00\u6761\u67E5\u770B\u8BE6\u60C5\uFF1B\u5BC6\u7801\u9ED8\u8BA4\u906E\u853D\uFF0C\u70B9\u300C\u67E5\u770B\u660E\u6587\u300D\u624D\u51FA\u73B0\u3002"
+        });
+      }
+      var meta = metaOf(row);
+      var sets = (M.snap.sets || []).filter(function(s) {
+        return (row.setIds || []).indexOf(s.id) >= 0;
+      });
+      return h(
+        "div",
+        { className: "wbv-sec-detail" },
+        o.narrow ? h(
+          "div",
+          { className: "wbv-screen-head" },
+          h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "\u8FD4\u56DE\u51ED\u636E\u5217\u8868", onClick: function() {
+            M.closeDetail();
+          } }),
+          h("span", { className: "wbv-screen-title" }, "\u51ED\u636E\u8BE6\u60C5")
+        ) : null,
+        h(N.Notice, { h, kind: "warn", text: CAPTURE_NOTE }),
+        h("h3", { className: "wbv-detail-title" }, row.name),
+        h("div", { className: "wbv-detail-meta" }, K.kindPills(h, K.kindsOf(row))),
+        passField(M, row),
+        h(
+          "div",
+          { className: "wbv-field" },
+          h("span", { className: "wbv-field-label" }, "\u7528\u6237\u540D"),
+          h("div", { className: "wbv-field-value" }, meta.username || "\u672A\u586B\u5199")
+        ),
+        meta.url ? h(
+          "div",
+          { className: "wbv-field" },
+          h("span", { className: "wbv-field-label" }, "\u7F51\u5740"),
+          h("div", { className: "wbv-field-value" }, meta.url)
+        ) : null,
+        h(
+          "div",
+          { className: "wbv-field" },
+          h("span", { className: "wbv-field-label" }, "\u5907\u6CE8"),
+          h("div", { className: "wbv-field-value" }, Parts.noteOf(meta) || "\u672A\u586B\u5199")
+        ),
+        h(
+          "div",
+          { className: "wbv-field" },
+          h("span", { className: "wbv-field-label" }, "\u6240\u5C5E\u51ED\u636E\u96C6"),
+          sets.length ? h("div", { className: "wbv-chips" }, sets.map(function(s) {
+            return h("span", { className: "wbv-chip", key: s.id }, s.name);
+          })) : h("div", { className: "wbv-field-value" }, "\u672A\u52A0\u5165\u51ED\u636E\u96C6")
+        ),
+        h(
+          "div",
+          { className: "wbv-field" },
+          h("span", { className: "wbv-field-label" }, "\u6700\u8FD1\u4F7F\u7528"),
+          h("div", { className: "wbv-field-value" }, row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "\u4ECE\u672A\u4F7F\u7528")
+        ),
+        h(
+          "div",
+          { className: "wbv-sec-actions" },
+          h(C.Btn, { h, kind: "primary", onClick: function() {
+            M.revealRow(row);
+          } }, iconLabel(h, GLYPHS2.eye, "\u67E5\u770B\u660E\u6587")),
+          h(C.Btn, { h, onClick: function() {
+            Quick.copySecret(M, row);
+          } }, "\u590D\u5236\u5BC6\u7801"),
+          h(C.Btn, { h, onClick: function() {
+            M.startEdit(row);
+          } }, iconLabel(h, GLYPHS2.pencil, "\u7F16\u8F91")),
+          h(C.Btn, { h, kind: "danger", onClick: function() {
+            M.remove(row);
+          } }, iconLabel(h, GLYPHS2["trash-2"], "\u5220\u9664"))
+        )
+      );
+    }
+    function renderRail(M) {
+      var h = M.h;
+      var sets = M.snap.sets || [];
+      var activeSet = M.snap.setFilter || "";
+      function chip(id, label, count) {
+        return h(
+          "button",
+          {
+            key: id || "all",
+            type: "button",
+            className: "wbv-rail-item" + (activeSet === id ? " on" : ""),
+            onClick: function() {
+              M.setSetFilter(id);
+            }
+          },
+          h("span", { className: "wbv-rail-name" }, label),
+          h("span", { className: "wbv-rail-count" }, String(count))
+        );
+      }
+      return h(
+        "aside",
+        { className: "wbv-rail", "aria-label": "\u51ED\u636E\u96C6\u7B5B\u9009" },
+        h("div", { className: "wbv-rail-title" }, "\u51ED\u636E\u96C6"),
+        chip("", "\u5168\u90E8\u51ED\u636E", (M.snap.rows || []).length),
+        sets.map(function(s) {
+          var n = (M.snap.rows || []).filter(function(r) {
+            return (r.setIds || []).indexOf(s.id) >= 0;
+          }).length;
+          return chip(s.id, s.name, n);
+        })
+      );
+    }
+    module2.exports = {
+      CAPTURE_NOTE,
+      SecretList,
+      renderDetailPane,
+      renderRail,
+      renderListPane: function(M, opts) {
+        var h = M.h;
+        var o = opts || {};
+        return h(SecretList, { M, search: o.search !== false });
+      }
+    };
+  }
+});
+
 // packages/addons/vault/client/views/secrets/mid.cjs
 var require_mid = __commonJS({
   "packages/addons/vault/client/views/secrets/mid.cjs"(exports2, module2) {
@@ -5624,32 +6511,49 @@ var require_mid = __commonJS({
     var GLYPHS2 = require_icons2().ICONS;
     var P = require_page();
     var iconLabel = require_icon_label2();
+    var LockScreen = require_lock_screen();
     var State = require_state2();
     var Parts = require_parts2();
+    var Screen = require_screen();
     module2.exports = function SecretsMid(props) {
       var M = State.useModel(props, "mid");
       var h = M.h;
-      if (!M.guard.ready) return Parts.renderLoading(M);
-      if (M.guard.locked) return Parts.renderGateBase(M);
-      return M.stage.host(h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        Parts.renderReveal(M),
-        h(P.PageHead, {
+      if (!M.guard.ready) return M.stage.host(Parts.renderLoading(M));
+      if (M.guard.locked) {
+        return M.stage.host(h(LockScreen, {
           h,
-          count: M.snap.loading ? "" : M.rows.length + " \u6761\u51ED\u636E",
-          actions: [
-            h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "\u5237\u65B0", { short: true })),
-            M.locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
-              M.askUnlock("");
-            } }, iconLabel(h, GLYPHS2["lock-open"], "\u89E3\u9501", { short: true })) : null,
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2["plus"], "\u65B0\u589E\u51ED\u636E", { short: true }))
-          ]
-        }),
-        Parts.renderToolbar(M),
-        Parts.renderLockedNotice(M),
-        Parts.renderErrorNotice(M),
-        Parts.renderListBody(M, M.rows, Parts.renderCreateButton(M)),
+          React: M.React,
+          api: M.api,
+          onUnlocked: function() {
+            M.refreshGuard();
+            M.load();
+          }
+        }));
+      }
+      return M.stage.host(h(
+        M.React.Fragment,
+        null,
+        h(
+          "div",
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(P.PageHead, {
+            h,
+            count: M.snap.loading ? "" : (M.snap.rows || []).length + " \u6761\u51ED\u636E",
+            actions: [
+              h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "\u5237\u65B0", { short: true })),
+              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2.plus, "\u65B0\u589E\u51ED\u636E", { short: true }))
+            ]
+          }),
+          Parts.renderErrorNotice(M),
+          h(
+            "div",
+            { className: "wbv-panes wbv-panes-3" },
+            Screen.renderRail(M),
+            h("div", { className: "wbv-pane-list" }, Screen.renderListPane(M, { search: true })),
+            h("div", { className: "wbv-pane-detail" }, Screen.renderDetailPane(M, {}))
+          )
+        ),
+        M.reveal.view,
         Parts.renderOverlays(M)
       ));
     };
@@ -5657,41 +6561,516 @@ var require_mid = __commonJS({
 });
 
 // packages/addons/vault/client/views/secrets/compact.cjs
-var require_compact = __commonJS({
+var require_compact2 = __commonJS({
   "packages/addons/vault/client/views/secrets/compact.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
     var GLYPHS2 = require_icons2().ICONS;
     var P = require_page();
-    var iconLabel = require_icon_label2();
+    var LockScreen = require_lock_screen();
     var State = require_state2();
     var Parts = require_parts2();
+    var Screen = require_screen();
     module2.exports = function SecretsCompact(props) {
       var M = State.useModel(props, "compact");
       var h = M.h;
       if (!M.guard.ready) return M.stage.host(Parts.renderLoading(M));
-      if (M.guard.locked) return M.stage.host(Parts.renderGateBase(M));
-      return M.stage.host(h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        Parts.renderReveal(M),
-        // 主平面只留「一个筛选入口 + 一个主操作」：刷新也一并收进筛选抽屉。
-        h(P.PageHead, {
+      if (M.guard.locked) {
+        return M.stage.host(h(LockScreen, {
           h,
-          count: M.snap.loading ? "" : M.rows.length + " \u6761\u51ED\u636E",
-          actions: [
-            h(C.Btn, { h, key: "filter", onClick: M.openFilters }, iconLabel(h, GLYPHS2["search"], "\u641C\u7D22\u4E0E\u7B5B\u9009")),
-            M.locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
-              M.askUnlock("");
-            } }, iconLabel(h, GLYPHS2["lock-open"], "\u89E3\u9501", { short: true })) : null,
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2["plus"], "\u65B0\u589E\u51ED\u636E", { short: true }))
-          ]
-        }),
-        Parts.renderErrorNotice(M),
-        Parts.renderListBody(M, M.rows, Parts.renderCreateButton(M)),
+          React: M.React,
+          api: M.api,
+          onUnlocked: function() {
+            M.refreshGuard();
+            M.load();
+          }
+        }));
+      }
+      return M.stage.host(h(
+        M.React.Fragment,
+        null,
+        h(
+          "div",
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(P.PageHead, {
+            h,
+            count: M.snap.loading ? "" : (M.snap.rows || []).length + " \u6761\u51ED\u636E",
+            actions: [
+              h(C.Btn, { h, key: "filter", onClick: M.openFilters }, "\u7B5B\u9009"),
+              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, "\u65B0\u589E\u51ED\u636E")
+            ]
+          }),
+          Parts.renderErrorNotice(M),
+          h(
+            "div",
+            { className: "wbv-panes" },
+            h("div", { className: "wbv-pane-list" }, Screen.renderListPane(M, { search: true })),
+            h("div", { className: "wbv-pane-detail" }, Screen.renderDetailPane(M, {}))
+          )
+        ),
+        M.reveal.view,
         Parts.renderOverlays(M)
       ));
     };
+  }
+});
+
+// packages/addons/vault/client/views/secrets/generate.cjs
+var require_generate = __commonJS({
+  "packages/addons/vault/client/views/secrets/generate.cjs"(exports2, module2) {
+    "use strict";
+    var SETS = {
+      lower: "abcdefghijklmnopqrstuvwxyz",
+      upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      digits: "0123456789",
+      symbols: "!@#$%^&*()-_=+[]{};:,.?"
+    };
+    var AMBIGUOUS = "Il1O0o5S8B";
+    var MIN_LENGTH = 8;
+    var MAX_LENGTH = 40;
+    var prefs = { length: 20, upper: true, digits: true, symbols: true, avoidAmbiguous: true };
+    function randomInt(max) {
+      var bound = Number(max) || 0;
+      if (bound <= 0) return 0;
+      var cryptoObj = typeof globalThis !== "undefined" ? globalThis.crypto : void 0;
+      if (cryptoObj && typeof cryptoObj.getRandomValues === "function") {
+        var buf = new Uint32Array(1);
+        var limit = Math.floor(4294967295 / bound) * bound;
+        for (var i = 0; i < 32; i += 1) {
+          cryptoObj.getRandomValues(buf);
+          if (buf[0] < limit) return buf[0] % bound;
+        }
+        return buf[0] % bound;
+      }
+      return Math.floor(Math.random() * bound);
+    }
+    function poolOf(set, opts) {
+      var chars = String(SETS[set] || "");
+      if (!opts || !opts.avoidAmbiguous) return chars;
+      return chars.split("").filter(function(c) {
+        return AMBIGUOUS.indexOf(c) < 0;
+      }).join("");
+    }
+    function clampLength(value) {
+      var n = Math.round(Number(value) || prefs.length);
+      return Math.max(MIN_LENGTH, Math.min(MAX_LENGTH, n));
+    }
+    function setsOf(input) {
+      var o = input || prefs;
+      var out = ["lower"];
+      if (o.upper !== false) out.push("upper");
+      if (o.digits !== false) out.push("digits");
+      if (o.symbols) out.push("symbols");
+      return out;
+    }
+    function generate(input) {
+      var o = input || prefs;
+      var length = clampLength(o.length);
+      var sets = setsOf(o);
+      var pools = sets.map(function(key) {
+        return poolOf(key, o);
+      }).filter(function(p) {
+        return p.length > 0;
+      });
+      if (!pools.length) return "";
+      var all = pools.join("");
+      var chars = [];
+      pools.forEach(function(pool) {
+        chars.push(pool.charAt(randomInt(pool.length)));
+      });
+      while (chars.length < length) chars.push(all.charAt(randomInt(all.length)));
+      for (var i = chars.length - 1; i > 0; i -= 1) {
+        var j = randomInt(i + 1);
+        var tmp = chars[i];
+        chars[i] = chars[j];
+        chars[j] = tmp;
+      }
+      return chars.slice(0, length).join("");
+    }
+    function strength(text) {
+      var value = String(text || "");
+      var kinds = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter(function(re) {
+        return re.test(value);
+      }).length;
+      var score = value.length + kinds * 4;
+      if (!value) return { level: "empty", label: "\u8FD8\u6CA1\u6709\u751F\u6210", hint: "" };
+      if (score < 24) return { level: "weak", label: "\u504F\u5F31", hint: "\u52A0\u957F\u5230 16 \u4F4D\u4EE5\u4E0A\uFF0C\u6216\u6253\u5F00\u6570\u5B57/\u7B26\u53F7" };
+      if (score < 32) return { level: "ok", label: "\u591F\u7528", hint: "\u91CD\u8981\u8D26\u53F7\u5EFA\u8BAE 20 \u4F4D\u4EE5\u4E0A" };
+      return { level: "strong", label: "\u8F83\u5F3A", hint: "\u957F\u5EA6\u4E0E\u5B57\u7B26\u96C6\u90FD\u591F" };
+    }
+    function previewBox(h, text, level) {
+      return h(
+        "div",
+        { className: "wbv-gen-preview", "data-level": level },
+        h("code", { className: "wbv-gen-code" }, text || "\uFF08\u5148\u628A\u4E0B\u9762\u7684\u957F\u5EA6\u8C03\u5230 8 \u4EE5\u4E0A\uFF09")
+      );
+    }
+    function GeneratorSheet(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = props.C;
+      var lenS = React.useState(prefs.length);
+      var textS = React.useState(props.initial || generate(prefs));
+      var flagsS = React.useState({ upper: prefs.upper, digits: prefs.digits, symbols: prefs.symbols, avoidAmbiguous: prefs.avoidAmbiguous });
+      function apply(nextLen, flags) {
+        prefs.length = clampLength(nextLen);
+        prefs.upper = !!flags.upper;
+        prefs.digits = !!flags.digits;
+        prefs.symbols = !!flags.symbols;
+        prefs.avoidAmbiguous = !!flags.avoidAmbiguous;
+        lenS[1](prefs.length);
+        flagsS[1]({ upper: prefs.upper, digits: prefs.digits, symbols: prefs.symbols, avoidAmbiguous: prefs.avoidAmbiguous });
+        textS[1](generate(prefs));
+      }
+      var info = strength(textS[0]);
+      return h(
+        "div",
+        { className: "wbv-gen" },
+        previewBox(h, textS[0], info.level),
+        h(
+          "div",
+          { className: "wbv-gen-row" },
+          h("span", { className: "wbv-label" }, "\u957F\u5EA6"),
+          h(
+            "div",
+            { className: "wbv-gen-len" },
+            h(C.Btn, {
+              h,
+              "aria-label": "\u51CF\u5C11\u957F\u5EA6",
+              disabled: lenS[0] <= MIN_LENGTH,
+              onClick: function() {
+                apply(lenS[0] - 2, flagsS[0]);
+              }
+            }, "\u2212"),
+            h("span", { className: "wbv-gen-value", "data-testid": "wbv-gen-length" }, String(lenS[0])),
+            h(C.Btn, {
+              h,
+              "aria-label": "\u589E\u52A0\u957F\u5EA6",
+              disabled: lenS[0] >= MAX_LENGTH,
+              onClick: function() {
+                apply(lenS[0] + 2, flagsS[0]);
+              }
+            }, "+")
+          )
+        ),
+        h(
+          "div",
+          { className: "wbv-gen-flags" },
+          ["upper", "digits", "symbols", "avoidAmbiguous"].map(function(key) {
+            var labels = { upper: "\u5927\u5199\u5B57\u6BCD", digits: "\u6570\u5B57", symbols: "\u7B26\u53F7", avoidAmbiguous: "\u53BB\u6389\u6613\u6DF7\u5B57\u7B26" };
+            return h(
+              "label",
+              { className: "wbv-check-label", key },
+              h("input", {
+                type: "checkbox",
+                className: "wbv-check",
+                checked: !!flagsS[0][key],
+                onChange: function(e) {
+                  var flags = Object.assign({}, flagsS[0]);
+                  flags[key] = e.target.checked;
+                  apply(lenS[0], flags);
+                }
+              }),
+              h("span", { className: "wbv-check-text" }, labels[key])
+            );
+          })
+        ),
+        h("p", { className: "wbv-hint" }, info.label + (info.hint ? " \xB7 " + info.hint : "") + "\uFF1B\u751F\u6210\u7684\u53E3\u4EE4\u4E0D\u4F1A\u4E0A\u4F20\uFF0C\u4E5F\u4E0D\u4F1A\u81EA\u52A8\u4FDD\u5B58\u3002"),
+        h(
+          "div",
+          { className: "wbv-gen-foot" },
+          h(C.Btn, { h, onClick: function() {
+            textS[1](generate(prefs));
+          } }, "\u6362\u4E00\u4E2A"),
+          h(C.Btn, { h, kind: "primary", onClick: function() {
+            if (props.onUse) props.onUse(textS[0]);
+          } }, "\u4F7F\u7528\u8FD9\u4E2A\u5BC6\u7801")
+        )
+      );
+    }
+    function openSheet(M, onUse) {
+      var h = M.h;
+      M.stage.open({
+        id: "vault-password-generator",
+        kind: "bottom",
+        title: "\u751F\u6210\u5BC6\u7801",
+        dismissible: true,
+        maskLabel: "\u8FD4\u56DE\u8868\u5355",
+        render: function() {
+          return h(GeneratorSheet, {
+            h,
+            React: M.React,
+            C: M.C,
+            onUse: function(text) {
+              onUse(text);
+              M.stage.close("vault-password-generator");
+            }
+          });
+        }
+      });
+    }
+    module2.exports = {
+      SETS,
+      MIN_LENGTH,
+      MAX_LENGTH,
+      generate,
+      strength,
+      openSheet,
+      GeneratorSheet
+    };
+  }
+});
+
+// packages/addons/vault/client/views/secrets/form-screen.cjs
+var require_form_screen = __commonJS({
+  "packages/addons/vault/client/views/secrets/form-screen.cjs"(exports2, module2) {
+    "use strict";
+    var C = require_common();
+    var N = require_notice();
+    var P = require_page();
+    var K = require_kinds();
+    var GLYPHS2 = require_icons2().ICONS;
+    var iconLabel = require_icon_label2();
+    var SecretField = require_secret_field();
+    var Stepper = require_stepper();
+    var SB = require_sticky_bar();
+    var Switch = require_switch();
+    var Generate = require_generate();
+    var STEPS = [
+      { key: "kind", label: "\u7C7B\u578B", hint: "\u5148\u7528\u7C7B\u578B\u51B3\u5B9A\u540E\u4E24\u6B65\u586B\u4EC0\u4E48" },
+      { key: "fields", label: "\u5B57\u6BB5", hint: "\u540D\u79F0\u4E0E\u660E\u6587\u5FC5\u586B" },
+      { key: "owner", label: "\u5F52\u5C5E\u5206\u7EC4", hint: "\u53EF\u4EE5\u8DF3\u8FC7", optional: true }
+    ];
+    function toggleKind(M, f, kind) {
+      var kinds = (f.kinds || []).slice();
+      var i = kinds.indexOf(kind);
+      if (i >= 0) kinds.splice(i, 1);
+      else kinds.push(kind);
+      M.patchForm({ kinds, multiline: kinds.indexOf("text") >= 0 ? f.multiline : false });
+    }
+    function stepKind(M, f) {
+      var h = M.h;
+      return h(
+        "div",
+        { className: "wbv-step" },
+        h("h3", { className: "wbv-section-title" }, "\u8FD9\u6761\u51ED\u636E\u662F\u4EC0\u4E48"),
+        h("p", { className: "wbv-hint" }, "\u53EF\u591A\u9009\uFF1A\u7AD9\u70B9\u8D26\u53F7\u901A\u5E38\u662F\u300C\u8D26\u53F7 + \u5BC6\u7801\u300D\uFF1BAPI key \u4E0E token \u53EA\u9009\u5BF9\u5E94\u7C7B\u578B\u3002"),
+        K.kindChecks(h, f.kinds, function(kind) {
+          toggleKind(M, f, kind);
+        })
+      );
+    }
+    function stepFields(M, f) {
+      var h = M.h;
+      var texts = (f.kinds || []).indexOf("text") >= 0;
+      return h(
+        "div",
+        { className: "wbv-step" },
+        h(
+          C.Field,
+          { h, label: "\u540D\u79F0", hint: "1\u2013100 \u5B57\uFF0C\u540C\u540D\u4F1A\u63D0\u793A\u51B2\u7A81" },
+          h(P.Input, {
+            h,
+            value: f.name,
+            placeholder: "\u4F8B\u5982\uFF1A\u5BB6\u5EAD NAS / \u516C\u53F8 VPN",
+            onChange: function(e) {
+              M.patchForm({ name: e.target.value });
+            }
+          })
+        ),
+        texts ? h(
+          C.Field,
+          { h, label: "\u5185\u5BB9\u683C\u5F0F", hint: "\u591A\u884C\u4F1A\u539F\u6837\u4FDD\u5B58\u6362\u884C\u4E0E\u7A7A\u884C" },
+          h(Switch, {
+            h,
+            checked: f.multiline === true,
+            label: f.multiline ? "\u591A\u884C" : "\u5355\u884C",
+            onChange: function() {
+              M.patchForm({ multiline: f.multiline !== true });
+            }
+          })
+        ) : null,
+        h(
+          C.Field,
+          {
+            h,
+            label: "\u660E\u6587",
+            hint: f.id ? "\u5DF2\u56DE\u586B\u5F53\u524D\u660E\u6587\uFF08\u9ED8\u8BA4\u906E\u853D\uFF0C\u70B9\u773C\u775B\u67E5\u770B\uFF09\uFF1B\u4FDD\u5B58\u540E\u8986\u76D6\u539F\u503C" : "\u53EA\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\uFF0C\u4E0D\u4F1A\u8FDB\u65E5\u5FD7\uFF0C\u4E5F\u4E0D\u4F1A\u88AB\u5BA1\u8BA1\u8BB0\u5F55"
+          },
+          h(SecretField, {
+            h,
+            show: M.snap.showSecret,
+            value: f.secret,
+            multiline: f.multiline === true,
+            placeholder: f.id ? M.snap.filling ? "\u6B63\u5728\u8BFB\u53D6\u5F53\u524D\u660E\u6587\u2026" : "\u5F53\u524D\u660E\u6587" : f.multiline ? "\u6574\u6BB5\u6587\u672C\uFF0C\u53EF\u6362\u884C" : "\u5BC6\u7801 / \u624B\u673A\u53F7 / \u8BC1\u4EF6\u53F7 / token",
+            onChange: function(v) {
+              M.patchForm({ secret: v });
+            },
+            onToggle: function() {
+              M.showSecretS[1](!M.snap.showSecret);
+            }
+          })
+        ),
+        h(
+          "div",
+          { className: "wbv-step-actions" },
+          h(C.Btn, {
+            h,
+            onClick: function() {
+              Generate.openSheet(M, function(text) {
+                M.patchForm({ secret: text });
+              });
+            }
+          }, iconLabel(h, GLYPHS2["wand-sparkles"], "\u751F\u6210\u5BC6\u7801", { short: true }))
+        ),
+        h(
+          C.Field,
+          { h, label: "\u5907\u6CE8", hint: "\u975E\u654F\u611F\u4FE1\u606F\uFF08\u7528\u6237\u540D\u3001URL\u3001\u8FC7\u671F\u63D0\u9192\uFF09" },
+          h(P.Input, {
+            h,
+            value: f.note || "",
+            placeholder: "\u4F8B\u5982\uFF1A\u7528\u6237\u540D\u3001URL\u3001\u8FC7\u671F\u63D0\u9192",
+            onChange: function(e) {
+              M.patchForm({ note: e.target.value });
+            }
+          })
+        )
+      );
+    }
+    function stepOwner(M, f) {
+      var h = M.h;
+      if (f.id) {
+        return h(
+          "div",
+          { className: "wbv-step" },
+          h("h3", { className: "wbv-section-title" }, "\u5F52\u5C5E\u5206\u7EC4"),
+          h(N.Notice, { h, kind: "info", text: "\u7F16\u8F91\u5DF2\u6709\u51ED\u636E\u4E0D\u6539\u5F52\u5C5E\uFF1A\u60F3\u6362\u96C6\u5408\uFF0C\u8BF7\u5230\u300C\u51ED\u636E\u96C6\u300D\u9875\u8C03\u6574\uFF0C\u907F\u514D\u8FD9\u91CC\u8BEF\u628A\u5DF2\u6302\u7684\u96C6\u5408\u6362\u6389\u3002" })
+        );
+      }
+      var sets = M.snap.sets || [];
+      function choice(id, label, count, value) {
+        return h(
+          "label",
+          { key: id || "none", className: "wbv-choice-row" },
+          h("input", {
+            type: "radio",
+            name: "wbv-owner",
+            checked: value === id,
+            onChange: function() {
+              M.patchForm({ setId: id, groupId: "" });
+            }
+          }),
+          h("span", { className: "wbv-choice-text" }, label),
+          count === null ? null : h("span", { className: "wbv-chip" }, String(count))
+        );
+      }
+      return h(
+        "div",
+        { className: "wbv-step" },
+        h("h3", { className: "wbv-section-title" }, "\u653E\u5230\u54EA\u4E2A\u51ED\u636E\u96C6"),
+        h("p", { className: "wbv-hint" }, "\u8DF3\u8FC7\u4E5F\u884C\uFF1A\u4E4B\u540E\u53EF\u4EE5\u5728\u300C\u51ED\u636E\u96C6\u300D\u9875\u628A\u5B83\u6302\u4E0A\u53BB\u3002"),
+        sets.length ? h(
+          "div",
+          { className: "wbv-choice-list" },
+          choice("", "\u5148\u4E0D\u5F52\u5C5E", null, f.setId)
+        ) : null,
+        sets.length ? sets.map(function(s) {
+          return choice(s.id, s.name, Number(s.secretCount || 0), f.setId);
+        }) : h(P.EmptyState, {
+          h,
+          icon: GLYPHS2.folder,
+          title: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6",
+          hint: "\u5148\u4FDD\u5B58\uFF0C\u4E4B\u540E\u5728\u300C\u51ED\u636E\u96C6\u300D\u9875\u65B0\u5EFA\u4E00\u4E2A\u96C6\u5408\u518D\u6302\u8FDB\u6765\u3002"
+        })
+      );
+    }
+    function validate(M, step) {
+      var f = M.snap.form;
+      if (step === 0) return (f.kinds || []).length ? "" : "\u81F3\u5C11\u8981\u9009\u4E00\u4E2A\u7C7B\u578B";
+      if (step === 1) {
+        if (!f.name.trim()) return "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A";
+        if (M.snap.filling) return "\u6B63\u5728\u8BFB\u53D6\u5F53\u524D\u660E\u6587\uFF0C\u8BF7\u7A0D\u5019";
+        return f.secret ? "" : "\u8BF7\u586B\u5199\u660E\u6587";
+      }
+      return "";
+    }
+    function renderFormScreen(M) {
+      var h = M.h;
+      var f = M.snap.form;
+      var step = Math.max(0, Math.min(STEPS.length - 1, M.snap.step || 0));
+      var last = step === STEPS.length - 1;
+      var err = validate(M, step);
+      function next() {
+        if (err) {
+          M.msgS[1](err);
+          return;
+        }
+        if (last) {
+          M.save(false);
+          return;
+        }
+        M.setStep(step + 1);
+      }
+      return h(
+        "div",
+        { className: "wbv wbv-form-screen" },
+        h(
+          "div",
+          { className: "wbv-screen-head" },
+          h(C.Btn, { h, kind: "ghost", onClick: function() {
+            M.closeForm();
+          } }, "\u53D6\u6D88"),
+          h("span", { className: "wbv-screen-title" }, f.id ? "\u7F16\u8F91\u51ED\u636E" : "\u65B0\u589E\u51ED\u636E")
+        ),
+        h(
+          "div",
+          { className: "wbv-form-steps" },
+          h(Stepper.Steps, {
+            h,
+            steps: STEPS,
+            current: step,
+            maxVisited: step,
+            onJump: function(i) {
+              M.setStep(i);
+            },
+            disabled: M.snap.busy,
+            invalid: err ? { [step]: true } : null
+          })
+        ),
+        h(
+          "div",
+          Object.assign({ className: "wbv-form-body" }, M.scroll),
+          step === 0 ? stepKind(M, f) : step === 1 ? stepFields(M, f) : stepOwner(M, f),
+          M.snap.msg ? h(N.Notice, { h, kind: "error", text: M.snap.msg }) : null,
+          h("div", { style: SB.spacerStyle(8) })
+        ),
+        h(
+          SB.StickyBar,
+          {
+            h,
+            flow: "inline",
+            tone: "accent",
+            label: "\u8868\u5355\u64CD\u4F5C",
+            note: err || (last ? "\u4FDD\u5B58\u540E\u56DE\u5230\u5217\u8868" : "")
+          },
+          h(C.Btn, {
+            h,
+            onClick: function() {
+              if (step > 0) M.setStep(step - 1);
+              else M.closeForm();
+            }
+          }, step > 0 ? "\u4E0A\u4E00\u6B65" : "\u53D6\u6D88"),
+          h(C.Btn, {
+            h,
+            kind: "primary",
+            disabled: M.snap.busy || M.snap.filling,
+            "data-autofocus": "",
+            onClick: next
+          }, M.snap.busy ? "\u4FDD\u5B58\u4E2D\u2026" : last ? "\u4FDD\u5B58" : "\u4E0B\u4E00\u6B65")
+        )
+      );
+    }
+    module2.exports = { renderFormScreen, STEPS, validate };
   }
 });
 
@@ -5702,32 +7081,63 @@ var require_narrow2 = __commonJS({
     var C = require_common();
     var GLYPHS2 = require_icons2().ICONS;
     var P = require_page();
-    var iconLabel = require_icon_label2();
+    var D = require_secrets_dialogs();
+    var LockScreen = require_lock_screen();
     var State = require_state2();
     var Parts = require_parts2();
+    var Screen = require_screen();
+    var Form = require_form_screen();
     module2.exports = function SecretsNarrow(props) {
       var M = State.useModel(props, "narrow");
       var h = M.h;
       if (!M.guard.ready) return M.stage.host(Parts.renderLoading(M));
-      if (M.guard.locked) return M.stage.host(Parts.renderGateBase(M));
-      return M.stage.host(h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        Parts.renderReveal(M),
-        h(P.PageHead, {
+      if (M.guard.locked) {
+        return M.stage.host(h(LockScreen, {
           h,
-          // 窄档页头不铺计数：数字挤在标题旁边只会把标题截断，条数进列表区。
-          actions: [
-            h(C.Btn, { h, key: "filter", "aria-label": "\u641C\u7D22\u4E0E\u7B5B\u9009", onClick: M.openFilters }, iconLabel(h, GLYPHS2["search"], "\u641C\u7D22")),
-            M.locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
-              M.askUnlock("");
-            } }, iconLabel(h, GLYPHS2["lock-open"], "\u89E3\u9501", { short: true })) : null,
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2["plus"], "\u65B0\u589E\u51ED\u636E", { short: true }))
-          ]
+          React: M.React,
+          api: M.api,
+          onUnlocked: function() {
+            M.refreshGuard();
+            M.load();
+          }
+        }));
+      }
+      function listScreen() {
+        return h(
+          "div",
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(P.PageHead, {
+            h,
+            count: M.snap.loading ? "" : (M.snap.rows || []).length + " \u6761\u51ED\u636E",
+            actions: [
+              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, "\u65B0\u589E\u51ED\u636E")
+            ]
+          }),
+          Parts.renderErrorNotice(M),
+          Screen.renderListPane(M, { search: true }),
+          M.locked ? Parts.renderLockedNotice(M) : null
+        );
+      }
+      var body;
+      if (M.snap.editing) body = Form.renderFormScreen(M);
+      else if (M.snap.activeRow) body = h("div", Object.assign({ className: "wbv" }, M.scroll), Screen.renderDetailPane(M, { narrow: true }));
+      else body = listScreen();
+      return M.stage.host(h(
+        M.React.Fragment,
+        null,
+        body,
+        M.reveal.view,
+        D.renderUnlock({
+          h,
+          React: M.React,
+          unlockS: M.unlockS,
+          fillPendingS: M.fillPendingS,
+          closeForm: M.closeForm,
+          confirmUnlock: M.confirmUnlock,
+          msgS: M.msgS
         }),
-        Parts.renderErrorNotice(M),
-        Parts.renderListBody(M, M.rows, Parts.renderCreateButton(M)),
-        Parts.renderOverlays(M)
+        D.renderSetsOf({ h, React: M.React, setsOfS: M.setsOfS, setIndex: M.setIndex }),
+        D.renderDelete({ h, React: M.React, delS: M.delS, busyS: M.busyS, confirmRemove: M.confirmRemove })
       ));
     };
   }
@@ -6242,6 +7652,8 @@ var require_state3 = __commonJS({
         // { set } 删除确认
         pickQ: "",
         // 弹窗第二步的凭据搜索词
+        groupFilter: "",
+        // 中档左栏的凭据集组筛选（空串 = 全部）
         guard: null
         // 上一次壳记下的守卫快照
       };
@@ -6335,6 +7747,12 @@ var require_state3 = __commonJS({
         ledger.settled = true;
         load();
       }, [guard.ready, guard.locked]);
+      function clearActive() {
+        set({ active: null, detail: { setId: "", secrets: [], groups: [], error: "" } });
+      }
+      function setGroupFilter(id) {
+        set({ groupFilter: id || "" });
+      }
       function openSet(row) {
         set({ active: row, detail: { setId: row.id, secrets: [], groups: [], error: "" } });
         var seq = ledger.seq += 1;
@@ -6480,8 +7898,9 @@ var require_state3 = __commonJS({
       }, []);
       var items = (snap.items || []).filter(function(setRow) {
         var q = (snap.q || "").trim();
-        if (!q) return true;
-        return (setRow.name || "").indexOf(q) >= 0 || (setRow.description || "").indexOf(q) >= 0;
+        if (q && (setRow.name || "").indexOf(q) < 0 && (setRow.description || "").indexOf(q) < 0) return false;
+        if (snap.groupFilter && (setRow.groupIds || []).indexOf(snap.groupFilter) < 0) return false;
+        return true;
       });
       var model = {
         props,
@@ -6518,6 +7937,9 @@ var require_state3 = __commonJS({
         setQ,
         setPage,
         setPickQ,
+        clearActive,
+        setGroupFilter,
+        groups: snap.groups || [],
         setDel
       };
       if (!models || !api || typeof api !== "object") return model;
@@ -6608,59 +8030,231 @@ var require_sets = __commonJS({
   }
 });
 
+// packages/addons/vault/client/views/sets/screen.cjs
+var require_screen2 = __commonJS({
+  "packages/addons/vault/client/views/sets/screen.cjs"(exports2, module2) {
+    "use strict";
+    var C = require_common();
+    var N = require_notice();
+    var P = require_page();
+    var GLYPHS2 = require_icons2().ICONS;
+    var iconLabel = require_icon_label2();
+    var disclosure = require_disclosure();
+    var Parts = require_parts3();
+    var makers = typeof WeakMap === "function" ? /* @__PURE__ */ new WeakMap() : null;
+    var makerFallback = null;
+    function disclosureOf(M) {
+      var React = M.React && typeof M.React.createElement === "function" ? M.React : { createElement: M.h };
+      if (!makers || !React) {
+        if (!makerFallback) makerFallback = disclosure.createDisclosure(React);
+        return makerFallback;
+      }
+      var hit = makers.get(React);
+      if (!hit) {
+        hit = disclosure.createDisclosure(React);
+        makers.set(React, hit);
+      }
+      return hit;
+    }
+    function sectionsOf(M) {
+      var items = M.items || [];
+      var groups = M.groups || [];
+      var used = {};
+      var out = groups.map(function(grp) {
+        var rows = items.filter(function(setRow2) {
+          return (setRow2.groupIds || []).indexOf(grp.id) >= 0;
+        });
+        rows.forEach(function(setRow2) {
+          used[setRow2.id] = true;
+        });
+        return { id: grp.id, title: grp.name, count: rows.length, rows };
+      }).filter(function(sec) {
+        return sec.count > 0;
+      });
+      var loose = items.filter(function(setRow2) {
+        return !used[setRow2.id];
+      });
+      if (loose.length) out.push({ id: "", title: "\u672A\u5206\u7EC4", count: loose.length, rows: loose });
+      return out;
+    }
+    function setRow(M, setRowData, onPick) {
+      var h = M.h;
+      var on = M.active && M.active.id === setRowData.id;
+      return h("button", {
+        key: setRowData.id,
+        type: "button",
+        className: "wbv-card-btn" + (on ? " on" : ""),
+        "aria-pressed": on ? "true" : "false",
+        "data-row-id": setRowData.id,
+        onClick: function() {
+          (onPick || function(r) {
+            M.openSet(r);
+          })(setRowData);
+        }
+      }, h(P.CardRow, {
+        h,
+        rowId: setRowData.id,
+        title: setRowData.name,
+        badges: h("span", { className: "wbv-pill" }, (setRowData.secretCount || 0) + " \u6761"),
+        note: setRowData.description || "",
+        meta: (setRowData.groupIds || []).length + " \u4E2A\u51ED\u636E\u96C6\u7EC4"
+      }));
+    }
+    function renderGroupedList(M, opts) {
+      var h = M.h;
+      var o = opts || {};
+      var D = disclosureOf(M).Disclosure;
+      if (M.snap.loading) return h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u2026" });
+      if (!M.items.length) return Parts.renderEmpty(M);
+      var sections = sectionsOf(M);
+      return h("div", { className: "wbv-sec-group" }, sections.map(function(sec) {
+        return h(D, {
+          key: sec.id || "loose",
+          title: sec.title,
+          meta: sec.count + " \u4E2A\u51ED\u636E\u96C6",
+          defaultOpen: true,
+          className: "wbv-set-section"
+        }, h("div", { className: "wbv-cards" }, sec.rows.map(function(row) {
+          return setRow(M, row, o.onPick);
+        })));
+      }));
+    }
+    function renderRail(M) {
+      var h = M.h;
+      var groups = M.groups || [];
+      var active = M.snap.groupFilter || "";
+      function item(id, label, count) {
+        return h(
+          "button",
+          {
+            key: id || "all",
+            type: "button",
+            className: "wbv-rail-item" + (active === id ? " on" : ""),
+            onClick: function() {
+              M.setGroupFilter(id);
+            }
+          },
+          h("span", { className: "wbv-rail-name" }, label),
+          h("span", { className: "wbv-rail-count" }, String(count))
+        );
+      }
+      return h(
+        "aside",
+        { className: "wbv-rail", "aria-label": "\u51ED\u636E\u96C6\u7EC4\u7B5B\u9009" },
+        h("div", { className: "wbv-rail-title" }, "\u51ED\u636E\u96C6\u7EC4"),
+        item("", "\u5168\u90E8\u51ED\u636E\u96C6", (M.snap.items || []).length),
+        groups.map(function(grp) {
+          var n = (M.snap.items || []).filter(function(s) {
+            return (s.groupIds || []).indexOf(grp.id) >= 0;
+          }).length;
+          return item(grp.id, grp.name, n);
+        })
+      );
+    }
+    function renderDetailPane(M, opts) {
+      var h = M.h;
+      var o = opts || {};
+      if (!M.active) {
+        return h(P.EmptyState, {
+          h,
+          icon: GLYPHS2.folder,
+          title: "\u9009\u4E00\u4E2A\u51ED\u636E\u96C6",
+          hint: "\u5DE6\u8FB9\u70B9\u4E00\u4E2A\u770B\u5B83\u91CC\u9762\u7684\u51ED\u636E\u4E0E\u6302\u9760\u7684\u51ED\u636E\u96C6\u7EC4\u3002"
+        });
+      }
+      return h(
+        "div",
+        { className: "wbv-sec-detail" },
+        o.narrow ? h(
+          "div",
+          { className: "wbv-screen-head" },
+          h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "\u8FD4\u56DE\u51ED\u636E\u96C6\u5217\u8868", onClick: function() {
+            M.clearActive();
+          } }),
+          h("span", { className: "wbv-screen-title" }, M.active.name)
+        ) : null,
+        M.snap.msg ? h(N.Notice, { h, kind: "error", text: M.snap.msg }) : null,
+        Parts.renderDetailBody(M),
+        h("div", { className: "wbv-sec-actions" }, Parts.renderDetailFoot(M))
+      );
+    }
+    module2.exports = {
+      sectionsOf,
+      renderGroupedList,
+      renderRail,
+      renderDetailPane,
+      renderSetRow: setRow
+    };
+  }
+});
+
 // packages/addons/vault/client/views/sets/mid.cjs
 var require_mid2 = __commonJS({
   "packages/addons/vault/client/views/sets/mid.cjs"(exports2, module2) {
     "use strict";
     var State = require_state3();
     var Parts = require_parts3();
+    var Screen = require_screen2();
     var C = require_common();
     var P = require_page();
     var Lock2 = require_lock();
     module2.exports = function SetsMid(props) {
       var h = props.h;
       var M = State.useModel(props, "mid");
+      var GLYPHS2 = require_icons2().ICONS;
+      var iconLabel = require_icon_label2();
       if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
-      var screen = h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        M.reveal.view,
-        h(P.PageHead, {
-          h,
-          count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6",
-          actions: [Parts.renderRefreshBtn(M), Parts.renderCreateBtn(M)]
-        }),
-        Parts.renderToolbar(M),
-        Parts.renderNotice(M),
+      return M.stage.host(h(
+        M.React.Fragment,
+        null,
         h(
           "div",
-          { className: "wbv-body" },
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(P.PageHead, {
+            h,
+            count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6",
+            actions: [
+              h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "\u5237\u65B0", { short: true })),
+              Parts.renderCreateBtn(M, true)
+            ]
+          }),
+          h("div", { className: "wbv-toolbar" }, Parts.renderSearch(M)),
+          Parts.renderNotice(M),
           h(
             "div",
-            { className: "wbv-list" },
+            { className: "wbv-panes wbv-panes-3" },
+            Screen.renderRail(M),
             h(
               "div",
-              { className: "wbv-list-body" },
-              M.snap.loading ? Parts.renderLoading(M) : M.items.length === 0 ? Parts.renderEmpty(M) : Parts.renderItems(M, M.openDetailPanel),
-              Parts.renderPager(M)
-            )
+              { className: "wbv-pane-list" },
+              h(
+                "div",
+                { className: "wbv-list-body" },
+                M.snap.loading ? Parts.renderLoading(M) : M.items.length === 0 ? Parts.renderEmpty(M) : h("div", { className: "wbv-cards" }, M.items.map(function(setRow) {
+                  return Screen.renderSetRow(M, setRow, M.openSet);
+                })),
+                Parts.renderPager(M)
+              )
+            ),
+            h("div", { className: "wbv-pane-detail" }, Screen.renderDetailPane(M, {}))
           )
         ),
+        M.reveal.view,
         Parts.renderFormDialog(M),
         Parts.renderDeleteConfirm(M)
-      );
-      return M.stage.host(screen);
+      ));
     };
   }
 });
 
 // packages/addons/vault/client/views/sets/compact.cjs
-var require_compact2 = __commonJS({
+var require_compact3 = __commonJS({
   "packages/addons/vault/client/views/sets/compact.cjs"(exports2, module2) {
     "use strict";
     var State = require_state3();
     var Parts = require_parts3();
+    var Screen = require_screen2();
     var C = require_common();
     var P = require_page();
     var Lock2 = require_lock();
@@ -6669,27 +8263,30 @@ var require_compact2 = __commonJS({
       var M = State.useModel(props, "compact");
       if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
-      var screen = h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        M.reveal.view,
-        h(P.PageHead, {
-          h,
-          count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6",
-          actions: [Parts.renderRefreshBtn(M, true), Parts.renderCreateBtn(M, true)]
-        }),
-        Parts.renderToolbar(M),
-        Parts.renderNotice(M),
+      return M.stage.host(h(
+        M.React.Fragment,
+        null,
         h(
           "div",
-          { className: "wbv-body" },
-          M.snap.loading ? Parts.renderLoading(M) : M.items.length === 0 ? Parts.renderEmpty(M) : h("div", { className: "wbv-cards" }, Parts.renderCards(M, true)),
-          Parts.renderPager(M)
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(P.PageHead, { h, count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6", actions: [Parts.renderRefreshBtn(M, true), Parts.renderCreateBtn(M, true)] }),
+          h("div", { className: "wbv-toolbar" }, Parts.renderSearch(M)),
+          Parts.renderNotice(M),
+          h(
+            "div",
+            { className: "wbv-panes" },
+            h(
+              "div",
+              { className: "wbv-pane-list" },
+              h("div", { className: "wbv-list-body" }, Screen.renderGroupedList(M, { onPick: M.openSet }))
+            ),
+            h("div", { className: "wbv-pane-detail" }, Screen.renderDetailPane(M, {}))
+          )
         ),
+        M.reveal.view,
         Parts.renderFormDialog(M),
         Parts.renderDeleteConfirm(M)
-      );
-      return M.stage.host(screen);
+      ));
     };
   }
 });
@@ -6700,6 +8297,7 @@ var require_narrow3 = __commonJS({
     "use strict";
     var State = require_state3();
     var Parts = require_parts3();
+    var Screen = require_screen2();
     var C = require_common();
     var P = require_page();
     var Lock2 = require_lock();
@@ -6708,23 +8306,27 @@ var require_narrow3 = __commonJS({
       var M = State.useModel(props, "narrow");
       if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
-      var screen = h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        M.reveal.view,
-        h(P.PageHead, { h, actions: [Parts.renderCreateBtn(M, true)] }),
-        h("div", { className: "wbv-toolbar" }, Parts.renderSearch(M)),
-        Parts.renderNotice(M),
-        h(
+      var body;
+      if (M.active) {
+        body = h("div", Object.assign({ className: "wbv" }, M.scroll), Screen.renderDetailPane(M, { narrow: true }));
+      } else {
+        body = h(
           "div",
-          { className: "wbv-body" },
-          M.snap.loading ? Parts.renderLoading(M) : M.items.length === 0 ? Parts.renderEmpty(M) : h("div", { className: "wbv-cards" }, Parts.renderCards(M, false)),
-          Parts.renderPager(M)
-        ),
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(P.PageHead, { h, count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6", actions: [Parts.renderCreateBtn(M, true)] }),
+          h("div", { className: "wbv-toolbar" }, Parts.renderSearch(M)),
+          Parts.renderNotice(M),
+          h("div", { className: "wbv-body" }, Screen.renderGroupedList(M, { onPick: M.openSet }))
+        );
+      }
+      return M.stage.host(h(
+        M.React.Fragment,
+        null,
+        body,
+        M.reveal.view,
         Parts.renderFormDialog(M),
         Parts.renderDeleteConfirm(M)
-      );
-      return M.stage.host(screen);
+      ));
     };
   }
 });
@@ -7048,6 +8650,15 @@ var require_state4 = __commonJS({
         set({ active: row });
         return null;
       }
+      function openDetail(row) {
+        selectGroup(row);
+        setsOfGroup(row);
+        return null;
+      }
+      function clearActive() {
+        reveal.close();
+        set({ active: null });
+      }
       function openDetailPanel(row) {
         selectGroup(row);
         stage.open({
@@ -7189,6 +8800,8 @@ var require_state4 = __commonJS({
         setDel,
         confirmRemove,
         selectGroup,
+        openDetail,
+        clearActive,
         openDetailPanel,
         setsOfGroup,
         showSubjects,
@@ -7378,8 +8991,11 @@ var require_parts4 = __commonJS({
         renderPager(M)
       );
     }
-    function renderItems(M) {
+    function renderItems(M, onPick) {
       var h = M.h;
+      var pick = onPick || function(row) {
+        M.openDetailPanel(row);
+      };
       return ListPager.pageSlice(M.rows, page(M), M.pageSize).map(function(row) {
         var on = M.active && M.active.id === row.id;
         var sets = M.setsOfGroup(row);
@@ -7391,7 +9007,7 @@ var require_parts4 = __commonJS({
             className: "wbv-item" + (on ? " on" : ""),
             "aria-pressed": on ? "true" : "false",
             onClick: function() {
-              M.openDetailPanel(row);
+              pick(row);
             }
           },
           h(
@@ -7410,18 +9026,21 @@ var require_parts4 = __commonJS({
         );
       });
     }
-    function renderCards(M, detailed) {
+    function renderCards(M, detailed, onPick) {
       var h = M.h;
+      var pick = onPick || function(row) {
+        M.openDetailPanel(row);
+      };
       return ListPager.pageSlice(M.rows, page(M), M.pageSize).map(function(row) {
         var on = M.active && M.active.id === row.id;
-        var sets = M.setsOfGroup(row);
+        var sets = detailed ? M.setsOfGroup(row) : [];
         return h("button", {
           key: row.id,
           type: "button",
           className: "wbv-card-btn" + (on ? " on" : ""),
           "aria-pressed": on ? "true" : "false",
           onClick: function() {
-            M.openDetailPanel(row);
+            pick(row);
           }
         }, h(P.CardRow, {
           h,
@@ -7799,66 +9418,31 @@ var require_mid3 = __commonJS({
       var M = State.useModel(props, "mid");
       if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
-      var screen = h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        M.reveal.view,
-        h(P.PageHead, {
-          h,
-          count: Parts.renderCount(M),
-          sub: "\u628A\u51ED\u636E\u96C6\u5F52\u7EC4\uFF0C\u518D\u628A\u4E1A\u52A1\u6A21\u5757\u7684\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002",
-          actions: [Parts.renderRefreshBtn(M), Parts.renderCreateBtn(M)]
-        }),
-        Parts.renderNotice(M),
+      return M.stage.host(h(
+        M.React.Fragment,
+        null,
         h(
           "div",
-          { className: "wbv-body" },
-          Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderItems(M)))
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(P.PageHead, { h, count: Parts.renderCount(M), sub: "\u628A\u51ED\u636E\u96C6\u5F52\u7EC4\uFF0C\u518D\u628A\u4E1A\u52A1\u6A21\u5757\u7684\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002", actions: [Parts.renderRefreshBtn(M, true), Parts.renderCreateBtn(M, true)] }),
+          Parts.renderNotice(M),
+          h(
+            "div",
+            { className: "wbv-panes" },
+            h("div", { className: "wbv-pane-list" }, Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderItems(M, M.openDetail)))),
+            h(
+              "div",
+              { className: "wbv-pane-detail" },
+              h("div", { className: "wbv-body" }, Parts.renderDetailBody(M)),
+              h("div", { className: "wbv-sec-actions" }, Parts.renderDetailFoot(M))
+            )
+          )
         ),
+        M.reveal.view,
         Parts.renderForm(M),
         Parts.renderDeleteConfirm(M),
         Parts.renderSubjects(M)
-      );
-      return M.stage.host(screen);
-    };
-  }
-});
-
-// packages/addons/vault/client/views/groups/compact.cjs
-var require_compact3 = __commonJS({
-  "packages/addons/vault/client/views/groups/compact.cjs"(exports2, module2) {
-    "use strict";
-    var State = require_state4();
-    var Parts = require_parts4();
-    var C = require_common();
-    var P = require_page();
-    var Lock2 = require_lock();
-    State.bindParts(Parts);
-    module2.exports = function GroupsCompact(props) {
-      var h = props.h;
-      var M = State.useModel(props, "compact");
-      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
-      if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
-      var screen = h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        M.reveal.view,
-        h(P.PageHead, {
-          h,
-          count: Parts.renderCount(M),
-          actions: [Parts.renderRefreshBtn(M, true), Parts.renderCreateBtn(M, true)]
-        }),
-        Parts.renderNotice(M),
-        h(
-          "div",
-          { className: "wbv-body" },
-          Parts.renderListPane(M, Parts.renderListBody(M, h("div", { className: "wbv-cards" }, Parts.renderCards(M, true))))
-        ),
-        Parts.renderForm(M),
-        Parts.renderDeleteConfirm(M),
-        Parts.renderSubjects(M)
-      );
-      return M.stage.host(screen);
+      ));
     };
   }
 });
@@ -7872,29 +9456,51 @@ var require_narrow4 = __commonJS({
     var C = require_common();
     var P = require_page();
     var Lock2 = require_lock();
+    var GLYPHS2 = require_icons2().ICONS;
     State.bindParts(Parts);
     module2.exports = function GroupsNarrow(props) {
       var h = props.h;
       var M = State.useModel(props, "narrow");
       if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
-      var screen = h(
-        "div",
-        Object.assign({ className: "wbv" }, M.scroll),
-        M.reveal.view,
-        // 窄档页头只留新建：计数挤在标题旁会把组名截断，条数让分页条去说。
-        h(P.PageHead, { h, actions: [Parts.renderCreateBtn(M, true)] }),
-        Parts.renderNotice(M),
-        h(
+      var body;
+      if (M.active) {
+        body = h(
           "div",
-          { className: "wbv-body" },
-          Parts.renderListPane(M, Parts.renderListBody(M, h("div", { className: "wbv-cards" }, Parts.renderCards(M, false))))
-        ),
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(
+            "div",
+            { className: "wbv-screen-head" },
+            h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "\u8FD4\u56DE\u51ED\u636E\u96C6\u7EC4\u5217\u8868", onClick: function() {
+              M.clearActive();
+            } }),
+            h("span", { className: "wbv-screen-title" }, M.active.name)
+          ),
+          h("div", { className: "wbv-body" }, Parts.renderDetailBody(M)),
+          h("div", { className: "wbv-sec-actions" }, Parts.renderDetailFoot(M))
+        );
+      } else {
+        body = h(
+          "div",
+          Object.assign({ className: "wbv" }, M.scroll),
+          h(P.PageHead, { h, count: Parts.renderCount(M), actions: [Parts.renderCreateBtn(M, true)] }),
+          Parts.renderNotice(M),
+          h(
+            "div",
+            { className: "wbv-body" },
+            Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderCards(M, false)))
+          )
+        );
+      }
+      return M.stage.host(h(
+        M.React.Fragment,
+        null,
+        body,
+        M.reveal.view,
         Parts.renderForm(M),
         Parts.renderDeleteConfirm(M),
         Parts.renderSubjects(M)
-      );
-      return M.stage.host(screen);
+      ));
     };
   }
 });
@@ -8094,23 +9700,24 @@ var GLYPHS = ICONSET.ICONS;
     injectCss: ensureStyles
   });
   var StatusView = withProps(require_status(), "\u4FDD\u9669\u7BB1");
+  var StatusWideView = withProps(require_wide(), "\u4FDD\u9669\u7BB1");
+  var StatusCompactView = withProps(require_compact(), "\u4FDD\u9669\u7BB1");
   var StatusNarrowView = withProps(require_narrow(), "\u4FDD\u9669\u7BB1");
   var SecretsView = withProps(require_secrets(), "\u51ED\u636E");
   var SecretsMidView = withProps(require_mid(), "\u51ED\u636E");
-  var SecretsCompactView = withProps(require_compact(), "\u51ED\u636E");
+  var SecretsCompactView = withProps(require_compact2(), "\u51ED\u636E");
   var SecretsNarrowView = withProps(require_narrow2(), "\u51ED\u636E");
   var SetsView = withProps(require_sets(), "\u51ED\u636E\u96C6");
   var SetsMidView = withProps(require_mid2(), "\u51ED\u636E\u96C6");
-  var SetsCompactView = withProps(require_compact2(), "\u51ED\u636E\u96C6");
+  var SetsCompactView = withProps(require_compact3(), "\u51ED\u636E\u96C6");
   var SetsNarrowView = withProps(require_narrow3(), "\u51ED\u636E\u96C6");
   var GroupsView = withProps(require_groups(), "\u51ED\u636E\u96C6\u7EC4");
   var GroupsMidView = withProps(require_mid3(), "\u51ED\u636E\u96C6\u7EC4");
-  var GroupsCompactView = withProps(require_compact3(), "\u51ED\u636E\u96C6\u7EC4");
   var GroupsNarrowView = withProps(require_narrow4(), "\u51ED\u636E\u96C6\u7EC4");
   var ConfigView = withProps(require_config(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.9.4",
+    version: "0.10.0",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
@@ -8119,7 +9726,11 @@ var GLYPHS = ICONSET.ICONS;
         icon: tabIcon("shield"),
         title: { zh: "\u4FDD\u9669\u7BB1", en: "Vault" },
         component: StatusView,
+        // 三档各自独立：≥900 四张指标横排；520–899 指标两列两行；≤519 独立锁页 + 2×2 + 折叠指纹。
+        // 锁定态在每一档都用同一份整屏锁页，但放在各壳自己的分支里（不是壳内按宽度判断）。
         display: [
+          { id: "wide", when: { minWidth: 900 }, component: StatusWideView },
+          { id: "compact", when: { maxWidth: 899 }, component: StatusCompactView },
           { id: "narrow", when: { maxWidth: 519 }, component: StatusNarrowView }
         ]
       },
@@ -8151,8 +9762,9 @@ var GLYPHS = ICONSET.ICONS;
         title: { zh: "\u51ED\u636E\u96C6\u7EC4", en: "Groups" },
         component: GroupsView,
         display: [
+          // 组页只有两块真内容（列表 / 组明细），所以 520–899 合成一档两栏：
+          // 再拆一档只是同一份版面换宽度，属于「为分档而分档」。
           { id: "mid", when: { maxWidth: 899 }, component: GroupsMidView },
-          { id: "compact", when: { maxWidth: 759 }, component: GroupsCompactView },
           { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrowView }
         ]
       },

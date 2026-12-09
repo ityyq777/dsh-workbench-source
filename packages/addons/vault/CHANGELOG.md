@@ -1,7 +1,30 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.9.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.10.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.10.0 — 2026-12-09
+
+窄屏 v2 全面重做：判定旧版「一个列表壳 + 一个面板」的通用组合在手机上单薄且难用，按
+`docs/specs/narrow/vault.md` 重新设计并实现，锁定态从列表壳里独立出来。
+
+- 锁定态独立整屏：`views/lock-screen.cjs` 居中锁形 + 主口令 + 生物验证入口（宿主提供
+  `__WB_HOST__.biometricUnlock` 才渲染），不再压面板栈、不给关闭按钮；状态页三档改用
+  `status/parts.cjs` 的 `renderLocked`，保留 Enter 提交、输入法过滤、忘记主口令入口。
+- 凭据页四档真分化：宽档表格；760–899 三栏（凭据集导航 + 列表 + 详情）；520–759 两栏；
+  ≤519 单列三屏（列表 → 详情整屏 push → 分步表单整屏），换档只换壳不重发请求。
+- 保密项列表：名称 + 用户名 + 类型徽标，一键复制用户名/密码与 ⋯ 菜单，长按 500ms 出同一份
+  快捷菜单（`views/secrets/screen.cjs`），不使用 Swipe Actions。
+- 详情密码默认遮蔽，点「查看明文」才走 `vault.secretReveal`；防截屏提示常驻详情页顶部；
+  生成密码走底部面板（`views/secrets/generate.cjs`，`crypto.getRandomValues` + 拒绝采样）。
+- 新增/编辑改全屏分步（类型 → 字段 → 归属分组），保存固定在底部条，键盘弹起不遮输入。
+- 凭据集页窄档按挂靠组折叠分区（带计数），两栏/三栏档按组筛选；凭据集组页 520–899 合并成
+  两栏就地展开（删掉 `groups/compact.cjs`），≤519 整屏 push 详情。
+- 状态页补宽档（`status/wide.cjs`），三档为 wide ≥900 / compact ≤899 / narrow ≤519。
+- 样式新增窄屏 v2 段（`.wbv-lock-screen`、`.wbv-panes`、`.wbv-sec`、`.wbv-pass`、
+  `.wbv-form-screen`、`.wbv-gen` 等），全部主题 token，不写 `@media`。
+- 测试：`test/tiers.test.mjs` 按四档重写（真渲染断言锁定态、点按显密码、生成密码面板、
+  换档只发一次列表请求），`ui.test.mjs` / `sets-lock.test.mjs` 同步到新结构。
 
 ## 0.9.4 — 2026-12-08
 

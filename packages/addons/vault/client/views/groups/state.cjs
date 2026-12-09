@@ -302,6 +302,19 @@ function useModel(props, tier) {
     return null;
   }
 
+  /** 选中并载入明细，不压栈：窄档与两栏档用「换屏 / 换右栏」，不是再叠一层面板。 */
+  function openDetail(row) {
+    selectGroup(row);
+    setsOfGroup(row);
+    return null;
+  }
+
+  /** 窄档从详情屏退回列表屏；选中项清空，滚动位置仍由共享台账恢复。 */
+  function clearActive() {
+    reveal.close();
+    set({ active: null });
+  }
+
   /** 选中 + 压栈：单列档的详情屏。闭包读续命后的 model，换档重建壳也不丢。 */
   function openDetailPanel(row) {
     selectGroup(row);
@@ -437,6 +450,8 @@ function useModel(props, tier) {
     setDel: setDel,
     confirmRemove: confirmRemove,
     selectGroup: selectGroup,
+    openDetail: openDetail,
+    clearActive: clearActive,
     openDetailPanel: openDetailPanel,
     setsOfGroup: setsOfGroup,
     showSubjects: showSubjects,

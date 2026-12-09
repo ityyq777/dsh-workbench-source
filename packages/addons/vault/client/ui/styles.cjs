@@ -291,4 +291,83 @@ module.exports = [
   ".wbpanel[data-panel-id='vault-reveal'] .wbpanel-body{height:92%;max-height:92%}",
   ".wbpanel[data-panel-id='vault-reveal'] .wbpanel-content{overflow:hidden}",
   ".wbpanel[data-panel-id='vault-gate'] .wbpanel-content{padding:0}",
-].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles, require("../../../lib/panel-host.cjs").styles, require("../../../lib/disclosure-styles.cjs"));
+
+  /* ---------- 窄屏 v2：屏间 push 的三块平面与独立锁定屏 ---------- */
+  // 锁定态整屏：居中锁形 + 口令表单，不继承列表壳。四视图共用。
+  ".wbv-lock-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;padding:18px 16px calc(18px + var(--wb-safe-bottom,0px));text-align:center}",
+  ".wbv-lock-shape{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:22px;color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 14%,var(--wb-surface));border:1px solid color-mix(in oklab,var(--wb-accent) 28%,var(--wb-border))}",
+  ".wbv-lock-title{margin:2px 0 0;font-size:17px;font-weight:600;color:var(--wb-text,currentColor)}",
+  ".wbv-lock-hint{margin:0;max-width:32ch;font-size:12px;line-height:1.55;color:var(--wb-muted)}",
+  ".wbv-lock-screen .wbv-gate-form{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);margin-top:6px;text-align:start}",
+  ".wbv-lock-foot{margin:0;max-width:34ch;font-size:11.5px;line-height:1.5;color:var(--wb-muted)}",
+  ".wbv-lock-bio{width:min(320px,100%)}",
+  ".wbv-gate-base{height:100%;display:flex;align-items:center;justify-content:center}",
+
+  // 屏头：窄屏「详情屏 / 表单屏」的返回键与标题固定在第一行。
+  ".wbv-screen-head{display:flex;align-items:center;gap:8px;flex:none;padding:2px 0}",
+  ".wbv-screen-title{font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+
+  // 三块平面：中档三列（左导航 / 中列表 / 右详情），大屏手机两列（列表 / 详情）。
+  // 结构由壳决定（三档各自的文件），这里只给盒子尺寸，不做「按宽度改布局」。
+  ".wbv-panes{display:flex;gap:10px;flex:1;min-height:0;align-items:stretch}",
+  ".wbv-panes-3{display:grid;grid-template-columns:176px minmax(0,1fr) minmax(0,1.1fr)}",
+  ".wbv-pane-list{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}",
+  ".wbv-pane-detail{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1.1;border-inline-start:1px solid var(--wb-line);padding-inline-start:12px;overflow:auto}",
+  // 详情栏空态居中，别贴在左上角像一张多余的卡片
+  ".wbv-pane-detail>.wbv-empty,.wbv-pane-detail>.wbv-empty-card{margin:auto}",
+  ".wbv-rail{display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0;overflow:auto;padding-inline-end:4px;border-inline-end:1px solid var(--wb-line)}",
+  ".wbv-rail-title{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--wb-muted);padding:2px 8px 6px}",
+  ".wbv-rail-item{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}",
+  ".wbv-rail-item:hover{background:var(--wb-surface)}",
+  ".wbv-rail-item.on{background:color-mix(in oklab,var(--wb-accent) 14%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 34%,var(--wb-border))}",
+  ".wbv-rail-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}",
+  ".wbv-rail-count{font-size:11px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+
+  // 列表平面：搜索行 + 计数 + 行卡片。
+  ".wbv-sec-list{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow:auto}",
+  ".wbv-sec-search{display:flex;gap:8px;align-items:center}",
+  ".wbv-sec-search>.wbv-search{flex:1;min-width:0}",
+  ".wbv-sec-count{font-size:11.5px;color:var(--wb-muted);padding:0 2px}",
+  ".wbv-sec{display:block;border-radius:10px}",
+  ".wbv-sec:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+  ".wbv-sec-user{display:block;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+
+  // 详情平面：防截屏提示常驻顶部，密码默认遮蔽。
+  ".wbv-sec-detail{display:flex;flex-direction:column;gap:10px;min-height:0;padding:2px 2px 12px}",
+  ".wbv-capture-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;padding:8px 10px;border-radius:9px;color:var(--wb-warn);background:color-mix(in oklab,var(--wb-warn) 12%,transparent);border:1px solid color-mix(in oklab,var(--wb-warn) 30%,var(--wb-border))}",
+  ".wbv-pass{display:flex;flex-direction:column;gap:4px}",
+  ".wbv-pass-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);color:inherit;font:inherit;cursor:pointer;text-align:start}",
+  ".wbv-pass-btn:hover{border-color:color-mix(in oklab,var(--wb-accent) 40%,var(--wb-border))}",
+  ".wbv-pass-mask{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;letter-spacing:.12em}",
+  ".wbv-pass-hint{margin-inline-start:auto;font-size:11.5px;color:var(--wb-muted)}",
+  ".wbv-sec-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}",
+
+  // 窄屏分步表单：整屏 flex 列，正文自己滚，保存条在流内贴底（键盘弹起也不盖输入）。
+  ".wbv-form-screen{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
+  ".wbv-form-steps{flex:none}",
+  ".wbv-form-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px 2px 8px}",
+  ".wbv-step{display:flex;flex-direction:column;gap:10px}",
+  ".wbv-step-actions{display:flex;gap:8px;flex-wrap:wrap}",
+  ".wbv-choice-list{display:flex;flex-direction:column;gap:6px}",
+  ".wbv-choice-row{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);cursor:pointer}",
+  ".wbv-choice-row:has(input:checked){border-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+  ".wbv-choice-text{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+
+  // 生成密码面板。
+  ".wbv-gen{display:flex;flex-direction:column;gap:12px}",
+  ".wbv-gen-preview{display:flex;align-items:center;min-height:56px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface)}",
+  ".wbv-gen-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;line-height:1.4;word-break:break-all}",
+  ".wbv-gen-preview[data-level=weak] .wbv-gen-code{color:var(--wb-danger)}",
+  ".wbv-gen-preview[data-level=strong] .wbv-gen-code{color:var(--wb-ok)}",
+  ".wbv-gen-row{display:flex;align-items:center;gap:10px}",
+  ".wbv-gen-len{display:flex;align-items:center;gap:6px}",
+  ".wbv-gen-value{min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}",
+  ".wbv-gen-flags{display:flex;flex-wrap:wrap;gap:10px 14px}",
+  ".wbv-gen-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
+  ".wbv-gen-meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--wb-muted)}",
+
+  /* 凭据集 / 分组页的窄屏分区：可折叠分区带计数（disclosure 的标题已带 meta）。 */
+  ".wbv-sec-group{display:flex;flex-direction:column;gap:6px}",
+  ".wbv-sec-group-head{display:flex;align-items:center;gap:8px;min-height:36px;font-size:12.5px;font-weight:600}",
+  ".wbv-sec-group-head>.wbv-muted{font-weight:400}",
+].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles, require("../../../lib/panel-host.cjs").styles, require("../../../lib/disclosure-styles.cjs"), require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/quick-menu.cjs").styles);

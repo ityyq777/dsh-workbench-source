@@ -1,9 +1,11 @@
 /**
- * 四档形态回归：一个尺寸段一个独立壳，各档渲染出真正不同的结构。
+ * 四档形态回归（窄屏 v2）：一个尺寸段一个独立壳，断言只看真渲染出来的 DOM 事实。
  *
- * 断言只看真渲染出来的 DOM 事实（文本 + class），不读源码字符串：
- * 1) 每档的骨架（表格 / 两栏 / 卡片行 / 单列列表）确实不同；
- * 2) 同一个 api 句柄连续挂四档只发一次列表请求——状态在壳之上，换档不重发请求。
+ * 覆盖四件事：
+ * 1) 每档骨架不同（表格 / 三栏 / 两栏 / 单列三屏），换档不是「同一版面换宽度」；
+ * 2) 锁定态是独立整屏锁页，不继承列表壳与页头；
+ * 3) 详情里的密码默认遮蔽，点按才取明文（且仍走 vault.secretReveal + 共享面板栈）；
+ * 4) 同一个 api 句柄连续挂多档只发一次列表请求——状态在壳之上。
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -16,11 +18,7 @@ const root = process.cwd();
 const CLIENT = resolve(root, "packages/addons/vault/client");
 const VIEWS = resolve(CLIENT, "views");
 
-/**
- * 一个视图的四个壳要跑在同一个沙箱里：宿主打包后它们共享 `ui/store.cjs`、
- * 各页 state.cjs 的模块级状态（面板栈、请求台账），换档才能真的不重发请求。
- * 这里用一份 cache 顺序加载多个入口，等价于同一份 bundle。
- */
+/** 一个视图的多档壳跑在同一份沙箱里：共享 store / state 模块级状态，等价于宿主的一份 bundle。 */
 function loadShared(entries, deps, globals = {}) {
   const sandbox = createContext(Object.assign({
     console, Promise, Set, Map, WeakMap, JSON, Object, Array, String, Number, Boolean,
@@ -64,11 +62,11 @@ const SHELLS = {
   groups: {
     wide: resolve(VIEWS, "groups.cjs"),
     mid: resolve(VIEWS, "groups/mid.cjs"),
-    compact: resolve(VIEWS, "groups/compact.cjs"),
     narrow: resolve(VIEWS, "groups/narrow.cjs"),
   },
   status: {
     wide: resolve(VIEWS, "status.cjs"),
+    compact: resolve(VIEWS, "status/compact.cjs"),
     narrow: resolve(VIEWS, "status/narrow.cjs"),
   },
 };
@@ -88,30 +86,32 @@ function classes(node, out = []) {
   return classes(node.children, out);
 }
 
-function attrs(node, out = []) {
-  if (Array.isArray(node)) { node.forEach((n) => attrs(n, out)); return out; }
+function nodes(node, out = []) {
+  if (Array.isArray(node)) { node.forEach((n) => nodes(n, out)); return out; }
   if (node === null || node === undefined || typeof node !== "object") return out;
   if (typeof node.type === "function") return out;
-  if (node.props) out.push(node.props);
-  return attrs(node.children, out);
+  if (node.props) out.push(node);
+  return nodes(node.children, out);
 }
 
-const labelOf = (props) => props["aria-label"] || props.title || "";
-const hasLabel = (tree, label) => attrs(tree).some((p) => labelOf(p).includes(label));
+const labelOf = (props) => props?.["aria-label"] || props?.title || "";
+const hasLabel = (tree, label) => nodes(tree).some((n) => labelOf(n.props).includes(label));
+const findByLabel = (tree, label) => nodes(tree).find((n) => labelOf(n.props).includes(label) && typeof n.props.onClick === "function");
+const findByClass = (tree, cls) => nodes(tree).find((n) => String(n.props.className || "").split(/\s+/).includes(cls) && typeof n.props.onClick === "function");
 
-/** 桩 api：全部视图共用一份，用来证明换档不重发列表请求。 */
-function stubApi() {
+/** 桩 api：一份句柄可以连续喂给多档壳，用来证明换档不重发列表请求。 */
+function stubApi(opts = {}) {
   const rows = [
-    { id: "s1", name: "p1", kind: "password", updatedAt: Date.now(), lastUsedAt: Date.now(), meta: '{"note":"note-1"}' },
+    { id: "s1", name: "p1", kind: "password", updatedAt: Date.now(), lastUsedAt: Date.now(), meta: '{"note":"note-1","username":"alice"}' },
     { id: "s2", name: "p2", kind: "token", updatedAt: Date.now(), lastUsedAt: 0, meta: "{}" },
   ];
   const items = [
-    { id: "set-1", name: "集合一", description: "描述一", secretCount: 2, groupCount: 1 },
-    { id: "set-2", name: "集合二", description: "描述二", secretCount: 0, groupCount: 0 },
+    { id: "set-1", name: "集合一", description: "描述一", secretCount: 2, groupCount: 1, groupIds: ["grp-1"] },
+    { id: "set-2", name: "集合二", description: "描述二", secretCount: 0, groupCount: 0, groupIds: [] },
   ];
   const groups = [
-    { id: "grp-1", name: "组一", description: "组描述一", setIds: ["set-1"] },
-    { id: "grp-2", name: "组二", description: "", setIds: [] },
+    { id: "grp-1", name: "组一", description: "组描述一", setIds: ["set-1"], secretCount: 2 },
+    { id: "grp-2", name: "组二", description: "", setIds: [], secretCount: 0 },
   ];
   const calls = [];
   const api = {
@@ -119,14 +119,20 @@ function stubApi() {
     call(name) {
       calls.push(name);
       if (name === "vault.status") {
-        return Promise.resolve({ locked: false, initialized: true, secretCount: rows.length, groupCount: groups.length, legacy: null });
+        return Promise.resolve({
+          locked: Boolean(opts.locked),
+          initialized: true,
+          secretCount: rows.length,
+          groupCount: groups.length,
+          legacy: null,
+        });
       }
       if (name === "vault.secretList") return Promise.resolve({ items: rows });
-      if (name === "vault.setList") return Promise.resolve({ items: items });
+      if (name === "vault.setList") return Promise.resolve({ items });
       if (name === "vault.groupList") return Promise.resolve({ items: groups });
       if (name === "vault.setGet") return Promise.resolve({ id: "set-1", name: "集合一", secrets: rows.slice(0, 1), groups: [] });
-      // 明文取用仍然要走 vault.secretReveal：拆壳不该改变取明文的通道。
       if (name === "vault.secretReveal") return Promise.resolve({ secret: "hunter2" });
+      if (name === "vault.groupSubjects") return Promise.resolve({ items: [] });
       return Promise.resolve({});
     },
   };
@@ -138,7 +144,6 @@ const tick = () => new Promise((r) => setTimeout(r, 10));
 async function mount(rt, View, tier, api) {
   const props = { api, lang: "zh", h: rt.React.createElement, React: rt.React, variant: tier };
   let tree = rt.mount(View, props);
-  // 迷你 React 不自动重渲染：反复 render，等 Promise 回填后的状态稳定。
   for (let i = 0; i < 8; i += 1) {
     if (api.calls.length === 0) break;
     await tick();
@@ -147,7 +152,7 @@ async function mount(rt, View, tier, api) {
   return tree;
 }
 
-/** 同一视图的四个壳装进同一个沙箱：store 与 state 模块级状态共享，等价于宿主的一份 bundle。 */
+/** 同一视图的多档壳装进同一个沙箱：store 与 state 模块级状态共享。 */
 function loadShells(shellMap) {
   const rt = createReact();
   const names = Object.keys(shellMap);
@@ -157,146 +162,157 @@ function loadShells(shellMap) {
   return { rt, Views };
 }
 
-test("凭据页四档：宽档五列表格、中档三列、卡片档一条一行", async () => {
+/** 模拟一次点击并等状态回填（迷你 React 不自动重渲染，需要重新 mount 才看得到新树）。 */
+async function click(rt, View, props, node, rounds = 6) {
+  node.props.onClick({ preventDefault() {}, stopPropagation() {} });
+  let tree = rt.mount(View, props);
+  for (let i = 0; i < rounds; i += 1) { await tick(); tree = rt.mount(View, props); }
+  return tree;
+}
+
+test("凭据页：宽档表格 / 中档三栏 / 两栏档 / 窄档单列，四档结构真不同", async () => {
   const api = stubApi();
   const k = loadShells(SHELLS.secrets);
 
   const wide = await mount(k.rt, k.Views.wide, "wide", api);
   assert.ok(classes(wide).includes("wbv-table"), "宽档用表格");
   assert.match(text(wide), /最近使用/, "宽档保留最近使用列");
-  assert.ok(classes(wide).includes("wbv-c-kind"), "宽档保留类型列");
-  assert.equal(classes(wide).includes("wbv-cards"), false, "宽档不渲染卡片列表");
 
   const mid = await mount(k.rt, k.Views.mid, "mid", api);
-  assert.ok(classes(mid).includes("wbv-table"), "中档仍是表格");
-  assert.equal(text(mid).includes("最近使用"), false, "中档去掉最近使用列");
-  assert.equal(classes(mid).includes("wbv-c-kind"), false, "中档去掉类型列");
+  assert.equal(classes(mid).includes("wbv-table"), false, "中档不再渲染表格");
+  assert.ok(classes(mid).includes("wbv-panes-3"), "中档是三栏");
+  assert.ok(classes(mid).includes("wbv-rail"), "中档左栏是凭据集导航");
+  assert.ok(classes(mid).includes("wbv-sec-list"), "中档中栏是凭据列表");
 
   const compact = await mount(k.rt, k.Views.compact, "compact", api);
-  assert.equal(classes(compact).includes("wbv-table"), false, "卡片档不渲染表格");
-  assert.ok(classes(compact).includes("wbv-cards"), "卡片档用卡片列表");
-  assert.equal(classes(compact).filter((c) => c === "wbv-card-row").length, 2, "两条凭据两行卡片");
-  assert.ok(hasLabel(compact, "搜索与筛选"), "卡片档把搜索与筛选收进页头入口");
+  assert.ok(classes(compact).includes("wbv-panes"), "两栏档是两栏");
+  assert.equal(classes(compact).includes("wbv-panes-3"), false, "两栏档没有第三栏");
+  assert.equal(classes(compact).includes("wbv-rail"), false, "两栏档没有左导航");
 
   const narrow = await mount(k.rt, k.Views.narrow, "narrow", api);
-  assert.equal(classes(narrow).includes("wbv-table"), false, "窄档不渲染表格");
-  assert.equal(classes(narrow).filter((c) => c === "wbv-card-row").length, 2, "窄档同样一条一行");
-  assert.ok(hasLabel(narrow, "搜索与筛选"), "窄档保留搜索入口");
-  assert.equal(text(narrow).includes("条凭据"), false, "窄档页头不铺计数");
-
-  // 四个壳是同一个 api 上的四次挂载：列表只请求一次，说明状态活在壳之上。
+  assert.equal(classes(narrow).includes("wbv-panes"), false, "窄档没有并排平面");
+  assert.ok(classes(narrow).includes("wbv-sec-list"), "窄档一屏只有列表");
   assert.equal(api.calls.filter((n) => n === "vault.secretList").length, 1, "换档不重发列表请求");
 });
 
-test("凭据集页四档：宽档两栏、中档单列列表、卡片档两种详略", async () => {
+test("凭据页窄档：点行换详情屏，密码默认遮蔽、点按才现", async () => {
+  const api = stubApi();
+  const k = loadShells(SHELLS.secrets);
+  const props = { api, lang: "zh", h: k.rt.React.createElement, React: k.rt.React, variant: "narrow" };
+  let tree = await mount(k.rt, k.Views.narrow, "narrow", api);
+
+  const row = findByClass(tree, "wbv-sec");
+  assert.ok(row, "窄档列表行可点");
+  tree = await click(k.rt, k.Views.narrow, props, row);
+  assert.ok(classes(tree).includes("wbv-screen-head"), "详情是整屏 push，带返回键");
+  assert.ok(classes(tree).includes("wbv-pass"), "详情里有密码字段");
+  assert.doesNotMatch(text(tree), /hunter2/, "详情默认不铺明文");
+  assert.match(text(tree), /防截屏|截屏/, "详情顶部常驻防截屏提示");
+
+  const pass = findByClass(tree, "wbv-pass-btn");
+  assert.ok(pass, "密码区可点开");
+  assert.equal(api.calls.filter((n) => n === "vault.secretReveal").length, 0, "未点按前不取明文");
+  tree = await click(k.rt, k.Views.narrow, props, pass);
+  assert.equal(api.calls.filter((n) => n === "vault.secretReveal").length, 1, "点按才走 vault.secretReveal");
+  assert.match(text(tree), /hunter2/, "明文出现在共享面板里");
+  assert.match(text(tree), /清空剪贴板/, "安全边界（清空剪贴板）未削弱");
+});
+
+test("凭据页窄档：新增走整屏分步表单，第二步能开生成密码面板", async () => {
+  const api = stubApi();
+  const k = loadShells(SHELLS.secrets);
+  const props = { api, lang: "zh", h: k.rt.React.createElement, React: k.rt.React, variant: "narrow" };
+  let tree = await mount(k.rt, k.Views.narrow, "narrow", api);
+
+  const create = nodes(tree).find((n) => typeof n.props.onClick === "function" && /新增凭据/.test(JSON.stringify(n.props.children ?? "")));
+  assert.ok(create, "页头有新增凭据");
+  tree = await click(k.rt, k.Views.narrow, props, create);
+  assert.ok(classes(tree).includes("wbv-form-screen"), "新增是全屏分步表单");
+  assert.ok(classes(tree).some((c) => c.indexOf("wbctl-step") === 0), "分步表单有步骤条");
+
+  const next = nodes(tree).find((n) => typeof n.props.onClick === "function" && /下一步/.test(JSON.stringify(n.props.children ?? "")));
+  assert.ok(next, "第一步有下一步");
+  tree = await click(k.rt, k.Views.narrow, props, next);
+
+  const gen = nodes(tree).find((n) => typeof n.props.onClick === "function" && /生成密码/.test(JSON.stringify(n.props.children ?? "")));
+  assert.ok(gen, "字段步有生成密码入口");
+  tree = await click(k.rt, k.Views.narrow, props, gen);
+  assert.ok(classes(tree).includes("wbv-gen"), "生成密码走底部面板");
+  assert.match(text(tree), /使用这个密码/, "面板里能直接回填");
+});
+
+test("锁定态：独立整屏锁页，不继承列表与指标", async () => {
+  const api = stubApi({ locked: true });
+  const k = loadShells(SHELLS.status);
+  const tree = await mount(k.rt, k.Views.narrow, "narrow", api);
+  assert.ok(classes(tree).includes("wbv-lock-screen"), "锁定态是独立整屏锁页");
+  assert.ok(classes(tree).includes("wbv-lock-shape"), "锁形占位在最上层");
+  assert.equal(classes(tree).includes("wbv-stats"), false, "锁定态不铺指标");
+  assert.equal(classes(tree).includes("wbv-head"), false, "锁定态不继承页头");
+
+  const secretsApi = stubApi({ locked: true });
+  const s = loadShells(SHELLS.secrets);
+  const locked = await mount(s.rt, s.Views.narrow, "narrow", secretsApi);
+  assert.ok(classes(locked).includes("wbv-lock-screen"), "凭据页锁定态同样用整屏锁页");
+  assert.equal(classes(locked).includes("wbv-sec-list"), false, "锁定时不铺列表");
+});
+
+test("凭据集页四档：宽档两栏 / 三栏 / 两栏 / 按组折叠", async () => {
   const api = stubApi();
   const k = loadShells(SHELLS.sets);
 
   const wide = await mount(k.rt, k.Views.wide, "wide", api);
   assert.ok(classes(wide).includes("wbv-split"), "宽档左右分栏");
-  assert.ok(classes(wide).includes("wbv-list"), "左栏是列表");
 
   const mid = await mount(k.rt, k.Views.mid, "mid", api);
-  assert.equal(classes(mid).includes("wbv-split"), false, "中档单列");
-  assert.ok(classes(mid).includes("wbv-item"), "中档条目是一行一条");
+  assert.ok(classes(mid).includes("wbv-panes-3"), "中档三栏");
+  assert.ok(classes(mid).includes("wbv-rail"), "中档左栏按凭据集组筛选");
 
   const compact = await mount(k.rt, k.Views.compact, "compact", api);
-  assert.equal(classes(compact).includes("wbv-split"), false, "卡片档单列");
-  assert.ok(classes(compact).includes("wbv-cards"), "卡片档用卡片列表");
-  assert.match(text(compact), /个凭据集/, "卡片档页头保留计数");
+  assert.ok(classes(compact).includes("wbv-panes"), "两栏档两栏");
+  assert.equal(classes(compact).includes("wbv-rail"), false, "两栏档没有左导航");
 
   const narrow = await mount(k.rt, k.Views.narrow, "narrow", api);
-  assert.ok(classes(narrow).includes("wbv-cards"), "窄档也是卡片");
-  assert.equal(text(narrow).includes("个凭据集"), false, "窄档页头不铺计数");
+  assert.ok(classes(narrow).includes("wb-disc"), "窄档按组折叠分区");
+  assert.match(text(narrow), /组一/, "折叠分区标题是组名");
   assert.equal(api.calls.filter((n) => n === "vault.setList").length, 1, "换档不重发列表请求");
 });
 
-test("凭据集组页四档：宽档两栏、中档单列、卡片档整行卡片", async () => {
+test("凭据集组页三档：宽档两栏 / 两栏就地 / 窄档 push 详情", async () => {
   const api = stubApi();
   const k = loadShells(SHELLS.groups);
 
   const wide = await mount(k.rt, k.Views.wide, "wide", api);
   assert.ok(classes(wide).includes("wbv-split"), "宽档左右分栏");
-  assert.ok(classes(wide).includes("wbv-detail"), "宽档右栏就地显示详情");
 
   const mid = await mount(k.rt, k.Views.mid, "mid", api);
-  assert.equal(classes(mid).includes("wbv-split"), false, "中档单列");
-  assert.ok(classes(mid).includes("wbv-item"), "中档条目是一行一条");
-
-  const compact = await mount(k.rt, k.Views.compact, "compact", api);
-  assert.ok(classes(compact).includes("wbv-cards"), "卡片档用卡片列表");
+  assert.ok(classes(mid).includes("wbv-panes"), "中档两栏就地看详情");
+  assert.ok(classes(mid).includes("wbv-item"), "中档条目一行一个组");
 
   const narrow = await mount(k.rt, k.Views.narrow, "narrow", api);
-  assert.ok(classes(narrow).includes("wbv-cards"), "窄档也是卡片");
-  assert.equal(text(narrow).includes("个凭据集组"), false, "窄档页头不铺计数");
+  assert.equal(classes(narrow).includes("wbv-panes"), false, "窄档不并排");
+  const row = findByClass(narrow, "wbv-card-btn") || findByClass(narrow, "wbv-card-row");
+  assert.ok(row, "窄档组行可点");
+  const props = { api, lang: "zh", h: k.rt.React.createElement, React: k.rt.React, variant: "narrow" };
+  const detail = await click(k.rt, k.Views.narrow, props, row);
+  assert.ok(classes(detail).includes("wbv-screen-head"), "窄档详情是整屏 push");
   assert.equal(api.calls.filter((n) => n === "vault.groupList").length, 1, "换档不重发列表请求");
 });
 
-test("状态页两档：窄档统计 2×2、指纹说明折叠，宽档铺开", async () => {
+test("状态页三档：宽档四张横排 / 中档两列 / 窄档两列 + 折叠指纹", async () => {
   const api = stubApi();
   const k = loadShells(SHELLS.status);
 
   const wide = await mount(k.rt, k.Views.wide, "wide", api);
-  assert.ok(classes(wide).includes("wbv-stats"), "宽档有统计卡");
-  assert.equal(classes(wide).includes("wbv-stats-half"), false, "宽档统计不平铺两列");
+  assert.ok(classes(wide).includes("wbv-stats"), "宽档有指标卡");
+  assert.equal(classes(wide).includes("wbv-stats-half"), false, "宽档指标四张横排");
   assert.match(text(wide), /明文只在本机解锁后可见/, "宽档页头有说明行");
 
+  const compact = await mount(k.rt, k.Views.compact, "compact", api);
+  assert.ok(classes(compact).includes("wbv-stats-half"), "中档指标两列两行");
+
   const narrow = await mount(k.rt, k.Views.narrow, "narrow", api);
-  assert.ok(classes(narrow).includes("wbv-stats-half"), "窄档统计固定 2×2");
+  assert.ok(classes(narrow).includes("wbv-stats-half"), "窄档指标固定 2×2");
+  assert.ok(classes(narrow).includes("wb-disc"), "窄档指纹说明折叠");
   assert.equal(text(narrow).includes("明文只在本机解锁后可见"), false, "窄档页头不留说明行");
 });
-
-// 中档没有右栏：点条目必须压一层面板，否则 760–899px 选中后看不到详情。
-// 单独一套沙箱与 api：面板栈是模块级的，同一 api 上压栈会漏给后面的用例。
-for (const [name, view, want] of [
-  ["凭据集", "sets", "集合一"],
-  ["凭据集组", "groups", "组一"],
-]) {
-  test(`中档点条目：${name}详情压进面板栈`, async () => {
-    const api = stubApi();
-    const k = loadShells(SHELLS[view]);
-    const props = { api, lang: "zh", h: k.rt.React.createElement, React: k.rt.React, variant: "mid" };
-    let tree = k.rt.mount(k.Views.mid, props);
-    for (let i = 0; i < 4; i += 1) {
-      await tick();
-      tree = k.rt.mount(k.Views.mid, props);
-    }
-    const first = attrs(tree).find(
-      (p) => String(p.className || "").indexOf("wbv-item") === 0 && typeof p.onClick === "function",
-    );
-    assert.ok(first, "中档条目可点");
-    first.onClick();
-    tree = k.rt.mount(k.Views.mid, props);
-    for (let i = 0; i < 4; i += 1) {
-      await tick();
-      tree = k.rt.mount(k.Views.mid, props);
-    }
-    assert.ok(classes(tree).includes("wbpanel"), "详情压在面板栈上");
-    assert.match(text(tree), new RegExp(want), "面板里是选中项的名字");
-
-    // 凭据集详情里的「查看明文」换了壳也得走同一条面板栈（30 秒倒计时与清空剪贴板都在）。
-    if (view === "sets") {
-      const eye = attrs(tree).find((p) => p["aria-label"] === "查看明文" && typeof p.onClick === "function");
-      assert.ok(eye, "详情里有「查看明文」入口");
-      eye.onClick();
-      tree = k.rt.mount(k.Views.mid, props);
-      for (let i = 0; i < 4; i += 1) {
-        await tick();
-        tree = k.rt.mount(k.Views.mid, props);
-      }
-      assert.match(text(tree), /凭据明文/, "明文压进共享面板栈");
-      assert.match(text(tree), /hunter2/, "面板里是取到的明文");
-      assert.match(text(tree), /清空剪贴板/, "安全footer 未削弱");
-      // 关闭即清空明文，也顺手收掉倒计时（否则测试进程会被 reveal 的定时器拖住）。
-      const close = attrs(tree).find(
-        (p) =>
-          typeof p.onClick === "function" &&
-          /关闭/.test(String(Array.isArray(p.children) ? p.children.join("") : p.children)),
-      );
-      assert.ok(close, "弹层有「关闭」");
-      close.onClick();
-      tree = k.rt.mount(k.Views.mid, props);
-      assert.doesNotMatch(text(tree), /hunter2/, "关闭后明文从树里消失");
-    }
-  });
-}

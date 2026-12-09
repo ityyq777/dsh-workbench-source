@@ -94,33 +94,34 @@ function renderSetup(M) {
 function renderLocked(M) {
   var h = M.h;
   var snap = M.snap;
-  return h("div", { className: "wbv" },
-    renderHead(M, "输入主口令解锁。解锁状态只保存在当前进程内存，空闲超时会自动锁定。", [
-      h(C.Pill, { h: h, kind: "bad", key: "state" }, "已锁定"),
-    ]),
-    h(P.Card, { h: h, title: "解锁", icon: Unlock },
-      h("div", { className: "wbv-form-grid" },
-        h(C.Field, { h: h, label: "主口令" },
-          h(SecretField, {
-            h: h,
-            autoComplete: "current-password",
-            ariaLabel: "主口令",
-            value: snap.pass,
-            show: snap.showUnlock,
-            onChange: M.setPass,
-            onToggle: function () { M.setShow("showUnlock", !snap.showUnlock); },
-            autoFocus: true,
-            onKeyDown: function (e) {
-              if (!M.enterPressed(e)) return;
-              e.preventDefault();
-              M.unlockNow();
-            },
-          }))),
-      h("div", { className: "wbv-form-actions" },
-        h("span", { className: "wbv-grow wbv-muted" }, "连续失败 5 次会锁定 5 分钟；主口令与其它设备不一致时同样报「口令错误」。"),
-        h(C.Btn, { h: h, kind: "primary", disabled: snap.busy, onClick: M.unlockNow },
-          iconLabel(h, Unlock, snap.busy ? "解锁中…" : "解锁", { short: true })))),
+  // 锁定态是独立形态：居中锁形 + 主口令 + 忘记主口令入口，不铺页头与指标。
+  return h("div", { className: "wbv wbv-lock-screen" },
+    h("div", { className: "wbv-lock-shape", "aria-hidden": true }, h(Unlock, { size: 28 })),
+    h("h2", { className: "wbv-lock-title" }, "保险箱已锁定"),
+    h("p", { className: "wbv-lock-hint" },
+      "输入主口令解锁。解锁状态只保存在当前进程内存，空闲超时会自动锁定。"),
+    h("div", { className: "wbv-form-grid" },
+      h(C.Field, { h: h, label: "主口令" },
+        h(SecretField, {
+          h: h,
+          autoComplete: "current-password",
+          ariaLabel: "主口令",
+          value: snap.pass,
+          show: snap.showUnlock,
+          onChange: M.setPass,
+          onToggle: function () { M.setShow("showUnlock", !snap.showUnlock); },
+          autoFocus: true,
+          onKeyDown: function (e) {
+            if (!M.enterPressed(e)) return;
+            e.preventDefault();
+            M.unlockNow();
+          },
+        }))),
     h(N.Notice, { h: h, kind: "error", text: snap.msg }),
+    h("div", { className: "wbv-form-actions wbv-lock-foot" },
+      h("span", { className: "wbv-grow wbv-muted" }, "连续失败 5 次会锁定 5 分钟；主口令与其它设备不一致时同样报「口令错误」。"),
+      h(C.Btn, { h: h, kind: "primary", disabled: snap.busy, onClick: M.unlockNow },
+        iconLabel(h, Unlock, snap.busy ? "解锁中…" : "解锁", { short: true }))),
     h(ResetGuide, { h: h, C: C, api: M.api, React: M.React, onDone: M.refresh }));
 }
 

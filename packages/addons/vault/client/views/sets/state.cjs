@@ -44,6 +44,7 @@ function init() {
     draft: null, // { id?, name, description, secretIds, prevSecretIds, notes }
     del: null, // { set } 删除确认
     pickQ: "", // 弹窗第二步的凭据搜索词
+    groupFilter: "", // 中档左栏的凭据集组筛选（空串 = 全部）
     guard: null, // 上一次壳记下的守卫快照
   };
 }
@@ -138,6 +139,16 @@ function useModel(props, tier) {
     ledger.settled = true;
     load();
   }, [guard.ready, guard.locked]);
+
+  /** 窄屏：从详情屏退回列表屏（选中项与滚动位置仍在共享状态里）。 */
+  function clearActive() {
+    set({ active: null, detail: { setId: "", secrets: [], groups: [], error: "" } });
+  }
+
+  /** 中档左栏的组筛选：只收窄可见列表，不重新取数。 */
+  function setGroupFilter(id) {
+    set({ groupFilter: id || "" });
+  }
 
   function openSet(row) {
     set({ active: row, detail: { setId: row.id, secrets: [], groups: [], error: "" } });
@@ -285,8 +296,9 @@ function useModel(props, tier) {
 
   var items = (snap.items || []).filter(function (setRow) {
     var q = (snap.q || "").trim();
-    if (!q) return true;
-    return (setRow.name || "").indexOf(q) >= 0 || (setRow.description || "").indexOf(q) >= 0;
+    if (q && (setRow.name || "").indexOf(q) < 0 && (setRow.description || "").indexOf(q) < 0) return false;
+    if (snap.groupFilter && (setRow.groupIds || []).indexOf(snap.groupFilter) < 0) return false;
+    return true;
   });
 
   var model = {
@@ -322,6 +334,9 @@ function useModel(props, tier) {
     setQ: setQ,
     setPage: setPage,
     setPickQ: setPickQ,
+    clearActive: clearActive,
+    setGroupFilter: setGroupFilter,
+    groups: snap.groups || [],
     setDel: setDel,
   };
   if (!models || !api || typeof api !== "object") return model;

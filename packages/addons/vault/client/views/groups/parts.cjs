@@ -43,8 +43,9 @@ function renderListPane(M, body) {
 }
 
 /** 中档条目：一行一个组，图标 + 名称 + 条数，副信息是描述与凭据集个数。 */
-function renderItems(M) {
+function renderItems(M, onPick) {
   var h = M.h;
+  var pick = onPick || function (row) { M.openDetailPanel(row); };
   return ListPager.pageSlice(M.rows, page(M), M.pageSize).map(function (row) {
     var on = M.active && M.active.id === row.id;
     var sets = M.setsOfGroup(row);
@@ -53,7 +54,7 @@ function renderItems(M) {
       type: "button",
       className: "wbv-item" + (on ? " on" : ""),
       "aria-pressed": on ? "true" : "false",
-      onClick: function () { M.openDetailPanel(row); },
+      onClick: function () { pick(row); },
     },
       h("div", { className: "wbv-item-top" },
         h(Icon, { name: "folder", size: "inline", className: "wbv-item-icon", "aria-hidden": true }),
@@ -69,17 +70,20 @@ function renderItems(M) {
  * 卡片行：窄档与大屏手机档共用骨架；detailed=false 时只留名称与条数，
  * 描述与凭据集个数收进详情（结构差异，不是 CSS 显隐）。
  */
-function renderCards(M, detailed) {
+function renderCards(M, detailed, onPick) {
   var h = M.h;
+  var pick = onPick || function (row) { M.openDetailPanel(row); };
   return ListPager.pageSlice(M.rows, page(M), M.pageSize).map(function (row) {
     var on = M.active && M.active.id === row.id;
-    var sets = M.setsOfGroup(row);
+    // 只有需要展示「N 个凭据集」时才去拉每组的集合：窄档列表只留名称与条数，
+    // 不为一行副信息多打一圈接口。
+    var sets = detailed ? M.setsOfGroup(row) : [];
     return h("button", {
       key: row.id,
       type: "button",
       className: "wbv-card-btn" + (on ? " on" : ""),
       "aria-pressed": on ? "true" : "false",
-      onClick: function () { M.openDetailPanel(row); },
+      onClick: function () { pick(row); },
     }, h(P.CardRow, {
       h: h,
       title: row.name,

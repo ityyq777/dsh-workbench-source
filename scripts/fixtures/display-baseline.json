@@ -396,19 +396,19 @@
     },
     {
       "device": "phone-landscape",
-      "variant": "default"
+      "variant": "compact"
     },
     {
       "device": "tablet-small-portrait",
-      "variant": "default"
+      "variant": "compact"
     },
     {
       "device": "tablet-portrait",
-      "variant": "default"
+      "variant": "compact"
     },
     {
       "device": "tablet-landscape",
-      "variant": "default"
+      "variant": "wide"
     },
     {
       "device": "split-half",
@@ -416,15 +416,15 @@
     },
     {
       "device": "desktop",
-      "variant": "default"
+      "variant": "wide"
     },
     {
       "device": "desktop-ultrawide",
-      "variant": "default"
+      "variant": "wide"
     },
     {
       "device": "desktop-short",
-      "variant": "default"
+      "variant": "wide"
     },
     {
       "device": "phone-small",
@@ -526,7 +526,7 @@
     },
     {
       "device": "tablet-small-portrait",
-      "variant": "compact"
+      "variant": "mid"
     },
     {
       "device": "tablet-portrait",

@@ -80,7 +80,8 @@ function noteOf(meta) {
 }
 
 function emptyForm() {
-  return { id: "", name: "", kinds: ["password"], secret: "", note: "", multiline: false };
+  // setId / groupId 是新增时的归属（二选一）：schema 只收一个，分组会落到它的默认集合。
+  return { id: "", name: "", kinds: ["password"], secret: "", note: "", multiline: false, setId: "", groupId: "" };
 }
 
 function metaOf(row) {
@@ -222,11 +223,16 @@ function renderListBody(M, rows, onEmptyAction) {
   return M.cardList ? renderCards(M, rows, M.tier === "compact") : renderTable(M, rows);
 }
 
-/** 编辑表单 + 解锁 / 所属凭据集 / 删除确认四个弹层，各档共用。 */
-function renderOverlays(M) {
+/**
+ * 解锁 / 所属凭据集 / 删除确认 +（宽中档的）编辑弹窗，各档共用。
+ * 窄屏新增/编辑是整屏分步（`secrets/form-screen.cjs`），传 skipForm 把它排除掉，
+ * 否则同一份草稿会同时出现在弹窗和整屏里。
+ */
+function renderOverlays(M, opts) {
   var h = M.h;
+  var skipForm = !!(opts && opts.skipForm);
   return [
-    M.snap.editing ? renderSecretForm({
+    M.snap.editing && !skipForm ? renderSecretForm({
       h: h,
       React: M.React,
       formS: M.formS,
