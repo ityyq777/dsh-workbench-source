@@ -51,6 +51,19 @@ test("位置裁决：有锚点矩形时贴下沿，下方放不下就翻到上�
   assert.equal(above.top, 560 - 80 - 2);
 });
 
+test("组件把 viewport 透传给位置裁决，宿主不必自己先夹边", () => {
+  const rt = createReact();
+  const tree = rt.mount(QM.QuickMenu, {
+    h: h(rt), React: rt.React, width: 180,
+    viewport: { width: 320, height: 480 },
+    anchorRect: { left: 300, top: 100, bottom: 140, width: 20 },
+    items: [{ key: "edit", label: "编辑", onSelect: () => {} }],
+  });
+  assert.equal(tree.props.style.left, 320 - 180 - 8 + "px", "按传入的视口宽夹到右边距");
+  assert.equal(tree.props.style.width, "180px");
+  assert.equal(tree.props["data-placement"], "below");
+});
+
 test("渲染形态：role=menu、每条一个 menuitem、危险项带 data-tone", () => {
   const rt = createReact();
   const tree = rt.mount(QM.QuickMenu, {

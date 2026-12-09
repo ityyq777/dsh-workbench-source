@@ -40,6 +40,12 @@ var styles = [
   ".wbqm-sep{height:1px;margin:2px 6px;background:var(--wb-line)}",
 ].join("");
 
+/** 没传 viewport 时的兜底：真实窗口尺寸；没有 window（单测/SSR）再交给 positionOf 的默认值。 */
+function defaultViewport() {
+  if (typeof window === "undefined") return null;
+  return { width: window.innerWidth, height: window.innerHeight };
+}
+
 /** 样式只在第一次渲染时注入；没有 document 时（单测/服务端渲染）跳过。 */
 function ensureStyles(doc) {
   var d = doc || (typeof document === "undefined" ? null : document);
@@ -161,6 +167,8 @@ function QuickMenu(props) {
   var rows = confirmKey ? 2 : items.length;
   var height = rows * ROW_HEIGHT + 12;
   var box = positionOf({
+    // 调用方（宿主 view-menu）现在可以直接把视口尺寸传进来，不必先夹边再反推 anchorRect。
+    viewport: props.viewport || defaultViewport() || undefined,
     x: props.x,
     y: props.y,
     anchorRect: props.anchorRect,

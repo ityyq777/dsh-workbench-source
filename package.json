@@ -91,6 +91,7 @@
     "test:number-field": "node --test packages/addons/lib/number-field.test.cjs",
     "test:dropdown": "node --test packages/addons/lib/dropdown-select.test.cjs",
     "test:quick-menu": "node --test packages/addons/lib/quick-menu.test.mjs",
+    "test:narrow-kit": "node --test packages/addons/lib/card-list.test.mjs packages/addons/lib/panel-host.test.mjs packages/addons/lib/sticky-bar.test.mjs packages/addons/lib/scroll-strip.test.mjs packages/addons/lib/section-fold.test.mjs packages/addons/lib/state-panel.test.mjs",
     "test:view-props": "node --test packages/addons/lib/view-props.test.cjs",
     "test:config": "node scripts/test-config.mjs",
     "test:host-config": "node scripts/test-host-config.mjs",

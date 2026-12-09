@@ -13,9 +13,18 @@
  *     loading: loading, hasMore: page < maxPage, onLoadMore: loadNext, empty: "还没有记录",
  *   })
  *   并把 CL.styles 追加进插件样式表。
+ *
+ * 密度档（docs/specs/70-窄屏设计语言v2.md §2）：传 `density: "D1"|"D2"|"D3"` 才启用，
+ * 不传就完全是旧渲染路径（六域零回归的开关）。字号/行数来自 density-tokens 的 card-density，
+ * 组件只按档位截断「露几个字段、几个常显动作」这类结构。
+ *
+ * 分组：`groups: [{ key, title, count, items, action }]` 渲染粘性分组头（带计数）；
+ * 徽标/状态点用 `badges`、`dot`；图片位用 `image: { src, alt, ratio }`；
+ * 尾注用 `endLabel`（「没有更多」）与 `footnote`（列表最后的统计行）。
  */
 
 var gestures = require("./gestures.cjs");
+var cardDensity = require("./card-density.cjs");
 
 var STYLES = [
   ".wbcard-list{display:flex;flex-direction:column;gap:8px;min-width:0}",
@@ -46,6 +55,31 @@ var STYLES = [
   ".wbcard-skel{border:1px solid var(--wb-line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}",
   ".wbcard-skel i{display:block;height:10px;border-radius:5px;background:var(--wb-surface);animation:wbcard-pulse 1.3s ease-in-out infinite}",
   ".wbcard-skel i:nth-child(1){width:56%}.wbcard-skel i:nth-child(2){width:88%}.wbcard-skel i:nth-child(3){width:34%}",
+  ".wbcard-skel .wbcard-skel-thumb{width:var(--wb-card-thumb,56px);height:var(--wb-card-thumb,56px);border-radius:8px;flex:none}",
+  ".wbcard-meta-more{color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+  // —— 密度档：只有挂了 data-wb-card-density 才生效，字号一律走 density-tokens ——
+  ".wbcard[data-wb-card-density]{gap:var(--wb-card-gap);padding:var(--wb-card-pad-y) var(--wb-card-pad-x)}",
+  // —— 状态点：不占一整枚徽标，只给「进行中/已逾期」这类单值状态一个色点 ——
+  ".wbcard-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--wb-muted)}",
+  ".wbcard-dot[data-tone=ok]{background:var(--wb-ok)}",
+  ".wbcard-dot[data-tone=warn]{background:var(--wb-warn)}",
+  ".wbcard-dot[data-tone=danger]{background:var(--wb-danger)}",
+  ".wbcard-dot[data-tone=accent]{background:var(--wb-accent)}",
+  // —— 图片位：固定比例 + 占位底色；加载失败由 onError 摘掉整块图位，不留空框（§6 图片加载） ——
+  ".wbcard-media{display:flex;align-items:flex-start;gap:10px;min-width:0}",
+  ".wbcard-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}",
+  ".wbcard-thumb{flex:none;width:var(--wb-card-thumb);height:var(--wb-card-thumb);object-fit:cover;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
+  ".wbcard-thumb-ph{flex:none;width:var(--wb-card-thumb);height:var(--wb-card-thumb);border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
+  // —— 分组粘性头：滚动时把「今天 / 明天」这类分组名钉住，计数跟在标题后面 ——
+  ".wbcard-group{display:flex;flex-direction:column;gap:8px}",
+  ".wbcard-group-head{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:1;padding:6px 2px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+  ".wbcard-group-title{min-width:0;font-size:12px;font-weight:600;color:var(--wb-muted)}",
+  ".wbcard-group-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-line);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
+  ".wbcard-group-action{margin-left:auto;flex:none}",
+  ".wbcard-group-empty{padding:6px 2px;color:var(--wb-muted);font-size:12px}",
+  // —— 尾注：列表最后一行的统计/说明，不参与点击 ——
+  ".wbcard-footnote{padding:6px 2px 2px;text-align:center;color:var(--wb-muted);font-size:12px}",
+  ".wbcard-btn-more{min-width:32px}",
   "@media (prefers-reduced-motion: reduce){.wbcard-skel i{animation:none}}",
   "@keyframes wbcard-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
 ].join("\n");
@@ -69,11 +103,57 @@ function skeletonRows(count) {
 
 function Card(props) {
   var h = props.h;
+  var cap = cardDensity.caps(props.density);
   var badges = Array.isArray(props.badges) ? props.badges : [];
-  var meta = Array.isArray(props.meta) ? props.meta : [];
+  var meta = Array.isArray(props.meta) ? props.meta.filter(Boolean) : [];
+  var metaHidden = 0;
+  if (cap && meta.length > cap.metaMax) {
+    metaHidden = meta.length - cap.metaMax;
+    meta = meta.slice(0, cap.metaMax);
+  }
+  // 常显动作按档位收敛（§2「升级密度必须减动作」）：默认把多出来的动作交给调用方的
+  // onActionsOverflow 弹自己的菜单；没接这个回调就原样全渲染，绝不悄悄吞掉按钮。
+  var actions = props.actions;
+  if (cap && Array.isArray(actions) && actions.length > cap.actions && typeof props.onActionsOverflow === "function") {
+    var overflow = actions.slice(cap.actions);
+    actions = actions.slice(0, cap.actions).concat([
+      h("button", {
+        key: "wbcard-more",
+        type: "button",
+        className: "wbcard-btn wbcard-btn-more",
+        "aria-label": props.moreActionsLabel || "更多动作",
+        onClick: function (event) {
+          event.stopPropagation();
+          props.onActionsOverflow(overflow, event);
+        },
+      }, "⋯"),
+    ]);
+  }
+  var image = props.image && (typeof props.image === "string" ? { src: props.image } : props.image);
+  var dotTone = typeof props.dot === "string" ? props.dot : props.dot && (props.dot.tone || "muted");
+  var top = h("div", { className: "wbcard-top", key: "top" }, [
+    dotTone ? h("span", { className: "wbcard-dot", key: "dot", "data-tone": dotTone, "aria-hidden": "true" }) : null,
+    h("div", { className: "wbcard-title", key: "t" }, props.title || ""),
+    badges.length
+      ? h("div", { className: "wbcard-badges", key: "b" }, badges.map(function (badge, index) {
+        var item = typeof badge === "string" ? { text: badge } : badge;
+        return h("span", { className: "wbcard-badge", "data-tone": item.tone || "neutral", key: (item.text || "") + index }, item.text || "");
+      }))
+      : null,
+  ]);
+  var metaNode = meta.length || metaHidden
+    ? h("div", { className: "wbcard-meta", key: "m" }, meta.map(function (text, index) {
+      return h("span", { key: index }, typeof text === "string" ? text : (text && text.text) || "");
+    }).concat(metaHidden
+      ? [h("span", { className: "wbcard-meta-more", key: "more-meta", title: props.moreMetaTitle || "" }, "+" + metaHidden)]
+      : []))
+    : null;
+  var bodyNode = props.body ? h("div", { className: "wbcard-body", key: "body" }, props.body) : null;
+  var main = [top, metaNode, bodyNode];
   return h(props.href ? "a" : "div", {
     className: "wbcard" + (props.className ? " " + props.className : ""),
     "data-active": props.active ? "1" : "0",
+    "data-wb-card-density": cap ? cap.name : undefined,
     href: props.href,
     role: props.href ? undefined : "button",
     tabIndex: props.href ? undefined : 0,
@@ -84,22 +164,40 @@ function Card(props) {
       if (typeof props.onClick === "function") props.onClick(event);
     },
   }, [
-    h("div", { className: "wbcard-top", key: "top" }, [
-      h("div", { className: "wbcard-title", key: "t" }, props.title || ""),
-      badges.length
-        ? h("div", { className: "wbcard-badges", key: "b" }, badges.map(function (badge, index) {
-          var item = typeof badge === "string" ? { text: badge } : badge;
-          return h("span", { className: "wbcard-badge", "data-tone": item.tone || "neutral", key: (item.text || "") + index }, item.text || "");
-        }))
-        : null,
-    ]),
-    meta.length
-      ? h("div", { className: "wbcard-meta", key: "m" }, meta.filter(Boolean).map(function (text, index) {
-        return h("span", { key: index }, typeof text === "string" ? text : (text && text.text) || "");
-      }))
+    // 有图才多包一层：没有图片位时保持原来的三个直接子节点，六个已改造域的外观不变。
+    image
+      ? h("div", { className: "wbcard-media", key: "media" }, [
+        image.src
+          ? h("img", {
+            className: "wbcard-thumb",
+            key: "img",
+            src: image.src,
+            alt: image.alt || "",
+            loading: "lazy",
+            style: image.ratio ? { aspectRatio: image.ratio } : undefined,
+            onError: function (event) {
+              // 加载失败退成同尺寸占位块：同一元素就地改类名，布局不跳、也不留破图图标。
+              var node = event && event.currentTarget;
+              if (!node) return;
+              node.className = "wbcard-thumb-ph";
+              node.removeAttribute("src");
+              node.setAttribute("aria-hidden", "true");
+            },
+          })
+          : h("span", { className: "wbcard-thumb-ph", key: "ph", "aria-hidden": "true" }),
+        h("div", { className: "wbcard-main", key: "main" }, main),
+      ])
+      : main,
+    props.actions
+      ? h("div", {
+        className: "wbcard-actions",
+        key: "a",
+        // §7：整卡可点 + 卡内次操作并存，动作区必须吃掉 click/keydown，否则点「完成」
+        // 会顺带钻进详情；href 卡还要拦掉默认的锚点跳转。
+        onClick: function (event) { event.stopPropagation(); },
+        onKeyDown: function (event) { event.stopPropagation(); },
+      }, actions)
       : null,
-    props.body ? h("div", { className: "wbcard-body", key: "body" }, props.body) : null,
-    props.actions ? h("div", { className: "wbcard-actions", key: "a" }, props.actions) : null,
   ]);
 }
 
@@ -131,7 +229,14 @@ function CardList(props) {
   var h = props.h;
   var React = props.React;
   var items = Array.isArray(props.items) ? props.items : [];
-  var state = pageState({ loading: props.loading, hasMore: props.hasMore, count: items.length });
+  var groups = Array.isArray(props.groups) ? props.groups : [];
+  var cap = cardDensity.caps(props.density);
+  var total = groups.length
+    ? groups.reduce(function (sum, group) {
+      return sum + ((group && Array.isArray(group.items)) ? group.items.length : 0);
+    }, 0)
+    : items.length;
+  var state = pageState({ loading: props.loading, hasMore: props.hasMore, count: total });
   var sentinel = React.useRef ? React.useRef(null) : { current: null };
 
   // 无限下拉：哨兵进入视口就取下一页；没有 IntersectionObserver 时退化成显式按钮。
@@ -144,7 +249,7 @@ function CardList(props) {
     }, { rootMargin: "160px" });
     observer.observe(node);
     return function () { observer.disconnect(); };
-  }, [props.hasMore, props.loading, props.onLoadMore, items.length]);
+  }, [props.hasMore, props.loading, props.onLoadMore, total]);
 
   function keyOf(item, index) {
     if (typeof props.keyOf === "function") {
@@ -154,10 +259,25 @@ function CardList(props) {
     return String(index);
   }
 
+  /** 一条记录：整行可点 + 长按；renderItem 缺省时退化成只有标题的卡片。 */
+  function rowOf(item, index, prefix, rowProps) {
+    return h(CardRow, Object.assign({
+      key: prefix + keyOf(item, index),
+      h: h,
+      React: React,
+      onClick: props.onItemClick ? function (event) { props.onItemClick(item, event); } : undefined,
+      onLongPress: props.onItemLongPress ? function (point) { props.onItemLongPress(item, point, index); } : undefined,
+    }, rowProps), typeof props.renderItem === "function"
+      ? props.renderItem(item, index)
+      : h(Card, { h: h, density: props.density, title: String(item && item.title) }));
+  }
+
   var children = [];
-  if (props.loading && !items.length) {
+  if (props.loading && !total) {
     for (var i = 0; i < skeletonRows(props.skeletonCount); i += 1) {
       children.push(h("div", { className: "wbcard-skel", key: "skel-" + i, "aria-hidden": "true" }, [
+        // 带图位的骨架：骨架屏也要提前把缩略图的位置占住，否则数据到了整列会横向挤一下。
+        props.skeletonImage ? h("i", { key: "thumb", className: "wbcard-skel-thumb" }) : null,
         h("i", { key: "a" }), h("i", { key: "b" }), h("i", { key: "c" }),
       ]));
     }
@@ -168,30 +288,46 @@ function CardList(props) {
         ? h("button", { key: "r", type: "button", className: "wbcard-btn", onClick: props.onRetry }, props.retryLabel || "重试")
         : null,
     ]));
-  } else if (!items.length) {
+  } else if (!total) {
     children.push(h("div", { className: "wbcard-empty", key: "empty" }, props.empty || "没有数据"));
+  } else if (groups.length) {
+    groups.forEach(function (group, groupIndex) {
+      var list = group && Array.isArray(group.items) ? group.items : [];
+      var groupKey = String((group && group.key) || groupIndex);
+      var head = h("div", { className: "wbcard-group-head", key: "head-" + groupKey }, [
+        h("span", { className: "wbcard-group-title", key: "t" }, (group && group.title) || ""),
+        h("span", { className: "wbcard-group-count", key: "c", "aria-label": (props.countLabel || "条数") + " " + (group && group.count !== undefined ? group.count : list.length) },
+          String(group && group.count !== undefined ? group.count : list.length)),
+        group && group.action ? h("span", { className: "wbcard-group-action", key: "a" }, group.action) : null,
+      ]);
+      children.push(h("div", { className: "wbcard-group", key: "group-" + groupKey, "data-group": groupKey }, [head].concat(
+        list.length
+          ? list.map(function (item, index) { return rowOf(item, index, groupKey + ":", group && group.rowProps); })
+          : [h("div", { className: "wbcard-group-empty", key: "none" }, (group && group.empty) || props.groupEmpty || "暂无")],
+      )));
+    });
   } else {
     items.forEach(function (item, index) {
-      children.push(h(CardRow, {
-        key: keyOf(item, index),
-        h: h,
-        React: React,
-        onClick: props.onItemClick ? function (event) { props.onItemClick(item, event); } : undefined,
-        onLongPress: props.onItemLongPress ? function (point) { props.onItemLongPress(item, point); } : undefined,
-      }, typeof props.renderItem === "function" ? props.renderItem(item, index) : h(Card, { h: h, title: String(item && item.title) })));
+      children.push(rowOf(item, index, ""));
     });
   }
 
-  if (items.length && state === "more") {
+  if (total && state === "more") {
     children.push(h("div", { className: "wbcard-list-bar", key: "more", ref: sentinel },
       props.loading ? "加载中…" : (typeof props.onLoadMore === "function"
         ? h("button", { type: "button", className: "wbcard-btn", onClick: props.onLoadMore }, props.moreLabel || "加载更多")
         : "还有更多")));
-  } else if (items.length && state === "end" && props.endLabel) {
+  } else if (total && state === "end" && props.endLabel) {
     children.push(h("div", { className: "wbcard-list-bar", key: "end" }, props.endLabel));
   }
+  if (total && props.footnote) {
+    children.push(h("div", { className: "wbcard-footnote", key: "footnote" }, props.footnote));
+  }
 
-  return h("div", { className: "wbcard-list" + (props.className ? " " + props.className : "") }, children);
+  return h("div", {
+    className: "wbcard-list" + (props.className ? " " + props.className : ""),
+    "data-wb-card-density": cap ? cap.name : undefined,
+  }, children);
 }
 
 /**
@@ -242,4 +378,7 @@ module.exports = {
   CardList: CardList,
   CardRow: CardRow,
   PullRefresh: PullRefresh,
+  // 密度档表：模块要自己算「还剩几个字段」时用它，别复制数字。
+  densityCaps: cardDensity.caps,
+  DENSITIES: cardDensity.CARD_DENSITIES,
 };

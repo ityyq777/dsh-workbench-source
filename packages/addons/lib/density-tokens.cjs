@@ -34,6 +34,10 @@ var CSS = [
   // 触控端表单控件同样不能低于 32px，否则点按会漏。
   "[data-wb-pointer=\"coarse\"] :is(input:not([type=\"checkbox\"]):not([type=\"radio\"]),textarea,select)" +
     "{min-height:var(--wb-ctl-h-md)}",
+  // 窄屏面板的高度档（62% / 92%）也收进密度层：面板高度是「形态参数」，不该在组件里另写一份。
+  ":root{--wb-panel-h-half:62%;--wb-panel-h-max:92%;--wb-panel-radius:14px}",
+  // 卡片列表的 D1/D2/D3 密度档由 card-density.cjs 提供，与上面同一份样式表注入。
+  require("./card-density.cjs").CSS,
 ].join("\n");
 
 module.exports = CSS;

@@ -12,73 +12,52 @@
  *   var store = React.useRef(null); if (!store.current) store.current = PS.createStore();
  *   var stack = store.current;
  *   // 打开一个面板
- *   stack.push({ id: "filter", kind: "sheet", title: "筛选", render: function ({ close }) { ... } });
+ *   stack.push({ id: "filter", kind: "bottom", title: "筛选", render: function ({ close }) { ... } });
  *   // 页面出口：基础内容 + 面板层
  *   h(PS.PanelHost, { h: h, React: React, store: stack, children: baseContent })
  *   并把 PS.styles 追加进插件样式表。
  *
  * 组件不自己挑外观（底部 sheet / 全屏 / 居中对话框由 `kind` 决定，具体形态交给 sheet.cjs 与
  * 调用方），这里只负责「谁在最上面、谁能关、关了之后怎么办」。
+ *
+ * 面板可带的形态参数（都可省略，省略时与旧版完全一致）：
+ *   title / subtitle      标题与副标题（副标题一行，放「共 12 条 · 已选 3」这类上下文）
+ *   back                  回退按钮：true，或 { label, onClick }（点击默认关掉本层 = 上一层）
+ *   height                "half"（62%）/ "large"（92%）/ 30–92 的数字或 "72%"
+ *   closeAnimation        关闭动画，默认开；测试里可关掉换成同步出栈
+ *
+ * 层级硬校验（§4.3）：`createStore(initial, { strict: true })` 时非法嵌套直接抛错；
+ * 默认只 console.error（仅供开发期发现），因为既有调用方还在「开了筛选再开详情」的旧形态里。
  */
 
 var gestures = require("./gestures.cjs");
+var keyboard = require("./keyboard-inset.cjs");
+var rules = require("./panel-rules.cjs");
 
 /** 底部面板向下拖明的关闭阈值：位移 96px，或向下速度 0.5px/ms（取先到者，§7）。 */
 var PANEL_CLOSE_DISTANCE = 96;
 var PANEL_CLOSE_VELOCITY = 0.5;
+/** 关闭动画时长（§8：160ms，只动 transform/opacity）。 */
+var CLOSE_ANIMATION_MS = 160;
 
-var STYLES = [
-  // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
-  // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
-  // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
-  ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
-  // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
-  // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
-  ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
-  // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
-  // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
-  // 这里的默认值只用于没量到盒子时的兜底。
-  ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
-  ".wbpanel[data-kind=bottom]{align-items:flex-end}",
-  ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
-  ".wbpanel[data-kind=full]{align-items:stretch}",
-  ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
-  ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
-  ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
-  // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
-  // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
-  ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,62%);max-height:92%;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
-  ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
-  // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
-  ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
-  ".wbpanel-grab::before{content:\"\";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}",
-  ".wbpanel-grab:active{cursor:grabbing}",
-  "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
-  ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
-  ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
-  ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
-  ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
-  ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-  ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
-  ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
-  // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
-  // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
-  ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
-  // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
-  // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
-  // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
-  ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
-  // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
-  ".wbpanel-body{transition:transform .16s ease-out}",
-  ".wbpanel-body[data-swiping=1]{transition:none}",
-  "@media (prefers-reduced-motion: no-preference){.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}",
-].join("\n");
+var STYLES = require("./panel-host-styles.cjs");
 
 /** 面板栈的纯数据部分：不碰 DOM，便于在 node 里测语义。 */
-function createStore(initial) {
+function createStore(initial, options) {
+  var opts = options || {};
   var panels = Array.isArray(initial) ? initial.slice() : [];
   var listeners = [];
   var seq = 0;
+  var lastViolation = null;
+
+  function report(violation) {
+    lastViolation = violation;
+    var text = "[panel-stack] " + violation.code + "：" + violation.message;
+    if (opts.strict) throw new Error(text);
+    if (typeof console === "undefined") return;
+    if (violation.level === "error") console.error(text);
+    else console.warn(text);
+  }
 
   function snapshot() {
     return panels;
@@ -106,6 +85,14 @@ function createStore(initial) {
     top: function () {
       return panels.length ? panels[panels.length - 1] : null;
     },
+    /** 最近一次被拦下的非法嵌套（层级校验用；没有则 null）。 */
+    lastViolation: function () {
+      return lastViolation;
+    },
+    /** 只问不压：下一个面板能不能开在当前栈顶之上。 */
+    canPush: function (panel) {
+      return rules.panelViolation(store.top(), panel);
+    },
     subscribe: function (fn) {
       listeners.push(fn);
       return function () {
@@ -121,6 +108,9 @@ function createStore(initial) {
         seq += 1;
         item = Object.assign({}, panel, { id: "panel-" + seq });
       }
+      // 先校验再入栈：strict 模式下抛错时栈保持原样，调用方不用回滚。
+      var violation = rules.panelViolation(store.top(), item);
+      if (violation) report(violation);
       panels = panels.concat([item]);
       emit();
       return item;
@@ -191,6 +181,16 @@ function usePanels(React, store) {
   return { list: list || [], depth: (list || []).length };
 }
 
+/** 系统是否要求「减少动态效果」：是就跳过关闭动画，直接出栈。 */
+function prefersReducedMotion() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
+  try {
+    return !!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (error) {
+    return true;
+  }
+}
+
 /**
  * 面板层容器：渲染基础内容 + 栈内每一层。
  * 只处理「遮罩点击、Escape 关栈顶、滚动锁、焦点归还」，形态交给 `panel.kind` 与调用方样式。
@@ -205,9 +205,23 @@ function PanelHost(props) {
   var lastFocus = React.useRef ? React.useRef(null) : { current: null };
   var locked = React.useRef ? React.useRef(false) : { current: false };
   var baseRef = React.useRef ? React.useRef(null) : { current: null };
+  // 键盘弹起让出的高度：面板层高度同步减掉，底部面板才会贴在键盘上沿而不是被盖住（§7）。
+  var keyboardInset = keyboard.useKeyboardInset(React);
+  // 关闭动画期间面板还在栈里：记下正在关的 id，先播 160ms 再出栈，避免「瞬间消失」。
+  var closingState = React.useState({});
+  var closing = closingState[0], setClosing = closingState[1];
+  var timers = React.useRef ? React.useRef([]) : { current: [] };
   // 面板层覆盖的范围 = 宿主视图盒（壳根 .wb-immersive 的矩形）。
   var boxState = React.useState(null);
   var box = boxState[0], setBox = boxState[1];
+
+  React.useEffect(function () {
+    return function () {
+      timers.current.forEach(function (timer) { clearTimeout(timer); });
+      timers.current = [];
+    };
+  }, []);
+
   // 挂载时与窗口尺寸变化时都重量一次：整屏面板打开时基础层被隐藏，量它自己只会得到 0×0，
   // 所以量的是壳根（.wb-immersive），它一直有真实盒子。
   React.useEffect(function () {
@@ -239,9 +253,6 @@ function PanelHost(props) {
     function measure() {
       // 面板盖住的是「宿主分给这个视图的那块矩形」= 壳根 .wb-immersive：真机上它就是一整屏，
       // 桌面内嵌时它是被分到的那块区域——按它铺满，面板不会溢出到别人的地盘上。
-      // 注意 position:fixed 的原点会被壳根的 backdrop-filter（毛玻璃）抢走，固定定位的
-      // 包含块变成壳根自己，所以 left/top 要换算成相对包含块的本地坐标，否则会再叠一次
-      // 壳根偏移，面板整体往右下飘、左边留出一道空档。
       var base = baseRef.current;
       if (!base) return;
       var frame = base.closest ? base.closest(".wb-immersive") : null;
@@ -267,6 +278,30 @@ function PanelHost(props) {
     };
   }, [doc]);
 
+  /** 统一关闭入口：遮罩、关闭按钮、回退、Escape、下滑都要经过它，动画才不会被绕过。 */
+  function closePanel(panel) {
+    if (!panel || panel.dismissible === false) return;
+    if (closing[panel.id]) return;
+    if (props.closeAnimation === false || prefersReducedMotion()) {
+      store.pop(panel.id);
+      return;
+    }
+    setClosing(Object.assign({}, closing, (function () {
+      var patch = {};
+      patch[panel.id] = true;
+      return patch;
+    })()));
+    var timer = setTimeout(function () {
+      store.pop(panel.id);
+      setClosing(function (prev) {
+        var next = Object.assign({}, prev);
+        delete next[panel.id];
+        return next;
+      });
+    }, CLOSE_ANIMATION_MS);
+    timers.current.push(timer);
+  }
+
   // Escape 关栈顶：手机外接键盘、桌面缩窄窗口都会用同一个退出语义。
   React.useEffect(function () {
     if (!list.length || !doc) return undefined;
@@ -276,7 +311,7 @@ function PanelHost(props) {
       if (!top) return;
       if (top.dismissible === false) return;
       event.stopPropagation();
-      store.pop();
+      closePanel(top);
     }
     doc.addEventListener("keydown", onKey, true);
     return function () { doc.removeEventListener("keydown", onKey, true); };
@@ -391,7 +426,7 @@ function PanelHost(props) {
           window.removeEventListener("pointercancel", end);
           var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
           if (closed && panel.dismissible !== false) {
-            store.pop(panel.id);
+            closePanel(panel);
             return;
           }
           dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || undefined;
@@ -444,7 +479,7 @@ function PanelHost(props) {
         start = null;
         body.removeAttribute("data-swiping");
         body.style.transform = "none";
-        if (gestures.swipeBackDecision({ dx: dx, dy: dy, velocity: velocity })) store.pop(panel.id);
+        if (gestures.swipeBackDecision({ dx: dx, dy: dy, velocity: velocity })) closePanel(panel);
       },
       onPointerCancel: function (event) {
         start = null;
@@ -457,14 +492,69 @@ function PanelHost(props) {
   function renderPanel(panel) {
     var kind = panel.kind || "bottom";
     var dismissible = panel.dismissible !== false;
-    var place = box
-      ? { left: box.left + "px", top: box.top + "px", width: box.width + "px", height: box.height + "px" }
-      : null;
+    // 位置按宿主视图盒量出来（不是视口：工作台可能被嵌在侧栏里）。底部面板自己接 --wb-kb：
+    // 高度写成 calc(盒子高 - 键盘高)，键盘弹起时整层贴着键盘上沿。此时 top/height 都已给出，
+    // 样式里那条 bottom:var(--wb-kb) 会被浏览器按「过约束」丢掉——宿主那条同名补丁因此在
+    // 过渡期也不会叠加两次位移，删掉它不影响这里。高度档仍写在 --wbpanel-h。
+    var style = box
+      ? {
+        left: box.left + "px",
+        top: box.top + "px",
+        width: box.width + "px",
+        height: kind === "bottom" ? "calc(" + box.height + "px - var(--wb-kb,0px))" : box.height + "px",
+      }
+      : {};
+    var wanted = rules.panelHeight(panel);
     var savedH = dragHeights.current[panel.id];
-    if (place && kind === "bottom" && savedH) place["--wbpanel-h"] = savedH;
-    return h("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id, style: place || undefined }, [
+    if (savedH) style["--wbpanel-h"] = savedH;
+    else if (wanted) style["--wbpanel-h"] = wanted;
+    var backSpec = panel.back;
+    var closeNode = dismissible
+      ? h("button", {
+        type: "button",
+        className: "wbpanel-close",
+        key: "close",
+        "aria-label": "关闭",
+        onClick: function () { closePanel(panel); },
+      }, "×")
+      : null;
+    var titleNode = h("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
+    if (panel.subtitle) {
+      titleNode = h("div", { className: "wbpanel-titles", key: "titles" }, [
+        titleNode,
+        h("div", { className: "wbpanel-sub", key: "sub" }, panel.subtitle),
+      ]);
+    }
+    var head = [backSpec
+      ? h("button", {
+        type: "button",
+        className: "wbpanel-back",
+        key: "back",
+        "aria-label": (typeof backSpec === "object" && backSpec.label) || panel.backLabel || "返回",
+        onClick: function (event) {
+          // 回退是「上一层」：调用方给了 onClick 就交回它（比如回到列表顶部），否则关掉本层。
+          if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
+            backSpec.onClick({ close: function () { closePanel(panel); }, store: store, panel: panel, event: event });
+            return;
+          }
+          closePanel(panel);
+        },
+      }, "←")
+      : null,
+    titleNode,
+    panel.headExtra || null,
+    closeNode].filter(Boolean);
+    return h("div", {
+      className: "wbpanel",
+      "data-kind": kind,
+      "data-panel-id": panel.id,
+      "data-closing": closing[panel.id] ? "1" : undefined,
+      "data-keyboard": keyboardInset ? "1" : undefined,
+      key: panel.id,
+      style: style,
+    }, [
       dismissible && panel.mask !== false
-        ? h("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "关闭", onClick: function () { store.pop(panel.id); } })
+        ? h("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "关闭", onClick: function () { closePanel(panel); } })
         : h("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
       h("section", Object.assign({
         className: "wbpanel-body",
@@ -476,21 +566,15 @@ function PanelHost(props) {
         "aria-label": typeof panel.title === "string" ? panel.title : undefined,
       }, swipeBackProps(panel)), [
         kind === "bottom" ? h("div", { key: "grab", ...grabProps(panel) }) : null,
-        panel.title || dismissible
-          ? h("div", { className: "wbpanel-head", key: "head" }, [
-            h("div", { className: "wbpanel-title", key: "title" }, panel.title || ""),
-            panel.headExtra || null,
-            dismissible
-              ? h("button", { type: "button", className: "wbpanel-close", key: "close", "aria-label": "关闭", onClick: function () { store.pop(panel.id); } }, "×")
-              : null,
-          ])
+        head.length > 1 || panel.title || backSpec || dismissible
+          ? h("div", { className: "wbpanel-head", key: "head" }, head)
           : null,
         h("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function"
-          ? panel.render({ close: function () { store.pop(panel.id); }, store: store, panel: panel })
+          ? panel.render({ close: function () { closePanel(panel); }, store: store, panel: panel })
           : (panel.children || null)),
         panel.footer
           ? h("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function"
-            ? panel.footer({ close: function () { store.pop(panel.id); }, store: store, panel: panel })
+            ? panel.footer({ close: function () { closePanel(panel); }, store: store, panel: panel })
             : panel.footer)
           : null,
       ]),
@@ -510,6 +594,7 @@ function PanelHost(props) {
 
 module.exports = {
   styles: STYLES,
+  CLOSE_ANIMATION_MS: CLOSE_ANIMATION_MS,
   createStore: createStore,
   usePanels: usePanels,
   PanelHost: PanelHost,
