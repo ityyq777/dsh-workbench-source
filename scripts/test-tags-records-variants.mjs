@@ -21,8 +21,8 @@ const tick = () => new Promise((done) => setTimeout(done, 0));
  *  配置门与列表请求都是 Promise，所以挂载后要推几轮微任务再重渲染。 */
 const rt = createReact();
 async function mountFresh(Component, props) {
-  rt.hooks.length = 0;
-  rt.idx = 0;
+  rt.frames.length = 0; // 垫片已改为每组件一帧 hook 槽，清帧表等同旧的清 hook 表
+  rt.frameIdx = 0;
   rt.mount(Component, props);
   for (let i = 0; i < 12; i += 1) {
     await tick();

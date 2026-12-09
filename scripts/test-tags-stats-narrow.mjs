@@ -60,8 +60,8 @@ const api = {
 };
 
 async function mount(props) {
-  rt.hooks.length = 0;
-  rt.idx = 0;
+  rt.frames.length = 0; // 垫片已改为每组件一帧 hook 槽，清帧表等同旧的清 hook 表
+  rt.frameIdx = 0;
   rt.mount(narrowShell.component, props);
   for (let i = 0; i < 12; i += 1) {
     await tick();
