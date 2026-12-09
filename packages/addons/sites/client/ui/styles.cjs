@@ -186,12 +186,42 @@ module.exports = [
     /* 窄档：目录收进面板栈，表格换卡片，一屏只放一件事。 */
     ".wbs-compact{display:flex;flex-direction:column;height:100%;min-height:0}",
     ".wbs-compact .wbs-main{height:100%;min-height:0}",
-    ".wbs-cards{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px}",
-    ".wbs-card{border:1px solid var(--wbs-line);border-radius:12px;background:var(--wbs-card);padding:12px;display:flex;flex-direction:column;gap:8px}",
-    ".wbs-card-head{display:flex;align-items:center;gap:8px;min-width:0}",
-    ".wbs-card-head .wbs-site-name{min-width:0;overflow-wrap:anywhere}",
-    ".wbs-card-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--wbs-muted)}",
-    ".wbs-card-detail{border-top:1px solid var(--wbs-line);padding-top:8px;overflow-x:auto}",
+    // 站点卡（v2）：网格承载列数，列数写在类名里（.cols-1/.cols-2），不藏在媒体查询里。
+    ".wbs-cards{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;padding:10px 10px 16px}",
+    ".wbs-cards.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
+    // 三层信息：域名+路径 / 标签徽标行 / 最近访问与状态点。整卡是主入口，打开站点是唯一行内按钮。
+    ".wbs-sitecard{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 12px;border:1px solid var(--wbs-line);border-radius:12px;background:var(--wb-card);cursor:pointer}",
+    ".wbs-sitecard:hover{border-color:color-mix(in oklab,var(--wb-accent) 32%,var(--wbs-line))}",
+    ".wbs-sitecard:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+    ".wbs-sitecard.sel{border-color:color-mix(in oklab,var(--wb-accent) 55%,transparent);background:color-mix(in oklab,var(--wb-accent) 7%,var(--wb-card))}",
+    ".wbs-sitecard-top{display:flex;align-items:center;gap:8px;min-width:0}",
+    ".wbs-sitecard-pick{flex:none;width:16px;height:16px;margin:0;accent-color:var(--wb-accent)}",
+    ".wbs-sitecard-dot{flex:none;width:7px;height:7px;border-radius:999px;background:var(--wb-ok);margin:0 3px}",
+    ".wbs-sitecard-dot[data-state=warn]{background:var(--wb-warn)}",
+    ".wbs-sitecard-id{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}",
+    ".wbs-sitecard-name{font-size:13.5px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-sitecard-host{font-size:11.5px;line-height:1.35;color:var(--wbs-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    // 40×40 命中区：图标只有 15px，靠内边距补足手指落点。
+    ".wbs-sitecard-open{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;margin:-8px -8px -8px 0;border-radius:10px;color:var(--wbs-muted);text-decoration:none}",
+    ".wbs-sitecard-open:hover{background:var(--wbs-soft);color:var(--wb-accent)}",
+    ".wbs-sitecard-open:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+    ".wbs-sitecard-open.is-disabled{opacity:.35}",
+    ".wbs-sitecard-path{display:flex;align-items:center;gap:4px;min-width:0;font-size:11.5px;color:var(--wbs-muted)}",
+    ".wbs-sitecard-path-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-sitecard-more{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}",
+    ".wbs-sitecard-bot{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;color:var(--wbs-muted)}",
+    ".wbs-sitecard-tags{display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden}",
+    ".wbs-sitecard-tag{flex:none;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:999px;background:var(--wbs-soft);color:inherit}",
+    ".wbs-sitecard-tag.more{background:transparent;color:var(--wbs-muted)}",
+    ".wbs-sitecard-tag.none{background:transparent;color:var(--wbs-muted);padding-left:0}",
+    ".wbs-sitecard-time{flex:none;display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}",
+    ".wbs-sitecard-nofolder{opacity:.75}",
+    ".wbs-sitecard-links{flex:none;white-space:nowrap}",
+    ".wbs-sitecard.skel{cursor:default;pointer-events:none}",
+    ".wbs-skel-line{height:10px;border-radius:6px;background:var(--wbs-soft)}",
+    ".wbs-skel-line.w1{width:52%}",
+    ".wbs-skel-line.w2{width:34%}",
+    ".wbs-skel-line.w3{width:66%}",
     ".wbs-tree-sheet .wbs-tree{width:auto;height:auto;max-height:none;border:0;background:transparent}",
     // 形态由 client.src.cjs 的 display 变体裁决：窄档根本不渲染 .wbsplit，所以这里不再写
     // 「把两栏压成一栏」的兜底规则，只留像素细节。
@@ -205,11 +235,11 @@ module.exports = [
     // 窄档顶栏只有一行：路径吃满剩余宽度并省略，右侧两个 32×32 图标入口。
     ".wbs-topbar-slim{align-items:center;gap:6px}",
     ".wbs-topbar-slim .wbs-crumbs{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}",
-    ":where([data-wb-lt600]) .wbs-card{padding:10px;gap:4px}",
-    // 卡片右侧唯一入口：32×32 命中区，图标按钮不参与行的横向分配。
-    ".wbs-card-more{width:32px;height:32px;min-height:32px;margin-left:auto;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--wbs-muted);cursor:pointer}",
-    ".wbs-card-more:hover{background:var(--wbs-soft);color:inherit}",
-    ".wbs-card-more:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+    ":where([data-wb-lt600]) .wbs-sitecard{padding:8px 10px 9px;gap:5px}",
+    // 已生效的筛选只留一行说明 + 一个清除按钮：不做 chip 横滑，也不占第二行控件高度。
+    ".wbs-filtersum{display:flex;align-items:center;gap:6px;flex:none;min-width:0;min-height:24px;font-size:11.5px;color:var(--wbs-muted)}",
+    ".wbs-filtersum-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-filtersum .wbs-mini{margin-left:auto;flex:none}",
     // 分页是 .wbs-cards 的 flex:none 兄弟，只差安全区；不换成 sticky-bar。
     ":where([data-wb-lt600]) .wbs-pager{padding-bottom:calc(6px + var(--wb-safe-bottom,0px))}",
     ".wbs-sheet{display:flex;flex-direction:column;padding:2px 4px 8px;min-height:0}",
@@ -256,7 +286,7 @@ module.exports = [
     // 列裁剪仍在视图层的 colsOf 白名单里做，这里不藏列。
     ":where([data-wb-lt600]) .wbs-stats{padding:10px 0 0}",
     ":where([data-wb-lt600]) .wbs-stats .wbs-sgrid{gap:8px}",
-    ":where([data-wb-lt600]) .wbs-stats .wbs-scard{padding:12px}",
+    ":where([data-wb-lt600]) .wbs-stats .wbs-sitecard{padding:12px}",
     ":where([data-wb-lt600]) .wbs-stats .wbs-chead{gap:6px;margin-bottom:8px}",
     ":where([data-wb-lt600]) .wbs-stats .wbs-kpis{gap:8px}",
     ":where([data-wb-lt600]) .wbs-stats .wbs-kpi{padding:10px 12px}",
@@ -273,16 +303,9 @@ module.exports = [
     ".wbs-detail-sec .wbs-dirpath{gap:4px;flex-direction:column;align-items:flex-start}",
     ".wbs-filter-input{width:100%;box-sizing:border-box;min-height:40px;padding:0 10px;border:1px solid var(--wbs-line);border-radius:8px;background:var(--wbs-card);color:inherit;font:inherit;font-size:13px}",
     ".wbs-filter-input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-    // 已选筛选 chip 行：横滚，不折行、不抢走列表高度。
-    ".wbs-filterbar{display:flex;align-items:center;gap:6px;flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:1px 0}",
-    ".wbs-filterbar .wbs-chip{flex:none;max-width:62%}",
-    ".wbs-filterbar .wbs-chip button{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:999px;background:color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);color:inherit;cursor:pointer}",
     // 选择模式的顶栏与批量条。
     ".wbs-selbar{min-height:34px}",
     ".wbs-selcount{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}",
-    // 卡片头（勾选 + 标题）与选择态描边。
-    ".wbs-card-head{display:flex;align-items:center;gap:8px;min-width:0}",
-    ".wbs-card.sel{border-color:color-mix(in oklab,var(--wb-accent) 55%,transparent);background:color-mix(in oklab,var(--wb-accent) 7%,var(--wbs-card))}",
     // 底部面板里的操作行：44px 命中区，图标 + 文案 + 右侧补充信息。
     ".wbs-panelrow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;box-sizing:border-box;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;text-decoration:none;cursor:pointer}",
     ".wbs-panelrow:hover{background:var(--wbs-soft)}",
@@ -333,13 +356,8 @@ module.exports = [
     ".wbs-mid .wbs-main,.wbs-narrow .wbs-main{height:100%;min-height:0}",
     // 列表是唯一滚动层：外壳只负责撑开高度，滚动交给里面的表格/卡片流/行列表。
     ".wbs-scroll{flex:1 1 auto;min-height:0;min-width:0;display:flex;flex-direction:column}",
-    ".wbs-scroll>.wbs-cards,.wbs-scroll>.wbs-rows{flex:1 1 auto;min-height:0;overflow:auto}",
+    ".wbs-scroll>.wbs-cards{flex:1 1 auto;min-height:0;overflow:auto}",
     // 最窄档：一行一个站点，行尾只有一个入口，整行都是长按/打开的热区。
-    ".wbs-rows{display:flex;flex-direction:column;gap:0;padding:0 0 8px}",
-    ".wbs-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 10px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 55%,transparent);background:transparent;text-align:left;color:inherit;font:inherit}",
-    ".wbs-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;border:0;background:transparent;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer}",
-    ".wbs-row-name{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-    ".wbs-row-meta{font-size:11px;color:var(--wbs-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     // 追加式加载：底条与分页同高，按安全区留白。
     ".wbs-loadmore{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 2px calc(6px + var(--wb-safe-bottom,0px));font-size:12px;color:var(--wbs-muted)}",
     // 最窄档顶栏：路径吃满，右侧一个主按钮加一个「⋯」。
@@ -351,4 +369,54 @@ module.exports = [
     ".wbs-kpis.wbs-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
     // 链接行在窄档改成两列（结构差异跟着窄档的壳走，不挂在宽度阶梯上）。
     ".wbs-compact .wbs-linkrow,.wbs-narrow .wbs-linkrow{grid-template-columns:1fr 1fr}",
-  ].concat(require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/scroll-strip.cjs").styles).concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/filter-checklist-styles.cjs")).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles).concat([require("../../../lib/date-picker-styles.cjs")("wbs")]).concat(require("../../../lib/icon-toggle.cjs").styles).concat(require("../../../lib/split-panel.cjs").styles).concat(require("../../../lib/panel-host.cjs").styles).join("\n");
+    /* 中档（760–899）：目录窄栏常驻，右侧两列卡片。侧栏宽度是这一档的结构事实，写在壳的类下。 */
+    ".wbs-midsplit{display:flex;flex:1 1 auto;min-width:0;min-height:0;gap:10px}",
+    ".wbs-midsplit>.wbs-tree{width:200px;flex:0 0 200px;height:100%}",
+    ".wbs-midsplit>.wbs-main{flex:1 1 auto;min-width:0}",
+    /* 目录整屏：面包屑回跳任意层，行内只有一个「⋯」，底部一条主操作。 */
+    ".wbs-dirbar{flex:none;padding:2px 2px 8px}",
+    ".wbs-dirlayer{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 0}",
+    ".wbs-dirrow{display:flex;align-items:center;gap:2px;min-height:52px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 55%,transparent)}",
+    ".wbs-dirrow-main{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;min-height:44px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}",
+    ".wbs-dirrow-main:hover{background:var(--wbs-soft)}",
+    ".wbs-dirrow-main:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+    ".wbs-dirrow.cur .wbs-dirrow-main{color:var(--wb-accent);font-weight:600}",
+    ".wbs-dirrow-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-dirrow-cur{flex:none;font-size:10.5px;padding:1px 6px;border-radius:999px;background:var(--wbs-soft);color:var(--wbs-muted)}",
+    ".wbs-dirrow-empty{padding:40px 16px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--wbs-muted)}",
+    ".wbs-dirscreen-foot{display:flex;align-items:center;gap:8px;flex:none;padding:10px 0 calc(4px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wbs-line)}",
+    /* 搜索整屏：一块输入 + 一块结果，输入框 16px 防 iOS 放大。 */
+    ".wbs-searchscreen{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}",
+    ".wbs-searchform{display:flex;flex-direction:column;gap:8px;flex:none;padding:2px 0 8px}",
+    ".wbs-searchbox{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--wbs-line);border-radius:10px;background:var(--wbs-card);color:var(--wbs-muted)}",
+    ".wbs-searchinput{flex:1;min-width:0;height:42px;border:0;outline:0;background:transparent;color:var(--wb-text,inherit);font:inherit;font-size:16px}",
+    ".wbs-searchhint{padding:4px 2px;font-size:12px;line-height:1.6;color:var(--wbs-muted)}",
+    ".wbs-searchlist{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}",
+    ".wbs-searchcount{padding:4px 2px 6px;font-size:11px;color:var(--wbs-muted)}",
+    ".wbs-searchrow{display:flex;align-items:center;gap:2px;min-height:56px;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 55%,transparent)}",
+    ".wbs-searchrow-main{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;padding:8px 6px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+    ".wbs-searchrow-main:hover{background:var(--wbs-soft)}",
+    ".wbs-searchrow-main:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+    ".wbs-searchrow-name{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-searchrow-host{font-size:11px;color:var(--wbs-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    /* 统计窄档/短屏档：单列网格，明细改折叠清单，绝不出现横向滚动的表格。 */
+    ".wbs-strip-compact{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;padding:2px 0}",
+    ".wbs-strip-compact .wbs-btn.sm{gap:6px;min-width:0;max-width:100%}",
+    ".wbs-strip-compact .wbs-btn.sm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-strip-compact .wbs-muted{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-statspick{display:flex;flex-direction:column;gap:10px;padding:12px}",
+    ".wbs-sgrid-1{grid-template-columns:minmax(0,1fr)}",
+    ".wbs-sgrid-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
+    ".wbs-nsec{min-width:0;border:1px solid var(--wbs-line);border-radius:12px;background:var(--wb-card);padding:10px 12px}",
+    ".wbs-nlist{display:flex;flex-direction:column;gap:0;min-width:0}",
+    ".wbs-nrow{display:flex;align-items:baseline;gap:8px;min-width:0;padding:7px 0;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 45%,transparent)}",
+    ".wbs-nrow:last-child{border-bottom:0}",
+    ".wbs-nrow-main{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-nrow-meta{flex:none;max-width:46%;font-size:11px;text-align:right;color:var(--wbs-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".wbs-nempty{padding:10px 2px;font-size:12px;color:var(--wbs-muted)}",
+    // 短屏档压缩头区：时间条与指标各让出一点高度，图表两列成对。
+    ".wbs-stats-short{padding-top:0}",
+    ".wbs-stats-short .wbs-strip{padding:0 0 2px}",
+    ".wbs-stats-short .wbs-sgrid{gap:8px}",
+    ".wbs-stats-narrow .wbs-sgrid{gap:8px}",
+  ].concat(require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/scroll-strip.cjs").styles).concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/filter-checklist-styles.cjs")).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles).concat([require("../../../lib/date-picker-styles.cjs")("wbs")]).concat(require("../../../lib/icon-toggle.cjs").styles).concat(require("../../../lib/split-panel.cjs").styles).concat(require("../../../lib/panel-host.cjs").styles).concat(require("../../../lib/disclosure-styles.cjs")).join("\n");

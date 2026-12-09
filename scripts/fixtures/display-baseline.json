@@ -1,15 +1,45 @@
 {
   "mail/accounts": [
-    { "device": "phone-portrait", "variant": "narrow" },
-    { "device": "phone-landscape", "variant": "default" },
-    { "device": "tablet-small-portrait", "variant": "default" },
-    { "device": "tablet-portrait", "variant": "default" },
-    { "device": "tablet-landscape", "variant": "default" },
-    { "device": "split-half", "variant": "narrow" },
-    { "device": "desktop", "variant": "default" },
-    { "device": "desktop-ultrawide", "variant": "default" },
-    { "device": "desktop-short", "variant": "default" },
-    { "device": "phone-small", "variant": "narrow" }
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
   ],
   "mail/messages": [
     {
@@ -182,11 +212,11 @@
   "sites/stats": [
     {
       "device": "phone-portrait",
-      "variant": "mid"
+      "variant": "narrow"
     },
     {
       "device": "phone-landscape",
-      "variant": "mid"
+      "variant": "short"
     },
     {
       "device": "tablet-small-portrait",
@@ -202,7 +232,7 @@
     },
     {
       "device": "split-half",
-      "variant": "mid"
+      "variant": "narrow"
     },
     {
       "device": "desktop",
@@ -214,11 +244,11 @@
     },
     {
       "device": "desktop-short",
-      "variant": "default"
+      "variant": "short"
     },
     {
       "device": "phone-small",
-      "variant": "mid"
+      "variant": "narrow"
     }
   ],
   "sites/sites": [
@@ -527,6 +557,90 @@
     {
       "device": "tablet-small-portrait",
       "variant": "mid"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "message/stats": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "message/inbox": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
     },
     {
       "device": "tablet-portrait",

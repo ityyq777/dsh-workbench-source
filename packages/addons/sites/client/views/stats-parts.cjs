@@ -7,10 +7,19 @@ var React = require("react");
 var h = React.createElement;
 var charts = require("../stats/charts.cjs");
 var ScrollStrip = require("../../../lib/scroll-strip.cjs").ScrollStrip;
+var PanelHost = require("../../../lib/panel-host.cjs").PanelHost;
+var Icon = require("../ui/icons.cjs").Icon;
+// 折叠面板只建一次：每次渲染都 createDisclosure 会换掉元素类型，<details> 会被重挂。
+var disclosureCache = null;
+function Disclosure() {
+  if (!disclosureCache) disclosureCache = require("../../../lib/disclosure.cjs").createDisclosure(React);
+  return disclosureCache.Disclosure;
+}
 
 var COPY = {
   zh: {
     range7: "近 7 天", range30: "近 30 天", range90: "近 90 天", range365: "近 1 年", rangeAll: "全部",
+    range7Short: "7 天", range30Short: "30 天", range90Short: "90 天", range365Short: "1 年", rangeAllShort: "全部",
     refresh: "刷新", asOf: "截至", retry: "重试", loadFail: "统计服务未就绪，请升级插件后重试",
     rangeFrom: "起始日期", rangeTo: "终止日期", rangeClear: "清除自定义范围",
     rangeCustom: "自定义日期范围", rangeIncomplete: "请选择完整的起始与终止日期",
@@ -36,6 +45,7 @@ var COPY = {
   },
   en: {
     range7: "7 days", range30: "30 days", range90: "90 days", range365: "1 year", rangeAll: "All",
+    range7Short: "7d", range30Short: "30d", range90Short: "90d", range365Short: "1y", rangeAllShort: "All",
     refresh: "Refresh", asOf: "As of", retry: "Retry", loadFail: "Stats service not ready. Upgrade the plugin and retry.",
     rangeFrom: "Start date", rangeTo: "End date", rangeClear: "Clear custom range",
     rangeCustom: "Custom date range", rangeIncomplete: "Pick both start and end dates",
@@ -66,6 +76,9 @@ var CFG_FALLBACK = { "stats.range": "30d", "stats.top": 10, "stats.showKpi": tru
 
 // 取数钩子：一次 statsReport、一份订阅、一份自定义范围草稿。宽/中两档共用同一份实现。
 function useStats(props) {
+  // 面板栈放在取数层：窄档把时间范围收进底部面板，换壳重挂时栈随之重建，不残留上一档的面板。
+  var stackRef = React.useRef(null);
+  if (!stackRef.current) stackRef.current = require("../../../lib/panel-host.cjs").createStore();
   var lang = props.lang === "en" ? "en" : "zh";
   var t = COPY[lang];
   var api = props.api;
@@ -148,22 +161,63 @@ function useStats(props) {
   var options = RANGES.map(function (key) {
     return { key: key, label: t["range" + (key === "all" ? "All" : key.replace("d", ""))] };
   });
+  // 窄档/短屏档的区间切换条要能和日历按钮挤进一行：短标签只改文案，不改结构。
+  var optionsShort = RANGES.map(function (key) {
+    return { key: key, label: t["range" + (key === "all" ? "All" : key.replace("d", "")) + "Short"] };
+  });
 
   return {
     lang: lang, t: t, ch: ch, cfg: cfg, sectionOn: sectionOn,
     data: data, err: err, loading: loading, range: range, setRange: setRange,
     customFrom: customFrom, customTo: customTo, setCustom: setCustom,
-    customOk: customOk, customHint: customHint, todayDay: todayDay, options: options,
-    reload: load,
+    customOk: customOk, customHint: customHint, todayDay: todayDay, options: options, optionsShort: optionsShort,
+    stack: stackRef.current, reload: load,
   };
 }
 
 // 时间范围条：各档完全一致，所以只有这一份实现。
-function StatsStrip(m) {
+function StatsStrip(m, spec) {
   var t = m.t;
   var ch = m.ch;
+  var picked = spec && spec.rangesShort && m.optionsShort ? m.optionsShort : m.options;
+  // 窄档/短屏档：区间切换条与日历挤不进一行，按 UI/08「顶栏不做横滑条」收进底部面板；
+  // 主平面只留「当前区间 + 刷新」两个入口，面板里仍是同一个 RangeSwitch（不另写一套控件）。
+  if (spec && spec.toolbarMode === "panel") {
+    var current = m.customFrom || m.customTo
+      ? t.rangeCustom
+      : ((picked.filter(function (o) { return o.key === m.range; })[0] || {}).label || t.range30);
+    function openRange() {
+      m.stack.push({
+        id: "stats-range",
+        kind: "bottom",
+        title: t.rangeLabel || t.rangeCustom,
+        render: function () {
+          return h("div", { className: "wbs-statspick" }, h(ch.RangeSwitch, {
+            options: picked, value: m.customFrom || m.customTo ? null : m.range,
+            onChange: function (key) { m.setCustom(null); m.setRange(key); },
+            custom: { from: m.customFrom, to: m.customTo },
+            onCustomChange: function (next) { m.setCustom({ from: next.from || "", to: next.to || "" }); },
+            onCustomClear: function () { m.setCustom(null); },
+            customHint: m.customHint, today: m.todayDay,
+            fromLabel: t.rangeFrom, toLabel: t.rangeTo, clearLabel: t.rangeClear, customAria: t.rangeCustom,
+            onRefresh: function () { m.reload(false); },
+            loading: m.loading, generatedAt: m.data && m.data.generatedAt, refreshLabel: t.refresh, timeLabel: t.asOf,
+          }));
+        },
+      });
+    }
+    return h("div", { className: "wbs-strip wbs-strip-compact" },
+      h("button", { type: "button", className: "wbs-btn sm", onClick: openRange, "aria-label": t.rangeLabel || t.rangeCustom },
+        h(Icon, { name: "filter", size: 14 }), h("span", null, current)),
+      h("button", {
+        type: "button", className: "wbs-iconbtn", title: t.refresh, "aria-label": t.refresh,
+        onClick: function () { m.reload(false); },
+      }, h(Icon, { name: "refresh", size: 15 })),
+      m.data && m.data.generatedAt ? h("span", { className: "wbs-muted" }, t.asOf + " " + m.ch.timeText(m.data.generatedAt)) : null,
+      m.customHint ? h("span", { className: "wbs-muted" }, m.customHint) : null);
+  }
   return h("div", { className: "wbs-strip" }, h(ScrollStrip, { h: h, React: React, label: t.rangeCustom }, h(ch.RangeSwitch, {
-    options: m.options, value: m.customFrom || m.customTo ? null : m.range,
+    options: picked, value: m.customFrom || m.customTo ? null : m.range,
     onChange: function (key) { m.setCustom(null); m.setRange(key); },
     custom: { from: m.customFrom, to: m.customTo },
     onCustomChange: function (next) { m.setCustom({ from: next.from || "", to: next.to || "" }); },
@@ -173,6 +227,31 @@ function StatsStrip(m) {
     onRefresh: function () { m.reload(false); },
     loading: m.loading, generatedAt: m.data && m.data.generatedAt, refreshLabel: t.refresh, timeLabel: t.asOf,
   })));
+}
+
+// 折叠清单版明细：窄档/短屏档不渲染排行表，四份清单各成一个可展开区块，行内只留主值与次值。
+function NarrowLists(m, spec) {
+  var t = m.t;
+  var lists = (m.data && m.data.lists) || {};
+  var Disc = Disclosure();
+  var defs = [
+    { key: "stale", title: t.stale, rows: (lists.stale || []).map(function (r) { return { key: String(r.id), main: r.name, meta: r.ageDays + " " + t.colAge }; }), empty: t.noStale },
+    { key: "dup", title: t.duplicates, rows: (lists.duplicates || []).map(function (r) { return { key: String(r.url), main: r.url, meta: String((r.sites || []).length || "") }; }), empty: t.noDup },
+    { key: "orphan", title: t.orphans, rows: (lists.orphanSites || []).map(function (r) { return { key: String(r.id), main: r.name, meta: "" }; }), empty: t.noOrphan },
+    { key: "emptyNodes", title: t.emptyNodes, rows: (lists.emptyNodes || []).map(function (r) { return { key: String(r.id), main: r.name, meta: r.depth !== undefined ? t.colDepth + " " + r.depth : "" }; }), empty: t.noEmpty },
+  ];
+  return defs.filter(function (d) { return spec[d.key] !== false; }).map(function (d) {
+    return h("div", { className: "wbs-nsec", key: d.key },
+      h(Disc, { title: d.title, meta: d.rows.length ? String(d.rows.length) : "" },
+        d.rows.length
+          ? h("div", { className: "wbs-nlist" }, d.rows.map(function (r) {
+            return h("div", { className: "wbs-nrow", key: r.key },
+              h("span", { className: "wbs-nrow-main", title: r.main }, r.main),
+              r.meta ? h("span", { className: "wbs-nrow-meta" }, r.meta) : null);
+          }))
+          : h("div", { className: "wbs-nempty" }, d.empty)),
+    );
+  });
 }
 
 function colsOf(all, keep) {
@@ -280,7 +359,7 @@ function TableCards(m, spec) {
   return out;
 }
 
-// 整页骨架：时间条 + 错误条 + 网格。两档的差别只有网格类和卡片集合。
+// 整页骨架：时间条 + 错误条 + 网格。各档的差别是网格类、卡片集合与明细的呈现方式。
 function StatsFrame(m, spec) {
   var ch = m.ch;
   var t = m.t;
@@ -295,17 +374,22 @@ function StatsFrame(m, spec) {
       children = children.concat(ChartCards(m, spec).filter(function (node) {
         return m.sectionOn(node.key);
       }));
-      children = children.concat(TableCards(m, spec).filter(function (node) {
+      var detail = spec.lists ? NarrowLists(m, spec) : TableCards(m, spec);
+      children = children.concat(detail.filter(function (node) {
         return m.sectionOn(node.key);
       }));
     }
     children.push(h(ch.Warnings, { key: "warn", items: m.data.warnings || [] }));
   }
-  return h("div", { className: "wbs-stats" + (spec.frameCls ? " " + spec.frameCls : "") },
-    StatsStrip(m),
+  var frame = h("div", { className: "wbs-stats" + (spec.frameCls ? " " + spec.frameCls : "") },
+    StatsStrip(m, spec),
     m.err && m.data ? h(ch.ErrorBar, { message: m.err, onRetry: function () { m.reload(false); }, retryLabel: t.retry }) : null,
     h("div", { className: "wbs-sgrid" + (spec.gridCls ? " " + spec.gridCls : "") }, children),
   );
+  // 面板模式：整页包一层 PanelHost，时间范围面板才能盖在统计页上；宽/中档不包。
+  return spec.toolbarMode === "panel"
+    ? h(PanelHost, { h: h, React: React, store: m.stack }, frame)
+    : frame;
 }
 
 module.exports = {

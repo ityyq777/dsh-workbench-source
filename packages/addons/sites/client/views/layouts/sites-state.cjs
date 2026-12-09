@@ -1,11 +1,8 @@
-// 站点记录页的数据与交互模型：四个形态壳共用同一份状态与同一套动作，换档只换渲染树。
-//
-// 宿主在跨阈值时卸载旧壳、挂载新壳（packages/shell/client/view-outlet.cjs），所以「状态不能活在壳里」：
-// 请求结果、当前位置、筛选、分页、选中、展开态、抽屉栈都挂在模块级缓存上（按 api 实例分桶），
-// 壳重新挂载时从缓存拿到快照，同一个查询签名复用同一份在途请求——换档不重发请求、不丢选择。
-//
-// 壳只通过 d 传两个「行为开关」，不看宽度、不读 display：
-//   d.paging = "pages" | "append"（追加式分页），d.form = "dialog" | "panel"（表单形态）。
+// 站点记录页的数据与交互模型：四个形态壳共用同一份状态与动作，换档只换渲染树。
+// 宿主跨阈值会卸载旧壳、挂载新壳（packages/shell/client/view-outlet.cjs），所以状态不活在壳里：
+// 请求/位置/筛选/分页/选中/展开态/抽屉栈都挂模块级缓存（按 api 分桶），重挂从缓存取快照，
+// 同一查询签名复用同一份在途请求——换档不重发请求、不丢选择。壳只经 d 传两个行为开关（不看宽度）：
+// d.paging = "pages"|"append"；d.form = "dialog"|"panel"。
 "use strict";
 
 var React = require("react");
@@ -23,7 +20,8 @@ var useTree = require("../parts/tree-data.cjs").useTree;
 var morePanel = require("../panels/more-panel.cjs");
 var filterPanel = require("../panels/filter-panel.cjs");
 var formPanel = require("../panels/form-panel.cjs");
-var TreeSheet = require("../parts/tree-pane.cjs").TreeSheet;
+var openDirScreen = require("../parts/dir-browser.cjs").openDirScreen;
+var openSearchScreen = require("../parts/search-screen.cjs").openSearchScreen;
 var Overlays = require("../panels/modals.cjs").Overlays;
 var MP = require("../parts/main-parts.cjs");
 
@@ -218,7 +216,7 @@ function useSitesState(d) {
     return function () { alive = false; };
   }, [current.id, tick]);
 
-  // 抽屉栈重挂后按记录复原：只复原「自己能重建」的三层，详情层要具体站点，不硬撑。
+  // 抽屉栈重挂后按记录复原：只复原「自己能重建」的几层，详情层要具体站点，不硬撑。
   useEffect(function () {
     var off = panels.subscribe(function () {
       st.ui.openPanels = panels.list.map(function (item) { return item && item.id; });
@@ -227,8 +225,9 @@ function useSitesState(d) {
     if (wanted.length && panels.depth() === 0) {
       wanted.forEach(function (id) {
         if (id === "sites-menu") openMenu();
-        else if (id === "sites-tree") openTree();
         else if (id === "sites-filter") openFilter();
+        else if (id === "sites-search") openSearch();
+        else if (id === "sites-dirs") openDirs();
       });
     }
     return function () { if (typeof off === "function") off(); };
@@ -438,7 +437,6 @@ function useSitesState(d) {
     setTextQuery(searchInput.trim());
     setPage(1);
   }
-
   function clearSearch() {
     setSearchInput("");
     setTextQuery("");
@@ -460,13 +458,19 @@ function useSitesState(d) {
     return panels.pop(id);
   }
 
-  function openTree() {
-    openPanel({
-      id: "sites-tree",
-      kind: "bottom",
-      title: text(lang, "directory"),
-      render: function () { return kit.h(TreeSheet, { m: modelRef.current }); },
-    });
+  // 目录与搜索都是「屏间 push」：整屏、隐藏底屏、进返回栈（与底部抽屉区分开）。
+  function openDirs() {
+    openDirScreen({ store: panels, mRef: modelRef });
+  }
+
+  function openSearch() {
+    openSearchScreen({ store: panels, mRef: modelRef });
+  }
+
+  function searchNow(keyword) {
+    setSearchInput(keyword || "");
+    setTextQuery(String(keyword || "").trim());
+    setPage(1);
   }
 
   function applyFilter(next) {
@@ -511,7 +515,8 @@ function useSitesState(d) {
       filterLabel: [textQuery ? text(lang, "search") : "", tagFilter.length ? String(tagFilter.length) : ""].filter(Boolean).join(" · "),
       selectedCount: selectedIds.length,
       onCreate: openCreate,
-      onTree: openTree,
+      onTree: openDirs,
+      onSearch: openSearch,
       onFilter: openFilter,
       onSelect: function () { setSelectOn(true); },
       onDeleteSelected: deleteSelected,
@@ -571,7 +576,8 @@ function useSitesState(d) {
     expandedRow: expandedRow, setExpandedRow: setExpandedRow,
     panels: panels, openPanel: openPanel, closePanel: closePanel,
     openCreate: openCreate, openEdit: openEdit,
-    openDetail: openDetail, openMenu: openMenu, openTree: openTree,
+    openDetail: openDetail, openMenu: openMenu, openDirs: openDirs, openSearch: openSearch,
+    searchNow: searchNow,
     openFilter: openFilter, applyFilter: applyFilter, clearFilter: clearFilter,
     openDeleteSite: onDeleteSite, openDirDlg: setDirDlg,
     toast: toast, showToast: showToast,

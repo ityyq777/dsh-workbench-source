@@ -139,9 +139,10 @@ function openMenu(p) {
       return h("div", { className: "wbs-sheet" },
         Row({ icon: "plus", label: text(lang, "newSite"), onClick: run(p.onCreate) }),
         Row({ icon: "folder-tree", label: text(lang, "directory"), meta: p.currentLabel || "", onClick: run(p.onTree) }),
+        Row({ icon: "search", label: text(lang, "searchTitle"), onClick: run(p.onSearch) }),
         Row({
           icon: "filter",
-          label: text(lang, "searchFilter"),
+          label: text(lang, "filterTitle"),
           meta: p.filterLabel || "",
           onClick: run(p.onFilter),
         }),

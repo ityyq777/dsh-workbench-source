@@ -227,7 +227,10 @@
         "sites-state.cjs": "views/layouts/sites-state.cjs",
         "tree-pane.cjs": "views/parts/tree-pane.cjs",
         "stats-parts.cjs": "views/stats-parts.cjs",
-        "modals.cjs": "views/panels/modals.cjs"
+        "modals.cjs": "views/panels/modals.cjs",
+        "site-card.cjs": "views/parts/site-card.cjs",
+        "dir-browser.cjs": "views/parts/dir-browser.cjs",
+        "search-screen.cjs": "views/parts/search-screen.cjs"
       }
     },
     "tags/lib": {

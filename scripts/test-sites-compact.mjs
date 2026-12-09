@@ -1,4 +1,4 @@
-// 站点紧凑档自检：宽档是「左树 + 表格」，紧凑档把目录收进面板栈、表格换成卡片。
+// 站点紧凑档自检：宽档是「左树 + 表格」，紧凑档把目录收进整屏、表格换成两列卡片。
 // 形态由宿主按 client.src.cjs 的 display 声明裁决，所以这里直接渲染对应的壳，
 // 断言的是真渲染出来的容器与面板层，不读源码字串。
 import { test } from "node:test";
@@ -40,9 +40,12 @@ async function harness(moduleFile, exportName) {
   const Shell = mod[exportName];
   const api = {
     subscribe() { return function () {}; },
-    call(name) {
+    call(name, args) {
+      if (name === "siteNodes.children") {
+        const id = String(args && args.id != null ? args.id : "0");
+        return Promise.resolve({ ok: true, result: id === "0" ? [{ id: "d1", name: "根", parentId: "0" }] : [] });
+      }
       if (name === "sites.list") return Promise.resolve({ ok: true, result: { records: sites, total: 2 } });
-      if (name === "siteNodes.children") return Promise.resolve({ ok: true, result: [] });
       if (name === "siteNodes.path") return Promise.resolve({ ok: true, result: [] });
       return Promise.resolve({ ok: true, result: null });
     },
@@ -80,18 +83,20 @@ test("宽档保持左树 + 表格，不出现卡片流", async () => {
   assert.equal(byClass(tree, "wbs-cards").length, 0, "宽档不渲染卡片列表");
 });
 
-test("紧凑档主平面：不放目录树、不摆表格，一行一张卡片", async () => {
+test("紧凑档主平面：不放目录树、不摆表格，两列站点卡", async () => {
   const tree = await (await harness("views/layouts/shell-compact.cjs", "SitesCompact")).paint();
   assert.equal(byClass(tree, "wbs-root")[0].props["data-wb-tier"], "compact");
   assert.equal(byClass(tree, "wbs-table").length, 0, "紧凑档不能再出横向滚动的大表");
   assert.equal(byClass(tree, "wbs-tree").length, 0, "目录树必须收进抽屉，不能压在列表上方");
   assert.equal(byClass(tree, "wbsplit").length, 0, "紧凑档不摆分栏");
-  const cards = byClass(tree, "wbs-card");
+  assert.ok(String(byClass(tree, "wbs-cards")[0].props.className).includes("cols-2"), "紧凑档两列");
+  const cards = byClass(tree, "wbs-sitecard");
   assert.equal(cards.length, 2, "每条站点一张卡片");
   cards.forEach((card) => {
     assert.ok(textOf(card), "卡片要有可读标题");
-    assert.equal(walk(card).filter((n) => n.type === "button").length, 1, "卡片上只留一个入口");
-    assert.equal(byClass(card, "wbs-tagstrip").length, 0, "标签收进抽屉，不再挤在卡片上");
+    // 卡片行内只留「打开站点」一个真实入口，卡片本身是整块热区。
+    assert.equal(byClass(card, "wbs-sitecard-open").length, 1, "卡片上只留一个入口");
+    assert.equal(byClass(card, "wbs-tagstrip").length, 0, "标签以徽标形呈现，不再用横滑条");
   });
 });
 
@@ -116,13 +121,15 @@ test("紧凑档顶栏只有一行：路径 + 搜索 + 更多，目录在「⋯�
   dirRow.props.onClick();
   tree = await env.refresh();
   const layers = byClass(tree, "wbpanel");
-  assert.equal(byClass(layers[layers.length - 1], "wbs-tree").length, 1, "目录抽屉里是宽档那棵树");
+  const top = layers[layers.length - 1];
+  assert.equal(top.props["data-kind"], "full", "目录是整屏 push，不在抽屉里再开一层");
+  assert.equal(byClass(top, "wbs-dirrow").length, 1, "目录屏列出当前层的子目录");
 });
 
-test("点卡片进整屏抽屉，而不是把链接表塞进卡片里", async () => {
+test("点卡片进整屏详情，而不是把链接表塞进卡片里", async () => {
   const env = await harness("views/layouts/shell-compact.cjs", "SitesCompact");
   let tree = await env.paint();
-  byClass(tree, "wbs-card-more")[0].props.onClick();
+  byClass(tree, "wbs-sitecard")[0].props.onClick();
   tree = await env.refresh();
   const layer = byClass(tree, "wbpanel")[0];
   assert.equal(layer.props["data-kind"], "full", "详情是整屏抽屉");

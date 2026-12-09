@@ -1,6 +1,5 @@
-// 卡片与紧凑行两种列表零件：紧凑档一张站点一张卡片，最窄一档一行一个站点。
-// 两者共用同一份长按手势与「一个入口」的收敛方式（卡片右侧 / 行尾的「⋯」），
-// 不共用的是 DOM 形态——那属于各自形态壳的结构，不再由宽度规则决定。
+// 站点卡片流：一列 / 两列由壳传 cols 决定，卡片本身在 site-card.cjs。
+// 列表是唯一滚动层（.wbs-scroll 的子节点），长按进多选，点卡进详情。
 "use strict";
 
 var React = require("react");
@@ -9,6 +8,7 @@ var kit = require("../../shared/kit.cjs");
 var Icon = kit.Icon;
 var text = kit.text;
 var gestures = require("../../../../lib/gestures.cjs");
+var SiteCard = require("./site-card.cjs").SiteCard;
 
 // 长按与点击共用一个手势通道：长按后紧随的 click 由 consume() 吞掉，
 // 否则一进选择模式就顺手把卡片点开了。
@@ -42,50 +42,6 @@ function usePress(p) {
   };
 }
 
-function metaOf(s, lang) {
-  var linkCount = (s.siteLinks || []).length;
-  // 一行一件事：时间优先，没有时间就用链接数。
-  return s.updateTime || s.createTime || (linkCount ? text(lang, "linkCount", { n: linkCount }) : "");
-}
-
-function SiteCard(p) {
-  var s = p.site;
-  var lang = p.lang;
-  var sub = metaOf(s, lang);
-  return h("div", {
-    className: "wbs-card" + (p.selected ? " sel" : "") + (p.selectOn ? " selecting" : ""),
-    onPointerDown: p.press.onPointerDown,
-    onPointerMove: p.press.onPointerMove,
-    onPointerUp: p.press.onPointerUp,
-    onPointerCancel: p.press.onPointerCancel,
-    onPointerLeave: p.press.onPointerLeave,
-    onClick: function (e) {
-      if (p.press.consume()) { if (e && e.preventDefault) e.preventDefault(); return; }
-      if (p.selectOn) p.onToggleSelect(s);
-      else p.onOpen(s);
-    },
-  },
-    h("div", { className: "wbs-card-head" },
-      p.selectOn ? h("input", {
-        type: "checkbox",
-        checked: !!p.selected,
-        "aria-label": text(lang, "pick"),
-        onChange: function () { p.onToggleSelect(s); },
-        onClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
-      }) : null,
-      h("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
-      h("button", {
-        type: "button",
-        className: "wbs-card-more",
-        title: text(lang, "more"),
-        "aria-label": text(lang, "more"),
-        onClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); p.onOpen(s); },
-      }, h(Icon, { name: "more-horizontal", size: 16 })),
-    ),
-    sub ? h("div", { className: "wbs-card-meta" }, h("span", null, sub)) : null,
-  );
-}
-
 function emptyNode(p) {
   var lang = p.lang;
   return h("div", { className: "wbs-empty" },
@@ -97,77 +53,35 @@ function emptyNode(p) {
   );
 }
 
-function CardsView(p) {
+// 骨架三张：形状与真实卡一致，数据回来时列表高度不跳。
+function skeleton(n) {
+  var out = [];
+  for (var i = 0; i < n; i += 1) {
+    out.push(h("div", { className: "wbs-sitecard wbs-skel", key: "sk" + i, "aria-hidden": "true" },
+      h("div", { className: "wbs-skel-line w1" }),
+      h("div", { className: "wbs-skel-line w2" }),
+      h("div", { className: "wbs-skel-line w3" }),
+    ));
+  }
+  return out;
+}
+
+function CardsGrid(p) {
   var lang = p.lang;
   var pressOf = usePress(p);
-  return h("div", { className: "wbs-cards" },
-    p.loading ? h("div", { className: "wbs-loading" }, text(lang, "loading")) : null,
-    !p.loading && !p.sites.length ? emptyNode(p) : null,
-    !p.loading ? p.sites.map(function (s) {
+  var sites = p.sites || [];
+  var cols = p.cols === 2 ? 2 : 1;
+  return h("div", { className: "wbs-cards cols-" + cols, "aria-busy": p.loading ? "true" : "false" },
+    p.loading && !sites.length ? skeleton(3) : null,
+    !p.loading && !sites.length ? emptyNode(p) : null,
+    sites.map(function (s) {
       // 直接调用而不是 h(SiteCard, …)：这是纯渲染函数，列表要能被测试与调试一层看穿。
       return h(React.Fragment, { key: s.id }, SiteCard({
         site: s,
         press: pressOf(s),
         lang: lang,
         selectOn: p.selectOn,
-        selected: !!p.selected[s.id],
-        onToggleSelect: p.onToggleSelect,
-        onOpen: p.onOpen,
-      }));
-    }) : null,
-  );
-}
-
-// 最窄一档的列表行：一行一个站点，名称 + 一条右侧副信息 + 行尾「⋯」。
-function SiteRow(p) {
-  var s = p.site;
-  var lang = p.lang;
-  var sub = metaOf(s, lang);
-  return h("div", {
-    className: "wbs-row" + (p.selected ? " sel" : "") + (p.selectOn ? " selecting" : ""),
-    onPointerDown: p.press.onPointerDown,
-    onPointerMove: p.press.onPointerMove,
-    onPointerUp: p.press.onPointerUp,
-    onPointerCancel: p.press.onPointerCancel,
-    onPointerLeave: p.press.onPointerLeave,
-    onClick: function (e) {
-      if (p.press.consume()) { if (e && e.preventDefault) e.preventDefault(); return; }
-      if (p.selectOn) p.onToggleSelect(s);
-      else p.onOpen(s);
-    },
-  },
-    p.selectOn ? h("input", {
-      type: "checkbox",
-      checked: !!p.selected,
-      "aria-label": text(lang, "pick"),
-      onChange: function () { p.onToggleSelect(s); },
-      onClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
-    }) : null,
-    h("span", { className: "wbs-row-name", title: s.siteName }, s.siteName),
-    sub ? h("span", { className: "wbs-row-meta" }, sub) : null,
-    h("button", {
-      type: "button",
-      className: "wbs-card-more",
-      title: text(lang, "more"),
-      "aria-label": text(lang, "more"),
-      onClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); p.onOpen(s); },
-    }, h(Icon, { name: "more-horizontal", size: 16 })),
-  );
-}
-
-function RowsView(p) {
-  var lang = p.lang;
-  var pressOf = usePress(p);
-  return h("div", { className: "wbs-rows" },
-    p.loading && !p.sites.length ? h("div", { className: "wbs-loading" }, text(lang, "loading")) : null,
-    !p.loading && !p.sites.length ? emptyNode(p) : null,
-    p.sites.map(function (s) {
-      return h(React.Fragment, { key: s.id }, SiteRow({
-        site: s,
-        press: pressOf(s),
-        lang: lang,
-        selectOn: p.selectOn,
-        selected: !!p.selected[s.id],
+        selected: !!(p.selected && p.selected[s.id]),
         onToggleSelect: p.onToggleSelect,
         onOpen: p.onOpen,
       }));
@@ -175,4 +89,4 @@ function RowsView(p) {
   );
 }
 
-module.exports = { SiteCard: SiteCard, CardsView: CardsView, SiteRow: SiteRow, RowsView: RowsView };
+module.exports = { CardsGrid: CardsGrid, usePress: usePress };

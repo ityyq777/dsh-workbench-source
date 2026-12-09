@@ -270,6 +270,60 @@ const SITE_STATS = {
 };
 
 /** 各插件的假数据：key 为 action 名，值是返回数据或函数。 */
+/** 任务统计：形状与 tasks.statsReport 一致，缺字段的区块会直接空掉，所以给全。 */
+const TASK_STATS = {
+  generatedAt: Date.now(),
+  range: { from: dayOffset(-29), to: dayOffset(0) },
+  today: { date: dayOffset(0), published: 3, claimed: 2, done: 4, shutdown: 1, avgDifficultyDone: 4.6, avgSample: 4 },
+  totals: { total: 24, active: 18, done: 6, overdue: 3, dueToday: 2, dueNext7: 5, newInRange: 8 },
+  rates: { overdue: 0.17, completion: 0.25, avgCycleDays: 5.4 },
+  breakdowns: {
+    status: [{ key: "0", count: 13 }, { key: "4", count: 4 }, { key: "1", count: 1 }, { key: "2", count: 6 }],
+    priority: [
+      { key: "1", label: "P1", count: 3 }, { key: "2", label: "P2", count: 2 },
+      { key: "4", label: "P4", count: 5 }, { key: "6", label: "P6", count: 4 },
+      { key: "8", label: "P8", count: 3 }, { key: "9", label: "P9", count: 2 },
+    ],
+    difficulty: [
+      { key: "1", label: "1", count: 4 }, { key: "3", label: "3", count: 7 },
+      { key: "5", label: "5", count: 6 }, { key: "8", label: "8", count: 3 },
+      { key: "unset", label: "未设置", count: 4 },
+    ],
+    aging: [
+      { key: "1-3", label: "1-3 天", count: 2 }, { key: "4-7", label: "4-7 天", count: 1 },
+      { key: "8-30", label: "8-30 天", count: 0 }, { key: "30+", label: "30 天以上", count: 0 },
+    ],
+  },
+  eventTrend: [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+    return { bucket: dayOffset(-24 + i * 4), publish: 2 + (i % 3), target: 1 + (i % 2), claimed: 2, shutdown: i % 2, done: 1 + (i % 3) };
+  }),
+  overdue: [
+    { id: "t1", title: "把消息推送的重试策略写清楚", targetDate: dayOffset(-2), daysOverdue: 2, tableTitle: "客户端" },
+    { id: "t2", title: "把权限校验抽到统一入口", targetDate: dayOffset(-1), daysOverdue: 1, tableTitle: "客户端" },
+    { id: "t3", title: "接口联调：订单列表分页与筛选", targetDate: dayOffset(-3), daysOverdue: 3, tableTitle: "订单" },
+  ],
+  rankings: {
+    tables: [
+      { id: "b1", title: "客户端", total: 10, open: 7, overdue: 2, completion: 0.3 },
+      { id: "b2", title: "订单", total: 8, open: 6, overdue: 1, completion: 0.25 },
+      { id: "b3", title: "平台", total: 6, open: 5, overdue: 0, completion: 0.17 },
+    ],
+    groups: [
+      { id: "g1", title: "工作", total: 16, open: 12, overdue: 3, completion: 0.25 },
+      { id: "g2", title: "个人", total: 8, open: 6, overdue: 0, completion: 0.25 },
+    ],
+    workspaces: [{ id: "w1", title: "客户 A 方案", total: 5, open: 4, overdue: 1, completion: 0.2 }],
+    noWorkspace: { total: 19, open: 14, overdue: 2, completion: 0.26 },
+  },
+  recentPublish: [
+    { id: "r1", title: "支付迁移回归", status: "0", targetDate: dayOffset(2), publishDate: dayOffset(-1) },
+    { id: "r2", title: "周报模板改成可折叠", status: "0", targetDate: "", publishDate: dayOffset(-2) },
+  ],
+  recentDone: [{ id: "r3", title: "整理客户拜访纪要的模板", status: "2", doneDate: dayOffset(-1) }],
+  recentShutdown: [{ id: "r4", title: "旧版导出脚本下线", status: "1", shutdownDate: dayOffset(-3) }],
+  recentClaimed: [{ id: "r5", title: "接口联调：订单列表分页与筛选", status: "4", claimDate: dayOffset(-1) }],
+  warnings: [],
+};
 const FIXTURES = {
   contacts: {
     "contacts.status": { contacts: 3, groups: 2, fields: 5 },
@@ -284,8 +338,59 @@ const FIXTURES = {
     "contacts.fieldList": { items: [{ id: "f1", kind: "phone", label: "手机" }, { id: "f2", kind: "email", label: "邮箱" }] },
   },
   tags: {
-    "tags.status": { tags: 3, links: 9 },
-    "tags.list": { items: [{ id: "t1", name: "重要", color: "#e5484d", count: 4 }, { id: "t2", name: "工作", color: "#2563eb", count: 3 }, { id: "t3", name: "待整理", color: "", count: 2 }] },
+    "tags.status": { tags: 9, links: 27 },
+    // 记录页：三个分组 + 未分组各若干条，颜色给调色板下标（0–7），count 是引用数。
+    "tags.list": {
+      records: [
+        { id: "t1", name: "重要", color: 3, group: "工作", count: 12, createTime: "2026-11-02" },
+        { id: "t2", name: "季度复盘", color: 0, group: "工作", count: 7, createTime: "2026-11-04" },
+        { id: "t3", name: "等排期", color: 2, group: "工作", count: 4, createTime: "2026-11-06" },
+        { id: "t4", name: "设计稿", color: 5, group: "生活", count: 9, createTime: "2026-11-08" },
+        { id: "t5", name: "旅行计划", color: 1, group: "生活", count: 3, createTime: "2026-11-10" },
+        { id: "t6", name: "待整理", color: 6, group: "学习", count: 6, createTime: "2026-11-12" },
+        { id: "t7", name: "长文精读", color: 4, group: "学习", count: 2, createTime: "2026-11-14" },
+        { id: "t8", name: "临时", color: "", group: "", count: 1, createTime: "2026-11-16" },
+        { id: "t9", name: "稍后读", color: 7, group: "", count: 5, createTime: "2026-11-18" },
+      ],
+      total: 9, pages: 1, current: 1, size: 18,
+      groups: [{ name: "工作", count: 3 }, { name: "生活", count: 2 }, { name: "学习", count: 2 }],
+      text: "", sort: "updated", group: "",
+    },
+    "tags.references": {
+      records: [
+        { id: "m1", itemId: "site-1", itemType: "site", createTime: "2026-11-02" },
+        { id: "m2", itemId: "task-7", itemType: "task", createTime: "2026-11-03" },
+        { id: "m3", itemId: "site-9", itemType: "site", createTime: "2026-11-05" },
+      ],
+      total: 3, pages: 1, current: 1, itemType: "",
+      counts: [{ itemType: "site", count: 2 }, { itemType: "task", count: 1 }],
+    },
+    "tags.statsReport": {
+      totals: { tags: 9, used: 7, mappings: 27, items: 14, avgPerItem: 1.9, newTags: 3, newMappings: 8 },
+      rates: { usedRatio: 0.78 },
+      breakdowns: {
+        usage: [{ key: "0", label: "0", count: 2 }, { key: "1-2", label: "1–2", count: 3 }, { key: "3-5", label: "3–5", count: 2 }, { key: "6-10", label: "6–10", count: 2 }, { key: "10+", label: "10+", count: 1 }],
+        itemTypes: [{ key: "site", mappings: 18, items: 9 }, { key: "task", mappings: 9, items: 5 }],
+      },
+      rankings: { topTags: [
+        { id: "t1", name: "重要", count: 12 },
+        { id: "t4", name: "设计稿", count: 9 },
+        { id: "t2", name: "季度复盘", count: 7 },
+        { id: "t6", name: "待整理", count: 6 },
+        { id: "t9", name: "稍后读", count: 5 },
+        { id: "t3", name: "等排期", count: 4 },
+        { id: "t5", name: "旅行计划", count: 3 },
+        { id: "t7", name: "长文精读", count: 2 },
+        { id: "t8", name: "临时", count: 1 },
+      ] },
+      lists: {
+        stale: [{ id: "t7", name: "长文精读", count: 2, lastUsedAt: 0, idleDays: 41 }],
+        recent: [{ id: "t1", name: "重要", count: 12, lastUsedAt: 1795300000000 }, { id: "t4", name: "设计稿", count: 9, lastUsedAt: 1795200000000 }],
+      },
+      trend: Array.from({ length: 14 }, (_, i) => ({ date: "2026-11-" + String(i + 1).padStart(2, "0"), tags: 1 + (i % 3), mappings: 2 + ((i * 3) % 7) })),
+      warnings: [],
+      generatedAt: "2026-12-09 10:24",
+    },
   },
   connector: {
     "connector.status": { sources: 2, runs: 4 },
@@ -381,6 +486,7 @@ const FIXTURES = {
       total: 2, pageNumber: 1,
     },
     "tasks.status": { total: 6 },
+    "tasks.statsReport": TASK_STATS,
   },
   // sites 是窄屏二期的对象（docs/specs/65-sites-窄屏UI设计.md）：目录树、卡片列表、
   // 更多面板、筛选面板与统计页全靠上面那几组数据，页面侧只做过滤与分页的模拟。
@@ -463,6 +569,14 @@ ${width && height ? `#stage{position:relative;height:${height}px;min-height:0;ov
 .wb-immersive-main>.wb-inner>*{flex:1;min-height:0}` : ""}
 </style></head>
 <body><div id="stage"></div>
+<script>
+// ?bare=1：去掉画布边距与设备外框，让舞台从 (0,0) 起铺满，便于无头截图按 w×h 精确裁切。
+if (new URLSearchParams(location.search).get("bare") === "1") {
+  var st = document.getElementById("stage");
+  st.style.margin = "0"; st.style.border = "0"; st.style.borderRadius = "0"; st.style.boxShadow = "none";
+  document.documentElement.style.overflow = "hidden";
+}
+</script>
 <script src="/react.js"></script>
 <script src="/shared.js"></script>
 <script>
@@ -634,17 +748,69 @@ window.__WB_HOST__ = {
   var viewId = ${JSON.stringify(viewArg)};
   var view = (addon.views || []).filter(function (v) { return !viewId || v.id === viewId; })[0];
   if (!view) { document.getElementById("stage").textContent = "没有这个视图：" + viewId + "，可选 " + (addon.views || []).map(function (v) { return v.id; }).join(","); return; }
-  // 形态：?variant=compact 时按宿主 view-outlet 的口径把变体 id 与描述符一起传给视图，
-  // 插件只读 props.variant / props.display，不再自己监听尺寸（见 docs/specs/63 的「解析器」）。
+  // 形态：预览按宿主 view-outlet 的同一套规则裁决变体——width/height 参数就是「窗口尺寸」，
+  // 谓词命中数（specificity）高者胜、同分后写者胜；插件只读 props.variant / props.display，
+  // 不再自己监听尺寸（规则见 docs/specs/61 与 packages/addons/lib/display-variants.cjs）。
   var variant = ${JSON.stringify(variant || "")};
-  var display = variant ? {
-    width: ${width || 0} || window.innerWidth, height: ${height || 0} || window.innerHeight,
-    aspect: 0, orientation: "portrait", pointer: ${JSON.stringify(variant === "compact" ? "coarse" : "fine")},
-    hover: ${JSON.stringify(variant !== "compact")}, platform: "web",
+  var forced = variant === "narrow" || variant === "compact" || variant === "mid" ? variant : "";
+  var display = {
+    width: ${width || 0} || window.innerWidth,
+    height: ${height || 0} || window.innerHeight,
+    aspect: 0, orientation: "portrait",
+    pointer: forced === "narrow" || forced === "compact" ? "coarse" : "fine",
+    hover: forced !== "narrow" && forced !== "compact", platform: "web",
     safe: { top: 0, right: 0, bottom: 0, left: 0 },
-  } : null;
-  if (display) display.aspect = Math.round((display.width / (display.height || 1)) * 100) / 100;
-  if (display) display.orientation = display.width > display.height ? "landscape" : display.width < display.height ? "portrait" : "square";
+  };
+  display.aspect = Math.round((display.width / (display.height || 1)) * 100) / 100;
+  display.orientation = display.width > display.height ? "landscape" : display.width < display.height ? "portrait" : "square";
+  function hitLeaf(when, box) {
+    var keys = Object.keys(when || {});
+    var score = 0;
+    for (var i = 0; i < keys.length; i += 1) {
+      var k = keys[i];
+      var v = when[k];
+      if (k === "all" || k === "any") {
+        var sub = (Array.isArray(v) ? v : []).map(function (x) { return hitLeaf(x, box); });
+        if (k === "all") {
+          if (sub.some(function (x) { return x < 0; })) return -1;
+          score += sub.reduce(function (a, b) { return a + b; }, 0);
+        } else {
+          var best = sub.reduce(function (a, b) { return b > a ? b : a; }, -1);
+          if (best < 0) return -1;
+          score += best;
+        }
+        continue;
+      }
+      var ok = true;
+      if (k === "minWidth") ok = box.width >= v;
+      else if (k === "maxWidth") ok = box.width <= v;
+      else if (k === "minHeight") ok = box.height >= v;
+      else if (k === "maxHeight") ok = box.height <= v;
+      else if (k === "minAspect") ok = box.aspect >= v;
+      else if (k === "maxAspect") ok = box.aspect <= v;
+      else if (k === "orientation" || k === "pointer" || k === "hover" || k === "platform") ok = box[k] === v;
+      else ok = false;
+      if (!ok) return -1;
+      score += 1;
+    }
+    return score;
+  }
+  function pickVariant(v, box) {
+    var list = v.display || [];
+    var best = null;
+    for (var i = 0; i < list.length; i += 1) {
+      var when = list[i].when;
+      if (!when) continue;
+      if (forced && list[i].id !== forced && list[i].variant !== forced) continue;
+      var score = hitLeaf(when, box);
+      if (score < 0) continue;
+      if (!best || score >= best.score) best = { score: score, item: list[i] };
+    }
+    if (forced && !best) {
+      for (var j = 0; j < list.length; j += 1) if (list[j].id === forced || list[j].variant === forced) best = { score: 0, item: list[j] };
+    }
+    return best ? best.item : null;
+  }
   // 宽度阶梯：宿主把 data-wb-lt600 这类「存在即窄」的属性写到 <html> 与视图根上，
   // 插件的窄档 CSS 全靠它们。预览也要写同一份，否则窄档样式在预览里整个不生效。
   var LT_BREAKS = [420, 480, 600, 640, 720, 760, 860, 900, 1024, 1100, 1180, 1440];
@@ -665,8 +831,10 @@ window.__WB_HOST__ = {
     React: React, ReactDOM: ReactDOM, h: React.createElement, api: api, lang: ${JSON.stringify(lang)},
     active: true, theme: ${JSON.stringify(theme)},
   };
-  if (variant) props.variant = variant;
-  if (display) props.display = display;
+  var picked = pickVariant(view, display);
+  var Component = picked && picked.component ? picked.component : view.component;
+  props.variant = picked ? picked.variant || picked.id : "";
+  props.display = display;
   // 套一层宿主外壳（.wb-root > .wb-immersive > .wb-immersive-main > .wb-inner），
   // 这样截到的是带页面内边距的真实效果，而不是贴边渲染的假象。
   var frame = React.createElement(
@@ -689,7 +857,7 @@ window.__WB_HOST__ = {
       React.createElement(
         "div",
         { className: "wb-immersive-main" },
-        React.createElement("div", { className: "wb-inner wb-wide" }, React.createElement(view.component, props)),
+        React.createElement("div", { className: "wb-inner wb-wide" }, React.createElement(Component, props)),
       ),
     ),
   );
@@ -700,12 +868,16 @@ window.__WB_HOST__ = {
   // ?click=<按钮文字>：挂载后自动点一次，方便无头截图核对弹窗/展开态（Chrome --screenshot 不能交互）。
   var wants = new URLSearchParams(location.search).get("click");
   if (wants) {
-    setTimeout(function () {
+    // 数据是异步来的：600ms 时列表往往还没挂上，这里轮询到出现或超时（10s）为止，
+    // 否则无头截图只能拍到首屏，详情/新建这类「点一下才出现」的形态永远截不到。
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
       var nodes = Array.prototype.slice.call(document.querySelectorAll("button,[role=button],a"));
       var hit = nodes.filter(function (n) { return (n.textContent || "").trim().indexOf(wants) >= 0; })[0];
-      if (hit) hit.click();
-      else console.log("[preview] 没找到要点击的按钮：" + wants);
-    }, 600);
+      if (hit) { clearInterval(timer); hit.click(); return; }
+      if (tries >= 25) { clearInterval(timer); console.log("[preview] 没找到要点击的按钮：" + wants); }
+    }, 400);
   }
 })();
 </script>
@@ -775,9 +947,9 @@ const server = createServer(async (req, res) => {
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
   const w = Number(url.searchParams.get("w")) || 0;
   const h = Number(url.searchParams.get("h")) || 0;
-  // ?variant=compact|short|org-compact 直接指定形态；不给就按宿主的兜底判据（窄于 760 或触控）。
+  // ?variant=<变体 id> 强制指定形态（用于单独核对某一档）；不给就按 w/h 走宿主同一套变体裁决。
   const asked = String(url.searchParams.get("variant") || "");
-  const variant = asked === "default" ? "" : asked || (w && w < 760 ? "compact" : "");
+  const variant = asked === "default" ? "" : asked;
   res.end(page(url.searchParams.get("theme") === "dark" ? "dark" : "light", url.searchParams.get("lang") === "en" ? "en" : "zh", w, h, variant));
 });
 

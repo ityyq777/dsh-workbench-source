@@ -52,18 +52,9 @@ function useWatch(draft) {
 function FilterBody(p) {
   var draft = useWatch(p.draft);
   var lang = p.lang;
+  // 关键词不在这里：搜索是顶栏图标进的整屏独立任务（docs/specs/narrow/sites.md §3），
+  // 筛选面板只承担「排序 / 每页 / 标签」三件事，避免同一件事两个入口。
   return h("div", { className: "wbs-filter" },
-    h("div", { className: "wbs-filter-sec" },
-      h("div", { className: "wbs-filter-title" }, h(Icon, { name: "search", size: 13 }), text(lang, "searchTitle")),
-      h("input", {
-        className: "wbs-filter-input",
-        type: "search",
-        value: draft.text,
-        placeholder: text(lang, "search"),
-        "aria-label": text(lang, "search"),
-        onChange: function (e) { p.setText(e.target.value); },
-      }),
-    ),
     h("div", { className: "wbs-filter-sec" },
       h("div", { className: "wbs-filter-title" }, h(Icon, { name: "arrow-up-down", size: 13 }), text(lang, "sortLabel")),
       h("div", { className: "wbs-seg", role: "group", "aria-label": text(lang, "sortLabel") },

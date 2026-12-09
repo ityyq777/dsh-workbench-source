@@ -87,16 +87,4 @@ function SelectBar(p) {
   );
 }
 
-// 已生效的筛选：一条 chip 行，全部清掉后整行消失。
-function FilterBar(p) {
-  var lang = p.lang;
-  return h("div", { className: "wbs-filterbar" },
-    p.textQuery ? h("span", { className: "wbs-chip" }, text(lang, "search") + "：" + p.textQuery,
-      h("button", { type: "button", "aria-label": text(lang, "clearFilter"), onClick: p.onClearText }, h(Icon, { name: "x", size: 12 }))) : null,
-    p.tagCount ? h("span", { className: "wbs-chip" }, text(lang, "filter") + " · " + p.tagCount,
-      h("button", { type: "button", "aria-label": text(lang, "clearFilter"), onClick: p.onClearTags }, h(Icon, { name: "x", size: 12 }))) : null,
-    h("button", { type: "button", className: "wbs-btn sm", onClick: p.onClearAll }, text(lang, "clearFilter")),
-  );
-}
-
-module.exports = { Crumbs: Crumbs, SearchBox: SearchBox, IconAction: IconAction, SelectBar: SelectBar, FilterBar: FilterBar };
+module.exports = { Crumbs: Crumbs, SearchBox: SearchBox, IconAction: IconAction, SelectBar: SelectBar };

@@ -25,6 +25,8 @@ var staged = require("../../lib/staged-dialog.cjs");
   // 变体声明只能指向本文件里出现过的标识符：先把各档的壳抽成本文件的 var，审计脚本才认得出它们。
   var SitesStatsWide = statsView.SitesStatsView;
   var SitesStatsMid = statsView.SitesStatsMid;
+  var SitesStatsNarrow = statsView.SitesStatsNarrow;
+  var SitesStatsShort = statsView.SitesStatsShort;
   var SitesWide = sitesView.SitesView;
   var SitesMid = sitesView.SitesMid;
   var SitesCompact = sitesView.SitesCompact;
@@ -45,10 +47,14 @@ var staged = require("../../lib/staged-dialog.cjs");
       // 阈值只在这里出现一次；宽档（不声明）回落 component。
       {
         id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: SitesStatsWide,
-        // 统计页只有宽/中两种真实结构差异：mid 的 spec 已承载全部结构决策（KPI 两列、卡片整宽、
-        // 排行表白名单裁列）。mid 之下再窄只剩间距/字号/表头折行这类像素差，按 63 §2.5
-        // 「变体用于换整棵树」不设独立壳，改由 ui/styles.cjs 的 :where([data-wb-lt600]) 收口。
-        display: [{ id: "mid", when: { maxWidth: 899 }, component: SitesStatsMid }],
+        // 四档四种真实结构：宽档 12 列；中档 KPI 两列、卡片整宽、表格裁列；
+        // 窄档单列且把表格换成折叠清单；短屏档砍趋势、图表成对。窄档在前、short 在后，
+        // 390×500 同时命中两档时让「更矮」的 short 赢。
+        display: [
+          { id: "mid", when: { maxWidth: 899 }, component: SitesStatsMid },
+          { id: "narrow", when: { maxWidth: 519 }, component: SitesStatsNarrow },
+          { id: "short", when: { maxHeight: 560 }, component: SitesStatsShort },
+        ],
       },
       {
         id: "sites", icon: tabIcon("globe"), title: { zh: "记录", en: "Records" }, component: SitesWide,

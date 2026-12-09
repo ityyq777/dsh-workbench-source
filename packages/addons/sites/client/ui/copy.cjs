@@ -148,6 +148,14 @@ module.exports = {
       moreDirs: "还有 {n} 个目录",
       linkCount: "{n} 个链接",
       dirCount: "{n} 个目录",
+      // 窄屏 v2：目录整屏、搜索整屏、站点卡三层。
+      curDir: "当前目录",
+      useThisDir: "在此目录查看",
+      noSubDirs: "没有子目录",
+      noSubDirsHint: "新建一个子目录，或返回上一层换个目录。",
+      searchHint: "输入站点名称或描述里的关键词，回车开始搜索。",
+      openSite: "打开站点",
+      noFolder: "未归类",
     },
     en: {
       title: "Sites",
@@ -294,5 +302,12 @@ module.exports = {
       moreDirs: "{n} more folders",
       linkCount: "{n} links",
       dirCount: "{n} folders",
+      curDir: "Current",
+      useThisDir: "View this folder",
+      noSubDirs: "No subfolders",
+      noSubDirsHint: "Create a subfolder, or go back one level and pick another.",
+      searchHint: "Type part of a site name or description, then press Enter.",
+      openSite: "Open site",
+      noFolder: "Unfiled",
     },
   };

@@ -7,6 +7,7 @@ var React = require("react");
 var h = React.createElement;
 var kit = require("../../shared/kit.cjs");
 var text = kit.text;
+var Icon = kit.Icon;
 var MP = require("../parts/main-parts.cjs");
 var TB = require("../parts/topbar.cjs");
 
@@ -44,6 +45,21 @@ function BatchBar(p) {
     onMove: m.batchMove,
     onDelete: m.deleteSelected,
   });
+}
+
+// 已生效的筛选只用一行说明 + 一个清除按钮：不做 chip 横滑条，也不再占第二行控件高度。
+function FilterNote(p) {
+  var m = p.m;
+  if (!m.filtered) return null;
+  var lang = m.lang;
+  var bits = [];
+  if (m.textQuery) bits.push(text(lang, "search") + "：" + m.textQuery);
+  if (m.tagFilter.length) bits.push(text(lang, "tagFilter") + " · " + m.tagFilter.length);
+  return h("div", { className: "wbs-filtersum" },
+    h(Icon, { name: "filter", size: 12 }),
+    h("span", { className: "wbs-filtersum-text" }, bits.join(" · ")),
+    h("button", { type: "button", className: "wbs-mini", onClick: m.clearFilter }, text(lang, "clearFilter")),
+  );
 }
 
 // 面包屑：三个壳都用同一份，滚动到路径末尾由壳自己决定要不要做。
@@ -86,6 +102,7 @@ module.exports = {
   ErrorStrip: ErrorStrip,
   SelectTopbar: SelectTopbar,
   BatchBar: BatchBar,
+  FilterNote: FilterNote,
   Crumbs: Crumbs,
   useListScroll: useListScroll,
   NewSiteButton: NewSiteButton,

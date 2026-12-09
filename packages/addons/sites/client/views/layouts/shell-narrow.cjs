@@ -1,6 +1,6 @@
-// 最窄一档壳（≤519）：一行一个站点，追加式加载，顶栏只留路径、一个主按钮和一个「⋯」。
-// 搜索、标签筛选、目录、选择、删除所选全部收进「⋯」菜单打开的面板；
-// 不再有页码概念（LoadMore 往回捞），也没有常驻搜索框——一屏只做一件事。
+// 最窄一档壳（≤519）：单列站点卡 + 追加式加载 + 一个「⋯」。
+// 搜索进整屏搜索页，目录进整屏目录页，筛选排序进底部面板，多选长按进入；
+// 顶栏只有路径与两个图标，主平面不放第二行搜索框，也不放标签 chip 横滑条。
 "use strict";
 
 var React = require("react");
@@ -9,7 +9,7 @@ var PS = require("../../../../lib/panel-host.cjs");
 var kit = require("../../shared/kit.cjs");
 var text = kit.text;
 var TB = require("../parts/topbar.cjs");
-var RowsView = require("../parts/cards-view.cjs").RowsView;
+var CardsGrid = require("../parts/cards-view.cjs").CardsGrid;
 var LoadMore = require("../parts/list-view.cjs").LoadMore;
 var SParts = require("./shell-parts.cjs");
 var useSitesState = require("./sites-state.cjs").useSitesState;
@@ -17,7 +17,7 @@ var useSitesState = require("./sites-state.cjs").useSitesState;
 function SitesNarrow(props) {
   var lang = props.lang || "zh";
   var cfg = props.cfg || {};
-  // append：列表只追加不翻页；panel：目录/筛选/详情/表单都进面板栈。
+  // append：只追加不翻页；panel：目录/搜索/筛选/详情全部走面板栈。
   var m = useSitesState({ api: props.api, lang: lang, cfg: cfg, paging: "append", form: "panel" });
   var scroll = SParts.useListScroll(m);
   var crumbsRef = React.useRef(null);
@@ -31,8 +31,8 @@ function SitesNarrow(props) {
   var topbar = m.selectOn ? SParts.SelectTopbar({ m: m }) : h("div", { className: "wbs-topbar wbs-topbar-slim wbs-topbar-narrow" },
     SParts.Crumbs({ m: m, crumbsRef: crumbsRef }),
     h(TB.IconAction, {
-      icon: "plus", primary: true, label: text(lang, "newSite"),
-      onClick: m.openCreate,
+      icon: "search", label: text(lang, "searchTitle"), on: !!m.textQuery,
+      onClick: m.openSearch,
     }),
     h(TB.IconAction, {
       icon: "more-horizontal", label: text(lang, "more"),
@@ -45,16 +45,10 @@ function SitesNarrow(props) {
   var main = h("section", { className: "wbs-main" },
     topbar,
     SParts.ErrorStrip({ m: m }),
-    m.filtered
-      ? TB.FilterBar({
-        lang: lang, textQuery: m.textQuery, tagCount: m.tagFilter.length,
-        onClearText: m.clearSearch, onClearTags: function () { m.setTagFilter([]); },
-        onClearAll: m.clearFilter,
-      })
-      : null,
+    SParts.FilterNote({ m: m }),
     h("div", { className: "wbs-scroll", ref: scroll.ref, onScroll: scroll.onScroll },
-      h(RowsView, {
-        lang: lang, sites: m.sites, loading: m.loading, filtered: m.filtered,
+      h(CardsGrid, {
+        lang: lang, sites: m.sites, loading: m.loading, filtered: m.filtered, cols: 1,
         selectOn: m.selectOn, selected: m.selected,
         onToggleSelect: m.toggleSelected,
         onLongPress: m.startSelect,
