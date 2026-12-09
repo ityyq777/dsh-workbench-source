@@ -60,21 +60,37 @@ var require_charts = __commonJS({
     "use strict";
     var lib = require_stats_charts();
     var EXTRA_STYLES = [
-      ".@-ghost{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer}",
+      ".@-ghost{appearance:none;border:1px solid var(--wb-border);background:var(--wb-card);color:var(--wb-muted);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer}",
+      ".@-ghost:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
+      // wide：左 Top 榜 + 右统计两栏；mid/compact/narrow 的壳会把正文改成单列流。
       ".@-stats-columns{display:flex;gap:12px;align-items:flex-start}",
       ".@-top-column{flex:0 0 32%;min-width:0}.@-stats-main{flex:1;min-width:0}",
       ".@-top-scroll{max-height:min(64vh,720px);overflow-y:auto;overscroll-behavior:contain}",
       ".@-top-head,.@-top-row{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:6px;align-items:center;height:28px;box-sizing:border-box;font-size:12px;text-align:left}",
-      ".@-top-head{position:sticky;top:0;z-index:1;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-tertiary);border-bottom:1px solid var(--dsw-alias-border-l2)}",
+      ".@-top-head{position:sticky;top:0;z-index:1;background:var(--wb-card);color:var(--wb-muted);border-bottom:1px solid var(--wb-border)}",
       ".@-top-row{appearance:none;width:100%;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;font-family:inherit}",
-      ".@-top-row:hover{background:var(--dsw-alias-bg-skeleton)}.@-top-row:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px}",
+      ".@-top-row:hover{background:var(--wb-surface)}.@-top-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
       ".@-top-name{position:relative;min-width:0;height:24px;line-height:24px}.@-top-label{position:relative;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".@-top-fill{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent)}",
-      ".@-top-rank{color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}.@-top-count{text-align:right;font-variant-numeric:tabular-nums}",
+      ".@-top-fill{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px;background:color-mix(in srgb,var(--wb-accent) 14%,transparent)}",
+      ".@-top-rank{color:var(--wb-muted);font-variant-numeric:tabular-nums}.@-top-count{text-align:right;font-variant-numeric:tabular-nums}",
       ".@-stats-main>.@-span-6:first-child{grid-column:span 12}",
-      ".@-leg-note{font-style:normal;font-size:11px;color:var(--dsw-alias-label-tertiary);margin-left:2px}",
+      ".@-leg-note{font-style:normal;font-size:11px;color:var(--wb-muted);margin-left:2px}",
       // ghost 按钮在本页沿用原inline-block外观，避免基件的 inline-flex 改变基线对齐。
-      ".@-ghost{display:inline-block}"
+      ".@-ghost{display:inline-block}",
+      // KPI 列数由壳传类名决定（wide/mid 4 列，compact/narrow 2 列），覆盖基件 ≤899 的兜底两列。
+      ".@-kpis-4{grid-template-columns:repeat(4,minmax(0,1fr))}",
+      ".@-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
+      // 单列流：mid/compact/narrow 的正文容器改为竖向排列（结构规则只写在壳根类名上）。
+      ".wbg-stats-mid .wbg-stats-flow,.wbg-stats-compact .wbg-stats-flow,.wbg-stats-narrow .wbg-stats-flow{display:flex;flex-direction:column}",
+      ".wbg-stats-mid .wbg-top-card,.wbg-stats-compact .wbg-top-card,.wbg-stats-narrow .wbg-top-card{min-width:0}",
+      // ≤519：Top 榜卡内滚收紧到 min(48vh,420px)（69 §3.3）。
+      ".wbg-stats-narrow .wbg-top-scroll{max-height:min(48vh,420px)}",
+      // 像素细节（字号/内边距/名称折行）走容器查询，不含结构开关。
+      ":where([data-wb-lt600]) .wbg-stats .wbg-scard{padding:12px}",
+      ":where([data-wb-lt600]) .wbg-stats .wbg-ctitle{font-size:12.5px}",
+      ":where([data-wb-lt600]) .wbg-stats .wbg-table th,:where([data-wb-lt600]) .wbg-stats .wbg-table td{padding-left:6px;padding-right:6px}",
+      ":where([data-wb-lt600]) .wbg-stats .wbg-date{width:104px}",
+      ":where([data-wb-lt600]) .wbg-stats .wbg-c-name{white-space:normal;overflow-wrap:anywhere;word-break:break-word}"
     ];
     module2.exports = {
       colors: lib.colors,
@@ -82,6 +98,57 @@ var require_charts = __commonJS({
         return lib.makeCharts(prefix, { styles: EXTRA_STYLES, showNote: true });
       }
     };
+  }
+});
+
+// packages/addons/tags/client/stats/bus.cjs
+var require_bus = __commonJS({
+  "packages/addons/tags/client/stats/bus.cjs"(exports2, module2) {
+    "use strict";
+    function create(initial) {
+      var state = initial;
+      var listeners = [];
+      return {
+        get: function() {
+          return state;
+        },
+        set: function(patch) {
+          var next = typeof patch === "function" ? patch(state) : Object.assign({}, state, patch);
+          if (next === state) return state;
+          state = next;
+          listeners.slice().forEach(function(fn) {
+            try {
+              fn(state);
+            } catch (e) {
+              console.error("[tags-stats-store] \u8BA2\u9605\u8005\u629B\u9519", e);
+            }
+          });
+          return state;
+        },
+        subscribe: function(fn) {
+          if (typeof fn !== "function") return function() {
+          };
+          listeners.push(fn);
+          return function() {
+            var i = listeners.indexOf(fn);
+            if (i >= 0) listeners.splice(i, 1);
+          };
+        }
+      };
+    }
+    function useSnapshot(React2, bus) {
+      var pair = React2.useState(0);
+      var bump = pair[1];
+      React2.useEffect(function() {
+        return bus.subscribe(function() {
+          bump(function(n) {
+            return n + 1;
+          });
+        });
+      }, [bus]);
+      return bus.get();
+    }
+    module2.exports = { create, useSnapshot };
   }
 });
 
@@ -98,6 +165,244 @@ var require_config_client = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
+  }
+});
+
+// packages/addons/tags/client/stats/store.cjs
+var require_store = __commonJS({
+  "packages/addons/tags/client/stats/store.cjs"(exports2, module2) {
+    "use strict";
+    var busLib = require_bus();
+    var configClient = require_config_client();
+    var RANGES = ["7d", "30d", "90d", "365d", "all"];
+    var CFG_FALLBACK = { "stats.range": "30d", "stats.top": 10, "stats.showKpi": true };
+    var EVENTS = ["tags-changed", "tasks-changed", "sites-changed", "storage-changed"];
+    function seed() {
+      return {
+        ready: false,
+        cfg: CFG_FALLBACK,
+        range: "30d",
+        rangePinned: false,
+        custom: null,
+        data: null,
+        error: "",
+        loading: true
+      };
+    }
+    var bus = busLib.create(seed());
+    var runtime = { api: null, seq: 0, cfgLoading: false, off: null, timer: null, pending: false, visBound: false };
+    function get() {
+      return bus.get();
+    }
+    function subscribe(fn) {
+      return bus.subscribe(fn);
+    }
+    function rangeOf(cfg) {
+      var value = cfg && cfg["stats.range"];
+      return RANGES.indexOf(value) >= 0 ? value : "30d";
+    }
+    function topOf(cfg) {
+      var n = Math.floor(Number(cfg && cfg["stats.top"]));
+      if (!(n >= 5)) n = 10;
+      if (n > 100) n = 100;
+      return n;
+    }
+    function loadConfig() {
+      var api = runtime.api;
+      if (!api || runtime.cfgLoading) return;
+      runtime.cfgLoading = true;
+      configClient.readConfig(api, "tags", CFG_FALLBACK, 0).then(function(values) {
+        runtime.cfgLoading = false;
+        var cfg = values || CFG_FALLBACK;
+        var patch = { ready: true, cfg };
+        if (!get().rangePinned) patch.range = rangeOf(cfg);
+        bus.set(patch);
+        load(false);
+      }, function() {
+        runtime.cfgLoading = false;
+        bus.set({ ready: true, cfg: CFG_FALLBACK });
+        load(false);
+      });
+    }
+    function load(silent) {
+      var api = runtime.api;
+      if (!api || typeof api.call !== "function") return Promise.resolve();
+      var state = get();
+      var custom = state.custom || {};
+      var from = custom.from || "";
+      var to = custom.to || "";
+      var complete = !!(from && to && from <= to);
+      if ((from || to) && !complete) return Promise.resolve();
+      var id = ++runtime.seq;
+      if (!silent) bus.set({ loading: true });
+      var args = { top: topOf(state.cfg), topTagsLimit: 100 };
+      if (complete) {
+        args.from = from;
+        args.to = to;
+      } else {
+        args.range = state.range;
+      }
+      return Promise.resolve(api.call("tags.statsReport", args)).then(function(r) {
+        return r && r.result !== void 0 ? r.result : r;
+      }).then(function(data) {
+        if (id === runtime.seq) bus.set({ data, error: "", loading: false });
+      }).catch(function(e) {
+        if (id === runtime.seq) bus.set({ error: String(e && e.message || e || "load failed"), loading: false });
+      });
+    }
+    function schedule() {
+      if (runtime.timer) clearTimeout(runtime.timer);
+      runtime.timer = setTimeout(function() {
+        runtime.timer = null;
+        load(true);
+      }, 800);
+    }
+    function bind(api) {
+      if (typeof api.subscribe === "function") {
+        runtime.off = api.subscribe(function(payload) {
+          var event = payload && payload.event;
+          if (EVENTS.indexOf(event) < 0) return;
+          if (typeof document !== "undefined" && document.visibilityState && document.visibilityState !== "visible") {
+            runtime.pending = true;
+            return;
+          }
+          schedule();
+        });
+      }
+      if (typeof document !== "undefined" && !runtime.visBound) {
+        runtime.visBound = true;
+        document.addEventListener("visibilitychange", function() {
+          if (document.visibilityState === "visible" && runtime.pending) {
+            runtime.pending = false;
+            schedule();
+          }
+        });
+      }
+    }
+    function unbind() {
+      if (typeof runtime.off === "function") runtime.off();
+      runtime.off = null;
+      if (runtime.timer) clearTimeout(runtime.timer);
+      runtime.timer = null;
+    }
+    function ensure(api) {
+      if (!api || typeof api.call !== "function") return;
+      if (runtime.api !== api) {
+        runtime.api = api;
+        unbind();
+        bus.set({ data: null, error: "", loading: true });
+        bind(api);
+        loadConfig();
+        return;
+      }
+      if (!get().ready) {
+        loadConfig();
+        return;
+      }
+      if (!get().data && !get().loading && !get().error) load(false);
+    }
+    function refresh() {
+      return load(false);
+    }
+    function setRange(key) {
+      bus.set({ range: RANGES.indexOf(key) >= 0 ? key : "30d", rangePinned: true, custom: null });
+      return load(false);
+    }
+    function setCustom(next) {
+      var from = next && next.from || "";
+      var to = next && next.to || "";
+      bus.set({ custom: { from, to } });
+      if (!from && !to || from && to && from <= to) return load(false);
+      return Promise.resolve();
+    }
+    function clearCustom() {
+      bus.set({ custom: null });
+      return load(false);
+    }
+    function reset() {
+      unbind();
+      runtime.api = null;
+      runtime.seq = 0;
+      runtime.cfgLoading = false;
+      runtime.pending = false;
+      bus.set(seed());
+    }
+    function useSnapshot(React2) {
+      return busLib.useSnapshot(React2, bus);
+    }
+    module2.exports = {
+      RANGES,
+      CFG_FALLBACK,
+      bus,
+      get,
+      subscribe,
+      ensure,
+      load,
+      refresh,
+      setRange,
+      setCustom,
+      clearCustom,
+      reset,
+      topOf,
+      rangeOf,
+      useSnapshot
+    };
+  }
+});
+
+// packages/addons/tags/client/stats/spec.cjs
+var require_spec = __commonJS({
+  "packages/addons/tags/client/stats/spec.cjs"(exports2, module2) {
+    "use strict";
+    var SPEC = {
+      wide: {
+        key: "wide",
+        shellClass: "wbg-stats-wide",
+        layout: "two",
+        kpiClass: "wbg-kpis wbg-kpis-4",
+        histHeight: 0,
+        trendHeight: 0,
+        donutLegendBottom: false,
+        staleCols: ["name", "count", "lastUsedAt"],
+        recentCols: ["name", "count", "lastUsedAt"]
+      },
+      mid: {
+        key: "mid",
+        shellClass: "wbg-stats-mid",
+        layout: "flow",
+        kpiClass: "wbg-kpis wbg-kpis-4",
+        histHeight: 0,
+        trendHeight: 0,
+        donutLegendBottom: false,
+        staleCols: ["name", "count", "lastUsedAt"],
+        recentCols: ["name", "count", "lastUsedAt"]
+      },
+      compact: {
+        key: "compact",
+        shellClass: "wbg-stats-compact",
+        layout: "flow",
+        kpiClass: "wbg-kpis wbg-kpis-2",
+        histHeight: 120,
+        trendHeight: 180,
+        donutLegendBottom: true,
+        // ≤759 只留「名称 + 至多 2 个数值列」；近期新增按 69 §3.4 留名称 + 使用数。
+        staleCols: ["name", "count"],
+        recentCols: ["name", "count"]
+      },
+      narrow: {
+        key: "narrow",
+        shellClass: "wbg-stats-narrow",
+        layout: "flow",
+        kpiClass: "wbg-kpis wbg-kpis-2",
+        histHeight: 120,
+        trendHeight: 140,
+        donutLegendBottom: true,
+        // ≤519：沉睡标签按 69 §4.3 线框留「标签名 + 闲置天数」，近期新增留「标签名 + 使用数」。
+        staleCols: ["name", "idleDays"],
+        recentCols: ["name", "count"]
+      }
+    };
+    module2.exports = { SPEC };
   }
 });
 
@@ -188,7 +493,8 @@ var require_stats = __commonJS({
     var React2 = require("react");
     var h2 = React2.createElement;
     var charts = require_charts();
-    var configClient = require_config_client();
+    var statsStore = require_store();
+    var SPEC = require_spec().SPEC;
     var TopTags = require_top_tags().TopTags;
     var COPY = {
       zh: {
@@ -239,6 +545,8 @@ var require_stats = __commonJS({
         colCount: "\u4F7F\u7528\u6B21\u6570",
         colLast: "\u6700\u8FD1\u4F7F\u7528",
         colShare: "\u5360\u6BD4",
+        colIdle: "\u95F2\u7F6E",
+        idleUnit: "\u5929",
         never: "\u4ECE\u672A\u4F7F\u7528",
         noStale: "\u6CA1\u6709\u6C89\u7761\u6807\u7B7E",
         noRecent: "\u8FD8\u6CA1\u6709\u4F7F\u7528\u8BB0\u5F55",
@@ -296,6 +604,8 @@ var require_stats = __commonJS({
         colCount: "Uses",
         colLast: "Last used",
         colShare: "Share",
+        colIdle: "Idle",
+        idleUnit: "d",
         never: "Never",
         noStale: "No stale tags",
         noRecent: "No usage yet",
@@ -306,43 +616,35 @@ var require_stats = __commonJS({
         typeOther: "Other"
       }
     };
-    var RANGES = ["7d", "30d", "90d", "365d", "all"];
-    var CFG_FALLBACK = { "stats.range": "30d", "stats.top": 10, "stats.showKpi": true };
-    function TagsStatsView(props) {
-      var lang = props.lang === "en" ? "en" : "zh";
-      var cfg = configClient.useConfig(props.api, "tags", CFG_FALLBACK);
-      if (!cfg.ready) {
-        return h2("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
-      }
-      return h2(TagsStatsBody, Object.assign({}, props, { cfg: cfg.values }));
-    }
+    var DAY = 864e5;
     function TagsStatsBody(props) {
       var lang = props.lang === "en" ? "en" : "zh";
       var t = COPY[lang];
       var api = props.api;
-      var cfg = props.cfg || {};
-      var cfgRange = RANGES.indexOf(cfg["stats.range"]) >= 0 ? cfg["stats.range"] : "30d";
-      var cfgTop = Math.floor(Number(cfg["stats.top"]));
-      if (!(cfgTop >= 5)) cfgTop = 10;
-      if (cfgTop > 100) cfgTop = 100;
+      var opts = props.shellOpts || SPEC.wide;
+      var ch = React2.useMemo(function() {
+        return charts.makeCharts("wbg");
+      }, []);
+      var snap = statsStore.useSnapshot(React2);
+      React2.useEffect(function() {
+        statsStore.ensure(api);
+      }, [api]);
+      var cfg = snap.cfg || {};
       var cfgSections = Array.isArray(cfg["stats.sections"]) ? cfg["stats.sections"] : null;
       function sectionOn(key) {
         return !cfgSections || cfgSections.indexOf(key) >= 0;
       }
-      var ch = React2.useMemo(function() {
-        return charts.makeCharts("wbg");
-      }, []);
-      var rangePair = React2.useState(cfgRange);
-      var range = rangePair[0], setRange = rangePair[1];
-      var dataPair = React2.useState(null);
-      var data = dataPair[0], setData = dataPair[1];
-      var errPair = React2.useState("");
-      var err = errPair[0], setErr = errPair[1];
-      var loadPair = React2.useState(true);
-      var loading = loadPair[0], setLoading = loadPair[1];
-      var req = React2.useRef(0);
-      var customPair = React2.useState(null);
-      var custom = customPair[0], setCustom = customPair[1];
+      var data = snap.data;
+      var err = snap.error;
+      var loading = snap.loading;
+      var custom = snap.custom || {};
+      var customFrom = custom.from || "";
+      var customTo = custom.to || "";
+      var customOk = !!(customFrom && customTo && customFrom <= customTo);
+      var customHint = "";
+      if (!customOk && (customFrom || customTo)) {
+        customHint = customFrom && customTo ? t.rangeInvalid : t.rangeIncomplete;
+      }
       var todayDay = React2.useMemo(function() {
         var d = /* @__PURE__ */ new Date();
         function p(n) {
@@ -350,75 +652,40 @@ var require_stats = __commonJS({
         }
         return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
       }, []);
-      var customFrom = custom && custom.from ? custom.from : "";
-      var customTo = custom && custom.to ? custom.to : "";
-      var customOk = !!(customFrom && customTo && customFrom <= customTo);
-      var customHint = "";
-      if (!customOk && (customFrom || customTo)) {
-        customHint = customFrom && customTo ? t.rangeInvalid : t.rangeIncomplete;
-      }
-      var load = React2.useCallback(function(silent) {
-        if ((customFrom || customTo) && !customOk) return Promise.resolve();
-        var id = ++req.current;
-        if (!silent) setLoading(true);
-        var args = { top: cfgTop, topTagsLimit: 100 };
-        if (customOk) {
-          args.from = customFrom;
-          args.to = customTo;
-        } else {
-          args.range = range;
-        }
-        return Promise.resolve(api.call("tags.statsReport", args)).then(function(r) {
-          return r && r.result !== void 0 ? r.result : r;
-        }).then(function(d) {
-          if (id === req.current) {
-            setData(d);
-            setErr("");
-          }
-        }).catch(function(e) {
-          if (id === req.current) setErr(String(e && e.message || e || "load failed"));
-        }).then(function() {
-          if (id === req.current) setLoading(false);
-        });
-      }, [api, range, customOk, customFrom, customTo, cfgTop]);
-      React2.useEffect(function() {
-        load(false);
-      }, [load]);
-      React2.useEffect(function() {
-        if (!api || typeof api.subscribe !== "function") return void 0;
-        var timer = null;
-        var pending = false;
-        var off = api.subscribe(function(payload) {
-          var ev = payload && payload.event;
-          if (ev !== "tags-changed" && ev !== "tasks-changed" && ev !== "sites-changed" && ev !== "storage-changed") return;
-          if (typeof document !== "undefined" && document.visibilityState && document.visibilityState !== "visible") {
-            pending = true;
-            return;
-          }
-          if (timer) clearTimeout(timer);
-          timer = setTimeout(function() {
-            load(true);
-          }, 800);
-        });
-        function onVisible() {
-          if (typeof document !== "undefined" && document.visibilityState === "visible" && pending) {
-            pending = false;
-            load(true);
-          }
-        }
-        if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisible);
-        return function() {
-          if (timer) clearTimeout(timer);
-          if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
-          if (typeof off === "function") off();
-        };
-      }, [api, load]);
-      var options = RANGES.map(function(key) {
+      var options = statsStore.RANGES.map(function(key) {
         return { key, label: t["range" + (key === "all" ? "All" : key.replace("d", ""))] };
       });
-      var children = [];
-      if (!data && loading) children.push(h2(ch.Skeleton, { key: "sk" }));
-      if (!data && !loading && err) children.push(h2(ch.Card, { key: "err", span: 12 }, h2(ch.Empty, { text: t.loadFail })));
+      function listColumn(key) {
+        if (key === "count") return { key: "count", label: t.colCount, num: true };
+        if (key === "lastUsedAt") {
+          return {
+            key: "lastUsedAt",
+            label: t.colLast,
+            render: function(row) {
+              return row.lastUsedAt ? ch.dateText(row.lastUsedAt) : t.never;
+            }
+          };
+        }
+        if (key === "idleDays") {
+          return {
+            key: "idleDays",
+            label: t.colIdle,
+            num: true,
+            render: function(row) {
+              if (!row.lastUsedAt) return t.never;
+              var days = Math.floor((Date.now() - Number(row.lastUsedAt)) / DAY);
+              return (days > 0 ? days : 0) + " " + t.idleUnit;
+            }
+          };
+        }
+        return { key: "name", label: t.colName, className: "wbg-c-name" };
+      }
+      function columnsOf(keys) {
+        return (keys || ["name"]).map(listColumn);
+      }
+      var nodes = {};
+      if (!data && loading) nodes.sk = h2(ch.Skeleton, { key: "sk" });
+      if (!data && !loading && err) nodes.err = h2(ch.Card, { key: "err", span: 12 }, h2(ch.Empty, { text: t.loadFail }));
       if (data && data.totals) {
         var totals = data.totals;
         var rates = data.rates || {};
@@ -443,9 +710,9 @@ var require_stats = __commonJS({
           var items = Number(x.items) || 0;
           return lang === "en" ? (typeName[x.key] || x.label) + " " + x.mappings + " links, " + items + " objects" : (typeName[x.key] || x.label) + " " + x.mappings + " \u6761\u5173\u8054\uFF0C" + items + " \u4E2A\u5BF9\u8C61";
         }).join(lang === "en" ? "; " : "\uFF1B");
-        children.push(h2(
+        nodes.kpi = h2(
           "div",
-          { key: "kpi", className: "wbg-kpis" },
+          { key: "kpi", className: opts.kpiClass || "wbg-kpis" },
           h2(ch.Kpi, { label: t.tags, value: totals.tags, hint: t.current, lang }),
           h2(ch.Kpi, { label: t.used, value: totals.used, hint: ch.pct(rates.usedRatio) + " " + t.ofTotal, tone: "ok", lang }),
           h2(ch.Kpi, { label: t.mappings, value: totals.mappings, hint: t.current, lang }),
@@ -454,16 +721,16 @@ var require_stats = __commonJS({
           h2(ch.Kpi, { label: t.newTags, value: totals.newTags, hint: t.inRange, lang }),
           h2(ch.Kpi, { label: t.newMappings, value: totals.newMappings, hint: t.inRange, lang }),
           h2(ch.Kpi, { label: t.stale, value: data.lists && data.lists.stale ? data.lists.stale.length : 0, hint: t.current, lang })
-        ));
+        );
         if (totals.tags === 0) {
-          children.push(h2(ch.Card, { key: "empty", span: 12 }, h2(ch.Empty, { text: t.noData })));
+          nodes.empty = h2(ch.Card, { key: "empty", span: 12 }, h2(ch.Empty, { text: t.noData }));
         } else {
-          children.push(h2(
+          nodes.usage = h2(
             ch.Card,
             { key: "usage", span: 6, title: t.usage, note: t.usageNote },
-            h2(ch.Histogram, { data: usageData, lang, color: ch.colors[0] })
-          ));
-          children.push(h2(TopTags, {
+            h2(ch.Histogram, { data: usageData, lang, color: ch.colors[0], height: opts.histHeight || void 0 })
+          );
+          nodes.top = h2(TopTags, {
             key: "top",
             rows: (data.rankings && data.rankings.topTags || []).slice(0, 100),
             total: totals.tags,
@@ -471,8 +738,8 @@ var require_stats = __commonJS({
             onSelect: function(row) {
               if (props.onNavigate) props.onNavigate("tags", { text: row.name });
             }
-          }));
-          children.push(h2(
+          });
+          nodes.types = h2(
             ch.Card,
             { key: "types", span: 4, title: t.types, note: t.typesNote },
             h2(ch.Donut, {
@@ -480,114 +747,165 @@ var require_stats = __commonJS({
               total: totals.mappings,
               lang,
               centerLabel: t.mappings,
-              aria: donutAria
+              aria: donutAria,
+              legendBottom: !!opts.donutLegendBottom
             })
-          ));
-          children.push(h2(
+          );
+          nodes.trend = h2(
             ch.Card,
             { key: "trend", span: 8, title: t.trend, note: t.trendNote },
             h2(ch.Trend, {
               data: data.trend || [],
               lang,
+              height: opts.trendHeight || void 0,
               series: [
                 { key: "tags", label: t.newTagSeries, color: ch.colors[0] },
                 { key: "mappings", label: t.newMapSeries, color: ch.colors[1] }
               ]
             })
-          ));
-          children.push(h2(
+          );
+          nodes.stale = h2(
             ch.Card,
             { key: "stale", span: 6, title: t.stale, note: t.staleNote },
             h2(ch.DataTable, {
               rows: data.lists && data.lists.stale || [],
               lang,
               empty: t.noStale,
-              columns: [
-                { key: "name", label: t.colName },
-                { key: "count", label: t.colCount, num: true },
-                { key: "lastUsedAt", label: t.colLast, render: function(r) {
-                  return r.lastUsedAt ? ch.dateText(r.lastUsedAt) : t.never;
-                } }
-              ]
+              columns: columnsOf(opts.staleCols)
             })
-          ));
-          children.push(h2(
+          );
+          nodes.recent = h2(
             ch.Card,
             { key: "recent", span: 6, title: t.recent, note: t.recentNote },
             h2(ch.DataTable, {
               rows: data.lists && data.lists.recent || [],
               lang,
               empty: t.noRecent,
-              columns: [
-                { key: "name", label: t.colName },
-                { key: "count", label: t.colCount, num: true },
-                { key: "lastUsedAt", label: t.colLast, render: function(r) {
-                  return ch.dateText(r.lastUsedAt);
-                } }
-              ]
+              columns: columnsOf(opts.recentCols)
             })
-          ));
+          );
         }
-        children.push(h2(ch.Warnings, { key: "warn", items: data.warnings || [] }));
+        nodes.warn = h2(ch.Warnings, { key: "warn", items: data.warnings || [] });
       }
-      children = children.filter(function(node) {
-        var k = node && node.key;
-        if (!k || k === "sk" || k === "err" || k === "warn" || k === "empty") return true;
-        if (k === "kpi") return cfg["stats.showKpi"] !== false;
-        return sectionOn(k);
+      function visible(key) {
+        var node = nodes[key];
+        if (!node) return null;
+        if (key === "kpi") return cfg["stats.showKpi"] !== false ? node : null;
+        if (key === "sk" || key === "err" || key === "empty" || key === "warn") return node;
+        return sectionOn(key) ? node : null;
+      }
+      var rootClass = "wbg-stats" + (opts.shellClass ? " " + opts.shellClass : "");
+      var head = h2(ch.RangeSwitch, {
+        options,
+        value: customFrom || customTo ? null : snap.range,
+        onChange: function(key) {
+          statsStore.setRange(key);
+        },
+        custom: { from: customFrom, to: customTo },
+        onCustomChange: function(next) {
+          statsStore.setCustom(next);
+        },
+        onCustomClear: function() {
+          statsStore.clearCustom();
+        },
+        customHint,
+        today: todayDay,
+        fromLabel: t.rangeFrom,
+        toLabel: t.rangeTo,
+        clearLabel: t.rangeClear,
+        customAria: t.rangeCustom,
+        onRefresh: function() {
+          statsStore.refresh();
+        },
+        loading,
+        generatedAt: data && data.generatedAt,
+        refreshLabel: t.refresh,
+        timeLabel: t.asOf
       });
+      var errBar = err && data ? h2(ch.ErrorBar, { message: err, onRetry: function() {
+        statsStore.refresh();
+      }, retryLabel: t.retry }) : null;
+      if (opts.layout === "two") {
+        var main = ["sk", "err", "empty", "usage", "types", "trend", "stale", "recent", "warn"].map(visible).filter(Boolean);
+        return h2(
+          "div",
+          { className: rootClass, "data-wb-layout": opts.key },
+          head,
+          errBar,
+          h2("div", { className: "wbg-sgrid" }, visible("kpi")),
+          h2(
+            "div",
+            { className: "wbg-stats-columns" },
+            visible("top") ? h2("div", { className: "wbg-top-column" }, visible("top")) : null,
+            h2("div", { className: "wbg-sgrid wbg-stats-main" }, main)
+          )
+        );
+      }
+      var flow = ["kpi", "sk", "err", "empty", "top", "usage", "types", "trend", "stale", "recent", "warn"].map(visible).filter(Boolean);
       return h2(
         "div",
-        { className: "wbg-stats" },
-        h2(ch.RangeSwitch, {
-          options,
-          value: customFrom || customTo ? null : range,
-          onChange: function(key) {
-            setCustom(null);
-            setRange(key);
-          },
-          custom: { from: customFrom, to: customTo },
-          onCustomChange: function(next) {
-            setCustom({ from: next.from || "", to: next.to || "" });
-          },
-          onCustomClear: function() {
-            setCustom(null);
-          },
-          customHint,
-          today: todayDay,
-          fromLabel: t.rangeFrom,
-          toLabel: t.rangeTo,
-          clearLabel: t.rangeClear,
-          customAria: t.rangeCustom,
-          onRefresh: function() {
-            load(false);
-          },
-          loading,
-          generatedAt: data && data.generatedAt,
-          refreshLabel: t.refresh,
-          timeLabel: t.asOf
-        }),
-        err && data ? h2(ch.ErrorBar, { message: err, onRetry: function() {
-          load(false);
-        }, retryLabel: t.retry }) : null,
-        h2("div", { className: "wbg-sgrid" }, children.filter(function(node) {
-          return node.key === "kpi";
-        })),
-        h2(
-          "div",
-          { className: "wbg-stats-columns" },
-          children.some(function(node) {
-            return node.key === "top";
-          }) ? h2("div", { className: "wbg-top-column" }, children.filter(function(node) {
-            return node.key === "top";
-          })) : null,
-          h2("div", { className: "wbg-sgrid wbg-stats-main" }, children.filter(function(node) {
-            return node.key !== "top" && node.key !== "kpi";
-          }))
-        )
+        { className: rootClass, "data-wb-layout": opts.key },
+        head,
+        errBar,
+        h2("div", { className: "wbg-sgrid wbg-stats-flow" }, flow)
       );
     }
-    module2.exports = { TagsStatsView };
+    function TagsStatsView(props) {
+      return TagsStatsBody(Object.assign({}, props, { shellOpts: SPEC.wide }));
+    }
+    module2.exports = { TagsStatsView, TagsStatsBody };
+  }
+});
+
+// packages/addons/tags/client/views/stats/wide.cjs
+var require_wide = __commonJS({
+  "packages/addons/tags/client/views/stats/wide.cjs"(exports2, module2) {
+    "use strict";
+    var statsView = require_stats();
+    var SPEC = require_spec().SPEC;
+    function TagsStatsWide(props) {
+      return statsView.TagsStatsBody(Object.assign({}, props, { shellOpts: SPEC.wide }));
+    }
+    module2.exports = TagsStatsWide;
+  }
+});
+
+// packages/addons/tags/client/views/stats/mid.cjs
+var require_mid = __commonJS({
+  "packages/addons/tags/client/views/stats/mid.cjs"(exports2, module2) {
+    "use strict";
+    var statsView = require_stats();
+    var SPEC = require_spec().SPEC;
+    function TagsStatsMid(props) {
+      return statsView.TagsStatsBody(Object.assign({}, props, { shellOpts: SPEC.mid }));
+    }
+    module2.exports = TagsStatsMid;
+  }
+});
+
+// packages/addons/tags/client/views/stats/compact.cjs
+var require_compact = __commonJS({
+  "packages/addons/tags/client/views/stats/compact.cjs"(exports2, module2) {
+    "use strict";
+    var statsView = require_stats();
+    var SPEC = require_spec().SPEC;
+    function TagsStatsCompact(props) {
+      return statsView.TagsStatsBody(Object.assign({}, props, { shellOpts: SPEC.compact }));
+    }
+    module2.exports = TagsStatsCompact;
+  }
+});
+
+// packages/addons/tags/client/views/stats/narrow.cjs
+var require_narrow = __commonJS({
+  "packages/addons/tags/client/views/stats/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var statsView = require_stats();
+    var SPEC = require_spec().SPEC;
+    function TagsStatsNarrow(props) {
+      return statsView.TagsStatsBody(Object.assign({}, props, { shellOpts: SPEC.narrow }));
+    }
+    module2.exports = TagsStatsNarrow;
   }
 });
 
@@ -1351,7 +1669,10 @@ var h = React.createElement;
   }
   var React2 = require("react");
   var h2 = React2.createElement;
-  var statsView = require_stats();
+  var TagsStatsWide = require_wide();
+  var TagsStatsMid = require_mid();
+  var TagsStatsCompact = require_compact();
+  var TagsStatsNarrow = require_narrow();
   var configClient = require_config_client();
   var icons = require_icons2(), ICONS = icons.ICONS, Icon2 = icons.Icon, tabIcon = icons.tabIcon;
   var COPY = {
@@ -2001,10 +2322,21 @@ var h = React.createElement;
   }
   host.registerAddon({
     id: "wb-addon-tags",
-    version: "1.10.12",
+    version: "1.10.13",
     icon: ICONS.tag,
     views: [
-      { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: statsView.TagsStatsView },
+      // 断点宽→窄书写，最窄一档放最后：同分后写者胜（见 UI 规范与 vault 0.9.4 事故）。
+      {
+        id: "stats",
+        icon: tabIcon("chart"),
+        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        component: TagsStatsWide,
+        display: [
+          { id: "mid", when: { maxWidth: 899 }, component: TagsStatsMid },
+          { id: "compact", when: { maxWidth: 759 }, component: TagsStatsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: TagsStatsNarrow }
+        ]
+      },
       { id: "tags", icon: tabIcon("tags"), title: { zh: "\u8BB0\u5F55", en: "Records" }, component: TagsView }
     ]
   });

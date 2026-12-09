@@ -1,7 +1,16 @@
 # 标签插件 CHANGELOG
 
-> 包名：`dsh-workbench-tags`；当前版本：1.10.12 `package.json` 为准）。
+> 包名：`dsh-workbench-tags`；当前版本：1.10.13 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.10.13 — 2026-12-09
+
+- 统计页按尺寸段拆 mid / compact / narrow 三壳（断点 899 / 759 / 519），两栏布局只留给宽档：
+  新增 `client/stats/{bus,spec,store}.cjs` 与 `client/views/stats/{wide,mid,compact,narrow}.cjs`，
+  `client/views/stats.cjs` 收敛为 240 行纯正文。compact/narrow 的 KPI 压成两列，narrow 的
+  Top 榜在卡内滚动（`min(48vh,420px)`）、沉睡表只留 `[名称, 未使用天数]`。
+- 图表配色全部改走 `--wb-*` 主题 token，不再自写色值；查询配置的 `readConfig` ttl 传 0，
+  避免读到记录页写入的空配置缓存。
 
 ## 1.10.12 — 2026-12-07
 

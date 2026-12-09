@@ -13,7 +13,11 @@ var h = React.createElement;
   }
   var React = require("react");
   var h = React.createElement;
-  var statsView = require("./views/stats.cjs");
+  // 统计页按尺寸段拆壳：宽档兜底，其余三档由 display 变体在断点处接管。
+  var TagsStatsWide = require("./views/stats/wide.cjs");
+  var TagsStatsMid = require("./views/stats/mid.cjs");
+  var TagsStatsCompact = require("./views/stats/compact.cjs");
+  var TagsStatsNarrow = require("./views/stats/narrow.cjs");
   // 配置统一从宿主配置中心读取，不再有插件自带的配置视图。
   var configClient = require("../../lib/config-client.cjs");
 
@@ -520,7 +524,16 @@ var h = React.createElement;
     version: __ADDON_VERSION__,
     icon: ICONS.tag,
     views: [
-      { id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: statsView.TagsStatsView },
+      // 断点宽→窄书写，最窄一档放最后：同分后写者胜（见 UI 规范与 vault 0.9.4 事故）。
+      {
+        id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" },
+        component: TagsStatsWide,
+        display: [
+          { id: "mid", when: { maxWidth: 899 }, component: TagsStatsMid },
+          { id: "compact", when: { maxWidth: 759 }, component: TagsStatsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: TagsStatsNarrow },
+        ],
+      },
       { id: "tags", icon: tabIcon("tags"), title: { zh: "记录", en: "Records" }, component: TagsView },
     ],
   });
