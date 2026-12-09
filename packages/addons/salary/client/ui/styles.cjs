@@ -370,4 +370,6 @@ module.exports = BASE.concat(
   // 窄档整屏弹窗（overlay 的 sheet 模式）与筛选面板底部抽屉的共享样式，必须一并注入，
   // 否则「铺满整屏」只剩九成高度、抽屉抓手与安全区也丢失。
   [require("../../../lib/overlay.cjs").sheetStyles, require("../../../lib/sheet.cjs").styles, require("../../../lib/panel-host.cjs").styles],
+  // 窄屏 v2 的形态类（月份条/三数汇总/账单就地展开/快捷记账底条）与它们用到的共享件样式。
+  require("./v2-styles.cjs"),
 ).join("\n");

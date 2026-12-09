@@ -9,12 +9,12 @@
 
 | 模块 | 设计稿 | 状态 | 备注 |
 | --- | --- | --- | --- |
-| tasks | [tasks.md](./tasks.md) | 已产出（待评审） | 以 62 为底，按 70 的 8 问重写；保留“屏 + 面板栈”中有效的部分 |
+| tasks | [tasks.md](./tasks.md) | 已完成 | 四档真分化（pad 三栏 / compact 双层 / narrow 单流 / short 压缩）；屏栈、面板栈、分区折叠、分步新建都在壳之上 |
 | mail | [mail.md](./mail.md) | 已完成 | 列表 / 阅读两页 push；写信全屏；三档列数真实分化 |
 | sites | [sites.md](./sites.md) | 已产出（待评审） | 站点卡三层；目录整屏 push；stats 补窄/短档 |
-| vault | [vault.md](./vault.md) | 待产出 | 锁层优先；详情 full 防肩窥；复制是首屏主操作 |
-| salary | [salary.md](./salary.md) | 待产出 | 金额优先；390px 金额 KPI 两列；三步录入全屏 |
-| tags | [tags.md](./tags.md) | 待产出 | 零 full 表单；只有引用列表 push |
+| vault | [vault.md](./vault.md) | 已完成 | 锁定态独立整屏；单列三屏 push；点按才显密码 |
+| salary | [salary.md](./salary.md) | 已产出（待评审） | 月份条 + 当月三数；卡片就地展开并直编实发；底条记一笔；四档 = 压缩表 / 表格 / 双列卡 / 单列卡 |
+| tags | [tags.md](./tags.md) | 已产出（待评审） | 三字段全就地；只有完整引用列表 push；三档 = 单列卡 / 双列卡 / 紧凑表 + 侧栏 |
 | message | [message.md](./message.md) | 待产出 | 展开即已读；没有独立详情页 |
 | contacts | [contacts.md](./contacts.md) | 待产出 | 详情首屏是动作区；多值字段一项一行 |
 | storage | [storage.md](./storage.md) | 待产出 | 数量就地编辑；步进器是主平面的一部分 |

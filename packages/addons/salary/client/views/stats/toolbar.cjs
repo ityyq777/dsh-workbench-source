@@ -1,6 +1,7 @@
 "use strict";
 /**
- * 统计页工具条：桌面/中档一行摆齐口径与年份，小尺寸只留标题、年份与「⋯」。
+ * 统计页工具条：桌面/中档一行摆齐口径与年份，小尺寸只留标题、年份与「口径」。
+ * 窄档的口径入口必须常驻：口径决定所有图表的含义，不能藏进「⋯」二级菜单。
  *
  * 两种摆法对应两种壳结构，不靠宽度判断在同一个函数里切换。
  */
@@ -33,7 +34,7 @@ function topbar(h, C, ctrl, drawers) {
   return h("div", { className: "wbsal-topbar" },
     h("div", { className: "wbsal-topbar-title" }, "工资统计"),
     h(C.Btn, { h: h, className: "wbsal-topbar-year", onClick: drawers.openYearPanel, "aria-label": "选择年份" }, year + " 年 ▾"),
-    h(C.Btn, { h: h, className: "wbsal-topbar-more", onClick: drawers.openCaliberPanel, "aria-label": "统计口径" }, "⋯"));
+    h(C.Btn, { h: h, className: "wbsal-topbar-more", onClick: drawers.openCaliberPanel, "aria-label": "统计口径" }, "口径"));
 }
 
 module.exports = { render: render, topbar: topbar };

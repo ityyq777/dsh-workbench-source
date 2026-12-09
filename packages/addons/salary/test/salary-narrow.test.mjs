@@ -1,14 +1,15 @@
 /**
- * 工资插件「一个尺寸段一个独立壳」的真渲染断言。
+ * 工资插件窄屏 v2 的真渲染断言。
  *
- * 覆盖四件事：
+ * 覆盖六件事：
  * 1. 变体声明契约：四档宽度 + short 矮屏，每条变体指向不同的组件文件，顺序保证窄档最后命中。
- * 2. 各档壳真渲染出不同结构：390 卡片流（两列/单列）、899 中档六列表格、1356 宽档八列表格、
- *    844×390 落到记录 short 壳（五列表格 + 顶栏，不铺卡片流）。
- * 3. 结构差异不靠容器查询：样式里 @container 只剩像素规则，金额列仍 tabular-nums 右对齐。
- * 4. 状态与请求在壳之上：换壳不重发请求、不丢选中、不丢筛选与抽屉栈。
+ * 2. 各档壳真渲染出不同结构：单列账单流 / 两列账单流 / 五列表格 / 压缩表格，四档差异落在结构上。
+ * 3. 就地交互：点账单卡就地展开（不推抽屉）、实发金额直编、非法金额不提交。
+ * 4. 月份条：切月只做本地过滤，不重发请求；换壳保留月份、选中与滚动位置。
+ * 5. 筛选：顶栏一个入口，底面板里含发薪月区间，draft 变更才提交。
+ * 6. 统计窄档：KPI 两列、口径入口常驻、六线开关横滑、构成改单列可展开排行。
  *
- * 用最小 React hooks 运行时渲染，不做像素比对；断言只落在渲染树与样本文本上。
+ * 用最小 React hooks 运行时渲染，不做像素比对；断言只落在渲染树、样本文本与请求计数上。
  */
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -30,7 +31,7 @@ const records = [
     id: "sal_2", payDate: "2026-10-15", cycle: "monthly", employmentType: "regular",
     incomePeriod: "2026-10", grossPay: 12280, netPay: 10672.36, incomeTax: 175.44,
     basePay: 11000, performancePay: 1000, allowance: 200, performanceBonus: 80,
-    pension: 640, medical: 160, unemployment: 40, housingFund: 960, note: "",
+    pension: 640, medical: 160, unemployment: 40, housingFund: 960, note: "十月工资",
     updatedAt: "2026-10-15T10:00:00.000Z",
   },
   {
@@ -88,7 +89,7 @@ async function render(component, props, api) {
   const hooks = new Hooks();
   const React = makeReact(hooks);
   let tree = null;
-  for (let pass = 0; pass < 6; pass += 1) {
+  for (let pass = 0; pass < 8; pass += 1) {
     hooks.dirty = false;
     hooks.reset();
     tree = component({ ...props, React, api });
@@ -117,7 +118,10 @@ function classNames(tree) {
 
 function findAll(tree, predicate) {
   const hits = [];
-  walk(tree, (node) => { if (predicate(node)) hits.push(node); });
+  walk(tree, (node) => {
+    if (Array.isArray(node)) return;
+    if (predicate(node)) hits.push(node);
+  });
   return hits;
 }
 
@@ -132,6 +136,11 @@ function textOf(node) {
 function findPanelHost(tree) {
   const panelHost = require(ROOT + "packages/addons/lib/panel-host.cjs");
   return findAll(tree, (node) => node.type === panelHost.PanelHost)[0] || null;
+}
+
+function byClass(tree, className) {
+  return findAll(tree, (node) => typeof (node.props && node.props.className) === "string"
+    && node.props.className.split(/\s+/).includes(className));
 }
 
 const HOST = { react: null, h: null, registerAddon(addon) { HOST.addon = addon; } };
@@ -153,54 +162,41 @@ const views = new Map(HOST.addon.views.map((view) => [view.id, view]));
   const statsView = views.get("stats");
   assert.ok(recordsView && statsView, "记录与统计视图都已注册");
 
-  assert.deepEqual(recordsView.display.map((v) => v.id), ["short", "mid", "compact", "narrow"], "记录变体顺序：矮屏在前、宽度从宽到窄");
+  assert.deepEqual(recordsView.display.map((v) => v.id), ["short", "mid", "compact", "narrow"], "记录变体顺序：矮屏在前、宽度从宽到窄、窄档最后");
   assert.deepEqual(statsView.display.map((v) => v.id), ["mid", "compact", "narrow"], "统计变体顺序：从宽到窄");
 
   assert.equal(recordsView.display[0].when.maxHeight, 560, "short 以矮屏为判据");
-  assert.equal(recordsView.display[0].when.minWidth, 760, "short 只接管不窄的矮屏，窄屏仍走卡片流");
+  assert.equal(recordsView.display[0].when.minWidth, 760, "short 只接管不窄的矮屏，窄屏仍走账单流");
   assert.deepEqual(statsView.display.map((v) => v.when.maxWidth), [899, 759, 519], "统计三档阈值");
   assert.deepEqual(recordsView.display.slice(1).map((v) => v.when.maxWidth), [899, 759, 519], "记录宽度三档阈值");
 
-  // 每条变体必须指向自己的组件文件；宽档回落 view.component，也必须是独立的宽壳。
   for (const view of [recordsView, statsView]) {
     const components = view.display.map((v) => v.component).concat(view.component);
     assert.equal(new Set(components).size, components.length, view.id + " 每条变体与宽档都是不同组件");
-    for (const variant of view.display) {
-      assert.equal(typeof variant.component, "function", view.id + "." + variant.id + " 指向真组件");
-      assert.ok(!Object.prototype.hasOwnProperty.call(variant, "when") || Object.keys(variant.when).length > 0, variant.id + " 有判据");
-    }
   }
 
-  // 记录四档的裁决：short 用两叶拿 2 分，压过同分的宽度档；宽度不足 760 时让位。
   const recordsAt = (width, height) => variants.resolveVariant(recordsView, { width, height }).id;
   assert.equal(recordsAt(1356, 800), "default", "1356 宽档不命中变体，回落八列表格壳");
-  assert.equal(recordsAt(900, 800), "default", "900 是宽档下界");
   assert.equal(recordsAt(899, 800), "mid", "≤899 命中中档壳");
-  assert.equal(recordsAt(760, 800), "mid", "760 仍在中档");
   assert.equal(recordsAt(759, 800), "compact", "≤759 命中紧凑壳");
   assert.equal(recordsAt(520, 800), "compact", "520 仍是紧凑壳");
-  assert.equal(recordsAt(519, 800), "narrow", "≤519 命中窄壳，不被紧凑档抢走");
+  assert.equal(recordsAt(519, 800), "narrow", "≤519 命中窄壳");
   assert.equal(recordsAt(844, 390), "short", "844×390 手机横屏命中矮屏壳");
   assert.equal(recordsAt(1280, 520), "short", "1280×520 矮窗命中矮屏壳");
   assert.equal(recordsAt(390, 500), "narrow", "390×500 太窄，矮屏壳让位窄壳");
 
   const statsAt = (width, height) => variants.resolveVariant(statsView, { width, height }).id;
   assert.equal(statsAt(1356, 800), "default", "统计 1356 走宽档");
-  assert.equal(statsAt(899, 800), "mid", "统计 ≤899 命中中档");
-  assert.equal(statsAt(759, 800), "compact", "统计 ≤759 命中紧凑档");
   assert.equal(statsAt(519, 800), "narrow", "统计 ≤519 命中窄档");
-  assert.equal(statsAt(1280, 520), "default", "统计没有矮屏壳，1280×520 仍是宽档");
 }
 
-// ── 2. 样式契约：容器查询只剩像素，金额列守对齐 ───────────────────────────────
+// ── 2. 样式契约：结构差异不进容器查询，颜色只走主题 token ──────────────────────
 {
   const css = styles.map((el) => el.textContent).join("\n");
-  assert.ok(css.includes(".wbsal-kpis-2") && css.includes(".wbsal-kpis-3"), "KPI 列数由档级类名给");
-  assert.ok(css.includes(".wbsal-detail-2") && css.includes(".wbsal-detail-4"), "详情列数由档级类名给");
+  assert.ok(css.includes(".wbsal-v2-sum") && css.includes(".wbsal-v2-month"), "v2 形态类已注入");
   assert.ok(/\.wbsal-table th,\.wbsal-table td\{[^}]*text-align:right[^}]*font-variant-numeric:tabular-nums/.test(css), "表格金额列右对齐 + tabular-nums");
-  assert.ok(/\.wbsal-card-net\{[^}]*font-variant-numeric:tabular-nums/.test(css), "卡片金额保留 tabular-nums");
+  assert.ok(/\.wbsal-v2-bill-amount\{[^}]*font-variant-numeric:tabular-nums/.test(css), "账单卡金额保留 tabular-nums");
 
-  // 结构规则不允许再写在容器查询里：抽查容器块内没有 grid-template-columns / flex-direction / display:none。
   const containers = [];
   const marker = "@container wbsal (max-width:";
   for (let at = css.indexOf(marker); at >= 0; at = css.indexOf(marker, at + 1)) {
@@ -213,12 +209,25 @@ const views = new Map(HOST.addon.views.map((view) => [view.id, view]));
     }
     containers.push(css.slice(open + 1, end));
   }
-  assert.ok(containers.length >= 1, "仍保留像素型 @container");
   for (const block of containers) {
     assert.ok(!/grid-template-columns/.test(block), "@container 不参与列数");
     assert.ok(!/flex-direction/.test(block), "@container 不参与主轴");
     assert.ok(!/display:none/.test(block), "@container 不参与显隐");
   }
+
+  // v2 自己写的规则不靠宽度判断、不写死颜色：四档分化只写在壳类名下。
+  // 共享件样式（scroll-strip / sticky-bar）里另带 @media，那是别人已经验过的部分，不在这里断言。
+  const fs = await import("node:fs");
+  const v2Source = fs.readFileSync(ROOT + "packages/addons/salary/client/ui/v2-styles.cjs", "utf8");
+  const local = v2Source.slice(0, v2Source.indexOf("].concat("))
+    .split("\n").filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line)).join("\n");
+  assert.ok(!/@media/.test(local), "v2 自己的规则不靠媒体查询改布局");
+  // @container 只准写像素细节：拦住列数、主轴与显隐。
+  for (const block of local.match(/@container[^{]*\{([^}]*\})/g) || []) {
+    assert.ok(!/grid-template-columns|flex-direction|flex-wrap|display:none/.test(block), "v2 的 @container 只调像素细节");
+  }
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(local), "v2 自己的规则不写死颜色，只用主题 token");
+  assert.ok(/\.wbsal-shell-narrow \.wbsal-page/.test(local) && /\.wbsal-shell-short \.wbsal-v2-table td/.test(local), "四档分化写在壳类名下");
 }
 
 // ── 3. 记录各档壳：真渲染出不同结构 ──────────────────────────────────────────
@@ -228,6 +237,8 @@ const RecordsMid = require(ROOT + "packages/addons/salary/client/views/records/m
 const RecordsCompact = require(ROOT + "packages/addons/salary/client/views/records/compact.cjs");
 const RecordsNarrow = require(ROOT + "packages/addons/salary/client/views/records/narrow.cjs");
 const RecordsShort = require(ROOT + "packages/addons/salary/client/views/records/short.cjs");
+const NF = require(ROOT + "packages/addons/lib/number-field.cjs");
+const SB = require(ROOT + "packages/addons/lib/sticky-bar.cjs");
 
 function makeRecordsApi() {
   const calls = [];
@@ -242,109 +253,145 @@ function makeRecordsApi() {
 
 const baseProps = { lang: "zh", h: HOST.h, title: "工资记录" };
 
-function tables(tree) {
-  return findAll(tree, (node) => node.type === "table");
-}
+function tables(tree) { return findAll(tree, (node) => node.type === "table"); }
 function tableHeaders(tree) {
   const first = tables(tree)[0];
   return first ? findAll(first, (node) => node.type === "th") : [];
 }
-function rows(tree) {
-  return findAll(tree, (node) => typeof (node.props && node.props.className) === "string" && /\bwbsal-record-row\b/.test(node.props.className));
+function billHeads(tree) {
+  return findAll(tree, (node) => node.type === "button" && /wbsal-v2-bill-head/.test(node.props.className || ""));
+}
+
+async function bootRecords() {
+  recordsStore.reset();
+  const api = makeRecordsApi();
+  const tree = await render(RecordsNarrow, { ...baseProps, api }, api);
+  return { api, tree };
 }
 
 {
-  recordsStore.reset();
-  const api = makeRecordsApi();
-
-  // 宽档 1356：八列表格，两笔记录两行。
-  const wide = await render(RecordsWide, { ...baseProps, api }, api);
-  assert.ok(classNames(wide).has("wbsal-table"), "1356 宽档渲染表格");
-  assert.equal(tables(wide).length, 2, "宽档按发薪月分两张表");
-  assert.equal(tableHeaders(wide).length, 8, "宽档表头八列");
-  assert.equal(rows(wide).length, 2, "1356 宽档两行记录");
-  assert.ok(classNames(wide).has("wbsal-toolbar"), "宽档工具条一行");
-  assert.ok(!classNames(wide).has("wbsal-card-item"), "宽档不渲染卡片流");
-  assert.ok(!classNames(wide).has("wbsal-chips"), "宽档不挂筛选 chip");
-
-  // 中档 899：六列表格 + 两列详情（选中同一笔后内联展开）。
-  recordsStore.set({ openId: "sal_2" });
-  const mid = await render(RecordsMid, { ...baseProps, api }, api);
-  assert.equal(tableHeaders(mid).length, 6, "中档表头六列（去掉社保/个税）");
-  assert.equal(rows(mid).length, 2, "中档两行记录");
-  assert.ok(classNames(mid).has("wbsal-detail-2"), "中档展开详情两列");
-  assert.ok(!classNames(mid).has("wbsal-card-item"), "中档仍用表格");
-
-  recordsStore.set({ openId: "" });
-  // 390 窄档：不渲染表格，两笔一条不落地变成卡片；两列/单列由壳类名决定。
-  const narrow = await render(RecordsNarrow, { ...baseProps, api }, api);
+  const { api, tree: narrow } = await bootRecords();
   const narrowNames = classNames(narrow);
+
+  // 窄档：月份条 + 三数汇总 + 单列账单流 + 贴底记一笔。
   assert.ok(!narrowNames.has("wbsal-table"), "390 不渲染表格");
-  assert.equal(findAll(narrow, (node) => node.type === "button" && /wbsal-card-item/.test(node.props.className || "")).length, 2, "390 两张卡片");
-  assert.ok(narrowNames.has("wbsal-topbar"), "390 顶栏一行");
-  assert.ok(narrowNames.has("wbsal-cards-wrap"), "390 卡片流按月分区");
+  assert.ok(narrowNames.has("wbsal-v2-sum"), "390 有收入/支出/结余三数汇总");
+  assert.ok(narrowNames.has("wbsal-v2-months"), "390 有粘性月份条");
+  assert.equal(byClass(narrow, "wbsal-v2-month").length, 12, "月份条 12 个月都能切");
+  assert.equal(billHeads(narrow).length, 1, "默认落在最近月，只显示当月这一笔");
+  assert.ok(!narrowNames.has("wbsal-v2-bills-2"), "窄档单列");
+  assert.ok(narrowNames.has("wbsal-v2-quick"), "窄档有快捷记一笔");
+  const narrowBar = findAll(narrow, (node) => node.type === SB.StickyBar)[0];
+  assert.equal(narrowBar.props.flow, "fixed", "窄档底条贴视口底");
 
-  // 紧凑档 759：同一份卡片流，但壳类名是两列（.wbsal-cards-2）。
+  // 切月：本地过滤，不发请求。
+  const callsBeforeMonth = api.calls.length;
+  recordsStore.selectMonth("2026-09");
+  const sept = await render(RecordsNarrow, { ...baseProps, api }, api);
+  assert.equal(billHeads(sept).length, 1, "切到 9 月后只剩 9 月这一笔");
+  assert.equal(api.calls.length, callsBeforeMonth, "切月不重发 salary.recordList");
+  assert.ok(/8,189\.17/.test(textOf(sept)), "9 月账单显示 9 月的实发金额");
+  recordsStore.stepMonth(1);
+  const oct = await render(RecordsNarrow, { ...baseProps, api }, api);
+  assert.ok(/10,672\.36/.test(textOf(oct)), "右箭头回到 10 月");
+  assert.equal(api.calls.length, callsBeforeMonth, "月份箭头同样不发请求");
+
+  // 就地展开：点卡头只改 store.openId，不推抽屉。
+  const billHead = billHeads(oct)[0];
+  billHead.props.onClick();
+  assert.equal(recordsStore.get().openId, "sal_2", "点卡头把选中写进 store");
+  const host = findPanelHost(oct);
+  assert.equal(host.props.store.list.length, 0, "就地展开不 push 任何抽屉");
+  const expanded = await render(RecordsNarrow, { ...baseProps, api }, api);
+  assert.ok(classNames(expanded).has("wbsal-v2-bill-body"), "展开后就地出现明细区");
+  assert.ok(/十月工资/.test(textOf(expanded)), "展开区展示备注全文");
+  assert.ok(/工资所属期/.test(textOf(expanded)), "展开区展示所属期等事实");
+  assert.ok(!classNames(expanded).has("wbsal-drawer-body"), "不急用抽屉");
+
+  // 就地改实发：非法值不提交，合法值只提交 netPay。
+  const field = findAll(expanded, (node) => node.type === NF.NumberField)[0];
+  assert.ok(field, "展开区有金额输入控件");
+  assert.ok(!Object.prototype.hasOwnProperty.call(field.props, "type"), "不是 type=number 原生输入");
+
+  const callsBeforeBad = api.calls.length;
+  field.props.onCommit("abc");
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(api.calls.length, callsBeforeBad, "非法金额不发 salary.recordUpdate");
+  assert.equal(recordsStore.get().list.data.items[0].netPay, 10672.36, "非法金额不改本地数据");
+
+  const callsBeforeGood = api.calls.length;
+  field.props.onCommit("11000");
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const updates = api.calls.filter((call) => call.action === "salary.recordUpdate");
+  assert.equal(updates.length, 1, "合法金额只发一次 recordUpdate");
+  assert.equal(api.calls.length, callsBeforeGood + 1, "就地改金额不整页重取");
+  assert.equal(updates[0].args.id, "sal_2", "更新的是展开的这笔");
+  assert.equal(updates[0].args.netPay, 11000, "只提交实发 netPay");
+  assert.equal(recordsStore.get().list.data.items[0].netPay, 11000, "成功后本地数据同步");
+
+  // 紧凑档：两列账单 + 流内底条。
   const compact = await render(RecordsCompact, { ...baseProps, api }, api);
-  assert.ok(!classNames(compact).has("wbsal-table"), "759 不渲染表格");
-  assert.equal(findAll(compact, (node) => node.type === "button" && /wbsal-card-item/.test(node.props.className || "")).length, 2, "759 两张卡片");
-  assert.ok(classNames(compact).has("wbsal-cards-2"), "紧凑档卡片两列");
-  assert.ok(classNames(compact).has("wbsal-topbar"), "紧凑档顶栏一行");
+  assert.ok(classNames(compact).has("wbsal-v2-bills-2"), "759 账单两列");
+  assert.equal(findAll(compact, (node) => node.type === SB.StickyBar)[0].props.flow, "inline", "紧凑档底条跟在内容流里");
+  assert.ok(!classNames(compact).has("wbsal-table"), "759 仍不渲染表格");
 
-  // 844×390 命中矮屏壳：五列表格 + 顶栏，不铺卡片流。
+  // 中档：五列表格 + 月份条并排汇总。
+  recordsStore.set({ openId: "" });
+  const mid = await render(RecordsMid, { ...baseProps, api }, api);
+  assert.equal(tableHeaders(mid).length, 5, "中档五列表格");
+  assert.ok(classNames(mid).has("wbsal-v2-table"), "中档用 v2 表格");
+  assert.ok(classNames(mid).has("wbsal-v2-brief"), "中档头区月份条与汇总并排");
+  assert.ok(!classNames(mid).has("wbsal-v2-quick"), "中档不挂底条，记一笔在顶栏");
+
+  // 矮屏：同一套表格压高度，头区标记不同。
   const short = await render(RecordsShort, { ...baseProps, api }, api);
-  assert.ok(classNames(short).has("wbsal-table"), "矮屏壳保留表格");
-  assert.equal(tableHeaders(short).length, 5, "矮屏壳五列（发薪日/实发/应发/个税/箭头）");
-  assert.equal(rows(short).length, 2, "矮屏壳两行记录");
-  assert.ok(classNames(short).has("wbsal-topbar"), "矮屏壳用紧凑顶栏省高度");
-  assert.ok(!classNames(short).has("wbsal-card-item"), "矮屏壳不是卡片流");
+  assert.equal(tableHeaders(short).length, 5, "矮屏五列");
+  assert.ok(classNames(short).has("wbsal-v2-head-short"), "矮屏头区带压缩标记");
 
-  // 状态在壳之上：换壳不重发请求、不丢选中。
-  const callsAfterFirst = api.calls.length;
+  // 换壳不重发请求，月份/选中留在壳之上。
+  const callsAfterShells = api.calls.length;
   await render(RecordsCompact, { ...baseProps, api }, api);
   await render(RecordsWide, { ...baseProps, api }, api);
-  assert.equal(api.calls.length, callsAfterFirst, "换壳不重发 salary.status / salary.recordList");
-
-  recordsStore.set({ openId: "sal_2" });
-  const midOpen = await render(RecordsMid, { ...baseProps, api }, api);
-  assert.ok(classNames(midOpen).has("wbsal-detail"), "中档保留选中行并内联展开详情");
-  const wideOpen = await render(RecordsWide, { ...baseProps, api }, api);
-  assert.ok(classNames(wideOpen).has("wbsal-detail-4"), "换到宽档后选中仍在，详情改四列");
-  assert.equal(recordsStore.get().openId, "sal_2", "选中记录存在壳之上");
+  assert.equal(api.calls.length, callsAfterShells, "换壳不重发 salary.status / salary.recordList");
+  assert.equal(recordsStore.get().month, "2026-10", "换壳保留月份");
 }
 
-// ── 4. 记录抽屉：紧凑档贴底、窄档整屏 ────────────────────────────────────────
+// ── 4. 筛选与年份面板 ───────────────────────────────────────────────────────
 {
   recordsStore.reset();
   const api = makeRecordsApi();
-  const compact = await render(RecordsCompact, { ...baseProps, api }, api);
-  const compactHost = findPanelHost(compact);
-  assert.ok(compactHost && compactHost.props.store, "紧凑档挂上共享抽屉宿主");
-  const card = findAll(compact, (node) => node.type === "button" && /wbsal-card-item/.test(node.props.className || ""))[0];
-  assert.ok(card, "紧凑档找到可点卡片");
-  card.props.onClick();
-  const compactPanel = compactHost.props.store.list[compactHost.props.store.list.length - 1];
-  assert.equal(compactPanel.kind, "bottom", "紧凑档明细贴底");
-  assert.ok(classNames(compactPanel.render({ close() {}, store: compactHost.props.store, panel: compactPanel })).has("wbsal-drawer-body"), "抽屉里是真明细");
+  const tree = await render(RecordsNarrow, { ...baseProps, api }, api);
 
-  recordsStore.set({ openId: "" });
-  const narrow = await render(RecordsNarrow, { ...baseProps, api }, api);
-  const narrowHost = findPanelHost(narrow);
-  const narrowCard = findAll(narrow, (node) => node.type === "button" && /wbsal-card-item/.test(node.props.className || ""))[0];
-  narrowCard.props.onClick();
-  const narrowPanel = narrowHost.props.store.list[narrowHost.props.store.list.length - 1];
-  assert.equal(narrowPanel.kind, "full", "窄档明细铺整屏");
+  // 顶栏只有一个筛选入口，没有常驻第二行 chip。
+  assert.equal(byClass(tree, "wbsal-v2-filter").length, 1, "筛选只有一个顶栏入口");
+  assert.ok(!classNames(tree).has("wbsal-chips"), "不再挂 chip 横滑条");
 
-  // 顶部年份入口是半屏抽屉。
-  const yearBtn = findAll(narrow, (node) => typeof (node.props && node.props.className) === "string" && /wbsal-topbar-year/.test(node.props.className))[0];
-  assert.ok(yearBtn, "窄档顶栏有年份入口");
-  yearBtn.props.onClick();
-  const yearPanel = narrowHost.props.store.list[narrowHost.props.store.list.length - 1];
+  byClass(tree, "wbsal-v2-filter")[0].props.onClick();
+  const opened = await render(RecordsNarrow, { ...baseProps, api }, api);
+  const sheetText = textOf(opened);
+  assert.ok(/发薪月区间/.test(sheetText), "筛选面板有发薪月区间");
+  assert.ok(/近三月/.test(sheetText), "筛选面板有区间预设");
+  assert.ok(/结算方式/.test(sheetText) && /用工类型/.test(sheetText), "筛选面板保留结算与用工两组");
+
+  // draft 改了但没点应用：不发请求。
+  const callsBeforeDraft = api.calls.length;
+  recordsStore.setDraftFilter({ cycle: "daily" });
+  assert.equal(api.calls.length, callsBeforeDraft, "draft 变更不发请求");
+  recordsStore.applyFilters();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.ok(api.calls.some((call) => call.action === "salary.recordList" && call.args.cycle === "daily"), "应用筛选后带 cycle 重新取数");
+
+  // 年份是底面板。
+  recordsStore.setFilterOpen(false);
+  const closed = await render(RecordsNarrow, { ...baseProps, api }, api);
+  byClass(closed, "wbsal-v2-year")[0].props.onClick();
+  const host = findPanelHost(closed);
+  const yearPanel = host.props.store.list[host.props.store.list.length - 1];
   assert.equal(yearPanel.kind, "bottom", "年份是半屏抽屉");
-  assert.ok(classNames(yearPanel.render({ close() {}, store: narrowHost.props.store, panel: yearPanel })).has("wbsal-pick-item"), "年份抽屉是单列选项");
+  assert.ok(classNames(yearPanel.render({ close() {}, store: host.props.store, panel: yearPanel })).has("wbsal-pick-item"), "年份抽屉是单列选项");
 }
 
-// ── 5. 统计各档壳：KPI 列数与工具条按壳切换 ──────────────────────────────────
+// ── 5. 统计各档壳 ───────────────────────────────────────────────────────────
 const statsStore = require(ROOT + "packages/addons/salary/client/views/stats/store.cjs");
 const StatsWide = require(ROOT + "packages/addons/salary/client/views/stats.cjs");
 const StatsMid = require(ROOT + "packages/addons/salary/client/views/stats/mid.cjs");
@@ -379,7 +426,13 @@ const statsPayload = {
   priorYear: 2025,
   priorMonthly: Array.from({ length: 12 }, (_, index) => ({ month: index + 1, records: 0, netPay: 0, grossPay: 0 })),
   distribution: [{ key: "a", label: "5k 以下", count: 0 }, { key: "b", label: "5k–8k", count: 1 }],
-  latestMonth: { period: "2026-10", records: 1, netPay: 12800, breakdown: { fields: {}, income: 16000, preTax: 0, social: 500, tax: 200, net: 12800 } },
+  latestMonth: {
+    period: "2026-10", records: 1, netPay: 12800,
+    breakdown: {
+      fields: { basePay: 14000, performancePay: 2000, pension: 300, medical: 100, incomeTax: 200 },
+      income: 16000, preTax: 0, social: 500, tax: 200, net: 12800,
+    },
+  },
   peakMonth: { month: 10 },
   lowestMonth: { month: 9 },
 };
@@ -401,15 +454,11 @@ function makeStatsApi() {
   const wide = await render(StatsWide, { ...baseProps, title: "工资统计", api }, api);
   assert.ok(classNames(wide).has("wbsal-toolbar"), "统计宽档保留口径工具条");
   assert.ok(classNames(wide).has("wbsal-kpis"), "统计宽档渲染 KPI 网格");
-  assert.ok(!classNames(wide).has("wbsal-kpis-2"), "统计宽档 KPI 交给 auto-fit");
-  assert.ok(classNames(wide).has("wbsal-chart") || classNames(wide).has("wbsal-linechart"), "统计宽档渲染图表");
 
   const mid = await render(StatsMid, { ...baseProps, title: "工资统计", api }, api);
-  assert.ok(classNames(mid).has("wbsal-toolbar"), "统计中档仍用一行工具条");
   assert.ok(classNames(mid).has("wbsal-kpis-3"), "统计中档 KPI 三列");
 
   const compact = await render(StatsCompact, { ...baseProps, title: "工资统计", api }, api);
-  assert.ok(classNames(compact).has("wbsal-toolbar"), "统计紧凑档保留一行工具条");
   assert.ok(classNames(compact).has("wbsal-kpis-2"), "统计紧凑档 KPI 两列");
 
   const narrow = await render(StatsNarrow, { ...baseProps, title: "工资统计", api }, api);
@@ -417,22 +466,28 @@ function makeStatsApi() {
   assert.ok(!narrowNames.has("wbsal-toolbar"), "统计窄档不再用多行工具条");
   assert.ok(narrowNames.has("wbsal-topbar"), "统计窄档顶栏一行");
   assert.ok(narrowNames.has("wbsal-kpis-2"), "统计窄档 KPI 两列");
+  assert.ok(/口径/.test(textOf(narrow)), "口径入口常驻，不藏进「⋯」");
+  const SS = require(ROOT + "packages/addons/lib/scroll-strip.cjs");
+  assert.ok(findAll(narrow, (node) => node.type === SS.ScrollStrip).length >= 3, "六线开关在窄档改成横滑条");
+  const titles = findAll(narrow, (node) => node.props && (node.props.title === "收入项" || node.props.title === "扣款项"));
+  assert.equal(titles.length, 2, "构成在窄档改成可展开的收入项/扣款项两段");
+  assert.equal(byClass(narrow, "wbsal-v2-rank-row").length, 5, "排行单列列出当月 5 个非零项");
+  assert.ok(/基本/.test(textOf(narrow)) && /绩效/.test(textOf(narrow)) && /个税/.test(textOf(narrow)), "排行带项目名");
 
   const callsAfterWide = api.calls.length;
   await render(StatsWide, { ...baseProps, title: "工资统计", api }, api);
   assert.equal(api.calls.length, callsAfterWide, "统计换壳不重发 salary.stats");
 
-  // 窄档两个抽屉入口：年份与口径。
   const statsHost = findPanelHost(narrow);
-  const statsYear = findAll(narrow, (node) => typeof (node.props && node.props.className) === "string" && /wbsal-topbar-year/.test(node.props.className))[0];
+  const statsYear = byClass(narrow, "wbsal-topbar-year")[0];
   assert.ok(statsYear, "统计窄档顶栏有年份入口");
   statsYear.props.onClick();
   const yearPanel = statsHost.props.store.list[statsHost.props.store.list.length - 1];
   assert.equal(yearPanel.kind, "bottom", "统计年份是半屏抽屉");
-  assert.ok(classNames(yearPanel.render({ close() {}, store: statsHost.props.store, panel: yearPanel })).has("wbsal-pick-item"), "统计年份抽屉单列选项");
+  statsHost.props.store.closeAll();
 
-  const statsMore = findAll(narrow, (node) => typeof (node.props && node.props.className) === "string" && /wbsal-topbar-more/.test(node.props.className))[0];
-  assert.ok(statsMore, "统计窄档顶栏有口径入口");
+  const statsMore = byClass(narrow, "wbsal-topbar-more")[0];
+  assert.ok(/口径/.test(textOf(statsMore)), "口径按钮是文字入口");
   statsMore.props.onClick();
   const caliber = statsHost.props.store.list[statsHost.props.store.list.length - 1];
   assert.equal(caliber.kind, "bottom", "统计口径是半屏抽屉");

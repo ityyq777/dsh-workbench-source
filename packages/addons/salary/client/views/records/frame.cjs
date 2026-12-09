@@ -7,10 +7,14 @@
 var panelHost = require("../../../../lib/panel-host.cjs");
 var filterSheet = require("./filter.cjs");
 var form = require("./form.cjs");
+var SB = require("../../../../lib/sticky-bar.cjs");
 
 /**
- * opts: { ctrl, props, toolbar, body, shellClass?, sheetForm?, chips? }
- * chips 只在卡片流壳打开：宽/中/矮档的筛选下拉常驻工具条，不需要再挂一排 chip。
+ * opts: { ctrl, props, toolbar, body, shellClass?, sheetForm?, chips?,
+ *         bottomBar?, placeBottom?: "fixed" | "inline", lang? }
+ *
+ * 底条只有「记一笔」一处：窄档贴视口底（fixed），紧凑档跟在内容流末（inline）。
+ * 筛选只从顶栏按钮进入同一个底部面板；chip 横滑条在 v2 里不再使用。
  */
 function frame(h, React, C, F, opts) {
   var ctrl = opts.ctrl;
@@ -38,11 +42,19 @@ function frame(h, React, C, F, opts) {
     }))
     : null;
 
-  var page = h("div", { className: "wbsal-page", ref: pageRef, onScroll: onScroll },
+  var fixed = !!opts.bottomBar && opts.placeBottom !== "inline";
+  var page = h("div", {
+    className: "wbsal-page",
+    ref: pageRef,
+    onScroll: onScroll,
+    // 贴底底条会盖住最后一张卡：给滚动区补一段安全留白。
+    style: fixed ? SB.spacerStyle() : undefined,
+  },
     opts.toolbar,
     chips,
     h(C.Notice, { h: h, kind: state.msg && state.msg.kind, text: state.msg && !state.form ? state.msg.text : "" }),
     opts.body,
+    fixed ? null : opts.bottomBar,
     form.renderModal(h, React, C, F, props, state, actions, {
       items: ctrl.items,
       sheet: !!opts.sheetForm,
@@ -50,12 +62,14 @@ function frame(h, React, C, F, opts) {
 
   return h("div", { className: "wbsal-shell" + (opts.shellClass ? " " + opts.shellClass : "") },
     h(panelHost.PanelHost, { h: h, React: React, store: ctrl.panels }, page),
+    fixed ? opts.bottomBar : null,
     filterSheet.renderFilterSheet({
       h: h, React: React, C: C,
       open: state.filterOpen,
       draft: state.draftFilter,
       changed: ctrl.filterChanged,
       total: ctrl.total,
+      lang: opts.lang,
       setDraft: actions.setDraftFilter,
       onClose: function () { actions.setFilterOpen(false); },
       onApply: actions.applyFilters,

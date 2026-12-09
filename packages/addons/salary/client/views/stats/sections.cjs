@@ -6,6 +6,15 @@
  * 取数、口径与线开关全部来自 stats/store.cjs。
  */
 var chartsLib = require("../../../../lib/stats-charts.cjs");
+var disclosureLib = require("../../../../lib/disclosure.cjs");
+
+// Disclosure 是纯渲染件：按 React 实例缓存一次即可。放在模块级而不是渲染函数里，
+// 避免「数据先空后有」时 hooks 数量变化（首屏崩溃：Rendered more hooks than previous render）。
+var DisclosureCache = null;
+function disclosureOf(React) {
+  if (!DisclosureCache) DisclosureCache = disclosureLib.createDisclosure(React).Disclosure;
+  return DisclosureCache;
+}
 
 function build(h, C, F, P, props, ctrl, opts) {
   var st = ctrl.state;
@@ -169,7 +178,7 @@ function build(h, C, F, P, props, ctrl, opts) {
 
   // ① 年度趋势：跨全部有记录的年份，不随顶部年份切换而变。
   sections.push(P.trendCard(Object.assign({
-    h: h, CH: ch, lang: props.lang, left: left, title: "年度趋势",
+    h: h, React: React, CH: ch, lang: props.lang, left: left, strip: !!opts.seriesStrip, title: "年度趋势",
     note: "全部年份 · 三条线均按" + amountLabel,
     series: SUM_SERIES, rows: yearlyRows, visible: st.yearVisible,
     onToggle: toggleIn("yearVisible", SUM_SERIES),
@@ -195,7 +204,7 @@ function build(h, C, F, P, props, ctrl, opts) {
 
   // ② 季度趋势：只画真实有记录的季度，未过完的季度不补 0。
   sections.push(P.trendCard(Object.assign({
-    h: h, CH: ch, lang: props.lang, left: left, title: "季度趋势",
+    h: h, React: React, CH: ch, lang: props.lang, left: left, strip: !!opts.seriesStrip, title: "季度趋势",
     note: "最近 8 个有记录的季度",
     series: SUM_SERIES, rows: quarterRows, visible: st.quarterVisible,
     onToggle: toggleIn("quarterVisible", SUM_SERIES),
@@ -249,7 +258,7 @@ function build(h, C, F, P, props, ctrl, opts) {
 
   // ⑤ 月度六线：六条线可单独开关。
   sections.push(P.trendCard(Object.assign({
-    h: h, CH: ch, lang: props.lang, left: left, title: "月度趋势对比",
+    h: h, React: React, CH: ch, lang: props.lang, left: left, strip: !!opts.seriesStrip, title: "月度趋势对比",
     note: "六条口径线",
     series: LINE_SERIES, rows: recordedMonths, visible: st.visible,
     onToggle: toggleIn("visible", LINE_SERIES),
@@ -302,7 +311,7 @@ function build(h, C, F, P, props, ctrl, opts) {
 
   // ⑦ 同比：今年 vs 去年同月。
   sections.push(P.trendCard(Object.assign({
-    h: h, CH: ch, lang: props.lang, left: left, title: "同比对照",
+    h: h, React: React, CH: ch, lang: props.lang, left: left, strip: !!opts.seriesStrip, title: "同比对照",
     note: year + " 年 vs " + (year - 1) + " 年",
     series: YOY_SERIES, rows: yoyRows, visible: st.yoyVisible,
     onToggle: toggleIn("yoyVisible", YOY_SERIES),
@@ -338,19 +347,61 @@ function build(h, C, F, P, props, ctrl, opts) {
       h("span", null, "按单笔实发金额分五档，档位固定便于跨年对比"),
       h("span", null, "计数单位：笔"))));
 
-  // ⑨ 最近月构成。
+  // ⑨ 最近月构成：宽中紧两列占比条；窄档改成单列可展开排行（默认收起，先给标题与合计）。
   if (latest && latestBreakdown) {
-    sections.push(h("div", { key: "comp", className: "wbsal-card wbsal-section" },
-      h("div", { className: "wbsal-section-head" },
-        h("h3", null, F.monthLabel(latest.period) + " 收入与扣款构成"),
-        h("span", { className: "wbsal-section-note" }, "共 " + latest.records + " 笔")),
-      h("div", { className: "wbsal-comp-grid" },
-        h("div", null,
-          h("div", { className: "wbsal-group-title" }, "收入项 · 合计 " + money(latestBreakdown.income)),
-          P.compRows(h, F, latestBreakdown.fields, F.INCOME_KEYS, latestBreakdown.income, false)),
-        h("div", null,
-          h("div", { className: "wbsal-group-title" }, "扣款项 · 合计 " + money(deductionTotal)),
-          P.compRows(h, F, latestBreakdown.fields, F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal, true)))));
+    if (opts.ranking) {
+      var Disc = disclosureOf(React);
+      function rankRows(keys, total) {
+        return keys.map(function (key) {
+          return { key: key, label: F.LABELS[key], amount: Number(latestBreakdown.fields[key]) || 0 };
+        }).filter(function (row) { return row.amount !== 0; })
+          .sort(function (a, b) { return Math.abs(b.amount) - Math.abs(a.amount); });
+      }
+      function rankBody(rows, total, deduction) {
+        return h("ul", { className: "wbsal-v2-rank" }, rows.map(function (row) {
+          var percent = total ? Math.max(2, Math.min(100, Math.round((Math.abs(row.amount) / total) * 100))) : 0;
+          return h("li", { key: row.key, className: "wbsal-v2-rank-row" },
+            h("span", { className: "wbsal-v2-rank-name" }, row.label),
+            h("span", { className: "wbsal-v2-rank-track" }, h("i", {
+              className: "wbsal-v2-rank-fill" + (deduction ? " is-deduction" : ""),
+              style: { width: percent + "%" },
+            })),
+            h("b", { className: "wbsal-v2-rank-value" }, money(row.amount)),
+            h("em", { className: "wbsal-v2-rank-pct" }, percent + "%"));
+        }));
+      }
+      sections.push(h("div", { key: "comp", className: "wbsal-card wbsal-section wbsal-v2-rank-card" },
+        h("div", { className: "wbsal-section-head" },
+          h("h3", null, F.monthLabel(latest.period) + " 构成排行"),
+          h("span", { className: "wbsal-section-note" }, "共 " + latest.records + " 笔")),
+        h(Disc, { title: "收入项", meta: "合计 " + money(latestBreakdown.income), defaultOpen: true },
+          rankBody(rankRows(F.INCOME_KEYS, latestBreakdown.income), latestBreakdown.income, false)),
+        h(Disc, { title: "扣款项", meta: "合计 " + money(deductionTotal) },
+          rankBody(rankRows(F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal), deductionTotal, true))));
+    } else {
+      sections.push(h("div", { key: "comp", className: "wbsal-card wbsal-section" },
+        h("div", { className: "wbsal-section-head" },
+          h("h3", null, F.monthLabel(latest.period) + " 收入与扣款构成"),
+          h("span", { className: "wbsal-section-note" }, "共 " + latest.records + " 笔")),
+        h("div", { className: "wbsal-comp-grid" },
+          h("div", null,
+            h("div", { className: "wbsal-group-title" }, "收入项 · 合计 " + money(latestBreakdown.income)),
+            P.compRows(h, F, latestBreakdown.fields, F.INCOME_KEYS, latestBreakdown.income, false)),
+          h("div", null,
+            h("div", { className: "wbsal-group-title" }, "扣款项 · 合计 " + money(deductionTotal)),
+            P.compRows(h, F, latestBreakdown.fields, F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal, true)))));
+    }
+  }
+
+  // 窄档先看钱：把 KPI 提到两张年度/季度趋势图前面，其余档保持九段顺序不变。
+  if (opts.leadKpi) {
+    for (var i = 0; i < sections.length; i += 1) {
+      // key 会被 React.createElement 从 props 里摘掉，认类名更稳（KPI 块的类名以 wbsal-kpis 开头）。
+      if (sections[i] && sections[i].props && /^wbsal-kpis/.test(String(sections[i].props.className || "")) && i > 0) {
+        sections.unshift(sections.splice(i, 1)[0]);
+        break;
+      }
+    }
   }
 
   return h("div", { className: "wbsal-stack" }, sections);

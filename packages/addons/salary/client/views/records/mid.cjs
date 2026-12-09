@@ -1,14 +1,14 @@
 "use strict";
 /**
- * 工资记录页 · 中档壳（760–899px，平板竖屏与半宽分屏）。
+ * 工资记录页 · 中档壳（760–899px，收窄的桌面窗口）。
  *
- * 与宽档的区别是结构：表格砍到六列（社保公积金、个税两列不出现），详情固定两列排列。
- * 工具条与弹窗沿用共用部件；这里不读宽度，命中哪一档由宿主按变体裁决。
+ * 结构：顶栏一行 + 月份条 + 三数汇总 + 五列表格（行点开就地展开）+ 顶栏「记一笔」。
+ * 与宽档的区别是月份条取代分组表头、按一行一台账浏览；与紧凑档的区别是用表格而不是卡片流。
  */
-var DS = require("../../../../lib/dropdown-select.cjs");
 var controller = require("./controller.cjs");
 var parts = require("./parts.cjs");
 var frame = require("./frame.cjs");
+var drawers = require("./drawers.cjs");
 var icons = require("../../ui/icons.cjs");
 
 module.exports = function RecordsMid(props) {
@@ -20,13 +20,32 @@ module.exports = function RecordsMid(props) {
   var state = ctrl.state;
   var actions = ctrl.actions;
 
-  var toolbar = parts.wideToolbar(h, C, F, DS, {
-    filter: state.filter,
+  var drawer = drawers.createDrawers(h, C, F, ctrl.panels, {
+    state: state,
+    actions: actions,
     yearOptions: ctrl.yearOptions,
-    total: ctrl.total,
-    onFilter: actions.setFilter,
-    onCreate: actions.openCreate,
+    detailKind: "bottom",
+    lang: props.lang,
   });
+
+  var toolbar = h("div", { className: "wbsal-v2-head" },
+    parts.v2Topbar(h, C, {
+      title: "工资记录",
+      yearLabel: state.filter.year ? state.filter.year + " 年" : "全部年份",
+      onYear: drawer.openYearPanel,
+      onFilter: actions.openFilters,
+      filterOpen: state.filterOpen,
+      filterCount: ctrl.activeFilters.length,
+      onCreate: actions.openCreate,
+    }),
+    h("div", { className: "wbsal-v2-brief" },
+      parts.monthStrip(h, React, C, F, {
+        months: ctrl.months,
+        month: ctrl.month,
+        onPick: actions.selectMonth,
+        onStep: actions.stepMonth,
+      }),
+      parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) })));
 
   var body;
   if (state.list.loading) body = parts.skeleton(h);
@@ -34,17 +53,27 @@ module.exports = function RecordsMid(props) {
   else if (!ctrl.items.length) {
     body = parts.emptyBlock(h, C, icons, {
       hasFilter: ctrl.hasFilter,
-      onClear: function () { actions.setFilter({ year: "", cycle: "", employmentType: "" }); },
+      onClear: function () { actions.setFilter({ year: "", cycle: "", employmentType: "", from: "", to: "" }); },
       onCreate: actions.openCreate,
     });
+  } else if (!ctrl.monthItems.length) {
+    body = h("div", { className: "wbsal-v2-empty" },
+      h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
+      h("p", null, "用月份条换一个月，或点右上角记一笔。"));
   } else {
-    body = parts.table(h, C, F, Object.assign({
-      columns: "mid",
-      groups: ctrl.groups,
-      periods: ctrl.periods,
+    body = parts.v2Table(h, C, F, {
+      items: ctrl.monthItems,
+      lang: props.lang,
       openId: state.openId,
+      savingId: ctrl.savingId,
+      confirmId: state.confirmId,
       onToggle: actions.toggleOpen,
-    }, controller.detailOptions(ctrl, props.lang, { detailClass: "wbsal-detail-2" })));
+      onEdit: actions.openEdit,
+      onRemove: actions.remove,
+      onConfirm: actions.setConfirm,
+      onCancelConfirm: function () { actions.setConfirm(""); },
+      onAmount: function (id, raw) { actions.inlineAmount(id, raw, props.lang); },
+    });
   }
 
   return frame.frame(h, React, C, F, {
@@ -53,5 +82,7 @@ module.exports = function RecordsMid(props) {
     toolbar: toolbar,
     body: body,
     shellClass: "wbsal-shell-mid",
+    sheetForm: true,
+    lang: props.lang,
   });
 };

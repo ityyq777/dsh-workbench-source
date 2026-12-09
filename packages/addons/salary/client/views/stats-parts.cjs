@@ -1,4 +1,5 @@
 "use strict";
+var SS = require("../../../lib/scroll-strip.cjs");
 /**
  * 统计页的纯渲染件：只接收数据与回调，不持有状态。
  * 折线本体统一走 packages/addons/lib/stats-charts.cjs 的 Trend，
@@ -31,15 +32,26 @@ function segGroup(h, options, value, onPick, ariaLabel) {
 }
 
 /** 图例即开关：点一下隐藏对应折线，再点恢复。 */
-function seriesSwitch(h, series, shown, onToggle, ariaLabel) {
-  return h("div", { className: "wbsal-series", role: "group", "aria-label": ariaLabel }, series.map(function (m) {
+/**
+ * 折线开关组。
+ * opts.strip 为真时套共享 ScrollStrip：窄档六条线横排会挤出视口，横滑只是这里的局部手段，
+ * 主结构（月份/分区）绝不靠横滑承载。
+ */
+function seriesSwitch(h, series, shown, onToggle, ariaLabel, opts) {
+  var buttons = series.map(function (m) {
     return h("button", {
       key: m.key, type: "button", className: shown[m.key] === false ? "off" : "",
       "aria-pressed": shown[m.key] !== false,
       title: (shown[m.key] === false ? "显示" : "隐藏") + m.label,
       onClick: function () { onToggle(m.key); },
     }, h("i", { className: m.tone }), m.label);
-  }));
+  });
+  if (opts && opts.strip) {
+    // 横滑条外面仍套 .wbsal-series：色点与圆角按钮的样式按这条类名走，缺了它会退回原生按钮。
+    return h("div", { className: "wbsal-series wbsal-series-strip" },
+      h(SS.ScrollStrip, { h: h, React: opts.React, label: ariaLabel, role: "group" }, buttons));
+  }
+  return h("div", { className: "wbsal-series", role: "group", "aria-label": ariaLabel }, buttons);
 }
 
 function anyShown(series, shown) {
@@ -101,7 +113,7 @@ function trendCard(opts) {
       h("h3", null, opts.title),
       h("div", { className: "wbsal-section-tools" },
         opts.note ? h("span", { className: "wbsal-section-note" }, opts.note) : null,
-        seriesSwitch(h, opts.series || [], shown, opts.onToggle, (opts.title || "折线") + "显示开关"))),
+        seriesSwitch(h, opts.series || [], shown, opts.onToggle, (opts.title || "折线") + "显示开关", { strip: opts.strip, React: opts.React }))),
     empty
       ? h(CH.Empty, { text: opts.emptyText || "还没有可画的记录" })
       : h("div", { className: "wbsal-linechart", onPointerDown: pickByPointer },

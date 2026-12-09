@@ -22,7 +22,15 @@ module.exports = function StatsNarrow(props) {
 
   return frame.render(h, React, C, ctrl, {
     toolbar: toolbar.topbar(h, C, ctrl, drawers),
-    body: sections.build(h, C, F, P, props, ctrl, { left: 44, kpiClass: "wbsal-kpis-2" }),
+    body: sections.build(h, C, F, P, props, ctrl, {
+      left: 40,
+      kpiClass: "wbsal-kpis-2",
+      // 窄档先看钱：KPI 提到两张趋势图前面。
+      leadKpi: true,
+      // 窄档：六线开关横滑、构成改成单列可展开排行；九段顺序不变。
+      seriesStrip: true,
+      ranking: true,
+    }),
     shellClass: "wbsal-shell-narrow",
   });
 };

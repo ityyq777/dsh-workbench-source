@@ -7,6 +7,7 @@
  */
 var storeLib = require("../store.cjs");
 var store = require("./store.cjs");
+var parts = require("./parts.cjs");
 var F = require("../../ui/fields.cjs");
 
 function useRecords(React, props) {
@@ -29,10 +30,27 @@ function useRecords(React, props) {
   var activeFilters = [];
   if (state.filter.cycle) activeFilters.push({ key: "cycle", label: state.filter.cycle === "daily" ? "日结" : "月结" });
   if (state.filter.employmentType) activeFilters.push({ key: "employmentType", label: F.employmentLabel(state.filter.employmentType) });
-  var filterChanged = state.draftFilter.cycle !== state.filter.cycle || state.draftFilter.employmentType !== state.filter.employmentType;
+  if (state.filter.from) activeFilters.push({ key: "from", label: "从 " + F.monthLabel(state.filter.from) });
+  if (state.filter.to) activeFilters.push({ key: "to", label: "到 " + F.monthLabel(state.filter.to) });
+  var filterChanged = ["cycle", "employmentType", "from", "to"].some(function (key) {
+    return (state.draftFilter[key] || "") !== (state.filter[key] || "");
+  });
+
+  // 月份条与账单分组都在这里算一次：壳只读结果，切月/换壳都不重发请求。
+  var month = state.month || parts.latestMonthKey(items) || currentMonthKey();
+  var monthItems = items.filter(function (item) { return parts.monthKeyOf(item.payDate) === month; });
+  var year = String(month).slice(0, 4);
+  var months = parts.monthRows(items, year, F);
+  var summary = parts.summaryOf(monthItems, F);
+  var days = parts.dayGroups(monthItems);
 
   var actions = {
     ensure: store.ensure,
+    selectMonth: store.selectMonth,
+    stepMonth: store.stepMonth,
+    setQuick: store.setQuick,
+    submitQuick: store.submitQuick,
+    inlineAmount: store.inlineAmount,
     refreshAll: store.refreshAll,
     loadList: store.loadList,
     setFilter: store.setFilter,
@@ -69,8 +87,21 @@ function useRecords(React, props) {
     yearOptions: yearOptions,
     activeFilters: activeFilters,
     filterChanged: filterChanged,
-    hasFilter: !!(state.filter.year || state.filter.cycle || state.filter.employmentType),
+    hasFilter: !!(state.filter.year || state.filter.cycle || state.filter.employmentType || state.filter.from || state.filter.to),
+    month: month,
+    monthItems: monthItems,
+    months: months,
+    summary: summary,
+    days: days,
+    quick: state.quick,
+    savingQuick: state.savingQuick,
+    savingId: state.savingId,
   };
+}
+
+function currentMonthKey() {
+  var now = new Date();
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
 }
 
 /** 内联详情/抽屉详情共用的回调集合，避免四个壳各写一遍。 */

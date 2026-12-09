@@ -493,17 +493,48 @@ var init_wallet = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-days.mjs
+var calendar_days_exports = {};
+__export(calendar_days_exports, {
+  __iconData: () => __iconData5,
+  default: () => CalendarDays
+});
+var __iconData5, CalendarDays;
+var init_calendar_days = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-days.mjs"() {
+    init_createLucideIcon();
+    __iconData5 = {
+      name: "calendar-days",
+      size: 24,
+      node: [
+        ["path", { d: "M8 2v3", key: "1ioesn" }],
+        ["path", { d: "M16 2v3", key: "otl347" }],
+        ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", key: "h1oib" }],
+        ["path", { d: "M3 9h18", key: "1pudct" }],
+        ["path", { d: "M8 13h.01", key: "1sbv64" }],
+        ["path", { d: "M12 13h.01", key: "y0uutt" }],
+        ["path", { d: "M16 13h.01", key: "wip0gl" }],
+        ["path", { d: "M8 17h.01", key: "p3bg7i" }],
+        ["path", { d: "M12 17h.01", key: "p32p05" }],
+        ["path", { d: "M16 17h.01", key: "ql8jdd" }]
+      ]
+    };
+    __iconData5.node;
+    CalendarDays = createLucideIcon(__iconData5);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData5,
+  __iconData: () => __iconData6,
   default: () => Plus
 });
-var __iconData5, Plus;
+var __iconData6, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData5 = {
+    __iconData6 = {
       name: "plus",
       size: 24,
       node: [
@@ -511,8 +542,8 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData5.node;
-    Plus = createLucideIcon(__iconData5);
+    __iconData6.node;
+    Plus = createLucideIcon(__iconData6);
   }
 });
 
@@ -526,6 +557,7 @@ var require_icons2 = __commonJS({
       "database": (init_database(), __toCommonJS(database_exports)).default,
       "list": (init_list(), __toCommonJS(list_exports)).default,
       "wallet": (init_wallet(), __toCommonJS(wallet_exports)).default,
+      "calendar-days": (init_calendar_days(), __toCommonJS(calendar_days_exports)).default,
       "plus": (init_plus(), __toCommonJS(plus_exports)).default
     });
     module2.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label };
@@ -657,6 +689,194 @@ var require_panel_host = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
+  }
+});
+
+// wb-shared:disclosure
+var require_disclosure = __commonJS({
+  "wb-shared:disclosure"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["disclosure"];
+  }
+});
+
+// wb-shared:scroll-strip
+var require_scroll_strip = __commonJS({
+  "wb-shared:scroll-strip"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ascroll-strip \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 scroll-strip\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["scroll-strip"];
+  }
+});
+
+// wb-shared:sticky-bar
+var require_sticky_bar = __commonJS({
+  "wb-shared:sticky-bar"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["sticky-bar"];
+  }
+});
+
+// packages/addons/salary/client/ui/v2-styles.cjs
+var require_v2_styles = __commonJS({
+  "packages/addons/salary/client/ui/v2-styles.cjs"(exports2, module2) {
+    "use strict";
+    var DISCLOSURE_CSS = require_disclosure().css;
+    var STYLES = [
+      /* 头区：一行顶栏 + 月份条 + 三数汇总 */
+      ".wbsal-v2-head{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      ".wbsal-v2-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;min-width:0}",
+      ".wbsal-v2-top-main{display:flex;align-items:baseline;gap:8px;min-width:0}",
+      ".wbsal-v2-title{margin:0;font-size:16px;font-weight:600;white-space:nowrap}",
+      ".wbsal-v2-year{flex:none;min-height:40px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--wb-muted);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}",
+      ".wbsal-v2-year:hover{color:var(--wb-text,inherit);background:var(--wb-surface)}",
+      ".wbsal-v2-top-actions{display:flex;align-items:center;gap:8px;flex:none}",
+      ".wbsal-v2-filter{position:relative;min-height:40px;padding:0 13px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-card);color:inherit;font:inherit;font-size:13px;cursor:pointer}",
+      ".wbsal-v2-filter.is-on{border-color:var(--wb-accent);color:var(--wb-accent)}",
+      ".wbsal-v2-filter-n{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-left:5px;padding:0 5px;border-radius:999px;background:var(--wb-accent);color:var(--wb-card);font-size:11px;font-variant-numeric:tabular-nums}",
+      ".wbsal-v2-create{flex:none}",
+      ".wbsal-v2-months{display:flex;align-items:center;gap:2px;min-width:0}",
+      ".wbsal-v2-step{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--wb-muted);font-size:18px;line-height:1;cursor:pointer}",
+      ".wbsal-v2-step:hover{background:var(--wb-surface);color:var(--wb-text,inherit)}",
+      ".wbsal-v2-step:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px}",
+      ".wbsal-v2-months-strip{flex:1;min-width:0}",
+      ".wbsal-v2-month{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--wb-muted);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}",
+      ".wbsal-v2-month:hover{background:var(--wb-surface);color:var(--wb-text,inherit)}",
+      ".wbsal-v2-month.is-active{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted,var(--wb-card))}",
+      ".wbsal-v2-month.is-empty{opacity:.55}",
+      ".wbsal-v2-month-n{font-size:11px;opacity:.75}",
+      ".wbsal-series-strip{display:block;min-width:0}",
+      ".wbsal-series-strip button{min-height:40px}",
+      ".wbsal-shell-narrow .wbsal-topbar-more{width:auto;min-width:40px;padding:0 10px;font-size:13px;white-space:nowrap}",
+      ".wbsal-v2-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
+      ".wbsal-v2-sum-cell{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:right}",
+      ".wbsal-v2-sum-label{font-size:12px;color:var(--wb-muted);line-height:1.3}",
+      ".wbsal-v2-sum-value{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:18px}",
+      "@container wbsal (max-width:360px){.wbsal-v2-sum-value{font-size:13px}.wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:15px}.wbsal-v2-sum{padding:10px 8px;gap:4px}.wbsal-kpi strong{font-size:16px}.wbsal-kpi em{font-size:11px}}",
+      ".wbsal-v2-brief{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      /* 账单流：日分组 + 卡头（图标/备注/金额/箭头）+ 就地展开区 */
+      ".wbsal-v2-bills{display:flex;flex-direction:column;gap:14px;min-width:0}",
+      ".wbsal-v2-day{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbsal-v2-day-head{display:flex;align-items:baseline;gap:8px;padding:0 2px;font-size:12px;color:var(--wb-muted)}",
+      ".wbsal-v2-day-date{font-weight:600;color:var(--wb-text,inherit)}",
+      ".wbsal-v2-day-bills{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbsal-v2-bills-2 .wbsal-v2-day-bills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}",
+      ".wbsal-v2-bill{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden;min-width:0}",
+      ".wbsal-v2-bill.is-open{border-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
+      ".wbsal-v2-bill-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbsal-v2-bill-head:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:-2px}",
+      ".wbsal-v2-bill-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent)}",
+      ".wbsal-v2-bill-note{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--wb-muted)}",
+      ".wbsal-v2-bill-amount{flex:none;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;text-align:right}",
+      ".wbsal-v2-bill-caret{flex:none;width:18px;text-align:center;color:var(--wb-muted);font-size:12px}",
+      ".wbsal-v2-bill-body{display:flex;flex-direction:column;gap:10px;padding:2px 12px 12px;border-top:1px solid var(--wb-line)}",
+      ".wbsal-v2-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0}",
+      ".wbsal-v2-fact{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;font-size:13px}",
+      ".wbsal-v2-fact dt{color:var(--wb-muted);white-space:nowrap}",
+      ".wbsal-v2-fact dd{margin:0;min-width:0;text-align:right;overflow-wrap:anywhere}",
+      ".wbsal-v2-note-full{margin:0;font-size:13px;line-height:1.5;color:var(--wb-text,inherit);overflow-wrap:anywhere}",
+      ".wbsal-v2-edit{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbsal-v2-edit-label{font-size:12px;color:var(--wb-muted)}",
+      ".wbsal-v2-edit .wbctl-num{width:100%}",
+      ".wbsal-v2-edit .wbctl-num-input{width:100%;font-size:16px;min-height:40px}",
+      ".wbsal-v2-bill-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wbsal-v2-confirm{display:inline-flex;align-items:center;gap:6px}",
+      ".wbsal-danger{color:var(--wb-danger);font-size:13px}",
+      ".wbsal-v2-empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border:1px dashed var(--wb-line);border-radius:12px;background:var(--wb-card)}",
+      ".wbsal-v2-empty b{font-size:15px;font-weight:600}",
+      ".wbsal-v2-empty p{margin:0;font-size:13px;line-height:1.5;color:var(--wb-muted)}",
+      /* 表格档：表头吸顶、备注截断、行点开就地展开 */
+      ".wbsal-v2-table-wrap{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden}",
+      ".wbsal-v2-table{width:100%;border-collapse:collapse}",
+      ".wbsal-v2-table thead th{position:sticky;top:0;z-index:1;background:var(--wb-card);font-weight:600;font-size:12px;color:var(--wb-muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--wb-line)}",
+      ".wbsal-v2-table thead th.wbsal-c-net{text-align:right}",
+      ".wbsal-v2-table td{padding:0 10px;height:44px;border-bottom:1px solid var(--wb-line);vertical-align:middle}",
+      ".wbsal-v2-table tr:last-child td{border-bottom:0}",
+      ".wbsal-v2-table .wbsal-record-row{cursor:pointer}",
+      ".wbsal-v2-table .wbsal-record-row:hover td{background:var(--wb-surface)}",
+      ".wbsal-v2-table .wbsal-c-net{text-align:right}",
+      ".wbsal-v2-table .wbsal-net{font-variant-numeric:tabular-nums;font-weight:600}",
+      ".wbsal-v2-col-note{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbsal-v2-table .wbsal-detail-cell{padding:0;height:auto}",
+      ".wbsal-v2-table .wbsal-v2-bill-body{border-top:0;background:color-mix(in oklab,var(--wb-surface) 60%,transparent);padding:10px 12px}",
+      ".wbsal-v2-table .wbsal-v2-facts{grid-template-columns:repeat(4,minmax(0,1fr))}",
+      /* 快捷记一笔底条：金额优先 + 结算分段 + 保存 */
+      ".wbsal-v2-quick{display:flex;align-items:center;gap:8px;width:100%;min-width:0}",
+      ".wbsal-v2-quick-amount{flex:1;min-width:0}",
+      ".wbsal-v2-quick .wbctl-num{width:100%}",
+      ".wbsal-v2-quick .wbctl-num-input{width:100%;font-size:16px;min-height:40px}",
+      ".wbsal-v2-quick .wbctl-num-hint{display:none}",
+      ".wbsal-v2-quick .wbctl-num-err{white-space:nowrap}",
+      ".wbsal-v2-seg{display:inline-flex;flex:none;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden;background:var(--wb-card)}",
+      ".wbsal-v2-seg button{min-height:40px;padding:0 10px;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbsal-v2-seg button.on{background:color-mix(in oklab,var(--wb-accent) 16%,transparent);color:var(--wb-accent);font-weight:600}",
+      ".wbsal-v2-quick-save{flex:none}",
+      ".wbsal-v2-quick .wbbar{position:static;box-shadow:none;border-top:0}",
+      /* 筛选面板里的发薪月区间 */
+      ".wbsal-sheet-range{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}",
+      ".wbsal-sheet-range-tip{font-size:12px;color:var(--wb-muted)}",
+      ".wbsal-sheet-range .wbsal-dp{margin:0}",
+      /* 四档真实分化：宽度/高度只压缩形态，不换结构 */
+      ".wbsal-shell-narrow .wbsal-page{padding:10px 12px;gap:12px}",
+      ".wbsal-shell-narrow .wbsal-v2-title{font-size:16px}",
+      ".wbsal-shell-compact .wbsal-page{padding:12px 16px;gap:14px}",
+      ".wbsal-shell-mid .wbsal-page{padding:14px 18px;gap:14px}",
+      ".wbsal-shell-mid .wbsal-v2-brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,auto);align-items:center;gap:12px}",
+      ".wbsal-shell-mid .wbsal-v2-sum{padding:10px 12px}",
+      ".wbsal-shell-short .wbsal-page{padding:8px 14px;gap:8px}",
+      ".wbsal-shell-short .wbsal-v2-top{min-height:36px}",
+      ".wbsal-shell-short .wbsal-v2-title{font-size:14px}",
+      ".wbsal-shell-short .wbsal-v2-head{gap:6px}",
+      ".wbsal-shell-short .wbsal-v2-brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,auto);align-items:center;gap:10px}",
+      ".wbsal-shell-short .wbsal-v2-sum{padding:6px 10px}",
+      ".wbsal-shell-short .wbsal-v2-sum-value{font-size:14px}",
+      ".wbsal-shell-short .wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:15px}",
+      ".wbsal-shell-short .wbsal-v2-table td{height:34px}",
+      ".wbsal-shell-short .wbsal-v2-table thead th{padding:5px 10px}",
+      ".wbsal-shell-short .wbsal-v2-col-emp{display:none}",
+      ".wbsal-shell-short .wbsal-v2-bill-head{min-height:46px;padding:8px 10px}",
+      ".wbsal-shell-short .wbsal-v2-bill-amount{font-size:16px}",
+      /* 统计窄档：单列可展开的构成排行 */
+      ".wbsal-v2-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}",
+      ".wbsal-v2-rank-row{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr) auto minmax(34px,auto);align-items:center;gap:8px;font-size:13px;min-width:0}",
+      ".wbsal-v2-rank-name{color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbsal-v2-rank-track{height:6px;border-radius:999px;background:var(--wb-surface);overflow:hidden}",
+      ".wbsal-v2-rank-fill{display:block;height:100%;border-radius:999px;background:var(--wb-accent)}",
+      ".wbsal-v2-rank-fill.is-deduction{background:var(--wb-warn)}",
+      ".wbsal-v2-rank-value{font-variant-numeric:tabular-nums;white-space:nowrap}",
+      ".wbsal-v2-rank-pct{font-style:normal;font-size:12px;color:var(--wb-muted);text-align:right}",
+      ".wbsal-v2-rank-card .wb-disc{margin-top:4px}",
+      ".wbsal-v2-rank-card .wb-disc-body{padding:8px 2px 2px}"
+    ].concat(
+      require_scroll_strip().styles,
+      require_sticky_bar().styles,
+      DISCLOSURE_CSS
+    );
+    module2.exports = STYLES.join("\n");
   }
 });
 
@@ -994,7 +1214,9 @@ var require_styles = __commonJS({
       require_number_field().styles,
       // 窄档整屏弹窗（overlay 的 sheet 模式）与筛选面板底部抽屉的共享样式，必须一并注入，
       // 否则「铺满整屏」只剩九成高度、抽屉抓手与安全区也丢失。
-      [require_overlay().sheetStyles, require_sheet().styles, require_panel_host().styles]
+      [require_overlay().sheetStyles, require_sheet().styles, require_panel_host().styles],
+      // 窄屏 v2 的形态类（月份条/三数汇总/账单就地展开/快捷记账底条）与它们用到的共享件样式。
+      require_v2_styles()
     ).join("\n");
   }
 });
@@ -1360,6 +1582,12 @@ var require_sections = __commonJS({
   "packages/addons/salary/client/views/stats/sections.cjs"(exports2, module2) {
     "use strict";
     var chartsLib = require_stats_charts();
+    var disclosureLib = require_disclosure();
+    var DisclosureCache = null;
+    function disclosureOf(React) {
+      if (!DisclosureCache) DisclosureCache = disclosureLib.createDisclosure(React).Disclosure;
+      return DisclosureCache;
+    }
     function build(h, C, F, P, props, ctrl, opts) {
       var st = ctrl.state;
       var actions = ctrl.actions;
@@ -1418,8 +1646,8 @@ var require_sections = __commonJS({
       ]);
       function monthIndexOf(value) {
         if (typeof value !== "number") return null;
-        for (var i = 0; i < recordedMonths.length; i += 1) {
-          if (recordedMonths[i].month === value) return i;
+        for (var i2 = 0; i2 < recordedMonths.length; i2 += 1) {
+          if (recordedMonths[i2].month === value) return i2;
         }
         return null;
       }
@@ -1528,9 +1756,11 @@ var require_sections = __commonJS({
       var sections = [];
       sections.push(P.trendCard(Object.assign({
         h,
+        React,
         CH: ch,
         lang: props.lang,
         left,
+        strip: !!opts.seriesStrip,
         title: "\u5E74\u5EA6\u8D8B\u52BF",
         note: "\u5168\u90E8\u5E74\u4EFD \xB7 \u4E09\u6761\u7EBF\u5747\u6309" + amountLabel,
         series: SUM_SERIES,
@@ -1565,9 +1795,11 @@ var require_sections = __commonJS({
       }, ctrl.hoverBind("year"))));
       sections.push(P.trendCard(Object.assign({
         h,
+        React,
         CH: ch,
         lang: props.lang,
         left,
+        strip: !!opts.seriesStrip,
         title: "\u5B63\u5EA6\u8D8B\u52BF",
         note: "\u6700\u8FD1 8 \u4E2A\u6709\u8BB0\u5F55\u7684\u5B63\u5EA6",
         series: SUM_SERIES,
@@ -1648,9 +1880,11 @@ var require_sections = __commonJS({
       ));
       sections.push(P.trendCard(Object.assign({
         h,
+        React,
         CH: ch,
         lang: props.lang,
         left,
+        strip: !!opts.seriesStrip,
         title: "\u6708\u5EA6\u8D8B\u52BF\u5BF9\u6BD4",
         note: "\u516D\u6761\u53E3\u5F84\u7EBF",
         series: LINE_SERIES,
@@ -1740,9 +1974,11 @@ var require_sections = __commonJS({
       ));
       sections.push(P.trendCard(Object.assign({
         h,
+        React,
         CH: ch,
         lang: props.lang,
         left,
+        strip: !!opts.seriesStrip,
         title: "\u540C\u6BD4\u5BF9\u7167",
         note: year + " \u5E74 vs " + (year - 1) + " \u5E74",
         series: YOY_SERIES,
@@ -1796,32 +2032,88 @@ var require_sections = __commonJS({
         )
       ));
       if (latest && latestBreakdown) {
-        sections.push(h(
-          "div",
-          { key: "comp", className: "wbsal-card wbsal-section" },
-          h(
+        if (opts.ranking) {
+          let rankRows = function(keys, total) {
+            return keys.map(function(key) {
+              return { key, label: F.LABELS[key], amount: Number(latestBreakdown.fields[key]) || 0 };
+            }).filter(function(row) {
+              return row.amount !== 0;
+            }).sort(function(a, b) {
+              return Math.abs(b.amount) - Math.abs(a.amount);
+            });
+          }, rankBody = function(rows, total, deduction) {
+            return h("ul", { className: "wbsal-v2-rank" }, rows.map(function(row) {
+              var percent = total ? Math.max(2, Math.min(100, Math.round(Math.abs(row.amount) / total * 100))) : 0;
+              return h(
+                "li",
+                { key: row.key, className: "wbsal-v2-rank-row" },
+                h("span", { className: "wbsal-v2-rank-name" }, row.label),
+                h("span", { className: "wbsal-v2-rank-track" }, h("i", {
+                  className: "wbsal-v2-rank-fill" + (deduction ? " is-deduction" : ""),
+                  style: { width: percent + "%" }
+                })),
+                h("b", { className: "wbsal-v2-rank-value" }, money(row.amount)),
+                h("em", { className: "wbsal-v2-rank-pct" }, percent + "%")
+              );
+            }));
+          };
+          var Disc = disclosureOf(React);
+          sections.push(h(
             "div",
-            { className: "wbsal-section-head" },
-            h("h3", null, F.monthLabel(latest.period) + " \u6536\u5165\u4E0E\u6263\u6B3E\u6784\u6210"),
-            h("span", { className: "wbsal-section-note" }, "\u5171 " + latest.records + " \u7B14")
-          ),
-          h(
-            "div",
-            { className: "wbsal-comp-grid" },
+            { key: "comp", className: "wbsal-card wbsal-section wbsal-v2-rank-card" },
             h(
               "div",
-              null,
-              h("div", { className: "wbsal-group-title" }, "\u6536\u5165\u9879 \xB7 \u5408\u8BA1 " + money(latestBreakdown.income)),
-              P.compRows(h, F, latestBreakdown.fields, F.INCOME_KEYS, latestBreakdown.income, false)
+              { className: "wbsal-section-head" },
+              h("h3", null, F.monthLabel(latest.period) + " \u6784\u6210\u6392\u884C"),
+              h("span", { className: "wbsal-section-note" }, "\u5171 " + latest.records + " \u7B14")
+            ),
+            h(
+              Disc,
+              { title: "\u6536\u5165\u9879", meta: "\u5408\u8BA1 " + money(latestBreakdown.income), defaultOpen: true },
+              rankBody(rankRows(F.INCOME_KEYS, latestBreakdown.income), latestBreakdown.income, false)
+            ),
+            h(
+              Disc,
+              { title: "\u6263\u6B3E\u9879", meta: "\u5408\u8BA1 " + money(deductionTotal) },
+              rankBody(rankRows(F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal), deductionTotal, true)
+            )
+          ));
+        } else {
+          sections.push(h(
+            "div",
+            { key: "comp", className: "wbsal-card wbsal-section" },
+            h(
+              "div",
+              { className: "wbsal-section-head" },
+              h("h3", null, F.monthLabel(latest.period) + " \u6536\u5165\u4E0E\u6263\u6B3E\u6784\u6210"),
+              h("span", { className: "wbsal-section-note" }, "\u5171 " + latest.records + " \u7B14")
             ),
             h(
               "div",
-              null,
-              h("div", { className: "wbsal-group-title" }, "\u6263\u6B3E\u9879 \xB7 \u5408\u8BA1 " + money(deductionTotal)),
-              P.compRows(h, F, latestBreakdown.fields, F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal, true)
+              { className: "wbsal-comp-grid" },
+              h(
+                "div",
+                null,
+                h("div", { className: "wbsal-group-title" }, "\u6536\u5165\u9879 \xB7 \u5408\u8BA1 " + money(latestBreakdown.income)),
+                P.compRows(h, F, latestBreakdown.fields, F.INCOME_KEYS, latestBreakdown.income, false)
+              ),
+              h(
+                "div",
+                null,
+                h("div", { className: "wbsal-group-title" }, "\u6263\u6B3E\u9879 \xB7 \u5408\u8BA1 " + money(deductionTotal)),
+                P.compRows(h, F, latestBreakdown.fields, F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal, true)
+              )
             )
-          )
-        ));
+          ));
+        }
+      }
+      if (opts.leadKpi) {
+        for (var i = 0; i < sections.length; i += 1) {
+          if (sections[i] && sections[i].props && /^wbsal-kpis/.test(String(sections[i].props.className || "")) && i > 0) {
+            sections.unshift(sections.splice(i, 1)[0]);
+            break;
+          }
+        }
       }
       return h("div", { className: "wbsal-stack" }, sections);
     }
@@ -1885,7 +2177,7 @@ var require_toolbar = __commonJS({
         { className: "wbsal-topbar" },
         h("div", { className: "wbsal-topbar-title" }, "\u5DE5\u8D44\u7EDF\u8BA1"),
         h(C.Btn, { h, className: "wbsal-topbar-year", onClick: drawers.openYearPanel, "aria-label": "\u9009\u62E9\u5E74\u4EFD" }, year + " \u5E74 \u25BE"),
-        h(C.Btn, { h, className: "wbsal-topbar-more", onClick: drawers.openCaliberPanel, "aria-label": "\u7EDF\u8BA1\u53E3\u5F84" }, "\u22EF")
+        h(C.Btn, { h, className: "wbsal-topbar-more", onClick: drawers.openCaliberPanel, "aria-label": "\u7EDF\u8BA1\u53E3\u5F84" }, "\u53E3\u5F84")
       );
     }
     module2.exports = { render, topbar };
@@ -1926,6 +2218,7 @@ var require_frame = __commonJS({
 var require_stats_parts = __commonJS({
   "packages/addons/salary/client/views/stats-parts.cjs"(exports2, module2) {
     "use strict";
+    var SS = require_scroll_strip();
     var TONE_COLOR = {
       s1: "var(--wb-accent)",
       s2: "var(--wb-ok)",
@@ -1951,8 +2244,8 @@ var require_stats_parts = __commonJS({
         }, option[1]);
       }));
     }
-    function seriesSwitch(h, series, shown, onToggle, ariaLabel) {
-      return h("div", { className: "wbsal-series", role: "group", "aria-label": ariaLabel }, series.map(function(m) {
+    function seriesSwitch(h, series, shown, onToggle, ariaLabel, opts) {
+      var buttons = series.map(function(m) {
         return h("button", {
           key: m.key,
           type: "button",
@@ -1963,7 +2256,15 @@ var require_stats_parts = __commonJS({
             onToggle(m.key);
           }
         }, h("i", { className: m.tone }), m.label);
-      }));
+      });
+      if (opts && opts.strip) {
+        return h(
+          "div",
+          { className: "wbsal-series wbsal-series-strip" },
+          h(SS.ScrollStrip, { h, React: opts.React, label: ariaLabel, role: "group" }, buttons)
+        );
+      }
+      return h("div", { className: "wbsal-series", role: "group", "aria-label": ariaLabel }, buttons);
     }
     function anyShown(series, shown) {
       return series.some(function(m) {
@@ -2026,7 +2327,7 @@ var require_stats_parts = __commonJS({
             "div",
             { className: "wbsal-section-tools" },
             opts.note ? h("span", { className: "wbsal-section-note" }, opts.note) : null,
-            seriesSwitch(h, opts.series || [], shown, opts.onToggle, (opts.title || "\u6298\u7EBF") + "\u663E\u793A\u5F00\u5173")
+            seriesSwitch(h, opts.series || [], shown, opts.onToggle, (opts.title || "\u6298\u7EBF") + "\u663E\u793A\u5F00\u5173", { strip: opts.strip, React: opts.React })
           )
         ),
         empty ? h(CH.Empty, { text: opts.emptyText || "\u8FD8\u6CA1\u6709\u53EF\u753B\u7684\u8BB0\u5F55" }) : h(
@@ -2465,7 +2766,15 @@ var require_narrow = __commonJS({
       var drawers = panels.createPanels(h, C, ctrl);
       return frame.render(h, React, C, ctrl, {
         toolbar: toolbar.topbar(h, C, ctrl, drawers),
-        body: sections.build(h, C, F, P, props, ctrl, { left: 44, kpiClass: "wbsal-kpis-2" }),
+        body: sections.build(h, C, F, P, props, ctrl, {
+          left: 40,
+          kpiClass: "wbsal-kpis-2",
+          // 窄档先看钱：KPI 提到两张趋势图前面。
+          leadKpi: true,
+          // 窄档：六线开关横滑、构成改成单列可展开排行；九段顺序不变。
+          seriesStrip: true,
+          ranking: true
+        }),
         shellClass: "wbsal-shell-narrow"
       });
     };
@@ -2502,7 +2811,8 @@ var require_store3 = __commonJS({
       return {
         api: api || null,
         loaded: false,
-        filter: { year: String((/* @__PURE__ */ new Date()).getFullYear()), cycle: "", employmentType: "" },
+        filter: { year: String((/* @__PURE__ */ new Date()).getFullYear()), cycle: "", employmentType: "", from: "", to: "" },
+        month: "",
         openId: String(props.initialOpenId || ""),
         confirmId: "",
         form: props.initialForm || null,
@@ -2512,7 +2822,10 @@ var require_store3 = __commonJS({
         badKeys: {},
         closeAsk: false,
         filterOpen: false,
-        draftFilter: { cycle: "", employmentType: "" },
+        draftFilter: { cycle: "", employmentType: "", from: "", to: "" },
+        quick: { amount: "", cycle: "monthly" },
+        savingQuick: false,
+        savingId: "",
         status: { loading: true, data: null, error: "" },
         list: { loading: true, data: null, error: "" }
       };
@@ -2548,6 +2861,8 @@ var require_store3 = __commonJS({
         year: filter.year ? Number(filter.year) : void 0,
         cycle: filter.cycle || void 0,
         employmentType: filter.employmentType || void 0,
+        from: filter.from ? filter.from + "-01" : void 0,
+        to: filter.to ? filter.to + "-31" : void 0,
         limit: 400
       };
     }
@@ -2581,12 +2896,112 @@ var require_store3 = __commonJS({
       loadStatus();
       loadList();
     }
+    var FILTER_KEYS = ["year", "cycle", "employmentType", "from", "to"];
+    function sameFilter(a, b) {
+      return FILTER_KEYS.every(function(key) {
+        return (a[key] || "") === (b[key] || "");
+      });
+    }
     function setFilter(next) {
       var state = get();
       var filter = Object.assign({}, state.filter, next);
-      if (filter.year === state.filter.year && filter.cycle === state.filter.cycle && filter.employmentType === state.filter.employmentType) return;
-      set({ filter, openId: "", confirmId: "" });
+      if (sameFilter(filter, state.filter)) return;
+      set({ filter, month: "", openId: "", confirmId: "" });
       loadList();
+    }
+    function currentMonthKey() {
+      var now = /* @__PURE__ */ new Date();
+      return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    }
+    function fallbackMonth() {
+      var items = get().list.data && get().list.data.items || [];
+      var latest = "";
+      items.forEach(function(item) {
+        var key = String(item.payDate || "").slice(0, 7);
+        if (key > latest) latest = key;
+      });
+      return latest || currentMonthKey();
+    }
+    function activeMonth() {
+      return get().month || fallbackMonth();
+    }
+    function shiftMonth(key, delta) {
+      var parts = String(key || "").split("-");
+      var year = Number(parts[0]) || (/* @__PURE__ */ new Date()).getFullYear();
+      var month = (Number(parts[1]) || 1) - 1 + delta;
+      year += Math.floor(month / 12);
+      month = (month % 12 + 12) % 12;
+      return year + "-" + String(month + 1).padStart(2, "0");
+    }
+    function selectMonth(key) {
+      set({ month: String(key || ""), openId: "", confirmId: "" });
+    }
+    function stepMonth(delta) {
+      selectMonth(shiftMonth(activeMonth(), delta));
+    }
+    function setQuick(patch) {
+      set(function(state) {
+        return { quick: Object.assign({}, state.quick, typeof patch === "function" ? patch(state.quick) : patch) };
+      });
+    }
+    function quickPayDate(month, cycle) {
+      var now = /* @__PURE__ */ new Date();
+      var key = month || currentMonthKey();
+      var todayKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+      if ((cycle || "monthly") === "daily" && key === todayKey) {
+        return key + "-" + String(now.getDate()).padStart(2, "0");
+      }
+      return key + "-15";
+    }
+    function submitQuick(lang, done) {
+      var state = get();
+      if (!state.api || state.savingQuick) return;
+      var check = NF.validateNumber(state.quick.amount, { min: 0, step: 0.01, allowEmpty: false, lang });
+      if (!check.ok) {
+        set({ msg: { kind: "error", text: "\u91D1\u989D\uFF1A" + check.error } });
+        return;
+      }
+      var month = activeMonth();
+      var cycle = state.quick.cycle || "monthly";
+      var amount = check.value;
+      set({ savingQuick: true, msg: null });
+      C.call(state.api, "salary.recordCreate", {
+        payDate: quickPayDate(month, cycle),
+        cycle,
+        grossPay: amount,
+        netPay: amount
+      }).then(function() {
+        set({
+          savingQuick: false,
+          month,
+          quick: { amount: "", cycle },
+          msg: { kind: "ok", text: "\u5DF2\u8BB0\u4E00\u7B14" }
+        });
+        refreshAll();
+        if (done) done();
+      }).catch(function(e) {
+        set({ savingQuick: false, msg: { kind: "error", text: C.errText(e) } });
+      });
+    }
+    function inlineAmount(id, raw, lang) {
+      var state = get();
+      var check = NF.validateNumber(raw, { min: 0, step: 0.01, allowEmpty: false, lang });
+      if (!check.ok) return check;
+      if (!state.api) return { ok: false, value: null, error: "\u79BB\u7EBF\uFF0C\u65E0\u6CD5\u4FDD\u5B58" };
+      set({ savingId: id, msg: null });
+      C.call(state.api, "salary.recordUpdate", { id, netPay: check.value }).then(function() {
+        set(function(prev) {
+          var data = prev.list.data;
+          if (!data || !data.items) return { savingId: "", msg: { kind: "ok", text: "\u5B9E\u53D1\u5DF2\u66F4\u65B0" } };
+          var items = data.items.map(function(item) {
+            return item.id === id ? Object.assign({}, item, { netPay: check.value }) : item;
+          });
+          return { savingId: "", list: Object.assign({}, prev.list, { data: Object.assign({}, data, { items }) }), msg: { kind: "ok", text: "\u5B9E\u53D1\u5DF2\u66F4\u65B0" } };
+        });
+      }).catch(function(e) {
+        set({ savingId: "", msg: { kind: "error", text: C.errText(e) } });
+      });
+      return check;
     }
     function pickDate(cycle) {
       var now = /* @__PURE__ */ new Date();
@@ -2662,17 +3077,19 @@ var require_store3 = __commonJS({
     }
     function openFilters() {
       var filter = get().filter;
-      set({ draftFilter: { cycle: filter.cycle, employmentType: filter.employmentType }, filterOpen: true });
+      set({ draftFilter: { cycle: filter.cycle, employmentType: filter.employmentType, from: filter.from, to: filter.to }, filterOpen: true });
     }
     function applyFilters() {
       var state = get();
       var next = Object.assign({}, state.filter, state.draftFilter);
-      var changed = next.cycle !== state.filter.cycle || next.employmentType !== state.filter.employmentType;
-      set({ filter: next, filterOpen: false, openId: "", confirmId: "" });
+      var changed = !sameFilter(next, state.filter);
+      set({ filter: next, filterOpen: false, month: "", openId: "", confirmId: "" });
       if (changed) loadList();
     }
     function clearFilter(key) {
-      setFilter(key === "cycle" ? { cycle: "" } : { employmentType: "" });
+      var patch = {};
+      patch[key] = "";
+      setFilter(patch);
     }
     function setDraftFilter(patch) {
       set(function(state) {
@@ -2842,6 +3259,12 @@ var require_store3 = __commonJS({
       setConfirm,
       setScroll,
       getScroll,
+      activeMonth,
+      selectMonth,
+      stepMonth,
+      setQuick,
+      submitQuick,
+      inlineAmount,
       reset,
       defaultPeriod,
       pickDate
@@ -2849,94 +3272,13 @@ var require_store3 = __commonJS({
   }
 });
 
-// packages/addons/salary/client/views/records/controller.cjs
-var require_controller2 = __commonJS({
-  "packages/addons/salary/client/views/records/controller.cjs"(exports2, module2) {
-    "use strict";
-    var storeLib = require_store();
-    var store = require_store3();
-    var F = require_fields();
-    function useRecords(React, props) {
-      var state = storeLib.useSnapshot(React, store.bus);
-      React.useEffect(function() {
-        store.ensure(props.api, props);
-      }, [props.api]);
-      var items = state.list.data && state.list.data.items || [];
-      var grouped = {};
-      items.forEach(function(item) {
-        var period = String(item.payDate).slice(0, 7);
-        (grouped[period] = grouped[period] || []).push(item);
-      });
-      var periods = Object.keys(grouped).sort().reverse();
-      var total = Number(state.list.data && state.list.data.total) || items.length;
-      var currentYear = (/* @__PURE__ */ new Date()).getFullYear();
-      var yearOptions = ["", String(currentYear + 1), String(currentYear), String(currentYear - 1), String(currentYear - 2)];
-      var activeFilters = [];
-      if (state.filter.cycle) activeFilters.push({ key: "cycle", label: state.filter.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3" });
-      if (state.filter.employmentType) activeFilters.push({ key: "employmentType", label: F.employmentLabel(state.filter.employmentType) });
-      var filterChanged = state.draftFilter.cycle !== state.filter.cycle || state.draftFilter.employmentType !== state.filter.employmentType;
-      var actions = {
-        ensure: store.ensure,
-        refreshAll: store.refreshAll,
-        loadList: store.loadList,
-        setFilter: store.setFilter,
-        setDraftFilter: store.setDraftFilter,
-        openCreate: store.openCreate,
-        openEdit: store.openEdit,
-        closeForm: store.closeForm,
-        setCloseAsk: function(value) {
-          store.set({ closeAsk: !!value });
-        },
-        setFilterOpen: store.setFilterOpen,
-        openFilters: store.openFilters,
-        applyFilters: store.applyFilters,
-        clearFilter: store.clearFilter,
-        setField: store.setField,
-        setValue: store.setValue,
-        markAmount: store.markAmount,
-        amountRules: store.amountRules,
-        recalcFromDetail: store.recalcFromDetail,
-        submit: store.submit,
-        remove: store.remove,
-        toggleOpen: store.toggleOpen,
-        setConfirm: store.setConfirm,
-        setScroll: store.setScroll,
-        getScroll: store.getScroll
-      };
-      return {
-        state,
-        actions,
-        panels: store.panels,
-        items,
-        total,
-        groups: grouped,
-        periods,
-        yearOptions,
-        activeFilters,
-        filterChanged,
-        hasFilter: !!(state.filter.year || state.filter.cycle || state.filter.employmentType)
-      };
-    }
-    function detailOptions(ctrl, lang, extra) {
-      return Object.assign({
-        lang,
-        confirmId: ctrl.state.confirmId,
-        onEdit: ctrl.actions.openEdit,
-        onRemove: ctrl.actions.remove,
-        onConfirm: ctrl.actions.setConfirm,
-        onCancelConfirm: function() {
-          ctrl.actions.setConfirm("");
-        }
-      }, extra || {});
-    }
-    module2.exports = { useRecords, detailOptions };
-  }
-});
-
 // packages/addons/salary/client/views/records/parts.cjs
 var require_parts = __commonJS({
   "packages/addons/salary/client/views/records/parts.cjs"(exports2, module2) {
     "use strict";
+    var NF = require_number_field();
+    var SS = require_scroll_strip();
+    var SB = require_sticky_bar();
     function monthGroups(items) {
       var groups = {};
       items.forEach(function(item) {
@@ -3259,6 +3601,384 @@ var require_parts = __commonJS({
         )
       );
     }
+    function monthKeyOf(value) {
+      return String(value || "").slice(0, 7);
+    }
+    function latestMonthKey(items) {
+      var latest = "";
+      (items || []).forEach(function(item) {
+        var key = monthKeyOf(item.payDate);
+        if (key > latest) latest = key;
+      });
+      return latest;
+    }
+    function monthRows(items, year, F) {
+      var rows = [];
+      var index = {};
+      for (var m = 1; m <= 12; m += 1) {
+        var key = String(year) + "-" + (m < 10 ? "0" + m : String(m));
+        var row = { key, label: m + "\u6708", count: 0, gross: 0, deduct: 0, net: 0 };
+        rows.push(row);
+        index[key] = row;
+      }
+      (items || []).forEach(function(item) {
+        var row2 = index[monthKeyOf(item.payDate)];
+        if (!row2) return;
+        row2.count += 1;
+        row2.gross += F.num(item.grossPay);
+        row2.deduct += deductOf(item, F);
+        row2.net += F.num(item.netPay);
+      });
+      rows.forEach(function(row2) {
+        row2.gross = Math.round(row2.gross * 100) / 100;
+        row2.deduct = Math.round(row2.deduct * 100) / 100;
+        row2.net = Math.round(row2.net * 100) / 100;
+      });
+      return rows;
+    }
+    function deductOf(item, F) {
+      return F.sumValues(item, F.SOCIAL_KEYS.concat(F.TAX_KEYS));
+    }
+    function summaryOf(items, F) {
+      var sum = { count: 0, gross: 0, deduct: 0, net: 0 };
+      (items || []).forEach(function(item) {
+        sum.count += 1;
+        sum.gross += F.num(item.grossPay);
+        sum.deduct += deductOf(item, F);
+        sum.net += F.num(item.netPay);
+      });
+      sum.gross = Math.round(sum.gross * 100) / 100;
+      sum.deduct = Math.round(sum.deduct * 100) / 100;
+      sum.net = Math.round(sum.net * 100) / 100;
+      return sum;
+    }
+    function dayGroups(items) {
+      var map = {};
+      var order = [];
+      (items || []).forEach(function(item) {
+        var date = String(item.payDate);
+        if (!map[date]) {
+          map[date] = [];
+          order.push(date);
+        }
+        map[date].push(item);
+      });
+      order.sort().reverse();
+      return order.map(function(date) {
+        return { date, items: map[date] };
+      });
+    }
+    function monthStrip(h, React, C, F, opts) {
+      var hostRef = React.useRef ? React.useRef(null) : { current: null };
+      React.useEffect(function() {
+        var host = hostRef.current;
+        if (!host || !host.querySelector) return;
+        var active = host.querySelector("[data-active='1']");
+        if (!active) return;
+        var next = typeof requestAnimationFrame === "function" ? requestAnimationFrame : function(fn) {
+          fn();
+        };
+        next(function() {
+          var inner = host.querySelector(".wbstrip-inner");
+          if (!inner) return;
+          var left = active.offsetLeft - (inner.clientWidth - active.offsetWidth) / 2;
+          if (typeof inner.scrollLeft === "number") inner.scrollLeft = Math.max(0, left);
+        });
+      }, [opts.month]);
+      return h(
+        "div",
+        { className: "wbsal-v2-months" },
+        h("button", {
+          type: "button",
+          className: "wbsal-v2-step",
+          onClick: function() {
+            opts.onStep(-1);
+          },
+          "aria-label": "\u4E0A\u4E00\u6708"
+        }, "\u2039"),
+        h(
+          "div",
+          { className: "wbsal-v2-months-strip", ref: hostRef },
+          h(
+            SS.ScrollStrip,
+            { h, React, label: "\u6309\u53D1\u85AA\u6708\u5207\u6362" },
+            (opts.months || []).map(function(row) {
+              var active = row.key === opts.month;
+              return h("button", {
+                key: row.key,
+                type: "button",
+                className: "wbstrip-chip wbsal-v2-month" + (active ? " is-active" : "") + (row.count ? "" : " is-empty"),
+                "data-month": row.key,
+                "data-active": active ? "1" : void 0,
+                "aria-pressed": active ? "true" : "false",
+                onClick: function() {
+                  opts.onPick(row.key);
+                }
+              }, row.label, row.count ? h("em", { className: "wbsal-v2-month-n" }, String(row.count)) : null);
+            })
+          )
+        ),
+        h("button", {
+          type: "button",
+          className: "wbsal-v2-step",
+          onClick: function() {
+            opts.onStep(1);
+          },
+          "aria-label": "\u4E0B\u4E00\u6708"
+        }, "\u203A")
+      );
+    }
+    function summaryBar(h, C, F, opts) {
+      var sum = opts.summary || { gross: 0, deduct: 0, net: 0 };
+      function cell(kind, label, value) {
+        return h(
+          "div",
+          { className: "wbsal-v2-sum-cell wbsal-v2-sum-" + kind, "data-kind": kind },
+          h("span", { className: "wbsal-v2-sum-label" }, label),
+          h("b", { className: "wbsal-v2-sum-value" }, F.money(value))
+        );
+      }
+      return h(
+        "div",
+        { className: "wbsal-v2-sum", role: "group", "aria-label": (opts.monthLabel || "") + "\u91D1\u989D\u6C47\u603B" },
+        cell("gross", "\u6536\u5165", sum.gross),
+        cell("deduct", "\u652F\u51FA", sum.deduct),
+        cell("net", "\u7ED3\u4F59", sum.net)
+      );
+    }
+    function v2Topbar(h, C, opts) {
+      return h(
+        "div",
+        { className: "wbsal-v2-top" },
+        h(
+          "div",
+          { className: "wbsal-v2-top-main" },
+          h("h2", { className: "wbsal-v2-title" }, opts.title || "\u5DE5\u8D44\u8BB0\u5F55"),
+          h("button", {
+            type: "button",
+            className: "wbsal-v2-year",
+            onClick: opts.onYear,
+            "aria-label": "\u9009\u62E9\u5E74\u4EFD"
+          }, (opts.yearLabel || "\u5168\u90E8\u5E74\u4EFD") + " \u25BE")
+        ),
+        h(
+          "div",
+          { className: "wbsal-v2-top-actions" },
+          h("button", {
+            type: "button",
+            className: "wbsal-v2-filter" + (opts.filterCount ? " is-on" : ""),
+            onClick: opts.onFilter,
+            "aria-label": opts.filterCount ? "\u7B5B\u9009\uFF0C\u5DF2\u751F\u6548 " + opts.filterCount + " \u9879" : "\u7B5B\u9009",
+            "aria-expanded": opts.filterOpen ? "true" : "false"
+          }, "\u7B5B\u9009", opts.filterCount ? h("span", { className: "wbsal-v2-filter-n" }, String(opts.filterCount)) : null),
+          opts.onCreate ? h(C.Btn, { h, kind: "primary", className: "wbsal-v2-create", onClick: opts.onCreate }, "\u8BB0\u4E00\u7B14") : null
+        )
+      );
+    }
+    function recordBody(h, C, F, item, opts) {
+      var facts = [
+        ["\u53D1\u85AA\u65E5\u671F", item.payDate],
+        ["\u7ED3\u7B97\u65B9\u5F0F", item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3"],
+        ["\u7528\u5DE5\u7C7B\u578B", F.employmentLabel(item.employmentType)],
+        ["\u5DE5\u8D44\u6240\u5C5E\u671F", item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E"]
+      ];
+      return h(
+        "div",
+        { className: "wbsal-v2-bill-body" },
+        h("dl", { className: "wbsal-v2-facts" }, facts.map(function(pair) {
+          return h(
+            "div",
+            { key: pair[0], className: "wbsal-v2-fact" },
+            h("dt", null, pair[0]),
+            h("dd", null, pair[1])
+          );
+        })),
+        item.note ? h("p", { className: "wbsal-v2-note-full" }, "\u5907\u6CE8\uFF1A" + item.note) : null,
+        h(
+          "div",
+          { className: "wbsal-v2-edit" },
+          h("span", { className: "wbsal-v2-edit-label" }, "\u5B9E\u53D1\u91D1\u989D"),
+          h(NF.NumberField, {
+            h,
+            lang: opts.lang,
+            value: F.fmtAmount(item.netPay),
+            min: 0,
+            step: 0.01,
+            allowEmpty: false,
+            unit: "\u5143",
+            wide: true,
+            className: "wbsal-v2-edit-field",
+            ariaLabel: "\u5B9E\u53D1\u91D1\u989D\uFF0C\u6309\u56DE\u8F66\u6216\u79FB\u5F00\u7126\u70B9\u4FDD\u5B58",
+            hint: "\u975E\u6CD5\u91D1\u989D\u4F1A\u7EA2\u5B57\u63D0\u793A\u4E14\u4E0D\u63D0\u4EA4\uFF1B\u5E94\u53D1\u4E0E\u793E\u4FDD\u660E\u7EC6\u7528\u300C\u7F16\u8F91\u660E\u7EC6\u300D",
+            onCommit: function(raw) {
+              opts.onAmount(item.id, raw);
+            },
+            disabled: !!opts.saving
+          })
+        ),
+        h(
+          "div",
+          { className: "wbsal-v2-bill-actions" },
+          h(C.Btn, { h, onClick: function() {
+            opts.onEdit(item);
+          } }, "\u7F16\u8F91\u660E\u7EC6"),
+          opts.confirmId === item.id ? h(
+            "span",
+            { className: "wbsal-v2-confirm" },
+            h("span", { className: "wbsal-danger" }, "\u786E\u8BA4\u5220\u9664\uFF1F"),
+            h(C.Btn, { h, kind: "danger", onClick: function() {
+              opts.onRemove(item.id);
+            } }, "\u5220\u9664"),
+            h(C.Btn, { h, kind: "ghost", onClick: function() {
+              opts.onCancelConfirm();
+            } }, "\u53D6\u6D88")
+          ) : h(C.Btn, { h, kind: "danger", onClick: function() {
+            opts.onConfirm(item.id);
+          } }, "\u5220\u9664")
+        )
+      );
+    }
+    function billCard(h, C, F, item, opts) {
+      var expanded = opts.openId === item.id;
+      var note = item.note ? item.note : F.employmentLabel(item.employmentType);
+      return h(
+        "article",
+        { className: "wbsal-v2-bill" + (expanded ? " is-open" : "") },
+        h(
+          "button",
+          {
+            type: "button",
+            className: "wbsal-v2-bill-head",
+            onClick: function() {
+              opts.onToggle(item.id);
+            },
+            "aria-expanded": expanded ? "true" : "false",
+            "aria-label": item.payDate + " \u5B9E\u53D1 " + F.money(item.netPay) + " \u5143\uFF0C\u70B9\u5F00\u770B\u660E\u7EC6"
+          },
+          h(
+            "span",
+            { className: "wbsal-v2-bill-icon" },
+            h(opts.icons.Icon, { name: item.cycle === "daily" ? "calendar-days" : "wallet", size: 16 })
+          ),
+          h("span", { className: "wbsal-v2-bill-note" }, note),
+          h("span", { className: "wbsal-v2-bill-amount" }, F.money(item.netPay)),
+          h("span", { className: "wbsal-v2-bill-caret", "aria-hidden": "true" }, expanded ? "\u25B4" : "\u25BE")
+        ),
+        expanded ? recordBody(h, C, F, item, opts) : null
+      );
+    }
+    function bills(h, C, F, opts) {
+      return h("div", { className: "wbsal-v2-bills" + (opts.className ? " " + opts.className : "") }, (opts.days || []).map(function(day) {
+        var month = monthKeyOf(day.date);
+        var dateLabel = F.monthLabel(month).replace(/^\d+年/, "") + Number(day.date.slice(8)) + "\u65E5";
+        return h(
+          "section",
+          { key: day.date, className: "wbsal-v2-day" },
+          h(
+            "div",
+            { className: "wbsal-v2-day-head" },
+            h("span", { className: "wbsal-v2-day-date" }, dateLabel),
+            h("span", { className: "wbsal-v2-day-week" }, F.weekday(day.date))
+          ),
+          h("div", { className: "wbsal-v2-day-bills" }, day.items.map(function(item) {
+            return billCard(h, C, F, item, opts);
+          }))
+        );
+      }));
+    }
+    function v2Table(h, C, F, opts) {
+      var items = opts.items || [];
+      return h(
+        "div",
+        { className: "wbsal-table-wrap wbsal-v2-table-wrap" },
+        h(
+          "table",
+          { className: "wbsal-table wbsal-v2-table" },
+          h("thead", null, h(
+            "tr",
+            null,
+            h("th", { className: "left" }, "\u53D1\u85AA\u65E5"),
+            h("th", { className: "left" }, "\u7ED3\u7B97"),
+            h("th", { className: "left wbsal-v2-col-emp" }, "\u7528\u5DE5"),
+            h("th", { className: "wbsal-c-net" }, "\u5B9E\u53D1"),
+            h("th", { className: "left wbsal-v2-col-note" }, "\u5907\u6CE8")
+          )),
+          h("tbody", null, items.map(function(item) {
+            var expanded = opts.openId === item.id;
+            return [
+              h(
+                "tr",
+                {
+                  key: item.id,
+                  className: "wbsal-record-row" + (expanded ? " open" : ""),
+                  onClick: function() {
+                    opts.onToggle(item.id);
+                  }
+                },
+                h("td", { className: "left" }, h(
+                  "span",
+                  { className: "wbsal-date" },
+                  h("b", null, String(item.payDate).slice(5)),
+                  h("span", null, F.weekday(item.payDate))
+                )),
+                h("td", { className: "left" }, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3")),
+                h("td", { className: "left wbsal-v2-col-emp" }, F.employmentLabel(item.employmentType)),
+                h("td", { className: "wbsal-c-net" }, h("span", { className: "wbsal-net" }, F.money(item.netPay))),
+                h("td", { className: "left wbsal-v2-col-note" }, item.note || "")
+              ),
+              expanded ? h(
+                "tr",
+                { key: item.id + "-body" },
+                h("td", { className: "wbsal-detail-cell", colSpan: 5 }, recordBody(h, C, F, item, opts))
+              ) : null
+            ];
+          }))
+        )
+      );
+    }
+    function quickAdd(h, React, C, F, opts) {
+      return h(
+        SB.StickyBar,
+        { h, React, flow: opts.flow || "fixed", tone: "accent", label: "\u5FEB\u6377\u8BB0\u4E00\u7B14" },
+        h(
+          "div",
+          { className: "wbsal-v2-quick" },
+          h(NF.NumberField, {
+            h,
+            lang: opts.lang,
+            value: opts.amount,
+            min: 0,
+            step: 0.01,
+            allowEmpty: true,
+            wide: true,
+            unit: "\u5143",
+            className: "wbsal-v2-quick-amount",
+            ariaLabel: "\u5230\u8D26\u91D1\u989D",
+            hint: opts.hint || "\u8BB0\u5230\u8D26\u91D1\u989D\uFF1B\u660E\u7EC6\u4E4B\u540E\u518D\u8865",
+            onDraft: function(raw) {
+              opts.onDraft(raw);
+            }
+          }),
+          h(
+            "div",
+            { className: "wbsal-v2-seg", role: "group", "aria-label": "\u7ED3\u7B97\u65B9\u5F0F" },
+            [["monthly", "\u6708\u7ED3"], ["daily", "\u65E5\u7ED3"]].map(function(option) {
+              var on = (opts.cycle || "monthly") === option[0];
+              return h("button", {
+                key: option[0],
+                type: "button",
+                "aria-pressed": on ? "true" : "false",
+                className: on ? "on" : "",
+                onClick: function() {
+                  opts.onCycle(option[0]);
+                }
+              }, option[1]);
+            })
+          ),
+          h(C.Btn, { h, kind: "primary", className: "wbsal-v2-quick-save", onClick: opts.onSubmit, disabled: !!opts.saving }, opts.saving ? "\u4FDD\u5B58\u4E2D\u2026" : "\u8BB0\u4E00\u7B14")
+        )
+      );
+    }
     module2.exports = {
       COLUMNS,
       monthGroups,
@@ -3269,8 +3989,150 @@ var require_parts = __commonJS({
       detail,
       skeleton,
       errorBlock,
-      emptyBlock
+      emptyBlock,
+      monthKeyOf,
+      latestMonthKey,
+      monthRows,
+      summaryOf,
+      dayGroups,
+      monthStrip,
+      summaryBar,
+      v2Topbar,
+      recordBody,
+      bills,
+      v2Table,
+      quickAdd
     };
+  }
+});
+
+// packages/addons/salary/client/views/records/controller.cjs
+var require_controller2 = __commonJS({
+  "packages/addons/salary/client/views/records/controller.cjs"(exports2, module2) {
+    "use strict";
+    var storeLib = require_store();
+    var store = require_store3();
+    var parts = require_parts();
+    var F = require_fields();
+    function useRecords(React, props) {
+      var state = storeLib.useSnapshot(React, store.bus);
+      React.useEffect(function() {
+        store.ensure(props.api, props);
+      }, [props.api]);
+      var items = state.list.data && state.list.data.items || [];
+      var grouped = {};
+      items.forEach(function(item) {
+        var period = String(item.payDate).slice(0, 7);
+        (grouped[period] = grouped[period] || []).push(item);
+      });
+      var periods = Object.keys(grouped).sort().reverse();
+      var total = Number(state.list.data && state.list.data.total) || items.length;
+      var currentYear = (/* @__PURE__ */ new Date()).getFullYear();
+      var yearOptions = ["", String(currentYear + 1), String(currentYear), String(currentYear - 1), String(currentYear - 2)];
+      var activeFilters = [];
+      if (state.filter.cycle) activeFilters.push({ key: "cycle", label: state.filter.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3" });
+      if (state.filter.employmentType) activeFilters.push({ key: "employmentType", label: F.employmentLabel(state.filter.employmentType) });
+      if (state.filter.from) activeFilters.push({ key: "from", label: "\u4ECE " + F.monthLabel(state.filter.from) });
+      if (state.filter.to) activeFilters.push({ key: "to", label: "\u5230 " + F.monthLabel(state.filter.to) });
+      var filterChanged = ["cycle", "employmentType", "from", "to"].some(function(key) {
+        return (state.draftFilter[key] || "") !== (state.filter[key] || "");
+      });
+      var month = state.month || parts.latestMonthKey(items) || currentMonthKey();
+      var monthItems = items.filter(function(item) {
+        return parts.monthKeyOf(item.payDate) === month;
+      });
+      var year = String(month).slice(0, 4);
+      var months = parts.monthRows(items, year, F);
+      var summary = parts.summaryOf(monthItems, F);
+      var days = parts.dayGroups(monthItems);
+      var actions = {
+        ensure: store.ensure,
+        selectMonth: store.selectMonth,
+        stepMonth: store.stepMonth,
+        setQuick: store.setQuick,
+        submitQuick: store.submitQuick,
+        inlineAmount: store.inlineAmount,
+        refreshAll: store.refreshAll,
+        loadList: store.loadList,
+        setFilter: store.setFilter,
+        setDraftFilter: store.setDraftFilter,
+        openCreate: store.openCreate,
+        openEdit: store.openEdit,
+        closeForm: store.closeForm,
+        setCloseAsk: function(value) {
+          store.set({ closeAsk: !!value });
+        },
+        setFilterOpen: store.setFilterOpen,
+        openFilters: store.openFilters,
+        applyFilters: store.applyFilters,
+        clearFilter: store.clearFilter,
+        setField: store.setField,
+        setValue: store.setValue,
+        markAmount: store.markAmount,
+        amountRules: store.amountRules,
+        recalcFromDetail: store.recalcFromDetail,
+        submit: store.submit,
+        remove: store.remove,
+        toggleOpen: store.toggleOpen,
+        setConfirm: store.setConfirm,
+        setScroll: store.setScroll,
+        getScroll: store.getScroll
+      };
+      return {
+        state,
+        actions,
+        panels: store.panels,
+        items,
+        total,
+        groups: grouped,
+        periods,
+        yearOptions,
+        activeFilters,
+        filterChanged,
+        hasFilter: !!(state.filter.year || state.filter.cycle || state.filter.employmentType || state.filter.from || state.filter.to),
+        month,
+        monthItems,
+        months,
+        summary,
+        days,
+        quick: state.quick,
+        savingQuick: state.savingQuick,
+        savingId: state.savingId
+      };
+    }
+    function currentMonthKey() {
+      var now = /* @__PURE__ */ new Date();
+      return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    }
+    function detailOptions(ctrl, lang, extra) {
+      return Object.assign({
+        lang,
+        confirmId: ctrl.state.confirmId,
+        onEdit: ctrl.actions.openEdit,
+        onRemove: ctrl.actions.remove,
+        onConfirm: ctrl.actions.setConfirm,
+        onCancelConfirm: function() {
+          ctrl.actions.setConfirm("");
+        }
+      }, extra || {});
+    }
+    module2.exports = { useRecords, detailOptions };
+  }
+});
+
+// wb-shared:date-picker
+var require_date_picker = __commonJS({
+  "wb-shared:date-picker"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adate-picker \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 date-picker\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["date-picker"];
   }
 });
 
@@ -3279,6 +4141,7 @@ var require_filter = __commonJS({
   "packages/addons/salary/client/views/records/filter.cjs"(exports2, module2) {
     "use strict";
     var sheet = require_sheet();
+    var DP = require_date_picker();
     var F = require_fields();
     var CYCLE_OPTIONS = [
       { value: "", label: "\u5168\u90E8" },
@@ -3290,6 +4153,41 @@ var require_filter = __commonJS({
         return { value: item.value, label: item.label };
       })
     );
+    function pad2(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+    function monthKeyOf(year, month) {
+      return year + "-" + pad2(month);
+    }
+    function shiftMonthKey(delta) {
+      var now = /* @__PURE__ */ new Date();
+      var month = now.getMonth() + delta;
+      var year = now.getFullYear() + Math.floor(month / 12);
+      month = (month % 12 + 12) % 12;
+      return monthKeyOf(year, month + 1);
+    }
+    var RANGE_PRESETS = [
+      { key: "all", label: "\u5168\u90E8", from: function() {
+        return "";
+      }, to: function() {
+        return "";
+      } },
+      { key: "this", label: "\u672C\u6708", from: function() {
+        return shiftMonthKey(0);
+      }, to: function() {
+        return shiftMonthKey(0);
+      } },
+      { key: "prev", label: "\u4E0A\u6708", from: function() {
+        return shiftMonthKey(-1);
+      }, to: function() {
+        return shiftMonthKey(-1);
+      } },
+      { key: "quarter", label: "\u8FD1\u4E09\u6708", from: function() {
+        return shiftMonthKey(-2);
+      }, to: function() {
+        return shiftMonthKey(0);
+      } }
+    ];
     function optionRow(h, label, options, value, onPick) {
       return h(
         "div",
@@ -3318,6 +4216,15 @@ var require_filter = __commonJS({
       var C = ctx.C;
       var draft = ctx.draft;
       var applyText = ctx.changed ? "\u5E94\u7528\u7B5B\u9009" : "\u770B " + ctx.total + " \u7B14";
+      var setDraft = ctx.setDraft;
+      function patchDraft(patch) {
+        setDraft(function(prev) {
+          return Object.assign({}, prev, patch);
+        });
+      }
+      function presetOn(preset) {
+        return draft.from === preset.from() && draft.to === preset.to();
+      }
       return h(
         "div",
         {
@@ -3340,7 +4247,7 @@ var require_filter = __commonJS({
               h(C.Btn, {
                 h,
                 onClick: function() {
-                  ctx.setDraft({ cycle: "", employmentType: "" });
+                  setDraft({ cycle: "", employmentType: "", from: "", to: "" });
                 }
               }, "\u6E05\u7A7A"),
               h(C.Btn, { h, kind: "primary", onClick: ctx.onApply }, applyText)
@@ -3352,31 +4259,64 @@ var require_filter = __commonJS({
             });
           }),
           optionRow(h, "\u7528\u5DE5\u7C7B\u578B", EMPLOYMENT_OPTIONS, draft.employmentType, function(value) {
-            ctx.setDraft(function(prev) {
+            setDraft(function(prev) {
               return Object.assign({}, prev, { employmentType: value });
             });
           }),
-          h("p", { className: "wbsal-sheet-note" }, "\u5E74\u5EA6\u5728\u5DE5\u5177\u6761\u4E0A\u5E38\u9A7B\uFF0C\u8FD9\u91CC\u4E0D\u518D\u91CD\u590D\u3002")
+          h(
+            "div",
+            { className: "wbsal-sheet-group" },
+            h("div", { className: "wbsal-sheet-label" }, "\u53D1\u85AA\u6708\u533A\u95F4"),
+            h(
+              "div",
+              { className: "wbsal-metric wbsal-metric-wrap", role: "group", "aria-label": "\u53D1\u85AA\u6708\u533A\u95F4\u9884\u8BBE" },
+              RANGE_PRESETS.map(function(preset) {
+                return h("button", {
+                  key: preset.key,
+                  type: "button",
+                  className: presetOn(preset) ? "on" : "",
+                  "aria-pressed": presetOn(preset),
+                  onClick: function() {
+                    patchDraft({ from: preset.from(), to: preset.to() });
+                  }
+                }, preset.label);
+              })
+            ),
+            h(
+              "div",
+              { className: "wbsal-sheet-range" },
+              h("span", { className: "wbsal-sheet-range-tip" }, "\u4ECE"),
+              h(DP.MonthPicker, {
+                h,
+                React: ctx.React,
+                prefix: "wbsal",
+                lang: ctx.lang,
+                value: draft.from,
+                max: draft.to,
+                label: "\u8D77\u59CB\u6708",
+                onChange: function(value) {
+                  patchDraft({ from: value });
+                }
+              }),
+              h("span", { className: "wbsal-sheet-range-tip" }, "\u5230"),
+              h(DP.MonthPicker, {
+                h,
+                React: ctx.React,
+                prefix: "wbsal",
+                lang: ctx.lang,
+                value: draft.to,
+                label: "\u7ED3\u675F\u6708",
+                onChange: function(value) {
+                  patchDraft({ to: value });
+                }
+              })
+            )
+          ),
+          h("p", { className: "wbsal-sheet-note" }, "\u5E74\u5EA6\u5728\u9876\u680F\u5E38\u9A7B\uFF1B\u533A\u95F4\u4E0E\u5E74\u5EA6\u53E0\u52A0\u751F\u6548\uFF0C\u70B9\u300C\u5E94\u7528\u7B5B\u9009\u300D\u624D\u53D1\u8BF7\u6C42\u3002")
         )
       );
     }
     module2.exports = { renderFilterSheet, CYCLE_OPTIONS, EMPLOYMENT_OPTIONS };
-  }
-});
-
-// wb-shared:date-picker
-var require_date_picker = __commonJS({
-  "wb-shared:date-picker"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adate-picker \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 date-picker\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["date-picker"];
   }
 });
 
@@ -3649,6 +4589,7 @@ var require_frame2 = __commonJS({
     var panelHost = require_panel_host();
     var filterSheet = require_filter();
     var form = require_form();
+    var SB = require_sticky_bar();
     function frame(h, React, C, F, opts) {
       var ctrl = opts.ctrl;
       var props = opts.props;
@@ -3676,13 +4617,21 @@ var require_frame2 = __commonJS({
           }, "\xD7")
         );
       })) : null;
+      var fixed = !!opts.bottomBar && opts.placeBottom !== "inline";
       var page = h(
         "div",
-        { className: "wbsal-page", ref: pageRef, onScroll },
+        {
+          className: "wbsal-page",
+          ref: pageRef,
+          onScroll,
+          // 贴底底条会盖住最后一张卡：给滚动区补一段安全留白。
+          style: fixed ? SB.spacerStyle() : void 0
+        },
         opts.toolbar,
         chips,
         h(C.Notice, { h, kind: state.msg && state.msg.kind, text: state.msg && !state.form ? state.msg.text : "" }),
         opts.body,
+        fixed ? null : opts.bottomBar,
         form.renderModal(h, React, C, F, props, state, actions, {
           items: ctrl.items,
           sheet: !!opts.sheetForm
@@ -3692,6 +4641,7 @@ var require_frame2 = __commonJS({
         "div",
         { className: "wbsal-shell" + (opts.shellClass ? " " + opts.shellClass : "") },
         h(panelHost.PanelHost, { h, React, store: ctrl.panels }, page),
+        fixed ? opts.bottomBar : null,
         filterSheet.renderFilterSheet({
           h,
           React,
@@ -3700,6 +4650,7 @@ var require_frame2 = __commonJS({
           draft: state.draftFilter,
           changed: ctrl.filterChanged,
           total: ctrl.total,
+          lang: opts.lang,
           setDraft: actions.setDraftFilter,
           onClose: function() {
             actions.setFilterOpen(false);
@@ -3762,61 +4713,6 @@ var require_records = __commonJS({
         toolbar,
         body,
         shellClass: "wbsal-shell-wide"
-      });
-    };
-  }
-});
-
-// packages/addons/salary/client/views/records/mid.cjs
-var require_mid2 = __commonJS({
-  "packages/addons/salary/client/views/records/mid.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var controller = require_controller2();
-    var parts = require_parts();
-    var frame = require_frame2();
-    var icons = require_icons2();
-    module2.exports = function RecordsMid(props) {
-      var h = props.h;
-      var React = props.React;
-      var C = require_common();
-      var F = require_fields();
-      var ctrl = controller.useRecords(React, props);
-      var state = ctrl.state;
-      var actions = ctrl.actions;
-      var toolbar = parts.wideToolbar(h, C, F, DS, {
-        filter: state.filter,
-        yearOptions: ctrl.yearOptions,
-        total: ctrl.total,
-        onFilter: actions.setFilter,
-        onCreate: actions.openCreate
-      });
-      var body;
-      if (state.list.loading) body = parts.skeleton(h);
-      else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
-      else if (!ctrl.items.length) {
-        body = parts.emptyBlock(h, C, icons, {
-          hasFilter: ctrl.hasFilter,
-          onClear: function() {
-            actions.setFilter({ year: "", cycle: "", employmentType: "" });
-          },
-          onCreate: actions.openCreate
-        });
-      } else {
-        body = parts.table(h, C, F, Object.assign({
-          columns: "mid",
-          groups: ctrl.groups,
-          periods: ctrl.periods,
-          openId: state.openId,
-          onToggle: actions.toggleOpen
-        }, controller.detailOptions(ctrl, props.lang, { detailClass: "wbsal-detail-2" })));
-      }
-      return frame.frame(h, React, C, F, {
-        ctrl,
-        props,
-        toolbar,
-        body,
-        shellClass: "wbsal-shell-mid"
       });
     };
   }
@@ -3937,6 +4833,104 @@ var require_drawers = __commonJS({
   }
 });
 
+// packages/addons/salary/client/views/records/mid.cjs
+var require_mid2 = __commonJS({
+  "packages/addons/salary/client/views/records/mid.cjs"(exports2, module2) {
+    "use strict";
+    var controller = require_controller2();
+    var parts = require_parts();
+    var frame = require_frame2();
+    var drawers = require_drawers();
+    var icons = require_icons2();
+    module2.exports = function RecordsMid(props) {
+      var h = props.h;
+      var React = props.React;
+      var C = require_common();
+      var F = require_fields();
+      var ctrl = controller.useRecords(React, props);
+      var state = ctrl.state;
+      var actions = ctrl.actions;
+      var drawer = drawers.createDrawers(h, C, F, ctrl.panels, {
+        state,
+        actions,
+        yearOptions: ctrl.yearOptions,
+        detailKind: "bottom",
+        lang: props.lang
+      });
+      var toolbar = h(
+        "div",
+        { className: "wbsal-v2-head" },
+        parts.v2Topbar(h, C, {
+          title: "\u5DE5\u8D44\u8BB0\u5F55",
+          yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+          onYear: drawer.openYearPanel,
+          onFilter: actions.openFilters,
+          filterOpen: state.filterOpen,
+          filterCount: ctrl.activeFilters.length,
+          onCreate: actions.openCreate
+        }),
+        h(
+          "div",
+          { className: "wbsal-v2-brief" },
+          parts.monthStrip(h, React, C, F, {
+            months: ctrl.months,
+            month: ctrl.month,
+            onPick: actions.selectMonth,
+            onStep: actions.stepMonth
+          }),
+          parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) })
+        )
+      );
+      var body;
+      if (state.list.loading) body = parts.skeleton(h);
+      else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
+      else if (!ctrl.items.length) {
+        body = parts.emptyBlock(h, C, icons, {
+          hasFilter: ctrl.hasFilter,
+          onClear: function() {
+            actions.setFilter({ year: "", cycle: "", employmentType: "", from: "", to: "" });
+          },
+          onCreate: actions.openCreate
+        });
+      } else if (!ctrl.monthItems.length) {
+        body = h(
+          "div",
+          { className: "wbsal-v2-empty" },
+          h("b", null, F.monthLabel(ctrl.month) + "\u8FD8\u6CA1\u6709\u8BB0\u5F55"),
+          h("p", null, "\u7528\u6708\u4EFD\u6761\u6362\u4E00\u4E2A\u6708\uFF0C\u6216\u70B9\u53F3\u4E0A\u89D2\u8BB0\u4E00\u7B14\u3002")
+        );
+      } else {
+        body = parts.v2Table(h, C, F, {
+          items: ctrl.monthItems,
+          lang: props.lang,
+          openId: state.openId,
+          savingId: ctrl.savingId,
+          confirmId: state.confirmId,
+          onToggle: actions.toggleOpen,
+          onEdit: actions.openEdit,
+          onRemove: actions.remove,
+          onConfirm: actions.setConfirm,
+          onCancelConfirm: function() {
+            actions.setConfirm("");
+          },
+          onAmount: function(id, raw) {
+            actions.inlineAmount(id, raw, props.lang);
+          }
+        });
+      }
+      return frame.frame(h, React, C, F, {
+        ctrl,
+        props,
+        toolbar,
+        body,
+        shellClass: "wbsal-shell-mid",
+        sheetForm: true,
+        lang: props.lang
+      });
+    };
+  }
+});
+
 // packages/addons/salary/client/views/records/compact.cjs
 var require_compact2 = __commonJS({
   "packages/addons/salary/client/views/records/compact.cjs"(exports2, module2) {
@@ -3961,12 +4955,26 @@ var require_compact2 = __commonJS({
         detailKind: "bottom",
         lang: props.lang
       });
-      var toolbar = parts.topbar(h, C, {
-        title: "\u5DE5\u8D44\u8BB0\u5F55",
-        yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
-        onYear: drawer.openYearPanel,
-        onMore: drawer.openMorePanel
-      });
+      var toolbar = h(
+        "div",
+        { className: "wbsal-v2-head" },
+        parts.v2Topbar(h, C, {
+          title: "\u5DE5\u8D44\u8BB0\u5F55",
+          yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+          onYear: drawer.openYearPanel,
+          onFilter: actions.openFilters,
+          filterOpen: state.filterOpen,
+          filterCount: ctrl.activeFilters.length,
+          onCreate: actions.openCreate
+        }),
+        parts.monthStrip(h, React, C, F, {
+          months: ctrl.months,
+          month: ctrl.month,
+          onPick: actions.selectMonth,
+          onStep: actions.stepMonth
+        }),
+        parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) })
+      );
       var body;
       if (state.list.loading) body = parts.skeleton(h);
       else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
@@ -3974,18 +4982,54 @@ var require_compact2 = __commonJS({
         body = parts.emptyBlock(h, C, icons, {
           hasFilter: ctrl.hasFilter,
           onClear: function() {
-            actions.setFilter({ year: "", cycle: "", employmentType: "" });
+            actions.setFilter({ year: "", cycle: "", employmentType: "", from: "", to: "" });
           },
           onCreate: actions.openCreate
         });
+      } else if (!ctrl.monthItems.length) {
+        body = h(
+          "div",
+          { className: "wbsal-v2-empty" },
+          h("b", null, F.monthLabel(ctrl.month) + "\u8FD8\u6CA1\u6709\u8BB0\u5F55"),
+          h("p", null, "\u6ED1\u6708\u4EFD\u6761\u6362\u4E00\u4E2A\u6708\uFF0C\u6216\u5728\u4E0B\u9762\u76F4\u63A5\u8BB0\u4E00\u7B14\u3002")
+        );
       } else {
-        body = parts.cards(h, C, F, {
-          className: "wbsal-cards-2",
-          groups: ctrl.groups,
-          periods: ctrl.periods,
-          onOpen: drawer.openDetailPanel
+        body = parts.bills(h, C, F, {
+          days: ctrl.days,
+          className: "wbsal-v2-bills-2",
+          icons,
+          lang: props.lang,
+          openId: state.openId,
+          savingId: ctrl.savingId,
+          confirmId: state.confirmId,
+          onToggle: actions.toggleOpen,
+          onEdit: actions.openEdit,
+          onRemove: actions.remove,
+          onConfirm: actions.setConfirm,
+          onCancelConfirm: function() {
+            actions.setConfirm("");
+          },
+          onAmount: function(id, raw) {
+            actions.inlineAmount(id, raw, props.lang);
+          }
         });
       }
+      var bottom = parts.quickAdd(h, React, C, F, {
+        flow: "inline",
+        lang: props.lang,
+        amount: ctrl.quick.amount,
+        cycle: ctrl.quick.cycle,
+        saving: ctrl.savingQuick,
+        onDraft: function(raw) {
+          actions.setQuick({ amount: raw });
+        },
+        onCycle: function(cycle) {
+          actions.setQuick({ cycle });
+        },
+        onSubmit: function() {
+          actions.submitQuick(props.lang);
+        }
+      });
       return frame.frame(h, React, C, F, {
         ctrl,
         props,
@@ -3993,7 +5037,9 @@ var require_compact2 = __commonJS({
         body,
         shellClass: "wbsal-shell-compact",
         sheetForm: true,
-        chips: true
+        lang: props.lang,
+        bottomBar: bottom,
+        placeBottom: "inline"
       });
     };
   }
@@ -4020,15 +5066,28 @@ var require_narrow2 = __commonJS({
         state,
         actions,
         yearOptions: ctrl.yearOptions,
-        detailKind: "full",
+        detailKind: "bottom",
         lang: props.lang
       });
-      var toolbar = parts.topbar(h, C, {
-        title: "\u5DE5\u8D44\u8BB0\u5F55",
-        yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
-        onYear: drawer.openYearPanel,
-        onMore: drawer.openMorePanel
-      });
+      var toolbar = h(
+        "div",
+        { className: "wbsal-v2-head" },
+        parts.v2Topbar(h, C, {
+          title: "\u5DE5\u8D44\u8BB0\u5F55",
+          yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+          onYear: drawer.openYearPanel,
+          onFilter: actions.openFilters,
+          filterOpen: state.filterOpen,
+          filterCount: ctrl.activeFilters.length
+        }),
+        parts.monthStrip(h, React, C, F, {
+          months: ctrl.months,
+          month: ctrl.month,
+          onPick: actions.selectMonth,
+          onStep: actions.stepMonth
+        }),
+        parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) })
+      );
       var body;
       if (state.list.loading) body = parts.skeleton(h);
       else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
@@ -4036,17 +5095,54 @@ var require_narrow2 = __commonJS({
         body = parts.emptyBlock(h, C, icons, {
           hasFilter: ctrl.hasFilter,
           onClear: function() {
-            actions.setFilter({ year: "", cycle: "", employmentType: "" });
+            actions.setFilter({ year: "", cycle: "", employmentType: "", from: "", to: "" });
           },
           onCreate: actions.openCreate
         });
+      } else if (!ctrl.monthItems.length) {
+        body = h(
+          "div",
+          { className: "wbsal-v2-empty" },
+          h("b", null, F.monthLabel(ctrl.month) + "\u8FD8\u6CA1\u6709\u8BB0\u5F55"),
+          h("p", null, "\u5DE6\u53F3\u6ED1\u6708\u4EFD\u6761\u6362\u4E00\u4E2A\u6708\uFF0C\u6216\u76F4\u63A5\u8BB0\u4E00\u7B14\u3002"),
+          h(C.Btn, { h, kind: "primary", onClick: actions.openCreate }, "\u8BB0\u4E00\u7B14")
+        );
       } else {
-        body = parts.cards(h, C, F, {
-          groups: ctrl.groups,
-          periods: ctrl.periods,
-          onOpen: drawer.openDetailPanel
+        body = parts.bills(h, C, F, {
+          days: ctrl.days,
+          icons,
+          lang: props.lang,
+          openId: state.openId,
+          savingId: ctrl.savingId,
+          confirmId: state.confirmId,
+          onToggle: actions.toggleOpen,
+          onEdit: actions.openEdit,
+          onRemove: actions.remove,
+          onConfirm: actions.setConfirm,
+          onCancelConfirm: function() {
+            actions.setConfirm("");
+          },
+          onAmount: function(id, raw) {
+            actions.inlineAmount(id, raw, props.lang);
+          }
         });
       }
+      var bottom = parts.quickAdd(h, React, C, F, {
+        flow: "fixed",
+        lang: props.lang,
+        amount: ctrl.quick.amount,
+        cycle: ctrl.quick.cycle,
+        saving: ctrl.savingQuick,
+        onDraft: function(raw) {
+          actions.setQuick({ amount: raw });
+        },
+        onCycle: function(cycle) {
+          actions.setQuick({ cycle });
+        },
+        onSubmit: function() {
+          actions.submitQuick(props.lang);
+        }
+      });
       return frame.frame(h, React, C, F, {
         ctrl,
         props,
@@ -4054,7 +5150,9 @@ var require_narrow2 = __commonJS({
         body,
         shellClass: "wbsal-shell-narrow",
         sheetForm: true,
-        chips: true
+        lang: props.lang,
+        bottomBar: bottom,
+        placeBottom: "fixed"
       });
     };
   }
@@ -4082,15 +5180,32 @@ var require_short = __commonJS({
         actions,
         yearOptions: ctrl.yearOptions,
         detailKind: "bottom",
-        lang: props.lang,
-        detailClass: "wbsal-detail-2"
+        lang: props.lang
       });
-      var toolbar = parts.topbar(h, C, {
-        title: "\u5DE5\u8D44\u8BB0\u5F55",
-        yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
-        onYear: drawer.openYearPanel,
-        onMore: drawer.openMorePanel
-      });
+      var toolbar = h(
+        "div",
+        { className: "wbsal-v2-head wbsal-v2-head-short" },
+        parts.v2Topbar(h, C, {
+          title: "\u5DE5\u8D44\u8BB0\u5F55",
+          yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+          onYear: drawer.openYearPanel,
+          onFilter: actions.openFilters,
+          filterOpen: state.filterOpen,
+          filterCount: ctrl.activeFilters.length,
+          onCreate: actions.openCreate
+        }),
+        h(
+          "div",
+          { className: "wbsal-v2-brief" },
+          parts.monthStrip(h, React, C, F, {
+            months: ctrl.months,
+            month: ctrl.month,
+            onPick: actions.selectMonth,
+            onStep: actions.stepMonth
+          }),
+          parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) })
+        )
+      );
       var body;
       if (state.list.loading) body = parts.skeleton(h);
       else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
@@ -4098,18 +5213,35 @@ var require_short = __commonJS({
         body = parts.emptyBlock(h, C, icons, {
           hasFilter: ctrl.hasFilter,
           onClear: function() {
-            actions.setFilter({ year: "", cycle: "", employmentType: "" });
+            actions.setFilter({ year: "", cycle: "", employmentType: "", from: "", to: "" });
           },
           onCreate: actions.openCreate
         });
+      } else if (!ctrl.monthItems.length) {
+        body = h(
+          "div",
+          { className: "wbsal-v2-empty" },
+          h("b", null, F.monthLabel(ctrl.month) + "\u8FD8\u6CA1\u6709\u8BB0\u5F55"),
+          h("p", null, "\u7528\u6708\u4EFD\u6761\u6362\u4E00\u4E2A\u6708\uFF0C\u6216\u70B9\u53F3\u4E0A\u89D2\u8BB0\u4E00\u7B14\u3002")
+        );
       } else {
-        body = parts.table(h, C, F, Object.assign({
-          columns: "short",
-          groups: ctrl.groups,
-          periods: ctrl.periods,
+        body = parts.v2Table(h, C, F, {
+          items: ctrl.monthItems,
+          lang: props.lang,
           openId: state.openId,
-          onToggle: actions.toggleOpen
-        }, controller.detailOptions(ctrl, props.lang, { detailClass: "wbsal-detail-2" })));
+          savingId: ctrl.savingId,
+          confirmId: state.confirmId,
+          onToggle: actions.toggleOpen,
+          onEdit: actions.openEdit,
+          onRemove: actions.remove,
+          onConfirm: actions.setConfirm,
+          onCancelConfirm: function() {
+            actions.setConfirm("");
+          },
+          onAmount: function(id, raw) {
+            actions.inlineAmount(id, raw, props.lang);
+          }
+        });
       }
       return frame.frame(h, React, C, F, {
         ctrl,
@@ -4117,7 +5249,8 @@ var require_short = __commonJS({
         toolbar,
         body,
         shellClass: "wbsal-shell-short",
-        sheetForm: true
+        sheetForm: true,
+        lang: props.lang
       });
     };
   }
@@ -4184,7 +5317,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-salary",
-    version: "0.4.33",
+    version: "0.5.0",
     icon: GLYPHS["wallet"],
     views: [
       {

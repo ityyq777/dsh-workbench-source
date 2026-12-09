@@ -16,7 +16,8 @@ function seed(api, props) {
   return {
     api: api || null,
     loaded: false,
-    filter: { year: String(new Date().getFullYear()), cycle: "", employmentType: "" },
+    filter: { year: String(new Date().getFullYear()), cycle: "", employmentType: "", from: "", to: "" },
+    month: "",
     openId: String(props.initialOpenId || ""),
     confirmId: "",
     form: props.initialForm || null,
@@ -26,7 +27,10 @@ function seed(api, props) {
     badKeys: {},
     closeAsk: false,
     filterOpen: false,
-    draftFilter: { cycle: "", employmentType: "" },
+    draftFilter: { cycle: "", employmentType: "", from: "", to: "" },
+    quick: { amount: "", cycle: "monthly" },
+    savingQuick: false,
+    savingId: "",
     status: { loading: true, data: null, error: "" },
     list: { loading: true, data: null, error: "" },
   };
@@ -70,6 +74,8 @@ function listArgs(filter) {
     year: filter.year ? Number(filter.year) : undefined,
     cycle: filter.cycle || undefined,
     employmentType: filter.employmentType || undefined,
+    from: filter.from ? filter.from + "-01" : undefined,
+    to: filter.to ? filter.to + "-31" : undefined,
     limit: 400,
   };
 }
@@ -110,12 +116,137 @@ function refreshAll() {
   loadList();
 }
 
+var FILTER_KEYS = ["year", "cycle", "employmentType", "from", "to"];
+
+function sameFilter(a, b) {
+  return FILTER_KEYS.every(function (key) { return (a[key] || "") === (b[key] || ""); });
+}
+
 function setFilter(next) {
   var state = get();
   var filter = Object.assign({}, state.filter, next);
-  if (filter.year === state.filter.year && filter.cycle === state.filter.cycle && filter.employmentType === state.filter.employmentType) return;
-  set({ filter: filter, openId: "", confirmId: "" });
+  if (sameFilter(filter, state.filter)) return;
+  // 年份/范围变了，月份选择归零：由控制器回落到新数据里的最近月份，避免停在空月份。
+  set({ filter: filter, month: "", openId: "", confirmId: "" });
   loadList();
+}
+
+/** 当前自然月（YYYY-MM）。 */
+function currentMonthKey() {
+  var now = new Date();
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+}
+
+/** 数据里最近的发薪月；没有记录时回落到当前月。 */
+function fallbackMonth() {
+  var items = (get().list.data && get().list.data.items) || [];
+  var latest = "";
+  items.forEach(function (item) {
+    var key = String(item.payDate || "").slice(0, 7);
+    if (key > latest) latest = key;
+  });
+  return latest || currentMonthKey();
+}
+
+/** 实际生效的月份：用户没选过就跟随数据里的最近月份。 */
+function activeMonth() {
+  return get().month || fallbackMonth();
+}
+
+function shiftMonth(key, delta) {
+  var parts = String(key || "").split("-");
+  var year = Number(parts[0]) || new Date().getFullYear();
+  var month = (Number(parts[1]) || 1) - 1 + delta;
+  year += Math.floor(month / 12);
+  month = ((month % 12) + 12) % 12;
+  return year + "-" + String(month + 1).padStart(2, "0");
+}
+
+/** 切月只改本地选择，不重发请求。 */
+function selectMonth(key) {
+  set({ month: String(key || ""), openId: "", confirmId: "" });
+}
+
+function stepMonth(delta) {
+  selectMonth(shiftMonth(activeMonth(), delta));
+}
+
+/** 底条草稿：金额与结算方式写在模块级 store 里，换壳不丢。 */
+function setQuick(patch) {
+  set(function (state) {
+    return { quick: Object.assign({}, state.quick, typeof patch === "function" ? patch(state.quick) : patch) };
+  });
+}
+
+/** 快捷记账的日期：落在当前查看的月份里；当月取今天，其它月取 15 日。 */
+function quickPayDate(month, cycle) {
+  var now = new Date();
+  var key = month || currentMonthKey();
+  var todayKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  if ((cycle || "monthly") === "daily" && key === todayKey) {
+    return key + "-" + String(now.getDate()).padStart(2, "0");
+  }
+  return key + "-15";
+}
+
+/** 快捷记账：只写一个到账金额，应发按同额提交，社保等明细之后在「编辑明细」补。 */
+function submitQuick(lang, done) {
+  var state = get();
+  if (!state.api || state.savingQuick) return;
+  var check = NF.validateNumber(state.quick.amount, { min: 0, step: 0.01, allowEmpty: false, lang: lang });
+  if (!check.ok) {
+    set({ msg: { kind: "error", text: "金额：" + check.error } });
+    return;
+  }
+  var month = activeMonth();
+  var cycle = state.quick.cycle || "monthly";
+  var amount = check.value;
+  set({ savingQuick: true, msg: null });
+  C.call(state.api, "salary.recordCreate", {
+    payDate: quickPayDate(month, cycle),
+    cycle: cycle,
+    grossPay: amount,
+    netPay: amount,
+  }).then(function () {
+    set({
+      savingQuick: false,
+      month: month,
+      quick: { amount: "", cycle: cycle },
+      msg: { kind: "ok", text: "已记一笔" },
+    });
+    refreshAll();
+    if (done) done();
+  }).catch(function (e) {
+    set({ savingQuick: false, msg: { kind: "error", text: C.errText(e) } });
+  });
+}
+
+/**
+ * 就地改实发：先校验（非法红字、不提交），再只提交 netPay。
+ * 后端只收到 netPay 时不重算应发，因此展开区只开放实发直编。
+ */
+function inlineAmount(id, raw, lang) {
+  var state = get();
+  var check = NF.validateNumber(raw, { min: 0, step: 0.01, allowEmpty: false, lang: lang });
+  if (!check.ok) return check;
+  if (!state.api) return { ok: false, value: null, error: "离线，无法保存" };
+  set({ savingId: id, msg: null });
+  C.call(state.api, "salary.recordUpdate", { id: id, netPay: check.value })
+    .then(function () {
+      // 就地更新一行，不整页重取：展开态与滚动位置都不动。
+      set(function (prev) {
+        var data = prev.list.data;
+        if (!data || !data.items) return { savingId: "", msg: { kind: "ok", text: "实发已更新" } };
+        var items = data.items.map(function (item) {
+          return item.id === id ? Object.assign({}, item, { netPay: check.value }) : item;
+        });
+        return { savingId: "", list: Object.assign({}, prev.list, { data: Object.assign({}, data, { items: items }) }), msg: { kind: "ok", text: "实发已更新" } };
+      });
+    })
+    .catch(function (e) {
+      set({ savingId: "", msg: { kind: "error", text: C.errText(e) } });
+    });
+  return check;
 }
 
 function pickDate(cycle) {
@@ -184,20 +315,22 @@ function setFilterOpen(value) {
 
 function openFilters() {
   var filter = get().filter;
-  set({ draftFilter: { cycle: filter.cycle, employmentType: filter.employmentType }, filterOpen: true });
+  set({ draftFilter: { cycle: filter.cycle, employmentType: filter.employmentType, from: filter.from, to: filter.to }, filterOpen: true });
 }
 
 function applyFilters() {
   var state = get();
   var next = Object.assign({}, state.filter, state.draftFilter);
   // draft 与已生效筛选一致时只关抽屉，不重发请求。
-  var changed = next.cycle !== state.filter.cycle || next.employmentType !== state.filter.employmentType;
-  set({ filter: next, filterOpen: false, openId: "", confirmId: "" });
+  var changed = !sameFilter(next, state.filter);
+  set({ filter: next, filterOpen: false, month: "", openId: "", confirmId: "" });
   if (changed) loadList();
 }
 
 function clearFilter(key) {
-  setFilter(key === "cycle" ? { cycle: "" } : { employmentType: "" });
+  var patch = {};
+  patch[key] = "";
+  setFilter(patch);
 }
 
 function setDraftFilter(patch) {
@@ -380,6 +513,12 @@ module.exports = {
   setConfirm: setConfirm,
   setScroll: setScroll,
   getScroll: getScroll,
+  activeMonth: activeMonth,
+  selectMonth: selectMonth,
+  stepMonth: stepMonth,
+  setQuick: setQuick,
+  submitQuick: submitQuick,
+  inlineAmount: inlineAmount,
   reset: reset,
   defaultPeriod: defaultPeriod,
   pickDate: pickDate,

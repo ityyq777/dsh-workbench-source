@@ -1,9 +1,9 @@
 "use strict";
 /**
- * 工资记录页 · 矮档壳（高度 ≤560px，手机横屏 844×390 与矮窗 1280×520）。
+ * 工资记录页 · 矮屏壳（高 ≤560px 且宽 ≥760px）。
  *
- * 宽度够但高度不够：仍用表格（横向信息更省纵向空间），砍到五列并压紧行高；
- * 一行顶栏替代完整工具条，其余收进底部抽屉。这里不读高度，命中由宿主按 maxHeight 裁决。
+ * 与中档同一套表格，但头区压成一行（月份条与三数汇总并排）、行高收紧、顶栏不再重复标题。
+ * 只压缩尺寸，不改结构；结构差异由变体声明承担。
  */
 var controller = require("./controller.cjs");
 var parts = require("./parts.cjs");
@@ -26,15 +26,26 @@ module.exports = function RecordsShort(props) {
     yearOptions: ctrl.yearOptions,
     detailKind: "bottom",
     lang: props.lang,
-    detailClass: "wbsal-detail-2",
   });
 
-  var toolbar = parts.topbar(h, C, {
-    title: "工资记录",
-    yearLabel: state.filter.year ? state.filter.year + " 年" : "全部年份",
-    onYear: drawer.openYearPanel,
-    onMore: drawer.openMorePanel,
-  });
+  var toolbar = h("div", { className: "wbsal-v2-head wbsal-v2-head-short" },
+    parts.v2Topbar(h, C, {
+      title: "工资记录",
+      yearLabel: state.filter.year ? state.filter.year + " 年" : "全部年份",
+      onYear: drawer.openYearPanel,
+      onFilter: actions.openFilters,
+      filterOpen: state.filterOpen,
+      filterCount: ctrl.activeFilters.length,
+      onCreate: actions.openCreate,
+    }),
+    h("div", { className: "wbsal-v2-brief" },
+      parts.monthStrip(h, React, C, F, {
+        months: ctrl.months,
+        month: ctrl.month,
+        onPick: actions.selectMonth,
+        onStep: actions.stepMonth,
+      }),
+      parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) })));
 
   var body;
   if (state.list.loading) body = parts.skeleton(h);
@@ -42,17 +53,27 @@ module.exports = function RecordsShort(props) {
   else if (!ctrl.items.length) {
     body = parts.emptyBlock(h, C, icons, {
       hasFilter: ctrl.hasFilter,
-      onClear: function () { actions.setFilter({ year: "", cycle: "", employmentType: "" }); },
+      onClear: function () { actions.setFilter({ year: "", cycle: "", employmentType: "", from: "", to: "" }); },
       onCreate: actions.openCreate,
     });
+  } else if (!ctrl.monthItems.length) {
+    body = h("div", { className: "wbsal-v2-empty" },
+      h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
+      h("p", null, "用月份条换一个月，或点右上角记一笔。"));
   } else {
-    body = parts.table(h, C, F, Object.assign({
-      columns: "short",
-      groups: ctrl.groups,
-      periods: ctrl.periods,
+    body = parts.v2Table(h, C, F, {
+      items: ctrl.monthItems,
+      lang: props.lang,
       openId: state.openId,
+      savingId: ctrl.savingId,
+      confirmId: state.confirmId,
       onToggle: actions.toggleOpen,
-    }, controller.detailOptions(ctrl, props.lang, { detailClass: "wbsal-detail-2" })));
+      onEdit: actions.openEdit,
+      onRemove: actions.remove,
+      onConfirm: actions.setConfirm,
+      onCancelConfirm: function () { actions.setConfirm(""); },
+      onAmount: function (id, raw) { actions.inlineAmount(id, raw, props.lang); },
+    });
   }
 
   return frame.frame(h, React, C, F, {
@@ -62,5 +83,6 @@ module.exports = function RecordsShort(props) {
     body: body,
     shellClass: "wbsal-shell-short",
     sheetForm: true,
+    lang: props.lang,
   });
 };
