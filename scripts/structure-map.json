@@ -495,6 +495,7 @@
         "ui/common.cjs": "ui/common.cjs",
         "ui/i18n.cjs": "ui/i18n.cjs",
         "ui/icons.cjs": "ui/icons.cjs",
+        "ui/session.cjs": "ui/session.cjs",
         "ui/styles.cjs": "ui/styles.cjs",
         "units/aes/des.cjs": "units/aes/des.cjs",
         "units/aes/index.cjs": "units/aes/index.cjs",
@@ -531,7 +532,12 @@
         "units/timestamp/ts.cjs": "units/timestamp/ts.cjs",
         "units/xml/index.cjs": "units/xml/index.cjs",
         "units/xml/xml.cjs": "units/xml/xml.cjs",
-        "views/tools.cjs": "views/tools.cjs"
+        "views/tools/index.cjs": "views/tools/index.cjs",
+        "views/tools/parts.cjs": "views/tools/parts.cjs",
+        "views/tools/shell-compact.cjs": "views/tools/shell-compact.cjs",
+        "views/tools/shell-mid.cjs": "views/tools/shell-mid.cjs",
+        "views/tools/shell-narrow.cjs": "views/tools/shell-narrow.cjs",
+        "views/tools/shell-wide.cjs": "views/tools/shell-wide.cjs"
       }
     },
     "addons/lib/client": {
@@ -542,6 +548,132 @@
       "generated": [],
       "files": {
         "query.cjs": "query.cjs"
+      }
+    },
+    "contacts/client": {
+      "root": "packages/addons/contacts/client",
+      "entries": [
+        "client.src.cjs"
+      ],
+      "generated": [],
+      "files": {
+        "client.src.cjs": "client.src.cjs",
+        "ui/common.cjs": "ui/common.cjs",
+        "ui/icons.cjs": "ui/icons.cjs",
+        "ui/styles.cjs": "ui/styles.cjs",
+        "views/config/narrow.cjs": "views/config/narrow.cjs",
+        "views/config/state.cjs": "views/config/state.cjs",
+        "views/config/wide.cjs": "views/config/wide.cjs",
+        "views/contacts/compact.cjs": "views/contacts/compact.cjs",
+        "views/contacts/editor.cjs": "views/contacts/editor.cjs",
+        "views/contacts/mid.cjs": "views/contacts/mid.cjs",
+        "views/contacts/narrow.cjs": "views/contacts/narrow.cjs",
+        "views/contacts/panels.cjs": "views/contacts/panels.cjs",
+        "views/contacts/parts.cjs": "views/contacts/parts.cjs",
+        "views/contacts/shell-common.cjs": "views/contacts/shell-common.cjs",
+        "views/contacts/state.cjs": "views/contacts/state.cjs",
+        "views/contacts/wide.cjs": "views/contacts/wide.cjs",
+        "views/groups/compact.cjs": "views/groups/compact.cjs",
+        "views/groups/mid.cjs": "views/groups/mid.cjs",
+        "views/groups/narrow.cjs": "views/groups/narrow.cjs",
+        "views/groups/parts.cjs": "views/groups/parts.cjs",
+        "views/groups/state.cjs": "views/groups/state.cjs",
+        "views/groups/wide.cjs": "views/groups/wide.cjs",
+        "views/importExport/narrow.cjs": "views/importExport/narrow.cjs",
+        "views/importExport/state.cjs": "views/importExport/state.cjs",
+        "views/importExport/wide.cjs": "views/importExport/wide.cjs"
+      }
+    },
+    "calendar/client": {
+      "root": "packages/addons/calendar/client",
+      "entries": [
+        "client.src.cjs"
+      ],
+      "generated": [],
+      "files": {
+        "client.src.cjs": "client.src.cjs",
+        "ui/common.cjs": "ui/common.cjs",
+        "ui/format.cjs": "ui/format.cjs",
+        "ui/icons.cjs": "ui/icons.cjs",
+        "ui/store.cjs": "ui/store.cjs",
+        "ui/styles.cjs": "ui/styles.cjs",
+        "views/calendars.cjs": "views/calendars.cjs",
+        "views/calendars/narrow.cjs": "views/calendars/narrow.cjs",
+        "views/config.cjs": "views/config.cjs",
+        "views/config/narrow.cjs": "views/config/narrow.cjs",
+        "views/events.cjs": "views/events.cjs",
+        "views/events/agenda.cjs": "views/events/agenda.cjs",
+        "views/events/compact.cjs": "views/events/compact.cjs",
+        "views/events/controller.cjs": "views/events/controller.cjs",
+        "views/events/datebar.cjs": "views/events/datebar.cjs",
+        "views/events/frame.cjs": "views/events/frame.cjs",
+        "views/events/narrow.cjs": "views/events/narrow.cjs",
+        "views/events/panels.cjs": "views/events/panels.cjs",
+        "views/events/store.cjs": "views/events/store.cjs",
+        "views/events/wide.cjs": "views/events/wide.cjs"
+      }
+    },
+    "danmaku/client": {
+      "root": "packages/addons/danmaku/client",
+      "entries": [
+        "client.src.cjs"
+      ],
+      "generated": [],
+      "files": {
+        "client.src.cjs": "client.src.cjs",
+        "library/form.cjs": "library/form.cjs",
+        "library/panels.cjs": "library/panels.cjs",
+        "library/parts.cjs": "library/parts.cjs",
+        "library/preview.cjs": "library/preview.cjs",
+        "library/shell.cjs": "library/shell.cjs",
+        "library/shells/compact.cjs": "library/shells/compact.cjs",
+        "library/shells/narrow.cjs": "library/shells/narrow.cjs",
+        "library/shells/pad.cjs": "library/shells/pad.cjs",
+        "library/shells/wide.cjs": "library/shells/wide.cjs",
+        "library/store.cjs": "library/store.cjs",
+        "overlay/chip-style.cjs": "overlay/chip-style.cjs",
+        "overlay/layer.cjs": "overlay/layer.cjs",
+        "overlay/mount.cjs": "overlay/mount.cjs",
+        "overlay/style.cjs": "overlay/style.cjs",
+        "ui/copy.cjs": "ui/copy.cjs",
+        "ui/icons.cjs": "ui/icons.cjs",
+        "ui/styles.cjs": "ui/styles.cjs"
+      }
+    },
+    "connector/client": {
+      "root": "packages/addons/connector/client",
+      "entries": [
+        "client.src.cjs"
+      ],
+      "generated": [],
+      "files": {
+        "client.src.cjs": "client.src.cjs",
+        "shared/panels.cjs": "shared/panels.cjs",
+        "shared/parts.cjs": "shared/parts.cjs",
+        "shared/session.cjs": "shared/session.cjs",
+        "shared/source-editor.cjs": "shared/source-editor.cjs",
+        "shared/source-panels.cjs": "shared/source-panels.cjs",
+        "stats/charts.cjs": "stats/charts.cjs",
+        "ui/common.cjs": "ui/common.cjs",
+        "ui/icons.cjs": "ui/icons.cjs",
+        "ui/styles.cjs": "ui/styles.cjs",
+        "views/config.cjs": "views/config.cjs",
+        "views/items.cjs": "views/items.cjs",
+        "views/runs.cjs": "views/runs.cjs",
+        "views/sources.cjs": "views/sources.cjs",
+        "views/stats.cjs": "views/stats.cjs",
+        "views/config/narrow.cjs": "views/config/narrow.cjs",
+        "views/items/compact.cjs": "views/items/compact.cjs",
+        "views/items/frame.cjs": "views/items/frame.cjs",
+        "views/items/mid.cjs": "views/items/mid.cjs",
+        "views/items/narrow.cjs": "views/items/narrow.cjs",
+        "views/runs/compact.cjs": "views/runs/compact.cjs",
+        "views/runs/mid.cjs": "views/runs/mid.cjs",
+        "views/runs/narrow.cjs": "views/runs/narrow.cjs",
+        "views/sources/compact.cjs": "views/sources/compact.cjs",
+        "views/sources/mid.cjs": "views/sources/mid.cjs",
+        "views/sources/narrow.cjs": "views/sources/narrow.cjs",
+        "views/stats/narrow.cjs": "views/stats/narrow.cjs"
       }
     }
   }

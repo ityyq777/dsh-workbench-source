@@ -18,7 +18,7 @@
 | message | [message.md](./message.md) | 已产出（待评审） | 展开即已读、没有列表→详情主路径（只有长文/附件 push）；≤519 单列展开 + 常驻底条、520–759 组内 4 条、760–899 列表列 + 阅读列 |
 | contacts | [contacts.md](./contacts.md) | 待产出 | 详情首屏是动作区；多值字段一项一行 |
 | storage | [storage.md](./storage.md) | 已产出（待评审） | 数量步进器即主平面（就地提交、失败回滚）；详情 bottom 只做补充；宽度三档 = 单列卡 / 双列卡 / 紧凑表 + 侧栏 |
-| calendar | [calendar.md](./calendar.md) | 待产出 | 横向是日期；议程为主结构；不做月网格 |
+| calendar | [calendar.md](./calendar.md) | 已产出（待评审） | 横向是日期；议程为主结构；不做月网格 |
 | danmaku | [danmaku.md](./danmaku.md) | 已产出（待评审） | 编辑即预览（同一份草稿两个投影）；发送条常驻底部；detail 页删除；三档 = 折叠预览单列 / 常显预览单列 / 双栏 |
 | devtools | [devtools.md](./devtools.md) | 待产出 | 不默认 unsupported；清单 → 单工具全屏，窄档不做双栏 |
 | connector | [connector.md](./connector.md) | 待产出 | 来源健康度看板；运行记录是时间线 |
