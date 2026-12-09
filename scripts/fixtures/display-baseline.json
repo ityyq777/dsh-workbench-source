@@ -251,14 +251,14 @@
       "variant": "narrow"
     }
   ],
-  "tasks/stats": [
+  "tags/stats": [
     {
       "device": "phone-portrait",
-      "variant": "compact"
+      "variant": "narrow"
     },
     {
       "device": "phone-landscape",
-      "variant": "default"
+      "variant": "mid"
     },
     {
       "device": "tablet-small-portrait",
@@ -266,7 +266,7 @@
     },
     {
       "device": "tablet-portrait",
-      "variant": "default"
+      "variant": "mid"
     },
     {
       "device": "tablet-landscape",
@@ -274,7 +274,7 @@
     },
     {
       "device": "split-half",
-      "variant": "compact"
+      "variant": "narrow"
     },
     {
       "device": "desktop",
@@ -290,7 +290,49 @@
     },
     {
       "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "tasks/stats": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
       "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
     }
   ],
   "tasks/tasks": [
@@ -333,90 +375,6 @@
     {
       "device": "phone-small",
       "variant": "narrow"
-    }
-  ],
-  "tasks/timeline": [
-    {
-      "device": "phone-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "compact"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "compact"
-    }
-  ],
-  "tasks/workspace": [
-    {
-      "device": "phone-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "compact"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "compact"
     }
   ],
   "vault/status": [

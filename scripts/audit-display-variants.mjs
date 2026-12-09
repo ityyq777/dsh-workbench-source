@@ -121,6 +121,9 @@ function matchBracket(text, from) {
  * 从 client.src.cjs 抽 view 的 display 声明。
  * 一个视图对象形如 `{ id: "tasks", ... display: [...] }`，所以只要从 `display: [` 往前找最近的 `id: "..."`，
  * 就不会把前一个视图的 id 认成本视图的 id。
+ * 同时记录该视图对象的「兜底 component」：宿主 resolveVariant 未命中任何变体时回落 view.component，
+ * 它同样占据一个尺寸段，必须参与「同视图各变体组件互不相同」的比对——此前只比 display 数组内部，
+ * 「compact 变体与兜底同组件」的假变体正好漏网（69 号设计稿附录发现的盲区）。
  */
 function readDeclarations(source) {
   const out = [];
@@ -128,19 +131,23 @@ function readDeclarations(source) {
     const openAt = found.index + found[0].length - 1;
     const closeAt = matchBracket(source, openAt);
     if (closeAt < 0) {
-      out.push({ viewId: "(无法配对)", arrayText: "", variants: [], broken: true });
+      out.push({ viewId: "(无法配对)", arrayText: "", variants: [], broken: true, fallbackComponent: null });
       continue;
     }
     const before = source.slice(0, openAt);
     const idMatches = [...before.matchAll(/id:\s*"([^"]+)"/g)];
     const viewId = idMatches.length ? idMatches[idMatches.length - 1][1] : "(未知视图)";
+    // 兜底组件：display 之前、同一视图对象里最近的一个 component 引用（视图对象先写 component 再写 display；
+    // 上一个视图的 display 数组结尾在它更前面，所以取到的仍是本视图的兜底）。
+    const compMatches = [...before.matchAll(/component:\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)/g)];
+    const fallbackComponent = compMatches.length ? compMatches[compMatches.length - 1][1] : null;
     const arrayText = source.slice(openAt, closeAt + 1);
-    out.push({ viewId, arrayText, variants: parseVariants(arrayText) });
+    out.push({ viewId, arrayText, variants: parseVariants(arrayText), fallbackComponent });
   }
   return out;
 }
 
-/** 解析 `[{ id, when, component }]`：只支持字面量，遇到函数调用或变量就记问题。 */
+/** 解析 `[{ id, when, component }]`：只支持字面量谓词，遇到函数调用或变量就记问题。 */
 function parseVariants(arrayText) {
   const variants = [];
   for (const found of arrayText.matchAll(/\{\s*id:\s*"([^"]+)"/g)) {
@@ -148,7 +155,8 @@ function parseVariants(arrayText) {
     const objEnd = matchBracket(arrayText, objAt);
     const body = objEnd > objAt ? arrayText.slice(objAt, objEnd + 1) : arrayText.slice(objAt);
     const whenAt = body.search(/when:\s*\{/);
-    const componentAt = /component:\s*([A-Za-z_$][\w$]*)/.exec(body);
+    // 组件引用允许成员表达式（statsView.TasksStatsView 这类再导出写法），不再只认裸标识符。
+    const componentAt = /component:\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)/.exec(body);
     if (whenAt < 0 || !componentAt) {
       variants.push({ ok: false, raw: body.trim().slice(0, 80) });
       continue;
@@ -166,6 +174,16 @@ function parseVariants(arrayText) {
     variants.push({ ok: true, id: found[1], when, component: componentAt[1] });
   }
   return variants;
+}
+
+/** 组件引用是否能在 client.src.cjs 里静态找到定义（裸标识符或成员表达式的末段）。 */
+function componentDefined(source, ref) {
+  const last = ref.split(".").pop();
+  if (source.includes(`function ${last}`)) return true;
+  if (new RegExp(`var ${last}\\s*=`).test(source)) return true;
+  // 再导出的命名空间对象：`var statsView = require(...)` 之类在别处定义也算存在
+  if (ref.includes(".") && new RegExp(`var ${ref.split(".")[0]}\\s*=`).test(source)) return true;
+  return false;
 }
 
 const problems = [];
@@ -191,8 +209,8 @@ for (const name of addonNames()) {
       ids.add(variant.id);
       const objectKeys = Object.keys(variant.when);
       if (objectKeys.length === 0) problems.push(`${name}/${decl.viewId}/${variant.id}：谓词为空，会与兜底同级`);
-      if (!source.includes(`function ${variant.component}`) && !new RegExp(`var ${variant.component}\\s*=`).test(source)) {
-        problems.push(`${name}/${decl.viewId}/${variant.id}：组件 ${variant.component} 在 client.src.cjs 里没有定义`);
+      if (!componentDefined(source, variant.component)) {
+        problems.push(`${name}/${decl.viewId}/${variant.id}：组件 ${variant.component} 在 client.src.cjs 里找不到定义`);
       }
       // 可达性：设备矩阵里至少有一台命中这个变体
       const hit = matrix.some((device) =>
@@ -201,8 +219,9 @@ for (const name of addonNames()) {
       if (!hit) problems.push(`${name}/${decl.viewId}/${variant.id}：设备矩阵里没有任何一台命中，声明永不生效`);
     }
     if (decl.variants.length === 0) problems.push(`${name}/${decl.viewId}：display 数组为空，等于没声明`);
-    // 一个尺寸段一个壳：多条变体指向同一个组件，等于让一个壳自己去适配多个尺寸段。
+    // 一个尺寸段一个壳：多条变体（含未命中时的兜底组件）不许指向同一个组件。
     const componentOwner = new Map();
+    if (decl.fallbackComponent) componentOwner.set(decl.fallbackComponent, "default（兜底）");
     for (const variant of decl.variants) {
       if (!variant.ok) continue;
       if (componentOwner.has(variant.component)) {

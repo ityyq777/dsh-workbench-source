@@ -153,7 +153,13 @@
         "narrow-shell.cjs": "views/shells/narrow-shell.cjs",
         "org-compact-shell.cjs": "views/shells/org-compact-shell.cjs",
         "shell-base.cjs": "views/shells/shell-base.cjs",
-        "short-shell.cjs": "views/shells/short-shell.cjs"
+        "short-shell.cjs": "views/shells/short-shell.cjs",
+        "stats/store/bus.cjs": "stats/store/bus.cjs",
+        "stats/store/index.cjs": "stats/store/index.cjs",
+        "views/stats/compact-shell.cjs": "views/stats/compact-shell.cjs",
+        "views/stats/mid-shell.cjs": "views/stats/mid-shell.cjs",
+        "views/stats/narrow-shell.cjs": "views/stats/narrow-shell.cjs",
+        "views/stats/wide-shell.cjs": "views/stats/wide-shell.cjs"
       }
     },
     "sites/lib": {
@@ -258,7 +264,14 @@
         "stats.cjs": "views/stats.cjs",
         "charts.cjs": "stats/charts.cjs",
         "top-tags.cjs": "stats/top-tags.cjs",
-        "ui/icons.cjs": "ui/icons.cjs"
+        "ui/icons.cjs": "ui/icons.cjs",
+        "stats/bus.cjs": "stats/bus.cjs",
+        "stats/spec.cjs": "stats/spec.cjs",
+        "stats/store.cjs": "stats/store.cjs",
+        "views/stats/compact.cjs": "views/stats/compact.cjs",
+        "views/stats/mid.cjs": "views/stats/mid.cjs",
+        "views/stats/narrow.cjs": "views/stats/narrow.cjs",
+        "views/stats/wide.cjs": "views/stats/wide.cjs"
       }
     },
     "storage/lib": {
