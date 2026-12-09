@@ -235,6 +235,22 @@ export function imapSeen(account, password, row, read) {
     row.uid_validity,
   );
 }
+export function imapStar(account, password, row, star) {
+  return withMailbox(
+    account,
+    password,
+    row.mailbox,
+    async (s) => {
+      const id = uid(row.uid);
+      await s.command(`UID STORE ${id} ${star ? "+" : "-"}FLAGS.SILENT (\\Flagged)`, { label: "更新星标" });
+      const flags = fetchRecords(await s.command(`UID FETCH ${id} (UID FLAGS)`)).find((r) => r.uid === id)?.flags;
+      if (flags == null || /(?:^| )\\Flagged(?: |$)/i.test(flags) !== star)
+        throw new Error("远端未确认星标状态，请重新同步");
+      return flags;
+    },
+    row.uid_validity,
+  );
+}
 const MOVE_MAP_ERROR = "未能确认移动后的 UID，请重新同步原文件夹与目标文件夹";
 
 /** 服务器是否支持能确认新 UID 的 MOVE（连接级能力缓存，避免每条命令都重新协商） */

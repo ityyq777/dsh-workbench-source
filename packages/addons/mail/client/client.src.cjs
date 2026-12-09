@@ -33,6 +33,7 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
   var ComposeMid = gated(require("./views/shell/compose-mid.cjs"), "写信");
   var ComposeCompact = gated(require("./views/shell/compose-compact.cjs"), "写信");
   var ComposeNarrow = gated(require("./views/shell/compose-narrow.cjs"), "写信");
+  var AccountsNarrow = gated(require("./views/shell/accounts-narrow.cjs"), "账户");
   // 样式模块可能返回数组，交给共享注入器规范化，避免逗号拼接成非法 CSS。
   require("../../lib/inject-styles.cjs")({ id: "wb-mail-style", css: CSS, addon: "wb-addon-mail" });
   // 贡献声明写在 registerAddon 里：卸载邮件时宿主按 addonId 一起撤销。
@@ -58,7 +59,15 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         { id: "compact", when: { maxWidth: 759 }, component: ComposeCompact },
         { id: "narrow", when: { maxWidth: 519 }, component: ComposeNarrow },
       ] },
-    { id: "accounts", icon: tab("users"), title: { zh: "账户", en: "Accounts" }, component: gated(require("./views/accounts.cjs"), "账户") },
+    {
+      id: "accounts",
+      icon: tab("users"),
+      title: { zh: "账户", en: "Accounts" },
+      display: [
+        { id: "narrow", when: { maxWidth: 519 }, component: AccountsNarrow },
+      ],
+      component: gated(require("./views/accounts.cjs"), "账户"),
+    },
   ] });
   module.exports = { name: "dsh-workbench-mail", inject: [], apply: function () {} };
 })();

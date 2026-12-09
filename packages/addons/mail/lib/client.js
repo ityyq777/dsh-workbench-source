@@ -794,17 +794,45 @@ var init_square_check = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/star.mjs
+var star_exports = {};
+__export(star_exports, {
+  __iconData: () => __iconData17,
+  default: () => Star
+});
+var __iconData17, Star;
+var init_star = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/star.mjs"() {
+    init_createLucideIcon();
+    __iconData17 = {
+      name: "star",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
+            key: "r04s7s"
+          }
+        ]
+      ]
+    };
+    __iconData17.node;
+    Star = createLucideIcon(__iconData17);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/server.mjs
 var server_exports = {};
 __export(server_exports, {
-  __iconData: () => __iconData17,
+  __iconData: () => __iconData18,
   default: () => Server
 });
-var __iconData17, Server;
+var __iconData18, Server;
 var init_server = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/server.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData18 = {
       name: "server",
       size: 24,
       node: [
@@ -814,22 +842,22 @@ var init_server = __esm({
         ["line", { x1: "6", x2: "6.01", y1: "18", y2: "18", key: "nzw8ys" }]
       ]
     };
-    __iconData17.node;
-    Server = createLucideIcon(__iconData17);
+    __iconData18.node;
+    Server = createLucideIcon(__iconData18);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 var arrow_left_exports = {};
 __export(arrow_left_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData19,
   default: () => ArrowLeft
 });
-var __iconData18, ArrowLeft;
+var __iconData19, ArrowLeft;
 var init_arrow_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData19 = {
       name: "arrow-left",
       size: 24,
       node: [
@@ -837,22 +865,22 @@ var init_arrow_left = __esm({
         ["path", { d: "M19 12H5", key: "x3x0zl" }]
       ]
     };
-    __iconData18.node;
-    ArrowLeft = createLucideIcon(__iconData18);
+    __iconData19.node;
+    ArrowLeft = createLucideIcon(__iconData19);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check-check.mjs
 var check_check_exports = {};
 __export(check_check_exports, {
-  __iconData: () => __iconData19,
+  __iconData: () => __iconData20,
   default: () => CheckCheck
 });
-var __iconData19, CheckCheck;
+var __iconData20, CheckCheck;
 var init_check_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check-check.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData20 = {
       name: "check-check",
       size: 24,
       node: [
@@ -860,17 +888,17 @@ var init_check_check = __esm({
         ["path", { d: "m22 10-7.5 7.5L13 16", key: "ke71qq" }]
       ]
     };
-    __iconData19.node;
-    CheckCheck = createLucideIcon(__iconData19);
+    __iconData20.node;
+    CheckCheck = createLucideIcon(__iconData20);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-vertical.mjs
-var __iconData20, SlidersVertical;
+var __iconData21, SlidersVertical;
 var init_sliders_vertical = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-vertical.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData21 = {
       name: "sliders-vertical",
       size: 24,
       node: [
@@ -886,8 +914,8 @@ var init_sliders_vertical = __esm({
       ],
       aliases: ["sliders"]
     };
-    __iconData20.node;
-    SlidersVertical = createLucideIcon(__iconData20);
+    __iconData21.node;
+    SlidersVertical = createLucideIcon(__iconData21);
   }
 });
 
@@ -905,14 +933,14 @@ var init_sliders = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
 var send_exports = {};
 __export(send_exports, {
-  __iconData: () => __iconData21,
+  __iconData: () => __iconData22,
   default: () => Send
 });
-var __iconData21, Send;
+var __iconData22, Send;
 var init_send = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData22 = {
       name: "send",
       size: 24,
       node: [
@@ -926,17 +954,17 @@ var init_send = __esm({
         ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
       ]
     };
-    __iconData21.node;
-    Send = createLucideIcon(__iconData21);
+    __iconData22.node;
+    Send = createLucideIcon(__iconData22);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData22, Trash;
+var __iconData23, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData22 = {
+    __iconData23 = {
       name: "trash",
       size: 24,
       node: [
@@ -948,8 +976,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData22.node;
-    Trash = createLucideIcon(__iconData22);
+    __iconData23.node;
+    Trash = createLucideIcon(__iconData23);
   }
 });
 
@@ -967,14 +995,14 @@ var init_trash_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/users.mjs
 var users_exports = {};
 __export(users_exports, {
-  __iconData: () => __iconData23,
+  __iconData: () => __iconData24,
   default: () => Users
 });
-var __iconData23, Users;
+var __iconData24, Users;
 var init_users = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/users.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData24 = {
       name: "users",
       size: 24,
       node: [
@@ -984,8 +1012,8 @@ var init_users = __esm({
         ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
       ]
     };
-    __iconData23.node;
-    Users = createLucideIcon(__iconData23);
+    __iconData24.node;
+    Users = createLucideIcon(__iconData24);
   }
 });
 
@@ -1011,6 +1039,7 @@ var require_icons2 = __commonJS({
       "reply-all": (init_reply_all(), __toCommonJS(reply_all_exports)).default,
       "search": (init_search(), __toCommonJS(search_exports)).default,
       "square-check": (init_square_check(), __toCommonJS(square_check_exports)).default,
+      "star": (init_star(), __toCommonJS(star_exports)).default,
       "server": (init_server(), __toCommonJS(server_exports)).default,
       "arrow-left": (init_arrow_left(), __toCommonJS(arrow_left_exports)).default,
       "check-check": (init_check_check(), __toCommonJS(check_check_exports)).default,
@@ -1320,13 +1349,15 @@ var require_styles = __commonJS({
       ".wbmlc-screen{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
       // 顶栏永远一行：左侧一个入口（当前文件夹名），右侧两个图标。不折行、不横滑，
       // 放不下的筛选与批量动作一律进面板抽屉，主平面不靠缩小字号硬挤。
+      ".wbmlc-folder{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}",
+      ".wbmlc-folder svg{flex:none}",
       ".wbmlc-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);flex:none;flex-wrap:nowrap;background:var(--wb-surface)}",
       ".wbmlc-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}",
       // 文件夹入口长得像标题而不是 chip：它是本屏的主入口，右侧只挂图标按钮。
       ".wbmlc-folder{flex:1;min-width:0;display:inline-flex;align-items:center;gap:6px;min-height:var(--wb-btn-toolbar,32px);padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--wb-text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}",
       ".wbmlc-folder:hover,.wbmlc-folder:focus-visible{background:var(--wb-surface);border-color:var(--wb-line);outline:0}",
       ".wbmlc-folder .wb-icon-label-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbmlc-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--wb-btn-icon,32px);height:var(--wb-btn-icon,32px);border:0;border-radius:8px;background:transparent;color:var(--wb-text);cursor:pointer}",
+      ".wbmlc-icon{flex:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:var(--wb-btn-icon,32px);height:var(--wb-btn-icon,32px);border:0;border-radius:8px;background:transparent;color:var(--wb-text);cursor:pointer}",
       ".wbmlc-icon:hover,.wbmlc-icon:focus-visible{background:var(--wb-surface)}",
       ".wbmlc-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}",
       ".wbmlc-sheet{padding:10px 12px calc(12px + var(--wb-safe-bottom,0px))}",
@@ -1370,7 +1401,88 @@ var require_styles = __commonJS({
       ".wbmlc-screen .wbml-tools{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}",
       ".wbmlc-screen .wbml-tools>*{flex:none}",
       // 锁定卡是保险箱共享组件生成的，窄档只把外边距收一收，不改它的其它形状。
-      ":where([data-wb-lt760]) .wbml-lock-card{margin:12px auto;padding:20px 16px;max-width:100%}"
+      ":where([data-wb-lt760]) .wbml-lock-card{margin:12px auto;padding:20px 16px;max-width:100%}",
+      // ── 会话列表（窄/紧凑/中三档共用）──
+      ".wbml-conv-list{display:flex;flex-direction:column;gap:2px;padding:4px 8px 12px}",
+      ".wbml-conv-group{display:flex;flex-direction:column;gap:2px}",
+      ".wbml-conv{position:relative;display:flex;align-items:stretch;border-radius:10px;min-height:64px}",
+      ".wbml-conv:hover,.wbml-conv:focus-within{background:color-mix(in srgb,var(--wb-fg) 5%,transparent)}",
+      ".wbml-conv-main{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;padding:10px 36px 10px 10px;background:transparent;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}",
+      ".wbml-avatar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--wb-accent) 16%,transparent);color:var(--wb-accent);font-weight:650;font-size:14px}",
+      ".wbml-conv-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wbml-conv-top{display:flex;align-items:baseline;gap:8px;min-width:0}",
+      ".wbml-conv-who{flex:1;min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbml-conv-time{flex:none;font-size:11px;color:var(--wb-muted)}",
+      ".wbml-conv .wbml-subject{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:13px;line-height:1.35}",
+      ".wbml-conv.is-unread .wbml-conv-who,.wbml-conv.is-unread .wbml-subject{font-weight:650}",
+      ".wbml-conv-preview{display:none;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbml-conv-source{align-self:flex-start;font-size:10px;color:var(--wb-muted);border:1px solid var(--wb-border);border-radius:999px;padding:0 6px}",
+      ".wbml-unread-dot{flex:none;align-self:center;width:8px;height:8px;border-radius:50%;background:var(--wb-accent)}",
+      ".wbml-star{flex:none;position:absolute;right:2px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;background:transparent;border:0;color:var(--wb-muted);cursor:pointer;border-radius:8px}",
+      ".wbml-star:hover{background:color-mix(in srgb,var(--wb-fg) 8%,transparent)}",
+      ".wbml-star.is-on{color:var(--wb-warn)}",
+      ".wbml-date-group{position:sticky;top:0;z-index:1;margin:8px 0 2px;padding:4px 6px;font-size:11px;font-weight:600;color:var(--wb-muted);background:var(--wb-surface)}",
+      // ── 两列 / 三列壳 ──
+      ".wbmlc-split,.wbmlc-split-body{flex:1;min-height:0;display:flex;flex-direction:column}",
+      ".wbmlc-split-body{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:0;overflow:hidden}",
+      ".wbmlc-listcol{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--wb-line)}",
+      ".wbmlc-detailcol{display:flex;flex-direction:column;min-width:0;min-height:0}",
+      ".wbmlc-count{font-size:12px;color:var(--wb-muted);margin-left:auto}",
+      ".wbmlc-detail-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;color:var(--wb-muted)}",
+      ".wbmlc-detail-empty strong{font-size:15px;color:var(--wb-fg)}",
+      ".wbml-layout-mid{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) minmax(0,1.4fr);gap:0;flex:1;min-height:0;border:1px solid var(--wb-border);border-radius:12px;overflow:hidden;background:var(--wb-card)}",
+      ".wbml-layout-mid>.wbml-rail{border:0;border-right:1px solid var(--wb-line);border-radius:0;min-height:0;overflow:auto}",
+      ".wbml-mid-list,.wbml-mid-detail{min-width:0;min-height:0;display:flex;flex-direction:column}",
+      ".wbml-mid-list{border-right:1px solid var(--wb-line)}",
+      ".wbml-mid-list .wbml-listpane,.wbml-mid-detail .wbml-detailpane{border:0;border-radius:0;min-height:0;flex:1}",
+      // ── 详情屏 ──
+      ".wbmlc-detail-scroll{flex:1;min-height:0;overflow:auto;background:var(--wb-card)}",
+      ".wbmlc-detail-scroll>.wbml-state-box,.wbmlc-detail-scroll .wbml-detailpane{min-height:100%}",
+      ".wbmlc-detail-scroll .wbml-detailpane.is-compact{height:auto;overflow:visible}",
+      ".wbmlc-detail-scroll .wbml-detailpane.is-compact .wbml-read-scroll{overflow:visible}",
+      ".wbmlc-detail-actions{flex:none;display:flex;gap:8px;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wb-line);background:var(--wb-card)}",
+      ".wbmlc-reply{flex:1;min-height:44px;border-radius:10px;border:1px solid transparent;background:var(--wb-accent);color:var(--wb-accent-fg,var(--wb-card));font:inherit;font-weight:600;cursor:pointer}",
+      ".wbmlc-reply.is-quiet{background:transparent;color:var(--wb-fg);border-color:var(--wb-border)}",
+      ".wbmlc-detail-sender{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbmlc-bulk-actions{display:flex;gap:4px;margin-left:auto}",
+      ".wbmlc-textbtn{min-height:40px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--wb-accent);font:inherit;font-weight:600;cursor:pointer}",
+      ".wbmlc-textbtn:hover{background:color-mix(in srgb,var(--wb-accent) 10%,transparent)}",
+      ".wbmlc-textbtn.is-danger{color:var(--wb-danger)}",
+      ".wbmlc-textbtn[disabled]{color:var(--wb-muted);cursor:not-allowed}",
+      // ── 账户窄档 ──
+      ".wbmlc-accounts-body{padding:12px;display:flex;flex-direction:column;gap:10px}",
+      ".wbml-accounts-list{display:flex;flex-direction:column;gap:10px}",
+      ".wbml-card-compact .wbml-card-main{padding:12px}",
+      ".wbml-card-default{align-self:flex-start;margin-left:8px;font-size:10px;font-weight:600;color:var(--wb-accent);border:1px solid color-mix(in srgb,var(--wb-accent) 40%,transparent);border-radius:999px;padding:1px 6px;vertical-align:middle}",
+      ".wbml-card-compact .wbml-card-actions{flex-wrap:wrap}",
+      ".wbml-card-compact .wbml-btn{flex:1 1 84px;justify-content:center}",
+      ".wbml-card-disc{margin-top:6px}",
+      // ── 写信：收件人 chips、附件折叠、固定发送条 ──
+      ".wbmlc-compose-body{display:flex;flex-direction:column;gap:8px;min-height:0}",
+      ".wbmlc-compose-body .wbml-compose{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}",
+      ".wbmlc-compose-body .wbml-compose-body{flex:1;min-height:160px;resize:none}",
+      ".wbmlc-compose-body .wbml-card.wbml-compose{overflow:auto}",
+      ".wbml-chips-field{display:flex;flex-direction:column;gap:4px}",
+      ".wbml-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:40px;padding:6px 8px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface)}",
+      ".wbml-chips:focus-within{border-color:var(--wb-accent)}",
+      ".wbml-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 6px 3px 8px;border-radius:999px;background:color-mix(in srgb,var(--wb-accent) 14%,transparent);font-size:13px}",
+      ".wbml-chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbml-chip-x{border:0;background:transparent;color:var(--wb-muted);cursor:pointer;padding:0 2px;font-size:14px;line-height:1}",
+      ".wbml-chip-input{flex:1;min-width:8rem;border:0;outline:0;background:transparent;color:var(--wb-fg);font:inherit;font-size:16px;min-height:28px}",
+      ".wbml-chip-add{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid var(--wb-border);background:transparent;color:var(--wb-muted);cursor:pointer;font-size:16px}",
+      ".wbml-chip-panel{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:var(--wb-shadow)}",
+      ".wbml-chip-option{min-height:40px;text-align:left;border:0;background:transparent;color:var(--wb-fg);font:inherit;padding:6px 8px;border-radius:8px;cursor:pointer}",
+      ".wbml-chip-option:hover{background:color-mix(in srgb,var(--wb-fg) 8%,transparent)}",
+      ".wbml-attach-fold{margin-top:2px}",
+      ".wbml-attach-fold>summary{cursor:pointer;font-size:13px;color:var(--wb-muted);padding:6px 0}",
+      ".wbmlc-sendbar{position:sticky;bottom:0;z-index:3;background:var(--wb-card);border-top:1px solid var(--wb-border);box-shadow:0 -6px 18px color-mix(in srgb,var(--wb-fg) 8%,transparent)}",
+      ".wbml-compose-midgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start;min-height:0}",
+      ".wbml-compose-midmain{min-width:0;display:flex;flex-direction:column;gap:12px}",
+      ".wbml-compose-midlog{min-width:0;display:flex;flex-direction:column;gap:8px;position:sticky;top:0}",
+      ".wbmlc-sendbar .wbml-actions{flex-wrap:nowrap;border:0;padding:0;background:transparent;min-width:0}",
+      ".wbmlc-sendbar .wbml-actions .wbml-btn{flex:1;min-width:0}",
+      ".wbmlc-sendbar .wbml-actions .wbml-muted{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbmlc-sendbar .wbml-actions .wbml-btn[data-primary],.wbmlc-sendbar .wbml-actions .wbml-btn.primary{flex:1}"
     ]).concat(SW.styles).concat(NF.styles).concat(require_icon_label2().styles).concat(require_disclosure_styles()).concat(require_panel_host().styles).join("\n");
   }
 });
@@ -1694,7 +1806,7 @@ var require_delivery_log = __commonJS({
     "use strict";
     var C = require_common();
     var labels = { sending: "\u6B63\u5728\u53D1\u9001", accepted: "\u670D\u52A1\u5668\u5DF2\u63A5\u6536\uFF0C\u5C1A\u672A\u7559\u6863", archived: "\u5DF2\u53D1\u9001\u5E76\u7559\u6863", rejected: "\u670D\u52A1\u5668\u660E\u786E\u62D2\u6536", not_sent: "\u672A\u63D0\u4EA4\u5230\u670D\u52A1\u5668", unknown: "\u6295\u9012\u7ED3\u679C\u672A\u77E5\uFF0C\u8BF7\u6838\u5BF9\u90AE\u7BB1\uFF0C\u52FF\u91CD\u53D1" };
-    function DeliveryLog({ h, React: R, api, refreshKey }) {
+    function DeliveryLog({ h, React: R, api, refreshKey, open }) {
       const rows = C.useLoad(R, api, "mail.deliveryList", {}, [refreshKey]);
       const [busy, setBusy] = R.useState(""), [error, setError] = R.useState("");
       async function archive(id) {
@@ -1711,7 +1823,7 @@ var require_delivery_log = __commonJS({
       }
       return h(
         "details",
-        { className: "wbml-card" },
+        { className: "wbml-card", open: open || void 0 },
         h("summary", null, "\u6295\u9012\u8BB0\u5F55"),
         h(C.Notice, { h, kind: "error", text: error || rows.error }),
         rows.loading ? h("p", { role: "status" }, "\u8BFB\u53D6\u4E2D\u2026") : rows.data?.items.length === 0 ? h("p", null, "\u6CA1\u6709\u5F85\u5904\u7406\u7684\u6295\u9012\u8BB0\u5F55") : null,
@@ -1754,6 +1866,115 @@ var require_compose_parts = __commonJS({
       });
       return next;
     }
+    function AddressChips(p) {
+      var h = p.h;
+      var R = p.React;
+      var value = String(p.value || "");
+      var list = M.addresses(value, false);
+      var openS = R.useState(false), open = openS[0], setOpen = openS[1];
+      var qS = R.useState(""), q = qS[0], setQ = qS[1];
+      var draftS = R.useState(""), draft = draftS[0], setDraft = draftS[1];
+      function commit(text) {
+        var add = M.addresses(text, false).filter(function(x) {
+          return list.indexOf(x) < 0;
+        });
+        if (!add.length) {
+          setDraft("");
+          return;
+        }
+        p.onChange(list.concat(add).join(", "));
+        setDraft("");
+      }
+      function drop(index) {
+        p.onChange(list.filter(function(_, i) {
+          return i !== index;
+        }).join(", "));
+      }
+      var options = (p.accounts || []).filter(function(a) {
+        var text = (a.name || "") + " " + (a.email || "");
+        return !q || text.toLowerCase().indexOf(q.toLowerCase()) >= 0;
+      });
+      return h(
+        "div",
+        { className: "wbml-chips-field" },
+        h("span", { className: "wbml-label" }, p.label),
+        h(
+          "div",
+          { className: "wbml-chips" + (list.length ? "" : " is-empty") },
+          list.map(function(addr, i) {
+            return h(
+              "span",
+              { className: "wbml-chip", key: addr + i },
+              h("span", null, addr),
+              h("button", {
+                type: "button",
+                className: "wbml-chip-x",
+                "aria-label": "\u79FB\u9664 " + addr,
+                disabled: p.disabled,
+                onClick: function() {
+                  drop(i);
+                }
+              }, "\xD7")
+            );
+          }),
+          h("input", {
+            className: "wbml-chip-input",
+            value: draft,
+            placeholder: list.length ? "" : "\u59D3\u540D\u6216\u90AE\u7BB1\uFF0C\u56DE\u8F66\u6DFB\u52A0",
+            disabled: p.disabled,
+            onChange: function(e) {
+              var v = e.target.value;
+              if (/[,;]$/.test(v)) commit(v);
+              else setDraft(v);
+            },
+            onKeyDown: function(e) {
+              if (e.key === "Enter" && draft.trim()) {
+                e.preventDefault();
+                commit(draft);
+              } else if (e.key === "Backspace" && !draft && list.length) drop(list.length - 1);
+              else if (e.key === "Escape") setOpen(false);
+            },
+            onBlur: function() {
+              if (draft.trim()) commit(draft);
+            }
+          }),
+          h("button", {
+            type: "button",
+            className: "wbml-chip-add",
+            "aria-label": "\u4ECE\u8D26\u6237\u5730\u5740\u9009\u62E9",
+            disabled: p.disabled,
+            onClick: function() {
+              setOpen(!open);
+            }
+          }, "\uFF0B")
+        ),
+        open ? h(
+          "div",
+          { className: "wbml-chip-panel", role: "dialog", "aria-label": "\u9009\u62E9\u6536\u4EF6\u4EBA" },
+          h("input", {
+            className: "wbml-input",
+            placeholder: "\u641C\u7D22\u8D26\u6237\u6216\u90AE\u7BB1",
+            value: q,
+            onChange: function(e) {
+              setQ(e.target.value);
+            },
+            autoFocus: true
+          }),
+          options.length ? options.map(function(a) {
+            return h("button", {
+              type: "button",
+              key: a.id,
+              className: "wbml-chip-option",
+              onClick: function() {
+                commit(a.email);
+                setOpen(false);
+                setQ("");
+              }
+            }, (a.name || a.email) + " <" + a.email + ">");
+          }) : h("span", { className: "wbml-muted" }, "\u6CA1\u6709\u5339\u914D\u7684\u8D26\u6237\u5730\u5740")
+        ) : null
+      );
+    }
     function Editor(p) {
       var h = p.h;
       var R = p.React;
@@ -1761,7 +1982,7 @@ var require_compose_parts = __commonJS({
       var key = p.draftKey;
       var accounts = p.accounts;
       var footerStore = p.footerStore || null;
-      var valuePair = R.useState(null), value = valuePair[0], setValue = valuePair[1];
+      var valuePair = R.useState(p.initial || null), value = valuePair[0], setValue = valuePair[1];
       var noticePair = R.useState(""), notice = noticePair[0], setNotice = noticePair[1];
       var busyPair = R.useState(false), busy = busyPair[0], setBusy = busyPair[1];
       var statusPair = R.useState(""), status = statusPair[0], setStatus = statusPair[1];
@@ -1884,7 +2105,7 @@ var require_compose_parts = __commonJS({
             });
           }
         });
-      });
+      }, [busy, status, footerStore]);
       var fieldName = function(name) {
         return name === "to" ? " wbml-compose-to" : name === "cc" ? " wbml-compose-cc" : name === "text" ? " wbml-compose-body" : "";
       };
@@ -1903,7 +2124,8 @@ var require_compose_parts = __commonJS({
       return h(
         "div",
         { className: "wbml-card wbml-compose" + (p.hideActions ? " is-panel" : "") },
-        h("strong", null, M.labels[value.mode]),
+        // 屏式壳的顶栏已经有模式标题，卡片里不再重复一遍。
+        p.hideActions ? null : h("strong", null, M.labels[value.mode]),
         h(C.Field, { h, label: "\u53D1\u4EF6\u8D26\u6237" }, h(DS.Select, {
           className: "wbml-input",
           value: value.accountId,
@@ -1914,11 +2136,26 @@ var require_compose_parts = __commonJS({
         }, h("option", { value: "" }, "\u8BF7\u9009\u62E9"), accounts.map(function(a) {
           return h("option", { key: a.id, value: a.id }, a.name + " <" + a.email + ">");
         }))),
-        field("to", "\u6536\u4EF6\u4EBA"),
+        h(AddressChips, {
+          h,
+          React: R,
+          label: "\u6536\u4EF6\u4EBA",
+          value: value.to,
+          accounts,
+          disabled: busy,
+          onChange: function(v) {
+            change("to", v);
+          }
+        }),
         field("cc", "\u6284\u9001"),
         field("subject", "\u4E3B\u9898"),
         field("text", "\u6B63\u6587", true),
-        attachments.render(h, busy),
+        h(
+          "details",
+          { className: "wbml-attach-fold" },
+          h("summary", null, "\u9644\u4EF6"),
+          attachments.render(h, busy)
+        ),
         h(C.Notice, { h, kind: "error", text: notice }),
         p.hideActions ? null : h(
           "div",
@@ -2009,8 +2246,8 @@ var require_compose_parts = __commonJS({
         onSent: c.onSent
       }, extra));
     }
-    function logNode(c, refreshKey) {
-      return c.h(DeliveryLog, { h: c.h, React: c.React, api: c.api, refreshKey: refreshKey === void 0 ? c.deliveryRev : refreshKey });
+    function logNode(c, refreshKey, extra) {
+      return c.h(DeliveryLog, Object.assign({ h: c.h, React: c.React, api: c.api, refreshKey: refreshKey === void 0 ? c.deliveryRev : refreshKey }, extra || {}));
     }
     function errorNotice(c) {
       return c.h(C.Notice, { h: c.h, kind: "error", text: c.accounts.error || c.drafts.error });
@@ -2018,9 +2255,9 @@ var require_compose_parts = __commonJS({
     function statusNotice(c) {
       return c.h(C.Notice, { h: c.h, kind: "ok", text: c.message });
     }
-    function composeFooter(c, store) {
-      var h = c.h;
-      var state = c.React.useSyncExternalStore(store.subscribe, store.get);
+    function FooterBar(p) {
+      var h = p.h;
+      var state = p.React.useSyncExternalStore(p.store.subscribe, p.store.get);
       return h(
         "div",
         { className: "wbml-actions wbmlc-foot-actions" },
@@ -2028,6 +2265,9 @@ var require_compose_parts = __commonJS({
         h(C.Btn, { h, disabled: state.busy, onClick: state.save }, "\u4FDD\u5B58\u8349\u7A3F"),
         h(C.Btn, { h, kind: "primary", disabled: state.busy, onClick: state.send }, state.busy ? "\u5904\u7406\u4E2D\u2026" : "\u53D1\u9001")
       );
+    }
+    function composeFooter(c, store) {
+      return c.h(FooterBar, { h: c.h, React: c.React, store });
     }
     module2.exports = {
       Editor,
@@ -2171,6 +2411,7 @@ var require_reply_tools = __commonJS({
       );
     };
     module2.exports.createFooterStore = createFooterStore;
+    module2.exports.ComposeFooter = ComposeFooter;
   }
 });
 
@@ -3053,6 +3294,38 @@ var require_mail_rail = __commonJS({
   }
 });
 
+// wb-shared:gestures
+var require_gestures = __commonJS({
+  "wb-shared:gestures"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["gestures"];
+  }
+});
+
+// wb-shared:quick-menu
+var require_quick_menu = __commonJS({
+  "wb-shared:quick-menu"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["quick-menu"];
+  }
+});
+
 // wb-shared:config-client
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
@@ -3341,9 +3614,10 @@ var require_state = __commonJS({
             return;
           }
           if (!st.message) return;
-          st.message = Object.assign({}, st.message, {
-            flags: (String(st.message.flags || "").replace(/\\Seen\b/gi, "") + (args.read ? " \\Seen" : "")).trim()
-          });
+          var flags = String(st.message.flags || "").replace(/\\Seen\b/gi, "").replace(/\\Flagged\b/gi, "").trim();
+          if (action === "mail.messageMarkRead" && args.read) flags = (flags + " \\Seen").trim();
+          if (action === "mail.messageStar" && args.star) flags = (flags + " \\Flagged").trim();
+          st.message = Object.assign({}, st.message, { flags });
           emit(st);
         }).catch(function(e) {
           if (epoch === st.generation) {
@@ -3356,6 +3630,30 @@ var require_state = __commonJS({
           st.busy = false;
           emit(st);
         });
+      }
+      function star(m, on) {
+        if (!m || !m.id) return;
+        return mutate("mail.messageStar", { id: m.id, star: !!on }, false, st.selected);
+      }
+      function archiveBox() {
+        var hit = foldersOf(st).filter(function(f) {
+          return /^(archive|all mail|归档|存档)$/i.test(String(f.name || "").trim());
+        })[0];
+        return hit ? hit.name : "";
+      }
+      function markRead(m, read) {
+        if (!m || !m.id) return;
+        return mutate("mail.messageMarkRead", { id: m.id, read: read !== false }, false, st.selected);
+      }
+      function archive(m) {
+        if (!m || !m.id) return;
+        var box = archiveBox();
+        if (!box) {
+          st.notice = { kind: "warn", text: "\u5F53\u524D\u8D26\u6237\u6CA1\u6709\u53EF\u8BC6\u522B\u7684\u5F52\u6863\u6587\u4EF6\u5939\uFF0C\u8BF7\u5148\u540C\u6B65\u6587\u4EF6\u5939" };
+          emit(st);
+          return;
+        }
+        return mutate("mail.messageMove", { id: m.id, mailbox: box }, false, st.selected);
       }
       function sync(older, onlyFolders) {
         if (!st.accountId || st.busyRef) return;
@@ -3508,6 +3806,10 @@ var require_state = __commonJS({
           st.expanded = !st.expanded;
           emit(st);
         },
+        star,
+        markRead,
+        archive,
+        archiveBox,
         setSelecting: function(value) {
           st.selecting = !!value;
         },
@@ -4124,7 +4426,7 @@ var require_bulk = __commonJS({
     var C = require_common();
     var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
     var icons = require_icons2();
-    var labels = { trash: "\u79FB\u5165\u5E9F\u7EB8\u7BD3", read: "\u6807\u4E3A\u5DF2\u8BFB" };
+    var labels = { trash: "\u79FB\u5165\u5E9F\u7EB8\u7BD3", read: "\u6807\u4E3A\u5DF2\u8BFB", archive: "\u5F52\u6863" };
     var SELECT_ALL_CAP = 2e3;
     var remote = (m) => Boolean(m?.id && m.accountId && m.mailbox && m.uid > 0 && m.uidValidity > 0);
     var unread = (m) => !/\\Seen\b/i.test(String(m.flags || ""));
@@ -4163,6 +4465,11 @@ var require_bulk = __commonJS({
           } else if (kind === "trash") {
             const ack = await C.call(api, "mail.messageDelete", { id: item.id });
             if (ack?.trashed !== true) throw new Error("\u672A\u6536\u5230\u79FB\u5165\u5E9F\u7EB8\u7BD3\u56DE\u6267");
+          } else if (kind === "archive") {
+            const box = hooks.archiveBox;
+            if (!box) throw new Error("\u6CA1\u6709\u53EF\u8BC6\u522B\u7684\u5F52\u6863\u6587\u4EF6\u5939");
+            const ack = await C.call(api, "mail.messageMove", { id: item.id, mailbox: box });
+            if (!ack || ack.mailbox !== box) throw new Error("\u672A\u6536\u5230\u5F52\u6863\u56DE\u6267");
           }
           done.push(item.id);
         } catch (error) {
@@ -4206,6 +4513,7 @@ var require_bulk = __commonJS({
       const fetchAll = typeof opts.fetchAll === "function" ? opts.fetchAll : null;
       const canFetchAll = opts.canSelectAll !== false;
       const fetchAllReason = opts.selectAllReason || "\u5F53\u524D\u7B5B\u9009\u4E0D\u652F\u6301\u4E00\u6B21\u9009\u5168";
+      const archiveBox = String(opts.archiveBox || "");
       const [, setRev] = React2.useState(0);
       const ref = React2.useRef(null), mounted = React2.useRef(true);
       React2.useEffect(() => {
@@ -4340,6 +4648,11 @@ var require_bulk = __commonJS({
         state.selecting && !canFetchAll ? h("span", { key: "nofetch", className: "wbml-muted" }, fetchAllReason) : null,
         state.selecting && summary,
         noticeNode,
+        state.selecting && archiveBox ? h(
+          C.Btn,
+          { key: "archive", h, disabled: blocked || !selected.length, onClick: () => prepare("archive", selected) },
+          icons.label("folder-input", `\u5F52\u6863\uFF08${selected.length}\uFF09`)
+        ) : null,
         state.selecting && h(
           C.Btn,
           { key: "trash", h, disabled: blocked || !selected.length, onClick: () => prepare("trash", selected) },
@@ -4394,7 +4707,12 @@ var require_bulk = __commonJS({
         selecting: !!state.selecting,
         count: selected.length,
         offPage,
-        toggleSelect
+        toggleSelect,
+        togglePage,
+        archiveSelected: () => prepare("archive", selected),
+        trashSelected: () => prepare("trash", selected),
+        selectedIds: selected.map((m) => m.id),
+        archiveBox: opts.archiveBox || ""
       };
     }
     function updateSearch(server, kind, ids, unreadOnly) {
@@ -4532,6 +4850,7 @@ var require_session = __commonJS({
         selecting: st.selecting,
         attachmentUpdates: st.attachmentUpdates,
         expanded: st.expanded,
+        archiveBox: st.actions.archiveBox(),
         previous: current ? Reader.neighbor(order, items, current.id, -1) : null,
         next: current ? Reader.neighbor(order, items, current.id, 1) : null,
         errors: [st.accountsQ && st.accountsQ.error, st.boxesQ && st.boxesQ.error].filter(Boolean).join("\uFF1B")
@@ -4612,6 +4931,7 @@ var require_session = __commonJS({
         fetchAll: bulkScope.fetchAll,
         canSelectAll: bulkScope.canSelectAll,
         selectAllReason: bulkScope.selectAllReason,
+        archiveBox: st.actions.archiveBox(),
         blocked: !!(st.busy || model.result.loading || model.result.error || model.current),
         onHide: st.actions.hide,
         onRestore: st.actions.unhide,
@@ -4681,6 +5001,213 @@ var require_session = __commonJS({
   }
 });
 
+// packages/addons/mail/client/views/shell/conversation.cjs
+var require_conversation = __commonJS({
+  "packages/addons/mail/client/views/shell/conversation.cjs"(exports2, module2) {
+    "use strict";
+    var C = require_common();
+    var I = require_icons2();
+    var G = require_gestures();
+    var QM = require_quick_menu();
+    var CM = require_compose_model();
+    var RT = require_reply_tools();
+    var Session = require_session();
+    function letter(name, from) {
+      var text = String(name || from || "?").replace(/^[\s"']+/, "").trim();
+      return text ? text.slice(0, 1).toUpperCase() : "?";
+    }
+    function unreadOf(m) {
+      return !/\\Seen/i.test(String(m.flags || ""));
+    }
+    function flaggedOf(m) {
+      return /\bFlagged\b/i.test(String(m.flags || ""));
+    }
+    function timeOf(h, m, lang) {
+      return h("time", { className: "wbml-conv-time" }, C.fmtTime(m.dateAt || m.date, lang));
+    }
+    function rowMenuItems(m, row, close) {
+      var items = [];
+      var unread = unreadOf(row);
+      items.push({
+        key: "read",
+        label: unread ? "\u6807\u4E3A\u5DF2\u8BFB" : "\u6807\u4E3A\u672A\u8BFB",
+        icon: function() {
+          return I.Icon({ name: "mail", size: 16 });
+        },
+        onSelect: function() {
+          close();
+          m.actions.markRead(row, unread);
+        }
+      });
+      items.push({
+        key: "star",
+        label: flaggedOf(row) ? "\u53D6\u6D88\u661F\u6807" : "\u661F\u6807",
+        icon: function() {
+          return I.Icon({ name: "star", size: 16 });
+        },
+        onSelect: function() {
+          close();
+          m.actions.star(row, !flaggedOf(row));
+        }
+      });
+      if (m.archiveBox) {
+        items.push({
+          key: "archive",
+          label: "\u5F52\u6863",
+          icon: function() {
+            return I.Icon({ name: "folder-input", size: 16 });
+          },
+          onSelect: function() {
+            close();
+            m.actions.archive(row);
+          }
+        });
+      }
+      items.push({
+        key: "select",
+        label: "\u9009\u62E9\u90AE\u4EF6",
+        icon: function() {
+          return I.Icon({ name: "square-check", size: 16 });
+        },
+        onSelect: function() {
+          close();
+          m.bulk.toggleSelect(row);
+        }
+      });
+      return items;
+    }
+    function ConversationRow(props) {
+      var m = props.m;
+      var row = props.row;
+      var h = props.h;
+      var React = props.React;
+      var hit = G.useLongPress(React, {
+        onLongPress: function(point) {
+          props.onMenu(row, point);
+        }
+      });
+      var unread = unreadOf(row);
+      var flagged = flaggedOf(row);
+      return h(
+        "div",
+        Object.assign({
+          className: "wbml-conv" + (unread ? " is-unread" : ""),
+          "data-mail-id": row.id
+        }, hit.handlers),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "wbml-conv-main",
+            "aria-current": props.current === row.id ? "true" : void 0,
+            onClick: function() {
+              if (hit.consume()) return;
+              m.actions.open(row);
+            }
+          },
+          h("span", { className: "wbml-avatar", "aria-hidden": "true" }, letter(row.fromName, row.from)),
+          h(
+            "span",
+            { className: "wbml-conv-text" },
+            h(
+              "span",
+              { className: "wbml-conv-top" },
+              h("span", { className: "wbml-conv-who" }, Session.sender(row)),
+              timeOf(h, row, m.lang)
+            ),
+            h("span", { className: "wbml-subject" }, row.subject || "(\u65E0\u4E3B\u9898)"),
+            props.preview && row.preview ? h("span", { className: "wbml-snippet wbml-conv-preview" }, row.preview) : null,
+            m.showSource && row.accountName ? h("span", { className: "wbml-conv-source" }, row.accountName) : null
+          ),
+          unread ? h("span", { className: "wbml-unread-dot", "aria-hidden": "true" }) : null
+        ),
+        h("button", {
+          type: "button",
+          className: "wbml-star" + (flagged ? " is-on" : ""),
+          "aria-label": flagged ? "\u53D6\u6D88\u661F\u6807" : "\u661F\u6807",
+          "aria-pressed": flagged ? "true" : "false",
+          onClick: function(event) {
+            event.stopPropagation();
+            m.actions.star(row, !flagged);
+          }
+        }, I.Icon({ name: "star", size: 16 }))
+      );
+    }
+    function ConversationList(props) {
+      var m = props.m;
+      var h = props.h;
+      var React = props.React;
+      var menuState = React.useState(null);
+      var menu = menuState[0], setMenu = menuState[1];
+      var groups = [];
+      var index = {};
+      (m.items || []).forEach(function(row) {
+        var d = new Date(row.dateAt || row.date || 0);
+        var key = isNaN(d.getTime()) ? "" : d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+        if (!index[key]) {
+          index[key] = {
+            key,
+            label: isNaN(d.getTime()) ? "" : d.getMonth() + 1 + "\u6708" + d.getDate() + "\u65E5",
+            rows: []
+          };
+          groups.push(index[key]);
+        }
+        index[key].rows.push(row);
+      });
+      var body = groups.map(function(g) {
+        return h(
+          "section",
+          { className: "wbml-conv-group", key: g.key },
+          h("h3", { className: "wbml-date-group" }, g.label),
+          g.rows.map(function(row) {
+            var node = h(ConversationRow, {
+              key: row.id,
+              h,
+              React,
+              m,
+              row,
+              current: m.selId,
+              preview: props.preview,
+              onMenu: function(target, point) {
+                setMenu({ row: target, point });
+              }
+            });
+            return m.bulk && m.bulk.selecting ? m.bulk.wrapRow(row, node) : node;
+          })
+        );
+      });
+      return h(
+        "div",
+        { className: "wbml-conv-list" },
+        body,
+        menu ? h(QM.QuickMenu, {
+          h,
+          React,
+          x: menu.point.clientX,
+          y: menu.point.clientY,
+          anchorRect: menu.point.target ? menu.point.target.getBoundingClientRect() : void 0,
+          width: 200,
+          label: "\u90AE\u4EF6\u64CD\u4F5C",
+          items: rowMenuItems(m, menu.row, function() {
+            setMenu(null);
+          }),
+          onClose: function() {
+            setMenu(null);
+          }
+        }) : null
+      );
+    }
+    module2.exports = {
+      ConversationList,
+      ConversationRow,
+      rowMenuItems,
+      letter,
+      unreadOf,
+      flaggedOf
+    };
+  }
+});
+
 // packages/addons/mail/client/views/shell/parts.cjs
 var require_parts = __commonJS({
   "packages/addons/mail/client/views/shell/parts.cjs"(exports2, module2) {
@@ -4696,6 +5223,8 @@ var require_parts = __commonJS({
     var detailTools = require_detail_tools();
     var Reader = require_reader_context();
     var Rail = require_mail_rail();
+    var Conv = require_conversation();
+    var QM = require_quick_menu();
     var Session = require_session();
     var PS = require_panel_host();
     var prefsApi = require_prefs();
@@ -4769,6 +5298,18 @@ var require_parts = __commonJS({
       var result = m.result;
       if (result.loading) return h("div", { className: "wbml-state" }, "\u52A0\u8F7D\u4E2D\u2026");
       if (result.error) return h(C.Notice, { h, kind: "error", text: result.error });
+      if (opts.rowLayout === "conv" || opts.rowLayout === "conv-compact") {
+        return h(
+          "div",
+          {
+            className: "wbml-conv-scroll",
+            ref: attachScroll(m),
+            onScroll: m.actions.rememberScroll
+          },
+          !m.items.length ? h(C.Empty, { h, text: emptyText(m) }) : null,
+          h(Conv.ConversationList, { m, h, React: m.React, preview: opts.rowLayout === "conv-compact" })
+        );
+      }
       return h(
         m.React.Fragment,
         null,
@@ -5087,7 +5628,7 @@ var require_parts = __commonJS({
           onClick: function() {
             openFolders(m, true);
           }
-        }, iconLabel(h, Search2, "\u641C\u7D22", { short: true })),
+        }, h(Search2, { size: 18, "aria-hidden": true })),
         h("button", {
           key: "more",
           className: "wbmlc-icon",
@@ -5131,12 +5672,12 @@ var require_parts = __commonJS({
       } : null;
       return h("div", { className: "wbmlc-screen is-detail", key: "detail", "data-wb-layout": opts.layout }, [
         h("div", { className: "wbmlc-bar", key: "bar" }, [
-          h("button", {
+          opts.back === false ? null : h("button", {
             key: "back",
             className: "wbmlc-icon",
             "aria-label": "\u8FD4\u56DE\u5217\u8868",
             onClick: m.actions.back
-          }, iconLabel(h, GLYPHS2["arrow-left"], "\u8FD4\u56DE", { short: true })),
+          }, h(GLYPHS2["arrow-left"], { size: 18, "aria-hidden": true })),
           h("strong", { className: "wbmlc-title", key: "t" }, current.subject || "\u65E0\u4E3B\u9898")
         ]),
         h("div", { className: "wbmlc-body", key: "body" }, h("div", { className: "wbml-state-box" }, detailNode(m, { compact: true }))),
@@ -5145,6 +5686,243 @@ var require_parts = __commonJS({
           button(m, "\u4E0B\u4E00\u5C01", next)
         ]) : null
       ]);
+    }
+    function narrowBar(m) {
+      var h = m.h;
+      if (m.bulk.selecting) {
+        return h("div", { className: "wbmlc-bar is-selecting" }, [
+          h("button", {
+            key: "exit",
+            className: "wbmlc-icon",
+            "aria-label": "\u9000\u51FA\u9009\u62E9",
+            onClick: m.bulk.toggleSelect
+          }, "\xD7"),
+          h("strong", { className: "wbmlc-title", key: "count" }, "\u5DF2\u9009 " + m.bulk.count + " \u5C01"),
+          h("div", { className: "wbmlc-bulk-actions", key: "acts" }, [
+            h("button", { key: "all", className: "wbmlc-textbtn", onClick: m.bulk.togglePage }, "\u5168\u9009"),
+            h("button", {
+              key: "archive",
+              className: "wbmlc-textbtn",
+              disabled: !m.bulk.archiveBox,
+              title: m.bulk.archiveBox ? "\u79FB\u5230 " + m.bulk.archiveBox : "\u6CA1\u6709\u53EF\u8BC6\u522B\u7684\u5F52\u6863\u6587\u4EF6\u5939",
+              onClick: m.bulk.archiveSelected
+            }, "\u5F52\u6863"),
+            h("button", { key: "trash", className: "wbmlc-textbtn is-danger", onClick: m.bulk.trashSelected }, "\u5220\u9664")
+          ])
+        ]);
+      }
+      var label = m.server ? "\u670D\u52A1\u5668\u641C\u7D22" : m.folder || (m.unified ? "\u7EDF\u4E00\u6536\u4EF6\u7BB1" : "\u5168\u90E8\u90AE\u4EF6");
+      return h("div", { className: "wbmlc-bar" }, [
+        h("button", {
+          key: "folders",
+          className: "wbmlc-folder",
+          title: "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
+          "aria-label": "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
+          onClick: function() {
+            openFolders(m, false);
+          }
+        }, iconLabel(h, m.folder && m.folder !== "INBOX" ? Folder2 : InboxIcon, label, { short: true })),
+        h("button", {
+          key: "search",
+          className: "wbmlc-icon",
+          "aria-label": "\u641C\u7D22\u90AE\u4EF6",
+          title: "\u641C\u7D22\u90AE\u4EF6",
+          onClick: function() {
+            openFolders(m, true);
+          }
+        }, h(Search2, { size: 18, "aria-hidden": true })),
+        h("button", {
+          key: "more",
+          className: "wbmlc-icon",
+          "aria-label": "\u66F4\u591A\u64CD\u4F5C",
+          title: "\u66F4\u591A",
+          onClick: function() {
+            openMenu(m);
+          }
+        }, "\u22EF")
+      ]);
+    }
+    function detailMenuItems(m) {
+      var current = m.current;
+      var h = m.h;
+      var items = [];
+      items.push({
+        key: "read",
+        label: Session.isUnread(current) ? "\u6807\u4E3A\u5DF2\u8BFB" : "\u6807\u4E3A\u672A\u8BFB",
+        icon: function() {
+          return h(GLYPHS2.mail, { size: 16 });
+        },
+        onSelect: function() {
+          m.actions.markRead(current, Session.isUnread(current));
+        }
+      });
+      items.push({
+        key: "star",
+        label: Conv.flaggedOf(current) ? "\u53D6\u6D88\u661F\u6807" : "\u661F\u6807",
+        icon: function() {
+          return h(GLYPHS2.star, { size: 16 });
+        },
+        onSelect: function() {
+          m.actions.star(current, !Conv.flaggedOf(current));
+        }
+      });
+      if (m.archiveBox) {
+        items.push({
+          key: "archive",
+          label: "\u5F52\u6863",
+          icon: function() {
+            return h(GLYPHS2["folder-input"], { size: 16 });
+          },
+          onSelect: function() {
+            m.actions.archive(current);
+          }
+        });
+      }
+      items.push({
+        key: "move",
+        label: "\u79FB\u52A8\u5230\u6587\u4EF6\u5939\u2026",
+        icon: function() {
+          return h(GLYPHS2.folder, { size: 16 });
+        },
+        onSelect: function() {
+          openFolders(m, false);
+        }
+      });
+      return items;
+    }
+    function detailBody(m) {
+      var h = m.h;
+      var current = m.current;
+      if (!current) return null;
+      return detailPane(
+        h,
+        {
+          current,
+          compact: true,
+          expandable: false,
+          accountLabel: Reader.accountLabel(m.accounts, current),
+          time: C.fmtTime(current.dateAt, m.lang),
+          back: m.actions.back,
+          expanded: m.expanded,
+          toggle: m.actions.toggleExpanded,
+          previous: null,
+          next: null
+        },
+        null,
+        h("div", { className: "wbml-detail-content", key: current.id }, bodyNode(m))
+      );
+    }
+    function DetailScreen(props) {
+      var m = props.m;
+      var opts = props.opts || {};
+      var h = m.h;
+      var React = m.React;
+      var menuState = React.useState(null);
+      var menu = menuState[0], setMenu = menuState[1];
+      var current = m.current;
+      if (!current) return null;
+      var layout = opts.layout || "narrow";
+      var closeMenu = function() {
+        setMenu(null);
+      };
+      return h("div", { className: "wbmlc-screen is-detail wbmlc-detail-" + layout, "data-wb-layout": layout }, [
+        h("div", { className: "wbmlc-bar", key: "bar" }, [
+          h("button", {
+            key: "back",
+            className: "wbmlc-icon",
+            "aria-label": "\u8FD4\u56DE\u5217\u8868",
+            onClick: m.actions.back
+          }, h(GLYPHS2["arrow-left"], { size: 18, "aria-hidden": true })),
+          h("strong", { className: "wbmlc-title wbmlc-detail-sender", key: "t" }, Session.sender(current)),
+          h("button", {
+            key: "star",
+            className: "wbmlc-icon" + (Conv.flaggedOf(current) ? " is-on" : ""),
+            "aria-label": Conv.flaggedOf(current) ? "\u53D6\u6D88\u661F\u6807" : "\u661F\u6807",
+            "aria-pressed": Conv.flaggedOf(current) ? "true" : "false",
+            onClick: function() {
+              m.actions.star(current, !Conv.flaggedOf(current));
+            }
+          }, GLYPHS2.star ? h(GLYPHS2.star, { size: 18 }) : "\u2605"),
+          h("button", {
+            key: "more",
+            className: "wbmlc-icon",
+            "aria-label": "\u66F4\u591A\u64CD\u4F5C",
+            onClick: function(event) {
+              var r = event.currentTarget.getBoundingClientRect();
+              setMenu({ x: r.right - 8, y: r.bottom + 8 });
+            }
+          }, "\u22EF")
+        ]),
+        h(
+          "div",
+          { className: "wbmlc-detail-scroll", key: "body" },
+          h("div", { className: "wbml-state-box" }, detailBody(m))
+        ),
+        h("div", { className: "wbmlc-detail-actions", key: "foot" }, [
+          h("button", { key: "reply", className: "wbmlc-reply", onClick: function() {
+            openCompose(m, "reply");
+          } }, "\u56DE\u590D"),
+          h("button", { key: "forward", className: "wbmlc-reply is-quiet", onClick: function() {
+            openCompose(m, "forward");
+          } }, "\u8F6C\u53D1")
+        ]),
+        menu ? h(QM.QuickMenu, {
+          h,
+          React,
+          x: menu.x,
+          y: menu.y,
+          width: 190,
+          label: "\u90AE\u4EF6\u64CD\u4F5C",
+          items: detailMenuItems(m).map(function(item) {
+            return Object.assign({}, item, {
+              onSelect: function() {
+                closeMenu();
+                item.onSelect();
+              }
+            });
+          }),
+          onClose: closeMenu
+        }) : null
+      ]);
+    }
+    function detailScreen(m, opts) {
+      return m.h(DetailScreen, { m, opts: opts || {} });
+    }
+    function openCompose(m, mode) {
+      var CM = require_compose_model();
+      var d = CM.initial(mode, m.current, m.bodyData, m.accounts);
+      var store = ReplyTools.createFooterStore();
+      var id = "mail-compose-" + mode;
+      m.panels.push({
+        id,
+        kind: "full",
+        title: CM.labels[mode] || "\u5199\u4FE1",
+        render: function() {
+          return m.h(
+            "div",
+            { className: "wbmlc-compose-screen" },
+            ReplyTools.Editor({
+              h: m.h,
+              React: m.React,
+              api: m.api,
+              draftKey: d.key,
+              key: d.key,
+              initial: d,
+              accounts: m.accounts,
+              footerStore: store,
+              hideActions: true,
+              onSent: function() {
+                m.panels.pop(id);
+                m.st.notice = { kind: "ok", text: "\u5DF2\u53D1\u9001" };
+                m.actions.refreshList();
+              }
+            })
+          );
+        },
+        footer: function() {
+          return ReplyTools.ComposeFooter({ h: m.h, React: m.React, store });
+        }
+      });
     }
     function screenShell(m, screen) {
       return m.h(PS.PanelHost, { h: m.h, React: m.React, store: m.panels }, screen);
@@ -5159,11 +5937,15 @@ var require_parts = __commonJS({
       paging,
       bodyNode,
       detailNode,
+      detailBody,
       railNode,
       openFolders,
       openMenu,
       menuSheet,
       bar,
+      narrowBar,
+      openCompose,
+      detailMenuItems,
       listScreen,
       detailScreen
     };
@@ -5215,25 +5997,41 @@ var require_mid = __commonJS({
     module2.exports = function MessagesMid(props) {
       var m = Session.useMessages(props);
       var h = m.h;
-      return h(
+      return P.screenShell(m, h(
         "div",
-        { className: "wbml-shell wbml-shell-mid wbml-page is-split wb-fill", "data-wb-layout": "mid" },
-        h("h2", { className: "wbml-sr-only" }, "\u90AE\u4EF6"),
+        {
+          className: "wbml-shell wbml-shell-mid wbml-page is-split wb-fill",
+          "data-wb-layout": "mid"
+        },
+        h("h2", { className: "sr-only" }, "\u90AE\u4EF6"),
         P.notices(m),
         h(
           "div",
           { className: "wbml-layout wbml-layout-mid" + (m.current ? " has-detail" : "") },
           P.railNode(m),
-          m.current ? h("section", { className: "wbml-pane wbml-detail-solo", "aria-label": "\u90AE\u4EF6\u8BE6\u60C5" }, P.detailNode(m, { expandable: false })) : P.listSection(m, {
-            head: "full",
-            toolbar: true,
-            paging: true,
-            paneRef: function(node) {
-              m.st.pane = node;
-            }
-          })
+          h(
+            "div",
+            { className: "wbml-mid-list" },
+            P.listSection(m, {
+              head: "full",
+              toolbar: true,
+              paging: true,
+              rowLayout: "conv-compact",
+              paneRef: function(node) {
+                m.st.pane = node;
+              }
+            })
+          ),
+          h(
+            "div",
+            { className: "wbml-mid-detail" },
+            m.current ? P.detailScreen(m, { layout: "mid", back: false }) : h("div", { className: "wbmlc-detail-empty" }, [
+              h("strong", { key: "t" }, "\u9009\u4E00\u5C01\u90AE\u4EF6"),
+              h("span", { key: "s" }, "\u9605\u8BFB\u4E0E\u672C\u5C01\u64CD\u4F5C\u90FD\u5728\u8FD9\u91CC")
+            ])
+          )
         )
-      );
+      ));
     };
   }
 });
@@ -5246,8 +6044,48 @@ var require_compact = __commonJS({
     var Session = require_session();
     module2.exports = function MessagesCompact(props) {
       var m = Session.useMessages(props);
-      var screen = m.current ? P.detailScreen(m, { layout: "compact" }) : P.listScreen(m, { layout: "compact", head: "count" });
-      return P.screenShell(m, m.h("div", { className: "wbml-shell wbml-shell-compact" }, screen));
+      var h = m.h;
+      return P.screenShell(m, h(
+        "div",
+        { className: "wbml-shell wbml-shell-compact", "data-wb-layout": "compact" },
+        h(
+          "div",
+          { className: "wbmlc-screen wbmlc-split", "data-wb-layout": "compact" },
+          P.notices(m),
+          h(
+            "div",
+            { className: "wbmlc-split-body" },
+            h(
+              "section",
+              { className: "wbmlc-listcol", "aria-label": "\u90AE\u4EF6\u5217\u8868" },
+              P.narrowBar(m),
+              h(
+                "div",
+                {
+                  className: "wbmlc-body",
+                  key: "body",
+                  ref: function(node) {
+                    m.st.listBody = node;
+                    m.st.pane = node;
+                  },
+                  onScroll: m.actions.rememberScroll
+                },
+                m.bulk.selecting ? m.bulk.toolbar : null,
+                P.listSection(m, { head: "none", rowLayout: "conv-compact" }),
+                P.paging(m)
+              )
+            ),
+            h(
+              "section",
+              { className: "wbmlc-detailcol", "aria-label": "\u90AE\u4EF6\u8BE6\u60C5" },
+              m.current ? P.detailScreen(m, { layout: "compact", back: false }) : h("div", { className: "wbmlc-detail-empty" }, [
+                h("strong", { key: "t" }, "\u9009\u4E00\u5C01\u90AE\u4EF6"),
+                h("span", { key: "s" }, "\u5DE6\u4FA7\u5217\u8868\u70B9\u9009\u540E\u5728\u8FD9\u91CC\u9605\u8BFB")
+              ])
+            )
+          )
+        )
+      ));
     };
   }
 });
@@ -5260,8 +6098,33 @@ var require_narrow = __commonJS({
     var Session = require_session();
     module2.exports = function MessagesNarrow(props) {
       var m = Session.useMessages(props);
-      var screen = m.current ? P.detailScreen(m, { layout: "narrow" }) : P.listScreen(m, { layout: "narrow", head: "none", rowLayout: "slim", countInBar: true });
-      return P.screenShell(m, m.h("div", { className: "wbml-shell wbml-shell-narrow" }, screen));
+      var h = m.h;
+      if (m.current) return P.screenShell(m, P.detailScreen(m, { layout: "narrow" }));
+      return P.screenShell(m, h(
+        "div",
+        { className: "wbml-shell wbml-shell-narrow", "data-wb-layout": "narrow" },
+        h(
+          "div",
+          { className: "wbmlc-screen", "data-wb-layout": "narrow" },
+          P.notices(m),
+          P.narrowBar(m),
+          h(
+            "div",
+            {
+              className: "wbmlc-body",
+              key: "body",
+              ref: function(node) {
+                m.st.listBody = node;
+                m.st.pane = node;
+              },
+              onScroll: m.actions.rememberScroll
+            },
+            m.bulk.selecting ? m.bulk.toolbar : null,
+            P.listSection(m, { head: "none", rowLayout: "conv" }),
+            P.paging(m)
+          )
+        )
+      ));
     };
   }
 });
@@ -5274,18 +6137,43 @@ var require_compose_mid = __commonJS({
     module2.exports = function ComposeMid(props) {
       var c = CP.useCompose(props);
       var h = c.h;
+      var R = c.React;
+      var storeRef = R.useRef(null);
+      if (!storeRef.current) storeRef.current = CP.createFooterStore();
+      var store = storeRef.current;
       return h(
         "div",
-        { className: "wbml-shell wbml-shell-compose wbml-shell-compose-mid wbml-page", "data-wb-layout": "mid" },
-        h("h2", null, "\u5199\u4FE1"),
-        CP.statusNotice(c),
-        CP.errorNotice(c),
+        { className: "wbml-shell wbml-shell-compose wbml-shell-compose-mid", "data-wb-layout": "mid" },
         h(
           "div",
-          { className: "wbml-compose-stack" },
-          CP.draftPicker(c),
-          CP.editorNode(c),
-          CP.logNode(c)
+          { className: "wbmlc-screen wbmlc-compose", "data-wb-layout": "mid" },
+          h(
+            "div",
+            { className: "wbmlc-bar", key: "bar" },
+            h("strong", { className: "wbmlc-title" }, "\u5199\u4FE1")
+          ),
+          h(
+            "div",
+            { className: "wbmlc-body wbmlc-compose-body", key: "body" },
+            CP.statusNotice(c),
+            CP.errorNotice(c),
+            h(
+              "div",
+              { className: "wbml-compose-midgrid" },
+              h(
+                "div",
+                { className: "wbml-compose-midmain" },
+                CP.draftPicker(c),
+                CP.editorNode(c, { footerStore: store, hideActions: true })
+              ),
+              h("aside", { className: "wbml-compose-midlog", "aria-label": "\u6295\u9012\u8BB0\u5F55" }, CP.logNode(c, void 0, { open: true }))
+            )
+          ),
+          h(
+            "div",
+            { className: "wbmlc-foot wbmlc-sendbar", key: "foot" },
+            CP.composeFooter(c, store)
+          )
         )
       );
     };
@@ -5300,17 +6188,34 @@ var require_compose_compact = __commonJS({
     module2.exports = function ComposeCompact(props) {
       var c = CP.useCompose(props);
       var h = c.h;
+      var R = c.React;
+      var storeRef = R.useRef(null);
+      if (!storeRef.current) storeRef.current = CP.createFooterStore();
+      var store = storeRef.current;
       return h(
         "div",
-        { className: "wbml-shell wbml-shell-compose wbml-shell-compose-compact wbml-page", "data-wb-layout": "compact" },
-        CP.statusNotice(c),
-        CP.errorNotice(c),
+        { className: "wbml-shell wbml-shell-compose wbml-shell-compose-compact", "data-wb-layout": "compact" },
         h(
           "div",
-          { className: "wbml-compose-stack" },
-          CP.draftPicker(c),
-          CP.editorNode(c),
-          CP.logNode(c)
+          { className: "wbmlc-screen wbmlc-compose", "data-wb-layout": "compact" },
+          h(
+            "div",
+            { className: "wbmlc-body wbmlc-compose-body", key: "body" },
+            CP.statusNotice(c),
+            CP.errorNotice(c),
+            h(
+              "div",
+              { className: "wbml-compose-stack" },
+              CP.draftPicker(c),
+              CP.editorNode(c, { footerStore: store, hideActions: true }),
+              CP.logNode(c)
+            )
+          ),
+          h(
+            "div",
+            { className: "wbmlc-foot wbmlc-sendbar", key: "foot" },
+            CP.composeFooter(c, store)
+          )
         )
       );
     };
@@ -5335,73 +6240,26 @@ var require_compose_narrow = __commonJS({
         h(
           "div",
           { className: "wbmlc-screen wbmlc-compose", "data-wb-layout": "narrow" },
-          h("div", { className: "wbmlc-bar", key: "bar" }, h("strong", { className: "wbmlc-title" }, "\u5199\u4FE1")),
           h(
             "div",
-            { className: "wbmlc-body", key: "body" },
+            { className: "wbmlc-bar", key: "bar" },
+            h("strong", { className: "wbmlc-title" }, "\u5199\u4FE1")
+          ),
+          h(
+            "div",
+            { className: "wbmlc-body wbmlc-compose-body", key: "body" },
             CP.errorNotice(c),
             CP.statusNotice(c),
             CP.draftPicker(c),
             CP.editorNode(c, { footerStore: store, hideActions: true })
           ),
-          h("div", { className: "wbmlc-foot", key: "foot" }, CP.composeFooter(c, store))
+          h(
+            "div",
+            { className: "wbmlc-foot wbmlc-sendbar", key: "foot" },
+            CP.composeFooter(c, store)
+          )
         )
       );
-    };
-  }
-});
-
-// wb-shared:inject-styles
-var require_inject_styles = __commonJS({
-  "wb-shared:inject-styles"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["inject-styles"];
-  }
-});
-
-// packages/addons/mail/client/views/slot-back-to-message.cjs
-var require_slot_back_to_message = __commonJS({
-  "packages/addons/mail/client/views/slot-back-to-message.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function(deps) {
-      var React = deps.React;
-      var h = deps.h || React.createElement;
-      var C = deps.C;
-      var Icon2 = deps.Icon;
-      var REF = /wb-mail:([A-Za-z0-9_.:-]+)/;
-      return function MailBackToMessage(props) {
-        var item = props.item;
-        if (!item || item.kind !== "task") return null;
-        var m = REF.exec(String(item.description || ""));
-        if (!m) return null;
-        var messageId = m[1];
-        var en = props.lang === "en";
-        return h(
-          C.Btn,
-          {
-            h,
-            kind: "ghost",
-            onClick: function(e) {
-              if (e && e.stopPropagation) e.stopPropagation();
-              props.onNavigate("messages", { messageId });
-            }
-          },
-          h(
-            "span",
-            { className: "wbml-slot-back", title: en ? "Back to the message this task came from" : "\u56DE\u5230\u521B\u5EFA\u8FD9\u6761\u4EFB\u52A1\u7684\u90AE\u4EF6" },
-            h(Icon2, { name: "mail" }),
-            en ? "Original mail" : "\u539F\u90AE\u4EF6"
-          )
-        );
-      };
     };
   }
 });
@@ -6682,26 +7540,47 @@ var require_account_card = __commonJS({
     module2.exports = function AccountCard(props) {
       var h = props.h;
       var C = props.C;
+      var React = props.React || require("react");
       var lang = props.lang;
       var a = props.account || {};
       var res = props.test || null;
       var busy = !!props.busy;
+      var compact = !!props.compact;
+      var setName = props.accountSetName || a.accountSetName || "";
+      var D = require_disclosure().createDisclosure(React);
       var last = a.lastMessageAt ? C.fmtTime(a.lastMessageAt, lang) : t(lang, "\u8FD8\u6CA1\u6709\u672C\u5730\u6765\u4FE1", "No local mail yet");
+      var params = h(
+        "div",
+        { className: "wbml-card-params" },
+        h("div", { className: "wbml-card-meta" }, "IMAP " + (a.imapHost || "\u2014") + ":" + a.imapPort + " \xB7 TLS " + (a.imapTls ? "\u5F00" : "\u5173")),
+        h("div", { className: "wbml-card-meta" }, "SMTP " + (a.smtpHost || "\u2014") + ":" + a.smtpPort + " \xB7 TLS " + (a.smtpTls ? "\u5F00" : "\u5173")),
+        h("div", { className: "wbml-card-meta" }, t(lang, "\u6700\u8FD1\u6765\u4FE1\uFF1A", "Last mail: ") + last)
+      );
       return h(
         "div",
-        { className: "wbml-card" },
+        { className: "wbml-card" + (compact ? " wbml-card-compact" : "") },
         h(
           "div",
           { className: "wbml-card-main" },
-          h("div", { className: "wbml-card-title" }, a.name || a.email),
+          h(
+            "div",
+            { className: "wbml-card-title" },
+            a.name || a.email,
+            props.isDefault ? h("span", { className: "wbml-card-default" }, t(lang, "\u9ED8\u8BA4", "Default")) : null
+          ),
+          compact ? h("div", { className: "wbml-card-meta" }, (a.email || "") + (a.username && a.username !== a.email ? " \xB7 " + a.username : "")) : null,
           h("div", { className: "wbml-card-sub" }, a.email, a.username && a.username !== a.email ? " \xB7 " + a.username : ""),
           h(
             "div",
             { className: "wbml-card-meta" },
-            a.accountSetName ? t(lang, "\u8D26\u53F7\u96C6\u5408\uFF1A", "Account set: ") + a.accountSetName : a.accountSetId ? t(lang, "\u8D26\u53F7\u96C6\u5408\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u9009", "The account set is gone \u2014 pick another one") : t(lang, "\u672A\u7ED1\u5B9A\u8D26\u53F7\u96C6\u5408", "No account set bound")
+            setName ? t(lang, "\u8D26\u53F7\u96C6\u5408\uFF1A", "Account set: ") + setName : a.accountSetId ? t(lang, "\u8D26\u53F7\u96C6\u5408\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u9009", "The account set is gone \u2014 pick another one") : t(lang, "\u672A\u7ED1\u5B9A\u8D26\u53F7\u96C6\u5408", "No account set bound")
           ),
-          h("div", { className: "wbml-card-meta" }, (a.imapHost || "\u2014") + ":" + a.imapPort + " \xB7 " + (a.smtpHost || "\u2014") + ":" + a.smtpPort),
-          h("div", { className: "wbml-card-meta" }, t(lang, "\u6700\u8FD1\u6765\u4FE1\uFF1A", "Last mail: ") + last)
+          compact ? h(D.Disclosure, { className: "wbml-card-disc", title: t(lang, "\u8FDE\u63A5\u53C2\u6570", "Connection"), meta: t(lang, "IMAP / SMTP", "IMAP / SMTP") }, params) : h(
+            "div",
+            null,
+            h("div", { className: "wbml-card-meta" }, (a.imapHost || "\u2014") + ":" + a.imapPort + " \xB7 " + (a.smtpHost || "\u2014") + ":" + a.smtpPort),
+            h("div", { className: "wbml-card-meta" }, t(lang, "\u6700\u8FD1\u6765\u4FE1\uFF1A", "Last mail: ") + last)
+          )
         ),
         h(
           "div",
@@ -6745,7 +7624,7 @@ var require_accounts = __commonJS({
     var AccountCard = require_account_card();
     var SecretField = require_secret_field();
     var providerCache = null;
-    module2.exports = function Accounts(props) {
+    function useAccounts(props) {
       var h = props.h;
       var React = props.React;
       var api = props.api;
@@ -6807,6 +7686,42 @@ var require_accounts = __commonJS({
       var editing = openS[0];
       var providers = tableS[0] || { providers: [] };
       var loading = load.loading || !tableS[0];
+      return {
+        h,
+        React,
+        api,
+        lang,
+        C,
+        load,
+        items,
+        editing,
+        providers,
+        loading,
+        setName: setNameS[0],
+        test: testS[0],
+        busy: busyS[0],
+        msg: msgS[0],
+        setOpen: openS[1],
+        close,
+        refresh,
+        setMsg: msgS[1],
+        setTest: testS[1],
+        setBusy: busyS[1],
+        setEditing: openS[1],
+        testAccount: test,
+        removeAccount: remove
+      };
+    }
+    function Accounts(props) {
+      var a = useAccounts(props);
+      var h = a.h, C = a.C, lang = a.lang, React = a.React, api = a.api;
+      var openS = [a.editing, a.setOpen];
+      var testS = [a.test, a.setTest];
+      var busyS = [a.busy, a.setBusy];
+      var msgS = [a.msg, a.setMsg];
+      var setNameS = [a.setName, null];
+      var load = a.load, items = a.items, editing = a.editing, providers = a.providers, loading = a.loading;
+      var close = a.close, refresh = a.refresh, test = a.testAccount, remove = a.removeAccount;
       return h(
         "div",
         { className: "wbml-page" },
@@ -6837,29 +7752,175 @@ var require_accounts = __commonJS({
         loading ? h(C.Empty, { h, text: lang === "en" ? "Loading\u2026" : "\u52A0\u8F7D\u4E2D\u2026" }) : items.length === 0 ? h(C.Empty, { h, text: lang === "en" ? "No accounts yet" : "\u8FD8\u6CA1\u6709\u8D26\u6237\uFF0C\u70B9\u53F3\u4E0A\u89D2\u6DFB\u52A0\u3002" }) : h(
           "div",
           { className: "wbml-cards" },
-          items.map(function(a) {
+          items.map(function(a2) {
             return h(AccountCard, {
-              key: a.id,
+              key: a2.id,
               h,
               C,
               lang,
-              account: a,
-              accountSetName: setNameS[0][a.accountSetId] || "",
-              test: testS[0][a.id] || null,
-              busy: busyS[0] === a.id,
+              account: a2,
+              accountSetName: setNameS[0][a2.accountSetId] || "",
+              isDefault: items[0] && items[0].id === a2.id,
+              test: testS[0][a2.id] || null,
+              busy: busyS[0] === a2.id,
               onEdit: function() {
-                openS[1](a);
+                openS[1](a2);
               },
               onTest: function() {
-                test(a);
+                test(a2);
               },
               onDelete: function() {
-                remove(a);
+                remove(a2);
               }
             });
           })
         )
       );
+    }
+    module2.exports = Accounts;
+    module2.exports.useAccounts = useAccounts;
+  }
+});
+
+// packages/addons/mail/client/views/shell/accounts-narrow.cjs
+var require_accounts_narrow = __commonJS({
+  "packages/addons/mail/client/views/shell/accounts-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var Accounts = require_accounts();
+    var AccountCard = require_account_card();
+    module2.exports = function AccountsNarrow(props) {
+      var a = Accounts.useAccounts(props);
+      var h = a.h;
+      var C = a.C;
+      var lang = a.lang;
+      return h(
+        "div",
+        { className: "wbml-shell wbml-shell-accounts-narrow", "data-wb-layout": "narrow" },
+        h(
+          "div",
+          { className: "wbmlc-screen wbmlc-accounts" },
+          a.editing ? h("div", { className: "wbmlc-bar" }, [
+            h("button", {
+              key: "back",
+              className: "wbmlc-icon",
+              "aria-label": "\u8FD4\u56DE\u8D26\u6237\u5217\u8868",
+              onClick: a.close
+            }, "\u2039"),
+            h("strong", { className: "wbmlc-title", key: "t" }, a.editing.id ? "\u7F16\u8F91\u8D26\u6237" : "\u6DFB\u52A0\u8D26\u6237")
+          ]) : h("div", { className: "wbmlc-bar" }, [
+            h("strong", { className: "wbmlc-title", key: "t" }, "\u90AE\u7BB1\u8D26\u6237"),
+            h("button", {
+              key: "add",
+              className: "wbmlc-textbtn",
+              onClick: function() {
+                a.setOpen({});
+              }
+            }, "\u6DFB\u52A0")
+          ]),
+          h(
+            "div",
+            { className: "wbmlc-body wbmlc-accounts-body" },
+            a.msg ? h(C.Notice, { h, text: a.msg.text, kind: a.msg.kind }) : null,
+            a.editing ? h(require_account_form(), {
+              h,
+              React: a.React,
+              api: a.api,
+              C,
+              lang,
+              SecretField: require_secret_field(),
+              providers: a.providers,
+              account: a.editing.id ? a.editing : null,
+              onCancel: a.close,
+              onSaved: function() {
+                a.close();
+                a.refresh();
+              }
+            }) : a.loading ? h(C.Empty, { h, text: "\u52A0\u8F7D\u4E2D\u2026" }) : a.items.length === 0 ? h(C.Empty, { h, text: "\u8FD8\u6CA1\u6709\u8D26\u6237\uFF0C\u70B9\u53F3\u4E0A\u89D2\u300C\u6DFB\u52A0\u300D\u3002" }) : h(
+              "div",
+              { className: "wbml-accounts-list" },
+              a.items.map(function(account, index) {
+                return h(AccountCard, {
+                  key: account.id,
+                  h,
+                  C,
+                  React: a.React,
+                  lang,
+                  compact: true,
+                  isDefault: index === 0,
+                  account,
+                  accountSetName: a.setName[account.accountSetId] || "",
+                  test: a.test[account.id] || null,
+                  busy: a.busy === account.id,
+                  onEdit: function() {
+                    a.setOpen(account);
+                  },
+                  onTest: function() {
+                    a.testAccount(account);
+                  },
+                  onDelete: function() {
+                    a.removeAccount(account);
+                  }
+                });
+              })
+            )
+          )
+        )
+      );
+    };
+  }
+});
+
+// wb-shared:inject-styles
+var require_inject_styles = __commonJS({
+  "wb-shared:inject-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["inject-styles"];
+  }
+});
+
+// packages/addons/mail/client/views/slot-back-to-message.cjs
+var require_slot_back_to_message = __commonJS({
+  "packages/addons/mail/client/views/slot-back-to-message.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function(deps) {
+      var React = deps.React;
+      var h = deps.h || React.createElement;
+      var C = deps.C;
+      var Icon2 = deps.Icon;
+      var REF = /wb-mail:([A-Za-z0-9_.:-]+)/;
+      return function MailBackToMessage(props) {
+        var item = props.item;
+        if (!item || item.kind !== "task") return null;
+        var m = REF.exec(String(item.description || ""));
+        if (!m) return null;
+        var messageId = m[1];
+        var en = props.lang === "en";
+        return h(
+          C.Btn,
+          {
+            h,
+            kind: "ghost",
+            onClick: function(e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              props.onNavigate("messages", { messageId });
+            }
+          },
+          h(
+            "span",
+            { className: "wbml-slot-back", title: en ? "Back to the message this task came from" : "\u56DE\u5230\u521B\u5EFA\u8FD9\u6761\u4EFB\u52A1\u7684\u90AE\u4EF6" },
+            h(Icon2, { name: "mail" }),
+            en ? "Original mail" : "\u539F\u90AE\u4EF6"
+          )
+        );
+      };
     };
   }
 });
@@ -6901,11 +7962,12 @@ var GLYPHS = require_icons2().ICONS;
   var ComposeMid = gated(require_compose_mid(), "\u5199\u4FE1");
   var ComposeCompact = gated(require_compose_compact(), "\u5199\u4FE1");
   var ComposeNarrow = gated(require_compose_narrow(), "\u5199\u4FE1");
+  var AccountsNarrow = gated(require_accounts_narrow(), "\u8D26\u6237");
   require_inject_styles()({ id: "wb-mail-style", css: CSS, addon: "wb-addon-mail" });
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.15.0",
+    version: "0.16.0",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [
@@ -6935,7 +7997,15 @@ var GLYPHS = require_icons2().ICONS;
           { id: "narrow", when: { maxWidth: 519 }, component: ComposeNarrow }
         ]
       },
-      { id: "accounts", icon: tab("users"), title: { zh: "\u8D26\u6237", en: "Accounts" }, component: gated(require_accounts(), "\u8D26\u6237") }
+      {
+        id: "accounts",
+        icon: tab("users"),
+        title: { zh: "\u8D26\u6237", en: "Accounts" },
+        display: [
+          { id: "narrow", when: { maxWidth: 519 }, component: AccountsNarrow }
+        ],
+        component: gated(require_accounts(), "\u8D26\u6237")
+      }
     ]
   });
   module.exports = { name: "dsh-workbench-mail", inject: [], apply: function() {

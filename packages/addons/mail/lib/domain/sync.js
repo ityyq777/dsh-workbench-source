@@ -1,5 +1,5 @@
 import { newId, now } from "../db/db.js";
-import { imapRecent, imapSeen, imapMove, imapMoveMany, imapSearchHeaders } from "../infra/imap.js";
+import { imapRecent, imapSeen, imapStar, imapMove, imapMoveMany, imapSearchHeaders } from "../infra/imap.js";
 import { visibleMessage } from "../db/visibility.js";
 
 export function createSync({ db, account, password, message }) {
@@ -190,6 +190,25 @@ export function createSync({ db, account, password, message }) {
     }
     return { updated };
   }
+  /** 设置星标：复用已读的串行队列，逐个账户确认远端 \Flagged 后再写本地。 */
+  async function star(input = {}) {
+    const ids = [...new Set(Array.isArray(input.ids) ? input.ids : [input.id])];
+    const on = input.star !== false;
+    let updated = 0;
+    for (const id of ids) {
+      const first = byId(id);
+      await serial(first.account_id, async () => {
+        const row = byId(id);
+        writable(row);
+        const flags = await imapStar(...(await login(row.account_id)), row, on);
+        byId(id);
+        run("UPDATE mail_message SET flags=?,updated_at=? WHERE id=?", flags, now(), id);
+        updated++;
+      });
+    }
+    return { updated };
+  }
+
   /** 把本地行按远端结果改到目标文件夹；目标 UID 撞车时让旧行退休 */
   function applyMoved(row, dest, remote) {
     const clash = one(
@@ -305,5 +324,5 @@ export function createSync({ db, account, password, message }) {
     if (out.failed.length) throw new Error(out.failed[0].error);
     return { deleted: false, trashed: true, id: row.id };
   }
-  return { sync, serverSearch, markRead, move, remove, removeMany };
+  return { sync, serverSearch, markRead, star, move, remove, removeMany };
 }

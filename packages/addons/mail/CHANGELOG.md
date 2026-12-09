@@ -1,7 +1,22 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.15.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.16.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.16.0 — 2026-12-09
+
+- 按 `docs/specs/narrow/mail.md` 重做窄屏三档：≤519 单列单页 push，520–759 列表与详情两列，
+  760–899 侧栏 + 列表 + 详情三列；三档各自独立壳，结构差异不再靠 CSS 行版式。
+- 会话行改为「首字头像 + 两行主题 + 未读点 + 星标」，长按出共享 quick-menu（已读/星标/归档），
+  不做 Swipe Actions；详情顶栏只留返回、发件人、星标与「⋯」，底栏固定回复/转发。
+- 多选顶栏换成 全选 / 归档 / 删除；批量新增归档分支（目标取账户里识别出的 Archive 文件夹）。
+- `accounts` 视图补窄档：紧凑账户卡、默认账户标记、IMAP/SMTP 参数收进共享 disclosure。
+- 写信三档改为整屏壳 + 屏底发送条，收件人改 chips（可展开账户地址搜索），附件收进折叠区。
+- 新增 `mail.messageStar`（IMAP `\Flagged`，uiOnly）与 `mail.star` 写链路；`imapStar` 校验
+  远端回读结果，客户端 `state.star/archive/markRead/archiveBox` 复用同一条串行写链路。
+- 测试：`packages/addons/mail/test/narrow-shell.test.mjs` 改为真渲染断言（会话进详情、返回、
+  多选顶栏、写信底条、账户窄档、换壳不重发 messageGet），并同步 `scripts/test-mail-compact.mjs`
+  的会话行断言。
 
 ## 0.15.0 — 2026-12-08
 

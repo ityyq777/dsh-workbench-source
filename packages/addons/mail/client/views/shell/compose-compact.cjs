@@ -1,10 +1,8 @@
 "use strict";
 
 /**
- * 写信紧凑档（520–759px）：单列，且不再有页内大标题。
- *
- * 宿主顶栏已经有「写信」，页内再放一个 h2 只会白白吃掉一行；草稿选择收窄成一行，
- * 投递记录仍在编辑器下方（它本身是折叠块，不占常驻高度）。
+ * 写信紧凑档（520–759px）：单列；顶栏不再重复「写信」，发送固定在屏底。
+ * 投递记录折叠在编辑器下方，正文优先占高度。
  */
 
 var CP = require("./compose-parts.cjs");
@@ -12,17 +10,22 @@ var CP = require("./compose-parts.cjs");
 module.exports = function ComposeCompact(props) {
   var c = CP.useCompose(props);
   var h = c.h;
+  var R = c.React;
+  var storeRef = R.useRef(null);
+  if (!storeRef.current) storeRef.current = CP.createFooterStore();
+  var store = storeRef.current;
   return h(
     "div",
-    { className: "wbml-shell wbml-shell-compose wbml-shell-compose-compact wbml-page", "data-wb-layout": "compact" },
-    CP.statusNotice(c),
-    CP.errorNotice(c),
-    h(
-      "div",
-      { className: "wbml-compose-stack" },
-      CP.draftPicker(c),
-      CP.editorNode(c),
-      CP.logNode(c),
-    ),
+    { className: "wbml-shell wbml-shell-compose wbml-shell-compose-compact", "data-wb-layout": "compact" },
+    h("div", { className: "wbmlc-screen wbmlc-compose", "data-wb-layout": "compact" },
+      h("div", { className: "wbmlc-body wbmlc-compose-body", key: "body" },
+        CP.statusNotice(c),
+        CP.errorNotice(c),
+        h("div", { className: "wbml-compose-stack" },
+          CP.draftPicker(c),
+          CP.editorNode(c, { footerStore: store, hideActions: true }),
+          CP.logNode(c))),
+      h("div", { className: "wbmlc-foot wbmlc-sendbar", key: "foot" },
+        CP.composeFooter(c, store))),
   );
 };

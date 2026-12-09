@@ -72,3 +72,4 @@ module.exports = function ReplyTools(p) {
     })) : null);
 };
 module.exports.createFooterStore = createFooterStore;
+module.exports.ComposeFooter = ComposeFooter;

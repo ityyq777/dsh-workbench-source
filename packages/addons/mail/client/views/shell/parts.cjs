@@ -18,6 +18,8 @@ var detailPane = require("../detail-pane.cjs");
 var detailTools = require("../detail-tools.cjs");
 var Reader = require("../reader-context.cjs");
 var Rail = require("../mail-rail.cjs");
+var Conv = require("./conversation.cjs");
+var QM = require("../../../../lib/quick-menu.cjs");
 var Session = require("./session.cjs");
 // 抽屉与整屏面板都挂在共享面板栈上（后进先出、遮罩、焦点归还、滚动锁）。
 var PS = require("../../../../lib/panel-host.cjs");
@@ -110,6 +112,16 @@ function listRows(m, opts) {
   var result = m.result;
   if (result.loading) return h("div", { className: "wbml-state" }, "加载中…");
   if (result.error) return h(C.Notice, { h: h, kind: "error", text: result.error });
+  if (opts.rowLayout === "conv" || opts.rowLayout === "conv-compact") {
+    return h("div", {
+      className: "wbml-conv-scroll",
+      ref: attachScroll(m),
+      onScroll: m.actions.rememberScroll,
+    },
+      !m.items.length ? h(C.Empty, { h: h, text: emptyText(m) }) : null,
+      h(Conv.ConversationList, { m: m, h: h, React: m.React, preview: opts.rowLayout === "conv-compact" }),
+    );
+  }
   return h(
     m.React.Fragment,
     null,
@@ -435,7 +447,7 @@ function bar(m, opts) {
       "aria-label": "搜索邮件",
       title: "搜索邮件",
       onClick: function () { openFolders(m, true); },
-    }, iconLabel(h, Search, "搜索", { short: true })),
+    }, h(Search, { size: 18, "aria-hidden": true })),
     h("button", {
       key: "more",
       className: "wbmlc-icon",
@@ -477,12 +489,12 @@ function detailScreen(m, opts) {
   var next = m.next && !m.busy ? function () { m.actions.open(m.next, true); } : null;
   return h("div", { className: "wbmlc-screen is-detail", key: "detail", "data-wb-layout": opts.layout }, [
     h("div", { className: "wbmlc-bar", key: "bar" }, [
-      h("button", {
+      opts.back === false ? null : h("button", {
         key: "back",
         className: "wbmlc-icon",
         "aria-label": "返回列表",
         onClick: m.actions.back,
-      }, iconLabel(h, GLYPHS["arrow-left"], "返回", { short: true })),
+      }, h(GLYPHS["arrow-left"], { size: 18, "aria-hidden": true })),
       h("strong", { className: "wbmlc-title", key: "t" }, current.subject || "无主题"),
     ]),
     h("div", { className: "wbmlc-body", key: "body" }, h("div", { className: "wbml-state-box" }, detailNode(m, { compact: true }))),
@@ -493,6 +505,217 @@ function detailScreen(m, opts) {
         ])
       : null,
   ]);
+}
+
+/** 选择态的顶栏：退出、已选、全选、归档、删除；常驻 chip 不再占第二行。 */
+function narrowBar(m) {
+  var h = m.h;
+  if (m.bulk.selecting) {
+    return h("div", { className: "wbmlc-bar is-selecting" }, [
+      h("button", {
+        key: "exit",
+        className: "wbmlc-icon",
+        "aria-label": "退出选择",
+        onClick: m.bulk.toggleSelect,
+      }, "×"),
+      h("strong", { className: "wbmlc-title", key: "count" }, "已选 " + m.bulk.count + " 封"),
+      h("div", { className: "wbmlc-bulk-actions", key: "acts" }, [
+        h("button", { key: "all", className: "wbmlc-textbtn", onClick: m.bulk.togglePage }, "全选"),
+        h("button", {
+          key: "archive",
+          className: "wbmlc-textbtn",
+          disabled: !m.bulk.archiveBox,
+          title: m.bulk.archiveBox ? "移到 " + m.bulk.archiveBox : "没有可识别的归档文件夹",
+          onClick: m.bulk.archiveSelected,
+        }, "归档"),
+        h("button", { key: "trash", className: "wbmlc-textbtn is-danger", onClick: m.bulk.trashSelected }, "删除"),
+      ]),
+    ]);
+  }
+  var label = m.server ? "服务器搜索" : m.folder || (m.unified ? "统一收件箱" : "全部邮件");
+  return h("div", { className: "wbmlc-bar" }, [
+    h("button", {
+      key: "folders",
+      className: "wbmlc-folder",
+      title: "文件夹与筛选",
+      "aria-label": "文件夹与筛选",
+      onClick: function () { openFolders(m, false); },
+    }, iconLabel(h, m.folder && m.folder !== "INBOX" ? Folder : InboxIcon, label, { short: true })),
+    h("button", {
+      key: "search",
+      className: "wbmlc-icon",
+      "aria-label": "搜索邮件",
+      title: "搜索邮件",
+      onClick: function () { openFolders(m, true); },
+    }, h(Search, { size: 18, "aria-hidden": true })),
+    h("button", {
+      key: "more",
+      className: "wbmlc-icon",
+      "aria-label": "更多操作",
+      title: "更多",
+      onClick: function () { openMenu(m); },
+    }, "⋯"),
+  ]);
+}
+
+/** 详情页的「⋯」：移动/已读/星标/归档；不重复底栏的回复与转发。 */
+function detailMenuItems(m) {
+  var current = m.current;
+  var h = m.h;
+  var items = [];
+  items.push({
+    key: "read",
+    label: Session.isUnread(current) ? "标为已读" : "标为未读",
+    icon: function () { return h(GLYPHS.mail, { size: 16 }); },
+    onSelect: function () { m.actions.markRead(current, Session.isUnread(current)); },
+  });
+  items.push({
+    key: "star",
+    label: Conv.flaggedOf(current) ? "取消星标" : "星标",
+    icon: function () { return h(GLYPHS.star, { size: 16 }); },
+    onSelect: function () { m.actions.star(current, !Conv.flaggedOf(current)); },
+  });
+  if (m.archiveBox) {
+    items.push({
+      key: "archive",
+      label: "归档",
+      icon: function () { return h(GLYPHS["folder-input"], { size: 16 }); },
+      onSelect: function () { m.actions.archive(current); },
+    });
+  }
+  items.push({
+    key: "move",
+    label: "移动到文件夹…",
+    icon: function () { return h(GLYPHS.folder, { size: 16 }); },
+    onSelect: function () { openFolders(m, false); },
+  });
+  return items;
+}
+
+/** 详情正文：只有阅读内容，不再塞第二套回复按钮（底栏负责主操作）。 */
+function detailBody(m) {
+  var h = m.h;
+  var current = m.current;
+  if (!current) return null;
+  return detailPane(
+    h,
+    {
+      current: current,
+      compact: true,
+      expandable: false,
+      accountLabel: Reader.accountLabel(m.accounts, current),
+      time: C.fmtTime(current.dateAt, m.lang),
+      back: m.actions.back,
+      expanded: m.expanded,
+      toggle: m.actions.toggleExpanded,
+      previous: null,
+      next: null,
+    },
+    null,
+    h("div", { className: "wbml-detail-content", key: current.id }, bodyNode(m)),
+  );
+}
+
+/** 详情屏：顶栏返回 / 发件人 / 主操作（星标）/「⋯」，底栏回复与转发固定可达。 */
+function DetailScreen(props) {
+  var m = props.m;
+  var opts = props.opts || {};
+  var h = m.h;
+  var React = m.React;
+  var menuState = React.useState(null);
+  var menu = menuState[0], setMenu = menuState[1];
+  var current = m.current;
+  if (!current) return null;
+  var layout = opts.layout || "narrow";
+  var closeMenu = function () { setMenu(null); };
+  return h("div", { className: "wbmlc-screen is-detail wbmlc-detail-" + layout, "data-wb-layout": layout }, [
+    h("div", { className: "wbmlc-bar", key: "bar" }, [
+      h("button", {
+        key: "back",
+        className: "wbmlc-icon",
+        "aria-label": "返回列表",
+        onClick: m.actions.back,
+      }, h(GLYPHS["arrow-left"], { size: 18, "aria-hidden": true })),
+      h("strong", { className: "wbmlc-title wbmlc-detail-sender", key: "t" }, Session.sender(current)),
+      h("button", {
+        key: "star",
+        className: "wbmlc-icon" + (Conv.flaggedOf(current) ? " is-on" : ""),
+        "aria-label": Conv.flaggedOf(current) ? "取消星标" : "星标",
+        "aria-pressed": Conv.flaggedOf(current) ? "true" : "false",
+        onClick: function () { m.actions.star(current, !Conv.flaggedOf(current)); },
+      }, GLYPHS.star ? h(GLYPHS.star, { size: 18 }) : "★"),
+      h("button", {
+        key: "more",
+        className: "wbmlc-icon",
+        "aria-label": "更多操作",
+        onClick: function (event) {
+          var r = event.currentTarget.getBoundingClientRect();
+          setMenu({ x: r.right - 8, y: r.bottom + 8 });
+        },
+      }, "⋯"),
+    ]),
+    h("div", { className: "wbmlc-detail-scroll", key: "body" },
+      h("div", { className: "wbml-state-box" }, detailBody(m))),
+    h("div", { className: "wbmlc-detail-actions", key: "foot" }, [
+      h("button", { key: "reply", className: "wbmlc-reply", onClick: function () { openCompose(m, "reply"); } }, "回复"),
+      h("button", { key: "forward", className: "wbmlc-reply is-quiet", onClick: function () { openCompose(m, "forward"); } }, "转发"),
+    ]),
+    menu
+      ? h(QM.QuickMenu, {
+        h: h,
+        React: React,
+        x: menu.x,
+        y: menu.y,
+        width: 190,
+        label: "邮件操作",
+        items: detailMenuItems(m).map(function (item) {
+          return Object.assign({}, item, {
+            onSelect: function () { closeMenu(); item.onSelect(); },
+          });
+        }),
+        onClose: closeMenu,
+      })
+      : null,
+  ]);
+}
+
+function detailScreen(m, opts) {
+  return m.h(DetailScreen, { m: m, opts: opts || {} });
+}
+
+/** 把写信做成整屏面板：正文占满、发送固定在底栏；返回后回到原文。 */
+function openCompose(m, mode) {
+  var CM = require("../../ui/compose-model.cjs");
+  var d = CM.initial(mode, m.current, m.bodyData, m.accounts);
+  var store = ReplyTools.createFooterStore();
+  var id = "mail-compose-" + mode;
+  m.panels.push({
+    id: id,
+    kind: "full",
+    title: CM.labels[mode] || "写信",
+    render: function () {
+      return m.h("div", { className: "wbmlc-compose-screen" },
+        ReplyTools.Editor({
+          h: m.h,
+          React: m.React,
+          api: m.api,
+          draftKey: d.key,
+          key: d.key,
+          initial: d,
+          accounts: m.accounts,
+          footerStore: store,
+          hideActions: true,
+          onSent: function () {
+            m.panels.pop(id);
+            m.st.notice = { kind: "ok", text: "已发送" };
+            m.actions.refreshList();
+          },
+        }));
+    },
+    footer: function () {
+      return ReplyTools.ComposeFooter({ h: m.h, React: m.React, store: store });
+    },
+  });
 }
 
 /** 屏式壳统一外观：整棵树挂在面板栈里，抽屉与整屏面板都在这一层。 */
@@ -510,11 +733,15 @@ module.exports = {
   paging: paging,
   bodyNode: bodyNode,
   detailNode: detailNode,
+  detailBody: detailBody,
   railNode: railNode,
   openFolders: openFolders,
   openMenu: openMenu,
   menuSheet: menuSheet,
   bar: bar,
+  narrowBar: narrowBar,
+  openCompose: openCompose,
+  detailMenuItems: detailMenuItems,
   listScreen: listScreen,
   detailScreen: detailScreen,
 };

@@ -10,7 +10,7 @@
 | 模块 | 设计稿 | 状态 | 备注 |
 | --- | --- | --- | --- |
 | tasks | [tasks.md](./tasks.md) | 已产出（待评审） | 以 62 为底，按 70 的 8 问重写；保留“屏 + 面板栈”中有效的部分 |
-| mail | [mail.md](./mail.md) | 已产出（待评审） | 列表 / 阅读两页 push；写信全屏；三档列数真实分化 |
+| mail | [mail.md](./mail.md) | 已完成 | 列表 / 阅读两页 push；写信全屏；三档列数真实分化 |
 | sites | [sites.md](./sites.md) | 已产出（待评审） | 站点卡三层；目录整屏 push；stats 补窄/短档 |
 | vault | [vault.md](./vault.md) | 待产出 | 锁层优先；详情 full 防肩窥；复制是首屏主操作 |
 | salary | [salary.md](./salary.md) | 待产出 | 金额优先；390px 金额 KPI 两列；三步录入全屏 |

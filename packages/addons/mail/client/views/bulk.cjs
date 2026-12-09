@@ -4,7 +4,7 @@ const C = require("../ui/common.cjs");
 // 失败原因折叠走共享控件（原生 details + 统一折叠头）。
 const Disclosure = require("../../../lib/disclosure.cjs").createDisclosure(React).Disclosure;
 const icons = require("../ui/icons.cjs");
-const labels = { trash: "移入废纸篓", read: "标为已读" };
+const labels = { trash: "移入废纸篓", read: "标为已读", archive: "归档" };
 // 「选中全部筛选结果」的上限：再多就不是人确认得过来的量了，到顶要明说。
 const SELECT_ALL_CAP = 2000;
 const remote = m => Boolean(m?.id && m.accountId && m.mailbox && m.uid > 0 && m.uidValidity > 0);
@@ -41,6 +41,11 @@ async function executeBatch(api, kind, targets, active, hooks = {}) {
       } else if (kind === "trash") {
         const ack = await C.call(api, "mail.messageDelete", { id: item.id });
         if (ack?.trashed !== true) throw new Error("未收到移入废纸篓回执");
+      } else if (kind === "archive") {
+        const box = hooks.archiveBox;
+        if (!box) throw new Error("没有可识别的归档文件夹");
+        const ack = await C.call(api, "mail.messageMove", { id: item.id, mailbox: box });
+        if (!ack || ack.mailbox !== box) throw new Error("未收到归档回执");
       }
       done.push(item.id);
     } catch (error) {
@@ -92,6 +97,7 @@ function useBulk(opts) {
   const fetchAll = typeof opts.fetchAll === "function" ? opts.fetchAll : null;
   const canFetchAll = opts.canSelectAll !== false;
   const fetchAllReason = opts.selectAllReason || "当前筛选不支持一次选全";
+  const archiveBox = String(opts.archiveBox || "");
   const [, setRev] = React.useState(0);
   const ref = React.useRef(null), mounted = React.useRef(true);
   React.useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
@@ -213,6 +219,8 @@ function useBulk(opts) {
     state.selecting && !canFetchAll ? h("span", { key: "nofetch", className: "wbml-muted" }, fetchAllReason) : null,
     state.selecting && summary,
     noticeNode,
+    state.selecting && archiveBox ? h(C.Btn, { key: "archive", h: h, disabled: blocked || !selected.length, onClick: () => prepare("archive", selected) },
+      icons.label("folder-input", `归档（${selected.length}）`)) : null,
     state.selecting && h(C.Btn, { key: "trash", h: h, disabled: blocked || !selected.length, onClick: () => prepare("trash", selected) },
       icons.label("trash-2", `移入废纸篓（${selected.length}）`)),
     h(C.Btn, { key: "read", h: h, disabled: blocked || !readTargets.length, onClick: () => prepare("read", readTargets) },
@@ -245,6 +253,11 @@ function useBulk(opts) {
     count: selected.length,
     offPage,
     toggleSelect,
+    togglePage,
+    archiveSelected: () => prepare("archive", selected),
+    trashSelected: () => prepare("trash", selected),
+    selectedIds: selected.map(m => m.id),
+    archiveBox: opts.archiveBox || "",
   };
 }
 function updateSearch(server, kind, ids, unreadOnly) {

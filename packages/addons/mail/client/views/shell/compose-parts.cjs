@@ -31,6 +31,89 @@ function queued(key, operation) {
   return next;
 }
 
+/** 收件人 chips：回车/逗号成一块，退格删最后一块；点「＋」展开账户地址搜索面板。 */
+function AddressChips(p) {
+  var h = p.h;
+  var R = p.React;
+  var value = String(p.value || "");
+  var list = M.addresses(value, false);
+  var openS = R.useState(false), open = openS[0], setOpen = openS[1];
+  var qS = R.useState(""), q = qS[0], setQ = qS[1];
+  var draftS = R.useState(""), draft = draftS[0], setDraft = draftS[1];
+
+  function commit(text) {
+    var add = M.addresses(text, false).filter(function (x) { return list.indexOf(x) < 0; });
+    if (!add.length) { setDraft(""); return; }
+    p.onChange(list.concat(add).join(", "));
+    setDraft("");
+  }
+  function drop(index) {
+    p.onChange(list.filter(function (_, i) { return i !== index; }).join(", "));
+  }
+  var options = (p.accounts || []).filter(function (a) {
+    var text = (a.name || "") + " " + (a.email || "");
+    return !q || text.toLowerCase().indexOf(q.toLowerCase()) >= 0;
+  });
+  return h("div", { className: "wbml-chips-field" },
+    h("span", { className: "wbml-label" }, p.label),
+    h("div", { className: "wbml-chips" + (list.length ? "" : " is-empty") },
+      list.map(function (addr, i) {
+        return h("span", { className: "wbml-chip", key: addr + i },
+          h("span", null, addr),
+          h("button", {
+            type: "button",
+            className: "wbml-chip-x",
+            "aria-label": "移除 " + addr,
+            disabled: p.disabled,
+            onClick: function () { drop(i); },
+          }, "×"));
+      }),
+      h("input", {
+        className: "wbml-chip-input",
+        value: draft,
+        placeholder: list.length ? "" : "姓名或邮箱，回车添加",
+        disabled: p.disabled,
+        onChange: function (e) {
+          var v = e.target.value;
+          if (/[,;]$/.test(v)) commit(v);
+          else setDraft(v);
+        },
+        onKeyDown: function (e) {
+          if (e.key === "Enter" && draft.trim()) { e.preventDefault(); commit(draft); }
+          else if (e.key === "Backspace" && !draft && list.length) drop(list.length - 1);
+          else if (e.key === "Escape") setOpen(false);
+        },
+        onBlur: function () { if (draft.trim()) commit(draft); },
+      }),
+      h("button", {
+        type: "button",
+        className: "wbml-chip-add",
+        "aria-label": "从账户地址选择",
+        disabled: p.disabled,
+        onClick: function () { setOpen(!open); },
+      }, "＋")),
+    open
+      ? h("div", { className: "wbml-chip-panel", role: "dialog", "aria-label": "选择收件人" },
+          h("input", {
+            className: "wbml-input",
+            placeholder: "搜索账户或邮箱",
+            value: q,
+            onChange: function (e) { setQ(e.target.value); },
+            autoFocus: true,
+          }),
+          options.length
+            ? options.map(function (a) {
+                return h("button", {
+                  type: "button",
+                  key: a.id,
+                  className: "wbml-chip-option",
+                  onClick: function () { commit(a.email); setOpen(false); setQ(""); },
+                }, (a.name || a.email) + " <" + a.email + ">");
+              })
+            : h("span", { className: "wbml-muted" }, "没有匹配的账户地址"))
+      : null);
+}
+
 function Editor(p) {
   var h = p.h;
   var R = p.React;
@@ -39,7 +122,8 @@ function Editor(p) {
   var accounts = p.accounts;
   // 屏式壳由屏底动作条承担主操作，普通写信页仍用正文下方的按钮行。
   var footerStore = p.footerStore || null;
-  var valuePair = R.useState(null), value = valuePair[0], setValue = valuePair[1];
+  // 先用手上的草稿/初始值渲染，draftGet 回来再覆盖；否则窄壳首帧会闪一下「正在读取草稿」。
+  var valuePair = R.useState(p.initial || null), value = valuePair[0], setValue = valuePair[1];
   var noticePair = R.useState(""), notice = noticePair[0], setNotice = noticePair[1];
   var busyPair = R.useState(false), busy = busyPair[0], setBusy = busyPair[1];
   var statusPair = R.useState(""), status = statusPair[0], setStatus = statusPair[1];
@@ -141,7 +225,7 @@ function Editor(p) {
       send: function () { send(); },
       save: function () { flush().catch(function () {}); },
     });
-  });
+  }, [busy, status, footerStore]);
   var fieldName = function (name) {
     return name === "to" ? " wbml-compose-to" : name === "cc" ? " wbml-compose-cc" : name === "text" ? " wbml-compose-body" : "";
   };
@@ -156,7 +240,8 @@ function Editor(p) {
   };
   if (!value) return h("p", { role: "status" }, notice || "正在读取草稿…");
   return h("div", { className: "wbml-card wbml-compose" + (p.hideActions ? " is-panel" : "") },
-    h("strong", null, M.labels[value.mode]),
+    // 屏式壳的顶栏已经有模式标题，卡片里不再重复一遍。
+    p.hideActions ? null : h("strong", null, M.labels[value.mode]),
     h(C.Field, { h: h, label: "发件账户" }, h(DS.Select, {
       className: "wbml-input",
       value: value.accountId,
@@ -165,8 +250,19 @@ function Editor(p) {
     }, h("option", { value: "" }, "请选择"), accounts.map(function (a) {
       return h("option", { key: a.id, value: a.id }, a.name + " <" + a.email + ">");
     }))),
-    field("to", "收件人"), field("cc", "抄送"), field("subject", "主题"), field("text", "正文", true),
-    attachments.render(h, busy),
+    h(AddressChips, {
+      h: h,
+      React: R,
+      label: "收件人",
+      value: value.to,
+      accounts: accounts,
+      disabled: busy,
+      onChange: function (v) { change("to", v); },
+    }),
+    field("cc", "抄送"), field("subject", "主题"), field("text", "正文", true),
+    h("details", { className: "wbml-attach-fold" },
+      h("summary", null, "附件"),
+      attachments.render(h, busy)),
     h(C.Notice, { h: h, kind: "error", text: notice }),
     p.hideActions ? null : h("div", { className: "wbml-actions" },
       h(C.Btn, { h: h, kind: "primary", disabled: busy, onClick: function () { send(); } }, busy ? "处理中…" : "发送"),
@@ -223,8 +319,8 @@ function editorNode(c, extra) {
   }, extra));
 }
 
-function logNode(c, refreshKey) {
-  return c.h(DeliveryLog, { h: c.h, React: c.React, api: c.api, refreshKey: refreshKey === undefined ? c.deliveryRev : refreshKey });
+function logNode(c, refreshKey, extra) {
+  return c.h(DeliveryLog, Object.assign({ h: c.h, React: c.React, api: c.api, refreshKey: refreshKey === undefined ? c.deliveryRev : refreshKey }, extra || {}));
 }
 
 function errorNotice(c) {
@@ -236,13 +332,18 @@ function statusNotice(c) {
 }
 
 /** 屏式写信壳的屏底动作条：发送 / 保存草稿 + 状态，从 footerStore 读编辑器状态。 */
-function composeFooter(c, store) {
-  var h = c.h;
-  var state = c.React.useSyncExternalStore(store.subscribe, store.get);
+// 屏底条必须自己是一个组件：useSyncExternalStore 的 hook 落在它自己身上，
+// 编辑器 publish 时只重渲染这条底栏，不会连带重渲染整屏写信壳（否则 effect 自激成死循环）。
+function FooterBar(p) {
+  var h = p.h;
+  var state = p.React.useSyncExternalStore(p.store.subscribe, p.store.get);
   return h("div", { className: "wbml-actions wbmlc-foot-actions" },
     h("span", { className: "wbml-muted", role: "status" }, state.status || ""),
     h(C.Btn, { h: h, disabled: state.busy, onClick: state.save }, "保存草稿"),
     h(C.Btn, { h: h, kind: "primary", disabled: state.busy, onClick: state.send }, state.busy ? "处理中…" : "发送"));
+}
+function composeFooter(c, store) {
+  return c.h(FooterBar, { h: c.h, React: c.React, store: store });
 }
 
 module.exports = {

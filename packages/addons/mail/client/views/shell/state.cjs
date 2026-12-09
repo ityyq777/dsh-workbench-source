@@ -293,9 +293,10 @@ function createStore(api) {
           return;
         }
         if (!st.message) return;
-        st.message = Object.assign({}, st.message, {
-          flags: (String(st.message.flags || "").replace(/\\Seen\b/gi, "") + (args.read ? " \\Seen" : "")).trim(),
-        });
+        var flags = String(st.message.flags || "").replace(/\\Seen\b/gi, "").replace(/\\Flagged\b/gi, "").trim();
+        if (action === "mail.messageMarkRead" && args.read) flags = (flags + " \\Seen").trim();
+        if (action === "mail.messageStar" && args.star) flags = (flags + " \\Flagged").trim();
+        st.message = Object.assign({}, st.message, { flags: flags });
         emit(st);
       })
       .catch(function (e) {
@@ -310,6 +311,37 @@ function createStore(api) {
         st.busy = false;
         emit(st);
       });
+  }
+
+  /** 星标/取消星标：走与已读同一条串行写链路，结束后只刷新本地列表。 */
+  function star(m, on) {
+    if (!m || !m.id) return;
+    return mutate("mail.messageStar", { id: m.id, star: !!on }, false, st.selected);
+  }
+
+  /** 归档：目标是账户里名字像 Archive 的文件夹；找不到就明确报错，不猜。 */
+  function archiveBox() {
+    var hit = foldersOf(st).filter(function (f) {
+      return /^(archive|all mail|归档|存档)$/i.test(String(f.name || "").trim());
+    })[0];
+    return hit ? hit.name : "";
+  }
+
+  /** 快速标已读/未读：不离开当前屏。 */
+  function markRead(m, read) {
+    if (!m || !m.id) return;
+    return mutate("mail.messageMarkRead", { id: m.id, read: read !== false }, false, st.selected);
+  }
+
+  function archive(m) {
+    if (!m || !m.id) return;
+    var box = archiveBox();
+    if (!box) {
+      st.notice = { kind: "warn", text: "当前账户没有可识别的归档文件夹，请先同步文件夹" };
+      emit(st);
+      return;
+    }
+    return mutate("mail.messageMove", { id: m.id, mailbox: box }, false, st.selected);
   }
 
   function sync(older, onlyFolders) {
@@ -477,6 +509,10 @@ function createStore(api) {
       st.expanded = !st.expanded;
       emit(st);
     },
+    star: star,
+    markRead: markRead,
+    archive: archive,
+    archiveBox: archiveBox,
     setSelecting: function (value) {
       st.selecting = !!value;
     },

@@ -313,15 +313,20 @@ const FIXTURES = {
   mail: {
     "wb.configCenterGet": { values: {} },
     "mail.accountList": { items: [{ id: "a1", name: "工作邮箱", address: "me@example.com", email: "me@example.com" }] },
+    "mail.draftList": { items: [] },
+    "mail.draftGet": { draft: null },
+    "mail.deliveryList": { items: [] },
     "mail.mailboxList": { items: [
       { name: "INBOX", label: "收件箱", total: 3, unread: 1 },
       { name: "Sent", label: "已发送", total: 2, unread: 0 },
     ] },
     "mail.messageList": { items: [
-      { id: "m1", accountId: "a1", mailbox: "INBOX", uid: 1, subject: "周会纪要：Q4 排期与人力分配", from: "li.na@example.com", fromName: "李娜", date: "2026-11-20", unread: true, snippet: "附件是本周排期，麻烦周四前确认。" },
-      { id: "m2", accountId: "a1", mailbox: "INBOX", uid: 2, subject: "Design review notes for the narrow layout pass", from: "wang.qiang@example.com", fromName: "王强", date: "2026-11-19", unread: false, snippet: "See the attached screenshots for 320px behaviour." },
-      { id: "m3", accountId: "a1", mailbox: "INBOX", uid: 3, subject: "账单：十一月云服务费用", from: "billing@example.com", fromName: "云服务账单", date: "2026-11-18", unread: false, snippet: "共计 ¥128.40，将在 11-25 自动扣款。" },
+      { id: "m1", accountId: "a1", mailbox: "INBOX", uid: 1, subject: "周会纪要：Q4 排期与人力分配", from: "li.na@example.com", fromName: "李娜", date: "2026-11-20", dateAt: "2026-11-20T09:12:00+08:00", unread: true, snippet: "附件是本周排期，麻烦周四前确认。" },
+      { id: "m2", accountId: "a1", mailbox: "INBOX", uid: 2, subject: "Design review notes for the narrow layout pass", from: "wang.qiang@example.com", fromName: "王强", date: "2026-11-19", dateAt: "2026-11-19T16:40:00+08:00", unread: false, snippet: "See the attached screenshots for 320px behaviour." },
+      { id: "m3", accountId: "a1", mailbox: "INBOX", uid: 3, subject: "账单：十一月云服务费用", from: "billing@example.com", fromName: "云服务账单", date: "2026-11-18", dateAt: "2026-11-18T08:00:00+08:00", unread: false, snippet: "共计 ¥128.40，将在 11-25 自动扣款。" },
     ], nextCursor: null },
+    "mail.messageGet": { message: { id: "m1", accountId: "a1", mailbox: "INBOX", uid: 1, subject: "周会纪要：Q4 排期与人力分配", from: "li.na@example.com", fromName: "李娜", dateAt: "2026-11-20T09:12:00+08:00", unread: true, to: ["me@example.com"], cc: ["team@example.com"], attachments: [] } },
+    "mail.messageBody": { body: "附件是本周排期，麻烦周四前确认。\n\n周四评审，周五定稿。", preview: "附件是本周排期，麻烦周四前确认。", attachments: [] },
   },
   storage: {
     // 统计页只用到计数与最近更新；库存是文字，不做求和。
