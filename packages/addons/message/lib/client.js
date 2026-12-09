@@ -1097,6 +1097,7 @@ var require_copy = __commonJS({
     module2.exports = {
       zh: {
         title: "\u6D88\u606F",
+        inboxTitle: "\u6536\u4EF6\u7BB1",
         hint: "\u7EDF\u4E00\u6D88\u606F\u5165\u53E3 \xB7 \u4EC5\u672C\u673A\u4FDD\u5B58",
         tabs: { stats: "\u7EDF\u8BA1", inbox: "\u6536\u4EF6\u7BB1", config: "\u914D\u7F6E", data: "\u6570\u636E", actions: "Action" },
         loading: "\u6B63\u5728\u8BFB\u53D6\u6D88\u606F\u2026",
@@ -1151,10 +1152,66 @@ var require_copy = __commonJS({
         volumeLabel: "\u97F3\u91CF {n}%",
         dataTitle: "\u6570\u636E",
         actionsTitle: "Action",
-        openInbox: "\u6253\u5F00\u6536\u4EF6\u7BB1"
+        openInbox: "\u6253\u5F00\u6536\u4EF6\u7BB1",
+        // —— 窄屏 v2：展开式收件箱、选择模式、面板与全屏阅读 ——
+        expand: "\u5C55\u5F00",
+        collapse: "\u6536\u8D77",
+        expandHint: "\u70B9\u6807\u9898\u6216\u300C\u5C55\u5F00\u300D\u770B\u6B63\u6587\uFF0C\u5C55\u5F00\u5373\u6807\u8BB0\u5DF2\u8BFB",
+        groupTitle: "\u540C\u6765\u6E90 {n} \u6761",
+        groupAll: "\u5168\u90E8 {n} \u6761",
+        search: "\u641C\u7D22",
+        searchTitle: "\u641C\u7D22\u6D88\u606F",
+        searchHint: "\u641C\u6807\u9898\u4E0E\u6B63\u6587\uFF1B\u505C\u987F\u540E\u81EA\u52A8\u67E5\uFF0C\u56DE\u8F66\u7ACB\u5373\u67E5",
+        filters: "\u7B5B\u9009",
+        filterTitle: "\u7B5B\u9009\u6D88\u606F",
+        filterHint: "\u53EA\u5F71\u54CD\u5217\u8868\u4E0E\u5206\u7EC4\uFF0C\u4E0D\u6539\u52A8\u672A\u8BFB\u8BA1\u6570",
+        filterUnread: "\u53EA\u770B\u672A\u8BFB",
+        filterLevel: "\u7EA7\u522B",
+        filterSource: "\u6765\u6E90",
+        apply: "\u5E94\u7528",
+        reset: "\u91CD\u7F6E",
+        close: "\u5173\u95ED",
+        select: "\u9009\u62E9",
+        selectedCount: "\u5DF2\u9009 {n} \u6761",
+        selectAll: "\u5168\u9009",
+        selectNone: "\u53D6\u6D88\u9009\u62E9",
+        delete: "\u5220\u9664",
+        deleteTitle: "\u5220\u9664\u6D88\u606F",
+        deleteConfirm: "\u5C06\u5220\u9664 {n} \u6761\u6D88\u606F\uFF0C\u5220\u9664\u540E\u4E0D\u518D\u51FA\u73B0\u5728\u6536\u4EF6\u7BB1\u3002",
+        deleteNote: "\u5220\u9664\u662F\u8F6F\u5220\uFF1A\u884C\u4ECD\u5728\u5E93\u91CC\uFF0C\u6309\u53BB\u91CD\u952E\u7684\u5E42\u7B49\u4E0D\u53D7\u5F71\u54CD\u3002",
+        cancel: "\u53D6\u6D88",
+        confirmDelete: "\u786E\u8BA4\u5220\u9664",
+        deleted: "\u5DF2\u5220\u9664 {n} \u6761",
+        unreadMarked: "\u5DF2\u628A {n} \u6761\u6539\u56DE\u672A\u8BFB",
+        readerTitle: "\u9605\u8BFB",
+        readFull: "\u8BFB\u5168\u6587",
+        readerBack: "\u8FD4\u56DE",
+        readerUnread: "\u6539\u56DE\u672A\u8BFB",
+        groupDetail: "\u6765\u6E90\u6D88\u606F",
+        noMore: "\u6CA1\u6709\u66F4\u591A\u4E86",
+        more: "\u52A0\u8F7D\u66F4\u591A",
+        moreCount: "\u8FD8\u6709 {n} \u6761",
+        lockTitle: "\u65E0\u6CD5\u67E5\u770B\u6D88\u606F",
+        lockBody: "\u5F53\u524D\u8EAB\u4EFD\u6CA1\u6709\u8BFB\u53D6\u6D88\u606F\u7684\u6743\u9650\uFF0C\u8BF7\u8BA9\u7BA1\u7406\u5458\u5F00\u901A\u540E\u518D\u8BD5\u3002",
+        offline: "\u79BB\u7EBF\uFF0C\u663E\u793A\u7684\u662F\u4E0A\u6B21\u52A0\u8F7D\u7684\u5185\u5BB9",
+        partial: "\u90E8\u5206\u6D88\u606F\u52A0\u8F7D\u5931\u8D25\uFF0C\u5DF2\u663E\u793A\u80FD\u8BFB\u5230\u7684\u90E8\u5206",
+        statRange: "\u7EDF\u8BA1\u53E3\u5F84",
+        rangeHint: "\u4EE5\u672C\u673A\u6D88\u606F\u4E3A\u51C6\uFF0C\u6309\u81EA\u7136\u65E5\u805A\u5408\uFF1B\u5DF2\u5220\u9664\u6D88\u606F\u4E0D\u8BA1\u5165\u3002",
+        days: "{n} \u5929",
+        rangeSet: "\u7EDF\u8BA1\u8303\u56F4",
+        kpiTotalHint: "\u542B\u5DF2\u8BFB\u4E0E\u672A\u8BFB",
+        kpiUnreadHint: "\u672A\u8BFB\u4E0D\u6309\u65F6\u95F4\u6E05\u7406",
+        kpiReadHint: "\u5DF2\u8BFB\u8D85\u8FC7\u4FDD\u7559\u671F\u4F1A\u88AB\u6E05\u7406",
+        kpiOldestHint: "\u6700\u65E9\u4E00\u6761\u672A\u8BFB\u7684\u65F6\u95F4",
+        byLevelHint: "\u6309\u7EA7\u522B\u5206\u5E03",
+        bySourceHint: "\u6309\u6765\u6E90\u5206\u5E03",
+        trendHint: "\u67F1\u4E3A\u6536\u5230\u6570\uFF0C\u6309\u81EA\u7136\u65E5\u805A\u5408",
+        emptyHint: "\u5B50\u63D2\u4EF6\u6216 agent \u8C03\u7528 message.send \u540E\u4F1A\u51FA\u73B0",
+        reload: "\u91CD\u65B0\u52A0\u8F7D"
       },
       en: {
         title: "Messages",
+        inboxTitle: "Inbox",
         hint: "Single entry point \xB7 stored locally",
         tabs: { stats: "Stats", inbox: "Inbox", config: "Config", data: "Data", actions: "Actions" },
         loading: "Loading messages\u2026",
@@ -1209,7 +1266,62 @@ var require_copy = __commonJS({
         volumeLabel: "Volume {n}%",
         dataTitle: "Data",
         actionsTitle: "Actions",
-        openInbox: "Open inbox"
+        openInbox: "Open inbox",
+        // —— Narrow v2: expandable inbox, selection, panels, full-screen reader ——
+        expand: "Expand",
+        collapse: "Collapse",
+        expandHint: "Tap the title or Expand to read inline; expanding marks it read",
+        groupTitle: "{n} from the same source",
+        groupAll: "All {n}",
+        search: "Search",
+        searchTitle: "Search messages",
+        searchHint: "Searches title and body; runs after a pause or on Enter",
+        filters: "Filters",
+        filterTitle: "Filter messages",
+        filterHint: "Affects the list and grouping only, not the unread count",
+        filterUnread: "Unread only",
+        filterLevel: "Level",
+        filterSource: "Source",
+        apply: "Apply",
+        reset: "Reset",
+        close: "Close",
+        select: "Select",
+        selectedCount: "{n} selected",
+        selectAll: "Select all",
+        selectNone: "Clear selection",
+        delete: "Delete",
+        deleteTitle: "Delete messages",
+        deleteConfirm: "{n} messages will be deleted and leave the inbox.",
+        deleteNote: "Soft delete: rows stay in the database, dedupe keys keep working.",
+        cancel: "Cancel",
+        confirmDelete: "Delete",
+        deleted: "{n} deleted",
+        unreadMarked: "{n} marked unread",
+        readerTitle: "Read",
+        readFull: "Read full",
+        readerBack: "Back",
+        readerUnread: "Mark unread",
+        groupDetail: "Source messages",
+        noMore: "No more",
+        more: "Load more",
+        moreCount: "{n} more",
+        lockTitle: "Messages unavailable",
+        lockBody: "This identity cannot read messages. Ask an administrator for access.",
+        offline: "Offline, showing the last loaded content",
+        partial: "Some messages failed to load; the rest is shown",
+        statRange: "Stats scope",
+        rangeHint: "Based on local messages, aggregated by day; deleted messages are excluded.",
+        days: "{n} days",
+        rangeSet: "Range",
+        kpiTotalHint: "Read and unread",
+        kpiUnreadHint: "Unread never expires by time",
+        kpiReadHint: "Read beyond retention is pruned",
+        kpiOldestHint: "Timestamp of the oldest unread",
+        byLevelHint: "Distribution by level",
+        bySourceHint: "Distribution by source",
+        trendHint: "Bars are messages received per day",
+        emptyHint: "They appear once a plugin or agent calls message.send",
+        reload: "Reload"
       }
     };
   }
@@ -1247,12 +1359,80 @@ var require_number_field = __commonJS({
   }
 });
 
+// wb-shared:card-list
+var require_card_list = __commonJS({
+  "wb-shared:card-list"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["card-list"];
+  }
+});
+
+// wb-shared:sticky-bar
+var require_sticky_bar = __commonJS({
+  "wb-shared:sticky-bar"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["sticky-bar"];
+  }
+});
+
+// wb-shared:panel-host
+var require_panel_host = __commonJS({
+  "wb-shared:panel-host"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["panel-host"];
+  }
+});
+
+// wb-shared:stats-charts
+var require_stats_charts = __commonJS({
+  "wb-shared:stats-charts"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["stats-charts"];
+  }
+});
+
 // packages/addons/message/client/ui/styles.cjs
 var require_styles = __commonJS({
   "packages/addons/message/client/ui/styles.cjs"(exports2, module2) {
     "use strict";
     var SW = require_switch();
     var NF = require_number_field();
+    var CL = require_card_list();
+    var SB = require_sticky_bar();
+    var PS = require_panel_host();
+    var CH = require_stats_charts();
     module2.exports = [
       ".wbm-root{--wbm-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wbm-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));--wbm-accent:var(--dsw-alias-brand-primary);display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:auto;color:inherit;font-size:13px}",
       ".wbm-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}",
@@ -1260,6 +1440,7 @@ var require_styles = __commonJS({
       ".wbm-input{flex:1;min-width:140px;max-width:280px;border:1px solid var(--wbm-line);border-radius:8px;background:transparent;color:inherit;padding:6px 9px;font-size:12.5px}",
       ".wbm-select{border:1px solid var(--wbm-line);border-radius:8px;background:transparent;color:inherit;padding:5px 8px;font-size:12.5px}",
       ".wbm-btn .wb-icon-label-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.wbm-btn .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}",
+      ".wbm-btn-label{white-space:nowrap}",
       ".wbm-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--wbm-line);background:transparent;color:inherit;border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer}",
       ".wbm-btn:hover{border-color:color-mix(in oklab,var(--wbm-accent) 45%,var(--wbm-line))}",
       ".wbm-btn.primary{background:var(--wbm-accent);border-color:var(--wbm-accent);color:var(--dsw-alias-label-primary-inverted);font-weight:600}",
@@ -1312,26 +1493,1342 @@ var require_styles = __commonJS({
       ".wbm-note{font-size:11.5px;opacity:.62;line-height:1.5}",
       ".wbm-time{width:86px;border:1px solid var(--wbm-line);border-radius:7px;background:transparent;color:inherit;padding:4px 6px;font-size:12px}",
       ".wbm-multis{display:flex;gap:6px;flex-wrap:wrap}",
-      ":where([data-wb-lt760]) .wbm-toolbar{gap:6px}:where([data-wb-lt760]) .wbm-input{max-width:none}:where([data-wb-lt760]) .wbm-bar{grid-template-columns:70px 1fr 38px}",
-      // 窄屏：搜索框独占一行、统计与批量按钮分两段，避免缩成一条窄缝。
-      ":where([data-wb-lt600]) .wbm-toolbar{gap:6px 8px}:where([data-wb-lt600]) .wbm-toolbar .wbm-input{flex:1 1 100%;width:100%}:where([data-wb-lt600]) .wbm-toolbar .wbm-select{flex:1 1 auto;min-width:0}:where([data-wb-lt600]) .wbm-sumbox{flex:1 1 100%;font-size:12px}:where([data-wb-lt600]) .wbm-toolbar .wbm-grow{display:none}:where([data-wb-lt600]) /* \u6536\u4EF6\u7BB1\u7B5B\u9009\u6761\uFF1A\u7A84\u5C4F\u4E24\u5217\u6805\u683C\uFF0C\u641C\u7D22/\u7EDF\u8BA1\u5404\u5360\u6574\u884C\uFF0C\u4E24\u4E2A\u6309\u94AE\u5404\u5360\u4E00\u5217 */.wbm-toolbar-inbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px}:where([data-wb-lt600]) .wbm-toolbar-inbox .wbm-input, :where([data-wb-lt600]) .wbm-toolbar-inbox .wbm-sumbox{grid-column:1/-1;flex:none;width:100%}:where([data-wb-lt600]) .wbm-toolbar-inbox .wbm-select{width:100%}:where([data-wb-lt600]) .wbm-toolbar-inbox .wbm-btn{width:100%;justify-content:center}:where([data-wb-lt600]) .wbm-btn{white-space:nowrap}"
-    ].concat(SW.styles).concat(NF.styles).join("");
+      // ── 窄屏 v2：结构由 views[].display 变体切换，这里只放像素与排布细节 ──
+      ".wbm-shell{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;gap:0;padding:0}",
+      ".wbm-screen{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      ".wbm-topbar{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-bottom:1px solid var(--wbm-line);background:var(--dsw-alias-bg-layer-1,transparent)}",
+      ".wbm-topbar-title{display:flex;align-items:center;gap:8px;min-width:0;font-weight:650;font-size:14px;color:var(--dsw-alias-label-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbm-topbar-sub{font-size:11.5px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbm-topbar .wbm-btn-quiet{border-color:transparent;padding:5px 7px}",
+      ".wbm-btn-quiet{border-color:transparent;color:var(--dsw-alias-label-secondary)}",
+      ".wbm-btn-danger{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in oklab,var(--dsw-alias-state-error-primary) 40%,var(--wbm-line))}",
+      ".wbm-muted{font-size:11.5px;color:var(--dsw-alias-label-tertiary)}",
+      ".wbm-flow{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 12px;gap:8px}",
+      ".wbm-msg-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.55;color:var(--dsw-alias-label-secondary)}",
+      // 展开行数：折叠 2 行，窄档展开 5 行，紧凑档 8 行（只截断视觉，不改结构）。
+      ".wbm-msg-text[data-clamp]{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}",
+      ".wbm-msg-text[data-clamp='2']{-webkit-line-clamp:2}",
+      ".wbm-msg-text[data-clamp='5']{-webkit-line-clamp:5}",
+      ".wbm-msg-text[data-clamp='8']{-webkit-line-clamp:8}",
+      ".wbm-msg-text[data-clamp='99']{-webkit-line-clamp:unset;display:block}",
+      ".wbm-notice{font-size:11.5px;color:var(--dsw-alias-label-tertiary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--wbm-line);border-radius:8px;padding:6px 9px}",
+      ".wbm-group{border:1px solid var(--wbm-line);border-radius:10px;background:var(--wbm-surface);padding:8px 10px;display:flex;flex-direction:column;gap:6px}",
+      ".wbm-group-head{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer}",
+      ".wbm-group-row{display:flex;align-items:baseline;gap:8px;font-size:12px;padding:2px 0;border-top:1px dashed color-mix(in oklab,var(--wbm-line) 70%,transparent);cursor:pointer}",
+      ".wbm-group-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbm-group-time{flex:none;font-size:11px;color:var(--dsw-alias-label-tertiary);white-space:nowrap}",
+      ".wbm-group-dot{width:5px;height:5px;border-radius:50%;background:transparent;flex:none}",
+      ".wbm-group-row.is-unread .wbm-group-dot{background:var(--wbm-accent)}",
+      ".wbm-topbar-unread{font-size:11.5px;font-weight:500;color:var(--dsw-alias-label-tertiary);white-space:nowrap}",
+      ".wbm-group-row .wbm-msg-title{font-weight:500}",
+      ".wbm-msg-title{font-size:12.8px;font-weight:600;min-width:0;overflow-wrap:anywhere;color:var(--dsw-alias-label-primary)}",
+      ".wbm-msg-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
+      ".wbm-group-more{font-size:11.5px;color:var(--wbm-accent);cursor:pointer}",
+      ".wbm-chip-row{display:flex;gap:6px;flex-wrap:wrap}",
+      ".wbm-chip{border:1px solid var(--wbm-line);background:transparent;color:var(--dsw-alias-label-secondary);border-radius:999px;padding:5px 11px;font-size:12px;font-family:inherit;cursor:pointer}",
+      ".wbm-chip.is-on{border-color:var(--wbm-accent);color:var(--wbm-accent);background:color-mix(in oklab,var(--wbm-accent) 10%,transparent)}",
+      ".wbm-sheet{display:flex;flex-direction:column;gap:12px;padding:2px}",
+      ".wbm-sheet-label{font-size:11.5px;color:var(--dsw-alias-label-tertiary)}",
+      ".wbm-sheet-foot{display:flex;justify-content:flex-end;gap:8px}",
+      ".wbm-reader{display:flex;flex-direction:column;gap:8px;padding:10px 2px 4px}",
+      ".wbm-reader-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65;color:var(--dsw-alias-label-primary)}",
+      ".wbm-reader-att{font-size:12px;color:var(--dsw-alias-label-secondary);border-top:1px dashed var(--wbm-line);padding-top:6px}",
+      ".wbm-search-pane{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+      ".wbm-search-pane .wbm-input{max-width:none;flex:1}",
+      ".wbm-search-hits{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0}",
+      ".wbm-mid-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0;flex:1;min-height:0;border-top:1px solid var(--wbm-line)}",
+      ".wbm-mid-col{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--wbm-line)}",
+      ".wbm-mid-col .wbm-flow{padding:8px 10px}",
+      ".wbm-mid-read{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:10px 14px;gap:8px}",
+      ".wbm-mid-read-head{display:flex;align-items:center;gap:6px}",
+      ".wbm-mid-read-head .wbm-msg-title{flex:1;min-width:0}",
+      ".wbm-mid-read-body{min-height:0;overflow:auto}",
+      ".wbm-mid-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:24px;color:var(--dsw-alias-label-tertiary)}",
+      ".wbm-mid-empty-title{font-size:13px;font-weight:600;color:var(--dsw-alias-label-secondary)}",
+      ".wbm-kpi-grid{display:grid;gap:8px}",
+      ".wbm-kpi-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
+      ".wbm-kpi-4{grid-template-columns:repeat(4,minmax(0,1fr))}",
+      ".wbm-stats{gap:0}",
+      ".wbm-stats-flow{display:flex;flex-direction:column;gap:12px;padding:10px 12px 18px;flex:1;min-height:0;overflow:auto}",
+      ".wbm-stats .wbmx-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
+      ".wbm-stats .wbmx-scard{min-width:0}",
+      ".wbm-stats-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--wbm-line);flex-wrap:wrap}",
+      ".wbm-stats-head-text{display:flex;flex-direction:column;gap:1px;min-width:0}",
+      ".wbm-stats-title{font-weight:650;font-size:14px}",
+      ".wbm-seg{display:inline-flex;border:1px solid var(--wbm-line);border-radius:9px;overflow:hidden}",
+      ".wbm-seg-btn{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-family:inherit;font-size:12px;padding:6px 10px;cursor:pointer}",
+      ".wbm-seg-btn.is-on{background:var(--wbm-accent);color:var(--dsw-alias-label-primary-inverted)}",
+      ".wbm-stats-state{display:flex;flex-direction:column;gap:8px;padding:16px 12px}",
+      ".wbm-empty-hint{font-size:11.5px;color:var(--dsw-alias-label-tertiary);line-height:1.5;text-align:center}",
+      ".wbm-offline{border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:8px;padding:7px 10px;font-size:11.5px;color:var(--dsw-alias-state-warn-primary)}"
+    ].concat(CL.styles).concat(SB.styles).concat(PS.styles).concat([CH.css]).concat(SW.styles).concat(NF.styles).join("");
   }
 });
 
-// wb-shared:dropdown-select
-var require_dropdown_select = __commonJS({
-  "wb-shared:dropdown-select"(exports2, module2) {
+// packages/addons/message/client/views/inbox/store.cjs
+var require_store = __commonJS({
+  "packages/addons/message/client/views/inbox/store.cjs"(exports2, module2) {
+    "use strict";
+    var PS = require_panel_host();
+    var PAGE_SIZE = 20;
+    var byApi = /* @__PURE__ */ new WeakMap();
+    var detached = null;
+    function unwrap(r) {
+      return r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
+    }
+    function call(api, name, args) {
+      if (!api || typeof api.call !== "function") return Promise.reject(new Error("\u5BBF\u4E3B\u63A5\u53E3\u4E0D\u53EF\u7528"));
+      return Promise.resolve(api.call(name, args)).then(function(r) {
+        if (r && r.ok === false) throw new Error(r && r.error || "\u8C03\u7528\u5931\u8D25");
+        return unwrap(r);
+      });
+    }
+    function emptyData() {
+      return { records: [], total: 0, unread: 0, pageNumber: 1, pageSize: PAGE_SIZE };
+    }
+    function createStore(api) {
+      var st = {
+        api,
+        lang: "zh",
+        t: null,
+        pageSize: PAGE_SIZE,
+        // —— 查询结果 ——
+        data: null,
+        loading: false,
+        loadingMore: false,
+        error: "",
+        page: 1,
+        // —— 筛选 ——
+        filters: { unreadOnly: false, level: "", source: "" },
+        text: "",
+        draft: "",
+        // —— 就地展开 / 选择 / 面板 ——
+        expanded: {},
+        midSel: "",
+        selecting: false,
+        selected: {},
+        notice: null,
+        scrollTop: 0,
+        panels: PS.createStore(),
+        // —— 内部 ——
+        seq: 0,
+        listeners: [],
+        actions: null,
+        textTimer: null,
+        noticeTimer: null,
+        eventTimer: null,
+        loadedOnce: false,
+        eventOff: null,
+        disposed: false
+      };
+      function emit() {
+        st.listeners.slice().forEach(function(fn) {
+          try {
+            fn(st);
+          } catch (e) {
+          }
+        });
+      }
+      function fmt(template, vars) {
+        return String(template || "").replace(/\{(\w+)\}/g, function(m, key) {
+          return vars[key] === void 0 ? m : String(vars[key]);
+        });
+      }
+      function notify(kind, text) {
+        st.notice = { kind, text };
+        if (st.noticeTimer) clearTimeout(st.noticeTimer);
+        st.noticeTimer = setTimeout(function() {
+          st.notice = null;
+          emit();
+        }, 2600);
+        emit();
+      }
+      function records() {
+        return st.data && st.data.records || [];
+      }
+      function patch(ids, next) {
+        var map = {};
+        ids.forEach(function(id) {
+          map[id] = true;
+        });
+        records().forEach(function(rec) {
+          if (!map[rec.id]) return;
+          Object.keys(next).forEach(function(key) {
+            rec[key] = next[key];
+          });
+        });
+      }
+      function setUnread(n) {
+        if (typeof n !== "number" || !isFinite(n)) return;
+        if (st.data) st.data.unread = n;
+      }
+      function buildArgs(page) {
+        var args = { pageNumber: page, pageSize: st.pageSize };
+        if (st.filters.unreadOnly) args.unreadOnly = true;
+        if (st.filters.level) args.level = st.filters.level;
+        if (st.filters.source) args.source = st.filters.source;
+        if (st.text) args.text = st.text;
+        return args;
+      }
+      function load(page, append) {
+        var seq = ++st.seq;
+        st.loadedOnce = true;
+        if (append) st.loadingMore = true;
+        else st.loading = true;
+        st.error = "";
+        emit();
+        return call(st.api, "message.list", buildArgs(page)).then(function(body) {
+          if (seq !== st.seq || st.disposed) return;
+          body = body || {};
+          var next = body.records || [];
+          var prev = append ? records() : [];
+          st.data = {
+            records: prev.concat(next),
+            total: Number(body.total) || 0,
+            unread: Number(body.unread) || 0,
+            pageNumber: Number(body.pageNumber) || page,
+            pageSize: Number(body.pageSize) || st.pageSize
+          };
+          st.page = st.data.pageNumber;
+          st.loading = false;
+          st.loadingMore = false;
+          emit();
+        }).catch(function(e) {
+          if (seq !== st.seq || st.disposed) return;
+          st.loading = false;
+          st.loadingMore = false;
+          st.error = String(e && e.message || e) || (st.t ? st.t.loadFail : "\u52A0\u8F7D\u5931\u8D25");
+          emit();
+        });
+      }
+      function mark(ids, read) {
+        var list = (ids || []).filter(Boolean);
+        if (!list.length) return Promise.resolve(0);
+        var action = read ? "message.markRead" : "message.markUnread";
+        var t = st.t || {};
+        return call(st.api, action, { ids: list }).then(function(body) {
+          body = body || {};
+          patch(list, read ? { read: true, readAt: body.at || Date.now() } : { read: false, readAt: 0 });
+          setUnread(Number(body.unread));
+          if (read) notify("ok", fmt(t.marked, { n: Number(body.updated) || list.length }));
+          else notify("ok", fmt(t.unreadMarked, { n: Number(body.updated) || list.length }));
+          emit();
+          return Number(body.updated) || list.length;
+        }).catch(function(e) {
+          notify("error", String(e && e.message || e) || t.loadFail);
+          return 0;
+        });
+      }
+      function remove(ids) {
+        var list = (ids || []).filter(Boolean);
+        if (!list.length) return Promise.resolve(0);
+        var t = st.t || {};
+        return call(st.api, "message.delete", { ids: list }).then(function(body) {
+          body = body || {};
+          var map = {};
+          list.forEach(function(id) {
+            map[id] = true;
+          });
+          if (st.data) {
+            st.data.records = records().filter(function(rec) {
+              return !map[rec.id];
+            });
+            st.data.total = Math.max(0, (Number(st.data.total) || 0) - list.length);
+          }
+          list.forEach(function(id) {
+            delete st.expanded[id];
+            delete st.selected[id];
+          });
+          setUnread(Number(body.unread));
+          notify("ok", fmt(t.deleted, { n: Number(body.deleted) || list.length }));
+          if (!records().length && (st.data ? st.data.total : 0) > 0) load(1, false);
+          emit();
+          return Number(body.deleted) || list.length;
+        }).catch(function(e) {
+          notify("error", String(e && e.message || e) || t.loadFail);
+          return 0;
+        });
+      }
+      function markAll() {
+        var t = st.t || {};
+        return call(st.api, "message.markRead", { all: true }).then(function(body) {
+          body = body || {};
+          records().forEach(function(rec) {
+            rec.read = true;
+            rec.readAt = rec.readAt || body.at || Date.now();
+          });
+          setUnread(Number(body.unread) || 0);
+          notify("ok", fmt(t.marked, { n: Number(body.updated) || 0 }));
+          emit();
+        }).catch(function(e) {
+          notify("error", String(e && e.message || e) || t.loadFail);
+        });
+      }
+      function toggleExpand(rec) {
+        if (!rec || !rec.id) return;
+        if (st.expanded[rec.id]) {
+          delete st.expanded[rec.id];
+          emit();
+          return;
+        }
+        st.expanded[rec.id] = true;
+        emit();
+        if (!rec.read) mark([rec.id], true);
+      }
+      function selectInline(rec) {
+        if (!rec || !rec.id) return;
+        st.midSel = rec.id;
+        emit();
+        if (!rec.read) mark([rec.id], true);
+      }
+      function setSelecting(on) {
+        st.selecting = !!on;
+        if (!st.selecting) st.selected = {};
+        emit();
+      }
+      function toggleSelect(id) {
+        if (!id) return;
+        if (st.selected[id]) delete st.selected[id];
+        else st.selected[id] = true;
+        if (!Object.keys(st.selected).length) st.selecting = false;
+        emit();
+      }
+      function selectedIds() {
+        return Object.keys(st.selected);
+      }
+      function selectAll() {
+        records().forEach(function(rec) {
+          st.selected[rec.id] = true;
+        });
+        if (Object.keys(st.selected).length) st.selecting = true;
+        emit();
+      }
+      function selectRead(unread) {
+        var unreadOf = function(rec) {
+          return !rec.read;
+        };
+        records().forEach(function(rec) {
+          if (unread ? unreadOf(rec) : !unreadOf(rec)) st.selected[rec.id] = true;
+        });
+        if (Object.keys(st.selected).length) st.selecting = true;
+        emit();
+      }
+      function setText(next) {
+        st.draft = String(next || "");
+        if (st.textTimer) clearTimeout(st.textTimer);
+        st.textTimer = setTimeout(function() {
+          st.textTimer = null;
+          var text = st.draft.trim();
+          if (text === st.text) return;
+          st.text = text;
+          load(1, false);
+        }, 260);
+        emit();
+      }
+      function setFilter(patchObj) {
+        Object.assign(st.filters, patchObj || {});
+        st.page = 1;
+        load(1, false);
+      }
+      function refresh() {
+        load(1, false);
+      }
+      function more() {
+        var data = st.data || emptyData();
+        if (data.records.length >= data.total) return Promise.resolve();
+        return load(st.page + 1, true);
+      }
+      function pushPanel(panel) {
+        if (!panel || !panel.id) return;
+        st.panels.push(panel);
+        emit();
+      }
+      function rememberScroll(node) {
+        if (node && typeof node.scrollTop === "number") st.scrollTop = node.scrollTop;
+      }
+      function ensure() {
+        if (!st.loadedOnce) load(1, false);
+      }
+      function bindEvents() {
+        var api2 = st.api;
+        if (!api2 || typeof api2.subscribe !== "function" || st.eventOff) return;
+        st.eventOff = api2.subscribe(function(evt) {
+          if (!evt || evt.domainId !== "wb-addon-message") return;
+          if (evt.action === "message.markRead" || evt.action === "message.markUnread" || evt.action === "message.delete") return;
+          if (st.eventTimer) clearTimeout(st.eventTimer);
+          st.eventTimer = setTimeout(function() {
+            st.eventTimer = null;
+            load(1, false);
+          }, 400);
+        });
+      }
+      function dispose() {
+        st.disposed = true;
+        if (st.eventOff) st.eventOff();
+        if (st.textTimer) clearTimeout(st.textTimer);
+        if (st.noticeTimer) clearTimeout(st.noticeTimer);
+        if (st.eventTimer) clearTimeout(st.eventTimer);
+      }
+      st.actions = {
+        load,
+        refresh,
+        more,
+        markRead: function(ids) {
+          return mark(ids, true);
+        },
+        markUnread: function(ids) {
+          return mark(ids, false);
+        },
+        markAll,
+        remove,
+        toggleExpand,
+        selectInline,
+        setText,
+        setFilter,
+        refreshFromEvents: refresh,
+        setSelecting,
+        toggleSelect,
+        selectAll,
+        selectRead,
+        selectUnread: function() {
+          selectRead(true);
+        },
+        selectedIds,
+        pushPanel,
+        rememberScroll,
+        notify,
+        bindEvents,
+        dispose,
+        ensure
+      };
+      return st;
+    }
+    function storeFor(api) {
+      if (!api || typeof api !== "object" && typeof api !== "function") {
+        if (!detached) detached = createStore(null);
+        return detached;
+      }
+      var st = byApi.get(api);
+      if (!st) {
+        st = createStore(api);
+        byApi.set(api, st);
+      }
+      return st;
+    }
+    function subscribe(st, fn) {
+      st.listeners.push(fn);
+      return function() {
+        var i = st.listeners.indexOf(fn);
+        if (i >= 0) st.listeners.splice(i, 1);
+      };
+    }
+    function useInbox(props) {
+      var React = require("react");
+      var h = React.createElement;
+      var st = storeFor(props.api);
+      var lang = props.lang === "en" ? "en" : "zh";
+      st.lang = lang;
+      st.t = props.t || st.t || {};
+      st.pageSize = Number(props.pageSize) || st.pageSize;
+      var tick = React.useState(0)[1];
+      React.useEffect(function() {
+        return subscribe(st, function() {
+          tick(function(n) {
+            return n + 1;
+          });
+        });
+      }, [st]);
+      React.useEffect(function() {
+        st.actions.bindEvents();
+        st.actions.ensure();
+      }, [st]);
+      var data = st.data || emptyData();
+      var list = data.records || [];
+      return {
+        h,
+        React,
+        api: props.api,
+        lang,
+        t: st.t,
+        Icon: props.Icon || null,
+        st,
+        panels: st.panels,
+        actions: st.actions,
+        records: list,
+        total: data.total,
+        unread: data.unread,
+        loading: st.loading && !list.length,
+        busy: st.loading,
+        loadingMore: st.loadingMore,
+        error: st.error,
+        hasMore: list.length < data.total,
+        expanded: st.expanded,
+        midSel: st.midSel,
+        selecting: st.selecting,
+        selected: st.selected,
+        filters: st.filters,
+        draft: st.draft,
+        notice: st.notice
+      };
+    }
+    module2.exports = {
+      createStore,
+      storeFor,
+      subscribe,
+      useInbox,
+      unwrap
+    };
+  }
+});
+
+// packages/addons/message/client/views/inbox/format.cjs
+var require_format = __commonJS({
+  "packages/addons/message/client/views/inbox/format.cjs"(exports2, module2) {
+    "use strict";
+    var LONG_CHARS = 240;
+    var LONG_LINES = 6;
+    var LONG_CHARS = 240;
+    var LONG_LINES = 6;
+    function fmt(template, vars) {
+      return String(template || "").replace(/\{(\w+)\}/g, function(m, key) {
+        return vars[key] === void 0 ? m : String(vars[key]);
+      });
+    }
+    function timeText(ts, lang) {
+      if (!ts) return "";
+      try {
+        return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
+      } catch (e) {
+        return String(ts);
+      }
+    }
+    function levelOf(rec) {
+      return rec && rec.level ? rec.level : "info";
+    }
+    function levelLabel(t, rec) {
+      var level = levelOf(rec);
+      return t.level && t.level[level] || level;
+    }
+    function metaOf(rec) {
+      if (!rec || !rec.meta) return null;
+      if (typeof rec.meta === "object") return rec.meta;
+      try {
+        return JSON.parse(rec.meta);
+      } catch (e) {
+        return null;
+      }
+    }
+    function attachmentsOf(rec) {
+      var meta = metaOf(rec);
+      return meta && Array.isArray(meta.attachments) ? meta.attachments : [];
+    }
+    function isLong(rec) {
+      var body = String(rec && rec.body || "");
+      if (body.length > LONG_CHARS) return true;
+      if (body.split("\n").length > LONG_LINES) return true;
+      return attachmentsOf(rec).length > 0;
+    }
+    function sourceLabel(t, rec) {
+      return rec && rec.source || t.noSource;
+    }
+    module2.exports = {
+      fmt,
+      timeText,
+      levelOf,
+      levelLabel,
+      metaOf,
+      attachmentsOf,
+      sourceLabel,
+      LONG_CHARS,
+      LONG_LINES,
+      isLong
+    };
+  }
+});
+
+// wb-shared:button
+var require_button = __commonJS({
+  "wb-shared:button"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Abutton \u65E0\u6CD5\u52A0\u8F7D");
     if (t.version !== 2) {
       throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
     }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "button")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 button\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["dropdown-select"];
+    module2.exports = t.modules["button"];
+  }
+});
+
+// packages/addons/message/client/views/inbox/panels.cjs
+var require_panels = __commonJS({
+  "packages/addons/message/client/views/inbox/panels.cjs"(exports2, module2) {
+    "use strict";
+    var createButton = require_button();
+    var SW = require_switch();
+    var icons = require_icons2();
+    var format = require_format();
+    var Btn2 = createButton({ prefix: "wbm", Icon: icons.Icon });
+    var fmt = format.fmt;
+    var timeText = format.timeText;
+    var levelLabel = format.levelLabel;
+    var sourceLabel = format.sourceLabel;
+    var attachmentsOf = format.attachmentsOf;
+    function FilterSheet(props) {
+      var React = props.React;
+      var m = props.m;
+      var t = m.t;
+      var h = m.h;
+      var draftState = React.useState(Object.assign({}, m.st.filters));
+      var draft = draftState[0];
+      var setDraft = draftState[1];
+      function chip(value, label, active, onPick) {
+        return h("button", {
+          key: value || "all",
+          type: "button",
+          className: "wbm-chip",
+          "data-on": active ? "1" : "0",
+          onClick: onPick
+        }, label);
+      }
+      var levels = [["", t.levelAll]];
+      Object.keys(t.level || {}).forEach(function(name) {
+        levels.push([name, t.level[name]]);
+      });
+      var sources = [];
+      m.records.forEach(function(rec) {
+        if (rec.source && sources.indexOf(rec.source) < 0) sources.push(rec.source);
+      });
+      return h("div", { className: "wbm-sheet" }, [
+        h(SW.Switch, {
+          key: "unread",
+          h,
+          checked: !!draft.unreadOnly,
+          label: t.filterUnread,
+          onChange: function(next) {
+            setDraft(Object.assign({}, draft, { unreadOnly: next }));
+          }
+        }),
+        h("div", { className: "wbm-sheet-label", key: "lv" }, t.filterLevel),
+        h("div", { className: "wbm-chips", key: "levels" }, levels.map(function(pair) {
+          return chip(pair[0], pair[1], (draft.level || "") === pair[0], function() {
+            setDraft(Object.assign({}, draft, { level: pair[0] }));
+          });
+        })),
+        sources.length ? h("div", { className: "wbm-sheet-label", key: "sr" }, t.filterSource) : null,
+        sources.length ? h(
+          "div",
+          { className: "wbm-chips", key: "sources" },
+          [chip("", t.sourceAll, !draft.source, function() {
+            setDraft(Object.assign({}, draft, { source: "" }));
+          })].concat(
+            sources.map(function(name) {
+              return chip(name, name, draft.source === name, function() {
+                setDraft(Object.assign({}, draft, { source: name }));
+              });
+            })
+          )
+        ) : null,
+        h("div", { className: "wbm-sheet-actions", key: "act" }, [
+          h(Btn2, {
+            key: "reset",
+            className: "wbm-btn-quiet",
+            onClick: function() {
+              setDraft({ unreadOnly: false, level: "", source: "" });
+              m.actions.setFilter({ unreadOnly: false, level: "", source: "" });
+            }
+          }, t.reset),
+          h(Btn2, {
+            key: "apply",
+            kind: "primary",
+            onClick: function() {
+              m.actions.setFilter(draft);
+              props.close();
+            }
+          }, t.apply)
+        ])
+      ]);
+    }
+    function SearchPane(props) {
+      var React = props.React;
+      var m = props.m;
+      var t = m.t;
+      var h = m.h;
+      var textState = React.useState("");
+      var text = textState[0];
+      var setText = textState[1];
+      var resultState = React.useState({ loading: false, error: "", records: [] });
+      var result = resultState[0];
+      var setResult = resultState[1];
+      var timer = React.useRef ? React.useRef(null) : { current: null };
+      function run(value) {
+        var query = String(value || "").trim();
+        if (!query) {
+          setResult({ loading: false, error: "", records: [] });
+          return;
+        }
+        setResult({ loading: true, error: "", records: result.records });
+        Promise.resolve(m.api.call("message.list", { text: query, pageNumber: 1, pageSize: 30 })).then(function(r) {
+          var body = r && r.result !== void 0 ? r.result : r;
+          setResult({ loading: false, error: "", records: body && body.records || [] });
+        }).catch(function(e) {
+          setResult({ loading: false, error: String(e && e.message || e) || t.loadFail, records: [] });
+        });
+      }
+      function onInput(event) {
+        var value = event.target.value;
+        setText(value);
+        if (timer.current) clearTimeout(timer.current);
+        timer.current = setTimeout(function() {
+          run(value);
+        }, 260);
+      }
+      var rows = result.records.map(function(rec) {
+        var expanded = !!m.st.expanded[rec.id];
+        return h("div", { className: "wbm-hit", key: rec.id }, [
+          h("div", { className: "wbm-hit-top", key: "top" }, [
+            h("span", { className: "wbm-group-dot", "aria-hidden": "true" }),
+            h("span", { className: "wbm-hit-title" }, rec.title),
+            h("span", { className: "wbm-hit-time" }, timeText(rec.createdAt, m.lang))
+          ]),
+          h("div", { className: "wbm-hit-body", key: "b" }, [
+            h("div", {
+              className: "wbm-msg-text",
+              key: "text",
+              "data-expanded": expanded ? "1" : "0",
+              "data-clamp": expanded ? "8" : "2"
+            }, rec.body || t.bodyEmpty),
+            h(Btn2, {
+              key: "toggle",
+              className: "wbm-btn-quiet",
+              onClick: function() {
+                m.actions.toggleExpand(rec);
+              }
+            }, expanded ? t.collapse : t.expand)
+          ])
+        ]);
+      });
+      return h("div", { className: "wbm-search" }, [
+        h("input", {
+          key: "input",
+          className: "wbm-input",
+          type: "search",
+          value: text,
+          placeholder: t.searchHint,
+          "aria-label": t.searchTitle,
+          autoFocus: true,
+          onChange: onInput,
+          onKeyDown: function(event) {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            if (timer.current) clearTimeout(timer.current);
+            run(text);
+          }
+        }),
+        h(
+          "div",
+          { className: "wbm-search-meta", key: "meta" },
+          result.loading ? t.loading : text.trim() ? fmt(t.total, { n: result.records.length }) : t.searchHint
+        ),
+        result.error ? h("div", { className: "wbm-notice", key: "err", "data-kind": "error", role: "alert" }, result.error) : null,
+        rows.length ? h("div", { className: "wbm-hits", key: "hits" }, rows) : null,
+        text.trim() && !result.loading && !result.error && !rows.length ? h("div", { className: "wbm-empty-hint", key: "none" }, t.noMatch) : null
+      ]);
+    }
+    function ReaderPane(props) {
+      var m = props.m;
+      var rec = props.rec;
+      var h = m.h;
+      var t = m.t;
+      var attachments = attachmentsOf(rec);
+      return h("div", { className: "wbm-reader" }, [
+        h("div", { className: "wbm-reader-meta", key: "meta" }, [
+          h("span", { key: "src" }, sourceLabel(t, rec)),
+          h("span", { key: "time" }, timeText(rec.createdAt, m.lang)),
+          h("span", { key: "lv" }, levelLabel(t, rec))
+        ]),
+        h("div", { className: "wbm-reader-body", key: "body" }, rec.body || t.bodyEmpty),
+        attachments.length ? h("div", { className: "wbm-reader-attach", key: "att" }, attachments.map(function(item, index) {
+          var label = typeof item === "string" ? item : item && (item.name || item.title || item.url) || String(index + 1);
+          return h("div", { className: "wbm-attach-row", key: index }, [
+            h(icons.Icon, { name: "inbox", size: 14, key: "i" }),
+            h("span", { key: "n" }, label)
+          ]);
+        })) : null
+      ]);
+    }
+    function ConfirmDelete(props) {
+      var m = props.m;
+      var h = m.h;
+      var t = m.t;
+      var ids = props.ids;
+      return h("div", { className: "wbm-sheet" }, [
+        h("div", { className: "wbm-confirm-text", key: "text" }, fmt(t.deleteConfirm, { n: ids.length })),
+        h("div", { className: "wbm-note", key: "note" }, t.deleteNote),
+        h("div", { className: "wbm-sheet-actions", key: "act" }, [
+          h(Btn2, { key: "cancel", className: "wbm-btn-quiet", onClick: props.close }, t.cancel),
+          h(Btn2, {
+            key: "ok",
+            className: "wbm-btn-danger",
+            kind: "primary",
+            onClick: function() {
+              props.close();
+              m.actions.remove(ids).then(function() {
+                m.actions.setSelecting(false);
+              });
+            }
+          }, t.confirmDelete)
+        ])
+      ]);
+    }
+    function openPanel(m, panel) {
+      m.actions.pushPanel(panel);
+    }
+    function openFilters(m) {
+      openPanel(m, {
+        id: "wb-message-filters",
+        kind: "bottom",
+        title: m.t.filterTitle,
+        subtitle: m.t.filterHint,
+        dismissible: true,
+        render: function(p) {
+          return m.h(FilterSheet, { m, React: m.React, close: p.close });
+        }
+      });
+    }
+    function openSearch(m) {
+      openPanel(m, {
+        id: "wb-message-search",
+        kind: "full",
+        title: m.t.searchTitle,
+        back: true,
+        dismissible: true,
+        render: function() {
+          return m.h(SearchPane, { m, React: m.React });
+        }
+      });
+    }
+    function openReader(m, rec) {
+      if (!rec) return;
+      if (!rec.read) m.actions.markRead([rec.id]);
+      openPanel(m, {
+        id: "wb-message-reader-" + rec.id,
+        kind: "full",
+        title: rec.title,
+        subtitle: sourceLabel(m.t, rec) + " \xB7 " + timeText(rec.createdAt, m.lang),
+        back: true,
+        dismissible: true,
+        render: function() {
+          return m.h(ReaderPane, { m, rec });
+        },
+        footer: function(p) {
+          return m.h("div", { className: "wbm-reader-foot" }, [
+            m.h(Btn2, {
+              key: "unread",
+              className: "wbm-btn-quiet",
+              onClick: function() {
+                m.actions.markUnread([rec.id]);
+                p.close();
+              }
+            }, m.t.readerUnread),
+            m.h(Btn2, {
+              key: "delete",
+              className: "wbm-btn-danger",
+              onClick: function() {
+                openDelete(m, [rec.id]);
+              }
+            }, m.t.delete)
+          ]);
+        }
+      });
+    }
+    function openDelete(m, ids) {
+      if (!ids.length) return;
+      openPanel(m, {
+        id: "wb-message-delete",
+        kind: "bottom",
+        title: m.t.deleteTitle,
+        dismissible: true,
+        render: function(p) {
+          return m.h(ConfirmDelete, { m, ids, close: p.close });
+        }
+      });
+    }
+    module2.exports = {
+      FilterSheet,
+      SearchPane,
+      ReaderPane,
+      ConfirmDelete,
+      openPanel,
+      openFilters,
+      openSearch,
+      openReader,
+      openDelete
+    };
+  }
+});
+
+// packages/addons/message/client/views/inbox/cards.cjs
+var require_cards = __commonJS({
+  "packages/addons/message/client/views/inbox/cards.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var createButton = require_button();
+    var icons = require_icons2();
+    var format = require_format();
+    var panels = require_panels();
+    var Btn2 = createButton({ prefix: "wbm", Icon: icons.Icon });
+    var fmt = format.fmt;
+    var timeText = format.timeText;
+    var levelOf = format.levelOf;
+    var levelLabel = format.levelLabel;
+    var sourceLabel = format.sourceLabel;
+    var attachmentsOf = format.attachmentsOf;
+    var isLong = format.isLong;
+    var openReader = panels.openReader;
+    var openDelete = panels.openDelete;
+    var openPanel = panels.openPanel;
+    function msgCard2(m, rec, opts) {
+      var h = m.h;
+      var t = m.t;
+      var st = m.st;
+      var options = opts || {};
+      var expanded = !!st.expanded[rec.id];
+      var selected = !!st.selected[rec.id];
+      var unread = !rec.read;
+      var actions = [];
+      if (!m.selecting && !options.onRowClick) {
+        actions.push(h(Btn2, {
+          key: "expand",
+          className: "wbm-btn-quiet",
+          onClick: function(event) {
+            event.stopPropagation();
+            m.actions.toggleExpand(rec);
+          }
+        }, expanded ? t.collapse : t.expand));
+        if (isLong(rec)) {
+          actions.push(h(Btn2, {
+            key: "full",
+            icon: "search",
+            className: "wbm-btn-quiet",
+            onClick: function(event) {
+              event.stopPropagation();
+              openReader(m, rec);
+            }
+          }, t.readFull));
+        }
+        if (!unread) {
+          actions.push(h(Btn2, {
+            key: "unread",
+            className: "wbm-btn-quiet",
+            onClick: function(event) {
+              event.stopPropagation();
+              m.actions.markUnread([rec.id]);
+            }
+          }, t.readerUnread));
+        }
+        actions.push(h(Btn2, {
+          key: "delete",
+          className: "wbm-btn-quiet wbm-btn-danger",
+          onClick: function(event) {
+            event.stopPropagation();
+            openDelete(m, [rec.id]);
+          }
+        }, t.delete));
+      }
+      var badges = [{ text: levelLabel(t, rec), tone: levelOf(rec) === "error" ? "danger" : levelOf(rec) === "warning" ? "warn" : levelOf(rec) === "success" ? "ok" : "neutral" }];
+      if (m.selecting) badges.push({ text: selected ? "\u2713" : "\u25CB", tone: selected ? "ok" : "neutral" });
+      var bodyText = rec.body || t.bodyEmpty;
+      var body = h("div", { className: "wbm-msg-body" }, [
+        h("div", {
+          key: "text",
+          className: "wbm-msg-text",
+          "data-expanded": expanded ? "1" : "0",
+          "data-clamp": expanded ? String(options.clamp || 5) : "2"
+        }, bodyText),
+        expanded && isLong(rec) ? h("div", { className: "wbm-msg-more", key: "more" }, t.expandHint) : null
+      ]);
+      return h(CL.Card, {
+        key: rec.id,
+        h,
+        className: "wbm-msg lv-" + levelOf(rec) + (unread ? " is-unread" : "") + (expanded ? " is-expanded" : "") + (selected ? " is-selected" : ""),
+        dot: unread ? levelOf(rec) === "error" ? "danger" : levelOf(rec) === "warning" ? "warn" : "accent" : null,
+        title: h("span", { className: "wbm-msg-title" }, rec.title),
+        meta: [
+          sourceLabel(t, rec),
+          timeText(rec.createdAt, m.lang),
+          attachmentsOf(rec).length ? attachmentsOf(rec).length + " \u4E2A\u9644\u4EF6" : ""
+        ].filter(Boolean),
+        badges,
+        body,
+        actions: actions.length ? actions : null,
+        active: selected,
+        onClick: function(event) {
+          if (m.selecting) {
+            event.preventDefault();
+            m.actions.toggleSelect(rec.id);
+            return;
+          }
+          if (options.onRowClick) options.onRowClick(rec);
+          else m.actions.toggleExpand(rec);
+        }
+      });
+    }
+    function groupCard(m, group, opts) {
+      var h = m.h;
+      var t = m.t;
+      var cap = opts && opts.cap || 3;
+      var items = group.items;
+      var shown = items.slice(0, cap);
+      var unread = items.filter(function(rec) {
+        return !rec.read;
+      }).length;
+      return h(CL.Card, {
+        key: "group:" + group.key,
+        h,
+        className: "wbm-group-card" + (unread ? " is-unread" : ""),
+        dot: unread ? "accent" : null,
+        title: h("span", { className: "wbm-msg-title" }, fmt(t.groupTitle, { n: items.length })),
+        meta: [group.source || t.noSource, unread ? fmt(t.unreadCount, { n: unread }) : t.allRead],
+        body: h("div", { className: "wbm-group" }, shown.map(function(rec) {
+          return h("div", { className: "wbm-group-row" + (rec.read ? "" : " is-unread"), key: rec.id }, [
+            h("span", { className: "wbm-group-dot", key: "d", "aria-hidden": "true" }),
+            h("span", { className: "wbm-group-title", key: "t" }, rec.title),
+            h("span", { className: "wbm-group-time", key: "m" }, timeText(rec.createdAt, m.lang))
+          ]);
+        }).concat(items.length > shown.length ? [h("div", { className: "wbm-group-more", key: "more" }, fmt(t.moreCount, { n: items.length - shown.length }))] : [])),
+        actions: [h(Btn2, {
+          key: "all",
+          className: "wbm-btn-quiet",
+          onClick: function(event) {
+            event.stopPropagation();
+            openGroup(m, group);
+          }
+        }, fmt(t.groupAll, { n: items.length }))],
+        onClick: function() {
+          openGroup(m, group);
+        }
+      });
+    }
+    function rowsOf(m, opts) {
+      var options = opts || {};
+      var list = m.records.slice();
+      if (!options.group) {
+        return list.map(function(rec) {
+          return { kind: "msg", key: rec.id, rec };
+        });
+      }
+      var rows = [];
+      var i = 0;
+      while (i < list.length) {
+        var source = list[i].source || "";
+        var j = i + 1;
+        while (j < list.length && (list[j].source || "") === source) j += 1;
+        var run = list.slice(i, j);
+        if (source && run.length >= 3) rows.push({ kind: "group", key: "group:" + source, source, items: run });
+        else run.forEach(function(rec) {
+          rows.push({ kind: "msg", key: rec.id, rec });
+        });
+        i = j;
+      }
+      return rows;
+    }
+    function GroupPane(props) {
+      var m = props.m;
+      var h = m.h;
+      var t = m.t;
+      return h("div", { className: "wbm-group-pane" }, props.items.map(function(rec) {
+        return msgCard2(m, rec, { clamp: 8 });
+      }).concat([h("div", { className: "wbm-note", key: "note" }, t.expandHint)]));
+    }
+    function openGroup(m, group) {
+      openPanel(m, {
+        id: "wb-message-group-" + group.key,
+        kind: "full",
+        title: m.t.groupDetail,
+        subtitle: group.source || m.t.noSource,
+        back: true,
+        dismissible: true,
+        render: function() {
+          return m.h(GroupPane, { m, items: group.items });
+        }
+      });
+    }
+    module2.exports = {
+      msgCard: msgCard2,
+      groupCard,
+      rowsOf,
+      GroupPane
+    };
+  }
+});
+
+// packages/addons/message/client/views/inbox/bars.cjs
+var require_bars = __commonJS({
+  "packages/addons/message/client/views/inbox/bars.cjs"(exports2, module2) {
+    "use strict";
+    var SB = require_sticky_bar();
+    var createButton = require_button();
+    var icons = require_icons2();
+    var format = require_format();
+    var panels = require_panels();
+    var Btn2 = createButton({ prefix: "wbm", Icon: icons.Icon });
+    var fmt = format.fmt;
+    var openFilters = panels.openFilters;
+    var openSearch = panels.openSearch;
+    var openDelete = panels.openDelete;
+    function iconBtn(m, name, label, onClick, extra) {
+      return m.h(Btn2, Object.assign({
+        icon: name,
+        iconOnly: true,
+        className: "wbm-icon-btn",
+        "aria-label": label,
+        title: label,
+        onClick
+      }, extra || {}));
+    }
+    function topBar(m, opts) {
+      var h = m.h;
+      var t = m.t;
+      var options = opts || {};
+      var unread = h("span", { className: "wbm-topbar-unread", key: "unread" }, fmt(t.unreadCount, { n: m.unread }));
+      if (m.selecting) {
+        return h("header", { className: "wbm-topbar", key: "top" }, [
+          h(
+            "div",
+            { className: "wbm-topbar-title", key: "title" },
+            h("span", { className: "wbm-topbar-name" }, fmt(t.selectedCount, { n: Object.keys(m.selected).length }))
+          ),
+          h("div", { className: "wbm-topbar-ops", key: "ops" }, [
+            h(Btn2, { key: "all", className: "wbm-btn-quiet", onClick: function() {
+              m.actions.selectAll();
+            } }, t.selectAll),
+            h(Btn2, { key: "none", className: "wbm-btn-quiet", onClick: function() {
+              m.actions.setSelecting(false);
+            } }, t.selectNone)
+          ])
+        ]);
+      }
+      var ops = [];
+      if (options.sourceButton) {
+        ops.push(h(Btn2, {
+          key: "source",
+          icon: "inbox",
+          className: "wbm-source-btn",
+          "data-on": m.filters.source ? "1" : "0",
+          onClick: function() {
+            openFilters(m);
+          }
+        }, m.filters.source || t.sourceAll));
+      }
+      ops.push(iconBtn(m, "list", t.select, function() {
+        m.actions.setSelecting(true);
+      }, { "data-wb-select-toggle": "1" }));
+      ops.push(iconBtn(m, "search", t.search, function() {
+        openSearch(m);
+      }));
+      ops.push(iconBtn(m, "bell", t.filters, function() {
+        openFilters(m);
+      }, { "data-on": m.filters.level || m.filters.unreadOnly ? "1" : "0" }));
+      return h("header", { className: "wbm-topbar", key: "top" }, [
+        h("div", { className: "wbm-topbar-title", key: "title" }, [
+          h("span", { className: "wbm-topbar-name", key: "name" }, t.inboxTitle),
+          unread
+        ]),
+        h("div", { className: "wbm-topbar-ops", key: "ops" }, ops)
+      ]);
+    }
+    function noticeBar(m) {
+      var h = m.h;
+      if (!m.notice) return null;
+      return h("div", {
+        className: "wbm-notice",
+        key: "notice",
+        "data-kind": m.notice.kind || "ok",
+        role: m.notice.kind === "error" ? "alert" : "status"
+      }, m.notice.text);
+    }
+    function selectionBar(m, opts) {
+      var h = m.h;
+      var t = m.t;
+      var options = opts || {};
+      var ids = Object.keys(m.selected);
+      return h(SB.StickyBar, {
+        key: "bar",
+        h,
+        React: m.React,
+        flow: options.flow || "fixed",
+        tone: "accent",
+        label: fmt(t.selectedCount, { n: ids.length }),
+        note: fmt(t.selectedCount, { n: ids.length }),
+        maxVisible: 4,
+        actions: [
+          {
+            key: "read",
+            label: t.read,
+            disabled: !ids.length,
+            onClick: function() {
+              m.actions.markRead(ids.slice()).then(function() {
+                m.actions.setSelecting(false);
+              });
+            }
+          },
+          {
+            key: "unread",
+            label: t.unread,
+            disabled: !ids.length,
+            onClick: function() {
+              m.actions.markUnread(ids.slice()).then(function() {
+                m.actions.setSelecting(false);
+              });
+            }
+          },
+          {
+            key: "delete",
+            label: t.delete,
+            tone: "danger",
+            disabled: !ids.length,
+            onClick: function() {
+              openDelete(m, ids.slice());
+            }
+          },
+          {
+            key: "cancel",
+            label: t.cancel,
+            onClick: function() {
+              m.actions.setSelecting(false);
+            }
+          }
+        ]
+      });
+    }
+    function readAllBar(m, opts) {
+      var h = m.h;
+      var t = m.t;
+      var options = opts || {};
+      return h(SB.StickyBar, {
+        key: "bar",
+        h,
+        React: m.React,
+        flow: options.flow || "fixed",
+        tone: "accent",
+        note: fmt(t.unreadCount, { n: m.unread }),
+        actions: [{
+          key: "readAll",
+          label: t.markAll,
+          primary: true,
+          disabled: !m.unread,
+          onClick: function() {
+            m.actions.markAll();
+          }
+        }]
+      });
+    }
+    module2.exports = {
+      Btn: Btn2,
+      iconBtn,
+      topBar,
+      noticeBar,
+      selectionBar,
+      readAllBar
+    };
+  }
+});
+
+// packages/addons/message/client/views/inbox/parts.cjs
+var require_parts = __commonJS({
+  "packages/addons/message/client/views/inbox/parts.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var SB = require_sticky_bar();
+    var format = require_format();
+    var panels = require_panels();
+    var cards = require_cards();
+    var bars = require_bars();
+    var rowsOf = cards.rowsOf;
+    var msgCard2 = cards.msgCard;
+    var groupCard = cards.groupCard;
+    var noticeBar = bars.noticeBar;
+    function listFlow(m, opts) {
+      var h = m.h;
+      var t = m.t;
+      var options = opts || {};
+      var rows = rowsOf(m, options);
+      var table = {};
+      rows.forEach(function(row) {
+        table[row.key] = row;
+      });
+      return h("div", {
+        className: "wbm-flow",
+        key: "flow",
+        // 窄档底条是 fixed 的：给滚动区留出与底条等高的空隙，否则最后一张卡会被压在底条下面。
+        style: options.reserveBar ? { paddingBottom: SB.spacerStyle() } : void 0,
+        onScroll: function(event) {
+          if (options.onScroll) options.onScroll(event);
+          else m.actions.rememberScroll(event.currentTarget);
+        },
+        ref: options.scrollRef
+      }, [
+        noticeBar(m),
+        h(CL.CardList, {
+          key: "list",
+          h,
+          React: m.React,
+          items: rows,
+          keyOf: function(row) {
+            return row.key;
+          },
+          loading: m.loading,
+          error: m.error,
+          errorText: m.error,
+          onRetry: function() {
+            m.actions.refresh();
+          },
+          retryLabel: t.retry,
+          empty: [t.empty, h("div", { className: "wbm-empty-hint", key: "h" }, t.emptyHint)],
+          hasMore: m.hasMore,
+          onLoadMore: function() {
+            m.actions.more();
+          },
+          moreLabel: m.loadingMore ? t.loading : t.more,
+          endLabel: m.records.length ? t.noMore : "",
+          skeletonCount: 3,
+          renderItem: function(row) {
+            if (!table[row.key]) return null;
+            return row.kind === "group" ? groupCard(m, row, options) : msgCard2(m, row.rec, options);
+          },
+          onItemClick: null,
+          onItemLongPress: options.selectable === false ? null : function(row) {
+            if (!row || row.kind !== "msg") return;
+            if (!m.selecting) m.actions.setSelecting(true);
+            m.actions.toggleSelect(row.rec.id);
+          }
+        })
+      ]);
+    }
+    module2.exports = {
+      Btn: bars.Btn,
+      LONG_CHARS: format.LONG_CHARS,
+      isLong: format.isLong,
+      fmt: format.fmt,
+      timeText: format.timeText,
+      sourceLabel: format.sourceLabel,
+      attachmentsOf: format.attachmentsOf,
+      topBar: bars.topBar,
+      msgCard: cards.msgCard,
+      groupCard: cards.groupCard,
+      rowsOf: cards.rowsOf,
+      listFlow,
+      noticeBar: bars.noticeBar,
+      selectionBar: bars.selectionBar,
+      readAllBar: bars.readAllBar,
+      openFilters: panels.openFilters,
+      openSearch: panels.openSearch,
+      openReader: panels.openReader,
+      openDelete: panels.openDelete
+    };
   }
 });
 
@@ -1339,255 +2836,547 @@ var require_dropdown_select = __commonJS({
 var require_inbox = __commonJS({
   "packages/addons/message/client/views/inbox.cjs"(exports2, module2) {
     "use strict";
-    var DS = require_dropdown_select();
+    var React = require("react");
+    var h = React.createElement;
+    var PS = require_panel_host();
     var SW = require_switch();
-    module2.exports = function(deps) {
-      var React = deps.React;
-      var h = React.createElement;
-      function fmt(template, vars) {
-        return String(template).replace(/\{(\w+)\}/g, function(m, key) {
-          return vars[key] === void 0 ? m : String(vars[key]);
+    var Store = require_store();
+    var P = require_parts();
+    module2.exports = function InboxWide(props) {
+      var m = Store.useInbox(props);
+      var t = m.t;
+      var pages = Math.max(1, Math.ceil((m.total || 0) / (m.st.pageSize || 20)));
+      var levels = [["", t.levelAll]];
+      Object.keys(t.level || {}).forEach(function(name) {
+        levels.push([name, t.level[name]]);
+      });
+      var toolbar = h("div", { className: "wbm-toolbar wbm-toolbar-inbox", key: "toolbar" }, [
+        h(SW.Switch, {
+          key: "unread",
+          h,
+          checked: !!m.filters.unreadOnly,
+          label: t.unreadOnly,
+          onChange: function(next) {
+            m.actions.setFilter({ unreadOnly: next });
+          }
+        }),
+        h("select", {
+          key: "level",
+          className: "wbm-select",
+          value: m.filters.level || "",
+          "aria-label": t.filterLevel,
+          onChange: function(event) {
+            m.actions.setFilter({ level: event.target.value });
+          }
+        }, levels.map(function(pair) {
+          return h("option", { key: pair[0] || "all", value: pair[0] }, pair[1]);
+        })),
+        h("input", {
+          key: "search",
+          className: "wbm-input",
+          type: "search",
+          value: m.st.draft,
+          placeholder: t.searchPlaceholder,
+          "aria-label": t.search,
+          onChange: function(event) {
+            m.actions.setText(event.target.value);
+          }
+        }),
+        h("span", { className: "wbm-sumbox", key: "sum" }, t.unreadCount.replace("{n}", String(m.unread)) + " \xB7 " + t.total.replace("{n}", String(m.total))),
+        h("span", { className: "wbm-grow", key: "grow" }),
+        m.selecting ? h(P.Btn, { key: "selnone", onClick: function() {
+          m.actions.setSelecting(false);
+        } }, t.selectNone) : h(P.Btn, { key: "sel", onClick: function() {
+          m.actions.setSelecting(true);
+        } }, t.select),
+        h(P.Btn, {
+          key: "readall",
+          kind: "primary",
+          disabled: !m.unread,
+          onClick: function() {
+            m.actions.markAll();
+          }
+        }, t.markAll),
+        h(P.Btn, { key: "refresh", icon: "refresh", onClick: function() {
+          m.actions.refresh();
+        } }, t.retry)
+      ]);
+      var selection = m.selecting ? h("div", { className: "wbm-toolbar wbm-selectbar", key: "selbar" }, [
+        h("span", { className: "wbm-sumbox", key: "n" }, P.fmt(t.selectedCount, { n: Object.keys(m.selected).length })),
+        h("span", { className: "wbm-grow", key: "g" }),
+        h(P.Btn, { key: "all", onClick: function() {
+          m.actions.selectAll();
+        } }, t.selectAll),
+        h(P.Btn, { key: "read", onClick: function() {
+          m.actions.markRead(m.actions.selectedIds());
+        } }, t.read),
+        h(P.Btn, { key: "unread", onClick: function() {
+          m.actions.markUnread(m.actions.selectedIds());
+        } }, t.unread),
+        h(P.Btn, {
+          key: "del",
+          className: "wbm-btn-danger",
+          onClick: function() {
+            P.openDelete(m, m.actions.selectedIds());
+          }
+        }, t.delete)
+      ]) : null;
+      var pager = h("div", { className: "wbm-pager", key: "pager" }, [
+        h(P.Btn, {
+          key: "prev",
+          disabled: m.st.page <= 1,
+          onClick: function() {
+            m.actions.load(m.st.page - 1, false);
+          }
+        }, t.prev),
+        h("span", { className: "wbm-pageinfo", key: "info" }, t.pageInfo.replace("{page}", String(m.st.page)).replace("{pages}", String(pages))),
+        h(P.Btn, {
+          key: "next",
+          disabled: m.st.page >= pages,
+          onClick: function() {
+            m.actions.load(m.st.page + 1, false);
+          }
+        }, t.next)
+      ]);
+      return h(
+        "div",
+        { className: "wbm-root wbm-shell wbm-shell-wide", "data-wb-layout": "wide", "data-wb-view": "inbox" },
+        h(
+          PS.PanelHost,
+          { h, React, store: m.panels },
+          h("div", { className: "wbm-screen", key: "screen" }, [
+            toolbar,
+            selection,
+            P.listFlow(m, { group: false, clamp: 99, selectable: false }),
+            pager
+          ])
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/message/client/views/inbox/mid.cjs
+var require_mid = __commonJS({
+  "packages/addons/message/client/views/inbox/mid.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    var PS = require_panel_host();
+    var Store = require_store();
+    var P = require_parts();
+    module2.exports = function InboxMid(props) {
+      var m = Store.useInbox(props);
+      var current = null;
+      for (var i = 0; i < m.records.length; i += 1) {
+        if (m.records[i].id === m.midSel) current = m.records[i];
+      }
+      var reader = current ? h("div", { className: "wbm-mid-read", key: "read" }, [
+        h("div", { className: "wbm-mid-read-head", key: "head" }, [
+          h("span", { className: "wbm-msg-title", key: "t" }, current.title),
+          h(P.Btn, {
+            key: "unread",
+            className: "wbm-btn-quiet",
+            onClick: function() {
+              m.actions.markUnread([current.id]);
+            }
+          }, m.t.readerUnread),
+          h(P.Btn, {
+            key: "del",
+            className: "wbm-btn-quiet wbm-btn-danger",
+            onClick: function() {
+              P.openDelete(m, [current.id]);
+            }
+          }, m.t.delete)
+        ]),
+        h(
+          "div",
+          { className: "wbm-mid-read-body", key: "body" },
+          h(P.ReaderPane, { m, rec: current })
+        )
+      ]) : h("div", { className: "wbm-mid-empty", key: "read" }, [
+        h("div", { className: "wbm-mid-empty-title", key: "t" }, m.t.readerTitle),
+        h("div", { className: "wbm-empty-hint", key: "h" }, m.t.expandHint)
+      ]);
+      return h(
+        "div",
+        { className: "wbm-root wbm-shell wbm-shell-mid", "data-wb-layout": "mid", "data-wb-view": "inbox" },
+        h(
+          PS.PanelHost,
+          { h, React, store: m.panels },
+          h("div", { className: "wbm-screen", key: "screen" }, [
+            P.topBar(m, { sourceButton: true }),
+            h("div", { className: "wbm-mid-grid", key: "grid" }, [
+              h("div", { className: "wbm-mid-col", key: "list" }, [
+                P.listFlow(m, {
+                  group: false,
+                  clamp: 2,
+                  selectable: true,
+                  onRowClick: function(rec) {
+                    m.actions.selectInline(rec);
+                  }
+                }),
+                m.selecting ? P.selectionBar(m, { flow: "inline" }) : null
+              ]),
+              reader
+            ])
+          ])
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/message/client/views/inbox/compact.cjs
+var require_compact = __commonJS({
+  "packages/addons/message/client/views/inbox/compact.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    var PS = require_panel_host();
+    var Store = require_store();
+    var P = require_parts();
+    module2.exports = function InboxCompact(props) {
+      var m = Store.useInbox(props);
+      return h(
+        "div",
+        { className: "wbm-root wbm-shell wbm-shell-compact", "data-wb-layout": "compact", "data-wb-view": "inbox" },
+        h(
+          PS.PanelHost,
+          { h, React, store: m.panels },
+          h("div", { className: "wbm-screen", key: "screen" }, [
+            P.topBar(m, { sourceButton: true }),
+            P.listFlow(m, { group: true, cap: 4, clamp: 8, selectable: true, reserveBar: m.selecting }),
+            m.selecting ? P.selectionBar(m) : null
+          ])
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/message/client/views/inbox/narrow.cjs
+var require_narrow = __commonJS({
+  "packages/addons/message/client/views/inbox/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    var PS = require_panel_host();
+    var Store = require_store();
+    var P = require_parts();
+    module2.exports = function InboxNarrow(props) {
+      var m = Store.useInbox(props);
+      return h(
+        "div",
+        { className: "wbm-root wbm-shell wbm-shell-narrow", "data-wb-layout": "narrow", "data-wb-view": "inbox" },
+        h(
+          PS.PanelHost,
+          { h, React, store: m.panels },
+          h("div", { className: "wbm-screen", key: "screen" }, [
+            P.topBar(m, { sourceButton: false }),
+            P.listFlow(m, { group: true, cap: 3, clamp: 5, selectable: true, reserveBar: true }),
+            m.selecting ? P.selectionBar(m) : P.readAllBar(m)
+          ])
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/message/client/views/stats/store.cjs
+var require_store2 = __commonJS({
+  "packages/addons/message/client/views/stats/store.cjs"(exports2, module2) {
+    "use strict";
+    var PS = require_panel_host();
+    var byApi = /* @__PURE__ */ new WeakMap();
+    var detached = null;
+    function unwrap(res) {
+      return res && res.result !== void 0 ? res.result : res;
+    }
+    function createStore(api) {
+      var st = {
+        api,
+        days: 14,
+        data: null,
+        loading: false,
+        error: "",
+        seq: 0,
+        panels: PS.createStore(),
+        listeners: []
+      };
+      function emit() {
+        st.listeners.slice().forEach(function(fn) {
+          try {
+            fn();
+          } catch (err) {
+          }
         });
       }
-      function unwrap(r) {
-        return r && r.result !== void 0 ? r.result : r;
+      function load(days) {
+        var target = Number(days) > 0 ? Number(days) : st.days;
+        st.days = target;
+        var seq = st.seq += 1;
+        st.loading = true;
+        st.error = "";
+        emit();
+        return Promise.resolve().then(function() {
+          return api.call("message.stats", { days: target });
+        }).then(function(res) {
+          if (seq !== st.seq) return null;
+          st.data = unwrap(res) || null;
+          st.loading = false;
+          emit();
+          return st.data;
+        }).catch(function(err) {
+          if (seq !== st.seq) return null;
+          st.loading = false;
+          st.error = err && err.message || String(err || "stats failed");
+          emit();
+          return null;
+        });
       }
-      function timeText(ts, lang) {
-        if (!ts) return "";
-        try {
-          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
-        } catch (e) {
-          return String(ts);
+      var actions = {
+        load,
+        refresh: function() {
+          return load(st.days);
+        },
+        setDays: function(days) {
+          return load(days);
         }
-      }
-      function icon(props, name, size) {
-        return props.Icon ? h(props.Icon, { name, size: size || 13 }) : null;
-      }
-      function MessageCard(props) {
-        var m = props.message;
-        var t = props.t;
-        var lang = props.lang;
-        var level = m.level || "info";
-        return h(
-          "article",
-          { className: "wbm-card lv-" + level + (m.read ? "" : " is-unread") + " wbm-msg", "data-id": m.id },
-          h(
-            "div",
-            { className: "wbm-card-top" },
-            h("span", { className: "wbm-badge lv-" + level }, t.level && t.level[level] || level),
-            h("span", { className: "wbm-title" }, m.title),
-            h("span", { className: "wbm-grow" }),
-            m.read ? h("span", { className: "wbm-badge" }, t.read) : null
-          ),
-          h(
-            "div",
-            { className: "wbm-meta" },
-            m.source ? h("span", null, t.from + "\uFF1A" + m.source) : null,
-            h("span", null, timeText(m.createdAt, lang)),
-            m.audience && m.audience !== "all" ? h("span", null, t.audience && t.audience[m.audience] || m.audience) : null
-          ),
-          h("div", { className: "wbm-body" }, m.body || t.bodyEmpty),
-          m.read ? null : h(
-            "div",
-            { className: "wbm-ops" },
-            h(
-              "button",
-              { type: "button", className: "wbm-btn", onClick: function() {
-                props.onMark([m.id]);
-              } },
-              icon(props, "check"),
-              h("span", null, t.markRead)
-            )
-          )
-        );
-      }
-      return function InboxView(props) {
-        var api = props.api;
-        var t = props.t;
-        var lang = props.lang;
-        var pageSize = 20;
-        var dataS = React.useState(null);
-        var data = dataS[0];
-        var setData = dataS[1];
-        var busyS = React.useState(true);
-        var busy = busyS[0];
-        var setBusy = busyS[1];
-        var errS = React.useState("");
-        var error = errS[0];
-        var setError = errS[1];
-        var pageS = React.useState(1);
-        var page = pageS[0];
-        var setPage = pageS[1];
-        var unreadS = React.useState(false);
-        var unreadOnly = unreadS[0];
-        var setUnreadOnly = unreadS[1];
-        var levelS = React.useState("");
-        var level = levelS[0];
-        var setLevel = levelS[1];
-        var textS = React.useState("");
-        var text = textS[0];
-        var setText = textS[1];
-        var draftS = React.useState("");
-        var draft = draftS[0];
-        var setDraft = draftS[1];
-        var tickS = React.useState(0);
-        var tick = tickS[0];
-        var setTick = tickS[1];
-        var toastS = React.useState("");
-        var toast = toastS[0];
-        var setToast = toastS[1];
-        React.useEffect(function() {
-          var timer = setTimeout(function() {
-            setText(draft.trim());
-            setPage(1);
-          }, 260);
+      };
+      return {
+        st,
+        actions,
+        subscribe: function(fn) {
+          st.listeners.push(fn);
           return function() {
-            clearTimeout(timer);
+            var i = st.listeners.indexOf(fn);
+            if (i >= 0) st.listeners.splice(i, 1);
           };
-        }, [draft]);
-        React.useEffect(function() {
-          var alive = true;
-          setBusy(true);
-          var args = { pageNumber: page, pageSize };
-          if (unreadOnly) args.unreadOnly = true;
-          if (level) args.level = level;
-          if (text) args.text = text;
-          Promise.resolve(api.call("message.list", args)).then(function(r) {
-            if (!alive) return;
-            if (r && r.ok === false) throw new Error(r && r.error || t.loadFail);
-            setData(unwrap(r) || { records: [], total: 0, unread: 0, pageNumber: 1 });
-            setError("");
-          }).catch(function(e) {
-            if (!alive) return;
-            setError(String(e && e.message || e) || t.loadFail);
-          }).then(function() {
-            if (alive) setBusy(false);
-          });
-          return function() {
-            alive = false;
-          };
-        }, [api, page, unreadOnly, level, text, tick]);
-        var unsubscribe = null;
-        React.useEffect(function() {
-          if (!api || typeof api.subscribe !== "function") return void 0;
-          unsubscribe = api.subscribe(function(evt) {
-            if (!evt || evt.domainId !== "wb-addon-message") return;
-            setTick(function(x) {
-              return x + 1;
-            });
-          });
-          return function() {
-            if (unsubscribe) unsubscribe();
-          };
-        }, [api]);
-        function toastOnce(message) {
-          setToast(message);
-          setTimeout(function() {
-            setToast("");
-          }, 2200);
+        },
+        ensure: function() {
+          if (!st.data && !st.loading && !st.error) load(st.days);
+        },
+        dispose: function() {
+          st.listeners.length = 0;
         }
-        function mark(ids, all) {
-          var args = all ? { all: true } : { ids };
-          Promise.resolve(api.call("message.markRead", args)).then(function(r) {
-            if (r && r.ok === false) throw new Error(r && r.error || t.loadFail);
-            var body = unwrap(r) || {};
-            toastOnce(fmt(t.marked, { n: body.updated || 0 }));
-            setTick(function(x) {
-              return x + 1;
-            });
-          }).catch(function(e) {
-            toastOnce(String(e && e.message || e));
+      };
+    }
+    function storeFor(api) {
+      if (!api) {
+        if (!detached) detached = createStore({ call: function() {
+          return Promise.resolve({});
+        } });
+        return detached;
+      }
+      var store = byApi.get(api);
+      if (!store) {
+        store = createStore(api);
+        byApi.set(api, store);
+      }
+      return store;
+    }
+    function useStats(props) {
+      var React = require("react");
+      var api = props.api;
+      var store = storeFor(api);
+      var st = store.st;
+      var setTick = React.useState(0)[1];
+      React.useEffect(function() {
+        return store.subscribe(function() {
+          setTick(function(n) {
+            return n + 1;
           });
-        }
-        var records = data && data.records || [];
-        var total = data ? data.total : 0;
-        var unread = data ? data.unread : 0;
-        var pages = Math.max(1, Math.ceil(total / pageSize));
+        });
+      }, []);
+      React.useEffect(function() {
+        store.ensure();
+      }, [api]);
+      var t = props.t || {};
+      return {
+        h: React.createElement,
+        React,
+        api,
+        lang: props.lang,
+        t,
+        Icon: props.Icon,
+        st,
+        panels: st.panels,
+        actions: store.actions,
+        data: st.data,
+        days: st.days,
+        loading: !!st.loading && !st.data,
+        busy: !!st.loading,
+        error: st.error
+      };
+    }
+    module2.exports = { useStats, storeFor, unwrap };
+  }
+});
+
+// packages/addons/message/client/views/stats/parts.cjs
+var require_parts2 = __commonJS({
+  "packages/addons/message/client/views/stats/parts.cjs"(exports2, module2) {
+    "use strict";
+    var charts = require_stats_charts();
+    var createButton = require_button();
+    var icons = require_icons2();
+    var CH = charts.makeCharts("wbmx");
+    var Btn2 = createButton({ prefix: "wbm", Icon: icons.Icon });
+    var RANGES = [
+      { days: 7, key: "7d" },
+      { days: 14, key: "14d" },
+      { days: 30, key: "30d" },
+      { days: 90, key: "90d" }
+    ];
+    function fmt(tpl, vars) {
+      var out = String(tpl || "");
+      Object.keys(vars || {}).forEach(function(key) {
+        out = out.split("{" + key + "}").join(String(vars[key]));
+      });
+      return out;
+    }
+    function kpis(m, opts) {
+      var o = opts || {};
+      var d = m.data || {};
+      var totals = d.totals || { total: 0, unread: 0, read: 0 };
+      var oldest = d.oldestUnread && d.oldestUnread.createdAt ? CH.dateText(d.oldestUnread.createdAt) : "\u2014";
+      var items = [
+        { key: "total", label: m.t.statTotal, value: totals.total, hint: m.t.kpiTotalHint },
+        { key: "unread", label: m.t.statUnread, value: totals.unread, tone: totals.unread > 0 ? "warn" : null, hint: m.t.kpiUnreadHint },
+        { key: "read", label: m.t.statRead, value: totals.read, hint: m.t.kpiReadHint },
+        { key: "oldest", label: m.t.statOldest, value: oldest, hint: m.t.kpiOldestHint }
+      ];
+      var h = m.h;
+      return items.map(function(item) {
+        return h(CH.Kpi, {
+          key: item.key,
+          label: item.label,
+          value: item.value,
+          tone: item.tone || null,
+          hint: o.hint === false ? null : item.hint,
+          lang: m.lang
+        });
+      });
+    }
+    function trend(m, props) {
+      var p = props || {};
+      var data = m.data && m.data.trend || [];
+      var h = m.h;
+      return h(CH.Card, {
+        title: m.t.trend ? fmt(m.t.trend, { days: m.days }) : m.t.statsTitle,
+        note: m.t.trendHint,
+        span: p.span || 0,
+        children: h(CH.Trend, {
+          data,
+          series: [{ key: "count", label: m.t.statTotal, color: "var(--dsw-alias-state-business-primary)" }],
+          lang: m.lang,
+          height: p.height || 180,
+          emptyText: m.t.noData
+        })
+      });
+    }
+    function levelCard(m, props) {
+      var p = props || {};
+      var rows = (m.data && m.data.byLevel || []).map(function(row) {
+        return {
+          key: row.level,
+          label: m.t.level && m.t.level[row.level] || row.level,
+          value: row.total,
+          title: row.total + " / " + row.unread
+        };
+      });
+      var h = m.h;
+      return h(CH.Card, {
+        title: m.t.byLevel,
+        span: p.span || 0,
+        children: h(CH.BarList, { data: rows, lang: m.lang })
+      });
+    }
+    function sourceCard(m, props) {
+      var p = props || {};
+      var rows = (m.data && m.data.bySource || []).map(function(row) {
+        return { key: row.source, label: row.source, value: row.total };
+      });
+      var h2 = m.h;
+      return h2(CH.Card, {
+        title: m.t.bySource,
+        span: p.span || 0,
+        children: rows.length ? h2(CH.BarList, { data: rows, lang: m.lang }) : h2(CH.Empty, { text: m.t.noSource })
+      });
+    }
+    function stateBlock(m, opts) {
+      var h = m.h;
+      var o = opts || {};
+      if (m.loading && !m.data) {
+        return h("div", { className: "wbm-stats-state", key: "state" }, [
+          h(CH.Skeleton, {}),
+          h("div", { className: "wbm-muted", key: "tx" }, m.t.loading)
+        ]);
+      }
+      if (m.error) {
         return h(
           "div",
-          { className: "wbm-root wbm-inbox" },
-          h(
-            "div",
-            { className: "wbm-toolbar wbm-toolbar-inbox" },
-            h(SW.Switch, {
-              h,
-              checked: unreadOnly,
-              label: t.unreadOnly,
-              onChange: function(next) {
-                setUnreadOnly(next);
-                setPage(1);
-              }
-            }),
-            h(
-              DS.Select,
-              { className: "wbm-select", value: level, "aria-label": t.levelAll, onChange: function(e) {
-                setLevel(e.target.value);
-                setPage(1);
-              } },
-              h("option", { value: "" }, t.levelAll),
-              ["info", "success", "warning", "error"].map(function(lv) {
-                return h("option", { key: lv, value: lv }, t.level[lv]);
-              })
-            ),
-            h("input", {
-              className: "wbm-input",
-              type: "search",
-              value: draft,
-              placeholder: t.searchPlaceholder,
-              "aria-label": t.searchPlaceholder,
-              onChange: function(e) {
-                setDraft(e.target.value);
-              }
-            }),
-            h("span", { className: "wbm-grow" }),
-            h("span", { className: "wbm-sumbox" }, h("span", null, fmt(t.total, { n: total })), h("span", null, fmt(t.unreadCount, { n: unread }))),
-            h(
-              "button",
-              { type: "button", className: "wbm-btn", disabled: !unread, title: t.markAll, "aria-label": t.markAll, onClick: function() {
-                mark(null, true);
-              } },
-              icon(props, "check-check"),
-              h("span", { className: "wb-icon-label-text" }, t.markAll)
-            ),
-            h(
-              "button",
-              { type: "button", className: "wbm-btn", onClick: function() {
-                setTick(function(x) {
-                  return x + 1;
-                });
-              } },
-              icon(props, "refresh"),
-              h("span", null, t.retry)
-            )
-          ),
-          error ? h("div", { className: "wbm-err", role: "alert" }, h("span", null, error), h("button", { type: "button", className: "wbm-btn", onClick: function() {
-            setTick(function(x) {
-              return x + 1;
-            });
-          } }, t.retry)) : null,
-          busy && !data ? h("div", { className: "wbm-empty", role: "status", "aria-busy": "true" }, t.loading) : null,
-          !busy && !records.length ? h("div", { className: "wbm-empty" }, text || level || unreadOnly ? t.noMatch : t.empty) : null,
-          records.length ? h(
-            "div",
-            { className: "wbm-list" },
-            records.map(function(m) {
-              return h(MessageCard, { key: m.id, message: m, t, lang, Icon: props.Icon, onMark: mark });
-            })
-          ) : null,
-          pages > 1 ? h(
-            "div",
-            { className: "wbm-pager" },
-            h("span", null, fmt(t.pageInfo, { page, pages })),
-            h("button", { type: "button", className: "wbm-btn", disabled: page <= 1, onClick: function() {
-              setPage(page - 1);
-            } }, t.prev),
-            h("button", { type: "button", className: "wbm-btn", disabled: page >= pages, onClick: function() {
-              setPage(page + 1);
-            } }, t.next)
-          ) : null,
-          toast ? h("div", { className: "wbm-toast", role: "status" }, toast) : null
+          { className: "wbm-stats-state", key: "state" },
+          h(CH.ErrorBar, { message: m.t.loadFail + "\uFF1A" + m.error, retryLabel: m.t.retry, onRetry: function() {
+            m.actions.refresh();
+          } })
         );
-      };
+      }
+      if (!m.data || !(m.data.totals && m.data.totals.total)) {
+        return h("div", { className: "wbm-stats-state", key: "state" }, [
+          h(CH.Empty, { text: m.t.noData, key: "e" }),
+          h("div", { className: "wbm-empty-hint", key: "h" }, o.hint || m.t.emptyHint)
+        ]);
+      }
+      return null;
+    }
+    function openRange(m) {
+      var h = m.h;
+      m.panels.push({
+        id: "range",
+        kind: "bottom",
+        title: m.t.statRange,
+        subtitle: m.t.rangeHint,
+        render: function(ctx) {
+          return h("div", { className: "wbm-sheet" }, [
+            h("div", { className: "wbm-chip-row", key: "chips" }, RANGES.map(function(range) {
+              return h("button", {
+                key: range.key,
+                type: "button",
+                className: "wbm-chip" + (m.days === range.days ? " is-on" : ""),
+                "aria-pressed": m.days === range.days ? "true" : "false",
+                onClick: function() {
+                  m.actions.setDays(range.days);
+                  ctx.close();
+                }
+              }, fmt(m.t.days, { n: range.days }));
+            })),
+            h(
+              "div",
+              { className: "wbm-sheet-foot", key: "foot" },
+              h(Btn2, {
+                key: "close",
+                onClick: function() {
+                  ctx.close();
+                }
+              }, m.t.close)
+            )
+          ]);
+        }
+      });
+    }
+    module2.exports = {
+      CH,
+      Btn: Btn2,
+      RANGES,
+      fmt,
+      kpis,
+      trend,
+      levelCard,
+      sourceCard,
+      stateBlock,
+      openRange
     };
   }
 });
@@ -1596,136 +3385,206 @@ var require_inbox = __commonJS({
 var require_stats = __commonJS({
   "packages/addons/message/client/views/stats.cjs"(exports2, module2) {
     "use strict";
-    module2.exports = function(deps) {
-      var React = deps.React;
-      var h = React.createElement;
-      function fmt(template, vars) {
-        return String(template).replace(/\{(\w+)\}/g, function(m, key) {
-          return vars[key] === void 0 ? m : String(vars[key]);
-        });
-      }
-      function unwrap(r) {
-        return r && r.result !== void 0 ? r.result : r;
-      }
-      return function StatsView(props) {
-        var api = props.api;
-        var t = props.t;
-        var lang = props.lang;
-        var dataS = React.useState(null);
-        var data = dataS[0];
-        var setData = dataS[1];
-        var busyS = React.useState(true);
-        var busy = busyS[0];
-        var setBusy = busyS[1];
-        var errS = React.useState("");
-        var error = errS[0];
-        var setError = errS[1];
-        var tickS = React.useState(0);
-        var tick = tickS[0];
-        var setTick = tickS[1];
-        React.useEffect(function() {
-          var alive = true;
-          setBusy(true);
-          Promise.resolve(api.call("message.stats", { days: 14 })).then(function(r) {
-            if (!alive) return;
-            if (r && r.ok === false) throw new Error(r && r.error || t.loadFail);
-            setData(unwrap(r) || null);
-            setError("");
-          }).catch(function(e) {
-            if (!alive) return;
-            setError(String(e && e.message || e) || t.loadFail);
-          }).then(function() {
-            if (alive) setBusy(false);
-          });
-          return function() {
-            alive = false;
-          };
-        }, [api, tick]);
-        if (busy && !data) return h("div", { className: "wbm-empty", role: "status", "aria-busy": "true" }, t.loading);
-        if (error) return h("div", { className: "wbm-err", role: "alert" }, h("span", null, error), h("button", { type: "button", className: "wbm-btn", onClick: function() {
-          setTick(tick + 1);
-        } }, t.retry));
-        if (!data) return h("div", { className: "wbm-empty" }, t.noData);
-        var totals = data.totals || { total: 0, unread: 0, read: 0 };
-        var maxLevel = Math.max(1, (data.byLevel || []).reduce(function(max, row) {
-          return Math.max(max, row.total);
-        }, 0));
-        var maxTrend = Math.max(1, (data.trend || []).reduce(function(max, row) {
-          return Math.max(max, row.count);
-        }, 0));
-        return h(
-          "div",
-          { className: "wbm-root wbm-stats" },
-          h(
-            "div",
-            { className: "wbm-cards" },
-            h("div", { className: "wbm-kpi" }, h("b", null, String(totals.total)), h("span", null, t.statTotal)),
-            h("div", { className: "wbm-kpi" }, h("b", null, String(totals.unread)), h("span", null, t.statUnread)),
-            h("div", { className: "wbm-kpi" }, h("b", null, String(totals.read)), h("span", null, t.statRead)),
-            h(
-              "div",
-              { className: "wbm-kpi" },
-              h("b", { style: { fontSize: "13px" } }, data.oldestUnread ? new Date(data.oldestUnread.createdAt).toLocaleDateString(lang === "en" ? "en-US" : "zh-CN") : "\u2014"),
-              h("span", null, t.statOldest)
-            )
-          ),
-          h(
-            "div",
-            { className: "wbm-section" },
-            h("h3", null, t.byLevel),
-            h(
-              "div",
-              { className: "wbm-bars" },
-              (data.byLevel || []).map(function(row) {
-                return h(
-                  "div",
-                  { className: "wbm-bar", key: row.level },
-                  h("span", null, t.level && t.level[row.level] || row.level),
-                  h("span", { className: "wbm-bar-track" }, h("span", { className: "wbm-bar-fill lv-" + row.level, style: { width: Math.round(row.total / maxLevel * 100) + "%" } })),
-                  h("span", null, String(row.total))
-                );
-              })
-            )
-          ),
-          h(
-            "div",
-            { className: "wbm-section" },
-            h("h3", null, t.bySource),
-            (data.bySource || []).length ? h(
-              "div",
-              { className: "wbm-bars" },
-              data.bySource.map(function(row) {
-                var max = Math.max(1, data.bySource[0].total);
-                return h(
-                  "div",
-                  { className: "wbm-bar", key: row.source },
-                  h("span", null, row.source || t.noSource),
-                  h("span", { className: "wbm-bar-track" }, h("span", { className: "wbm-bar-fill", style: { width: Math.round(row.total / max * 100) + "%" } })),
-                  h("span", null, String(row.total))
-                );
-              })
-            ) : h("div", { className: "wbm-note" }, t.noData)
-          ),
-          h(
-            "div",
-            { className: "wbm-section" },
-            h("h3", null, fmt(t.trend, { days: data.days })),
-            h(
-              "div",
-              { className: "wbm-trend" },
-              (data.trend || []).map(function(row) {
-                return h(
-                  "div",
-                  { className: "wbm-trend-col", key: row.date, title: row.date + " \xB7 " + row.count },
-                  h("span", { className: "wbm-trend-bar", style: { height: Math.max(2, Math.round(row.count / maxTrend * 56)) + "px" } }),
-                  h("span", null, row.date.slice(5))
-                );
-              })
-            ),
-            h("div", { className: "wbm-note" }, t.statsHint)
-          )
-        );
-      };
+    var React = require("react");
+    var h = React.createElement;
+    var ps = require_panel_host();
+    var Store = require_store2();
+    var P = require_parts2();
+    module2.exports = function StatsWide(props) {
+      var m = Store.useStats(props);
+      var state = P.stateBlock(m);
+      var head = h("div", { className: "wbm-stats-head", key: "head" }, [
+        h("div", { className: "wbm-stats-head-text", key: "txt" }, [
+          h("span", { className: "wbm-stats-title", key: "t" }, m.t.statsTitle),
+          h("span", { className: "wbm-muted", key: "h" }, m.t.statsHint)
+        ]),
+        h("span", { className: "wbm-grow", key: "g" }),
+        h("div", { className: "wbm-seg", key: "seg" }, P.RANGES.map(function(range) {
+          return h("button", {
+            key: range.key,
+            type: "button",
+            className: "wbm-seg-btn" + (m.days === range.days ? " is-on" : ""),
+            "aria-pressed": m.days === range.days ? "true" : "false",
+            onClick: function() {
+              m.actions.setDays(range.days);
+            }
+          }, P.fmt(m.t.days, { n: range.days }));
+        })),
+        h(P.Btn, {
+          key: "refresh",
+          icon: "refresh",
+          disabled: m.busy,
+          onClick: function() {
+            m.actions.refresh();
+          }
+        }, m.t.retry)
+      ]);
+      var body = h("div", { className: "wbm-stats-flow", key: "body" }, [
+        h("div", { className: "wbm-kpi-grid wbm-kpi-4", key: "kpis" }, P.kpis(m)),
+        h("div", { className: "wbmx-sgrid", key: "grid" }, [
+          P.trend(m, { span: 8, height: 220 }),
+          P.levelCard(m, { span: 4 }),
+          P.sourceCard(m, { span: 12 })
+        ])
+      ]);
+      return h(
+        "div",
+        { className: "wbm-root wbm-shell wbm-shell-wide wbm-stats", "data-wb-layout": "wide", "data-wb-view": "stats" },
+        h(
+          ps.PanelHost,
+          { h, React, store: m.panels },
+          h("div", { className: "wbm-screen", key: "screen" }, [
+            head,
+            state || body,
+            state ? null : h("div", { className: "wbm-note", key: "note" }, m.t.statsHint)
+          ])
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/message/client/views/stats/mid.cjs
+var require_mid2 = __commonJS({
+  "packages/addons/message/client/views/stats/mid.cjs"(exports2, module2) {
+    "use strict";
+    var PS = require_panel_host();
+    var Store = require_store2();
+    var P = require_parts2();
+    module2.exports = function StatsMid(props) {
+      var m = Store.useStats(props);
+      var h = m.h;
+      var state = P.stateBlock(m);
+      var body = h("div", { className: "wbm-stats-flow", key: "body" }, [
+        h("div", { className: "wbm-kpi-grid wbm-kpi-4", key: "kpis" }, P.kpis(m)),
+        h("div", { className: "wbmx-sgrid", key: "grid" }, [
+          P.trend(m, { span: 8, height: 200 }),
+          P.levelCard(m, { span: 4 }),
+          P.sourceCard(m, { span: 12 })
+        ])
+      ]);
+      return h(
+        "div",
+        { className: "wbm-root wbm-shell wbm-shell-mid wbm-stats", "data-wb-layout": "mid", "data-wb-view": "stats" },
+        h(
+          PS.PanelHost,
+          { h, React: m.React, store: m.panels },
+          h("div", { className: "wbm-screen", key: "screen" }, [
+            h("div", { className: "wbm-topbar", key: "top" }, [
+              h("span", { className: "wbm-topbar-title", key: "t" }, m.t.statsTitle),
+              h("span", { className: "wbm-topbar-sub", key: "s" }, m.t.statsHint),
+              h("span", { className: "wbm-grow", key: "g" }),
+              h(P.Btn, {
+                key: "range",
+                icon: "clock",
+                className: "wbm-btn-quiet",
+                onClick: function() {
+                  P.openRange(m);
+                }
+              }, P.fmt(m.t.days, { n: m.days })),
+              h(P.Btn, {
+                key: "refresh",
+                icon: "refresh",
+                className: "wbm-btn-quiet",
+                disabled: m.busy,
+                onClick: function() {
+                  m.actions.refresh();
+                }
+              }, m.t.retry)
+            ]),
+            state || body
+          ])
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/message/client/views/stats/compact.cjs
+var require_compact2 = __commonJS({
+  "packages/addons/message/client/views/stats/compact.cjs"(exports2, module2) {
+    "use strict";
+    var PS = require_panel_host();
+    var Store = require_store2();
+    var P = require_parts2();
+    module2.exports = function StatsCompact(props) {
+      var m = Store.useStats(props);
+      var h = m.h;
+      var state = P.stateBlock(m);
+      var body = h("div", { className: "wbm-stats-flow", key: "body" }, [
+        h("div", { className: "wbm-kpi-grid wbm-kpi-4", key: "kpis" }, P.kpis(m, { hint: false })),
+        h("div", { className: "wbmx-sgrid", key: "grid" }, [
+          P.trend(m, { span: 12, height: 160 }),
+          P.levelCard(m, { span: 6 }),
+          P.sourceCard(m, { span: 6 })
+        ])
+      ]);
+      return h(
+        "div",
+        { className: "wbm-root wbm-shell wbm-shell-compact wbm-stats", "data-wb-layout": "compact", "data-wb-view": "stats" },
+        h(
+          PS.PanelHost,
+          { h, React: m.React, store: m.panels },
+          h("div", { className: "wbm-screen", key: "screen" }, [
+            h("div", { className: "wbm-topbar", key: "top" }, [
+              h("span", { className: "wbm-topbar-title", key: "t" }, m.t.statsTitle),
+              h(P.Btn, {
+                key: "range",
+                icon: "clock",
+                className: "wbm-btn-quiet",
+                onClick: function() {
+                  P.openRange(m);
+                }
+              }, P.fmt(m.t.days, { n: m.days }))
+            ]),
+            state || body
+          ])
+        )
+      );
+    };
+  }
+});
+
+// packages/addons/message/client/views/stats/narrow.cjs
+var require_narrow2 = __commonJS({
+  "packages/addons/message/client/views/stats/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var PS = require_panel_host();
+    var Store = require_store2();
+    var P = require_parts2();
+    module2.exports = function StatsNarrow(props) {
+      var m = Store.useStats(props);
+      var h = m.h;
+      var state = P.stateBlock(m);
+      var body = h("div", { className: "wbm-stats-flow", key: "body" }, [
+        h("div", { className: "wbm-kpi-grid wbm-kpi-2", key: "kpis" }, P.kpis(m)),
+        P.trend(m),
+        P.levelCard(m),
+        P.sourceCard(m)
+      ]);
+      return h(
+        "div",
+        { className: "wbm-root wbm-shell wbm-shell-narrow wbm-stats", "data-wb-layout": "narrow", "data-wb-view": "stats" },
+        h(
+          PS.PanelHost,
+          { h, React: m.React, store: m.panels },
+          h("div", { className: "wbm-screen", key: "screen" }, [
+            h("div", { className: "wbm-topbar", key: "top" }, [
+              h("span", { className: "wbm-topbar-title", key: "t" }, m.t.statsTitle),
+              h(P.Btn, {
+                key: "range",
+                icon: "clock",
+                className: "wbm-btn-quiet",
+                onClick: function() {
+                  P.openRange(m);
+                }
+              }, P.fmt(m.t.days, { n: m.days }))
+            ]),
+            state || body,
+            state ? null : h("div", { className: "wbm-note", key: "note" }, m.t.statsHint)
+          ])
+        )
+      );
     };
   }
 });
@@ -1991,7 +3850,7 @@ var require_style = __commonJS({
 });
 
 // packages/addons/message/client/float/button.cjs
-var require_button = __commonJS({
+var require_button2 = __commonJS({
   "packages/addons/message/client/float/button.cjs"(exports2, module2) {
     "use strict";
     var ICON_PATH = "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z";
@@ -2237,7 +4096,7 @@ var require_mount = __commonJS({
   "packages/addons/message/client/float/mount.cjs"(exports2, module2) {
     "use strict";
     var styles = require_style();
-    var buttons = require_button();
+    var buttons = require_button2();
     var geo = require_geometry();
     var configClient = require_config_client();
     var DOMAIN = "wb-addon-message";
@@ -2799,27 +4658,39 @@ var require_inject_styles = __commonJS({
   var icons = require_icons2(), ICONS = icons.ICONS, Icon2 = icons.Icon, tabIcon = icons.tabIcon;
   var COPY = require_copy();
   var CSS = require_styles();
-  var inboxFactory = require_inbox();
-  var statsFactory = require_stats();
+  var InboxWide = require_inbox();
+  var InboxMid = require_mid();
+  var InboxCompact = require_compact();
+  var InboxNarrow = require_narrow();
+  var StatsWide = require_stats();
+  var StatsMid = require_mid2();
+  var StatsCompact = require_compact2();
+  var StatsNarrow = require_narrow2();
   var notifier = require_notifier();
   var floatMount = require_mount();
-  var InboxView = inboxFactory({ React });
-  var StatsView = statsFactory({ React });
   function langOf(props) {
     return props.lang === "en" ? "en" : "zh";
   }
-  function withCopy(Inner, extra) {
+  function withCopy(Inner) {
     return function Wrapped(props) {
-      var lang = langOf(props);
-      var view = Object.assign(
-        { api: props.api, lang, t: COPY[lang], Icon: Icon2 },
-        typeof extra === "function" ? extra(props) : extra || {}
-      );
-      return h(Inner, view);
+      var p = props || {};
+      var lang = langOf(p);
+      return h(Inner, Object.assign({}, p, {
+        api: p.api,
+        lang,
+        t: p.t || COPY[lang] || COPY.zh,
+        Icon: p.Icon || Icon2
+      }));
     };
   }
-  var Inbox2 = withCopy(InboxView, null);
-  var Stats = withCopy(StatsView, null);
+  var Inbox2 = withCopy(InboxWide);
+  var InboxMidView = withCopy(InboxMid);
+  var InboxCompactView = withCopy(InboxCompact);
+  var InboxNarrowView = withCopy(InboxNarrow);
+  var Stats = withCopy(StatsWide);
+  var StatsMidView = withCopy(StatsMid);
+  var StatsCompactView = withCopy(StatsCompact);
+  var StatsNarrowView = withCopy(StatsNarrow);
   var injectStyles = require_inject_styles();
   function ensureStyles() {
     injectStyles({ id: "wb-message-style", css: CSS, addon: "wb-addon-message" });
@@ -2827,11 +4698,31 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.5.11",
+    version: "0.6.0",
     icon: ICONS["message-square"],
     views: [
-      { id: "stats", icon: tabIcon("chart"), title: { zh: "\u7EDF\u8BA1", en: "Stats" }, component: Stats },
-      { id: "inbox", icon: tabIcon("inbox"), title: { zh: "\u6536\u4EF6\u7BB1", en: "Inbox" }, component: Inbox2 }
+      {
+        id: "stats",
+        icon: tabIcon("chart"),
+        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        component: Stats,
+        display: [
+          { id: "mid", when: { minWidth: 760, maxWidth: 899 }, component: StatsMidView },
+          { id: "compact", when: { minWidth: 520, maxWidth: 759 }, component: StatsCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: StatsNarrowView }
+        ]
+      },
+      {
+        id: "inbox",
+        icon: tabIcon("inbox"),
+        title: { zh: "\u6536\u4EF6\u7BB1", en: "Inbox" },
+        component: Inbox2,
+        display: [
+          { id: "mid", when: { minWidth: 760, maxWidth: 899 }, component: InboxMidView },
+          { id: "compact", when: { minWidth: 520, maxWidth: 759 }, component: InboxCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: InboxNarrowView }
+        ]
+      }
     ]
   });
   try {

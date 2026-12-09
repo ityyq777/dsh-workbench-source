@@ -357,7 +357,8 @@ async function main() {
           else if (name === "./ui/copy.cjs") mod = { t: (k) => k };
           else if (name === "./ui/icons.cjs") {
             mod = { ICONS: { "message-square": () => null }, Icon: () => null, tabIcon: () => () => null };
-          } else throw new Error("未预期的模块：" + name);
+          } else if (name.startsWith("./views/")) mod = () => () => null; // 窄屏 v2 后视图拆成多档壳，入口只 require 组件，测试里统一打桩
+          else throw new Error("未预期的模块：" + name);
           cache.set(name, mod);
           return mod;
         };

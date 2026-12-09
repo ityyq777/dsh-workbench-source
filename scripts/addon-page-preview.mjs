@@ -270,6 +270,45 @@ const SITE_STATS = {
 };
 
 /** 各插件的假数据：key 为 action 名，值是返回数据或函数。 */
+/** message 专用的时间戳：与日历的 msAt 语义一致，但独立定义，避免依赖别的改动。 */
+function msgAt(dayOff, hour, minute) {
+  const d = new Date();
+  d.setHours(hour || 9, minute || 0, 0, 0);
+  d.setDate(d.getDate() + dayOff);
+  return d.getTime();
+}
+
+/** message 预览数据：按查询参数过滤与分页的逻辑写在页面侧（rows 走 JSON 通道）。 */
+const MESSAGE_ROWS = [
+  { id: "m1", title: "构建完成：dsh-workbench 0.6.0", body: "全部 12 个插件的客户端产物已重新打包，共享层校验通过。详情见构建日志与 stage-release 输出。", level: "success", source: "host", audience: "user", read: true, createdAt: msgAt(0, 8, 0), attachments: [] },
+  { id: "m2", title: "备份失败：vault.db 被占用", body: "备份任务在 03:00 触发时发现目标文件被另一个进程占用，未写入任何字节。请检查是否有旧的备份进程未退出，然后手动重跑一次备份。", level: "error", source: "vault", audience: "user", read: false, createdAt: msgAt(0, 7, 0), attachments: [{ id: "a1", name: "backup-2026-12-09.log", size: 18400 }] },
+  { id: "m3", title: "站点巡检：3 个来源超时", body: "sites 巡检发现 3 个来源在 5 秒内未返回，已按重试策略再试一轮，其中 1 个恢复、2 个仍失败，请在站点页查看详情。", level: "warning", source: "sites", audience: "user", read: false, createdAt: msgAt(0, 6, 0), attachments: [] },
+  { id: "m4", title: "日报已生成", body: "12 月 8 日的工作日报已生成，共 8 条记录、4 条完成，用时 5.2 小时，可在统计页查看明细。", level: "info", source: "sites", audience: "user", read: true, createdAt: msgAt(-1, 18, 30), attachments: [] },
+  { id: "m5", title: "周报已生成", body: "本周周报已生成：新任务 12 条、完成 9 条、逾期 2 条，较上周完成率提升 6 个百分点。", level: "info", source: "sites", audience: "user", read: false, createdAt: msgAt(-1, 18, 0), attachments: [] },
+  { id: "m6", title: "新版本可用：0.13.2", body: "DSH 检测到新版本 0.13.2，本次更新修复了托盘菜单在 Windows 上的闪烁问题，建议空闲时重启升级。", level: "info", source: "host", audience: "user", read: true, createdAt: msgAt(-1, 10, 0), attachments: [] },
+  { id: "m7", title: "任务提醒：接口联调明天截止", body: "任务「接口联调：订单列表分页与筛选」明天到期，当前还差 2 个用例未跑完。", level: "warning", source: "tasks", audience: "user", read: true, createdAt: msgAt(-1, 9, 0), attachments: [] },
+  { id: "m8", title: "标签同步完成", body: "标签云同步完成，共 27 条引用、0 冲突。", level: "success", source: "tasks", audience: "user", read: true, createdAt: msgAt(-2, 16, 0), attachments: [] },
+  { id: "m9", title: "长文通知：窄屏重构评审纪要", body: "本次评审主要围绕三件事展开：\n\n一、展开即已读。收件箱不再提供「列表→详情」的必经路径，点开就地展开正文，展开这一次交互同时完成阅读标记；读全文面板只留给长文与带附件的例外。\n\n二、筛选进底面板。来源、级别与只看未读三个筛选项统一收进 bottom 面板，页面上不再保留第二行常驻工具条；顶栏只留图标入口，当前筛选生效时图标高亮。\n\n三、三档真实分化。≤519 单列通知流加常驻底条；520–759 组内放 4 条；760–899 恢复桌面双栏（列表列加阅读列）。四档壳互不相同，状态全部放在壳之上，换壳不重发请求。\n\n补充：stats 页同步收掉了常驻口径工具条，口径入口改为顶栏按钮加底面板，宽档保留分段控件。", level: "info", source: "host", audience: "user", read: false, createdAt: msgAt(-2, 2, 0), attachments: [{ id: "a2", name: "评审纪要.md", size: 8210 }] },
+];
+
+/** message.list 的页面侧实现：与真接口一致地按未读/级别/来源/文本过滤并分页。 */
+function filterMessageRows(args) {
+  const a = args || {};
+  const pageSize = a.pageSize || 20;
+  const pageNumber = a.pageNumber || 1;
+  let rows = MESSAGE_ROWS.slice();
+  if (a.unreadOnly) rows = rows.filter((r) => !r.read);
+  if (a.level) rows = rows.filter((r) => r.level === a.level);
+  if (a.source) rows = rows.filter((r) => r.source === a.source);
+  if (a.text) {
+    const q = String(a.text).toLowerCase();
+    rows = rows.filter((r) => (r.title + "\n" + r.body).toLowerCase().includes(q));
+  }
+  const start = (pageNumber - 1) * pageSize;
+  return { records: rows.slice(start, start + pageSize), total: rows.length, unread: MESSAGE_ROWS.filter((r) => !r.read).length, pageNumber, pageSize };
+}
+
+/** 各插件的假数据：key 为 action 名，值是返回数据或函数。 */
 /** 任务统计：形状与 tasks.statsReport 一致，缺字段的区块会直接空掉，所以给全。 */
 const TASK_STATS = {
   generatedAt: Date.now(),
@@ -434,25 +473,19 @@ const FIXTURES = {
     "mail.messageBody": { body: "附件是本周排期，麻烦周四前确认。\n\n周四评审，周五定稿。", preview: "附件是本周排期，麻烦周四前确认。", attachments: [] },
   },
   storage: {
-    // 新客户端口径：list 走 records/total/pages 分页；stats 带 countedStock/lowStock/locations；
-    // 行卡字段是 location/brand/unit，低库存角标按 ui.lowStockThreshold 判断。
-    "storage.stats": { total: 3, tagged: 1, countedStock: 505, lowStock: 2, lowStockThreshold: 3, locations: [
-      { name: "书房抽屉", count: 1 },
-      { name: "客厅柜子", count: 2 },
-    ], recent: [
+    // 统计页只用到计数与最近更新；库存是文字，不做求和。
+    "storage.stats": { total: 3, tagged: 2, withImages: 1, recent: [
       { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套" },
       { id: "i2", name: "A4 打印纸", stock: "500", unit: "张" },
       { id: "i3", name: "Type-C 数据线", stock: "3", unit: "根" },
     ] },
-    "storage.list": { records: [
-      { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套", location: "书房抽屉", brand: "得力", remark: "梅花头齐", imgList: [], tagIds: [], tags: [], createTime: "2026-11-01 09:00", updateTime: "2026-11-05 09:00" },
-      { id: "i2", name: "A4 打印纸", stock: "500", unit: "张", location: "客厅柜子", brand: "", remark: "", imgList: [], tagIds: [], tags: [], createTime: "2026-11-05 09:00", updateTime: "2026-11-05 09:00" },
-      { id: "i3", name: "Type-C 数据线", stock: "0", unit: "根", location: "客厅柜子", brand: "", remark: "用完了，待补", imgList: [], tagIds: [], tags: [], createTime: "2026-11-10 09:00", updateTime: "2026-11-10 09:00" },
-    ], total: 3, pages: 1, current: 1, pageSize: 16 },
-    "storage.capabilities": { tags: true },
-    "storageTags.search": { records: [], total: 0, pages: 1, current: 1, pageable: true },
-    "storageTags.byIds": { records: [] },
-    "wb.configCenterGet": { values: { "list.pageSize": 16, "ui.lowStockThreshold": 3, "ui.confirmDelete": true } },
+    "storage.list": { items: [
+      { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套", tags: ["工具"], createTime: "2026-11-01" },
+      { id: "i2", name: "A4 打印纸", stock: "500", unit: "张", tags: ["耗材"], createTime: "2026-11-05" },
+      { id: "i3", name: "Type-C 数据线", stock: "3", unit: "根", tags: [], createTime: "2026-11-10" },
+    ] },
+    "storage.capabilities": { kinds: ["item", "tag"] },
+    "wb.configCenterGet": { values: {} },
   },
   // tasks 是窄屏样板（docs/specs/62-tasks-窄屏UI设计.md）：目录树 + 多级筛选 + 卡片列表
   // 三样都在同一个视图里，假数据要给全，否则窄档的「作用域行 / chips / 底条」没有内容可看。
@@ -520,12 +553,35 @@ const FIXTURES = {
   calendar: {
     "calendar.list": { items: [{ id: "e1", title: "周会", startAt: 1795300000000, endAt: 1795303600000, allDay: false, location: "会议室 A" }, { id: "e2", title: "体检", startAt: 1795386400000, endAt: 1795386400000, allDay: true }] },
   },
+  // message 窄屏 v2（docs/specs/narrow/message.md）：通知流一屏要看到未读色点、
+  // 两行摘要、同来源组、级别徽标与底条；统计页要看到 KPI、趋势与分布，假数据给全。
+  message: {
+    "__message.rows": MESSAGE_ROWS,
+    "message.stats": {
+      totals: { total: 24, unread: 3, read: 21 },
+      oldestUnread: { id: "m9", title: "备份失败：vault.db 被占用", createdAt: msgAt(-2, 7, 0) },
+      byLevel: [
+        { level: "info", total: 14, unread: 1 },
+        { level: "success", total: 6, unread: 0 },
+        { level: "warning", total: 3, unread: 1 },
+        { level: "error", total: 1, unread: 1 },
+      ],
+      bySource: [
+        { source: "host", total: 9 },
+        { source: "sites", total: 6 },
+        { source: "vault", total: 5 },
+        { source: "tasks", total: 4 },
+      ],
+      trend: Array.from({ length: 14 }, (_, i) => ({ date: dayOffset(-13 + i), count: 1 + ((i * 5) % 7) })),
+    },
+    "wb.configCenterGet": { values: {} },
+  },
 };
 
 // 邮件等页面会先查保险箱状态；默认给“已解锁”，各插件自带同名 fixture 时以自带为准。
 const fixtures = Object.assign({ "vault.status": { locked: false, initialized: true } }, FIXTURES[plugin] || {});
 // storage / tasks / sites 的 ui.call 走 {ok, result} 信封，预览按插件名决定是否补外壳。
-const envelope = new Set(["storage", "tasks", "sites"]).has(plugin);
+const envelope = new Set(["storage", "tasks", "sites", "message"]).has(plugin);
 
 const css = path.join(ROOT, "packages/shell/client/styles.cjs");
 const shellCss = (() => {
@@ -634,6 +690,24 @@ window.__WB_HOST__ = {
       total: hit.length, current: cur, size: size, pageable: hit.length > size,
     };
   }
+  // message 的收件箱：与真接口一致地按未读/级别/来源/文本过滤并分页（函数过不了 JSON，
+  // 与 tasks.rows 的绕法相同，数据走 __message.rows）。
+  function filterMessageRows(rows, args) {
+    var a = args || {};
+    var size = Number(a.pageSize) || 20, cur = Number(a.pageNumber) || 1;
+    var hit = (rows || []).filter(function (r) {
+      if (a.unreadOnly && r.read) return false;
+      if (a.level && r.level !== a.level) return false;
+      if (a.source && r.source !== a.source) return false;
+      if (a.text && (String(r.title) + "\\n" + String(r.body)).toLowerCase().indexOf(String(a.text).toLowerCase()) < 0) return false;
+      return true;
+    });
+    var unread = (rows || []).filter(function (r) { return !r.read; }).length;
+    return {
+      records: hit.slice((cur - 1) * size, cur * size),
+      total: hit.length, unread: unread, pageNumber: cur, pageSize: size,
+    };
+  }
   // sites 的目录树：children 只返回直接子节点，tree 返回整棵（表单里的目录勾选要用）。
   function siteNodesOf() { return hostApi["__sites.nodes"] || []; }
   function siteChildrenOf(id) {
@@ -737,6 +811,9 @@ window.__WB_HOST__ = {
       // 列表按参数真过滤 + 真分页，否则筛选/搜索/翻页在预览里永远「没反应」。
       if (action === "tasks.list" && hostApi["__tasks.rows"]) {
         return Promise.resolve(envelopeFlag ? { ok: true, result: filterTaskRows(hostApi["__tasks.rows"], args) } : filterTaskRows(hostApi["__tasks.rows"], args));
+      }
+      if (action === "message.list" && hostApi["__message.rows"]) {
+        return Promise.resolve(envelopeFlag ? { ok: true, result: filterMessageRows(hostApi["__message.rows"], args) } : filterMessageRows(hostApi["__message.rows"], args));
       }
       // sites 的目录树 / 列表 / 标签候选都由页面侧按参数现算（同属「函数过不了 JSON」的绕法）。
       if (hostApi["__sites.nodes"] && (action === "siteNodes.children" || action === "siteNodes.tree" || action === "siteNodes.path")) return Promise.resolve(envelope(action, args));

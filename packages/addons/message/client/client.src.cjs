@@ -1,6 +1,9 @@
 "use strict";
 // 消息插件客户端入口：收件箱 / 统计两个视图（配置已交给宿主配置页），
 // 并在加载时启动提示音监听（只监听本域事件，不订阅其他插件的数据）。
+//
+// 窄屏变体声明：每档一个 component，最窄档写在同组最后（宽度从宽到窄严格递减）。
+// 760 以下只有一层通知流；760–899 是列表 + 阅读列的桌面形态；≥900 走宽档兜底。
 (function () {
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
@@ -18,31 +21,43 @@
 
   var COPY = require("./ui/copy.cjs");
   var CSS = require("./ui/styles.cjs");
-  var inboxFactory = require("./views/inbox.cjs");
-  var statsFactory = require("./views/stats.cjs");
+  var InboxWide = require("./views/inbox.cjs");
+  var InboxMid = require("./views/inbox/mid.cjs");
+  var InboxCompact = require("./views/inbox/compact.cjs");
+  var InboxNarrow = require("./views/inbox/narrow.cjs");
+  var StatsWide = require("./views/stats.cjs");
+  var StatsMid = require("./views/stats/mid.cjs");
+  var StatsCompact = require("./views/stats/compact.cjs");
+  var StatsNarrow = require("./views/stats/narrow.cjs");
   var notifier = require("./notify/notifier.cjs");
   var floatMount = require("./float/mount.cjs");
-
-  var InboxView = inboxFactory({ React: React });
-  var StatsView = statsFactory({ React: React });
 
   function langOf(props) {
     return props.lang === "en" ? "en" : "zh";
   }
 
-  function withCopy(Inner, extra) {
+  // 只补文案与图标，其余 props 原样透传（display 变体也要被包，测试里可直接传 {api, lang}）。
+  function withCopy(Inner) {
     return function Wrapped(props) {
-      var lang = langOf(props);
-      var view = Object.assign(
-        { api: props.api, lang: lang, t: COPY[lang], Icon: Icon },
-        typeof extra === "function" ? extra(props) : extra || {},
-      );
-      return h(Inner, view);
+      var p = props || {};
+      var lang = langOf(p);
+      return h(Inner, Object.assign({}, p, {
+        api: p.api,
+        lang: lang,
+        t: p.t || COPY[lang] || COPY.zh,
+        Icon: p.Icon || Icon,
+      }));
     };
   }
 
-  var Inbox = withCopy(InboxView, null);
-  var Stats = withCopy(StatsView, null);
+  var Inbox = withCopy(InboxWide);
+  var InboxMidView = withCopy(InboxMid);
+  var InboxCompactView = withCopy(InboxCompact);
+  var InboxNarrowView = withCopy(InboxNarrow);
+  var Stats = withCopy(StatsWide);
+  var StatsMidView = withCopy(StatsMid);
+  var StatsCompactView = withCopy(StatsCompact);
+  var StatsNarrowView = withCopy(StatsNarrow);
 
   // 样式模块可能返回数组（基础样式层），统一交给共享注入器规范化，避免逗号拼接成非法 CSS。
   var injectStyles = require("../../lib/inject-styles.cjs");
@@ -57,8 +72,28 @@
     version: __ADDON_VERSION__,
     icon: ICONS["message-square"],
     views: [
-      { id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: Stats },
-      { id: "inbox", icon: tabIcon("inbox"), title: { zh: "收件箱", en: "Inbox" }, component: Inbox },
+      {
+        id: "stats",
+        icon: tabIcon("chart"),
+        title: { zh: "统计", en: "Stats" },
+        component: Stats,
+        display: [
+          { id: "mid", when: { minWidth: 760, maxWidth: 899 }, component: StatsMidView },
+          { id: "compact", when: { minWidth: 520, maxWidth: 759 }, component: StatsCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: StatsNarrowView },
+        ],
+      },
+      {
+        id: "inbox",
+        icon: tabIcon("inbox"),
+        title: { zh: "收件箱", en: "Inbox" },
+        component: Inbox,
+        display: [
+          { id: "mid", when: { minWidth: 760, maxWidth: 899 }, component: InboxMidView },
+          { id: "compact", when: { minWidth: 520, maxWidth: 759 }, component: InboxCompactView },
+          { id: "narrow", when: { maxWidth: 519 }, component: InboxNarrowView },
+        ],
+      },
     ],
   });
 

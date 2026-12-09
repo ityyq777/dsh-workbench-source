@@ -3,7 +3,7 @@
  * 工作台内统一的消息发送入口：agent、子插件、界面都调用 message.send。
  * 消息只落本机 SQLite，不同步、不进备份；配置由宿主统一配置中心维护。
  * 与其他插件弱耦合：不 import 业务插件，跨域调用走 host.invoke("message.send") 或客户端 api.call。
- * 当前版本：0.5.5（以 package.json 为准）。
+ * 当前版本：0.6.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -113,6 +113,7 @@ export function apply(ctx) {
             { name: "meta", type: "object", description: "附加 JSON，最多 2000 字节" },
             { name: "unreadOnly / levels / text / since / before", type: "boolean|string[]|string|number", description: "message.list 的过滤条件" },
             { name: "ids / all / before", type: "string[]|boolean|number", description: "message.markRead 的三种标记方式" },
+            { name: "ids", type: "string[]", description: "message.markUnread / message.delete 的目标（必填）；delete 是软删除，行留在库里但不再出现在收件箱" },
           ],
           notFor: ["不要用它承载需要长期跟进的事项（那是任务）", "不要在插件加载期反复发送启动成功之类的噪音"],
           notes: [
