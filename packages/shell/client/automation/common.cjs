@@ -18,6 +18,11 @@ var C = createCommon("wba");
 // lucide 图标按需 require，避免把整张图标表打进宿主 client.js。
 var ICON_SET = iconsLib.create("wba", {
   "activity": require("lucide-react/icons/activity").default,
+  "check": require("lucide-react/icons/check").default,
+  "chevron-left": require("lucide-react/icons/chevron-left").default,
+  "filter": require("lucide-react/icons/filter").default,
+  "shield-off": require("lucide-react/icons/shield-off").default,
+  "wand-2": require("lucide-react/icons/wand-2").default,
   "bot": require("lucide-react/icons/bot").default,
   "calendar-clock": require("lucide-react/icons/calendar-clock").default,
   "clock": require("lucide-react/icons/clock").default,

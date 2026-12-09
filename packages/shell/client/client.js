@@ -39,6 +39,124 @@ var __copyProps = (to, from, except, desc) => {
 };
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
+// packages/shell/client/automation/shells/narrow-locale.cjs
+var require_narrow_locale = __commonJS({
+  "packages/shell/client/automation/shells/narrow-locale.cjs"(exports2, module2) {
+    "use strict";
+    var ZH = {
+      "auto_narrow_more": "\u66F4\u591A",
+      "auto_narrow_tabs": "\u9875\u9762",
+      "auto_narrow_moreActions": "\u66F4\u591A\u64CD\u4F5C",
+      "auto_narrow_filter": "\u7B5B\u9009",
+      "auto_narrow_failedOnly": "\u53EA\u770B\u5931\u8D25",
+      "auto_narrow_groupOn": "\u5DF2\u542F\u7528",
+      "auto_narrow_groupOff": "\u5DF2\u505C\u7528",
+      "auto_narrow_toggleSaving": "\u6B63\u5728\u4FDD\u5B58\u2026",
+      "auto_narrow_toggleFailed": "\u542F\u505C\u5931\u8D25\uFF0C\u5DF2\u6062\u590D\u539F\u72B6\u6001\uFF1A{reason}",
+      "auto_narrow_next": "\u4E0B\u6B21 {when}",
+      "auto_narrow_nextNone": "\u6682\u65E0\u8BA1\u5212",
+      "auto_narrow_last": "\u4E0A\u6B21{status} {when}",
+      "auto_narrow_never": "\u4ECE\u672A\u8FD0\u884C",
+      "auto_narrow_running": "\u8FD0\u884C\u4E2D",
+      "auto_narrow_runInput": "\u8F93\u5165\uFF08\u89E6\u53D1\u4E0E\u65F6\u95F4\uFF09",
+      "auto_narrow_runOutput": "\u8F93\u51FA",
+      "auto_narrow_historyTitle": "\u8FD0\u884C\u5386\u53F2",
+      "auto_narrow_permsTitle": "\u53EF\u7528\u4E0E\u7981\u7528\u52A8\u4F5C",
+      "auto_narrow_permsAllowed": "\u5141\u8BB8",
+      "auto_narrow_permsDenied": "\u7981\u6B62",
+      "auto_narrow_templatesTitle": "\u4ECE\u6A21\u677F\u65B0\u5EFA",
+      "auto_narrow_templatesHint": "\u9009\u4E00\u6761\u793A\u4F8B\uFF0C\u518D\u6309\u9700\u4FEE\u6539\u3002",
+      "auto_narrow_deleteTitle": "\u5220\u9664\u89C4\u5219",
+      "auto_narrow_deleteBody": "\u5220\u9664\u540E\u8FD0\u884C\u8BB0\u5F55\u4FDD\u7559\uFF0C\u4F46\u4E0D\u4F1A\u518D\u89E6\u53D1\uFF1A{name}",
+      "auto_narrow_step": "\u7B2C {n}/4 \u6B65",
+      "auto_narrow_stepTrigger": "\u89E6\u53D1",
+      "auto_narrow_stepCondition": "\u6761\u4EF6",
+      "auto_narrow_stepAction": "\u52A8\u4F5C",
+      "auto_narrow_stepReview": "\u590D\u6838",
+      "auto_narrow_reviewHint": "\u786E\u8BA4\u4EE5\u4E0A\u56DB\u6BB5\uFF0C\u518D\u4FDD\u5B58\u3002",
+      "auto_narrow_reviewMode": "\u6267\u884C\u65B9\u5F0F",
+      "auto_narrow_reviewState": "\u72B6\u6001",
+      "auto_narrow_reviewTrigger": "\u89E6\u53D1",
+      "auto_narrow_reviewAction": "\u52A8\u4F5C",
+      "auto_narrow_qRunning": "\u6B63\u5728\u8FD0\u884C",
+      "auto_narrow_qRunningNone": "\u5F53\u524D\u6CA1\u6709\u89C4\u5219\u5728\u8DD1",
+      "auto_narrow_qToday": "\u4ECA\u5929\u6210\u529F / \u5931\u8D25",
+      "auto_narrow_qNext": "\u4E0B\u4E00\u6B21\u8FD0\u884C",
+      "auto_narrow_recent": "\u6700\u8FD1 5 \u6761\u8FD0\u884C",
+      "auto_narrow_failing": "\u5931\u8D25\u7684\u89C4\u5219",
+      "auto_narrow_overviewAll": "\u5168\u90E8\u89C4\u5219",
+      "auto_narrow_todayAt": "\u4ECA\u5929 {time}",
+      "auto_narrow_tomorrowAt": "\u660E\u5929 {time}",
+      "auto_narrow_copy": "\u590D\u5236\u89C4\u5219",
+      "auto_narrow_openRuns": "\u8FD0\u884C\u8BB0\u5F55",
+      "auto_narrow_emptyList": "\u8FD8\u6CA1\u6709\u89C4\u5219",
+      "auto_narrow_emptyListBody": "\u4ECE\u5E95\u6761\u65B0\u5EFA\u4E00\u6761\uFF1A\u5B9A\u65F6\u3001\u57DF\u4E8B\u4EF6\u6216\u624B\u52A8\u89E6\u53D1\u3002",
+      "auto_narrow_lockedBody": "\u5141\u8BB8\u6E05\u5355\u4E3A\u7A7A\uFF0C\u53EA\u80FD\u67E5\u770B\u5DF2\u5B58\u5728\u7684\u89C4\u5219\u3002\u5148\u53BB\u8BBE\u7F6E\u91CC\u5141\u8BB8\u4E00\u4E2A\u52A8\u4F5C\u3002",
+      "auto_narrow_settingsSave": "\u4FDD\u5B58\u8BBE\u7F6E",
+      "auto_narrow_back": "\u8FD4\u56DE",
+      "auto_narrow_stepPrompt": "\u63D0\u793A\u8BCD",
+      "auto_narrow_stepTarget": "\u6295\u9012\u76EE\u6807",
+      "auto_narrow_copyName": "{name}\uFF08\u526F\u672C\uFF09"
+    };
+    var EN = {
+      "auto_narrow_more": "More",
+      "auto_narrow_tabs": "Pages",
+      "auto_narrow_moreActions": "More actions",
+      "auto_narrow_filter": "Filter",
+      "auto_narrow_failedOnly": "Failed only",
+      "auto_narrow_groupOn": "Enabled",
+      "auto_narrow_groupOff": "Paused",
+      "auto_narrow_toggleSaving": "Saving\u2026",
+      "auto_narrow_toggleFailed": "Couldn't switch it; reverted: {reason}",
+      "auto_narrow_next": "Next {when}",
+      "auto_narrow_nextNone": "Not scheduled",
+      "auto_narrow_last": "Last {status} {when}",
+      "auto_narrow_never": "Never run",
+      "auto_narrow_running": "Running",
+      "auto_narrow_runInput": "Input (trigger and time)",
+      "auto_narrow_runOutput": "Output",
+      "auto_narrow_historyTitle": "Run history",
+      "auto_narrow_permsTitle": "Allowed and blocked actions",
+      "auto_narrow_permsAllowed": "Allowed",
+      "auto_narrow_permsDenied": "Blocked",
+      "auto_narrow_templatesTitle": "New from template",
+      "auto_narrow_templatesHint": "Pick a sample, then adjust it.",
+      "auto_narrow_deleteTitle": "Delete rule",
+      "auto_narrow_deleteBody": "Run history stays, but it won't fire again: {name}",
+      "auto_narrow_step": "Step {n}/4",
+      "auto_narrow_stepTrigger": "Trigger",
+      "auto_narrow_stepCondition": "Condition",
+      "auto_narrow_stepAction": "Action",
+      "auto_narrow_stepReview": "Review",
+      "auto_narrow_reviewHint": "Check these four parts, then save.",
+      "auto_narrow_reviewMode": "Mode",
+      "auto_narrow_reviewState": "State",
+      "auto_narrow_reviewTrigger": "Trigger",
+      "auto_narrow_reviewAction": "Action",
+      "auto_narrow_qRunning": "Running now",
+      "auto_narrow_qRunningNone": "Nothing is running",
+      "auto_narrow_qToday": "OK / failed today",
+      "auto_narrow_qNext": "Next run",
+      "auto_narrow_recent": "Last 5 runs",
+      "auto_narrow_failing": "Failing rules",
+      "auto_narrow_overviewAll": "All rules",
+      "auto_narrow_todayAt": "Today {time}",
+      "auto_narrow_tomorrowAt": "Tomorrow {time}",
+      "auto_narrow_copy": "Duplicate rule",
+      "auto_narrow_openRuns": "Runs",
+      "auto_narrow_emptyList": "No rules yet",
+      "auto_narrow_emptyListBody": "Create one from the bottom bar: schedule, domain event or manual.",
+      "auto_narrow_lockedBody": "The allow list is empty, so rules are read-only. Allow an action in settings first.",
+      "auto_narrow_settingsSave": "Save settings",
+      "auto_narrow_back": "Back",
+      "auto_narrow_stepPrompt": "Prompt",
+      "auto_narrow_stepTarget": "Delivery",
+      "auto_narrow_copyName": "{name} (copy)"
+    };
+    module2.exports = { zh: ZH, en: EN };
+  }
+});
+
 // packages/shell/client/automation/locale.cjs
 var require_locale = __commonJS({
   "packages/shell/client/automation/locale.cjs"(exports2, module2) {
@@ -121,6 +239,7 @@ var require_locale = __commonJS({
         "auto_trigger_interval_textHours": "\u6BCF {n} \u5C0F\u65F6",
         "auto_trigger_daily_text": "\u6BCF\u5929 {time}\uFF08{tz}\uFF09",
         "auto_trigger_event_text": "\u4E8B\u4EF6 {domain}/{event}",
+        "auto_trigger_schedule": "\u8BA1\u5212",
         "auto_trigger_manual_text": "\u624B\u52A8\u89E6\u53D1",
         "auto_trigger_every": "\u6BCF",
         "auto_trigger_minutes": "\u5206\u949F",
@@ -239,6 +358,7 @@ var require_locale = __commonJS({
         "auto_runs_col_cost": "\u8017\u65F6",
         "auto_runs_col_summary": "\u7ED3\u679C\u6458\u8981",
         "auto_run_status_ok": "\u6210\u529F",
+        "auto_run_status_running": "\u8FD0\u884C\u4E2D",
         "auto_run_status_error": "\u5931\u8D25",
         "auto_run_status_skipped": "\u8DF3\u8FC7",
         "auto_runs_detail_title": "\u8FD0\u884C\u8BE6\u60C5",
@@ -317,6 +437,7 @@ var require_locale = __commonJS({
         "auto_editor_ex_task_title": "\u6765\u81EA\u81EA\u52A8\u5316\u7684\u8DDF\u8FDB",
         "auto_editor_ex_task_description": "\u89C4\u5219 {{rule.name}} \u89E6\u53D1",
         "auto_editor_ex_tag_name": "\u81EA\u52A8\u5316",
+        // 窄屏 v2：三档壳与四步整屏编辑用到的文案。
         "auto_page_title": "\u81EA\u52A8\u5316",
         "auto_page_desc": "\u7528 action \u6216 AI \u89C4\u5219\u6309\u8BA1\u5212\u3001\u6309\u4E8B\u4EF6\u6267\u884C\u4EFB\u52A1\uFF0C\u5E76\u67E5\u770B\u8FD0\u884C\u8BB0\u5F55\u3002"
       },
@@ -397,6 +518,7 @@ var require_locale = __commonJS({
         "auto_trigger_interval_textHours": "Every {n} h",
         "auto_trigger_daily_text": "Daily at {time} ({tz})",
         "auto_trigger_event_text": "Event {domain}/{event}",
+        "auto_trigger_schedule": "Schedule",
         "auto_trigger_manual_text": "Manual",
         "auto_trigger_every": "Every",
         "auto_trigger_minutes": "minutes",
@@ -515,6 +637,7 @@ var require_locale = __commonJS({
         "auto_runs_col_cost": "Duration",
         "auto_runs_col_summary": "Summary",
         "auto_run_status_ok": "OK",
+        "auto_run_status_running": "Running",
         "auto_run_status_error": "Failed",
         "auto_run_status_skipped": "Skipped",
         "auto_runs_detail_title": "Run details",
@@ -592,11 +715,13 @@ var require_locale = __commonJS({
         "auto_editor_ex_task_title": "Follow-up from automation",
         "auto_editor_ex_task_description": "Triggered by rule {{rule.name}}",
         "auto_editor_ex_tag_name": "automation",
+        // Narrow v2: copy used by the three shells and the four-step full-screen editor.
         "auto_page_title": "Automation (built-in)",
         "auto_page_desc": "Run actions or AI rules on a schedule or event, and review the run history."
       }
     };
-    module2.exports = { zh: DICT.zh, en: DICT.en };
+    var NARROW = require_narrow_locale();
+    module2.exports = { zh: Object.assign({}, DICT.zh, NARROW.zh), en: Object.assign({}, DICT.en, NARROW.en) };
   }
 });
 
@@ -3170,6 +3295,8 @@ var require_styles2 = __commonJS({
       ".wba-input.err{border-color:var(--wb-danger)}",
       ".wba-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}",
       ".wba-toolbar .wba-field{min-width:150px}",
+      // 筛选条容器：基础定义（窄屏整行行为已随结构分壳移除，桌面保持换行布局）。
+      ".wba-toolbar-filters{flex-wrap:wrap;row-gap:8px}",
       ".wba-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}",
       ".wba-icon-btn{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:7px;background:transparent;color:inherit;cursor:pointer;padding:0}",
       ".wba-icon-btn:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
@@ -3235,13 +3362,108 @@ var require_styles2 = __commonJS({
       ".wba-warn{color:var(--wb-warn)}",
       ".wba-err-text{color:var(--wb-danger);font-size:11px;margin:0}",
       ".wba-wrap :focus-visible,.wba-modal :focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      // 响应式
-      "@media (max-width:720px){.wba-grid-2,.wba-grid-3{grid-template-columns:1fr}.wba-span-2{grid-column:auto}.wba-modal{padding:8px}.wba-modal-box{width:calc(100vw - 16px)}.wba-toolbar .wba-field{min-width:0;flex:1 1 140px}.wba-modal-body{padding:12px}.wba-modal-foot{flex-wrap:wrap}.wba-skel-row{grid-template-columns:1fr 1fr}}",
-      // 窄屏筛选条：搜索与三个下拉各占整行，清除按钮同样整行，避免和下拉挤在一格里。
-      "@media (max-width:600px){.wba-toolbar-filters .wba-field{min-width:0;flex:1 1 100%}.wba-toolbar-filters .wba-grow{display:none}.wba-toolbar-filters .wba-btn{flex:1 1 100%}}",
+      // 收尾像素细节（唯一保留的媒体查询）：只改 padding/宽度/换行，
+      // 不动 grid-template-columns / display:none / flex-direction —— 结构分壳由
+      // shells/{narrow,mid,wide}.cjs 负责（见 docs/specs/narrow/automation.md §9）。
+      "@media (max-width:720px){.wba-modal{padding:8px}.wba-modal-box{width:calc(100vw - 16px)}.wba-toolbar .wba-field{min-width:0;flex:1 1 140px}.wba-modal-body{padding:12px}.wba-modal-foot{flex-wrap:wrap}}",
       // 宿主视图容器：全宽铺满，不复用 .wb-inner 的 1040px 收窄。
       ".wb-auto{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}",
-      ".wb-auto .wba-wrap{padding:0;height:auto;overflow:visible;gap:14px}"
+      ".wb-auto .wba-wrap{padding:0;height:auto;overflow:visible;gap:14px}",
+      // —— 窄/中档（shells/narrow.cjs 与 shells/mid.cjs，docs/specs/narrow/automation.md §6）——
+      // 顶部条：标题 + 「⋯」（页签收进菜单，禁 chip 横滑条）。
+      ".wba-n-top{display:flex;align-items:center;gap:8px;padding:0 0 4px}",
+      ".wba-n-title{font-weight:700;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wba-n-topmore{flex:none;width:44px;height:36px;border-radius:8px}",
+      // 区块与空态跳转。
+      ".wba-n-sec{display:flex;flex-direction:column;gap:10px}",
+      ".wba-n-sech{display:flex;align-items:center;gap:6px;margin:0}",
+      ".wba-n-linkbtn{align-self:flex-start}",
+      ".wba-n-center{padding:24px 0}",
+      // 概览三问（一屏三问）。
+      ".wba-n-qcards{display:flex;flex-direction:column;gap:8px}",
+      ".wba-n-qcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);min-height:56px}",
+      ".wba-n-qhead{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted);min-width:0}",
+      ".wba-n-qvalue{font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      // 失败规则卡。
+      ".wba-n-failcard{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface)}",
+      ".wba-n-failrow{display:flex;align-items:center;gap:8px;padding:2px 0;min-width:0}",
+      ".wba-n-failname{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wba-n-failerr{font-size:11px;color:var(--wb-danger);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
+      // 规则列表主平面。
+      ".wba-n-page{display:flex;flex-direction:column;gap:10px}",
+      ".wba-n-body{display:flex;flex-direction:column;gap:10px;padding-bottom:calc(56px + var(--wb-safe-bottom,0px))}",
+      ".wba-n-group{display:flex;flex-direction:column;gap:6px}",
+      ".wba-n-grouph{font-size:11px;letter-spacing:.04em;color:var(--wb-muted);margin:2px 0}",
+      ".wba-n-row{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);min-width:0}",
+      ".wba-n-row[data-btn]{cursor:pointer}",
+      // 主行：名称块占满，开关/⋯ 固定右端（开关命中区走共享 wbctl-switch）。
+      ".wba-n-rowtop{display:flex;align-items:center;gap:8px;min-width:0}",
+      ".wba-n-nameblk{flex:1;min-width:0;cursor:pointer}",
+      ".wba-n-nameblk.locked{cursor:default}",
+      ".wba-n-name{font-weight:600;font-size:14px;min-width:0;display:flex;align-items:center;gap:6px}",
+      ".wba-n-nametxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wba-n-sub{font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wba-n-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--wb-muted);flex-wrap:wrap;min-width:0}",
+      ".wba-n-err{color:var(--wb-danger);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0}",
+      ".wba-n-note{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--wb-muted)}",
+      ".wba-n-rowops{display:flex;align-items:center;gap:2px;flex:none}",
+      ".wba-n-switch{flex:none}",
+      ".wba-n-more{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--wb-border);background:var(--wb-surface);color:var(--wb-muted);font-size:16px;line-height:1;cursor:pointer}",
+      // 说明行：下次/上次/失败原因占满整行。
+      ".wba-n-rowmeta{display:flex;flex-direction:column;gap:4px;min-width:0;cursor:pointer}",
+      ".wba-n-tl-link{background:none;border:none;color:var(--wb-accent);font-size:12px;cursor:pointer;padding:2px 4px}",
+      // 运行记录时间线（竖排，禁表格）。
+      ".wba-n-tl{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}",
+      ".wba-n-tl-item{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;cursor:pointer;text-align:left}",
+      ".wba-n-tl-top{display:flex;align-items:center;gap:8px;min-width:0}",
+      ".wba-n-tl-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+      ".wba-n-tl-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--wb-line)}",
+      ".wba-n-tl-dot[data-s=ok]{background:var(--wb-ok)}",
+      ".wba-n-tl-dot[data-s=error]{background:var(--wb-danger)}",
+      ".wba-n-tl-dot[data-s=running]{background:var(--wb-warn)}",
+      ".wba-n-tl-dot[data-s=skipped]{background:var(--wb-muted)}",
+      ".wba-n-tl-grow{flex:1;min-width:0}",
+      ".wba-n-tl-cost{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+      ".wba-n-tl-name{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wba-n-tl-sum{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}",
+      ".wba-n-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--wb-line)}",
+      ".wba-n-dot[data-s=ok]{background:var(--wb-ok)}",
+      ".wba-n-dot[data-s=error]{background:var(--wb-danger)}",
+      ".wba-n-dot[data-s=running]{background:var(--wb-warn)}",
+      ".wba-n-dot[data-s=skipped]{background:var(--wb-muted)}",
+      ".wba-n-dot[data-s=skippedOnly]{background:var(--wb-muted)}",
+      // 运行筛选条（failedOnly + 筛选面板入口）。
+      ".wba-n-runbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wba-n-chipbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid var(--wb-border);background:var(--wb-card);color:var(--wb-muted);font-size:12px;cursor:pointer}",
+      ".wba-n-chipbtn.on{color:var(--wb-danger);border-color:var(--wb-danger)}",
+      // 设置：折叠清单 + 整数/约束。
+      ".wba-n-limit{display:flex;flex-direction:column;gap:10px}",
+      ".wba-n-limit .wba-n-field{display:flex;flex-direction:column;gap:6px}",
+      ".wba-n-label{font-size:12px;font-weight:600}",
+      ".wba-n-hint{font-size:11px;color:var(--wb-muted);margin:0}",
+      ".wba-n-cons{display:flex;flex-direction:column;gap:10px}",
+      ".wba-n-cons-t{display:flex;align-items:center;gap:8px;font-size:13px}",
+      ".wba-n-cons .wba-hint{margin:0}",
+      // 编辑器整屏分步：顶部步骤指示 + 纵向表单 + 底部 sticky。
+      ".wba-n-editor{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}",
+      ".wba-ned-body{padding:0 12px}",
+      ".wba-n-form{display:flex;flex-direction:column;gap:12px}",
+      ".wba-n-field{display:flex;flex-direction:column;gap:6px}",
+      ".wba-n-field .wba-input,.wba-n-field .wba-code,.wba-n-field textarea{width:100%}",
+      ".wba-n-row-between{display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:32px}",
+      ".wba-n-editor .wba-sec{margin:0}",
+      ".wba-n-review{display:flex;flex-direction:column;gap:0}",
+      // 中档（520–759）：真两栏网格，页签用宿主 .wb-tabs 一行分段。
+      ".wba-m-shell{display:flex;flex-direction:column;gap:12px;min-width:0}",
+      ".wba-m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}",
+      ".wba-m-cell{min-width:0}",
+      ".wba-m-wide{grid-column:1 / -1;min-width:0}",
+      ".wba-m-tl{display:grid;grid-template-columns:56px 1fr;gap:8px;list-style:none;margin:0;padding:0}",
+      ".wba-m-tl-item{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;cursor:pointer;text-align:left}",
+      ".wba-m-tl-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+      ".wba-m-tl-main{display:flex;flex-direction:column;gap:4px;min-width:0}",
+      ".wba-m-page{display:flex;flex-direction:column;gap:10px}"
+      // 桌面档（≥760）沿用现有 .wba-wrap/.wba-grid 样式，无需新增。
       // 数据页签删除后的去向说明条
     ].join("\n") + "\n" + // 分步弹窗外壳：遮罩/焦点环/步骤条样式由共享层提供。
     require_staged_dialog().styles.join("\n");
@@ -10754,17 +10976,170 @@ var init_activity = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
+var check_exports = {};
+__export(check_exports, {
+  __iconData: () => __iconData15,
+  default: () => Check
+});
+var __iconData15, Check;
+var init_check = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
+    init_createLucideIcon();
+    __iconData15 = {
+      name: "check",
+      size: 24,
+      node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
+    };
+    __iconData15.node;
+    Check = createLucideIcon(__iconData15);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
+var chevron_left_exports = {};
+__export(chevron_left_exports, {
+  __iconData: () => __iconData16,
+  default: () => ChevronLeft
+});
+var __iconData16, ChevronLeft;
+var init_chevron_left = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
+    init_createLucideIcon();
+    __iconData16 = {
+      name: "chevron-left",
+      size: 24,
+      node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
+    };
+    __iconData16.node;
+    ChevronLeft = createLucideIcon(__iconData16);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs
+var __iconData17, Funnel;
+var init_funnel = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs"() {
+    init_createLucideIcon();
+    __iconData17 = {
+      name: "funnel",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z",
+            key: "sc7q7i"
+          }
+        ]
+      ],
+      aliases: ["filter"]
+    };
+    __iconData17.node;
+    Funnel = createLucideIcon(__iconData17);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/filter.mjs
+var filter_exports = {};
+__export(filter_exports, {
+  default: () => Funnel
+});
+var init_filter = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/filter.mjs"() {
+    init_funnel();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
+var shield_off_exports = {};
+__export(shield_off_exports, {
+  __iconData: () => __iconData18,
+  default: () => ShieldOff
+});
+var __iconData18, ShieldOff;
+var init_shield_off = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
+    init_createLucideIcon();
+    __iconData18 = {
+      name: "shield-off",
+      size: 24,
+      node: [
+        ["path", { d: "m2 2 20 20", key: "1ooewy" }],
+        [
+          "path",
+          {
+            d: "M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71",
+            key: "1jlk70"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264",
+            key: "18rp1v"
+          }
+        ]
+      ]
+    };
+    __iconData18.node;
+    ShieldOff = createLucideIcon(__iconData18);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
+var __iconData19, WandSparkles;
+var init_wand_sparkles = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
+    init_createLucideIcon();
+    __iconData19 = {
+      name: "wand-sparkles",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72",
+            key: "ul74o6"
+          }
+        ],
+        ["path", { d: "m14 7 3 3", key: "1r5n42" }],
+        ["path", { d: "M5 6v4", key: "ilb8ba" }],
+        ["path", { d: "M19 14v4", key: "blhpug" }],
+        ["path", { d: "M10 2v2", key: "7u0qdc" }],
+        ["path", { d: "M7 8H3", key: "zfb6yr" }],
+        ["path", { d: "M21 16h-4", key: "1cnmox" }],
+        ["path", { d: "M11 3H9", key: "1obp7u" }]
+      ],
+      aliases: ["wand-2"]
+    };
+    __iconData19.node;
+    WandSparkles = createLucideIcon(__iconData19);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-2.mjs
+var wand_2_exports = {};
+__export(wand_2_exports, {
+  default: () => WandSparkles
+});
+var init_wand_2 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-2.mjs"() {
+    init_wand_sparkles();
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs
 var bot_exports = {};
 __export(bot_exports, {
-  __iconData: () => __iconData15,
+  __iconData: () => __iconData20,
   default: () => Bot
 });
-var __iconData15, Bot;
+var __iconData20, Bot;
 var init_bot = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData20 = {
       name: "bot",
       size: 24,
       node: [
@@ -10776,22 +11151,22 @@ var init_bot = __esm({
         ["path", { d: "M9 13v2", key: "rq6x2g" }]
       ]
     };
-    __iconData15.node;
-    Bot = createLucideIcon(__iconData15);
+    __iconData20.node;
+    Bot = createLucideIcon(__iconData20);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
 var calendar_clock_exports = {};
 __export(calendar_clock_exports, {
-  __iconData: () => __iconData16,
+  __iconData: () => __iconData21,
   default: () => CalendarClock
 });
-var __iconData16, CalendarClock;
+var __iconData21, CalendarClock;
 var init_calendar_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData21 = {
       name: "calendar-clock",
       size: 24,
       node: [
@@ -10803,22 +11178,22 @@ var init_calendar_clock = __esm({
         ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
       ]
     };
-    __iconData16.node;
-    CalendarClock = createLucideIcon(__iconData16);
+    __iconData21.node;
+    CalendarClock = createLucideIcon(__iconData21);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
 var clock_exports = {};
 __export(clock_exports, {
-  __iconData: () => __iconData17,
+  __iconData: () => __iconData22,
   default: () => Clock
 });
-var __iconData17, Clock;
+var __iconData22, Clock;
 var init_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData22 = {
       name: "clock",
       size: 24,
       node: [
@@ -10826,22 +11201,22 @@ var init_clock = __esm({
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
       ]
     };
-    __iconData17.node;
-    Clock = createLucideIcon(__iconData17);
+    __iconData22.node;
+    Clock = createLucideIcon(__iconData22);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
 var hourglass_exports = {};
 __export(hourglass_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData23,
   default: () => Hourglass
 });
-var __iconData18, Hourglass;
+var __iconData23, Hourglass;
 var init_hourglass = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData23 = {
       name: "hourglass",
       size: 24,
       node: [
@@ -10863,22 +11238,22 @@ var init_hourglass = __esm({
         ]
       ]
     };
-    __iconData18.node;
-    Hourglass = createLucideIcon(__iconData18);
+    __iconData23.node;
+    Hourglass = createLucideIcon(__iconData23);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 var repeat_exports = {};
 __export(repeat_exports, {
-  __iconData: () => __iconData19,
+  __iconData: () => __iconData24,
   default: () => Repeat
 });
-var __iconData19, Repeat;
+var __iconData24, Repeat;
 var init_repeat = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData24 = {
       name: "repeat",
       size: 24,
       node: [
@@ -10888,22 +11263,22 @@ var init_repeat = __esm({
         ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
       ]
     };
-    __iconData19.node;
-    Repeat = createLucideIcon(__iconData19);
+    __iconData24.node;
+    Repeat = createLucideIcon(__iconData24);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
 var send_exports = {};
 __export(send_exports, {
-  __iconData: () => __iconData20,
+  __iconData: () => __iconData25,
   default: () => Send
 });
-var __iconData20, Send;
+var __iconData25, Send;
 var init_send = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData25 = {
       name: "send",
       size: 24,
       node: [
@@ -10917,22 +11292,22 @@ var init_send = __esm({
         ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
       ]
     };
-    __iconData20.node;
-    Send = createLucideIcon(__iconData20);
+    __iconData25.node;
+    Send = createLucideIcon(__iconData25);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
 var sparkles_exports = {};
 __export(sparkles_exports, {
-  __iconData: () => __iconData21,
+  __iconData: () => __iconData26,
   default: () => Sparkles
 });
-var __iconData21, Sparkles;
+var __iconData26, Sparkles;
 var init_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData26 = {
       name: "sparkles",
       size: 24,
       node: [
@@ -10949,22 +11324,22 @@ var init_sparkles = __esm({
       ],
       aliases: ["stars"]
     };
-    __iconData21.node;
-    Sparkles = createLucideIcon(__iconData21);
+    __iconData26.node;
+    Sparkles = createLucideIcon(__iconData26);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
 var alarm_clock_exports = {};
 __export(alarm_clock_exports, {
-  __iconData: () => __iconData22,
+  __iconData: () => __iconData27,
   default: () => AlarmClock
 });
-var __iconData22, AlarmClock;
+var __iconData27, AlarmClock;
 var init_alarm_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
     init_createLucideIcon();
-    __iconData22 = {
+    __iconData27 = {
       name: "alarm-clock",
       size: 24,
       node: [
@@ -10976,17 +11351,17 @@ var init_alarm_clock = __esm({
         ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
       ]
     };
-    __iconData22.node;
-    AlarmClock = createLucideIcon(__iconData22);
+    __iconData27.node;
+    AlarmClock = createLucideIcon(__iconData27);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData23, TriangleExclamationPoint;
+var __iconData28, TriangleExclamationPoint;
 var init_triangle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData28 = {
       name: "triangle-exclamation-point",
       size: 24,
       node: [
@@ -11002,8 +11377,8 @@ var init_triangle_exclamation_point = __esm({
       ],
       aliases: ["alert-triangle", "triangle-alert"]
     };
-    __iconData23.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData23);
+    __iconData28.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData28);
   }
 });
 
@@ -11019,11 +11394,11 @@ var init_alert_triangle = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-var __iconData24, CircleCheckBig;
+var __iconData29, CircleCheckBig;
 var init_circle_check_big = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
     init_createLucideIcon();
-    __iconData24 = {
+    __iconData29 = {
       name: "circle-check-big",
       size: 24,
       node: [
@@ -11032,8 +11407,8 @@ var init_circle_check_big = __esm({
       ],
       aliases: ["check-circle"]
     };
-    __iconData24.node;
-    CircleCheckBig = createLucideIcon(__iconData24);
+    __iconData29.node;
+    CircleCheckBig = createLucideIcon(__iconData29);
   }
 });
 
@@ -11051,14 +11426,14 @@ var init_check_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs
 var hand_exports = {};
 __export(hand_exports, {
-  __iconData: () => __iconData25,
+  __iconData: () => __iconData30,
   default: () => Hand
 });
-var __iconData25, Hand;
+var __iconData30, Hand;
 var init_hand = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
     init_createLucideIcon();
-    __iconData25 = {
+    __iconData30 = {
       name: "hand",
       size: 24,
       node: [
@@ -11074,17 +11449,17 @@ var init_hand = __esm({
         ]
       ]
     };
-    __iconData25.node;
-    Hand = createLucideIcon(__iconData25);
+    __iconData30.node;
+    Hand = createLucideIcon(__iconData30);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
-var __iconData26, RotateCcwClock;
+var __iconData31, RotateCcwClock;
 var init_rotate_ccw_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
     init_createLucideIcon();
-    __iconData26 = {
+    __iconData31 = {
       name: "rotate-ccw-clock",
       size: 24,
       node: [
@@ -11094,8 +11469,8 @@ var init_rotate_ccw_clock = __esm({
       ],
       aliases: ["history"]
     };
-    __iconData26.node;
-    RotateCcwClock = createLucideIcon(__iconData26);
+    __iconData31.node;
+    RotateCcwClock = createLucideIcon(__iconData31);
   }
 });
 
@@ -11113,14 +11488,14 @@ var init_history = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
 var layers_exports = {};
 __export(layers_exports, {
-  __iconData: () => __iconData27,
+  __iconData: () => __iconData32,
   default: () => Layers
 });
-var __iconData27, Layers;
+var __iconData32, Layers;
 var init_layers = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
     init_createLucideIcon();
-    __iconData27 = {
+    __iconData32 = {
       name: "layers",
       size: 24,
       node: [
@@ -11148,22 +11523,22 @@ var init_layers = __esm({
       ],
       aliases: ["layers-3"]
     };
-    __iconData27.node;
-    Layers = createLucideIcon(__iconData27);
+    __iconData32.node;
+    Layers = createLucideIcon(__iconData32);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData28,
+  __iconData: () => __iconData33,
   default: () => List
 });
-var __iconData28, List;
+var __iconData33, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData33 = {
       name: "list",
       size: 24,
       node: [
@@ -11175,22 +11550,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData28.node;
-    List = createLucideIcon(__iconData28);
+    __iconData33.node;
+    List = createLucideIcon(__iconData33);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs
 var pencil_exports = {};
 __export(pencil_exports, {
-  __iconData: () => __iconData29,
+  __iconData: () => __iconData34,
   default: () => Pencil
 });
-var __iconData29, Pencil;
+var __iconData34, Pencil;
 var init_pencil = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData34 = {
       name: "pencil",
       size: 24,
       node: [
@@ -11204,22 +11579,22 @@ var init_pencil = __esm({
         ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
       ]
     };
-    __iconData29.node;
-    Pencil = createLucideIcon(__iconData29);
+    __iconData34.node;
+    Pencil = createLucideIcon(__iconData34);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData30,
+  __iconData: () => __iconData35,
   default: () => Plus
 });
-var __iconData30, Plus;
+var __iconData35, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData30 = {
+    __iconData35 = {
       name: "plus",
       size: 24,
       node: [
@@ -11227,22 +11602,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData30.node;
-    Plus = createLucideIcon(__iconData30);
+    __iconData35.node;
+    Plus = createLucideIcon(__iconData35);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData31,
+  __iconData: () => __iconData36,
   default: () => Play
 });
-var __iconData31, Play;
+var __iconData36, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData31 = {
+    __iconData36 = {
       name: "play",
       size: 24,
       node: [
@@ -11255,22 +11630,22 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData31.node;
-    Play = createLucideIcon(__iconData31);
+    __iconData36.node;
+    Play = createLucideIcon(__iconData36);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
 var power_exports = {};
 __export(power_exports, {
-  __iconData: () => __iconData32,
+  __iconData: () => __iconData37,
   default: () => Power
 });
-var __iconData32, Power;
+var __iconData37, Power;
 var init_power = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
     init_createLucideIcon();
-    __iconData32 = {
+    __iconData37 = {
       name: "power",
       size: 24,
       node: [
@@ -11278,22 +11653,22 @@ var init_power = __esm({
         ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
       ]
     };
-    __iconData32.node;
-    Power = createLucideIcon(__iconData32);
+    __iconData37.node;
+    Power = createLucideIcon(__iconData37);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs
 var power_off_exports = {};
 __export(power_off_exports, {
-  __iconData: () => __iconData33,
+  __iconData: () => __iconData38,
   default: () => PowerOff
 });
-var __iconData33, PowerOff;
+var __iconData38, PowerOff;
 var init_power_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
     init_createLucideIcon();
-    __iconData33 = {
+    __iconData38 = {
       name: "power-off",
       size: 24,
       node: [
@@ -11303,22 +11678,22 @@ var init_power_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData33.node;
-    PowerOff = createLucideIcon(__iconData33);
+    __iconData38.node;
+    PowerOff = createLucideIcon(__iconData38);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs
 var radio_exports = {};
 __export(radio_exports, {
-  __iconData: () => __iconData34,
+  __iconData: () => __iconData39,
   default: () => Radio
 });
-var __iconData34, Radio;
+var __iconData39, Radio;
 var init_radio = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
     init_createLucideIcon();
-    __iconData34 = {
+    __iconData39 = {
       name: "radio",
       size: 24,
       node: [
@@ -11329,22 +11704,22 @@ var init_radio = __esm({
         ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
       ]
     };
-    __iconData34.node;
-    Radio = createLucideIcon(__iconData34);
+    __iconData39.node;
+    Radio = createLucideIcon(__iconData39);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
 var skip_forward_exports = {};
 __export(skip_forward_exports, {
-  __iconData: () => __iconData35,
+  __iconData: () => __iconData40,
   default: () => SkipForward
 });
-var __iconData35, SkipForward;
+var __iconData40, SkipForward;
 var init_skip_forward = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
     init_createLucideIcon();
-    __iconData35 = {
+    __iconData40 = {
       name: "skip-forward",
       size: 24,
       node: [
@@ -11358,22 +11733,22 @@ var init_skip_forward = __esm({
         ]
       ]
     };
-    __iconData35.node;
-    SkipForward = createLucideIcon(__iconData35);
+    __iconData40.node;
+    SkipForward = createLucideIcon(__iconData40);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs
 var timer_exports = {};
 __export(timer_exports, {
-  __iconData: () => __iconData36,
+  __iconData: () => __iconData41,
   default: () => Timer
 });
-var __iconData36, Timer;
+var __iconData41, Timer;
 var init_timer = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
     init_createLucideIcon();
-    __iconData36 = {
+    __iconData41 = {
       name: "timer",
       size: 24,
       node: [
@@ -11382,17 +11757,17 @@ var init_timer = __esm({
         ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
       ]
     };
-    __iconData36.node;
-    Timer = createLucideIcon(__iconData36);
+    __iconData41.node;
+    Timer = createLucideIcon(__iconData41);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData37, Trash;
+var __iconData42, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData37 = {
+    __iconData42 = {
       name: "trash",
       size: 24,
       node: [
@@ -11404,8 +11779,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData37.node;
-    Trash = createLucideIcon(__iconData37);
+    __iconData42.node;
+    Trash = createLucideIcon(__iconData42);
   }
 });
 
@@ -11423,14 +11798,14 @@ var init_trash_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
 var x_exports = {};
 __export(x_exports, {
-  __iconData: () => __iconData38,
+  __iconData: () => __iconData43,
   default: () => X
 });
-var __iconData38, X;
+var __iconData43, X;
 var init_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
     init_createLucideIcon();
-    __iconData38 = {
+    __iconData43 = {
       name: "x",
       size: 24,
       node: [
@@ -11438,8 +11813,8 @@ var init_x = __esm({
         ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ]
     };
-    __iconData38.node;
-    X = createLucideIcon(__iconData38);
+    __iconData43.node;
+    X = createLucideIcon(__iconData43);
   }
 });
 
@@ -11453,6 +11828,11 @@ var require_common = __commonJS({
     var C = createCommon("wba");
     var ICON_SET = iconsLib.create("wba", {
       "activity": (init_activity(), __toCommonJS(activity_exports)).default,
+      "check": (init_check(), __toCommonJS(check_exports)).default,
+      "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default,
+      "filter": (init_filter(), __toCommonJS(filter_exports)).default,
+      "shield-off": (init_shield_off(), __toCommonJS(shield_off_exports)).default,
+      "wand-2": (init_wand_2(), __toCommonJS(wand_2_exports)).default,
       "bot": (init_bot(), __toCommonJS(bot_exports)).default,
       "calendar-clock": (init_calendar_clock(), __toCommonJS(calendar_clock_exports)).default,
       "clock": (init_clock(), __toCommonJS(clock_exports)).default,
@@ -11508,172 +11888,6 @@ var require_common = __commonJS({
       hostApi,
       autoT
     });
-  }
-});
-
-// packages/shell/client/automation/stats.cjs
-var require_stats = __commonJS({
-  "packages/shell/client/automation/stats.cjs"(exports2, module2) {
-    "use strict";
-    var C = require_common();
-    var icons = require_common().icons;
-    var DENIED = ["vault.*", "host.automation.*", "audit.*", "*.delete", "*.backup"];
-    function kpiRows(s) {
-      var today = s && s.today || {};
-      return [
-        ["total", "layers", s && s.total || 0, "stats.kpi.total", "stats.kpi.totalHint"],
-        ["enabled", "power", s && s.enabled || 0, "stats.kpi.enabled", "stats.kpi.enabledHint"],
-        ["ok", "check-circle", today.ok || 0, "stats.kpi.ok", "stats.kpi.okHint"],
-        ["error", "alert-triangle", today.error || 0, "stats.kpi.error", "stats.kpi.errorHint"],
-        ["skipped", "skip-forward", today.skipped || 0, "stats.kpi.skipped", "stats.kpi.skippedHint"]
-      ];
-    }
-    function StatsBody(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var s = props.s;
-      return h2(
-        "div",
-        { className: "wba-panel" },
-        h2("div", { className: "wba-cards" }, kpiRows(props.s).map(function(k) {
-          return h2(
-            "div",
-            { key: k[0], className: "wba-card" },
-            h2(
-              "div",
-              { className: "wba-card-top" },
-              h2("span", { className: "wba-card-label" }, t(k[3])),
-              icon ? h2("span", { className: "wba-card-ico" }, icon(k[1], 18)) : null
-            ),
-            h2("div", { className: "wba-card-num" }, String(k[2])),
-            h2("p", { className: "wba-card-hint" }, t(k[4]))
-          );
-        })),
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2(
-            "div",
-            { className: "wba-panel-h" },
-            h2("p", { className: "wba-panel-title" }, t("stats.origin.title")),
-            h2("span", { className: "wba-hint" }, t("stats.origin.hint"))
-          ),
-          h2(
-            "div",
-            { className: "wba-kv" },
-            h2("b", null, t("stats.origin.user")),
-            h2("span", null, String(s && s.userRules || 0)),
-            h2("b", null, t("stats.origin.builtin")),
-            h2("span", null, String(s && s.builtinRules || 0)),
-            h2("b", null, t("stats.origin.builtinEnabled")),
-            h2("span", null, String(s && s.builtinEnabled || 0)),
-            h2("b", null, t("stats.origin.builtinDisabled")),
-            h2("span", null, String(s && s.builtinDisabled || 0)),
-            h2("b", null, t("stats.origin.stale")),
-            h2("span", null, String(s && s.builtinStale || 0)),
-            h2("b", null, t("stats.origin.uninstalled")),
-            h2("span", null, String(s && s.builtinUninstalled || 0))
-          )
-        ),
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2(
-            "div",
-            { className: "wba-panel-h" },
-            h2("p", { className: "wba-panel-title" }, t("stats.allowed")),
-            h2("span", { className: "wba-hint" }, t("stats.allowedHint"))
-          ),
-          (props.actions || []).length ? h2("div", { className: "wba-pills" }, (props.actions || []).map(function(a) {
-            return h2("span", { key: a, className: "wba-chip static" }, h2("code", null, a));
-          })) : h2(
-            "div",
-            { className: "wba-empty-inline" },
-            h2("p", { className: "wba-hint" }, t("stats.allowedEmpty")),
-            h2(C.Btn, { h: h2, onClick: props.onSettings }, t("stats.gotoSettings"))
-          )
-        ),
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2(
-            "div",
-            { className: "wba-panel-h" },
-            h2("p", { className: "wba-panel-title" }, t("stats.denied")),
-            h2("span", { className: "wba-hint" }, t("stats.deniedHint"))
-          ),
-          h2("div", { className: "wba-pills" }, (props.denied || DENIED).map(function(a) {
-            return h2("span", { key: a, className: "wba-chip static wba-mono" }, a);
-          }))
-        ),
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2("p", { className: "wba-panel-title" }, t("stats.triggers")),
-          h2("div", { className: "wba-kv" }, ["interval", "dailyAt", "event", "manual"].map(function(k) {
-            return [h2("b", { key: k + "-k" }, t("trigger." + k)), h2("span", { key: k + "-v" }, t("stats.trigger." + k))];
-          }))
-        )
-      );
-    }
-    module2.exports = function StatsView(props) {
-      var h2 = props.h;
-      var api = props.api;
-      var React = props.React;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var t = props.t;
-      var stats = C.useLoad(React, api, "host.automation.stats", {}, []);
-      var opts = C.useLoad(React, api, "host.automation.actionOptions", {}, []);
-      var s = stats.data || { total: 0, enabled: 0, today: {} };
-      return h2(
-        "div",
-        { className: "wba-wrap" },
-        h2(
-          "div",
-          { className: "wba-head" },
-          h2(
-            "div",
-            null,
-            h2("h2", { className: "wba-title" }, t("stats.title")),
-            h2("p", { className: "wba-sub" }, t("stats.subtitle"))
-          ),
-          h2(
-            "div",
-            { className: "wba-row" },
-            h2(C.Btn, { h: h2, onClick: function() {
-              stats.refresh();
-              opts.refresh();
-            } }, t("common.refresh")),
-            h2(C.Btn, { h: h2, kind: "primary", onClick: function() {
-              if (props.onNavigate) props.onNavigate("rules", { new: true });
-            } }, icons.label("plus", t("common.createShort"), { short: true }))
-          )
-        ),
-        stats.error ? h2(C.Notice, { h: h2, kind: "error", text: stats.error }) : null,
-        s.staleCount ? h2(C.Notice, { h: h2, kind: "warn", text: t("stats.staleWarning", { n: s.staleCount }) }) : null,
-        s.builtinStale || s.builtinUninstalled ? h2(C.Notice, {
-          h: h2,
-          kind: "warn",
-          text: t("stats.originWarning", { stale: s.builtinStale || 0, uninstalled: s.builtinUninstalled || 0 })
-        }) : null,
-        stats.loading ? h2("div", { className: "wba-cards" }, [0, 1, 2, 3, 4].map(function(i) {
-          return h2("div", { key: i, className: "wba-card" }, h2("div", { className: "wba-skel" }));
-        })) : h2(StatsBody, {
-          h: h2,
-          t,
-          icon: props.icon,
-          s,
-          actions: opts.data && opts.data.actions || [],
-          denied: opts.data && opts.data.denied || DENIED,
-          onSettings: function() {
-            if (props.onNavigate) props.onNavigate("config");
-          }
-        })
-      );
-    };
-    module2.exports.StatsBody = StatsBody;
-    module2.exports.DENIED = DENIED;
   }
 });
 
@@ -13754,6 +13968,429 @@ var require_runs = __commonJS({
   }
 });
 
+// packages/addons/lib/quick-menu.cjs
+var require_quick_menu = __commonJS({
+  "packages/addons/lib/quick-menu.cjs"(exports2, module2) {
+    "use strict";
+    var STYLE_ID = "wb-quick-menu-css";
+    var VIEWPORT_MARGIN = 8;
+    var ROW_HEIGHT = 38;
+    var styles = [
+      ".wbqm{position:fixed;z-index:70;box-sizing:border-box;min-width:160px;max-width:240px;padding:4px;",
+      "border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);",
+      "box-shadow:0 12px 32px color-mix(in oklab,var(--wb-line) 55%,transparent);",
+      "display:flex;flex-direction:column;gap:2px;animation:wbqm-in .12s ease-out}",
+      "@keyframes wbqm-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}",
+      ".wbqm-item{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:36px;",
+      "padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-size:13px;",
+      "text-align:left;cursor:pointer}",
+      ".wbqm-item:hover,.wbqm-item:focus-visible{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);outline:none}",
+      ".wbqm-item[data-tone=danger]{color:var(--wb-danger)}",
+      ".wbqm-item[data-tone=danger]:hover,.wbqm-item[data-tone=danger]:focus-visible{background:color-mix(in oklab,var(--wb-danger) 14%,transparent)}",
+      ".wbqm-item svg{flex:none}",
+      ".wbqm-note{padding:8px 10px 4px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
+      ".wbqm-sep{height:1px;margin:2px 6px;background:var(--wb-line)}"
+    ].join("");
+    function defaultViewport() {
+      if (typeof window === "undefined") return null;
+      return { width: window.innerWidth, height: window.innerHeight };
+    }
+    function ensureStyles(doc) {
+      var d = doc || (typeof document === "undefined" ? null : document);
+      if (!d || !d.head) return false;
+      if (d.getElementById(STYLE_ID)) return true;
+      var node = d.createElement("style");
+      node.id = STYLE_ID;
+      node.textContent = styles;
+      d.head.appendChild(node);
+      return true;
+    }
+    function positionOf(input) {
+      var viewport = input && input.viewport || {};
+      var vw = Number(viewport.width) > 0 ? Number(viewport.width) : 360;
+      var vh = Number(viewport.height) > 0 ? Number(viewport.height) : 640;
+      var width = Number(input && input.width) > 0 ? Number(input.width) : 200;
+      var height = Number(input && input.height) > 0 ? Number(input.height) : ROW_HEIGHT;
+      var margin = Number(input && input.margin) >= 0 ? Number(input.margin) : VIEWPORT_MARGIN;
+      var rect = input && input.anchorRect;
+      var left;
+      var top;
+      var placement = "below";
+      if (rect && Number(rect.width) >= 0) {
+        left = Number(rect.left) || 0;
+        top = (Number(rect.bottom) || 0) + 2;
+        if (top + height > vh - margin) {
+          var above = (Number(rect.top) || 0) - height - 2;
+          if (above >= margin) {
+            top = above;
+            placement = "above";
+          }
+        }
+      } else {
+        left = (Number(input && input.x) || 0) - 8;
+        top = (Number(input && input.y) || 0) + 4;
+      }
+      left = Math.max(margin, Math.min(left, vw - width - margin));
+      top = Math.max(margin, Math.min(top, vh - height - margin));
+      return { left: Math.round(left), top: Math.round(top), placement };
+    }
+    function QuickMenu(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var items = (Array.isArray(props.items) ? props.items : []).filter(Boolean);
+      var confirmState = React.useState("");
+      var confirmKey = confirmState[0];
+      var setConfirmKey = confirmState[1];
+      var rootRef = React.useRef ? React.useRef(null) : { current: null };
+      var restoreRef = React.useRef ? React.useRef(null) : { current: null };
+      ensureStyles(props.document);
+      React.useEffect(function() {
+        restoreRef.current = typeof document !== "undefined" ? document.activeElement : null;
+        var node = rootRef.current;
+        var first = node && node.querySelector ? node.querySelector(".wbqm-item") : null;
+        if (first && typeof first.focus === "function") first.focus();
+        function onDown(event) {
+          var target = event.target;
+          if (rootRef.current && target && rootRef.current.contains && rootRef.current.contains(target)) return;
+          if (typeof props.onClose === "function") props.onClose();
+        }
+        function onKey(event) {
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            if (typeof props.onClose === "function") props.onClose();
+          }
+        }
+        if (typeof document !== "undefined" && document.addEventListener) {
+          document.addEventListener("pointerdown", onDown, true);
+          document.addEventListener("keydown", onKey, true);
+        }
+        return function() {
+          if (typeof document !== "undefined" && document.removeEventListener) {
+            document.removeEventListener("pointerdown", onDown, true);
+            document.removeEventListener("keydown", onKey, true);
+          }
+          var restore = restoreRef.current;
+          if (restore && typeof restore.focus === "function" && document.contains && document.contains(restore)) {
+            restore.focus();
+          }
+        };
+      }, []);
+      function onKeyDown(event) {
+        var node = rootRef.current;
+        if (!node || !node.querySelectorAll) return;
+        var rows2 = [].slice.call(node.querySelectorAll(".wbqm-item"));
+        if (!rows2.length) return;
+        var index = rows2.indexOf(document.activeElement);
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          rows2[(index + 1 + rows2.length) % rows2.length].focus();
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          rows2[(index - 1 + rows2.length) % rows2.length].focus();
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          rows2[0].focus();
+        } else if (event.key === "End") {
+          event.preventDefault();
+          rows2[rows2.length - 1].focus();
+        }
+      }
+      var width = Number(props.width) > 0 ? Number(props.width) : 200;
+      var rows = confirmKey ? 2 : items.length;
+      var height = rows * ROW_HEIGHT + 12;
+      var box = positionOf({
+        // 调用方（宿主 view-menu）现在可以直接把视口尺寸传进来，不必先夹边再反推 anchorRect。
+        viewport: props.viewport || defaultViewport() || void 0,
+        x: props.x,
+        y: props.y,
+        anchorRect: props.anchorRect,
+        width,
+        height,
+        margin: props.margin
+      });
+      function row(item, index) {
+        return h2(
+          "button",
+          {
+            key: item.key || String(index),
+            type: "button",
+            role: "menuitem",
+            className: "wbqm-item",
+            "data-tone": item.tone === "danger" ? "danger" : void 0,
+            "data-action": item.key || void 0,
+            onClick: function() {
+              if (item.confirm) {
+                setConfirmKey(item.key || String(index));
+                return;
+              }
+              if (typeof props.onClose === "function") props.onClose();
+              if (typeof item.onSelect === "function") item.onSelect();
+            }
+          },
+          typeof item.icon === "function" ? item.icon() : null,
+          h2("span", null, item.label)
+        );
+      }
+      var confirming = null;
+      for (var i = 0; i < items.length; i += 1) {
+        if (items[i] && (items[i].key || String(i)) === confirmKey) confirming = items[i];
+      }
+      var body;
+      if (confirming) {
+        body = [
+          h2("div", { className: "wbqm-note", key: "note", role: "alert" }, confirming.confirm && confirming.confirm.text || "\u786E\u5B9A\u8981\u8FD9\u6837\u505A\u5417\uFF1F"),
+          h2(
+            "button",
+            {
+              key: "ok",
+              type: "button",
+              role: "menuitem",
+              className: "wbqm-item",
+              "data-tone": "danger",
+              "data-action": "confirm",
+              onClick: function() {
+                if (typeof props.onClose === "function") props.onClose();
+                if (typeof confirming.onSelect === "function") confirming.onSelect();
+              }
+            },
+            confirming.confirm && confirming.confirm.label || "\u786E\u8BA4"
+          ),
+          h2(
+            "button",
+            {
+              key: "cancel",
+              type: "button",
+              role: "menuitem",
+              className: "wbqm-item",
+              "data-action": "cancel",
+              onClick: function() {
+                setConfirmKey("");
+              }
+            },
+            "\u53D6\u6D88"
+          )
+        ];
+      } else {
+        body = items.map(row);
+      }
+      return h2(
+        "div",
+        {
+          className: "wbqm",
+          role: "menu",
+          ref: rootRef,
+          tabIndex: -1,
+          "aria-label": props.label || "\u5FEB\u6377\u64CD\u4F5C",
+          "data-placement": box.placement,
+          style: { left: box.left + "px", top: box.top + "px", width: width + "px" },
+          onKeyDown
+        },
+        body
+      );
+    }
+    module2.exports = {
+      STYLE_ID,
+      ROW_HEIGHT,
+      styles,
+      ensureStyles,
+      positionOf,
+      QuickMenu
+    };
+  }
+});
+
+// packages/addons/lib/keyboard-inset.cjs
+var require_keyboard_inset = __commonJS({
+  "packages/addons/lib/keyboard-inset.cjs"(exports2, module2) {
+    "use strict";
+    var KEYBOARD_MIN_INSET = 80;
+    function insetHeight(input) {
+      var windowHeight = Number(input && input.windowHeight) || 0;
+      var viewportHeight = Number(input && input.viewportHeight) || 0;
+      var offsetTop = Number(input && input.offsetTop) || 0;
+      if (!windowHeight || !viewportHeight) return 0;
+      var inset = Math.round(windowHeight - (viewportHeight + offsetTop));
+      if (inset < KEYBOARD_MIN_INSET) return 0;
+      return inset;
+    }
+    function measureInset(view) {
+      var vv = view && view.visualViewport;
+      if (!vv) return 0;
+      return insetHeight({
+        windowHeight: view.innerHeight,
+        viewportHeight: vv.height,
+        offsetTop: vv.offsetTop
+      });
+    }
+    function useKeyboardInset(React) {
+      var state = React.useState(0);
+      var inset = state[0];
+      var setInset = state[1];
+      React.useEffect(function() {
+        if (typeof window === "undefined" || !window.visualViewport) return void 0;
+        var viewport = window.visualViewport;
+        function sync() {
+          setInset(insetHeight({
+            windowHeight: window.innerHeight,
+            viewportHeight: viewport.height,
+            offsetTop: viewport.offsetTop
+          }));
+        }
+        sync();
+        viewport.addEventListener("resize", sync);
+        viewport.addEventListener("scroll", sync);
+        return function() {
+          viewport.removeEventListener("resize", sync);
+          viewport.removeEventListener("scroll", sync);
+        };
+      }, []);
+      return inset;
+    }
+    module2.exports = {
+      KEYBOARD_MIN_INSET,
+      insetHeight,
+      measureInset,
+      useKeyboardInset
+    };
+  }
+});
+
+// packages/addons/lib/sticky-bar.cjs
+var require_sticky_bar = __commonJS({
+  "packages/addons/lib/sticky-bar.cjs"(exports2, module2) {
+    "use strict";
+    var quickMenu = require_quick_menu();
+    var keyboard2 = require_keyboard_inset();
+    var BAR_HEIGHT = 56;
+    var MAX_VISIBLE = 3;
+    var STYLES = [
+      ".wbbar{position:fixed;left:0;right:0;bottom:var(--wb-kb,0px);z-index:850;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));background:var(--wb-card);border-top:1px solid var(--wb-line);box-shadow:0 -4px 18px color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);min-height:calc(" + BAR_HEIGHT + "px + var(--wb-safe-bottom,0px))}",
+      ".wbbar[data-tone=accent]{border-top-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
+      // 键盘弹起时条子已经抬到键盘上沿，安全区留白要收掉，否则中间空出一条带。
+      ".wbbar[data-keyboard=1]{padding-bottom:8px}",
+      ".wbbar-grow{flex:1;min-width:0}",
+      ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
+      ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 动作组：贴右，主操作放最后（拇指从右往左扫的第一个位置）。
+      ".wbbar-acts{flex:none;display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0}",
+      ".wbbar-act{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+      ".wbbar-act:hover,.wbbar-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbbar-act[disabled]{opacity:.5;cursor:default}",
+      ".wbbar-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      ".wbbar-act[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
+      ".wbbar-more{min-width:40px;padding:0 10px;font-size:16px;line-height:1}",
+      // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，
+      // 在桌面内嵌里掉到窗口底部。flow=inline 让条子回到文档流，由所在屏的 flex 列压到底。
+      ".wbbar[data-flow=inline]{position:static;left:auto;right:auto;bottom:auto;z-index:auto;box-shadow:none;flex:none}"
+    ].join("\n");
+    function spacerStyle(extra) {
+      var pad = Number(extra) > 0 ? Number(extra) : 0;
+      return { paddingBottom: "calc(" + (BAR_HEIGHT + pad) + "px + var(--wb-safe-bottom,0px))" };
+    }
+    function splitActions(actions, maxVisible) {
+      var list = Array.isArray(actions) ? actions.filter(Boolean) : [];
+      var limit = Number(maxVisible) > 0 ? Math.floor(Number(maxVisible)) : MAX_VISIBLE;
+      limit = Math.max(1, Math.min(list.length, limit));
+      return { visible: list.slice(0, limit), overflow: list.slice(limit) };
+    }
+    function Bar(props) {
+      var h2 = props.h;
+      return h2("div", {
+        className: "wbbar" + (props.className ? " " + props.className : ""),
+        "data-tone": props.tone || "default",
+        "data-flow": props.flow || "fixed",
+        "data-keyboard": props.keyboardInset ? "1" : void 0,
+        role: "toolbar",
+        "aria-label": props.label,
+        style: props.style
+      }, [
+        props.note ? h2("div", { className: "wbbar-note", key: "note" }, props.note) : null,
+        props.children
+      ]);
+    }
+    function LiveBar(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var inset = keyboard2.useKeyboardInset(React);
+      var split = splitActions(props.actions, props.maxVisible);
+      var anchorState = React.useState(null);
+      var anchor = anchorState[0], setAnchor = anchorState[1];
+      function actButton(item, index) {
+        return h2("button", {
+          key: item.key || String(index),
+          type: "button",
+          className: "wbbar-act",
+          "data-primary": item.primary ? "1" : void 0,
+          "data-tone": item.tone,
+          disabled: item.disabled ? true : void 0,
+          onClick: item.onClick
+        }, item.icon ? item.icon() : null, h2("span", null, item.label));
+      }
+      var acts = split.visible.map(actButton);
+      var moreButton = split.overflow.length ? h2("button", {
+        key: "wb-more",
+        type: "button",
+        className: "wbbar-act wbbar-more",
+        "aria-label": props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
+        "aria-haspopup": "menu",
+        "aria-expanded": anchor ? "true" : "false",
+        onClick: function(event) {
+          var rect = event.currentTarget.getBoundingClientRect();
+          setAnchor({ left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width });
+        }
+      }, "\u22EF") : null;
+      var menu = anchor ? h2(quickMenu.QuickMenu, {
+        h: h2,
+        React,
+        anchorRect: anchor,
+        label: props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
+        width: Number(props.menuWidth) > 0 ? Number(props.menuWidth) : 180,
+        items: split.overflow.map(function(item, index) {
+          return {
+            key: item.key || String(index),
+            label: item.label,
+            tone: item.tone,
+            icon: item.icon,
+            onSelect: item.onClick
+          };
+        }),
+        onClose: function() {
+          setAnchor(null);
+        }
+      }) : null;
+      return h2(Bar, {
+        h: h2,
+        className: props.className,
+        tone: props.tone,
+        flow: props.flow,
+        label: props.label,
+        note: props.note,
+        // 只有 fixed 底条才需要按键盘高度抬起；inline 流由所在屏的 flex 列负责。
+        style: inset && props.flow !== "inline" ? { bottom: inset + "px" } : props.style,
+        keyboardInset: inset
+      }, [
+        acts.length ? h2("div", { className: "wbbar-acts", key: "acts" }, acts) : null,
+        moreButton,
+        menu,
+        props.children
+      ]);
+    }
+    function StickyBar(props) {
+      var interactive = props.React || Array.isArray(props.actions) && props.actions.length > 0;
+      return props.h(interactive ? LiveBar : Bar, props);
+    }
+    module2.exports = {
+      styles: STYLES,
+      BAR_HEIGHT,
+      MAX_VISIBLE,
+      spacerStyle,
+      splitActions,
+      StickyBar,
+      Bar
+    };
+  }
+});
+
 // packages/shell/client/automation/action-picker.cjs
 var require_action_picker = __commonJS({
   "packages/shell/client/automation/action-picker.cjs"(exports2, module2) {
@@ -14094,95 +14731,3591 @@ var require_config = __commonJS({
   }
 });
 
+// packages/shell/client/automation/shells/narrow-config.cjs
+var require_narrow_config = __commonJS({
+  "packages/shell/client/automation/shells/narrow-config.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var SB = require_sticky_bar();
+    var NF = require_number_field();
+    var AP = require_action_picker();
+    var D = require_disclosure().createDisclosure(React);
+    function ConfigTab(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      return h2(
+        "div",
+        { className: "wba-n-page" },
+        h2(
+          "div",
+          { className: "wba-n-body", style: SB.spacerStyle() },
+          ctx.cfg.error ? h2(C.Notice, { h: h2, kind: "error", text: ctx.cfg.error }) : null,
+          LimitGroup(ctx),
+          PickerGroup(ctx),
+          ConstraintsGroup(ctx)
+        ),
+        h2(ConfigStickyBar, { ctx })
+      );
+    }
+    function LimitGroup(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var cfg = ctx.cfg;
+      if (!cfg.base) return null;
+      return h2(
+        D.Disclosure,
+        {
+          title: t("config.limit.title"),
+          meta: "",
+          defaultOpen: true,
+          className: "wba-n-disc"
+        },
+        h2(
+          "div",
+          { className: "wba-field" },
+          h2("label", { className: "wba-label" }, t("config.limit.maxRules")),
+          h2(NF.NumberField, {
+            h: h2,
+            lang: ctx.lang,
+            wide: true,
+            integer: true,
+            min: 1,
+            max: 500,
+            value: cfg.form.maxRules,
+            ariaLabel: t("config.limit.maxRules"),
+            onCommit: function(v) {
+              cfg.onChange("maxRules", v);
+            }
+          })
+        ),
+        h2(
+          "div",
+          { className: "wba-field" },
+          h2("label", { className: "wba-label" }, t("config.limit.perHour")),
+          h2(NF.NumberField, {
+            h: h2,
+            lang: ctx.lang,
+            wide: true,
+            integer: true,
+            min: 1,
+            max: 600,
+            value: cfg.form.perHour,
+            ariaLabel: t("config.limit.perHour"),
+            onCommit: function(v) {
+              cfg.onChange("perHour", v);
+            }
+          })
+        ),
+        h2("p", { className: "wba-hint" }, t("config.limit.hint"))
+      );
+    }
+    function PickerGroup(ctx) {
+      var h2 = ctx.h;
+      var cfg = ctx.cfg;
+      return h2(AP.ActionPicker, {
+        h: ctx.h,
+        React,
+        t: ctx.t,
+        icon: ctx.icon,
+        items: ctx.catalog && ctx.catalog.items || [],
+        selected: cfg.form.allowedActions || [],
+        onChange: function(list) {
+          cfg.onChange("allowedActions", list);
+        },
+        loading: !!(ctx.catalog && ctx.catalog.loading),
+        error: ctx.catalog && ctx.catalog.error || ""
+      });
+    }
+    function ConstraintsGroup(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var cfg = ctx.cfg;
+      if (!cfg.base) return null;
+      return h2(
+        D.Disclosure,
+        {
+          title: t("config.constraints.title"),
+          meta: "",
+          defaultOpen: false,
+          className: "wba-n-disc"
+        },
+        configConstraints().map(function(key) {
+          return h2(
+            "div",
+            { key, className: "wba-n-cons" },
+            h2("span", { className: "wba-n-cons-t" }, t("config.c." + key))
+          );
+        })
+      );
+    }
+    function configConstraints() {
+      return require_config().CONSTRAINTS;
+    }
+    function ConfigStickyBar(props) {
+      var ctx = props.ctx;
+      var h2 = ctx.h;
+      var t = ctx.t;
+      return h2(SB.StickyBar, {
+        h: h2,
+        React,
+        actions: [
+          {
+            key: "save",
+            label: t("auto_narrow_settingsSave"),
+            primary: true,
+            disabled: !ctx.cfg.dirty || ctx.cfg.busy,
+            onClick: ctx.cfg.onSave
+          },
+          { key: "refresh", label: t("auto_common_refresh"), onClick: ctx.cfg.refresh }
+        ],
+        maxVisible: 1,
+        moreLabel: t("auto_narrow_moreActions"),
+        label: t("config.title")
+      });
+    }
+    module2.exports = {
+      ConfigTab,
+      LimitGroup,
+      PickerGroup,
+      ConstraintsGroup,
+      ConfigStickyBar
+    };
+  }
+});
+
+// packages/addons/lib/skeleton.cjs
+var require_skeleton = __commonJS({
+  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    module2.exports = function createSkeleton(options) {
+      var opts = options || {};
+      var prefix = opts.prefix;
+      var text = opts.text || function(lang) {
+        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+      };
+      return function Skeleton(props) {
+        var label = props.label || text(props.lang);
+        return h2(
+          "div",
+          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
+          h2("span", { className: prefix + "-sr" }, label),
+          [0, 1, 2].map(function(i) {
+            return h2(
+              "div",
+              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
+              h2("div", { className: prefix + "-sk" }),
+              h2("div", { className: prefix + "-sk" }),
+              h2("div", { className: prefix + "-sk" })
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/state-panel.cjs
+var require_state_panel = __commonJS({
+  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
+    "use strict";
+    var createSkeleton = require_skeleton();
+    var STYLES = [
+      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
+      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
+      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
+      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
+      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
+      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
+      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
+      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
+      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
+      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
+    ].join("\n");
+    var TEXT = {
+      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
+      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
+      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+    };
+    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
+    var SKELETONS = {};
+    function skeletonFor(prefix) {
+      var name = prefix || "wbsp";
+      if (!SKELETONS[name]) {
+        SKELETONS[name] = createSkeleton({
+          prefix: name,
+          text: function(lang) {
+            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+          }
+        });
+      }
+      return SKELETONS[name];
+    }
+    function StatePanel(props) {
+      var h2 = props.h;
+      var kind = KINDS[props.kind] ? props.kind : "empty";
+      var lang = props.lang === "en" ? "en" : "zh";
+      var pack = TEXT[kind];
+      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
+      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
+      if (kind === "skeleton") {
+        var Skeleton = skeletonFor(props.prefix);
+        return h2("div", {
+          className: "wbstate" + (props.className ? " " + props.className : ""),
+          "data-kind": "skeleton",
+          role: "status",
+          "aria-busy": true,
+          "aria-label": props.label || title
+        }, h2(Skeleton, { lang, label: props.label || title }));
+      }
+      var actions = [];
+      if (kind === "error" || kind === "offline") {
+        var retry = props.onRetry || props.onAction;
+        if (typeof retry === "function") {
+          actions.push(h2("button", {
+            key: "retry",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: retry
+          }, props.retryLabel || pack.action[lang]));
+        }
+      }
+      if (!actions.length) {
+        if (props.action) actions.push(props.action);
+        else if (typeof props.onAction === "function") {
+          actions.push(h2("button", {
+            key: "act",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: props.onAction
+          }, props.actionLabel || pack.action[lang]));
+        }
+      }
+      return h2("div", {
+        className: "wbstate" + (props.className ? " " + props.className : ""),
+        "data-kind": kind,
+        role: kind === "error" ? "alert" : "status"
+      }, [
+        h2(
+          "div",
+          { className: "wbstate-title", key: "title" },
+          kind === "offline" || kind === "locked" ? [h2("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
+        ),
+        description ? h2("div", { className: "wbstate-desc", key: "desc" }, description) : null,
+        actions.length ? h2("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
+        props.children || null
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      KINDS,
+      TEXT,
+      skeletonFor,
+      StatePanel
+    };
+  }
+});
+
+// packages/shell/client/automation/shells/narrow.cjs
+var require_narrow = __commonJS({
+  "packages/shell/client/automation/shells/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var rulesLib = require_rules();
+    var trig = require_trigger_fields();
+    var agents = require_agent_timing();
+    var narrowConfig = require_narrow_config();
+    var runsLib = require_runs();
+    var SW = require_switch();
+    var SB = require_sticky_bar();
+    var SP = require_state_panel();
+    var QM = require_quick_menu();
+    var TAB_TITLES = {
+      overview: "auto_tab_overview",
+      rules: "rules.title",
+      runs: "runs.title",
+      config: "config.title"
+    };
+    var TAB_ICONS = {
+      overview: "activity",
+      rules: "list",
+      runs: "history",
+      config: "sliders-horizontal"
+    };
+    var TAB_KEYS = ["overview", "rules", "runs", "config"];
+    function NarrowShell(ctx) {
+      var h2 = ctx.h;
+      var body = null;
+      if (ctx.tab === "rules") body = h2(RulesTab, ctx);
+      else if (ctx.tab === "runs") body = h2(RunsTab, ctx);
+      else if (ctx.tab === "config") body = h2(narrowConfig.ConfigTab, ctx);
+      else body = h2(OverviewTab, ctx);
+      return h2(
+        "div",
+        { className: "wba-n-shell" },
+        h2(TopBar, ctx),
+        ctx.msg ? h2(C.Notice, { h: h2, kind: ctx.msg.kind, text: ctx.msg.text }) : null,
+        body
+      );
+    }
+    function TopBar(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var menuS = React.useState(false);
+      var open = menuS[0];
+      var setOpen = menuS[1];
+      var anchorS = React.useState(null);
+      var anchor = anchorS[0];
+      var setAnchor = anchorS[1];
+      return h2(
+        "div",
+        { className: "wba-n-top" },
+        h2("span", { className: "wba-n-title" }, t(TAB_TITLES[ctx.tab] || ctx.tab)),
+        h2("button", {
+          type: "button",
+          className: "wba-n-topmore",
+          "aria-label": t("auto_narrow_tabs"),
+          "aria-haspopup": "menu",
+          "aria-expanded": open ? "true" : "false",
+          onClick: function(e) {
+            var rect = e.currentTarget.getBoundingClientRect();
+            setAnchor({
+              left: rect.left,
+              top: rect.top,
+              right: rect.right,
+              bottom: rect.bottom,
+              width: rect.width,
+              height: rect.height
+            });
+            setOpen(!open);
+          }
+        }, "\u22EF"),
+        open && anchor ? h2(QM.QuickMenu, {
+          h: h2,
+          React,
+          anchorRect: anchor,
+          viewport: ctx.viewport,
+          label: t("auto_narrow_tabs"),
+          width: 200,
+          items: TAB_KEYS.map(function(key) {
+            return {
+              key,
+              label: t(TAB_TITLES[key]),
+              icon: function() {
+                return ctx.icon(TAB_ICONS[key], 14);
+              },
+              onSelect: function() {
+                setOpen(false);
+                ctx.onTab(key);
+              }
+            };
+          }),
+          onClose: function() {
+            setOpen(false);
+          }
+        }) : null
+      );
+    }
+    function OverviewTab(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var stats = ctx.stats;
+      var runs = ctx.runs.data || [];
+      var today = stats && stats.today || {};
+      var running = runs.filter(function(r) {
+        return !r.finishedAt;
+      }).length;
+      var nextTs = nextRunTs(ctx.rules.data);
+      var recent = runs.slice(0, 5);
+      var failing = (ctx.rules.data || []).filter(function(r) {
+        return r.lastRun && r.lastRun.status === "error";
+      });
+      return h2(
+        "div",
+        { className: "wba-n-page" },
+        h2(
+          "div",
+          { className: "wba-n-body" },
+          ctx.statsError ? h2(C.Notice, { h: h2, kind: "error", text: ctx.statsError }) : null,
+          h2(
+            "div",
+            { className: "wba-n-qcards" },
+            h2(QCard, {
+              h: h2,
+              t,
+              icon,
+              title: t("auto_narrow_qRunning"),
+              value: running > 0 ? String(running) : t("auto_narrow_qRunningNone"),
+              ico: "activity"
+            }),
+            h2(QCard, {
+              h: h2,
+              t,
+              icon,
+              title: t("auto_narrow_qToday"),
+              value: String(today.ok || 0) + " / " + String(today.error || 0),
+              ico: "check-circle"
+            }),
+            h2(QCard, {
+              h: h2,
+              t,
+              icon,
+              title: t("auto_narrow_qNext"),
+              value: nextTs ? nextText(nextTs, ctx.lang, t) : t("auto_narrow_nextNone"),
+              ico: "clock"
+            })
+          ),
+          h2(
+            "div",
+            { className: "wba-n-sec" },
+            h2(
+              "div",
+              { className: "wba-n-sech" },
+              h2("span", { className: "wba-n-sect" }, t("auto_narrow_recent")),
+              h2("button", {
+                type: "button",
+                className: "wba-n-linkbtn",
+                onClick: function() {
+                  ctx.onTab("runs");
+                }
+              }, t("auto_narrow_openRuns"))
+            ),
+            h2(TimelineList, { ctx, rows: recent, twoCol: !!ctx.twoCol })
+          ),
+          failing.length ? h2(
+            "div",
+            { className: "wba-n-failcard" },
+            h2(
+              "div",
+              { className: "wba-n-sech" },
+              h2("span", { className: "wba-n-sect" }, t("auto_narrow_failing"))
+            ),
+            failing.slice(0, 5).map(function(rule) {
+              return h2(
+                "button",
+                {
+                  key: rule.id,
+                  type: "button",
+                  className: "wba-n-failrow",
+                  onClick: function() {
+                    ctx.onFailRule(rule);
+                  }
+                },
+                h2("span", { className: "wba-n-failname" }, rule.name),
+                h2(
+                  "span",
+                  { className: "wba-n-failerr" },
+                  String(rule.lastRun.error || "\u2014").slice(0, 80)
+                )
+              );
+            })
+          ) : null,
+          h2("button", {
+            type: "button",
+            className: "wba-n-linkbtn wba-n-center",
+            onClick: function() {
+              ctx.onTab("rules");
+            }
+          }, t("auto_narrow_overviewAll"))
+        )
+      );
+    }
+    function QCard(props) {
+      return props.h(
+        "div",
+        { className: "wba-n-qcard" },
+        props.h(
+          "span",
+          { className: "wba-n-qhead" },
+          props.icon(props.ico, 13),
+          props.title
+        ),
+        props.h("span", { className: "wba-n-qvalue" }, props.value)
+      );
+    }
+    function RulesTab(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var rows = rulesLib.filterRules(ctx.rules.data || [], ctx.filters);
+      var noActions = ctx.actions.length === 0;
+      var offline = ctx.agentStatus && ctx.agentStatus.available === false;
+      var orphans = ctx.agentStatus && ctx.agentStatus.orphans && ctx.agentStatus.orphans.length;
+      var loading = ctx.rules.loading && !(ctx.rules.data || []).length;
+      var groups = rows.length > 8 ? groupRules(rows) : [{ on: null, items: rows }];
+      return h2(
+        "div",
+        { className: "wba-n-page" },
+        h2(
+          "div",
+          { className: "wba-n-body", style: SB.spacerStyle() },
+          offline ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.agentOffline") }) : null,
+          orphans ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.orphans") }) : null,
+          loading ? h2(SP.StatePanel, { h: h2, kind: "skeleton", prefix: "wba", label: t }) : ctx.rules.error ? h2(SP.StatePanel, {
+            h: h2,
+            kind: "error",
+            label: t,
+            title: ctx.rules.error,
+            onRetry: ctx.rules.refresh,
+            retryLabel: t("auto_common_retry")
+          }) : rows.length === 0 ? h2(SP.StatePanel, {
+            h: h2,
+            kind: "empty",
+            label: t,
+            title: t("auto_narrow_emptyList"),
+            description: noActions ? t("auto_narrow_lockedBody") : t("auto_narrow_emptyListBody"),
+            actionLabel: noActions ? t("auto_stats.gotoSettings") : void 0,
+            onAction: noActions ? function() {
+              ctx.onTab("config");
+            } : void 0
+          }) : groups.map(function(group, i) {
+            return h2(
+              "div",
+              { key: i, className: "wba-n-group" },
+              group.on !== null ? h2(
+                "div",
+                { className: "wba-n-grouph" },
+                group.on ? t("auto_narrow_groupOn") : t("auto_narrow_groupOff")
+              ) : null,
+              group.items.map(function(rule) {
+                return h2(RuleRowN, { key: rule.id, ctx, rule });
+              })
+            );
+          })
+        ),
+        h2(RulesStickyBar, { ctx, filterable: true })
+      );
+    }
+    function groupRules(rows) {
+      var on = rows.filter(function(r) {
+        return r.enabled;
+      });
+      var off = rows.filter(function(r) {
+        return !r.enabled;
+      });
+      return [
+        on.length ? { on: true, items: on } : null,
+        off.length ? { on: false, items: off } : null
+      ].filter(Boolean);
+    }
+    function RulesStickyBar(props) {
+      var ctx = props.ctx;
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      return h2(SB.StickyBar, {
+        h: h2,
+        React,
+        actions: [
+          { key: "new", label: t("auto_common_create"), primary: true, icon: function() {
+            return icon("plus", 14);
+          }, onClick: ctx.onNew },
+          { key: "refresh", label: t("auto_common_refresh"), onClick: ctx.refreshRuleData },
+          { key: "perms", label: t("auto_narrow_permsTitle"), onClick: ctx.onPerms },
+          { key: "templates", label: t("auto_narrow_templatesTitle"), onClick: ctx.onTemplates },
+          { key: "filter", label: t("auto_narrow_filter"), onClick: ctx.onRuleFilterPanel }
+        ],
+        maxVisible: 1,
+        moreLabel: t("auto_narrow_moreActions"),
+        label: t("rules.title")
+      });
+    }
+    function RuleRowN(props) {
+      var ctx = props.ctx;
+      var rule = props.rule;
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var builtin = rule.origin === "plugin";
+      var agentRule = rule.execMode === "agent";
+      var summary = agentRule ? agents.timingText(rule.agent && rule.agent.timing, t) : trig.triggerText(rule, t);
+      var toggling = ctx.togglingId === rule.id;
+      var running = ctx.runningId === rule.id;
+      var last = rule.lastRun || (rule.lastRunAt ? { status: rule.lastStatus || "ok", startedAt: rule.lastRunAt, error: rule.lastError } : null);
+      var menuS = React.useState(false);
+      var menuOpen = menuS[0];
+      var setMenu = menuS[1];
+      var anchorS = React.useState(null);
+      var anchor = anchorS[0];
+      var setAnchor = anchorS[1];
+      var items = [];
+      if (!agentRule || !rule.scheduleMissing) {
+        items.push({
+          key: "run",
+          label: t("auto_common_run"),
+          icon: function() {
+            return icon("play", 14);
+          },
+          onSelect: function() {
+            setMenu(false);
+            ctx.onRun(rule);
+          }
+        });
+      }
+      if (!builtin) {
+        items.push({
+          key: "edit",
+          label: t("auto_common_edit"),
+          icon: function() {
+            return icon("pencil", 14);
+          },
+          onSelect: function() {
+            setMenu(false);
+            ctx.onEdit(rule);
+          }
+        });
+        items.push({
+          key: "copy",
+          label: t("auto_narrow_copy"),
+          icon: function() {
+            return icon("layers", 14);
+          },
+          onSelect: function() {
+            setMenu(false);
+            ctx.onCopy(rule);
+          }
+        });
+      }
+      items.push({
+        key: "runs",
+        label: agentRule ? t("auto_narrow_historyTitle") : t("auto_narrow_openRuns"),
+        icon: function() {
+          return icon("history", 14);
+        },
+        onSelect: function() {
+          setMenu(false);
+          ctx.onHistory(rule);
+        }
+      });
+      if (!builtin) {
+        items.push({
+          key: "delete",
+          label: t("auto_common_delete"),
+          tone: "danger",
+          icon: function() {
+            return icon("trash-2", 14);
+          },
+          confirm: { text: t("auto_narrow_deleteBody", { name: rule.name }), label: t("auto_common_delete") },
+          onSelect: function() {
+            setMenu(false);
+            ctx.onDelete(rule);
+          }
+        });
+      }
+      return h2(
+        "div",
+        { className: "wba-n-row" },
+        // 主行：名称块（名称+触发摘要）占满，开关与「⋯」固定右端；命中区 ≥44px。
+        h2(
+          "div",
+          { className: "wba-n-rowtop" },
+          h2(
+            "div",
+            {
+              className: "wba-n-nameblk" + (builtin ? " locked" : ""),
+              role: builtin ? null : "button",
+              tabIndex: builtin ? null : 0,
+              onClick: function() {
+                if (!builtin) ctx.onEdit(rule);
+              },
+              onKeyDown: function(e) {
+                if (e.key === "Enter" && !builtin) ctx.onEdit(rule);
+              }
+            },
+            h2(
+              "div",
+              { className: "wba-n-name" },
+              h2("span", { className: "wba-n-nametxt" }, rule.name),
+              builtin ? h2(C.Pill, { h: h2, kind: "info" }, t("rules.origin_plugin")) : null,
+              agentRule ? h2(C.Pill, { h: h2, kind: "" }, t("rules.agentAction")) : null,
+              rule.enabled === false ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.status_off")) : null
+            ),
+            h2("div", { className: "wba-n-sub" }, summary || "\u2014")
+          ),
+          h2(
+            "div",
+            { className: "wba-n-rowops" },
+            h2(SW.Switch, {
+              h: h2,
+              className: "wba-n-switch",
+              checked: rule.enabled,
+              disabled: toggling,
+              ariaLabel: (rule.enabled ? t("auto_common_disable") : t("auto_common_enable")) + " \xB7 " + rule.name,
+              onChange: function() {
+                ctx.onToggle(rule);
+              }
+            }),
+            h2("button", {
+              type: "button",
+              className: "wba-n-more",
+              "aria-label": t("auto_narrow_moreActions"),
+              "aria-haspopup": "menu",
+              "aria-expanded": menuOpen ? "true" : "false",
+              onClick: function(e) {
+                var rect = e.currentTarget.getBoundingClientRect();
+                setAnchor({
+                  left: rect.left,
+                  top: rect.top,
+                  right: rect.right,
+                  bottom: rect.bottom,
+                  width: rect.width,
+                  height: rect.height
+                });
+                setMenu(!menuOpen);
+              }
+            }, "\u22EF")
+          )
+        ),
+        // 说明行：下次/上次/失败原因/进行中状态，单独一行铺满。
+        h2(
+          "div",
+          {
+            className: "wba-n-rowmeta" + (builtin ? " locked" : ""),
+            role: builtin ? null : "button",
+            tabIndex: builtin ? null : 0,
+            onClick: function() {
+              if (!builtin) ctx.onEdit(rule);
+            }
+          },
+          h2(
+            "div",
+            { className: "wba-n-meta" },
+            h2("span", null, rule.enabled ? rule.nextRunAt ? t("auto_narrow_next", { when: shortTime(rule.nextRunAt, ctx.lang) }) : t("auto_narrow_nextNone") : t("auto_narrow_never")),
+            last ? h2("span", null, t("auto_narrow_last", {
+              status: t("run.status." + last.status),
+              when: C.fmtTime(last.startedAt, ctx.lang)
+            })) : null
+          ),
+          last && last.status === "error" && last.error ? h2("div", { className: "wba-n-err" }, String(last.error).slice(0, 120)) : null,
+          toggling ? h2("span", { className: "wba-n-note" }, t("auto_narrow_toggleSaving")) : null,
+          running ? h2(C.Pill, { h: h2, kind: "info" }, t("auto_narrow_running")) : null
+        ),
+        // 就地菜单（quick-menu）：锚定「⋯」按钮。
+        menuOpen && anchor ? h2(QM.QuickMenu, {
+          h: h2,
+          React,
+          anchorRect: anchor,
+          viewport: ctx.viewport,
+          label: rule.name,
+          width: 210,
+          items,
+          onClose: function() {
+            setMenu(false);
+          }
+        }) : null
+      );
+    }
+    function TimelineList(props) {
+      var ctx = props.ctx;
+      var rows = props.rows;
+      var twoCol = props.twoCol;
+      var h2 = ctx.h;
+      var t = ctx.t;
+      if (!rows || !rows.length) return null;
+      return h2(
+        "ul",
+        { className: twoCol ? "wba-m-tl" : "wba-n-tl" },
+        rows.map(function(run) {
+          var status = run.status || "ok";
+          var name = ctx.ruleName && ctx.ruleName(run.ruleId) || run.ruleId;
+          var open = function() {
+            ctx.onRunDetail(run);
+          };
+          if (twoCol) {
+            return h2(
+              "li",
+              {
+                key: run.id,
+                className: "wba-m-tl-item",
+                role: "button",
+                tabIndex: 0,
+                onClick: open,
+                onKeyDown: function(e) {
+                  if (e.key === "Enter") open();
+                }
+              },
+              h2("span", { className: "wba-m-tl-time" }, shortTime(run.startedAt, ctx.lang)),
+              h2("span", { className: "wba-n-dot " + status }),
+              h2(
+                "span",
+                { className: "wba-m-tl-main" },
+                h2("span", { className: "wba-n-tl-name" }, name),
+                h2("span", { className: "wba-n-tl-sum" }, summaryText(run)),
+                h2("span", { className: "wba-n-tl-cost" }, runsLib.cost(run))
+              )
+            );
+          }
+          return h2(
+            "li",
+            {
+              key: run.id,
+              className: "wba-n-tl-item",
+              role: "button",
+              tabIndex: 0,
+              onClick: open,
+              onKeyDown: function(e) {
+                if (e.key === "Enter") open();
+              }
+            },
+            h2(
+              "span",
+              { className: "wba-n-tl-top" },
+              h2("span", { className: "wba-n-dot " + status }),
+              h2("span", { className: "wba-n-tl-time" }, shortTime(run.startedAt, ctx.lang)),
+              h2("span", { className: "wba-n-tl-grow" }),
+              h2("span", { className: "wba-n-tl-cost" }, runsLib.cost(run))
+            ),
+            h2("span", { className: "wba-n-tl-name" }, name),
+            h2("span", { className: "wba-n-tl-sum" }, summaryText(run))
+          );
+        })
+      );
+    }
+    function filterRuns(rows, filters) {
+      return (rows || []).filter(function(run) {
+        if (filters.failedOnly && run.status !== "error") return false;
+        if (!filters.failedOnly && filters.status && run.status !== filters.status) return false;
+        if (filters.ruleId && run.ruleId !== filters.ruleId) return false;
+        return true;
+      });
+    }
+    function RunsTab(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var rows = filterRuns(ctx.runs.data, ctx.runFilter);
+      var loading = ctx.runs.loading && !(ctx.runs.data || []).length;
+      var active = ctx.runFilter.failedOnly || ctx.runFilter.status || ctx.runFilter.ruleId;
+      return h2(
+        "div",
+        { className: "wba-n-page" },
+        h2(
+          "div",
+          { className: "wba-n-body" },
+          h2(
+            "div",
+            { className: "wba-n-runbar" },
+            h2("button", {
+              type: "button",
+              className: "wba-n-chipbtn" + (ctx.runFilter.failedOnly ? " on" : ""),
+              "aria-pressed": ctx.runFilter.failedOnly ? "true" : "false",
+              onClick: function() {
+                ctx.onRunFilter({ failedOnly: !ctx.runFilter.failedOnly });
+              }
+            }, icon("alert-triangle", 13), t("auto_narrow_failedOnly")),
+            h2("button", {
+              type: "button",
+              className: "wba-n-chipbtn" + (active && !ctx.runFilter.failedOnly ? " on" : ""),
+              onClick: ctx.onRunFilterPanel
+            }, icon("filter", 13), t("auto_narrow_filter"))
+          ),
+          loading ? h2(SP.StatePanel, { h: h2, kind: "skeleton", prefix: "wba", label: t }) : ctx.runs.error ? h2(SP.StatePanel, {
+            h: h2,
+            kind: "error",
+            label: t,
+            title: ctx.runs.error,
+            onRetry: ctx.runs.refresh,
+            retryLabel: t("auto_common_retry")
+          }) : rows.length ? h2(TimelineList, { ctx, rows, twoCol: !!ctx.twoCol }) : h2(SP.StatePanel, {
+            h: h2,
+            kind: "empty",
+            label: t,
+            title: t("runs.empty.title"),
+            description: t("runs.empty.body")
+          }),
+          h2("p", { className: "wba-n-limit" }, t("runs.limitNote"))
+        )
+      );
+    }
+    function shortTime(ts, lang) {
+      if (!ts) return "\u2014";
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return String(ts);
+      var now = /* @__PURE__ */ new Date();
+      var time = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var that = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      if (that === day) return time;
+      return d.getMonth() + 1 + "-" + d.getDate() + " " + time;
+    }
+    function nextText(ts, lang, t) {
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return t("auto_narrow_next", { when: C.fmtTime(ts, lang) });
+      var now = /* @__PURE__ */ new Date();
+      var time = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var that = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      var DAY = 864e5;
+      if (that === day) return t("auto_narrow_todayAt", { time });
+      if (that === day + DAY) return t("auto_narrow_tomorrowAt", { time });
+      return t("auto_narrow_next", { when: shortTime(ts, lang) });
+    }
+    function nextRunTs(rules) {
+      var best = null;
+      (rules || []).forEach(function(rule) {
+        if (!rule.enabled || !rule.nextRunAt) return;
+        var ts = new Date(rule.nextRunAt).getTime();
+        if (isNaN(ts)) return;
+        if (best === null || ts < best) best = ts;
+      });
+      return best;
+    }
+    function pad2(n) {
+      return (n < 10 ? "0" : "") + n;
+    }
+    function summaryText(run) {
+      if (run.error) return run.error;
+      var v = run.result;
+      if (v === void 0 || v === null) return "\u2014";
+      if (typeof v === "string") return v;
+      try {
+        return JSON.stringify(v);
+      } catch (e) {
+        return String(v);
+      }
+    }
+    module2.exports = {
+      NarrowShell,
+      OverviewTab,
+      RunsTab,
+      QCard,
+      nextRunTs,
+      nextText,
+      filterRuns,
+      RulesTab,
+      TimelineList,
+      LimitGroup: narrowConfig.LimitGroup,
+      PickerGroup: narrowConfig.PickerGroup,
+      ConstraintsGroup: narrowConfig.ConstraintsGroup,
+      ConfigStickyBar: narrowConfig.ConfigStickyBar,
+      TAB_KEYS,
+      TAB_TITLES,
+      TAB_ICONS
+    };
+  }
+});
+
+// packages/shell/client/automation/shells/mid.cjs
+var require_mid = __commonJS({
+  "packages/shell/client/automation/shells/mid.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var SB = require_sticky_bar();
+    var narrow = require_narrow();
+    module2.exports = function MidShell(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var body = null;
+      if (ctx.tab === "rules") body = h2(narrow.RulesTab, ctx);
+      else if (ctx.tab === "runs") body = h2(narrow.RunsTab, ctx);
+      else if (ctx.tab === "config") body = h2(MidConfig, ctx);
+      else body = h2(narrow.OverviewTab, ctx);
+      return h2(
+        "div",
+        { className: "wba-m-shell" },
+        h2(
+          "div",
+          { className: "wb-tabs", role: "tablist" },
+          narrow.TAB_KEYS.map(function(key) {
+            var active = ctx.tab === key;
+            return h2(
+              "button",
+              {
+                key,
+                type: "button",
+                role: "tab",
+                "aria-selected": active,
+                className: "wb-tab" + (active ? " on" : ""),
+                onClick: function() {
+                  ctx.onTab(key);
+                }
+              },
+              h2("span", { className: "wba-inline" }, icon(narrow.TAB_ICONS[key], 13), t(narrow.TAB_TITLES[key]))
+            );
+          })
+        ),
+        ctx.msg ? h2(C.Notice, { h: h2, kind: ctx.msg.kind, text: ctx.msg.text }) : null,
+        body
+      );
+    };
+    function MidConfig(ctx) {
+      var h2 = ctx.h;
+      return h2(
+        "div",
+        { className: "wba-m-page" },
+        h2(
+          "div",
+          { className: "wba-n-body", style: SB.spacerStyle() },
+          ctx.cfg.error ? h2(C.Notice, { h: h2, kind: "error", text: ctx.cfg.error }) : null,
+          h2(
+            "div",
+            { className: "wba-m-grid" },
+            h2("div", { className: "wba-m-cell" }, h2(narrow.LimitGroup, ctx)),
+            h2("div", { className: "wba-m-cell" }, h2(narrow.ConstraintsGroup, ctx)),
+            h2("div", { className: "wba-m-wide" }, h2(narrow.PickerGroup, ctx))
+          )
+        ),
+        h2(narrow.ConfigStickyBar, { ctx })
+      );
+    }
+  }
+});
+
+// packages/shell/client/automation/shells/index.cjs
+var require_shells = __commonJS({
+  "packages/shell/client/automation/shells/index.cjs"(exports2, module2) {
+    "use strict";
+    var NARROW_MAX = 519;
+    var MID_MAX = 759;
+    function judgeTier(width) {
+      var w = Number(width);
+      if (!w || w <= 0 || !isFinite(w)) return "wide";
+      if (w <= NARROW_MAX) return "narrow";
+      if (w <= MID_MAX) return "mid";
+      return "wide";
+    }
+    function shellFor(tier) {
+      if (tier === "narrow") return require_narrow().NarrowShell;
+      if (tier === "mid") return require_mid();
+      return null;
+    }
+    module2.exports = {
+      judgeTier,
+      shellFor
+    };
+  }
+});
+
+// packages/shell/client/automation/stats.cjs
+var require_stats = __commonJS({
+  "packages/shell/client/automation/stats.cjs"(exports2, module2) {
+    "use strict";
+    var C = require_common();
+    var icons = require_common().icons;
+    var DENIED = ["vault.*", "host.automation.*", "audit.*", "*.delete", "*.backup"];
+    function kpiRows(s) {
+      var today = s && s.today || {};
+      return [
+        ["total", "layers", s && s.total || 0, "stats.kpi.total", "stats.kpi.totalHint"],
+        ["enabled", "power", s && s.enabled || 0, "stats.kpi.enabled", "stats.kpi.enabledHint"],
+        ["ok", "check-circle", today.ok || 0, "stats.kpi.ok", "stats.kpi.okHint"],
+        ["error", "alert-triangle", today.error || 0, "stats.kpi.error", "stats.kpi.errorHint"],
+        ["skipped", "skip-forward", today.skipped || 0, "stats.kpi.skipped", "stats.kpi.skippedHint"]
+      ];
+    }
+    function StatsBody(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var s = props.s;
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2("div", { className: "wba-cards" }, kpiRows(props.s).map(function(k) {
+          return h2(
+            "div",
+            { key: k[0], className: "wba-card" },
+            h2(
+              "div",
+              { className: "wba-card-top" },
+              h2("span", { className: "wba-card-label" }, t(k[3])),
+              icon ? h2("span", { className: "wba-card-ico" }, icon(k[1], 18)) : null
+            ),
+            h2("div", { className: "wba-card-num" }, String(k[2])),
+            h2("p", { className: "wba-card-hint" }, t(k[4]))
+          );
+        })),
+        h2(
+          "div",
+          { className: "wba-panel" },
+          h2(
+            "div",
+            { className: "wba-panel-h" },
+            h2("p", { className: "wba-panel-title" }, t("stats.origin.title")),
+            h2("span", { className: "wba-hint" }, t("stats.origin.hint"))
+          ),
+          h2(
+            "div",
+            { className: "wba-kv" },
+            h2("b", null, t("stats.origin.user")),
+            h2("span", null, String(s && s.userRules || 0)),
+            h2("b", null, t("stats.origin.builtin")),
+            h2("span", null, String(s && s.builtinRules || 0)),
+            h2("b", null, t("stats.origin.builtinEnabled")),
+            h2("span", null, String(s && s.builtinEnabled || 0)),
+            h2("b", null, t("stats.origin.builtinDisabled")),
+            h2("span", null, String(s && s.builtinDisabled || 0)),
+            h2("b", null, t("stats.origin.stale")),
+            h2("span", null, String(s && s.builtinStale || 0)),
+            h2("b", null, t("stats.origin.uninstalled")),
+            h2("span", null, String(s && s.builtinUninstalled || 0))
+          )
+        ),
+        h2(
+          "div",
+          { className: "wba-panel" },
+          h2(
+            "div",
+            { className: "wba-panel-h" },
+            h2("p", { className: "wba-panel-title" }, t("stats.allowed")),
+            h2("span", { className: "wba-hint" }, t("stats.allowedHint"))
+          ),
+          (props.actions || []).length ? h2("div", { className: "wba-pills" }, (props.actions || []).map(function(a) {
+            return h2("span", { key: a, className: "wba-chip static" }, h2("code", null, a));
+          })) : h2(
+            "div",
+            { className: "wba-empty-inline" },
+            h2("p", { className: "wba-hint" }, t("stats.allowedEmpty")),
+            h2(C.Btn, { h: h2, onClick: props.onSettings }, t("stats.gotoSettings"))
+          )
+        ),
+        h2(
+          "div",
+          { className: "wba-panel" },
+          h2(
+            "div",
+            { className: "wba-panel-h" },
+            h2("p", { className: "wba-panel-title" }, t("stats.denied")),
+            h2("span", { className: "wba-hint" }, t("stats.deniedHint"))
+          ),
+          h2("div", { className: "wba-pills" }, (props.denied || DENIED).map(function(a) {
+            return h2("span", { key: a, className: "wba-chip static wba-mono" }, a);
+          }))
+        ),
+        h2(
+          "div",
+          { className: "wba-panel" },
+          h2("p", { className: "wba-panel-title" }, t("stats.triggers")),
+          h2("div", { className: "wba-kv" }, ["interval", "dailyAt", "event", "manual"].map(function(k) {
+            return [h2("b", { key: k + "-k" }, t("trigger." + k)), h2("span", { key: k + "-v" }, t("stats.trigger." + k))];
+          }))
+        )
+      );
+    }
+    module2.exports = function StatsView(props) {
+      var h2 = props.h;
+      var api = props.api;
+      var React = props.React;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var t = props.t;
+      var stats = C.useLoad(React, api, "host.automation.stats", {}, []);
+      var opts = C.useLoad(React, api, "host.automation.actionOptions", {}, []);
+      var s = stats.data || { total: 0, enabled: 0, today: {} };
+      return h2(
+        "div",
+        { className: "wba-wrap" },
+        h2(
+          "div",
+          { className: "wba-head" },
+          h2(
+            "div",
+            null,
+            h2("h2", { className: "wba-title" }, t("stats.title")),
+            h2("p", { className: "wba-sub" }, t("stats.subtitle"))
+          ),
+          h2(
+            "div",
+            { className: "wba-row" },
+            h2(C.Btn, { h: h2, onClick: function() {
+              stats.refresh();
+              opts.refresh();
+            } }, t("common.refresh")),
+            h2(C.Btn, { h: h2, kind: "primary", onClick: function() {
+              if (props.onNavigate) props.onNavigate("rules", { new: true });
+            } }, icons.label("plus", t("common.createShort"), { short: true }))
+          )
+        ),
+        stats.error ? h2(C.Notice, { h: h2, kind: "error", text: stats.error }) : null,
+        s.staleCount ? h2(C.Notice, { h: h2, kind: "warn", text: t("stats.staleWarning", { n: s.staleCount }) }) : null,
+        s.builtinStale || s.builtinUninstalled ? h2(C.Notice, {
+          h: h2,
+          kind: "warn",
+          text: t("stats.originWarning", { stale: s.builtinStale || 0, uninstalled: s.builtinUninstalled || 0 })
+        }) : null,
+        stats.loading ? h2("div", { className: "wba-cards" }, [0, 1, 2, 3, 4].map(function(i) {
+          return h2("div", { key: i, className: "wba-card" }, h2("div", { className: "wba-skel" }));
+        })) : h2(StatsBody, {
+          h: h2,
+          t,
+          icon: props.icon,
+          s,
+          actions: opts.data && opts.data.actions || [],
+          denied: opts.data && opts.data.denied || DENIED,
+          onSettings: function() {
+            if (props.onNavigate) props.onNavigate("config");
+          }
+        })
+      );
+    };
+    module2.exports.StatsBody = StatsBody;
+    module2.exports.DENIED = DENIED;
+  }
+});
+
+// packages/shell/client/automation/shells/panels.cjs
+var require_panels = __commonJS({
+  "packages/shell/client/automation/shells/panels.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var statsLib = require_stats();
+    var SP = require_state_panel();
+    var DS = require_dropdown_select();
+    var runsLib = require_runs();
+    function openBottom(store, panel) {
+      if (store.find(panel.id)) {
+        store.replace(panel);
+        return;
+      }
+      var top = store.depth() ? store.top() : null;
+      if (top && (top.kind || "bottom") === "bottom") {
+        store.replace(panel);
+        return;
+      }
+      store.push(panel);
+    }
+    function RuleFilterPanel(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var filters = props.filters;
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2(
+          "div",
+          { className: "wba-field" },
+          h2("label", { className: "wba-label", htmlFor: "wba-nfilter-q" }, t("auto_common_search")),
+          h2("input", {
+            id: "wba-nfilter-q",
+            className: "wba-input",
+            type: "text",
+            value: filters.q,
+            placeholder: t("auto_common_search"),
+            onInput: function(e) {
+              props.onFilter({ q: e.currentTarget.value });
+            }
+          })
+        ),
+        h2(
+          "div",
+          { className: "wba-field" },
+          h2("label", { className: "wba-label" }, t("auto_rules.col_action")),
+          h2(DS.Select, {
+            className: "wba-input",
+            ariaLabel: t("auto_rules.col_action"),
+            value: filters.mode || "",
+            options: [{ value: "", label: t("auto_common_all") }].concat(
+              props.actions.map(function(a) {
+                return { value: a.name, label: a.name };
+              })
+            ),
+            onChange: function(e) {
+              props.onFilter({ mode: e.target.value });
+            }
+          })
+        ),
+        h2(
+          "div",
+          { className: "wba-field" },
+          h2("label", { className: "wba-label" }, t("auto_rules.col_origin")),
+          h2(DS.Select, {
+            className: "wba-input",
+            ariaLabel: t("auto_rules.col_origin"),
+            value: filters.origin || "",
+            options: [
+              { value: "", label: t("auto_common_all") },
+              { value: "plugin", label: t("auto_rules.origin_plugin") },
+              { value: "user", label: t("auto_rules.origin_user") }
+            ],
+            onChange: function(e) {
+              props.onFilter({ origin: e.target.value });
+            }
+          })
+        ),
+        h2(
+          "div",
+          { className: "wba-nactions" },
+          h2(C.Btn, { h: h2, kind: "ghost", onClick: props.onClearFilter }, t("auto_common_clear")),
+          h2("span", { className: "wba-ngrow" }),
+          h2(C.Btn, { h: h2, kind: "primary", onClick: props.close }, t("auto_common_close"))
+        )
+      );
+    }
+    function pushRuleFilter(store, getCtx) {
+      openBottom(store, {
+        id: "rule-filter",
+        kind: "bottom",
+        title: getCtx().t("auto_narrow_filter"),
+        height: "half",
+        render: function(pctx) {
+          var live = getCtx();
+          return React.createElement(RuleFilterPanel, Object.assign({}, live, {
+            close: pctx.close,
+            store: pctx.store,
+            panel: pctx.panel
+          }));
+        }
+      });
+    }
+    function RunDetailPanel(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var run = props.runDetail;
+      if (!run) {
+        return h2(SP.StatePanel, { h: h2, kind: "empty", label: t, title: t("auto_common_none") });
+      }
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2(
+          "dl",
+          { className: "wba-kv" },
+          h2("dt", null, t("auto_runs.col_status")),
+          h2("dd", null, h2(C.Pill, { h: h2, kind: resultKind(run.status) }, t("auto_run_status_" + run.status))),
+          h2("dt", null, t("auto_runs.rule")),
+          h2("dd", null, props.ruleName && props.ruleName(run.ruleId) || run.ruleId),
+          h2("dt", null, t("auto_runs.col_trigger")),
+          h2("dd", null, run.trigger ? t("trigger." + run.trigger) : "\u2014"),
+          h2("dt", null, t("auto_runs.col_start")),
+          h2("dd", null, C.fmtTime(run.startedAt, props.lang)),
+          h2("dt", null, t("auto_runs.col_cost")),
+          h2("dd", null, runsLib.cost(run))
+        ),
+        h2(
+          "div",
+          { className: "wba-sec" },
+          h2("h3", { className: "wba-sec-title" }, t("auto_narrow_runInput")),
+          h2("pre", { className: "wba-pre" }, JSON.stringify(run.input || {}, null, 2))
+        ),
+        h2(
+          "div",
+          { className: "wba-sec" },
+          h2("h3", { className: "wba-sec-title" }, t("auto_narrow_runOutput")),
+          run.status === "error" ? h2(C.Notice, { h: h2, kind: "error", text: textOf(run.error || run.result) }) : h2("pre", { className: "wba-pre" }, textOf(run.result))
+        )
+      );
+    }
+    function resultKind(status) {
+      if (status === "error") return "error";
+      if (status === "skipped") return "warn";
+      return "ok";
+    }
+    function textOf(value) {
+      if (value === void 0 || value === null) return "\u2014";
+      if (typeof value === "string") return value;
+      try {
+        return JSON.stringify(value, null, 2);
+      } catch (e) {
+        return String(value);
+      }
+    }
+    function pushRunDetail(store, getCtx) {
+      openBottom(store, {
+        id: "run-detail",
+        kind: "bottom",
+        title: getCtx().t("auto_runs.detail_title"),
+        height: "large",
+        render: function(pctx) {
+          var live = getCtx();
+          return React.createElement(RunDetailPanel, Object.assign({}, live, {
+            close: pctx.close,
+            store: pctx.store,
+            panel: pctx.panel
+          }));
+        }
+      });
+    }
+    function RunFilterPanel(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var filters = props.runFilter;
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2(
+          "div",
+          { className: "wba-field" },
+          h2("label", { className: "wba-label" }, t("auto_runs.filterRule")),
+          h2(DS.Select, {
+            className: "wba-input",
+            ariaLabel: t("auto_runs.filterRule"),
+            value: filters.ruleId || "",
+            options: [{ value: "", label: t("auto_common_all") }].concat(
+              props.rules.map(function(r) {
+                return { value: r.id, label: r.name };
+              })
+            ),
+            onChange: function(e) {
+              props.onRunFilter({ ruleId: e.target.value });
+            }
+          })
+        ),
+        h2(
+          "div",
+          { className: "wba-field" },
+          h2("label", { className: "wba-label" }, t("auto_runs.col_status")),
+          h2(DS.Select, {
+            className: "wba-input",
+            ariaLabel: t("auto_runs.col_status"),
+            value: filters.status || "",
+            options: [
+              { value: "", label: t("auto_common_all") },
+              { value: "ok", label: t("auto_run_status_ok") },
+              { value: "error", label: t("auto_run_status_error") },
+              { value: "skipped", label: t("auto_run_status_skipped") }
+            ],
+            onChange: function(e) {
+              props.onRunFilter({ status: e.target.value });
+            }
+          })
+        ),
+        h2(
+          "div",
+          { className: "wba-nactions" },
+          h2(C.Btn, { h: h2, kind: "ghost", onClick: props.onClearRunFilter }, t("auto_common_clear")),
+          h2("span", { className: "wba-ngrow" }),
+          h2(C.Btn, { h: h2, kind: "primary", onClick: props.close }, t("auto_common_close"))
+        )
+      );
+    }
+    function pushRunFilter(store, getCtx) {
+      openBottom(store, {
+        id: "run-filter",
+        kind: "bottom",
+        title: getCtx().t("auto_narrow_filter"),
+        height: "half",
+        render: function(pctx) {
+          var live = getCtx();
+          return React.createElement(RunFilterPanel, Object.assign({}, live, {
+            close: pctx.close,
+            store: pctx.store,
+            panel: pctx.panel
+          }));
+        }
+      });
+    }
+    function PermsPanel(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var allowed = (props.actions || []).map(function(a) {
+        return a.name;
+      });
+      var denied = statsLib.DENIED;
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2("p", { className: "wba-sub" }, t("auto_stats.allowedHint")),
+        h2(
+          "div",
+          { className: "wba-pills" },
+          allowed.length ? allowed.map(function(name) {
+            return h2(
+              "span",
+              { key: name, className: "wba-chip" },
+              icon("check", 12),
+              " ",
+              name
+            );
+          }) : h2("span", { className: "wba-sub" }, t("auto_stats.allowedEmpty"))
+        ),
+        h2("h3", { className: "wba-sec-title" }, t("auto_stats.denied")),
+        h2(
+          "div",
+          { className: "wba-pills" },
+          denied.map(function(name) {
+            return h2("span", { key: name, className: "wba-chip muted" }, icon("shield-off", 12), " ", name);
+          })
+        ),
+        h2(
+          "div",
+          { className: "wba-nactions" },
+          h2(
+            C.Btn,
+            { h: h2, kind: "primary", onClick: function() {
+              props.close();
+              props.onTab("config");
+            } },
+            t("auto_stats.gotoSettings")
+          )
+        )
+      );
+    }
+    function pushPerms(store, getCtx) {
+      openBottom(store, {
+        id: "action-perms",
+        kind: "bottom",
+        title: getCtx().t("auto_narrow_permsTitle"),
+        height: "half",
+        render: function(pctx) {
+          var live = getCtx();
+          return React.createElement(PermsPanel, Object.assign({}, live, {
+            close: pctx.close,
+            store: pctx.store,
+            panel: pctx.panel
+          }));
+        }
+      });
+    }
+    function TemplatesPanel(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2("p", { className: "wba-sub" }, t("auto_narrow_templatesHint")),
+        h2(
+          "div",
+          { className: "wba-nlist" },
+          props.templates.map(function(tpl) {
+            return h2(
+              "button",
+              {
+                key: tpl.action,
+                type: "button",
+                className: "wba-nrow",
+                onClick: function() {
+                  props.onTemplate(tpl.action);
+                }
+              },
+              h2("span", { className: "wba-nrow-ico" }, icon("wand-2", 14)),
+              h2(
+                "span",
+                { className: "wba-nrow-main" },
+                h2("span", { className: "wba-nrow-title" }, tpl.title),
+                h2("span", { className: "wba-nrow-sub" }, tpl.action)
+              )
+            );
+          })
+        )
+      );
+    }
+    function pushTemplates(store, getCtx, templates) {
+      openBottom(store, {
+        id: "rule-templates",
+        kind: "bottom",
+        title: getCtx().t("auto_narrow_templatesTitle"),
+        height: "half",
+        render: function(pctx) {
+          var live = getCtx();
+          return React.createElement(TemplatesPanel, Object.assign({}, live, {
+            templates,
+            close: pctx.close,
+            store: pctx.store,
+            panel: pctx.panel
+          }));
+        }
+      });
+    }
+    function HistoryPanel(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var rule = props.rule;
+      var cursorS = React.useState("");
+      var cursor = cursorS[0];
+      var load = C.useLoad(
+        props.React,
+        props.api,
+        "host.automation.ruleHistory",
+        { id: rule.id, limit: 20, before: cursor || void 0 },
+        [rule.id, cursor]
+      );
+      var data = load.data || {};
+      var records = data.records || [];
+      var missing = rule.scheduleMissing || data.earlierRecordsUnavailable && !records.length;
+      var oldest = records.length ? records[records.length - 1].messageId : "";
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2("p", { className: "wba-sub" }, t("auto_hist_subtitle")),
+        load.error ? h2(SP.StatePanel, { h: h2, kind: "error", label: t, title: t("auto_common_error"), description: load.error, onRetry: load.refresh }) : !records.length ? h2(SP.StatePanel, { h: h2, kind: "empty", label: t, title: t("auto_hist_empty") }) : h2(
+          "ul",
+          { className: "wba-hist" },
+          records.map(function(rec) {
+            return h2(
+              "li",
+              { key: rec.messageId, className: "wba-hist-row" },
+              h2("span", { className: "wba-hist-time" }, C.fmtTime(rec.deliveredAt || rec.scheduledAt, props.lang)),
+              h2("span", { className: "wba-hist-body" }, rec.prompt || "\u2014")
+            );
+          })
+        ),
+        missing ? h2(C.Notice, { h: h2, kind: "warn", text: t("auto_hist_missing") }) : null,
+        data.earlierRecordsUnavailable ? h2("p", { className: "wba-sub" }, t("auto_hist_pruned")) : null,
+        records.length === 20 && oldest ? h2("button", {
+          type: "button",
+          className: "wba-btn",
+          onClick: function() {
+            cursorS[1](oldest);
+          }
+        }, t("auto_common_more")) : null
+      );
+    }
+    function pushHistory(store, getCtx, rule) {
+      openBottom(store, {
+        id: "rule-history-" + rule.id,
+        kind: "bottom",
+        title: getCtx().t("auto_narrow_historyTitle"),
+        subtitle: rule.name,
+        height: "large",
+        render: function(pctx) {
+          var live = getCtx();
+          return React.createElement(HistoryPanel, Object.assign({}, live, {
+            rule,
+            close: pctx.close,
+            store: pctx.store,
+            panel: pctx.panel
+          }));
+        }
+      });
+    }
+    function DeleteDialog(props) {
+      var h2 = props.h;
+      var t = props.t;
+      return h2(
+        "div",
+        { className: "wba-stack" },
+        h2("p", null, t("auto_narrow_deleteBody", { name: props.rule.name })),
+        h2(
+          "div",
+          { className: "wba-nactions" },
+          h2(C.Btn, { h: h2, kind: "ghost", onClick: props.close }, t("auto_common_cancel")),
+          h2(
+            C.Btn,
+            { h: h2, kind: "danger", onClick: function() {
+              props.onConfirm(props.rule, props.close);
+            } },
+            t("auto_common_delete")
+          )
+        )
+      );
+    }
+    function pushDelete(store, getCtx, rule, onConfirm) {
+      store.push({
+        id: "rule-delete",
+        kind: "dialog",
+        title: getCtx().t("auto_narrow_deleteTitle"),
+        render: function(pctx) {
+          var live = getCtx();
+          return React.createElement(DeleteDialog, Object.assign({}, live, {
+            rule,
+            onConfirm,
+            close: pctx.close,
+            store: pctx.store,
+            panel: pctx.panel
+          }));
+        }
+      });
+    }
+    module2.exports = {
+      openBottom,
+      pushRuleFilter,
+      pushRunDetail,
+      pushRunFilter,
+      pushPerms,
+      pushTemplates,
+      pushHistory,
+      pushDelete
+    };
+  }
+});
+
+// packages/shell/client/automation/parts/narrow-rule-editor.cjs
+var require_narrow_rule_editor = __commonJS({
+  "packages/shell/client/automation/parts/narrow-rule-editor.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var editorLib = require_rule_editor();
+    var trig = require_trigger_fields();
+    var atiming = require_agent_timing();
+    var jsonLib = require_json_editor();
+    var SW = require_switch();
+    var SB = require_sticky_bar();
+    var DS = require_dropdown_select();
+    function isAgent(form) {
+      return form.execMode === "agent";
+    }
+    function stepErrors(errs, agent, step) {
+      var keys;
+      if (agent) {
+        if (step === 0) keys = ["name"];
+        else if (step === 1) keys = ["prompt"];
+        else if (step === 2) keys = ["targetSession"];
+        else keys = [];
+      } else {
+        if (step === 0) keys = ["name", "everyMinutes", "time", "domainId", "event"];
+        else if (step === 1) keys = ["condition"];
+        else if (step === 2) keys = ["actionName", "actionArgs"];
+        else keys = [];
+      }
+      return keys.map(function(k) {
+        return errs[k];
+      }).filter(Boolean);
+    }
+    function renderBasic(ctx, hh) {
+      var t = ctx.t;
+      var form = ctx.form;
+      var set = ctx.set;
+      var errs = ctx.errs;
+      var locked = Boolean(form.id);
+      var agentMode = isAgent(form);
+      var buttons = [
+        ["action", t("editor.mode.action")],
+        ["agent", t("editor.mode.agent")]
+      ];
+      return hh(
+        "div",
+        { className: "wba-nform" },
+        hh(
+          "label",
+          { className: "wba-nfield" },
+          hh("span", { className: "wba-nlabel" }, t("editor.name")),
+          hh("input", {
+            className: "wba-input" + (errs.name ? " err" : ""),
+            value: form.name,
+            placeholder: t("editor.namePh"),
+            onChange: function(e) {
+              ctx.onTouch();
+              set("name", e.target.value);
+            }
+          }),
+          errs.name ? hh("span", { className: "wba-err-text" }, errs.name) : null
+        ),
+        hh(
+          "div",
+          { className: "wba-nfield wba-nrow-between" },
+          hh("span", { className: "wba-nlabel" }, t("editor.enabled")),
+          hh(SW.Switch, {
+            h: hh,
+            checked: Boolean(form.enabled),
+            showState: true,
+            onText: t("rules.status.on"),
+            offText: t("rules.status.off"),
+            onChange: function(next) {
+              ctx.onTouch();
+              set("enabled", next);
+            }
+          })
+        ),
+        hh("p", { className: "wba-nlabel" }, t("editor.section.mode")),
+        hh(
+          "div",
+          { className: "wba-seg", role: "group" },
+          buttons.map(function(m) {
+            var off = locked || m[0] === "agent" && !ctx.agentAvailable;
+            return hh("button", {
+              key: m[0],
+              type: "button",
+              "data-mode": m[0],
+              "aria-pressed": agentMode === (m[0] === "agent"),
+              disabled: off,
+              title: m[0] === "agent" && !ctx.agentAvailable ? t("editor.mode.agentUnavailable") : "",
+              onClick: function() {
+                if (off || agentMode === (m[0] === "agent")) return;
+                ctx.onTouch();
+                set("execMode", m[0]);
+                if (m[0] === "agent") set("actionName", "");
+              }
+            }, m[1]);
+          })
+        ),
+        agentMode ? hh(atiming.TimingFields, {
+          h: hh,
+          t,
+          lang: ctx.lang,
+          form,
+          set,
+          errs,
+          icon: ctx.icon,
+          onValidChange: ctx.onNumValid
+        }) : hh(trig.TriggerFields, {
+          h: hh,
+          t,
+          lang: ctx.lang,
+          form,
+          set,
+          errs,
+          icon: ctx.icon,
+          onValidChange: ctx.onNumValid
+        })
+      );
+    }
+    function renderCondition(ctx, hh) {
+      var t = ctx.t;
+      var form = ctx.form;
+      var errs = ctx.errs;
+      return hh(
+        "div",
+        { className: "wba-nform" },
+        hh(SW.Switch, {
+          h: hh,
+          checked: Boolean(form.condOn),
+          label: t("editor.conditionOn"),
+          onChange: function(next) {
+            ctx.onTouch();
+            ctx.set("condOn", next);
+          }
+        }),
+        hh("p", { className: "wba-hint" }, t("editor.conditionHint")),
+        form.condOn ? hh(jsonLib.JsonEditor, {
+          h: hh,
+          t,
+          React,
+          small: true,
+          vars: false,
+          label: "condition",
+          value: form.condition,
+          invalid: Boolean(errs.condition),
+          error: errs.condition,
+          onChange: function(v) {
+            ctx.set("condition", v);
+          }
+        }) : hh("p", { className: "wba-hint" }, t("editor.conditionEmpty"))
+      );
+    }
+    function renderAction(ctx, hh) {
+      var t = ctx.t;
+      var form = ctx.form;
+      var errs = ctx.errs;
+      var actions = ctx.actions || [];
+      var names = !form.actionName || actions.indexOf(form.actionName) !== -1 ? actions : [form.actionName].concat(actions);
+      var example = editorLib.examplesOf(t)[form.actionName] || null;
+      return hh(
+        "div",
+        { className: "wba-nform" },
+        hh(
+          "label",
+          { className: "wba-nfield" },
+          hh("span", { className: "wba-nlabel" }, t("editor.action")),
+          hh(
+            DS.Select,
+            {
+              className: "wba-input",
+              ariaLabel: t("editor.action"),
+              value: form.actionName,
+              disabled: !actions.length,
+              onChange: function(e) {
+                ctx.onTouch();
+                ctx.set("actionName", e.target.value);
+              }
+            },
+            names.length ? names.map(function(a) {
+              return hh("option", { key: a, value: a }, a);
+            }) : hh("option", { value: "" }, t("editor.noActions"))
+          ),
+          !actions.length ? hh("span", { className: "wba-err-text" }, t("editor.noActionsHint")) : null
+        ),
+        example ? hh(
+          "div",
+          { className: "wba-block" },
+          hh("span", { className: "wba-nlabel" }, t("editor.exampleTitle")),
+          hh("pre", { className: "wba-pre" }, JSON.stringify(example, null, 2)),
+          hh(C.Btn, { h: hh, onClick: function() {
+            ctx.onTouch();
+            ctx.set("actionArgs", JSON.stringify(example, null, 2));
+          } }, t("editor.fillExample"))
+        ) : null,
+        hh(jsonLib.JsonEditor, {
+          h: hh,
+          t,
+          React,
+          label: "actionArgs",
+          hint: t("editor.argsHint"),
+          value: form.actionArgs,
+          invalid: Boolean(errs.actionArgs),
+          error: errs.actionArgs,
+          onChange: function(v) {
+            ctx.set("actionArgs", v);
+          },
+          action: hh(C.Btn, { h: hh, onClick: function() {
+            var next = jsonLib.formatJson(form.actionArgs);
+            if (next) ctx.set("actionArgs", next);
+          } }, t("editor.format"))
+        })
+      );
+    }
+    function renderPrompt(ctx, hh) {
+      var t = ctx.t;
+      var form = ctx.form;
+      var errs = ctx.errs;
+      return hh(
+        "div",
+        { className: "wba-nform" },
+        hh(
+          "label",
+          { className: "wba-nfield" },
+          hh("span", { className: "wba-nlabel" }, t("editor.prompt")),
+          hh("textarea", {
+            className: "wba-code sm" + (errs.prompt ? " err" : ""),
+            rows: 10,
+            value: form.prompt,
+            placeholder: t("editor.promptPh"),
+            onChange: function(e) {
+              ctx.set("prompt", e.target.value);
+            }
+          }),
+          errs.prompt ? hh("span", { className: "wba-err-text" }, errs.prompt) : null
+        )
+      );
+    }
+    function renderTarget(ctx, hh) {
+      var t = ctx.t;
+      var form = ctx.form;
+      var set = ctx.set;
+      var errs = ctx.errs;
+      var kind = form.targetKind || "new_once";
+      return hh(
+        "div",
+        { className: "wba-nform" },
+        hh(
+          "label",
+          { className: "wba-nfield" },
+          hh("span", { className: "wba-nlabel" }, t("editor.target")),
+          hh(
+            DS.Select,
+            {
+              className: "wba-input",
+              ariaLabel: t("editor.target"),
+              value: kind,
+              onChange: function(e) {
+                set("targetKind", e.target.value);
+              }
+            },
+            ["new_once", "new", "session"].map(function(k) {
+              return hh("option", { key: k, value: k }, t("editor.target." + k));
+            })
+          )
+        ),
+        kind === "session" ? hh(
+          "label",
+          { className: "wba-nfield" },
+          hh("span", { className: "wba-nlabel" }, t("editor.targetSession")),
+          hh("input", {
+            className: "wba-input" + (errs.targetSession ? " err" : ""),
+            value: form.targetSession || "",
+            placeholder: t("editor.targetSessionPh"),
+            onChange: function(e) {
+              set("targetSession", e.target.value);
+            }
+          }),
+          errs.targetSession ? hh("span", { className: "wba-err-text" }, errs.targetSession) : null
+        ) : hh(
+          "div",
+          null,
+          hh(
+            "label",
+            { className: "wba-nfield" },
+            hh("span", { className: "wba-nlabel" }, t("editor.targetCwd")),
+            hh("input", {
+              className: "wba-input",
+              value: form.targetCwd || "",
+              placeholder: "/Users/me/work",
+              onChange: function(e) {
+                set("targetCwd", e.target.value);
+              }
+            })
+          ),
+          hh(
+            "label",
+            { className: "wba-nfield" },
+            hh("span", { className: "wba-nlabel" }, t("editor.targetPreset")),
+            hh("input", {
+              className: "wba-input",
+              value: form.targetPreset || "",
+              placeholder: t("editor.targetPresetPh"),
+              onChange: function(e) {
+                set("targetPreset", e.target.value);
+              }
+            })
+          )
+        ),
+        hh("p", { className: "wba-hint" }, t("editor.targetHint"))
+      );
+    }
+    function renderReview(ctx, hh) {
+      var t = ctx.t;
+      var form = ctx.form;
+      var agentMode = isAgent(form);
+      return hh(
+        "div",
+        { className: "wba-nform" },
+        hh(
+          "dl",
+          { className: "wba-kv" },
+          hh("dt", null, t("editor.name")),
+          hh("dd", null, String(form.name || "").trim() || "\u2014"),
+          hh("dt", null, t("editor.enabled")),
+          hh("dd", null, form.enabled ? t("rules.status.on") : t("rules.status.off")),
+          hh("dt", null, t("editor.section.mode")),
+          hh("dd", null, agentMode ? t("editor.mode.agent") : t("editor.mode.action")),
+          agentMode ? hh("dt", null, t("editor.section.timing")) : hh("dt", null, t("editor.section.trigger")),
+          hh("dd", null, agentMode ? atiming.timingText(atiming.buildTiming(form), t) : trig.triggerText({ triggerConfig: { kind: form.kind, time: form.time, weekdays: form.weekdays, domainId: form.domainId, event: form.event, everyMinutes: form.everyMinutes } }, t)),
+          agentMode ? hh("dt", null, t("editor.prompt")) : hh("dt", null, t("editor.action")),
+          hh("dd", null, agentMode ? String(form.prompt || "").trim() || "\u2014" : form.actionName || "\u2014"),
+          !agentMode && form.condOn ? hh("dt", null, t("editor.section.condition")) : null,
+          !agentMode && form.condOn ? hh("dd", null, String(form.condition || "\u2014")) : null,
+          agentMode ? hh("dt", null, t("editor.section.target")) : null,
+          agentMode ? hh("dd", null, (form.targetKind || "new_once") === "session" ? form.targetSession || "\u2014" : (form.targetCwd || "") + (form.targetPreset ? " \xB7 " + form.targetPreset : "") || "\u2014") : null
+        ),
+        !agentMode ? hh(
+          "div",
+          { className: "wba-sec" },
+          hh("h3", { className: "wba-sec-title" }, t("editor.section.run")),
+          hh("pre", { className: "wba-pre" }, String(form.actionArgs || ""))
+        ) : null
+      );
+    }
+    function NarrowEditorBody(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var form = props.form;
+      var set = props.set;
+      var step = props.step;
+      var agentMode = isAgent(form);
+      var errs = props.errs;
+      var steps = agentMode ? [t("auto_narrow_stepTrigger"), t("auto_narrow_stepPrompt"), t("auto_narrow_stepTarget"), t("auto_narrow_stepReview")] : [t("auto_narrow_stepTrigger"), t("auto_narrow_stepCondition"), t("auto_narrow_stepAction"), t("auto_narrow_stepReview")];
+      var stepErr = stepErrors(errs, agentMode, step);
+      var errsShown = props.touched ? props.errs : {};
+      var showErr = props.touched && (stepErr.length > 0 || props.numOk === false);
+      var canNext = stepErr.length === 0 && props.numOk !== false;
+      var canSave = props.validation.valid && props.numOk !== false && !props.busy;
+      var p2 = Object.assign({}, props, { errs: errsShown });
+      var body = null;
+      if (step === 0) body = renderBasic(p2, h2);
+      else if (agentMode) body = step === 1 ? renderPrompt(p2, h2) : step === 2 ? renderTarget(p2, h2) : renderReview(p2, h2);
+      else body = step === 1 ? renderCondition(p2, h2) : step === 2 ? renderAction(p2, h2) : renderReview(p2, h2);
+      return h2(
+        "div",
+        { className: "wba-n-editor" },
+        h2(
+          "div",
+          { className: "wba-ned-top" },
+          h2("button", {
+            type: "button",
+            className: "wba-icon-btn",
+            "aria-label": t("auto_narrow_back"),
+            onClick: props.onClose
+          }, props.icon("chevron-left", 16)),
+          h2("span", { className: "wba-ned-step" }, t("auto_narrow_step", { n: step + 1 }), " \xB7 ", steps[step]),
+          h2("span", { className: "wba-ngrow" }),
+          h2("span", { className: "wba-ned-title" }, String(form.name || "").trim() || t("auto_common_create"))
+        ),
+        showErr ? h2(C.Notice, { h: h2, kind: "error", text: stepErr[0] || t("trigger.intervalHint") }) : null,
+        h2("div", { className: "wba-ned-body" }, body),
+        h2(SB.StickyBar, {
+          h: h2,
+          React,
+          flow: "inline",
+          label: steps[step],
+          actions: [
+            step > 0 ? { key: "prev", label: t("auto_common_back"), onClick: function() {
+              props.onStep(step - 1);
+            } } : null,
+            step < steps.length - 1 ? { key: "next", label: t("auto_common_next"), primary: true, disabled: !canNext, onClick: function() {
+              props.onStep(step + 1);
+            } } : {
+              key: "save",
+              label: t("auto_common_save"),
+              primary: true,
+              disabled: !canSave,
+              onClick: function() {
+                props.onSave();
+              }
+            }
+          ].filter(Boolean),
+          moreLabel: "",
+          maxVisible: 2
+        })
+      );
+    }
+    function pushEditor(store, getCtx) {
+      if (store.find("rule-editor")) return;
+      store.push({
+        id: "rule-editor",
+        kind: "full",
+        title: getCtx().t("auto_common_edit"),
+        dismissible: false,
+        hideBase: true,
+        render: function(pctx) {
+          var live = pctx.panel && pctx.panel.ctx || getCtx();
+          return React.createElement(NarrowEditorBody, Object.assign({}, live, {
+            close: pctx.close,
+            store: pctx.store,
+            panel: pctx.panel
+          }));
+        }
+      });
+    }
+    module2.exports = {
+      NarrowEditorBody,
+      pushEditor
+    };
+  }
+});
+
+// packages/shell/client/automation/shells/wide.cjs
+var require_wide = __commonJS({
+  "packages/shell/client/automation/shells/wide.cjs"(exports2, module2) {
+    "use strict";
+    var rules = require_rules();
+    var runsLib = require_runs();
+    var configLib = require_config();
+    var statsLib = require_stats();
+    var narrow = require_narrow();
+    module2.exports = function WideShell(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var tab = props.tab;
+      var body = null;
+      if (tab === "rules") {
+        body = h2(rules, {
+          h: h2,
+          api: props.api,
+          React: props.React,
+          lang: props.lang,
+          t,
+          icon,
+          viewParams: props.wantNew ? { new: true } : null
+        });
+      } else if (tab === "runs") {
+        body = h2(runsLib, { h: h2, api: props.api, React: props.React, lang: props.lang, t, icon });
+      } else if (tab === "config") {
+        body = h2(configLib, { h: h2, api: props.api, React: props.React, lang: props.lang, t, icon });
+      } else {
+        body = h2(statsLib, {
+          h: h2,
+          api: props.api,
+          React: props.React,
+          lang: props.lang,
+          t,
+          icon,
+          onNavigate: props.onNavigate
+        });
+      }
+      return h2(
+        "div",
+        { className: "wba-wide" },
+        h2(
+          "div",
+          { className: "wb-tabs", role: "tablist" },
+          narrow.TAB_KEYS.map(function(key) {
+            var active = tab === key;
+            return h2(
+              "button",
+              {
+                key,
+                type: "button",
+                role: "tab",
+                "aria-selected": active,
+                className: "wb-tab" + (active ? " on" : ""),
+                onClick: function() {
+                  props.onTab(key);
+                }
+              },
+              h2("span", { className: "wba-inline" }, icon(narrow.TAB_ICONS[key], 13), t(narrow.TAB_TITLES[key]))
+            );
+          })
+        ),
+        body
+      );
+    };
+  }
+});
+
+// packages/shell/client/shell-box.cjs
+var require_shell_box = __commonJS({
+  "packages/shell/client/shell-box.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var NARROW_BAR = 520;
+    function useShellWidth(ref) {
+      var initial = React.useState(function() {
+        return typeof window === "undefined" ? 0 : Math.round(window.innerWidth || 0);
+      });
+      var width = initial[0], setWidth = initial[1];
+      React.useEffect(function() {
+        var observer = null;
+        var timer = null;
+        var tries = 0;
+        function read() {
+          var node = ref && ref.current;
+          var next = 0;
+          if (node && typeof node.getBoundingClientRect === "function") next = Math.round(node.getBoundingClientRect().width || 0);
+          if (!next && typeof window !== "undefined") next = Math.round(window.innerWidth || 0);
+          if (next > 0) setWidth(next);
+        }
+        read();
+        if (typeof ResizeObserver === "function") {
+          observer = new ResizeObserver(read);
+          if (ref && ref.current) observer.observe(ref.current);
+        }
+        if (typeof window !== "undefined" && window.addEventListener) {
+          window.addEventListener("resize", read);
+          window.addEventListener("orientationchange", read);
+          if ((!observer || !ref || !ref.current) && typeof setInterval === "function") {
+            timer = setInterval(function() {
+              tries += 1;
+              if (ref && ref.current || tries > 60) {
+                clearInterval(timer);
+                timer = null;
+                if (observer && ref && ref.current) observer.observe(ref.current);
+                read();
+              }
+            }, 32);
+          }
+        }
+        return function() {
+          if (observer) observer.disconnect();
+          if (timer && typeof clearInterval === "function") clearInterval(timer);
+          if (typeof window !== "undefined" && window.removeEventListener) {
+            window.removeEventListener("resize", read);
+            window.removeEventListener("orientationchange", read);
+          }
+        };
+      }, []);
+      return width;
+    }
+    module2.exports = { useShellWidth, NARROW_BAR };
+  }
+});
+
+// packages/addons/lib/gestures.cjs
+var require_gestures = __commonJS({
+  "packages/addons/lib/gestures.cjs"(exports2, module2) {
+    "use strict";
+    var LONG_PRESS_MS = 500;
+    var LONG_PRESS_TOLERANCE = 10;
+    var PULL_THRESHOLD = 60;
+    var PULL_MAX = 120;
+    var PULL_RESISTANCE = 0.55;
+    var SWIPE_BACK_DISTANCE = 80;
+    var SWIPE_BACK_VELOCITY = 0.5;
+    var SWIPE_BACK_EDGE = 48;
+    function longPressDecision(input) {
+      var elapsed = Number(input && input.elapsed) || 0;
+      var moved = Number(input && input.moved) || 0;
+      var ms = Number(input && input.ms) > 0 ? Number(input.ms) : LONG_PRESS_MS;
+      var tolerance = Number(input && input.tolerance) > 0 ? Number(input.tolerance) : LONG_PRESS_TOLERANCE;
+      return elapsed >= ms && moved <= tolerance;
+    }
+    function pullDecision(input) {
+      var dy = Number(input && input.dy) || 0;
+      var atTop = !(input && input.atTop === false);
+      var threshold = Number(input && input.threshold) > 0 ? Number(input.threshold) : PULL_THRESHOLD;
+      var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
+      if (!atTop || dy <= 0) return { distance: 0, trigger: false };
+      var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
+      return { distance, trigger: dy >= threshold };
+    }
+    function swipeBackDecision(input) {
+      var dx = Number(input && input.dx) || 0;
+      var dy = Number(input && input.dy) || 0;
+      var velocity = Number(input && input.velocity) || 0;
+      var distance = Number(input && input.distance) > 0 ? Number(input.distance) : SWIPE_BACK_DISTANCE;
+      var minVelocity = Number(input && input.velocityThreshold) > 0 ? Number(input.velocityThreshold) : SWIPE_BACK_VELOCITY;
+      if (dx <= 0) return false;
+      if (Math.abs(dy) > dx) return false;
+      return dx >= distance || velocity >= minVelocity;
+    }
+    function followOffset(dx, width) {
+      var limit = Math.max(80, (Number(width) || 360) / 3);
+      return Math.max(0, Math.min(limit, Math.round(Number(dx) || 0)));
+    }
+    function useLongPress(React, options) {
+      var opts = options || {};
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var firedRef = React.useRef ? React.useRef(false) : { current: false };
+      var state = React.useState(false);
+      var pressing = state[0], setPressing = state[1];
+      function clear() {
+        var st = ref.current;
+        if (st && st.timer) {
+          clearTimeout(st.timer);
+          st.timer = null;
+        }
+        ref.current = null;
+        if (pressing) setPressing(false);
+      }
+      React.useEffect(function() {
+        return clear;
+      }, []);
+      function onPointerDown(event) {
+        if (opts.disabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        firedRef.current = false;
+        var timer = setTimeout(function() {
+          var st = ref.current;
+          if (!st) return;
+          firedRef.current = true;
+          setPressing(true);
+          st.timer = null;
+          if (typeof opts.onLongPress === "function") opts.onLongPress({ clientX: st.x, clientY: st.y, target: st.target });
+        }, Number(opts.ms) > 0 ? Number(opts.ms) : LONG_PRESS_MS);
+        ref.current = { x: event.clientX, y: event.clientY, target: event.currentTarget, timer };
+      }
+      function onPointerMove(event) {
+        var st = ref.current;
+        if (!st) return;
+        var moved = Math.abs(event.clientX - st.x) + Math.abs(event.clientY - st.y);
+        var tolerance = Number(opts.tolerance) > 0 ? Number(opts.tolerance) : LONG_PRESS_TOLERANCE;
+        if (moved <= tolerance) return;
+        if (st.timer) clearTimeout(st.timer);
+        ref.current = null;
+      }
+      function onPointerUp() {
+        clear();
+      }
+      function onPointerCancel() {
+        clear();
+      }
+      return {
+        pressing,
+        /** 取一次「刚刚发生过长按」并复位：用于在 onClick 里吞掉长按之后紧跟的点击。 */
+        consume: function() {
+          var fired = firedRef.current;
+          firedRef.current = false;
+          return fired;
+        },
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel,
+          onPointerLeave: onPointerUp
+        }
+      };
+    }
+    function usePullToRefresh(React, options) {
+      var opts = options || {};
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var pullState = React.useState(0);
+      var pull = pullState[0], setPull = pullState[1];
+      var refreshState = React.useState(false);
+      var refreshing = refreshState[0], setRefreshing = refreshState[1];
+      function containerOf(event) {
+        return opts.containerRef && opts.containerRef.current || event.currentTarget;
+      }
+      function onPointerDown(event) {
+        if (opts.disabled || refreshing) return;
+        var node = containerOf(event);
+        var atTop = !node || node.scrollTop <= 0;
+        startRef.current = { y: event.clientY, x: event.clientX, atTop };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var dy = event.clientY - st.y;
+        var dx = event.clientX - st.x;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          startRef.current = null;
+          setPull(0);
+          return;
+        }
+        var verdict = pullDecision({ dy, atTop: st.atTop, threshold: opts.threshold, max: opts.max });
+        setPull(verdict.distance);
+        st.trigger = verdict.trigger;
+      }
+      function onPointerUp() {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st || !st.trigger) {
+          setPull(0);
+          return;
+        }
+        setRefreshing(true);
+        setPull(Number(opts.threshold) > 0 ? Number(opts.threshold) : PULL_THRESHOLD);
+        var result = null;
+        try {
+          result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
+        } catch (error) {
+          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
+        }
+        var done = function() {
+          setRefreshing(false);
+          setPull(0);
+        };
+        if (result && typeof result.then === "function") result.then(done, done);
+        else done();
+      }
+      return {
+        pull,
+        refreshing,
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel: onPointerUp
+        }
+      };
+    }
+    function useEdgeSwipeBack(React, options) {
+      var opts = options || {};
+      var enabled = opts.enabled !== false;
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var offsetState = React.useState(0);
+      var offset = offsetState[0], setOffset = offsetState[1];
+      function onPointerDown(event) {
+        if (!enabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (opts.ignoreSelector && event.target && typeof event.target.closest === "function") {
+          if (event.target.closest(opts.ignoreSelector)) return;
+        }
+        var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
+        var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
+        if (event.clientX - rect.left > edge) return;
+        startRef.current = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var now = Date.now();
+        var dt = now - st.lastAt;
+        if (dt > 0) st.velocity = (event.clientX - st.lastX) / dt;
+        st.lastX = event.clientX;
+        st.lastAt = now;
+        var dx = event.clientX - st.x;
+        if (dx <= 0) {
+          setOffset(0);
+          return;
+        }
+        setOffset(followOffset(dx, st.width));
+      }
+      function onPointerUp(event) {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st) return;
+        var dx = event && typeof event.clientX === "number" ? event.clientX - st.x : 0;
+        var dy = event && typeof event.clientY === "number" ? event.clientY - st.y : 0;
+        var verdict = swipeBackDecision({ dx, dy, velocity: st.velocity, distance: opts.distance, velocityThreshold: opts.velocityThreshold });
+        setOffset(0);
+        if (verdict && typeof opts.onBack === "function") opts.onBack();
+      }
+      return {
+        offset,
+        handlers: enabled ? { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: function() {
+          startRef.current = null;
+          setOffset(0);
+        } } : {}
+      };
+    }
+    module2.exports = {
+      LONG_PRESS_MS,
+      LONG_PRESS_TOLERANCE,
+      PULL_THRESHOLD,
+      PULL_MAX,
+      SWIPE_BACK_DISTANCE,
+      SWIPE_BACK_EDGE,
+      longPressDecision,
+      pullDecision,
+      swipeBackDecision,
+      followOffset,
+      useLongPress,
+      usePullToRefresh,
+      useEdgeSwipeBack
+    };
+  }
+});
+
+// packages/addons/lib/panel-rules.cjs
+var require_panel_rules = __commonJS({
+  "packages/addons/lib/panel-rules.cjs"(exports2, module2) {
+    "use strict";
+    var HEIGHTS = {
+      half: "var(--wb-panel-h-half,62%)",
+      large: "var(--wb-panel-h-max,92%)"
+    };
+    var KIND_LABEL = { bottom: "\u5E95\u90E8\u9762\u677F", full: "\u6574\u5C4F", dialog: "\u5BF9\u8BDD\u6846", right: "\u53F3\u4FA7\u9762\u677F" };
+    function labelOf(kind) {
+      return KIND_LABEL[kind] || String(kind || "\u9762\u677F");
+    }
+    function panelViolation(top, panel) {
+      if (!top || !panel) return null;
+      var topKind = top.kind || "bottom";
+      var nextKind = panel.kind || "bottom";
+      if (topKind === "bottom") {
+        var nested = nextKind === "bottom" || nextKind === "right";
+        return {
+          code: nested ? "PANEL_ON_SHEET" : "PANEL_OVER_SHEET",
+          level: nested ? "error" : "warn",
+          message: "\u300C" + (top.title || top.id || "\u5E95\u90E8\u9762\u677F") + "\u300D\u8FD8\u662F\u5E95\u90E8\u9762\u677F\uFF0C\u4E0D\u80FD\u518D\u5F80\u4E0A\u538B\u300C" + (panel.title || panel.id || labelOf(nextKind)) + "\u300D\uFF1A" + labelOf(nextKind) + ' \u8FDB\u4E0D\u53BB\u62BD\u5C49\u91CC\u3002\u5148\u5173\u6389\u5B83\uFF0C\u518D push \u4E00\u4E2A kind:"full" \u7684\u7EB5\u6DF1\u5C4F\u3002'
+        };
+      }
+      if (nextKind === "right") {
+        return {
+          code: "RIGHT_ON_LAYER",
+          level: "error",
+          message: "\u53F3\u4FA7\u63A8\u5165\u9762\u677F\u53EA\u80FD\u51FA\u73B0\u5728\u6808\u5E95\uFF08\u5BBD\u6863\uFF09\uFF0C\u5F53\u524D\u6808\u9876\u662F" + labelOf(topKind) + "\uFF1B\u7A84\u6863\u8BF7\u6539\u7528 full\u3002"
+        };
+      }
+      return null;
+    }
+    function heightPercent(value) {
+      if (value === void 0 || value === null || value === "") return null;
+      var n = Number(String(value).replace("%", ""));
+      if (!isFinite(n)) return null;
+      return Math.round(Math.max(30, Math.min(92, n))) + "%";
+    }
+    function panelHeight(panel) {
+      if (!panel) return null;
+      var value = panel.height;
+      if (value === void 0 || value === null || value === "") return null;
+      if (value === "half") return HEIGHTS.half;
+      if (value === "large" || value === "max" || value === "full") return HEIGHTS.large;
+      return heightPercent(value);
+    }
+    module2.exports = {
+      HEIGHTS,
+      panelViolation,
+      heightPercent,
+      panelHeight
+    };
+  }
+});
+
+// packages/addons/lib/panel-host-styles.cjs
+var require_panel_host_styles = __commonJS({
+  "packages/addons/lib/panel-host-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = [
+      // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
+      // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
+      // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
+      ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
+      // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
+      ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
+      // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
+      // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
+      // 这里的默认值只用于没量到盒子时的兜底。
+      ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
+      // 底部面板自己接 --wb-kb（宿主 keyboard.cjs 写在 <html> 上）：键盘弹起时整层抬到键盘上沿，
+      // 高度由 top 与 bottom 撑出来，不再靠宿主另写一条 .wb-root .wbpanel 的补丁样式。
+      ".wbpanel[data-kind=bottom]{align-items:flex-end;height:auto;bottom:var(--wb-kb,0px)}",
+      ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
+      ".wbpanel[data-kind=full]{align-items:stretch}",
+      ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
+      ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
+      ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
+      // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
+      // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
+      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,var(--wb-panel-h-half,62%));max-height:var(--wb-panel-h-max,92%);border-radius:var(--wb-panel-radius,14px) var(--wb-panel-radius,14px) 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
+      ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
+      // 键盘弹起时不再留底部安全区：那段留白会变成键盘与内容之间的一条空带。
+      ".wbpanel[data-keyboard=1][data-kind=bottom] .wbpanel-body{padding-bottom:0}",
+      // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
+      ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
+      '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
+      ".wbpanel-grab:active{cursor:grabbing}",
+      "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
+      ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
+      ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
+      ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
+      ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
+      ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 标题 + 副标题两行时，标题不再自己抢 flex，交给外层 .wbpanel-titles 占位。
+      ".wbpanel-titles{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wbpanel-titles .wbpanel-title{flex:none}",
+      ".wbpanel-sub{min-width:0;font-size:12px;line-height:1.4;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 回退：视觉 24px、命中 40px（§7）。放在标题左侧，是「上一层」而不是「关掉」。
+      ".wbpanel-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;border-radius:8px;border:0;background:transparent;color:var(--wb-text);cursor:pointer;font:inherit;font-size:20px;line-height:1}",
+      ".wbpanel-back:hover,.wbpanel-back:focus-visible{background:var(--wb-surface);outline:0}",
+      ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
+      ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
+      // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
+      // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
+      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
+      // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
+      // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
+      // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
+      ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
+      // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
+      ".wbpanel-body{transition:transform .16s ease-out}",
+      ".wbpanel-body[data-swiping=1]{transition:none}",
+      // 关闭动画：160ms 只动 transform + opacity（§8），由 JS 延迟出栈，reduced-motion 下直接出栈。
+      // 关闭中的层要立刻停止接收指针，否则动画期间还能点到正在淡出的按钮。
+      ".wbpanel[data-closing=1]{pointer-events:none}",
+      "@media (prefers-reduced-motion: no-preference){@keyframes wbpanel-out{from{opacity:1}to{opacity:0}}.wbpanel[data-closing=1] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
+    ].join("\n");
+  }
+});
+
+// packages/addons/lib/panel-host.cjs
+var require_panel_host = __commonJS({
+  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
+    "use strict";
+    var gestures = require_gestures();
+    var keyboard2 = require_keyboard_inset();
+    var rules = require_panel_rules();
+    var PANEL_CLOSE_DISTANCE = 96;
+    var PANEL_CLOSE_VELOCITY = 0.5;
+    var CLOSE_ANIMATION_MS = 160;
+    var STYLES = require_panel_host_styles();
+    function createStore(initial, options) {
+      var opts = options || {};
+      var panels = Array.isArray(initial) ? initial.slice() : [];
+      var listeners2 = [];
+      var seq = 0;
+      var lastViolation = null;
+      function report(violation) {
+        lastViolation = violation;
+        var text = "[panel-stack] " + violation.code + "\uFF1A" + violation.message;
+        if (opts.strict) throw new Error(text);
+        if (typeof console === "undefined") return;
+        if (violation.level === "error") console.error(text);
+        else console.warn(text);
+      }
+      function snapshot() {
+        return panels;
+      }
+      function emit() {
+        var list = listeners2.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i](panels);
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[panel-stack] \u8BA2\u9605\u8005\u629B\u9519", error);
+          }
+        }
+      }
+      var store = {
+        /** 当前栈（自底向上）。 */
+        get list() {
+          return panels;
+        },
+        depth: function() {
+          return panels.length;
+        },
+        top: function() {
+          return panels.length ? panels[panels.length - 1] : null;
+        },
+        /** 最近一次被拦下的非法嵌套（层级校验用；没有则 null）。 */
+        lastViolation: function() {
+          return lastViolation;
+        },
+        /** 只问不压：下一个面板能不能开在当前栈顶之上。 */
+        canPush: function(panel) {
+          return rules.panelViolation(store.top(), panel);
+        },
+        subscribe: function(fn) {
+          listeners2.push(fn);
+          return function() {
+            var index = listeners2.indexOf(fn);
+            if (index >= 0) listeners2.splice(index, 1);
+          };
+        },
+        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
+        push: function(panel) {
+          if (!panel) return null;
+          var item = panel;
+          if (!item.id) {
+            seq += 1;
+            item = Object.assign({}, panel, { id: "panel-" + seq });
+          }
+          var violation = rules.panelViolation(store.top(), item);
+          if (violation) report(violation);
+          panels = panels.concat([item]);
+          emit();
+          return item;
+        },
+        /**
+         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
+         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
+         */
+        pop: function(id) {
+          if (!panels.length) return null;
+          var index = panels.length - 1;
+          if (id !== void 0 && id !== null) {
+            for (var i = panels.length - 1; i >= 0; i -= 1) {
+              if (panels[i] && panels[i].id === id) {
+                index = i;
+                break;
+              }
+            }
+            if (!panels[index] || panels[index].id !== id) return null;
+          }
+          var removed = panels[index];
+          if (removed && typeof removed.onClose === "function") {
+            try {
+              removed.onClose();
+            } catch (error) {
+              if (typeof console !== "undefined") console.error("[panel-stack] onClose \u629B\u9519", error);
+            }
+          }
+          panels = panels.slice(0, index).concat(panels.slice(index + 1));
+          emit();
+          return removed;
+        },
+        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
+        closeAll: function() {
+          while (panels.length) store.pop();
+        },
+        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
+        replace: function(panel) {
+          if (!panels.length) return store.push(panel);
+          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
+          panels = panels.slice(0, panels.length - 1).concat([item]);
+          emit();
+          return item;
+        },
+        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
+        find: function(id) {
+          for (var i = panels.length - 1; i >= 0; i -= 1) {
+            if (panels[i] && panels[i].id === id) return panels[i];
+          }
+          return null;
+        }
+      };
+      return store;
+    }
+    function usePanels(React, store) {
+      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
+      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
+        return store.list;
+      }) : (function() {
+        var state = React.useState(store.list);
+        React.useEffect(function() {
+          return store.subscribe(function(next) {
+            state[1](next);
+          });
+        }, [store]);
+        return state[0];
+      })();
+      return { list: list || [], depth: (list || []).length };
+    }
+    function prefersReducedMotion() {
+      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
+      try {
+        return !!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch (error) {
+        return true;
+      }
+    }
+    function PanelHost(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var store = props.store;
+      var state = usePanels(React, store);
+      var list = state.list || [];
+      var doc = typeof document !== "undefined" ? document : null;
+      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
+      var locked = React.useRef ? React.useRef(false) : { current: false };
+      var baseRef = React.useRef ? React.useRef(null) : { current: null };
+      var keyboardInset = keyboard2.useKeyboardInset(React);
+      var closingState = React.useState({});
+      var closing = closingState[0], setClosing = closingState[1];
+      var timers = React.useRef ? React.useRef([]) : { current: [] };
+      var boxState = React.useState(null);
+      var box = boxState[0], setBox = boxState[1];
+      React.useEffect(function() {
+        return function() {
+          timers.current.forEach(function(timer) {
+            clearTimeout(timer);
+          });
+          timers.current = [];
+        };
+      }, []);
+      React.useEffect(function() {
+        if (!doc || typeof window === "undefined") return void 0;
+        function containingBlock(el) {
+          var node = el && el.parentElement;
+          while (node && node !== doc.documentElement) {
+            var cs = window.getComputedStyle(node);
+            var will = cs.willChange || "";
+            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
+              return node;
+            }
+            node = node.parentElement;
+          }
+          return null;
+        }
+        function measure() {
+          var base = baseRef.current;
+          if (!base) return;
+          var frame = base.closest ? base.closest(".wb-immersive") : null;
+          var rect = frame ? frame.getBoundingClientRect() : null;
+          if (!rect || rect.width < 1 || rect.height < 1) {
+            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+          }
+          var block = containingBlock(base);
+          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
+          setBox({
+            left: Math.round(rect.left - origin.left),
+            top: Math.round(rect.top - origin.top),
+            width: Math.round(rect.width),
+            height: Math.round(rect.height)
+          });
+        }
+        measure();
+        window.addEventListener("resize", measure);
+        window.addEventListener("orientationchange", measure);
+        return function() {
+          window.removeEventListener("resize", measure);
+          window.removeEventListener("orientationchange", measure);
+        };
+      }, [doc]);
+      function closePanel(panel) {
+        if (!panel || panel.dismissible === false) return;
+        if (closing[panel.id]) return;
+        if (props.closeAnimation === false || prefersReducedMotion()) {
+          store.pop(panel.id);
+          return;
+        }
+        setClosing(Object.assign({}, closing, (function() {
+          var patch = {};
+          patch[panel.id] = true;
+          return patch;
+        })()));
+        var timer = setTimeout(function() {
+          store.pop(panel.id);
+          setClosing(function(prev) {
+            var next = Object.assign({}, prev);
+            delete next[panel.id];
+            return next;
+          });
+        }, CLOSE_ANIMATION_MS);
+        timers.current.push(timer);
+      }
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        function onKey(event) {
+          if (event.key !== "Escape") return;
+          var top = store.top();
+          if (!top) return;
+          if (top.dismissible === false) return;
+          event.stopPropagation();
+          closePanel(top);
+        }
+        doc.addEventListener("keydown", onKey, true);
+        return function() {
+          doc.removeEventListener("keydown", onKey, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        var top = store.top();
+        if (!top) return void 0;
+        function surfaceOf() {
+          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
+        }
+        function items() {
+          var surface = surfaceOf();
+          if (!surface) return [];
+          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+          return Array.prototype.slice.call(list2).filter(function(el) {
+            return el.offsetParent !== null;
+          });
+        }
+        var timer = setTimeout(function() {
+          var surface = surfaceOf();
+          if (!surface) return;
+          if (doc.activeElement && surface.contains(doc.activeElement)) return;
+          var wanted = surface.querySelector("[data-autofocus]");
+          var first = wanted || items()[0];
+          if (first && first.focus) {
+            first.focus();
+            return;
+          }
+          if (surface.focus) {
+            surface.setAttribute("tabindex", "-1");
+            surface.focus();
+          }
+        }, 0);
+        function onTab(event) {
+          if (event.key !== "Tab") return;
+          var surface = surfaceOf();
+          if (!surface) return;
+          var focusables = items();
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (!surface.contains(doc.activeElement)) {
+            event.preventDefault();
+            first.focus();
+            return;
+          }
+          if (event.shiftKey && doc.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+            return;
+          }
+          if (!event.shiftKey && doc.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        doc.addEventListener("keydown", onTab, true);
+        return function() {
+          clearTimeout(timer);
+          doc.removeEventListener("keydown", onTab, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!doc || !doc.body) return void 0;
+        if (list.length && !locked.current) {
+          locked.current = true;
+          lastFocus.current = doc.activeElement || null;
+          doc.body.setAttribute("data-wb-panel-lock", "1");
+          var prev = doc.body.style.overflow;
+          doc.body.style.overflow = "hidden";
+          return function() {
+            doc.body.style.overflow = prev;
+            doc.body.removeAttribute("data-wb-panel-lock");
+            locked.current = false;
+            var back = lastFocus.current;
+            if (back && typeof back.focus === "function") {
+              try {
+                back.focus();
+              } catch (error) {
+              }
+            }
+            lastFocus.current = null;
+          };
+        }
+        return void 0;
+      }, [list.length]);
+      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
+      function grabProps(panel) {
+        return {
+          className: "wbpanel-grab",
+          role: "separator",
+          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
+          onPointerDown: function(event) {
+            var surface = event.currentTarget.parentElement;
+            var layer = surface && surface.parentElement;
+            if (!surface || !layer) return;
+            var box2 = layer.getBoundingClientRect();
+            if (box2.height < 1) return;
+            var saved = dragHeights.current[panel.id];
+            var startH = saved ? saved : box2.height * 0.62;
+            var startY = event.clientY;
+            if (event.currentTarget.setPointerCapture) {
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+            layer.setAttribute("data-resizing", "1");
+            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
+            function move(moveEvent) {
+              var now = Date.now();
+              var dt = now - drag.lastAt;
+              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
+              drag.dy = moveEvent.clientY - startY;
+              drag.lastY = moveEvent.clientY;
+              drag.lastAt = now;
+              var next = startH + (startY - moveEvent.clientY);
+              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
+              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
+            }
+            function end() {
+              layer.removeAttribute("data-resizing");
+              window.removeEventListener("pointermove", move);
+              window.removeEventListener("pointerup", end);
+              window.removeEventListener("pointercancel", end);
+              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
+              if (closed && panel.dismissible !== false) {
+                closePanel(panel);
+                return;
+              }
+              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
+            }
+            window.addEventListener("pointermove", move);
+            window.addEventListener("pointerup", end);
+            window.addEventListener("pointercancel", end);
+            event.preventDefault();
+          }
+        };
+      }
+      function swipeBackProps(panel) {
+        if (panel.kind !== "full" && panel.kind !== "right") return {};
+        if (panel.dismissible === false) return {};
+        var start = null;
+        return {
+          onPointerDown: function(event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            var body = event.currentTarget;
+            var rect = body.getBoundingClientRect();
+            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
+            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+            body.setAttribute("data-swiping", "1");
+            if (body.setPointerCapture) {
+              try {
+                body.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+          },
+          onPointerMove: function(event) {
+            if (!start) return;
+            var now = Date.now();
+            var dt = now - start.lastAt;
+            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
+            start.lastX = event.clientX;
+            start.lastAt = now;
+            var dx = event.clientX - start.x;
+            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
+          },
+          onPointerUp: function(event) {
+            if (!start) return;
+            var body = event.currentTarget;
+            var dx = event.clientX - start.x;
+            var dy = event.clientY - start.y;
+            var velocity = start.velocity;
+            start = null;
+            body.removeAttribute("data-swiping");
+            body.style.transform = "none";
+            if (gestures.swipeBackDecision({ dx, dy, velocity })) closePanel(panel);
+          },
+          onPointerCancel: function(event) {
+            start = null;
+            event.currentTarget.removeAttribute("data-swiping");
+            event.currentTarget.style.transform = "none";
+          }
+        };
+      }
+      function renderPanel(panel) {
+        var kind = panel.kind || "bottom";
+        var dismissible = panel.dismissible !== false;
+        var style = box ? {
+          left: box.left + "px",
+          top: box.top + "px",
+          width: box.width + "px",
+          height: kind === "bottom" ? "calc(" + box.height + "px - var(--wb-kb,0px))" : box.height + "px"
+        } : {};
+        var wanted = rules.panelHeight(panel);
+        var savedH = dragHeights.current[panel.id];
+        if (savedH) style["--wbpanel-h"] = savedH;
+        else if (wanted) style["--wbpanel-h"] = wanted;
+        var backSpec = panel.back;
+        var closeNode = dismissible ? h2("button", {
+          type: "button",
+          className: "wbpanel-close",
+          key: "close",
+          "aria-label": "\u5173\u95ED",
+          onClick: function() {
+            closePanel(panel);
+          }
+        }, "\xD7") : null;
+        var titleNode = h2("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
+        if (panel.subtitle) {
+          titleNode = h2("div", { className: "wbpanel-titles", key: "titles" }, [
+            titleNode,
+            h2("div", { className: "wbpanel-sub", key: "sub" }, panel.subtitle)
+          ]);
+        }
+        var head = [
+          backSpec ? h2("button", {
+            type: "button",
+            className: "wbpanel-back",
+            key: "back",
+            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "\u8FD4\u56DE",
+            onClick: function(event) {
+              if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
+                backSpec.onClick({ close: function() {
+                  closePanel(panel);
+                }, store, panel, event });
+                return;
+              }
+              closePanel(panel);
+            }
+          }, "\u2190") : null,
+          titleNode,
+          panel.headExtra || null,
+          closeNode
+        ].filter(Boolean);
+        return h2("div", {
+          className: "wbpanel",
+          "data-kind": kind,
+          "data-panel-id": panel.id,
+          "data-closing": closing[panel.id] ? "1" : void 0,
+          "data-keyboard": keyboardInset ? "1" : void 0,
+          key: panel.id,
+          style
+        }, [
+          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
+            closePanel(panel);
+          } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
+          h2("section", Object.assign({
+            className: "wbpanel-body",
+            key: "body",
+            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
+            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
+            role: dismissible && panel.mask !== false ? "dialog" : "region",
+            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
+            "aria-label": typeof panel.title === "string" ? panel.title : void 0
+          }, swipeBackProps(panel)), [
+            kind === "bottom" ? h2("div", { key: "grab", ...grabProps(panel) }) : null,
+            head.length > 1 || panel.title || backSpec || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, head) : null,
+            h2("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
+              closePanel(panel);
+            }, store, panel }) : panel.children || null),
+            panel.footer ? h2("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
+              closePanel(panel);
+            }, store, panel }) : panel.footer) : null
+          ])
+        ]);
+      }
+      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, [
+        h2("div", {
+          className: "wbpanel-base",
+          key: "base",
+          ref: baseRef,
+          "data-veiled": list.some(function(panel) {
+            return panel.kind === "full" || panel.hideBase;
+          }) ? "true" : void 0,
+          "aria-hidden": list.some(function(panel) {
+            return panel.kind === "full" || panel.hideBase;
+          }) ? "true" : void 0
+        }, props.children)
+      ].concat(list.map(renderPanel)));
+    }
+    module2.exports = {
+      styles: STYLES,
+      CLOSE_ANIMATION_MS,
+      createStore,
+      usePanels,
+      PanelHost
+    };
+  }
+});
+
 // packages/shell/client/automation-page.cjs
 var require_automation_page = __commonJS({
   "packages/shell/client/automation-page.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
     var icons = C.icons;
-    var stats = require_stats();
-    var StatsView = stats.StatsView || stats;
-    var rules = require_rules();
-    var runs = require_runs();
-    var config = require_config();
+    var rulesLib = require_rules();
+    var runsLib = require_runs();
+    var editorLib = require_rule_editor();
+    var shells = require_shells();
+    var panels = require_panels();
+    var narrowEditor = require_narrow_rule_editor();
+    var wideShell = require_wide();
+    var widthHook = require_shell_box();
+    var PanelHost = require_panel_host();
     var TABS = [
       ["overview", "auto_tab_overview", "activity"],
       ["rules", "rules.title", "list"],
       ["runs", "runs.title", "history"],
       ["config", "config.title", "sliders-horizontal"]
     ];
+    function useShellData(React, api, action, args, active) {
+      var state = React.useState({ loading: true, data: null, error: "", done: false, tick: 0 });
+      var st = state[0];
+      var set = state[1];
+      React.useEffect(function() {
+        if (!active || st.done) return void 0;
+        var alive = true;
+        set(function(prev) {
+          return Object.assign({}, prev, { loading: true, error: "" });
+        });
+        C.call(api, action, args).then(function(d) {
+          if (alive) set({ loading: false, data: d, error: "", done: true, tick: 1 });
+        }).catch(function(e) {
+          if (alive) set({ loading: false, data: null, error: C.errText(e), done: true, tick: 1 });
+        });
+        return function() {
+          alive = false;
+        };
+      }, [active, st.done]);
+      return {
+        data: st.data,
+        loading: st.loading && !st.data,
+        error: st.error,
+        refresh: function() {
+          set(function(prev) {
+            return Object.assign({}, prev, { done: false, tick: prev.tick + 1 });
+          });
+        }
+      };
+    }
     module2.exports = function AutomationView(props) {
-      var h2 = props.h;
       var React = props.React;
+      var h2 = props.h;
       var t = C.autoT(props.t);
       var api = C.hostApi(props.api);
+      var lang = props.lang === "en" ? "en" : "zh";
+      var ref = React.useRef(null);
+      var width = widthHook.useShellWidth(ref);
+      var tier = shells.judgeTier(width);
+      var inNarrow = tier !== "wide";
       var tabS = React.useState("overview");
       var tab = tabS[0];
-      var newS = React.useState(false);
-      var wantNew = newS[0];
+      var wantNewS = React.useState(false);
+      var msgS = React.useState(null);
+      var runningS = React.useState("");
+      var togglingS = React.useState("");
+      var ruleFilterS = React.useState({ q: "", status: "", trigger: "", mode: "", origin: "" });
+      var runFilterS = React.useState({ ruleId: "", status: "", failedOnly: false });
+      var runDetailS = React.useState(null);
+      var panelStore = React.useState(function() {
+        return PanelHost.createStore();
+      })[0];
+      var editorS = React.useState(null);
+      var cfgFormS = React.useState(null);
+      var ruleList = useShellData(React, api, "host.automation.ruleList", {}, inNarrow);
+      var opts = useShellData(React, api, "host.automation.actionOptions", {}, inNarrow);
+      var agentStatus = useShellData(React, api, "host.automation.agentStatus", {}, inNarrow);
+      var runs = useShellData(React, api, "host.automation.runList", { limit: runsLib.LIMIT }, inNarrow);
+      var statsData = useShellData(React, api, "host.automation.stats", {}, inNarrow && tab === "overview");
+      var cfg = useShellData(React, api, "host.automation.configGet", {}, inNarrow && tab === "config");
+      var catalog = useShellData(React, api, "host.automation.actionCatalog", {}, inNarrow && tab === "config");
       React.useEffect(function() {
-        if (!wantNew) return void 0;
-        var timer = setTimeout(function() {
-          newS[1](false);
-        }, 0);
-        return function() {
-          clearTimeout(timer);
-        };
-      }, [wantNew]);
-      function openTab(key) {
-        tabS[1](key);
+        if (cfg.data && !cfgFormS[0]) {
+          cfgFormS[1]({
+            maxRules: String(cfg.data.maxRules),
+            perHour: String(cfg.data.perHour),
+            allowedActions: (cfg.data.allowedActions || []).slice()
+          });
+        }
+      }, [cfg.data]);
+      var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", allowedActions: [] };
+      var cfgDirty = String(cfgForm.maxRules) !== String((cfg.data || {}).maxRules) || String(cfgForm.perHour) !== String((cfg.data || {}).perHour) || JSON.stringify(cfgForm.allowedActions || []) !== JSON.stringify((cfg.data || {}).allowedActions || []);
+      function setCfg(key, value) {
+        var next = Object.assign({}, cfgFormS[0] || cfgForm);
+        next[key] = value;
+        cfgFormS[1](next);
       }
-      function onNavigate(name) {
-        if (name === "rules") {
-          newS[1](true);
-          openTab("rules");
+      function saveCfg() {
+        msgS[1]({ kind: "info", text: t("auto_common_loading") });
+        C.call(api, "host.automation.configSet", {
+          maxRules: Number(cfgForm.maxRules),
+          perHour: Number(cfgForm.perHour),
+          allowedActions: cfgForm.allowedActions || []
+        }).then(function() {
+          msgS[1]({ kind: "ok", text: t("auto_common_saved") });
+          cfg.refresh();
+        }).catch(function(e) {
+          msgS[1]({ kind: "error", text: C.errText(e) });
+        });
+      }
+      function openEditor(form) {
+        editorS[1]({
+          form,
+          initial: JSON.parse(JSON.stringify(form)),
+          step: 0,
+          touched: false,
+          numOk: true,
+          busy: false
+        });
+        narrowEditor.pushEditor(panelStore, getCtx);
+      }
+      function openNew() {
+        var form = rulesLib.emptyForm();
+        var st = agentStatus.data;
+        if (st && st.available === false) form.execMode = "action";
+        openEditor(form);
+      }
+      function openEdit(rule) {
+        openEditor(rulesLib.formFromRule(rule));
+      }
+      function openTemplate(name) {
+        var form = rulesLib.emptyForm();
+        var st = agentStatus.data;
+        if (st && st.available === false) form.execMode = "action";
+        form.actionName = name;
+        var example = editorLib.examplesOf(t)[name];
+        if (example) form.actionArgs = JSON.stringify(example, null, 2);
+        openEditor(form);
+      }
+      function editorDirty() {
+        var ed = editorS[0];
+        if (!ed) return false;
+        return JSON.stringify(ed.form) !== JSON.stringify(ed.initial);
+      }
+      function closeEditor() {
+        if (editorDirty() && typeof window !== "undefined" && !window.confirm(t("auto_editor_discard"))) return;
+        editorS[1](null);
+        panelStore.pop("rule-editor");
+      }
+      function stepTo(n) {
+        var ed = editorS[0];
+        if (!ed) return;
+        editorS[1](Object.assign({}, ed, { step: n }));
+      }
+      function setForm(key, value) {
+        var ed = editorS[0];
+        if (!ed) return;
+        var next = Object.assign({}, ed.form);
+        next[key] = value;
+        editorS[1](Object.assign({}, ed, { form: next, touched: true }));
+      }
+      function saveEditor() {
+        var ed = editorS[0];
+        if (!ed) return;
+        var form = ed.form;
+        var v = editorLib.validateForm(form, t);
+        if (!v.valid || ed.numOk === false) return;
+        editorS[1](Object.assign({}, ed, { busy: true }));
+        C.call(
+          api,
+          form.id ? "host.automation.ruleUpdate" : "host.automation.ruleCreate",
+          editorLib.buildPayload(form, t)
+        ).then(function() {
+          editorS[1](null);
+          panelStore.pop("rule-editor");
+          msgS[1]({ kind: "ok", text: t("auto_common_saved") });
+          ruleList.refresh();
+        }).catch(function(e) {
+          var cur = editorS[0];
+          if (cur) editorS[1](Object.assign({}, cur, { busy: false }));
+          msgS[1]({ kind: "error", text: C.errText(e) });
+        });
+      }
+      function toggleRule(rule) {
+        togglingS[1](rule.id);
+        msgS[1](null);
+        C.call(api, "host.automation.ruleUpdate", { id: rule.id, enabled: !rule.enabled }).then(function() {
+          togglingS[1]("");
+          msgS[1]({ kind: "ok", text: t(rule.enabled ? "auto_common_disable" : "auto_common_enable") });
+          ruleList.refresh();
+        }).catch(function(e) {
+          togglingS[1]("");
+          msgS[1]({ kind: "error", text: t("auto_narrow_toggleFailed", { reason: C.errText(e) }) });
+        });
+      }
+      function runRule(rule) {
+        runningS[1](rule.id);
+        msgS[1](null);
+        C.call(api, "host.automation.ruleRun", { id: rule.id }).then(function(r) {
+          runningS[1]("");
+          msgS[1]({
+            kind: r && r.skipped ? "warn" : "ok",
+            text: r && r.skipped ? t("auto_run_status_skipped") : t("auto_common_saved")
+          });
+          ruleList.refresh();
+          runs.refresh();
+        }).catch(function(e) {
+          runningS[1]("");
+          msgS[1]({ kind: "error", text: C.errText(e) });
+        });
+      }
+      function deleteRule(rule, close) {
+        C.call(api, "host.automation.ruleDelete", { id: rule.id }).then(function() {
+          if (close) close();
+          msgS[1]({ kind: "ok", text: t("auto_narrow_deleteTitle") });
+          ruleList.refresh();
+          runs.refresh();
+        }).catch(function(e) {
+          if (close) close();
+          msgS[1]({ kind: "error", text: C.errText(e) });
+        });
+      }
+      function copyRule(rule) {
+        var form = rulesLib.formFromRule(rule);
+        form.id = "";
+        form.name = t("auto_narrow_copyName", { name: rule.name });
+        form.enabled = false;
+        openEditor(form);
+      }
+      function openHistory(rule) {
+        if (rule.execMode === "agent") {
+          panels.pushHistory(panelStore, getCtx, rule);
           return;
         }
-        if (name === "config") openTab("config");
+        runFilterS[1]({ ruleId: rule.id, status: "", failedOnly: false });
+        tabS[1]("runs");
       }
-      var body;
-      if (tab === "rules") {
-        body = h2(rules, { h: h2, api, React, lang: props.lang, t, icon: icons.icon, viewParams: wantNew ? { new: true } : null });
-      } else if (tab === "runs") {
-        body = h2(runs, { h: h2, api, React, lang: props.lang, t, icon: icons.icon });
-      } else if (tab === "config") {
-        body = h2(config, { h: h2, api, React, lang: props.lang, t, icon: icons.icon });
-      } else {
-        body = h2(StatsView, { h: h2, api, React, lang: props.lang, t, icon: icons.icon, onNavigate });
+      function openFailRule(rule) {
+        runFilterS[1]({ ruleId: rule.id, status: "", failedOnly: true });
+        tabS[1]("runs");
       }
+      function onTab(key) {
+        tabS[1](key);
+      }
+      function refreshRuleData() {
+        ruleList.refresh();
+        agentStatus.refresh();
+        opts.refresh();
+      }
+      function setRuleFilter(patch) {
+        ruleFilterS[1](Object.assign({}, ruleFilterS[0], patch));
+      }
+      function setRunFilter(patch) {
+        runFilterS[1](Object.assign({}, runFilterS[0], patch));
+      }
+      React.useEffect(function() {
+        if (!wantNewS[0]) return void 0;
+        if (inNarrow) openNew();
+        wantNewS[1](false);
+        return void 0;
+      }, [wantNewS[0], inNarrow]);
+      function onNavigate(name) {
+        if (name === "rules") {
+          wantNewS[1](true);
+          tabS[1]("rules");
+          return;
+        }
+        if (name === "config") tabS[1]("config");
+      }
+      function getCtx() {
+        var ed = editorS[0];
+        var form = ed ? ed.form : rulesLib.emptyForm();
+        var v = editorLib.validateForm(form, t);
+        var st = agentStatus.data;
+        return {
+          h: h2,
+          React,
+          t,
+          icon: icons.icon,
+          lang,
+          viewport: {
+            width: typeof window !== "undefined" ? window.innerWidth || width : width,
+            height: typeof window !== "undefined" ? window.innerHeight || 800 : 800
+          },
+          tier,
+          twoCol: tier === "mid",
+          tab,
+          onTab,
+          onNavigate,
+          // 数据（容器提升）
+          // 取数结果已是 result 本体：列表在这里拍平成数组，壳与面板只看数组。
+          rules: Object.assign({}, ruleList, { data: ruleList.data && ruleList.data.items || [] }),
+          runs: Object.assign({}, runs, { data: runs.data && runs.data.items || [] }),
+          stats: statsData.data,
+          statsError: statsData.error,
+          actions: opts.data && opts.data.actions || [],
+          agentStatus: st,
+          agentAvailable: !(st && st.available === false),
+          catalog: { items: catalog.data && catalog.data.items || [], loading: catalog.loading, error: catalog.error },
+          cfg: {
+            base: cfg.data || null,
+            form: cfgForm,
+            dirty: cfgDirty,
+            busy: false,
+            error: cfg.error,
+            onChange: setCfg,
+            onSave: saveCfg,
+            refresh: cfg.refresh
+          },
+          // 筛选与面板回调
+          filters: ruleFilterS[0],
+          onFilter: setRuleFilter,
+          onClearFilter: function() {
+            setRuleFilter({ q: "", mode: "", origin: "" });
+          },
+          onRuleFilterPanel: function() {
+            panels.pushRuleFilter(panelStore, getCtx);
+          },
+          runFilter: runFilterS[0],
+          onRunFilter: setRunFilter,
+          onClearRunFilter: function() {
+            setRunFilter({ ruleId: "", status: "", failedOnly: false });
+          },
+          onRunFilterPanel: function() {
+            panels.pushRunFilter(panelStore, getCtx);
+          },
+          ruleName: function(id) {
+            var hit = (ruleList.data && ruleList.data.items || []).filter(function(r) {
+              return r.id === id;
+            })[0];
+            return hit ? hit.name : "";
+          },
+          runDetail: runDetailS[0],
+          onRunDetail: function(run) {
+            runDetailS[1](run);
+            panels.pushRunDetail(panelStore, getCtx);
+          },
+          onFailRule: openFailRule,
+          // 规则行就地操作
+          togglingId: togglingS[0],
+          runningId: runningS[0],
+          onToggle: toggleRule,
+          onRun: runRule,
+          onEdit: openEdit,
+          onCopy: copyRule,
+          onDelete: function(rule) {
+            panels.pushDelete(panelStore, getCtx, rule, deleteRule);
+          },
+          onHistory: openHistory,
+          onNew: openNew,
+          onPerms: function() {
+            panels.pushPerms(panelStore, getCtx);
+          },
+          onTemplates: function() {
+            panels.pushTemplates(panelStore, getCtx, templates(t));
+          },
+          onTemplate: openTemplate,
+          refreshRuleData,
+          // 编辑器
+          editor: ed,
+          form,
+          set: setForm,
+          step: ed ? ed.step : 0,
+          errs: v.errs,
+          validation: v,
+          numOk: ed ? ed.numOk : true,
+          busy: ed ? ed.busy : false,
+          touched: ed ? ed.touched : false,
+          onTouch: function() {
+            var ed2 = editorS[0];
+            if (ed2 && !ed2.touched) editorS[1](Object.assign({}, ed2, { touched: true }));
+          },
+          dirty: editorDirty(),
+          onStep: stepTo,
+          onSave: saveEditor,
+          onClose: closeEditor,
+          onNumValid: function(ok) {
+            var cur = editorS[0];
+            if (cur && cur.numOk !== ok) editorS[1](Object.assign({}, cur, { numOk: ok }));
+          },
+          msg: msgS[0],
+          setMsg: msgS[1]
+        };
+      }
+      var ctx = getCtx();
+      var editorPanel = panelStore.find("rule-editor");
+      if (editorPanel) editorPanel.ctx = ctx;
+      var Shell = inNarrow ? shells.shellFor(tier) : null;
+      var body = Shell ? h2(Shell, ctx) : h2(wideShell, {
+        h: h2,
+        React,
+        api,
+        lang,
+        t,
+        icon: icons.icon,
+        tab,
+        onTab,
+        onNavigate,
+        wantNew: wantNewS[0]
+      });
+      var shellEl = h2(
+        "div",
+        { key: "shell", className: "wb-auto" },
+        props.head(t("auto_page_title"), t("auto_page_desc")),
+        body
+      );
       return h2(
         "div",
-        { className: "wb-root" },
-        h2(
-          "div",
-          { className: "wb-auto" },
-          props.head(t("auto_page_title"), t("auto_page_desc")),
-          h2(
-            "div",
-            { className: "wb-tabs", role: "tablist" },
-            TABS.map(function(item) {
-              var active = tab === item[0];
-              return h2(
-                "button",
-                {
-                  key: item[0],
-                  type: "button",
-                  role: "tab",
-                  "aria-selected": active,
-                  className: "wb-tab" + (active ? " on" : ""),
-                  onClick: function() {
-                    openTab(item[0]);
-                  }
-                },
-                h2("span", { className: "wba-inline" }, icons.icon(item[2], 13), t(item[1]))
-              );
-            })
-          ),
-          body
-        )
+        { className: "wb-root", ref },
+        inNarrow ? h2(PanelHost.PanelHost, { h: h2, React, store: panelStore }, [shellEl]) : shellEl
       );
     };
+    function templates(t) {
+      return Object.keys(editorLib.examplesOf(t)).map(function(name) {
+        return { action: name, title: name, args: editorLib.examplesOf(t)[name] };
+      });
+    }
     module2.exports.TABS = TABS;
+    module2.exports.useShellData = useShellData;
   }
 });
 
@@ -14383,37 +18516,17 @@ var require_button = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
-var check_exports = {};
-__export(check_exports, {
-  __iconData: () => __iconData39,
-  default: () => Check
-});
-var __iconData39, Check;
-var init_check = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
-    init_createLucideIcon();
-    __iconData39 = {
-      name: "check",
-      size: 24,
-      node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
-    };
-    __iconData39.node;
-    Check = createLucideIcon(__iconData39);
-  }
-});
-
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs
 var user_exports = {};
 __export(user_exports, {
-  __iconData: () => __iconData40,
+  __iconData: () => __iconData44,
   default: () => User
 });
-var __iconData40, User;
+var __iconData44, User;
 var init_user = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs"() {
     init_createLucideIcon();
-    __iconData40 = {
+    __iconData44 = {
       name: "user",
       size: 24,
       node: [
@@ -14421,17 +18534,17 @@ var init_user = __esm({
         ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
       ]
     };
-    __iconData40.node;
-    User = createLucideIcon(__iconData40);
+    __iconData44.node;
+    User = createLucideIcon(__iconData44);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
-var __iconData41, CircleX;
+var __iconData45, CircleX;
 var init_circle_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs"() {
     init_createLucideIcon();
-    __iconData41 = {
+    __iconData45 = {
       name: "circle-x",
       size: 24,
       node: [
@@ -14441,8 +18554,8 @@ var init_circle_x = __esm({
       ],
       aliases: ["x-circle"]
     };
-    __iconData41.node;
-    CircleX = createLucideIcon(__iconData41);
+    __iconData45.node;
+    CircleX = createLucideIcon(__iconData45);
   }
 });
 
@@ -14460,14 +18573,14 @@ var init_x_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
 var copy_exports = {};
 __export(copy_exports, {
-  __iconData: () => __iconData42,
+  __iconData: () => __iconData46,
   default: () => Copy
 });
-var __iconData42, Copy;
+var __iconData46, Copy;
 var init_copy = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
     init_createLucideIcon();
-    __iconData42 = {
+    __iconData46 = {
       name: "copy",
       size: 24,
       node: [
@@ -14475,22 +18588,22 @@ var init_copy = __esm({
         ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
       ]
     };
-    __iconData42.node;
-    Copy = createLucideIcon(__iconData42);
+    __iconData46.node;
+    Copy = createLucideIcon(__iconData46);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
 var eye_exports = {};
 __export(eye_exports, {
-  __iconData: () => __iconData43,
+  __iconData: () => __iconData47,
   default: () => Eye
 });
-var __iconData43, Eye;
+var __iconData47, Eye;
 var init_eye = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
     init_createLucideIcon();
-    __iconData43 = {
+    __iconData47 = {
       name: "eye",
       size: 24,
       node: [
@@ -14504,22 +18617,22 @@ var init_eye = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData43.node;
-    Eye = createLucideIcon(__iconData43);
+    __iconData47.node;
+    Eye = createLucideIcon(__iconData47);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 var arrow_left_exports = {};
 __export(arrow_left_exports, {
-  __iconData: () => __iconData44,
+  __iconData: () => __iconData48,
   default: () => ArrowLeft
 });
-var __iconData44, ArrowLeft;
+var __iconData48, ArrowLeft;
 var init_arrow_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
     init_createLucideIcon();
-    __iconData44 = {
+    __iconData48 = {
       name: "arrow-left",
       size: 24,
       node: [
@@ -14527,22 +18640,22 @@ var init_arrow_left = __esm({
         ["path", { d: "M19 12H5", key: "x3x0zl" }]
       ]
     };
-    __iconData44.node;
-    ArrowLeft = createLucideIcon(__iconData44);
+    __iconData48.node;
+    ArrowLeft = createLucideIcon(__iconData48);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 var arrow_right_exports = {};
 __export(arrow_right_exports, {
-  __iconData: () => __iconData45,
+  __iconData: () => __iconData49,
   default: () => ArrowRight
 });
-var __iconData45, ArrowRight;
+var __iconData49, ArrowRight;
 var init_arrow_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
     init_createLucideIcon();
-    __iconData45 = {
+    __iconData49 = {
       name: "arrow-right",
       size: 24,
       node: [
@@ -14550,17 +18663,17 @@ var init_arrow_right = __esm({
         ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
       ]
     };
-    __iconData45.node;
-    ArrowRight = createLucideIcon(__iconData45);
+    __iconData49.node;
+    ArrowRight = createLucideIcon(__iconData49);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
-var __iconData46, CodeXml;
+var __iconData50, CodeXml;
 var init_code_xml = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
     init_createLucideIcon();
-    __iconData46 = {
+    __iconData50 = {
       name: "code-xml",
       size: 24,
       node: [
@@ -14570,8 +18683,8 @@ var init_code_xml = __esm({
       ],
       aliases: ["code-2"]
     };
-    __iconData46.node;
-    CodeXml = createLucideIcon(__iconData46);
+    __iconData50.node;
+    CodeXml = createLucideIcon(__iconData50);
   }
 });
 
@@ -14589,14 +18702,14 @@ var init_code_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
 var pilcrow_exports = {};
 __export(pilcrow_exports, {
-  __iconData: () => __iconData47,
+  __iconData: () => __iconData51,
   default: () => Pilcrow
 });
-var __iconData47, Pilcrow;
+var __iconData51, Pilcrow;
 var init_pilcrow = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
     init_createLucideIcon();
-    __iconData47 = {
+    __iconData51 = {
       name: "pilcrow",
       size: 24,
       node: [
@@ -14605,8 +18718,8 @@ var init_pilcrow = __esm({
         ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
       ]
     };
-    __iconData47.node;
-    Pilcrow = createLucideIcon(__iconData47);
+    __iconData51.node;
+    Pilcrow = createLucideIcon(__iconData51);
   }
 });
 
@@ -15253,243 +19366,6 @@ var require_body_toggle = __commonJS({
           }
         }, h2("span", { key: props.mode, className: "wb-body-toggle-icon", "aria-hidden": true }, h2(props.Icon, { name: plain ? "pilcrow" : "code-2", size: 14 })));
       };
-    };
-  }
-});
-
-// packages/addons/lib/gestures.cjs
-var require_gestures = __commonJS({
-  "packages/addons/lib/gestures.cjs"(exports2, module2) {
-    "use strict";
-    var LONG_PRESS_MS = 500;
-    var LONG_PRESS_TOLERANCE = 10;
-    var PULL_THRESHOLD = 60;
-    var PULL_MAX = 120;
-    var PULL_RESISTANCE = 0.55;
-    var SWIPE_BACK_DISTANCE = 80;
-    var SWIPE_BACK_VELOCITY = 0.5;
-    var SWIPE_BACK_EDGE = 48;
-    function longPressDecision(input) {
-      var elapsed = Number(input && input.elapsed) || 0;
-      var moved = Number(input && input.moved) || 0;
-      var ms = Number(input && input.ms) > 0 ? Number(input.ms) : LONG_PRESS_MS;
-      var tolerance = Number(input && input.tolerance) > 0 ? Number(input.tolerance) : LONG_PRESS_TOLERANCE;
-      return elapsed >= ms && moved <= tolerance;
-    }
-    function pullDecision(input) {
-      var dy = Number(input && input.dy) || 0;
-      var atTop = !(input && input.atTop === false);
-      var threshold = Number(input && input.threshold) > 0 ? Number(input.threshold) : PULL_THRESHOLD;
-      var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
-      if (!atTop || dy <= 0) return { distance: 0, trigger: false };
-      var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
-      return { distance, trigger: dy >= threshold };
-    }
-    function swipeBackDecision(input) {
-      var dx = Number(input && input.dx) || 0;
-      var dy = Number(input && input.dy) || 0;
-      var velocity = Number(input && input.velocity) || 0;
-      var distance = Number(input && input.distance) > 0 ? Number(input.distance) : SWIPE_BACK_DISTANCE;
-      var minVelocity = Number(input && input.velocityThreshold) > 0 ? Number(input.velocityThreshold) : SWIPE_BACK_VELOCITY;
-      if (dx <= 0) return false;
-      if (Math.abs(dy) > dx) return false;
-      return dx >= distance || velocity >= minVelocity;
-    }
-    function followOffset(dx, width) {
-      var limit = Math.max(80, (Number(width) || 360) / 3);
-      return Math.max(0, Math.min(limit, Math.round(Number(dx) || 0)));
-    }
-    function useLongPress(React, options) {
-      var opts = options || {};
-      var ref = React.useRef ? React.useRef(null) : { current: null };
-      var firedRef = React.useRef ? React.useRef(false) : { current: false };
-      var state = React.useState(false);
-      var pressing = state[0], setPressing = state[1];
-      function clear() {
-        var st = ref.current;
-        if (st && st.timer) {
-          clearTimeout(st.timer);
-          st.timer = null;
-        }
-        ref.current = null;
-        if (pressing) setPressing(false);
-      }
-      React.useEffect(function() {
-        return clear;
-      }, []);
-      function onPointerDown(event) {
-        if (opts.disabled) return;
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        firedRef.current = false;
-        var timer = setTimeout(function() {
-          var st = ref.current;
-          if (!st) return;
-          firedRef.current = true;
-          setPressing(true);
-          st.timer = null;
-          if (typeof opts.onLongPress === "function") opts.onLongPress({ clientX: st.x, clientY: st.y, target: st.target });
-        }, Number(opts.ms) > 0 ? Number(opts.ms) : LONG_PRESS_MS);
-        ref.current = { x: event.clientX, y: event.clientY, target: event.currentTarget, timer };
-      }
-      function onPointerMove(event) {
-        var st = ref.current;
-        if (!st) return;
-        var moved = Math.abs(event.clientX - st.x) + Math.abs(event.clientY - st.y);
-        var tolerance = Number(opts.tolerance) > 0 ? Number(opts.tolerance) : LONG_PRESS_TOLERANCE;
-        if (moved <= tolerance) return;
-        if (st.timer) clearTimeout(st.timer);
-        ref.current = null;
-      }
-      function onPointerUp() {
-        clear();
-      }
-      function onPointerCancel() {
-        clear();
-      }
-      return {
-        pressing,
-        /** 取一次「刚刚发生过长按」并复位：用于在 onClick 里吞掉长按之后紧跟的点击。 */
-        consume: function() {
-          var fired = firedRef.current;
-          firedRef.current = false;
-          return fired;
-        },
-        handlers: {
-          onPointerDown,
-          onPointerMove,
-          onPointerUp,
-          onPointerCancel,
-          onPointerLeave: onPointerUp
-        }
-      };
-    }
-    function usePullToRefresh(React, options) {
-      var opts = options || {};
-      var startRef = React.useRef ? React.useRef(null) : { current: null };
-      var pullState = React.useState(0);
-      var pull = pullState[0], setPull = pullState[1];
-      var refreshState = React.useState(false);
-      var refreshing = refreshState[0], setRefreshing = refreshState[1];
-      function containerOf(event) {
-        return opts.containerRef && opts.containerRef.current || event.currentTarget;
-      }
-      function onPointerDown(event) {
-        if (opts.disabled || refreshing) return;
-        var node = containerOf(event);
-        var atTop = !node || node.scrollTop <= 0;
-        startRef.current = { y: event.clientY, x: event.clientX, atTop };
-      }
-      function onPointerMove(event) {
-        var st = startRef.current;
-        if (!st) return;
-        var dy = event.clientY - st.y;
-        var dx = event.clientX - st.x;
-        if (Math.abs(dx) > Math.abs(dy)) {
-          startRef.current = null;
-          setPull(0);
-          return;
-        }
-        var verdict = pullDecision({ dy, atTop: st.atTop, threshold: opts.threshold, max: opts.max });
-        setPull(verdict.distance);
-        st.trigger = verdict.trigger;
-      }
-      function onPointerUp() {
-        var st = startRef.current;
-        startRef.current = null;
-        if (!st || !st.trigger) {
-          setPull(0);
-          return;
-        }
-        setRefreshing(true);
-        setPull(Number(opts.threshold) > 0 ? Number(opts.threshold) : PULL_THRESHOLD);
-        var result = null;
-        try {
-          result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
-        } catch (error) {
-          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
-        }
-        var done = function() {
-          setRefreshing(false);
-          setPull(0);
-        };
-        if (result && typeof result.then === "function") result.then(done, done);
-        else done();
-      }
-      return {
-        pull,
-        refreshing,
-        handlers: {
-          onPointerDown,
-          onPointerMove,
-          onPointerUp,
-          onPointerCancel: onPointerUp
-        }
-      };
-    }
-    function useEdgeSwipeBack(React, options) {
-      var opts = options || {};
-      var enabled = opts.enabled !== false;
-      var startRef = React.useRef ? React.useRef(null) : { current: null };
-      var offsetState = React.useState(0);
-      var offset = offsetState[0], setOffset = offsetState[1];
-      function onPointerDown(event) {
-        if (!enabled) return;
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        if (opts.ignoreSelector && event.target && typeof event.target.closest === "function") {
-          if (event.target.closest(opts.ignoreSelector)) return;
-        }
-        var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
-        var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
-        if (event.clientX - rect.left > edge) return;
-        startRef.current = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
-      }
-      function onPointerMove(event) {
-        var st = startRef.current;
-        if (!st) return;
-        var now = Date.now();
-        var dt = now - st.lastAt;
-        if (dt > 0) st.velocity = (event.clientX - st.lastX) / dt;
-        st.lastX = event.clientX;
-        st.lastAt = now;
-        var dx = event.clientX - st.x;
-        if (dx <= 0) {
-          setOffset(0);
-          return;
-        }
-        setOffset(followOffset(dx, st.width));
-      }
-      function onPointerUp(event) {
-        var st = startRef.current;
-        startRef.current = null;
-        if (!st) return;
-        var dx = event && typeof event.clientX === "number" ? event.clientX - st.x : 0;
-        var dy = event && typeof event.clientY === "number" ? event.clientY - st.y : 0;
-        var verdict = swipeBackDecision({ dx, dy, velocity: st.velocity, distance: opts.distance, velocityThreshold: opts.velocityThreshold });
-        setOffset(0);
-        if (verdict && typeof opts.onBack === "function") opts.onBack();
-      }
-      return {
-        offset,
-        handlers: enabled ? { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: function() {
-          startRef.current = null;
-          setOffset(0);
-        } } : {}
-      };
-    }
-    module2.exports = {
-      LONG_PRESS_MS,
-      LONG_PRESS_TOLERANCE,
-      PULL_THRESHOLD,
-      PULL_MAX,
-      SWIPE_BACK_DISTANCE,
-      SWIPE_BACK_EDGE,
-      longPressDecision,
-      pullDecision,
-      swipeBackDecision,
-      followOffset,
-      useLongPress,
-      usePullToRefresh,
-      useEdgeSwipeBack
     };
   }
 });
@@ -17318,939 +21194,6 @@ var require_list_pager = __commonJS({
   }
 });
 
-// packages/addons/lib/keyboard-inset.cjs
-var require_keyboard_inset = __commonJS({
-  "packages/addons/lib/keyboard-inset.cjs"(exports2, module2) {
-    "use strict";
-    var KEYBOARD_MIN_INSET = 80;
-    function insetHeight(input) {
-      var windowHeight = Number(input && input.windowHeight) || 0;
-      var viewportHeight = Number(input && input.viewportHeight) || 0;
-      var offsetTop = Number(input && input.offsetTop) || 0;
-      if (!windowHeight || !viewportHeight) return 0;
-      var inset = Math.round(windowHeight - (viewportHeight + offsetTop));
-      if (inset <= KEYBOARD_MIN_INSET) return 0;
-      return inset;
-    }
-    function useKeyboardInset(React) {
-      var state = React.useState(0);
-      var inset = state[0];
-      var setInset = state[1];
-      React.useEffect(function() {
-        if (typeof window === "undefined" || !window.visualViewport) return void 0;
-        var viewport = window.visualViewport;
-        function sync() {
-          setInset(insetHeight({
-            windowHeight: window.innerHeight,
-            viewportHeight: viewport.height,
-            offsetTop: viewport.offsetTop
-          }));
-        }
-        sync();
-        viewport.addEventListener("resize", sync);
-        viewport.addEventListener("scroll", sync);
-        return function() {
-          viewport.removeEventListener("resize", sync);
-          viewport.removeEventListener("scroll", sync);
-        };
-      }, []);
-      return inset;
-    }
-    module2.exports = {
-      KEYBOARD_MIN_INSET,
-      insetHeight,
-      useKeyboardInset
-    };
-  }
-});
-
-// packages/addons/lib/panel-rules.cjs
-var require_panel_rules = __commonJS({
-  "packages/addons/lib/panel-rules.cjs"(exports2, module2) {
-    "use strict";
-    var HEIGHTS = {
-      half: "var(--wb-panel-h-half,62%)",
-      large: "var(--wb-panel-h-max,92%)"
-    };
-    var KIND_LABEL = { bottom: "\u5E95\u90E8\u9762\u677F", full: "\u6574\u5C4F", dialog: "\u5BF9\u8BDD\u6846", right: "\u53F3\u4FA7\u9762\u677F" };
-    function labelOf(kind) {
-      return KIND_LABEL[kind] || String(kind || "\u9762\u677F");
-    }
-    function panelViolation(top, panel) {
-      if (!top || !panel) return null;
-      var topKind = top.kind || "bottom";
-      var nextKind = panel.kind || "bottom";
-      if (topKind === "bottom") {
-        var nested = nextKind === "bottom" || nextKind === "right";
-        return {
-          code: nested ? "PANEL_ON_SHEET" : "PANEL_OVER_SHEET",
-          level: nested ? "error" : "warn",
-          message: "\u300C" + (top.title || top.id || "\u5E95\u90E8\u9762\u677F") + "\u300D\u8FD8\u662F\u5E95\u90E8\u9762\u677F\uFF0C\u4E0D\u80FD\u518D\u5F80\u4E0A\u538B\u300C" + (panel.title || panel.id || labelOf(nextKind)) + "\u300D\uFF1A" + labelOf(nextKind) + ' \u8FDB\u4E0D\u53BB\u62BD\u5C49\u91CC\u3002\u5148\u5173\u6389\u5B83\uFF0C\u518D push \u4E00\u4E2A kind:"full" \u7684\u7EB5\u6DF1\u5C4F\u3002'
-        };
-      }
-      if (nextKind === "right") {
-        return {
-          code: "RIGHT_ON_LAYER",
-          level: "error",
-          message: "\u53F3\u4FA7\u63A8\u5165\u9762\u677F\u53EA\u80FD\u51FA\u73B0\u5728\u6808\u5E95\uFF08\u5BBD\u6863\uFF09\uFF0C\u5F53\u524D\u6808\u9876\u662F" + labelOf(topKind) + "\uFF1B\u7A84\u6863\u8BF7\u6539\u7528 full\u3002"
-        };
-      }
-      return null;
-    }
-    function heightPercent(value) {
-      if (value === void 0 || value === null || value === "") return null;
-      var n = Number(String(value).replace("%", ""));
-      if (!isFinite(n)) return null;
-      return Math.round(Math.max(30, Math.min(92, n))) + "%";
-    }
-    function panelHeight(panel) {
-      if (!panel) return null;
-      var value = panel.height;
-      if (value === void 0 || value === null || value === "") return null;
-      if (value === "half") return HEIGHTS.half;
-      if (value === "large" || value === "max" || value === "full") return HEIGHTS.large;
-      return heightPercent(value);
-    }
-    module2.exports = {
-      HEIGHTS,
-      panelViolation,
-      heightPercent,
-      panelHeight
-    };
-  }
-});
-
-// packages/addons/lib/panel-host-styles.cjs
-var require_panel_host_styles = __commonJS({
-  "packages/addons/lib/panel-host-styles.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = [
-      // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
-      // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
-      // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
-      ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
-      // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
-      // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
-      ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
-      // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
-      // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
-      // 这里的默认值只用于没量到盒子时的兜底。
-      ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
-      ".wbpanel[data-kind=bottom]{align-items:flex-end}",
-      ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
-      ".wbpanel[data-kind=full]{align-items:stretch}",
-      ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
-      ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
-      ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
-      // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
-      // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
-      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,var(--wb-panel-h-half,62%));max-height:var(--wb-panel-h-max,92%);border-radius:var(--wb-panel-radius,14px) var(--wb-panel-radius,14px) 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
-      ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
-      // 键盘弹起时不再留底部安全区：那段留白会变成键盘与内容之间的一条空带。
-      ".wbpanel[data-keyboard=1][data-kind=bottom] .wbpanel-body{padding-bottom:0}",
-      // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
-      ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
-      '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
-      ".wbpanel-grab:active{cursor:grabbing}",
-      "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
-      ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
-      ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
-      ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
-      ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
-      ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      // 标题 + 副标题两行时，标题不再自己抢 flex，交给外层 .wbpanel-titles 占位。
-      ".wbpanel-titles{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
-      ".wbpanel-titles .wbpanel-title{flex:none}",
-      ".wbpanel-sub{min-width:0;font-size:12px;line-height:1.4;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      // 回退：视觉 24px、命中 40px（§7）。放在标题左侧，是「上一层」而不是「关掉」。
-      ".wbpanel-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;border-radius:8px;border:0;background:transparent;color:var(--wb-text);cursor:pointer;font:inherit;font-size:20px;line-height:1}",
-      ".wbpanel-back:hover,.wbpanel-back:focus-visible{background:var(--wb-surface);outline:0}",
-      ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
-      ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
-      // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
-      // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
-      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
-      // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
-      // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
-      // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
-      ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
-      // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
-      ".wbpanel-body{transition:transform .16s ease-out}",
-      ".wbpanel-body[data-swiping=1]{transition:none}",
-      // 关闭动画：160ms 只动 transform + opacity（§8），由 JS 延迟出栈，reduced-motion 下直接出栈。
-      // 关闭中的层要立刻停止接收指针，否则动画期间还能点到正在淡出的按钮。
-      ".wbpanel[data-closing=1]{pointer-events:none}",
-      "@media (prefers-reduced-motion: no-preference){@keyframes wbpanel-out{from{opacity:1}to{opacity:0}}.wbpanel[data-closing=1] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
-    ].join("\n");
-  }
-});
-
-// packages/addons/lib/panel-host.cjs
-var require_panel_host = __commonJS({
-  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
-    "use strict";
-    var gestures = require_gestures();
-    var keyboard2 = require_keyboard_inset();
-    var rules = require_panel_rules();
-    var PANEL_CLOSE_DISTANCE = 96;
-    var PANEL_CLOSE_VELOCITY = 0.5;
-    var CLOSE_ANIMATION_MS = 160;
-    var STYLES = require_panel_host_styles();
-    function createStore(initial, options) {
-      var opts = options || {};
-      var panels = Array.isArray(initial) ? initial.slice() : [];
-      var listeners2 = [];
-      var seq = 0;
-      var lastViolation = null;
-      function report(violation) {
-        lastViolation = violation;
-        var text = "[panel-stack] " + violation.code + "\uFF1A" + violation.message;
-        if (opts.strict) throw new Error(text);
-        if (typeof console === "undefined") return;
-        if (violation.level === "error") console.error(text);
-        else console.warn(text);
-      }
-      function snapshot() {
-        return panels;
-      }
-      function emit() {
-        var list = listeners2.slice();
-        for (var i = 0; i < list.length; i += 1) {
-          try {
-            list[i](panels);
-          } catch (error) {
-            if (typeof console !== "undefined") console.error("[panel-stack] \u8BA2\u9605\u8005\u629B\u9519", error);
-          }
-        }
-      }
-      var store = {
-        /** 当前栈（自底向上）。 */
-        get list() {
-          return panels;
-        },
-        depth: function() {
-          return panels.length;
-        },
-        top: function() {
-          return panels.length ? panels[panels.length - 1] : null;
-        },
-        /** 最近一次被拦下的非法嵌套（层级校验用；没有则 null）。 */
-        lastViolation: function() {
-          return lastViolation;
-        },
-        /** 只问不压：下一个面板能不能开在当前栈顶之上。 */
-        canPush: function(panel) {
-          return rules.panelViolation(store.top(), panel);
-        },
-        subscribe: function(fn) {
-          listeners2.push(fn);
-          return function() {
-            var index = listeners2.indexOf(fn);
-            if (index >= 0) listeners2.splice(index, 1);
-          };
-        },
-        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
-        push: function(panel) {
-          if (!panel) return null;
-          var item = panel;
-          if (!item.id) {
-            seq += 1;
-            item = Object.assign({}, panel, { id: "panel-" + seq });
-          }
-          var violation = rules.panelViolation(store.top(), item);
-          if (violation) report(violation);
-          panels = panels.concat([item]);
-          emit();
-          return item;
-        },
-        /**
-         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
-         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
-         */
-        pop: function(id) {
-          if (!panels.length) return null;
-          var index = panels.length - 1;
-          if (id !== void 0 && id !== null) {
-            for (var i = panels.length - 1; i >= 0; i -= 1) {
-              if (panels[i] && panels[i].id === id) {
-                index = i;
-                break;
-              }
-            }
-            if (!panels[index] || panels[index].id !== id) return null;
-          }
-          var removed = panels[index];
-          if (removed && typeof removed.onClose === "function") {
-            try {
-              removed.onClose();
-            } catch (error) {
-              if (typeof console !== "undefined") console.error("[panel-stack] onClose \u629B\u9519", error);
-            }
-          }
-          panels = panels.slice(0, index).concat(panels.slice(index + 1));
-          emit();
-          return removed;
-        },
-        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
-        closeAll: function() {
-          while (panels.length) store.pop();
-        },
-        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
-        replace: function(panel) {
-          if (!panels.length) return store.push(panel);
-          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
-          panels = panels.slice(0, panels.length - 1).concat([item]);
-          emit();
-          return item;
-        },
-        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
-        find: function(id) {
-          for (var i = panels.length - 1; i >= 0; i -= 1) {
-            if (panels[i] && panels[i].id === id) return panels[i];
-          }
-          return null;
-        }
-      };
-      return store;
-    }
-    function usePanels(React, store) {
-      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
-      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
-        return store.list;
-      }) : (function() {
-        var state = React.useState(store.list);
-        React.useEffect(function() {
-          return store.subscribe(function(next) {
-            state[1](next);
-          });
-        }, [store]);
-        return state[0];
-      })();
-      return { list: list || [], depth: (list || []).length };
-    }
-    function prefersReducedMotion() {
-      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
-      try {
-        return !!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      } catch (error) {
-        return true;
-      }
-    }
-    function PanelHost(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var store = props.store;
-      var state = usePanels(React, store);
-      var list = state.list || [];
-      var doc = typeof document !== "undefined" ? document : null;
-      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
-      var locked = React.useRef ? React.useRef(false) : { current: false };
-      var baseRef = React.useRef ? React.useRef(null) : { current: null };
-      var keyboardInset = keyboard2.useKeyboardInset(React);
-      var closingState = React.useState({});
-      var closing = closingState[0], setClosing = closingState[1];
-      var timers = React.useRef ? React.useRef([]) : { current: [] };
-      var boxState = React.useState(null);
-      var box = boxState[0], setBox = boxState[1];
-      React.useEffect(function() {
-        return function() {
-          timers.current.forEach(function(timer) {
-            clearTimeout(timer);
-          });
-          timers.current = [];
-        };
-      }, []);
-      React.useEffect(function() {
-        if (!doc || typeof window === "undefined") return void 0;
-        function containingBlock(el) {
-          var node = el && el.parentElement;
-          while (node && node !== doc.documentElement) {
-            var cs = window.getComputedStyle(node);
-            var will = cs.willChange || "";
-            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
-              return node;
-            }
-            node = node.parentElement;
-          }
-          return null;
-        }
-        function measure() {
-          var base = baseRef.current;
-          if (!base) return;
-          var frame = base.closest ? base.closest(".wb-immersive") : null;
-          var rect = frame ? frame.getBoundingClientRect() : null;
-          if (!rect || rect.width < 1 || rect.height < 1) {
-            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
-          }
-          var block = containingBlock(base);
-          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
-          setBox({
-            left: Math.round(rect.left - origin.left),
-            top: Math.round(rect.top - origin.top),
-            width: Math.round(rect.width),
-            height: Math.round(rect.height)
-          });
-        }
-        measure();
-        window.addEventListener("resize", measure);
-        window.addEventListener("orientationchange", measure);
-        return function() {
-          window.removeEventListener("resize", measure);
-          window.removeEventListener("orientationchange", measure);
-        };
-      }, [doc]);
-      function closePanel(panel) {
-        if (!panel || panel.dismissible === false) return;
-        if (closing[panel.id]) return;
-        if (props.closeAnimation === false || prefersReducedMotion()) {
-          store.pop(panel.id);
-          return;
-        }
-        setClosing(Object.assign({}, closing, (function() {
-          var patch = {};
-          patch[panel.id] = true;
-          return patch;
-        })()));
-        var timer = setTimeout(function() {
-          store.pop(panel.id);
-          setClosing(function(prev) {
-            var next = Object.assign({}, prev);
-            delete next[panel.id];
-            return next;
-          });
-        }, CLOSE_ANIMATION_MS);
-        timers.current.push(timer);
-      }
-      React.useEffect(function() {
-        if (!list.length || !doc) return void 0;
-        function onKey(event) {
-          if (event.key !== "Escape") return;
-          var top = store.top();
-          if (!top) return;
-          if (top.dismissible === false) return;
-          event.stopPropagation();
-          closePanel(top);
-        }
-        doc.addEventListener("keydown", onKey, true);
-        return function() {
-          doc.removeEventListener("keydown", onKey, true);
-        };
-      }, [list.length, store]);
-      React.useEffect(function() {
-        if (!list.length || !doc) return void 0;
-        var top = store.top();
-        if (!top) return void 0;
-        function surfaceOf() {
-          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
-        }
-        function items() {
-          var surface = surfaceOf();
-          if (!surface) return [];
-          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
-          return Array.prototype.slice.call(list2).filter(function(el) {
-            return el.offsetParent !== null;
-          });
-        }
-        var timer = setTimeout(function() {
-          var surface = surfaceOf();
-          if (!surface) return;
-          if (doc.activeElement && surface.contains(doc.activeElement)) return;
-          var wanted = surface.querySelector("[data-autofocus]");
-          var first = wanted || items()[0];
-          if (first && first.focus) {
-            first.focus();
-            return;
-          }
-          if (surface.focus) {
-            surface.setAttribute("tabindex", "-1");
-            surface.focus();
-          }
-        }, 0);
-        function onTab(event) {
-          if (event.key !== "Tab") return;
-          var surface = surfaceOf();
-          if (!surface) return;
-          var focusables = items();
-          if (!focusables.length) return;
-          var first = focusables[0];
-          var last = focusables[focusables.length - 1];
-          if (!surface.contains(doc.activeElement)) {
-            event.preventDefault();
-            first.focus();
-            return;
-          }
-          if (event.shiftKey && doc.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-            return;
-          }
-          if (!event.shiftKey && doc.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-        doc.addEventListener("keydown", onTab, true);
-        return function() {
-          clearTimeout(timer);
-          doc.removeEventListener("keydown", onTab, true);
-        };
-      }, [list.length, store]);
-      React.useEffect(function() {
-        if (!doc || !doc.body) return void 0;
-        if (list.length && !locked.current) {
-          locked.current = true;
-          lastFocus.current = doc.activeElement || null;
-          doc.body.setAttribute("data-wb-panel-lock", "1");
-          var prev = doc.body.style.overflow;
-          doc.body.style.overflow = "hidden";
-          return function() {
-            doc.body.style.overflow = prev;
-            doc.body.removeAttribute("data-wb-panel-lock");
-            locked.current = false;
-            var back = lastFocus.current;
-            if (back && typeof back.focus === "function") {
-              try {
-                back.focus();
-              } catch (error) {
-              }
-            }
-            lastFocus.current = null;
-          };
-        }
-        return void 0;
-      }, [list.length]);
-      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
-      function grabProps(panel) {
-        return {
-          className: "wbpanel-grab",
-          role: "separator",
-          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
-          onPointerDown: function(event) {
-            var surface = event.currentTarget.parentElement;
-            var layer = surface && surface.parentElement;
-            if (!surface || !layer) return;
-            var box2 = layer.getBoundingClientRect();
-            if (box2.height < 1) return;
-            var saved = dragHeights.current[panel.id];
-            var startH = saved ? saved : box2.height * 0.62;
-            var startY = event.clientY;
-            if (event.currentTarget.setPointerCapture) {
-              try {
-                event.currentTarget.setPointerCapture(event.pointerId);
-              } catch (error) {
-              }
-            }
-            layer.setAttribute("data-resizing", "1");
-            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
-            function move(moveEvent) {
-              var now = Date.now();
-              var dt = now - drag.lastAt;
-              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
-              drag.dy = moveEvent.clientY - startY;
-              drag.lastY = moveEvent.clientY;
-              drag.lastAt = now;
-              var next = startH + (startY - moveEvent.clientY);
-              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
-              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
-            }
-            function end() {
-              layer.removeAttribute("data-resizing");
-              window.removeEventListener("pointermove", move);
-              window.removeEventListener("pointerup", end);
-              window.removeEventListener("pointercancel", end);
-              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
-              if (closed && panel.dismissible !== false) {
-                closePanel(panel);
-                return;
-              }
-              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
-            }
-            window.addEventListener("pointermove", move);
-            window.addEventListener("pointerup", end);
-            window.addEventListener("pointercancel", end);
-            event.preventDefault();
-          }
-        };
-      }
-      function swipeBackProps(panel) {
-        if (panel.kind !== "full" && panel.kind !== "right") return {};
-        if (panel.dismissible === false) return {};
-        var start = null;
-        return {
-          onPointerDown: function(event) {
-            if (event.pointerType === "mouse" && event.button !== 0) return;
-            var body = event.currentTarget;
-            var rect = body.getBoundingClientRect();
-            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
-            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
-            body.setAttribute("data-swiping", "1");
-            if (body.setPointerCapture) {
-              try {
-                body.setPointerCapture(event.pointerId);
-              } catch (error) {
-              }
-            }
-          },
-          onPointerMove: function(event) {
-            if (!start) return;
-            var now = Date.now();
-            var dt = now - start.lastAt;
-            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
-            start.lastX = event.clientX;
-            start.lastAt = now;
-            var dx = event.clientX - start.x;
-            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
-          },
-          onPointerUp: function(event) {
-            if (!start) return;
-            var body = event.currentTarget;
-            var dx = event.clientX - start.x;
-            var dy = event.clientY - start.y;
-            var velocity = start.velocity;
-            start = null;
-            body.removeAttribute("data-swiping");
-            body.style.transform = "none";
-            if (gestures.swipeBackDecision({ dx, dy, velocity })) closePanel(panel);
-          },
-          onPointerCancel: function(event) {
-            start = null;
-            event.currentTarget.removeAttribute("data-swiping");
-            event.currentTarget.style.transform = "none";
-          }
-        };
-      }
-      function renderPanel(panel) {
-        var kind = panel.kind || "bottom";
-        var dismissible = panel.dismissible !== false;
-        var style = box ? {
-          left: box.left + "px",
-          top: box.top + "px",
-          width: box.width + "px",
-          // 键盘弹起时层高减掉键盘：底部面板跟着上移，遮罩也只盖住可见区域（§7）。
-          height: Math.max(120, box.height - keyboardInset) + "px"
-        } : {};
-        var wanted = rules.panelHeight(panel);
-        var savedH = dragHeights.current[panel.id];
-        if (savedH) style["--wbpanel-h"] = savedH;
-        else if (wanted) style["--wbpanel-h"] = wanted;
-        var backSpec = panel.back;
-        var closeNode = dismissible ? h2("button", {
-          type: "button",
-          className: "wbpanel-close",
-          key: "close",
-          "aria-label": "\u5173\u95ED",
-          onClick: function() {
-            closePanel(panel);
-          }
-        }, "\xD7") : null;
-        var titleNode = h2("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
-        if (panel.subtitle) {
-          titleNode = h2("div", { className: "wbpanel-titles", key: "titles" }, [
-            titleNode,
-            h2("div", { className: "wbpanel-sub", key: "sub" }, panel.subtitle)
-          ]);
-        }
-        var head = [
-          backSpec ? h2("button", {
-            type: "button",
-            className: "wbpanel-back",
-            key: "back",
-            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "\u8FD4\u56DE",
-            onClick: function(event) {
-              if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
-                backSpec.onClick({ close: function() {
-                  closePanel(panel);
-                }, store, panel, event });
-                return;
-              }
-              closePanel(panel);
-            }
-          }, "\u2190") : null,
-          titleNode,
-          panel.headExtra || null,
-          closeNode
-        ].filter(Boolean);
-        return h2("div", {
-          className: "wbpanel",
-          "data-kind": kind,
-          "data-panel-id": panel.id,
-          "data-closing": closing[panel.id] ? "1" : void 0,
-          "data-keyboard": keyboardInset ? "1" : void 0,
-          key: panel.id,
-          style
-        }, [
-          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
-            closePanel(panel);
-          } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
-          h2("section", Object.assign({
-            className: "wbpanel-body",
-            key: "body",
-            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
-            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
-            role: dismissible && panel.mask !== false ? "dialog" : "region",
-            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
-            "aria-label": typeof panel.title === "string" ? panel.title : void 0
-          }, swipeBackProps(panel)), [
-            kind === "bottom" ? h2("div", { key: "grab", ...grabProps(panel) }) : null,
-            head.length > 1 || panel.title || backSpec || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, head) : null,
-            h2("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
-              closePanel(panel);
-            }, store, panel }) : panel.children || null),
-            panel.footer ? h2("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
-              closePanel(panel);
-            }, store, panel }) : panel.footer) : null
-          ])
-        ]);
-      }
-      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-        h2("div", {
-          className: "wbpanel-base",
-          key: "base",
-          ref: baseRef,
-          "data-veiled": list.some(function(panel) {
-            return panel.kind === "full" || panel.hideBase;
-          }) ? "true" : void 0,
-          "aria-hidden": list.some(function(panel) {
-            return panel.kind === "full" || panel.hideBase;
-          }) ? "true" : void 0
-        }, props.children)
-      ].concat(list.map(renderPanel)));
-    }
-    module2.exports = {
-      styles: STYLES,
-      CLOSE_ANIMATION_MS,
-      createStore,
-      usePanels,
-      PanelHost
-    };
-  }
-});
-
-// packages/addons/lib/quick-menu.cjs
-var require_quick_menu = __commonJS({
-  "packages/addons/lib/quick-menu.cjs"(exports2, module2) {
-    "use strict";
-    var STYLE_ID = "wb-quick-menu-css";
-    var VIEWPORT_MARGIN = 8;
-    var ROW_HEIGHT = 38;
-    var styles = [
-      ".wbqm{position:fixed;z-index:70;box-sizing:border-box;min-width:160px;max-width:240px;padding:4px;",
-      "border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);",
-      "box-shadow:0 12px 32px color-mix(in oklab,var(--wb-line) 55%,transparent);",
-      "display:flex;flex-direction:column;gap:2px;animation:wbqm-in .12s ease-out}",
-      "@keyframes wbqm-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}",
-      ".wbqm-item{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:36px;",
-      "padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-size:13px;",
-      "text-align:left;cursor:pointer}",
-      ".wbqm-item:hover,.wbqm-item:focus-visible{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);outline:none}",
-      ".wbqm-item[data-tone=danger]{color:var(--wb-danger)}",
-      ".wbqm-item[data-tone=danger]:hover,.wbqm-item[data-tone=danger]:focus-visible{background:color-mix(in oklab,var(--wb-danger) 14%,transparent)}",
-      ".wbqm-item svg{flex:none}",
-      ".wbqm-note{padding:8px 10px 4px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
-      ".wbqm-sep{height:1px;margin:2px 6px;background:var(--wb-line)}"
-    ].join("");
-    function ensureStyles(doc) {
-      var d = doc || (typeof document === "undefined" ? null : document);
-      if (!d || !d.head) return false;
-      if (d.getElementById(STYLE_ID)) return true;
-      var node = d.createElement("style");
-      node.id = STYLE_ID;
-      node.textContent = styles;
-      d.head.appendChild(node);
-      return true;
-    }
-    function positionOf(input) {
-      var viewport = input && input.viewport || {};
-      var vw = Number(viewport.width) > 0 ? Number(viewport.width) : 360;
-      var vh = Number(viewport.height) > 0 ? Number(viewport.height) : 640;
-      var width = Number(input && input.width) > 0 ? Number(input.width) : 200;
-      var height = Number(input && input.height) > 0 ? Number(input.height) : ROW_HEIGHT;
-      var margin = Number(input && input.margin) >= 0 ? Number(input.margin) : VIEWPORT_MARGIN;
-      var rect = input && input.anchorRect;
-      var left;
-      var top;
-      var placement = "below";
-      if (rect && Number(rect.width) >= 0) {
-        left = Number(rect.left) || 0;
-        top = (Number(rect.bottom) || 0) + 2;
-        if (top + height > vh - margin) {
-          var above = (Number(rect.top) || 0) - height - 2;
-          if (above >= margin) {
-            top = above;
-            placement = "above";
-          }
-        }
-      } else {
-        left = (Number(input && input.x) || 0) - 8;
-        top = (Number(input && input.y) || 0) + 4;
-      }
-      left = Math.max(margin, Math.min(left, vw - width - margin));
-      top = Math.max(margin, Math.min(top, vh - height - margin));
-      return { left: Math.round(left), top: Math.round(top), placement };
-    }
-    function QuickMenu(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var items = (Array.isArray(props.items) ? props.items : []).filter(Boolean);
-      var confirmState = React.useState("");
-      var confirmKey = confirmState[0];
-      var setConfirmKey = confirmState[1];
-      var rootRef = React.useRef ? React.useRef(null) : { current: null };
-      var restoreRef = React.useRef ? React.useRef(null) : { current: null };
-      ensureStyles(props.document);
-      React.useEffect(function() {
-        restoreRef.current = typeof document !== "undefined" ? document.activeElement : null;
-        var node = rootRef.current;
-        var first = node && node.querySelector ? node.querySelector(".wbqm-item") : null;
-        if (first && typeof first.focus === "function") first.focus();
-        function onDown(event) {
-          var target = event.target;
-          if (rootRef.current && target && rootRef.current.contains && rootRef.current.contains(target)) return;
-          if (typeof props.onClose === "function") props.onClose();
-        }
-        function onKey(event) {
-          if (event.key === "Escape") {
-            event.stopPropagation();
-            if (typeof props.onClose === "function") props.onClose();
-          }
-        }
-        if (typeof document !== "undefined" && document.addEventListener) {
-          document.addEventListener("pointerdown", onDown, true);
-          document.addEventListener("keydown", onKey, true);
-        }
-        return function() {
-          if (typeof document !== "undefined" && document.removeEventListener) {
-            document.removeEventListener("pointerdown", onDown, true);
-            document.removeEventListener("keydown", onKey, true);
-          }
-          var restore = restoreRef.current;
-          if (restore && typeof restore.focus === "function" && document.contains && document.contains(restore)) {
-            restore.focus();
-          }
-        };
-      }, []);
-      function onKeyDown(event) {
-        var node = rootRef.current;
-        if (!node || !node.querySelectorAll) return;
-        var rows2 = [].slice.call(node.querySelectorAll(".wbqm-item"));
-        if (!rows2.length) return;
-        var index = rows2.indexOf(document.activeElement);
-        if (event.key === "ArrowDown") {
-          event.preventDefault();
-          rows2[(index + 1 + rows2.length) % rows2.length].focus();
-        } else if (event.key === "ArrowUp") {
-          event.preventDefault();
-          rows2[(index - 1 + rows2.length) % rows2.length].focus();
-        } else if (event.key === "Home") {
-          event.preventDefault();
-          rows2[0].focus();
-        } else if (event.key === "End") {
-          event.preventDefault();
-          rows2[rows2.length - 1].focus();
-        }
-      }
-      var width = Number(props.width) > 0 ? Number(props.width) : 200;
-      var rows = confirmKey ? 2 : items.length;
-      var height = rows * ROW_HEIGHT + 12;
-      var box = positionOf({
-        x: props.x,
-        y: props.y,
-        anchorRect: props.anchorRect,
-        width,
-        height,
-        margin: props.margin
-      });
-      function row(item, index) {
-        return h2(
-          "button",
-          {
-            key: item.key || String(index),
-            type: "button",
-            role: "menuitem",
-            className: "wbqm-item",
-            "data-tone": item.tone === "danger" ? "danger" : void 0,
-            "data-action": item.key || void 0,
-            onClick: function() {
-              if (item.confirm) {
-                setConfirmKey(item.key || String(index));
-                return;
-              }
-              if (typeof props.onClose === "function") props.onClose();
-              if (typeof item.onSelect === "function") item.onSelect();
-            }
-          },
-          typeof item.icon === "function" ? item.icon() : null,
-          h2("span", null, item.label)
-        );
-      }
-      var confirming = null;
-      for (var i = 0; i < items.length; i += 1) {
-        if (items[i] && (items[i].key || String(i)) === confirmKey) confirming = items[i];
-      }
-      var body;
-      if (confirming) {
-        body = [
-          h2("div", { className: "wbqm-note", key: "note", role: "alert" }, confirming.confirm && confirming.confirm.text || "\u786E\u5B9A\u8981\u8FD9\u6837\u505A\u5417\uFF1F"),
-          h2(
-            "button",
-            {
-              key: "ok",
-              type: "button",
-              role: "menuitem",
-              className: "wbqm-item",
-              "data-tone": "danger",
-              "data-action": "confirm",
-              onClick: function() {
-                if (typeof props.onClose === "function") props.onClose();
-                if (typeof confirming.onSelect === "function") confirming.onSelect();
-              }
-            },
-            confirming.confirm && confirming.confirm.label || "\u786E\u8BA4"
-          ),
-          h2(
-            "button",
-            {
-              key: "cancel",
-              type: "button",
-              role: "menuitem",
-              className: "wbqm-item",
-              "data-action": "cancel",
-              onClick: function() {
-                setConfirmKey("");
-              }
-            },
-            "\u53D6\u6D88"
-          )
-        ];
-      } else {
-        body = items.map(row);
-      }
-      return h2(
-        "div",
-        {
-          className: "wbqm",
-          role: "menu",
-          ref: rootRef,
-          tabIndex: -1,
-          "aria-label": props.label || "\u5FEB\u6377\u64CD\u4F5C",
-          "data-placement": box.placement,
-          style: { left: box.left + "px", top: box.top + "px", width: width + "px" },
-          onKeyDown
-        },
-        body
-      );
-    }
-    module2.exports = {
-      STYLE_ID,
-      ROW_HEIGHT,
-      styles,
-      ensureStyles,
-      positionOf,
-      QuickMenu
-    };
-  }
-});
-
 // packages/addons/lib/scroll-strip.cjs
 var require_scroll_strip = __commonJS({
   "packages/addons/lib/scroll-strip.cjs"(exports2, module2) {
@@ -18666,14 +21609,14 @@ var require_search_picker = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var eye_off_exports = {};
 __export(eye_off_exports, {
-  __iconData: () => __iconData48,
+  __iconData: () => __iconData52,
   default: () => EyeOff
 });
-var __iconData48, EyeOff;
+var __iconData52, EyeOff;
 var init_eye_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
     init_createLucideIcon();
-    __iconData48 = {
+    __iconData52 = {
       name: "eye-off",
       size: 24,
       node: [
@@ -18695,8 +21638,8 @@ var init_eye_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData48.node;
-    EyeOff = createLucideIcon(__iconData48);
+    __iconData52.node;
+    EyeOff = createLucideIcon(__iconData52);
   }
 });
 
@@ -18895,39 +21838,6 @@ var require_sheet = __commonJS({
       sheetDrag,
       sheetHeight,
       SheetSurface
-    };
-  }
-});
-
-// packages/addons/lib/skeleton.cjs
-var require_skeleton = __commonJS({
-  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    module2.exports = function createSkeleton(options) {
-      var opts = options || {};
-      var prefix = opts.prefix;
-      var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
-      };
-      return function Skeleton(props) {
-        var label = props.label || text(props.lang);
-        return h2(
-          "div",
-          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
-          h2("span", { className: prefix + "-sr" }, label),
-          [0, 1, 2].map(function(i) {
-            return h2(
-              "div",
-              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
-              h2("div", { className: prefix + "-sk" }),
-              h2("div", { className: prefix + "-sk" }),
-              h2("div", { className: prefix + "-sk" })
-            );
-          })
-        );
-      };
     };
   }
 });
@@ -19646,142 +22556,6 @@ var require_stats_charts = __commonJS({
       return primitives(prefix, opts);
     }
     module2.exports = { makeCharts, primitives, css, colors: COLORS };
-  }
-});
-
-// packages/addons/lib/sticky-bar.cjs
-var require_sticky_bar = __commonJS({
-  "packages/addons/lib/sticky-bar.cjs"(exports2, module2) {
-    "use strict";
-    var quickMenu = require_quick_menu();
-    var keyboard2 = require_keyboard_inset();
-    var BAR_HEIGHT = 56;
-    var MAX_VISIBLE = 3;
-    var STYLES = [
-      ".wbbar{position:fixed;left:0;right:0;bottom:0;z-index:850;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));background:var(--wb-card);border-top:1px solid var(--wb-line);box-shadow:0 -4px 18px color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);min-height:calc(" + BAR_HEIGHT + "px + var(--wb-safe-bottom,0px))}",
-      ".wbbar[data-tone=accent]{border-top-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
-      // 键盘弹起时条子已经抬到键盘上沿，安全区留白要收掉，否则中间空出一条带。
-      ".wbbar[data-keyboard=1]{padding-bottom:8px}",
-      ".wbbar-grow{flex:1;min-width:0}",
-      ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
-      ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      // 动作组：贴右，主操作放最后（拇指从右往左扫的第一个位置）。
-      ".wbbar-acts{flex:none;display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0}",
-      ".wbbar-act{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
-      ".wbbar-act:hover,.wbbar-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbbar-act[disabled]{opacity:.5;cursor:default}",
-      ".wbbar-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
-      ".wbbar-act[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
-      ".wbbar-more{min-width:40px;padding:0 10px;font-size:16px;line-height:1}",
-      // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，
-      // 在桌面内嵌里掉到窗口底部。flow=inline 让条子回到文档流，由所在屏的 flex 列压到底。
-      ".wbbar[data-flow=inline]{position:static;left:auto;right:auto;bottom:auto;z-index:auto;box-shadow:none;flex:none}"
-    ].join("\n");
-    function spacerStyle(extra) {
-      var pad = Number(extra) > 0 ? Number(extra) : 0;
-      return { paddingBottom: "calc(" + (BAR_HEIGHT + pad) + "px + var(--wb-safe-bottom,0px))" };
-    }
-    function splitActions(actions, maxVisible) {
-      var list = Array.isArray(actions) ? actions.filter(Boolean) : [];
-      var limit = Number(maxVisible) > 0 ? Math.floor(Number(maxVisible)) : MAX_VISIBLE;
-      limit = Math.max(1, Math.min(list.length, limit));
-      return { visible: list.slice(0, limit), overflow: list.slice(limit) };
-    }
-    function Bar(props) {
-      var h2 = props.h;
-      return h2("div", {
-        className: "wbbar" + (props.className ? " " + props.className : ""),
-        "data-tone": props.tone || "default",
-        "data-flow": props.flow || "fixed",
-        "data-keyboard": props.keyboardInset ? "1" : void 0,
-        role: "toolbar",
-        "aria-label": props.label,
-        style: props.style
-      }, [
-        props.note ? h2("div", { className: "wbbar-note", key: "note" }, props.note) : null,
-        props.children
-      ]);
-    }
-    function LiveBar(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var inset = keyboard2.useKeyboardInset(React);
-      var split = splitActions(props.actions, props.maxVisible);
-      var anchorState = React.useState(null);
-      var anchor = anchorState[0], setAnchor = anchorState[1];
-      function actButton(item, index) {
-        return h2("button", {
-          key: item.key || String(index),
-          type: "button",
-          className: "wbbar-act",
-          "data-primary": item.primary ? "1" : void 0,
-          "data-tone": item.tone,
-          disabled: item.disabled ? true : void 0,
-          onClick: item.onClick
-        }, item.icon ? item.icon() : null, h2("span", null, item.label));
-      }
-      var acts = split.visible.map(actButton);
-      var moreButton = split.overflow.length ? h2("button", {
-        key: "wb-more",
-        type: "button",
-        className: "wbbar-act wbbar-more",
-        "aria-label": props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
-        "aria-haspopup": "menu",
-        "aria-expanded": anchor ? "true" : "false",
-        onClick: function(event) {
-          var rect = event.currentTarget.getBoundingClientRect();
-          setAnchor({ left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width });
-        }
-      }, "\u22EF") : null;
-      var menu = anchor ? h2(quickMenu.QuickMenu, {
-        h: h2,
-        React,
-        anchorRect: anchor,
-        label: props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
-        width: Number(props.menuWidth) > 0 ? Number(props.menuWidth) : 180,
-        items: split.overflow.map(function(item, index) {
-          return {
-            key: item.key || String(index),
-            label: item.label,
-            tone: item.tone,
-            icon: item.icon,
-            onSelect: item.onClick
-          };
-        }),
-        onClose: function() {
-          setAnchor(null);
-        }
-      }) : null;
-      return h2(Bar, {
-        h: h2,
-        className: props.className,
-        tone: props.tone,
-        flow: props.flow,
-        label: props.label,
-        note: props.note,
-        // 只有 fixed 底条才需要按键盘高度抬起；inline 流由所在屏的 flex 列负责。
-        style: inset && props.flow !== "inline" ? { bottom: inset + "px" } : props.style,
-        keyboardInset: inset
-      }, [
-        acts.length ? h2("div", { className: "wbbar-acts", key: "acts" }, acts) : null,
-        moreButton,
-        menu,
-        props.children
-      ]);
-    }
-    function StickyBar(props) {
-      var interactive = props.React || Array.isArray(props.actions) && props.actions.length > 0;
-      return props.h(interactive ? LiveBar : Bar, props);
-    }
-    module2.exports = {
-      styles: STYLES,
-      BAR_HEIGHT,
-      MAX_VISIBLE,
-      spacerStyle,
-      splitActions,
-      StickyBar,
-      Bar
-    };
   }
 });
 
@@ -21538,63 +24312,6 @@ var require_keyboard = __commonJS({
       setInset,
       useKeyboardAvoidance
     };
-  }
-});
-
-// packages/shell/client/shell-box.cjs
-var require_shell_box = __commonJS({
-  "packages/shell/client/shell-box.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var NARROW_BAR = 520;
-    function useShellWidth(ref) {
-      var initial = React.useState(function() {
-        return typeof window === "undefined" ? 0 : Math.round(window.innerWidth || 0);
-      });
-      var width = initial[0], setWidth = initial[1];
-      React.useEffect(function() {
-        var observer = null;
-        var timer = null;
-        var tries = 0;
-        function read() {
-          var node = ref && ref.current;
-          var next = 0;
-          if (node && typeof node.getBoundingClientRect === "function") next = Math.round(node.getBoundingClientRect().width || 0);
-          if (!next && typeof window !== "undefined") next = Math.round(window.innerWidth || 0);
-          if (next > 0) setWidth(next);
-        }
-        read();
-        if (typeof ResizeObserver === "function") {
-          observer = new ResizeObserver(read);
-          if (ref && ref.current) observer.observe(ref.current);
-        }
-        if (typeof window !== "undefined" && window.addEventListener) {
-          window.addEventListener("resize", read);
-          window.addEventListener("orientationchange", read);
-          if ((!observer || !ref || !ref.current) && typeof setInterval === "function") {
-            timer = setInterval(function() {
-              tries += 1;
-              if (ref && ref.current || tries > 60) {
-                clearInterval(timer);
-                timer = null;
-                if (observer && ref && ref.current) observer.observe(ref.current);
-                read();
-              }
-            }, 32);
-          }
-        }
-        return function() {
-          if (observer) observer.disconnect();
-          if (timer && typeof clearInterval === "function") clearInterval(timer);
-          if (typeof window !== "undefined" && window.removeEventListener) {
-            window.removeEventListener("resize", read);
-            window.removeEventListener("orientationchange", read);
-          }
-        };
-      }, []);
-      return width;
-    }
-    module2.exports = { useShellWidth, NARROW_BAR };
   }
 });
 

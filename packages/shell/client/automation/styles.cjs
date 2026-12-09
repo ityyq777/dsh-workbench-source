@@ -51,6 +51,8 @@ module.exports = require("../../../addons/lib/client-base-styles.cjs")("wba").jo
   ".wba-input.err{border-color:var(--wb-danger)}",
   ".wba-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}",
   ".wba-toolbar .wba-field{min-width:150px}",
+  // 筛选条容器：基础定义（窄屏整行行为已随结构分壳移除，桌面保持换行布局）。
+  ".wba-toolbar-filters{flex-wrap:wrap;row-gap:8px}",
   ".wba-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}",
   ".wba-icon-btn{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:7px;background:transparent;color:inherit;cursor:pointer;padding:0}",
   ".wba-icon-btn:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
@@ -116,13 +118,108 @@ module.exports = require("../../../addons/lib/client-base-styles.cjs")("wba").jo
   ".wba-warn{color:var(--wb-warn)}",
   ".wba-err-text{color:var(--wb-danger);font-size:11px;margin:0}",
   ".wba-wrap :focus-visible,.wba-modal :focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-  // 响应式
-  "@media (max-width:720px){.wba-grid-2,.wba-grid-3{grid-template-columns:1fr}.wba-span-2{grid-column:auto}.wba-modal{padding:8px}.wba-modal-box{width:calc(100vw - 16px)}.wba-toolbar .wba-field{min-width:0;flex:1 1 140px}.wba-modal-body{padding:12px}.wba-modal-foot{flex-wrap:wrap}.wba-skel-row{grid-template-columns:1fr 1fr}}",
-  // 窄屏筛选条：搜索与三个下拉各占整行，清除按钮同样整行，避免和下拉挤在一格里。
-  "@media (max-width:600px){.wba-toolbar-filters .wba-field{min-width:0;flex:1 1 100%}.wba-toolbar-filters .wba-grow{display:none}.wba-toolbar-filters .wba-btn{flex:1 1 100%}}",
+  // 收尾像素细节（唯一保留的媒体查询）：只改 padding/宽度/换行，
+  // 不动 grid-template-columns / display:none / flex-direction —— 结构分壳由
+  // shells/{narrow,mid,wide}.cjs 负责（见 docs/specs/narrow/automation.md §9）。
+  "@media (max-width:720px){.wba-modal{padding:8px}.wba-modal-box{width:calc(100vw - 16px)}.wba-toolbar .wba-field{min-width:0;flex:1 1 140px}.wba-modal-body{padding:12px}.wba-modal-foot{flex-wrap:wrap}}",
   // 宿主视图容器：全宽铺满，不复用 .wb-inner 的 1040px 收窄。
   ".wb-auto{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}",
   ".wb-auto .wba-wrap{padding:0;height:auto;overflow:visible;gap:14px}",
+  // —— 窄/中档（shells/narrow.cjs 与 shells/mid.cjs，docs/specs/narrow/automation.md §6）——
+  // 顶部条：标题 + 「⋯」（页签收进菜单，禁 chip 横滑条）。
+  ".wba-n-top{display:flex;align-items:center;gap:8px;padding:0 0 4px}",
+  ".wba-n-title{font-weight:700;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wba-n-topmore{flex:none;width:44px;height:36px;border-radius:8px}",
+  // 区块与空态跳转。
+  ".wba-n-sec{display:flex;flex-direction:column;gap:10px}",
+  ".wba-n-sech{display:flex;align-items:center;gap:6px;margin:0}",
+  ".wba-n-linkbtn{align-self:flex-start}",
+  ".wba-n-center{padding:24px 0}",
+  // 概览三问（一屏三问）。
+  ".wba-n-qcards{display:flex;flex-direction:column;gap:8px}",
+  ".wba-n-qcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);min-height:56px}",
+  ".wba-n-qhead{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted);min-width:0}",
+  ".wba-n-qvalue{font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  // 失败规则卡。
+  ".wba-n-failcard{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface)}",
+  ".wba-n-failrow{display:flex;align-items:center;gap:8px;padding:2px 0;min-width:0}",
+  ".wba-n-failname{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wba-n-failerr{font-size:11px;color:var(--wb-danger);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
+  // 规则列表主平面。
+  ".wba-n-page{display:flex;flex-direction:column;gap:10px}",
+  ".wba-n-body{display:flex;flex-direction:column;gap:10px;padding-bottom:calc(56px + var(--wb-safe-bottom,0px))}",
+  ".wba-n-group{display:flex;flex-direction:column;gap:6px}",
+  ".wba-n-grouph{font-size:11px;letter-spacing:.04em;color:var(--wb-muted);margin:2px 0}",
+  ".wba-n-row{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);min-width:0}",
+  ".wba-n-row[data-btn]{cursor:pointer}",
+  // 主行：名称块占满，开关/⋯ 固定右端（开关命中区走共享 wbctl-switch）。
+  ".wba-n-rowtop{display:flex;align-items:center;gap:8px;min-width:0}",
+  ".wba-n-nameblk{flex:1;min-width:0;cursor:pointer}",
+  ".wba-n-nameblk.locked{cursor:default}",
+  ".wba-n-name{font-weight:600;font-size:14px;min-width:0;display:flex;align-items:center;gap:6px}",
+  ".wba-n-nametxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wba-n-sub{font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wba-n-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--wb-muted);flex-wrap:wrap;min-width:0}",
+  ".wba-n-err{color:var(--wb-danger);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0}",
+  ".wba-n-note{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--wb-muted)}",
+  ".wba-n-rowops{display:flex;align-items:center;gap:2px;flex:none}",
+  ".wba-n-switch{flex:none}",
+  ".wba-n-more{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--wb-border);background:var(--wb-surface);color:var(--wb-muted);font-size:16px;line-height:1;cursor:pointer}",
+  // 说明行：下次/上次/失败原因占满整行。
+  ".wba-n-rowmeta{display:flex;flex-direction:column;gap:4px;min-width:0;cursor:pointer}",
+  ".wba-n-tl-link{background:none;border:none;color:var(--wb-accent);font-size:12px;cursor:pointer;padding:2px 4px}",
+  // 运行记录时间线（竖排，禁表格）。
+  ".wba-n-tl{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}",
+  ".wba-n-tl-item{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;cursor:pointer;text-align:left}",
+  ".wba-n-tl-top{display:flex;align-items:center;gap:8px;min-width:0}",
+  ".wba-n-tl-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+  ".wba-n-tl-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--wb-line)}",
+  ".wba-n-tl-dot[data-s=ok]{background:var(--wb-ok)}",
+  ".wba-n-tl-dot[data-s=error]{background:var(--wb-danger)}",
+  ".wba-n-tl-dot[data-s=running]{background:var(--wb-warn)}",
+  ".wba-n-tl-dot[data-s=skipped]{background:var(--wb-muted)}",
+  ".wba-n-tl-grow{flex:1;min-width:0}",
+  ".wba-n-tl-cost{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+  ".wba-n-tl-name{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wba-n-tl-sum{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}",
+  ".wba-n-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--wb-line)}",
+  ".wba-n-dot[data-s=ok]{background:var(--wb-ok)}",
+  ".wba-n-dot[data-s=error]{background:var(--wb-danger)}",
+  ".wba-n-dot[data-s=running]{background:var(--wb-warn)}",
+  ".wba-n-dot[data-s=skipped]{background:var(--wb-muted)}",
+  ".wba-n-dot[data-s=skippedOnly]{background:var(--wb-muted)}",
+  // 运行筛选条（failedOnly + 筛选面板入口）。
+  ".wba-n-runbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+  ".wba-n-chipbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid var(--wb-border);background:var(--wb-card);color:var(--wb-muted);font-size:12px;cursor:pointer}",
+  ".wba-n-chipbtn.on{color:var(--wb-danger);border-color:var(--wb-danger)}",
+  // 设置：折叠清单 + 整数/约束。
+  ".wba-n-limit{display:flex;flex-direction:column;gap:10px}",
+  ".wba-n-limit .wba-n-field{display:flex;flex-direction:column;gap:6px}",
+  ".wba-n-label{font-size:12px;font-weight:600}",
+  ".wba-n-hint{font-size:11px;color:var(--wb-muted);margin:0}",
+  ".wba-n-cons{display:flex;flex-direction:column;gap:10px}",
+  ".wba-n-cons-t{display:flex;align-items:center;gap:8px;font-size:13px}",
+  ".wba-n-cons .wba-hint{margin:0}",
+  // 编辑器整屏分步：顶部步骤指示 + 纵向表单 + 底部 sticky。
+  ".wba-n-editor{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}",
+  ".wba-ned-body{padding:0 12px}",
+  ".wba-n-form{display:flex;flex-direction:column;gap:12px}",
+  ".wba-n-field{display:flex;flex-direction:column;gap:6px}",
+  ".wba-n-field .wba-input,.wba-n-field .wba-code,.wba-n-field textarea{width:100%}",
+  ".wba-n-row-between{display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:32px}",
+  ".wba-n-editor .wba-sec{margin:0}",
+  ".wba-n-review{display:flex;flex-direction:column;gap:0}",
+  // 中档（520–759）：真两栏网格，页签用宿主 .wb-tabs 一行分段。
+  ".wba-m-shell{display:flex;flex-direction:column;gap:12px;min-width:0}",
+  ".wba-m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}",
+  ".wba-m-cell{min-width:0}",
+  ".wba-m-wide{grid-column:1 / -1;min-width:0}",
+  ".wba-m-tl{display:grid;grid-template-columns:56px 1fr;gap:8px;list-style:none;margin:0;padding:0}",
+  ".wba-m-tl-item{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;cursor:pointer;text-align:left}",
+  ".wba-m-tl-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+  ".wba-m-tl-main{display:flex;flex-direction:column;gap:4px;min-width:0}",
+  ".wba-m-page{display:flex;flex-direction:column;gap:10px}",
+  // 桌面档（≥760）沿用现有 .wba-wrap/.wba-grid 样式，无需新增。
   // 数据页签删除后的去向说明条
 ].join("\n") +
   "\n" +

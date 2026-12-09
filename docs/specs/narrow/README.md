@@ -22,7 +22,7 @@
 | danmaku | [danmaku.md](./danmaku.md) | 已产出（待评审） | 编辑即预览（同一份草稿两个投影）；发送条常驻底部；detail 页删除；三档 = 折叠预览单列 / 常显预览单列 / 双栏 |
 | devtools | [devtools.md](./devtools.md) | 已产出（待评审） | 清单 → 单工具全屏；≤519 单列卡 + 贴底执行条，520–759 两列卡 + 贴顶条，760–899 rail + 上下堆叠；unsupported 0 个 |
 | connector | [connector.md](./connector.md) | 已产出（待评审） | 来源健康度看板；失败卡置顶就地重跑；运行记录是时间线；三档 = 单列卡 / 双列卡 / 列表 + 详情 |
-| automation | [automation.md](./automation.md) | 待产出 | 开关即主任务；规则编辑多步全屏 |
+| automation | [automation.md](./automation.md) | 已产出（待评审） | 开关即主任务；规则编辑是唯一的多步整屏（四步）；运行记录走时间线；三档 = 单行卡 + 堆叠时间线 + 单列折叠 / 分组行 + 时间栏 + 两栏网格 / 表格 |
 
 已产出不等于评审通过：只有按 70 §10 的八条全部核对通过，状态才改为「已完成」。
 

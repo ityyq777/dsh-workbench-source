@@ -80,6 +80,7 @@ var DICT = {
     "auto_trigger_interval_textHours": "每 {n} 小时",
     "auto_trigger_daily_text": "每天 {time}（{tz}）",
     "auto_trigger_event_text": "事件 {domain}/{event}",
+    "auto_trigger_schedule": "计划",
     "auto_trigger_manual_text": "手动触发",
     "auto_trigger_every": "每",
     "auto_trigger_minutes": "分钟",
@@ -198,6 +199,7 @@ var DICT = {
     "auto_runs_col_cost": "耗时",
     "auto_runs_col_summary": "结果摘要",
     "auto_run_status_ok": "成功",
+    "auto_run_status_running": "运行中",
     "auto_run_status_error": "失败",
     "auto_run_status_skipped": "跳过",
     "auto_runs_detail_title": "运行详情",
@@ -276,6 +278,7 @@ var DICT = {
     "auto_editor_ex_task_title": "来自自动化的跟进",
     "auto_editor_ex_task_description": "规则 {{rule.name}} 触发",
     "auto_editor_ex_tag_name": "自动化",
+    // 窄屏 v2：三档壳与四步整屏编辑用到的文案。
     "auto_page_title": "自动化",
     "auto_page_desc": "用 action 或 AI 规则按计划、按事件执行任务，并查看运行记录。",
   },
@@ -356,6 +359,7 @@ var DICT = {
     "auto_trigger_interval_textHours": "Every {n} h",
     "auto_trigger_daily_text": "Daily at {time} ({tz})",
     "auto_trigger_event_text": "Event {domain}/{event}",
+    "auto_trigger_schedule": "Schedule",
     "auto_trigger_manual_text": "Manual",
     "auto_trigger_every": "Every",
     "auto_trigger_minutes": "minutes",
@@ -474,6 +478,7 @@ var DICT = {
     "auto_runs_col_cost": "Duration",
     "auto_runs_col_summary": "Summary",
     "auto_run_status_ok": "OK",
+    "auto_run_status_running": "Running",
     "auto_run_status_error": "Failed",
     "auto_run_status_skipped": "Skipped",
     "auto_runs_detail_title": "Run details",
@@ -551,10 +556,14 @@ var DICT = {
     "auto_editor_ex_task_title": "Follow-up from automation",
     "auto_editor_ex_task_description": "Triggered by rule {{rule.name}}",
     "auto_editor_ex_tag_name": "automation",
+    // Narrow v2: copy used by the three shells and the four-step full-screen editor.
     "auto_page_title": "Automation (built-in)",
     "auto_page_desc": "Run actions or AI rules on a schedule or event, and review the run history.",
   },
 };
 
+// 窄/中档文案独立文件（shells/narrow-locale.cjs），这里合并成同一张扁平表。
+var NARROW = require("./shells/narrow-locale.cjs");
+
 // 宿主 locale 只接收扁平键；插值与 auto_ 前缀由 common.cjs 的 autoT 完成。
-module.exports = { zh: DICT.zh, en: DICT.en };
+module.exports = { zh: Object.assign({}, DICT.zh, NARROW.zh), en: Object.assign({}, DICT.en, NARROW.en) };

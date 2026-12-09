@@ -701,6 +701,46 @@
         "views/sources/narrow.cjs": "views/sources/narrow.cjs",
         "views/stats/narrow.cjs": "views/stats/narrow.cjs"
       }
+    },
+    "shell/client-automation": {
+      "root": "packages/shell/client/automation",
+      "entries": [
+        "action-picker.cjs",
+        "agent-timing.cjs",
+        "common.cjs",
+        "config.cjs",
+        "json-editor.cjs",
+        "locale.cjs",
+        "rule-editor.cjs",
+        "rules.cjs",
+        "runs.cjs",
+        "stats.cjs",
+        "styles.cjs",
+        "trigger-fields.cjs"
+      ],
+      "generated": [],
+      "files": {
+        "action-picker.cjs": "action-picker.cjs",
+        "agent-timing.cjs": "agent-timing.cjs",
+        "common.cjs": "common.cjs",
+        "config.cjs": "config.cjs",
+        "json-editor.cjs": "json-editor.cjs",
+        "locale.cjs": "locale.cjs",
+        "rule-editor.cjs": "rule-editor.cjs",
+        "rules.cjs": "rules.cjs",
+        "runs.cjs": "runs.cjs",
+        "stats.cjs": "stats.cjs",
+        "styles.cjs": "styles.cjs",
+        "trigger-fields.cjs": "trigger-fields.cjs",
+        "shells/index.cjs": "shells/index.cjs",
+        "shells/mid.cjs": "shells/mid.cjs",
+        "shells/narrow-config.cjs": "shells/narrow-config.cjs",
+        "shells/narrow-locale.cjs": "shells/narrow-locale.cjs",
+        "shells/narrow.cjs": "shells/narrow.cjs",
+        "shells/panels.cjs": "shells/panels.cjs",
+        "shells/wide.cjs": "shells/wide.cjs",
+        "parts/narrow-rule-editor.cjs": "parts/narrow-rule-editor.cjs"
+      }
     }
   }
 }

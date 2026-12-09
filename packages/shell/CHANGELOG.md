@@ -1,7 +1,28 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.18 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.19 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.19 — 2026-12-09
+
+automation 窄屏 v2：开关即主任务、四步整屏编辑与时间线，三档真实分壳。
+
+- **三档真实分壳**：`packages/shell/client/automation-page.cjs` 只做容器与档位判定
+  （`automation/shells/index.cjs` 的 `judgeTier`，宽度判断全仓只出现这一次），
+  ≤519 / 520–759 渲染 `automation/shells/narrow.cjs` 与 `mid.cjs`，≥760 原样保留
+  桌面形态（`automation/shells/wide.cjs` 直接复用现有视图组件）。页签、筛选、编辑
+  草稿、面板栈与保存中 id 全部提到壳之外的容器层，换档不重置状态、不重发 ruleList。
+- **开关即主任务**：窄档规则列表一行一卡，名称 + 触发摘要 + 右端共享 `switch`
+  就地启停（44px 命中区），启停有进行中态，失败行内提示并恢复原状；「⋯」就地
+  菜单提供手动运行 / 编辑 / 复制 / 删除 / 查看记录。
+- **规则编辑是唯一的多步全屏**：桌面档仍是模态三步编辑器；窄/中档改整屏四步
+  （触发 → 条件 → 动作 → 复核），顶部显示「第 n/4 步」，底部 sticky 上一步 /
+  下一步 / 保存，脏表单离开先确认。运行记录改竖排时间线（状态点 + 规则名 +
+  耗时 + 摘要），点一条在 bottom 面板看输入输出；设置页为分组折叠清单，危险
+  动作走 overlay 确认。结构性 `@media` 断点规则已从 `automation/styles.cjs`
+  删除，只保留像素细节。
+- 新增窄档渲染测试 `scripts/test-automation-narrow.mjs`（五断言：开关就地
+  ruleUpdate、四步整屏编辑、时间线非 table、换档不重发 ruleList、页签收 ⋯）。
 
 ## 0.35.18 — 2026-12-09
 
