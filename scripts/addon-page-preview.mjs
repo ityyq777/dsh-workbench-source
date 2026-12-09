@@ -432,9 +432,37 @@ const FIXTURES = {
     },
   },
   connector: {
-    "connector.status": { sources: 2, runs: 4 },
-    "connector.sourceList": { items: [{ id: "s1", name: "本地目录", kind: "fs", enabled: true }, { id: "s2", name: "Webhook", kind: "http", enabled: false }] },
-    "connector.itemList": { items: [{ id: "i1", sourceId: "s1", title: "设计稿备份", size: 2400000, updatedAt: 1795300000000 }, { id: "i2", sourceId: "s2", title: "周报推送", size: 1200, updatedAt: 1795200000000 }] },
+    // 窄屏 v2 预览数据：形状对齐 client/shared 各视图真正会读的字段（失败卡置顶、时间线、卡流）。
+    "connector.status": {
+      ready: true,
+      drivers: ["rss", "webhook"],
+      due: 1,
+      stats: { sources: 2, enabled: 2, items: 3, errorSources: 1, lastRun: { id: "r2", sourceId: "s1", status: "error", startedAt: 1795288000000, finishedAt: 1795288012000, durationMs: 12000, fetched: 0, inserted: 0 } },
+    },
+    "connector.sourceList": {
+      drivers: ["rss", "webhook"],
+      sources: [
+        { id: "s1", name: "行业日报 RSS", driver: "rss", enabled: true, schedule: "0 8 * * *", config: JSON.stringify({ feedUrl: "https://example.com/daily.xml", maxItems: 50 }),
+          state: { lastStatus: "error", lastError: "HTTP 502 Bad Gateway：订阅源暂时不可用", lastRunAt: 1795288000000, lastNew: 0, failCount: 3 } },
+        { id: "s2", name: "产品周报推送", driver: "webhook", enabled: true, schedule: "", config: JSON.stringify({ maxItems: 100 }),
+          state: { lastStatus: "ok", lastError: "", lastRunAt: 1795295000000, lastNew: 2, failCount: 0 } },
+      ],
+    },
+    "connector.itemList": {
+      total: 3,
+      items: [
+        { id: "i1", sourceId: "s2", sourceName: "产品周报推送", title: "v2.4 发布说明：同步与离线", publishedAt: 1795295000000, fetchedAt: 1795295000000, url: "https://example.com/release-24", summary: "本次发布覆盖同步与离线两块能力，重点改动与迁移注意事项见正文。" },
+        { id: "i2", sourceId: "s2", sourceName: "产品周报推送", title: "移动端窄屏适配已完成", publishedAt: 1795210000000, fetchedAt: 1795210000000, url: "", summary: "无原文链接的纯摘要条目，用于核对「仅摘要」徽标。" },
+        { id: "i3", sourceId: "s1", sourceName: "行业日报 RSS", title: "行业早报 2026-11-21", publishedAt: 1795288000000, fetchedAt: 1795288000000, url: "https://example.com/daily-1121", summary: "抓取失败前的最后一批条目，重新运行成功后会被新内容取代。" },
+      ],
+    },
+    "connector.runList": {
+      runs: [
+        { id: "r2", sourceId: "s1", status: "error", startedAt: 1795288000000, finishedAt: 1795288012000, durationMs: 12000, fetched: 0, inserted: 0, error: "HTTP 502 Bad Gateway：订阅源暂时不可用（连续第 3 次）" },
+        { id: "r1", sourceId: "s2", status: "ok", startedAt: 1795295000000, finishedAt: 1795295018000, durationMs: 18000, fetched: 40, inserted: 2, error: "" },
+      ],
+    },
+    "connector.stats": { sources: 2, enabled: 2, items: 3, errorSources: 1, lastRun: { id: "r2", sourceId: "s1", status: "error", startedAt: 1795288000000 } },
   },
   vault: {
     // 只关心布局，给一个已解锁状态与三条凭据即可。

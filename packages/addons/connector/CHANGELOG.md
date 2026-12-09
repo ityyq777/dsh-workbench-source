@@ -1,8 +1,14 @@
 # 连接器插件 CHANGELOG
 
-> 包名：`dsh-workbench-connector`；当前版本：0.1.26（以 `package.json` 为准）。
+> 包名：`dsh-workbench-connector`；当前版本：0.1.27（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
 
+## 0.1.27 — 2026-12-09
+
+- 窄屏适配 v2：五视图按尺寸段真实分化（≤519 narrow / 520–759 compact / 760–899 mid，桌面兜底不变）。
+  sources 窄档改为「来源健康度看板」——失败置顶、失败原因一行、卡上重跑；runs 改时间线（禁表格）；
+  items 改卡流＋底面板筛选；stats KPI 两列＋趋势单列；config 分组折叠＋危险动作 overlay 确认。
+  中档（mid）为列表＋详情分栏，紧凑档（compact）为两列卡。新增测试 narrow-render（真注册真渲染 11 断言）。
 ## 0.1.26 — 2026-12-07
 
 - 客户端产物改用宿主共享层：连接器视图 import 的共享控件（`packages/addons/lib/*.cjs`）不再
