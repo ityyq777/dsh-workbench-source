@@ -1,7 +1,37 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.17 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.18 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.18 — 2026-12-09
+
+窄屏壳层收口：顶栏、键盘、旋转与安全区四件事各归其位，14 个业务模块的窄屏改造都坐在这层壳上。
+
+- **视图标签窄档收口**：壳层宽 <520（对齐方案 61 的 `narrow` = `maxWidth:519`）时不再渲染
+  `.wb-page-tabs`，改渲染一个「⋯」按钮 + 共享件 `quick-menu` 浮层（`packages/shell/client/view-menu.cjs`
+  的 `createViewMenu`/`menuItems`/`anchorFor`）。选菜单而不是横向滚动：横滑没有任何可见提示，等于把
+  其余视图藏起来；而且「⋯」这条 ≤420 的四项预算本来就要有，一套机制贯穿全部窄档更省心。
+  菜单项直接复用页签的路由 `addon:<id>:<view>`，当前视图打勾。壳层宽度由新增
+  `packages/shell/client/shell-box.cjs` 的 `useShellWidth` 实测（量 `.wb-immersive`，不读
+  `window.innerWidth`），窄档由 JS 决定渲染哪个，**不在 `@media` 里藏结构**。
+- **键盘避让**：新增 `packages/shell/client/keyboard.cjs`，用 `visualViewport` 算键盘占用
+  （`measureInset` 只认 ≥80px 的可见视口收缩，地址栏伸缩不算），写成根节点 `--wb-kb`；
+  只压整屏壳层下沿与底部操作条（`.wbbar`/`.wbpanel[data-kind=bottom]` 随之上移），顶栏与主区不被压。
+  输入框获得焦点时记住滚动祖先的位置，90ms 后 `scrollIntoView({block:"nearest"})`；键盘收起还原。
+- **旋转/容器变窄保状态**：`display.cjs` 的 `padBox` 把键盘占用的高度加回测量盒，键盘弹起前后
+  `displayCacheKey` 不变 —— 不换壳、不重挂、不重发请求；`view-outlet.cjs` 的 Slot 还原滚动位置的
+  effect 依赖加上形态变体 id（`reshell`），旋转时保住滚动位置。`client.src.cjs` 把 `go`/`navigateView`
+  改成 `useCallback`、`viewProps` 改成按 addon/语言/参数记忆的 `stableViewProps`，旋转不再换对象引用。
+- **安全区与高度估算**：`paint` 补齐 `--wb-safe-{top,right,bottom,left}` 四边（原来只有 top/bottom），
+  并同时写到根节点（弹层走 Portal 也能读到）；`--wb-vh` 现在等于「可见高度 - 键盘」。窄档底部不再
+  叠「主区留白 + 底条留白 + 安全区」三层：`[data-wb-lt600]` / `[data-wb-lt480]` 下主区的
+  `padding-bottom` 取 `max(10px|8px, var(--wb-safe-bottom))` 单层。全仓已无 `calc(100vh - N)` 这类
+  高度猜测，`100vh` 只留 `.wb-immersive` 的 `vh → dvh` 兜底对。
+- **≤420 顶栏四项**：返回 / 标题 / `.wb-bar-actions`（`view.toolbar` 插槽的主操作位）/「⋯」。
+  标题显隐改由 JS 的 `titleShown` 决定，删掉 `@media` 里两条 `display:none`；版本徽标在窄档不渲染，
+  把横向预算让给标题。
+- `scripts/test-host-display.mjs` 增补六项断言：四下安全区齐全、键盘只压 `--wb-vh`、`padBox` 不改变
+  换壳键、`keyboard` 的量高/写变量、窄档菜单项与路由、`anchorFor` 在 320 宽不溢出、壳层 CSS 不再藏标题。
 
 ## 0.35.17 — 2026-12-09
 

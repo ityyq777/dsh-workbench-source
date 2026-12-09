@@ -126,6 +126,54 @@ check("paint 写变量与 data 属性，只碰 wb 前缀", () => {
   assert.equal(wide.dataset.wbCompact, undefined, "宽屏鼠标不标 compact");
 });
 
+check("paint 四下安全区齐全，键盘高度只压 --wb-vh", () => {
+  const env = makeEnv();
+  env.document.documentElement.style = { setProperty(k, v) { this[k] = v; }, removeProperty(k) { delete this[k]; } };
+  const { display } = loadShell(env);
+  const el = { style: { setProperty(k, v) { this[k] = v; } }, dataset: {} };
+  const facts = { width: 390, height: 844, aspect: 0.46, orientation: "portrait", pointer: "coarse", hover: false, platform: "web", safe: { top: 0, right: 21, bottom: 34, left: 21 } };
+  display.paint(el, facts, { keyboard: 300 });
+  assert.equal(el.style["--wb-safe-right"], "21px", "横屏刘海机的右侧缺口要下发");
+  assert.equal(el.style["--wb-safe-left"], "21px", "左侧缺口要下发");
+  assert.equal(el.style["--wb-vh"], "544px", "可见高度 = 844 - 键盘 300");
+  assert.equal(env.document.documentElement.style["--wb-vw"], "390px", "根节点也要拿到变量（弹层走 Portal）");
+  assert.equal(env.document.documentElement.style["--wb-safe-bottom"], "34px");
+  display.paint(el, facts);
+  assert.equal(el.style["--wb-vh"], "844px", "键盘收起后回到整屏高度");
+});
+
+check("padBox 把键盘高度加回去，描述符与换壳键都不变", () => {
+  const { display } = loadShell(makeEnv());
+  const variants = loadCjs("packages/addons/lib/display-variants.cjs", {});
+  const base = { aspect: 0.46, orientation: "portrait", pointer: "coarse", hover: false, platform: "web", safe: { top: 0, right: 0, bottom: 34, left: 0 } };
+  const normal = Object.assign({ width: 390, height: 844 }, base);
+  const pressed = Object.assign({ width: 390, height: 544 }, base);
+  const padded = display.padBox(pressed, 300);
+  assert.equal(padded.height, 844, "加回键盘占用的 300");
+  assert.equal(variants.displayCacheKey(padded), variants.displayCacheKey(normal), "键盘弹起不能让视图重挂");
+  assert.equal(display.padBox(normal, 0), normal, "没有键盘时原样返回，不做多余对象分配");
+});
+
+check("keyboard 量键盘高度、识别输入框、写 --wb-kb", () => {
+  const rt = createReact();
+  const env = makeEnv();
+  const keyboard = loadCjs("packages/shell/client/keyboard.cjs", { react: rt.React }, { window: env.window, document: env.document });
+  assert.equal(keyboard.measureInset({ innerHeight: 844, visualViewport: { height: 844, offsetTop: 0 } }), 0, "没有键盘");
+  assert.equal(keyboard.measureInset({ innerHeight: 844, visualViewport: { height: 544, offsetTop: 0 } }), 300, "键盘 300");
+  assert.equal(keyboard.measureInset({ innerHeight: 844, visualViewport: { height: 800, offsetTop: 24 } }), 0, "地址栏伸缩不算键盘");
+  assert.equal(keyboard.measureInset({ innerHeight: 844 }), 0, "没有 visualViewport 不猜");
+  assert.equal(keyboard.isTextField({ tagName: "TEXTAREA" }), true);
+  assert.equal(keyboard.isTextField({ tagName: "INPUT", type: "search" }), true);
+  assert.equal(keyboard.isTextField({ tagName: "INPUT", type: "checkbox" }), false);
+  assert.equal(keyboard.isTextField({ isContentEditable: true }), true);
+  const root = { style: { map: {}, setProperty(k, v) { this.map[k] = v; }, removeProperty(k) { delete this.map[k]; } } };
+  const doc = { documentElement: root };
+  keyboard.setInset(320, doc);
+  assert.equal(root.style.map["--wb-kb"], "320px");
+  keyboard.setInset(0, doc);
+  assert.equal(root.style.map["--wb-kb"], undefined, "键盘收起时移除变量，让 CSS 的 var(...,0px) 兜底");
+});
+
 check("densityOf：触控端一律 comfortable，只有够宽够高的桌面窗口才收紧", () => {
   const { display } = loadShell(makeEnv());
   assert.equal(display.densityOf(null), "comfortable", "没有描述符时用缺省档");
@@ -135,6 +183,41 @@ check("densityOf：触控端一律 comfortable，只有够宽够高的桌面窗�
   assert.equal(display.densityOf({ pointer: "fine", width: 1280, height: 520 }), "comfortable", "矮窗也不收紧");
   assert.equal(display.densityOf({ pointer: "fine", width: 1280, height: 800 }), "compact");
   assert.equal(display.densityOf({ pointer: "fine", width: 2560, height: 1080 }), "compact");
+});
+
+console.log("host-display: 窄档顶栏");
+
+check("窄档菜单项：当前视图打勾，点选走与页签相同的路由", () => {
+  const wire = loadCjs("packages/shell/client/view-menu.cjs", {}, {});
+  const hits = [];
+  const views = [{ id: "list", title: "清单" }, { id: "stats", title: "统计" }];
+  const items = wire.menuItems(
+    { views, activeView: views[1], addonId: "wb-addon-tasks", lang: "zh", go: (next) => hits.push(next) },
+    (title) => title,
+  );
+  assert.equal(items.length, 2, "每个视图一条");
+  assert.equal(items[0].label, "清单");
+  assert.equal(items[1].label, "✓ 统计", "当前视图打勾");
+  items[0].onSelect();
+  assert.deepEqual(hits, ["addon:wb-addon-tasks:list"], "与页签同一条路由，不另造协议");
+});
+
+check("菜单锚点按真视口夹边：320 宽不会挤到屏幕外", () => {
+  const wire = loadCjs("packages/shell/client/view-menu.cjs", {}, {});
+  const anchor = wire.anchorFor({ left: 300, top: 10, bottom: 40, width: 30, height: 30 }, 3, { width: 320, height: 640 });
+  assert.ok(anchor.left + anchor.width <= 320 - 8 + 0.001, "右边界夹进视口，320 宽也不横向溢出");
+  assert.equal(anchor.bottom, 42, "贴在触发器下沿 2px");
+  const flipped = wire.anchorFor({ left: 10, top: 600, bottom: 630, width: 30, height: 30 }, 4, { width: 320, height: 640 });
+  assert.ok(flipped.bottom + 4 * 38 + 12 <= 640 - 8 + 0.001, "下方放不下就翻到上方");
+});
+
+check("壳层样式：窄档顶栏只排像素，标题不再由 @media 藏掉", () => {
+  const css = loadCjs("packages/shell/client/styles.cjs", { react: createReact().React }, {});
+  assert.ok(css.includes(".wb-root .wb-immersive-bar.wb-bar-narrow"), "窄档顶栏走类名，不写 @media 改结构");
+  assert.ok(css.includes(".wb-view-menu .wb-menu-btn"), "「⋯」触发器有自己的像素规则");
+  assert.ok(css.includes("padding-bottom:var(--wb-kb,0px)"), "键盘高度只压整屏壳层下沿");
+  assert.ok(css.includes("[data-wb-lt600] .wb-root .wb-immersive-main{padding-bottom:max(10px,var(--wb-safe-bottom,0px))}"), "安全区只留一层");
+  assert.ok(!/\.wb-immersive-title\{display:none\}/.test(css), "标题显隐由 JS 决定，样式里不能再藏");
 });
 
 console.log("host-display: 视图出口");

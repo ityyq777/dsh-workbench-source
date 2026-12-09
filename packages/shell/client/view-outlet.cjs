@@ -11,6 +11,10 @@ var displayFacts = require("./display.cjs");
 
 function Slot(props) {
   var root = React.useRef(null), scroll = React.useRef([]);
+  // 换壳键：形态变体（default / wide / narrow / short…）一变就说明壳换了。
+  // 旋转屏幕、拖动窗口跨过阈值都会换壳，但同一个视图不该因此回到顶部，
+  // 所以换壳时也要把祖先链的滚动位置还原一次（节点还在，只是里面的组件换了）。
+  var reshell = (props.resolved && props.resolved.id) || "default";
   React.useLayoutEffect(function () {
     if (!props.active) return;
     var positions = scroll.current.slice();
@@ -24,7 +28,7 @@ function Slot(props) {
     }
     document.addEventListener("scroll", remember, true);
     return function () { if (frame !== null) cancelAnimationFrame(frame); document.removeEventListener("scroll", remember, true); };
-  }, [props.active]);
+  }, [props.active, reshell]);
   var resolved = props.resolved || { id: "default", component: props.view.component };
   var component = typeof resolved.component === "function" ? resolved.component : props.view.component;
   // 密度：插件显式声明优先，否则由宿主按描述符推导；只影响控件尺寸，不改结构。

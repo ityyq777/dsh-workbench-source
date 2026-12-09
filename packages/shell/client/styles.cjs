@@ -140,7 +140,7 @@ var CSS = [
   // 窄屏把工作台页的内边距收到 16px；但全屏工作台（.wb-immersive）自己已经 inset:0 铺满，
   // 这里必须排除它，否则窄屏会再套一圈 16px 内缩——顶栏背景与内容都离开窗口边缘，
   // 两侧留出一条用不上的底色带。全屏视图的留白只由顶栏/主区内部 padding 提供。
-  "@media (max-width:760px){.wb-root{padding:16px}.wb-root.wb-immersive{padding:0}.wb-home-grid{grid-template-columns:1fr}.wb-home-cats{gap:16px}.wb-page-title h2{font-size:17px}.wb-immersive-bar{padding:calc(8px + var(--dsh-frame-top-clearance,0px)) 14px 8px}.wb-immersive-main{padding:10px 10px 18px}.wb-inner{gap:12px}.wb-immersive-title span:not(.wb-home-icon):not(.wb-badge){display:none}}",
+  "@media (max-width:760px){.wb-root{padding:16px}.wb-root.wb-immersive{padding:0}.wb-home-grid{grid-template-columns:1fr}.wb-home-cats{gap:16px}.wb-page-title h2{font-size:17px}.wb-immersive-bar{padding:calc(8px + var(--dsh-frame-top-clearance,0px)) 14px 8px}.wb-immersive-main{padding:10px 10px 18px}.wb-inner{gap:12px}}",
   ".wb-backup{display:flex;flex-direction:column;gap:14px}",
   ".wb-backup-overview{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,color-mix(in oklab,var(--wb-accent) 7%,var(--wb-card)),var(--wb-card) 65%)}",
   ".wb-backup-overview-main{min-width:0;display:flex;flex-direction:column;gap:3px}",
@@ -433,7 +433,7 @@ var CSS = [
   ".wb-root .wb-immersive-bar .wb-page-tabs{border-bottom:0;margin:0 0 0 auto;padding:0;flex-wrap:nowrap;overflow-x:auto;max-width:min(72vw,980px);scrollbar-width:none}",
   ".wb-root .wb-immersive-bar .wb-page-tabs::-webkit-scrollbar{display:none}",
   ".wb-root .wb-immersive-bar .wb-tab{padding:6px 10px;white-space:nowrap}",
-  "@media (max-width:760px){.wb-root .wb-immersive-bar{flex-wrap:nowrap;padding:calc(6px + var(--dsh-frame-top-clearance,0px)) 12px 6px}.wb-root .wb-immersive-bar .wb-page-tabs{max-width:none}.wb-root .wb-immersive-title{display:none}}",
+  "@media (max-width:760px){.wb-root .wb-immersive-bar{flex-wrap:nowrap;padding:calc(6px + var(--dsh-frame-top-clearance,0px)) 12px 6px}.wb-root .wb-immersive-bar .wb-page-tabs{max-width:none}}",
   "html[data-platform=darwin] .wb-root .wb-immersive-bar{padding-top:8px;padding-left:max(88px,calc(12px + var(--dsh-frame-leading-clearance,0px)))}",
   // 顶栏分左右两区：左区标题+版本，右区标签，两区贴边。
   ".wb-root .wb-immersive-bar{justify-content:space-between;gap:16px}",
@@ -766,9 +766,43 @@ var CSS = [
 ].join("\n");
 // 共享开关样式追加在宿主样式末尾：ensureCss() 是唯一注入点，重复追加无害。
 // 自动化页：共享 base 样式（wba-*）与版式层，页面卸载后样式仍留在文档里（幂等）。
+// ── 窄档壳层：顶栏收口、键盘避让、安全区单层 ─────────────────────────────────
+// 顶栏形态由 JS 按壳层宽度决定（见 client.src.cjs 的 narrowBar 与 view-menu.cjs），
+// 这里只用类名排像素、不写 @media 改结构：页签在窄档本来就没渲染，而不是被藏起来。
+var NARROW_SHELL = [
+  // 四项制：返回 / 标题 / 主操作 / 「⋯」，同一行，不换行、不占第二行。
+  ".wb-root .wb-immersive-bar.wb-bar-narrow{justify-content:flex-start;gap:8px;flex-wrap:nowrap}",
+  ".wb-root .wb-bar-narrow .wb-immersive-left{gap:6px;flex:0 0 auto}",
+  ".wb-root .wb-bar-narrow .wb-back{width:30px;height:30px;padding:0;justify-content:center;gap:0;flex:0 0 auto}",
+  // 标题吃掉中间剩余宽度，过长省略；版本徽标窄档不渲染，所以这里不用给徽标留位。
+  ".wb-root .wb-bar-narrow .wb-immersive-title{flex:1 1 auto;min-width:0;display:flex;align-items:center}",
+  ".wb-root .wb-bar-narrow .wb-immersive-title>span:first-child{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}",
+  // 顶栏主操作位：插件向 view.toolbar 插槽贡献按钮；没有贡献者时容器宽度为 0。
+  ".wb-root .wb-bar-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;margin-left:auto}",
+  ".wb-root .wb-bar-actions .wb-slot{display:contents}",
+  // 「⋯」：与返回同尺寸的方形按钮，颜色只用主题 token。
+  ".wb-root .wb-view-menu{display:flex;align-items:center;flex:0 0 auto}",
+  ".wb-root .wb-bar-actions+.wb-view-menu{margin-left:6px}",
+  ".wb-root .wb-view-menu .wb-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);color:inherit;font-size:15px;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease}",
+  ".wb-root .wb-view-menu .wb-menu-btn:hover,.wb-root .wb-view-menu .wb-menu-btn[aria-expanded=true]{background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface));border-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-border))}",
+  ".wb-root .wb-view-menu .wb-menu-btn:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 65%,transparent);outline-offset:1px}",
+  // 键盘避让：--wb-kb 由 keyboard.cjs 写在 <html>，这里只把整屏壳层从底部让出来。
+  // 顶栏在顶部不受影响；主区是 flex:1，自然跟着变矮，里面的滚动槽再自己处理溢出。
+  ".wb-root.wb-immersive{padding-bottom:var(--wb-kb,0px)}",
+  // 底部固定操作条（共享件 sticky-bar，.wbbar）随键盘上移，否则会被输入法盖住。
+  // 等共享件自己接 --wb-kb 之后这条可以删掉。
+  ".wb-root .wbbar{bottom:var(--wb-kb,0px)}",
+  ".wb-root .wbpanel[data-kind=bottom]{bottom:var(--wb-kb,0px)}",
+  // 安全区只留一层：窄档主区底padding 直接取 max(常规留白, --wb-safe-bottom)，
+  // 不再「主区留白 + 底条留白 + 安全区」三段叠加。放在文件最后，靠顺序压过上面的 @media。
+  // 阶梯属性写在 <html>（与共享件的 :where([data-wb-lt760]) 同一处），所以用祖先选择器。
+  "[data-wb-lt600] .wb-root .wb-immersive-main{padding-bottom:max(10px,var(--wb-safe-bottom,0px))}",
+  "[data-wb-lt480] .wb-root .wb-immersive-main{padding-bottom:max(8px,var(--wb-safe-bottom,0px))}",
+];
+
 var AUTO_CSS = require("./automation/styles.cjs");
 // 折叠面板样式（.wb-disc）来自共享层，宿主此前没有用到；配置页分组折叠要它，故一并注入。
 var DISC_CSS = require("../../addons/lib/disclosure-styles.cjs");
 // 密度层 token（控件基线与语义尺寸）：宿主注入一次，插件与弹层共用同一套映射。
 var DENSITY_CSS = require("../../addons/lib/density-tokens.cjs");
-module.exports = CSS + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS;
+module.exports = CSS + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS;

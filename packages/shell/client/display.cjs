@@ -8,6 +8,7 @@
 // 规则写在插件自己的视图声明里。宿主不认识「手机」「平板」这类业务含义。
 var React = require("react");
 var variants = require("../../addons/lib/display-variants.cjs");
+var keyboard = require("./keyboard.cjs");
 
 // 最近一次实测结果。__WB_HOST__.display() 与总览页的解析模拟器读它。
 var latest = null;
@@ -103,26 +104,43 @@ function boxOf(element) {
 }
 
 /**
+ * 把尺寸与安全区写成 CSS 变量。四边安全区都要下发：只写上下两边的旧实现让
+ * 横屏刘海机（左右有缺口）拿不到 `--wb-safe-left/right`，插件的兜底值只能猜。
+ * 没有安全区的设备由 readSafeArea 量成 0，这里写 0px，插件的 var(...,0px) 一致。
+ */
+function applyVars(node, display, inset) {
+  if (!node || !node.style || typeof node.style.setProperty !== "function") return;
+  var visible = Math.max(0, Math.round(display.height - (inset || 0)));
+  node.style.setProperty("--wb-vw", display.width + "px");
+  node.style.setProperty("--wb-vh", visible + "px");
+  node.style.setProperty("--wb-ar", String(display.aspect));
+  node.style.setProperty("--wb-safe-top", (display.safe.top || 0) + "px");
+  node.style.setProperty("--wb-safe-right", (display.safe.right || 0) + "px");
+  node.style.setProperty("--wb-safe-bottom", (display.safe.bottom || 0) + "px");
+  node.style.setProperty("--wb-safe-left", (display.safe.left || 0) + "px");
+}
+
+/**
  * 把事实写进 CSS 上下文：变量给尺寸、data 属性给能力判定。
  * 只写自己前缀的属性，不碰主题 token，避免和 DSH 主题变量打架。
+ *
+ * viewport.keyboard 只是给单测注入键盘高度的口子；真实调用一律读 keyboard 模块。
  */
-function paint(element, display) {
+function paint(element, display, viewport) {
   if (!display) return;
   var density = densityOf(display);
+  var inset = viewport && typeof viewport.keyboard === "number" ? viewport.keyboard : keyboard.current();
   try {
     // element 可能还没挂上（宿主自己的页面、web 内嵌里没有 .wb-immersive-main），
-    // 这时仍然要把阶梯与密度写到 <html>，否则这些页面一条窄档规则都取不到。
+    // 这时仍然要把尺寸变量、阶梯与密度写到 <html>，否则这些页面一条窄档规则都取不到。
     if (element) {
-      element.style.setProperty("--wb-vw", display.width + "px");
-      element.style.setProperty("--wb-vh", display.height + "px");
-      element.style.setProperty("--wb-ar", String(display.aspect));
-      element.style.setProperty("--wb-safe-top", display.safe.top + "px");
-      element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
+      applyVars(element, display, inset);
       writeFacts(element, display, density);
     }
     // 同一组事实也写到 <html>：弹层经由 Portal 挂到 body，顶栏也在测量区域之外，
-    // 它们只有从根节点读到 data-wb-*，触控底线与密度映射才能一致生效。
+    // 它们只有从根节点读到 data-wb-* 与 --wb-*，触控底线、密度映射与安全区才能一致生效。
     if (typeof document !== "undefined" && document.documentElement && document.documentElement !== element) {
+      applyVars(document.documentElement, display, inset);
       writeFacts(document.documentElement, display, density);
     }
   } catch (e) {
@@ -192,7 +210,12 @@ function useDisplay(elementRef, fallbackRef) {
     }
     function remeasure() {
       var element = current();
-      var next = variants.describeFromBox(boxOf(element), envFacts());
+      var box = boxOf(element);
+      // 键盘把主区压矮时，把被压掉的高度加回来再裁决形态：否则输入法一弹起，
+      // 宿主高度就变、cacheKey 就变、视图被判成矮窗变体重挂——正在填的表单会丢焦点。
+      // 键盘高度只影响 CSS 变量（--wb-vh 与 --wb-kb），不影响换壳。
+      box = padBox(box, keyboard.current());
+      var next = variants.describeFromBox(box, envFacts());
       // 判定事实没变就只重绘 CSS 上下文（安全区、宽高微调都不该触发换壳）。
       var changed = !latest || variants.displayCacheKey(latest) !== variants.displayCacheKey(next);
       latest = next;
@@ -245,6 +268,17 @@ function useDisplay(elementRef, fallbackRef) {
   return display;
 }
 
+/**
+ * 把键盘压掉的高度加回测量盒：裁决用「没有键盘时的大小」。
+ * 单独抽成纯函数，是为了让「键盘弹起不改描述符、不换壳」这件事能被单测直接钉住。
+ */
+function padBox(box, inset) {
+  if (!box || !inset) return box;
+  if (!box.height) return box;
+  // 必须保留盒上其余判定字段：只换高度，描述符的其它部分一个字都不动。
+  return Object.assign({}, box, { height: box.height + inset });
+}
+
 /** 最近一次实测的描述符；宿主桥 `display()` 与总览页的模拟器都读它。 */
 function snapshot() {
   if (latest) return latest;
@@ -262,4 +296,4 @@ function densityOf(display) {
 }
 
 module.exports = {
-  LT_BREAKS: LT_BREAKS, useDisplay: useDisplay, snapshot: snapshot, densityOf: densityOf, envFacts: envFacts, boxOf: boxOf, paint: paint };
+  LT_BREAKS: LT_BREAKS, useDisplay: useDisplay, snapshot: snapshot, densityOf: densityOf, envFacts: envFacts, boxOf: boxOf, padBox: padBox, paint: paint };

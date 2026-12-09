@@ -1086,6 +1086,7 @@ var require_locale2 = __commonJS({
         audit_retention: "\u9ED8\u8BA4\u4FDD\u7559 90 \u5929\uFF1B\u53EF\u7528 audit.prune \u8C03\u6574\u4FDD\u7559\u671F",
         audit_reads_hint: "\u53EA\u8BFB action \u9ED8\u8BA4\u4E0D\u8BB0\uFF1Bmeta.audit.recordReads=1 \u65F6\u8BB0\u5F55",
         no_views: "\u8BE5\u5B50\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u754C\u9762",
+        view_menu: "\u5207\u6362\u89C6\u56FE",
         addon_loading: "\u6B63\u5728\u52A0\u8F7D\u5B50\u63D2\u4EF6\u754C\u9762\u2026",
         addon_unavailable: "\u5B50\u63D2\u4EF6\u754C\u9762\u4E0D\u53EF\u7528",
         views: "\u4E2A\u89C6\u56FE",
@@ -1706,6 +1707,7 @@ var require_locale2 = __commonJS({
         audit_retention: "Retained for 90 days by default; adjust with audit.prune",
         audit_reads_hint: "Read-only actions are not recorded unless meta.audit.recordReads=1",
         no_views: "This addon has no UI",
+        view_menu: "Switch view",
         addon_loading: "Loading addon UI\u2026",
         addon_unavailable: "Addon UI unavailable",
         views: "views",
@@ -2270,6 +2272,55 @@ var require_config_scheme_bar = __commonJS({
   }
 });
 
+// packages/addons/lib/card-density.cjs
+var require_card_density = __commonJS({
+  "packages/addons/lib/card-density.cjs"(exports2, module2) {
+    "use strict";
+    var LEVELS = {
+      D1: { lines: 2, fields: 2, metaMax: 1, actions: 2 },
+      D2: { lines: 3, fields: 4, metaMax: 3, actions: 2 },
+      D3: { lines: 4, fields: 6, metaMax: 5, actions: 1 }
+    };
+    var CARD_DENSITIES = ["D1", "D2", "D3"];
+    var CSS2 = [
+      ":root{--wb-card-gap:8px;--wb-card-pad-y:11px;--wb-card-pad-x:12px;--wb-card-thumb:56px;--wb-card-title:14px;--wb-card-meta:13px;--wb-card-body:12px;--wb-card-lines:2}",
+      '[data-wb-card-density="D1"]{--wb-card-title:15px;--wb-card-meta:13px;--wb-card-body:12px;--wb-card-lines:1}',
+      '[data-wb-card-density="D2"]{--wb-card-title:14px;--wb-card-meta:13px;--wb-card-body:12px;--wb-card-lines:2}',
+      '[data-wb-card-density="D3"]{--wb-card-title:13px;--wb-card-meta:13px;--wb-card-body:12px;--wb-card-lines:3}',
+      // 字号只认变量：只要挂了密度属性，三类文字全部跟 token 走，模块不许再写 px。
+      "[data-wb-card-density] .wbcard-title{font-size:var(--wb-card-title)}",
+      "[data-wb-card-density] .wbcard-meta,[data-wb-card-density] .wbcard-badge,[data-wb-card-density] .wbcard-group-count{font-size:var(--wb-card-meta)}",
+      "[data-wb-card-density] .wbcard-body{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--wb-card-lines);overflow:hidden}"
+    ].join("\n");
+    function levelOf(density) {
+      if (density === void 0 || density === null || density === "") return null;
+      var text = String(density).trim().toUpperCase();
+      if (text === "1" || text === "2" || text === "3") text = "D" + text;
+      return LEVELS[text] ? text : null;
+    }
+    function caps(density) {
+      var name = levelOf(density);
+      if (!name) return null;
+      var level = LEVELS[name];
+      return {
+        name,
+        fields: level.fields,
+        metaMax: level.metaMax,
+        // 整卡行预算 = 标题 1 行 + 正文，正文 clamp 取剩余行数。
+        bodyLines: Math.max(1, level.lines - 1),
+        actions: level.actions
+      };
+    }
+    module2.exports = {
+      CSS: CSS2,
+      LEVELS,
+      CARD_DENSITIES,
+      levelOf,
+      caps
+    };
+  }
+});
+
 // packages/addons/lib/density-tokens.cjs
 var require_density_tokens = __commonJS({
   "packages/addons/lib/density-tokens.cjs"(exports2, module2) {
@@ -2286,7 +2337,11 @@ var require_density_tokens = __commonJS({
       // 触控底线：粗指针设备上把按钮撑到 32px，宽档（fine pointer）像素不变。
       '[data-wb-pointer="coarse"] :is(button,[role="button"],input[type="button"],input[type="submit"],select){min-height:var(--wb-ctl-h-md);min-width:var(--wb-ctl-h-sm)}',
       // 触控端表单控件同样不能低于 32px，否则点按会漏。
-      '[data-wb-pointer="coarse"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){min-height:var(--wb-ctl-h-md)}'
+      '[data-wb-pointer="coarse"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){min-height:var(--wb-ctl-h-md)}',
+      // 窄屏面板的高度档（62% / 92%）也收进密度层：面板高度是「形态参数」，不该在组件里另写一份。
+      ":root{--wb-panel-h-half:62%;--wb-panel-h-max:92%;--wb-panel-radius:14px}",
+      // 卡片列表的 D1/D2/D3 密度档由 card-density.cjs 提供，与上面同一份样式表注入。
+      require_card_density().CSS
     ].join("\n");
     module2.exports = CSS2;
   }
@@ -3359,7 +3414,7 @@ var require_styles3 = __commonJS({
       // 窄屏把工作台页的内边距收到 16px；但全屏工作台（.wb-immersive）自己已经 inset:0 铺满，
       // 这里必须排除它，否则窄屏会再套一圈 16px 内缩——顶栏背景与内容都离开窗口边缘，
       // 两侧留出一条用不上的底色带。全屏视图的留白只由顶栏/主区内部 padding 提供。
-      "@media (max-width:760px){.wb-root{padding:16px}.wb-root.wb-immersive{padding:0}.wb-home-grid{grid-template-columns:1fr}.wb-home-cats{gap:16px}.wb-page-title h2{font-size:17px}.wb-immersive-bar{padding:calc(8px + var(--dsh-frame-top-clearance,0px)) 14px 8px}.wb-immersive-main{padding:10px 10px 18px}.wb-inner{gap:12px}.wb-immersive-title span:not(.wb-home-icon):not(.wb-badge){display:none}}",
+      "@media (max-width:760px){.wb-root{padding:16px}.wb-root.wb-immersive{padding:0}.wb-home-grid{grid-template-columns:1fr}.wb-home-cats{gap:16px}.wb-page-title h2{font-size:17px}.wb-immersive-bar{padding:calc(8px + var(--dsh-frame-top-clearance,0px)) 14px 8px}.wb-immersive-main{padding:10px 10px 18px}.wb-inner{gap:12px}}",
       ".wb-backup{display:flex;flex-direction:column;gap:14px}",
       ".wb-backup-overview{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,color-mix(in oklab,var(--wb-accent) 7%,var(--wb-card)),var(--wb-card) 65%)}",
       ".wb-backup-overview-main{min-width:0;display:flex;flex-direction:column;gap:3px}",
@@ -3652,7 +3707,7 @@ var require_styles3 = __commonJS({
       ".wb-root .wb-immersive-bar .wb-page-tabs{border-bottom:0;margin:0 0 0 auto;padding:0;flex-wrap:nowrap;overflow-x:auto;max-width:min(72vw,980px);scrollbar-width:none}",
       ".wb-root .wb-immersive-bar .wb-page-tabs::-webkit-scrollbar{display:none}",
       ".wb-root .wb-immersive-bar .wb-tab{padding:6px 10px;white-space:nowrap}",
-      "@media (max-width:760px){.wb-root .wb-immersive-bar{flex-wrap:nowrap;padding:calc(6px + var(--dsh-frame-top-clearance,0px)) 12px 6px}.wb-root .wb-immersive-bar .wb-page-tabs{max-width:none}.wb-root .wb-immersive-title{display:none}}",
+      "@media (max-width:760px){.wb-root .wb-immersive-bar{flex-wrap:nowrap;padding:calc(6px + var(--dsh-frame-top-clearance,0px)) 12px 6px}.wb-root .wb-immersive-bar .wb-page-tabs{max-width:none}}",
       "html[data-platform=darwin] .wb-root .wb-immersive-bar{padding-top:8px;padding-left:max(88px,calc(12px + var(--dsh-frame-leading-clearance,0px)))}",
       // 顶栏分左右两区：左区标题+版本，右区标签，两区贴边。
       ".wb-root .wb-immersive-bar{justify-content:space-between;gap:16px}",
@@ -3984,10 +4039,40 @@ var require_styles3 = __commonJS({
       ".wb-addons-risk-text{flex:1 1 260px;min-width:0}",
       ".wb-addons-risk .wb-link{white-space:nowrap;font-size:12.5px;padding:0}"
     ].join("\n");
+    var NARROW_SHELL = [
+      // 四项制：返回 / 标题 / 主操作 / 「⋯」，同一行，不换行、不占第二行。
+      ".wb-root .wb-immersive-bar.wb-bar-narrow{justify-content:flex-start;gap:8px;flex-wrap:nowrap}",
+      ".wb-root .wb-bar-narrow .wb-immersive-left{gap:6px;flex:0 0 auto}",
+      ".wb-root .wb-bar-narrow .wb-back{width:30px;height:30px;padding:0;justify-content:center;gap:0;flex:0 0 auto}",
+      // 标题吃掉中间剩余宽度，过长省略；版本徽标窄档不渲染，所以这里不用给徽标留位。
+      ".wb-root .wb-bar-narrow .wb-immersive-title{flex:1 1 auto;min-width:0;display:flex;align-items:center}",
+      ".wb-root .wb-bar-narrow .wb-immersive-title>span:first-child{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}",
+      // 顶栏主操作位：插件向 view.toolbar 插槽贡献按钮；没有贡献者时容器宽度为 0。
+      ".wb-root .wb-bar-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;margin-left:auto}",
+      ".wb-root .wb-bar-actions .wb-slot{display:contents}",
+      // 「⋯」：与返回同尺寸的方形按钮，颜色只用主题 token。
+      ".wb-root .wb-view-menu{display:flex;align-items:center;flex:0 0 auto}",
+      ".wb-root .wb-bar-actions+.wb-view-menu{margin-left:6px}",
+      ".wb-root .wb-view-menu .wb-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);color:inherit;font-size:15px;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease}",
+      ".wb-root .wb-view-menu .wb-menu-btn:hover,.wb-root .wb-view-menu .wb-menu-btn[aria-expanded=true]{background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface));border-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-border))}",
+      ".wb-root .wb-view-menu .wb-menu-btn:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 65%,transparent);outline-offset:1px}",
+      // 键盘避让：--wb-kb 由 keyboard.cjs 写在 <html>，这里只把整屏壳层从底部让出来。
+      // 顶栏在顶部不受影响；主区是 flex:1，自然跟着变矮，里面的滚动槽再自己处理溢出。
+      ".wb-root.wb-immersive{padding-bottom:var(--wb-kb,0px)}",
+      // 底部固定操作条（共享件 sticky-bar，.wbbar）随键盘上移，否则会被输入法盖住。
+      // 等共享件自己接 --wb-kb 之后这条可以删掉。
+      ".wb-root .wbbar{bottom:var(--wb-kb,0px)}",
+      ".wb-root .wbpanel[data-kind=bottom]{bottom:var(--wb-kb,0px)}",
+      // 安全区只留一层：窄档主区底padding 直接取 max(常规留白, --wb-safe-bottom)，
+      // 不再「主区留白 + 底条留白 + 安全区」三段叠加。放在文件最后，靠顺序压过上面的 @media。
+      // 阶梯属性写在 <html>（与共享件的 :where([data-wb-lt760]) 同一处），所以用祖先选择器。
+      "[data-wb-lt600] .wb-root .wb-immersive-main{padding-bottom:max(10px,var(--wb-safe-bottom,0px))}",
+      "[data-wb-lt480] .wb-root .wb-immersive-main{padding-bottom:max(8px,var(--wb-safe-bottom,0px))}"
+    ];
     var AUTO_CSS = require_styles2();
     var DISC_CSS = require_disclosure_styles();
     var DENSITY_CSS = require_density_tokens();
-    module2.exports = CSS2 + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS;
+    module2.exports = CSS2 + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS;
   }
 });
 
@@ -15414,6 +15499,7 @@ var require_card_list = __commonJS({
   "packages/addons/lib/card-list.cjs"(exports2, module2) {
     "use strict";
     var gestures = require_gestures();
+    var cardDensity = require_card_density();
     var STYLES = [
       ".wbcard-list{display:flex;flex-direction:column;gap:8px;min-width:0}",
       // 下拉刷新：滚动容器由共享件提供，插件不再各自建一个 overflow:auto 再配一套指示条。
@@ -15443,6 +15529,31 @@ var require_card_list = __commonJS({
       ".wbcard-skel{border:1px solid var(--wb-line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}",
       ".wbcard-skel i{display:block;height:10px;border-radius:5px;background:var(--wb-surface);animation:wbcard-pulse 1.3s ease-in-out infinite}",
       ".wbcard-skel i:nth-child(1){width:56%}.wbcard-skel i:nth-child(2){width:88%}.wbcard-skel i:nth-child(3){width:34%}",
+      ".wbcard-skel .wbcard-skel-thumb{width:var(--wb-card-thumb,56px);height:var(--wb-card-thumb,56px);border-radius:8px;flex:none}",
+      ".wbcard-meta-more{color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+      // —— 密度档：只有挂了 data-wb-card-density 才生效，字号一律走 density-tokens ——
+      ".wbcard[data-wb-card-density]{gap:var(--wb-card-gap);padding:var(--wb-card-pad-y) var(--wb-card-pad-x)}",
+      // —— 状态点：不占一整枚徽标，只给「进行中/已逾期」这类单值状态一个色点 ——
+      ".wbcard-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--wb-muted)}",
+      ".wbcard-dot[data-tone=ok]{background:var(--wb-ok)}",
+      ".wbcard-dot[data-tone=warn]{background:var(--wb-warn)}",
+      ".wbcard-dot[data-tone=danger]{background:var(--wb-danger)}",
+      ".wbcard-dot[data-tone=accent]{background:var(--wb-accent)}",
+      // —— 图片位：固定比例 + 占位底色；加载失败由 onError 摘掉整块图位，不留空框（§6 图片加载） ——
+      ".wbcard-media{display:flex;align-items:flex-start;gap:10px;min-width:0}",
+      ".wbcard-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}",
+      ".wbcard-thumb{flex:none;width:var(--wb-card-thumb);height:var(--wb-card-thumb);object-fit:cover;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wbcard-thumb-ph{flex:none;width:var(--wb-card-thumb);height:var(--wb-card-thumb);border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
+      // —— 分组粘性头：滚动时把「今天 / 明天」这类分组名钉住，计数跟在标题后面 ——
+      ".wbcard-group{display:flex;flex-direction:column;gap:8px}",
+      ".wbcard-group-head{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:1;padding:6px 2px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbcard-group-title{min-width:0;font-size:12px;font-weight:600;color:var(--wb-muted)}",
+      ".wbcard-group-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-line);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
+      ".wbcard-group-action{margin-left:auto;flex:none}",
+      ".wbcard-group-empty{padding:6px 2px;color:var(--wb-muted);font-size:12px}",
+      // —— 尾注：列表最后一行的统计/说明，不参与点击 ——
+      ".wbcard-footnote{padding:6px 2px 2px;text-align:center;color:var(--wb-muted);font-size:12px}",
+      ".wbcard-btn-more{min-width:32px}",
       "@media (prefers-reduced-motion: reduce){.wbcard-skel i{animation:none}}",
       "@keyframes wbcard-pulse{0%,100%{opacity:.55}50%{opacity:1}}"
     ].join("\n");
@@ -15461,11 +15572,49 @@ var require_card_list = __commonJS({
     }
     function Card(props) {
       var h2 = props.h;
+      var cap = cardDensity.caps(props.density);
       var badges = Array.isArray(props.badges) ? props.badges : [];
-      var meta = Array.isArray(props.meta) ? props.meta : [];
+      var meta = Array.isArray(props.meta) ? props.meta.filter(Boolean) : [];
+      var metaHidden = 0;
+      if (cap && meta.length > cap.metaMax) {
+        metaHidden = meta.length - cap.metaMax;
+        meta = meta.slice(0, cap.metaMax);
+      }
+      var actions = props.actions;
+      if (cap && Array.isArray(actions) && actions.length > cap.actions && typeof props.onActionsOverflow === "function") {
+        var overflow = actions.slice(cap.actions);
+        actions = actions.slice(0, cap.actions).concat([
+          h2("button", {
+            key: "wbcard-more",
+            type: "button",
+            className: "wbcard-btn wbcard-btn-more",
+            "aria-label": props.moreActionsLabel || "\u66F4\u591A\u52A8\u4F5C",
+            onClick: function(event) {
+              event.stopPropagation();
+              props.onActionsOverflow(overflow, event);
+            }
+          }, "\u22EF")
+        ]);
+      }
+      var image = props.image && (typeof props.image === "string" ? { src: props.image } : props.image);
+      var dotTone = typeof props.dot === "string" ? props.dot : props.dot && (props.dot.tone || "muted");
+      var top = h2("div", { className: "wbcard-top", key: "top" }, [
+        dotTone ? h2("span", { className: "wbcard-dot", key: "dot", "data-tone": dotTone, "aria-hidden": "true" }) : null,
+        h2("div", { className: "wbcard-title", key: "t" }, props.title || ""),
+        badges.length ? h2("div", { className: "wbcard-badges", key: "b" }, badges.map(function(badge, index) {
+          var item = typeof badge === "string" ? { text: badge } : badge;
+          return h2("span", { className: "wbcard-badge", "data-tone": item.tone || "neutral", key: (item.text || "") + index }, item.text || "");
+        })) : null
+      ]);
+      var metaNode = meta.length || metaHidden ? h2("div", { className: "wbcard-meta", key: "m" }, meta.map(function(text, index) {
+        return h2("span", { key: index }, typeof text === "string" ? text : text && text.text || "");
+      }).concat(metaHidden ? [h2("span", { className: "wbcard-meta-more", key: "more-meta", title: props.moreMetaTitle || "" }, "+" + metaHidden)] : [])) : null;
+      var bodyNode = props.body ? h2("div", { className: "wbcard-body", key: "body" }, props.body) : null;
+      var main = [top, metaNode, bodyNode];
       return h2(props.href ? "a" : "div", {
         className: "wbcard" + (props.className ? " " + props.className : ""),
         "data-active": props.active ? "1" : "0",
+        "data-wb-card-density": cap ? cap.name : void 0,
         href: props.href,
         role: props.href ? void 0 : "button",
         tabIndex: props.href ? void 0 : 0,
@@ -15476,18 +15625,37 @@ var require_card_list = __commonJS({
           if (typeof props.onClick === "function") props.onClick(event);
         }
       }, [
-        h2("div", { className: "wbcard-top", key: "top" }, [
-          h2("div", { className: "wbcard-title", key: "t" }, props.title || ""),
-          badges.length ? h2("div", { className: "wbcard-badges", key: "b" }, badges.map(function(badge, index) {
-            var item = typeof badge === "string" ? { text: badge } : badge;
-            return h2("span", { className: "wbcard-badge", "data-tone": item.tone || "neutral", key: (item.text || "") + index }, item.text || "");
-          })) : null
-        ]),
-        meta.length ? h2("div", { className: "wbcard-meta", key: "m" }, meta.filter(Boolean).map(function(text, index) {
-          return h2("span", { key: index }, typeof text === "string" ? text : text && text.text || "");
-        })) : null,
-        props.body ? h2("div", { className: "wbcard-body", key: "body" }, props.body) : null,
-        props.actions ? h2("div", { className: "wbcard-actions", key: "a" }, props.actions) : null
+        // 有图才多包一层：没有图片位时保持原来的三个直接子节点，六个已改造域的外观不变。
+        image ? h2("div", { className: "wbcard-media", key: "media" }, [
+          image.src ? h2("img", {
+            className: "wbcard-thumb",
+            key: "img",
+            src: image.src,
+            alt: image.alt || "",
+            loading: "lazy",
+            style: image.ratio ? { aspectRatio: image.ratio } : void 0,
+            onError: function(event) {
+              var node = event && event.currentTarget;
+              if (!node) return;
+              node.className = "wbcard-thumb-ph";
+              node.removeAttribute("src");
+              node.setAttribute("aria-hidden", "true");
+            }
+          }) : h2("span", { className: "wbcard-thumb-ph", key: "ph", "aria-hidden": "true" }),
+          h2("div", { className: "wbcard-main", key: "main" }, main)
+        ]) : main,
+        props.actions ? h2("div", {
+          className: "wbcard-actions",
+          key: "a",
+          // §7：整卡可点 + 卡内次操作并存，动作区必须吃掉 click/keydown，否则点「完成」
+          // 会顺带钻进详情；href 卡还要拦掉默认的锚点跳转。
+          onClick: function(event) {
+            event.stopPropagation();
+          },
+          onKeyDown: function(event) {
+            event.stopPropagation();
+          }
+        }, actions) : null
       ]);
     }
     function CardRow(props) {
@@ -15513,7 +15681,12 @@ var require_card_list = __commonJS({
       var h2 = props.h;
       var React = props.React;
       var items = Array.isArray(props.items) ? props.items : [];
-      var state = pageState({ loading: props.loading, hasMore: props.hasMore, count: items.length });
+      var groups = Array.isArray(props.groups) ? props.groups : [];
+      var cap = cardDensity.caps(props.density);
+      var total = groups.length ? groups.reduce(function(sum, group) {
+        return sum + (group && Array.isArray(group.items) ? group.items.length : 0);
+      }, 0) : items.length;
+      var state = pageState({ loading: props.loading, hasMore: props.hasMore, count: total });
       var sentinel = React.useRef ? React.useRef(null) : { current: null };
       React.useEffect(function() {
         if (typeof props.onLoadMore !== "function" || !props.hasMore || props.loading) return void 0;
@@ -15528,7 +15701,7 @@ var require_card_list = __commonJS({
         return function() {
           observer.disconnect();
         };
-      }, [props.hasMore, props.loading, props.onLoadMore, items.length]);
+      }, [props.hasMore, props.loading, props.onLoadMore, total]);
       function keyOf(item, index) {
         if (typeof props.keyOf === "function") {
           var key = props.keyOf(item, index);
@@ -15536,10 +15709,25 @@ var require_card_list = __commonJS({
         }
         return String(index);
       }
+      function rowOf(item, index, prefix, rowProps) {
+        return h2(CardRow, Object.assign({
+          key: prefix + keyOf(item, index),
+          h: h2,
+          React,
+          onClick: props.onItemClick ? function(event) {
+            props.onItemClick(item, event);
+          } : void 0,
+          onLongPress: props.onItemLongPress ? function(point) {
+            props.onItemLongPress(item, point, index);
+          } : void 0
+        }, rowProps), typeof props.renderItem === "function" ? props.renderItem(item, index) : h2(Card, { h: h2, density: props.density, title: String(item && item.title) }));
+      }
       var children = [];
-      if (props.loading && !items.length) {
+      if (props.loading && !total) {
         for (var i = 0; i < skeletonRows(props.skeletonCount); i += 1) {
           children.push(h2("div", { className: "wbcard-skel", key: "skel-" + i, "aria-hidden": "true" }, [
+            // 带图位的骨架：骨架屏也要提前把缩略图的位置占住，否则数据到了整列会横向挤一下。
+            props.skeletonImage ? h2("i", { key: "thumb", className: "wbcard-skel-thumb" }) : null,
             h2("i", { key: "a" }),
             h2("i", { key: "b" }),
             h2("i", { key: "c" })
@@ -15550,33 +15738,48 @@ var require_card_list = __commonJS({
           h2("span", { key: "t" }, String(props.error)),
           typeof props.onRetry === "function" ? h2("button", { key: "r", type: "button", className: "wbcard-btn", onClick: props.onRetry }, props.retryLabel || "\u91CD\u8BD5") : null
         ]));
-      } else if (!items.length) {
+      } else if (!total) {
         children.push(h2("div", { className: "wbcard-empty", key: "empty" }, props.empty || "\u6CA1\u6709\u6570\u636E"));
+      } else if (groups.length) {
+        groups.forEach(function(group, groupIndex) {
+          var list = group && Array.isArray(group.items) ? group.items : [];
+          var groupKey = String(group && group.key || groupIndex);
+          var head = h2("div", { className: "wbcard-group-head", key: "head-" + groupKey }, [
+            h2("span", { className: "wbcard-group-title", key: "t" }, group && group.title || ""),
+            h2(
+              "span",
+              { className: "wbcard-group-count", key: "c", "aria-label": (props.countLabel || "\u6761\u6570") + " " + (group && group.count !== void 0 ? group.count : list.length) },
+              String(group && group.count !== void 0 ? group.count : list.length)
+            ),
+            group && group.action ? h2("span", { className: "wbcard-group-action", key: "a" }, group.action) : null
+          ]);
+          children.push(h2("div", { className: "wbcard-group", key: "group-" + groupKey, "data-group": groupKey }, [head].concat(
+            list.length ? list.map(function(item, index) {
+              return rowOf(item, index, groupKey + ":", group && group.rowProps);
+            }) : [h2("div", { className: "wbcard-group-empty", key: "none" }, group && group.empty || props.groupEmpty || "\u6682\u65E0")]
+          )));
+        });
       } else {
         items.forEach(function(item, index) {
-          children.push(h2(CardRow, {
-            key: keyOf(item, index),
-            h: h2,
-            React,
-            onClick: props.onItemClick ? function(event) {
-              props.onItemClick(item, event);
-            } : void 0,
-            onLongPress: props.onItemLongPress ? function(point) {
-              props.onItemLongPress(item, point);
-            } : void 0
-          }, typeof props.renderItem === "function" ? props.renderItem(item, index) : h2(Card, { h: h2, title: String(item && item.title) })));
+          children.push(rowOf(item, index, ""));
         });
       }
-      if (items.length && state === "more") {
+      if (total && state === "more") {
         children.push(h2(
           "div",
           { className: "wbcard-list-bar", key: "more", ref: sentinel },
           props.loading ? "\u52A0\u8F7D\u4E2D\u2026" : typeof props.onLoadMore === "function" ? h2("button", { type: "button", className: "wbcard-btn", onClick: props.onLoadMore }, props.moreLabel || "\u52A0\u8F7D\u66F4\u591A") : "\u8FD8\u6709\u66F4\u591A"
         ));
-      } else if (items.length && state === "end" && props.endLabel) {
+      } else if (total && state === "end" && props.endLabel) {
         children.push(h2("div", { className: "wbcard-list-bar", key: "end" }, props.endLabel));
       }
-      return h2("div", { className: "wbcard-list" + (props.className ? " " + props.className : "") }, children);
+      if (total && props.footnote) {
+        children.push(h2("div", { className: "wbcard-footnote", key: "footnote" }, props.footnote));
+      }
+      return h2("div", {
+        className: "wbcard-list" + (props.className ? " " + props.className : ""),
+        "data-wb-card-density": cap ? cap.name : void 0
+      }, children);
     }
     function PullRefresh(props) {
       var h2 = props.h;
@@ -15619,7 +15822,10 @@ var require_card_list = __commonJS({
       Card,
       CardList,
       CardRow,
-      PullRefresh
+      PullRefresh,
+      // 密度档表：模块要自己算「还剩几个字段」时用它，别复制数字。
+      densityCaps: cardDensity.caps,
+      DENSITIES: cardDensity.CARD_DENSITIES
     };
   }
 });
@@ -17112,14 +17318,113 @@ var require_list_pager = __commonJS({
   }
 });
 
-// packages/addons/lib/panel-host.cjs
-var require_panel_host = __commonJS({
-  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
+// packages/addons/lib/keyboard-inset.cjs
+var require_keyboard_inset = __commonJS({
+  "packages/addons/lib/keyboard-inset.cjs"(exports2, module2) {
     "use strict";
-    var gestures = require_gestures();
-    var PANEL_CLOSE_DISTANCE = 96;
-    var PANEL_CLOSE_VELOCITY = 0.5;
-    var STYLES = [
+    var KEYBOARD_MIN_INSET = 80;
+    function insetHeight(input) {
+      var windowHeight = Number(input && input.windowHeight) || 0;
+      var viewportHeight = Number(input && input.viewportHeight) || 0;
+      var offsetTop = Number(input && input.offsetTop) || 0;
+      if (!windowHeight || !viewportHeight) return 0;
+      var inset = Math.round(windowHeight - (viewportHeight + offsetTop));
+      if (inset <= KEYBOARD_MIN_INSET) return 0;
+      return inset;
+    }
+    function useKeyboardInset(React) {
+      var state = React.useState(0);
+      var inset = state[0];
+      var setInset = state[1];
+      React.useEffect(function() {
+        if (typeof window === "undefined" || !window.visualViewport) return void 0;
+        var viewport = window.visualViewport;
+        function sync() {
+          setInset(insetHeight({
+            windowHeight: window.innerHeight,
+            viewportHeight: viewport.height,
+            offsetTop: viewport.offsetTop
+          }));
+        }
+        sync();
+        viewport.addEventListener("resize", sync);
+        viewport.addEventListener("scroll", sync);
+        return function() {
+          viewport.removeEventListener("resize", sync);
+          viewport.removeEventListener("scroll", sync);
+        };
+      }, []);
+      return inset;
+    }
+    module2.exports = {
+      KEYBOARD_MIN_INSET,
+      insetHeight,
+      useKeyboardInset
+    };
+  }
+});
+
+// packages/addons/lib/panel-rules.cjs
+var require_panel_rules = __commonJS({
+  "packages/addons/lib/panel-rules.cjs"(exports2, module2) {
+    "use strict";
+    var HEIGHTS = {
+      half: "var(--wb-panel-h-half,62%)",
+      large: "var(--wb-panel-h-max,92%)"
+    };
+    var KIND_LABEL = { bottom: "\u5E95\u90E8\u9762\u677F", full: "\u6574\u5C4F", dialog: "\u5BF9\u8BDD\u6846", right: "\u53F3\u4FA7\u9762\u677F" };
+    function labelOf(kind) {
+      return KIND_LABEL[kind] || String(kind || "\u9762\u677F");
+    }
+    function panelViolation(top, panel) {
+      if (!top || !panel) return null;
+      var topKind = top.kind || "bottom";
+      var nextKind = panel.kind || "bottom";
+      if (topKind === "bottom") {
+        var nested = nextKind === "bottom" || nextKind === "right";
+        return {
+          code: nested ? "PANEL_ON_SHEET" : "PANEL_OVER_SHEET",
+          level: nested ? "error" : "warn",
+          message: "\u300C" + (top.title || top.id || "\u5E95\u90E8\u9762\u677F") + "\u300D\u8FD8\u662F\u5E95\u90E8\u9762\u677F\uFF0C\u4E0D\u80FD\u518D\u5F80\u4E0A\u538B\u300C" + (panel.title || panel.id || labelOf(nextKind)) + "\u300D\uFF1A" + labelOf(nextKind) + ' \u8FDB\u4E0D\u53BB\u62BD\u5C49\u91CC\u3002\u5148\u5173\u6389\u5B83\uFF0C\u518D push \u4E00\u4E2A kind:"full" \u7684\u7EB5\u6DF1\u5C4F\u3002'
+        };
+      }
+      if (nextKind === "right") {
+        return {
+          code: "RIGHT_ON_LAYER",
+          level: "error",
+          message: "\u53F3\u4FA7\u63A8\u5165\u9762\u677F\u53EA\u80FD\u51FA\u73B0\u5728\u6808\u5E95\uFF08\u5BBD\u6863\uFF09\uFF0C\u5F53\u524D\u6808\u9876\u662F" + labelOf(topKind) + "\uFF1B\u7A84\u6863\u8BF7\u6539\u7528 full\u3002"
+        };
+      }
+      return null;
+    }
+    function heightPercent(value) {
+      if (value === void 0 || value === null || value === "") return null;
+      var n = Number(String(value).replace("%", ""));
+      if (!isFinite(n)) return null;
+      return Math.round(Math.max(30, Math.min(92, n))) + "%";
+    }
+    function panelHeight(panel) {
+      if (!panel) return null;
+      var value = panel.height;
+      if (value === void 0 || value === null || value === "") return null;
+      if (value === "half") return HEIGHTS.half;
+      if (value === "large" || value === "max" || value === "full") return HEIGHTS.large;
+      return heightPercent(value);
+    }
+    module2.exports = {
+      HEIGHTS,
+      panelViolation,
+      heightPercent,
+      panelHeight
+    };
+  }
+});
+
+// packages/addons/lib/panel-host-styles.cjs
+var require_panel_host_styles = __commonJS({
+  "packages/addons/lib/panel-host-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = [
       // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
       // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
       // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
@@ -17139,8 +17444,10 @@ var require_panel_host = __commonJS({
       ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
       // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
       // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
-      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,62%);max-height:92%;border-radius:14px 14px 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
+      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,var(--wb-panel-h-half,62%));max-height:var(--wb-panel-h-max,92%);border-radius:var(--wb-panel-radius,14px) var(--wb-panel-radius,14px) 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
       ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
+      // 键盘弹起时不再留底部安全区：那段留白会变成键盘与内容之间的一条空带。
+      ".wbpanel[data-keyboard=1][data-kind=bottom] .wbpanel-body{padding-bottom:0}",
       // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
       ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
       '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
@@ -17151,6 +17458,13 @@ var require_panel_host = __commonJS({
       ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
       ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
       ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 标题 + 副标题两行时，标题不再自己抢 flex，交给外层 .wbpanel-titles 占位。
+      ".wbpanel-titles{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wbpanel-titles .wbpanel-title{flex:none}",
+      ".wbpanel-sub{min-width:0;font-size:12px;line-height:1.4;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 回退：视觉 24px、命中 40px（§7）。放在标题左侧，是「上一层」而不是「关掉」。
+      ".wbpanel-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;border-radius:8px;border:0;background:transparent;color:var(--wb-text);cursor:pointer;font:inherit;font-size:20px;line-height:1}",
+      ".wbpanel-back:hover,.wbpanel-back:focus-visible{background:var(--wb-surface);outline:0}",
       ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
       ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
       // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
@@ -17163,12 +17477,39 @@ var require_panel_host = __commonJS({
       // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
       ".wbpanel-body{transition:transform .16s ease-out}",
       ".wbpanel-body[data-swiping=1]{transition:none}",
-      "@media (prefers-reduced-motion: no-preference){.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
+      // 关闭动画：160ms 只动 transform + opacity（§8），由 JS 延迟出栈，reduced-motion 下直接出栈。
+      // 关闭中的层要立刻停止接收指针，否则动画期间还能点到正在淡出的按钮。
+      ".wbpanel[data-closing=1]{pointer-events:none}",
+      "@media (prefers-reduced-motion: no-preference){@keyframes wbpanel-out{from{opacity:1}to{opacity:0}}.wbpanel[data-closing=1] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
     ].join("\n");
-    function createStore(initial) {
+  }
+});
+
+// packages/addons/lib/panel-host.cjs
+var require_panel_host = __commonJS({
+  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
+    "use strict";
+    var gestures = require_gestures();
+    var keyboard2 = require_keyboard_inset();
+    var rules = require_panel_rules();
+    var PANEL_CLOSE_DISTANCE = 96;
+    var PANEL_CLOSE_VELOCITY = 0.5;
+    var CLOSE_ANIMATION_MS = 160;
+    var STYLES = require_panel_host_styles();
+    function createStore(initial, options) {
+      var opts = options || {};
       var panels = Array.isArray(initial) ? initial.slice() : [];
       var listeners2 = [];
       var seq = 0;
+      var lastViolation = null;
+      function report(violation) {
+        lastViolation = violation;
+        var text = "[panel-stack] " + violation.code + "\uFF1A" + violation.message;
+        if (opts.strict) throw new Error(text);
+        if (typeof console === "undefined") return;
+        if (violation.level === "error") console.error(text);
+        else console.warn(text);
+      }
       function snapshot() {
         return panels;
       }
@@ -17193,6 +17534,14 @@ var require_panel_host = __commonJS({
         top: function() {
           return panels.length ? panels[panels.length - 1] : null;
         },
+        /** 最近一次被拦下的非法嵌套（层级校验用；没有则 null）。 */
+        lastViolation: function() {
+          return lastViolation;
+        },
+        /** 只问不压：下一个面板能不能开在当前栈顶之上。 */
+        canPush: function(panel) {
+          return rules.panelViolation(store.top(), panel);
+        },
         subscribe: function(fn) {
           listeners2.push(fn);
           return function() {
@@ -17208,6 +17557,8 @@ var require_panel_host = __commonJS({
             seq += 1;
             item = Object.assign({}, panel, { id: "panel-" + seq });
           }
+          var violation = rules.panelViolation(store.top(), item);
+          if (violation) report(violation);
           panels = panels.concat([item]);
           emit();
           return item;
@@ -17277,6 +17628,14 @@ var require_panel_host = __commonJS({
       })();
       return { list: list || [], depth: (list || []).length };
     }
+    function prefersReducedMotion() {
+      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
+      try {
+        return !!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch (error) {
+        return true;
+      }
+    }
     function PanelHost(props) {
       var h2 = props.h;
       var React = props.React;
@@ -17287,8 +17646,20 @@ var require_panel_host = __commonJS({
       var lastFocus = React.useRef ? React.useRef(null) : { current: null };
       var locked = React.useRef ? React.useRef(false) : { current: false };
       var baseRef = React.useRef ? React.useRef(null) : { current: null };
+      var keyboardInset = keyboard2.useKeyboardInset(React);
+      var closingState = React.useState({});
+      var closing = closingState[0], setClosing = closingState[1];
+      var timers = React.useRef ? React.useRef([]) : { current: [] };
       var boxState = React.useState(null);
       var box = boxState[0], setBox = boxState[1];
+      React.useEffect(function() {
+        return function() {
+          timers.current.forEach(function(timer) {
+            clearTimeout(timer);
+          });
+          timers.current = [];
+        };
+      }, []);
       React.useEffect(function() {
         if (!doc || typeof window === "undefined") return void 0;
         function containingBlock(el) {
@@ -17328,6 +17699,28 @@ var require_panel_host = __commonJS({
           window.removeEventListener("orientationchange", measure);
         };
       }, [doc]);
+      function closePanel(panel) {
+        if (!panel || panel.dismissible === false) return;
+        if (closing[panel.id]) return;
+        if (props.closeAnimation === false || prefersReducedMotion()) {
+          store.pop(panel.id);
+          return;
+        }
+        setClosing(Object.assign({}, closing, (function() {
+          var patch = {};
+          patch[panel.id] = true;
+          return patch;
+        })()));
+        var timer = setTimeout(function() {
+          store.pop(panel.id);
+          setClosing(function(prev) {
+            var next = Object.assign({}, prev);
+            delete next[panel.id];
+            return next;
+          });
+        }, CLOSE_ANIMATION_MS);
+        timers.current.push(timer);
+      }
       React.useEffect(function() {
         if (!list.length || !doc) return void 0;
         function onKey(event) {
@@ -17336,7 +17729,7 @@ var require_panel_host = __commonJS({
           if (!top) return;
           if (top.dismissible === false) return;
           event.stopPropagation();
-          store.pop();
+          closePanel(top);
         }
         doc.addEventListener("keydown", onKey, true);
         return function() {
@@ -17467,7 +17860,7 @@ var require_panel_host = __commonJS({
               window.removeEventListener("pointercancel", end);
               var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
               if (closed && panel.dismissible !== false) {
-                store.pop(panel.id);
+                closePanel(panel);
                 return;
               }
               dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
@@ -17517,7 +17910,7 @@ var require_panel_host = __commonJS({
             start = null;
             body.removeAttribute("data-swiping");
             body.style.transform = "none";
-            if (gestures.swipeBackDecision({ dx, dy, velocity })) store.pop(panel.id);
+            if (gestures.swipeBackDecision({ dx, dy, velocity })) closePanel(panel);
           },
           onPointerCancel: function(event) {
             start = null;
@@ -17529,12 +17922,65 @@ var require_panel_host = __commonJS({
       function renderPanel(panel) {
         var kind = panel.kind || "bottom";
         var dismissible = panel.dismissible !== false;
-        var place = box ? { left: box.left + "px", top: box.top + "px", width: box.width + "px", height: box.height + "px" } : null;
+        var style = box ? {
+          left: box.left + "px",
+          top: box.top + "px",
+          width: box.width + "px",
+          // 键盘弹起时层高减掉键盘：底部面板跟着上移，遮罩也只盖住可见区域（§7）。
+          height: Math.max(120, box.height - keyboardInset) + "px"
+        } : {};
+        var wanted = rules.panelHeight(panel);
         var savedH = dragHeights.current[panel.id];
-        if (place && kind === "bottom" && savedH) place["--wbpanel-h"] = savedH;
-        return h2("div", { className: "wbpanel", "data-kind": kind, "data-panel-id": panel.id, key: panel.id, style: place || void 0 }, [
+        if (savedH) style["--wbpanel-h"] = savedH;
+        else if (wanted) style["--wbpanel-h"] = wanted;
+        var backSpec = panel.back;
+        var closeNode = dismissible ? h2("button", {
+          type: "button",
+          className: "wbpanel-close",
+          key: "close",
+          "aria-label": "\u5173\u95ED",
+          onClick: function() {
+            closePanel(panel);
+          }
+        }, "\xD7") : null;
+        var titleNode = h2("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
+        if (panel.subtitle) {
+          titleNode = h2("div", { className: "wbpanel-titles", key: "titles" }, [
+            titleNode,
+            h2("div", { className: "wbpanel-sub", key: "sub" }, panel.subtitle)
+          ]);
+        }
+        var head = [
+          backSpec ? h2("button", {
+            type: "button",
+            className: "wbpanel-back",
+            key: "back",
+            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "\u8FD4\u56DE",
+            onClick: function(event) {
+              if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
+                backSpec.onClick({ close: function() {
+                  closePanel(panel);
+                }, store, panel, event });
+                return;
+              }
+              closePanel(panel);
+            }
+          }, "\u2190") : null,
+          titleNode,
+          panel.headExtra || null,
+          closeNode
+        ].filter(Boolean);
+        return h2("div", {
+          className: "wbpanel",
+          "data-kind": kind,
+          "data-panel-id": panel.id,
+          "data-closing": closing[panel.id] ? "1" : void 0,
+          "data-keyboard": keyboardInset ? "1" : void 0,
+          key: panel.id,
+          style
+        }, [
           dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
-            store.pop(panel.id);
+            closePanel(panel);
           } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
           h2("section", Object.assign({
             className: "wbpanel-body",
@@ -17546,18 +17992,12 @@ var require_panel_host = __commonJS({
             "aria-label": typeof panel.title === "string" ? panel.title : void 0
           }, swipeBackProps(panel)), [
             kind === "bottom" ? h2("div", { key: "grab", ...grabProps(panel) }) : null,
-            panel.title || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, [
-              h2("div", { className: "wbpanel-title", key: "title" }, panel.title || ""),
-              panel.headExtra || null,
-              dismissible ? h2("button", { type: "button", className: "wbpanel-close", key: "close", "aria-label": "\u5173\u95ED", onClick: function() {
-                store.pop(panel.id);
-              } }, "\xD7") : null
-            ]) : null,
+            head.length > 1 || panel.title || backSpec || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, head) : null,
             h2("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
-              store.pop(panel.id);
+              closePanel(panel);
             }, store, panel }) : panel.children || null),
             panel.footer ? h2("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
-              store.pop(panel.id);
+              closePanel(panel);
             }, store, panel }) : panel.footer) : null
           ])
         ]);
@@ -17578,6 +18018,7 @@ var require_panel_host = __commonJS({
     }
     module2.exports = {
       styles: STYLES,
+      CLOSE_ANIMATION_MS,
       createStore,
       usePanels,
       PanelHost
@@ -17819,10 +18260,23 @@ var require_scroll_strip = __commonJS({
       ".wbstrip-inner{display:flex;gap:6px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px 0;overscroll-behavior-x:contain}",
       ".wbstrip-inner::-webkit-scrollbar{display:none}",
       ".wbstrip-inner>*{flex:none}",
+      // 吸附：只在显式传 snap 时生效（分段切换要「一屏一段」，日期条则是自由滑）。
+      ".wbstrip[data-snap=1] .wbstrip-inner{scroll-snap-type:x proximity}",
+      ".wbstrip[data-snap=1] .wbstrip-chip,.wbstrip[data-snap=1] .wbstrip-group{scroll-snap-align:start}",
       ".wbstrip[data-edge=start] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px)}",
       ".wbstrip[data-edge=end] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to left,transparent,currentColor 18px)}",
       ".wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px,currentColor calc(100% - 18px),transparent)}",
       ".wbstrip-inner:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent);border-radius:8px}",
+      // 分组：组名是弱化小字，chips 跟在后面；组与组之间用一条竖线断开，不靠间距猜。
+      ".wbstrip-group{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbstrip-group+.wbstrip-group{padding-left:8px;border-left:1px solid var(--wb-line)}",
+      ".wbstrip-group-label{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
+      // chip：视觉 28px、命中 40px（§7 命中区），选中态用强调色描边而不是整块填色。
+      ".wbstrip-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+      '.wbstrip-chip::after{content:"";position:absolute;inset:-6px -2px;border-radius:999px}',
+      ".wbstrip-chip:hover,.wbstrip-chip:focus-visible{border-color:var(--wb-border);outline:0}",
+      ".wbstrip-chip[data-active=1]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}",
+      ".wbstrip-chip[disabled]{opacity:.5;cursor:default}",
       "@media (prefers-reduced-motion: reduce){.wbstrip-inner{scroll-behavior:auto}}"
     ].join("\n");
     function wheelDelta(input) {
@@ -17843,6 +18297,20 @@ var require_scroll_strip = __commonJS({
       if (atStart) return { scrollable: true, edge: "end" };
       if (atEnd) return { scrollable: true, edge: "start" };
       return { scrollable: true, edge: "both" };
+    }
+    function Chip(props) {
+      var h2 = props.h;
+      var label = props.children !== void 0 ? props.children : props.label;
+      return h2("button", {
+        type: "button",
+        className: "wbstrip-chip" + (props.className ? " " + props.className : ""),
+        "data-active": props.active ? "1" : "0",
+        role: props.role,
+        "aria-pressed": props.role ? void 0 : props.active ? "true" : "false",
+        "aria-selected": props.role === "tab" ? props.active ? "true" : "false" : void 0,
+        disabled: props.disabled ? true : void 0,
+        onClick: props.onClick
+      }, label);
     }
     function ScrollStrip(props) {
       var h2 = props.h;
@@ -17886,7 +18354,32 @@ var require_scroll_strip = __commonJS({
         event.preventDefault();
         node.scrollLeft += event.key === "ArrowLeft" ? -120 : 120;
       }
-      return h2("div", { className: "wbstrip", "data-edge": edge }, [
+      var groups = Array.isArray(props.groups) ? props.groups : [];
+      var content = groups.length ? groups.map(function(group, groupIndex) {
+        var key = String(group && group.key || groupIndex);
+        var items = group && Array.isArray(group.items) ? group.items : [];
+        return h2("div", { className: "wbstrip-group", key: "g-" + key, "data-group": key }, [
+          group && group.label ? h2("span", { className: "wbstrip-group-label", key: "label" }, group.label) : null
+        ].concat(items.map(function(item, index) {
+          var chip = typeof item === "object" && item ? item : { label: String(item) };
+          return h2(Chip, {
+            key: chip.key || String(index),
+            h: h2,
+            label: chip.label,
+            active: chip.active || props.activeKey !== void 0 && chip.key === props.activeKey,
+            role: chip.role || props.chipRole,
+            disabled: chip.disabled,
+            onClick: chip.onClick || (typeof props.onSelect === "function" ? function() {
+              props.onSelect(chip.key, chip);
+            } : void 0)
+          });
+        })));
+      }) : props.children;
+      return h2("div", {
+        className: "wbstrip" + (props.className ? " " + props.className : ""),
+        "data-edge": props.edge === false ? "none" : edge,
+        "data-snap": props.snap ? "1" : void 0
+      }, [
         h2("div", {
           className: "wbstrip-inner",
           key: "inner",
@@ -17896,13 +18389,14 @@ var require_scroll_strip = __commonJS({
           "aria-label": props.label,
           onWheel,
           onKeyDown
-        }, props.children)
+        }, content)
       ]);
     }
     module2.exports = {
       styles: STYLES,
       wheelDelta,
       edgeState,
+      Chip,
       ScrollStrip
     };
   }
@@ -19159,13 +19653,26 @@ var require_stats_charts = __commonJS({
 var require_sticky_bar = __commonJS({
   "packages/addons/lib/sticky-bar.cjs"(exports2, module2) {
     "use strict";
+    var quickMenu = require_quick_menu();
+    var keyboard2 = require_keyboard_inset();
     var BAR_HEIGHT = 56;
+    var MAX_VISIBLE = 3;
     var STYLES = [
       ".wbbar{position:fixed;left:0;right:0;bottom:0;z-index:850;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));background:var(--wb-card);border-top:1px solid var(--wb-line);box-shadow:0 -4px 18px color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);min-height:calc(" + BAR_HEIGHT + "px + var(--wb-safe-bottom,0px))}",
       ".wbbar[data-tone=accent]{border-top-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
+      // 键盘弹起时条子已经抬到键盘上沿，安全区留白要收掉，否则中间空出一条带。
+      ".wbbar[data-keyboard=1]{padding-bottom:8px}",
       ".wbbar-grow{flex:1;min-width:0}",
       ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
       ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 动作组：贴右，主操作放最后（拇指从右往左扫的第一个位置）。
+      ".wbbar-acts{flex:none;display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0}",
+      ".wbbar-act{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+      ".wbbar-act:hover,.wbbar-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbbar-act[disabled]{opacity:.5;cursor:default}",
+      ".wbbar-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      ".wbbar-act[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
+      ".wbbar-more{min-width:40px;padding:0 10px;font-size:16px;line-height:1}",
       // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，
       // 在桌面内嵌里掉到窗口底部。flow=inline 让条子回到文档流，由所在屏的 flex 列压到底。
       ".wbbar[data-flow=inline]{position:static;left:auto;right:auto;bottom:auto;z-index:auto;box-shadow:none;flex:none}"
@@ -19174,24 +19681,106 @@ var require_sticky_bar = __commonJS({
       var pad = Number(extra) > 0 ? Number(extra) : 0;
       return { paddingBottom: "calc(" + (BAR_HEIGHT + pad) + "px + var(--wb-safe-bottom,0px))" };
     }
-    function StickyBar(props) {
+    function splitActions(actions, maxVisible) {
+      var list = Array.isArray(actions) ? actions.filter(Boolean) : [];
+      var limit = Number(maxVisible) > 0 ? Math.floor(Number(maxVisible)) : MAX_VISIBLE;
+      limit = Math.max(1, Math.min(list.length, limit));
+      return { visible: list.slice(0, limit), overflow: list.slice(limit) };
+    }
+    function Bar(props) {
       var h2 = props.h;
       return h2("div", {
         className: "wbbar" + (props.className ? " " + props.className : ""),
         "data-tone": props.tone || "default",
         "data-flow": props.flow || "fixed",
+        "data-keyboard": props.keyboardInset ? "1" : void 0,
         role: "toolbar",
-        "aria-label": props.label
+        "aria-label": props.label,
+        style: props.style
       }, [
         props.note ? h2("div", { className: "wbbar-note", key: "note" }, props.note) : null,
         props.children
       ]);
     }
+    function LiveBar(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var inset = keyboard2.useKeyboardInset(React);
+      var split = splitActions(props.actions, props.maxVisible);
+      var anchorState = React.useState(null);
+      var anchor = anchorState[0], setAnchor = anchorState[1];
+      function actButton(item, index) {
+        return h2("button", {
+          key: item.key || String(index),
+          type: "button",
+          className: "wbbar-act",
+          "data-primary": item.primary ? "1" : void 0,
+          "data-tone": item.tone,
+          disabled: item.disabled ? true : void 0,
+          onClick: item.onClick
+        }, item.icon ? item.icon() : null, h2("span", null, item.label));
+      }
+      var acts = split.visible.map(actButton);
+      var moreButton = split.overflow.length ? h2("button", {
+        key: "wb-more",
+        type: "button",
+        className: "wbbar-act wbbar-more",
+        "aria-label": props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
+        "aria-haspopup": "menu",
+        "aria-expanded": anchor ? "true" : "false",
+        onClick: function(event) {
+          var rect = event.currentTarget.getBoundingClientRect();
+          setAnchor({ left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width });
+        }
+      }, "\u22EF") : null;
+      var menu = anchor ? h2(quickMenu.QuickMenu, {
+        h: h2,
+        React,
+        anchorRect: anchor,
+        label: props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
+        width: Number(props.menuWidth) > 0 ? Number(props.menuWidth) : 180,
+        items: split.overflow.map(function(item, index) {
+          return {
+            key: item.key || String(index),
+            label: item.label,
+            tone: item.tone,
+            icon: item.icon,
+            onSelect: item.onClick
+          };
+        }),
+        onClose: function() {
+          setAnchor(null);
+        }
+      }) : null;
+      return h2(Bar, {
+        h: h2,
+        className: props.className,
+        tone: props.tone,
+        flow: props.flow,
+        label: props.label,
+        note: props.note,
+        // 只有 fixed 底条才需要按键盘高度抬起；inline 流由所在屏的 flex 列负责。
+        style: inset && props.flow !== "inline" ? { bottom: inset + "px" } : props.style,
+        keyboardInset: inset
+      }, [
+        acts.length ? h2("div", { className: "wbbar-acts", key: "acts" }, acts) : null,
+        moreButton,
+        menu,
+        props.children
+      ]);
+    }
+    function StickyBar(props) {
+      var interactive = props.React || Array.isArray(props.actions) && props.actions.length > 0;
+      return props.h(interactive ? LiveBar : Bar, props);
+    }
     module2.exports = {
       styles: STYLES,
       BAR_HEIGHT,
+      MAX_VISIBLE,
       spacerStyle,
-      StickyBar
+      splitActions,
+      StickyBar,
+      Bar
     };
   }
 });
@@ -20668,12 +21257,354 @@ var require_view_tabs = __commonJS({
   }
 });
 
+// packages/shell/client/view-menu.cjs
+var require_view_menu = __commonJS({
+  "packages/shell/client/view-menu.cjs"(exports2, module2) {
+    "use strict";
+    var QM = require_quick_menu();
+    var MENU_WIDTH = 200;
+    var ROW_HEIGHT = 38;
+    var MARGIN = 8;
+    function menuItems(props, pickTitle2) {
+      var views = Array.isArray(props.views) ? props.views : [];
+      var activeId = props.activeView && props.activeView.id;
+      return views.map(function(view) {
+        var title = pickTitle2 && pickTitle2(view.title, props.lang) || view.title || view.id;
+        return {
+          key: view.id,
+          label: (view.id === activeId ? "\u2713 " : "") + title,
+          onSelect: function() {
+            props.go("addon:" + props.addonId + ":" + view.id);
+          }
+        };
+      });
+    }
+    function anchorFor(rect, rows, box) {
+      if (!rect) return rect;
+      var vw = box && box.width > 0 ? box.width : 0;
+      var vh = box && box.height > 0 ? box.height : 0;
+      if (!vw || !vh) return rect;
+      var height = Math.max(1, rows) * ROW_HEIGHT + 12;
+      var width = Math.min(MENU_WIDTH, Math.max(120, vw - MARGIN * 2));
+      var left = Math.max(MARGIN, Math.min(Number(rect.left) || 0, vw - width - MARGIN));
+      var top = (Number(rect.bottom) || 0) + 2;
+      if (top + height > vh - MARGIN) {
+        var above = (Number(rect.top) || 0) - height - 2;
+        top = above >= MARGIN ? above : Math.max(MARGIN, vh - height - MARGIN);
+      }
+      return { left, top: top - 2, right: left + width, bottom: top, width, height: Number(rect.height) || 0 };
+    }
+    function createViewMenu(react2, pickTitle2) {
+      var h2 = react2.createElement;
+      function buildItems(props) {
+        return menuItems(props, pickTitle2).map(function(item, i) {
+          var view = props.views[i] || {};
+          var Icon2 = typeof view.icon === "function" ? view.icon : null;
+          return {
+            key: item.key,
+            label: item.label,
+            icon: Icon2 ? function() {
+              return h2(Icon2, { size: 14, strokeWidth: 2, "aria-hidden": "true" });
+            } : void 0,
+            onSelect: item.onSelect
+          };
+        });
+      }
+      function ViewMenu2(props) {
+        var openState = react2.useState(false);
+        var open = openState[0], setOpen = openState[1];
+        var button = react2.useRef(null);
+        var items = buildItems(props);
+        if (items.length < 2) return null;
+        var rect = null;
+        var node = button.current;
+        if (open && node && typeof node.getBoundingClientRect === "function") {
+          var raw = node.getBoundingClientRect();
+          rect = anchorFor(
+            { left: raw.left, top: raw.top, bottom: raw.bottom, width: raw.width, height: raw.height },
+            items.length,
+            { width: typeof window === "undefined" ? 0 : window.innerWidth, height: typeof window === "undefined" ? 0 : window.innerHeight }
+          );
+        }
+        var label = props.t ? props.t("view_menu") : "\u89C6\u56FE";
+        return h2("div", { className: "wb-view-menu" }, [
+          h2(
+            "button",
+            {
+              key: "trigger",
+              ref: button,
+              type: "button",
+              className: "wb-menu-btn",
+              "aria-label": label,
+              "aria-haspopup": "menu",
+              "aria-expanded": open ? "true" : "false",
+              onClick: function() {
+                setOpen(!open);
+              }
+            },
+            "\u22EF"
+          ),
+          open ? h2(QM.QuickMenu, {
+            key: "menu",
+            h: h2,
+            React: react2,
+            items,
+            label,
+            anchorRect: rect,
+            width: rect ? rect.width : MENU_WIDTH,
+            onClose: function() {
+              setOpen(false);
+            }
+          }) : null
+        ]);
+      }
+      return ViewMenu2;
+    }
+    module2.exports = { createViewMenu, menuItems, anchorFor, MENU_WIDTH };
+  }
+});
+
+// packages/shell/client/keyboard.cjs
+var require_keyboard = __commonJS({
+  "packages/shell/client/keyboard.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var VAR = "--wb-kb";
+    var MIN_INSET = 80;
+    var FOCUS_DELAY = 90;
+    var state = { inset: 0 };
+    function current() {
+      return state.inset;
+    }
+    function measureInset(view) {
+      if (!view) return 0;
+      var vv = view.visualViewport;
+      if (!vv) return 0;
+      var layout = Number(view.innerHeight) || 0;
+      var visible = Number(vv.height) || 0;
+      if (!layout || !visible) return 0;
+      var gap = Math.round(layout - visible - (Number(vv.offsetTop) || 0));
+      return gap >= MIN_INSET ? gap : 0;
+    }
+    function isTextField(node) {
+      if (!node || typeof node !== "object") return false;
+      if (node.isContentEditable === true) return true;
+      var tag = String(node.tagName || "").toUpperCase();
+      if (tag === "TEXTAREA" || tag === "SELECT") return true;
+      if (tag !== "INPUT") return false;
+      var type = String(node.type || "text").toLowerCase();
+      return ["text", "search", "email", "url", "tel", "password", "number", "date", "datetime-local", "month", "week", "time"].indexOf(type) >= 0;
+    }
+    function writeVar(doc, px) {
+      try {
+        var root = doc && doc.documentElement;
+        if (!root || !root.style) return false;
+        if (px > 0) root.style.setProperty(VAR, px + "px");
+        else root.style.removeProperty(VAR);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function setInset(px, doc) {
+      var next = Math.max(0, Math.round(Number(px) || 0));
+      state.inset = next;
+      writeVar(doc || (typeof document === "undefined" ? null : document), next);
+      return next;
+    }
+    function scrollableAncestors(node) {
+      var out = [];
+      var cur = node && node.parentElement;
+      while (cur) {
+        var style = null;
+        try {
+          style = typeof window !== "undefined" && window.getComputedStyle ? window.getComputedStyle(cur) : null;
+        } catch (e) {
+          style = null;
+        }
+        var overflow = style ? style.overflowY : "";
+        if ((overflow === "auto" || overflow === "scroll" || overflow === "overlay") && cur.scrollHeight > cur.clientHeight + 1) out.push(cur);
+        cur = cur.parentElement;
+      }
+      return out;
+    }
+    function useKeyboardAvoidance() {
+      React.useEffect(function() {
+        var doc = typeof document === "undefined" ? null : document;
+        var view = typeof window === "undefined" ? null : window;
+        if (!doc || !view) return void 0;
+        var saved = null;
+        var timer = null;
+        var frame = null;
+        var vv = view.visualViewport || null;
+        function focusedField() {
+          var el = doc.activeElement;
+          return isTextField(el) ? el : null;
+        }
+        function remember(field) {
+          if (saved || !field) return;
+          saved = scrollableAncestors(field).map(function(node) {
+            return { node, top: node.scrollTop, left: node.scrollLeft };
+          });
+        }
+        function restore() {
+          var list = saved || [];
+          saved = null;
+          list.forEach(function(item) {
+            if (!item.node || item.node.isConnected === false) return;
+            item.node.scrollTop = item.top;
+            item.node.scrollLeft = item.left;
+          });
+        }
+        function reveal(field) {
+          if (!field || typeof field.scrollIntoView !== "function") return;
+          try {
+            field.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+          } catch (e) {
+            try {
+              field.scrollIntoView();
+            } catch (e2) {
+            }
+          }
+        }
+        function apply() {
+          var next = measureInset(view);
+          if (next === state.inset) return;
+          var wasOpen = state.inset > 0;
+          setInset(next, doc);
+          if (next > 0 && !wasOpen) remember(focusedField());
+          if (next === 0 && wasOpen) restore();
+          var field = next > 0 ? focusedField() : null;
+          if (!field) return;
+          if (frame !== null) {
+            if (typeof view.cancelAnimationFrame === "function") view.cancelAnimationFrame(frame);
+            else clearTimeout(frame);
+          }
+          var run = function() {
+            frame = null;
+            reveal(field);
+          };
+          frame = typeof view.requestAnimationFrame === "function" ? view.requestAnimationFrame(run) : setTimeout(run, 16);
+        }
+        function onFocusIn(event) {
+          var field = isTextField(event && event.target) ? event.target : null;
+          if (!field) return;
+          if (state.inset === 0) saved = null;
+          remember(field);
+          if (timer !== null) clearTimeout(timer);
+          timer = setTimeout(function() {
+            timer = null;
+            if (state.inset > 0) reveal(field);
+          }, FOCUS_DELAY);
+        }
+        var canListen = function(target, method) {
+          return Boolean(target) && typeof target[method] === "function";
+        };
+        var listen = function(target, type, handler, capture) {
+          if (canListen(target, "addEventListener")) target.addEventListener(type, handler, capture);
+        };
+        var unlisten = function(target, type, handler, capture) {
+          if (canListen(target, "removeEventListener")) target.removeEventListener(type, handler, capture);
+        };
+        var watchDoc = canListen(doc, "addEventListener");
+        listen(doc, "focusin", onFocusIn, true);
+        listen(vv, "resize", apply);
+        listen(vv, "scroll", apply);
+        listen(view, "resize", apply);
+        listen(view, "orientationchange", apply);
+        apply();
+        return function() {
+          if (watchDoc) unlisten(doc, "focusin", onFocusIn, true);
+          unlisten(vv, "resize", apply);
+          unlisten(vv, "scroll", apply);
+          unlisten(view, "resize", apply);
+          unlisten(view, "orientationchange", apply);
+          if (timer !== null) clearTimeout(timer);
+          if (frame !== null) {
+            if (typeof view.cancelAnimationFrame === "function") view.cancelAnimationFrame(frame);
+            else clearTimeout(frame);
+          }
+          setInset(0, doc);
+        };
+      }, []);
+    }
+    module2.exports = {
+      VAR,
+      MIN_INSET,
+      current,
+      measureInset,
+      isTextField,
+      scrollableAncestors,
+      setInset,
+      useKeyboardAvoidance
+    };
+  }
+});
+
+// packages/shell/client/shell-box.cjs
+var require_shell_box = __commonJS({
+  "packages/shell/client/shell-box.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var NARROW_BAR = 520;
+    function useShellWidth(ref) {
+      var initial = React.useState(function() {
+        return typeof window === "undefined" ? 0 : Math.round(window.innerWidth || 0);
+      });
+      var width = initial[0], setWidth = initial[1];
+      React.useEffect(function() {
+        var observer = null;
+        var timer = null;
+        var tries = 0;
+        function read() {
+          var node = ref && ref.current;
+          var next = 0;
+          if (node && typeof node.getBoundingClientRect === "function") next = Math.round(node.getBoundingClientRect().width || 0);
+          if (!next && typeof window !== "undefined") next = Math.round(window.innerWidth || 0);
+          if (next > 0) setWidth(next);
+        }
+        read();
+        if (typeof ResizeObserver === "function") {
+          observer = new ResizeObserver(read);
+          if (ref && ref.current) observer.observe(ref.current);
+        }
+        if (typeof window !== "undefined" && window.addEventListener) {
+          window.addEventListener("resize", read);
+          window.addEventListener("orientationchange", read);
+          if ((!observer || !ref || !ref.current) && typeof setInterval === "function") {
+            timer = setInterval(function() {
+              tries += 1;
+              if (ref && ref.current || tries > 60) {
+                clearInterval(timer);
+                timer = null;
+                if (observer && ref && ref.current) observer.observe(ref.current);
+                read();
+              }
+            }, 32);
+          }
+        }
+        return function() {
+          if (observer) observer.disconnect();
+          if (timer && typeof clearInterval === "function") clearInterval(timer);
+          if (typeof window !== "undefined" && window.removeEventListener) {
+            window.removeEventListener("resize", read);
+            window.removeEventListener("orientationchange", read);
+          }
+        };
+      }, []);
+      return width;
+    }
+    module2.exports = { useShellWidth, NARROW_BAR };
+  }
+});
+
 // packages/shell/client/display.cjs
 var require_display = __commonJS({
   "packages/shell/client/display.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var variants = require_display_variants();
+    var keyboard2 = require_keyboard();
     var latest = null;
     var QUERIES = null;
     function queries() {
@@ -20751,19 +21682,28 @@ var require_display = __commonJS({
       }
       return { width: element.clientWidth || 0, height: element.clientHeight || 0 };
     }
-    function paint(element, display) {
+    function applyVars(node, display, inset) {
+      if (!node || !node.style || typeof node.style.setProperty !== "function") return;
+      var visible = Math.max(0, Math.round(display.height - (inset || 0)));
+      node.style.setProperty("--wb-vw", display.width + "px");
+      node.style.setProperty("--wb-vh", visible + "px");
+      node.style.setProperty("--wb-ar", String(display.aspect));
+      node.style.setProperty("--wb-safe-top", (display.safe.top || 0) + "px");
+      node.style.setProperty("--wb-safe-right", (display.safe.right || 0) + "px");
+      node.style.setProperty("--wb-safe-bottom", (display.safe.bottom || 0) + "px");
+      node.style.setProperty("--wb-safe-left", (display.safe.left || 0) + "px");
+    }
+    function paint(element, display, viewport) {
       if (!display) return;
       var density = densityOf(display);
+      var inset = viewport && typeof viewport.keyboard === "number" ? viewport.keyboard : keyboard2.current();
       try {
         if (element) {
-          element.style.setProperty("--wb-vw", display.width + "px");
-          element.style.setProperty("--wb-vh", display.height + "px");
-          element.style.setProperty("--wb-ar", String(display.aspect));
-          element.style.setProperty("--wb-safe-top", display.safe.top + "px");
-          element.style.setProperty("--wb-safe-bottom", display.safe.bottom + "px");
+          applyVars(element, display, inset);
           writeFacts(element, display, density);
         }
         if (typeof document !== "undefined" && document.documentElement && document.documentElement !== element) {
+          applyVars(document.documentElement, display, inset);
           writeFacts(document.documentElement, display, density);
         }
       } catch (e) {
@@ -20806,7 +21746,9 @@ var require_display = __commonJS({
         }
         function remeasure() {
           var element = current();
-          var next = variants.describeFromBox(boxOf(element), envFacts());
+          var box = boxOf(element);
+          box = padBox(box, keyboard2.current());
+          var next = variants.describeFromBox(box, envFacts());
           var changed = !latest || variants.displayCacheKey(latest) !== variants.displayCacheKey(next);
           latest = next;
           paint(element, next);
@@ -20859,6 +21801,11 @@ var require_display = __commonJS({
       }, [elementRef]);
       return display;
     }
+    function padBox(box, inset) {
+      if (!box || !inset) return box;
+      if (!box.height) return box;
+      return Object.assign({}, box, { height: box.height + inset });
+    }
     function snapshot() {
       if (latest) return latest;
       return variants.describeFromBox(boxOf(null), envFacts());
@@ -20876,6 +21823,7 @@ var require_display = __commonJS({
       densityOf,
       envFacts,
       boxOf,
+      padBox,
       paint
     };
   }
@@ -20891,6 +21839,7 @@ var require_view_outlet = __commonJS({
     var displayFacts2 = require_display();
     function Slot(props) {
       var root = React.useRef(null), scroll = React.useRef([]);
+      var reshell = props.resolved && props.resolved.id || "default";
       React.useLayoutEffect(function() {
         if (!props.active) return;
         var positions = scroll.current.slice();
@@ -20915,7 +21864,7 @@ var require_view_outlet = __commonJS({
           if (frame !== null) cancelAnimationFrame(frame);
           document.removeEventListener("scroll", remember, true);
         };
-      }, [props.active]);
+      }, [props.active, reshell]);
       var resolved = props.resolved || { id: "default", component: props.view.component };
       var component = typeof resolved.component === "function" ? resolved.component : props.view.component;
       var density = props.view.density || displayFacts2.densityOf(props.display);
@@ -23106,9 +24055,13 @@ var BackupTab = systemTabs.BackupTab;
 var AuditTab = systemTabs.AuditTab;
 var homeCategory = require_home_categories();
 var ViewTabs = require_view_tabs()(react, pickTitle);
+var ViewMenu = require_view_menu().createViewMenu(react, pickTitle);
+var keyboard = require_keyboard();
+var shellBox = require_shell_box();
 var ViewOutlet = require_view_outlet();
 var displayFacts = require_display();
 var hostBoxRef = { current: null };
+var shellBoxRef = { current: null };
 function inventorySnapshot() {
   var contributions = [];
   slotCatalog.slots.forEach(function(slot) {
@@ -23253,6 +24206,8 @@ function SearchPanel(props) {
 function WorkbenchPage(props) {
   var t = props.t;
   displayFacts.useDisplay(hostBoxRef);
+  keyboard.useKeyboardAvoidance();
+  var shellWidth = shellBox.useShellWidth(shellBoxRef);
   var store = useAddonStore();
   var rs = react.useState("home");
   var route = rs[0];
@@ -23322,17 +24277,26 @@ function WorkbenchPage(props) {
     if (v.id === wantedView) activeView = v;
   });
   if (!activeView && viewList.length) activeView = viewList[0];
-  function go(next, params) {
+  var viewAddonId = currentAddon ? currentAddon.id : "";
+  var stableViewProps = react.useMemo(function() {
+    if (!viewAddonId) return null;
+    return { api: apiFor(viewAddonId), lang, addonId: viewAddonId, t, viewParams, onNavigate: navigateView };
+  }, [viewAddonId, lang, t, viewParams, navigateView]);
+  var go = react.useCallback(function(next, params) {
     navigation[1](params || {});
     setRoute(next);
-  }
-  function navigateView(viewId, params) {
-    if (currentAddon && viewList.some(function(v) {
+  }, []);
+  var navRef = react.useRef({ addonId: "", views: [] });
+  var navigateView = react.useCallback(function(viewId, params) {
+    var current = navRef.current;
+    if (current.addonId && current.views.some(function(v) {
       return v.id === viewId;
     })) {
-      go("addon:" + currentAddon.id + ":" + viewId, params);
+      navigation[1](params || {});
+      setRoute("addon:" + current.addonId + ":" + viewId);
     }
-  }
+  }, []);
+  navRef.current = { addonId: currentAddon ? currentAddon.id : "", views: viewList };
   function cardIcon(id, title) {
     var HostIcon = HOST_ICONS.hostIcon(id);
     if (HostIcon) return h(HostIcon, { size: 18, strokeWidth: 1.9, "aria-hidden": "true" });
@@ -23454,25 +24418,35 @@ function WorkbenchPage(props) {
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";
     var addonTitle = pickTitle(currentAddon.title, lang) || pickTitle(activeView && activeView.title, lang) || currentAddon.id;
-    return jsx.jsxs("div", { className: "wb-root wb-immersive", children: [
-      jsx.jsxs("div", { className: "wb-immersive-bar", children: [
+    var narrowBar = shellWidth > 0 && shellWidth < shellBox.NARROW_BAR;
+    var titleShown = narrowBar || shellWidth === 0 || shellWidth >= 760;
+    var barClass = "wb-immersive-bar" + (narrowBar ? " wb-bar-narrow" : "");
+    return jsx.jsxs("div", { className: "wb-root wb-immersive", ref: function(node) {
+      shellBoxRef.current = node;
+    }, children: [
+      jsx.jsxs("div", { className: barClass, children: [
         jsx.jsxs("div", { className: "wb-immersive-left", children: [
-          jsx.jsx("span", { className: "wb-immersive-icon", children: cardIcon(currentAddon.id, addonTitle) }),
+          narrowBar ? null : jsx.jsx("span", { className: "wb-immersive-icon", children: cardIcon(currentAddon.id, addonTitle) }),
           jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
             go("home");
           }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "\u2190" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
-          jsx.jsx(ViewTabs, { views: viewList, activeView, addonId: currentAddon.id, lang, go })
+          narrowBar ? null : jsx.jsx(ViewTabs, { views: viewList, activeView, addonId: currentAddon.id, lang, go })
         ] }),
-        jsx.jsxs("div", { className: "wb-immersive-title", children: [
+        titleShown ? jsx.jsxs("div", { className: "wb-immersive-title", children: [
           jsx.jsx("span", { children: addonTitle }),
-          jsx.jsx("span", { className: "wb-badge", children: "v" + (currentAddon.version || "?") })
-        ] })
+          // 版本徽标在窄档让位：顶栏四项预算是硬约束，版本号不是操作。
+          narrowBar ? null : jsx.jsx("span", { className: "wb-badge", children: "v" + (currentAddon.version || "?") })
+        ] }) : null,
+        // 顶栏主操作位：插件向 view.toolbar 插槽贡献的按钮渲染在这里，宿主不内建业务动作；
+        // 没有贡献者时渲染 null，容器宽度为 0，不占顶栏预算。
+        jsx.jsx("div", { className: "wb-bar-actions", children: jsx.jsx(slotOutlet.Slot, { slot: "view.toolbar", view: { addonId: currentAddon.id, viewId: activeView ? activeView.id : "" }, lang, t, ownerId: currentAddon.id }) }),
+        narrowBar ? jsx.jsx(ViewMenu, { views: viewList, activeView, addonId: currentAddon.id, lang, t, go }) : null
       ] }),
       jsx.jsxs("div", { className: "wb-immersive-main", ref: function(node) {
         hostBoxRef.current = node;
       }, children: [
         jsx.jsxs("div", { className: "wb-inner wb-wide wb-view", children: [
-          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
+          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: stableViewProps || { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
         ] })
       ] })
     ] });

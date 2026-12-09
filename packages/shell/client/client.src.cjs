@@ -458,11 +458,19 @@ var BackupTab = systemTabs.BackupTab;
 var AuditTab = systemTabs.AuditTab;
 var homeCategory = require("./home-categories.cjs");
 var ViewTabs = require("./view-tabs.cjs")(react, pickTitle);
+// 窄档视图入口：宽 < 520 时页签收进顶栏的「⋯」，与第 6 条的顶栏预算共用同一个容器。
+var ViewMenu = require("./view-menu.cjs").createViewMenu(react, pickTitle);
+// 键盘避让：visualViewport 量出的键盘高度只压主区，顶栏与底部操作条不动（见 keyboard.cjs）。
+var keyboard = require("./keyboard.cjs");
+// 顶栏宽度：决定页签是否收进「⋯」，量的是壳层容器而不是屏幕（见 shell-box.cjs）。
+var shellBox = require("./shell-box.cjs");
 var ViewOutlet = require("./view-outlet.cjs");
 // 设备能力描述符：量可用区域并写 CSS 上下文（见 display.cjs 与 61 方案 §5.1）。
 var displayFacts = require("./display.cjs");
 // 视图容器盒的落点：view-outlet 通过它量宽高，宿主不猜视口。
 var hostBoxRef = { current: null };
+// 壳层整屏盒（顶栏 + 主区）：只给壳层自己量顶栏宽度用，不下发给插件。
+var shellBoxRef = { current: null };
 /**
  * 视图注册总览页的数据快照：把四处来源拼成一份可直接渲染的对象。
  * 这里只读注册表与当前设备事实，不挂载任何插件视图——挂载会打真实请求，
@@ -592,8 +600,12 @@ function WorkbenchPage(props) {
   var t = props.t;
   // 外壳也订阅一次描述符：宿主自己的页面（首页、插件、审计……）不经过视图出口，
   // 但它们的窄档样式同样靠 data-wb-lt*/data-wb-compact 生效，所以阶梯属性必须
-  // 在进入工作台时就写好，不能等某个插件视图挂载。返回值这里不用。
+  // 在进入工作台时就写好，不能等某个插件视图挂载。返回值壳层这里不用（顶栏宽度另量）。
   displayFacts.useDisplay(hostBoxRef);
+  // 键盘弹起只改 CSS 变量 --wb-kb：顶栏与底部操作条不动，只有主区与它里面的滚动槽变矮。
+  keyboard.useKeyboardAvoidance();
+  // 顶栏宽度：宽 < 520 时视图页签收进「⋯」（见 view-menu.cjs 的说明）。
+  var shellWidth = shellBox.useShellWidth(shellBoxRef);
   var store = useAddonStore();
   var rs = react.useState("home"); var route = rs[0]; var setRoute = rs[1];
   var navigation = react.useState({}); var viewParams = navigation[0];
@@ -654,13 +666,31 @@ function WorkbenchPage(props) {
   var activeView = null;
   viewList.forEach(function (v) { if (v.id === wantedView) activeView = v; });
   if (!activeView && viewList.length) activeView = viewList[0];
+  // 视图 props 的身份只在「真的该重新取数」时变：换插件、换语言、换视图参数。
+  // 尺寸/朝向/键盘变化不在依赖里——旋转与拖动窗口只换壳，不重挂数据层。
+  var viewAddonId = currentAddon ? currentAddon.id : "";
+  var stableViewProps = react.useMemo(function () {
+    if (!viewAddonId) return null;
+    return { api: apiFor(viewAddonId), lang: lang, addonId: viewAddonId, t: t, viewParams: viewParams, onNavigate: navigateView };
+  }, [viewAddonId, lang, t, viewParams, navigateView]);
 
-  function go(next, params) { navigation[1](params || {}); setRoute(next); }
-  function navigateView(viewId, params) {
-    if (currentAddon && viewList.some(function (v) { return v.id === viewId; })) {
-      go("addon:" + currentAddon.id + ":" + viewId, params);
+  // 导航句柄用 useCallback 固定引用：旋转屏幕、键盘弹起、窗口拖动时宿主会重渲染，
+  // 视图 props 若每次都换新对象，插件里以 props 为依赖的取数 effect 就会重发请求。
+  var go = react.useCallback(function (next, params) {
+    navigation[1](params || {});
+    setRoute(next);
+  }, []);
+  // 视图内跳转：闭包每次渲染重建，但经 ref 读当前插件与视图表，引用始终不变。
+  var navRef = react.useRef({ addonId: "", views: [] });
+  var navigateView = react.useCallback(function (viewId, params) {
+    var current = navRef.current;
+    if (current.addonId && current.views.some(function (v) { return v.id === viewId; })) {
+      navigation[1](params || {});
+      setRoute("addon:" + current.addonId + ":" + viewId);
     }
-  }
+  }, []);
+  // 把当前插件与视图表交给稳定的跳转句柄（闭包每次重建，引用不变）。
+  navRef.current = { addonId: currentAddon ? currentAddon.id : "", views: viewList };
   /** 图标兜底顺序：宿主内建表 → 插件注册表 → 标题首字符（最后一级只是防空白）。 */
   function cardIcon(id, title) {
     var HostIcon = HOST_ICONS.hostIcon(id);
@@ -762,24 +792,35 @@ function WorkbenchPage(props) {
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";
     var addonTitle = pickTitle(currentAddon.title, lang) || pickTitle(activeView && activeView.title, lang) || currentAddon.id;
-    return jsx.jsxs("div", { className: "wb-root wb-immersive", children: [
-      jsx.jsxs("div", { className: "wb-immersive-bar", children: [
+    // 顶栏形态（由壳层宽度决定，不写进 @media）：
+    //   < 520（61 号的 narrow 档）页签收进「⋯」，顶栏只剩 返回 / 标题 / 主操作 / 「⋯」；
+    //   520–759 页签还放得下，标题退让；≥ 760 标题与页签同一行。
+    var narrowBar = shellWidth > 0 && shellWidth < shellBox.NARROW_BAR;
+    var titleShown = narrowBar || shellWidth === 0 || shellWidth >= 760;
+    var barClass = "wb-immersive-bar" + (narrowBar ? " wb-bar-narrow" : "");
+    return jsx.jsxs("div", { className: "wb-root wb-immersive", ref: function (node) { shellBoxRef.current = node; }, children: [
+      jsx.jsxs("div", { className: barClass, children: [
         jsx.jsxs("div", { className: "wb-immersive-left", children: [
-          jsx.jsx("span", { className: "wb-immersive-icon", children: cardIcon(currentAddon.id, addonTitle) }),
+          narrowBar ? null : jsx.jsx("span", { className: "wb-immersive-icon", children: cardIcon(currentAddon.id, addonTitle) }),
           jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function () { go("home"); }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }),jsx.jsx("span", { className: "wb-back-label", children: t("back_home") }),] }),
-          jsx.jsx(ViewTabs, { views: viewList, activeView: activeView, addonId: currentAddon.id, lang: lang, go: go }),
+          narrowBar ? null : jsx.jsx(ViewTabs, { views: viewList, activeView: activeView, addonId: currentAddon.id, lang: lang, go: go }),
         ] }),
-        jsx.jsxs("div", { className: "wb-immersive-title", children: [
+        titleShown ? jsx.jsxs("div", { className: "wb-immersive-title", children: [
           jsx.jsx("span", { children: addonTitle }),
-          jsx.jsx("span", { className: "wb-badge", children: "v" + (currentAddon.version || "?") }),
-        ] }),
+          // 版本徽标在窄档让位：顶栏四项预算是硬约束，版本号不是操作。
+          narrowBar ? null : jsx.jsx("span", { className: "wb-badge", children: "v" + (currentAddon.version || "?") }),
+        ] }) : null,
+        // 顶栏主操作位：插件向 view.toolbar 插槽贡献的按钮渲染在这里，宿主不内建业务动作；
+        // 没有贡献者时渲染 null，容器宽度为 0，不占顶栏预算。
+        jsx.jsx("div", { className: "wb-bar-actions", children: jsx.jsx(slotOutlet.Slot, { slot: "view.toolbar", view: { addonId: currentAddon.id, viewId: activeView ? activeView.id : "" }, lang: lang, t: t, ownerId: currentAddon.id }) }),
+        narrowBar ? jsx.jsx(ViewMenu, { views: viewList, activeView: activeView, addonId: currentAddon.id, lang: lang, t: t, go: go }) : null,
       ] }),
       jsx.jsxs("div", { className: "wb-immersive-main", ref: function (node) { hostBoxRef.current = node; }, children: [
         jsx.jsxs("div", { className: "wb-inner wb-wide wb-view", children: [
           currentAddon.error
             ? jsx.jsx(AddonErrorPanel, { api: api, addon: currentAddon, t: t })
             : canRender
-              ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: { api: apiFor(currentAddon.id), lang: lang, addonId: currentAddon.id, t: t, viewParams: viewParams, onNavigate: navigateView } }, currentAddon.id)
+              ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: stableViewProps || { api: apiFor(currentAddon.id), lang: lang, addonId: currentAddon.id, t: t, viewParams: viewParams, onNavigate: navigateView } }, currentAddon.id)
               : !viewList.length
                 ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) })
                 : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " · " + lastAddonError : t("addon_loading") }) }) }),
