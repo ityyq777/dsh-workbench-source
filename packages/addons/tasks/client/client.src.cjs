@@ -41,7 +41,10 @@
 
   var icons = require("./ui/icons.cjs"), ICONS = icons.ICONS, Icon = icons.Icon;
   var createOverlay = require("../../lib/overlay.cjs");
-  var workspaceView = require("./views/workspace-view.cjs")({ React: React, Icon: Icon, createOverlay: createOverlay });
+  // 工作区文案只此一份：宽档与窄壳都从 views/workspace/copy.cjs 取，视图内不再 require 业务文件。
+  var WorkspaceCopy = require("./views/workspace/copy.cjs");
+  var workspaceView = require("./views/workspace-view.cjs")({ React: React, Icon: Icon, createOverlay: createOverlay, copy: WorkspaceCopy });
+  // 工作区窄档壳：列表主平面 + 整屏详情/表单面板（见 views/workspace/narrow-shell.cjs 文件头）。
   // 标签页标题左侧图标：宿主统一按 size 14 渲染，两边都传 14 兜底。
   function tabIcon(name) { return function TasksTabIcon() { return React.createElement(Icon, { name: name, size: 14 }); }; }
 
@@ -69,6 +72,7 @@
   // 避免只在某个视图里 <style> 注入、其他入口退回浏览器默认按钮。
   // 抽到 ui/inject-css.cjs 是因为插槽贡献组件渲染在别的插件界面里，也要能自己保证样式到位。
   var injectCss = require("./ui/inject-css.cjs");
+  var WorkspaceNarrowView = require("./views/workspace/narrow-shell.cjs")({ React: React, Icon: Icon, injectCss: injectCss });
 
   function cx() {
     return Array.prototype.filter.call(arguments, Boolean).join(" ");
@@ -376,13 +380,20 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
   // 六个壳各自独立成文件、各自组状态与布局：宿主只挂命中那一个，
   // 所以不能像此前那样在入口里按 variant 再分叉挑壳（审计会判 VIEW_VARIANT_SHARED_COMPONENT）。
   // 宽档（桌面）不声明变体，直接回落到 views[].component 的 TasksWideView。
+  // 窄屏形态件要的两样东西：宿主插槽（详情「来源」段）与共享弹层集合。
+  // 弹层集合与宽档同一份，窄档弹窗只在 m.compact 下换成整屏 sheet，不另写一套。
+  tasksViewDeps.Slot = host.Slot;
+  tasksViewDeps.renderOverlays = require("./views/layouts/tasks-overlays.cjs")(tasksViewDeps);
+
   var TasksWideView = require("./views/tasks-view.cjs")(tasksViewDeps);
-  var TasksMidView = require("./views/shells/mid-shell.cjs")(tasksViewDeps);
+  var TasksPadView = require("./views/shells/pad-shell.cjs")(tasksViewDeps);
   var TasksCompactView = require("./views/shells/compact-shell.cjs")(tasksViewDeps);
   var TasksNarrowView = require("./views/shells/narrow-shell.cjs")(tasksViewDeps);
   var TasksShortView = require("./views/shells/short-shell.cjs")(tasksViewDeps);
-  var TasksOrgCompactView = require("./views/shells/org-compact-shell.cjs")(tasksViewDeps);
   var TimelineView = require("./views/timeline-view.cjs")({ React: React, COPY: COPY, injectCss: injectCss, statusInfo: statusInfo, configClient: configClient, CFG_FALLBACK: CFG_FALLBACK, TaskItem: TaskItem, EditModal: EditModal, DoneModal: DoneModal, TimelineModal: TimelineModal, CreateModal: CreateModal });
+  // 时间线窄档壳：宽档是「左列表 + 右成员」两列工作台，窄屏一列放不下，拆成
+  // 列表主平面 + 整屏成员面板（见 views/timeline/narrow-shell.cjs 文件头）。
+  var TimelineNarrowView = require("./views/timeline/narrow-shell.cjs")({ React: React, COPY: COPY, statusInfo: statusInfo, Icon: Icon, injectCss: injectCss });
 
   host.registerAddon({
     id: "wb-addon-tasks",
@@ -407,28 +418,34 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
       {
         id: "tasks", icon: tabIcon("list"), title: { zh: "记录", en: "Records" }, component: TasksWideView,
         // 形态声明：一个尺寸段一个独立壳，命中哪个就只挂哪个（宿主不会同时挂两个）。
-        // 声明顺序即同分优先级（后写者胜），所以宽度档按「宽 → 窄」写，最后才是矮屏档：
-        //   390/320/500 → narrow；673 → compact；834（竖持平板，coarse）→ mid；
-        //   1112×834（横持平板，coarse）→ org-compact；844×390 与 1280×520 → short；
-        //   1280 及以上 → 不声明，回落 TasksWideView。
+        // 五档收敛成四档，每一档都有自己的结构，不留「只改行高」的空壳：
+        //   pad   三栏（左目录/中列表/右详情）—— 760–899 与粗指针平板，合并原 mid 与 org-compact；
+        //   narrow 单任务流 —— ≤519，一屏一件事；
+        //   compact 双层列表（分组 + 行内摘要）—— 520–759；
+        //   short  短屏网格压缩 —— maxHeight≤560，结构与单任务流一致、列数交给 CSS auto-fill。
+        // 具体度相同时后写者胜，所以顺序是 pad → narrow → compact → short：
+        //   390/320 → narrow；500×1200 → compact；834 与 1112×834 → pad；
+        //   844×390 与 1280×520 → short；1280 及以上 → 不声明，回落 TasksWideView。
         // 阈值只在这里出现一次；各壳内不读宽度、不量容器，结构差异写在壳自己的类名上。
         display: [
-          { id: "org-compact", when: { pointer: "coarse" }, component: TasksOrgCompactView },
-          { id: "mid", when: { maxWidth: 899 }, component: TasksMidView },
+          { id: "pad", when: { any: [{ maxWidth: 899 }, { all: [{ pointer: "coarse" }, { minWidth: 900 }] }] }, component: TasksPadView },
+          // 宽度组按「同分后写者胜」降序书写：760–899 写 pad、520–759 写 compact、≤519 写 narrow，
+          // 三档都命中时最窄的那条最后落笔，避免 390 宽被 759 的分组抢走。
           { id: "compact", when: { maxWidth: 759 }, component: TasksCompactView },
           { id: "narrow", when: { maxWidth: 519 }, component: TasksNarrowView },
           { id: "short", when: { maxHeight: 560 }, component: TasksShortView },
         ],
       },
-      // TODO(69§9)：时间线/工作区两视图仍是「假 compact」——display 的 compact 与兜底指向同一
-      // 组件（结构分支藏在视图内 DV.isCompact + .wbt-compact 类里）。本轮范围只做统计页四壳；
-      // 这两处若原样保留会被 pnpm audit:variants 判红，处理方式是删掉假变体、只留组件自身内部
-      // 仍有效的 isCompact 皮肤收口（.wbt-compact 类规则不动），待下轮按同口径拆独立壳后恢复声明。
+      // 时间线/工作区窄档（≤519）各有一个独立壳：宽档是两列/多列工作台，单列放不下两件事，
+      // 窄档改成「列表主平面 + 整屏面板」。520–899 仍走同一宽壳里的 display.isCompact 收口
+      // （结构只差层叠，不另立壳），避免为「只改间距」造空壳。
       {
         id: "timeline", icon: tabIcon("timeline"), title: { zh: "时间线", en: "Timeline" }, component: TimelineView,
+        display: [{ id: "narrow", when: { maxWidth: 519 }, component: TimelineNarrowView }],
       },
       {
         id: "workspace", icon: tabIcon("folder"), title: { zh: "工作区", en: "Workspaces" }, component: workspaceView.WorkspaceView,
+        display: [{ id: "narrow", when: { maxWidth: 519 }, component: WorkspaceNarrowView }],
       },
     ],
   });

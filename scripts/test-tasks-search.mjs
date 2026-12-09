@@ -64,7 +64,7 @@ const lum = hex => hex.match(/../g).map(x => parseInt(x, 16) / 255).map(x => x <
 const contrast = (lum(color('--wbt-hit-bg')) + .05) / (lum(color('--wbt-hit-fg')) + .05);
 assert.ok(contrast >= 4.5);
 assert.ok(css.includes('.wbt-root .wbt-item.closed:has(mark.wbt-hit){opacity:1}'));
-const entry = ['tasks-view.cjs','layouts/tasks-state.cjs','layouts/tasks-wide-layout.cjs','layouts/tasks-compact-view.cjs'].map(f => readFileSync('packages/addons/tasks/client/views/' + f, 'utf8')).join('\n');
+const entry = ['tasks-view.cjs','layouts/tasks-state.cjs','layouts/tasks-wide-layout.cjs','narrow/flow-kit.cjs','narrow/panels.cjs'].map(f => readFileSync('packages/addons/tasks/client/views/' + f, 'utf8')).join('\n');
 assert.ok(entry.includes('keyword: titleKey.trim()'), 'highlight follows submitted search, not draft');
 const home = mkdtempSync(join(tmpdir(), 'wb-search-')); process.env.WB_HOME = home;
 const cleanups = []; let host;

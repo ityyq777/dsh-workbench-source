@@ -121,7 +121,7 @@ function loadView(React) {
     },
   );
   const createOverlay = require('../packages/addons/lib/overlay.cjs');
-  return mod.exports({ React, createOverlay }).WorkspaceView;
+  return mod.exports({ React, createOverlay, copy: require('../packages/addons/tasks/client/views/workspace/copy.cjs') }).WorkspaceView;
 }
 
 const kids = (node) => {

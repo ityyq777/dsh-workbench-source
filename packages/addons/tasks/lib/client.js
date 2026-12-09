@@ -626,6 +626,9 @@ var require_charts = __commonJS({
         // 窄档按列裁剪：统计页的两张排行/明细表在窄档只保留主列与关键数值列。
         // 收哪些列属于结构差异，跟着变体类名走，剩下的纯像素收窄仍按宽度。
         ".wbt-stats-compact .@-table .wbt-c-total, .wbt-stats-compact .@-table .wbt-c-open, .wbt-stats-compact .@-table .wbt-c-difficulty, .wbt-stats-compact .@-table .wbt-c-tabletitle, .wbt-stats-narrow .@-table .wbt-c-total, .wbt-stats-narrow .@-table .wbt-c-open, .wbt-stats-narrow .@-table .wbt-c-difficulty, .wbt-stats-narrow .@-table .wbt-c-tabletitle{display:none}",
+        // 窄档不出需要横向滚动的表格：允许表头折行、取消只读表的横滚容器。
+        ".wbt-stats-narrow .@-table-scroll,.wbt-stats-compact .@-table-scroll{overflow-x:visible}",
+        ".wbt-stats-narrow .@-table th,.wbt-stats-compact .@-table th{white-space:normal}",
         ":where([data-wb-lt600]) .@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) .@-table .wbt-table-link{white-space:normal;text-align:left}",
         ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
         ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
@@ -639,6 +642,8 @@ var require_charts = __commonJS({
         /* 卡片跨列与 KPI 排布由窄档壳类名承担（.wbt-stats-compact/.wbt-stats-narrow），媒体查询只留字号与高度这类像素细节。 */
         ".wbt-stats-compact .@-scard,.wbt-stats-compact .@-span-3,.wbt-stats-compact .@-span-4,.wbt-stats-compact .@-span-6,.wbt-stats-compact .@-span-8,.wbt-stats-narrow .@-scard,.wbt-stats-narrow .@-span-3,.wbt-stats-narrow .@-span-4,.wbt-stats-narrow .@-span-6,.wbt-stats-narrow .@-span-8{grid-column:auto}",
         ".wbt-stats-compact .@-kpis,.wbt-stats-compact .@-kpis-main,.wbt-stats-compact .@-kpis-sub,.wbt-stats-narrow .@-kpis,.wbt-stats-narrow .@-kpis-main,.wbt-stats-narrow .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
+        // 两列排布下 KPI 常是奇数个：末张独占整行，避免右下角留一块空洞。
+        ".wbt-stats-compact .@-kpis > *:last-child:nth-child(odd),.wbt-stats-narrow .@-kpis > *:last-child:nth-child(odd){grid-column:1/-1}",
         ".@-stats-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
         ":where([data-wb-lt600]) .@-stats{padding-bottom:16px;gap:14px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-lg .@-kpi-v{font-size:24px}:where([data-wb-lt600]) .@-kpi-sm .@-kpi-v{font-size:18px}",
         "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}",
@@ -663,6 +668,7 @@ var require_charts = __commonJS({
           return n !== null && n !== void 0 && n !== false;
         }) : body;
         if (Array.isArray(list) && !list.length) return null;
+        if (props.bare) return h("section", { className: prefix + "-sect" }, h("div", { className: prefix + "-sect-body" }, list));
         return h(
           "section",
           { className: prefix + "-sect", "aria-label": props.title },
@@ -3685,6 +3691,8 @@ var require_narrow_shell = __commonJS({
           toolbarMode: "panel",
           inlineNodePicker: false,
           layoutTag: "narrow",
+          // 窄档图表逐项展开：正文只留今日与健康度，其余四个分析分区收成折叠头。
+          foldSections: true,
           openFilters
         }
       }));
@@ -3725,6 +3733,22 @@ var require_wide_shell = __commonJS({
     module2.exports = function TasksStatsWideShell(props) {
       return statsView.TasksStatsBody(Object.assign({}, props, { shellOpts: {} }));
     };
+  }
+});
+
+// wb-shared:disclosure
+var require_disclosure = __commonJS({
+  "wb-shared:disclosure"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["disclosure"];
   }
 });
 
@@ -4159,6 +4183,16 @@ var require_stats = __commonJS({
         return { key, label: t["range" + (key === "all" ? "All" : key.replace("d", ""))] };
       });
       var opts = props.shellOpts || {};
+      var Disclosure = null;
+      function part(key, title, note, body) {
+        if (!opts.foldSections) return h(ch.Section, { key, title, note }, body);
+        if (!Disclosure) Disclosure = require_disclosure().createDisclosure(React).Disclosure;
+        return h(
+          Disclosure,
+          { key, title, meta: note, className: "wbt-fold", attrs: { "data-section": key } },
+          h(ch.Section, { bare: true }, body)
+        );
+      }
       var children = [];
       var totals = data ? data.totals || {} : {};
       var rates = data ? data.rates || {} : {};
@@ -4219,7 +4253,7 @@ var require_stats = __commonJS({
           ));
         }
         activity.push(h(Heatmap, { key: "heatmap", api, lang, active: props.active, nodeId, onNavigate: props.onNavigate }));
-        children.push(h(ch.Section, { key: "activity", title: t.secActivity, note: t.secActivityNote }, activity));
+        children.push(part("activity", t.secActivity, t.secActivityNote, activity));
         var dist = [];
         if (sectionOn("status")) {
           var statusData = (b.status || []).filter(function(s) {
@@ -4292,7 +4326,7 @@ var require_stats = __commonJS({
             )
           ));
         }
-        children.push(h(ch.Section, { key: "distribution", title: t.secDist, note: t.secDistNote }, dist));
+        children.push(part("distribution", t.secDist, t.secDistNote, dist));
         var risk = [];
         if (sectionOn("aging")) {
           risk.push(h(
@@ -4317,7 +4351,7 @@ var require_stats = __commonJS({
             }))
           ));
         }
-        children.push(h(ch.Section, { key: "risk", title: t.secRisk, note: t.secRiskNote }, risk));
+        children.push(part("risk", t.secRisk, t.secRiskNote, risk));
         var rank = [];
         if (sectionOn("tables")) {
           rank.push(h(
@@ -4383,7 +4417,7 @@ var require_stats = __commonJS({
             })
           ));
         }
-        children.push(h(ch.Section, { key: "rank", title: t.secRank, note: t.secRankNote }, rank));
+        children.push(part("rank", t.secRank, t.secRankNote, rank));
         if (sectionOn("timeline")) {
           children.push(h(TimelineSection, { key: "timeline", api, lang, active: props.active, ch }));
         }
@@ -4999,6 +5033,106 @@ var require_overlay = __commonJS({
   }
 });
 
+// packages/addons/tasks/client/views/workspace/copy.cjs
+var require_copy2 = __commonJS({
+  "packages/addons/tasks/client/views/workspace/copy.cjs"(exports2, module2) {
+    "use strict";
+    var COPY = {
+      zh: {
+        title: "\u5DE5\u4F5C\u533A",
+        hint: "\u76EE\u5F55\u53EA\u4FDD\u5B58\u4E0E\u56DE\u663E\uFF0C\u4E0D\u6821\u9A8C\u662F\u5426\u5B58\u5728\uFF1B\u4EFB\u52A1\u6570\u53EF\u70B9\u5F00\u8BB0\u5F55\u9875",
+        create: "\u65B0\u5EFA\u5DE5\u4F5C\u533A",
+        search: "\u641C\u7D22\u6807\u9898\u3001\u6807\u8BC6\u3001\u76EE\u5F55\u4E0E\u63CF\u8FF0",
+        refresh: "\u5237\u65B0",
+        count: function(n) {
+          return "\u5171 " + n + " \u4E2A";
+        },
+        match: function(n) {
+          return "\u5339\u914D " + n + " \u4E2A";
+        },
+        tasks: function(n) {
+          return n + " \u4E2A\u4EFB\u52A1";
+        },
+        noDir: "\u672A\u8BBE\u7F6E\u76EE\u5F55",
+        edit: "\u7F16\u8F91",
+        del: "\u5220\u9664",
+        cancel: "\u53D6\u6D88",
+        confirm: "\u786E\u8BA4\u5220\u9664",
+        empty: "\u8FD8\u6CA1\u6709\u5DE5\u4F5C\u533A\u3002\u65B0\u5EFA\u4E00\u4E2A\uFF0C\u5C31\u80FD\u5728\u4EFB\u52A1\u91CC\u5173\u8054\u672C\u673A\u4F1A\u8BDD\u76EE\u5F55\u3002",
+        noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u5DE5\u4F5C\u533A\u3002",
+        loading: "\u6B63\u5728\u8BFB\u53D6\u5DE5\u4F5C\u533A\u2026",
+        error: "\u5DE5\u4F5C\u533A\u52A0\u8F7D\u5931\u8D25",
+        retry: "\u91CD\u8BD5",
+        formCreate: "\u65B0\u5EFA\u5DE5\u4F5C\u533A",
+        formEdit: "\u7F16\u8F91\u5DE5\u4F5C\u533A",
+        fTitle: "\u6807\u9898 *",
+        fName: "\u6807\u8BC6\uFF08\u53EF\u7A7A\uFF09",
+        fDir: "\u76EE\u5F55\uFF08\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u53EF\u7A7A\uFF09",
+        fDesc: "\u63CF\u8FF0\uFF08\u53EF\u7A7A\uFF09",
+        save: "\u4FDD\u5B58",
+        titleRequired: "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A",
+        dirInvalid: "\u76EE\u5F55\u5FC5\u987B\u662F\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF08/ \u6216 X:\\\uFF09",
+        created: "\u5DF2\u521B\u5EFA\u5DE5\u4F5C\u533A",
+        updated: "\u5DF2\u66F4\u65B0\u5DE5\u4F5C\u533A",
+        removed: "\u5DF2\u5220\u9664\u5DE5\u4F5C\u533A",
+        deleteWithTasks: function(title, n) {
+          return "\u5220\u9664\u300C" + title + "\u300D\uFF1F\u5B83\u5173\u8054\u4E86 " + n + " \u4E2A\u4EFB\u52A1\uFF0C\u5220\u9664\u540E\u8FD9\u4E9B\u4EFB\u52A1\u4F1A\u89E3\u9664\u5173\u8054\uFF0C\u4EFB\u52A1\u672C\u8EAB\u4E0D\u4F1A\u88AB\u5220\u9664\u3002";
+        },
+        deletePlain: function(title) {
+          return "\u5220\u9664\u300C" + title + "\u300D\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002";
+        },
+        openTasks: "\u5728\u8BB0\u5F55\u9875\u67E5\u770B\u8BE5\u5DE5\u4F5C\u533A\u7684\u4EFB\u52A1"
+      },
+      en: {
+        title: "Workspaces",
+        hint: "Directories are displayed only, never checked; click a task count to open Records",
+        create: "New workspace",
+        search: "Search title, name, directory and description",
+        refresh: "Refresh",
+        count: function(n) {
+          return n + (n === 1 ? " workspace" : " workspaces");
+        },
+        match: function(n) {
+          return n + " match" + (n === 1 ? "" : "es");
+        },
+        tasks: function(n) {
+          return n + (n === 1 ? " task" : " tasks");
+        },
+        noDir: "No directory",
+        edit: "Edit",
+        del: "Delete",
+        cancel: "Cancel",
+        confirm: "Confirm delete",
+        empty: "No workspaces yet. Create one to link local session directories to tasks.",
+        noMatch: "No matching workspaces.",
+        loading: "Loading workspaces\u2026",
+        error: "Failed to load workspaces",
+        retry: "Retry",
+        formCreate: "New workspace",
+        formEdit: "Edit workspace",
+        fTitle: "Title *",
+        fName: "Name (optional)",
+        fDir: "Directory (absolute local path, optional)",
+        fDesc: "Description (optional)",
+        save: "Save",
+        titleRequired: "Title is required",
+        dirInvalid: "Directory must be an absolute local path (/ or X:\\)",
+        created: "Workspace created",
+        updated: "Workspace updated",
+        removed: "Workspace deleted",
+        deleteWithTasks: function(title, n) {
+          return 'Delete "' + title + '"? ' + n + " task(s) will be unlinked; the tasks themselves are kept.";
+        },
+        deletePlain: function(title) {
+          return 'Delete "' + title + '"? This cannot be undone.';
+        },
+        openTasks: "Open the tasks of this workspace in Records"
+      }
+    };
+    module2.exports = COPY;
+  }
+});
+
 // wb-shared:display-variants
 var require_display_variants = __commonJS({
   "wb-shared:display-variants"(exports2, module2) {
@@ -5036,98 +5170,7 @@ var require_workspace_view = __commonJS({
       function icon(name, size) {
         return Icon2 ? h(Icon2, { name, size: size || 13 }) : null;
       }
-      var COPY = {
-        zh: {
-          title: "\u5DE5\u4F5C\u533A",
-          hint: "\u76EE\u5F55\u53EA\u4FDD\u5B58\u4E0E\u56DE\u663E\uFF0C\u4E0D\u6821\u9A8C\u662F\u5426\u5B58\u5728\uFF1B\u4EFB\u52A1\u6570\u53EF\u70B9\u5F00\u8BB0\u5F55\u9875",
-          create: "\u65B0\u5EFA\u5DE5\u4F5C\u533A",
-          search: "\u641C\u7D22\u6807\u9898\u3001\u6807\u8BC6\u3001\u76EE\u5F55\u4E0E\u63CF\u8FF0",
-          refresh: "\u5237\u65B0",
-          count: function(n) {
-            return "\u5171 " + n + " \u4E2A";
-          },
-          match: function(n) {
-            return "\u5339\u914D " + n + " \u4E2A";
-          },
-          tasks: function(n) {
-            return n + " \u4E2A\u4EFB\u52A1";
-          },
-          noDir: "\u672A\u8BBE\u7F6E\u76EE\u5F55",
-          edit: "\u7F16\u8F91",
-          del: "\u5220\u9664",
-          cancel: "\u53D6\u6D88",
-          confirm: "\u786E\u8BA4\u5220\u9664",
-          empty: "\u8FD8\u6CA1\u6709\u5DE5\u4F5C\u533A\u3002\u65B0\u5EFA\u4E00\u4E2A\uFF0C\u5C31\u80FD\u5728\u4EFB\u52A1\u91CC\u5173\u8054\u672C\u673A\u4F1A\u8BDD\u76EE\u5F55\u3002",
-          noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u5DE5\u4F5C\u533A\u3002",
-          loading: "\u6B63\u5728\u8BFB\u53D6\u5DE5\u4F5C\u533A\u2026",
-          error: "\u5DE5\u4F5C\u533A\u52A0\u8F7D\u5931\u8D25",
-          retry: "\u91CD\u8BD5",
-          formCreate: "\u65B0\u5EFA\u5DE5\u4F5C\u533A",
-          formEdit: "\u7F16\u8F91\u5DE5\u4F5C\u533A",
-          fTitle: "\u6807\u9898 *",
-          fName: "\u6807\u8BC6\uFF08\u53EF\u7A7A\uFF09",
-          fDir: "\u76EE\u5F55\uFF08\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u53EF\u7A7A\uFF09",
-          fDesc: "\u63CF\u8FF0\uFF08\u53EF\u7A7A\uFF09",
-          save: "\u4FDD\u5B58",
-          titleRequired: "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A",
-          dirInvalid: "\u76EE\u5F55\u5FC5\u987B\u662F\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF08/ \u6216 X:\\\uFF09",
-          created: "\u5DF2\u521B\u5EFA\u5DE5\u4F5C\u533A",
-          updated: "\u5DF2\u66F4\u65B0\u5DE5\u4F5C\u533A",
-          removed: "\u5DF2\u5220\u9664\u5DE5\u4F5C\u533A",
-          deleteWithTasks: function(title, n) {
-            return "\u5220\u9664\u300C" + title + "\u300D\uFF1F\u5B83\u5173\u8054\u4E86 " + n + " \u4E2A\u4EFB\u52A1\uFF0C\u5220\u9664\u540E\u8FD9\u4E9B\u4EFB\u52A1\u4F1A\u89E3\u9664\u5173\u8054\uFF0C\u4EFB\u52A1\u672C\u8EAB\u4E0D\u4F1A\u88AB\u5220\u9664\u3002";
-          },
-          deletePlain: function(title) {
-            return "\u5220\u9664\u300C" + title + "\u300D\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002";
-          },
-          openTasks: "\u5728\u8BB0\u5F55\u9875\u67E5\u770B\u8BE5\u5DE5\u4F5C\u533A\u7684\u4EFB\u52A1"
-        },
-        en: {
-          title: "Workspaces",
-          hint: "Directories are displayed only, never checked; click a task count to open Records",
-          create: "New workspace",
-          search: "Search title, name, directory and description",
-          refresh: "Refresh",
-          count: function(n) {
-            return n + (n === 1 ? " workspace" : " workspaces");
-          },
-          match: function(n) {
-            return n + " match" + (n === 1 ? "" : "es");
-          },
-          tasks: function(n) {
-            return n + (n === 1 ? " task" : " tasks");
-          },
-          noDir: "No directory",
-          edit: "Edit",
-          del: "Delete",
-          cancel: "Cancel",
-          confirm: "Confirm delete",
-          empty: "No workspaces yet. Create one to link local session directories to tasks.",
-          noMatch: "No matching workspaces.",
-          loading: "Loading workspaces\u2026",
-          error: "Failed to load workspaces",
-          retry: "Retry",
-          formCreate: "New workspace",
-          formEdit: "Edit workspace",
-          fTitle: "Title *",
-          fName: "Name (optional)",
-          fDir: "Directory (absolute local path, optional)",
-          fDesc: "Description (optional)",
-          save: "Save",
-          titleRequired: "Title is required",
-          dirInvalid: "Directory must be an absolute local path (/ or X:\\)",
-          created: "Workspace created",
-          updated: "Workspace updated",
-          removed: "Workspace deleted",
-          deleteWithTasks: function(title, n) {
-            return 'Delete "' + title + '"? ' + n + " task(s) will be unlinked; the tasks themselves are kept.";
-          },
-          deletePlain: function(title) {
-            return 'Delete "' + title + '"? This cannot be undone.';
-          },
-          openTasks: "Open the tasks of this workspace in Records"
-        }
-      };
+      var COPY = deps.copy;
       var CSS = [
         /* 窄档：卡片单列铺满，操作按钮整行靠右，长标题换行不截断。 */
         ".wbt-compact .wbt-ws-row{flex-direction:column;align-items:stretch;gap:10px}",
@@ -5490,150 +5533,173 @@ var require_scroll_strip = __commonJS({
   }
 });
 
-// packages/addons/tasks/client/ui/compact-styles.cjs
-var require_compact_styles = __commonJS({
-  "packages/addons/tasks/client/ui/compact-styles.cjs"(exports2, module2) {
+// packages/addons/tasks/client/ui/narrow-v2-styles.cjs
+var require_narrow_v2_styles = __commonJS({
+  "packages/addons/tasks/client/ui/narrow-v2-styles.cjs"(exports2, module2) {
     "use strict";
-    module2.exports = [
-      // ── 屏骨架：屏自己是一列，中间那段是唯一滚动区，底条由 flex 压到底 ─────────────
-      ".wbtc{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}",
-      ".wbtc-screen{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;background:var(--wb-surface)}",
-      // 右滑返回的容器：屏本身仍是 .wbtc-screen，这层只负责跟手位移与松手回弹。
-      ".wbtc-swipe{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;transition:transform .16s ease-out}",
-      ".wbtc-swipe[data-swiping=true]{transition:none}",
-      // ── 顶栏：一层装下返回、标题、动作；搜索展开时整行让给输入框 ─────────────────
-      ".wbtc-top{display:flex;align-items:center;gap:6px;flex:none;padding:6px 10px 6px 6px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
-      ".wbtc-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--wb-text,currentColor);cursor:pointer}",
-      ".wbtc-icon:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 8%,transparent)}",
-      ".wbtc-icon:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:1px}",
-      ".wbtc-icon:disabled{opacity:.35;cursor:default;background:transparent}",
-      ".wbtc-icon[aria-pressed=true]{background:color-mix(in oklab,var(--wb-accent) 16%,transparent);color:var(--wb-accent)}",
-      ".wbtc-headtext{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:0 2px;color:inherit;font:inherit;cursor:pointer}",
-      ".wbtc-headtitle{font-size:15px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbtc-headsub{font-size:11.5px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbtc-search{display:flex;align-items:center;gap:6px;flex:1;min-width:0;padding-right:2px}",
-      ".wbtc-search input{flex:1;min-width:0;height:36px;border-radius:9px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text,currentColor);padding:0 10px;font:inherit;font-size:13.5px}",
-      ".wbtc-search input:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:-1px}",
-      ".wbtc-badge-dot{position:absolute;top:5px;right:5px;min-width:15px;height:15px;border-radius:8px;background:var(--wb-accent);color:var(--wb-on-accent,var(--dsw-alias-label-primary-inverted,#fff));font-size:10px;line-height:15px;text-align:center;padding:0 3px;font-variant-numeric:tabular-nums}",
-      ".wbtc-iconpos{position:relative}",
-      // ── 作用域行：面包屑 + 条数 + 目录入口 ────────────────────────────────────────
-      // 矮窗（横向手机）：纵向预算只够「顶栏 + 作用域行 + 一排 chips + 底条 + 两张卡」，
-      // 所以整屏每个部件都收一档，预设 chips 由 list-screen 直接不渲染。
-      ".wbtc-screen[data-dense=true]{gap:4px}",
-      ".wbtc-screen[data-dense=true] .wbtc-top{padding:4px 8px 4px 4px}",
-      ".wbtc-screen[data-dense=true] .wbtc-icon{width:32px;height:32px}",
-      ".wbtc-screen[data-dense=true] .wbtc-scope{min-height:28px;padding:2px 12px}",
-      ".wbtc-screen[data-dense=true] .wbtc-chip{height:26px;font-size:12px}",
-      ".wbtc-screen[data-dense=true] .wbtc-list{padding:6px 12px 8px;gap:6px}",
-      ".wbtc-screen[data-dense=true] .wbtc-card{padding:8px}",
-      ".wbtc-screen[data-dense=true] .wbtc-btn,.wbtc-screen[data-dense=true] .wbtc-primary{height:34px}",
-      ".wbtc-screen[data-dense=true] .wbbar{padding:4px 12px calc(4px + var(--wb-safe-bottom,0px))}",
-      ".wbtc-scope{display:flex;align-items:center;gap:8px;flex:none;padding:4px 12px;background:var(--wb-surface);font-size:12px;color:var(--wb-muted);min-height:32px}",
-      ".wbtc-scope .wbt-path{display:flex;align-items:center;gap:1px;flex:1;min-width:0;overflow:hidden}",
-      ".wbtc-scope .wbt-path button{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbtc-scope-count{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}",
-      ".wbtc-scope .wbtc-icon{width:28px;height:28px}",
-      // ── chips 行（状态 + 快捷预设）：横滑，预设默认一行、可展开两行 ────────────────
-      ".wbtc-chips{padding:2px 0 4px 12px;background:var(--wb-surface)}",
-      ".wbtc-chips .wbstrip-inner{gap:6px;padding-right:12px}",
-      ".wbtc-presets .wbstrip-inner{flex-wrap:nowrap}",
-      ".wbtc-presets[data-open=true] .wbstrip-inner{flex-wrap:wrap;overflow:visible}",
-      ".wbtc-chip{display:inline-flex;align-items:center;gap:5px;flex:none;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-card);color:var(--wb-text,currentColor);font-size:12.5px;cursor:pointer;white-space:nowrap}",
-      ".wbtc-chip:hover{border-color:var(--wb-border)}",
-      ".wbtc-chip:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px}",
-      ".wbtc-chip[aria-pressed=true]{border-color:color-mix(in oklab,var(--wb-accent) 55%,var(--wb-line));background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent);font-weight:600}",
-      ".wbtc-chip .n{font-size:11px;opacity:.72;font-variant-numeric:tabular-nums}",
-      ".wbtc-chip.is-preset{height:26px;padding:0 10px;font-size:12px}",
-      ".wbtc-more{display:inline-flex;align-items:center;gap:3px;flex:none;height:26px;padding:0 8px;border-radius:999px;border:1px dashed var(--wb-line);background:transparent;color:var(--wb-muted);font-size:11.5px;cursor:pointer}",
-      // ── 列表：唯一滚动层 ─────────────────────────────────────────────────────────
-      ".wbtc-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}",
-      ".wbtc-list.is-empty{justify-content:center;align-items:center;padding-bottom:32px}",
-      ".wbtc-empty{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--wb-muted);font-size:13px;text-align:center;padding:24px 12px}",
-      ".wbtc-note{padding:10px 12px;border-radius:9px;border:1px solid color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line));background:color-mix(in oklab,var(--wb-danger) 8%,transparent);color:var(--wb-danger);font-size:12.5px}",
-      // ── 卡片：卡内不留操作按钮，长按出菜单 ───────────────────────────────────────
-      ".wbtc-card{display:flex;align-items:flex-start;gap:8px;cursor:pointer;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);padding:10px}",
-      ".wbtc-card:hover{border-color:var(--wb-border)}",
-      ".wbtc-card:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:1px}",
-      ".wbtc-card[aria-selected=true]{border-color:color-mix(in oklab,var(--wb-accent) 60%,var(--wb-line));background:color-mix(in oklab,var(--wb-accent) 8%,var(--wb-card))}",
-      ".wbtc-card-inner{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0}",
-      ".wbtc-card-body{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}",
-      ".wbtc-card-top{display:flex;align-items:center;gap:6px;min-width:0}",
-      ".wbtc-card-title{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-      ".wbtc-card-tags{display:flex;flex-wrap:wrap;gap:4px;min-width:0}",
-      // 目标日期左、难度与发布时间右：一行装完，日期写「还剩 N 天」而不是倒计时秒数。
-      ".wbtc-card-foot{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;font-size:11px;color:var(--wb-muted);min-width:0}",
-      ".wbtc-card-due{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}",
-      ".wbtc-card-due.is-over{color:var(--wb-danger)}",
-      ".wbtc-card-right{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}",
-      ".wbtc-card-stars{flex:none;letter-spacing:-1px}",
-      // 发布日期不许被压成半截数字（320 宽时最容易发生）：给右侧组撑住，必要时整体换行。
-      ".wbtc-card-pub{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}",
-      ".wbtc-card-right{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px}",
-      ".wbtc-card-ws{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbtc-card-go{flex:none;display:flex;align-items:center;color:var(--wb-muted);padding-top:2px}",
-      ".wbtc-check{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--wb-accent)}",
-      // ── 底条内部件 ───────────────────────────────────────────────────────────────
-      ".wbtc-pager{display:flex;align-items:center;gap:2px;flex:0 0 auto;min-width:0}",
-      ".wbtc-pager .wbtc-icon{width:32px;height:32px}",
-      ".wbtc-primary-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      // 320 宽时主按钮只剩约 32px 内容宽，标签必须能截断而不是撑破底条
-      ".wbtc-pageno{min-width:0;flex:0 1 auto;padding:0 2px;text-align:center;font-size:12px;color:var(--wb-muted);font-variant-numeric:tabular-nums;white-space:nowrap}",
-      ".wbtc-perpage{flex:none;height:32px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-card);color:var(--wb-text,currentColor);font:inherit;font-size:12px;padding:0 4px}",
-      ".wbtc-primary{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:1 1 auto;min-width:76px;padding:0 6px;height:40px;border-radius:10px;border:1px solid var(--wb-accent);background:var(--wb-accent);color:var(--wb-on-accent,var(--dsw-alias-label-primary-inverted,#fff));font:inherit;font-size:14px;font-weight:600;cursor:pointer}",
-      ".wbtc-primary:disabled{opacity:.5;cursor:default}",
-      ".wbtc-primary:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:2px}",
-      ".wbtc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--wb-line);background:var(--wb-card);color:var(--wb-text,currentColor);font:inherit;font-size:13.5px;cursor:pointer;flex:none}",
-      ".wbtc-btn:hover{border-color:var(--wb-border)}",
-      ".wbtc-btn:disabled{opacity:.5;cursor:default}",
-      ".wbtc-btn.is-danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 45%,var(--wb-line))}",
-      // ── 详情屏：整页滚动，顶栏与底条固定 ─────────────────────────────────────────
-      ".wbtc-detail .wbt-ops{display:none}",
-      // 详情屏的操作搬到底条（拇指区），正文里不再挂第二份入口
-      ".wbtc-detail{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 12px 16px;display:flex;flex-direction:column;gap:12px}",
-      ".wbtc-detail-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted)}",
-      ".wbtc-detail-title{font-size:18px;font-weight:650;line-height:1.35;word-break:break-word}",
-      ".wbtc-detail-facts{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--wb-muted)}",
-      ".wbtc-detail-facts .wbt-path{margin:0}",
-      ".wbtc-detail-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--wb-muted);word-break:break-all;border:0;background:transparent;padding:0;text-align:left;cursor:copy}",
-      // ── 长按菜单与筛选/目录面板内部 ──────────────────────────────────────────────
-      ".wbtc-actions{display:flex;flex-direction:column;gap:8px;padding:4px 0 calc(8px + var(--wb-safe-bottom,0px))}",
-      ".wbtc-actions .wbtc-btn{justify-content:flex-start;width:100%}",
-      // 面板内容自己管滚动：目录树占满剩余高度、底部「新建组/新建表/管理模式」钉在面板底，
-      // 否则树短的时候按钮会浮在半空、留下一大片空白。
-      ".wbtc-sheet{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto;padding:2px 0 8px}",
-      ".wbtc-sheet>.wbtc-tree-search,.wbtc-sheet>.wbtc-tree,.wbtc-sheet>.wbtc-tree-adds{flex:none}",
-      ".wbtc-sheet.is-catalog{overflow:hidden}",
-      ".wbtc-sheet.is-catalog>.wbtc-tree{flex:1 1 auto;min-height:0;overflow:auto;border-bottom:1px solid var(--wb-line)}",
-      ".wbtc-sheet .wbt-filter-panel{width:100%;max-height:none;flex:none;border:0;padding:0}",
-      ".wbtc-sheet .wbt-filter-toggle{display:none}",
-      // 目录面板的窄屏树：一行一个 44px 高的触屏目标，展开箭头在左、名字在中间可点、
-      // 条数在右、当前项用一个圆点而不是整行高亮（高亮在深色下会盖掉目录名）。
-      ".wbtc-tree{display:flex;flex-direction:column;gap:2px;padding:2px 0}",
-      ".wbtc-node{display:flex;align-items:center;gap:4px;min-height:44px;border-radius:8px}",
-      ".wbtc-node.is-current{background:var(--wb-surface)}",
-      ".wbtc-node-chev{flex:none;width:26px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:var(--wb-muted);padding:0}",
-      ".wbtc-node-main{flex:1;display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;border:0;background:none;color:var(--wb-text);font:inherit;text-align:left;padding:0 4px;cursor:pointer}",
-      ".wbtc-node-main .wbtc-node-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbtc-node-count{flex:none;color:var(--wb-muted);font-size:12px;font-variant-numeric:tabular-nums}",
-      ".wbtc-node-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--wb-accent);margin-right:6px}",
-      // 折叠的日期分组比常驻分组矮一档，标题字重也收一点，避免整页看起来全是标题。
-      ".wbtc-sheet .wb-disc.wbt-filter-fold{border-bottom:1px solid var(--wb-line);padding:2px 0}",
-      ".wbtc-sheet .wb-disc.wbt-filter-fold+ .wb-disc.wbt-filter-fold{border-top:0}",
-      ".wbtc-sheet-foot{flex:none;padding:8px 0 0;border-top:1px solid var(--wb-line);display:flex;gap:8px;align-items:center}",
-      ".wbtc-sheet-foot .wbtc-primary{flex:1}",
-      ".wbtc-tree-search{display:flex;gap:6px;flex:none}",
-      ".wbtc-tree-adds{display:flex;gap:6px;flex-wrap:wrap;flex:none;padding-top:8px;border-top:1px solid var(--wb-line)}",
-      ".wbtc-tree-adds:first-of-type{border-top:0}",
-      ".wbtc-crumb-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wb-muted)}",
-      // ── 窄中档：两列卡片。列数由壳在 options 里写死，这里只按屏类名铺格子 ──────────
-      ".wbtc-screen-2col .wbtc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}",
-      ".wbtc-screen-2col .wbtc-list.is-empty{display:flex}",
-      // ── 粗指针档：主从分栏。列表常驻左栏，详情在右栏，点卡片不换屏 ────────────────
-      ".wbtc-split{display:flex;flex:1;min-height:0;min-width:0}",
-      ".wbtc-split-list{display:flex;flex:0 0 44%;min-width:0;border-right:1px solid var(--wb-line)}",
-      ".wbtc-split-detail{display:flex;flex:1;min-width:0;overflow:hidden}",
-      ".wbtc-split-empty{display:flex;flex:1;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:12.5px;color:var(--wb-muted)}"
+    var HIT = "var(--wb-ctl-h-lg,40px)";
+    var CSS = [
+      // —— 根与滚动层：一个视图只有一个滚动层，壳根撑满且自己锁住溢出 ——
+      ".wbn-root{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;height:100%;overflow:hidden;background:var(--wb-surface);color:var(--wb-text,currentColor);font-size:var(--wb-font-body,12.5px)}",
+      ".wbn-screen{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;overflow:hidden}",
+      ".wbn-scroll{flex:1;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:8px}",
+      ".wbn-body{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}",
+      // —— 顶栏：一行四件（目录 / 标题 / 筛选 / 更多），搜索与筛选不常驻第二行 ——
+      ".wbn-topbar{display:flex;align-items:center;gap:4px;flex:none;padding:4px 8px 4px 4px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbn-topbar-title{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;line-height:1.25}",
+      ".wbn-topbar-title strong{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbn-path{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // —— 按钮：触控底线由 density-tokens 给，这里只管排布与层级 ——
+      ".wbn-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:" + HIT + ";padding:0 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);color:var(--wb-text,currentColor);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+      ".wbn-btn:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 6%,var(--wb-card))}",
+      ".wbn-btn:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:1px}",
+      ".wbn-btn[disabled]{opacity:.5;cursor:default}",
+      ".wbn-btn.is-primary{border-color:transparent;background:var(--wb-accent);color:var(--wb-on-accent,#fff)}",
+      ".wbn-btn.is-danger{border-color:color-mix(in oklab,var(--wb-danger) 55%,var(--wb-line));color:var(--wb-danger)}",
+      ".wbn-btn.is-icon{min-width:" + HIT + ";padding:0 8px}",
+      ".wbn-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:" + HIT + ";height:" + HIT + ";border:1px solid transparent;border-radius:10px;background:transparent;color:var(--wb-text,currentColor);cursor:pointer}",
+      ".wbn-icon:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 8%,transparent)}",
+      ".wbn-icon:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:1px}",
+      ".wbn-icon[aria-pressed=true]{background:color-mix(in oklab,var(--wb-accent) 16%,transparent);color:var(--wb-accent)}",
+      ".wbn-link{border:0;background:transparent;padding:0;font:inherit;color:var(--wb-accent);cursor:pointer;text-decoration:underline}",
+      // —— 分段头：粘性、带计数；点整行折叠，不是点小箭头 ——
+      ".wbn-sec{display:block}",
+      // 结构元素多用 <button>：必须显式清掉 UA 的 2px outset 边框，否则深色下会出现一圈白框。
+      ".wbn-sec-head{display:flex;align-items:center;gap:8px;min-height:" + HIT + ";padding:0 12px;border:0;border-bottom:1px solid var(--wb-line);border-radius:0;background:color-mix(in oklab,var(--wb-card) 92%,var(--wb-surface));cursor:pointer;position:sticky;top:0;z-index:1}",
+      ".wbn-sec-name{font-size:12.5px;font-weight:600;letter-spacing:.02em}",
+      ".wbn-sec-count{min-width:20px;padding:0 6px;border-radius:9px;background:color-mix(in oklab,var(--wb-text,currentColor) 10%,transparent);color:var(--wb-muted);font-size:11.5px;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}",
+      ".wbn-sec-body{display:block}",
+      ".wbn-sec[data-empty=true]{opacity:.6}",
+      // —— 任务行：两行版（窄）与单行摘要版（中）共用勾选与尾部图标 ——
+      ".wbn-row{display:flex;align-items:flex-start;gap:8px;padding:8px 10px 8px 6px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wbn-row:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 4%,var(--wb-surface))}",
+      ".wbn-row.is-checked{background:color-mix(in oklab,var(--wb-accent) 10%,var(--wb-surface))}",
+      ".wbn-row.is-done .wbn-title{color:var(--wb-muted);text-decoration:line-through}",
+      ".wbn-check{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;margin:2px 0 0 2px;border:1.5px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:transparent;cursor:pointer;padding:0}",
+      ".wbn-check[aria-checked=true]{border-color:var(--wb-accent);background:var(--wb-accent);color:var(--wb-on-accent,#fff)}",
+      ".wbn-check:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:2px}",
+      ".wbn-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:0;border:0;background:transparent;text-align:left;color:inherit;font:inherit}",
+      ".wbn-title{font-size:13.5px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}",
+      ".wbn-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--wb-muted);min-width:0}",
+      ".wbn-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14em}",
+      ".wbn-due{color:var(--wb-muted)}",
+      ".wbn-due.is-overdue{color:var(--wb-danger)}",
+      ".wbn-due.is-today{color:var(--wb-warn)}",
+      ".wbn-prio{font-variant-numeric:tabular-nums}",
+      ".wbn-tail{display:flex;align-items:center;gap:2px;flex:none}",
+      ".wbn-crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px 6px 4px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wbn-crow .wbn-title{-webkit-line-clamp:1;font-size:13px}",
+      // 单行摘要：标题与元信息同排，超出用省略号，行高比窄档低一档。
+      ".wbn-crow .wbn-main{flex-direction:row;align-items:center;gap:10px;overflow:hidden}.wbn-crow .wbn-title{flex:1;min-width:0}.wbn-crow .wbn-meta{flex:none;flex-wrap:nowrap;overflow:hidden}",
+      ".wbn-crow.is-done .wbn-title{color:var(--wb-muted);text-decoration:line-through}",
+      // —— 双层列表：分组卡 ——
+      ".wbn-groups{display:flex;flex-direction:column;gap:10px;padding:10px}",
+      ".wbn-card-group{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden}",
+      ".wbn-group-head{display:flex;align-items:center;gap:2px;padding-right:4px;border-bottom:1px solid var(--wb-line);background:var(--wb-card)}",
+      ".wbn-group-head .wbn-sec-head{flex:1;border:0;background:transparent;position:static}",
+      ".wbn-group-body{display:block}",
+      // —— 时间线 / 工作区窄档：行是 <button>，UA 默认 inline-block，必须显式撑满 ——
+      ".wbn-card{display:block;width:100%;box-sizing:border-box;padding:10px 14px;border:0;border-bottom:1px solid var(--wb-line);background:var(--wb-surface);color:inherit;text-align:left;font:inherit;cursor:pointer}",
+      ".wbn-card:hover{background:var(--wb-card)}",
+      ".wbn-card:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:-2px}",
+      ".wbn-tl-row,.wbn-ws-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-height:var(--wb-ctl-h-xl,46px);align-content:center}",
+      ".wbn-tl-row-title,.wbn-ws-row-title{display:block;font-size:13.5px;line-height:1.35;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbn-ws-row .wbn-meta,.wbn-tl-row .wbn-meta{gap:4px 10px}",
+      ".wbn-searchbar{display:flex;align-items:center;gap:8px;flex:none;padding:6px 10px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wbn-searchbar .wbn-input{flex:1;min-width:0}",
+      ".wbn-switch{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--wb-muted);white-space:nowrap}",
+      ".wbn-badge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:9px;background:var(--wb-card);color:var(--wb-muted);font-size:11px;font-variant-numeric:tabular-nums}",
+      ".wbn-tl-detail,.wbn-ws-detail{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 14px calc(12px + var(--wb-safe-bottom,0px))}",
+      ".wbn-tl-members{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}",
+      ".wbn-tl-member{display:flex;align-items:center;gap:10px;min-height:var(--wb-ctl-h-xl,46px);padding:0 2px;border-bottom:1px solid var(--wb-line)}",
+      ".wbn-tl-date{flex:none;font-size:11.5px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+      ".wbn-tl-member-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // —— 详情屏：分段可折叠 + 底部固定操作条 ——
+      ".wbn-detail{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;overflow:hidden}",
+      ".wbn-detail-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}",
+      ".wbn-summary{padding:12px 14px 10px;display:flex;flex-direction:column;gap:8px}",
+      ".wbn-summary-row{display:flex;align-items:flex-start;gap:8px}",
+      ".wbn-summary-title{font-size:16px;line-height:1.35;font-weight:600;word-break:break-word;flex:1;min-width:0}",
+      ".wbn-seg{border-top:1px solid var(--wb-line)}",
+      ".wbn-seg-head{display:flex;align-items:center;gap:8px;width:100%;min-height:" + HIT + ";padding:0 14px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left}",
+      ".wbn-seg-head:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:-2px}",
+      ".wbn-seg-label{flex:1;min-width:0;font-size:12.5px;font-weight:600}",
+      ".wbn-seg-meta{font-size:11.5px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+      ".wbn-seg-body{padding:0 14px 12px;font-size:12.5px;line-height:1.6;color:var(--wb-text,currentColor)}",
+      ".wbn-prose{white-space:pre-wrap;word-break:break-word}",
+      ".wbn-actions{display:flex;align-items:center;gap:8px;flex:none;padding:8px 10px calc(8px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wb-line);background:var(--wb-card)}",
+      ".wbn-actions .wbn-btn{flex:1;min-height:var(--wb-ctl-h-xl,46px)}",
+      // —— 新建/编辑：三步分步、全屏压栈 ——
+      ".wbn-compose{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      ".wbn-compose .wbn-scroll{padding:12px 14px 16px}",
+      ".wbn-step{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:11.5px;color:var(--wb-muted)}",
+      ".wbn-step b{color:var(--wb-accent)}",
+      ".wbn-form{display:flex;flex-direction:column;gap:12px}",
+      ".wbn-field{display:flex;flex-direction:column;gap:6px}",
+      ".wbn-fields{display:flex;gap:10px;flex-wrap:wrap}",
+      ".wbn-field > .wbn-fields{flex:1}",
+      ".wbn-label{font-size:11.5px;font-weight:600;color:var(--wb-muted);letter-spacing:.02em}",
+      ".wbn-input,.wbn-textarea{width:100%;box-sizing:border-box;min-height:var(--wb-ctl-h-lg,40px);padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);color:var(--wb-text,currentColor);font:inherit;font-size:13.5px}",
+      ".wbn-textarea{min-height:96px;resize:vertical;line-height:1.5}",
+      ".wbn-input:focus-visible,.wbn-textarea:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:-1px}",
+      ".wbn-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none}",
+      ".wbn-chips::-webkit-scrollbar{display:none}",
+      ".wbn-chip{flex:none;min-height:var(--wb-ctl-h-md,32px);padding:0 12px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-card);color:var(--wb-text,currentColor);font:inherit;font-size:12px;cursor:pointer}",
+      ".wbn-chip[aria-pressed=true]{border-color:transparent;background:var(--wb-accent);color:var(--wb-on-accent,#fff)}",
+      ".wbn-quick-dates{display:flex;gap:6px;flex-wrap:wrap}",
+      ".wbn-tables{display:flex;flex-direction:column;gap:6px}",
+      ".wbn-table{display:flex;align-items:center;gap:8px;width:100%;min-height:" + HIT + ";padding:0 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbn-table[aria-pressed=true]{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-card))}",
+      ".wbn-table-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbn-error{margin:0;padding:8px 10px;border-radius:9px;border:1px solid color-mix(in oklab,var(--wb-danger) 45%,var(--wb-line));background:color-mix(in oklab,var(--wb-danger) 10%,var(--wb-card));color:var(--wb-danger);font-size:12px}",
+      ".wbn-hint{margin:0;padding:16px 14px;color:var(--wb-muted);font-size:12.5px;text-align:center}",
+      ".wbn-pane-empty{display:flex;align-items:center;justify-content:center;flex:1;padding:24px}",
+      // —— 面板正文：动作表、目录、筛选 ——
+      ".wbn-menu{display:flex;flex-direction:column}",
+      ".wbn-menu-row{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--wb-ctl-h-xl,46px);padding:0 14px;border:0;border-bottom:1px solid var(--wb-line);background:transparent;color:inherit;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}",
+      ".wbn-menu-row:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 6%,transparent)}",
+      ".wbn-menu-label{flex:1;min-width:0}",
+      ".wbn-confirm{padding:12px 14px;border-bottom:1px solid var(--wb-line);background:color-mix(in oklab,var(--wb-danger) 8%,var(--wb-card))}",
+      ".wbn-confirm p{margin:0 0 10px;font-size:12.5px;color:var(--wb-text,currentColor)}",
+      ".wbn-confirm .wbn-fields{gap:8px}",
+      ".wbn-tree-panel,.wbn-filter-panel{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px 12px;gap:8px}",
+      ".wbn-filter-body{flex:1;min-height:0;overflow-y:auto}",
+      ".wbn-search{display:flex;gap:6px;flex:none}",
+      ".wbn-pick{display:flex;flex-direction:column;gap:6px}",
+      ".wbn-pick-label{font-size:11.5px;color:var(--wb-muted);font-weight:600}",
+      ".wbn-pick-items{display:flex;flex-wrap:wrap;gap:6px}",
+      ".wbn-pick-item{min-height:var(--wb-ctl-h-md,32px);padding:0 12px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-card);color:inherit;font:inherit;font-size:12px;cursor:pointer}",
+      ".wbn-pick-item[aria-pressed=true]{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 14%,var(--wb-card));color:var(--wb-accent)}",
+      ".wbn-page{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;font-size:11.5px;color:var(--wb-muted);font-variant-numeric:tabular-nums;white-space:nowrap}",
+      ".wbn-selected{flex:1;font-size:12px;color:var(--wb-muted)}",
+      // —— 短屏：只压头区与行高，不改结构 ——
+      ".wbn-short .wbn-topbar{padding-top:2px;padding-bottom:2px}",
+      ".wbn-short .wbn-sec-head{min-height:var(--wb-ctl-h-md,32px)}",
+      ".wbn-short .wbn-row{padding-top:5px;padding-bottom:5px}",
+      ".wbn-short .wbn-summary{padding-top:8px}",
+      ".wbn-short .wbn-sec-body{max-height:34vh;overflow-y:auto;overscroll-behavior:contain}",
+      // 矮屏最缺纵向空间：分段铺进自适应网格（列数由 CSS 算，壳不读宽度）。
+      ".wbn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;padding:8px}",
+      ".wbn-grid .wbn-sec{border:1px solid var(--wb-line);border-radius:10px;overflow:hidden;background:var(--wb-card)}",
+      // 结构元素多用 <button>：必须显式清掉 UA 的 2px outset 边框，否则深色下会出现一圈白框。
+      ".wbn-grid .wbn-sec-head{position:static;border:0;border-bottom:1px solid var(--wb-line);border-radius:0}",
+      // —— 三栏：目录 / 列表 / 详情同时可见 ——
+      // 三栏宽度全用比例：窄档审计禁止「固定像素和 >340px」的栅格，太宽的平板按比例摊开即可。
+      ".wbn-panes{display:grid;grid-template-columns:2fr 2.6fr 3fr;gap:0;flex:1;min-height:0;min-width:0;overflow:hidden}",
+      ".wbn-pane-tree,.wbn-pane-list,.wbn-pane-detail{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;border-right:1px solid var(--wb-line)}",
+      ".wbn-pane-detail{border-right:0;background:var(--wb-surface)}",
+      ".wbn-pane-head{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-bottom:1px solid var(--wb-line)}",
+      ".wbn-pane-head strong{flex:1;min-width:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbn-tree-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 6px}",
+      ".wbn-pane-rows{display:block}",
+      ".wbn-pane-list .wbn-sec-head{position:static}",
+      // 目录栏只有 ~200px：宽档的树行会换行叠字，这里压成单行省略，描述与计数让位给名字。
+      ".wbn-pane-tree .wbt-tree-row{font-size:12.5px;min-height:var(--wb-ctl-h-sm,26px)}",
+      ".wbn-pane-tree .wbt-tn{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}",
+      ".wbn-pane-tree .wbt-tdesc{display:none}",
+      ".wbn-pane-tree .wbt-tcnt{flex:none}"
     ].join("\n");
+    module2.exports = CSS;
   }
 });
 
@@ -6102,7 +6168,8 @@ var require_styles = __commonJS({
       require_overlay().sheetStyles,
       // 窄屏 chips 用 scroll-strip 的横滑容器：少了这份样式，chips 会退化成 block 然后换行。
       require_scroll_strip().styles,
-      require_compact_styles()
+      // 窄屏 v2 形态件（单任务流/双层列表/三栏/短屏网格）的类名与像素尺度。
+      require_narrow_v2_styles()
     ].concat(require_filter_checklist_styles(), require_date_picker_styles()("wbt"), require_switch().styles, require_icon_toggle().styles, require_number_field().styles, require_stepper().styles, require_staged_dialog().styles, require_disclosure_styles(), require_panel_host().styles, require_sheet().styles, require_card_list().styles, require_sticky_bar().styles).join("\n");
   }
 });
@@ -6168,6 +6235,322 @@ var require_inject_css = __commonJS({
       s.setAttribute("data-wb-addon", "wb-addon-tasks");
       s.textContent = CSS;
       document.head.appendChild(s);
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/workspace/narrow-shell.cjs
+var require_narrow_shell2 = __commonJS({
+  "packages/addons/tasks/client/views/workspace/narrow-shell.cjs"(exports2, module2) {
+    "use strict";
+    var panelHost = require_panel_host();
+    var WS_COPY = require_copy2();
+    module2.exports = function createWorkspaceNarrowShell(deps) {
+      var React = deps.React, h = React.createElement;
+      var Icon2 = deps.Icon;
+      var injectCss = deps.injectCss;
+      function result(r) {
+        if (!r || !r.ok) throw new Error(r && r.error || "Request failed");
+        return r.result;
+      }
+      return function WorkspaceNarrowView(props) {
+        React.useEffect(function() {
+          if (injectCss) injectCss();
+        }, []);
+        var lang = props.lang === "en" ? "en" : "zh", t = WS_COPY[lang], api = props.api;
+        var stackRef = React.useRef(null);
+        if (!stackRef.current) stackRef.current = panelHost.createStore();
+        var stack = stackRef.current;
+        var listS = React.useState(null), records = listS[0], setRecords = listS[1];
+        var busyS = React.useState(true), busy = busyS[0], setBusy = busyS[1];
+        var errS = React.useState(""), error = errS[0], setError = errS[1];
+        var tickS = React.useState(0), tick = tickS[0], setTick = tickS[1];
+        var queryS = React.useState(""), query = queryS[0], setQuery = queryS[1];
+        var askS = React.useState(null), ask = askS[0], setAsk = askS[1];
+        var toastS = React.useState(""), toast = toastS[0], setToast = toastS[1];
+        React.useEffect(function() {
+          var cancelled = false;
+          setBusy(true);
+          setError("");
+          api.call("taskWorkspaces.list", { pageSize: 100 }).then(result).then(function(r) {
+            if (cancelled) return;
+            setRecords(Array.isArray(r && r.records) ? r.records : []);
+            setBusy(false);
+          }).catch(function(e) {
+            if (!cancelled) {
+              setBusy(false);
+              setError(String(e && e.message || e));
+            }
+          });
+          return function() {
+            cancelled = true;
+          };
+        }, [api, tick]);
+        React.useEffect(function() {
+          if (!api || typeof api.subscribe !== "function") return void 0;
+          return api.subscribe(function(p) {
+            if (p && (p.event === "task-workspaces-changed" || p.event === "tasks-changed")) setTick(function(n) {
+              return n + 1;
+            });
+          });
+        }, [api]);
+        React.useEffect(function() {
+          if (!toast) return void 0;
+          var id = setTimeout(function() {
+            setToast("");
+          }, 2600);
+          return function() {
+            clearTimeout(id);
+          };
+        }, [toast]);
+        function reload() {
+          setTick(function(n) {
+            return n + 1;
+          });
+        }
+        function openForm(mode, ws) {
+          var draft = {
+            title: String(ws && ws.title || ""),
+            name: String(ws && ws.name || ""),
+            dir: String(ws && ws.dir || ""),
+            description: String(ws && ws.description || "")
+          };
+          function FormBody() {
+            var ds = React.useState(draft), cur = ds[0], setCur = ds[1];
+            var es = React.useState(""), err = es[0], setErr = es[1];
+            var bs = React.useState(false), saving = bs[0], setSaving = bs[1];
+            function field(key) {
+              return function(event) {
+                var value = event.target.value;
+                setCur(function(prev) {
+                  var next = Object.assign({}, prev);
+                  next[key] = value;
+                  return next;
+                });
+              };
+            }
+            function submit() {
+              var title = cur.title.trim();
+              if (!title) {
+                setErr(t.titleRequired);
+                return;
+              }
+              var dir = cur.dir.trim();
+              if (dir && !(/^\//.test(dir) || /^[A-Za-z]:[\\/]/.test(dir) || /^\\\\/.test(dir))) {
+                setErr(t.dirInvalid);
+                return;
+              }
+              setErr("");
+              setSaving(true);
+              var args = { title, name: cur.name.trim(), description: cur.description, dir: dir || null };
+              if (mode === "edit") args.id = String(ws.id);
+              api.call(mode === "edit" ? "taskWorkspaces.update" : "taskWorkspaces.create", args).then(function(r) {
+                setSaving(false);
+                try {
+                  result(r);
+                } catch (e) {
+                  setErr(String(e && e.message || e));
+                  return;
+                }
+                stack.pop("workspace-form");
+                reload();
+                setToast(mode === "edit" ? t.updated : t.created);
+              }, function(e) {
+                setSaving(false);
+                setErr(String(e && e.message || e));
+              });
+            }
+            return h(
+              "div",
+              { className: "wbn-form", "data-wb-region": "workspace-form" },
+              h(
+                "label",
+                { className: "wbn-field" },
+                h("span", { className: "wbn-label" }, t.fTitle),
+                h("input", { className: "wbn-input", value: cur.title, placeholder: t.fTitle, onChange: field("title") })
+              ),
+              h(
+                "label",
+                { className: "wbn-field" },
+                h("span", { className: "wbn-label" }, t.fName),
+                h("input", { className: "wbn-input", value: cur.name, placeholder: t.fName, onChange: field("name") })
+              ),
+              h(
+                "label",
+                { className: "wbn-field" },
+                h("span", { className: "wbn-label" }, t.fDir),
+                h("input", { className: "wbn-input", value: cur.dir, placeholder: t.fDir, onChange: field("dir") })
+              ),
+              h(
+                "label",
+                { className: "wbn-field" },
+                h("span", { className: "wbn-label" }, t.fDesc),
+                h("textarea", { className: "wbn-textarea", value: cur.description, placeholder: t.fDesc, onChange: field("description") })
+              ),
+              err ? h("div", { className: "wbn-error", role: "alert" }, err) : null,
+              h("button", { type: "button", className: "wbn-btn is-primary", disabled: saving, onClick: submit }, t.save)
+            );
+          }
+          stack.push({
+            id: "workspace-form",
+            kind: "full",
+            title: mode === "edit" ? t.formEdit : t.formCreate,
+            render: function() {
+              return h(FormBody);
+            }
+          });
+        }
+        function openDetail(ws) {
+          var id = String(ws.id), name = String(ws.title || ws.name || id);
+          stack.push({
+            id: "workspace-detail",
+            kind: "full",
+            title: name,
+            render: function() {
+              var count = Number(ws.taskCount) || 0;
+              return h(
+                "div",
+                { className: "wbn-ws-detail", "data-wb-region": "workspace-detail" },
+                h(
+                  "div",
+                  { className: "wbn-meta" },
+                  h("span", null, t.tasks(count)),
+                  ws.dir ? h("span", { className: "wbn-path" }, ws.dir) : h("span", null, t.noDir)
+                ),
+                ws.description ? h("p", { className: "wbn-prose" }, ws.description) : null,
+                h(
+                  "div",
+                  { className: "wbn-ws-actions" },
+                  h("button", {
+                    type: "button",
+                    className: "wbn-btn is-primary",
+                    onClick: function() {
+                      if (typeof props.onNavigate === "function") props.onNavigate("tasks", { workspaceIds: [id] });
+                    }
+                  }, t.openTasks),
+                  h("button", { type: "button", className: "wbn-btn", onClick: function() {
+                    openForm("edit", ws);
+                  } }, t.edit),
+                  h("button", { type: "button", className: "wbn-btn is-danger", onClick: function() {
+                    setAsk({ ws, count });
+                  } }, t.del)
+                )
+              );
+            }
+          });
+        }
+        function confirmDelete() {
+          if (!ask) return;
+          api.call("taskWorkspaces.delete", { id: String(ask.ws.id) }).then(function(r) {
+            try {
+              result(r);
+            } catch (e) {
+              setToast(String(e && e.message || e));
+              return;
+            }
+            setAsk(null);
+            stack.pop("workspace-detail");
+            reload();
+            setToast(t.removed);
+          }, function(e) {
+            setToast(String(e && e.message || e));
+          });
+        }
+        var list = records || [];
+        var keyword = query.trim().toLowerCase();
+        var shown = list.filter(function(w) {
+          if (!keyword) return true;
+          return [w.title, w.name, w.dir, w.description].some(function(v) {
+            return String(v || "").toLowerCase().indexOf(keyword) >= 0;
+          });
+        });
+        return h(
+          "div",
+          { className: "wbn-root wbn-workspaces", "data-wb-layout": "narrow" },
+          h(
+            "div",
+            { className: "wbn-topbar" },
+            h(
+              "div",
+              { className: "wbn-topbar-title" },
+              h("strong", null, t.title),
+              h("span", { className: "wbn-path" }, t.count(shown.length))
+            ),
+            h(
+              "button",
+              { type: "button", className: "wbn-icon", "aria-label": t.create, onClick: function() {
+                openForm("create", null);
+              } },
+              h(Icon2, { name: "folderPlus", size: 16 })
+            )
+          ),
+          h(
+            "div",
+            { className: "wbn-searchbar" },
+            h("input", {
+              className: "wbn-input",
+              value: query,
+              placeholder: t.search,
+              "aria-label": t.search,
+              onChange: function(event) {
+                setQuery(event.target.value);
+              }
+            })
+          ),
+          h(
+            panelHost.PanelHost,
+            { h, React, store: stack },
+            h(
+              "div",
+              { className: "wbn-screen" },
+              h(
+                "div",
+                { className: "wbn-scroll wbn-ws-list", "data-wb-region": "workspace-list" },
+                error ? h("div", { className: "wbn-error", role: "alert" }, error) : null,
+                busy && !list.length ? h("div", { className: "wbn-hint" }, t.loading) : null,
+                !busy && !error && !list.length ? h("div", { className: "wbn-hint" }, t.empty) : null,
+                !busy && !error && list.length && !shown.length ? h("div", { className: "wbn-hint" }, t.noMatch) : null,
+                shown.map(function(w) {
+                  var id = String(w.id);
+                  return h(
+                    "button",
+                    {
+                      key: id,
+                      type: "button",
+                      className: "wbn-card wbn-ws-row",
+                      "data-workspace-id": id,
+                      onClick: function() {
+                        openDetail(w);
+                      }
+                    },
+                    h("span", { className: "wbn-ws-row-title" }, String(w.title || w.name || id)),
+                    h(
+                      "span",
+                      { className: "wbn-meta" },
+                      h("span", null, t.tasks(Number(w.taskCount) || 0)),
+                      h("span", null, w.dir || t.noDir)
+                    )
+                  );
+                })
+              )
+            )
+          ),
+          ask ? h(
+            "div",
+            { className: "wbn-confirm", role: "alertdialog", "aria-modal": "true" },
+            h("p", null, ask.count > 0 ? t.deleteWithTasks(String(ask.ws.title || ask.ws.name || ""), ask.count) : t.deletePlain(String(ask.ws.title || ask.ws.name || ""))),
+            h(
+              "div",
+              { className: "wbn-confirm-actions" },
+              h("button", { type: "button", className: "wbn-btn", onClick: function() {
+                setAsk(null);
+              } }, t.cancel),
+              h("button", { type: "button", className: "wbn-btn is-danger", onClick: confirmDelete }, t.confirm)
+            )
+          ) : null,
+          toast ? h("div", { className: "wbn-toast", role: "status" }, toast) : null
+        );
+      };
     };
   }
 });
@@ -6911,22 +7294,6 @@ var require_workspace_select = __commonJS({
       }
       return { WorkspaceSelect, WorkspaceChips, useWorkspaces, text };
     };
-  }
-});
-
-// wb-shared:disclosure
-var require_disclosure = __commonJS({
-  "wb-shared:disclosure"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["disclosure"];
   }
 });
 
@@ -8599,6 +8966,225 @@ var require_batch_modal = __commonJS({
         );
       }
       return BatchModal;
+    };
+  }
+});
+
+// packages/addons/tasks/client/modals/task-preview.cjs
+var require_task_preview = __commonJS({
+  "packages/addons/tasks/client/modals/task-preview.cjs"(exports2, module2) {
+    "use strict";
+    var createOverlay = require_overlay();
+    module2.exports = function createTaskPreview(React, TaskItem) {
+      var h = React.createElement;
+      var Overlay = createOverlay({
+        maskClass: "wbt-modal-mask",
+        dialogClass: "wbt-modal wide wbt-preview",
+        ariaLabelledByOf: function() {
+          return "wbt-preview-title";
+        },
+        // 关闭按钮自己带 autoFocus，外壳不要抢首焦点。
+        autoFocusDialog: false
+      });
+      function TaskPreview(props) {
+        var t = props.t, task = props.task;
+        return h(
+          Overlay,
+          { onClose: props.onClose, autoFocus: false },
+          h(
+            "div",
+            { className: "wbt-modal-head wbt-preview-head" },
+            h("h3", { id: "wbt-preview-title" }, String(task.title || "").trim() || t.previewUntitled),
+            h("button", { type: "button", className: "wbt-icon", title: t.close, "aria-label": t.close, autoFocus: true, onClick: props.onClose }, "\xD7")
+          ),
+          h("div", { className: "wbt-preview-body" }, h(TaskItem, props.cardProps))
+        );
+      }
+      return TaskPreview;
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/layouts/tasks-overlays.cjs
+var require_tasks_overlays = __commonJS({
+  "packages/addons/tasks/client/views/layouts/tasks-overlays.cjs"(exports2, module2) {
+    module2.exports = function createOverlays(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var TaskItem = deps.TaskItem;
+      var CreateModal = deps.CreateModal;
+      var TimelineModal = deps.TimelineModal;
+      var NodeModal = deps.NodeModal;
+      var EditModal = deps.EditModal;
+      var DoneModal = deps.DoneModal;
+      var BatchModal = deps.BatchModal;
+      var TaskPreview = require_task_preview()(React, TaskItem);
+      var ownership = require_ownership();
+      return function renderOverlays(m) {
+        var t = m.t;
+        var sheet = m.compact === true;
+        var api = m.api;
+        var lang = m.lang;
+        return h("div", { className: "wbt-overlays", style: { display: "contents" } }, [
+          m.createState ? h(CreateModal, {
+            sheet,
+            key: (m.createState.source || "0") + "-" + (m.createState.originTask && m.createState.originTask.id || ""),
+            t,
+            api,
+            tree: m.tree,
+            source: m.createState.source,
+            originTask: m.createState.originTask,
+            defaultTableId: m.createState.defaultTableId,
+            defaults: {
+              priority: m.cfg["form.defaultPriority"],
+              difficulty: m.cfg["form.defaultDifficulty"],
+              targetOffset: m.cfg["form.defaultTargetOffset"]
+            },
+            onClose: function() {
+              m.setCreateState(null);
+            },
+            onCreated: function(result) {
+              m.setCreateState(null);
+              m.refreshList();
+              m.refreshTree();
+              m.bumpTimeline();
+              m.say(ownership.receipt(result));
+            }
+          }) : null,
+          m.timelineTask ? h(TimelineModal, {
+            sheet,
+            key: m.timelineTask.id,
+            t,
+            api,
+            task: m.timelineTask,
+            onChanged: m.refreshList,
+            refreshKey: m.timelineReload,
+            onClose: function() {
+              m.setTimelineTask(null);
+              m.setTimelinePreview(null);
+            },
+            // 成员行只开只读预览；预览里的「编辑」才进编辑面板。
+            onOpen: m.openTimelinePreview,
+            onCreateTimeline: function(originTask) {
+              m.setTimelineTask(null);
+              m.setTimelinePreview(null);
+              m.setCreateState({ source: "1", originTask, defaultTableId: originTask.tableId });
+            }
+          }) : null,
+          m.timelineTask && m.timelinePreview ? h(TaskPreview, {
+            key: "preview-" + m.timelinePreview.id,
+            t,
+            task: m.timelinePreview,
+            onClose: m.closeTimelinePreview,
+            cardProps: {
+              task: m.timelinePreview,
+              t,
+              lang,
+              keyword: "",
+              bodyMode: m.cfg["ui.bodyMode"],
+              update: function(task, patch) {
+                api.call("tasks.update", Object.assign({ id: task.id }, patch)).then(function(r) {
+                  if (!r || !r.ok) {
+                    m.say(r && r.error || "update failed");
+                    return;
+                  }
+                  return api.call("tasks.get", { id: task.id }).then(function(next) {
+                    if (next && next.ok && next.result && next.result.task) m.setTimelinePreview(next.result.task);
+                    m.refreshList();
+                    m.bumpTimeline();
+                  });
+                }).catch(function(e) {
+                  m.say(String(e && e.message || e));
+                });
+              },
+              onEdit: function(task) {
+                m.closeTimelinePreview();
+                m.setEditTask(task);
+              },
+              onDone: function(task) {
+                m.closeTimelinePreview();
+                m.setDoneTask(task);
+              },
+              onRestart: function(task) {
+                m.closeTimelinePreview();
+                m.setCreateState({ source: "2", originTask: task });
+              },
+              onTimeline: function(task) {
+                m.closeTimelinePreview();
+                m.setTimelineTask(task);
+              },
+              onDelete: m.deletePreviewTask
+            }
+          }) : null,
+          m.nodeModal ? h(NodeModal, {
+            sheet,
+            key: "node-" + (m.nodeModal.node ? m.nodeModal.node.id : "new"),
+            t,
+            api,
+            node: m.nodeModal.node,
+            parentId: m.nodeModal.parentId,
+            type: m.nodeModal.type,
+            onClose: function() {
+              m.setNodeModal(null);
+            },
+            onSaved: m.nodeSaved
+          }) : null,
+          m.editTask ? h(EditModal, {
+            sheet,
+            key: "edit-" + m.editTask.id,
+            t,
+            api,
+            task: m.editTask,
+            lang,
+            tree: m.tree,
+            onClose: function() {
+              m.setEditTask(null);
+            },
+            onSaved: function(result) {
+              m.setEditTask(null);
+              m.refreshList();
+              m.bumpTimeline();
+              m.say(ownership.receipt(result));
+            }
+          }) : null,
+          m.doneTask ? h(DoneModal, {
+            sheet,
+            key: m.doneTask.id,
+            t,
+            api,
+            task: m.doneTask,
+            lang,
+            onClose: function() {
+              m.setDoneTask(null);
+            },
+            onDone: function() {
+              m.setDoneTask(null);
+              m.refreshList();
+              m.bumpTimeline();
+              m.say(t.doneSuccess);
+            },
+            onError: function(e) {
+              m.setDoneTask(null);
+              m.say(e);
+            }
+          }) : null,
+          m.selectedOpen && m.batchMode ? h(BatchModal, {
+            sheet,
+            key: m.batchMode,
+            t,
+            api,
+            mode: m.batchMode,
+            items: m.selectedItems,
+            tables: m.tables,
+            tree: m.tree,
+            onClose: function() {
+              m.setBatchMode(null);
+            },
+            onDone: m.batchDone
+          }) : null,
+          m.toast ? h("div", { className: "wbt-toast", key: "toast" }, m.toast) : null
+        ]);
+      };
     };
   }
 });
@@ -10534,225 +11120,6 @@ var require_selection_bar = __commonJS({
   }
 });
 
-// packages/addons/tasks/client/modals/task-preview.cjs
-var require_task_preview = __commonJS({
-  "packages/addons/tasks/client/modals/task-preview.cjs"(exports2, module2) {
-    "use strict";
-    var createOverlay = require_overlay();
-    module2.exports = function createTaskPreview(React, TaskItem) {
-      var h = React.createElement;
-      var Overlay = createOverlay({
-        maskClass: "wbt-modal-mask",
-        dialogClass: "wbt-modal wide wbt-preview",
-        ariaLabelledByOf: function() {
-          return "wbt-preview-title";
-        },
-        // 关闭按钮自己带 autoFocus，外壳不要抢首焦点。
-        autoFocusDialog: false
-      });
-      function TaskPreview(props) {
-        var t = props.t, task = props.task;
-        return h(
-          Overlay,
-          { onClose: props.onClose, autoFocus: false },
-          h(
-            "div",
-            { className: "wbt-modal-head wbt-preview-head" },
-            h("h3", { id: "wbt-preview-title" }, String(task.title || "").trim() || t.previewUntitled),
-            h("button", { type: "button", className: "wbt-icon", title: t.close, "aria-label": t.close, autoFocus: true, onClick: props.onClose }, "\xD7")
-          ),
-          h("div", { className: "wbt-preview-body" }, h(TaskItem, props.cardProps))
-        );
-      }
-      return TaskPreview;
-    };
-  }
-});
-
-// packages/addons/tasks/client/views/layouts/tasks-overlays.cjs
-var require_tasks_overlays = __commonJS({
-  "packages/addons/tasks/client/views/layouts/tasks-overlays.cjs"(exports2, module2) {
-    module2.exports = function createOverlays(deps) {
-      var React = deps.React;
-      var h = React.createElement;
-      var TaskItem = deps.TaskItem;
-      var CreateModal = deps.CreateModal;
-      var TimelineModal = deps.TimelineModal;
-      var NodeModal = deps.NodeModal;
-      var EditModal = deps.EditModal;
-      var DoneModal = deps.DoneModal;
-      var BatchModal = deps.BatchModal;
-      var TaskPreview = require_task_preview()(React, TaskItem);
-      var ownership = require_ownership();
-      return function renderOverlays(m) {
-        var t = m.t;
-        var sheet = m.compact === true;
-        var api = m.api;
-        var lang = m.lang;
-        return h("div", { className: "wbt-overlays", style: { display: "contents" } }, [
-          m.createState ? h(CreateModal, {
-            sheet,
-            key: (m.createState.source || "0") + "-" + (m.createState.originTask && m.createState.originTask.id || ""),
-            t,
-            api,
-            tree: m.tree,
-            source: m.createState.source,
-            originTask: m.createState.originTask,
-            defaultTableId: m.createState.defaultTableId,
-            defaults: {
-              priority: m.cfg["form.defaultPriority"],
-              difficulty: m.cfg["form.defaultDifficulty"],
-              targetOffset: m.cfg["form.defaultTargetOffset"]
-            },
-            onClose: function() {
-              m.setCreateState(null);
-            },
-            onCreated: function(result) {
-              m.setCreateState(null);
-              m.refreshList();
-              m.refreshTree();
-              m.bumpTimeline();
-              m.say(ownership.receipt(result));
-            }
-          }) : null,
-          m.timelineTask ? h(TimelineModal, {
-            sheet,
-            key: m.timelineTask.id,
-            t,
-            api,
-            task: m.timelineTask,
-            onChanged: m.refreshList,
-            refreshKey: m.timelineReload,
-            onClose: function() {
-              m.setTimelineTask(null);
-              m.setTimelinePreview(null);
-            },
-            // 成员行只开只读预览；预览里的「编辑」才进编辑面板。
-            onOpen: m.openTimelinePreview,
-            onCreateTimeline: function(originTask) {
-              m.setTimelineTask(null);
-              m.setTimelinePreview(null);
-              m.setCreateState({ source: "1", originTask, defaultTableId: originTask.tableId });
-            }
-          }) : null,
-          m.timelineTask && m.timelinePreview ? h(TaskPreview, {
-            key: "preview-" + m.timelinePreview.id,
-            t,
-            task: m.timelinePreview,
-            onClose: m.closeTimelinePreview,
-            cardProps: {
-              task: m.timelinePreview,
-              t,
-              lang,
-              keyword: "",
-              bodyMode: m.cfg["ui.bodyMode"],
-              update: function(task, patch) {
-                api.call("tasks.update", Object.assign({ id: task.id }, patch)).then(function(r) {
-                  if (!r || !r.ok) {
-                    m.say(r && r.error || "update failed");
-                    return;
-                  }
-                  return api.call("tasks.get", { id: task.id }).then(function(next) {
-                    if (next && next.ok && next.result && next.result.task) m.setTimelinePreview(next.result.task);
-                    m.refreshList();
-                    m.bumpTimeline();
-                  });
-                }).catch(function(e) {
-                  m.say(String(e && e.message || e));
-                });
-              },
-              onEdit: function(task) {
-                m.closeTimelinePreview();
-                m.setEditTask(task);
-              },
-              onDone: function(task) {
-                m.closeTimelinePreview();
-                m.setDoneTask(task);
-              },
-              onRestart: function(task) {
-                m.closeTimelinePreview();
-                m.setCreateState({ source: "2", originTask: task });
-              },
-              onTimeline: function(task) {
-                m.closeTimelinePreview();
-                m.setTimelineTask(task);
-              },
-              onDelete: m.deletePreviewTask
-            }
-          }) : null,
-          m.nodeModal ? h(NodeModal, {
-            sheet,
-            key: "node-" + (m.nodeModal.node ? m.nodeModal.node.id : "new"),
-            t,
-            api,
-            node: m.nodeModal.node,
-            parentId: m.nodeModal.parentId,
-            type: m.nodeModal.type,
-            onClose: function() {
-              m.setNodeModal(null);
-            },
-            onSaved: m.nodeSaved
-          }) : null,
-          m.editTask ? h(EditModal, {
-            sheet,
-            key: "edit-" + m.editTask.id,
-            t,
-            api,
-            task: m.editTask,
-            lang,
-            tree: m.tree,
-            onClose: function() {
-              m.setEditTask(null);
-            },
-            onSaved: function(result) {
-              m.setEditTask(null);
-              m.refreshList();
-              m.bumpTimeline();
-              m.say(ownership.receipt(result));
-            }
-          }) : null,
-          m.doneTask ? h(DoneModal, {
-            sheet,
-            key: m.doneTask.id,
-            t,
-            api,
-            task: m.doneTask,
-            lang,
-            onClose: function() {
-              m.setDoneTask(null);
-            },
-            onDone: function() {
-              m.setDoneTask(null);
-              m.refreshList();
-              m.bumpTimeline();
-              m.say(t.doneSuccess);
-            },
-            onError: function(e) {
-              m.setDoneTask(null);
-              m.say(e);
-            }
-          }) : null,
-          m.selectedOpen && m.batchMode ? h(BatchModal, {
-            sheet,
-            key: m.batchMode,
-            t,
-            api,
-            mode: m.batchMode,
-            items: m.selectedItems,
-            tables: m.tables,
-            tree: m.tree,
-            onClose: function() {
-              m.setBatchMode(null);
-            },
-            onDone: m.batchDone
-          }) : null,
-          m.toast ? h("div", { className: "wbt-toast", key: "toast" }, m.toast) : null
-        ]);
-      };
-    };
-  }
-});
-
 // packages/addons/tasks/client/views/layouts/tasks-wide-layout.cjs
 var require_tasks_wide_layout = __commonJS({
   "packages/addons/tasks/client/views/layouts/tasks-wide-layout.cjs"(exports2, module2) {
@@ -11020,524 +11387,263 @@ var require_tasks_view = __commonJS({
   }
 });
 
-// packages/addons/tasks/client/views/shells/mid-shell.cjs
-var require_mid_shell2 = __commonJS({
-  "packages/addons/tasks/client/views/shells/mid-shell.cjs"(exports2, module2) {
-    module2.exports = function createMidShell(deps) {
-      var kit = require_shell_base()(deps);
-      var MidLayout = require_tasks_wide_layout()(deps, { panel: "top", rootClass: "wbt-mid" });
-      function MidBody(props) {
-        var model = kit.stateFor(props, { compact: false });
-        return MidLayout({ model, h: kit.h });
-      }
-      return kit.gate(MidBody);
-    };
-  }
-});
-
-// wb-shared:gestures
-var require_gestures = __commonJS({
-  "wb-shared:gestures"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["gestures"];
-  }
-});
-
-// packages/addons/tasks/client/views/compact/bars.cjs
-var require_bars = __commonJS({
-  "packages/addons/tasks/client/views/compact/bars.cjs"(exports2, module2) {
+// packages/addons/tasks/client/views/narrow/sections.cjs
+var require_sections = __commonJS({
+  "packages/addons/tasks/client/views/narrow/sections.cjs"(exports2, module2) {
     "use strict";
-    var filters = require_task_filter_model();
-    var renderFilterPanel = require_task_filter_panel();
-    module2.exports = function createBars(deps) {
-      var React = deps.React, h = React.createElement;
-      var Icon2 = deps.Icon, statusInfo = deps.statusInfo, cx = deps.cx;
-      var SS = require_scroll_strip();
-      var STATUS_IDS = ["0", "2", "1", "4", "3"];
-      function IconButton(props) {
-        return h("button", {
-          type: "button",
-          className: "wbtc-icon" + (props.className ? " " + props.className : ""),
-          title: props.label,
-          "aria-label": props.label,
-          "aria-pressed": props.pressed === void 0 ? void 0 : !!props.pressed,
-          disabled: !!props.disabled,
-          onClick: props.onClick
-        }, h(Icon2, { name: props.name, size: props.size || 17 }), props.children || null);
+    var SECTIONS = ["overdue", "today", "week", "later", "done"];
+    var LABELS = {
+      zh: {
+        overdue: "\u903E\u671F",
+        today: "\u4ECA\u5929",
+        week: "\u672C\u5468",
+        later: "\u7A0D\u540E",
+        done: "\u5DF2\u5B8C\u6210",
+        all: "\u5168\u90E8",
+        back: "\u8FD4\u56DE",
+        search: "\u641C\u7D22",
+        filter: "\u7B5B\u9009",
+        tree: "\u76EE\u5F55",
+        more: "\u66F4\u591A",
+        newTask: "\u65B0\u5EFA",
+        detail: "\u8BE6\u60C5",
+        complete: "\u5B8C\u6210",
+        reopen: "\u91CD\u65B0\u5F00\u542F",
+        reschedule: "\u6539\u671F",
+        move: "\u79FB\u5230\u522B\u7684\u8868",
+        priority: "\u4F18\u5148\u7EA7",
+        edit: "\u7F16\u8F91",
+        del: "\u5220\u9664",
+        timeline: "\u65F6\u95F4\u7EBF",
+        workspace: "\u5DE5\u4F5C\u533A",
+        desc: "\u6B63\u6587",
+        review: "\u590D\u6838",
+        source: "\u6765\u6E90",
+        subtasks: "\u5B50\u4EFB\u52A1",
+        next: "\u4E0B\u4E00\u6B65",
+        prev: "\u4E0A\u4E00\u6B65",
+        submit: "\u4FDD\u5B58",
+        cancel: "\u53D6\u6D88",
+        belong: "\u5F52\u5C5E",
+        titleLabel: "\u6807\u9898",
+        descLabel: "\u63CF\u8FF0",
+        dateLabel: "\u65E5\u671F",
+        difficulty: "\u96BE\u5EA6",
+        tags: "\u6807\u7B7E",
+        table: "\u4EFB\u52A1\u8868",
+        timelineLabel: "\u65F6\u95F4\u7EBF",
+        noTask: "\u5F53\u524D\u8303\u56F4\u6CA1\u6709\u4EFB\u52A1",
+        pickTask: "\u4ECE\u5DE6\u4FA7\u5217\u8868\u9009\u4E00\u6761\u4EFB\u52A1\uFF0C\u8BE6\u60C5\u663E\u793A\u5728\u8FD9\u91CC",
+        loading: "\u8F7D\u5165\u4E2D\u2026",
+        retry: "\u91CD\u8BD5",
+        selectedCount: "\u5DF2\u9009",
+        items: "\u6761",
+        page: "\u7B2C",
+        pageOf: "\u9875 / \u5171",
+        refresh: "\u5237\u65B0",
+        manage: "\u7BA1\u7406",
+        addGroup: "\u52A0\u7EC4",
+        addTable: "\u52A0\u8868",
+        select: "\u9009\u62E9",
+        clearDate: "\u6E05\u9664\u65E5\u671F",
+        dueToday: "\u4ECA\u5929",
+        dueTomorrow: "\u660E\u5929",
+        dueWeekEnd: "\u672C\u5468\u65E5",
+        doneToast: "\u5DF2\u5B8C\u6210",
+        movedToast: "\u5DF2\u79FB\u52A8",
+        savedToast: "\u5DF2\u4FDD\u5B58",
+        noDesc: "\u6CA1\u6709\u586B\u5199\u6B63\u6587",
+        noReview: "\u8FD8\u6CA1\u6709\u590D\u6838",
+        noTimeline: "\u6CA1\u6709\u52A0\u5165\u65F6\u95F4\u7EBF",
+        noWorkspace: "\u6CA1\u6709\u5173\u8054\u5DE5\u4F5C\u533A",
+        noSource: "\u6CA1\u6709\u6765\u6E90\u4FE1\u606F",
+        emptySection: "\u8FD9\u4E00\u6BB5\u6CA1\u6709\u4EFB\u52A1",
+        undo: "\u64A4\u9500",
+        close: "\u5173\u95ED",
+        titlePh: "\u8981\u505A\u4EC0\u4E48",
+        descPh: "\u8865\u5145\u8BF4\u660E\uFF08\u53EF\u9009\uFF09",
+        filterHint: "\u6807\u7B7E\u4E0E\u96BE\u5EA6\u51B3\u5B9A\u5217\u8868\u8303\u56F4",
+        step1: "\u6807\u9898",
+        step2: "\u65F6\u95F4\u4E0E\u4F18\u5148\u7EA7",
+        step3: "\u5F52\u5C5E",
+        pickTable: "\u9009\u4EFB\u52A1\u8868",
+        needTitle: "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A",
+        needTable: "\u8BF7\u9009\u62E9\u4EFB\u52A1\u8868",
+        moveTo: "\u79FB\u5230",
+        openTimeline: "\u6253\u5F00\u65F6\u95F4\u7EBF",
+        taskId: "\u4EFB\u52A1",
+        count: "\u6761"
+      },
+      en: {
+        overdue: "Overdue",
+        today: "Today",
+        week: "This week",
+        later: "Later",
+        done: "Done",
+        all: "All",
+        back: "Back",
+        search: "Search",
+        filter: "Filter",
+        tree: "Folders",
+        more: "More",
+        newTask: "New",
+        detail: "Detail",
+        complete: "Complete",
+        reopen: "Reopen",
+        reschedule: "Reschedule",
+        move: "Move to table",
+        priority: "Priority",
+        edit: "Edit",
+        del: "Delete",
+        timeline: "Timeline",
+        workspace: "Workspaces",
+        desc: "Body",
+        review: "Review",
+        source: "Source",
+        subtasks: "Subtasks",
+        next: "Next",
+        prev: "Back",
+        submit: "Save",
+        cancel: "Cancel",
+        belong: "Belongs to",
+        titleLabel: "Title",
+        descLabel: "Description",
+        dateLabel: "Date",
+        difficulty: "Difficulty",
+        tags: "Tags",
+        table: "Table",
+        timelineLabel: "Timeline",
+        noTask: "No tasks in this scope",
+        pickTask: "Pick a task from the list to see its details",
+        loading: "Loading\u2026",
+        retry: "Retry",
+        selectedCount: "Selected",
+        items: "items",
+        page: "Page",
+        pageOf: "/",
+        refresh: "Refresh",
+        manage: "Manage",
+        addGroup: "Add group",
+        addTable: "Add table",
+        select: "Select",
+        clearDate: "Clear date",
+        dueToday: "Today",
+        dueTomorrow: "Tomorrow",
+        dueWeekEnd: "This Sunday",
+        doneToast: "Completed",
+        movedToast: "Moved",
+        savedToast: "Saved",
+        noDesc: "No body text",
+        noReview: "No review yet",
+        noTimeline: "Not in a timeline",
+        noWorkspace: "No workspace linked",
+        noSource: "No source info",
+        emptySection: "Nothing in this section",
+        undo: "Undo",
+        close: "Close",
+        titlePh: "What to do",
+        descPh: "Extra notes (optional)",
+        filterHint: "Tags and difficulty scope the list",
+        step1: "Title",
+        step2: "When & priority",
+        step3: "Belongs to",
+        pickTable: "Pick a table",
+        needTitle: "Title is required",
+        needTable: "Pick a table",
+        moveTo: "Move to",
+        openTimeline: "Open timeline",
+        taskId: "Task",
+        count: "items"
       }
-      function TopBar(props) {
-        var t = props.t;
-        if (props.selection) {
-          var sel = props.selection;
-          return h(
-            "div",
-            { className: "wbtc-top", role: "toolbar", "aria-label": t.select },
-            h(IconButton, { name: "close", label: t.cancelSelect, onClick: sel.onCancel }),
-            h(
-              "div",
-              { className: "wbtc-headtext" },
-              h("div", { className: "wbtc-headtitle" }, t.selectedCount.replace("{n}", String(sel.count))),
-              h("div", { className: "wbtc-headsub" }, t.all + " " + (props.total || 0))
-            ),
-            h("button", { type: "button", className: "wbtc-btn", onClick: sel.onSelectAll }, t.selectAll),
-            // 右侧按 §4.6 收成「全选 / 取消」两个动作：取消退出选择模式，与左侧 ✕ 等价，
-            // 留两份是因为单手拿手机时拇指更常落在右边。
-            h("button", { type: "button", className: "wbtc-btn", onClick: sel.onCancel }, t.cancel)
-          );
-        }
-        if (props.searchOpen) {
-          return h(
-            "div",
-            { className: "wbtc-top" },
-            h(IconButton, { name: "left", label: t.back, onClick: props.searchClose }),
-            h(
-              "form",
-              {
-                className: "wbtc-search",
-                onSubmit: function(e) {
-                  e.preventDefault();
-                  props.searchSubmit();
-                }
-              },
-              h("input", {
-                className: "wbtc-search-input",
-                type: "search",
-                inputMode: "search",
-                enterKeyHint: "search",
-                placeholder: t.search,
-                "aria-label": t.search,
-                value: props.searchValue,
-                autoFocus: true,
-                onChange: function(e) {
-                  props.searchInput(e.target.value);
-                }
-              }),
-              h(IconButton, { name: "search", label: t.search, onClick: props.searchSubmit })
-            )
-          );
-        }
-        return h(
-          "div",
-          { className: "wbtc-top", role: "toolbar" },
-          h(IconButton, { name: "left", label: t.back, onClick: props.onBack, disabled: props.backDisabled }),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbtc-headtext",
-              onClick: props.onTitleClick || null,
-              "aria-label": props.title + (props.sub ? " \xB7 " + props.sub : "")
-            },
-            h("div", { className: "wbtc-headtitle" }, props.title),
-            props.sub ? h("div", { className: "wbtc-headsub" }, props.sub) : null
-          ),
-          h(IconButton, { name: "search", label: t.search, onClick: props.onSearch }),
-          h(IconButton, { name: "more", label: t.more, onClick: props.onMore })
-        );
-      }
-      function ScopeRow(props) {
-        var t = props.t;
-        var path = (props.path || []).slice(0, -1);
-        var crumb = path.length ? h("div", { className: "wbt-path" }, path.map(function(p, i) {
-          return h(
-            React.Fragment,
-            { key: String(p.id) + "-" + i },
-            i > 0 ? h("span", { className: "sep", children: "\u203A" }) : null,
-            h("button", {
-              type: "button",
-              title: p.name || p.id,
-              onClick: function(e) {
-                e.stopPropagation();
-                props.onPick(p, i, props.path);
-              }
-            }, p.name || p.id)
-          );
-        })) : h("div", { className: "wbt-path" }, t.all);
-        return h(
-          "div",
-          { className: "wbtc-scope" },
-          crumb,
-          h("span", { className: "wbtc-scope-count" }, props.count + " " + t.items),
-          props.onFilter ? h(
-            "span",
-            { className: "wbtc-iconpos" },
-            h(IconButton, { name: "filter", label: t.filter, size: 15, onClick: props.onFilter }),
-            props.filterCount >= 2 ? h("span", { className: "wbtc-badge-dot", "aria-hidden": "true" }, String(props.filterCount)) : null
-          ) : null,
-          h(IconButton, { name: "layers", label: t.catalog, size: 15, onClick: props.onCatalog })
-        );
-      }
-      function StatusChips(props) {
-        var t = props.t, value = props.value;
-        var all = !value.statuses.length;
-        return h(
-          SS.ScrollStrip,
-          { h, React, label: t.status },
-          h("button", {
-            type: "button",
-            className: "wbtc-chip",
-            "aria-pressed": all,
-            onClick: function() {
-              props.onChange(filters.toggle(value, "all"));
-            }
-          }, t.all),
-          STATUS_IDS.map(function(id) {
-            var info = statusInfo(id);
-            var on = !all && filters.includes(value, id);
-            return h("button", {
-              key: id,
-              type: "button",
-              className: "wbtc-chip",
-              "aria-pressed": on,
-              "data-status": id,
-              onClick: function() {
-                props.onChange(filters.toggle(value, id));
-              }
-            }, props.lang === "en" ? info.en : info.zh);
-          })
-        );
-      }
-      function PresetChips(props) {
-        var t = props.t, value = props.value;
-        var active = filters.activePreset(value);
-        var openS = React.useState(false), open = openS[0], setOpen = openS[1];
-        var names = renderFilterPanel.presetNames(props.lang);
-        return h(
-          "div",
-          { className: "wbtc-chips wbtc-presets", "data-open": open ? "true" : "false" },
-          h(
-            SS.ScrollStrip,
-            { h, React, label: t.filter },
-            filters.presets.map(function(id) {
-              var on = active === id;
-              return h("button", {
-                key: id,
-                type: "button",
-                className: "wbtc-chip is-preset",
-                "data-preset": id,
-                "aria-pressed": on,
-                onClick: function() {
-                  props.onChange(on ? filters.empty() : filters.presetValue(id));
-                }
-              }, names[id] || id);
-            }),
-            h("button", {
-              type: "button",
-              className: "wbtc-more",
-              "aria-expanded": open,
-              onClick: function() {
-                setOpen(!open);
-              }
-            }, open ? t.hide : t.more, h(Icon2, { name: open ? "up" : "down", size: 12 }))
-          )
-        );
-      }
-      return { IconButton, TopBar, ScopeRow, StatusChips, PresetChips, STATUS_IDS };
     };
-  }
-});
-
-// packages/addons/tasks/client/views/compact/panels.cjs
-var require_panels = __commonJS({
-  "packages/addons/tasks/client/views/compact/panels.cjs"(exports2, module2) {
-    "use strict";
-    var filters = require_task_filter_model();
-    module2.exports = function createPanels(deps) {
-      var React = deps.React, h = React.createElement;
-      var Icon2 = deps.Icon;
-      var SB = require_sticky_bar();
-      function MenuRow(props) {
-        return h("button", {
-          type: "button",
-          className: "wbtc-btn" + (props.danger ? " is-danger" : ""),
-          onClick: props.onClick,
-          "data-action": props.action
-        }, props.icon ? h(Icon2, { name: props.icon, size: 15 }) : null, props.children);
+    function txt(lang) {
+      return LABELS[lang === "en" ? "en" : "zh"];
+    }
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+    function todayISO() {
+      var d = /* @__PURE__ */ new Date();
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+    function addDays(n) {
+      var d = /* @__PURE__ */ new Date();
+      d.setDate(d.getDate() + Number(n || 0));
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+    function dayGap(dateText) {
+      if (!dateText) return null;
+      var d = /* @__PURE__ */ new Date(String(dateText) + "T00:00:00");
+      if (Number.isNaN(d.getTime())) return null;
+      var today = /* @__PURE__ */ new Date();
+      today.setHours(0, 0, 0, 0);
+      return Math.round((d.getTime() - today.getTime()) / 864e5);
+    }
+    function isFinished(task) {
+      var status = String(task && task.status);
+      return status === "1" || status === "2" || status === "3";
+    }
+    function bucketOf(task) {
+      if (isFinished(task)) return "done";
+      var gap = dayGap(task.targetDate);
+      if (gap === null) return "later";
+      if (gap < 0) return "overdue";
+      if (gap === 0) return "today";
+      if (gap <= 7) return "week";
+      return "later";
+    }
+    function compareInBucket(a, b, bucket) {
+      if (bucket === "done") {
+        var da = String(a.doneDate || a.shutdownDate || a.targetDate || "");
+        var db = String(b.doneDate || b.shutdownDate || b.targetDate || "");
+        if (da !== db) return da < db ? 1 : -1;
+      } else {
+        var ta = String(a.targetDate || "9999-12-31");
+        var tb = String(b.targetDate || "9999-12-31");
+        if (ta !== tb) return ta < tb ? -1 : 1;
       }
-      function CatalogBody(props) {
-        var m = props.m, t = m.t;
-        var query = String(m.treeQuery || "").trim().toLowerCase();
-        var expanded = m.expanded || /* @__PURE__ */ new Set();
-        var tree = Array.isArray(m.tree) ? m.tree : [];
-        var currentTable = String(m.target && m.target.tableId || "");
-        var currentGroup = String(m.target && m.target.groupId || "");
-        function isTable(node) {
-          return String(node.type) === "1";
-        }
-        function isCurrent(node) {
-          return isTable(node) ? String(node.id) === currentTable : !currentTable && String(node.id) === currentGroup;
-        }
-        function countOf(node) {
-          return !isTable(node) && node.children && node.children.length ? node.children.length : 0;
-        }
-        function trailOf(nodes, id, trail) {
-          for (var i = 0; i < (nodes || []).length; i += 1) {
-            var node = nodes[i];
-            var next = trail.concat([String(node.id)]);
-            if (String(node.id) === id) return next;
-            var hit = node.children ? trailOf(node.children, id, next) : null;
-            if (hit) return hit;
-          }
-          return null;
-        }
-        var currentId = currentTable || currentGroup;
-        React.useEffect(function() {
-          if (!currentId || !m.expandIds) return;
-          var trail = trailOf(tree, currentId, []);
-          if (trail && trail.length > 1) m.expandIds(trail.slice(0, -1));
-        }, [currentId, tree.length]);
-        var rows = [];
-        function walk(nodes, depth) {
-          (nodes || []).forEach(function(node) {
-            var name = String(node.name || "");
-            var hit = !query || name.toLowerCase().indexOf(query) >= 0;
-            if (hit) rows.push({ node, depth });
-            var open = query ? true : expanded.has(String(node.id));
-            if (!isTable(node) && open && node.children && node.children.length) walk(node.children, depth + 1);
-          });
-        }
-        walk(tree, 0);
-        function pick(node) {
-          var id = String(node.id);
-          if (!isTable(node)) {
-            if (m.pickNode) m.pickNode(node);
-            if (m.toggleExpanded && !expanded.has(id)) m.toggleExpanded(id);
-            return;
-          }
-          if (m.pickNode) m.pickNode(node);
-          props.close();
-        }
-        return h(
-          "div",
-          { className: "wbtc-sheet is-catalog" },
-          h(
-            "form",
-            {
-              className: "wbtc-tree-search",
-              onSubmit: function(e) {
-                e.preventDefault();
-              }
-            },
-            h("input", {
-              className: "wbt-input",
-              // 面板打开时焦点落在搜索框：手机上「找目录」几乎总是从输入开始（§4.2）。
-              "data-autofocus": true,
-              ref: m.treeSearchRef,
-              type: "search",
-              placeholder: t.treeSearch,
-              "aria-label": t.treeSearch,
-              value: m.treeQuery,
-              onChange: function(e) {
-                m.setTreeQuery(e.target.value);
-              }
-            })
-          ),
-          h(
-            "div",
-            { className: "wbtc-tree", role: "tree", "aria-label": t.tree },
-            rows.length ? rows.map(function(row) {
-              var node = row.node, leaf = isTable(node), kids = countOf(node);
-              var open = query ? true : expanded.has(String(node.id));
-              var cur = isCurrent(node);
-              return h(
-                "div",
-                {
-                  key: String(node.id),
-                  className: "wbtc-node" + (leaf ? " is-leaf" : "") + (cur ? " is-current" : ""),
-                  role: "treeitem",
-                  "aria-selected": cur,
-                  "aria-expanded": leaf ? void 0 : !!open,
-                  "data-node-id": String(node.id),
-                  style: { paddingLeft: 6 + row.depth * 16 + "px" }
-                },
-                leaf ? h("span", { className: "wbtc-node-chev", "aria-hidden": true }) : h("button", {
-                  type: "button",
-                  className: "wbtc-node-chev",
-                  "aria-label": open ? t.hide : t.appear,
-                  onClick: function() {
-                    if (m.toggleExpanded) m.toggleExpanded(String(node.id));
-                  }
-                }, h(Icon2, { name: open ? "down" : "right", size: 14 })),
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    className: "wbtc-node-main",
-                    onClick: function() {
-                      pick(node);
-                    }
-                  },
-                  h(Icon2, { name: leaf ? "table" : "folder", size: 14 }),
-                  h("span", { className: "wbtc-node-name" }, String(node.name || "")),
-                  kids ? h("span", { className: "wbtc-node-count" }, String(kids)) : null
-                ),
-                cur ? h("span", { className: "wbtc-node-dot", "aria-hidden": true }) : null
-              );
-            }) : h("div", { className: "wbtc-empty", role: "status" }, h("div", { className: "wbtc-empty-title" }, t.treeNoMatch))
-          ),
-          h(
-            "div",
-            { className: "wbtc-tree-adds" },
-            h(MenuRow, { icon: "folderPlus", action: "add-group", onClick: function() {
-              m.setManager("add-group");
-              props.close();
-            } }, t.addGroup),
-            h(MenuRow, { icon: "filePlus", action: "add-table", onClick: function() {
-              m.setManager("add-table");
-              props.close();
-            } }, t.addTable),
-            h(MenuRow, { icon: "settings", action: "manager", onClick: function() {
-              m.setManager(true);
-              props.close();
-            } }, t.manager)
-          )
-        );
+      var pa = Number(a.priority || 0);
+      var pb = Number(b.priority || 0);
+      if (pa !== pb) return pb - pa;
+      return String(a.id) < String(b.id) ? -1 : 1;
+    }
+    function bucketize(records) {
+      var buckets = {};
+      for (var i = 0; i < SECTIONS.length; i += 1) buckets[SECTIONS[i]] = [];
+      (records || []).forEach(function(task) {
+        buckets[bucketOf(task)].push(task);
+      });
+      var out = [];
+      for (var j = 0; j < SECTIONS.length; j += 1) {
+        var id = SECTIONS[j];
+        var tasks = buckets[id];
+        if (!tasks.length) continue;
+        tasks.sort(function(a, b) {
+          return compareInBucket(a, b, id);
+        });
+        out.push({ id, label: id, count: tasks.length, tasks });
       }
-      function FilterBody(props) {
-        var m = props.m;
-        return h("div", { className: "wbtc-sheet" }, m.filterPanel);
-      }
-      function FilterFooter(props) {
-        var m = props.m, t = m.t;
-        var total = m.data && typeof m.data.total === "number" ? m.data.total : 0;
-        return h(
-          SB.StickyBar,
-          { h, flow: "inline", label: t.filter },
-          m.filterHint ? h("div", { className: "wbbar-note", role: "status" }, m.filterHint) : null,
-          h("button", {
-            type: "button",
-            className: "wbtc-primary",
-            onClick: function() {
-              props.close();
-            }
-          }, h(Icon2, { name: "filter", size: 16 }), t.results.replace("{n}", String(total))),
-          h("button", {
-            type: "button",
-            className: "wbtc-btn",
-            onClick: function() {
-              m.setFilterValue(filters.empty());
-              m.setFilterTagIds([]);
-              m.setDifficultyMissing(false);
-              m.setPageNumber(1);
-            }
-          }, t.reset)
-        );
-      }
-      function ActionsBody(props) {
-        var m = props.m, t = m.t, task = props.task;
-        var confirmS = React.useState(""), confirm = confirmS[0], setConfirm = confirmS[1];
-        var openLike = String(task.status) === "0" || String(task.status) === "4";
-        if (confirm === "delete") {
-          return h(
-            "div",
-            { className: "wbtc-sheet" },
-            h("div", { className: "wbtc-note", role: "alert" }, t.deleteTaskConfirm),
-            h(MenuRow, {
-              danger: true,
-              action: "delete-confirm",
-              onClick: function() {
-                m.deleteTask(task);
-                props.close();
-              }
-            }, h(Icon2, { name: "trash", size: 15 }), t.del + " \xB7 " + task.title),
-            h(MenuRow, { action: "delete-cancel", onClick: function() {
-              setConfirm("");
-            } }, t.cancel)
-          );
-        }
-        return h(
-          "div",
-          { className: "wbtc-sheet" },
-          h(MenuRow, { icon: "pencil", action: "edit", onClick: function() {
-            props.onEdit(task);
-            props.close();
-          } }, t.edit),
-          openLike ? h(MenuRow, { icon: "check", action: "done", onClick: function() {
-            props.onDone(task);
-            props.close();
-          } }, t.complete) : h(MenuRow, { icon: "restart", action: "restart", onClick: function() {
-            props.onRestart(task);
-            props.close();
-          } }, t.restart),
-          openLike ? h(MenuRow, { icon: "stop", action: "shutdown", onClick: function() {
-            m.update(task, { type: "STATUS", status: "1", date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) });
-            props.close();
-          } }, t.shutdownOp) : null,
-          h(MenuRow, { icon: "timeline", action: "timeline", onClick: function() {
-            props.onTimeline(task);
-            props.close();
-          } }, t.timeline),
-          h(MenuRow, {
-            icon: "select",
-            action: "select",
-            onClick: function() {
-              m.setSelectionMode(true);
-              m.toggleSelect(task.id);
-              props.close();
-            }
-          }, t.select),
-          h(MenuRow, { danger: true, icon: "trash", action: "delete", onClick: function() {
-            setConfirm("delete");
-          } }, t.del)
-        );
-      }
-      function MoreBody(props) {
-        var m = props.m, t = m.t;
-        function run(fn) {
-          fn();
-          props.close();
-        }
-        return h(
-          "div",
-          { className: "wbtc-sheet" },
-          h(MenuRow, { icon: "plus", action: "new", onClick: function() {
-            run(props.onNew);
-          } }, t.newTask),
-          h(MenuRow, { icon: "folderPlus", action: "add-group", onClick: function() {
-            run(function() {
-              m.setManager("add-group");
-            });
-          } }, t.addGroup),
-          h(MenuRow, { icon: "filePlus", action: "add-table", onClick: function() {
-            run(function() {
-              m.setManager("add-table");
-            });
-          } }, t.addTable),
-          h(MenuRow, { icon: "settings", action: "manager", onClick: function() {
-            run(function() {
-              m.setManager(true);
-            });
-          } }, t.manager),
-          h(MenuRow, { icon: "refresh", action: "refresh", onClick: function() {
-            run(m.refreshList);
-          } }, t.refresh),
-          h(MenuRow, {
-            icon: "select",
-            action: "select",
-            onClick: function() {
-              run(function() {
-                m.setSelectionMode(true);
-              });
-            }
-          }, t.select)
-        );
-      }
-      return {
-        MenuRow,
-        CatalogBody,
-        FilterBody,
-        FilterFooter,
-        ActionsBody,
-        MoreBody
-      };
+      return out;
+    }
+    function dueText(task, lang) {
+      var gap = dayGap(task.targetDate);
+      if (!task.targetDate) return lang === "en" ? "No date" : "\u672A\u5B9A\u65E5\u671F";
+      if (gap === null) return String(task.targetDate);
+      if (gap < 0) return lang === "en" ? -gap + "d late" : "\u903E\u671F " + -gap + " \u5929";
+      if (gap === 0) return lang === "en" ? "today" : "\u4ECA\u5929";
+      if (gap === 1) return lang === "en" ? "tomorrow" : "\u660E\u5929";
+      return lang === "en" ? "in " + gap + "d" : gap + " \u5929\u540E";
+    }
+    module2.exports = {
+      SECTIONS,
+      txt,
+      todayISO,
+      addDays,
+      dayGap,
+      isFinished,
+      bucketOf,
+      bucketize,
+      dueText
     };
   }
 });
@@ -11558,829 +11664,1869 @@ var require_quick_menu = __commonJS({
   }
 });
 
-// packages/addons/tasks/client/item/task-card-compact.cjs
-var require_task_card_compact = __commonJS({
-  "packages/addons/tasks/client/item/task-card-compact.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createTaskCardCompact(deps) {
-      var React = deps.React;
-      var h = React.createElement;
-      var Highlight = require_highlight2()(React);
-      var statusInfo = deps.statusInfo;
-      var stars = deps.stars;
-      var pClass = deps.pClass;
-      var daysBetween = deps.daysBetween;
-      var Icon2 = deps.Icon;
-      function shortDate(text) {
-        var v = String(text || "");
-        return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.slice(5) : v;
-      }
-      function dueOf(task, t) {
-        if (!task.targetDate) return { text: "", over: false };
-        var label = t.target + " " + shortDate(task.targetDate);
-        var openLike = String(task.status) === "0" || String(task.status) === "4";
-        if (!openLike) return { text: label, over: false };
-        var days = daysBetween(task.targetDate);
-        if (days === null || days === void 0) return { text: label, over: false };
-        if (days < 0) return { text: label + " \xB7 " + t.overdue.replace("{n}", String(-days)), over: true };
-        if (days === 0) return { text: label + " \xB7 " + t.dueToday, over: true };
-        if (days === 1) return { text: label + " \xB7 " + t.dueTomorrow, over: false };
-        return { text: label + " \xB7 " + t.daysLeft.replace("{n}", String(days)), over: false };
-      }
-      function TaskCardCompact(props) {
-        var t = props.t;
-        var task = props.task;
-        var st = statusInfo(task.status);
-        var stName = props.lang === "en" ? st.en : st.zh;
-        var openLike = String(task.status) === "0" || String(task.status) === "4";
-        var tags = (task.tags || []).slice(0, 3);
-        var rest = (task.tags || []).length - tags.length;
-        var due = dueOf(task, t);
-        return h(
-          "div",
-          {
-            className: "wbtc-card",
-            role: "button",
-            tabIndex: props.selectionMode ? -1 : 0,
-            "aria-selected": props.selectionMode ? !!props.checked : void 0,
-            "data-task-id": String(task.id),
-            onKeyDown: function(e) {
-              if (e.key !== "Enter" && e.key !== " ") return;
-              e.preventDefault();
-              if (props.onKeyboardOpen) props.onKeyboardOpen(task);
-            }
-          },
-          props.selectionMode ? h("input", {
-            type: "checkbox",
-            className: "wbtc-check",
-            checked: !!props.checked,
-            "aria-label": task.title,
-            onChange: function(e) {
-              e.stopPropagation();
-              props.onCheck(task);
-            },
-            onClick: function(e) {
-              e.stopPropagation();
-            }
-          }) : null,
-          h(
-            "div",
-            { className: "wbtc-card-inner" },
-            h(
-              "div",
-              { className: "wbtc-card-body" },
-              h(
-                "div",
-                { className: "wbtc-card-top" },
-                h(
-                  "span",
-                  { className: "wbt-prio " + (openLike ? pClass(task.priority) : "low") },
-                  openLike ? "P" + task.priority : "\u2014"
-                ),
-                h("span", { className: "wbt-badge " + st.cls }, stName),
-                h("div", { className: "wbtc-card-title" }, h(Highlight, { text: task.title, keyword: props.keyword }))
-              ),
-              tags.length ? h("div", { className: "wbtc-card-tags" }, tags.map(function(tag) {
-                return h("span", { key: String(tag.id), className: "wbt-tag", title: tag.name }, "#" + tag.name);
-              }).concat(rest > 0 ? [h("span", { key: "rest", className: "wbt-tag" }, "+" + rest)] : [])) : null,
-              due.text || Number(task.difficulty) > 0 || task.publishDate ? h(
-                "div",
-                { className: "wbtc-card-foot" },
-                due.text ? h("span", { className: "wbtc-card-due" + (due.over ? " is-over" : "") }, due.text) : null,
-                h(
-                  "span",
-                  { className: "wbtc-card-right" },
-                  Number(task.difficulty) > 0 ? h("span", {
-                    className: "wbtc-card-stars",
-                    title: t.difficulty + " " + Number(task.difficulty).toFixed(1),
-                    "aria-label": t.difficulty + " " + Number(task.difficulty).toFixed(1)
-                  }, stars(task.difficulty)) : null,
-                  task.publishDate ? h("span", { className: "wbtc-card-pub" }, shortDate(task.publishDate)) : null
-                )
-              ) : null
-            )
-          ),
-          props.selectionMode ? null : h(
-            "span",
-            { className: "wbtc-card-go", "aria-hidden": "true" },
-            h(Icon2, { name: "right", size: 15 })
-          )
-        );
-      }
-      return TaskCardCompact;
-    };
+// wb-shared:gestures
+var require_gestures = __commonJS({
+  "wb-shared:gestures"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["gestures"];
   }
 });
 
-// packages/addons/tasks/client/views/compact/list-screen.cjs
-var require_list_screen = __commonJS({
-  "packages/addons/tasks/client/views/compact/list-screen.cjs"(exports2, module2) {
+// packages/addons/tasks/client/views/narrow/nav.cjs
+var require_nav = __commonJS({
+  "packages/addons/tasks/client/views/narrow/nav.cjs"(exports2, module2) {
     "use strict";
-    var DS = require_dropdown_select();
-    var CL = require_card_list();
-    var QM = require_quick_menu();
-    var SB = require_sticky_bar();
-    module2.exports = function createListScreen(deps) {
-      var React = deps.React, h = React.createElement;
-      var Icon2 = deps.Icon, cx = deps.cx;
-      var TaskCardCompact = require_task_card_compact()(deps);
-      var PER_PAGE = [12, 24, 48, 96];
-      function activeCount(value, tagIds, missing) {
-        var n = value.statuses.length ? 1 : 0;
-        ["publish", "done", "shutdown", "claimed", "target"].forEach(function(key) {
-          if (value[key] && (value[key].from || value[key].to)) n += 1;
-        });
-        if (value.priority.min && value.priority.min !== "0" || value.priority.max && value.priority.max !== "10") n += 1;
-        if (value.difficulty.min && value.difficulty.min !== "0" || value.difficulty.max && value.difficulty.max !== "5") n += 1;
-        if (value.workspaceIds && value.workspaceIds.length) n += 1;
-        if (value.noWorkspace) n += 1;
-        if (tagIds && tagIds.length) n += 1;
-        if (missing) n += 1;
-        return n;
+    var PS = require_panel_host();
+    var STORES = /* @__PURE__ */ new WeakMap();
+    function stableKey(viewParams) {
+      if (!viewParams || typeof viewParams !== "object") return "{}";
+      var keys = Object.keys(viewParams).sort();
+      var out = {};
+      for (var i = 0; i < keys.length; i += 1) out[keys[i]] = viewParams[keys[i]];
+      return JSON.stringify(out);
+    }
+    function createNav() {
+      var screens = [];
+      var sections = {};
+      var scrolls = {};
+      var focus = null;
+      var selected = null;
+      var listeners = [];
+      var version = 0;
+      var snap = null;
+      var host = PS.createStore();
+      function snapshot() {
+        if (!snap) snap = { version, screens, sections, focus, selected };
+        return snap;
       }
-      function BottomBar(props) {
-        var m = props.m, t = m.t;
-        if (m.selectionMode) {
-          var none = !m.selectedIds.size;
-          return h(
-            SB.StickyBar,
-            { h, tone: "accent", flow: "inline", label: t.select },
-            h("button", {
-              type: "button",
-              className: "wbtc-btn",
-              disabled: none,
-              onClick: function() {
-                m.claimSelected();
-              }
-            }, h(Icon2, { name: "check", size: 15 }), t.claimSelected),
-            h("button", {
-              type: "button",
-              className: "wbtc-btn is-danger",
-              disabled: none,
-              onClick: function() {
-                m.batchDelete();
-              }
-            }, h(Icon2, { name: "trash", size: 15 }), t.batchDelete),
-            h("button", {
-              type: "button",
-              className: "wbtc-btn",
-              disabled: none,
-              onClick: function() {
-                m.openSelected();
-              }
-            }, h(Icon2, { name: "more", size: 15 }), t.more)
-          );
+      function emit() {
+        snap = null;
+        version += 1;
+        var list = listeners.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i](snapshot());
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[tasks-nav] \u8BA2\u9605\u8005\u629B\u9519", error);
+          }
         }
-        var pages = m.totalPages || 1;
-        return h(
-          SB.StickyBar,
-          { h, flow: "inline", label: t.title },
-          h(
-            "div",
-            { className: "wbtc-pager" },
-            h("button", {
-              type: "button",
-              className: "wbtc-icon",
-              "aria-label": t.page,
-              disabled: m.pageNumber <= 1,
-              onClick: function() {
-                m.setPageNumber(Math.max(1, m.pageNumber - 1));
-              }
-            }, h(Icon2, { name: "left", size: 17 })),
-            h("span", { className: "wbtc-pageno", "aria-live": "polite" }, m.pageNumber + " / " + pages),
-            h("button", {
-              type: "button",
-              className: "wbtc-icon",
-              "aria-label": t.page,
-              disabled: m.pageNumber >= pages,
-              onClick: function() {
-                m.setPageNumber(Math.min(pages, m.pageNumber + 1));
-              }
-            }, h(Icon2, { name: "right", size: 17 }))
-          ),
-          h(DS.Select, {
-            className: "wbtc-perpage",
-            "aria-label": t.perPage,
-            value: String(m.pageSize),
-            onChange: function(e) {
-              m.setPageSize(Number(e.target.value));
-              m.setPageNumber(1);
-            }
-          }, PER_PAGE.map(function(n) {
-            return h("option", { key: n, value: String(n) }, String(n));
-          })),
-          h("button", {
-            type: "button",
-            className: "wbtc-primary",
-            onClick: props.onNew
-          }, h(Icon2, { name: "plus", size: 17 }), h("span", { className: "wbtc-primary-label" }, t.newTask))
-        );
       }
-      function rectOf(target) {
-        if (!target || typeof target.getBoundingClientRect !== "function") return void 0;
-        var rect = target.getBoundingClientRect();
-        return rect && rect.width >= 0 ? rect : void 0;
-      }
-      function quickItems(model, viewProps, task) {
-        var m = model;
-        var t = m.t;
-        var openLike = String(task.status) === "0" || String(task.status) === "4";
-        var items = [
-          { key: "edit", label: t.edit, icon: icon("pencil"), onSelect: function() {
-            viewProps.onEdit(task);
-          } },
-          openLike ? { key: "done", label: t.complete, icon: icon("check"), onSelect: function() {
-            viewProps.onDone(task);
-          } } : { key: "restart", label: t.restart, icon: icon("restart"), onSelect: function() {
-            viewProps.onRestart(task);
-          } },
-          { key: "timeline", label: t.timeline, icon: icon("timeline"), onSelect: function() {
-            viewProps.onTimeline(task);
-          } },
-          {
-            key: "select",
-            label: t.select,
-            icon: icon("select"),
-            onSelect: function() {
-              m.setSelectionMode(true);
-              m.toggleSelect(task.id);
-            }
-          },
-          {
-            key: "delete",
-            label: t.del,
-            tone: "danger",
-            icon: icon("trash"),
-            confirm: { text: t.deleteTaskConfirm, label: t.del },
-            onSelect: function() {
-              m.deleteTask(task);
-            }
-          }
-        ];
-        return items;
-      }
-      function icon(name) {
-        return function render() {
-          return h(Icon2, { name, size: 15 });
-        };
-      }
-      function ListScreen(props) {
-        var m = props.m, t = m.t, bars = props.bars, view = props.view;
-        var dense = props.dense === true;
-        var twoCol = props.columns === 2;
-        var records = m.data && m.data.records || [];
-        var total = m.data && typeof m.data.total === "number" ? m.data.total : 0;
-        var path = m.currentPath || [];
-        var nodeName = path.length ? String(path[path.length - 1].name || "") : "";
-        var listRef = React.useRef ? React.useRef(null) : { current: null };
-        var menuS = React.useState(null), menu = menuS[0], setMenu = menuS[1];
-        React.useEffect(function() {
-          if (!view.needRestore || !view.needRestore.current) return void 0;
-          if (!listRef.current || !records.length) return void 0;
-          var target = view.scrollPos.current || 0;
-          var timers = [];
-          function apply() {
-            var el = listRef.current;
-            if (!el) return;
-            if (Math.abs(el.scrollTop - target) > 1) el.scrollTop = target;
-            if (!view.focusId) return;
-            var card = el.querySelector('[data-task-id="' + view.focusId + '"]');
-            if (card && card.focus && document.activeElement !== card) card.focus();
-          }
-          [16, 80, 200, 400].forEach(function(delay) {
-            timers.push(setTimeout(apply, delay));
-          });
+      return {
+        panels: host,
+        get: snapshot,
+        subscribe: function(fn) {
+          listeners.push(fn);
           return function() {
-            timers.forEach(function(id) {
-              clearTimeout(id);
-            });
-            view.needRestore.current = false;
+            var at = listeners.indexOf(fn);
+            if (at >= 0) listeners.splice(at, 1);
           };
-        }, [records.length]);
-        var sub = m.titleKey ? t.searchCount.replace("{n}", String(total)) : nodeName;
-        var headProps = {
-          t,
-          selection: m.selectionMode ? {
-            count: m.selectedIds.size,
-            onCancel: function() {
-              m.clearSelection();
-              m.setSelectionMode(false);
-            },
-            onSelectAll: function() {
-              var next = new Set(m.selectedIds);
-              var allOn = records.length && records.every(function(r) {
-                return next.has(String(r.id));
-              });
-              records.forEach(function(r) {
-                if (allOn) next.delete(String(r.id));
-                else next.add(String(r.id));
-              });
-              m.setSelectedIds(next);
-            },
-            onClear: function() {
-              m.clearSelection();
-            }
-          } : null,
-          total,
-          title: t.records,
-          sub,
-          backDisabled: m.selectionMode ? false : path.length < 2,
-          onBack: props.onBack,
-          onTitleClick: function() {
-            view.openCatalog();
-          },
-          searchOpen: view.searchOpen,
-          searchValue: m.searchDraft,
-          searchInput: function(v) {
-            m.setSearchDraft(v);
-          },
-          searchSubmit: function() {
-            m.setTitleKey(m.searchDraft);
-            m.setPageNumber(1);
-          },
-          searchClose: function() {
-            view.setSearchOpen(false);
-            m.setSearchDraft("");
-            m.setTitleKey("");
-            m.setPageNumber(1);
-          },
-          onSearch: function() {
-            view.setSearchOpen(!view.searchOpen);
-          },
-          onMore: function() {
-            view.openMore();
-          }
-        };
-        var emptyNode = h(
-          "div",
-          { className: "wbtc-empty" },
-          h(Icon2, { name: "list", size: 26 }),
-          h("div", null, m.titleKey ? t.emptySearch : t.emptyDir),
-          m.titleKey ? h(
-            "button",
-            { type: "button", className: "wbtc-btn", onClick: function() {
-              m.setSearchDraft("");
-              m.setTitleKey("");
-              m.setPageNumber(1);
-            } },
-            h(Icon2, { name: "close", size: 15 }),
-            t.clear
-          ) : h(
-            "button",
-            { type: "button", className: "wbtc-btn", onClick: props.onNew },
-            h(Icon2, { name: "plus", size: 15 }),
-            t.newTask
-          )
-        );
-        var list = h(
-          CL.PullRefresh,
-          {
-            h,
-            React,
-            className: "wbtc-list",
-            scrollRef: listRef,
-            onScroll: function(e) {
-              view.scrollPos.current = e.currentTarget.scrollTop;
-              if (typeof m.setScrollTop === "function") m.setScrollTop(e.currentTarget.scrollTop);
-            },
-            onRefresh: function() {
-              return m.refreshList();
-            },
-            refreshingLabel: t.refreshing,
-            releaseLabel: t.releaseRefresh,
-            disabled: m.selectionMode || m.loading
-          },
-          h(CL.CardList, {
-            h,
-            React,
-            items: records,
-            keyOf: function(item) {
-              return String(item.id);
-            },
-            loading: m.loading && !records.length,
-            className: "wbtc-cards",
-            empty: emptyNode,
-            error: m.error ? t.error + m.error : null,
-            onRetry: function() {
-              m.refreshList();
-            },
-            retryLabel: t.refresh,
-            onItemClick: function(item) {
-              if (m.selectionMode) {
-                m.toggleSelect(item.id);
-                return;
-              }
-              props.onDetail(item, listRef.current ? listRef.current.scrollTop : 0);
-            },
-            // 长按就地弹快捷面板（贴着卡片，与手指位置同处）：编辑/完成/时间线/选择/删除一次到位，
-            // 不用先进详情屏。单击仍由 CardRow 的 consume() 与长按分开，两者不互抢。
-            onItemLongPress: function(item, point) {
-              setMenu({ task: item, point: point || {} });
-            },
-            renderItem: function(item) {
-              return h(TaskCardCompact, {
-                t,
-                lang: m.lang,
-                task: item,
-                keyword: m.titleKey,
-                selectionMode: m.selectionMode,
-                checked: m.selectedIds.has(String(item.id)),
-                onCheck: function() {
-                  m.toggleSelect(item.id);
-                },
-                onKeyboardOpen: function(x) {
-                  if (m.selectionMode) {
-                    m.toggleSelect(x.id);
-                    return;
-                  }
-                  props.onDetail(x);
-                }
-              });
-            }
-          })
-        );
-        return h(
-          "div",
-          { className: "wbtc-screen" + (twoCol ? " wbtc-screen-2col" : ""), "data-dense": dense ? "true" : void 0 },
-          h(bars.TopBar, headProps),
-          m.selectionMode ? null : h(bars.ScopeRow, {
-            t,
-            path,
-            title: t.title,
-            count: total,
-            onPick: function(p, i, arr) {
-              m.pickPath(p, i, arr);
-            },
-            onCatalog: function() {
-              view.openCatalog();
-            },
-            onFilter: function() {
-              view.openFilter();
-            },
-            filterCount: activeCount(m.filterValue, m.filterTagIds, m.difficultyMissing)
-          }),
-          m.selectionMode ? null : h(
-            "div",
-            { className: "wbtc-chips" },
-            h(bars.StatusChips, {
-              t,
-              lang: m.lang,
-              value: m.filterValue,
-              onChange: function(next) {
-                m.setFilterValue(next);
-                m.setPageNumber(1);
-              }
-            })
-          ),
-          m.selectionMode || dense ? null : h(bars.PresetChips, {
-            t,
-            lang: m.lang,
-            value: m.filterValue,
-            onChange: function(next) {
-              m.setFilterValue(next);
-              m.setPageNumber(1);
-            }
-          }),
-          list,
-          h(BottomBar, { m, onNew: props.onNew }),
-          menu ? h(QM.QuickMenu, {
-            h,
-            React,
-            x: menu.point.clientX || 0,
-            y: menu.point.clientY || 0,
-            // 有卡片矩形就贴卡片下沿（与卡片同位置）；拿不到时退回按下坐标。
-            anchorRect: rectOf(menu.point.target),
-            label: t.actions,
-            width: 196,
-            items: quickItems(m, props, menu.task),
-            onClose: function() {
-              setMenu(null);
-            }
-          }) : null
-        );
+        },
+        // —— 屏栈：详情与新建/编辑整屏压栈，返回键先退屏 ——
+        topScreen: function() {
+          return screens.length ? screens[screens.length - 1] : null;
+        },
+        pushScreen: function(spec) {
+          if (!spec) return;
+          screens = screens.concat([Object.assign({}, spec)]);
+          emit();
+        },
+        replaceTop: function(spec) {
+          if (!screens.length) return this.pushScreen(spec);
+          screens = screens.slice(0, -1).concat([Object.assign({}, spec)]);
+          emit();
+        },
+        popScreen: function() {
+          if (!screens.length) return null;
+          var top = screens[screens.length - 1];
+          screens = screens.slice(0, -1);
+          focus = top.taskId ? "task-" + top.taskId : null;
+          emit();
+          return top;
+        },
+        resetScreens: function() {
+          if (!screens.length) return;
+          screens = [];
+          emit();
+        },
+        /** 屏栈内草稿：输入中切屏/切档回来仍在（新建分步表单用）。 */
+        saveDraft: function(patch) {
+          if (!screens.length) return;
+          var top = screens[screens.length - 1];
+          var draft = Object.assign({}, top.draft || {}, patch || {});
+          screens = screens.slice(0, -1).concat([Object.assign({}, top, { draft })]);
+          emit();
+        },
+        // —— 分区折叠：只记关掉的，默认全开 ——
+        isOpen: function(id) {
+          return sections[id] !== false;
+        },
+        toggleSection: function(id) {
+          sections = Object.assign({}, sections);
+          sections[id] = sections[id] === false;
+          emit();
+        },
+        // —— 选中项（三栏档右栏）与焦点、滚动 ——
+        getSelected: function() {
+          return selected;
+        },
+        setSelected: function(id) {
+          selected = id || null;
+          emit();
+        },
+        setFocus: function(id) {
+          focus = id || null;
+        },
+        takeFocus: function() {
+          var id = focus;
+          focus = null;
+          return id;
+        },
+        scrollOf: function(key) {
+          return Number(scrolls[key] || 0);
+        },
+        saveScroll: function(key, top) {
+          scrolls[key] = Math.max(0, Number(top) || 0);
+        }
+      };
+    }
+    function navFor(api, viewParams) {
+      var table = STORES.get(api);
+      if (!table) {
+        table = {};
+        STORES.set(api, table);
       }
-      return { ListScreen, BottomBar, activeCount, PER_PAGE };
-    };
+      var key = stableKey(viewParams);
+      if (!table[key]) table[key] = createNav();
+      return table[key];
+    }
+    function useNav(React, api, viewParams) {
+      var store = navFor(api, viewParams);
+      if (typeof React.useSyncExternalStore === "function") return React.useSyncExternalStore(store.subscribe, store.get);
+      var state = React.useState(store.get());
+      var setValue = state[1];
+      React.useEffect(function() {
+        return store.subscribe(setValue);
+      }, [store]);
+      return state[0];
+    }
+    module2.exports = { createNav, navFor, useNav, stableKey };
   }
 });
 
-// packages/addons/tasks/client/views/compact/detail-screen.cjs
-var require_detail_screen = __commonJS({
-  "packages/addons/tasks/client/views/compact/detail-screen.cjs"(exports2, module2) {
+// packages/addons/tasks/client/views/narrow/panels.cjs
+var require_panels = __commonJS({
+  "packages/addons/tasks/client/views/narrow/panels.cjs"(exports2, module2) {
     "use strict";
-    var SB = require_sticky_bar();
-    module2.exports = function createDetailScreen(deps) {
-      var React = deps.React, h = React.createElement;
-      var Icon2 = deps.Icon;
-      var TaskItem = deps.TaskItem;
-      function openLike(task) {
-        var s = String(task && task.status);
-        return s === "0" || s === "4";
-      }
-      function DetailScreen(props) {
-        var m = props.m, t = m.t, task = props.task, bars = props.bars, view = props.view;
-        var primary = openLike(task) ? h("button", {
-          type: "button",
-          className: "wbtc-primary",
-          onClick: function() {
-            props.onDone(task);
-          }
-        }, h(Icon2, { name: "check", size: 17 }), t.complete) : h("button", {
-          type: "button",
-          className: "wbtc-primary",
-          onClick: function() {
-            props.onRestart(task);
-          }
-        }, h(Icon2, { name: "restart", size: 17 }), t.restart);
-        return h(
-          "div",
-          { className: "wbtc-screen" },
-          h(
-            "div",
-            { className: "wbtc-top", role: "toolbar" },
-            h(bars.IconButton, { name: "left", label: t.back, onClick: props.onBack }),
-            h(
-              "div",
-              { className: "wbtc-headtext" },
-              h("div", { className: "wbtc-headtitle" }, t.detail),
-              task.path && task.path.length ? h("div", { className: "wbtc-headsub" }, task.path[task.path.length - 1].name || "") : null
-            ),
-            h(bars.IconButton, { name: "more", label: t.more, onClick: function() {
-              view.openActions(task);
-            } })
-          ),
-          h(
-            "div",
-            { className: "wbtc-detail" },
-            h(TaskItem, {
-              task,
-              t,
-              lang: m.lang,
-              bodyMode: m.cfg["ui.bodyMode"],
-              update: m.update,
-              onEdit: function(x) {
-                props.onEdit(x);
-              },
-              onDone: function(x) {
-                props.onDone(x);
-              },
-              onRestart: function(x) {
-                props.onRestart(x);
-              },
-              onTimeline: function(x) {
-                view.openTimeline(x);
-              },
-              onDelete: null,
-              onPathPick: function(p, i, arr) {
-                m.pickPath(p, i, arr);
-              },
-              onTagPick: function(id) {
-                m.toggleTagId(id);
-              }
-            })
-          ),
-          h(
-            SB.StickyBar,
-            { h, flow: "inline", label: t.detail },
-            primary,
-            h("button", {
-              type: "button",
-              className: "wbtc-btn",
-              onClick: function() {
-                props.onEdit(task);
-              }
-            }, h(Icon2, { name: "pencil", size: 15 }), t.edit),
-            openLike(task) ? h("button", {
-              type: "button",
-              className: "wbtc-btn",
-              "aria-label": t.more,
-              onClick: function() {
-                view.openActions(task);
-              }
-            }, h(Icon2, { name: "more", size: 15 })) : null
-          )
-        );
-      }
-      return { DetailScreen, openLike };
-    };
-  }
-});
-
-// packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs
-var require_tasks_compact_view = __commonJS({
-  "packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createCompactView(deps) {
+    var DP = require_date_picker();
+    module2.exports = function createPanels(deps) {
       var React = deps.React;
       var h = React.createElement;
-      var PS = require_panel_host();
-      var G = require_gestures();
-      var bars = require_bars()(deps);
-      var panels = require_panels()(deps);
-      var listScreen = require_list_screen()(deps);
-      var detailScreen = require_detail_screen()(deps);
-      var renderOverlays = require_tasks_overlays()(deps);
-      function CompactView(props) {
-        var m = props.model;
-        var opts = props.options || {};
-        var pane = opts.pane === "split" ? "split" : "stack";
-        var columns = opts.columns === 2 ? 2 : 1;
-        var dense = opts.dense === true;
-        var actions = {
-          newTask: function() {
-            m.setCreateState({ source: "0", originTask: null, defaultTableId: m.target ? m.target.tableId : "" });
+      var Icon2 = deps.Icon;
+      var todayISO = deps.todayISO;
+      var addDays = deps.addDays;
+      function MenuRow(props) {
+        return h(
+          "button",
+          {
+            type: "button",
+            className: "wbn-menu-row" + (props.danger ? " is-danger" : ""),
+            "data-wb-action": props.action,
+            onClick: props.onClick
           },
-          edit: function(task2) {
-            m.setEditTask(task2);
-          },
-          done: function(task2) {
-            m.setDoneTask(task2);
-          },
-          restart: function(task2) {
-            m.setCreateState({ source: "2", originTask: task2 });
-          },
-          timeline: function(task2) {
-            m.setTimelineTask(task2);
-          }
-        };
-        var store = React.useMemo(function() {
-          return PS.createStore();
-        }, []);
-        var modelRef = React.useRef(m);
-        modelRef.current = m;
-        function panelModel() {
-          return modelRef.current;
+          props.icon ? h(Icon2, { name: props.icon, size: 15 }) : null,
+          h("span", { className: "wbn-menu-label" }, props.children)
+        );
+      }
+      function DeleteRow(props) {
+        var state = React.useState(false);
+        var confirm = state[0];
+        var setConfirm = state[1];
+        var m = props.m;
+        var t = props.t;
+        if (!confirm) {
+          return h(MenuRow, { icon: "trash", danger: true, action: "delete", onClick: function() {
+            setConfirm(true);
+          } }, t.del);
         }
-        var searchS = React.useState(false), searchOpen = searchS[0], setSearchOpen = searchS[1];
-        var screensS = React.useState([]), screens = screensS[0], setScreens = screensS[1];
-        var scrollPos = React.useRef(m.scrollTop || 0);
-        var needRestore = React.useRef(!!(m.scrollTop && m.scrollTop > 0));
-        var focusS = React.useState(""), focusId = focusS[0], setFocusId = focusS[1];
-        function topScreen() {
-          return screens.length ? screens[screens.length - 1] : null;
-        }
-        function goBack() {
-          if (store.depth()) {
-            store.pop();
-            return;
-          }
-          if (screens.length) {
-            var leaving = topScreen();
-            setFocusId(leaving && leaving.id ? leaving.id : "");
-            needRestore.current = true;
-            setScreens(screens.slice(0, -1));
-            return;
-          }
-          var path = m.currentPath || [];
-          if (path.length > 1) {
-            m.pickPath(path[path.length - 2], path.length - 2, path);
-            return;
-          }
-          if (props.onExit) props.onExit();
-        }
-        function openDetail(task2, top) {
-          if (typeof top === "number") scrollPos.current = top;
-          setFocusId("");
-          setScreens(screens.concat([{ kind: "detail", id: String(task2.id) }]));
-        }
-        function currentTask() {
-          var screen2 = topScreen();
-          if (!screen2 || screen2.kind !== "detail") return null;
-          var records = m.data && m.data.records || [];
-          for (var i = 0; i < records.length; i += 1) {
-            if (String(records[i].id) === screen2.id) return records[i];
-          }
-          return null;
-        }
-        function openPanel(spec) {
-          if (store.find(spec.id)) return;
-          store.push(spec);
-        }
-        var view = {
-          searchOpen,
-          setSearchOpen,
-          scrollPos,
-          needRestore,
-          focusId,
-          openCatalog: function() {
-            openPanel({
-              id: "catalog",
-              // 目录是「选完就走」的导航，不是来回翻的上下文：打开即占满整个视图（整屏面板），
-              // 选叶子直接回到列表。底 sheet 只露一半时手机上既看不清层级、又挡住列表。
-              kind: "full",
-              title: m.t.catalog,
-              render: function(arg) {
-                return h(panels.CatalogBody, { m: panelModel(), close: arg.close });
-              }
-            });
-            m.refreshTree();
-          },
-          openFilter: function() {
-            if (!m.panelOpen) m.setPanelOpen(true);
-            openPanel({
-              id: "filter",
-              kind: "full",
-              title: m.t.filter,
-              render: function() {
-                return h(panels.FilterBody, { m: panelModel() });
-              },
-              footer: function(arg) {
-                return h(panels.FilterFooter, { m: panelModel(), close: arg.close });
-              }
-            });
-          },
-          openMore: function() {
-            openPanel({
-              id: "more",
-              kind: "bottom",
-              title: m.t.more,
-              render: function(arg) {
-                return h(panels.MoreBody, { m: panelModel(), close: arg.close, onNew: actions.newTask });
-              }
-            });
-          },
-          openActions: function(task2) {
-            if (!task2) return;
-            openPanel({
-              id: "actions-" + String(task2.id),
-              kind: "bottom",
-              title: task2.title,
-              render: function(arg) {
-                return h(panels.ActionsBody, {
-                  m: panelModel(),
-                  task: task2,
-                  close: arg.close,
-                  onEdit: actions.edit,
-                  onDone: actions.done,
-                  onRestart: actions.restart,
-                  onTimeline: actions.timeline
+        return h(
+          "div",
+          { className: "wbn-confirm" },
+          h("p", null, t.deleteTaskConfirm),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "wbn-btn is-danger",
+              "data-wb-action": "delete-confirm",
+              onClick: function() {
+                props.close();
+                m.api.call("tasks.delete", { id: props.task.id }).then(function(r) {
+                  if (r && r.ok) {
+                    m.refreshList();
+                    m.refreshTagNav();
+                    m.say(t.deleted);
+                  } else m.say(r && r.error || "delete failed");
                 });
               }
-            });
-          },
-          openTimeline: function(task2) {
-            actions.timeline(task2);
-            if (store.depth()) store.closeAll();
-            setScreens([]);
-          }
-        };
-        var task = currentTask();
-        var swipe = G.useEdgeSwipeBack(React, {
-          // 主从分栏下详情常驻右栏，不存在「退屏」，右滑手势会跟滚动打架，直接不挂。
-          enabled: !!task && pane !== "split",
-          onBack: goBack,
-          ignoreSelector: "[data-no-swipe-back],.wbtc-chips,.wbt-nav,.wbtc-scroll-x"
-        });
-        var swipeStyle = swipe.offset > 0 ? { transform: "translateX(" + swipe.offset + "px)" } : void 0;
-        var listEl = h(listScreen.ListScreen, {
-          m,
-          bars,
-          view,
-          dense,
-          columns,
-          onBack: goBack,
-          onNew: actions.newTask,
-          onDetail: openDetail,
-          onEdit: actions.edit,
-          onDone: actions.done,
-          onRestart: actions.restart,
-          onTimeline: actions.timeline,
-          onSelect: function(item) {
-            var next = new Set(m.selectedIds);
-            next.add(String(item.id));
-            m.setSelectedIds(next);
-            m.setSelectionMode(true);
-          }
-        });
-        var detailEl = task ? h(detailScreen.DetailScreen, {
-          m,
-          task,
-          bars,
-          view,
-          onBack: goBack,
-          onEdit: actions.edit,
-          onDone: actions.done,
-          onRestart: actions.restart
-        }) : null;
-        var base = pane === "split" ? h(
-          "div",
-          { className: "wbtc-split" },
-          h("div", { className: "wbtc-split-list" }, listEl),
-          h("div", { className: "wbtc-split-detail" }, detailEl || h("div", { className: "wbtc-split-empty" }, m.t.pickTask))
-        ) : task ? detailEl : listEl;
-        var screen = h("div", Object.assign({
-          className: "wbtc-swipe",
-          "data-swiping": swipe.offset > 0 ? "true" : void 0,
-          style: swipeStyle
-        }, swipe.handlers), base);
-        return h(
-          "div",
-          { className: "wbt-root wbtc" + (pane === "split" ? " wbtc-split-root" : "") },
-          h(PS.PanelHost, { h, React, store }, screen),
-          renderOverlays(m)
+            },
+            t.confirm
+          ),
+          h("button", { type: "button", className: "wbn-btn", onClick: function() {
+            setConfirm(false);
+          } }, t.cancel)
         );
       }
-      return CompactView;
+      function ActionsBody(props) {
+        var m = props.m;
+        var t = props.t;
+        var task = props.task;
+        var close = props.close;
+        function run(fn) {
+          close();
+          fn();
+        }
+        return h(
+          "div",
+          { className: "wbn-menu" },
+          h(MenuRow, { icon: "pencil", action: "edit", onClick: function() {
+            run(function() {
+              props.onEdit(task);
+            });
+          } }, t.edit),
+          h(MenuRow, { icon: "calendar", action: "reschedule", onClick: function() {
+            props.push({ kind: "bottom", id: "reschedule:" + task.id, title: t.reschedule, panel: "reschedule", task });
+          } }, t.reschedule),
+          h(MenuRow, { icon: "chart", action: "priority", onClick: function() {
+            props.push({ kind: "bottom", id: "priority:" + task.id, title: t.priority, panel: "priority", task });
+          } }, t.priority),
+          h(MenuRow, { icon: "table", action: "move", onClick: function() {
+            props.push({ kind: "bottom", id: "move:" + task.id, title: t.move, panel: "move", task });
+          } }, t.move),
+          h(MenuRow, { icon: "timeline", action: "timeline", onClick: function() {
+            run(function() {
+              props.onTimeline(task);
+            });
+          } }, t.timeline),
+          h(MenuRow, { icon: "select", action: "select", onClick: function() {
+            run(function() {
+              m.setSelectionMode(true);
+            });
+          } }, t.select),
+          h(DeleteRow, { m, t, task, close })
+        );
+      }
+      function RescheduleBody(props) {
+        var m = props.m;
+        var t = props.t;
+        var task = props.task;
+        var options = [
+          { label: t.dueToday, value: todayISO() },
+          { label: t.dueTomorrow, value: addDays(1) },
+          { label: t.dueWeekEnd, value: addDays(7) },
+          { label: t.clearDate, value: "" }
+        ];
+        function pick(value) {
+          m.update(task, { targetDate: value });
+          m.say(t.savedToast);
+          props.close();
+        }
+        return h(
+          "div",
+          { className: "wbn-menu" },
+          h(
+            "div",
+            { className: "wbn-quick-dates" },
+            options.map(function(item) {
+              return h(
+                "button",
+                {
+                  key: item.label,
+                  type: "button",
+                  className: "wbn-chip" + (String(task.targetDate || "") === item.value ? " is-active" : ""),
+                  "data-wb-action": "reschedule-" + (item.value || "clear"),
+                  onClick: function() {
+                    pick(item.value);
+                  }
+                },
+                item.label
+              );
+            })
+          ),
+          h(DP.DatePicker, {
+            React,
+            h,
+            prefix: "wbt",
+            lang: m.lang,
+            label: t.dateLabel,
+            value: task.targetDate || "",
+            onChange: pick
+          })
+        );
+      }
+      function PriorityBody(props) {
+        var m = props.m;
+        var t = props.t;
+        var task = props.task;
+        return h(
+          "div",
+          { className: "wbn-menu" },
+          [0, 1, 2, 3].map(function(value) {
+            return h(
+              MenuRow,
+              {
+                key: "p" + value,
+                action: "priority-" + value,
+                onClick: function() {
+                  m.update(task, { type: "1", priority: value });
+                  m.say(t.savedToast);
+                  props.close();
+                }
+              },
+              "P" + value + (String(task.priority) === String(value) ? " \xB7" : "")
+            );
+          })
+        );
+      }
+      function MoveBody(props) {
+        var m = props.m;
+        var t = props.t;
+        var task = props.task;
+        var tables = m.tables || [];
+        return h(
+          "div",
+          { className: "wbn-menu" },
+          tables.length ? tables.map(function(table) {
+            return h(
+              MenuRow,
+              {
+                key: String(table.id),
+                icon: "table",
+                action: "move-" + table.id,
+                onClick: function() {
+                  m.update(task, { tableId: table.id });
+                  m.say(t.movedToast);
+                  props.close();
+                }
+              },
+              table.path || table.name || table.id
+            );
+          }) : h("p", { className: "wbn-hint" }, t.emptyTree)
+        );
+      }
+      function TreeBody(props) {
+        var m = props.m;
+        var t = props.t;
+        var start = String(m.target && m.target.tableId || "") + "|" + String(m.target && m.target.groupId || "");
+        var current = String(m.target && m.target.tableId || "") + "|" + String(m.target && m.target.groupId || "");
+        React.useEffect(function() {
+          if (current !== start) props.close();
+        }, [current]);
+        return h(
+          "div",
+          { className: "wbn-tree-panel" },
+          h(
+            "form",
+            {
+              className: "wbn-search",
+              onSubmit: function(event) {
+                event.preventDefault();
+              }
+            },
+            h("input", {
+              className: "wbn-input",
+              value: m.treeQuery,
+              placeholder: t.treeSearch,
+              "aria-label": t.treeSearch,
+              onChange: function(event) {
+                m.setTreeQuery(event.target.value);
+              }
+            })
+          ),
+          h("div", { className: "wbn-tree-body" }, m.treeBody),
+          h(
+            "button",
+            { type: "button", className: "wbn-btn", onClick: function() {
+              m.setTarget({ groupId: "", tableId: null });
+            } },
+            t.all
+          )
+        );
+      }
+      function FilterBody(props) {
+        var m = props.m;
+        var t = props.t;
+        return h(
+          "div",
+          { className: "wbn-filter-panel" },
+          h("div", { className: "wbn-filter-body" }, m.filterPanel),
+          h(
+            "div",
+            { className: "wbn-actions" },
+            h("button", { type: "button", className: "wbn-btn", onClick: props.close }, t.cancel),
+            h("button", { type: "button", className: "wbn-btn is-primary", onClick: props.close }, t.confirm)
+          )
+        );
+      }
+      function MoreBody(props) {
+        var m = props.m;
+        var t = props.t;
+        function run(fn) {
+          props.close();
+          fn();
+        }
+        return h(
+          "div",
+          { className: "wbn-menu" },
+          h(MenuRow, { icon: "plus", action: "new", onClick: function() {
+            run(props.onCreate);
+          } }, t.newTask),
+          h(MenuRow, { icon: "folderPlus", action: "add-group", onClick: function() {
+            run(function() {
+              m.addNode({ type: "0", parentId: m.footGroupId });
+            });
+          } }, t.addGroup),
+          h(MenuRow, { icon: "filePlus", action: "add-table", onClick: function() {
+            run(function() {
+              m.addNode({ type: "1", parentId: m.footGroupId });
+            });
+          } }, t.addTable),
+          h(MenuRow, { icon: "settings", action: "manager", onClick: function() {
+            run(function() {
+              m.setManager(true);
+            });
+          } }, t.manage),
+          h(MenuRow, { icon: "refresh", action: "refresh", onClick: function() {
+            run(m.refreshList);
+          } }, t.refresh),
+          h(MenuRow, { icon: "select", action: "select", onClick: function() {
+            run(function() {
+              m.setSelectionMode(true);
+            });
+          } }, t.select)
+        );
+      }
+      var BODIES = {
+        actions: ActionsBody,
+        reschedule: RescheduleBody,
+        priority: PriorityBody,
+        move: MoveBody,
+        tree: TreeBody,
+        filter: FilterBody,
+        more: MoreBody
+      };
+      function spec(panel, ctx) {
+        var Body = BODIES[panel.panel];
+        if (!Body) Body = ActionsBody;
+        return {
+          id: panel.id || panel.panel,
+          kind: panel.kind || "bottom",
+          title: panel.title || "",
+          render: function() {
+            return h(Body, Object.assign({ m: ctx.m, t: ctx.t, close: ctx.close }, panel));
+          }
+        };
+      }
+      return { MenuRow, spec, BODIES };
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/narrow/row.cjs
+var require_row = __commonJS({
+  "packages/addons/tasks/client/views/narrow/row.cjs"(exports2, module2) {
+    "use strict";
+    var G = require_gestures();
+    function createRows(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var Icon2 = deps.Icon;
+      var dueText = deps.dueText;
+      var pClass = deps.pClass;
+      function isDone(task) {
+        var status = String(task && task.status);
+        return status === "1" || status === "2" || status === "3";
+      }
+      function tagCount(task) {
+        return task.tags && task.tags.length || 0;
+      }
+      function workCount(task) {
+        return task.workspaces && task.workspaces.length || 0;
+      }
+      function Meta(props) {
+        var task = props.task;
+        var gap = props.gap;
+        var cls = "wbn-due" + (gap !== null && gap < 0 ? " is-overdue" : gap === 0 ? " is-today" : "");
+        return h(
+          "span",
+          { className: "wbn-meta" },
+          h("span", { className: cls }, dueText(task, props.lang)),
+          Number(task.priority) > 0 ? h("span", { className: "wbn-prio " + pClass(task.priority) }, "P" + task.priority) : null,
+          tagCount(task) ? h("span", { className: "wbn-count" }, h(Icon2, { name: "tag", size: 12 }), tagCount(task)) : null,
+          workCount(task) ? h("span", { className: "wbn-count" }, h(Icon2, { name: "layers", size: 12 }), workCount(task)) : null
+        );
+      }
+      function NarrowRow(props) {
+        var task = props.task;
+        var lang = props.lang;
+        var gap = props.gap;
+        var lp = G.useLongPress(React, {
+          onLongPress: function(point) {
+            if (props.selectionMode) return;
+            props.onMenu(task, point);
+          },
+          disabled: props.disabled
+        });
+        var handlers = props.selectionMode ? {} : lp.handlers;
+        function onOpen(event) {
+          if (lp.consume()) return;
+          if (props.selectionMode) {
+            props.onCheck(task);
+            return;
+          }
+          var inner = event && event.target && event.target.closest ? event.target.closest("button") : null;
+          if (inner && inner !== event.currentTarget) return;
+          props.onOpen(task);
+        }
+        return h(
+          "div",
+          {
+            className: "wbn-row" + (props.checked ? " is-checked" : "") + (isDone(task) ? " is-done" : ""),
+            "data-task-id": task.id
+          },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "wbn-check",
+              role: "checkbox",
+              "aria-checked": props.checked ? "true" : "false",
+              "aria-label": (lang === "en" ? "Complete " : "\u5B8C\u6210 ") + (task.title || ""),
+              onClick: function(event) {
+                event.stopPropagation();
+                props.onToggle(task);
+              }
+            },
+            props.checked || isDone(task) ? h(Icon2, { name: "check", size: 14 }) : null
+          ),
+          h(
+            "button",
+            Object.assign(
+              { type: "button", className: "wbn-main", onClick: onOpen, "data-no-swipe-back": "1" },
+              handlers
+            ),
+            h("span", { className: "wbn-title" }, task.title || (lang === "en" ? "(untitled)" : "\uFF08\u672A\u547D\u540D\uFF09")),
+            h(Meta, { task, gap, lang })
+          ),
+          h("span", { className: "wbn-tail" }, h(Icon2, { name: "right", size: 14 }))
+        );
+      }
+      function CompactRow(props) {
+        var task = props.task;
+        var gap = props.gap;
+        var lp = G.useLongPress(React, {
+          onLongPress: function(point) {
+            if (props.selectionMode) return;
+            props.onMenu(task, point);
+          }
+        });
+        function onOpen() {
+          if (lp.consume()) return;
+          if (props.selectionMode) return props.onCheck(task);
+          props.onOpen(task);
+        }
+        return h(
+          "div",
+          { className: "wbn-crow" + (props.checked ? " is-checked" : ""), "data-task-id": task.id },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "wbn-check",
+              role: "checkbox",
+              "aria-checked": props.checked ? "true" : "false",
+              "aria-label": (props.lang === "en" ? "Complete " : "\u5B8C\u6210 ") + (task.title || ""),
+              onClick: function(event) {
+                event.stopPropagation();
+                props.onToggle(task);
+              }
+            },
+            props.checked || isDone(task) ? h(Icon2, { name: "check", size: 14 }) : null
+          ),
+          h(
+            "button",
+            Object.assign({ type: "button", className: "wbn-main", onClick: onOpen }, lp.handlers),
+            h("span", { className: "wbn-title" }, task.title || ""),
+            h(Meta, { task, gap, lang: props.lang })
+          )
+        );
+      }
+      return { NarrowRow, CompactRow, Meta, isDone };
+    }
+    module2.exports = createRows;
+  }
+});
+
+// packages/addons/tasks/client/views/narrow/compose.cjs
+var require_compose = __commonJS({
+  "packages/addons/tasks/client/views/narrow/compose.cjs"(exports2, module2) {
+    "use strict";
+    var DP = require_date_picker();
+    var STEPS = 3;
+    function splitTags(text) {
+      return String(text || "").split(/[,，\s]+/).map(function(item) {
+        return item.trim();
+      }).filter(Boolean);
+    }
+    function fromTask(task) {
+      if (!task) return null;
+      return {
+        title: task.title || "",
+        description: task.description || "",
+        targetDate: task.targetDate || "",
+        priority: Number(task.priority || 0),
+        difficulty: Number(task.difficulty || 0),
+        tagsText: (task.tags || []).map(function(tag) {
+          return tag.name;
+        }).join(", "),
+        tagIds: (task.tags || []).map(function(tag) {
+          return tag.id;
+        }),
+        tableId: task.tableId || ""
+      };
+    }
+    module2.exports = function createCompose(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var Icon2 = deps.Icon;
+      var L = deps.txt;
+      var todayISO = deps.todayISO;
+      var addDays = deps.addDays;
+      function PickRow(props) {
+        return h(
+          "div",
+          { className: "wbn-pick", role: "radiogroup", "aria-label": props.label },
+          h("span", { className: "wbn-pick-label" }, props.label),
+          h(
+            "div",
+            { className: "wbn-pick-items" },
+            props.items.map(function(item) {
+              var active = String(props.value) === String(item.value);
+              return h(
+                "button",
+                {
+                  key: String(item.value),
+                  type: "button",
+                  className: "wbn-pick-item" + (active ? " is-active" : ""),
+                  role: "radio",
+                  "aria-checked": active ? "true" : "false",
+                  onClick: function() {
+                    props.onChange(item.value);
+                  }
+                },
+                item.label
+              );
+            })
+          )
+        );
+      }
+      function ComposeScreen(props) {
+        var lang = props.lang;
+        var t = L(lang);
+        var initial = props.draft || fromTask(props.task) || {
+          title: "",
+          description: "",
+          targetDate: todayISO(),
+          priority: 1,
+          difficulty: 0,
+          tagsText: "",
+          tagIds: [],
+          tableId: props.tables[0] && props.tables[0].id || ""
+        };
+        var stepState = React.useState(1);
+        var step = stepState[0];
+        var setStep = stepState[1];
+        var formState = React.useState(initial);
+        var form = formState[0];
+        var setForm = formState[1];
+        var errState = React.useState("");
+        var error = errState[0];
+        var setError = errState[1];
+        var busyState = React.useState(false);
+        var busy = busyState[0];
+        var setBusy = busyState[1];
+        var mode = props.mode || "create";
+        function set(key, value) {
+          setForm(Object.assign({}, form, (function() {
+            var patch = {};
+            patch[key] = value;
+            return patch;
+          })()));
+          if (error) setError("");
+        }
+        function check(stepNo) {
+          if (stepNo >= 1 && !String(form.title || "").trim()) return t.needTitle;
+          if (stepNo >= 3 && mode === "create" && !form.tableId) return t.needTable;
+          return "";
+        }
+        function goto(next) {
+          var message = check(step);
+          if (message) return setError(message);
+          setStep(next);
+          props.onDraft(form);
+        }
+        function submit() {
+          var message = check(1) || check(3);
+          if (message) return setError(message);
+          setBusy(true);
+          var args = {
+            title: String(form.title).trim(),
+            description: String(form.description || ""),
+            targetDate: form.targetDate || "",
+            priority: Number(form.priority || 0),
+            difficulty: Number(form.difficulty || 0)
+          };
+          var call;
+          if (mode === "edit" && props.task) {
+            call = props.api.call("tasks.update", Object.assign({ id: props.task.id }, args, form.tableId ? { tableId: form.tableId } : {}));
+          } else {
+            args.tags = splitTags(form.tagsText);
+            args.status = "0";
+            args.publishDate = todayISO();
+            args.tableId = form.tableId;
+            call = props.api.call("tasks.create", args);
+          }
+          Promise.resolve(call).then(
+            function() {
+              setBusy(false);
+              props.onSaved(mode === "edit" ? t.savedToast : t.doneToast);
+            },
+            function(error2) {
+              setBusy(false);
+              setError(error2 && error2.message || String(error2 || "error"));
+            }
+          );
+        }
+        var steps = [t.step1, t.step2, t.step3];
+        return h(
+          "div",
+          { className: "wbn-screen wbn-compose", "data-wb-screen": "compose" },
+          h(
+            "header",
+            { className: "wbn-topbar" },
+            h(
+              "button",
+              { type: "button", className: "wbn-icon", "aria-label": t.back, onClick: props.onCancel },
+              h(Icon2, { name: "left", size: 16 })
+            ),
+            h(
+              "div",
+              { className: "wbn-topbar-title" },
+              h("strong", null, mode === "edit" ? t.edit : t.newTask),
+              h("span", { className: "wbn-step" }, step + "/" + STEPS + " \xB7 " + steps[step - 1])
+            ),
+            h("span", { className: "wbn-icon" })
+          ),
+          h(
+            "div",
+            { className: "wbn-body wbn-form" },
+            step === 1 ? h(
+              "label",
+              { className: "wbn-field" },
+              h("span", null, t.titleLabel),
+              h("input", {
+                className: "wbn-input",
+                value: form.title,
+                placeholder: t.titlePh,
+                "aria-label": t.titleLabel,
+                onChange: function(event) {
+                  set("title", event.target.value);
+                }
+              }),
+              h("textarea", {
+                className: "wbn-input wbn-textarea",
+                value: form.description,
+                placeholder: t.descPh,
+                "aria-label": t.descLabel,
+                rows: 4,
+                onChange: function(event) {
+                  set("description", event.target.value);
+                }
+              })
+            ) : null,
+            step === 2 ? h(
+              "div",
+              { className: "wbn-fields" },
+              h(
+                "div",
+                { className: "wbn-quick-dates" },
+                [
+                  { label: t.dueToday, value: todayISO() },
+                  { label: t.dueTomorrow, value: addDays(1) },
+                  { label: t.dueWeekEnd, value: addDays(7) },
+                  { label: t.clearDate, value: "" }
+                ].map(function(item) {
+                  return h(
+                    "button",
+                    {
+                      key: item.label,
+                      type: "button",
+                      className: "wbn-chip" + (form.targetDate === item.value ? " is-active" : ""),
+                      onClick: function() {
+                        set("targetDate", item.value);
+                      }
+                    },
+                    item.label
+                  );
+                })
+              ),
+              h(DP.DatePicker, {
+                React,
+                h,
+                prefix: "wbt",
+                lang,
+                label: t.dateLabel,
+                value: form.targetDate,
+                onChange: function(next) {
+                  set("targetDate", next);
+                }
+              }),
+              h(PickRow, {
+                label: t.priority,
+                value: form.priority,
+                items: [{ value: 0, label: "P0" }, { value: 1, label: "P1" }, { value: 2, label: "P2" }, { value: 3, label: "P3" }],
+                onChange: function(value) {
+                  set("priority", Number(value));
+                }
+              }),
+              h(PickRow, {
+                label: t.difficulty,
+                value: form.difficulty,
+                items: [0, 1, 2, 3].map(function(value) {
+                  return { value, label: String(value) };
+                }).concat([{ value: 4, label: "4" }, { value: 5, label: "5" }]),
+                onChange: function(value) {
+                  set("difficulty", Number(value));
+                }
+              }),
+              h(
+                "label",
+                { className: "wbn-field" },
+                h("span", null, t.tags),
+                h("input", {
+                  className: "wbn-input",
+                  value: form.tagsText,
+                  placeholder: "a, b",
+                  "aria-label": t.tags,
+                  onChange: function(event) {
+                    set("tagsText", event.target.value);
+                  }
+                })
+              )
+            ) : null,
+            step === 3 ? h(
+              "div",
+              { className: "wbn-fields" },
+              h("p", { className: "wbn-hint" }, t.belong),
+              props.tables.length ? h(
+                "div",
+                { className: "wbn-tables", role: "radiogroup", "aria-label": t.table },
+                props.tables.map(function(table) {
+                  var active = form.tableId === table.id;
+                  return h(
+                    "button",
+                    {
+                      key: table.id,
+                      type: "button",
+                      className: "wbn-table" + (active ? " is-active" : ""),
+                      role: "radio",
+                      "aria-checked": active ? "true" : "false",
+                      onClick: function() {
+                        set("tableId", table.id);
+                      }
+                    },
+                    h(Icon2, { name: "table", size: 14 }),
+                    h("span", { className: "wbn-table-name" }, table.path || table.name || table.id)
+                  );
+                })
+              ) : h("p", { className: "wbn-hint" }, t.emptyTree)
+            ) : null,
+            error ? h("p", { className: "wbn-error", role: "alert" }, error) : null
+          ),
+          h(
+            "footer",
+            { className: "wbn-actions", "data-wb-region": "compose-actions" },
+            step > 1 ? h(
+              "button",
+              { type: "button", className: "wbn-btn", onClick: function() {
+                goto(step - 1);
+              } },
+              t.prev
+            ) : h(
+              "button",
+              { type: "button", className: "wbn-btn", onClick: props.onCancel },
+              t.cancel
+            ),
+            step < STEPS ? h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-btn is-primary",
+                "data-wb-action": "compose-next",
+                onClick: function() {
+                  goto(step + 1);
+                }
+              },
+              t.next
+            ) : h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-btn is-primary",
+                "data-wb-action": "compose-save",
+                disabled: busy ? "disabled" : null,
+                onClick: submit
+              },
+              busy ? t.loading : t.submit
+            )
+          )
+        );
+      }
+      return { ComposeScreen };
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/narrow/detail.cjs
+var require_detail = __commonJS({
+  "packages/addons/tasks/client/views/narrow/detail.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createDetail(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var Icon2 = deps.Icon;
+      function Segment(props) {
+        var key = props.id;
+        var open = props.nav.isOpen(key);
+        return h(
+          "section",
+          { className: "wbn-seg" + (open ? " is-open" : ""), "data-seg": props.id },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "wbn-seg-head",
+              "aria-expanded": open ? "true" : "false",
+              onClick: function() {
+                props.nav.toggleSection(key);
+              }
+            },
+            h("span", { className: "wbn-seg-label" }, props.label),
+            h("span", { className: "wbn-seg-meta" }, props.meta || ""),
+            h(Icon2, { name: open ? "up" : "down", size: 14 })
+          ),
+          open ? h("div", { className: "wbn-seg-body" }, props.children) : null
+        );
+      }
+      function DetailScreen(props) {
+        var m = props.model;
+        var task = props.task;
+        var lang = props.lang;
+        var t = props.txt;
+        var nav = props.nav;
+        var tagNodes = (task.tags || []).map(function(tag) {
+          return h(
+            "button",
+            {
+              key: String(tag.id),
+              type: "button",
+              className: "wbn-chip",
+              title: tag.name,
+              onClick: function() {
+                m.toggleTagId(tag.id);
+              }
+            },
+            tag.name
+          );
+        });
+        var workspaces = task.workspaces || [];
+        var timeline = task.timeline || null;
+        var done = deps.isFinished(task);
+        return h(
+          "div",
+          { className: "wbn-screen wbn-detail", "data-wb-screen": "detail", "data-task-id": task.id },
+          h(
+            "header",
+            { className: "wbn-topbar" },
+            h(
+              "button",
+              { type: "button", className: "wbn-icon", "aria-label": t.back, "data-wb-action": "detail-back", onClick: props.onBack },
+              h(Icon2, { name: "left", size: 16 })
+            ),
+            h("div", { className: "wbn-topbar-title" }, h("strong", null, task.title || t.detail)),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-icon",
+                "aria-label": t.more,
+                "data-wb-action": "detail-more",
+                onClick: function(event) {
+                  props.onMore(event, task);
+                }
+              },
+              h(Icon2, { name: "more", size: 16 })
+            )
+          ),
+          h(
+            "div",
+            { className: "wbn-body" },
+            h(
+              "div",
+              { className: "wbn-summary" },
+              h(
+                "div",
+                { className: "wbn-summary-row" },
+                h("span", { className: "wbt-badge" }, deps.statusInfo(task.status, lang).label),
+                Number(task.priority) > 0 ? h("span", { className: deps.pClass(task.priority) }, "P" + task.priority) : null,
+                h(
+                  "span",
+                  { className: "wbn-due" + (deps.dayGap(task.targetDate) < 0 ? " is-overdue" : "") },
+                  task.targetDate ? task.targetDate + " \xB7 " + deps.dueText(task, lang) : t.noDate
+                )
+              ),
+              tagNodes.length ? h("div", { className: "wbn-chips" }, tagNodes) : null
+            ),
+            h(
+              Segment,
+              { id: "desc", label: t.desc, nav, meta: task.description ? "" : t.noDesc },
+              task.description ? h("p", { className: "wbn-prose" }, task.description) : h("p", { className: "wbn-hint" }, t.noDesc)
+            ),
+            h(
+              Segment,
+              { id: "review", label: t.review, nav, meta: task.review ? "" : t.noReview },
+              task.review ? h("p", { className: "wbn-prose" }, task.review) : h("p", { className: "wbn-hint" }, t.noReview)
+            ),
+            h(
+              Segment,
+              { id: "timeline", label: t.timeline, nav, meta: timeline ? timeline.title || "" : t.noTimeline },
+              timeline ? h(
+                "button",
+                { type: "button", className: "wbn-link", onClick: function() {
+                  props.onTimeline(task);
+                } },
+                h(Icon2, { name: "timeline", size: 14 }),
+                timeline.title || t.openTimeline
+              ) : h("p", { className: "wbn-hint" }, t.noTimeline)
+            ),
+            h(
+              Segment,
+              { id: "workspace", label: t.workspace, nav, meta: workspaces.length ? String(workspaces.length) : t.noWorkspace },
+              workspaces.length ? h(
+                "div",
+                { className: "wbn-chips" },
+                workspaces.map(function(w) {
+                  return h("span", { key: String(w.id), className: "wbn-chip", title: w.dir || "" }, w.title || w.id);
+                })
+              ) : h("p", { className: "wbn-hint" }, t.noWorkspace)
+            ),
+            h(
+              Segment,
+              { id: "source", label: t.source, nav, meta: "" },
+              h(deps.Slot, {
+                slot: "item.actions",
+                ownerId: "wb-addon-tasks",
+                lang,
+                item: { kind: "task", id: String(task.id || ""), title: String(task.title || ""), description: String(task.description || "") }
+              }) || h("p", { className: "wbn-hint" }, t.noSource)
+            ),
+            task.path && task.path.length ? h(
+              "div",
+              { className: "wbn-path" },
+              h(deps.PathCrumbs, { path: task.path, t: m.t, onPick: function(p, i, arr) {
+                m.pickPath(p, i, arr);
+                props.onBack();
+              } })
+            ) : null
+          ),
+          h(
+            "footer",
+            { className: "wbn-actions", "data-wb-region": "detail-actions" },
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-btn is-primary",
+                "data-wb-action": done ? "reopen" : "complete",
+                onClick: function() {
+                  props.onToggle(task);
+                }
+              },
+              h(Icon2, { name: done ? "restart" : "check", size: 15 }),
+              done ? t.reopen : t.complete
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-btn",
+                "data-wb-action": "reschedule",
+                onClick: function(event) {
+                  props.onReschedule(event, task);
+                }
+              },
+              h(Icon2, { name: "calendar", size: 15 }),
+              t.reschedule
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-btn is-icon",
+                "aria-label": t.more,
+                onClick: function(event) {
+                  props.onMore(event, task);
+                }
+              },
+              h(Icon2, { name: "more", size: 15 })
+            )
+          )
+        );
+      }
+      return { DetailScreen };
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/narrow/flow-kit.cjs
+var require_flow_kit = __commonJS({
+  "packages/addons/tasks/client/views/narrow/flow-kit.cjs"(exports2, module2) {
+    "use strict";
+    var PS = require_panel_host();
+    var QM = require_quick_menu();
+    var G = require_gestures();
+    var NAV = require_nav();
+    var SEC = require_sections();
+    var CTX = { current: null };
+    module2.exports = function createFlowKit(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var Icon2 = deps.Icon;
+      var renderOverlays = deps.renderOverlays;
+      var panels = require_panels()({ React, Icon: Icon2, todayISO: SEC.todayISO, addDays: SEC.addDays });
+      var rows = require_row()({ React, Icon: Icon2, dueText: SEC.dueText, pClass: deps.pClass });
+      var compose = require_compose()({ React, Icon: Icon2, txt: SEC.txt, todayISO: SEC.todayISO, addDays: SEC.addDays });
+      var detail = require_detail()({
+        React,
+        Icon: Icon2,
+        txt: SEC.txt,
+        dueText: SEC.dueText,
+        dayGap: SEC.dayGap,
+        isFinished: SEC.isFinished,
+        statusInfo: deps.statusInfo,
+        pClass: deps.pClass,
+        PathCrumbs: deps.PathCrumbs,
+        Slot: deps.Slot
+      });
+      function renderPanel(args) {
+        var ctx = CTX.current || {};
+        var panel = args && args.panel || {};
+        var Body = panels.BODIES[panel.panel] || panels.BODIES.actions;
+        var task = ctx.taskOf ? ctx.taskOf(panel.taskId) : null;
+        return h(Body, {
+          m: ctx.m,
+          t: ctx.t,
+          close: args.close,
+          task,
+          panel,
+          push: function(spec) {
+            if (ctx.pushPanel) ctx.pushPanel(spec);
+          },
+          onEdit: function(target) {
+            if (ctx.openCompose) ctx.openCompose("edit", target);
+          },
+          onTimeline: function(target) {
+            if (ctx.openTimeline) ctx.openTimeline(target);
+          },
+          onCreate: function() {
+            if (ctx.openCompose) ctx.openCompose("create");
+          }
+        });
+      }
+      function useFlow(m, lang) {
+        var nav = NAV.navFor(m.api, { view: "tasks" });
+        var snap = NAV.useNav(React, m.api, { view: "tasks" });
+        var panelState = PS.usePanels(React, nav.panels);
+        var t = SEC.txt(lang);
+        var quickState = React.useState(null);
+        var quick = quickState[0];
+        var setQuick = quickState[1];
+        var screens = snap.screens || [];
+        var screen = screens.length ? screens[screens.length - 1] : null;
+        function liveTask(id) {
+          var records = m.data && m.data.records || [];
+          for (var i = 0; i < records.length; i += 1) if (String(records[i].id) === String(id)) return records[i];
+          return null;
+        }
+        function taskOf(id) {
+          var live = liveTask(id);
+          if (live) return live;
+          for (var i = screens.length - 1; i >= 0; i -= 1) if (String(screens[i].taskId) === String(id) && screens[i].task) return screens[i].task;
+          return null;
+        }
+        function pushPanel(spec) {
+          if (!spec) return;
+          nav.panels.push({
+            id: spec.id || spec.panel,
+            kind: spec.kind || "bottom",
+            title: spec.title || "",
+            panel: spec.panel || "actions",
+            taskId: spec.taskId || null,
+            render: renderPanel
+          });
+        }
+        function back() {
+          if (panelState.depth) {
+            nav.panels.pop();
+            return true;
+          }
+          if (screens.length) {
+            nav.popScreen();
+            return true;
+          }
+          if (snap.selected) {
+            nav.setSelected(null);
+            return true;
+          }
+          return false;
+        }
+        function openDetail(task) {
+          setQuick(null);
+          nav.setSelected(task.id);
+          nav.pushScreen({ kind: "detail", taskId: String(task.id), task });
+        }
+        function openCompose(mode, task) {
+          setQuick(null);
+          nav.pushScreen({
+            kind: "compose",
+            mode: mode || "create",
+            taskId: task ? String(task.id) : null,
+            task: task || null,
+            draft: task ? null : void 0
+          });
+        }
+        function openTimeline(task) {
+          if (task) m.setTimelineTask(task);
+        }
+        function toggle(task) {
+          if (SEC.isFinished(task)) m.update(task, { type: "0", status: "0" });
+          else m.update(task, { type: "0", status: "2", date: SEC.todayISO() });
+        }
+        function openMenu(task, point) {
+          setQuick({ task, x: point && point.clientX || 0, y: point && point.clientY || 0 });
+        }
+        function openActions(task) {
+          setQuick(null);
+          pushPanel({ id: "actions:" + task.id, kind: "bottom", panel: "actions", title: t.more, taskId: String(task.id) });
+        }
+        CTX.current = {
+          m,
+          t,
+          pushPanel,
+          taskOf,
+          openCompose,
+          openTimeline
+        };
+        var ctx = {
+          m,
+          t,
+          lang,
+          nav,
+          snap,
+          screens,
+          screen,
+          panels: panelState,
+          quick,
+          setQuick,
+          back,
+          openDetail,
+          openCompose,
+          openTimeline,
+          toggle,
+          openMenu,
+          openActions,
+          pushPanel,
+          taskOf,
+          rows,
+          compose,
+          detail,
+          boards: null
+        };
+        ctx.screenNode = function() {
+          if (!screen) return null;
+          if (screen.kind === "compose") {
+            var editing = screen.mode === "edit" ? taskOf(screen.taskId) : null;
+            return h(compose.ComposeScreen, {
+              lang,
+              t,
+              mode: screen.mode || "create",
+              task: editing || screen.task || null,
+              draft: screen.draft || null,
+              tables: (m.tables || []).map(function(table) {
+                return { id: table.id, name: table.name, path: table.path };
+              }),
+              api: m.api,
+              onDraft: function(draft) {
+                nav.saveDraft(draft);
+              },
+              onCancel: function() {
+                nav.popScreen();
+              },
+              onSaved: function(msg) {
+                nav.popScreen();
+                m.refreshList();
+                m.refreshTree();
+                m.say(msg);
+              }
+            });
+          }
+          var task = taskOf(screen.taskId);
+          if (!task) return h("div", { className: "wbn-screen" }, h("p", { className: "wbn-hint" }, t.noTask));
+          return h(detail.DetailScreen, {
+            model: m,
+            nav,
+            task,
+            lang,
+            txt: t,
+            onBack: function() {
+              nav.popScreen();
+            },
+            onMore: function(event, target) {
+              openActions(target);
+            },
+            onToggle: toggle,
+            onReschedule: function(event, target) {
+              pushPanel({ id: "reschedule:" + target.id, kind: "bottom", panel: "reschedule", title: t.reschedule, taskId: String(target.id) });
+            },
+            onTimeline: openTimeline
+          });
+        };
+        ctx.host = function(children) {
+          return h(PS.PanelHost, { h, React, store: nav.panels }, children);
+        };
+        ctx.quickNode = function() {
+          if (!quick || !quick.task) return null;
+          var task = quick.task;
+          var done = SEC.isFinished(task);
+          var items = [
+            {
+              key: "toggle",
+              label: done ? t.reopen : t.complete,
+              icon: function() {
+                return h(Icon2, { name: done ? "restart" : "check", size: 15 });
+              },
+              onSelect: function() {
+                setQuick(null);
+                toggle(task);
+              }
+            },
+            {
+              key: "reschedule",
+              label: t.reschedule,
+              icon: function() {
+                return h(Icon2, { name: "calendar", size: 15 });
+              },
+              onSelect: function() {
+                setQuick(null);
+                pushPanel({ id: "reschedule:" + task.id, kind: "bottom", panel: "reschedule", title: t.reschedule, taskId: String(task.id) });
+              }
+            },
+            {
+              key: "priority",
+              label: t.priority,
+              icon: function() {
+                return h(Icon2, { name: "chart", size: 15 });
+              },
+              onSelect: function() {
+                setQuick(null);
+                pushPanel({ id: "priority:" + task.id, kind: "bottom", panel: "priority", title: t.priority, taskId: String(task.id) });
+              }
+            },
+            {
+              key: "move",
+              label: t.move,
+              icon: function() {
+                return h(Icon2, { name: "table", size: 15 });
+              },
+              onSelect: function() {
+                setQuick(null);
+                pushPanel({ id: "move:" + task.id, kind: "bottom", panel: "move", title: t.move, taskId: String(task.id) });
+              }
+            },
+            {
+              key: "edit",
+              label: t.edit,
+              icon: function() {
+                return h(Icon2, { name: "pencil", size: 15 });
+              },
+              onSelect: function() {
+                setQuick(null);
+                openCompose("edit", task);
+              }
+            }
+          ];
+          return h(QM.QuickMenu, {
+            h,
+            React,
+            x: quick.x,
+            y: quick.y,
+            items,
+            label: task.title,
+            onClose: function() {
+              setQuick(null);
+            }
+          });
+        };
+        ctx.footerNode = function(opts) {
+          var extra = opts && opts.extra || null;
+          if (m.selectionMode) {
+            return h(
+              "footer",
+              { className: "wbn-actions", "data-wb-region": "selection-actions" },
+              h("span", { className: "wbn-selected" }, t.selectedCount + " " + (m.selectedIds ? m.selectedIds.size : 0) + " " + t.items),
+              h(
+                "button",
+                { type: "button", className: "wbn-btn is-primary", onClick: function() {
+                  m.setSelectedOpen(true);
+                } },
+                t.select
+              ),
+              h(
+                "button",
+                { type: "button", className: "wbn-btn", onClick: function() {
+                  m.clearSelection();
+                } },
+                t.cancel
+              )
+            );
+          }
+          return h(
+            "footer",
+            { className: "wbn-actions", "data-wb-region": "flow-actions" },
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-btn is-icon",
+                "aria-label": t.prev,
+                disabled: m.pageNumber <= 1 ? "disabled" : null,
+                onClick: function() {
+                  m.setPageNumber(Math.max(1, m.pageNumber - 1));
+                }
+              },
+              h(Icon2, { name: "left", size: 15 })
+            ),
+            h("span", {
+              className: "wbn-page",
+              // 底条只有一行的宽度：数字用「1 / 3」，完整说法留给读屏（aria-label 仍念「第 1 页 / 共 3」）。
+              "aria-label": t.page + " " + m.pageNumber + " " + t.pageOf + " " + m.totalPages
+            }, m.pageNumber + " / " + (m.totalPages || 1)),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-btn is-icon",
+                "aria-label": t.next,
+                disabled: m.pageNumber >= m.totalPages ? "disabled" : null,
+                onClick: function() {
+                  m.setPageNumber(Math.min(m.totalPages || 1, m.pageNumber + 1));
+                }
+              },
+              h(Icon2, { name: "right", size: 15 })
+            ),
+            extra,
+            h(
+              "button",
+              { type: "button", className: "wbn-btn is-primary", "data-wb-action": "new-task", onClick: function() {
+                openCompose("create");
+              } },
+              h(Icon2, { name: "plus", size: 15 }),
+              t.newTask
+            )
+          );
+        };
+        ctx.topbarNode = function(opts) {
+          var title = opts && opts.title || titleOf(m);
+          return h(
+            "header",
+            { className: "wbn-topbar" },
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-icon",
+                "aria-label": t.tree,
+                "data-wb-action": "open-tree",
+                onClick: function() {
+                  pushPanel({ id: "tree", kind: "full", panel: "tree", title: t.tree });
+                }
+              },
+              h(Icon2, { name: "tree", size: 16 })
+            ),
+            h("div", { className: "wbn-topbar-title" }, h("strong", null, title)),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-icon",
+                "aria-label": t.filter,
+                "data-wb-action": "open-filter",
+                onClick: function() {
+                  pushPanel({ id: "filter", kind: "full", panel: "filter", title: t.filter });
+                }
+              },
+              h(Icon2, { name: "filter", size: 16 })
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbn-icon",
+                "aria-label": t.more,
+                "data-wb-action": "open-more",
+                onClick: function() {
+                  pushPanel({ id: "more", kind: "bottom", panel: "more", title: t.more });
+                }
+              },
+              h(Icon2, { name: "more", size: 16 })
+            )
+          );
+        };
+        ctx.sectionsNode = function(opts) {
+          var Row = opts && opts.row || rows.NarrowRow;
+          var onOpen = opts && opts.onOpen || openDetail;
+          var gapOf = SEC.dayGap;
+          var records = m.data && m.data.records || [];
+          if (!m.data && m.loading) return h("p", { className: "wbn-hint" }, t.loading);
+          if (!records.length) return h("p", { className: "wbn-hint" }, t.noTask);
+          var groups = SEC.bucketize(records);
+          return groups.map(function(group) {
+            var open = nav.isOpen(group.id);
+            return h(
+              "section",
+              { key: group.id, className: "wbn-sec" + (open ? " is-open" : ""), "data-section": group.id },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "wbn-sec-head",
+                  "aria-expanded": open ? "true" : "false",
+                  "data-wb-action": "toggle-section-" + group.id,
+                  onClick: function() {
+                    nav.toggleSection(group.id);
+                  }
+                },
+                h("span", { className: "wbn-sec-name" }, t[group.id]),
+                h("span", { className: "wbn-sec-count" }, group.count),
+                h(Icon2, { name: open ? "up" : "down", size: 14 })
+              ),
+              open ? h(
+                "div",
+                { className: "wbn-sec-body" },
+                group.tasks.map(function(task) {
+                  return h(Row, {
+                    key: String(task.id),
+                    task,
+                    lang,
+                    gap: gapOf(task.targetDate),
+                    t,
+                    selectionMode: m.selectionMode,
+                    checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
+                    onOpen,
+                    onToggle: toggle,
+                    onCheck: function(target) {
+                      m.toggleSelect(target.id);
+                    },
+                    onMenu: openMenu,
+                    disabled: false
+                  });
+                })
+              ) : null
+            );
+          });
+        };
+        ctx.overlaysNode = function() {
+          return renderOverlays ? renderOverlays(m) : null;
+        };
+        return ctx;
+      }
+      function titleOf(m) {
+        var path = m.currentPath;
+        if (Array.isArray(path) && path.length) {
+          var last = path[path.length - 1];
+          if (last && last.name) return String(last.name);
+        }
+        return m.t && m.t.all ? m.t.all : "\u5168\u90E8";
+      }
+      return { useFlow, rows, panels, renderPanel };
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/narrow/three-pane.cjs
+var require_three_pane = __commonJS({
+  "packages/addons/tasks/client/views/narrow/three-pane.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createThreePaneFlow(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var Icon2 = deps.Icon;
+      var SEC = require_sections();
+      var kit = require_flow_kit()(deps);
+      function ThreePaneFlow(props) {
+        var m = props.model;
+        var lang = props.lang === "en" ? "en" : "zh";
+        var flow = kit.useFlow(m, lang);
+        var t = flow.t;
+        var screen = flow.screenNode();
+        var selectedId = flow.snap.selected;
+        var selected = selectedId ? flow.taskOf(selectedId) : null;
+        var main;
+        if (screen) {
+          main = screen;
+        } else {
+          main = h(
+            "div",
+            { className: "wbn-panes", "data-wb-screen": "flow" },
+            h(
+              "aside",
+              { className: "wbn-pane-tree" },
+              h(
+                "div",
+                { className: "wbn-pane-head" },
+                h("strong", null, t.tree),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbn-icon",
+                    "aria-label": t.manage,
+                    onClick: function() {
+                      m.setManager(!m.manager);
+                    }
+                  },
+                  h(Icon2, { name: "settings", size: 15 })
+                )
+              ),
+              h(
+                "form",
+                { className: "wbn-search", onSubmit: function(event) {
+                  event.preventDefault();
+                } },
+                h("input", {
+                  className: "wbn-input",
+                  value: m.treeQuery,
+                  placeholder: t.treeSearch,
+                  "aria-label": t.treeSearch,
+                  onChange: function(event) {
+                    m.setTreeQuery(event.target.value);
+                  }
+                })
+              ),
+              h("div", { className: "wbn-tree-body" }, m.treeBody)
+            ),
+            h(
+              "section",
+              { className: "wbn-pane-list" },
+              flow.topbarNode(),
+              h(
+                "div",
+                { className: "wbn-scroll" },
+                h("div", { className: "wbn-pane-rows" }, flow.sectionsNode({
+                  row: flow.rows.CompactRow,
+                  onOpen: function(task) {
+                    flow.nav.setSelected(task.id);
+                  }
+                }))
+              ),
+              flow.footerNode()
+            ),
+            h(
+              "section",
+              { className: "wbn-pane-detail" },
+              selected ? h(flow.detail.DetailScreen, {
+                model: m,
+                nav: flow.nav,
+                task: selected,
+                lang,
+                txt: t,
+                onBack: function() {
+                  flow.nav.setSelected(null);
+                },
+                onMore: function(event, target) {
+                  flow.openActions(target);
+                },
+                onToggle: flow.toggle,
+                onReschedule: function(event, target) {
+                  flow.pushPanel({ id: "reschedule:" + target.id, kind: "bottom", panel: "reschedule", title: t.reschedule, taskId: String(target.id) });
+                },
+                onTimeline: flow.openTimeline
+              }) : h("p", { className: "wbn-hint wbn-pane-empty" }, t.pickTask)
+            )
+          );
+        }
+        return flow.host(
+          h(
+            "div",
+            { className: "wbn-root wbn-pad", "data-wb-layout": "pad" },
+            main,
+            flow.quickNode(),
+            flow.overlaysNode()
+          )
+        );
+      }
+      return ThreePaneFlow;
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/shells/pad-shell.cjs
+var require_pad_shell = __commonJS({
+  "packages/addons/tasks/client/views/shells/pad-shell.cjs"(exports2, module2) {
+    module2.exports = function createPadShell(deps) {
+      var kit = require_shell_base()(deps);
+      var Flow = require_three_pane()(deps);
+      function PadBody(props) {
+        var model = kit.stateFor(props, { compact: true });
+        return kit.h(Flow, { model, lang: props.lang });
+      }
+      return kit.gate(PadBody);
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/narrow/two-tier.cjs
+var require_two_tier = __commonJS({
+  "packages/addons/tasks/client/views/narrow/two-tier.cjs"(exports2, module2) {
+    "use strict";
+    var G = require_gestures();
+    module2.exports = function createTwoTierFlow(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var Icon2 = deps.Icon;
+      var SEC = require_sections();
+      var kit = require_flow_kit()(deps);
+      function TwoTierFlow(props) {
+        var m = props.model;
+        var lang = props.lang === "en" ? "en" : "zh";
+        var flow = kit.useFlow(m, lang);
+        var t = flow.t;
+        var screen = flow.screenNode();
+        var scrollRef = React.useRef ? React.useRef(null) : { current: null };
+        G.useEdgeSwipeBack(React, {
+          enabled: !!(flow.screen || flow.panels.depth),
+          onBack: flow.back,
+          ignoreSelector: "[data-no-swipe-back],.wbn-chips,.wbn-actions"
+        });
+        React.useEffect(function() {
+          if (flow.screen) return;
+          var el = scrollRef.current;
+          if (el) el.scrollTop = flow.nav.scrollOf("flow");
+        }, [flow.screen]);
+        function renderGroups() {
+          var records = m.data && m.data.records || [];
+          if (!records.length) return h("p", { className: "wbn-hint" }, t.noTask);
+          return SEC.bucketize(records).map(function(group) {
+            var open = flow.nav.isOpen(group.id);
+            var seed = group.id === "today" ? SEC.todayISO() : group.id === "week" ? SEC.addDays(7) : "";
+            return h(
+              "section",
+              { key: group.id, className: "wbn-card-group", "data-section": group.id },
+              h(
+                "div",
+                { className: "wbn-group-head" },
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbn-sec-head",
+                    "aria-expanded": open ? "true" : "false",
+                    "data-wb-action": "toggle-section-" + group.id,
+                    onClick: function() {
+                      flow.nav.toggleSection(group.id);
+                    }
+                  },
+                  h("span", { className: "wbn-sec-name" }, t[group.id]),
+                  h("span", { className: "wbn-sec-count" }, group.count),
+                  h(Icon2, { name: open ? "up" : "down", size: 14 })
+                ),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbn-icon",
+                    "aria-label": t.newTask + " \xB7 " + t[group.id],
+                    onClick: function() {
+                      flow.openCompose("create");
+                      if (seed) flow.nav.saveDraft({ targetDate: seed });
+                    }
+                  },
+                  h(Icon2, { name: "plus", size: 15 })
+                )
+              ),
+              open ? h(
+                "div",
+                { className: "wbn-group-body" },
+                group.tasks.map(function(task) {
+                  return h(flow.rows.CompactRow, {
+                    key: String(task.id),
+                    task,
+                    lang,
+                    gap: SEC.dayGap(task.targetDate),
+                    t,
+                    selectionMode: m.selectionMode,
+                    checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
+                    onOpen: flow.openDetail,
+                    onToggle: flow.toggle,
+                    onCheck: function(target) {
+                      m.toggleSelect(target.id);
+                    },
+                    onMenu: flow.openMenu
+                  });
+                })
+              ) : null
+            );
+          });
+        }
+        var main = screen ? screen : h(
+          "div",
+          { className: "wbn-screen", "data-wb-screen": "flow" },
+          flow.topbarNode(),
+          h(
+            "div",
+            {
+              className: "wbn-scroll",
+              ref: scrollRef,
+              onScroll: function(event) {
+                flow.nav.saveScroll("flow", event.currentTarget.scrollTop);
+              }
+            },
+            h("div", { className: "wbn-groups" }, renderGroups())
+          ),
+          flow.footerNode()
+        );
+        return flow.host(
+          h("div", { className: "wbn-root wbn-two-tier", "data-wb-layout": "compact" }, main, flow.quickNode(), flow.overlaysNode())
+        );
+      }
+      return TwoTierFlow;
     };
   }
 });
@@ -12390,27 +13536,135 @@ var require_compact_shell2 = __commonJS({
   "packages/addons/tasks/client/views/shells/compact-shell.cjs"(exports2, module2) {
     module2.exports = function createCompactShell(deps) {
       var kit = require_shell_base()(deps);
-      var Frame = require_tasks_compact_view()(deps);
+      var Flow = require_two_tier()(deps);
       function CompactBody(props) {
         var model = kit.stateFor(props, { compact: true });
-        return Frame({ model, h: kit.h, options: { columns: 2, pane: "stack" } });
+        return kit.h(Flow, { model, lang: props.lang });
       }
       return kit.gate(CompactBody);
     };
   }
 });
 
+// packages/addons/tasks/client/views/narrow/single.cjs
+var require_single = __commonJS({
+  "packages/addons/tasks/client/views/narrow/single.cjs"(exports2, module2) {
+    "use strict";
+    var G = require_gestures();
+    var CL = require_card_list();
+    module2.exports = function createSingleFlow(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var kit = require_flow_kit()(deps);
+      function SingleFlow(props) {
+        var m = props.model;
+        var lang = props.lang === "en" ? "en" : "zh";
+        var flow = kit.useFlow(m, lang);
+        var screen = flow.screenNode();
+        var scrollRef = React.useRef ? React.useRef(null) : { current: null };
+        G.useEdgeSwipeBack(React, {
+          enabled: !!(flow.screen || flow.panels.depth),
+          onBack: flow.back,
+          ignoreSelector: "[data-no-swipe-back],.wbn-chips,.wbn-actions"
+        });
+        React.useEffect(function() {
+          if (flow.screen) return;
+          var el = scrollRef.current;
+          if (el) el.scrollTop = flow.nav.scrollOf("flow");
+        }, [flow.screen]);
+        var main = screen ? screen : h(
+          "div",
+          { className: "wbn-screen", "data-wb-screen": "flow" },
+          flow.topbarNode(),
+          // 下拉刷新仍是窄档标配：清单要能手动拉一次，但数据请求永远走状态层。
+          h(
+            CL.PullRefresh,
+            {
+              h,
+              React,
+              scrollRef,
+              onRefresh: function() {
+                m.refreshList();
+              },
+              onScroll: function(event) {
+                flow.nav.saveScroll("flow", event.currentTarget.scrollTop);
+              }
+            },
+            flow.sectionsNode({ row: flow.rows.NarrowRow })
+          ),
+          flow.footerNode()
+        );
+        return flow.host(
+          h("div", { className: "wbn-root wbn-single", "data-wb-layout": "narrow" }, main, flow.quickNode(), flow.overlaysNode())
+        );
+      }
+      return SingleFlow;
+    };
+  }
+});
+
 // packages/addons/tasks/client/views/shells/narrow-shell.cjs
-var require_narrow_shell2 = __commonJS({
+var require_narrow_shell3 = __commonJS({
   "packages/addons/tasks/client/views/shells/narrow-shell.cjs"(exports2, module2) {
     module2.exports = function createNarrowShell(deps) {
       var kit = require_shell_base()(deps);
-      var Frame = require_tasks_compact_view()(deps);
+      var Flow = require_single()(deps);
       function NarrowBody(props) {
         var model = kit.stateFor(props, { compact: true });
-        return Frame({ model, h: kit.h, options: { columns: 1, pane: "stack" } });
+        return kit.h(Flow, { model, lang: props.lang });
       }
       return kit.gate(NarrowBody);
+    };
+  }
+});
+
+// packages/addons/tasks/client/views/narrow/short.cjs
+var require_short = __commonJS({
+  "packages/addons/tasks/client/views/narrow/short.cjs"(exports2, module2) {
+    "use strict";
+    var G = require_gestures();
+    module2.exports = function createShortFlow(deps) {
+      var React = deps.React;
+      var h = React.createElement;
+      var kit = require_flow_kit()(deps);
+      function ShortFlow(props) {
+        var m = props.model;
+        var lang = props.lang === "en" ? "en" : "zh";
+        var flow = kit.useFlow(m, lang);
+        var screen = flow.screenNode();
+        var scrollRef = React.useRef ? React.useRef(null) : { current: null };
+        G.useEdgeSwipeBack(React, {
+          enabled: !!(flow.screen || flow.panels.depth),
+          onBack: flow.back,
+          ignoreSelector: "[data-no-swipe-back],.wbn-chips,.wbn-actions"
+        });
+        React.useEffect(function() {
+          if (flow.screen) return;
+          var el = scrollRef.current;
+          if (el) el.scrollTop = flow.nav.scrollOf("short");
+        }, [flow.screen]);
+        var main = screen ? screen : h(
+          "div",
+          { className: "wbn-screen", "data-wb-screen": "flow" },
+          flow.topbarNode(),
+          h(
+            "div",
+            {
+              className: "wbn-scroll",
+              ref: scrollRef,
+              onScroll: function(event) {
+                flow.nav.saveScroll("short", event.currentTarget.scrollTop);
+              }
+            },
+            h("div", { className: "wbn-grid" }, flow.sectionsNode({ row: flow.rows.NarrowRow }))
+          ),
+          flow.footerNode()
+        );
+        return flow.host(
+          h("div", { className: "wbn-root wbn-single wbn-short", "data-wb-layout": "short" }, main, flow.quickNode(), flow.overlaysNode())
+        );
+      }
+      return ShortFlow;
     };
   }
 });
@@ -12420,27 +13674,12 @@ var require_short_shell = __commonJS({
   "packages/addons/tasks/client/views/shells/short-shell.cjs"(exports2, module2) {
     module2.exports = function createShortShell(deps) {
       var kit = require_shell_base()(deps);
-      var Frame = require_tasks_compact_view()(deps);
+      var Flow = require_short()(deps);
       function ShortBody(props) {
         var model = kit.stateFor(props, { compact: true });
-        return Frame({ model, h: kit.h, options: { columns: 1, dense: true, pane: "stack" } });
+        return kit.h(Flow, { model, lang: props.lang });
       }
       return kit.gate(ShortBody);
-    };
-  }
-});
-
-// packages/addons/tasks/client/views/shells/org-compact-shell.cjs
-var require_org_compact_shell = __commonJS({
-  "packages/addons/tasks/client/views/shells/org-compact-shell.cjs"(exports2, module2) {
-    module2.exports = function createOrgCompactShell(deps) {
-      var kit = require_shell_base()(deps);
-      var Frame = require_tasks_compact_view()(deps);
-      function OrgCompactBody(props) {
-        var model = kit.stateFor(props, { compact: true });
-        return Frame({ model, h: kit.h, options: { columns: 1, pane: "split" } });
-      }
-      return kit.gate(OrgCompactBody);
     };
   }
 });
@@ -13127,6 +14366,206 @@ var require_timeline_view = __commonJS({
   }
 });
 
+// packages/addons/tasks/client/views/timeline/narrow-shell.cjs
+var require_narrow_shell4 = __commonJS({
+  "packages/addons/tasks/client/views/timeline/narrow-shell.cjs"(exports2, module2) {
+    "use strict";
+    var panelHost = require_panel_host();
+    var SW = require_switch();
+    module2.exports = function createTimelineNarrowShell(deps) {
+      var React = deps.React, h = React.createElement;
+      var COPY = deps.COPY, statusInfo = deps.statusInfo, Icon2 = deps.Icon;
+      var injectCss = deps.injectCss;
+      function result(r) {
+        if (!r || !r.ok) throw new Error(r && r.error || "Request failed");
+        return r.result;
+      }
+      return function TimelineNarrowView(props) {
+        React.useEffect(function() {
+          if (injectCss) injectCss();
+        }, []);
+        var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang], api = props.api;
+        var stackRef = React.useRef(null);
+        if (!stackRef.current) stackRef.current = panelHost.createStore();
+        var stack = stackRef.current;
+        var queryS = React.useState(""), query = queryS[0], setQuery = queryS[1];
+        var searchS = React.useState(false), searching = searchS[0], setSearching = searchS[1];
+        var singleS = React.useState(true), single = singleS[0], setSingle = singleS[1];
+        var pageS = React.useState(1), page = pageS[0], setPage = pageS[1];
+        var dataS = React.useState({ records: [], total: 0 }), data = dataS[0], setData = dataS[1];
+        var busyS = React.useState(true), busy = busyS[0], setBusy = busyS[1];
+        var errS = React.useState(""), error = errS[0], setError = errS[1];
+        var tickS = React.useState(0), tick = tickS[0], setTick = tickS[1];
+        var membersS = React.useState(null), members = membersS[0], setMembers = membersS[1];
+        var memberErrS = React.useState(""), memberErr = memberErrS[0], setMemberErr = memberErrS[1];
+        React.useEffect(function() {
+          var cancelled = false;
+          setBusy(true);
+          setError("");
+          api.call("tasks.timelines", { titleKey: query, includeSingletons: single, pageNumber: page, pageSize: 20 }).then(result).then(function(r) {
+            if (cancelled) return;
+            setData({ records: r && r.records || [], total: Number(r && r.total) || 0 });
+            setBusy(false);
+          }).catch(function(e) {
+            if (!cancelled) {
+              setBusy(false);
+              setError(String(e && e.message || e));
+            }
+          });
+          return function() {
+            cancelled = true;
+          };
+        }, [api, query, single, page, tick]);
+        function openDetail(item) {
+          setMembers(null);
+          setMemberErr("");
+          stack.push({
+            id: "timeline-detail",
+            kind: "full",
+            title: item.title || t.previewUntitled,
+            render: function() {
+              return h(
+                "div",
+                { className: "wbn-tl-detail", "data-wb-region": "timeline-members" },
+                h(
+                  "div",
+                  { className: "wbn-meta" },
+                  h("span", null, t.timelineTasks + " " + (item.taskCount || 0)),
+                  h("span", null, t.timelineOpen + " " + (item.openCount || 0)),
+                  h("span", null, t.timelineDone + " " + (item.doneCount || 0)),
+                  h("span", null, item.lastActivityDate || "\u2014")
+                ),
+                memberErr ? h("div", { className: "wbn-error", role: "alert" }, memberErr) : null,
+                !members && !memberErr ? h("div", { className: "wbn-hint" }, t.loading) : null,
+                !members || !members.length ? null : h("ol", { className: "wbn-tl-members" }, members.map(function(task) {
+                  var status = statusInfo(task.status);
+                  return h(
+                    "li",
+                    { key: task.id, className: "wbn-tl-member" },
+                    h("span", { className: "wbn-tl-date" }, task.publishDate || "\u2014"),
+                    h("button", {
+                      type: "button",
+                      className: "wbn-link wbn-tl-member-title",
+                      onClick: function() {
+                        props.onNavigate("tasks", { titleKey: task.title || "" });
+                      }
+                    }, task.title || t.previewUntitled),
+                    h("span", { className: "wbn-badge" }, status[lang])
+                  );
+                }))
+              );
+            }
+          });
+          api.call("tasks.timeline", { timelineKey: item.timelineKey }).then(result).then(function(rows) {
+            setMembers(Array.isArray(rows) ? rows : []);
+          }).catch(function(e) {
+            setMemberErr(String(e && e.message || e));
+          });
+        }
+        var records = data.records;
+        var lastPage = Math.max(1, Math.ceil(data.total / 20));
+        return h(
+          "div",
+          { className: "wbn-root wbn-timeline", "data-wb-layout": "narrow" },
+          h(
+            "div",
+            { className: "wbn-topbar" },
+            h("button", {
+              type: "button",
+              className: "wbn-icon",
+              "aria-pressed": searching,
+              "aria-label": t.timelineSearch,
+              onClick: function() {
+                setSearching(!searching);
+              }
+            }, h(Icon2, { name: "search", size: 16 })),
+            h(
+              "div",
+              { className: "wbn-topbar-title" },
+              h("strong", null, t.timelineTitle),
+              h("span", { className: "wbn-path" }, records.length + " / " + data.total)
+            ),
+            h("button", { type: "button", className: "wbn-icon", "aria-label": t.refresh, onClick: function() {
+              setTick(tick + 1);
+            } }, h(Icon2, { name: "refresh", size: 16 }))
+          ),
+          searching ? h(
+            "div",
+            { className: "wbn-searchbar" },
+            h("input", {
+              className: "wbn-input",
+              value: query,
+              placeholder: t.timelineSearch,
+              "aria-label": t.timelineSearch,
+              onChange: function(event) {
+                setQuery(event.target.value);
+                setPage(1);
+              }
+            }),
+            h(
+              "label",
+              { className: "wbn-switch" },
+              h(SW.Switch, { h, checked: single, onChange: function() {
+                setSingle(!single);
+                setPage(1);
+              }, label: "" }),
+              h("span", null, t.timelineSingletons)
+            )
+          ) : null,
+          h(
+            panelHost.PanelHost,
+            { h, React, store: stack },
+            h(
+              "div",
+              { className: "wbn-screen" },
+              h(
+                "div",
+                { className: "wbn-scroll wbn-tl-list", "data-wb-region": "timeline-list" },
+                error ? h("div", { className: "wbn-error", role: "alert" }, error) : null,
+                busy && !records.length ? h("div", { className: "wbn-hint" }, t.loading) : null,
+                !busy && !error && !records.length ? h("div", { className: "wbn-hint" }, t.timelineEmpty) : null,
+                records.map(function(item) {
+                  return h(
+                    "button",
+                    {
+                      key: item.timelineKey,
+                      type: "button",
+                      className: "wbn-card wbn-tl-row",
+                      "data-timeline-key": item.timelineKey,
+                      onClick: function() {
+                        openDetail(item);
+                      }
+                    },
+                    h("span", { className: "wbn-tl-row-title" }, item.title || t.previewUntitled),
+                    h(
+                      "span",
+                      { className: "wbn-meta" },
+                      h("span", null, t.timelineTasks + " " + (item.taskCount || 0)),
+                      h("span", null, t.timelineOpen + " " + (item.openCount || 0)),
+                      h("span", null, item.lastActivityDate || "\u2014")
+                    )
+                  );
+                }),
+                h(
+                  "nav",
+                  { className: "wbn-page" },
+                  h("button", { type: "button", className: "wbn-btn", disabled: busy || page <= 1, "aria-label": t.timelinePrevious, onClick: function() {
+                    setPage(page - 1);
+                  } }, "\u2039"),
+                  h("span", null, t.page + " " + page + " / " + lastPage),
+                  h("button", { type: "button", className: "wbn-btn", disabled: busy || page >= lastPage, "aria-label": t.timelineNext, onClick: function() {
+                    setPage(page + 1);
+                  } }, "\u203A")
+                )
+              )
+            )
+          )
+        );
+      };
+    };
+  }
+});
+
 // packages/addons/tasks/client/client.src.cjs
 (function() {
   "use strict";
@@ -13165,7 +14604,8 @@ var require_timeline_view = __commonJS({
   };
   var icons = require_icons2(), ICONS = icons.ICONS, Icon2 = icons.Icon;
   var createOverlay = require_overlay();
-  var workspaceView = require_workspace_view()({ React, Icon: Icon2, createOverlay });
+  var WorkspaceCopy = require_copy2();
+  var workspaceView = require_workspace_view()({ React, Icon: Icon2, createOverlay, copy: WorkspaceCopy });
   function tabIcon(name) {
     return function TasksTabIcon() {
       return React.createElement(Icon2, { name, size: 14 });
@@ -13196,6 +14636,7 @@ var require_timeline_view = __commonJS({
     }, h(Icon2, { name: "clock", size: 11 }), h("span", { className: "wbt-cd-num" }, text));
   }
   var injectCss = require_inject_css();
+  var WorkspaceNarrowView = require_narrow_shell2()({ React, Icon: Icon2, injectCss });
   function cx() {
     return Array.prototype.filter.call(arguments, Boolean).join(" ");
   }
@@ -13580,16 +15021,18 @@ var require_timeline_view = __commonJS({
     "stats.sections": ["eventTrend", "trend", "status", "priority", "difficulty", "aging", "overdue", "tables", "groups", "workspaces", "recent"]
   };
   var tasksViewDeps = { React, statusInfo, stars, pClass, daysBetween, configClient, CFG_FALLBACK, COPY, injectCss, allTables, findFirstTable, treeWalk, treeFlat, cx, Icon: Icon2, TaskItem, PathCrumbs, TagFilter, WorkspaceFilter, TreeNode, CreateModal, TimelineModal, NodeModal, EditModal, DoneModal, BatchModal };
+  tasksViewDeps.Slot = host.Slot;
+  tasksViewDeps.renderOverlays = require_tasks_overlays()(tasksViewDeps);
   var TasksWideView = require_tasks_view()(tasksViewDeps);
-  var TasksMidView = require_mid_shell2()(tasksViewDeps);
+  var TasksPadView = require_pad_shell()(tasksViewDeps);
   var TasksCompactView = require_compact_shell2()(tasksViewDeps);
-  var TasksNarrowView = require_narrow_shell2()(tasksViewDeps);
+  var TasksNarrowView = require_narrow_shell3()(tasksViewDeps);
   var TasksShortView = require_short_shell()(tasksViewDeps);
-  var TasksOrgCompactView = require_org_compact_shell()(tasksViewDeps);
   var TimelineView = require_timeline_view()({ React, COPY, injectCss, statusInfo, configClient, CFG_FALLBACK, TaskItem, EditModal, DoneModal, TimelineModal, CreateModal });
+  var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.19.0",
+    version: "5.20.0",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。
@@ -13617,34 +15060,40 @@ var require_timeline_view = __commonJS({
         title: { zh: "\u8BB0\u5F55", en: "Records" },
         component: TasksWideView,
         // 形态声明：一个尺寸段一个独立壳，命中哪个就只挂哪个（宿主不会同时挂两个）。
-        // 声明顺序即同分优先级（后写者胜），所以宽度档按「宽 → 窄」写，最后才是矮屏档：
-        //   390/320/500 → narrow；673 → compact；834（竖持平板，coarse）→ mid；
-        //   1112×834（横持平板，coarse）→ org-compact；844×390 与 1280×520 → short；
-        //   1280 及以上 → 不声明，回落 TasksWideView。
+        // 五档收敛成四档，每一档都有自己的结构，不留「只改行高」的空壳：
+        //   pad   三栏（左目录/中列表/右详情）—— 760–899 与粗指针平板，合并原 mid 与 org-compact；
+        //   narrow 单任务流 —— ≤519，一屏一件事；
+        //   compact 双层列表（分组 + 行内摘要）—— 520–759；
+        //   short  短屏网格压缩 —— maxHeight≤560，结构与单任务流一致、列数交给 CSS auto-fill。
+        // 具体度相同时后写者胜，所以顺序是 pad → narrow → compact → short：
+        //   390/320 → narrow；500×1200 → compact；834 与 1112×834 → pad；
+        //   844×390 与 1280×520 → short；1280 及以上 → 不声明，回落 TasksWideView。
         // 阈值只在这里出现一次；各壳内不读宽度、不量容器，结构差异写在壳自己的类名上。
         display: [
-          { id: "org-compact", when: { pointer: "coarse" }, component: TasksOrgCompactView },
-          { id: "mid", when: { maxWidth: 899 }, component: TasksMidView },
+          { id: "pad", when: { any: [{ maxWidth: 899 }, { all: [{ pointer: "coarse" }, { minWidth: 900 }] }] }, component: TasksPadView },
+          // 宽度组按「同分后写者胜」降序书写：760–899 写 pad、520–759 写 compact、≤519 写 narrow，
+          // 三档都命中时最窄的那条最后落笔，避免 390 宽被 759 的分组抢走。
           { id: "compact", when: { maxWidth: 759 }, component: TasksCompactView },
           { id: "narrow", when: { maxWidth: 519 }, component: TasksNarrowView },
           { id: "short", when: { maxHeight: 560 }, component: TasksShortView }
         ]
       },
-      // TODO(69§9)：时间线/工作区两视图仍是「假 compact」——display 的 compact 与兜底指向同一
-      // 组件（结构分支藏在视图内 DV.isCompact + .wbt-compact 类里）。本轮范围只做统计页四壳；
-      // 这两处若原样保留会被 pnpm audit:variants 判红，处理方式是删掉假变体、只留组件自身内部
-      // 仍有效的 isCompact 皮肤收口（.wbt-compact 类规则不动），待下轮按同口径拆独立壳后恢复声明。
+      // 时间线/工作区窄档（≤519）各有一个独立壳：宽档是两列/多列工作台，单列放不下两件事，
+      // 窄档改成「列表主平面 + 整屏面板」。520–899 仍走同一宽壳里的 display.isCompact 收口
+      // （结构只差层叠，不另立壳），避免为「只改间距」造空壳。
       {
         id: "timeline",
         icon: tabIcon("timeline"),
         title: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
-        component: TimelineView
+        component: TimelineView,
+        display: [{ id: "narrow", when: { maxWidth: 519 }, component: TimelineNarrowView }]
       },
       {
         id: "workspace",
         icon: tabIcon("folder"),
         title: { zh: "\u5DE5\u4F5C\u533A", en: "Workspaces" },
-        component: workspaceView.WorkspaceView
+        component: workspaceView.WorkspaceView,
+        display: [{ id: "narrow", when: { maxWidth: 519 }, component: WorkspaceNarrowView }]
       }
     ]
   });

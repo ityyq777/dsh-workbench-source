@@ -200,6 +200,9 @@ function css(prefix) {
     // 窄档按列裁剪：统计页的两张排行/明细表在窄档只保留主列与关键数值列。
     // 收哪些列属于结构差异，跟着变体类名走，剩下的纯像素收窄仍按宽度。
     ".wbt-stats-compact .@-table .wbt-c-total, .wbt-stats-compact .@-table .wbt-c-open, .wbt-stats-compact .@-table .wbt-c-difficulty, .wbt-stats-compact .@-table .wbt-c-tabletitle, .wbt-stats-narrow .@-table .wbt-c-total, .wbt-stats-narrow .@-table .wbt-c-open, .wbt-stats-narrow .@-table .wbt-c-difficulty, .wbt-stats-narrow .@-table .wbt-c-tabletitle{display:none}",
+    // 窄档不出需要横向滚动的表格：允许表头折行、取消只读表的横滚容器。
+    ".wbt-stats-narrow .@-table-scroll,.wbt-stats-compact .@-table-scroll{overflow-x:visible}",
+    ".wbt-stats-narrow .@-table th,.wbt-stats-compact .@-table th{white-space:normal}",
     ":where([data-wb-lt600]) .@-table th, :where([data-wb-lt600]) .@-table td{padding-left:6px;padding-right:6px}:where([data-wb-lt600]) .@-table .wbt-table-link{white-space:normal;text-align:left}",
     ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
     ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
@@ -213,6 +216,8 @@ function css(prefix) {
     /* 卡片跨列与 KPI 排布由窄档壳类名承担（.wbt-stats-compact/.wbt-stats-narrow），媒体查询只留字号与高度这类像素细节。 */
     ".wbt-stats-compact .@-scard,.wbt-stats-compact .@-span-3,.wbt-stats-compact .@-span-4,.wbt-stats-compact .@-span-6,.wbt-stats-compact .@-span-8,.wbt-stats-narrow .@-scard,.wbt-stats-narrow .@-span-3,.wbt-stats-narrow .@-span-4,.wbt-stats-narrow .@-span-6,.wbt-stats-narrow .@-span-8{grid-column:auto}",
     ".wbt-stats-compact .@-kpis,.wbt-stats-compact .@-kpis-main,.wbt-stats-compact .@-kpis-sub,.wbt-stats-narrow .@-kpis,.wbt-stats-narrow .@-kpis-main,.wbt-stats-narrow .@-kpis-sub{grid-template-columns:repeat(2,minmax(0,1fr))}",
+    // 两列排布下 KPI 常是奇数个：末张独占整行，避免右下角留一块空洞。
+    ".wbt-stats-compact .@-kpis > *:last-child:nth-child(odd),.wbt-stats-narrow .@-kpis > *:last-child:nth-child(odd){grid-column:1/-1}",
     ".@-stats-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
     ":where([data-wb-lt600]) .@-stats{padding-bottom:16px;gap:14px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-lg .@-kpi-v{font-size:24px}:where([data-wb-lt600]) .@-kpi-sm .@-kpi-v{font-size:18px}",
     "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}",
@@ -242,6 +247,8 @@ function makeCharts(prefix) {
     var body = props.children || [];
     var list = Array.isArray(body) ? body.filter(function (n) { return n !== null && n !== undefined && n !== false; }) : body;
     if (Array.isArray(list) && !list.length) return null;
+    // bare：分区头由外层折叠面板提供（窄档逐项展开时用），这里只留栅格主体。
+    if (props.bare) return h("section", { className: prefix + "-sect" }, h("div", { className: prefix + "-sect-body" }, list));
     return h("section", { className: prefix + "-sect", "aria-label": props.title },
       h("div", { className: prefix + "-sect-head" },
         h("h2", { className: prefix + "-sect-title" }, props.title),

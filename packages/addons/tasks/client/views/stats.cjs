@@ -304,6 +304,15 @@ function TasksStatsBody(props) {
   });
   // 壳注入的结构差异白名单（见 views/stats/*.cjs）：body 里只按声明开关，不读宽度。
   var opts = props.shellOpts || {};
+  // 窄档逐项展开：口径说明留在折叠头，正文进来才渲染图表；今日与健康度不折（首屏结论）。
+  // 折叠面板只在窄档需要：require 放进分支，宽档渲染不加载共享件（也免得别的测试桩被牵连）。
+  var Disclosure = null;
+  function part(key, title, note, body) {
+    if (!opts.foldSections) return h(ch.Section, { key: key, title: title, note: note }, body);
+    if (!Disclosure) Disclosure = require("../../../lib/disclosure.cjs").createDisclosure(React).Disclosure;
+    return h(Disclosure, { key: key, title: title, meta: note, className: "wbt-fold", attrs: { "data-section": key } },
+      h(ch.Section, { bare: true }, body));
+  }
 
   // 页面按「先结论后明细」分区：今日 → 健康度 → 活动 → 分布 → 风险 → 排行 → 明细。
   // 分区只承担视觉与读屏层级，区块开关仍是卡片粒度的 stats.sections。
@@ -364,7 +373,7 @@ function TasksStatsBody(props) {
         })));
     }
     activity.push(h(Heatmap, { key: "heatmap", api: api, lang: lang, active: props.active, nodeId: nodeId, onNavigate: props.onNavigate }));
-    children.push(h(ch.Section, { key: "activity", title: t.secActivity, note: t.secActivityNote }, activity));
+    children.push(part("activity", t.secActivity, t.secActivityNote, activity));
 
     // ④ 分布：状态 / 优先级 / 难度三张结构图等宽一行。
     var dist = [];
@@ -404,7 +413,7 @@ function TasksStatsBody(props) {
         h("p", null, t.difficultyMissing.replace("{n}", String(missingBin ? missingBin.count : 0)), " ",
           typeof props.onNavigate === "function" ? h("button", { type: "button", className: "wbt-btn ghost", onClick: function () { props.onNavigate("tasks", { difficultyMissing: true }); } }, t.difficultyMissingLink) : null)));
     }
-    children.push(h(ch.Section, { key: "distribution", title: t.secDist, note: t.secDistNote }, dist));
+    children.push(part("distribution", t.secDist, t.secDistNote, dist));
 
     // ⑤ 风险：逾期账龄与逾期清单并排，方便一眼对上「多老了」和「是哪些」。
     var risk = [];
@@ -424,7 +433,7 @@ function TasksStatsBody(props) {
           ],
         }))));
     }
-    children.push(h(ch.Section, { key: "risk", title: t.secRisk, note: t.secRiskNote }, risk));
+    children.push(part("risk", t.secRisk, t.secRiskNote, risk));
 
     // ⑥ 排行：任务表与任务组并排，工作区整行（一行一句口径说明，窄屏也不挤）。
     var rank = [];
@@ -473,7 +482,7 @@ function TasksStatsBody(props) {
           ],
         })));
     }
-    children.push(h(ch.Section, { key: "rank", title: t.secRank, note: t.secRankNote }, rank));
+    children.push(part("rank", t.secRank, t.secRankNote, rank));
 
     // ⑦ 时间线：区块自带卡片标题，不再套一层分区标题，避免同一句话出现两次。
     if (sectionOn("timeline")) {

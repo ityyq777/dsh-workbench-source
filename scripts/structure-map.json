@@ -101,7 +101,6 @@
         "heatmap.cjs": "stats/heatmap.cjs",
         "highlight.cjs": "ui/highlight.cjs",
         "icons.cjs": "ui/icons.cjs",
-        "item/task-card-compact.cjs": "item/task-card-compact.cjs",
         "modals/task-preview.cjs": "modals/task-preview.cjs",
         "ownership-fields.cjs": "modals/ownership-fields.cjs",
         "ownership.cjs": "modals/ownership.cjs",
@@ -159,7 +158,23 @@
         "views/stats/compact-shell.cjs": "views/stats/compact-shell.cjs",
         "views/stats/mid-shell.cjs": "views/stats/mid-shell.cjs",
         "views/stats/narrow-shell.cjs": "views/stats/narrow-shell.cjs",
-        "views/stats/wide-shell.cjs": "views/stats/wide-shell.cjs"
+        "views/stats/wide-shell.cjs": "views/stats/wide-shell.cjs",
+        "pad-shell.cjs": "views/shells/pad-shell.cjs",
+        "narrow-v2-styles.cjs": "ui/narrow-v2-styles.cjs",
+        "views/narrow/nav.cjs": "views/narrow/nav.cjs",
+        "views/narrow/sections.cjs": "views/narrow/sections.cjs",
+        "views/narrow/row.cjs": "views/narrow/row.cjs",
+        "views/narrow/compose.cjs": "views/narrow/compose.cjs",
+        "views/narrow/detail.cjs": "views/narrow/detail.cjs",
+        "views/narrow/panels.cjs": "views/narrow/panels.cjs",
+        "views/narrow/flow-kit.cjs": "views/narrow/flow-kit.cjs",
+        "views/narrow/single.cjs": "views/narrow/single.cjs",
+        "views/narrow/short.cjs": "views/narrow/short.cjs",
+        "views/narrow/two-tier.cjs": "views/narrow/two-tier.cjs",
+        "views/narrow/three-pane.cjs": "views/narrow/three-pane.cjs",
+        "views/timeline/narrow-shell.cjs": "views/timeline/narrow-shell.cjs",
+        "views/workspace/narrow-shell.cjs": "views/workspace/narrow-shell.cjs",
+        "views/workspace/copy.cjs": "views/workspace/copy.cjs"
       }
     },
     "sites/lib": {

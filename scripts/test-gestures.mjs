@@ -187,20 +187,20 @@ await check("card-list / panel-host 都已接上共享手势（源码形态守�
   assert.match(cards, /PullRefresh/);
   const panel = fs.readFileSync("packages/addons/lib/panel-host.cjs", "utf8");
   assert.match(panel, /swipeBackDecision/);
-  // 窄屏列表：点击/长按归 card-list 的 CardRow 管（500ms + 长按吞掉那次 click），
-  // 长按由视图接成就地弹出的快捷面板；下拉刷新走共享 PullRefresh（阈值 60px、未到阈值回弹）。
-  const list = fs.readFileSync("packages/addons/tasks/client/views/compact/list-screen.cjs", "utf8");
-  assert.match(list, /require\("\.\.\/\.\.\/\.\.\/\.\.\/lib\/card-list\.cjs"\)/);
-  assert.match(list, /onItemLongPress/);
-  assert.match(list, /CL\.PullRefresh/, "窄屏列表要接下拉刷新");
-  assert.match(list, /QM\.QuickMenu/, "长按要弹快捷面板");
-  assert.match(list, /anchorRect/, "快捷面板要贴卡片/触摸点");
-  // 详情屏右滑返回：屏栈非空时才启用，横滑区用 ignoreSelector 排除。
-  const compact = fs.readFileSync("packages/addons/tasks/client/views/layouts/tasks-compact-view.cjs", "utf8");
-  assert.match(compact, /onSelect:/);
-  assert.match(compact, /useEdgeSwipeBack/);
-  assert.match(compact, /enabled: !!task/);
-  assert.match(compact, /ignoreSelector/);
+  // 窄屏 v2：长按由行组件接、菜单用共享 QuickMenu、下拉刷新走共享 PullRefresh，
+  // 右滑返回由壳在「有屏或有面板」时启用。
+  const row = fs.readFileSync("packages/addons/tasks/client/views/narrow/row.cjs", "utf8");
+  assert.match(row, /require\("\.\.\/\.\.\/\.\.\/\.\.\/lib\/gestures\.cjs"\)/);
+  assert.match(row, /useLongPress/, "行内长按要接共享手势");
+  assert.match(row, /consume\(\)/, "长按后要吞掉那次 click");
+  const kit = fs.readFileSync("packages/addons/tasks/client/views/narrow/flow-kit.cjs", "utf8");
+  assert.match(kit, /require\("\.\.\/\.\.\/\.\.\/\.\.\/lib\/quick-menu\.cjs"\)/);
+  assert.match(kit, /QM\.QuickMenu/, "长按要弹快捷面板");
+  assert.match(kit, /clientX/, "快捷面板要贴触摸点");
+  const single = fs.readFileSync("packages/addons/tasks/client/views/narrow/single.cjs", "utf8");
+  assert.match(single, /CL\.PullRefresh/, "窄屏列表要接下拉刷新");
+  assert.match(single, /useEdgeSwipeBack/);
+  assert.match(single, /ignoreSelector/);
 });
 
 /** 在渲染树里按 id 找节点。 */

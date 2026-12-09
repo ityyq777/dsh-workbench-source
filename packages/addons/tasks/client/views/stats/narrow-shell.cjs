@@ -39,6 +39,8 @@ module.exports = function TasksStatsNarrowShell(props) {
       toolbarMode: "panel",
       inlineNodePicker: false,
       layoutTag: "narrow",
+      // 窄档图表逐项展开：正文只留今日与健康度，其余四个分析分区收成折叠头。
+      foldSections: true,
       openFilters: openFilters,
     },
   }));

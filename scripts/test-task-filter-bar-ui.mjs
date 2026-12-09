@@ -3,7 +3,7 @@ import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 // 记录页拆成入口 + 状态 + 宽档壳后，筛选面板的组装落在 tasks-state；形态约束对整组文件生效。
-const viewFiles=['tasks-view.cjs','layouts/tasks-state.cjs','layouts/tasks-wide-layout.cjs','layouts/tasks-compact-view.cjs'];
+const viewFiles=['tasks-view.cjs','layouts/tasks-state.cjs','layouts/tasks-wide-layout.cjs','narrow/flow-kit.cjs','narrow/panels.cjs'];
 const view=viewFiles.map(f=>readFileSync('packages/addons/tasks/client/views/'+f,'utf8')).join('\n');
 assert.ok(!/shownCount|wbt-hint|data.truncated/.test(view));
 assert.ok(view.includes('renderFilters(React,'));

@@ -1,14 +1,14 @@
-// 窄档壳（519px 及以下）：手机竖屏、最小窗口。
+// 窄档壳（≤519px）：单任务流。手机竖屏与最小窗口只挂这一个壳。
 //
-// 单列大卡：一屏只看一条流水，卡片标题与状态占满行宽；详情占整屏，返回走屏栈。
-// 屏栈、面板栈与筛选面板与窄中档相同，只是列数从两列收成一列。
+// 壳只做三件事：取配置闸门、取状态、把状态交给本档版式。版式在 views/narrow/single.cjs，
+// 屏栈/面板栈/长按菜单在 views/narrow/flow-kit.cjs，这里不读宽度、不量容器。
 module.exports = function createNarrowShell(deps) {
   var kit = require("./shell-base.cjs")(deps);
-  var Frame = require("../layouts/tasks-compact-view.cjs")(deps);
+  var Flow = require("../narrow/single.cjs")(deps);
 
   function NarrowBody(props) {
     var model = kit.stateFor(props, { compact: true });
-    return Frame({ model: model, h: kit.h, options: { columns: 1, pane: "stack" } });
+    return kit.h(Flow, { model: model, lang: props.lang });
   }
 
   return kit.gate(NarrowBody);

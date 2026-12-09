@@ -1,7 +1,36 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.19.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.20.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.20.0 — 2026-12-09
+
+窄屏 v2：按 `docs/specs/narrow/tasks.md` 重新设计并重写全部窄档壳，设计稿与实现同一次提交。
+
+- **五档收敛成四档真分化**：删掉 `mid`(≤899) 与 `org-compact`(pointer:coarse) 两个只差命中区的壳，
+  合并为 `pad`（`any:[{maxWidth:899},{all:[{pointer:"coarse"},{minWidth:900}]}]`，三栏常驻）；
+  另三档 `compact`(≤759 双层列表)、`narrow`(≤519 单任务流)、`short`(maxHeight≤560 压缩轴)。
+  四条声明的 `component` 互不相同，`TasksOrgCompactView`/`TasksMidView` 删除。
+- **状态分层**：新增 `client/views/narrow/nav.cjs`（模块级 `WeakMap` + 屏栈 / 分区折叠 / 每屏滚动 /
+  焦点 / 草稿 / 选中），面板栈复用 `lib/panel-host.cjs` 的 `createStore()`；数据仍由
+  `views/layouts/tasks-state.cjs` 提供。换壳只换渲染，不重发 `tasks.list`（测试用桩计数断言）。
+- **单任务流**（`views/narrow/single.cjs`）：五段（逾期 / 今天 / 本周 / 稍后 / 已完成）可折叠段头带计数，
+  行内勾选就地完成，长按出 `quick-menu`，下拉刷新，底条翻页 + 新建。
+- **分段详情**（`detail.cjs`）：正文 / 感受 / 时间线 / 工作区 / 来源五段折叠（任务域没有子任务与评论，
+  不造假字段），底部固定「完成 / 改期 / ⋯」操作条。
+- **新建与编辑**（`compose.cjs`）：整屏压栈 + 三步（标题 → 时间与优先级 → 归属），不用底抽屉，
+  草稿存 `nav.saveDraft`，日期用共享 `date-picker`。
+- **双层列表**（`two-tier.cjs`）与**三栏**（`three-pane.cjs`）、**短屏网格**（`short.cjs`）各自独立壳。
+- **timeline / workspace 补真窄档**：新增 `views/timeline/narrow-shell.cjs`、`views/workspace/narrow-shell.cjs`
+  （`maxWidth:519`），工作区文案抽到 `views/workspace/copy.cjs` 供宽窄共用。
+- **统计窄档**：`views/stats/narrow-shell.cjs` 打开 `foldSections`，今日与健康度常开、其余四个分区由
+  `disclosure` 逐项展开；窄档表格不再横向滚动，KPI 固定两列。
+- 样式集中到 `client/ui/narrow-v2-styles.cjs`（由 `styles.cjs` 单点拼接），只用主题 token 与 `--wb-ctl-*`。
+- 测试：重写 `scripts/test-tasks-compact.mjs`（真注册 + 真渲染：行内完成、长按菜单、分步新建、
+  三栏选中、短屏网格、统计两列、切档不重发请求、换壳保留屏栈），并同步 `test-tasks-review` /
+  `test-tasks-workspace-view` / `test-gestures` / `test-task-filter-bar-ui` / `test-tasks-search` /
+  `test-task-recent-ui` 的白名单与路径。`scripts/data-ui-harness.mjs` 的 `loadCjs` 增加可选
+  `sharedCache` 参数，供「换壳读同一份 nav」用例使用。
 
 ## 5.19.0 — 2026-12-09
 

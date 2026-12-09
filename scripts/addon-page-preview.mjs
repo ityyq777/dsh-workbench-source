@@ -486,6 +486,19 @@ const FIXTURES = {
       total: 2, pageNumber: 1,
     },
     "tasks.status": { total: 6 },
+    // 时间线窄档要看到「时间线列表 + 成员」的真实版式，否则只能截到空态。
+    "tasks.timelines": {
+      records: [
+        { timelineKey: "t1", title: "客户 A 交付排期", taskCount: 6, openCount: 3, doneCount: 3, lastActivityDate: "2026-12-08" },
+        { timelineKey: "t2", title: "重试与幂等重构", taskCount: 4, openCount: 2, doneCount: 2, lastActivityDate: "2026-12-05" },
+      ],
+      total: 2, pageNumber: 1,
+    },
+    "tasks.timeline": [
+      { id: "101", title: "把消息推送的重试策略写清楚", status: "0", publishDate: "2026-12-07" },
+      { id: "102", title: "接口联调：订单列表分页与筛选", status: "0", publishDate: "2026-12-09" },
+      { id: "103", title: "修好登录超时", status: "2", publishDate: "2026-12-02" },
+    ],
     "tasks.statsReport": TASK_STATS,
   },
   // sites 是窄屏二期的对象（docs/specs/65-sites-窄屏UI设计.md）：目录树、卡片列表、
