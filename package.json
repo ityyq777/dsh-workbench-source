@@ -66,6 +66,8 @@
     "test:tags-stats-variants": "node scripts/test-tags-stats-variants.mjs",
     "test:tag-source-registry": "node scripts/test-tag-source-registry.mjs",
     "test:tags-ui": "node scripts/test-tags-ui.mjs",
+    "test:tags-records-variants": "node scripts/test-tags-records-variants.mjs",
+    "test:tags-stats-narrow": "node scripts/test-tags-stats-narrow.mjs",
     "test:tasks-stats-variants": "node scripts/test-tasks-stats-variants.mjs",
     "test:sites": "node scripts/test-sites.mjs && node scripts/test-sites-tree-ui.mjs && node --test packages/addons/sites/test/narrow-render.test.mjs && node scripts/test-sites-compact.mjs",
     "test:sites-tree-ui": "node scripts/test-sites-tree-ui.mjs",

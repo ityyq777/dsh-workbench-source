@@ -333,6 +333,39 @@ assert(legacyImp.ok && legacyImp.imported === 0, "旧备份里的 configSchemes 
 const afterImport = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(function (x) { return x.name; });
 assert(afterImport.indexOf("tag_config_scheme") === -1, "备份导入不再创建旧配置表");
 
+
+// 8) 窄屏三字段：颜色 / 分组 / 引用 / 合并。
+const styleA = call("tags.create", { name: "就地编辑 A" });
+const styleB = call("tags.create", { name: "就地编辑 B" });
+const styled = call("tags.setStyle", { id: styleA.id, color: "3", group: "工作" });
+assert(styled.changed && styled.tag.color === "3" && styled.tag.group === "工作", "setStyle 写入颜色与分组");
+let styleRejected = false;
+try { call("tags.setStyle", { id: styleA.id, color: "9" }); } catch (e) { styleRejected = /颜色/.test(String(e.message)); }
+assert(styleRejected, "颜色越界（9）被拒绝");
+const cleared = call("tags.setStyle", { id: styleA.id, color: "" });
+assert(cleared.tag.color === "" && cleared.tag.group === "工作", "颜色传空串回到派生取色，分组保留");
+const grouped = call("tags.list", { group: "工作" });
+assert(grouped.records.some(function (x) { return x.id === styleA.id && x.group === "工作"; }), "list 按分组过滤命中");
+assert(grouped.groups.some(function (g) { return g.name === "工作" && g.count >= 1; }), "list 回分组计数");
+const ungrouped = call("tags.list", { group: "__none__" });
+assert(!ungrouped.records.some(function (x) { return x.id === styleA.id; }), "未分组筛选排除已分组标签");
+const byName = call("tags.list", { sort: "name" });
+assert(byName.records.length > 1 && byName.sort === "name", "sort=name 生效");
+call("tags.link", { tagIds: [styleA.id, styleB.id], itemIds: ["i-1", "i-2"], itemType: "task" });
+const listed = call("tags.list", { text: "就地编辑 A" });
+const rowA = listed.records.find(function (x) { return x.id === styleA.id; });
+assert(rowA && rowA.count === 2, "list 回使用次数（2 条关联）");
+const refs = call("tags.references", { id: styleA.id });
+assert(refs.total === 2 && refs.counts[0].itemType === "task" && refs.counts[0].count === 2, "references 汇总与明细一致");
+const pageRefs = call("tags.references", { id: styleA.id, pageSize: 1, pageNumber: 2 });
+assert(pageRefs.records.length === 1 && pageRefs.pages === 2, "references 分页");
+const merged = call("tags.merge", { sourceId: styleA.id, targetId: styleB.id });
+assert(merged.movedMappings + merged.skippedMappings === 2, "merge 处理了 2 条 id 重复的关联" + JSON.stringify(merged));
+const afterMerge = call("tags.list", { text: "就地编辑 A" });
+assert(afterMerge.total === 0, "merge 后源标签不再出现在列表");
+const targetRefs = call("tags.references", { id: styleB.id });
+assert(targetRefs.total === 2, "merge 后关联落在目标标签");
+
 console.log("TAGS TEST PASS", { events: events.length, tables: tables.length });
 db.close();
 db2.close();

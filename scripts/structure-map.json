@@ -252,7 +252,10 @@
         "backup-names.js": "infra/backup-names.js",
         "config.js": "infra/config.js",
         "sync.js": "infra/sync.js",
-        "domain/sources.js": "domain/sources.js"
+        "domain/sources.js": "domain/sources.js",
+        "domain/tag-edit.js": "domain/tag-edit.js",
+        "domain/tag-refs.js": "domain/tag-refs.js",
+        "domain/paging.js": "domain/paging.js"
       }
     },
     "tags/client": {
@@ -274,7 +277,18 @@
         "views/stats/compact.cjs": "views/stats/compact.cjs",
         "views/stats/mid.cjs": "views/stats/mid.cjs",
         "views/stats/narrow.cjs": "views/stats/narrow.cjs",
-        "views/stats/wide.cjs": "views/stats/wide.cjs"
+        "views/stats/wide.cjs": "views/stats/wide.cjs",
+        "records/copy.cjs": "records/copy.cjs",
+        "records/palette.cjs": "records/palette.cjs",
+        "records/styles.cjs": "records/styles.cjs",
+        "records/parts.cjs": "records/parts.cjs",
+        "records/panels.cjs": "records/panels.cjs",
+        "records/shell.cjs": "records/shell.cjs",
+        "records/store.cjs": "records/store.cjs",
+        "views/records/wide.cjs": "views/records/wide.cjs",
+        "views/records/mid.cjs": "views/records/mid.cjs",
+        "views/records/compact.cjs": "views/records/compact.cjs",
+        "views/records/narrow.cjs": "views/records/narrow.cjs"
       }
     },
     "storage/lib": {

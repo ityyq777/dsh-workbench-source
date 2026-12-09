@@ -9,34 +9,18 @@
  * tag_mapping 预留给后续 site 模块：tag_id × item_id × item_type。
  */
 
-import { now, newId, idOf, tx, rowTag } from "../db/db.js";
+import { now, newId, idOf, tx, rowTag, formatTime } from "../db/db.js";
 import { quickStats, statsReport, renderStats } from "../stats/stats.js";
 import { configValues } from "../infra/config.js";
 import { sourceGate } from "./sources.js";
+import { setStyleTag, mergeTags } from "./tag-edit.js";
+import { pageArgs } from "./paging.js";
+import { tagReferences } from "./tag-refs.js";
 
-const DEFAULT_PAGE_SIZE = 18;
-const MAX_PAGE_SIZE = 200;
-const MAX_NAME = 64;
-
-/** 统一取名称上限：配置可覆盖，读取失败回退 64。 */
+/** 名称长度上限：配置可覆盖，读取失败回退 64。 */
 function maxName(db) {
-  const n = Number(configValues(db)["form.maxNameLength"]);
-  return Number.isInteger(n) && n >= 8 && n <= 128 ? n : MAX_NAME;
-}
-
-function pageArgs(args) {
-  const rawPage = args.pageNumber !== undefined ? args.pageNumber : args.current !== undefined ? args.current : args.page;
-  const rawSize = args.pageSize !== undefined ? args.pageSize : args.size;
-  let pageNumber = Number(rawPage === undefined || rawPage === null || rawPage === "" ? 1 : rawPage);
-  let pageSize = Number(rawSize === undefined || rawSize === null || rawSize === "" ? DEFAULT_PAGE_SIZE : rawSize);
-  if (!Number.isFinite(pageNumber)) pageNumber = 1;
-  if (!Number.isFinite(pageSize)) pageSize = DEFAULT_PAGE_SIZE;
-  pageNumber = Math.floor(pageNumber);
-  pageSize = Math.floor(pageSize);
-  if (pageNumber < 1) throw new Error("pageNumber 必须从 1 开始");
-  if (pageSize < 1) throw new Error("pageSize 必须大于 0");
-  if (pageSize > MAX_PAGE_SIZE) pageSize = MAX_PAGE_SIZE;
-  return { pageNumber: pageNumber, pageSize: pageSize };
+  const limit = Number(configValues(db)["form.maxNameLength"]);
+  return Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : 64;
 }
 
 function textArg(args) {
@@ -54,23 +38,58 @@ function getTagByName(db, name) {
   return db.prepare("SELECT * FROM tag WHERE name=? AND deleted_at IS NULL").get(String(name)) || null;
 }
 
+// 未分组筛选的哨兵值：接口上用 "__none__"，与真实分组名区分开（分组名不允许以下划线开头）。
+const UNGROUPED = "__none__";
+
+/** 排序口径：updated（默认）/ name / count，其余取值回退默认，避免前端传错就整页报错。 */
+function sortArg(args) {
+  const raw = String((args && args.sort) || "").trim();
+  if (raw === "name" || raw === "count") return raw;
+  return "updated";
+}
+
 function listTags(db, args) {
   const { pageNumber, pageSize } = pageArgs(args || {});
   const text = textArg(args || {});
-  const where = text ? "deleted_at IS NULL AND instr(lower(name), lower(?)) > 0" : "deleted_at IS NULL";
-  const countStmt = db.prepare("SELECT COUNT(*) AS n FROM tag WHERE " + where);
-  const total = Number((text ? countStmt.get(text) : countStmt.get()).n || 0);
-  const rows = text
-    ? db.prepare("SELECT * FROM tag WHERE " + where + " ORDER BY updated_at DESC, created_at DESC LIMIT ? OFFSET ?").all(text, pageSize, (pageNumber - 1) * pageSize)
-    : db.prepare("SELECT * FROM tag WHERE " + where + " ORDER BY updated_at DESC, created_at DESC LIMIT ? OFFSET ?").all(pageSize, (pageNumber - 1) * pageSize);
+  const group = args && args.group !== undefined && args.group !== null ? String(args.group).trim() : "";
+  const sort = sortArg(args);
+  const where = ["t.deleted_at IS NULL"];
+  const params = [];
+  if (text) { where.push("instr(lower(t.name), lower(?)) > 0"); params.push(text); }
+  if (group === UNGROUPED) where.push("COALESCE(t.group_name,'') = ''");
+  else if (group) { where.push("COALESCE(t.group_name,'') = ?"); params.push(group); }
+  const whereSql = where.join(" AND ");
+  // 使用次数由子查询现算：标签删除是软删，映射也跟着软删，只用 tag_mapping 的存活行才准。
+  const selectSql =
+    "SELECT t.*, (SELECT COUNT(*) FROM tag_mapping m WHERE m.tag_id=t.id AND m.deleted_at IS NULL) AS mapping_count FROM tag t WHERE ";
+  const orderSql = sort === "name"
+    ? " ORDER BY t.name COLLATE NOCASE ASC"
+    : sort === "count"
+      ? " ORDER BY mapping_count DESC, t.updated_at DESC, t.created_at DESC"
+      : " ORDER BY t.updated_at DESC, t.created_at DESC";
+  const countStmt = db.prepare("SELECT COUNT(*) AS n FROM tag t WHERE " + whereSql);
+  const total = Number(countStmt.get(...params).n || 0);
+  const pageStmt = db.prepare(selectSql + whereSql + orderSql + " LIMIT ? OFFSET ?");
+  const rows = pageStmt.all(...params, pageSize, (pageNumber - 1) * pageSize);
+  const groups = db.prepare(
+    "SELECT COALESCE(group_name,'') AS g, COUNT(*) AS n FROM tag WHERE deleted_at IS NULL GROUP BY COALESCE(group_name,'') ORDER BY g",
+  ).all();
   return {
     current: pageNumber,
     size: pageSize,
     total: total,
     pages: total ? Math.ceil(total / pageSize) : 0,
     pageable: true,
-    records: rows.map(rowTag),
+    records: rows.map(function (row) {
+      return Object.assign(rowTag(row), { count: Number(row.mapping_count || 0) });
+    }),
+    // 分组口径随列表一起回：筛选面板与分区头都靠它，不用前端自己聚合当前页。
+    groups: groups.map(function (row) {
+      return { name: String(row.g || ""), count: Number(row.n || 0) };
+    }),
     text: text,
+    sort: sort,
+    group: group,
   };
 }
 
@@ -318,6 +337,8 @@ export function registerTagActions(api) {
         pageNumber: { type: "number", description: "页码，从 1 开始，默认 1" },
         pageSize: { type: "number", description: "每页数量，默认 18，最大 200" },
         text: { type: "string", description: "标签名称模糊搜索" },
+        group: { type: "string", description: "按分组过滤；空串=全部分组，__none__=只看未分组" },
+        sort: { type: "string", enum: ["updated", "name", "count"], description: "排序口径，默认 updated（更新时间倒序）" },
       },
     },
     execute: function (args, ctx) {
@@ -397,6 +418,70 @@ export function registerTagActions(api) {
     render: function (r) {
       if (r && r.changed) return "已重命名标签：" + r.tag.name;
       return "标签名未变化：" + ((r && r.tag && r.tag.name) || "");
+    },
+  });
+
+  action("tags.setStyle", {
+    description: "就地修改标签的表现层字段：颜色（0–7 调色板下标，空串=跟随后端取色规则）与分组（空串=未分组）；名称与关联不受影响",
+    input: {
+      type: "object",
+      required: ["id"],
+      properties: {
+        id: { type: "string", description: "标签 id" },
+        tagId: { type: "string", description: "id 的别名" },
+        color: { type: "string", description: "调色板下标 0–7，或空串表示跟随取色规则" },
+        group: { type: "string", description: "分组名，空串表示未分组，最长 32 字符" },
+      },
+    },
+    examples: [{ id: "3", color: "2", group: "工作" }],
+    execute: function (args, ctx) { return setStyleTag(api.db, args || {}, ctx.origin, api); },
+    render: function (r) {
+      if (!r || !r.tag) return "标签不存在";
+      const bits = [];
+      if (r.tag.color) bits.push("颜色 " + r.tag.color);
+      if (r.tag.group) bits.push("分组 " + r.tag.group);
+      return (r.changed ? "已更新 " : "未变化 ") + r.tag.name + (bits.length ? "（" + bits.join("，") + "）" : "");
+    },
+  });
+
+  action("tags.merge", {
+    description: "合并标签：把源标签的存活关联全部改挂到目标标签，然后软删源标签；目标已有同一对象的关联时跳过（不产生重复）",
+    input: {
+      type: "object",
+      required: ["sourceId", "targetId"],
+      properties: {
+        sourceId: { type: "string", description: "被合并（随后软删）的标签 id" },
+        targetId: { type: "string", description: "保留的标签 id" },
+        id: { type: "string", description: "sourceId 的别名" },
+        into: { type: "string", description: "targetId 的别名" },
+      },
+    },
+    execute: function (args, ctx) { return mergeTags(api.db, args || {}, ctx.origin, api); },
+    render: function (r) {
+      if (!r) return "合并失败";
+      return "已把 " + r.movedMappings + " 条关联并入目标标签（跳过重复 " + r.skippedMappings + " 条），源标签已删除";
+    },
+  });
+
+  action("tags.references", {
+    description: "查看标签的引用详情：命中哪些业务对象（itemType + itemId），按类型汇总并分页",
+    input: {
+      type: "object",
+      required: ["id"],
+      properties: {
+        id: { type: "string", description: "标签 id" },
+        tagId: { type: "string", description: "id 的别名" },
+        itemType: { type: "string", description: "只看某类对象（如 task / site）" },
+        pageNumber: { type: "number", description: "页码，从 1 开始，默认 1" },
+        pageSize: { type: "number", description: "每页数量，默认 18，最大 200" },
+      },
+    },
+    execute: function (args) { return tagReferences(api.db, args || {}); },
+    render: function (r) {
+      if (!r) return "没有引用";
+      if (!r.total) return "该标签还没有被引用";
+      const parts = r.counts.map(function (x) { return x.itemType + " " + x.count + " 个"; });
+      return "共 " + r.total + " 条引用（" + parts.join("、") + "）";
     },
   });
 
@@ -487,4 +572,4 @@ export function registerTagActions(api) {
 
 export { linkTags, unlinkTags, tagsOfItems };
 
-export { listTags, createTag, deleteTag };
+export { listTags, createTag, deleteTag, tagReferences };

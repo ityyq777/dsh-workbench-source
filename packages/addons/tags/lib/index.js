@@ -1,7 +1,7 @@
 /**
  * 标签业务插件（DSH 原生插件）。
  * 所有业务逻辑都在本地 SQLite 完成；云端只负责备份。
- * 当前版本：1.10.7（以 package.json 为准）。
+ * 当前版本以 package.json 为准。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -110,10 +110,13 @@ export function apply(ctx) {
             { name: "itemIds", type: "string[]", description: "要挂/解标签的业务对象 id 列表；与 tagIds 做笛卡尔积写入" },
             { name: "itemType", type: "string", description: "业务对象类型，缺省 task；站点用 site。未知类型会被拒绝，task/site 之外的类型不会自动出现在站点或任务视图里" },
             { name: "pageNumber / pageSize", type: "number", description: "分页，页码从 1 开始；pageSize 上限由插件配置决定（默认 12）" },
+            { name: "color", type: "string", description: "调色板下标 0–7（tags.setStyle）；空串表示跟随按名字派生取色，不存死色值" },
+            { name: "group / groupName", type: "string", description: "分组名（tags.setStyle / tags.list 过滤）；空串=未分组，list 过滤用 __none__ 表示只看未分组，最长 32 字符" },
+            { name: "sourceId / targetId", type: "string", description: "tags.merge 的两端：sourceId 的关联并入 targetId 后源标签软删；目标已有的同一对象关联会被跳过" },
             { name: "range / from / to", type: "7d|30d|90d|365d|all / YYYY-MM-DD", description: "仅统计类 action：range 缺省 30d；from+to 是闭区间 [from,to]，两端都含" },
           ],
           notFor: ["不要用标签代替任务标题或站点描述"],
-          notes: ["标签名最大 64 字符且同一时刻唯一（软删的不占位）；存量重名在插件升级时按 created_at 最早者自动合并，映射改挂到保留者。", "备份导入遇到「不同 id、同名」的标签时按名字合并并计入 skipped。", "tags.link 的 itemType 默认 task；站点标签由站点插件写入。"],
+          notes: ["颜色与分组是表现层字段：颜色只存调色板下标（0–7），分组空串表示未分组；删除标签不会影响业务对象。", "tags.merge 在单事务内改挂关联并软删源标签，目标缺少颜色/分组时继承源标签的样式。", "tags.references 只回 itemType + itemId（不跨域取名），前端自行展示业务对象标识。", "标签名最大 64 字符且同一时刻唯一（软删的不占位）；存量重名在插件升级时按 created_at 最早者自动合并，映射改挂到保留者。", "备份导入遇到「不同 id、同名」的标签时按名字合并并计入 skipped。", "tags.link 的 itemType 默认 task；站点标签由站点插件写入。"],
         },
         setup,
         exportData: () => exportTagsData(requireApi()),

@@ -10,7 +10,7 @@ import { canonicalizeTagNames } from "./backup-names.js";
 
 export { MAPPING_TABLE, TAG_TABLE };
 
-const TAG_COLUMNS = ["id", "name", "created_at", "updated_at", "deleted_at", "rev"];
+const TAG_COLUMNS = ["id", "name", "color", "group_name", "created_at", "updated_at", "deleted_at", "rev"];
 const MAPPING_COLUMNS = ["id", "tag_id", "item_id", "item_type", "created_at", "updated_at", "deleted_at", "rev"];
 
 function tagValues(row) {
@@ -22,6 +22,8 @@ function tagValues(row) {
   return [
     id,
     name,
+    row.color === undefined || row.color === null ? "" : String(row.color),
+    row.group_name === undefined || row.group_name === null ? "" : String(row.group_name),
     integer(row.created_at, updated),
     updated,
     row.deleted_at === null || row.deleted_at === undefined ? null : integer(row.deleted_at, updated),

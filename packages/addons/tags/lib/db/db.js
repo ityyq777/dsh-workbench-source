@@ -27,6 +27,9 @@ const TAG_SCHEMA = [
     columns: [
       { name: "id", type: "TEXT", primaryKey: true },
       { name: "name", type: "TEXT", notNull: true },
+      // 颜色与分组是「表现层三字段」里的两个：可空，空值表示跟随后端既有取色规则 / 未分组。
+      { name: "color", type: "TEXT" },
+      { name: "group_name", type: "TEXT" },
       { name: "created_at", type: "INTEGER", notNull: true },
       { name: "updated_at", type: "INTEGER", notNull: true },
       { name: "deleted_at", type: "INTEGER" },
@@ -172,6 +175,8 @@ export function rowTag(row) {
   return {
     id: String(row.id),
     name: String(row.name || ""),
+    color: String(row.color === null || row.color === undefined ? "" : row.color),
+    group: String(row.group_name === null || row.group_name === undefined ? "" : row.group_name),
     createTime: formatTime(row.created_at),
     updateTime: formatTime(row.updated_at),
     createdAt: Number(row.created_at || 0),

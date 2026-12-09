@@ -19,6 +19,20 @@
           "primaryKey": false
         },
         {
+          "name": "color",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
+          "name": "group_name",
+          "type": "TEXT",
+          "notNull": false,
+          "default": null,
+          "primaryKey": false
+        },
+        {
           "name": "created_at",
           "type": "INTEGER",
           "notNull": true,

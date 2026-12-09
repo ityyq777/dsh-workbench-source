@@ -1,7 +1,29 @@
 # 标签插件 CHANGELOG
 
-> 包名：`dsh-workbench-tags`；当前版本：1.10.13 `package.json` 为准）。
+> 包名：`dsh-workbench-tags`；当前版本：1.10.14（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.10.14 — 2026-12-09
+
+- 窄屏 v2 重做记录页：`records` 从单一大表格改成「对象三字段就地编辑」的卡片/表格三档，
+  新增 `client/records/{copy,palette,styles,parts,panels,shell,store}.cjs` 与
+  `client/views/records/{wide,mid,compact,narrow}.cjs`——≤519 单列卡（颜色点 + 名称 + 计数 +
+  分组徽标，按分组折叠）、520–759 双列卡、760–899 紧凑表 + 分组/排序侧栏、>899 保留全选批量
+  表格。改名行内完成、颜色点开就地出色板、分组就地下拉；长按出 quick-menu（改名/改色/移动/
+  合并/删除），合并与删除二次确认并展示引用计数；只有完整引用列表 push full 页面，其余就地
+  展开前 3 条。数据、选中、滚动、展开与面板栈全部提到壳之上（`records/store.cjs`），换档不重发
+  请求；结构只由变体切换，像素细节走 `[data-wb-lt*]`。
+- 统计页窄档重写：`client/views/stats/narrow.cjs` 不再是 12 行占位壳，改为 KPI 两列 + 使用排行
+  单列 + 底部口径面板（时间范围/自定义区间/口径说明/更新时间）；面板栈用模块级 WeakMap 按 api
+  持有，避免在共享迷你 React 里占 hook 槽位。
+- 后端补三字段与引用口径：`tag` 表新增可空列 `color`、`group_name`（幂等补列，老库无需迁移脚本），
+  `tags.list` 增加 `group`/`sort` 与 `mappingCount`；新增 `tags.setStyle`（颜色 0–7 或清空、
+  分组 ≤32 字）、`tags.merge`（单事务改挂映射、目标已有同引用则跳过、继承源样式、软删源标签）、
+  `tags.references`（按对象类型分页取引用）。`lib/domain/tag-edit.js` 承载写入，备份列与
+  `scripts/fixtures/tags/schema.json` 同步；工具 action 清单补三条。
+- 测试：新增 `scripts/test-tags-records-variants.mjs`（三档变体真注册 + 四档真渲染 + 换档不重发
+  请求 + 空态/错误态）与 `scripts/test-tags-stats-narrow.mjs`（KPI 两列/排行单列/口径面板），
+  `scripts/test-tags.mjs` 补 setStyle/merge/references 断言，均已并入 `pnpm e2e`。
 
 ## 1.10.13 — 2026-12-09
 

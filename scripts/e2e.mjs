@@ -64,6 +64,8 @@ const tests = [
   "scripts/test-data-ui.mjs",
   "scripts/test-tags.mjs",
   "scripts/test-tags-ui.mjs",
+  "scripts/test-tags-records-variants.mjs",
+  "scripts/test-tags-stats-narrow.mjs",
   "scripts/test-sites.mjs",
   "scripts/test-node-overview.mjs",
   "scripts/test-site-node-description.mjs",

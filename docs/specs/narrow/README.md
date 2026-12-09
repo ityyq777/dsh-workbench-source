@@ -17,7 +17,7 @@
 | tags | [tags.md](./tags.md) | 已产出（待评审） | 三字段全就地；只有完整引用列表 push；三档 = 单列卡 / 双列卡 / 紧凑表 + 侧栏 |
 | message | [message.md](./message.md) | 待产出 | 展开即已读；没有独立详情页 |
 | contacts | [contacts.md](./contacts.md) | 待产出 | 详情首屏是动作区；多值字段一项一行 |
-| storage | [storage.md](./storage.md) | 待产出 | 数量就地编辑；步进器是主平面的一部分 |
+| storage | [storage.md](./storage.md) | 已产出（待评审） | 数量步进器即主平面（就地提交、失败回滚）；详情 bottom 只做补充；宽度三档 = 单列卡 / 双列卡 / 紧凑表 + 侧栏 |
 | calendar | [calendar.md](./calendar.md) | 待产出 | 横向是日期；议程为主结构；不做月网格 |
 | danmaku | [danmaku.md](./danmaku.md) | 待产出 | 编辑即预览；发送条常驻底部 |
 | devtools | [devtools.md](./devtools.md) | 待产出 | 不默认 unsupported；清单 → 单工具全屏，窄档不做双栏 |
