@@ -1,7 +1,26 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.15（以 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.16（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.16 — 2026-12-09
+
+- 弹幕库客户端按 [70-窄屏设计语言v2](../../../docs/specs/70-窄屏设计语言v2.md) 重做：
+  `views/library.cjs`、`views/detail.cjs` 删除，改为 `client/library/` 四条 display 变体
+  （`shells/wide|pad|compact|narrow.cjs`，最窄档写最后），壳内只读 `props.variant`，
+  不再做宽度判断；历史欠账的 5 处壳内宽度分档与 `[data-wb-lt600]` 结构规则清零，
+  像素细节只留 `[data-wb-lt760|lt420]` 的字号与内边距。
+- 「编辑即预览 + 发送条常驻底部」落地：预览区与编辑区共用同一份草稿（`store.cjs` 单例，
+  停在壳之上，换壳不丢草稿、不重发 `danmaku.list`）；发送条（`sticky-bar`）在
+  compact/narrow 两档常驻屏底、宽档在右栏内联，输入与发送是同一颗主操作，
+  校验（空文本/超长/重复/数值越界）就地红字、不发请求。
+- 筛选（关键词/状态/颜色/泳道）、排序、更多样式进 `panel-host` 底面板；
+  批量导入是唯一整页 push（`full` + `hideBase`）；行级动作走长按 `quick-menu`。
+- 桌面档（≥900）第一次真做成「列表 + 右栏编辑预览」两栏；旧桌面是
+  「hero + 单列 + 遮罩弹窗编辑」，本轮是结构变化。
+- 新增 `test/narrow-render.test.mjs`（真注册 + 真渲染 13 例：四档裁决、发送条常驻、
+  编辑即预览、筛选在底面板、换壳不重发请求、无壳内宽度分档等）；
+  删除已无对应视图的 `test/detail-fields.test.mjs`。
 
 ## 0.4.15 — 2026-12-07
 

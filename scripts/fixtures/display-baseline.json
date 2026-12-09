@@ -922,5 +922,47 @@
       "device": "phone-small",
       "variant": "narrow"
     }
+  ],
+  "danmaku/library": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "pad"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "pad"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
   ]
 }

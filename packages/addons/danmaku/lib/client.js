@@ -410,17 +410,40 @@ var init_arrow_down = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+var arrow_left_exports = {};
+__export(arrow_left_exports, {
+  __iconData: () => __iconData2,
+  default: () => ArrowLeft
+});
+var __iconData2, ArrowLeft;
+var init_arrow_left = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
+    init_createLucideIcon();
+    __iconData2 = {
+      name: "arrow-left",
+      size: 24,
+      node: [
+        ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
+        ["path", { d: "M19 12H5", key: "x3x0zl" }]
+      ]
+    };
+    __iconData2.node;
+    ArrowLeft = createLucideIcon(__iconData2);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-up.mjs
 var arrow_up_exports = {};
 __export(arrow_up_exports, {
-  __iconData: () => __iconData2,
+  __iconData: () => __iconData3,
   default: () => ArrowUp
 });
-var __iconData2, ArrowUp;
+var __iconData3, ArrowUp;
 var init_arrow_up = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-up.mjs"() {
     init_createLucideIcon();
-    __iconData2 = {
+    __iconData3 = {
       name: "arrow-up",
       size: 24,
       node: [
@@ -428,42 +451,105 @@ var init_arrow_up = __esm({
         ["path", { d: "M12 19V5", key: "x0mq9r" }]
       ]
     };
-    __iconData2.node;
-    ArrowUp = createLucideIcon(__iconData2);
+    __iconData3.node;
+    ArrowUp = createLucideIcon(__iconData3);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
 var check_exports = {};
 __export(check_exports, {
-  __iconData: () => __iconData3,
+  __iconData: () => __iconData4,
   default: () => Check
 });
-var __iconData3, Check;
+var __iconData4, Check;
 var init_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
     init_createLucideIcon();
-    __iconData3 = {
+    __iconData4 = {
       name: "check",
       size: 24,
       node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
     };
-    __iconData3.node;
-    Check = createLucideIcon(__iconData3);
+    __iconData4.node;
+    Check = createLucideIcon(__iconData4);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
+var chevron_down_exports = {};
+__export(chevron_down_exports, {
+  __iconData: () => __iconData5,
+  default: () => ChevronDown
+});
+var __iconData5, ChevronDown;
+var init_chevron_down = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-down.mjs"() {
+    init_createLucideIcon();
+    __iconData5 = {
+      name: "chevron-down",
+      size: 24,
+      node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
+    };
+    __iconData5.node;
+    ChevronDown = createLucideIcon(__iconData5);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-up.mjs
+var chevron_up_exports = {};
+__export(chevron_up_exports, {
+  __iconData: () => __iconData6,
+  default: () => ChevronUp
+});
+var __iconData6, ChevronUp;
+var init_chevron_up = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-up.mjs"() {
+    init_createLucideIcon();
+    __iconData6 = {
+      name: "chevron-up",
+      size: 24,
+      node: [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]]
+    };
+    __iconData6.node;
+    ChevronUp = createLucideIcon(__iconData6);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
+var copy_exports = {};
+__export(copy_exports, {
+  __iconData: () => __iconData7,
+  default: () => Copy
+});
+var __iconData7, Copy;
+var init_copy = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
+    init_createLucideIcon();
+    __iconData7 = {
+      name: "copy",
+      size: 24,
+      node: [
+        ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
+        ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
+      ]
+    };
+    __iconData7.node;
+    Copy = createLucideIcon(__iconData7);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs
 var database_exports = {};
 __export(database_exports, {
-  __iconData: () => __iconData4,
+  __iconData: () => __iconData8,
   default: () => Database
 });
-var __iconData4, Database;
+var __iconData8, Database;
 var init_database = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
     init_createLucideIcon();
-    __iconData4 = {
+    __iconData8 = {
       name: "database",
       size: 24,
       node: [
@@ -472,22 +558,22 @@ var init_database = __esm({
         ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
       ]
     };
-    __iconData4.node;
-    Database = createLucideIcon(__iconData4);
+    __iconData8.node;
+    Database = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
 var eye_exports = {};
 __export(eye_exports, {
-  __iconData: () => __iconData5,
+  __iconData: () => __iconData9,
   default: () => Eye
 });
-var __iconData5, Eye;
+var __iconData9, Eye;
 var init_eye = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
     init_createLucideIcon();
-    __iconData5 = {
+    __iconData9 = {
       name: "eye",
       size: 24,
       node: [
@@ -501,22 +587,159 @@ var init_eye = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData5.node;
-    Eye = createLucideIcon(__iconData5);
+    __iconData9.node;
+    Eye = createLucideIcon(__iconData9);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+var __iconData10, Ellipsis;
+var init_ellipsis = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
+    init_createLucideIcon();
+    __iconData10 = {
+      name: "ellipsis",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
+        ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
+        ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
+      ],
+      aliases: ["more-horizontal"]
+    };
+    __iconData10.node;
+    Ellipsis = createLucideIcon(__iconData10);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/more-horizontal.mjs
+var more_horizontal_exports = {};
+__export(more_horizontal_exports, {
+  default: () => Ellipsis
+});
+var init_more_horizontal = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/more-horizontal.mjs"() {
+    init_ellipsis();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs
+var search_exports = {};
+__export(search_exports, {
+  __iconData: () => __iconData11,
+  default: () => Search
+});
+var __iconData11, Search;
+var init_search = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs"() {
+    init_createLucideIcon();
+    __iconData11 = {
+      name: "search",
+      size: 24,
+      node: [
+        ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
+        ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
+      ]
+    };
+    __iconData11.node;
+    Search = createLucideIcon(__iconData11);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
+var send_exports = {};
+__export(send_exports, {
+  __iconData: () => __iconData12,
+  default: () => Send
+});
+var __iconData12, Send;
+var init_send = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
+    init_createLucideIcon();
+    __iconData12 = {
+      name: "send",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+            key: "1ffxy3"
+          }
+        ],
+        ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
+      ]
+    };
+    __iconData12.node;
+    Send = createLucideIcon(__iconData12);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
+var sliders_horizontal_exports = {};
+__export(sliders_horizontal_exports, {
+  __iconData: () => __iconData13,
+  default: () => SlidersHorizontal
+});
+var __iconData13, SlidersHorizontal;
+var init_sliders_horizontal = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
+    init_createLucideIcon();
+    __iconData13 = {
+      name: "sliders-horizontal",
+      size: 24,
+      node: [
+        ["path", { d: "M10 5H3", key: "1qgfaw" }],
+        ["path", { d: "M12 19H3", key: "yhmn1j" }],
+        ["path", { d: "M14 3v4", key: "1sua03" }],
+        ["path", { d: "M16 17v4", key: "1q0r14" }],
+        ["path", { d: "M21 12h-9", key: "1o4lsq" }],
+        ["path", { d: "M21 19h-5", key: "1rlt1p" }],
+        ["path", { d: "M21 5h-7", key: "1oszz2" }],
+        ["path", { d: "M8 10v4", key: "tgpxqk" }],
+        ["path", { d: "M8 12H3", key: "a7s4jb" }]
+      ]
+    };
+    __iconData13.node;
+    SlidersHorizontal = createLucideIcon(__iconData13);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/upload.mjs
+var upload_exports = {};
+__export(upload_exports, {
+  __iconData: () => __iconData14,
+  default: () => Upload
+});
+var __iconData14, Upload;
+var init_upload = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/upload.mjs"() {
+    init_createLucideIcon();
+    __iconData14 = {
+      name: "upload",
+      size: 24,
+      node: [
+        ["path", { d: "M12 3v12", key: "1x0j5s" }],
+        ["path", { d: "m17 8-5-5-5 5", key: "7q97r8" }],
+        ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
+      ]
+    };
+    __iconData14.node;
+    Upload = createLucideIcon(__iconData14);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData6,
+  __iconData: () => __iconData15,
   default: () => List
 });
-var __iconData6, List;
+var __iconData15, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData6 = {
+    __iconData15 = {
       name: "list",
       size: 24,
       node: [
@@ -528,22 +751,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData6.node;
-    List = createLucideIcon(__iconData6);
+    __iconData15.node;
+    List = createLucideIcon(__iconData15);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/megaphone.mjs
 var megaphone_exports = {};
 __export(megaphone_exports, {
-  __iconData: () => __iconData7,
+  __iconData: () => __iconData16,
   default: () => Megaphone
 });
-var __iconData7, Megaphone;
+var __iconData16, Megaphone;
 var init_megaphone = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/megaphone.mjs"() {
     init_createLucideIcon();
-    __iconData7 = {
+    __iconData16 = {
       name: "megaphone",
       size: 24,
       node: [
@@ -558,22 +781,22 @@ var init_megaphone = __esm({
         ["path", { d: "M8 6v8", key: "15ugcq" }]
       ]
     };
-    __iconData7.node;
-    Megaphone = createLucideIcon(__iconData7);
+    __iconData16.node;
+    Megaphone = createLucideIcon(__iconData16);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/monitor.mjs
 var monitor_exports = {};
 __export(monitor_exports, {
-  __iconData: () => __iconData8,
+  __iconData: () => __iconData17,
   default: () => Monitor
 });
-var __iconData8, Monitor;
+var __iconData17, Monitor;
 var init_monitor = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/monitor.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
+    __iconData17 = {
       name: "monitor",
       size: 24,
       node: [
@@ -582,22 +805,22 @@ var init_monitor = __esm({
         ["line", { x1: "12", x2: "12", y1: "17", y2: "21", key: "vw1qmm" }]
       ]
     };
-    __iconData8.node;
-    Monitor = createLucideIcon(__iconData8);
+    __iconData17.node;
+    Monitor = createLucideIcon(__iconData17);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs
 var pencil_exports = {};
 __export(pencil_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData18,
   default: () => Pencil
 });
-var __iconData9, Pencil;
+var __iconData18, Pencil;
 var init_pencil = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData18 = {
       name: "pencil",
       size: 24,
       node: [
@@ -611,22 +834,22 @@ var init_pencil = __esm({
         ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
       ]
     };
-    __iconData9.node;
-    Pencil = createLucideIcon(__iconData9);
+    __iconData18.node;
+    Pencil = createLucideIcon(__iconData18);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData19,
   default: () => Play
 });
-var __iconData10, Play;
+var __iconData19, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData19 = {
       name: "play",
       size: 24,
       node: [
@@ -639,22 +862,22 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData10.node;
-    Play = createLucideIcon(__iconData10);
+    __iconData19.node;
+    Play = createLucideIcon(__iconData19);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData11,
+  __iconData: () => __iconData20,
   default: () => Plus
 });
-var __iconData11, Plus;
+var __iconData20, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData11 = {
+    __iconData20 = {
       name: "plus",
       size: 24,
       node: [
@@ -662,22 +885,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData11.node;
-    Plus = createLucideIcon(__iconData11);
+    __iconData20.node;
+    Plus = createLucideIcon(__iconData20);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
 var power_exports = {};
 __export(power_exports, {
-  __iconData: () => __iconData12,
+  __iconData: () => __iconData21,
   default: () => Power
 });
-var __iconData12, Power;
+var __iconData21, Power;
 var init_power = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
     init_createLucideIcon();
-    __iconData12 = {
+    __iconData21 = {
       name: "power",
       size: 24,
       node: [
@@ -685,22 +908,22 @@ var init_power = __esm({
         ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
       ]
     };
-    __iconData12.node;
-    Power = createLucideIcon(__iconData12);
+    __iconData21.node;
+    Power = createLucideIcon(__iconData21);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData22,
   default: () => RefreshCw
 });
-var __iconData13, RefreshCw;
+var __iconData22, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData22 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -710,22 +933,22 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData13.node;
-    RefreshCw = createLucideIcon(__iconData13);
+    __iconData22.node;
+    RefreshCw = createLucideIcon(__iconData22);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/settings.mjs
 var settings_exports = {};
 __export(settings_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData23,
   default: () => Settings
 });
-var __iconData14, Settings;
+var __iconData23, Settings;
 var init_settings = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/settings.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData23 = {
       name: "settings",
       size: 24,
       node: [
@@ -739,17 +962,17 @@ var init_settings = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData14.node;
-    Settings = createLucideIcon(__iconData14);
+    __iconData23.node;
+    Settings = createLucideIcon(__iconData23);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData15, Trash;
+var __iconData24, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData24 = {
       name: "trash",
       size: 24,
       node: [
@@ -761,8 +984,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData15.node;
-    Trash = createLucideIcon(__iconData15);
+    __iconData24.node;
+    Trash = createLucideIcon(__iconData24);
   }
 });
 
@@ -780,14 +1003,14 @@ var init_trash_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
 var x_exports = {};
 __export(x_exports, {
-  __iconData: () => __iconData16,
+  __iconData: () => __iconData25,
   default: () => X
 });
-var __iconData16, X;
+var __iconData25, X;
 var init_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData25 = {
       name: "x",
       size: 24,
       node: [
@@ -795,8 +1018,8 @@ var init_x = __esm({
         ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ]
     };
-    __iconData16.node;
-    X = createLucideIcon(__iconData16);
+    __iconData25.node;
+    X = createLucideIcon(__iconData25);
   }
 });
 
@@ -807,10 +1030,19 @@ var require_icons2 = __commonJS({
     var icons2 = require_icons();
     var set = icons2.create("wbdm", {
       "arrow-down": (init_arrow_down(), __toCommonJS(arrow_down_exports)).default,
+      "arrow-left": (init_arrow_left(), __toCommonJS(arrow_left_exports)).default,
       "arrow-up": (init_arrow_up(), __toCommonJS(arrow_up_exports)).default,
       "check": (init_check(), __toCommonJS(check_exports)).default,
+      "chevron-down": (init_chevron_down(), __toCommonJS(chevron_down_exports)).default,
+      "chevron-up": (init_chevron_up(), __toCommonJS(chevron_up_exports)).default,
+      "copy": (init_copy(), __toCommonJS(copy_exports)).default,
       "database": (init_database(), __toCommonJS(database_exports)).default,
       "eye": (init_eye(), __toCommonJS(eye_exports)).default,
+      "more-horizontal": (init_more_horizontal(), __toCommonJS(more_horizontal_exports)).default,
+      "search": (init_search(), __toCommonJS(search_exports)).default,
+      "send": (init_send(), __toCommonJS(send_exports)).default,
+      "sliders-horizontal": (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
+      "upload": (init_upload(), __toCommonJS(upload_exports)).default,
       "list": (init_list(), __toCommonJS(list_exports)).default,
       "megaphone": (init_megaphone(), __toCommonJS(megaphone_exports)).default,
       "monitor": (init_monitor(), __toCommonJS(monitor_exports)).default,
@@ -875,134 +1107,509 @@ var require_number_field = __commonJS({
   }
 });
 
-// packages/addons/danmaku/client/styles.cjs
+// wb-shared:dropdown-select
+var require_dropdown_select = __commonJS({
+  "wb-shared:dropdown-select"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["dropdown-select"];
+  }
+});
+
+// wb-shared:card-list
+var require_card_list = __commonJS({
+  "wb-shared:card-list"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["card-list"];
+  }
+});
+
+// wb-shared:sticky-bar
+var require_sticky_bar = __commonJS({
+  "wb-shared:sticky-bar"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["sticky-bar"];
+  }
+});
+
+// wb-shared:panel-host
+var require_panel_host = __commonJS({
+  "wb-shared:panel-host"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["panel-host"];
+  }
+});
+
+// packages/addons/lib/skeleton.cjs
+var require_skeleton = __commonJS({
+  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    module2.exports = function createSkeleton(options) {
+      var opts = options || {};
+      var prefix = opts.prefix;
+      var text = opts.text || function(lang) {
+        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+      };
+      return function Skeleton(props) {
+        var label = props.label || text(props.lang);
+        return h(
+          "div",
+          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
+          h("span", { className: prefix + "-sr" }, label),
+          [0, 1, 2].map(function(i) {
+            return h(
+              "div",
+              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
+              h("div", { className: prefix + "-sk" }),
+              h("div", { className: prefix + "-sk" }),
+              h("div", { className: prefix + "-sk" })
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/state-panel.cjs
+var require_state_panel = __commonJS({
+  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
+    "use strict";
+    var createSkeleton = require_skeleton();
+    var STYLES = [
+      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
+      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
+      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
+      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
+      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
+      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
+      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
+      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
+      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
+      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
+    ].join("\n");
+    var TEXT = {
+      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
+      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
+      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+    };
+    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
+    var SKELETONS = {};
+    function skeletonFor(prefix) {
+      var name = prefix || "wbsp";
+      if (!SKELETONS[name]) {
+        SKELETONS[name] = createSkeleton({
+          prefix: name,
+          text: function(lang) {
+            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+          }
+        });
+      }
+      return SKELETONS[name];
+    }
+    function StatePanel(props) {
+      var h = props.h;
+      var kind = KINDS[props.kind] ? props.kind : "empty";
+      var lang = props.lang === "en" ? "en" : "zh";
+      var pack = TEXT[kind];
+      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
+      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
+      if (kind === "skeleton") {
+        var Skeleton = skeletonFor(props.prefix);
+        return h("div", {
+          className: "wbstate" + (props.className ? " " + props.className : ""),
+          "data-kind": "skeleton",
+          role: "status",
+          "aria-busy": true,
+          "aria-label": props.label || title
+        }, h(Skeleton, { lang, label: props.label || title }));
+      }
+      var actions = [];
+      if (kind === "error" || kind === "offline") {
+        var retry = props.onRetry || props.onAction;
+        if (typeof retry === "function") {
+          actions.push(h("button", {
+            key: "retry",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: retry
+          }, props.retryLabel || pack.action[lang]));
+        }
+      }
+      if (!actions.length) {
+        if (props.action) actions.push(props.action);
+        else if (typeof props.onAction === "function") {
+          actions.push(h("button", {
+            key: "act",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: props.onAction
+          }, props.actionLabel || pack.action[lang]));
+        }
+      }
+      return h("div", {
+        className: "wbstate" + (props.className ? " " + props.className : ""),
+        "data-kind": kind,
+        role: kind === "error" ? "alert" : "status"
+      }, [
+        h(
+          "div",
+          { className: "wbstate-title", key: "title" },
+          kind === "offline" || kind === "locked" ? [h("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
+        ),
+        description ? h("div", { className: "wbstate-desc", key: "desc" }, description) : null,
+        actions.length ? h("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
+        props.children || null
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      KINDS,
+      TEXT,
+      skeletonFor,
+      StatePanel
+    };
+  }
+});
+
+// wb-shared:quick-menu
+var require_quick_menu = __commonJS({
+  "wb-shared:quick-menu"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["quick-menu"];
+  }
+});
+
+// wb-shared:list-pager
+var require_list_pager = __commonJS({
+  "wb-shared:list-pager"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Alist-pager \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 list-pager\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["list-pager"];
+  }
+});
+
+// packages/addons/danmaku/client/library/preview.cjs
+var require_preview = __commonJS({
+  "packages/addons/danmaku/client/library/preview.cjs"(exports2, module2) {
+    "use strict";
+    var TONE_COLOR = {
+      normal: "var(--wb-text)",
+      accent: "var(--wb-accent)",
+      success: "var(--wb-ok)",
+      warn: "var(--wb-warn)",
+      danger: "var(--wb-danger)"
+    };
+    var FONT_STACK = {
+      rounded: '"SF Pro Rounded", "PingFang SC", system-ui, sans-serif',
+      serif: 'Georgia, "Songti SC", serif',
+      mono: "ui-monospace, SFMono-Regular, Menlo, monospace"
+    };
+    function previewStyle(style) {
+      var s = style || {};
+      var size = Number(s.fontSize);
+      var opacity = Number(s.opacity);
+      var out = {
+        color: TONE_COLOR[s.tone] || TONE_COLOR.normal,
+        fontSize: (isFinite(size) && size > 0 ? size : 16) + "px",
+        background: s.card === false ? "transparent" : "var(--wb-card)",
+        borderColor: s.card === false ? "transparent" : "var(--wb-line)"
+      };
+      if (isFinite(opacity) && opacity > 0) out.opacity = String(opacity);
+      if (s.fontWeight) out.fontWeight = String(s.fontWeight);
+      if (s.fontFamily && FONT_STACK[s.fontFamily]) out.fontFamily = FONT_STACK[s.fontFamily];
+      return out;
+    }
+    function summaryOf(style, t) {
+      var s = style || {};
+      var parts = [];
+      if (t && t.tones && s.tone) parts.push(t.tones[s.tone] || s.tone);
+      if (s.fontSize) parts.push(s.fontSize + (t ? t.unitPx : "px"));
+      parts.push(s.card === false ? t ? t.cardOff : "text" : t ? t.cardOn : "card");
+      return parts.join(" \xB7 ");
+    }
+    function PreviewPane(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var style = props.style || {};
+      var body = String(props.body || "").trim();
+      var collapsed = props.foldable === true && props.open !== true;
+      if (collapsed) {
+        return h("button", {
+          type: "button",
+          className: "wbdm-pv-fold",
+          "aria-expanded": "false",
+          onClick: props.onToggle
+        }, [
+          h("span", { key: "dot", className: "wbdm-dot " + (style.tone || "normal"), "aria-hidden": "true" }),
+          h("span", { key: "label", className: "wbdm-pv-fold-label" }, t.previewCollapsed || "\u9884\u89C8"),
+          h("span", { key: "sum", className: "wbdm-pv-fold-sum" }, summaryOf(style, t)),
+          h("span", { key: "chev", className: "wbdm-pv-chev", "aria-hidden": "true" }, "\u25BE")
+        ]);
+      }
+      var chip = h("div", {
+        key: "chip",
+        className: "wbdm-pv-chip" + (style.card === false ? " wbdm-pv-plain" : ""),
+        "data-tone": style.tone || "normal",
+        style: previewStyle(style)
+      }, body || t.previewPlaceholder || "\u8F93\u5165\u5185\u5BB9\uFF0C\u8FD9\u91CC\u4F1A\u5B9E\u65F6\u9884\u89C8");
+      return h("div", { className: "wbdm-pv", "data-open": "1", style: props.height ? { height: props.height } : void 0 }, [
+        props.foldable ? h("button", {
+          key: "fold",
+          type: "button",
+          className: "wbdm-pv-bar",
+          "aria-expanded": "true",
+          onClick: props.onToggle
+        }, [
+          h("span", { key: "label", className: "wbdm-pv-fold-label" }, t.previewCollapsed || "\u9884\u89C8"),
+          h("span", { key: "sum", className: "wbdm-pv-fold-sum" }, summaryOf(style, t)),
+          h("span", { key: "chev", className: "wbdm-pv-chev", "aria-hidden": "true" }, "\u25B4")
+        ]) : h("div", { key: "cap", className: "wbdm-pv-cap" }, t.previewStage || "\u5B9E\u65F6\u9884\u89C8"),
+        h("div", { key: "stage", className: "wbdm-pv-stage" }, chip)
+      ]);
+    }
+    var styles2 = [
+      // 预览区：底色用 surface（比卡片低一档），气泡用 card 才有「压在内容上」的层次。
+      ".wbdm-pv{display:flex;flex-direction:column;min-width:0;box-sizing:border-box;border:1px solid var(--wb-line);",
+      "border-radius:12px;background:var(--wb-surface);overflow:hidden}",
+      ".wbdm-pv-cap{padding:6px 10px 0;font-size:11px;color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbdm-pv-stage{flex:1;min-height:0;display:flex;align-items:center;padding:8px 12px;overflow:hidden}",
+      ".wbdm-pv-chip{max-width:100%;padding:6px 12px;border:1px solid var(--wb-line);border-radius:8px;",
+      "background:var(--wb-card);font-size:16px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;",
+      "animation:wbdm-run 9s linear infinite}",
+      ".wbdm-pv-chip.wbdm-pv-plain{background:transparent;border-color:transparent;text-shadow:0 1px 2px var(--wb-line)}",
+      "@keyframes wbdm-run{0%{transform:translateX(38%)}100%{transform:translateX(-38%)}}",
+      // 折叠条：一行高度里塞下「预览 + 颜色 + 字号 + 背景」，点整行展开。
+      ".wbdm-pv-fold,.wbdm-pv-bar{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:40px;",
+      "padding:0 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);color:inherit;",
+      "font:inherit;text-align:left;cursor:pointer}",
+      ".wbdm-pv-bar{border:0;border-bottom:1px solid var(--wb-line);border-radius:0;min-height:32px;background:none}",
+      ".wbdm-pv-fold-label{flex:none;font-size:13px}",
+      ".wbdm-pv-fold-sum{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbdm-pv-chev{flex:none;color:var(--wb-muted);font-size:12px}",
+      "@media (prefers-reduced-motion: reduce){.wbdm-pv-chip{animation:none;margin:0 auto}}"
+    ].join("\n");
+    module2.exports = {
+      PreviewPane,
+      previewStyle,
+      summaryOf,
+      styles: styles2,
+      TONE_COLOR,
+      FONT_STACK
+    };
+  }
+});
+
+// packages/addons/danmaku/client/ui/styles.cjs
 var require_styles = __commonJS({
-  "packages/addons/danmaku/client/styles.cjs"(exports2, module2) {
+  "packages/addons/danmaku/client/ui/styles.cjs"(exports2, module2) {
     "use strict";
     var baseStyles = require_client_base_styles();
     var SW = require_switch();
     var NF = require_number_field();
+    var DS = require_dropdown_select();
+    var CL = require_card_list();
+    var SB = require_sticky_bar();
+    var PS = require_panel_host();
+    var SP = require_state_panel();
+    var QM = require_quick_menu();
+    var LP = require_list_pager();
+    var preview = require_preview();
     function pageStyles() {
       return [
-        /* 页面骨架：hero 一行，下面是卡片 */
-        ".wbdm-wrap{display:flex;flex-direction:column;gap:14px;padding:18px 20px 28px;height:100%;box-sizing:border-box;overflow:auto}",
-        ".wbdm-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}",
-        ".wbdm-hero-main{min-width:0}",
-        /* 右侧指标卡 */
-        ".wbdm-kpis{display:flex;gap:8px;flex-wrap:wrap}",
-        ".wbdm-kpi{min-width:82px;padding:8px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card)}",
-        ".wbdm-kpi-v{font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.01em}",
-        ".wbdm-kpi-l{margin-top:3px;font-size:11px;color:var(--wb-muted)}",
-        /* 卡片 */
-        ".wbdm-card{border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);padding:14px 16px}",
-        ".wbdm-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}",
-        ".wbdm-card-t{font-size:13px;font-weight:650}",
-        ".wbdm-card-s{font-size:11px;color:var(--wb-muted)}",
-        /* 添加区 */
-        ".wbdm-textarea{display:block;width:100%;box-sizing:border-box;min-height:62px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px;line-height:1.55;resize:vertical}",
-        ".wbdm-textarea::placeholder{color:var(--wb-muted)}",
-        ".wbdm-textarea:focus-visible{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
-        ".wbdm-tones{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:auto}",
-        ".wbdm-tone{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid var(--wb-border);border-radius:999px;background:transparent;color:var(--wb-muted);font-size:11px;line-height:1.6;cursor:pointer}",
-        ".wbdm-tone:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
-        ".wbdm-tone.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
-        ".wbdm-dot{width:6px;height:6px;border-radius:50%;background:var(--wb-muted);flex:none}",
+        /* ---------- 屏骨架：一列，主平面占满剩余高度 ---------- */
+        ".wbdm{display:flex;flex-direction:column;min-height:0;height:100%;color:var(--wb-text)}",
+        ".wbdm-screen{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;box-sizing:border-box;padding:10px 10px 0}",
+        ".wbdm-head{flex:none;display:flex;flex-direction:column;gap:6px}",
+        ".wbdm-body{flex:1;min-height:0;display:flex;flex-direction:column}",
+        ".wbdm-bar{flex:none}",
+        /* 贴屏底发送条要给内容让出高度，否则最后一张卡永远被挡住 */
+        ".wbdm-v-compact .wbdm-body,.wbdm-v-narrow .wbdm-body{padding-bottom:calc(64px + var(--wb-safe-bottom,0px))}",
+        /* ---------- 两栏（wide / pad）：左列表 + 右编辑栏 ---------- */
+        ".wbdm-two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;flex:1;min-height:0}",
+        ".wbdm-v-pad .wbdm-two{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:12px}",
+        ".wbdm-col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}",
+        ".wbdm-col-list{min-width:0}",
+        ".wbdm-col-edit{overflow:auto}",
+        ".wbdm-edit{display:flex;flex-direction:column;gap:10px}",
+        ".wbdm-edit-pv{flex:none}",
+        ".wbdm-edit-fields{min-width:0}",
+        ".wbdm-edit-bar{flex:none;margin-top:auto}",
+        /* ---------- 顶栏：一行标题 + 一行副标，右侧图标 ---------- */
+        ".wbdm-top{display:flex;flex-direction:column;gap:2px;min-width:0}",
+        ".wbdm-top-row{display:flex;align-items:center;gap:8px;min-width:0}",
+        ".wbdm-title{margin:0;font-size:16px;font-weight:660;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}",
+        ".wbdm-top-acts{flex:none;display:flex;align-items:center;gap:2px}",
+        ".wbdm-ibtn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--wb-muted);cursor:pointer}",
+        ".wbdm-ibtn:hover,.wbdm-ibtn:focus-visible{background:color-mix(in oklab,var(--wb-text) 8%,transparent);color:var(--wb-text);outline:0}",
+        ".wbdm-ibtn[data-on=1]{color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,transparent)}",
+        ".wbdm-ibtn.sm{min-width:32px;min-height:32px}",
+        ".wbdm-top-sub{display:flex;align-items:center;gap:8px;min-width:0;font-size:11.5px;color:var(--wb-muted)}",
+        ".wbdm-sub-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+        ".wbdm-link{appearance:none;border:0;background:none;color:var(--wb-accent);font:inherit;font-size:11.5px;padding:4px 6px;border-radius:6px;cursor:pointer;flex:none}",
+        ".wbdm-link:hover{background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+        /* ---------- 列表：占满剩余高度，卡片按 D2/D3 截断（截断由 card-list 负责） ---------- */
+        ".wbdm-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}",
+        ".wbdm-scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}",
+        ".wbdm-pager-wrap{flex:none}",
+        ".wbdm-row .wbcard-title:empty{display:none}",
+        ".wbdm-row[data-active=true],.wbdm-row.wbcard[data-active=true]{border-color:var(--wb-accent);box-shadow:inset 0 0 0 1px var(--wb-accent)}",
+        /* ---------- 样式条：色点 + 字号 + 背景（+ 速度 / 更多） ---------- */
+        ".wbdm-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card)}",
+        ".wbdm-tones{display:flex;align-items:center;gap:2px;margin-right:auto}",
+        ".wbdm-tone-chip{appearance:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;min-width:32px;padding:0 6px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--wb-muted);font:inherit;font-size:11px;cursor:pointer}",
+        ".wbdm-tone-chip:hover{border-color:var(--wb-border)}",
+        ".wbdm-tone-chip.on{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent);color:var(--wb-accent)}",
+        ".wbdm-tone-text{display:none}",
+        ".wbdm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--wb-muted);flex:none}",
+        ".wbdm-dot.normal{background:var(--wb-text)}",
         ".wbdm-dot.accent{background:var(--wb-accent)}",
         ".wbdm-dot.success{background:var(--wb-ok)}",
         ".wbdm-dot.warn{background:var(--wb-warn)}",
         ".wbdm-dot.danger{background:var(--wb-danger)}",
-        ".wbdm-counter{font-size:11px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
-        /* 按钮 */
-        ".wbdm-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 12px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;font-size:12px;line-height:1.6;cursor:pointer}",
-        ".wbdm-btn:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
-        ".wbdm-btn.primary{border-color:var(--wb-accent);background:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted)}",
-        ".wbdm-btn.primary:hover{opacity:.9;color:var(--dsw-alias-label-primary-inverted)}",
+        ".wbdm-strip-num,.wbdm-strip-card{display:flex;align-items:center;gap:6px;flex:none}",
+        ".wbdm-strip-label{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+        ".wbdm-num-sm .wbctl-num-box{width:66px}",
+        ".wbdm-strip-more{flex:none}",
+        /* ---------- 编辑字段 ---------- */
+        ".wbdm-fields{display:flex;flex-direction:column;gap:8px}",
+        ".wbdm-fields.is-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}",
+        ".wbdm-field{display:flex;flex-direction:column;gap:4px;min-width:0}",
+        ".wbdm-label{font-size:11.5px;color:var(--wb-muted)}",
+        ".wbdm-hint{font-size:10.5px;color:var(--wb-muted);line-height:1.4}",
+        ".wbdm-input{box-sizing:border-box;width:100%;min-height:36px;padding:7px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);color:inherit;font:inherit;font-size:15px}",
+        ".wbdm-input:focus-visible{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
+        ".wbdm-textarea{box-sizing:border-box;display:block;width:100%;min-height:56px;padding:9px 11px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);color:inherit;font:inherit;font-size:15px;line-height:1.5;resize:vertical}",
+        ".wbdm-textarea:focus-visible{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
+        ".wbdm-content{display:flex;flex-direction:column;gap:2px}",
+        ".wbdm-counter{align-self:flex-end;font-size:10.5px;color:var(--wb-muted)}",
+        /* ---------- 按钮（插件内小按钮，形态件用共享 Btn 的地方仍走 Btn） ---------- */
+        ".wbdm-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+        ".wbdm-btn:hover:not(:disabled){border-color:var(--wb-accent);color:var(--wb-accent)}",
+        ".wbdm-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
         ".wbdm-btn:disabled{opacity:.45;cursor:not-allowed}",
-        ".wbdm-btn.primary:disabled{background:var(--wb-border);border-color:var(--wb-border);color:var(--wb-muted)}",
-        ".wbdm-btn.ghost{border-color:transparent;background:transparent;color:var(--wb-muted)}",
-        /* 清单 */
-        ".wbdm-list{display:flex;flex-direction:column}",
-        ".wbdm-item{display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid var(--wb-line);min-width:0}",
-        ".wbdm-item:first-child{border-top:0}",
-        ".wbdm-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent);border-radius:8px}",
-        ".wbdm-order{flex:none;width:18px;text-align:right;font-size:11px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
-        ".wbdm-body{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}",
-        ".wbdm-item.off .wbdm-body{color:var(--wb-muted);text-decoration:line-through}",
-        ".wbdm-item-edit{flex:1 1 auto;min-width:0;padding:4px 8px;border:1px solid var(--wb-accent);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px}",
-        ".wbdm-item-edit:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
-        ".wbdm-ops{display:flex;align-items:center;gap:2px;flex:none;opacity:.55;transition:opacity .15s}",
-        ".wbdm-item:hover .wbdm-ops,.wbdm-ops:focus-within{opacity:1}",
-        ".wbdm-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--wb-muted);cursor:pointer}",
-        ".wbdm-icon-btn:hover{background:color-mix(in oklab,currentColor 10%,transparent);color:var(--wb-accent)}",
-        ".wbdm-icon-btn.danger:hover{color:var(--wb-danger)}",
-        ".wbdm-icon-btn:disabled{opacity:.3;cursor:not-allowed}",
-        /* 开关外观统一由 lib/switch.cjs 的 wbctl-* 规则提供，见文件末尾追加 */
-        // 行内小开关（添加卡里的「卡片背景」）
-        ".wbdm-inline-label{white-space:nowrap}",
-        ".wbdm-sw-state{flex:none;font-size:12px;color:var(--wb-muted)}",
-        /* 空态与提示 */
-        ".wbdm-empty-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 16px;border:1px dashed var(--wb-border);border-radius:10px;color:var(--wb-muted);font-size:12px;text-align:center}",
-        ".wbdm-empty-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
-        ".wbdm-notice{margin:0}",
-        /* 配置页：分组卡 + 行式布局 */
-        ".wbdm-crow{display:grid;grid-template-columns:minmax(150px,260px) minmax(0,1fr);align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--wb-line)}",
-        ".wbdm-crow:first-child{border-top:0}",
-        ".wbdm-clabel{font-size:12px;font-weight:550}",
-        ".wbdm-chint{margin-top:2px;font-size:11px;color:var(--wb-muted);line-height:1.5}",
-        ".wbdm-ctl{display:flex;align-items:center;gap:8px;min-width:0}",
-        ".wbdm-input,.wbdm-select{box-sizing:border-box;padding:5px 9px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px}",
-        ".wbdm-input{width:100%;max-width:280px}",
-        /* 数字项改用共享控件（wbctl-num*）后，这里只给它一个与其它控件一致的窄宽度。 */
-        ".wbdm-crow .wbctl-num .wbctl-num-input{width:120px}",
-        ".wbdm-select{min-width:140px;max-width:280px}",
-        ".wbdm-input:focus-visible,.wbdm-select:focus-visible{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
-        /* 桌面层状态 */
-        ".wbdm-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:2px 0 12px}",
-        ".wbdm-status-cell{padding:8px 10px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface)}",
-        ".wbdm-status-k{font-size:11px;color:var(--wb-muted)}",
-        ".wbdm-status-v{margin-top:2px;font-size:12px;font-weight:550}",
-        ".wbdm-status-actions{display:flex;gap:8px;flex-wrap:wrap}",
-        /* 页面标题、指标卡数值（库页/配置页共用） */
-        ".wbdm-page-title{font-size:17px;font-weight:680;letter-spacing:-.01em}",
-        ".wbdm-page-sub{margin-top:3px;font-size:12px;color:var(--wb-muted)}",
-        ".wbdm-kpi-v,.wbdm-kpi-n{font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.01em}",
-        ".wbdm-kpi-n.ok{color:var(--wb-ok)}",
-        ".wbdm-kpi-n.warn{color:var(--wb-warn)}",
-        /* 颜色胶囊（详情面板复用添加区样式） */
-        ".wbdm-tone-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid var(--wb-border);border-radius:999px;background:transparent;color:var(--wb-muted);font-size:11px;line-height:1.6;cursor:pointer}",
-        ".wbdm-tone-chip:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
-        ".wbdm-tone-chip.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
-        /* 清单行：正文可点开详情 */
-        "button.wbdm-body{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}",
-        "button.wbdm-body:hover{color:var(--wb-accent)}",
-        "button.wbdm-body:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;border-radius:6px}",
-        /* 详情面板 */
-        ".wbdm-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in oklab,var(--dsw-alias-bg-base,#000) 52%,transparent)}",
-        ".wbdm-modal-card{display:flex;flex-direction:column;width:min(620px,100%);max-height:min(86vh,820px);border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 18px 60px color-mix(in oklab,currentColor 18%,transparent);overflow:hidden}",
-        ".wbdm-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--wb-line)}",
-        ".wbdm-modal-t{font-size:15px;font-weight:660}",
-        ".wbdm-modal-s{margin-top:2px;font-size:11px;color:var(--wb-muted)}",
-        ".wbdm-modal-body{padding:4px 18px 14px;overflow:auto}",
-        ".wbdm-modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--wb-line);background:var(--wb-surface)}",
-        ".wbdm-section{padding:12px 0 6px;border-top:1px solid var(--wb-line)}",
-        ".wbdm-section:first-child{border-top:0}",
-        ".wbdm-section-t{margin-bottom:6px;font-size:11px;font-weight:650;letter-spacing:.02em;color:var(--wb-muted)}",
-        ".wbdm-card-action{margin-left:auto}",
-        ".wbdm-crow-label{display:block;min-width:0}",
-        ".wbdm-crow-t{display:block;font-size:12px;font-weight:550}",
-        ".wbdm-crow-h{display:block;margin-top:2px;font-size:10px;color:var(--wb-muted);line-height:1.45}",
-        /* 详情面板顶部的实时预览舞台 */
-        ".wbdm-preview{position:relative;margin:12px 16px 0;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface);overflow:hidden}",
-        ".wbdm-preview-stage{position:relative;height:132px;overflow:hidden}",
-        ".wbdm-preview-hint{position:absolute;right:12px;bottom:8px;font-size:10px;letter-spacing:.02em;color:var(--wb-muted);pointer-events:none}",
-        /* 深色：卡片底色更贴近主题表面 */
-        "@media (prefers-color-scheme:dark){.wbdm-kpi,.wbdm-card,.wbdm-status-cell{background:var(--wb-surface)}}",
-        /* 窄屏：配置行从「标签 + 控件」两列改成上下单列，输入框不再固定 280px 宽。 */
-        ":where([data-wb-lt600]) .wbdm-crow{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0}:where([data-wb-lt600]) .wbdm-ctl{flex-wrap:wrap}:where([data-wb-lt600]) .wbdm-input, :where([data-wb-lt600]) .wbdm-select{max-width:none;width:100%}:where([data-wb-lt600]) .wbdm-crow .wbctl-num .wbctl-num-input{width:100%}:where([data-wb-lt600]) .wbdm-preview{margin:10px 12px 0}:where([data-wb-lt600]) .wbdm-page-title{font-size:16px}:where([data-wb-lt600]) .wbdm-card-h{flex-direction:column;align-items:stretch;gap:6px}:where([data-wb-lt600]) .wbdm-card-t, :where([data-wb-lt600]) .wbdm-card-s{white-space:nowrap}:where([data-wb-lt600]) .wbdm-card-action{width:100%;white-space:nowrap;padding-left:10px;padding-right:10px}:where([data-wb-lt600]) .wbdm-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}:where([data-wb-lt600]) .wbdm-kpi{min-width:0;padding:7px 8px}:where([data-wb-lt600]) .wbdm-kpi-n{font-size:17px}:where([data-wb-lt600]) .wbdm-status{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}:where([data-wb-lt600]) .wbdm-status-cell{padding:7px 8px}:where([data-wb-lt600]) .wbdm-status-k{font-size:10px}"
+        ".wbdm-btn.ghost{background:transparent;border-color:transparent;color:var(--wb-muted)}",
+        ".wbdm-btn.primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+        ".wbdm-btn.danger{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-border))}",
+        ".wbdm-btn.primary:hover:not(:disabled){filter:brightness(1.05);color:var(--wb-card)}",
+        /* ---------- 发送条：输入框 ≥16px（避免 iOS 聚焦缩放），主操作一颗 ---------- */
+        ".wbdm-send-in{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}",
+        ".wbdm-send-row{display:flex;align-items:center;gap:8px;min-width:0}",
+        ".wbdm-send-input{box-sizing:border-box;flex:1;min-width:0;min-height:40px;padding:0 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);color:inherit;font:inherit;font-size:16px;line-height:1.4}",
+        ".wbdm-send-input::placeholder{color:var(--wb-muted)}",
+        ".wbdm-send-input:focus-visible{outline:none;border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
+        ".wbdm-send-input[aria-invalid=true]{border-color:var(--wb-danger)}",
+        ".wbdm-send-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:84px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--wb-accent);color:var(--wb-card);font:inherit;font-size:14px;font-weight:600;cursor:pointer}",
+        ".wbdm-send-btn:disabled{opacity:.45;cursor:not-allowed}",
+        ".wbdm-send-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+        ".wbdm-send-alt{appearance:none;flex:none;min-height:40px;padding:0 10px;border:1px solid var(--wb-border);border-radius:10px;background:transparent;color:var(--wb-muted);font:inherit;font-size:12px;cursor:pointer}",
+        ".wbdm-send-err{margin:0;font-size:11.5px;color:var(--wb-danger)}",
+        ".wbdm-send-hint{margin:0;font-size:11px;color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+        ".wbdm-select-in{display:flex;align-items:center;gap:8px;flex:1;min-width:0}",
+        ".wbdm-select-n{flex:1;min-width:0;font-size:12.5px;color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+        /* ---------- 面板内容 ---------- */
+        ".wbdm-panel-sec{display:flex;flex-direction:column;gap:8px;padding:10px 0}",
+        ".wbdm-panel-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 0 4px;border-top:1px solid var(--wb-line);margin-top:auto}",
+        ".wbdm-panel-foot{display:flex;gap:8px;justify-content:flex-end;padding:8px 0}",
+        ".wbdm-panel-list{display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--wb-line)}",
+        ".wbdm-panel-row{appearance:none;text-align:left;min-height:44px;padding:0 10px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card);color:inherit;font:inherit;font-size:13px;cursor:pointer}",
+        ".wbdm-panel-row:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
+        ".wbdm-choice{display:flex;flex-direction:column;gap:6px}",
+        ".wbdm-choice-label{font-size:11.5px;color:var(--wb-muted)}",
+        ".wbdm-choice-opts{display:flex;gap:6px;flex-wrap:wrap}",
+        ".wbdm-choice-btn{appearance:none;min-height:40px;padding:0 12px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12.5px;cursor:pointer}",
+        ".wbdm-choice-btn.on{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
+        ".wbdm-hint-line{margin:8px 0 0;font-size:11px;color:var(--wb-muted);line-height:1.5}",
+        /* ---------- 批量导入（full） ---------- */
+        ".wbdm-import{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}",
+        ".wbdm-import-area{flex:1;min-height:160px}",
+        ".wbdm-import-sum{font-size:12px;color:var(--wb-muted)}",
+        ".wbdm-import-errs{margin:0;padding-left:18px;font-size:12px;color:var(--wb-danger);max-height:132px;overflow:auto}",
+        /* ---------- 状态件：错误条 / 离线提示 / 轻提示 ---------- */
+        ".wbdm-errbar{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line));border-radius:10px;background:color-mix(in oklab,var(--wb-danger) 8%,transparent)}",
+        ".wbdm-errbar-text{flex:1;min-width:0;font-size:12px;color:var(--wb-danger);line-height:1.4}",
+        ".wbdm-notice{display:flex;align-items:center;gap:8px;padding:4px 8px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-surface)}",
+        ".wbdm-notice-dot{width:7px;height:7px;border-radius:50%;background:var(--wb-warn);flex:none}",
+        ".wbdm-notice-text{flex:1;min-width:0;font-size:11.5px;color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+        ".wbdm-toast{position:fixed;left:50%;bottom:calc(76px + var(--wb-safe-bottom,0px));transform:translateX(-50%);z-index:900;max-width:min(420px,86vw);padding:8px 14px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-card);box-shadow:0 8px 24px color-mix(in oklab,var(--wb-text) 16%,transparent);font-size:12.5px;color:var(--wb-text);text-align:center}",
+        ".wbdm-toast[data-tone=warn]{border-color:var(--wb-warn);color:var(--wb-warn)}",
+        ".wbdm-toast[data-tone=danger]{border-color:var(--wb-danger);color:var(--wb-danger)}",
+        /* ---------- 像素细节：窄屏只调字号与内边距，不动结构 ---------- */
+        ":where([data-wb-lt760]) .wbdm-screen{padding:10px 10px 0}",
+        ":where([data-wb-lt760]) .wbdm-title{font-size:15px}",
+        ":where([data-wb-lt760]) .wbdm-strip{padding:6px 8px;gap:8px}",
+        ":where([data-wb-lt420]) .wbdm-screen{padding:8px 8px 0}",
+        ":where([data-wb-lt420]) .wbdm-title{font-size:14.5px}",
+        ":where([data-wb-lt420]) .wbdm-strip{padding:5px 6px;gap:6px}",
+        ":where([data-wb-lt420]) .wbdm-num-sm .wbctl-num-box{width:60px}"
       ];
     }
     module2.exports = function styles2() {
-      return baseStyles("wbdm").concat(pageStyles(), SW.styles, NF.styles);
+      return baseStyles("wbdm").concat(pageStyles()).concat(SW.styles, NF.styles, DS.styles).concat([
+        CL.styles,
+        SB.styles,
+        PS.styles,
+        SP.styles,
+        QM.styles,
+        LP.styles,
+        preview.styles
+      ]);
     };
     module2.exports.pageStyles = pageStyles;
   }
@@ -1532,12 +2139,13 @@ var require_mount = __commonJS({
   }
 });
 
-// packages/addons/danmaku/client/copy.cjs
+// packages/addons/danmaku/client/ui/copy.cjs
 var require_copy = __commonJS({
-  "packages/addons/danmaku/client/copy.cjs"(exports2, module2) {
+  "packages/addons/danmaku/client/ui/copy.cjs"(exports2, module2) {
     "use strict";
     var ZH = {
       title: "\u5F39\u5E55",
+      titleShort: "\u5F39\u5E55",
       hint: "\u6574\u4E2A DSH \u7A97\u53E3 \xB7 \u684C\u9762\u900F\u660E\u5C42 \xB7 \u81EA\u5DF1\u7EF4\u62A4\u5F39\u5E55\u5E93",
       tabs: { library: "\u5F39\u5E55\u5E93", config: "\u914D\u7F6E", data: "\u6570\u636E", actions: "Action" },
       loading: "\u6B63\u5728\u8BFB\u53D6\u5F39\u5E55\u2026",
@@ -1635,10 +2243,70 @@ var require_copy = __commonJS({
       dataTitle: "\u6570\u636E",
       actionsTitle: "Action",
       charLimit: "\u6700\u591A 100 \u5B57\uFF0C\u7A7A\u767D\u4F1A\u5408\u5E76",
-      loadAgain: "\u5237\u65B0"
+      loadAgain: "\u5237\u65B0",
+      // —— 窄屏 v2：编辑即预览、发送条常驻底部 ——
+      send: "\u53D1\u9001",
+      sending: "\u53D1\u9001\u4E2D\u2026",
+      sendHint: "\u5199\u70B9\u4EC0\u4E48\u518D\u53D1",
+      newLine: "\u65B0\u5EFA",
+      editingLine: "\u6B63\u5728\u7F16\u8F91\u7B2C {n} \u6761",
+      filter: "\u7B5B\u9009",
+      filterTitle: "\u7B5B\u9009\u5F39\u5E55",
+      filterKeyword: "\u5173\u952E\u8BCD",
+      filterKeywordHint: "\u6309\u5185\u5BB9\u91CC\u7684\u5B57\u7B5B",
+      filterMode: "\u72B6\u6001",
+      modeAll: "\u5168\u90E8",
+      modeOn: "\u542F\u7528",
+      modeOff: "\u505C\u7528",
+      filterTone: "\u989C\u8272",
+      filterBand: "\u6CF3\u9053",
+      filterReset: "\u91CD\u7F6E",
+      filterView: "\u67E5\u770B {n} \u6761",
+      sortTitle: "\u6392\u5E8F",
+      sortOrder: "\u5E93\u987A\u5E8F",
+      sortOrderHint: "\u8F6E\u64AD\u987A\u5E8F\uFF1B\u4E0A\u4E0B\u79FB\u5199\u5728\u5E93\u91CC",
+      sortRecent: "\u6700\u8FD1\u521B\u5EFA",
+      sortText: "\u6309\u6587\u672C",
+      more: "\u66F4\u591A",
+      moreStyle: "\u66F4\u591A\u6837\u5F0F",
+      moreTitle: "\u66F4\u591A\u6837\u5F0F",
+      copyText: "\u590D\u5236\u6587\u672C",
+      copyStyle: "\u590D\u5236\u6837\u5F0F",
+      styleCopied: "\u6837\u5F0F\u5DF2\u590D\u5236\uFF0C\u4E0B\u6B21\u53D1\u9001\u6CBF\u7528",
+      textCopied: "\u6587\u672C\u5DF2\u590D\u5236",
+      copyUnavailable: "\u5F53\u524D\u73AF\u5883\u4E0D\u80FD\u5199\u526A\u8D34\u677F",
+      rowTitle: "\u8FD9\u6761\u5F39\u5E55",
+      importTitle: "\u6279\u91CF\u5BFC\u5165",
+      importHint: "\u4E00\u884C\u4E00\u6761\uFF0C\u7A7A\u884C\u81EA\u52A8\u5FFD\u7565\uFF1B\u5BFC\u5165\u524D\u5148\u6821\u9A8C\u518D\u5199\u5E93",
+      importPlaceholder: "\u65E9\u5B89\uFF0C\u4ECA\u5929\u4E5F\u8981\u52A0\u6CB9\n\u4E0B\u5348\u4E09\u70B9\u5F00\u4F1A\n\u8BB0\u5F97\u559D\u6C34",
+      importPreview: "\u5C06\u5BFC\u5165 {n} \u6761",
+      importEmpty: "\u8FD8\u6CA1\u6709\u53EF\u5BFC\u5165\u7684\u5185\u5BB9",
+      importErrors: "{n} \u884C\u6709\u95EE\u9898",
+      importConfirm: "\u5BFC\u5165 {n} \u6761",
+      importDone: "\u5DF2\u5BFC\u5165 {n} \u6761",
+      back: "\u8FD4\u56DE",
+      kpiLine: "\u5171 {total} \u6761 \xB7 \u542F\u7528 {on} \u6761",
+      emptyTitle: "\u5E93\u91CC\u8FD8\u6CA1\u6709\u5F39\u5E55",
+      emptyHint: "\u5728\u4E0B\u9762\u5199\u4E00\u6761\uFF0C\u53D1\u9001\u540E\u7ACB\u523B\u4E0A\u5C4F",
+      emptyAction: "\u5199\u4E00\u6761",
+      errorTitle: "\u6CA1\u52A0\u8F7D\u51FA\u6765",
+      errorHint: "\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5",
+      offlineTitle: "\u5DF2\u79BB\u7EBF",
+      offlineHint: "\u53D1\u9001\u4F1A\u5931\u8D25\uFF0C\u6062\u590D\u540E\u518D\u8BD5",
+      gotIt: "\u77E5\u9053\u4E86",
+      previewCollapsed: "\u9884\u89C8",
+      previewCollapseHint: "\u70B9\u5F00\u770B\u5F53\u524D\u6837\u5F0F",
+      listEnd: "\u6CA1\u6709\u66F4\u591A\u4E86",
+      selectMode: "\u9009\u62E9",
+      selectModeOff: "\u9000\u51FA\u9009\u62E9",
+      selectAll: "\u5168\u9009",
+      selected: "\u5DF2\u9009 {n} \u6761",
+      desktopStatus: "\u684C\u9762\u5C42",
+      refresh: "\u5237\u65B0"
     };
     var EN = {
       title: "Danmaku",
+      titleShort: "Danmaku",
       hint: "Whole DSH window \xB7 desktop overlay \xB7 your own library",
       tabs: { library: "Library", config: "Config", data: "Data", actions: "Actions" },
       loading: "Loading danmaku\u2026",
@@ -1736,7 +2404,66 @@ var require_copy = __commonJS({
       dataTitle: "Data",
       actionsTitle: "Actions",
       charLimit: "Max 100 chars; whitespace is collapsed",
-      loadAgain: "Refresh"
+      loadAgain: "Refresh",
+      // —— narrow v2: edit-is-preview, persistent send bar ——
+      send: "Send",
+      sending: "Sending\u2026",
+      sendHint: "Write something first",
+      newLine: "New",
+      editingLine: "Editing line {n}",
+      filter: "Filter",
+      filterTitle: "Filter danmaku",
+      filterKeyword: "Keyword",
+      filterKeywordHint: "Match text inside the line",
+      filterMode: "Status",
+      modeAll: "All",
+      modeOn: "On",
+      modeOff: "Paused",
+      filterTone: "Tone",
+      filterBand: "Lane",
+      filterReset: "Reset",
+      filterView: "Show {n}",
+      sortTitle: "Sort",
+      sortOrder: "Library order",
+      sortOrderHint: "Rotation order; move with up/down",
+      sortRecent: "Newest first",
+      sortText: "By text",
+      more: "More",
+      moreStyle: "More style",
+      moreTitle: "More style",
+      copyText: "Copy text",
+      copyStyle: "Copy style",
+      styleCopied: "Style copied; next send reuses it",
+      textCopied: "Text copied",
+      copyUnavailable: "Clipboard unavailable here",
+      rowTitle: "This line",
+      importTitle: "Bulk import",
+      importHint: "One line each; blank lines are ignored. Validated before writing",
+      importPlaceholder: "Morning, keep going\nMeeting at 3pm\nRemember water",
+      importPreview: "Will import {n}",
+      importEmpty: "Nothing to import yet",
+      importErrors: "{n} line(s) need fixing",
+      importConfirm: "Import {n}",
+      importDone: "Imported {n}",
+      back: "Back",
+      kpiLine: "{total} total \xB7 {on} on",
+      emptyTitle: "No lines yet",
+      emptyHint: "Write one below \u2014 it goes live on send",
+      emptyAction: "Write one",
+      errorTitle: "Couldn't load",
+      errorHint: "Check the connection and retry",
+      offlineTitle: "Offline",
+      offlineHint: "Sending fails until you're back",
+      gotIt: "Got it",
+      previewCollapsed: "Preview",
+      previewCollapseHint: "Tap to see the current style",
+      listEnd: "No more",
+      selectMode: "Select",
+      selectModeOff: "Exit select",
+      selectAll: "Select all",
+      selected: "{n} selected",
+      desktopStatus: "Desktop",
+      refresh: "Refresh"
     };
     function fmt(text, vars) {
       return String(text).replace(/\{(\w+)\}/g, function(all, key) {
@@ -1750,868 +2477,1888 @@ var require_copy = __commonJS({
   }
 });
 
-// wb-shared:dropdown-select
-var require_dropdown_select = __commonJS({
-  "wb-shared:dropdown-select"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["dropdown-select"];
-  }
-});
-
-// wb-shared:overlay
-var require_overlay = __commonJS({
-  "wb-shared:overlay"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aoverlay \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 overlay\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["overlay"];
-  }
-});
-
-// packages/addons/danmaku/client/views/detail.cjs
-var require_detail = __commonJS({
-  "packages/addons/danmaku/client/views/detail.cjs"(exports2, module2) {
+// packages/addons/danmaku/client/library/store.cjs
+var require_store = __commonJS({
+  "packages/addons/danmaku/client/library/store.cjs"(exports2, module2) {
     "use strict";
-    var DS = require_dropdown_select();
-    var GLYPHS2 = require_icons2().ICONS;
-    var React2 = require("react");
-    var h = React2.createElement;
-    var chipStyle = require_chip_style();
-    var createOverlay = require_overlay();
-    var SW = require_switch();
-    var NF = require_number_field();
-    var REDUCED = false;
-    try {
-      REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch (error) {
-      REDUCED = false;
-    }
+    var panelHost = require_panel_host();
     var TONES = ["normal", "accent", "success", "warn", "danger"];
-    var ICONS = {
-      x: GLYPHS2["x"],
-      eye: GLYPHS2["eye"]
+    var BANDS = ["", "full", "upper", "lower"];
+    var WEIGHTS = [400, 500, 600, 700];
+    var FAMILIES = ["", "rounded", "serif", "mono"];
+    var MAX_BODY = 100;
+    var LIMITS = {
+      fontSize: { min: 10, max: 48 },
+      speed: { min: 30, max: 800 },
+      opacity: { min: 0.15, max: 1 },
+      chance: { min: 1, max: 5 }
     };
-    function glyph(Icon2, size) {
-      return h(Icon2, { size: size || 14, strokeWidth: 1.8, "aria-hidden": "true" });
-    }
-    function numberOrText(value) {
-      return value === null || value === void 0 ? "" : String(value);
-    }
-    function PreviewStage(props) {
-      var stageRef = React2.useRef(null);
-      var detail = props.detail;
-      var hint = props.hint;
-      var placeholder = props.placeholder || "";
-      React2.useEffect(
-        function() {
-          var stage = stageRef.current;
-          if (!stage) return void 0;
-          stage.innerHTML = "";
-          var made = chipStyle.buildChip(
-            stage.ownerDocument,
-            {
-              body: detail.body || placeholder,
-              tone: detail.tone,
-              card: detail.card,
-              prefix: detail.prefix,
-              fontSize: detail.fontSize,
-              speed: detail.speed,
-              opacity: detail.opacity,
-              weight: detail.fontWeight,
-              family: detail.fontFamily
-            },
-            { fontSize: 15, opacity: 0.92, speed: 150 }
-          );
-          var chip = made.el;
-          chip.style.position = "absolute";
-          chip.style.left = "0";
-          chip.style.top = "50%";
-          chip.style.willChange = "transform";
-          stage.appendChild(chip);
-          var stageW = stage.clientWidth || 520;
-          var chipW = chip.offsetWidth || 120;
-          if (REDUCED) {
-            chip.style.transform = "translate3d(" + Math.round((stageW - chipW) / 2) + "px,-50%,0)";
-            return void 0;
-          }
-          var speed = made.style.speed;
-          var anim = chip.animate(
-            [
-              { transform: "translate3d(" + stageW + "px,-50%,0)" },
-              { transform: "translate3d(" + -(chipW + 10) + "px,-50%,0)" }
-            ],
-            { duration: Math.max(1400, (stageW + chipW) / speed * 1e3), easing: "linear", iterations: Infinity }
-          );
-          return function() {
-            anim.cancel();
-          };
-        },
-        [
-          placeholder,
-          detail.body,
-          detail.tone,
-          detail.card,
-          detail.prefix,
-          detail.fontSize,
-          detail.speed,
-          detail.opacity,
-          detail.fontWeight,
-          detail.fontFamily
-        ]
-      );
-      return h(
-        "div",
-        { className: "wbdm-preview" },
-        h("div", { className: "wbdm-preview-stage", ref: stageRef }),
-        h("div", { className: "wbdm-preview-hint" }, hint)
-      );
-    }
-    var DetailOverlay = createOverlay({
-      maskClass: "wbdm-modal",
-      dialogClass: "wbdm-modal-card",
-      ariaLabelOf: function(props) {
-        return props["aria-label"];
+    var STYLE_FIELDS = ["tone", "card", "fontSize", "speed", "opacity", "fontWeight", "fontFamily", "band", "prefix", "chance"];
+    var STORES = /* @__PURE__ */ new Map();
+    var SEQ = 0;
+    function bucketKey(api) {
+      if (!api) return "anonymous";
+      if (!api.__wbdmBucket) {
+        SEQ += 1;
+        try {
+          api.__wbdmBucket = "b" + SEQ;
+        } catch (error) {
+          return "frozen-" + String(SEQ);
+        }
       }
-    });
-    module2.exports = function renderDetail(props) {
-      var C = props.C;
-      var detail = props.detail;
-      var patch = props.patch;
-      var busy = props.busy;
-      var mode = props.mode === "create" ? "create" : "edit";
-      var title = mode === "create" ? C.createTitle : C.detailTitle;
-      var subtitle = mode === "create" ? C.createHint : C.detailHint;
-      var saveLabel = mode === "create" ? C.createSave : C.saveDetail;
-      function set(key, value) {
-        var next = {};
-        next[key] = value;
-        patch(next);
-      }
-      function toneChip(name) {
-        return h(
-          "button",
-          {
-            key: name,
-            type: "button",
-            className: "wbdm-tone-chip" + (detail.tone === name ? " on" : ""),
-            onClick: function() {
-              set("tone", name);
-            }
-          },
-          h("span", { className: "wbdm-dot " + name }),
-          C.tones[name]
-        );
-      }
-      function numField(key, label, hint, step, min, max) {
-        var showHint = min + "\u2013" + max + (step === 1 ? "\uFF0C\u6574\u6570" : "\uFF0C\u6B65\u957F " + step);
-        return h(
-          "label",
-          { className: "wbdm-crow" },
-          h(
-            "span",
-            { className: "wbdm-crow-label" },
-            h("span", { className: "wbdm-crow-t" }, label),
-            h("span", { className: "wbdm-crow-h" }, hint)
-          ),
-          h(NF.NumberField, {
-            h,
-            value: numberOrText(detail[key]),
-            min,
-            max,
-            integer: Math.round(step) === step,
-            allowEmpty: true,
-            ariaLabel: label,
-            placeholder: C.followGlobal,
-            hint: showHint,
-            onCommit: function(next) {
-              set(key, next === null ? "" : String(next));
-            }
-          })
-        );
-      }
-      function selectField(key, label, options, hint) {
-        return h(
-          "label",
-          { className: "wbdm-crow" },
-          h(
-            "span",
-            { className: "wbdm-crow-label" },
-            h("span", { className: "wbdm-crow-t" }, label),
-            hint ? h("span", { className: "wbdm-crow-h" }, hint) : null
-          ),
-          h(
-            DS.Select,
-            {
-              className: "wbdm-select",
-              value: detail[key],
-              onChange: function(e) {
-                set(key, e.target.value);
-              }
-            },
-            options.map(function(option) {
-              return h("option", { key: option.value, value: option.value }, option.label);
-            })
-          )
-        );
-      }
-      function switchField(key, label) {
-        return h(
-          "div",
-          { className: "wbdm-crow" },
-          h("span", { className: "wbdm-crow-label" }, h("span", { className: "wbdm-crow-t" }, label)),
-          // 共享开关自带 role="switch"/aria-checked；左侧已有文案，这里不再重复显示状态。
-          h(SW.Switch, {
-            h,
-            checked: Boolean(detail[key]),
-            ariaLabel: label,
-            onChange: function(next) {
-              set(key, next);
-            }
-          })
-        );
-      }
-      var weights = [{ value: "", label: C.followGlobal }];
-      [400, 500, 600, 700].forEach(function(value) {
-        weights.push({ value: String(value), label: C.weights[value] });
-      });
-      var families = Object.keys(C.families).map(function(value) {
-        return { value, label: C.families[value] };
-      });
-      var bands = ["", "full", "upper", "lower"].map(function(value) {
-        return { value, label: C.bands[value] };
-      });
-      var chances = [1, 2, 3, 4, 5].map(function(n) {
-        return { value: String(n), label: "\xD7" + n };
-      });
-      return h(
-        DetailOverlay,
-        { "aria-label": title, onClose: props.cancel },
-        h(
-          "div",
-          { className: "wbdm-modal-h" },
-          h(
-            "div",
-            null,
-            h("div", { className: "wbdm-modal-t" }, title),
-            h("div", { className: "wbdm-modal-s" }, subtitle)
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbdm-icon-btn",
-              title: C.cancel,
-              "aria-label": C.cancel,
-              onClick: props.cancel
-            },
-            glyph(ICONS.x, 15)
-          )
-        ),
-        h(PreviewStage, { detail, hint: C.previewStage, placeholder: C.previewPlaceholder }),
-        h(
-          "div",
-          { className: "wbdm-modal-body" },
-          h(
-            "section",
-            { className: "wbdm-section" },
-            h("div", { className: "wbdm-section-t" }, C.sectionContent),
-            h("textarea", {
-              className: "wbdm-textarea",
-              value: detail.body,
-              maxLength: 100,
-              rows: 2,
-              onChange: function(e) {
-                set("body", e.target.value);
-              }
-            }),
-            h("div", { className: "wbdm-counter" }, String(detail.body.length) + "/100")
-          ),
-          h(
-            "section",
-            { className: "wbdm-section" },
-            h("div", { className: "wbdm-section-t" }, C.sectionLook),
-            h(
-              "div",
-              { className: "wbdm-crow" },
-              h("span", { className: "wbdm-crow-label" }, h("span", { className: "wbdm-crow-t" }, C.tone)),
-              h("div", { className: "wbdm-tones" }, TONES.map(toneChip))
-            ),
-            numField("fontSize", C.fontSize, C.unitPx + " \xB7 " + C.followGlobal, 1, 10, 48),
-            selectField("fontWeight", C.weight, weights),
-            selectField("fontFamily", C.family, families),
-            numField("opacity", C.opacity, C.followGlobal, 0.02, 0.15, 1),
-            h(
-              "div",
-              { className: "wbdm-crow" },
-              h(
-                "span",
-                { className: "wbdm-crow-label" },
-                h("span", { className: "wbdm-crow-t" }, C.card),
-                h("span", { className: "wbdm-crow-h" }, C.cardHint)
-              ),
-              h(
-                "div",
-                { className: "wbdm-ctl" },
-                h(
-                  "span",
-                  { className: "wbdm-sw-state" },
-                  Boolean(detail.card) ? C.cardOn : C.cardOff
-                ),
-                h(SW.Switch, {
-                  h,
-                  checked: Boolean(detail.card),
-                  ariaLabel: C.card,
-                  onChange: function(next) {
-                    set("card", next);
-                  }
-                })
-              )
-            )
-          ),
-          h(
-            "section",
-            { className: "wbdm-section" },
-            h("div", { className: "wbdm-section-t" }, C.sectionMotion),
-            numField("speed", C.speed, C.unitSpeed + " \xB7 " + C.followGlobal, 10, 30, 800),
-            selectField("band", C.band, bands, C.bandHint)
-          ),
-          h(
-            "section",
-            { className: "wbdm-section" },
-            h("div", { className: "wbdm-section-t" }, C.sectionRotate),
-            h(
-              "label",
-              { className: "wbdm-crow" },
-              h(
-                "span",
-                { className: "wbdm-crow-label" },
-                h("span", { className: "wbdm-crow-t" }, C.prefix),
-                h("span", { className: "wbdm-crow-h" }, C.prefixHint)
-              ),
-              h("input", {
-                className: "wbdm-input",
-                type: "text",
-                value: detail.prefix,
-                maxLength: 8,
-                placeholder: "\u2728",
-                onChange: function(e) {
-                  set("prefix", e.target.value);
-                }
-              })
-            ),
-            selectField("chance", C.chance, chances, C.chanceHint),
-            switchField("enabled", C.enable)
-          )
-        ),
-        h(
-          "div",
-          { className: "wbdm-modal-foot" },
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbdm-btn ghost",
-              onClick: props.cancel
-            },
-            C.cancel
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbdm-btn",
-              disabled: Boolean(busy),
-              onClick: function() {
-                props.save(true);
-              }
-            },
-            glyph(ICONS.eye),
-            C.saveAndPreview
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbdm-btn primary",
-              disabled: Boolean(busy) || !detail.body.trim(),
-              onClick: function() {
-                props.save(false);
-              }
-            },
-            busy ? C.saving : saveLabel
-          )
-        )
-      );
-    };
-  }
-});
-
-// packages/addons/danmaku/client/views/library.cjs
-var require_library = __commonJS({
-  "packages/addons/danmaku/client/views/library.cjs"(exports2, module2) {
-    "use strict";
-    var GLYPHS2 = require_icons2().ICONS;
-    var React2 = require("react");
-    var h = React2.createElement;
-    var copy = require_copy();
-    var SW = require_switch();
-    var ICONS = {
-      up: GLYPHS2["arrow-up"],
-      down: GLYPHS2["arrow-down"],
-      eye: GLYPHS2["eye"],
-      trash: GLYPHS2["trash-2"],
-      check: GLYPHS2["check"],
-      x: GLYPHS2["x"],
-      plus: GLYPHS2["plus"],
-      pencil: GLYPHS2["pencil"],
-      megaphone: GLYPHS2["megaphone"]
-    };
-    function glyph(Icon2, size) {
-      return h(Icon2, { size: size || 14, strokeWidth: 1.8, "aria-hidden": "true" });
+      return String(api.__wbdmBucket);
     }
-    function unwrap(r) {
-      return r && r.result !== void 0 ? r.result : r;
+    function payloadOf(reply) {
+      if (!reply) return {};
+      if (reply.ok === false) throw new Error(reply.error || "\u8BF7\u6C42\u5931\u8D25");
+      return reply.result === void 0 ? reply : reply.result;
     }
-    function errText(e, fallback) {
-      return String(e && e.message || e || fallback);
+    function errText(error) {
+      if (!error) return "\u8BF7\u6C42\u5931\u8D25";
+      return String(error.message || error);
     }
-    function payloadOf(r) {
-      if (!r) throw new Error("empty response");
-      if (r.ok === false) throw new Error(r.error || "request failed");
-      return unwrap(r);
-    }
-    function numberOrNull(raw) {
-      if (raw === "" || raw === null || raw === void 0) return null;
-      var n = Number(raw);
+    function numberOrNull(value) {
+      if (value === "" || value === void 0 || value === null) return null;
+      var n = Number(value);
       return isFinite(n) ? n : null;
     }
-    function detailOf(item) {
+    function styleOf(row) {
+      var src = row || {};
       return {
-        id: item.id,
-        body: item.body,
-        tone: item.tone || "normal",
-        card: item.card !== false,
-        enabled: item.enabled !== false,
-        fontSize: item.fontSize === null || item.fontSize === void 0 ? "" : String(item.fontSize),
-        speed: item.speed === null || item.speed === void 0 ? "" : String(item.speed),
-        opacity: item.opacity === null || item.opacity === void 0 ? "" : String(item.opacity),
-        fontWeight: item.fontWeight === null || item.fontWeight === void 0 ? "" : String(item.fontWeight),
-        fontFamily: item.fontFamily || "",
-        band: item.band || "",
-        prefix: item.prefix || "",
-        chance: String(item.chance || 1)
+        tone: TONES.indexOf(src.tone) >= 0 ? src.tone : "normal",
+        card: src.card !== false,
+        fontSize: src.fontSize === null || src.fontSize === void 0 ? "" : String(src.fontSize),
+        speed: src.speed === null || src.speed === void 0 ? "" : String(src.speed),
+        opacity: src.opacity === null || src.opacity === void 0 ? "" : String(src.opacity),
+        fontWeight: src.fontWeight === null || src.fontWeight === void 0 ? "" : String(src.fontWeight),
+        fontFamily: src.fontFamily || "",
+        band: src.band || "",
+        prefix: src.prefix || "",
+        chance: src.chance === null || src.chance === void 0 ? "" : String(src.chance)
       };
     }
-    function LibraryView(props) {
-      var api = props.api;
-      var lang = props.lang;
-      var C = copy.pick(lang);
-      var listS = React2.useState({ loading: true, error: "", items: [], total: 0, paused: 0 });
-      var list = listS[0];
-      var setList = listS[1];
-      var createS = React2.useState(null);
-      var creating = createS[0];
-      var setCreating = createS[1];
-      var busyS = React2.useState("");
-      var busy = busyS[0];
-      var setBusy = busyS[1];
-      var detailS = React2.useState(null);
-      var detail = detailS[0];
-      var setDetail = detailS[1];
-      var sayS = React2.useState("");
-      var say = sayS[0];
-      var setSay = sayS[1];
-      var aliveRef = React2.useRef(true);
-      function notify(text) {
-        setSay(text);
-        window.setTimeout(function() {
-          if (aliveRef.current) setSay("");
+    function blankDraft(clip) {
+      var draft = {
+        id: "",
+        body: "",
+        enabled: true,
+        tone: "normal",
+        card: true,
+        fontSize: "",
+        speed: "",
+        opacity: "",
+        fontWeight: "",
+        fontFamily: "",
+        band: "",
+        prefix: "",
+        chance: ""
+      };
+      if (clip) STYLE_FIELDS.forEach(function(key) {
+        draft[key] = clip[key];
+      });
+      return draft;
+    }
+    function sameBody(a, b) {
+      return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+    }
+    function validate(draft, rows, lang) {
+      var text = String(draft.body || "").trim();
+      if (!text) return { field: "body", text: lang === "en" ? "Type something first" : "\u5199\u70B9\u4EC0\u4E48\u518D\u53D1" };
+      if (text.length > MAX_BODY) {
+        return { field: "body", text: (lang === "en" ? "At most " : "\u6700\u591A ") + MAX_BODY + (lang === "en" ? " characters" : " \u5B57") };
+      }
+      var clash = (rows || []).some(function(row) {
+        return String(row.id) !== String(draft.id) && sameBody(row.body, text);
+      });
+      if (clash) return { field: "body", text: lang === "en" ? "This line is already in the library" : "\u5E93\u91CC\u5DF2\u6709\u540C\u5185\u5BB9\u7684\u5F39\u5E55" };
+      var keys = Object.keys(LIMITS);
+      for (var i = 0; i < keys.length; i += 1) {
+        var key = keys[i];
+        var raw = draft[key];
+        if (raw === "" || raw === void 0 || raw === null) continue;
+        var n = Number(raw);
+        var limit = LIMITS[key];
+        if (!isFinite(n) || n < limit.min || n > limit.max) {
+          return {
+            field: key,
+            text: (lang === "en" ? "Out of range: " : "\u8D85\u51FA\u8303\u56F4\uFF1A") + limit.min + "\u2013" + limit.max
+          };
+        }
+      }
+      return null;
+    }
+    function createStore(api, opts) {
+      var options = opts || {};
+      var listeners = [];
+      var state = {
+        lang: options.lang === "en" ? "en" : "zh",
+        loading: true,
+        error: "",
+        rows: [],
+        total: 0,
+        paused: false,
+        enabledTotal: 0,
+        /** 草稿：id 为空 = 新建（发送），否则是编辑库里那一条。 */
+        draft: blankDraft(null),
+        /** 就地校验的错误（只在发送条下方显示一行红字）。 */
+        err: null,
+        /** 预览区展开态（只有 ≤519 会用到折叠）。 */
+        previewOpen: false,
+        filter: { keyword: "", tone: "", band: "", mode: "all" },
+        sort: "order",
+        /** 列表页码：放在壳之上，换壳后还停在原来那一页（越界由 ListPager 的 clampPage 收敛）。 */
+        page: 1,
+        /** 「复制样式」的内存剪贴板，下次新建草稿沿用。 */
+        styleClip: null,
+        busy: false,
+        toast: null,
+        scrollTop: 0,
+        online: typeof navigator === "undefined" ? true : navigator.onLine !== false
+      };
+      var panels = panelHost.createStore();
+      var toastTimer = null;
+      var ensured = false;
+      function emit() {
+        var list = listeners.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i](state);
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[danmaku-store] \u8BA2\u9605\u8005\u629B\u9519", error);
+          }
+        }
+      }
+      function patchState(patch2) {
+        Object.keys(patch2).forEach(function(key) {
+          state[key] = patch2[key];
+        });
+        emit();
+      }
+      function notify(text, tone) {
+        state.toast = { text, tone: tone || "default" };
+        emit();
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+          state.toast = null;
+          emit();
         }, 2400);
       }
-      var refresh = React2.useCallback(function() {
-        return api.call("danmaku.list", {}).then(payloadOf).then(function(body) {
-          if (!aliveRef.current) return;
-          setList({
-            loading: false,
-            error: "",
-            items: body && body.items || [],
-            total: body && body.total || 0,
-            paused: body && body.paused || 0
-          });
-        }).catch(function(e) {
-          if (!aliveRef.current) return;
-          setList(function(prev) {
-            return Object.assign({}, prev, { loading: false, error: errText(e, C.loadFail) });
-          });
+      function refresh() {
+        return api.call("danmaku.list", {}).then(function(reply) {
+          var data = payloadOf(reply) || {};
+          var rows = Array.isArray(data.items) ? data.items : [];
+          state.rows = rows;
+          state.total = typeof data.total === "number" ? data.total : rows.length;
+          state.enabledTotal = rows.filter(function(row) {
+            return row.enabled !== false;
+          }).length;
+          state.paused = data.paused === true;
+          state.error = "";
+          state.loading = false;
+          if (state.draft.id && !rows.some(function(row) {
+            return String(row.id) === String(state.draft.id);
+          })) {
+            state.draft = blankDraft(state.styleClip);
+          }
+          emit();
+          return state;
+        }).catch(function(error) {
+          state.loading = false;
+          state.error = errText(error);
+          emit();
+          return state;
         });
-      }, [api]);
-      React2.useEffect(function() {
-        aliveRef.current = true;
+      }
+      function ensure() {
+        if (ensured) return;
+        ensured = true;
         refresh();
-        var off = null;
         if (api && typeof api.subscribe === "function") {
-          off = api.subscribe(function(message) {
-            if (message && message.domainId === "wb-addon-danmaku") refresh();
+          api.subscribe(function(msg) {
+            if (!msg || msg.domainId !== "wb-addon-danmaku") return;
+            refresh();
           });
         }
-        return function() {
-          aliveRef.current = false;
-          if (typeof off === "function") off();
-        };
-      }, [refresh]);
-      function act(name, args, after) {
-        setBusy(name);
-        return api.call("danmaku." + name, args || {}).then(payloadOf).then(function(body) {
-          if (typeof after === "function") after(body);
-          return refresh();
-        }).catch(function(e) {
-          notify(errText(e, C.loadFail));
-        }).then(function() {
-          if (aliveRef.current) setBusy("");
+      }
+      function visibleRows() {
+        var f = state.filter;
+        var keyword = String(f.keyword || "").trim().toLowerCase();
+        var rows = (state.rows || []).filter(function(row) {
+          if (f.mode === "enabled" && row.enabled === false) return false;
+          if (f.mode === "paused" && row.enabled !== false) return false;
+          if (f.tone && row.tone !== f.tone) return false;
+          if (f.band && (row.band || "") !== f.band) return false;
+          if (keyword && String(row.body || "").toLowerCase().indexOf(keyword) < 0) return false;
+          return true;
+        });
+        if (state.sort === "recent") {
+          rows = rows.slice().sort(function(a, b) {
+            return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+          });
+        } else if (state.sort === "text") {
+          rows = rows.slice().sort(function(a, b) {
+            return String(a.body || "").localeCompare(String(b.body || ""));
+          });
+        }
+        return rows;
+      }
+      function activeFilters() {
+        var f = state.filter;
+        var n = 0;
+        if (String(f.keyword || "").trim()) n += 1;
+        if (f.tone) n += 1;
+        if (f.band) n += 1;
+        if (f.mode && f.mode !== "all") n += 1;
+        return n;
+      }
+      function select(id) {
+        var row = (state.rows || []).filter(function(item) {
+          return String(item.id) === String(id);
+        })[0];
+        if (!row) return;
+        var draft = blankDraft(null);
+        draft.id = String(row.id);
+        draft.body = String(row.body || "");
+        draft.enabled = row.enabled !== false;
+        var style = styleOf(row);
+        STYLE_FIELDS.forEach(function(key) {
+          draft[key] = style[key];
+        });
+        state.draft = draft;
+        state.err = null;
+        emit();
+      }
+      function newDraft(body) {
+        var draft = blankDraft(state.styleClip);
+        if (body !== void 0) draft.body = String(body);
+        state.draft = draft;
+        state.err = null;
+        emit();
+      }
+      function patch(field, value) {
+        state.draft = Object.assign({}, state.draft, { [field]: value });
+        if (state.err && state.err.field === field) state.err = null;
+        emit();
+      }
+      function setBody(text) {
+        patch("body", text);
+      }
+      function argsFromDraft(draft) {
+        var args = { body: String(draft.body || "").trim() };
+        args.tone = draft.tone || "normal";
+        args.card = draft.card !== false;
+        args.enabled = draft.enabled !== false;
+        ["fontSize", "speed", "opacity", "fontWeight", "fontFamily", "band", "prefix", "chance"].forEach(function(key) {
+          var value = draft[key];
+          if (key === "fontFamily" || key === "band" || key === "prefix") {
+            if (value) args[key] = value;
+            return;
+          }
+          var n = numberOrNull(value);
+          if (n !== null) args[key] = n;
+        });
+        return args;
+      }
+      function send() {
+        if (state.busy) return Promise.resolve(false);
+        var problem = validate(state.draft, state.rows, state.lang);
+        if (problem) {
+          state.err = problem;
+          emit();
+          return Promise.resolve(false);
+        }
+        var editing = Boolean(state.draft.id);
+        var args = argsFromDraft(state.draft);
+        state.busy = true;
+        emit();
+        var name = editing ? "danmaku.update" : "danmaku.create";
+        if (editing) args.id = state.draft.id;
+        return api.call(name, args).then(function(reply) {
+          payloadOf(reply);
+          state.busy = false;
+          state.err = null;
+          if (!editing) {
+            state.draft = blankDraft(state.styleClip);
+          }
+          notify(editing ? state.lang === "en" ? "Saved" : "\u5DF2\u4FDD\u5B58" : state.lang === "en" ? "Sent" : "\u5DF2\u53D1\u9001");
+          return refresh().then(function() {
+            return true;
+          });
+        }).catch(function(error) {
+          state.busy = false;
+          state.err = { field: "body", text: errText(error) };
+          emit();
+          return false;
         });
       }
-      function toggle(item) {
-        act("update", { id: item.id, enabled: !item.enabled });
-      }
-      function preview(item) {
-        act("preview", { id: item.id });
-      }
-      function remove(item) {
-        if (!window.confirm(C.confirmRemove)) return;
-        act("remove", { id: item.id }, function() {
-          notify(C.removed);
+      function toggle(id) {
+        var row = (state.rows || []).filter(function(item) {
+          return String(item.id) === String(id);
+        })[0];
+        if (!row) return Promise.resolve(false);
+        return api.call("danmaku.update", { id: String(id), enabled: row.enabled === false }).then(function(reply) {
+          payloadOf(reply);
+          return refresh().then(function() {
+            return true;
+          });
+        }).catch(function(error) {
+          notify(errText(error), "danger");
+          return false;
         });
       }
-      function move(index, delta) {
-        var items = list.items.slice();
-        var target = index + delta;
-        if (target < 0 || target >= items.length) return;
-        var moved = items.splice(index, 1)[0];
-        items.splice(target, 0, moved);
-        setList(Object.assign({}, list, { items }));
-        act("reorder", {
-          ids: items.map(function(item) {
-            return item.id;
+      function remove(id) {
+        return api.call("danmaku.remove", { id: String(id) }).then(function(reply) {
+          payloadOf(reply);
+          if (String(state.draft.id) === String(id)) {
+            state.draft = blankDraft(state.styleClip);
+            state.err = null;
+          }
+          notify(state.lang === "en" ? "Deleted" : "\u5DF2\u5220\u9664");
+          return refresh().then(function() {
+            return true;
+          });
+        }).catch(function(error) {
+          notify(errText(error), "danger");
+          return false;
+        });
+      }
+      function move(id, delta) {
+        var rows = (state.rows || []).slice();
+        var from = -1;
+        for (var i = 0; i < rows.length; i += 1) if (String(rows[i].id) === String(id)) {
+          from = i;
+          break;
+        }
+        var to = from + delta;
+        if (from < 0 || to < 0 || to >= rows.length) return Promise.resolve(false);
+        var moved = rows.splice(from, 1)[0];
+        rows.splice(to, 0, moved);
+        state.rows = rows;
+        emit();
+        return api.call("danmaku.reorder", {
+          ids: rows.map(function(row) {
+            return String(row.id);
           })
+        }).then(function(reply) {
+          payloadOf(reply);
+          return refresh().then(function() {
+            return true;
+          });
+        }).catch(function(error) {
+          notify(errText(error), "danger");
+          return refresh().then(function() {
+            return false;
+          });
         });
       }
-      function defaultDraft() {
-        return {
-          id: "",
-          body: "",
-          tone: "normal",
-          card: true,
-          enabled: true,
-          fontSize: "",
-          speed: "",
-          opacity: "",
-          fontWeight: "",
-          fontFamily: "",
-          band: "",
-          prefix: "",
-          chance: "1"
-        };
-      }
-      function openCreate() {
-        setCreating(defaultDraft());
-      }
-      function patchCreating(patch) {
-        setCreating(function(prev) {
-          return Object.assign({}, prev, patch);
+      function copyText(id) {
+        var row = (state.rows || []).filter(function(item) {
+          return String(item.id) === String(id);
+        })[0];
+        if (!row) return Promise.resolve(false);
+        var text = String(row.body || "");
+        var clip = typeof navigator !== "undefined" && navigator.clipboard;
+        if (!clip || typeof clip.writeText !== "function") {
+          notify(state.lang === "en" ? "Clipboard unavailable" : "\u5F53\u524D\u73AF\u5883\u4E0D\u80FD\u5199\u526A\u8D34\u677F", "warn");
+          return Promise.resolve(false);
+        }
+        return clip.writeText(text).then(function() {
+          notify(state.lang === "en" ? "Text copied" : "\u6587\u672C\u5DF2\u590D\u5236");
+          return true;
+        }).catch(function() {
+          notify(state.lang === "en" ? "Clipboard unavailable" : "\u5F53\u524D\u73AF\u5883\u4E0D\u80FD\u5199\u526A\u8D34\u677F", "warn");
+          return false;
         });
       }
-      function createArgs() {
-        var d = creating;
-        return {
-          body: d.body.trim(),
-          tone: d.tone,
-          card: Boolean(d.card),
-          enabled: Boolean(d.enabled),
-          fontSize: numberOrNull(d.fontSize),
-          speed: numberOrNull(d.speed),
-          opacity: numberOrNull(d.opacity),
-          fontWeight: numberOrNull(d.fontWeight),
-          fontFamily: d.fontFamily,
-          band: d.band,
-          prefix: d.prefix,
-          chance: numberOrNull(d.chance) || 1
-        };
+      function copyStyle(id) {
+        var row = (state.rows || []).filter(function(item) {
+          return String(item.id) === String(id);
+        })[0];
+        if (!row) return false;
+        state.styleClip = styleOf(row);
+        notify(state.lang === "en" ? "Style copied" : "\u6837\u5F0F\u5DF2\u590D\u5236\uFF0C\u4E0B\u6B21\u53D1\u9001\u6CBF\u7528");
+        return true;
       }
-      function submitCreate(thenPreview) {
-        if (!creating || !creating.body.trim()) return;
-        act("create", createArgs(), function(result) {
-          setCreating(null);
-          notify(C.added);
-          if (thenPreview && result && result.item && result.item.id) {
-            act("preview", { id: result.item.id });
+      function setFilter(patch2) {
+        state.filter = Object.assign({}, state.filter, patch2);
+        state.page = 1;
+        emit();
+      }
+      function resetFilter() {
+        state.filter = { keyword: "", tone: "", band: "", mode: "all" };
+        state.page = 1;
+        emit();
+      }
+      function setSort(key) {
+        state.sort = key === "recent" || key === "text" ? key : "order";
+        state.page = 1;
+        emit();
+      }
+      function setPage(next) {
+        var n = Math.floor(Number(next) || 1);
+        state.page = n > 0 ? n : 1;
+        emit();
+      }
+      function togglePreview() {
+        state.previewOpen = !state.previewOpen;
+        emit();
+      }
+      function parseImport(text) {
+        var lines = String(text || "").split(/\r?\n/).map(function(line) {
+          return line.trim();
+        }).filter(Boolean);
+        var records = [];
+        var errors = [];
+        var seen = /* @__PURE__ */ new Set();
+        lines.forEach(function(line) {
+          if (line.length > MAX_BODY) {
+            errors.push({ line, text: (state.lang === "en" ? "Too long: " : "\u8D85\u957F\uFF1A") + line.slice(0, 12) });
+            return;
+          }
+          if (seen.has(line.toLowerCase())) {
+            errors.push({ line, text: state.lang === "en" ? "Duplicated in batch" : "\u672C\u6279\u91CD\u590D" });
+            return;
+          }
+          seen.add(line.toLowerCase());
+          records.push({ body: line });
+        });
+        return { records, errors, lines: lines.length };
+      }
+      function commitImport(records) {
+        if (!records || !records.length) return Promise.resolve(false);
+        return api.call("danmaku.bulkCreate", { records }).then(function(reply) {
+          payloadOf(reply);
+          notify((state.lang === "en" ? "Imported " : "\u5DF2\u5BFC\u5165 ") + records.length);
+          return refresh().then(function() {
+            return true;
+          });
+        }).catch(function(error) {
+          notify(errText(error), "danger");
+          return false;
+        });
+      }
+      function enterSelect() {
+        state.selecting = true;
+        state.selection = [];
+        emit();
+      }
+      function exitSelect() {
+        state.selecting = false;
+        state.selection = [];
+        emit();
+      }
+      function toggleSelect(id) {
+        var key = String(id);
+        var next = (state.selection || []).slice();
+        var at = next.indexOf(key);
+        if (at >= 0) next.splice(at, 1);
+        else next.push(key);
+        state.selection = next;
+        emit();
+      }
+      function selectAllVisible() {
+        state.selection = visibleRows().map(function(row) {
+          return String(row.id);
+        });
+        emit();
+      }
+      function removeSelected() {
+        var ids = (state.selection || []).slice();
+        if (!ids.length || state.busy) return Promise.resolve(false);
+        state.busy = true;
+        emit();
+        return api.call("danmaku.bulkRemove", { ids }).then(function(reply) {
+          payloadOf(reply);
+          state.busy = false;
+          if (ids.some(function(id) {
+            return String(state.draft.id) === id;
+          })) {
+            state.draft = blankDraft(state.styleClip);
+            state.err = null;
+          }
+          state.selecting = false;
+          state.selection = [];
+          notify((state.lang === "en" ? "Deleted " : "\u5DF2\u5220\u9664 ") + ids.length);
+          return refresh().then(function() {
+            return true;
+          });
+        }).catch(function(error) {
+          state.busy = false;
+          notify(errText(error), "danger");
+          return false;
+        });
+      }
+      return {
+        state,
+        panels,
+        // 常量直接透传：壳与字段组不用再引 storeMod 第二次。
+        TONES,
+        BANDS,
+        WEIGHTS,
+        FAMILIES,
+        MAX_BODY,
+        LIMITS,
+        ensure,
+        refresh,
+        subscribe: function(fn) {
+          listeners.push(fn);
+          return function() {
+            var index = listeners.indexOf(fn);
+            if (index >= 0) listeners.splice(index, 1);
+          };
+        },
+        // 壳只调这些方法；全部改的是壳之上的同一份 state，换壳不丢。
+        visibleRows,
+        activeFilters,
+        select,
+        newDraft,
+        patch,
+        setBody,
+        send,
+        toggle,
+        remove,
+        move,
+        copyText,
+        copyStyle,
+        setFilter,
+        resetFilter,
+        setSort,
+        setPage,
+        enterSelect,
+        exitSelect,
+        toggleSelect,
+        selectAllVisible,
+        removeSelected,
+        togglePreview,
+        notify,
+        parseImport,
+        commitImport,
+        setScroll: function(top) {
+          state.scrollTop = Number(top) || 0;
+        },
+        previewOf: function() {
+          return { body: state.draft.body, style: styleOf(state.draft) };
+        }
+      };
+    }
+    function storeFor(api, opts) {
+      var bucket = bucketKey(api);
+      if (!STORES.has(bucket)) STORES.set(bucket, createStore(api, opts));
+      return STORES.get(bucket);
+    }
+    function useLibrary(React2, props) {
+      var store = storeFor(props.api, { lang: props.lang });
+      var tick = React2.useState(0);
+      React2.useEffect(function() {
+        store.ensure();
+      }, [store]);
+      React2.useEffect(function() {
+        return store.subscribe(function() {
+          tick[1](function(v) {
+            return v + 1;
+          });
+        });
+      }, [store]);
+      return store;
+    }
+    module2.exports = {
+      createStore,
+      storeFor,
+      useLibrary,
+      styleOf,
+      validate,
+      numberOrNull,
+      TONES,
+      BANDS,
+      WEIGHTS,
+      FAMILIES,
+      LIMITS,
+      MAX_BODY
+    };
+  }
+});
+
+// packages/addons/danmaku/client/library/parts.cjs
+var require_parts = __commonJS({
+  "packages/addons/danmaku/client/library/parts.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var SB = require_sticky_bar();
+    var SP = require_state_panel();
+    var LP = require_list_pager();
+    var I = require_icons2();
+    var storeMod = require_store();
+    var copy = require_copy();
+    var PAGE_SIZE = 30;
+    var DOT = { normal: "muted", accent: "accent", success: "ok", warn: "warn", danger: "danger" };
+    function iconBtn(h, name, label, onClick, extra) {
+      return h("button", Object.assign({
+        type: "button",
+        className: "wbdm-ibtn",
+        "aria-label": label,
+        title: label,
+        onClick
+      }, extra || {}), I.Icon({ name, size: 16 }));
+    }
+    function TopBar(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var store = props.store;
+      var state = store.state;
+      var filters = store.activeFilters();
+      var sub = t.kpiLine ? copy.fmt(t.kpiLine, { total: state.total, on: state.enabledTotal }) : state.total + " \u6761";
+      return h("div", { className: "wbdm-top" }, [
+        h("div", { key: "row", className: "wbdm-top-row" }, [
+          h("h2", { key: "title", className: "wbdm-title" }, t.title || "\u5F39\u5E55\u5E93"),
+          h("div", { key: "acts", className: "wbdm-top-acts" }, [
+            iconBtn(
+              h,
+              "sliders-horizontal",
+              t.filter || "\u7B5B\u9009",
+              props.onFilter,
+              { "aria-pressed": filters ? "true" : "false", "data-on": filters ? "1" : "0" }
+            ),
+            iconBtn(h, "arrow-down", t.sortTitle || "\u6392\u5E8F", props.onSort),
+            iconBtn(h, "more-horizontal", t.more || "\u66F4\u591A", props.onMore)
+          ])
+        ]),
+        h("div", { key: "sub", className: "wbdm-top-sub" }, [
+          h("span", { key: "t", className: "wbdm-sub-text" }, sub),
+          filters ? h("button", {
+            key: "clear",
+            type: "button",
+            className: "wbdm-link",
+            onClick: function() {
+              store.resetFilter();
+            }
+          }, t.filterReset || "\u6E05\u9664\u7B5B\u9009") : null
+        ])
+      ]);
+    }
+    function RowCard(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var row = props.row || {};
+      var style = storeMod.styleOf(row);
+      var meta = ["#" + (props.index + 1), props.timeText || ""].filter(Boolean);
+      var badges = [
+        { text: style.fontSize ? style.fontSize + "px" : t.followGlobal || "\u9ED8\u8BA4" },
+        { text: style.card ? t.cardOn || "\u5361\u7247" : t.cardOff || "\u7EAF\u6587\u5B57" }
+      ];
+      return h(CL.Card, {
+        h,
+        density: props.density,
+        dot: DOT[style.tone] || "muted",
+        title: "",
+        meta,
+        badges,
+        body: String(row.body || ""),
+        active: props.active,
+        className: "wbdm-row",
+        actions: props.switchNode ? [props.switchNode] : []
+      });
+    }
+    function ListPane(props) {
+      var h = props.h;
+      var React2 = props.React;
+      var t = props.t || {};
+      var store = props.store;
+      var state = store.state;
+      var rows = store.visibleRows();
+      var pageSize = props.pageSize || PAGE_SIZE;
+      var page = LP.clampPage(state.page, rows.length, pageSize);
+      var slice = LP.pageSlice(rows, page, pageSize);
+      var scrollRef = React2.useRef ? React2.useRef(null) : { current: null };
+      var restored = React2.useRef ? React2.useRef(false) : { current: false };
+      React2.useEffect(function() {
+        if (restored.current) return;
+        restored.current = true;
+        var node = scrollRef.current;
+        if (node && state.scrollTop > 0) node.scrollTop = state.scrollTop;
+      }, []);
+      function onScroll(event) {
+        store.setScroll(event && event.currentTarget ? event.currentTarget.scrollTop : 0);
+      }
+      var empty = null;
+      if (!state.loading && !rows.length) {
+        empty = state.filter && store.activeFilters() ? h(SP.StatePanel, {
+          h,
+          React: React2,
+          kind: "empty",
+          lang: state.lang,
+          title: t.filterTitle || "\u6CA1\u6709\u5339\u914D\u7ED3\u679C",
+          description: t.filterReset || "\u6E05\u9664\u7B5B\u9009",
+          actionLabel: t.filterReset || "\u6E05\u9664\u7B5B\u9009",
+          onAction: function() {
+            store.resetFilter();
+          }
+        }) : h(SP.StatePanel, {
+          h,
+          React: React2,
+          kind: "empty",
+          lang: state.lang,
+          title: t.emptyTitle || "\u8FD8\u6CA1\u6709\u5F39\u5E55",
+          description: t.emptyHint || "\u5728\u4E0B\u9762\u5199\u4E00\u53E5\uFF0C\u53D1\u51FA\u53BB\u5C31\u6709\u4E86",
+          actionLabel: t.emptyAction || "\u5199\u4E00\u6761",
+          onAction: function() {
+            store.newDraft("");
           }
         });
       }
-      function openDetail(item) {
-        setDetail(detailOf(item));
-      }
-      function patchDetail(patch) {
-        setDetail(function(prev) {
-          return Object.assign({}, prev, patch);
-        });
-      }
-      function detailArgs() {
-        return {
-          id: detail.id,
-          body: detail.body.trim(),
-          tone: detail.tone,
-          card: Boolean(detail.card),
-          enabled: Boolean(detail.enabled),
-          fontSize: numberOrNull(detail.fontSize),
-          speed: numberOrNull(detail.speed),
-          opacity: numberOrNull(detail.opacity),
-          fontWeight: numberOrNull(detail.fontWeight),
-          fontFamily: detail.fontFamily,
-          band: detail.band,
-          prefix: detail.prefix,
-          chance: numberOrNull(detail.chance) || 1
-        };
-      }
-      function saveDetail(thenPreview) {
-        if (!detail || !detail.body.trim()) return;
-        act("update", detailArgs(), function() {
-          var id = detail.id;
-          setDetail(null);
-          notify(C.saved);
-          if (thenPreview) act("preview", { id });
-        });
-      }
-      var empty = h(
-        "div",
-        { className: "wbdm-empty-card" },
-        h("span", { className: "wbdm-empty-icon" }, glyph(ICONS.megaphone, 17)),
-        h("div", null, C.empty),
-        h("div", null, C.addPlaceholder)
-      );
-      var rows = list.items.map(function(item, index) {
-        var ops = [
-          h(
-            "button",
-            {
-              key: "up",
-              type: "button",
-              className: "wbdm-icon-btn",
-              title: C.moveUp,
-              "aria-label": C.moveUp,
-              disabled: index === 0,
-              onClick: function() {
-                move(index, -1);
-              }
-            },
-            glyph(ICONS.up)
-          ),
-          h(
-            "button",
-            {
-              key: "down",
-              type: "button",
-              className: "wbdm-icon-btn",
-              title: C.moveDown,
-              "aria-label": C.moveDown,
-              disabled: index === list.items.length - 1,
-              onClick: function() {
-                move(index, 1);
-              }
-            },
-            glyph(ICONS.down)
-          ),
-          h(
-            "button",
-            {
-              key: "eye",
-              type: "button",
-              className: "wbdm-icon-btn",
-              title: C.preview,
-              "aria-label": C.preview,
-              onClick: function() {
-                preview(item);
-              }
-            },
-            glyph(ICONS.eye)
-          ),
-          h(
-            "button",
-            {
-              key: "edit",
-              type: "button",
-              className: "wbdm-icon-btn",
-              title: C.detailTitle,
-              "aria-label": C.detailTitle,
-              onClick: function() {
-                openDetail(item);
-              }
-            },
-            glyph(ICONS.pencil)
-          ),
-          h(
-            "button",
-            {
-              key: "del",
-              type: "button",
-              className: "wbdm-icon-btn danger",
-              title: C.remove,
-              "aria-label": C.remove,
-              onClick: function() {
-                remove(item);
-              }
-            },
-            glyph(ICONS.trash)
-          )
-        ];
-        return h(
-          "div",
-          { key: item.id, className: "wbdm-item" + (item.enabled ? "" : " off") },
-          h("span", { className: "wbdm-order" }, String(index + 1)),
-          h(SW.Switch, {
+      var list = h(CL.CardList, {
+        h,
+        React: React2,
+        items: slice,
+        keyOf: function(row) {
+          return row.id;
+        },
+        loading: state.loading,
+        density: props.density,
+        empty,
+        renderItem: function(row, index) {
+          return h(RowCard, {
             h,
-            checked: Boolean(item.enabled),
-            title: item.enabled ? C.disable : C.enable,
-            // 开关的可访问名称用「启用」这个设置名；title 只作为点击后的动作提示。
-            ariaLabel: C.enable,
-            onChange: function() {
-              toggle(item);
-            }
-          }),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbdm-body",
-              title: C.detailTitle,
-              onClick: function() {
-                openDetail(item);
-              }
-            },
-            item.prefix ? item.prefix + " " : "",
-            item.body
-          ),
-          h("div", { className: "wbdm-ops" }, ops)
-        );
+            t,
+            row,
+            index: (page - 1) * pageSize + index,
+            density: props.density,
+            timeText: props.showTime === false ? "" : String(row.createdAt || "").slice(0, 10),
+            active: String(state.draft.id) === String(row.id),
+            switchNode: props.switchOf ? props.switchOf(row) : null
+          });
+        },
+        onItemClick: function(row) {
+          store.select(row.id);
+        },
+        onItemLongPress: props.onLongPress
       });
-      var enabledCount = list.total - list.paused;
-      var listCard = h(
-        "div",
-        { className: "wbdm-card" },
-        h(
-          "div",
-          { className: "wbdm-card-h" },
-          h("span", { className: "wbdm-card-t" }, C.tabs.library),
-          h(
-            "span",
-            { className: "wbdm-card-s" },
-            copy.fmt(C.stats, { total: list.total, enabled: enabledCount, paused: list.paused })
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbdm-btn primary wbdm-card-action",
-              disabled: Boolean(busy),
-              onClick: openCreate
-            },
-            glyph(ICONS.plus, 13),
-            C.add
-          )
-        ),
-        list.loading ? h("div", { className: "wbdm-empty" }, C.loading) : list.error ? h(
-          "div",
-          { className: "wbdm-notice error" },
-          list.error,
-          " ",
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbdm-link",
-              onClick: function() {
-                refresh();
-              }
-            },
-            C.retry
-          )
-        ) : list.items.length ? h("div", { className: "wbdm-list" }, rows) : empty
-      );
-      var hero = h(
-        "div",
-        { className: "wbdm-hero" },
-        h(
-          "div",
-          { className: "wbdm-hero-text" },
-          h("div", { className: "wbdm-page-title" }, C.title),
-          h("div", { className: "wbdm-page-sub" }, C.hint)
-        ),
-        h(
-          "div",
-          { className: "wbdm-kpis" },
-          kpi(C.kpiTotal, list.total, ""),
-          kpi(C.kpiEnabled, enabledCount, "ok"),
-          kpi(C.kpiPaused, list.paused, list.paused ? "warn" : "")
-        )
-      );
-      function kpi(label, value, toneName) {
-        return h(
-          "div",
-          { key: label, className: "wbdm-kpi" },
-          h("span", { className: "wbdm-kpi-n" + (toneName ? " " + toneName : "") }, String(value)),
-          h("span", { className: "wbdm-kpi-l" }, label)
-        );
-      }
-      var sheet = detail ? {
-        mode: "edit",
-        draft: detail,
-        patch: patchDetail,
-        save: saveDetail,
-        close: function() {
-          setDetail(null);
+      var body = props.pull === false ? h("div", { className: "wbdm-scroll", onScroll, ref: function(node) {
+        scrollRef.current = node;
+      } }, list) : h(CL.PullRefresh, {
+        h,
+        React: React2,
+        scrollRef,
+        onScroll,
+        disabled: props.pullDisabled,
+        onRefresh: function() {
+          return store.refresh();
+        },
+        refreshingLabel: t.loading || "\u5237\u65B0\u4E2D\u2026",
+        releaseLabel: t.retry || "\u677E\u5F00\u5237\u65B0"
+      }, list);
+      return h("div", { className: "wbdm-list" }, [
+        props.errorBar || null,
+        body,
+        rows.length > pageSize ? h("div", { key: "pager", className: "wbdm-pager-wrap" }, h(LP, {
+          h,
+          total: rows.length,
+          page,
+          pageSize,
+          onChange: function(next) {
+            store.setPage(next);
+          },
+          label: t.title || "\u5F39\u5E55\u5E93",
+          prevText: t.back || "\u2039 \u4E0A\u4E00\u9875",
+          nextText: t.more || "\u4E0B\u4E00\u9875 \u203A"
+        })) : null
+      ]);
+    }
+    function SendBar(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var store = props.store;
+      var state = store.state;
+      var draft = state.draft || {};
+      var editing = Boolean(draft.id);
+      var canSend = String(draft.body || "").trim().length > 0 && !state.busy;
+      var err = state.err && state.err.field === "body" ? state.err : null;
+      var editingIndex = editing ? (state.rows || []).findIndex(function(item) {
+        return String(item.id) === String(state.draft.id);
+      }) + 1 : 0;
+      var hint = editing ? copy.fmt(t.editingLine || "\u6B63\u5728\u7F16\u8F91\u7B2C {n} \u6761", { n: editingIndex > 0 ? editingIndex : "" }) : t.sendHint || "";
+      var input = h("input", {
+        key: "input",
+        className: "wbdm-send-input",
+        type: "text",
+        inputMode: "text",
+        enterKeyHint: "send",
+        maxLength: storeMod.MAX_BODY,
+        value: String(draft.body || ""),
+        placeholder: editing ? hint : t.addPlaceholder,
+        "aria-label": t.sectionContent || "\u5F39\u5E55\u5185\u5BB9",
+        "aria-invalid": err ? "true" : void 0,
+        disabled: state.busy,
+        onChange: function(event) {
+          store.setBody(event.target.value);
+        },
+        onKeyDown: function(event) {
+          if (event.key !== "Enter" || event.shiftKey) return;
+          event.preventDefault();
+          store.send();
         }
-      } : creating ? {
-        mode: "create",
-        draft: creating,
-        patch: patchCreating,
-        save: submitCreate,
-        close: function() {
-          setCreating(null);
+      });
+      var primary = h("button", {
+        key: "send",
+        type: "button",
+        className: "wbdm-send-btn",
+        "data-primary": "1",
+        disabled: canSend ? void 0 : true,
+        onClick: function() {
+          store.send();
         }
-      } : null;
-      var modal = sheet ? require_detail()({
-        C,
-        lang,
-        mode: sheet.mode,
-        detail: sheet.draft,
-        patch: sheet.patch,
-        save: sheet.save,
-        cancel: sheet.close,
-        busy
-      }) : null;
+      }, [
+        I.Icon({ key: "i", name: editing ? "check" : "send", size: 16 }),
+        h("span", { key: "l" }, editing ? state.busy ? t.saving || "\u4FDD\u5B58\u4E2D\u2026" : t.save || "\u4FDD\u5B58" : state.busy ? t.sending || "\u53D1\u9001\u4E2D\u2026" : t.send || "\u53D1\u9001")
+      ]);
+      var lines = [
+        h("div", { key: "row", className: "wbdm-send-row" }, [
+          input,
+          editing ? h("button", {
+            key: "new",
+            type: "button",
+            className: "wbdm-send-alt",
+            onClick: function() {
+              store.newDraft("");
+            }
+          }, t.newLine || "\u65B0\u5EFA") : null,
+          primary
+        ]),
+        err ? h("p", { key: "err", className: "wbdm-send-err", role: "alert" }, err.text) : h("p", { key: "hint", className: "wbdm-send-hint" }, hint)
+      ];
+      return h(SB.StickyBar, {
+        h,
+        className: "wbdm-send",
+        flow: props.flow === "inline" ? "inline" : "fixed",
+        label: editing ? t.edit || "\u7F16\u8F91\u5F39\u5E55" : t.send || "\u53D1\u9001\u5F39\u5E55"
+      }, [h("div", { key: "in", className: "wbdm-send-in" }, lines)]);
+    }
+    function ErrorBar(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var state = props.store.state;
+      if (!state.error) return null;
+      return h("div", { className: "wbdm-errbar", role: "alert" }, [
+        h("span", { key: "t", className: "wbdm-errbar-text" }, state.error),
+        h("button", {
+          key: "r",
+          type: "button",
+          className: "wbdm-btn ghost",
+          onClick: function() {
+            props.store.refresh();
+          }
+        }, t.retry || "\u91CD\u8BD5")
+      ]);
+    }
+    function OfflineNotice(props) {
+      var h = props.h;
+      var React2 = props.React;
+      var t = props.t || {};
+      var state = props.store.state;
+      var hidden = React2.useState(false);
+      if (state.online !== false || hidden[0]) return null;
+      return h("div", { className: "wbdm-notice", role: "status" }, [
+        h("span", { key: "d", className: "wbdm-notice-dot", "aria-hidden": "true" }),
+        h("span", { key: "t", className: "wbdm-notice-text" }, (t.offlineTitle || "\u79BB\u7EBF") + " \xB7 " + (t.offlineHint || "\u5199\u64CD\u4F5C\u6682\u4E0D\u53EF\u7528")),
+        h("button", {
+          key: "x",
+          type: "button",
+          className: "wbdm-ibtn sm",
+          "aria-label": t.gotIt || "\u77E5\u9053\u4E86",
+          onClick: function() {
+            hidden[1](true);
+          }
+        }, I.Icon({ name: "x", size: 14 }))
+      ]);
+    }
+    function SelectBar(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var store = props.store;
+      var state = store.state;
+      var n = (state.selection || []).length;
+      return h(SB.StickyBar, {
+        h,
+        className: "wbdm-select",
+        flow: "fixed",
+        label: t.selectMode || "\u9009\u62E9\u6A21\u5F0F"
+      }, [h("div", { key: "in", className: "wbdm-select-in" }, [
+        h("span", { key: "n", className: "wbdm-select-n" }, copy.fmt(t.selected || "\u5DF2\u9009 {n} \u6761", { n })),
+        h("button", {
+          key: "all",
+          type: "button",
+          className: "wbdm-btn ghost",
+          onClick: function() {
+            store.selectAllVisible();
+          }
+        }, t.selectAll || "\u5168\u9009"),
+        h("button", {
+          key: "done",
+          type: "button",
+          className: "wbdm-btn ghost",
+          onClick: function() {
+            store.exitSelect();
+          }
+        }, t.cancel || "\u53D6\u6D88"),
+        h("button", {
+          key: "rm",
+          type: "button",
+          className: "wbdm-btn danger",
+          disabled: !n || state.busy ? true : void 0,
+          onClick: function() {
+            store.removeSelected();
+          }
+        }, t.remove || "\u5220\u9664")
+      ])]);
+    }
+    function Toast(props) {
+      var h = props.h;
+      var toast = props.store.state.toast;
+      if (!toast || !toast.text) return null;
+      return h("div", {
+        className: "wbdm-toast",
+        "data-tone": toast.tone || "default",
+        role: "status",
+        "aria-live": "polite"
+      }, toast.text);
+    }
+    module2.exports = {
+      PAGE_SIZE,
+      TopBar,
+      RowCard,
+      ListPane,
+      SendBar,
+      SelectBar,
+      ErrorBar,
+      OfflineNotice,
+      Toast
+    };
+  }
+});
+
+// wb-shared:client-common
+var require_client_common = __commonJS({
+  "wb-shared:client-common"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["client-common"];
+  }
+});
+
+// packages/addons/danmaku/client/library/form.cjs
+var require_form = __commonJS({
+  "packages/addons/danmaku/client/library/form.cjs"(exports2, module2) {
+    "use strict";
+    var common = require_client_common()("wbdm");
+    var NF = require_number_field();
+    var SW = require_switch();
+    var DS = require_dropdown_select();
+    var storeMod = require_store();
+    function Field(props) {
+      return common.Field({ h: props.h, label: props.label, hint: props.hint, children: props.children });
+    }
+    function ToneChips(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var value = props.value || "normal";
       return h(
         "div",
-        { className: "wbdm-wrap" },
-        hero,
-        say ? h("div", { className: "wbdm-notice ok" }, say) : null,
-        listCard,
-        modal
+        { className: "wbdm-tones", role: "group", "aria-label": t.tone || "\u989C\u8272" },
+        storeMod.TONES.map(function(tone) {
+          var label = t.tones && t.tones[tone] || tone;
+          return h("button", {
+            key: tone,
+            type: "button",
+            className: "wbdm-tone-chip" + (tone === value ? " on" : ""),
+            "data-tone": tone,
+            "aria-pressed": tone === value ? "true" : "false",
+            "aria-label": label,
+            title: label,
+            onClick: function() {
+              props.onSelect(tone);
+            }
+          }, [
+            h("span", { key: "dot", className: "wbdm-dot " + tone, "aria-hidden": "true" }),
+            props.labels === false ? null : h("span", { key: "text", className: "wbdm-tone-text" }, label)
+          ]);
+        })
       );
     }
-    module2.exports = LibraryView;
+    function NumberInput(props) {
+      var h = props.h;
+      return h(NF.NumberField, {
+        h: props.h,
+        lang: props.lang,
+        value: props.value === "" ? null : props.value,
+        min: props.min,
+        max: props.max,
+        integer: props.integer !== false,
+        step: props.step,
+        hint: false,
+        unit: props.unit,
+        placeholder: props.t.followGlobal,
+        ariaLabel: props.label,
+        className: props.className,
+        onCommit: function(next) {
+          props.onPatch(props.field, next === null || next === void 0 ? "" : String(next));
+        }
+      });
+    }
+    function SelectInput(props) {
+      var h = props.h;
+      return h(DS.Select, {
+        h: props.h,
+        value: props.value,
+        options: props.options,
+        placeholder: props.t.followGlobal,
+        className: props.className,
+        onChange: function(event) {
+          var raw = event && event.target ? event.target.value : event;
+          props.onPatch(props.field, raw === void 0 || raw === null ? "" : String(raw));
+        }
+      });
+    }
+    function StyleStrip(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var draft = props.draft || {};
+      return h("div", { className: "wbdm-strip" }, [
+        h(ToneChips, { key: "tone", h, t, value: draft.tone, labels: props.toneLabels, onSelect: function(tone) {
+          props.onPatch("tone", tone);
+        } }),
+        h("div", { key: "num", className: "wbdm-strip-num" }, [
+          h("span", { key: "l", className: "wbdm-strip-label" }, t.fontSize || "\u5B57\u53F7"),
+          h(NumberInput, {
+            key: "f",
+            h,
+            t,
+            lang: props.lang,
+            field: "fontSize",
+            value: draft.fontSize,
+            min: storeMod.LIMITS.fontSize.min,
+            max: storeMod.LIMITS.fontSize.max,
+            unit: t.unitPx,
+            label: t.fontSize,
+            onPatch: props.onPatch,
+            className: "wbdm-num-sm"
+          })
+        ]),
+        props.speed ? h("div", { key: "speed", className: "wbdm-strip-num" }, [
+          h("span", { key: "l", className: "wbdm-strip-label" }, t.speed || "\u901F\u5EA6"),
+          h(NumberInput, {
+            key: "s",
+            h,
+            t,
+            lang: props.lang,
+            field: "speed",
+            value: draft.speed,
+            min: storeMod.LIMITS.speed.min,
+            max: storeMod.LIMITS.speed.max,
+            unit: t.unitSpeed,
+            label: t.speed,
+            onPatch: props.onPatch,
+            className: "wbdm-num-sm"
+          })
+        ]) : null,
+        h("div", { key: "card", className: "wbdm-strip-card" }, [
+          h("span", { key: "l", className: "wbdm-strip-label" }, draft.card === false ? t.cardOff || "\u7EAF\u6587\u5B57" : t.cardOn || "\u5361\u7247"),
+          h(SW.Switch, {
+            key: "s",
+            h,
+            checked: draft.card !== false,
+            ariaLabel: t.card || "\u80CC\u666F",
+            onChange: function(next) {
+              props.onPatch("card", next);
+            }
+          })
+        ]),
+        props.onMore ? h("button", { key: "more", type: "button", className: "wbdm-btn ghost wbdm-strip-more", onClick: props.onMore }, t.moreStyle || "\u66F4\u591A\u6837\u5F0F") : null
+      ]);
+    }
+    function MoreFields(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var draft = props.draft || {};
+      return h("div", { className: "wbdm-fields" + (props.columns === 2 ? " is-two" : "") }, [
+        h(
+          Field,
+          { key: "speed", h, label: t.speed || "\u901F\u5EA6" },
+          h(NumberInput, {
+            h,
+            t,
+            lang: props.lang,
+            field: "speed",
+            value: draft.speed,
+            min: storeMod.LIMITS.speed.min,
+            max: storeMod.LIMITS.speed.max,
+            unit: t.unitSpeed,
+            label: t.speed,
+            onPatch: props.onPatch
+          })
+        ),
+        h(
+          Field,
+          { key: "opacity", h, label: t.opacity || "\u4E0D\u900F\u660E\u5EA6" },
+          h(NumberInput, {
+            h,
+            t,
+            lang: props.lang,
+            field: "opacity",
+            value: draft.opacity,
+            min: storeMod.LIMITS.opacity.min,
+            max: storeMod.LIMITS.opacity.max,
+            step: 0.05,
+            integer: false,
+            label: t.opacity,
+            onPatch: props.onPatch
+          })
+        ),
+        h(
+          Field,
+          { key: "weight", h, label: t.weight || "\u5B57\u91CD" },
+          h(SelectInput, {
+            h,
+            t,
+            field: "fontWeight",
+            value: draft.fontWeight,
+            onPatch: props.onPatch,
+            options: [{ value: "", label: t.followGlobal }].concat(storeMod.WEIGHTS.map(function(w) {
+              return { value: String(w), label: t.weights && t.weights[w] || String(w) };
+            }))
+          })
+        ),
+        h(
+          Field,
+          { key: "family", h, label: t.family || "\u5B57\u4F53" },
+          h(SelectInput, {
+            h,
+            t,
+            field: "fontFamily",
+            value: draft.fontFamily,
+            onPatch: props.onPatch,
+            options: storeMod.FAMILIES.map(function(key) {
+              return { value: key, label: t.families && t.families[key] || key || t.followGlobal };
+            })
+          })
+        ),
+        h(
+          Field,
+          { key: "band", h, label: t.band || "\u6CF3\u9053\u533A\u57DF", hint: t.bandHint },
+          h(SelectInput, {
+            h,
+            t,
+            field: "band",
+            value: draft.band,
+            onPatch: props.onPatch,
+            options: storeMod.BANDS.map(function(key) {
+              return { value: key, label: t.bands && t.bands[key] || key || t.followGlobal };
+            })
+          })
+        ),
+        h(
+          Field,
+          { key: "prefix", h, label: t.prefix || "\u524D\u7F00", hint: t.prefixHint },
+          h("input", {
+            className: "wbdm-input",
+            type: "text",
+            maxLength: 8,
+            value: draft.prefix || "",
+            placeholder: t.prefixHint,
+            onChange: function(event) {
+              props.onPatch("prefix", event.target.value);
+            }
+          })
+        ),
+        h(
+          Field,
+          { key: "chance", h, label: t.chance || "\u51FA\u73B0\u6743\u91CD", hint: t.chanceHint },
+          h(NumberInput, {
+            h,
+            t,
+            lang: props.lang,
+            field: "chance",
+            value: draft.chance,
+            min: storeMod.LIMITS.chance.min,
+            max: storeMod.LIMITS.chance.max,
+            label: t.chance,
+            onPatch: props.onPatch
+          })
+        )
+      ]);
+    }
+    function ContentField(props) {
+      var h = props.h;
+      var t = props.t || {};
+      var draft = props.draft || {};
+      var len = String(draft.body || "").length;
+      return h(
+        Field,
+        { h, label: t.sectionContent || "\u5185\u5BB9", hint: t.charLimit },
+        h("div", { className: "wbdm-content" }, [
+          h("textarea", {
+            key: "ta",
+            className: "wbdm-textarea",
+            value: draft.body || "",
+            maxLength: storeMod.MAX_BODY,
+            rows: props.rows || 2,
+            placeholder: t.addPlaceholder,
+            "aria-label": t.sectionContent || "\u5185\u5BB9",
+            onChange: function(event) {
+              props.onPatch("body", event.target.value);
+            }
+          }),
+          h("span", { key: "n", className: "wbdm-counter" }, len + "/" + storeMod.MAX_BODY)
+        ])
+      );
+    }
+    module2.exports = {
+      Field,
+      ToneChips,
+      NumberInput,
+      SelectInput,
+      StyleStrip,
+      MoreFields,
+      ContentField
+    };
+  }
+});
+
+// packages/addons/danmaku/client/library/panels.cjs
+var require_panels = __commonJS({
+  "packages/addons/danmaku/client/library/panels.cjs"(exports2, module2) {
+    "use strict";
+    var SP = require_state_panel();
+    var storeMod = require_store();
+    var form = require_form();
+    var copy = require_copy();
+    function footRow(h, children) {
+      return h("div", { className: "wbdm-panel-foot" }, children);
+    }
+    function choiceRow(h, label, options, value, onPick) {
+      return h("div", { className: "wbdm-choice" }, [
+        h("span", { key: "l", className: "wbdm-choice-label" }, label),
+        h("div", { key: "o", className: "wbdm-choice-opts" }, options.map(function(option) {
+          return h("button", {
+            key: option.value === "" ? "all" : option.value,
+            type: "button",
+            className: "wbdm-choice-btn" + (String(value) === String(option.value) ? " on" : ""),
+            "aria-pressed": String(value) === String(option.value) ? "true" : "false",
+            onClick: function() {
+              onPick(option.value);
+            }
+          }, option.label);
+        }))
+      ]);
+    }
+    function filterPanel(ctx) {
+      var h = ctx.h;
+      var React2 = ctx.React;
+      var t = ctx.t || {};
+      var store = ctx.store;
+      return {
+        id: "filter",
+        kind: "bottom",
+        title: t.filterTitle || "\u7B5B\u9009\u5F39\u5E55",
+        height: "62%",
+        render: function(panel) {
+          var state = store.state;
+          var f = state.filter;
+          var count = store.visibleRows().length;
+          var tones = [{ value: "", label: t.modeAll || "\u5168\u90E8" }].concat(storeMod.TONES.map(function(tone) {
+            return { value: tone, label: t.tones && t.tones[tone] || tone };
+          }));
+          var bands = [{ value: "", label: t.modeAll || "\u5168\u90E8" }].concat(storeMod.BANDS.filter(Boolean).map(function(band) {
+            return { value: band, label: t.bands && t.bands[band] || band };
+          }));
+          return [
+            h("div", { key: "kw", className: "wbdm-panel-sec" }, [
+              h("label", { key: "l", className: "wbdm-label", htmlFor: "wbdm-filter-kw" }, t.filterKeyword || "\u5173\u952E\u8BCD"),
+              h("input", {
+                key: "i",
+                id: "wbdm-filter-kw",
+                className: "wbdm-input",
+                type: "search",
+                value: f.keyword || "",
+                placeholder: t.filterKeywordHint || "\u6309\u5185\u5BB9\u641C\u7D22",
+                onChange: function(event) {
+                  store.setFilter({ keyword: event.target.value });
+                }
+              })
+            ]),
+            h(
+              "div",
+              { key: "mode", className: "wbdm-panel-sec" },
+              choiceRow(h, t.filterMode || "\u72B6\u6001", [
+                { value: "all", label: t.modeAll || "\u5168\u90E8" },
+                { value: "enabled", label: t.modeOn || "\u542F\u7528" },
+                { value: "paused", label: t.modeOff || "\u6682\u505C" }
+              ], f.mode || "all", function(next) {
+                store.setFilter({ mode: next });
+              })
+            ),
+            h(
+              "div",
+              { key: "tone", className: "wbdm-panel-sec" },
+              choiceRow(h, t.filterTone || "\u989C\u8272", tones, f.tone || "", function(next) {
+                store.setFilter({ tone: next });
+              })
+            ),
+            h(
+              "div",
+              { key: "band", className: "wbdm-panel-sec" },
+              choiceRow(h, t.filterBand || "\u6CF3\u9053", bands, f.band || "", function(next) {
+                store.setFilter({ band: next });
+              })
+            ),
+            h("div", { key: "foot", className: "wbdm-panel-actions" }, [
+              h("button", {
+                key: "reset",
+                type: "button",
+                className: "wbdm-btn ghost",
+                onClick: function() {
+                  store.resetFilter();
+                }
+              }, t.filterReset || "\u91CD\u7F6E"),
+              h("button", {
+                key: "view",
+                type: "button",
+                className: "wbdm-btn primary",
+                onClick: function() {
+                  store.setPage(1);
+                  panel.close();
+                }
+              }, copy.fmt(t.filterView || "\u67E5\u770B {n} \u6761", { n: count }))
+            ])
+          ];
+        }
+      };
+    }
+    function stylePanel(ctx) {
+      var h = ctx.h;
+      var React2 = ctx.React;
+      var t = ctx.t || {};
+      var store = ctx.store;
+      return {
+        id: "style",
+        kind: "bottom",
+        title: t.moreStyle || "\u66F4\u591A\u6837\u5F0F",
+        subtitle: t.moreTitle || "\u6539\u5B8C\u7ACB\u5373\u5728\u9884\u89C8\u533A\u751F\u6548",
+        height: "87%",
+        render: function() {
+          return h("div", { className: "wbdm-panel-sec" }, h(form.MoreFields, {
+            h,
+            t,
+            lang: store.state.lang,
+            draft: store.state.draft,
+            columns: 2,
+            onPatch: function(field, value) {
+              store.patch(field, value);
+            }
+          }));
+        }
+      };
+    }
+    function morePanel(ctx) {
+      var h = ctx.h;
+      var React2 = ctx.React;
+      var t = ctx.t || {};
+      var store = ctx.store;
+      return {
+        id: "more",
+        kind: "bottom",
+        title: t.more || "\u66F4\u591A",
+        height: "half",
+        render: function(panel) {
+          var state = store.state;
+          var sorts = [
+            { value: "order", label: t.sortOrder || "\u5E93\u987A\u5E8F" },
+            { value: "recent", label: t.sortRecent || "\u6700\u8FD1\u521B\u5EFA" },
+            { value: "text", label: t.sortText || "\u6309\u6587\u672C" }
+          ];
+          return [
+            h(
+              "div",
+              { key: "sort", className: "wbdm-panel-sec" },
+              choiceRow(h, t.sortTitle || "\u6392\u5E8F", sorts, state.sort || "order", function(next) {
+                store.setSort(next);
+              })
+            ),
+            h("div", { key: "rows", className: "wbdm-panel-list" }, [
+              h("button", {
+                key: "sel",
+                type: "button",
+                className: "wbdm-panel-row",
+                onClick: function() {
+                  panel.close();
+                  store.enterSelect();
+                }
+              }, t.selectMode || "\u9009\u62E9\u6A21\u5F0F"),
+              h("button", {
+                key: "imp",
+                type: "button",
+                className: "wbdm-panel-row",
+                onClick: function() {
+                  panel.close();
+                  ctx.onImport();
+                }
+              }, t.importTitle || "\u6279\u91CF\u5BFC\u5165"),
+              h("button", {
+                key: "ref",
+                type: "button",
+                className: "wbdm-panel-row",
+                onClick: function() {
+                  panel.close();
+                  store.refresh();
+                }
+              }, t.refresh || "\u5237\u65B0\u5217\u8868")
+            ]),
+            h("p", { key: "hint", className: "wbdm-hint-line" }, t.desktopStatus || "")
+          ];
+        }
+      };
+    }
+    function importPanel(ctx) {
+      var h = ctx.h;
+      var React2 = ctx.React;
+      var t = ctx.t || {};
+      var store = ctx.store;
+      return {
+        id: "import",
+        kind: "full",
+        hideBase: true,
+        title: t.importTitle || "\u6279\u91CF\u5BFC\u5165",
+        subtitle: t.importHint || "\u4E00\u884C\u4E00\u6761\uFF0C\u5BFC\u5165\u524D\u4F1A\u5148\u6821\u9A8C",
+        render: function(panel) {
+          var draft = React2.useState("");
+          var text = draft[0];
+          var setText = draft[1];
+          var busy = React2.useState(false);
+          var parsed = store.parseImport(text);
+          return [
+            h("div", { key: "body", className: "wbdm-import" }, [
+              h("textarea", {
+                key: "ta",
+                className: "wbdm-textarea wbdm-import-area",
+                value: text,
+                rows: 8,
+                placeholder: t.importPlaceholder || "\u4E00\u884C\u4E00\u6761\u5F39\u5E55",
+                "aria-label": t.importTitle || "\u6279\u91CF\u5BFC\u5165",
+                onChange: function(event) {
+                  setText(event.target.value);
+                }
+              }),
+              h(
+                "div",
+                { key: "sum", className: "wbdm-import-sum" },
+                copy.fmt(t.importPreview || "\u53EF\u5BFC\u5165 {n} \u6761", { n: parsed.records.length })
+              ),
+              parsed.errors.length ? h("ul", { key: "err", className: "wbdm-import-errs", role: "alert" }, parsed.errors.slice(0, 12).map(function(item) {
+                return h("li", { key: item.line + item.text }, item.text);
+              })) : null,
+              !parsed.records.length && !parsed.errors.length ? h(SP.StatePanel, {
+                key: "empty",
+                h,
+                React: React2,
+                kind: "empty",
+                lang: store.state.lang,
+                title: t.importEmpty || "\u8FD8\u6CA1\u6709\u5185\u5BB9",
+                description: t.importHint || "\u4E00\u884C\u4E00\u6761\uFF0C\u5BFC\u5165\u524D\u4F1A\u5148\u6821\u9A8C"
+              }) : null
+            ]),
+            h("div", { key: "foot", className: "wbdm-panel-actions" }, [
+              h("button", {
+                key: "back",
+                type: "button",
+                className: "wbdm-btn ghost",
+                onClick: function() {
+                  panel.close();
+                }
+              }, t.back || "\u8FD4\u56DE"),
+              h("button", {
+                key: "go",
+                type: "button",
+                className: "wbdm-btn primary",
+                disabled: !parsed.records.length || busy[0] ? true : void 0,
+                onClick: function() {
+                  busy[1](true);
+                  store.commitImport(parsed.records).then(function(ok) {
+                    busy[1](false);
+                    if (ok) panel.close();
+                  });
+                }
+              }, busy[0] ? t.saving || "\u5BFC\u5165\u4E2D\u2026" : copy.fmt(t.importConfirm || "\u5BFC\u5165 {n} \u6761", { n: parsed.records.length }))
+            ])
+          ];
+        }
+      };
+    }
+    module2.exports = {
+      filterPanel,
+      stylePanel,
+      morePanel,
+      importPanel,
+      footRow,
+      choiceRow
+    };
+  }
+});
+
+// packages/addons/danmaku/client/library/shell.cjs
+var require_shell = __commonJS({
+  "packages/addons/danmaku/client/library/shell.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var panelHost = require_panel_host();
+    var quickMenu = require_quick_menu();
+    var SW = require_switch();
+    var SB = require_sticky_bar();
+    var copy = require_copy();
+    var I = require_icons2();
+    var storeMod = require_store();
+    var parts = require_parts();
+    var panels = require_panels();
+    var form = require_form();
+    var preview = require_preview();
+    function densityOf(variant) {
+      return variant === "wide" ? "D3" : "D2";
+    }
+    function LibraryScreen(props) {
+      var store = storeMod.useLibrary(React2, { api: props.api, lang: props.lang });
+      var state = store.state;
+      var t = copy.pick(state.lang);
+      var variant = props.variant || "wide";
+      var menu = React2.useState(null);
+      var previewOf = store.previewOf();
+      function openFilter() {
+        store.panels.push(panels.filterPanel({ h, React: React2, t, store }));
+      }
+      function openStyle() {
+        store.panels.push(panels.stylePanel({ h, React: React2, t, store }));
+      }
+      function openImport() {
+        store.panels.push(panels.importPanel({ h, React: React2, t, store }));
+      }
+      function openMore() {
+        store.panels.push(panels.morePanel({
+          h,
+          React: React2,
+          t,
+          store,
+          onImport: openImport
+        }));
+      }
+      function openMenu(row, point) {
+        menu[1]({ row, point: point || {} });
+      }
+      function switchOf(row) {
+        if (state.selecting) return null;
+        return h(SW.Switch, {
+          h,
+          checked: row.enabled !== false,
+          ariaLabel: (row.enabled !== false ? t.disable : t.enable) || "\u542F\u7528",
+          onChange: function() {
+            store.toggle(row.id);
+          }
+        });
+      }
+      var ctx = {
+        h,
+        React: React2,
+        t,
+        store,
+        state,
+        variant,
+        density: densityOf(variant),
+        openFilter,
+        openStyle,
+        openMore,
+        openImport,
+        openMenu,
+        switchOf,
+        /** 顶栏：窄档把标题缩短成「弹幕」。 */
+        top: function(title) {
+          return h(parts.TopBar, {
+            h,
+            t: title ? Object.assign({}, t, { title }) : t,
+            store,
+            onFilter: openFilter,
+            onMore: openMore
+          });
+        },
+        errBar: function() {
+          return h(parts.ErrorBar, { h, t, store });
+        },
+        list: function(density, pull) {
+          return h(parts.ListPane, {
+            h,
+            React: React2,
+            t,
+            store,
+            density: density || densityOf(variant),
+            pull,
+            pullDisabled: state.busy,
+            errorBar: h(parts.ErrorBar, { h, t, store }),
+            onLongPress: openMenu,
+            switchOf
+          });
+        },
+        selectionBar: function() {
+          return h(parts.SelectBar, { h, t, store });
+        },
+        send: function(flow) {
+          return h(parts.SendBar, { h, t, store, flow });
+        },
+        preview: function(opts) {
+          var options = opts || {};
+          return h(preview.PreviewPane, {
+            h,
+            t,
+            style: previewOf.style,
+            body: previewOf.body,
+            height: options.height,
+            foldable: options.foldable,
+            open: state.previewOpen,
+            onToggle: function() {
+              store.togglePreview();
+            },
+            foldableLabel: t.previewCollapsed
+          });
+        },
+        strip: function(opts) {
+          return h(form.StyleStrip, {
+            h,
+            t,
+            lang: state.lang,
+            draft: state.draft,
+            onPatch: function(field, value) {
+              store.patch(field, value);
+            },
+            speed: Boolean(opts && opts.speed),
+            onMore: (opts && opts.more) === false ? null : openStyle
+          });
+        },
+        fields: function(columns) {
+          return h(form.MoreFields, {
+            h,
+            t,
+            lang: state.lang,
+            draft: state.draft,
+            columns,
+            onPatch: function(field, value) {
+              store.patch(field, value);
+            }
+          });
+        },
+        content: function(rows) {
+          return h(form.ContentField, {
+            h,
+            t,
+            draft: state.draft,
+            rows,
+            onPatch: function(field, value) {
+              store.patch(field, value);
+            }
+          });
+        },
+        offline: function() {
+          return h(parts.OfflineNotice, { h, React: React2, t, store });
+        },
+        toast: function() {
+          return h(parts.Toast, { h, store });
+        }
+      };
+      var menuNode = menu[0] ? h(quickMenu.QuickMenu, {
+        h,
+        React: React2,
+        x: menu[0].point && menu[0].point.clientX,
+        y: menu[0].point && menu[0].point.clientY,
+        label: t.rowTitle || "\u5F39\u5E55\u64CD\u4F5C",
+        items: [
+          { key: "edit", label: t.edit, icon: function() {
+            return I.Icon({ name: "pencil", size: 15 });
+          }, onSelect: function() {
+            store.select(menu[0].row.id);
+          } },
+          { key: "copy-text", label: t.copyText, icon: function() {
+            return I.Icon({ name: "copy", size: 15 });
+          }, onSelect: function() {
+            store.copyText(menu[0].row.id);
+          } },
+          { key: "copy-style", label: t.copyStyle, icon: function() {
+            return I.Icon({ name: "check", size: 15 });
+          }, onSelect: function() {
+            store.copyStyle(menu[0].row.id);
+          } },
+          { key: "up", label: t.moveUp, icon: function() {
+            return I.Icon({ name: "arrow-up", size: 15 });
+          }, onSelect: function() {
+            store.move(menu[0].row.id, -1);
+          } },
+          { key: "down", label: t.moveDown, icon: function() {
+            return I.Icon({ name: "arrow-down", size: 15 });
+          }, onSelect: function() {
+            store.move(menu[0].row.id, 1);
+          } },
+          {
+            key: "remove",
+            label: t.remove,
+            tone: "danger",
+            icon: function() {
+              return I.Icon({ name: "trash-2", size: 15 });
+            },
+            confirm: { text: t.confirmRemove },
+            onSelect: function() {
+              store.remove(menu[0].row.id);
+            }
+          }
+        ],
+        onClose: function() {
+          menu[1](null);
+        }
+      }) : null;
+      return h("div", { className: "wbdm wbdm-v-" + variant, "data-variant": variant }, [
+        h(panelHost.PanelHost, { key: "host", h, React: React2, store: store.panels }, props.layout(ctx)),
+        menuNode,
+        ctx.toast()
+      ]);
+    }
+    module2.exports = {
+      LibraryScreen,
+      densityOf,
+      spacerStyle: SB.spacerStyle
+    };
+  }
+});
+
+// packages/addons/danmaku/client/library/shells/wide.cjs
+var require_wide = __commonJS({
+  "packages/addons/danmaku/client/library/shells/wide.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var shell = require_shell();
+    function WideLayout(ctx) {
+      return h("div", { className: "wbdm-screen wbdm-wide" }, [
+        h("div", { key: "head", className: "wbdm-head" }, ctx.top()),
+        h("div", { key: "two", className: "wbdm-two" }, [
+          h("div", { key: "left", className: "wbdm-col wbdm-col-list" }, ctx.list("D3", false)),
+          h("div", { key: "right", className: "wbdm-col wbdm-col-edit" }, [
+            h("div", { key: "pv", className: "wbdm-edit-pv" }, ctx.preview({ height: 160, foldable: false })),
+            h("div", { key: "form", className: "wbdm-edit" }, [ctx.content(2), ctx.strip()]),
+            h("div", { key: "fields", className: "wbdm-edit-fields" }, ctx.fields(2)),
+            h(
+              "div",
+              { key: "bar", className: "wbdm-edit-bar" },
+              ctx.state.selecting ? ctx.selectionBar() : ctx.send("inline")
+            )
+          ])
+        ])
+      ]);
+    }
+    function DanmakuLibraryWide2(props) {
+      return h(shell.LibraryScreen, Object.assign({}, props, { variant: "wide", layout: WideLayout }));
+    }
+    module2.exports = DanmakuLibraryWide2;
+  }
+});
+
+// packages/addons/danmaku/client/library/shells/pad.cjs
+var require_pad = __commonJS({
+  "packages/addons/danmaku/client/library/shells/pad.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var shell = require_shell();
+    function PadLayout(ctx) {
+      return h("div", { className: "wbdm-screen wbdm-pad" }, [
+        h("div", { key: "head", className: "wbdm-head" }, ctx.top()),
+        h("div", { key: "two", className: "wbdm-two" }, [
+          h("div", { key: "left", className: "wbdm-col wbdm-col-list" }, ctx.list("D2", true)),
+          h("div", { key: "right", className: "wbdm-col wbdm-col-edit" }, [
+            h("div", { key: "pv", className: "wbdm-edit-pv" }, ctx.preview({ height: 120, foldable: false })),
+            h("div", { key: "form", className: "wbdm-edit" }, [ctx.content(2), ctx.strip({ more: false })]),
+            h("div", { key: "fields", className: "wbdm-edit-fields" }, ctx.fields(1)),
+            h(
+              "div",
+              { key: "bar", className: "wbdm-edit-bar" },
+              ctx.state.selecting ? ctx.selectionBar() : ctx.send("inline")
+            )
+          ])
+        ])
+      ]);
+    }
+    function DanmakuLibraryPad2(props) {
+      return h(shell.LibraryScreen, Object.assign({}, props, { variant: "pad", layout: PadLayout }));
+    }
+    module2.exports = DanmakuLibraryPad2;
+  }
+});
+
+// packages/addons/danmaku/client/library/shells/compact.cjs
+var require_compact = __commonJS({
+  "packages/addons/danmaku/client/library/shells/compact.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var shell = require_shell();
+    function CompactLayout(ctx) {
+      return h("div", { className: "wbdm-screen wbdm-compact" }, [
+        h("div", { key: "head", className: "wbdm-head" }, [
+          ctx.top(),
+          ctx.offline()
+        ]),
+        h("div", { key: "pv", className: "wbdm-pv-wrap" }, ctx.preview({ height: 120, foldable: false })),
+        h("div", { key: "strip", className: "wbdm-strip-wrap" }, ctx.strip({ speed: true })),
+        h("div", { key: "body", className: "wbdm-body" }, ctx.list("D2", true)),
+        h(
+          "div",
+          { key: "bar", className: "wbdm-bar" },
+          ctx.state.selecting ? ctx.selectionBar() : ctx.send("fixed")
+        )
+      ]);
+    }
+    function DanmakuLibraryCompact2(props) {
+      return h(shell.LibraryScreen, Object.assign({}, props, { variant: "compact", layout: CompactLayout }));
+    }
+    module2.exports = DanmakuLibraryCompact2;
+  }
+});
+
+// packages/addons/danmaku/client/library/shells/narrow.cjs
+var require_narrow = __commonJS({
+  "packages/addons/danmaku/client/library/shells/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h = React2.createElement;
+    var shell = require_shell();
+    function NarrowLayout(ctx) {
+      var t = ctx.t;
+      return h("div", { className: "wbdm-screen wbdm-narrow" }, [
+        h("div", { key: "head", className: "wbdm-head" }, [
+          ctx.top(t.titleShort),
+          ctx.offline()
+        ]),
+        h("div", { key: "pv", className: "wbdm-pv-wrap" }, ctx.preview({ height: 96, foldable: true })),
+        h("div", { key: "strip", className: "wbdm-strip-wrap" }, ctx.strip()),
+        h("div", { key: "body", className: "wbdm-body" }, ctx.list("D2", true)),
+        h(
+          "div",
+          { key: "bar", className: "wbdm-bar" },
+          ctx.state.selecting ? ctx.selectionBar() : ctx.send("fixed")
+        )
+      ]);
+    }
+    function DanmakuLibraryNarrow2(props) {
+      return h(shell.LibraryScreen, Object.assign({}, props, { variant: "narrow", layout: NarrowLayout }));
+    }
+    module2.exports = DanmakuLibraryNarrow2;
   }
 });
 
@@ -2645,6 +4392,10 @@ function hasAddon(host) {
   }
   return false;
 }
+var DanmakuLibraryWide = require_wide();
+var DanmakuLibraryPad = require_pad();
+var DanmakuLibraryCompact = require_compact();
+var DanmakuLibraryNarrow = require_narrow();
 var icons = {
   megaphone: GLYPHS["megaphone"],
   list: GLYPHS["list"],
@@ -2663,14 +4414,20 @@ function definition() {
   var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.15",
+    version: "0.4.16",
     icon: tab("megaphone"),
     views: [
       {
         id: "library",
         icon: tab("list"),
         title: { zh: "\u5F39\u5E55\u5E93", en: "Library" },
-        component: require_library()
+        // 兜底 component = 最宽档（未命中 display 时用它，≥900 也是它）。
+        component: DanmakuLibraryWide,
+        display: [
+          { id: "pad", when: { maxWidth: 899 }, component: DanmakuLibraryPad },
+          { id: "compact", when: { maxWidth: 759 }, component: DanmakuLibraryCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: DanmakuLibraryNarrow }
+        ]
       }
     ]
   };
