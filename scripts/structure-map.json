@@ -472,6 +472,9 @@
       "generated": [],
       "files": {
         "client.src.cjs": "client.src.cjs",
+        "config.cjs": "views/config.cjs",
+        "inbox.cjs": "views/inbox.cjs",
+        "stats.cjs": "views/stats.cjs",
         "views/inbox/store.cjs": "views/inbox/store.cjs",
         "views/inbox/parts.cjs": "views/inbox/parts.cjs",
         "views/inbox/narrow.cjs": "views/inbox/narrow.cjs",
@@ -486,7 +489,6 @@
         "views/stats/narrow.cjs": "views/stats/narrow.cjs",
         "views/stats/compact.cjs": "views/stats/compact.cjs",
         "views/stats/mid.cjs": "views/stats/mid.cjs",
-        "config.cjs": "views/config.cjs",
         "copy.cjs": "ui/copy.cjs",
         "icons.cjs": "ui/icons.cjs",
         "styles.cjs": "ui/styles.cjs",

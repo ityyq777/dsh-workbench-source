@@ -125,6 +125,216 @@
       "variant": "narrow"
     }
   ],
+  "connector/stats": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "connector/sources": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "connector/items": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "connector/runs": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "connector/config": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "narrow"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
   "contacts/contacts": [
     {
       "device": "phone-portrait",
@@ -293,22 +503,64 @@
       "variant": "narrow"
     }
   ],
-  "mail/accounts": [
+  "danmaku/library": [
     {
       "device": "phone-portrait",
       "variant": "narrow"
     },
     {
       "device": "phone-landscape",
-      "variant": "default"
+      "variant": "pad"
     },
     {
       "device": "tablet-small-portrait",
-      "variant": "default"
+      "variant": "compact"
     },
     {
       "device": "tablet-portrait",
+      "variant": "pad"
+    },
+    {
+      "device": "tablet-landscape",
       "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "devtools/tools": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
     },
     {
       "device": "tablet-landscape",
@@ -378,6 +630,132 @@
     }
   ],
   "mail/compose": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "mail/accounts": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "message/stats": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "message/inbox": [
     {
       "device": "phone-portrait",
       "variant": "narrow"
@@ -713,6 +1091,48 @@
       "variant": "narrow"
     }
   ],
+  "tags/tags": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "mid"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
   "tasks/stats": [
     {
       "device": "phone-portrait",
@@ -791,6 +1211,90 @@
     {
       "device": "desktop-short",
       "variant": "short"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "tasks/timeline": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "tasks/workspace": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
     },
     {
       "device": "phone-small",
@@ -935,258 +1439,6 @@
     {
       "device": "tablet-small-portrait",
       "variant": "mid"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "mid"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "narrow"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "narrow"
-    }
-  ],
-  "message/stats": [
-    {
-      "device": "phone-portrait",
-      "variant": "narrow"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "mid"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "mid"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "narrow"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "narrow"
-    }
-  ],
-  "message/inbox": [
-    {
-      "device": "phone-portrait",
-      "variant": "narrow"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "mid"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "mid"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "narrow"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "narrow"
-    }
-  ],
-  "tags/tags": [
-    {
-      "device": "phone-portrait",
-      "variant": "narrow"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "mid"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "mid"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "narrow"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "narrow"
-    }
-  ],
-  "tasks/timeline": [
-    {
-      "device": "phone-portrait",
-      "variant": "narrow"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "narrow"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "narrow"
-    }
-  ],
-  "tasks/workspace": [
-    {
-      "device": "phone-portrait",
-      "variant": "narrow"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "default"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "narrow"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "default"
-    },
-    {
-      "device": "phone-small",
-      "variant": "narrow"
-    }
-  ],
-  "devtools/tools": [
-    {
-      "device": "phone-portrait",
-      "variant": "narrow"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "mid"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "compact"
     },
     {
       "device": "tablet-portrait",

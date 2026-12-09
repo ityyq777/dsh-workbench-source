@@ -13,6 +13,7 @@ const Compact = require(path.join(root, "packages/addons/mail/client/views/shell
 const Narrow = require(path.join(root, "packages/addons/mail/client/views/shell/narrow.cjs"));
 const common = require(path.join(root, "packages/addons/mail/client/ui/common.cjs"));
 const Query = require(path.join(root, "packages/addons/lib/client/query.cjs"));
+const ConversationList = require(path.join(root, "packages/addons/mail/client/views/shell/conversation.cjs")).ConversationList;
 
 const items = [1, 2].map((i) => ({ id: "m" + i, uid: i, subject: "S" + i, accountId: "a", mailbox: "INBOX", flags: "", fromName: "Alice", from: "a@test", accountName: "工作邮箱", dateAt: new Date(2026, 9, 20 - i, 9).getTime() }));
 
@@ -86,8 +87,10 @@ test("紧凑档壳：屏 + 面板栈，左栏进抽屉，行仍带摘要", () =>
     assert.equal(byClass(bar, "wbmlc-search").length, 0, "搜索框不该常驻顶栏，进抽屉");
     assert.equal(byClass(bar, "wbmlc-folder").length, 1, "顶栏左侧只有一个文件夹入口");
     assert.equal(byClass(bar, "wbmlc-icon").length, 2, "顶栏右侧只有搜索与更多两个图标");
-    assert.equal(byClass(tree, "wbml-row-slim").length, 0, "紧凑档不用瘦行");
-    assert.equal(byClass(tree, "wbml-snippet").length, 2, "紧凑档还放得下摘要");
+    const list = walk(tree).find((n) => n.type === ConversationList);
+    assert.ok(list, "紧凑档列表交给会话行");
+    assert.equal(list.props.m.items.length, 2, "两封都在");
+    assert.equal(list.props.preview, true, "紧凑档还放得下摘要");
     // 未读筛选仍在，只是搬进了「文件夹与筛选」抽屉里。
     byClass(bar, "wbmlc-folder")[0].props.onClick();
     const host = walk(tree).find((n) => n.props && n.props.store && typeof n.props.store.push === "function");
@@ -105,7 +108,7 @@ test("紧凑档壳：屏 + 面板栈，左栏进抽屉，行仍带摘要", () =>
   }
 });
 
-test("窄档壳：与紧凑档同一套屏结构，但列表换成一行一封的瘦行", () => {
+test("窄档壳：单列单页，行是头像 + 两行主题的会话行", () => {
   const env = harness({});
   try {
     const tree = env.render(Narrow);
@@ -113,8 +116,11 @@ test("窄档壳：与紧凑档同一套屏结构，但列表换成一行一封�
     assert.equal(screen.props["data-wb-layout"], "narrow");
     assert.equal(byClass(tree, "wbml-shell-narrow").length, 1, "窄档挂自己的壳类");
     assert.equal(byClass(tree, "wbml-rail").length, 0);
-    assert.equal(byClass(tree, "wbml-row-slim").length, 2, "窄档每封邮件一行");
-    assert.equal(byClass(tree, "wbml-snippet").length, 0, "摘要回详情页，不塞进行内");
+    const list = walk(tree).find((n) => n.type === ConversationList);
+    assert.ok(list, "窄档列表交给会话行");
+    assert.equal(list.props.m.items.length, 2, "窄档每封邮件一行");
+    assert.equal(list.props.preview, false, "摘要回详情页，不塞进行内");
+    assert.equal(byClass(tree, "wbml-row-slim").length, 0, "瘦行已并入会话行");
     const bar = byClass(tree, "wbmlc-bar")[0];
     assert.equal(byClass(bar, "wbmlc-folder").length, 1);
     assert.equal(byClass(bar, "wbmlc-icon").length, 2);

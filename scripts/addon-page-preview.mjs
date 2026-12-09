@@ -50,6 +50,14 @@ function dayOffset(n) {
   return d.toISOString().slice(0, 10);
 }
 
+/** 日历事件的开始时间：按「今天±n 天 + 时:分」算，避免写死日期在预览里永远过期。 */
+function msAt(dayOff, hour, minute) {
+  const d = new Date();
+  d.setHours(hour || 9, minute || 0, 0, 0);
+  d.setDate(d.getDate() + dayOff);
+  return d.getTime();
+}
+
 /** tasks 的列表行：后端返回的字段很多，这里只给窄屏卡片与详情真正会读的那些。 */
 function taskRow(over) {
   var row = {
@@ -269,26 +277,17 @@ const SITE_STATS = {
   warnings: [],
 };
 
-/** 各插件的假数据：key 为 action 名，值是返回数据或函数。 */
-/** message 专用的时间戳：与日历的 msAt 语义一致，但独立定义，避免依赖别的改动。 */
-function msgAt(dayOff, hour, minute) {
-  const d = new Date();
-  d.setHours(hour || 9, minute || 0, 0, 0);
-  d.setDate(d.getDate() + dayOff);
-  return d.getTime();
-}
-
 /** message 预览数据：按查询参数过滤与分页的逻辑写在页面侧（rows 走 JSON 通道）。 */
 const MESSAGE_ROWS = [
-  { id: "m1", title: "构建完成：dsh-workbench 0.6.0", body: "全部 12 个插件的客户端产物已重新打包，共享层校验通过。详情见构建日志与 stage-release 输出。", level: "success", source: "host", audience: "user", read: true, createdAt: msgAt(0, 8, 0), attachments: [] },
-  { id: "m2", title: "备份失败：vault.db 被占用", body: "备份任务在 03:00 触发时发现目标文件被另一个进程占用，未写入任何字节。请检查是否有旧的备份进程未退出，然后手动重跑一次备份。", level: "error", source: "vault", audience: "user", read: false, createdAt: msgAt(0, 7, 0), attachments: [{ id: "a1", name: "backup-2026-12-09.log", size: 18400 }] },
-  { id: "m3", title: "站点巡检：3 个来源超时", body: "sites 巡检发现 3 个来源在 5 秒内未返回，已按重试策略再试一轮，其中 1 个恢复、2 个仍失败，请在站点页查看详情。", level: "warning", source: "sites", audience: "user", read: false, createdAt: msgAt(0, 6, 0), attachments: [] },
-  { id: "m4", title: "日报已生成", body: "12 月 8 日的工作日报已生成，共 8 条记录、4 条完成，用时 5.2 小时，可在统计页查看明细。", level: "info", source: "sites", audience: "user", read: true, createdAt: msgAt(-1, 18, 30), attachments: [] },
-  { id: "m5", title: "周报已生成", body: "本周周报已生成：新任务 12 条、完成 9 条、逾期 2 条，较上周完成率提升 6 个百分点。", level: "info", source: "sites", audience: "user", read: false, createdAt: msgAt(-1, 18, 0), attachments: [] },
-  { id: "m6", title: "新版本可用：0.13.2", body: "DSH 检测到新版本 0.13.2，本次更新修复了托盘菜单在 Windows 上的闪烁问题，建议空闲时重启升级。", level: "info", source: "host", audience: "user", read: true, createdAt: msgAt(-1, 10, 0), attachments: [] },
-  { id: "m7", title: "任务提醒：接口联调明天截止", body: "任务「接口联调：订单列表分页与筛选」明天到期，当前还差 2 个用例未跑完。", level: "warning", source: "tasks", audience: "user", read: true, createdAt: msgAt(-1, 9, 0), attachments: [] },
-  { id: "m8", title: "标签同步完成", body: "标签云同步完成，共 27 条引用、0 冲突。", level: "success", source: "tasks", audience: "user", read: true, createdAt: msgAt(-2, 16, 0), attachments: [] },
-  { id: "m9", title: "长文通知：窄屏重构评审纪要", body: "本次评审主要围绕三件事展开：\n\n一、展开即已读。收件箱不再提供「列表→详情」的必经路径，点开就地展开正文，展开这一次交互同时完成阅读标记；读全文面板只留给长文与带附件的例外。\n\n二、筛选进底面板。来源、级别与只看未读三个筛选项统一收进 bottom 面板，页面上不再保留第二行常驻工具条；顶栏只留图标入口，当前筛选生效时图标高亮。\n\n三、三档真实分化。≤519 单列通知流加常驻底条；520–759 组内放 4 条；760–899 恢复桌面双栏（列表列加阅读列）。四档壳互不相同，状态全部放在壳之上，换壳不重发请求。\n\n补充：stats 页同步收掉了常驻口径工具条，口径入口改为顶栏按钮加底面板，宽档保留分段控件。", level: "info", source: "host", audience: "user", read: false, createdAt: msgAt(-2, 2, 0), attachments: [{ id: "a2", name: "评审纪要.md", size: 8210 }] },
+  { id: "m1", title: "构建完成：dsh-workbench 0.6.0", body: "全部 12 个插件的客户端产物已重新打包，共享层校验通过。详情见构建日志与 stage-release 输出。", level: "success", source: "host", audience: "user", read: true, createdAt: msAt(0, 8, 0), attachments: [] },
+  { id: "m2", title: "备份失败：vault.db 被占用", body: "备份任务在 03:00 触发时发现目标文件被另一个进程占用，未写入任何字节。请检查是否有旧的备份进程未退出，然后手动重跑一次备份。", level: "error", source: "vault", audience: "user", read: false, createdAt: msAt(0, 7, 0), attachments: [{ id: "a1", name: "backup-2026-12-09.log", size: 18400 }] },
+  { id: "m3", title: "站点巡检：3 个来源超时", body: "sites 巡检发现 3 个来源在 5 秒内未返回，已按重试策略再试一轮，其中 1 个恢复、2 个仍失败，请在站点页查看详情。", level: "warning", source: "sites", audience: "user", read: false, createdAt: msAt(0, 6, 0), attachments: [] },
+  { id: "m4", title: "日报已生成", body: "12 月 8 日的工作日报已生成，共 8 条记录、4 条完成，用时 5.2 小时，可在统计页查看明细。", level: "info", source: "sites", audience: "user", read: true, createdAt: msAt(-1, 18, 30), attachments: [] },
+  { id: "m5", title: "周报已生成", body: "本周周报已生成：新任务 12 条、完成 9 条、逾期 2 条，较上周完成率提升 6 个百分点。", level: "info", source: "sites", audience: "user", read: false, createdAt: msAt(-1, 18, 0), attachments: [] },
+  { id: "m6", title: "新版本可用：0.13.2", body: "DSH 检测到新版本 0.13.2，本次更新修复了托盘菜单在 Windows 上的闪烁问题，建议空闲时重启升级。", level: "info", source: "host", audience: "user", read: true, createdAt: msAt(-1, 10, 0), attachments: [] },
+  { id: "m7", title: "任务提醒：接口联调明天截止", body: "任务「接口联调：订单列表分页与筛选」明天到期，当前还差 2 个用例未跑完。", level: "warning", source: "tasks", audience: "user", read: true, createdAt: msAt(-1, 9, 0), attachments: [] },
+  { id: "m8", title: "标签同步完成", body: "标签云同步完成，共 27 条引用、0 冲突。", level: "success", source: "tasks", audience: "user", read: true, createdAt: msAt(-2, 16, 0), attachments: [] },
+  { id: "m9", title: "长文通知：窄屏重构评审纪要", body: "本次评审主要围绕三件事展开：\n\n一、展开即已读。收件箱不再提供「列表→详情」的必经路径，点开就地展开正文，展开这一次交互同时完成阅读标记；读全文面板只留给长文与带附件的例外。\n\n二、筛选进底面板。来源、级别与只看未读三个筛选项统一收进 bottom 面板，页面上不再保留第二行常驻工具条；顶栏只留图标入口，当前筛选生效时图标高亮。\n\n三、三档真实分化。≤519 单列通知流加常驻底条；520–759 组内放 4 条；760–899 恢复桌面双栏（列表列加阅读列）。四档壳互不相同，状态全部放在壳之上，换壳不重发请求。\n\n补充：stats 页同步收掉了常驻口径工具条，口径入口改为顶栏按钮加底面板，宽档保留分段控件。", level: "info", source: "host", audience: "user", read: false, createdAt: msAt(-2, 2, 0), attachments: [{ id: "a2", name: "评审纪要.md", size: 8210 }] },
 ];
 
 /** message.list 的页面侧实现：与真接口一致地按未读/级别/来源/文本过滤并分页。 */
@@ -364,6 +363,20 @@ const TASK_STATS = {
   warnings: [],
 };
 const FIXTURES = {
+  // 弹幕库：四条覆盖颜色、卡片/纯文字、字号、前缀与超长文本，窄屏卡片与预览区都有内容可看。
+  danmaku: {
+    "danmaku.list": {
+      items: [
+        { id: "d1", body: "今晚八点开播，记得来", tone: "accent", enabled: true, card: true, fontSize: 24, speed: 150, opacity: 0.92, fontWeight: 600, fontFamily: "rounded", band: "full", prefix: "", chance: 1, sortOrder: 1, createdAt: "2026-12-01 10:00:00" },
+        { id: "d2", body: "下单立减 20 元，仅限今日", tone: "danger", enabled: true, card: true, fontSize: 30, speed: 220, opacity: 1, fontWeight: 700, fontFamily: "", band: "upper", prefix: "【限时】", chance: 2, sortOrder: 2, createdAt: "2026-12-02 09:30:00" },
+        { id: "d3", body: "这条是纯文字，没有卡片背景，长一点用来核对窄屏截断：周报已经更新到第三版，有空的同学帮忙看一眼。", tone: "normal", enabled: true, card: false, fontSize: null, speed: null, opacity: null, fontWeight: null, fontFamily: null, band: "", prefix: "", chance: 1, sortOrder: 3, createdAt: "2026-12-03 14:20:00" },
+        { id: "d4", body: "静音提醒：直播已结束，回放稍后上传", tone: "success", enabled: false, card: true, fontSize: 18, speed: 120, opacity: 0.8, fontWeight: 400, fontFamily: "mono", band: "lower", prefix: "", chance: 1, sortOrder: 4, createdAt: "2026-12-04 21:00:00" },
+      ],
+      total: 4,
+      paused: false,
+      enabled: 3,
+    },
+  },
   contacts: {
     "contacts.status": { contacts: 3, groups: 2, fields: 5 },
     "contacts.list": {
@@ -501,19 +514,25 @@ const FIXTURES = {
     "mail.messageBody": { body: "附件是本周排期，麻烦周四前确认。\n\n周四评审，周五定稿。", preview: "附件是本周排期，麻烦周四前确认。", attachments: [] },
   },
   storage: {
-    // 统计页只用到计数与最近更新；库存是文字，不做求和。
-    "storage.stats": { total: 3, tagged: 2, withImages: 1, recent: [
+    // 新客户端口径：list 走 records/total/pages 分页；stats 带 countedStock/lowStock/locations；
+    // 行卡字段是 location/brand/unit，低库存角标按 ui.lowStockThreshold 判断。
+    "storage.stats": { total: 3, tagged: 1, countedStock: 505, lowStock: 2, lowStockThreshold: 3, locations: [
+      { name: "书房抽屉", count: 1 },
+      { name: "客厅柜子", count: 2 },
+    ], recent: [
       { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套" },
       { id: "i2", name: "A4 打印纸", stock: "500", unit: "张" },
       { id: "i3", name: "Type-C 数据线", stock: "3", unit: "根" },
     ] },
-    "storage.list": { items: [
-      { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套", tags: ["工具"], createTime: "2026-11-01" },
-      { id: "i2", name: "A4 打印纸", stock: "500", unit: "张", tags: ["耗材"], createTime: "2026-11-05" },
-      { id: "i3", name: "Type-C 数据线", stock: "3", unit: "根", tags: [], createTime: "2026-11-10" },
-    ] },
-    "storage.capabilities": { kinds: ["item", "tag"] },
-    "wb.configCenterGet": { values: {} },
+    "storage.list": { records: [
+      { id: "i1", name: "螺丝刀套装", stock: "2", unit: "套", location: "书房抽屉", brand: "得力", remark: "梅花头齐", imgList: [], tagIds: [], tags: [], createTime: "2026-11-01 09:00", updateTime: "2026-11-05 09:00" },
+      { id: "i2", name: "A4 打印纸", stock: "500", unit: "张", location: "客厅柜子", brand: "", remark: "", imgList: [], tagIds: [], tags: [], createTime: "2026-11-05 09:00", updateTime: "2026-11-05 09:00" },
+      { id: "i3", name: "Type-C 数据线", stock: "0", unit: "根", location: "客厅柜子", brand: "", remark: "用完了，待补", imgList: [], tagIds: [], tags: [], createTime: "2026-11-10 09:00", updateTime: "2026-11-10 09:00" },
+    ], total: 3, pages: 1, current: 1, pageSize: 16 },
+    "storage.capabilities": { tags: true },
+    "storageTags.search": { records: [], total: 0, pages: 1, current: 1, pageable: true },
+    "storageTags.byIds": { records: [] },
+    "wb.configCenterGet": { values: { "list.pageSize": 16, "ui.lowStockThreshold": 3, "ui.confirmDelete": true } },
   },
   // tasks 是窄屏样板（docs/specs/62-tasks-窄屏UI设计.md）：目录树 + 多级筛选 + 卡片列表
   // 三样都在同一个视图里，假数据要给全，否则窄档的「作用域行 / chips / 底条」没有内容可看。
@@ -578,8 +597,47 @@ const FIXTURES = {
     "sites.statsReport": SITE_STATS,
     "wb.configCenterGet": { values: {} },
   },
+  // 日历：真实 action 名与真实字段。窗口过滤由页面自己按天做，这里给一段
+  // 「今天前后各有事件」的固定样本，够核对日期条计数、当日议程、重叠折叠与周/月形态。
   calendar: {
-    "calendar.list": { items: [{ id: "e1", title: "周会", startAt: 1795300000000, endAt: 1795303600000, allDay: false, location: "会议室 A" }, { id: "e2", title: "体检", startAt: 1795386400000, endAt: 1795386400000, allDay: true }] },
+    "calendar.stats": { version: 3, calendars: 2, events: 7, upcoming: 4, next7d: 6 },
+    "calendar.calendarList": {
+      items: [
+        { id: "c1", name: "工作", color: "#11a89b", tz: "Asia/Shanghai" },
+        { id: "c2", name: "个人", color: "#7c5cff", tz: "Asia/Shanghai" },
+      ],
+    },
+    "calendar.eventsBetween": {
+      items: [
+        { id: "e1", calendarId: "c1", title: "晨会", startAt: msAt(0, 9, 0), endAt: msAt(0, 9, 30), allDay: false, location: "会议室 A", description: "" },
+        { id: "e2", calendarId: "c1", title: "需求评审：日历窄屏", startAt: msAt(0, 14, 0), endAt: msAt(0, 15, 0), allDay: false, location: "线上", description: "过一遍日期条与当日议程。" },
+        { id: "e3", calendarId: "c2", title: "健身房", startAt: msAt(0, 19, 0), endAt: msAt(0, 20, 0), allDay: false, location: "楼下", description: "" },
+        { id: "e4", calendarId: "c2", title: "体检", startAt: msAt(0, 0, 0), endAt: msAt(0, 0, 0), allDay: true, location: "", description: "" },
+        { id: "e5", calendarId: "c1", title: "客户电话", startAt: msAt(1, 10, 0), endAt: msAt(1, 11, 0), allDay: false, location: "电话", description: "" },
+        { id: "e6", calendarId: "c1", title: "周会", startAt: msAt(2, 15, 0), endAt: msAt(2, 16, 0), allDay: false, location: "会议室 B", description: "" },
+        { id: "e7", calendarId: "c2", title: "看牙", startAt: msAt(10, 9, 0), endAt: msAt(10, 10, 0), allDay: false, location: "牙科", description: "" },
+      ],
+      from: msAt(-21, 0, 0),
+      to: msAt(40, 0, 0),
+    },
+    "calendar.eventGet": {
+      id: "e2",
+      calendarId: "c1",
+      title: "需求评审：日历窄屏",
+      startAt: msAt(0, 14, 0),
+      endAt: msAt(0, 15, 0),
+      allDay: false,
+      location: "线上",
+      description: "过一遍日期条与当日议程。",
+      attendees: [{ id: "a1", name: "张伟", email: "zhangwei@example.com", role: "req", status: "accepted" }],
+      reminders: [{ id: "r1", minutesBefore: 10, channel: "message", enabled: true }],
+    },
+    "calendar.eventCreate": { id: "e-new" },
+    "calendar.eventUpdate": { id: "e2" },
+    "calendar.eventDelete": { ok: true },
+    "calendar.calendarCreate": { id: "c3", name: "新日历" },
+    "calendar.calendarUpdate": { id: "c1" },
+    "calendar.calendarDelete": { ok: true },
   },
   // message 窄屏 v2（docs/specs/narrow/message.md）：通知流一屏要看到未读色点、
   // 两行摘要、同来源组、级别徽标与底条；统计页要看到 KPI、趋势与分布，假数据给全。
@@ -587,7 +645,7 @@ const FIXTURES = {
     "__message.rows": MESSAGE_ROWS,
     "message.stats": {
       totals: { total: 24, unread: 3, read: 21 },
-      oldestUnread: { id: "m9", title: "备份失败：vault.db 被占用", createdAt: msgAt(-2, 7, 0) },
+      oldestUnread: { id: "m9", title: "备份失败：vault.db 被占用", createdAt: msAt(-2, 7, 0) },
       byLevel: [
         { level: "info", total: 14, unread: 1 },
         { level: "success", total: 6, unread: 0 },
@@ -605,7 +663,6 @@ const FIXTURES = {
     "wb.configCenterGet": { values: {} },
   },
 };
-
 // 邮件等页面会先查保险箱状态；默认给“已解锁”，各插件自带同名 fixture 时以自带为准。
 const fixtures = Object.assign({ "vault.status": { locked: false, initialized: true } }, FIXTURES[plugin] || {});
 // storage / tasks / sites 的 ui.call 走 {ok, result} 信封，预览按插件名决定是否补外壳。

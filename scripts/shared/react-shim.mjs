@@ -96,8 +96,15 @@ export function createReact() {
       return [f.hooks[i].v, hookSet(f, i)];
     },
     useRef(initial) {
-      const i = slot({ v: { current: initial } });
-      return curFrame().hooks[i].v;
+      // 条件分支改变组件调用序时帧号会平移，槽位可能被前一次渲染的 useState 占过
+      // （存的是裸值而非 {current} 对象）；此时重新初始化，避免拿到别人的值当 ref。
+      const f = curFrame();
+      const i = f.idx++;
+      const cur = f.hooks[i];
+      if (!cur || typeof cur.v !== "object" || cur.v === null || !("current" in cur.v)) {
+        f.hooks[i] = { v: { current: initial } };
+      }
+      return f.hooks[i].v;
     },
     useMemo(fn) {
       const i = slot({ v: fn() });
