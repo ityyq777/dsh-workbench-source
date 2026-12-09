@@ -1,6 +1,6 @@
 // 统计页的取数、文案与卡片工厂。
 // 结构（指标区几列、每张卡占几列、表里放哪几列、哪些区块跳过）由各档的壳自己写成一份 spec，
-// 这里只提供与档位无关的零件，四个壳复用同一份实现，不抄 JSX。
+// 这里只提供与档位无关的零件，宽/中两档复用同一份实现，不抄 JSX。
 "use strict";
 
 var React = require("react");
@@ -64,7 +64,7 @@ var COPY = {
 var RANGES = ["7d", "30d", "90d", "365d", "all"];
 var CFG_FALLBACK = { "stats.range": "30d", "stats.top": 10, "stats.showKpi": true };
 
-// 取数钩子：一次 statsReport、一份订阅、一份自定义范围草稿。四个壳共用同一份实现。
+// 取数钩子：一次 statsReport、一份订阅、一份自定义范围草稿。宽/中两档共用同一份实现。
 function useStats(props) {
   var lang = props.lang === "en" ? "en" : "zh";
   var t = COPY[lang];
@@ -158,7 +158,7 @@ function useStats(props) {
   };
 }
 
-// 时间范围条：四档完全一致，所以只有这一份实现。
+// 时间范围条：各档完全一致，所以只有这一份实现。
 function StatsStrip(m) {
   var t = m.t;
   var ch = m.ch;
@@ -199,7 +199,7 @@ function Kpis(m, extraCls) {
   );
 }
 
-// 图表与表格卡：span 与列的取舍全部来自 spec，四个壳各自传自己的 spec。
+// 图表与表格卡：span 与列的取舍全部来自 spec，各档壳各自传自己的 spec。
 function ChartCards(m, spec) {
   var t = m.t;
   var ch = m.ch;
@@ -280,7 +280,7 @@ function TableCards(m, spec) {
   return out;
 }
 
-// 整页骨架：时间条 + 错误条 + 网格。四档的差别只有网格类和卡片集合。
+// 整页骨架：时间条 + 错误条 + 网格。两档的差别只有网格类和卡片集合。
 function StatsFrame(m, spec) {
   var ch = m.ch;
   var t = m.t;

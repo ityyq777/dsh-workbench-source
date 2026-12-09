@@ -6628,12 +6628,20 @@ var require_styles = __commonJS({
       ".wbs-linkitem-main{flex:1;min-width:0}",
       ".wbs-linkitem-desc{font-size:12px;color:var(--wbs-muted)}",
       ".wbs-linkitem-url{font-size:13px;color:var(--wb-accent);text-decoration:none;overflow-wrap:anywhere}",
-      // 统计窄档：两列 KPI 行数不变，压掉内边距与字号，hint 单行省略（见设计稿 §4.8）。
+      // 统计窄档（≤600，含 ≤519）：不换壳，只收像素——KPI 压高度、卡间距收紧、
+      // 表头折行、单元格左右内边距收到 6px（见 69 号稿 §3.4、§4.1）。
+      // 列裁剪仍在视图层的 colsOf 白名单里做，这里不藏列。
       ":where([data-wb-lt600]) .wbs-stats{padding:10px 0 0}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-sgrid{gap:8px}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-scard{padding:12px}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-chead{gap:6px;margin-bottom:8px}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-kpis{gap:8px}",
       ":where([data-wb-lt600]) .wbs-stats .wbs-kpi{padding:10px 12px}",
       ":where([data-wb-lt600]) .wbs-stats .wbs-kpi-v{font-size:20px;margin-top:2px}",
       ":where([data-wb-lt600]) .wbs-stats .wbs-kpi-l{font-size:11px;gap:4px}",
       ":where([data-wb-lt600]) .wbs-stats .wbs-kpi-h{margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-table th{white-space:normal;padding:6px}",
+      ":where([data-wb-lt600]) .wbs-stats .wbs-table td{padding:6px;overflow-wrap:anywhere}",
       ".wbs-strip{min-width:0}",
       // 详情抽屉：一节一件事，节与节之间只留一条分隔线，不在行内并排塞信息。
       ".wbs-detail-sec{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--wbs-line)}",
@@ -6757,7 +6765,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.22.0",
+    version: "1.22.1",
     icon: icons.ICONS["globe"],
     views: [
       // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。
@@ -6767,7 +6775,9 @@ var staged = require_staged_dialog();
         icon: tabIcon("chart"),
         title: { zh: "\u7EDF\u8BA1", en: "Stats" },
         component: SitesStatsWide,
-        // 统计页只有宽/中两种真实结构差异，再窄的屏继续用中档，不额外声明变体。
+        // 统计页只有宽/中两种真实结构差异：mid 的 spec 已承载全部结构决策（KPI 两列、卡片整宽、
+        // 排行表白名单裁列）。mid 之下再窄只剩间距/字号/表头折行这类像素差，按 63 §2.5
+        // 「变体用于换整棵树」不设独立壳，改由 ui/styles.cjs 的 :where([data-wb-lt600]) 收口。
         display: [{ id: "mid", when: { maxWidth: 899 }, component: SitesStatsMid }]
       },
       {

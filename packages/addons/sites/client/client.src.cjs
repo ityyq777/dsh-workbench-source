@@ -45,7 +45,9 @@ var staged = require("../../lib/staged-dialog.cjs");
       // 阈值只在这里出现一次；宽档（不声明）回落 component。
       {
         id: "stats", icon: tabIcon("chart"), title: { zh: "统计", en: "Stats" }, component: SitesStatsWide,
-        // 统计页只有宽/中两种真实结构差异，再窄的屏继续用中档，不额外声明变体。
+        // 统计页只有宽/中两种真实结构差异：mid 的 spec 已承载全部结构决策（KPI 两列、卡片整宽、
+        // 排行表白名单裁列）。mid 之下再窄只剩间距/字号/表头折行这类像素差，按 63 §2.5
+        // 「变体用于换整棵树」不设独立壳，改由 ui/styles.cjs 的 :where([data-wb-lt600]) 收口。
         display: [{ id: "mid", when: { maxWidth: 899 }, component: SitesStatsMid }],
       },
       {

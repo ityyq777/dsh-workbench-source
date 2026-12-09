@@ -1,7 +1,15 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.22.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.22.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.22.1 — 2026-12-09
+
+- 统计页窄屏像素收口（沿用 mid 壳，不新增 ≤519 独立壳）：按 69 号稿《统计页窄屏 UI 设计》，
+  `mid` 已承载 KPI 两列、卡片整宽、排行表 `colsOf` 裁列等全部结构决策，再窄只剩间距与字号差异，
+  故统一由 `:where([data-wb-lt600])` 容器查询承担：卡片/KPI 网格间距 12→8px、卡内边距 14 16→12px、
+  KPI 数值 20px 且 hint 单行省略、表头 `white-space:normal` 允许折行、单元格左右 8→6px 且
+  `overflow-wrap:anywhere`。`client.src.cjs` 与 `views/stats*.cjs` 的含糊注释同步改写。
 
 ## 1.22.0 — 2026-12-08
 
