@@ -16,7 +16,8 @@ function insetHeight(input) {
   var offsetTop = Number(input && input.offsetTop) || 0;
   if (!windowHeight || !viewportHeight) return 0;
   var inset = Math.round(windowHeight - (viewportHeight + offsetTop));
-  if (inset <= KEYBOARD_MIN_INSET) return 0;
+  // 与宿主 keyboard.cjs 的 measureInset 对齐：等于 80px 仍算键盘（判据是「小于阈值算抖动」）。
+  if (inset < KEYBOARD_MIN_INSET) return 0;
   return inset;
 }
 

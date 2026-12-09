@@ -198,6 +198,8 @@ test("键盘让位：可视视口收缩多少就减多少，低于阈值不动",
   assert.equal(keyboard.insetHeight({ windowHeight: 800, viewportHeight: 500, offsetTop: 0 }), 300);
   assert.equal(keyboard.insetHeight({ windowHeight: 800, viewportHeight: 740, offsetTop: 0 }), 0, "软键盘收起时不抖");
   assert.equal(keyboard.insetHeight({ windowHeight: 800, viewportHeight: 500, offsetTop: 40 }), 260, "定位偏移要扣掉");
+  assert.equal(keyboard.insetHeight({ windowHeight: 800, viewportHeight: 720, offsetTop: 0 }), 80, "等于阈值仍算键盘，与宿主 measureInset 一致");
+  assert.equal(keyboard.insetHeight({ windowHeight: 800, viewportHeight: 721, offsetTop: 0 }), 0);
   assert.equal(keyboard.insetHeight({}), 0);
   assert.equal(keyboard.KEYBOARD_MIN_INSET, 80);
   // 与宿主 keyboard.cjs 同签名的 measureInset(view)：宿主改成 require 这一份，公式只有一处。
