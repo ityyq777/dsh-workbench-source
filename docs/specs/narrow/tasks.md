@@ -70,10 +70,10 @@
 
 | 变体 id | 谓词 | 壳组件（入口） | 真差异 |
 | --- | --- | --- | --- |
-| `pad` | `any:[{maxWidth:899},{all:[{pointer:"coarse"},{minWidth:900}]}]` | `TasksPadView`（`views/shells/pad-shell.cjs` → `views/narrow/three-pane.cjs`） | 三栏常驻：目录 / 列表 / 详情（`1.35fr 3fr 3.4fr`），点行只改右栏选中，不压屏栈；粗指针下命中区靠 `--wb-ctl-*` 与 `[data-wb-pointer=coarse]` 放大，不为触屏另造一档 |
+| `pad` | `any:[{maxWidth:899},{all:[{pointer:"coarse"},{minWidth:900}]}]` | `TasksPadView`（`views/shells/pad-shell.cjs` → `views/narrow/three-pane.cjs`） | 三栏常驻：目录 / 列表 / 详情（`2fr 2.6fr 3fr`），点行只改右栏选中，不压屏栈；粗指针下命中区靠 `--wb-ctl-*` 与 `[data-wb-pointer=coarse]` 放大，不为触屏另造一档 |
 | `compact` | `maxWidth: 759` | `TasksCompactView`（`views/shells/compact-shell.cjs` → `views/narrow/two-tier.cjs`） | 双层列表：段头（分组层，带计数与该段「+」）+ 单行摘要行（`.wbn-crow`，无卡片描边、无标签区）；详情整屏 push |
 | `narrow` | `maxWidth: 519` | `TasksNarrowView`（`views/shells/narrow-shell.cjs` → `views/narrow/single.cjs`） | 单任务流：两行任务卡（`.wbn-row`：标题 + 元信息）+ 五段折叠 + 行内勾选 + 底条新建/翻页 |
-| `short` | `maxHeight: 560` | `TasksShortView`（`views/shells/short-shell.cjs` → `views/narrow/short.cjs`） | 压缩轴：去掉作用域行、段头并成一条计数条、正文套 `.wbn-grid` 自适应列、行高与内边距压一档；结构仍是任务流 |
+| `short` | `maxHeight: 560` | `TasksShortView`（`views/shells/short-shell.cjs` → `views/narrow/short.cjs`） | 压缩轴：正文套 `.wbn-grid`（`auto-fill minmax(240px,1fr)`）把矮屏横向铺开、少滚纵向，段头与行内边距压一档；结构仍是任务流，只是列数随宽度自然增加 |
 
 - **为什么从五档并回四档**：原 `mid`(≤899) 与 `org-compact`(pointer:coarse) 的壳本质都是三栏，
   差异只是命中区与 hover；把它们留成两条声明，等于留一条只差行高的空壳。现在合并为 `pad`，
@@ -81,7 +81,8 @@
 - **`short` 为什么保留**：它是唯一的「高度轴」，844×390 横屏手机与 1280×520 矮窗都靠它；
   它不是「窄一档」，与 `narrow` 的区别是头区与正文排布（`.wbn-short` + `.wbn-grid`），不是字号。
 - **判定顺序**（61 §3.2，同分后写者胜）：`pad` → `compact` → `narrow` → `short`。
-  500×1200 落 `compact`（500≤759）、390×844 落 `narrow`、844×390 与 320×480 落 `short`
+  500×1200 落 `narrow`（500≤519，单流）、600×1000 落 `compact`（≤759）、390×844 落 `narrow`、
+  844×390 与 320×568 落 `short`
   （高度轴最后写，压过宽度命中）、673×841 落 `compact`（粗指针但 <900）、834×1112 与
   1112×834 落 `pad`、1280×800 回落兜底宽档 `TasksWideView`。
 - timeline / workspace 两个视图各补一条 `maxWidth: 519` 的窄档变体（`TimelineNarrowView` /
