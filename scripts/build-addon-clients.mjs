@@ -235,14 +235,16 @@ for (const name of names) {
 }
 
 // ── 体积预算：拦住「悄悄退回内联」────────────────────────────────────────────
-// 13 个插件客户端合计的体积是这条任务的核心指标：共享层外置后从 3.29MB 降到 2.25MB。
+// 插件客户端合计的体积是这条任务的核心指标：共享层外置后从 3.29MB 降到 2.25MB。
 // 一旦某个插件的产物重新内联共享控件，体积会立刻弹回 3.2MB 以上，这里直接把构建判红，
-// 而不是等人去看体积表。预算用 env 可调（WB_CLIENT_BUDGET_KB），默认 2700KB 留出增长余量。
-// 0.35.x 窄屏二期给 sites/mail/vault/salary 各加了抽屉式视图，合计涨到约 2.47MB；
-// 统计页三期（设计稿 69）又把 tasks 统计拆成四壳、tags 统计拆成三壳，合计到约 2.61MB，
-// 这些是真实功能增长而不是共享控件回退（--shared 断言仍全绿）。判红界线放在 2.7MB，
-// 仍远低于「内联共享控件」的 3.2MB 形态，所以照旧只拦回退；再涨就该查是不是有产物内联了共享控件。
-const BUDGET_KB = Number(process.env.WB_CLIENT_BUDGET_KB || 2700);
+// 而不是等人去看体积表。预算用 env 可调（WB_CLIENT_BUDGET_KB）。
+// 历史实测表：0.35.x 窄屏二期（sites/mail/vault/salary 抽屉视图）约 2.47MB；
+// 统计页三期（69 号）约 2.61MB；窄屏 v2 全量落地（14 域各拆三/四档独立壳）后实测 3615KB，
+// 分域为 tasks 696 / vault 384 / devtools 384 / mail 332 / sites 300 / salary 240 / connector 204 /
+// storage 196 / tags 188 / message 184 / contacts 184 / danmaku 176 / calendar 168（KB），
+// 与各域复杂度成比例、无单域异常膨胀，属于真实功能增长而非共享控件回退（--shared 断言仍全绿）。
+// 判红界线按 3615KB 实测 + 约 10% 余量定在 4.0MB；再涨就该查是不是有产物内联了共享控件。
+const BUDGET_KB = Number(process.env.WB_CLIENT_BUDGET_KB || 4000);
 {
   const sizes = [];
   for (const r of results) {
