@@ -18568,11 +18568,16 @@ var require_stats_charts = __commonJS({
         ".@-kpi-v{font-size:26px;line-height:1.25;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}",
         ".@-kpi-u{font-size:12px;font-weight:400;color:var(--dsw-alias-label-tertiary);margin-left:3px}",
         ".@-kpi-h{font-size:11px;color:var(--dsw-alias-label-tertiary);margin-top:3px}",
-        ".@-kpi.@-danger .@-kpi-v{color:var(--dsw-alias-state-error-primary)}",
-        ".@-kpi.@-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
-        ".@-kpi.@-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
+        // tone 用独立命名空间（@-kpi-tone-*）：早先直接拼成 .@-warn / .@-ok，
+        // 与「警示条」.@-warn 的 grid-column:span 12 撞名，KPI 卡在网格里被撑成整行并造出隐式列。
+        ".@-kpi.@-kpi-tone-danger .@-kpi-v{color:var(--dsw-alias-state-error-primary)}",
+        ".@-kpi.@-kpi-tone-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
+        ".@-kpi.@-kpi-tone-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
         ".@-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}",
         ".@-donut svg{flex:0 0 auto}",
+        // legendBottom 变体：圆环居中、图例移到下方（仅排布细节，不含结构开关语义）
+        ".@-donut.@-donut-bottom{flex-direction:column;align-items:center}",
+        ".@-donut.@-donut-bottom .@-legend{width:100%;min-width:0}",
         ".@-legend{display:flex;flex-direction:column;gap:7px;min-width:120px;flex:1}",
         ".@-leg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dsw-alias-label-secondary)}",
         ".@-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}",
@@ -18672,7 +18677,7 @@ var require_stats_charts = __commonJS({
         );
       }
       function Kpi(props) {
-        var tone = props.tone ? " " + prefix + "-" + props.tone : "";
+        var tone = props.tone ? " " + prefix + "-kpi-tone-" + props.tone : "";
         return h2(
           "div",
           { className: prefix + "-kpi" + tone },
@@ -18700,7 +18705,7 @@ var require_stats_charts = __commonJS({
         }).join("\uFF0C");
         return h2(
           "div",
-          { className: prefix + "-donut" },
+          { className: prefix + "-donut" + (props.legendBottom ? " " + prefix + "-donut-bottom" : "") },
           h2(
             "svg",
             { width: size, height: size, viewBox: "0 0 " + size + " " + size, role: "img", "aria-label": aria },
@@ -18957,17 +18962,36 @@ var require_stats_charts = __commonJS({
         var max = data.reduce(function(m, d) {
           return Math.max(m, Number(d.count || 0));
         }, 0) || 1;
+        var interactive = typeof props.onSelect === "function";
+        var hint = props.selectHint || "";
         return h2(
           "div",
-          { className: prefix + "-hist", role: "img", "aria-label": props.aria || data.map(function(d) {
+          { className: prefix + "-hist", style: props.height ? { height: props.height } : void 0, role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function(d) {
             return d.label + " " + d.count;
           }).join("\uFF0C") },
           data.map(function(d, i) {
+            var count = Number(d.count || 0), canPick = interactive && count > 0;
             return h2(
               "div",
-              { key: d.key || d.label || i, className: prefix + "-hbar", title: d.label + "\uFF1A" + d.count },
+              {
+                key: d.key || d.label || i,
+                className: prefix + "-hbar" + (canPick ? " " + prefix + "-hbar-link" : ""),
+                title: canPick && hint ? d.label + "\uFF1A" + count + " \xB7 " + hint : d.label + "\uFF1A" + count,
+                role: canPick ? "button" : void 0,
+                tabIndex: canPick ? 0 : void 0,
+                "aria-label": canPick ? d.label + "\uFF1A" + count + (hint ? "\uFF0C" + hint : "") : void 0,
+                onClick: canPick ? function() {
+                  props.onSelect(d);
+                } : void 0,
+                onKeyDown: canPick ? function(e) {
+                  if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+                    e.preventDefault();
+                    props.onSelect(d);
+                  }
+                } : void 0
+              },
               h2("span", { className: prefix + "-hbar-v" }, num(props.lang, d.count)),
-              h2("span", { className: prefix + "-hbar-f", style: { height: Math.max(2, Number(d.count || 0) / max * 100) + "%", background: d.color || props.color || COLORS[0] } }),
+              h2("span", { className: prefix + "-hbar-f", style: { height: Math.max(2, count / max * 100) + "%", background: d.color || props.color || COLORS[0] } }),
               h2("span", { className: prefix + "-hbar-l" }, d.label)
             );
           })
@@ -18976,16 +19000,20 @@ var require_stats_charts = __commonJS({
       function DataTable(props) {
         var cols = props.columns || [];
         var rows = props.rows || [];
+        if (props.missing) return h2(Missing, { text: props.missingText });
         if (!rows.length) return h2("div", { className: prefix + "-empty" }, props.empty || "\u6682\u65E0\u6570\u636E");
+        function clsOf(c) {
+          return [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" ");
+        }
         return h2("div", { className: prefix + "-table-scroll", tabIndex: 0, role: "region", "aria-label": props.lang === "en" ? "Data table" : "\u6570\u636E\u8868\u683C" }, h2(
           "table",
           { className: prefix + "-table" },
           h2("thead", null, h2("tr", null, cols.map(function(c) {
-            return h2("th", { key: c.key, className: c.num ? prefix + "-num" : "" }, c.label);
+            return h2("th", { key: c.key, className: clsOf(c) }, c.label);
           }))),
           h2("tbody", null, rows.map(function(row, ri) {
             return h2("tr", { key: row.id || row.key || ri }, cols.map(function(c) {
-              return h2("td", { key: c.key, className: c.num ? prefix + "-num" : "" }, c.render ? c.render(row) : row[c.key]);
+              return h2("td", { key: c.key, className: clsOf(c) }, c.render ? c.render(row) : row[c.key]);
             }));
           }))
         ));
@@ -19050,6 +19078,9 @@ var require_stats_charts = __commonJS({
       function Empty(props) {
         return h2("div", { className: prefix + "-empty" }, props.text || "\u6682\u65E0\u6570\u636E");
       }
+      function Missing(props) {
+        return h2("div", { className: prefix + "-empty " + prefix + "-missing", role: "status" }, props.text || "\u6682\u65E0\u6570\u636E");
+      }
       function Skeleton() {
         return h2(
           "div",
@@ -19098,6 +19129,7 @@ var require_stats_charts = __commonJS({
         DataTable,
         RangeSwitch,
         Empty,
+        Missing,
         Skeleton,
         ErrorBar,
         Warnings,

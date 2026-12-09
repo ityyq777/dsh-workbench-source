@@ -1,7 +1,15 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.16 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.17 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.17 — 2026-12-09
+
+- 修共享统计基件 `stats-charts` 的 KPI 配色类撞名：`Kpi` 原先把 tone 直接拼成 `<前缀>-<tone>`，
+  `tone:"warn"` 的卡片因此同时拿到「警示条」`.@-warn` 的 `grid-column:span 12`，在窄档两列网格里
+  被撑成整行并造出 10 条隐式列，整块 KPI 区塌成竖排字（真宿主 390 宽实测宽度 26/26/101/102/76/370px）。
+  tone 现落在独立命名空间 `<前缀>-kpi-tone-*`，取色规则同步改；站点、标签、任务三处统计页均受益。
+- 新增 `scripts/test-shared-kpi-tone.mjs`：锁住「tone 类不得与语义块类名重名」与三条取色规则。
 
 ## 0.35.16 — 2026-12-07
 

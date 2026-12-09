@@ -51,11 +51,16 @@ function css(prefix, extra) {
     ".@-kpi-v{font-size:26px;line-height:1.25;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}",
     ".@-kpi-u{font-size:12px;font-weight:400;color:var(--dsw-alias-label-tertiary);margin-left:3px}",
     ".@-kpi-h{font-size:11px;color:var(--dsw-alias-label-tertiary);margin-top:3px}",
-    ".@-kpi.@-danger .@-kpi-v{color:var(--dsw-alias-state-error-primary)}",
-    ".@-kpi.@-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
-    ".@-kpi.@-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
+    // tone 用独立命名空间（@-kpi-tone-*）：早先直接拼成 .@-warn / .@-ok，
+    // 与「警示条」.@-warn 的 grid-column:span 12 撞名，KPI 卡在网格里被撑成整行并造出隐式列。
+    ".@-kpi.@-kpi-tone-danger .@-kpi-v{color:var(--dsw-alias-state-error-primary)}",
+    ".@-kpi.@-kpi-tone-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
+    ".@-kpi.@-kpi-tone-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
     ".@-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}",
     ".@-donut svg{flex:0 0 auto}",
+    // legendBottom 变体：圆环居中、图例移到下方（仅排布细节，不含结构开关语义）
+    ".@-donut.@-donut-bottom{flex-direction:column;align-items:center}",
+    ".@-donut.@-donut-bottom .@-legend{width:100%;min-width:0}",
     ".@-legend{display:flex;flex-direction:column;gap:7px;min-width:120px;flex:1}",
     ".@-leg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dsw-alias-label-secondary)}",
     ".@-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}",
@@ -162,7 +167,9 @@ function primitives(prefix, options) {
   }
 
   function Kpi(props) {
-    var tone = props.tone ? " " + prefix + "-" + props.tone : "";
+    // 注意：tone 必须落在独立命名空间里，不能直接拼成 prefix + "-" + tone——
+    // 否则 tone:"warn" 会拿到「警示条」.@-warn 的 grid-column:span 12，把 KPI 网格撑坏。
+    var tone = props.tone ? " " + prefix + "-kpi-tone-" + props.tone : "";
     return h("div", { className: prefix + "-kpi" + tone },
       h("div", { className: prefix + "-kpi-l" }, ico(props.icon, 13), props.label),
       h("div", { className: prefix + "-kpi-v" },
@@ -181,7 +188,8 @@ function primitives(prefix, options) {
     var c = 2 * Math.PI * r;
     var offset = 0;
     var aria = props.aria || data.map(function (d) { return d.label + " " + d.count; }).join("，");
-    return h("div", { className: prefix + "-donut" },
+    // legendBottom：图例从圆环右侧改到下方居中（窄壳横排放不下右侧图例时用）
+    return h("div", { className: prefix + "-donut" + (props.legendBottom ? " " + prefix + "-donut-bottom" : "") },
       h("svg", { width: size, height: size, viewBox: "0 0 " + size + " " + size, role: "img", "aria-label": aria },
         h("circle", { cx: size / 2, cy: size / 2, r: r, fill: "none", stroke: "var(--dsw-alias-bg-skeleton)", strokeWidth: 18 }),
         total > 0 ? data.map(function (d, i) {
@@ -385,11 +393,27 @@ function primitives(prefix, options) {
   function Histogram(props) {
     var data = props.data || [];
     var max = data.reduce(function (m, d) { return Math.max(m, Number(d.count || 0)); }, 0) || 1;
-    return h("div", { className: prefix + "-hist", role: "img", "aria-label": props.aria || data.map(function (d) { return d.label + " " + d.count; }).join("，") },
+    // 可选 height：窄壳传更矮的像素值；缺省走样式表 .@-hist 默认高度。
+    // 可选 onSelect：给了就把数量 > 0 的柱子做成可下钻的按钮（键盘 Enter/Space 同点按）。
+    var interactive = typeof props.onSelect === "function";
+    var hint = props.selectHint || "";
+    return h("div", { className: prefix + "-hist", style: props.height ? { height: props.height } : undefined, role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function (d) { return d.label + " " + d.count; }).join("，") },
       data.map(function (d, i) {
-        return h("div", { key: d.key || d.label || i, className: prefix + "-hbar", title: d.label + "：" + d.count },
+        var count = Number(d.count || 0), canPick = interactive && count > 0;
+        return h("div", {
+          key: d.key || d.label || i,
+          className: prefix + "-hbar" + (canPick ? " " + prefix + "-hbar-link" : ""),
+          title: canPick && hint ? d.label + "：" + count + " · " + hint : d.label + "：" + count,
+          role: canPick ? "button" : undefined,
+          tabIndex: canPick ? 0 : undefined,
+          "aria-label": canPick ? d.label + "：" + count + (hint ? "，" + hint : "") : undefined,
+          onClick: canPick ? function () { props.onSelect(d); } : undefined,
+          onKeyDown: canPick ? function (e) {
+            if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); props.onSelect(d); }
+          } : undefined,
+        },
           h("span", { className: prefix + "-hbar-v" }, num(props.lang, d.count)),
-          h("span", { className: prefix + "-hbar-f", style: { height: Math.max(2, (Number(d.count || 0) / max) * 100) + "%", background: d.color || props.color || COLORS[0] } }),
+          h("span", { className: prefix + "-hbar-f", style: { height: Math.max(2, (count / max) * 100) + "%", background: d.color || props.color || COLORS[0] } }),
           h("span", { className: prefix + "-hbar-l" }, d.label),
         );
       }),
@@ -399,12 +423,16 @@ function primitives(prefix, options) {
   function DataTable(props) {
     var cols = props.columns || [];
     var rows = props.rows || [];
+    // missing：列还补齐时给一条可读提示，而不是空表（tasks 的「补齐难度」入口就挂在这）。
+    if (props.missing) return h(Missing, { text: props.missingText });
     if (!rows.length) return h("div", { className: prefix + "-empty" }, props.empty || "暂无数据");
+    // 列级 className 约定（与 tasks 私有版对齐）：视图按 data-wb-variant 声明白名单裁列时用
+    function clsOf(c) { return [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" "); }
     return h("div", { className: prefix + "-table-scroll", tabIndex: 0, role: "region", "aria-label": props.lang === "en" ? "Data table" : "数据表格" }, h("table", { className: prefix + "-table" },
-      h("thead", null, h("tr", null, cols.map(function (c) { return h("th", { key: c.key, className: c.num ? prefix + "-num" : "" }, c.label); }))),
+      h("thead", null, h("tr", null, cols.map(function (c) { return h("th", { key: c.key, className: clsOf(c) }, c.label); }))),
       h("tbody", null, rows.map(function (row, ri) {
         return h("tr", { key: row.id || row.key || ri }, cols.map(function (c) {
-          return h("td", { key: c.key, className: c.num ? prefix + "-num" : "" }, c.render ? c.render(row) : row[c.key]);
+          return h("td", { key: c.key, className: clsOf(c) }, c.render ? c.render(row) : row[c.key]);
         }));
       })),
     ));
@@ -455,6 +483,11 @@ function primitives(prefix, options) {
     return h("div", { className: prefix + "-empty" }, props.text || "暂无数据");
   }
 
+  // 能力降级提示：与空态分开两类语义（缺键/未声明 ≠ 空数组），role=status 让读屏也能听到。
+  function Missing(props) {
+    return h("div", { className: prefix + "-empty " + prefix + "-missing", role: "status" }, props.text || "暂无数据");
+  }
+
   function Skeleton() {
     return h("div", { className: prefix + "-sgrid" },
       h("div", { className: prefix + "-kpis" }, [0, 1, 2, 3].map(function (i) {
@@ -488,7 +521,7 @@ function primitives(prefix, options) {
   return {
     Card: Card, Kpi: Kpi, Donut: Donut, BarList: BarList, StackedRows: StackedRows,
     Trend: Trend, Histogram: Histogram, DataTable: DataTable, RangeSwitch: RangeSwitch,
-    Empty: Empty, Skeleton: Skeleton, ErrorBar: ErrorBar, Warnings: Warnings,
+    Empty: Empty, Missing: Missing, Skeleton: Skeleton, ErrorBar: ErrorBar, Warnings: Warnings,
     num: num, pct: pct, timeText: timeText, dateText: dateText, colors: COLORS, useWidth: useWidth,
   };
 }
