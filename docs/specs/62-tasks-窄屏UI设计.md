@@ -438,7 +438,7 @@ flowchart LR
   G -->|"不通过"| I["回设计改线框，不改插件逻辑"]
 ```
 
-- 命令：`node scripts/addon-page-preview.mjs tasks --view tasks --port 8899`，
+- 命令：`node scripts/preview/host/addon-page-preview.mjs tasks --view tasks --port 8899`，
   支持 `?w=390&h=844&theme=light|dark&lang=zh|en`（脚本需补 `--h`）。
 - `pnpm audit:narrow` 对 tasks 归零；`pnpm test:shared-ui` 覆盖新共享件的三种描述符。
 - 键盘与读屏：面板打开时 `role="dialog" aria-modal="true"`，Esc 关闭，Tab 不逃逸。

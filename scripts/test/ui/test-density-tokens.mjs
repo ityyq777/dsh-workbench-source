@@ -2,7 +2,7 @@
 // 纯静态断言 + 一次宿主 paint 行为断言，不依赖真实浏览器（真机像素核对看测试 profile）。
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { createReact, loadCjs } from "../../data-ui-harness.mjs";
+import { createReact, loadCjs } from "../../shared/data-ui-harness.mjs";
 
 const require = createRequire(import.meta.url);
 const failures = [];

@@ -3,7 +3,7 @@
 ## 身份与打包
 
 - npm 包名：`dsh-workbench`，版本以 package.json 为准。
-- 可安装产物由 `node scripts/dist-shell.mjs` 生成到 `packages/shell-dist`，
+- 可安装产物由 `node scripts/build/dist-shell.mjs` 生成到 `packages/shell-dist`，
   该目录是一个自包含包：宿主 lib、内联后的 core、客户端 bundle、cordis patch。
 - 目录形态：
 
@@ -127,7 +127,7 @@ flowchart LR
 ## 安装接入
 
 ```bash
-pnpm build && node scripts/dist-shell.mjs
+pnpm build && node scripts/build/dist-shell.mjs
 dsh plugin --profile web add file:$PWD/packages/shell-dist
 ```
 

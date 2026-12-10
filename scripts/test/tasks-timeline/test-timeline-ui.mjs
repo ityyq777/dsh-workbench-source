@@ -25,7 +25,7 @@ assert.ok(!copy.zh.timelineEmpty.includes('暂未提供'));
  assert.ok(styles.includes('.wbt-timeline-list{max-height:840px'),'列表样式选择器必须完整');
  console.log('Timeline toolbar structure PASS');
 }
-const options={entryPoints:['scripts/timeline-ui-fixture.cjs'],bundle:true,write:false,format:'iife',platform:'browser',logLevel:'silent'};
+const options={entryPoints:['scripts/preview/fixtures/timeline-ui-fixture.cjs'],bundle:true,write:false,format:'iife',platform:'browser',logLevel:'silent'};
 await build(options);
 console.log('Timeline entity UI bundle and bilingual copy PASS');
 if(process.argv.includes('--serve')){

@@ -8,7 +8,7 @@
  */
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { createReact, loadCjs } from '../../data-ui-harness.mjs';
+import { createReact, loadCjs } from '../../shared/data-ui-harness.mjs';
 
 const ROOT = new URL('../../..', import.meta.url).pathname;
 const LIB = join(ROOT, 'packages/addons/lib');

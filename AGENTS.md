@@ -99,7 +99,7 @@
 - **跨域表访问必须声明**：宿主的 db 白名单代理按 `DomainDef.tables` / `sharedTables` 判定，
   自己的表写进 `tables`（本机临时表标 `ephemeral`），读写别人的表写进
   `sharedTables: [{ name, access: "read" | "write" }]`；默认只告警，`WB_DB_GUARD=enforce`
-  就是硬拦截。交付前跑 `node scripts/db-guard-inventory.mjs` 把越界清单打平。
+  就是硬拦截。交付前跑 `node scripts/audit/db-guard-inventory.mjs` 把越界清单打平。
   见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
 - **提交前跑统一测试闸门**：`pnpm test`（快速集，4 路并发，约 30s）必须全绿才能提交；
   交付前跑 `pnpm test:all`（约 100s）。单独失败项用 `pnpm test --filter=<名字>` 复现，

@@ -141,7 +141,7 @@ sequenceDiagram
    源码注释也写明它必须在任何 addon client.js 之前就位。
 2. **插件后执行**。插件包的 `dsh.client.inject` 写成 `["dsh-workbench"]`（[`packages/addons/tasks/package.json`](../../packages/addons/tasks/package.json)），
    `wb.addon.client` 指向构建产物 `lib/client.js`；构建脚本把两者打成同一个 `window.__ModuleLoader__`
-   下的独立 bundle（[`scripts/build-addon-clients.mjs`](../../scripts/build-addon-clients.mjs)），
+   下的独立 bundle（[`scripts/build/build-addon-clients.mjs`](../../scripts/build/build-addon-clients.mjs)），
    宿主 bundle id 固定 `dsh-workbench`，插件 bundle id 是 `wb-addon-*`。
 3. **插件注册完才取清单**。`registerAddon` 只写本地注册表并 `notifyStore`，
    `refreshAddons` 拉 `/domains`，
@@ -410,5 +410,5 @@ flowchart TB
 [04-UI规范](../AGENTS规范/04-UI规范.md)（跨插件界面红线）。
 测试：[`scripts/test/shell/test-workbench-navigation.mjs`](../../scripts/test/shell/test-workbench-navigation.mjs)、
 [`scripts/test/addon/test-addon-slots.mjs`](../../scripts/test/addon/test-addon-slots.mjs)、
-[`scripts/audit-slots.mjs`](../../scripts/audit-slots.mjs)、
+[`scripts/audit/ui/audit-slots.mjs`](../../scripts/audit/ui/audit-slots.mjs)、
 [`scripts/test/client/test-clients.mjs`](../../scripts/test/client/test-clients.mjs)。

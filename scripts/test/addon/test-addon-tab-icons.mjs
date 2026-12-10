@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { createContext, runInContext } from "node:vm";
 import { fileURLToPath } from "node:url";
-import { createReact } from "../../data-ui-harness.mjs";
+import { createReact } from "../../shared/data-ui-harness.mjs";
 import { installSharedTable } from "../../shared/shared-table.mjs";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));

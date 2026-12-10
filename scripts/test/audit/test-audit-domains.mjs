@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * scripts/audit-domains.mjs 与 @wb/sdk assertDomainDef 的回归测试。
+ * scripts/audit/audit-domains.mjs 与 @wb/sdk assertDomainDef 的回归测试。
  *
  * 只跑静态解析，不加载宿主、不连数据库：
  *  1. 把 packages/sdk/src 转译到临时目录，直接测 assertDomainDef 的 dev/production 两种口径；
@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { ADDONS, auditPlugin } from "../../audit-domains.mjs";
+import { ADDONS, auditPlugin } from "../../audit/audit-domains.mjs";
 
 const require = createRequire(import.meta.url);
 const ts = require("typescript");

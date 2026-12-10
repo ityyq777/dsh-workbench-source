@@ -3,7 +3,7 @@
 // 并确认不走宿主统一 schema 接口。
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { createReact } from "../../data-ui-harness.mjs";
+import { createReact } from "../../shared/data-ui-harness.mjs";
 
 const DBG = (...args) => { if (process.env.DBG) console.log(...args); };
 

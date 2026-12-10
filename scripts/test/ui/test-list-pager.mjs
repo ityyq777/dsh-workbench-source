@@ -1,12 +1,12 @@
 /**
  * 列表分页条回归：纯函数越界收敛 + 按钮禁用态与回调页码。
  *
- * 用 scripts/data-ui-harness.mjs 的迷你 React 直接渲染，不经过构建产物。
+ * 用 scripts/shared/data-ui-harness.mjs 的迷你 React 直接渲染，不经过构建产物。
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
-import { loadCjs, createReact } from '../../data-ui-harness.mjs';
+import { loadCjs, createReact } from '../../shared/data-ui-harness.mjs';
 
 const root = resolve(import.meta.dirname, '..', '..', '..');
 

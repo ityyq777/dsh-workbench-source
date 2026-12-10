@@ -1,6 +1,6 @@
 import {build} from 'esbuild';
 import {createServer} from 'node:http';
-const bundle=await build({entryPoints:['scripts/stats-ui-fixture.cjs'],bundle:true,write:false,format:'iife',platform:'browser',logLevel:'silent'});
+const bundle=await build({entryPoints:['scripts/preview/fixtures/stats-ui-fixture.cjs'],bundle:true,write:false,format:'iife',platform:'browser',logLevel:'silent'});
 console.log('Statistics browser fixture bundle PASS');
 if(process.argv.includes('--serve')){
  const server=createServer((req,res)=>{

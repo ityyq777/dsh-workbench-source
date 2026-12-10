@@ -9,7 +9,7 @@ assert.ok(!/shownCount|wbt-hint|data.truncated/.test(view));
 assert.ok(view.includes('renderFilters(React,'));
 assert.ok(!view.includes('h("nav"'));
 for (const f of viewFiles){const lines=readFileSync('packages/addons/tasks/client/views/'+f,'utf8').split('\n').length;assert.ok(lines<=900,f+' 超过 900 行硬上限');if(lines>600) console.warn('WARN '+f+' '+lines+' 行，已超过 600 行目标');}
-const bundle=await build({entryPoints:['scripts/filter-bar-ui-fixture.cjs'],bundle:true,write:false,format:'iife',platform:'browser',logLevel:'silent'});
+const bundle=await build({entryPoints:['scripts/preview/fixtures/filter-bar-ui-fixture.cjs'],bundle:true,write:false,format:'iife',platform:'browser',logLevel:'silent'});
 console.log('Filter bar source and browser bundle PASS');
 if(process.argv.includes('--serve')){
  const hostStyles=readFileSync('packages/shell/client/styles.cjs','utf8');

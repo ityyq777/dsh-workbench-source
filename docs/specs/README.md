@@ -31,7 +31,7 @@ flowchart TB
 ```bash
 # 1. 构建宿主
 pnpm install
-pnpm build && node scripts/dist-shell.mjs
+pnpm build && node scripts/build/dist-shell.mjs
 
 # 2. 安装到 DSH profile（会同时准备宿主）
 dsh plugin --profile web add file:$PWD/packages/shell-dist

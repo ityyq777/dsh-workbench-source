@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createReact, loadCjs } from "../../data-ui-harness.mjs";
+import { createReact, loadCjs } from "../../shared/data-ui-harness.mjs";
 
 const ROOT = fileURLToPath(new URL("../../..", import.meta.url));
 const VIEW_SRC = resolve(ROOT, "packages/addons/lib/action-schema-view.cjs");

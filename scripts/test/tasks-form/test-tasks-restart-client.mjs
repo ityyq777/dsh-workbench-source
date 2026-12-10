@@ -1,7 +1,7 @@
 /** 重启优先级回归：渲染真实抽出的创建弹窗，按分阶段流程派发表单事件。 */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { React, createRenderer, all, textOf, klass } from '../../helpers/test-react.mjs';
+import { React, createRenderer, all, textOf, klass } from '../../shared/test-react.mjs';
 const require = createRequire(import.meta.url);
 const copy = require('../../../packages/addons/tasks/client/ui/copy.cjs');
 const CreateModal = require('../../../packages/addons/tasks/client/modals/create-modal.cjs')({ React,

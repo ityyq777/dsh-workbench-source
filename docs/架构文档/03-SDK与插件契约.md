@@ -181,7 +181,7 @@ flowchart LR
 
 **怎么读。** 顺序不能倒：类型改了宿主不读新字段，就是「声明了没人读」；宿主读了插件不写，就是「能力清单指向空」。仓库里已经有这类漂移的实例——真实插件在 `capability` 里写了 `requires` 与 `fields`（`packages/addons/mail/lib/index.js`），而 `DomainCapability`（index.ts）**没有这两个字段**，读它们的只有宿主（[capabilities.ts](../../packages/shell/src/actions/capabilities.ts)）。所以第五步的契约测试必须同时覆盖正向（声明了要有人读）和反向（有人读了要声明）两种漂移。
 
-破坏性变更的判据是「旧宿主跑不跑得动新插件」，不是签名好不好看。SDK 0.8.0 移除 `subscribe` 时没留兼容期，直接改成由 `events.subscriptionAction` 指向的查询 action 回答，同时抬 `minShell`、要求改真插件与集成测试。图里最后一条回边就是审计脚本：`scripts/audit-domains.mjs` 用 TypeScript AST 比对表名、action 名与 `updated_at` 列，漂移了直接退出码 1。五处里最容易被漏的是第四处：agent 看不到源码，只能看到能力清单与 `input`。`input` 改了而清单没跟上，agent 会按旧参数调用，失败形态是 `INVALID_ARGS` 而不是类型错误，排查时容易怪到校验器头上。
+破坏性变更的判据是「旧宿主跑不跑得动新插件」，不是签名好不好看。SDK 0.8.0 移除 `subscribe` 时没留兼容期，直接改成由 `events.subscriptionAction` 指向的查询 action 回答，同时抬 `minShell`、要求改真插件与集成测试。图里最后一条回边就是审计脚本：`scripts/audit/audit-domains.mjs` 用 TypeScript AST 比对表名、action 名与 `updated_at` 列，漂移了直接退出码 1。五处里最容易被漏的是第四处：agent 看不到源码，只能看到能力清单与 `input`。`input` 改了而清单没跟上，agent 会按旧参数调用，失败形态是 `INVALID_ARGS` 而不是类型错误，排查时容易怪到校验器头上。
 
 ## 声明与实现分离：同一能力的两半
 
@@ -205,7 +205,7 @@ flowchart TB
     D4 -->|"缺实现：到点报找不到 action"| I4
 ```
 
-**怎么读。** 左边四项在 `registerDomain` 里被读，右边四项只在 `setup` 里发生（`capability` 是第五对，放进下面的表），宿主**不检查两边是否配对**——`assertDomainDef`（index.ts）只查 `id`/`title`/`version`/`tables`/`sharedTables`/`sync.tables`/`capability.records` 的**形状**，而且宿主注册时根本不调它，只有 `scripts/audit-domains.mjs` 用。配对是约定，不是运行时保证。「缺实现」全部是运行期症状：push 抛错、action 找不到、页签空白，都有日志可查。「缺声明」则是静默降级，更难发现：表没写进 `tables` 就不进备份、不出数据页；配置没写 `config` 就显示「该插件没有配置」；反例是事件——没写 `publishes` 时 push **直接抛错**，这是唯一会立刻暴露的缺声明。所以改插件时从右往左读更安全：先看 `setup` 真做了什么，再回头核对左边有没有对应声明。
+**怎么读。** 左边四项在 `registerDomain` 里被读，右边四项只在 `setup` 里发生（`capability` 是第五对，放进下面的表），宿主**不检查两边是否配对**——`assertDomainDef`（index.ts）只查 `id`/`title`/`version`/`tables`/`sharedTables`/`sync.tables`/`capability.records` 的**形状**，而且宿主注册时根本不调它，只有 `scripts/audit/audit-domains.mjs` 用。配对是约定，不是运行时保证。「缺实现」全部是运行期症状：push 抛错、action 找不到、页签空白，都有日志可查。「缺声明」则是静默降级，更难发现：表没写进 `tables` 就不进备份、不出数据页；配置没写 `config` 就显示「该插件没有配置」；反例是事件——没写 `publishes` 时 push **直接抛错**，这是唯一会立刻暴露的缺声明。所以改插件时从右往左读更安全：先看 `setup` 真做了什么，再回头核对左边有没有对应声明。
 
 | 只有声明、没有实现 | 只有实现、没有声明 |
 | --- | --- |

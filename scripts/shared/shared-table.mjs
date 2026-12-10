@@ -1,7 +1,7 @@
 /** 共享层测试垫片：给「加载 lib/client.js 产物」的测试补上 window.__WB_SHARED__。
  *
  * 插件产物里的相对共享控件引用在构建期被换成了读 `window.__WB_SHARED__` 的小壳
- * （见 scripts/build-addon-clients.mjs 的 sharedShimSource），浏览器里由宿主
+ * （见 scripts/build/build-addon-clients.mjs 的 sharedShimSource），浏览器里由宿主
  * packages/shell/client/shared-runtime.cjs 挂表。Node 侧的渲染测试没有宿主，就得自己挂一份：
  * 表里的条目取自 packages/addons/lib 的源码，用与预览脚本同一套 react 垫片加载，
  * 保证测试看到的共享控件与真宿主是同一份实现，而不是另写一套桩。

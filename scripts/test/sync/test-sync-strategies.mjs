@@ -1,5 +1,5 @@
 // 同步策略注册表的回归：默认行级、整体策略、未知 id 报错、旧 mode 兼容、自定义第三策略、逐表顺序。
-// 只走宿主 SyncEngine + 假云端（scripts/sync-fake-cloud.mjs），不启动完整宿主。
+// 只走宿主 SyncEngine + 假云端（scripts/shared/sync-fake-cloud.mjs），不启动完整宿主。
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { SCHEMA_SQL } from "../../../packages/core/lib/schema.js";
@@ -12,7 +12,7 @@ import {
   strategyIdOf,
 } from "../../../packages/shell/lib/sync/sync.js";
 import { emptyDelta } from "../../../packages/shell/lib/sync/sync-delta.js";
-import { createFakeCloud } from "../../sync-fake-cloud.mjs";
+import { createFakeCloud } from "../../shared/sync-fake-cloud.mjs";
 
 /** 每张测试表都给同一套列：id/name/parent_id/sort/updated_at/deleted_at/rev。 */
 function hostDb(tables) {

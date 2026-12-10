@@ -1,5 +1,5 @@
 /**
- * 一次性维护脚本验收：scripts/refresh-claimed-at-from-publish.mjs（任务 01a22f6b）。
+ * 一次性维护脚本验收：scripts/repair/refresh-claimed-at-from-publish.mjs（任务 01a22f6b）。
  *
  * 在临时库里覆盖：dry-run 零写入、时区口径（Asia/Shanghai 当天 00:00:00）、只补不覆盖、
  * 非法 publish_date 逐条跳过、快照与 sha256、updated_at 单调前进（不能写回发布日，否则
@@ -14,7 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 
 const dir = mkdtempSync(join(tmpdir(), 'wb-claimed-at-'));
 const dbPath = join(dir, 'fixture.db');
-const script = new URL('../../refresh-claimed-at-from-publish.mjs', import.meta.url).pathname;
+const script = new URL('../../repair/refresh-claimed-at-from-publish.mjs', import.meta.url).pathname;
 
 function boot() {
   const db = new DatabaseSync(dbPath);

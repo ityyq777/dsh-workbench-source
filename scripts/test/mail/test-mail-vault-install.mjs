@@ -10,7 +10,7 @@ import { once } from 'node:events';
 
 // 必须装发布树：插件 lib 里 import 的 ../../../lib/backend/* 只在 stage-release 后
 // 才会被复制进 <插件>/lib/backend 并改写成包内路径；直接装机内源码树会 ERR_MODULE_NOT_FOUND。
-execFileSync(process.execPath, [fileURLToPath(new URL('../../stage-release.mjs', import.meta.url))], { stdio: 'ignore' });
+execFileSync(process.execPath, [fileURLToPath(new URL('../../build/stage-release.mjs', import.meta.url))], { stdio: 'ignore' });
 const releaseDir = fileURLToPath(new URL('../../../dist/release/packages', import.meta.url));
 const cli = process.env.DSH_CLI || '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh';
 const scratch = mkdtempSync(join(realpathSync(tmpdir()), 'wb-mail-deps-'));

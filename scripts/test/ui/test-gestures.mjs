@@ -2,7 +2,7 @@
 // 纯函数部分不碰 DOM；hook 部分用迷你 React 垫片挂一次组件，事件用手写的指针对象调用。
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { createReact } from "../../data-ui-harness.mjs";
+import { createReact } from "../../shared/data-ui-harness.mjs";
 
 // 迷你 React 的 hook 槽位是实例级的：一个组件树一个实例，不能跨用例复用。
 const G = (await import("../../../packages/addons/lib/gestures.cjs")).default;

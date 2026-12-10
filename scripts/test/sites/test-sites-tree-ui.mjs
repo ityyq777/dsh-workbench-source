@@ -1,6 +1,6 @@
 // 站点目录树前端行为：无根行、移动模式纯图标按钮控制拖拽、三种落点参数正确。
-// 用 scripts/data-ui-harness.mjs 的迷你 React 就地挂载真实 view 源码，不启动浏览器。
-import { loadCjs, createReact } from "../../data-ui-harness.mjs";
+// 用 scripts/shared/data-ui-harness.mjs 的迷你 React 就地挂载真实 view 源码，不启动浏览器。
+import { loadCjs, createReact } from "../../shared/data-ui-harness.mjs";
 
 function assert(cond, msg) {
   if (!cond) throw new Error("ASSERT: " + msg);

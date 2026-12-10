@@ -1,6 +1,6 @@
 // 创建弹窗「标签」步：搜索过滤 + 勾选清单 + 新标签输入。
-// 用共享迷你 React（scripts/helpers/test-react.mjs）按步驱动，断言提交时的 tags 载荷。
-import { React, createRenderer, all, textOf, klass } from '../../helpers/test-react.mjs';
+// 用共享迷你 React（scripts/shared/test-react.mjs）按步驱动，断言提交时的 tags 载荷。
+import { React, createRenderer, all, textOf, klass } from '../../shared/test-react.mjs';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 

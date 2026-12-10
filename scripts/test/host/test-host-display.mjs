@@ -2,7 +2,7 @@
 // 用 React 垫片在 node 里挂一次 ViewOutlet，断言渲染出的 data-wb-variant / data-wb-density，
 // 不依赖真实浏览器（真实渲染核对看 addon-page-preview 与桌面端实机）。
 import assert from "node:assert/strict";
-import { createReact, loadCjs } from "../../data-ui-harness.mjs";
+import { createReact, loadCjs } from "../../shared/data-ui-harness.mjs";
 
 const failures = [];
 function check(name, fn) {

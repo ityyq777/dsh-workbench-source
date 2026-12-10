@@ -48,7 +48,7 @@ api.action("tags.create", {
   白名单子集校验（`packages/shell/src/actions/validate-hook.ts` 的 `assertArgsValid`），
   默认只 `console.warn` 并写一条审计，**不拦调用**；设 `WB_ACTION_VALIDATE=enforce` 才抛
   `INVALID_ARGS`。业务语义校验仍在 `execute` 里。此外 `actions.help`、Action 权限页的参数表、
-  `scripts/audit-actions.mjs` 也都读它；声明了却从不读的字段会被审计脚本当成缺陷抓出来
+  `scripts/audit/audit-actions.mjs` 也都读它；声明了却从不读的字段会被审计脚本当成缺陷抓出来
   （见[规范 02](../AGENTS规范/02-ActionSchema与页面数据.md)）。
 
 ### 1.1 一个 action 定义由哪几块构成
@@ -374,12 +374,12 @@ flowchart LR
 | 参数“传了没生效” | 字段不在 schema 里，被当成旧版通用字段忽略 | Workbench 工具返回顶部的「已忽略」提示 |
 | 入参明明不合 schema 却成功了 | 默认 `warn` 模式只告警不拦 | `audit.list` 搜「入参告警，未拦截」 |
 | 界面白屏或空列表 | 把 `{ ok, result }` 整包当数据，或把工厂当组件渲染 | 见[07 章第 6 节](07-视图与跨插件界面.md)与宿主页面实现 |
-| 声明的参数从不被读 | schema 与实现漂移 | `node scripts/audit-actions.mjs` 会直接指出 |
+| 声明的参数从不被读 | schema 与实现漂移 | `node scripts/audit/audit-actions.mjs` 会直接指出 |
 
 ## 8. 验证清单
 
 ```bash
-node scripts/audit-actions.mjs        # 五处一致：实现、schema、版本、文档、示例
+node scripts/audit/audit-actions.mjs        # 五处一致：实现、schema、版本、文档、示例
 node scripts/test/infra/test-origin-decls.mjs    # 声明来源 ⊇ 执行期 guard
 pnpm test:schema                      # /workbench/api/schema 快照与 actions.list 同源
 pnpm test:audit                       # 审计采集与脱敏

@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createContext, runInContext } from "node:vm";
-import { createReact } from "../../data-ui-harness.mjs";
+import { createReact } from "../../shared/data-ui-harness.mjs";
 
 const require = createRequire(import.meta.url);
 const { readFileSync } = require("node:fs");

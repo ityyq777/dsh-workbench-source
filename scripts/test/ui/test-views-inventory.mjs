@@ -186,7 +186,7 @@ check("问题清单按严重度排序并可筛掉提示", () => {
 const renderPage = async (display) => {
   // 页面里有 hooks，必须用垫片渲染；且模块里的 require("react") 要换成垫片，
   // 否则打进真实 React 会因为不在组件体内调用 hook 报「Invalid hook call」。
-  const { createReact, loadCjs } = await import("../../data-ui-harness.mjs");
+  const { createReact, loadCjs } = await import("../../shared/data-ui-harness.mjs");
   const rt = createReact();
   const sandboxGlobals = {
     document: {

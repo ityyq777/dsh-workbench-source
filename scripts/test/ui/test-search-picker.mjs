@@ -1,11 +1,11 @@
 /** 共享选择器内核回归：本地候选过滤、多选/单选、远端适配（tag-filter）分页取数。
  *
- * 用 scripts/data-ui-harness.mjs 的迷你 React 跑真实 hook/effect，不接触浏览器与构建产物。
+ * 用 scripts/shared/data-ui-harness.mjs 的迷你 React 跑真实 hook/effect，不接触浏览器与构建产物。
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
-import { loadCjs, createReact } from '../../data-ui-harness.mjs';
+import { loadCjs, createReact } from '../../shared/data-ui-harness.mjs';
 
 const root = resolve(import.meta.dirname, '..', '..', '..');
 

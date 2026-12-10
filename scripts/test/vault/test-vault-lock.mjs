@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDomain } from '../../../packages/addons/vault/lib/index.js';
-import { loadCjs, createReact } from '../../data-ui-harness.mjs';
+import { loadCjs, createReact } from '../../shared/data-ui-harness.mjs';
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 

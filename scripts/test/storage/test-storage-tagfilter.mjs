@@ -1,7 +1,7 @@
 // 储物标签查询控件的渲染/交互测试：首屏一页、滚动分页去重、200ms 防抖、
 // 多选清除、已选跨页保留、不可用时隐藏、整屏编辑器与记录页筛选面板的保存口径。
 import assert from "node:assert/strict";
-import { loadLucideReact } from "../../storage-visual-test-runtime.mjs";
+import { loadLucideReact } from "../../shared/storage-visual-test-runtime.mjs";
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { runInNewContext } from "node:vm";

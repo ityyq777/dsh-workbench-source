@@ -80,12 +80,12 @@ schema 不只是给 agent 看的说明书，现在由宿主在分发口执行。
 
 ```sh
 pnpm build:clients              # lib/client.js 是产物，版本号要跟 client.src.cjs 一致
-node scripts/audit-actions.mjs  # schema ↔ 实现 ↔ 版本号 ↔ 文档 四向核对，必须零问题
-node scripts/audit-lines.mjs    # 手写源行数：>600 告警、>900 阻断（生成物不计）
+node scripts/audit/audit-actions.mjs  # schema ↔ 实现 ↔ 版本号 ↔ 文档 四向核对，必须零问题
+node scripts/audit/audit-lines.mjs    # 手写源行数：>600 告警、>900 阻断（生成物不计）
 pnpm test:native && pnpm test:tags && pnpm test:sites && pnpm test:action-validate
 ```
 
-`scripts/audit-actions.mjs` 无头加载宿主与三个插件，直接拿真实注册的 schema 做比对：
+`scripts/audit/audit-actions.mjs` 无头加载宿主与三个插件，直接拿真实注册的 schema 做比对：
 
 - 版本漂移：五处版本号必须一致；
 - `required` 字段是否都在 `properties` 里；

@@ -13,7 +13,7 @@ import { SCHEMA_SQL } from "../../../packages/core/lib/schema.js";
 import { SyncClock, SyncEngine } from "../../../packages/shell/lib/sync/sync.js";
 import { ensureRolesSyncTable, mirrorRole, rolesSyncDomain } from "../../../packages/shell/lib/infra/roles/sync.js";
 import { DANMAKU_DDL } from "../../../packages/addons/danmaku/lib/db/db.js";
-import { createFakeCloud } from "../../sync-fake-cloud.mjs";
+import { createFakeCloud } from "../../shared/sync-fake-cloud.mjs";
 
 const DANMAKU_DOMAIN = "wb-addon-danmaku";
 

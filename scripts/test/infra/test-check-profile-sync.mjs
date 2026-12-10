@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SCRIPT = fileURLToPath(new URL("../../check-profile-sync.mjs", import.meta.url));
+const SCRIPT = fileURLToPath(new URL("../../verify/check-profile-sync.mjs", import.meta.url));
 const TMP = mkdtempSync(join(tmpdir(), "wb-profile-sync-"));
 const FIXTURES = [];
 

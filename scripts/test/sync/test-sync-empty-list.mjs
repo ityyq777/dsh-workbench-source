@@ -16,7 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCHEMA_SQL } from "../../../packages/core/lib/schema.js";
 import { SyncEngine, SyncClock } from "../../../packages/shell/lib/sync/sync.js";
-import { createFakeCloud } from "../../sync-fake-cloud.mjs";
+import { createFakeCloud } from "../../shared/sync-fake-cloud.mjs";
 
 const ROOT = fileURLToPath(new URL("../../..", import.meta.url));
 

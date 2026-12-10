@@ -5,7 +5,7 @@ import { SCHEMA_SQL } from "../../../packages/core/lib/schema.js";
 import { SyncEngine, SyncClock } from "../../../packages/shell/lib/sync/sync.js";
 import { writeConflict } from "../../../packages/core/lib/repo.js";
 import { applyIncoming } from "../../../packages/shell/lib/sync/sync-incoming.js";
-import { createFakeCloud } from "../../sync-fake-cloud.mjs";
+import { createFakeCloud } from "../../shared/sync-fake-cloud.mjs";
 
 function hostDb() {
   const db = new DatabaseSync(":memory:");

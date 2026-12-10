@@ -3,13 +3,13 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, renameSync, readFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { auditStructure, importsOf, LAYOUT, ROOT } from '../../audit-structure.mjs';
-import { sourceFiles, readLibSource, resolveLineBudgets } from '../../source-files.mjs';
+import { auditStructure, importsOf, LAYOUT, ROOT } from '../../audit/audit-structure.mjs';
+import { sourceFiles, readLibSource, resolveLineBudgets } from '../../shared/source-files.mjs';
 const root=mkdtempSync(join(tmpdir(),'wb-structure-'));
 const put=(path,text='export const value=1;')=>{const file=join(root,path);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,text);return file;};
 const base=LAYOUT.scopes['tasks/lib'].root;
 const audit=()=>auditStructure({root,scopes:['tasks/lib']});
-const cli=(...args)=>spawnSync(process.execPath,[join(ROOT,'scripts/audit-structure.mjs'),'--root',root,...args],{encoding:'utf8'});
+const cli=(...args)=>spawnSync(process.execPath,[join(ROOT,'scripts/audit/audit-structure.mjs'),'--root',root,...args],{encoding:'utf8'});
 const has=code=>audit().issues.some(issue=>issue.code===code);
 try {
   for(const spec of Object.values(LAYOUT.scopes)) mkdirSync(join(root,spec.root),{recursive:true});
@@ -64,6 +64,6 @@ try {
     assert([...counts.values()].every(n=>n<=LAYOUT.maxFilesPerDirectory));
     for(const file of sourceFiles(join(ROOT,spec.root))) {const rel=relative(join(ROOT,spec.root),file).split('\\').join('/');assert(Object.hasOwn(spec.files,rel)||targets.includes(rel)||(spec.root==='packages/addons/tasks/lib'&&['db/timeline-schema.js','db/ownership-path.js'].includes(rel))||(spec.root==='packages/addons/sites/lib'&&rel==='db/accounts-schema.js'),'unmapped baseline '+file);}
   }
-  const e2e=readFileSync(join(ROOT,'scripts/e2e.mjs'),'utf8');assert(e2e.includes('"scripts/audit-structure.mjs"'));assert(!e2e.includes('--scope'));
+  const e2e=readFileSync(join(ROOT,'scripts/verify/e2e.mjs'),'utf8');assert(e2e.includes('"scripts/audit/audit-structure.mjs"'));assert(!e2e.includes('--scope'));
   console.log('STRUCTURE TEST PASS: CLI failures, scopes, roots, depth/count, dependency graph, recursive inventory and frozen budget relocation');
 } finally {assert(resolve(root).startsWith(resolve(tmpdir())+'/wb-structure-'));rmSync(root,{recursive:true,force:true});}

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadCjs, createReact } from '../../data-ui-harness.mjs';
+import { loadCjs, createReact } from '../../shared/data-ui-harness.mjs';
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 

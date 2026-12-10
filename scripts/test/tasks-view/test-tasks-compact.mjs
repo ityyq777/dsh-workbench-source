@@ -11,7 +11,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createReact, loadCjs } from '../../data-ui-harness.mjs';
+import { createReact, loadCjs } from '../../shared/data-ui-harness.mjs';
 
 const ROOT = new URL('../../..', import.meta.url).pathname;
 const TASKS = join(ROOT, 'packages/addons/tasks/client');

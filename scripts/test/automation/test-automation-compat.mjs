@@ -71,7 +71,7 @@ assert.match(notices[0], /dsh-workbench-host \d+\.\d+\.\d+/);
 assert.match(notices[0], /不插入任何插件行/);
 
 // 发布树登记：ADDON_META 与市场草稿都要有它，且文案写明内化版本。
-const stage = readFileSync(join(ROOT, "scripts/stage-release.mjs"), "utf8");
+const stage = readFileSync(join(ROOT, "scripts/build/stage-release.mjs"), "utf8");
 assert.ok(stage.includes("automation: {"), "stage-release 的 ADDON_META 必须登记 automation");
 assert.match(stage, /自 dsh-workbench-host 0\.17\.0 起已内置于宿主/);
 const drafting = join(ROOT, "dist/release/marketplace/ityyq777__dsh-workbench--packages-automation.yml");

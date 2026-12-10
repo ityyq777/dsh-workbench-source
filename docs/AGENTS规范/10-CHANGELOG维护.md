@@ -11,7 +11,7 @@
 
 ## 1. 适用范围
 
-审计脚本 `scripts/audit-changelog.mjs` 自动枚举，不维护第二份包清单：
+审计脚本 `scripts/audit/audit-changelog.mjs` 自动枚举，不维护第二份包清单：
 
 - 宿主 `packages/shell`；
 - SDK `packages/sdk`；
@@ -93,7 +93,7 @@
 
 ## 5. 审计：`pnpm audit:changelog`
 
-实现 `scripts/audit-changelog.mjs`，`stage-release` 发布前也会跑同一份审计。逐个包核对五项：
+实现 `scripts/audit/audit-changelog.mjs`，`stage-release` 发布前也会跑同一份审计。逐个包核对五项：
 
 1. 同目录存在 `CHANGELOG.md`；
 2. 首行是一级标题；

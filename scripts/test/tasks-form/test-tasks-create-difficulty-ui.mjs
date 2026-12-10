@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { React, createRenderer, all, textOf, klass } from '../../helpers/test-react.mjs';
+import { React, createRenderer, all, textOf, klass } from '../../shared/test-react.mjs';
 const require = createRequire(import.meta.url);
 const dir = '../../../packages/addons/tasks/client/';
 const copy = require(dir + 'ui/copy.cjs');

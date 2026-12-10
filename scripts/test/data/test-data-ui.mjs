@@ -6,7 +6,7 @@
  */
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { createReact, loadCjs } from "../../data-ui-harness.mjs";
+import { createReact, loadCjs } from "../../shared/data-ui-harness.mjs";
 
 const dataViewFile = fileURLToPath(new URL("../../../packages/addons/lib/data-view.cjs", import.meta.url));
 

@@ -91,7 +91,7 @@ dsh plugin --profile web add dsh-workbench-vault
 - 装任意一个业务包都会自动安装宿主 `dsh-workbench-host`（业务包依赖它），不需要先单独装宿主；
 - 也可以在同一个 profile 里装多个业务包，它们共享同一份宿主与同一套数据；
 - 宿主版本下限见各包 `wb.addon.minShell`（当前最低 0.5.0，最新插件要求 0.6.7）；想用未发布的本地构建，
-  先 `pnpm build && node scripts/dist-shell.mjs`，再
+  先 `pnpm build && node scripts/build/dist-shell.mjs`，再
   `dsh plugin --profile web add "file:$PWD/packages/addons/tasks"`。
 
 这些包是**工作台宿主上的功能插件**，不能脱离宿主单独运行；单包安装链路的完整验证过程、
@@ -104,7 +104,7 @@ dsh plugin --profile web add dsh-workbench-vault
 - 发布镜像：https://github.com/ityyq777/dsh-workbench
 - 包目录：[`packages/`](https://github.com/ityyq777/dsh-workbench/tree/main/packages)，一个目录一个 npm 包
 
-> 发布镜像由源码主仓库的 `scripts/stage-release.mjs` 生成，`packages/` 下的目录都是可发布的 npm 包。
+> 发布镜像由源码主仓库的 `scripts/build/stage-release.mjs` 生成，`packages/` 下的目录都是可发布的 npm 包。
 > 修改代码请回 [源码主仓库](https://github.com/ityyq777/dsh-workbench-source)，不要直接编辑生成出来的文件。
 
 ## 数据与隐私
@@ -122,7 +122,7 @@ dsh plugin --profile web add dsh-workbench-vault
 
 ```sh
 pnpm install
-pnpm build && node scripts/dist-shell.mjs
+pnpm build && node scripts/build/dist-shell.mjs
 pnpm test:e2e
 ```
 

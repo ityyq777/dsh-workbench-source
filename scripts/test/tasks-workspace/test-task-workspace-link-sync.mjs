@@ -8,7 +8,7 @@ import { SCHEMA_SQL } from "../../../packages/core/lib/schema.js";
 import { SyncEngine, SyncClock } from "../../../packages/shell/lib/sync/sync.js";
 import { WORKSPACE_DDL } from "../../../packages/addons/tasks/lib/db/workspace-schema.js";
 import { taskSync } from "../../../packages/addons/tasks/lib/infra/sync.js";
-import { createFakeCloud } from "../../sync-fake-cloud.mjs";
+import { createFakeCloud } from "../../shared/sync-fake-cloud.mjs";
 
 // 只挑与关联有关的两张表，避免把任务树的整表收敛卷进来。
 const LINK_TABLES = taskSync.tables.filter((it) => it.name === "task_workspace" || it.name === "task_workspace_link");

@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { createRenderer, textOf, React as ReactStub } from '../../helpers/test-react.mjs';
+import { createRenderer, textOf, React as ReactStub } from '../../shared/test-react.mjs';
 
 const ROOT = new URL('../../..', import.meta.url).pathname;
 const require = createRequire(import.meta.url);
