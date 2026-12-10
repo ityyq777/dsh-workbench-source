@@ -34,7 +34,9 @@ module.exports = function TasksStatsNarrowShell(props) {
   var body = statsView.TasksStatsBody(Object.assign({}, props, {
     shellOpts: {
       shellClass: "wbt-stats-narrow",
-      histHeight: 104,
+      // 柱形图总高 128 = 16 顶部留白 + 数值行 16 + 柱形区 70 + 标签行 16 + 两个 5px 间距；
+      // 柱形区留到 70px，展开折叠区后柱高差异仍看得清，不会被压成一条。
+      histHeight: 128,
       donutLegendBottom: true,
       toolbarMode: "panel",
       inlineNodePicker: false,

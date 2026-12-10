@@ -1,7 +1,14 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.10.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.10.2（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.10.2 — 2026-12-10
+
+修窄档凭据列表「卡片互相重叠」（用户截图：类型徽标被下一张卡的边框切掉半行）：
+
+- 根因：`.wbv-sec-list` 是定高的列向滚动容器，行 `.wbv-sec` 默认 `flex-shrink:1`，真机 390px 下被压到装不下内容，标题与徽标溢出到下一张卡前面。
+- `.wbv-sec-list>*` 与 `.wbv-list-body>*` 显式 `flex:none`：行高交回卡片内容，行数多时由列表自身滚动承担，不再靠压缩行来腾空间。真浏览器复现页实测：强制 `min-height:0` 时修复前行高 113 → 93px 被压扁，修复后保持 113px 且内容全部落在行内。
 
 ## 0.10.1 — 2026-12-10
 
@@ -37,7 +44,7 @@
   谓词时最宽的那条反而最后命中，390px 下实际渲染 `SecretsMidView`。改为
   `mid(899) → compact(759) → narrow(519)` 后，窄屏才真正落到对应的壳。
   真宿主 390px 取证：`data-wb-variant` 从 `secrets.mid` 变为 `secrets.narrow`。
-- `scripts/audit-display-variants.mjs` 补 `VARIANT_ORDER_INVERTED`：同一组谓词键下
+- `scripts/audit/ui/audit-display-variants.mjs` 补 `VARIANT_ORDER_INVERTED`：同一组谓词键下
   `maxWidth` 必须严格递减（最窄的一档写在最后），否则审计直接报错。这条是本次事故的守卫，
   已用反序源码验证能拦住。
 

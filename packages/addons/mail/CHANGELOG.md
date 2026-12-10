@@ -1,7 +1,15 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.16.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.16.2（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.16.2 — 2026-12-10
+
+修窄档「界面报错」红条：真宿主上刷新收件箱直接抛 `TypeError: st.listQ.refresh is not a function`。
+
+- 根因：`client/views/shell/state.cjs` 的 `refreshList()` / `refreshBoxes()` 把共享查询层句柄当成 `C.useLoad` 句柄用。`packages/addons/lib/client/query.cjs` 的 `useQuery` 只返回 `{ key, status, loading, fetching, data, error, updatedAt, refetch, invalidate }`，没有 `refresh`。
+- 这两处的语义是「写完数据已过期、现在就要新值」，`invalidate` 只标脏、要等下一轮事件才取数，替代不了即时刷新，所以改用 `refetch()`；`session.cjs` 里教错契约的注释同步改成 refetch。
+- 三处测试桩原先伪造了 `refresh()`，会把这类回归糊过去，现改为真实句柄形状（`test/narrow-shell.test.mjs`、`scripts/test/mail/test-mail-compact.mjs`、`scripts/test/mail/test-mail-layout.mjs`）。新增 `test/shell-state-refresh.test.mjs`：断言只调 `refetch`、`st.notice` 保持 null、服务端请求数 1→2；改回 `.refresh()` 会立刻复现原报错。
 
 ## 0.16.1 — 2026-12-10
 

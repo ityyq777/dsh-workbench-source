@@ -5,7 +5,12 @@ var SW = require("../../addons/lib/switch.cjs");
 var NF = require("../../addons/lib/number-field.cjs");
 var schemeStyles = require("../../addons/lib/config-scheme-bar.cjs").styles.join("\n").replace(/__P__/g, "wbh");
 var CSS = [
-  ".wb-root{--wb-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));display:flex;flex-direction:column;height:100%;box-sizing:border-box;overflow:auto;color:inherit;font-size:13px;background:var(--dsw-alias-bg-base,var(--dsw-alias-bg-layer-2,color-mix(in oklab,currentColor 4%,transparent)));padding:24px 28px}",
+  // 页面底色分两层：外层是主题的 base（普通主题下不透明，观感与历史完全一致），
+  // 内层垫一层 layer-2。皮肤类主题会把 base 的 alpha 调到 0（skin-center 的
+  // backgroundOpacity=0 → --dsw-skin-scrim:0 → base 变成 rgba(16,20,40,0)），
+  // 只写 base 时整页是透明的，内容一短就露出皮肤壁纸，看起来像「底部大面积留白」。
+  // 内层与 .wb-immersive 的底色同源，所以插件全屏页与宿主内置页的页面底色一致。
+  ".wb-root{--wb-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));display:flex;flex-direction:column;height:100%;box-sizing:border-box;overflow:auto;color:inherit;font-size:13px;background:linear-gradient(var(--dsw-alias-bg-base,transparent),var(--dsw-alias-bg-base,transparent)),var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent)));padding:24px 28px}",
   ".wb-inner{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1040px;margin:0 auto}",
   ".wb-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}",
   ".wb-hero h2{margin:0;font-size:18px;font-weight:650;letter-spacing:.2px}",
@@ -798,6 +803,10 @@ var NARROW_SHELL = [
   // 阶梯属性写在 <html>（与共享件的 :where([data-wb-lt760]) 同一处），所以用祖先选择器。
   "[data-wb-lt600] .wb-root .wb-immersive-main{padding-bottom:max(10px,var(--wb-safe-bottom,0px))}",
   "[data-wb-lt480] .wb-root .wb-immersive-main{padding-bottom:max(8px,var(--wb-safe-bottom,0px))}",
+  // 宿主内置页的窄档壳（.wbh-main）走同一套阶梯：底padding 只留一层安全区，
+  // 与插件全屏页一致，避免内置页底部比插件页多出一段 16px 的空白。
+  "[data-wb-lt600] .wb-root .wbh-main{padding-bottom:max(10px,var(--wb-safe-bottom,0px))}",
+  "[data-wb-lt480] .wb-root .wbh-main{padding-bottom:max(8px,var(--wb-safe-bottom,0px))}",
 ];
 
 var AUTO_CSS = require("./automation/styles.cjs");

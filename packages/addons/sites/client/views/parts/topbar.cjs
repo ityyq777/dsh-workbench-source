@@ -58,13 +58,19 @@ function SearchBox(p) {
 }
 
 // 32×32 的图标按钮：窄档顶栏只放得下图标，文字留给读屏（.wbs-sr）。
+// 类名必须同时带 .wbs-btn：基础外观（appearance/边框/底色/文字色）与 hover、focus-visible、
+// disabled 三态都写在 .wbs-btn 上，只挂 .wbs-iconbtn 会退化成浏览器默认按钮样式。
+// .icononly 表示「只有图标」，由 .wbs-iconbtn 把自己的内边距收回去。
 function IconAction(p) {
+  // on 表示当前有生效的查询/筛选，两者都是切换型图标按钮：调用方没单独给 pressed 时，
+  // 用 on 推导 aria-pressed，让读屏与视觉的「已激活」状态一致。
+  var pressed = p.pressed === undefined ? p.on : p.pressed;
   return h("button", {
     type: "button",
-    className: "wbs-iconbtn" + (p.on ? " on" : "") + (p.primary ? " primary" : ""),
+    className: "wbs-btn icononly wbs-iconbtn" + (p.on ? " on" : "") + (p.primary ? " primary" : ""),
     title: p.label,
     "aria-label": p.label,
-    "aria-pressed": p.pressed === undefined ? undefined : (p.pressed ? "true" : "false"),
+    "aria-pressed": pressed === undefined ? undefined : (pressed ? "true" : "false"),
     ref: p.btnRef,
     onClick: p.onClick,
   },
@@ -78,7 +84,7 @@ function IconAction(p) {
 function SelectBar(p) {
   var lang = p.lang;
   return h("div", { className: "wbs-topbar wbs-selbar" },
-    h("button", { type: "button", className: "wbs-iconbtn", title: text(lang, "exitSelect"), "aria-label": text(lang, "exitSelect"), onClick: p.onExit },
+    h("button", { type: "button", className: "wbs-btn icononly wbs-iconbtn", title: text(lang, "exitSelect"), "aria-label": text(lang, "exitSelect"), onClick: p.onExit },
       h(Icon, { name: "x", size: 16 }), h("span", { className: "wbs-sr" }, text(lang, "exitSelect"))),
     h("span", { className: "wbs-selcount", "aria-live": "polite" }, text(lang, "selectTitle", { n: p.count })),
     h("div", { className: "wbs-grow" }),

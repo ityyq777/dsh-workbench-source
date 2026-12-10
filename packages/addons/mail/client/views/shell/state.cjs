@@ -169,12 +169,16 @@ function createStore(api) {
     st.notice = { kind: "error", text: C.errText(e) };
   }
 
+  // 刷新统一走共享查询层（packages/addons/lib/client/query.cjs 的 useQuery）的既有契约：
+  // 句柄只有 refetch / invalidate，没有 refresh。这里是「写完之后当前数据已经过期，现在就要新值」，
+  // 所以用 refetch（立即重取，重取期间保留上一份数据，页面不闪空）；
+  // invalidate 只把查询标脏，等下一轮事件或重新订阅才取数，替代不了这里的即时刷新。
   function refreshList() {
-    if (st.listQ) st.listQ.refresh();
+    if (st.listQ) st.listQ.refetch();
   }
 
   function refreshBoxes() {
-    if (st.boxesQ) st.boxesQ.refresh();
+    if (st.boxesQ) st.boxesQ.refetch();
   }
 
   function closeReader() {

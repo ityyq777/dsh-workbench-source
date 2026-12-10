@@ -1,4 +1,4 @@
-// 由 scripts/build-addon-clients.mjs 生成；请修改对应 client/client.src.cjs 后重新构建。
+// 由 scripts/build/build-addon-clients.mjs 生成；请修改对应 client/client.src.cjs 后重新构建。
 window.__ModuleLoader__ = window.__ModuleLoader__ || { modules: {}, load: function (m) { this.modules[m.id] = m.factory; } };
 window.__ModuleLoader__.load({
   id: "dsh-workbench",
@@ -3783,6 +3783,12 @@ var require_disclosure_styles = __commonJS({
       ".wb-disc[open]>summary .wb-disc-chev{transform:rotate(90deg)}",
       ".wb-disc-title{min-width:0;overflow-wrap:anywhere}",
       ".wb-disc-meta{font-weight:400;font-size:12px;color:var(--wb-muted,var(--dsw-alias-label-tertiary,GrayText))}",
+      // 说明较长时改成两行：标题独占一行，口径说明落在标题下方并与标题左对齐。
+      // 只在调用方显式传 stacked 时生效，别的折叠面板仍是一行紧凑头。
+      '.wb-disc-stacked>summary{display:grid;grid-template-columns:14px minmax(0,1fr);grid-template-areas:"chev title" ". meta";column-gap:6px;row-gap:2px;align-items:center}',
+      ".wb-disc-stacked .wb-disc-chev{grid-area:chev}",
+      ".wb-disc-stacked .wb-disc-title{grid-area:title}",
+      ".wb-disc-stacked .wb-disc-meta{grid-area:meta;line-height:1.5;overflow-wrap:anywhere}",
       ".wb-disc-body{margin-top:8px;min-width:0;animation:wb-disc-in 160ms ease}",
       "@keyframes wb-disc-in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}",
       "@media(prefers-reduced-motion:reduce){.wb-disc-chev{transition:none}.wb-disc-body{animation:none}}"
@@ -4746,7 +4752,8 @@ var require_disclosure = __commonJS({
     function createDisclosure(React) {
       var h2 = React.createElement;
       function Disclosure(props) {
-        var attrs = Object.assign({ className: ("wb-disc " + (props.className || "")).trim() }, props.attrs || {});
+        var cls = "wb-disc" + (props.stacked ? " wb-disc-stacked" : "") + (props.className ? " " + props.className : "");
+        var attrs = Object.assign({ className: cls }, props.attrs || {});
         if (props.open !== void 0) attrs.open = !!props.open;
         else if (props.defaultOpen !== void 0) attrs.open = !!props.defaultOpen;
         if (props.onToggle) attrs.onToggle = props.onToggle;
@@ -5380,6 +5387,12 @@ var require_narrow_shell_styles = __commonJS({
       ".wbh-icon-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
       ".wbh-icon-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
       ".wbh-main{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:10px;padding:10px 10px calc(16px + var(--wb-safe-bottom,0px))}",
+      // 首页窄档/紧凑档只装了一两个插件时，主区会剩下一大段没有内容的高度，卡片看着「浮在上面」。
+      // 这里让尾部那一节（管理入口网格，[data-section=manage]）吃掉剩余空间，页面以
+      // 「插件卡 → 管理入口」收尾贴住安全区，而不是留一段空背景。
+      // 用 flex 的 auto margin 实现：还有剩余高度时它把这一节推到底，内容超出一屏时自动算 0，
+      // 不影响正常滚动；整理态（.wbh-arrange）没有 data-section，不会被推到底。
+      ".wbh-home .wbh-main>[data-section=manage]:last-child{margin-top:auto}",
       ".wbh-note{flex:none;padding:6px 12px;font-size:12px;color:var(--wb-accent);background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
       ".wbh-hint{margin:0;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
       ".wbh-section{display:flex;flex-direction:column;gap:8px;min-width:0}",
@@ -5477,7 +5490,12 @@ var require_styles3 = __commonJS({
     var NF = require_number_field();
     var schemeStyles = require_config_scheme_bar().styles.join("\n").replace(/__P__/g, "wbh");
     var CSS2 = [
-      ".wb-root{--wb-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));display:flex;flex-direction:column;height:100%;box-sizing:border-box;overflow:auto;color:inherit;font-size:13px;background:var(--dsw-alias-bg-base,var(--dsw-alias-bg-layer-2,color-mix(in oklab,currentColor 4%,transparent)));padding:24px 28px}",
+      // 页面底色分两层：外层是主题的 base（普通主题下不透明，观感与历史完全一致），
+      // 内层垫一层 layer-2。皮肤类主题会把 base 的 alpha 调到 0（skin-center 的
+      // backgroundOpacity=0 → --dsw-skin-scrim:0 → base 变成 rgba(16,20,40,0)），
+      // 只写 base 时整页是透明的，内容一短就露出皮肤壁纸，看起来像「底部大面积留白」。
+      // 内层与 .wb-immersive 的底色同源，所以插件全屏页与宿主内置页的页面底色一致。
+      ".wb-root{--wb-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));display:flex;flex-direction:column;height:100%;box-sizing:border-box;overflow:auto;color:inherit;font-size:13px;background:linear-gradient(var(--dsw-alias-bg-base,transparent),var(--dsw-alias-bg-base,transparent)),var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent)));padding:24px 28px}",
       ".wb-inner{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1040px;margin:0 auto}",
       ".wb-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}",
       ".wb-hero h2{margin:0;font-size:18px;font-weight:650;letter-spacing:.2px}",
@@ -6265,7 +6283,11 @@ var require_styles3 = __commonJS({
       // 不再「主区留白 + 底条留白 + 安全区」三段叠加。放在文件最后，靠顺序压过上面的 @media。
       // 阶梯属性写在 <html>（与共享件的 :where([data-wb-lt760]) 同一处），所以用祖先选择器。
       "[data-wb-lt600] .wb-root .wb-immersive-main{padding-bottom:max(10px,var(--wb-safe-bottom,0px))}",
-      "[data-wb-lt480] .wb-root .wb-immersive-main{padding-bottom:max(8px,var(--wb-safe-bottom,0px))}"
+      "[data-wb-lt480] .wb-root .wb-immersive-main{padding-bottom:max(8px,var(--wb-safe-bottom,0px))}",
+      // 宿主内置页的窄档壳（.wbh-main）走同一套阶梯：底padding 只留一层安全区，
+      // 与插件全屏页一致，避免内置页底部比插件页多出一段 16px 的空白。
+      "[data-wb-lt600] .wb-root .wbh-main{padding-bottom:max(10px,var(--wb-safe-bottom,0px))}",
+      "[data-wb-lt480] .wb-root .wbh-main{padding-bottom:max(8px,var(--wb-safe-bottom,0px))}"
     ];
     var AUTO_CSS = require_styles2();
     var DISC_CSS = require_disclosure_styles();
@@ -28867,11 +28889,13 @@ var require_stats_charts = __commonJS({
         ".@-srow-l b{margin-left:auto;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
         ".@-strack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--dsw-alias-bg-skeleton)}",
         ".@-seg-f{height:100%}",
-        ".@-hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:16px}",
+        // 高度含顶部留白，统一按 border-box 计算，柱形像素高度与样式表里的 58px 文字/间距口径一致。
+        ".@-hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:16px;box-sizing:border-box}",
         ".@-hbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0;height:100%}",
-        ".@-hbar-v{font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}",
+        // 数值行与标签行固定 16px 行高：柱形高度按「总高 - 16 顶部留白 - 42 文字与间距」换算，避免两端对不上。
+        ".@-hbar-v{font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}",
         ".@-hbar-f{width:100%;max-width:44px;border-radius:5px 5px 0 0;background:var(--dsw-alias-state-business-primary);min-height:2px}",
-        ".@-hbar-l{font-size:11px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}",
+        ".@-hbar-l{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}",
         ".@-trend{width:100%;height:auto;display:block}",
         ".@-tlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
         ".@-trend-wrap{position:relative}",
@@ -29239,6 +29263,8 @@ var require_stats_charts = __commonJS({
         }, 0) || 1;
         var interactive = typeof props.onSelect === "function";
         var hint = props.selectHint || "";
+        var totalHeight = Number(props.height) || 0;
+        var plotHeight = totalHeight ? Math.max(24, totalHeight - 58) : 0;
         return h2(
           "div",
           { className: prefix + "-hist", style: props.height ? { height: props.height } : void 0, role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function(d) {
@@ -29266,7 +29292,7 @@ var require_stats_charts = __commonJS({
                 } : void 0
               },
               h2("span", { className: prefix + "-hbar-v" }, num(props.lang, d.count)),
-              h2("span", { className: prefix + "-hbar-f", style: { height: Math.max(2, count / max * 100) + "%", background: d.color || props.color || COLORS[0] } }),
+              h2("span", { className: prefix + "-hbar-f", style: { height: totalHeight ? Math.max(2, Math.round(count / max * plotHeight)) + "px" : Math.max(2, count / max * 100) + "%", background: d.color || props.color || COLORS[0] } }),
               h2("span", { className: prefix + "-hbar-l" }, d.label)
             );
           })

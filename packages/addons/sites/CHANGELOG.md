@@ -1,7 +1,14 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.23.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.23.2（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.23.2 — 2026-12-10
+
+修顶栏图标按钮在深色主题下突兀（用户截图为浅灰底 + 深色图标的两颗按钮）：
+
+- 根因：`client/views/parts/topbar.cjs` 的 `IconAction` 只挂了尺寸类 `.wbs-iconbtn`，而 appearance / border / background / color 这些基础外观全写在 `.wbs-btn` 上，按钮因此落到浏览器 UA 默认样式。现在类名统一为 `wbs-btn icononly wbs-iconbtn`，同一处修正同步到 `views/stats-parts.cjs`、`views/parts/dir-browser.cjs`、`views/parts/search-screen.cjs`，5 个调用点全部带基类。
+- 补齐图标按钮四态并全部取主题 token：`.wbs-iconbtn:hover` 走 accent 混合底/边/前景；`.wbs-btn[aria-pressed="true"]` 与 `.wbs-btn.on` 共用一份选中态；`:focus-visible` 用实心 accent 描边环；`:disabled` 半透明并收回 hover 高亮。IconAction 的 `aria-pressed` 由 `on` / `pressed` 推导。
 
 ## 1.23.1 — 2026-12-10
 

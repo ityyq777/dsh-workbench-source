@@ -1,7 +1,15 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.23（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.24（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.24 — 2026-12-10
+
+修窄屏首页底部「留白过多」，并补齐窄档安全区阶梯：
+
+- 首页底色不再只取 `--dsw-alias-bg-base`。皮肤把 base 调成透明（`backgroundOpacity:0` ⇒ `--dsw-skin-scrim:0`）时整页底色失效，内容结束处直接透出壁纸，读起来就是「下方留白过多」。改为 base + `--dsw-alias-bg-layer-2` 双层叠加：普通主题观感不变，皮肤下与插件整屏页（`.wb-immersive`）同源地给出不透明底色。
+- 窄档 / 紧凑档把管理入口压到主区底部：`.wbh-home .wbh-main>[data-section=manage]:last-child{margin-top:auto}`。插件少时页面以「卡片 + 管理入口」收尾；内容超出时该 auto 边距算 0，等同现状；整理态与无管理入口的情况不受影响。
+- 窄屏安全区阶梯补 `.wbh-main` 一档：≤760 用 `max(10px, var(--wb-safe-bottom))`、≤520 用 `max(8px, ...)`，与插件整屏页同一套口径，不再恒吃 `calc(16px + safe-bottom)`。
 
 ## 0.35.23 — 2026-12-10
 
@@ -103,7 +111,7 @@ automation 窄屏 v2：开关即主任务、四步整屏编辑与时间线，三
 - `pnpm build` 默认全量外置：13 个插件客户端合计 3288.2KB → 2305.7KB（省 982.5KB，29.9%），
   共享控件的重复实现归零。构建期新增体积预算（`WB_CLIENT_BUDGET_KB`，默认 2400KB），
   某个产物重新内联共享控件会直接判红。
-- 新增 `scripts/measure-clients.mjs`（体积账与内联对照）、`scripts/shared/shared-table.mjs`
+- 新增 `scripts/build/measure-clients.mjs`（体积账与内联对照）、`scripts/shared/shared-table.mjs`
   （Node 测试垫片：按同一份清单加载共享控件，供加载 `lib/client.js` 产物的测试使用）。
 ## 0.35.14 — 2026-12-07
 
@@ -112,7 +120,7 @@ automation 窄屏 v2：开关即主任务、四步整屏编辑与时间线，三
   供插件产物在构建期换成「查表」的小壳后共用同一份实现。插件原来的 `require("../../lib/x.cjs")`
   会被各打一份（13 个客户端合计多出约 749KB），而 DSH 给插件的 `require` 是固定表、不能加
   workbench 自己的模块名，所以只能这样由宿主提供。缺表或缺模块时插件侧显式抛错，不静默降级。
-- `scripts/addon-page-preview.mjs` 增加 `/shared.js`，直接 bundle 同一份 `shared-runtime.cjs`，
+- `scripts/preview/host/addon-page-preview.mjs` 增加 `/shared.js`，直接 bundle 同一份 `shared-runtime.cjs`，
   预览与真宿主不出现两套清单。
 ## 0.35.13 — 2026-12-07
 
@@ -192,7 +200,7 @@ automation 窄屏 v2：开关即主任务、四步整屏编辑与时间线，三
   不可见时 rAF 被冻结，合并句柄永远是旧的，之后所有 resize 都被吞掉。改用 16ms 定时器合并。
 - 「视图注册」页的快照不再永久缓存：插件客户端是异步注册的，改为跟随宿主注册表版本号重算
   （`client.src.cjs` 新增 `getStoreVersion()`）。
-- `scripts/stage-release.mjs` 增加陈旧产物守卫：`packages/shell-dist/client/client.js` 比源码产物旧
+- `scripts/build/stage-release.mjs` 增加陈旧产物守卫：`packages/shell-dist/client/client.js` 比源码产物旧
   时直接报错并提示先跑 `pnpm dist:shell`——此前漏跑这一步会静默把上一版客户端打进发布树，
   装上去的现象正是「代码改了却没生效」。
 

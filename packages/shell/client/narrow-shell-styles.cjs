@@ -28,6 +28,12 @@ var CSS = [
   ".wbh-icon-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
   ".wbh-icon-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
   ".wbh-main{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:10px;padding:10px 10px calc(16px + var(--wb-safe-bottom,0px))}",
+  // 首页窄档/紧凑档只装了一两个插件时，主区会剩下一大段没有内容的高度，卡片看着「浮在上面」。
+  // 这里让尾部那一节（管理入口网格，[data-section=manage]）吃掉剩余空间，页面以
+  // 「插件卡 → 管理入口」收尾贴住安全区，而不是留一段空背景。
+  // 用 flex 的 auto margin 实现：还有剩余高度时它把这一节推到底，内容超出一屏时自动算 0，
+  // 不影响正常滚动；整理态（.wbh-arrange）没有 data-section，不会被推到底。
+  ".wbh-home .wbh-main>[data-section=manage]:last-child{margin-top:auto}",
   ".wbh-note{flex:none;padding:6px 12px;font-size:12px;color:var(--wb-accent);background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
   ".wbh-hint{margin:0;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
   ".wbh-section{display:flex;flex-direction:column;gap:8px;min-width:0}",

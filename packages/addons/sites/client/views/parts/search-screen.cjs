@@ -70,7 +70,7 @@ function SearchScreen(p) {
             ),
             s.defaultLink
               ? h("a", {
-                className: "wbs-iconbtn", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener",
+                className: "wbs-btn icononly wbs-iconbtn", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener",
                 title: text(lang, "openLink"), "aria-label": text(lang, "openLink"),
               }, h(Icon, { name: "external", size: 15 }))
               : null,

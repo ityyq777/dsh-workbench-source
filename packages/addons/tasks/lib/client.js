@@ -1,4 +1,4 @@
-// 由 scripts/build-addon-clients.mjs 生成；请修改对应 client/client.src.cjs 后重新构建。
+// 由 scripts/build/build-addon-clients.mjs 生成；请修改对应 client/client.src.cjs 后重新构建。
 window.__ModuleLoader__ = window.__ModuleLoader__ || { modules: {}, load: function (m) { this.modules[m.id] = m.factory; } };
 window.__ModuleLoader__.load({
   id: "dsh-workbench-tasks",
@@ -548,6 +548,10 @@ var require_charts = __commonJS({
         /* 单列堆叠是 compact/narrow 两壳的结构：跟壳类名走，不再跟宽度或 isCompact 走。 */
         ".wbt-stats-compact .@-sgrid,.wbt-stats-narrow .@-sgrid{display:flex;flex-direction:column;gap:12px}",
         ".wbt-stats-compact .@-sgrid>*,.wbt-stats-narrow .@-sgrid>*{grid-column:auto;min-width:0}",
+        /* 分区体本身也要收单列：只把外层 sgrid 收成 flex，卡片仍按 span 落进 12 轨栅格，
+           窄档里每张卡只剩一轨（约 20px）宽，展开折叠区后就是一条条碎片。 */
+        ".wbt-stats-compact .@-sect-body,.wbt-stats-narrow .@-sect-body{display:flex;flex-direction:column;gap:12px}",
+        ".wbt-stats-compact .@-sect-body>*,.wbt-stats-narrow .@-sect-body>*{grid-column:auto;min-width:0}",
         ".wbt-stats-compact .@-card,.wbt-stats-narrow .@-card{overflow-x:auto}",
         // 分区容器：把 12 栅格切成「一眼看清 → 结构 → 风险 → 排行 → 明细」几段，
         // 每段自己一条标题带，卡片之间仍按 span 排；段与段之间用更大的间距制造阅读停顿。
@@ -3686,7 +3690,9 @@ var require_narrow_shell = __commonJS({
       var body = statsView.TasksStatsBody(Object.assign({}, props, {
         shellOpts: {
           shellClass: "wbt-stats-narrow",
-          histHeight: 104,
+          // 柱形图总高 128 = 16 顶部留白 + 数值行 16 + 柱形区 70 + 标签行 16 + 两个 5px 间距；
+          // 柱形区留到 70px，展开折叠区后柱高差异仍看得清，不会被压成一条。
+          histHeight: 128,
           donutLegendBottom: true,
           toolbarMode: "panel",
           inlineNodePicker: false,
@@ -4189,7 +4195,7 @@ var require_stats = __commonJS({
         if (!Disclosure) Disclosure = require_disclosure().createDisclosure(React).Disclosure;
         return h(
           Disclosure,
-          { key, title, meta: note, className: "wbt-fold", attrs: { "data-section": key } },
+          { key, title, meta: note, stacked: true, className: "wbt-fold", attrs: { "data-section": key } },
           h(ch.Section, { bare: true }, body)
         );
       }
@@ -15059,7 +15065,7 @@ var require_narrow_shell4 = __commonJS({
   var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.20.2",
+    version: "5.20.3",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

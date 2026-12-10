@@ -1,7 +1,15 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.20.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.20.3（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.20.3 — 2026-12-10
+
+修窄档统计页「折叠分区展开后视觉极差」，三处缺陷一起修：
+
+- 展开态碎成竖缝（真病根）：`client/stats/charts.cjs` 里分区体 `.wbt-sect-body` 仍是 `repeat(12, minmax(0, 1fr))`，单列收窄后每张卡只落进 1 轨（约 20px）。compact / narrow 下改为单列 flex，卡片 `grid-column:auto; min-width:0`；759 档紧凑壳同样走 Section，一并修好。
+- 折叠标题被口径说明挤窄：共享折叠件 `packages/addons/lib/disclosure.cjs` 新增可选 `stacked`（默认关闭，其它插件零影响），`client/views/stats.cjs` 四个分区开启，标题独占一行、口径说明落到下一行（`packages/addons/lib/disclosure-styles.cjs`）。
+- 窄档柱形图高度按像素换算：显式 `height` 时 `plotHeight = 总高 - 58`（`packages/addons/lib/stats-charts.cjs`），此前按整列百分比折算，数值行与标签行把可用柱高压掉一半，越高的柱子越并到同一高度、读不出差异；窄档 `histHeight` 104 → 128，柱形区 70px（`client/views/stats/narrow-shell.cjs`）。
 
 ## 5.20.2 — 2026-12-10
 
@@ -41,7 +49,7 @@
 - 测试：重写 `scripts/test-tasks-compact.mjs`（真注册 + 真渲染：行内完成、长按菜单、分步新建、
   三栏选中、短屏网格、统计两列、切档不重发请求、换壳保留屏栈），并同步 `test-tasks-review` /
   `test-tasks-workspace-view` / `test-gestures` / `test-task-filter-bar-ui` / `test-tasks-search` /
-  `test-task-recent-ui` 的白名单与路径。`scripts/data-ui-harness.mjs` 的 `loadCjs` 增加可选
+  `test-task-recent-ui` 的白名单与路径。`scripts/shared/data-ui-harness.mjs` 的 `loadCjs` 增加可选
   `sharedCache` 参数，供「换壳读同一份 nav」用例使用。
 
 ## 5.19.0 — 2026-12-09
@@ -203,7 +211,7 @@
 
 ## 5.8.0 — 2026-12-01
 
-- 终态不再清空接取时间——进入已完成/已关闭/已重启时只清 claim_token，claimed_at 与 owner 作为历史事实保留；`tasks.statsReport.lists.recentClaimed` 去掉状态过滤、只认真实接取时间戳并带出 owner，已彻底完成或关闭的任务按真实接取时间倒序列出；历史被清空的行可用 scripts/refresh-claimed-at-from-publish.mjs 回填。
+- 终态不再清空接取时间——进入已完成/已关闭/已重启时只清 claim_token，claimed_at 与 owner 作为历史事实保留；`tasks.statsReport.lists.recentClaimed` 去掉状态过滤、只认真实接取时间戳并带出 owner，已彻底完成或关闭的任务按真实接取时间倒序列出；历史被清空的行可用 scripts/repair/refresh-claimed-at-from-publish.mjs 回填。
 
 ## 5.7.0 — 2026-12-01
 

@@ -210,7 +210,7 @@ function StatsStrip(m, spec) {
       h("button", { type: "button", className: "wbs-btn sm", onClick: openRange, "aria-label": t.rangeLabel || t.rangeCustom },
         h(Icon, { name: "filter", size: 14 }), h("span", null, current)),
       h("button", {
-        type: "button", className: "wbs-iconbtn", title: t.refresh, "aria-label": t.refresh,
+        type: "button", className: "wbs-btn icononly wbs-iconbtn", title: t.refresh, "aria-label": t.refresh,
         onClick: function () { m.reload(false); },
       }, h(Icon, { name: "refresh", size: 15 })),
       m.data && m.data.generatedAt ? h("span", { className: "wbs-muted" }, t.asOf + " " + m.ch.timeText(m.data.generatedAt)) : null,

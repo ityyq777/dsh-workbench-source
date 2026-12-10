@@ -1,4 +1,4 @@
-// 由 scripts/build-addon-clients.mjs 生成；请修改对应 client/client.src.cjs 后重新构建。
+// 由 scripts/build/build-addon-clients.mjs 生成；请修改对应 client/client.src.cjs 后重新构建。
 window.__ModuleLoader__ = window.__ModuleLoader__ || { modules: {}, load: function (m) { this.modules[m.id] = m.factory; } };
 window.__ModuleLoader__.load({
   id: "dsh-workbench-mail",
@@ -3507,10 +3507,10 @@ var require_state = __commonJS({
         st.notice = { kind: "error", text: C.errText(e) };
       }
       function refreshList() {
-        if (st.listQ) st.listQ.refresh();
+        if (st.listQ) st.listQ.refetch();
       }
       function refreshBoxes() {
-        if (st.boxesQ) st.boxesQ.refresh();
+        if (st.boxesQ) st.boxesQ.refetch();
       }
       function closeReader() {
         st.expanded = false;
@@ -4903,7 +4903,7 @@ var require_session = __commonJS({
             }
           }
         ],
-        // 换壳时列表数据直接从缓存出；刷新/翻页/筛选变化本来就会换键或显式 refresh。
+        // 换壳时列表数据直接从缓存出；刷新/翻页/筛选变化本来就会换键或显式 refetch。
         staleTime: 15 * 1e3
       });
       st.listQ = list;
@@ -7966,7 +7966,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.16.1",
+    version: "0.16.2",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

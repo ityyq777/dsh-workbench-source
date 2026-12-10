@@ -30,7 +30,7 @@ function DirRow(p) {
       h(Icon, { name: "chevron-right", size: 14 }),
     ),
     h("button", {
-      type: "button", className: "wbs-iconbtn sm", title: text(lang, "more"),
+      type: "button", className: "wbs-btn icononly wbs-iconbtn", title: text(lang, "more"),
       "aria-label": text(lang, "more"), onClick: p.onMenu,
     }, h(Icon, { name: "more-horizontal", size: 16 })),
   );

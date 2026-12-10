@@ -76,11 +76,13 @@ function css(prefix, extra) {
     ".@-srow-l b{margin-left:auto;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
     ".@-strack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--dsw-alias-bg-skeleton)}",
     ".@-seg-f{height:100%}",
-    ".@-hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:16px}",
+    // 高度含顶部留白，统一按 border-box 计算，柱形像素高度与样式表里的 58px 文字/间距口径一致。
+    ".@-hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:16px;box-sizing:border-box}",
     ".@-hbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0;height:100%}",
-    ".@-hbar-v{font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}",
+    // 数值行与标签行固定 16px 行高：柱形高度按「总高 - 16 顶部留白 - 42 文字与间距」换算，避免两端对不上。
+    ".@-hbar-v{font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}",
     ".@-hbar-f{width:100%;max-width:44px;border-radius:5px 5px 0 0;background:var(--dsw-alias-state-business-primary);min-height:2px}",
-    ".@-hbar-l{font-size:11px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}",
+    ".@-hbar-l{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}",
     ".@-trend{width:100%;height:auto;display:block}",
     ".@-tlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
     ".@-trend-wrap{position:relative}",
@@ -399,6 +401,10 @@ function primitives(prefix, options) {
     // 可选 onSelect：给了就把数量 > 0 的柱子做成可下钻的按钮（键盘 Enter/Space 同点按）。
     var interactive = typeof props.onSelect === "function";
     var hint = props.selectHint || "";
+    // 显式给高度时按像素换算柱高：百分比柱高的基准是整列，会和数值行/标签行抢空间，
+    // 被 flex 压扁后顶部的柱子会塌到同一高度；这里先扣掉 16px 顶部留白 + 两行 16px + 两个 5px 间距。
+    var totalHeight = Number(props.height) || 0;
+    var plotHeight = totalHeight ? Math.max(24, totalHeight - 58) : 0;
     return h("div", { className: prefix + "-hist", style: props.height ? { height: props.height } : undefined, role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function (d) { return d.label + " " + d.count; }).join("，") },
       data.map(function (d, i) {
         var count = Number(d.count || 0), canPick = interactive && count > 0;
@@ -415,7 +421,7 @@ function primitives(prefix, options) {
           } : undefined,
         },
           h("span", { className: prefix + "-hbar-v" }, num(props.lang, d.count)),
-          h("span", { className: prefix + "-hbar-f", style: { height: Math.max(2, (count / max) * 100) + "%", background: d.color || props.color || COLORS[0] } }),
+          h("span", { className: prefix + "-hbar-f", style: { height: (totalHeight ? Math.max(2, Math.round((count / max) * plotHeight)) + "px" : Math.max(2, (count / max) * 100) + "%"), background: d.color || props.color || COLORS[0] } }),
           h("span", { className: prefix + "-hbar-l" }, d.label),
         );
       }),

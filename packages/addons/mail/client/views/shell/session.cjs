@@ -192,7 +192,7 @@ function useMessages(props) {
         },
       },
     ],
-    // 换壳时列表数据直接从缓存出；刷新/翻页/筛选变化本来就会换键或显式 refresh。
+    // 换壳时列表数据直接从缓存出；刷新/翻页/筛选变化本来就会换键或显式 refetch。
     staleTime: 15 * 1000,
   });
   st.listQ = list;

@@ -22,11 +22,13 @@ function createDisclosure(React) {
    * @param props.open      受控展开态；与 defaultOpen 二选一
    * @param props.defaultOpen 非受控初始展开态
    * @param props.onToggle  透传原生 toggle 事件（读取 e.currentTarget.open 判断方向）
+   * @param props.stacked   标题与说明分两行（说明较长时用，默认同一行）
    * @param props.attrs     额外透传到 <details> 的属性（如 data-params-fold、id）
    * @param props.className 附加类名（保留调用方的既有钩子）
    */
   function Disclosure(props) {
-    var attrs = Object.assign({ className: ("wb-disc " + (props.className || "")).trim() }, props.attrs || {});
+    var cls = "wb-disc" + (props.stacked ? " wb-disc-stacked" : "") + (props.className ? " " + props.className : "");
+    var attrs = Object.assign({ className: cls }, props.attrs || {});
     if (props.open !== undefined) attrs.open = !!props.open;
     else if (props.defaultOpen !== undefined) attrs.open = !!props.defaultOpen;
     if (props.onToggle) attrs.onToggle = props.onToggle;

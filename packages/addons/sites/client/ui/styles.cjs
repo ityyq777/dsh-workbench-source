@@ -7,15 +7,23 @@ module.exports = [
     ".wbs-grow{flex:1;min-width:0}",
     ".wbs-btn{appearance:none;border:1px solid var(--wbs-line);background:transparent;color:inherit;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;line-height:1.35;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:background .12s ease,border-color .12s ease,color .12s ease}",
     ".wbs-btn:hover{background:var(--wbs-soft)}",
-    ".wbs-btn.on{border-color:color-mix(in srgb,var(--wbs-accent) 45%,transparent);color:var(--wbs-accent);background:color-mix(in srgb,var(--wbs-accent) 8%,transparent)}",
+    // 图标按钮悬停：按主题色弱混底 + accent 前景（不用灰混，灰混在深色主题下会发闷）。
+    // 选择器保持「一个类 + :hover」的低特异度并放在变体规则前面，让后面的 .on / .primary /
+    // .danger 仍能按各自底色覆盖它，不用堆 :not()。
+    ".wbs-iconbtn:hover{background:color-mix(in srgb,var(--wbs-accent) 10%,transparent);border-color:color-mix(in srgb,var(--wbs-accent) 38%,transparent);color:var(--wbs-accent)}",
+    // 「已按下」既认 .on（旧写法），也认 aria-pressed="true"（切换型图标按钮的无障碍状态），
+    // 两条选择器共用同一份主题色混合，不各写一套。
+    ".wbs-btn.on,.wbs-btn[aria-pressed=\"true\"]{border-color:color-mix(in srgb,var(--wbs-accent) 45%,transparent);color:var(--wbs-accent);background:color-mix(in srgb,var(--wbs-accent) 8%,transparent)}",
     ".wbs-btn.icononly{padding:4px;gap:0}",
-    ".wbs-btn:focus-visible,.wbs-mini:focus-visible,.wbs-caret:focus-visible,.wbs-crumb:focus-visible,.wbs-search input:focus-visible,.wbs-th-sort:focus-visible{outline:2px solid color-mix(in srgb,var(--wbs-accent) 55%,transparent);outline-offset:1px}",
+    ".wbs-btn:focus-visible,.wbs-mini:focus-visible,.wbs-caret:focus-visible,.wbs-crumb:focus-visible,.wbs-search input:focus-visible,.wbs-th-sort:focus-visible{outline:2px solid var(--wbs-accent);outline-offset:1px}",
     ".wbs-btn.primary{background:var(--wbs-accent);color:var(--dsw-alias-label-primary-inverted);border-color:transparent}",
     ".wbs-btn.primary:hover{filter:brightness(1.06)}",
     ".wbs-btn.danger{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 34%,transparent)}",
     ".wbs-btn.danger:hover{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 8%,transparent)}",
     ".wbs-btn.sm{padding:3px 7px;font-size:11px;border-radius:6px}",
     ".wbs-btn:disabled{opacity:.5;cursor:not-allowed}",
+    // 禁用态不参与悬停着色：把图标按钮的 hover 底色收回透明，保持 .wbs-btn 的静态外观。
+    ".wbs-iconbtn:disabled:not(.on):not([aria-pressed=\"true\"]):hover{background:transparent;border-color:var(--wbs-line);color:inherit}",
     ".wbs-tree{width:100%;height:100%;min-height:0;box-sizing:border-box;border:1px solid var(--wbs-line);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 62%,transparent);padding:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden}",
     ".wbs-tree-scroll{flex:1;min-height:0;overflow:auto;margin:0 -2px;padding:0 2px}",
     ".wbs-tree-top{display:flex;align-items:center;gap:6px;padding:2px 4px 6px}",
@@ -230,7 +238,11 @@ module.exports = [
     /* 窄屏二期：顶栏两行、卡片操作收敛、面板内行、筛选、多选、整屏表单、统计压高。 */
     // 只给读屏用的文字：图标按钮在 390 宽里没有放字的位置，但按钮名不能丢。
     ".wbs-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
-    ".wbs-iconbtn{width:32px;height:32px;min-height:32px;padding:0;flex:none;position:relative;border-radius:8px}",
+    // 32×32 图标按钮只在这里声明尺寸与定位；外观（appearance / 边框 / 底色 / 文字色）全部复用
+    // .wbs-btn 基类，不再复制一份。只挂 .wbs-iconbtn 而不带 .wbs-btn 时会落到浏览器默认按钮样式。
+    ".wbs-iconbtn{width:32px;height:32px;min-height:32px;padding:0;flex:none;position:relative;border-radius:8px;box-sizing:border-box}",
+    // .wbs-btn.icononly 的 4px 内边距是给「带短标签的图标按钮」留的，图标专用按钮把它收回 0。
+    ".wbs-btn.icononly.wbs-iconbtn{padding:0;gap:0}",
     ".wbs-badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--wb-accent);color:var(--dsw-alias-label-primary-inverted);font-size:10px;line-height:16px;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}",
     // 窄档顶栏只有一行：路径吃满剩余宽度并省略，右侧两个 32×32 图标入口。
     ".wbs-topbar-slim{align-items:center;gap:6px}",

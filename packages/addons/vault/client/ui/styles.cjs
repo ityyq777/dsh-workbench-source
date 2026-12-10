@@ -181,6 +181,9 @@ module.exports = [
   ".wbv-body>.wbv-list{position:static;max-height:none;flex:1 1 auto}",
   ".wbv-list>.wbv-search{flex:none;width:100%}",
   ".wbv-list-body{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:4px;flex:1 1 auto}",
+  // 同一类问题的守卫：`.wbv-list-body` 也是定高滚动容器，行（`.wbv-card-btn` / `.wbv-item`）
+  // 不能当可压缩的柔性项，否则列表越长行越扁，卡片内容互相重叠。
+  ".wbv-list-body>*{flex:none}",
   ".wbv-list>.wbp-pager{flex:none;margin-top:auto}",
   // 详情屏（宽档右栏 / 窄档整屏面板）共用同一份结构：渲染函数只写一次，宽窄只换壳。
   ".wbv-detail{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;flex:1 1 auto}",
@@ -325,6 +328,10 @@ module.exports = [
 
   // 列表平面：搜索行 + 计数 + 行卡片。
   ".wbv-sec-list{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow:auto}",
+  // 列表行必须是刚性项：`.wbv-sec-list` 是定高的列向滚动容器，行默认 flex-shrink:1，
+  // 一旦宿主把外层高度交得很紧，行会被压扁到内容装不下（390px 下卡片标题挤成两行、
+  // 徽标与下一行卡片重叠）。显式 flex:none，把行高交回卡片内容。
+  ".wbv-sec-list>*{flex:none}",
   ".wbv-sec-search{display:flex;gap:8px;align-items:center}",
   ".wbv-sec-search>.wbv-search{flex:1;min-width:0}",
   ".wbv-sec-count{font-size:11.5px;color:var(--wb-muted);padding:0 2px}",

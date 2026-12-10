@@ -1,4 +1,4 @@
-// 由 scripts/build-addon-clients.mjs 生成；请修改对应 client/client.src.cjs 后重新构建。
+// 由 scripts/build/build-addon-clients.mjs 生成；请修改对应 client/client.src.cjs 后重新构建。
 window.__ModuleLoader__ = window.__ModuleLoader__ || { modules: {}, load: function (m) { this.modules[m.id] = m.factory; } };
 window.__ModuleLoader__.load({
   id: "dsh-workbench-connector",
@@ -872,6 +872,12 @@ var require_disclosure_styles = __commonJS({
       ".wb-disc[open]>summary .wb-disc-chev{transform:rotate(90deg)}",
       ".wb-disc-title{min-width:0;overflow-wrap:anywhere}",
       ".wb-disc-meta{font-weight:400;font-size:12px;color:var(--wb-muted,var(--dsw-alias-label-tertiary,GrayText))}",
+      // 说明较长时改成两行：标题独占一行，口径说明落在标题下方并与标题左对齐。
+      // 只在调用方显式传 stacked 时生效，别的折叠面板仍是一行紧凑头。
+      '.wb-disc-stacked>summary{display:grid;grid-template-columns:14px minmax(0,1fr);grid-template-areas:"chev title" ". meta";column-gap:6px;row-gap:2px;align-items:center}',
+      ".wb-disc-stacked .wb-disc-chev{grid-area:chev}",
+      ".wb-disc-stacked .wb-disc-title{grid-area:title}",
+      ".wb-disc-stacked .wb-disc-meta{grid-area:meta;line-height:1.5;overflow-wrap:anywhere}",
       ".wb-disc-body{margin-top:8px;min-width:0;animation:wb-disc-in 160ms ease}",
       "@keyframes wb-disc-in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}",
       "@media(prefers-reduced-motion:reduce){.wb-disc-chev{transition:none}.wb-disc-body{animation:none}}"
@@ -887,7 +893,8 @@ var require_disclosure = __commonJS({
     function createDisclosure(React) {
       var h = React.createElement;
       function Disclosure(props) {
-        var attrs = Object.assign({ className: ("wb-disc " + (props.className || "")).trim() }, props.attrs || {});
+        var cls = "wb-disc" + (props.stacked ? " wb-disc-stacked" : "") + (props.className ? " " + props.className : "");
+        var attrs = Object.assign({ className: cls }, props.attrs || {});
         if (props.open !== void 0) attrs.open = !!props.open;
         else if (props.defaultOpen !== void 0) attrs.open = !!props.defaultOpen;
         if (props.onToggle) attrs.onToggle = props.onToggle;

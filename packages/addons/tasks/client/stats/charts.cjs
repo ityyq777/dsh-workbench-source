@@ -122,6 +122,10 @@ function css(prefix) {
     /* 单列堆叠是 compact/narrow 两壳的结构：跟壳类名走，不再跟宽度或 isCompact 走。 */
     ".wbt-stats-compact .@-sgrid,.wbt-stats-narrow .@-sgrid{display:flex;flex-direction:column;gap:12px}",
     ".wbt-stats-compact .@-sgrid>*,.wbt-stats-narrow .@-sgrid>*{grid-column:auto;min-width:0}",
+    /* 分区体本身也要收单列：只把外层 sgrid 收成 flex，卡片仍按 span 落进 12 轨栅格，
+       窄档里每张卡只剩一轨（约 20px）宽，展开折叠区后就是一条条碎片。 */
+    ".wbt-stats-compact .@-sect-body,.wbt-stats-narrow .@-sect-body{display:flex;flex-direction:column;gap:12px}",
+    ".wbt-stats-compact .@-sect-body>*,.wbt-stats-narrow .@-sect-body>*{grid-column:auto;min-width:0}",
     ".wbt-stats-compact .@-card,.wbt-stats-narrow .@-card{overflow-x:auto}",
     // 分区容器：把 12 栅格切成「一眼看清 → 结构 → 风险 → 排行 → 明细」几段，
     // 每段自己一条标题带，卡片之间仍按 span 排；段与段之间用更大的间距制造阅读停顿。

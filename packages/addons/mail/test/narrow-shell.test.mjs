@@ -38,7 +38,9 @@ const ITEMS = [1, 2].map((i) => ({
   fromName: 'Alice', from: 'a@test', accountName: '工作邮箱', dateAt: new Date(2026, 9, 20 - i, 9).getTime(),
 }));
 const accounts = [{ id: 'a', name: '工作邮箱', email: 'me@test', enabled: true, lastMessageAt: 0 }];
-Query.useQuery = () => ({ refresh() {}, loading: false, data: { items: ITEMS, hasMore: false, nextCursor: null } });
+// 桩按共享查询层的真实契约给（只有 refetch/invalidate，没有 refresh）：
+// 谁把调用点改回 refresh()，这里的用例会立刻抛 TypeError，而不是被桩糊过去。
+Query.useQuery = () => ({ refetch() {}, invalidate() {}, loading: false, data: { items: ITEMS, hasMore: false, nextCursor: null } });
 common.useLoad = (_React, _api, name) => ({
   refresh() {},
   data: { items: name === 'mail.mailboxList'

@@ -310,7 +310,7 @@ function TasksStatsBody(props) {
   function part(key, title, note, body) {
     if (!opts.foldSections) return h(ch.Section, { key: key, title: title, note: note }, body);
     if (!Disclosure) Disclosure = require("../../../lib/disclosure.cjs").createDisclosure(React).Disclosure;
-    return h(Disclosure, { key: key, title: title, meta: note, className: "wbt-fold", attrs: { "data-section": key } },
+    return h(Disclosure, { key: key, title: title, meta: note, stacked: true, className: "wbt-fold", attrs: { "data-section": key } },
       h(ch.Section, { bare: true }, body));
   }
 
