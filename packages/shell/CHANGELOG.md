@@ -1,7 +1,11 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.20（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.21（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.21 — 2026-12-10
+
+修复事件队列页统计对象重复的 `dead` 键：`packages/shell/client/queue-controller.cjs` 的 `stats` 字面量把 `dead` 写了两遍，esbuild 打包时输出 `[duplicate-object-key]` 告警。删掉多余的一项，输出与行为不变。
 
 ## 0.35.20 — 2026-12-10
 
