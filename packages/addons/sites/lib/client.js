@@ -7368,7 +7368,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.23.0",
+    version: "1.23.1",
     icon: icons.ICONS["globe"],
     views: [
       // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。
