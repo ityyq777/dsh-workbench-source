@@ -744,5 +744,26 @@
         "parts/narrow-rule-editor.cjs": "parts/narrow-rule-editor.cjs"
       }
     }
+  },
+  "scriptsLayout": {
+    "root": "scripts",
+    "maxFilesPerDirectory": 12,
+    "maxDirectoryDepth": 3,
+    "rootFiles": [
+      "run-tests.mjs",
+      "structure-map.json",
+      "line-budget.json"
+    ],
+    "rootDirectories": [
+      "audit",
+      "build",
+      "fixtures",
+      "preview",
+      "publish",
+      "repair",
+      "shared",
+      "test",
+      "verify"
+    ]
   }
 }

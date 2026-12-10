@@ -144,6 +144,7 @@
     "audit:profile": "node scripts/verify/check-profile-sync.mjs",
     "audit:structure": "node scripts/audit/audit-structure.mjs",
     "test:structure": "node scripts/test/infra/test-structure.mjs",
+    "test:structure-scripts": "node scripts/test/infra/test-scripts-layout.mjs",
     "test:db-guard": "node scripts/test/data/test-db-guard.mjs",
     "test:shell-immersive": "node scripts/test/shell/test-shell-immersive.mjs",
     "test:home-categories": "node scripts/test/ui/test-home-categories.mjs && node scripts/test/data/test-data-pages.mjs && node scripts/test/host/test-host-prefs.mjs && node scripts/test/sync/test-sync-progress-ui.mjs",

@@ -81,6 +81,40 @@ export function auditStructure({root=ROOT,scopes,layout=LAYOUT}={}) {
   }
   return {scopes:[...new Set(selected)],files:files.length,issues};
 }
+
+/**
+ * scripts/ 的目录形状审计：只约束目录（一级白名单目录、每目录文件数、深度），
+ * 不逐文件登记。脚本量级大、新增频繁，逐文件登记会变成每次加脚本都要改 json。
+ */
+export function auditScriptLayout({root=ROOT,layout=LAYOUT}={}) {
+  const spec=layout.scriptsLayout,issues=[];
+  if(!spec) return {files:0,issues};
+  const issue=(code,dir,message)=>issues.push({code,file:slash(relative(root,dir)),message});
+  const base=join(root,spec.root);
+  if(!existsSync(base)) {issue('MISSING_ROOT',base,'scripts 根目录不存在');return {files:0,issues};}
+  let files=0;
+  for(const entry of readdirSync(base,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))) {
+    const abs=join(base,entry.name);
+    if(entry.isFile()) {
+      files++;
+      if(!spec.rootFiles.includes(entry.name)) issue('ROOT_FILE',abs,'scripts 根目录只留入口与固定配置，按用途放进子目录');
+      continue;
+    }
+    if(entry.isSymbolicLink()) {issue('SYMLINK',abs,'脚本目录不允许符号链接绕过扫描');continue;}
+    if(!entry.isDirectory()) continue;
+    if(!spec.rootDirectories.includes(entry.name)) issue('UNKNOWN_DIR',abs,'未登记的脚本分类目录');
+    (function walk(dir,depth) {
+      const entries=readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name));
+      const regular=entries.filter(item=>item.isFile());
+      files+=regular.length;
+      if(depth>spec.maxDirectoryDepth) issue('DEPTH',dir,'目录深度 '+depth+' > '+spec.maxDirectoryDepth+'（scripts 根=1）');
+      if(regular.length>spec.maxFilesPerDirectory) issue('FILE_COUNT',dir,'直接文件数 '+regular.length+' > '+spec.maxFilesPerDirectory);
+      for(const item of entries) if(item.isDirectory()) walk(join(dir,item.name),depth+1);
+    })(abs,2);
+  }
+  return {files,issues};
+}
+
 export function main(args=process.argv.slice(2)) {
   let root=ROOT,scopes,json=false;
   for(let i=0;i<args.length;i++) {
@@ -91,8 +125,14 @@ export function main(args=process.argv.slice(2)) {
     else throw new Error('未知参数：'+arg);
   }
   const result=auditStructure({root,scopes});
+  // 只有默认全量审计才连 scripts/ 一起看：--scope 是业务域定向排查，不该被脚本目录拖住。
+  if(!scopes) {
+    const scriptsAudit=auditScriptLayout({root});
+    result.scripts={files:scriptsAudit.files,issues:scriptsAudit.issues.length};
+    result.issues.push(...scriptsAudit.issues);
+  }
   if(json) console.log(JSON.stringify(result,null,2));
-  else {console.log('目录结构审计：'+result.scopes.join(', ')+'；'+result.files+' 个源码文件');for(const entry of result.issues) console.error(entry.code+' '+entry.file+'：'+entry.message);console.log(result.issues.length?'结构违规 '+result.issues.length+' 项':'STRUCTURE PASS');}
+  else {console.log('目录结构审计：'+result.scopes.join(', ')+'；'+result.files+' 个源码文件'+(result.scripts?'；scripts/'+result.scripts.files+' 个脚本文件':''));for(const entry of result.issues) console.error(entry.code+' '+entry.file+'：'+entry.message);console.log(result.issues.length?'结构违规 '+result.issues.length+' 项':'STRUCTURE PASS');}
   return result.issues.length?1:0;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
