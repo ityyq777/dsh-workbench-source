@@ -95,8 +95,11 @@ function mount(viewId, variantId, props) {
   const comp = !variantId || variantId === 'default'
     ? view.component
     : view.display.find((d) => d.id === variantId).component;
-  rt.hooks.length = 0;
-  rt.idx = 0;
+  // 每次挂载都当一次全新挂载：垫片的 hook 帧槽按帧持久，跨用例复用会把上一用例
+  // 组件的 useState/useRef 值带进来（批量选择的 selecting、账户表单的草稿、附件列表
+  // 都因此串台），旧桩里的 rt.hooks/rt.idx 字段在新垫片里已不存在，这里按现行
+  // 垫片的帧模型真正清空。同一用例内的 rt.rerender 不清帧，组件状态照常保留。
+  rt.frames.length = 0;
   rt.effects.length = 0;
   const base = { api: makeApi(), lang: 'zh', viewParams: {} };
   if (variantId && variantId !== 'default') base.variant = variantId;
