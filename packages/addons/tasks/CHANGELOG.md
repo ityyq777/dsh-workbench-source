@@ -1,7 +1,15 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.20.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.20.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.20.1 — 2026-12-10
+
+窄屏记录页去掉行内「快捷完成」勾选框：`client/views/narrow/row.cjs` 的勾选框与行正文并排，手指划过列表极易误触，直接把任务标成完成。改动只动版式参数，不动行组件能力：
+
+- `narrow`（≤519，`client/views/narrow/single.cjs`）与 `compact`（520–759，`client/views/narrow/two-tier.cjs`）显式传 `checkable: false`；完成动作收进长按菜单与详情页。
+- `short`（矮屏网格）与 `pad`（平板三栏）保持勾选：这两档行更矮或旁边就是操作区，勾选仍是第一意图。
+- 去掉勾选框后，行尾部对已完成任务补一个对勾图标，避免完成态只剩文字样式被漏看；选择模式下正文按钮承担勾选，行为不变。
 
 ## 5.20.0 — 2026-12-09
 
