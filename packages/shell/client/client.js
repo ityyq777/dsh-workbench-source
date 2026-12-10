@@ -11126,14 +11126,19 @@ var require_panel_host = __commonJS({
           return null;
         }
         function measure() {
-          var base = baseRef.current;
-          if (!base) return;
-          var frame = base.closest ? base.closest(".wb-immersive") : null;
+          var pinned = doc.querySelector ? function(sel) {
+            return doc.querySelector(sel);
+          } : function() {
+            return null;
+          };
+          var base2 = baseRef.current || pinned(".wb-immersive") || pinned(".wb-root");
+          if (!base2) return;
+          var frame = base2.closest ? base2.closest(".wb-immersive") : null;
           var rect = frame ? frame.getBoundingClientRect() : null;
           if (!rect || rect.width < 1 || rect.height < 1) {
             rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
           }
-          var block = containingBlock(base);
+          var block = containingBlock(base2);
           var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
           setBox({
             left: Math.round(rect.left - origin.left),
@@ -11452,19 +11457,20 @@ var require_panel_host = __commonJS({
           ])
         ]);
       }
-      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-        h2("div", {
-          className: "wbpanel-base",
-          key: "base",
-          ref: baseRef,
-          "data-veiled": list.some(function(panel) {
-            return panel.kind === "full" || panel.hideBase;
-          }) ? "true" : void 0,
-          "aria-hidden": list.some(function(panel) {
-            return panel.kind === "full" || panel.hideBase;
-          }) ? "true" : void 0
-        }, props.children)
-      ].concat(list.map(renderPanel)));
+      var children = props.children;
+      var hasChildren = children !== void 0 && children !== null && children !== false && !(Array.isArray(children) && children.length === 0) && !(typeof children === "string" && children.trim() === "");
+      var base = hasChildren ? [h2("div", {
+        className: "wbpanel-base",
+        key: "base",
+        ref: baseRef,
+        "data-veiled": list.some(function(panel) {
+          return panel.kind === "full" || panel.hideBase;
+        }) ? "true" : void 0,
+        "aria-hidden": list.some(function(panel) {
+          return panel.kind === "full" || panel.hideBase;
+        }) ? "true" : void 0
+      }, children)] : [];
+      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, base.concat(list.map(renderPanel)));
     }
     module2.exports = {
       styles: STYLES,

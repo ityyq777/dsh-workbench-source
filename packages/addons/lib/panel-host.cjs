@@ -253,7 +253,11 @@ function PanelHost(props) {
     function measure() {
       // 面板盖住的是「宿主分给这个视图的那块矩形」= 壳根 .wb-immersive：真机上它就是一整屏，
       // 桌面内嵌时它是被分到的那块区域——按它铺满，面板不会溢出到别人的地盘上。
-      var base = baseRef.current;
+      // 没有 children 时不渲染 base 层（见下方渲染处），量盒子改用壳根当锚点：
+      // 壳根本身就是 .wb-immersive，closest 返回自身，得到的矩形与用 base 量时一致。
+      // 测试桩里的 document 只有少量方法，取不到锚点就直接返回（保持原来的兜底行为）。
+      var pinned = doc.querySelector ? function (sel) { return doc.querySelector(sel); } : function () { return null; };
+      var base = baseRef.current || pinned(".wb-immersive") || pinned(".wb-root");
       if (!base) return;
       var frame = base.closest ? base.closest(".wb-immersive") : null;
       var rect = frame ? frame.getBoundingClientRect() : null;
@@ -581,15 +585,22 @@ function PanelHost(props) {
     ]);
   }
 
-  return h("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-    h("div", {
-      className: "wbpanel-base",
-      key: "base",
-      ref: baseRef,
-      "data-veiled": list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) ? "true" : undefined,
-      "aria-hidden": list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) ? "true" : undefined,
-    }, props.children),
-  ].concat(list.map(renderPanel)));
+  // 宿主用 display:contents 包了一层，base 层会被提升为外层 flex 布局的 flex 项。
+  // 绝大多数调用只传 store、不传 children：此时若仍然渲染 base，它带着 flex:1 白占一份
+  // 高度，首页主区只能分到一半（440×900 实测主区 403、空 base 385）。没有内容就不渲染。
+  var children = props.children;
+  var hasChildren = children !== undefined && children !== null && children !== false
+    && !(Array.isArray(children) && children.length === 0)
+    && !(typeof children === "string" && children.trim() === "");
+  var base = hasChildren ? [h("div", {
+    className: "wbpanel-base",
+    key: "base",
+    ref: baseRef,
+    "data-veiled": list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) ? "true" : undefined,
+    "aria-hidden": list.some(function (panel) { return panel.kind === "full" || panel.hideBase; }) ? "true" : undefined,
+  }, children)] : [];
+
+  return h("div", { className: "wbpanel-host", style: { display: "contents" } }, base.concat(list.map(renderPanel)));
 }
 
 module.exports = {

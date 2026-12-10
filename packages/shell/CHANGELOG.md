@@ -1,7 +1,16 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.24（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.25（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.25 — 2026-12-10
+
+修窄屏首页真正的「底部留白」：空的面板底座不再占位。
+
+- 根因：`PanelHost` 用 `display:contents` 包了一层，里面的 `.wbpanel-base`（`flex:1;min-height:0`）会被提升成外层 flex 布局的**兄弟 flex 项**。首页只传 `store`、不传 `children`，底座仍然被渲染，于是和 `.wbh-main` 平分高度：440×900 实测主区只有 403（内容 925 被截断），底座白占 385，页面上半截内容、下半截空气。上一版把「留白」归因到皮肤底色只解释了一半——底色补上以后空档依旧存在。
+- 修法：`PanelHost` 只在真的拿到 `children` 时渲染底座（`undefined`/`null`/`false`/空数组/空字符串都算没有），没有面板也没有内容时整层不产生任何盒子。面板栈、遮罩、`data-veiled` 逻辑不变。
+- 兜底锚点：没有底座时量宿主视图盒改用壳根（`.wb-immersive`，取不到再退 `.wb-root`），用 `doc.querySelector` 前先探测方法存在，测试桩里的假 document 不会被打挂。
+- 验证：真宿主 440×900 主区 403 → 787（内容 925，正常滚动，底部零留空），1280 宽档、站点页与任务页无回归，console 无报错。
 
 ## 0.35.24 — 2026-12-10
 
