@@ -18,6 +18,8 @@ var HostPages = require("./host-pages.cjs");
 var common = require("../../addons/lib/client-common.cjs")("wb");
 var DataPages = require("./data-pages.cjs"); // 「数据」合并页：浏览 + 数据备份两个页签
 var HomeCards = require("./home-cards.cjs"); // 首页卡片三态（标准/紧凑/列表）与切换控件
+var HomeLayout = require("./home-layout.cjs"); // 首页排序/置顶的纯函数（配置键解析、分组、移动）
+var HostVariants = require("./host-variants.cjs"); // 宿主内置页的窄档变体裁决（一档一个壳）
 // 宿主「事件队列」页：队列三张表的运行视图 + 重投/清理。
 var QueuePage = require("./event-queue-page.cjs");
 // 宿主「自动化」页：概览/规则/运行记录/设置/Action 五页签（数据页签已并入宿主数据页）。
@@ -598,10 +600,9 @@ function SearchPanel(props) {
 
 function WorkbenchPage(props) {
   var t = props.t;
-  // 外壳也订阅一次描述符：宿主自己的页面（首页、插件、审计……）不经过视图出口，
-  // 但它们的窄档样式同样靠 data-wb-lt*/data-wb-compact 生效，所以阶梯属性必须
-  // 在进入工作台时就写好，不能等某个插件视图挂载。返回值壳层这里不用（顶栏宽度另量）。
-  displayFacts.useDisplay(hostBoxRef);
+  // 外壳订阅描述符：宿主页（首页、视图总览……）不经过视图出口，形态由这里的裁决结果决定，
+  // 所以描述符必须在进入工作台时就拿到并一路传下去；窄档阶梯属性（data-wb-lt*）也靠它写。
+  var display = displayFacts.useDisplay(hostBoxRef);
   // 键盘弹起只改 CSS 变量 --wb-kb：顶栏与底部操作条不动，只有主区与它里面的滚动槽变矮。
   keyboard.useKeyboardAvoidance();
   // 顶栏宽度：宽 < 520 时视图页签收进「⋯」（见 view-menu.cjs 的说明）。
@@ -616,6 +617,10 @@ function WorkbenchPage(props) {
   var lang = currentLang();
   var api = useApi();
   var hostValues = (hostConfig && hostConfig.values) || {};
+  // 首页的置顶与顺序落宿主配置（ui.homeCardPins / ui.homeCardOrder），不放 localStorage：
+  // 换设备、重装插件后布局应当还在，localStorage 做不到。
+  var homePins = HomeLayout.parseIds(hostValues["ui.homeCardPins"]);
+  var homeOrder = HomeLayout.parseIds(hostValues["ui.homeCardOrder"]);
   react.useEffect(function () { ensureCss(); }, []);
 
   /** wb.configGet / wb.configSet 的回执外壳（{ ok, result }）在这里统一拆开。 */
@@ -739,7 +744,7 @@ function WorkbenchPage(props) {
   // 挂到 WorkbenchPage 上，切路由时 hook 数量变化抛 React #310（整页白屏）。
   if (route === "data" || route === "backup") {
     return jsx.jsx(DataPages.DataPagesView, {
-      jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead, addons: addons,
+      jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead, addons: addons, display: display,
       initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
     });
   }
@@ -749,8 +754,8 @@ function WorkbenchPage(props) {
     ] });
   }
   if (route === "queue") {
-    return jsx.jsx(QueuePage.QueueView, {
-      jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead,
+    return jsx.jsx(require("./queue-host.cjs").QueueHost, {
+      jsx: jsx, React: react, h: react.createElement, api: api, lang: lang, t: t, head: pageHead, display: display,
       defaults: {
         pageSize: hostValues["ui.queuePageSize"],
         autoRefresh: hostValues["ui.queueAutoRefresh"],
@@ -773,13 +778,13 @@ function WorkbenchPage(props) {
   }
   if (route === "views") {
     // 总览页只读，不经过 hostApi：它读的是宿主内存里的注册表快照，不是业务 action。
+    // 页面自己按屏宽裁决到窄/紧凑/平板/宽四个壳，外壳不再套一层 wb-inner，避免两套留白叠加。
     var InventoryPage = require("./inventory-page.cjs");
-    return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
-        pageHead(t("tab_views"), t("views_desc")),
-        jsx.jsx(InventoryPage, { jsx: jsx, React: react, h: h, t: t, lang: lang, snapshot: inventorySnapshot, storeVersion: getStoreVersion() }),
-      ] }),
-    ] });
+    return jsx.jsx(InventoryPage, {
+      jsx: jsx, React: react, h: h, t: t, lang: lang, display: display,
+      head: pageHead, go: go,
+      snapshot: inventorySnapshot, storeVersion: getStoreVersion(),
+    });
   }
   if (route === "config") {
     return jsx.jsx(HostPages.ConfigView, { addons: addons, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
@@ -829,14 +834,28 @@ function WorkbenchPage(props) {
     ] });
   }
 
-  // 首页卡片区（三态切换、卡片渲染、管理入口）都在 home-cards.cjs，这里只传上下文。
-  return HomeCards.homeCards({
-    jsx: jsx, React: react, api: api, t: t, lang: lang, addons: addons, categories: addonState.categories,
-    go: go, openAddon: openAddon, cardIcon: cardIcon, pickTitle: pickTitle, registry: registry,
-    Search: SearchPanel, CloudPill: CloudStatusPill, homeSection: homeCategory.homeSection,
-    manageCards: SystemPages.manageCards,
-    mode: cardMode,
-    onPick: function (next) { saveHostConfig({ "ui.homeCardMode": HomeCards.normalizeMode(next) }); },
+  // 首页：宽档仍是 home-cards.cjs 的三态卡片区，窄/紧凑档换成单列卡流或双列折叠；
+  // 这里只准备上下文与布局状态，具体结构由 host-variants.cjs 裁决选壳。
+  return h(HostVariants.PageHost, {
+    h: h,
+    pageId: "home",
+    display: display,
+    props: {
+      jsx: jsx, React: react, api: api, t: t, lang: lang, addons: addons, categories: addonState.categories,
+      go: go, openAddon: openAddon, cardIcon: cardIcon, pickTitle: pickTitle, registry: registry,
+      Search: SearchPanel, CloudPill: CloudStatusPill, homeSection: homeCategory.homeSection,
+      manageCards: SystemPages.manageCards,
+      mode: cardMode,
+      pins: homePins,
+      order: homeOrder,
+      onLayoutChange: function (layout) {
+        saveHostConfig({
+          "ui.homeCardOrder": layout.order,
+          "ui.homeCardPins": layout.pins,
+        });
+      },
+      onPick: function (next) { saveHostConfig({ "ui.homeCardMode": HomeCards.normalizeMode(next) }); },
+    },
   });
 }
 

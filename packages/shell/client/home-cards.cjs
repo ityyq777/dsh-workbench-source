@@ -196,6 +196,8 @@ function homeCards(props) {
   return jsx.jsx("div", {
     className: "wb-root wb-home mode-" + mode,
     "data-card-mode": mode,
+    // 变体 id 由外壳裁决后传进来；宽档也写上，便于「当前命中哪一档」在本页可核对。
+    "data-wb-variant": props.variant || undefined,
     children: jsx.jsx("div", { className: "wb-inner", children: children }),
   });
 }

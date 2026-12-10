@@ -3,6 +3,10 @@
 > 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.19 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
 
+## 0.35.20 — 2026-12-10
+
+宿主内置页窄屏 v2：新增 `host-variants.cjs` 把共享 `resolveVariant` 接到宿主页上，首页与视图注册总览按「一档一个壳」重做（narrow/compact/pad 各自独立组件、状态在壳之上）；数据页与事件队列页补窄档卡流与抽屉，宽档沿用原页面。首页顺序/置顶新增 `ui.homeCardOrder`/`ui.homeCardPins` 两个配置键并落库同步。
+
 ## 0.35.19 — 2026-12-09
 
 automation 窄屏 v2：开关即主任务、四步整屏编辑与时间线，三档真实分壳。

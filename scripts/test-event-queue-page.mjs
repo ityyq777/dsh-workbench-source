@@ -327,7 +327,7 @@ try {
   // 路由必须渲染组件外壳而不是直接调用页面函数，否则页面 hooks 会挂到
   // WorkbenchPage 的 hook 链上，切路由时 React 抛 #310（曾经的线上白屏）。
   const clientSrc = readFileSync(new URL("../packages/shell/client/client.src.cjs", import.meta.url), "utf8");
-  assert(/jsx\.jsx\(QueuePage\.QueueView/.test(clientSrc), "队列路由必须用 jsx.jsx(QueuePage.QueueView, …) 渲染组件");
+  assert(clientSrc.includes("QueueHost"), "队列路由必须挂在 QueueHost 组件外壳上，由它按屏宽裁决变体壳");
   assert(!/return QueuePage\.queuePage\(/.test(clientSrc), "队列路由不得直接调用 queuePage()");
   assert(/jsx\.jsx\(HostPages\.ConfigView/.test(clientSrc), "配置路由必须用 jsx.jsx(HostPages.ConfigView, …) 渲染组件");
   assert(!/return HostPages\.configPage\(/.test(clientSrc), "配置路由不得直接调用 configPage()");

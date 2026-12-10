@@ -8,7 +8,7 @@
  * 约定：
  * - `id` 同时是 meta 的键（domain=wb-shell），改 id 等于丢用户设置，别改；
  * - `type` 是值类型（boolean / number / string / string[]），`uiType` 是控件类型
- *   （switch / slider / select / actions），客户端 config-form.cjs 只认 uiType；
+ *   （switch / slider / select / multiselect / actions），客户端 config-form.cjs 只认 uiType；
  * - `options` 的 value 统一用字符串或数字，展示文案放 label；
  * - `condition` 与服务端 config-condition.ts、客户端 config-condition.cjs 同一语义。
  */
@@ -30,7 +30,7 @@ export interface HostConfigCondition {
 export interface HostConfigItem {
   id: string;
   type: "boolean" | "number" | "string" | "string[]";
-  uiType: "switch" | "slider" | "select" | "actions";
+  uiType: "switch" | "slider" | "select" | "multiselect" | "actions";
   defaultValue: HostConfigValue;
   min: number;
   max: number;
@@ -88,6 +88,32 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
       { value: "small", label: "紧凑卡片" },
       { value: "list", label: "列表视图" },
     ],
+  },
+  {
+    // 首页的置顶与顺序：窄屏 v2 的整理态把结果落到配置而不是 localStorage，
+    // 这样换设备、重装插件后布局还在，也能随方案一起备份。
+    id: "ui.homeCardPins",
+    type: "string[]",
+    uiType: "multiselect",
+    defaultValue: [],
+    min: 0,
+    max: 0,
+    step: 0,
+    group: "界面",
+    label: "首页置顶卡片",
+    description: "最多 3 个插件 id；只影响窄屏与紧凑档的置顶区，宽档仍按栏目展示。",
+  },
+  {
+    id: "ui.homeCardOrder",
+    type: "string[]",
+    uiType: "multiselect",
+    defaultValue: [],
+    min: 0,
+    max: 0,
+    step: 0,
+    group: "界面",
+    label: "首页卡片顺序",
+    description: "插件 id 的有序列表；未列出的插件排在后面，保持原有栏目顺序。",
   },
   {
     id: "ui.dataPageSize",

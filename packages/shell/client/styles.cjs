@@ -805,4 +805,7 @@ var AUTO_CSS = require("./automation/styles.cjs");
 var DISC_CSS = require("../../addons/lib/disclosure-styles.cjs");
 // 密度层 token（控件基线与语义尺寸）：宿主注入一次，插件与弹层共用同一套映射。
 var DENSITY_CSS = require("../../addons/lib/density-tokens.cjs");
-module.exports = CSS + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS;
+// 宿主内置页窄/紧凑档的补充样式（含共享卡片流、面板栈、折叠与贴底条样式）。
+// 与 CSS 一起只注入一次，避免切到窄档时再插第二个 <style> 造成闪烁。
+var NARROW_SHELL_CSS = require("./narrow-shell-styles.cjs");
+module.exports = CSS + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS + "\n" + NARROW_SHELL_CSS;

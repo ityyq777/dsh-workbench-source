@@ -1176,6 +1176,65 @@ var require_locale2 = __commonJS({
         views_sim_reason: "\u88C1\u51B3\u539F\u56E0",
         views_sim_when: "\u547D\u4E2D\u8C13\u8BCD",
         views_sim_note: "\u6A21\u62DF\u5668\u4E0E\u8FD0\u884C\u65F6\u5171\u7528\u540C\u4E00\u4E2A resolveVariant\uFF0C\u8FD9\u91CC\u7684\u7ED3\u8BBA\u5E94\u4E0E\u6E32\u67D3\u65F6\u5199\u5728 data-wb-variant \u4E0A\u7684\u503C\u4E00\u81F4\u3002",
+        host_saved: "\u987A\u5E8F\u5DF2\u4FDD\u5B58",
+        host_search: "\u641C\u7D22",
+        host_search_placeholder: "\u641C\u7D22\u63D2\u4EF6\u6216\u89C6\u56FE",
+        host_more: "\u66F4\u591A",
+        host_arrange: "\u6574\u7406",
+        host_arrange_hint: "\u62D6\u52A8\u628A\u624B\u6392\u5E8F\uFF1B\u5728\u628A\u624B\u4E0A\u6309\u7A7A\u683C\u540E\u7528\u4E0A\u4E0B\u952E\u79FB\u52A8",
+        host_arrange_done: "\u5B8C\u6210\u6574\u7406",
+        host_pinned: "\u7F6E\u9876",
+        host_cancel: "\u53D6\u6D88",
+        host_move: "\u79FB\u52A8",
+        host_pin: "\u7F6E\u9876",
+        host_unpin: "\u53D6\u6D88\u7F6E\u9876",
+        host_pin_limit: "\u7F6E\u9876\u6700\u591A 3 \u5F20",
+        host_home_empty: "\u8FD8\u6CA1\u6709\u9996\u9875\u5361",
+        host_home_empty_desc: "\u53BB\u63D2\u4EF6\u9875\u5B89\u88C5\u6216\u542F\u7528\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
+        host_go_plugins: "\u53BB\u63D2\u4EF6\u9875",
+        host_copied: "\u5DF2\u590D\u5236",
+        host_copy_failed: "\u590D\u5236\u5931\u8D25",
+        host_copy_view_id: "\u590D\u5236\u89C6\u56FE id",
+        host_copy_path: "\u590D\u5236\u8DEF\u5F84",
+        host_path_missing: "\u8FD9\u4E00\u7248 buildInventory \u8FD8\u6CA1\u6709 path \u5B57\u6BB5",
+        host_close: "\u5173\u95ED",
+        host_rows: "\u884C",
+        host_columns: "\u5217",
+        host_table: "\u8868",
+        host_tables: "\u5F20\u8868",
+        host_domains: "\u4E2A\u57DF",
+        host_pk: "\u4E3B\u952E",
+        host_no_pk: "\u65E0\u4E3B\u952E",
+        host_ephemeral: "\u4E34\u65F6\u8868",
+        host_open: "\u6253\u5F00",
+        host_back: "\u8FD4\u56DE",
+        host_refresh: "\u5237\u65B0",
+        host_filter: "\u7B5B\u9009",
+        host_filter_hint: "\u52FE\u9009\u8981\u770B\u7684\u8868\uFF1B\u53D6\u6D88\u52FE\u9009\u5373\u4ECE\u4E3B\u5E73\u9762\u79FB\u9664",
+        host_filter_all: "\u5168\u9009",
+        host_filter_none: "\u5168\u4E0D\u9009",
+        host_load_failed: "\u8BFB\u53D6\u5931\u8D25",
+        host_loading: "\u8BFB\u53D6\u4E2D\u2026",
+        host_load_more: "\u52A0\u8F7D\u66F4\u591A",
+        host_rows_empty: "\u8FD9\u5F20\u8868\u8FD8\u6CA1\u6709\u6570\u636E",
+        host_rows_empty_desc: "\u6362\u4E00\u5F20\u8868\uFF0C\u6216\u5728\u663E\u793A\u8BBE\u7F6E\u91CC\u653E\u5BBD\u6761\u4EF6",
+        host_tables_empty: "\u6CA1\u6709\u53EF\u6D4F\u89C8\u7684\u8868",
+        host_tables_empty_desc: "\u63D2\u4EF6\u6CE8\u518C\u8868\u6216\u58F0\u660E\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0\u8868\u76EE\u5F55",
+        host_copy_table: "\u590D\u5236\u8868\u540D",
+        host_copy: "\u590D\u5236",
+        host_row: "\u7B2C",
+        host_row_json: "\u6574\u884C JSON",
+        host_about: "\u5173\u4E8E\u672C\u9875",
+        host_no_match: "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6",
+        host_no_match_desc: "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u540E\u518D\u770B",
+        host_clear_search: "\u6E05\u9664\u7B5B\u9009",
+        views_empty_title: "\u6CA1\u6709\u6CE8\u518C\u4FE1\u606F",
+        views_empty_desc: "\u5BBF\u4E3B\u4E0A\u62A5\u63D2\u4EF6\u4E0E\u89C6\u56FE\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0\u6E05\u5355",
+        views_reload: "\u5237\u65B0",
+        views_show_all: "\u663E\u793A\u5168\u90E8",
+        views_overview: "\u6982\u89C8",
+        views_open_detail: "\u67E5\u770B\u8BE6\u60C5",
+        views_hits: "\u547D\u4E2D",
         tab_audit: "\u5BA1\u8BA1\u65E5\u5FD7",
         audit_desc: "\u672C\u673A\u884C\u4E3A\u8D26\u672C\uFF1A\u8C01\u5728\u4F55\u65F6\u8C03\u7528\u4E86\u54EA\u4E2A action\u3001\u6210\u529F\u4E0E\u5426\uFF1B\u5BC6\u7801\u4E0E token \u7B49\u53C2\u6570\u5DF2\u8131\u654F",
         audit_filters: "\u7B5B\u9009",
@@ -1797,6 +1856,65 @@ var require_locale2 = __commonJS({
         views_sim_reason: "Reason",
         views_sim_when: "Matched predicate",
         views_sim_note: "The simulator and the runtime share one resolveVariant, so this verdict must equal the data-wb-variant written at render time.",
+        host_saved: "Order saved",
+        host_search: "Search",
+        host_search_placeholder: "Search addons or views",
+        host_more: "More",
+        host_arrange: "Arrange",
+        host_arrange_hint: "Drag a handle to sort; focus a handle, press Space, then use arrow keys",
+        host_arrange_done: "Done",
+        host_pinned: "Pinned",
+        host_cancel: "Cancel",
+        host_move: "Move",
+        host_pin: "Pin",
+        host_unpin: "Unpin",
+        host_pin_limit: "Up to 3 pins",
+        host_home_empty: "No home cards yet",
+        host_home_empty_desc: "Install or enable addons, then come back here",
+        host_go_plugins: "Open addons",
+        host_copied: "Copied",
+        host_copy_failed: "Copy failed",
+        host_copy_view_id: "Copy view id",
+        host_copy_path: "Copy path",
+        host_path_missing: "buildInventory has no path field yet in this version",
+        host_close: "Close",
+        host_rows: "rows",
+        host_columns: "columns",
+        host_table: "Table",
+        host_tables: "tables",
+        host_domains: "domains",
+        host_pk: "PK",
+        host_no_pk: "no PK",
+        host_ephemeral: "ephemeral",
+        host_open: "Open",
+        host_back: "Back",
+        host_refresh: "Refresh",
+        host_filter: "Filter",
+        host_filter_hint: "Check the tables to keep; unchecking removes them from the list",
+        host_filter_all: "Select all",
+        host_filter_none: "Clear",
+        host_load_failed: "Load failed",
+        host_loading: "Loading\u2026",
+        host_load_more: "Load more",
+        host_rows_empty: "No rows in this table",
+        host_rows_empty_desc: "Pick another table, or relax the display settings",
+        host_tables_empty: "No tables to browse",
+        host_tables_empty_desc: "Tables appear here after an addon registers or declares them",
+        host_copy_table: "Copy table name",
+        host_copy: "Copy",
+        host_row: "Row",
+        host_row_json: "Row JSON",
+        host_about: "About",
+        host_no_match: "No matching addons",
+        host_no_match_desc: "Try another keyword, or clear the filters",
+        host_clear_search: "Clear filters",
+        views_empty_title: "No registrations yet",
+        views_empty_desc: "Addons and views will appear here once the host reports them",
+        views_reload: "Refresh",
+        views_show_all: "Show all",
+        views_overview: "Overview",
+        views_open_detail: "Open details",
+        views_hits: "matches",
         tab_audit: "Audit log",
         audit_desc: "A local ledger of who called which action and how it went; passwords and tokens are redacted",
         audit_filters: "Filters",
@@ -3493,6 +3611,1603 @@ var require_disclosure_styles = __commonJS({
   }
 });
 
+// packages/addons/lib/gestures.cjs
+var require_gestures = __commonJS({
+  "packages/addons/lib/gestures.cjs"(exports2, module2) {
+    "use strict";
+    var LONG_PRESS_MS = 500;
+    var LONG_PRESS_TOLERANCE = 10;
+    var PULL_THRESHOLD = 60;
+    var PULL_MAX = 120;
+    var PULL_RESISTANCE = 0.55;
+    var SWIPE_BACK_DISTANCE = 80;
+    var SWIPE_BACK_VELOCITY = 0.5;
+    var SWIPE_BACK_EDGE = 48;
+    function longPressDecision(input) {
+      var elapsed = Number(input && input.elapsed) || 0;
+      var moved = Number(input && input.moved) || 0;
+      var ms = Number(input && input.ms) > 0 ? Number(input.ms) : LONG_PRESS_MS;
+      var tolerance = Number(input && input.tolerance) > 0 ? Number(input.tolerance) : LONG_PRESS_TOLERANCE;
+      return elapsed >= ms && moved <= tolerance;
+    }
+    function pullDecision(input) {
+      var dy = Number(input && input.dy) || 0;
+      var atTop = !(input && input.atTop === false);
+      var threshold = Number(input && input.threshold) > 0 ? Number(input.threshold) : PULL_THRESHOLD;
+      var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
+      if (!atTop || dy <= 0) return { distance: 0, trigger: false };
+      var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
+      return { distance, trigger: dy >= threshold };
+    }
+    function swipeBackDecision(input) {
+      var dx = Number(input && input.dx) || 0;
+      var dy = Number(input && input.dy) || 0;
+      var velocity = Number(input && input.velocity) || 0;
+      var distance = Number(input && input.distance) > 0 ? Number(input.distance) : SWIPE_BACK_DISTANCE;
+      var minVelocity = Number(input && input.velocityThreshold) > 0 ? Number(input.velocityThreshold) : SWIPE_BACK_VELOCITY;
+      if (dx <= 0) return false;
+      if (Math.abs(dy) > dx) return false;
+      return dx >= distance || velocity >= minVelocity;
+    }
+    function followOffset(dx, width) {
+      var limit = Math.max(80, (Number(width) || 360) / 3);
+      return Math.max(0, Math.min(limit, Math.round(Number(dx) || 0)));
+    }
+    function useLongPress(React, options) {
+      var opts = options || {};
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var firedRef = React.useRef ? React.useRef(false) : { current: false };
+      var state = React.useState(false);
+      var pressing = state[0], setPressing = state[1];
+      function clear() {
+        var st = ref.current;
+        if (st && st.timer) {
+          clearTimeout(st.timer);
+          st.timer = null;
+        }
+        ref.current = null;
+        if (pressing) setPressing(false);
+      }
+      React.useEffect(function() {
+        return clear;
+      }, []);
+      function onPointerDown(event) {
+        if (opts.disabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        firedRef.current = false;
+        var timer = setTimeout(function() {
+          var st = ref.current;
+          if (!st) return;
+          firedRef.current = true;
+          setPressing(true);
+          st.timer = null;
+          if (typeof opts.onLongPress === "function") opts.onLongPress({ clientX: st.x, clientY: st.y, target: st.target });
+        }, Number(opts.ms) > 0 ? Number(opts.ms) : LONG_PRESS_MS);
+        ref.current = { x: event.clientX, y: event.clientY, target: event.currentTarget, timer };
+      }
+      function onPointerMove(event) {
+        var st = ref.current;
+        if (!st) return;
+        var moved = Math.abs(event.clientX - st.x) + Math.abs(event.clientY - st.y);
+        var tolerance = Number(opts.tolerance) > 0 ? Number(opts.tolerance) : LONG_PRESS_TOLERANCE;
+        if (moved <= tolerance) return;
+        if (st.timer) clearTimeout(st.timer);
+        ref.current = null;
+      }
+      function onPointerUp() {
+        clear();
+      }
+      function onPointerCancel() {
+        clear();
+      }
+      return {
+        pressing,
+        /** 取一次「刚刚发生过长按」并复位：用于在 onClick 里吞掉长按之后紧跟的点击。 */
+        consume: function() {
+          var fired = firedRef.current;
+          firedRef.current = false;
+          return fired;
+        },
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel,
+          onPointerLeave: onPointerUp
+        }
+      };
+    }
+    function usePullToRefresh(React, options) {
+      var opts = options || {};
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var pullState = React.useState(0);
+      var pull = pullState[0], setPull = pullState[1];
+      var refreshState = React.useState(false);
+      var refreshing = refreshState[0], setRefreshing = refreshState[1];
+      function containerOf(event) {
+        return opts.containerRef && opts.containerRef.current || event.currentTarget;
+      }
+      function onPointerDown(event) {
+        if (opts.disabled || refreshing) return;
+        var node = containerOf(event);
+        var atTop = !node || node.scrollTop <= 0;
+        startRef.current = { y: event.clientY, x: event.clientX, atTop };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var dy = event.clientY - st.y;
+        var dx = event.clientX - st.x;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          startRef.current = null;
+          setPull(0);
+          return;
+        }
+        var verdict = pullDecision({ dy, atTop: st.atTop, threshold: opts.threshold, max: opts.max });
+        setPull(verdict.distance);
+        st.trigger = verdict.trigger;
+      }
+      function onPointerUp() {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st || !st.trigger) {
+          setPull(0);
+          return;
+        }
+        setRefreshing(true);
+        setPull(Number(opts.threshold) > 0 ? Number(opts.threshold) : PULL_THRESHOLD);
+        var result = null;
+        try {
+          result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
+        } catch (error) {
+          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
+        }
+        var done = function() {
+          setRefreshing(false);
+          setPull(0);
+        };
+        if (result && typeof result.then === "function") result.then(done, done);
+        else done();
+      }
+      return {
+        pull,
+        refreshing,
+        handlers: {
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel: onPointerUp
+        }
+      };
+    }
+    function useEdgeSwipeBack(React, options) {
+      var opts = options || {};
+      var enabled = opts.enabled !== false;
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var offsetState = React.useState(0);
+      var offset = offsetState[0], setOffset = offsetState[1];
+      function onPointerDown(event) {
+        if (!enabled) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (opts.ignoreSelector && event.target && typeof event.target.closest === "function") {
+          if (event.target.closest(opts.ignoreSelector)) return;
+        }
+        var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
+        var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
+        if (event.clientX - rect.left > edge) return;
+        startRef.current = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st) return;
+        var now = Date.now();
+        var dt = now - st.lastAt;
+        if (dt > 0) st.velocity = (event.clientX - st.lastX) / dt;
+        st.lastX = event.clientX;
+        st.lastAt = now;
+        var dx = event.clientX - st.x;
+        if (dx <= 0) {
+          setOffset(0);
+          return;
+        }
+        setOffset(followOffset(dx, st.width));
+      }
+      function onPointerUp(event) {
+        var st = startRef.current;
+        startRef.current = null;
+        if (!st) return;
+        var dx = event && typeof event.clientX === "number" ? event.clientX - st.x : 0;
+        var dy = event && typeof event.clientY === "number" ? event.clientY - st.y : 0;
+        var verdict = swipeBackDecision({ dx, dy, velocity: st.velocity, distance: opts.distance, velocityThreshold: opts.velocityThreshold });
+        setOffset(0);
+        if (verdict && typeof opts.onBack === "function") opts.onBack();
+      }
+      return {
+        offset,
+        handlers: enabled ? { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: function() {
+          startRef.current = null;
+          setOffset(0);
+        } } : {}
+      };
+    }
+    module2.exports = {
+      LONG_PRESS_MS,
+      LONG_PRESS_TOLERANCE,
+      PULL_THRESHOLD,
+      PULL_MAX,
+      SWIPE_BACK_DISTANCE,
+      SWIPE_BACK_EDGE,
+      longPressDecision,
+      pullDecision,
+      swipeBackDecision,
+      followOffset,
+      useLongPress,
+      usePullToRefresh,
+      useEdgeSwipeBack
+    };
+  }
+});
+
+// packages/addons/lib/card-list.cjs
+var require_card_list = __commonJS({
+  "packages/addons/lib/card-list.cjs"(exports2, module2) {
+    "use strict";
+    var gestures = require_gestures();
+    var cardDensity = require_card_density();
+    var STYLES = [
+      ".wbcard-list{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      // 下拉刷新：滚动容器由共享件提供，插件不再各自建一个 overflow:auto 再配一套指示条。
+      ".wbcard-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column}",
+      ".wbcard-pull{flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--wb-muted);font-size:12px;transition:height .12s ease}",
+      ".wbcard-pull[data-refreshing=1] .wbcard-pull-text{color:var(--wb-accent)}",
+      ".wbcard-item[data-pressing=1]{opacity:.72}",
+      ".wbcard-list-bar{display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 0;color:var(--wb-muted);font-size:12px}",
+      ".wbcard{border:1px solid var(--wb-line);border-radius:var(--wb-radius-card,10px);background:var(--wb-card);color:var(--wb-text);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:border-color .12s ease,background .12s ease}",
+      ".wbcard:hover{border-color:var(--wb-border)}",
+      ".wbcard:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbcard[data-active=1]{border-color:var(--wb-accent)}",
+      ".wbcard-top{display:flex;align-items:flex-start;gap:8px;min-width:0}",
+      ".wbcard-title{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}",
+      ".wbcard-badges{display:flex;flex-wrap:wrap;gap:4px}",
+      ".wbcard-badge{font-size:11px;line-height:1.6;padding:0 6px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-muted);background:var(--wb-surface);white-space:nowrap}",
+      ".wbcard-badge[data-tone=ok]{color:var(--wb-ok);border-color:color-mix(in oklab,var(--wb-ok) 40%,var(--wb-line))}",
+      ".wbcard-badge[data-tone=warn]{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 40%,var(--wb-line))}",
+      ".wbcard-badge[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
+      ".wbcard-meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--wb-muted);min-width:0}",
+      ".wbcard-meta>span{min-width:0;overflow-wrap:anywhere}",
+      ".wbcard-body{font-size:13px;line-height:1.5;color:var(--wb-text)}",
+      ".wbcard-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}",
+      ".wbcard-actions .wbcard-btn{min-height:32px}",
+      ".wbcard-empty{padding:28px 12px;text-align:center;color:var(--wb-muted);font-size:13px}",
+      ".wbcard-error{padding:14px 12px;border:1px solid color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line));border-radius:10px;color:var(--wb-danger);font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between}",
+      ".wbcard-skel{border:1px solid var(--wb-line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}",
+      ".wbcard-skel i{display:block;height:10px;border-radius:5px;background:var(--wb-surface);animation:wbcard-pulse 1.3s ease-in-out infinite}",
+      ".wbcard-skel i:nth-child(1){width:56%}.wbcard-skel i:nth-child(2){width:88%}.wbcard-skel i:nth-child(3){width:34%}",
+      ".wbcard-skel .wbcard-skel-thumb{width:var(--wb-card-thumb,56px);height:var(--wb-card-thumb,56px);border-radius:8px;flex:none}",
+      ".wbcard-meta-more{color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+      // —— 密度档：只有挂了 data-wb-card-density 才生效，字号一律走 density-tokens ——
+      ".wbcard[data-wb-card-density]{gap:var(--wb-card-gap);padding:var(--wb-card-pad-y) var(--wb-card-pad-x)}",
+      // —— 状态点：不占一整枚徽标，只给「进行中/已逾期」这类单值状态一个色点 ——
+      ".wbcard-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--wb-muted)}",
+      ".wbcard-dot[data-tone=ok]{background:var(--wb-ok)}",
+      ".wbcard-dot[data-tone=warn]{background:var(--wb-warn)}",
+      ".wbcard-dot[data-tone=danger]{background:var(--wb-danger)}",
+      ".wbcard-dot[data-tone=accent]{background:var(--wb-accent)}",
+      // —— 图片位：固定比例 + 占位底色；加载失败由 onError 摘掉整块图位，不留空框（§6 图片加载） ——
+      ".wbcard-media{display:flex;align-items:flex-start;gap:10px;min-width:0}",
+      ".wbcard-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}",
+      ".wbcard-thumb{flex:none;width:var(--wb-card-thumb);height:var(--wb-card-thumb);object-fit:cover;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wbcard-thumb-ph{flex:none;width:var(--wb-card-thumb);height:var(--wb-card-thumb);border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
+      // —— 分组粘性头：滚动时把「今天 / 明天」这类分组名钉住，计数跟在标题后面 ——
+      ".wbcard-group{display:flex;flex-direction:column;gap:8px}",
+      ".wbcard-group-head{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:1;padding:6px 2px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbcard-group-title{min-width:0;font-size:12px;font-weight:600;color:var(--wb-muted)}",
+      ".wbcard-group-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-line);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
+      ".wbcard-group-action{margin-left:auto;flex:none}",
+      ".wbcard-group-empty{padding:6px 2px;color:var(--wb-muted);font-size:12px}",
+      // —— 尾注：列表最后一行的统计/说明，不参与点击 ——
+      ".wbcard-footnote{padding:6px 2px 2px;text-align:center;color:var(--wb-muted);font-size:12px}",
+      ".wbcard-btn-more{min-width:32px}",
+      "@media (prefers-reduced-motion: reduce){.wbcard-skel i{animation:none}}",
+      "@keyframes wbcard-pulse{0%,100%{opacity:.55}50%{opacity:1}}"
+    ].join("\n");
+    function pageState(input) {
+      var loading = !!(input && input.loading);
+      var hasMore = !!(input && input.hasMore);
+      var count = Number(input && input.count) || 0;
+      if (loading) return "loading";
+      if (!count) return "empty";
+      if (hasMore) return "more";
+      return "end";
+    }
+    function skeletonRows(count) {
+      var n = count === void 0 || count === null || count === "" ? 3 : Number(count);
+      return Math.max(1, Math.min(6, Math.round(n)));
+    }
+    function Card(props) {
+      var h2 = props.h;
+      var cap = cardDensity.caps(props.density);
+      var badges = Array.isArray(props.badges) ? props.badges : [];
+      var meta = Array.isArray(props.meta) ? props.meta.filter(Boolean) : [];
+      var metaHidden = 0;
+      if (cap && meta.length > cap.metaMax) {
+        metaHidden = meta.length - cap.metaMax;
+        meta = meta.slice(0, cap.metaMax);
+      }
+      var actions = props.actions;
+      if (cap && Array.isArray(actions) && actions.length > cap.actions && typeof props.onActionsOverflow === "function") {
+        var overflow = actions.slice(cap.actions);
+        actions = actions.slice(0, cap.actions).concat([
+          h2("button", {
+            key: "wbcard-more",
+            type: "button",
+            className: "wbcard-btn wbcard-btn-more",
+            "aria-label": props.moreActionsLabel || "\u66F4\u591A\u52A8\u4F5C",
+            onClick: function(event) {
+              event.stopPropagation();
+              props.onActionsOverflow(overflow, event);
+            }
+          }, "\u22EF")
+        ]);
+      }
+      var image = props.image && (typeof props.image === "string" ? { src: props.image } : props.image);
+      var dotTone = typeof props.dot === "string" ? props.dot : props.dot && (props.dot.tone || "muted");
+      var top = h2("div", { className: "wbcard-top", key: "top" }, [
+        dotTone ? h2("span", { className: "wbcard-dot", key: "dot", "data-tone": dotTone, "aria-hidden": "true" }) : null,
+        h2("div", { className: "wbcard-title", key: "t" }, props.title || ""),
+        badges.length ? h2("div", { className: "wbcard-badges", key: "b" }, badges.map(function(badge, index) {
+          var item = typeof badge === "string" ? { text: badge } : badge;
+          return h2("span", { className: "wbcard-badge", "data-tone": item.tone || "neutral", key: (item.text || "") + index }, item.text || "");
+        })) : null
+      ]);
+      var metaNode = meta.length || metaHidden ? h2("div", { className: "wbcard-meta", key: "m" }, meta.map(function(text, index) {
+        return h2("span", { key: index }, typeof text === "string" ? text : text && text.text || "");
+      }).concat(metaHidden ? [h2("span", { className: "wbcard-meta-more", key: "more-meta", title: props.moreMetaTitle || "" }, "+" + metaHidden)] : [])) : null;
+      var bodyNode = props.body ? h2("div", { className: "wbcard-body", key: "body" }, props.body) : null;
+      var main = [top, metaNode, bodyNode];
+      return h2(props.href ? "a" : "div", {
+        className: "wbcard" + (props.className ? " " + props.className : ""),
+        "data-active": props.active ? "1" : "0",
+        "data-wb-card-density": cap ? cap.name : void 0,
+        href: props.href,
+        role: props.href ? void 0 : "button",
+        tabIndex: props.href ? void 0 : 0,
+        onClick: props.onClick,
+        onKeyDown: props.href ? void 0 : function(event) {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          if (typeof props.onClick === "function") props.onClick(event);
+        }
+      }, [
+        // 有图才多包一层：没有图片位时保持原来的三个直接子节点，六个已改造域的外观不变。
+        image ? h2("div", { className: "wbcard-media", key: "media" }, [
+          image.src ? h2("img", {
+            className: "wbcard-thumb",
+            key: "img",
+            src: image.src,
+            alt: image.alt || "",
+            loading: "lazy",
+            style: image.ratio ? { aspectRatio: image.ratio } : void 0,
+            onError: function(event) {
+              var node = event && event.currentTarget;
+              if (!node) return;
+              node.className = "wbcard-thumb-ph";
+              node.removeAttribute("src");
+              node.setAttribute("aria-hidden", "true");
+            }
+          }) : h2("span", { className: "wbcard-thumb-ph", key: "ph", "aria-hidden": "true" }),
+          h2("div", { className: "wbcard-main", key: "main" }, main)
+        ]) : main,
+        props.actions ? h2("div", {
+          className: "wbcard-actions",
+          key: "a",
+          // §7：整卡可点 + 卡内次操作并存，动作区必须吃掉 click/keydown，否则点「完成」
+          // 会顺带钻进详情；href 卡还要拦掉默认的锚点跳转。
+          onClick: function(event) {
+            event.stopPropagation();
+          },
+          onKeyDown: function(event) {
+            event.stopPropagation();
+          }
+        }, actions) : null
+      ]);
+    }
+    function CardRow(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var longPress = gestures.useLongPress(React, {
+        disabled: !props.onLongPress,
+        onLongPress: props.onLongPress ? function(point) {
+          props.onLongPress(point);
+        } : void 0
+      });
+      var handlers = props.onLongPress ? longPress.handlers : {};
+      return h2("div", Object.assign({
+        className: "wbcard-item",
+        "data-pressing": longPress.pressing ? "1" : "0",
+        onClick: props.onLongPress ? function(event) {
+          if (longPress.consume()) return;
+          if (typeof props.onClick === "function") props.onClick(event);
+        } : props.onClick
+      }, handlers), props.children);
+    }
+    function CardList(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var items = Array.isArray(props.items) ? props.items : [];
+      var groups = Array.isArray(props.groups) ? props.groups : [];
+      var cap = cardDensity.caps(props.density);
+      var total = groups.length ? groups.reduce(function(sum, group) {
+        return sum + (group && Array.isArray(group.items) ? group.items.length : 0);
+      }, 0) : items.length;
+      var state = pageState({ loading: props.loading, hasMore: props.hasMore, count: total });
+      var sentinel = React.useRef ? React.useRef(null) : { current: null };
+      React.useEffect(function() {
+        if (typeof props.onLoadMore !== "function" || !props.hasMore || props.loading) return void 0;
+        var node = sentinel.current;
+        if (!node || typeof IntersectionObserver === "undefined") return void 0;
+        var observer = new IntersectionObserver(function(entries) {
+          if (entries.some(function(entry) {
+            return entry.isIntersecting;
+          })) props.onLoadMore();
+        }, { rootMargin: "160px" });
+        observer.observe(node);
+        return function() {
+          observer.disconnect();
+        };
+      }, [props.hasMore, props.loading, props.onLoadMore, total]);
+      function keyOf(item, index) {
+        if (typeof props.keyOf === "function") {
+          var key = props.keyOf(item, index);
+          return key === void 0 || key === null ? String(index) : String(key);
+        }
+        return String(index);
+      }
+      function rowOf(item, index, prefix, rowProps) {
+        return h2(CardRow, Object.assign({
+          key: prefix + keyOf(item, index),
+          h: h2,
+          React,
+          onClick: props.onItemClick ? function(event) {
+            props.onItemClick(item, event);
+          } : void 0,
+          onLongPress: props.onItemLongPress ? function(point) {
+            props.onItemLongPress(item, point, index);
+          } : void 0
+        }, rowProps), typeof props.renderItem === "function" ? props.renderItem(item, index) : h2(Card, { h: h2, density: props.density, title: String(item && item.title) }));
+      }
+      var children = [];
+      if (props.loading && !total) {
+        for (var i = 0; i < skeletonRows(props.skeletonCount); i += 1) {
+          children.push(h2("div", { className: "wbcard-skel", key: "skel-" + i, "aria-hidden": "true" }, [
+            // 带图位的骨架：骨架屏也要提前把缩略图的位置占住，否则数据到了整列会横向挤一下。
+            props.skeletonImage ? h2("i", { key: "thumb", className: "wbcard-skel-thumb" }) : null,
+            h2("i", { key: "a" }),
+            h2("i", { key: "b" }),
+            h2("i", { key: "c" })
+          ]));
+        }
+      } else if (props.error) {
+        children.push(h2("div", { className: "wbcard-error", key: "err", role: "alert" }, [
+          h2("span", { key: "t" }, String(props.error)),
+          typeof props.onRetry === "function" ? h2("button", { key: "r", type: "button", className: "wbcard-btn", onClick: props.onRetry }, props.retryLabel || "\u91CD\u8BD5") : null
+        ]));
+      } else if (!total) {
+        children.push(h2("div", { className: "wbcard-empty", key: "empty" }, props.empty || "\u6CA1\u6709\u6570\u636E"));
+      } else if (groups.length) {
+        groups.forEach(function(group, groupIndex) {
+          var list = group && Array.isArray(group.items) ? group.items : [];
+          var groupKey = String(group && group.key || groupIndex);
+          var head = h2("div", { className: "wbcard-group-head", key: "head-" + groupKey }, [
+            h2("span", { className: "wbcard-group-title", key: "t" }, group && group.title || ""),
+            h2(
+              "span",
+              { className: "wbcard-group-count", key: "c", "aria-label": (props.countLabel || "\u6761\u6570") + " " + (group && group.count !== void 0 ? group.count : list.length) },
+              String(group && group.count !== void 0 ? group.count : list.length)
+            ),
+            group && group.action ? h2("span", { className: "wbcard-group-action", key: "a" }, group.action) : null
+          ]);
+          children.push(h2("div", { className: "wbcard-group", key: "group-" + groupKey, "data-group": groupKey }, [head].concat(
+            list.length ? list.map(function(item, index) {
+              return rowOf(item, index, groupKey + ":", group && group.rowProps);
+            }) : [h2("div", { className: "wbcard-group-empty", key: "none" }, group && group.empty || props.groupEmpty || "\u6682\u65E0")]
+          )));
+        });
+      } else {
+        items.forEach(function(item, index) {
+          children.push(rowOf(item, index, ""));
+        });
+      }
+      if (total && state === "more") {
+        children.push(h2(
+          "div",
+          { className: "wbcard-list-bar", key: "more", ref: sentinel },
+          props.loading ? "\u52A0\u8F7D\u4E2D\u2026" : typeof props.onLoadMore === "function" ? h2("button", { type: "button", className: "wbcard-btn", onClick: props.onLoadMore }, props.moreLabel || "\u52A0\u8F7D\u66F4\u591A") : "\u8FD8\u6709\u66F4\u591A"
+        ));
+      } else if (total && state === "end" && props.endLabel) {
+        children.push(h2("div", { className: "wbcard-list-bar", key: "end" }, props.endLabel));
+      }
+      if (total && props.footnote) {
+        children.push(h2("div", { className: "wbcard-footnote", key: "footnote" }, props.footnote));
+      }
+      return h2("div", {
+        className: "wbcard-list" + (props.className ? " " + props.className : ""),
+        "data-wb-card-density": cap ? cap.name : void 0
+      }, children);
+    }
+    function PullRefresh(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var external = props.scrollRef;
+      function attach(node) {
+        ref.current = node;
+        if (!external) return;
+        if (typeof external === "object" && "current" in external) external.current = node;
+        else if (typeof external === "function") external(node);
+      }
+      var pull = gestures.usePullToRefresh(React, {
+        containerRef: ref,
+        onRefresh: props.onRefresh,
+        disabled: props.disabled,
+        threshold: props.threshold,
+        max: props.max
+      });
+      var label = pull.refreshing ? props.refreshingLabel || "\u5237\u65B0\u4E2D\u2026" : pull.pull > 0 ? props.releaseLabel || "\u677E\u5F00\u5237\u65B0" : "";
+      return h2("div", Object.assign({
+        className: "wbcard-scroll" + (props.className ? " " + props.className : ""),
+        ref: attach,
+        onScroll: props.onScroll
+      }, pull.handlers), [
+        h2("div", {
+          className: "wbcard-pull",
+          key: "pull",
+          "data-refreshing": pull.refreshing ? "1" : "0",
+          style: { height: pull.pull ? pull.pull + "px" : "0px" },
+          "aria-hidden": pull.pull || pull.refreshing ? "false" : "true"
+        }, h2("span", { className: "wbcard-pull-text" }, label)),
+        h2("div", { className: "wbcard-list-body", key: "body" }, props.children)
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      pageState,
+      skeletonRows,
+      Card,
+      CardList,
+      CardRow,
+      PullRefresh,
+      // 密度档表：模块要自己算「还剩几个字段」时用它，别复制数字。
+      densityCaps: cardDensity.caps,
+      DENSITIES: cardDensity.CARD_DENSITIES
+    };
+  }
+});
+
+// packages/addons/lib/panel-host-styles.cjs
+var require_panel_host_styles = __commonJS({
+  "packages/addons/lib/panel-host-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = [
+      // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
+      // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
+      // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
+      ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
+      // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
+      ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
+      // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
+      // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
+      // 这里的默认值只用于没量到盒子时的兜底。
+      ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
+      // 底部面板自己接 --wb-kb（宿主 keyboard.cjs 写在 <html> 上）：键盘弹起时整层抬到键盘上沿，
+      // 高度由 top 与 bottom 撑出来，不再靠宿主另写一条 .wb-root .wbpanel 的补丁样式。
+      ".wbpanel[data-kind=bottom]{align-items:flex-end;height:auto;bottom:var(--wb-kb,0px)}",
+      ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
+      ".wbpanel[data-kind=full]{align-items:stretch}",
+      ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
+      ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
+      ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
+      // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
+      // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
+      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,var(--wb-panel-h-half,62%));max-height:var(--wb-panel-h-max,92%);border-radius:var(--wb-panel-radius,14px) var(--wb-panel-radius,14px) 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
+      ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
+      // 键盘弹起时不再留底部安全区：那段留白会变成键盘与内容之间的一条空带。
+      ".wbpanel[data-keyboard=1][data-kind=bottom] .wbpanel-body{padding-bottom:0}",
+      // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
+      ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
+      '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
+      ".wbpanel-grab:active{cursor:grabbing}",
+      "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
+      ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
+      ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
+      ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
+      ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
+      ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 标题 + 副标题两行时，标题不再自己抢 flex，交给外层 .wbpanel-titles 占位。
+      ".wbpanel-titles{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wbpanel-titles .wbpanel-title{flex:none}",
+      ".wbpanel-sub{min-width:0;font-size:12px;line-height:1.4;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 回退：视觉 24px、命中 40px（§7）。放在标题左侧，是「上一层」而不是「关掉」。
+      ".wbpanel-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;border-radius:8px;border:0;background:transparent;color:var(--wb-text);cursor:pointer;font:inherit;font-size:20px;line-height:1}",
+      ".wbpanel-back:hover,.wbpanel-back:focus-visible{background:var(--wb-surface);outline:0}",
+      ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
+      ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
+      // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
+      // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
+      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
+      // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
+      // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
+      // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
+      ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
+      // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
+      ".wbpanel-body{transition:transform .16s ease-out}",
+      ".wbpanel-body[data-swiping=1]{transition:none}",
+      // 关闭动画：160ms 只动 transform + opacity（§8），由 JS 延迟出栈，reduced-motion 下直接出栈。
+      // 关闭中的层要立刻停止接收指针，否则动画期间还能点到正在淡出的按钮。
+      ".wbpanel[data-closing=1]{pointer-events:none}",
+      "@media (prefers-reduced-motion: no-preference){@keyframes wbpanel-out{from{opacity:1}to{opacity:0}}.wbpanel[data-closing=1] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
+    ].join("\n");
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+var toKebabCase;
+var init_toKebabCase = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs"() {
+    toKebabCase = (string) => string?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
+function toLucideIconData(iconName, iconNode, aliases = []) {
+  if (iconNode == null) {
+    throw new Error("[lucide]: iconNode is required when icon name is used");
+  }
+  return {
+    name: toKebabCase(iconName),
+    size: 24,
+    node: iconNode,
+    ...aliases.length > 0 ? { aliases } : {}
+  };
+}
+var init_toLucideIconData = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs"() {
+    init_toKebabCase();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+var toCamelCase;
+var init_toCamelCase = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs"() {
+    toCamelCase = (string) => {
+      let out = "";
+      let upperNext = false;
+      for (const ch of string) {
+        if (ch === "-" || ch === "_" || ch <= " ") {
+          upperNext = out.length > 0;
+          continue;
+        }
+        if (out.length === 0) {
+          out += ch.toLowerCase();
+        } else {
+          out += upperNext ? ch.toUpperCase() : ch;
+        }
+        upperNext = false;
+      }
+      return out;
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+var toPascalCase;
+var init_toPascalCase = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs"() {
+    init_toCamelCase();
+    toPascalCase = (string) => {
+      const camelCase = toCamelCase(string);
+      return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+var mergeClasses;
+var init_mergeClasses = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs"() {
+    mergeClasses = (...classes) => classes.filter((className, index, array) => {
+      return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+    }).join(" ").trim();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
+var defaultAttributes;
+var init_defaultAttributes = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs"() {
+    defaultAttributes = {
+      xmlns: "http://www.w3.org/2000/svg",
+      width: 24,
+      height: 24,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": 2,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
+function isDefined(value) {
+  return value !== null && value !== void 0;
+}
+function buildLucideIconNode(icon, params = {}) {
+  const attributeNames = params.attributeNames ?? {};
+  const getAttributeName = (attributeName) => attributeNames[attributeName] ?? attributeName;
+  const viewBoxWidth = icon.size ?? icon.width ?? defaultAttributes["width"];
+  const viewBoxHeight = icon.size ?? icon.height ?? defaultAttributes["height"];
+  const aliasClassNames = icon.aliases?.filter((alias) => typeof alias === "string" && alias.trim() !== "").map((alias) => `lucide-${alias}`) ?? [];
+  const iconClassNames = [...icon.name ? [`lucide-${icon.name}`] : [], ...aliasClassNames];
+  const classNamesFromClassName = params.className?.split(" ").filter(Boolean) ?? [];
+  const className = params.includeDefaultClasses === false ? mergeClasses(...classNamesFromClassName) : mergeClasses("lucide", ...iconClassNames, ...classNamesFromClassName);
+  const calculatedStrokeWidth = params.absoluteStrokeWidth ? Number(params.strokeWidth ?? defaultAttributes["stroke-width"]) * Number(icon.size ?? icon.width ?? defaultAttributes["width"]) / Number(params.size ?? params.width ?? defaultAttributes["width"]) : params.strokeWidth ?? defaultAttributes["stroke-width"];
+  const attributes = {
+    ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {
+      attrs[getAttributeName(attrName)] = value;
+      return attrs;
+    }, {}),
+    ..."color" in params && params.color && {
+      [getAttributeName("stroke")]: params.color
+    },
+    ..."size" in params && isDefined(params.size) && {
+      [getAttributeName("width")]: params.size,
+      [getAttributeName("height")]: params.size
+    },
+    ..."width" in params && isDefined(params.width) && {
+      [getAttributeName("width")]: params.width
+    },
+    ..."height" in params && isDefined(params.height) && {
+      [getAttributeName("height")]: params.height
+    },
+    [getAttributeName("stroke-width")]: calculatedStrokeWidth,
+    ...className && {
+      [getAttributeName("class")]: className
+    },
+    [getAttributeName("viewBox")]: `0 0 ${viewBoxWidth} ${viewBoxHeight}`,
+    ...params.hasA11yProp === false ? {
+      [getAttributeName("aria-hidden")]: "true"
+    } : {},
+    ..."attributes" in params && params.attributes
+  };
+  return [
+    "svg",
+    attributes,
+    icon.node.map((child) => {
+      const [name, attrs, children] = child;
+      const nextAttrs = params.nonScalingStroke ? { [getAttributeName("vector-effect")]: "non-scaling-stroke", ...attrs } : attrs;
+      return children ? [name, nextAttrs, children] : [name, nextAttrs];
+    })
+  ];
+}
+var init_buildLucideIconNode = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs"() {
+    init_defaultAttributes();
+    init_mergeClasses();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
+function buildLucideIconForReact(icon, params = {}) {
+  return buildLucideIconNode(icon, {
+    ...params,
+    attributeNames: {
+      ...params.attributeNames,
+      class: "className",
+      "stroke-width": "strokeWidth",
+      "stroke-linecap": "strokeLinecap",
+      "stroke-linejoin": "strokeLinejoin",
+      "vector-effect": "vectorEffect"
+    }
+  });
+}
+var init_buildLucideIconForReact = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs"() {
+    init_buildLucideIconNode();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+var hasA11yProp;
+var init_hasA11yProp = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs"() {
+    hasA11yProp = (props) => {
+      for (const prop in props) {
+        if (prop.startsWith("aria-") || prop === "role" || prop === "title") {
+          return true;
+        }
+      }
+      return false;
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/context.mjs
+var import_react, LucideContext, useLucideContext;
+var init_context = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/context.mjs"() {
+    "use strict";
+    "use client";
+    import_react = require("react");
+    LucideContext = (0, import_react.createContext)({});
+    useLucideContext = () => (0, import_react.useContext)(LucideContext);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/Icon.mjs
+var import_react2, Icon;
+var init_Icon = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/Icon.mjs"() {
+    "use strict";
+    "use client";
+    import_react2 = require("react");
+    init_mergeClasses();
+    init_buildLucideIconForReact();
+    init_hasA11yProp();
+    init_context();
+    Icon = (0, import_react2.forwardRef)(
+      ({
+        color,
+        size,
+        width,
+        height,
+        strokeWidth,
+        absoluteStrokeWidth,
+        nonScalingStroke,
+        className = "",
+        children,
+        iconNode = [],
+        icon = {
+          node: iconNode,
+          aliases: [],
+          size: 24
+        },
+        ...rest
+      }, ref) => {
+        const {
+          size: contextSize = 24,
+          strokeWidth: contextStrokeWidth = 2,
+          absoluteStrokeWidth: contextAbsoluteStrokeWidth = false,
+          nonScalingStroke: contextNonScalingStroke = false,
+          color: contextColor = "currentColor",
+          className: contextClass = ""
+        } = useLucideContext() ?? {};
+        const hasAccessibleProp = Boolean(children) || hasA11yProp(rest);
+        const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
+          color: color ?? contextColor,
+          width: width ?? size ?? contextSize,
+          height: height ?? size ?? contextSize,
+          strokeWidth: strokeWidth ?? contextStrokeWidth,
+          absoluteStrokeWidth: absoluteStrokeWidth ?? contextAbsoluteStrokeWidth,
+          nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
+          className: mergeClasses(contextClass, className),
+          hasA11yProp: hasAccessibleProp,
+          attributes: rest
+        });
+        return (0, import_react2.createElement)(
+          name,
+          {
+            ref,
+            ...svgAttributes
+          },
+          [
+            ...builtIconNode.map(([tag, attrs]) => (0, import_react2.createElement)(tag, attrs)),
+            ...Array.isArray(children) ? children : [children]
+          ]
+        );
+      }
+    );
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
+  const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
+  const Component = (0, import_react3.forwardRef)(
+    ({ className, ...props }, ref) => (0, import_react3.createElement)(Icon, {
+      ref,
+      icon: iconData,
+      className,
+      ...props
+    })
+  );
+  if (iconData.name) {
+    Component.displayName = toPascalCase(iconData.name);
+  }
+  return Component;
+}
+var import_react3;
+var init_createLucideIcon = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.mjs"() {
+    import_react3 = require("react");
+    init_toLucideIconData();
+    init_toPascalCase();
+    init_Icon();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
+var chevron_right_exports = {};
+__export(chevron_right_exports, {
+  __iconData: () => __iconData,
+  default: () => ChevronRight
+});
+var __iconData, ChevronRight;
+var init_chevron_right = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
+    init_createLucideIcon();
+    __iconData = {
+      name: "chevron-right",
+      size: 24,
+      node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
+    };
+    __iconData.node;
+    ChevronRight = createLucideIcon(__iconData);
+  }
+});
+
+// packages/addons/lib/disclosure.cjs
+var require_disclosure = __commonJS({
+  "packages/addons/lib/disclosure.cjs"(exports2, module2) {
+    "use strict";
+    var ChevronRight2 = (init_chevron_right(), __toCommonJS(chevron_right_exports)).default;
+    function createDisclosure(React) {
+      var h2 = React.createElement;
+      function Disclosure(props) {
+        var attrs = Object.assign({ className: ("wb-disc " + (props.className || "")).trim() }, props.attrs || {});
+        if (props.open !== void 0) attrs.open = !!props.open;
+        else if (props.defaultOpen !== void 0) attrs.open = !!props.defaultOpen;
+        if (props.onToggle) attrs.onToggle = props.onToggle;
+        return h2(
+          "details",
+          attrs,
+          h2(
+            "summary",
+            null,
+            h2(ChevronRight2, { className: "wb-disc-chev", "aria-hidden": true, focusable: false }),
+            h2("span", { className: "wb-disc-title" }, props.title),
+            props.meta != null && props.meta !== "" ? h2("span", { className: "wb-disc-meta" }, props.meta) : null
+          ),
+          h2("div", { className: "wb-disc-body" }, props.children)
+        );
+      }
+      return { Disclosure, css: require_disclosure_styles() };
+    }
+    module2.exports = { createDisclosure, css: require_disclosure_styles() };
+  }
+});
+
+// packages/addons/lib/section-fold.cjs
+var require_section_fold = __commonJS({
+  "packages/addons/lib/section-fold.cjs"(exports2, module2) {
+    "use strict";
+    var disclosure = require_disclosure();
+    var KEY_PREFIX = "wb-fold:";
+    var FOLD_STYLES = [
+      // 计数徽标：折叠头右侧的小胶囊，比裸文字更像「数量」而不是「备注」。
+      ".wbfold-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
+      // 折叠区分段之间的呼吸位：不做分割线，靠间距分层（分割线会和卡片边框打架）。
+      ".wbfold{min-width:0}",
+      ".wbfold+.wbfold{margin-top:2px}"
+    ].join("\n");
+    function foldKey(id, scope) {
+      var tail = String(id === void 0 || id === null ? "section" : id);
+      return KEY_PREFIX + (scope ? String(scope) + ":" : "") + tail;
+    }
+    function readFold(key, storage) {
+      try {
+        var box = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+        if (!box || !key) return null;
+        var raw = box.getItem(key);
+        if (raw === null || raw === void 0) return null;
+        if (raw === "1" || raw === "true") return true;
+        if (raw === "0" || raw === "false") return false;
+        return null;
+      } catch (error) {
+        return null;
+      }
+    }
+    function writeFold(key, open, storage) {
+      try {
+        var box = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+        if (!box || !key) return false;
+        box.setItem(key, open ? "1" : "0");
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+    function defaultOpenFor(input) {
+      var opts = input || {};
+      if (typeof opts.defaultOpen === "boolean") return opts.defaultOpen;
+      var strategy = opts.strategy || "first";
+      if (strategy === "always" || strategy === "all") return true;
+      if (strategy === "never" || strategy === "none") return false;
+      return Number(opts.index) === 0;
+    }
+    function createSectionFold(React) {
+      var h2 = React.createElement;
+      var D = disclosure.createDisclosure(React);
+      function SectionFold(props) {
+        var key = props.storageKey ? foldKey(props.id, props.storageKey) : null;
+        var stored = key ? readFold(key) : null;
+        var open = stored === null ? defaultOpenFor({ defaultOpen: props.defaultOpen, strategy: props.strategy, index: props.index }) : stored;
+        var meta = props.count === void 0 || props.count === null ? props.meta : h2("span", { className: "wbfold-count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count));
+        return h2(D.Disclosure, {
+          className: ("wbfold " + (props.className || "")).trim(),
+          title: props.title,
+          meta,
+          attrs: { "data-wb-fold": String(props.id || "") },
+          // 受控时直接把 open 交出去；否则用 defaultOpen 保留原生开合行为。
+          open: props.open,
+          defaultOpen: props.open === void 0 ? open : void 0,
+          onToggle: function(event) {
+            var next = !!(event && event.currentTarget && event.currentTarget.open);
+            if (key && props.open === void 0) writeFold(key, next);
+            if (typeof props.onToggle === "function") props.onToggle(next, props.id);
+          }
+        }, props.children);
+      }
+      return { SectionFold, css: disclosure.css.concat(FOLD_STYLES) };
+    }
+    module2.exports = {
+      KEY_PREFIX,
+      foldKey,
+      readFold,
+      writeFold,
+      defaultOpenFor,
+      createSectionFold,
+      css: require_disclosure_styles().concat(FOLD_STYLES)
+    };
+  }
+});
+
+// packages/addons/lib/quick-menu.cjs
+var require_quick_menu = __commonJS({
+  "packages/addons/lib/quick-menu.cjs"(exports2, module2) {
+    "use strict";
+    var STYLE_ID = "wb-quick-menu-css";
+    var VIEWPORT_MARGIN = 8;
+    var ROW_HEIGHT = 38;
+    var styles = [
+      ".wbqm{position:fixed;z-index:70;box-sizing:border-box;min-width:160px;max-width:240px;padding:4px;",
+      "border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);",
+      "box-shadow:0 12px 32px color-mix(in oklab,var(--wb-line) 55%,transparent);",
+      "display:flex;flex-direction:column;gap:2px;animation:wbqm-in .12s ease-out}",
+      "@keyframes wbqm-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}",
+      ".wbqm-item{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:36px;",
+      "padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-size:13px;",
+      "text-align:left;cursor:pointer}",
+      ".wbqm-item:hover,.wbqm-item:focus-visible{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);outline:none}",
+      ".wbqm-item[data-tone=danger]{color:var(--wb-danger)}",
+      ".wbqm-item[data-tone=danger]:hover,.wbqm-item[data-tone=danger]:focus-visible{background:color-mix(in oklab,var(--wb-danger) 14%,transparent)}",
+      ".wbqm-item svg{flex:none}",
+      ".wbqm-note{padding:8px 10px 4px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
+      ".wbqm-sep{height:1px;margin:2px 6px;background:var(--wb-line)}"
+    ].join("");
+    function defaultViewport() {
+      if (typeof window === "undefined") return null;
+      return { width: window.innerWidth, height: window.innerHeight };
+    }
+    function ensureStyles(doc) {
+      var d = doc || (typeof document === "undefined" ? null : document);
+      if (!d || !d.head) return false;
+      if (d.getElementById(STYLE_ID)) return true;
+      var node = d.createElement("style");
+      node.id = STYLE_ID;
+      node.textContent = styles;
+      d.head.appendChild(node);
+      return true;
+    }
+    function positionOf(input) {
+      var viewport = input && input.viewport || {};
+      var vw = Number(viewport.width) > 0 ? Number(viewport.width) : 360;
+      var vh = Number(viewport.height) > 0 ? Number(viewport.height) : 640;
+      var width = Number(input && input.width) > 0 ? Number(input.width) : 200;
+      var height = Number(input && input.height) > 0 ? Number(input.height) : ROW_HEIGHT;
+      var margin = Number(input && input.margin) >= 0 ? Number(input.margin) : VIEWPORT_MARGIN;
+      var rect = input && input.anchorRect;
+      var left;
+      var top;
+      var placement = "below";
+      if (rect && Number(rect.width) >= 0) {
+        left = Number(rect.left) || 0;
+        top = (Number(rect.bottom) || 0) + 2;
+        if (top + height > vh - margin) {
+          var above = (Number(rect.top) || 0) - height - 2;
+          if (above >= margin) {
+            top = above;
+            placement = "above";
+          }
+        }
+      } else {
+        left = (Number(input && input.x) || 0) - 8;
+        top = (Number(input && input.y) || 0) + 4;
+      }
+      left = Math.max(margin, Math.min(left, vw - width - margin));
+      top = Math.max(margin, Math.min(top, vh - height - margin));
+      return { left: Math.round(left), top: Math.round(top), placement };
+    }
+    function QuickMenu(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var items = (Array.isArray(props.items) ? props.items : []).filter(Boolean);
+      var confirmState = React.useState("");
+      var confirmKey = confirmState[0];
+      var setConfirmKey = confirmState[1];
+      var rootRef = React.useRef ? React.useRef(null) : { current: null };
+      var restoreRef = React.useRef ? React.useRef(null) : { current: null };
+      ensureStyles(props.document);
+      React.useEffect(function() {
+        restoreRef.current = typeof document !== "undefined" ? document.activeElement : null;
+        var node = rootRef.current;
+        var first = node && node.querySelector ? node.querySelector(".wbqm-item") : null;
+        if (first && typeof first.focus === "function") first.focus();
+        function onDown(event) {
+          var target = event.target;
+          if (rootRef.current && target && rootRef.current.contains && rootRef.current.contains(target)) return;
+          if (typeof props.onClose === "function") props.onClose();
+        }
+        function onKey(event) {
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            if (typeof props.onClose === "function") props.onClose();
+          }
+        }
+        if (typeof document !== "undefined" && document.addEventListener) {
+          document.addEventListener("pointerdown", onDown, true);
+          document.addEventListener("keydown", onKey, true);
+        }
+        return function() {
+          if (typeof document !== "undefined" && document.removeEventListener) {
+            document.removeEventListener("pointerdown", onDown, true);
+            document.removeEventListener("keydown", onKey, true);
+          }
+          var restore = restoreRef.current;
+          if (restore && typeof restore.focus === "function" && document.contains && document.contains(restore)) {
+            restore.focus();
+          }
+        };
+      }, []);
+      function onKeyDown(event) {
+        var node = rootRef.current;
+        if (!node || !node.querySelectorAll) return;
+        var rows2 = [].slice.call(node.querySelectorAll(".wbqm-item"));
+        if (!rows2.length) return;
+        var index = rows2.indexOf(document.activeElement);
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          rows2[(index + 1 + rows2.length) % rows2.length].focus();
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          rows2[(index - 1 + rows2.length) % rows2.length].focus();
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          rows2[0].focus();
+        } else if (event.key === "End") {
+          event.preventDefault();
+          rows2[rows2.length - 1].focus();
+        }
+      }
+      var width = Number(props.width) > 0 ? Number(props.width) : 200;
+      var rows = confirmKey ? 2 : items.length;
+      var height = rows * ROW_HEIGHT + 12;
+      var box = positionOf({
+        // 调用方（宿主 view-menu）现在可以直接把视口尺寸传进来，不必先夹边再反推 anchorRect。
+        viewport: props.viewport || defaultViewport() || void 0,
+        x: props.x,
+        y: props.y,
+        anchorRect: props.anchorRect,
+        width,
+        height,
+        margin: props.margin
+      });
+      function row(item, index) {
+        return h2(
+          "button",
+          {
+            key: item.key || String(index),
+            type: "button",
+            role: "menuitem",
+            className: "wbqm-item",
+            "data-tone": item.tone === "danger" ? "danger" : void 0,
+            "data-action": item.key || void 0,
+            onClick: function() {
+              if (item.confirm) {
+                setConfirmKey(item.key || String(index));
+                return;
+              }
+              if (typeof props.onClose === "function") props.onClose();
+              if (typeof item.onSelect === "function") item.onSelect();
+            }
+          },
+          typeof item.icon === "function" ? item.icon() : null,
+          h2("span", null, item.label)
+        );
+      }
+      var confirming = null;
+      for (var i = 0; i < items.length; i += 1) {
+        if (items[i] && (items[i].key || String(i)) === confirmKey) confirming = items[i];
+      }
+      var body;
+      if (confirming) {
+        body = [
+          h2("div", { className: "wbqm-note", key: "note", role: "alert" }, confirming.confirm && confirming.confirm.text || "\u786E\u5B9A\u8981\u8FD9\u6837\u505A\u5417\uFF1F"),
+          h2(
+            "button",
+            {
+              key: "ok",
+              type: "button",
+              role: "menuitem",
+              className: "wbqm-item",
+              "data-tone": "danger",
+              "data-action": "confirm",
+              onClick: function() {
+                if (typeof props.onClose === "function") props.onClose();
+                if (typeof confirming.onSelect === "function") confirming.onSelect();
+              }
+            },
+            confirming.confirm && confirming.confirm.label || "\u786E\u8BA4"
+          ),
+          h2(
+            "button",
+            {
+              key: "cancel",
+              type: "button",
+              role: "menuitem",
+              className: "wbqm-item",
+              "data-action": "cancel",
+              onClick: function() {
+                setConfirmKey("");
+              }
+            },
+            "\u53D6\u6D88"
+          )
+        ];
+      } else {
+        body = items.map(row);
+      }
+      return h2(
+        "div",
+        {
+          className: "wbqm",
+          role: "menu",
+          ref: rootRef,
+          tabIndex: -1,
+          "aria-label": props.label || "\u5FEB\u6377\u64CD\u4F5C",
+          "data-placement": box.placement,
+          style: { left: box.left + "px", top: box.top + "px", width: width + "px" },
+          onKeyDown
+        },
+        body
+      );
+    }
+    module2.exports = {
+      STYLE_ID,
+      ROW_HEIGHT,
+      styles,
+      ensureStyles,
+      positionOf,
+      QuickMenu
+    };
+  }
+});
+
+// packages/addons/lib/keyboard-inset.cjs
+var require_keyboard_inset = __commonJS({
+  "packages/addons/lib/keyboard-inset.cjs"(exports2, module2) {
+    "use strict";
+    var KEYBOARD_MIN_INSET = 80;
+    function insetHeight(input) {
+      var windowHeight = Number(input && input.windowHeight) || 0;
+      var viewportHeight = Number(input && input.viewportHeight) || 0;
+      var offsetTop = Number(input && input.offsetTop) || 0;
+      if (!windowHeight || !viewportHeight) return 0;
+      var inset = Math.round(windowHeight - (viewportHeight + offsetTop));
+      if (inset < KEYBOARD_MIN_INSET) return 0;
+      return inset;
+    }
+    function measureInset(view) {
+      var vv = view && view.visualViewport;
+      if (!vv) return 0;
+      return insetHeight({
+        windowHeight: view.innerHeight,
+        viewportHeight: vv.height,
+        offsetTop: vv.offsetTop
+      });
+    }
+    function useKeyboardInset(React) {
+      var state = React.useState(0);
+      var inset = state[0];
+      var setInset = state[1];
+      React.useEffect(function() {
+        if (typeof window === "undefined" || !window.visualViewport) return void 0;
+        var viewport = window.visualViewport;
+        function sync() {
+          setInset(insetHeight({
+            windowHeight: window.innerHeight,
+            viewportHeight: viewport.height,
+            offsetTop: viewport.offsetTop
+          }));
+        }
+        sync();
+        viewport.addEventListener("resize", sync);
+        viewport.addEventListener("scroll", sync);
+        return function() {
+          viewport.removeEventListener("resize", sync);
+          viewport.removeEventListener("scroll", sync);
+        };
+      }, []);
+      return inset;
+    }
+    module2.exports = {
+      KEYBOARD_MIN_INSET,
+      insetHeight,
+      measureInset,
+      useKeyboardInset
+    };
+  }
+});
+
+// packages/addons/lib/sticky-bar.cjs
+var require_sticky_bar = __commonJS({
+  "packages/addons/lib/sticky-bar.cjs"(exports2, module2) {
+    "use strict";
+    var quickMenu = require_quick_menu();
+    var keyboard2 = require_keyboard_inset();
+    var BAR_HEIGHT = 56;
+    var MAX_VISIBLE = 3;
+    var STYLES = [
+      ".wbbar{position:fixed;left:0;right:0;bottom:var(--wb-kb,0px);z-index:850;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));background:var(--wb-card);border-top:1px solid var(--wb-line);box-shadow:0 -4px 18px color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);min-height:calc(" + BAR_HEIGHT + "px + var(--wb-safe-bottom,0px))}",
+      ".wbbar[data-tone=accent]{border-top-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
+      // 键盘弹起时条子已经抬到键盘上沿，安全区留白要收掉，否则中间空出一条带。
+      ".wbbar[data-keyboard=1]{padding-bottom:8px}",
+      ".wbbar-grow{flex:1;min-width:0}",
+      ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
+      ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 动作组：贴右，主操作放最后（拇指从右往左扫的第一个位置）。
+      ".wbbar-acts{flex:none;display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0}",
+      ".wbbar-act{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+      ".wbbar-act:hover,.wbbar-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbbar-act[disabled]{opacity:.5;cursor:default}",
+      ".wbbar-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      ".wbbar-act[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
+      ".wbbar-more{min-width:40px;padding:0 10px;font-size:16px;line-height:1}",
+      // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，
+      // 在桌面内嵌里掉到窗口底部。flow=inline 让条子回到文档流，由所在屏的 flex 列压到底。
+      ".wbbar[data-flow=inline]{position:static;left:auto;right:auto;bottom:auto;z-index:auto;box-shadow:none;flex:none}"
+    ].join("\n");
+    function spacerStyle(extra) {
+      var pad = Number(extra) > 0 ? Number(extra) : 0;
+      return { paddingBottom: "calc(" + (BAR_HEIGHT + pad) + "px + var(--wb-safe-bottom,0px))" };
+    }
+    function splitActions(actions, maxVisible) {
+      var list = Array.isArray(actions) ? actions.filter(Boolean) : [];
+      var limit = Number(maxVisible) > 0 ? Math.floor(Number(maxVisible)) : MAX_VISIBLE;
+      limit = Math.max(1, Math.min(list.length, limit));
+      return { visible: list.slice(0, limit), overflow: list.slice(limit) };
+    }
+    function Bar(props) {
+      var h2 = props.h;
+      return h2("div", {
+        className: "wbbar" + (props.className ? " " + props.className : ""),
+        "data-tone": props.tone || "default",
+        "data-flow": props.flow || "fixed",
+        "data-keyboard": props.keyboardInset ? "1" : void 0,
+        role: "toolbar",
+        "aria-label": props.label,
+        style: props.style
+      }, [
+        props.note ? h2("div", { className: "wbbar-note", key: "note" }, props.note) : null,
+        props.children
+      ]);
+    }
+    function LiveBar(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var inset = keyboard2.useKeyboardInset(React);
+      var split = splitActions(props.actions, props.maxVisible);
+      var anchorState = React.useState(null);
+      var anchor = anchorState[0], setAnchor = anchorState[1];
+      function actButton(item, index) {
+        return h2("button", {
+          key: item.key || String(index),
+          type: "button",
+          className: "wbbar-act",
+          "data-primary": item.primary ? "1" : void 0,
+          "data-tone": item.tone,
+          disabled: item.disabled ? true : void 0,
+          onClick: item.onClick
+        }, item.icon ? item.icon() : null, h2("span", null, item.label));
+      }
+      var acts = split.visible.map(actButton);
+      var moreButton = split.overflow.length ? h2("button", {
+        key: "wb-more",
+        type: "button",
+        className: "wbbar-act wbbar-more",
+        "aria-label": props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
+        "aria-haspopup": "menu",
+        "aria-expanded": anchor ? "true" : "false",
+        onClick: function(event) {
+          var rect = event.currentTarget.getBoundingClientRect();
+          setAnchor({ left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width });
+        }
+      }, "\u22EF") : null;
+      var menu = anchor ? h2(quickMenu.QuickMenu, {
+        h: h2,
+        React,
+        anchorRect: anchor,
+        label: props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
+        width: Number(props.menuWidth) > 0 ? Number(props.menuWidth) : 180,
+        items: split.overflow.map(function(item, index) {
+          return {
+            key: item.key || String(index),
+            label: item.label,
+            tone: item.tone,
+            icon: item.icon,
+            onSelect: item.onClick
+          };
+        }),
+        onClose: function() {
+          setAnchor(null);
+        }
+      }) : null;
+      return h2(Bar, {
+        h: h2,
+        className: props.className,
+        tone: props.tone,
+        flow: props.flow,
+        label: props.label,
+        note: props.note,
+        // 只有 fixed 底条才需要按键盘高度抬起；inline 流由所在屏的 flex 列负责。
+        style: inset && props.flow !== "inline" ? { bottom: inset + "px" } : props.style,
+        keyboardInset: inset
+      }, [
+        acts.length ? h2("div", { className: "wbbar-acts", key: "acts" }, acts) : null,
+        moreButton,
+        menu,
+        props.children
+      ]);
+    }
+    function StickyBar(props) {
+      var interactive = props.React || Array.isArray(props.actions) && props.actions.length > 0;
+      return props.h(interactive ? LiveBar : Bar, props);
+    }
+    module2.exports = {
+      styles: STYLES,
+      BAR_HEIGHT,
+      MAX_VISIBLE,
+      spacerStyle,
+      splitActions,
+      StickyBar,
+      Bar
+    };
+  }
+});
+
+// packages/shell/client/narrow-shell-styles.cjs
+var require_narrow_shell_styles = __commonJS({
+  "packages/shell/client/narrow-shell-styles.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var PS = require_panel_host_styles();
+    var SF = require_section_fold();
+    var SB = require_sticky_bar();
+    var CSS2 = [
+      // —— 页面骨架：顶栏固定一行，主平面独立滚动 ——
+      ".wbh-page{padding:0;overflow:hidden}",
+      ".wbh-top{flex:none;position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbh-top-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}",
+      ".wbh-top-title{font-size:15px;font-weight:650;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbh-top-sub{font-size:11px;color:var(--wb-muted);line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbh-top-actions{flex:none;display:flex;align-items:center;gap:6px}",
+      ".wbh-icon-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--wb-line);border-radius:9px;background:transparent;color:inherit;cursor:pointer;padding:0;flex:none}",
+      ".wbh-icon-btn:hover{border-color:var(--wb-accent)}",
+      ".wbh-icon-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbh-icon-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
+      ".wbh-main{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:10px;padding:10px 10px calc(16px + var(--wb-safe-bottom,0px))}",
+      ".wbh-note{flex:none;padding:6px 12px;font-size:12px;color:var(--wb-accent);background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbh-hint{margin:0;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
+      ".wbh-section{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbh-section-head{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:1;padding:5px 2px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbh-section-title{min-width:0;font-size:12px;font-weight:600;color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbh-section-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
+      // —— 首页卡片：窄档与紧凑档共用一份卡片外观，密度只改内边距 ——
+      ".wbh-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}",
+      ".wbh-home-grid.pinned{grid-template-columns:minmax(0,1fr)}",
+      ".wbh-home-grid.wbh-manage-grid{grid-template-columns:minmax(0,1fr)}",
+      ".wbh-compact .wbh-home-grid.wbh-manage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}",
+      ".wbh-home-card{display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0;text-align:left;padding:11px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);color:inherit;font:inherit;cursor:pointer}",
+      ".wbh-home-card:hover{border-color:var(--wb-accent)}",
+      ".wbh-home-card:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbh-home-card[data-density=D1]{padding:9px 10px;gap:8px}",
+      ".wbh-home-icon{flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:var(--wb-surface);color:var(--wb-accent);overflow:hidden}",
+      ".wbh-home-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wbh-home-name{font-size:14px;font-weight:600;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}",
+      ".wbh-home-desc{font-size:12px;color:var(--wb-muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbh-home-badge{flex:none;font-size:10px;line-height:1.6;padding:0 5px;border:1px solid var(--wb-line);border-radius:999px;color:var(--wb-muted)}",
+      ".wbh-home-error{font-size:11px;color:var(--wb-danger);line-height:1.4;overflow-wrap:anywhere}",
+      // —— 整理态：把手 + 置顶开关 + 贴底条，结构与浏览态分开 ——
+      ".wbh-arrange{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      ".wbh-sort{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbh-sort-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);min-width:0}",
+      ".wbh-sort-row[aria-grabbed=true]{border-color:var(--wb-accent);box-shadow:inset 0 0 0 1px var(--wb-accent)}",
+      ".wbh-handle{flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:transparent;color:var(--wb-muted);cursor:grab;padding:0}",
+      ".wbh-handle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbh-sort-name{flex:1;min-width:0;font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbh-pin-btn{flex:none;width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--wb-line);border-radius:8px;background:transparent;color:var(--wb-muted);cursor:pointer;padding:0}",
+      ".wbh-pin-btn[aria-pressed=true]{border-color:var(--wb-accent);color:var(--wb-accent)}",
+      ".wbh-pin-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      // —— 视图总览 / 数据页 / 队列页共用的行卡与徽标 ——
+      ".wbh-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0;text-align:left;padding:9px 10px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card);color:inherit;font:inherit;cursor:pointer}",
+      ".wbh-row:hover{border-color:var(--wb-accent)}",
+      ".wbh-row:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbh-row[data-active=1]{border-color:var(--wb-accent)}",
+      ".wbh-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wbh-row-title{font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbh-row-sub{font-size:11px;line-height:1.4;color:var(--wb-muted);overflow-wrap:anywhere}",
+      ".wbh-mono{font-family:var(--wb-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;overflow-wrap:anywhere}",
+      ".wbh-badges{display:flex;flex-wrap:wrap;gap:4px;min-width:0}",
+      ".wbh-badge{font-size:10px;line-height:1.6;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-muted);white-space:nowrap}",
+      ".wbh-badge[data-tone=ok]{color:var(--wb-ok);border-color:color-mix(in oklab,var(--wb-ok) 40%,var(--wb-line))}",
+      ".wbh-badge[data-tone=warn]{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 40%,var(--wb-line))}",
+      ".wbh-badge[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
+      ".wbh-empty-note{padding:8px 2px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
+      ".wbh-pad{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      ".wbh-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0}",
+      ".wbh-panel-stack{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      ".wbh-card{display:flex;flex-direction:column;gap:6px;width:100%;padding:12px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card);color:inherit;text-align:left}",
+      ".wbh-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}",
+      ".wbh-card-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}",
+      ".wbh-card-meta,.wbh-card-sub{color:var(--wb-muted);font-size:12px}",
+      ".wbh-card-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbh-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:2px}",
+      ".wbh-btn,.wbh-chip-btn,.wbh-link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;cursor:pointer}",
+      ".wbh-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
+      ".wbh-link{border:0;padding:0;min-height:0;background:none;color:var(--wb-accent)}",
+      ".wbh-chip-btn.on{border-color:var(--wb-accent);color:var(--wb-accent)}",
+      ".wbh-kv{display:flex;flex-direction:column;gap:3px;min-width:0}",
+      ".wbh-kv-row{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px}",
+      ".wbh-kv-name{flex:0 0 auto;color:var(--wb-muted)}",
+      ".wbh-kv-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbh-row-card{cursor:pointer}",
+      ".wbh-more{width:100%;justify-content:center;margin-top:8px}",
+      ".wbh-rows-grid{grid-template-columns:1fr}",
+      ".wbh-json-sheet{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
+      ".wbh-json{flex:1;min-height:0;margin:0;padding:10px;overflow:auto;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font-size:12px;white-space:pre-wrap;word-break:break-all}",
+      ".wbh-filter-sheet{display:flex;flex-direction:column;gap:10px}",
+      ".wbh-filter-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wbh-filter-group{border-top:1px solid var(--wb-line);padding-top:8px}",
+      ".wbh-filter-head{font-size:12px;font-weight:600;margin-bottom:4px}",
+      ".wbh-filter-row{display:flex;align-items:center;gap:8px;min-height:40px;font-size:13px;cursor:pointer}",
+      ".wbh-filter-row input{width:16px;height:16px}",
+      ".wbh-table-wrap{overflow-x:auto;min-width:0}",
+      ".wbh-table{width:100%;border-collapse:collapse;font-size:13px}",
+      ".wbh-table th,.wbh-table td{padding:8px 10px;border-bottom:1px solid var(--wb-line);text-align:left;white-space:nowrap}",
+      ".wbh-table th{color:var(--wb-muted);font-weight:500}",
+      ".wbh-data-grid{grid-template-columns:1fr}",
+      ".wbh-compact .wbh-data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}",
+      ".wbh-queue-stats{flex:none;padding:6px 10px 0;background:var(--wb-surface)}",
+      ".wbh-event-card{gap:8px}",
+      ".wbh-payload{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}"
+    ].join("\n");
+    module2.exports = [CSS2, CL.styles, PS, SF.css, SB.styles].join("\n");
+  }
+});
+
 // packages/shell/client/styles.cjs
 var require_styles3 = __commonJS({
   "packages/shell/client/styles.cjs"(exports2, module2) {
@@ -4294,309 +6009,22 @@ var require_styles3 = __commonJS({
     var AUTO_CSS = require_styles2();
     var DISC_CSS = require_disclosure_styles();
     var DENSITY_CSS = require_density_tokens();
-    module2.exports = CSS2 + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS;
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
-var toKebabCase;
-var init_toKebabCase = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs"() {
-    toKebabCase = (string) => string?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
-function toLucideIconData(iconName, iconNode, aliases = []) {
-  if (iconNode == null) {
-    throw new Error("[lucide]: iconNode is required when icon name is used");
-  }
-  return {
-    name: toKebabCase(iconName),
-    size: 24,
-    node: iconNode,
-    ...aliases.length > 0 ? { aliases } : {}
-  };
-}
-var init_toLucideIconData = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs"() {
-    init_toKebabCase();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
-var toCamelCase;
-var init_toCamelCase = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs"() {
-    toCamelCase = (string) => {
-      let out = "";
-      let upperNext = false;
-      for (const ch of string) {
-        if (ch === "-" || ch === "_" || ch <= " ") {
-          upperNext = out.length > 0;
-          continue;
-        }
-        if (out.length === 0) {
-          out += ch.toLowerCase();
-        } else {
-          out += upperNext ? ch.toUpperCase() : ch;
-        }
-        upperNext = false;
-      }
-      return out;
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
-var toPascalCase;
-var init_toPascalCase = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs"() {
-    init_toCamelCase();
-    toPascalCase = (string) => {
-      const camelCase = toCamelCase(string);
-      return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
-var mergeClasses;
-var init_mergeClasses = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs"() {
-    mergeClasses = (...classes) => classes.filter((className, index, array) => {
-      return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
-    }).join(" ").trim();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
-var defaultAttributes;
-var init_defaultAttributes = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs"() {
-    defaultAttributes = {
-      xmlns: "http://www.w3.org/2000/svg",
-      width: 24,
-      height: 24,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": 2,
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round"
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
-function isDefined(value) {
-  return value !== null && value !== void 0;
-}
-function buildLucideIconNode(icon, params = {}) {
-  const attributeNames = params.attributeNames ?? {};
-  const getAttributeName = (attributeName) => attributeNames[attributeName] ?? attributeName;
-  const viewBoxWidth = icon.size ?? icon.width ?? defaultAttributes["width"];
-  const viewBoxHeight = icon.size ?? icon.height ?? defaultAttributes["height"];
-  const aliasClassNames = icon.aliases?.filter((alias) => typeof alias === "string" && alias.trim() !== "").map((alias) => `lucide-${alias}`) ?? [];
-  const iconClassNames = [...icon.name ? [`lucide-${icon.name}`] : [], ...aliasClassNames];
-  const classNamesFromClassName = params.className?.split(" ").filter(Boolean) ?? [];
-  const className = params.includeDefaultClasses === false ? mergeClasses(...classNamesFromClassName) : mergeClasses("lucide", ...iconClassNames, ...classNamesFromClassName);
-  const calculatedStrokeWidth = params.absoluteStrokeWidth ? Number(params.strokeWidth ?? defaultAttributes["stroke-width"]) * Number(icon.size ?? icon.width ?? defaultAttributes["width"]) / Number(params.size ?? params.width ?? defaultAttributes["width"]) : params.strokeWidth ?? defaultAttributes["stroke-width"];
-  const attributes = {
-    ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {
-      attrs[getAttributeName(attrName)] = value;
-      return attrs;
-    }, {}),
-    ..."color" in params && params.color && {
-      [getAttributeName("stroke")]: params.color
-    },
-    ..."size" in params && isDefined(params.size) && {
-      [getAttributeName("width")]: params.size,
-      [getAttributeName("height")]: params.size
-    },
-    ..."width" in params && isDefined(params.width) && {
-      [getAttributeName("width")]: params.width
-    },
-    ..."height" in params && isDefined(params.height) && {
-      [getAttributeName("height")]: params.height
-    },
-    [getAttributeName("stroke-width")]: calculatedStrokeWidth,
-    ...className && {
-      [getAttributeName("class")]: className
-    },
-    [getAttributeName("viewBox")]: `0 0 ${viewBoxWidth} ${viewBoxHeight}`,
-    ...params.hasA11yProp === false ? {
-      [getAttributeName("aria-hidden")]: "true"
-    } : {},
-    ..."attributes" in params && params.attributes
-  };
-  return [
-    "svg",
-    attributes,
-    icon.node.map((child) => {
-      const [name, attrs, children] = child;
-      const nextAttrs = params.nonScalingStroke ? { [getAttributeName("vector-effect")]: "non-scaling-stroke", ...attrs } : attrs;
-      return children ? [name, nextAttrs, children] : [name, nextAttrs];
-    })
-  ];
-}
-var init_buildLucideIconNode = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs"() {
-    init_defaultAttributes();
-    init_mergeClasses();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
-function buildLucideIconForReact(icon, params = {}) {
-  return buildLucideIconNode(icon, {
-    ...params,
-    attributeNames: {
-      ...params.attributeNames,
-      class: "className",
-      "stroke-width": "strokeWidth",
-      "stroke-linecap": "strokeLinecap",
-      "stroke-linejoin": "strokeLinejoin",
-      "vector-effect": "vectorEffect"
-    }
-  });
-}
-var init_buildLucideIconForReact = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs"() {
-    init_buildLucideIconNode();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
-var hasA11yProp;
-var init_hasA11yProp = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs"() {
-    hasA11yProp = (props) => {
-      for (const prop in props) {
-        if (prop.startsWith("aria-") || prop === "role" || prop === "title") {
-          return true;
-        }
-      }
-      return false;
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/context.mjs
-var import_react, LucideContext, useLucideContext;
-var init_context = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/context.mjs"() {
-    "use strict";
-    "use client";
-    import_react = require("react");
-    LucideContext = (0, import_react.createContext)({});
-    useLucideContext = () => (0, import_react.useContext)(LucideContext);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/Icon.mjs
-var import_react2, Icon;
-var init_Icon = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/Icon.mjs"() {
-    "use strict";
-    "use client";
-    import_react2 = require("react");
-    init_mergeClasses();
-    init_buildLucideIconForReact();
-    init_hasA11yProp();
-    init_context();
-    Icon = (0, import_react2.forwardRef)(
-      ({
-        color,
-        size,
-        width,
-        height,
-        strokeWidth,
-        absoluteStrokeWidth,
-        nonScalingStroke,
-        className = "",
-        children,
-        iconNode = [],
-        icon = {
-          node: iconNode,
-          aliases: [],
-          size: 24
-        },
-        ...rest
-      }, ref) => {
-        const {
-          size: contextSize = 24,
-          strokeWidth: contextStrokeWidth = 2,
-          absoluteStrokeWidth: contextAbsoluteStrokeWidth = false,
-          nonScalingStroke: contextNonScalingStroke = false,
-          color: contextColor = "currentColor",
-          className: contextClass = ""
-        } = useLucideContext() ?? {};
-        const hasAccessibleProp = Boolean(children) || hasA11yProp(rest);
-        const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
-          color: color ?? contextColor,
-          width: width ?? size ?? contextSize,
-          height: height ?? size ?? contextSize,
-          strokeWidth: strokeWidth ?? contextStrokeWidth,
-          absoluteStrokeWidth: absoluteStrokeWidth ?? contextAbsoluteStrokeWidth,
-          nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
-          className: mergeClasses(contextClass, className),
-          hasA11yProp: hasAccessibleProp,
-          attributes: rest
-        });
-        return (0, import_react2.createElement)(
-          name,
-          {
-            ref,
-            ...svgAttributes
-          },
-          [
-            ...builtIconNode.map(([tag, attrs]) => (0, import_react2.createElement)(tag, attrs)),
-            ...Array.isArray(children) ? children : [children]
-          ]
-        );
-      }
-    );
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
-function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
-  const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
-  const Component = (0, import_react3.forwardRef)(
-    ({ className, ...props }, ref) => (0, import_react3.createElement)(Icon, {
-      ref,
-      icon: iconData,
-      className,
-      ...props
-    })
-  );
-  if (iconData.name) {
-    Component.displayName = toPascalCase(iconData.name);
-  }
-  return Component;
-}
-var import_react3;
-var init_createLucideIcon = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.mjs"() {
-    import_react3 = require("react");
-    init_toLucideIconData();
-    init_toPascalCase();
-    init_Icon();
+    var NARROW_SHELL_CSS = require_narrow_shell_styles();
+    module2.exports = CSS2 + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS + "\n" + NARROW_SHELL_CSS;
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user-cog.mjs
 var user_cog_exports = {};
 __export(user_cog_exports, {
-  __iconData: () => __iconData,
+  __iconData: () => __iconData2,
   default: () => UserCog
 });
-var __iconData, UserCog;
+var __iconData2, UserCog;
 var init_user_cog = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user-cog.mjs"() {
     init_createLucideIcon();
-    __iconData = {
+    __iconData2 = {
       name: "user-cog",
       size: 24,
       node: [
@@ -4613,22 +6041,22 @@ var init_user_cog = __esm({
         ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
       ]
     };
-    __iconData.node;
-    UserCog = createLucideIcon(__iconData);
+    __iconData2.node;
+    UserCog = createLucideIcon(__iconData2);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
 var shield_check_exports = {};
 __export(shield_check_exports, {
-  __iconData: () => __iconData2,
+  __iconData: () => __iconData3,
   default: () => ShieldCheck
 });
-var __iconData2, ShieldCheck;
+var __iconData3, ShieldCheck;
 var init_shield_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.mjs"() {
     init_createLucideIcon();
-    __iconData2 = {
+    __iconData3 = {
       name: "shield-check",
       size: 24,
       node: [
@@ -4642,22 +6070,22 @@ var init_shield_check = __esm({
         ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
       ]
     };
-    __iconData2.node;
-    ShieldCheck = createLucideIcon(__iconData2);
+    __iconData3.node;
+    ShieldCheck = createLucideIcon(__iconData3);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs
 var inbox_exports = {};
 __export(inbox_exports, {
-  __iconData: () => __iconData3,
+  __iconData: () => __iconData4,
   default: () => Inbox
 });
-var __iconData3, Inbox;
+var __iconData4, Inbox;
 var init_inbox = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs"() {
     init_createLucideIcon();
-    __iconData3 = {
+    __iconData4 = {
       name: "inbox",
       size: 24,
       node: [
@@ -4671,22 +6099,22 @@ var init_inbox = __esm({
         ]
       ]
     };
-    __iconData3.node;
-    Inbox = createLucideIcon(__iconData3);
+    __iconData4.node;
+    Inbox = createLucideIcon(__iconData4);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/zap.mjs
 var zap_exports = {};
 __export(zap_exports, {
-  __iconData: () => __iconData4,
+  __iconData: () => __iconData5,
   default: () => Zap
 });
-var __iconData4, Zap;
+var __iconData5, Zap;
 var init_zap = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/zap.mjs"() {
     init_createLucideIcon();
-    __iconData4 = {
+    __iconData5 = {
       name: "zap",
       size: 24,
       node: [
@@ -4699,22 +6127,22 @@ var init_zap = __esm({
         ]
       ]
     };
-    __iconData4.node;
-    Zap = createLucideIcon(__iconData4);
+    __iconData5.node;
+    Zap = createLucideIcon(__iconData5);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs
 var package_exports = {};
 __export(package_exports, {
-  __iconData: () => __iconData5,
+  __iconData: () => __iconData6,
   default: () => Package
 });
-var __iconData5, Package;
+var __iconData6, Package;
 var init_package = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs"() {
     init_createLucideIcon();
-    __iconData5 = {
+    __iconData6 = {
       name: "package",
       size: 24,
       node: [
@@ -4730,22 +6158,22 @@ var init_package = __esm({
         ["path", { d: "m7.5 4.27 9 5.15", key: "1c824w" }]
       ]
     };
-    __iconData5.node;
-    Package = createLucideIcon(__iconData5);
+    __iconData6.node;
+    Package = createLucideIcon(__iconData6);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
 var layout_grid_exports = {};
 __export(layout_grid_exports, {
-  __iconData: () => __iconData6,
+  __iconData: () => __iconData7,
   default: () => LayoutGrid
 });
-var __iconData6, LayoutGrid;
+var __iconData7, LayoutGrid;
 var init_layout_grid = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
     init_createLucideIcon();
-    __iconData6 = {
+    __iconData7 = {
       name: "layout-grid",
       size: 24,
       node: [
@@ -4755,22 +6183,22 @@ var init_layout_grid = __esm({
         ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
       ]
     };
-    __iconData6.node;
-    LayoutGrid = createLucideIcon(__iconData6);
+    __iconData7.node;
+    LayoutGrid = createLucideIcon(__iconData7);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs
 var database_exports = {};
 __export(database_exports, {
-  __iconData: () => __iconData7,
+  __iconData: () => __iconData8,
   default: () => Database
 });
-var __iconData7, Database;
+var __iconData8, Database;
 var init_database = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
     init_createLucideIcon();
-    __iconData7 = {
+    __iconData8 = {
       name: "database",
       size: 24,
       node: [
@@ -4779,22 +6207,22 @@ var init_database = __esm({
         ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
       ]
     };
-    __iconData7.node;
-    Database = createLucideIcon(__iconData7);
+    __iconData8.node;
+    Database = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 var sliders_horizontal_exports = {};
 __export(sliders_horizontal_exports, {
-  __iconData: () => __iconData8,
+  __iconData: () => __iconData9,
   default: () => SlidersHorizontal
 });
-var __iconData8, SlidersHorizontal;
+var __iconData9, SlidersHorizontal;
 var init_sliders_horizontal = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
+    __iconData9 = {
       name: "sliders-horizontal",
       size: 24,
       node: [
@@ -4809,22 +6237,22 @@ var init_sliders_horizontal = __esm({
         ["path", { d: "M8 12H3", key: "a7s4jb" }]
       ]
     };
-    __iconData8.node;
-    SlidersHorizontal = createLucideIcon(__iconData8);
+    __iconData9.node;
+    SlidersHorizontal = createLucideIcon(__iconData9);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs
 var scroll_text_exports = {};
 __export(scroll_text_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData10,
   default: () => ScrollText
 });
-var __iconData9, ScrollText;
+var __iconData10, ScrollText;
 var init_scroll_text = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData10 = {
       name: "scroll-text",
       size: 24,
       node: [
@@ -4840,22 +6268,22 @@ var init_scroll_text = __esm({
         ]
       ]
     };
-    __iconData9.node;
-    ScrollText = createLucideIcon(__iconData9);
+    __iconData10.node;
+    ScrollText = createLucideIcon(__iconData10);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData11,
   default: () => RefreshCw
 });
-var __iconData10, RefreshCw;
+var __iconData11, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData11 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -4865,8 +6293,8 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData10.node;
-    RefreshCw = createLucideIcon(__iconData10);
+    __iconData11.node;
+    RefreshCw = createLucideIcon(__iconData11);
   }
 });
 
@@ -5317,57 +6745,6 @@ var require_highlight = __commonJS({
         return Highlight;
       };
     };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-var chevron_right_exports = {};
-__export(chevron_right_exports, {
-  __iconData: () => __iconData11,
-  default: () => ChevronRight
-});
-var __iconData11, ChevronRight;
-var init_chevron_right = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
-    init_createLucideIcon();
-    __iconData11 = {
-      name: "chevron-right",
-      size: 24,
-      node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
-    };
-    __iconData11.node;
-    ChevronRight = createLucideIcon(__iconData11);
-  }
-});
-
-// packages/addons/lib/disclosure.cjs
-var require_disclosure = __commonJS({
-  "packages/addons/lib/disclosure.cjs"(exports2, module2) {
-    "use strict";
-    var ChevronRight2 = (init_chevron_right(), __toCommonJS(chevron_right_exports)).default;
-    function createDisclosure(React) {
-      var h2 = React.createElement;
-      function Disclosure(props) {
-        var attrs = Object.assign({ className: ("wb-disc " + (props.className || "")).trim() }, props.attrs || {});
-        if (props.open !== void 0) attrs.open = !!props.open;
-        else if (props.defaultOpen !== void 0) attrs.open = !!props.defaultOpen;
-        if (props.onToggle) attrs.onToggle = props.onToggle;
-        return h2(
-          "details",
-          attrs,
-          h2(
-            "summary",
-            null,
-            h2(ChevronRight2, { className: "wb-disc-chev", "aria-hidden": true, focusable: false }),
-            h2("span", { className: "wb-disc-title" }, props.title),
-            props.meta != null && props.meta !== "" ? h2("span", { className: "wb-disc-meta" }, props.meta) : null
-          ),
-          h2("div", { className: "wb-disc-body" }, props.children)
-        );
-      }
-      return { Disclosure, css: require_disclosure_styles() };
-    }
-    module2.exports = { createDisclosure, css: require_disclosure_styles() };
   }
 });
 
@@ -9218,742 +10595,1280 @@ var require_host_pages = __commonJS({
   }
 });
 
-// packages/shell/client/backup-tab.cjs
-var require_backup_tab = __commonJS({
-  "packages/shell/client/backup-tab.cjs"(exports2, module2) {
+// packages/addons/lib/panel-rules.cjs
+var require_panel_rules = __commonJS({
+  "packages/addons/lib/panel-rules.cjs"(exports2, module2) {
     "use strict";
-    var DS = require_dropdown_select();
-    module2.exports = function createBackupTab(react2, jsx2) {
-      var pickTitle2 = require_title_text().pickTitle;
-      var FORMATS = [
-        { value: "zip", name: "backup_fmt_zip", hint: "backup_fmt_zip_hint" },
-        { value: "json", name: "backup_fmt_json", hint: "backup_fmt_json_hint" },
-        { value: "csv", name: "backup_fmt_csv", hint: "backup_fmt_csv_hint" },
-        { value: "txt", name: "backup_fmt_txt", hint: "backup_fmt_txt_hint" }
-      ];
-      function icon(name) {
-        var paths = {
-          gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4 0a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.63.75 1.08 1.41 1.14H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z",
-          download: "M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5",
-          upload: "M12 16V5m0 0 4.2 4.2M12 5 7.8 9.2M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5"
+    var HEIGHTS = {
+      half: "var(--wb-panel-h-half,62%)",
+      large: "var(--wb-panel-h-max,92%)"
+    };
+    var KIND_LABEL = { bottom: "\u5E95\u90E8\u9762\u677F", full: "\u6574\u5C4F", dialog: "\u5BF9\u8BDD\u6846", right: "\u53F3\u4FA7\u9762\u677F" };
+    function labelOf(kind) {
+      return KIND_LABEL[kind] || String(kind || "\u9762\u677F");
+    }
+    function panelViolation(top, panel) {
+      if (!top || !panel) return null;
+      var topKind = top.kind || "bottom";
+      var nextKind = panel.kind || "bottom";
+      if (topKind === "bottom") {
+        var nested = nextKind === "bottom" || nextKind === "right";
+        return {
+          code: nested ? "PANEL_ON_SHEET" : "PANEL_OVER_SHEET",
+          level: nested ? "error" : "warn",
+          message: "\u300C" + (top.title || top.id || "\u5E95\u90E8\u9762\u677F") + "\u300D\u8FD8\u662F\u5E95\u90E8\u9762\u677F\uFF0C\u4E0D\u80FD\u518D\u5F80\u4E0A\u538B\u300C" + (panel.title || panel.id || labelOf(nextKind)) + "\u300D\uFF1A" + labelOf(nextKind) + ' \u8FDB\u4E0D\u53BB\u62BD\u5C49\u91CC\u3002\u5148\u5173\u6389\u5B83\uFF0C\u518D push \u4E00\u4E2A kind:"full" \u7684\u7EB5\u6DF1\u5C4F\u3002'
         };
-        return jsx2.jsx("svg", {
-          className: "wb-backup-icon",
-          viewBox: "0 0 24 24",
-          width: 16,
-          height: 16,
-          fill: "none",
-          stroke: "currentColor",
-          strokeWidth: 1.7,
-          strokeLinecap: "round",
-          strokeLinejoin: "round",
-          "aria-hidden": "true",
-          children: jsx2.jsx("path", { d: paths[name] || paths.gear })
-        });
       }
-      function tableEntriesOf(addon, lang) {
-        var defs = addon.tableDefs || [];
-        var declared = defs.length ? defs : (addon.tables || []).map(function(name) {
-          return { name };
-        });
-        return declared.map(function(def) {
-          var persistence = def.persistence === "persistent" || def.persistence === "ephemeral" ? def.persistence : "undeclared";
-          var embedded = def.backupKey === null;
-          return {
-            ref: addon.id + "." + def.name,
-            domain: addon.id,
-            moduleTitle: pickTitle2(addon.title, lang) || addon.id,
-            moduleVersion: addon.version,
-            name: def.name,
-            label: def.label || def.name,
-            persistence,
-            embedded,
-            backupable: persistence === "persistent" && !embedded,
-            reason: persistence !== "persistent" ? persistence : embedded ? "embedded" : ""
-          };
-        });
+      if (nextKind === "right") {
+        return {
+          code: "RIGHT_ON_LAYER",
+          level: "error",
+          message: "\u53F3\u4FA7\u63A8\u5165\u9762\u677F\u53EA\u80FD\u51FA\u73B0\u5728\u6808\u5E95\uFF08\u5BBD\u6863\uFF09\uFF0C\u5F53\u524D\u6808\u9876\u662F" + labelOf(topKind) + "\uFF1B\u7A84\u6863\u8BF7\u6539\u7528 full\u3002"
+        };
       }
-      function BackupTab2(props) {
-        var t = props.t;
-        var addons = props.addons || [];
-        var exportable = addons.filter(function(a) {
-          return a && a.backup && a.backup.export;
-        });
-        var groups = exportable.map(function(a) {
-          var entries = tableEntriesOf(a, props.lang);
-          return { addon: a, entries, backupable: entries.filter(function(x) {
-            return x.backupable;
-          }) };
-        });
-        var allTables = [];
-        groups.forEach(function(g) {
-          g.entries.forEach(function(x) {
-            allTables.push(x);
-          });
-        });
-        var backupable = allTables.filter(function(x) {
-          return x.backupable;
-        });
-        var preferences = props.preferences || {};
-        var preferred = preferences["backup.tableIds"];
-        var legacyModules = preferences["backup.moduleIds"];
-        var stSel = react2.useState({});
-        var selected = stSel[0];
-        var setSelected = stSel[1];
-        var stBusy = react2.useState("");
-        var busy = stBusy[0];
-        var setBusy = stBusy[1];
-        var stMsg = react2.useState(null);
-        var msg = stMsg[0];
-        var setMsg = stMsg[1];
-        var stReport = react2.useState(null);
-        var report = stReport[0];
-        var setReport = stReport[1];
-        var stExported = react2.useState(null);
-        var exported = stExported[0];
-        var setExported = stExported[1];
-        var stPolicies = react2.useState({});
-        var policies = stPolicies[0];
-        var setPolicies = stPolicies[1];
-        var stOpen = react2.useState({});
-        var openConfig = stOpen[0];
-        var setOpenConfig = stOpen[1];
-        var stFormat = react2.useState(preferences["backup.exportFormat"] || "zip");
-        var format = stFormat[0];
-        var setFormat = stFormat[1];
-        var stDrag = react2.useState(false);
-        var dragging = stDrag[0];
-        var setDragging = stDrag[1];
-        var stClearPhrase = react2.useState("");
-        var clearPhrase = stClearPhrase[0];
-        var setClearPhrase = stClearPhrase[1];
-        var stClearMsg = react2.useState(null);
-        var clearMsg = stClearMsg[0];
-        var setClearMsg = stClearMsg[1];
-        var stClearDone = react2.useState(null);
-        var clearDone = stClearDone[0];
-        var setClearDone = stClearDone[1];
-        var fileRef = react2.useRef(null);
-        function isSelected(ref) {
-          if (Object.hasOwn(selected, ref)) return selected[ref];
-          if (Array.isArray(preferred)) return preferred.indexOf(ref) >= 0;
-          if (Array.isArray(legacyModules)) {
-            var domain = ref.split(".")[0];
-            return legacyModules.indexOf(domain) >= 0;
-          }
-          return true;
-        }
-        var chosen = backupable.filter(function(x) {
-          return isSelected(x.ref);
-        });
-        var allSelected = backupable.length > 0 && chosen.length === backupable.length;
-        function toggle(ref) {
-          var next = Object.assign({}, selected);
-          next[ref] = !isSelected(ref);
-          setSelected(next);
-        }
-        function moduleSelected(group) {
-          var on = group.backupable.filter(function(x) {
-            return isSelected(x.ref);
-          }).length;
-          if (!group.backupable.length) return false;
-          return on === group.backupable.length ? true : on ? "mixed" : false;
-        }
-        function selectModule(group, flag) {
-          var next = Object.assign({}, selected);
-          group.backupable.forEach(function(x) {
-            next[x.ref] = flag;
-          });
-          setSelected(next);
-        }
-        function selectAll(flag) {
-          var next = {};
-          backupable.forEach(function(x) {
-            next[x.ref] = flag;
-          });
-          setSelected(next);
-        }
-        function policyOf(ref) {
-          return policies[ref] || "newest";
-        }
-        function policyLabel(policy) {
-          if (policy === "skip") return t("backup_dup_skip");
-          if (policy === "overwrite") return t("backup_dup_overwrite");
-          return t("backup_dup_newest");
-        }
-        function setPolicy(group, value) {
-          setPolicies(function(prev) {
-            var next = Object.assign({}, prev);
-            group.backupable.forEach(function(x) {
-              next[x.ref] = value;
-            });
-            return next;
-          });
-        }
-        function toggleConfig(id) {
-          setOpenConfig(function(prev) {
-            var next = Object.assign({}, prev);
-            next[id] = !next[id];
-            return next;
-          });
-        }
-        function tableBadge(x) {
-          if (x.persistence !== "persistent") {
-            return jsx2.jsx("span", { className: "wb-backup-tag is-" + x.persistence, children: t(x.persistence === "ephemeral" ? "backup_table_ephemeral" : "backup_table_undeclared") });
-          }
-          if (x.embedded) return jsx2.jsx("span", { className: "wb-backup-tag is-embedded", children: t("backup_table_embedded") });
-          return null;
-        }
-        function tableHint(x) {
-          if (x.persistence === "ephemeral") return t("backup_table_ephemeral_hint");
-          if (x.persistence === "undeclared") return t("backup_table_undeclared_hint");
-          if (x.embedded) return t("backup_table_embedded_hint");
-          return "";
-        }
-        var CLEAR_PHRASE = "\u6E05\u7A7A\u5168\u90E8\u6570\u636E";
-        var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
-        function doClear() {
-          if (!clearArmed || busy) return;
-          setBusy("clear");
-          setClearMsg(null);
-          fetch("/workbench/api/data/clear", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ confirm: clearPhrase.trim() })
-          }).then(function(res) {
-            return res.json().catch(function() {
-              return null;
-            }).then(function(data) {
-              return { status: res.status, data };
-            });
-          }).then(function(r) {
-            setBusy("");
-            var d = r.data || {};
-            if (r.status === 200 && d.ok) {
-              setClearDone(d);
-              setClearPhrase("");
-              return;
-            }
-            var text = d.code === "sync_running" ? t("clear_sync_busy") : d.error || t("clear_failed");
-            setClearMsg(text);
-          }).catch(function(e) {
-            setBusy("");
-            setClearMsg(String(e && e.message || e));
-          });
-        }
-        function statusLabel(status) {
-          if (status === "ok") return t("backup_ok");
-          if (status === "partial") return t("backup_partial");
-          if (status === "skipped") return t("backup_skipped_status");
-          return t("backup_failed_status");
-        }
-        function formatName(value) {
-          var hit = FORMATS.filter(function(f) {
-            return f.value === value;
-          })[0];
-          return hit ? t(hit.name) : value;
-        }
-        function doExport() {
-          if (busy) return;
-          var refs = chosen.map(function(x) {
-            return x.ref;
-          });
-          if (!refs.length) {
-            setMsg({ kind: "err", text: t("backup_export_pick_tables") });
-            return;
-          }
-          setBusy("export");
-          setMsg(null);
-          setReport(null);
-          setExported(null);
-          var url = "/workbench/api/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
-          fetch(url).then(function(r) {
-            if (!r.ok) {
-              return r.json().catch(function() {
-                return {};
-              }).then(function(j) {
-                throw new Error(j && j.error || "HTTP " + r.status);
-              });
-            }
-            var cd = r.headers.get("content-disposition") || "";
-            var m = /filename="?([^";]+)"?/.exec(cd);
-            var name = m ? m[1] : "dsh-workbench-export." + format;
-            return r.blob().then(function(blob) {
-              var href = URL.createObjectURL(blob);
-              var a = document.createElement("a");
-              a.href = href;
-              a.download = name;
-              document.body.appendChild(a);
-              a.click();
-              a.remove();
-              setTimeout(function() {
-                URL.revokeObjectURL(href);
-              }, 1500);
-              setMsg({ kind: "ok", text: t("backup_download_started") });
-              var rows = chosen.map(function(x) {
-                return { id: x.ref, table: x.label, name: x.name, module: x.moduleTitle, version: x.moduleVersion };
-              });
-              setExported({ format, filename: name, size: blob.size, rows, moduleCount: groups.filter(function(g) {
-                return g.backupable.some(function(x) {
-                  return isSelected(x.ref);
-                });
-              }).length });
-            });
-          }).catch(function(e) {
-            setMsg({ kind: "err", text: t("backup_export_failed") + "\uFF1A" + String(e && e.message || e) });
-          }).then(function() {
-            setBusy("");
-          });
-        }
-        function doImportFile(file) {
-          if (!file || busy) return;
-          setBusy("import");
-          setMsg(null);
-          setReport(null);
-          var policyMap = {};
-          backupable.forEach(function(x) {
-            policyMap[x.ref] = policyOf(x.ref);
-          });
-          fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
-            if (r.status === 422) {
-              return r.json().catch(function() {
-                return {};
-              }).then(function() {
-                setMsg({ kind: "err", text: t("backup_incompatible") });
-                return null;
-              });
-            }
-            return r.json().catch(function() {
-              return null;
-            }).then(function(j) {
-              if (!r.ok) throw new Error(j && j.error || "HTTP " + r.status);
-              if (!j) throw new Error(t("backup_invalid"));
-              setReport(j);
-              setMsg({ kind: j.ok ? "ok" : "err", text: j.ok ? t("backup_import_done") : t("backup_import_result") });
-              return j;
-            });
-          }).catch(function(e) {
-            var text = String(e && e.message || e);
-            if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
-            setMsg({ kind: "err", text: t("backup_import_failed") + "\uFF1A" + text });
-          }).then(function() {
-            setBusy("");
-          });
-        }
-        function doImport(ev) {
-          var file = ev.target.files && ev.target.files[0];
-          ev.target.value = "";
-          doImportFile(file);
-        }
-        function onDrop(ev) {
-          ev.preventDefault();
-          setDragging(false);
-          var file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
-          doImportFile(file);
-        }
-        function moduleCaps(a) {
-          var caps = [];
-          if (a.backup && a.backup.export) caps.push(t("backup_cap_export"));
-          if (a.backup && a.backup.import) caps.push(t("backup_cap_import"));
-          return caps.join(" \xB7 ");
-        }
-        return jsx2.jsxs("div", { className: "wb-backup", children: [
-          jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
-            jsx2.jsxs("div", { className: "wb-backup-overview-main", children: [
-              jsx2.jsx("div", { className: "wb-backup-overview-title", children: t("backup_tables_title") }),
-              jsx2.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_tables").replace("{n}", String(chosen.length)).replace("{all}", String(backupable.length)) })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-toolbar", children: [
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !backupable.length || allSelected, onClick: function() {
-                selectAll(true);
-              }, children: t("backup_select_all") }),
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !chosen.length, onClick: function() {
-                selectAll(false);
-              }, children: t("backup_clear") })
-            ] })
-          ] }),
-          jsx2.jsxs("div", { className: "wb-backup-layout", children: [
-            jsx2.jsxs("section", { className: "wb-card wb-backup-modules", children: [
-              jsx2.jsxs("div", { className: "wb-sec", children: [
-                jsx2.jsx("h3", { children: t("backup_modules_title") }),
-                jsx2.jsx("span", { className: "wb-hint", children: t("backup_tables_hint") })
-              ] }),
-              groups.length ? jsx2.jsx("div", { className: "wb-backup-list", children: groups.map(function(g) {
-                var a = g.addon;
-                var open = !!openConfig[a.id];
-                var sel = moduleSelected(g);
-                var picked = g.backupable.filter(function(x) {
-                  return isSelected(x.ref);
-                }).length;
-                return jsx2.jsxs("div", { className: "wb-backup-item" + (picked ? " on" : ""), children: [
-                  jsx2.jsxs("div", { className: "wb-backup-row" + (open ? " open" : ""), children: [
-                    jsx2.jsxs("label", { className: "wb-backup-row-main", children: [
-                      jsx2.jsx("input", {
-                        type: "checkbox",
-                        checked: sel === true,
-                        disabled: !g.backupable.length,
-                        ref: function(node) {
-                          if (node) node.indeterminate = sel === "mixed";
-                        },
-                        onChange: function() {
-                          selectModule(g, sel !== true);
-                        }
-                      }),
-                      jsx2.jsxs("span", { className: "wb-backup-main", children: [
-                        jsx2.jsxs("span", { className: "wb-backup-name", children: [pickTitle2(a.title, props.lang) || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
-                        jsx2.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
-                        jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_table_count").replace("{n}", String(g.entries.length)).replace("{m}", String(picked)) })
-                      ] })
-                    ] }),
-                    jsx2.jsx("button", {
-                      type: "button",
-                      className: "wb-backup-gear" + (open ? " active" : ""),
-                      title: t("backup_dup_policy"),
-                      "aria-label": t("backup_dup_policy"),
-                      "aria-expanded": open,
-                      onClick: function() {
-                        toggleConfig(a.id);
-                      },
-                      children: icon("gear")
-                    })
-                  ] }),
-                  open ? jsx2.jsxs("div", { className: "wb-backup-config", children: [
-                    jsx2.jsx("span", { className: "wb-backup-config-label", children: t("backup_dup_policy") }),
-                    jsx2.jsx(DS.Select, {
-                      className: "wb-select",
-                      "aria-label": t("backup_dup_policy"),
-                      value: policyOf(g.backupable.length ? g.backupable[0].ref : a.id),
-                      disabled: !g.backupable.length,
-                      onChange: function(e) {
-                        setPolicy(g, e.target.value);
-                      },
-                      children: [
-                        jsx2.jsx("option", { value: "newest", children: t("backup_dup_newest") }),
-                        jsx2.jsx("option", { value: "skip", children: t("backup_dup_skip") }),
-                        jsx2.jsx("option", { value: "overwrite", children: t("backup_dup_overwrite") })
-                      ]
-                    }),
-                    jsx2.jsx("span", { className: "wb-backup-note", children: t("backup_dup_hint") })
-                  ] }) : null,
-                  jsx2.jsx("div", { className: "wb-backup-tablelist", children: g.entries.map(function(x) {
-                    var on = x.backupable && isSelected(x.ref);
-                    return jsx2.jsxs("div", {
-                      className: "wb-backup-tablerow" + (on ? " on" : "") + (x.backupable ? "" : " off"),
-                      "data-table": x.ref,
-                      "data-persistence": x.persistence,
-                      children: [
-                        jsx2.jsx("label", { className: "wb-backup-tablerow-main", title: tableHint(x), children: [
-                          jsx2.jsx("input", {
-                            type: "checkbox",
-                            checked: on,
-                            disabled: !x.backupable,
-                            onChange: function() {
-                              toggle(x.ref);
-                            }
-                          }),
-                          jsx2.jsx("span", { className: "wb-backup-tablelabel", children: x.label }),
-                          jsx2.jsx("code", { className: "wb-backup-tablename", children: x.name })
-                        ] }),
-                        tableBadge(x),
-                        tableHint(x) ? jsx2.jsx("span", { className: "wb-backup-note", children: tableHint(x) }) : null
-                      ]
-                    }, x.ref);
-                  }) })
-                ] }, a.id);
-              }) }) : jsx2.jsx("div", { className: "wb-msg", children: t("backup_no_modules") })
-            ] }),
-            jsx2.jsxs("aside", { className: "wb-backup-side", children: [
-              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
-                jsx2.jsxs("div", { className: "wb-sec", children: [
-                  jsx2.jsx("h3", { children: t("backup_export_title") }),
-                  jsx2.jsx("span", { className: "wb-hint", children: formatName(format) })
-                ] }),
-                jsx2.jsx("div", { className: "wb-backup-formats", role: "radiogroup", "aria-label": t("backup_export_format"), children: FORMATS.map(function(f) {
-                  var on = format === f.value;
-                  return jsx2.jsxs("button", {
-                    type: "button",
-                    role: "radio",
-                    "aria-checked": on,
-                    className: "wb-backup-format" + (on ? " on" : ""),
-                    onClick: function() {
-                      setFormat(f.value);
-                    },
-                    children: [
-                      jsx2.jsxs("span", { className: "wb-backup-format-head", children: [
-                        jsx2.jsx("span", { className: "wb-backup-format-name", children: t(f.name) }),
-                        on ? jsx2.jsx("span", { className: "wb-backup-format-check", children: "\u2713" }) : null
-                      ] }),
-                      jsx2.jsx("span", { className: "wb-backup-format-desc", children: t(f.hint) })
-                    ]
-                  }, f.value);
-                }) }),
-                jsx2.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !backupable.length, onClick: doExport, children: [
-                  icon("download"),
-                  jsx2.jsx("span", { children: busy === "export" ? t("backup_exporting") : t("backup_export") })
-                ] }),
-                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_readonly_hint") })
-              ] }),
-              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
-                jsx2.jsx("div", { className: "wb-sec", children: jsx2.jsx("h3", { children: t("backup_import_title") }) }),
-                jsx2.jsxs("p", { className: "wb-backup-note", children: [
-                  t("backup_dup_policy"),
-                  " \xB7 ",
-                  policyLabel("newest"),
-                  backupable.filter(function(x) {
-                    return policyOf(x.ref) !== "newest";
-                  }).map(function(x) {
-                    return jsx2.jsx("span", { children: " \xB7 " + x.moduleTitle + " / " + x.label + "\uFF1A" + policyLabel(policyOf(x.ref)) }, x.ref);
-                  })
-                ] }),
-                jsx2.jsxs("label", {
-                  className: "wb-backup-drop" + (dragging ? " drag" : ""),
-                  onDragOver: function(ev) {
-                    ev.preventDefault();
-                    setDragging(true);
-                  },
-                  onDragLeave: function() {
-                    setDragging(false);
-                  },
-                  onDrop,
-                  children: [
-                    jsx2.jsx("input", { ref: fileRef, type: "file", accept: ".zip,application/zip", className: "wb-backup-file", onChange: doImport }),
-                    icon("upload"),
-                    jsx2.jsx("span", { className: "wb-backup-drop-title", children: busy === "import" ? t("backup_importing") : t("backup_import_drop") }),
-                    jsx2.jsx("span", { className: "wb-backup-drop-sub", children: t("backup_import_drop_sub") })
-                  ]
-                }),
-                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_import_hint") })
-              ] })
-            ] })
-          ] }),
-          msg ? jsx2.jsx("div", { className: "wb-backup-msg " + msg.kind, role: "status", "aria-live": "polite", children: msg.text }) : null,
-          exported ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("backup_export_result") }),
-              jsx2.jsx("span", { className: "wb-hint", children: formatName(exported.format) })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-file-line", children: [
-              jsx2.jsx("span", { className: "wb-backup-file-name", children: exported.filename }),
-              jsx2.jsx("span", { className: "wb-backup-meta", children: Math.max(1, Math.round(exported.size / 1024)) + " KB \xB7 " + exported.rows.length + " " + t("backup_table_unit") })
-            ] }),
-            jsx2.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function(a) {
-              return jsx2.jsxs("div", { className: "wb-backup-result-row", children: [
-                jsx2.jsx("span", { className: "wb-backup-table", children: a.table }),
-                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.name + " \xB7 ", a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
-              ] }, a.id);
-            }) })
-          ] }) : null,
-          report ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("backup_import_result") }),
-              jsx2.jsxs("span", { className: "wb-hint", children: [
-                t("backup_summary"),
-                "\uFF1A",
-                t("backup_ok") + " " + report.summary.ok + " \xB7 ",
-                t("backup_partial") + " " + report.summary.partial + " \xB7 ",
-                t("backup_failed") + " " + report.summary.failed + " \xB7 ",
-                t("backup_skipped") + " " + report.summary.skipped
-              ] })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-meta", children: [
-              t("backup_exported_at") + "\uFF1A" + (report.exportedAt || "?"),
-              " \xB7 " + t("backup_shell_version") + "\uFF1A" + (report.shellVersion || "?"),
-              " \xB7 " + t("backup_format") + "\uFF1Av" + report.formatVersion
-            ] }),
-            jsx2.jsx("div", { className: "wb-backup-table-wrap", children: jsx2.jsx("table", { className: "wb-backup-table", children: [
-              jsx2.jsxs("thead", { children: [
-                jsx2.jsxs("tr", { children: [
-                  jsx2.jsx("th", { children: t("backup_detail") }),
-                  jsx2.jsx("th", { children: t("backup_tables_title") }),
-                  jsx2.jsx("th", { children: t("backup_status") }),
-                  jsx2.jsx("th", { children: t("backup_policy") }),
-                  jsx2.jsx("th", { children: t("backup_imported") }),
-                  jsx2.jsx("th", { children: t("backup_skipped") }),
-                  jsx2.jsx("th", { children: t("backup_failed") })
-                ] })
-              ] }),
-              jsx2.jsxs("tbody", { children: (report.results || []).map(function(r) {
-                return jsx2.jsxs("tr", { children: [
-                  jsx2.jsxs("td", { children: [
-                    jsx2.jsx("div", { children: pickTitle2(r.title, props && props.lang || "zh") || r.id }),
-                    r.message ? jsx2.jsx("div", { className: "wb-backup-meta", children: r.message }) : null
-                  ] }),
-                  jsx2.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" \xB7 ") || "\u2014" }),
-                  jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
-                  jsx2.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
-                  jsx2.jsx("td", { className: "num", children: r.imported || 0 }),
-                  jsx2.jsx("td", { className: "num", children: r.skipped || 0 }),
-                  jsx2.jsx("td", { className: "num", children: r.failed || 0 })
-                ] }, r.id);
-              }) })
-            ] }) })
-          ] }) : null,
-          jsx2.jsxs("section", { className: "wb-card wb-danger", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("clear_title") }),
-              jsx2.jsx("span", { className: "wb-hint", children: t("clear_scope_hint") })
-            ] }),
-            jsx2.jsx("p", { className: "wb-danger-desc", children: t("clear_desc") }),
-            jsx2.jsx("ul", { className: "wb-danger-scope", children: [
-              jsx2.jsx("li", { children: t("clear_scope_data") }),
-              jsx2.jsx("li", { children: t("clear_scope_config") }),
-              jsx2.jsx("li", { children: t("clear_scope_sync") }),
-              jsx2.jsx("li", { children: t("clear_scope_cloud") })
-            ] }),
-            clearDone ? jsx2.jsxs("div", { className: "wb-danger-done", role: "status", "aria-live": "polite", children: [
-              jsx2.jsxs("div", { className: "wb-danger-done-text", children: [
-                t("clear_done") + "\uFF1A" + t("clear_done_counts").replace("{tables}", String(clearDone.tables || 0)).replace("{rows}", String(clearDone.rows || 0))
-              ] }),
-              jsx2.jsx("div", { className: "wb-danger-done-sub", children: t("clear_done_sub") }),
-              jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: function() {
-                window.location.reload();
-              }, children: t("clear_reload") })
-            ] }) : jsx2.jsxs("div", { className: "wb-danger-action", children: [
-              jsx2.jsxs("label", { className: "wb-danger-label", children: [
-                t("clear_confirm_label"),
-                jsx2.jsx("code", { className: "wb-danger-phrase", children: CLEAR_PHRASE })
-              ] }),
-              jsx2.jsxs("div", { className: "wb-danger-row", children: [
-                jsx2.jsx("input", {
-                  className: "wb-input",
-                  value: clearPhrase,
-                  placeholder: t("clear_phrase_placeholder"),
-                  autoComplete: "off",
-                  onChange: function(e) {
-                    setClearPhrase(e.target.value);
-                    if (clearMsg) setClearMsg(null);
-                  },
-                  onKeyDown: function(e) {
-                    if (e.key === "Enter") doClear();
-                  }
-                }),
-                jsx2.jsxs("button", {
-                  type: "button",
-                  className: "wb-btn danger",
-                  disabled: !clearArmed || busy === "clear",
-                  onClick: doClear,
-                  children: busy === "clear" ? t("clear_running") : t("clear_action")
-                })
-              ] }),
-              clearMsg ? jsx2.jsx("div", { className: "wb-danger-msg", role: "alert", children: clearMsg }) : null,
-              jsx2.jsx("p", { className: "wb-danger-note", children: t("clear_note") })
-            ] })
-          ] })
-        ] });
-      }
-      return { BackupTab: BackupTab2 };
+      return null;
+    }
+    function heightPercent(value) {
+      if (value === void 0 || value === null || value === "") return null;
+      var n = Number(String(value).replace("%", ""));
+      if (!isFinite(n)) return null;
+      return Math.round(Math.max(30, Math.min(92, n))) + "%";
+    }
+    function panelHeight(panel) {
+      if (!panel) return null;
+      var value = panel.height;
+      if (value === void 0 || value === null || value === "") return null;
+      if (value === "half") return HEIGHTS.half;
+      if (value === "large" || value === "max" || value === "full") return HEIGHTS.large;
+      return heightPercent(value);
+    }
+    module2.exports = {
+      HEIGHTS,
+      panelViolation,
+      heightPercent,
+      panelHeight
     };
   }
 });
 
-// packages/shell/client/data-pages.cjs
-var require_data_pages = __commonJS({
-  "packages/shell/client/data-pages.cjs"(exports2, module2) {
+// packages/addons/lib/panel-host.cjs
+var require_panel_host = __commonJS({
+  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
     "use strict";
-    var HostPages2 = require_host_pages();
-    var createBackupTab = require_backup_tab();
-    var TABS = ["data", "backup"];
-    function tabButton(jsx2, id, label, active, onPick) {
-      return jsx2.jsx("button", {
-        type: "button",
-        role: "tab",
-        id: "wb-data-tab-" + id,
-        className: "wb-tab" + (active ? " on" : ""),
-        "aria-selected": active,
-        "aria-controls": "wb-data-panel-" + id,
-        tabIndex: active ? 0 : -1,
-        onClick: function() {
-          onPick(id);
+    var gestures = require_gestures();
+    var keyboard2 = require_keyboard_inset();
+    var rules = require_panel_rules();
+    var PANEL_CLOSE_DISTANCE = 96;
+    var PANEL_CLOSE_VELOCITY = 0.5;
+    var CLOSE_ANIMATION_MS = 160;
+    var STYLES = require_panel_host_styles();
+    function createStore(initial, options) {
+      var opts = options || {};
+      var panels = Array.isArray(initial) ? initial.slice() : [];
+      var listeners2 = [];
+      var seq = 0;
+      var lastViolation = null;
+      function report(violation) {
+        lastViolation = violation;
+        var text = "[panel-stack] " + violation.code + "\uFF1A" + violation.message;
+        if (opts.strict) throw new Error(text);
+        if (typeof console === "undefined") return;
+        if (violation.level === "error") console.error(text);
+        else console.warn(text);
+      }
+      function snapshot() {
+        return panels;
+      }
+      function emit() {
+        var list = listeners2.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i](panels);
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[panel-stack] \u8BA2\u9605\u8005\u629B\u9519", error);
+          }
+        }
+      }
+      var store = {
+        /** 当前栈（自底向上）。 */
+        get list() {
+          return panels;
         },
-        children: label
+        depth: function() {
+          return panels.length;
+        },
+        top: function() {
+          return panels.length ? panels[panels.length - 1] : null;
+        },
+        /** 最近一次被拦下的非法嵌套（层级校验用；没有则 null）。 */
+        lastViolation: function() {
+          return lastViolation;
+        },
+        /** 只问不压：下一个面板能不能开在当前栈顶之上。 */
+        canPush: function(panel) {
+          return rules.panelViolation(store.top(), panel);
+        },
+        subscribe: function(fn) {
+          listeners2.push(fn);
+          return function() {
+            var index = listeners2.indexOf(fn);
+            if (index >= 0) listeners2.splice(index, 1);
+          };
+        },
+        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
+        push: function(panel) {
+          if (!panel) return null;
+          var item = panel;
+          if (!item.id) {
+            seq += 1;
+            item = Object.assign({}, panel, { id: "panel-" + seq });
+          }
+          var violation = rules.panelViolation(store.top(), item);
+          if (violation) report(violation);
+          panels = panels.concat([item]);
+          emit();
+          return item;
+        },
+        /**
+         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
+         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
+         */
+        pop: function(id) {
+          if (!panels.length) return null;
+          var index = panels.length - 1;
+          if (id !== void 0 && id !== null) {
+            for (var i = panels.length - 1; i >= 0; i -= 1) {
+              if (panels[i] && panels[i].id === id) {
+                index = i;
+                break;
+              }
+            }
+            if (!panels[index] || panels[index].id !== id) return null;
+          }
+          var removed = panels[index];
+          if (removed && typeof removed.onClose === "function") {
+            try {
+              removed.onClose();
+            } catch (error) {
+              if (typeof console !== "undefined") console.error("[panel-stack] onClose \u629B\u9519", error);
+            }
+          }
+          panels = panels.slice(0, index).concat(panels.slice(index + 1));
+          emit();
+          return removed;
+        },
+        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
+        closeAll: function() {
+          while (panels.length) store.pop();
+        },
+        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
+        replace: function(panel) {
+          if (!panels.length) return store.push(panel);
+          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
+          panels = panels.slice(0, panels.length - 1).concat([item]);
+          emit();
+          return item;
+        },
+        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
+        find: function(id) {
+          for (var i = panels.length - 1; i >= 0; i -= 1) {
+            if (panels[i] && panels[i].id === id) return panels[i];
+          }
+          return null;
+        }
+      };
+      return store;
+    }
+    function usePanels(React, store) {
+      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
+      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
+        return store.list;
+      }) : (function() {
+        var state = React.useState(store.list);
+        React.useEffect(function() {
+          return store.subscribe(function(next) {
+            state[1](next);
+          });
+        }, [store]);
+        return state[0];
+      })();
+      return { list: list || [], depth: (list || []).length };
+    }
+    function prefersReducedMotion() {
+      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
+      try {
+        return !!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch (error) {
+        return true;
+      }
+    }
+    function PanelHost(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var store = props.store;
+      var state = usePanels(React, store);
+      var list = state.list || [];
+      var doc = typeof document !== "undefined" ? document : null;
+      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
+      var locked = React.useRef ? React.useRef(false) : { current: false };
+      var baseRef = React.useRef ? React.useRef(null) : { current: null };
+      var keyboardInset = keyboard2.useKeyboardInset(React);
+      var closingState = React.useState({});
+      var closing = closingState[0], setClosing = closingState[1];
+      var timers = React.useRef ? React.useRef([]) : { current: [] };
+      var boxState = React.useState(null);
+      var box = boxState[0], setBox = boxState[1];
+      React.useEffect(function() {
+        return function() {
+          timers.current.forEach(function(timer) {
+            clearTimeout(timer);
+          });
+          timers.current = [];
+        };
+      }, []);
+      React.useEffect(function() {
+        if (!doc || typeof window === "undefined") return void 0;
+        function containingBlock(el) {
+          var node = el && el.parentElement;
+          while (node && node !== doc.documentElement) {
+            var cs = window.getComputedStyle(node);
+            var will = cs.willChange || "";
+            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
+              return node;
+            }
+            node = node.parentElement;
+          }
+          return null;
+        }
+        function measure() {
+          var base = baseRef.current;
+          if (!base) return;
+          var frame = base.closest ? base.closest(".wb-immersive") : null;
+          var rect = frame ? frame.getBoundingClientRect() : null;
+          if (!rect || rect.width < 1 || rect.height < 1) {
+            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+          }
+          var block = containingBlock(base);
+          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
+          setBox({
+            left: Math.round(rect.left - origin.left),
+            top: Math.round(rect.top - origin.top),
+            width: Math.round(rect.width),
+            height: Math.round(rect.height)
+          });
+        }
+        measure();
+        window.addEventListener("resize", measure);
+        window.addEventListener("orientationchange", measure);
+        return function() {
+          window.removeEventListener("resize", measure);
+          window.removeEventListener("orientationchange", measure);
+        };
+      }, [doc]);
+      function closePanel(panel) {
+        if (!panel || panel.dismissible === false) return;
+        if (closing[panel.id]) return;
+        if (props.closeAnimation === false || prefersReducedMotion()) {
+          store.pop(panel.id);
+          return;
+        }
+        setClosing(Object.assign({}, closing, (function() {
+          var patch = {};
+          patch[panel.id] = true;
+          return patch;
+        })()));
+        var timer = setTimeout(function() {
+          store.pop(panel.id);
+          setClosing(function(prev) {
+            var next = Object.assign({}, prev);
+            delete next[panel.id];
+            return next;
+          });
+        }, CLOSE_ANIMATION_MS);
+        timers.current.push(timer);
+      }
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        function onKey(event) {
+          if (event.key !== "Escape") return;
+          var top = store.top();
+          if (!top) return;
+          if (top.dismissible === false) return;
+          event.stopPropagation();
+          closePanel(top);
+        }
+        doc.addEventListener("keydown", onKey, true);
+        return function() {
+          doc.removeEventListener("keydown", onKey, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        var top = store.top();
+        if (!top) return void 0;
+        function surfaceOf() {
+          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
+        }
+        function items() {
+          var surface = surfaceOf();
+          if (!surface) return [];
+          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+          return Array.prototype.slice.call(list2).filter(function(el) {
+            return el.offsetParent !== null;
+          });
+        }
+        var timer = setTimeout(function() {
+          var surface = surfaceOf();
+          if (!surface) return;
+          if (doc.activeElement && surface.contains(doc.activeElement)) return;
+          var wanted = surface.querySelector("[data-autofocus]");
+          var first = wanted || items()[0];
+          if (first && first.focus) {
+            first.focus();
+            return;
+          }
+          if (surface.focus) {
+            surface.setAttribute("tabindex", "-1");
+            surface.focus();
+          }
+        }, 0);
+        function onTab(event) {
+          if (event.key !== "Tab") return;
+          var surface = surfaceOf();
+          if (!surface) return;
+          var focusables = items();
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (!surface.contains(doc.activeElement)) {
+            event.preventDefault();
+            first.focus();
+            return;
+          }
+          if (event.shiftKey && doc.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+            return;
+          }
+          if (!event.shiftKey && doc.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        doc.addEventListener("keydown", onTab, true);
+        return function() {
+          clearTimeout(timer);
+          doc.removeEventListener("keydown", onTab, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!doc || !doc.body) return void 0;
+        if (list.length && !locked.current) {
+          locked.current = true;
+          lastFocus.current = doc.activeElement || null;
+          doc.body.setAttribute("data-wb-panel-lock", "1");
+          var prev = doc.body.style.overflow;
+          doc.body.style.overflow = "hidden";
+          return function() {
+            doc.body.style.overflow = prev;
+            doc.body.removeAttribute("data-wb-panel-lock");
+            locked.current = false;
+            var back = lastFocus.current;
+            if (back && typeof back.focus === "function") {
+              try {
+                back.focus();
+              } catch (error) {
+              }
+            }
+            lastFocus.current = null;
+          };
+        }
+        return void 0;
+      }, [list.length]);
+      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
+      function grabProps(panel) {
+        return {
+          className: "wbpanel-grab",
+          role: "separator",
+          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
+          onPointerDown: function(event) {
+            var surface = event.currentTarget.parentElement;
+            var layer = surface && surface.parentElement;
+            if (!surface || !layer) return;
+            var box2 = layer.getBoundingClientRect();
+            if (box2.height < 1) return;
+            var saved = dragHeights.current[panel.id];
+            var startH = saved ? saved : box2.height * 0.62;
+            var startY = event.clientY;
+            if (event.currentTarget.setPointerCapture) {
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+            layer.setAttribute("data-resizing", "1");
+            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
+            function move(moveEvent) {
+              var now = Date.now();
+              var dt = now - drag.lastAt;
+              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
+              drag.dy = moveEvent.clientY - startY;
+              drag.lastY = moveEvent.clientY;
+              drag.lastAt = now;
+              var next = startH + (startY - moveEvent.clientY);
+              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
+              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
+            }
+            function end() {
+              layer.removeAttribute("data-resizing");
+              window.removeEventListener("pointermove", move);
+              window.removeEventListener("pointerup", end);
+              window.removeEventListener("pointercancel", end);
+              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
+              if (closed && panel.dismissible !== false) {
+                closePanel(panel);
+                return;
+              }
+              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
+            }
+            window.addEventListener("pointermove", move);
+            window.addEventListener("pointerup", end);
+            window.addEventListener("pointercancel", end);
+            event.preventDefault();
+          }
+        };
+      }
+      function swipeBackProps(panel) {
+        if (panel.kind !== "full" && panel.kind !== "right") return {};
+        if (panel.dismissible === false) return {};
+        var start = null;
+        return {
+          onPointerDown: function(event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            var body = event.currentTarget;
+            var rect = body.getBoundingClientRect();
+            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
+            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+            body.setAttribute("data-swiping", "1");
+            if (body.setPointerCapture) {
+              try {
+                body.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+          },
+          onPointerMove: function(event) {
+            if (!start) return;
+            var now = Date.now();
+            var dt = now - start.lastAt;
+            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
+            start.lastX = event.clientX;
+            start.lastAt = now;
+            var dx = event.clientX - start.x;
+            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
+          },
+          onPointerUp: function(event) {
+            if (!start) return;
+            var body = event.currentTarget;
+            var dx = event.clientX - start.x;
+            var dy = event.clientY - start.y;
+            var velocity = start.velocity;
+            start = null;
+            body.removeAttribute("data-swiping");
+            body.style.transform = "none";
+            if (gestures.swipeBackDecision({ dx, dy, velocity })) closePanel(panel);
+          },
+          onPointerCancel: function(event) {
+            start = null;
+            event.currentTarget.removeAttribute("data-swiping");
+            event.currentTarget.style.transform = "none";
+          }
+        };
+      }
+      function renderPanel(panel) {
+        var kind = panel.kind || "bottom";
+        var dismissible = panel.dismissible !== false;
+        var style = box ? {
+          left: box.left + "px",
+          top: box.top + "px",
+          width: box.width + "px",
+          height: kind === "bottom" ? "calc(" + box.height + "px - var(--wb-kb,0px))" : box.height + "px"
+        } : {};
+        var wanted = rules.panelHeight(panel);
+        var savedH = dragHeights.current[panel.id];
+        if (savedH) style["--wbpanel-h"] = savedH;
+        else if (wanted) style["--wbpanel-h"] = wanted;
+        var backSpec = panel.back;
+        var closeNode = dismissible ? h2("button", {
+          type: "button",
+          className: "wbpanel-close",
+          key: "close",
+          "aria-label": "\u5173\u95ED",
+          onClick: function() {
+            closePanel(panel);
+          }
+        }, "\xD7") : null;
+        var titleNode = h2("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
+        if (panel.subtitle) {
+          titleNode = h2("div", { className: "wbpanel-titles", key: "titles" }, [
+            titleNode,
+            h2("div", { className: "wbpanel-sub", key: "sub" }, panel.subtitle)
+          ]);
+        }
+        var head = [
+          backSpec ? h2("button", {
+            type: "button",
+            className: "wbpanel-back",
+            key: "back",
+            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "\u8FD4\u56DE",
+            onClick: function(event) {
+              if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
+                backSpec.onClick({ close: function() {
+                  closePanel(panel);
+                }, store, panel, event });
+                return;
+              }
+              closePanel(panel);
+            }
+          }, "\u2190") : null,
+          titleNode,
+          panel.headExtra || null,
+          closeNode
+        ].filter(Boolean);
+        return h2("div", {
+          className: "wbpanel",
+          "data-kind": kind,
+          "data-panel-id": panel.id,
+          "data-closing": closing[panel.id] ? "1" : void 0,
+          "data-keyboard": keyboardInset ? "1" : void 0,
+          key: panel.id,
+          style
+        }, [
+          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
+            closePanel(panel);
+          } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
+          h2("section", Object.assign({
+            className: "wbpanel-body",
+            key: "body",
+            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
+            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
+            role: dismissible && panel.mask !== false ? "dialog" : "region",
+            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
+            "aria-label": typeof panel.title === "string" ? panel.title : void 0
+          }, swipeBackProps(panel)), [
+            kind === "bottom" ? h2("div", { key: "grab", ...grabProps(panel) }) : null,
+            head.length > 1 || panel.title || backSpec || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, head) : null,
+            h2("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
+              closePanel(panel);
+            }, store, panel }) : panel.children || null),
+            panel.footer ? h2("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
+              closePanel(panel);
+            }, store, panel }) : panel.footer) : null
+          ])
+        ]);
+      }
+      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, [
+        h2("div", {
+          className: "wbpanel-base",
+          key: "base",
+          ref: baseRef,
+          "data-veiled": list.some(function(panel) {
+            return panel.kind === "full" || panel.hideBase;
+          }) ? "true" : void 0,
+          "aria-hidden": list.some(function(panel) {
+            return panel.kind === "full" || panel.hideBase;
+          }) ? "true" : void 0
+        }, props.children)
+      ].concat(list.map(renderPanel)));
+    }
+    module2.exports = {
+      styles: STYLES,
+      CLOSE_ANIMATION_MS,
+      createStore,
+      usePanels,
+      PanelHost
+    };
+  }
+});
+
+// packages/addons/lib/skeleton.cjs
+var require_skeleton = __commonJS({
+  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    module2.exports = function createSkeleton(options) {
+      var opts = options || {};
+      var prefix = opts.prefix;
+      var text = opts.text || function(lang) {
+        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+      };
+      return function Skeleton(props) {
+        var label = props.label || text(props.lang);
+        return h2(
+          "div",
+          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
+          h2("span", { className: prefix + "-sr" }, label),
+          [0, 1, 2].map(function(i) {
+            return h2(
+              "div",
+              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
+              h2("div", { className: prefix + "-sk" }),
+              h2("div", { className: prefix + "-sk" }),
+              h2("div", { className: prefix + "-sk" })
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/state-panel.cjs
+var require_state_panel = __commonJS({
+  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
+    "use strict";
+    var createSkeleton = require_skeleton();
+    var STYLES = [
+      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
+      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
+      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
+      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
+      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
+      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
+      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
+      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
+      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
+      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
+    ].join("\n");
+    var TEXT = {
+      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
+      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
+      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+    };
+    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
+    var SKELETONS = {};
+    function skeletonFor(prefix) {
+      var name = prefix || "wbsp";
+      if (!SKELETONS[name]) {
+        SKELETONS[name] = createSkeleton({
+          prefix: name,
+          text: function(lang) {
+            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+          }
+        });
+      }
+      return SKELETONS[name];
+    }
+    function StatePanel(props) {
+      var h2 = props.h;
+      var kind = KINDS[props.kind] ? props.kind : "empty";
+      var lang = props.lang === "en" ? "en" : "zh";
+      var pack = TEXT[kind];
+      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
+      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
+      if (kind === "skeleton") {
+        var Skeleton = skeletonFor(props.prefix);
+        return h2("div", {
+          className: "wbstate" + (props.className ? " " + props.className : ""),
+          "data-kind": "skeleton",
+          role: "status",
+          "aria-busy": true,
+          "aria-label": props.label || title
+        }, h2(Skeleton, { lang, label: props.label || title }));
+      }
+      var actions = [];
+      if (kind === "error" || kind === "offline") {
+        var retry = props.onRetry || props.onAction;
+        if (typeof retry === "function") {
+          actions.push(h2("button", {
+            key: "retry",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: retry
+          }, props.retryLabel || pack.action[lang]));
+        }
+      }
+      if (!actions.length) {
+        if (props.action) actions.push(props.action);
+        else if (typeof props.onAction === "function") {
+          actions.push(h2("button", {
+            key: "act",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: props.onAction
+          }, props.actionLabel || pack.action[lang]));
+        }
+      }
+      return h2("div", {
+        className: "wbstate" + (props.className ? " " + props.className : ""),
+        "data-kind": kind,
+        role: kind === "error" ? "alert" : "status"
+      }, [
+        h2(
+          "div",
+          { className: "wbstate-title", key: "title" },
+          kind === "offline" || kind === "locked" ? [h2("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
+        ),
+        description ? h2("div", { className: "wbstate-desc", key: "desc" }, description) : null,
+        actions.length ? h2("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
+        props.children || null
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      KINDS,
+      TEXT,
+      skeletonFor,
+      StatePanel
+    };
+  }
+});
+
+// packages/addons/lib/clipboard.cjs
+var require_clipboard = __commonJS({
+  "packages/addons/lib/clipboard.cjs"(exports2, module2) {
+    function copyText(text) {
+      var value = String(text == null ? "" : text);
+      if (!value) return Promise.resolve(false);
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(value).then(function() {
+          return true;
+        }, function() {
+          return fallback(value);
+        });
+      }
+      return Promise.resolve(fallback(value));
+    }
+    function fallback(value) {
+      try {
+        if (typeof document === "undefined" || !document.body) return false;
+        var area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "readonly");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        return Boolean(ok);
+      } catch (e) {
+        return false;
+      }
+    }
+    module2.exports = { copyText };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs
+var list_filter_exports = {};
+__export(list_filter_exports, {
+  __iconData: () => __iconData12,
+  default: () => ListFilter
+});
+var __iconData12, ListFilter;
+var init_list_filter = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs"() {
+    init_createLucideIcon();
+    __iconData12 = {
+      name: "list-filter",
+      size: 24,
+      node: [
+        ["path", { d: "M2 5h20", key: "1fs1ex" }],
+        ["path", { d: "M6 12h12", key: "8npq4p" }],
+        ["path", { d: "M9 19h6", key: "456am0" }]
+      ]
+    };
+    __iconData12.node;
+    ListFilter = createLucideIcon(__iconData12);
+  }
+});
+
+// packages/shell/client/host-data-parts.cjs
+var require_host_data_parts = __commonJS({
+  "packages/shell/client/host-data-parts.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var SP = require_state_panel();
+    var SB = require_sticky_bar();
+    var Clipboard = require_clipboard();
+    var React = require("react");
+    var TitleText = require_title_text();
+    var refreshIcon = (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default;
+    var filterIcon = (init_list_filter(), __toCommonJS(list_filter_exports)).default;
+    var h2 = React.createElement;
+    function dataTopBar(props) {
+      var t = props.t;
+      var model = props.model;
+      return h2("header", { className: "wbh-top" }, [
+        h2("div", { className: "wbh-top-text", key: "text" }, [
+          h2("div", { className: "wbh-top-title", key: "t" }, TitleText.pickTitle(props.title, props.lang) || t("tab_data_browse")),
+          props.subtitle ? h2("div", { className: "wbh-top-sub", key: "s" }, props.subtitle) : null
+        ]),
+        h2("div", { className: "wbh-top-actions", key: "actions" }, [
+          h2("button", {
+            key: "refresh",
+            type: "button",
+            className: "wbh-icon-btn",
+            "aria-label": t("host_refresh"),
+            title: t("host_refresh"),
+            onClick: model.reload
+          }, h2(refreshIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })),
+          h2("button", {
+            key: "filter",
+            type: "button",
+            className: "wbh-chip-btn" + (model.filterCount ? " on" : ""),
+            onClick: props.onFilter
+          }, [h2(filterIcon, { key: "i", size: 14, strokeWidth: 2, "aria-hidden": "true" }), t("host_filter") + (model.filterCount ? " \xB7 " + model.filterCount : "")]),
+          h2("button", {
+            key: "more",
+            type: "button",
+            className: "wbh-icon-btn",
+            "aria-label": t("host_more"),
+            onClick: props.onMore
+          }, "\u22EF")
+        ])
+      ]);
+    }
+    function countText(value) {
+      if (value === null || value === void 0) return "\u2014";
+      return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+    function pkOf(columns) {
+      var list = Array.isArray(columns) ? columns : [];
+      for (var i = 0; i < list.length; i += 1) {
+        if (list[i] && list[i].pk) return list[i].name;
+      }
+      for (var j = 0; j < list.length; j += 1) {
+        if (list[j] && list[j].name === "id") return "id";
+      }
+      return "";
+    }
+    function cellsOf(columns, row) {
+      var list = (Array.isArray(columns) ? columns : []).filter(function(col) {
+        return col && !col.system;
+      }).slice(0, 4);
+      if (!list.length) list = (Array.isArray(columns) ? columns : []).slice(0, 3);
+      return list.map(function(col) {
+        var value = row ? row[col.name] : void 0;
+        return { name: col.label || col.name, raw: value, value: inline(value) };
       });
     }
-    function dataPages(deps) {
-      var jsx2 = deps.jsx;
-      var React = deps.React;
-      var t = deps.t;
-      var initial = deps.initialTab === "backup" ? "backup" : "data";
-      var tabState = React.useState(initial);
-      var tab = tabState[0], setTab = tabState[1];
-      var visitedState = React.useState(initial === "backup");
-      var visited = visitedState[0], setVisited = visitedState[1];
-      function pick(id) {
-        setTab(id);
-        if (id === "backup" && !visited) setVisited(true);
+    function inline(value) {
+      if (value === null || value === void 0 || value === "") return "\u2014";
+      if (typeof value === "object") {
+        try {
+          return JSON.stringify(value);
+        } catch (err) {
+          return String(value);
+        }
       }
-      function onKeyDown(e) {
-        var key = e && e.key;
-        if (key !== "ArrowLeft" && key !== "ArrowRight") return;
-        if (e.preventDefault) e.preventDefault();
-        var next = tab === "data" ? "backup" : "data";
-        pick(next);
-        var node = typeof document !== "undefined" && document.getElementById("wb-data-tab-" + next);
-        if (node && node.focus) node.focus();
+      return String(value);
+    }
+    function jsonText(row) {
+      try {
+        return JSON.stringify(row, null, 2);
+      } catch (err) {
+        return String(row);
       }
-      var BackupTab2 = createBackupTab(React, jsx2).BackupTab;
-      var dataPanel = jsx2.jsx("div", {
-        className: "wb-data-pane",
-        role: "tabpanel",
-        id: "wb-data-panel-data",
-        "aria-labelledby": "wb-data-tab-data",
-        hidden: tab !== "data",
-        children: HostPages2.dataBody(deps)
+    }
+    function tableCard(props) {
+      var table = props.table;
+      var t = props.t;
+      var columns = Array.isArray(table.columns) ? table.columns : [];
+      var pk = pkOf(columns);
+      var meta = countText(table.count) + " " + t("host_rows") + " \xB7 " + columns.length + " " + t("host_columns");
+      return h2("div", { className: "wbh-card wbh-table-card", "data-table": table.name }, [
+        h2("div", { className: "wbh-card-head", key: "head" }, [
+          h2("div", { className: "wbh-card-title", key: "title" }, table.label || table.name),
+          h2("div", { className: "wbh-card-meta", key: "meta" }, meta)
+        ]),
+        h2("div", { className: "wbh-card-sub", key: "sub" }, [
+          pk ? t("host_pk") + " " + pk : t("host_no_pk"),
+          table.persistence === "ephemeral" ? " \xB7 " + t("host_ephemeral") : null
+        ]),
+        h2("div", { className: "wbh-card-actions", key: "actions" }, [
+          h2("button", {
+            key: "open",
+            type: "button",
+            className: "wbh-btn primary",
+            onClick: function() {
+              props.onOpen(table);
+            }
+          }, t("host_open")),
+          h2("button", {
+            key: "more",
+            type: "button",
+            className: "wbh-icon-btn",
+            "aria-label": t("host_more"),
+            onClick: function(event) {
+              props.onMore(event, table);
+            }
+          }, "\u22EF")
+        ])
+      ]);
+    }
+    function rowCard(props) {
+      var row = props.row;
+      var columns = props.columns;
+      var t = props.t;
+      var pk = pkOf(columns);
+      var title = pk && row ? inline(row[pk]) : t("host_row") + " " + (props.index + 1);
+      var cells = cellsOf(columns, row).slice(0, 3);
+      return h2("button", {
+        type: "button",
+        className: "wbh-card wbh-row-card",
+        onClick: function() {
+          props.onOpen(row);
+        }
+      }, [
+        h2("div", { className: "wbh-card-title", key: "title" }, title),
+        h2("div", { className: "wbh-kv", key: "kv" }, cells.map(function(cell) {
+          return h2("div", { className: "wbh-kv-row", key: cell.name }, [
+            h2("span", { className: "wbh-kv-name", key: "n" }, cell.name),
+            h2("span", { className: "wbh-kv-value", key: "v", title: cell.value }, cell.value)
+          ]);
+        }))
+      ]);
+    }
+    function rowsEmpty(t, table) {
+      return h2(SP.StatePanel, {
+        h: h2,
+        kind: "empty",
+        title: t("host_rows_empty"),
+        description: table ? table + " \xB7 " + t("host_rows_empty_desc") : t("host_rows_empty_desc")
       });
-      var backupPanel = visited ? jsx2.jsx("div", {
-        className: "wb-data-pane",
-        role: "tabpanel",
-        id: "wb-data-panel-backup",
-        "aria-labelledby": "wb-data-tab-backup",
-        hidden: tab !== "backup",
-        children: jsx2.jsx(HostPages2.PreferenceView, {
+    }
+    function jsonSheet(props) {
+      var t = props.t;
+      var text = jsonText(props.row);
+      return h2("div", { className: "wbh-json-sheet" }, [
+        h2("pre", { key: "pre", className: "wbh-json" }, text),
+        h2(SB.StickyBar, {
+          key: "bar",
+          h: h2,
           React,
-          component: BackupTab2,
-          api: deps.api,
-          t,
-          lang: deps.lang,
-          addons: deps.addons
-        })
-      }) : null;
-      return jsx2.jsxs("div", {
-        className: "wb-root",
-        children: [jsx2.jsxs("div", {
-          className: "wb-data-page",
-          children: [
-            deps.head(t("tab_data"), t("data_desc"), "data"),
-            jsx2.jsxs("div", {
-              className: "wb-page-tabs",
-              role: "tablist",
-              "aria-label": t("tab_data"),
-              onKeyDown,
-              children: [
-                tabButton(jsx2, "data", t("tab_data_browse"), tab === "data", pick),
-                tabButton(jsx2, "backup", t("tab_data_backup"), tab === "backup", pick)
-              ]
-            }),
-            dataPanel,
-            backupPanel
+          actions: [
+            {
+              key: "copy",
+              label: t("host_copy"),
+              onClick: function() {
+                Clipboard.copyText(text).then(function(ok) {
+                  props.onNote(ok ? t("host_copied") : t("host_copy_failed"));
+                });
+              }
+            },
+            { key: "close", label: t("host_close"), primary: true, onClick: props.onClose }
           ]
-        })]
+        })
+      ]);
+    }
+    function filterSheet(props) {
+      var t = props.t;
+      var groups = Array.isArray(props.groups) ? props.groups : [];
+      var selected = props.selected || {};
+      var total = 0;
+      groups.forEach(function(group) {
+        total += (group.tables || []).length;
       });
+      return h2("div", { className: "wbh-filter-sheet" }, [
+        h2("div", { className: "wbh-hint", key: "hint" }, t("host_filter_hint")),
+        h2("div", { className: "wbh-filter-actions", key: "all" }, [
+          h2("button", { key: "all", type: "button", className: "wbh-btn", onClick: function() {
+            props.onAll(true);
+          } }, t("host_filter_all")),
+          h2("button", { key: "none", type: "button", className: "wbh-btn", onClick: function() {
+            props.onAll(false);
+          } }, t("host_filter_none")),
+          h2("span", { key: "count", className: "wbh-hint" }, total + " " + t("host_tables"))
+        ]),
+        h2("div", { key: "list", className: "wbh-filter-list" }, groups.map(function(group) {
+          var groupTitle = group.title;
+          return h2("section", { key: group.id, className: "wbh-filter-group" }, [
+            h2("div", { key: "head", className: "wbh-filter-head" }, TitleText.pickTitle(groupTitle || group.id, props.lang)),
+            h2("div", { key: "rows" }, (group.tables || []).map(function(table) {
+              var checked = selected[table.name] !== false;
+              return h2("label", { key: table.name, className: "wbh-filter-row" }, [
+                h2("input", {
+                  key: "box",
+                  type: "checkbox",
+                  checked,
+                  onChange: function() {
+                    props.onToggle(table.name);
+                  }
+                }),
+                h2("span", { key: "name" }, table.label || table.name),
+                h2("span", { key: "count", className: "wbh-hint" }, countText(table.count))
+              ]);
+            }))
+          ]);
+        }))
+      ]);
     }
-    function DataPagesView(props) {
-      return dataPages(props);
+    module2.exports = {
+      dataTopBar,
+      countText,
+      pkOf,
+      cellsOf,
+      inline,
+      jsonText,
+      tableCard,
+      rowCard,
+      rowsEmpty,
+      jsonSheet,
+      filterSheet,
+      CardList: CL
+    };
+  }
+});
+
+// packages/addons/lib/display-variants.cjs
+var require_display_variants = __commonJS({
+  "packages/addons/lib/display-variants.cjs"(exports2, module2) {
+    "use strict";
+    var LEAF_KEYS = [
+      "minWidth",
+      "maxWidth",
+      "minHeight",
+      "maxHeight",
+      "minAspect",
+      "maxAspect",
+      "orientation",
+      "pointer",
+      "hover",
+      "platform"
+    ];
+    var NUMERIC_KEYS = { minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1, minAspect: 1, maxAspect: 1 };
+    var warned = /* @__PURE__ */ Object.create(null);
+    function warnOnce(label, message) {
+      if (warned[label]) return;
+      warned[label] = true;
+      try {
+        if (typeof console !== "undefined" && console && typeof console.warn === "function") console.warn("[display] " + message);
+      } catch (e) {
+      }
     }
-    module2.exports = { dataPages, DataPagesView, TABS };
+    function isPlainObject(value) {
+      return value !== null && typeof value === "object" && !Array.isArray(value);
+    }
+    function matchLeaf(key, expected, display) {
+      if (NUMERIC_KEYS[key]) {
+        if (typeof expected !== "number" || !isFinite(expected)) {
+          warnOnce("num:" + key, key + " \u5FC5\u987B\u662F\u6709\u9650\u6570\u5B57\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        var actual;
+        if (key === "minAspect" || key === "maxAspect") actual = display.aspect;
+        else if (key === "minHeight" || key === "maxHeight") actual = display.height;
+        else actual = display.width;
+        if (typeof actual !== "number" || !isFinite(actual)) return null;
+        if (key.indexOf("min") === 0) return actual >= expected;
+        return actual <= expected;
+      }
+      if (key === "hover") {
+        if (typeof expected !== "boolean") {
+          warnOnce("hover", "hover \u53EA\u80FD\u662F\u5E03\u5C14\u503C\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        return display.hover === expected;
+      }
+      if (key === "platform") {
+        if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
+        if (typeof expected === "string") return display.platform === expected;
+        warnOnce("platform", "platform \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\u6216\u5B57\u7B26\u4E32\u6570\u7EC4\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+        return null;
+      }
+      if (typeof expected === "string") return display[key] === expected;
+      warnOnce(key, key + " \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+      return null;
+    }
+    function specificityOnPath(when, display) {
+      if (when === void 0 || when === null) return 0;
+      if (!isPlainObject(when)) {
+        warnOnce("shape", "when \u5FC5\u987B\u662F\u5BF9\u8C61");
+        return null;
+      }
+      var keys = Object.keys(when);
+      var total = 0;
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (key === "all" || key === "any") continue;
+        if (LEAF_KEYS.indexOf(key) < 0) {
+          warnOnce("key:" + key, "\u672A\u77E5\u8C13\u8BCD\u952E " + key + "\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          return null;
+        }
+        var hit = matchLeaf(key, when[key], display || {});
+        if (hit === null) return null;
+        if (!hit) return null;
+        total += 1;
+      }
+      if ("all" in when) {
+        if (!Array.isArray(when.all)) {
+          warnOnce("all", "all \u5FC5\u987B\u662F\u6570\u7EC4");
+          return null;
+        }
+        for (var a = 0; a < when.all.length; a++) {
+          var sub = specificityOnPath(when.all[a], display);
+          if (sub === null) return null;
+          total += sub;
+        }
+      }
+      if ("any" in when) {
+        if (!Array.isArray(when.any)) {
+          warnOnce("any", "any \u5FC5\u987B\u662F\u6570\u7EC4");
+          return null;
+        }
+        var best = -1;
+        for (var b = 0; b < when.any.length; b++) {
+          var branch = specificityOnPath(when.any[b], display);
+          if (branch !== null && branch > best) best = branch;
+        }
+        if (best < 0) return null;
+        total += best;
+      }
+      return total;
+    }
+    function matchWhen(when, display) {
+      return specificityOnPath(when, display) !== null;
+    }
+    function specificityOf(when, display) {
+      var score = specificityOnPath(when, display);
+      return score === null ? -1 : score;
+    }
+    function resolveVariant(view, display) {
+      var source = view || {};
+      var component = source.component;
+      var variants = Array.isArray(source.display) ? source.display : null;
+      if (!variants || !variants.length) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-variants" };
+      }
+      if (!display) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-display" };
+      }
+      var best = null;
+      for (var i = 0; i < variants.length; i++) {
+        var variant = variants[i];
+        if (!isPlainObject(variant)) {
+          warnOnce("variant:" + i, "\u53D8\u4F53\u5FC5\u987B\u662F\u5BF9\u8C61\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          continue;
+        }
+        if (!variant.id) {
+          warnOnce("variant-id:" + i, "\u53D8\u4F53\u7F3A\u5C11 id\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          continue;
+        }
+        if (typeof variant.component !== "function") {
+          warnOnce("variant-comp:" + i, "\u53D8\u4F53 " + variant.id + " \u6CA1\u6709 component\uFF0C\u5DF2\u8DF3\u8FC7");
+          continue;
+        }
+        var score = specificityOnPath(variant.when, display);
+        if (score === null) continue;
+        if (!best || score >= best.specificity) best = { variant, specificity: score, index: i };
+      }
+      if (!best) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-match" };
+      }
+      return {
+        id: best.variant.id,
+        component: best.variant.component,
+        variant: best.variant,
+        specificity: best.specificity,
+        index: best.index,
+        unsupported: Boolean(best.variant.unsupported),
+        reason: "matched"
+      };
+    }
+    function whenText(when) {
+      if (when === void 0 || when === null) return "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+      if (!isPlainObject(when)) return "\u975E\u6CD5\u8C13\u8BCD";
+      var parts = [];
+      var label = {
+        minWidth: "\u5BBD\u5EA6 \u2265",
+        maxWidth: "\u5BBD\u5EA6 \u2264",
+        minHeight: "\u9AD8\u5EA6 \u2265",
+        maxHeight: "\u9AD8\u5EA6 \u2264",
+        minAspect: "\u5BBD\u9AD8\u6BD4 \u2265",
+        maxAspect: "\u5BBD\u9AD8\u6BD4 \u2264",
+        orientation: "\u65B9\u5411 =",
+        pointer: "\u6307\u9488 =",
+        hover: "\u53EF\u60AC\u505C =",
+        platform: "\u5E73\u53F0 ="
+      };
+      Object.keys(when).forEach(function(key) {
+        if (key === "all" || key === "any") return;
+        var value = when[key];
+        if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
+        else parts.push((label[key] || key) + " " + String(value));
+      });
+      if (Array.isArray(when.all) && when.all.length) parts.push("\u5168\u90E8\u6EE1\u8DB3\uFF08" + when.all.map(whenText).join("\uFF1B") + "\uFF09");
+      if (Array.isArray(when.any) && when.any.length) parts.push("\u4EFB\u4E00\u6EE1\u8DB3\uFF08" + when.any.map(whenText).join("\uFF1B") + "\uFF09");
+      return parts.length ? parts.join(" \u4E14 ") : "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+    }
+    function displayCacheKey(display) {
+      if (!display) return "";
+      var w = Math.round(Number(display.width) || 0);
+      var h2 = Math.round(Number(display.height) || 0);
+      return w + "x" + h2 + "|" + (display.pointer || "-") + "|" + (display.hover === true ? "hover" : "nohover") + "|" + (display.platform || "-");
+    }
+    function hasVariants(view) {
+      return Boolean(view && Array.isArray(view.display) && view.display.some(function(v) {
+        return v && typeof v.component === "function";
+      }));
+    }
+    function describeFromBox(box, env) {
+      var width = Math.max(0, Math.round(Number(box && box.width || 0)));
+      var height = Math.max(0, Math.round(Number(box && box.height || 0)));
+      var e = env || {};
+      var aspect = height > 0 ? Math.round(width / height * 100) / 100 : 0;
+      var orientation = width > height ? "landscape" : width < height ? "portrait" : "square";
+      return {
+        width,
+        height,
+        aspect,
+        orientation,
+        pointer: e.pointer === "coarse" ? "coarse" : e.pointer === "none" ? "none" : "fine",
+        hover: e.hover === true,
+        platform: typeof e.platform === "string" && e.platform ? e.platform : "web",
+        safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
+      };
+    }
+    function isCompact(display) {
+      if (!display) return false;
+      return display.pointer === "coarse" || Number(display.width) < 760;
+    }
+    module2.exports = {
+      isCompact,
+      LEAF_KEYS,
+      matchWhen,
+      specificityOf,
+      resolveVariant,
+      whenText,
+      displayCacheKey,
+      hasVariants,
+      describeFromBox
+    };
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
 var grid_3x3_exports = {};
 __export(grid_3x3_exports, {
-  __iconData: () => __iconData12,
+  __iconData: () => __iconData13,
   default: () => Grid3x3
 });
-var __iconData12, Grid3x3;
+var __iconData13, Grid3x3;
 var init_grid_3x3 = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs"() {
     init_createLucideIcon();
-    __iconData12 = {
+    __iconData13 = {
       name: "grid-3x3",
       size: 24,
       node: [
@@ -9965,22 +11880,22 @@ var init_grid_3x3 = __esm({
       ],
       aliases: ["grid", "grid-3-x-3"]
     };
-    __iconData12.node;
-    Grid3x3 = createLucideIcon(__iconData12);
+    __iconData13.node;
+    Grid3x3 = createLucideIcon(__iconData13);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs
 var layout_list_exports = {};
 __export(layout_list_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData14,
   default: () => LayoutList
 });
-var __iconData13, LayoutList;
+var __iconData14, LayoutList;
 var init_layout_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData14 = {
       name: "layout-list",
       size: 24,
       node: [
@@ -9992,8 +11907,8 @@ var init_layout_list = __esm({
         ["path", { d: "M14 20h7", key: "11slyb" }]
       ]
     };
-    __iconData13.node;
-    LayoutList = createLucideIcon(__iconData13);
+    __iconData14.node;
+    LayoutList = createLucideIcon(__iconData14);
   }
 });
 
@@ -10181,6 +12096,8 @@ var require_home_cards = __commonJS({
       return jsx2.jsx("div", {
         className: "wb-root wb-home mode-" + mode,
         "data-card-mode": mode,
+        // 变体 id 由外壳裁决后传进来；宽档也写上，便于「当前命中哪一档」在本页可核对。
+        "data-wb-variant": props.variant || void 0,
         children: jsx2.jsx("div", { className: "wb-inner", children })
       });
     }
@@ -10195,6 +12112,2523 @@ var require_home_cards = __commonJS({
       MODES,
       STORE_KEY
     };
+  }
+});
+
+// packages/shell/client/home-wide.cjs
+var require_home_wide = __commonJS({
+  "packages/shell/client/home-wide.cjs"(exports2, module2) {
+    "use strict";
+    var HomeCards2 = require_home_cards();
+    function homeWide(props) {
+      return HomeCards2.homeCards(props);
+    }
+    module2.exports = { homeWide };
+  }
+});
+
+// packages/shell/client/home-categories.cjs
+var require_home_categories = __commonJS({
+  "packages/shell/client/home-categories.cjs"(exports2, module2) {
+    "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
+    function categoryTitle(cat, t, lang) {
+      var key = "cat_" + String(cat && cat.id);
+      var text = typeof t === "function" ? t(key) : key;
+      if (text && text !== key) return text;
+      return pickTitle2(cat && cat.title, lang) || String(cat && cat.id || "");
+    }
+    function homeGroups(categories, list, t, lang) {
+      var cats = Array.isArray(categories) ? categories : null;
+      if (!cats || !cats.length) return null;
+      var known = {};
+      var fallbackId = "";
+      cats.forEach(function(c) {
+        if (!c || !c.id) return;
+        known[c.id] = true;
+        if (c.fallback && !fallbackId) fallbackId = c.id;
+      });
+      if (!fallbackId) fallbackId = cats[cats.length - 1].id;
+      var bucket = {};
+      cats.forEach(function(c) {
+        if (c && c.id) bucket[c.id] = [];
+      });
+      (Array.isArray(list) ? list : []).forEach(function(a) {
+        var id = a && typeof a.category === "string" && known[a.category] ? a.category : fallbackId;
+        (bucket[id] || (bucket[id] = [])).push(a);
+      });
+      var groups = [];
+      cats.forEach(function(c) {
+        var items = bucket[c.id] || [];
+        if (!items.length) return;
+        groups.push({ id: c.id, title: categoryTitle(c, t, lang), count: items.length, items });
+      });
+      return groups;
+    }
+    function homeSection(jsx2, categories, list, opts) {
+      var groups = homeGroups(categories, list, opts.t, opts.lang);
+      if (!groups) return jsx2.jsx("div", { className: "wb-home-grid", children: list.map(opts.addonCard) });
+      return jsx2.jsx("div", {
+        className: "wb-home-cats",
+        children: groups.map(function(g) {
+          return jsx2.jsxs("section", {
+            className: "wb-home-cat",
+            children: [
+              jsx2.jsxs("div", {
+                className: "wb-home-cat-head",
+                children: [
+                  jsx2.jsx("h3", { children: pickTitle2(g.title, opts.lang) }),
+                  jsx2.jsx("span", { className: "wb-home-cat-count", children: g.count })
+                ]
+              }),
+              jsx2.jsx("div", { className: "wb-home-grid", children: g.items.map(opts.addonCard) })
+            ]
+          }, g.id);
+        })
+      });
+    }
+    module2.exports = {
+      homeGroups,
+      categoryTitle,
+      pickTitle: pickTitle2,
+      homeSection
+    };
+  }
+});
+
+// packages/shell/client/home-layout.cjs
+var require_home_layout = __commonJS({
+  "packages/shell/client/home-layout.cjs"(exports2, module2) {
+    "use strict";
+    var homeCategories = require_home_categories();
+    var MAX_PINS = 3;
+    function densityOfMode(mode) {
+      return mode === "list" || mode === "small" ? "D1" : "D2";
+    }
+    function parseIds(value) {
+      var raw = value;
+      if (typeof raw === "string") {
+        try {
+          raw = JSON.parse(raw);
+        } catch (e) {
+          raw = [];
+        }
+      }
+      if (!Array.isArray(raw)) return [];
+      var seen = {};
+      var out = [];
+      raw.forEach(function(item) {
+        var id = typeof item === "string" ? item : "";
+        if (!id || seen[id]) return;
+        seen[id] = true;
+        out.push(id);
+      });
+      return out;
+    }
+    function keyOf(item) {
+      return String(item && item.id || "");
+    }
+    function sortByOrder(list, order) {
+      var index = {};
+      parseIds(order).forEach(function(id, position) {
+        index[id] = position;
+      });
+      return list.map(function(item, position) {
+        return { item, position, rank: index[keyOf(item)] };
+      }).sort(function(a, b) {
+        var ra = a.rank === void 0 ? Infinity : a.rank;
+        var rb = b.rank === void 0 ? Infinity : b.rank;
+        return ra === rb ? a.position - b.position : ra - rb;
+      }).map(function(entry) {
+        return entry.item;
+      });
+    }
+    function moveKey(order, from, to) {
+      var list = parseIds(order);
+      if (from < 0 || to < 0 || from >= list.length || to >= list.length || from === to) return list;
+      var next = list.slice();
+      var moved = next.splice(from, 1)[0];
+      next.splice(to, 0, moved);
+      return next;
+    }
+    function togglePin(pins, id) {
+      var list = parseIds(pins);
+      var at = list.indexOf(id);
+      if (at >= 0) {
+        list.splice(at, 1);
+        return list;
+      }
+      if (list.length >= MAX_PINS) return list;
+      return list.concat([id]);
+    }
+    function applyLayout(addons, categories, options, t, lang) {
+      var list = Array.isArray(addons) ? addons.slice() : [];
+      var pins = parseIds(options && options.pins);
+      var order = parseIds(options && options.order);
+      var sorted = sortByOrder(list, order);
+      var byId = {};
+      sorted.forEach(function(item) {
+        byId[keyOf(item)] = item;
+      });
+      var pinned = pins.map(function(id) {
+        return byId[id];
+      }).filter(Boolean).slice(0, MAX_PINS);
+      var pinnedIds = {};
+      pinned.forEach(function(item) {
+        pinnedIds[keyOf(item)] = true;
+      });
+      var rest = sorted.filter(function(item) {
+        return !pinnedIds[keyOf(item)];
+      });
+      var groups = homeCategories.homeGroups(categories, rest, t, lang);
+      return {
+        pinned,
+        // 无栏目定义（或栏目全空）时给一个兜底组：CardList 只认 groups，不能再退回平铺。
+        groups: groups && groups.length ? groups : rest.length ? [{ id: "all", key: "all", title: t("title"), count: rest.length, items: rest }] : [],
+        items: rest,
+        pins: pinned.map(keyOf)
+      };
+    }
+    module2.exports = {
+      MAX_PINS,
+      densityOfMode,
+      parseIds,
+      sortByOrder,
+      moveKey,
+      togglePin,
+      applyLayout
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+var arrow_left_exports = {};
+__export(arrow_left_exports, {
+  __iconData: () => __iconData15,
+  default: () => ArrowLeft
+});
+var __iconData15, ArrowLeft;
+var init_arrow_left = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
+    init_createLucideIcon();
+    __iconData15 = {
+      name: "arrow-left",
+      size: 24,
+      node: [
+        ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
+        ["path", { d: "M19 12H5", key: "x3x0zl" }]
+      ]
+    };
+    __iconData15.node;
+    ArrowLeft = createLucideIcon(__iconData15);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs
+var search_exports = {};
+__export(search_exports, {
+  __iconData: () => __iconData16,
+  default: () => Search
+});
+var __iconData16, Search;
+var init_search = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs"() {
+    init_createLucideIcon();
+    __iconData16 = {
+      name: "search",
+      size: 24,
+      node: [
+        ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
+        ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
+      ]
+    };
+    __iconData16.node;
+    Search = createLucideIcon(__iconData16);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+var __iconData17, Ellipsis;
+var init_ellipsis = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
+    init_createLucideIcon();
+    __iconData17 = {
+      name: "ellipsis",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
+        ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
+        ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
+      ],
+      aliases: ["more-horizontal"]
+    };
+    __iconData17.node;
+    Ellipsis = createLucideIcon(__iconData17);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/more-horizontal.mjs
+var more_horizontal_exports = {};
+__export(more_horizontal_exports, {
+  default: () => Ellipsis
+});
+var init_more_horizontal = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/more-horizontal.mjs"() {
+    init_ellipsis();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pin.mjs
+var pin_exports = {};
+__export(pin_exports, {
+  __iconData: () => __iconData18,
+  default: () => Pin
+});
+var __iconData18, Pin;
+var init_pin = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pin.mjs"() {
+    init_createLucideIcon();
+    __iconData18 = {
+      name: "pin",
+      size: 24,
+      node: [
+        ["path", { d: "M12 17v5", key: "bb1du9" }],
+        [
+          "path",
+          {
+            d: "M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z",
+            key: "1nkz8b"
+          }
+        ]
+      ]
+    };
+    __iconData18.node;
+    Pin = createLucideIcon(__iconData18);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
+var check_exports = {};
+__export(check_exports, {
+  __iconData: () => __iconData19,
+  default: () => Check
+});
+var __iconData19, Check;
+var init_check = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
+    init_createLucideIcon();
+    __iconData19 = {
+      name: "check",
+      size: 24,
+      node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
+    };
+    __iconData19.node;
+    Check = createLucideIcon(__iconData19);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
+var grip_vertical_exports = {};
+__export(grip_vertical_exports, {
+  __iconData: () => __iconData20,
+  default: () => GripVertical
+});
+var __iconData20, GripVertical;
+var init_grip_vertical = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs"() {
+    init_createLucideIcon();
+    __iconData20 = {
+      name: "grip-vertical",
+      size: 24,
+      node: [
+        ["circle", { cx: "9", cy: "12", r: "1", key: "1vctgf" }],
+        ["circle", { cx: "9", cy: "5", r: "1", key: "hp0tcf" }],
+        ["circle", { cx: "9", cy: "19", r: "1", key: "fkjjf6" }],
+        ["circle", { cx: "15", cy: "12", r: "1", key: "1tmaij" }],
+        ["circle", { cx: "15", cy: "5", r: "1", key: "19l28e" }],
+        ["circle", { cx: "15", cy: "19", r: "1", key: "f4zoj3" }]
+      ]
+    };
+    __iconData20.node;
+    GripVertical = createLucideIcon(__iconData20);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
+var copy_exports = {};
+__export(copy_exports, {
+  __iconData: () => __iconData21,
+  default: () => Copy
+});
+var __iconData21, Copy;
+var init_copy = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
+    init_createLucideIcon();
+    __iconData21 = {
+      name: "copy",
+      size: 24,
+      node: [
+        ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
+        ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
+      ]
+    };
+    __iconData21.node;
+    Copy = createLucideIcon(__iconData21);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
+var x_exports = {};
+__export(x_exports, {
+  __iconData: () => __iconData22,
+  default: () => X
+});
+var __iconData22, X;
+var init_x = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
+    init_createLucideIcon();
+    __iconData22 = {
+      name: "x",
+      size: 24,
+      node: [
+        ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
+        ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
+      ]
+    };
+    __iconData22.node;
+    X = createLucideIcon(__iconData22);
+  }
+});
+
+// packages/shell/client/home-parts.cjs
+var require_home_parts = __commonJS({
+  "packages/shell/client/home-parts.cjs"(exports2, module2) {
+    "use strict";
+    var TitleText = require_title_text();
+    var ICONS = {
+      back: (init_arrow_left(), __toCommonJS(arrow_left_exports)).default,
+      search: (init_search(), __toCommonJS(search_exports)).default,
+      more: (init_more_horizontal(), __toCommonJS(more_horizontal_exports)).default,
+      pin: (init_pin(), __toCommonJS(pin_exports)).default,
+      check: (init_check(), __toCommonJS(check_exports)).default,
+      grip: (init_grip_vertical(), __toCommonJS(grip_vertical_exports)).default,
+      copy: (init_copy(), __toCommonJS(copy_exports)).default,
+      close: (init_x(), __toCommonJS(x_exports)).default
+    };
+    function topBar(h2, config) {
+      var actions = Array.isArray(config.actions) ? config.actions : [];
+      return h2("header", { className: "wbh-top" }, [
+        config.onBack ? h2("button", {
+          key: "back",
+          type: "button",
+          className: "wbh-icon-btn",
+          "aria-label": config.backLabel || "\u8FD4\u56DE",
+          title: config.backLabel || "\u8FD4\u56DE",
+          onClick: config.onBack
+        }, h2(ICONS.back, { size: 16, strokeWidth: 2, "aria-hidden": "true" })) : null,
+        h2("div", { className: "wbh-top-text", key: "text" }, [
+          h2("div", { className: "wbh-top-title", key: "t" }, TitleText.pickTitle ? TitleText.pickTitle(config.title, config.lang) : config.title),
+          config.subtitle ? h2("div", { className: "wbh-top-sub", key: "s" }, config.subtitle) : null
+        ]),
+        h2("div", { className: "wbh-top-actions", key: "actions" }, actions.map(function(action) {
+          var Icon2 = action.icon ? ICONS[action.icon] : null;
+          return h2("button", {
+            key: action.key || action.label,
+            type: "button",
+            className: "wbh-icon-btn" + (action.primary ? " primary" : ""),
+            "aria-label": action.label,
+            title: action.label,
+            "data-key": action.key,
+            onClick: action.onPress
+          }, Icon2 ? h2(Icon2, { size: 16, strokeWidth: 2, "aria-hidden": "true" }) : action.label);
+        }))
+      ]);
+    }
+    function addonButton(h2, deps, addon, density) {
+      var mod = deps.registry && deps.registry.get ? deps.registry.get(addon.id) : null;
+      var view = mod && mod.views && mod.views[0] || addon.views && addon.views[0] || null;
+      var title = deps.pickTitle(addon.title, deps.lang) || deps.pickTitle(view && view.title, deps.lang) || addon.id;
+      var dense = density === "D1";
+      return h2("button", {
+        key: addon.id,
+        type: "button",
+        className: "wbh-home-card",
+        "data-density": density,
+        "data-addon": addon.id,
+        title: addon.description ? title + " \xB7 " + addon.description : title,
+        onClick: function() {
+          deps.openAddon(addon);
+        }
+      }, [
+        h2(
+          "span",
+          { className: "wbh-home-icon", key: "icon", "aria-hidden": "true" },
+          deps.cardIcon(addon.id, deps.pickTitle(addon.title, deps.lang) || title)
+        ),
+        h2("span", { className: "wbh-home-body", key: "body" }, [
+          h2("span", { className: "wbh-home-name", key: "name" }, title),
+          !dense && addon.description ? h2("span", { className: "wbh-home-desc", key: "desc" }, addon.description) : null,
+          addon.error ? h2("span", { className: "wbh-home-error", key: "err" }, addon.error) : null
+        ]),
+        !dense && addon.version ? h2("span", { className: "wbh-home-badge", key: "v" }, "v" + addon.version) : null
+      ]);
+    }
+    function manageGrid(h2, deps) {
+      if (typeof deps.manageCards !== "function") return null;
+      var cards = deps.manageCards({
+        t: deps.t,
+        systemCard: function(key, icon, title, desc) {
+          return h2("button", {
+            key,
+            type: "button",
+            className: "wbh-home-card",
+            "data-density": "D1",
+            title: desc ? title + " \xB7 " + desc : title,
+            onClick: function() {
+              deps.go(key);
+            }
+          }, [
+            h2("span", { className: "wbh-home-icon", key: "icon", "aria-hidden": "true" }, deps.cardIcon(key, icon)),
+            h2("span", { className: "wbh-home-body", key: "body" }, [
+              h2("span", { className: "wbh-home-name", key: "name" }, title),
+              desc ? h2("span", { className: "wbh-home-desc", key: "desc" }, desc) : null
+            ])
+          ]);
+        }
+      });
+      if (!cards || !cards.length) return null;
+      return h2("section", { className: "wbh-section", "data-section": "manage" }, [
+        h2("div", { className: "wbh-section-head", key: "head" }, [
+          h2("span", { className: "wbh-section-title", key: "t" }, deps.t("manage")),
+          h2("span", { className: "wbh-section-count", key: "c" }, String(cards.length))
+        ]),
+        h2("div", { className: "wbh-home-grid compact", key: "grid" }, cards)
+      ]);
+    }
+    function emptyState(h2, React, SP, options) {
+      return h2(SP.StatePanel, {
+        h: h2,
+        React,
+        kind: options.kind || "empty",
+        prefix: "wb",
+        title: options.title,
+        description: options.description,
+        actionLabel: options.actionLabel,
+        onAction: options.onAction,
+        onRetry: options.onRetry,
+        lang: options.lang
+      });
+    }
+    module2.exports = {
+      ICONS,
+      topBar,
+      addonButton,
+      manageGrid,
+      emptyState
+    };
+  }
+});
+
+// packages/shell/client/home-narrow.cjs
+var require_home_narrow = __commonJS({
+  "packages/shell/client/home-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var HomeLayout2 = require_home_layout();
+    var HomeParts = require_home_parts();
+    var CL = require_card_list();
+    var SP = require_state_panel();
+    var PM = require_panel_host();
+    var QM = require_quick_menu();
+    var SB = require_sticky_bar();
+    function homeNarrow(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h;
+      var t = props.t;
+      var lang = props.lang;
+      var layout = HomeLayout2.applyLayout(
+        props.addons,
+        props.categories,
+        { pins: props.pins, order: props.order },
+        t,
+        lang
+      );
+      var density = HomeLayout2.densityOfMode(props.mode);
+      var arrangeS = React.useState(false);
+      var arranging = arrangeS[0], setArranging = arrangeS[1];
+      var draftS = React.useState([]);
+      var draft = draftS[0], setDraft = draftS[1];
+      var pinsS = React.useState(HomeLayout2.parseIds(props.pins));
+      var pinSet = pinsS[0], setPinSet = pinsS[1];
+      var grabbedS = React.useState(-1);
+      var grabbed = grabbedS[0], setGrabbed = grabbedS[1];
+      var menuS = React.useState(null);
+      var menu = menuS[0], setMenu = menuS[1];
+      var noteS = React.useState("");
+      var note = noteS[0], setNote = noteS[1];
+      var panelStore = React.useRef(PM.createStore());
+      var dragFrom = React.useRef(-1);
+      var noteTimer = React.useRef(null);
+      var addonRef = React.useRef(props.addons);
+      addonRef.current = props.addons;
+      function say(text) {
+        setNote(text);
+        if (noteTimer.current) clearTimeout(noteTimer.current);
+        noteTimer.current = setTimeout(function() {
+          setNote("");
+        }, 2e3);
+      }
+      React.useEffect(function() {
+        return function() {
+          if (noteTimer.current) clearTimeout(noteTimer.current);
+        };
+      }, []);
+      function enterArrange(initialIndex) {
+        var ids = layout.pinned.map(function(item) {
+          return item.id;
+        }).concat(layout.items.map(function(item) {
+          return item.id;
+        }));
+        setDraft(ids);
+        setPinSet(layout.pins.slice());
+        setGrabbed(initialIndex === void 0 ? -1 : initialIndex);
+        setArranging(true);
+        setMenu(null);
+      }
+      function cancelArrange() {
+        setArranging(false);
+        setGrabbed(-1);
+        setDraft([]);
+      }
+      function commitArrange() {
+        var pins = draft.filter(function(id) {
+          return pinSet.indexOf(id) >= 0;
+        }).slice(0, HomeLayout2.MAX_PINS);
+        setArranging(false);
+        setGrabbed(-1);
+        props.onLayoutChange({ order: draft.slice(), pins });
+        say(t("host_saved"));
+      }
+      React.useEffect(function() {
+        if (!arranging) return void 0;
+        function onKey(event) {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            cancelArrange();
+          }
+        }
+        document.addEventListener("keydown", onKey);
+        return function() {
+          document.removeEventListener("keydown", onKey);
+        };
+      }, [arranging]);
+      function openSearch() {
+        if (typeof props.Search !== "function") return;
+        panelStore.current.push({
+          id: "home-search",
+          kind: "full",
+          title: t("host_search"),
+          render: function() {
+            return jsx2.jsx(props.Search, { api: props.api, addons: addonRef.current, go: props.go, t });
+          }
+        });
+      }
+      function openMenu(event) {
+        var box = event && event.currentTarget && event.currentTarget.getBoundingClientRect ? event.currentTarget.getBoundingClientRect() : { left: 0, bottom: 48 };
+        setMenu({ x: box.left, y: box.bottom });
+      }
+      var menuItems = [
+        { key: "search", label: t("host_search"), onSelect: openSearch },
+        { key: "arrange", label: t("host_arrange"), onSelect: function() {
+          enterArrange();
+        } },
+        { key: "views", label: t("tab_views"), onSelect: function() {
+          props.go("views");
+        } }
+      ];
+      function arrangeRow(item, index) {
+        var pinned = pinSet.indexOf(item.id) >= 0;
+        var title = props.pickTitle(item.title, lang) || item.id;
+        return h2("li", {
+          key: item.id,
+          className: "wbh-sort-row",
+          role: "listitem",
+          "data-index": index,
+          "aria-grabbed": grabbed === index,
+          draggable: true,
+          onDragStart: function() {
+            dragFrom.current = index;
+          },
+          onDragOver: function(event) {
+            event.preventDefault();
+          },
+          onDrop: function(event) {
+            event.preventDefault();
+            var from = dragFrom.current;
+            dragFrom.current = -1;
+            if (from < 0 || from === index) return;
+            setDraft(HomeLayout2.moveKey(draft, from, index));
+            setGrabbed(index);
+          },
+          onDragEnd: function() {
+            dragFrom.current = -1;
+          },
+          onKeyDown: function(event) {
+            if (event.key === " ") {
+              event.preventDefault();
+              setGrabbed(grabbed === index ? -1 : index);
+              return;
+            }
+            if (event.key === "ArrowUp" && index > 0) {
+              event.preventDefault();
+              setDraft(HomeLayout2.moveKey(draft, index, index - 1));
+              setGrabbed(index - 1);
+              return;
+            }
+            if (event.key === "ArrowDown" && index < draft.length - 1) {
+              event.preventDefault();
+              setDraft(HomeLayout2.moveKey(draft, index, index + 1));
+              setGrabbed(index + 1);
+            }
+          }
+        }, [
+          h2("button", {
+            key: "handle",
+            type: "button",
+            className: "wbh-handle",
+            "aria-label": t("host_move"),
+            title: t("host_move"),
+            onClick: function() {
+              setGrabbed(index);
+            }
+          }, h2(HomeParts.ICONS.grip, { size: 16, "aria-hidden": "true" })),
+          h2("span", { className: "wbh-sort-name", key: "name" }, title),
+          h2("button", {
+            key: "pin",
+            type: "button",
+            className: "wbh-pin-btn",
+            "aria-pressed": pinned,
+            "aria-label": pinned ? t("host_unpin") : t("host_pin"),
+            title: pinned ? t("host_unpin") : t("host_pin"),
+            onClick: function() {
+              if (!pinned && pinSet.length >= HomeLayout2.MAX_PINS) {
+                say(t("host_pin_limit"));
+                return;
+              }
+              var next = pinSet.slice();
+              var at = next.indexOf(item.id);
+              if (at >= 0) next.splice(at, 1);
+              else next.push(item.id);
+              setPinSet(next);
+            }
+          }, pinned ? h2(HomeParts.ICONS.check, { size: 15, "aria-hidden": "true" }) : h2(HomeParts.ICONS.pin, { size: 15, "aria-hidden": "true" }))
+        ]);
+      }
+      function renderCard(item) {
+        return HomeParts.addonButton(h2, props, item, density);
+      }
+      var groups = [];
+      if (layout.pinned.length) {
+        groups.push({
+          key: "pinned",
+          title: t("host_pinned"),
+          count: layout.pinned.length,
+          items: layout.pinned
+        });
+      }
+      layout.groups.forEach(function(group) {
+        groups.push({
+          key: group.key || group.id,
+          title: group.title,
+          count: group.count === void 0 ? group.items.length : group.count,
+          items: group.items
+        });
+      });
+      var body;
+      if (!props.addons.length) {
+        body = HomeParts.emptyState(h2, React, SP, {
+          title: t("host_home_empty"),
+          description: t("host_home_empty_desc"),
+          actionLabel: t("host_go_plugins"),
+          onAction: function() {
+            props.go("addons");
+          },
+          lang
+        });
+      } else if (arranging) {
+        var byId = {};
+        layout.pinned.concat(layout.items).forEach(function(item) {
+          byId[item.id] = item;
+        });
+        var sortable = draft.map(function(id) {
+          return byId[id];
+        }).filter(Boolean);
+        body = h2("section", { className: "wbh-arrange", "aria-label": t("host_arrange") }, [
+          h2("p", { className: "wbh-hint", key: "hint" }, t("host_arrange_hint")),
+          h2("ol", { className: "wbh-sort", key: "list", role: "list" }, sortable.map(arrangeRow)),
+          h2(SB.StickyBar, {
+            key: "bar",
+            h: h2,
+            React,
+            actions: [
+              { key: "cancel", label: t("host_cancel"), onClick: cancelArrange },
+              { key: "done", label: t("host_arrange_done"), primary: true, onClick: commitArrange }
+            ]
+          })
+        ]);
+      } else {
+        body = h2(React.Fragment, null, [
+          h2(CL.CardList, {
+            key: "list",
+            h: h2,
+            React,
+            groups,
+            itemKeys: void 0,
+            keyOf: function(item) {
+              return item.id;
+            },
+            renderItem: renderCard,
+            density,
+            onItemClick: function(item) {
+              props.openAddon(item);
+            },
+            onItemLongPress: function(item, point) {
+              enterArrange(draftIndexOf(item.id));
+            },
+            empty: t("host_home_empty")
+          }),
+          HomeParts.manageGrid(h2, props)
+        ]);
+      }
+      function draftIndexOf(id) {
+        var ids = layout.pinned.map(function(item) {
+          return item.id;
+        }).concat(layout.items.map(function(item) {
+          return item.id;
+        }));
+        var at = ids.indexOf(id);
+        return at < 0 ? void 0 : at;
+      }
+      var header = HomeParts.topBar(h2, {
+        title: t("title"),
+        subtitle: props.CloudPill ? null : void 0,
+        actions: [
+          { key: "search", icon: "search", label: t("host_search"), onPress: openSearch },
+          { key: "more", icon: "more", label: t("host_more"), onPress: openMenu }
+        ]
+      });
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-home",
+        "data-wb-variant": props.variant,
+        children: [
+          header,
+          note ? jsx2.jsx("div", { className: "wbh-note", role: "status", children: note }) : null,
+          jsx2.jsx("div", { className: "wbh-main", id: "wbh-home-main", children: body }),
+          menu ? jsx2.jsx(QM.QuickMenu, {
+            h: h2,
+            React,
+            x: menu.x,
+            y: menu.y,
+            items: menuItems,
+            onClose: function() {
+              setMenu(null);
+            }
+          }) : null,
+          jsx2.jsx(PM.PanelHost, { h: h2, React, store: panelStore.current })
+        ]
+      });
+    }
+    module2.exports = { homeNarrow };
+  }
+});
+
+// packages/shell/client/home-compact.cjs
+var require_home_compact = __commonJS({
+  "packages/shell/client/home-compact.cjs"(exports2, module2) {
+    "use strict";
+    var HomeLayout2 = require_home_layout();
+    var HomeParts = require_home_parts();
+    var SF = require_section_fold();
+    var SP = require_state_panel();
+    var PM = require_panel_host();
+    function homeCompact(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h;
+      var t = props.t;
+      var lang = props.lang;
+      var layout = HomeLayout2.applyLayout(
+        props.addons,
+        props.categories,
+        { pins: props.pins, order: props.order },
+        t,
+        lang
+      );
+      var density = "D1";
+      var fold = SF.createSectionFold(React);
+      var panelStore = React.useRef(PM.createStore());
+      var addonRef = React.useRef(props.addons);
+      addonRef.current = props.addons;
+      function openSearch() {
+        if (typeof props.Search !== "function") return;
+        panelStore.current.push({
+          id: "home-search",
+          kind: "full",
+          title: t("host_search"),
+          render: function() {
+            return jsx2.jsx(props.Search, { api: props.api, addons: addonRef.current, go: props.go, t });
+          }
+        });
+      }
+      function openMenu() {
+        props.go("views");
+      }
+      var sections = [];
+      if (layout.pinned.length) {
+        sections.push(h2("section", { className: "wbh-section", key: "pinned", "data-section": "pinned" }, [
+          h2("div", { className: "wbh-section-head", key: "head" }, [
+            h2("span", { className: "wbh-section-title", key: "t" }, t("host_pinned")),
+            h2("span", { className: "wbh-section-count", key: "c" }, String(layout.pinned.length))
+          ]),
+          h2("div", { className: "wbh-home-grid pinned", key: "grid" }, layout.pinned.map(function(item) {
+            return HomeParts.addonButton(h2, props, item, density);
+          }))
+        ]));
+      }
+      layout.groups.forEach(function(group, index) {
+        var key = group.key || group.id;
+        var items = group.items || [];
+        sections.push(h2(fold.SectionFold, {
+          key: "cat-" + key,
+          id: "cat-" + key,
+          title: group.title,
+          count: group.count === void 0 ? items.length : group.count,
+          strategy: "first",
+          // 前两个分区默认展开：紧凑档一屏能看到两个分区就够，再多折叠省滚动。
+          defaultOpen: index < 2,
+          react: React
+        }, h2("div", { className: "wbh-home-grid" }, items.map(function(item) {
+          return HomeParts.addonButton(h2, props, item, density);
+        }))));
+      });
+      var body;
+      if (!props.addons.length) {
+        body = HomeParts.emptyState(h2, React, SP, {
+          title: t("host_home_empty"),
+          description: t("host_home_empty_desc"),
+          actionLabel: t("host_go_plugins"),
+          onAction: function() {
+            props.go("addons");
+          },
+          lang
+        });
+      } else {
+        body = h2(React.Fragment, null, sections.concat([HomeParts.manageGrid(h2, props)]));
+      }
+      var header = HomeParts.topBar(h2, {
+        title: t("title"),
+        actions: [
+          { key: "search", icon: "search", label: t("host_search"), onPress: openSearch },
+          { key: "more", icon: "more", label: t("tab_views"), onPress: openMenu }
+        ]
+      });
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-home wbh-compact",
+        "data-wb-variant": props.variant,
+        children: [
+          header,
+          jsx2.jsx("div", { className: "wbh-main", children: body }),
+          jsx2.jsx(PM.PanelHost, { h: h2, React, store: panelStore.current })
+        ]
+      });
+    }
+    module2.exports = { homeCompact };
+  }
+});
+
+// packages/shell/client/views-inventory.cjs
+var require_views_inventory = __commonJS({
+  "packages/shell/client/views-inventory.cjs"(exports2, module2) {
+    "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
+    var engine = require_display_variants();
+    var DEVICE_PRESETS = [
+      { id: "phone-portrait", label: "\u624B\u673A\u7AD6\u5C4F", width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" },
+      { id: "phone-landscape", label: "\u624B\u673A\u6A2A\u5C4F", width: 844, height: 390, pointer: "coarse", hover: false, platform: "web" },
+      { id: "phone-small", label: "\u5C0F\u5C4F\u624B\u673A", width: 320, height: 568, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-small-portrait", label: "\u5C0F\u5E73\u677F\u7AD6\u5C4F", width: 673, height: 841, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-portrait", label: "\u5E73\u677F\u7AD6\u5C4F", width: 834, height: 1112, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-landscape", label: "\u5E73\u677F\u6A2A\u5C4F", width: 1112, height: 834, pointer: "coarse", hover: false, platform: "web" },
+      { id: "split-half", label: "\u5206\u5C4F\u7A84\u6761", width: 500, height: 1200, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop", label: "\u684C\u9762", width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop-ultrawide", label: "\u8D85\u5BBD\u5C4F", width: 2560, height: 1080, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop-short", label: "\u77EE\u7A97", width: 1280, height: 520, pointer: "fine", hover: true, platform: "web" }
+    ];
+    var SEVERITY_ORDER = { error: 0, warn: 1, info: 2 };
+    function pluginKey(domainId, addonId) {
+      var fromDomain = String(domainId || "").replace(/^wb-addon-/, "");
+      return fromDomain || String(addonId || "");
+    }
+    function variantsOf(view) {
+      var decl = view && view.display;
+      if (Array.isArray(decl) && decl.length) return decl;
+      return [{ id: "default", when: { all: [] }, component: view && view.component }];
+    }
+    function normalizeDisplay(display) {
+      if (!display || typeof display !== "object") return null;
+      var width = Number(display.width);
+      var height = Number(display.height);
+      if (!isFinite(width) || !isFinite(height) || width <= 0 || height <= 0) return null;
+      var out = {
+        width: Math.round(width),
+        height: Math.round(height),
+        aspect: typeof display.aspect === "number" ? display.aspect : Math.round(width / height * 100) / 100,
+        orientation: display.orientation || (width > height ? "landscape" : width < height ? "portrait" : "square"),
+        pointer: display.pointer || "fine",
+        hover: typeof display.hover === "boolean" ? display.hover : true,
+        platform: display.platform || "web",
+        safe: display.safe || { top: 0, right: 0, bottom: 0, left: 0 }
+      };
+      if (display.id) out.id = String(display.id);
+      if (display.label) out.label = String(display.label);
+      return out;
+    }
+    function issue(code, severity, extra) {
+      var item = { code, severity };
+      if (extra) Object.keys(extra).forEach(function(key) {
+        item[key] = extra[key];
+      });
+      return item;
+    }
+    function inspectVariants(view, devices) {
+      var issues = [];
+      var list = variantsOf(view);
+      var seen = {};
+      var usable = 0;
+      var hitSet = {};
+      list.forEach(function(variant, index) {
+        var id = variant && variant.id ? String(variant.id) : "";
+        if (!id || typeof variant.component !== "function") {
+          issues.push(issue("E4", "error", { detail: "\u7B2C " + (index + 1) + " \u6761\u53D8\u4F53\u7F3A id \u6216 component\uFF0C\u89E3\u6790\u65F6\u4F1A\u88AB\u8DF3\u8FC7" }));
+          return;
+        }
+        if (seen[id]) {
+          issues.push(issue("E3", "error", { detail: "\u53D8\u4F53 id `" + id + "` \u91CD\u590D\uFF0C\u540E\u5199\u7684\u4F1A\u8986\u76D6\u5148\u5199\u7684" }));
+          return;
+        }
+        seen[id] = true;
+        usable += 1;
+        (devices || []).forEach(function(device) {
+          var resolved = engine.resolveVariant(view, device);
+          if (resolved && resolved.id === id) hitSet[id] = true;
+        });
+      });
+      if (!usable) issues.push(issue("E5", "error", { detail: "\u6CA1\u6709\u4EFB\u4F55\u53EF\u6E32\u67D3\u7684\u53D8\u4F53\uFF0C\u53EA\u80FD\u56DE\u843D view.component" }));
+      list.forEach(function(variant) {
+        var id = variant && variant.id ? String(variant.id) : "";
+        if (id && seen[id] && !hitSet[id]) {
+          issues.push(issue("W2", "warn", { detail: "\u53D8\u4F53 `" + id + "` \u5728\u8BBE\u5907\u77E9\u9635\u5185\u4ECE\u672A\u547D\u4E2D" }));
+        }
+      });
+      return { issues, variants: list, usable, hits: hitSet };
+    }
+    function buildInventory(input) {
+      var source = input || {};
+      var lang = source.lang === "en" ? "en" : "zh";
+      var domains = Array.isArray(source.domains) ? source.domains : [];
+      var addons = Array.isArray(source.addons) ? source.addons : [];
+      var slots = Array.isArray(source.slots) ? source.slots : [];
+      var contributions = Array.isArray(source.contributions) ? source.contributions : [];
+      var devices = (Array.isArray(source.devices) && source.devices.length ? source.devices : DEVICE_PRESETS).map(normalizeDisplay).filter(Boolean);
+      var current = normalizeDisplay(source.display);
+      var slotIds = {};
+      slots.forEach(function(slot) {
+        if (slot && slot.id) slotIds[String(slot.id)] = slot;
+      });
+      var hostsBySlot = {};
+      domains.forEach(function(domain) {
+        (domain && Array.isArray(domain.slotHosts) ? domain.slotHosts : []).forEach(function(slotId) {
+          hostsBySlot[String(slotId)] = (hostsBySlot[String(slotId)] || []).concat([pluginKey(domain.id)]);
+        });
+      });
+      var contribsBySlot = {};
+      contributions.forEach(function(item) {
+        if (!item || !item.slot) return;
+        var key = String(item.slot);
+        contribsBySlot[key] = (contribsBySlot[key] || []).concat([item]);
+      });
+      var addonByKey = {};
+      addons.forEach(function(addon) {
+        if (!addon || !addon.id) return;
+        addonByKey[String(addon.id)] = addon;
+        addonByKey[pluginKey(String(addon.id))] = addon;
+      });
+      var plugins = domains.map(function(domain) {
+        var key = pluginKey(domain.id);
+        var addon = addonByKey[String(domain.id)] || addonByKey[key] || null;
+        var issues = [];
+        if (!addon) issues.push(issue("I1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u57DF\uFF0C\u4F46\u5BA2\u6237\u7AEF\u6CA1\u6709\u6CE8\u518C\u540C\u540D\u63D2\u4EF6" }));
+        var serverViews = Array.isArray(domain.views) ? domain.views : [];
+        var clientViews = addon && Array.isArray(addon.views) ? addon.views : [];
+        var clientById = {};
+        clientViews.forEach(function(view) {
+          if (view && view.id) clientById[String(view.id)] = view;
+        });
+        var serverById = {};
+        serverViews.forEach(function(view) {
+          if (!view || !view.id) return;
+          if (serverById[String(view.id)]) issues.push(issue("I2", "error", { detail: "\u670D\u52A1\u7AEF\u89C6\u56FE id `" + view.id + "` \u91CD\u590D" }));
+          serverById[String(view.id)] = view;
+        });
+        var views = serverViews.map(function(serverView) {
+          var id = String(serverView.id);
+          var clientView = clientById[id] || null;
+          var viewIssues2 = [];
+          if (!clientView || typeof clientView.component !== "function") {
+            viewIssues2.push(issue("E1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u89C6\u56FE\uFF0C\u5BA2\u6237\u7AEF\u6CA1\u6709\u5BF9\u5E94\u7EC4\u4EF6\uFF0C\u70B9\u8FDB\u53BB\u662F\u7A7A\u767D" }));
+          }
+          var variants = clientView ? variantsOf(clientView) : [];
+          var inspected = clientView ? inspectVariants(clientView, devices) : { issues: [], variants: [], usable: 0, hits: {} };
+          viewIssues2 = viewIssues2.concat(inspected.issues);
+          var resolvedCurrent = clientView && current ? engine.resolveVariant(clientView, current) : null;
+          return {
+            id,
+            title: pickTitle2(serverView && serverView.title || clientView && clientView.title, lang) || id,
+            // 原始声明原样带出来：模拟器与矩阵要用真正的 component 跑解析器，不能只拿文本重造
+            raw: clientView || null,
+            hasComponent: !!(clientView && typeof clientView.component === "function"),
+            density: clientView && clientView.density ? clientView.density : null,
+            declared: !!clientView,
+            variants: variants.map(function(variant) {
+              var variantId = variant && variant.id ? String(variant.id) : "(\u65E0 id)";
+              return {
+                id: variantId,
+                when: variant && variant.when || null,
+                whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
+                unsupported: !!(variant && variant.unsupported),
+                ok: !!(variant && variant.id && typeof variant.component === "function"),
+                hits: (function() {
+                  var acc = [];
+                  devices.forEach(function(device) {
+                    var resolved = clientView ? engine.resolveVariant(clientView, device) : null;
+                    if (resolved && resolved.id === variantId) acc.push(device.id || device.width + "x" + device.height);
+                  });
+                  return acc;
+                })()
+              };
+            }),
+            current: resolvedCurrent ? resolvedCurrent.id : null,
+            issues: viewIssues2
+          };
+        });
+        clientViews.forEach(function(clientView) {
+          if (!clientView || !clientView.id) return;
+          if (!serverById[String(clientView.id)]) {
+            issues.push(issue("E2", "warn", { detail: "\u5BA2\u6237\u7AEF\u6CE8\u518C\u4E86\u89C6\u56FE `" + clientView.id + "`\uFF0C\u670D\u52A1\u7AEF\u6CA1\u6709\u58F0\u660E\uFF1A\u9996\u9875\u4E0D\u4F1A\u6709\u5361\u7247" }));
+          }
+        });
+        if (!serverViews.length && !clientViews.length) issues.push(issue("I3", "info", { detail: "\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u4EFB\u4F55\u89C6\u56FE" }));
+        var declaredSlots = Array.isArray(domain.slots) ? domain.slots.map(String) : [];
+        var slotHosts = Array.isArray(domain.slotHosts) ? domain.slotHosts.map(String) : [];
+        declaredSlots.forEach(function(slotId) {
+          if (!slotIds[slotId]) issues.push(issue("E6", "error", { detail: "\u8D21\u732E\u7684\u63D2\u69FD `" + slotId + "` \u4E0D\u5728\u5BBF\u4E3B\u76EE\u5F55\uFF0C\u6C38\u4E0D\u663E\u793A" }));
+          var full = slotIds[slotId] && slotIds[slotId].full ? String(slotIds[slotId].full) : slotId;
+          if (slotIds[slotId] && !hostsBySlot[full] && !hostsBySlot[slotId]) {
+            issues.push(issue("W1", "warn", { detail: "\u63D2\u69FD `" + slotId + "` \u6CA1\u6709\u5C5E\u4E3B\u58F0\u660E slotHosts\uFF0C\u8D21\u732E\u65E0\u5904\u843D\u811A" }));
+          }
+        });
+        slotHosts.forEach(function(slotId) {
+          if (slotIds[slotId] && !(contribsBySlot[slotId] || []).length) {
+            issues.push(issue("W3", "info", { detail: "\u58F0\u660E\u4E86\u843D\u70B9 `" + slotId + "`\uFF0C\u4F46\u76EE\u524D\u6CA1\u6709\u4EFB\u4F55\u63D2\u4EF6\u5411\u5B83\u8D21\u732E" }));
+          }
+        });
+        var viewIssues = views.reduce(function(acc, view) {
+          return acc.concat(view.issues);
+        }, []);
+        return {
+          key,
+          domainId: domain.id || "",
+          title: pickTitle2(domain && domain.title || addon && addon.title, lang) || key,
+          version: domain && domain.version || addon && addon.version || "",
+          enabled: domain.enabled !== false,
+          error: domain.error || "",
+          views,
+          serverViews: serverViews.length,
+          clientViews: clientViews.length,
+          slots: declaredSlots,
+          slotHosts,
+          contributions: [].concat.apply([], declaredSlots.map(function(slotId) {
+            return contribsBySlot[slotId] || [];
+          })).map(function(item) {
+            return { slot: item.slot, id: item.id, addonId: item.addonId, order: item.order, ok: item.ok !== false, error: item.error || "" };
+          }),
+          issues: issues.concat(viewIssues)
+        };
+      });
+      var totals = { plugins: plugins.length, views: 0, variants: 0, error: 0, warn: 0, info: 0 };
+      plugins.forEach(function(plugin) {
+        totals.views += plugin.views.length;
+        plugin.views.forEach(function(view) {
+          totals.variants += view.variants.length;
+        });
+        plugin.issues.forEach(function(item) {
+          totals[item.severity] += 1;
+        });
+        if (!plugin.enabled) totals.disabled = (totals.disabled || 0) + 1;
+      });
+      return {
+        plugins,
+        slots: slots.map(function(slot) {
+          var id = slot && slot.id ? String(slot.id) : "";
+          return {
+            id,
+            title: pickTitle2(slot && slot.title, lang) || id,
+            hosts: hostsBySlot[id] || [],
+            contributions: (contribsBySlot[id] || []).map(function(item) {
+              return { slot: item.slot, id: item.id, addonId: item.addonId, ok: item.ok !== false, error: item.error || "" };
+            })
+          };
+        }),
+        devices,
+        current,
+        totals
+      };
+    }
+    function simulateView(view, display) {
+      var fact = normalizeDisplay(display);
+      if (!fact) return { id: "default", specificity: -1, reason: "no-display", unsupported: false, whenText: "" };
+      var resolved = engine.resolveVariant(view, fact);
+      var variant = resolved && resolved.variant ? resolved.variant : null;
+      return {
+        id: resolved ? resolved.id : "default",
+        specificity: resolved ? resolved.specificity : -1,
+        reason: resolved ? resolved.reason : "no-match",
+        unsupported: !!(resolved && resolved.unsupported),
+        whenText: variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
+        display: fact
+      };
+    }
+    function collectIssues(inventory, severity) {
+      var out = [];
+      (inventory && inventory.plugins ? inventory.plugins : []).forEach(function(plugin) {
+        plugin.issues.forEach(function(item) {
+          if (severity && item.severity !== severity) return;
+          out.push(Object.assign({ plugin: plugin.key, title: plugin.title }, item));
+        });
+      });
+      out.sort(function(a, b) {
+        var sa = SEVERITY_ORDER[a.severity] === void 0 ? 9 : SEVERITY_ORDER[a.severity];
+        var sb = SEVERITY_ORDER[b.severity] === void 0 ? 9 : SEVERITY_ORDER[b.severity];
+        return sa !== sb ? sa - sb : String(a.plugin).localeCompare(String(b.plugin));
+      });
+      return out;
+    }
+    function summaryText(totals) {
+      var t = totals || {};
+      return (t.error || 0) + " \u9519\u8BEF / " + (t.warn || 0) + " \u8B66\u544A / " + (t.info || 0) + " \u63D0\u793A";
+    }
+    module2.exports = {
+      DEVICE_PRESETS,
+      pluginKey,
+      variantsOf,
+      normalizeDisplay,
+      inspectVariants,
+      buildInventory,
+      simulateView,
+      collectIssues,
+      summaryText
+    };
+  }
+});
+
+// packages/shell/client/views-parts.cjs
+var require_views_parts = __commonJS({
+  "packages/shell/client/views-parts.cjs"(exports2, module2) {
+    "use strict";
+    var engine = require_display_variants();
+    function severityOf(issue) {
+      return issue && issue.severity ? issue.severity : "info";
+    }
+    function countBy(issues, severity) {
+      return (issues || []).filter(function(item) {
+        return severityOf(item) === severity;
+      }).length;
+    }
+    function label(value) {
+      if (!value) return "";
+      if (typeof value === "string") return value;
+      return value.zh || value.en || "";
+    }
+    function pluginTitle(plugin, lang, pickTitle2) {
+      return pickTitle2(plugin.title, lang) || plugin.key;
+    }
+    function domainGroups(model, lang, pickTitle2) {
+      var order = [];
+      var byKey = {};
+      (model.plugins || []).forEach(function(plugin) {
+        var key = plugin.domainId || "unknown";
+        var group = byKey[key];
+        if (!group) {
+          group = { key, title: key, plugins: [], views: 0, errors: 0, warns: 0 };
+          byKey[key] = group;
+          order.push(group);
+        }
+        group.plugins.push(plugin);
+        group.views += plugin.views.length;
+        group.errors += countBy(plugin.issues, "error");
+        group.warns += countBy(plugin.issues, "warn");
+      });
+      return order.map(function(group) {
+        return {
+          key: group.key,
+          title: group.title,
+          count: group.views,
+          errors: group.errors,
+          warns: group.warns,
+          rows: rowsOf(group.plugins, lang, pickTitle2)
+        };
+      });
+    }
+    function rowsOf(plugins, lang, pickTitle2) {
+      var rows = [];
+      (plugins || []).forEach(function(plugin) {
+        plugin.views.forEach(function(view) {
+          rows.push({
+            key: plugin.key + "/" + view.id,
+            id: view.id,
+            title: label(view.title),
+            pluginKey: plugin.key,
+            pluginTitle: pluginTitle(plugin, lang, pickTitle2),
+            variants: view.variants.length,
+            density: view.density || "",
+            current: view.current || "",
+            errors: countBy(view.issues, "error") + countBy(plugin.issues, "error"),
+            warns: countBy(view.issues, "warn") + countBy(plugin.issues, "warn"),
+            raw: view
+          });
+        });
+      });
+      return rows;
+    }
+    function matchesQuery(row, query, issuesOnly) {
+      if (issuesOnly && !row.errors && !row.warns) return false;
+      if (!query) return true;
+      var q = String(query).toLowerCase();
+      var titlePart = row.title;
+      return (row.id + " " + titlePart + " " + row.pluginTitle + " " + row.current).toLowerCase().indexOf(q) >= 0;
+    }
+    function preview(value, max) {
+      var text = String(value === void 0 || value === null ? "" : value);
+      if (text.length <= max) return text;
+      return text.slice(0, Math.max(1, max - 1)) + "\u2026";
+    }
+    function issuesList(h2, deps) {
+      var issues = deps.issues || [];
+      if (!issues.length) return h2("div", { className: "wbvi-empty" }, deps.t("views_no_issues"));
+      return h2("div", { className: "wbh-panel-stack" }, issues.map(function(item, index) {
+        var tone = severityOf(item) === "error" ? "danger" : severityOf(item) === "warn" ? "warn" : "";
+        return h2("div", { key: (item.code || "issue") + index, className: "wbvi-issue", title: item.detail || "" }, [
+          h2("span", { key: "c", className: "wbh-badge", "data-tone": tone }, item.code || "info"),
+          h2(
+            "span",
+            { key: "d", className: "wbvi-grow", style: { whiteSpace: "normal" } },
+            (deps.pickTitle(item.title, deps.lang) || item.plugin || "") + "\uFF1A" + (item.detail || "")
+          )
+        ]);
+      }));
+    }
+    function variantsList(h2, deps) {
+      var view = deps.view;
+      var nodes = [
+        h2("div", { key: "head", className: "wbh-panel-stack" }, [
+          h2("div", { key: "id", className: "wbvi-mono" }, view.id),
+          h2("div", { key: "cur", className: "wbvi-mono" }, deps.t("views_current") + " " + (view.current || "\u2014"))
+        ])
+      ];
+      nodes.push(h2("div", { key: "list", className: "wbh-panel-stack" }, view.variants.map(function(variant, index) {
+        return h2("div", {
+          key: variant.id + index,
+          className: "wbvi-variant",
+          "data-hit": String(variant.id === view.current),
+          "data-ok": String(variant.ok)
+        }, [
+          h2("div", { key: "h", style: { display: "flex", alignItems: "center", gap: 6 } }, [
+            h2("span", { key: "i", style: { fontWeight: 600 } }, variant.id),
+            variant.unsupported ? h2("span", { key: "u", className: "wbvi-tag warn" }, deps.t("views_unsupported")) : null,
+            h2("span", { key: "g", className: "wbvi-grow" }),
+            variant.hits && variant.hits.length ? h2("span", { key: "hit", className: "wbvi-tag", title: variant.hits.join("\u3001") }, variant.hits.length + " " + deps.t("views_hits")) : h2("span", { key: "never", className: "wbvi-tag warn" }, deps.t("views_never_hit"))
+          ]),
+          h2("div", { key: "w", className: "wbvi-mono", title: variant.whenText, style: { whiteSpace: "normal" } }, preview(variant.whenText, 80))
+        ]);
+      })));
+      nodes.push(h2("div", { key: "matrix-title", className: "wbvi-note" }, deps.t("views_matrix")));
+      if (deps.matrix === "table") {
+        nodes.push(h2("div", { key: "matrix", className: "wbvi-matrix" }, h2("table", null, [
+          h2("thead", { key: "th" }, h2("tr", null, [
+            h2("th", { key: "d" }, deps.t("views_col_device")),
+            h2("th", { key: "s" }, deps.t("views_col_size")),
+            h2("th", { key: "r" }, deps.t("views_col_result"))
+          ])),
+          h2("tbody", { key: "tb" }, (deps.devices || []).map(function(device) {
+            var resolved = view.raw ? engine.resolveVariant(view.raw, device) : null;
+            return h2("tr", { key: device.id }, [
+              h2("td", { key: "d", className: "mono" }, device.label || device.id),
+              h2("td", { key: "s", className: "mono" }, device.width + "\xD7" + device.height),
+              h2("td", { key: "r", className: "mono " + (resolved && resolved.id !== "default" ? "hit" : "") }, resolved ? resolved.id : "\u2014")
+            ]);
+          }))
+        ])));
+        return nodes;
+      }
+      nodes.push(h2("div", { key: "matrix", className: "wbvi-matrix" }, (deps.devices || []).map(function(device) {
+        var resolved = view.raw ? engine.resolveVariant(view.raw, device) : null;
+        var hit = resolved && resolved.id !== "default";
+        return h2("div", { key: device.id, className: "wbvi-hit", "data-hit": String(!!hit) }, [
+          h2("span", { key: "d", className: "wbvi-hit-name" }, (device.label || device.id) + " \xB7 " + device.width + "\xD7" + device.height),
+          h2("span", { key: "r", className: "wbvi-mono" }, resolved ? resolved.id : "\u2014")
+        ]);
+      })));
+      return nodes;
+    }
+    function simulator(h2, deps) {
+      var view = deps.view;
+      var fact = deps.fact;
+      var result = view.raw ? require_views_inventory().simulateView(view.raw, fact) : { id: "\u2014", specificity: 0, reason: "no-view", whenText: "\u2014" };
+      var options = [{ id: "", label: deps.t("views_use_current") }].concat((deps.devices || []).map(function(item) {
+        return { id: item.id, label: (item.label || item.id) + " \xB7 " + item.width + "\xD7" + item.height };
+      }));
+      var rows = [
+        ["display.width \xD7 height", fact ? fact.width + " \xD7 " + fact.height : "\u2014"],
+        ["orientation", fact ? fact.orientation : "\u2014"],
+        ["pointer / hover", fact ? fact.pointer + " / " + String(fact.hover) : "\u2014"],
+        ["platform", fact ? fact.platform : "\u2014"],
+        [deps.t("views_sim_result"), result.id],
+        [deps.t("views_sim_specificity"), String(result.specificity)],
+        [deps.t("views_sim_reason"), result.reason],
+        [deps.t("views_sim_when"), result.whenText]
+      ];
+      return [
+        h2("label", { key: "dev", className: "wbvi-field" }, [
+          h2("span", { key: "l" }, deps.t("views_sim_device")),
+          h2(deps.Select, {
+            key: "s",
+            value: deps.device,
+            onChange: function(event) {
+              deps.onDevice(event.target.value);
+            }
+          }, options.map(function(item) {
+            return h2("option", { key: item.id, value: item.id }, item.label);
+          }))
+        ]),
+        h2("div", { key: "rows", className: "wbh-panel-stack" }, rows.map(function(row) {
+          return h2("div", { key: row[0], style: { display: "flex", gap: 8, fontSize: 12 } }, [
+            h2("span", { key: "k", style: { color: "var(--wb-muted)", flex: "0 0 46%" } }, row[0]),
+            h2("span", { key: "v", className: "wbvi-mono", style: { whiteSpace: "normal" } }, row[1])
+          ]);
+        })),
+        h2("div", { key: "note", className: "wbvi-note" }, deps.t("views_sim_note"))
+      ];
+    }
+    function slotsList(h2, deps) {
+      return h2("div", { className: "wbh-panel-stack" }, (deps.model.slots || []).map(function(slot) {
+        var plugin = deps.plugin;
+        var declared = plugin && (plugin.slots.indexOf(slot.id) >= 0 || plugin.slotHosts.indexOf(slot.id) >= 0);
+        return h2("div", { key: slot.id, className: "wbvi-variant", "data-ok": String(!!declared) }, [
+          h2("div", { key: "t", style: { display: "flex", gap: 6, alignItems: "center" } }, [
+            h2("span", { key: "id", className: "wbvi-mono" }, slot.id),
+            h2("span", { key: "n", className: "wbvi-grow" }, label(slot.title))
+          ]),
+          h2("div", { key: "h", className: "wbvi-mono", style: { whiteSpace: "normal" } }, deps.t("views_slot_hosts") + "\uFF1A" + (slot.hosts.join("\u3001") || "\u2014")),
+          h2("div", { key: "c", className: "wbvi-mono", style: { whiteSpace: "normal" } }, deps.t("views_slot_contribs") + "\uFF1A" + (slot.contributions.map(function(item) {
+            return item.addonId + "/" + item.id;
+          }).join("\u3001") || "\u2014"))
+        ]);
+      }));
+    }
+    function pathOf() {
+      return { ok: false, reason: "missing-path-field" };
+    }
+    module2.exports = {
+      severityOf,
+      countBy,
+      label,
+      pluginTitle,
+      domainGroups,
+      rowsOf,
+      matchesQuery,
+      issuesList,
+      variantsList,
+      simulator,
+      slotsList,
+      pathOf
+    };
+  }
+});
+
+// packages/shell/client/views-wide.cjs
+var require_views_wide = __commonJS({
+  "packages/shell/client/views-wide.cjs"(exports2, module2) {
+    "use strict";
+    var Parts = require_views_parts();
+    var DS = require_dropdown_select();
+    function viewsWide(props) {
+      var jsx2 = props.jsx;
+      var h2 = props.h;
+      var t = props.t;
+      var lang = props.lang;
+      var model = props.model;
+      var view = props.view;
+      var patch = props.patch;
+      var plugins = model.plugins;
+      var selectedPlugin = null;
+      plugins.forEach(function(plugin) {
+        if (plugin.key === view.plugin) selectedPlugin = plugin;
+      });
+      var selectedView = null;
+      if (selectedPlugin) {
+        selectedPlugin.views.forEach(function(item) {
+          if (item.id === view.view) selectedView = item;
+        });
+      }
+      function pick(pluginKey, viewId) {
+        patch({ plugin: pluginKey, view: viewId || "", tab: "variants" });
+      }
+      var list = h2("div", { className: "wbvi-pane" }, [
+        h2("div", { className: "wbvi-pane-h", key: "h" }, [
+          h2("span", { key: "t" }, t("views_pane_plugins")),
+          h2("span", { className: "wbvi-mono", key: "c" }, String(plugins.length))
+        ]),
+        h2("div", { className: "wbvi-pane-b", key: "b" }, plugins.map(function(plugin) {
+          var errs = Parts.countBy(plugin.issues, "error");
+          var warns = Parts.countBy(plugin.issues, "warn");
+          var tone = errs ? "err" : warns ? "warn" : "ok";
+          return h2("button", {
+            key: plugin.key,
+            type: "button",
+            className: "wbvi-item",
+            "aria-current": plugin.key === view.plugin,
+            onClick: function() {
+              pick(plugin.key, "");
+            },
+            title: plugin.domainId + " \xB7 " + plugin.version
+          }, [
+            h2("span", { className: "wbvi-dot " + tone, key: "d" }),
+            h2("span", { className: "wbvi-grow", key: "n" }, Parts.pluginTitle(plugin, lang, props.pickTitle)),
+            h2("small", { key: "v" }, plugin.views.length + " " + t("views_stat_views"))
+          ]);
+        }))
+      ]);
+      var middle = null;
+      if (selectedPlugin) {
+        middle = h2("div", { className: "wbvi-pane" }, [
+          h2("div", { className: "wbvi-pane-h", key: "h" }, [
+            h2("span", { key: "t" }, Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) + " \xB7 " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
+            h2("span", { className: "wbvi-mono", key: "v" }, selectedPlugin.domainId + " " + selectedPlugin.version)
+          ]),
+          h2("div", { className: "wbvi-pane-b", key: "b", style: { padding: 0 } }, [
+            h2("table", { className: "wbvi-table", key: "tb" }, [
+              h2("thead", { key: "th" }, h2("tr", null, [
+                h2("th", { key: "id" }, t("views_col_view")),
+                h2("th", { key: "t" }, t("views_col_title")),
+                h2("th", { key: "n" }, t("views_col_variants")),
+                h2("th", { key: "r" }, t("views_col_result")),
+                h2("th", { key: "i" }, t("views_col_issues"))
+              ])),
+              h2("tbody", { key: "tbody" }, selectedPlugin.views.map(function(item) {
+                var errs = Parts.countBy(item.issues, "error");
+                var warns = Parts.countBy(item.issues, "warn");
+                return h2("tr", { key: item.id, className: "wbvi-row", "aria-current": item.id === view.view, onClick: function() {
+                  pick(selectedPlugin.key, item.id);
+                } }, [
+                  h2("td", { key: "id" }, h2("span", { className: "wbvi-mono" }, item.id)),
+                  h2("td", { key: "t" }, Parts.label(item.title)),
+                  h2("td", { key: "n" }, [
+                    h2("span", { className: "wbvi-tag", key: "c" }, String(item.variants.length)),
+                    item.density ? h2("span", { className: "wbvi-tag", key: "d" }, item.density) : null
+                  ]),
+                  h2("td", { key: "r" }, h2("span", { className: "wbvi-mono" }, item.current || "\u2014")),
+                  h2("td", { key: "i" }, [
+                    errs ? h2("span", { className: "wbvi-tag err", key: "e" }, String(errs)) : null,
+                    warns ? h2("span", { className: "wbvi-tag warn", key: "w" }, String(warns)) : null
+                  ])
+                ]);
+              }))
+            ]),
+            !selectedPlugin.views.length ? h2("div", { className: "wbvi-empty", key: "empty" }, t("views_no_views")) : null
+          ])
+        ]);
+      } else {
+        middle = h2("div", { className: "wbvi-pane" }, h2("div", { className: "wbvi-empty" }, t("views_pick_plugin")));
+      }
+      var side = h2("div", { className: "wbvi-pane side" }, [
+        h2("div", { className: "wbvi-pane-h", key: "h" }, [
+          h2("div", { className: "wbvi-tabs", key: "tabs" }, ["variants", "simulate", "slots", "issues"].map(function(id) {
+            return h2("button", {
+              key: id,
+              type: "button",
+              className: "wbvi-item",
+              style: { padding: "2px 8px", fontSize: 12 },
+              "aria-current": view.tab === id,
+              onClick: function() {
+                patch({ tab: id });
+              }
+            }, t("views_tab_" + id));
+          })),
+          h2("span", { className: "wbvi-mono", key: "s" }, require_views_inventory().summaryText(model.totals))
+        ]),
+        h2("div", { className: "wbvi-pane-b", key: "b", style: { padding: "8px 10px" } }, sideBody())
+      ]);
+      function sideBody() {
+        if (view.tab === "issues") {
+          return [
+            h2("label", { key: "f", className: "wbvi-field", style: { flexDirection: "row", alignItems: "center", gap: 6, padding: "0 0 6px" } }, [
+              h2("input", { type: "checkbox", key: "c", checked: view.issuesOnly, onChange: function(event) {
+                patch({ issuesOnly: event.target.checked });
+              } }),
+              h2("span", { key: "l" }, t("views_errors_only"))
+            ]),
+            Parts.issuesList(h2, {
+              issues: props.shownIssues,
+              t,
+              lang,
+              pickTitle: props.pickTitle
+            })
+          ];
+        }
+        if (view.tab === "slots") {
+          return Parts.slotsList(h2, { model, plugin: selectedPlugin, t });
+        }
+        if (!selectedView) return h2("div", { className: "wbvi-empty" }, t("views_pick_view"));
+        if (view.tab === "simulate") {
+          return Parts.simulator(h2, {
+            h: h2,
+            Select: DS.Select,
+            t,
+            view: selectedView,
+            devices: model.devices,
+            device: view.device,
+            fact: props.fact,
+            onDevice: function(value) {
+              patch({ device: value });
+            }
+          });
+        }
+        return Parts.variantsList(h2, {
+          h: h2,
+          t,
+          view: selectedView,
+          devices: model.devices,
+          matrix: "table"
+        });
+      }
+      return h2("div", { className: "wbvi", "data-wb-variant": props.variant }, [
+        props.head ? h2("div", { key: "head" }, props.head(t("tab_views"), t("views_desc"))) : null,
+        h2("div", { className: "wbvi-bar", key: "bar" }, [
+          h2("span", { className: "wbvi-chip err", key: "e" }, t("views_stat_error") + " " + Parts.countBy(props.issues, "error")),
+          h2("span", { className: "wbvi-chip warn", key: "w" }, t("views_stat_warn") + " " + Parts.countBy(props.issues, "warn")),
+          h2("span", { className: "wbvi-chip", key: "p" }, t("views_stat_plugins") + " " + model.totals.plugins),
+          h2("span", { className: "wbvi-chip", key: "v" }, t("views_stat_views") + " " + model.totals.views),
+          h2("span", { className: "wbvi-chip", key: "n" }, t("views_stat_variants") + " " + model.totals.variants),
+          h2("span", { className: "wbvi-grow", key: "g" }),
+          model.current ? h2("span", { className: "wbvi-chip", key: "c" }, t("views_current_device") + " " + model.current.width + "\xD7" + model.current.height) : h2("span", { className: "wbvi-chip warn", key: "c2" }, t("views_no_display"))
+        ]),
+        h2("div", { className: "wbvi-body", key: "body" }, [list, middle, side])
+      ]);
+    }
+    module2.exports = { viewsWide };
+  }
+});
+
+// packages/shell/client/views-list.cjs
+var require_views_list = __commonJS({
+  "packages/shell/client/views-list.cjs"(exports2, module2) {
+    "use strict";
+    var Parts = require_views_parts();
+    var HomeParts = require_home_parts();
+    var G = require_gestures();
+    var QM = require_quick_menu();
+    var SF = require_section_fold();
+    var SP = require_state_panel();
+    var DS = require_dropdown_select();
+    var Clipboard = require_clipboard();
+    var PM = require_panel_host();
+    var Inventory = require_views_inventory();
+    function ViewRow(props) {
+      var h2 = props.h;
+      var cfg = props.config || {};
+      var t = props.t;
+      var row = props.row;
+      var lp = G.useLongPress(props.React, {
+        onLongPress: function(point) {
+          props.onLongPress(point, row);
+        }
+      });
+      function onContext(event) {
+        if (event.preventDefault) event.preventDefault();
+        var touch = event.touches && event.touches[0] || event;
+        props.onLongPress({ x: touch.clientX || 0, y: touch.clientY || 0 }, row);
+      }
+      var badges = [h2("span", { className: "wbh-badge", key: "n" }, row.variants + " " + t("views_stat_variants"))];
+      if (row.density) badges.push(h2("span", { className: "wbh-badge", key: "d" }, row.density));
+      if (row.current) badges.push(h2("span", { className: "wbh-badge", key: "c", "data-tone": "ok" }, row.current));
+      if (row.errors) badges.push(h2("span", { className: "wbh-badge", key: "e", "data-tone": "danger" }, "E " + row.errors));
+      if (row.warns) badges.push(h2("span", { className: "wbh-badge", key: "w", "data-tone": "warn" }, "W " + row.warns));
+      return h2("button", Object.assign({
+        type: "button",
+        className: "wbh-row",
+        "data-view-row": row.id,
+        "data-wb-variant-value": row.current,
+        onClick: function() {
+          if (lp.consume()) return;
+          props.onOpen(row);
+        },
+        onContextMenu: onContext
+      }, lp.handlers), [
+        h2("span", { className: "wbh-row-main", key: "main" }, [
+          cfg.showTitle ? h2("span", { className: "wbh-row-title", key: "title" }, row.id) : null,
+          h2("span", { className: "wbh-mono", key: "id" }, row.id),
+          h2("span", { className: "wbh-badges", key: "badges" }, badges)
+        ])
+      ]);
+    }
+    function ViewsList(props) {
+      var cfg = props.config || {};
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h;
+      var t = props.t;
+      var lang = props.lang;
+      var model = props.model;
+      var view = props.view;
+      var patch = props.patch;
+      var fold = SF.createSectionFold(React);
+      var liveView = React.useRef(view);
+      liveView.current = view;
+      var liveModel = React.useRef(model);
+      liveModel.current = model;
+      var notice = React.useState("");
+      var noticeText = notice[0];
+      var setNotice = notice[1];
+      var timer = React.useRef(null);
+      React.useEffect(function() {
+        return function() {
+          if (timer.current) clearTimeout(timer.current);
+        };
+      }, []);
+      function flash(text) {
+        setNotice(text);
+        if (timer.current) clearTimeout(timer.current);
+        timer.current = setTimeout(function() {
+          setNotice("");
+        }, 2e3);
+      }
+      var menuState = React.useState(null);
+      var menu = menuState[0];
+      var setMenu = menuState[1];
+      var groups = Parts.domainGroups(model, lang, props.pickTitle);
+      var filtered = groups.map(function(group) {
+        return Object.assign({}, group, {
+          rows: group.rows.filter(function(row) {
+            return Parts.matchesQuery(row, view.query, view.issuesOnly);
+          })
+        });
+      }).filter(function(group) {
+        return group.rows.length > 0;
+      });
+      function openDetail(row) {
+        var plugin = null;
+        model.plugins.forEach(function(item) {
+          if (item.key === row.pluginKey) plugin = item;
+        });
+        var target = row.raw;
+        var current = { plugin, row, target };
+        function render() {
+          var live = liveView.current;
+          var latestModel = liveModel.current;
+          var currentDevice = null;
+          if (live.device) latestModel.devices.forEach(function(item) {
+            if (item.id === live.device) currentDevice = item;
+          });
+          var fact = currentDevice || latestModel.current;
+          return h2("div", { className: "wbh-panel-stack" }, [
+            h2("div", { key: "meta", className: "wbvi-mono" }, [
+              h2("div", { key: "p" }, (plugin ? Parts.pluginTitle(plugin, lang, props.pickTitle) : row.pluginKey) + " \xB7 " + (plugin && plugin.enabled ? t("views_enabled") : t("views_disabled"))),
+              h2("div", { key: "d" }, plugin ? plugin.domainId + " " + plugin.version : "")
+            ]),
+            h2(fold.SectionFold, {
+              key: "variants",
+              id: "view-variants",
+              title: t("views_tab_variants"),
+              count: target.variants.length,
+              defaultOpen: true,
+              react: React
+            }, h2("div", { className: "wbh-panel-stack" }, Parts.variantsList(h2, {
+              h: h2,
+              t,
+              view: target,
+              devices: latestModel.devices
+            }))),
+            h2(fold.SectionFold, {
+              key: "simulate",
+              id: "view-simulate",
+              title: t("views_tab_simulate"),
+              react: React
+            }, h2("div", { className: "wbh-panel-stack" }, Parts.simulator(h2, {
+              h: h2,
+              Select: DS.Select,
+              t,
+              view: target,
+              devices: latestModel.devices,
+              device: live.device,
+              fact,
+              onDevice: function(value) {
+                patch({ device: value });
+              }
+            }))),
+            h2(fold.SectionFold, {
+              key: "slots",
+              id: "view-slots",
+              title: t("views_tab_slots"),
+              react: React
+            }, Parts.slotsList(h2, { model: latestModel, plugin, t })),
+            h2(fold.SectionFold, {
+              key: "issues",
+              id: "view-issues",
+              title: t("views_tab_issues"),
+              count: (target.issues || []).length + (plugin && plugin.issues || []).length,
+              react: React
+            }, Parts.issuesList(h2, {
+              issues: (target.issues || []).concat(plugin && plugin.issues || []),
+              t,
+              lang,
+              pickTitle: props.pickTitle
+            }))
+          ]);
+        }
+        props.panels.push({ id: "view-" + row.key, kind: "full", title: row.id, subtitle: row.pluginTitle, render });
+      }
+      function openOverview() {
+        props.panels.push({
+          id: "views-overview",
+          kind: "bottom",
+          title: t("views_overview"),
+          render: function() {
+            var latest = liveModel.current;
+            return h2("div", { className: "wbh-panel-stack" }, [
+              h2("div", { key: "sum", className: "wbvi-mono" }, Inventory.summaryText(latest.totals)),
+              h2("div", { key: "dev", className: "wbvi-mono" }, latest.current ? t("views_current_device") + " " + latest.current.width + "\xD7" + latest.current.height : t("views_no_display")),
+              h2("div", { key: "note", className: "wbvi-note" }, t("views_sim_note"))
+            ]);
+          }
+        });
+      }
+      function copyId(row) {
+        Clipboard.copyText(row.id).then(function(ok) {
+          flash(ok ? t("host_copied") + " " + row.id : t("host_copy_failed"));
+        });
+      }
+      function menuItems() {
+        if (!menu) return [];
+        return [
+          {
+            key: "copy-id",
+            label: t("host_copy_view_id"),
+            icon: function() {
+              return h2(HomeParts.ICONS.copy, { size: 14, "aria-hidden": "true" });
+            },
+            onSelect: function() {
+              copyId(menu.row);
+            }
+          },
+          {
+            key: "copy-path",
+            label: t("host_copy_path"),
+            icon: function() {
+              return h2(HomeParts.ICONS.copy, { size: 14, "aria-hidden": "true" });
+            },
+            onSelect: function() {
+              var path = Parts.pathOf(menu.row);
+              flash(path.ok ? path.value : t("host_path_missing"));
+            }
+          },
+          {
+            key: "detail",
+            label: t("views_open_detail"),
+            icon: function() {
+              return h2(HomeParts.ICONS.more, { size: 14, "aria-hidden": "true" });
+            },
+            onSelect: function() {
+              openDetail(menu.row);
+            }
+          }
+        ];
+      }
+      function topActions() {
+        return [
+          { key: "search", icon: "search", label: t("host_search"), onPress: function() {
+            patch({ searchOpen: !view.searchOpen });
+          } },
+          { key: "more", icon: "more", label: t("host_more"), onPress: function(event) {
+            var box = event && event.currentTarget && event.currentTarget.getBoundingClientRect ? event.currentTarget.getBoundingClientRect() : null;
+            setMenu({ x: box ? box.left : 0, y: box ? box.bottom : 44, global: true });
+          } }
+        ];
+      }
+      var header = HomeParts.topBar(h2, {
+        title: t("tab_views"),
+        // 窄档不放 chips 概览：把总数、当前尺寸与 E/W 收进标题副行，一眼能看到「在哪、坏没坏」。
+        subtitle: model.totals.views + " " + t("views_stat_views") + " \xB7 " + (model.current ? model.current.width + "\xD7" + model.current.height : t("views_no_display")) + " \xB7 E " + Parts.countBy(props.issues, "error") + " W " + Parts.countBy(props.issues, "warn"),
+        onBack: props.onBack,
+        backLabel: t("back_home"),
+        actions: topActions()
+      });
+      var filterRow = view.searchOpen ? h2("div", { className: "wbvi-filter", key: "filter" }, [
+        h2("input", {
+          key: "input",
+          type: "search",
+          autoFocus: true,
+          placeholder: t("host_search_placeholder"),
+          value: view.query || "",
+          onChange: function(event) {
+            patch({ query: event.target.value });
+          },
+          onKeyDown: function(event) {
+            if (event.key === "Escape") patch({ searchOpen: false });
+          }
+        }),
+        h2("button", {
+          key: "close",
+          type: "button",
+          className: "wbh-icon-btn",
+          "aria-label": t("host_close"),
+          onClick: function() {
+            patch({ searchOpen: false });
+          }
+        }, h2(HomeParts.ICONS.close, { size: 15, "aria-hidden": "true" }))
+      ]) : null;
+      var main;
+      if (!model.plugins.length) {
+        main = HomeParts.emptyState(h2, React, SP, {
+          title: t("views_empty_title"),
+          description: t("views_empty_desc"),
+          actionLabel: t("views_reload"),
+          kind: "empty",
+          lang
+        });
+      } else if (!filtered.length) {
+        main = HomeParts.emptyState(h2, React, SP, {
+          title: t("host_no_match"),
+          description: t("host_no_match_desc"),
+          actionLabel: t("host_clear_search"),
+          onAction: function() {
+            patch({ query: "", issuesOnly: false, searchOpen: false });
+          },
+          lang
+        });
+      } else {
+        var firstProblem = -1;
+        filtered.forEach(function(group, index) {
+          if (firstProblem < 0 && (group.errors || group.warns)) firstProblem = index;
+        });
+        main = filtered.map(function(group, index) {
+          return h2(fold.SectionFold, {
+            key: group.key,
+            id: "domain-" + group.key,
+            title: group.title,
+            count: group.rows.length,
+            defaultOpen: index === (firstProblem >= 0 ? firstProblem : 0),
+            strategy: "never",
+            react: React
+          }, h2("div", { className: "wbh-panel-stack" }, group.rows.map(function(row) {
+            return h2(ViewRow, {
+              key: row.key,
+              React,
+              h: h2,
+              t,
+              config: cfg,
+              row,
+              onOpen: openDetail,
+              onLongPress: function(point, target) {
+                setMenu({ x: point.x, y: point.y, row: target });
+              }
+            });
+          })));
+        });
+      }
+      var body = h2("div", { className: "wbh-main", key: "main" }, [
+        noticeText ? h2("div", { className: "wbvi-note wbvi-copy-note", key: "notice", role: "status" }, noticeText) : null,
+        main
+      ]);
+      var menus = [];
+      if (menu && menu.global) {
+        menus.push(h2(QM.QuickMenu, {
+          key: "menu-global",
+          h: h2,
+          React,
+          x: menu.x,
+          y: menu.y,
+          onClose: function() {
+            setMenu(null);
+          },
+          items: [
+            {
+              key: "issues-only",
+              label: (view.issuesOnly ? t("views_show_all") : t("views_errors_only")) + (view.issuesOnly ? " \u2713" : ""),
+              onSelect: function() {
+                patch({ issuesOnly: !view.issuesOnly });
+              }
+            },
+            { key: "overview", label: t("views_overview"), onSelect: openOverview }
+          ]
+        }));
+      } else if (menu) {
+        menus.push(h2(QM.QuickMenu, {
+          key: "menu-row",
+          h: h2,
+          React,
+          x: menu.x,
+          y: menu.y,
+          onClose: function() {
+            setMenu(null);
+          },
+          items: menuItems()
+        }));
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page",
+        "data-wb-variant": props.variant,
+        children: [
+          header,
+          filterRow,
+          body,
+          jsx2.jsx(PM.PanelHost, { h: h2, React, store: props.panels }),
+          menus
+        ]
+      });
+    }
+    function createViewsList(config) {
+      function ViewsListShell(props) {
+        return props.h(ViewsList, Object.assign({}, props, { config }));
+      }
+      return ViewsListShell;
+    }
+    module2.exports = { createViewsList };
+  }
+});
+
+// packages/shell/client/views-narrow.cjs
+var require_views_narrow = __commonJS({
+  "packages/shell/client/views-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var ViewsList = require_views_list();
+    var viewsNarrow = ViewsList.createViewsList({ density: "D1", showTitle: false });
+    module2.exports = { viewsNarrow };
+  }
+});
+
+// packages/shell/client/views-compact.cjs
+var require_views_compact = __commonJS({
+  "packages/shell/client/views-compact.cjs"(exports2, module2) {
+    "use strict";
+    var ViewsList = require_views_list();
+    var viewsCompact = ViewsList.createViewsList({ density: "D2", showTitle: true });
+    module2.exports = { viewsCompact };
+  }
+});
+
+// packages/shell/client/views-pad.cjs
+var require_views_pad = __commonJS({
+  "packages/shell/client/views-pad.cjs"(exports2, module2) {
+    "use strict";
+    var Parts = require_views_parts();
+    var HomeParts = require_home_parts();
+    var SF = require_section_fold();
+    var SP = require_state_panel();
+    var DS = require_dropdown_select();
+    var PM = require_panel_host();
+    var Inventory = require_views_inventory();
+    function viewsPad(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h;
+      var t = props.t;
+      var lang = props.lang;
+      var model = props.model;
+      var view = props.view;
+      var patch = props.patch;
+      var fold = SF.createSectionFold(React);
+      var groups = Parts.domainGroups(model, lang, props.pickTitle).map(function(group) {
+        return Object.assign({}, group, {
+          rows: group.rows.filter(function(row) {
+            return Parts.matchesQuery(row, view.query, view.issuesOnly);
+          })
+        });
+      }).filter(function(group) {
+        return group.rows.length > 0;
+      });
+      var selected = null;
+      groups.forEach(function(group) {
+        group.rows.forEach(function(row) {
+          if (row.pluginKey === view.plugin && row.id === view.view) selected = row;
+        });
+      });
+      var selectedPlugin = null;
+      var selectedView = null;
+      if (selected) {
+        model.plugins.forEach(function(plugin) {
+          if (plugin.key === selected.pluginKey) selectedPlugin = plugin;
+        });
+        if (selectedPlugin) selectedPlugin.views.forEach(function(item) {
+          if (item.id === selected.id) selectedView = item;
+        });
+      }
+      var device = null;
+      if (view.device) model.devices.forEach(function(item) {
+        if (item.id === view.device) device = item;
+      });
+      var fact = device || model.current;
+      function rowButton(row) {
+        var badges = [h2("span", { className: "wbh-badge", key: "n" }, row.variants + " " + t("views_stat_variants"))];
+        if (row.density) badges.push(h2("span", { className: "wbh-badge", key: "d" }, row.density));
+        if (row.current) badges.push(h2("span", { className: "wbh-badge", key: "c", "data-tone": "ok" }, row.current));
+        if (row.errors) badges.push(h2("span", { className: "wbh-badge", key: "e", "data-tone": "danger" }, "E " + row.errors));
+        if (row.warns) badges.push(h2("span", { className: "wbh-badge", key: "w", "data-tone": "warn" }, "W " + row.warns));
+        var active = selected && selected.key === row.key;
+        return h2("button", {
+          key: row.key,
+          type: "button",
+          className: "wbh-row",
+          "data-active": active ? "1" : "0",
+          "data-view-row": row.id,
+          "data-wb-variant-value": row.current,
+          onClick: function() {
+            patch({ plugin: row.pluginKey, view: row.id });
+          }
+        }, [
+          h2("span", { className: "wbh-row-main", key: "main" }, [
+            h2("span", { className: "wbh-row-title", key: "title" }, row.id),
+            h2("span", { className: "wbh-mono", key: "id" }, row.id),
+            h2("span", { className: "wbh-badges", key: "badges" }, badges)
+          ])
+        ]);
+      }
+      var left = h2(
+        "div",
+        { className: "wbh-panel-stack", key: "list" },
+        groups.length ? groups.map(function(group) {
+          return h2(fold.SectionFold, {
+            key: group.key,
+            id: "pad-domain-" + group.key,
+            title: group.title,
+            count: group.rows.length,
+            strategy: "never",
+            defaultOpen: true,
+            react: React
+          }, h2("div", { className: "wbh-panel-stack" }, group.rows.map(rowButton)));
+        }) : HomeParts.emptyState(h2, React, SP, {
+          title: t("host_no_match"),
+          description: t("host_no_match_desc"),
+          actionLabel: t("host_clear_search"),
+          onAction: function() {
+            patch({ query: "", issuesOnly: false, searchOpen: false });
+          },
+          lang
+        })
+      );
+      var right;
+      if (!selectedView) {
+        right = h2("div", { className: "wbvi-empty", key: "empty" }, t("views_pick_view"));
+      } else {
+        right = h2("div", { className: "wbh-panel-stack", key: "detail" }, [
+          h2("div", { className: "wbh-row-main", key: "head" }, [
+            h2("span", { className: "wbh-row-title", key: "t" }, selectedView.id),
+            h2("span", { className: "wbvi-mono", key: "s" }, (selectedPlugin ? Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) : "") + " \xB7 " + (selectedPlugin && selectedPlugin.enabled ? t("views_enabled") : t("views_disabled")))
+          ]),
+          h2(fold.SectionFold, {
+            key: "variants",
+            id: "pad-variants",
+            title: t("views_tab_variants"),
+            count: selectedView.variants.length,
+            defaultOpen: true,
+            react: React
+          }, h2("div", { className: "wbh-panel-stack" }, Parts.variantsList(h2, { h: h2, t, view: selectedView, devices: model.devices }))),
+          h2(fold.SectionFold, {
+            key: "simulate",
+            id: "pad-simulate",
+            title: t("views_tab_simulate"),
+            react: React
+          }, h2("div", { className: "wbh-panel-stack" }, Parts.simulator(h2, {
+            h: h2,
+            Select: DS.Select,
+            t,
+            view: selectedView,
+            devices: model.devices,
+            device: view.device,
+            fact,
+            onDevice: function(value) {
+              patch({ device: value });
+            }
+          }))),
+          h2(fold.SectionFold, {
+            key: "slots",
+            id: "pad-slots",
+            title: t("views_tab_slots"),
+            react: React
+          }, Parts.slotsList(h2, { model, plugin: selectedPlugin, t })),
+          h2(fold.SectionFold, {
+            key: "issues",
+            id: "pad-issues",
+            title: t("views_tab_issues"),
+            count: (selectedView.issues || []).length + (selectedPlugin && selectedPlugin.issues || []).length,
+            react: React
+          }, Parts.issuesList(h2, {
+            issues: (selectedView.issues || []).concat(selectedPlugin && selectedPlugin.issues || []),
+            t,
+            lang,
+            pickTitle: props.pickTitle
+          }))
+        ]);
+      }
+      var header = HomeParts.topBar(h2, {
+        title: t("tab_views"),
+        subtitle: model.totals.views + " " + t("views_stat_views") + " \xB7 " + Inventory.summaryText(model.totals),
+        onBack: props.onBack,
+        backLabel: t("back_home"),
+        actions: [
+          { key: "search", icon: "search", label: t("host_search"), onPress: function() {
+            patch({ searchOpen: !view.searchOpen });
+          } },
+          { key: "more", icon: "more", label: t("views_errors_only"), primary: !!view.issuesOnly, onPress: function() {
+            patch({ issuesOnly: !view.issuesOnly });
+          } }
+        ]
+      });
+      var filterRow = view.searchOpen ? h2("div", { className: "wbvi-filter", key: "filter" }, [
+        h2("input", {
+          key: "input",
+          type: "search",
+          autoFocus: true,
+          placeholder: t("host_search_placeholder"),
+          value: view.query || "",
+          onChange: function(event) {
+            patch({ query: event.target.value });
+          },
+          onKeyDown: function(event) {
+            if (event.key === "Escape") patch({ searchOpen: false });
+          }
+        })
+      ]) : null;
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page",
+        "data-wb-variant": props.variant,
+        children: [
+          header,
+          filterRow,
+          h2("div", { className: "wbh-main", key: "main" }, h2("div", { className: "wbh-split" }, [left, right])),
+          jsx2.jsx(PM.PanelHost, { h: h2, React, store: props.panels })
+        ]
+      });
+    }
+    module2.exports = { viewsPad };
+  }
+});
+
+// packages/shell/client/data-wide.cjs
+var require_data_wide = __commonJS({
+  "packages/shell/client/data-wide.cjs"(exports2, module2) {
+    "use strict";
+    var HostPages2 = require_host_pages();
+    function dataWide(props) {
+      var h2 = props.h;
+      var React = props.React;
+      return h2("div", { className: "wbh-data-wide", "data-wb-variant": props.variant || "data.wide" }, h2(
+        HostPages2.HostDataView,
+        { api: HostPages2.hostApi(props.api), lang: props.lang }
+      ));
+    }
+    module2.exports = { dataWide };
+  }
+});
+
+// packages/shell/client/data-narrow.cjs
+var require_data_narrow = __commonJS({
+  "packages/shell/client/data-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var Parts = require_host_data_parts();
+    var TitleText = require_title_text();
+    var PM = require_panel_host();
+    var QM = require_quick_menu();
+    var SP = require_state_panel();
+    function dataNarrow(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var t = props.t;
+      var model = props.model;
+      var menuState = React.useState(null);
+      var menu = menuState[0], setMenu = menuState[1];
+      var pageMenuState = React.useState(null);
+      var pageMenu = pageMenuState[0], setPageMenu = pageMenuState[1];
+      function openMenu(event, table) {
+        if (event && event.preventDefault) event.preventDefault();
+        var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+        setMenu({
+          x: point && point.clientX || 0,
+          y: point && point.clientY || 0,
+          table
+        });
+      }
+      var body;
+      if (model.error) {
+        body = h2(SP.StatePanel, {
+          h: h2,
+          React,
+          kind: "error",
+          title: t("host_load_failed"),
+          description: String(model.error.message || model.error),
+          onRetry: model.reload
+        });
+      } else if (model.loading && !model.groups.length) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "skeleton" });
+      } else if (!model.groups.length) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "empty", title: t("host_tables_empty"), description: t("host_tables_empty_desc") });
+      } else {
+        body = model.groups.map(function(group) {
+          return h2("section", { key: group.id, className: "wbh-section" }, [
+            h2("div", { key: "head", className: "wbh-section-head" }, [
+              h2("span", { key: "title", className: "wbh-section-title" }, TitleText.pickTitle(group.title, props.lang) || group.id),
+              h2("span", { key: "count", className: "wbh-section-count" }, (group.tables || []).length + " " + t("host_tables"))
+            ]),
+            h2("div", { key: "cards", className: "wbh-home-grid wbh-data-grid" }, (group.tables || []).map(function(table) {
+              return h2("div", { key: table.name }, Parts.tableCard({
+                table,
+                t,
+                onOpen: function() {
+                  model.openTable(table);
+                },
+                onMore: function(event) {
+                  openMenu(event, table);
+                }
+              }));
+            }))
+          ]);
+        });
+      }
+      return h2("div", { className: "wb-root wbh-page wbh-data", "data-wb-variant": props.variant || "data.narrow" }, [
+        Parts.dataTopBar({
+          t,
+          model,
+          title: t("tab_data_browse"),
+          subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
+          onFilter: model.openFilters,
+          onMore: function(event) {
+            var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+            setPageMenu({ x: point && point.clientX || 0, y: point && point.clientY || 0 });
+          }
+        }),
+        h2("div", { key: "main", className: "wbh-main" }, body),
+        menu ? h2(QM.QuickMenu, {
+          key: "menu",
+          h: h2,
+          React,
+          x: menu.x,
+          y: menu.y,
+          items: [
+            { key: "open", label: t("host_open"), onSelect: function() {
+              model.openTable(menu.table);
+            } },
+            { key: "copy", label: t("host_copy_table"), onSelect: function() {
+              model.copy(menu.table.name);
+            } }
+          ],
+          onClose: function() {
+            setMenu(null);
+          }
+        }) : null,
+        pageMenu ? h2(QM.QuickMenu, {
+          key: "page-menu",
+          h: h2,
+          React,
+          x: pageMenu.x,
+          y: pageMenu.y,
+          items: [
+            { key: "refresh", label: t("host_refresh"), onSelect: model.reload },
+            { key: "filter", label: t("host_filter") + (model.filterCount ? " \xB7 " + model.filterCount : ""), onSelect: model.openFilters }
+          ],
+          onClose: function() {
+            setPageMenu(null);
+          }
+        }) : null,
+        h2(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels }),
+        model.note ? h2("div", { key: "note", className: "wbh-note" }, model.note) : null
+      ]);
+    }
+    module2.exports = { dataNarrow };
+  }
+});
+
+// packages/shell/client/data-compact.cjs
+var require_data_compact = __commonJS({
+  "packages/shell/client/data-compact.cjs"(exports2, module2) {
+    "use strict";
+    var Parts = require_host_data_parts();
+    var TitleText = require_title_text();
+    var PM = require_panel_host();
+    var QM = require_quick_menu();
+    var SP = require_state_panel();
+    function dataCompact(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var t = props.t;
+      var model = props.model;
+      var menuState = React.useState(null);
+      var menu = menuState[0], setMenu = menuState[1];
+      function openMenu(event, table) {
+        if (event && event.preventDefault) event.preventDefault();
+        var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+        setMenu({ x: point && point.clientX || 0, y: point && point.clientY || 0, table });
+      }
+      var body;
+      if (model.error) {
+        body = h2(SP.StatePanel, {
+          h: h2,
+          React,
+          kind: "error",
+          title: t("host_load_failed"),
+          description: String(model.error.message || model.error),
+          onRetry: model.reload
+        });
+      } else if (model.loading && !model.groups.length) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "skeleton" });
+      } else if (!model.groups.length) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "empty", title: t("host_tables_empty"), description: t("host_tables_empty_desc") });
+      } else {
+        body = model.groups.map(function(group) {
+          return h2("section", { key: group.id, className: "wbh-section" }, [
+            h2("div", { key: "head", className: "wbh-section-head" }, [
+              h2("span", { key: "title", className: "wbh-section-title" }, TitleText.pickTitle(group.title, props.lang) || group.id),
+              h2("span", { key: "count", className: "wbh-section-count" }, (group.tables || []).length + " " + t("host_tables"))
+            ]),
+            h2("div", { key: "cards", className: "wbh-home-grid wbh-compact wbh-data-grid" }, (group.tables || []).map(function(table) {
+              return h2("div", { key: table.name }, Parts.tableCard({
+                table,
+                t,
+                onOpen: function() {
+                  model.openTable(table);
+                },
+                onMore: function(event) {
+                  openMenu(event, table);
+                }
+              }));
+            }))
+          ]);
+        });
+      }
+      return h2("div", { className: "wb-root wbh-page wbh-data wbh-compact", "data-wb-variant": props.variant || "data.compact" }, [
+        Parts.dataTopBar({
+          t,
+          model,
+          title: t("tab_data_browse"),
+          subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
+          onFilter: model.openFilters,
+          onMore: model.openFilters
+        }),
+        h2("div", { key: "main", className: "wbh-main" }, body),
+        menu ? h2(QM.QuickMenu, {
+          key: "menu",
+          h: h2,
+          React,
+          x: menu.x,
+          y: menu.y,
+          items: [
+            { key: "open", label: t("host_open"), onSelect: function() {
+              model.openTable(menu.table);
+            } },
+            { key: "copy", label: t("host_copy_table"), onSelect: function() {
+              model.copy(menu.table.name);
+            } }
+          ],
+          onClose: function() {
+            setMenu(null);
+          }
+        }) : null,
+        h2(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels }),
+        model.note ? h2("div", { key: "note", className: "wbh-note" }, model.note) : null
+      ]);
+    }
+    module2.exports = { dataCompact };
+  }
+});
+
+// packages/shell/client/data-pad.cjs
+var require_data_pad = __commonJS({
+  "packages/shell/client/data-pad.cjs"(exports2, module2) {
+    "use strict";
+    var Parts = require_host_data_parts();
+    var PM = require_panel_host();
+    var SP = require_state_panel();
+    function dataPad(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var t = props.t;
+      var model = props.model;
+      var body;
+      if (model.error) {
+        body = h2(SP.StatePanel, {
+          h: h2,
+          React,
+          kind: "error",
+          title: t("host_load_failed"),
+          description: String(model.error.message || model.error),
+          onRetry: model.reload
+        });
+      } else if (model.loading && !model.groups.length) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "skeleton" });
+      } else if (!model.groups.length) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "empty", title: t("host_tables_empty"), description: t("host_tables_empty_desc") });
+      } else {
+        body = h2("div", { className: "wbh-table-wrap" }, h2("table", { className: "wbh-table" }, [
+          h2("thead", { key: "head" }, h2("tr", null, [
+            h2("th", { key: "name" }, t("host_table")),
+            h2("th", { key: "rows" }, t("host_rows")),
+            h2("th", { key: "cols" }, t("host_columns")),
+            h2("th", { key: "pk" }, t("host_pk")),
+            h2("th", { key: "act" }, "")
+          ])),
+          h2("tbody", { key: "body" }, model.groups.reduce(function(acc, group) {
+            return acc.concat((group.tables || []).map(function(table) {
+              return h2("tr", { key: table.name }, [
+                h2("td", { key: "name" }, table.label || table.name),
+                h2("td", { key: "rows" }, Parts.countText(table.count)),
+                h2("td", { key: "cols" }, String((table.columns || []).length)),
+                h2("td", { key: "pk" }, Parts.pkOf(table.columns) || "\u2014"),
+                h2("td", { key: "act" }, h2("button", {
+                  key: "open",
+                  type: "button",
+                  className: "wbh-link",
+                  onClick: function() {
+                    model.openTable(table);
+                  }
+                }, t("host_open")))
+              ]);
+            }));
+          }, []))
+        ]));
+      }
+      return h2("div", { className: "wb-root wbh-page wbh-data", "data-wb-variant": props.variant || "data.pad" }, [
+        Parts.dataTopBar({
+          t,
+          model,
+          title: t("tab_data_browse"),
+          subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
+          onFilter: model.openFilters,
+          onMore: model.openFilters
+        }),
+        h2("div", { key: "main", className: "wbh-main" }, body),
+        h2(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels }),
+        model.note ? h2("div", { key: "note", className: "wbh-note" }, model.note) : null
+      ]);
+    }
+    module2.exports = { dataPad };
   }
 });
 
@@ -10888,6 +15322,1556 @@ var require_event_queue_page = __commonJS({
   }
 });
 
+// packages/shell/client/queue-wide.cjs
+var require_queue_wide = __commonJS({
+  "packages/shell/client/queue-wide.cjs"(exports2, module2) {
+    "use strict";
+    var QueuePage2 = require_event_queue_page();
+    function queueWide(props) {
+      return props.jsx.jsx(QueuePage2.QueueView, {
+        jsx: props.jsx,
+        React: props.React,
+        h: props.h,
+        api: props.api,
+        lang: props.lang,
+        t: props.t,
+        head: props.head,
+        defaults: props.defaults,
+        display: props.display
+      });
+    }
+    module2.exports = { queueWide };
+  }
+});
+
+// packages/shell/client/queue-cards.cjs
+var require_queue_cards = __commonJS({
+  "packages/shell/client/queue-cards.cjs"(exports2, module2) {
+    "use strict";
+    var Parts = require_host_data_parts();
+    var PM = require_panel_host();
+    var QM = require_quick_menu();
+    var SB = require_sticky_bar();
+    var SP = require_state_panel();
+    var TABS = [
+      ["domains", "queue_tab_domains"],
+      ["events", "queue_tab_events"],
+      ["deliveries", "queue_tab_deliveries"],
+      ["subscriptions", "queue_tab_subscriptions"]
+    ];
+    function badge(h2, text, tone) {
+      return h2("span", { className: "wbh-badge", "data-tone": tone || null }, text);
+    }
+    function toneOf(status) {
+      if (status === "dead") return "danger";
+      if (status === "done") return "ok";
+      if (status === "queued" || status === "pending" || status === "running") return "warn";
+      return null;
+    }
+    function openFilters(q, t, h2) {
+      q.panels.push({
+        id: "queue-filters",
+        kind: "bottom",
+        title: t("host_filter"),
+        render: function(panel) {
+          var statuses = q.tab === "events" ? ["queued", "done", "dead"] : q.tab === "deliveries" ? ["pending", "running", "done", "dead"] : [];
+          var modes = q.tab === "events" || q.tab === "deliveries" ? ["", "broadcast", "targeted"] : [];
+          return h2("div", { className: "wbh-filter-sheet" }, [
+            statuses.length ? h2("section", { key: "status", className: "wbh-filter-group" }, [
+              h2("div", { key: "head", className: "wbh-filter-head" }, t("queue_status")),
+              h2("div", { key: "rows" }, [""].concat(statuses).map(function(status) {
+                return h2("label", { key: status || "all", className: "wbh-filter-row" }, [
+                  h2("input", {
+                    key: "r",
+                    type: "radio",
+                    name: "queue-status",
+                    checked: q.filter === status,
+                    onChange: function() {
+                      q.setFilter(status);
+                      q.setPage(1);
+                      panel.close();
+                    }
+                  }),
+                  h2("span", { key: "l" }, status ? q.statusText(status) : t("queue_all_status"))
+                ]);
+              }))
+            ]) : null,
+            modes.length ? h2("section", { key: "modes", className: "wbh-filter-group" }, [
+              h2("div", { key: "head", className: "wbh-filter-head" }, t("queue_mode")),
+              h2("div", { key: "rows" }, modes.map(function(mode) {
+                return h2("label", { key: mode || "all", className: "wbh-filter-row" }, [
+                  h2("input", {
+                    key: "r",
+                    type: "radio",
+                    name: "queue-mode",
+                    checked: q.modeFilter === mode,
+                    onChange: function() {
+                      q.setModeFilter(mode);
+                      q.setPage(1);
+                      panel.close();
+                    }
+                  }),
+                  h2("span", { key: "l" }, mode === "" ? t("queue_all_modes") : mode === "broadcast" ? t("queue_mode_broadcast") : t("queue_mode_targeted"))
+                ]);
+              }))
+            ]) : null
+          ]);
+        }
+      });
+    }
+    function createQueueCards(config) {
+      var cfg = config || {};
+      function QueueCards(props) {
+        var h2 = props.h;
+        var React = props.React;
+        var t = props.t;
+        var q = props.q;
+        var menuState = React.useState(null);
+        var menu = menuState[0], setMenu = menuState[1];
+        function openPageMenu(event) {
+          var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+          setMenu({ x: point && point.clientX || 0, y: point && point.clientY || 0 });
+        }
+        function copyId(id) {
+          require_clipboard().copyText(String(id)).then(function(ok) {
+            q.setNote(ok ? t("host_copied") : t("host_copy_failed"));
+          });
+        }
+        function openDetail(title, rows) {
+          q.panels.push({
+            id: "detail:" + title,
+            kind: "bottom",
+            title,
+            render: function() {
+              return h2("div", { className: "wbh-pad" }, rows.map(function(row) {
+                return h2("div", { key: row.key, className: "wbh-kv-row" }, [
+                  h2("span", { key: "n", className: "wbh-kv-name" }, row.name),
+                  h2("span", { key: "v", className: "wbh-kv-value" }, row.value)
+                ]);
+              }));
+            }
+          });
+        }
+        function cardOf(item, index) {
+          var title;
+          var meta = [];
+          var onOpen;
+          var more = [];
+          if (q.tab === "events") {
+            title = item.type || t("queue_tab_events");
+            meta.push(badge(h2, q.statusText(item.status), toneOf(item.status)));
+            meta.push(q.agoText(item.created_at));
+            onOpen = function() {
+              q.openPayload(item);
+            };
+            more.push({ key: "payload", label: t("queue_payload"), onSelect: function() {
+              q.openPayload(item);
+            } });
+          } else if (q.tab === "deliveries") {
+            title = item.event_type || item.type || t("queue_tab_deliveries");
+            meta.push(badge(h2, q.statusText(item.status), toneOf(item.status)));
+            meta.push((item.attempts || 0) + " " + t("queue_attempts"));
+            if (item.next_at) meta.push(q.clockText(item.next_at));
+            onOpen = function() {
+              q.openPayload(item);
+            };
+            more.push({ key: "payload", label: t("queue_payload"), onSelect: function() {
+              q.openPayload(item);
+            } });
+            more.push({ key: "replay", label: t("queue_replay"), confirm: true, onSelect: function() {
+              q.replay(item);
+            } });
+          } else if (q.tab === "domains") {
+            var domainTitle = item.title;
+            title = domainTitle || item.domain || t("queue_tab_domains");
+            meta.push((item.publishes || []).length + " " + t("queue_domain_publishes"));
+            meta.push((item.listens || []).length + " " + t("queue_domain_listens"));
+            if (item.error) meta.push(badge(h2, t("queue_domain_error"), "danger"));
+            if (item.host) meta.push(badge(h2, t("queue_domain_host"), null));
+            onOpen = function() {
+              openDetail(title, [
+                { key: "pub", name: t("queue_domain_publishes"), value: (item.publishes || []).join(", ") || "\u2014" },
+                { key: "lis", name: t("queue_domain_listens"), value: (item.listens || []).join(", ") || "\u2014" },
+                { key: "recv", name: t("queue_domain_receives"), value: (item.receives || []).join(", ") || t("queue_no_receive") }
+              ]);
+            };
+          } else {
+            title = item.event || item.type || t("queue_tab_subscriptions");
+            meta.push(String(item.domain || ""));
+            if (item.action) meta.push(String(item.action));
+            onOpen = function() {
+              openDetail(title, Object.keys(item).map(function(key) {
+                return { key, name: key, value: Parts.inline(item[key]) };
+              }));
+            };
+          }
+          return h2("article", { key: (item.id || item.domain || title) + "-" + index, className: "wbh-card wbh-event-card" }, [
+            h2("div", { key: "head", className: "wbh-card-head" }, [
+              h2("div", { key: "title", className: "wbh-card-title" }, title),
+              h2("button", {
+                key: "more",
+                type: "button",
+                className: "wbh-icon-btn",
+                "aria-label": t("host_more"),
+                onClick: function(event) {
+                  event.stopPropagation();
+                  var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+                  setMenu({ x: point && point.clientX || 0, y: point && point.clientY || 0, items: more.concat([{ key: "copy", label: t("host_copy"), onSelect: function() {
+                    copyId(item.id || item.domain || title);
+                  } }]) });
+                }
+              }, "\u22EF")
+            ]),
+            h2("div", { key: "meta", className: "wbh-badges" }, meta.filter(Boolean)),
+            item.last_error ? h2("div", { key: "err", className: "wbh-card-sub" }, String(item.last_error)) : null,
+            h2("button", { key: "open", type: "button", className: "wbh-btn", onClick: onOpen }, t("host_open"))
+          ]);
+        }
+        var cards;
+        if (q.tab === "domains") {
+          cards = q.domains.map(cardOf);
+        } else {
+          cards = q.rows.map(cardOf);
+        }
+        var body;
+        if (q.error) {
+          body = h2(SP.StatePanel, { h: h2, React, kind: "error", title: t("host_load_failed"), description: String(q.error), onRetry: q.reload });
+        } else if (q.loading && !cards.length) {
+          body = h2(SP.StatePanel, { h: h2, React, kind: "skeleton" });
+        } else if (!cards.length) {
+          body = h2(SP.StatePanel, { h: h2, React, kind: "empty", title: t("queue_empty"), description: t("queue_empty_hint") });
+        } else {
+          body = cards;
+        }
+        var filterCount = (q.filter ? 1 : 0) + (q.modeFilter ? 1 : 0);
+        var currentTab = TABS.filter(function(item) {
+          return item[0] === q.tab;
+        })[0] || TABS[1];
+        return h2("div", {
+          className: "wb-root wbh-page wbh-queue" + (cfg.className ? " " + cfg.className : ""),
+          "data-wb-variant": props.variant || "queue.narrow"
+        }, [
+          h2("header", { key: "top", className: "wbh-top" }, [
+            h2("div", { key: "text", className: "wbh-top-text" }, [
+              h2("div", { key: "title", className: "wbh-top-title" }, t(currentTab[1])),
+              h2("div", { key: "sub", className: "wbh-top-sub" }, q.stats.queued + q.stats.pending + " / " + q.stats.dead + " \xB7 " + q.clockText(q.updatedAt))
+            ]),
+            h2("div", { key: "actions", className: "wbh-top-actions" }, [
+              h2("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("queue_refresh"), onClick: q.reload }, "\u21BB"),
+              h2("button", {
+                key: "filter",
+                type: "button",
+                className: "wbh-chip-btn" + (filterCount ? " on" : ""),
+                onClick: function() {
+                  openFilters(q, t, h2);
+                }
+              }, t("host_filter") + (filterCount ? " \xB7 " + filterCount : "")),
+              h2("button", { key: "more", type: "button", className: "wbh-icon-btn", "aria-label": t("host_more"), onClick: openPageMenu }, "\u22EF")
+            ])
+          ]),
+          // 三数状态行：运维一眼看健康；速览与指标全进「⋯」。
+          h2("div", { key: "stats", className: "wbh-badges wbh-queue-stats" }, [
+            badge(h2, q.stats.queued + " " + t("queue_queued"), q.stats.queued ? "warn" : null),
+            badge(h2, q.stats.dead + " " + t("queue_dead"), q.stats.dead ? "danger" : "ok"),
+            badge(h2, q.stats.pending + " " + t("queue_pending"), q.stats.pending ? "warn" : null)
+          ]),
+          h2("div", { key: "main", className: "wbh-main" }, body),
+          q.loading && cards.length ? h2("div", { key: "loading", className: "wbh-hint" }, t("host_loading")) : null,
+          menu ? h2(QM.QuickMenu, {
+            key: "menu",
+            h: h2,
+            React,
+            x: menu.x,
+            y: menu.y,
+            items: menu.items || [
+              { key: "refresh", label: t("queue_refresh"), onSelect: q.reload },
+              { key: "filter", label: t("host_filter") + (filterCount ? " \xB7 " + filterCount : ""), onSelect: function() {
+                openFilters(q, t, h2);
+              } }
+            ].concat(TABS.filter(function(item) {
+              return item[0] !== q.tab;
+            }).map(function(item) {
+              return { key: item[0], label: t(item[1]), onSelect: function() {
+                q.setTab(item[0]);
+              } };
+            })).concat([
+              { key: "auto", label: (q.auto ? "\u2713 " : "") + t("host_auto_refresh"), onSelect: function() {
+                q.setAuto(!q.auto);
+              } },
+              { key: "cleanup", label: t("queue_cleanup"), confirm: true, onSelect: q.cleanup }
+            ]),
+            onClose: function() {
+              setMenu(null);
+            }
+          }) : null,
+          h2(PM.PanelHost, { key: "panels", h: h2, React, store: q.panels }),
+          q.note ? h2("div", { key: "note", className: "wbh-note" }, q.note) : null
+        ]);
+      }
+      return QueueCards;
+    }
+    module2.exports = { createQueueCards, openFilters, TABS };
+  }
+});
+
+// packages/shell/client/queue-narrow.cjs
+var require_queue_narrow = __commonJS({
+  "packages/shell/client/queue-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_queue_cards();
+    var queueNarrow = Cards.createQueueCards({ className: "" });
+    module2.exports = { queueNarrow };
+  }
+});
+
+// packages/shell/client/queue-compact.cjs
+var require_queue_compact = __commonJS({
+  "packages/shell/client/queue-compact.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_queue_cards();
+    var queueCompact = Cards.createQueueCards({ className: "wbh-compact" });
+    module2.exports = { queueCompact };
+  }
+});
+
+// packages/shell/client/queue-pad.cjs
+var require_queue_pad = __commonJS({
+  "packages/shell/client/queue-pad.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_queue_cards();
+    var SP = require_state_panel();
+    var PM = require_panel_host();
+    var QM = require_quick_menu();
+    function queuePad(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var t = props.t;
+      var q = props.q;
+      var menuState = React.useState(null);
+      var menu = menuState[0], setMenu = menuState[1];
+      var tab = q.tab;
+      var columns = tab === "events" ? [t("queue_created"), t("queue_event_type"), t("queue_status"), t("queue_payload")] : tab === "deliveries" ? [t("queue_created"), t("queue_event_type"), t("queue_status"), t("queue_attempts")] : [t("queue_domain"), t("queue_domain_publishes"), t("queue_domain_listens"), t("queue_domain_receives")];
+      var list = tab === "domains" ? q.domains : q.rows;
+      var body;
+      if (q.error) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "error", title: t("host_load_failed"), description: String(q.error), onRetry: q.reload });
+      } else if (q.loading && !list.length) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "skeleton" });
+      } else if (!list.length) {
+        body = h2(SP.StatePanel, { h: h2, React, kind: "empty", title: t("queue_empty"), description: t("queue_empty_hint") });
+      } else {
+        body = h2("div", { className: "wbh-table-wrap" }, h2("table", { className: "wbh-table" }, [
+          h2("thead", { key: "head" }, h2("tr", null, columns.map(function(label) {
+            return h2("th", { key: label }, label);
+          }))),
+          h2("tbody", { key: "body" }, list.map(function(item, index) {
+            var key = item.id || item.domain || index;
+            var cells;
+            if (tab === "events") {
+              cells = [q.clockText(item.created_at), item.type || "\u2014", q.statusText(item.status), item.preview || "\u2014"];
+            } else if (tab === "deliveries") {
+              cells = [q.clockText(item.created_at), item.event_type || item.type || "\u2014", q.statusText(item.status), String(item.attempts || 0)];
+            } else {
+              var domainTitle = item.title;
+              cells = [domainTitle || item.domain || "\u2014", (item.publishes || []).length, (item.listens || []).length, (item.receives || []).length];
+            }
+            return h2("tr", { key, onClick: function() {
+              open(item);
+            } }, cells.map(function(value, i) {
+              return h2("td", { key: i }, String(value));
+            }));
+          }))
+        ]));
+      }
+      function open(item) {
+        if (tab === "events" || tab === "deliveries") q.openPayload(item);
+        else q.setNote(t("host_open") + " \xB7 " + String(item.domain || ""));
+      }
+      var filterCount = (q.filter ? 1 : 0) + (q.modeFilter ? 1 : 0);
+      var currentTab = Cards.TABS.filter(function(item) {
+        return item[0] === tab;
+      })[0] || Cards.TABS[1];
+      return h2("div", { className: "wb-root wbh-page wbh-queue wbh-pad", "data-wb-variant": props.variant || "queue.pad" }, [
+        h2("header", { key: "top", className: "wbh-top" }, [
+          h2("div", { key: "text", className: "wbh-top-text" }, [
+            h2("div", { key: "title", className: "wbh-top-title" }, t(currentTab[1])),
+            h2("div", { key: "sub", className: "wbh-top-sub" }, q.stats.queued + " / " + q.stats.pending + " / " + q.stats.dead + " \xB7 " + q.clockText(q.updatedAt))
+          ]),
+          h2("div", { key: "actions", className: "wbh-top-actions" }, [
+            h2("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("queue_refresh"), onClick: q.reload }, "\u21BB"),
+            h2("button", { key: "filter", type: "button", className: "wbh-chip-btn" + (filterCount ? " on" : ""), onClick: function() {
+              Cards.openFilters(q, t, h2);
+            } }, t("host_filter") + (filterCount ? " \xB7 " + filterCount : "")),
+            h2("button", { key: "more", type: "button", className: "wbh-icon-btn", "aria-label": t("host_more"), onClick: function(event) {
+              var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+              setMenu({ x: point && point.clientX || 0, y: point && point.clientY || 0 });
+            } }, "\u22EF")
+          ])
+        ]),
+        h2("div", { key: "main", className: "wbh-main" }, body),
+        menu ? h2(QM.QuickMenu, {
+          key: "menu",
+          h: h2,
+          React,
+          x: menu.x,
+          y: menu.y,
+          items: Cards.TABS.filter(function(item) {
+            return item[0] !== tab;
+          }).map(function(item) {
+            return { key: item[0], label: t(item[1]), onSelect: function() {
+              q.setTab(item[0]);
+            } };
+          }).concat([{ key: "cleanup", label: t("queue_cleanup"), confirm: true, onSelect: q.cleanup }]),
+          onClose: function() {
+            setMenu(null);
+          }
+        }) : null,
+        h2(PM.PanelHost, { key: "panels", h: h2, React, store: q.panels }),
+        q.note ? h2("div", { key: "note", className: "wbh-note" }, q.note) : null
+      ]);
+    }
+    module2.exports = { queuePad };
+  }
+});
+
+// packages/shell/client/queue-short.cjs
+var require_queue_short = __commonJS({
+  "packages/shell/client/queue-short.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_queue_cards();
+    var queueShort = Cards.createQueueCards({ className: "wbh-short" });
+    module2.exports = { queueShort };
+  }
+});
+
+// packages/shell/client/host-variants.cjs
+var require_host_variants = __commonJS({
+  "packages/shell/client/host-variants.cjs"(exports2, module2) {
+    "use strict";
+    var variants = require_display_variants();
+    var HomeWide = require_home_wide();
+    var HomeNarrow = require_home_narrow();
+    var HomeCompact = require_home_compact();
+    var ViewsWide = require_views_wide();
+    var ViewsNarrow = require_views_narrow();
+    var ViewsCompact = require_views_compact();
+    var ViewsPad = require_views_pad();
+    var DataWide = require_data_wide();
+    var DataNarrow = require_data_narrow();
+    var DataCompact = require_data_compact();
+    var DataPad = require_data_pad();
+    var QueueWide = require_queue_wide();
+    var QueueNarrow = require_queue_narrow();
+    var QueueCompact = require_queue_compact();
+    var QueuePad = require_queue_pad();
+    var QueueShort = require_queue_short();
+    var PAGES = {
+      home: {
+        id: "home",
+        component: HomeWide.homeWide,
+        display: [
+          { id: "compact", when: { maxWidth: 759 }, component: HomeCompact.homeCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: HomeNarrow.homeNarrow }
+        ]
+      },
+      data: {
+        id: "data",
+        component: DataWide.dataWide,
+        display: [
+          { id: "pad", when: { maxWidth: 899 }, component: DataPad.dataPad },
+          { id: "compact", when: { maxWidth: 759 }, component: DataCompact.dataCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: DataNarrow.dataNarrow }
+        ]
+      },
+      queue: {
+        id: "queue",
+        component: QueueWide.queueWide,
+        display: [
+          { id: "pad", when: { maxWidth: 899 }, component: QueuePad.queuePad },
+          { id: "compact", when: { maxWidth: 759 }, component: QueueCompact.queueCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: QueueNarrow.queueNarrow },
+          { id: "short", when: { maxHeight: 560 }, component: QueueShort.queueShort }
+        ]
+      },
+      views: {
+        id: "views",
+        component: ViewsWide.viewsWide,
+        display: [
+          { id: "pad", when: { maxWidth: 899 }, component: ViewsPad.viewsPad },
+          { id: "compact", when: { maxWidth: 759 }, component: ViewsCompact.viewsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: ViewsNarrow.viewsNarrow }
+        ]
+      }
+    };
+    var PAGE_IDS = Object.keys(PAGES);
+    function resolveHostVariant(pageId, display) {
+      var page = PAGES[pageId];
+      if (!page) return null;
+      if (!display || !(Number(display.width) > 0)) {
+        return { id: "default", component: page.component, variant: null, specificity: 0, reason: "no-display", pageId };
+      }
+      var result = variants.resolveVariant(page, display);
+      return Object.assign({}, result, { pageId });
+    }
+    function PageHost(props) {
+      var resolved = resolveHostVariant(props.pageId, props.display);
+      if (!resolved) return null;
+      var variantId = resolved.id === "default" ? props.pageId + ".wide" : props.pageId + "." + resolved.id;
+      return props.h(resolved.component, Object.assign({}, props.props, {
+        variant: variantId,
+        variantId: resolved.id
+      }));
+    }
+    module2.exports = {
+      PAGES,
+      PAGE_IDS,
+      resolveHostVariant,
+      PageHost
+    };
+  }
+});
+
+// packages/shell/client/data-page.cjs
+var require_data_page = __commonJS({
+  "packages/shell/client/data-page.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var PM = require_panel_host();
+    var SP = require_state_panel();
+    var Parts = require_host_data_parts();
+    var HostVariants2 = require_host_variants();
+    function errorText(error) {
+      if (!error) return "";
+      return String(error.message || error.error || error);
+    }
+    function catalogOf(payload) {
+      var groups = Array.isArray(payload && payload.groups) ? payload.groups : [];
+      if (!groups.length && payload && Array.isArray(payload.tables)) {
+        var map = {};
+        payload.tables.forEach(function(table) {
+          var id = table.group || table.domain || "other";
+          map[id] = map[id] || { id, title: table.groupTitle || table.domain || id, tables: [] };
+          map[id].tables.push(table);
+        });
+        groups = Object.keys(map).map(function(key) {
+          return map[key];
+        });
+      }
+      var tables = [];
+      groups.forEach(function(group) {
+        (group.tables || []).forEach(function(table) {
+          table.group = group.id;
+          var groupTitle = group.title;
+          table.groupTitle = groupTitle || group.id;
+          tables.push(table);
+        });
+      });
+      return { groups, tables };
+    }
+    function rowKey(columns, row, index) {
+      var pk = Parts.pkOf(columns);
+      return pk && row && row[pk] !== void 0 ? String(row[pk]) : "row-" + index;
+    }
+    function RowsScreen(props) {
+      var t = props.t;
+      var model = props.model;
+      var rows = model.rows || [];
+      var columns = model.columns || [];
+      if (model.loading && !rows.length) {
+        return h2("div", { className: "wbh-main" }, h2(SP.StatePanel, { h: h2, React, kind: "skeleton" }));
+      }
+      if (model.error) {
+        return h2("div", { className: "wbh-main" }, h2(SP.StatePanel, {
+          h: h2,
+          React,
+          kind: "error",
+          title: t("host_load_failed"),
+          description: errorText(model.error),
+          onRetry: model.reload
+        }));
+      }
+      if (!rows.length) {
+        return h2("div", { className: "wbh-main" }, Parts.rowsEmpty(t, props.tableName));
+      }
+      return h2("div", { className: "wbh-main" }, [
+        h2("div", { key: "count", className: "wbh-hint" }, Parts.countText(model.total) + " " + t("host_rows")),
+        h2("div", { key: "list", className: "wbh-home-grid wbh-rows-grid" }, rows.map(function(row, index) {
+          return h2("div", { key: rowKey(columns, row, index) }, Parts.rowCard({
+            row,
+            columns,
+            index,
+            t,
+            onOpen: function() {
+              props.onOpenRow(row);
+            }
+          }));
+        })),
+        model.page < model.pages ? h2("button", {
+          key: "more",
+          type: "button",
+          className: "wbh-btn wbh-more",
+          disabled: model.loading,
+          onClick: props.onLoadMore
+        }, model.loading ? t("host_loading") : t("host_load_more")) : null
+      ]);
+    }
+    function HostDataPage(props) {
+      var api = props.api;
+      var t = props.t;
+      var display = props.display;
+      var panels = React.useRef(null);
+      if (!panels.current) panels.current = PM.createStore();
+      var catalogState = React.useState({ loading: true, error: null, groups: [], tables: [] });
+      var catalog = catalogState[0], setCatalog = catalogState[1];
+      var activeState = React.useState("");
+      var activeName = activeState[0], setActiveName = activeState[1];
+      var pageState = React.useState(1);
+      var page = pageState[0], setPage = pageState[1];
+      var offState = React.useState({});
+      var offTables = offState[0], setOffTables = offState[1];
+      var queryState = React.useState({ loading: false, error: null, rows: [], columns: [], total: 0, pages: 1 });
+      var query = queryState[0], setQuery = queryState[1];
+      var tickState = React.useState(0);
+      var tick = tickState[0], setTick = tickState[1];
+      var noteState = React.useState("");
+      var note = noteState[0], setNote = noteState[1];
+      React.useEffect(function() {
+        var alive = true;
+        setCatalog(function(prev) {
+          return { loading: true, error: null, groups: prev.groups, tables: prev.tables };
+        });
+        api.call("wb.dataTables", {}).then(function(payload) {
+          if (!alive) return;
+          var next = catalogOf(payload);
+          setCatalog({ loading: false, error: null, groups: next.groups, tables: next.tables });
+        }).catch(function(error) {
+          if (!alive) return;
+          setCatalog({ loading: false, error, groups: [], tables: [] });
+        });
+        return function() {
+          alive = false;
+        };
+      }, [api, tick]);
+      var active = null;
+      catalog.tables.forEach(function(table) {
+        if (table.name === activeName) active = table;
+      });
+      React.useEffect(function() {
+        if (!active) return void 0;
+        var alive = true;
+        setQuery(function(prev) {
+          return page > 1 ? { loading: true, error: null, rows: prev.rows, columns: prev.columns, total: prev.total, pages: prev.pages } : { loading: true, error: null, rows: [], columns: [], total: 0, pages: 1 };
+        });
+        api.call("wb.dataQuery", {
+          table: active.name,
+          domain: active.domain,
+          page,
+          pageSize: 25
+        }).then(function(data) {
+          if (!alive) return;
+          setQuery(function(prev) {
+            var rows = page > 1 ? (prev.rows || []).concat(data.rows || []) : data.rows || [];
+            return {
+              loading: false,
+              error: null,
+              rows,
+              columns: data.columns || [],
+              total: data.total || 0,
+              pages: data.pages || 1
+            };
+          });
+        }).catch(function(error) {
+          if (!alive) return;
+          setQuery(function(prev) {
+            return { loading: false, error, rows: prev.rows, columns: prev.columns, total: prev.total, pages: prev.pages };
+          });
+        });
+        return function() {
+          alive = false;
+        };
+      }, [api, activeName, page, tick]);
+      var live = React.useRef(null);
+      live.current = {
+        rows: query.rows,
+        columns: query.columns,
+        rowsLoading: query.loading,
+        rowsError: query.error,
+        total: query.total,
+        pages: query.pages,
+        page,
+        tableName: active ? active.label || active.name : "",
+        onLoadMore: function() {
+          if (page < query.pages && !query.loading) setPage(page + 1);
+        },
+        onOpenRow: openRow,
+        reload: function() {
+          setPage(1);
+          setTick(tick + 1);
+        }
+      };
+      function openRow(row) {
+        panels.current.push({
+          id: "row:" + (active ? active.name : "") + ":" + JSON.stringify(rowKey(query.columns, row, 0)),
+          kind: "bottom",
+          title: t("host_row_json"),
+          render: function(panel) {
+            return Parts.jsonSheet({
+              row,
+              t,
+              onNote: flash,
+              onClose: panel.close
+            });
+          }
+        });
+      }
+      function openTable(table) {
+        setActiveName(table.name);
+        setPage(1);
+        panels.current.push({
+          id: "table:" + table.name,
+          kind: "full",
+          title: table.label || table.name,
+          subtitle: t("host_rows") + " " + Parts.countText(table.count),
+          back: t("host_back"),
+          render: function() {
+            var snap = live.current;
+            return h2(RowsScreen, {
+              h: h2,
+              React,
+              t,
+              model: snap,
+              tableName: snap.tableName,
+              onLoadMore: snap.onLoadMore,
+              onOpenRow: function(row) {
+                live.current.onOpenRow(row);
+              }
+            });
+          }
+        });
+      }
+      function openFilters() {
+        panels.current.push({
+          id: "filters",
+          kind: "bottom",
+          title: t("host_filter"),
+          render: function(panel) {
+            return Parts.filterSheet({
+              t,
+              groups: catalog.groups,
+              selected: offTables,
+              onToggle: function(name) {
+                setOffTables(function(prev) {
+                  var next = Object.assign({}, prev);
+                  next[name] = prev[name] === false ? true : false;
+                  return next;
+                });
+              },
+              onAll: function(on) {
+                var next = {};
+                catalog.tables.forEach(function(table) {
+                  next[table.name] = on;
+                });
+                setOffTables(next);
+              }
+            });
+          }
+        });
+      }
+      function flash(message) {
+        setNote(message);
+        setTimeout(function() {
+          setNote("");
+        }, 2e3);
+      }
+      var groups = catalog.groups.map(function(group) {
+        return Object.assign({}, group, {
+          tables: (group.tables || []).filter(function(table) {
+            return offTables[table.name] !== false;
+          })
+        });
+      }).filter(function(group) {
+        return group.tables.length;
+      });
+      var filterCount = Object.keys(offTables).filter(function(name) {
+        return offTables[name] === false;
+      }).length;
+      var model = {
+        loading: catalog.loading,
+        error: catalog.error,
+        groups,
+        tables: catalog.tables,
+        active,
+        query,
+        page,
+        filterCount,
+        note,
+        reload: function() {
+          setTick(tick + 1);
+        },
+        openTable,
+        openFilters,
+        openRow,
+        loadMore: function() {
+          if (page < query.pages && !query.loading) setPage(page + 1);
+        },
+        copy: function(text) {
+          require_clipboard().copyText(text).then(function(ok) {
+            flash(ok ? t("host_copied") : t("host_copy_failed"));
+          });
+        }
+      };
+      return h2(HostVariants2.PageHost, {
+        pageId: "data",
+        display,
+        props: Object.assign({}, props, {
+          variant: "data",
+          React,
+          h: h2,
+          model,
+          panels: panels.current
+        })
+      });
+    }
+    module2.exports = { HostDataPage };
+  }
+});
+
+// packages/shell/client/backup-tab.cjs
+var require_backup_tab = __commonJS({
+  "packages/shell/client/backup-tab.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    module2.exports = function createBackupTab(react2, jsx2) {
+      var pickTitle2 = require_title_text().pickTitle;
+      var FORMATS = [
+        { value: "zip", name: "backup_fmt_zip", hint: "backup_fmt_zip_hint" },
+        { value: "json", name: "backup_fmt_json", hint: "backup_fmt_json_hint" },
+        { value: "csv", name: "backup_fmt_csv", hint: "backup_fmt_csv_hint" },
+        { value: "txt", name: "backup_fmt_txt", hint: "backup_fmt_txt_hint" }
+      ];
+      function icon(name) {
+        var paths = {
+          gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4 0a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.63.75 1.08 1.41 1.14H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z",
+          download: "M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5",
+          upload: "M12 16V5m0 0 4.2 4.2M12 5 7.8 9.2M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5"
+        };
+        return jsx2.jsx("svg", {
+          className: "wb-backup-icon",
+          viewBox: "0 0 24 24",
+          width: 16,
+          height: 16,
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 1.7,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          "aria-hidden": "true",
+          children: jsx2.jsx("path", { d: paths[name] || paths.gear })
+        });
+      }
+      function tableEntriesOf(addon, lang) {
+        var defs = addon.tableDefs || [];
+        var declared = defs.length ? defs : (addon.tables || []).map(function(name) {
+          return { name };
+        });
+        return declared.map(function(def) {
+          var persistence = def.persistence === "persistent" || def.persistence === "ephemeral" ? def.persistence : "undeclared";
+          var embedded = def.backupKey === null;
+          return {
+            ref: addon.id + "." + def.name,
+            domain: addon.id,
+            moduleTitle: pickTitle2(addon.title, lang) || addon.id,
+            moduleVersion: addon.version,
+            name: def.name,
+            label: def.label || def.name,
+            persistence,
+            embedded,
+            backupable: persistence === "persistent" && !embedded,
+            reason: persistence !== "persistent" ? persistence : embedded ? "embedded" : ""
+          };
+        });
+      }
+      function BackupTab2(props) {
+        var t = props.t;
+        var addons = props.addons || [];
+        var exportable = addons.filter(function(a) {
+          return a && a.backup && a.backup.export;
+        });
+        var groups = exportable.map(function(a) {
+          var entries = tableEntriesOf(a, props.lang);
+          return { addon: a, entries, backupable: entries.filter(function(x) {
+            return x.backupable;
+          }) };
+        });
+        var allTables = [];
+        groups.forEach(function(g) {
+          g.entries.forEach(function(x) {
+            allTables.push(x);
+          });
+        });
+        var backupable = allTables.filter(function(x) {
+          return x.backupable;
+        });
+        var preferences = props.preferences || {};
+        var preferred = preferences["backup.tableIds"];
+        var legacyModules = preferences["backup.moduleIds"];
+        var stSel = react2.useState({});
+        var selected = stSel[0];
+        var setSelected = stSel[1];
+        var stBusy = react2.useState("");
+        var busy = stBusy[0];
+        var setBusy = stBusy[1];
+        var stMsg = react2.useState(null);
+        var msg = stMsg[0];
+        var setMsg = stMsg[1];
+        var stReport = react2.useState(null);
+        var report = stReport[0];
+        var setReport = stReport[1];
+        var stExported = react2.useState(null);
+        var exported = stExported[0];
+        var setExported = stExported[1];
+        var stPolicies = react2.useState({});
+        var policies = stPolicies[0];
+        var setPolicies = stPolicies[1];
+        var stOpen = react2.useState({});
+        var openConfig = stOpen[0];
+        var setOpenConfig = stOpen[1];
+        var stFormat = react2.useState(preferences["backup.exportFormat"] || "zip");
+        var format = stFormat[0];
+        var setFormat = stFormat[1];
+        var stDrag = react2.useState(false);
+        var dragging = stDrag[0];
+        var setDragging = stDrag[1];
+        var stClearPhrase = react2.useState("");
+        var clearPhrase = stClearPhrase[0];
+        var setClearPhrase = stClearPhrase[1];
+        var stClearMsg = react2.useState(null);
+        var clearMsg = stClearMsg[0];
+        var setClearMsg = stClearMsg[1];
+        var stClearDone = react2.useState(null);
+        var clearDone = stClearDone[0];
+        var setClearDone = stClearDone[1];
+        var fileRef = react2.useRef(null);
+        function isSelected(ref) {
+          if (Object.hasOwn(selected, ref)) return selected[ref];
+          if (Array.isArray(preferred)) return preferred.indexOf(ref) >= 0;
+          if (Array.isArray(legacyModules)) {
+            var domain = ref.split(".")[0];
+            return legacyModules.indexOf(domain) >= 0;
+          }
+          return true;
+        }
+        var chosen = backupable.filter(function(x) {
+          return isSelected(x.ref);
+        });
+        var allSelected = backupable.length > 0 && chosen.length === backupable.length;
+        function toggle(ref) {
+          var next = Object.assign({}, selected);
+          next[ref] = !isSelected(ref);
+          setSelected(next);
+        }
+        function moduleSelected(group) {
+          var on = group.backupable.filter(function(x) {
+            return isSelected(x.ref);
+          }).length;
+          if (!group.backupable.length) return false;
+          return on === group.backupable.length ? true : on ? "mixed" : false;
+        }
+        function selectModule(group, flag) {
+          var next = Object.assign({}, selected);
+          group.backupable.forEach(function(x) {
+            next[x.ref] = flag;
+          });
+          setSelected(next);
+        }
+        function selectAll(flag) {
+          var next = {};
+          backupable.forEach(function(x) {
+            next[x.ref] = flag;
+          });
+          setSelected(next);
+        }
+        function policyOf(ref) {
+          return policies[ref] || "newest";
+        }
+        function policyLabel(policy) {
+          if (policy === "skip") return t("backup_dup_skip");
+          if (policy === "overwrite") return t("backup_dup_overwrite");
+          return t("backup_dup_newest");
+        }
+        function setPolicy(group, value) {
+          setPolicies(function(prev) {
+            var next = Object.assign({}, prev);
+            group.backupable.forEach(function(x) {
+              next[x.ref] = value;
+            });
+            return next;
+          });
+        }
+        function toggleConfig(id) {
+          setOpenConfig(function(prev) {
+            var next = Object.assign({}, prev);
+            next[id] = !next[id];
+            return next;
+          });
+        }
+        function tableBadge(x) {
+          if (x.persistence !== "persistent") {
+            return jsx2.jsx("span", { className: "wb-backup-tag is-" + x.persistence, children: t(x.persistence === "ephemeral" ? "backup_table_ephemeral" : "backup_table_undeclared") });
+          }
+          if (x.embedded) return jsx2.jsx("span", { className: "wb-backup-tag is-embedded", children: t("backup_table_embedded") });
+          return null;
+        }
+        function tableHint(x) {
+          if (x.persistence === "ephemeral") return t("backup_table_ephemeral_hint");
+          if (x.persistence === "undeclared") return t("backup_table_undeclared_hint");
+          if (x.embedded) return t("backup_table_embedded_hint");
+          return "";
+        }
+        var CLEAR_PHRASE = "\u6E05\u7A7A\u5168\u90E8\u6570\u636E";
+        var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
+        function doClear() {
+          if (!clearArmed || busy) return;
+          setBusy("clear");
+          setClearMsg(null);
+          fetch("/workbench/api/data/clear", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ confirm: clearPhrase.trim() })
+          }).then(function(res) {
+            return res.json().catch(function() {
+              return null;
+            }).then(function(data) {
+              return { status: res.status, data };
+            });
+          }).then(function(r) {
+            setBusy("");
+            var d = r.data || {};
+            if (r.status === 200 && d.ok) {
+              setClearDone(d);
+              setClearPhrase("");
+              return;
+            }
+            var text = d.code === "sync_running" ? t("clear_sync_busy") : d.error || t("clear_failed");
+            setClearMsg(text);
+          }).catch(function(e) {
+            setBusy("");
+            setClearMsg(String(e && e.message || e));
+          });
+        }
+        function statusLabel(status) {
+          if (status === "ok") return t("backup_ok");
+          if (status === "partial") return t("backup_partial");
+          if (status === "skipped") return t("backup_skipped_status");
+          return t("backup_failed_status");
+        }
+        function formatName(value) {
+          var hit = FORMATS.filter(function(f) {
+            return f.value === value;
+          })[0];
+          return hit ? t(hit.name) : value;
+        }
+        function doExport() {
+          if (busy) return;
+          var refs = chosen.map(function(x) {
+            return x.ref;
+          });
+          if (!refs.length) {
+            setMsg({ kind: "err", text: t("backup_export_pick_tables") });
+            return;
+          }
+          setBusy("export");
+          setMsg(null);
+          setReport(null);
+          setExported(null);
+          var url = "/workbench/api/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
+          fetch(url).then(function(r) {
+            if (!r.ok) {
+              return r.json().catch(function() {
+                return {};
+              }).then(function(j) {
+                throw new Error(j && j.error || "HTTP " + r.status);
+              });
+            }
+            var cd = r.headers.get("content-disposition") || "";
+            var m = /filename="?([^";]+)"?/.exec(cd);
+            var name = m ? m[1] : "dsh-workbench-export." + format;
+            return r.blob().then(function(blob) {
+              var href = URL.createObjectURL(blob);
+              var a = document.createElement("a");
+              a.href = href;
+              a.download = name;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(function() {
+                URL.revokeObjectURL(href);
+              }, 1500);
+              setMsg({ kind: "ok", text: t("backup_download_started") });
+              var rows = chosen.map(function(x) {
+                return { id: x.ref, table: x.label, name: x.name, module: x.moduleTitle, version: x.moduleVersion };
+              });
+              setExported({ format, filename: name, size: blob.size, rows, moduleCount: groups.filter(function(g) {
+                return g.backupable.some(function(x) {
+                  return isSelected(x.ref);
+                });
+              }).length });
+            });
+          }).catch(function(e) {
+            setMsg({ kind: "err", text: t("backup_export_failed") + "\uFF1A" + String(e && e.message || e) });
+          }).then(function() {
+            setBusy("");
+          });
+        }
+        function doImportFile(file) {
+          if (!file || busy) return;
+          setBusy("import");
+          setMsg(null);
+          setReport(null);
+          var policyMap = {};
+          backupable.forEach(function(x) {
+            policyMap[x.ref] = policyOf(x.ref);
+          });
+          fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
+            if (r.status === 422) {
+              return r.json().catch(function() {
+                return {};
+              }).then(function() {
+                setMsg({ kind: "err", text: t("backup_incompatible") });
+                return null;
+              });
+            }
+            return r.json().catch(function() {
+              return null;
+            }).then(function(j) {
+              if (!r.ok) throw new Error(j && j.error || "HTTP " + r.status);
+              if (!j) throw new Error(t("backup_invalid"));
+              setReport(j);
+              setMsg({ kind: j.ok ? "ok" : "err", text: j.ok ? t("backup_import_done") : t("backup_import_result") });
+              return j;
+            });
+          }).catch(function(e) {
+            var text = String(e && e.message || e);
+            if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
+            setMsg({ kind: "err", text: t("backup_import_failed") + "\uFF1A" + text });
+          }).then(function() {
+            setBusy("");
+          });
+        }
+        function doImport(ev) {
+          var file = ev.target.files && ev.target.files[0];
+          ev.target.value = "";
+          doImportFile(file);
+        }
+        function onDrop(ev) {
+          ev.preventDefault();
+          setDragging(false);
+          var file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+          doImportFile(file);
+        }
+        function moduleCaps(a) {
+          var caps = [];
+          if (a.backup && a.backup.export) caps.push(t("backup_cap_export"));
+          if (a.backup && a.backup.import) caps.push(t("backup_cap_import"));
+          return caps.join(" \xB7 ");
+        }
+        return jsx2.jsxs("div", { className: "wb-backup", children: [
+          jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
+            jsx2.jsxs("div", { className: "wb-backup-overview-main", children: [
+              jsx2.jsx("div", { className: "wb-backup-overview-title", children: t("backup_tables_title") }),
+              jsx2.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_tables").replace("{n}", String(chosen.length)).replace("{all}", String(backupable.length)) })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-toolbar", children: [
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !backupable.length || allSelected, onClick: function() {
+                selectAll(true);
+              }, children: t("backup_select_all") }),
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !chosen.length, onClick: function() {
+                selectAll(false);
+              }, children: t("backup_clear") })
+            ] })
+          ] }),
+          jsx2.jsxs("div", { className: "wb-backup-layout", children: [
+            jsx2.jsxs("section", { className: "wb-card wb-backup-modules", children: [
+              jsx2.jsxs("div", { className: "wb-sec", children: [
+                jsx2.jsx("h3", { children: t("backup_modules_title") }),
+                jsx2.jsx("span", { className: "wb-hint", children: t("backup_tables_hint") })
+              ] }),
+              groups.length ? jsx2.jsx("div", { className: "wb-backup-list", children: groups.map(function(g) {
+                var a = g.addon;
+                var open = !!openConfig[a.id];
+                var sel = moduleSelected(g);
+                var picked = g.backupable.filter(function(x) {
+                  return isSelected(x.ref);
+                }).length;
+                return jsx2.jsxs("div", { className: "wb-backup-item" + (picked ? " on" : ""), children: [
+                  jsx2.jsxs("div", { className: "wb-backup-row" + (open ? " open" : ""), children: [
+                    jsx2.jsxs("label", { className: "wb-backup-row-main", children: [
+                      jsx2.jsx("input", {
+                        type: "checkbox",
+                        checked: sel === true,
+                        disabled: !g.backupable.length,
+                        ref: function(node) {
+                          if (node) node.indeterminate = sel === "mixed";
+                        },
+                        onChange: function() {
+                          selectModule(g, sel !== true);
+                        }
+                      }),
+                      jsx2.jsxs("span", { className: "wb-backup-main", children: [
+                        jsx2.jsxs("span", { className: "wb-backup-name", children: [pickTitle2(a.title, props.lang) || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
+                        jsx2.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
+                        jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_table_count").replace("{n}", String(g.entries.length)).replace("{m}", String(picked)) })
+                      ] })
+                    ] }),
+                    jsx2.jsx("button", {
+                      type: "button",
+                      className: "wb-backup-gear" + (open ? " active" : ""),
+                      title: t("backup_dup_policy"),
+                      "aria-label": t("backup_dup_policy"),
+                      "aria-expanded": open,
+                      onClick: function() {
+                        toggleConfig(a.id);
+                      },
+                      children: icon("gear")
+                    })
+                  ] }),
+                  open ? jsx2.jsxs("div", { className: "wb-backup-config", children: [
+                    jsx2.jsx("span", { className: "wb-backup-config-label", children: t("backup_dup_policy") }),
+                    jsx2.jsx(DS.Select, {
+                      className: "wb-select",
+                      "aria-label": t("backup_dup_policy"),
+                      value: policyOf(g.backupable.length ? g.backupable[0].ref : a.id),
+                      disabled: !g.backupable.length,
+                      onChange: function(e) {
+                        setPolicy(g, e.target.value);
+                      },
+                      children: [
+                        jsx2.jsx("option", { value: "newest", children: t("backup_dup_newest") }),
+                        jsx2.jsx("option", { value: "skip", children: t("backup_dup_skip") }),
+                        jsx2.jsx("option", { value: "overwrite", children: t("backup_dup_overwrite") })
+                      ]
+                    }),
+                    jsx2.jsx("span", { className: "wb-backup-note", children: t("backup_dup_hint") })
+                  ] }) : null,
+                  jsx2.jsx("div", { className: "wb-backup-tablelist", children: g.entries.map(function(x) {
+                    var on = x.backupable && isSelected(x.ref);
+                    return jsx2.jsxs("div", {
+                      className: "wb-backup-tablerow" + (on ? " on" : "") + (x.backupable ? "" : " off"),
+                      "data-table": x.ref,
+                      "data-persistence": x.persistence,
+                      children: [
+                        jsx2.jsx("label", { className: "wb-backup-tablerow-main", title: tableHint(x), children: [
+                          jsx2.jsx("input", {
+                            type: "checkbox",
+                            checked: on,
+                            disabled: !x.backupable,
+                            onChange: function() {
+                              toggle(x.ref);
+                            }
+                          }),
+                          jsx2.jsx("span", { className: "wb-backup-tablelabel", children: x.label }),
+                          jsx2.jsx("code", { className: "wb-backup-tablename", children: x.name })
+                        ] }),
+                        tableBadge(x),
+                        tableHint(x) ? jsx2.jsx("span", { className: "wb-backup-note", children: tableHint(x) }) : null
+                      ]
+                    }, x.ref);
+                  }) })
+                ] }, a.id);
+              }) }) : jsx2.jsx("div", { className: "wb-msg", children: t("backup_no_modules") })
+            ] }),
+            jsx2.jsxs("aside", { className: "wb-backup-side", children: [
+              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
+                jsx2.jsxs("div", { className: "wb-sec", children: [
+                  jsx2.jsx("h3", { children: t("backup_export_title") }),
+                  jsx2.jsx("span", { className: "wb-hint", children: formatName(format) })
+                ] }),
+                jsx2.jsx("div", { className: "wb-backup-formats", role: "radiogroup", "aria-label": t("backup_export_format"), children: FORMATS.map(function(f) {
+                  var on = format === f.value;
+                  return jsx2.jsxs("button", {
+                    type: "button",
+                    role: "radio",
+                    "aria-checked": on,
+                    className: "wb-backup-format" + (on ? " on" : ""),
+                    onClick: function() {
+                      setFormat(f.value);
+                    },
+                    children: [
+                      jsx2.jsxs("span", { className: "wb-backup-format-head", children: [
+                        jsx2.jsx("span", { className: "wb-backup-format-name", children: t(f.name) }),
+                        on ? jsx2.jsx("span", { className: "wb-backup-format-check", children: "\u2713" }) : null
+                      ] }),
+                      jsx2.jsx("span", { className: "wb-backup-format-desc", children: t(f.hint) })
+                    ]
+                  }, f.value);
+                }) }),
+                jsx2.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !backupable.length, onClick: doExport, children: [
+                  icon("download"),
+                  jsx2.jsx("span", { children: busy === "export" ? t("backup_exporting") : t("backup_export") })
+                ] }),
+                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_readonly_hint") })
+              ] }),
+              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
+                jsx2.jsx("div", { className: "wb-sec", children: jsx2.jsx("h3", { children: t("backup_import_title") }) }),
+                jsx2.jsxs("p", { className: "wb-backup-note", children: [
+                  t("backup_dup_policy"),
+                  " \xB7 ",
+                  policyLabel("newest"),
+                  backupable.filter(function(x) {
+                    return policyOf(x.ref) !== "newest";
+                  }).map(function(x) {
+                    return jsx2.jsx("span", { children: " \xB7 " + x.moduleTitle + " / " + x.label + "\uFF1A" + policyLabel(policyOf(x.ref)) }, x.ref);
+                  })
+                ] }),
+                jsx2.jsxs("label", {
+                  className: "wb-backup-drop" + (dragging ? " drag" : ""),
+                  onDragOver: function(ev) {
+                    ev.preventDefault();
+                    setDragging(true);
+                  },
+                  onDragLeave: function() {
+                    setDragging(false);
+                  },
+                  onDrop,
+                  children: [
+                    jsx2.jsx("input", { ref: fileRef, type: "file", accept: ".zip,application/zip", className: "wb-backup-file", onChange: doImport }),
+                    icon("upload"),
+                    jsx2.jsx("span", { className: "wb-backup-drop-title", children: busy === "import" ? t("backup_importing") : t("backup_import_drop") }),
+                    jsx2.jsx("span", { className: "wb-backup-drop-sub", children: t("backup_import_drop_sub") })
+                  ]
+                }),
+                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_import_hint") })
+              ] })
+            ] })
+          ] }),
+          msg ? jsx2.jsx("div", { className: "wb-backup-msg " + msg.kind, role: "status", "aria-live": "polite", children: msg.text }) : null,
+          exported ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("backup_export_result") }),
+              jsx2.jsx("span", { className: "wb-hint", children: formatName(exported.format) })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-file-line", children: [
+              jsx2.jsx("span", { className: "wb-backup-file-name", children: exported.filename }),
+              jsx2.jsx("span", { className: "wb-backup-meta", children: Math.max(1, Math.round(exported.size / 1024)) + " KB \xB7 " + exported.rows.length + " " + t("backup_table_unit") })
+            ] }),
+            jsx2.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function(a) {
+              return jsx2.jsxs("div", { className: "wb-backup-result-row", children: [
+                jsx2.jsx("span", { className: "wb-backup-table", children: a.table }),
+                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.name + " \xB7 ", a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
+              ] }, a.id);
+            }) })
+          ] }) : null,
+          report ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("backup_import_result") }),
+              jsx2.jsxs("span", { className: "wb-hint", children: [
+                t("backup_summary"),
+                "\uFF1A",
+                t("backup_ok") + " " + report.summary.ok + " \xB7 ",
+                t("backup_partial") + " " + report.summary.partial + " \xB7 ",
+                t("backup_failed") + " " + report.summary.failed + " \xB7 ",
+                t("backup_skipped") + " " + report.summary.skipped
+              ] })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-meta", children: [
+              t("backup_exported_at") + "\uFF1A" + (report.exportedAt || "?"),
+              " \xB7 " + t("backup_shell_version") + "\uFF1A" + (report.shellVersion || "?"),
+              " \xB7 " + t("backup_format") + "\uFF1Av" + report.formatVersion
+            ] }),
+            jsx2.jsx("div", { className: "wb-backup-table-wrap", children: jsx2.jsx("table", { className: "wb-backup-table", children: [
+              jsx2.jsxs("thead", { children: [
+                jsx2.jsxs("tr", { children: [
+                  jsx2.jsx("th", { children: t("backup_detail") }),
+                  jsx2.jsx("th", { children: t("backup_tables_title") }),
+                  jsx2.jsx("th", { children: t("backup_status") }),
+                  jsx2.jsx("th", { children: t("backup_policy") }),
+                  jsx2.jsx("th", { children: t("backup_imported") }),
+                  jsx2.jsx("th", { children: t("backup_skipped") }),
+                  jsx2.jsx("th", { children: t("backup_failed") })
+                ] })
+              ] }),
+              jsx2.jsxs("tbody", { children: (report.results || []).map(function(r) {
+                return jsx2.jsxs("tr", { children: [
+                  jsx2.jsxs("td", { children: [
+                    jsx2.jsx("div", { children: pickTitle2(r.title, props && props.lang || "zh") || r.id }),
+                    r.message ? jsx2.jsx("div", { className: "wb-backup-meta", children: r.message }) : null
+                  ] }),
+                  jsx2.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" \xB7 ") || "\u2014" }),
+                  jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
+                  jsx2.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
+                  jsx2.jsx("td", { className: "num", children: r.imported || 0 }),
+                  jsx2.jsx("td", { className: "num", children: r.skipped || 0 }),
+                  jsx2.jsx("td", { className: "num", children: r.failed || 0 })
+                ] }, r.id);
+              }) })
+            ] }) })
+          ] }) : null,
+          jsx2.jsxs("section", { className: "wb-card wb-danger", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("clear_title") }),
+              jsx2.jsx("span", { className: "wb-hint", children: t("clear_scope_hint") })
+            ] }),
+            jsx2.jsx("p", { className: "wb-danger-desc", children: t("clear_desc") }),
+            jsx2.jsx("ul", { className: "wb-danger-scope", children: [
+              jsx2.jsx("li", { children: t("clear_scope_data") }),
+              jsx2.jsx("li", { children: t("clear_scope_config") }),
+              jsx2.jsx("li", { children: t("clear_scope_sync") }),
+              jsx2.jsx("li", { children: t("clear_scope_cloud") })
+            ] }),
+            clearDone ? jsx2.jsxs("div", { className: "wb-danger-done", role: "status", "aria-live": "polite", children: [
+              jsx2.jsxs("div", { className: "wb-danger-done-text", children: [
+                t("clear_done") + "\uFF1A" + t("clear_done_counts").replace("{tables}", String(clearDone.tables || 0)).replace("{rows}", String(clearDone.rows || 0))
+              ] }),
+              jsx2.jsx("div", { className: "wb-danger-done-sub", children: t("clear_done_sub") }),
+              jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: function() {
+                window.location.reload();
+              }, children: t("clear_reload") })
+            ] }) : jsx2.jsxs("div", { className: "wb-danger-action", children: [
+              jsx2.jsxs("label", { className: "wb-danger-label", children: [
+                t("clear_confirm_label"),
+                jsx2.jsx("code", { className: "wb-danger-phrase", children: CLEAR_PHRASE })
+              ] }),
+              jsx2.jsxs("div", { className: "wb-danger-row", children: [
+                jsx2.jsx("input", {
+                  className: "wb-input",
+                  value: clearPhrase,
+                  placeholder: t("clear_phrase_placeholder"),
+                  autoComplete: "off",
+                  onChange: function(e) {
+                    setClearPhrase(e.target.value);
+                    if (clearMsg) setClearMsg(null);
+                  },
+                  onKeyDown: function(e) {
+                    if (e.key === "Enter") doClear();
+                  }
+                }),
+                jsx2.jsxs("button", {
+                  type: "button",
+                  className: "wb-btn danger",
+                  disabled: !clearArmed || busy === "clear",
+                  onClick: doClear,
+                  children: busy === "clear" ? t("clear_running") : t("clear_action")
+                })
+              ] }),
+              clearMsg ? jsx2.jsx("div", { className: "wb-danger-msg", role: "alert", children: clearMsg }) : null,
+              jsx2.jsx("p", { className: "wb-danger-note", children: t("clear_note") })
+            ] })
+          ] })
+        ] });
+      }
+      return { BackupTab: BackupTab2 };
+    };
+  }
+});
+
+// packages/shell/client/data-pages.cjs
+var require_data_pages = __commonJS({
+  "packages/shell/client/data-pages.cjs"(exports2, module2) {
+    "use strict";
+    var HostPages2 = require_host_pages();
+    var DataPage = require_data_page();
+    var createBackupTab = require_backup_tab();
+    var TABS = ["data", "backup"];
+    function tabButton(jsx2, id, label, active, onPick) {
+      return jsx2.jsx("button", {
+        type: "button",
+        role: "tab",
+        id: "wb-data-tab-" + id,
+        className: "wb-tab" + (active ? " on" : ""),
+        "aria-selected": active,
+        "aria-controls": "wb-data-panel-" + id,
+        tabIndex: active ? 0 : -1,
+        onClick: function() {
+          onPick(id);
+        },
+        children: label
+      });
+    }
+    function dataPages(deps) {
+      var jsx2 = deps.jsx;
+      var React = deps.React;
+      var t = deps.t;
+      var initial = deps.initialTab === "backup" ? "backup" : "data";
+      var tabState = React.useState(initial);
+      var tab = tabState[0], setTab = tabState[1];
+      var visitedState = React.useState(initial === "backup");
+      var visited = visitedState[0], setVisited = visitedState[1];
+      function pick(id) {
+        setTab(id);
+        if (id === "backup" && !visited) setVisited(true);
+      }
+      function onKeyDown(e) {
+        var key = e && e.key;
+        if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+        if (e.preventDefault) e.preventDefault();
+        var next = tab === "data" ? "backup" : "data";
+        pick(next);
+        var node = typeof document !== "undefined" && document.getElementById("wb-data-tab-" + next);
+        if (node && node.focus) node.focus();
+      }
+      var BackupTab2 = createBackupTab(React, jsx2).BackupTab;
+      var dataPanel = jsx2.jsx("div", {
+        className: "wb-data-pane",
+        role: "tabpanel",
+        id: "wb-data-panel-data",
+        "aria-labelledby": "wb-data-tab-data",
+        hidden: tab !== "data",
+        children: jsx2.jsx(DataPage.HostDataPage, {
+          jsx: jsx2,
+          React,
+          h: React.createElement,
+          api: deps.api,
+          lang: deps.lang,
+          t,
+          display: deps.display,
+          addons: deps.addons
+        })
+      });
+      var backupPanel = visited ? jsx2.jsx("div", {
+        className: "wb-data-pane",
+        role: "tabpanel",
+        id: "wb-data-panel-backup",
+        "aria-labelledby": "wb-data-tab-backup",
+        hidden: tab !== "backup",
+        children: jsx2.jsx(HostPages2.PreferenceView, {
+          React,
+          component: BackupTab2,
+          api: deps.api,
+          t,
+          lang: deps.lang,
+          addons: deps.addons
+        })
+      }) : null;
+      return jsx2.jsxs("div", {
+        className: "wb-root",
+        children: [jsx2.jsxs("div", {
+          className: "wb-data-page",
+          children: [
+            deps.head(t("tab_data"), t("data_desc"), "data"),
+            jsx2.jsxs("div", {
+              className: "wb-page-tabs",
+              role: "tablist",
+              "aria-label": t("tab_data"),
+              onKeyDown,
+              children: [
+                tabButton(jsx2, "data", t("tab_data_browse"), tab === "data", pick),
+                tabButton(jsx2, "backup", t("tab_data_backup"), tab === "backup", pick)
+              ]
+            }),
+            dataPanel,
+            backupPanel
+          ]
+        })]
+      });
+    }
+    function DataPagesView(props) {
+      return dataPages(props);
+    }
+    module2.exports = { dataPages, DataPagesView, TABS };
+  }
+});
+
 // packages/addons/lib/icon-label.cjs
 var require_icon_label = __commonJS({
   "packages/addons/lib/icon-label.cjs"(exports2, module2) {
@@ -10951,14 +16935,14 @@ var require_icons = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs
 var activity_exports = {};
 __export(activity_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData23,
   default: () => Activity
 });
-var __iconData14, Activity;
+var __iconData23, Activity;
 var init_activity = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData23 = {
       name: "activity",
       size: 24,
       node: [
@@ -10971,57 +16955,37 @@ var init_activity = __esm({
         ]
       ]
     };
-    __iconData14.node;
-    Activity = createLucideIcon(__iconData14);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
-var check_exports = {};
-__export(check_exports, {
-  __iconData: () => __iconData15,
-  default: () => Check
-});
-var __iconData15, Check;
-var init_check = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
-    init_createLucideIcon();
-    __iconData15 = {
-      name: "check",
-      size: 24,
-      node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
-    };
-    __iconData15.node;
-    Check = createLucideIcon(__iconData15);
+    __iconData23.node;
+    Activity = createLucideIcon(__iconData23);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 var chevron_left_exports = {};
 __export(chevron_left_exports, {
-  __iconData: () => __iconData16,
+  __iconData: () => __iconData24,
   default: () => ChevronLeft
 });
-var __iconData16, ChevronLeft;
+var __iconData24, ChevronLeft;
 var init_chevron_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData24 = {
       name: "chevron-left",
       size: 24,
       node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
     };
-    __iconData16.node;
-    ChevronLeft = createLucideIcon(__iconData16);
+    __iconData24.node;
+    ChevronLeft = createLucideIcon(__iconData24);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs
-var __iconData17, Funnel;
+var __iconData25, Funnel;
 var init_funnel = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData25 = {
       name: "funnel",
       size: 24,
       node: [
@@ -11035,8 +16999,8 @@ var init_funnel = __esm({
       ],
       aliases: ["filter"]
     };
-    __iconData17.node;
-    Funnel = createLucideIcon(__iconData17);
+    __iconData25.node;
+    Funnel = createLucideIcon(__iconData25);
   }
 });
 
@@ -11054,14 +17018,14 @@ var init_filter = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
 var shield_off_exports = {};
 __export(shield_off_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData26,
   default: () => ShieldOff
 });
-var __iconData18, ShieldOff;
+var __iconData26, ShieldOff;
 var init_shield_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData26 = {
       name: "shield-off",
       size: 24,
       node: [
@@ -11082,17 +17046,17 @@ var init_shield_off = __esm({
         ]
       ]
     };
-    __iconData18.node;
-    ShieldOff = createLucideIcon(__iconData18);
+    __iconData26.node;
+    ShieldOff = createLucideIcon(__iconData26);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
-var __iconData19, WandSparkles;
+var __iconData27, WandSparkles;
 var init_wand_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData27 = {
       name: "wand-sparkles",
       size: 24,
       node: [
@@ -11113,8 +17077,8 @@ var init_wand_sparkles = __esm({
       ],
       aliases: ["wand-2"]
     };
-    __iconData19.node;
-    WandSparkles = createLucideIcon(__iconData19);
+    __iconData27.node;
+    WandSparkles = createLucideIcon(__iconData27);
   }
 });
 
@@ -11132,14 +17096,14 @@ var init_wand_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs
 var bot_exports = {};
 __export(bot_exports, {
-  __iconData: () => __iconData20,
+  __iconData: () => __iconData28,
   default: () => Bot
 });
-var __iconData20, Bot;
+var __iconData28, Bot;
 var init_bot = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData28 = {
       name: "bot",
       size: 24,
       node: [
@@ -11151,22 +17115,22 @@ var init_bot = __esm({
         ["path", { d: "M9 13v2", key: "rq6x2g" }]
       ]
     };
-    __iconData20.node;
-    Bot = createLucideIcon(__iconData20);
+    __iconData28.node;
+    Bot = createLucideIcon(__iconData28);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
 var calendar_clock_exports = {};
 __export(calendar_clock_exports, {
-  __iconData: () => __iconData21,
+  __iconData: () => __iconData29,
   default: () => CalendarClock
 });
-var __iconData21, CalendarClock;
+var __iconData29, CalendarClock;
 var init_calendar_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData29 = {
       name: "calendar-clock",
       size: 24,
       node: [
@@ -11178,22 +17142,22 @@ var init_calendar_clock = __esm({
         ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
       ]
     };
-    __iconData21.node;
-    CalendarClock = createLucideIcon(__iconData21);
+    __iconData29.node;
+    CalendarClock = createLucideIcon(__iconData29);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
 var clock_exports = {};
 __export(clock_exports, {
-  __iconData: () => __iconData22,
+  __iconData: () => __iconData30,
   default: () => Clock
 });
-var __iconData22, Clock;
+var __iconData30, Clock;
 var init_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
     init_createLucideIcon();
-    __iconData22 = {
+    __iconData30 = {
       name: "clock",
       size: 24,
       node: [
@@ -11201,22 +17165,22 @@ var init_clock = __esm({
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
       ]
     };
-    __iconData22.node;
-    Clock = createLucideIcon(__iconData22);
+    __iconData30.node;
+    Clock = createLucideIcon(__iconData30);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
 var hourglass_exports = {};
 __export(hourglass_exports, {
-  __iconData: () => __iconData23,
+  __iconData: () => __iconData31,
   default: () => Hourglass
 });
-var __iconData23, Hourglass;
+var __iconData31, Hourglass;
 var init_hourglass = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData31 = {
       name: "hourglass",
       size: 24,
       node: [
@@ -11238,22 +17202,22 @@ var init_hourglass = __esm({
         ]
       ]
     };
-    __iconData23.node;
-    Hourglass = createLucideIcon(__iconData23);
+    __iconData31.node;
+    Hourglass = createLucideIcon(__iconData31);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 var repeat_exports = {};
 __export(repeat_exports, {
-  __iconData: () => __iconData24,
+  __iconData: () => __iconData32,
   default: () => Repeat
 });
-var __iconData24, Repeat;
+var __iconData32, Repeat;
 var init_repeat = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
     init_createLucideIcon();
-    __iconData24 = {
+    __iconData32 = {
       name: "repeat",
       size: 24,
       node: [
@@ -11263,22 +17227,22 @@ var init_repeat = __esm({
         ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
       ]
     };
-    __iconData24.node;
-    Repeat = createLucideIcon(__iconData24);
+    __iconData32.node;
+    Repeat = createLucideIcon(__iconData32);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
 var send_exports = {};
 __export(send_exports, {
-  __iconData: () => __iconData25,
+  __iconData: () => __iconData33,
   default: () => Send
 });
-var __iconData25, Send;
+var __iconData33, Send;
 var init_send = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
     init_createLucideIcon();
-    __iconData25 = {
+    __iconData33 = {
       name: "send",
       size: 24,
       node: [
@@ -11292,22 +17256,22 @@ var init_send = __esm({
         ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
       ]
     };
-    __iconData25.node;
-    Send = createLucideIcon(__iconData25);
+    __iconData33.node;
+    Send = createLucideIcon(__iconData33);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
 var sparkles_exports = {};
 __export(sparkles_exports, {
-  __iconData: () => __iconData26,
+  __iconData: () => __iconData34,
   default: () => Sparkles
 });
-var __iconData26, Sparkles;
+var __iconData34, Sparkles;
 var init_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData26 = {
+    __iconData34 = {
       name: "sparkles",
       size: 24,
       node: [
@@ -11324,22 +17288,22 @@ var init_sparkles = __esm({
       ],
       aliases: ["stars"]
     };
-    __iconData26.node;
-    Sparkles = createLucideIcon(__iconData26);
+    __iconData34.node;
+    Sparkles = createLucideIcon(__iconData34);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
 var alarm_clock_exports = {};
 __export(alarm_clock_exports, {
-  __iconData: () => __iconData27,
+  __iconData: () => __iconData35,
   default: () => AlarmClock
 });
-var __iconData27, AlarmClock;
+var __iconData35, AlarmClock;
 var init_alarm_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
     init_createLucideIcon();
-    __iconData27 = {
+    __iconData35 = {
       name: "alarm-clock",
       size: 24,
       node: [
@@ -11351,17 +17315,17 @@ var init_alarm_clock = __esm({
         ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
       ]
     };
-    __iconData27.node;
-    AlarmClock = createLucideIcon(__iconData27);
+    __iconData35.node;
+    AlarmClock = createLucideIcon(__iconData35);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData28, TriangleExclamationPoint;
+var __iconData36, TriangleExclamationPoint;
 var init_triangle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData36 = {
       name: "triangle-exclamation-point",
       size: 24,
       node: [
@@ -11377,8 +17341,8 @@ var init_triangle_exclamation_point = __esm({
       ],
       aliases: ["alert-triangle", "triangle-alert"]
     };
-    __iconData28.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData28);
+    __iconData36.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData36);
   }
 });
 
@@ -11394,11 +17358,11 @@ var init_alert_triangle = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-var __iconData29, CircleCheckBig;
+var __iconData37, CircleCheckBig;
 var init_circle_check_big = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData37 = {
       name: "circle-check-big",
       size: 24,
       node: [
@@ -11407,8 +17371,8 @@ var init_circle_check_big = __esm({
       ],
       aliases: ["check-circle"]
     };
-    __iconData29.node;
-    CircleCheckBig = createLucideIcon(__iconData29);
+    __iconData37.node;
+    CircleCheckBig = createLucideIcon(__iconData37);
   }
 });
 
@@ -11426,14 +17390,14 @@ var init_check_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs
 var hand_exports = {};
 __export(hand_exports, {
-  __iconData: () => __iconData30,
+  __iconData: () => __iconData38,
   default: () => Hand
 });
-var __iconData30, Hand;
+var __iconData38, Hand;
 var init_hand = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
     init_createLucideIcon();
-    __iconData30 = {
+    __iconData38 = {
       name: "hand",
       size: 24,
       node: [
@@ -11449,17 +17413,17 @@ var init_hand = __esm({
         ]
       ]
     };
-    __iconData30.node;
-    Hand = createLucideIcon(__iconData30);
+    __iconData38.node;
+    Hand = createLucideIcon(__iconData38);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
-var __iconData31, RotateCcwClock;
+var __iconData39, RotateCcwClock;
 var init_rotate_ccw_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
     init_createLucideIcon();
-    __iconData31 = {
+    __iconData39 = {
       name: "rotate-ccw-clock",
       size: 24,
       node: [
@@ -11469,8 +17433,8 @@ var init_rotate_ccw_clock = __esm({
       ],
       aliases: ["history"]
     };
-    __iconData31.node;
-    RotateCcwClock = createLucideIcon(__iconData31);
+    __iconData39.node;
+    RotateCcwClock = createLucideIcon(__iconData39);
   }
 });
 
@@ -11488,14 +17452,14 @@ var init_history = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
 var layers_exports = {};
 __export(layers_exports, {
-  __iconData: () => __iconData32,
+  __iconData: () => __iconData40,
   default: () => Layers
 });
-var __iconData32, Layers;
+var __iconData40, Layers;
 var init_layers = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
     init_createLucideIcon();
-    __iconData32 = {
+    __iconData40 = {
       name: "layers",
       size: 24,
       node: [
@@ -11523,22 +17487,22 @@ var init_layers = __esm({
       ],
       aliases: ["layers-3"]
     };
-    __iconData32.node;
-    Layers = createLucideIcon(__iconData32);
+    __iconData40.node;
+    Layers = createLucideIcon(__iconData40);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData33,
+  __iconData: () => __iconData41,
   default: () => List
 });
-var __iconData33, List;
+var __iconData41, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData33 = {
+    __iconData41 = {
       name: "list",
       size: 24,
       node: [
@@ -11550,22 +17514,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData33.node;
-    List = createLucideIcon(__iconData33);
+    __iconData41.node;
+    List = createLucideIcon(__iconData41);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs
 var pencil_exports = {};
 __export(pencil_exports, {
-  __iconData: () => __iconData34,
+  __iconData: () => __iconData42,
   default: () => Pencil
 });
-var __iconData34, Pencil;
+var __iconData42, Pencil;
 var init_pencil = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
     init_createLucideIcon();
-    __iconData34 = {
+    __iconData42 = {
       name: "pencil",
       size: 24,
       node: [
@@ -11579,22 +17543,22 @@ var init_pencil = __esm({
         ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
       ]
     };
-    __iconData34.node;
-    Pencil = createLucideIcon(__iconData34);
+    __iconData42.node;
+    Pencil = createLucideIcon(__iconData42);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData35,
+  __iconData: () => __iconData43,
   default: () => Plus
 });
-var __iconData35, Plus;
+var __iconData43, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData35 = {
+    __iconData43 = {
       name: "plus",
       size: 24,
       node: [
@@ -11602,22 +17566,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData35.node;
-    Plus = createLucideIcon(__iconData35);
+    __iconData43.node;
+    Plus = createLucideIcon(__iconData43);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData36,
+  __iconData: () => __iconData44,
   default: () => Play
 });
-var __iconData36, Play;
+var __iconData44, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData36 = {
+    __iconData44 = {
       name: "play",
       size: 24,
       node: [
@@ -11630,22 +17594,22 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData36.node;
-    Play = createLucideIcon(__iconData36);
+    __iconData44.node;
+    Play = createLucideIcon(__iconData44);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
 var power_exports = {};
 __export(power_exports, {
-  __iconData: () => __iconData37,
+  __iconData: () => __iconData45,
   default: () => Power
 });
-var __iconData37, Power;
+var __iconData45, Power;
 var init_power = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
     init_createLucideIcon();
-    __iconData37 = {
+    __iconData45 = {
       name: "power",
       size: 24,
       node: [
@@ -11653,22 +17617,22 @@ var init_power = __esm({
         ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
       ]
     };
-    __iconData37.node;
-    Power = createLucideIcon(__iconData37);
+    __iconData45.node;
+    Power = createLucideIcon(__iconData45);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs
 var power_off_exports = {};
 __export(power_off_exports, {
-  __iconData: () => __iconData38,
+  __iconData: () => __iconData46,
   default: () => PowerOff
 });
-var __iconData38, PowerOff;
+var __iconData46, PowerOff;
 var init_power_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
     init_createLucideIcon();
-    __iconData38 = {
+    __iconData46 = {
       name: "power-off",
       size: 24,
       node: [
@@ -11678,22 +17642,22 @@ var init_power_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData38.node;
-    PowerOff = createLucideIcon(__iconData38);
+    __iconData46.node;
+    PowerOff = createLucideIcon(__iconData46);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs
 var radio_exports = {};
 __export(radio_exports, {
-  __iconData: () => __iconData39,
+  __iconData: () => __iconData47,
   default: () => Radio
 });
-var __iconData39, Radio;
+var __iconData47, Radio;
 var init_radio = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
     init_createLucideIcon();
-    __iconData39 = {
+    __iconData47 = {
       name: "radio",
       size: 24,
       node: [
@@ -11704,22 +17668,22 @@ var init_radio = __esm({
         ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
       ]
     };
-    __iconData39.node;
-    Radio = createLucideIcon(__iconData39);
+    __iconData47.node;
+    Radio = createLucideIcon(__iconData47);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
 var skip_forward_exports = {};
 __export(skip_forward_exports, {
-  __iconData: () => __iconData40,
+  __iconData: () => __iconData48,
   default: () => SkipForward
 });
-var __iconData40, SkipForward;
+var __iconData48, SkipForward;
 var init_skip_forward = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
     init_createLucideIcon();
-    __iconData40 = {
+    __iconData48 = {
       name: "skip-forward",
       size: 24,
       node: [
@@ -11733,22 +17697,22 @@ var init_skip_forward = __esm({
         ]
       ]
     };
-    __iconData40.node;
-    SkipForward = createLucideIcon(__iconData40);
+    __iconData48.node;
+    SkipForward = createLucideIcon(__iconData48);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs
 var timer_exports = {};
 __export(timer_exports, {
-  __iconData: () => __iconData41,
+  __iconData: () => __iconData49,
   default: () => Timer
 });
-var __iconData41, Timer;
+var __iconData49, Timer;
 var init_timer = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
     init_createLucideIcon();
-    __iconData41 = {
+    __iconData49 = {
       name: "timer",
       size: 24,
       node: [
@@ -11757,17 +17721,17 @@ var init_timer = __esm({
         ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
       ]
     };
-    __iconData41.node;
-    Timer = createLucideIcon(__iconData41);
+    __iconData49.node;
+    Timer = createLucideIcon(__iconData49);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData42, Trash;
+var __iconData50, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData42 = {
+    __iconData50 = {
       name: "trash",
       size: 24,
       node: [
@@ -11779,8 +17743,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData42.node;
-    Trash = createLucideIcon(__iconData42);
+    __iconData50.node;
+    Trash = createLucideIcon(__iconData50);
   }
 });
 
@@ -11792,29 +17756,6 @@ __export(trash_2_exports, {
 var init_trash_2 = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash-2.mjs"() {
     init_trash();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
-var x_exports = {};
-__export(x_exports, {
-  __iconData: () => __iconData43,
-  default: () => X
-});
-var __iconData43, X;
-var init_x = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
-    init_createLucideIcon();
-    __iconData43 = {
-      name: "x",
-      size: 24,
-      node: [
-        ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
-        ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
-      ]
-    };
-    __iconData43.node;
-    X = createLucideIcon(__iconData43);
   }
 });
 
@@ -13968,429 +19909,6 @@ var require_runs = __commonJS({
   }
 });
 
-// packages/addons/lib/quick-menu.cjs
-var require_quick_menu = __commonJS({
-  "packages/addons/lib/quick-menu.cjs"(exports2, module2) {
-    "use strict";
-    var STYLE_ID = "wb-quick-menu-css";
-    var VIEWPORT_MARGIN = 8;
-    var ROW_HEIGHT = 38;
-    var styles = [
-      ".wbqm{position:fixed;z-index:70;box-sizing:border-box;min-width:160px;max-width:240px;padding:4px;",
-      "border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);",
-      "box-shadow:0 12px 32px color-mix(in oklab,var(--wb-line) 55%,transparent);",
-      "display:flex;flex-direction:column;gap:2px;animation:wbqm-in .12s ease-out}",
-      "@keyframes wbqm-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}",
-      ".wbqm-item{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:36px;",
-      "padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-size:13px;",
-      "text-align:left;cursor:pointer}",
-      ".wbqm-item:hover,.wbqm-item:focus-visible{background:color-mix(in oklab,var(--wb-accent) 12%,transparent);outline:none}",
-      ".wbqm-item[data-tone=danger]{color:var(--wb-danger)}",
-      ".wbqm-item[data-tone=danger]:hover,.wbqm-item[data-tone=danger]:focus-visible{background:color-mix(in oklab,var(--wb-danger) 14%,transparent)}",
-      ".wbqm-item svg{flex:none}",
-      ".wbqm-note{padding:8px 10px 4px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
-      ".wbqm-sep{height:1px;margin:2px 6px;background:var(--wb-line)}"
-    ].join("");
-    function defaultViewport() {
-      if (typeof window === "undefined") return null;
-      return { width: window.innerWidth, height: window.innerHeight };
-    }
-    function ensureStyles(doc) {
-      var d = doc || (typeof document === "undefined" ? null : document);
-      if (!d || !d.head) return false;
-      if (d.getElementById(STYLE_ID)) return true;
-      var node = d.createElement("style");
-      node.id = STYLE_ID;
-      node.textContent = styles;
-      d.head.appendChild(node);
-      return true;
-    }
-    function positionOf(input) {
-      var viewport = input && input.viewport || {};
-      var vw = Number(viewport.width) > 0 ? Number(viewport.width) : 360;
-      var vh = Number(viewport.height) > 0 ? Number(viewport.height) : 640;
-      var width = Number(input && input.width) > 0 ? Number(input.width) : 200;
-      var height = Number(input && input.height) > 0 ? Number(input.height) : ROW_HEIGHT;
-      var margin = Number(input && input.margin) >= 0 ? Number(input.margin) : VIEWPORT_MARGIN;
-      var rect = input && input.anchorRect;
-      var left;
-      var top;
-      var placement = "below";
-      if (rect && Number(rect.width) >= 0) {
-        left = Number(rect.left) || 0;
-        top = (Number(rect.bottom) || 0) + 2;
-        if (top + height > vh - margin) {
-          var above = (Number(rect.top) || 0) - height - 2;
-          if (above >= margin) {
-            top = above;
-            placement = "above";
-          }
-        }
-      } else {
-        left = (Number(input && input.x) || 0) - 8;
-        top = (Number(input && input.y) || 0) + 4;
-      }
-      left = Math.max(margin, Math.min(left, vw - width - margin));
-      top = Math.max(margin, Math.min(top, vh - height - margin));
-      return { left: Math.round(left), top: Math.round(top), placement };
-    }
-    function QuickMenu(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var items = (Array.isArray(props.items) ? props.items : []).filter(Boolean);
-      var confirmState = React.useState("");
-      var confirmKey = confirmState[0];
-      var setConfirmKey = confirmState[1];
-      var rootRef = React.useRef ? React.useRef(null) : { current: null };
-      var restoreRef = React.useRef ? React.useRef(null) : { current: null };
-      ensureStyles(props.document);
-      React.useEffect(function() {
-        restoreRef.current = typeof document !== "undefined" ? document.activeElement : null;
-        var node = rootRef.current;
-        var first = node && node.querySelector ? node.querySelector(".wbqm-item") : null;
-        if (first && typeof first.focus === "function") first.focus();
-        function onDown(event) {
-          var target = event.target;
-          if (rootRef.current && target && rootRef.current.contains && rootRef.current.contains(target)) return;
-          if (typeof props.onClose === "function") props.onClose();
-        }
-        function onKey(event) {
-          if (event.key === "Escape") {
-            event.stopPropagation();
-            if (typeof props.onClose === "function") props.onClose();
-          }
-        }
-        if (typeof document !== "undefined" && document.addEventListener) {
-          document.addEventListener("pointerdown", onDown, true);
-          document.addEventListener("keydown", onKey, true);
-        }
-        return function() {
-          if (typeof document !== "undefined" && document.removeEventListener) {
-            document.removeEventListener("pointerdown", onDown, true);
-            document.removeEventListener("keydown", onKey, true);
-          }
-          var restore = restoreRef.current;
-          if (restore && typeof restore.focus === "function" && document.contains && document.contains(restore)) {
-            restore.focus();
-          }
-        };
-      }, []);
-      function onKeyDown(event) {
-        var node = rootRef.current;
-        if (!node || !node.querySelectorAll) return;
-        var rows2 = [].slice.call(node.querySelectorAll(".wbqm-item"));
-        if (!rows2.length) return;
-        var index = rows2.indexOf(document.activeElement);
-        if (event.key === "ArrowDown") {
-          event.preventDefault();
-          rows2[(index + 1 + rows2.length) % rows2.length].focus();
-        } else if (event.key === "ArrowUp") {
-          event.preventDefault();
-          rows2[(index - 1 + rows2.length) % rows2.length].focus();
-        } else if (event.key === "Home") {
-          event.preventDefault();
-          rows2[0].focus();
-        } else if (event.key === "End") {
-          event.preventDefault();
-          rows2[rows2.length - 1].focus();
-        }
-      }
-      var width = Number(props.width) > 0 ? Number(props.width) : 200;
-      var rows = confirmKey ? 2 : items.length;
-      var height = rows * ROW_HEIGHT + 12;
-      var box = positionOf({
-        // 调用方（宿主 view-menu）现在可以直接把视口尺寸传进来，不必先夹边再反推 anchorRect。
-        viewport: props.viewport || defaultViewport() || void 0,
-        x: props.x,
-        y: props.y,
-        anchorRect: props.anchorRect,
-        width,
-        height,
-        margin: props.margin
-      });
-      function row(item, index) {
-        return h2(
-          "button",
-          {
-            key: item.key || String(index),
-            type: "button",
-            role: "menuitem",
-            className: "wbqm-item",
-            "data-tone": item.tone === "danger" ? "danger" : void 0,
-            "data-action": item.key || void 0,
-            onClick: function() {
-              if (item.confirm) {
-                setConfirmKey(item.key || String(index));
-                return;
-              }
-              if (typeof props.onClose === "function") props.onClose();
-              if (typeof item.onSelect === "function") item.onSelect();
-            }
-          },
-          typeof item.icon === "function" ? item.icon() : null,
-          h2("span", null, item.label)
-        );
-      }
-      var confirming = null;
-      for (var i = 0; i < items.length; i += 1) {
-        if (items[i] && (items[i].key || String(i)) === confirmKey) confirming = items[i];
-      }
-      var body;
-      if (confirming) {
-        body = [
-          h2("div", { className: "wbqm-note", key: "note", role: "alert" }, confirming.confirm && confirming.confirm.text || "\u786E\u5B9A\u8981\u8FD9\u6837\u505A\u5417\uFF1F"),
-          h2(
-            "button",
-            {
-              key: "ok",
-              type: "button",
-              role: "menuitem",
-              className: "wbqm-item",
-              "data-tone": "danger",
-              "data-action": "confirm",
-              onClick: function() {
-                if (typeof props.onClose === "function") props.onClose();
-                if (typeof confirming.onSelect === "function") confirming.onSelect();
-              }
-            },
-            confirming.confirm && confirming.confirm.label || "\u786E\u8BA4"
-          ),
-          h2(
-            "button",
-            {
-              key: "cancel",
-              type: "button",
-              role: "menuitem",
-              className: "wbqm-item",
-              "data-action": "cancel",
-              onClick: function() {
-                setConfirmKey("");
-              }
-            },
-            "\u53D6\u6D88"
-          )
-        ];
-      } else {
-        body = items.map(row);
-      }
-      return h2(
-        "div",
-        {
-          className: "wbqm",
-          role: "menu",
-          ref: rootRef,
-          tabIndex: -1,
-          "aria-label": props.label || "\u5FEB\u6377\u64CD\u4F5C",
-          "data-placement": box.placement,
-          style: { left: box.left + "px", top: box.top + "px", width: width + "px" },
-          onKeyDown
-        },
-        body
-      );
-    }
-    module2.exports = {
-      STYLE_ID,
-      ROW_HEIGHT,
-      styles,
-      ensureStyles,
-      positionOf,
-      QuickMenu
-    };
-  }
-});
-
-// packages/addons/lib/keyboard-inset.cjs
-var require_keyboard_inset = __commonJS({
-  "packages/addons/lib/keyboard-inset.cjs"(exports2, module2) {
-    "use strict";
-    var KEYBOARD_MIN_INSET = 80;
-    function insetHeight(input) {
-      var windowHeight = Number(input && input.windowHeight) || 0;
-      var viewportHeight = Number(input && input.viewportHeight) || 0;
-      var offsetTop = Number(input && input.offsetTop) || 0;
-      if (!windowHeight || !viewportHeight) return 0;
-      var inset = Math.round(windowHeight - (viewportHeight + offsetTop));
-      if (inset < KEYBOARD_MIN_INSET) return 0;
-      return inset;
-    }
-    function measureInset(view) {
-      var vv = view && view.visualViewport;
-      if (!vv) return 0;
-      return insetHeight({
-        windowHeight: view.innerHeight,
-        viewportHeight: vv.height,
-        offsetTop: vv.offsetTop
-      });
-    }
-    function useKeyboardInset(React) {
-      var state = React.useState(0);
-      var inset = state[0];
-      var setInset = state[1];
-      React.useEffect(function() {
-        if (typeof window === "undefined" || !window.visualViewport) return void 0;
-        var viewport = window.visualViewport;
-        function sync() {
-          setInset(insetHeight({
-            windowHeight: window.innerHeight,
-            viewportHeight: viewport.height,
-            offsetTop: viewport.offsetTop
-          }));
-        }
-        sync();
-        viewport.addEventListener("resize", sync);
-        viewport.addEventListener("scroll", sync);
-        return function() {
-          viewport.removeEventListener("resize", sync);
-          viewport.removeEventListener("scroll", sync);
-        };
-      }, []);
-      return inset;
-    }
-    module2.exports = {
-      KEYBOARD_MIN_INSET,
-      insetHeight,
-      measureInset,
-      useKeyboardInset
-    };
-  }
-});
-
-// packages/addons/lib/sticky-bar.cjs
-var require_sticky_bar = __commonJS({
-  "packages/addons/lib/sticky-bar.cjs"(exports2, module2) {
-    "use strict";
-    var quickMenu = require_quick_menu();
-    var keyboard2 = require_keyboard_inset();
-    var BAR_HEIGHT = 56;
-    var MAX_VISIBLE = 3;
-    var STYLES = [
-      ".wbbar{position:fixed;left:0;right:0;bottom:var(--wb-kb,0px);z-index:850;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));background:var(--wb-card);border-top:1px solid var(--wb-line);box-shadow:0 -4px 18px color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);min-height:calc(" + BAR_HEIGHT + "px + var(--wb-safe-bottom,0px))}",
-      ".wbbar[data-tone=accent]{border-top-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
-      // 键盘弹起时条子已经抬到键盘上沿，安全区留白要收掉，否则中间空出一条带。
-      ".wbbar[data-keyboard=1]{padding-bottom:8px}",
-      ".wbbar-grow{flex:1;min-width:0}",
-      ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
-      ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      // 动作组：贴右，主操作放最后（拇指从右往左扫的第一个位置）。
-      ".wbbar-acts{flex:none;display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0}",
-      ".wbbar-act{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
-      ".wbbar-act:hover,.wbbar-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbbar-act[disabled]{opacity:.5;cursor:default}",
-      ".wbbar-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
-      ".wbbar-act[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
-      ".wbbar-more{min-width:40px;padding:0 10px;font-size:16px;line-height:1}",
-      // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，
-      // 在桌面内嵌里掉到窗口底部。flow=inline 让条子回到文档流，由所在屏的 flex 列压到底。
-      ".wbbar[data-flow=inline]{position:static;left:auto;right:auto;bottom:auto;z-index:auto;box-shadow:none;flex:none}"
-    ].join("\n");
-    function spacerStyle(extra) {
-      var pad = Number(extra) > 0 ? Number(extra) : 0;
-      return { paddingBottom: "calc(" + (BAR_HEIGHT + pad) + "px + var(--wb-safe-bottom,0px))" };
-    }
-    function splitActions(actions, maxVisible) {
-      var list = Array.isArray(actions) ? actions.filter(Boolean) : [];
-      var limit = Number(maxVisible) > 0 ? Math.floor(Number(maxVisible)) : MAX_VISIBLE;
-      limit = Math.max(1, Math.min(list.length, limit));
-      return { visible: list.slice(0, limit), overflow: list.slice(limit) };
-    }
-    function Bar(props) {
-      var h2 = props.h;
-      return h2("div", {
-        className: "wbbar" + (props.className ? " " + props.className : ""),
-        "data-tone": props.tone || "default",
-        "data-flow": props.flow || "fixed",
-        "data-keyboard": props.keyboardInset ? "1" : void 0,
-        role: "toolbar",
-        "aria-label": props.label,
-        style: props.style
-      }, [
-        props.note ? h2("div", { className: "wbbar-note", key: "note" }, props.note) : null,
-        props.children
-      ]);
-    }
-    function LiveBar(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var inset = keyboard2.useKeyboardInset(React);
-      var split = splitActions(props.actions, props.maxVisible);
-      var anchorState = React.useState(null);
-      var anchor = anchorState[0], setAnchor = anchorState[1];
-      function actButton(item, index) {
-        return h2("button", {
-          key: item.key || String(index),
-          type: "button",
-          className: "wbbar-act",
-          "data-primary": item.primary ? "1" : void 0,
-          "data-tone": item.tone,
-          disabled: item.disabled ? true : void 0,
-          onClick: item.onClick
-        }, item.icon ? item.icon() : null, h2("span", null, item.label));
-      }
-      var acts = split.visible.map(actButton);
-      var moreButton = split.overflow.length ? h2("button", {
-        key: "wb-more",
-        type: "button",
-        className: "wbbar-act wbbar-more",
-        "aria-label": props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
-        "aria-haspopup": "menu",
-        "aria-expanded": anchor ? "true" : "false",
-        onClick: function(event) {
-          var rect = event.currentTarget.getBoundingClientRect();
-          setAnchor({ left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width });
-        }
-      }, "\u22EF") : null;
-      var menu = anchor ? h2(quickMenu.QuickMenu, {
-        h: h2,
-        React,
-        anchorRect: anchor,
-        label: props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
-        width: Number(props.menuWidth) > 0 ? Number(props.menuWidth) : 180,
-        items: split.overflow.map(function(item, index) {
-          return {
-            key: item.key || String(index),
-            label: item.label,
-            tone: item.tone,
-            icon: item.icon,
-            onSelect: item.onClick
-          };
-        }),
-        onClose: function() {
-          setAnchor(null);
-        }
-      }) : null;
-      return h2(Bar, {
-        h: h2,
-        className: props.className,
-        tone: props.tone,
-        flow: props.flow,
-        label: props.label,
-        note: props.note,
-        // 只有 fixed 底条才需要按键盘高度抬起；inline 流由所在屏的 flex 列负责。
-        style: inset && props.flow !== "inline" ? { bottom: inset + "px" } : props.style,
-        keyboardInset: inset
-      }, [
-        acts.length ? h2("div", { className: "wbbar-acts", key: "acts" }, acts) : null,
-        moreButton,
-        menu,
-        props.children
-      ]);
-    }
-    function StickyBar(props) {
-      var interactive = props.React || Array.isArray(props.actions) && props.actions.length > 0;
-      return props.h(interactive ? LiveBar : Bar, props);
-    }
-    module2.exports = {
-      styles: STYLES,
-      BAR_HEIGHT,
-      MAX_VISIBLE,
-      spacerStyle,
-      splitActions,
-      StickyBar,
-      Bar
-    };
-  }
-});
-
 // packages/shell/client/automation/action-picker.cjs
 var require_action_picker = __commonJS({
   "packages/shell/client/automation/action-picker.cjs"(exports2, module2) {
@@ -14880,148 +20398,6 @@ var require_narrow_config = __commonJS({
       PickerGroup,
       ConstraintsGroup,
       ConfigStickyBar
-    };
-  }
-});
-
-// packages/addons/lib/skeleton.cjs
-var require_skeleton = __commonJS({
-  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    module2.exports = function createSkeleton(options) {
-      var opts = options || {};
-      var prefix = opts.prefix;
-      var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
-      };
-      return function Skeleton(props) {
-        var label = props.label || text(props.lang);
-        return h2(
-          "div",
-          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
-          h2("span", { className: prefix + "-sr" }, label),
-          [0, 1, 2].map(function(i) {
-            return h2(
-              "div",
-              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
-              h2("div", { className: prefix + "-sk" }),
-              h2("div", { className: prefix + "-sk" }),
-              h2("div", { className: prefix + "-sk" })
-            );
-          })
-        );
-      };
-    };
-  }
-});
-
-// packages/addons/lib/state-panel.cjs
-var require_state_panel = __commonJS({
-  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
-    "use strict";
-    var createSkeleton = require_skeleton();
-    var STYLES = [
-      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
-      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
-      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
-      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
-      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
-      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
-      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
-      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
-      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
-      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
-      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
-      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
-      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
-    ].join("\n");
-    var TEXT = {
-      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
-      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
-      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
-    };
-    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
-    var SKELETONS = {};
-    function skeletonFor(prefix) {
-      var name = prefix || "wbsp";
-      if (!SKELETONS[name]) {
-        SKELETONS[name] = createSkeleton({
-          prefix: name,
-          text: function(lang) {
-            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
-          }
-        });
-      }
-      return SKELETONS[name];
-    }
-    function StatePanel(props) {
-      var h2 = props.h;
-      var kind = KINDS[props.kind] ? props.kind : "empty";
-      var lang = props.lang === "en" ? "en" : "zh";
-      var pack = TEXT[kind];
-      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
-      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
-      if (kind === "skeleton") {
-        var Skeleton = skeletonFor(props.prefix);
-        return h2("div", {
-          className: "wbstate" + (props.className ? " " + props.className : ""),
-          "data-kind": "skeleton",
-          role: "status",
-          "aria-busy": true,
-          "aria-label": props.label || title
-        }, h2(Skeleton, { lang, label: props.label || title }));
-      }
-      var actions = [];
-      if (kind === "error" || kind === "offline") {
-        var retry = props.onRetry || props.onAction;
-        if (typeof retry === "function") {
-          actions.push(h2("button", {
-            key: "retry",
-            type: "button",
-            className: "wbstate-act",
-            "data-primary": "1",
-            onClick: retry
-          }, props.retryLabel || pack.action[lang]));
-        }
-      }
-      if (!actions.length) {
-        if (props.action) actions.push(props.action);
-        else if (typeof props.onAction === "function") {
-          actions.push(h2("button", {
-            key: "act",
-            type: "button",
-            className: "wbstate-act",
-            "data-primary": "1",
-            onClick: props.onAction
-          }, props.actionLabel || pack.action[lang]));
-        }
-      }
-      return h2("div", {
-        className: "wbstate" + (props.className ? " " + props.className : ""),
-        "data-kind": kind,
-        role: kind === "error" ? "alert" : "status"
-      }, [
-        h2(
-          "div",
-          { className: "wbstate-title", key: "title" },
-          kind === "offline" || kind === "locked" ? [h2("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
-        ),
-        description ? h2("div", { className: "wbstate-desc", key: "desc" }, description) : null,
-        actions.length ? h2("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
-        props.children || null
-      ]);
-    }
-    module2.exports = {
-      styles: STYLES,
-      KINDS,
-      TEXT,
-      skeletonFor,
-      StatePanel
     };
   }
 });
@@ -16996,906 +22372,6 @@ var require_shell_box = __commonJS({
   }
 });
 
-// packages/addons/lib/gestures.cjs
-var require_gestures = __commonJS({
-  "packages/addons/lib/gestures.cjs"(exports2, module2) {
-    "use strict";
-    var LONG_PRESS_MS = 500;
-    var LONG_PRESS_TOLERANCE = 10;
-    var PULL_THRESHOLD = 60;
-    var PULL_MAX = 120;
-    var PULL_RESISTANCE = 0.55;
-    var SWIPE_BACK_DISTANCE = 80;
-    var SWIPE_BACK_VELOCITY = 0.5;
-    var SWIPE_BACK_EDGE = 48;
-    function longPressDecision(input) {
-      var elapsed = Number(input && input.elapsed) || 0;
-      var moved = Number(input && input.moved) || 0;
-      var ms = Number(input && input.ms) > 0 ? Number(input.ms) : LONG_PRESS_MS;
-      var tolerance = Number(input && input.tolerance) > 0 ? Number(input.tolerance) : LONG_PRESS_TOLERANCE;
-      return elapsed >= ms && moved <= tolerance;
-    }
-    function pullDecision(input) {
-      var dy = Number(input && input.dy) || 0;
-      var atTop = !(input && input.atTop === false);
-      var threshold = Number(input && input.threshold) > 0 ? Number(input.threshold) : PULL_THRESHOLD;
-      var max = Number(input && input.max) > 0 ? Number(input.max) : PULL_MAX;
-      if (!atTop || dy <= 0) return { distance: 0, trigger: false };
-      var distance = Math.min(max, Math.round(dy * PULL_RESISTANCE));
-      return { distance, trigger: dy >= threshold };
-    }
-    function swipeBackDecision(input) {
-      var dx = Number(input && input.dx) || 0;
-      var dy = Number(input && input.dy) || 0;
-      var velocity = Number(input && input.velocity) || 0;
-      var distance = Number(input && input.distance) > 0 ? Number(input.distance) : SWIPE_BACK_DISTANCE;
-      var minVelocity = Number(input && input.velocityThreshold) > 0 ? Number(input.velocityThreshold) : SWIPE_BACK_VELOCITY;
-      if (dx <= 0) return false;
-      if (Math.abs(dy) > dx) return false;
-      return dx >= distance || velocity >= minVelocity;
-    }
-    function followOffset(dx, width) {
-      var limit = Math.max(80, (Number(width) || 360) / 3);
-      return Math.max(0, Math.min(limit, Math.round(Number(dx) || 0)));
-    }
-    function useLongPress(React, options) {
-      var opts = options || {};
-      var ref = React.useRef ? React.useRef(null) : { current: null };
-      var firedRef = React.useRef ? React.useRef(false) : { current: false };
-      var state = React.useState(false);
-      var pressing = state[0], setPressing = state[1];
-      function clear() {
-        var st = ref.current;
-        if (st && st.timer) {
-          clearTimeout(st.timer);
-          st.timer = null;
-        }
-        ref.current = null;
-        if (pressing) setPressing(false);
-      }
-      React.useEffect(function() {
-        return clear;
-      }, []);
-      function onPointerDown(event) {
-        if (opts.disabled) return;
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        firedRef.current = false;
-        var timer = setTimeout(function() {
-          var st = ref.current;
-          if (!st) return;
-          firedRef.current = true;
-          setPressing(true);
-          st.timer = null;
-          if (typeof opts.onLongPress === "function") opts.onLongPress({ clientX: st.x, clientY: st.y, target: st.target });
-        }, Number(opts.ms) > 0 ? Number(opts.ms) : LONG_PRESS_MS);
-        ref.current = { x: event.clientX, y: event.clientY, target: event.currentTarget, timer };
-      }
-      function onPointerMove(event) {
-        var st = ref.current;
-        if (!st) return;
-        var moved = Math.abs(event.clientX - st.x) + Math.abs(event.clientY - st.y);
-        var tolerance = Number(opts.tolerance) > 0 ? Number(opts.tolerance) : LONG_PRESS_TOLERANCE;
-        if (moved <= tolerance) return;
-        if (st.timer) clearTimeout(st.timer);
-        ref.current = null;
-      }
-      function onPointerUp() {
-        clear();
-      }
-      function onPointerCancel() {
-        clear();
-      }
-      return {
-        pressing,
-        /** 取一次「刚刚发生过长按」并复位：用于在 onClick 里吞掉长按之后紧跟的点击。 */
-        consume: function() {
-          var fired = firedRef.current;
-          firedRef.current = false;
-          return fired;
-        },
-        handlers: {
-          onPointerDown,
-          onPointerMove,
-          onPointerUp,
-          onPointerCancel,
-          onPointerLeave: onPointerUp
-        }
-      };
-    }
-    function usePullToRefresh(React, options) {
-      var opts = options || {};
-      var startRef = React.useRef ? React.useRef(null) : { current: null };
-      var pullState = React.useState(0);
-      var pull = pullState[0], setPull = pullState[1];
-      var refreshState = React.useState(false);
-      var refreshing = refreshState[0], setRefreshing = refreshState[1];
-      function containerOf(event) {
-        return opts.containerRef && opts.containerRef.current || event.currentTarget;
-      }
-      function onPointerDown(event) {
-        if (opts.disabled || refreshing) return;
-        var node = containerOf(event);
-        var atTop = !node || node.scrollTop <= 0;
-        startRef.current = { y: event.clientY, x: event.clientX, atTop };
-      }
-      function onPointerMove(event) {
-        var st = startRef.current;
-        if (!st) return;
-        var dy = event.clientY - st.y;
-        var dx = event.clientX - st.x;
-        if (Math.abs(dx) > Math.abs(dy)) {
-          startRef.current = null;
-          setPull(0);
-          return;
-        }
-        var verdict = pullDecision({ dy, atTop: st.atTop, threshold: opts.threshold, max: opts.max });
-        setPull(verdict.distance);
-        st.trigger = verdict.trigger;
-      }
-      function onPointerUp() {
-        var st = startRef.current;
-        startRef.current = null;
-        if (!st || !st.trigger) {
-          setPull(0);
-          return;
-        }
-        setRefreshing(true);
-        setPull(Number(opts.threshold) > 0 ? Number(opts.threshold) : PULL_THRESHOLD);
-        var result = null;
-        try {
-          result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
-        } catch (error) {
-          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
-        }
-        var done = function() {
-          setRefreshing(false);
-          setPull(0);
-        };
-        if (result && typeof result.then === "function") result.then(done, done);
-        else done();
-      }
-      return {
-        pull,
-        refreshing,
-        handlers: {
-          onPointerDown,
-          onPointerMove,
-          onPointerUp,
-          onPointerCancel: onPointerUp
-        }
-      };
-    }
-    function useEdgeSwipeBack(React, options) {
-      var opts = options || {};
-      var enabled = opts.enabled !== false;
-      var startRef = React.useRef ? React.useRef(null) : { current: null };
-      var offsetState = React.useState(0);
-      var offset = offsetState[0], setOffset = offsetState[1];
-      function onPointerDown(event) {
-        if (!enabled) return;
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        if (opts.ignoreSelector && event.target && typeof event.target.closest === "function") {
-          if (event.target.closest(opts.ignoreSelector)) return;
-        }
-        var rect = event.currentTarget && typeof event.currentTarget.getBoundingClientRect === "function" ? event.currentTarget.getBoundingClientRect() : { left: 0, width: 360 };
-        var edge = Number(opts.edge) > 0 ? Number(opts.edge) : SWIPE_BACK_EDGE;
-        if (event.clientX - rect.left > edge) return;
-        startRef.current = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
-      }
-      function onPointerMove(event) {
-        var st = startRef.current;
-        if (!st) return;
-        var now = Date.now();
-        var dt = now - st.lastAt;
-        if (dt > 0) st.velocity = (event.clientX - st.lastX) / dt;
-        st.lastX = event.clientX;
-        st.lastAt = now;
-        var dx = event.clientX - st.x;
-        if (dx <= 0) {
-          setOffset(0);
-          return;
-        }
-        setOffset(followOffset(dx, st.width));
-      }
-      function onPointerUp(event) {
-        var st = startRef.current;
-        startRef.current = null;
-        if (!st) return;
-        var dx = event && typeof event.clientX === "number" ? event.clientX - st.x : 0;
-        var dy = event && typeof event.clientY === "number" ? event.clientY - st.y : 0;
-        var verdict = swipeBackDecision({ dx, dy, velocity: st.velocity, distance: opts.distance, velocityThreshold: opts.velocityThreshold });
-        setOffset(0);
-        if (verdict && typeof opts.onBack === "function") opts.onBack();
-      }
-      return {
-        offset,
-        handlers: enabled ? { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: function() {
-          startRef.current = null;
-          setOffset(0);
-        } } : {}
-      };
-    }
-    module2.exports = {
-      LONG_PRESS_MS,
-      LONG_PRESS_TOLERANCE,
-      PULL_THRESHOLD,
-      PULL_MAX,
-      SWIPE_BACK_DISTANCE,
-      SWIPE_BACK_EDGE,
-      longPressDecision,
-      pullDecision,
-      swipeBackDecision,
-      followOffset,
-      useLongPress,
-      usePullToRefresh,
-      useEdgeSwipeBack
-    };
-  }
-});
-
-// packages/addons/lib/panel-rules.cjs
-var require_panel_rules = __commonJS({
-  "packages/addons/lib/panel-rules.cjs"(exports2, module2) {
-    "use strict";
-    var HEIGHTS = {
-      half: "var(--wb-panel-h-half,62%)",
-      large: "var(--wb-panel-h-max,92%)"
-    };
-    var KIND_LABEL = { bottom: "\u5E95\u90E8\u9762\u677F", full: "\u6574\u5C4F", dialog: "\u5BF9\u8BDD\u6846", right: "\u53F3\u4FA7\u9762\u677F" };
-    function labelOf(kind) {
-      return KIND_LABEL[kind] || String(kind || "\u9762\u677F");
-    }
-    function panelViolation(top, panel) {
-      if (!top || !panel) return null;
-      var topKind = top.kind || "bottom";
-      var nextKind = panel.kind || "bottom";
-      if (topKind === "bottom") {
-        var nested = nextKind === "bottom" || nextKind === "right";
-        return {
-          code: nested ? "PANEL_ON_SHEET" : "PANEL_OVER_SHEET",
-          level: nested ? "error" : "warn",
-          message: "\u300C" + (top.title || top.id || "\u5E95\u90E8\u9762\u677F") + "\u300D\u8FD8\u662F\u5E95\u90E8\u9762\u677F\uFF0C\u4E0D\u80FD\u518D\u5F80\u4E0A\u538B\u300C" + (panel.title || panel.id || labelOf(nextKind)) + "\u300D\uFF1A" + labelOf(nextKind) + ' \u8FDB\u4E0D\u53BB\u62BD\u5C49\u91CC\u3002\u5148\u5173\u6389\u5B83\uFF0C\u518D push \u4E00\u4E2A kind:"full" \u7684\u7EB5\u6DF1\u5C4F\u3002'
-        };
-      }
-      if (nextKind === "right") {
-        return {
-          code: "RIGHT_ON_LAYER",
-          level: "error",
-          message: "\u53F3\u4FA7\u63A8\u5165\u9762\u677F\u53EA\u80FD\u51FA\u73B0\u5728\u6808\u5E95\uFF08\u5BBD\u6863\uFF09\uFF0C\u5F53\u524D\u6808\u9876\u662F" + labelOf(topKind) + "\uFF1B\u7A84\u6863\u8BF7\u6539\u7528 full\u3002"
-        };
-      }
-      return null;
-    }
-    function heightPercent(value) {
-      if (value === void 0 || value === null || value === "") return null;
-      var n = Number(String(value).replace("%", ""));
-      if (!isFinite(n)) return null;
-      return Math.round(Math.max(30, Math.min(92, n))) + "%";
-    }
-    function panelHeight(panel) {
-      if (!panel) return null;
-      var value = panel.height;
-      if (value === void 0 || value === null || value === "") return null;
-      if (value === "half") return HEIGHTS.half;
-      if (value === "large" || value === "max" || value === "full") return HEIGHTS.large;
-      return heightPercent(value);
-    }
-    module2.exports = {
-      HEIGHTS,
-      panelViolation,
-      heightPercent,
-      panelHeight
-    };
-  }
-});
-
-// packages/addons/lib/panel-host-styles.cjs
-var require_panel_host_styles = __commonJS({
-  "packages/addons/lib/panel-host-styles.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = [
-      // 基础层必须自己撑满视图并成为纵向 flex 容器：宿主用 display:contents 包了一层，
-      // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
-      // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
-      ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
-      // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
-      // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
-      ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",
-      // 面板层要盖住「宿主视图」而不是「整个窗口」：工作台可能被 DSH 嵌在侧栏或分屏里，
-      // 用 fixed inset:0 会横跨整个窗口，窄屏一侧露着别的内容。位置由 JS 按宿主视图盒量出，
-      // 这里的默认值只用于没量到盒子时的兜底。
-      ".wbpanel{position:fixed;left:0;top:0;width:100%;height:100%;z-index:900;display:flex}",
-      // 底部面板自己接 --wb-kb（宿主 keyboard.cjs 写在 <html> 上）：键盘弹起时整层抬到键盘上沿，
-      // 高度由 top 与 bottom 撑出来，不再靠宿主另写一条 .wb-root .wbpanel 的补丁样式。
-      ".wbpanel[data-kind=bottom]{align-items:flex-end;height:auto;bottom:var(--wb-kb,0px)}",
-      ".wbpanel[data-kind=right]{align-items:stretch;justify-content:flex-end}",
-      ".wbpanel[data-kind=full]{align-items:stretch}",
-      ".wbpanel[data-kind=dialog]{align-items:center;justify-content:center;padding:16px}",
-      ".wbpanel-mask{position:absolute;inset:0;background:color-mix(in oklab,var(--wb-text,currentColor) 42%,transparent);border:0;padding:0;margin:0;cursor:default}",
-      ".wbpanel-body{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--wb-card);color:var(--wb-text);box-shadow:0 -8px 28px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent)}",
-      // 底部 sheet 默认占 62%：既露出后面列表的位置感，又够放下搜索与几层树。
-      // 高度百分比相对「面板层」而不是视口，因为面板层本身已经是宿主视图盒。
-      ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,var(--wb-panel-h-half,62%));max-height:var(--wb-panel-h-max,92%);border-radius:var(--wb-panel-radius,14px) var(--wb-panel-radius,14px) 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
-      ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
-      // 键盘弹起时不再留底部安全区：那段留白会变成键盘与内容之间的一条空带。
-      ".wbpanel[data-keyboard=1][data-kind=bottom] .wbpanel-body{padding-bottom:0}",
-      // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
-      ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
-      '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
-      ".wbpanel-grab:active{cursor:grabbing}",
-      "@media (prefers-reduced-motion: reduce){.wbpanel[data-kind=bottom] .wbpanel-body{transition:none}}",
-      ".wbpanel[data-kind=right] .wbpanel-body{width:min(420px,92vw);height:100%;border-left:1px solid var(--wb-line)}",
-      ".wbpanel[data-kind=full] .wbpanel-body{width:100%;height:100%}",
-      ".wbpanel[data-kind=dialog] .wbpanel-body{width:min(520px,100%);max-height:86dvh;border-radius:12px;border:1px solid var(--wb-line)}",
-      ".wbpanel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line);flex:none}",
-      ".wbpanel-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      // 标题 + 副标题两行时，标题不再自己抢 flex，交给外层 .wbpanel-titles 占位。
-      ".wbpanel-titles{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
-      ".wbpanel-titles .wbpanel-title{flex:none}",
-      ".wbpanel-sub{min-width:0;font-size:12px;line-height:1.4;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      // 回退：视觉 24px、命中 40px（§7）。放在标题左侧，是「上一层」而不是「关掉」。
-      ".wbpanel-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;border-radius:8px;border:0;background:transparent;color:var(--wb-text);cursor:pointer;font:inherit;font-size:20px;line-height:1}",
-      ".wbpanel-back:hover,.wbpanel-back:focus-visible{background:var(--wb-surface);outline:0}",
-      ".wbpanel-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);cursor:pointer;font:inherit;font-size:18px;line-height:1}",
-      ".wbpanel-close:hover,.wbpanel-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
-      // 内容区做成 flex 列：面板里的内容想「占满剩余高度、自己决定谁滚」时可以直接 flex:1，
-      // 否则子元素量到的高度只有内容高，底部的固定行会浮在半空（目录树就踩过这个坑）。
-      ".wbpanel-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}",
-      // 不在这里给子元素写 flex:none：那会比插件自己的 .wbtc-sheet{flex:1} 选择器更具体，
-      // 把「占满剩余高度」的意图按死（目录树就是这么第一次没撑开的）。
-      // 底条不属于滚动区：放进 content 里会跟着内容一起滚走（「显示 N 条结果」必须一直在手边）。
-      ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
-      // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
-      ".wbpanel-body{transition:transform .16s ease-out}",
-      ".wbpanel-body[data-swiping=1]{transition:none}",
-      // 关闭动画：160ms 只动 transform + opacity（§8），由 JS 延迟出栈，reduced-motion 下直接出栈。
-      // 关闭中的层要立刻停止接收指针，否则动画期间还能点到正在淡出的按钮。
-      ".wbpanel[data-closing=1]{pointer-events:none}",
-      "@media (prefers-reduced-motion: no-preference){@keyframes wbpanel-out{from{opacity:1}to{opacity:0}}.wbpanel[data-closing=1] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
-    ].join("\n");
-  }
-});
-
-// packages/addons/lib/panel-host.cjs
-var require_panel_host = __commonJS({
-  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
-    "use strict";
-    var gestures = require_gestures();
-    var keyboard2 = require_keyboard_inset();
-    var rules = require_panel_rules();
-    var PANEL_CLOSE_DISTANCE = 96;
-    var PANEL_CLOSE_VELOCITY = 0.5;
-    var CLOSE_ANIMATION_MS = 160;
-    var STYLES = require_panel_host_styles();
-    function createStore(initial, options) {
-      var opts = options || {};
-      var panels = Array.isArray(initial) ? initial.slice() : [];
-      var listeners2 = [];
-      var seq = 0;
-      var lastViolation = null;
-      function report(violation) {
-        lastViolation = violation;
-        var text = "[panel-stack] " + violation.code + "\uFF1A" + violation.message;
-        if (opts.strict) throw new Error(text);
-        if (typeof console === "undefined") return;
-        if (violation.level === "error") console.error(text);
-        else console.warn(text);
-      }
-      function snapshot() {
-        return panels;
-      }
-      function emit() {
-        var list = listeners2.slice();
-        for (var i = 0; i < list.length; i += 1) {
-          try {
-            list[i](panels);
-          } catch (error) {
-            if (typeof console !== "undefined") console.error("[panel-stack] \u8BA2\u9605\u8005\u629B\u9519", error);
-          }
-        }
-      }
-      var store = {
-        /** 当前栈（自底向上）。 */
-        get list() {
-          return panels;
-        },
-        depth: function() {
-          return panels.length;
-        },
-        top: function() {
-          return panels.length ? panels[panels.length - 1] : null;
-        },
-        /** 最近一次被拦下的非法嵌套（层级校验用；没有则 null）。 */
-        lastViolation: function() {
-          return lastViolation;
-        },
-        /** 只问不压：下一个面板能不能开在当前栈顶之上。 */
-        canPush: function(panel) {
-          return rules.panelViolation(store.top(), panel);
-        },
-        subscribe: function(fn) {
-          listeners2.push(fn);
-          return function() {
-            var index = listeners2.indexOf(fn);
-            if (index >= 0) listeners2.splice(index, 1);
-          };
-        },
-        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
-        push: function(panel) {
-          if (!panel) return null;
-          var item = panel;
-          if (!item.id) {
-            seq += 1;
-            item = Object.assign({}, panel, { id: "panel-" + seq });
-          }
-          var violation = rules.panelViolation(store.top(), item);
-          if (violation) report(violation);
-          panels = panels.concat([item]);
-          emit();
-          return item;
-        },
-        /**
-         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
-         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
-         */
-        pop: function(id) {
-          if (!panels.length) return null;
-          var index = panels.length - 1;
-          if (id !== void 0 && id !== null) {
-            for (var i = panels.length - 1; i >= 0; i -= 1) {
-              if (panels[i] && panels[i].id === id) {
-                index = i;
-                break;
-              }
-            }
-            if (!panels[index] || panels[index].id !== id) return null;
-          }
-          var removed = panels[index];
-          if (removed && typeof removed.onClose === "function") {
-            try {
-              removed.onClose();
-            } catch (error) {
-              if (typeof console !== "undefined") console.error("[panel-stack] onClose \u629B\u9519", error);
-            }
-          }
-          panels = panels.slice(0, index).concat(panels.slice(index + 1));
-          emit();
-          return removed;
-        },
-        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
-        closeAll: function() {
-          while (panels.length) store.pop();
-        },
-        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
-        replace: function(panel) {
-          if (!panels.length) return store.push(panel);
-          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
-          panels = panels.slice(0, panels.length - 1).concat([item]);
-          emit();
-          return item;
-        },
-        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
-        find: function(id) {
-          for (var i = panels.length - 1; i >= 0; i -= 1) {
-            if (panels[i] && panels[i].id === id) return panels[i];
-          }
-          return null;
-        }
-      };
-      return store;
-    }
-    function usePanels(React, store) {
-      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
-      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
-        return store.list;
-      }) : (function() {
-        var state = React.useState(store.list);
-        React.useEffect(function() {
-          return store.subscribe(function(next) {
-            state[1](next);
-          });
-        }, [store]);
-        return state[0];
-      })();
-      return { list: list || [], depth: (list || []).length };
-    }
-    function prefersReducedMotion() {
-      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
-      try {
-        return !!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      } catch (error) {
-        return true;
-      }
-    }
-    function PanelHost(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var store = props.store;
-      var state = usePanels(React, store);
-      var list = state.list || [];
-      var doc = typeof document !== "undefined" ? document : null;
-      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
-      var locked = React.useRef ? React.useRef(false) : { current: false };
-      var baseRef = React.useRef ? React.useRef(null) : { current: null };
-      var keyboardInset = keyboard2.useKeyboardInset(React);
-      var closingState = React.useState({});
-      var closing = closingState[0], setClosing = closingState[1];
-      var timers = React.useRef ? React.useRef([]) : { current: [] };
-      var boxState = React.useState(null);
-      var box = boxState[0], setBox = boxState[1];
-      React.useEffect(function() {
-        return function() {
-          timers.current.forEach(function(timer) {
-            clearTimeout(timer);
-          });
-          timers.current = [];
-        };
-      }, []);
-      React.useEffect(function() {
-        if (!doc || typeof window === "undefined") return void 0;
-        function containingBlock(el) {
-          var node = el && el.parentElement;
-          while (node && node !== doc.documentElement) {
-            var cs = window.getComputedStyle(node);
-            var will = cs.willChange || "";
-            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
-              return node;
-            }
-            node = node.parentElement;
-          }
-          return null;
-        }
-        function measure() {
-          var base = baseRef.current;
-          if (!base) return;
-          var frame = base.closest ? base.closest(".wb-immersive") : null;
-          var rect = frame ? frame.getBoundingClientRect() : null;
-          if (!rect || rect.width < 1 || rect.height < 1) {
-            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
-          }
-          var block = containingBlock(base);
-          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
-          setBox({
-            left: Math.round(rect.left - origin.left),
-            top: Math.round(rect.top - origin.top),
-            width: Math.round(rect.width),
-            height: Math.round(rect.height)
-          });
-        }
-        measure();
-        window.addEventListener("resize", measure);
-        window.addEventListener("orientationchange", measure);
-        return function() {
-          window.removeEventListener("resize", measure);
-          window.removeEventListener("orientationchange", measure);
-        };
-      }, [doc]);
-      function closePanel(panel) {
-        if (!panel || panel.dismissible === false) return;
-        if (closing[panel.id]) return;
-        if (props.closeAnimation === false || prefersReducedMotion()) {
-          store.pop(panel.id);
-          return;
-        }
-        setClosing(Object.assign({}, closing, (function() {
-          var patch = {};
-          patch[panel.id] = true;
-          return patch;
-        })()));
-        var timer = setTimeout(function() {
-          store.pop(panel.id);
-          setClosing(function(prev) {
-            var next = Object.assign({}, prev);
-            delete next[panel.id];
-            return next;
-          });
-        }, CLOSE_ANIMATION_MS);
-        timers.current.push(timer);
-      }
-      React.useEffect(function() {
-        if (!list.length || !doc) return void 0;
-        function onKey(event) {
-          if (event.key !== "Escape") return;
-          var top = store.top();
-          if (!top) return;
-          if (top.dismissible === false) return;
-          event.stopPropagation();
-          closePanel(top);
-        }
-        doc.addEventListener("keydown", onKey, true);
-        return function() {
-          doc.removeEventListener("keydown", onKey, true);
-        };
-      }, [list.length, store]);
-      React.useEffect(function() {
-        if (!list.length || !doc) return void 0;
-        var top = store.top();
-        if (!top) return void 0;
-        function surfaceOf() {
-          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
-        }
-        function items() {
-          var surface = surfaceOf();
-          if (!surface) return [];
-          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
-          return Array.prototype.slice.call(list2).filter(function(el) {
-            return el.offsetParent !== null;
-          });
-        }
-        var timer = setTimeout(function() {
-          var surface = surfaceOf();
-          if (!surface) return;
-          if (doc.activeElement && surface.contains(doc.activeElement)) return;
-          var wanted = surface.querySelector("[data-autofocus]");
-          var first = wanted || items()[0];
-          if (first && first.focus) {
-            first.focus();
-            return;
-          }
-          if (surface.focus) {
-            surface.setAttribute("tabindex", "-1");
-            surface.focus();
-          }
-        }, 0);
-        function onTab(event) {
-          if (event.key !== "Tab") return;
-          var surface = surfaceOf();
-          if (!surface) return;
-          var focusables = items();
-          if (!focusables.length) return;
-          var first = focusables[0];
-          var last = focusables[focusables.length - 1];
-          if (!surface.contains(doc.activeElement)) {
-            event.preventDefault();
-            first.focus();
-            return;
-          }
-          if (event.shiftKey && doc.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-            return;
-          }
-          if (!event.shiftKey && doc.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-        doc.addEventListener("keydown", onTab, true);
-        return function() {
-          clearTimeout(timer);
-          doc.removeEventListener("keydown", onTab, true);
-        };
-      }, [list.length, store]);
-      React.useEffect(function() {
-        if (!doc || !doc.body) return void 0;
-        if (list.length && !locked.current) {
-          locked.current = true;
-          lastFocus.current = doc.activeElement || null;
-          doc.body.setAttribute("data-wb-panel-lock", "1");
-          var prev = doc.body.style.overflow;
-          doc.body.style.overflow = "hidden";
-          return function() {
-            doc.body.style.overflow = prev;
-            doc.body.removeAttribute("data-wb-panel-lock");
-            locked.current = false;
-            var back = lastFocus.current;
-            if (back && typeof back.focus === "function") {
-              try {
-                back.focus();
-              } catch (error) {
-              }
-            }
-            lastFocus.current = null;
-          };
-        }
-        return void 0;
-      }, [list.length]);
-      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
-      function grabProps(panel) {
-        return {
-          className: "wbpanel-grab",
-          role: "separator",
-          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
-          onPointerDown: function(event) {
-            var surface = event.currentTarget.parentElement;
-            var layer = surface && surface.parentElement;
-            if (!surface || !layer) return;
-            var box2 = layer.getBoundingClientRect();
-            if (box2.height < 1) return;
-            var saved = dragHeights.current[panel.id];
-            var startH = saved ? saved : box2.height * 0.62;
-            var startY = event.clientY;
-            if (event.currentTarget.setPointerCapture) {
-              try {
-                event.currentTarget.setPointerCapture(event.pointerId);
-              } catch (error) {
-              }
-            }
-            layer.setAttribute("data-resizing", "1");
-            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
-            function move(moveEvent) {
-              var now = Date.now();
-              var dt = now - drag.lastAt;
-              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
-              drag.dy = moveEvent.clientY - startY;
-              drag.lastY = moveEvent.clientY;
-              drag.lastAt = now;
-              var next = startH + (startY - moveEvent.clientY);
-              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
-              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
-            }
-            function end() {
-              layer.removeAttribute("data-resizing");
-              window.removeEventListener("pointermove", move);
-              window.removeEventListener("pointerup", end);
-              window.removeEventListener("pointercancel", end);
-              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
-              if (closed && panel.dismissible !== false) {
-                closePanel(panel);
-                return;
-              }
-              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
-            }
-            window.addEventListener("pointermove", move);
-            window.addEventListener("pointerup", end);
-            window.addEventListener("pointercancel", end);
-            event.preventDefault();
-          }
-        };
-      }
-      function swipeBackProps(panel) {
-        if (panel.kind !== "full" && panel.kind !== "right") return {};
-        if (panel.dismissible === false) return {};
-        var start = null;
-        return {
-          onPointerDown: function(event) {
-            if (event.pointerType === "mouse" && event.button !== 0) return;
-            var body = event.currentTarget;
-            var rect = body.getBoundingClientRect();
-            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
-            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
-            body.setAttribute("data-swiping", "1");
-            if (body.setPointerCapture) {
-              try {
-                body.setPointerCapture(event.pointerId);
-              } catch (error) {
-              }
-            }
-          },
-          onPointerMove: function(event) {
-            if (!start) return;
-            var now = Date.now();
-            var dt = now - start.lastAt;
-            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
-            start.lastX = event.clientX;
-            start.lastAt = now;
-            var dx = event.clientX - start.x;
-            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
-          },
-          onPointerUp: function(event) {
-            if (!start) return;
-            var body = event.currentTarget;
-            var dx = event.clientX - start.x;
-            var dy = event.clientY - start.y;
-            var velocity = start.velocity;
-            start = null;
-            body.removeAttribute("data-swiping");
-            body.style.transform = "none";
-            if (gestures.swipeBackDecision({ dx, dy, velocity })) closePanel(panel);
-          },
-          onPointerCancel: function(event) {
-            start = null;
-            event.currentTarget.removeAttribute("data-swiping");
-            event.currentTarget.style.transform = "none";
-          }
-        };
-      }
-      function renderPanel(panel) {
-        var kind = panel.kind || "bottom";
-        var dismissible = panel.dismissible !== false;
-        var style = box ? {
-          left: box.left + "px",
-          top: box.top + "px",
-          width: box.width + "px",
-          height: kind === "bottom" ? "calc(" + box.height + "px - var(--wb-kb,0px))" : box.height + "px"
-        } : {};
-        var wanted = rules.panelHeight(panel);
-        var savedH = dragHeights.current[panel.id];
-        if (savedH) style["--wbpanel-h"] = savedH;
-        else if (wanted) style["--wbpanel-h"] = wanted;
-        var backSpec = panel.back;
-        var closeNode = dismissible ? h2("button", {
-          type: "button",
-          className: "wbpanel-close",
-          key: "close",
-          "aria-label": "\u5173\u95ED",
-          onClick: function() {
-            closePanel(panel);
-          }
-        }, "\xD7") : null;
-        var titleNode = h2("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
-        if (panel.subtitle) {
-          titleNode = h2("div", { className: "wbpanel-titles", key: "titles" }, [
-            titleNode,
-            h2("div", { className: "wbpanel-sub", key: "sub" }, panel.subtitle)
-          ]);
-        }
-        var head = [
-          backSpec ? h2("button", {
-            type: "button",
-            className: "wbpanel-back",
-            key: "back",
-            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "\u8FD4\u56DE",
-            onClick: function(event) {
-              if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
-                backSpec.onClick({ close: function() {
-                  closePanel(panel);
-                }, store, panel, event });
-                return;
-              }
-              closePanel(panel);
-            }
-          }, "\u2190") : null,
-          titleNode,
-          panel.headExtra || null,
-          closeNode
-        ].filter(Boolean);
-        return h2("div", {
-          className: "wbpanel",
-          "data-kind": kind,
-          "data-panel-id": panel.id,
-          "data-closing": closing[panel.id] ? "1" : void 0,
-          "data-keyboard": keyboardInset ? "1" : void 0,
-          key: panel.id,
-          style
-        }, [
-          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
-            closePanel(panel);
-          } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
-          h2("section", Object.assign({
-            className: "wbpanel-body",
-            key: "body",
-            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
-            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
-            role: dismissible && panel.mask !== false ? "dialog" : "region",
-            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
-            "aria-label": typeof panel.title === "string" ? panel.title : void 0
-          }, swipeBackProps(panel)), [
-            kind === "bottom" ? h2("div", { key: "grab", ...grabProps(panel) }) : null,
-            head.length > 1 || panel.title || backSpec || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, head) : null,
-            h2("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
-              closePanel(panel);
-            }, store, panel }) : panel.children || null),
-            panel.footer ? h2("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
-              closePanel(panel);
-            }, store, panel }) : panel.footer) : null
-          ])
-        ]);
-      }
-      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, [
-        h2("div", {
-          className: "wbpanel-base",
-          key: "base",
-          ref: baseRef,
-          "data-veiled": list.some(function(panel) {
-            return panel.kind === "full" || panel.hideBase;
-          }) ? "true" : void 0,
-          "aria-hidden": list.some(function(panel) {
-            return panel.kind === "full" || panel.hideBase;
-          }) ? "true" : void 0
-        }, props.children)
-      ].concat(list.map(renderPanel)));
-    }
-    module2.exports = {
-      styles: STYLES,
-      CLOSE_ANIMATION_MS,
-      createStore,
-      usePanels,
-      PanelHost
-    };
-  }
-});
-
 // packages/shell/client/automation-page.cjs
 var require_automation_page = __commonJS({
   "packages/shell/client/automation-page.cjs"(exports2, module2) {
@@ -18519,14 +22995,14 @@ var require_button = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs
 var user_exports = {};
 __export(user_exports, {
-  __iconData: () => __iconData44,
+  __iconData: () => __iconData51,
   default: () => User
 });
-var __iconData44, User;
+var __iconData51, User;
 var init_user = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs"() {
     init_createLucideIcon();
-    __iconData44 = {
+    __iconData51 = {
       name: "user",
       size: 24,
       node: [
@@ -18534,17 +23010,17 @@ var init_user = __esm({
         ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
       ]
     };
-    __iconData44.node;
-    User = createLucideIcon(__iconData44);
+    __iconData51.node;
+    User = createLucideIcon(__iconData51);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
-var __iconData45, CircleX;
+var __iconData52, CircleX;
 var init_circle_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs"() {
     init_createLucideIcon();
-    __iconData45 = {
+    __iconData52 = {
       name: "circle-x",
       size: 24,
       node: [
@@ -18554,8 +23030,8 @@ var init_circle_x = __esm({
       ],
       aliases: ["x-circle"]
     };
-    __iconData45.node;
-    CircleX = createLucideIcon(__iconData45);
+    __iconData52.node;
+    CircleX = createLucideIcon(__iconData52);
   }
 });
 
@@ -18570,40 +23046,17 @@ var init_x_circle = __esm({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
-var copy_exports = {};
-__export(copy_exports, {
-  __iconData: () => __iconData46,
-  default: () => Copy
-});
-var __iconData46, Copy;
-var init_copy = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
-    init_createLucideIcon();
-    __iconData46 = {
-      name: "copy",
-      size: 24,
-      node: [
-        ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
-        ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
-      ]
-    };
-    __iconData46.node;
-    Copy = createLucideIcon(__iconData46);
-  }
-});
-
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
 var eye_exports = {};
 __export(eye_exports, {
-  __iconData: () => __iconData47,
+  __iconData: () => __iconData53,
   default: () => Eye
 });
-var __iconData47, Eye;
+var __iconData53, Eye;
 var init_eye = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
     init_createLucideIcon();
-    __iconData47 = {
+    __iconData53 = {
       name: "eye",
       size: 24,
       node: [
@@ -18617,45 +23070,22 @@ var init_eye = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData47.node;
-    Eye = createLucideIcon(__iconData47);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
-var arrow_left_exports = {};
-__export(arrow_left_exports, {
-  __iconData: () => __iconData48,
-  default: () => ArrowLeft
-});
-var __iconData48, ArrowLeft;
-var init_arrow_left = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
-    init_createLucideIcon();
-    __iconData48 = {
-      name: "arrow-left",
-      size: 24,
-      node: [
-        ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
-        ["path", { d: "M19 12H5", key: "x3x0zl" }]
-      ]
-    };
-    __iconData48.node;
-    ArrowLeft = createLucideIcon(__iconData48);
+    __iconData53.node;
+    Eye = createLucideIcon(__iconData53);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 var arrow_right_exports = {};
 __export(arrow_right_exports, {
-  __iconData: () => __iconData49,
+  __iconData: () => __iconData54,
   default: () => ArrowRight
 });
-var __iconData49, ArrowRight;
+var __iconData54, ArrowRight;
 var init_arrow_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
     init_createLucideIcon();
-    __iconData49 = {
+    __iconData54 = {
       name: "arrow-right",
       size: 24,
       node: [
@@ -18663,17 +23093,17 @@ var init_arrow_right = __esm({
         ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
       ]
     };
-    __iconData49.node;
-    ArrowRight = createLucideIcon(__iconData49);
+    __iconData54.node;
+    ArrowRight = createLucideIcon(__iconData54);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
-var __iconData50, CodeXml;
+var __iconData55, CodeXml;
 var init_code_xml = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
     init_createLucideIcon();
-    __iconData50 = {
+    __iconData55 = {
       name: "code-xml",
       size: 24,
       node: [
@@ -18683,8 +23113,8 @@ var init_code_xml = __esm({
       ],
       aliases: ["code-2"]
     };
-    __iconData50.node;
-    CodeXml = createLucideIcon(__iconData50);
+    __iconData55.node;
+    CodeXml = createLucideIcon(__iconData55);
   }
 });
 
@@ -18702,14 +23132,14 @@ var init_code_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
 var pilcrow_exports = {};
 __export(pilcrow_exports, {
-  __iconData: () => __iconData51,
+  __iconData: () => __iconData56,
   default: () => Pilcrow
 });
-var __iconData51, Pilcrow;
+var __iconData56, Pilcrow;
 var init_pilcrow = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
     init_createLucideIcon();
-    __iconData51 = {
+    __iconData56 = {
       name: "pilcrow",
       size: 24,
       node: [
@@ -18718,8 +23148,8 @@ var init_pilcrow = __esm({
         ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
       ]
     };
-    __iconData51.node;
-    Pilcrow = createLucideIcon(__iconData51);
+    __iconData56.node;
+    Pilcrow = createLucideIcon(__iconData56);
   }
 });
 
@@ -19367,378 +23797,6 @@ var require_body_toggle = __commonJS({
         }, h2("span", { key: props.mode, className: "wb-body-toggle-icon", "aria-hidden": true }, h2(props.Icon, { name: plain ? "pilcrow" : "code-2", size: 14 })));
       };
     };
-  }
-});
-
-// packages/addons/lib/card-list.cjs
-var require_card_list = __commonJS({
-  "packages/addons/lib/card-list.cjs"(exports2, module2) {
-    "use strict";
-    var gestures = require_gestures();
-    var cardDensity = require_card_density();
-    var STYLES = [
-      ".wbcard-list{display:flex;flex-direction:column;gap:8px;min-width:0}",
-      // 下拉刷新：滚动容器由共享件提供，插件不再各自建一个 overflow:auto 再配一套指示条。
-      ".wbcard-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column}",
-      ".wbcard-pull{flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--wb-muted);font-size:12px;transition:height .12s ease}",
-      ".wbcard-pull[data-refreshing=1] .wbcard-pull-text{color:var(--wb-accent)}",
-      ".wbcard-item[data-pressing=1]{opacity:.72}",
-      ".wbcard-list-bar{display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 0;color:var(--wb-muted);font-size:12px}",
-      ".wbcard{border:1px solid var(--wb-line);border-radius:var(--wb-radius-card,10px);background:var(--wb-card);color:var(--wb-text);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:border-color .12s ease,background .12s ease}",
-      ".wbcard:hover{border-color:var(--wb-border)}",
-      ".wbcard:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbcard[data-active=1]{border-color:var(--wb-accent)}",
-      ".wbcard-top{display:flex;align-items:flex-start;gap:8px;min-width:0}",
-      ".wbcard-title{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}",
-      ".wbcard-badges{display:flex;flex-wrap:wrap;gap:4px}",
-      ".wbcard-badge{font-size:11px;line-height:1.6;padding:0 6px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-muted);background:var(--wb-surface);white-space:nowrap}",
-      ".wbcard-badge[data-tone=ok]{color:var(--wb-ok);border-color:color-mix(in oklab,var(--wb-ok) 40%,var(--wb-line))}",
-      ".wbcard-badge[data-tone=warn]{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 40%,var(--wb-line))}",
-      ".wbcard-badge[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
-      ".wbcard-meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--wb-muted);min-width:0}",
-      ".wbcard-meta>span{min-width:0;overflow-wrap:anywhere}",
-      ".wbcard-body{font-size:13px;line-height:1.5;color:var(--wb-text)}",
-      ".wbcard-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}",
-      ".wbcard-actions .wbcard-btn{min-height:32px}",
-      ".wbcard-empty{padding:28px 12px;text-align:center;color:var(--wb-muted);font-size:13px}",
-      ".wbcard-error{padding:14px 12px;border:1px solid color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line));border-radius:10px;color:var(--wb-danger);font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between}",
-      ".wbcard-skel{border:1px solid var(--wb-line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}",
-      ".wbcard-skel i{display:block;height:10px;border-radius:5px;background:var(--wb-surface);animation:wbcard-pulse 1.3s ease-in-out infinite}",
-      ".wbcard-skel i:nth-child(1){width:56%}.wbcard-skel i:nth-child(2){width:88%}.wbcard-skel i:nth-child(3){width:34%}",
-      ".wbcard-skel .wbcard-skel-thumb{width:var(--wb-card-thumb,56px);height:var(--wb-card-thumb,56px);border-radius:8px;flex:none}",
-      ".wbcard-meta-more{color:var(--wb-muted);font-variant-numeric:tabular-nums}",
-      // —— 密度档：只有挂了 data-wb-card-density 才生效，字号一律走 density-tokens ——
-      ".wbcard[data-wb-card-density]{gap:var(--wb-card-gap);padding:var(--wb-card-pad-y) var(--wb-card-pad-x)}",
-      // —— 状态点：不占一整枚徽标，只给「进行中/已逾期」这类单值状态一个色点 ——
-      ".wbcard-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--wb-muted)}",
-      ".wbcard-dot[data-tone=ok]{background:var(--wb-ok)}",
-      ".wbcard-dot[data-tone=warn]{background:var(--wb-warn)}",
-      ".wbcard-dot[data-tone=danger]{background:var(--wb-danger)}",
-      ".wbcard-dot[data-tone=accent]{background:var(--wb-accent)}",
-      // —— 图片位：固定比例 + 占位底色；加载失败由 onError 摘掉整块图位，不留空框（§6 图片加载） ——
-      ".wbcard-media{display:flex;align-items:flex-start;gap:10px;min-width:0}",
-      ".wbcard-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}",
-      ".wbcard-thumb{flex:none;width:var(--wb-card-thumb);height:var(--wb-card-thumb);object-fit:cover;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
-      ".wbcard-thumb-ph{flex:none;width:var(--wb-card-thumb);height:var(--wb-card-thumb);border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface)}",
-      // —— 分组粘性头：滚动时把「今天 / 明天」这类分组名钉住，计数跟在标题后面 ——
-      ".wbcard-group{display:flex;flex-direction:column;gap:8px}",
-      ".wbcard-group-head{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:1;padding:6px 2px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
-      ".wbcard-group-title{min-width:0;font-size:12px;font-weight:600;color:var(--wb-muted)}",
-      ".wbcard-group-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-line);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
-      ".wbcard-group-action{margin-left:auto;flex:none}",
-      ".wbcard-group-empty{padding:6px 2px;color:var(--wb-muted);font-size:12px}",
-      // —— 尾注：列表最后一行的统计/说明，不参与点击 ——
-      ".wbcard-footnote{padding:6px 2px 2px;text-align:center;color:var(--wb-muted);font-size:12px}",
-      ".wbcard-btn-more{min-width:32px}",
-      "@media (prefers-reduced-motion: reduce){.wbcard-skel i{animation:none}}",
-      "@keyframes wbcard-pulse{0%,100%{opacity:.55}50%{opacity:1}}"
-    ].join("\n");
-    function pageState(input) {
-      var loading = !!(input && input.loading);
-      var hasMore = !!(input && input.hasMore);
-      var count = Number(input && input.count) || 0;
-      if (loading) return "loading";
-      if (!count) return "empty";
-      if (hasMore) return "more";
-      return "end";
-    }
-    function skeletonRows(count) {
-      var n = count === void 0 || count === null || count === "" ? 3 : Number(count);
-      return Math.max(1, Math.min(6, Math.round(n)));
-    }
-    function Card(props) {
-      var h2 = props.h;
-      var cap = cardDensity.caps(props.density);
-      var badges = Array.isArray(props.badges) ? props.badges : [];
-      var meta = Array.isArray(props.meta) ? props.meta.filter(Boolean) : [];
-      var metaHidden = 0;
-      if (cap && meta.length > cap.metaMax) {
-        metaHidden = meta.length - cap.metaMax;
-        meta = meta.slice(0, cap.metaMax);
-      }
-      var actions = props.actions;
-      if (cap && Array.isArray(actions) && actions.length > cap.actions && typeof props.onActionsOverflow === "function") {
-        var overflow = actions.slice(cap.actions);
-        actions = actions.slice(0, cap.actions).concat([
-          h2("button", {
-            key: "wbcard-more",
-            type: "button",
-            className: "wbcard-btn wbcard-btn-more",
-            "aria-label": props.moreActionsLabel || "\u66F4\u591A\u52A8\u4F5C",
-            onClick: function(event) {
-              event.stopPropagation();
-              props.onActionsOverflow(overflow, event);
-            }
-          }, "\u22EF")
-        ]);
-      }
-      var image = props.image && (typeof props.image === "string" ? { src: props.image } : props.image);
-      var dotTone = typeof props.dot === "string" ? props.dot : props.dot && (props.dot.tone || "muted");
-      var top = h2("div", { className: "wbcard-top", key: "top" }, [
-        dotTone ? h2("span", { className: "wbcard-dot", key: "dot", "data-tone": dotTone, "aria-hidden": "true" }) : null,
-        h2("div", { className: "wbcard-title", key: "t" }, props.title || ""),
-        badges.length ? h2("div", { className: "wbcard-badges", key: "b" }, badges.map(function(badge, index) {
-          var item = typeof badge === "string" ? { text: badge } : badge;
-          return h2("span", { className: "wbcard-badge", "data-tone": item.tone || "neutral", key: (item.text || "") + index }, item.text || "");
-        })) : null
-      ]);
-      var metaNode = meta.length || metaHidden ? h2("div", { className: "wbcard-meta", key: "m" }, meta.map(function(text, index) {
-        return h2("span", { key: index }, typeof text === "string" ? text : text && text.text || "");
-      }).concat(metaHidden ? [h2("span", { className: "wbcard-meta-more", key: "more-meta", title: props.moreMetaTitle || "" }, "+" + metaHidden)] : [])) : null;
-      var bodyNode = props.body ? h2("div", { className: "wbcard-body", key: "body" }, props.body) : null;
-      var main = [top, metaNode, bodyNode];
-      return h2(props.href ? "a" : "div", {
-        className: "wbcard" + (props.className ? " " + props.className : ""),
-        "data-active": props.active ? "1" : "0",
-        "data-wb-card-density": cap ? cap.name : void 0,
-        href: props.href,
-        role: props.href ? void 0 : "button",
-        tabIndex: props.href ? void 0 : 0,
-        onClick: props.onClick,
-        onKeyDown: props.href ? void 0 : function(event) {
-          if (event.key !== "Enter" && event.key !== " ") return;
-          event.preventDefault();
-          if (typeof props.onClick === "function") props.onClick(event);
-        }
-      }, [
-        // 有图才多包一层：没有图片位时保持原来的三个直接子节点，六个已改造域的外观不变。
-        image ? h2("div", { className: "wbcard-media", key: "media" }, [
-          image.src ? h2("img", {
-            className: "wbcard-thumb",
-            key: "img",
-            src: image.src,
-            alt: image.alt || "",
-            loading: "lazy",
-            style: image.ratio ? { aspectRatio: image.ratio } : void 0,
-            onError: function(event) {
-              var node = event && event.currentTarget;
-              if (!node) return;
-              node.className = "wbcard-thumb-ph";
-              node.removeAttribute("src");
-              node.setAttribute("aria-hidden", "true");
-            }
-          }) : h2("span", { className: "wbcard-thumb-ph", key: "ph", "aria-hidden": "true" }),
-          h2("div", { className: "wbcard-main", key: "main" }, main)
-        ]) : main,
-        props.actions ? h2("div", {
-          className: "wbcard-actions",
-          key: "a",
-          // §7：整卡可点 + 卡内次操作并存，动作区必须吃掉 click/keydown，否则点「完成」
-          // 会顺带钻进详情；href 卡还要拦掉默认的锚点跳转。
-          onClick: function(event) {
-            event.stopPropagation();
-          },
-          onKeyDown: function(event) {
-            event.stopPropagation();
-          }
-        }, actions) : null
-      ]);
-    }
-    function CardRow(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var longPress = gestures.useLongPress(React, {
-        disabled: !props.onLongPress,
-        onLongPress: props.onLongPress ? function(point) {
-          props.onLongPress(point);
-        } : void 0
-      });
-      var handlers = props.onLongPress ? longPress.handlers : {};
-      return h2("div", Object.assign({
-        className: "wbcard-item",
-        "data-pressing": longPress.pressing ? "1" : "0",
-        onClick: props.onLongPress ? function(event) {
-          if (longPress.consume()) return;
-          if (typeof props.onClick === "function") props.onClick(event);
-        } : props.onClick
-      }, handlers), props.children);
-    }
-    function CardList(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var items = Array.isArray(props.items) ? props.items : [];
-      var groups = Array.isArray(props.groups) ? props.groups : [];
-      var cap = cardDensity.caps(props.density);
-      var total = groups.length ? groups.reduce(function(sum, group) {
-        return sum + (group && Array.isArray(group.items) ? group.items.length : 0);
-      }, 0) : items.length;
-      var state = pageState({ loading: props.loading, hasMore: props.hasMore, count: total });
-      var sentinel = React.useRef ? React.useRef(null) : { current: null };
-      React.useEffect(function() {
-        if (typeof props.onLoadMore !== "function" || !props.hasMore || props.loading) return void 0;
-        var node = sentinel.current;
-        if (!node || typeof IntersectionObserver === "undefined") return void 0;
-        var observer = new IntersectionObserver(function(entries) {
-          if (entries.some(function(entry) {
-            return entry.isIntersecting;
-          })) props.onLoadMore();
-        }, { rootMargin: "160px" });
-        observer.observe(node);
-        return function() {
-          observer.disconnect();
-        };
-      }, [props.hasMore, props.loading, props.onLoadMore, total]);
-      function keyOf(item, index) {
-        if (typeof props.keyOf === "function") {
-          var key = props.keyOf(item, index);
-          return key === void 0 || key === null ? String(index) : String(key);
-        }
-        return String(index);
-      }
-      function rowOf(item, index, prefix, rowProps) {
-        return h2(CardRow, Object.assign({
-          key: prefix + keyOf(item, index),
-          h: h2,
-          React,
-          onClick: props.onItemClick ? function(event) {
-            props.onItemClick(item, event);
-          } : void 0,
-          onLongPress: props.onItemLongPress ? function(point) {
-            props.onItemLongPress(item, point, index);
-          } : void 0
-        }, rowProps), typeof props.renderItem === "function" ? props.renderItem(item, index) : h2(Card, { h: h2, density: props.density, title: String(item && item.title) }));
-      }
-      var children = [];
-      if (props.loading && !total) {
-        for (var i = 0; i < skeletonRows(props.skeletonCount); i += 1) {
-          children.push(h2("div", { className: "wbcard-skel", key: "skel-" + i, "aria-hidden": "true" }, [
-            // 带图位的骨架：骨架屏也要提前把缩略图的位置占住，否则数据到了整列会横向挤一下。
-            props.skeletonImage ? h2("i", { key: "thumb", className: "wbcard-skel-thumb" }) : null,
-            h2("i", { key: "a" }),
-            h2("i", { key: "b" }),
-            h2("i", { key: "c" })
-          ]));
-        }
-      } else if (props.error) {
-        children.push(h2("div", { className: "wbcard-error", key: "err", role: "alert" }, [
-          h2("span", { key: "t" }, String(props.error)),
-          typeof props.onRetry === "function" ? h2("button", { key: "r", type: "button", className: "wbcard-btn", onClick: props.onRetry }, props.retryLabel || "\u91CD\u8BD5") : null
-        ]));
-      } else if (!total) {
-        children.push(h2("div", { className: "wbcard-empty", key: "empty" }, props.empty || "\u6CA1\u6709\u6570\u636E"));
-      } else if (groups.length) {
-        groups.forEach(function(group, groupIndex) {
-          var list = group && Array.isArray(group.items) ? group.items : [];
-          var groupKey = String(group && group.key || groupIndex);
-          var head = h2("div", { className: "wbcard-group-head", key: "head-" + groupKey }, [
-            h2("span", { className: "wbcard-group-title", key: "t" }, group && group.title || ""),
-            h2(
-              "span",
-              { className: "wbcard-group-count", key: "c", "aria-label": (props.countLabel || "\u6761\u6570") + " " + (group && group.count !== void 0 ? group.count : list.length) },
-              String(group && group.count !== void 0 ? group.count : list.length)
-            ),
-            group && group.action ? h2("span", { className: "wbcard-group-action", key: "a" }, group.action) : null
-          ]);
-          children.push(h2("div", { className: "wbcard-group", key: "group-" + groupKey, "data-group": groupKey }, [head].concat(
-            list.length ? list.map(function(item, index) {
-              return rowOf(item, index, groupKey + ":", group && group.rowProps);
-            }) : [h2("div", { className: "wbcard-group-empty", key: "none" }, group && group.empty || props.groupEmpty || "\u6682\u65E0")]
-          )));
-        });
-      } else {
-        items.forEach(function(item, index) {
-          children.push(rowOf(item, index, ""));
-        });
-      }
-      if (total && state === "more") {
-        children.push(h2(
-          "div",
-          { className: "wbcard-list-bar", key: "more", ref: sentinel },
-          props.loading ? "\u52A0\u8F7D\u4E2D\u2026" : typeof props.onLoadMore === "function" ? h2("button", { type: "button", className: "wbcard-btn", onClick: props.onLoadMore }, props.moreLabel || "\u52A0\u8F7D\u66F4\u591A") : "\u8FD8\u6709\u66F4\u591A"
-        ));
-      } else if (total && state === "end" && props.endLabel) {
-        children.push(h2("div", { className: "wbcard-list-bar", key: "end" }, props.endLabel));
-      }
-      if (total && props.footnote) {
-        children.push(h2("div", { className: "wbcard-footnote", key: "footnote" }, props.footnote));
-      }
-      return h2("div", {
-        className: "wbcard-list" + (props.className ? " " + props.className : ""),
-        "data-wb-card-density": cap ? cap.name : void 0
-      }, children);
-    }
-    function PullRefresh(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var ref = React.useRef ? React.useRef(null) : { current: null };
-      var external = props.scrollRef;
-      function attach(node) {
-        ref.current = node;
-        if (!external) return;
-        if (typeof external === "object" && "current" in external) external.current = node;
-        else if (typeof external === "function") external(node);
-      }
-      var pull = gestures.usePullToRefresh(React, {
-        containerRef: ref,
-        onRefresh: props.onRefresh,
-        disabled: props.disabled,
-        threshold: props.threshold,
-        max: props.max
-      });
-      var label = pull.refreshing ? props.refreshingLabel || "\u5237\u65B0\u4E2D\u2026" : pull.pull > 0 ? props.releaseLabel || "\u677E\u5F00\u5237\u65B0" : "";
-      return h2("div", Object.assign({
-        className: "wbcard-scroll" + (props.className ? " " + props.className : ""),
-        ref: attach,
-        onScroll: props.onScroll
-      }, pull.handlers), [
-        h2("div", {
-          className: "wbcard-pull",
-          key: "pull",
-          "data-refreshing": pull.refreshing ? "1" : "0",
-          style: { height: pull.pull ? pull.pull + "px" : "0px" },
-          "aria-hidden": pull.pull || pull.refreshing ? "false" : "true"
-        }, h2("span", { className: "wbcard-pull-text" }, label)),
-        h2("div", { className: "wbcard-list-body", key: "body" }, props.children)
-      ]);
-    }
-    module2.exports = {
-      styles: STYLES,
-      pageState,
-      skeletonRows,
-      Card,
-      CardList,
-      CardRow,
-      PullRefresh,
-      // 密度档表：模块要自己算「还剩几个字段」时用它，别复制数字。
-      densityCaps: cardDensity.caps,
-      DENSITIES: cardDensity.CARD_DENSITIES
-    };
-  }
-});
-
-// packages/addons/lib/clipboard.cjs
-var require_clipboard = __commonJS({
-  "packages/addons/lib/clipboard.cjs"(exports2, module2) {
-    function copyText(text) {
-      var value = String(text == null ? "" : text);
-      if (!value) return Promise.resolve(false);
-      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(value).then(function() {
-          return true;
-        }, function() {
-          return fallback(value);
-        });
-      }
-      return Promise.resolve(fallback(value));
-    }
-    function fallback(value) {
-      try {
-        if (typeof document === "undefined" || !document.body) return false;
-        var area = document.createElement("textarea");
-        area.value = value;
-        area.setAttribute("readonly", "readonly");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(area);
-        return Boolean(ok);
-      } catch (e) {
-        return false;
-      }
-    }
-    module2.exports = { copyText };
   }
 });
 
@@ -20663,233 +24721,6 @@ var require_description = __commonJS({
   }
 });
 
-// packages/addons/lib/display-variants.cjs
-var require_display_variants = __commonJS({
-  "packages/addons/lib/display-variants.cjs"(exports2, module2) {
-    "use strict";
-    var LEAF_KEYS = [
-      "minWidth",
-      "maxWidth",
-      "minHeight",
-      "maxHeight",
-      "minAspect",
-      "maxAspect",
-      "orientation",
-      "pointer",
-      "hover",
-      "platform"
-    ];
-    var NUMERIC_KEYS = { minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1, minAspect: 1, maxAspect: 1 };
-    var warned = /* @__PURE__ */ Object.create(null);
-    function warnOnce(label, message) {
-      if (warned[label]) return;
-      warned[label] = true;
-      try {
-        if (typeof console !== "undefined" && console && typeof console.warn === "function") console.warn("[display] " + message);
-      } catch (e) {
-      }
-    }
-    function isPlainObject(value) {
-      return value !== null && typeof value === "object" && !Array.isArray(value);
-    }
-    function matchLeaf(key, expected, display) {
-      if (NUMERIC_KEYS[key]) {
-        if (typeof expected !== "number" || !isFinite(expected)) {
-          warnOnce("num:" + key, key + " \u5FC5\u987B\u662F\u6709\u9650\u6570\u5B57\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-          return null;
-        }
-        var actual;
-        if (key === "minAspect" || key === "maxAspect") actual = display.aspect;
-        else if (key === "minHeight" || key === "maxHeight") actual = display.height;
-        else actual = display.width;
-        if (typeof actual !== "number" || !isFinite(actual)) return null;
-        if (key.indexOf("min") === 0) return actual >= expected;
-        return actual <= expected;
-      }
-      if (key === "hover") {
-        if (typeof expected !== "boolean") {
-          warnOnce("hover", "hover \u53EA\u80FD\u662F\u5E03\u5C14\u503C\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-          return null;
-        }
-        return display.hover === expected;
-      }
-      if (key === "platform") {
-        if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
-        if (typeof expected === "string") return display.platform === expected;
-        warnOnce("platform", "platform \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\u6216\u5B57\u7B26\u4E32\u6570\u7EC4\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-        return null;
-      }
-      if (typeof expected === "string") return display[key] === expected;
-      warnOnce(key, key + " \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-      return null;
-    }
-    function specificityOnPath(when, display) {
-      if (when === void 0 || when === null) return 0;
-      if (!isPlainObject(when)) {
-        warnOnce("shape", "when \u5FC5\u987B\u662F\u5BF9\u8C61");
-        return null;
-      }
-      var keys = Object.keys(when);
-      var total = 0;
-      for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
-        if (key === "all" || key === "any") continue;
-        if (LEAF_KEYS.indexOf(key) < 0) {
-          warnOnce("key:" + key, "\u672A\u77E5\u8C13\u8BCD\u952E " + key + "\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
-          return null;
-        }
-        var hit = matchLeaf(key, when[key], display || {});
-        if (hit === null) return null;
-        if (!hit) return null;
-        total += 1;
-      }
-      if ("all" in when) {
-        if (!Array.isArray(when.all)) {
-          warnOnce("all", "all \u5FC5\u987B\u662F\u6570\u7EC4");
-          return null;
-        }
-        for (var a = 0; a < when.all.length; a++) {
-          var sub = specificityOnPath(when.all[a], display);
-          if (sub === null) return null;
-          total += sub;
-        }
-      }
-      if ("any" in when) {
-        if (!Array.isArray(when.any)) {
-          warnOnce("any", "any \u5FC5\u987B\u662F\u6570\u7EC4");
-          return null;
-        }
-        var best = -1;
-        for (var b = 0; b < when.any.length; b++) {
-          var branch = specificityOnPath(when.any[b], display);
-          if (branch !== null && branch > best) best = branch;
-        }
-        if (best < 0) return null;
-        total += best;
-      }
-      return total;
-    }
-    function matchWhen(when, display) {
-      return specificityOnPath(when, display) !== null;
-    }
-    function specificityOf(when, display) {
-      var score = specificityOnPath(when, display);
-      return score === null ? -1 : score;
-    }
-    function resolveVariant(view, display) {
-      var source = view || {};
-      var component = source.component;
-      var variants = Array.isArray(source.display) ? source.display : null;
-      if (!variants || !variants.length) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-variants" };
-      }
-      if (!display) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-display" };
-      }
-      var best = null;
-      for (var i = 0; i < variants.length; i++) {
-        var variant = variants[i];
-        if (!isPlainObject(variant)) {
-          warnOnce("variant:" + i, "\u53D8\u4F53\u5FC5\u987B\u662F\u5BF9\u8C61\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
-          continue;
-        }
-        if (!variant.id) {
-          warnOnce("variant-id:" + i, "\u53D8\u4F53\u7F3A\u5C11 id\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
-          continue;
-        }
-        if (typeof variant.component !== "function") {
-          warnOnce("variant-comp:" + i, "\u53D8\u4F53 " + variant.id + " \u6CA1\u6709 component\uFF0C\u5DF2\u8DF3\u8FC7");
-          continue;
-        }
-        var score = specificityOnPath(variant.when, display);
-        if (score === null) continue;
-        if (!best || score >= best.specificity) best = { variant, specificity: score, index: i };
-      }
-      if (!best) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-match" };
-      }
-      return {
-        id: best.variant.id,
-        component: best.variant.component,
-        variant: best.variant,
-        specificity: best.specificity,
-        index: best.index,
-        unsupported: Boolean(best.variant.unsupported),
-        reason: "matched"
-      };
-    }
-    function whenText(when) {
-      if (when === void 0 || when === null) return "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
-      if (!isPlainObject(when)) return "\u975E\u6CD5\u8C13\u8BCD";
-      var parts = [];
-      var label = {
-        minWidth: "\u5BBD\u5EA6 \u2265",
-        maxWidth: "\u5BBD\u5EA6 \u2264",
-        minHeight: "\u9AD8\u5EA6 \u2265",
-        maxHeight: "\u9AD8\u5EA6 \u2264",
-        minAspect: "\u5BBD\u9AD8\u6BD4 \u2265",
-        maxAspect: "\u5BBD\u9AD8\u6BD4 \u2264",
-        orientation: "\u65B9\u5411 =",
-        pointer: "\u6307\u9488 =",
-        hover: "\u53EF\u60AC\u505C =",
-        platform: "\u5E73\u53F0 ="
-      };
-      Object.keys(when).forEach(function(key) {
-        if (key === "all" || key === "any") return;
-        var value = when[key];
-        if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
-        else parts.push((label[key] || key) + " " + String(value));
-      });
-      if (Array.isArray(when.all) && when.all.length) parts.push("\u5168\u90E8\u6EE1\u8DB3\uFF08" + when.all.map(whenText).join("\uFF1B") + "\uFF09");
-      if (Array.isArray(when.any) && when.any.length) parts.push("\u4EFB\u4E00\u6EE1\u8DB3\uFF08" + when.any.map(whenText).join("\uFF1B") + "\uFF09");
-      return parts.length ? parts.join(" \u4E14 ") : "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
-    }
-    function displayCacheKey(display) {
-      if (!display) return "";
-      var w = Math.round(Number(display.width) || 0);
-      var h2 = Math.round(Number(display.height) || 0);
-      return w + "x" + h2 + "|" + (display.pointer || "-") + "|" + (display.hover === true ? "hover" : "nohover") + "|" + (display.platform || "-");
-    }
-    function hasVariants(view) {
-      return Boolean(view && Array.isArray(view.display) && view.display.some(function(v) {
-        return v && typeof v.component === "function";
-      }));
-    }
-    function describeFromBox(box, env) {
-      var width = Math.max(0, Math.round(Number(box && box.width || 0)));
-      var height = Math.max(0, Math.round(Number(box && box.height || 0)));
-      var e = env || {};
-      var aspect = height > 0 ? Math.round(width / height * 100) / 100 : 0;
-      var orientation = width > height ? "landscape" : width < height ? "portrait" : "square";
-      return {
-        width,
-        height,
-        aspect,
-        orientation,
-        pointer: e.pointer === "coarse" ? "coarse" : e.pointer === "none" ? "none" : "fine",
-        hover: e.hover === true,
-        platform: typeof e.platform === "string" && e.platform ? e.platform : "web",
-        safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
-      };
-    }
-    function isCompact(display) {
-      if (!display) return false;
-      return display.pointer === "coarse" || Number(display.width) < 760;
-    }
-    module2.exports = {
-      isCompact,
-      LEAF_KEYS,
-      matchWhen,
-      specificityOf,
-      resolveVariant,
-      whenText,
-      displayCacheKey,
-      hasVariants,
-      describeFromBox
-    };
-  }
-});
-
 // packages/addons/lib/filter-checklist.cjs
 var require_filter_checklist = __commonJS({
   "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
@@ -21609,14 +25440,14 @@ var require_search_picker = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var eye_off_exports = {};
 __export(eye_off_exports, {
-  __iconData: () => __iconData52,
+  __iconData: () => __iconData57,
   default: () => EyeOff
 });
-var __iconData52, EyeOff;
+var __iconData57, EyeOff;
 var init_eye_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
     init_createLucideIcon();
-    __iconData52 = {
+    __iconData57 = {
       name: "eye-off",
       size: 24,
       node: [
@@ -21638,8 +25469,8 @@ var init_eye_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData52.node;
-    EyeOff = createLucideIcon(__iconData52);
+    __iconData57.node;
+    EyeOff = createLucideIcon(__iconData57);
   }
 });
 
@@ -23933,75 +27764,6 @@ var require_system_tabs = __commonJS({
   }
 });
 
-// packages/shell/client/home-categories.cjs
-var require_home_categories = __commonJS({
-  "packages/shell/client/home-categories.cjs"(exports2, module2) {
-    "use strict";
-    var pickTitle2 = require_title_text().pickTitle;
-    function categoryTitle(cat, t, lang) {
-      var key = "cat_" + String(cat && cat.id);
-      var text = typeof t === "function" ? t(key) : key;
-      if (text && text !== key) return text;
-      return pickTitle2(cat && cat.title, lang) || String(cat && cat.id || "");
-    }
-    function homeGroups(categories, list, t, lang) {
-      var cats = Array.isArray(categories) ? categories : null;
-      if (!cats || !cats.length) return null;
-      var known = {};
-      var fallbackId = "";
-      cats.forEach(function(c) {
-        if (!c || !c.id) return;
-        known[c.id] = true;
-        if (c.fallback && !fallbackId) fallbackId = c.id;
-      });
-      if (!fallbackId) fallbackId = cats[cats.length - 1].id;
-      var bucket = {};
-      cats.forEach(function(c) {
-        if (c && c.id) bucket[c.id] = [];
-      });
-      (Array.isArray(list) ? list : []).forEach(function(a) {
-        var id = a && typeof a.category === "string" && known[a.category] ? a.category : fallbackId;
-        (bucket[id] || (bucket[id] = [])).push(a);
-      });
-      var groups = [];
-      cats.forEach(function(c) {
-        var items = bucket[c.id] || [];
-        if (!items.length) return;
-        groups.push({ id: c.id, title: categoryTitle(c, t, lang), count: items.length, items });
-      });
-      return groups;
-    }
-    function homeSection(jsx2, categories, list, opts) {
-      var groups = homeGroups(categories, list, opts.t, opts.lang);
-      if (!groups) return jsx2.jsx("div", { className: "wb-home-grid", children: list.map(opts.addonCard) });
-      return jsx2.jsx("div", {
-        className: "wb-home-cats",
-        children: groups.map(function(g) {
-          return jsx2.jsxs("section", {
-            className: "wb-home-cat",
-            children: [
-              jsx2.jsxs("div", {
-                className: "wb-home-cat-head",
-                children: [
-                  jsx2.jsx("h3", { children: pickTitle2(g.title, opts.lang) }),
-                  jsx2.jsx("span", { className: "wb-home-cat-count", children: g.count })
-                ]
-              }),
-              jsx2.jsx("div", { className: "wb-home-grid", children: g.items.map(opts.addonCard) })
-            ]
-          }, g.id);
-        })
-      });
-    }
-    module2.exports = {
-      homeGroups,
-      categoryTitle,
-      pickTitle: pickTitle2,
-      homeSection
-    };
-  }
-});
-
 // packages/shell/client/view-tabs.cjs
 var require_view_tabs = __commonJS({
   "packages/shell/client/view-tabs.cjs"(exports2, module2) {
@@ -25205,6 +28967,280 @@ var require_catalog = __commonJS({
   }
 });
 
+// packages/shell/client/queue-controller.cjs
+var require_queue_controller = __commonJS({
+  "packages/shell/client/queue-controller.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var PM = require_panel_host();
+    var Clipboard = require_clipboard();
+    var PAGE_SIZE = 50;
+    var STATUS_ZH = { queued: "\u6392\u961F", pending: "\u5F85\u6295\u9012", running: "\u6295\u9012\u4E2D", done: "\u5DF2\u5B8C\u6210", dead: "\u6B7B\u4FE1" };
+    var STATUS_EN = { queued: "queued", pending: "pending", running: "running", done: "done", dead: "dead" };
+    function statusText(lang, status) {
+      var map = String(lang || "").indexOf("en") === 0 ? STATUS_EN : STATUS_ZH;
+      return map[status] || status || "";
+    }
+    function clockText(value) {
+      if (!value) return "\u2014";
+      var date = new Date(value);
+      if (isNaN(date.getTime())) return String(value);
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+      return pad(date.getHours()) + ":" + pad(date.getMinutes());
+    }
+    function agoText(t, value) {
+      var date = new Date(value);
+      if (!value || isNaN(date.getTime())) return "\u2014";
+      var diff = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1e3));
+      if (diff < 60) return t("host_just_now");
+      if (diff < 3600) return Math.floor(diff / 60) + " " + t("host_minutes_ago");
+      if (diff < 86400) return Math.floor(diff / 3600) + " " + t("host_hours_ago");
+      return Math.floor(diff / 86400) + " " + t("host_days_ago");
+    }
+    function useLoader(React2, api, action, args, deps) {
+      var state = React2.useState({ loading: true, error: "", data: null });
+      var value = state[0], setValue = state[1];
+      var tick = React2.useState(0);
+      var version = tick[0], bump = tick[1];
+      React2.useEffect(function() {
+        var alive = true;
+        setValue(function(prev) {
+          return { loading: true, error: "", data: prev.data };
+        });
+        api.call("wb." + action.replace(/^wb\./, ""), args).then(function(data) {
+          if (alive) setValue({ loading: false, error: "", data });
+        }).catch(function(error) {
+          if (alive) setValue({ loading: false, error: String(error && error.message || error), data: null });
+        });
+        return function() {
+          alive = false;
+        };
+      }, [api, version].concat(deps || []));
+      return {
+        state: value,
+        reload: function() {
+          bump(version + 1);
+        }
+      };
+    }
+    function normalizeDefaults(raw) {
+      var src = raw || {};
+      function num(value, fallback) {
+        var n = Number(value);
+        return isFinite(n) && n > 0 ? n : fallback;
+      }
+      return {
+        pageSize: num(src.pageSize, PAGE_SIZE),
+        autoRefresh: !!src.autoRefresh,
+        refreshSeconds: num(src.refreshSeconds, 5),
+        retentionDays: num(src.retentionDays, 7)
+      };
+    }
+    function useQueue(deps) {
+      var React_ = deps.React || React;
+      var api = deps.api;
+      var t = deps.t;
+      var lang = deps.lang;
+      var defaults = normalizeDefaults(deps.defaults);
+      var pageSize = defaults.pageSize;
+      var tabState = React_.useState("events");
+      var tab = tabState[0], setTab = tabState[1];
+      var filterState = React_.useState("");
+      var filter = filterState[0], setFilter = filterState[1];
+      var modeState = React_.useState("");
+      var modeFilter = modeState[0], setModeFilter = modeState[1];
+      var pageState = React_.useState(1);
+      var page = pageState[0], setPage = pageState[1];
+      var noteState = React_.useState("");
+      var note = noteState[0], setNote = noteState[1];
+      var autoState = React_.useState(defaults.autoRefresh);
+      var auto = autoState[0], setAuto = autoState[1];
+      var clockState = React_.useState(0);
+      var updatedAt = clockState[0], setUpdatedAt = clockState[1];
+      var panels = React_.useRef(null);
+      if (!panels.current) panels.current = PM.createStore();
+      var args = { status: filter || void 0, mode: modeFilter || void 0, page, pageSize };
+      var overview = useLoader(React_, api, "wb.eventOverview", {}, []);
+      var events = useLoader(React_, api, "wb.eventList", args, [filter, modeFilter, page, pageSize]);
+      var deliveries = useLoader(React_, api, "wb.eventDeliveryList", args, [filter, modeFilter, page, pageSize]);
+      var subs = useLoader(React_, api, "wb.eventSubscriptionList", {}, []);
+      var domainsView = useLoader(React_, api, "wb.eventDomains", {}, []);
+      var active = tab === "events" ? events : tab === "deliveries" ? deliveries : tab === "domains" ? domainsView : subs;
+      React_.useEffect(function() {
+        setFilter("");
+        setModeFilter("");
+        setPage(1);
+      }, [tab]);
+      React_.useEffect(function() {
+        if (!auto) return void 0;
+        var timer = setInterval(function() {
+          overview.reload();
+          active.reload();
+        }, defaults.refreshSeconds * 1e3);
+        return function() {
+          clearInterval(timer);
+        };
+      }, [auto, tab, defaults.refreshSeconds]);
+      React_.useEffect(function() {
+        if (!active.state.loading && !active.state.error) setUpdatedAt(Date.now());
+      }, [active.state.loading, active.state.error]);
+      function reload() {
+        overview.reload();
+        active.reload();
+      }
+      function flash(message) {
+        setNote(message);
+        setTimeout(function() {
+          setNote("");
+        }, 2500);
+      }
+      function post(action, payload, okText) {
+        return api.post("/domains/wb-shell/actions/" + action, payload).then(function(res) {
+          var body = res && res.ok === false ? null : res;
+          if (res && res.ok === false) throw new Error(res.error || t("host_action_failed"));
+          flash(okText || t("host_saved"));
+          reload();
+          return body;
+        }).catch(function(error) {
+          flash(String(error && error.message || error));
+        });
+      }
+      function replay(delivery) {
+        if (typeof window !== "undefined" && window.confirm && !window.confirm(t("queue_replay_confirm"))) return;
+        post("wb.eventReplay", { deliveryId: delivery.id }, t("queue_replay_ok"));
+      }
+      function cleanup() {
+        if (typeof window !== "undefined" && window.confirm && !window.confirm(t("queue_cleanup_confirm").replace("{days}", String(defaults.retentionDays)))) return;
+        post("wb.eventCleanup", { olderThanDays: defaults.retentionDays }, t("queue_cleanup_ok"));
+      }
+      function openPayload(entry) {
+        function show(text) {
+          panels.current.push({
+            id: "payload:" + entry.id,
+            kind: "bottom",
+            title: t("queue_payload"),
+            render: function(panel) {
+              return deps.h("div", { className: "wbh-json-sheet" }, [
+                deps.h("pre", { key: "pre", className: "wbh-json" }, text),
+                deps.h("div", { key: "bar", className: "wbh-card-actions" }, [
+                  deps.h("button", {
+                    key: "copy",
+                    type: "button",
+                    className: "wbh-btn",
+                    onClick: function() {
+                      Clipboard.copyText(text).then(function(ok) {
+                        setNote(ok ? t("host_copied") : t("host_copy_failed"));
+                      });
+                    }
+                  }, t("host_copy")),
+                  deps.h("button", { key: "close", type: "button", className: "wbh-btn primary", onClick: panel.close }, t("host_close"))
+                ])
+              ]);
+            }
+          });
+        }
+        function textOf(raw) {
+          if (raw === null || raw === void 0) return "null";
+          if (typeof raw === "object") {
+            try {
+              return JSON.stringify(raw, null, 2);
+            } catch (err) {
+              return String(raw);
+            }
+          }
+          return String(raw);
+        }
+        var fallback = textOf(entry.payload !== void 0 ? entry.payload : entry.preview);
+        api.post("/domains/wb-shell/actions/wb.eventGet", { id: entry.id }).then(function(res) {
+          var data = res && res.ok === false ? null : res && res.data !== void 0 ? res.data : res;
+          var payload = data && data.payload !== void 0 ? data.payload : void 0;
+          show(payload === void 0 ? fallback : textOf(payload));
+        }).catch(function() {
+          show(fallback);
+        });
+      }
+      var stats = overview.state.data || { events: {}, deliveries: {}, queryDomains: 0 };
+      var eventCounts = stats.events || {};
+      var deliveryCounts = stats.deliveries || {};
+      function countOf(bucket, key) {
+        var n = bucket[key];
+        return typeof n === "number" ? n : 0;
+      }
+      var queued = countOf(eventCounts, "queued");
+      var pending = countOf(deliveryCounts, "pending") + countOf(deliveryCounts, "running");
+      var done = countOf(eventCounts, "done");
+      var dead = countOf(eventCounts, "dead") + countOf(deliveryCounts, "dead");
+      var types = Array.isArray(stats.types) ? stats.types : [];
+      var typeTotal = types.reduce(function(sum, item) {
+        return sum + (Number(item.count) || 0);
+      }, 0);
+      var health = dead > 0 ? "dead" : queued + pending > 0 ? "busy" : "idle";
+      return {
+        tab,
+        setTab,
+        filter,
+        setFilter,
+        modeFilter,
+        setModeFilter,
+        page,
+        setPage,
+        note,
+        auto,
+        setAuto,
+        updatedAt,
+        overview,
+        events,
+        deliveries,
+        subs,
+        domainsView,
+        active,
+        panels: panels.current,
+        reload,
+        replay,
+        cleanup,
+        openPayload,
+        rows: active.state.data && active.state.data.items || [],
+        domains: active.state.data && active.state.data.domains || [],
+        loading: active.state.loading,
+        error: active.state.error,
+        health,
+        stats: { queued, pending, done, dead, types, typeTotal, dead },
+        statusText: function(status) {
+          return statusText(lang, status);
+        },
+        agoText: function(value) {
+          return agoText(t, value);
+        },
+        clockText,
+        setNote: flash
+      };
+    }
+    module2.exports = { useQueue, statusText, clockText, agoText };
+  }
+});
+
+// packages/shell/client/queue-host.cjs
+var require_queue_host = __commonJS({
+  "packages/shell/client/queue-host.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var Queue = require_queue_controller();
+    var HostVariants2 = require_host_variants();
+    function QueueHost(props) {
+      var q = Queue.useQueue(Object.assign({}, props, { h: props.h || React.createElement }));
+      return React.createElement(HostVariants2.PageHost, {
+        h: React.createElement,
+        pageId: "queue",
+        display: props.display,
+        props: Object.assign({}, props, { h: React.createElement, q })
+      });
+    }
+    module2.exports = { QueueHost };
+  }
+});
+
 // packages/shell/client/addons-page.cjs
 var require_addons_page = __commonJS({
   "packages/shell/client/addons-page.cjs"(exports2, module2) {
@@ -25579,315 +29615,11 @@ var require_addons_page = __commonJS({
   }
 });
 
-// packages/shell/client/views-inventory.cjs
-var require_views_inventory = __commonJS({
-  "packages/shell/client/views-inventory.cjs"(exports2, module2) {
+// packages/shell/client/views-styles.cjs
+var require_views_styles = __commonJS({
+  "packages/shell/client/views-styles.cjs"(exports2, module2) {
     "use strict";
-    var pickTitle2 = require_title_text().pickTitle;
-    var engine = require_display_variants();
-    var DEVICE_PRESETS = [
-      { id: "phone-portrait", label: "\u624B\u673A\u7AD6\u5C4F", width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" },
-      { id: "phone-landscape", label: "\u624B\u673A\u6A2A\u5C4F", width: 844, height: 390, pointer: "coarse", hover: false, platform: "web" },
-      { id: "phone-small", label: "\u5C0F\u5C4F\u624B\u673A", width: 320, height: 568, pointer: "coarse", hover: false, platform: "web" },
-      { id: "tablet-small-portrait", label: "\u5C0F\u5E73\u677F\u7AD6\u5C4F", width: 673, height: 841, pointer: "coarse", hover: false, platform: "web" },
-      { id: "tablet-portrait", label: "\u5E73\u677F\u7AD6\u5C4F", width: 834, height: 1112, pointer: "coarse", hover: false, platform: "web" },
-      { id: "tablet-landscape", label: "\u5E73\u677F\u6A2A\u5C4F", width: 1112, height: 834, pointer: "coarse", hover: false, platform: "web" },
-      { id: "split-half", label: "\u5206\u5C4F\u7A84\u6761", width: 500, height: 1200, pointer: "fine", hover: true, platform: "web" },
-      { id: "desktop", label: "\u684C\u9762", width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" },
-      { id: "desktop-ultrawide", label: "\u8D85\u5BBD\u5C4F", width: 2560, height: 1080, pointer: "fine", hover: true, platform: "web" },
-      { id: "desktop-short", label: "\u77EE\u7A97", width: 1280, height: 520, pointer: "fine", hover: true, platform: "web" }
-    ];
-    var SEVERITY_ORDER = { error: 0, warn: 1, info: 2 };
-    function pluginKey(domainId, addonId) {
-      var fromDomain = String(domainId || "").replace(/^wb-addon-/, "");
-      return fromDomain || String(addonId || "");
-    }
-    function variantsOf(view) {
-      var decl = view && view.display;
-      if (Array.isArray(decl) && decl.length) return decl;
-      return [{ id: "default", when: { all: [] }, component: view && view.component }];
-    }
-    function normalizeDisplay(display) {
-      if (!display || typeof display !== "object") return null;
-      var width = Number(display.width);
-      var height = Number(display.height);
-      if (!isFinite(width) || !isFinite(height) || width <= 0 || height <= 0) return null;
-      var out = {
-        width: Math.round(width),
-        height: Math.round(height),
-        aspect: typeof display.aspect === "number" ? display.aspect : Math.round(width / height * 100) / 100,
-        orientation: display.orientation || (width > height ? "landscape" : width < height ? "portrait" : "square"),
-        pointer: display.pointer || "fine",
-        hover: typeof display.hover === "boolean" ? display.hover : true,
-        platform: display.platform || "web",
-        safe: display.safe || { top: 0, right: 0, bottom: 0, left: 0 }
-      };
-      if (display.id) out.id = String(display.id);
-      if (display.label) out.label = String(display.label);
-      return out;
-    }
-    function issue(code, severity, extra) {
-      var item = { code, severity };
-      if (extra) Object.keys(extra).forEach(function(key) {
-        item[key] = extra[key];
-      });
-      return item;
-    }
-    function inspectVariants(view, devices) {
-      var issues = [];
-      var list = variantsOf(view);
-      var seen = {};
-      var usable = 0;
-      var hitSet = {};
-      list.forEach(function(variant, index) {
-        var id = variant && variant.id ? String(variant.id) : "";
-        if (!id || typeof variant.component !== "function") {
-          issues.push(issue("E4", "error", { detail: "\u7B2C " + (index + 1) + " \u6761\u53D8\u4F53\u7F3A id \u6216 component\uFF0C\u89E3\u6790\u65F6\u4F1A\u88AB\u8DF3\u8FC7" }));
-          return;
-        }
-        if (seen[id]) {
-          issues.push(issue("E3", "error", { detail: "\u53D8\u4F53 id `" + id + "` \u91CD\u590D\uFF0C\u540E\u5199\u7684\u4F1A\u8986\u76D6\u5148\u5199\u7684" }));
-          return;
-        }
-        seen[id] = true;
-        usable += 1;
-        (devices || []).forEach(function(device) {
-          var resolved = engine.resolveVariant(view, device);
-          if (resolved && resolved.id === id) hitSet[id] = true;
-        });
-      });
-      if (!usable) issues.push(issue("E5", "error", { detail: "\u6CA1\u6709\u4EFB\u4F55\u53EF\u6E32\u67D3\u7684\u53D8\u4F53\uFF0C\u53EA\u80FD\u56DE\u843D view.component" }));
-      list.forEach(function(variant) {
-        var id = variant && variant.id ? String(variant.id) : "";
-        if (id && seen[id] && !hitSet[id]) {
-          issues.push(issue("W2", "warn", { detail: "\u53D8\u4F53 `" + id + "` \u5728\u8BBE\u5907\u77E9\u9635\u5185\u4ECE\u672A\u547D\u4E2D" }));
-        }
-      });
-      return { issues, variants: list, usable, hits: hitSet };
-    }
-    function buildInventory(input) {
-      var source = input || {};
-      var lang = source.lang === "en" ? "en" : "zh";
-      var domains = Array.isArray(source.domains) ? source.domains : [];
-      var addons = Array.isArray(source.addons) ? source.addons : [];
-      var slots = Array.isArray(source.slots) ? source.slots : [];
-      var contributions = Array.isArray(source.contributions) ? source.contributions : [];
-      var devices = (Array.isArray(source.devices) && source.devices.length ? source.devices : DEVICE_PRESETS).map(normalizeDisplay).filter(Boolean);
-      var current = normalizeDisplay(source.display);
-      var slotIds = {};
-      slots.forEach(function(slot) {
-        if (slot && slot.id) slotIds[String(slot.id)] = slot;
-      });
-      var hostsBySlot = {};
-      domains.forEach(function(domain) {
-        (domain && Array.isArray(domain.slotHosts) ? domain.slotHosts : []).forEach(function(slotId) {
-          hostsBySlot[String(slotId)] = (hostsBySlot[String(slotId)] || []).concat([pluginKey(domain.id)]);
-        });
-      });
-      var contribsBySlot = {};
-      contributions.forEach(function(item) {
-        if (!item || !item.slot) return;
-        var key = String(item.slot);
-        contribsBySlot[key] = (contribsBySlot[key] || []).concat([item]);
-      });
-      var addonByKey = {};
-      addons.forEach(function(addon) {
-        if (!addon || !addon.id) return;
-        addonByKey[String(addon.id)] = addon;
-        addonByKey[pluginKey(String(addon.id))] = addon;
-      });
-      var plugins = domains.map(function(domain) {
-        var key = pluginKey(domain.id);
-        var addon = addonByKey[String(domain.id)] || addonByKey[key] || null;
-        var issues = [];
-        if (!addon) issues.push(issue("I1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u57DF\uFF0C\u4F46\u5BA2\u6237\u7AEF\u6CA1\u6709\u6CE8\u518C\u540C\u540D\u63D2\u4EF6" }));
-        var serverViews = Array.isArray(domain.views) ? domain.views : [];
-        var clientViews = addon && Array.isArray(addon.views) ? addon.views : [];
-        var clientById = {};
-        clientViews.forEach(function(view) {
-          if (view && view.id) clientById[String(view.id)] = view;
-        });
-        var serverById = {};
-        serverViews.forEach(function(view) {
-          if (!view || !view.id) return;
-          if (serverById[String(view.id)]) issues.push(issue("I2", "error", { detail: "\u670D\u52A1\u7AEF\u89C6\u56FE id `" + view.id + "` \u91CD\u590D" }));
-          serverById[String(view.id)] = view;
-        });
-        var views = serverViews.map(function(serverView) {
-          var id = String(serverView.id);
-          var clientView = clientById[id] || null;
-          var viewIssues2 = [];
-          if (!clientView || typeof clientView.component !== "function") {
-            viewIssues2.push(issue("E1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u89C6\u56FE\uFF0C\u5BA2\u6237\u7AEF\u6CA1\u6709\u5BF9\u5E94\u7EC4\u4EF6\uFF0C\u70B9\u8FDB\u53BB\u662F\u7A7A\u767D" }));
-          }
-          var variants = clientView ? variantsOf(clientView) : [];
-          var inspected = clientView ? inspectVariants(clientView, devices) : { issues: [], variants: [], usable: 0, hits: {} };
-          viewIssues2 = viewIssues2.concat(inspected.issues);
-          var resolvedCurrent = clientView && current ? engine.resolveVariant(clientView, current) : null;
-          return {
-            id,
-            title: pickTitle2(serverView && serverView.title || clientView && clientView.title, lang) || id,
-            // 原始声明原样带出来：模拟器与矩阵要用真正的 component 跑解析器，不能只拿文本重造
-            raw: clientView || null,
-            hasComponent: !!(clientView && typeof clientView.component === "function"),
-            density: clientView && clientView.density ? clientView.density : null,
-            declared: !!clientView,
-            variants: variants.map(function(variant) {
-              var variantId = variant && variant.id ? String(variant.id) : "(\u65E0 id)";
-              return {
-                id: variantId,
-                when: variant && variant.when || null,
-                whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
-                unsupported: !!(variant && variant.unsupported),
-                ok: !!(variant && variant.id && typeof variant.component === "function"),
-                hits: (function() {
-                  var acc = [];
-                  devices.forEach(function(device) {
-                    var resolved = clientView ? engine.resolveVariant(clientView, device) : null;
-                    if (resolved && resolved.id === variantId) acc.push(device.id || device.width + "x" + device.height);
-                  });
-                  return acc;
-                })()
-              };
-            }),
-            current: resolvedCurrent ? resolvedCurrent.id : null,
-            issues: viewIssues2
-          };
-        });
-        clientViews.forEach(function(clientView) {
-          if (!clientView || !clientView.id) return;
-          if (!serverById[String(clientView.id)]) {
-            issues.push(issue("E2", "warn", { detail: "\u5BA2\u6237\u7AEF\u6CE8\u518C\u4E86\u89C6\u56FE `" + clientView.id + "`\uFF0C\u670D\u52A1\u7AEF\u6CA1\u6709\u58F0\u660E\uFF1A\u9996\u9875\u4E0D\u4F1A\u6709\u5361\u7247" }));
-          }
-        });
-        if (!serverViews.length && !clientViews.length) issues.push(issue("I3", "info", { detail: "\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u4EFB\u4F55\u89C6\u56FE" }));
-        var declaredSlots = Array.isArray(domain.slots) ? domain.slots.map(String) : [];
-        var slotHosts = Array.isArray(domain.slotHosts) ? domain.slotHosts.map(String) : [];
-        declaredSlots.forEach(function(slotId) {
-          if (!slotIds[slotId]) issues.push(issue("E6", "error", { detail: "\u8D21\u732E\u7684\u63D2\u69FD `" + slotId + "` \u4E0D\u5728\u5BBF\u4E3B\u76EE\u5F55\uFF0C\u6C38\u4E0D\u663E\u793A" }));
-          var full = slotIds[slotId] && slotIds[slotId].full ? String(slotIds[slotId].full) : slotId;
-          if (slotIds[slotId] && !hostsBySlot[full] && !hostsBySlot[slotId]) {
-            issues.push(issue("W1", "warn", { detail: "\u63D2\u69FD `" + slotId + "` \u6CA1\u6709\u5C5E\u4E3B\u58F0\u660E slotHosts\uFF0C\u8D21\u732E\u65E0\u5904\u843D\u811A" }));
-          }
-        });
-        slotHosts.forEach(function(slotId) {
-          if (slotIds[slotId] && !(contribsBySlot[slotId] || []).length) {
-            issues.push(issue("W3", "info", { detail: "\u58F0\u660E\u4E86\u843D\u70B9 `" + slotId + "`\uFF0C\u4F46\u76EE\u524D\u6CA1\u6709\u4EFB\u4F55\u63D2\u4EF6\u5411\u5B83\u8D21\u732E" }));
-          }
-        });
-        var viewIssues = views.reduce(function(acc, view) {
-          return acc.concat(view.issues);
-        }, []);
-        return {
-          key,
-          domainId: domain.id || "",
-          title: pickTitle2(domain && domain.title || addon && addon.title, lang) || key,
-          version: domain && domain.version || addon && addon.version || "",
-          enabled: domain.enabled !== false,
-          error: domain.error || "",
-          views,
-          serverViews: serverViews.length,
-          clientViews: clientViews.length,
-          slots: declaredSlots,
-          slotHosts,
-          contributions: [].concat.apply([], declaredSlots.map(function(slotId) {
-            return contribsBySlot[slotId] || [];
-          })).map(function(item) {
-            return { slot: item.slot, id: item.id, addonId: item.addonId, order: item.order, ok: item.ok !== false, error: item.error || "" };
-          }),
-          issues: issues.concat(viewIssues)
-        };
-      });
-      var totals = { plugins: plugins.length, views: 0, variants: 0, error: 0, warn: 0, info: 0 };
-      plugins.forEach(function(plugin) {
-        totals.views += plugin.views.length;
-        plugin.views.forEach(function(view) {
-          totals.variants += view.variants.length;
-        });
-        plugin.issues.forEach(function(item) {
-          totals[item.severity] += 1;
-        });
-        if (!plugin.enabled) totals.disabled = (totals.disabled || 0) + 1;
-      });
-      return {
-        plugins,
-        slots: slots.map(function(slot) {
-          var id = slot && slot.id ? String(slot.id) : "";
-          return {
-            id,
-            title: pickTitle2(slot && slot.title, lang) || id,
-            hosts: hostsBySlot[id] || [],
-            contributions: (contribsBySlot[id] || []).map(function(item) {
-              return { slot: item.slot, id: item.id, addonId: item.addonId, ok: item.ok !== false, error: item.error || "" };
-            })
-          };
-        }),
-        devices,
-        current,
-        totals
-      };
-    }
-    function simulateView(view, display) {
-      var fact = normalizeDisplay(display);
-      if (!fact) return { id: "default", specificity: -1, reason: "no-display", unsupported: false, whenText: "" };
-      var resolved = engine.resolveVariant(view, fact);
-      var variant = resolved && resolved.variant ? resolved.variant : null;
-      return {
-        id: resolved ? resolved.id : "default",
-        specificity: resolved ? resolved.specificity : -1,
-        reason: resolved ? resolved.reason : "no-match",
-        unsupported: !!(resolved && resolved.unsupported),
-        whenText: variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
-        display: fact
-      };
-    }
-    function collectIssues(inventory, severity) {
-      var out = [];
-      (inventory && inventory.plugins ? inventory.plugins : []).forEach(function(plugin) {
-        plugin.issues.forEach(function(item) {
-          if (severity && item.severity !== severity) return;
-          out.push(Object.assign({ plugin: plugin.key, title: plugin.title }, item));
-        });
-      });
-      out.sort(function(a, b) {
-        var sa = SEVERITY_ORDER[a.severity] === void 0 ? 9 : SEVERITY_ORDER[a.severity];
-        var sb = SEVERITY_ORDER[b.severity] === void 0 ? 9 : SEVERITY_ORDER[b.severity];
-        return sa !== sb ? sa - sb : String(a.plugin).localeCompare(String(b.plugin));
-      });
-      return out;
-    }
-    function summaryText(totals) {
-      var t = totals || {};
-      return (t.error || 0) + " \u9519\u8BEF / " + (t.warn || 0) + " \u8B66\u544A / " + (t.info || 0) + " \u63D0\u793A";
-    }
-    module2.exports = {
-      DEVICE_PRESETS,
-      pluginKey,
-      variantsOf,
-      normalizeDisplay,
-      inspectVariants,
-      buildInventory,
-      simulateView,
-      collectIssues,
-      summaryText
-    };
-  }
-});
-
-// packages/shell/client/inventory-page.cjs
-var require_inventory_page = __commonJS({
-  "packages/shell/client/inventory-page.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var h2 = require("react").createElement;
-    var React = require("react");
-    var engine = require_display_variants();
-    var pickTitle2 = require_title_text().pickTitle;
-    var inventory = require_views_inventory();
-    var injectStyles = require_inject_styles();
-    var PS = require_panel_host();
-    var STYLE_ID = "wb-inventory-style";
-    var STYLE = [
+    var CSS2 = [
       ".wbvi{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}",
       ".wbvi-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}",
       ".wbvi-chip{border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);border-radius:999px;padding:3px 10px;font-size:12px}",
@@ -25924,39 +29656,36 @@ var require_inventory_page = __commonJS({
       ".wbvi-matrix th,.wbvi-matrix td{padding:4px 6px;border-bottom:1px solid var(--wb-line);white-space:nowrap;text-align:center}",
       ".wbvi-matrix td.mono{text-align:left;font-family:ui-monospace,Menlo,monospace}",
       ".wbvi-matrix .hit{color:var(--wb-accent);font-weight:600}",
-      "@container wbvi (max-width:1080px){.wbvi-body{grid-template-columns:200px minmax(0,1fr)}.wbvi-pane.side{grid-column:1/-1;max-height:340px}}",
-      "@container wbvi (max-width:760px){.wbvi-body{grid-template-columns:minmax(0,1fr)}.wbvi-pane.side{max-height:none}}",
-      // 窄档（粗指针或可用宽度 < 760）改「屏 + 面板栈」：插件列表是一屏，点进去是全屏面板，
-      // 返回/右滑退出都由共享面板栈负责，页面自己不再维护一套开关状态。
-      ".wbvi.is-compact{overflow:hidden}",
-      ".wbvi-list{display:flex;flex-direction:column;gap:8px;padding:2px;overflow:auto;min-height:0;flex:1}",
-      ".wbvi-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);padding:12px;text-align:left;color:var(--wb-text);cursor:pointer}",
-      ".wbvi-card:active{background:var(--wb-surface)}",
-      ".wbvi-card-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}",
-      ".wbvi-card-m{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--wb-muted)}",
-      ".wbvi-screen{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;padding:10px;overflow:auto}",
-      ".wbvi-screen-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}",
-      ".wbvi-back{border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);border-radius:8px;min-height:var(--wb-ctl-h-md,32px);min-width:var(--wb-ctl-h-md,32px);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
-      ".wbvi.is-compact .wbvi-pane{border:0;background:transparent;overflow:visible;min-height:0}",
-      ".wbvi.is-compact .wbvi-pane-h{display:none}",
-      ".wbvi.is-compact .wbvi-pane-b{overflow:visible;padding:0}",
-      ".wbvi.is-compact .wbvi-table{font-size:12px}"
+      // 窄档补充：搜索行、视图行、命中矩阵改成行列表（窄档不渲染 table）。
+      ".wbvi-filter{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbvi-filter input{flex:1;min-width:0;background:var(--wb-card);color:inherit;border:1px solid var(--wb-line);border-radius:8px;padding:6px 9px;font-size:13px}",
+      ".wbvi-filter input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbvi-hit{display:flex;align-items:center;gap:8px;padding:5px 6px;border-bottom:1px solid var(--wb-line);font-size:12px}",
+      ".wbvi-hit:last-child{border-bottom:0}",
+      ".wbvi-hit-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbvi-hit[data-hit=true] .wbvi-hit-name{color:var(--wb-accent);font-weight:600}",
+      ".wbvi-note{padding:6px 2px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
+      ".wbvi-copy-note{color:var(--wb-ok)}"
     ].join("\n");
-    function label(value) {
-      if (!value) return "";
-      if (typeof value === "string") return value;
-      return value.zh || value.en || "";
-    }
-    function severityOf(issue) {
-      return issue && issue.severity ? issue.severity : "info";
-    }
-    function countBy(issues, severity) {
-      return (issues || []).filter(function(item) {
-        return severityOf(item) === severity;
-      }).length;
-    }
+    module2.exports = { CSS: CSS2 };
+  }
+});
+
+// packages/shell/client/inventory-page.cjs
+var require_inventory_page = __commonJS({
+  "packages/shell/client/inventory-page.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = require("react").createElement;
+    var engine = require_display_variants();
+    var inventory = require_views_inventory();
+    var injectStyles = require_inject_styles();
+    var PS = require_panel_host();
+    var HostVariants2 = require_host_variants();
+    var ViewsStyles = require_views_styles();
+    var STYLE_ID = "wb-inventory-style";
     module2.exports = function InventoryPage(deps) {
-      injectStyles({ id: STYLE_ID, css: STYLE });
+      injectStyles({ id: STYLE_ID, css: ViewsStyles.CSS });
       var t = deps.t;
       var lang = deps.lang || "zh";
       var snapshot = deps.snapshot;
@@ -25968,309 +29697,62 @@ var require_inventory_page = __commonJS({
         return inventory.buildInventory(Object.assign({ lang }, raw));
       }, [raw, lang]);
       var plugins = model.plugins;
-      var state = React.useState({ plugin: plugins.length ? plugins[0].key : "", view: "", device: "", tab: "variants", issuesOnly: false });
+      var state = React.useState({
+        plugin: plugins.length ? plugins[0].key : "",
+        view: "",
+        device: "",
+        tab: "variants",
+        issuesOnly: false,
+        query: "",
+        searchOpen: false
+      });
       var view = state[0];
       var setView = state[1];
-      var selectedPlugin = null;
-      plugins.forEach(function(plugin) {
-        if (plugin.key === view.plugin) selectedPlugin = plugin;
-      });
-      var selectedView = null;
-      if (selectedPlugin) {
-        selectedPlugin.views.forEach(function(item) {
-          if (item.id === view.view) selectedView = item;
+      var panels = React.useRef(null);
+      if (!panels.current) panels.current = PS.createStore();
+      function patch(next) {
+        setView(function(prev) {
+          return Object.assign({}, prev, next);
         });
       }
+      var issues = inventory.collectIssues(model);
+      var shownIssues = view.issuesOnly ? issues.filter(function(item) {
+        return (item.severity || "info") !== "info";
+      }) : issues;
       var device = null;
       if (view.device) model.devices.forEach(function(item) {
         if (item.id === view.device) device = item;
       });
       var fact = device || model.current;
-      var issues = inventory.collectIssues(model);
-      var shownIssues = view.issuesOnly ? issues.filter(function(item) {
-        return severityOf(item) !== "info";
-      }) : issues;
-      function pick(pluginKey, viewId) {
-        setView(Object.assign({}, view, { plugin: pluginKey, view: viewId || "", tab: "variants" }));
-      }
-      var list = h2("div", { className: "wbvi-pane" }, [
-        h2("div", { className: "wbvi-pane-h", key: "h" }, [h2("span", { key: "t" }, t("views_pane_plugins")), h2("span", { className: "wbvi-mono", key: "c" }, String(plugins.length))]),
-        h2("div", { className: "wbvi-pane-b", key: "b" }, plugins.map(function(plugin) {
-          var errs = countBy(plugin.issues, "error");
-          var warns = countBy(plugin.issues, "warn");
-          var tone = errs ? "err" : warns ? "warn" : "ok";
-          return h2("button", {
-            key: plugin.key,
-            type: "button",
-            className: "wbvi-item",
-            "aria-current": plugin.key === view.plugin,
-            onClick: function() {
-              pick(plugin.key, "");
-            },
-            title: plugin.domainId + " \xB7 " + plugin.version
-          }, [
-            h2("span", { className: "wbvi-dot " + tone, key: "d" }),
-            h2("span", { className: "wbvi-grow", key: "n" }, plugin.title),
-            h2("small", { key: "v" }, plugin.views.length + " \u89C6\u56FE")
-          ]);
-        }))
-      ]);
-      var middle = null;
-      if (selectedPlugin) {
-        middle = h2("div", { className: "wbvi-pane" }, [
-          h2("div", { className: "wbvi-pane-h", key: "h" }, [
-            h2("span", { key: "t" }, pickTitle2(selectedPlugin.title, lang) + " \xB7 " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
-            h2("span", { className: "wbvi-mono", key: "v" }, selectedPlugin.domainId + " " + selectedPlugin.version)
-          ]),
-          h2("div", { className: "wbvi-pane-b", key: "b", style: { padding: 0 } }, [
-            h2("table", { className: "wbvi-table", key: "tb" }, [
-              h2("thead", { key: "th" }, h2("tr", null, [
-                h2("th", { key: "id" }, t("views_col_view")),
-                h2("th", { key: "t" }, t("views_col_title")),
-                h2("th", { key: "n" }, t("views_col_variants")),
-                h2("th", { key: "r" }, t("views_col_result")),
-                h2("th", { key: "i" }, t("views_col_issues"))
-              ])),
-              h2("tbody", { key: "tbody" }, selectedPlugin.views.map(function(item) {
-                var errs = countBy(item.issues, "error");
-                var warns = countBy(item.issues, "warn");
-                return h2("tr", { key: item.id, className: "wbvi-row", "aria-current": item.id === view.view, onClick: function() {
-                  pick(selectedPlugin.key, item.id);
-                } }, [
-                  h2("td", { key: "id" }, h2("span", { className: "wbvi-mono" }, item.id)),
-                  h2("td", { key: "t" }, item.title),
-                  h2("td", { key: "n" }, [
-                    h2("span", { className: "wbvi-tag", key: "c" }, String(item.variants.length)),
-                    item.density ? h2("span", { className: "wbvi-tag", key: "d" }, item.density) : null
-                  ]),
-                  h2("td", { key: "r" }, item.current ? h2("span", { className: "wbvi-mono" }, item.current) : h2("span", { className: "wbvi-mono" }, "\u2014")),
-                  h2("td", { key: "i" }, [errs ? h2("span", { className: "wbvi-tag err", key: "e" }, String(errs)) : null, warns ? h2("span", { className: "wbvi-tag warn", key: "w" }, String(warns)) : null])
-                ]);
-              }))
-            ]),
-            !selectedPlugin.views.length ? h2("div", { className: "wbvi-empty", key: "empty" }, t("views_no_views")) : null
-          ])
-        ]);
-      } else {
-        middle = h2("div", { className: "wbvi-pane" }, h2("div", { className: "wbvi-empty" }, t("views_pick_plugin")));
-      }
-      var side = h2("div", { className: "wbvi-pane side" }, [
-        h2("div", { className: "wbvi-pane-h", key: "h" }, [
-          h2("div", { className: "wbvi-tabs", key: "tabs" }, ["variants", "simulate", "slots", "issues"].map(function(id) {
-            return h2("button", {
-              key: id,
-              type: "button",
-              className: "wbvi-item",
-              style: { padding: "2px 8px", fontSize: 12 },
-              "aria-current": view.tab === id,
-              onClick: function() {
-                setView(Object.assign({}, view, { tab: id }));
-              }
-            }, t("views_tab_" + id));
-          })),
-          h2("span", { className: "wbvi-mono", key: "s" }, inventory.summaryText(model.totals))
-        ]),
-        h2("div", { className: "wbvi-pane-b", key: "b", style: { padding: "8px 10px" } }, renderSide())
-      ]);
-      function renderSide() {
-        if (view.tab === "issues") {
-          return [
-            h2("label", { key: "f", className: "wbvi-field", style: { flexDirection: "row", alignItems: "center", gap: 6, padding: "0 0 6px" } }, [
-              h2("input", { type: "checkbox", key: "c", checked: view.issuesOnly, onChange: function(event) {
-                setView(Object.assign({}, view, { issuesOnly: event.target.checked }));
-              } }),
-              h2("span", { key: "l" }, t("views_errors_only"))
-            ]),
-            shownIssues.length ? h2("div", { key: "list", style: { display: "flex", flexDirection: "column", gap: 2 } }, shownIssues.map(function(item, index) {
-              return h2("div", { key: item.code + index, className: "wbvi-issue", title: item.detail || "" }, [
-                h2("span", { className: "wbvi-tag " + (severityOf(item) === "error" ? "err" : severityOf(item) === "warn" ? "warn" : ""), key: "c" }, item.code),
-                h2("span", { className: "wbvi-grow", key: "d", style: { whiteSpace: "normal" } }, (pickTitle2(item.title, lang) || item.plugin) + "\uFF1A" + (item.detail || ""))
-              ]);
-            })) : h2("div", { key: "empty", className: "wbvi-empty" }, t("views_no_issues"))
-          ];
+      var display = deps.display || raw.display || null;
+      return h2(HostVariants2.PageHost, {
+        h: h2,
+        pageId: "views",
+        display,
+        props: {
+          jsx: deps.jsx,
+          React,
+          h: h2,
+          t,
+          lang,
+          head: deps.head,
+          snapshot,
+          storeVersion: storeVersion2,
+          go: deps.go,
+          model,
+          view,
+          patch,
+          issues,
+          shownIssues,
+          device,
+          fact,
+          panels: panels.current,
+          pickTitle: require_title_text().pickTitle,
+          onBack: deps.go ? function() {
+            deps.go("home");
+          } : void 0
         }
-        if (view.tab === "slots") {
-          return [
-            h2("div", { key: "list", style: { display: "flex", flexDirection: "column", gap: 6 } }, model.slots.map(function(slot) {
-              var declared = selectedPlugin && (selectedPlugin.slots.indexOf(slot.id) >= 0 || selectedPlugin.slotHosts.indexOf(slot.id) >= 0);
-              return h2("div", { key: slot.id, className: "wbvi-variant", "data-ok": declared ? "true" : "false" }, [
-                h2("div", { key: "t", style: { display: "flex", gap: 6, alignItems: "center" } }, [
-                  h2("span", { className: "wbvi-mono", key: "id" }, slot.id),
-                  h2("span", { className: "wbvi-grow", key: "n" }, label(slot.title))
-                ]),
-                h2("div", { key: "m", className: "wbvi-mono", style: { whiteSpace: "normal" } }, t("views_slot_hosts") + "\uFF1A" + (slot.hosts.join("\u3001") || "\u2014")),
-                h2("div", { key: "c", className: "wbvi-mono", style: { whiteSpace: "normal" } }, t("views_slot_contribs") + "\uFF1A" + (slot.contributions.map(function(item) {
-                  return item.addonId + "/" + item.id;
-                }).join("\u3001") || "\u2014"))
-              ]);
-            }))
-          ];
-        }
-        if (!selectedView) return h2("div", { className: "wbvi-empty" }, t("views_pick_view"));
-        if (view.tab === "simulate") return renderSimulator();
-        return renderVariants();
-      }
-      function renderVariants() {
-        return [
-          h2("div", { key: "head", style: { display: "flex", gap: 6, alignItems: "center", paddingBottom: 6 } }, [
-            h2("span", { key: "t", className: "wbvi-grow", style: { fontWeight: 600 } }, selectedView.id),
-            selectedView.current ? h2("span", { key: "c", className: "wbvi-tag" }, t("views_current") + " " + selectedView.current) : null
-          ]),
-          h2("div", { key: "list", style: { display: "flex", flexDirection: "column", gap: 6 } }, selectedView.variants.map(function(variant) {
-            return h2("div", { key: variant.id, className: "wbvi-variant", "data-hit": String(variant.id === selectedView.current), "data-ok": String(variant.ok) }, [
-              h2("div", { key: "id", style: { display: "flex", gap: 6, alignItems: "center" } }, [
-                h2("span", { key: "i", style: { fontWeight: 600 } }, variant.id),
-                variant.unsupported ? h2("span", { key: "u", className: "wbvi-tag warn" }, t("views_unsupported")) : null,
-                h2("span", { className: "wbvi-grow", key: "g" }),
-                variant.hits.length ? h2("span", { key: "h", className: "wbvi-tag", title: variant.hits.join("\u3001") }, variant.hits.length + " \u547D\u4E2D") : h2("span", { key: "h2", className: "wbvi-tag warn" }, t("views_never_hit"))
-              ]),
-              h2("div", { key: "w", className: "wbvi-mono", style: { whiteSpace: "normal" } }, variant.whenText)
-            ]);
-          })),
-          h2("div", { key: "matrix", style: { paddingTop: 10 } }, h2("div", { className: "wbvi-mono", style: { paddingBottom: 4 } }, t("views_matrix"))),
-          h2("div", { key: "mx", className: "wbvi-matrix" }, h2("table", null, [
-            h2("thead", { key: "th" }, h2("tr", null, [h2("th", { key: "d" }, t("views_col_device")), h2("th", { key: "s" }, t("views_col_size")), h2("th", { key: "r" }, t("views_col_result"))])),
-            h2("tbody", { key: "tb" }, model.devices.map(function(item) {
-              var resolved = selectedView.raw ? engine.resolveVariant(selectedView.raw, item) : null;
-              return h2("tr", { key: item.id }, [
-                h2("td", { key: "d", className: "mono" }, item.label || item.id),
-                h2("td", { key: "s", className: "mono" }, item.width + "\xD7" + item.height),
-                h2("td", { key: "r", className: "mono " + (resolved && resolved.id !== "default" ? "hit" : "") }, resolved ? resolved.id : "\u2014")
-              ]);
-            }))
-          ]))
-        ];
-      }
-      function renderSimulator() {
-        var options = [{ id: "", label: t("views_use_current") }].concat(model.devices.map(function(item) {
-          return { id: item.id, label: (item.label || item.id) + " \xB7 " + item.width + "\xD7" + item.height };
-        }));
-        var result = inventory.simulateView(selectedView.raw, fact);
-        var rows = [
-          ["display.width \xD7 height", fact ? fact.width + " \xD7 " + fact.height : "\u2014"],
-          ["orientation", fact ? fact.orientation : "\u2014"],
-          ["pointer / hover", fact ? fact.pointer + " / " + String(fact.hover) : "\u2014"],
-          ["platform", fact ? fact.platform : "\u2014"],
-          [t("views_sim_result"), result.id],
-          [t("views_sim_specificity"), String(result.specificity)],
-          [t("views_sim_reason"), result.reason],
-          [t("views_sim_when"), result.whenText]
-        ];
-        return [
-          h2("label", { key: "dev", className: "wbvi-field" }, [
-            h2("span", { key: "l" }, t("views_sim_device")),
-            h2(DS.Select, {
-              key: "s",
-              value: view.device,
-              onChange: function(event) {
-                setView(Object.assign({}, view, { device: event.target.value }));
-              }
-            }, options.map(function(item) {
-              return h2("option", { key: item.id, value: item.id }, item.label);
-            }))
-          ]),
-          h2("div", { key: "rows", style: { display: "flex", flexDirection: "column", gap: 2 } }, rows.map(function(row) {
-            return h2("div", { key: row[0], style: { display: "flex", gap: 8, fontSize: 12 } }, [
-              h2("span", { key: "k", style: { color: "var(--wb-muted)", flex: "0 0 46%" } }, row[0]),
-              h2("span", { key: "v", className: "wbvi-mono", style: { whiteSpace: "normal" } }, row[1])
-            ]);
-          })),
-          h2("div", { key: "note", className: "wbvi-mono", style: { paddingTop: 8, whiteSpace: "normal" } }, t("views_sim_note"))
-        ];
-      }
-      var compact = engine.isCompact(model.current);
-      var panels = React.useRef(null);
-      if (!panels.current) panels.current = PS.createStore();
-      var live = React.useRef(view);
-      live.current = view;
-      function pluginTitle(key) {
-        var hit = null;
-        plugins.forEach(function(plugin) {
-          if (plugin.key === key) hit = plugin;
-        });
-        return hit ? pickTitle2(hit.title, lang) || hit.key : key;
-      }
-      function openPlugin(key) {
-        pick(key, "");
-        panels.current.push({ id: "inv-" + key, kind: "full", title: pluginTitle(key), render: renderDetailScreen });
-      }
-      function renderDetailScreen() {
-        var current = live.current;
-        var plugin = null;
-        plugins.forEach(function(item) {
-          if (item.key === current.plugin) plugin = item;
-        });
-        return h2("div", { className: "wbvi-screen" }, [
-          h2("div", { className: "wbvi-screen-h", key: "h" }, [
-            h2("button", { key: "b", className: "wbvi-back", type: "button", "aria-label": t("views_back"), onClick: function() {
-              panels.current.pop();
-            } }, "\u2039"),
-            h2("span", { key: "t" }, plugin ? pickTitle2(plugin.title, lang) || plugin.key : current.plugin),
-            h2("span", { className: "wbvi-grow", key: "g" }),
-            plugin && plugin.error ? h2("span", { key: "e", className: "wbvi-tag err" }, "error") : null
-          ]),
-          h2("div", { key: "body", style: { display: "flex", flexDirection: "column", gap: 10 } }, [middle, side])
-        ]);
-      }
-      function compactBar() {
-        return h2("div", { className: "wbvi-bar", key: "bar" }, [
-          h2("span", { className: "wbvi-chip err", key: "e" }, t("views_stat_error") + " " + countBy(issues, "error")),
-          h2("span", { className: "wbvi-chip warn", key: "w" }, t("views_stat_warn") + " " + countBy(issues, "warn")),
-          h2("span", { className: "wbvi-chip", key: "p" }, t("views_stat_plugins") + " " + model.totals.plugins),
-          h2("span", { className: "wbvi-grow", key: "g" }),
-          model.current ? h2("span", { className: "wbvi-chip", key: "c" }, model.current.width + "\xD7" + model.current.height) : null
-        ]);
-      }
-      function renderCompact() {
-        var current = live.current;
-        var plugin = null;
-        plugins.forEach(function(item) {
-          if (item.key === current.plugin) plugin = item;
-        });
-        return h2(
-          PS.PanelHost,
-          { h: h2, React, store: panels.current },
-          h2("div", { className: "wbvi-list", "data-wb-layout": "compact" }, plugins.map(function(item) {
-            var errors = countBy(item.issues, "error");
-            var warns = countBy(item.issues, "warn");
-            return h2("button", {
-              key: item.key,
-              type: "button",
-              className: "wbvi-card",
-              "data-wb-layout": "compact",
-              onClick: function() {
-                openPlugin(item.key);
-              }
-            }, [
-              h2("span", { className: "wbvi-card-h", key: "h" }, [
-                h2("span", { className: "wbvi-dot " + (errors ? "err" : warns ? "warn" : "ok"), key: "d" }),
-                h2("span", { className: "wbvi-grow", key: "n" }, pickTitle2(item.title, lang) || item.key)
-              ]),
-              h2("span", { className: "wbvi-card-m", key: "m" }, [
-                h2("span", { className: "wbvi-tag", key: "v" }, t("views_stat_views") + " " + item.views.length),
-                h2("span", { className: "wbvi-tag", key: "vr" }, t("views_stat_variants") + " " + item.views.reduce(function(sum, one) {
-                  return sum + one.variants.length;
-                }, 0)),
-                errors ? h2("span", { key: "e", className: "wbvi-tag err" }, "E " + errors) : null,
-                warns ? h2("span", { key: "w", className: "wbvi-tag warn" }, "W " + warns) : null
-              ])
-            ]);
-          }))
-        );
-      }
-      if (compact) return h2("div", { className: "wbvi is-compact" }, [compactBar(), renderCompact()]);
-      return h2("div", { className: "wbvi", style: { containerType: "inline-size", containerName: "wbvi" } }, [
-        h2("div", { className: "wbvi-bar", key: "bar" }, [
-          h2("span", { className: "wbvi-chip err", key: "e" }, t("views_stat_error") + " " + countBy(issues, "error")),
-          h2("span", { className: "wbvi-chip warn", key: "w" }, t("views_stat_warn") + " " + countBy(issues, "warn")),
-          h2("span", { className: "wbvi-chip", key: "p" }, t("views_stat_plugins") + " " + model.totals.plugins),
-          h2("span", { className: "wbvi-chip", key: "v" }, t("views_stat_views") + " " + model.totals.views),
-          h2("span", { className: "wbvi-chip", key: "n" }, t("views_stat_variants") + " " + model.totals.variants),
-          h2("span", { className: "wbvi-grow", key: "g" }),
-          model.current ? h2("span", { className: "wbvi-chip", key: "c" }, t("views_current_device") + " " + model.current.width + "\xD7" + model.current.height) : h2("span", { className: "wbvi-chip warn", key: "c2" }, t("views_no_display"))
-        ]),
-        h2("div", { className: "wbvi-body", key: "body" }, [list, middle, side])
-      ]);
+      });
     };
   }
 });
@@ -26290,6 +29772,8 @@ var HostPages = require_host_pages();
 var common = require_client_common()("wb");
 var DataPages = require_data_pages();
 var HomeCards = require_home_cards();
+var HomeLayout = require_home_layout();
+var HostVariants = require_host_variants();
 var QueuePage = require_event_queue_page();
 var AutomationPage = require_automation_page();
 var slotCatalog = require_slot_catalog();
@@ -26923,7 +30407,7 @@ function SearchPanel(props) {
 }
 function WorkbenchPage(props) {
   var t = props.t;
-  displayFacts.useDisplay(hostBoxRef);
+  var display = displayFacts.useDisplay(hostBoxRef);
   keyboard.useKeyboardAvoidance();
   var shellWidth = shellBox.useShellWidth(shellBoxRef);
   var store = useAddonStore();
@@ -26938,6 +30422,8 @@ function WorkbenchPage(props) {
   var lang = currentLang();
   var api = useApi();
   var hostValues = hostConfig && hostConfig.values || {};
+  var homePins = HomeLayout.parseIds(hostValues["ui.homeCardPins"]);
+  var homeOrder = HomeLayout.parseIds(hostValues["ui.homeCardOrder"]);
   react.useEffect(function() {
     ensureCss();
   }, []);
@@ -27073,6 +30559,7 @@ function WorkbenchPage(props) {
       t,
       head: pageHead,
       addons,
+      display,
       initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data"
     });
   }
@@ -27082,13 +30569,15 @@ function WorkbenchPage(props) {
     ] });
   }
   if (route === "queue") {
-    return jsx.jsx(QueuePage.QueueView, {
+    return jsx.jsx(require_queue_host().QueueHost, {
       jsx,
       React: react,
+      h: react.createElement,
       api,
       lang,
       t,
       head: pageHead,
+      display,
       defaults: {
         pageSize: hostValues["ui.queuePageSize"],
         autoRefresh: hostValues["ui.queueAutoRefresh"],
@@ -27116,12 +30605,18 @@ function WorkbenchPage(props) {
   }
   if (route === "views") {
     var InventoryPage = require_inventory_page();
-    return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [
-        pageHead(t("tab_views"), t("views_desc")),
-        jsx.jsx(InventoryPage, { jsx, React: react, h, t, lang, snapshot: inventorySnapshot, storeVersion: getStoreVersion() })
-      ] })
-    ] });
+    return jsx.jsx(InventoryPage, {
+      jsx,
+      React: react,
+      h,
+      t,
+      lang,
+      display,
+      head: pageHead,
+      go,
+      snapshot: inventorySnapshot,
+      storeVersion: getStoreVersion()
+    });
   }
   if (route === "config") {
     return jsx.jsx(HostPages.ConfigView, { addons, jsx, React: react, api, lang, t, head: pageHead });
@@ -27169,26 +30664,39 @@ function WorkbenchPage(props) {
       ] })
     ] });
   }
-  return HomeCards.homeCards({
-    jsx,
-    React: react,
-    api,
-    t,
-    lang,
-    addons,
-    categories: addonState.categories,
-    go,
-    openAddon,
-    cardIcon,
-    pickTitle,
-    registry,
-    Search: SearchPanel,
-    CloudPill: CloudStatusPill,
-    homeSection: homeCategory.homeSection,
-    manageCards: SystemPages.manageCards,
-    mode: cardMode,
-    onPick: function(next) {
-      saveHostConfig({ "ui.homeCardMode": HomeCards.normalizeMode(next) });
+  return h(HostVariants.PageHost, {
+    h,
+    pageId: "home",
+    display,
+    props: {
+      jsx,
+      React: react,
+      api,
+      t,
+      lang,
+      addons,
+      categories: addonState.categories,
+      go,
+      openAddon,
+      cardIcon,
+      pickTitle,
+      registry,
+      Search: SearchPanel,
+      CloudPill: CloudStatusPill,
+      homeSection: homeCategory.homeSection,
+      manageCards: SystemPages.manageCards,
+      mode: cardMode,
+      pins: homePins,
+      order: homeOrder,
+      onLayoutChange: function(layout) {
+        saveHostConfig({
+          "ui.homeCardOrder": layout.order,
+          "ui.homeCardPins": layout.pins
+        });
+      },
+      onPick: function(next) {
+        saveHostConfig({ "ui.homeCardMode": HomeCards.normalizeMode(next) });
+      }
     }
   });
 }

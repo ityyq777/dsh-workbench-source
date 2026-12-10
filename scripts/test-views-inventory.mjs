@@ -219,14 +219,14 @@ check("宽档渲染三栏骨架（冒烟）", async () => {
   assert.ok(!text.includes("wbvi-list"), "宽档不该走屏栈");
 });
 
-check("窄档渲染屏 + 面板栈：卡片列表一屏，点开才进详情", async () => {
+check("窄档渲染屏：按域折叠清单 + 行卡一屏，点开才进详情", async () => {
   const tree = await renderPage({ width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" });
   const text = JSON.stringify(tree);
-  assert.ok(text.includes("wbvi is-compact"), "窄档要打 compact 标记");
-  assert.ok(text.includes("wbvi-list"), "窄档首屏是卡片列表");
-  assert.ok(text.includes('"data-wb-layout":"compact"'), "卡片要带窄档标记，样式才跟得上");
+  // 窄档的结构由变体壳决定：390 宽必须命中 views.narrow，而不是在组件里再判一次宽度。
+  assert.ok(text.includes("views.narrow"), "窄档要命中 views.narrow 变体");
+  assert.ok(text.includes("wbh-row"), "窄档首屏是视图行卡");
   assert.ok(!text.includes("wbvi-body"), "窄档不能再压三栏");
-  assert.ok(text.includes("390"), "窄档也要显示当前设备尺寸");
+  assert.ok(text.includes("390"), "当前设备尺寸仍要能被看到（窄档在标题副行）");
 });
 
 let failed = 0;

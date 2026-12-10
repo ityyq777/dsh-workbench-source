@@ -1,0 +1,119 @@
+"use strict";
+/**
+ * 宿主内置页窄档/紧凑档的补充样式。
+ *
+ * 为什么单独一份：styles.cjs 已接近单文件上限，而且这些类只服务新的变体壳；
+ * 颜色一律走主题 token，结构差异由「哪一个壳」决定，这里不写 @media(max-width) 布局规则，
+ * 也不在 [data-wb-ltN] / @container 里改列数、方向、折行或显隐。
+ *
+ * 共享件的样式（卡片列表、面板栈、折叠面板、贴底条）在这里统一并进去，
+ * 与 styles.cjs 的既有注入点合并成一份，避免运行时再插第二个 <style>。
+ */
+var CL = require("../../addons/lib/card-list.cjs");
+var PS = require("../../addons/lib/panel-host-styles.cjs");
+var SF = require("../../addons/lib/section-fold.cjs");
+var SB = require("../../addons/lib/sticky-bar.cjs");
+
+var CSS = [
+  // —— 页面骨架：顶栏固定一行，主平面独立滚动 ——
+  ".wbh-page{padding:0;overflow:hidden}",
+  ".wbh-top{flex:none;position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+  ".wbh-top-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}",
+  ".wbh-top-title{font-size:15px;font-weight:650;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".wbh-top-sub{font-size:11px;color:var(--wb-muted);line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".wbh-top-actions{flex:none;display:flex;align-items:center;gap:6px}",
+  ".wbh-icon-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--wb-line);border-radius:9px;background:transparent;color:inherit;cursor:pointer;padding:0;flex:none}",
+  ".wbh-icon-btn:hover{border-color:var(--wb-accent)}",
+  ".wbh-icon-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+  ".wbh-icon-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
+  ".wbh-main{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:10px;padding:10px 10px calc(16px + var(--wb-safe-bottom,0px))}",
+  ".wbh-note{flex:none;padding:6px 12px;font-size:12px;color:var(--wb-accent);background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+  ".wbh-hint{margin:0;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
+  ".wbh-section{display:flex;flex-direction:column;gap:8px;min-width:0}",
+  ".wbh-section-head{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:1;padding:5px 2px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+  ".wbh-section-title{min-width:0;font-size:12px;font-weight:600;color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".wbh-section-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
+
+  // —— 首页卡片：窄档与紧凑档共用一份卡片外观，密度只改内边距 ——
+  ".wbh-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}",
+  ".wbh-home-grid.pinned{grid-template-columns:minmax(0,1fr)}",
+  ".wbh-home-grid.wbh-manage-grid{grid-template-columns:minmax(0,1fr)}",
+  ".wbh-compact .wbh-home-grid.wbh-manage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}",
+  ".wbh-home-card{display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0;text-align:left;padding:11px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);color:inherit;font:inherit;cursor:pointer}",
+  ".wbh-home-card:hover{border-color:var(--wb-accent)}",
+  ".wbh-home-card:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+  ".wbh-home-card[data-density=D1]{padding:9px 10px;gap:8px}",
+  ".wbh-home-icon{flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:var(--wb-surface);color:var(--wb-accent);overflow:hidden}",
+  ".wbh-home-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+  ".wbh-home-name{font-size:14px;font-weight:600;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}",
+  ".wbh-home-desc{font-size:12px;color:var(--wb-muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".wbh-home-badge{flex:none;font-size:10px;line-height:1.6;padding:0 5px;border:1px solid var(--wb-line);border-radius:999px;color:var(--wb-muted)}",
+  ".wbh-home-error{font-size:11px;color:var(--wb-danger);line-height:1.4;overflow-wrap:anywhere}",
+
+  // —— 整理态：把手 + 置顶开关 + 贴底条，结构与浏览态分开 ——
+  ".wbh-arrange{display:flex;flex-direction:column;gap:10px;min-width:0}",
+  ".wbh-sort{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}",
+  ".wbh-sort-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);min-width:0}",
+  ".wbh-sort-row[aria-grabbed=true]{border-color:var(--wb-accent);box-shadow:inset 0 0 0 1px var(--wb-accent)}",
+  ".wbh-handle{flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:transparent;color:var(--wb-muted);cursor:grab;padding:0}",
+  ".wbh-handle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+  ".wbh-sort-name{flex:1;min-width:0;font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbh-pin-btn{flex:none;width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--wb-line);border-radius:8px;background:transparent;color:var(--wb-muted);cursor:pointer;padding:0}",
+  ".wbh-pin-btn[aria-pressed=true]{border-color:var(--wb-accent);color:var(--wb-accent)}",
+  ".wbh-pin-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+
+  // —— 视图总览 / 数据页 / 队列页共用的行卡与徽标 ——
+  ".wbh-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0;text-align:left;padding:9px 10px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card);color:inherit;font:inherit;cursor:pointer}",
+  ".wbh-row:hover{border-color:var(--wb-accent)}",
+  ".wbh-row:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+  ".wbh-row[data-active=1]{border-color:var(--wb-accent)}",
+  ".wbh-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+  ".wbh-row-title{font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".wbh-row-sub{font-size:11px;line-height:1.4;color:var(--wb-muted);overflow-wrap:anywhere}",
+  ".wbh-mono{font-family:var(--wb-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;overflow-wrap:anywhere}",
+  ".wbh-badges{display:flex;flex-wrap:wrap;gap:4px;min-width:0}",
+  ".wbh-badge{font-size:10px;line-height:1.6;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-muted);white-space:nowrap}",
+  ".wbh-badge[data-tone=ok]{color:var(--wb-ok);border-color:color-mix(in oklab,var(--wb-ok) 40%,var(--wb-line))}",
+  ".wbh-badge[data-tone=warn]{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 40%,var(--wb-line))}",
+  ".wbh-badge[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
+  ".wbh-empty-note{padding:8px 2px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
+  ".wbh-pad{display:flex;flex-direction:column;gap:10px;min-width:0}",
+  ".wbh-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0}",
+  ".wbh-panel-stack{display:flex;flex-direction:column;gap:10px;min-width:0}",
+  ".wbh-card{display:flex;flex-direction:column;gap:6px;width:100%;padding:12px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card);color:inherit;text-align:left}",
+  ".wbh-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}",
+  ".wbh-card-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}",
+  ".wbh-card-meta,.wbh-card-sub{color:var(--wb-muted);font-size:12px}",
+  ".wbh-card-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbh-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:2px}",
+  ".wbh-btn,.wbh-chip-btn,.wbh-link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;cursor:pointer}",
+  ".wbh-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
+  ".wbh-link{border:0;padding:0;min-height:0;background:none;color:var(--wb-accent)}",
+  ".wbh-chip-btn.on{border-color:var(--wb-accent);color:var(--wb-accent)}",
+  ".wbh-kv{display:flex;flex-direction:column;gap:3px;min-width:0}",
+  ".wbh-kv-row{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px}",
+  ".wbh-kv-name{flex:0 0 auto;color:var(--wb-muted)}",
+  ".wbh-kv-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbh-row-card{cursor:pointer}",
+  ".wbh-more{width:100%;justify-content:center;margin-top:8px}",
+  ".wbh-rows-grid{grid-template-columns:1fr}",
+  ".wbh-json-sheet{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
+  ".wbh-json{flex:1;min-height:0;margin:0;padding:10px;overflow:auto;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font-size:12px;white-space:pre-wrap;word-break:break-all}",
+  ".wbh-filter-sheet{display:flex;flex-direction:column;gap:10px}",
+  ".wbh-filter-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+  ".wbh-filter-group{border-top:1px solid var(--wb-line);padding-top:8px}",
+  ".wbh-filter-head{font-size:12px;font-weight:600;margin-bottom:4px}",
+  ".wbh-filter-row{display:flex;align-items:center;gap:8px;min-height:40px;font-size:13px;cursor:pointer}",
+  ".wbh-filter-row input{width:16px;height:16px}",
+  ".wbh-table-wrap{overflow-x:auto;min-width:0}",
+  ".wbh-table{width:100%;border-collapse:collapse;font-size:13px}",
+  ".wbh-table th,.wbh-table td{padding:8px 10px;border-bottom:1px solid var(--wb-line);text-align:left;white-space:nowrap}",
+  ".wbh-table th{color:var(--wb-muted);font-weight:500}",
+  ".wbh-data-grid{grid-template-columns:1fr}",
+  ".wbh-compact .wbh-data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}",
+  ".wbh-queue-stats{flex:none;padding:6px 10px 0;background:var(--wb-surface)}",
+  ".wbh-event-card{gap:8px}",
+  ".wbh-payload{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
+].join("\n");
+
+module.exports = [CSS, CL.styles, PS, SF.css, SB.styles].join("\n");

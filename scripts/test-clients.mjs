@@ -76,7 +76,18 @@ try {
     if (!(i in states)) states[i] = typeof initial === "function" ? initial() : initial;
     return [states[i], value => { states[i] = typeof value === "function" ? value(states[i]) : value; }];
   };
-  function renderPage() { cursor = 0; const el = mainSlot(); return el.type(el.props); }
+  // 宿主内置页现在由 PageHost 按屏宽裁决到一个变体壳；宽档的壳是纯函数（首页沿用它原有的
+  // 渲染路径），浅渲染不会自动进入函数组件，这里把这两层显式展开，断言仍然落在真实组件输出上。
+  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide"]);
+  function renderPage() {
+    cursor = 0;
+    const el = mainSlot();
+    let page = el.type(el.props);
+    while (page && typeof page.type === "function" && HOST_SHELLS.has(page.type.name)) {
+      page = page.type(page.props);
+    }
+    return page;
+  }
   function* nodes(node) {
     if (!node || typeof node !== "object") return;
     yield node;

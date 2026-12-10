@@ -14,6 +14,7 @@
  * 不要用 createElement 的第三参写法，否则真实 jsx-runtime 会丢掉子树。
  */
 var HostPages = require("./host-pages.cjs");
+var DataPage = require("./data-page.cjs");
 var createBackupTab = require("./backup-tab.cjs");
 
 /** 两个页签的顺序：「浏览」在前并作为默认页签。 */
@@ -69,7 +70,10 @@ function dataPages(deps) {
     id: "wb-data-panel-data",
     "aria-labelledby": "wb-data-tab-data",
     hidden: tab !== "data",
-    children: HostPages.dataBody(deps),
+    children: jsx.jsx(DataPage.HostDataPage, {
+      jsx: jsx, React: React, h: React.createElement, api: deps.api, lang: deps.lang, t: t,
+      display: deps.display, addons: deps.addons,
+    }),
   });
 
   var backupPanel = visited ? jsx.jsx("div", {

@@ -186,6 +186,72 @@ function componentDefined(source, ref) {
   return false;
 }
 
+/**
+ * 逐个变体声明的通用校验：id 唯一、谓词非空、组件有定义、设备矩阵可达、
+ * 兜底与各变体组件互不相同、同组 maxWidth 必须窄的后写、声明的视图 id 确实存在。
+ * 插件视图与宿主内置页共用这一份——宿主页的声明也走同一个裁决器，没有理由少查。
+ */
+function checkDeclarations(name, source) {
+  for (const decl of readDeclarations(source)) {
+  const ids = new Set();
+  for (const variant of decl.variants) {
+    if (!variant.ok) {
+      problems.push(`${name}/${decl.viewId}：变体声明无法静态解析（只允许字面量）：${variant.raw.slice(0, 60)}`);
+      continue;
+    }
+    if (ids.has(variant.id)) problems.push(`${name}/${decl.viewId}：变体 id 重复 "${variant.id}"`);
+    ids.add(variant.id);
+    const objectKeys = Object.keys(variant.when);
+    if (objectKeys.length === 0) problems.push(`${name}/${decl.viewId}/${variant.id}：谓词为空，会与兜底同级`);
+    if (!componentDefined(source, variant.component)) {
+      problems.push(`${name}/${decl.viewId}/${variant.id}：组件 ${variant.component} 在 client.src.cjs 里找不到定义`);
+    }
+    // 可达性：设备矩阵里至少有一台命中这个变体
+    const hit = matrix.some((device) =>
+      engine.resolveVariant({ component: () => null, display: [{ id: variant.id, when: variant.when, component: () => null }] }, device).id === variant.id,
+    );
+    if (!hit) problems.push(`${name}/${decl.viewId}/${variant.id}：设备矩阵里没有任何一台命中，声明永不生效`);
+  }
+  if (decl.variants.length === 0) problems.push(`${name}/${decl.viewId}：display 数组为空，等于没声明`);
+  // 一个尺寸段一个壳：多条变体（含未命中时的兜底组件）不许指向同一个组件。
+  const componentOwner = new Map();
+  if (decl.fallbackComponent) componentOwner.set(decl.fallbackComponent, "default（兜底）");
+  for (const variant of decl.variants) {
+    if (!variant.ok) continue;
+    if (componentOwner.has(variant.component)) {
+      problems.push(
+        `${name}/${decl.viewId}：变体 "${componentOwner.get(variant.component)}" 与 "${variant.id}" 指向同一个组件 ${variant.component}；` +
+          "一个尺寸段必须一个独立壳（VIEW_VARIANT_SHARED_COMPONENT）",
+      );
+    } else {
+      componentOwner.set(variant.component, variant.id);
+    }
+  }
+  // 同分变体按声明顺序覆盖（宿主 resolveVariant 用 >=），所以「同一组谓词键」里窄的必须后写。
+  // 反着写不会报错，只会在窄屏上静默落回更宽的那一档——vault 0.9.3 就这么错过一次。
+  const byKeySet = new Map();
+  for (const variant of decl.variants) {
+    if (!variant.ok) continue;
+    const keys = Object.keys(variant.when).sort().join(",");
+    if (!byKeySet.has(keys)) byKeySet.set(keys, []);
+    byKeySet.get(keys).push(variant);
+  }
+  for (const [keys, group] of byKeySet) {
+    if (group.length < 2 || keys !== "maxWidth") continue;
+    const widths = group.map((variant) => variant.when.maxWidth);
+    const descending = widths.every((width, index) => index === 0 || widths[index - 1] > width);
+    if (!descending) {
+      problems.push(
+        `${name}/${decl.viewId}：变体 ${group.map((variant) => variant.id).join(" → ")} 的 maxWidth 顺序是 ` +
+          `${widths.join(" → ")}；同分变体后写者胜，最窄的一档必须写在最后（VARIANT_ORDER_INVERTED）`,
+      );
+    }
+  }
+  // 声明的视图必须在 views 里注册（同一份 client.src 里出现该 id）
+  if (!new RegExp(`id:\\s*"${decl.viewId}"`).test(source)) problems.push(`${name}：声明的视图 ${decl.viewId} 不在 views 列表里`);
+}
+}
+
 const problems = [];
 const notes = [];
 const pendingShellSplit = [];
@@ -198,64 +264,7 @@ for (const name of addonNames()) {
   const declarations = readDeclarations(source);
   const sources = walk(path.join(ADDONS, name, "client"));
 
-  for (const decl of declarations) {
-    const ids = new Set();
-    for (const variant of decl.variants) {
-      if (!variant.ok) {
-        problems.push(`${name}/${decl.viewId}：变体声明无法静态解析（只允许字面量）：${variant.raw.slice(0, 60)}`);
-        continue;
-      }
-      if (ids.has(variant.id)) problems.push(`${name}/${decl.viewId}：变体 id 重复 "${variant.id}"`);
-      ids.add(variant.id);
-      const objectKeys = Object.keys(variant.when);
-      if (objectKeys.length === 0) problems.push(`${name}/${decl.viewId}/${variant.id}：谓词为空，会与兜底同级`);
-      if (!componentDefined(source, variant.component)) {
-        problems.push(`${name}/${decl.viewId}/${variant.id}：组件 ${variant.component} 在 client.src.cjs 里找不到定义`);
-      }
-      // 可达性：设备矩阵里至少有一台命中这个变体
-      const hit = matrix.some((device) =>
-        engine.resolveVariant({ component: () => null, display: [{ id: variant.id, when: variant.when, component: () => null }] }, device).id === variant.id,
-      );
-      if (!hit) problems.push(`${name}/${decl.viewId}/${variant.id}：设备矩阵里没有任何一台命中，声明永不生效`);
-    }
-    if (decl.variants.length === 0) problems.push(`${name}/${decl.viewId}：display 数组为空，等于没声明`);
-    // 一个尺寸段一个壳：多条变体（含未命中时的兜底组件）不许指向同一个组件。
-    const componentOwner = new Map();
-    if (decl.fallbackComponent) componentOwner.set(decl.fallbackComponent, "default（兜底）");
-    for (const variant of decl.variants) {
-      if (!variant.ok) continue;
-      if (componentOwner.has(variant.component)) {
-        problems.push(
-          `${name}/${decl.viewId}：变体 "${componentOwner.get(variant.component)}" 与 "${variant.id}" 指向同一个组件 ${variant.component}；` +
-            "一个尺寸段必须一个独立壳（VIEW_VARIANT_SHARED_COMPONENT）",
-        );
-      } else {
-        componentOwner.set(variant.component, variant.id);
-      }
-    }
-    // 同分变体按声明顺序覆盖（宿主 resolveVariant 用 >=），所以「同一组谓词键」里窄的必须后写。
-    // 反着写不会报错，只会在窄屏上静默落回更宽的那一档——vault 0.9.3 就这么错过一次。
-    const byKeySet = new Map();
-    for (const variant of decl.variants) {
-      if (!variant.ok) continue;
-      const keys = Object.keys(variant.when).sort().join(",");
-      if (!byKeySet.has(keys)) byKeySet.set(keys, []);
-      byKeySet.get(keys).push(variant);
-    }
-    for (const [keys, group] of byKeySet) {
-      if (group.length < 2 || keys !== "maxWidth") continue;
-      const widths = group.map((variant) => variant.when.maxWidth);
-      const descending = widths.every((width, index) => index === 0 || widths[index - 1] > width);
-      if (!descending) {
-        problems.push(
-          `${name}/${decl.viewId}：变体 ${group.map((variant) => variant.id).join(" → ")} 的 maxWidth 顺序是 ` +
-            `${widths.join(" → ")}；同分变体后写者胜，最窄的一档必须写在最后（VARIANT_ORDER_INVERTED）`,
-        );
-      }
-    }
-    // 声明的视图必须在 views 里注册（同一份 client.src 里出现该 id）
-    if (!new RegExp(`id:\\s*"${decl.viewId}"`).test(source)) problems.push(`${name}：声明的视图 ${decl.viewId} 不在 views 列表里`);
-  }
+  checkDeclarations(name, source);
 
   // 阈值不得散落：插件源码里按视口宽度做布局判断的写法一律拦下。
   for (const file of sources) {
@@ -325,6 +334,60 @@ for (const name of addonNames()) {
   }
 }
 
+
+// 宿主内置页的变体声明也要覆盖：`host-variants.cjs` 与插件 `client.src.cjs` 用同一份
+// `resolveVariant`，所以同样校验 id、谓词、组件定义、设备矩阵可达与「一档一个壳」。
+const HOST_VARIANTS_FILE = path.join(ROOT, "packages/shell/client/host-variants.cjs");
+const HOST_SHELL_FILES = [
+  "host-variants.cjs",
+  "home-narrow.cjs",
+  "home-compact.cjs",
+  "home-wide.cjs",
+  "views-list.cjs",
+  "views-narrow.cjs",
+  "views-compact.cjs",
+  "views-pad.cjs",
+  "views-wide.cjs",
+  "views-parts.cjs",
+  "inventory-page.cjs",
+  "data-page.cjs",
+  "data-narrow.cjs",
+  "data-compact.cjs",
+  "data-pad.cjs",
+  "data-wide.cjs",
+  "host-data-parts.cjs",
+  "queue-host.cjs",
+  "queue-wide.cjs",
+  "queue-narrow.cjs",
+  "queue-compact.cjs",
+  "queue-pad.cjs",
+  "queue-short.cjs",
+  "queue-cards.cjs",
+  "queue-controller.cjs",
+];
+if (existsSync(HOST_VARIANTS_FILE)) {
+  const hostSource = readFileSync(HOST_VARIANTS_FILE, "utf8");
+  checkDeclarations("host", hostSource);
+  // 宿主壳同样不许自己量宽度：形态只由 display 裁决，壳内读 props.variant。
+  for (const file of HOST_SHELL_FILES) {
+    const full = path.join(ROOT, "packages/shell/client", file);
+    if (!existsSync(full)) continue;
+    const text = readFileSync(full, "utf8");
+    const rel = path.relative(ROOT, full);
+    if (/\bwindow\.innerWidth\b|\bdocument\.documentElement\.clientWidth\b/.test(text)) {
+      problems.push(`${rel}：宿主壳直接读视口宽度，形态应由 host-variants.cjs 裁决`);
+    }
+    if (/new\s+ResizeObserver\b/.test(text)) {
+      problems.push(`${rel}：宿主壳自己 new ResizeObserver 量容器；宽度由 display.cjs 统一量`);
+    }
+    if (/display\s*\.\s*width\s*[<>]=?/.test(text)) {
+      problems.push(`${rel}：宿主壳比较 display.width 做形态判断；改用变体声明与 props.variant`);
+    }
+  }
+  const hostDecls = readDeclarations(hostSource);
+  if (!hostDecls.length) problems.push("host：host-variants.cjs 里没有可识别的变体声明");
+}
+
 // 设备矩阵回归：把「每台设备上每个声明视图会挑到哪个变体」固定成基线，
 // 谁改了谓词或设备矩阵，这里的差异会立刻显形——不用等真机才发现形态串了。
 {
@@ -332,10 +395,8 @@ for (const name of addonNames()) {
   const baselinePath = path.join(ROOT, "scripts/fixtures/display-baseline.json");
   const devices = JSON.parse(readFileSync(matrixPath, "utf8")).devices;
   const snapshot = {};
-  for (const name of addonNames()) {
-    const file = path.join(ADDONS, name, "client/client.src.cjs");
-    if (!existsSync(file)) continue;
-    for (const decl of readDeclarations(readFileSync(file, "utf8"))) {
+  function fillSnapshot(name, source) {
+    for (const decl of readDeclarations(source)) {
       const usable = decl.variants.filter((variant) => variant.ok);
       if (!usable.length) continue;
       const view = { display: usable.map((variant) => ({ id: variant.id, when: variant.when, component: function () { return null; } })) };
@@ -348,6 +409,12 @@ for (const name of addonNames()) {
       }));
     }
   }
+  for (const name of addonNames()) {
+    const file = path.join(ADDONS, name, "client/client.src.cjs");
+    if (!existsSync(file)) continue;
+    fillSnapshot(name, readFileSync(file, "utf8"));
+  }
+  if (existsSync(HOST_VARIANTS_FILE)) fillSnapshot("host", readFileSync(HOST_VARIANTS_FILE, "utf8"));
   if (process.argv.includes("--update-baseline")) {
     writeFileSync(baselinePath, JSON.stringify(snapshot, null, 2) + "\n");
     notes.push("已更新设备矩阵基线 scripts/fixtures/display-baseline.json");
@@ -373,6 +440,13 @@ const payload = { problems, notes, pendingShellSplit, declarations: addonNames()
   return acc;
 }, {}) };
 
+if (existsSync(HOST_VARIANTS_FILE)) {
+  payload.hostDeclarations = readDeclarations(readFileSync(HOST_VARIANTS_FILE, "utf8")).map((d) => ({
+    page: d.viewId,
+    variants: d.variants.map((v) => (v.ok ? v.id : "(无法解析)")),
+  }));
+}
+
 if (asJson) {
   console.log(JSON.stringify(payload, null, 2));
 } else {
@@ -383,5 +457,7 @@ if (asJson) {
   }
   const declared = Object.keys(payload.declarations);
   console.log(`[audit-display-variants] 已声明变体的插件：${declared.length ? declared.join("、") : "（暂无）"}`);
+  const hostPages = (payload.hostDeclarations || []).map((item) => item.page);
+  console.log(`[audit-display-variants] 已声明变体的宿主页：${hostPages.length ? hostPages.join("、") : "（暂无）"}`);
 }
 process.exit(problems.length ? 1 : 0);

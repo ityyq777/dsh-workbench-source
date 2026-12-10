@@ -136,13 +136,15 @@ try {
   assert(config.items.some((i) => i.id === "audit.retentionDays"), "缺少 audit.retentionDays");
   // 本轮新增的 12 项：界面 5、事件队列 4、自动化 3，键名就是 meta 的键，改 id 等于丢用户设置。
   const newIds = [
-    "ui.homeCardMode", "ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "ui.auditPageSize",
+    "ui.homeCardMode", "ui.homeCardOrder", "ui.homeCardPins", "ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "ui.auditPageSize",
     "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays",
     "automation.maxRules", "automation.perHour", "automation.allowedActions",
   ];
   for (const id of newIds) assert(config.items.some((i) => i.id === id), "缺少配置项 " + id);
   assert(Number(config.values["audit.retentionDays"]) === 7, "审计保留期默认应为 7 天（实际 " + config.values["audit.retentionDays"] + "）");
   assert(config.values["ui.homeCardMode"] === "standard", "首页卡片密度默认 standard");
+  assert(JSON.stringify(config.values["ui.homeCardOrder"]) === "[]", "首页顺序默认空数组");
+  assert(JSON.stringify(config.values["ui.homeCardPins"]) === "[]", "首页置顶默认空数组");
   assert(JSON.stringify(config.values["automation.allowedActions"]) === "[]", "allowedActions 默认空数组");
   const groups = config.groups.map((g) => g.id);
   for (const id of ["审计", "界面", "事件队列", "自动化"]) assert(groups.includes(id), "缺少配置分组 " + id + "（实际 " + groups.join(",") + "）");
