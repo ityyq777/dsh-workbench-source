@@ -77,7 +77,7 @@ function createQueueCards(config) {
   var cfg = config || {};
 
   function QueueCards(props) {
-    var h = props.h;
+    var h = typeof props.h === "function" ? props.h : require("react").createElement;
     var React = props.React;
     var t = props.t;
     var q = props.q;

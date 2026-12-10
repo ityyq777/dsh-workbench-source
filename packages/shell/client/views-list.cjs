@@ -25,7 +25,7 @@ var Inventory = require("./views-inventory.cjs");
  * 长按抬手后的 click 由 consume() 吞掉，避免「选了复制又顺手点开详情」。
  */
 function ViewRow(props) {
-  var h = props.h;
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
   var cfg = props.config || {};
   var t = props.t;
   var row = props.row;
@@ -65,7 +65,7 @@ function ViewsList(props) {
   var cfg = props.config || {};
   var jsx = props.jsx;
   var React = props.React;
-  var h = props.h;
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
   var t = props.t;
   var lang = props.lang;
   var model = props.model;

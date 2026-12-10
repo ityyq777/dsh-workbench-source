@@ -12643,7 +12643,7 @@ var require_home_narrow = __commonJS({
     function homeNarrow(props) {
       var jsx2 = props.jsx;
       var React = props.React;
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var t = props.t;
       var lang = props.lang;
       var layout = HomeLayout2.applyLayout(
@@ -12954,7 +12954,7 @@ var require_home_compact = __commonJS({
     function homeCompact(props) {
       var jsx2 = props.jsx;
       var React = props.React;
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var t = props.t;
       var lang = props.lang;
       var layout = HomeLayout2.applyLayout(
@@ -13573,7 +13573,7 @@ var require_views_wide = __commonJS({
     var DS = require_dropdown_select();
     function viewsWide(props) {
       var jsx2 = props.jsx;
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var t = props.t;
       var lang = props.lang;
       var model = props.model;
@@ -13754,7 +13754,7 @@ var require_views_list = __commonJS({
     var PM = require_panel_host();
     var Inventory = require_views_inventory();
     function ViewRow(props) {
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var cfg = props.config || {};
       var t = props.t;
       var row = props.row;
@@ -13795,7 +13795,7 @@ var require_views_list = __commonJS({
       var cfg = props.config || {};
       var jsx2 = props.jsx;
       var React = props.React;
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var t = props.t;
       var lang = props.lang;
       var model = props.model;
@@ -14150,7 +14150,7 @@ var require_views_pad = __commonJS({
     function viewsPad(props) {
       var jsx2 = props.jsx;
       var React = props.React;
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var t = props.t;
       var lang = props.lang;
       var model = props.model;
@@ -14339,10 +14339,10 @@ var require_data_wide = __commonJS({
     "use strict";
     var HostPages2 = require_host_pages();
     function dataWide(props) {
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var React = props.React;
       return h2("div", { className: "wbh-data-wide", "data-wb-variant": props.variant || "data.wide" }, h2(
-        HostPages2.HostDataView,
+        HostPages2.DataView,
         { api: HostPages2.hostApi(props.api), lang: props.lang }
       ));
     }
@@ -14360,7 +14360,7 @@ var require_data_narrow = __commonJS({
     var QM = require_quick_menu();
     var SP = require_state_panel();
     function dataNarrow(props) {
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var React = props.React;
       var t = props.t;
       var model = props.model;
@@ -14476,7 +14476,7 @@ var require_data_compact = __commonJS({
     var QM = require_quick_menu();
     var SP = require_state_panel();
     function dataCompact(props) {
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var React = props.React;
       var t = props.t;
       var model = props.model;
@@ -14567,7 +14567,7 @@ var require_data_pad = __commonJS({
     var PM = require_panel_host();
     var SP = require_state_panel();
     function dataPad(props) {
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var React = props.React;
       var t = props.t;
       var model = props.model;
@@ -15422,7 +15422,7 @@ var require_queue_cards = __commonJS({
     function createQueueCards(config) {
       var cfg = config || {};
       function QueueCards(props) {
-        var h2 = props.h;
+        var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
         var React = props.React;
         var t = props.t;
         var q = props.q;
@@ -15643,7 +15643,7 @@ var require_queue_pad = __commonJS({
     var PM = require_panel_host();
     var QM = require_quick_menu();
     function queuePad(props) {
-      var h2 = props.h;
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var React = props.React;
       var t = props.t;
       var q = props.q;
@@ -15817,7 +15817,8 @@ var require_host_variants = __commonJS({
       var resolved = resolveHostVariant(props.pageId, props.display);
       if (!resolved) return null;
       var variantId = resolved.id === "default" ? props.pageId + ".wide" : props.pageId + "." + resolved.id;
-      return props.h(resolved.component, Object.assign({}, props.props, {
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
+      return h2(resolved.component, Object.assign({}, props.props, {
         variant: variantId,
         variantId: resolved.id
       }));

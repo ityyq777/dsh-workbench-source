@@ -13,7 +13,7 @@ var QM = require("../../addons/lib/quick-menu.cjs");
 var SP = require("../../addons/lib/state-panel.cjs");
 
 function dataNarrow(props) {
-  var h = props.h;
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
   var React = props.React;
   var t = props.t;
   var model = props.model;

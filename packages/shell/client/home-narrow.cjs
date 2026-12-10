@@ -17,7 +17,7 @@ var SB = require("../../addons/lib/sticky-bar.cjs");
 function homeNarrow(props) {
   var jsx = props.jsx;
   var React = props.React;
-  var h = props.h;
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
   var t = props.t;
   var lang = props.lang;
   var layout = HomeLayout.applyLayout(

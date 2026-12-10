@@ -10,7 +10,7 @@ var DS = require("../../addons/lib/dropdown-select.cjs");
 
 function viewsWide(props) {
   var jsx = props.jsx;
-  var h = props.h;
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
   var t = props.t;
   var lang = props.lang;
   var model = props.model;

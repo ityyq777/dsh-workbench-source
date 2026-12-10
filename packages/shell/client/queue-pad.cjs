@@ -11,7 +11,7 @@ var PM = require("../../addons/lib/panel-host.cjs");
 var QM = require("../../addons/lib/quick-menu.cjs");
 
 function queuePad(props) {
-  var h = props.h;
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
   var React = props.React;
   var t = props.t;
   var q = props.q;

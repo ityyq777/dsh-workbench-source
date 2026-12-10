@@ -93,7 +93,9 @@ function PageHost(props) {
   var resolved = resolveHostVariant(props.pageId, props.display);
   if (!resolved) return null;
   var variantId = resolved.id === "default" ? props.pageId + ".wide" : props.pageId + "." + resolved.id;
-  return props.h(resolved.component, Object.assign({}, props.props, {
+  // 宿主插槽在部分渲染路径（回归测试的极小 React 桩、早期调用）不会透传 h，缺省回落共享 react。
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
+  return h(resolved.component, Object.assign({}, props.props, {
     variant: variantId,
     variantId: resolved.id,
   }));

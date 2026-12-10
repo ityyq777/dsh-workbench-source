@@ -8,10 +8,10 @@
 var HostPages = require("./host-pages.cjs");
 
 function dataWide(props) {
-  var h = props.h;
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
   var React = props.React;
   return h("div", { className: "wbh-data-wide", "data-wb-variant": props.variant || "data.wide" }, h(
-    HostPages.HostDataView,
+    HostPages.DataView,
     { api: HostPages.hostApi(props.api), lang: props.lang },
   ));
 }

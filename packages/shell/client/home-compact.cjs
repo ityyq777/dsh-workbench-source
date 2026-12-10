@@ -15,7 +15,7 @@ var PM = require("../../addons/lib/panel-host.cjs");
 function homeCompact(props) {
   var jsx = props.jsx;
   var React = props.React;
-  var h = props.h;
+  var h = typeof props.h === "function" ? props.h : require("react").createElement;
   var t = props.t;
   var lang = props.lang;
   var layout = HomeLayout.applyLayout(
