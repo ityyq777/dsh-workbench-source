@@ -6,7 +6,7 @@
  * 「同一段渲染逻辑只准一份」是靠人盯出来的。DSH 给插件的 require 是一张固定表
  * （只有 react / react-dom / react/jsx-runtime / react-dom/client），不能往里加
  * workbench 自己造的模块名，所以只能由宿主挂一张自己的表，插件产物在构建期换成
- * 读这张表的小壳（见 scripts/build-addon-clients.mjs 的 sharedShim）。
+ * 读这张表的小壳（见 scripts/build/build-addon-clients.mjs 的 sharedShim）。
  *
  * 三条约束，缺一条就会变成白屏而不是报错，所以这里都做成显式的：
  * 1. 必须在任何插件客户端注册之前执行——插件在模块体里就会 require 共享控件；
@@ -17,7 +17,7 @@
 
 // 参与外置的共享模块：短名 → 模块导出。短名就是构建期 shim 认的名字（文件名去扩展名）。
 // 新增一项必须同时加进 build-addon-clients.mjs 的 SHARED_MODULES，否则插件侧会拿不到。
-// 清单与 scripts/build-addon-clients.mjs 的 SHARED_MODULES 必须完全一致（构建脚本会核对）。
+// 清单与 scripts/build/build-addon-clients.mjs 的 SHARED_MODULES 必须完全一致（构建脚本会核对）。
 // 例外：icons.cjs 不在表里——图标表按插件保留，合成一张总表会让每个包都打进所有插件的图标。
 var MODULES = {
   "body-copy":                 require("../../addons/lib/body-copy.cjs"),

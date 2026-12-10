@@ -25,7 +25,7 @@ export function apply(ctx) {
       id: "wb-addon-devtools",
       title: "开发者工具",
       description: "本地纯前端的开发者小工具：JSON 校验与格式化、编码转换、时间戳换算。",
-      // 版本号必须来自 package.json：scripts/audit-addon-version.mjs 会拦住字面量。
+      // 版本号必须来自 package.json：scripts/audit/audit-addon-version.mjs 会拦住字面量。
       version: pkg.version,
       update: { source: "npm", package: pkg.name },
       category: "other",

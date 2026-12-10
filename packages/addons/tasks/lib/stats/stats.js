@@ -404,7 +404,7 @@ export function statsReport(db, args, api) {
   // 最近接取：只列有真实接取时间（claimed_at 毫秒戳 > 0）的任务，按接取时间倒序。
   // 判据只看 claimed_at 本身、不再限制状态：5.8.0 起终态保留接取时间，已完成（2）/已关闭（1）/
   // 已重启（3）都在内；从未接取的任务该列为 NULL，自然不出现，所以不需要拿发布日兜底。
-  // 5.6.x 及更早被清空的历史行由 scripts/refresh-claimed-at-from-publish.mjs 按发布日回填，
+  // 5.6.x 及更早被清空的历史行由 scripts/repair/refresh-claimed-at-from-publish.mjs 按发布日回填，
   // 那些行的日期等同发布日（来源见 audit_log），这里不额外伪造。
   const recentClaimedRows = db.prepare(
     "SELECT id,title,claimed_at,owner,table_id,difficulty FROM task WHERE deleted_at IS NULL " +

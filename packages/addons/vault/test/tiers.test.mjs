@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { createContext, runInContext } from "node:vm";
-import { createReact } from "../../../../scripts/data-ui-harness.mjs";
+import { createReact } from "../../../../scripts/shared/data-ui-harness.mjs";
 
 const root = process.cwd();
 const CLIENT = resolve(root, "packages/addons/vault/client");

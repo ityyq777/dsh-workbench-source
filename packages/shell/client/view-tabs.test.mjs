@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { createContext, runInContext } from "node:vm";
 import { fileURLToPath } from "node:url";
-import { createReact } from "../../../scripts/data-ui-harness.mjs";
+import { createReact } from "../../../scripts/shared/data-ui-harness.mjs";
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const bundle = process.argv.includes("--bundle");

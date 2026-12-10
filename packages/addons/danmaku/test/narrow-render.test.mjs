@@ -13,7 +13,7 @@ import { createRequire } from "node:module";
 
 const root = process.cwd();
 const require = createRequire(import.meta.url);
-const { loadCjs } = await import("../../../../scripts/data-ui-harness.mjs");
+const { loadCjs } = await import("../../../../scripts/shared/data-ui-harness.mjs");
 const { createReact } = await import("../../../../scripts/shared/react-shim.mjs");
 const variants = require(path.join(root, "packages/addons/lib/display-variants.cjs"));
 

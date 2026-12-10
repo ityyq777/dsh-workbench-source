@@ -2,7 +2,7 @@
 // 输入区只绑定 DSH 分配的真实会话。未选工作区的欢迎页尚不可发送，也不会挂载这个插槽。
 const React = require("react");
 // 浮层用宿主共享模块表里的 react-dom（DSH 运行时 18.3.1）：构建时由
-// scripts/build-addon-clients.mjs 的 external 名单外置，运行时经 factory(require) 取宿主那一份，
+// scripts/build/build-addon-clients.mjs 的 external 名单外置，运行时经 factory(require) 取宿主那一份，
 // 不会把 development 版整包打进 client.js。改这里的写法前先看那份 external 配置。
 // 万一某个宿主版本没暴露 react-dom，退回内联渲染而不是让整个输入区崩掉。
 const reactDom = require("react-dom") || {};

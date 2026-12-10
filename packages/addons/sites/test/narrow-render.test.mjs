@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 
 const root = process.cwd();
-const { loadCjs } = await import("../../../../scripts/data-ui-harness.mjs");
+const { loadCjs } = await import("../../../../scripts/shared/data-ui-harness.mjs");
 const { createReact } = await import("../../../../scripts/shared/react-shim.mjs");
 
 const SITES = [

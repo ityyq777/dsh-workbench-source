@@ -1,4 +1,4 @@
-// dsh-workbench-tasks 浏览器侧源码。构建：node scripts/build-addon-clients.mjs → lib/client.js
+// dsh-workbench-tasks 浏览器侧源码。构建：node scripts/build/build-addon-clients.mjs → lib/client.js
 (function () {
   "use strict";
 

@@ -2,7 +2,7 @@
 // 重点回归一件事：界面不再出现「参考动作」——角色对动作的期望只写在指令里。
 import assert from "node:assert/strict";
 import Module, { createRequire } from "node:module";
-import { React, createRenderer, all, textOf, klass } from "../../../../scripts/helpers/test-react.mjs";
+import { React, createRenderer, all, textOf, klass } from "../../../../scripts/shared/test-react.mjs";
 
 const load = Module._load;
 Module._load = function (name, ...args) { return name === "react" ? React : load.call(this, name, ...args); };

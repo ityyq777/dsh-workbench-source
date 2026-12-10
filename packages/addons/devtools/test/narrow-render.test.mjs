@@ -13,7 +13,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const CLIENT = path.join(ROOT, "packages/addons/devtools/client");
-const { loadCjs } = await import("../../../../scripts/data-ui-harness.mjs");
+const { loadCjs } = await import("../../../../scripts/shared/data-ui-harness.mjs");
 const { createReact } = await import("../../../../scripts/shared/react-shim.mjs");
 
 // bcryptjs 在浏览器侧由插件自己打包，测试里给一个能按需失败/变慢的桩。

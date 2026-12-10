@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import Module, { createRequire } from "node:module";
-import { React, createRenderer, all, textOf, klass } from "../../../../scripts/helpers/test-react.mjs";
+import { React, createRenderer, all, textOf, klass } from "../../../../scripts/shared/test-react.mjs";
 
 // 弹层是 createPortal 到 body 的浮层；测试里把 portal 拉平，直接断言树结构。
 const load = Module._load;

@@ -1,4 +1,4 @@
-// dsh-workbench-sites 浏览器侧源码。构建：node scripts/build-addon-clients.mjs → lib/client.js
+// dsh-workbench-sites 浏览器侧源码。构建：node scripts/build/build-addon-clients.mjs → lib/client.js
 var React = require("react");
 var h = React.createElement;
 var TagFilter = require("./ui/tagfilter.cjs");
