@@ -9682,6 +9682,57 @@ var require_config_condition = __commonJS({
   }
 });
 
+// packages/shell/client/config-draft.cjs
+var require_config_draft = __commonJS({
+  "packages/shell/client/config-draft.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_DELAY = 400;
+    function createCommitQueue(options) {
+      var settings = options || {};
+      var delay = typeof settings.delay === "number" && settings.delay >= 0 ? settings.delay : DEFAULT_DELAY;
+      var commit = settings.commit;
+      var timer = null;
+      var pending = null;
+      var waiting = false;
+      function stopTimer() {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      }
+      function flush() {
+        stopTimer();
+        if (!waiting) return null;
+        var value = pending;
+        pending = null;
+        waiting = false;
+        if (typeof commit !== "function") return null;
+        return commit(value);
+      }
+      return {
+        /** 记下最新的值并重新计时：连续输入只保留最后一次。 */
+        schedule: function(value) {
+          pending = value;
+          waiting = true;
+          stopTimer();
+          timer = setTimeout(flush, delay);
+        },
+        flush,
+        hasPending: function() {
+          return waiting;
+        },
+        /** 放弃挂起的值（例如切换配置项且明确不回写时）。 */
+        cancel: function() {
+          stopTimer();
+          pending = null;
+          waiting = false;
+        }
+      };
+    }
+    module2.exports = { createCommitQueue, DEFAULT_DELAY };
+  }
+});
+
 // packages/shell/client/config-form.cjs
 var require_config_form = __commonJS({
   "packages/shell/client/config-form.cjs"(exports2, module2) {
@@ -9693,6 +9744,7 @@ var require_config_form = __commonJS({
     var SW = require_switch();
     var NF = require_number_field();
     var DS = require_dropdown_select();
+    var Draft = require_config_draft();
     var UI_ALIAS = {
       boolean: "switch",
       number: "slider",
@@ -9724,11 +9776,53 @@ var require_config_form = __commonJS({
     function optionsOf(item) {
       return Array.isArray(item.options) ? item.options : [];
     }
+    function ConfigTextControl(props) {
+      var incoming = props.value === void 0 || props.value === null ? "" : String(props.value);
+      var state = React.useState({ draft: incoming, dirty: false });
+      var draftState = state[0];
+      var setDraftState = state[1];
+      var queueRef = React.useRef(null);
+      if (!queueRef.current) {
+        queueRef.current = Draft.createCommitQueue({
+          delay: props.delay,
+          commit: function(next) {
+            return props.onCommit(next);
+          }
+        });
+      }
+      var queue = queueRef.current;
+      React.useEffect(function() {
+        return function() {
+          queue.flush();
+        };
+      }, []);
+      var dirty = draftState.dirty && draftState.draft !== incoming;
+      var display = dirty ? draftState.draft : incoming;
+      var inputProps = {
+        className: props.multiline ? "wb-input wbh-config-textarea" : "wb-input",
+        value: display,
+        disabled: Boolean(props.locked),
+        "aria-label": props.label,
+        maxLength: props.maxLength || void 0,
+        onChange: function(event) {
+          var next = event.target.value;
+          setDraftState({ draft: next, dirty: true });
+          queue.schedule(next);
+        },
+        onBlur: function() {
+          queue.flush();
+        }
+      };
+      if (props.multiline) return h2("textarea", inputProps);
+      inputProps.type = "text";
+      return h2("input", inputProps);
+    }
     function itemControl(props) {
       var item = props.item;
       var ui = uiTypeOf(item);
       var value = props.value;
-      var busy = Boolean(props.disabled);
+      var locked = Boolean(props.disabled);
+      var busy = locked || Boolean(props.busy);
       var save = props.onCommit;
       var t = props.t;
       if (ui === "switch") {
@@ -9857,15 +9951,14 @@ var require_config_form = __commonJS({
         );
       }
       if (ui === "textarea") {
-        return h2("textarea", {
-          className: "wb-input wbh-config-textarea",
-          value: value === void 0 || value === null ? "" : String(value),
-          disabled: busy,
-          "aria-label": labelOf(item),
-          maxLength: item.maxLength || void 0,
-          onChange: function(event) {
-            save(event.target.value);
-          }
+        return h2(ConfigTextControl, {
+          value,
+          locked,
+          label: labelOf(item),
+          maxLength: item.maxLength,
+          multiline: true,
+          delay: props.textDelay,
+          onCommit: save
         });
       }
       if (ui === "modules") {
@@ -9874,16 +9967,13 @@ var require_config_form = __commonJS({
       if (ui === "tables") {
         return moduleControl(props, props.tables, "config_backup_tables", "config_backup_tables_all");
       }
-      return h2("input", {
-        className: "wb-input",
-        type: "text",
-        value: value === void 0 || value === null ? "" : String(value),
-        disabled: busy,
-        "aria-label": labelOf(item),
-        maxLength: item.maxLength || void 0,
-        onChange: function(event) {
-          save(event.target.value);
-        }
+      return h2(ConfigTextControl, {
+        value,
+        locked,
+        label: labelOf(item),
+        maxLength: item.maxLength,
+        delay: props.textDelay,
+        onCommit: save
       });
     }
     function moduleControl(props, items, legendKey, allKey) {
@@ -9936,11 +10026,13 @@ var require_config_form = __commonJS({
       var t = props.t;
       var overridden = Boolean(props.overrides && props.overrides[key] !== void 0);
       var reason = props.disabledIds && props.disabledIds[key] || "";
-      var disabled = Boolean(props.busy || props.disabled || reason);
+      var locked = Boolean(props.disabled || reason);
+      var disabled = Boolean(props.busy || locked);
       var control = itemControl({
         item,
         value: props.values ? props.values[key] : void 0,
-        disabled,
+        disabled: locked,
+        busy: Boolean(props.busy),
         lang: props.lang,
         t,
         modules: props.modules,
@@ -9952,7 +10044,7 @@ var require_config_form = __commonJS({
       });
       return h2(
         "div",
-        { key, className: "wbh-config-row" + (disabled ? " off" : "") },
+        { key, className: "wbh-config-row" + (locked ? " off" : "") },
         h2(
           "div",
           { className: "wbh-config-text" },

@@ -19,6 +19,7 @@ var Condition = require("./config-condition.cjs");
 var SW = require("../../addons/lib/switch.cjs");
 var NF = require("../../addons/lib/number-field.cjs");
 var DS = require("../../addons/lib/dropdown-select.cjs");
+var Draft = require("./config-draft.cjs");
 
 /** 宿主偏好用 `type` 描述值类型，插件声明用 `uiType`；这里把旧字段映射成控件类型。 */
 var UI_ALIAS = {
@@ -61,12 +62,61 @@ function optionsOf(item) {
   return Array.isArray(item.options) ? item.options : [];
 }
 
+/**
+ * 文本/多行文本控件：本地草稿 + 停手后提交。
+ *
+ * 不能让按键直接落库：每次写库父级都会把整份表单置 busy 并按服务端快照回写值，移动端
+ * 聚焦中的输入框一旦被 disable 就收不到后续输入（软键盘随即收起），等于打几个字就被踢出来。
+ * 这里先改本地草稿，停手 400ms 或失焦时提交一次；落库期间不锁输入，服务端值在没有未提交
+ * 草稿时才覆盖草稿——「输入中的值」和「已保存的值」各归各的。
+ */
+function ConfigTextControl(props) {
+  var incoming = props.value === undefined || props.value === null ? "" : String(props.value);
+  var state = React.useState({ draft: incoming, dirty: false });
+  var draftState = state[0];
+  var setDraftState = state[1];
+  var queueRef = React.useRef(null);
+  if (!queueRef.current) {
+    queueRef.current = Draft.createCommitQueue({
+      delay: props.delay,
+      commit: function (next) { return props.onCommit(next); },
+    });
+  }
+  var queue = queueRef.current;
+
+  // 关掉面板/切走分组时把还没提交的字交出去，别让用户的输入跟着视图一起消失。
+  React.useEffect(function () { return function () { queue.flush(); }; }, []);
+
+  // 服务端值已经追平草稿就算干净，避免「响应先回来、状态后更新」时闪回旧值。
+  var dirty = draftState.dirty && draftState.draft !== incoming;
+  var display = dirty ? draftState.draft : incoming;
+  var inputProps = {
+    className: props.multiline ? "wb-input wbh-config-textarea" : "wb-input",
+    value: display,
+    disabled: Boolean(props.locked),
+    "aria-label": props.label,
+    maxLength: props.maxLength || undefined,
+    onChange: function (event) {
+      var next = event.target.value;
+      setDraftState({ draft: next, dirty: true });
+      queue.schedule(next);
+    },
+    onBlur: function () { queue.flush(); },
+  };
+  if (props.multiline) return h("textarea", inputProps);
+  inputProps.type = "text";
+  return h("input", inputProps);
+}
+
 /** 单个配置项 → 控件；除这里之外，任何页面都不该再按类型分支。 */
 function itemControl(props) {
   var item = props.item;
   var ui = uiTypeOf(item);
   var value = props.value;
-  var busy = Boolean(props.disabled);
+  // `disabled` 是「这一项当前不可改」（条件不满足、整组锁定）；`busy` 只是「正在落库」。
+  // 文本控件只在真正锁定时禁用——落库期间禁用会让移动端键盘跟着收起来。
+  var locked = Boolean(props.disabled);
+  var busy = locked || Boolean(props.busy);
   var save = props.onCommit;
   var t = props.t;
   if (ui === "switch") {
@@ -162,13 +212,14 @@ function itemControl(props) {
       }));
   }
   if (ui === "textarea") {
-    return h("textarea", {
-      className: "wb-input wbh-config-textarea",
-      value: value === undefined || value === null ? "" : String(value),
-      disabled: busy,
-      "aria-label": labelOf(item),
-      maxLength: item.maxLength || undefined,
-      onChange: function (event) { save(event.target.value); },
+    return h(ConfigTextControl, {
+      value: value,
+      locked: locked,
+      label: labelOf(item),
+      maxLength: item.maxLength,
+      multiline: true,
+      delay: props.textDelay,
+      onCommit: save,
     });
   }
   if (ui === "modules") {
@@ -177,14 +228,13 @@ function itemControl(props) {
   if (ui === "tables") {
     return moduleControl(props, props.tables, "config_backup_tables", "config_backup_tables_all");
   }
-  return h("input", {
-    className: "wb-input",
-    type: "text",
-    value: value === undefined || value === null ? "" : String(value),
-    disabled: busy,
-    "aria-label": labelOf(item),
-    maxLength: item.maxLength || undefined,
-    onChange: function (event) { save(event.target.value); },
+  return h(ConfigTextControl, {
+    value: value,
+    locked: locked,
+    label: labelOf(item),
+    maxLength: item.maxLength,
+    delay: props.textDelay,
+    onCommit: save,
   });
 }
 
@@ -229,11 +279,14 @@ function ConfigRow(props) {
   var t = props.t;
   var overridden = Boolean(props.overrides && props.overrides[key] !== undefined);
   var reason = (props.disabledIds && props.disabledIds[key]) || "";
-  var disabled = Boolean(props.busy || props.disabled || reason);
+  // 落库期间（busy）不让整行淡化，也不解锁输入框的禁用；只有真锁定才变灰。
+  var locked = Boolean(props.disabled || reason);
+  var disabled = Boolean(props.busy || locked);
   var control = itemControl({
     item: item,
     value: props.values ? props.values[key] : undefined,
-    disabled: disabled,
+    disabled: locked,
+    busy: Boolean(props.busy),
     lang: props.lang,
     t: t,
     modules: props.modules,
@@ -241,7 +294,7 @@ function ConfigRow(props) {
     actionOptions: props.actionOptions,
     onCommit: function (next) { props.onSave(key, next); },
   });
-  return h("div", { key: key, className: "wbh-config-row" + (disabled ? " off" : "") },
+  return h("div", { key: key, className: "wbh-config-row" + (locked ? " off" : "") },
     h("div", { className: "wbh-config-text" },
       h("div", { className: "wbh-config-label" }, labelOf(item)),
       descriptionOf(item) ? h("div", { className: "wb-hint" }, descriptionOf(item)) : null,

@@ -187,4 +187,16 @@ const busyBox = walk(busyControl).filter((n) => n.type === "label").map((l) => w
 busyBox.props.onChange();
 assert.equal(changes.length, 2, "禁用时点击不回写");
 
+/* ---------- 9. 文本控件：落库中（busy）不锁输入，真锁定才禁用 ---------- */
+// 移动端收键盘的根因就是「落库期间把正在编辑的输入框 disable」，这里把两条边界钉住。
+const textItems = [{ key: "t.text", uiType: "input", name: "文本" }];
+const busyTextHtml = render(React.createElement(ConfigForm.ConfigRows, Object.assign({}, base, {
+  items: textItems, values: { "t.text": "abc" }, busy: true,
+})));
+assert.ok(!/class="wb-input"[^>]*\sdisabled/.test(busyTextHtml), "落库期间文本输入框不被禁用");
+const lockedTextHtml = render(React.createElement(ConfigForm.ConfigRows, Object.assign({}, base, {
+  items: textItems, values: { "t.text": "abc" }, disabled: true,
+})));
+assert.ok(/class="wb-input"[^>]*\sdisabled/.test(lockedTextHtml), "整组锁定仍禁用文本输入框");
+
 console.log("CONFIG FORM TEST PASS");
