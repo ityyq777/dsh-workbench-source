@@ -1,7 +1,16 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.25（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.26（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.26 — 2026-12-10
+
+修被面板栈包住的视图滚不动（窄档/短屏档站点统计页看不到底部清单）。
+
+- 根因：`PanelHost` 的 `.wbpanel-base` 只给 `overflow:hidden`，没有像 `.wb-view-host` 那样给子视图留滚动槽。视图根一旦从「宿主视图的直接子节点」变成「底座的下子节点」，宿主那条 `.wb-view-host>:where(*){overflow:auto}` 就命中不到；底座又把溢出裁掉，于是内容超高、页面纹丝不动。站点统计页是唯一把整页再包一层面板栈的视图（时间范围面板要盖在页上），所以只有它中招；宽档/中档不包面板栈，看起来正常。
+- 修法：`panel-host-styles.cjs` 补 `.wbpanel-base>:where(*){flex:1 1 auto;min-height:0;max-width:100%;overflow:auto;overscroll-behavior:contain}`，与宿主兜底同义、同样用 `:where()` 降权——视图自己声明了 `overflow` 或有内层滚动槽时仍按自己的走，不会变成双层滚动条。
+- 兜底锚点：`pnpm audit:narrow` 新增 `panel-base-fallback` 检查（底座子节点兜底必须存在），`UI/01-布局与页面骨架.md` 把「两半契约」改成「三半」。
+- 验证：`panel-host.test.mjs` 断言底座兜底的四个属性；站点窄屏渲染测试断言窄/短档底座唯一子节点就是 `.wbs-stats`、宽/中档不包面板栈。真宿主 390×500 与 390×844 下统计页可滚到底部清单。
 
 ## 0.35.25 — 2026-12-10
 

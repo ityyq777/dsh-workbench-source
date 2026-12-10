@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbench",
-  "version": "0.35.25",
+  "version": "0.35.26",
   "type": "module",
   "main": "lib/index.js",
   "scripts": {

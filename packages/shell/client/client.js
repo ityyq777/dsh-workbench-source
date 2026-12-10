@@ -4378,6 +4378,13 @@ var require_panel_host_styles = __commonJS({
       // 若这里不给约束，子视图的 flex:1 + min-height:0 就失效，长列表会把整页撑高，
       // 固定底条被推到内容末尾（窄屏表现为「底部按钮要滚到底才看得到」）。
       ".wbpanel-base{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}",
+      // 底座是「视图宿主」的替代层，必须和后者的兜底完全对齐：`.wb-view-host` 上有一条
+      // `.wb-view-host>:where(*){overflow:auto}` 给裸根视图留滚动槽，被面板栈包住的视图
+      // （窄档/短屏档统计页 `.wbs-stats`、`.wbg-stats` 一类）换成这里的直接子节点，
+      // 命中不到那条规则；底座又是 overflow:hidden，内容超高就整块被裁、页面滚不动。
+      // 同样用 :where() 把权重降到与宿主一致：视图自己声明了 overflow 或自带内层滚动槽时
+      // 仍按自己的走（插件样式在宿主之后注入），不会出现双层滚动条。
+      ".wbpanel-base>:where(*){flex:1 1 auto;min-height:0;max-width:100%;overflow:auto;overscroll-behavior:contain}",
       // 整屏面板打开时基础层「藏起来但不撤掉布局」：用 hidden/display:none 会让视图根节点的
       // 高度塌成 0，面板再按祖先盒定位就只剩一条缝。visibility 保留布局与高度，同时挡住交互。
       ".wbpanel-base[data-veiled=true]{visibility:hidden;pointer-events:none}",

@@ -248,6 +248,22 @@ test("长按进入多选：卡片换勾选、底条出现批量动作", async ()
   assert.equal(byClass(tree, "wbs-sitecard-pick").length, 2, "每张卡左侧换成勾选框");
 });
 
+test("统计页层级：窄/短档由面板栈底座兜底滚动，宽/中档的根就是统计框", async () => {
+  for (const name of ["SitesStatsNarrow", "SitesStatsShort"]) {
+    const tree = await (await mount(mkApi(), "views/stats.cjs", name)).paint();
+    assert.equal(byClass(tree, "wbpanel-base").length, 1, name + " 整页包在面板栈底座里（时间范围面板要盖在统计页上）");
+    const base = byClass(tree, "wbpanel-base")[0];
+    const frame = kidsOf(base).filter((n) => typeof n === "object" && n)[0];
+    assert.ok(String(frame.props?.className || "").includes("wbs-stats"), name + " 的底座唯一子节点就是统计框，滚动槽由底座交给它");
+    assert.equal(byClass(base, "wbpanel").length, 0, "面板层是底座的兄弟，不跟视图抢横向空间");
+  }
+  for (const name of ["SitesStatsView", "SitesStatsMid"]) {
+    const tree = await (await mount(mkApi(), "views/stats.cjs", name)).paint();
+    assert.equal(byClass(tree, "wbpanel-base").length, 0, name + " 不包面板栈：滚动由宿主 .wb-view-host 的兜底给到视图根");
+    assert.ok(String(byClass(tree, "wbs-stats")[0].props?.className || "").includes("wbs-stats"), name + " 的视图根就是统计框");
+  }
+});
+
 test("统计窄档：KPI 两列、单列网格、明细改折叠清单且不出现表格", async () => {
   const tree = await (await mount(mkApi(), "views/stats.cjs", "SitesStatsNarrow")).paint();
   const kpis = byClass(tree, "wbs-kpis")[0];

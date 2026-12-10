@@ -227,6 +227,20 @@ function auditViewRootFallback(file) {
   return [{ file: path.relative(ROOT, file), selector: ".wb-view-host>*", value: 0, kind: "view-root-fallback" }];
 }
 
+/**
+ * A 的另一半：面板栈底座是「视图宿主」的替代层（`.wbpanel-host{display:contents}` 把它提升成
+ * 外层 flex 布局的直接子项），被面板栈包住的视图换成了底座的直接子节点，命中不到
+ * `.wb-view-host>:where(*)`。底座若只给 `overflow:hidden` 不给子节点滚动槽，
+ * 窄档统计页这类「裸根视图 + 面板栈」的内容一超高就整块被裁、页面滚不动。
+ */
+const PANEL_FALLBACK = /\.wbpanel-base>:where\(\*\)\{[^}]*overflow\s*:\s*(?:auto|scroll)/;
+
+function auditPanelBaseFallback(file) {
+  if (!file.endsWith(path.join("addons", "lib", "panel-host-styles.cjs"))) return [];
+  if (PANEL_FALLBACK.test(cssText(file))) return [];
+  return [{ file: path.relative(ROOT, file), selector: ".wbpanel-base>*", value: 0, kind: "panel-base-fallback" }];
+}
+
 /** B：声明 overflow:hidden 的视图根，插件里必须真有一个滚动槽。 */
 function auditPluginScroll(file, pluginCss) {
   // 「滚动槽」不只是出现 overflow:auto：它还得是个被限高的盒子（flex:1 / min-height:0 / height），
@@ -282,7 +296,8 @@ const issues = files
   .concat(files.flatMap(auditViewportMedia))
   .concat(files.concat(shellFiles).flatMap(auditViewportGuess))
   .concat(files.flatMap((file) => auditPluginScroll(file, pluginCss.get(file.split(path.sep).slice(-3)[0]) || "")))
-  .concat(shellFiles.flatMap(auditViewRootFallback));
+  .concat(shellFiles.flatMap(auditViewRootFallback))
+  .concat(auditPanelBaseFallback(path.join(ADDONS, "lib", "panel-host-styles.cjs")));
 const byPlugin = new Map();
 for (const it of issues) {
   const plugin = it.file.split("/")[2] || "-";

@@ -226,3 +226,17 @@ test("样式只用主题 token，底部面板自己接 --wb-kb", () => {
   assert.match(PS.styles, /var\(--wb-card\)/);
   assert.match(PS.styles, /var\(--wbpanel-h/);
 });
+
+test("底座给唯一子视图留滚动槽，与 .wb-view-host 的兜底对齐", () => {
+  // 底座是「视图宿主」的替代层：视图根从 .wb-view-host 的直接子节点挪到底座下面，
+  // 宿主那条 .wb-view-host>:where(*){overflow:auto} 就命中不到了。这里断言底座自己
+  // 声明了同一份兜底（限高 + 滚动），否则窄档统计页这类裸根视图会被 overflow:hidden 裁掉。
+  const rule = (PS.styles.match(/\.wbpanel-base>:where\(\*\)\{([^}]*)\}/) || [])[1] || "";
+  assert.ok(rule, "底座必须有针对直接子节点的兜底规则");
+  assert.match(rule, /flex:1 1 auto/, "子视图撑满底座剩余高度");
+  assert.match(rule, /min-height:0/, "不设 min-height:0 时内容会把盒子撑高，滚动条不出现");
+  assert.match(rule, /overflow:auto/, "子视图是底座的滚动层");
+  assert.match(rule, /overscroll-behavior:contain/, "滚到底不带动外层");
+  // 选择器整体带 :where()：视图自己声明了 overflow 或内层滚动槽时仍按自己的走。
+  assert.match(PS.styles, /\.wbpanel-base>:where\(\*\)/);
+});
