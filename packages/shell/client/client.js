@@ -32156,7 +32156,7 @@ var require_queue_controller = __commonJS({
         loading: active.state.loading,
         error: active.state.error,
         health,
-        stats: { queued, pending, done, dead, types, typeTotal, dead },
+        stats: { queued, pending, done, dead, types, typeTotal },
         statusText: function(status) {
           return statusText(lang, status);
         },

@@ -242,7 +242,7 @@ function useQueue(deps) {
     loading: active.state.loading,
     error: active.state.error,
     health: health,
-    stats: { queued: queued, pending: pending, done: done, dead: dead, types: types, typeTotal: typeTotal, dead: dead },
+    stats: { queued: queued, pending: pending, done: done, dead: dead, types: types, typeTotal: typeTotal },
     statusText: function (status) { return statusText(lang, status); },
     agoText: function (value) { return agoText(t, value); },
     clockText: clockText,
