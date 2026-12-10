@@ -42,7 +42,7 @@ module.exports = function createShortFlow(deps) {
               ref: scrollRef,
               onScroll: function (event) { flow.nav.saveScroll("short", event.currentTarget.scrollTop); },
             },
-            h("div", { className: "wbn-grid" }, flow.sectionsNode({ row: flow.rows.NarrowRow }))
+            h("div", { className: "wbn-grid" }, flow.sectionsNode({ row: flow.rows.NarrowRow, checkable: true }))
           ),
           flow.footerNode()
         );

@@ -84,6 +84,8 @@ module.exports = function createTwoTierFlow(deps) {
                     lang: lang,
                     gap: SEC.dayGap(task.targetDate),
                     t: t,
+                    // 520–759 与 ≤519 一致：行内不放勾选框，完成走长按菜单/详情页。
+                    checkable: false,
                     selectionMode: m.selectionMode,
                     checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
                     onOpen: flow.openDetail,

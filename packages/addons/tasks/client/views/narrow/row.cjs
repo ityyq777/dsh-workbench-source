@@ -1,8 +1,11 @@
 // 任务行：窄档主平面的唯一「一件事」，520–759 双层列表也复用它（紧凑形态）。
 //
-// 一行只做三件事：勾选完成、进入详情、长按出动作，其余信息压成摘要。
-// 勾选是行内直接完成（手机上的第一意图），长按才是第二入口——按 08/11 号规范，
-// 触屏行内常显主操作、第二入口走 quick-menu，不做滑动手势。
+// 一行只做三件事：进入详情、长按出动作、（可选）勾选完成，其余信息压成摘要。
+// 是否显示勾选框由版式显式传 `checkable` 决定，行内绝不自己读宽度：≤519 与 520–759
+// 把完成收进长按菜单/详情页（这两档行内再摆一个勾选框，等于同一动作两个常显入口，
+// 用户要的是「不要这个功能」）；矮屏网格与平板三栏保持勾选，因为它们的行更矮或
+// 旁边就是操作区，勾选仍是第一意图。形态差异只能来自版式参数，不然同一张卡在换档时
+// 会自己变形。
 "use strict";
 
 var G = require("../../../../lib/gestures.cjs");
@@ -44,12 +47,14 @@ function createRows(deps) {
 
   /**
    * 窄档行（≤519）：两行版式，标题独占一行。
-   * 勾选框与正文按钮分开——勾选不能被长按菜单抢走，读屏也要能分别定位。
+   * 有勾选框时它与正文按钮分开——勾选不能被长按菜单抢走，读屏也要能分别定位；
+   * 去掉勾选框后正文按钮就是整张卡的命中区，行内的其它按钮判断也随之失效（没有其它按钮）。
    */
   function NarrowRow(props) {
     var task = props.task;
     var lang = props.lang;
     var gap = props.gap;
+    var withCheck = props.checkable !== false;
     var lp = G.useLongPress(React, {
       onLongPress: function (point) {
         if (props.selectionMode) return;
@@ -75,24 +80,26 @@ function createRows(deps) {
     return h(
       "div",
       {
-        className: "wbn-row" + (props.checked ? " is-checked" : "") + (isDone(task) ? " is-done" : ""),
+        className: "wbn-row" + (withCheck ? "" : " is-nocheck") + (props.checked ? " is-checked" : "") + (isDone(task) ? " is-done" : ""),
         "data-task-id": task.id,
       },
-      h(
-        "button",
-        {
-          type: "button",
-          className: "wbn-check",
-          role: "checkbox",
-          "aria-checked": props.checked ? "true" : "false",
-          "aria-label": (lang === "en" ? "Complete " : "完成 ") + (task.title || ""),
-          onClick: function (event) {
-            event.stopPropagation();
-            props.onToggle(task);
-          },
-        },
-        props.checked || isDone(task) ? h(Icon, { name: "check", size: 14 }) : null
-      ),
+      withCheck
+        ? h(
+            "button",
+            {
+              type: "button",
+              className: "wbn-check",
+              role: "checkbox",
+              "aria-checked": props.checked ? "true" : "false",
+              "aria-label": (lang === "en" ? "Complete " : "完成 ") + (task.title || ""),
+              onClick: function (event) {
+                event.stopPropagation();
+                props.onToggle(task);
+              },
+            },
+            props.checked || isDone(task) ? h(Icon, { name: "check", size: 14 }) : null
+          )
+        : null,
       h(
         "button",
         Object.assign(
@@ -102,7 +109,13 @@ function createRows(deps) {
         h("span", { className: "wbn-title" }, task.title || (lang === "en" ? "(untitled)" : "（未命名）")),
         h(Meta, { task: task, gap: gap, lang: lang })
       ),
-      h("span", { className: "wbn-tail" }, h(Icon, { name: "right", size: 14 }))
+      h(
+        "span",
+        { className: "wbn-tail" },
+        // 没有勾选框时，完成态只剩文字样式容易漏看：尾部补一个对勾图标，不做交互。
+        !withCheck && isDone(task) ? h(Icon, { name: "check", size: 14 }) : null,
+        h(Icon, { name: "right", size: 14 })
+      )
     );
   }
 
@@ -110,6 +123,7 @@ function createRows(deps) {
   function CompactRow(props) {
     var task = props.task;
     var gap = props.gap;
+    var withCheck = props.checkable !== false;
     var lp = G.useLongPress(React, {
       onLongPress: function (point) {
         if (props.selectionMode) return;
@@ -123,22 +137,27 @@ function createRows(deps) {
     }
     return h(
       "div",
-      { className: "wbn-crow" + (props.checked ? " is-checked" : ""), "data-task-id": task.id },
-      h(
-        "button",
-        {
-          type: "button",
-          className: "wbn-check",
-          role: "checkbox",
-          "aria-checked": props.checked ? "true" : "false",
-          "aria-label": (props.lang === "en" ? "Complete " : "完成 ") + (task.title || ""),
-          onClick: function (event) {
-            event.stopPropagation();
-            props.onToggle(task);
-          },
-        },
-        props.checked || isDone(task) ? h(Icon, { name: "check", size: 14 }) : null
-      ),
+      {
+        className: "wbn-crow" + (withCheck ? "" : " is-nocheck") + (props.checked ? " is-checked" : "") + (isDone(task) ? " is-done" : ""),
+        "data-task-id": task.id,
+      },
+      withCheck
+        ? h(
+            "button",
+            {
+              type: "button",
+              className: "wbn-check",
+              role: "checkbox",
+              "aria-checked": props.checked ? "true" : "false",
+              "aria-label": (props.lang === "en" ? "Complete " : "完成 ") + (task.title || ""),
+              onClick: function (event) {
+                event.stopPropagation();
+                props.onToggle(task);
+              },
+            },
+            props.checked || isDone(task) ? h(Icon, { name: "check", size: 14 }) : null
+          )
+        : null,
       h(
         "button",
         Object.assign({ type: "button", className: "wbn-main", onClick: onOpen }, lp.handlers),

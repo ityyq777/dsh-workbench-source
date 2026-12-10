@@ -3,7 +3,8 @@
  *
  * 这里守四件事：
  * ①声明：四个尺寸段各一个独立壳，设备矩阵每台设备裁决到的档位可预期；
- * ②主平面：≤519 一屏一件事——行内勾选就地完成、长按出 quick-menu、详情分段与底部操作条；
+ * ②主平面：≤519 一屏一件事——行内不再有完成勾选框（完成走长按 quick-menu 与详情页）、
+ *   行点击进详情、详情分段与底部操作条；
  * ③形态分化：520–759 双层列表、760+ 三栏、矮屏压缩网格，各壳根类名与结构真的不同；
  * ④续态：同一 api 连续挂两次（等价宿主换壳）不重发请求，屏栈与选中项也还在。
  */
@@ -175,15 +176,14 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   assert.deepEqual(byClass(tree, 'wbn-sec-count').map((node) => node.children[0]), [1, 1, 1, 1, 1]);
   assert.equal(byClass(tree, 'wbn-row').length, 5, '每行一件事');
 
-  // 行内勾选就地完成：未完成 → tasks.update type=0 status=2（不再弹窗）。
-  const openRow = byClass(tree, 'wbn-row').find((node) => node.props['data-task-id'] === '12');
-  click(rt, findAll(openRow, (node) => hasClass(node, 'wbn-check'))[0]);
-  assert.equal(model.calls.length, 1);
-  // 跨 vm 沙箱的对象原型不同，深比较前先归一成 JSON。
-  assert.equal(
-    JSON.stringify(model.calls[0]),
-    JSON.stringify({ op: 'update', id: '12', patch: { type: '0', status: '2', date: new Date().toISOString().slice(0, 10) } }),
-    '行内勾选就地完成：tasks.update type=0 status=2',
+  // 去掉行内完成勾选框（用户明确不要这个功能）：≤519 行内只剩「进详情 + 长按」两个入口，
+  // 完成统一走长按菜单与详情页，所以这里断言「看得见的结果」——没有勾选框、行仍可点。
+  assert.equal(byClass(tree, 'wbn-check').length, 0, '≤519 行内不再渲染完成勾选框');
+  assert.equal(byClass(tree, 'wbn-row').filter((node) => hasClass(node, 'is-nocheck')).length, 5, '无勾选行带 is-nocheck');
+  // 完成态仍要看得出来：已完成行带 is-done（灰底 + 标题删除线由样式表达，不新增第二个勾选框）。
+  assert.ok(
+    hasClass(byClass(tree, 'wbn-row').find((node) => node.props['data-task-id'] === '15'), 'is-done'),
+    '已完成任务行仍标 is-done',
   );
 
   // 长按 500ms 出 quick-menu（技能：触屏不靠 hover，第二入口贴触点）。
@@ -194,6 +194,22 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   rt.rerender();
   const menuItems = byClass(rt.tree, 'wbqm-item');
   assert.equal(menuItems.length, 5, '长按菜单：完成/改期/优先级/移表/编辑');
+  // 长按已经出了菜单，抬手的那次 click 不能顺带进详情（lp.consume 的既有行为）。
+  // 必须点「刚被长按的那一行」：consume 是行内 hooked 状态，别的行不受影响。
+  main.props.onClick({ preventDefault() {}, stopPropagation() {}, currentTarget: main, target: main });
+  rt.rerender();
+  assert.equal(byClass(rt.tree, 'wbn-seg').length, 0, '长按抬手的那次 click 不算进入详情');
+  assert.equal(byClass(rt.tree, 'wbqm-item').length, 5, '抬手后菜单仍在（等用户选动作）');
+  // 勾选框没了，完成必须在长按菜单里一步可达：第一项就是「完成 / 重新开启」。
+  assert.equal(menuItems[0].props['data-action'], 'toggle', '长按菜单第一项是完成/重新开启');
+  click(rt, menuItems[0]);
+  assert.equal(model.calls.length, 1);
+  // 跨 vm 沙箱的对象原型不同，深比较前先归一成 JSON。
+  assert.equal(
+    JSON.stringify(model.calls[0]),
+    JSON.stringify({ op: 'update', id: '13', patch: { type: '0', status: '2', date: new Date().toISOString().slice(0, 10) } }),
+    '长按菜单完成：tasks.update type=0 status=2',
+  );
   rt.rerender();
 
   // 详情：点行进详情屏，正文/子任务/时间线/工作区/评论→本域真实五段（desc/review/timeline/workspace/source）。
@@ -217,6 +233,11 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   assert.equal(byClass(tree, 'wbn-card-group').length, 5, '双层列表第一层是分组');
   assert.equal(byClass(tree, 'wbn-crow').length, 5, '第二层是带摘要的行');
   assert.equal(byClass(tree, 'wbn-row').length, 0, '双层列表不渲染单任务流的版式');
+  assert.equal(byClass(tree, 'wbn-check').length, 0, '520–759 行内同样不再渲染勾选框');
+  assert.ok(
+    hasClass(byClass(tree, 'wbn-crow').find((node) => node.props['data-task-id'] === '15'), 'is-done'),
+    '双层列表的已完成行也标 is-done（完成态不靠勾选框）',
+  );
 }
 {
   const { rt, Flow } = loadFlow('three-pane');
@@ -224,6 +245,7 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   const tree = rt.mount(Flow, { model, lang: 'zh' });
   assert.equal(byClass(tree, 'wbn-root')[0].props['data-wb-layout'], 'pad');
   assert.equal(byClass(tree, 'wbn-panes').length, 1);
+  assert.equal(byClass(tree, 'wbn-check').length, 5, '平板三栏的行内勾选保持现状');
   for (const pane of ['wbn-pane-tree', 'wbn-pane-list', 'wbn-pane-detail']) assert.equal(byClass(tree, pane).length, 1, pane);
   // 平板：点行改选中，详情留在右栏（不再整屏压栈）。
   click(rt, findAll(byClass(tree, 'wbn-crow').find((node) => node.props['data-task-id'] === '11'), (node) => hasClass(node, 'wbn-main'))[0]);
@@ -235,6 +257,7 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   assert.equal(byClass(tree, 'wbn-root')[0].props['data-wb-layout'], 'short');
   assert.ok(hasClass(byClass(tree, 'wbn-root')[0], 'wbn-short'), '矮屏档的根类名');
   assert.equal(byClass(tree, 'wbn-grid').length, 1, '矮屏靠自适应网格摊行，不改结构');
+  assert.equal(byClass(tree, 'wbn-check').length, 5, '矮屏网格的行内勾选保持现状');
 }
 
 // ---------- ④ 新建：整屏分步（标题 → 时间与优先级 → 归属） ----------

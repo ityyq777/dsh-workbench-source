@@ -70,6 +70,7 @@ module.exports = function createThreePaneFlow(deps) {
             { className: "wbn-scroll" },
             h("div", { className: "wbn-pane-rows" }, flow.sectionsNode({
               row: flow.rows.CompactRow,
+              checkable: true,
               onOpen: function (task) { flow.nav.setSelected(task.id); },
             }))
           ),

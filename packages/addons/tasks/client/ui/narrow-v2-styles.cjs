@@ -49,10 +49,21 @@ var CSS = [
   ".wbn-row:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 4%,var(--wb-surface))}",
   ".wbn-row.is-checked{background:color-mix(in oklab,var(--wb-accent) 10%,var(--wb-surface))}",
   ".wbn-row.is-done .wbn-title{color:var(--wb-muted);text-decoration:line-through}",
+  // 完成态在去掉勾选框后只剩文字样式容易漏看：整行再压一档灰底，浅色/深色都由 token 派生。
+  ".wbn-row.is-done,.wbn-crow.is-done{background:color-mix(in oklab,var(--wb-text,currentColor) 3%,var(--wb-surface))}",
+  // 去勾选（≤519 与 520–759）：左内边距回到卡片正文，主按钮铺满整行作为唯一常显命中区。
+  // 勾选框原本占 28px 宽，加上 margin 与 8px gap 约 38px；去掉后标题直接左对齐到卡片内边距，不再留空槽。
+  ".wbn-row.is-nocheck{padding:0}",
+  ".wbn-row.is-nocheck .wbn-main{align-self:stretch;justify-content:center;padding:8px 0 8px 10px}",
+  ".wbn-row.is-nocheck .wbn-tail{padding-right:10px}",
+  ".wbn-crow.is-nocheck{grid-template-columns:minmax(0,1fr);padding:0}",
+  ".wbn-crow.is-nocheck .wbn-main{padding:6px 10px}",
   ".wbn-check{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;margin:2px 0 0 2px;border:1.5px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:transparent;cursor:pointer;padding:0}",
   ".wbn-check[aria-checked=true]{border-color:var(--wb-accent);background:var(--wb-accent);color:var(--wb-on-accent,#fff)}",
   ".wbn-check:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:2px}",
   ".wbn-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:0;border:0;background:transparent;text-align:left;color:inherit;font:inherit}",
+  // 主按钮就是行命中区（去掉勾选框后更明显），键盘 tab 到它时要有可见焦点。
+  ".wbn-main:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:-2px}",
   ".wbn-title{font-size:13.5px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}",
   ".wbn-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--wb-muted);min-width:0}",
   ".wbn-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14em}",

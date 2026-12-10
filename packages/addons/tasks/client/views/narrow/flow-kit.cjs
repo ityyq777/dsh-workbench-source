@@ -397,6 +397,8 @@ module.exports = function createFlowKit(deps) {
     ctx.sectionsNode = function (opts) {
       var Row = (opts && opts.row) || rows.NarrowRow;
       var onOpen = (opts && opts.onOpen) || openDetail;
+      // 勾选框由版式显式决定，缺省保留（矮屏与平板三栏不传，行为不变）。
+      var checkable = !opts || opts.checkable !== false;
       var gapOf = SEC.dayGap;
       var records = (m.data && m.data.records) || [];
       if (!m.data && m.loading) return h("p", { className: "wbn-hint" }, t.loading);
@@ -433,6 +435,7 @@ module.exports = function createFlowKit(deps) {
                     t: t,
                     selectionMode: m.selectionMode,
                     checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
+                    checkable: checkable,
                     onOpen: onOpen,
                     onToggle: toggle,
                     onCheck: function (target) { m.toggleSelect(target.id); },

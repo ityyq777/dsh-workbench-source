@@ -5575,10 +5575,21 @@ var require_narrow_v2_styles = __commonJS({
       ".wbn-row:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 4%,var(--wb-surface))}",
       ".wbn-row.is-checked{background:color-mix(in oklab,var(--wb-accent) 10%,var(--wb-surface))}",
       ".wbn-row.is-done .wbn-title{color:var(--wb-muted);text-decoration:line-through}",
+      // 完成态在去掉勾选框后只剩文字样式容易漏看：整行再压一档灰底，浅色/深色都由 token 派生。
+      ".wbn-row.is-done,.wbn-crow.is-done{background:color-mix(in oklab,var(--wb-text,currentColor) 3%,var(--wb-surface))}",
+      // 去勾选（≤519 与 520–759）：左内边距回到卡片正文，主按钮铺满整行作为唯一常显命中区。
+      // 勾选框原本占 28px 宽，加上 margin 与 8px gap 约 38px；去掉后标题直接左对齐到卡片内边距，不再留空槽。
+      ".wbn-row.is-nocheck{padding:0}",
+      ".wbn-row.is-nocheck .wbn-main{align-self:stretch;justify-content:center;padding:8px 0 8px 10px}",
+      ".wbn-row.is-nocheck .wbn-tail{padding-right:10px}",
+      ".wbn-crow.is-nocheck{grid-template-columns:minmax(0,1fr);padding:0}",
+      ".wbn-crow.is-nocheck .wbn-main{padding:6px 10px}",
       ".wbn-check{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;margin:2px 0 0 2px;border:1.5px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:transparent;cursor:pointer;padding:0}",
       ".wbn-check[aria-checked=true]{border-color:var(--wb-accent);background:var(--wb-accent);color:var(--wb-on-accent,#fff)}",
       ".wbn-check:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:2px}",
       ".wbn-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:0;border:0;background:transparent;text-align:left;color:inherit;font:inherit}",
+      // 主按钮就是行命中区（去掉勾选框后更明显），键盘 tab 到它时要有可见焦点。
+      ".wbn-main:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 60%,transparent);outline-offset:-2px}",
       ".wbn-title{font-size:13.5px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}",
       ".wbn-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--wb-muted);min-width:0}",
       ".wbn-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14em}",
@@ -12177,6 +12188,7 @@ var require_row = __commonJS({
         var task = props.task;
         var lang = props.lang;
         var gap = props.gap;
+        var withCheck = props.checkable !== false;
         var lp = G.useLongPress(React, {
           onLongPress: function(point) {
             if (props.selectionMode) return;
@@ -12198,10 +12210,10 @@ var require_row = __commonJS({
         return h(
           "div",
           {
-            className: "wbn-row" + (props.checked ? " is-checked" : "") + (isDone(task) ? " is-done" : ""),
+            className: "wbn-row" + (withCheck ? "" : " is-nocheck") + (props.checked ? " is-checked" : "") + (isDone(task) ? " is-done" : ""),
             "data-task-id": task.id
           },
-          h(
+          withCheck ? h(
             "button",
             {
               type: "button",
@@ -12215,7 +12227,7 @@ var require_row = __commonJS({
               }
             },
             props.checked || isDone(task) ? h(Icon2, { name: "check", size: 14 }) : null
-          ),
+          ) : null,
           h(
             "button",
             Object.assign(
@@ -12225,12 +12237,19 @@ var require_row = __commonJS({
             h("span", { className: "wbn-title" }, task.title || (lang === "en" ? "(untitled)" : "\uFF08\u672A\u547D\u540D\uFF09")),
             h(Meta, { task, gap, lang })
           ),
-          h("span", { className: "wbn-tail" }, h(Icon2, { name: "right", size: 14 }))
+          h(
+            "span",
+            { className: "wbn-tail" },
+            // 没有勾选框时，完成态只剩文字样式容易漏看：尾部补一个对勾图标，不做交互。
+            !withCheck && isDone(task) ? h(Icon2, { name: "check", size: 14 }) : null,
+            h(Icon2, { name: "right", size: 14 })
+          )
         );
       }
       function CompactRow(props) {
         var task = props.task;
         var gap = props.gap;
+        var withCheck = props.checkable !== false;
         var lp = G.useLongPress(React, {
           onLongPress: function(point) {
             if (props.selectionMode) return;
@@ -12244,8 +12263,11 @@ var require_row = __commonJS({
         }
         return h(
           "div",
-          { className: "wbn-crow" + (props.checked ? " is-checked" : ""), "data-task-id": task.id },
-          h(
+          {
+            className: "wbn-crow" + (withCheck ? "" : " is-nocheck") + (props.checked ? " is-checked" : "") + (isDone(task) ? " is-done" : ""),
+            "data-task-id": task.id
+          },
+          withCheck ? h(
             "button",
             {
               type: "button",
@@ -12259,7 +12281,7 @@ var require_row = __commonJS({
               }
             },
             props.checked || isDone(task) ? h(Icon2, { name: "check", size: 14 }) : null
-          ),
+          ) : null,
           h(
             "button",
             Object.assign({ type: "button", className: "wbn-main", onClick: onOpen }, lp.handlers),
@@ -13212,6 +13234,7 @@ var require_flow_kit = __commonJS({
         ctx.sectionsNode = function(opts) {
           var Row = opts && opts.row || rows.NarrowRow;
           var onOpen = opts && opts.onOpen || openDetail;
+          var checkable = !opts || opts.checkable !== false;
           var gapOf = SEC.dayGap;
           var records = m.data && m.data.records || [];
           if (!m.data && m.loading) return h("p", { className: "wbn-hint" }, t.loading);
@@ -13249,6 +13272,7 @@ var require_flow_kit = __commonJS({
                     t,
                     selectionMode: m.selectionMode,
                     checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
+                    checkable,
                     onOpen,
                     onToggle: toggle,
                     onCheck: function(target) {
@@ -13351,6 +13375,7 @@ var require_three_pane = __commonJS({
                 { className: "wbn-scroll" },
                 h("div", { className: "wbn-pane-rows" }, flow.sectionsNode({
                   row: flow.rows.CompactRow,
+                  checkable: true,
                   onOpen: function(task) {
                     flow.nav.setSelected(task.id);
                   }
@@ -13491,6 +13516,8 @@ var require_two_tier = __commonJS({
                     lang,
                     gap: SEC.dayGap(task.targetDate),
                     t,
+                    // 520–759 与 ≤519 一致：行内不放勾选框，完成走长按菜单/详情页。
+                    checkable: false,
                     selectionMode: m.selectionMode,
                     checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
                     onOpen: flow.openDetail,
@@ -13590,7 +13617,7 @@ var require_single = __commonJS({
                 flow.nav.saveScroll("flow", event.currentTarget.scrollTop);
               }
             },
-            flow.sectionsNode({ row: flow.rows.NarrowRow })
+            flow.sectionsNode({ row: flow.rows.NarrowRow, checkable: false })
           ),
           flow.footerNode()
         );
@@ -13656,7 +13683,7 @@ var require_short = __commonJS({
                 flow.nav.saveScroll("short", event.currentTarget.scrollTop);
               }
             },
-            h("div", { className: "wbn-grid" }, flow.sectionsNode({ row: flow.rows.NarrowRow }))
+            h("div", { className: "wbn-grid" }, flow.sectionsNode({ row: flow.rows.NarrowRow, checkable: true }))
           ),
           flow.footerNode()
         );

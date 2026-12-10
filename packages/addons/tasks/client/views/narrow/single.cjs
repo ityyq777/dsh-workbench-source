@@ -49,7 +49,7 @@ module.exports = function createSingleFlow(deps) {
               onRefresh: function () { m.refreshList(); },
               onScroll: function (event) { flow.nav.saveScroll("flow", event.currentTarget.scrollTop); },
             },
-            flow.sectionsNode({ row: flow.rows.NarrowRow })
+            flow.sectionsNode({ row: flow.rows.NarrowRow, checkable: false })
           ),
           flow.footerNode()
         );
