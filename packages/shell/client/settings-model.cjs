@@ -32,9 +32,15 @@ function readConfig(call, action, args) {
   });
 }
 
-/** 业务域目录：只取列表，快照留到打开子页时再读（懒加载，首屏不发 N 个请求）。 */
+/**
+ * 业务域目录：只取列表，快照留到打开子页时再读（懒加载，首屏不发 N 个请求）。
+ *
+ * hostApi.call 给的是完整信封 {ok,result}，这里必须解包——以前直接读 body.domains，
+ * 于是目录永远是空数组，配置页对着一堆有配置的插件显示「没有可配置的插件」。
+ */
 function readDomains(call) {
-  return call("wb.configCenterDomains", {}).then(function (body) {
+  return call("wb.configCenterDomains", {}).then(function (reply) {
+    var body = unwrap(reply, "wb.configCenterDomains");
     return (body && body.domains) || [];
   });
 }

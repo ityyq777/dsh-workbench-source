@@ -29,7 +29,10 @@ var GROUPS = [
 function readTokens() {
   var out = {};
   if (typeof document === "undefined") return out;
-  var style = window.getComputedStyle(document.documentElement);
+  // token 声明在 .wb-root 上（见 styles.cjs），不在 documentElement：
+  // 从 <html> 读只会全是空串，页面就只剩一排「—」。优先读真正挂着 token 的工作台根节点。
+  var host = document.querySelector(".wb-root") || document.documentElement;
+  var style = window.getComputedStyle(host);
   GROUPS.forEach(function (group) {
     group.items.forEach(function (token) {
       var value = (style.getPropertyValue(token) || "").trim();

@@ -29,6 +29,7 @@ function themeNarrow(props) {
     children: [
       TP.header({
         h: h, t: t, lang: lang, onReload: model.reload,
+        onBack: props.go ? function () { props.go("home"); } : null,
         onCompare: function () {
           store.current.push({
             id: "theme-compare", kind: "bottom", height: "half", title: t("theme_compare"),

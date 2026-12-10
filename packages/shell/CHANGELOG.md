@@ -1,7 +1,20 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.21（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.22（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.22 — 2026-12-10
+
+修复宿主页在真实宿主里的三类故障（均由窄屏 v2 改造与页壳拆分引入）：
+
+1. **事件队列、数据两个宿主页白屏**：`useApi()` 只返回 `get/post/del`，页面却调用 `api.call(...)`，`TypeError` 让整个 `main` 插槽崩掉，主区空白且不留恢复入口。`client.src.cjs` 的 `useApi` 补上 `call(action, args)`（打 `/domains/wb-shell/actions/<action>`，`ok:false` 抛错并带 `code/payload`）。
+2. **插件页白屏**：`addons-parts.cjs` 把 `{ key, label, onClick }` 描述对象塞进共享 `Card` 的 `actions`，进入 React 子节点即 `Minified React error #31`。改为渲染真按钮元素。
+3. **jsx-runtime 第三参吞子节点**：`react/jsx-runtime` 的 `jsx(type, props, key)` 第三参是 key，主题分组、设置目录、备份流程、pad 档插件表格等多处把子节点写在那里，整块内容消失。全部改为 `children`；补 `settings-narrow.cjs`、`addons-pad.cjs`、`backup-flow.cjs` 三处漏改。
+4. **配置页显示「没有可配置的插件」**：`settings-model.cjs` 的 `readDomains` 直接取 `body.domains`，而 `hostApi().call` 返回 `{ ok, result }` 信封，改为先 `unwrap` 再取。
+5. **主题页 token 值全是「—」**：token 声明在 `.wb-root` 上，`theme-model.cjs` 却从 `document.documentElement` 读，改为读 `.wb-root` 的计算样式。
+6. **窄档宿主页缺返回首页入口**：配置、主题、事件队列、数据、插件五页的顶栏在 narrow/compact/pad 档没有 leading 返回，按 `docs/specs/narrow/host-pages.md` 的四槽布局补「返回首页」（宿主页没有「返回上一层」语义，仓库也没有关闭面板的 layout API）。
+7. **补 `--wb-text` 与 `--wb-on-accent` 两个 token**：两者被主题页列为可查看 token、插件里有 98 处 `var(--wb-text)` 与多处 `var(--wb-on-accent)`，从未声明；在 `.wb-root` 上按 DSH 主题变量派生。
+8. **补两条缺失文案键** `host_action_failed`、`host_auto_refresh`，此前队列页菜单直接显示键名。
 
 ## 0.35.21 — 2026-12-10
 

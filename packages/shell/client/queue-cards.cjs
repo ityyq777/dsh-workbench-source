@@ -14,6 +14,7 @@ var PM = require("../../addons/lib/panel-host.cjs");
 var QM = require("../../addons/lib/quick-menu.cjs");
 var SB = require("../../addons/lib/sticky-bar.cjs");
 var SP = require("../../addons/lib/state-panel.cjs");
+var backIcon = require("lucide-react/icons/arrow-left").default;
 
 var TABS = [
   ["domains", "queue_tab_domains"],
@@ -198,6 +199,11 @@ function createQueueCards(config) {
       "data-wb-variant": props.variant || "queue.narrow",
     }, [
       h("header", { key: "top", className: "wbh-top" }, [
+        // 顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+        props.onBack ? h("button", {
+          key: "back", type: "button", className: "wbh-icon-btn",
+          "aria-label": t("back_home"), title: t("back_home"), onClick: props.onBack,
+        }, h(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })) : null,
         h("div", { key: "text", className: "wbh-top-text" }, [
           h("div", { key: "title", className: "wbh-top-title" }, t(currentTab[1])),
           h("div", { key: "sub", className: "wbh-top-sub" }, (q.stats.queued + q.stats.pending) + " / " + q.stats.dead + " · " + q.clockText(q.updatedAt)),

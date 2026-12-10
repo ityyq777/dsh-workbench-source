@@ -335,8 +335,9 @@ try {
   assert.ok(smallCards.every((c) => !c.badge && !c.desc), "small 卡片不应渲染版本徽标与说明");
   assert.ok(smallCards.every((c) => typeof c.name === "string" && c.name.length > 0), "small 卡片应有 title 兜底可访问名称");
   const smallManage = cardsOf(gridOf(small.page, true)).map(cardParts);
-  // 管理入口卡固定 10 张：新增宿主一级页必须同时在这里登记（视图注册页是 0.35.0 加的）。
-  assert.equal(smallManage.length, 10, "管理入口卡应为 10 张");
+  // 管理入口卡固定 11 张：新增宿主一级页必须同时在这里登记（视图注册页是 0.35.0 加的，
+  // 主题页是 0.35.20 新增的第十一张）。
+  assert.equal(smallManage.length, 11, "管理入口卡应为 11 张");
   // 文案在测试里是 locale 桩（t 返回 key 本身），所以按 key 断言入口存在。
   assert.ok(smallManage.some((c) => String(c.title || c.name || "") === "tab_views"), "管理入口应包含视图注册页");
   assert.ok(smallManage.every((c) => !c.desc), "small 态管理入口卡也不应渲染说明");

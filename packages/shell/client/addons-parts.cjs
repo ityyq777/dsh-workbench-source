@@ -76,7 +76,12 @@ function cardRenderer(deps) {
       badges: [{ key: "v", label: "v" + (row.version || "—") }],
       dot: dotOf(row, live, t),
       body: body,
-      actions: [{ key: "detail", label: t("addons_detail"), onClick: function () { deps.openDetail(row); } }],
+      // Card 把 actions 直接当 React 子节点渲染，这里必须给真元素；给 {key,label,onClick}
+      // 描述对象会触发 React #31（整页白屏）。
+      actions: [h("button", {
+        key: "detail", type: "button", className: "wbcard-btn",
+        onClick: function (event) { if (event && event.stopPropagation) event.stopPropagation(); deps.openDetail(row); },
+      }, t("addons_detail"))],
       onClick: function () { deps.openDetail(row); },
     });
   };
@@ -253,6 +258,9 @@ function header(deps, model) {
   return Parts.topBar(h, {
     title: t("tab_addons"),
     subtitle: model.supported ? null : undefined,
+    // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，只能给「返回首页」。
+    onBack: deps.onBack || null,
+    backLabel: t("back_home"),
     actions: [
       { key: "filters", icon: "search", label: t("addons_filters"), onPress: function () { model.store.push(filtersPanel(deps)); } },
       {

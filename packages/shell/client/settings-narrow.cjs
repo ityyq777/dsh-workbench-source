@@ -40,7 +40,7 @@ function settingsNarrow(props) {
       jsx.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") }),
     ] });
   } else {
-    body = jsx.jsxs(React.Fragment, null, [
+    body = jsx.jsxs(React.Fragment, { children: [
       SP.directory(jsx, React, groups, { onOpen: onOpen, defaultOpen: "first" }),
       domains.length ? null : jsx.jsxs("div", { className: "wbh-empty-note", children: [
         jsx.jsx("div", { className: "wbh-set-row-title", children: t("config_empty_title") }),
@@ -50,7 +50,7 @@ function settingsNarrow(props) {
           children: t("tab_addons"),
         }),
       ] }),
-    ]);
+    ] });
   }
 
   return jsx.jsxs("div", {
@@ -59,6 +59,9 @@ function settingsNarrow(props) {
     children: [
       HP.topBar(h, {
         title: t("tab_config"), subtitle: t("config_desc"), lang: lang,
+        // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+        onBack: props.go ? function () { props.go("home"); } : null,
+        backLabel: t("back_home"),
         actions: [{
           key: "backup", label: t("config_backup_entry"), icon: "download", primary: true,
           onPress: function () { model.openBackup("export"); },

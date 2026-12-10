@@ -17,13 +17,27 @@ var React = require("react");
 var TitleText = require("./title-text.cjs");
 var refreshIcon = require("lucide-react/icons/refresh-cw").default;
 var filterIcon = require("lucide-react/icons/list-filter").default;
+var backIcon = require("lucide-react/icons/arrow-left").default;
 var h = React.createElement;
 
-/** 数据页顶栏一行：标题 + 主操作（刷新）+ 筛选计数 + ⋯；不放第二行导航。 */
+/**
+ * 数据页顶栏一行：返回首页 + 标题 + 主操作（刷新）+ 筛选计数 + ⋯；不放第二行导航。
+ *
+ * 窄档四槽里的 leading 是必需的：宿主页没有「返回上一层」的语义，也没有关闭工作台
+ * 面板的 layout API，唯一的可退出路径就是回首页，缺了它整页进得去出不来。
+ */
 function dataTopBar(props) {
   var t = props.t;
   var model = props.model;
   return h("header", { className: "wbh-top" }, [
+    props.onBack ? h("button", {
+      key: "back",
+      type: "button",
+      className: "wbh-icon-btn",
+      "aria-label": t("back_home"),
+      title: t("back_home"),
+      onClick: props.onBack,
+    }, h(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })) : null,
     h("div", { className: "wbh-top-text", key: "text" }, [
       h("div", { className: "wbh-top-title", key: "t" }, TitleText.pickTitle(props.title, props.lang) || t("tab_data_browse")),
       props.subtitle ? h("div", { className: "wbh-top-sub", key: "s" }, props.subtitle) : null,

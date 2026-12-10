@@ -329,7 +329,17 @@ try {
   const clientSrc = readFileSync(new URL("../packages/shell/client/client.src.cjs", import.meta.url), "utf8");
   assert(clientSrc.includes("QueueHost"), "队列路由必须挂在 QueueHost 组件外壳上，由它按屏宽裁决变体壳");
   assert(!/return QueuePage\.queuePage\(/.test(clientSrc), "队列路由不得直接调用 queuePage()");
-  assert(/jsx\.jsx\(HostPages\.ConfigView/.test(clientSrc), "配置路由必须用 jsx.jsx(HostPages.ConfigView, …) 渲染组件");
+  // 设置页第三波起不再固定渲染宽档 ConfigView，而是交给宿主变体裁决：
+  // 挂载 PageHost 并声明 pageId: "config"，由它按屏宽选宽档双栏或窄档折叠目录。
+  // 这里按挂载调用的实参形状断言（h 是 react.createElement 的别名，与 jsx.jsx 等价），
+  // 而不是断言某个具体宽档组件名——组件从哪来是 PageHost 的裁决结果，不是路由的职责。
+  const hostMounts = [...clientSrc.matchAll(/(?:\bjsx\.jsx|\bh)\(\s*HostVariants\.PageHost\s*,\s*\{([\s\S]*?)\}\);/g)]
+    .map((m) => m[1]);
+  assert(
+    hostMounts.some((args) => /pageId:\s*"config"/.test(args)),
+    "配置路由必须用 HostVariants.PageHost 挂载并传 pageId: \"config\"",
+  );
+  assert(!clientSrc.includes("HostPages.ConfigView"), "配置路由不得再写死宽档 ConfigView");
   assert(!/return HostPages\.configPage\(/.test(clientSrc), "配置路由不得直接调用 configPage()");
 
   // 6. 载荷详情浮层：格式化口径、截断与「复用共享外壳」的约束。

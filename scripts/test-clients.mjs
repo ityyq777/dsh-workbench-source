@@ -78,7 +78,12 @@ try {
   };
   // 宿主内置页现在由 PageHost 按屏宽裁决到一个变体壳；宽档的壳是纯函数（首页沿用它原有的
   // 渲染路径），浅渲染不会自动进入函数组件，这里把这两层显式展开，断言仍然落在真实组件输出上。
-  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide"]);
+  //
+  // 这里的桩没有 display（首帧量不到宽度），PageHost 会按 host-variants.cjs 的
+  // resolveHostVariant 返回宽档壳；所以凡是本测试点进去的页面，宽档壳都要登记进来，
+  // 否则断言停在外壳元素上、看不到外壳内部的页头。插件页的宽档壳 addonsWide 只是
+  // 一层转发（addonsWide → addonsPage），页头仍由 addonsPage 的 deps.head 渲染。
+  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide", "addonsWide"]);
   function renderPage() {
     cursor = 0;
     const el = mainSlot();

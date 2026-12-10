@@ -38,10 +38,10 @@ function agoText(t, value) {
   var date = new Date(value);
   if (!value || isNaN(date.getTime())) return "—";
   var diff = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
-  if (diff < 60) return t("host_just_now");
-  if (diff < 3600) return Math.floor(diff / 60) + " " + t("host_minutes_ago");
-  if (diff < 86400) return Math.floor(diff / 3600) + " " + t("host_hours_ago");
-  return Math.floor(diff / 86400) + " " + t("host_days_ago");
+  if (diff < 60) return t("queue_ago_just");
+  if (diff < 3600) return t("queue_ago_min").replace("{n}", String(Math.floor(diff / 60)));
+  if (diff < 86400) return t("queue_ago_hour").replace("{n}", String(Math.floor(diff / 3600)));
+  return t("queue_ago_day").replace("{n}", String(Math.floor(diff / 86400)));
 }
 
 /** 统一 loader：loading/error/data + reload；错误转成一句可重试的说明。 */

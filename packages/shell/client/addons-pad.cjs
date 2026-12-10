@@ -21,6 +21,7 @@ function addonsPad(props) {
   var deps = {
     h: h, React: React, jsx: jsx, t: t, lang: lang, model: model, density: "D2",
     openDetail: function (row) { model.store.push(AP.detailPanel({ h: h, React: React, t: t, lang: lang, model: model }, row)); },
+    onBack: props.go ? function () { props.go("home"); } : null,
   };
 
   var body;
@@ -34,7 +35,9 @@ function addonsPad(props) {
   } else if (!model.visible.length) {
     body = jsx.jsx("div", { className: "wbh-pad wbh-hint", children: model.list.length ? t("addons_no_match") : t("plugins_no_source") });
   } else {
-    body = jsx.jsx("div", { className: "wbh-table-wrap" }, jsx.jsxs("table", { className: "wbh-table", "data-addons-table": "1", children: [
+    body = jsx.jsx("div", {
+      className: "wbh-table-wrap",
+      children: jsx.jsxs("table", { className: "wbh-table", "data-addons-table": "1", children: [
       jsx.jsx("thead", { children: jsx.jsx("tr", { children: [
         jsx.jsx("th", { children: t("plugins_col_name") }),
         jsx.jsx("th", { children: t("plugins_col_version") }),
@@ -62,7 +65,8 @@ function addonsPad(props) {
           }) }),
         ] }, row.id);
       }) }),
-    ] }));
+      ] }),
+    });
   }
 
   return jsx.jsxs("div", {

@@ -1389,6 +1389,8 @@ var require_locale2 = __commonJS({
         host_loading: "\u8BFB\u53D6\u4E2D\u2026",
         host_load_more: "\u52A0\u8F7D\u66F4\u591A",
         host_rows_empty: "\u8FD9\u5F20\u8868\u8FD8\u6CA1\u6709\u6570\u636E",
+        host_action_failed: "\u8C03\u7528\u5931\u8D25",
+        host_auto_refresh: "\u81EA\u52A8\u5237\u65B0",
         host_rows_empty_desc: "\u6362\u4E00\u5F20\u8868\uFF0C\u6216\u5728\u663E\u793A\u8BBE\u7F6E\u91CC\u653E\u5BBD\u6761\u4EF6",
         host_tables_empty: "\u6CA1\u6709\u53EF\u6D4F\u89C8\u7684\u8868",
         host_tables_empty_desc: "\u63D2\u4EF6\u6CE8\u518C\u8868\u6216\u58F0\u660E\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0\u8868\u76EE\u5F55",
@@ -2069,6 +2071,8 @@ var require_locale2 = __commonJS({
         host_loading: "Loading\u2026",
         host_load_more: "Load more",
         host_rows_empty: "No rows in this table",
+        host_action_failed: "Action failed",
+        host_auto_refresh: "Auto refresh",
         host_rows_empty_desc: "Pick another table, or relax the display settings",
         host_tables_empty: "No tables to browse",
         host_tables_empty_desc: "Tables appear here after an addon registers or declares them",
@@ -5755,7 +5759,7 @@ var require_styles3 = __commonJS({
       ".wb-search-empty{padding:12px;font-size:12px;opacity:.65;text-align:center}",
       // ── 统一 UI 设计系统：所有业务插件共享的 token 与基础件 ──
       // 插件各自写过 --wb-border/--wb-accent 等变量但没有宿主兜底，导致大量 #2563eb、#fff 硬编码在深色模式下失效。
-      ".wb-root{--wb-border:var(--wb-line);--wb-card:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,color-mix(in oklab,currentColor 6%,transparent)));--wb-surface:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,color-mix(in oklab,currentColor 6%,transparent)));--wb-accent:var(--dsw-alias-brand-primary,#11a89b);--wb-muted:var(--dsw-alias-label-secondary,color-mix(in oklab,currentColor 58%,transparent));--wb-ok:var(--dsw-alias-state-success-primary,#18a058);--wb-warn:var(--dsw-alias-state-warn-primary,var(--dsw-alias-state-warning-primary,#d48806));--wb-danger:var(--dsw-alias-state-error-primary,#e5484d);--wb-radius-card:14px;--wb-space-md:14px;-webkit-text-size-adjust:100%;text-size-adjust:100%}",
+      ".wb-root{--wb-text:var(--dsw-alias-label-primary,currentColor);--wb-on-accent:var(--dsw-alias-label-primary-inverted,#fff);--wb-border:var(--wb-line);--wb-card:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,color-mix(in oklab,currentColor 6%,transparent)));--wb-surface:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,color-mix(in oklab,currentColor 6%,transparent)));--wb-accent:var(--dsw-alias-brand-primary,#11a89b);--wb-muted:var(--dsw-alias-label-secondary,color-mix(in oklab,currentColor 58%,transparent));--wb-ok:var(--dsw-alias-state-success-primary,#18a058);--wb-warn:var(--dsw-alias-state-warn-primary,var(--dsw-alias-state-warning-primary,#d48806));--wb-danger:var(--dsw-alias-state-error-primary,#e5484d);--wb-radius-card:14px;--wb-space-md:14px;-webkit-text-size-adjust:100%;text-size-adjust:100%}",
       // Android Chrome / WebView 的「文字自动放大（font boosting）」会把 em 尺寸的表单控件一起放大，
       // 真机上就出现「复选框巨大、按钮文字撑成两行」。这里在文档层关掉，插件视图内部无需再管。
       "html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}",
@@ -11652,6 +11656,29 @@ var init_list_filter = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+var arrow_left_exports = {};
+__export(arrow_left_exports, {
+  __iconData: () => __iconData13,
+  default: () => ArrowLeft
+});
+var __iconData13, ArrowLeft;
+var init_arrow_left = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
+    init_createLucideIcon();
+    __iconData13 = {
+      name: "arrow-left",
+      size: 24,
+      node: [
+        ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
+        ["path", { d: "M19 12H5", key: "x3x0zl" }]
+      ]
+    };
+    __iconData13.node;
+    ArrowLeft = createLucideIcon(__iconData13);
+  }
+});
+
 // packages/shell/client/host-data-parts.cjs
 var require_host_data_parts = __commonJS({
   "packages/shell/client/host-data-parts.cjs"(exports2, module2) {
@@ -11664,11 +11691,20 @@ var require_host_data_parts = __commonJS({
     var TitleText = require_title_text();
     var refreshIcon = (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default;
     var filterIcon = (init_list_filter(), __toCommonJS(list_filter_exports)).default;
+    var backIcon = (init_arrow_left(), __toCommonJS(arrow_left_exports)).default;
     var h2 = React.createElement;
     function dataTopBar(props) {
       var t = props.t;
       var model = props.model;
       return h2("header", { className: "wbh-top" }, [
+        props.onBack ? h2("button", {
+          key: "back",
+          type: "button",
+          className: "wbh-icon-btn",
+          "aria-label": t("back_home"),
+          title: t("back_home"),
+          onClick: props.onBack
+        }, h2(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })) : null,
         h2("div", { className: "wbh-top-text", key: "text" }, [
           h2("div", { className: "wbh-top-title", key: "t" }, TitleText.pickTitle(props.title, props.lang) || t("tab_data_browse")),
           props.subtitle ? h2("div", { className: "wbh-top-sub", key: "s" }, props.subtitle) : null
@@ -12120,14 +12156,14 @@ var require_display_variants = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
 var grid_3x3_exports = {};
 __export(grid_3x3_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData14,
   default: () => Grid3x3
 });
-var __iconData13, Grid3x3;
+var __iconData14, Grid3x3;
 var init_grid_3x3 = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData14 = {
       name: "grid-3x3",
       size: 24,
       node: [
@@ -12139,22 +12175,22 @@ var init_grid_3x3 = __esm({
       ],
       aliases: ["grid", "grid-3-x-3"]
     };
-    __iconData13.node;
-    Grid3x3 = createLucideIcon(__iconData13);
+    __iconData14.node;
+    Grid3x3 = createLucideIcon(__iconData14);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs
 var layout_list_exports = {};
 __export(layout_list_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData15,
   default: () => LayoutList
 });
-var __iconData14, LayoutList;
+var __iconData15, LayoutList;
 var init_layout_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData15 = {
       name: "layout-list",
       size: 24,
       node: [
@@ -12166,8 +12202,8 @@ var init_layout_list = __esm({
         ["path", { d: "M14 20h7", key: "11slyb" }]
       ]
     };
-    __iconData14.node;
-    LayoutList = createLucideIcon(__iconData14);
+    __iconData15.node;
+    LayoutList = createLucideIcon(__iconData15);
   }
 });
 
@@ -12557,29 +12593,6 @@ var require_home_layout = __commonJS({
       togglePin,
       applyLayout
     };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
-var arrow_left_exports = {};
-__export(arrow_left_exports, {
-  __iconData: () => __iconData15,
-  default: () => ArrowLeft
-});
-var __iconData15, ArrowLeft;
-var init_arrow_left = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
-    init_createLucideIcon();
-    __iconData15 = {
-      name: "arrow-left",
-      size: 24,
-      node: [
-        ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
-        ["path", { d: "M19 12H5", key: "x3x0zl" }]
-      ]
-    };
-    __iconData15.node;
-    ArrowLeft = createLucideIcon(__iconData15);
   }
 });
 
@@ -14728,6 +14741,7 @@ var require_data_narrow = __commonJS({
         Parts.dataTopBar({
           t,
           model,
+          onBack: props.onBack || null,
           title: t("tab_data_browse"),
           subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
           onFilter: model.openFilters,
@@ -14838,6 +14852,7 @@ var require_data_compact = __commonJS({
         Parts.dataTopBar({
           t,
           model,
+          onBack: props.onBack || null,
           title: t("tab_data_browse"),
           subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
           onFilter: model.openFilters,
@@ -14929,6 +14944,7 @@ var require_data_pad = __commonJS({
         Parts.dataTopBar({
           t,
           model,
+          onBack: props.onBack || null,
           title: t("tab_data_browse"),
           subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
           onFilter: model.openFilters,
@@ -15664,6 +15680,7 @@ var require_queue_cards = __commonJS({
     var QM = require_quick_menu();
     var SB = require_sticky_bar();
     var SP = require_state_panel();
+    var backIcon = (init_arrow_left(), __toCommonJS(arrow_left_exports)).default;
     var TABS = [
       ["domains", "queue_tab_domains"],
       ["events", "queue_tab_events"],
@@ -15863,6 +15880,15 @@ var require_queue_cards = __commonJS({
           "data-wb-variant": props.variant || "queue.narrow"
         }, [
           h2("header", { key: "top", className: "wbh-top" }, [
+            // 顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+            props.onBack ? h2("button", {
+              key: "back",
+              type: "button",
+              className: "wbh-icon-btn",
+              "aria-label": t("back_home"),
+              title: t("back_home"),
+              onClick: props.onBack
+            }, h2(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })) : null,
             h2("div", { key: "text", className: "wbh-top-text" }, [
               h2("div", { key: "title", className: "wbh-top-title" }, t(currentTab[1])),
               h2("div", { key: "sub", className: "wbh-top-sub" }, q.stats.queued + q.stats.pending + " / " + q.stats.dead + " \xB7 " + q.clockText(q.updatedAt))
@@ -16750,9 +16776,17 @@ var require_addons_parts = __commonJS({
           badges: [{ key: "v", label: "v" + (row.version || "\u2014") }],
           dot: dotOf(row, live, t),
           body,
-          actions: [{ key: "detail", label: t("addons_detail"), onClick: function() {
-            deps.openDetail(row);
-          } }],
+          // Card 把 actions 直接当 React 子节点渲染，这里必须给真元素；给 {key,label,onClick}
+          // 描述对象会触发 React #31（整页白屏）。
+          actions: [h2("button", {
+            key: "detail",
+            type: "button",
+            className: "wbcard-btn",
+            onClick: function(event) {
+              if (event && event.stopPropagation) event.stopPropagation();
+              deps.openDetail(row);
+            }
+          }, t("addons_detail"))],
           onClick: function() {
             deps.openDetail(row);
           }
@@ -16962,6 +16996,9 @@ var require_addons_parts = __commonJS({
       return Parts.topBar(h2, {
         title: t("tab_addons"),
         subtitle: model.supported ? null : void 0,
+        // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，只能给「返回首页」。
+        onBack: deps.onBack || null,
+        backLabel: t("back_home"),
         actions: [
           { key: "filters", icon: "search", label: t("addons_filters"), onPress: function() {
             model.store.push(filtersPanel(deps));
@@ -17030,7 +17067,10 @@ var require_addons_narrow = __commonJS({
         density: "D1",
         openDetail: function(row) {
           model.store.push(AP.detailPanel({ h: h2, React, t, lang, model }, row));
-        }
+        },
+        onBack: props.go ? function() {
+          props.go("home");
+        } : null
       };
       var body;
       if (model.snap.loading) {
@@ -17096,7 +17136,10 @@ var require_addons_compact = __commonJS({
           var panel = AP.detailPanel({ h: h2, React, t, lang, model }, row);
           panel.height = "half";
           model.store.push(panel);
-        }
+        },
+        onBack: props.go ? function() {
+          props.go("home");
+        } : null
       };
       var body;
       if (model.snap.loading) {
@@ -17161,7 +17204,10 @@ var require_addons_pad = __commonJS({
         density: "D2",
         openDetail: function(row) {
           model.store.push(AP.detailPanel({ h: h2, React, t, lang, model }, row));
-        }
+        },
+        onBack: props.go ? function() {
+          props.go("home");
+        } : null
       };
       var body;
       if (model.snap.loading) {
@@ -17174,37 +17220,40 @@ var require_addons_pad = __commonJS({
       } else if (!model.visible.length) {
         body = jsx2.jsx("div", { className: "wbh-pad wbh-hint", children: model.list.length ? t("addons_no_match") : t("plugins_no_source") });
       } else {
-        body = jsx2.jsx("div", { className: "wbh-table-wrap" }, jsx2.jsxs("table", { className: "wbh-table", "data-addons-table": "1", children: [
-          jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [
-            jsx2.jsx("th", { children: t("plugins_col_name") }),
-            jsx2.jsx("th", { children: t("plugins_col_version") }),
-            jsx2.jsx("th", { children: t("plugins_col_status") }),
-            jsx2.jsx("th", { children: t("plugins_col_actions") })
-          ] }) }),
-          jsx2.jsx("tbody", { children: model.visible.map(function(row) {
-            var live = model.rows[row.id] || {};
-            var status = AM.statusOf(row, live, t);
-            return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
-              jsx2.jsxs("td", { children: [
-                jsx2.jsx("div", { className: "wbh-row-title", children: pickTitle2(row.title, lang) || row.id }),
-                jsx2.jsx("div", { className: "wbh-row-sub wbh-mono", children: row.id })
-              ] }),
-              jsx2.jsx("td", { children: jsx2.jsxs("div", { className: "wbh-mono", children: [
-                jsx2.jsx("div", { children: row.version || "\u2014" }),
-                jsx2.jsx("div", { className: "wbh-row-sub", children: row.installed || t("plugins_not_installed") })
-              ] }) }),
-              jsx2.jsx("td", { children: status.text ? jsx2.jsx("span", { className: "wbh-addon-status" + (status.tone ? " wbh-tone-" + status.tone : ""), title: status.detail, "data-addon-status": row.id, children: status.text }) : jsx2.jsx("span", { className: "wbh-hint", "data-addon-status": row.id, children: "\u2014" }) }),
-              jsx2.jsx("td", { children: jsx2.jsx("button", {
-                type: "button",
-                className: "wbh-btn",
-                onClick: function() {
-                  deps.openDetail(row);
-                },
-                children: t("addons_detail")
-              }) })
-            ] }, row.id);
-          }) })
-        ] }));
+        body = jsx2.jsx("div", {
+          className: "wbh-table-wrap",
+          children: jsx2.jsxs("table", { className: "wbh-table", "data-addons-table": "1", children: [
+            jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [
+              jsx2.jsx("th", { children: t("plugins_col_name") }),
+              jsx2.jsx("th", { children: t("plugins_col_version") }),
+              jsx2.jsx("th", { children: t("plugins_col_status") }),
+              jsx2.jsx("th", { children: t("plugins_col_actions") })
+            ] }) }),
+            jsx2.jsx("tbody", { children: model.visible.map(function(row) {
+              var live = model.rows[row.id] || {};
+              var status = AM.statusOf(row, live, t);
+              return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
+                jsx2.jsxs("td", { children: [
+                  jsx2.jsx("div", { className: "wbh-row-title", children: pickTitle2(row.title, lang) || row.id }),
+                  jsx2.jsx("div", { className: "wbh-row-sub wbh-mono", children: row.id })
+                ] }),
+                jsx2.jsx("td", { children: jsx2.jsxs("div", { className: "wbh-mono", children: [
+                  jsx2.jsx("div", { children: row.version || "\u2014" }),
+                  jsx2.jsx("div", { className: "wbh-row-sub", children: row.installed || t("plugins_not_installed") })
+                ] }) }),
+                jsx2.jsx("td", { children: status.text ? jsx2.jsx("span", { className: "wbh-addon-status" + (status.tone ? " wbh-tone-" + status.tone : ""), title: status.detail, "data-addon-status": row.id, children: status.text }) : jsx2.jsx("span", { className: "wbh-hint", "data-addon-status": row.id, children: "\u2014" }) }),
+                jsx2.jsx("td", { children: jsx2.jsx("button", {
+                  type: "button",
+                  className: "wbh-btn",
+                  onClick: function() {
+                    deps.openDetail(row);
+                  },
+                  children: t("addons_detail")
+                }) })
+              ] }, row.id);
+            }) })
+          ] })
+        });
       }
       return jsx2.jsxs("div", {
         className: "wb-root wbh-page wbh-addons wbh-pad-view",
@@ -17250,7 +17299,10 @@ var require_addons_short = __commonJS({
           var panel = AP.detailPanel({ h: h2, React, t, lang, model }, row);
           panel.height = "half";
           model.store.push(panel);
-        }
+        },
+        onBack: props.go ? function() {
+          props.go("home");
+        } : null
       };
       var body;
       if (model.snap.loading) {
@@ -17329,7 +17381,7 @@ var require_settings_parts = __commonJS({
     function directory(jsx2, React, groups, opts) {
       var fold = SF.createSectionFold(React);
       var onOpen = opts.onOpen;
-      return jsx2.jsx("div", { className: "wbh-set-dir" }, groups.map(function(group, index) {
+      return jsx2.jsx("div", { className: "wbh-set-dir", children: groups.map(function(group, index) {
         return jsx2.jsx(fold.SectionFold, {
           key: group.key,
           id: group.key,
@@ -17339,15 +17391,14 @@ var require_settings_parts = __commonJS({
           strategy: "never",
           defaultOpen: opts.defaultOpen === "first" ? index === 0 : true,
           react: React,
-          children: jsx2.jsx(
-            "div",
-            { className: "wbh-set-list" },
-            group.entries.map(function(entry) {
+          children: jsx2.jsx("div", {
+            className: "wbh-set-list",
+            children: group.entries.map(function(entry) {
               return row(jsx2, entry, onOpen);
             })
-          )
+          })
         });
-      }));
+      }) });
     }
     function DomainPaneView(props) {
       var React = props.React;
@@ -17409,10 +17460,10 @@ var require_settings_parts = __commonJS({
           return mutate("wb.configCenterScheme" + verb, args);
         }
       });
-      return jsx2.jsxs("div", { className: "wbh-settings-pane" }, [
+      return jsx2.jsxs("div", { className: "wbh-settings-pane", children: [
         pane,
         state.toast ? jsx2.jsx("div", { className: "wbh-note", role: "status", children: state.toast }) : null
-      ]);
+      ] });
     }
     module2.exports = {
       directory,
@@ -17606,21 +17657,26 @@ var require_backup_flow = __commonJS({
           jsx2.jsx("span", { className: "wbh-grow" }),
           jsx2.jsx("span", { className: "wbh-hint", children: String(chosenRefs.length) + "/" + String(tables.length) })
         ] }),
-        jsx2.jsx(
-          "div",
-          { className: "wbh-flow-group", children: jsx2.jsx("label", { className: "wbh-flow-label", children: t("backup_export_format") }) },
-          jsx2.jsx("div", { className: "wbh-chips", children: FORMATS.map(function(fmt) {
-            return jsx2.jsx("button", {
-              key: fmt,
-              type: "button",
-              className: "wbh-chip-btn" + (state.format === fmt ? " on" : ""),
-              "aria-pressed": state.format === fmt ? "true" : "false",
-              onClick: function() {
-                patch({ format: fmt });
-              }
-            }, fmt);
-          }) })
-        ),
+        jsx2.jsx("div", {
+          className: "wbh-flow-group",
+          children: [
+            jsx2.jsx("label", { className: "wbh-flow-label", children: t("backup_export_format") }),
+            jsx2.jsx("div", {
+              className: "wbh-chips",
+              children: FORMATS.map(function(fmt) {
+                return jsx2.jsx("button", {
+                  key: fmt,
+                  type: "button",
+                  className: "wbh-chip-btn" + (state.format === fmt ? " on" : ""),
+                  "aria-pressed": state.format === fmt ? "true" : "false",
+                  onClick: function() {
+                    patch({ format: fmt });
+                  }
+                }, fmt);
+              })
+            })
+          ]
+        }),
         modules.map(function(name) {
           return jsx2.jsxs("div", { className: "wbh-flow-group", key: name, children: [
             jsx2.jsx("div", { className: "wbh-flow-head", children: name }),
@@ -17662,13 +17718,13 @@ var require_backup_flow = __commonJS({
         ] }) : null
       ] });
       var checkBody = jsx2.jsxs("div", { className: "wbh-flow-check", children: [
-        jsx2.jsx("div", { className: "wbh-kv", children: state.mode === "export" ? jsx2.jsxs(React.Fragment, null, [
+        jsx2.jsx("div", { className: "wbh-kv", children: state.mode === "export" ? jsx2.jsxs(React.Fragment, { children: [
           jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_step_scope") }), jsx2.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_check_tables").replace("{n}", String(chosenRefs.length)).replace("{m}", String(modules.length)).replace("{fmt}", state.format) })] }),
           jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_est") }), jsx2.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_est_unknown") })] })
-        ]) : jsx2.jsxs(React.Fragment, null, [
+        ] }) : jsx2.jsxs(React.Fragment, { children: [
           jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_step_scope") }), jsx2.jsx("span", { className: "wbh-kv-value", children: state.file ? state.file.name : t("backup_flow_need_file") })] }),
           jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_est") }), jsx2.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_est_unknown") })] })
-        ]) }),
+        ] }) }),
         jsx2.jsx("div", { className: "wbh-note", role: "status", children: t("backup_flow_local_check") })
       ] });
       var runBody = jsx2.jsxs("div", { className: "wbh-flow-run", children: [
@@ -17764,7 +17820,8 @@ var require_settings_model = __commonJS({
       });
     }
     function readDomains(call) {
-      return call("wb.configCenterDomains", {}).then(function(body) {
+      return call("wb.configCenterDomains", {}).then(function(reply) {
+        var body = unwrap(reply, "wb.configCenterDomains");
         return body && body.domains || [];
       });
     }
@@ -17976,7 +18033,7 @@ var require_settings_narrow = __commonJS({
           jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
         ] });
       } else {
-        body = jsx2.jsxs(React.Fragment, null, [
+        body = jsx2.jsxs(React.Fragment, { children: [
           SP.directory(jsx2, React, groups, { onOpen, defaultOpen: "first" }),
           domains.length ? null : jsx2.jsxs("div", { className: "wbh-empty-note", children: [
             jsx2.jsx("div", { className: "wbh-set-row-title", children: t("config_empty_title") }),
@@ -17990,7 +18047,7 @@ var require_settings_narrow = __commonJS({
               children: t("tab_addons")
             })
           ] })
-        ]);
+        ] });
       }
       return jsx2.jsxs("div", {
         className: "wb-root wbh-page wbh-settings",
@@ -18000,6 +18057,11 @@ var require_settings_narrow = __commonJS({
             title: t("tab_config"),
             subtitle: t("config_desc"),
             lang,
+            // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+            onBack: props.go ? function() {
+              props.go("home");
+            } : null,
+            backLabel: t("back_home"),
             actions: [{
               key: "backup",
               label: t("config_backup_entry"),
@@ -18064,6 +18126,11 @@ var require_settings_compact = __commonJS({
             title: t("tab_config"),
             subtitle: t("config_desc"),
             lang,
+            // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+            onBack: props.go ? function() {
+              props.go("home");
+            } : null,
+            backLabel: t("back_home"),
             actions: [{
               key: "backup",
               label: t("config_backup_entry"),
@@ -18308,6 +18375,11 @@ var require_settings_pad = __commonJS({
             title: t("tab_config"),
             subtitle: t("config_desc"),
             lang,
+            // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+            onBack: props.go ? function() {
+              props.go("home");
+            } : null,
+            backLabel: t("back_home"),
             actions: [{
               key: "backup",
               label: t("config_backup_entry"),
@@ -18370,7 +18442,8 @@ var require_theme_model = __commonJS({
     function readTokens() {
       var out = {};
       if (typeof document === "undefined") return out;
-      var style = window.getComputedStyle(document.documentElement);
+      var host = document.querySelector(".wb-root") || document.documentElement;
+      var style = window.getComputedStyle(host);
       GROUPS.forEach(function(group) {
         group.items.forEach(function(token) {
           var value = (style.getPropertyValue(token) || "").trim();
@@ -18467,6 +18540,9 @@ var require_theme_parts = __commonJS({
         title: t("tab_theme"),
         subtitle: t("theme_desc"),
         lang: deps.lang,
+        // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+        onBack: deps.onBack || null,
+        backLabel: t("back_home"),
         actions: [
           { key: "reload", label: t("theme_read_again"), icon: "more", onPress: deps.onReload },
           { key: "compare", label: t("theme_compare"), icon: "contrast", primary: true, onPress: deps.onCompare }
@@ -18531,7 +18607,7 @@ var require_theme_parts = __commonJS({
             })
           }],
           children: cards.map(function(card) {
-            return jsx2.jsx("div", { className: "wbh-theme-preview", key: card.key, "data-sample": card.key }, card.body);
+            return jsx2.jsx("div", { className: "wbh-theme-preview", key: card.key, "data-sample": card.key, children: card.body });
           })
         })
       ] });
@@ -18546,8 +18622,9 @@ var require_theme_parts = __commonJS({
         title: t("theme_copy"),
         onClick: function() {
           Clipboard.copyText(item.token);
-        }
-      }, deps.model && deps.model.copied === item.token ? "\u2713" : "\u29C9");
+        },
+        children: deps.model && deps.model.copied === item.token ? "\u2713" : "\u29C9"
+      });
     }
     function tokenRow(deps, group, item) {
       var jsx2 = deps.jsx;
@@ -18564,11 +18641,11 @@ var require_theme_parts = __commonJS({
           deps.model.pick(item.token);
         },
         children: [
-          group.kind === "color" ? jsx2.jsx("span", { className: "wbh-theme-swatch", style: swatchStyle, "aria-hidden": "true" }) : jsx2.jsx(
-            "span",
-            { className: "wbh-theme-swatch wbh-theme-swatch-empty", "aria-hidden": "true" },
-            jsx2.jsx("span", { style: sampleStyle, children: "Aa" })
-          ),
+          group.kind === "color" ? jsx2.jsx("span", { className: "wbh-theme-swatch", style: swatchStyle, "aria-hidden": "true" }) : jsx2.jsx("span", {
+            className: "wbh-theme-swatch wbh-theme-swatch-empty",
+            "aria-hidden": "true",
+            children: jsx2.jsx("span", { style: sampleStyle, children: "Aa" })
+          }),
           jsx2.jsx("span", { className: "wbh-theme-token wbh-mono", children: item.token }),
           jsx2.jsx("span", { className: "wbh-theme-value", children: value || t("theme_missing") }),
           copyButton(deps, item)
@@ -18581,7 +18658,7 @@ var require_theme_parts = __commonJS({
       var t = deps.t;
       var fold = SF.createSectionFold(React);
       var openAll = opts && opts.openAll;
-      return jsx2.jsx("div", { className: "wbh-theme-groups" }, model.groups.map(function(group, index) {
+      return jsx2.jsx("div", { className: "wbh-theme-groups", children: model.groups.map(function(group, index) {
         return jsx2.jsx(fold.SectionFold, {
           key: group.key,
           id: group.key,
@@ -18591,11 +18668,14 @@ var require_theme_parts = __commonJS({
           strategy: "never",
           defaultOpen: openAll ? true : index === 0,
           react: React,
-          children: jsx2.jsx("div", { className: "wbh-theme-list" }, group.items.map(function(item) {
-            return tokenRow(deps, group, item);
-          }))
+          children: jsx2.jsx("div", {
+            className: "wbh-theme-list",
+            children: group.items.map(function(item) {
+              return tokenRow(deps, group, item);
+            })
+          })
         });
-      }));
+      }) });
     }
     function pickedPreview(deps, model) {
       var jsx2 = deps.jsx;
@@ -18663,6 +18743,9 @@ var require_theme_wide = __commonJS({
             t,
             lang,
             onReload: model.reload,
+            onBack: props.go ? function() {
+              props.go("home");
+            } : null,
             onCompare: function() {
               store.current.push({
                 id: "theme-compare",
@@ -18722,6 +18805,9 @@ var require_theme_narrow = __commonJS({
             t,
             lang,
             onReload: model.reload,
+            onBack: props.go ? function() {
+              props.go("home");
+            } : null,
             onCompare: function() {
               store.current.push({
                 id: "theme-compare",
@@ -18778,6 +18864,9 @@ var require_theme_compact = __commonJS({
             t,
             lang,
             onReload: model.reload,
+            onBack: props.go ? function() {
+              props.go("home");
+            } : null,
             onCompare: function() {
               store.current.push({
                 id: "theme-compare",
@@ -31944,10 +32033,10 @@ var require_queue_controller = __commonJS({
       var date = new Date(value);
       if (!value || isNaN(date.getTime())) return "\u2014";
       var diff = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1e3));
-      if (diff < 60) return t("host_just_now");
-      if (diff < 3600) return Math.floor(diff / 60) + " " + t("host_minutes_ago");
-      if (diff < 86400) return Math.floor(diff / 3600) + " " + t("host_hours_ago");
-      return Math.floor(diff / 86400) + " " + t("host_days_ago");
+      if (diff < 60) return t("queue_ago_just");
+      if (diff < 3600) return t("queue_ago_min").replace("{n}", String(Math.floor(diff / 60)));
+      if (diff < 86400) return t("queue_ago_hour").replace("{n}", String(Math.floor(diff / 3600)));
+      return t("queue_ago_day").replace("{n}", String(Math.floor(diff / 86400)));
     }
     function useLoader(React2, api, action, args, deps) {
       var state = React2.useState({ loading: true, error: "", data: null });
@@ -32701,6 +32790,34 @@ function useApi() {
         return fetch(base + p, { method: "DELETE" }).then(function(r) {
           return r.json();
         });
+      },
+      /**
+       * 按 action 名直接执行宿主 action。
+       *
+       * 宿主页拿到的 api 以前只有 HTTP 三件套，而共享视图、队列页、数据页都按插件侧的
+       * `api.call(name, args)` 写；缺了这一件就是整页 `api.call is not a function` 白屏。
+       * 宿主 action 全部注册在 wb-shell 域（注册名自带 `wb.` 前缀，见 host-data.ts /
+       * host-events.ts），所以路径固定打 /domains/wb-shell/actions/<action>，与
+       * host-pages.cjs 的 hostApi 同一口径。
+       * 返回值也按插件侧收口：ok:false 抛错（否则调用方的 .catch 是死代码），成功只给
+       * result 本体。
+       */
+      call: function(action, args) {
+        return fetch(base + "/domains/wb-shell/actions/" + encodeURIComponent(String(action || "")), {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(args || {})
+        }).then(function(r) {
+          return r.json();
+        }).then(function(reply) {
+          if (reply && reply.ok === false) {
+            var error = new Error(reply.error || reply.message || "\u64CD\u4F5C\u5931\u8D25");
+            if (reply.code !== void 0) error.code = reply.code;
+            error.payload = reply;
+            throw error;
+          }
+          return reply && reply.result !== void 0 ? reply.result : reply;
+        });
       }
     };
   }, []);
@@ -33136,7 +33253,11 @@ function WorkbenchPage(props) {
       head: pageHead,
       addons,
       display,
-      initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data"
+      initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
+      // 窄档顶栏的 leading 槽：宿主页只有「回首页」这一条退出路径。
+      onBack: function() {
+        go("home");
+      }
     });
   }
   if (route === "audit") {
@@ -33154,6 +33275,9 @@ function WorkbenchPage(props) {
       t,
       head: pageHead,
       display,
+      onBack: function() {
+        go("home");
+      },
       defaults: {
         pageSize: hostValues["ui.queuePageSize"],
         autoRefresh: hostValues["ui.queueAutoRefresh"],

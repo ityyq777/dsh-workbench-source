@@ -158,14 +158,22 @@ function BackupFlow(props) {
       jsx.jsx("span", { className: "wbh-grow" }),
       jsx.jsx("span", { className: "wbh-hint", children: String(chosenRefs.length) + "/" + String(tables.length) }),
     ] }),
-    jsx.jsx("div", { className: "wbh-flow-group", children: jsx.jsx("label", { className: "wbh-flow-label", children: t("backup_export_format") }) },
-      jsx.jsx("div", { className: "wbh-chips", children: FORMATS.map(function (fmt) {
-        return jsx.jsx("button", {
-          key: fmt, type: "button", className: "wbh-chip-btn" + (state.format === fmt ? " on" : ""),
-          "aria-pressed": state.format === fmt ? "true" : "false",
-          onClick: function () { patch({ format: fmt }); },
-        }, fmt);
-      }) })),
+    jsx.jsx("div", {
+      className: "wbh-flow-group",
+      children: [
+        jsx.jsx("label", { className: "wbh-flow-label", children: t("backup_export_format") }),
+        jsx.jsx("div", {
+          className: "wbh-chips",
+          children: FORMATS.map(function (fmt) {
+            return jsx.jsx("button", {
+              key: fmt, type: "button", className: "wbh-chip-btn" + (state.format === fmt ? " on" : ""),
+              "aria-pressed": state.format === fmt ? "true" : "false",
+              onClick: function () { patch({ format: fmt }); },
+            }, fmt);
+          }),
+        }),
+      ],
+    }),
     modules.map(function (name) {
       return jsx.jsxs("div", { className: "wbh-flow-group", key: name, children: [
         jsx.jsx("div", { className: "wbh-flow-head", children: name }),
@@ -203,14 +211,14 @@ function BackupFlow(props) {
 
   var checkBody = jsx.jsxs("div", { className: "wbh-flow-check", children: [
     jsx.jsx("div", { className: "wbh-kv", children: state.mode === "export"
-      ? jsx.jsxs(React.Fragment, null, [
+      ? jsx.jsxs(React.Fragment, { children: [
         jsx.jsx("div", { className: "wbh-kv-row", children: [jsx.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_step_scope") }), jsx.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_check_tables").replace("{n}", String(chosenRefs.length)).replace("{m}", String(modules.length)).replace("{fmt}", state.format) })] }),
         jsx.jsx("div", { className: "wbh-kv-row", children: [jsx.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_est") }), jsx.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_est_unknown") })] }),
-      ])
-      : jsx.jsxs(React.Fragment, null, [
+      ] })
+      : jsx.jsxs(React.Fragment, { children: [
         jsx.jsx("div", { className: "wbh-kv-row", children: [jsx.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_step_scope") }), jsx.jsx("span", { className: "wbh-kv-value", children: state.file ? state.file.name : t("backup_flow_need_file") })] }),
         jsx.jsx("div", { className: "wbh-kv-row", children: [jsx.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_est") }), jsx.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_est_unknown") })] }),
-      ]) }),
+      ] }) }),
     jsx.jsx("div", { className: "wbh-note", role: "status", children: t("backup_flow_local_check") }),
   ] });
 

@@ -309,10 +309,10 @@ const roster = {
   assert.match(text(tree), /audit\.list/);
   const cards = pages.manageCards({ t, systemCard: (key, icon, title) => rt.React.createElement("b", { "data-card": key }, title) });
   // 「数据」与「数据备份」合并成一个入口后少一张卡：备份页签收进数据页里。
-  assert.equal(cards.length, 10, "数据与数据备份合并后九张卡，加上视图注册页共十张");
+  assert.equal(cards.length, 11, "数据与数据备份合并后十张卡，加上视图注册页共十一张");
   assert.equal(
     JSON.stringify(cards.map((c) => c.props["data-card"])),
-    JSON.stringify(["roles", "actions", "queue", "automation", "addons", "views", "data", "config", "audit", "account"]),
+    JSON.stringify(["roles", "actions", "queue", "automation", "addons", "views", "data", "config", "theme", "audit", "account"]),
   );
 }
 

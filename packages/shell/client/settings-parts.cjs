@@ -36,7 +36,8 @@ function row(jsx, entry, onOpen) {
 function directory(jsx, React, groups, opts) {
   var fold = SF.createSectionFold(React);
   var onOpen = opts.onOpen;
-  return jsx.jsx("div", { className: "wbh-set-dir" }, groups.map(function (group, index) {
+  // 子节点必须走 props.children：jsx-runtime 第三参是 key，写那儿会把整个目录吞掉。
+  return jsx.jsx("div", { className: "wbh-set-dir", children: groups.map(function (group, index) {
     return jsx.jsx(fold.SectionFold, {
       key: group.key,
       id: group.key,
@@ -46,10 +47,12 @@ function directory(jsx, React, groups, opts) {
       strategy: "never",
       defaultOpen: opts.defaultOpen === "first" ? index === 0 : true,
       react: React,
-      children: jsx.jsx("div", { className: "wbh-set-list" },
-        group.entries.map(function (entry) { return row(jsx, entry, onOpen); })),
+      children: jsx.jsx("div", {
+        className: "wbh-set-list",
+        children: group.entries.map(function (entry) { return row(jsx, entry, onOpen); }),
+      }),
     });
-  }));
+  }) });
 }
 
 /**
@@ -108,10 +111,10 @@ function DomainPaneView(props) {
     onScheme: function (verb, args) { return mutate("wb.configCenterScheme" + verb, args); },
   });
 
-  return jsx.jsxs("div", { className: "wbh-settings-pane" }, [
+  return jsx.jsxs("div", { className: "wbh-settings-pane", children: [
     pane,
     state.toast ? jsx.jsx("div", { className: "wbh-note", role: "status", children: state.toast }) : null,
-  ]);
+  ] });
 }
 
 module.exports = {

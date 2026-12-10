@@ -21,6 +21,7 @@ function addonsNarrow(props) {
   var deps = {
     h: h, React: React, jsx: jsx, t: t, lang: lang, model: model, density: "D1",
     openDetail: function (row) { model.store.push(AP.detailPanel({ h: h, React: React, t: t, lang: lang, model: model }, row)); },
+    onBack: props.go ? function () { props.go("home"); } : null,
   };
 
   var body;

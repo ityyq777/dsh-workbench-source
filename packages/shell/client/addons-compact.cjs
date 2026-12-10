@@ -25,6 +25,7 @@ function addonsCompact(props) {
       panel.height = "half";
       model.store.push(panel);
     },
+    onBack: props.go ? function () { props.go("home"); } : null,
   };
 
   var body;

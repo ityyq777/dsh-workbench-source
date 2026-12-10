@@ -15,6 +15,9 @@ function header(deps) {
   var t = deps.t;
   return HP.topBar(h, {
     title: t("tab_theme"), subtitle: t("theme_desc"), lang: deps.lang,
+    // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+    onBack: deps.onBack || null,
+    backLabel: t("back_home"),
     actions: [
       { key: "reload", label: t("theme_read_again"), icon: "more", onPress: deps.onReload },
       { key: "compare", label: t("theme_compare"), icon: "contrast", primary: true, onPress: deps.onCompare },
@@ -71,7 +74,8 @@ function previewStrip(deps) {
         }),
       }],
       children: cards.map(function (card) {
-        return jsx.jsx("div", { className: "wbh-theme-preview", key: card.key, "data-sample": card.key }, card.body);
+        // 子节点必须放进 props.children：jsx-runtime 的第三参是 key，写在那里会被丢掉。
+        return jsx.jsx("div", { className: "wbh-theme-preview", key: card.key, "data-sample": card.key, children: card.body });
       }),
     }),
   ] });
@@ -86,7 +90,8 @@ function copyButton(deps, item) {
     onClick: function () {
       Clipboard.copyText(item.token);
     },
-  }, deps.model && deps.model.copied === item.token ? "✓" : "⧉");
+    children: deps.model && deps.model.copied === item.token ? "✓" : "⧉",
+  });
 }
 
 /** token 行：色块/小样 + 等宽 token 名 + 运行时值 + 复制。点整行 = 页内预览（不写任何东西）。 */
@@ -105,8 +110,11 @@ function tokenRow(deps, group, item) {
     children: [
       group.kind === "color"
         ? jsx.jsx("span", { className: "wbh-theme-swatch", style: swatchStyle, "aria-hidden": "true" })
-        : jsx.jsx("span", { className: "wbh-theme-swatch wbh-theme-swatch-empty", "aria-hidden": "true" },
-          jsx.jsx("span", { style: sampleStyle, children: "Aa" })),
+        : jsx.jsx("span", {
+          className: "wbh-theme-swatch wbh-theme-swatch-empty",
+          "aria-hidden": "true",
+          children: jsx.jsx("span", { style: sampleStyle, children: "Aa" }),
+        }),
       jsx.jsx("span", { className: "wbh-theme-token wbh-mono", children: item.token }),
       jsx.jsx("span", { className: "wbh-theme-value", children: value || t("theme_missing") }),
       copyButton(deps, item),
@@ -120,16 +128,19 @@ function groups(deps, model, opts) {
   var t = deps.t;
   var fold = SF.createSectionFold(React);
   var openAll = opts && opts.openAll;
-  return jsx.jsx("div", { className: "wbh-theme-groups" }, model.groups.map(function (group, index) {
+  return jsx.jsx("div", { className: "wbh-theme-groups", children: model.groups.map(function (group, index) {
     return jsx.jsx(fold.SectionFold, {
       key: group.key, id: group.key, title: group.label,
       count: group.items.length, storageKey: "theme", strategy: "never",
       defaultOpen: openAll ? true : index === 0, react: React,
-      children: jsx.jsx("div", { className: "wbh-theme-list" }, group.items.map(function (item) {
-        return tokenRow(deps, group, item);
-      })),
+      children: jsx.jsx("div", {
+        className: "wbh-theme-list",
+        children: group.items.map(function (item) {
+          return tokenRow(deps, group, item);
+        }),
+      }),
     });
-  }));
+  }) });
 }
 
 /** 选中项的页内预览：把值贴到一块样张上，并明说「未应用」。 */

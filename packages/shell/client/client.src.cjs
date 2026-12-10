@@ -328,6 +328,32 @@ function useApi() {
       get: function (p) { return fetch(base + p).then(function (r) { return r.json(); }); },
       post: function (p, b) { return fetch(base + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b || {}) }).then(function (r) { return r.json(); }); },
       del: function (p) { return fetch(base + p, { method: "DELETE" }).then(function (r) { return r.json(); }); },
+      /**
+       * 按 action 名直接执行宿主 action。
+       *
+       * 宿主页拿到的 api 以前只有 HTTP 三件套，而共享视图、队列页、数据页都按插件侧的
+       * `api.call(name, args)` 写；缺了这一件就是整页 `api.call is not a function` 白屏。
+       * 宿主 action 全部注册在 wb-shell 域（注册名自带 `wb.` 前缀，见 host-data.ts /
+       * host-events.ts），所以路径固定打 /domains/wb-shell/actions/<action>，与
+       * host-pages.cjs 的 hostApi 同一口径。
+       * 返回值也按插件侧收口：ok:false 抛错（否则调用方的 .catch 是死代码），成功只给
+       * result 本体。
+       */
+      call: function (action, args) {
+        return fetch(base + "/domains/wb-shell/actions/" + encodeURIComponent(String(action || "")), {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(args || {}),
+        }).then(function (r) { return r.json(); }).then(function (reply) {
+          if (reply && reply.ok === false) {
+            var error = new Error(reply.error || reply.message || "操作失败");
+            if (reply.code !== undefined) error.code = reply.code;
+            error.payload = reply;
+            throw error;
+          }
+          return reply && reply.result !== undefined ? reply.result : reply;
+        });
+      },
     };
   }, []);
 }
@@ -746,6 +772,8 @@ function WorkbenchPage(props) {
     return jsx.jsx(DataPages.DataPagesView, {
       jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead, addons: addons, display: display,
       initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
+      // 窄档顶栏的 leading 槽：宿主页只有「回首页」这一条退出路径。
+      onBack: function () { go("home"); },
     });
   }
   if (route === "audit") {
@@ -756,6 +784,7 @@ function WorkbenchPage(props) {
   if (route === "queue") {
     return jsx.jsx(require("./queue-host.cjs").QueueHost, {
       jsx: jsx, React: react, h: react.createElement, api: api, lang: lang, t: t, head: pageHead, display: display,
+      onBack: function () { go("home"); },
       defaults: {
         pageSize: hostValues["ui.queuePageSize"],
         autoRefresh: hostValues["ui.queueAutoRefresh"],

@@ -63,6 +63,7 @@ function dataNarrow(props) {
     Parts.dataTopBar({
       t: t,
       model: model,
+      onBack: props.onBack || null,
       title: t("tab_data_browse"),
       subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
       onFilter: model.openFilters,

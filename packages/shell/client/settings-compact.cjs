@@ -42,6 +42,9 @@ function settingsCompact(props) {
     children: [
       HP.topBar(h, {
         title: t("tab_config"), subtitle: t("config_desc"), lang: lang,
+        // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，退出路径就是回首页。
+        onBack: props.go ? function () { props.go("home"); } : null,
+        backLabel: t("back_home"),
         actions: [{
           key: "backup", label: t("config_backup_entry"), icon: "download", primary: true,
           onPress: function () { model.openBackup("export"); },
