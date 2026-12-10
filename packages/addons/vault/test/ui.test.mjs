@@ -161,6 +161,54 @@ test("保存路径只写 meta.note，不再写 username/url", () => {
   assert.doesNotMatch(src, /备注用户名|备注 URL/);
 });
 
+// 备注合并成单字段后 meta.username 不再写入，行内复制用户名永远弹「没有填用户名」，
+// 用户已确认删除（2026-12-10 反馈）。旧数据里的 username 仍必须能在备注位看到。
+// 一个用例只挂一次视图：贴片按组件路径记 hook 槽位，同一用例里连挂两份会串帧。
+const OLD_ROW = {
+  id: "sec_1",
+  name: "it",
+  kinds: ["password"],
+  meta: JSON.stringify({ username: "neo", url: "https://a.b" }),
+  updatedAt: 1,
+};
+function oldMetaApi(row) {
+  return {
+    call(action) {
+      if (action === "vault.secretList") return Promise.resolve({ ok: true, result: { items: [row] } });
+      if (action === "vault.status") return Promise.resolve({ ok: true, result: { locked: false } });
+      return Promise.resolve({ ok: true, result: { items: [] } });
+    },
+  };
+}
+
+for (const variant of ["narrow", "compact", "mid"]) {
+  test("凭据行不再有「复制用户名」（" + variant + "）：只剩复制密码与更多，旧数据走备注", async () => {
+    const view = mountSecrets(oldMetaApi(OLD_ROW), variant);
+    view.paint(); await flush(); view.paint(); await flush();
+    const tree = view.paint();
+
+    assert.doesNotMatch(texts(tree), /复制用户名/, variant + " 仍有「复制用户名」入口");
+    assert.equal(byClass(tree, "wbv-sec-user").length, 0, variant + " 仍在单独渲染用户名一行");
+    const labels = walk(tree, []).map(function (n) { return String((n.props && n.props["aria-label"]) || ""); });
+    assert.equal(labels.filter(function (l) { return l === "复制用户名"; }).length, 0, variant + " 的行内动作里还有复制用户名");
+    assert.equal(labels.filter(function (l) { return l === "复制密码"; }).length, 1, variant + " 要留复制密码");
+    assert.equal(labels.filter(function (l) { return l === "更多操作"; }).length, 1, variant + " 要留更多操作");
+    // 旧数据回退：meta.username 与 meta.url 由 noteOf 拼进「备注」，不因删按钮而消失。
+    assert.match(texts(tree), /neo · https:\/\/a\.b/, variant + " 旧数据的用户名没有退到备注里");
+  });
+}
+
+test("凭据详情屏不再有「用户名」字段：旧数据只在备注里出现", async () => {
+  const view = mountSecrets(oldMetaApi(OLD_ROW), "narrow");
+  view.paint(); await flush(); view.paint(); await flush();
+  rowButton(view.paint()).props.onClick();
+  await flush();
+  const detail = view.paint();
+  assert.doesNotMatch(texts(detail), /用户名/, "详情屏仍有用户名字段");
+  assert.match(texts(detail), /备注/);
+  assert.match(texts(detail), /neo · https:\/\/a\.b/, "详情屏备注要能看到旧数据的用户名");
+});
+
 test("凭据弹窗不再兼任凭据集归属：两步、无勾选、保存不碰挂载", () => {
   // 表单弹层单独一份（views/secrets-form.cjs）：两步校验的断言要扫这两个文件。
   const src = viewSrc("secrets")

@@ -337,7 +337,6 @@ module.exports = [
   ".wbv-sec-count{font-size:11.5px;color:var(--wb-muted);padding:0 2px}",
   ".wbv-sec{display:block;border-radius:10px}",
   ".wbv-sec:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-  ".wbv-sec-user{display:block;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
 
   // 详情平面：防截屏提示常驻顶部，密码默认遮蔽。
   ".wbv-sec-detail{display:flex;flex-direction:column;gap:10px;min-height:0;padding:2px 2px 12px}",

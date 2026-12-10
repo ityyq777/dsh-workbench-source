@@ -157,14 +157,14 @@ export function registerVaultActions(api, vault, groups) {
           description: "凭据类型，至少一个，可多选（如 account + password）；按固定顺序落库",
         },
         secret: { type: "string", description: "明文密码/token，不会落审计" },
-        meta: { type: "object", description: "非敏感备注：用户名、URL、过期提醒" },
+        meta: { type: "object", description: "非敏感备注（自由文本，如网址、过期提醒）" },
         groupId: { type: "string", description: "所属分组，可空；写入时自动挂到该组的默认集合" },
         setId: { type: "string", description: "直接指定凭据集合，优先于 groupId" },
       },
       required: ["name", "kinds", "secret"],
       additionalProperties: false,
     },
-    examples: [{ name: "sspai-basic", kinds: ["account", "password"], secret: "app-password", meta: { username: "me" } }],
+    examples: [{ name: "sspai-basic", kinds: ["account", "password"], secret: "app-password", meta: { note: "工作邮箱，密码 90 天过期" } }],
     execute: (args, ctx) => {
       only(ctx, ["ui"], "vault.secretCreate");
       return vault.createSecret(args);

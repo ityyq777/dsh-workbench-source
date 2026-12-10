@@ -27,7 +27,7 @@ function metaOf(row) {
   return Parts.metaOf(row);
 }
 
-/** 列表行：名称 + 用户名 + 类型徽标，右侧一键复制与 ⋯ 菜单。 */
+/** 列表行：名称 + 类型徽标，右侧复制密码与 ⋯ 菜单。 */
 function SecretRow(props) {
   var M = props.M;
   var row = props.row;
@@ -59,13 +59,9 @@ function SecretRow(props) {
       rowId: row.id,
       title: row.name,
       badges: K.kindPills(h, K.kindsOf(row)),
-      note: meta.username ? h("span", { className: "wbv-sec-user" }, meta.username) : null,
-      meta: Parts.noteOf(meta) && Parts.noteOf(meta) !== meta.username ? Parts.noteOf(meta) : "",
+      // 备注是唯一的口径：旧数据的 meta.username 由 Parts.noteOf 回退拼进来，不再单独占一行。
+      meta: Parts.noteOf(meta) || "",
       actions: [
-        h(P.IconAction, {
-          h: h, Icon: GLYPHS["user-round"], label: "复制用户名",
-          onClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); Quick.copyUsername(M, row); },
-        }),
         h(P.IconAction, {
           h: h, Icon: GLYPHS["key-round"], label: "复制密码",
           onClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); Quick.copySecret(M, row); },
@@ -175,9 +171,6 @@ function renderDetailPane(M, opts) {
     h("h3", { className: "wbv-detail-title" }, row.name),
     h("div", { className: "wbv-detail-meta" }, K.kindPills(h, K.kindsOf(row))),
     passField(M, row),
-    h("div", { className: "wbv-field" },
-      h("span", { className: "wbv-field-label" }, "用户名"),
-      h("div", { className: "wbv-field-value" }, meta.username || "未填写")),
     meta.url ? h("div", { className: "wbv-field" },
       h("span", { className: "wbv-field-label" }, "网址"),
       h("div", { className: "wbv-field-value" }, meta.url)) : null,

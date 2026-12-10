@@ -1,7 +1,16 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.10.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.10.3（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.10.3 — 2026-12-10
+
+移除凭据列表「复制用户名」遗留入口（用户反馈：凭据本来就没有用户名字段，这个按钮多余）：
+
+- 根因：备注自 0.3.3 起合并为单个 `meta.note`，`meta.username` 不再写入；但窄屏 v2 的行内动作沿用旧入口，点了只会弹「这条凭据没有填用户名。」
+- 删除三处入口：`views/secrets/screen.cjs` 的行内复制用户名按钮与列表行的用户名副行、详情页「用户名」字段，`views/secrets/quick.cjs` 的 `copyUsername` 与长按菜单项；`ui/styles.cjs` 的 `.wbv-sec-user` 一并删除。
+- 旧数据不丢：`parts.cjs` 的 `noteOf` 回退（`meta.note` 为空时取 `meta.username · meta.url`）原样保留，老凭据的用户名仍在「备注」里显示。
+- `vault.secretCreate` 的 `meta` 描述与示例改成备注口径（不再出现 username 字段示范）。
 
 ## 0.10.2 — 2026-12-10
 

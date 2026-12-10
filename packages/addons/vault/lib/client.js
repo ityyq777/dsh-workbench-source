@@ -2151,7 +2151,6 @@ var require_styles = __commonJS({
       ".wbv-sec-count{font-size:11.5px;color:var(--wb-muted);padding:0 2px}",
       ".wbv-sec{display:block;border-radius:10px}",
       ".wbv-sec:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      ".wbv-sec-user{display:block;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       // 详情平面：防截屏提示常驻顶部，密码默认遮蔽。
       ".wbv-sec-detail{display:flex;flex-direction:column;gap:10px;min-height:0;padding:2px 2px 12px}",
       ".wbv-capture-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;padding:8px 10px;border-radius:9px;color:var(--wb-warn);background:color-mix(in oklab,var(--wb-warn) 12%,transparent);border:1px solid color-mix(in oklab,var(--wb-warn) 30%,var(--wb-border))}",
@@ -6131,28 +6130,9 @@ var require_quick = __commonJS({
     "use strict";
     var C = require_common();
     var clip = require_clip();
-    var Parts = require_parts2();
     var LOCKED_TEXT = /保险箱已锁定|请先解锁/;
     function note(M, text) {
       if (M && M.msgS) M.msgS[1](text);
-    }
-    function metaOf(row) {
-      try {
-        return Parts.metaOf(row);
-      } catch (e) {
-        return {};
-      }
-    }
-    function copyUsername(M, row) {
-      var name = String(metaOf(row).username || "");
-      if (!name) {
-        note(M, "\u8FD9\u6761\u51ED\u636E\u6CA1\u6709\u586B\u7528\u6237\u540D\u3002");
-        return Promise.resolve(false);
-      }
-      return clip.copy(name).then(function(r) {
-        note(M, r.ok ? "\u5DF2\u590D\u5236\u7528\u6237\u540D\uFF08\u526A\u8D34\u677F 30 \u79D2\u540E\u81EA\u52A8\u6E05\u7A7A\uFF09\u3002" : r.reason);
-        return r.ok;
-      });
     }
     function copySecret(M, row) {
       return C.call(M.api, "vault.secretReveal", { id: row.id }).then(function(r) {
@@ -6191,10 +6171,6 @@ var require_quick = __commonJS({
           copySecret(M, row);
           if (o.onClose) o.onClose();
         } },
-        { key: "copy-user", label: "\u590D\u5236\u7528\u6237\u540D", icon: "user-round", onSelect: function() {
-          copyUsername(M, row);
-          if (o.onClose) o.onClose();
-        } },
         { key: "edit", label: "\u7F16\u8F91", icon: "pencil", onSelect: function() {
           if (o.onEdit) o.onEdit(row);
           if (o.onClose) o.onClose();
@@ -6202,10 +6178,8 @@ var require_quick = __commonJS({
       ];
     }
     module2.exports = {
-      copyUsername,
       copySecret,
-      menuItems,
-      metaOf
+      menuItems
     };
   }
 });
@@ -6267,18 +6241,9 @@ var require_screen = __commonJS({
           rowId: row.id,
           title: row.name,
           badges: K.kindPills(h, K.kindsOf(row)),
-          note: meta.username ? h("span", { className: "wbv-sec-user" }, meta.username) : null,
-          meta: Parts.noteOf(meta) && Parts.noteOf(meta) !== meta.username ? Parts.noteOf(meta) : "",
+          // 备注是唯一的口径：旧数据的 meta.username 由 Parts.noteOf 回退拼进来，不再单独占一行。
+          meta: Parts.noteOf(meta) || "",
           actions: [
-            h(P.IconAction, {
-              h,
-              Icon: GLYPHS2["user-round"],
-              label: "\u590D\u5236\u7528\u6237\u540D",
-              onClick: function(e) {
-                if (e && e.stopPropagation) e.stopPropagation();
-                Quick.copyUsername(M, row);
-              }
-            }),
             h(P.IconAction, {
               h,
               Icon: GLYPHS2["key-round"],
@@ -6414,12 +6379,6 @@ var require_screen = __commonJS({
         h("h3", { className: "wbv-detail-title" }, row.name),
         h("div", { className: "wbv-detail-meta" }, K.kindPills(h, K.kindsOf(row))),
         passField(M, row),
-        h(
-          "div",
-          { className: "wbv-field" },
-          h("span", { className: "wbv-field-label" }, "\u7528\u6237\u540D"),
-          h("div", { className: "wbv-field-value" }, meta.username || "\u672A\u586B\u5199")
-        ),
         meta.url ? h(
           "div",
           { className: "wbv-field" },
@@ -9724,7 +9683,7 @@ var GLYPHS = ICONSET.ICONS;
   var ConfigView = withProps(require_config(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.10.2",
+    version: "0.10.3",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [
