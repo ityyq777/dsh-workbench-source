@@ -319,7 +319,7 @@ flowchart TD
 1. **不写 `origins` 就是 `ui/plugin/agent` 全开**。只给界面的写 `["ui"]`；给 agent 但默认
    不给的写 `origins: ["ui","agent"]` + `originsDefault: ["ui"]`。
 2. **声明与执行期 guard 必须一致**。插件里常见的 `only(ctx, [...], name)` 是第二道门，
-   `scripts/test-origin-decls.mjs` 会比对两者；声明少了会让 guard 里写着的来源永远调不通。
+   `scripts/test/infra/test-origin-decls.mjs` 会比对两者；声明少了会让 guard 里写着的来源永远调不通。
 3. **`sync` 必须显式声明**。默认集合里没有 sync，避免旧版本客户端替别的设备改数据。
 
 ### 6.1 为什么「同一个 action 不能自己声明来源」
@@ -380,7 +380,7 @@ flowchart LR
 
 ```bash
 node scripts/audit-actions.mjs        # 五处一致：实现、schema、版本、文档、示例
-node scripts/test-origin-decls.mjs    # 声明来源 ⊇ 执行期 guard
+node scripts/test/infra/test-origin-decls.mjs    # 声明来源 ⊇ 执行期 guard
 pnpm test:schema                      # /workbench/api/schema 快照与 actions.list 同源
 pnpm test:audit                       # 审计采集与脱敏
 ```

@@ -119,7 +119,7 @@
   `workbench-host`、`workbench-vault`）必须写成 `- { id: workbench, name: 'dsh-workbench' }`
   这种流式单行，不能写成块式、也不能删掉；块式会被插件市场算进该子插件的 insertedIds，
   装第二个 workbench 系插件时就判「和已安装的插件冲突」并整次回滚（先装 vault 再装 mail
-  同样会踩）。改完跑 `node scripts/test-market-conflict.mjs`，安装顺序见
+  同样会踩）。改完跑 `node scripts/test/addon/test-market-conflict.mjs`，安装顺序见
   [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)。
 - **版本史只写 CHANGELOG**：宿主、SDK 与每个插件都要在自己的 `CHANGELOG.md` 顶部追加
   `## x.y.z — YYYY-MM-DD` 条目，并与 `package.json` 的 `version`、`wb.addon.version`、客户端

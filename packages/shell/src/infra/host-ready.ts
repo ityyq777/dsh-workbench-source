@@ -11,7 +11,7 @@
  *     到点也照发——「就绪」是系统的状态，不能被一个坏插件无限期拖住。
  *
  * 本模块不碰数据库也不认事件类型，只负责「什么时候算就绪」；发什么、怎么发
- * 由调用方注入，因此可以用假定时器把时序完整测出来（见 scripts/test-event-queue.mjs）。
+ * 由调用方注入，因此可以用假定时器把时序完整测出来（见 scripts/test/queue/test-event-queue.mjs）。
  */
 
 export interface HostReadyOptions {

@@ -408,7 +408,7 @@ flowchart TB
 [03-SDK与插件契约](03-SDK与插件契约.md)（`WbClientModule` 的声明与构建）、
 [15-Action分发器](15-Action分发器.md)（`api.call` 的下一跳）、
 [04-UI规范](../AGENTS规范/04-UI规范.md)（跨插件界面红线）。
-测试：[`scripts/test-workbench-navigation.mjs`](../../scripts/test-workbench-navigation.mjs)、
-[`scripts/test-addon-slots.mjs`](../../scripts/test-addon-slots.mjs)、
+测试：[`scripts/test/shell/test-workbench-navigation.mjs`](../../scripts/test/shell/test-workbench-navigation.mjs)、
+[`scripts/test/addon/test-addon-slots.mjs`](../../scripts/test/addon/test-addon-slots.mjs)、
 [`scripts/audit-slots.mjs`](../../scripts/audit-slots.mjs)、
-[`scripts/test-clients.mjs`](../../scripts/test-clients.mjs)。
+[`scripts/test/client/test-clients.mjs`](../../scripts/test/client/test-clients.mjs)。

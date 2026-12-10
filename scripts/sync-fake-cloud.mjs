@@ -1,5 +1,5 @@
 // 同步协议 v3 的假云端：只有「当前状态」，没有变更日志、表版本与游标。
-// 供 scripts/test-sync-*.mjs 复用，行为对齐 cloud-private/src/sync.js 的端点语义。
+// 供 scripts/test/sync/test-sync-*.mjs 复用，行为对齐 cloud-private/src/sync.js 的端点语义。
 export function createFakeCloud() {
   /** table -> Map(rowId -> payload) */
   const tables = new Map();

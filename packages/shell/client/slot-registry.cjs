@@ -1,6 +1,6 @@
 "use strict";
 // 插槽注册表：校验、去重、稳定排序、按插件撤销、错误标记。
-// 刻意不依赖 React / DOM，纯数据逻辑，方便在 node 里直接单测（scripts/test-addon-slots.mjs）。
+// 刻意不依赖 React / DOM，纯数据逻辑，方便在 node 里直接单测（scripts/test/addon/test-addon-slots.mjs）。
 //
 // 排序规则只有一条：先按 order 升序，再按 id 的字典序。
 // 它保证"谁先安装不影响最终顺序"——这是不用 before/after 锚点的直接原因。

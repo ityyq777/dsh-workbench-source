@@ -1,10 +1,10 @@
 /**
  * 统一测试闸门：一条命令跑全量测试脚本，并发执行并按域汇总。
  *
- * 仓库里有上百个独立测试脚本（package.json 的 test:* 与 scripts/test-*.mjs），此前没有全量入口，
+ * 仓库里有上百个独立测试脚本（package.json 的 test:* 与 scripts/test/<域>/test-*.mjs），此前没有全量入口，
  * 改动后只能靠人挑脚本跑。这个脚本做三件事：
  *  1. 自动发现：以 package.json 的 test:* 为准（命令里已写好 node --test 之类的正确调用方式），
- *     再补上 scripts/ 下没被任何 test:* 引用到的 test-*.mjs；
+ *     再补上 scripts/test/ 下没被任何 test:* 引用到的 test-*.mjs；
  *  2. 并发执行：默认 4 路（SQLite 文件锁与端口占用决定上限），`--serial` 退回顺序执行；
  *  3. 汇总：按域分组打印、失败项给出重跑命令、非零退出；`--timing` 把每个脚本耗时写到
  *     .tmp/test-timings.json，用于维护 SLOW_SCRIPTS 分级。
@@ -66,26 +66,37 @@ const concurrency = Math.max(1, Number(value("concurrency", "4")) || 4);
 /** 测试脚本清单：{ name, command, domain, slow, reason }。 */
 function discover() {
   const found = [];
+  const uncovered = [];
   const covered = new Set();
+  const SCRIPT_RE = /scripts\/test\/[\w.-]+\/test-[\w.-]+\.mjs|scripts\/test-[\w.-]+\.mjs|packages\/[\w/.-]+\.test\.mjs/g;
   for (const [name, command] of Object.entries(scripts)) {
     if (name === "test" || name === "test:all") continue;
     if (!name.startsWith("test:")) continue;
     const slow = SLOW_SCRIPTS.get(name);
-    for (const m of command.matchAll(/scripts\/test-[\w.-]+\.mjs|packages\/[\w/.-]+\.test\.mjs/g)) {
+    for (const m of command.matchAll(SCRIPT_RE)) {
       covered.add(m[0]);
     }
     found.push({ name, command, domain: domainOf(name), slow: Boolean(slow), reason: slow || "" });
   }
   // 兜底：没被 test:* 引用到的独立脚本直接交给 node 跑。
-  const dir = join(root, "scripts");
-  if (existsSync(dir)) {
-    for (const file of readdirSync(dir).sort()) {
+  const base = join(root, "scripts", "test");
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) { walk(join(dir, entry.name)); continue; }
+      const file = entry.name;
       if (!/^test-.+\.mjs$/.test(file)) continue;
-      const rel = "scripts/" + file;
+      const rel = relative(root, join(dir, file)).split("\\").join("/");
       if (covered.has(rel)) continue;
       const name = "test:" + file.replace(/^test-/, "").replace(/\.mjs$/, "");
+      uncovered.push(rel);
       found.push({ name, command: "node " + rel, domain: domainOf(name), slow: false, reason: "" });
     }
+  };
+  if (existsSync(base)) walk(base);
+  // 闸门最后防线：脚本没登记 test:* 时仍会兜底执行，但必须显式报出来，避免某个 test:* 路径写错后静默跑空。
+  if (uncovered.length) {
+    console.warn(`\n⚠ 有 ${uncovered.length} 个脚本未被任何 test:* 引用，已兜底执行：`);
+    for (const rel of uncovered) console.warn("  · " + rel);
   }
   const seen = new Set();
   return found.filter((item) => (seen.has(item.name) ? false : (seen.add(item.name), true)));

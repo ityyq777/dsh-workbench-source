@@ -1,0 +1,116 @@
+/**
+ * 悬停 / 焦点态主题闸门。
+ *
+ * 用户反馈「列表项悬停时跟主题不一致」，根因是各插件的 hover/focus 规则里混进了写死颜色
+ * （灰色底 rgba(127,127,127,…)、蓝色焦点环 rgba(37,99,235,…)、浅红 #fef2f2 等），
+ * 浅色主题下看不出问题，深色主题下就出现灰块、蓝环、亮白斑。
+ *
+ * 这个脚本扫插件与共享层的样式字符串，拦两类回退：
+ *  A. hover / focus / focus-visible / active 规则里出现固定色（#hex、rgb(a)、hsl(a)）；
+ *     `var(--token, #fallback)` 这种带兜底的写法放行，因为兜底色只在 token 缺失时才会用到。
+ *  B. 输入类控件（input / select / textarea 选择器）写了 outline:none，但同一文件里没有任何
+ *     :focus-visible 规则给出 outline 或 box-shadow 之外的替代焦点指示。
+ *
+ * 只做静态兜底扫描，不替代实机核对：布局与对比度仍然要人工在浅色/深色下看一眼。
+ */
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../../..", import.meta.url));
+const ADDONS = join(root, "packages", "addons");
+
+/**
+ * 要扫的文件：各插件客户端源码（含 client/ui、client/views 等子目录）+ 共享客户端库。
+ * 进入 client 目录后整棵子树都算样式来源；lib 是共享层，只扫根目录。
+ */
+function collectFiles(dir, inClient = false, out = []) {
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    const stat = statSync(full);
+    if (stat.isDirectory()) {
+      if (name === "node_modules" || name === "dist" || name === "test") continue;
+      const nextInClient = inClient || name === "client";
+      const atRoot = dir === ADDONS;
+      if (nextInClient || atRoot || dir.endsWith(sep + "lib")) collectFiles(full, nextInClient, out);
+      continue;
+    }
+    if (name.endsWith(".cjs") || name.endsWith(".js")) out.push(full);
+  }
+  return out;
+}
+
+/** 从源码里取出字符串字面量（样式都是字符串拼出来的），避免把 JS 语法当 CSS 解析。 */
+function stringLiterals(source) {
+  const out = [];
+  const re = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`((?:[^`\\]|\\.|\$(?!\{))*)`/g;
+  let hit;
+  while ((hit = re.exec(source))) out.push(hit[1] ?? hit[2] ?? hit[3] ?? "");
+  return out;
+}
+
+const STATE_RE = /:(hover|focus|focus-visible|active)\b/i;
+const VAR_RE = /var\((?:[^()]|\([^()]*\))*\)/g;
+const FIXED_COLOR_RE = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
+
+function hasFixedColor(decls) {
+  // 先抹掉 var(...)（连同兜底值）再找固定色，`var(--wb-accent,#2563eb)` 不算违规。
+  return FIXED_COLOR_RE.test(decls.replace(VAR_RE, ""));
+}
+
+/**
+ * 把文件里的字符串字面量拼成一段 CSS 再找规则：很多规则是跨字面量拼出来的
+ * （`"...:hover{transform:none;"` 与下一行的 `"box-shadow:...}"`），逐条扫会漏掉。
+ */
+function rulesOf(file) {
+  const blob = stringLiterals(readFileSync(file, "utf8")).join("");
+  const rules = [];
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  let hit;
+  while ((hit = re.exec(blob))) rules.push({ selector: hit[1].replace(/\s+/g, " ").trim(), decls: hit[2] });
+  return rules;
+}
+
+const failures = [];
+let ruleCount = 0;
+
+for (const file of collectFiles(ADDONS)) {
+  const rel = relative(root, file).split(sep).join("/");
+  const rules = rulesOf(file);
+  ruleCount += rules.length;
+  for (const { selector, decls } of rules) {
+    if (STATE_RE.test(selector) && hasFixedColor(decls)) {
+      failures.push({
+        file: rel,
+        selector,
+        reason: "悬停/焦点态里出现固定色，深色主题下会与主题脱节；改用 var(--wb-*) 或 color-mix",
+      });
+    }
+  }
+  // B. 输入控件写了 outline:none，却没有任何 focus-visible 替代焦点环。
+  const outlineNone = rules.filter((r) => /outline:\s*none/i.test(r.decls) && /(input|select|textarea)/i.test(r.selector));
+  if (outlineNone.length) {
+    const ring = rules.some(
+      (r) => /:focus(-visible)?\b/i.test(r.selector) && /outline:\s*(?!none)|box-shadow:/i.test(r.decls),
+    );
+    if (!ring) {
+      for (const rule of outlineNone) {
+        failures.push({
+          file: rel,
+          selector: rule.selector,
+          reason: "输入控件 outline:none 且同文件没有 :focus-visible 替代焦点环，键盘聚焦时看不见落点",
+        });
+      }
+    }
+  }
+}
+
+if (failures.length) {
+  console.error(`THEME STATES FAIL：${failures.length} 处悬停/焦点态没有跟随主题\n`);
+  for (const item of failures) {
+    console.error(`- ${item.file}\n  ${item.selector}\n  ${item.reason}`);
+  }
+  process.exit(1);
+}
+
+console.log(`THEME STATES PASS：扫描 ${ruleCount} 条样式规则，悬停/焦点态全部走主题 token。`);

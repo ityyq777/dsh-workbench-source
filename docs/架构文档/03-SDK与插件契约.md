@@ -214,4 +214,4 @@ flowchart TB
 | 能力清单指向不存在的 action | 能力清单退化成 description + action 列表 |
 | 规则到点找不到 action | 内置规则不注册，只有用户自建规则 |
 
-视图贡献交给宿主之后的注册、渲染与导航路径见 [专题 16 WbHostBridge 与浏览器桥接](16-WbHostBridge与浏览器桥接.md)，本节的类型只回答「能交什么」。[事件机制](06-事件队列.md) · [邮件到消息的集成测试](../../scripts/test-mail-message-queue.mjs) · [Core 基础](02-Core与本地存储.md) · [架构入口](../ARCHITECTURE.md)
+视图贡献交给宿主之后的注册、渲染与导航路径见 [专题 16 WbHostBridge 与浏览器桥接](16-WbHostBridge与浏览器桥接.md)，本节的类型只回答「能交什么」。[事件机制](06-事件队列.md) · [邮件到消息的集成测试](../../scripts/test/mail/test-mail-message-queue.mjs) · [Core 基础](02-Core与本地存储.md) · [架构入口](../ARCHITECTURE.md)

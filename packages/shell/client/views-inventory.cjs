@@ -7,7 +7,7 @@ var pickTitle = require("./title-text.cjs").pickTitle;
  * 视图注册总览的聚合层（纯函数，可直接在 node 里测）。
  *
  * 为什么单独一层：总览页要做的事是「把四处来源拼一张表并挑毛病」，与 React 渲染无关。
- * 拼装逻辑写成纯函数后，`scripts/test-views-inventory.mjs` 能用假数据覆盖全部一致性检查，
+ * 拼装逻辑写成纯函数后，`scripts/test/ui/test-views-inventory.mjs` 能用假数据覆盖全部一致性检查，
  * 页面只负责把结果画出来——探针本身不会因为画错而骗人。
  *
  * 四处来源：
@@ -35,7 +35,7 @@ var engine = require("../../addons/lib/display-variants.cjs");
 /**
  * 设备矩阵预设：与 `scripts/fixtures/device-matrix.json` 保持一致。
  * 之所以复制一份而不是 require 那个 JSON：浏览器产物里不能 require 仓库脚本目录，
- * 而同步性靠 `scripts/test-views-inventory.mjs` 断言两边逐条相等来保证——抄错了测试会红。
+ * 而同步性靠 `scripts/test/ui/test-views-inventory.mjs` 断言两边逐条相等来保证——抄错了测试会红。
  */
 var DEVICE_PRESETS = [
   { id: "phone-portrait", label: "手机竖屏", width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" },
