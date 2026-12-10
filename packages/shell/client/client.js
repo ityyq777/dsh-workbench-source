@@ -725,6 +725,178 @@ var require_locale = __commonJS({
   }
 });
 
+// packages/shell/client/pages-locale.cjs
+var require_pages_locale = __commonJS({
+  "packages/shell/client/pages-locale.cjs"(exports2, module2) {
+    "use strict";
+    var PAGE_LOCALE = {
+      zh: {
+        // —— 设置页 ——
+        config_backup_group: "\u6570\u636E\u4E0E\u5907\u4EFD",
+        config_plugins_group: "\u63D2\u4EF6\u914D\u7F6E",
+        config_backup_entry: "\u5907\u4EFD\u4E0E\u5BFC\u5165",
+        config_backup_entry_hint: "\u5BFC\u51FA\u6216\u5BFC\u5165\u6570\u636E\u5907\u4EFD",
+        config_empty_title: "\u6CA1\u6709\u53EF\u914D\u7F6E\u7684\u63D2\u4EF6",
+        config_empty_desc: "\u5B89\u88C5\u6216\u542F\u7528\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
+        config_save_failed: "\u4FDD\u5B58\u5931\u8D25",
+        config_pane_hint: "\u6539\u52A8\u5373\u5B58\uFF1B\u6062\u590D\u9ED8\u8BA4\u53EA\u5F71\u54CD\u8FD9\u4E00\u9879\u3002",
+        // —— 备份四步（同一个 full 面板） ——
+        backup_flow_title: "\u5907\u4EFD\u4E0E\u5BFC\u5165",
+        backup_flow_step_scope: "\u9009\u8303\u56F4",
+        backup_flow_step_check: "\u6821\u9A8C",
+        backup_flow_step_run: "\u6267\u884C",
+        backup_flow_step_done: "\u7ED3\u679C",
+        backup_flow_mode_export: "\u5BFC\u51FA\u5907\u4EFD",
+        backup_flow_mode_import: "\u5BFC\u5165\u5907\u4EFD",
+        backup_flow_scope_hint: "\u5BFC\u51FA\uFF1A\u52FE\u9009\u8981\u6253\u5305\u7684\u8868\uFF1B\u5BFC\u5165\uFF1A\u9009\u62E9\u5907\u4EFD\u6587\u4EF6\u3002",
+        backup_flow_need_file: "\u5148\u9009\u62E9\u5907\u4EFD\u6587\u4EF6",
+        backup_flow_est: "\u9884\u8BA1\u5927\u5C0F",
+        backup_flow_est_unknown: "\u2014\uFF08\u670D\u52A1\u5668\u6CA1\u6709\u9884\u4F30\u63A5\u53E3\uFF09",
+        backup_flow_local_check: "\u8FD9\u4E00\u6B65\u53EA\u505A\u672C\u5730\u6821\u9A8C\uFF1A\u670D\u52A1\u5668\u6CA1\u6709\u9884\u68C0\u4E0E\u9884\u4F30\u5927\u5C0F\u63A5\u53E3\uFF0C\u6570\u636E\u662F\u5426\u53EF\u5BFC\u5165\u8981\u5230\u6267\u884C\u65F6\u624D\u77E5\u9053\u3002",
+        backup_flow_check_tables: "{n} \u5F20\u8868 \xB7 {m} \u4E2A\u6A21\u5757 \xB7 \u683C\u5F0F {fmt}",
+        backup_flow_run_export: "\u5F00\u59CB\u5BFC\u51FA",
+        backup_flow_run_import: "\u5F00\u59CB\u5BFC\u5165",
+        backup_flow_running: "\u6267\u884C\u4E2D\u2026",
+        backup_flow_export_started: "\u5BFC\u51FA\u5DF2\u5F00\u59CB\u4E0B\u8F7D",
+        backup_flow_import_ok: "\u5BFC\u5165\u5B8C\u6210",
+        backup_flow_retry: "\u91CD\u8BD5",
+        backup_flow_close: "\u5B8C\u6210",
+        backup_flow_import_scope: "\u5BFC\u5165\u4F1A\u6309\u5907\u4EFD\u91CC\u7684\u8868\u8986\u76D6\u540C\u540D\u8868\uFF0C\u8BF7\u5148\u786E\u8BA4\u5DF2\u7ECF\u5BFC\u51FA\u8FC7\u5F53\u524D\u6570\u636E\u3002",
+        backup_select_none: "\u5168\u4E0D\u9009",
+        // —— 插件页 ——
+        addons_search: "\u641C\u7D22\u63D2\u4EF6",
+        addons_filters: "\u7B5B\u9009",
+        addons_filter_all: "\u5168\u90E8",
+        addons_filter_updates: "\u6709\u66F4\u65B0",
+        addons_filter_problems: "\u5F02\u5E38",
+        addons_no_match: "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6",
+        addons_detail: "\u8BE6\u60C5",
+        addons_detail_title: "\u63D2\u4EF6\u8BE6\u60C5",
+        addons_switch_pending: "\u542F\u7528/\u505C\u7528\u6682\u4E0D\u53EF\u7528\uFF1A\u5BBF\u4E3B\u8FD8\u6CA1\u6709\u542F\u505C action\uFF08\u5F85\u540E\u7AEF\u8865 host.addons.enable / disable\uFF09",
+        addons_switch_label: "\u542F\u7528\u72B6\u6001",
+        addons_restart_hint: "\u7248\u672C\u53D8\u66F4\u540E\u9700\u8981\u91CD\u542F DSH \u624D\u751F\u6548\u3002",
+        addons_copy_cmd: "\u590D\u5236\u5B89\u88C5\u547D\u4EE4",
+        addons_copied: "\u5DF2\u590D\u5236",
+        addons_offline: "\u79BB\u7EBF\uFF1A\u65E0\u6CD5\u68C0\u67E5\u66F4\u65B0",
+        addons_detail_close_hint: "\u8BE6\u60C5\u9762\u677F\u53EF\u7528 Esc \u5173\u95ED",
+        addons_install: "\u5347\u7EA7\u5230",
+        addons_remain: "\u672C\u9875\u53EA\u505A\u5C55\u793A\u4E0E\u89E6\u53D1\uFF1B\u5B89\u88C5\u7531 DSH \u63D2\u4EF6\u7BA1\u7406\u5668\u6267\u884C\u3002",
+        plugins_clear: "\u6E05\u9664",
+        plugins_done: "\u5B8C\u6210",
+        // —— 主题页 ——
+        tab_theme: "\u4E3B\u9898",
+        theme_desc: "\u67E5\u770B\u5F53\u524D\u751F\u6548\u7684\u4E3B\u9898 token\uFF0C\u5E76\u5728\u9875\u5185\u9884\u89C8\u6D45/\u6DF1\u5BF9\u7167\uFF08\u9884\u89C8\u4E0D\u6539\u53D8\u5168\u5C40\uFF09",
+        theme_compare: "\u6D45/\u6DF1\u5BF9\u7167",
+        theme_previews: "\u9884\u89C8\u5361",
+        theme_colors: "\u989C\u8272",
+        theme_sizes: "\u5706\u89D2\u4E0E\u95F4\u8DDD",
+        theme_controls: "\u63A7\u4EF6\u9AD8\u5EA6",
+        theme_preview_note: "\u70B9\u9009\u53EA\u5728\u672C\u9875\u9884\u89C8\u5E76\u9AD8\u4EAE\uFF0C\u672A\u5E94\u7528\uFF1A\u4ED3\u5E93\u6682\u65E0\u4E3B\u9898\u5207\u6362\u4EE3\u7801\u3002",
+        theme_not_applied: "\u672A\u5E94\u7528",
+        theme_dark_unavailable: "\u6DF1\u8272\u5BF9\u7167\u4E0D\u53EF\u7528\uFF1A\u4ED3\u5E93\u6682\u65E0\u4E3B\u9898\u5207\u6362\u4EE3\u7801\uFF0C\u8BFB\u4E0D\u5230\u6DF1\u8272 token\u3002",
+        theme_value_hint: "\u503C\u53D6\u81EA getComputedStyle\uFF1B\u62FF\u4E0D\u5230\u65F6\u663E\u793A \u2014\u3002",
+        theme_missing: "\u2014",
+        theme_copy: "\u590D\u5236",
+        theme_copied: "\u5DF2\u590D\u5236",
+        theme_light: "\u6D45\u8272\uFF08\u5F53\u524D\uFF09",
+        theme_dark: "\u6DF1\u8272",
+        theme_empty: "\u6CA1\u6709\u8BFB\u5230\u4E3B\u9898 token",
+        theme_card_sample: "\u5361\u7247",
+        theme_row_sample: "\u5217\u8868\u884C",
+        theme_button_sample: "\u6309\u94AE",
+        theme_badge_sample: "\u5FBD\u6807",
+        theme_tab_sample: "\u9875\u7B7E",
+        theme_switch_sample: "\u5F00\u5173",
+        theme_read_error: "\u8BFB\u53D6\u4E3B\u9898 token \u5931\u8D25",
+        theme_read_again: "\u91CD\u65B0\u8BFB\u53D6",
+        theme_ok: "\u6B63\u5E38",
+        theme_warn: "\u6CE8\u610F",
+        theme_danger: "\u5371\u9669"
+      },
+      en: {
+        config_backup_group: "Data & backup",
+        config_plugins_group: "Add-on settings",
+        config_backup_entry: "Backup & import",
+        config_backup_entry_hint: "Export or import a data backup",
+        config_empty_title: "No add-ons to configure",
+        config_empty_desc: "Install or enable an add-on, then come back",
+        config_save_failed: "Save failed",
+        config_pane_hint: "Changes save on edit; reset affects only this item.",
+        backup_flow_title: "Backup & import",
+        backup_flow_step_scope: "Scope",
+        backup_flow_step_check: "Check",
+        backup_flow_step_run: "Run",
+        backup_flow_step_done: "Result",
+        backup_flow_mode_export: "Export",
+        backup_flow_mode_import: "Import",
+        backup_flow_scope_hint: "Export: pick the tables to pack. Import: choose a backup file.",
+        backup_flow_need_file: "Pick a backup file first",
+        backup_flow_est: "Estimated size",
+        backup_flow_est_unknown: "\u2014 (no estimate endpoint)",
+        backup_flow_local_check: "Local check only: the server exposes no preflight or size estimate, so import compatibility is known only when it runs.",
+        backup_flow_check_tables: "{n} tables \xB7 {m} modules \xB7 format {fmt}",
+        backup_flow_run_export: "Start export",
+        backup_flow_run_import: "Start import",
+        backup_flow_running: "Running\u2026",
+        backup_flow_export_started: "Download started",
+        backup_flow_import_ok: "Import finished",
+        backup_flow_retry: "Retry",
+        backup_flow_close: "Done",
+        backup_flow_import_scope: "Import overwrites same-named tables from the backup; export current data first.",
+        backup_select_none: "Select none",
+        addons_search: "Search add-ons",
+        addons_filters: "Filters",
+        addons_filter_all: "All",
+        addons_filter_updates: "Updates",
+        addons_filter_problems: "Problems",
+        addons_no_match: "No matching add-on",
+        addons_detail: "Details",
+        addons_detail_title: "Add-on details",
+        addons_switch_pending: "Enable/disable unavailable: the host has no such action yet (host.addons.enable / disable pending)",
+        addons_switch_label: "Enabled",
+        addons_restart_hint: "A version change needs a DSH restart to take effect.",
+        addons_copy_cmd: "Copy install command",
+        addons_copied: "Copied",
+        addons_offline: "Offline: updates unavailable",
+        addons_detail_close_hint: "Press Esc to close details",
+        addons_install: "Update to",
+        addons_remain: "This page only displays and triggers; installation goes through DSH's plugin manager.",
+        plugins_clear: "Clear",
+        plugins_done: "Done",
+        tab_theme: "Theme",
+        theme_desc: "Inspect the active theme tokens and preview light/dark here (preview does not change anything globally)",
+        theme_compare: "Light/dark",
+        theme_previews: "Preview cards",
+        theme_colors: "Colors",
+        theme_sizes: "Radius & spacing",
+        theme_controls: "Control heights",
+        theme_preview_note: "Selection only previews and highlights on this page; not applied: the repo has no theme switching code.",
+        theme_not_applied: "Not applied",
+        theme_dark_unavailable: "Dark comparison unavailable: the repo has no theme switching code, so dark tokens cannot be read.",
+        theme_value_hint: "Values come from getComputedStyle; shows \u2014 when missing.",
+        theme_missing: "\u2014",
+        theme_copy: "Copy",
+        theme_copied: "Copied",
+        theme_light: "Light (current)",
+        theme_dark: "Dark",
+        theme_empty: "No theme token read",
+        theme_card_sample: "Card",
+        theme_row_sample: "Row",
+        theme_button_sample: "Button",
+        theme_badge_sample: "Badge",
+        theme_tab_sample: "Tabs",
+        theme_switch_sample: "Switch",
+        theme_read_error: "Could not read theme tokens",
+        theme_read_again: "Read again",
+        theme_ok: "OK",
+        theme_warn: "Warn",
+        theme_danger: "Danger"
+      }
+    };
+    module2.exports = PAGE_LOCALE;
+  }
+});
+
 // packages/shell/client/locale.cjs
 var require_locale2 = __commonJS({
   "packages/shell/client/locale.cjs"(exports2, module2) {
@@ -2098,6 +2270,9 @@ var require_locale2 = __commonJS({
     var AUTO_LOCALE = require_locale();
     Object.assign(LOCALE2.zh, AUTO_LOCALE.zh);
     Object.assign(LOCALE2.en, AUTO_LOCALE.en);
+    var PAGE_LOCALE = require_pages_locale();
+    Object.assign(LOCALE2.zh, PAGE_LOCALE.zh);
+    Object.assign(LOCALE2.en, PAGE_LOCALE.en);
     module2.exports = LOCALE2;
   }
 });
@@ -5098,6 +5273,87 @@ var require_sticky_bar = __commonJS({
   }
 });
 
+// packages/shell/client/pages-styles.cjs
+var require_pages_styles = __commonJS({
+  "packages/shell/client/pages-styles.cjs"(exports2, module2) {
+    "use strict";
+    var CSS2 = [
+      // —— 通用小件 ——
+      ".wbh-grow{flex:1 1 auto;min-width:0}",
+      ".wbh-btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}",
+      ".wbh-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}",
+      ".wbh-input{width:100%;min-height:32px;padding:0 8px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px}",
+      ".wbh-input:focus{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbh-note-ok{color:var(--wb-ok)}",
+      ".wbh-note-error{color:var(--wb-danger)}",
+      ".wbh-block{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--wb-line);border-radius:var(--wb-radius-card,10px);background:var(--wb-card);min-width:0}",
+      // —— 设置页目录 ——
+      ".wbh-set-dir{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbh-set-list{display:flex;flex-direction:column;min-width:0}",
+      ".wbh-set-row{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:8px 4px;border:0;border-bottom:1px solid var(--wb-line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbh-set-row:last-child{border-bottom:0}",
+      ".wbh-set-row:hover{background:var(--wb-surface)}",
+      ".wbh-set-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
+      ".wbh-set-row-main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}",
+      ".wbh-set-row-title{font-size:13px;font-weight:600;color:var(--wb-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbh-set-row-sub,.wbh-set-row-meta{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbh-set-arrow{flex:0 0 auto;color:var(--wb-muted);font-size:16px;line-height:1}",
+      ".wbh-settings-pane{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      // —— 备份四步 ——
+      ".wbh-flow{display:flex;flex-direction:column;gap:10px;height:100%;min-height:0}",
+      ".wbh-flow-mode{display:flex;gap:6px;padding:0 10px}",
+      ".wbh-flow-body{flex:1 1 auto;min-height:0;overflow:auto;padding:0 10px 10px;display:flex;flex-direction:column;gap:10px}",
+      ".wbh-flow-scope,.wbh-flow-check,.wbh-flow-run,.wbh-flow-done{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbh-flow-row{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbh-flow-group{display:flex;flex-direction:column;gap:4px;min-width:0}",
+      ".wbh-flow-head{font-size:12px;font-weight:600;color:var(--wb-text);padding:4px 0}",
+      ".wbh-flow-label{font-size:11px;color:var(--wb-muted)}",
+      // —— 主题页 ——
+      ".wbh-theme-groups{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbh-theme-list{display:flex;flex-direction:column;min-width:0}",
+      ".wbh-theme-row{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 2px;border:0;border-bottom:1px solid var(--wb-line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbh-theme-row:last-child{border-bottom:0}",
+      ".wbh-theme-row.is-picked{background:var(--wb-surface);outline:1px solid var(--wb-accent);outline-offset:-1px;border-radius:6px}",
+      ".wbh-theme-swatch{flex:0 0 auto;width:24px;height:24px;border:1px solid var(--wb-border);border-radius:6px;background:var(--wb-surface);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-size:11px;color:var(--wb-muted)}",
+      ".wbh-theme-token{flex:0 1 auto;min-width:0;font-size:11px;color:var(--wb-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbh-theme-value{flex:1 1 auto;min-width:0;font-size:11px;color:var(--wb-muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}",
+      ".wbh-theme-copy{flex:0 0 auto;min-width:28px;min-height:28px;font-size:11px}",
+      ".wbh-theme-preview{flex:0 0 78%;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--wb-line);border-radius:var(--wb-radius-card,10px);background:var(--wb-surface);scroll-snap-align:start}",
+      ".wbh-theme-mini{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--wb-border);border-radius:var(--wb-radius-sm,6px);background:var(--wb-card);min-height:64px}",
+      ".wbh-theme-mini-title{font-size:12px;font-weight:600;color:var(--wb-text)}",
+      ".wbh-theme-mini-meta{font-size:11px;color:var(--wb-muted)}",
+      ".wbh-theme-mini-row{padding:6px 8px;border-bottom:1px solid var(--wb-line);font-size:12px;color:var(--wb-text)}",
+      ".wbh-theme-mini-row:last-child{border-bottom:0}",
+      ".wbh-theme-picked{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--wb-line);border-radius:var(--wb-radius-card,10px);background:var(--wb-card);min-width:0}",
+      ".wbh-theme-picked-head{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:11px;color:var(--wb-muted)}",
+      ".wbh-theme-picked-body{min-width:0}",
+      ".wbh-theme-picked-block{height:32px;border:1px solid var(--wb-border);border-radius:var(--wb-radius-sm,6px);background:var(--wb-surface)}",
+      ".wbh-theme-dark{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbh-theme-cols{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      ".wbh-theme-col{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 0}",
+      // —— 插件页 / 详情 ——
+      ".wbh-addons-stats{display:flex;flex-wrap:wrap;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
+      ".wbh-addons-stat{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;color:var(--wb-muted)}",
+      ".wbh-addons-stat b{font-size:13px;color:var(--wb-text)}",
+      ".wbh-addons-search{display:flex;flex-direction:column;gap:8px;padding:10px}",
+      ".wbh-addon-status{font-size:11px;color:var(--wb-muted)}",
+      ".wbh-tone-ok{color:var(--wb-ok)}",
+      ".wbh-tone-warn{color:var(--wb-warn)}",
+      ".wbh-tone-danger{color:var(--wb-danger)}",
+      ".wbh-tone-muted{color:var(--wb-muted)}",
+      ".wbh-addon-state{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--wb-text)}",
+      ".wbh-addon-body{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;color:var(--wb-muted)}",
+      ".wbh-addon-error{font-size:11px;color:var(--wb-danger);overflow:hidden;text-overflow:ellipsis}",
+      ".wbh-addon-note{font-size:11px;color:var(--wb-muted);line-height:1.4}",
+      ".wbh-select{min-height:32px;padding:0 6px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px}",
+      ".wbh-detail{display:flex;flex-direction:column;gap:10px;padding:10px;min-width:0}",
+      ".wbh-detail-cmd{display:block;padding:6px 8px;border:1px solid var(--wb-line);border-radius:6px;background:var(--wb-surface);font-size:11px;word-break:break-all;color:var(--wb-text)}",
+      ".wbh-theme-swatch-empty{background:transparent}"
+    ].join("\n");
+    module2.exports = CSS2;
+  }
+});
+
 // packages/shell/client/narrow-shell-styles.cjs
 var require_narrow_shell_styles = __commonJS({
   "packages/shell/client/narrow-shell-styles.cjs"(exports2, module2) {
@@ -5106,6 +5362,7 @@ var require_narrow_shell_styles = __commonJS({
     var PS = require_panel_host_styles();
     var SF = require_section_fold();
     var SB = require_sticky_bar();
+    var PG = require_pages_styles();
     var CSS2 = [
       // —— 页面骨架：顶栏固定一行，主平面独立滚动 ——
       ".wbh-page{padding:0;overflow:hidden}",
@@ -5204,7 +5461,7 @@ var require_narrow_shell_styles = __commonJS({
       ".wbh-event-card{gap:8px}",
       ".wbh-payload{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}"
     ].join("\n");
-    module2.exports = [CSS2, CL.styles, PS, SF.css, SB.styles].join("\n");
+    module2.exports = [CSS2, CL.styles, PS, SF.css, SB.styles, PG].join("\n");
   }
 });
 
@@ -7690,6 +7947,8 @@ var require_system_pages = __commonJS({
         // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
         card("data", "\u6570", t("tab_data"), t("data_desc")),
         card("config", "\u914D", t("tab_config"), t("config_desc")),
+        // 主题页是新页：只读当前生效 token + 页内预览，仓库暂无主题切换代码（设计稿 R3）。
+        card("theme", "\u9898", t("tab_theme"), t("theme_desc")),
         card("audit", "\u5BA1", t("tab_audit"), t("audit_desc")),
         card("account", "\u8D26", t("tab_account"), t("account_desc"))
       ];
@@ -10591,7 +10850,7 @@ var require_host_pages = __commonJS({
     function ConfigView(props) {
       return configPage(props);
     }
-    module2.exports = { PreferenceView, dataPage, dataBody, configPage, configBody, configRows, ConfigView, DataView: HostDataView, hostApi };
+    module2.exports = { PreferenceView, dataPage, dataBody, configPage, configBody, configRows, hostConfigPane, ConfigView, DataView: HostDataView, hostApi };
   }
 });
 
@@ -12500,6 +12759,53 @@ var init_x = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/download.mjs
+var download_exports = {};
+__export(download_exports, {
+  __iconData: () => __iconData23,
+  default: () => Download
+});
+var __iconData23, Download;
+var init_download = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/download.mjs"() {
+    init_createLucideIcon();
+    __iconData23 = {
+      name: "download",
+      size: 24,
+      node: [
+        ["path", { d: "M12 15V3", key: "m9g1x1" }],
+        ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
+        ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
+      ]
+    };
+    __iconData23.node;
+    Download = createLucideIcon(__iconData23);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/contrast.mjs
+var contrast_exports = {};
+__export(contrast_exports, {
+  __iconData: () => __iconData24,
+  default: () => Contrast
+});
+var __iconData24, Contrast;
+var init_contrast = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/contrast.mjs"() {
+    init_createLucideIcon();
+    __iconData24 = {
+      name: "contrast",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+        ["path", { d: "M12 18a6 6 0 0 0 0-12v12z", key: "j4l70d" }]
+      ]
+    };
+    __iconData24.node;
+    Contrast = createLucideIcon(__iconData24);
+  }
+});
+
 // packages/shell/client/home-parts.cjs
 var require_home_parts = __commonJS({
   "packages/shell/client/home-parts.cjs"(exports2, module2) {
@@ -12513,7 +12819,12 @@ var require_home_parts = __commonJS({
       check: (init_check(), __toCommonJS(check_exports)).default,
       grip: (init_grip_vertical(), __toCommonJS(grip_vertical_exports)).default,
       copy: (init_copy(), __toCommonJS(copy_exports)).default,
-      close: (init_x(), __toCommonJS(x_exports)).default
+      close: (init_x(), __toCommonJS(x_exports)).default,
+      // 设置页主操作（备份与导入）与主题页主操作（浅深对照）各要一个能自解释的图标，
+      // 顶栏动作是纯图标按钮，没有图标就只能退回把中文塞进小圆点里。
+      download: (init_download(), __toCommonJS(download_exports)).default,
+      contrast: (init_contrast(), __toCommonJS(contrast_exports)).default,
+      sliders: (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default
     };
     function topBar(h2, config) {
       var actions = Array.isArray(config.actions) ? config.actions : [];
@@ -15744,6 +16055,2755 @@ var require_queue_short = __commonJS({
   }
 });
 
+// packages/shell/client/addons-page.cjs
+var require_addons_page = __commonJS({
+  "packages/shell/client/addons-page.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var common2 = require_client_common()("wb");
+    var pickTitle2 = require_title_text().pickTitle;
+    module2.exports = function addonsPage(deps) {
+      var lang = deps.lang || "zh";
+      var jsx2 = deps.jsx;
+      var React = deps.React;
+      var api = deps.api;
+      var t = deps.t;
+      var Btn = common2.Btn;
+      var Notice = common2.Notice;
+      var call = common2.call;
+      var errText = common2.errText;
+      function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+        } catch (e) {
+        }
+        return Promise.reject(new Error("clipboard unavailable"));
+      }
+      function downloadDomainDb(id) {
+        return fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(id)).then(function(r) {
+          if (!r.ok) return r.json().then(function(j) {
+            throw new Error(j && j.error || "HTTP " + r.status);
+          });
+          var name = id + ".db";
+          var hit = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "");
+          if (hit) name = hit[1];
+          return r.blob().then(function(blob) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function() {
+              URL.revokeObjectURL(url);
+            }, 1e3);
+          });
+        });
+      }
+      function SourceCell(props) {
+        var row = props.row;
+        if (row.problem) return jsx2.jsx("span", { className: "wb-addons-tag bad", title: row.problem, children: t("plugins_problem") });
+        if (!row.update) return jsx2.jsx("span", { className: "wb-addons-dim", children: t("plugins_no_source") });
+        return jsx2.jsxs("span", { className: "wb-addons-source", children: [
+          jsx2.jsx("span", { className: "wb-addons-tag", children: "npm" }),
+          jsx2.jsx("span", { className: "wb-addons-mono", children: row.update.package })
+        ] });
+      }
+      function VersionCell(props) {
+        var row = props.row;
+        return jsx2.jsxs("span", { className: "wb-addons-vers", children: [
+          jsx2.jsx("span", { className: "wb-addons-mono", children: row.version || "\u2014" }),
+          jsx2.jsx("span", {
+            className: "wb-addons-dim",
+            children: row.installed && row.installed !== row.version ? t("plugins_col_installed") + " " + row.installed : t("plugins_col_installed") + " " + (row.installed || t("plugins_not_installed"))
+          })
+        ] });
+      }
+      function AddonsBody() {
+        var state = React.useState({ loading: true, error: "", data: null });
+        var snap = state[0];
+        var setSnap = state[1];
+        var rowState = React.useState({});
+        var rows = rowState[0];
+        var setRows = rowState[1];
+        var noticeState = React.useState({ kind: "info", text: "" });
+        var notice = noticeState[0];
+        var setNotice = noticeState[1];
+        var load = function() {
+          setSnap({ loading: true, error: "", data: null });
+          call(api, "host.addons.list", {}).then(function(data) {
+            setSnap({ loading: false, error: "", data });
+          }).catch(function(e) {
+            setSnap({ loading: false, error: errText(e), data: null });
+          });
+        };
+        React.useEffect(function() {
+          load();
+        }, []);
+        function setRow(id, patch) {
+          setRows(function(prev) {
+            var next = Object.assign({}, prev);
+            next[id] = Object.assign({}, prev[id] || {}, patch);
+            return next;
+          });
+        }
+        function checkOne(row) {
+          setRow(row.id, { busy: "checking", text: "", tone: "" });
+          call(api, "host.addons.versions", { id: row.id }).then(function(data) {
+            if (data && data.status === "listed" && data.versions && data.versions.length) {
+              var versions = data.versions.map(function(item) {
+                return String(item.version);
+              });
+              var latest = versions[0];
+              if (row.installed && versions.indexOf(row.installed) < 0) versions = [row.installed].concat(versions);
+              setRow(row.id, {
+                busy: "",
+                latest,
+                canSwitch: data.canSwitch !== false,
+                versions,
+                pick: versions.indexOf(row.installed || "") >= 0 ? row.installed : latest,
+                // 「有没有新版」由服务端比过版本号（data.newer）：本地开发包可能比 registry 上的新，
+                // 只按「第一项不等于已装版本」判断会把旧版本写成可升级。
+                text: data.newer ? t("plugins_newer") + " " + latest : t("plugins_latest"),
+                tone: data.newer ? "warn" : "ok"
+              });
+            } else if (data && data.status === "listed") {
+              setRow(row.id, { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" });
+            } else {
+              setRow(row.id, {
+                busy: "",
+                text: data && (data.problemText || data.reason || data.problem) || t("plugins_failed"),
+                detail: data && data.reason || "",
+                tone: "muted"
+              });
+            }
+          }).catch(function(e) {
+            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+          });
+        }
+        function retryMigrationOne(row) {
+          setRow(row.id, { busy: "migrating", text: "", tone: "" });
+          call(api, "host.addons.retryMigration", { id: row.id }).then(function(data) {
+            if (data && data.ok) {
+              setNotice({ kind: "ok", text: pickTitle2(row.title, lang) + "\uFF1A" + t("migration_retry_ok") });
+              load();
+            } else {
+              var text = data && data.error || t("migration_retry_failed");
+              setRow(row.id, { busy: "", text, tone: "error" });
+              setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + text });
+            }
+          }).catch(function(e) {
+            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
+          });
+        }
+        function exportDomainOne(row) {
+          setRow(row.id, { busy: "exporting" });
+          downloadDomainDb(row.id).then(function() {
+            setRow(row.id, { busy: "" });
+          }).catch(function(e) {
+            setRow(row.id, { busy: "" });
+            setNotice({ kind: "error", text: t("migration_export_failed") + "\uFF1A" + errText(e) });
+          });
+        }
+        function installOne(row, version) {
+          setRow(row.id, { busy: "installing", text: "", tone: "" });
+          call(api, "host.addons.install", version ? { id: row.id, version } : { id: row.id }).then(function(data) {
+            var text = data && data.nextStep || t("plugins_failed");
+            var tone = data && data.restartRequired ? "warn" : data && data.changed ? "ok" : "error";
+            setRow(row.id, { busy: "", text, tone, latest: "" });
+            setNotice({ kind: tone, text: pickTitle2(row.title, lang) + "\uFF1A" + text });
+            call(api, "host.addons.list", {}).then(function(fresh) {
+              setSnap({ loading: false, error: "", data: fresh });
+            }).catch(function() {
+            });
+          }).catch(function(e) {
+            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
+          });
+        }
+        function checkAll() {
+          setNotice({ kind: "info", text: t("plugins_checking") });
+          call(api, "host.addons.checkUpdates", {}).then(function(data) {
+            var patch = {};
+            var seen = {};
+            var updates = data && data.updates || [];
+            var problems = data && data.problems || [];
+            updates.forEach(function(item) {
+              seen[item.id] = true;
+              patch[item.id] = { busy: "", latest: item.latest, text: t("plugins_newer") + " " + item.latest, tone: "warn" };
+            });
+            problems.forEach(function(item) {
+              seen[item.id] = true;
+              patch[item.id] = { busy: "", latest: "", text: item.problemText || item.problem || t("plugins_failed"), detail: item.detail || "", tone: "muted" };
+            });
+            (data && data.addons || []).forEach(function(row) {
+              if (seen[row.id] || !row.update) return;
+              patch[row.id] = { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" };
+            });
+            if (Object.keys(patch).length) setRows(function(prev) {
+              return Object.assign({}, prev, patch);
+            });
+            if (!data || !data.supported) {
+              setNotice({ kind: "warn", text: data && data.note || t("plugins_manual") });
+              return;
+            }
+            setNotice({
+              kind: updates.length ? "warn" : "ok",
+              text: updates.length ? t("plugins_updates_found") + " " + updates.length : t("plugins_latest")
+            });
+          }).catch(function(e) {
+            setNotice({ kind: "error", text: errText(e) });
+          });
+        }
+        var list = snap.data && snap.data.addons || [];
+        var supported = !!(snap.data && snap.data.supported);
+        var updatable = list.filter(function(row) {
+          return row.update && supported && !row.local;
+        }).length;
+        var risk = jsx2.jsxs("div", { className: "wb-notice warn wb-addons-risk", "data-addons-risk": "1", children: [
+          jsx2.jsx("span", { className: "wb-addons-risk-text", children: t("plugins_upgrade_risk") }),
+          deps.openBackup ? jsx2.jsx("button", {
+            type: "button",
+            className: "wb-link",
+            "data-addons-backup-link": "1",
+            onClick: deps.openBackup,
+            children: t("plugins_backup_link")
+          }) : null
+        ] });
+        var bar = jsx2.jsxs("div", { className: "wb-addons-bar", children: [
+          jsx2.jsxs("div", { className: "wb-addons-stats", children: [
+            jsx2.jsxs("span", { className: "wb-addons-stat", children: [jsx2.jsx("b", { children: String(list.length) }), t("plugins_stat_total")] }),
+            supported ? jsx2.jsxs("span", { className: "wb-addons-stat", children: [jsx2.jsx("b", { children: String(updatable) }), t("plugins_stat_updatable")] }) : null
+          ] }),
+          jsx2.jsx("button", {
+            type: "button",
+            className: "wb-btn",
+            onClick: checkAll,
+            disabled: !supported || !list.length,
+            children: t("plugins_check_all")
+          })
+        ] });
+        var body;
+        if (snap.loading) {
+          body = jsx2.jsx("div", { className: "wb-msg", role: "status", children: t("plugins_loading") });
+        } else if (snap.error) {
+          body = jsx2.jsxs("div", { className: "wb-addons-error", children: [
+            jsx2.jsx("div", { className: "wb-err", role: "alert", children: snap.error }),
+            jsx2.jsx(Btn, { h: jsx2.jsx, kind: "ghost", children: t("plugins_retry"), onClick: load })
+          ] });
+        } else if (!list.length) {
+          body = jsx2.jsx("div", { className: "wb-msg wb-empty-cta", children: t("plugins_no_source") });
+        } else {
+          body = jsx2.jsxs("div", { className: "wb-addons-tablewrap", children: [
+            jsx2.jsxs("table", { className: "wb-addons-table", "data-addons-table": "1", children: [
+              jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [
+                jsx2.jsx("th", { children: t("plugins_col_name") }),
+                jsx2.jsx("th", { children: t("plugins_col_version") }),
+                jsx2.jsx("th", { children: t("plugins_col_source") }),
+                jsx2.jsx("th", { children: t("plugins_col_status") }),
+                jsx2.jsx("th", { className: "wb-addons-col-actions", children: t("plugins_col_actions") })
+              ] }) }),
+              jsx2.jsx("tbody", { children: list.map(function(row) {
+                var live = rows[row.id] || {};
+                var busy = live.busy === "checking" || live.busy === "installing" || live.busy === "migrating" || live.busy === "exporting";
+                var actions = [];
+                if (row.error || row.migration && row.migration.ok === false) {
+                  actions.push(jsx2.jsx(Btn, {
+                    h: jsx2.jsx,
+                    key: "migrate-retry",
+                    kind: "primary",
+                    disabled: busy,
+                    children: live.busy === "migrating" ? t("migration_retrying") : t("plugins_retry"),
+                    onClick: function() {
+                      retryMigrationOne(row);
+                    }
+                  }));
+                  actions.push(jsx2.jsx(Btn, {
+                    h: jsx2.jsx,
+                    key: "migrate-export",
+                    kind: "ghost",
+                    disabled: busy,
+                    children: live.busy === "exporting" ? t("migration_exporting") : t("migration_export"),
+                    onClick: function() {
+                      exportDomainOne(row);
+                    }
+                  }));
+                }
+                if (row.update && supported) {
+                  actions.push(jsx2.jsx(Btn, {
+                    h: jsx2.jsx,
+                    key: "check",
+                    kind: "ghost",
+                    disabled: busy,
+                    children: live.busy === "checking" ? t("plugins_checking") : t("plugins_check"),
+                    onClick: function() {
+                      checkOne(row);
+                    }
+                  }));
+                  if (live.versions && live.versions.length) {
+                    actions.push(jsx2.jsx(DS.Select, {
+                      className: "wb-addons-vsel",
+                      key: "vsel",
+                      "aria-label": t("plugins_versions"),
+                      value: live.pick || live.versions[0],
+                      disabled: busy || live.canSwitch === false,
+                      title: live.canSwitch === false ? t("plugins_local") : "",
+                      onChange: function(e) {
+                        setRow(row.id, { pick: e.target.value });
+                      },
+                      children: live.versions.map(function(version) {
+                        var current = version === row.installed;
+                        return jsx2.jsx("option", { value: version, children: current ? version + " \xB7 " + t("plugins_current") : version, key: version });
+                      })
+                    }));
+                    if (live.canSwitch !== false) {
+                      actions.push(jsx2.jsx(Btn, {
+                        h: jsx2.jsx,
+                        key: "install",
+                        disabled: busy || (live.pick || live.versions[0]) === row.installed,
+                        children: live.busy === "installing" ? t("plugins_installing") : t("plugins_switch"),
+                        onClick: function() {
+                          installOne(row, live.pick || live.versions[0]);
+                        }
+                      }));
+                    }
+                  }
+                }
+                if (row.command) {
+                  actions.push(jsx2.jsx(Btn, {
+                    h: jsx2.jsx,
+                    key: "copy",
+                    kind: "ghost",
+                    children: row.local ? t("plugins_copy_upgrade") : t("plugins_copy"),
+                    title: row.command,
+                    onClick: function() {
+                      copyText(row.command).then(function() {
+                        setNotice({ kind: "ok", text: t("plugins_copied"), command: row.command });
+                      }).catch(function() {
+                        setNotice({ kind: "warn", text: t("plugins_copy_failed"), command: row.command });
+                      });
+                    }
+                  }));
+                }
+                var failed = Boolean(row.error) || Boolean(row.migration && row.migration.ok === false);
+                var failText = row.error || row.migration && row.migration.error || "";
+                var statusText = live.text || (failed ? t("migration_failed") + "\uFF1A" + failText : row.local ? t("plugins_local") : "");
+                var tone = live.tone || (failed ? "error" : row.local ? "muted" : "");
+                return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
+                  jsx2.jsxs("td", { children: [
+                    jsx2.jsx("div", { className: "wb-addons-name", children: pickTitle2(row.title, lang) }),
+                    jsx2.jsx("div", { className: "wb-addons-id", children: row.id })
+                  ] }),
+                  jsx2.jsx("td", { children: jsx2.jsx(VersionCell, { row }) }),
+                  jsx2.jsx("td", { children: jsx2.jsx(SourceCell, { row }) }),
+                  jsx2.jsx("td", { children: statusText ? jsx2.jsx("span", { className: "wb-addons-status" + (tone ? " " + tone : ""), title: live.detail || failText || "", "data-addon-status": row.id, children: statusText }) : jsx2.jsx("span", { className: "wb-addons-dim", "data-addon-status": row.id, children: "\u2014" }) }),
+                  jsx2.jsx("td", { className: "wb-addons-col-actions", children: jsx2.jsx("div", { className: "wb-actions", children: actions }) })
+                ] }, row.id);
+              }) })
+            ] })
+          ] });
+        }
+        return jsx2.jsxs("div", { className: "wb-addons", children: [
+          supported ? null : jsx2.jsx(Notice, { h: jsx2.jsx, kind: "warn", text: snap.data && snap.data.note || t("plugins_manual") }),
+          risk,
+          bar,
+          notice.text ? jsx2.jsxs("div", {
+            className: "wb-notice " + (notice.kind === "ok" ? "ok" : notice.kind === "warn" ? "warn" : notice.kind === "error" ? "error" : "info"),
+            children: [
+              jsx2.jsx("span", { children: notice.text }),
+              notice.command ? jsx2.jsx("code", { className: "wb-addons-cmd", children: notice.command }) : null
+            ]
+          }) : null,
+          body
+        ] });
+      }
+      return jsx2.jsxs("div", { className: "wb-root", children: [
+        jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
+          deps.head(t("tab_addons"), t("addons_desc")),
+          jsx2.jsx(AddonsBody, {})
+        ] })
+      ] });
+    };
+  }
+});
+
+// packages/shell/client/addons-wide.cjs
+var require_addons_wide = __commonJS({
+  "packages/shell/client/addons-wide.cjs"(exports2, module2) {
+    "use strict";
+    var addonsPage = require_addons_page();
+    function addonsWide(props) {
+      return addonsPage(props);
+    }
+    module2.exports = { addonsWide };
+  }
+});
+
+// packages/shell/client/addons-model.cjs
+var require_addons_model = __commonJS({
+  "packages/shell/client/addons-model.cjs"(exports2, module2) {
+    "use strict";
+    var common2 = require_client_common()("wb");
+    var pickTitle2 = require_title_text().pickTitle;
+    var PM = require_panel_host();
+    var call = common2.call;
+    var errText = common2.errText;
+    function copyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+      } catch (e) {
+      }
+      return Promise.reject(new Error("clipboard unavailable"));
+    }
+    function downloadDomainDb(id) {
+      return fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(id)).then(function(r) {
+        if (!r.ok) return r.json().then(function(j) {
+          throw new Error(j && j.error || "HTTP " + r.status);
+        });
+        var name = id + ".db";
+        var hit = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "");
+        if (hit) name = hit[1];
+        return r.blob().then(function(blob) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function() {
+            URL.revokeObjectURL(url);
+          }, 1e3);
+        });
+      });
+    }
+    function isBusy(live) {
+      return live.busy === "checking" || live.busy === "installing" || live.busy === "migrating" || live.busy === "exporting";
+    }
+    function isFailed(row) {
+      return Boolean(row.error) || Boolean(row.migration && row.migration.ok === false);
+    }
+    function statusOf(row, live, t) {
+      var failed = isFailed(row);
+      var failText = row.error || row.migration && row.migration.error || "";
+      var text = live.text || (failed ? t("migration_failed") + "\uFF1A" + failText : row.local ? t("plugins_local") : "");
+      var tone = live.tone || (failed ? "error" : row.local ? "muted" : "");
+      return { text, tone, detail: live.detail || failText || "" };
+    }
+    function useAddonsModel(deps) {
+      var React = deps.React;
+      var api = deps.api;
+      var t = deps.t;
+      var lang = deps.lang || "zh";
+      var snapS = React.useState({ loading: true, error: "", data: null });
+      var snap = snapS[0], setSnap = snapS[1];
+      var rowS = React.useState({});
+      var rows = rowS[0], setRows = rowS[1];
+      var noticeS = React.useState({ kind: "info", text: "" });
+      var notice = noticeS[0], setNotice = noticeS[1];
+      var queryS = React.useState("");
+      var query = queryS[0], setQuery = queryS[1];
+      var filterS = React.useState("all");
+      var filter = filterS[0], setFilter = filterS[1];
+      var storeRef = React.useRef(null);
+      if (!storeRef.current) storeRef.current = PM.createStore();
+      function load() {
+        setSnap({ loading: true, error: "", data: null });
+        call(api, "host.addons.list", {}).then(function(data) {
+          setSnap({ loading: false, error: "", data });
+        }).catch(function(e) {
+          setSnap({ loading: false, error: errText(e), data: null });
+        });
+      }
+      React.useEffect(function() {
+        load();
+      }, []);
+      function setRow(id, patch) {
+        setRows(function(prev) {
+          var next = Object.assign({}, prev);
+          next[id] = Object.assign({}, prev[id] || {}, patch);
+          return next;
+        });
+      }
+      function checkOne(row) {
+        setRow(row.id, { busy: "checking", text: "", tone: "" });
+        call(api, "host.addons.versions", { id: row.id }).then(function(data) {
+          if (data && data.status === "listed" && data.versions && data.versions.length) {
+            var versions = data.versions.map(function(item) {
+              return String(item.version);
+            });
+            var latest = versions[0];
+            if (row.installed && versions.indexOf(row.installed) < 0) versions = [row.installed].concat(versions);
+            setRow(row.id, {
+              busy: "",
+              latest,
+              canSwitch: data.canSwitch !== false,
+              versions,
+              pick: versions.indexOf(row.installed || "") >= 0 ? row.installed : latest,
+              // 「有没有新版」由服务端比过版本号（data.newer）：本地开发包可能比 registry 上的新。
+              text: data.newer ? t("plugins_newer") + " " + latest : t("plugins_latest"),
+              tone: data.newer ? "warn" : "ok"
+            });
+          } else if (data && data.status === "listed") {
+            setRow(row.id, { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" });
+          } else {
+            setRow(row.id, {
+              busy: "",
+              text: data && (data.problemText || data.reason || data.problem) || t("plugins_failed"),
+              detail: data && data.reason || "",
+              tone: "muted"
+            });
+          }
+        }).catch(function(e) {
+          setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+        });
+      }
+      function retryMigrationOne(row) {
+        setRow(row.id, { busy: "migrating", text: "", tone: "" });
+        call(api, "host.addons.retryMigration", { id: row.id }).then(function(data) {
+          if (data && data.ok) {
+            setNotice({ kind: "ok", text: pickTitle2(row.title, lang) + "\uFF1A" + t("migration_retry_ok") });
+            load();
+          } else {
+            var text = data && data.error || t("migration_retry_failed");
+            setRow(row.id, { busy: "", text, tone: "error" });
+            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + text });
+          }
+        }).catch(function(e) {
+          setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+          setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
+        });
+      }
+      function exportDomainOne(row) {
+        setRow(row.id, { busy: "exporting" });
+        downloadDomainDb(row.id).then(function() {
+          setRow(row.id, { busy: "" });
+        }).catch(function(e) {
+          setRow(row.id, { busy: "" });
+          setNotice({ kind: "error", text: t("migration_export_failed") + "\uFF1A" + errText(e) });
+        });
+      }
+      function installOne(row, version) {
+        setRow(row.id, { busy: "installing", text: "", tone: "" });
+        call(api, "host.addons.install", version ? { id: row.id, version } : { id: row.id }).then(function(data) {
+          var text = data && data.nextStep || t("plugins_failed");
+          var tone = data && data.restartRequired ? "warn" : data && data.changed ? "ok" : "error";
+          setRow(row.id, { busy: "", text, tone, latest: "" });
+          setNotice({ kind: tone, text: pickTitle2(row.title, lang) + "\uFF1A" + text });
+          call(api, "host.addons.list", {}).then(function(fresh) {
+            setSnap({ loading: false, error: "", data: fresh });
+          }).catch(function() {
+          });
+        }).catch(function(e) {
+          setRow(row.id, { busy: "", text: errText(e), tone: "error" });
+          setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
+        });
+      }
+      function checkAll() {
+        setNotice({ kind: "info", text: t("plugins_checking") });
+        call(api, "host.addons.checkUpdates", {}).then(function(data) {
+          var patch = {};
+          var seen = {};
+          var updates = data && data.updates || [];
+          var problems = data && data.problems || [];
+          updates.forEach(function(item) {
+            seen[item.id] = true;
+            patch[item.id] = { busy: "", latest: item.latest, text: t("plugins_newer") + " " + item.latest, tone: "warn" };
+          });
+          problems.forEach(function(item) {
+            seen[item.id] = true;
+            patch[item.id] = { busy: "", latest: "", text: item.problemText || item.problem || t("plugins_failed"), detail: item.detail || "", tone: "muted" };
+          });
+          (data && data.addons || []).forEach(function(row) {
+            if (seen[row.id] || !row.update) return;
+            patch[row.id] = { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" };
+          });
+          if (Object.keys(patch).length) setRows(function(prev) {
+            return Object.assign({}, prev, patch);
+          });
+          if (!data || !data.supported) {
+            setNotice({ kind: "warn", text: data && data.note || t("plugins_manual") });
+            return;
+          }
+          setNotice({
+            kind: updates.length ? "warn" : "ok",
+            text: updates.length ? t("plugins_updates_found") + " " + updates.length : t("plugins_latest")
+          });
+        }).catch(function(e) {
+          setNotice({ kind: "error", text: errText(e) });
+        });
+      }
+      var list = snap.data && snap.data.addons || [];
+      var supported = !!(snap.data && snap.data.supported);
+      var updatable = list.filter(function(row) {
+        return row.update && supported && !row.local;
+      }).length;
+      var counts = {
+        all: list.length,
+        updates: updatable,
+        problems: list.filter(isFailed).length
+      };
+      function matches(row) {
+        if (filter === "updates" && !(row.update && supported && !row.local)) return false;
+        if (filter === "problems" && !isFailed(row)) return false;
+        var q = String(query || "").trim().toLowerCase();
+        if (!q) return true;
+        var title = String(pickTitle2(row.title, lang) || "").toLowerCase();
+        return title.indexOf(q) >= 0 || String(row.id || "").toLowerCase().indexOf(q) >= 0;
+      }
+      var visible = list.filter(matches);
+      return {
+        snap,
+        rows,
+        notice,
+        noticeSet: setNotice,
+        list,
+        supported,
+        updatable,
+        counts,
+        visible,
+        query,
+        setQuery,
+        filter,
+        setFilter,
+        reload: load,
+        setRow,
+        checkOne,
+        retryMigrationOne,
+        exportDomainOne,
+        installOne,
+        checkAll,
+        copyText,
+        store: storeRef.current
+      };
+    }
+    module2.exports = {
+      useAddonsModel,
+      copyText,
+      downloadDomainDb,
+      isBusy,
+      isFailed,
+      statusOf
+    };
+  }
+});
+
+// packages/shell/client/addons-parts.cjs
+var require_addons_parts = __commonJS({
+  "packages/shell/client/addons-parts.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var SW = require_switch();
+    var DS = require_dropdown_select();
+    var pickTitle2 = require_title_text().pickTitle;
+    var M = require_addons_model();
+    function dotOf(row, live, t) {
+      var status = M.statusOf(row, live || {}, t);
+      if (status.tone) return { tone: status.tone };
+      if (row.update && row.update.package) return { tone: "muted" };
+      return { tone: "ok" };
+    }
+    function sourceText(row, t) {
+      if (row.problem) return t("plugins_problem") + "\uFF1A" + row.problem;
+      if (row.update && row.update.package) return "npm \xB7 " + row.update.package;
+      if (row.local) return t("plugins_local");
+      return t("plugins_no_source");
+    }
+    function cardRenderer(deps) {
+      var h2 = deps.h;
+      var t = deps.t;
+      var model = deps.model;
+      return function renderCard(row) {
+        var live = model.rows[row.id] || {};
+        var status = M.statusOf(row, live, t);
+        var failed = M.isFailed(row);
+        var checked = Boolean(row.installed) && !failed;
+        var body = h2("div", { className: "wbh-addon-body", key: "body" }, [
+          h2("div", { className: "wbh-addon-state", key: "state" }, [
+            h2("span", {
+              key: "text",
+              className: "wbh-addon-status" + (status.tone ? " wbh-tone-" + status.tone : ""),
+              title: status.detail,
+              "data-addon-status": row.id
+            }, status.text || "\u2014"),
+            h2(SW.Switch, {
+              key: "sw",
+              h: h2,
+              checked,
+              disabled: true,
+              showState: false,
+              label: t("addons_switch_label"),
+              title: t("addons_switch_pending"),
+              ariaLabel: t("addons_switch_label")
+            })
+          ]),
+          failed && (row.error || row.migration && row.migration.error) ? h2("div", { className: "wbh-addon-error", key: "err", role: "alert" }, row.error || row.migration.error) : null,
+          h2("div", { className: "wbh-addon-note", key: "note" }, t("addons_switch_pending"))
+        ]);
+        return h2(CL.Card, {
+          h: h2,
+          density: deps.density || "D1",
+          title: pickTitle2(row.title, deps.lang) || row.id,
+          meta: [row.id + " \xB7 " + sourceText(row, t)],
+          badges: [{ key: "v", label: "v" + (row.version || "\u2014") }],
+          dot: dotOf(row, live, t),
+          body,
+          actions: [{ key: "detail", label: t("addons_detail"), onClick: function() {
+            deps.openDetail(row);
+          } }],
+          onClick: function() {
+            deps.openDetail(row);
+          }
+        });
+      };
+    }
+    function AddonDetail(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var t = props.t;
+      var model = props.model;
+      var row = props.row;
+      var live = model.rows[row.id] || {};
+      var status = M.statusOf(row, live, t);
+      var busy = M.isBusy(live);
+      var failed = M.isFailed(row);
+      var copiedS = React.useState("");
+      var copied = copiedS[0], setCopied = copiedS[1];
+      var actions = [];
+      if (failed) {
+        actions.push(h2("button", {
+          key: "retry",
+          type: "button",
+          className: "wbh-btn primary",
+          disabled: busy,
+          onClick: function() {
+            model.retryMigrationOne(row);
+          }
+        }, live.busy === "migrating" ? t("migration_retrying") : t("plugins_retry")));
+        actions.push(h2("button", {
+          key: "export",
+          type: "button",
+          className: "wbh-btn",
+          disabled: busy,
+          onClick: function() {
+            model.exportDomainOne(row);
+          }
+        }, live.busy === "exporting" ? t("migration_exporting") : t("migration_export")));
+      }
+      if (row.update && model.supported) {
+        actions.push(h2("button", {
+          key: "check",
+          type: "button",
+          className: "wbh-btn",
+          disabled: busy,
+          onClick: function() {
+            model.checkOne(row);
+          }
+        }, live.busy === "checking" ? t("plugins_checking") : t("plugins_check")));
+        if (live.versions && live.versions.length && live.canSwitch !== false) {
+          actions.push(h2(DS.Select, {
+            key: "vsel",
+            className: "wbh-select",
+            "aria-label": t("plugins_versions"),
+            value: live.pick || live.versions[0],
+            disabled: busy,
+            onChange: function(e) {
+              model.setRow(row.id, { pick: e.target.value });
+            },
+            children: live.versions.map(function(version) {
+              var current = version === row.installed;
+              return h2("option", { value: version, key: version }, current ? version + " \xB7 " + t("plugins_current") : version);
+            })
+          }));
+          actions.push(h2("button", {
+            key: "install",
+            type: "button",
+            className: "wbh-btn primary",
+            disabled: busy || (live.pick || live.versions[0]) === row.installed,
+            onClick: function() {
+              model.installOne(row, live.pick || live.versions[0]);
+            }
+          }, live.busy === "installing" ? t("plugins_installing") : t("plugins_switch")));
+        }
+      }
+      return h2("div", { className: "wbh-detail" }, [
+        h2("div", { className: "wbh-kv", key: "kv" }, [
+          h2("div", { className: "wbh-kv-row", key: "id" }, [
+            h2("span", { className: "wbh-kv-name" }, "id"),
+            h2("span", { className: "wbh-kv-value wbh-mono" }, row.id)
+          ]),
+          h2("div", { className: "wbh-kv-row", key: "ver" }, [
+            h2("span", { className: "wbh-kv-name" }, t("plugins_col_version")),
+            h2("span", { className: "wbh-kv-value wbh-mono" }, (row.version || "\u2014") + " / " + (row.installed || t("plugins_not_installed")))
+          ]),
+          h2("div", { className: "wbh-kv-row", key: "src" }, [
+            h2("span", { className: "wbh-kv-name" }, t("plugins_col_source")),
+            h2("span", { className: "wbh-kv-value" }, sourceText(row, t))
+          ]),
+          h2("div", { className: "wbh-kv-row", key: "status" }, [
+            h2("span", { className: "wbh-kv-name" }, t("plugins_col_status")),
+            h2("span", {
+              className: "wbh-kv-value" + (status.tone ? " wbh-tone-" + status.tone : ""),
+              "data-addon-status": "detail"
+            }, status.text || "\u2014")
+          ])
+        ]),
+        status.detail ? h2("div", { className: "wbh-note", key: "detail", role: "alert" }, status.detail) : null,
+        h2("div", { className: "wbh-hint", key: "restart" }, t("addons_restart_hint")),
+        row.command ? h2("div", { className: "wbh-detail-cmd", key: "cmd" }, [
+          h2("code", { className: "wbh-mono", key: "code" }, row.command),
+          h2("button", {
+            key: "copy",
+            type: "button",
+            className: "wbh-btn",
+            onClick: function() {
+              model.copyText(row.command).then(function() {
+                setCopied(t("addons_copied"));
+              }).catch(function() {
+                setCopied(t("plugins_copy_failed"));
+              });
+            }
+          }, copied || t("addons_copy_cmd"))
+        ]) : null,
+        h2("div", { className: "wbh-btn-row", key: "actions" }, actions),
+        h2("div", { className: "wbh-hint", key: "esc" }, t("addons_detail_close_hint"))
+      ]);
+    }
+    function detailPanel(deps, row) {
+      var h2 = deps.h;
+      return {
+        id: "addon-detail:" + row.id,
+        kind: "bottom",
+        height: "large",
+        title: deps.t("addons_detail_title"),
+        subtitle: pickTitle2(row.title, deps.lang) || row.id,
+        render: function(ctx) {
+          return h2(AddonDetail, {
+            h: h2,
+            React: deps.React,
+            t: deps.t,
+            lang: deps.lang,
+            model: deps.model,
+            row,
+            close: ctx && ctx.close
+          });
+        }
+      };
+    }
+    function filtersPanel(deps) {
+      var h2 = deps.h;
+      var model = deps.model;
+      var t = deps.t;
+      function chip(key, label, count) {
+        var on = model.filter === key;
+        return h2("button", {
+          key,
+          type: "button",
+          role: "radio",
+          "aria-checked": on ? "true" : "false",
+          className: "wbh-chip-btn" + (on ? " on" : ""),
+          onClick: function() {
+            model.setFilter(key);
+          }
+        }, label + (count !== void 0 ? " \xB7 " + count : ""));
+      }
+      return {
+        id: "addons-filters",
+        kind: "full",
+        title: t("addons_filters"),
+        render: function(ctx) {
+          return h2("div", { className: "wbh-filter-sheet" }, [
+            h2("div", { className: "wbh-filter-group", key: "q" }, [
+              h2("label", { className: "wbh-filter-head", key: "l", htmlFor: "wbh-addons-search" }, t("addons_search")),
+              h2("input", {
+                key: "i",
+                id: "wbh-addons-search",
+                className: "wbh-input",
+                type: "search",
+                value: model.query,
+                autoComplete: "off",
+                onChange: function(e) {
+                  model.setQuery(e.target.value);
+                }
+              })
+            ]),
+            h2("div", { className: "wbh-filter-group", key: "f", role: "radiogroup", "aria-label": t("addons_filters") }, [
+              chip("all", t("addons_filter_all"), model.counts.all),
+              chip("updates", t("addons_filter_updates"), model.counts.updates),
+              chip("problems", t("addons_filter_problems"), model.counts.problems)
+            ]),
+            h2("div", { className: "wbh-filter-actions", key: "a" }, [
+              h2("button", { key: "clear", type: "button", className: "wbh-btn", onClick: function() {
+                model.setQuery("");
+                model.setFilter("all");
+              } }, t("plugins_clear")),
+              h2("button", { key: "done", type: "button", className: "wbh-btn primary", onClick: function() {
+                if (ctx && ctx.close) ctx.close();
+              } }, t("plugins_done"))
+            ])
+          ]);
+        }
+      };
+    }
+    function noticeBar(jsx2, notice) {
+      if (!notice || !notice.text) return null;
+      var kind = notice.kind === "ok" ? "ok" : notice.kind === "warn" ? "warn" : notice.kind === "error" ? "error" : "info";
+      return jsx2.jsxs("div", { className: "wbh-note wbh-note-" + kind, role: "status", children: [
+        jsx2.jsx("span", { children: notice.text }),
+        notice.command ? jsx2.jsx("code", { className: "wbh-mono wbh-block", children: notice.command }) : null
+      ] });
+    }
+    function header(deps, model) {
+      var h2 = deps.h;
+      var t = deps.t;
+      var Parts = require_home_parts();
+      return Parts.topBar(h2, {
+        title: t("tab_addons"),
+        subtitle: model.supported ? null : void 0,
+        actions: [
+          { key: "filters", icon: "search", label: t("addons_filters"), onPress: function() {
+            model.store.push(filtersPanel(deps));
+          } },
+          {
+            key: "check",
+            icon: "check",
+            label: t("plugins_check_all"),
+            primary: true,
+            onPress: function() {
+              model.checkAll();
+            }
+          }
+        ]
+      });
+    }
+    function statsBar(jsx2, model, t) {
+      return jsx2.jsxs("div", { className: "wbh-addons-stats", children: [
+        jsx2.jsxs("span", { className: "wbh-addons-stat", children: [jsx2.jsx("b", { children: String(model.counts.all) }), t("plugins_stat_total")] }),
+        model.supported ? jsx2.jsxs("span", { className: "wbh-addons-stat", children: [jsx2.jsx("b", { children: String(model.counts.updates) }), t("plugins_stat_updatable")] }) : null,
+        jsx2.jsx("span", { className: "wbh-grow" }),
+        jsx2.jsxs("span", { className: "wbh-hint", children: [model.filter === "all" ? t("addons_filter_all") : model.filter === "updates" ? t("addons_filter_updates") : t("addons_filter_problems"), model.query ? " \xB7 " + model.query : ""] })
+      ] });
+    }
+    function offlineBar(jsx2, model, t) {
+      if (model.supported) return null;
+      return jsx2.jsx("div", { className: "wbh-note", role: "status", children: t("addons_offline") });
+    }
+    module2.exports = {
+      header,
+      statsBar,
+      offlineBar,
+      cardRenderer,
+      detailPanel,
+      filtersPanel,
+      noticeBar,
+      AddonDetail,
+      sourceText,
+      dotOf
+    };
+  }
+});
+
+// packages/shell/client/addons-narrow.cjs
+var require_addons_narrow = __commonJS({
+  "packages/shell/client/addons-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var PM = require_panel_host();
+    var AM = require_addons_model();
+    var AP = require_addons_parts();
+    function addonsNarrow(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = AM.useAddonsModel({ jsx: jsx2, React, api: props.api, t, lang });
+      var deps = {
+        h: h2,
+        React,
+        jsx: jsx2,
+        t,
+        lang,
+        model,
+        density: "D1",
+        openDetail: function(row) {
+          model.store.push(AP.detailPanel({ h: h2, React, t, lang, model }, row));
+        }
+      };
+      var body;
+      if (model.snap.loading) {
+        body = jsx2.jsx(CL.CardList, { h: h2, React, loading: true, items: [], skeletonCount: 4, density: "D1", empty: "" });
+      } else if (model.snap.error) {
+        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
+          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.snap.error }),
+          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
+        ] });
+      } else {
+        body = jsx2.jsx(CL.CardList, {
+          h: h2,
+          React,
+          density: "D1",
+          items: model.visible,
+          keyOf: function(item) {
+            return item.id;
+          },
+          renderItem: AP.cardRenderer(deps),
+          empty: model.list.length ? t("addons_no_match") : t("plugins_no_source")
+        });
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-addons",
+        "data-wb-variant": props.variant,
+        children: [
+          AP.header(deps, model),
+          AP.offlineBar(jsx2, model, t),
+          AP.noticeBar(jsx2, model.notice),
+          jsx2.jsx("div", { className: "wbh-main", id: "wbh-addons-main", children: body }),
+          h2(PM.PanelHost, { h: h2, React, store: model.store })
+        ]
+      });
+    }
+    module2.exports = { addonsNarrow };
+  }
+});
+
+// packages/shell/client/addons-compact.cjs
+var require_addons_compact = __commonJS({
+  "packages/shell/client/addons-compact.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var PM = require_panel_host();
+    var AM = require_addons_model();
+    var AP = require_addons_parts();
+    function addonsCompact(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = AM.useAddonsModel({ jsx: jsx2, React, api: props.api, t, lang });
+      var deps = {
+        h: h2,
+        React,
+        jsx: jsx2,
+        t,
+        lang,
+        model,
+        density: "D2",
+        openDetail: function(row) {
+          var panel = AP.detailPanel({ h: h2, React, t, lang, model }, row);
+          panel.height = "half";
+          model.store.push(panel);
+        }
+      };
+      var body;
+      if (model.snap.loading) {
+        body = jsx2.jsx(CL.CardList, { h: h2, React, loading: true, items: [], skeletonCount: 5, density: "D2", empty: "" });
+      } else if (model.snap.error) {
+        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
+          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.snap.error }),
+          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
+        ] });
+      } else {
+        body = jsx2.jsx(CL.CardList, {
+          h: h2,
+          React,
+          density: "D2",
+          items: model.visible,
+          keyOf: function(item) {
+            return item.id;
+          },
+          renderItem: AP.cardRenderer(deps),
+          empty: model.list.length ? t("addons_no_match") : t("plugins_no_source")
+        });
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-addons wbh-compact",
+        "data-wb-variant": props.variant,
+        children: [
+          AP.header(deps, model),
+          AP.offlineBar(jsx2, model, t),
+          AP.statsBar(jsx2, model, t),
+          AP.noticeBar(jsx2, model.notice),
+          jsx2.jsx("div", { className: "wbh-main", id: "wbh-addons-main", children: body }),
+          h2(PM.PanelHost, { h: h2, React, store: model.store })
+        ]
+      });
+    }
+    module2.exports = { addonsCompact };
+  }
+});
+
+// packages/shell/client/addons-pad.cjs
+var require_addons_pad = __commonJS({
+  "packages/shell/client/addons-pad.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var pickTitle2 = require_title_text().pickTitle;
+    var AM = require_addons_model();
+    var AP = require_addons_parts();
+    function addonsPad(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = AM.useAddonsModel({ jsx: jsx2, React, api: props.api, t, lang });
+      var deps = {
+        h: h2,
+        React,
+        jsx: jsx2,
+        t,
+        lang,
+        model,
+        density: "D2",
+        openDetail: function(row) {
+          model.store.push(AP.detailPanel({ h: h2, React, t, lang, model }, row));
+        }
+      };
+      var body;
+      if (model.snap.loading) {
+        body = jsx2.jsx("div", { className: "wbh-pad wbh-hint", role: "status", children: t("plugins_loading") });
+      } else if (model.snap.error) {
+        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
+          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.snap.error }),
+          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
+        ] });
+      } else if (!model.visible.length) {
+        body = jsx2.jsx("div", { className: "wbh-pad wbh-hint", children: model.list.length ? t("addons_no_match") : t("plugins_no_source") });
+      } else {
+        body = jsx2.jsx("div", { className: "wbh-table-wrap" }, jsx2.jsxs("table", { className: "wbh-table", "data-addons-table": "1", children: [
+          jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [
+            jsx2.jsx("th", { children: t("plugins_col_name") }),
+            jsx2.jsx("th", { children: t("plugins_col_version") }),
+            jsx2.jsx("th", { children: t("plugins_col_status") }),
+            jsx2.jsx("th", { children: t("plugins_col_actions") })
+          ] }) }),
+          jsx2.jsx("tbody", { children: model.visible.map(function(row) {
+            var live = model.rows[row.id] || {};
+            var status = AM.statusOf(row, live, t);
+            return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
+              jsx2.jsxs("td", { children: [
+                jsx2.jsx("div", { className: "wbh-row-title", children: pickTitle2(row.title, lang) || row.id }),
+                jsx2.jsx("div", { className: "wbh-row-sub wbh-mono", children: row.id })
+              ] }),
+              jsx2.jsx("td", { children: jsx2.jsxs("div", { className: "wbh-mono", children: [
+                jsx2.jsx("div", { children: row.version || "\u2014" }),
+                jsx2.jsx("div", { className: "wbh-row-sub", children: row.installed || t("plugins_not_installed") })
+              ] }) }),
+              jsx2.jsx("td", { children: status.text ? jsx2.jsx("span", { className: "wbh-addon-status" + (status.tone ? " wbh-tone-" + status.tone : ""), title: status.detail, "data-addon-status": row.id, children: status.text }) : jsx2.jsx("span", { className: "wbh-hint", "data-addon-status": row.id, children: "\u2014" }) }),
+              jsx2.jsx("td", { children: jsx2.jsx("button", {
+                type: "button",
+                className: "wbh-btn",
+                onClick: function() {
+                  deps.openDetail(row);
+                },
+                children: t("addons_detail")
+              }) })
+            ] }, row.id);
+          }) })
+        ] }));
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-addons wbh-pad-view",
+        "data-wb-variant": props.variant,
+        children: [
+          AP.header(deps, model),
+          AP.offlineBar(jsx2, model, t),
+          AP.statsBar(jsx2, model, t),
+          AP.noticeBar(jsx2, model.notice),
+          jsx2.jsx("div", { className: "wbh-main", id: "wbh-addons-main", children: body }),
+          h2(PM.PanelHost, { h: h2, React, store: model.store })
+        ]
+      });
+    }
+    module2.exports = { addonsPad };
+  }
+});
+
+// packages/shell/client/addons-short.cjs
+var require_addons_short = __commonJS({
+  "packages/shell/client/addons-short.cjs"(exports2, module2) {
+    "use strict";
+    var CL = require_card_list();
+    var PM = require_panel_host();
+    var AM = require_addons_model();
+    var AP = require_addons_parts();
+    function addonsShort(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = AM.useAddonsModel({ jsx: jsx2, React, api: props.api, t, lang });
+      var deps = {
+        h: h2,
+        React,
+        jsx: jsx2,
+        t,
+        lang,
+        model,
+        density: "D3",
+        openDetail: function(row) {
+          var panel = AP.detailPanel({ h: h2, React, t, lang, model }, row);
+          panel.height = "half";
+          model.store.push(panel);
+        }
+      };
+      var body;
+      if (model.snap.loading) {
+        body = jsx2.jsx(CL.CardList, { h: h2, React, loading: true, items: [], skeletonCount: 3, density: "D3", empty: "" });
+      } else if (model.snap.error) {
+        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
+          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.snap.error }),
+          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
+        ] });
+      } else {
+        body = jsx2.jsx(CL.CardList, {
+          h: h2,
+          React,
+          density: "D3",
+          items: model.visible,
+          keyOf: function(item) {
+            return item.id;
+          },
+          renderItem: AP.cardRenderer(deps),
+          empty: model.list.length ? t("addons_no_match") : t("plugins_no_source")
+        });
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-addons wbh-short",
+        "data-wb-variant": props.variant,
+        children: [
+          AP.header(deps, model),
+          AP.noticeBar(jsx2, model.notice),
+          jsx2.jsx("div", { className: "wbh-main", id: "wbh-addons-main", children: body }),
+          h2(PM.PanelHost, { h: h2, React, store: model.store })
+        ]
+      });
+    }
+    module2.exports = { addonsShort };
+  }
+});
+
+// packages/shell/client/settings-wide.cjs
+var require_settings_wide = __commonJS({
+  "packages/shell/client/settings-wide.cjs"(exports2, module2) {
+    "use strict";
+    var HostPages2 = require_host_pages();
+    function settingsWide(props) {
+      return HostPages2.configPage(props);
+    }
+    module2.exports = { settingsWide };
+  }
+});
+
+// packages/shell/client/settings-parts.cjs
+var require_settings_parts = __commonJS({
+  "packages/shell/client/settings-parts.cjs"(exports2, module2) {
+    "use strict";
+    var SF = require_section_fold();
+    var DomainsMod = require_host_config_domains();
+    var COPY = DomainsMod.COPY;
+    function row(jsx2, entry, onOpen) {
+      return jsx2.jsxs("button", {
+        type: "button",
+        className: "wbh-set-row",
+        "data-set-key": entry.key,
+        onClick: function() {
+          onOpen(entry);
+        },
+        children: [
+          jsx2.jsxs("span", { className: "wbh-set-row-main", children: [
+            jsx2.jsx("span", { className: "wbh-set-row-title", children: entry.label }),
+            entry.hint ? jsx2.jsx("span", { className: "wbh-set-row-sub", children: entry.hint }) : null,
+            entry.meta ? jsx2.jsx("span", { className: "wbh-set-row-meta", children: entry.meta }) : null
+          ] }),
+          entry.badge ? jsx2.jsx("span", { className: "wbh-badge", "aria-hidden": "true", children: String(entry.badge) }) : null,
+          jsx2.jsx("span", { className: "wbh-set-arrow", "aria-hidden": "true", children: "\u203A" })
+        ]
+      });
+    }
+    function directory(jsx2, React, groups, opts) {
+      var fold = SF.createSectionFold(React);
+      var onOpen = opts.onOpen;
+      return jsx2.jsx("div", { className: "wbh-set-dir" }, groups.map(function(group, index) {
+        return jsx2.jsx(fold.SectionFold, {
+          key: group.key,
+          id: group.key,
+          title: group.title,
+          count: group.entries.length,
+          storageKey: "config",
+          strategy: "never",
+          defaultOpen: opts.defaultOpen === "first" ? index === 0 : true,
+          react: React,
+          children: jsx2.jsx(
+            "div",
+            { className: "wbh-set-list" },
+            group.entries.map(function(entry) {
+              return row(jsx2, entry, onOpen);
+            })
+          )
+        });
+      }));
+    }
+    function DomainPaneView(props) {
+      var React = props.React;
+      var jsx2 = props.jsx;
+      var lang = props.lang || "zh";
+      var copy = COPY[lang === "en" ? "en" : "zh"];
+      var st = React.useState({ data: null, busy: false, toast: "" });
+      var state = st[0], setState = st[1];
+      function load() {
+        props.call("wb.configCenterGet", { domain: props.domain }).then(function(reply) {
+          var body = reply && reply.result !== void 0 ? reply.result : reply;
+          setState(function(prev) {
+            return Object.assign({}, prev, { data: body });
+          });
+        }).catch(function(e) {
+          setState(function(prev) {
+            return Object.assign({}, prev, { data: { error: String(e.message || e) } });
+          });
+        });
+      }
+      React.useEffect(function() {
+        load();
+      }, [props.domain]);
+      function mutate(action, args) {
+        setState(function(prev) {
+          return Object.assign({}, prev, { busy: true });
+        });
+        return props.call(action, Object.assign({ domain: props.domain }, args)).then(function(reply) {
+          var body = reply && reply.result !== void 0 ? reply.result : reply;
+          setState(function(prev) {
+            return Object.assign({}, prev, { data: body, busy: false, toast: copy.saved });
+          });
+        }).catch(function(e) {
+          setState(function(prev) {
+            return Object.assign({}, prev, { busy: false, toast: String(e.message || e) });
+          });
+        });
+      }
+      var pane = DomainsMod.domainPane({
+        t: copy,
+        lang,
+        busy: state.busy,
+        data: state.data,
+        resetDefault: copy.save,
+        schemeNone: copy.schemeDefault,
+        schemeDefaultHint: "",
+        schemeSyncedHint: "",
+        schemeConfirmDelete: "",
+        schemeFromDefault: "",
+        onSave: function(key, value) {
+          var values = {};
+          values[key] = value;
+          return mutate("wb.configCenterSet", { values });
+        },
+        onReset: function(key) {
+          return mutate("wb.configCenterReset", { keys: [key] });
+        },
+        onScheme: function(verb, args) {
+          return mutate("wb.configCenterScheme" + verb, args);
+        }
+      });
+      return jsx2.jsxs("div", { className: "wbh-settings-pane" }, [
+        pane,
+        state.toast ? jsx2.jsx("div", { className: "wbh-note", role: "status", children: state.toast }) : null
+      ]);
+    }
+    module2.exports = {
+      directory,
+      row,
+      DomainPaneView
+    };
+  }
+});
+
+// packages/shell/client/backup-flow.cjs
+var require_backup_flow = __commonJS({
+  "packages/shell/client/backup-flow.cjs"(exports2, module2) {
+    "use strict";
+    var steps = require_stepper();
+    var SB = require_sticky_bar();
+    var pickTitle2 = require_title_text().pickTitle;
+    var FORMATS = ["zip", "json", "csv", "txt"];
+    var POLICY = "newest";
+    function tablesOf(addons, lang) {
+      var out = [];
+      (addons || []).filter(function(a) {
+        return a && a.backup && a.backup.export;
+      }).forEach(function(a) {
+        var defs = a.tableDefs || (a.tables || []).map(function(name) {
+          return { name };
+        });
+        defs.forEach(function(def) {
+          var persistence = def.persistence === "persistent" || def.persistence === "ephemeral" ? def.persistence : "undeclared";
+          var embedded = def.backupKey === null;
+          if (persistence !== "persistent" || embedded) return;
+          out.push({
+            ref: a.id + "." + def.name,
+            module: pickTitle2(a.title, lang) || a.id,
+            label: def.label || def.name
+          });
+        });
+      });
+      return out;
+    }
+    function BackupFlow(props) {
+      var React = props.React;
+      var jsx2 = props.jsx;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var addons = props.addons || [];
+      var tables = tablesOf(addons, lang);
+      var modules = [];
+      var byModule = {};
+      tables.forEach(function(item) {
+        if (!byModule[item.module]) {
+          byModule[item.module] = [];
+          modules.push(item.module);
+        }
+        byModule[item.module].push(item);
+      });
+      var st = React.useState({
+        step: 0,
+        maxVisited: 0,
+        mode: props.initialMode || "export",
+        format: "zip",
+        chosen: {},
+        file: null,
+        busy: false,
+        msg: null,
+        receipt: null
+      });
+      var state = st[0], setState = st[1];
+      function patch(next) {
+        setState(function(prev) {
+          return Object.assign({}, prev, next);
+        });
+      }
+      var chosen = tables.filter(function(item) {
+        return state.chosen[item.ref] !== void 0 ? state.chosen[item.ref] : true;
+      });
+      var chosenRefs = chosen.map(function(item) {
+        return item.ref;
+      });
+      function toggle(ref) {
+        var next = Object.assign({}, state.chosen);
+        var current = state.chosen[ref] !== void 0 ? state.chosen[ref] : true;
+        next[ref] = !current;
+        patch({ chosen: next });
+      }
+      function selectAll(flag) {
+        var next = {};
+        tables.forEach(function(item) {
+          next[item.ref] = flag;
+        });
+        patch({ chosen: next });
+      }
+      function go(step) {
+        patch({ step, maxVisited: Math.max(state.maxVisited, step) });
+      }
+      function runExport() {
+        if (!chosenRefs.length) {
+          patch({ msg: { kind: "error", text: t("backup_export_pick_tables") } });
+          return;
+        }
+        patch({ busy: true, msg: null });
+        var url = "/workbench/api/backup/export?tables=" + chosenRefs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(state.format);
+        fetch(url).then(function(r) {
+          if (!r.ok) {
+            return r.json().catch(function() {
+              return {};
+            }).then(function(j) {
+              throw new Error(j && j.error || "HTTP " + r.status);
+            });
+          }
+          var hit = /filename="?([^";]+)"?/.exec(r.headers.get("content-disposition") || "");
+          var name = hit ? hit[1] : "dsh-workbench-export." + state.format;
+          return r.blob().then(function(blob) {
+            var href = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = href;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function() {
+              URL.revokeObjectURL(href);
+            }, 1500);
+            var moduleCount = modules.filter(function(name2) {
+              return byModule[name2].some(function(item) {
+                return chosenRefs.indexOf(item.ref) >= 0;
+              });
+            }).length;
+            return { format: state.format, filename: name, size: blob.size, rows: chosen.length, moduleCount };
+          });
+        }).then(function(receipt2) {
+          patch({ busy: false, receipt: receipt2, step: 3, maxVisited: 3, msg: { kind: "ok", text: t("backup_flow_export_started") } });
+        }).catch(function(e) {
+          patch({ busy: false, msg: { kind: "error", text: t("backup_export_failed") + "\uFF1A" + String(e && e.message || e) } });
+        });
+      }
+      function runImport() {
+        if (!state.file) {
+          patch({ msg: { kind: "error", text: t("backup_flow_need_file") } });
+          return;
+        }
+        patch({ busy: true, msg: null });
+        var policyMap = {};
+        tables.forEach(function(item) {
+          policyMap[item.ref] = POLICY;
+        });
+        fetch("/workbench/api/backup/import", {
+          method: "POST",
+          headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) },
+          body: state.file
+        }).then(function(r) {
+          if (r.status === 422) {
+            return r.json().catch(function() {
+              return {};
+            }).then(function() {
+              return { ok: false, incompatible: true };
+            });
+          }
+          return r.json().catch(function() {
+            return null;
+          }).then(function(j) {
+            if (!r.ok) throw new Error(j && j.error || "HTTP " + r.status);
+            if (!j) throw new Error(t("backup_invalid"));
+            return j;
+          });
+        }).then(function(report) {
+          if (report && report.incompatible) {
+            patch({ busy: false, msg: { kind: "error", text: t("backup_incompatible") } });
+            return;
+          }
+          patch({ busy: false, receipt: report, step: 3, maxVisited: 3, msg: { kind: report && report.ok ? "ok" : "error", text: report && report.ok ? t("backup_flow_import_ok") : t("backup_import_result") } });
+        }).catch(function(e) {
+          var text = String(e && e.message || e);
+          if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
+          patch({ busy: false, msg: { kind: "error", text: t("backup_import_failed") + "\uFF1A" + text } });
+        });
+      }
+      var stepList = [
+        { key: "scope", label: t("backup_flow_step_scope") },
+        { key: "check", label: t("backup_flow_step_check") },
+        { key: "run", label: t("backup_flow_step_run") },
+        { key: "done", label: t("backup_flow_step_done") }
+      ];
+      var scopeBody = state.mode === "export" ? jsx2.jsxs("div", { className: "wbh-flow-scope", children: [
+        jsx2.jsxs("div", { className: "wbh-flow-row", children: [
+          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: function() {
+            selectAll(true);
+          }, children: t("backup_select_all") }),
+          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: function() {
+            selectAll(false);
+          }, children: t("backup_select_none") }),
+          jsx2.jsx("span", { className: "wbh-grow" }),
+          jsx2.jsx("span", { className: "wbh-hint", children: String(chosenRefs.length) + "/" + String(tables.length) })
+        ] }),
+        jsx2.jsx(
+          "div",
+          { className: "wbh-flow-group", children: jsx2.jsx("label", { className: "wbh-flow-label", children: t("backup_export_format") }) },
+          jsx2.jsx("div", { className: "wbh-chips", children: FORMATS.map(function(fmt) {
+            return jsx2.jsx("button", {
+              key: fmt,
+              type: "button",
+              className: "wbh-chip-btn" + (state.format === fmt ? " on" : ""),
+              "aria-pressed": state.format === fmt ? "true" : "false",
+              onClick: function() {
+                patch({ format: fmt });
+              }
+            }, fmt);
+          }) })
+        ),
+        modules.map(function(name) {
+          return jsx2.jsxs("div", { className: "wbh-flow-group", key: name, children: [
+            jsx2.jsx("div", { className: "wbh-flow-head", children: name }),
+            byModule[name].map(function(item) {
+              var on = state.chosen[item.ref] !== void 0 ? state.chosen[item.ref] : true;
+              return jsx2.jsx("label", { className: "wbh-filter-row", children: [
+                jsx2.jsx("input", {
+                  type: "checkbox",
+                  checked: on,
+                  onChange: function() {
+                    toggle(item.ref);
+                  },
+                  "aria-label": item.module + " " + item.label
+                }),
+                jsx2.jsx("span", { className: "wbh-grow", children: item.label }),
+                jsx2.jsx("span", { className: "wbh-hint wbh-mono", children: item.ref })
+              ] });
+            })
+          ] });
+        })
+      ] }) : jsx2.jsxs("div", { className: "wbh-flow-scope", children: [
+        jsx2.jsx("div", { className: "wbh-note", children: t("backup_flow_import_scope") }),
+        jsx2.jsx("label", { className: "wbh-flow-group", children: [
+          jsx2.jsx("span", { className: "wbh-flow-label", children: t("backup_import_drop") }),
+          jsx2.jsx("input", {
+            type: "file",
+            accept: ".zip",
+            className: "wbh-input",
+            onChange: function(e) {
+              var file = e.target.files && e.target.files[0];
+              e.target.value = "";
+              patch({ file: file || null, msg: null });
+            }
+          })
+        ] }),
+        state.file ? jsx2.jsx("div", { className: "wbh-kv-row", children: [
+          jsx2.jsx("span", { className: "wbh-kv-name", children: state.file.name }),
+          jsx2.jsx("span", { className: "wbh-kv-value", children: String(Math.round(state.file.size / 1024)) + " KB" })
+        ] }) : null
+      ] });
+      var checkBody = jsx2.jsxs("div", { className: "wbh-flow-check", children: [
+        jsx2.jsx("div", { className: "wbh-kv", children: state.mode === "export" ? jsx2.jsxs(React.Fragment, null, [
+          jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_step_scope") }), jsx2.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_check_tables").replace("{n}", String(chosenRefs.length)).replace("{m}", String(modules.length)).replace("{fmt}", state.format) })] }),
+          jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_est") }), jsx2.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_est_unknown") })] })
+        ]) : jsx2.jsxs(React.Fragment, null, [
+          jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_step_scope") }), jsx2.jsx("span", { className: "wbh-kv-value", children: state.file ? state.file.name : t("backup_flow_need_file") })] }),
+          jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_est") }), jsx2.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_est_unknown") })] })
+        ]) }),
+        jsx2.jsx("div", { className: "wbh-note", role: "status", children: t("backup_flow_local_check") })
+      ] });
+      var runBody = jsx2.jsxs("div", { className: "wbh-flow-run", children: [
+        state.mode === "export" ? jsx2.jsx("button", { type: "button", className: "wbh-btn primary", disabled: state.busy, onClick: runExport, children: state.busy ? t("backup_flow_running") : t("backup_flow_run_export") }) : jsx2.jsx("button", { type: "button", className: "wbh-btn primary", disabled: state.busy || !state.file, onClick: runImport, children: state.busy ? t("backup_flow_running") : t("backup_flow_run_import") }),
+        state.msg ? jsx2.jsx("div", { className: "wbh-note wbh-note-" + (state.msg.kind === "ok" ? "ok" : "error"), role: "alert", children: state.msg.text }) : null
+      ] });
+      var receipt = state.receipt;
+      var doneBody = jsx2.jsxs("div", { className: "wbh-flow-done", children: [
+        jsx2.jsx("div", { className: "wbh-note wbh-note-ok", role: "status", children: state.msg && state.msg.text ? state.msg.text : t("backup_flow_close") }),
+        receipt && state.mode === "export" ? jsx2.jsx("div", { className: "wbh-kv", children: [
+          jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: "file" }), jsx2.jsx("span", { className: "wbh-kv-value wbh-mono", children: receipt.filename })] }),
+          jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_est") }), jsx2.jsx("span", { className: "wbh-kv-value", children: String(Math.round((receipt.size || 0) / 1024)) + " KB" })] }),
+          jsx2.jsx("div", { className: "wbh-kv-row", children: [jsx2.jsx("span", { className: "wbh-kv-name", children: t("backup_flow_step_scope") }), jsx2.jsx("span", { className: "wbh-kv-value", children: t("backup_flow_check_tables").replace("{n}", String(receipt.rows || 0)).replace("{m}", String(receipt.moduleCount || 0)).replace("{fmt}", receipt.format || "") })] })
+        ] }) : null,
+        receipt && state.mode === "import" && Array.isArray(receipt.tables) ? jsx2.jsx("div", { className: "wbh-table-wrap", children: jsx2.jsxs("table", { className: "wbh-table", children: [
+          jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [jsx2.jsx("th", { children: "table" }), jsx2.jsx("th", { children: t("backup_imported") })] }) }),
+          jsx2.jsx("tbody", { children: receipt.tables.map(function(row) {
+            return jsx2.jsx("tr", { children: [
+              jsx2.jsx("td", { className: "wbh-mono", children: String(row && row.id || "") }),
+              jsx2.jsx("td", { children: String(row && row.imported || 0) })
+            ] }, String(row && row.id || Math.random()));
+          }) })
+        ] }) }) : null
+      ] });
+      var bodies = [scopeBody, checkBody, runBody, doneBody];
+      var disabled = state.busy;
+      var bar = SB.StickyBar({
+        h: jsx2.jsx,
+        React,
+        flow: "inline",
+        actions: state.step === 0 ? [{ key: "next", label: t("backup_flow_step_check"), primary: true, onClick: function() {
+          go(1);
+        } }] : state.step === 1 ? [
+          { key: "back", label: t("backup_flow_retry"), onClick: function() {
+            go(0);
+          } },
+          { key: "next", label: t("backup_flow_step_run"), primary: true, onClick: function() {
+            go(2);
+          } }
+        ] : state.step === 2 ? [{ key: "back", label: t("backup_flow_retry"), onClick: function() {
+          go(1);
+        } }] : [{ key: "done", label: t("backup_flow_close"), primary: true, onClick: function() {
+          if (props.close) props.close();
+        } }]
+      });
+      return jsx2.jsxs("div", { className: "wbh-flow", children: [
+        steps.Steps({ h: jsx2.jsx, steps: stepList, current: state.step, maxVisited: state.maxVisited, disabled, label: t("backup_flow_title") }),
+        jsx2.jsx("div", { className: "wbh-flow-mode", role: "radiogroup", "aria-label": t("backup_flow_title"), children: [
+          ["export", t("backup_flow_mode_export")],
+          ["import", t("backup_flow_mode_import")]
+        ].map(function(pair) {
+          var on = state.mode === pair[0];
+          return jsx2.jsx("button", {
+            key: pair[0],
+            type: "button",
+            role: "radio",
+            "aria-checked": on ? "true" : "false",
+            className: "wbh-chip-btn" + (on ? " on" : ""),
+            onClick: function() {
+              if (on) return;
+              patch({ mode: pair[0], step: 0, maxVisited: 0, msg: null, receipt: null });
+            }
+          }, pair[1]);
+        }) }),
+        jsx2.jsx("div", { className: "wbh-flow-body", children: bodies[state.step] }),
+        bar
+      ] });
+    }
+    module2.exports = { BackupFlow, tablesOf };
+  }
+});
+
+// packages/shell/client/settings-model.cjs
+var require_settings_model = __commonJS({
+  "packages/shell/client/settings-model.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var PM = require_panel_host();
+    var HostPages2 = require_host_pages();
+    var DomainsMod = require_host_config_domains();
+    var pickTitle2 = require_title_text().pickTitle;
+    var SettingsParts = require_settings_parts();
+    var HOST_KEY = DomainsMod.HOST_KEY;
+    function unwrap(reply, action) {
+      if (reply && reply.ok === false) throw new Error(reply.error || action || "request failed");
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
+    function readConfig(call, action, args) {
+      return call(action, args).then(function(reply) {
+        var body = unwrap(reply, action);
+        if (!body || !body.values) throw new Error("config_read_error");
+        return Object.assign({ ready: true, items: [], overrides: {}, schemes: [] }, body);
+      });
+    }
+    function readDomains(call) {
+      return call("wb.configCenterDomains", {}).then(function(body) {
+        return body && body.domains || [];
+      });
+    }
+    function useSettingsModel(props) {
+      var api = props.api;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var addons = props.addons || [];
+      var jsx2 = props.jsx;
+      var call = HostPages2.hostApi(api).call;
+      var hostS = React.useState({ ready: false, items: [], values: {}, overrides: {}, error: "" });
+      var hostState = hostS[0], setHostState = hostS[1];
+      var busyS = React.useState(false);
+      var busy = busyS[0], setBusy = busyS[1];
+      var toastS = React.useState("");
+      var toast = toastS[0], setToast = toastS[1];
+      var domS = React.useState(null);
+      var domains = domS[0], setDomains = domS[1];
+      var errS = React.useState("");
+      var error = errS[0], setError = errS[1];
+      var deps = { jsx: jsx2, React, t, lang, addons, api };
+      var storeRef = React.useRef(null);
+      if (!storeRef.current) storeRef.current = PM.createStore();
+      function loadHost() {
+        Promise.all([
+          readConfig(call, "wb.configGet", {}),
+          // 自动化候选 action：取不到就退化成空列表，不阻塞保存。
+          call("host.automation.actionCatalog", {}).then(function(reply) {
+            var body = unwrap(reply, "host.automation.actionCatalog");
+            var items = (body && Array.isArray(body.items) ? body.items : []).map(function(row) {
+              return { name: String(row.name || ""), domain: String(row.domain || ""), description: String(row.description || "") };
+            }).filter(function(row) {
+              return row.name;
+            });
+            return items;
+          }).catch(function() {
+            return [];
+          })
+        ]).then(function(both) {
+          setHostState(Object.assign({}, both[0], { actionOptions: both[1] }));
+        }).catch(function(e) {
+          setHostState({ ready: true, error: String(e.message || e) });
+        });
+      }
+      React.useEffect(function() {
+        loadHost();
+        readDomains(call).then(function(list) {
+          setDomains(list);
+        }).catch(function(e) {
+          setDomains([]);
+          setError(String(e.message || e));
+        });
+      }, []);
+      function mutateHost(action, args) {
+        setBusy(true);
+        return readConfig(call, action, args).then(function(next) {
+          setHostState(Object.assign({}, next, { actionOptions: hostState.actionOptions }));
+          setToast(t("config_saved"));
+        }).catch(function(e) {
+          setToast(String(e.message || e));
+        }).finally(function() {
+          setBusy(false);
+        });
+      }
+      var hostView = {
+        state: hostState,
+        busy,
+        onSave: function(id, value) {
+          var values = {};
+          values[id] = value;
+          return mutateHost("wb.configSet", { values });
+        },
+        onReset: function(id) {
+          return mutateHost("wb.configReset", { ids: [id] });
+        },
+        onScheme: function(verb, args) {
+          return mutateHost("wb.configScheme" + verb, args);
+        }
+      };
+      var entries = [];
+      entries.push({
+        key: HOST_KEY,
+        host: true,
+        label: t("config_host"),
+        hint: t("config_host_hint"),
+        meta: hostState.ready && !hostState.error && hostState.scheme ? hostState.scheme.name : "",
+        badge: hostState.overrides ? Object.keys(hostState.overrides).length : 0
+      });
+      (domains || []).forEach(function(item) {
+        entries.push({
+          key: item.domain,
+          host: false,
+          label: String(item.domain || "").replace(/^wb-addon-/, ""),
+          hint: item.domain,
+          meta: item.activeSchemeName || t("config_scheme_default"),
+          badge: item.overrideCount || 0
+        });
+      });
+      function openDomain(entry) {
+        storeRef.current.push({
+          id: "config:" + entry.key,
+          kind: "full",
+          title: entry.host ? t("config_host") : pickTitle2(entry.label, lang) || entry.key,
+          subtitle: entry.host ? t("config_host_hint") : String(entry.key),
+          render: function(ctx) {
+            if (entry.host) {
+              return jsx2.jsx("div", { className: "wbh-settings-pane", children: HostPages2.hostConfigPane(deps, hostView) });
+            }
+            return jsx2.jsx(SettingsParts.DomainPaneView, {
+              React,
+              jsx: jsx2,
+              t,
+              lang,
+              domain: entry.key,
+              call,
+              close: ctx && ctx.close
+            });
+          }
+        });
+      }
+      function openBackup(initialMode) {
+        var BackupFlow = require_backup_flow().BackupFlow;
+        storeRef.current.push({
+          id: "config:backup",
+          kind: "full",
+          title: t("backup_flow_title"),
+          render: function(ctx) {
+            return jsx2.jsx(BackupFlow, {
+              React,
+              jsx: jsx2,
+              h: jsx2.jsx,
+              t,
+              lang,
+              addons,
+              initialMode: initialMode || "export",
+              close: ctx && ctx.close
+            });
+          }
+        });
+      }
+      return {
+        store: storeRef.current,
+        deps,
+        entries,
+        hostView,
+        hostState,
+        busy,
+        toast,
+        toastSet: setToast,
+        error,
+        domains: domains || [],
+        reload: function() {
+          loadHost();
+          readDomains(call).then(setDomains).catch(function() {
+          });
+        },
+        call,
+        openDomain,
+        openBackup
+      };
+    }
+    module2.exports = {
+      useSettingsModel,
+      HOST_KEY,
+      readConfig,
+      unwrap
+    };
+  }
+});
+
+// packages/shell/client/settings-narrow.cjs
+var require_settings_narrow = __commonJS({
+  "packages/shell/client/settings-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var HP = require_home_parts();
+    var SM = require_settings_model();
+    var SP = require_settings_parts();
+    function settingsNarrow(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons });
+      var domains = model.entries.filter(function(entry) {
+        return !entry.host;
+      });
+      var hostEntry = model.entries.filter(function(entry) {
+        return entry.host;
+      });
+      var backupEntry = { key: "backup", label: t("config_backup_entry"), hint: t("config_backup_entry_hint") };
+      var groups = [
+        { key: "backup", title: t("config_backup_group"), entries: [backupEntry] },
+        { key: "plugins", title: t("config_plugins_group"), entries: domains },
+        { key: "host", title: t("config_host"), entries: hostEntry }
+      ];
+      function onOpen(entry) {
+        if (entry.key === "backup") {
+          model.openBackup("export");
+          return;
+        }
+        model.openDomain(entry);
+      }
+      var body;
+      if (model.error && !model.entries.length) {
+        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
+          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.error }),
+          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
+        ] });
+      } else {
+        body = jsx2.jsxs(React.Fragment, null, [
+          SP.directory(jsx2, React, groups, { onOpen, defaultOpen: "first" }),
+          domains.length ? null : jsx2.jsxs("div", { className: "wbh-empty-note", children: [
+            jsx2.jsx("div", { className: "wbh-set-row-title", children: t("config_empty_title") }),
+            jsx2.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") }),
+            jsx2.jsx("button", {
+              type: "button",
+              className: "wbh-btn",
+              onClick: function() {
+                if (props.go) props.go("addons");
+              },
+              children: t("tab_addons")
+            })
+          ] })
+        ]);
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-settings",
+        "data-wb-variant": props.variant,
+        children: [
+          HP.topBar(h2, {
+            title: t("tab_config"),
+            subtitle: t("config_desc"),
+            lang,
+            actions: [{
+              key: "backup",
+              label: t("config_backup_entry"),
+              icon: "download",
+              primary: true,
+              onPress: function() {
+                model.openBackup("export");
+              }
+            }]
+          }),
+          jsx2.jsx("div", { className: "wbh-main", children: body }),
+          h2(PM.PanelHost, { h: h2, React, store: model.store })
+        ]
+      });
+    }
+    module2.exports = { settingsNarrow };
+  }
+});
+
+// packages/shell/client/settings-compact.cjs
+var require_settings_compact = __commonJS({
+  "packages/shell/client/settings-compact.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var HP = require_home_parts();
+    var SM = require_settings_model();
+    var SP = require_settings_parts();
+    function settingsCompact(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons });
+      var domains = model.entries.filter(function(entry) {
+        return !entry.host;
+      });
+      var hostEntry = model.entries.filter(function(entry) {
+        return entry.host;
+      });
+      function slim(entry) {
+        return { key: entry.key, label: entry.label, meta: entry.meta, badge: entry.badge };
+      }
+      var common2 = hostEntry.map(slim);
+      common2.push({ key: "backup", label: t("config_backup_entry"), meta: t("config_backup_entry_hint") });
+      var groups = [
+        { key: "common", title: t("config_backup_group"), entries: common2 },
+        { key: "plugins", title: t("config_plugins_group"), entries: domains.map(slim) }
+      ];
+      function onOpen(entry) {
+        if (entry.key === "backup") {
+          model.openBackup("export");
+          return;
+        }
+        model.openDomain(entry);
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-settings",
+        "data-wb-variant": props.variant,
+        children: [
+          HP.topBar(h2, {
+            title: t("tab_config"),
+            subtitle: t("config_desc"),
+            lang,
+            actions: [{
+              key: "backup",
+              label: t("config_backup_entry"),
+              icon: "download",
+              primary: true,
+              onPress: function() {
+                model.openBackup("export");
+              }
+            }]
+          }),
+          jsx2.jsxs("div", { className: "wbh-main", children: [
+            model.error ? jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.error }) : null,
+            SP.directory(jsx2, React, groups, { onOpen, defaultOpen: "all" }),
+            domains.length ? null : jsx2.jsxs("div", { className: "wbh-empty-note", children: [
+              jsx2.jsx("div", { className: "wbh-set-row-title", children: t("config_empty_title") }),
+              jsx2.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") }),
+              jsx2.jsx("button", {
+                type: "button",
+                className: "wbh-btn",
+                onClick: function() {
+                  if (props.go) props.go("addons");
+                },
+                children: t("tab_addons")
+              })
+            ] })
+          ] }),
+          h2(PM.PanelHost, { h: h2, React, store: model.store })
+        ]
+      });
+    }
+    module2.exports = { settingsCompact };
+  }
+});
+
+// packages/addons/lib/scroll-strip.cjs
+var require_scroll_strip = __commonJS({
+  "packages/addons/lib/scroll-strip.cjs"(exports2, module2) {
+    "use strict";
+    var STYLES = [
+      ".wbstrip{position:relative;min-width:0}",
+      ".wbstrip-inner{display:flex;gap:6px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px 0;overscroll-behavior-x:contain}",
+      ".wbstrip-inner::-webkit-scrollbar{display:none}",
+      ".wbstrip-inner>*{flex:none}",
+      // 吸附：只在显式传 snap 时生效（分段切换要「一屏一段」，日期条则是自由滑）。
+      ".wbstrip[data-snap=1] .wbstrip-inner{scroll-snap-type:x proximity}",
+      ".wbstrip[data-snap=1] .wbstrip-chip,.wbstrip[data-snap=1] .wbstrip-group{scroll-snap-align:start}",
+      ".wbstrip[data-edge=start] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px)}",
+      ".wbstrip[data-edge=end] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to left,transparent,currentColor 18px)}",
+      ".wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px,currentColor calc(100% - 18px),transparent)}",
+      ".wbstrip-inner:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent);border-radius:8px}",
+      // 分组：组名是弱化小字，chips 跟在后面；组与组之间用一条竖线断开，不靠间距猜。
+      ".wbstrip-group{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbstrip-group+.wbstrip-group{padding-left:8px;border-left:1px solid var(--wb-line)}",
+      ".wbstrip-group-label{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
+      // chip：视觉 28px、命中 40px（§7 命中区），选中态用强调色描边而不是整块填色。
+      ".wbstrip-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+      '.wbstrip-chip::after{content:"";position:absolute;inset:-6px -2px;border-radius:999px}',
+      ".wbstrip-chip:hover,.wbstrip-chip:focus-visible{border-color:var(--wb-border);outline:0}",
+      ".wbstrip-chip[data-active=1]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}",
+      ".wbstrip-chip[disabled]{opacity:.5;cursor:default}",
+      "@media (prefers-reduced-motion: reduce){.wbstrip-inner{scroll-behavior:auto}}"
+    ].join("\n");
+    function wheelDelta(input) {
+      var deltaX = Number(input && input.deltaX) || 0;
+      var deltaY = Number(input && input.deltaY) || 0;
+      if (Math.abs(deltaX) >= Math.abs(deltaY)) return deltaX;
+      return deltaY;
+    }
+    function edgeState(input) {
+      var scrollLeft = Number(input && input.scrollLeft) || 0;
+      var scrollWidth = Number(input && input.scrollWidth) || 0;
+      var clientWidth = Number(input && input.clientWidth) || 0;
+      var overflow = scrollWidth - clientWidth > 1;
+      if (!overflow) return { scrollable: false, edge: "none" };
+      var atStart = scrollLeft <= 1;
+      var atEnd = scrollLeft + clientWidth >= scrollWidth - 1;
+      if (atStart && atEnd) return { scrollable: false, edge: "none" };
+      if (atStart) return { scrollable: true, edge: "end" };
+      if (atEnd) return { scrollable: true, edge: "start" };
+      return { scrollable: true, edge: "both" };
+    }
+    function Chip(props) {
+      var h2 = props.h;
+      var label = props.children !== void 0 ? props.children : props.label;
+      return h2("button", {
+        type: "button",
+        className: "wbstrip-chip" + (props.className ? " " + props.className : ""),
+        "data-active": props.active ? "1" : "0",
+        role: props.role,
+        "aria-pressed": props.role ? void 0 : props.active ? "true" : "false",
+        "aria-selected": props.role === "tab" ? props.active ? "true" : "false" : void 0,
+        disabled: props.disabled ? true : void 0,
+        onClick: props.onClick
+      }, label);
+    }
+    function ScrollStrip(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var state = React.useState("none");
+      var edge = state[0];
+      var setEdge = state[1];
+      function refresh() {
+        var node = ref.current;
+        if (!node) return;
+        var next = edgeState({ scrollLeft: node.scrollLeft, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth });
+        setEdge(next.edge);
+      }
+      React.useEffect(function() {
+        refresh();
+        var node = ref.current;
+        if (!node) return void 0;
+        node.addEventListener("scroll", refresh, { passive: true });
+        var observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(refresh) : null;
+        if (observer) observer.observe(node);
+        return function() {
+          node.removeEventListener("scroll", refresh);
+          if (observer) observer.disconnect();
+        };
+      }, []);
+      function onWheel(event) {
+        var node = ref.current;
+        if (!node) return;
+        var delta = wheelDelta({ deltaX: event.deltaX, deltaY: event.deltaY });
+        if (!delta) return;
+        var max = node.scrollWidth - node.clientWidth;
+        if (max <= 0) return;
+        event.preventDefault();
+        node.scrollLeft = Math.max(0, Math.min(max, node.scrollLeft + delta));
+      }
+      function onKeyDown(event) {
+        var node = ref.current;
+        if (!node) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        node.scrollLeft += event.key === "ArrowLeft" ? -120 : 120;
+      }
+      var groups = Array.isArray(props.groups) ? props.groups : [];
+      var content = groups.length ? groups.map(function(group, groupIndex) {
+        var key = String(group && group.key || groupIndex);
+        var items = group && Array.isArray(group.items) ? group.items : [];
+        return h2("div", { className: "wbstrip-group", key: "g-" + key, "data-group": key }, [
+          group && group.label ? h2("span", { className: "wbstrip-group-label", key: "label" }, group.label) : null
+        ].concat(items.map(function(item, index) {
+          var chip = typeof item === "object" && item ? item : { label: String(item) };
+          return h2(Chip, {
+            key: chip.key || String(index),
+            h: h2,
+            label: chip.label,
+            active: chip.active || props.activeKey !== void 0 && chip.key === props.activeKey,
+            role: chip.role || props.chipRole,
+            disabled: chip.disabled,
+            onClick: chip.onClick || (typeof props.onSelect === "function" ? function() {
+              props.onSelect(chip.key, chip);
+            } : void 0)
+          });
+        })));
+      }) : props.children;
+      return h2("div", {
+        className: "wbstrip" + (props.className ? " " + props.className : ""),
+        "data-edge": props.edge === false ? "none" : edge,
+        "data-snap": props.snap ? "1" : void 0
+      }, [
+        h2("div", {
+          className: "wbstrip-inner",
+          key: "inner",
+          ref,
+          tabIndex: 0,
+          role: props.role || "group",
+          "aria-label": props.label,
+          onWheel,
+          onKeyDown
+        }, content)
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      wheelDelta,
+      edgeState,
+      Chip,
+      ScrollStrip
+    };
+  }
+});
+
+// packages/shell/client/settings-pad.cjs
+var require_settings_pad = __commonJS({
+  "packages/shell/client/settings-pad.cjs"(exports2, module2) {
+    "use strict";
+    var SS = require_scroll_strip();
+    var PM = require_panel_host();
+    var HostPages2 = require_host_pages();
+    var HP = require_home_parts();
+    var SM = require_settings_model();
+    var SP = require_settings_parts();
+    function settingsPad(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons });
+      var sel = React.useState(model.entries.length ? model.entries[0].key : "");
+      var selected = sel[0], setSelected = sel[1];
+      var items = model.entries.map(function(entry) {
+        return {
+          key: entry.key,
+          label: entry.label,
+          active: entry.key === selected,
+          onClick: function() {
+            setSelected(entry.key);
+          }
+        };
+      });
+      var current = model.entries.filter(function(entry) {
+        return entry.key === selected;
+      })[0] || model.entries[0] || null;
+      var detail;
+      if (!current) {
+        detail = jsx2.jsxs("div", { className: "wbh-empty-note", children: [
+          jsx2.jsx("div", { className: "wbh-set-row-title", children: t("config_empty_title") }),
+          jsx2.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") })
+        ] });
+      } else if (current.host) {
+        detail = jsx2.jsx("div", { className: "wbh-settings-pane", children: HostPages2.hostConfigPane(model.deps, model.hostView) });
+      } else {
+        detail = jsx2.jsx(SP.DomainPaneView, {
+          key: current.key,
+          React,
+          jsx: jsx2,
+          t,
+          lang,
+          domain: current.key,
+          call: model.call
+        });
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-settings wbh-settings-pad",
+        "data-wb-variant": props.variant,
+        children: [
+          HP.topBar(h2, {
+            title: t("tab_config"),
+            subtitle: t("config_desc"),
+            lang,
+            actions: [{
+              key: "backup",
+              label: t("config_backup_entry"),
+              icon: "download",
+              primary: true,
+              onPress: function() {
+                model.openBackup("export");
+              }
+            }]
+          }),
+          SS.ScrollStrip({
+            h: jsx2.jsx,
+            React,
+            label: t("config_desc"),
+            snap: true,
+            edge: true,
+            activeKey: selected,
+            onSelect: function(key) {
+              setSelected(key);
+            },
+            groups: [{ key: "config", label: t("tab_config"), items }]
+          }),
+          jsx2.jsxs("div", { className: "wbh-main", children: [
+            model.error ? jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.error }) : null,
+            detail
+          ] }),
+          h2(PM.PanelHost, { h: h2, React, store: model.store })
+        ]
+      });
+    }
+    module2.exports = { settingsPad };
+  }
+});
+
+// packages/shell/client/theme-model.cjs
+var require_theme_model = __commonJS({
+  "packages/shell/client/theme-model.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var GROUPS = [
+      {
+        key: "colors",
+        kind: "color",
+        labelKey: "theme_colors",
+        items: ["--wb-surface", "--wb-card", "--wb-line", "--wb-border", "--wb-accent", "--wb-on-accent", "--wb-text", "--wb-muted", "--wb-ok", "--wb-warn", "--wb-danger"]
+      },
+      {
+        key: "sizes",
+        kind: "size",
+        labelKey: "theme_sizes",
+        items: ["--wb-radius-card", "--wb-radius-sm", "--wb-panel-radius", "--wb-font-body", "--wb-font-mono", "--wb-ctl-font-md"]
+      },
+      {
+        key: "controls",
+        kind: "control",
+        labelKey: "theme_controls",
+        items: ["--wb-ctl-h-sm", "--wb-ctl-h-md", "--wb-ctl-h-lg", "--wb-field-h", "--wb-btn-size-sm", "--wb-gap-block", "--wb-space-md"]
+      }
+    ];
+    function readTokens() {
+      var out = {};
+      if (typeof document === "undefined") return out;
+      var style = window.getComputedStyle(document.documentElement);
+      GROUPS.forEach(function(group) {
+        group.items.forEach(function(token) {
+          var value = (style.getPropertyValue(token) || "").trim();
+          out[token] = value;
+        });
+      });
+      return out;
+    }
+    function detectDark(doc) {
+      if (!doc) return false;
+      var root = doc.documentElement;
+      if (!root) return false;
+      if (root.getAttribute("data-theme") === "dark") return true;
+      if (root.classList && root.classList.contains("dark")) return true;
+      if (doc.querySelector('[data-theme="dark"], [data-dsh-theme="dark"]')) return true;
+      return false;
+    }
+    function useThemeModel(props) {
+      var st = React.useState(function() {
+        return { tokens: {}, dark: false, picked: null, copied: "" };
+      });
+      var state = st[0], setState = st[1];
+      function patch(next) {
+        setState(function(prev) {
+          return Object.assign({}, prev, next);
+        });
+      }
+      function reload() {
+        patch({ tokens: readTokens(), dark: detectDark(document) });
+      }
+      React.useEffect(function() {
+        reload();
+        if (typeof window !== "undefined" && window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          var onChange = function() {
+            reload();
+          };
+          if (mq.addEventListener) mq.addEventListener("change", onChange);
+          return function() {
+            if (mq.removeEventListener) mq.removeEventListener("change", onChange);
+          };
+        }
+        return void 0;
+      }, []);
+      var groups = GROUPS.map(function(group) {
+        return {
+          key: group.key,
+          kind: group.kind,
+          label: props.t && props.t(group.labelKey) || group.key,
+          items: group.items.map(function(token) {
+            return { token, value: state.tokens[token] || "", picked: state.picked === token };
+          })
+        };
+      });
+      var picked = null;
+      groups.forEach(function(group) {
+        group.items.forEach(function(item) {
+          if (item.picked) picked = item;
+        });
+      });
+      return {
+        groups,
+        dark: state.dark,
+        picked,
+        copied: state.copied,
+        reload,
+        pick: function(token) {
+          patch({ picked: state.picked === token ? null : token });
+        },
+        clearPick: function() {
+          patch({ picked: null });
+        },
+        markCopied: function(token) {
+          patch({ copied: token });
+        }
+      };
+    }
+    module2.exports = { useThemeModel, GROUPS, readTokens, detectDark };
+  }
+});
+
+// packages/shell/client/theme-parts.cjs
+var require_theme_parts = __commonJS({
+  "packages/shell/client/theme-parts.cjs"(exports2, module2) {
+    "use strict";
+    var HP = require_home_parts();
+    var SS = require_scroll_strip();
+    var SF = require_section_fold();
+    var Clipboard = require_clipboard();
+    function header(deps) {
+      var h2 = deps.h;
+      var t = deps.t;
+      return HP.topBar(h2, {
+        title: t("tab_theme"),
+        subtitle: t("theme_desc"),
+        lang: deps.lang,
+        actions: [
+          { key: "reload", label: t("theme_read_again"), icon: "more", onPress: deps.onReload },
+          { key: "compare", label: t("theme_compare"), icon: "contrast", primary: true, onPress: deps.onCompare }
+        ]
+      });
+    }
+    function previewStrip(deps) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      var cards = [
+        {
+          key: "card",
+          label: t("theme_card_sample"),
+          body: jsx2.jsxs("div", { className: "wbh-theme-mini", children: [
+            jsx2.jsx("div", { className: "wbh-theme-mini-title", children: t("theme_card_sample") }),
+            jsx2.jsx("div", { className: "wbh-theme-mini-meta", children: t("theme_value_hint") })
+          ] })
+        },
+        {
+          key: "row",
+          label: t("theme_row_sample"),
+          body: jsx2.jsxs("div", { className: "wbh-theme-mini", children: [
+            jsx2.jsx("div", { className: "wbh-theme-mini-row", children: jsx2.jsx("span", { children: t("theme_row_sample") }) }),
+            jsx2.jsx("div", { className: "wbh-theme-mini-row", children: jsx2.jsx("span", { children: t("theme_row_sample") }) })
+          ] })
+        },
+        {
+          key: "button",
+          label: t("theme_button_sample"),
+          body: jsx2.jsxs("div", { className: "wbh-theme-mini", children: [
+            jsx2.jsx("button", { type: "button", className: "wbh-btn primary", tabIndex: -1, children: t("theme_button_sample") }),
+            jsx2.jsx("button", { type: "button", className: "wbh-btn", tabIndex: -1, children: t("theme_button_sample") })
+          ] })
+        },
+        {
+          key: "badge",
+          label: t("theme_badge_sample"),
+          body: jsx2.jsxs("div", { className: "wbh-theme-mini wbh-badges", children: [
+            jsx2.jsx("span", { className: "wbh-badge", "data-tone": "ok", children: t("theme_ok") }),
+            jsx2.jsx("span", { className: "wbh-badge", "data-tone": "warn", children: t("theme_warn") }),
+            jsx2.jsx("span", { className: "wbh-badge", "data-tone": "danger", children: t("theme_danger") })
+          ] })
+        }
+      ];
+      return jsx2.jsxs("section", { className: "wbh-section", "data-section": "theme-previews", children: [
+        jsx2.jsxs("div", { className: "wbh-section-head", children: [
+          jsx2.jsx("span", { className: "wbh-section-title", children: t("theme_previews") }),
+          jsx2.jsx("span", { className: "wbh-section-count", children: String(cards.length) })
+        ] }),
+        SS.ScrollStrip({
+          h: deps.h,
+          React: deps.React,
+          label: t("theme_previews"),
+          snap: true,
+          edge: true,
+          groups: [{
+            key: "previews",
+            label: t("theme_previews"),
+            items: cards.map(function(card) {
+              return { key: card.key, label: card.label, onClick: function() {
+              } };
+            })
+          }],
+          children: cards.map(function(card) {
+            return jsx2.jsx("div", { className: "wbh-theme-preview", key: card.key, "data-sample": card.key }, card.body);
+          })
+        })
+      ] });
+    }
+    function copyButton(deps, item) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      return jsx2.jsx("button", {
+        type: "button",
+        className: "wbh-icon-btn wbh-theme-copy",
+        "aria-label": t("theme_copy"),
+        title: t("theme_copy"),
+        onClick: function() {
+          Clipboard.copyText(item.token);
+        }
+      }, deps.model && deps.model.copied === item.token ? "\u2713" : "\u29C9");
+    }
+    function tokenRow(deps, group, item) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      var value = item.value || "";
+      var swatchStyle = group.kind === "color" && value ? { background: value } : null;
+      var sampleStyle = group.kind === "size" && value ? { fontSize: value } : null;
+      return jsx2.jsxs("button", {
+        type: "button",
+        className: "wbh-theme-row" + (item.picked ? " is-picked" : ""),
+        "data-token": item.token,
+        "aria-pressed": item.picked ? "true" : "false",
+        onClick: function() {
+          deps.model.pick(item.token);
+        },
+        children: [
+          group.kind === "color" ? jsx2.jsx("span", { className: "wbh-theme-swatch", style: swatchStyle, "aria-hidden": "true" }) : jsx2.jsx(
+            "span",
+            { className: "wbh-theme-swatch wbh-theme-swatch-empty", "aria-hidden": "true" },
+            jsx2.jsx("span", { style: sampleStyle, children: "Aa" })
+          ),
+          jsx2.jsx("span", { className: "wbh-theme-token wbh-mono", children: item.token }),
+          jsx2.jsx("span", { className: "wbh-theme-value", children: value || t("theme_missing") }),
+          copyButton(deps, item)
+        ]
+      });
+    }
+    function groups(deps, model, opts) {
+      var jsx2 = deps.jsx;
+      var React = deps.React;
+      var t = deps.t;
+      var fold = SF.createSectionFold(React);
+      var openAll = opts && opts.openAll;
+      return jsx2.jsx("div", { className: "wbh-theme-groups" }, model.groups.map(function(group, index) {
+        return jsx2.jsx(fold.SectionFold, {
+          key: group.key,
+          id: group.key,
+          title: group.label,
+          count: group.items.length,
+          storageKey: "theme",
+          strategy: "never",
+          defaultOpen: openAll ? true : index === 0,
+          react: React,
+          children: jsx2.jsx("div", { className: "wbh-theme-list" }, group.items.map(function(item) {
+            return tokenRow(deps, group, item);
+          }))
+        });
+      }));
+    }
+    function pickedPreview(deps, model) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      if (!model.picked) return null;
+      var isColor = /^color|surface|card|line|border|accent|text|muted|ok|warn|danger|--wb-(accent|on-accent)/.test(model.picked.token);
+      var style = isColor && model.picked.value ? { background: model.picked.value } : null;
+      return jsx2.jsxs("div", { className: "wbh-theme-picked", children: [
+        jsx2.jsx("div", { className: "wbh-theme-picked-head", children: [
+          jsx2.jsx("span", { className: "wbh-mono", children: model.picked.token }),
+          jsx2.jsx("span", { className: "wbh-hint", children: model.picked.value || t("theme_missing") })
+        ] }),
+        jsx2.jsx("div", { className: "wbh-theme-picked-body", children: jsx2.jsx("div", { className: "wbh-theme-picked-block", style }) }),
+        jsx2.jsx("div", { className: "wbh-note", role: "status", children: t("theme_not_applied") })
+      ] });
+    }
+    function darkPanel(deps, model) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      return jsx2.jsxs("section", { className: "wbh-theme-dark", "data-section": "theme-compare", children: [
+        jsx2.jsx("div", { className: "wbh-section-head", children: [
+          jsx2.jsx("span", { className: "wbh-section-title", children: t("theme_compare") }),
+          jsx2.jsx("span", { className: "wbh-badge", "data-tone": model.dark ? "ok" : "warn", children: model.dark ? t("theme_dark") : t("theme_light") })
+        ] }),
+        jsx2.jsx("div", { className: "wbh-empty-note", children: [
+          jsx2.jsx("div", { className: "wbh-set-row-title", children: t("theme_dark_unavailable") }),
+          jsx2.jsx("div", { className: "wbh-hint", children: t("theme_not_applied") })
+        ] })
+      ] });
+    }
+    module2.exports = {
+      header,
+      previewStrip,
+      groups,
+      pickedPreview,
+      darkPanel,
+      tokenRow
+    };
+  }
+});
+
+// packages/shell/client/theme-wide.cjs
+var require_theme_wide = __commonJS({
+  "packages/shell/client/theme-wide.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var TM = require_theme_model();
+    var TP = require_theme_parts();
+    function themeWide(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = TM.useThemeModel({ t });
+      var store = React.useRef(null);
+      if (!store.current) store.current = PM.createStore();
+      var deps = { h: h2, jsx: jsx2, React, t, lang, model };
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-theme wbh-theme-wide",
+        "data-wb-variant": props.variant || "theme.wide",
+        children: [
+          TP.header({
+            h: h2,
+            t,
+            lang,
+            onReload: model.reload,
+            onCompare: function() {
+              store.current.push({
+                id: "theme-compare",
+                kind: "bottom",
+                height: "half",
+                title: t("theme_compare"),
+                render: function() {
+                  return TP.darkPanel(deps, model);
+                }
+              });
+            }
+          }),
+          jsx2.jsxs("div", { className: "wbh-main", children: [
+            TP.previewStrip(deps),
+            jsx2.jsxs("div", { className: "wbh-theme-cols", children: [
+              jsx2.jsx("div", { className: "wbh-theme-col", children: TP.pickedPreview(deps, model) }),
+              jsx2.jsx("div", { className: "wbh-theme-col", children: TP.groups(deps, model, { openAll: true }) })
+            ] }),
+            jsx2.jsx("div", { className: "wbh-note", children: t("theme_preview_note") })
+          ] }),
+          h2(PM.PanelHost, { h: h2, React, store: store.current })
+        ]
+      });
+    }
+    module2.exports = { themeWide };
+  }
+});
+
+// packages/shell/client/theme-narrow.cjs
+var require_theme_narrow = __commonJS({
+  "packages/shell/client/theme-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var TM = require_theme_model();
+    var TP = require_theme_parts();
+    function themeNarrow(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = TM.useThemeModel({ t });
+      var store = React.useRef(null);
+      if (!store.current) store.current = PM.createStore();
+      var deps = { h: h2, jsx: jsx2, React, t, lang, model };
+      var empty = model.groups.every(function(g) {
+        return !g.items.some(function(i) {
+          return i.value;
+        });
+      });
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-theme",
+        "data-wb-variant": props.variant,
+        children: [
+          TP.header({
+            h: h2,
+            t,
+            lang,
+            onReload: model.reload,
+            onCompare: function() {
+              store.current.push({
+                id: "theme-compare",
+                kind: "bottom",
+                height: "half",
+                title: t("theme_compare"),
+                render: function() {
+                  return TP.darkPanel(deps, model);
+                }
+              });
+            }
+          }),
+          jsx2.jsxs("div", { className: "wbh-main", children: [
+            empty ? jsx2.jsxs("div", { className: "wbh-empty-note", children: [
+              jsx2.jsx("div", { className: "wbh-set-row-title", children: t("theme_empty") }),
+              jsx2.jsx("div", { className: "wbh-hint", children: t("theme_read_error") })
+            ] }) : null,
+            TP.previewStrip(deps),
+            TP.pickedPreview(deps, model),
+            TP.groups(deps, model, { openAll: false }),
+            jsx2.jsx("div", { className: "wbh-note", children: t("theme_preview_note") })
+          ] }),
+          h2(PM.PanelHost, { h: h2, React, store: store.current })
+        ]
+      });
+    }
+    module2.exports = { themeNarrow };
+  }
+});
+
+// packages/shell/client/theme-compact.cjs
+var require_theme_compact = __commonJS({
+  "packages/shell/client/theme-compact.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var TM = require_theme_model();
+    var TP = require_theme_parts();
+    function themeCompact(props) {
+      var jsx2 = props.jsx;
+      var React = props.React;
+      var h2 = props.h || React.createElement;
+      var t = props.t;
+      var lang = props.lang || "zh";
+      var model = TM.useThemeModel({ t });
+      var store = React.useRef(null);
+      if (!store.current) store.current = PM.createStore();
+      var deps = { h: h2, jsx: jsx2, React, t, lang, model };
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-theme wbh-theme-compact",
+        "data-wb-variant": props.variant,
+        children: [
+          TP.header({
+            h: h2,
+            t,
+            lang,
+            onReload: model.reload,
+            onCompare: function() {
+              store.current.push({
+                id: "theme-compare",
+                kind: "bottom",
+                height: "half",
+                title: t("theme_compare"),
+                render: function() {
+                  return TP.darkPanel(deps, model);
+                }
+              });
+            }
+          }),
+          jsx2.jsxs("div", { className: "wbh-main", children: [
+            TP.previewStrip(deps),
+            TP.pickedPreview(deps, model),
+            TP.groups(deps, model, { openAll: true }),
+            jsx2.jsx("div", { className: "wbh-note", children: t("theme_preview_note") })
+          ] }),
+          h2(PM.PanelHost, { h: h2, React, store: store.current })
+        ]
+      });
+    }
+    module2.exports = { themeCompact };
+  }
+});
+
 // packages/shell/client/host-variants.cjs
 var require_host_variants = __commonJS({
   "packages/shell/client/host-variants.cjs"(exports2, module2) {
@@ -15765,6 +18825,18 @@ var require_host_variants = __commonJS({
     var QueueCompact = require_queue_compact();
     var QueuePad = require_queue_pad();
     var QueueShort = require_queue_short();
+    var AddonsWide = require_addons_wide();
+    var AddonsNarrow = require_addons_narrow();
+    var AddonsCompact = require_addons_compact();
+    var AddonsPad = require_addons_pad();
+    var AddonsShort = require_addons_short();
+    var SettingsWide = require_settings_wide();
+    var SettingsNarrow = require_settings_narrow();
+    var SettingsCompact = require_settings_compact();
+    var SettingsPad = require_settings_pad();
+    var ThemeWide = require_theme_wide();
+    var ThemeNarrow = require_theme_narrow();
+    var ThemeCompact = require_theme_compact();
     var PAGES = {
       home: {
         id: "home",
@@ -15791,6 +18863,34 @@ var require_host_variants = __commonJS({
           { id: "compact", when: { maxWidth: 759 }, component: QueueCompact.queueCompact },
           { id: "narrow", when: { maxWidth: 519 }, component: QueueNarrow.queueNarrow },
           { id: "short", when: { maxHeight: 560 }, component: QueueShort.queueShort }
+        ]
+      },
+      addons: {
+        id: "addons",
+        component: AddonsWide.addonsWide,
+        display: [
+          { id: "pad", when: { maxWidth: 899 }, component: AddonsPad.addonsPad },
+          { id: "compact", when: { maxWidth: 759 }, component: AddonsCompact.addonsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: AddonsNarrow.addonsNarrow },
+          // 横屏手机高度不够时同样退回单列卡，避免表格被压成两条缝还保留五列。
+          { id: "short", when: { maxHeight: 560 }, component: AddonsShort.addonsShort }
+        ]
+      },
+      config: {
+        id: "config",
+        component: SettingsWide.settingsWide,
+        display: [
+          { id: "pad", when: { maxWidth: 899 }, component: SettingsPad.settingsPad },
+          { id: "compact", when: { maxWidth: 759 }, component: SettingsCompact.settingsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: SettingsNarrow.settingsNarrow }
+        ]
+      },
+      theme: {
+        id: "theme",
+        component: ThemeWide.themeWide,
+        display: [
+          { id: "compact", when: { maxWidth: 899 }, component: ThemeCompact.themeCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: ThemeNarrow.themeNarrow }
         ]
       },
       views: {
@@ -16936,14 +20036,14 @@ var require_icons = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs
 var activity_exports = {};
 __export(activity_exports, {
-  __iconData: () => __iconData23,
+  __iconData: () => __iconData25,
   default: () => Activity
 });
-var __iconData23, Activity;
+var __iconData25, Activity;
 var init_activity = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData25 = {
       name: "activity",
       size: 24,
       node: [
@@ -16956,37 +20056,37 @@ var init_activity = __esm({
         ]
       ]
     };
-    __iconData23.node;
-    Activity = createLucideIcon(__iconData23);
+    __iconData25.node;
+    Activity = createLucideIcon(__iconData25);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 var chevron_left_exports = {};
 __export(chevron_left_exports, {
-  __iconData: () => __iconData24,
+  __iconData: () => __iconData26,
   default: () => ChevronLeft
 });
-var __iconData24, ChevronLeft;
+var __iconData26, ChevronLeft;
 var init_chevron_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
     init_createLucideIcon();
-    __iconData24 = {
+    __iconData26 = {
       name: "chevron-left",
       size: 24,
       node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
     };
-    __iconData24.node;
-    ChevronLeft = createLucideIcon(__iconData24);
+    __iconData26.node;
+    ChevronLeft = createLucideIcon(__iconData26);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs
-var __iconData25, Funnel;
+var __iconData27, Funnel;
 var init_funnel = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs"() {
     init_createLucideIcon();
-    __iconData25 = {
+    __iconData27 = {
       name: "funnel",
       size: 24,
       node: [
@@ -17000,8 +20100,8 @@ var init_funnel = __esm({
       ],
       aliases: ["filter"]
     };
-    __iconData25.node;
-    Funnel = createLucideIcon(__iconData25);
+    __iconData27.node;
+    Funnel = createLucideIcon(__iconData27);
   }
 });
 
@@ -17019,14 +20119,14 @@ var init_filter = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
 var shield_off_exports = {};
 __export(shield_off_exports, {
-  __iconData: () => __iconData26,
+  __iconData: () => __iconData28,
   default: () => ShieldOff
 });
-var __iconData26, ShieldOff;
+var __iconData28, ShieldOff;
 var init_shield_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
     init_createLucideIcon();
-    __iconData26 = {
+    __iconData28 = {
       name: "shield-off",
       size: 24,
       node: [
@@ -17047,17 +20147,17 @@ var init_shield_off = __esm({
         ]
       ]
     };
-    __iconData26.node;
-    ShieldOff = createLucideIcon(__iconData26);
+    __iconData28.node;
+    ShieldOff = createLucideIcon(__iconData28);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
-var __iconData27, WandSparkles;
+var __iconData29, WandSparkles;
 var init_wand_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData27 = {
+    __iconData29 = {
       name: "wand-sparkles",
       size: 24,
       node: [
@@ -17078,8 +20178,8 @@ var init_wand_sparkles = __esm({
       ],
       aliases: ["wand-2"]
     };
-    __iconData27.node;
-    WandSparkles = createLucideIcon(__iconData27);
+    __iconData29.node;
+    WandSparkles = createLucideIcon(__iconData29);
   }
 });
 
@@ -17097,14 +20197,14 @@ var init_wand_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs
 var bot_exports = {};
 __export(bot_exports, {
-  __iconData: () => __iconData28,
+  __iconData: () => __iconData30,
   default: () => Bot
 });
-var __iconData28, Bot;
+var __iconData30, Bot;
 var init_bot = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData30 = {
       name: "bot",
       size: 24,
       node: [
@@ -17116,22 +20216,22 @@ var init_bot = __esm({
         ["path", { d: "M9 13v2", key: "rq6x2g" }]
       ]
     };
-    __iconData28.node;
-    Bot = createLucideIcon(__iconData28);
+    __iconData30.node;
+    Bot = createLucideIcon(__iconData30);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
 var calendar_clock_exports = {};
 __export(calendar_clock_exports, {
-  __iconData: () => __iconData29,
+  __iconData: () => __iconData31,
   default: () => CalendarClock
 });
-var __iconData29, CalendarClock;
+var __iconData31, CalendarClock;
 var init_calendar_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData31 = {
       name: "calendar-clock",
       size: 24,
       node: [
@@ -17143,22 +20243,22 @@ var init_calendar_clock = __esm({
         ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
       ]
     };
-    __iconData29.node;
-    CalendarClock = createLucideIcon(__iconData29);
+    __iconData31.node;
+    CalendarClock = createLucideIcon(__iconData31);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
 var clock_exports = {};
 __export(clock_exports, {
-  __iconData: () => __iconData30,
+  __iconData: () => __iconData32,
   default: () => Clock
 });
-var __iconData30, Clock;
+var __iconData32, Clock;
 var init_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
     init_createLucideIcon();
-    __iconData30 = {
+    __iconData32 = {
       name: "clock",
       size: 24,
       node: [
@@ -17166,22 +20266,22 @@ var init_clock = __esm({
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
       ]
     };
-    __iconData30.node;
-    Clock = createLucideIcon(__iconData30);
+    __iconData32.node;
+    Clock = createLucideIcon(__iconData32);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
 var hourglass_exports = {};
 __export(hourglass_exports, {
-  __iconData: () => __iconData31,
+  __iconData: () => __iconData33,
   default: () => Hourglass
 });
-var __iconData31, Hourglass;
+var __iconData33, Hourglass;
 var init_hourglass = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
     init_createLucideIcon();
-    __iconData31 = {
+    __iconData33 = {
       name: "hourglass",
       size: 24,
       node: [
@@ -17203,22 +20303,22 @@ var init_hourglass = __esm({
         ]
       ]
     };
-    __iconData31.node;
-    Hourglass = createLucideIcon(__iconData31);
+    __iconData33.node;
+    Hourglass = createLucideIcon(__iconData33);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 var repeat_exports = {};
 __export(repeat_exports, {
-  __iconData: () => __iconData32,
+  __iconData: () => __iconData34,
   default: () => Repeat
 });
-var __iconData32, Repeat;
+var __iconData34, Repeat;
 var init_repeat = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
     init_createLucideIcon();
-    __iconData32 = {
+    __iconData34 = {
       name: "repeat",
       size: 24,
       node: [
@@ -17228,22 +20328,22 @@ var init_repeat = __esm({
         ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
       ]
     };
-    __iconData32.node;
-    Repeat = createLucideIcon(__iconData32);
+    __iconData34.node;
+    Repeat = createLucideIcon(__iconData34);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
 var send_exports = {};
 __export(send_exports, {
-  __iconData: () => __iconData33,
+  __iconData: () => __iconData35,
   default: () => Send
 });
-var __iconData33, Send;
+var __iconData35, Send;
 var init_send = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
     init_createLucideIcon();
-    __iconData33 = {
+    __iconData35 = {
       name: "send",
       size: 24,
       node: [
@@ -17257,22 +20357,22 @@ var init_send = __esm({
         ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
       ]
     };
-    __iconData33.node;
-    Send = createLucideIcon(__iconData33);
+    __iconData35.node;
+    Send = createLucideIcon(__iconData35);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
 var sparkles_exports = {};
 __export(sparkles_exports, {
-  __iconData: () => __iconData34,
+  __iconData: () => __iconData36,
   default: () => Sparkles
 });
-var __iconData34, Sparkles;
+var __iconData36, Sparkles;
 var init_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData34 = {
+    __iconData36 = {
       name: "sparkles",
       size: 24,
       node: [
@@ -17289,22 +20389,22 @@ var init_sparkles = __esm({
       ],
       aliases: ["stars"]
     };
-    __iconData34.node;
-    Sparkles = createLucideIcon(__iconData34);
+    __iconData36.node;
+    Sparkles = createLucideIcon(__iconData36);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
 var alarm_clock_exports = {};
 __export(alarm_clock_exports, {
-  __iconData: () => __iconData35,
+  __iconData: () => __iconData37,
   default: () => AlarmClock
 });
-var __iconData35, AlarmClock;
+var __iconData37, AlarmClock;
 var init_alarm_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
     init_createLucideIcon();
-    __iconData35 = {
+    __iconData37 = {
       name: "alarm-clock",
       size: 24,
       node: [
@@ -17316,17 +20416,17 @@ var init_alarm_clock = __esm({
         ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
       ]
     };
-    __iconData35.node;
-    AlarmClock = createLucideIcon(__iconData35);
+    __iconData37.node;
+    AlarmClock = createLucideIcon(__iconData37);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData36, TriangleExclamationPoint;
+var __iconData38, TriangleExclamationPoint;
 var init_triangle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData36 = {
+    __iconData38 = {
       name: "triangle-exclamation-point",
       size: 24,
       node: [
@@ -17342,8 +20442,8 @@ var init_triangle_exclamation_point = __esm({
       ],
       aliases: ["alert-triangle", "triangle-alert"]
     };
-    __iconData36.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData36);
+    __iconData38.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData38);
   }
 });
 
@@ -17359,11 +20459,11 @@ var init_alert_triangle = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-var __iconData37, CircleCheckBig;
+var __iconData39, CircleCheckBig;
 var init_circle_check_big = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
     init_createLucideIcon();
-    __iconData37 = {
+    __iconData39 = {
       name: "circle-check-big",
       size: 24,
       node: [
@@ -17372,8 +20472,8 @@ var init_circle_check_big = __esm({
       ],
       aliases: ["check-circle"]
     };
-    __iconData37.node;
-    CircleCheckBig = createLucideIcon(__iconData37);
+    __iconData39.node;
+    CircleCheckBig = createLucideIcon(__iconData39);
   }
 });
 
@@ -17391,14 +20491,14 @@ var init_check_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs
 var hand_exports = {};
 __export(hand_exports, {
-  __iconData: () => __iconData38,
+  __iconData: () => __iconData40,
   default: () => Hand
 });
-var __iconData38, Hand;
+var __iconData40, Hand;
 var init_hand = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
     init_createLucideIcon();
-    __iconData38 = {
+    __iconData40 = {
       name: "hand",
       size: 24,
       node: [
@@ -17414,17 +20514,17 @@ var init_hand = __esm({
         ]
       ]
     };
-    __iconData38.node;
-    Hand = createLucideIcon(__iconData38);
+    __iconData40.node;
+    Hand = createLucideIcon(__iconData40);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
-var __iconData39, RotateCcwClock;
+var __iconData41, RotateCcwClock;
 var init_rotate_ccw_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
     init_createLucideIcon();
-    __iconData39 = {
+    __iconData41 = {
       name: "rotate-ccw-clock",
       size: 24,
       node: [
@@ -17434,8 +20534,8 @@ var init_rotate_ccw_clock = __esm({
       ],
       aliases: ["history"]
     };
-    __iconData39.node;
-    RotateCcwClock = createLucideIcon(__iconData39);
+    __iconData41.node;
+    RotateCcwClock = createLucideIcon(__iconData41);
   }
 });
 
@@ -17453,14 +20553,14 @@ var init_history = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
 var layers_exports = {};
 __export(layers_exports, {
-  __iconData: () => __iconData40,
+  __iconData: () => __iconData42,
   default: () => Layers
 });
-var __iconData40, Layers;
+var __iconData42, Layers;
 var init_layers = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
     init_createLucideIcon();
-    __iconData40 = {
+    __iconData42 = {
       name: "layers",
       size: 24,
       node: [
@@ -17488,22 +20588,22 @@ var init_layers = __esm({
       ],
       aliases: ["layers-3"]
     };
-    __iconData40.node;
-    Layers = createLucideIcon(__iconData40);
+    __iconData42.node;
+    Layers = createLucideIcon(__iconData42);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData41,
+  __iconData: () => __iconData43,
   default: () => List
 });
-var __iconData41, List;
+var __iconData43, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData41 = {
+    __iconData43 = {
       name: "list",
       size: 24,
       node: [
@@ -17515,22 +20615,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData41.node;
-    List = createLucideIcon(__iconData41);
+    __iconData43.node;
+    List = createLucideIcon(__iconData43);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs
 var pencil_exports = {};
 __export(pencil_exports, {
-  __iconData: () => __iconData42,
+  __iconData: () => __iconData44,
   default: () => Pencil
 });
-var __iconData42, Pencil;
+var __iconData44, Pencil;
 var init_pencil = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
     init_createLucideIcon();
-    __iconData42 = {
+    __iconData44 = {
       name: "pencil",
       size: 24,
       node: [
@@ -17544,22 +20644,22 @@ var init_pencil = __esm({
         ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
       ]
     };
-    __iconData42.node;
-    Pencil = createLucideIcon(__iconData42);
+    __iconData44.node;
+    Pencil = createLucideIcon(__iconData44);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData43,
+  __iconData: () => __iconData45,
   default: () => Plus
 });
-var __iconData43, Plus;
+var __iconData45, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData43 = {
+    __iconData45 = {
       name: "plus",
       size: 24,
       node: [
@@ -17567,22 +20667,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData43.node;
-    Plus = createLucideIcon(__iconData43);
+    __iconData45.node;
+    Plus = createLucideIcon(__iconData45);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData44,
+  __iconData: () => __iconData46,
   default: () => Play
 });
-var __iconData44, Play;
+var __iconData46, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData44 = {
+    __iconData46 = {
       name: "play",
       size: 24,
       node: [
@@ -17595,22 +20695,22 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData44.node;
-    Play = createLucideIcon(__iconData44);
+    __iconData46.node;
+    Play = createLucideIcon(__iconData46);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
 var power_exports = {};
 __export(power_exports, {
-  __iconData: () => __iconData45,
+  __iconData: () => __iconData47,
   default: () => Power
 });
-var __iconData45, Power;
+var __iconData47, Power;
 var init_power = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
     init_createLucideIcon();
-    __iconData45 = {
+    __iconData47 = {
       name: "power",
       size: 24,
       node: [
@@ -17618,22 +20718,22 @@ var init_power = __esm({
         ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
       ]
     };
-    __iconData45.node;
-    Power = createLucideIcon(__iconData45);
+    __iconData47.node;
+    Power = createLucideIcon(__iconData47);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs
 var power_off_exports = {};
 __export(power_off_exports, {
-  __iconData: () => __iconData46,
+  __iconData: () => __iconData48,
   default: () => PowerOff
 });
-var __iconData46, PowerOff;
+var __iconData48, PowerOff;
 var init_power_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
     init_createLucideIcon();
-    __iconData46 = {
+    __iconData48 = {
       name: "power-off",
       size: 24,
       node: [
@@ -17643,22 +20743,22 @@ var init_power_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData46.node;
-    PowerOff = createLucideIcon(__iconData46);
+    __iconData48.node;
+    PowerOff = createLucideIcon(__iconData48);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs
 var radio_exports = {};
 __export(radio_exports, {
-  __iconData: () => __iconData47,
+  __iconData: () => __iconData49,
   default: () => Radio
 });
-var __iconData47, Radio;
+var __iconData49, Radio;
 var init_radio = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
     init_createLucideIcon();
-    __iconData47 = {
+    __iconData49 = {
       name: "radio",
       size: 24,
       node: [
@@ -17669,22 +20769,22 @@ var init_radio = __esm({
         ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
       ]
     };
-    __iconData47.node;
-    Radio = createLucideIcon(__iconData47);
+    __iconData49.node;
+    Radio = createLucideIcon(__iconData49);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
 var skip_forward_exports = {};
 __export(skip_forward_exports, {
-  __iconData: () => __iconData48,
+  __iconData: () => __iconData50,
   default: () => SkipForward
 });
-var __iconData48, SkipForward;
+var __iconData50, SkipForward;
 var init_skip_forward = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
     init_createLucideIcon();
-    __iconData48 = {
+    __iconData50 = {
       name: "skip-forward",
       size: 24,
       node: [
@@ -17698,22 +20798,22 @@ var init_skip_forward = __esm({
         ]
       ]
     };
-    __iconData48.node;
-    SkipForward = createLucideIcon(__iconData48);
+    __iconData50.node;
+    SkipForward = createLucideIcon(__iconData50);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs
 var timer_exports = {};
 __export(timer_exports, {
-  __iconData: () => __iconData49,
+  __iconData: () => __iconData51,
   default: () => Timer
 });
-var __iconData49, Timer;
+var __iconData51, Timer;
 var init_timer = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
     init_createLucideIcon();
-    __iconData49 = {
+    __iconData51 = {
       name: "timer",
       size: 24,
       node: [
@@ -17722,17 +20822,17 @@ var init_timer = __esm({
         ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
       ]
     };
-    __iconData49.node;
-    Timer = createLucideIcon(__iconData49);
+    __iconData51.node;
+    Timer = createLucideIcon(__iconData51);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData50, Trash;
+var __iconData52, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData50 = {
+    __iconData52 = {
       name: "trash",
       size: 24,
       node: [
@@ -17744,8 +20844,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData50.node;
-    Trash = createLucideIcon(__iconData50);
+    __iconData52.node;
+    Trash = createLucideIcon(__iconData52);
   }
 });
 
@@ -22996,14 +26096,14 @@ var require_button = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs
 var user_exports = {};
 __export(user_exports, {
-  __iconData: () => __iconData51,
+  __iconData: () => __iconData53,
   default: () => User
 });
-var __iconData51, User;
+var __iconData53, User;
 var init_user = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs"() {
     init_createLucideIcon();
-    __iconData51 = {
+    __iconData53 = {
       name: "user",
       size: 24,
       node: [
@@ -23011,17 +26111,17 @@ var init_user = __esm({
         ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
       ]
     };
-    __iconData51.node;
-    User = createLucideIcon(__iconData51);
+    __iconData53.node;
+    User = createLucideIcon(__iconData53);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
-var __iconData52, CircleX;
+var __iconData54, CircleX;
 var init_circle_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs"() {
     init_createLucideIcon();
-    __iconData52 = {
+    __iconData54 = {
       name: "circle-x",
       size: 24,
       node: [
@@ -23031,8 +26131,8 @@ var init_circle_x = __esm({
       ],
       aliases: ["x-circle"]
     };
-    __iconData52.node;
-    CircleX = createLucideIcon(__iconData52);
+    __iconData54.node;
+    CircleX = createLucideIcon(__iconData54);
   }
 });
 
@@ -23050,14 +26150,14 @@ var init_x_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
 var eye_exports = {};
 __export(eye_exports, {
-  __iconData: () => __iconData53,
+  __iconData: () => __iconData55,
   default: () => Eye
 });
-var __iconData53, Eye;
+var __iconData55, Eye;
 var init_eye = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
     init_createLucideIcon();
-    __iconData53 = {
+    __iconData55 = {
       name: "eye",
       size: 24,
       node: [
@@ -23071,22 +26171,22 @@ var init_eye = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData53.node;
-    Eye = createLucideIcon(__iconData53);
+    __iconData55.node;
+    Eye = createLucideIcon(__iconData55);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 var arrow_right_exports = {};
 __export(arrow_right_exports, {
-  __iconData: () => __iconData54,
+  __iconData: () => __iconData56,
   default: () => ArrowRight
 });
-var __iconData54, ArrowRight;
+var __iconData56, ArrowRight;
 var init_arrow_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
     init_createLucideIcon();
-    __iconData54 = {
+    __iconData56 = {
       name: "arrow-right",
       size: 24,
       node: [
@@ -23094,17 +26194,17 @@ var init_arrow_right = __esm({
         ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
       ]
     };
-    __iconData54.node;
-    ArrowRight = createLucideIcon(__iconData54);
+    __iconData56.node;
+    ArrowRight = createLucideIcon(__iconData56);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
-var __iconData55, CodeXml;
+var __iconData57, CodeXml;
 var init_code_xml = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
     init_createLucideIcon();
-    __iconData55 = {
+    __iconData57 = {
       name: "code-xml",
       size: 24,
       node: [
@@ -23114,8 +26214,8 @@ var init_code_xml = __esm({
       ],
       aliases: ["code-2"]
     };
-    __iconData55.node;
-    CodeXml = createLucideIcon(__iconData55);
+    __iconData57.node;
+    CodeXml = createLucideIcon(__iconData57);
   }
 });
 
@@ -23133,14 +26233,14 @@ var init_code_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
 var pilcrow_exports = {};
 __export(pilcrow_exports, {
-  __iconData: () => __iconData56,
+  __iconData: () => __iconData58,
   default: () => Pilcrow
 });
-var __iconData56, Pilcrow;
+var __iconData58, Pilcrow;
 var init_pilcrow = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
     init_createLucideIcon();
-    __iconData56 = {
+    __iconData58 = {
       name: "pilcrow",
       size: 24,
       node: [
@@ -23149,8 +26249,8 @@ var init_pilcrow = __esm({
         ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
       ]
     };
-    __iconData56.node;
-    Pilcrow = createLucideIcon(__iconData56);
+    __iconData58.node;
+    Pilcrow = createLucideIcon(__iconData58);
   }
 });
 
@@ -25026,157 +28126,6 @@ var require_list_pager = __commonJS({
   }
 });
 
-// packages/addons/lib/scroll-strip.cjs
-var require_scroll_strip = __commonJS({
-  "packages/addons/lib/scroll-strip.cjs"(exports2, module2) {
-    "use strict";
-    var STYLES = [
-      ".wbstrip{position:relative;min-width:0}",
-      ".wbstrip-inner{display:flex;gap:6px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px 0;overscroll-behavior-x:contain}",
-      ".wbstrip-inner::-webkit-scrollbar{display:none}",
-      ".wbstrip-inner>*{flex:none}",
-      // 吸附：只在显式传 snap 时生效（分段切换要「一屏一段」，日期条则是自由滑）。
-      ".wbstrip[data-snap=1] .wbstrip-inner{scroll-snap-type:x proximity}",
-      ".wbstrip[data-snap=1] .wbstrip-chip,.wbstrip[data-snap=1] .wbstrip-group{scroll-snap-align:start}",
-      ".wbstrip[data-edge=start] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px)}",
-      ".wbstrip[data-edge=end] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to left,transparent,currentColor 18px)}",
-      ".wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px,currentColor calc(100% - 18px),transparent)}",
-      ".wbstrip-inner:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent);border-radius:8px}",
-      // 分组：组名是弱化小字，chips 跟在后面；组与组之间用一条竖线断开，不靠间距猜。
-      ".wbstrip-group{display:flex;align-items:center;gap:6px;min-width:0}",
-      ".wbstrip-group+.wbstrip-group{padding-left:8px;border-left:1px solid var(--wb-line)}",
-      ".wbstrip-group-label{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
-      // chip：视觉 28px、命中 40px（§7 命中区），选中态用强调色描边而不是整块填色。
-      ".wbstrip-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
-      '.wbstrip-chip::after{content:"";position:absolute;inset:-6px -2px;border-radius:999px}',
-      ".wbstrip-chip:hover,.wbstrip-chip:focus-visible{border-color:var(--wb-border);outline:0}",
-      ".wbstrip-chip[data-active=1]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}",
-      ".wbstrip-chip[disabled]{opacity:.5;cursor:default}",
-      "@media (prefers-reduced-motion: reduce){.wbstrip-inner{scroll-behavior:auto}}"
-    ].join("\n");
-    function wheelDelta(input) {
-      var deltaX = Number(input && input.deltaX) || 0;
-      var deltaY = Number(input && input.deltaY) || 0;
-      if (Math.abs(deltaX) >= Math.abs(deltaY)) return deltaX;
-      return deltaY;
-    }
-    function edgeState(input) {
-      var scrollLeft = Number(input && input.scrollLeft) || 0;
-      var scrollWidth = Number(input && input.scrollWidth) || 0;
-      var clientWidth = Number(input && input.clientWidth) || 0;
-      var overflow = scrollWidth - clientWidth > 1;
-      if (!overflow) return { scrollable: false, edge: "none" };
-      var atStart = scrollLeft <= 1;
-      var atEnd = scrollLeft + clientWidth >= scrollWidth - 1;
-      if (atStart && atEnd) return { scrollable: false, edge: "none" };
-      if (atStart) return { scrollable: true, edge: "end" };
-      if (atEnd) return { scrollable: true, edge: "start" };
-      return { scrollable: true, edge: "both" };
-    }
-    function Chip(props) {
-      var h2 = props.h;
-      var label = props.children !== void 0 ? props.children : props.label;
-      return h2("button", {
-        type: "button",
-        className: "wbstrip-chip" + (props.className ? " " + props.className : ""),
-        "data-active": props.active ? "1" : "0",
-        role: props.role,
-        "aria-pressed": props.role ? void 0 : props.active ? "true" : "false",
-        "aria-selected": props.role === "tab" ? props.active ? "true" : "false" : void 0,
-        disabled: props.disabled ? true : void 0,
-        onClick: props.onClick
-      }, label);
-    }
-    function ScrollStrip(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var ref = React.useRef ? React.useRef(null) : { current: null };
-      var state = React.useState("none");
-      var edge = state[0];
-      var setEdge = state[1];
-      function refresh() {
-        var node = ref.current;
-        if (!node) return;
-        var next = edgeState({ scrollLeft: node.scrollLeft, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth });
-        setEdge(next.edge);
-      }
-      React.useEffect(function() {
-        refresh();
-        var node = ref.current;
-        if (!node) return void 0;
-        node.addEventListener("scroll", refresh, { passive: true });
-        var observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(refresh) : null;
-        if (observer) observer.observe(node);
-        return function() {
-          node.removeEventListener("scroll", refresh);
-          if (observer) observer.disconnect();
-        };
-      }, []);
-      function onWheel(event) {
-        var node = ref.current;
-        if (!node) return;
-        var delta = wheelDelta({ deltaX: event.deltaX, deltaY: event.deltaY });
-        if (!delta) return;
-        var max = node.scrollWidth - node.clientWidth;
-        if (max <= 0) return;
-        event.preventDefault();
-        node.scrollLeft = Math.max(0, Math.min(max, node.scrollLeft + delta));
-      }
-      function onKeyDown(event) {
-        var node = ref.current;
-        if (!node) return;
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        node.scrollLeft += event.key === "ArrowLeft" ? -120 : 120;
-      }
-      var groups = Array.isArray(props.groups) ? props.groups : [];
-      var content = groups.length ? groups.map(function(group, groupIndex) {
-        var key = String(group && group.key || groupIndex);
-        var items = group && Array.isArray(group.items) ? group.items : [];
-        return h2("div", { className: "wbstrip-group", key: "g-" + key, "data-group": key }, [
-          group && group.label ? h2("span", { className: "wbstrip-group-label", key: "label" }, group.label) : null
-        ].concat(items.map(function(item, index) {
-          var chip = typeof item === "object" && item ? item : { label: String(item) };
-          return h2(Chip, {
-            key: chip.key || String(index),
-            h: h2,
-            label: chip.label,
-            active: chip.active || props.activeKey !== void 0 && chip.key === props.activeKey,
-            role: chip.role || props.chipRole,
-            disabled: chip.disabled,
-            onClick: chip.onClick || (typeof props.onSelect === "function" ? function() {
-              props.onSelect(chip.key, chip);
-            } : void 0)
-          });
-        })));
-      }) : props.children;
-      return h2("div", {
-        className: "wbstrip" + (props.className ? " " + props.className : ""),
-        "data-edge": props.edge === false ? "none" : edge,
-        "data-snap": props.snap ? "1" : void 0
-      }, [
-        h2("div", {
-          className: "wbstrip-inner",
-          key: "inner",
-          ref,
-          tabIndex: 0,
-          role: props.role || "group",
-          "aria-label": props.label,
-          onWheel,
-          onKeyDown
-        }, content)
-      ]);
-    }
-    module2.exports = {
-      styles: STYLES,
-      wheelDelta,
-      edgeState,
-      Chip,
-      ScrollStrip
-    };
-  }
-});
-
 // packages/addons/lib/search-picker.cjs
 var require_search_picker = __commonJS({
   "packages/addons/lib/search-picker.cjs"(exports2, module2) {
@@ -25441,14 +28390,14 @@ var require_search_picker = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var eye_off_exports = {};
 __export(eye_off_exports, {
-  __iconData: () => __iconData57,
+  __iconData: () => __iconData59,
   default: () => EyeOff
 });
-var __iconData57, EyeOff;
+var __iconData59, EyeOff;
 var init_eye_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
     init_createLucideIcon();
-    __iconData57 = {
+    __iconData59 = {
       name: "eye-off",
       size: 24,
       node: [
@@ -25470,8 +28419,8 @@ var init_eye_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData57.node;
-    EyeOff = createLucideIcon(__iconData57);
+    __iconData59.node;
+    EyeOff = createLucideIcon(__iconData59);
   }
 });
 
@@ -29242,380 +32191,6 @@ var require_queue_host = __commonJS({
   }
 });
 
-// packages/shell/client/addons-page.cjs
-var require_addons_page = __commonJS({
-  "packages/shell/client/addons-page.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var common2 = require_client_common()("wb");
-    var pickTitle2 = require_title_text().pickTitle;
-    module2.exports = function addonsPage(deps) {
-      var lang = deps.lang || "zh";
-      var jsx2 = deps.jsx;
-      var React = deps.React;
-      var api = deps.api;
-      var t = deps.t;
-      var Btn = common2.Btn;
-      var Notice = common2.Notice;
-      var call = common2.call;
-      var errText = common2.errText;
-      function copyText(text) {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-        } catch (e) {
-        }
-        return Promise.reject(new Error("clipboard unavailable"));
-      }
-      function downloadDomainDb(id) {
-        return fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(id)).then(function(r) {
-          if (!r.ok) return r.json().then(function(j) {
-            throw new Error(j && j.error || "HTTP " + r.status);
-          });
-          var name = id + ".db";
-          var hit = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "");
-          if (hit) name = hit[1];
-          return r.blob().then(function(blob) {
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(function() {
-              URL.revokeObjectURL(url);
-            }, 1e3);
-          });
-        });
-      }
-      function SourceCell(props) {
-        var row = props.row;
-        if (row.problem) return jsx2.jsx("span", { className: "wb-addons-tag bad", title: row.problem, children: t("plugins_problem") });
-        if (!row.update) return jsx2.jsx("span", { className: "wb-addons-dim", children: t("plugins_no_source") });
-        return jsx2.jsxs("span", { className: "wb-addons-source", children: [
-          jsx2.jsx("span", { className: "wb-addons-tag", children: "npm" }),
-          jsx2.jsx("span", { className: "wb-addons-mono", children: row.update.package })
-        ] });
-      }
-      function VersionCell(props) {
-        var row = props.row;
-        return jsx2.jsxs("span", { className: "wb-addons-vers", children: [
-          jsx2.jsx("span", { className: "wb-addons-mono", children: row.version || "\u2014" }),
-          jsx2.jsx("span", {
-            className: "wb-addons-dim",
-            children: row.installed && row.installed !== row.version ? t("plugins_col_installed") + " " + row.installed : t("plugins_col_installed") + " " + (row.installed || t("plugins_not_installed"))
-          })
-        ] });
-      }
-      function AddonsBody() {
-        var state = React.useState({ loading: true, error: "", data: null });
-        var snap = state[0];
-        var setSnap = state[1];
-        var rowState = React.useState({});
-        var rows = rowState[0];
-        var setRows = rowState[1];
-        var noticeState = React.useState({ kind: "info", text: "" });
-        var notice = noticeState[0];
-        var setNotice = noticeState[1];
-        var load = function() {
-          setSnap({ loading: true, error: "", data: null });
-          call(api, "host.addons.list", {}).then(function(data) {
-            setSnap({ loading: false, error: "", data });
-          }).catch(function(e) {
-            setSnap({ loading: false, error: errText(e), data: null });
-          });
-        };
-        React.useEffect(function() {
-          load();
-        }, []);
-        function setRow(id, patch) {
-          setRows(function(prev) {
-            var next = Object.assign({}, prev);
-            next[id] = Object.assign({}, prev[id] || {}, patch);
-            return next;
-          });
-        }
-        function checkOne(row) {
-          setRow(row.id, { busy: "checking", text: "", tone: "" });
-          call(api, "host.addons.versions", { id: row.id }).then(function(data) {
-            if (data && data.status === "listed" && data.versions && data.versions.length) {
-              var versions = data.versions.map(function(item) {
-                return String(item.version);
-              });
-              var latest = versions[0];
-              if (row.installed && versions.indexOf(row.installed) < 0) versions = [row.installed].concat(versions);
-              setRow(row.id, {
-                busy: "",
-                latest,
-                canSwitch: data.canSwitch !== false,
-                versions,
-                pick: versions.indexOf(row.installed || "") >= 0 ? row.installed : latest,
-                // 「有没有新版」由服务端比过版本号（data.newer）：本地开发包可能比 registry 上的新，
-                // 只按「第一项不等于已装版本」判断会把旧版本写成可升级。
-                text: data.newer ? t("plugins_newer") + " " + latest : t("plugins_latest"),
-                tone: data.newer ? "warn" : "ok"
-              });
-            } else if (data && data.status === "listed") {
-              setRow(row.id, { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" });
-            } else {
-              setRow(row.id, {
-                busy: "",
-                text: data && (data.problemText || data.reason || data.problem) || t("plugins_failed"),
-                detail: data && data.reason || "",
-                tone: "muted"
-              });
-            }
-          }).catch(function(e) {
-            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-          });
-        }
-        function retryMigrationOne(row) {
-          setRow(row.id, { busy: "migrating", text: "", tone: "" });
-          call(api, "host.addons.retryMigration", { id: row.id }).then(function(data) {
-            if (data && data.ok) {
-              setNotice({ kind: "ok", text: pickTitle2(row.title, lang) + "\uFF1A" + t("migration_retry_ok") });
-              load();
-            } else {
-              var text = data && data.error || t("migration_retry_failed");
-              setRow(row.id, { busy: "", text, tone: "error" });
-              setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + text });
-            }
-          }).catch(function(e) {
-            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
-          });
-        }
-        function exportDomainOne(row) {
-          setRow(row.id, { busy: "exporting" });
-          downloadDomainDb(row.id).then(function() {
-            setRow(row.id, { busy: "" });
-          }).catch(function(e) {
-            setRow(row.id, { busy: "" });
-            setNotice({ kind: "error", text: t("migration_export_failed") + "\uFF1A" + errText(e) });
-          });
-        }
-        function installOne(row, version) {
-          setRow(row.id, { busy: "installing", text: "", tone: "" });
-          call(api, "host.addons.install", version ? { id: row.id, version } : { id: row.id }).then(function(data) {
-            var text = data && data.nextStep || t("plugins_failed");
-            var tone = data && data.restartRequired ? "warn" : data && data.changed ? "ok" : "error";
-            setRow(row.id, { busy: "", text, tone, latest: "" });
-            setNotice({ kind: tone, text: pickTitle2(row.title, lang) + "\uFF1A" + text });
-            call(api, "host.addons.list", {}).then(function(fresh) {
-              setSnap({ loading: false, error: "", data: fresh });
-            }).catch(function() {
-            });
-          }).catch(function(e) {
-            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
-          });
-        }
-        function checkAll() {
-          setNotice({ kind: "info", text: t("plugins_checking") });
-          call(api, "host.addons.checkUpdates", {}).then(function(data) {
-            var patch = {};
-            var seen = {};
-            var updates = data && data.updates || [];
-            var problems = data && data.problems || [];
-            updates.forEach(function(item) {
-              seen[item.id] = true;
-              patch[item.id] = { busy: "", latest: item.latest, text: t("plugins_newer") + " " + item.latest, tone: "warn" };
-            });
-            problems.forEach(function(item) {
-              seen[item.id] = true;
-              patch[item.id] = { busy: "", latest: "", text: item.problemText || item.problem || t("plugins_failed"), detail: item.detail || "", tone: "muted" };
-            });
-            (data && data.addons || []).forEach(function(row) {
-              if (seen[row.id] || !row.update) return;
-              patch[row.id] = { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" };
-            });
-            if (Object.keys(patch).length) setRows(function(prev) {
-              return Object.assign({}, prev, patch);
-            });
-            if (!data || !data.supported) {
-              setNotice({ kind: "warn", text: data && data.note || t("plugins_manual") });
-              return;
-            }
-            setNotice({
-              kind: updates.length ? "warn" : "ok",
-              text: updates.length ? t("plugins_updates_found") + " " + updates.length : t("plugins_latest")
-            });
-          }).catch(function(e) {
-            setNotice({ kind: "error", text: errText(e) });
-          });
-        }
-        var list = snap.data && snap.data.addons || [];
-        var supported = !!(snap.data && snap.data.supported);
-        var updatable = list.filter(function(row) {
-          return row.update && supported && !row.local;
-        }).length;
-        var risk = jsx2.jsxs("div", { className: "wb-notice warn wb-addons-risk", "data-addons-risk": "1", children: [
-          jsx2.jsx("span", { className: "wb-addons-risk-text", children: t("plugins_upgrade_risk") }),
-          deps.openBackup ? jsx2.jsx("button", {
-            type: "button",
-            className: "wb-link",
-            "data-addons-backup-link": "1",
-            onClick: deps.openBackup,
-            children: t("plugins_backup_link")
-          }) : null
-        ] });
-        var bar = jsx2.jsxs("div", { className: "wb-addons-bar", children: [
-          jsx2.jsxs("div", { className: "wb-addons-stats", children: [
-            jsx2.jsxs("span", { className: "wb-addons-stat", children: [jsx2.jsx("b", { children: String(list.length) }), t("plugins_stat_total")] }),
-            supported ? jsx2.jsxs("span", { className: "wb-addons-stat", children: [jsx2.jsx("b", { children: String(updatable) }), t("plugins_stat_updatable")] }) : null
-          ] }),
-          jsx2.jsx("button", {
-            type: "button",
-            className: "wb-btn",
-            onClick: checkAll,
-            disabled: !supported || !list.length,
-            children: t("plugins_check_all")
-          })
-        ] });
-        var body;
-        if (snap.loading) {
-          body = jsx2.jsx("div", { className: "wb-msg", role: "status", children: t("plugins_loading") });
-        } else if (snap.error) {
-          body = jsx2.jsxs("div", { className: "wb-addons-error", children: [
-            jsx2.jsx("div", { className: "wb-err", role: "alert", children: snap.error }),
-            jsx2.jsx(Btn, { h: jsx2.jsx, kind: "ghost", children: t("plugins_retry"), onClick: load })
-          ] });
-        } else if (!list.length) {
-          body = jsx2.jsx("div", { className: "wb-msg wb-empty-cta", children: t("plugins_no_source") });
-        } else {
-          body = jsx2.jsxs("div", { className: "wb-addons-tablewrap", children: [
-            jsx2.jsxs("table", { className: "wb-addons-table", "data-addons-table": "1", children: [
-              jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [
-                jsx2.jsx("th", { children: t("plugins_col_name") }),
-                jsx2.jsx("th", { children: t("plugins_col_version") }),
-                jsx2.jsx("th", { children: t("plugins_col_source") }),
-                jsx2.jsx("th", { children: t("plugins_col_status") }),
-                jsx2.jsx("th", { className: "wb-addons-col-actions", children: t("plugins_col_actions") })
-              ] }) }),
-              jsx2.jsx("tbody", { children: list.map(function(row) {
-                var live = rows[row.id] || {};
-                var busy = live.busy === "checking" || live.busy === "installing" || live.busy === "migrating" || live.busy === "exporting";
-                var actions = [];
-                if (row.error || row.migration && row.migration.ok === false) {
-                  actions.push(jsx2.jsx(Btn, {
-                    h: jsx2.jsx,
-                    key: "migrate-retry",
-                    kind: "primary",
-                    disabled: busy,
-                    children: live.busy === "migrating" ? t("migration_retrying") : t("plugins_retry"),
-                    onClick: function() {
-                      retryMigrationOne(row);
-                    }
-                  }));
-                  actions.push(jsx2.jsx(Btn, {
-                    h: jsx2.jsx,
-                    key: "migrate-export",
-                    kind: "ghost",
-                    disabled: busy,
-                    children: live.busy === "exporting" ? t("migration_exporting") : t("migration_export"),
-                    onClick: function() {
-                      exportDomainOne(row);
-                    }
-                  }));
-                }
-                if (row.update && supported) {
-                  actions.push(jsx2.jsx(Btn, {
-                    h: jsx2.jsx,
-                    key: "check",
-                    kind: "ghost",
-                    disabled: busy,
-                    children: live.busy === "checking" ? t("plugins_checking") : t("plugins_check"),
-                    onClick: function() {
-                      checkOne(row);
-                    }
-                  }));
-                  if (live.versions && live.versions.length) {
-                    actions.push(jsx2.jsx(DS.Select, {
-                      className: "wb-addons-vsel",
-                      key: "vsel",
-                      "aria-label": t("plugins_versions"),
-                      value: live.pick || live.versions[0],
-                      disabled: busy || live.canSwitch === false,
-                      title: live.canSwitch === false ? t("plugins_local") : "",
-                      onChange: function(e) {
-                        setRow(row.id, { pick: e.target.value });
-                      },
-                      children: live.versions.map(function(version) {
-                        var current = version === row.installed;
-                        return jsx2.jsx("option", { value: version, children: current ? version + " \xB7 " + t("plugins_current") : version, key: version });
-                      })
-                    }));
-                    if (live.canSwitch !== false) {
-                      actions.push(jsx2.jsx(Btn, {
-                        h: jsx2.jsx,
-                        key: "install",
-                        disabled: busy || (live.pick || live.versions[0]) === row.installed,
-                        children: live.busy === "installing" ? t("plugins_installing") : t("plugins_switch"),
-                        onClick: function() {
-                          installOne(row, live.pick || live.versions[0]);
-                        }
-                      }));
-                    }
-                  }
-                }
-                if (row.command) {
-                  actions.push(jsx2.jsx(Btn, {
-                    h: jsx2.jsx,
-                    key: "copy",
-                    kind: "ghost",
-                    children: row.local ? t("plugins_copy_upgrade") : t("plugins_copy"),
-                    title: row.command,
-                    onClick: function() {
-                      copyText(row.command).then(function() {
-                        setNotice({ kind: "ok", text: t("plugins_copied"), command: row.command });
-                      }).catch(function() {
-                        setNotice({ kind: "warn", text: t("plugins_copy_failed"), command: row.command });
-                      });
-                    }
-                  }));
-                }
-                var failed = Boolean(row.error) || Boolean(row.migration && row.migration.ok === false);
-                var failText = row.error || row.migration && row.migration.error || "";
-                var statusText = live.text || (failed ? t("migration_failed") + "\uFF1A" + failText : row.local ? t("plugins_local") : "");
-                var tone = live.tone || (failed ? "error" : row.local ? "muted" : "");
-                return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
-                  jsx2.jsxs("td", { children: [
-                    jsx2.jsx("div", { className: "wb-addons-name", children: pickTitle2(row.title, lang) }),
-                    jsx2.jsx("div", { className: "wb-addons-id", children: row.id })
-                  ] }),
-                  jsx2.jsx("td", { children: jsx2.jsx(VersionCell, { row }) }),
-                  jsx2.jsx("td", { children: jsx2.jsx(SourceCell, { row }) }),
-                  jsx2.jsx("td", { children: statusText ? jsx2.jsx("span", { className: "wb-addons-status" + (tone ? " " + tone : ""), title: live.detail || failText || "", "data-addon-status": row.id, children: statusText }) : jsx2.jsx("span", { className: "wb-addons-dim", "data-addon-status": row.id, children: "\u2014" }) }),
-                  jsx2.jsx("td", { className: "wb-addons-col-actions", children: jsx2.jsx("div", { className: "wb-actions", children: actions }) })
-                ] }, row.id);
-              }) })
-            ] })
-          ] });
-        }
-        return jsx2.jsxs("div", { className: "wb-addons", children: [
-          supported ? null : jsx2.jsx(Notice, { h: jsx2.jsx, kind: "warn", text: snap.data && snap.data.note || t("plugins_manual") }),
-          risk,
-          bar,
-          notice.text ? jsx2.jsxs("div", {
-            className: "wb-notice " + (notice.kind === "ok" ? "ok" : notice.kind === "warn" ? "warn" : notice.kind === "error" ? "error" : "info"),
-            children: [
-              jsx2.jsx("span", { children: notice.text }),
-              notice.command ? jsx2.jsx("code", { className: "wb-addons-cmd", children: notice.command }) : null
-            ]
-          }) : null,
-          body
-        ] });
-      }
-      return jsx2.jsxs("div", { className: "wb-root", children: [
-        jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
-          deps.head(t("tab_addons"), t("addons_desc")),
-          jsx2.jsx(AddonsBody, {})
-        ] })
-      ] });
-    };
-  }
-});
-
 // packages/shell/client/views-styles.cjs
 var require_views_styles = __commonJS({
   "packages/shell/client/views-styles.cjs"(exports2, module2) {
@@ -30591,16 +33166,23 @@ function WorkbenchPage(props) {
     return jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang, t, head: pageHead });
   }
   if (route === "addons") {
-    var addonsPageMod = require_addons_page();
-    return addonsPageMod({
-      jsx,
-      React: react,
-      api: HostPages.hostApi(api),
-      t,
-      lang,
-      head: pageHead,
-      openBackup: function() {
-        go("data", { tab: "backup" });
+    return h(HostVariants.PageHost, {
+      h,
+      pageId: "addons",
+      display,
+      props: {
+        jsx,
+        React: react,
+        h,
+        api: HostPages.hostApi(api),
+        t,
+        lang,
+        head: pageHead,
+        addons,
+        go,
+        openBackup: function() {
+          go("data", { tab: "backup" });
+        }
       }
     });
   }
@@ -30620,7 +33202,31 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "config") {
-    return jsx.jsx(HostPages.ConfigView, { addons, jsx, React: react, api, lang, t, head: pageHead });
+    return h(HostVariants.PageHost, {
+      h,
+      pageId: "config",
+      display,
+      props: {
+        addons,
+        jsx,
+        React: react,
+        h,
+        api,
+        lang,
+        t,
+        head: pageHead,
+        go,
+        openAddon
+      }
+    });
+  }
+  if (route === "theme") {
+    return h(HostVariants.PageHost, {
+      h,
+      pageId: "theme",
+      display,
+      props: { jsx, React: react, h, api, lang, t, head: pageHead, go }
+    });
   }
   if (route === "account") {
     return jsx.jsxs("div", { className: "wb-root", children: [

@@ -13,6 +13,7 @@ var CL = require("../../addons/lib/card-list.cjs");
 var PS = require("../../addons/lib/panel-host-styles.cjs");
 var SF = require("../../addons/lib/section-fold.cjs");
 var SB = require("../../addons/lib/sticky-bar.cjs");
+var PG = require("./pages-styles.cjs");
 
 var CSS = [
   // —— 页面骨架：顶栏固定一行，主平面独立滚动 ——
@@ -116,4 +117,4 @@ var CSS = [
   ".wbh-payload{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
 ].join("\n");
 
-module.exports = [CSS, CL.styles, PS, SF.css, SB.styles].join("\n");
+module.exports = [CSS, CL.styles, PS, SF.css, SB.styles, PG].join("\n");

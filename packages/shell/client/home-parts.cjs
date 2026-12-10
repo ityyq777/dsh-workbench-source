@@ -17,6 +17,11 @@ var ICONS = {
   grip: require("lucide-react/icons/grip-vertical").default,
   copy: require("lucide-react/icons/copy").default,
   close: require("lucide-react/icons/x").default,
+  // 设置页主操作（备份与导入）与主题页主操作（浅深对照）各要一个能自解释的图标，
+  // 顶栏动作是纯图标按钮，没有图标就只能退回把中文塞进小圆点里。
+  download: require("lucide-react/icons/download").default,
+  contrast: require("lucide-react/icons/contrast").default,
+  sliders: require("lucide-react/icons/sliders-horizontal").default,
 };
 
 /**

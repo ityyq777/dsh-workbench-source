@@ -325,4 +325,4 @@ function ConfigView(props) {
   return configPage(props);
 }
 
-module.exports = { PreferenceView: PreferenceView, dataPage: dataPage, dataBody: dataBody, configPage: configPage, configBody: configBody, configRows: configRows, ConfigView: ConfigView, DataView: HostDataView, hostApi: hostApi };
+module.exports = { PreferenceView: PreferenceView, dataPage: dataPage, dataBody: dataBody, configPage: configPage, configBody: configBody, configRows: configRows, hostConfigPane: hostConfigPane, ConfigView: ConfigView, DataView: HostDataView, hostApi: hostApi };

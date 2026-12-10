@@ -768,12 +768,14 @@ function WorkbenchPage(props) {
     return jsx.jsx(AutomationPage, { h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
   }
   if (route === "addons") {
-    // 宿主页面只持有 POST 通道（api.post），复用 host-pages.cjs 的 hostApi 适配成 api.call。
-    var addonsPageMod = require("./addons-page.cjs");
-    // openBackup：版本操作区旁的「先备份」入口直达「数据」页的备份页签，不另做弹窗或新流程。
-    return addonsPageMod({
-      jsx: jsx, React: react, api: HostPages.hostApi(api), t: t, lang: lang, head: pageHead,
-      openBackup: function () { go("data", { tab: "backup" }); },
+    // 页面自己按屏宽裁决到窄/紧凑/平板/宽四个壳；openBackup 直达「数据」页备份页签，不另开弹窗。
+    return h(HostVariants.PageHost, {
+      h: h, pageId: "addons", display: display,
+      props: {
+        jsx: jsx, React: react, h: h, api: HostPages.hostApi(api), t: t, lang: lang, head: pageHead,
+        addons: addons, go: go,
+        openBackup: function () { go("data", { tab: "backup" }); },
+      },
     });
   }
   if (route === "views") {
@@ -787,7 +789,21 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "config") {
-    return jsx.jsx(HostPages.ConfigView, { addons: addons, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
+    // 设置页同样交给宿主变体裁决：宽档仍是既有双栏，窄档走「折叠目录 → 整屏子页」。
+    return h(HostVariants.PageHost, {
+      h: h, pageId: "config", display: display,
+      props: {
+        addons: addons, jsx: jsx, React: react, h: h, api: api, lang: lang, t: t, head: pageHead,
+        go: go, openAddon: openAddon,
+      },
+    });
+  }
+  if (route === "theme") {
+    // 主题页只读 token（getComputedStyle），不写任何配置；窄档预览也不落 localStorage。
+    return h(HostVariants.PageHost, {
+      h: h, pageId: "theme", display: display,
+      props: { jsx: jsx, React: react, h: h, api: api, lang: lang, t: t, head: pageHead, go: go },
+    });
   }
   if (route === "account") {
     return jsx.jsxs("div", { className: "wb-root", children: [

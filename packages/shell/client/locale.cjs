@@ -578,5 +578,9 @@ var LOCALE = {
 var AUTO_LOCALE = require("./automation/locale.cjs");
 Object.assign(LOCALE.zh, AUTO_LOCALE.zh);
 Object.assign(LOCALE.en, AUTO_LOCALE.en);
+// 设置/插件/主题三页的窄档文案（窄档 v2 新增），单独成文件避免本文件越过单文件上限。
+var PAGE_LOCALE = require("./pages-locale.cjs");
+Object.assign(LOCALE.zh, PAGE_LOCALE.zh);
+Object.assign(LOCALE.en, PAGE_LOCALE.en);
 
 module.exports = LOCALE;

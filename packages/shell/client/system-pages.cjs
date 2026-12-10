@@ -63,6 +63,8 @@ function manageCards(deps) {
     // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
     card("data", "数", t("tab_data"), t("data_desc")),
     card("config", "配", t("tab_config"), t("config_desc")),
+    // 主题页是新页：只读当前生效 token + 页内预览，仓库暂无主题切换代码（设计稿 R3）。
+    card("theme", "题", t("tab_theme"), t("theme_desc")),
     card("audit", "审", t("tab_audit"), t("audit_desc")),
     card("account", "账", t("tab_account"), t("account_desc")),
   ];
