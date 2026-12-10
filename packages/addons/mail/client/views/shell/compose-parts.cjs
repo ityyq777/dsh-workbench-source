@@ -9,6 +9,8 @@
  */
 
 var DS = require("../../../../lib/dropdown-select.cjs");
+// 附件折叠走共享 Disclosure（此前是本文件手写的 <details>，观感与别处折叠头不一致）。
+var Disclosure = require("../../../../lib/disclosure.cjs").createDisclosure(require("react")).Disclosure;
 var C = require("../../ui/common.cjs");
 var M = require("../../ui/compose-model.cjs");
 var useAttachments = require("../../ui/send-attachments.cjs");
@@ -93,7 +95,7 @@ function AddressChips(p) {
         onClick: function () { setOpen(!open); },
       }, "＋")),
     open
-      ? h("div", { className: "wbml-chip-panel", role: "dialog", "aria-label": "选择收件人" },
+      ? h("div", { className: "wbml-chip-panel", role: "group", "aria-label": "选择收件人" },
           h("input", {
             className: "wbml-input",
             placeholder: "搜索账户或邮箱",
@@ -260,8 +262,7 @@ function Editor(p) {
       onChange: function (v) { change("to", v); },
     }),
     field("cc", "抄送"), field("subject", "主题"), field("text", "正文", true),
-    h("details", { className: "wbml-attach-fold" },
-      h("summary", null, "附件"),
+    h(Disclosure, { className: "wbml-attach-fold", title: "附件" },
       attachments.render(h, busy)),
     h(C.Notice, { h: h, kind: "error", text: notice }),
     p.hideActions ? null : h("div", { className: "wbml-actions" },

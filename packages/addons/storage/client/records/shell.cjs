@@ -28,6 +28,8 @@ function ensureStyles() {
       stickyBar.styles,
       ListPager.styles,
       filterStyles.join("\n"),
+      // 详情备注的 Markdown 体与逐块切换按钮共用 tasks 同款样式。
+      require("../../../lib/body-styles.cjs"),
     ].join("\n"),
     addon: "wb-addon-storage",
   });
@@ -69,6 +71,9 @@ function RecordsScreen(props) {
     },
     onDetail: function (row) {
       store.panels.openDetail(row);
+    },
+    onRefresh: function () {
+      store.refresh();
     },
     onAbout: function () {
       store.panels.openAbout();

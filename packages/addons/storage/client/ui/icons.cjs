@@ -33,6 +33,7 @@ var set = icons.create("wbi", {
   location: require("lucide-react/icons/map-pin").default,
   check: require("lucide-react/icons/check-square").default,
   close: require("lucide-react/icons/x").default,
+  pilcrow: require("lucide-react/icons/pilcrow").default,
   table: require("lucide-react/icons/table").default,
   reset: require("lucide-react/icons/rotate-ccw").default,
 }, { fallback: "box", focusable: true, sizeOf: sizeOf });

@@ -17,14 +17,23 @@ db.exec("INSERT INTO task_node(id,name,type,parent_id,path,created_at,updated_at
 const insert = db.prepare(
   'INSERT INTO task(id,title,status,table_id,publish_date,target_date,done_date,shutdown_date,created_at,updated_at,deleted_at,claimed_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
 );
-const T = Date.parse('2026-11-10T10:00:00+08:00');
+// 30d 窗口是「今天往前 30 天」，写死绝对日期过一天就滑出窗口（2026-12-10 起首次爆出）。
+// 四个关键日相对今天取：D29 = 窗口起点（今天 - 29 天），D28/D27/D26 顺延。
+const dayStr = (offset) => {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  const pad = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+};
+const D29 = dayStr(-29), D28 = dayStr(-28), D27 = dayStr(-27), D26 = dayStr(-26);
+const T = new Date(D29 + 'T10:00:00').getTime();
 const add = (id, status, publish, target, done = null, shutdown = null, deleted = null, claimed = null) =>
   insert.run(id, id, status, 't1', publish, target, done, shutdown, T, T, deleted, claimed);
 
-add('a', '2', '2026-11-10', '2026-11-12', '2026-11-11', null, null, T); // 完成 + 接取
-add('b', '1', '2026-11-10', '2026-11-10', null, '2026-11-12'); // 关闭
-add('c', '4', '2026-11-13', '2026-11-13', null, null, null, T); // 已接取未完成
-add('gone', '2', '2026-11-10', '2026-11-10', '2026-11-10', null, 123, T); // 已删除，全部不计
+add('a', '2', D29, D27, D28, null, null, T); // 完成 + 接取
+add('b', '1', D29, D29, null, D27); // 关闭
+add('c', '4', D26, D26, null, null, null, T); // 已接取未完成
+add('gone', '2', D29, D29, D29, null, 123, T); // 已删除，全部不计
 
 const report = call('tasks.statsReport', { range: '30d' });
 const buckets = Object.create(null);
@@ -32,21 +41,21 @@ for (const row of report.eventTrend) buckets[row.bucket] = row;
 
 assert.equal(report.eventTrend.length, report.trend.length, '事件趋势与旧趋势桶数一致');
 assert.deepEqual(report.eventTrendTypes, ['publish', 'done', 'shutdown', 'claimed', 'target']);
-assert.equal(Object.prototype.hasOwnProperty.call(buckets['2026-11-10'], 'created'), false, '新序列不混入旧字段');
+assert.equal(Object.prototype.hasOwnProperty.call(buckets[D29], 'created'), false, '新序列不混入旧字段');
 
 const expect = {
-  // c 的 claimed_at 落在 11-10，所以接取日按 claimed_at 记在 11-10 而不是发布日 11-13。
-  '2026-11-10': { publish: 2, done: 0, shutdown: 0, claimed: 2, target: 1 },
-  '2026-11-11': { publish: 0, done: 1, shutdown: 0, claimed: 0, target: 0 },
-  '2026-11-12': { publish: 0, done: 0, shutdown: 1, claimed: 0, target: 1 },
-  '2026-11-13': { publish: 1, done: 0, shutdown: 0, claimed: 0, target: 1 },
+  // c 的 claimed_at 落在 D29（窗口起点），所以接取日按 claimed_at 记在 D29 而不是发布日 D26。
+  [D29]: { publish: 2, done: 0, shutdown: 0, claimed: 2, target: 1 },
+  [D28]: { publish: 0, done: 1, shutdown: 0, claimed: 0, target: 0 },
+  [D27]: { publish: 0, done: 0, shutdown: 1, claimed: 0, target: 1 },
+  [D26]: { publish: 1, done: 0, shutdown: 0, claimed: 0, target: 1 },
 };
 for (const [day, values] of Object.entries(expect)) {
   for (const [k, n] of Object.entries(values)) assert.equal(buckets[day][k], n, day + ' ' + k);
 }
 
-// 口径与年度活动日历完全一致（抽三个维度对比）。
-const calendar = call('tasks.activityCalendar', { year: 2026 });
+// 口径与年度活动日历完全一致（抽三个维度对比）；年份跟随起始日，跨年也不失配。
+const calendar = call('tasks.activityCalendar', { year: Number(D29.slice(0, 4)) });
 const byDate = Object.create(null);
 for (const day of calendar.days) byDate[day.date] = day;
 for (const day of Object.keys(expect)) {
@@ -56,7 +65,7 @@ for (const day of Object.keys(expect)) {
 }
 
 // 旧趋势卡的三条线语义不变：created 仍是 created_at，done 仍是 done_date 非空。
-const trendRow = report.trend.find((row) => row.bucket === '2026-11-11');
+const trendRow = report.trend.find((row) => row.bucket === D28);
 assert.equal(trendRow.done, 1, '旧 trend.done 仍按 done_date 计');
 assert.equal(report.totals.total, 3, '活动总数只算未删除任务（a/b/c）');
 
@@ -66,7 +75,7 @@ assert.equal(empty.eventTrend.length, 3);
 for (const row of empty.eventTrend) for (const k of ['publish', 'done', 'shutdown', 'claimed', 'target']) assert.equal(row[k], 0);
 
 // 接取必须走 COALESCE 回退：有 claimed_at 用其本地日，没有则用 publish_date（历史任务）。
-const fallback = call('tasks.statsReport', { from: '2026-11-10', to: '2026-11-10' });
+const fallback = call('tasks.statsReport', { from: D29, to: D29 });
 assert.equal(fallback.eventTrend[0].claimed, 2, 'claimed 走 COALESCE：a 与 c 用 claimed_at 本地日，状态 1 的 b 不计入');
 
 console.log('EVENT TREND PASS: 五序列与活动日历同口径，claimed 走 COALESCE 回退，旧 trend/totals 未受影响');

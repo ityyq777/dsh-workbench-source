@@ -1474,7 +1474,6 @@ var require_styles = __commonJS({
       ".wbml-chip-option{min-height:40px;text-align:left;border:0;background:transparent;color:var(--wb-fg);font:inherit;padding:6px 8px;border-radius:8px;cursor:pointer}",
       ".wbml-chip-option:hover{background:color-mix(in srgb,var(--wb-fg) 8%,transparent)}",
       ".wbml-attach-fold{margin-top:2px}",
-      ".wbml-attach-fold>summary{cursor:pointer;font-size:13px;color:var(--wb-muted);padding:6px 0}",
       ".wbmlc-sendbar{position:sticky;bottom:0;z-index:3;background:var(--wb-card);border-top:1px solid var(--wb-border);box-shadow:0 -6px 18px color-mix(in srgb,var(--wb-fg) 8%,transparent)}",
       ".wbml-compose-midgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start;min-height:0}",
       ".wbml-compose-midmain{min-width:0;display:flex;flex-direction:column;gap:12px}",
@@ -1719,6 +1718,22 @@ var require_dropdown_select = __commonJS({
   }
 });
 
+// wb-shared:disclosure
+var require_disclosure = __commonJS({
+  "wb-shared:disclosure"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["disclosure"];
+  }
+});
+
 // packages/addons/mail/client/ui/send-attachments.cjs
 var require_send_attachments = __commonJS({
   "packages/addons/mail/client/ui/send-attachments.cjs"(exports2, module2) {
@@ -1845,6 +1860,7 @@ var require_compose_parts = __commonJS({
   "packages/addons/mail/client/views/shell/compose-parts.cjs"(exports2, module2) {
     "use strict";
     var DS = require_dropdown_select();
+    var Disclosure = require_disclosure().createDisclosure(require("react")).Disclosure;
     var C = require_common();
     var M = require_compose_model();
     var useAttachments = require_send_attachments();
@@ -1950,7 +1966,7 @@ var require_compose_parts = __commonJS({
         ),
         open ? h(
           "div",
-          { className: "wbml-chip-panel", role: "dialog", "aria-label": "\u9009\u62E9\u6536\u4EF6\u4EBA" },
+          { className: "wbml-chip-panel", role: "group", "aria-label": "\u9009\u62E9\u6536\u4EF6\u4EBA" },
           h("input", {
             className: "wbml-input",
             placeholder: "\u641C\u7D22\u8D26\u6237\u6216\u90AE\u7BB1",
@@ -2151,9 +2167,8 @@ var require_compose_parts = __commonJS({
         field("subject", "\u4E3B\u9898"),
         field("text", "\u6B63\u6587", true),
         h(
-          "details",
-          { className: "wbml-attach-fold" },
-          h("summary", null, "\u9644\u4EF6"),
+          Disclosure,
+          { className: "wbml-attach-fold", title: "\u9644\u4EF6" },
           attachments.render(h, busy)
         ),
         h(C.Notice, { h, kind: "error", text: notice }),
@@ -2862,22 +2877,6 @@ var require_message_rows = __commonJS({
       }
       return rows;
     };
-  }
-});
-
-// wb-shared:disclosure
-var require_disclosure = __commonJS({
-  "wb-shared:disclosure"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["disclosure"];
   }
 });
 

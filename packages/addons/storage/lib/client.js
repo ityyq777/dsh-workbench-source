@@ -1161,17 +1161,41 @@ var init_x = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
+var pilcrow_exports = {};
+__export(pilcrow_exports, {
+  __iconData: () => __iconData25,
+  default: () => Pilcrow
+});
+var __iconData25, Pilcrow;
+var init_pilcrow = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
+    init_createLucideIcon();
+    __iconData25 = {
+      name: "pilcrow",
+      size: 24,
+      node: [
+        ["path", { d: "M13 4v16", key: "8vvj80" }],
+        ["path", { d: "M17 4v16", key: "7dpous" }],
+        ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
+      ]
+    };
+    __iconData25.node;
+    Pilcrow = createLucideIcon(__iconData25);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table.mjs
 var table_exports = {};
 __export(table_exports, {
-  __iconData: () => __iconData25,
+  __iconData: () => __iconData26,
   default: () => Table
 });
-var __iconData25, Table;
+var __iconData26, Table;
 var init_table = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/table.mjs"() {
     init_createLucideIcon();
-    __iconData25 = {
+    __iconData26 = {
       name: "table",
       size: 24,
       node: [
@@ -1181,22 +1205,22 @@ var init_table = __esm({
         ["path", { d: "M3 15h18", key: "5xshup" }]
       ]
     };
-    __iconData25.node;
-    Table = createLucideIcon(__iconData25);
+    __iconData26.node;
+    Table = createLucideIcon(__iconData26);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
 var rotate_ccw_exports = {};
 __export(rotate_ccw_exports, {
-  __iconData: () => __iconData26,
+  __iconData: () => __iconData27,
   default: () => RotateCcw
 });
-var __iconData26, RotateCcw;
+var __iconData27, RotateCcw;
 var init_rotate_ccw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs"() {
     init_createLucideIcon();
-    __iconData26 = {
+    __iconData27 = {
       name: "rotate-ccw",
       size: 24,
       node: [
@@ -1204,8 +1228,8 @@ var init_rotate_ccw = __esm({
         ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
       ]
     };
-    __iconData26.node;
-    RotateCcw = createLucideIcon(__iconData26);
+    __iconData27.node;
+    RotateCcw = createLucideIcon(__iconData27);
   }
 });
 
@@ -1243,6 +1267,7 @@ var require_icons2 = __commonJS({
       location: (init_map_pin(), __toCommonJS(map_pin_exports)).default,
       check: (init_check_square(), __toCommonJS(check_square_exports)).default,
       close: (init_x(), __toCommonJS(x_exports)).default,
+      pilcrow: (init_pilcrow(), __toCommonJS(pilcrow_exports)).default,
       table: (init_table(), __toCommonJS(table_exports)).default,
       reset: (init_rotate_ccw(), __toCommonJS(rotate_ccw_exports)).default
     }, { fallback: "box", focusable: true, sizeOf });
@@ -1521,7 +1546,7 @@ var require_parts = __commonJS({
     var SP = require_state_panel();
     var chartsLib = require_stats_charts();
     var h2 = ui.h;
-    var charts = chartsLib.primitives("wbst", {});
+    var charts = chartsLib.primitives("wbst", { icons: require_icons2().ICONS, icoSize: 14 });
     function numText(value, lang) {
       if (value === null || value === void 0) return "\u2014";
       try {
@@ -1565,9 +1590,8 @@ var require_parts = __commonJS({
             key: item.key,
             label: item.label,
             value: item.value,
-            icon: function() {
-              return h2(ui.Icon, { name: item.icon, size: 14 });
-            },
+            // 共享 Kpi 的 ico() 只认图标表里的字符串键，别传函数。
+            icon: item.icon,
             tone: item.tone,
             lang: state.lang
           });
@@ -2673,6 +2697,65 @@ var require_parts2 = __commonJS({
   }
 });
 
+// packages/addons/lib/body-mode.cjs
+var require_body_mode = __commonJS({
+  "packages/addons/lib/body-mode.cjs"(exports2, module2) {
+    var KEY = "wb.bodyMode";
+    var EVENT = "wb-body-mode";
+    var CHOSEN = KEY + ".chosen";
+    function normalize(value) {
+      return value === "text" ? "text" : "markdown";
+    }
+    function get() {
+      try {
+        return normalize(window.localStorage.getItem(KEY));
+      } catch (_) {
+        return "markdown";
+      }
+    }
+    function set(value) {
+      value = normalize(value);
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem(KEY, value);
+          window.localStorage.setItem(CHOSEN, "1");
+        } catch (_) {
+        }
+        window.dispatchEvent(new CustomEvent(EVENT, { detail: value }));
+      }
+      return value;
+    }
+    function seedIfUnset(value) {
+      if (typeof window === "undefined") return false;
+      try {
+        if (window.localStorage.getItem(CHOSEN)) return false;
+        window.localStorage.setItem(KEY, normalize(value));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+    function useMode(React) {
+      var state = React.useState(get());
+      React.useEffect(function() {
+        if (typeof window === "undefined") return;
+        function changed(e) {
+          state[1](e.type === EVENT ? normalize(e.detail) : get());
+        }
+        window.addEventListener(EVENT, changed);
+        window.addEventListener("storage", changed);
+        state[1](get());
+        return function() {
+          window.removeEventListener(EVENT, changed);
+          window.removeEventListener("storage", changed);
+        };
+      }, []);
+      return state[0];
+    }
+    module2.exports = { get, set, seedIfUnset, useMode };
+  }
+});
+
 // packages/addons/storage/client/records/copy.cjs
 var require_copy2 = __commonJS({
   "packages/addons/storage/client/records/copy.cjs"(exports2, module2) {
@@ -2695,6 +2778,7 @@ var require_copy2 = __commonJS({
         lockedTitle: "\u6807\u7B7E\u4E0D\u53EF\u7528",
         lockedText: "\u6807\u7B7E\u63D2\u4EF6\u6CA1\u6709\u542F\u7528\uFF0C\u7B5B\u9009\u91CC\u7684\u6807\u7B7E\u5165\u53E3\u4F1A\u9690\u85CF\u3002",
         search: "\u641C\u7D22",
+        refresh: "\u5237\u65B0",
         searchTitle: "\u641C\u7D22\u7269\u54C1",
         searchPlaceholder: "\u540D\u79F0 / \u54C1\u724C / \u4F4D\u7F6E / \u5907\u6CE8",
         searchPh: "\u540D\u79F0 / \u54C1\u724C / \u4F4D\u7F6E / \u5907\u6CE8",
@@ -2791,6 +2875,7 @@ var require_copy2 = __commonJS({
         lockedTitle: "Tags unavailable",
         lockedText: "The tags addon is off, so tag filters are hidden.",
         search: "Search",
+        refresh: "Refresh",
         searchTitle: "Search items",
         searchPlaceholder: "Name / brand / location / note",
         searchPh: "Name / brand / location / note",
@@ -2890,6 +2975,22 @@ var require_filter_checklist = __commonJS({
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["filter-checklist"];
+  }
+});
+
+// wb-shared:dropdown-select
+var require_dropdown_select = __commonJS({
+  "wb-shared:dropdown-select"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["dropdown-select"];
   }
 });
 
@@ -3227,6 +3328,54 @@ var require_editor = __commonJS({
   }
 });
 
+// wb-shared:markdown
+var require_markdown = __commonJS({
+  "wb-shared:markdown"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Amarkdown \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "markdown")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 markdown\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["markdown"];
+  }
+});
+
+// wb-shared:body-toggle
+var require_body_toggle = __commonJS({
+  "wb-shared:body-toggle"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Abody-toggle \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "body-toggle")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 body-toggle\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["body-toggle"];
+  }
+});
+
+// wb-shared:body-copy
+var require_body_copy = __commonJS({
+  "wb-shared:body-copy"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Abody-copy \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "body-copy")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 body-copy\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["body-copy"];
+  }
+});
+
 // packages/addons/storage/client/records/panels.cjs
 var require_panels2 = __commonJS({
   "packages/addons/storage/client/records/panels.cjs"(exports2, module2) {
@@ -3234,9 +3383,15 @@ var require_panels2 = __commonJS({
     var ui = require_ui();
     var SB = require_sticky_bar();
     var FC = require_filter_checklist();
+    var DS = require_dropdown_select();
     var TagFilter = require_tagfilter();
     var parts = require_parts2();
     var editor = require_editor();
+    var bodyLib = require_markdown();
+    var BodyMode = require_body_toggle()(React);
+    var bodyMode = require_body_mode();
+    var Body = bodyLib.createBody(React);
+    var bodyCopy = require_body_copy();
     var h2 = ui.h;
     var SORTS = ["update_time", "create_time", "name", "stock", "location"];
     function Header(props) {
@@ -3408,6 +3563,8 @@ var require_panels2 = __commonJS({
       var row = store.row(props.id);
       var state = store.state;
       var t = state.t;
+      var remarkMode = React.useState(bodyMode.get());
+      var remarkState = remarkMode[0];
       if (!row) {
         return h2("div", { className: "wbi-panel-body" }, h2(parts.StateBlock, { store, kind: "empty" }));
       }
@@ -3426,7 +3583,7 @@ var require_panels2 = __commonJS({
           { className: "wbi-detail-line" },
           h2("span", { className: "wbi-label" }, t.location),
           h2(
-            "select",
+            DS.Select,
             {
               className: "wbi-input",
               value: state.locations.some(function(entry) {
@@ -3443,7 +3600,12 @@ var require_panels2 = __commonJS({
           )
         ),
         h2(Header, { title: t.remark }),
-        h2("p", { className: "wbi-detail-text" }, row.remark || t.noRemark),
+        row.remark ? h2(
+          "div",
+          { className: "wbi-detail-remark" },
+          h2(BodyMode, { label: t.remark, mode: remarkState, onChange: remarkMode[1], t: bodyCopy[state.lang === "en" ? "en" : "zh"], Icon: ui.Icon }),
+          h2(Body, { text: row.remark, mode: remarkState })
+        ) : h2("p", { className: "wbi-detail-text" }, t.noRemark),
         h2(Header, { title: t.images }),
         row.imgList && row.imgList.length ? h2(
           "div",
@@ -3652,6 +3814,7 @@ var require_store2 = __commonJS({
   "packages/addons/storage/client/records/store.cjs"(exports2, module2) {
     var React = require("react");
     var configClient = require_config_client();
+    var bodyMode = require_body_mode();
     var panelsMod = require_panel_host();
     var COPY = require_copy2();
     var CFG_FALLBACK = {
@@ -3696,7 +3859,6 @@ var require_store2 = __commonJS({
         pageSize: 16,
         threshold: 3,
         confirmDelete: true,
-        bodyMode: "markdown",
         // 数据
         rows: [],
         total: 0,
@@ -3842,7 +4004,7 @@ var require_store2 = __commonJS({
           s.pageSize = numberOr(cfg["list.pageSize"], 16, 1);
           s.threshold = numberOr(cfg["ui.lowStockThreshold"], 3, 0);
           s.confirmDelete = cfg["ui.confirmDelete"] !== false;
-          s.bodyMode = cfg["ui.bodyMode"] === "text" ? "text" : "markdown";
+          bodyMode.seedIfUnset(cfg["ui.bodyMode"] === "text" ? "text" : "markdown");
           s.sort = typeof cfg["list.sortColumn"] === "string" ? cfg["list.sortColumn"] : "update_time";
           s.order = cfg["list.sortOrder"] === "asc" ? "asc" : "desc";
           s.ready = true;
@@ -4419,6 +4581,36 @@ var require_styles3 = __commonJS({
   }
 });
 
+// packages/addons/lib/body-styles.cjs
+var require_body_styles = __commonJS({
+  "packages/addons/lib/body-styles.cjs"(exports2, module2) {
+    module2.exports = `
+.wb-body-label{float:left;position:relative;z-index:1;margin:1px 6px 0 0;padding:1px 4px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1.6;color:color-mix(in srgb,var(--dsw-alias-brand-primary) 56%,var(--wb-text));background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,var(--wb-card));white-space:nowrap}
+.wb-body-label.wb-review-label{color:color-mix(in srgb,var(--wb-ok) 58%,var(--wb-text));background:color-mix(in srgb,var(--wb-ok) 10%,var(--wb-card))}
+.wb-markdown{white-space:normal;min-width:0;overflow-wrap:anywhere}.wb-markdown:after{content:'';display:table;clear:both}
+.wb-markdown p{margin:0 0 6px;white-space:pre-wrap}.wb-markdown>:last-child{margin-bottom:0}
+.wb-markdown h1,.wb-markdown h2,.wb-markdown h3,.wb-markdown h4,.wb-markdown h5,.wb-markdown h6{margin:6px 0;font-weight:650;line-height:1.6}
+.wb-markdown>:first-child{margin-top:0}.wb-markdown h1{font-size:16px}.wb-markdown h2{font-size:15px}.wb-markdown h3{font-size:14px}.wb-markdown h4,.wb-markdown h5,.wb-markdown h6{font-size:13px}
+.wb-markdown ul,.wb-markdown ol{margin:4px 0;padding-left:24px;display:flow-root}.wb-markdown li{margin:1px 0}
+.wb-markdown blockquote{border-left:2px solid currentColor;padding-left:9px;margin:4px 0;display:flow-root}
+.wb-markdown pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;border-radius:6px;background:color-mix(in srgb,currentColor 7%,transparent);display:flow-root;margin:5px 0}
+.wb-markdown code,.wb-body-text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.wb-markdown code{background:color-mix(in srgb,currentColor 7%,transparent);border-radius:3px;padding:1px 3px}.wb-markdown pre code{padding:0;background:none}
+.wb-markdown a{color:inherit;text-decoration:underline}.wb-markdown hr{border:0;border-top:1px solid currentColor;opacity:.3;clear:both}
+.wb-body-text{white-space:pre-wrap;overflow-wrap:anywhere}.wb-body-text:after{content:'';display:table;clear:both}
+.wb-body-section{min-width:0;overflow-anchor:none}
+.wb-body-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;padding-left:12px;min-height:24px}
+.wb-body-heading .wb-body-label{float:none;margin:0;padding:0;border-radius:0;background:none;color:inherit;font-size:11.5px;font-weight:600;letter-spacing:.06em;opacity:.72}
+.wb-body-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border:0;background:transparent;color:inherit;padding:0;border-radius:4px;cursor:pointer;opacity:.7}
+.wb-body-toggle:hover{opacity:1;background:color-mix(in srgb,currentColor 5%,transparent)}
+.wb-body-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+.wb-body-toggle-icon{display:flex;animation:wb-body-icon-in 140ms ease-out}
+@keyframes wb-body-icon-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wb-body-toggle-icon{animation:none}}
+.wbt-item.closed:has(.wb-body-label){opacity:1}
+`;
+  }
+});
+
 // packages/addons/storage/client/records/shell.cjs
 var require_shell2 = __commonJS({
   "packages/addons/storage/client/records/shell.cjs"(exports2, module2) {
@@ -4446,7 +4638,9 @@ var require_shell2 = __commonJS({
           statePanel.styles,
           stickyBar.styles,
           ListPager.styles,
-          filterStyles.join("\n")
+          filterStyles.join("\n"),
+          // 详情备注的 Markdown 体与逐块切换按钮共用 tasks 同款样式。
+          require_body_styles()
         ].join("\n"),
         addon: "wb-addon-storage"
       });
@@ -4485,6 +4679,9 @@ var require_shell2 = __commonJS({
         },
         onDetail: function(row) {
           store.panels.openDetail(row);
+        },
+        onRefresh: function() {
+          store.refresh();
         },
         onAbout: function() {
           store.panels.openAbout();
@@ -4562,6 +4759,8 @@ var require_wide2 = __commonJS({
           ),
           h2(parts.SearchInput, { store }),
           h2(parts.IconAction, { icon: "sort", label: t.filter, on: !!(state.query || state.location || state.tagIds.length), onClick: ctx.onFilter }),
+          // 手动刷新入口：数据页不自动轮询，给一个显式的重拉按钮。
+          h2(parts.IconAction, { icon: "refresh", label: t.refresh, onClick: ctx.onRefresh }),
           h2(parts.IconAction, {
             icon: "check",
             label: t.select,

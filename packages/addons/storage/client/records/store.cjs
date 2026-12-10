@@ -3,6 +3,7 @@
 // 所以换尺寸段只换壳组件，不重发请求、不丢输入与正在编辑的数量草稿。
 var React = require("react");
 var configClient = require("../../../lib/config-client.cjs");
+var bodyMode = require("../../../lib/body-mode.cjs");
 var panelsMod = require("../../../lib/panel-host.cjs");
 var COPY = require("./copy.cjs");
 
@@ -57,7 +58,6 @@ function createStore(api, props) {
     pageSize: 16,
     threshold: 3,
     confirmDelete: true,
-    bodyMode: "markdown",
     // 数据
     rows: [],
     total: 0,
@@ -216,7 +216,9 @@ function createStore(api, props) {
       s.pageSize = numberOr(cfg["list.pageSize"], 16, 1);
       s.threshold = numberOr(cfg["ui.lowStockThreshold"], 3, 0);
       s.confirmDelete = cfg["ui.confirmDelete"] !== false;
-      s.bodyMode = cfg["ui.bodyMode"] === "text" ? "text" : "markdown";
+      // 配置中心的默认正文模式只做播种：详情面板的逐块切换仍走同源偏好，
+      // 用户显式切过一次后配置不再覆盖（body-mode.seedIfUnset 保证）。
+      bodyMode.seedIfUnset(cfg["ui.bodyMode"] === "text" ? "text" : "markdown");
       s.sort = typeof cfg["list.sortColumn"] === "string" ? cfg["list.sortColumn"] : "update_time";
       s.order = cfg["list.sortOrder"] === "asc" ? "asc" : "desc";
       s.ready = true;

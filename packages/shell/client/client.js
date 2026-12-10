@@ -22030,11 +22030,12 @@ var require_stats_charts = __commonJS({
     function primitives(prefix, options) {
       var opts = options || {};
       var ICONS = opts.icons || {};
+      var ICO_SIZE = opts.icoSize || 13;
       var showNote = !!opts.showNote;
       function ico(name, size) {
         var C = ICONS[name];
         if (!C) return null;
-        return h2(C, { size: size || 13, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-ico" });
+        return h2(C, { size: size || ICO_SIZE, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-ico" });
       }
       function num(lang, n) {
         var v = Number(n);
@@ -22085,7 +22086,7 @@ var require_stats_charts = __commonJS({
         return h2(
           "div",
           { className: prefix + "-kpi" + tone },
-          h2("div", { className: prefix + "-kpi-l" }, ico(props.icon, 13), props.label),
+          h2("div", { className: prefix + "-kpi-l" }, ico(props.icon, ICO_SIZE), props.label),
           h2(
             "div",
             { className: prefix + "-kpi-v" },

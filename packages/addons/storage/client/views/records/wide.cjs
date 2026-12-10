@@ -32,6 +32,8 @@ function WideLayout(props) {
       ),
       h(parts.SearchInput, { store: store }),
       h(parts.IconAction, { icon: "sort", label: t.filter, on: !!(state.query || state.location || state.tagIds.length), onClick: ctx.onFilter }),
+      // 手动刷新入口：数据页不自动轮询，给一个显式的重拉按钮。
+      h(parts.IconAction, { icon: "refresh", label: t.refresh, onClick: ctx.onRefresh }),
       h(parts.IconAction, {
         icon: "check",
         label: t.select,

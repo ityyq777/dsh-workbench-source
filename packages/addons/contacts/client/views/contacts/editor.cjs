@@ -9,6 +9,8 @@ var h = React.createElement;
 var C = require("../../ui/common.cjs");
 var icons = require("../../ui/icons.cjs");
 var stickyBar = require("../../../../lib/sticky-bar.cjs");
+// 多值字段的类型选择走共享下拉：原生 select 的弹出层不跟主题，深色下会闪白板。
+var DS = require("../../../../lib/dropdown-select.cjs");
 var parts = require("./parts.cjs");
 
 var Icon = icons.Icon;
@@ -101,7 +103,7 @@ function EditorBody(props) {
         h("h3", null, parts.L(lang, "fields")),
         h("div", { className: "wbct-editfields" }, f.fields.map(function (field, index) {
           return h("div", { className: "wbct-editrow", key: "f" + index },
-            h("select", {
+            h(DS.Select, {
               value: field.kind,
               "aria-label": "kind " + (index + 1),
               onChange: function (e) { setField(index, "kind", e.target.value); },

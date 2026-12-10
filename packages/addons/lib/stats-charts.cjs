@@ -119,13 +119,15 @@ function css(prefix, extra) {
 function primitives(prefix, options) {
   var opts = options || {};
   var ICONS = opts.icons || {};
+  // KPI 图标尺寸：默认 13，插件可用 icoSize 覆盖（storage 的装饰图标口径是 14）。
+  var ICO_SIZE = opts.icoSize || 13;
   // 图例与饼图提示是否展示数据项备注（部分插件的数据带 note 字段）。
   var showNote = !!opts.showNote;
 
   function ico(name, size) {
     var C = ICONS[name];
     if (!C) return null;
-    return h(C, { size: size || 13, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-ico" });
+    return h(C, { size: size || ICO_SIZE, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-ico" });
   }
 
   function num(lang, n) {
@@ -171,7 +173,7 @@ function primitives(prefix, options) {
     // 否则 tone:"warn" 会拿到「警示条」.@-warn 的 grid-column:span 12，把 KPI 网格撑坏。
     var tone = props.tone ? " " + prefix + "-kpi-tone-" + props.tone : "";
     return h("div", { className: prefix + "-kpi" + tone },
-      h("div", { className: prefix + "-kpi-l" }, ico(props.icon, 13), props.label),
+      h("div", { className: prefix + "-kpi-l" }, ico(props.icon, ICO_SIZE), props.label),
       h("div", { className: prefix + "-kpi-v" },
         props.value === null || props.value === undefined ? "—" : (typeof props.value === "number" ? num(props.lang, props.value) : props.value),
         props.unit ? h("span", { className: prefix + "-kpi-u" }, props.unit) : null,

@@ -5,7 +5,8 @@ var SP = require("../../../lib/state-panel.cjs");
 var chartsLib = require("../../../lib/stats-charts.cjs");
 
 var h = ui.h;
-var charts = chartsLib.primitives("wbst", {});
+// 共享图表要带插件的 lucide 图标表，KPI 卡才有图标；icoSize 14 与插件装饰图标口径一致。
+var charts = chartsLib.primitives("wbst", { icons: require("../ui/icons.cjs").ICONS, icoSize: 14 });
 
 function numText(value, lang) {
   if (value === null || value === undefined) return "—";
@@ -54,9 +55,8 @@ function KpiGroup(props) {
         key: item.key,
         label: item.label,
         value: item.value,
-        icon: function () {
-          return h(ui.Icon, { name: item.icon, size: 14 });
-        },
+        // 共享 Kpi 的 ico() 只认图标表里的字符串键，别传函数。
+        icon: item.icon,
         tone: item.tone,
         lang: state.lang,
       });

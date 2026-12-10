@@ -629,16 +629,20 @@
         "schemaVersion": 2,
         "tags": [
           {
+            "color": "",
             "created_at": 10,
             "deleted_at": null,
+            "group_name": "",
             "id": "tag-a",
             "name": "工作",
             "rev": 1,
             "updated_at": 20
           },
           {
+            "color": "",
             "created_at": 30,
             "deleted_at": 50,
+            "group_name": "",
             "id": "tag-c",
             "name": "生活",
             "rev": 1,
@@ -686,16 +690,20 @@
         "schemaVersion": 2,
         "tags": [
           {
+            "color": "",
             "created_at": 10,
             "deleted_at": null,
+            "group_name": "",
             "id": "tag-a",
             "name": "工作",
             "rev": 1,
             "updated_at": 20
           },
           {
+            "color": "",
             "created_at": 30,
             "deleted_at": 50,
+            "group_name": "",
             "id": "tag-c",
             "name": "生活",
             "rev": 1,
@@ -739,16 +747,20 @@
         "schemaVersion": 2,
         "tags": [
           {
+            "color": "",
             "created_at": 10,
             "deleted_at": null,
+            "group_name": "",
             "id": "tag-a",
             "name": "工作",
             "rev": 1,
             "updated_at": 20
           },
           {
+            "color": "",
             "created_at": 30,
             "deleted_at": 50,
+            "group_name": "",
             "id": "tag-c",
             "name": "生活",
             "rev": 1,

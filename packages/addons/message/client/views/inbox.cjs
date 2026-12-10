@@ -12,6 +12,8 @@ var React = require("react");
 var h = React.createElement;
 var PS = require("../../../lib/panel-host.cjs");
 var SW = require("../../../lib/switch.cjs");
+// 级别筛选走共享下拉：原生 select 的弹出层不跟主题、窄档还会溢出窗口。
+var DS = require("../../../lib/dropdown-select.cjs");
 var Store = require("./inbox/store.cjs");
 var P = require("./inbox/parts.cjs");
 
@@ -30,7 +32,7 @@ module.exports = function InboxWide(props) {
       label: t.unreadOnly,
       onChange: function (next) { m.actions.setFilter({ unreadOnly: next }); },
     }),
-    h("select", {
+    h(DS.Select, {
       key: "level",
       className: "wbm-select",
       value: m.filters.level || "",

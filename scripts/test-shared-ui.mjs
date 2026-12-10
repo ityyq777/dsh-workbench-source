@@ -41,6 +41,8 @@ const SHARED = {
   'lib/disclosure-styles.cjs': '折叠面板样式',
   'lib/dropdown-select.cjs': '下拉选择',
   'lib/quick-menu.cjs': '长按快捷面板',
+  'lib/section-fold.cjs': '分区折叠（窄档分区头 + 展开）',
+  'lib/state-panel.cjs': '状态面板（空/错/载统一壳）',
 };
 
 // 宿主专用共享件：插件端「数据」页签与「Action」页签已下线，只由宿主客户端引用。

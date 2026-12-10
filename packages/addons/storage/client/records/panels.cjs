@@ -4,9 +4,17 @@ var React = require("react");
 var ui = require("../ui/ui.cjs");
 var SB = require("../../../lib/sticky-bar.cjs");
 var FC = require("../../../lib/filter-checklist.cjs");
+// 位置筛选走共享下拉：原生 select 的弹出层不跟主题、深色下会闪白板。
+var DS = require("../../../lib/dropdown-select.cjs");
 var TagFilter = require("../ui/tagfilter.cjs");
 var parts = require("./parts.cjs");
 var editor = require("./editor.cjs");
+// 详情备注沿用共享正文体：默认 Markdown，逐块本地切换，不写全局偏好。
+var bodyLib = require("../../../lib/markdown.cjs");
+var BodyMode = require("../../../lib/body-toggle.cjs")(React);
+var bodyMode = require("../../../lib/body-mode.cjs");
+var Body = bodyLib.createBody(React);
+var bodyCopy = require("../../../lib/body-copy.cjs");
 
 var h = ui.h;
 var SORTS = ["update_time", "create_time", "name", "stock", "location"];
@@ -188,6 +196,9 @@ function DetailScreen(props) {
   var row = store.row(props.id);
   var state = store.state;
   var t = state.t;
+  // 正文模式只在挂载时读一次全局偏好；此后逐块本地切换，不跟随全局事件。
+  var remarkMode = React.useState(bodyMode.get());
+  var remarkState = remarkMode[0];
   if (!row) {
     return h("div", { className: "wbi-panel-body" }, h(parts.StateBlock, { store: store, kind: "empty" }));
   }
@@ -206,7 +217,7 @@ function DetailScreen(props) {
       { className: "wbi-detail-line" },
       h("span", { className: "wbi-label" }, t.location),
       h(
-        "select",
+        DS.Select,
         {
           className: "wbi-input",
           value: state.locations.some(function (entry) {
@@ -225,7 +236,11 @@ function DetailScreen(props) {
       ),
     ),
     h(Header, { title: t.remark }),
-    h("p", { className: "wbi-detail-text" }, row.remark || t.noRemark),
+    row.remark
+      ? h("div", { className: "wbi-detail-remark" },
+          h(BodyMode, { label: t.remark, mode: remarkState, onChange: remarkMode[1], t: bodyCopy[state.lang === "en" ? "en" : "zh"], Icon: ui.Icon }),
+          h(Body, { text: row.remark, mode: remarkState }))
+      : h("p", { className: "wbi-detail-text" }, t.noRemark),
     h(Header, { title: t.images }),
     row.imgList && row.imgList.length
       ? h(

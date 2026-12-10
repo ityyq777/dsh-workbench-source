@@ -225,7 +225,8 @@ const db3 = new DatabaseSync(":memory:");
 ensureTagsSchema(db3, () => {});
 const api3 = { ...api, db: db3, action: () => {}, emit: () => {} };
 setup(api3);
-db3.exec("INSERT INTO tag VALUES('t0','电器',0,0,NULL,1)");
+// tag 表已有 8 列（含 deleted_at/rev），不带列名的短 INSERT 会列数失配，这里显式列出。
+db3.exec("INSERT INTO tag(id,name,created_at,updated_at,deleted_at,rev) VALUES('t0','电器',0,0,NULL,1)");
 const tagBackup = exportTagsData(api);
 assert.equal(tagBackup.mappings.length, 0);
 const tagResult = importTagsData(api3, JSON.stringify(tagBackup), { policy: "overwrite" });
@@ -245,7 +246,9 @@ assert.equal(db3.prepare("SELECT tag_id FROM tag_mapping WHERE item_id=? AND tag
 assert.equal(db3.prepare("SELECT COUNT(*) n FROM tag_mapping WHERE tag_id='t1'").get().n, 0);
 assert.equal(importStorageData(api3, JSON.stringify(backup)).ok, true);
 // A deleted original id must not hide an active relationship after name merging.
-db3.exec("INSERT INTO tag VALUES('t1','电器',1,2,2,1)");
+// 原表 6 列序是 (id,name,created_at,updated_at,deleted_at,rev)，t1 是软删行（deleted_at=2），
+// 不占 uk_tag_name 唯一索引位；显式列名避免新加列后短 INSERT 列数失配。
+db3.exec("INSERT INTO tag(id,name,created_at,updated_at,deleted_at,rev) VALUES('t1','电器',1,2,2,1)");
 assert.equal(importTagsData(api3, JSON.stringify(tagBackup), { policy: "overwrite" }).merged, 1);
 assert.equal(db3.prepare("SELECT deleted_at FROM tag WHERE id='t1'").get().deleted_at, 2);
 assert.equal(importStorageData(api3, JSON.stringify(backup), { policy: "overwrite" }).ok, true);

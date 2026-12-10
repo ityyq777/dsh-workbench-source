@@ -308,7 +308,6 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-chip-option{min-height:40px;text-align:left;border:0;background:transparent;color:var(--wb-fg);font:inherit;padding:6px 8px;border-radius:8px;cursor:pointer}",
   ".wbml-chip-option:hover{background:color-mix(in srgb,var(--wb-fg) 8%,transparent)}",
   ".wbml-attach-fold{margin-top:2px}",
-  ".wbml-attach-fold>summary{cursor:pointer;font-size:13px;color:var(--wb-muted);padding:6px 0}",
   ".wbmlc-sendbar{position:sticky;bottom:0;z-index:3;background:var(--wb-card);border-top:1px solid var(--wb-border);box-shadow:0 -6px 18px color-mix(in srgb,var(--wb-fg) 8%,transparent)}",
   ".wbml-compose-midgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start;min-height:0}",
   ".wbml-compose-midmain{min-width:0;display:flex;flex-direction:column;gap:12px}",

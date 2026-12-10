@@ -1565,6 +1565,22 @@ var require_styles = __commonJS({
   }
 });
 
+// wb-shared:dropdown-select
+var require_dropdown_select = __commonJS({
+  "wb-shared:dropdown-select"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["dropdown-select"];
+  }
+});
+
 // packages/addons/message/client/views/inbox/store.cjs
 var require_store = __commonJS({
   "packages/addons/message/client/views/inbox/store.cjs"(exports2, module2) {
@@ -2840,6 +2856,7 @@ var require_inbox = __commonJS({
     var h = React.createElement;
     var PS = require_panel_host();
     var SW = require_switch();
+    var DS = require_dropdown_select();
     var Store = require_store();
     var P = require_parts();
     module2.exports = function InboxWide(props) {
@@ -2860,7 +2877,7 @@ var require_inbox = __commonJS({
             m.actions.setFilter({ unreadOnly: next });
           }
         }),
-        h("select", {
+        h(DS.Select, {
           key: "level",
           className: "wbm-select",
           value: m.filters.level || "",

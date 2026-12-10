@@ -2430,6 +2430,22 @@ var require_parts = __commonJS({
   }
 });
 
+// wb-shared:dropdown-select
+var require_dropdown_select = __commonJS({
+  "wb-shared:dropdown-select"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 2) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["dropdown-select"];
+  }
+});
+
 // packages/addons/contacts/client/views/contacts/editor.cjs
 var require_editor = __commonJS({
   "packages/addons/contacts/client/views/contacts/editor.cjs"(exports2, module2) {
@@ -2439,6 +2455,7 @@ var require_editor = __commonJS({
     var C = require_common();
     var icons = require_icons2();
     var stickyBar = require_sticky_bar();
+    var DS = require_dropdown_select();
     var parts = require_parts();
     var Icon2 = icons.Icon;
     function blank(contact) {
@@ -2563,7 +2580,7 @@ var require_editor = __commonJS({
               return h(
                 "div",
                 { className: "wbct-editrow", key: "f" + index },
-                h("select", {
+                h(DS.Select, {
                   value: field.kind,
                   "aria-label": "kind " + (index + 1),
                   onChange: function(e) {
