@@ -15,15 +15,15 @@
 | 6 | ≤420 顶栏只留 返回 / 标题 / 一个主操作 / 「⋯」 | 待补 | `scripts/test-shell-narrow-chrome.mjs`（无 `.wb-immersive-icon`、无 `.wb-badge`） |
 | 7 | `data-wb-lt*` 与 `--wb-vw/vh/ar/safe-*` 在窄档全部下发 | 待补 | `scripts/test-host-display.mjs`（`paint` 变量与 `dataset.wbLt*`） |
 
-## 当前状态：真宿主未取证
+## 当前状态：宿主六页实现中，真宿主取证未完成（0.35.19）
 
-本轮（0.35.18）只改了 `packages/shell/**` 的源码与产物，**没有**做真宿主取证，原因两条：
+截至 2026-12-10，宿主六页（首页 / 数据·队列 / 设置 / 主题 / 插件 / 视图总览）的窄屏实现仍在进行中
+（任务 `01a25954-524d-7d44-aaf3-c24e32821778`），`320 / 390 / 834` 三宽的真宿主取证尚未开始：
+本目录当前 0 张图，也没有 DOM 测量记录。两条直接原因：
 
-1. 真宿主安装源必须来自 `pnpm dist:shell`（`packages/shell-dist`，`stage-release` 会先校验它与
-   `packages/shell/client/client.js` 的新旧），而本任务的约束明确写着「不要跑 `pnpm dist:shell`、
-   不要安装进 profile，主控统一收口」；
-2. 同一时刻 `pnpm build` 被并行改造中的 `packages/addons/mail/client/views/shell/*` 断链
-   （`../ui/common.cjs` 一类模块正在被重命名）阻塞，起不了完整安装源。
+1. 真宿主取证依赖宿主六页变体落地；实现未收口时拍图只能证明中间态，不能作为验收证据；
+2. 真宿主安装源必须来自 `pnpm dist:shell` / `stage-release`，由主控统一收口，本任务约束不跑
+   `pnpm dist:shell`、不安装进 profile。
 
 补测步骤（主控在 `pnpm dist:shell` 之后执行即可，命令与 03/09 号规范一致）：
 
