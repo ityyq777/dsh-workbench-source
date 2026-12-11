@@ -122,6 +122,7 @@
     "test:event-queue-page": "node scripts/test/queue/test-event-queue-page.mjs",
     "test:mail-message-queue": "node scripts/test/mail/test-mail-message-queue.mjs",
     "test:mail-vault-kick": "node scripts/test/mail/test-mail-vault-kick.mjs",
+    "test:mail-table-decl": "node scripts/test/mail/test-mail-table-decl.mjs",
     "test:data": "node scripts/test/data/test-data.mjs",
     "test:data-ui": "node scripts/test/data/test-data-ui.mjs",
     "test:nodeps": "node scripts/test/infra/test-nodeps.mjs",

@@ -189,8 +189,8 @@ for (const addon of ADDONS) {
 // 弹幕 0.4.2 起补了 exportData/importData 与 sync.tables，随备份与云同步，不再是临时表。
 const EPHEMERAL = {
   message: ["message"],
-  // 草稿含未发正文、投递队列是进程内任务，都不进备份与云同步。
-  mail: ["mail_draft", "mail_delivery"],
+  // 草稿含未发正文、投递队列是进程内任务；文件夹/信头/附件行能从 IMAP 重新同步，都不进备份与云同步。
+  mail: ["mail_draft", "mail_delivery", "mail_mailbox", "mail_message", "mail_attachment"],
   // 来源注册表只在本机 meta 库（供 tag_mapping 写入门禁使用），不导出、不参与同步。
   tags: ["tag_source"],
   connector: ["connector_source_state", "connector_item", "connector_run"],

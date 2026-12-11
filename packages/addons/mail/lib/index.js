@@ -63,13 +63,15 @@ export function apply(ctx) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-mail" },
     category: "comm",
-    // mail_draft 含私有未发正文，不加入宿主通用表清单或同步回退。
-    // 四张表都随备份迁移（同步清单另见下方 sync：邮件正文不上云）。
+    // 表性质按「数据能不能重建」判定：账户是真事实（手填配置 + 保险箱引用），必须进备份与云同步；
+    // 文件夹、信头、附件行都是从 IMAP 重新同步即可重建的缓存，标 ephemeral——不进备份、不参与同步。
+    // backupKey 仍保留在缓存表上：备份包里的旧段（messages/mailboxes）导入时靠它被精确剔除
+    // （宿主 backup.ts 用「非持久表且 key 非空」算出 dropKeys），删掉 key 会让旧备份的段名没人认领。
     tables: [
       { name: "mail_account", persistence: "persistent", backupKey: "accounts" },
-      { name: "mail_mailbox", persistence: "persistent", backupKey: "mailboxes" },
-      { name: "mail_message", persistence: "persistent", backupKey: "messages" },
-      { name: "mail_attachment", persistence: "persistent", backupKey: null },
+      { name: "mail_mailbox", persistence: "ephemeral", backupKey: "mailboxes" },
+      { name: "mail_message", persistence: "ephemeral", backupKey: "messages" },
+      { name: "mail_attachment", persistence: "ephemeral", backupKey: null },
       // 本地草稿与投递队列只在本机：不参与云同步，也不进备份。
       { name: "mail_draft", persistence: "ephemeral" },
       { name: "mail_delivery", persistence: "ephemeral" },
@@ -100,9 +102,10 @@ export function apply(ctx) {
     ],
     // 配置项声明交给宿主统一配置中心：值、方案与迁移都归宿主，插件只保留 ITEMS 事实源。
     config: configDecl(),
-    // 业务数据仍只在本机；配置方案由宿主 host_config_scheme 自己参与同步与备份。
-    // 必须显式写空表清单，否则宿主会回退成上面 tables 里的业务表。
-    sync: { tables: [] },
+    // 参与云同步的只有邮件账户（地址、端口、保险箱引用与软删标记）；邮件正文、文件夹与附件都是
+    // 本机缓存，换个设备重新同步更可靠。必须显式列清单：留空数组会被宿主当成「没声明」，
+    // 于是回退成 tables 里的全部业务表。
+    sync: { tables: [{ name: "mail_account" }] },
     // 提供落点：邮件详情动作条渲染 item.actions，别的插件可以把按钮挂进来。
     slots: ["item.actions"],
     slotHosts: ["item.actions"],
@@ -120,11 +123,11 @@ export function apply(ctx) {
       notFor: ["不做 OAuth2", "agent 不可发送附件", "不永久删除远端邮件", "不参与工作台云同步"],
       notes: ["0.6.0 起账户先选保险箱「集合与账号」里的账号集合：邮箱地址由集合账号带出，授权码只能从同一个集合里选，账户行只存 account_set_id 与 secret_id。", "密码由保险箱托管；IMAP 仅在隐式 TLS 或 STARTTLS 成功后认证。", "默认搜索本地已同步信头；界面可指定账户和远端文件夹搜索主题和发件人。", "列表展示本地已知附件名。批量移入废纸篓和本页全部已读按确认时列出的账户与邮件执行。打开邮件不会自动下载附件。草稿仅存本机；界面可显式选取附件，agent 的 mail.messageSend 只发送纯文本。"],
     },
+    // 只导出账户：文件夹与信头是缓存（tables 里已标 ephemeral），旧的 messages/mailboxes 段
+    // 不再写入备份包，导入侧按 dropKeys 忽略。
     exportData: () => ({
-      schemaVersion: 2,
+      schemaVersion: 3,
       accounts: engine.listAccounts().items,
-      mailboxes: engine.mailboxes().items,
-      messages: engine.messages({ limit: 200 }).items,
     }),
     importData: (payload, _ctx, options) => {
       const d = payload && typeof payload === "object" ? payload : {};

@@ -1,7 +1,17 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.16.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.16.3（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.16.3 — 2026-12-11
+
+邮件域按「能不能重建」重新定表性质：只备份与同步账户，文件夹/信头/附件降为临时表。
+
+- 根因：`mail_account`/`mail_mailbox`/`mail_message`/`mail_attachment` 四张表都声明成 `persistence: "persistent"`，于是数据页把它们列成持久表、备份包每次都把整份本地信头（以及文件夹树）打包带走，而文件里真正无法重建的只有账户——地址、端口、`account_set_id` 与保险箱 `secret_id` 是手填事实，文件夹、信头、附件行全都能从 IMAP 重新同步出来。同时 `sync: { tables: [] }` 把整个域（包括账户）关在云同步之外，换机只能靠备份包搬账户。
+- 修法：`mail_mailbox`/`mail_message`/`mail_attachment` 改 `persistence: "ephemeral"`，`mail_account` 保持 `persistent`；`sync` 改成显式清单 `{ tables: [{ name: "mail_account" }] }`（空数组会被宿主当成「没声明」而回退成全部业务表）；`exportData()` 只导出 `accounts`，`schemaVersion` 升到 3。
+- 缓存表仍保留 `backupKey`（`messages`/`mailboxes`）：宿主 `backup.ts` 用「非持久表且 `backupKey` 非空」计算导入时的 `dropKeys`，旧备份包里的这两段靠它被精确剔除；删掉 key 反而会让旧段名没人认领。
+- 破坏性变更：备份包不再包含邮件正文、文件夹与附件缓存。升级后恢复旧备份只会恢复账户，本地邮件需要重新同步——这是想要的行为，缓存本来就可以重建。
+- 回归：`scripts/test/mail/test-mail-table-decl.mjs`（`pnpm test:mail-table-decl`）断言三张缓存表的 `persistence`/`backupKey`、同步清单只有账户、进备份的表只有账户。
 
 ## 0.16.2 — 2026-12-10
 
