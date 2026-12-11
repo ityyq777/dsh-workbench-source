@@ -7229,52 +7229,74 @@ var require_action_domain_picker = __commonJS({
         var allPicked = domains.length > 0 && domains.every(function(d) {
           return picked.indexOf(d.id) >= 0;
         });
+        var foldState = React.useState(false);
+        var open = foldState[0];
+        var setOpen = foldState[1];
+        var summary = t.count(picked.length, domains.length);
         function emit(next) {
           if (typeof props.onChange === "function") props.onChange(next);
         }
         return h2(
           "aside",
-          { className: P + "-domains", "data-domain-picker": "1" },
+          { className: P + "-domains", "data-domain-picker": "1", "data-collapsed": open ? "0" : "1" },
+          h2(
+            "button",
+            {
+              type: "button",
+              className: P + "-domains-toggle",
+              "aria-expanded": open,
+              "data-domain-toggle": "1",
+              onClick: function() {
+                setOpen(!open);
+              }
+            },
+            h2("span", { className: P + "-domains-toggle-text" }, t.title + " \xB7 " + summary),
+            h2("span", { className: P + "-domains-caret", "aria-hidden": "true" }, open ? "\u25BE" : "\u25B8")
+          ),
           h2(
             "div",
-            { className: P + "-domains-head" },
-            h2("strong", { className: P + "-domains-title" }, t.title),
-            h2("span", { className: P + "-none" }, t.count(picked.length, domains.length))
-          ),
-          domains.length ? h2(
-            "label",
-            { className: P + "-domain " + P + "-domain-all" },
-            h2("input", {
-              type: "checkbox",
-              checked: allPicked,
-              "data-domain-all": "1",
-              "aria-label": t.selectAll,
-              onChange: function() {
-                emit(allPicked ? [] : domains.map(function(d) {
-                  return d.id;
-                }));
-              }
-            }),
-            h2("span", { className: P + "-domain-name" }, t.selectAll)
-          ) : h2("div", { className: P + "-none" }, t.empty),
-          domains.map(function(d) {
-            return h2(
+            { className: P + "-domains-body" },
+            h2(
+              "div",
+              { className: P + "-domains-head" },
+              h2("strong", { className: P + "-domains-title" }, t.title),
+              h2("span", { className: P + "-none" }, summary)
+            ),
+            domains.length ? h2(
               "label",
-              { className: P + "-domain", key: d.id, title: d.id },
+              { className: P + "-domain " + P + "-domain-all" },
               h2("input", {
                 type: "checkbox",
-                checked: picked.indexOf(d.id) >= 0,
-                "data-domain": d.id,
+                checked: allPicked,
+                "data-domain-all": "1",
+                "aria-label": t.selectAll,
                 onChange: function() {
-                  emit(picked.indexOf(d.id) >= 0 ? picked.filter(function(id) {
-                    return id !== d.id;
-                  }) : picked.concat([d.id]));
+                  emit(allPicked ? [] : domains.map(function(d) {
+                    return d.id;
+                  }));
                 }
               }),
-              h2("span", { className: P + "-domain-name" }, d.title || d.id),
-              typeof d.actionCount === "number" ? h2("span", { className: P + "-domain-count" }, String(d.actionCount)) : null
-            );
-          })
+              h2("span", { className: P + "-domain-name" }, t.selectAll)
+            ) : h2("div", { className: P + "-none" }, t.empty),
+            domains.map(function(d) {
+              return h2(
+                "label",
+                { className: P + "-domain", key: d.id, title: d.id },
+                h2("input", {
+                  type: "checkbox",
+                  checked: picked.indexOf(d.id) >= 0,
+                  "data-domain": d.id,
+                  onChange: function() {
+                    emit(picked.indexOf(d.id) >= 0 ? picked.filter(function(id) {
+                      return id !== d.id;
+                    }) : picked.concat([d.id]));
+                  }
+                }),
+                h2("span", { className: P + "-domain-name" }, d.title || d.id),
+                typeof d.actionCount === "number" ? h2("span", { className: P + "-domain-count" }, String(d.actionCount)) : null
+              );
+            })
+          )
         );
       };
     };
@@ -7314,6 +7336,12 @@ var require_action_schema_style = __commonJS({
         "." + P + "-domain-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}",
         "." + P + "-domain-count{flex:none;color:var(--dsw-alias-label-tertiary,inherit);font-size:11px;font-variant-numeric:tabular-nums}",
         "." + P + "-domain-all{font-weight:620;border-bottom:" + hairline + ";border-radius:7px 7px 0 0;margin-bottom:3px;padding-bottom:7px}",
+        // 窄档摘要按钮：宽档隐藏（清单常显），窄档才出现，点一下就地展开域清单。
+        "." + P + "-domains-toggle{display:none;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:7px 9px;border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;font-size:12.5px;text-align:left;cursor:pointer}",
+        "." + P + "-domains-toggle:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
+        "." + P + "-domains-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+        "." + P + "-domains-toggle-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+        "." + P + "-domains-caret{flex:none;font-size:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
         "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
         "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
         "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
@@ -7350,7 +7378,7 @@ var require_action_schema_style = __commonJS({
         "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
         // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
         // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
-        ":where([data-wb-lt760]) ." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) ." + P + "-domains{position:static;max-height:180px}:where([data-wb-lt760]) ." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) ." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) ." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) ." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) ." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) ." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) ." + P + "-table{display:block}:where([data-wb-lt760]) ." + P + "-table thead{display:none}:where([data-wb-lt760]) ." + P + "-table tbody{display:block}:where([data-wb-lt760]) ." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}:where([data-wb-lt760]) ." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) ." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) ." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) ." + P + "-table td:empty{display:none}:where([data-wb-lt760]) ." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) ." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) ." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) ." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) ." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}",
+        ":where([data-wb-lt760]) ." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) ." + P + "-domains{position:static;max-height:none}:where([data-wb-lt760]) ." + P + "-domains-toggle{display:flex}:where([data-wb-lt760]) ." + P + '-domains[data-collapsed="1"] .' + P + "-domains-body{display:none}:where([data-wb-lt760]) ." + P + '-domains[data-collapsed="0"] .' + P + "-domains-body{max-height:min(45vh,320px);overflow:auto;overscroll-behavior:contain}:where([data-wb-lt760]) ." + P + "-domains-head{padding:6px 4px 6px}:where([data-wb-lt760]) ." + P + "-toast{max-width:100%;overflow-wrap:anywhere}:where([data-wb-lt760]) ." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) ." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) ." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) ." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) ." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) ." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) ." + P + "-table{display:block}:where([data-wb-lt760]) ." + P + "-table thead{display:none}:where([data-wb-lt760]) ." + P + "-table tbody{display:block}:where([data-wb-lt760]) ." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}:where([data-wb-lt760]) ." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) ." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) ." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) ." + P + "-table td:empty{display:none}:where([data-wb-lt760]) ." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) ." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) ." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) ." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) ." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}",
         // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
         ":where([data-wb-lt760]:not([data-wb-lt480])){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
         ":where([data-wb-lt420]) ." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}:where([data-wb-lt420]) ." + P + "-card{padding:10px}:where([data-wb-lt420]) ." + P + "-table tr{padding:8px 0}"

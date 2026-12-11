@@ -31,6 +31,12 @@ module.exports = function (PREFIX, DOMAIN) {
     "." + P + "-domain-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}",
     "." + P + "-domain-count{flex:none;color:var(--dsw-alias-label-tertiary,inherit);font-size:11px;font-variant-numeric:tabular-nums}",
     "." + P + "-domain-all{font-weight:620;border-bottom:" + hairline + ";border-radius:7px 7px 0 0;margin-bottom:3px;padding-bottom:7px}",
+    // 窄档摘要按钮：宽档隐藏（清单常显），窄档才出现，点一下就地展开域清单。
+    "." + P + "-domains-toggle{display:none;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:7px 9px;border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;font-size:12.5px;text-align:left;cursor:pointer}",
+    "." + P + "-domains-toggle:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
+    "." + P + "-domains-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+    "." + P + "-domains-toggle-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    "." + P + "-domains-caret{flex:none;font-size:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
     "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
     "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
     "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
@@ -70,7 +76,12 @@ module.exports = function (PREFIX, DOMAIN) {
     ":where([data-wb-lt760]) "
       // 窄屏单列：域清单折到清单上方并限高，别把 action 清单挤到屏幕外。
       + "." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) "
-      + "." + P + "-domains{position:static;max-height:180px}:where([data-wb-lt760]) "
+      + "." + P + "-domains{position:static;max-height:none}:where([data-wb-lt760]) "
+      + "." + P + "-domains-toggle{display:flex}:where([data-wb-lt760]) "
+      + "." + P + "-domains[data-collapsed=\"1\"] ." + P + "-domains-body{display:none}:where([data-wb-lt760]) "
+      + "." + P + "-domains[data-collapsed=\"0\"] ." + P + "-domains-body{max-height:min(45vh,320px);overflow:auto;overscroll-behavior:contain}:where([data-wb-lt760]) "
+      + "." + P + "-domains-head{padding:6px 4px 6px}:where([data-wb-lt760]) "
+      + "." + P + "-toast{max-width:100%;overflow-wrap:anywhere}:where([data-wb-lt760]) "
       + "." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) "
       + "." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) "
       + "." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) "

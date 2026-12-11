@@ -227,6 +227,17 @@ const roster = {
   // 左侧域清单：每个已注册域一个原生复选框，外加一键全选。
   const picker = find(tree, (n) => n.props && n.props["data-domain-picker"] === "1");
   assert.ok(picker, "应渲染左侧域清单");
+  // 窄档摘要开关：宽档由 CSS 隐藏、窄档才出现，点一次就地展开，切换域不必滚回页面顶部。
+  const domainToggle = find(tree, (n) => n.props && n.props["data-domain-toggle"] === "1");
+  assert.ok(domainToggle, "窄档要有一行「已选几个域」的摘要开关");
+  assert.equal(domainToggle.props["aria-expanded"], false, "窄档默认收起域清单");
+  assert.match(text(domainToggle), /已选 1 \/ 2/, "摘要里直接写已选域数");
+  assert.equal(picker.props["data-collapsed"], "1", "收起态要带 data-collapsed，窄档 CSS 靠它隐藏清单");
+  domainToggle.props.onClick();
+  tree = m.rerender();
+  const expanded = find(tree, (n) => n.props && n.props["data-domain-picker"] === "1");
+  assert.equal(expanded.props["data-collapsed"], "0", "点一次就展开域清单");
+  assert.equal(find(tree, (n) => n.props && n.props["data-domain-toggle"] === "1").props["aria-expanded"], true);
   let boxes = findAll(tree, (n) => n.props && n.props["data-domain"]);
   assert.equal(JSON.stringify(boxes.map((n) => n.props["data-domain"])), JSON.stringify(["wb-shell", "wb-addon-vault"]), "宿主元域排最前，其余域也不漏");
   assert.ok(boxes.every((n) => n.type === "input" && n.props.type === "checkbox"), "域清单必须是原生复选框");

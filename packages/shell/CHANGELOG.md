@@ -1,7 +1,18 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.33（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.34（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.34 — 2026-12-11
+
+Action 权限页（多域）补窄档：域清单收成一行「域 · 已选 N / M」摘要，点一下就地展开。
+
+- 根因：多域页在 390 宽度下左栏域清单折到清单上方并限高 180px，既占掉首屏也把 action 清单挤下屏；想换域还得先滚回页面顶部。
+- 修法：`packages/addons/lib/action-domain-picker.cjs` 在清单外包一层 `button[data-domain-toggle]`（已选域数 + 折叠箭头，`aria-expanded` 与 `data-collapsed` 同步），清单收进 `-domains-body`；`packages/addons/lib/action-schema-style.cjs` 让这个按钮在宽档 `display:none`、窄档展开才显示，收起时只留摘要一行、展开时限高 45vh（320px）并在框内滚动。
+- 参数表沿用既有的窄档「名称 / 类型 / 必填 + 约束与说明整行」网格，不再横向滚动；来源开关的保存回执在窄档允许换行，失败原因不会被截断。
+- 决策：宿主 Action 权限页没有 panel-host 实例，做一个页内轻量抽屉会多一层遮罩与焦点管理，因此选择「就地展开」——一次点击即回到原位置，也不需要新增弹层。
+- 回归：`pnpm test:action-schema`（含 `test-agent-access-ui.mjs` 新增的摘要开关 aria 与展开断言）、`pnpm test:shared-ui`（13 个插件共享控件覆盖不变）。
+- 验证：`pnpm build`、`pnpm dist:shell`、`pnpm test` 全绿；插件页固定单域的渲染分支一字未改。
 
 ## 0.35.33 — 2026-12-11
 
