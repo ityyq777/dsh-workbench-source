@@ -54,9 +54,9 @@ function renderBasic(ctx, hh) {
     ["action", t("editor.mode.action")],
     ["agent", t("editor.mode.agent")],
   ];
-  return hh("div", { className: "wba-nform" },
-    hh("label", { className: "wba-nfield" },
-      hh("span", { className: "wba-nlabel" }, t("editor.name")),
+  return hh("div", { className: "wba-n-form" },
+    hh("label", { className: "wba-n-field" },
+      hh("span", { className: "wba-n-label" }, t("editor.name")),
       hh("input", {
         className: "wba-input" + (errs.name ? " err" : ""),
         value: form.name,
@@ -64,8 +64,8 @@ function renderBasic(ctx, hh) {
         onChange: function (e) { ctx.onTouch(); set("name", e.target.value); },
       }),
       errs.name ? hh("span", { className: "wba-err-text" }, errs.name) : null),
-    hh("div", { className: "wba-nfield wba-nrow-between" },
-      hh("span", { className: "wba-nlabel" }, t("editor.enabled")),
+    hh("div", { className: "wba-n-field wba-n-row-between" },
+      hh("span", { className: "wba-n-label" }, t("editor.enabled")),
       hh(SW.Switch, {
         h: hh,
         checked: Boolean(form.enabled),
@@ -74,7 +74,7 @@ function renderBasic(ctx, hh) {
         offText: t("rules.status.off"),
         onChange: function (next) { ctx.onTouch(); set("enabled", next); },
       })),
-    hh("p", { className: "wba-nlabel" }, t("editor.section.mode")),
+    hh("p", { className: "wba-n-label" }, t("editor.section.mode")),
     hh("div", { className: "wba-seg", role: "group" },
       buttons.map(function (m) {
         var off = locked || (m[0] === "agent" && !ctx.agentAvailable);
@@ -109,7 +109,7 @@ function renderCondition(ctx, hh) {
   var t = ctx.t;
   var form = ctx.form;
   var errs = ctx.errs;
-  return hh("div", { className: "wba-nform" },
+  return hh("div", { className: "wba-n-form" },
     hh(SW.Switch, {
       h: hh,
       checked: Boolean(form.condOn),
@@ -138,9 +138,9 @@ function renderAction(ctx, hh) {
     ? actions
     : [form.actionName].concat(actions);
   var example = (editorLib.examplesOf(t)[form.actionName]) || null;
-  return hh("div", { className: "wba-nform" },
-    hh("label", { className: "wba-nfield" },
-      hh("span", { className: "wba-nlabel" }, t("editor.action")),
+  return hh("div", { className: "wba-n-form" },
+    hh("label", { className: "wba-n-field" },
+      hh("span", { className: "wba-n-label" }, t("editor.action")),
       hh(DS.Select, {
         className: "wba-input",
         ariaLabel: t("editor.action"),
@@ -155,7 +155,7 @@ function renderAction(ctx, hh) {
         ? hh("span", { className: "wba-err-text" }, t("editor.noActionsHint"))
         : null),
     example ? hh("div", { className: "wba-block" },
-      hh("span", { className: "wba-nlabel" }, t("editor.exampleTitle")),
+      hh("span", { className: "wba-n-label" }, t("editor.exampleTitle")),
       hh("pre", { className: "wba-pre" }, JSON.stringify(example, null, 2)),
       hh(C.Btn, { h: hh, onClick: function () {
         ctx.onTouch();
@@ -181,9 +181,9 @@ function renderPrompt(ctx, hh) {
   var t = ctx.t;
   var form = ctx.form;
   var errs = ctx.errs;
-  return hh("div", { className: "wba-nform" },
-    hh("label", { className: "wba-nfield" },
-      hh("span", { className: "wba-nlabel" }, t("editor.prompt")),
+  return hh("div", { className: "wba-n-form" },
+    hh("label", { className: "wba-n-field" },
+      hh("span", { className: "wba-n-label" }, t("editor.prompt")),
       hh("textarea", {
         className: "wba-code sm" + (errs.prompt ? " err" : ""),
         rows: 10,
@@ -201,9 +201,9 @@ function renderTarget(ctx, hh) {
   var set = ctx.set;
   var errs = ctx.errs;
   var kind = form.targetKind || "new_once";
-  return hh("div", { className: "wba-nform" },
-    hh("label", { className: "wba-nfield" },
-      hh("span", { className: "wba-nlabel" }, t("editor.target")),
+  return hh("div", { className: "wba-n-form" },
+    hh("label", { className: "wba-n-field" },
+      hh("span", { className: "wba-n-label" }, t("editor.target")),
       hh(DS.Select, {
         className: "wba-input",
         ariaLabel: t("editor.target"),
@@ -214,8 +214,8 @@ function renderTarget(ctx, hh) {
           return hh("option", { key: k, value: k }, t("editor.target." + k));
         }))),
     kind === "session"
-      ? hh("label", { className: "wba-nfield" },
-          hh("span", { className: "wba-nlabel" }, t("editor.targetSession")),
+      ? hh("label", { className: "wba-n-field" },
+          hh("span", { className: "wba-n-label" }, t("editor.targetSession")),
           hh("input", {
             className: "wba-input" + (errs.targetSession ? " err" : ""),
             value: form.targetSession || "",
@@ -224,16 +224,16 @@ function renderTarget(ctx, hh) {
           }),
           errs.targetSession ? hh("span", { className: "wba-err-text" }, errs.targetSession) : null)
       : hh("div", null,
-          hh("label", { className: "wba-nfield" },
-            hh("span", { className: "wba-nlabel" }, t("editor.targetCwd")),
+          hh("label", { className: "wba-n-field" },
+            hh("span", { className: "wba-n-label" }, t("editor.targetCwd")),
             hh("input", {
               className: "wba-input",
               value: form.targetCwd || "",
               placeholder: "/Users/me/work",
               onChange: function (e) { set("targetCwd", e.target.value); },
             })),
-          hh("label", { className: "wba-nfield" },
-            hh("span", { className: "wba-nlabel" }, t("editor.targetPreset")),
+          hh("label", { className: "wba-n-field" },
+            hh("span", { className: "wba-n-label" }, t("editor.targetPreset")),
             hh("input", {
               className: "wba-input",
               value: form.targetPreset || "",
@@ -248,7 +248,7 @@ function renderReview(ctx, hh) {
   var t = ctx.t;
   var form = ctx.form;
   var agentMode = isAgent(form);
-  return hh("div", { className: "wba-nform" },
+  return hh("div", { className: "wba-n-form" },
     hh("dl", { className: "wba-kv" },
       hh("dt", null, t("editor.name")),
       hh("dd", null, String(form.name || "").trim() || "—"),
@@ -271,7 +271,7 @@ function renderReview(ctx, hh) {
         ? form.targetSession || "—"
         : (form.targetCwd || "") + (form.targetPreset ? " · " + form.targetPreset : "") || "—") : null),
     !agentMode ? hh("div", { className: "wba-sec" },
-      hh("h3", { className: "wba-sec-title" }, t("editor.section.run")),
+      hh("h3", { className: "wba-section-title" }, t("editor.section.run")),
       hh("pre", { className: "wba-pre" }, String(form.actionArgs || ""))) : null);
 }
 
@@ -311,7 +311,7 @@ function NarrowEditorBody(props) {
         onClick: props.onClose,
       }, props.icon("chevron-left", 16)),
       h("span", { className: "wba-ned-step" }, t("auto_narrow_step", { n: step + 1 }), " · ", steps[step]),
-      h("span", { className: "wba-ngrow" }),
+      h("span", { className: "wba-grow" }),
       h("span", { className: "wba-ned-title" }, String(form.name || "").trim() || t("auto_common_create"))),
     showErr
       ? h(C.Notice, { h: h, kind: "error", text: stepErr[0] || t("trigger.intervalHint") })

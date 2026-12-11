@@ -1,7 +1,17 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.30（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.31（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.31 — 2026-12-11
+
+自动化页窄屏与桌面档补齐按钮与容器的主题样式：不再露出系统灰底，缺规则的类名归零。
+
+- 根因：宿主 `styles.cjs` 里没有全局按钮复位，自动化壳里的裸 `<button>`（「⋯」页签菜单、区块右上「查看全部」、失败规则行、模板行）沿用浏览器默认灰底与系统字体，跟旁边的主题卡片一眼看出不是一套；同时 `.wba-n-topmore`、`.wba-n-linkbtn`、`.wba-n-center`、`.wba-n-failrow` 只有布局声明，没有边框、底色、前景色与四态。另有一批类名只在 JS 里出现、样式里没有规则（壳根、区块小标题、编辑器顶栏、面板列表行、AI 投递历史行、设置折叠组、桌面档根容器），等于布局声明全空。
+- 命名统一：CSS 里已有的窄档规则用带连字符的 `.wba-n-field`、`.wba-n-row-between`、`.wba-n-label`、`.wba-grow`、`.wba-section-title`，JS 里却分别写成 `wba-nfield`、`wba-nrow-between`、`wba-nlabel`、`wba-ngrow`、`wba-sec-title`——两边对不上就等于没有样式。选「改 JS 跟 CSS」而不是改 CSS 跟 JS，理由有二：已有规则的写法是多数派（连字符），且 `wba-n-*` 是本页窄档的统一前缀，一眼能看出属于同一族；`wba-ngrow` 直接并到共享的 `.wba-grow`，不再多一个同类工具类。
+- 修法：`packages/shell/client/automation/styles.cjs` 增加一层 `:where(.wba-wrap,.wba-n-shell,.wba-m-shell,.wba-wide,.wba-panel,.wba-modal) button` 复位（`appearance:none`、无边框透明底、`color:inherit`、`font:inherit`、`cursor:pointer`）并补齐 hover/active/focus-visible/disabled 四态；作用域用 `:where` 包起来把权重压到 0，各按钮自己的 `.wba-*` 规则永远能盖住这层兜底，不会出现「兜底 hover 底色顶掉按钮强调色」。四个只有布局的类按用途补外观；13 个缺规则的类按用途补规则（壳根与桌面根容器撑满、区块小标题走 muted、编辑器顶栏带分隔线、面板列表行整行可点、AI 投递历史行正文可换行、设置折叠组按卡片描边）。颜色全部走 `--wb-*` 主题 token，无写死色值。
+- 回归：`scripts/test/automation/test-automation-narrow.mjs` 新增四段——自动化源码里 `className` 引用的每个 `wba-*` 类都能在样式里找到规则、旧的非连字符类名已清空、按钮四态规则齐备（含 `appearance:none` 与 `font:inherit`）、样式里不出现 `#xxx`/`rgb()` 写死颜色。
+- 验证：390×844 与 834×1194 真宿主下五面（概览/规则/运行记录/设置/编辑器）无原生灰底，按钮四态可辨；左右不留白（`.wba-n-shell`、`.wba-wide` 撑满）。
 
 ## 0.35.30 — 2026-12-11
 

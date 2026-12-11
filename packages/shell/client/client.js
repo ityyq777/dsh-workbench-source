@@ -3666,12 +3666,27 @@ var require_styles2 = __commonJS({
       // 顶部条：标题 + 「⋯」（页签收进菜单，禁 chip 横滑条）。
       ".wba-n-top{display:flex;align-items:center;gap:8px;padding:0 0 4px}",
       ".wba-n-title{font-weight:700;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wba-n-topmore{flex:none;width:44px;height:36px;border-radius:8px}",
+      // 按钮外观复位 + 四态：宿主没有全局按钮复位，裸 <button> 会带出浏览器默认灰底与系统字体，
+      // 跟旁边的主题卡片不是一套观感。作用域用 :where 包起来把权重压到 0，各按钮自己的
+      // .wba-* 规则永远能盖住这层兜底（否则兜底的 hover 底色会顶掉按钮自己的强调色）。
+      ":where(.wba-wrap,.wba-n-shell,.wba-m-shell,.wba-wide,.wba-panel,.wba-modal) button{appearance:none;-webkit-appearance:none;margin:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;text-align:inherit}",
+      ":where(.wba-wrap,.wba-n-shell,.wba-m-shell,.wba-wide,.wba-panel,.wba-modal) button:hover{background:color-mix(in oklab,currentColor 7%,transparent)}",
+      ":where(.wba-wrap,.wba-n-shell,.wba-m-shell,.wba-wide,.wba-panel,.wba-modal) button:active{background:color-mix(in oklab,currentColor 12%,transparent)}",
+      ":where(.wba-wrap,.wba-n-shell,.wba-m-shell,.wba-wide,.wba-panel,.wba-modal) button:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ":where(.wba-wrap,.wba-n-shell,.wba-m-shell,.wba-wide,.wba-panel,.wba-modal) button:disabled,:where(.wba-wrap,.wba-n-shell,.wba-m-shell,.wba-wide,.wba-panel,.wba-modal) button[aria-disabled=true]{opacity:.45;cursor:not-allowed}",
+      // 「⋯」页签菜单按钮：44×36 触摸目标，边框与底色走主题，展开时用强调色标出当前态。
+      ".wba-n-topmore{flex:none;width:44px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--wb-border);background:var(--wb-surface);color:var(--wb-text);font-size:16px;line-height:1}",
+      ".wba-n-topmore:hover{background:color-mix(in oklab,var(--wb-accent) 10%,var(--wb-surface));border-color:var(--wb-accent)}",
+      ".wba-n-topmore:active{background:color-mix(in oklab,var(--wb-accent) 18%,var(--wb-surface))}",
+      ".wba-n-topmore[aria-expanded=true]{border-color:var(--wb-accent);color:var(--wb-accent)}",
       // 区块与空态跳转。
       ".wba-n-sec{display:flex;flex-direction:column;gap:10px}",
       ".wba-n-sech{display:flex;align-items:center;gap:6px;margin:0}",
-      ".wba-n-linkbtn{align-self:flex-start}",
-      ".wba-n-center{padding:24px 0}",
+      // 文字链接按钮（区块右上「查看全部」一类）：强调色 + 圆角 hover 底，不做成实心按钮。
+      ".wba-n-linkbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:7px;color:var(--wb-accent);font-size:12px;line-height:1.6;text-decoration:none}",
+      ".wba-n-linkbtn:hover{background:color-mix(in oklab,var(--wb-accent) 12%,transparent)}",
+      ".wba-n-linkbtn:active{background:color-mix(in oklab,var(--wb-accent) 20%,transparent)}",
+      ".wba-n-center{justify-content:center;align-self:stretch;width:100%;padding:12px 0}",
       // 概览三问（一屏三问）。
       ".wba-n-qcards{display:flex;flex-direction:column;gap:8px}",
       ".wba-n-qcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);min-height:56px}",
@@ -3679,7 +3694,9 @@ var require_styles2 = __commonJS({
       ".wba-n-qvalue{font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       // 失败规则卡。
       ".wba-n-failcard{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface)}",
-      ".wba-n-failrow{display:flex;align-items:center;gap:8px;padding:2px 0;min-width:0}",
+      ".wba-n-failrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;min-width:0;text-align:left}",
+      ".wba-n-failrow:hover{background:color-mix(in oklab,var(--wb-danger) 8%,transparent)}",
+      ".wba-n-failrow:active{background:color-mix(in oklab,var(--wb-danger) 14%,transparent)}",
       ".wba-n-failname{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wba-n-failerr{font-size:11px;color:var(--wb-danger);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
       // 规则列表主平面。
@@ -3746,6 +3763,32 @@ var require_styles2 = __commonJS({
       ".wba-n-row-between{display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:32px}",
       ".wba-n-editor .wba-sec{margin:0}",
       ".wba-n-review{display:flex;flex-direction:column;gap:0}",
+      // 壳根与桌面根容器：宽度撑满可用区（不复用 .wb-wide 的 1280px 收窄），
+      // 否则窄屏顶部「⋯」按钮会贴着窗口边、桌面档会左右留白。
+      ".wba-n-shell{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}",
+      ".wba-wide{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}",
+      // 区块小标题（与 .wba-n-grouph 同一口径，只做视觉分组，不带折叠）。
+      ".wba-n-sect{font-size:11px;letter-spacing:.04em;color:var(--wb-muted)}",
+      // 设置里的折叠组：折叠外壳（.wb-disc）自带头部 hover/焦点，这里只补卡片边框与内边距。
+      ".wba-n-disc{border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);padding:10px 12px;min-width:0}",
+      // 编辑器顶栏：步骤指示 + 标题一行，底部分隔线与内容区分开。
+      ".wba-ned-top{display:flex;align-items:center;gap:8px;padding:0 12px 8px;border-bottom:1px solid var(--wb-line);min-width:0}",
+      ".wba-ned-step{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+      ".wba-ned-title{font-weight:600;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 面板底部动作行：按钮靠左成组，.wba-grow 把右侧主按钮顶到行尾。
+      ".wba-nactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
+      // 面板内可选列表（模板新建、可用与禁用动作）：整行可点，行与行之间靠边框区分。
+      ".wba-nlist{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wba-nrow{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;text-align:left}",
+      ".wba-nrow:hover{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 6%,var(--wb-card))}",
+      ".wba-nrow:active{background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-card))}",
+      ".wba-nrow-ico{flex:none;display:inline-flex;color:var(--wb-muted)}",
+      ".wba-nrow-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wba-nrow-title{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wba-nrow-sub{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // AI 投递历史行：时间列不等宽撑开正文，正文允许在长 id 处换行。
+      ".wba-hist-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+      ".wba-hist-body{font-size:12px;min-width:0;overflow-wrap:anywhere}",
       // 中档（520–759）：真两栏网格，页签用宿主 .wb-tabs 一行分段。
       ".wba-m-shell{display:flex;flex-direction:column;gap:12px;min-width:0}",
       ".wba-m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}",
@@ -24757,7 +24800,7 @@ var require_panels = __commonJS({
           "div",
           { className: "wba-nactions" },
           h2(C.Btn, { h: h2, kind: "ghost", onClick: props.onClearFilter }, t("auto_common_clear")),
-          h2("span", { className: "wba-ngrow" }),
+          h2("span", { className: "wba-grow" }),
           h2(C.Btn, { h: h2, kind: "primary", onClick: props.close }, t("auto_common_close"))
         )
       );
@@ -24805,13 +24848,13 @@ var require_panels = __commonJS({
         h2(
           "div",
           { className: "wba-sec" },
-          h2("h3", { className: "wba-sec-title" }, t("auto_narrow_runInput")),
+          h2("h3", { className: "wba-section-title" }, t("auto_narrow_runInput")),
           h2("pre", { className: "wba-pre" }, JSON.stringify(run.input || {}, null, 2))
         ),
         h2(
           "div",
           { className: "wba-sec" },
-          h2("h3", { className: "wba-sec-title" }, t("auto_narrow_runOutput")),
+          h2("h3", { className: "wba-section-title" }, t("auto_narrow_runOutput")),
           run.status === "error" ? h2(C.Notice, { h: h2, kind: "error", text: textOf(run.error || run.result) }) : h2("pre", { className: "wba-pre" }, textOf(run.result))
         )
       );
@@ -24894,7 +24937,7 @@ var require_panels = __commonJS({
           "div",
           { className: "wba-nactions" },
           h2(C.Btn, { h: h2, kind: "ghost", onClick: props.onClearRunFilter }, t("auto_common_clear")),
-          h2("span", { className: "wba-ngrow" }),
+          h2("span", { className: "wba-grow" }),
           h2(C.Btn, { h: h2, kind: "primary", onClick: props.close }, t("auto_common_close"))
         )
       );
@@ -24940,7 +24983,7 @@ var require_panels = __commonJS({
             );
           }) : h2("span", { className: "wba-sub" }, t("auto_stats.allowedEmpty"))
         ),
-        h2("h3", { className: "wba-sec-title" }, t("auto_stats.denied")),
+        h2("h3", { className: "wba-section-title" }, t("auto_stats.denied")),
         h2(
           "div",
           { className: "wba-pills" },
@@ -25188,11 +25231,11 @@ var require_narrow_rule_editor = __commonJS({
       ];
       return hh(
         "div",
-        { className: "wba-nform" },
+        { className: "wba-n-form" },
         hh(
           "label",
-          { className: "wba-nfield" },
-          hh("span", { className: "wba-nlabel" }, t("editor.name")),
+          { className: "wba-n-field" },
+          hh("span", { className: "wba-n-label" }, t("editor.name")),
           hh("input", {
             className: "wba-input" + (errs.name ? " err" : ""),
             value: form.name,
@@ -25206,8 +25249,8 @@ var require_narrow_rule_editor = __commonJS({
         ),
         hh(
           "div",
-          { className: "wba-nfield wba-nrow-between" },
-          hh("span", { className: "wba-nlabel" }, t("editor.enabled")),
+          { className: "wba-n-field wba-n-row-between" },
+          hh("span", { className: "wba-n-label" }, t("editor.enabled")),
           hh(SW.Switch, {
             h: hh,
             checked: Boolean(form.enabled),
@@ -25220,7 +25263,7 @@ var require_narrow_rule_editor = __commonJS({
             }
           })
         ),
-        hh("p", { className: "wba-nlabel" }, t("editor.section.mode")),
+        hh("p", { className: "wba-n-label" }, t("editor.section.mode")),
         hh(
           "div",
           { className: "wba-seg", role: "group" },
@@ -25269,7 +25312,7 @@ var require_narrow_rule_editor = __commonJS({
       var errs = ctx.errs;
       return hh(
         "div",
-        { className: "wba-nform" },
+        { className: "wba-n-form" },
         hh(SW.Switch, {
           h: hh,
           checked: Boolean(form.condOn),
@@ -25305,11 +25348,11 @@ var require_narrow_rule_editor = __commonJS({
       var example = editorLib.examplesOf(t)[form.actionName] || null;
       return hh(
         "div",
-        { className: "wba-nform" },
+        { className: "wba-n-form" },
         hh(
           "label",
-          { className: "wba-nfield" },
-          hh("span", { className: "wba-nlabel" }, t("editor.action")),
+          { className: "wba-n-field" },
+          hh("span", { className: "wba-n-label" }, t("editor.action")),
           hh(
             DS.Select,
             {
@@ -25331,7 +25374,7 @@ var require_narrow_rule_editor = __commonJS({
         example ? hh(
           "div",
           { className: "wba-block" },
-          hh("span", { className: "wba-nlabel" }, t("editor.exampleTitle")),
+          hh("span", { className: "wba-n-label" }, t("editor.exampleTitle")),
           hh("pre", { className: "wba-pre" }, JSON.stringify(example, null, 2)),
           hh(C.Btn, { h: hh, onClick: function() {
             ctx.onTouch();
@@ -25363,11 +25406,11 @@ var require_narrow_rule_editor = __commonJS({
       var errs = ctx.errs;
       return hh(
         "div",
-        { className: "wba-nform" },
+        { className: "wba-n-form" },
         hh(
           "label",
-          { className: "wba-nfield" },
-          hh("span", { className: "wba-nlabel" }, t("editor.prompt")),
+          { className: "wba-n-field" },
+          hh("span", { className: "wba-n-label" }, t("editor.prompt")),
           hh("textarea", {
             className: "wba-code sm" + (errs.prompt ? " err" : ""),
             rows: 10,
@@ -25389,11 +25432,11 @@ var require_narrow_rule_editor = __commonJS({
       var kind = form.targetKind || "new_once";
       return hh(
         "div",
-        { className: "wba-nform" },
+        { className: "wba-n-form" },
         hh(
           "label",
-          { className: "wba-nfield" },
-          hh("span", { className: "wba-nlabel" }, t("editor.target")),
+          { className: "wba-n-field" },
+          hh("span", { className: "wba-n-label" }, t("editor.target")),
           hh(
             DS.Select,
             {
@@ -25411,8 +25454,8 @@ var require_narrow_rule_editor = __commonJS({
         ),
         kind === "session" ? hh(
           "label",
-          { className: "wba-nfield" },
-          hh("span", { className: "wba-nlabel" }, t("editor.targetSession")),
+          { className: "wba-n-field" },
+          hh("span", { className: "wba-n-label" }, t("editor.targetSession")),
           hh("input", {
             className: "wba-input" + (errs.targetSession ? " err" : ""),
             value: form.targetSession || "",
@@ -25427,8 +25470,8 @@ var require_narrow_rule_editor = __commonJS({
           null,
           hh(
             "label",
-            { className: "wba-nfield" },
-            hh("span", { className: "wba-nlabel" }, t("editor.targetCwd")),
+            { className: "wba-n-field" },
+            hh("span", { className: "wba-n-label" }, t("editor.targetCwd")),
             hh("input", {
               className: "wba-input",
               value: form.targetCwd || "",
@@ -25440,8 +25483,8 @@ var require_narrow_rule_editor = __commonJS({
           ),
           hh(
             "label",
-            { className: "wba-nfield" },
-            hh("span", { className: "wba-nlabel" }, t("editor.targetPreset")),
+            { className: "wba-n-field" },
+            hh("span", { className: "wba-n-label" }, t("editor.targetPreset")),
             hh("input", {
               className: "wba-input",
               value: form.targetPreset || "",
@@ -25461,7 +25504,7 @@ var require_narrow_rule_editor = __commonJS({
       var agentMode = isAgent(form);
       return hh(
         "div",
-        { className: "wba-nform" },
+        { className: "wba-n-form" },
         hh(
           "dl",
           { className: "wba-kv" },
@@ -25483,7 +25526,7 @@ var require_narrow_rule_editor = __commonJS({
         !agentMode ? hh(
           "div",
           { className: "wba-sec" },
-          hh("h3", { className: "wba-sec-title" }, t("editor.section.run")),
+          hh("h3", { className: "wba-section-title" }, t("editor.section.run")),
           hh("pre", { className: "wba-pre" }, String(form.actionArgs || ""))
         ) : null
       );
@@ -25520,7 +25563,7 @@ var require_narrow_rule_editor = __commonJS({
             onClick: props.onClose
           }, props.icon("chevron-left", 16)),
           h2("span", { className: "wba-ned-step" }, t("auto_narrow_step", { n: step + 1 }), " \xB7 ", steps[step]),
-          h2("span", { className: "wba-ngrow" }),
+          h2("span", { className: "wba-grow" }),
           h2("span", { className: "wba-ned-title" }, String(form.name || "").trim() || t("auto_common_create"))
         ),
         showErr ? h2(C.Notice, { h: h2, kind: "error", text: stepErr[0] || t("trigger.intervalHint") }) : null,

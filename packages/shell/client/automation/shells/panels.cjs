@@ -68,7 +68,7 @@ function RuleFilterPanel(props) {
       })),
     h("div", { className: "wba-nactions" },
       h(C.Btn, { h, kind: "ghost", onClick: props.onClearFilter }, t("auto_common_clear")),
-      h("span", { className: "wba-ngrow" }),
+      h("span", { className: "wba-grow" }),
       h(C.Btn, { h, kind: "primary", onClick: props.close }, t("auto_common_close"))));
 }
 
@@ -110,10 +110,10 @@ function RunDetailPanel(props) {
       h("dt", null, t("auto_runs.col_cost")),
       h("dd", null, runsLib.cost(run))),
     h("div", { className: "wba-sec" },
-      h("h3", { className: "wba-sec-title" }, t("auto_narrow_runInput")),
+      h("h3", { className: "wba-section-title" }, t("auto_narrow_runInput")),
       h("pre", { className: "wba-pre" }, JSON.stringify(run.input || {}, null, 2))),
     h("div", { className: "wba-sec" },
-      h("h3", { className: "wba-sec-title" }, t("auto_narrow_runOutput")),
+      h("h3", { className: "wba-section-title" }, t("auto_narrow_runOutput")),
       run.status === "error"
         ? h(C.Notice, { h, kind: "error", text: textOf(run.error || run.result) })
         : h("pre", { className: "wba-pre" }, textOf(run.result))));
@@ -180,7 +180,7 @@ function RunFilterPanel(props) {
       })),
     h("div", { className: "wba-nactions" },
       h(C.Btn, { h, kind: "ghost", onClick: props.onClearRunFilter }, t("auto_common_clear")),
-      h("span", { className: "wba-ngrow" }),
+      h("span", { className: "wba-grow" }),
       h(C.Btn, { h, kind: "primary", onClick: props.close }, t("auto_common_close"))));
 }
 
@@ -217,7 +217,7 @@ function PermsPanel(props) {
               icon("check", 12), " ", name);
           })
         : h("span", { className: "wba-sub" }, t("auto_stats.allowedEmpty"))),
-    h("h3", { className: "wba-sec-title" }, t("auto_stats.denied")),
+    h("h3", { className: "wba-section-title" }, t("auto_stats.denied")),
     h("div", { className: "wba-pills" },
       denied.map(function (name) {
         return h("span", { key: name, className: "wba-chip muted" }, icon("shield-off", 12), " ", name);

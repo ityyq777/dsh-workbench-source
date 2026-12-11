@@ -8,6 +8,7 @@
  * 所以走垫片 mount + rerender 循环。
  */
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -363,6 +364,75 @@ await check("页签窄档收进顶栏 ⋯ 且菜单能切换页签", async () =>
   assert.ok(anyByClass(booted.rt.tree, "wba-n-body"), "切到设置后应渲染窄档设置清单");
   const limit = byText(booted.rt.tree, t("config.limit.maxRules"));
   assert.ok(limit.length >= 1 || textOf(booted.rt.tree).indexOf(t("config.limit.maxRules")) !== -1, "设置页应显示上限分组");
+});
+
+/* --------------------------------------------------- 类名与样式一致性（任务 03） */
+
+/** 读 automation 目录下所有 .cjs 源码，抽 className 里的 wba-* 类名（不含 id 与 keyframes）。 */
+function collectClassNames() {
+  const dirs = ["packages/shell/client/automation", "packages/shell/client/automation/parts", "packages/shell/client/automation/shells"];
+  const found = new Map();
+  for (const dir of dirs) {
+    for (const file of readdirSync(resolve(ROOT, dir))) {
+      if (!file.endsWith(".cjs")) continue;
+      const source = readFileSync(resolve(ROOT, dir, file), "utf8");
+      for (const match of source.matchAll(/className:\s*"([^"]*)"/g)) {
+        for (const name of match[1].split(/\s+/)) {
+          if (!name.startsWith("wba-")) continue;
+          if (!found.has(name)) found.set(name, new Set());
+          found.get(name).add(file);
+        }
+      }
+    }
+  }
+  return found;
+}
+
+await check("自动化源码引用的每个 wba-* 类都有样式规则（不再出现只在 JS 里的裸类名）", async () => {
+  const css = require(resolve(ROOT, "packages/shell/client/automation/styles.cjs"));
+  const missing = [];
+  for (const [name, files] of collectClassNames()) {
+    if (!css.includes("." + name)) missing.push(name + " ← " + [...files].join(","));
+  }
+  assert.deepEqual(missing, [], "这些类被 JS 引用但样式里没有规则：\n" + missing.join("\n"));
+});
+
+await check("类名命名统一为带连字符的 wba-n-*（旧的非连字符写法已清空）", async () => {
+  const legacy = ["wba-nfield", "wba-nform", "wba-nlabel", "wba-nrow-between", "wba-ngrow", "wba-sec-title"];
+  const hits = [];
+  for (const dir of ["packages/shell/client/automation", "packages/shell/client/automation/parts", "packages/shell/client/automation/shells"]) {
+    for (const file of readdirSync(resolve(ROOT, dir))) {
+      if (!file.endsWith(".cjs")) continue;
+      const source = readFileSync(resolve(ROOT, dir, file), "utf8");
+      for (const name of legacy) {
+        const re = new RegExp("(^|[^a-z0-9-])" + name + "(?![a-z0-9-])");
+        if (re.test(source)) hits.push(name + " ← " + file);
+      }
+    }
+  }
+  assert.deepEqual(hits, [], "仍有旧类名：" + hits.join("；"));
+});
+
+await check("按钮四态都有规则：hover / active / focus-visible / disabled", async () => {
+  const css = require(resolve(ROOT, "packages/shell/client/automation/styles.cjs"));
+  // 壳内裸 button 的四态兜底统一挂在 :where(...) 作用域下，权重为 0，按类的规则可以覆盖。
+  const scope = ":where(.wba-wrap,.wba-n-shell,.wba-m-shell,.wba-wide,.wba-panel,.wba-modal) button";
+  assert.ok(css.includes(scope + "{"), "缺少壳内裸 button 的外观复位");
+  for (const state of [":hover", ":active", ":focus-visible", ":disabled"]) {
+    assert.ok(css.includes(scope + state), "壳内裸 button 缺少 " + state + " 兜底");
+  }
+  // 「⋯」菜单按钮自带 hover/active/展开态，四态在真实控件上也都有。
+  for (const state of [":hover", ":active", "[aria-expanded=true]"]) {
+    assert.ok(css.includes(".wba-n-topmore" + state), "「⋯」按钮缺少 " + state + " 规则");
+  }
+  assert.ok(css.includes("appearance:none"), "按钮复位应含 appearance:none（去掉系统灰底）");
+  assert.ok(css.includes("font:inherit"), "按钮复位应含 font:inherit（跟随主题字体）");
+});
+
+await check("自动化样式不写死颜色（只能走主题 token）", async () => {
+  const source = readFileSync(resolve(ROOT, "packages/shell/client/automation/styles.cjs"), "utf8");
+  const hard = source.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(/g) || [];
+  assert.deepEqual(hard, [], "出现写死颜色：" + hard.join(","));
 });
 
 if (failures.length) {
