@@ -1,7 +1,17 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.29（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.30（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.30 — 2026-12-11
+
+补窄屏配置面板缺失的水平内边距：内容不再贴着屏幕边缘。
+
+- 根因：窄档与紧凑档把配置页 push 成整屏面板，而面板内容区 `.wbpanel-content` 是全部面板共用的，只负责滚动与纵向 flex，不给水平内边距——目录树、选择器都靠自己的行内边距排布。配置面板的内容根（宿主的 `.wbh-domain-pane-body`、业务域的 `.wbh-settings-pane`）既不是卡片也不带内边距，宽档靠页级 `.wbh-main` 兜着看不出来，一进面板就贴着屏幕边缘，390 宽下左右只剩分组卡片自己的描边。
+- 修法：内边距补在只给配置面板用的外框上——`settings-parts.cjs` 新增 `paneBody`，`settings-model.cjs` 的 `openDomain` 两个分支（宿主与业务域）都套一层 `.wbh-panel-pane`，样式按左右 12px + 底部安全区。没有去改 `.wbpanel-content`：那是所有面板共用的，全局加 padding 会让目录树、选择器这类自带行内边距的面板变成双层内边距。pad 档的详情列本来就在 `.wbh-main` 里（页级 10px + 卡片自带边距），再套一层会变成双层内边距，所以只给真正缺内边距的面板 render 套。
+- 底线守住：外框不写 `max-width`、不写居中，页面继续撑满；320 宽不产生横向滚动（外框 `min-width:0`）。
+- 回归：`scripts/test/host/test-host-settings-narrow.mjs` 的 B 段，断言外框类名与内容透传、左右 12px 与安全区、`.wbpanel-content` 未被加 padding、外框不带 `max-width`/居中。两个用例合并在一个文件里，是因为 `scripts/test/host` 直接文件数已达上限 12。
+- 验证：390×844 真宿主下宿主配置与 message/tasks 业务域面板左右各 12px，320 无横滚。
 
 ## 0.35.29 — 2026-12-11
 
@@ -10,7 +20,7 @@
 - 根因：窄档（≤519）目录固定三组，第一组「数据与备份」下只有一行「备份与导入」，而同一屏顶栏右上的 `topActions` 已经挂着同一个主按钮——同一入口出现两次，还白占一组高度；紧凑档（≤759）把备份行并进了组内，组标题却仍叫「数据与备份」，实际装的是宿主配置，名不副实。两档的 `onOpen` 里因此都留着一条 `entry.key === "backup"` 的分支，既绕开 `openDomain` 的正常路径，也让「目录每一行都是一个配置域」这条约定失效。
 - 修法：窄档目录改为两组——「插件配置」「宿主」；紧凑档同样两组，装宿主配置的组标题改成真实职责名（`config_host`）。两档顶栏备份按钮抽成 `settings-parts.cjs` 的 `topActions`，成为这两档唯一入口；壳里的 `onOpen` 只剩 `model.openDomain(entry)`。分组构成抽成纯函数 `narrowGroups` / `compactGroups` 并导出，测试可直接断言分组而不必渲染整页。已无引用的 `config_backup_group`、`config_backup_entry_hint` 中英文案一并删除（`config_backup_entry` 仍被顶栏使用，保留）。pad 档不动。
 - 决策：紧凑档是在「删掉组内备份行」与「改标题、把行留下」之间选择的——顶栏已有同一入口，留下就是两处入口，所以删行。
-- 回归：新增 `scripts/test/host/test-host-settings-groups.mjs`（`pnpm test:host-settings-groups`），断言两档分组键序与组标题、目录内无 backup 键、无空组、紧凑档行仍带 key 与徽标、`topActions` 只有一个主按钮且回调真的触发、两语文案的增删。
+- 回归：`scripts/test/host/test-host-settings-narrow.mjs` 的 A 段（`pnpm test:host-settings-narrow`），断言两档分组键序与组标题、目录内无 backup 键、无空组、紧凑档行仍带 key 与徽标、`topActions` 只有一个主按钮且回调真的触发、两语文案的增删。
 - 验证：390×844 真宿主下窄档目录只剩两具组，顶栏备份按钮仍能打开备份面板；320 无横滚。
 
 ## 0.35.28 — 2026-12-11

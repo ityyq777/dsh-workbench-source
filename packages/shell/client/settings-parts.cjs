@@ -30,6 +30,21 @@ function row(jsx, entry, onOpen) {
 }
 
 /**
+ * 配置面板里的内容外框（`.wbh-panel-pane`）。
+ *
+ * 窄档与紧凑档把配置页 push 成整屏面板，而面板内容区（`.wbpanel-content`）只负责滚动与
+ * 纵向 flex，不给水平内边距——它是所有面板共用的，目录树、选择器都靠自己的行内边距排布。
+ * 配置面板的内容根（`.wbh-domain-pane-body` 或业务域面板）本身不带卡片内边距，于是分组
+ * 卡片直接贴着屏幕边缘，390 宽下左右只有卡片的描边。
+ *
+ * 所以把内边距放在这个只给配置面板用的外框上：面板开的时候由它给 12px，折叠面板关掉
+ * 也不影响别处；底部一并带上安全区，避免最后一行被手势条压住。
+ */
+function paneBody(jsx, children) {
+  return jsx.jsx("div", { className: "wbh-panel-pane", children: children });
+}
+
+/**
  * 折叠目录。groups 由壳按档位决定（窄档三组、紧凑档两组、pad 不用它），
  * 折叠状态记在 localStorage 前缀 wb-fold:config:*，与首页/数据页同一套外壳。
  */
@@ -130,6 +145,7 @@ function topActions(t, onBackup) {
 module.exports = {
   directory: directory,
   row: row,
+  paneBody: paneBody,
   topActions: topActions,
   DomainPaneView: DomainPaneView,
 };

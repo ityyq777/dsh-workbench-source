@@ -29,6 +29,11 @@ var CSS = [
   ".wbh-set-row-sub,.wbh-set-row-meta{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbh-set-arrow{flex:0 0 auto;color:var(--wb-muted);font-size:16px;line-height:1}",
   ".wbh-settings-pane{display:flex;flex-direction:column;gap:10px;min-width:0}",
+  // 配置面板的内容外框（见 settings-parts.cjs 的 paneBody）：面板内容区不给水平内边距，
+  // 这一层只补给配置面板。左右 12px 与页级 `.wbh-main` 同档，底部并上安全区。
+  // 注意不要写成 `.wbpanel-content{padding:…}`——那是所有面板共用的，一改目录树、
+  // 选择器这类自带行内边距的面板就会双层内边距。
+  ".wbh-panel-pane{display:flex;flex-direction:column;gap:10px;min-width:0;padding:8px 12px calc(12px + var(--wb-safe-bottom,0px))}",
 
   // —— 备份四步 ——
   ".wbh-flow{display:flex;flex-direction:column;gap:10px;height:100%;min-height:0}",

@@ -5313,6 +5313,11 @@ var require_pages_styles = __commonJS({
       ".wbh-set-row-sub,.wbh-set-row-meta{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbh-set-arrow{flex:0 0 auto;color:var(--wb-muted);font-size:16px;line-height:1}",
       ".wbh-settings-pane{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      // 配置面板的内容外框（见 settings-parts.cjs 的 paneBody）：面板内容区不给水平内边距，
+      // 这一层只补给配置面板。左右 12px 与页级 `.wbh-main` 同档，底部并上安全区。
+      // 注意不要写成 `.wbpanel-content{padding:…}`——那是所有面板共用的，一改目录树、
+      // 选择器这类自带行内边距的面板就会双层内边距。
+      ".wbh-panel-pane{display:flex;flex-direction:column;gap:10px;min-width:0;padding:8px 12px calc(12px + var(--wb-safe-bottom,0px))}",
       // —— 备份四步 ——
       ".wbh-flow{display:flex;flex-direction:column;gap:10px;height:100%;min-height:0}",
       ".wbh-flow-mode{display:flex;gap:6px;padding:0 10px}",
@@ -17516,6 +17521,9 @@ var require_settings_parts = __commonJS({
         ]
       });
     }
+    function paneBody(jsx2, children) {
+      return jsx2.jsx("div", { className: "wbh-panel-pane", children });
+    }
     function directory(jsx2, React, groups, opts) {
       var fold = SF.createSectionFold(React);
       var onOpen = opts.onOpen;
@@ -17609,6 +17617,7 @@ var require_settings_parts = __commonJS({
     module2.exports = {
       directory,
       row,
+      paneBody,
       topActions,
       DomainPaneView
     };
@@ -18070,9 +18079,9 @@ var require_settings_model = __commonJS({
           subtitle: entry.host ? t("config_host_hint") : String(entry.key),
           render: function(ctx) {
             if (entry.host) {
-              return jsx2.jsx("div", { className: "wbh-settings-pane", children: HostPages2.hostConfigPane(deps, hostView) });
+              return SettingsParts.paneBody(jsx2, jsx2.jsx("div", { className: "wbh-settings-pane", children: HostPages2.hostConfigPane(deps, hostView) }));
             }
-            return jsx2.jsx(SettingsParts.DomainPaneView, {
+            return SettingsParts.paneBody(jsx2, jsx2.jsx(SettingsParts.DomainPaneView, {
               React,
               jsx: jsx2,
               t,
@@ -18080,7 +18089,7 @@ var require_settings_model = __commonJS({
               domain: entry.key,
               call,
               close: ctx && ctx.close
-            });
+            }));
           }
         });
       }

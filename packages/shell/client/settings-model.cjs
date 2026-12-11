@@ -146,12 +146,14 @@ function useSettingsModel(props) {
       title: entry.host ? t("config_host") : pickTitle(entry.label, lang) || entry.key,
       subtitle: entry.host ? t("config_host_hint") : String(entry.key),
       render: function (ctx) {
+        // 面板内容区不带水平内边距（它被所有面板共用），配置面板必须自带这一层，
+        // 否则分组卡片贴着屏幕边缘。见 settings-parts.cjs 的 paneBody。
         if (entry.host) {
-          return jsx.jsx("div", { className: "wbh-settings-pane", children: HostPages.hostConfigPane(deps, hostView) });
+          return SettingsParts.paneBody(jsx, jsx.jsx("div", { className: "wbh-settings-pane", children: HostPages.hostConfigPane(deps, hostView) }));
         }
-        return jsx.jsx(SettingsParts.DomainPaneView, {
+        return SettingsParts.paneBody(jsx, jsx.jsx(SettingsParts.DomainPaneView, {
           React: React, jsx: jsx, t: t, lang: lang, domain: entry.key, call: call, close: ctx && ctx.close,
-        });
+        }));
       },
     });
   }
