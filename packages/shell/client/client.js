@@ -1431,6 +1431,8 @@ var require_locale2 = __commonJS({
         audit_clear: "\u6E05\u9664\u7B5B\u9009",
         audit_loading: "\u67E5\u8BE2\u4E2D\u2026",
         audit_page_size: "\u6BCF\u9875\u6761\u6570",
+        audit_show_filters: "\u7B5B\u9009\u6761\u4EF6",
+        audit_hide_filters: "\u6536\u8D77\u7B5B\u9009",
         audit_stats: "\u8FD1 30 \u5929\uFF08\u4E0D\u53D7\u4E0A\u65B9\u7B5B\u9009\u5F71\u54CD\uFF09",
         audit_total: "\u5171",
         audit_failed: "\u5931\u8D25",
@@ -1481,6 +1483,8 @@ var require_locale2 = __commonJS({
         email: "\u90AE\u7BB1",
         password: "\u5BC6\u7801",
         logout: "\u9000\u51FA\u767B\u5F55",
+        account_show_form: "\u767B\u5F55 / \u6CE8\u518C",
+        account_hide_form: "\u6536\u8D77\u767B\u5F55\u8868\u5355",
         logged_in_as: "\u5DF2\u767B\u5F55",
         not_logged_in: "\u672A\u767B\u5F55\u2014\u2014\u6570\u636E\u4EC5\u5B58\u672C\u673A SQLite",
         sync_now: "\u7ACB\u5373\u540C\u6B65",
@@ -2115,6 +2119,8 @@ var require_locale2 = __commonJS({
         audit_clear: "Clear filters",
         audit_loading: "Loading\u2026",
         audit_page_size: "Records per page",
+        audit_show_filters: "Filters",
+        audit_hide_filters: "Hide filters",
         audit_stats: "Last 30 days (unaffected by filters)",
         audit_total: "total",
         audit_failed: "failed",
@@ -2165,6 +2171,8 @@ var require_locale2 = __commonJS({
         email: "Email",
         password: "Password",
         logout: "Log out",
+        account_show_form: "Sign in / sign up",
+        account_hide_form: "Hide sign-in form",
         logged_in_as: "Signed in",
         not_logged_in: "Not signed in \u2014 data stays local",
         sync_now: "Sync now",
@@ -5782,6 +5790,23 @@ var require_styles3 = __commonJS({
       ".wb-audit-dim{opacity:.55}",
       ".wb-audit-pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;background:color-mix(in oklab,var(--wb-line) 18%,transparent);border-radius:8px;padding:9px 11px;margin:6px 0 4px}",
       ".wb-audit-pager{display:flex;align-items:center;gap:10px;margin-top:12px}",
+      // 窄档：六项筛选收进可开合面板；记录表把每行拆成「字段名 + 值」的卡片，不再横向滚动。
+      ".wb-audit-filter-toggle{display:none;margin-left:auto}",
+      "[data-wb-lt760] .wb-audit-filter-toggle{display:inline-flex;min-height:30px;padding:0 10px;font-size:12px}",
+      '[data-wb-lt760] .wb-audit-filters[data-collapsed="1"]{display:none}',
+      "[data-wb-lt760] .wb-audit-filters{gap:8px;margin-top:8px}",
+      "[data-wb-lt760] .wb-audit-field{flex:1 1 100%;font-size:11px}",
+      "[data-wb-lt760] .wb-audit-table{display:block;width:auto}",
+      "[data-wb-lt760] .wb-audit-table thead{display:none}",
+      "[data-wb-lt760] .wb-audit-table tbody{display:block}",
+      "[data-wb-lt760] .wb-audit-table tr{display:block;margin-bottom:8px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card)}",
+      "[data-wb-lt760] .wb-audit-table tr:hover td{background:none}",
+      "[data-wb-lt760] .wb-audit-table td{display:flex;align-items:baseline;gap:10px;padding:2px 0;border:0;min-width:0;white-space:normal;overflow-wrap:anywhere}",
+      "[data-wb-lt760] .wb-audit-table td[data-label]::before{content:attr(data-label);flex:0 0 60px;font-size:11px;color:var(--wb-muted)}",
+      "[data-wb-lt760] .wb-audit-table td[colspan]{display:block;padding-top:6px}",
+      "[data-wb-lt760] .wb-audit-table .wb-audit-pre{margin:4px 0 0}",
+      "[data-wb-lt760] .wb-audit-summary{font-size:11px}",
+      "[data-wb-lt760] .wb-audit-pager{gap:8px;flex-wrap:wrap}",
       ".wb-sync-status{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.7;margin-top:10px;line-height:1.6}",
       ".wb-sync-status b{font-weight:600;opacity:.9}",
       ".wb-conflict{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--wb-line);font-size:12px}",
@@ -6143,6 +6168,17 @@ var require_styles3 = __commonJS({
       ".wb-device-kv.bad .wb-device-v{color:var(--wb-danger)}",
       ".wb-device-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:1px 6px;border:1px solid var(--wb-line);border-radius:6px;background:color-mix(in oklab,currentColor 4%,transparent)}",
       ".wb-device-copy-btn{font-size:11px;padding:1px 6px}",
+      // 窄档账号页：首屏先回答「登录了没 / 连的是哪朵云 / 上次何时同步」，登录表单收进按钮；
+      // 宽档这两条状态规则都不命中（摘要默认 display:none），页面外观不变。
+      ".wb-acct-summary{display:none}",
+      "[data-wb-lt760] .wb-acct-summary{display:flex;flex-direction:column;gap:5px}",
+      ".wb-acct-summary-line{font-size:12px;line-height:1.5;overflow-wrap:anywhere}",
+      ".wb-acct-login-toggle{display:none}",
+      "[data-wb-lt760] .wb-acct-login-toggle{display:inline-flex;min-height:30px;padding:0 10px;font-size:12px}",
+      '[data-wb-lt760] .wb-acct-login[data-collapsed="1"]{display:none}',
+      "[data-wb-lt760] .wb-stack{gap:8px;min-width:0}",
+      "[data-wb-lt760] .wb-stack>.wb-card{min-width:0;padding:12px}",
+      "[data-wb-lt760] .wb-sync-nums{flex-wrap:wrap}",
       ".wb-device-failed-chip{font-size:12px;padding:1px 8px;border:1px solid var(--wb-danger);border-radius:999px;background:transparent;color:inherit;cursor:pointer}",
       ".wb-device-failed-chip:hover{background:color-mix(in oklab,var(--wb-danger) 12%,transparent)}",
       ".wb-device-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}",
@@ -30603,6 +30639,9 @@ var require_system_tabs = __commonJS({
         var st6 = react2.useState([]);
         var conflicts = st6[0];
         var setConflicts = st6[1];
+        var st7 = react2.useState(false);
+        var loginOpen = st7[0];
+        var setLoginOpen = st7[1];
         var dc = DeviceCards(react2, jsx2);
         var dst = react2.useState(null);
         var device = dst[0];
@@ -30722,29 +30761,44 @@ var require_system_tabs = __commonJS({
           me.cloud_error ? jsx2.jsx("div", { className: "wb-hint", children: me.cloud_error }) : null,
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") })
         ] }) : null;
-        if (pending) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, pendingCard, deviceCard] });
-        if (mode === "none") return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, deviceCard] });
+        var lastSyncAt = Number(syncStatus && syncStatus.last_sync_at || device && device.last_sync_at || 0);
+        var summaryState = pending ? t("cloud_connecting") : me.logged_in ? mode === "private" ? t("cloud_mode_private") : t("logged_in_as") + (me.user ? " " + me.user.email : "") : t("not_logged_in");
+        var summaryCard = jsx2.jsxs("div", { className: "wb-card wb-acct-summary", children: [
+          jsx2.jsx("div", { className: "wb-acct-summary-line", children: summaryState }),
+          jsx2.jsx("div", { className: "wb-acct-summary-line", children: t("cloud_settings") + " \xB7 " + (pending || !mode ? t("cloud_connecting") : t("cloud_mode_" + mode) + (offline ? " \xB7 " + t("cloud_offline") : "")) }),
+          jsx2.jsx("div", { className: "wb-acct-summary-line", children: t("sync_last") + " \xB7 " + (lastSyncAt ? new Date(lastSyncAt).toLocaleString() : t("sync_never")) })
+        ] });
+        if (pending) return jsx2.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, pendingCard, deviceCard] });
+        if (mode === "none") return jsx2.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, deviceCard] });
         if (!me.logged_in) {
-          if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard, deviceCard] });
+          if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, offlineCard, deviceCard] });
           return jsx2.jsxs("div", { className: "wb-stack", children: [
+            summaryCard,
             settingsCard,
             jsx2.jsxs("div", { className: "wb-card", children: [
-              jsx2.jsx("div", { className: "wb-msg", style: { marginBottom: 10 }, children: t("not_logged_in") }),
-              jsx2.jsxs("div", { className: "wb-form", children: [
-                jsx2.jsx("input", { className: "wb-input", placeholder: t("email"), value: form.email, onChange: function(e) {
-                  setForm(Object.assign({}, form, { email: e.target.value }));
-                } }),
-                jsx2.jsx("input", { className: "wb-input", type: "password", placeholder: t("password"), value: form.password, onChange: function(e) {
-                  setForm(Object.assign({}, form, { password: e.target.value }));
-                }, onKeyDown: function(e) {
-                  if (e.key === "Enter") submit();
-                } }),
-                jsx2.jsx(SW.Switch, { h: react2.createElement, checked: !!form.signup, label: t("signup"), onChange: function(next) {
-                  setForm(Object.assign({}, form, { signup: next }));
-                } }),
-                jsx2.jsx("button", { className: "wb-btn", onClick: submit, children: form.signup ? t("signup") : t("login") })
+              jsx2.jsxs("div", { className: "wb-sec", children: [
+                jsx2.jsx("span", { className: "wb-msg", children: t("not_logged_in") }),
+                jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-acct-login-toggle", "aria-expanded": loginOpen, onClick: function() {
+                  setLoginOpen(!loginOpen);
+                }, children: loginOpen ? t("account_hide_form") : t("account_show_form") })
               ] }),
-              msg ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 8 }, children: msg }) : null
+              jsx2.jsxs("div", { className: "wb-acct-login", "data-collapsed": loginOpen ? "0" : "1", children: [
+                jsx2.jsxs("div", { className: "wb-form", children: [
+                  jsx2.jsx("input", { className: "wb-input", placeholder: t("email"), value: form.email, onChange: function(e) {
+                    setForm(Object.assign({}, form, { email: e.target.value }));
+                  } }),
+                  jsx2.jsx("input", { className: "wb-input", type: "password", placeholder: t("password"), value: form.password, onChange: function(e) {
+                    setForm(Object.assign({}, form, { password: e.target.value }));
+                  }, onKeyDown: function(e) {
+                    if (e.key === "Enter") submit();
+                  } }),
+                  jsx2.jsx(SW.Switch, { h: react2.createElement, checked: !!form.signup, label: t("signup"), onChange: function(next) {
+                    setForm(Object.assign({}, form, { signup: next }));
+                  } }),
+                  jsx2.jsx("button", { className: "wb-btn", onClick: submit, children: form.signup ? t("signup") : t("login") })
+                ] }),
+                msg ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 8 }, children: msg }) : null
+              ] })
             ] }),
             deviceCard
           ] });
@@ -30756,6 +30810,7 @@ var require_system_tabs = __commonJS({
           }, children: t("logout") }) : null
         ] });
         return jsx2.jsxs("div", { className: "wb-stack", children: [
+          summaryCard,
           settingsCard,
           offlineCard,
           identityCard,
@@ -30802,6 +30857,9 @@ var require_system_tabs = __commonJS({
         var ost = react2.useState(null);
         var openId = ost[0];
         var setOpenId = ost[1];
+        var ffst = react2.useState(false);
+        var filtersOpen = ffst[0];
+        var setFiltersOpen = ffst[1];
         var latest = react2.useRef(0);
         var currentFilters = react2.useRef(filters);
         function query(p, size, filters2) {
@@ -30897,9 +30955,20 @@ var require_system_tabs = __commonJS({
           jsx2.jsxs("div", { className: "wb-card", children: [
             jsx2.jsxs("div", { className: "wb-sec", children: [
               jsx2.jsx("h3", { children: t("audit_filters") }),
-              jsx2.jsx("span", { className: "wb-hint", children: statsText })
+              jsx2.jsx("span", { className: "wb-hint", children: statsText }),
+              // 筛选开关只在窄档出现（宽档 CSS 隐藏），文案带上已生效的条数，收起也知道筛了几项。
+              jsx2.jsx("button", {
+                type: "button",
+                className: "wb-btn ghost wb-audit-filter-toggle",
+                "aria-expanded": filtersOpen,
+                "data-wb-action": "audit-toggle-filters",
+                onClick: function() {
+                  setFiltersOpen(!filtersOpen);
+                },
+                children: (filtersOpen ? t("audit_hide_filters") : t("audit_show_filters")) + (active.length ? " \xB7 " + active.length : "")
+              })
             ] }),
-            jsx2.jsxs("form", { className: "wb-audit-filters", onSubmit: function(e) {
+            jsx2.jsxs("form", { className: "wb-audit-filters", "data-collapsed": filtersOpen ? "0" : "1", onSubmit: function(e) {
               e.preventDefault();
               search();
             }, children: [
@@ -30967,12 +31036,12 @@ var require_system_tabs = __commonJS({
                   }, onClick: function() {
                     setOpenId(open ? null : r.id);
                   }, children: [
-                    jsx2.jsx("td", { className: "wb-audit-mono", children: fmtTime(r.at) }),
-                    jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-badge", children: r.actor }) }),
-                    jsx2.jsx("td", { className: "wb-audit-mono", children: r.action }),
-                    jsx2.jsx("td", { children: r.ok ? jsx2.jsx("span", { className: "wb-audit-ok", children: "\u2713" }) : jsx2.jsx("span", { className: "wb-audit-fail", children: "\u2717" }) }),
-                    jsx2.jsx("td", { className: "wb-audit-mono wb-audit-dim", children: r.target || "\u2014" }),
-                    jsx2.jsx("td", { className: "wb-audit-dim", children: (r.durationMs || 0) + " ms" })
+                    jsx2.jsx("td", { "data-label": t("audit_time"), className: "wb-audit-mono", children: fmtTime(r.at) }),
+                    jsx2.jsx("td", { "data-label": t("audit_actor"), children: jsx2.jsx("span", { className: "wb-badge", children: r.actor }) }),
+                    jsx2.jsx("td", { "data-label": t("audit_action"), className: "wb-audit-mono", children: r.action }),
+                    jsx2.jsx("td", { "data-label": t("audit_ok"), children: r.ok ? jsx2.jsx("span", { className: "wb-audit-ok", children: "\u2713" }) : jsx2.jsx("span", { className: "wb-audit-fail", children: "\u2717" }) }),
+                    jsx2.jsx("td", { "data-label": t("audit_target"), className: "wb-audit-mono wb-audit-dim", children: r.target || "\u2014" }),
+                    jsx2.jsx("td", { "data-label": t("audit_duration"), className: "wb-audit-dim", children: (r.durationMs || 0) + " ms" })
                   ] }),
                   open ? jsx2.jsx("tr", { children: jsx2.jsx("td", { colSpan: 6, children: jsx2.jsxs("div", { children: [
                     r.error ? jsx2.jsxs("div", { children: [jsx2.jsx("div", { className: "wb-audit-dim", children: t("audit_error") }), jsx2.jsx("div", { className: "wb-audit-pre", children: r.error })] }) : null,

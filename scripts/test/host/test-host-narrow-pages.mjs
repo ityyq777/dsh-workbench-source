@@ -5,8 +5,10 @@
  *    是同一个主按钮；紧凑档又把宿主配置装进标题叫「数据与备份」的组里，名不副实。
  * B. 配置面板内边距：配置内容被 push 成整屏面板后，面板内容区（全部面板共用）不给水平
  *    内边距，于是分组卡片贴着屏幕边缘。
+ * C. 账号页与审计页的窄档：两页此前在 370/390 下把六项筛选、六列表格与登录表单全堆在首屏，
+ *    这里钉住「宽档默认隐藏、窄档才命中的那几条规则」确实存在且方向正确。
  *
- * 两段都只断言数据与样式声明，不比对源码字串：分组构成抽成了纯函数，样式断言按选择器
+ * 三段都只断言数据与样式声明，不比对源码字串：分组构成抽成了纯函数，样式断言按选择器
  * 精确取声明块，重构时不随字串顺序漂移。
  */
 import assert from "node:assert/strict";
@@ -123,4 +125,27 @@ assert.doesNotMatch(pageCss, /\.wbpanel-content\s*\{[^}]*padding/, "宿主样式
 assert.doesNotMatch(paneDecl, /max-width/, "外框不得限制最大宽度，页面要撑满");
 assert.doesNotMatch(paneDecl, /margin:[^;]*auto/, "外框不得居中收窄");
 
-console.log("test-host-settings-narrow: ok");
+// ══════════════════════ C. 账号页与审计页的窄档 ══════════════════════
+
+// 这两页的窄屏改造走「状态 + data 属性 + [data-wb-lt760] CSS」：组件照旧输出一套结构，
+// 宽档不命中窄档规则所以外观不变，窄档才收起筛选/登录表单并把表格拆成卡片。
+const shellCss = require("../../../packages/shell/client/styles.cjs");
+assert.equal(typeof shellCss, "string", "styles.cjs 必须导出拼好的 CSS 文本");
+
+// —— 9. 审计页：筛选开关只在窄档出现，收起态由 data-collapsed 控制 ——
+assert.match(declarations(shellCss, ".wb-audit-filter-toggle"), /display:none/, "筛选开关在宽档必须隐藏");
+assert.match(declarations(shellCss, "[data-wb-lt760] .wb-audit-filter-toggle"), /display:inline-flex/, "窄档才显示筛选开关");
+assert.match(declarations(shellCss, '[data-wb-lt760] .wb-audit-filters[data-collapsed="1"]'), /display:none/, "窄档收起时筛选表单不占位");
+assert.match(declarations(shellCss, "[data-wb-lt760] .wb-audit-table"), /display:block/, "窄档记录表改块级卡片，不再横向滚动");
+assert.match(declarations(shellCss, "[data-wb-lt760] .wb-audit-table thead"), /display:none/, "窄档卡片里不需要表头");
+assert.match(declarations(shellCss, '[data-wb-lt760] .wb-audit-table td[data-label]::before'), /content:attr\(data-label\)/, "窄档卡片每行要写字段名");
+assert.match(declarations(shellCss, "[data-wb-lt760] .wb-audit-table td"), /min-width:0/, "窄档单元格必须能收窄，320 才不横滚");
+
+// —— 10. 账号页：摘要卡宽档隐藏，登录表单窄档才收 ——
+assert.match(declarations(shellCss, ".wb-acct-summary"), /display:none/, "摘要卡在宽档必须隐藏（宽档信息已在设置卡与设备卡里）");
+assert.match(declarations(shellCss, "[data-wb-lt760] .wb-acct-summary"), /display:flex/, "窄档首屏要有三行摘要");
+assert.match(declarations(shellCss, ".wb-acct-login-toggle"), /display:none/, "登录开关在宽档必须隐藏");
+assert.match(declarations(shellCss, '[data-wb-lt760] .wb-acct-login[data-collapsed="1"]'), /display:none/, "窄档收起时登录表单不占位");
+assert.match(declarations(shellCss, "[data-wb-lt760] .wb-stack"), /min-width:0/, "窄档卡片栈必须能收窄，长邮箱不撑出横滚");
+
+console.log("test-host-narrow-pages: ok");

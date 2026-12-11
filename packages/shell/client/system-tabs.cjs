@@ -20,6 +20,8 @@ function AccountTab(props) {
   var st4 = react.useState(false); var syncing = st4[0]; var setSyncing = st4[1];
   var st5 = react.useState(null); var syncStatus = st5[0]; var setSyncStatus = st5[1];
   var st6 = react.useState([]); var conflicts = st6[0]; var setConflicts = st6[1];
+  // 窄屏把登录表单收起来，首屏优先回答「登录了没、连的是哪朵云、上次何时同步」。
+  var st7 = react.useState(false); var loginOpen = st7[0]; var setLoginOpen = st7[1];
   var dc = DeviceCards(react, jsx);
   var dst = react.useState(null); var device = dst[0]; var setDevice = dst[1];
   var cst = react.useState(""); var copied = cst[0]; var setCopied = cst[1];
@@ -129,23 +131,37 @@ function AccountTab(props) {
     jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") }),
   ] }) : null;
   // 首屏只放确定的：云端类型 + 连接中 + 本机设备卡。
-  if (pending) return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, pendingCard, deviceCard] });
+  // 窄屏摘要：一屏之内先说清「登录状态 / 云端类型 / 上次同步」，卡片本身是宽屏隐藏的。
+  var lastSyncAt = Number((syncStatus && syncStatus.last_sync_at) || (device && device.last_sync_at) || 0);
+  var summaryState = pending ? t("cloud_connecting") : me.logged_in ? (mode === "private" ? t("cloud_mode_private") : (t("logged_in_as") + (me.user ? " " + me.user.email : ""))) : t("not_logged_in");
+  var summaryCard = jsx.jsxs("div", { className: "wb-card wb-acct-summary", children: [
+    jsx.jsx("div", { className: "wb-acct-summary-line", children: summaryState }),
+    jsx.jsx("div", { className: "wb-acct-summary-line", children: t("cloud_settings") + " · " + (pending || !mode ? t("cloud_connecting") : t("cloud_mode_" + mode) + (offline ? " · " + t("cloud_offline") : "")) }),
+    jsx.jsx("div", { className: "wb-acct-summary-line", children: t("sync_last") + " · " + (lastSyncAt ? new Date(lastSyncAt).toLocaleString() : t("sync_never")) }),
+  ] });
+  if (pending) return jsx.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, pendingCard, deviceCard] });
   // 仅本机：只讲本机自己。同账号设备、同步与冲突都属于云端，这里一条都不渲染。
-  if (mode === "none") return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, deviceCard] });
+  if (mode === "none") return jsx.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, deviceCard] });
   if (!me.logged_in) {
     // 只有共享云端才需要账号登录；私人云端连不上时只给状态与重试。
-    if (mode !== "shared" || offline) return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard, deviceCard] });
+    if (mode !== "shared" || offline) return jsx.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, offlineCard, deviceCard] });
     return jsx.jsxs("div", { className: "wb-stack", children: [
+      summaryCard,
       settingsCard,
       jsx.jsxs("div", { className: "wb-card", children: [
-        jsx.jsx("div", { className: "wb-msg", style: { marginBottom: 10 }, children: t("not_logged_in") }),
-        jsx.jsxs("div", { className: "wb-form", children: [
-          jsx.jsx("input", { className: "wb-input", placeholder: t("email"), value: form.email, onChange: function (e) { setForm(Object.assign({}, form, { email: e.target.value })); } }),
-          jsx.jsx("input", { className: "wb-input", type: "password", placeholder: t("password"), value: form.password, onChange: function (e) { setForm(Object.assign({}, form, { password: e.target.value })); }, onKeyDown: function (e) { if (e.key === "Enter") submit(); } }),
-          jsx.jsx(SW.Switch, { h: react.createElement, checked: !!form.signup, label: t("signup"), onChange: function (next) { setForm(Object.assign({}, form, { signup: next })); } }),
-          jsx.jsx("button", { className: "wb-btn", onClick: submit, children: form.signup ? t("signup") : t("login") }),
+        jsx.jsxs("div", { className: "wb-sec", children: [
+          jsx.jsx("span", { className: "wb-msg", children: t("not_logged_in") }),
+          jsx.jsx("button", { type: "button", className: "wb-btn ghost wb-acct-login-toggle", "aria-expanded": loginOpen, onClick: function () { setLoginOpen(!loginOpen); }, children: loginOpen ? t("account_hide_form") : t("account_show_form") }),
         ] }),
-        msg ? jsx.jsx("div", { className: "wb-err", style: { marginTop: 8 }, children: msg }) : null,
+        jsx.jsxs("div", { className: "wb-acct-login", "data-collapsed": loginOpen ? "0" : "1", children: [
+          jsx.jsxs("div", { className: "wb-form", children: [
+            jsx.jsx("input", { className: "wb-input", placeholder: t("email"), value: form.email, onChange: function (e) { setForm(Object.assign({}, form, { email: e.target.value })); } }),
+            jsx.jsx("input", { className: "wb-input", type: "password", placeholder: t("password"), value: form.password, onChange: function (e) { setForm(Object.assign({}, form, { password: e.target.value })); }, onKeyDown: function (e) { if (e.key === "Enter") submit(); } }),
+            jsx.jsx(SW.Switch, { h: react.createElement, checked: !!form.signup, label: t("signup"), onChange: function (next) { setForm(Object.assign({}, form, { signup: next })); } }),
+            jsx.jsx("button", { className: "wb-btn", onClick: submit, children: form.signup ? t("signup") : t("login") }),
+          ] }),
+          msg ? jsx.jsx("div", { className: "wb-err", style: { marginTop: 8 }, children: msg }) : null,
+        ] }),
       ] }),
       deviceCard,
     ] });
@@ -156,6 +172,7 @@ function AccountTab(props) {
     mode === "shared" ? jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: function () { api.post("/account/logout").then(refresh); }, children: t("logout") }) : null,
   ] });
   return jsx.jsxs("div", { className: "wb-stack", children: [
+    summaryCard,
     settingsCard,
     offlineCard,
     identityCard,
@@ -190,6 +207,8 @@ function AuditTab(props) {
   var bst = react.useState(false); var busy = bst[0]; var setBusy = bst[1];
   var est = react.useState(""); var err = est[0]; var setErr = est[1];
   var ost = react.useState(null); var openId = ost[0]; var setOpenId = ost[1];
+  // 窄档把六项筛选收进可开合的面板：宽档 CSS 不读这个状态，表单照旧常显。
+  var ffst = react.useState(false); var filtersOpen = ffst[0]; var setFiltersOpen = ffst[1];
 
   var latest = react.useRef(0);
   var currentFilters = react.useRef(filters);
@@ -267,8 +286,17 @@ function AuditTab(props) {
       jsx.jsxs("div", { className: "wb-sec", children: [
         jsx.jsx("h3", { children: t("audit_filters") }),
         jsx.jsx("span", { className: "wb-hint", children: statsText }),
+        // 筛选开关只在窄档出现（宽档 CSS 隐藏），文案带上已生效的条数，收起也知道筛了几项。
+        jsx.jsx("button", {
+          type: "button",
+          className: "wb-btn ghost wb-audit-filter-toggle",
+          "aria-expanded": filtersOpen,
+          "data-wb-action": "audit-toggle-filters",
+          onClick: function () { setFiltersOpen(!filtersOpen); },
+          children: (filtersOpen ? t("audit_hide_filters") : t("audit_show_filters")) + (active.length ? " · " + active.length : ""),
+        }),
       ] }),
-      jsx.jsxs("form", { className: "wb-audit-filters", onSubmit: function (e) { e.preventDefault(); search(); }, children: [
+      jsx.jsxs("form", { className: "wb-audit-filters", "data-collapsed": filtersOpen ? "0" : "1", onSubmit: function (e) { e.preventDefault(); search(); }, children: [
         labeled("action", jsx.jsx("input", { className: "wb-input", placeholder: t("audit_action_prefix"), value: filters.action, onChange: function (e) { field("action", e.target.value); } })),
         labeled("actor", jsx.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function (e) { field("actor", e.target.value); }, children: [
           jsx.jsx("option", { value: "", children: t("audit_all") + " · " + t("audit_actor") }),
@@ -313,12 +341,12 @@ function AuditTab(props) {
               var open = openId === r.id;
               return jsx.jsxs(react.Fragment, { children: [
                 jsx.jsxs("tr", { className: "wb-audit-row", tabIndex: 0, "aria-expanded": open, onKeyDown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpenId(open ? null : r.id); } }, onClick: function () { setOpenId(open ? null : r.id); }, children: [
-                  jsx.jsx("td", { className: "wb-audit-mono", children: fmtTime(r.at) }),
-                  jsx.jsx("td", { children: jsx.jsx("span", { className: "wb-badge", children: r.actor }) }),
-                  jsx.jsx("td", { className: "wb-audit-mono", children: r.action }),
-                  jsx.jsx("td", { children: r.ok ? jsx.jsx("span", { className: "wb-audit-ok", children: "✓" }) : jsx.jsx("span", { className: "wb-audit-fail", children: "✗" }) }),
-                  jsx.jsx("td", { className: "wb-audit-mono wb-audit-dim", children: r.target || "—" }),
-                  jsx.jsx("td", { className: "wb-audit-dim", children: (r.durationMs || 0) + " ms" }),
+                  jsx.jsx("td", { "data-label": t("audit_time"), className: "wb-audit-mono", children: fmtTime(r.at) }),
+                  jsx.jsx("td", { "data-label": t("audit_actor"), children: jsx.jsx("span", { className: "wb-badge", children: r.actor }) }),
+                  jsx.jsx("td", { "data-label": t("audit_action"), className: "wb-audit-mono", children: r.action }),
+                  jsx.jsx("td", { "data-label": t("audit_ok"), children: r.ok ? jsx.jsx("span", { className: "wb-audit-ok", children: "✓" }) : jsx.jsx("span", { className: "wb-audit-fail", children: "✗" }) }),
+                  jsx.jsx("td", { "data-label": t("audit_target"), className: "wb-audit-mono wb-audit-dim", children: r.target || "—" }),
+                  jsx.jsx("td", { "data-label": t("audit_duration"), className: "wb-audit-dim", children: (r.durationMs || 0) + " ms" }),
                 ] }),
                 open ? jsx.jsx("tr", { children: jsx.jsx("td", { colSpan: 6, children: jsx.jsxs("div", { children: [
                   r.error ? jsx.jsxs("div", { children: [jsx.jsx("div", { className: "wb-audit-dim", children: t("audit_error") }), jsx.jsx("div", { className: "wb-audit-pre", children: r.error })] }) : null,

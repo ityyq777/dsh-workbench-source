@@ -55,5 +55,20 @@ try {
   walk(render()).find(n => n.type === 'form').props.onSubmit({ preventDefault() {} }); await finish(queue.shift(), result(true, 1081));
   change('结果','true'); const unmounted = queue.shift(); cleanup(); const before = JSON.stringify(slots); await finish(unmounted, result(true, 5)); assert.equal(JSON.stringify(slots), before);
   slots.length = 0; render(); assert.equal(queue.shift().url.searchParams.has('ok'), false); cleanup();
-  console.log('AUDIT UI PASS: automatic filters, latest response/error/loading, labels, global stats, empty/clear, pagination, submit, row keyboard, unmount and default reset');
+  // 窄档（CSS 由 [data-wb-lt760] 决定）：筛选默认收起、开关带已生效条数、记录行逐字段带 data-label。
+  // 宽档不读这两条状态以外的规则，所以表单照旧常显、表格照旧六列。
+  slots.length = 0; render(); await finish(queue.shift(), result(true, 1089));
+  const folded = walk(render()).find(n => n.type === 'form');
+  assert.equal(folded.props['data-collapsed'], '1', '窄档筛选默认收起');
+  const filterToggle = walk(render()).find(n => n.type === 'button' && n.props['data-wb-action'] === 'audit-toggle-filters');
+  assert.equal(filterToggle.props['aria-expanded'], false);
+  assert.ok(text(filterToggle).includes('筛选条件'), '收起时按钮写「筛选条件」');
+  filterToggle.props.onClick();
+  assert.equal(walk(render()).find(n => n.type === 'form').props['data-collapsed'], '0', '点一次就展开筛选');
+  assert.equal(walk(render()).find(n => n.type === 'button' && n.props['data-wb-action'] === 'audit-toggle-filters').props['aria-expanded'], true);
+  assert.ok(text(walk(render()).find(n => n.type === 'button' && n.props['data-wb-action'] === 'audit-toggle-filters')).includes('收起筛选'));
+  const cellLabels = walk(render()).filter(n => n.type === 'td' && n.props['data-label']).map(n => n.props['data-label']);
+  assert.deepEqual(cellLabels, ['时间', '入口', 'action', '结果', '目标', '耗时'], '窄档卡片要能读出六个字段名');
+  cleanup();
+  console.log('AUDIT UI PASS: automatic filters, latest response/error/loading, labels, global stats, empty/clear, pagination, submit, row keyboard, unmount, default reset, narrow filter fold and per-field cell labels');
 } finally { globalThis.fetch = originalFetch; }

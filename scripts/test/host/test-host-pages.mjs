@@ -428,6 +428,28 @@ for (const [mode, logged] of [['none', false], ['private', true], ['shared', fal
   assert.ok(failTexts.includes('network down'), '失败卡要写出原因');
   assert.ok(failTexts.includes('cloud_retry'), '失败卡要能重试');
 }
+// 窄档账号页：摘要卡与「收起登录表单」开关从一开始就在结构里，宽度只由 [data-wb-lt760] 的 CSS 决定，
+// 所以宽档规则不命中、外观不变；这里钉住结构，窄档样式在 test:host-narrow-pages 里一并核对。
+{
+  const mount = mountHooks();
+  const api = { get: async path => path === '/account' ? { ok: true, mode: 'shared', logged_in: false } : { ok: true }, post() { throw new Error('打开账号页不能发起写入'); } };
+  const tab = require('../../../packages/shell/client/system-tabs.cjs')(mount.react, fakeJsx, () => api).AccountTab;
+  mount.render(() => tab({ t: deps.t, openConfig() {} }));
+  await Promise.resolve();
+  let page = mount.render(() => tab({ t: deps.t, openConfig() {} }));
+  const summary = elements(page, n => n.props?.className === 'wb-card wb-acct-summary');
+  assert.equal(summary.length, 1, '未登录也要有窄档摘要卡');
+  assert.ok(JSON.stringify(summary[0]).includes('not_logged_in'), '摘要先回答「登录了没」');
+  assert.ok(JSON.stringify(summary[0]).includes('sync_never'), '摘要要写上次同步（没同步过也要写出来）');
+  const loginToggle = elements(page, n => n.type === 'button' && n.props?.className === 'wb-btn ghost wb-acct-login-toggle');
+  assert.equal(loginToggle.length, 1, '登录表单要能收起');
+  assert.equal(loginToggle[0]['aria-expanded'], false);
+  assert.equal(elements(page, n => n.props?.className === 'wb-acct-login')[0]['data-collapsed'], '1', '登录表单默认收起');
+  loginToggle[0].onClick();
+  page = mount.render(() => tab({ t: deps.t, openConfig() {} }));
+  assert.equal(elements(page, n => n.props?.className === 'wb-acct-login')[0]['data-collapsed'], '0', '点一次就展开登录表单');
+  assert.equal(elements(page, n => n.type === 'button' && n.props?.className === 'wb-btn ghost wb-acct-login-toggle')[0]['aria-expanded'], true);
+}
 
 assert.ok(configHtml.includes("wbh-cfg-schemes"), "配置页应复用共享方案条");
 // 首屏（业务域目录还没回来）就应该能操作宿主配置：目录里先只有宿主项且默认选中。
