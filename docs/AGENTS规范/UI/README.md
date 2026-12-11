@@ -39,6 +39,7 @@
 | `node scripts/test/ui/test-theme-states.mjs` | 状态规则里的固定色、`outline:none` 没有替代焦点环 | [`02-主题与配色.md`](02-主题与配色.md) |
 | `pnpm audit:narrow` | 固定宽度、表格最小宽度、双列固定栅格没有窄屏收口 | [`10-验证与常见错误.md`](10-验证与常见错误.md) |
 | `pnpm audit:variants` | 变体声明反序（最窄一档必须写在最后） | [`08-窄屏与移动端.md`](08-窄屏与移动端.md) |
+| `pnpm audit:classnames` | JSX 里引用了却没有任何样式规则的类名，尤其是 `wba-nfield` 对 `.wba-n-field` 这种连字符写错 | [`10-验证与常见错误.md`](10-验证与常见错误.md) |
 | `pnpm test:slots` | 插槽 id 不在白名单、属主内建来源解析 | [`09-跨插件界面插槽.md`](09-跨插件界面插槽.md) |
 | `pnpm test:clients` | 客户端视图、首页卡片、导航的 DOM 契约 | [`07-列表与数据展示.md`](07-列表与数据展示.md) |
 

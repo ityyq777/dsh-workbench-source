@@ -1,0 +1,1054 @@
+{
+  "doc": "类名缺规则的豁免清单：每条必须写理由，且只豁免已经存在的历史缺口；新增缺口不要往这里加。",
+  "generatedAt": "2026-12-11",
+  "allow": [
+    {
+      "class": "is-selected",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "is-selecting",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/shell/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-cloud-label",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/client.src.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-device-card",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-device-copy",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-device-failed",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-device-list",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-hero-mode",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/home-cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-home",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/home-cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-identity",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/system-tabs.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-shell",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/config-form.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-sync-deltas",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-sync-excluded-disc",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wb-sync-quiet-disc",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-cfg-danger",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/config/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-config-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/config/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-detail-link",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/shared/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-editor",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/shared/source-editor.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-form-err",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/sources.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-item-card",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/shared/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-items-compact",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/items/frame.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-items-mid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/items/mid.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-items-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/items/frame.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-run-full",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/shared/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-run-wrap",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/runs/mid.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-runs-compact",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/runs/compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-runs-mid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/runs/mid.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-runs-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/runs/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-sheet-foot",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/shared/source-panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-sheet-wrap",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/shared/source-panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-sources-compact",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/sources/compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-sources-mid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/sources/mid.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-src-card-inner",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/shared/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-stats-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/stats/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbc-timeline-wide",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/connector/client/views/runs/compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbca-dayblock",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/calendar/client/views/events.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbca-ev-loc",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/calendar/client/views/events/agenda.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbct-compact",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/contacts/client/views/contacts/compact.cjs、packages/addons/contacts/client/views/groups/compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbct-mid-shell",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/contacts/client/views/contacts/mid.cjs、packages/addons/contacts/client/views/groups/mid.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbct-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/contacts/client/views/config/narrow.cjs、packages/addons/contacts/client/views/contacts/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbct-shell-root",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/contacts/client/views/contacts/shell-common.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbct-wide-shell",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/contacts/client/views/config/wide.cjs、packages/addons/contacts/client/views/contacts/wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdm-compact",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/danmaku/client/library/shells/compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdm-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/danmaku/client/library/shells/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdm-pad",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/danmaku/client/library/shells/pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdm-pv-wrap",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/danmaku/client/library/shells/compact.cjs、packages/addons/danmaku/client/library/shells/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdm-send",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/danmaku/client/library/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdm-strip-wrap",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/danmaku/client/library/shells/compact.cjs、packages/addons/danmaku/client/library/shells/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdm-wide",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/danmaku/client/library/shells/wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-aes",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/units/aes/index.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-bcrypt",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/units/bcrypt/index.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-conv",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/units/convert/index.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-rail-body",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/views/tools/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-rail-group-wrap",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/views/tools/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-screen-list",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/views/tools/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-screen-tool",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/views/tools/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-tk",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/units/json/editor.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbdt-xml",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/devtools/client/units/xml/index.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-chead",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-cnote",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-kpis",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/stats/narrow.cjs、packages/addons/tags/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-kpis-2",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/stats/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-sgrid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-stats",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/stats/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-stats-columns",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-stats-main",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-toolbar",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-column",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-count",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-fill",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-head",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-label",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-name",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-rank",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-row",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-top-rows",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/stats/top-tags.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbg-wide",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/records/wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-addons",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/addons-compact.cjs、packages/shell/client/addons-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-cloud-block",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/cloud-settings.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-cloud-hint",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/cloud-settings.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-config-group",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host-config-domains.cjs、packages/shell/client/host-pages.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-data",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/data-compact.cjs、packages/shell/client/data-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-data-wide",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/data-wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-domain-pane-body",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host-config-domains.cjs、packages/shell/client/host-pages.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-filter-list",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host-data-parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-pad-view",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/addons-pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-queue",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/queue-cards.cjs、packages/shell/client/queue-pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-settings",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/settings-compact.cjs、packages/shell/client/settings-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-settings-pad",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/settings-pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-short",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/addons-short.cjs、packages/shell/client/queue-short.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-table-card",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host-data-parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-theme",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/theme-compact.cjs、packages/shell/client/theme-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-theme-compact",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/theme-compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbh-theme-wide",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/theme-wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbi-detail",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/storage/client/records/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbi-detail-remark",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/storage/client/records/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbi-filtsum-parts",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/storage/client/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbi-mid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/storage/client/views/records/mid.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbi-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/storage/client/views/records/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbi-table-screen",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/storage/client/views/records/table.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-attach-row",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-chips",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-confirm-text",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-group-card",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-group-pane",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/cards.cjs、packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-hit",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-hit-body",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-hit-time",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-hit-title",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-hit-top",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-hits",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-icon-btn",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/bars.cjs、packages/addons/message/client/views/inbox/format.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-msg",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-msg-body",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-msg-more",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-pageinfo",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-reader-attach",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-reader-foot",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-reader-meta",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-search",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-search-meta",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-selectbar",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-sheet-actions",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-shell-compact",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/compact.cjs、packages/addons/message/client/views/stats/compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-shell-mid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/mid.cjs、packages/addons/message/client/views/stats/mid.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-shell-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/narrow.cjs、packages/addons/message/client/views/stats/narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-shell-wide",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox.cjs、packages/addons/message/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-source-btn",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/bars.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-toolbar-inbox",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-topbar-name",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/bars.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbm-topbar-ops",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/bars.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-body-tools",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/folder-shortcuts.cjs、packages/addons/mail/client/views/mail-rail.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-card-params",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/ui/account-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-compose-foot",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/ui/reply-tools.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-conv-scroll",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/shell/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-expand",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/detail-pane.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-shell-accounts-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/shell/accounts-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-shell-compose",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/compose.cjs、packages/addons/mail/client/views/shell/compose-compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-shell-compose-compact",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/shell/compose-compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-shell-compose-mid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/shell/compose-mid.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-shell-compose-narrow",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/shell/compose-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-shell-compose-wide",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/compose.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-vault-pass",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/ui/vault-gate.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbml-vault-pass2",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/ui/vault-gate.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbmlc-accounts",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/shell/accounts-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbmlc-compose-screen",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/mail/client/views/shell/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-confirm-actions",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/workspace/narrow-shell.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-count",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/narrow/row.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-pad",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/narrow/three-pane.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-single",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/narrow/short.cjs、packages/addons/tasks/client/views/narrow/single.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-timeline",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/timeline/narrow-shell.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-tl-list",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/timeline/narrow-shell.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-toast",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/workspace/narrow-shell.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-two-tier",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/narrow/two-tier.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-workspaces",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/workspace/narrow-shell.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-ws-actions",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/workspace/narrow-shell.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbn-ws-list",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/workspace/narrow-shell.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbr-list",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/conversation/catalog.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbs-c-create",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/sites/client/views/parts/list-view.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbs-c-update",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/sites/client/views/parts/list-view.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbs-dirscreen",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/sites/client/views/parts/dir-browser.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbs-linklist-body",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/sites/client/views/panels/more-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbs-sitecard-sep",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/sites/client/views/parts/site-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbs-skel",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/sites/client/views/parts/cards-view.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbs-table-mid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/sites/client/views/parts/list-view.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbs-wide",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/storage/client/views/stats/wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-amount",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/form.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-bar-label",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/stats-parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-c-cycle",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-c-emp",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-card-section",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-filter-field",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-svg",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/client.src.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-v2-day-week",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-v2-edit-field",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbsal-v2-head-short",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/short.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-body-heading",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/item/task-item.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-body-toggle",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/item/task-item.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-c-owner",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/item/recent-columns.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-dims",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-dims-tab",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-field-label",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/item/difficulty-field.cjs、packages/addons/tasks/client/modals/create-modal.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-filter-fold",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/task-filter-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-fold",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-ghost",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-kpi",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/today.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-kpi-l",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/today.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-kpi-u",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/today.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-kpi-v",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/today.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-kpis",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs、packages/addons/tasks/client/stats/today.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-kpis-main",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-kpis-sub",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-limit-field",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/task-filter-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-limit-group",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/task-filter-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-muted",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-caret",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-check",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-empty",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-ic",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-list",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-name",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-pop",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-row",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-scope",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-search",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-trigger",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-trigger-label",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-nsp-trigger-value",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/node-scope-picker.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-overlays",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/layouts/tasks-overlays.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-recent-difficulty",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/item/recent-columns.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-sgrid",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-stats",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-stats-bar",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-stats-panel",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/stats/narrow-shell.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-table",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-act",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-badge",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-chip",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-chips",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-count",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-limit",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-limit-l",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-mem-hint",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-mem-label",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-mem-more",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-members",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-members-row",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-name",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-rate",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-rate-cell",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-rate-fill",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-rate-track",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-rate-v",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-row",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-scroll",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-select",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-table",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-th-act",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-th-name",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-toggle",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-trunc",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-tl-zero",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/timeline-section.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-today",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/stats/today.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-ws",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/views/workspace-view.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbt-wspicker",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tasks/client/workspace/workspace-select.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-c-kind",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/secrets/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-c-used",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/secrets/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-card-row-badges",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/ui/page.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-cards",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/groups/parts.cjs、packages/addons/vault/client/views/secrets/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-check-label",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/secrets/generate.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-gate-foot",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/ui/lock.cjs、packages/addons/vault/client/views/lock-screen.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-gate-hint",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/ui/lock.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-gate-title",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/ui/lock.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-gen-length",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/secrets/generate.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-modal-title-text",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/ui/dialog.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-reset",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/ui/reset-guide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-reveal-host",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/ui/reveal.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-set-block",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/groups/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-set-section",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/sets/screen.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-sets-of",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/secrets-dialogs.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    },
+    {
+      "class": "wbv-svg",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/lock-screen.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+    }
+  ]
+}
