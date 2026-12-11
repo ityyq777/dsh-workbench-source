@@ -46,9 +46,12 @@ function AccountTab(props) {
   }
   function refresh() {
     loadDevice();
+    // 两个回调都要接：请求本身挂掉时也要落到「读不到云端状态」那张卡，不能停在首屏。
     api.get("/account").then(function (r) {
-      setMe(r);
+      setMe(r && typeof r === "object" ? r : { ok: false });
       if (r && r.logged_in && (r.mode === "shared" || r.mode === "private")) refreshSync();
+    }, function (e) {
+      setMe({ ok: false, error: String((e && e.message) || e) });
     });
   }
   react.useEffect(function () { refresh(); }, []);
@@ -94,8 +97,7 @@ function AccountTab(props) {
       refreshSync();
     });
   }
-  if (!me) return jsx.jsx("div", { className: "wb-card", children: jsx.jsx("span", { className: "wb-msg", children: "…" }) });
-  if (me.ok === false) {
+  if (me && me.ok === false) {
     // /account 整体失败才走这里；云端不可达时后端仍会带回已保存的类型。
     return jsx.jsxs("div", { className: "wb-stack", children: [
       jsx.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
@@ -104,21 +106,30 @@ function AccountTab(props) {
       ] }),
     ] });
   }
-  var mode = me.mode || "none";
+  // /account 还没回来（云端地址配错时可能很久）不能整页空着：设置卡与设备卡都只依赖本机，
+  // 先把它们画出来，云端那一段挂「正在连接」，结果到了再替换这一段。
+  var pending = !me;
+  var mode = me ? (me.mode || "none") : (device && device.cloud_mode ? String(device.cloud_mode) : "");
   // cloud_reachable === false 表示「配置是这个类型，但这轮连不上」，与「仅本机」是两件事。
-  var offline = mode !== "none" && me.cloud_reachable === false;
+  var offline = !pending && mode !== "none" && me.cloud_reachable === false;
   // 设备卡本机段永远可看；同账号设备列表只在共享/私人云端且已登录时才有数据。
   var deviceCard = jsx.jsx(dc.DeviceCard, { t: t, device: device, copied: copied, onCopy: copyValue, onRefresh: refresh, onJumpConflicts: jumpConflicts, localOnly: mode === "none" });
   var deviceListCard = jsx.jsx(dc.DeviceListCard, { t: t, devices: (me && me.devices) || [], currentId: device && device.device_id, offline: offline });
   var settingsCard = jsx.jsxs("div", { className: "wb-card wb-sec", children: [
-    jsx.jsx("span", { children: t("cloud_settings") + " · " + t("cloud_mode_" + mode) + (offline ? " · " + t("cloud_offline") : "") }),
+    jsx.jsx("span", { children: t("cloud_settings") + " · " + (pending || !mode ? t("cloud_connecting") : t("cloud_mode_" + mode)) + (offline ? " · " + t("cloud_offline") : "") }),
     jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.openConfig, children: t("cloud_open_config") }),
   ] });
+  var pendingCard = pending ? jsx.jsxs("div", { className: "wb-card", role: "status", "aria-live": "polite", "data-wb-state": "cloud-pending", children: [
+    jsx.jsx("div", { className: "wb-msg", children: t("cloud_connecting") }),
+    jsx.jsx("div", { className: "wb-hint", children: t("cloud_connecting_hint") }),
+  ] }) : null;
   var offlineCard = offline ? jsx.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
     jsx.jsx("div", { className: "wb-msg", children: t("cloud_offline_hint") }),
     me.cloud_error ? jsx.jsx("div", { className: "wb-hint", children: me.cloud_error }) : null,
     jsx.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") }),
   ] }) : null;
+  // 首屏只放确定的：云端类型 + 连接中 + 本机设备卡。
+  if (pending) return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, pendingCard, deviceCard] });
   // 仅本机：只讲本机自己。同账号设备、同步与冲突都属于云端，这里一条都不渲染。
   if (mode === "none") return jsx.jsxs("div", { className: "wb-stack", children: [settingsCard, deviceCard] });
   if (!me.logged_in) {

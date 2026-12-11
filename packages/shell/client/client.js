@@ -1540,6 +1540,8 @@ var require_locale2 = __commonJS({
         cloud_syncing_hint: "\u6B63\u5728\u4E0E\u4E91\u7AEF\u540C\u6B65\u6570\u636E",
         cloud_online: "\u4E91\u7AEF\u5DF2\u8FDE\u63A5",
         cloud_online_hint: "\u8D26\u53F7\u5DF2\u8FDE\u63A5\uFF0C\u6570\u636E\u4F1A\u81EA\u52A8\u540C\u6B65",
+        cloud_connecting: "\u6B63\u5728\u8FDE\u63A5\u4E91\u7AEF\u2026",
+        cloud_connecting_hint: "\u672C\u673A\u4FE1\u606F\u4E0D\u53D7\u5F71\u54CD\uFF0C\u4E91\u7AEF\u7ED3\u679C\u5230\u4E86\u4F1A\u66FF\u6362\u8FD9\u4E00\u6BB5",
         cloud_offline: "\u4E91\u7AEF\u8FDE\u63A5\u5931\u8D25",
         cloud_offline_hint: "\u5DF2\u4FDD\u5B58\u7684\u4E91\u7AEF\u7C7B\u578B\u4E0D\u4F1A\u56E0\u4E3A\u8FDE\u4E0D\u4E0A\u800C\u6539\u53D8\uFF1B\u8BF7\u786E\u8BA4\u4E91\u7AEF\u670D\u52A1\u5DF2\u542F\u52A8\uFF0C\u6216\u524D\u5F80\u914D\u7F6E\u4FEE\u6539",
         cloud_retry: "\u91CD\u8BD5",
@@ -2222,6 +2224,8 @@ var require_locale2 = __commonJS({
         cloud_syncing_hint: "Syncing data with the cloud",
         cloud_online: "Cloud connected",
         cloud_online_hint: "Signed in; data syncs automatically",
+        cloud_connecting: "Connecting to the cloud\u2026",
+        cloud_connecting_hint: "Local info is unaffected; this section updates when the cloud answers",
         cloud_offline: "Cloud unreachable",
         cloud_offline_hint: "The saved cloud type does not change when the cloud is unreachable; start the cloud service or open settings",
         cloud_retry: "Retry",
@@ -30638,8 +30642,10 @@ var require_system_tabs = __commonJS({
         function refresh() {
           loadDevice();
           api.get("/account").then(function(r) {
-            setMe(r);
+            setMe(r && typeof r === "object" ? r : { ok: false });
             if (r && r.logged_in && (r.mode === "shared" || r.mode === "private")) refreshSync();
+          }, function(e) {
+            setMe({ ok: false, error: String(e && e.message || e) });
           });
         }
         react2.useEffect(function() {
@@ -30690,8 +30696,7 @@ var require_system_tabs = __commonJS({
             refreshSync();
           });
         }
-        if (!me) return jsx2.jsx("div", { className: "wb-card", children: jsx2.jsx("span", { className: "wb-msg", children: "\u2026" }) });
-        if (me.ok === false) {
+        if (me && me.ok === false) {
           return jsx2.jsxs("div", { className: "wb-stack", children: [
             jsx2.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
               t("cloud_read_failed") + " " + (me.error || ""),
@@ -30699,19 +30704,25 @@ var require_system_tabs = __commonJS({
             ] })
           ] });
         }
-        var mode = me.mode || "none";
-        var offline = mode !== "none" && me.cloud_reachable === false;
+        var pending = !me;
+        var mode = me ? me.mode || "none" : device && device.cloud_mode ? String(device.cloud_mode) : "";
+        var offline = !pending && mode !== "none" && me.cloud_reachable === false;
         var deviceCard = jsx2.jsx(dc.DeviceCard, { t, device, copied, onCopy: copyValue, onRefresh: refresh, onJumpConflicts: jumpConflicts, localOnly: mode === "none" });
         var deviceListCard = jsx2.jsx(dc.DeviceListCard, { t, devices: me && me.devices || [], currentId: device && device.device_id, offline });
         var settingsCard = jsx2.jsxs("div", { className: "wb-card wb-sec", children: [
-          jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + t("cloud_mode_" + mode) + (offline ? " \xB7 " + t("cloud_offline") : "") }),
+          jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + (pending || !mode ? t("cloud_connecting") : t("cloud_mode_" + mode)) + (offline ? " \xB7 " + t("cloud_offline") : "") }),
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.openConfig, children: t("cloud_open_config") })
         ] });
+        var pendingCard = pending ? jsx2.jsxs("div", { className: "wb-card", role: "status", "aria-live": "polite", "data-wb-state": "cloud-pending", children: [
+          jsx2.jsx("div", { className: "wb-msg", children: t("cloud_connecting") }),
+          jsx2.jsx("div", { className: "wb-hint", children: t("cloud_connecting_hint") })
+        ] }) : null;
         var offlineCard = offline ? jsx2.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
           jsx2.jsx("div", { className: "wb-msg", children: t("cloud_offline_hint") }),
           me.cloud_error ? jsx2.jsx("div", { className: "wb-hint", children: me.cloud_error }) : null,
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") })
         ] }) : null;
+        if (pending) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, pendingCard, deviceCard] });
         if (mode === "none") return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, deviceCard] });
         if (!me.logged_in) {
           if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [settingsCard, offlineCard, deviceCard] });

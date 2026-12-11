@@ -399,6 +399,36 @@ for (const [mode, logged] of [['none', false], ['private', true], ['shared', fal
   // 立即同步按钮 0.27 起收进 SyncPanel（同步与冲突合并面板）：假 jsx 不展开函数组件，改判面板是否挂上。
   assert.equal(elements(page, n => typeof n.type === 'function' && n.type.name === 'SyncPanel').length, Number(logged), '已登录才挂同步面板');
 }
+// 首屏：/account 还没回来（云端地址配错时会很久）也要先把本机部分画出来。
+// 事故形态是整页只剩一个「…」，用户既看不到云端类型也看不到本机设备。
+{
+  const mount = mountHooks();
+  const api = {
+    get: (path) => path === '/device'
+      ? Promise.resolve({ ok: true, cloud_mode: 'private', device_id: 'd1' })
+      : new Promise(() => {}),
+    post() { throw new Error('打开账号页不能发起写入'); },
+  };
+  const tab = require('../../../packages/shell/client/system-tabs.cjs')(mount.react, fakeJsx, () => api).AccountTab;
+  const first = mount.render(() => tab({ t: deps.t, openConfig() {} }));
+  const texts = JSON.stringify(first);
+  assert.ok(texts.includes('cloud_connecting'), '首屏云端段必须显示「正在连接」');
+  assert.equal(elements(first, n => n.props?.['data-wb-state'] === 'cloud-pending').length, 1, '首屏要有连接中卡片');
+  assert.equal(elements(first, n => typeof n.type === 'function' && n.type.name === 'DeviceCard').length, 1, '首屏要有本机设备卡');
+  assert.equal(elements(first, n => n.type === 'input').length, 0, '首屏不该先摆登录表单（还不知道云端类型）');
+  // /account 直接失败（不是后端返回 ok:false，而是请求本身挂掉）：也要落到可重试的失败卡。
+  const failMount = mountHooks();
+  const failApi = { get: (path) => path === '/device' ? Promise.resolve({ ok: true }) : Promise.reject(new Error('network down')), post() { throw new Error('no write'); } };
+  const failTab = require('../../../packages/shell/client/system-tabs.cjs')(failMount.react, fakeJsx, () => failApi).AccountTab;
+  failMount.render(() => failTab({ t: deps.t, openConfig() {} }));
+  await Promise.resolve();
+  const failed = failMount.render(() => failTab({ t: deps.t, openConfig() {} }));
+  const failTexts = JSON.stringify(failed);
+  assert.ok(failTexts.includes('cloud_read_failed'), '/account 请求失败要有失败卡');
+  assert.ok(failTexts.includes('network down'), '失败卡要写出原因');
+  assert.ok(failTexts.includes('cloud_retry'), '失败卡要能重试');
+}
+
 assert.ok(configHtml.includes("wbh-cfg-schemes"), "配置页应复用共享方案条");
 // 首屏（业务域目录还没回来）就应该能操作宿主配置：目录里先只有宿主项且默认选中。
 assert.ok(configHtml.includes('id="wbh-domain-tab-wb-shell"'), "首屏目录必须先渲染宿主项");

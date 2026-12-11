@@ -1,7 +1,25 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.31（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.32（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.32 — 2026-12-11
+
+云端不可达不再把「账号与同步」页挂住：云端请求都有超时，首屏先把本机部分画出来。
+
+- 根因：`cloudFetch` 是裸 `fetch`，没有 deadline。云端地址配错或私人云服务没起来时，请求会一直等
+  到内核超时，`GET /account` 长时间不返回，`AccountTab` 的 `if (!me)` 分支把整页变成一个「…」。
+- 修法：`cloudFetch` 接受第四个参数 `timeoutMs`（默认 `CLOUD_TIMEOUT_MS` = 5 秒），内部自建
+  `AbortController`，超时与网络错误收敛成带 `code`（`CLOUD_TIMEOUT` / `CLOUD_UNREACHABLE`）和可读
+  原因的异常；`/account` 的 `/v1/me` 探测改用 `CLOUD_PROBE_TIMEOUT_MS`（3 秒，与 `cloudHealth`
+  同一常量），连不上仍是 200 + `cloud_reachable: false` + `cloud_error`。
+- 修法（界面）：`AccountTab` 首屏渲染云端类型卡（显示「正在连接云端…」）+ 连接中卡
+  （`data-wb-state="cloud-pending"`）+ 当前设备卡；`/account` 落地只替换云端区，`api.get` 的失败
+  回调也接住，落到带「重试」的失败卡。新增中英文案 `cloud_connecting` / `cloud_connecting_hint`。
+- 回归：`scripts/test/host/test-host-account-offline.mjs` 增加黑洞端口段（3 秒内收敛、不拖到 5 秒）；
+  `scripts/test/host/test-host-pages.mjs` 增加首屏三卡与请求失败两种渲染断言。
+- 验证：`pnpm build`、`pnpm dist:shell`、`pnpm test` 全绿；真宿主改不可达 IP 后 1 秒内可见设置卡、
+  设备卡与「正在连接云端…」，超时后转「云端连接失败 + 原因 + 重试」。
 
 ## 0.35.31 — 2026-12-11
 

@@ -11,25 +11,59 @@ import { buildDeviceInfo } from "./device/info.js";
 import { hostname } from "node:os";
 import { CLEAR_CONFIRM } from "./data-clear.js";
 import { shortDomain, stampOf } from "./migration/guard.js";
+/**
+ * 云端请求的默认超时。云端地址配错、或者私人云服务没起来时，TCP 会一直挂着等内核超时，
+ * 页面就会一直停在加载态；所以每个云端请求都必须带 deadline，内置探测用 3s，普通数据
+ * 请求给 5s。
+ */
+const CLOUD_TIMEOUT_MS = 5_000;
+const CLOUD_PROBE_TIMEOUT_MS = 3_000;
+
+/** 把超时与网络错误收敛成一句能读懂的原因，交给 /account 的 cloud_error 回显。 */
+function cloudRequestError(error: unknown, timeoutMs: number): Error {
+  const e = error as { name?: unknown; message?: unknown; cause?: { code?: unknown; message?: unknown } | null };
+  const message = String(e?.message ?? error ?? "");
+  const aborted = e?.name === "AbortError" || /abort/i.test(message);
+  if (aborted) return Object.assign(new Error("cloud request timed out after " + timeoutMs + "ms"), { code: "CLOUD_TIMEOUT" });
+  const cause = e?.cause ? String(e.cause.code ?? e.cause.message ?? "") : "";
+  return Object.assign(new Error("cloud request failed: " + message + (cause ? " (" + cause + ")" : "")), { code: "CLOUD_UNREACHABLE" });
+}
+
 export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged, dbPath, dataDir }: any) {
-  /** 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。 */
-  async function cloudFetch(path: string, init?: RequestInit & { json?: unknown }, retry = true): Promise<any> {
+  /**
+   * 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。
+   * 第四个参数是超时预算：它保证请求一定有结果，调用方拿到的要么是数据、要么是带原因的异常。
+   */
+  async function cloudFetch(path: string, init?: RequestInit & { json?: unknown }, retry = true, timeoutMs = CLOUD_TIMEOUT_MS): Promise<any> {
     const headers: Record<string, string> = {
       "content-type": "application/json",
       ...(init?.headers as Record<string, string>),
     };
     if (state.creds) headers.authorization = "Bearer " + state.creds.accessToken;
-    const res = await fetch(state.cloudUrl + path, {
-      ...init,
-      headers,
-      body: init?.json ? JSON.stringify(init.json) : init?.body,
-    });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let res: Response;
+    try {
+      res = await fetch(state.cloudUrl + path, {
+        ...init,
+        headers,
+        body: init?.json ? JSON.stringify(init.json) : init?.body,
+        signal: init?.signal ?? controller.signal,
+      });
+    } catch (e) {
+      throw cloudRequestError(e, timeoutMs);
+    } finally {
+      clearTimeout(timer);
+    }
     if (res.status === 401 && retry && state.creds?.refreshToken) {
+      const refreshController = new AbortController();
+      const refreshTimer = setTimeout(() => refreshController.abort(), timeoutMs);
       const r = await fetch(state.cloudUrl + "/v1/auth/refresh", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ refresh_token: state.creds.refreshToken }),
-      }).then((x) => x.json());
+        signal: refreshController.signal,
+      }).catch((e) => { throw cloudRequestError(e, timeoutMs); }).then((x) => { clearTimeout(refreshTimer); return x; }).then((x) => x.json());
       if (r.ok) {
         state.creds = {
           accessToken: r.accessToken,
@@ -38,7 +72,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
           deviceId: r.deviceId,
         };
         saveCreds(state.creds);
-        return cloudFetch(path, init, false);
+        return cloudFetch(path, init, false, timeoutMs);
       }
       state.creds = null;
       saveCreds(null);
@@ -55,7 +89,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
     if (cloudHealthCache && now - cloudHealthCache.at < 10_000) return cloudHealthCache.value;
     const started = now;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3_000);
+    const timer = setTimeout(() => controller.abort(), CLOUD_PROBE_TIMEOUT_MS);
     let value: Record<string, unknown>;
     try {
       const res = await fetch(state.cloudUrl + "/v1/health", { signal: controller.signal });
@@ -574,7 +608,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                   return String(detail);
                 };
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 3_000);
+                const timer = setTimeout(() => controller.abort(), CLOUD_PROBE_TIMEOUT_MS);
                 const started = Date.now();
                 let health: Record<string, unknown>;
                 try {
@@ -617,7 +651,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                 if (!state.creds)
                   return send(200, { ok: true, logged_in: false, mode: cloudMode, cloud_reachable: null });
                 try {
-                  const me = await cloudFetch("/v1/me");
+                  const me = await cloudFetch("/v1/me", undefined, true, CLOUD_PROBE_TIMEOUT_MS);
                   return send(200, { ok: true, logged_in: true, mode: cloudMode, cloud_reachable: true, user: me.user, devices: me.devices });
                 }
                 catch (e) {

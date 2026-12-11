@@ -9,12 +9,22 @@ import { dirname, join } from 'node:path';
 const home = mkdtempSync(join(realpathSync(tmpdir()), 'wb-account-offline-'));
 process.env.WB_HOME = home;
 
-// 出站请求由本测试接管：online 时返回健康响应，offline 时抛连接错误（等价于服务没起来）。
+// 出站请求由本测试接管：online 时返回健康响应，offline 时抛连接错误（等价于服务没起来），
+// hang 时给一个只认 abort 的挂起请求（等价于端口通、服务不回包的黑洞）。
 let online = true;
+let hang = false;
 const secret = randomUUID();
 const fetchBefore = globalThis.fetch;
-globalThis.fetch = async (url) => {
+globalThis.fetch = async (url, init) => {
     if (!online) throw new TypeError('fetch failed: connect ECONNREFUSED ' + String(url));
+    if (hang) {
+        return await new Promise((_, reject) => {
+            const signal = init && init.signal;
+            // 没拿到 signal 就永远挂着——这正是事故形态，测试靠 abort 判断调用方有没有设预算。
+            if (!signal) return;
+            signal.addEventListener('abort', () => reject(Object.assign(new Error('The operation was aborted'), { name: 'AbortError' })));
+        });
+    }
     if (String(url).endsWith('/v1/me')) return Response.json({ user: { email: 'owner@private.local' }, devices: [{ id: 'd1' }] });
     return Response.json({ ok: true });
 };
@@ -89,6 +99,18 @@ try {
     assert.equal(account.cloud_reachable, true);
     assert.equal(account.user.email, 'owner@private.local');
     assert.equal(label(account.mode, account.cloud_reachable), '云端类型 · 私人云端');
+
+    // 3b. 地址通但服务不回包：请求必须有自己的截止时间，/account 才能收敛成「连不上 + 原因」。
+    hang = true;
+    const startedAt = Date.now();
+    account = await call('account');
+    const elapsed = Date.now() - startedAt;
+    hang = false;
+    assert.equal(account.ok, true, '请求挂住也不能让 /account 变成 500');
+    assert.equal(account.cloud_reachable, false);
+    assert.match(String(account.cloud_error || ''), /timed out/, '超时要给出可读原因，实际：' + account.cloud_error);
+    assert.ok(elapsed >= 2500 && elapsed < 4500, '探测预算应约 3s（不是无限等，也不是数据请求的 5s），实际 ' + elapsed + 'ms');
+    assert.equal(label(account.mode, account.cloud_reachable), '云端类型 · 私人云端 · 云端连接失败');
 
     // 4. 切成共享云端且没登录：没有凭据就不做探测，类型照样是共享云端（此时该显示登录表单）。
     await call('cloud/config', { mode: 'shared' });
